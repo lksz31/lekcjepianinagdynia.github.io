@@ -372,7 +372,7 @@
   </div>
 
   <!-- Panel dialogowy NPC — wspólny dla liska z Animapolis (poziom 3, tryb
-       dora, patrz spawnNpcFox) i ekspedientów sklepiku (poziom 6, patrz
+       dora, patrz spawnNpcFox) i ekspedientów sklepiku (poziom 4, patrz
        spawnShopClerks) — treść/tytuł ustawiane dynamicznie w openNpcDialogue. -->
   <div class="puzzle-panel npc-panel" id="npcPanel">
     <div class="puzzle-title" id="npcPanelTitle">🦊 Lisek z Animapolis</div>
@@ -1307,10 +1307,10 @@ const PATH_HISTORY_MAX = 320;
 const COMPANION_GAP = 14; /* klatek odstępu między kolejnymi towarzyszami w "wężyku" */
 
 function spawnCompanion(waypointIdx){
-  /* Poziom 6 (sklepik) — zamiast zwierzątek dołączających do "wężyka" za
+  /* Poziom 4 (sklepik) — zamiast zwierzątek dołączających do "wężyka" za
      postacią, mają iść torby z zakupami (patrz buildShoppingBag): to
      sklep, nie dżungla, więc zbierane rzeczy powinny pasować do miejsca. */
-  const kind = currentLevel === 6 ? buildShoppingBag : ANIMAL_BUILDERS[(waypointIdx-1) % ANIMAL_BUILDERS.length];
+  const kind = currentLevel === 4 ? buildShoppingBag : ANIMAL_BUILDERS[(waypointIdx-1) % ANIMAL_BUILDERS.length];
   const animal = kind();
   const wp = waypoints[waypointIdx].pos;
   animal.position.set(wp.x, groundLevelAt(wp.x, wp.z), wp.z);
@@ -2633,7 +2633,7 @@ function buildShopClerk(){
   return g;
 }
 
-/* Torba z zakupami — towarzysz na poziomie 6 zamiast zwierzątka (patrz
+/* Torba z zakupami — towarzysz na poziomie 4 zamiast zwierzątka (patrz
    spawnCompanion): to sklep, więc zamiast kolejnych zwierzątek "wężyk" za
    postacią ma tworzyć się z pełnych torebek. Losowy kolor torby przy
    każdym wywołaniu, dla odrobiny urozmaicenia. */
@@ -2684,7 +2684,7 @@ function spawnShopClerks(){
   });
 }
 
-/* Poziom 6: wnętrze sklepiku, podzielone na 3 sale (patrz SHOP_DOOR_Z) —
+/* Poziom 4: wnętrze sklepiku, podzielone na 3 sale (patrz SHOP_DOOR_Z) —
    spożywcza, chłodnia+narzędzia, warzywniak+kasa — połączone drzwiami w
    ściankach działowych, którymi dokładnie przechodzi ścieżka (patrz
    LEVEL6_PATH_POINTS). Zawsze jasno i kolorowo, również w trybie "dora"
@@ -3082,7 +3082,7 @@ function nearRiverL3(x, z){
    wgłębienie doliny rzeki. Używane zarówno do odkształcenia siatki
    ziemi, jak i do ustawiania wysokości Y rozrzuconych obiektów. */
 function terrainHeight(x, z){
-  if(currentLevel === 6) return 0; /* wnętrze sklepiku (poziom 6) — płaska podłoga */
+  if(currentLevel === 4) return 0; /* wnętrze sklepiku (poziom 4) — płaska podłoga */
   if(nearHouse(x, z)) return 0;
   if(nearCave(x, z)) return 0;
   if(nearRiverL3(x, z)) return 0;
@@ -3189,12 +3189,14 @@ function buildHouseAndFence(){
 }
 
 function scatterTrees(){
-  /* poziom 4: znacznie mniej drzew — to otwarty ogród ruin, nie gęsty las;
-     poziom 5: najgęstszy las (trasa robi szeroki łuk przez przełęcz, więc
-     potrzebuje więcej drzew na dłuższym dystansie i szerszym pasie);
-     poziom 2-3: gęsty las (istniejące). */
-  const count = currentLevel === 4 ? 14 : (currentLevel === 5 ? 80 : (currentLevel >= 2 ? 54 : 26));
-  const halfWidth = currentLevel === 5 ? 12 : 9;
+  /* Poziomy 4-6 nie trafiają tu wcale (poziom 4 to sklepik, patrz gałąź
+     currentLevel===4 w initScene) albo używają zwykłej gęstości (poziomy
+     5-6, przeniesione tu z dawnych poziomów 7 i nowej "jazdy do domu") —
+     specjalna, gęstsza wersja była kiedyś tylko dla dawnego poziomu 5
+     (jezioro), który już nie istnieje jako osobny poziom. Poziom 2-3:
+     gęsty las (istniejące). */
+  const count = currentLevel >= 2 ? 54 : 26;
+  const halfWidth = 9;
   potentialOccluders = [];
   for(let i=0;i<count;i++){
     const x = (Math.random()*2-1) * halfWidth;
@@ -3335,7 +3337,7 @@ function scatterFlowers(){
 
 function scatterBushes(){
   if(!resolvedModels.bush) return;
-  const count = currentLevel === 5 ? 40 : 16; /* poziom 5: dużo krzaczków przy jeziorze */
+  const count = 16; /* gęstsza wersja (40) była dla dawnego poziomu 5 (jezioro), którego już nie ma jako osobnego poziomu */
   for(let i=0;i<count;i++){
     const x = (Math.random()*2-1) * 9;
     const z = -Math.random()*44 + 2;
@@ -4051,23 +4053,12 @@ function buildKeyboardPuzzle(idx){
 /* Poziom 2: kilka nut (trzy) na jednej stacji zamiast jednej — trudniejsza
    minizagadka do rozwiązania w całości, zanim stacja liczy się jako zaliczona. */
 function buildPuzzleForWaypoint(idx){
-  if(currentLevel === 5){
-    /* Piąty poziom: kilka nut z rzędu do zgadnięcia na klawiaturze (nie
-       jedna, jak w poziomie 4) — ta sama kolejka pod-zagadek co w
-       poziomie 2 (patrz notesPerStation niżej), tylko każda pod-zagadka
-       to teraz klawiatura (kind:'keyboard'), nie kafelek z literą, więc
-       cały istniejący mechanizm "nuta X/Y" (showCurrentSubPuzzle/
-       showKeyboardPuzzle/onFruitPick) obsługuje to bez zmian. */
-    const notesPerStation = 2 + (idx % 2);
-    const puzzles = [];
-    for(let n=0;n<notesPerStation;n++){
-      const pos = (idx-1)*notesPerStation + n;
-      const letter = pickLetterForPosition(pos);
-      const clefName = pickClefForPosition(pos);
-      puzzles.push({kind:'keyboard', letter:letter, clef:clefName, octaveShift:0, octaveIdx:0, freqMul:1});
-    }
-    return puzzles;
-  }
+  /* Wariant z kilkoma nutami z rzędu na stację był kiedyś tu, pod
+     currentLevel===5 — ale to był dawny poziom 5 (jezioro/sklepik),
+     którego już nie ma jako osobnego poziomu po przebudowie na 6
+     poziomów; nowy poziom 5 (powrót do auta, dawny poziom 7) używa
+     zwykłej, pojedynczej zagadki na klawiaturze jak pozostałe poziomy
+     4+ (patrz gałąź niżej). */
   if(currentLevel >= 4){
     return [buildKeyboardPuzzle(idx)];
   }
@@ -4213,10 +4204,10 @@ function showKeyboardPuzzle(){
   document.getElementById('puzzleTitle').textContent =
     (currentPuzzle.clef === 'treble' ? 'Zagraj ten dźwięk (klucz wiolinowy)' : 'Zagraj ten dźwięk (klucz basowy)') + stepLabel;
 
-  /* Poziom 6: klawisze BEZ podpisanej litery — tylko delikatny obrazek
+  /* Poziom 4: klawisze BEZ podpisanej litery — tylko delikatny obrazek
      jedzonka, żeby rozpoznanie nuty opierało się na czytaniu pięciolinii,
      nie na podpowiedzi w postaci litery. */
-  const showKeyLabel = currentLevel !== 6;
+  const showKeyLabel = currentLevel !== 4;
   const keysEl = document.getElementById('pianoKeys');
   keysEl.innerHTML = '';
   LETTERS_ORDER.forEach(function(letter, i){
@@ -4490,8 +4481,9 @@ function doraSideDir(backDir, mistakeNum){
 
 /* ══ "Więcej ludzi" w trybie dora — kilka nieruchomych sylwetek (patrz
    buildDarkFigure) rozstawionych z dala od ścieżki na każdym poziomie
-   nocnym (poza sklepikiem, poziom 6 — tam jest zawsze jasno i ma być
-   obsłużony przez ekspedientów, nie straszony przez nieznajomych).
+   nocnym (poza sklepikiem, poziom 4 — tam w trybie dora sklep jest po
+   prostu opuszczony, patrz buildShopInterior, a nie straszony przez
+   nieznajomych kręcących się w środku).
    "oni sie przybnizaja do nas ale jak sie patrzymy to sie rozpierzchaja
    i na nas nie patrza" — czysto klimatyczny mechanizm, bez żadnej kary:
    niewidziana (poza stożkiem widzenia kamery) sylwetka powoli podchodzi
@@ -4501,7 +4493,7 @@ let lurkers = [];
 function spawnLurkers(){
   lurkers.forEach(function(l){ if(l.mesh.parent) l.mesh.parent.remove(l.mesh); });
   lurkers = [];
-  if(!sceneIsNight || currentLevel === 6 || !scene) return;
+  if(!sceneIsNight || currentLevel === 4 || !scene) return;
   const count = 3;
   for(let i=0;i<count;i++){
     let x = 0, z = 0, ok = false;
@@ -4677,7 +4669,7 @@ function triggerDoraCaught(){
 }
 
 /* ══ Dialogi NPC — wspólny mechanizm dla liska z Animapolis (poziom 3,
-   tryb dora, patrz spawnNpcFox) i ekspedientów sklepiku (poziom 6, patrz
+   tryb dora, patrz spawnNpcFox) i ekspedientów sklepiku (poziom 4, patrz
    spawnShopClerks) ══
    Każdy NPC czeka, aż postać go dotknie. Rozmowa to wybór JEDNEJ z kilku
    kwestii (co chcemy powiedzieć) — każda ma przypisaną własną nutkę,
@@ -4703,7 +4695,7 @@ const NPC_FOX_CONFIG = {
   reveal: 'Wiesz... ostatnio zauważyliśmy coś dziwnego. Zwierzątka, które fałszowały nuty, jedno po drugim znikały. Zostały tylko te, które grają czysto i naprawdę dobrze poznały nutki. Nikt jednak nie wie, z jakiej przyczyny...'
 };
 
-/* Ekspedienci sklepiku (poziom 6) — sama pogawędka na luzie, bez tajemnicy,
+/* Ekspedienci sklepiku (poziom 4) — sama pogawędka na luzie, bez tajemnicy,
    żeby sklep czuł się żywy i obsłużony (patrz "aja byc tez ekspedienci"). */
 const NPC_CLERK_CONFIG = {
   emoji: '🛒', title: 'Ekspedient ze sklepiku',
@@ -4967,7 +4959,7 @@ function characterHopInPlace(times, onDone){
 }
 function runVictoryLap(onDone){
   characterHopInPlace(3, function(){
-    /* Poziom 6 (wnętrze sklepiku) kończy się przy kasie (patrz
+    /* Poziom 4 (wnętrze sklepiku) kończy się przy kasie (patrz
        LEVEL6_CHECKOUT) — postać robi jeszcze kilka kroków od ostatniej
        zagadki do lady, tak samo jak inne poziomy podchodzą do drzwi. */
     const door = doorApproachPoint();
@@ -5006,11 +4998,14 @@ function tweenCamera(toPos, toLook, duration, onDone){
   }
   requestAnimationFrame(step);
 }
-/* Wylicza kamerę, która idealnie kadruje budynek docelowy (domek na
-   poziomach 1-4, sklepik na poziomie 5) — drzwi wejściowe dokładnie na
-   środku kadru. Domek ma drzwi na ścianie +Z (patrzą w stronę ścieżki),
-   sklepik ma drzwi na ścianie +X (patrzy w bok, na parking) — stąd
-   różne osie podejścia dla obu budynków (patrz buildHouse/buildShop). */
+/* Wylicza kamerę, która idealnie kadruje domek docelowy na poziomach, które
+   się przy nim kończą (1,2,3,6) — drzwi na ścianie +Z (patrzą w stronę
+   ścieżki) dokładnie na środku kadru. Poziom 5 (auto) używa tej samej,
+   domyślnej gałęzi niżej — doorApproachPoint() zwraca dla niego współrzędne
+   auta zamiast drzwi domku, więc kadr wychodzi poprawnie bez zmian. Poziom 4
+   (sklepik) ma własną, osobną logikę kadru (patrz gałąź niżej), bo nie
+   kończy się przy żadnym budynku z drzwiami na zewnątrz — sam JEST
+   budynkiem. */
 function getArrivalShot(){
   /* Poziom 4 (wnętrze sklepiku) nie ma budynku na końcu trasy — sam
      poziom JEST budynkiem — więc zamiast kadru na drzwiach dajemy
