@@ -361,6 +361,23 @@ function getAudioCtx(){
   return audioCtx;
 }
 
+/* Samo resume() bywa niewystarczające na niektórych przeglądarkach
+   mobilnych (głównie starsze/nietypowe WebView) — kontekst zgłasza stan
+   "running", ale pierwszy zaplanowany dźwięk i tak bywa bezgłośny, dopóki
+   przez faktyczny głośnik nie przejdzie choć jeden realny bufor dźwięku.
+   Odtworzenie krótkiego, cichego bufora to standardowa, "twarda" metoda
+   odblokowania audio na takich urządzeniach — używana oprócz resume(),
+   nie zamiast niego. */
+function hardUnlockAudio(ctx){
+  try{
+    const buffer = ctx.createBuffer(1, 1, 22050);
+    const source = ctx.createBufferSource();
+    source.buffer = buffer;
+    source.connect(ctx.destination);
+    if(source.start) source.start(0); else source.noteOn(0);
+  }catch(e){}
+}
+
 /* resume() jest asynchroniczne — planowanie dźwięku na "teraz" zaraz po
    jego wywołaniu, bez czekania aż faktycznie się zakończy, potrafi
    bezgłośnie zgubić ten pierwszy dźwięk (stąd pierwszy efekt dźwiękowy
@@ -368,8 +385,9 @@ function getAudioCtx(){
    kontekstu). Tony planujemy dopiero gdy kontekst na pewno już gra. */
 function ensureAudioRunning(){
   const ctx = getAudioCtx();
+  hardUnlockAudio(ctx);
   if(ctx.state === 'running') return Promise.resolve(ctx);
-  return ctx.resume().then(function(){ return ctx; });
+  return ctx.resume().then(function(){ hardUnlockAudio(ctx); return ctx; });
 }
 
 /* Dodatkowe, wcześniejsze "obudzenie" kontekstu już przy pierwszym dotyku
@@ -377,11 +395,23 @@ function ensureAudioRunning(){
    potrzebny jest pierwszy efekt dźwiękowy, resume() ma już cały czas
    trwania np. przeciągnięcia śmiecia (setki ms), żeby się zakończyć, co
    dodatkowo zabezpiecza przed utratą dźwięku przy bardzo szybkiej,
-   pierwszej interakcji na wolniejszych urządzeniach. */
-document.addEventListener('pointerdown', function unlockAudioOnce(){
+   pierwszej interakcji na wolniejszych urządzeniach. Nasłuch na KILKA
+   różnych typów pierwszej interakcji (nie tylko pointerdown), bo na
+   niektórych przeglądarkach mobilnych tylko niektóre z nich liczą się
+   jako "gest użytkownika" uprawniający do odblokowania audio. */
+function unlockAudioOnce(){
   ensureAudioRunning();
   document.removeEventListener('pointerdown', unlockAudioOnce);
-}, {once:true});
+  document.removeEventListener('touchstart', unlockAudioOnce);
+  document.removeEventListener('mousedown', unlockAudioOnce);
+  document.removeEventListener('click', unlockAudioOnce);
+  document.removeEventListener('keydown', unlockAudioOnce);
+}
+document.addEventListener('pointerdown', unlockAudioOnce, {once:true});
+document.addEventListener('touchstart', unlockAudioOnce, {once:true, passive:true});
+document.addEventListener('mousedown', unlockAudioOnce, {once:true});
+document.addEventListener('click', unlockAudioOnce, {once:true});
+document.addEventListener('keydown', unlockAudioOnce, {once:true});
 
 /* ══ Dźwięk błędu ══ */
 function playErrorBeep(){
