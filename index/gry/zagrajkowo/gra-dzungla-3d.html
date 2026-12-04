@@ -334,7 +334,6 @@
       <button type="button" onclick="jumpToLevel(4)">Poziom 4</button>
       <button type="button" onclick="jumpToLevel(5)">Poziom 5</button>
       <button type="button" onclick="jumpToLevel(6)">Poziom 6</button>
-      <button type="button" onclick="jumpToLevel(7)">Poziom 7</button>
     </div>
   </div>
 </div>
@@ -392,10 +391,9 @@
   <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;">
     <button class="win-btn" id="level2Btn" onclick="startLevel2()" style="display:none;">Poziom 2: gęsty las →</button>
     <button class="win-btn" id="level3Btn" onclick="startLevel3()" style="display:none;">Poziom 3: górska przełęcz →</button>
-    <button class="win-btn" id="level4Btn" onclick="startLevel4()" style="display:none;">Poziom 4: klawiatura →</button>
-    <button class="win-btn" id="level5Btn" onclick="startLevel5()" style="display:none;">Poziom 5: nad jeziorem →</button>
-    <button class="win-btn" id="level6Btn" onclick="startLevel6()" style="display:none;">Poziom 6: w sklepiku →</button>
-    <button class="win-btn" id="level7Btn" onclick="startLevel7()" style="display:none;">Poziom 7: powrót do auta →</button>
+    <button class="win-btn" id="level4Btn" onclick="startLevel4()" style="display:none;">Poziom 4: w sklepiku →</button>
+    <button class="win-btn" id="level5Btn" onclick="startLevel5()" style="display:none;">Poziom 5: powrót do auta →</button>
+    <button class="win-btn" id="level6Btn" onclick="startLevel6()" style="display:none;">Poziom 6: jazda do domu →</button>
     <button class="win-btn" onclick="restartGame()">Zagraj jeszcze raz</button>
   </div>
 </div>
@@ -986,7 +984,7 @@ let score = 0, walking = false;
 let currentLevel = 1; /* poziom 2 odblokowuje się po ukończeniu poziomu 1 — ta sama
   trasa i zagadki, ale dużo gęstszy las i porzucony samochodzik do odkrycia */
 const LEVEL_BADGE_TEXT = {
-  2: '🌲 Poziom 2', 3: '🔥 Poziom 3', 4: '🎹 Poziom 4', 5: '🏖️ Poziom 5', 6: '🛒 Poziom 6', 7: '🚗 Poziom 7'
+  2: '🌲 Poziom 2', 3: '🔥 Poziom 3', 4: '🛒 Poziom 4', 5: '🚗 Poziom 5', 6: '🏡 Poziom 6'
 };
 let currentPuzzle = null;
 let sceneRunning = false;
@@ -995,21 +993,6 @@ let orbitAngle = 0; /* dodatkowy obrót kamery wokół postaci — przesunięcie
 const DEFAULT_PATH_POINTS = [
   {x:0, z:0}, {x:2.6, z:-6}, {x:-0.4, z:-11.5}, {x:0.4, z:-17},
   {x:-2.6, z:-22.5}, {x:2.2, z:-28.5}, {x:-1.8, z:-34.5}, {x:0, z:-40.5}
-];
-/* Poziom 4: inny, wyraźnie szerszy zakręt (większa amplituda w x niż
-   DEFAULT_PATH_POINTS) i o dwa punkty dłuższy — ale TYLKO dwa punkty
-   oznaczone "noPuzzle" (patrz waypoints w initScene i onArrive) to same
-   zakręty ścieżki bez zagadki, więc liczba faktycznych zagadek zostaje
-   taka sama (7) jak wcześniej — ścieżka jest po prostu dłuższa i bardziej
-   kręta. Kończy się w gęstym lesie (patrz scatterTrees), nie przy domku. */
-const LEVEL4_PATH_POINTS = [
-  {x:0, z:0}, {x:-3.4, z:-5.5}, {x:3.2, z:-11}, {x:-1.5, z:-15.5, noPuzzle:true},
-  {x:-4.2, z:-21}, {x:3.6, z:-27}, {x:0.5, z:-31.5, noPuzzle:true},
-  {x:-3.8, z:-37}, {x:3.0, z:-42.5}, {x:0, z:-47.5}
-];
-const LEVEL5_PATH_POINTS = [
-  {x:0, z:0}, {x:3, z:-8}, {x:7, z:-15}, {x:12, z:-21},
-  {x:15, z:-28}, {x:11, z:-34}, {x:5, z:-37}, {x:0, z:-43.5}
 ];
 /* Poziom 3: ścieżka trzyma się prawej strony mapy (x dodatnie), a wzdłuż
    lewej strony biegnie długa rzeka (patrz buildLevel3River) — stąd łagodny
@@ -1051,14 +1034,24 @@ const SHOP_DOOR_HALF = 1.3;
 /* Kasa — właściwy koniec poziomu 6, tuż przed tylną ścianą sklepu (patrz
    doorApproachPoint/getArrivalShot dla poziomu 6). */
 const LEVEL6_CHECKOUT = {x: 0, z: -47};
-/* Poziom 7: powrót ze sklepu do samochodu, przez lasek — zwykła zewnętrzna
+/* Poziom 5: powrót ze sklepu do samochodu, przez lasek — zwykła zewnętrzna
    trasa (jak poziomy 1-3), tylko kończąca się nie przy domku, a przy
-   zaparkowanym aucie (patrz CAR_DEST_L7/buildParkingLot w initScene). */
+   zaparkowanym aucie (patrz CAR_DEST_L7/buildParkingLot w initScene). Nazwa
+   stałej (L7) to pozostałość po dawnej numeracji poziomów — zostawiona bez
+   zmian, żeby nie dotykać wszystkich miejsc, które się do niej odwołują. */
 const LEVEL7_PATH_POINTS = [
   {x:0, z:0}, {x:2.4, z:-6}, {x:-2.8, z:-12}, {x:3.4, z:-18},
   {x:-3.6, z:-24.5}, {x:2.6, z:-31}, {x:-2.2, z:-37}, {x:0, z:-43}
 ];
 const CAR_DEST_L7 = {x: 0, z: -46.5};
+/* Poziom 6: jazda samochodem od auta (koniec poziomu 5) do domu — prostsza,
+   łagodniej zakręcająca trasa niż leśne ścieżki (czyta się jako droga, nie
+   szlak), żeby wyraźnie odróżniała się od pieszych odcinków. Kończy się przy
+   zwykłym domku (patrz houseX/houseZ) — tam mieszka postać. */
+const LEVEL_DRIVE_PATH_POINTS = [
+  {x:0, z:0}, {x:1.2, z:-6}, {x:-1.0, z:-12}, {x:1.0, z:-18},
+  {x:-0.8, z:-24}, {x:0.8, z:-30}, {x:-0.5, z:-36}, {x:0, z:-42}
+];
 let PATH_POINTS = DEFAULT_PATH_POINTS;
 
 function buildCharacter(kind){
@@ -2696,13 +2689,21 @@ function spawnShopClerks(){
    ściankach działowych, którymi dokładnie przechodzi ścieżka (patrz
    LEVEL6_PATH_POINTS). Zawsze jasno i kolorowo, również w trybie "dora"
    (patrz initScene) — to zwyczajny, czynny sklep, nie opuszczona ruina. */
-function buildShopInterior(){
+/* dora=true: wersja "opuszczona" sklepiku (patrz currentLevel===4 w
+   initScene) — przygaszone/wyłączone kasetony sufitowe (patrz
+   ceilingFixture niżej) i przybrudzone, ciemniejsze tekstury ścian/podłogi,
+   w tym samym stylu co przyciemnione materiały ruin gdzie indziej w pliku
+   (patrz buildRuinPillar/buildRuinArch). Bez ekspedientów — initScene w
+   ogóle nie wywołuje spawnShopClerks() w tym trybie. */
+function buildShopInterior(dora){
+  dora = !!dora;
   const roomHalfW = 6.0, roomZStart = 4, roomZEnd = -49, roomH = 4.6;
   const roomZMid = (roomZStart + roomZEnd) / 2, roomZLen = roomZStart - roomZEnd;
+  const tint = dora ? 0x8d8c82 : 0xffffff;
 
   const floorMat = new THREE.MeshStandardMaterial({
     map: tiledTexture(TEXTURE_DIR+'podloga-sklep-tekstura.webp', 6, 26),
-    roughness:0.5
+    color: tint, roughness:0.5
   });
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(roomHalfW*2, roomZLen), floorMat);
   floor.rotation.x = -Math.PI/2;
@@ -2714,11 +2715,11 @@ function buildShopInterior(){
      żeby wzór nie wyglądał na rozciągnięty na krótszych kawałkach. */
   const wallMatLong = new THREE.MeshStandardMaterial({
     map: tiledTexture(TEXTURE_DIR+'sciana-sklep-tekstura.webp', 10, 1),
-    roughness:0.9
+    color: tint, roughness:0.9
   });
   const wallMat = new THREE.MeshStandardMaterial({
     map: tiledTexture(TEXTURE_DIR+'sciana-sklep-tekstura.webp', 2.2, 1),
-    roughness:0.9
+    color: tint, roughness:0.9
   });
   [-1, 1].forEach(function(side){
     const wall = new THREE.Mesh(new THREE.PlaneGeometry(roomZLen, roomH), wallMatLong);
@@ -2736,7 +2737,7 @@ function buildShopInterior(){
 
   const ceilMat = new THREE.MeshStandardMaterial({
     map: tiledTexture(TEXTURE_DIR+'sufit-kaseton-tekstura.webp', 6, 26),
-    roughness:0.9, side:THREE.DoubleSide
+    color: tint, roughness:0.9, side:THREE.DoubleSide
   });
   const ceiling = new THREE.Mesh(new THREE.PlaneGeometry(roomHalfW*2, roomZLen), ceilMat);
   ceiling.rotation.x = Math.PI/2;
@@ -2747,11 +2748,11 @@ function buildShopInterior(){
      lamperia tam"), lekko odsunięty od ściany, żeby uniknąć z-fightingu. */
   const wainscotMatLong = new THREE.MeshStandardMaterial({
     map: tiledTexture(TEXTURE_DIR+'lamperia-drewno-tekstura.webp', 14, 1),
-    roughness:0.85
+    color: tint, roughness:0.85
   });
   const wainscotMat = new THREE.MeshStandardMaterial({
     map: tiledTexture(TEXTURE_DIR+'lamperia-drewno-tekstura.webp', 3, 1),
-    roughness:0.85
+    color: tint, roughness:0.85
   });
   const wainscotH = 1.0;
   [-1, 1].forEach(function(side){
@@ -2786,26 +2787,38 @@ function buildShopInterior(){
   }
   SHOP_DOOR_Z.forEach(buildPartitionWall);
 
-  /* Sufit kasetonowy — siatka "kaset" (ciemniejsza ramka + jasny, świecący
-     panel pośrodku) w dwóch rzędach na całej długości sklepu, zamiast
-     pojedynczego rzędu lamp na środku ("Lampy maja byc na suficie jako
-     taki sufit kasetonowy"). */
-  function ceilingFixture(x, z){
-    const frameMat = new THREE.MeshStandardMaterial({color:0xb0b4ba, roughness:0.6});
+  /* Sufit kasetonowy — siatka "kaset" (ciemniejsza ramka + świecący panel
+     pośrodku) w dwóch rzędach na całej długości sklepu ("Lampy maja byc na
+     suficie jako taki sufit kasetonowy"). Każda kaseta ma zawsze swój
+     świecący panel (emissive — tani, nie dorzuca prawdziwego światła do
+     sceny), ale TYLKO CO DRUGI RZĄD dostaje realny THREE.PointLight —
+     wcześniej każda z 22 kaset miała własne światło, co było głównym
+     źródłem spadków FPS na tym poziomie (zbyt wiele jednoczesnych świateł
+     dynamicznych). W trybie dora światła są prawie całkiem wygaszone
+     (zgaszony sklep), a panele ciemne/matowe zamiast świecących. */
+  function ceilingFixture(x, z, withLight){
+    const frameMat = new THREE.MeshStandardMaterial({color: dora?0x4a4a46:0xb0b4ba, roughness:0.6});
     const frame = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.07, 1.6), frameMat);
     frame.position.set(x, roomH-0.02, z);
     scene.add(frame);
-    const panelMat = new THREE.MeshStandardMaterial({color:0xffffff, emissive:0xfff6d0, emissiveIntensity:1.0});
+    const panelMat = dora
+      ? new THREE.MeshStandardMaterial({color:0x5a5a52, roughness:0.9})
+      : new THREE.MeshStandardMaterial({color:0xffffff, emissive:0xfff6d0, emissiveIntensity:1.0});
     const panel = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.05, 1.2), panelMat);
     panel.position.set(x, roomH-0.09, z);
     scene.add(panel);
-    const lamp = new THREE.PointLight(0xfff6da, 0.5, 8.5);
-    lamp.position.set(x, roomH-0.35, z);
-    scene.add(lamp);
+    if(withLight){
+      const lamp = new THREE.PointLight(dora?0x7a8aa0:0xfff6da, dora?0.35:0.85, dora?9:11);
+      lamp.position.set(x, roomH-0.35, z);
+      scene.add(lamp);
+    }
   }
+  let fixtureRow = 0;
   for(let z=roomZStart-2; z>=roomZEnd+2; z-=4.5){
-    ceilingFixture(-2.6, z);
-    ceilingFixture(2.6, z);
+    const withLight = fixtureRow % 3 === 0;
+    ceilingFixture(-2.6, z, withLight);
+    ceilingFixture(2.6, z, withLight);
+    fixtureRow++;
   }
 
   /* Sala 1 (spożywcza) — regały z paczki Kenney (Mini Market, CC0),
@@ -3026,8 +3039,8 @@ const HOUSE_X_L3 = 1.5, HOUSE_Z_L3 = -51;
    zwracają dla niego punkt daleko poza mapą, więc nearHouse() nigdy nie
    pasuje i strefa wykluczenia po prostu nie istnieje: drzewa mogą rosnąć
    swobodnie aż do samej ścieżki, tak jak w prawdziwie gęstym lesie. */
-function houseX(){ return currentLevel === 3 ? HOUSE_X_L3 : ((currentLevel === 4 || currentLevel === 7) ? 9999 : 0); }
-function houseZ(){ return currentLevel === 3 ? HOUSE_Z_L3 : ((currentLevel === 4 || currentLevel === 7) ? 9999 : HOUSE_Z); }
+function houseX(){ return currentLevel === 3 ? HOUSE_X_L3 : ((currentLevel === 4 || currentLevel === 5) ? 9999 : 0); }
+function houseZ(){ return currentLevel === 3 ? HOUSE_Z_L3 : ((currentLevel === 4 || currentLevel === 5) ? 9999 : HOUSE_Z); }
 function nearHouse(x, z){
   return Math.abs(x - houseX()) < HOUSE_YARD_HALF + 0.6 && Math.abs(z - houseZ()) < HOUSE_YARD_HALF + 0.6;
 }
@@ -4922,14 +4935,10 @@ const LEVEL4_CLEARING = {x: -1.3, z: -49.6};
    punkt, który kadruje kamera w getArrivalShot(), więc postać "wchodzi"
    dokładnie tam, gdzie widzieliśmy drzwi w cutscence na starcie poziomu. */
 function doorApproachPoint(){
-  if(currentLevel === 4) return {x: LEVEL4_CLEARING.x, z: LEVEL4_CLEARING.z};
-  if(currentLevel === 6) return {x: LEVEL6_CHECKOUT.x, z: LEVEL6_CHECKOUT.z};
-  if(currentLevel === 7) return {x: CAR_DEST_L7.x, z: CAR_DEST_L7.z};
-  const isShop = currentLevel === 5;
+  if(currentLevel === 4) return {x: LEVEL6_CHECKOUT.x, z: LEVEL6_CHECKOUT.z};
+  if(currentLevel === 5) return {x: CAR_DEST_L7.x, z: CAR_DEST_L7.z};
   const hx = houseX(), hz = houseZ();
-  const doorX = hx + (isShop ? 1.0 : 0);
-  const doorZ = hz - 1.4 + (isShop ? 1.3 : 1.12);
-  return {x: doorX, z: doorZ};
+  return {x: hx, z: hz - 1.4 + 1.12};
 }
 /* Kilka podskoków w miejscu (bez biegania po całej polance), a potem
    spokojny krok do drzwi budynku — dopiero wtedy pokazujemy menu wygranej. */
@@ -5003,26 +5012,20 @@ function tweenCamera(toPos, toLook, duration, onDone){
    sklepik ma drzwi na ścianie +X (patrzy w bok, na parking) — stąd
    różne osie podejścia dla obu budynków (patrz buildHouse/buildShop). */
 function getArrivalShot(){
-  /* Poziom 6 (wnętrze sklepiku) nie ma budynku na końcu trasy — sam
+  /* Poziom 4 (wnętrze sklepiku) nie ma budynku na końcu trasy — sam
      poziom JEST budynkiem — więc zamiast kadru na drzwiach dajemy
      spojrzenie na ladę kasy w ostatnim pomieszczeniu (patrz
      LEVEL6_CHECKOUT/buildShopInterior). */
-  if(currentLevel === 6){
+  if(currentLevel === 4){
     const door = doorApproachPoint();
     const camPos = new THREE.Vector3(door.x, 2.0, door.z + 5);
     const lookAt = new THREE.Vector3(door.x, 1.4, door.z - 1);
     return {camPos, lookAt};
   }
-  /* Sklepik (poziom 5) ma teraz front (drzwi+markiza) zwrócony w stronę
-     +Z, tak jak domek — tylko drzwi są przesunięte od środka (x=1.0),
-     więc kadr centruje się na NICH, nie na środku całego budynku. Ten sam
-     punkt drzwi co doorApproachPoint() — patrz houseX/houseZ dla poziomu 3. */
-  const isShop = currentLevel === 5;
   const door = doorApproachPoint();
-  const dist = isShop ? 6.5 : 6;
-  const camX = door.x, camZ = door.z + dist;
-  const camPos = new THREE.Vector3(camX, terrainHeight(camX, camZ) + (isShop ? 2.0 : 2.1), camZ);
-  const lookAt = new THREE.Vector3(door.x, isShop ? 1.4 : 1.35, door.z);
+  const camX = door.x, camZ = door.z + 6;
+  const camPos = new THREE.Vector3(camX, terrainHeight(camX, camZ) + 2.1, camZ);
+  const lookAt = new THREE.Vector3(door.x, 1.35, door.z);
   return {camPos, lookAt};
 }
 
@@ -5207,11 +5210,10 @@ function animate(now){
 }
 
 function initScene(){
-  PATH_POINTS = currentLevel === 5 ? LEVEL5_PATH_POINTS :
-    (currentLevel === 3 ? LEVEL3_PATH_POINTS :
-    (currentLevel === 4 ? LEVEL4_PATH_POINTS :
-    (currentLevel === 6 ? LEVEL6_PATH_POINTS :
-    (currentLevel === 7 ? LEVEL7_PATH_POINTS : DEFAULT_PATH_POINTS))));
+  PATH_POINTS = currentLevel === 3 ? LEVEL3_PATH_POINTS :
+    (currentLevel === 4 ? LEVEL6_PATH_POINTS :
+    (currentLevel === 5 ? LEVEL7_PATH_POINTS :
+    (currentLevel === 6 ? LEVEL_DRIVE_PATH_POINTS : DEFAULT_PATH_POINTS)));
   potentialOccluders = [];
   scene = new THREE.Scene();
   const isNight = nightMode && currentLevel >= 2;
@@ -5227,29 +5229,24 @@ function initScene(){
   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 2));
   resizeRenderer();
 
-  if(currentLevel === 6){
-    /* Wnętrze sklepiku (poziom 6) — zawsze jasno i kolorowo, również w
-       trybie "dora": to sklep, więc jest oświetlony i obsłużony bez
-       względu na porę (patrz spawnShopClerks) — bez przyciemniania jak
-       na innych poziomach nocnych. */
-    const shopBg = 0xfff3d0;
+  if(currentLevel === 4){
+    /* Wnętrze sklepiku (poziom 4) — w trybie dziennym jasno i kolorowo
+       (patrz spawnShopClerks), ale w trybie "dora" sklep wygląda na
+       opuszczony: przygaszone, chłodniejsze światło, bez ciepłego, jasnego
+       tła jak za dnia (patrz buildShopInterior/spawnShopClerks dla reszty
+       różnic — brak ekspedientów, przygaszone kasetony sufitowe). */
+    const shopBg = isNight ? 0x2a2a30 : 0xfff3d0;
     scene.background = new THREE.Color(shopBg);
-    scene.fog = new THREE.Fog(shopBg, 15, 40);
-    scene.add(new THREE.AmbientLight(0xfff6e0, 1.1));
-    const fillLight = new THREE.DirectionalLight(0xffffff, 0.55);
+    scene.fog = new THREE.Fog(shopBg, isNight ? 14 : 15, isNight ? 36 : 40);
+    scene.add(new THREE.AmbientLight(isNight ? 0x6a7488 : 0xfff6e0, isNight ? 0.8 : 1.1));
+    const fillLight = new THREE.DirectionalLight(isNight ? 0x9aa3c0 : 0xffffff, isNight ? 0.4 : 0.55);
     fillLight.position.set(4, 8, -10);
     scene.add(fillLight);
   }else{
     const skyColor = isNight ? 0x0c1230 : 0xa9e6fb;
     scene.background = new THREE.Color(skyColor);
-    /* Poziom 4 w trybie dora: nieco bliższa, delikatna mgła dookoła — razem
-       z mocniejszymi, liczniejszymi latarniami (patrz buildStoneLantern/
-       scatterRuins) i cieplejszym, dobrze widocznym kamieniem ruin (patrz
-       applyRuinNightTint) daje to wyraźniejszy kontrast, bez zwykłego
-       przyciemniania całej sceny, które tylko chowa wszystko w czerni. */
-    const l4Dora = isNight && currentLevel === 4;
-    const fogNear = isNight ? (l4Dora ? 11 : 14) : 20;
-    const fogFar = isNight ? (l4Dora ? 42 : 55) : 72;
+    const fogNear = isNight ? 14 : 20;
+    const fogFar = isNight ? 55 : 72;
     scene.fog = new THREE.Fog(skyColor, fogNear, fogFar);
     if(isNight){
       scene.add(new THREE.AmbientLight(0x3a4a7a, 0.55));
@@ -5274,9 +5271,9 @@ function initScene(){
   const npcPanelEl = document.getElementById('npcPanel');
   if(npcPanelEl) npcPanelEl.classList.remove('show');
   spawnLurkers();
-  if(currentLevel === 6){
-    buildShopInterior();
-    spawnShopClerks();
+  if(currentLevel === 4){
+    buildShopInterior(isNight);
+    if(!isNight) spawnShopClerks();
   }else{
     const grassTex = getTexture(TEXTURE_DIR+'trawa-tekstura.webp');
     grassTex.wrapS = grassTex.wrapT = THREE.RepeatWrapping;
@@ -5302,14 +5299,12 @@ function initScene(){
     if(currentLevel <= 2){
       buildRiverAndBridge();
     }
-    if(currentLevel === 5){
-      buildShopAndParking();
-    }else if(currentLevel !== 4 && currentLevel !== 7){
-      /* Poziom 4 nie kończy się przy domku, tylko w polanie w gęstym
-         lesie (patrz LEVEL4_CLEARING i wzmocniona gęstość drzew w
-         scatterTrees) — bez żadnego wyróżnionego obiektu na końcu.
-         Poziom 7 też nie ma domku — kończy się przy zaparkowanym aucie
-         (patrz CAR_DEST_L7 niżej). */
+    if(currentLevel !== 4 && currentLevel !== 5){
+      /* Poziom 4 (sklepik) nie ma domku na końcu — sam poziom JEST
+         budynkiem (patrz wyżej, gałąź currentLevel===4). Poziom 5 też nie
+         ma domku — kończy się przy zaparkowanym aucie (patrz CAR_DEST_L7
+         niżej). Poziom 6 (jazda do domu) owszem ma zwykły domek na końcu —
+         tam mieszka postać. */
       buildHouseAndFence();
     }
     scatterTrees();
@@ -5323,10 +5318,10 @@ function initScene(){
       scatterRiverDecor();
     }
     scatterWildlife();
-    if(currentLevel >= 2 && currentLevel !== 7){
-      /* Poziom 7 ma już swoje WŁASNE auto jako cel trasy (patrz niżej) —
-         ten "odkrywkowy" samochodzik z obozowiskiem tylko by się z nim
-         mylił, więc na tym poziomie go pomijamy. */
+    if(currentLevel >= 2 && currentLevel !== 5 && currentLevel !== 6){
+      /* Poziomy 5 i 6 mają już swoje WŁASNE auto jako cel trasy/motyw
+         przewodni (patrz niżej) — ten "odkrywkowy" samochodzik z
+         obozowiskiem tylko by się z nimi mylił, więc tam go pomijamy. */
       const car = buildCar();
       const cx = 6.5, cz = -25;
       car.position.set(cx, terrainHeight(cx, cz), cz);
@@ -5353,24 +5348,10 @@ function initScene(){
       scatterLevel3RiverDecor();
       if(nightMode) spawnNpcFox();
     }
-    if(currentLevel === 4){
-      scatterRuins();
-    }
     if(currentLevel === 5){
-      buildMountainPassLevel5();
-      buildLakeArea();
-      if(isNight){
-        const figure = buildDarkFigure();
-        const fx = -19, fz = -61;
-        figure.position.set(fx, terrainHeight(fx, fz), fz);
-        figure.rotation.y = Math.PI/5;
-        scene.add(figure);
-      }
-    }
-    if(currentLevel === 7){
-      /* Cel trasy poziomu 7 — auto na miejscu parkingowym (patrz
+      /* Cel trasy poziomu 5 — auto na miejscu parkingowym (patrz
          CAR_DEST_L7/doorApproachPoint), zamiast domku jak na innych
-         poziomach: po zrobieniu zakupów w sklepiku (poziom 6) wracamy do
+         poziomach: po zrobieniu zakupów w sklepiku (poziom 4) wracamy do
          samochodu przez lasek. */
       const lot = buildParkingLot();
       lot.position.set(CAR_DEST_L7.x, terrainHeight(CAR_DEST_L7.x, CAR_DEST_L7.z), CAR_DEST_L7.z - 1);
@@ -5379,6 +5360,16 @@ function initScene(){
       destCar.position.set(CAR_DEST_L7.x, terrainHeight(CAR_DEST_L7.x, CAR_DEST_L7.z), CAR_DEST_L7.z);
       destCar.rotation.y = Math.PI;
       scene.add(destCar);
+    }
+    if(currentLevel === 6){
+      /* Poziom 6: jazda samochodem do domu — auto startuje tuż przy
+         pierwszym punkcie trasy (tam, gdzie w poziomie 5 było zaparkowane),
+         jadąc razem z postacią do domku na końcu ścieżki (patrz
+         buildHouseAndFence, wywoływane wyżej jak na poziomach 1-3). */
+      const car2 = buildCar();
+      car2.position.set(0.9, terrainHeight(0.9, -1), -1);
+      car2.rotation.y = Math.PI;
+      scene.add(car2);
     }
   }
   const levelBadge = document.getElementById('levelBadge');
@@ -5468,10 +5459,9 @@ const LEVEL_WIN_TITLES = {
   1: 'Dotarliście do serca dżungli!',
   2: 'Ukończyliście gęsty las!',
   3: 'Przeszliście przez górską przełęcz!',
-  4: 'Zagraliście na klawiaturze!',
-  5: 'Dotarliście do sklepiku nad jeziorem!',
-  6: 'Zrobiliście zakupy w całym sklepiku!',
-  7: 'Wróciliście do samochodu z zakupami!'
+  4: 'Zrobiliście zakupy w całym sklepiku!',
+  5: 'Wróciliście do samochodu z zakupami!',
+  6: 'Dotarliście bezpiecznie do domu!'
 };
 function showWin(){
   /* Nie liczymy PATH_POINTS.length-1 wprost — punkty oznaczone noPuzzle
@@ -5486,7 +5476,6 @@ function showWin(){
   document.getElementById('level4Btn').style.display = currentLevel === 3 ? 'inline-block' : 'none';
   document.getElementById('level5Btn').style.display = currentLevel === 4 ? 'inline-block' : 'none';
   document.getElementById('level6Btn').style.display = currentLevel === 5 ? 'inline-block' : 'none';
-  document.getElementById('level7Btn').style.display = currentLevel === 6 ? 'inline-block' : 'none';
   document.getElementById('winOverlay').classList.add('show');
   spawnWinCelebration();
 }
@@ -5510,7 +5499,6 @@ function startLevel3(){ goToLevel(3); }
 function startLevel4(){ goToLevel(4); }
 function startLevel5(){ goToLevel(5); }
 function startLevel6(){ goToLevel(6); }
-function startLevel7(){ goToLevel(7); }
 
 function restartGame(){
   sceneRunning = false;
