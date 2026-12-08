@@ -903,7 +903,7 @@
     <h2 class="section-title" style="text-align:center;" data-i18n="secTitle">Umów lekcję</h2>
     <div class="apple-card" id="appleLocation">
       <h2 class="apple-card-title" data-i18n="askContactTitle">Poproś o kontakt</h2>
-      <p class="apple-card-sub" data-i18n="askContactSub">Nie widzisz pasującej godziny w kalendarzu poniżej albo wolisz, żebym się do Ciebie odezwał? Zostaw swoje dane — skontaktuję się, żeby ustalić termin.</p>
+      <p class="apple-card-sub" data-i18n="askContactSub">Nie widzisz pasującej godziny w kalendarzu poniżej albo wolisz, żebym się do Ciebie odezwał? Podaj w wiadomości dowolną dogodną dla Ciebie datę, a postaram się znaleźć do niej termin. Zostaw swoje dane — skontaktuję się, żeby to ustalić.</p>
       <button class="btn-open-form" onclick="toggleForm(true)" data-i18n="askContactBtn">POPROŚ O KONTAKT</button>
     </div>
 
@@ -1028,7 +1028,7 @@
         <input type="text" id="res-name" placeholder="Twoje imię i nazwisko" oninput="val()" data-i18n-placeholder="namePhFull">
         <input type="tel" id="res-phone" placeholder="Numer telefonu" oninput="val()" data-i18n-placeholder="phonePhFull">
         <input type="email" id="res-email" placeholder="Adres email" oninput="val()" data-i18n-placeholder="emailPhFull">
-        <textarea id="res-msg" placeholder="Wiadomość (np. wiek ucznia, preferowane godziny...)" data-i18n-placeholder="msgPh"></textarea>
+        <textarea id="res-msg" placeholder="Wiadomość (np. wiek ucznia, preferowana data i godzina...)" data-i18n-placeholder="msgPh"></textarea>
         <button class="btn-submit" id="subBtn" onclick="wyslij()" data-i18n="sendRequest">WYŚLIJ ZGŁOSZENIE</button>
       </div>
       <button class="form-back-link" onclick="formBackToChoice('desktop')" data-i18n="backSimple">← Wróć</button>
@@ -1406,7 +1406,7 @@ const CAL_I18N = {
     /* static-markup translations, applied only when LANG==='en' */
     secLabel: 'Booking', secTitle: 'Book a Lesson',
     askContactTitle: 'Request Contact',
-    askContactSub: 'Don’t see a matching time in the calendar below, or would rather I reach out to you? Leave your details — I’ll get in touch to arrange a time.',
+    askContactSub: 'Don’t see a matching time in the calendar below, or would rather I reach out to you? Just mention any date that works for you in your message, and I’ll do my best to fit a lesson around it. Leave your details — I’ll get in touch to arrange it.',
     askContactBtn: 'REQUEST CONTACT',
     calTitle: 'Choose a free lesson slot and book',
     prevWeeks: 'Previous two weeks', nextWeeks: 'Next two weeks',
@@ -1429,7 +1429,7 @@ const CAL_I18N = {
     showAvail: '📅 Yes, show available times',
     justSend: '✉️ No, I’ll just send a request',
     namePhFull: 'Your full name', phonePhFull: 'Phone number', emailPhFull: 'Email address',
-    msgPh: 'Message (e.g. student’s age, preferred times...)',
+    msgPh: 'Message (e.g. student’s age, preferred date and time...)',
     sendRequest: 'SEND REQUEST', backSimple: '← Back'
   }
 };
