@@ -1979,22 +1979,29 @@ function isCandidateValid(start, end, mode, windows, busy){
 }
 
 /* Wyjątki: w środy "u mnie" kilka konkretnych godzin nie wymaga pełnego,
-   domyślnego bufora na dojazd — wystarczy 10 minut przerwy przed i po,
-   bo to lekcje u mnie, ciasno upakowane między innymi zajęciami:
-   17:40–18:40 (poza standardową siatką co pół godziny), 16:30–17:30
-   (wolne co drugi tydzień) i 20:00–21:00 (wolne zawsze). Używane zarówno
-   przy budowaniu listy terminów, jak i przy ostatecznej walidacji
-   rezerwacji, żeby obie ścieżki się zgadzały. */
-const EXTRA_WED_BUFFER = 10;
-const LOW_BUFFER_WED_SLOTS = [[17,40], [16,30], [20,0]];
-function isLowBufferWedSlot(start, mode){
-  return mode==='mnie' && start.getDay()===3
-    && LOW_BUFFER_WED_SLOTS.some(([h,m]) => start.getHours()===h && start.getMinutes()===m);
+   domyślnego bufora na dojazd — to lekcje u mnie, ciasno upakowane między
+   innymi zajęciami: 17:40–18:40 (poza standardową siatką co pół godziny,
+   10 min bufora) i 16:30–17:30 (wolne co drugi tydzień, 10 min bufora)
+   mają zwykle krótką, ale niezerową przerwę przed/po. 20:00–21:00 (wolne
+   zawsze) sąsiaduje z poprzednią lekcją "u mnie" bez żadnej przerwy —
+   kończy się ona dokładnie o 20:00 — więc tu bufor to 0 minut (lekcje
+   bezpośrednio po sobie u tego samego nauczyciela nie są problemem).
+   Używane zarówno przy budowaniu listy terminów, jak i przy ostatecznej
+   walidacji rezerwacji, żeby obie ścieżki się zgadzały. */
+const LOW_BUFFER_WED_SLOTS = [[17,40,10], [16,30,10], [20,0,0]];
+function findLowBufferWedSlot(start, mode){
+  if(mode!=='mnie' || start.getDay()!==3) return null;
+  return LOW_BUFFER_WED_SLOTS.find(([h,m]) => start.getHours()===h && start.getMinutes()===m) || null;
 }
-function isLowBufferWedSlotValid(start, end, busy){
+function isLowBufferWedSlot(start, mode){
+  return findLowBufferWedSlot(start, mode) !== null;
+}
+function isLowBufferWedSlotValid(start, end, busy, mode){
+  const slot = findLowBufferWedSlot(start, mode || 'mnie');
+  const buffer = slot ? slot[2] : 10;
   return !busy.some(iv=>{
-    const bufStart = new Date(iv.start.getTime() - EXTRA_WED_BUFFER*60000);
-    const bufEnd = new Date(iv.end.getTime() + EXTRA_WED_BUFFER*60000);
+    const bufStart = new Date(iv.start.getTime() - buffer*60000);
+    const bufEnd = new Date(iv.end.getTime() + buffer*60000);
     return start < bufEnd && end > bufStart;
   });
 }
