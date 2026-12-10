@@ -114,9 +114,15 @@ function updateSelfCheckVisibility(){
 function handleSelfCheck(correct){
   if(mode==='reveal'&&!selfCheckActive)return;
   cnt++;document.getElementById('sCnt').textContent=cnt;
-  if(correct){ok++;if(document.getElementById('toggleFeedbackSound').checked)playPyk(true);flyNotesFromCanvas(EMOJIS_GOOD[emojiGoodIdx]);document.getElementById('scGood').textContent=nextEmojiGood();if(kidMode)spawnKidFlower();}
+  if(correct){ok++;if(document.getElementById('toggleFeedbackSound').checked)playPyk(true);flyNotesFromCanvas(EMOJIS_GOOD[emojiGoodIdx]);document.getElementById('scGood').textContent=nextEmojiGood();if(kidMode)spawnKidFlower(notes.length);}
   else{if(document.getElementById('toggleFeedbackSound').checked)playPyk(false);flyNotesFromCanvas(EMOJIS_BAD[emojiBadIdx]);document.getElementById('scBad').textContent=nextEmojiBad();}
-  updScore();go();
+  updScore();
+  if(correct&&kidMode){
+    selfCheckActive=false;updateSelfCheckVisibility();
+    setTimeout(go,1000);
+  }else{
+    go();
+  }
 }
 function nextEmojiGood(){emojiGoodIdx=(emojiGoodIdx+1)%EMOJIS_GOOD.length;return EMOJIS_GOOD[emojiGoodIdx];}
 function nextEmojiBad(){emojiBadIdx=(emojiBadIdx+1)%EMOJIS_BAD.length;return EMOJIS_BAD[emojiBadIdx];}
@@ -183,7 +189,7 @@ function handleChoice(chosen,correct){
 /* ── Mikrofon – sukces ── */
 function allGood(){
   ok++;cnt++;document.getElementById('sCnt').textContent=cnt;updScore();cooldown=true;
-  if(kidMode)spawnKidFlower();
+  if(kidMode)spawnKidFlower(notes.length);
   document.getElementById('okMsg').textContent='✓ Brawo! Zagrano poprawnie!';document.getElementById('okMsg').classList.add('show');
   resetTimer();setTimeout(()=>{document.getElementById('okMsg').classList.remove('show');go();},1500);
 }

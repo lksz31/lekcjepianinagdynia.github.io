@@ -91,10 +91,6 @@ function bloomFlower(bg, flower, pos, size, rot, swayDelay) {
 
   bg.appendChild(img);
 
-  /* Zapisz pozycję + rozmiar do kolizji */
-  placedFlowerPositions.push({ x: pos.cx, y: pos.cy, size });
-  if (placedFlowerPositions.length > MAX_FLOWERS) placedFlowerPositions.shift();
-
   img.addEventListener('animationend', () => {
     img.style.opacity = '0.88';
     img.style.transform = 'rotate(' + rot + 'deg) scale(1)';
@@ -104,10 +100,16 @@ function bloomFlower(bg, flower, pos, size, rot, swayDelay) {
 }
 
 /* ─────────────────────────────────────
-   spawnKidFlower – uruchom całą sekwencję
+   spawnKidFlower – uruchom tyle pszczółek/kwiatków, ile nut
+   właśnie odgadnięto naraz (count, domyślnie 1)
    ───────────────────────────────────── */
-function spawnKidFlower() {
+function spawnKidFlower(count) {
   if (!kidMode) return;
+  const n = Math.max(1, count || 1);
+  for (let i = 0; i < n; i++) _spawnOneBeeFlower();
+}
+
+function _spawnOneBeeFlower() {
   const bg = document.getElementById('kid-flowers-bg');
   if (!bg) return;
   if (bg.childElementCount >= MAX_FLOWERS) bg.removeChild(bg.firstChild);
@@ -117,6 +119,11 @@ function spawnKidFlower() {
   const rot     = (Math.random() - 0.5) * 28;
   const swayDel = (Math.random() * 3).toFixed(2) + 's';
   const pos     = getFlowerPos(size);
+
+  /* Zarezerwuj pozycję od razu (przed dotarciem pszczółki), żeby
+     kolejne pszczółki z tej samej paczki nie wybierały tego miejsca */
+  placedFlowerPositions.push({ x: pos.cx, y: pos.cy, size });
+  if (placedFlowerPositions.length > MAX_FLOWERS) placedFlowerPositions.shift();
 
   /* Pszczółka leci Z ZEWNĄTRZ względem krawędzi docelowej:
      kwiat po lewej/górze → pszcz. wlatuje z prawej (fromRight=true)
@@ -135,6 +142,8 @@ function spawnKidFlower() {
 function setKidMode(on) {
   kidMode = on;
   document.body.classList.toggle('kid-mode', on);
+  const rowMeadow = document.getElementById('row-meadow-view');
+  if (rowMeadow) rowMeadow.style.display = on ? 'flex' : 'none';
   if (on) {
     if (!_beeAnimFrame) _beeAnimate();
   } else {
@@ -145,7 +154,15 @@ function setKidMode(on) {
     const bg = document.getElementById('kid-flowers-bg');
     if (bg) bg.innerHTML = '';
     placedFlowerPositions = [];
+    if (typeof window.clearKidBees === 'function') window.clearKidBees();
+    document.body.classList.remove('meadow-view');
   }
+}
+
+/* ── „Zobacz swoją łąkę" – chowa pięciolinię i panel, odkrywa łąkę ── */
+function toggleMeadowView() {
+  if (!kidMode) return;
+  document.body.classList.toggle('meadow-view');
 }
 
 /* Pulsowanie pszczółki na pięciolinii */
@@ -164,7 +181,8 @@ function _beeAnimate() {
 (function () {
   const canvas = document.getElementById('kid-anim-canvas');
   const ctx    = canvas.getContext('2d');
-  let animId   = null;
+  let loopId     = null;
+  let activeBees = [];   /* kilka pszczółek może latać naraz */
 
   function resize() {
     canvas.width  = window.innerWidth;
@@ -173,45 +191,57 @@ function _beeAnimate() {
   window.addEventListener('resize', resize);
   resize();
 
+  /* Jedna wspólna pętla rysująca wszystkie aktywne pszczółki naraz */
+  function ensureLoop() {
+    if (loopId) return;
+    function frame() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      activeBees = activeBees.filter(bee => bee.step());
+      loopId = activeBees.length > 0 ? requestAnimationFrame(frame) : null;
+    }
+    loopId = requestAnimationFrame(frame);
+  }
+
+  function clearAllBees() {
+    activeBees = [];
+    if (loopId) { cancelAnimationFrame(loopId); loopId = null; }
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+
   /* ── BŁĘDNA ODPOWIEDŹ: szybki przelot przez ekran ── */
   function runBeeAnim(isCorrect) {
     if (!kidMode) return;
-    if (animId) { cancelAnimationFrame(animId); animId = null; ctx.clearRect(0,0,canvas.width,canvas.height); }
     resize();
     const W = canvas.width, H = canvas.height;
     const BS = 80;
-    let t = 0;
     const TOTAL = 80;
+    let t = 0;
 
-    function draw() {
-      ctx.clearRect(0, 0, W, H);
-      const p   = t / TOTAL;
-      const beeX = W * 0.5 + p * (W + BS * 2);
-      const beeY = H * 0.5 + Math.sin(p * Math.PI) * (-50);
-      if (BEE_IMG.complete && BEE_IMG.naturalWidth > 0) {
-        ctx.save(); ctx.translate(beeX, beeY); ctx.scale(1, 1);
-        ctx.drawImage(BEE_IMG, -BS/2, -BS/2, BS,
-          Math.round(BS * BEE_IMG.naturalHeight / Math.max(BEE_IMG.naturalWidth, 1)));
-        ctx.restore();
+    activeBees.push({
+      step() {
+        const p    = t / TOTAL;
+        const beeX = W * 0.5 + p * (W + BS * 2);
+        const beeY = H * 0.5 + Math.sin(p * Math.PI) * (-50);
+        if (BEE_IMG.complete && BEE_IMG.naturalWidth > 0) {
+          ctx.save(); ctx.translate(beeX, beeY); ctx.scale(1, 1);
+          ctx.drawImage(BEE_IMG, -BS/2, -BS/2, BS,
+            Math.round(BS * BEE_IMG.naturalHeight / Math.max(BEE_IMG.naturalWidth, 1)));
+          ctx.restore();
+        }
+        t++;
+        return t <= TOTAL;
       }
-      t++;
-      if (t <= TOTAL) animId = requestAnimationFrame(draw);
-      else { ctx.clearRect(0,0,W,H); animId = null; }
-    }
-    animId = requestAnimationFrame(draw);
+    });
+    ensureLoop();
   }
 
   /* ── POPRAWNA ODPOWIEDŹ: pszczółka leci WOLNO do kwiatu ──
      Wlatuje z przeciwnej strony niż kwiat, leci bezierową
      krzywą do pozycji kwiatu, na chwilę zatrzymuje się,
-     po czym szybko wylatuje (i wtedy wywołuje onArrived).   */
+     po czym szybko wylatuje (i wtedy wywołuje onArrived).
+     Kilka pszczółek może robić to naraz (np. przy wielu nutach). */
   function runBeeToFlower(flowerCX, flowerCY, fromRight, onArrived) {
     if (!kidMode) { setTimeout(onArrived, 0); return; }
-    if (animId) {
-      /* pszczółka zajęta – kwiatek pojawia się natychmiast */
-      setTimeout(onArrived, 0);
-      return;
-    }
     resize();
     const W  = canvas.width, H = canvas.height;
     const BS = 90;  /* rozmiar pszczółki na canvasie */
@@ -237,56 +267,54 @@ function _beeAnimate() {
 
     let t = 0, arrived = false;
 
-    function draw() {
-      ctx.clearRect(0, 0, W, H);
-      let bx, by;
+    activeBees.push({
+      step() {
+        let bx, by;
 
-      if (t <= ARRIVE) {
-        /* Faza 1: powolny lot krzywą do kwiatu */
-        const p = t / ARRIVE;
-        const e = p < 0.5 ? 2*p*p : 1 - Math.pow(-2*p+2, 2) / 2; /* ease-in-out */
-        bx = (1-e)*(1-e)*startX + 2*(1-e)*e*ctrlX + e*e*flowerCX;
-        by = (1-e)*(1-e)*startY + 2*(1-e)*e*ctrlY + e*e*flowerCY;
+        if (t <= ARRIVE) {
+          /* Faza 1: powolny lot krzywą do kwiatu */
+          const p = t / ARRIVE;
+          const e = p < 0.5 ? 2*p*p : 1 - Math.pow(-2*p+2, 2) / 2; /* ease-in-out */
+          bx = (1-e)*(1-e)*startX + 2*(1-e)*e*ctrlX + e*e*flowerCX;
+          by = (1-e)*(1-e)*startY + 2*(1-e)*e*ctrlY + e*e*flowerCY;
 
-      } else if (t <= ARRIVE + HOVER) {
-        /* Faza 2: unoszenie przy kwiatu (drobne wibrowanie) */
-        const phase = (t - ARRIVE) / HOVER;
-        bx = flowerCX + Math.sin(phase * Math.PI * 4) * 5;
-        by = flowerCY + Math.sin(phase * Math.PI * 6) * 4;
+        } else if (t <= ARRIVE + HOVER) {
+          /* Faza 2: unoszenie przy kwiatu (drobne wibrowanie) */
+          const phase = (t - ARRIVE) / HOVER;
+          bx = flowerCX + Math.sin(phase * Math.PI * 4) * 5;
+          by = flowerCY + Math.sin(phase * Math.PI * 6) * 4;
 
-      } else {
-        /* Faza 3: szybkie odlecenie + trigger kwiatu */
-        const p  = (t - ARRIVE - HOVER) / DEPART;
-        const e2 = p * p;              /* ease-in: przyspiesza */
-        bx = flowerCX + (exitX - flowerCX) * e2;
-        by = flowerCY;
+        } else {
+          /* Faza 3: szybkie odlecenie + trigger kwiatu */
+          const p  = (t - ARRIVE - HOVER) / DEPART;
+          const e2 = p * p;              /* ease-in: przyspiesza */
+          bx = flowerCX + (exitX - flowerCX) * e2;
+          by = flowerCY;
 
-        if (!arrived && p >= 0.12) {
-          arrived = true;
-          onArrived();              /* kwiatek wyrasta gdy pszcz. odlatuje */
+          if (!arrived && p >= 0.12) {
+            arrived = true;
+            onArrived();              /* kwiatek wyrasta gdy pszcz. odlatuje */
+          }
         }
-      }
 
-      if (BEE_IMG.complete && BEE_IMG.naturalWidth > 0) {
-        ctx.save(); ctx.translate(bx, by); ctx.scale(scaleX, 1);
-        ctx.drawImage(BEE_IMG, -BS/2, -BS/2, BS,
-          Math.round(BS * BEE_IMG.naturalHeight / Math.max(BEE_IMG.naturalWidth, 1)));
-        ctx.restore();
-      }
+        if (BEE_IMG.complete && BEE_IMG.naturalWidth > 0) {
+          ctx.save(); ctx.translate(bx, by); ctx.scale(scaleX, 1);
+          ctx.drawImage(BEE_IMG, -BS/2, -BS/2, BS,
+            Math.round(BS * BEE_IMG.naturalHeight / Math.max(BEE_IMG.naturalWidth, 1)));
+          ctx.restore();
+        }
 
-      t++;
-      if (t <= TOTAL) {
-        animId = requestAnimationFrame(draw);
-      } else {
-        ctx.clearRect(0, 0, W, H);
-        animId = null;
+        t++;
+        if (t <= TOTAL) return true;
         if (!arrived) onArrived();   /* fallback */
+        return false;
       }
-    }
-    animId = requestAnimationFrame(draw);
+    });
+    ensureLoop();
   }
 
-  /* Eksportuj obie funkcje globalnie */
+  /* Eksportuj funkcje globalnie */
   window.runBeeAnim     = runBeeAnim;
   window.runBeeToFlower = runBeeToFlower;
+  window.clearKidBees   = clearAllBees;
 })();
