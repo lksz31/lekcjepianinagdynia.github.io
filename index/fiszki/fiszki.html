@@ -49,6 +49,8 @@
 
 <div id="kid-anim-overlay"><canvas id="kid-anim-canvas"></canvas></div>
 
+<button class="meadow-return-btn" id="meadowReturnBtn" onclick="toggleMeadowView()">🎼 Wróć do nut</button>
+
 <nav class="site-nav">
   <a href="/index.html">Strona główna</a>
   <a href="/index/lekcje/dzieci.html">Dla dzieci</a>
@@ -151,6 +153,12 @@
           <span class="toggle-slider"></span>
         </label>
         <span class="toggle-lbl">🐝 Tryb dziecięcy (pszczółka zamiast nuty)</span>
+      </div>
+    </div>
+    <div class="ctrl-row" id="row-meadow-view" style="display:none;">
+      <span class="ctrl-lbl"></span>
+      <div class="toggle-row">
+        <button class="meadow-view-btn" id="meadowViewBtn" onclick="toggleMeadowView()">🌼 Zobacz swoją łąkę</button>
       </div>
     </div>
     <div class="ctrl-row" id="row-sound-toggles">
