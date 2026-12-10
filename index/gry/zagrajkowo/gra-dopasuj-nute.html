@@ -84,12 +84,23 @@
   .feedback-msg.ok{color:var(--green);}
   .feedback-msg.bad{color:var(--red);}
 
-  .win-overlay{position:fixed;inset:0;background:rgba(30,58,138,0.92);display:none;align-items:center;justify-content:center;z-index:999;flex-direction:column;gap:16px;text-align:center;padding:20px;}
+  .win-overlay{position:fixed;inset:0;background:rgba(30,58,138,0.92);display:none;align-items:center;justify-content:center;z-index:999;flex-direction:column;gap:20px;text-align:center;padding:20px;}
   .win-overlay.show{display:flex;}
+  /* Treść wyniku jest klikalna osobno od przycisku reset — kliknięcie w nią
+     tylko zamyka overlay (bez restartu), żeby dziecko mogło zobaczyć
+     posprzątaną łąkę pod spodem, zanim zdecyduje się zacząć od nowa. */
+  .win-content{display:flex;flex-direction:column;align-items:center;gap:16px;cursor:pointer;}
   .win-overlay h2{color:var(--gold);font-family:'Playfair Display',serif;font-size:2rem;margin:0;}
   .win-overlay p{color:white;font-size:1.05rem;margin:0;}
   .win-overlay img{width:min(70vw,280px);border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,0.3);}
+  .win-hint{color:rgba(255,255,255,0.75);font-size:0.78rem;margin:0;}
   .win-btn{background:var(--gold);color:#1a1a2e;border:none;padding:14px 32px;border-radius:50px;font-weight:800;font-size:0.95rem;cursor:pointer;}
+
+  /* Pełnoekranowe ściemnienie na reset łąki — ciemnieje, treść łąki
+     odświeża się "pod spodem" w pełnej ciemności, potem rozjaśnia się z
+     powrotem na już pełną śmieci łąkę (patrz resetMeadowWithFade). */
+  .reset-fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:1000;transition:opacity 0.6s ease;}
+  .reset-fade.show{opacity:1;}
 
   @media(max-width:420px){
     .letters-row{bottom:2%;gap:1.1%;}
@@ -165,12 +176,17 @@
 </div>
 
 <div class="win-overlay" id="winOverlay">
-  <div style="font-size:3.5rem;">🏆</div>
-  <h2>Łąka jest czysta!</h2>
-  <p id="winText"></p>
-  <img src="/index/gry/zagrajkowo/dopasuj-nutki-do-literki/grafiki/slodkie-zwierzeta.webp" alt="Słodkie zwierzątka">
-  <button class="win-btn" onclick="restartGame()">Zagraj jeszcze raz</button>
+  <div class="win-content" onclick="dismissWin()">
+    <div style="font-size:3.5rem;">🏆</div>
+    <h2>Łąka jest czysta!</h2>
+    <p id="winText"></p>
+    <img src="/index/gry/zagrajkowo/dopasuj-nutki-do-literki/grafiki/slodkie-zwierzeta.webp" alt="Słodkie zwierzątka">
+    <p class="win-hint">👆 Kliknij, żeby zobaczyć posprzątaną łąkę</p>
+  </div>
+  <button class="win-btn" onclick="resetMeadowWithFade()">🔄 Zresetuj łąkę</button>
 </div>
+
+<div class="reset-fade" id="resetFade"></div>
 
 <script>
 /* ══ Klucz + zakres nut ══
@@ -611,6 +627,29 @@ function showWin(){
   document.getElementById('winText').textContent =
     'Wynik: ' + score + ' / ' + TOTAL_LITTER + ' — cała łąka jest czysta!';
   document.getElementById('winOverlay').classList.add('show');
+}
+
+/* Samo zamknięcie overlayu wygranej, BEZ restartu — żeby dziecko mogło
+   zobaczyć posprzątaną (już pustą z śmieci) łąkę pod spodem, zamiast od
+   razu zaczynać od nowa. */
+function dismissWin(){
+  document.getElementById('winOverlay').classList.remove('show');
+}
+
+/* Reset łąki z przejściem: ekran ciemnieje, treść łąki odświeża się "pod
+   spodem" w pełnej ciemności (restartGame odbudowuje śmieci błyskawicznie,
+   ale nikt tego nie widzi), a potem ekran rozjaśnia się z powrotem już na
+   łąkę pełną śmieci — zamiast zwykłego, natychmiastowego cięcia. */
+function resetMeadowWithFade(){
+  const fade = document.getElementById('resetFade');
+  document.getElementById('winOverlay').classList.remove('show');
+  fade.classList.add('show');
+  setTimeout(function(){
+    restartGame();
+    setTimeout(function(){
+      fade.classList.remove('show');
+    }, 500);
+  }, 650);
 }
 
 function restartGame(){
