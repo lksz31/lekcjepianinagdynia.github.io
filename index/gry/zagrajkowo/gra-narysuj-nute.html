@@ -182,15 +182,17 @@ function durIcon(durId){
 
 function restIcon(){
   const c = '#8a6d1a';
-  const inner = '<path d="M13 6 L22 14 L9 20 L22 27 L11 36" fill="none" stroke="'+c+'" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>';
+  const inner = '<path d="M15 6 L18 11 L12 16 L18 21 C12 23,8 26,9 31 C10 36,15 37,17 33" fill="none" stroke="'+c+'" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>';
   return '<svg viewBox="0 0 30 40">'+inner+'</svg>';
 }
 
 function restSVGAt(cx){
   const c = '#8a6d1a';
   const cy = STAFF_TOP + 2*SG;
-  const pts = [[cx-2,cy-17],[cx+7,cy-9],[cx-6,cy-2],[cx+7,cy+7],[cx-3,cy+17]];
-  const d = 'M '+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L ');
+  const pts = [[cx,cy-15.5],[cx+3,cy-10.5],[cx-3,cy-5.5],[cx+3,cy-0.5]];
+  const d = 'M '+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L ')
+    +' C '+(cx-3).toFixed(1)+' '+(cy+1.5).toFixed(1)+','+(cx-7).toFixed(1)+' '+(cy+4.5).toFixed(1)+','+(cx-6).toFixed(1)+' '+(cy+9.5).toFixed(1)
+    +' C '+(cx-5).toFixed(1)+' '+(cy+14.5).toFixed(1)+','+cx.toFixed(1)+' '+(cy+15.5).toFixed(1)+','+(cx+2).toFixed(1)+' '+(cy+11.5).toFixed(1);
   return '<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>';
 }
 
