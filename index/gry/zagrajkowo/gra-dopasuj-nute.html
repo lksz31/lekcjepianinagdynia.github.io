@@ -96,11 +96,39 @@
   .win-hint{color:rgba(255,255,255,0.75);font-size:0.78rem;margin:0;}
   .win-btn{background:var(--gold);color:#1a1a2e;border:none;padding:14px 32px;border-radius:50px;font-weight:800;font-size:0.95rem;cursor:pointer;}
 
-  /* Pełnoekranowe ściemnienie na reset łąki — ciemnieje, treść łąki
-     odświeża się "pod spodem" w pełnej ciemności, potem rozjaśnia się z
-     powrotem na już pełną śmieci łąkę (patrz resetMeadowWithFade). */
-  .reset-fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:1000;transition:opacity 0.6s ease;}
-  .reset-fade.show{opacity:1;}
+  /* "Przewiń czas" — słońce i księżyc przelatują po niebie, a ekran
+     ciemnieje (noc) i znów jaśnieje (świt) adekwatnie do tego, które
+     ciało niebieskie jest akurat na ekranie. Dokładnie w najciemniejszym
+     momencie restartGame() bezgłośnie odbudowuje śmieci "pod spodem"
+     (patrz resetMeadowWithFade) — gdy świt rozjaśni scenę, łąka jest już
+     z powrotem pełna śmieci. */
+  .sky-transit{position:fixed;inset:0;z-index:1000;pointer-events:none;overflow:hidden;}
+  .sky-dark-overlay{position:absolute;inset:0;background:linear-gradient(180deg,#0b1030 0%,#1b2a52 55%,#2a3a66 100%);opacity:0;}
+  .sky-transit.run .sky-dark-overlay{animation:skyDarken 2.6s ease-in-out forwards;}
+  @keyframes skyDarken{
+    0%,18%{opacity:0;}
+    40%,60%{opacity:0.88;}
+    82%,100%{opacity:0;}
+  }
+  .sky-body{position:absolute;top:38%;left:-10%;opacity:0;font-size:clamp(2rem,6vw,3.2rem);transform:translate(-50%,-50%);}
+  .sky-sun{filter:drop-shadow(0 0 14px rgba(255,210,110,0.7));}
+  .sky-moon{filter:drop-shadow(0 0 14px rgba(180,195,255,0.7));}
+  .sky-transit.run .sky-sun{animation:sunPass 2.6s ease-in-out forwards;}
+  .sky-transit.run .sky-moon{animation:moonPass 2.6s ease-in-out forwards;}
+  @keyframes sunPass{
+    0%{left:10%;top:38%;opacity:1;}
+    16%{left:88%;top:16%;opacity:1;}
+    20%{left:104%;top:16%;opacity:0;}
+    84%{left:-4%;top:16%;opacity:0;}
+    100%{left:10%;top:38%;opacity:1;}
+  }
+  @keyframes moonPass{
+    0%,18%{left:-5%;top:22%;opacity:0;}
+    24%{left:10%;top:38%;opacity:1;}
+    50%{left:50%;top:14%;opacity:1;}
+    76%{left:90%;top:38%;opacity:1;}
+    82%,100%{left:104%;top:38%;opacity:0;}
+  }
 
   @media(max-width:420px){
     .letters-row{bottom:2%;gap:1.1%;}
@@ -183,10 +211,14 @@
     <img src="/index/gry/zagrajkowo/dopasuj-nutki-do-literki/grafiki/slodkie-zwierzeta.webp" alt="Słodkie zwierzątka">
     <p class="win-hint">👆 Kliknij, żeby zobaczyć posprzątaną łąkę</p>
   </div>
-  <button class="win-btn" onclick="resetMeadowWithFade()">🔄 Zresetuj łąkę</button>
+  <button class="win-btn" onclick="resetMeadowWithFade()">⏳ Przewiń czas</button>
 </div>
 
-<div class="reset-fade" id="resetFade"></div>
+<div class="sky-transit" id="skyTransit">
+  <div class="sky-dark-overlay"></div>
+  <div class="sky-body sky-sun">☀️</div>
+  <div class="sky-body sky-moon">🌙</div>
+</div>
 
 <script>
 /* ══ Klucz + zakres nut ══
@@ -636,20 +668,21 @@ function dismissWin(){
   document.getElementById('winOverlay').classList.remove('show');
 }
 
-/* Reset łąki z przejściem: ekran ciemnieje, treść łąki odświeża się "pod
-   spodem" w pełnej ciemności (restartGame odbudowuje śmieci błyskawicznie,
-   ale nikt tego nie widzi), a potem ekran rozjaśnia się z powrotem już na
-   łąkę pełną śmieci — zamiast zwykłego, natychmiastowego cięcia. */
+/* "Przewiń czas": słońce przelatuje i znika, zapada noc (ekran ciemnieje),
+   księżyc przelatuje po niebie, a dokładnie w najciemniejszym momencie
+   restartGame() bezgłośnie odbudowuje śmieci "pod spodem" (nikt tego nie
+   widzi) — potem świta, słońce wraca, a łąka jest już z powrotem pełna
+   nawianych śmieci. */
 function resetMeadowWithFade(){
-  const fade = document.getElementById('resetFade');
   document.getElementById('winOverlay').classList.remove('show');
-  fade.classList.add('show');
+  const sky = document.getElementById('skyTransit');
+  sky.classList.add('run');
   setTimeout(function(){
     restartGame();
-    setTimeout(function(){
-      fade.classList.remove('show');
-    }, 500);
-  }, 650);
+  }, 1250);
+  setTimeout(function(){
+    sky.classList.remove('run');
+  }, 2650);
 }
 
 function restartGame(){
