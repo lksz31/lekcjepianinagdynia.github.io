@@ -157,7 +157,7 @@
 
   <div class="clef-toggle" id="swapHintToggle">
     <button type="button" class="clef-btn active" data-hint="off" onclick="setSwapHint(false)">Bez podpowiedzi</button>
-    <button type="button" class="clef-btn" data-hint="on" onclick="setSwapHint(true)">💡 Pokaż, który kafelek pierwszy</button>
+    <button type="button" class="clef-btn" data-hint="on" onclick="setSwapHint(true)">💡 Wybrane kafelki</button>
   </div>
 
   <p class="instructions" id="instrText"></p>
@@ -237,12 +237,32 @@ const ANCHOR_IDX = 3;
 let anchorSolved = false;
 
 /* ── Opcjonalna podpowiedź w trybie "Zamień miejscami": sam wizualny
-   hint (bez blokady, bez kary) — 4. kafelek jest podświetlony na złoto,
-   dopóki nie znajdzie się na nim właściwa litera. Domyślnie wyłączona,
-   włącza/wyłącza osobny przełącznik widoczny tylko w tym trybie. */
+   hint (bez blokady, bez kary) — losowanie wybiera kilka kafelków
+   ("wybrane kafelki"), a podświetlony na złoto jest zawsze PIERWSZY
+   z nich (licząc od lewej), który nie ma jeszcze właściwej litery.
+   Gdy gracz poprawnie go ułoży, podświetlenie przeskakuje do kolejnego
+   wybranego kafelka — trzeba je więc uzupełnić po kolei. Domyślnie
+   wyłączona, włącza/wyłącza osobny przełącznik widoczny tylko w tym
+   trybie; nowy zestaw kafelków losuje się przy każdym włączeniu
+   i restarcie gry. */
 let swapHintEnabled = false;
+const HINT_COUNT = 3;
+let hintIndices = [];
+function pickHintIndices(){
+  const idxs = LETTERS.map(function(_,i){ return i; });
+  hintIndices = shuffled(idxs).slice(0, Math.min(HINT_COUNT, idxs.length)).sort(function(a,b){ return a-b; });
+}
+function currentHintIdx(){
+  if(!swapHintEnabled) return -1;
+  for(let k=0;k<hintIndices.length;k++){
+    const idx = hintIndices[k];
+    if(slotLetters[idx] !== TARGET[idx]) return idx;
+  }
+  return -1;
+}
 function setSwapHint(on){
   swapHintEnabled = on;
+  if(on) pickHintIndices();
   document.querySelectorAll('#swapHintToggle .clef-btn').forEach(function(b){
     b.classList.toggle('active', (b.dataset.hint==='on') === on);
   });
@@ -356,10 +376,11 @@ function noteIconSVG(letter, W, H, sg, staffTop, clefKey){
 function renderPath(){
   const row = document.getElementById('pathRow');
   let html = '<div class="dog-marker" id="dogMarker" style="left:'+START_POS.left+'%;top:'+START_POS.top+'%;"><img id="dogImg" src="'+DOG_DIR+'pies-skok-4.webp" alt="piesek"></div>';
+  const activeHintIdx = (gameMode==='swap') ? currentHintIdx() : -1;
   slotLetters.forEach((letter, i) => {
     const wp = PATH_WAYPOINTS[i];
     const inner = gameMode==='staff' ? noteIconSVG(letter,52,52,7.6,6,slotClefs[i]) : '<span class="s-letter">'+letter+'</span>';
-    const hintCls = (gameMode==='swap' && swapHintEnabled && i===ANCHOR_IDX && slotLetters[ANCHOR_IDX]!==TARGET[ANCHOR_IDX]) ? ' anchor' : '';
+    const hintCls = (i===activeHintIdx) ? ' anchor' : '';
     html += '<div class="stone'+hintCls+'" data-idx="'+i+'" style="left:'+wp.left+'%;top:'+wp.top+'%;">'+inner+'</div>';
   });
   html += '<div class="stone doghouse-slot" style="left:'+DOGHOUSE_POS.left+'%;top:'+DOGHOUSE_POS.top+'%;"></div>';
@@ -832,6 +853,7 @@ function restartGame(){
     TARGET = LETTERS.slice();
     do{ slotLetters = shuffled(LETTERS); }while(slotLetters.every((l,i)=>l===TARGET[i]));
     slotClefs = clefsForPath();
+    if(gameMode==='swap' && swapHintEnabled) pickHintIndices();
     updateDirectionBadge();
     renderPath();
   }
