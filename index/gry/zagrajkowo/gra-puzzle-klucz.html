@@ -129,8 +129,8 @@
     <div class="memory-settings-group">
       <span class="memory-settings-label">Zakres nut</span>
       <div class="range-btn-row" id="rangeBtnRow">
-        <button type="button" class="range-btn" data-range="narrow" onclick="setRangeMode('narrow')">c – h¹</button>
-        <button type="button" class="range-btn" data-range="wide" onclick="setRangeMode('wide')">C – h²</button>
+        <button type="button" class="range-btn" data-range="narrow" onclick="setRangeMode('narrow')"></button>
+        <button type="button" class="range-btn" data-range="wide" onclick="setRangeMode('wide')"></button>
       </div>
     </div>
   </div>
@@ -169,25 +169,100 @@ const CLEF_CONFIG = {
 };
 const LETTERS_ORDER = ['C','D','E','F','G','A','H'];
 const STAFF_VB_W = 125, STAFF_VB_H = 96, SG = 13, STAFF_TOP = 24, NOTE_X = 100;
-const RANGE_PRESETS = {
-  narrow: {min:-1, max:0},
-  wide: {min:-2, max:1}
+const ROUND_PAIR_COUNT = 7;
+
+/* ══ Zakresy nut — osobne dla każdego klucza, dokładnie takie, jakie
+   są dla niego naturalne (stąd różne granice dla wiolinowego i basowego).
+   Każdy zakres to CIĄGŁY odcinek wysokości dźwięku (nie całe oktawy) —
+   "od X do Y" włącznie, policzony jako indeks na osi wysokości (7 liter
+   na oktawę). Z tej puli losuje się za każdym razem 7 różnych nut. */
+const POOL_BOUNDS = {
+  treble: {
+    narrow: {start:['A',-1], end:['H',0]},
+    wide:   {start:['A',-1], end:['C',2]}
+  },
+  bass: {
+    narrow: {start:['C',-1], end:['F',0]},
+    wide:   {start:['C',-2], end:['F',0]}
+  }
 };
 
 function noteLabel(letter, octaveIdx){
-  if(octaveIdx === -2) return letter.toUpperCase();
+  if(octaveIdx <= -2) return letter.toUpperCase();
   if(octaveIdx === -1) return letter.toLowerCase();
-  return letter.toLowerCase() + (octaveIdx === 0 ? '¹' : '²');
+  const marks = {0:'¹',1:'²',2:'³',3:'⁴'};
+  return letter.toLowerCase() + (marks[octaveIdx] || '');
 }
 
-/* W trybie "obojętnie" każda oktawa dostaje klucz, w którym naturalnie
-   się ją zapisuje — wielka/mała oktawa w basowym, razkreślna/dwukreślna
+function pitchIndex(letter, octaveIdx){
+  return octaveIdx*7 + LETTERS_ORDER.indexOf(letter);
+}
+
+/* W trybie "obojętnie" każda nuta dostaje klucz, w którym naturalnie
+   się ją zapisuje — wielka/mała oktawa w basowym, razkreślna i wyżej
    w wiolinowym — żeby uniknąć stosu linii dodanych. */
 function clefForOctave(octaveIdx){
   return octaveIdx <= -1 ? 'bass' : 'treble';
 }
-function resolveClef(octaveIdx){
-  return clefMode === 'either' ? clefForOctave(octaveIdx) : clefMode;
+
+function buildClefPool(clefName, rng){
+  const bounds = POOL_BOUNDS[clefName][rng];
+  const startIdx = pitchIndex(bounds.start[0], bounds.start[1]);
+  const endIdx = pitchIndex(bounds.end[0], bounds.end[1]);
+  const minOct = Math.floor(startIdx/7)-1, maxOct = Math.floor(endIdx/7)+1;
+  const pool = [];
+  for(let oct=minOct; oct<=maxOct; oct++){
+    LETTERS_ORDER.forEach(function(letter, li){
+      const pIdx = oct*7+li;
+      if(pIdx>=startIdx && pIdx<=endIdx){
+        pool.push({letter:letter, octaveIdx:oct, pitchIdx:pIdx, label:noteLabel(letter,oct)});
+      }
+    });
+  }
+  pool.sort(function(a,b){ return a.pitchIdx-b.pitchIdx; });
+  return pool;
+}
+
+/* Zakres w trybie "obojętnie" to suma zakresów obu kluczy dla wybranej
+   szerokości — każda nuta trafia do klucza, w którym się ją naturalnie
+   zapisuje (patrz clefForOctave). */
+function buildActivePool(){
+  if(clefMode === 'either'){
+    const merged = {};
+    buildClefPool('treble', rangeMode).concat(buildClefPool('bass', rangeMode)).forEach(function(n){
+      merged[n.pitchIdx] = {letter:n.letter, octaveIdx:n.octaveIdx, pitchIdx:n.pitchIdx, label:n.label};
+    });
+    const list = Object.keys(merged).map(function(k){ return merged[k]; });
+    list.forEach(function(n){ n.clef = clefForOctave(n.octaveIdx); });
+    list.sort(function(a,b){ return a.pitchIdx-b.pitchIdx; });
+    return list;
+  }
+  const pool = buildClefPool(clefMode, rangeMode);
+  pool.forEach(function(n){ n.clef = clefMode; });
+  return pool;
+}
+
+/* Etykieta zakresu na przycisku — zależna od wybranego klucza, bo każdy
+   klucz ma inne granice; w trybie "obojętnie" pokazuje sumę zakresów
+   obu kluczy (od najniższej do najwyższej nuty spośród obu). */
+function rangeLabelFor(clefName, rng){
+  if(clefName === 'either'){
+    const treble = POOL_BOUNDS.treble[rng], bass = POOL_BOUNDS.bass[rng];
+    const startIdxT = pitchIndex(treble.start[0], treble.start[1]);
+    const startIdxB = pitchIndex(bass.start[0], bass.start[1]);
+    const endIdxT = pitchIndex(treble.end[0], treble.end[1]);
+    const endIdxB = pitchIndex(bass.end[0], bass.end[1]);
+    const startBounds = startIdxB <= startIdxT ? bass.start : treble.start;
+    const endBounds = endIdxT >= endIdxB ? treble.end : bass.end;
+    return noteLabel(startBounds[0], startBounds[1]) + ' – ' + noteLabel(endBounds[0], endBounds[1]);
+  }
+  const b = POOL_BOUNDS[clefName][rng];
+  return noteLabel(b.start[0], b.start[1]) + ' – ' + noteLabel(b.end[0], b.end[1]);
+}
+function updateRangeButtonLabels(){
+  document.querySelectorAll('#rangeBtnRow .range-btn').forEach(function(b){
+    b.textContent = rangeLabelFor(clefMode, b.dataset.range);
+  });
 }
 
 function buildStaffSvg(clefName, letter, octaveIdx){
@@ -242,7 +317,7 @@ let inputLocked = true;
 let openMode = false;
 let clefMode = 'treble';
 let rangeMode = 'narrow';
-let roundOctaveIdx = 0;
+let roundPairCount = ROUND_PAIR_COUNT;
 try{
   const savedClef = localStorage.getItem('memoryClefMode');
   if(savedClef === 'treble' || savedClef === 'bass' || savedClef === 'either') clefMode = savedClef;
@@ -281,6 +356,7 @@ function setClefMode(mode){
   clefMode = mode;
   document.querySelectorAll('#clefBtnRow .clef-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.clef===mode); });
   try{ localStorage.setItem('memoryClefMode', clefMode); }catch(e){}
+  updateRangeButtonLabels();
   restartGame();
 }
 
@@ -296,13 +372,14 @@ function updateMoves(){
 }
 
 function buildDeck(){
-  const preset = RANGE_PRESETS[rangeMode];
-  roundOctaveIdx = preset.min + Math.floor(Math.random()*(preset.max-preset.min+1));
+  const pool = buildActivePool();
+  const sampled = shuffled(pool).slice(0, Math.min(ROUND_PAIR_COUNT, pool.length));
+  roundPairCount = sampled.length;
   const deck = [];
-  LETTERS_ORDER.forEach(function(letter){
-    const label = noteLabel(letter, roundOctaveIdx);
-    deck.push({id: letter+'-letter', pairId: letter, kind: 'letter', label: label});
-    deck.push({id: letter+'-staff', pairId: letter, kind: 'staff', label: label});
+  sampled.forEach(function(note){
+    const key = note.letter+'_'+note.octaveIdx;
+    deck.push({id: key+'-letter', pairId: key, kind: 'letter', label: note.label});
+    deck.push({id: key+'-staff', pairId: key, kind: 'staff', label: note.label, letter: note.letter, octaveIdx: note.octaveIdx, clef: note.clef});
   });
   for(let i=deck.length-1;i>0;i--){
     const j = Math.floor(Math.random()*(i+1));
@@ -311,10 +388,19 @@ function buildDeck(){
   return deck;
 }
 
+function shuffled(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    const tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+  }
+  return a;
+}
+
 function cardContentHtml(card){
   return card.kind === 'letter'
     ? '<span class="card-letter">'+card.label+'</span>'
-    : buildStaffSvg(resolveClef(roundOctaveIdx), card.pairId, roundOctaveIdx);
+    : buildStaffSvg(card.clef, card.letter, card.octaveIdx);
 }
 
 function renderBoard(){
@@ -357,7 +443,7 @@ function onCardClick(id){
           matchedCount++;
           revealedIds = [];
           inputLocked = false;
-          if(matchedCount === LETTERS_ORDER.length) showWin();
+          if(matchedCount === roundPairCount) showWin();
         }, 350);
       }else{
         setTimeout(function(){
@@ -393,7 +479,7 @@ function onCardClick(id){
         matchedCount++;
         revealedIds = [];
         inputLocked = false;
-        if(matchedCount === LETTERS_ORDER.length) showWin();
+        if(matchedCount === roundPairCount) showWin();
       }, 350);
     }else{
       setTimeout(function(){
@@ -407,7 +493,7 @@ function onCardClick(id){
 }
 
 function showWin(){
-  document.getElementById('winText').textContent = 'Znalazłeś/aś wszystkie 7 par w ' + moves + ' ruchach!';
+  document.getElementById('winText').textContent = 'Znalazłeś/aś wszystkie ' + roundPairCount + ' par w ' + moves + ' ruchach!';
   document.getElementById('winOverlay').classList.add('show');
 }
 
@@ -441,6 +527,7 @@ function restartGame(){
 
 document.querySelectorAll('#clefBtnRow .clef-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.clef===clefMode); });
 document.querySelectorAll('#rangeBtnRow .range-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.range===rangeMode); });
+updateRangeButtonLabels();
 restartGame();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6382ff89750343d58cd6eb36d9a66e95"}'></script><!-- End Cloudflare Web Analytics -->
