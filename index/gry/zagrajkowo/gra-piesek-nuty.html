@@ -58,9 +58,7 @@
   .stone.sel{border-color:var(--gold);background:#fffbf0;transform:translate(-50%,-50%) scale(1.1);}
   .stone.dragging{z-index:200;cursor:grabbing;filter:drop-shadow(0 6px 10px rgba(0,0,0,0.3));}
   .stone.correct{background:#f0fdf4;border-color:var(--green);}
-  .stone.locked{opacity:0.45;cursor:not-allowed;}
-  .stone.anchor{border-color:var(--gold);box-shadow:0 0 0 4px rgba(212,175,55,0.35),0 3px 6px rgba(0,0,0,0.25);animation:anchorPulse 1.6s ease-in-out infinite;}
-  @keyframes anchorPulse{0%,100%{box-shadow:0 0 0 4px rgba(212,175,55,0.35),0 3px 6px rgba(0,0,0,0.25);}50%{box-shadow:0 0 0 8px rgba(212,175,55,0.15),0 3px 6px rgba(0,0,0,0.25);}}
+  @keyframes anchorPulse{0%,100%{box-shadow:0 0 0 4px rgba(212,175,55,0.35);}50%{box-shadow:0 0 0 8px rgba(212,175,55,0.15);}}
   .stone .s-letter{font-weight:900;font-size:1.1rem;color:var(--navy);}
   .stone svg{width:100%;height:100%;pointer-events:none;}
   .doghouse-slot{background:transparent;border:none;box-shadow:none;width:64px;height:64px;cursor:default;}
@@ -72,8 +70,13 @@
   .match-slot{position:absolute;transform:translate(-50%,-50%);width:44px;height:52px;border-radius:10px;border:2px dashed rgba(255,255,255,0.8);background:rgba(30,58,138,0.15);display:flex;align-items:center;justify-content:center;}
   .match-slot.hover{border-color:var(--gold);background:rgba(212,175,55,0.25);}
   .match-slot.filled{border-style:solid;background:rgba(30,58,138,0.08);}
-  .match-slot.locked{opacity:0.4;}
   .match-slot.anchor{border-color:var(--gold);border-style:solid;box-shadow:0 0 0 4px rgba(212,175,55,0.35);animation:anchorPulse 1.6s ease-in-out infinite;}
+
+  /* ── Kara za błąd na kotwicy: wszystkie kafelki się przetasowują ── */
+  .shuffle-out .match-tile{animation:shuffleOut 0.4s ease forwards;}
+  .shuffle-in .match-tile{animation:shuffleIn 0.4s ease backwards;}
+  @keyframes shuffleOut{0%{transform:scale(1) rotate(0deg);opacity:1;}100%{transform:scale(0.2) rotate(180deg);opacity:0;}}
+  @keyframes shuffleIn{0%{transform:scale(0.2) rotate(-180deg);opacity:0;}100%{transform:scale(1) rotate(0deg);opacity:1;}}
   /* Kafelki z literami mieszkają w porządnej tacce POD mapą (jak w
      pozostałych grach), nie rozrzucone losowo po całej mapie — łatwiej je
      trafić palcem i nic nie "znika" w tle. Trafiają na mapę dopiero jako
@@ -218,15 +221,14 @@ let nextIndex = 0;
 const direction = 'up';   /* zawsze od najniższej do najwyższej */
 let TARGET = LETTERS.slice();
 
-/* ── Kotwica: w trybach "swap" i "match" trzeba najpierw poprawnie
-   ustawić 4. kafelek (środkową nutę ścieżki / środkową lukę), zanim
-   odblokuje się reszta do swobodnego rozwiązywania. Tryb "staff" ma
-   osobny, nierozwiązany problem, więc celowo go tu pomijamy. */
+/* ── Kotwica: podtryb trybu "match" (Dopasuj litery). 4. luka jest
+   podświetlona na złoto, ale WSZYSTKIE luki są zawsze klikalne/
+   upuszczalne — nic nie jest zablokowane. Gdy gracz pierwszy raz
+   trafi literą w 4. lukę: jeśli poprawna, kotwica znika (koniec
+   sprawdzania); jeśli błędna, wszystkie litery się przetasowują
+   (kara z animacją). Tryby "swap"/"staff" nie mają tej mechaniki. */
 const ANCHOR_IDX = 3;
 let anchorSolved = false;
-function anchorLockActive(){
-  return (gameMode==='swap' || gameMode==='match') && !anchorSolved;
-}
 
 /* ── Licznik ruchów: rośnie z każdym wykonanym ruchem (zamianą /
    upuszczeniem kafelka), a jego wyświetlana cyferka maleje i zmienia
@@ -337,9 +339,7 @@ function renderPath(){
   slotLetters.forEach((letter, i) => {
     const wp = PATH_WAYPOINTS[i];
     const inner = gameMode==='staff' ? noteIconSVG(letter,52,52,7.6,6,slotClefs[i]) : '<span class="s-letter">'+letter+'</span>';
-    const lockCls = (gameMode==='swap' && anchorLockActive() && i!==ANCHOR_IDX) ? ' locked' : '';
-    const anchorCls = (gameMode==='swap' && anchorLockActive() && i===ANCHOR_IDX) ? ' anchor' : '';
-    html += '<div class="stone'+lockCls+anchorCls+'" data-idx="'+i+'" style="left:'+wp.left+'%;top:'+wp.top+'%;">'+inner+'</div>';
+    html += '<div class="stone" data-idx="'+i+'" style="left:'+wp.left+'%;top:'+wp.top+'%;">'+inner+'</div>';
   });
   html += '<div class="stone doghouse-slot" style="left:'+DOGHOUSE_POS.left+'%;top:'+DOGHOUSE_POS.top+'%;"></div>';
   row.innerHTML = html;
@@ -412,7 +412,6 @@ let dragStone = null, dragMoved = false, dragOffX=0, dragOffY=0;
 
 function onStoneDown(e){
   const el = e.currentTarget;
-  if(gameMode==='swap' && anchorLockActive() && parseInt(el.dataset.idx,10)!==ANCHOR_IDX) return;
   e.preventDefault();
   dragStone = el; dragMoved = false;
   const rect = el.getBoundingClientRect();
@@ -458,7 +457,6 @@ function onStoneDown(e){
 
 function handleStoneClick(idx){
   if(selIdx === null){
-    if(gameMode==='swap' && anchorLockActive() && idx!==ANCHOR_IDX) return;
     selIdx = idx;
     renderPath();
     document.querySelector('.stone[data-idx="'+idx+'"]').classList.add('sel');
@@ -472,13 +470,8 @@ function handleStoneClick(idx){
 }
 
 function swapStones(i, j){
-  if(gameMode==='swap' && anchorLockActive() && i!==ANCHOR_IDX && j!==ANCHOR_IDX) return;
   incrementMoves();
   const tmp = slotLetters[i]; slotLetters[i] = slotLetters[j]; slotLetters[j] = tmp;
-  if(gameMode==='swap' && !anchorSolved && slotLetters[ANCHOR_IDX]===TARGET[ANCHOR_IDX]){
-    anchorSolved = true;
-    updateInstructions();
-  }
   renderPath();
   checkSwapWin();
 }
@@ -607,9 +600,8 @@ function renderMatch(){
     slotXs.push(4 + (20+i*stepX)*0.92);
   }
   slotXs.forEach((x,i)=>{
-    const lockCls = (anchorLockActive() && gameMode==='match' && i!==ANCHOR_IDX) ? ' locked' : '';
-    const anchorCls = (anchorLockActive() && gameMode==='match' && i===ANCHOR_IDX) ? ' anchor' : '';
-    html += '<div class="match-slot'+(matchPlaced[i]?' filled':'')+lockCls+anchorCls+'" data-idx="'+i+'" style="left:'+x+'%;top:34%;"></div>';
+    const anchorCls = (gameMode==='match' && !anchorSolved && i===ANCHOR_IDX) ? ' anchor' : '';
+    html += '<div class="match-slot'+(matchPlaced[i]?' filled':'')+anchorCls+'" data-idx="'+i+'" style="left:'+x+'%;top:34%;"></div>';
   });
   row.innerHTML = html;
 
@@ -674,8 +666,7 @@ function onMatchTileDown(e){
     const under = document.elementFromPoint(ev.clientX,ev.clientY);
     el.style.pointerEvents='';
     document.querySelectorAll('.match-slot').forEach(s=>s.classList.remove('hover'));
-    const rawSlot = under && under.closest ? under.closest('.match-slot') : null;
-    const slot = (rawSlot && anchorLockActive() && parseInt(rawSlot.dataset.idx,10)!==ANCHOR_IDX) ? null : rawSlot;
+    const slot = under && under.closest ? under.closest('.match-slot') : null;
     if(slot) slot.classList.add('hover');
   }
   function finish(ev){
@@ -686,31 +677,61 @@ function onMatchTileDown(e){
     el.style.pointerEvents='none';
     const under = document.elementFromPoint(ev.clientX,ev.clientY);
     el.style.pointerEvents='';
-    const rawSlot = under && under.closest ? under.closest('.match-slot') : null;
-    /* Dopóki kotwica (4. luka) nie jest rozwiązana, przyjmujemy upuszczenia
-       tylko do niej — inne luki pozostają zablokowane. */
-    const slot = (rawSlot && anchorLockActive() && parseInt(rawSlot.dataset.idx,10)!==ANCHOR_IDX) ? null : rawSlot;
+    const slot = under && under.closest ? under.closest('.match-slot') : null;
     const tid = parseInt(el.dataset.tid,10);
     if(fromSlotIdx !== null) matchPlaced[fromSlotIdx] = null; /* zabieramy z poprzedniej luki, jeśli tam była */
+    let touchedAnchor = false;
     if(slot){
       const idx = parseInt(slot.dataset.idx,10);
       if(!matchPlaced[idx]){
         matchPlaced[idx] = {letter: el.dataset.letter, oct: parseInt(el.dataset.oct,10)||0, tid: tid};
         incrementMoves();
-        if(gameMode==='match' && !anchorSolved && idx===ANCHOR_IDX){
-          const t = matchTargets[idx];
-          if(matchPlaced[idx].letter===t.letter && matchPlaced[idx].oct===t.oct){
-            anchorSolved = true;
-            updateInstructions();
-          }
-        }
+        if(idx === ANCHOR_IDX) touchedAnchor = true;
+      }
+    }
+    /* Przeciągany kafelek został tymczasowo przeniesiony bezpośrednio pod
+       <body> (żeby mógł swobodnie latać nad całą stroną) — renderMatch()
+       zaraz odtworzy go od nowa we właściwym miejscu (tacka albo luka),
+       więc ten node trzeba usunąć, inaczej zostaje jako niewidoczny
+       "duch" wciąż łapiący kliknięcia/upuszczenia w tym miejscu ekranu. */
+    if(el.parentNode) el.parentNode.removeChild(el);
+
+    /* Sprawdź kotwicę PRZED renderem, żeby jedno odświeżenie DOM od razu
+       pokazało właściwy stan (zniknięcie podświetlenia po rozwiązaniu). */
+    let anchorWrong = false;
+    if(touchedAnchor && gameMode==='match' && !anchorSolved){
+      const t = matchTargets[ANCHOR_IDX], placed = matchPlaced[ANCHOR_IDX];
+      if(placed && placed.letter===t.letter && placed.oct===t.oct){
+        anchorSolved = true;
+      }else{
+        anchorWrong = true;
       }
     }
     renderMatch();
+    if(anchorSolved) updateInstructions();
+    if(anchorWrong) setTimeout(triggerAnchorMistake, 500);
   }
   document.addEventListener('pointermove', move);
   document.addEventListener('pointerup', finish);
   document.addEventListener('pointercancel', finish);
+}
+
+/* ── Pomyłka na kotwicy (4. luce): wszystkie litery się przetasowują ── */
+function triggerAnchorMistake(){
+  const feedback = document.getElementById('feedbackMsg');
+  feedback.textContent = '❌ To nie ta nuta na 4. kafelku! Litery się przetasowały.';
+  feedback.className = 'feedback-msg bad';
+  const row = document.getElementById('pathRow');
+  const tray = document.getElementById('matchTray');
+  row.classList.add('shuffle-out'); tray.classList.add('shuffle-out');
+  setTimeout(()=>{
+    matchPlaced = matchTargets.map(()=>null);
+    matchTileLetters = shuffled(matchTargets);
+    renderMatch();
+    row.classList.remove('shuffle-out'); tray.classList.remove('shuffle-out');
+    row.classList.add('shuffle-in'); tray.classList.add('shuffle-in');
+    setTimeout(()=>{ row.classList.remove('shuffle-in'); tray.classList.remove('shuffle-in'); }, 450);
+  }, 420);
 }
 
 function checkMatch(){
@@ -744,16 +765,12 @@ function updateInstructions(){
   const el = document.getElementById('instrText');
   const bothHint = clefMode==='both' ? ' Pierwsza część dróżki jest w kluczu basowym, a dalsza — w kluczu wiolinowym.' : '';
   if(gameMode==='swap'){
-    if(anchorLockActive()){
-      el.innerHTML = 'Najpierw ustaw <strong>poprawnie 4. kafelek</strong> (podświetlony na złoto) — zamień go z innym, aż znajdzie się na nim właściwa litera. Dopiero potem odblokujesz resztę do przestawiania.';
-    }else{
-      el.innerHTML = 'Zamień miejscami litery <strong>przeciągając</strong> jedną na drugą (albo kliknij pierwszą, potem drugą), aż będą ułożone zgodnie z kierunkiem pokazanym powyżej.';
-    }
+    el.innerHTML = 'Zamień miejscami litery <strong>przeciągając</strong> jedną na drugą (albo kliknij pierwszą, potem drugą), aż będą ułożone zgodnie z kierunkiem pokazanym powyżej.';
   }else if(gameMode==='staff'){
     el.innerHTML = 'Zamień miejscami nutki na pięciolinii, aż będą ułożone zgodnie z kierunkiem pokazanym powyżej.'+bothHint;
   }else{
-    if(anchorLockActive()){
-      el.innerHTML = 'Na pięciolinii są nuty. Najpierw dopasuj poprawną literę do <strong>4. luki</strong> (podświetlonej na złoto) — dopiero potem odblokujesz resztę do uzupełniania w dowolnej kolejności.'+bothHint;
+    if(!anchorSolved){
+      el.innerHTML = 'Na pięciolinii są nuty. <strong>Przeciągnij</strong> dowolne kafelki z literami do odpowiadających im luk — ale uważaj na <strong>4. lukę</strong> (podświetloną na złoto): jeśli trafi do niej zła litera, wszystkie kafelki się przetasują!'+bothHint;
     }else{
       el.innerHTML = 'Na pięciolinii są nuty. <strong>Przeciągnij</strong> kafelki z literami z dołu mapy do odpowiadających im luk, a potem kliknij <strong>Sprawdź</strong>.'+bothHint;
     }
