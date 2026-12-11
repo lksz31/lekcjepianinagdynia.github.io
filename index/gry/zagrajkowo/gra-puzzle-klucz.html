@@ -39,6 +39,14 @@
   .mode-btn{border:none;background:transparent;color:var(--text-mid);font-weight:700;font-size:0.78rem;padding:8px 16px;border-radius:50px;cursor:pointer;font-family:'Poppins',sans-serif;white-space:nowrap;}
   .mode-btn.active{background:var(--navy);color:#fff;}
 
+  .memory-settings{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;max-width:520px;background:var(--card-bg);border:1.5px solid var(--border);border-radius:16px;padding:12px 18px;}
+  .memory-settings-group{display:flex;flex-direction:column;align-items:center;gap:6px;}
+  .memory-settings-label{font-size:0.72rem;font-weight:700;color:var(--text-mid);text-transform:uppercase;letter-spacing:0.03em;}
+  .clef-btn-row,.range-btn-row{display:flex;gap:6px;}
+  .clef-btn,.range-btn{background:var(--bg);border:2px solid var(--border);border-radius:50px;padding:5px 14px;font-size:0.78rem;font-weight:700;color:var(--text);cursor:pointer;transition:0.2s;font-family:'Poppins',sans-serif;}
+  .clef-btn:hover,.range-btn:hover{border-color:var(--gold);}
+  .clef-btn.active,.range-btn.active{background:var(--gold);border-color:var(--gold);color:#1a1a2e;}
+
   .memory-board{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(6px,2vw,10px);max-width:700px;}
 
   .card-slot{perspective:800px;width:clamp(60px,12vw,84px);aspect-ratio:84/100;}
@@ -109,6 +117,24 @@
     <button class="mode-btn" data-mode="open" onclick="setMode('open')">👀 Karty odkryte</button>
   </div>
 
+  <div class="memory-settings">
+    <div class="memory-settings-group">
+      <span class="memory-settings-label">Klucz</span>
+      <div class="clef-btn-row" id="clefBtnRow">
+        <button type="button" class="clef-btn" data-clef="treble" onclick="setClefMode('treble')">Wiolinowy</button>
+        <button type="button" class="clef-btn" data-clef="bass" onclick="setClefMode('bass')">Basowy</button>
+        <button type="button" class="clef-btn" data-clef="either" onclick="setClefMode('either')">Obojętnie</button>
+      </div>
+    </div>
+    <div class="memory-settings-group">
+      <span class="memory-settings-label">Zakres nut</span>
+      <div class="range-btn-row" id="rangeBtnRow">
+        <button type="button" class="range-btn" data-range="narrow" onclick="setRangeMode('narrow')">c – h¹</button>
+        <button type="button" class="range-btn" data-range="wide" onclick="setRangeMode('wide')">C – h²</button>
+      </div>
+    </div>
+  </div>
+
   <div class="memory-board" id="memoryBoard"></div>
 
   <div class="memory-actions">
@@ -124,18 +150,51 @@
 </div>
 
 <script>
-/* ══ Klucz wiolinowy, pozycje liter na pięciolinii (jedna oktawa) ══
+/* ══ Klucze, pozycje liter na pięciolinii ══
    Te same wartości co w pozostałych grach Zagrajkowa (dopasuj-nute),
-   żeby pozycja nuty na pięciolinii była spójna w całym serwisie. */
-const CLEF_URL = '/index/fiszki/concept-art/wiolinowy-fiszki-bez-tla.png';
-const CLEF_RATIO = 581/1361, CLEF_CH_MUL = 6.0, CLEF_PCT = 0.64, CLEF_REF_IDX = 3;
-const STAFF_Y = {C:10,D:9,E:8,F:7,G:6,A:5,H:4};
+   żeby pozycja nuty na pięciolinii była spójna w całym serwisie.
+   Oktawy: -2 wielka (C), -1 mała (c), 0 razkreślna (c¹), 1 dwukreślna (c²) —
+   przesunięcie o oktawę to zawsze 7 kroków (7 nut od C do H). */
+const CLEF_CONFIG = {
+  treble: {
+    url:'/index/fiszki/concept-art/wiolinowy-fiszki-bez-tla.png',
+    ratio: 581/1361, chMul: 6.0, pct: 0.64, refIdx: 3,
+    staffY:{C:10,D:9,E:8,F:7,G:6,A:5,H:4}
+  },
+  bass: {
+    url:'/index/fiszki/concept-art/klucz-bez-tla.png',
+    ratio: 148/231, chMul: 4.4, pct: 0.366, refIdx: 1,
+    staffY:{C:5,D:4,E:3,F:2,G:1,A:0,H:-1}
+  }
+};
 const LETTERS_ORDER = ['C','D','E','F','G','A','H'];
 const STAFF_VB_W = 125, STAFF_VB_H = 96, SG = 13, STAFF_TOP = 24, NOTE_X = 100;
+const RANGE_PRESETS = {
+  narrow: {min:-1, max:0},
+  wide: {min:-2, max:1}
+};
 
-function buildStaffSvg(letter){
+function noteLabel(letter, octaveIdx){
+  if(octaveIdx === -2) return letter.toUpperCase();
+  if(octaveIdx === -1) return letter.toLowerCase();
+  return letter.toLowerCase() + (octaveIdx === 0 ? '¹' : '²');
+}
+
+/* W trybie "obojętnie" każda oktawa dostaje klucz, w którym naturalnie
+   się ją zapisuje — wielka/mała oktawa w basowym, razkreślna/dwukreślna
+   w wiolinowym — żeby uniknąć stosu linii dodanych. */
+function clefForOctave(octaveIdx){
+  return octaveIdx <= -1 ? 'bass' : 'treble';
+}
+function resolveClef(octaveIdx){
+  return clefMode === 'either' ? clefForOctave(octaveIdx) : clefMode;
+}
+
+function buildStaffSvg(clefName, letter, octaveIdx){
+  const cfg = CLEF_CONFIG[clefName];
   const c = '#1e3a8a';
-  const noteY = STAFF_TOP + (STAFF_Y[letter] * SG / 2);
+  const staffY = cfg.staffY[letter] + octaveIdx*(-7);
+  const noteY = STAFF_TOP + (staffY * SG / 2);
   const topLine = STAFF_TOP, botLine = STAFF_TOP + 4*SG, ledW = 9;
 
   let s = '';
@@ -143,14 +202,16 @@ function buildStaffSvg(letter){
     const ly = STAFF_TOP + i*SG;
     s += '<line x1="10" y1="'+ly+'" x2="'+(STAFF_VB_W-6)+'" y2="'+ly+'" stroke="'+c+'" stroke-width="2.4"/>';
   }
-  const ch = SG * CLEF_CH_MUL, cw = ch * CLEF_RATIO;
-  const cy = (STAFF_TOP + CLEF_REF_IDX*SG) - CLEF_PCT * ch;
-  s += '<image href="'+CLEF_URL+'" x="9" y="'+cy.toFixed(1)+'" width="'+cw.toFixed(1)+'" height="'+ch.toFixed(1)+'" preserveAspectRatio="none"/>';
+  const ch = SG * cfg.chMul, cw = ch * cfg.ratio;
+  const cy = (STAFF_TOP + cfg.refIdx*SG) - cfg.pct * ch;
+  s += '<image href="'+cfg.url+'" x="9" y="'+cy.toFixed(1)+'" width="'+cw.toFixed(1)+'" height="'+ch.toFixed(1)+'" preserveAspectRatio="none"/>';
 
+  let ledgerMinY = topLine, ledgerMaxY = botLine;
   if(noteY > botLine + SG*0.5){
     let ly = botLine + SG;
     while(ly <= noteY + SG*0.3){
       s += '<line x1="'+(NOTE_X-ledW)+'" y1="'+ly+'" x2="'+(NOTE_X+ledW)+'" y2="'+ly+'" stroke="'+c+'" stroke-width="2.2"/>';
+      ledgerMaxY = ly;
       ly += SG;
     }
   }
@@ -158,11 +219,18 @@ function buildStaffSvg(letter){
     let ly = topLine - SG;
     while(ly >= noteY - SG*0.3){
       s += '<line x1="'+(NOTE_X-ledW)+'" y1="'+ly+'" x2="'+(NOTE_X+ledW)+'" y2="'+ly+'" stroke="'+c+'" stroke-width="2.2"/>';
+      ledgerMinY = ly;
       ly -= SG;
     }
   }
   s += '<circle cx="'+NOTE_X+'" cy="'+noteY.toFixed(1)+'" r="5.4" fill="'+c+'"/>';
-  return '<svg class="card-staff-svg" viewBox="0 0 '+STAFF_VB_W+' '+STAFF_VB_H+'" xmlns="http://www.w3.org/2000/svg">'+s+'</svg>';
+
+  /* Dynamiczny viewBox — tak, żeby skrajne oktawy z wieloma liniami
+     dodanymi nigdy się nie ucięły, niezależnie jak daleko od pięciolinii
+     wypadnie nuta. */
+  const vbTop = Math.min(0, ledgerMinY - SG*0.9, cy - 2);
+  const vbBot = Math.max(STAFF_VB_H, ledgerMaxY + SG*0.9);
+  return '<svg class="card-staff-svg" viewBox="0 '+vbTop.toFixed(1)+' '+STAFF_VB_W+' '+(vbBot-vbTop).toFixed(1)+'" xmlns="http://www.w3.org/2000/svg">'+s+'</svg>';
 }
 
 /* ══ Stan gry ══ */
@@ -172,6 +240,15 @@ let matchedCount = 0;
 let moves = 0;
 let inputLocked = true;
 let openMode = false;
+let clefMode = 'treble';
+let rangeMode = 'narrow';
+let roundOctaveIdx = 0;
+try{
+  const savedClef = localStorage.getItem('memoryClefMode');
+  if(savedClef === 'treble' || savedClef === 'bass' || savedClef === 'either') clefMode = savedClef;
+  const savedRange = localStorage.getItem('memoryRangeMode');
+  if(savedRange === 'narrow' || savedRange === 'wide') rangeMode = savedRange;
+}catch(e){}
 
 function getAudioCtx(){
   if(!window.__memoryAudioCtx){
@@ -200,15 +277,32 @@ function setMode(mode){
   restartGame();
 }
 
+function setClefMode(mode){
+  clefMode = mode;
+  document.querySelectorAll('#clefBtnRow .clef-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.clef===mode); });
+  try{ localStorage.setItem('memoryClefMode', clefMode); }catch(e){}
+  restartGame();
+}
+
+function setRangeMode(mode){
+  rangeMode = mode;
+  document.querySelectorAll('#rangeBtnRow .range-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.range===mode); });
+  try{ localStorage.setItem('memoryRangeMode', rangeMode); }catch(e){}
+  restartGame();
+}
+
 function updateMoves(){
   document.getElementById('movesVal').textContent = moves;
 }
 
 function buildDeck(){
+  const preset = RANGE_PRESETS[rangeMode];
+  roundOctaveIdx = preset.min + Math.floor(Math.random()*(preset.max-preset.min+1));
   const deck = [];
   LETTERS_ORDER.forEach(function(letter){
-    deck.push({id: letter+'-letter', pairId: letter, kind: 'letter'});
-    deck.push({id: letter+'-staff', pairId: letter, kind: 'staff'});
+    const label = noteLabel(letter, roundOctaveIdx);
+    deck.push({id: letter+'-letter', pairId: letter, kind: 'letter', label: label});
+    deck.push({id: letter+'-staff', pairId: letter, kind: 'staff', label: label});
   });
   for(let i=deck.length-1;i>0;i--){
     const j = Math.floor(Math.random()*(i+1));
@@ -219,8 +313,8 @@ function buildDeck(){
 
 function cardContentHtml(card){
   return card.kind === 'letter'
-    ? '<span class="card-letter">'+card.pairId+'</span>'
-    : buildStaffSvg(card.pairId);
+    ? '<span class="card-letter">'+card.label+'</span>'
+    : buildStaffSvg(resolveClef(roundOctaveIdx), card.pairId, roundOctaveIdx);
 }
 
 function renderBoard(){
@@ -345,6 +439,8 @@ function restartGame(){
   }, 1800);
 }
 
+document.querySelectorAll('#clefBtnRow .clef-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.clef===clefMode); });
+document.querySelectorAll('#rangeBtnRow .range-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.range===rangeMode); });
 restartGame();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6382ff89750343d58cd6eb36d9a66e95"}'></script><!-- End Cloudflare Web Analytics -->
