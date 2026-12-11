@@ -2269,27 +2269,29 @@ function move(dir){
   const nr=playerR+dr,nc=playerC+dc;
   if(nr<0||nr>=ROWS||nc<0||nc>=COLS||!mazeData.conn[nr][nc].has(rd))return;
   playerR=nr;playerC=nc;updatePlayer();
-  recordPlayerPos();checkCreaturePickup();
+  recordPlayerPos();fleeCreatures();checkCreaturePickup();
   if(fogEnabled){revealCell(playerR,playerC,true);revealNeighbours(playerR,playerC,true);}
   if(nr===mazeData.goalR&&nc===mazeData.goalC){won=true;setTimeout(()=>showWinScreen(),500);}
 }
 
 /* ══ WIN SCREEN ══ */
 function showWinScreen() {
-  const total = creaturesOnMap.length + creaturesFollowing.length;
-  const got = creaturesFollowing.length;
-  document.getElementById('wo-summary').textContent =
-    'Zebrałeś ' + got + ' z ' + total + ' zwierzą' + (total === 1 ? 'tka' : 'tek') + '!';
+  const total = creaturesOnMap.length + creaturesFollowing.length + creaturesVanished.length;
+  const caughtList = spookyMode ? creaturesVanished : creaturesFollowing;
+  const got = caughtList.length;
+  document.getElementById('wo-summary').textContent = spookyMode
+    ? 'Dogoniłeś ' + got + ' z ' + total + ' zwierzą' + (total === 1 ? 'tka' : 'tek') + ', które zniknęły w mroku!'
+    : 'Zebrałeś ' + got + ' z ' + total + ' zwierzą' + (total === 1 ? 'tka' : 'tek') + '!';
 
   const grid = document.getElementById('wo-creatures-grid');
   grid.innerHTML = '';
-  if (creaturesFollowing.length === 0) {
+  if (caughtList.length === 0) {
     document.getElementById('wo-empty').style.display = 'block';
     document.getElementById('wo-creatures-title').style.display = 'none';
   } else {
     document.getElementById('wo-empty').style.display = 'none';
     document.getElementById('wo-creatures-title').style.display = 'block';
-    creaturesFollowing.forEach(c => {
+    caughtList.forEach(c => {
       const card = document.createElement('div');
       card.className = 'wo-creature-card';
       const img = document.createElement('img');
@@ -2468,8 +2470,34 @@ const CREATURE_DEFS = [
   {id:'jez',name:'Je\u017c',img:CREATURE_IMGS.jez},
   {id:'kameleon',name:'Kameleon',img:CREATURE_IMGS.kameleon},
 ];
-let creaturesOnMap=[],creaturesFollowing=[],creaturePositions=[];
+let creaturesOnMap=[],creaturesFollowing=[],creaturePositions=[],creaturesVanished=[];
 const BASE_SPACING=20,HIST_FRAMES=900;
+const FLEE_AWARENESS=4;
+const FLEE_DIRS={N:[-1,0,'S'],S:[1,0,'N'],E:[0,1,'W'],W:[0,-1,'E']};
+
+/* ── TRYB NOCNY: zwierzątka w pobliżu gracza uciekają w stronę
+   najbardziej oddalonej, otwartej sąsiedniej kratki labiryntu ── */
+function fleeCreatures(){
+  if(!spookyMode||!mazeData)return;
+  creaturesOnMap.forEach(c=>{
+    const curDist=Math.abs(c.r-playerR)+Math.abs(c.c-playerC);
+    if(curDist>FLEE_AWARENESS)return;
+    const options=[{r:c.r,c:c.c,d:curDist}];
+    for(const dir of['N','S','E','W']){
+      if(!mazeData.conn[c.r][c.c].has(dir))continue;
+      const[dr,dc,rd]=FLEE_DIRS[dir];
+      const nr=c.r+dr,nc=c.c+dc;
+      if(nr<0||nr>=ROWS||nc<0||nc>=COLS)continue;
+      if(!mazeData.conn[nr][nc].has(rd))continue;
+      if(nr===playerR&&nc===playerC)continue;
+      options.push({r:nr,c:nc,d:Math.abs(nr-playerR)+Math.abs(nc-playerC)});
+    }
+    const maxD=Math.max(...options.map(o=>o.d));
+    const best=options.filter(o=>o.d===maxD);
+    const pick=best[Math.floor(Math.random()*best.length)];
+    c.r=pick.r;c.c=pick.c;
+  });
+}
 
 function playerPixelPos(){
   if(!mazeData)return{x:0,y:0};
@@ -2479,7 +2507,7 @@ function playerPixelPos(){
 }
 function spawnCreatures(){
   [...creaturesOnMap,...creaturesFollowing].forEach(c=>{if(c.imgEl&&c.imgEl.parentNode)c.imgEl.parentNode.removeChild(c.imgEl);});
-  creaturesOnMap=[];creaturesFollowing=[];creaturePositions=[];
+  creaturesOnMap=[];creaturesFollowing=[];creaturePositions=[];creaturesVanished=[];
   if(!mazeData)return;
   const{conn,startR,startC,goalR,goalC}=mazeData;
   const available=[];
@@ -2564,15 +2592,52 @@ function checkCreaturePickup(){
   const idx=creaturesOnMap.findIndex(c=>c.r===playerR&&c.c===playerC);
   if(idx!==-1){
     const creature=creaturesOnMap.splice(idx,1)[0];
-    creaturesFollowing.push(creature);
-    playCreatureSound(creature.id);
+    if(spookyMode){
+      vanishCreature(creature);
+    }else{
+      creaturesFollowing.push(creature);
+      playCreatureSound(creature.id);
+    }
     updateCreatureHUD();
   }
 }
+/* \u2500\u2500 TRYB NOCNY: dogonione zwierz\u0105tko znika zamiast do\u0142\u0105cza\u0107 do orszaku \u2500\u2500 */
+function vanishCreature(creature){
+  creaturesVanished.push(creature);
+  if(creature.imgEl){
+    const el=creature.imgEl;
+    el.style.transition='opacity 0.35s ease, transform 0.35s ease';
+    el.style.transform='translate(-50%,-50%) scale(0.2)';
+    el.style.opacity='0';
+    setTimeout(()=>{if(el.parentNode)el.parentNode.removeChild(el);},400);
+  }
+  playVanishSound();
+}
+function playVanishSound(){
+  if(!sfxEnabled)return;
+  try{
+    ensureAudioCtx();
+    const ac=audioCtx,t=ac.currentTime,dur=0.5;
+    const buf=ac.createBuffer(1,Math.ceil(ac.sampleRate*dur),ac.sampleRate),d=buf.getChannelData(0);
+    for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,1.3);
+    const src=ac.createBufferSource();src.buffer=buf;
+    const bp=ac.createBiquadFilter();bp.type='bandpass';
+    bp.frequency.setValueAtTime(400,t);bp.frequency.exponentialRampToValueAtTime(3200,t+dur);
+    bp.Q.value=4;
+    const g=ac.createGain();g.gain.setValueAtTime(0.22,t);g.gain.exponentialRampToValueAtTime(0.001,t+dur);
+    src.connect(bp);bp.connect(g);g.connect(sfxMasterGain);
+    src.start(t);src.stop(t+dur+0.02);
+    const o=ac.createOscillator(),og=ac.createGain();
+    o.type='sine';o.frequency.setValueAtTime(900,t);o.frequency.exponentialRampToValueAtTime(1800,t+0.3);
+    og.gain.setValueAtTime(0,t);og.gain.linearRampToValueAtTime(0.1,t+0.05);og.gain.exponentialRampToValueAtTime(0.001,t+0.35);
+    o.connect(og);og.connect(sfxMasterGain);o.start(t);o.stop(t+0.4);
+  }catch(e){}
+}
 function updateCreatureHUD(){
   const el=document.getElementById('hud-creatures');if(!el)return;
-  const total=creaturesOnMap.length+creaturesFollowing.length;
-  el.textContent='\uD83D\uDC3E '+creaturesFollowing.length+'/'+total;
+  const caught=spookyMode?creaturesVanished.length:creaturesFollowing.length;
+  const total=creaturesOnMap.length+creaturesFollowing.length+creaturesVanished.length;
+  el.textContent='\uD83D\uDC3E '+caught+'/'+total;
 }
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6382ff89750343d58cd6eb36d9a66e95"}'></script><!-- End Cloudflare Web Analytics -->
