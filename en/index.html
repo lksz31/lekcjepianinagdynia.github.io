@@ -2086,13 +2086,21 @@ function calSunSVG(slots, windows){
     (posMap[pos] = posMap[pos]||[]).push(s);
   });
 
+  /* Promień świeci, jeśli KTÓRAKOLWIEK godzina na nim jest wolna (nie
+     wszystkie) — np. środa ma 8:00 zawsze zajęte (stały blok rano), ale
+     20:00 bywa wolne; dawny warunek "wszystkie wolne" gasił taki promień
+     na zawsze, więc dzień z jedyną wolną godziną 20:00 pokazywał księżyc
+     zamiast słońca, mimo realnej dostępności. Kolor/podpowiedź biorą się
+     z KONKRETNEJ wolnej godziny na tym promieniu, nie z pierwszej z brzegu
+     (która mogła akurat być tą zajętą). */
   const rays_data = [];
   let anyFree = false;
   for(let p=0;p<12;p++){
     if(!posMap[p]) continue;
     const entries = posMap[p];
-    const free = entries.every(e=>e.free);
-    const info = colorInfoForModes(entries[0].modes || new Set());
+    const free = entries.some(e=>e.free);
+    const freeEntry = entries.find(e=>e.free) || entries[0];
+    const info = colorInfoForModes(freeEntry.modes || new Set());
     rays_data.push({pos:p, free, info});
     if(free) anyFree = true;
   }
