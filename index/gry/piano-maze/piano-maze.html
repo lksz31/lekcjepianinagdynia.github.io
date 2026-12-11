@@ -97,6 +97,20 @@ body{background:#0a120a;font-family:'Cinzel',serif;display:flex;flex-direction:c
 #ga{display:none;flex:1;overflow:hidden;flex-direction:column;min-height:0;}
 #game-row{flex:1;display:flex;flex-direction:row;overflow:hidden;min-height:0;}
 #canvas-wrap{flex:1;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#080f08;background-size:cover;background-position:center;}
+
+/* ══ TRYB NOCNY — uruchamiany automatycznie, gdy gracz wejdzie do gry
+   późną nocą (00:00–04:59 lokalnego czasu urządzenia); łąkę zastępuje
+   tu mroczniejsza, chłodniejsza paleta z lekkim migotaniem. ══ */
+body.spooky-mode #canvas-wrap{filter:brightness(.56) contrast(1.22) saturate(1.3) sepia(.22) hue-rotate(282deg);animation:spookyFlicker 7s ease-in-out infinite;}
+@keyframes spookyFlicker{
+  0%,100%{filter:brightness(.56) contrast(1.22) saturate(1.3) sepia(.22) hue-rotate(282deg);}
+  42%{filter:brightness(.50) contrast(1.28) saturate(1.3) sepia(.22) hue-rotate(282deg);}
+  47%{filter:brightness(.63) contrast(1.15) saturate(1.3) sepia(.22) hue-rotate(282deg);}
+  48%{filter:brightness(.48) contrast(1.3) saturate(1.3) sepia(.22) hue-rotate(282deg);}
+  60%{filter:brightness(.56) contrast(1.22) saturate(1.3) sepia(.22) hue-rotate(282deg);}
+}
+#spooky-toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:rgba(10,6,16,.92);border:1px solid #6b3fa0;color:#d8c5f0;font-family:'Cinzel',serif;font-size:13px;letter-spacing:.04em;padding:12px 22px;border-radius:8px;box-shadow:0 8px 28px rgba(0,0,0,.55);z-index:500;opacity:0;pointer-events:none;transition:opacity .9s ease,transform .9s ease;text-align:center;max-width:86vw;}
+#spooky-toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
 #mc{display:block;image-rendering:pixelated;image-rendering:crisp-edges;position:relative;z-index:1;}
 #pl{position:absolute;pointer-events:none;z-index:10;}
 #pl img{position:absolute;transform:translate(-50%,-75%);image-rendering:pixelated;filter:drop-shadow(0 2px 8px rgba(0,0,0,.9)) drop-shadow(0 0 12px rgba(255,200,50,.4));}
@@ -314,6 +328,7 @@ body{background:#0a120a;font-family:'Cinzel',serif;display:flex;flex-direction:c
 
 <!-- GAME -->
 <div id="ga">
+  <div id="spooky-toast">🌙 Jest późna noc… labirynt wydaje się dziś bardziej mroczny.</div>
   <div id="game-row">
     <div id="canvas-wrap">
       <canvas id="mc"></canvas>
@@ -950,6 +965,25 @@ let technoStep16 = 0;
 const CHIP_BPM = 130;
 const CHIP_STEP = 60 / CHIP_BPM / 4;
 
+/* ══ TRYB NOCNY — "straszniejszy" labirynt, gdy ktoś odpali grę
+   późną nocą (00:00–04:59 lokalnego czasu urządzenia gracza) ══ */
+function isLateNightHour(){ const h = new Date().getHours(); return h >= 0 && h < 5; }
+let spookyMode = false;
+const SPOOKY_CHIP_BPM = 46;
+const SPOOKY_CHIP_STEP = 60 / SPOOKY_CHIP_BPM / 4;
+let spookyDroneOsc = null, spookyDroneVibrato = null, spookyStingerTimer = null;
+
+function applySpookyVisuals(){
+  document.body.classList.toggle('spooky-mode', spookyMode);
+  if(spookyMode){
+    const toast = document.getElementById('spooky-toast');
+    if(toast){
+      toast.classList.add('show');
+      setTimeout(()=>toast.classList.remove('show'), 5200);
+    }
+  }
+}
+
 function ensureAudioCtx() {
   if (!audioCtx) {
     audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -1336,6 +1370,7 @@ function isHihat(s) { return s % 2 === 0 && !isKick(s) && !isSnare(s); }
 /* ── MAIN SCHEDULER TICK ── */
 function technoTick() {
   if (!audioCtx || !musicEnabled) return;
+  if (spookyMode) { spookyTick(); return; }
   const lookahead = 0.12;
   while (technoNextBeat < audioCtx.currentTime + lookahead) {
     const t  = technoNextBeat;
@@ -1363,6 +1398,25 @@ function technoTick() {
   }
 }
 
+/* ── TRYB NOCNY: wolna, rzadka, oktawę niżej, bez perkusji/arpeggio ── */
+function spookyTick() {
+  const lookahead = 0.12;
+  while (technoNextBeat < audioCtx.currentTime + lookahead) {
+    const t = technoNextBeat;
+    const s = technoStep16 % TOTAL_STEPS;
+    if (s % 3 === 0) {
+      const mn = MELODY_SEQ[s];
+      if (mn !== -1) chipNote(t, midiHz(mn - 12), SPOOKY_CHIP_STEP * 2.2, 0.08, 'sine');
+    }
+    if (s % 6 === 0) {
+      const bn = BASS_SEQ[s];
+      if (bn !== -1) chipNote(t, midiHz(bn - 12), SPOOKY_CHIP_STEP * 4.4, 0.065, 'triangle');
+    }
+    technoStep16++;
+    technoNextBeat += SPOOKY_CHIP_STEP;
+  }
+}
+
 /* ── ENGINE START / STOP ── */
 function startTechno() {
   if (technoRunning) return;
@@ -1372,11 +1426,74 @@ function startTechno() {
   technoStep16 = 0; arpPhase = 0;
   technoRunning = true;
   technoScheduler = setInterval(technoTick, 25);
+  if (spookyMode) startSpookyAmbience();
 }
 
 function stopTechno() {
   technoRunning = false;
   if (technoScheduler) { clearInterval(technoScheduler); technoScheduler = null; }
+  stopSpookyAmbience();
+}
+
+/* ── TRYB NOCNY: niski, kołyszący dron + rzadkie, niepokojące "skrzypnięcia" ── */
+function startSpookyAmbience(){
+  if (!audioCtx || spookyDroneOsc) return;
+  const t = audioCtx.currentTime;
+  spookyDroneOsc = audioCtx.createOscillator();
+  const droneGain = audioCtx.createGain();
+  spookyDroneVibrato = audioCtx.createOscillator();
+  const vibGain = audioCtx.createGain();
+  spookyDroneOsc.type = 'sine';
+  spookyDroneOsc.frequency.value = midiHz(E2 - 12);
+  spookyDroneVibrato.frequency.value = 0.12;
+  vibGain.gain.value = 1.4;
+  spookyDroneVibrato.connect(vibGain);
+  vibGain.connect(spookyDroneOsc.frequency);
+  droneGain.gain.setValueAtTime(0, t);
+  droneGain.gain.linearRampToValueAtTime(0.045, t + 3);
+  spookyDroneOsc.connect(droneGain);
+  droneGain.connect(musicMasterGain);
+  spookyDroneOsc.start(t);
+  spookyDroneVibrato.start(t);
+  scheduleSpookyStinger();
+}
+function stopSpookyAmbience(){
+  if (spookyDroneOsc) {
+    try { spookyDroneOsc.stop(); spookyDroneVibrato.stop(); } catch (e) {}
+    spookyDroneOsc = null; spookyDroneVibrato = null;
+  }
+  if (spookyStingerTimer) { clearTimeout(spookyStingerTimer); spookyStingerTimer = null; }
+}
+function scheduleSpookyStinger(){
+  const delay = 9000 + Math.random() * 11000;
+  spookyStingerTimer = setTimeout(() => {
+    if (spookyMode && technoRunning && musicEnabled) playSpookyStinger();
+    scheduleSpookyStinger();
+  }, delay);
+}
+function playSpookyStinger(){
+  try {
+    const ac = audioCtx, t = ac.currentTime;
+    const o = ac.createOscillator(), g = ac.createGain(), lp = ac.createBiquadFilter();
+    lp.type = 'lowpass'; lp.frequency.value = 900;
+    o.type = 'sine';
+    o.frequency.setValueAtTime(260 + Math.random() * 120, t);
+    o.frequency.exponentialRampToValueAtTime(70, t + 2.4);
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(0.07, t + 0.3);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 2.6);
+    o.connect(lp); lp.connect(g); g.connect(musicMasterGain);
+    o.start(t); o.stop(t + 2.7);
+    const dur = 1.1, buf = ac.createBuffer(1, Math.ceil(ac.sampleRate * dur), ac.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (d.length * 0.5));
+    const src = ac.createBufferSource(); src.buffer = buf;
+    const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 500 + Math.random() * 700; bp.Q.value = 2.5;
+    const ng = ac.createGain();
+    ng.gain.setValueAtTime(0.05, t);
+    ng.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    src.connect(bp); bp.connect(ng); ng.connect(musicMasterGain);
+    src.start(t); src.stop(t + dur + 0.02);
+  } catch (e) {}
 }
 
 function setMusicEnabled(on) {
@@ -2323,6 +2440,8 @@ function startGame(){
     cwBg.src=BG_GAME_SRC;
     cw.insertBefore(cwBg,cw.firstChild);
   }
+  spookyMode = isLateNightHour();
+  applySpookyVisuals();
   ensureAudioCtx();
   if(musicEnabled) startTechno();
   buildActiveNotes();
