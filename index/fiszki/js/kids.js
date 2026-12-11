@@ -94,7 +94,10 @@ function bloomFlower(bg, flower, pos, size, rot, swayDelay) {
   img.addEventListener('animationend', () => {
     img.style.opacity = '0.88';
     img.style.transform = 'rotate(' + rot + 'deg) scale(1)';
-    img.style.animation = 'none';
+    /* Usuń WŁAŚCIWOŚĆ (nie ustawiaj na 'none') — inline styl 'none' miałby
+       wyższy priorytet niż animacja z klasy .swaying dodawanej poniżej i
+       trwale by ją blokował, więc kwiatek nigdy by się nie poruszał. */
+    img.style.removeProperty('animation');
     setTimeout(() => img.classList.add('swaying'), 50);
   }, { once: true });
 }

@@ -346,13 +346,17 @@ body.kid-mode .ctrl-div{background:linear-gradient(90deg,transparent,#ffb3d9,tra
   78% {             transform:scale(0.88) rotate(var(--rot)) translateY(5px);}
   100%{opacity:0.88;transform:scale(1)    rotate(var(--rot)) translateY(0);}
 }
-/* Delikatne kołysanie na wietrze */
+/* Trzęsienie się kwiatka na wietrze — szybsze, wyraźniejsze drganie
+   zamiast powolnego kołysania (zmiana kierunku obrotu + lekki drobny
+   przeskok w bok i pulsowanie rozmiaru, żeby wyglądało jak żywe). */
 @keyframes flowerSway{
-  0%,100%{transform:scale(1) rotate(calc(var(--rot) - 5deg));}
-  50%    {transform:scale(1) rotate(calc(var(--rot) + 5deg));}
+  0%,100%{transform:scale(1)     rotate(calc(var(--rot) - 6deg)) translateX(0);}
+  25%    {transform:scale(1.015) rotate(calc(var(--rot) + 4deg)) translateX(1.5px);}
+  50%    {transform:scale(0.985) rotate(calc(var(--rot) - 3deg)) translateX(-1.5px);}
+  75%    {transform:scale(1.01)  rotate(calc(var(--rot) + 6deg)) translateX(1px);}
 }
 .kid-flower.swaying{
-  animation:flowerSway 3.5s ease-in-out infinite;
+  animation:flowerSway 1.6s ease-in-out infinite;
   animation-delay:var(--sway-delay,0s);
 }
 
