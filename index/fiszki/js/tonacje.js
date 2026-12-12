@@ -152,15 +152,37 @@ function tonAccSymbol(acc){
   return '';
 }
 
+/* Pozycje znaków przykluczowych w kluczu wiolinowym (litera → oktawa,
+   w której rysuje się dany krzyżyk/bemol) — zweryfikowane względem
+   standardowych obrazów sygnatur: Fis na górnej lince, Gis tuż nad
+   pięciolinią jak w A-dur, pierwszy bemol (B) na środkowej lince itd. */
+const TON_SIG_SHARP_OCT = {F:1,C:1,G:1,D:1,A:1,E:1};
+const TON_SIG_FLAT_OCT  = {H:0,E:1,A:0,D:1,G:0};
+
+function tonBuildKeySigGlyphs(accType, accLetters){
+  if(accType==='none' || !accLetters.length) return [];
+  const octMap = accType==='sharp' ? TON_SIG_SHARP_OCT : TON_SIG_FLAT_OCT;
+  const sym = accType==='sharp' ? '♯' : '♭';
+  return accLetters.map(function(l){ return {letter:l, octaveIdx: octMap[l], sym: sym}; });
+}
+
 /* groups: tablica "kolumn" — każda kolumna to tablica 1..3 nut grających
    jednocześnie (pojedyncza nuta gamy, albo akord). fingerRows: opcjonalnie
-   {rh:[...]:per-kolumna, lh:[...]} do podpisania palców nad/pod kolumną. */
-function tonBuildStaffSvg(groups, fingerRows){
+   {rh:[...]:per-kolumna, lh:[...]} do podpisania palców nad/pod kolumną.
+   keySig: {type:'sharp'|'flat'|'none', letters:[...]} — rysowany raz, zaraz
+   po kluczu; nuty, których znak dokładnie odpowiada temu w kluczu, NIE
+   dostają już własnego znaku przy nucie (tylko odstępstwa od sygnatury —
+   np. kasownik albo podwyższony VII stopień w molu harmonicznym — nadal
+   są zaznaczane przy samej nucie, zgodnie z zasadami zapisu nutowego). */
+function tonBuildStaffSvg(groups, fingerRows, keySig){
   const c = '#1e3a8a';
   const topLine = TON_STAFF_TOP, botLine = TON_STAFF_TOP+4*TON_SG, ledW = 10;
   const clefW = TON_SG*TON_CLEF.chMul*TON_CLEF.ratio;
-  const leftPad = clefW + 26;
+  const sigGlyphs = keySig ? tonBuildKeySigGlyphs(keySig.type, keySig.letters) : [];
+  const sigW = sigGlyphs.length ? sigGlyphs.length*13 + 14 : 0;
+  const leftPad = clefW + 20 + sigW;
   const W = leftPad + groups.length*TON_STEP_X + 24;
+  const sigDefaultAcc = keySig && keySig.type!=='none' ? (keySig.type==='sharp'?'#':'b') : null;
 
   let ledgerMinY = topLine, ledgerMaxY = botLine;
   let body = '';
@@ -171,6 +193,14 @@ function tonBuildStaffSvg(groups, fingerRows){
   const ch = TON_SG*TON_CLEF.chMul, cw = ch*TON_CLEF.ratio;
   const cy = (TON_STAFF_TOP + TON_CLEF.refIdx*TON_SG) - TON_CLEF.pct*ch;
   body += '<image href="'+TON_CLEF.url+'" x="8" y="'+cy.toFixed(1)+'" width="'+cw.toFixed(1)+'" height="'+ch.toFixed(1)+'" preserveAspectRatio="none"/>';
+
+  sigGlyphs.forEach(function(g, gi){
+    const gx = clefW + 20 + gi*13;
+    const gy = tonNoteY(g.letter, g.octaveIdx);
+    body += '<text x="'+gx+'" y="'+(gy+5.5)+'" font-size="17" fill="'+c+'" text-anchor="middle">'+g.sym+'</text>';
+    if(gy-TON_SG*1.3<ledgerMinY) ledgerMinY = gy-TON_SG*1.3;
+    if(gy+TON_SG*1.3>ledgerMaxY) ledgerMaxY = gy+TON_SG*1.3;
+  });
 
   groups.forEach(function(chord, gi){
     const cx = leftPad + gi*TON_STEP_X + TON_STEP_X/2;
@@ -189,7 +219,9 @@ function tonBuildStaffSvg(groups, fingerRows){
       }
       if(noteY-TON_SG*1.5<ledgerMinY) ledgerMinY = noteY-TON_SG*1.5;
       if(noteY+TON_SG*1.5>ledgerMaxY) ledgerMaxY = noteY+TON_SG*1.5;
-      const sym = tonAccSymbol(n.a);
+      const impliedBySig = keySig && keySig.letters.indexOf(n.l)>=0 ? sigDefaultAcc : '';
+      const needsOwnSymbol = (n.a||'') !== (impliedBySig||'');
+      const sym = needsOwnSymbol ? tonAccSymbol(n.a) : '';
       if(sym){ body += '<text x="'+(cx-15)+'" y="'+(noteY+5)+'" font-size="15" fill="'+c+'" text-anchor="middle">'+sym+'</text>'; }
       body += '<ellipse cx="'+cx+'" cy="'+noteY.toFixed(1)+'" rx="7.2" ry="5.6" fill="'+c+'" transform="rotate(-18,'+cx+','+noteY+')"/>';
     });
@@ -288,6 +320,8 @@ function tonRenderDetail(){
   const sigText = kd.accCount===0 ? 'Brak znaków przykluczowych' : kd.accCount+' '+sigWord+' przy kluczu ('+sigNames.join(', ')+')';
   document.getElementById('tonDetailSigs').textContent = sigText;
 
+  const keySig = {type: kd.accType, letters: kd.accLetters};
+
   /* Gama — 1 lub 2 oktawy, z palcowaniem wg wybranej ręki/rąk */
   const steps = tonOctaves*7;
   const scaleNotes = kd.scalePool.slice(0, steps+1);
@@ -296,10 +330,10 @@ function tonRenderDetail(){
   const scaleRows = {};
   if(tonHand==='rh' || tonHand==='both') scaleRows.rh = scaleFingerRH;
   if(tonHand==='lh' || tonHand==='both') scaleRows.lh = scaleFingerLH;
-  document.getElementById('tonScaleStaff').innerHTML = tonBuildStaffSvg(scaleNotes.map(function(n){ return [n]; }), scaleRows);
+  document.getElementById('tonScaleStaff').innerHTML = tonBuildStaffSvg(scaleNotes.map(function(n){ return [n]; }), scaleRows, keySig);
 
   /* Akordy T – S – D, trzy kolumny, każda to triada */
-  document.getElementById('tonChordsStaff').innerHTML = tonBuildStaffSvg([kd.chordT, kd.chordS, kd.chordD], null);
+  document.getElementById('tonChordsStaff').innerHTML = tonBuildStaffSvg([kd.chordT, kd.chordS, kd.chordD], null, keySig);
 
   /* Pasaż — rozłożony akord toniki (R-3-5 na każdą oktawę, kończy się
      górnym prymesem), z uniwersalnym palcowaniem 1-2-3(-1-2-3...)-5 w RP
@@ -311,7 +345,7 @@ function tonRenderDetail(){
   const arpRows = {};
   if(tonHand==='rh' || tonHand==='both') arpRows.rh = arp.fingerRH;
   if(tonHand==='lh' || tonHand==='both') arpRows.lh = arp.fingerLH;
-  document.getElementById('tonPassage').innerHTML = tonBuildStaffSvg(arp.notes.map(function(n){ return [n]; }), arpRows);
+  document.getElementById('tonPassage').innerHTML = tonBuildStaffSvg(arp.notes.map(function(n){ return [n]; }), arpRows, keySig);
 }
 
 function tonBuildArpeggio(kd, octaves){
