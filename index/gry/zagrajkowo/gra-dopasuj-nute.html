@@ -95,6 +95,8 @@
   .win-overlay img{width:min(70vw,280px);border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,0.3);}
   .win-hint{color:rgba(255,255,255,0.75);font-size:0.78rem;margin:0;}
   .win-btn{background:var(--gold);color:#1a1a2e;border:none;padding:14px 32px;border-radius:50px;font-weight:800;font-size:0.95rem;cursor:pointer;}
+  .time-rewind-btn{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:1001;box-shadow:0 6px 18px rgba(0,0,0,0.25);}
+  @media(max-width:600px){.time-rewind-btn{bottom:16px;padding:12px 24px;font-size:0.85rem;}}
 
   /* "Przewiń czas" — słońce i księżyc przelatują po niebie, a ekran
      ciemnieje (noc) i znów jaśnieje (świt) adekwatnie do tego, które
@@ -203,6 +205,12 @@
   <div class="feedback-msg" id="feedbackMsg"></div>
 </div>
 
+<!-- Jeden, zawsze widoczny przycisk (position:fixed, nad win-overlayem) —
+     w zwykłej grze pozwala ręcznie przewinąć czas; gdy pojawi się ekran
+     gratulacji, zamienia się w przycisk pokazujący posprzątaną łąkę
+     (patrz showWin()/dismissWin()/resetMeadowWithFade() w skrypcie). -->
+<button class="win-btn time-rewind-btn" id="timeRewindBtn" onclick="resetMeadowWithFade()">⏳ Przewiń czas</button>
+
 <div class="win-overlay" id="winOverlay">
   <div class="win-content" onclick="dismissWin()">
     <div style="font-size:3.5rem;">🏆</div>
@@ -211,7 +219,6 @@
     <img src="/index/gry/zagrajkowo/dopasuj-nutki-do-literki/grafiki/slodkie-zwierzeta.webp" alt="Słodkie zwierzątka">
     <p class="win-hint">👆 Kliknij, żeby zobaczyć posprzątaną łąkę</p>
   </div>
-  <button class="win-btn" onclick="resetMeadowWithFade()">⏳ Przewiń czas</button>
 </div>
 
 <div class="sky-transit" id="skyTransit">
@@ -655,10 +662,25 @@ function checkAnswer(letter, binEl){
   }
 }
 
+/* Jeden przycisk, dwie role: w zwykłej grze "Przewiń czas" (ręczny reset
+   z animacją nieba), a gdy pokazuje się ekran gratulacji — "Zobacz
+   posprzątaną łąkę" (samo zamknięcie overlayu, patrz dismissWin). */
+function setTimeRewindBtnMode(mode){
+  const btn = document.getElementById('timeRewindBtn');
+  if(mode === 'win'){
+    btn.textContent = '👀 Zobacz posprzątaną łąkę';
+    btn.onclick = dismissWin;
+  }else{
+    btn.textContent = '⏳ Przewiń czas';
+    btn.onclick = resetMeadowWithFade;
+  }
+}
+
 function showWin(){
   document.getElementById('winText').textContent =
     'Wynik: ' + score + ' / ' + TOTAL_LITTER + ' — cała łąka jest czysta!';
   document.getElementById('winOverlay').classList.add('show');
+  setTimeRewindBtnMode('win');
 }
 
 /* Samo zamknięcie overlayu wygranej, BEZ restartu — żeby dziecko mogło
@@ -666,6 +688,7 @@ function showWin(){
    razu zaczynać od nowa. */
 function dismissWin(){
   document.getElementById('winOverlay').classList.remove('show');
+  setTimeRewindBtnMode('normal');
 }
 
 /* "Przewiń czas": słońce przelatuje i znika, zapada noc (ekran ciemnieje),
@@ -675,6 +698,7 @@ function dismissWin(){
    nawianych śmieci. */
 function resetMeadowWithFade(){
   document.getElementById('winOverlay').classList.remove('show');
+  setTimeRewindBtnMode('normal');
   const sky = document.getElementById('skyTransit');
   sky.classList.add('run');
   setTimeout(function(){
@@ -690,6 +714,7 @@ function restartGame(){
   document.getElementById('scoreVal').textContent = '0';
   document.getElementById('feedbackMsg').textContent = '';
   document.getElementById('winOverlay').classList.remove('show');
+  setTimeRewindBtnMode('normal');
   document.getElementById('flyingItem').style.display = 'none';
   litterLayout = buildLitterLayout();
   renderLitterScatter();
