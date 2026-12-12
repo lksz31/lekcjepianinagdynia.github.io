@@ -53,6 +53,7 @@ function updateFeedback(text,className){
 
 function detectPitch(){
   if(!analyser||!notes.length||cooldown)return;
+  if(performance.now()<micIgnoreUntil){freqHist=[];return;} /* bufor analysera jeszcze "pamięta" poprzednią nutę */
   const buf=new Float32Array(analyser.fftSize);
   analyser.getFloatTimeDomainData(buf);
   const vol=getVol(buf);
@@ -86,6 +87,7 @@ function detectPitch(){
       if(nb)nb.classList.add('guess-cur');
       if(feedbackTimeout)clearTimeout(feedbackTimeout);
       feedbackTimeout=setTimeout(()=>{updateFeedback('Następny','wait');},800);
+      micIgnoreUntil=performance.now()+300; /* bufor analysera jeszcze "pamięta" dźwięk poprzedniej nuty z sekwencji */
     }
   }else if(vol>0.015){
     const semitones=Math.abs(Math.round(12*Math.log2(corrFreq/targetFreq)));
