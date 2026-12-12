@@ -174,7 +174,7 @@ function tonBuildKeySigGlyphs(accType, accLetters){
    dostają już własnego znaku przy nucie (tylko odstępstwa od sygnatury —
    np. kasownik albo podwyższony VII stopień w molu harmonicznym — nadal
    są zaznaczane przy samej nucie, zgodnie z zasadami zapisu nutowego). */
-function tonBuildStaffSvg(groups, fingerRows, keySig){
+function tonBuildStaffSvg(groups, fingerRows, keySig, chordLabels){
   const c = '#1e3a8a';
   const topLine = TON_STAFF_TOP, botLine = TON_STAFF_TOP+4*TON_SG, ledW = 10;
   const clefW = TON_SG*TON_CLEF.chMul*TON_CLEF.ratio;
@@ -240,6 +240,15 @@ function tonBuildStaffSvg(groups, fingerRows, keySig){
         body += '<text x="'+cx+'" y="'+fy.toFixed(1)+'" font-size="13" font-weight="800" fill="#8a6d1a" text-anchor="middle">'+fingerRows.lh[gi]+'</text>';
         if(fy+TON_SG*0.6 > ledgerMaxY) ledgerMaxY = fy+TON_SG*0.6;
       }
+    }
+    /* Podpis pod akordem: funkcja (T/S/D) i nazwa akordu (np. "E-dur") —
+       dwie linijki pod najniższą nutą kolumny. */
+    if(chordLabels && chordLabels[gi]){
+      const baseY = Math.max(groupMaxY, botLine) + TON_SG*1.5;
+      body += '<text x="'+cx+'" y="'+baseY.toFixed(1)+'" font-size="14" font-weight="800" fill="'+c+'" text-anchor="middle">'+chordLabels[gi].fn+'</text>';
+      const nameY = baseY + TON_SG*1.15;
+      body += '<text x="'+cx+'" y="'+nameY.toFixed(1)+'" font-size="12" fill="#64748b" text-anchor="middle">'+chordLabels[gi].name+'</text>';
+      if(nameY+TON_SG*0.5 > ledgerMaxY) ledgerMaxY = nameY+TON_SG*0.5;
     }
   });
 
@@ -332,8 +341,15 @@ function tonRenderDetail(){
   if(tonHand==='lh' || tonHand==='both') scaleRows.lh = scaleFingerLH;
   document.getElementById('tonScaleStaff').innerHTML = tonBuildStaffSvg(scaleNotes.map(function(n){ return [n]; }), scaleRows, keySig);
 
-  /* Akordy T – S – D, trzy kolumny, każda to triada */
-  document.getElementById('tonChordsStaff').innerHTML = tonBuildStaffSvg([kd.chordT, kd.chordS, kd.chordD], null, keySig);
+  /* Akordy T – S – D, trzy kolumny, każda to triada — pod każdą
+     podpisana funkcja i nazwa akordu (np. "E-dur"). D jest zawsze
+     durowe (gama molowa harmoniczna), T i S mają jakość tej tonacji. */
+  const chordLabels = [
+    {fn:'T', name: tonKeyName(kd.chordT[0].l, kd.chordT[0].a, kd.isMinor)},
+    {fn:'S', name: tonKeyName(kd.chordS[0].l, kd.chordS[0].a, kd.isMinor)},
+    {fn:'D', name: tonKeyName(kd.chordD[0].l, kd.chordD[0].a, false)}
+  ];
+  document.getElementById('tonChordsStaff').innerHTML = tonBuildStaffSvg([kd.chordT, kd.chordS, kd.chordD], null, keySig, chordLabels);
 
   /* Pasaż — rozłożony akord toniki (R-3-5 na każdą oktawę, kończy się
      górnym prymesem), z uniwersalnym palcowaniem 1-2-3(-1-2-3...)-5 w RP
