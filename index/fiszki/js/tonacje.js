@@ -174,9 +174,11 @@ function tonBuildStaffSvg(groups, fingerRows){
 
   groups.forEach(function(chord, gi){
     const cx = leftPad + gi*TON_STEP_X + TON_STEP_X/2;
-    let hasAccOnLeft = false;
+    let groupMinY = Infinity, groupMaxY = -Infinity;
     chord.forEach(function(n){
       const noteY = tonNoteY(n.l, n.o);
+      if(noteY < groupMinY) groupMinY = noteY;
+      if(noteY > groupMaxY) groupMaxY = noteY;
       if(noteY > botLine + TON_SG*0.5){
         let ly = botLine+TON_SG;
         while(ly <= noteY+TON_SG*0.3){ body += '<line x1="'+(cx-ledW)+'" y1="'+ly+'" x2="'+(cx+ledW)+'" y2="'+ly+'" stroke="'+c+'" stroke-width="1.8"/>'; if(ly>ledgerMaxY)ledgerMaxY=ly; ly += TON_SG; }
@@ -188,17 +190,23 @@ function tonBuildStaffSvg(groups, fingerRows){
       if(noteY-TON_SG*1.5<ledgerMinY) ledgerMinY = noteY-TON_SG*1.5;
       if(noteY+TON_SG*1.5>ledgerMaxY) ledgerMaxY = noteY+TON_SG*1.5;
       const sym = tonAccSymbol(n.a);
-      if(sym){ body += '<text x="'+(cx-15)+'" y="'+(noteY+5)+'" font-size="15" fill="'+c+'" text-anchor="middle">'+sym+'</text>'; hasAccOnLeft = true; }
+      if(sym){ body += '<text x="'+(cx-15)+'" y="'+(noteY+5)+'" font-size="15" fill="'+c+'" text-anchor="middle">'+sym+'</text>'; }
       body += '<ellipse cx="'+cx+'" cy="'+noteY.toFixed(1)+'" rx="7.2" ry="5.6" fill="'+c+'" transform="rotate(-18,'+cx+','+noteY+')"/>';
     });
+    /* Palcowanie tuż przy SAMEJ nucie (nad najwyższą / pod najniższą
+       w tej kolumnie), nie przy stałej wysokości względem pięciolinii —
+       inaczej przy gamie na 2 oktawy wysokie nuty "przebijałyby" przez
+       numerki umieszczone tylko nad samą pięciolinią. */
     if(fingerRows){
       if(fingerRows.rh && fingerRows.rh[gi]!=null){
-        body += '<text x="'+cx+'" y="'+(topLine-TON_SG*1.6)+'" font-size="13" font-weight="800" fill="#d4af37" text-anchor="middle">'+fingerRows.rh[gi]+'</text>';
-        if(topLine-TON_SG*2.2 < ledgerMinY) ledgerMinY = topLine-TON_SG*2.2;
+        const fy = Math.min(groupMinY, topLine) - TON_SG*1.3;
+        body += '<text x="'+cx+'" y="'+fy.toFixed(1)+'" font-size="13" font-weight="800" fill="#d4af37" text-anchor="middle">'+fingerRows.rh[gi]+'</text>';
+        if(fy-TON_SG*0.6 < ledgerMinY) ledgerMinY = fy-TON_SG*0.6;
       }
       if(fingerRows.lh && fingerRows.lh[gi]!=null){
-        body += '<text x="'+cx+'" y="'+(botLine+TON_SG*1.9)+'" font-size="13" font-weight="800" fill="#8a6d1a" text-anchor="middle">'+fingerRows.lh[gi]+'</text>';
-        if(botLine+TON_SG*2.4 > ledgerMaxY) ledgerMaxY = botLine+TON_SG*2.4;
+        const fy = Math.max(groupMaxY, botLine) + TON_SG*1.6;
+        body += '<text x="'+cx+'" y="'+fy.toFixed(1)+'" font-size="13" font-weight="800" fill="#8a6d1a" text-anchor="middle">'+fingerRows.lh[gi]+'</text>';
+        if(fy+TON_SG*0.6 > ledgerMaxY) ledgerMaxY = fy+TON_SG*0.6;
       }
     }
   });
