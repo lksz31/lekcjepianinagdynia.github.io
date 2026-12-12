@@ -354,14 +354,22 @@
       </div>
     </div>
 
-    <div class="ton-detail-section">
-      <h4>Gama (z palcowaniem)</h4>
+    <div class="ton-detail-section" id="tonScaleSection">
+      <div class="ton-section-head">
+        <h4>Gama (z palcowaniem)</h4>
+        <button type="button" class="ton-fs-btn" onclick="tonToggleFullscreen('tonScaleSection')">⛶ Pełny ekran</button>
+      </div>
       <div class="ton-staff-wrap" id="tonScaleStaff"></div>
     </div>
 
-    <div class="ton-detail-section">
-      <h4>Akordy T – S – D</h4>
+    <div class="ton-detail-section" id="tonChordsSection">
+      <div class="ton-section-head">
+        <h4>Akordy T – S – D</h4>
+        <button type="button" class="ton-fs-btn" onclick="tonToggleFullscreen('tonChordsSection')">⛶ Pełny ekran</button>
+      </div>
+      <p class="ton-hint">Kliknij akord, żeby zobaczyć jego przewroty.</p>
       <div class="ton-staff-wrap" id="tonChordsStaff"></div>
+      <div class="ton-inversions" id="tonInversions" style="display:none;"></div>
     </div>
 
     <div class="ton-detail-section">

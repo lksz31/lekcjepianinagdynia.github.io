@@ -174,14 +174,15 @@ function tonBuildKeySigGlyphs(accType, accLetters){
    dostają już własnego znaku przy nucie (tylko odstępstwa od sygnatury —
    np. kasownik albo podwyższony VII stopień w molu harmonicznym — nadal
    są zaznaczane przy samej nucie, zgodnie z zasadami zapisu nutowego). */
-function tonBuildStaffSvg(groups, fingerRows, keySig, chordLabels){
+function tonBuildStaffSvg(groups, fingerRows, keySig, chordLabels, clickKeys, stepXOverride){
   const c = '#1e3a8a';
+  const stepX = stepXOverride || TON_STEP_X;
   const topLine = TON_STAFF_TOP, botLine = TON_STAFF_TOP+4*TON_SG, ledW = 10;
   const clefW = TON_SG*TON_CLEF.chMul*TON_CLEF.ratio;
   const sigGlyphs = keySig ? tonBuildKeySigGlyphs(keySig.type, keySig.letters) : [];
   const sigW = sigGlyphs.length ? sigGlyphs.length*13 + 14 : 0;
   const leftPad = clefW + 20 + sigW;
-  const W = leftPad + groups.length*TON_STEP_X + 24;
+  const W = leftPad + groups.length*stepX + 24;
   const sigDefaultAcc = keySig && keySig.type!=='none' ? (keySig.type==='sharp'?'#':'b') : null;
 
   let ledgerMinY = topLine, ledgerMaxY = botLine;
@@ -203,27 +204,28 @@ function tonBuildStaffSvg(groups, fingerRows, keySig, chordLabels){
   });
 
   groups.forEach(function(chord, gi){
-    const cx = leftPad + gi*TON_STEP_X + TON_STEP_X/2;
+    const cx = leftPad + gi*stepX + stepX/2;
     let groupMinY = Infinity, groupMaxY = -Infinity;
+    let groupBody = '';
     chord.forEach(function(n){
       const noteY = tonNoteY(n.l, n.o);
       if(noteY < groupMinY) groupMinY = noteY;
       if(noteY > groupMaxY) groupMaxY = noteY;
       if(noteY > botLine + TON_SG*0.5){
         let ly = botLine+TON_SG;
-        while(ly <= noteY+TON_SG*0.3){ body += '<line x1="'+(cx-ledW)+'" y1="'+ly+'" x2="'+(cx+ledW)+'" y2="'+ly+'" stroke="'+c+'" stroke-width="1.8"/>'; if(ly>ledgerMaxY)ledgerMaxY=ly; ly += TON_SG; }
+        while(ly <= noteY+TON_SG*0.3){ groupBody += '<line x1="'+(cx-ledW)+'" y1="'+ly+'" x2="'+(cx+ledW)+'" y2="'+ly+'" stroke="'+c+'" stroke-width="1.8"/>'; if(ly>ledgerMaxY)ledgerMaxY=ly; ly += TON_SG; }
       }
       if(noteY < topLine - TON_SG*0.5){
         let ly = topLine-TON_SG;
-        while(ly >= noteY-TON_SG*0.3){ body += '<line x1="'+(cx-ledW)+'" y1="'+ly+'" x2="'+(cx+ledW)+'" y2="'+ly+'" stroke="'+c+'" stroke-width="1.8"/>'; if(ly<ledgerMinY)ledgerMinY=ly; ly -= TON_SG; }
+        while(ly >= noteY-TON_SG*0.3){ groupBody += '<line x1="'+(cx-ledW)+'" y1="'+ly+'" x2="'+(cx+ledW)+'" y2="'+ly+'" stroke="'+c+'" stroke-width="1.8"/>'; if(ly<ledgerMinY)ledgerMinY=ly; ly -= TON_SG; }
       }
       if(noteY-TON_SG*1.5<ledgerMinY) ledgerMinY = noteY-TON_SG*1.5;
       if(noteY+TON_SG*1.5>ledgerMaxY) ledgerMaxY = noteY+TON_SG*1.5;
       const impliedBySig = keySig && keySig.letters.indexOf(n.l)>=0 ? sigDefaultAcc : '';
       const needsOwnSymbol = (n.a||'') !== (impliedBySig||'');
       const sym = needsOwnSymbol ? tonAccSymbol(n.a) : '';
-      if(sym){ body += '<text x="'+(cx-15)+'" y="'+(noteY+5)+'" font-size="15" fill="'+c+'" text-anchor="middle">'+sym+'</text>'; }
-      body += '<ellipse cx="'+cx+'" cy="'+noteY.toFixed(1)+'" rx="7.2" ry="5.6" fill="'+c+'" transform="rotate(-18,'+cx+','+noteY+')"/>';
+      if(sym){ groupBody += '<text x="'+(cx-15)+'" y="'+(noteY+5)+'" font-size="15" fill="'+c+'" text-anchor="middle">'+sym+'</text>'; }
+      groupBody += '<ellipse cx="'+cx+'" cy="'+noteY.toFixed(1)+'" rx="7.2" ry="5.6" fill="'+c+'" transform="rotate(-18,'+cx+','+noteY+')"/>';
     });
     /* Palcowanie tuż przy SAMEJ nucie (nad najwyższą / pod najniższą
        w tej kolumnie), nie przy stałej wysokości względem pięciolinii —
@@ -232,23 +234,33 @@ function tonBuildStaffSvg(groups, fingerRows, keySig, chordLabels){
     if(fingerRows){
       if(fingerRows.rh && fingerRows.rh[gi]!=null){
         const fy = Math.min(groupMinY, topLine) - TON_SG*1.3;
-        body += '<text x="'+cx+'" y="'+fy.toFixed(1)+'" font-size="13" font-weight="800" fill="#d4af37" text-anchor="middle">'+fingerRows.rh[gi]+'</text>';
+        groupBody += '<text x="'+cx+'" y="'+fy.toFixed(1)+'" font-size="13" font-weight="800" fill="#d4af37" text-anchor="middle">'+fingerRows.rh[gi]+'</text>';
         if(fy-TON_SG*0.6 < ledgerMinY) ledgerMinY = fy-TON_SG*0.6;
       }
       if(fingerRows.lh && fingerRows.lh[gi]!=null){
         const fy = Math.max(groupMaxY, botLine) + TON_SG*1.6;
-        body += '<text x="'+cx+'" y="'+fy.toFixed(1)+'" font-size="13" font-weight="800" fill="#8a6d1a" text-anchor="middle">'+fingerRows.lh[gi]+'</text>';
+        groupBody += '<text x="'+cx+'" y="'+fy.toFixed(1)+'" font-size="13" font-weight="800" fill="#8a6d1a" text-anchor="middle">'+fingerRows.lh[gi]+'</text>';
         if(fy+TON_SG*0.6 > ledgerMaxY) ledgerMaxY = fy+TON_SG*0.6;
       }
     }
     /* Podpis pod akordem: funkcja (T/S/D) i nazwa akordu (np. "E-dur") —
        dwie linijki pod najniższą nutą kolumny. */
     if(chordLabels && chordLabels[gi]){
+      const fn = chordLabels[gi].fn||'';
+      const fnSize = fn.length>4 ? 10.5 : 14;
       const baseY = Math.max(groupMaxY, botLine) + TON_SG*1.5;
-      body += '<text x="'+cx+'" y="'+baseY.toFixed(1)+'" font-size="14" font-weight="800" fill="'+c+'" text-anchor="middle">'+chordLabels[gi].fn+'</text>';
-      const nameY = baseY + TON_SG*1.15;
-      body += '<text x="'+cx+'" y="'+nameY.toFixed(1)+'" font-size="12" fill="#64748b" text-anchor="middle">'+chordLabels[gi].name+'</text>';
-      if(nameY+TON_SG*0.5 > ledgerMaxY) ledgerMaxY = nameY+TON_SG*0.5;
+      groupBody += '<text x="'+cx+'" y="'+baseY.toFixed(1)+'" font-size="'+fnSize+'" font-weight="800" fill="'+c+'" text-anchor="middle">'+fn+'</text>';
+      if(chordLabels[gi].name){
+        const nameY = baseY + TON_SG*1.15;
+        groupBody += '<text x="'+cx+'" y="'+nameY.toFixed(1)+'" font-size="12" fill="#64748b" text-anchor="middle">'+chordLabels[gi].name+'</text>';
+        if(nameY+TON_SG*0.5 > ledgerMaxY) ledgerMaxY = nameY+TON_SG*0.5;
+      } else if(baseY+TON_SG*0.5 > ledgerMaxY){ ledgerMaxY = baseY+TON_SG*0.5; }
+    }
+    /* Kolumny akordów T/S/D są klikalne — pokazują przewroty danego akordu. */
+    if(clickKeys && clickKeys[gi]!=null){
+      body += '<g class="ton-chord-col" style="cursor:pointer" onclick="tonShowInversions(\''+clickKeys[gi]+'\')">'+groupBody+'</g>';
+    } else {
+      body += groupBody;
     }
   });
 
@@ -261,6 +273,7 @@ function tonBuildStaffSvg(groups, fingerRows, keySig, chordLabels){
 let tonSelected = null; /* {posIdx, isMinor} */
 let tonOctaves = 1;
 let tonHand = 'rh';
+let tonInversionFn = null; /* 'T' | 'S' | 'D' | null — który akord ma pokazane przewroty */
 
 function tonBuildCircleSvg(){
   const cx=220, cy=220, rOuter=200, rOuterLabel=175, rInner=120, rInnerLabel=95;
@@ -296,8 +309,45 @@ function tonWedgePath(cx,cy,r0,r1,a0,a1){
 
 function tonSelectKey(posIdx, isMinor){
   tonSelected = {posIdx, isMinor};
+  tonInversionFn = null;
   document.getElementById('cofWrap').innerHTML = tonBuildCircleSvg();
   tonRenderDetail();
+}
+
+/* Przewroty triady: pol. zasadnicza [R,3,5]; przewrót 1 [3,5,R+8]; przewrót 2 [5,R+8,3+8]. */
+function tonChordInversions(chord){
+  const bump = function(n){ return {l:n.l, a:n.a, o:n.o+1}; };
+  return [
+    chord,
+    [chord[1], chord[2], bump(chord[0])],
+    [chord[2], bump(chord[0]), bump(chord[1])]
+  ];
+}
+
+function tonShowInversions(fn){
+  tonInversionFn = (tonInversionFn===fn) ? null : fn;
+  tonRenderInversions();
+}
+
+function tonRenderInversions(){
+  const wrap = document.getElementById('tonInversions');
+  if(!wrap) return;
+  if(!tonInversionFn || !tonSelected){ wrap.innerHTML = ''; wrap.style.display = 'none'; return; }
+  const kd = tonKeyData(tonSelected.posIdx, tonSelected.isMinor);
+  const chordMap = {T:kd.chordT, S:kd.chordS, D:kd.chordD};
+  const chord = chordMap[tonInversionFn];
+  if(!chord){ wrap.innerHTML = ''; wrap.style.display = 'none'; return; }
+  const isMinorQuality = tonInversionFn==='D' ? false : kd.isMinor;
+  const invs = tonChordInversions(chord);
+  const invLabels = [
+    {fn:'Zasadnicza', name:''},
+    {fn:'Przewrót 1', name:''},
+    {fn:'Przewrót 2', name:''}
+  ];
+  const keySig = {type: kd.accType, letters: kd.accLetters};
+  wrap.style.display = 'flex';
+  wrap.innerHTML = '<h4>Przewroty akordu '+tonInversionFn+' ('+tonKeyName(chord[0].l, chord[0].a, isMinorQuality)+')</h4>'+
+    '<div class="ton-staff-wrap">'+tonBuildStaffSvg(invs, null, keySig, invLabels, null, 76)+'</div>';
 }
 
 function tonSetOctaves(n){
@@ -349,7 +399,8 @@ function tonRenderDetail(){
     {fn:'S', name: tonKeyName(kd.chordS[0].l, kd.chordS[0].a, kd.isMinor)},
     {fn:'D', name: tonKeyName(kd.chordD[0].l, kd.chordD[0].a, false)}
   ];
-  document.getElementById('tonChordsStaff').innerHTML = tonBuildStaffSvg([kd.chordT, kd.chordS, kd.chordD], null, keySig, chordLabels);
+  document.getElementById('tonChordsStaff').innerHTML = tonBuildStaffSvg([kd.chordT, kd.chordS, kd.chordD], null, keySig, chordLabels, ['T','S','D']);
+  tonRenderInversions();
 
   /* Pasaż — rozłożony akord toniki (R-3-5 na każdą oktawę, kończy się
      górnym prymesem), z uniwersalnym palcowaniem 1-2-3(-1-2-3...)-5 w RP
@@ -417,4 +468,28 @@ function hideTonacjeMode(){
   if(card) card.style.display = '';
   const scoreBar = document.querySelector('.score-bar');
   if(scoreBar) scoreBar.style.display = '';
+  tonCloseAllFullscreen();
 }
+
+/* Pełnoekranowy podgląd pojedynczej sekcji (Gama / Akordy) — przełącza
+   klasę na kontenerze sekcji, CSS robi resztę (position:fixed na cały
+   ekran). Przycisk w nagłówku zmienia etykietę na "Zamknij". */
+function tonToggleFullscreen(sectionId){
+  const el = document.getElementById(sectionId);
+  if(!el) return;
+  const isFs = el.classList.toggle('ton-fullscreen');
+  const btn = el.querySelector('.ton-fs-btn');
+  if(btn) btn.textContent = isFs ? '✕ Zamknij' : '⛶ Pełny ekran';
+  document.body.classList.toggle('ton-fs-active', document.querySelectorAll('.ton-detail-section.ton-fullscreen').length>0);
+}
+function tonCloseAllFullscreen(){
+  document.querySelectorAll('.ton-detail-section.ton-fullscreen').forEach(function(el){
+    el.classList.remove('ton-fullscreen');
+    const btn = el.querySelector('.ton-fs-btn');
+    if(btn) btn.textContent = '⛶ Pełny ekran';
+  });
+  document.body.classList.remove('ton-fs-active');
+}
+document.addEventListener('keydown', function(e){
+  if(e.key==='Escape') tonCloseAllFullscreen();
+});
