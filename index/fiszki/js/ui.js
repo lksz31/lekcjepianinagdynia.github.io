@@ -4,6 +4,7 @@
 
 /* ── Klawisze trybu ── */
 function setMode(m){
+  if(typeof hideTonacjeMode==='function')hideTonacjeMode();
   mode=m;cnt=0;ok=0;selfCheckActive=false;
   document.getElementById('sCnt').textContent='0';
   document.getElementById('cCnt').textContent='0';
