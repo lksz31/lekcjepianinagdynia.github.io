@@ -81,6 +81,7 @@
         <button class="mb active" id="mb-reveal"  onclick="setMode('reveal')">Zagraj nuty</button>
         <button class="mb"        id="mb-place"   onclick="setMode('place')">Umieść nutę</button>
         <button class="mb"        id="mb-choice"  onclick="setMode('choice')">Zgadnij odpowiedź</button>
+        <button class="mb"        id="mb-tonacje" onclick="showTonacjeMode()">Wyświetl tonację</button>
       </div>
     </div>
     <button class="ctrl-collapse-btn" id="collapseBtn" onclick="togglePanel()">▲ Zwiń</button>
@@ -325,6 +326,50 @@
   </div>
 </div>
 
+<!-- WIDOK: WYŚWIETL TONACJĘ (koło kwintowe) -->
+<div class="card tonacje-view" id="tonacjeView" style="display:none;">
+  <p class="instructions">Kliknij tonację na kole kwintowym (zewnętrzny pierścień — dur, wewnętrzny — moll), żeby zobaczyć jej gamę, akordy T–S–D i pasaż z palcowaniem.</p>
+
+  <div class="circle-of-fifths-wrap" id="cofWrap"></div>
+
+  <div class="ton-detail" id="tonDetail" style="display:none;">
+    <h3 id="tonDetailTitle"></h3>
+    <div class="ton-detail-sigs" id="tonDetailSigs"></div>
+
+    <div class="ton-detail-section">
+      <h4>Gama</h4>
+      <div class="ton-staff-wrap" id="tonScaleStaff"></div>
+    </div>
+
+    <div class="ton-detail-section">
+      <h4>Akordy T – S – D</h4>
+      <div class="ton-staff-wrap" id="tonChordsStaff"></div>
+    </div>
+
+    <div class="ton-detail-section">
+      <h4>Pasaż (z palcowaniem)</h4>
+      <div class="tonacje-controls">
+        <div class="tonacje-ctrl-group">
+          <span class="tonacje-ctrl-label">Oktawy</span>
+          <div class="tonacje-btn-row" id="octaveBtnRow">
+            <button type="button" class="tonacje-opt-btn active" data-oct="1" onclick="tonSetOctaves(1)">1 oktawa</button>
+            <button type="button" class="tonacje-opt-btn" data-oct="2" onclick="tonSetOctaves(2)">2 oktawy</button>
+          </div>
+        </div>
+        <div class="tonacje-ctrl-group">
+          <span class="tonacje-ctrl-label">Ręka</span>
+          <div class="tonacje-btn-row" id="handBtnRow">
+            <button type="button" class="tonacje-opt-btn active" data-hand="rh" onclick="tonSetHand('rh')">Prawa</button>
+            <button type="button" class="tonacje-opt-btn" data-hand="lh" onclick="tonSetHand('lh')">Lewa</button>
+            <button type="button" class="tonacje-opt-btn" data-hand="both" onclick="tonSetHand('both')">Obie</button>
+          </div>
+        </div>
+      </div>
+      <div class="ton-staff-wrap" id="tonPassage"></div>
+    </div>
+  </div>
+</div>
+
 <div class="score-bar">
   Wylosowanych: <strong id="sCnt">0</strong>
   &nbsp;·&nbsp;
@@ -426,6 +471,7 @@
 <script src="js/mic.js"></script>
 <script src="js/logic.js"></script>
 <script src="js/ui.js"></script>
+<script src="js/tonacje.js"></script>
 <script src="js/form.js"></script>
 <script>
   /* START – inicjalizacja */
