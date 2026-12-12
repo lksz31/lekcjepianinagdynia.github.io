@@ -8,6 +8,7 @@ let revealState=false, cnt=0, ok=0;
 let timerSec=0, timerLeft=0, timerInt=null;
 let micOn=false, aCtx=null, analyser=null, micSt=null, pitchInt=null;
 let freqHist=[], cooldown=false;
+let micIgnoreUntil=0; /* detectPitch ignoruje próbki do tego czasu (performance.now()) — pozwala buforowi analysera "zapomnieć" poprzednią nutę po narysowaniu nowej, patrz go() w logic.js */
 let panelOpen=true, micSettingsOpen=false;
 let lastDrawnNote=null;
 let selfCheckActive=false;

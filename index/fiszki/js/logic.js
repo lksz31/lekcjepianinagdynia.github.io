@@ -56,6 +56,7 @@ function go(){
     document.getElementById('choiceSec').style.display='none';
     notes.forEach(()=>{const b=document.createElement('div');b.className='nb hidden';b.textContent='?';document.getElementById('namesRow').appendChild(b);});
     resetMicUI();
+    freqHist=[];micIgnoreUntil=performance.now()+300; /* bufor analysera (fftSize 8192) wciąż niesie ~0.15-0.2s dźwięku poprzedniej nuty — nie dopasowuj do nowej przez chwilę po jej narysowaniu */
   }else{
     selfCheckActive=false;updateSelfCheckVisibility();
     cnt++;document.getElementById('sCnt').textContent=cnt;
