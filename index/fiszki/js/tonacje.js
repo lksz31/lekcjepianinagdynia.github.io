@@ -90,19 +90,31 @@ function tonKeyName(letter, acc, isMinor){
   return stem.charAt(0).toUpperCase()+stem.slice(1)+'-dur';
 }
 
-/* Buduje gamę (tablica nut) zaczynając zawsze od toniki w oktawie
+/* Buduje gamę (tablica nut) zaczynając domyślnie od toniki w oktawie
    razkreślnej (octaveIdx 0) — ujednolicony rejestr do wyświetlania,
-   niezależny od prawdziwego, "naturalnego" rejestru danej tonacji. */
-function tonBuildScale(tonicLetter, accType, accLetters, steps){
+   niezależny od prawdziwego, "naturalnego" rejestru danej tonacji.
+   baseOctave pozwala przesunąć cały rejestr dla pojedynczej tonacji
+   (patrz tonBaseOctave) — np. b-moll zapisywane od małego b. */
+function tonBuildScale(tonicLetter, accType, accLetters, steps, baseOctave){
+  baseOctave = baseOctave || 0;
   const startIdx = TON_LETTERS.indexOf(tonicLetter);
   const acc = accType==='sharp' ? '#' : (accType==='flat' ? 'b' : '');
   const notes = [];
   for(let i=0;i<=steps;i++){
     const letter = TON_LETTERS[(startIdx+i)%7];
-    const octaveIdx = Math.floor((startIdx+i)/7);
+    const octaveIdx = baseOctave + Math.floor((startIdx+i)/7);
     notes.push({l:letter, a: accLetters.indexOf(letter)>=0 ? acc : '', o:octaveIdx});
   }
   return notes;
+}
+
+/* Rejestr wyjątkowy dla pojedynczych tonacji, gdzie ujednolicony start
+   od toniki razkreślnej wygląda nienaturalnie na pięciolinii — np.
+   b-moll ma być zapisywane od małego b (pod pierwszą dodaną linią
+   dolną), czyli oktawę niżej niż domyślnie. */
+function tonBaseOctave(posIdx, isMinor){
+  if(posIdx===7 && isMinor) return -1; /* b-moll */
+  return 0;
 }
 
 function tonKeyData(posIdx, isMinor){
@@ -110,10 +122,11 @@ function tonKeyData(posIdx, isMinor){
   const tonicLetter = isMinor ? pos.minorTonic : pos.majorTonic;
   const rawAcc = pos.accType==='sharp' ? '#' : (pos.accType==='flat' ? 'b' : '');
   const acc = pos.accLetters.indexOf(tonicLetter)>=0 ? rawAcc : '';
-  const scalePool = tonBuildScale(tonicLetter, pos.accType, pos.accLetters, 21); /* zapas pod akordy i 2 oktawy */
+  const baseOctave = tonBaseOctave(posIdx, isMinor);
+  const scalePool = tonBuildScale(tonicLetter, pos.accType, pos.accLetters, 21, baseOctave); /* zapas pod akordy i 2 oktawy */
   let chordD;
   if(isMinor){
-    chordD = TON_DOM_OVERRIDE_MINOR[posIdx].map(n=>({l:n.l, a:n.a, o:n.o}));
+    chordD = TON_DOM_OVERRIDE_MINOR[posIdx].map(n=>({l:n.l, a:n.a, o:n.o+baseOctave}));
   }else{
     chordD = [scalePool[4], scalePool[6], scalePool[8]];
   }
@@ -152,6 +165,18 @@ function tonAccSymbol(acc){
   return '';
 }
 
+/* Różne znaki chromatyczne mają inny "środek optyczny" względem linii
+   bazowej SVG <text> — bemol (okrągły brzuszek u dołu znaku) trzeba
+   podnieść wyżej i zrobić wyraźnie większym/grubszym, żeby jednoznacznie
+   wskazywał obniżoną nutę; krzyżyk jest optycznie wyśrodkowany, więc
+   wystarczy go tylko delikatnie powiększyć. baseSize/baseDy dotyczą
+   znaków przy samej nucie — w sygnaturze przy kluczu dodajemy +2 do size. */
+function tonAccGlyphStyle(sym){
+  if(sym==='♭') return {dy:3.2, size:21};
+  if(sym==='♮') return {dy:4.5, size:18};
+  return {dy:5.5, size:18}; /* ♯ i 𝄪 */
+}
+
 /* Pozycje znaków przykluczowych w kluczu wiolinowym (litera → oktawa,
    w której rysuje się dany krzyżyk/bemol) — zweryfikowane względem
    standardowych obrazów sygnatur: Fis na górnej lince, Gis tuż nad
@@ -180,7 +205,7 @@ function tonBuildStaffSvg(groups, fingerRows, keySig, chordLabels, clickKeys, st
   const topLine = TON_STAFF_TOP, botLine = TON_STAFF_TOP+4*TON_SG, ledW = 10;
   const clefW = TON_SG*TON_CLEF.chMul*TON_CLEF.ratio;
   const sigGlyphs = keySig ? tonBuildKeySigGlyphs(keySig.type, keySig.letters) : [];
-  const sigW = sigGlyphs.length ? sigGlyphs.length*13 + 14 : 0;
+  const sigW = sigGlyphs.length ? sigGlyphs.length*15 + 14 : 0;
   const leftPad = clefW + 20 + sigW;
   const W = leftPad + groups.length*stepX + 24;
   const sigDefaultAcc = keySig && keySig.type!=='none' ? (keySig.type==='sharp'?'#':'b') : null;
@@ -196,9 +221,10 @@ function tonBuildStaffSvg(groups, fingerRows, keySig, chordLabels, clickKeys, st
   body += '<image href="'+TON_CLEF.url+'" x="8" y="'+cy.toFixed(1)+'" width="'+cw.toFixed(1)+'" height="'+ch.toFixed(1)+'" preserveAspectRatio="none"/>';
 
   sigGlyphs.forEach(function(g, gi){
-    const gx = clefW + 20 + gi*13;
+    const gx = clefW + 20 + gi*15;
     const gy = tonNoteY(g.letter, g.octaveIdx);
-    body += '<text x="'+gx+'" y="'+(gy+5.5)+'" font-size="17" fill="'+c+'" text-anchor="middle">'+g.sym+'</text>';
+    const gs = tonAccGlyphStyle(g.sym);
+    body += '<text x="'+gx+'" y="'+(gy+gs.dy)+'" font-size="'+(gs.size+2)+'" font-weight="700" fill="'+c+'" text-anchor="middle">'+g.sym+'</text>';
     if(gy-TON_SG*1.3<ledgerMinY) ledgerMinY = gy-TON_SG*1.3;
     if(gy+TON_SG*1.3>ledgerMaxY) ledgerMaxY = gy+TON_SG*1.3;
   });
@@ -224,7 +250,10 @@ function tonBuildStaffSvg(groups, fingerRows, keySig, chordLabels, clickKeys, st
       const impliedBySig = keySig && keySig.letters.indexOf(n.l)>=0 ? sigDefaultAcc : '';
       const needsOwnSymbol = (n.a||'') !== (impliedBySig||'');
       const sym = needsOwnSymbol ? tonAccSymbol(n.a) : '';
-      if(sym){ groupBody += '<text x="'+(cx-15)+'" y="'+(noteY+5)+'" font-size="15" fill="'+c+'" text-anchor="middle">'+sym+'</text>'; }
+      if(sym){
+        const gs = tonAccGlyphStyle(sym);
+        groupBody += '<text x="'+(cx-16)+'" y="'+(noteY+gs.dy)+'" font-size="'+gs.size+'" font-weight="700" fill="'+c+'" text-anchor="middle">'+sym+'</text>';
+      }
       groupBody += '<ellipse cx="'+cx+'" cy="'+noteY.toFixed(1)+'" rx="7.2" ry="5.6" fill="'+c+'" transform="rotate(-18,'+cx+','+noteY+')"/>';
     });
     /* Palcowanie tuż przy SAMEJ nucie (nad najwyższą / pod najniższą
