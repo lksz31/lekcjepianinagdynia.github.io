@@ -469,6 +469,7 @@ function tonInitView(){
    po prostu chowa panel ustawień + kartę ćwiczeń i pokazuje koło
    kwintowe w ich miejsce. */
 function showTonacjeMode(){
+  if(typeof hideGenChordsMode==='function') hideGenChordsMode();
   document.querySelectorAll('.mode-btns .mb').forEach(function(b){ b.classList.remove('active'); });
   const btn = document.getElementById('mb-tonacje');
   if(btn) btn.classList.add('active');
