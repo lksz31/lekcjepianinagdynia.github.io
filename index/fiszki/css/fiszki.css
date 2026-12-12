@@ -441,3 +441,17 @@ body.ton-fs-active .mobile-nav{display:none!important;}
 .tonacje-opt-btn.active{background:var(--gold);border-color:var(--gold);color:#1a1a2e;}
 @media(max-width:600px){.cof-label-major{font-size:14px;}.cof-label-minor{font-size:10px;}}
 body.kid-mode .place-arrow-btn:hover{background:linear-gradient(135deg,#29b6f6,#0288d1)!important;color:white!important;border-color:transparent!important;}
+
+/* Generuj akordy */
+.genchords-view{width:100%;max-width:640px;flex-direction:column;align-items:center;gap:4px;margin:0 auto;}
+.gc-answers{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:4px;}
+.gc-answer-btn{background:white;border:2px solid var(--border);border-radius:14px;padding:10px 20px;font-size:0.95rem;font-weight:700;color:var(--navy);cursor:pointer;transition:0.2s;font-family:'Poppins',sans-serif;}
+.gc-answer-btn:hover:not(:disabled){border-color:var(--gold);}
+.gc-answer-btn:disabled{cursor:default;}
+.gc-answer-btn.gc-correct{background:#dcfce7;border-color:var(--green);color:#166534;}
+.gc-answer-btn.gc-wrong{background:#fee2e2;border-color:#dc2626;color:#991b1b;}
+.gc-feedback{min-height:1.4em;font-weight:700;font-size:0.9rem;text-align:center;margin-top:8px;}
+.gc-feedback.gc-ok{color:var(--green);}
+.gc-feedback.gc-bad{color:#dc2626;}
+.gc-score{color:#64748b;font-size:0.82rem;margin-top:2px;}
+.gc-next-btn{margin-top:4px;}

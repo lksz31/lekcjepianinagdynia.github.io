@@ -82,6 +82,7 @@
         <button class="mb"        id="mb-place"   onclick="setMode('place')">Umieść nutę</button>
         <button class="mb"        id="mb-choice"  onclick="setMode('choice')">Zgadnij odpowiedź</button>
         <button class="mb"        id="mb-tonacje" onclick="showTonacjeMode()">Wyświetl tonację</button>
+        <button class="mb"        id="mb-genchords" onclick="showGenChordsMode()">Generuj akordy</button>
       </div>
     </div>
     <button class="ctrl-collapse-btn" id="collapseBtn" onclick="togglePanel()">▲ Zwiń</button>
@@ -379,6 +380,31 @@
   </div>
 </div>
 
+<!-- WIDOK: GENERUJ AKORDY (podtryb fiszek nutowych) -->
+<div class="card genchords-view" id="genChordsView" style="display:none;">
+  <p class="instructions">Appka losuje akord T–S–D w losowej tonacji. Wybierz styl podpisu i zgadnij poprawną odpowiedź.</p>
+
+  <div class="tonacje-controls">
+    <div class="tonacje-ctrl-group">
+      <span class="tonacje-ctrl-label">Styl podpisu</span>
+      <div class="tonacje-btn-row" id="gcStyleRow">
+        <button type="button" class="tonacje-opt-btn active" data-style="funkcyjnie" onclick="gcSetStyle('funkcyjnie')">Funkcyjnie</button>
+        <button type="button" class="tonacje-opt-btn" data-style="akordowo" onclick="gcSetStyle('akordowo')">Akordowo</button>
+        <button type="button" class="tonacje-opt-btn" data-style="basCyfrowany" onclick="gcSetStyle('basCyfrowany')">Bas cyfrowany</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="ton-detail-section">
+    <div class="ton-staff-wrap" id="gcStaff"></div>
+  </div>
+
+  <div class="gc-answers" id="gcAnswers"></div>
+  <div class="gc-feedback" id="gcFeedback"></div>
+  <div class="gc-score" id="gcScore"></div>
+  <button type="button" class="tonacje-opt-btn gc-next-btn" id="gcNextBtn" onclick="gcNewRound()" style="display:none;">Losuj kolejny akord →</button>
+</div>
+
 <div class="score-bar">
   Wylosowanych: <strong id="sCnt">0</strong>
   &nbsp;·&nbsp;
@@ -481,6 +507,7 @@
 <script src="js/logic.js"></script>
 <script src="js/ui.js"></script>
 <script src="js/tonacje.js"></script>
+<script src="js/genchords.js"></script>
 <script src="js/form.js"></script>
 <script>
   /* START – inicjalizacja */
