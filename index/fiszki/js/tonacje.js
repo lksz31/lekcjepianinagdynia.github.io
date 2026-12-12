@@ -110,7 +110,6 @@ function tonKeyData(posIdx, isMinor){
   const tonicLetter = isMinor ? pos.minorTonic : pos.majorTonic;
   const rawAcc = pos.accType==='sharp' ? '#' : (pos.accType==='flat' ? 'b' : '');
   const acc = pos.accLetters.indexOf(tonicLetter)>=0 ? rawAcc : '';
-  const scale1 = tonBuildScale(tonicLetter, pos.accType, pos.accLetters, 7);
   const scalePool = tonBuildScale(tonicLetter, pos.accType, pos.accLetters, 21); /* zapas pod akordy i 2 oktawy */
   let chordD;
   if(isMinor){
@@ -125,7 +124,7 @@ function tonKeyData(posIdx, isMinor){
     tonicLetter, acc,
     name: tonKeyName(tonicLetter, acc, isMinor),
     accType: pos.accType, accCount: pos.accLetters.length, accLetters: pos.accLetters,
-    scale1, scalePool,
+    scalePool,
     chordT, chordS, chordD,
     fingerRH: (isMinor?TON_FINGER_RH_MINOR:TON_FINGER_RH_MAJOR)[posIdx].split(' ').map(Number),
     fingerLH: (isMinor?TON_FINGER_LH_MINOR:TON_FINGER_LH_MAJOR)[posIdx].split(' ').map(Number)
@@ -281,21 +280,43 @@ function tonRenderDetail(){
   const sigText = kd.accCount===0 ? 'Brak znaków przykluczowych' : kd.accCount+' '+sigWord+' przy kluczu ('+sigNames.join(', ')+')';
   document.getElementById('tonDetailSigs').textContent = sigText;
 
-  /* Gama – 1 oktawa, same nuty bez palcowania */
-  document.getElementById('tonScaleStaff').innerHTML = tonBuildStaffSvg(kd.scale1.map(function(n){ return [n]; }), null);
+  /* Gama — 1 lub 2 oktawy, z palcowaniem wg wybranej ręki/rąk */
+  const steps = tonOctaves*7;
+  const scaleNotes = kd.scalePool.slice(0, steps+1);
+  const scaleFingerRH = tonOctaves===1 ? kd.fingerRH.slice(0,8) : kd.fingerRH.slice(0,8).concat(kd.fingerRH.slice(1,8));
+  const scaleFingerLH = tonOctaves===1 ? kd.fingerLH.slice(0,8) : kd.fingerLH.slice(0,8).concat(kd.fingerLH.slice(1,8));
+  const scaleRows = {};
+  if(tonHand==='rh' || tonHand==='both') scaleRows.rh = scaleFingerRH;
+  if(tonHand==='lh' || tonHand==='both') scaleRows.lh = scaleFingerLH;
+  document.getElementById('tonScaleStaff').innerHTML = tonBuildStaffSvg(scaleNotes.map(function(n){ return [n]; }), scaleRows);
 
   /* Akordy T – S – D, trzy kolumny, każda to triada */
   document.getElementById('tonChordsStaff').innerHTML = tonBuildStaffSvg([kd.chordT, kd.chordS, kd.chordD], null);
 
-  /* Pasaż — 1 lub 2 oktawy, z palcowaniem wg wybranej ręki/rąk */
-  const steps = tonOctaves*7;
-  const passageNotes = kd.scalePool.slice(0, steps+1);
-  const fingerBase = tonOctaves===1 ? kd.fingerRH.slice(0,8) : kd.fingerRH.slice(0,8).concat(kd.fingerRH.slice(1,8));
-  const fingerBaseLH = tonOctaves===1 ? kd.fingerLH.slice(0,8) : kd.fingerLH.slice(0,8).concat(kd.fingerLH.slice(1,8));
-  const rows = {};
-  if(tonHand==='rh' || tonHand==='both') rows.rh = fingerBase;
-  if(tonHand==='lh' || tonHand==='both') rows.lh = fingerBaseLH;
-  document.getElementById('tonPassage').innerHTML = tonBuildStaffSvg(passageNotes.map(function(n){ return [n]; }), rows);
+  /* Pasaż — rozłożony akord toniki (R-3-5 na każdą oktawę, kończy się
+     górnym prymesem), z uniwersalnym palcowaniem 1-2-3(-1-2-3...)-5 w RP
+     i 5-3-2(-5-3-2...)-1 w LR — standardowe, niezależne od tonacji, bo
+     przy akordzie łamanym (bez biegu legato) dłoń za każdym razem się
+     przestawia, więc unikanie kciuka na czarnym klawiszu nie jest tu
+     potrzebne tak jak w gamie. */
+  const arp = tonBuildArpeggio(kd, tonOctaves);
+  const arpRows = {};
+  if(tonHand==='rh' || tonHand==='both') arpRows.rh = arp.fingerRH;
+  if(tonHand==='lh' || tonHand==='both') arpRows.lh = arp.fingerLH;
+  document.getElementById('tonPassage').innerHTML = tonBuildStaffSvg(arp.notes.map(function(n){ return [n]; }), arpRows);
+}
+
+function tonBuildArpeggio(kd, octaves){
+  const notes = [], fingerRH = [], fingerLH = [];
+  for(let oct=0; oct<octaves; oct++){
+    notes.push(kd.scalePool[oct*7+0], kd.scalePool[oct*7+2], kd.scalePool[oct*7+4]);
+    fingerRH.push(1,2,3);
+    fingerLH.push(5,3,2);
+  }
+  notes.push(kd.scalePool[octaves*7+0]);
+  fingerRH.push(5);
+  fingerLH.push(1);
+  return {notes, fingerRH, fingerLH};
 }
 
 function tonInitView(){
