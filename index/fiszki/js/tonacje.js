@@ -392,8 +392,11 @@ function showTonacjeMode(){
   document.querySelectorAll('.mode-btns .mb').forEach(function(b){ b.classList.remove('active'); });
   const btn = document.getElementById('mb-tonacje');
   if(btn) btn.classList.add('active');
-  const ctrlOuter = document.querySelector('.ctrl-outer');
-  if(ctrlOuter) ctrlOuter.style.display = 'none';
+  /* Chowamy TYLKO szczegółowe ustawienia (#ctrlBody) — pasek z przyciskami
+     trybów (.ctrl-topbar) musi zostać widoczny, inaczej nie da się wrócić
+     do innego trybu z poziomu koła kwintowego. */
+  const ctrlBody = document.getElementById('ctrlBody');
+  if(ctrlBody) ctrlBody.style.display = 'none';
   const card = document.getElementById('card');
   if(card) card.style.display = 'none';
   const scoreBar = document.querySelector('.score-bar');
@@ -408,8 +411,8 @@ function hideTonacjeMode(){
   if(view) view.style.display = 'none';
   const btn = document.getElementById('mb-tonacje');
   if(btn) btn.classList.remove('active');
-  const ctrlOuter = document.querySelector('.ctrl-outer');
-  if(ctrlOuter) ctrlOuter.style.display = '';
+  const ctrlBody = document.getElementById('ctrlBody');
+  if(ctrlBody) ctrlBody.style.display = '';
   const card = document.getElementById('card');
   if(card) card.style.display = '';
   const scoreBar = document.querySelector('.score-bar');
