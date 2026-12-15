@@ -408,9 +408,16 @@
 
 <!-- WIDOK: ZBUDUJ AKORD (podtryb fiszek nutowych) -->
 <div class="card buildchord-view" id="buildChordView" style="display:none;">
-  <p class="instructions">Appka losuje akord (dur / moll / zmniejszony / zwiększony) w losowej tonacji. Wskaż jego dźwięki — klikając klawisze pianina albo wpisując nazwy dźwięków po polsku.</p>
+  <p class="instructions">Appka losuje akord w losowej tonacji. Wskaż jego dźwięki — klikając klawisze pianina albo wpisując nazwy dźwięków po polsku.</p>
 
   <div class="tonacje-controls">
+    <div class="tonacje-ctrl-group">
+      <span class="tonacje-ctrl-label">Poziom trudności</span>
+      <div class="tonacje-btn-row" id="bcDifficultyRow">
+        <button type="button" class="tonacje-opt-btn" data-level="basic" onclick="bcSetDifficulty('basic')">Podstawowe (dur/moll/dim/aug)</button>
+        <button type="button" class="tonacje-opt-btn active" data-level="adv" onclick="bcSetDifficulty('adv')">Trudne (septymy, napięcia, alt, sus...)</button>
+      </div>
+    </div>
     <div class="tonacje-ctrl-group">
       <span class="tonacje-ctrl-label">Nazwa akordu</span>
       <div class="tonacje-btn-row" id="bcLangRow">
