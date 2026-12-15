@@ -120,6 +120,7 @@ function gcRenderScore(){
    z ui.js (tamto uruchamia losowanie pojedynczej nuty i mikrofon). ── */
 function showGenChordsMode(){
   if(typeof hideTonacjeMode==='function') hideTonacjeMode();
+  if(typeof hideBuildChordMode==='function') hideBuildChordMode();
   document.querySelectorAll('.mode-btns .mb').forEach(function(b){ b.classList.remove('active'); });
   const btn = document.getElementById('mb-genchords');
   if(btn) btn.classList.add('active');
