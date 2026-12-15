@@ -199,7 +199,9 @@ function tonBuildKeySigGlyphs(accType, accLetters){
    dostają już własnego znaku przy nucie (tylko odstępstwa od sygnatury —
    np. kasownik albo podwyższony VII stopień w molu harmonicznym — nadal
    są zaznaczane przy samej nucie, zgodnie z zasadami zapisu nutowego). */
-function tonBuildStaffSvg(groups, fingerRows, keySig, chordLabels, clickKeys, stepXOverride){
+const TON_ROMAN = ['I','II','III','IV','V','VI','VII','VIII','IX','X'];
+/* degreeLabels: opcjonalnie podpis stopnia (cyfra rzymska) pod każdą kolumną. */
+function tonBuildStaffSvg(groups, fingerRows, keySig, chordLabels, clickKeys, stepXOverride, degreeLabels){
   const c = '#1e3a8a';
   const stepX = stepXOverride || TON_STEP_X;
   const topLine = TON_STAFF_TOP, botLine = TON_STAFF_TOP+4*TON_SG, ledW = 10;
@@ -271,6 +273,12 @@ function tonBuildStaffSvg(groups, fingerRows, keySig, chordLabels, clickKeys, st
         groupBody += '<text x="'+cx+'" y="'+fy.toFixed(1)+'" font-size="13" font-weight="800" fill="#8a6d1a" text-anchor="middle">'+fingerRows.lh[gi]+'</text>';
         if(fy+TON_SG*0.6 > ledgerMaxY) ledgerMaxY = fy+TON_SG*0.6;
       }
+    }
+    if(degreeLabels && degreeLabels[gi]){
+      const allLowest = groups.reduce(function(m, g){ return g.reduce(function(mm, n){ return Math.max(mm, tonNoteY(n.l, n.o)); }, m); }, botLine);
+      const dy = allLowest + TON_SG*(fingerRows && fingerRows.lh ? 2.9 : 1.6);
+      groupBody += '<text x="'+cx+'" y="'+dy.toFixed(1)+'" font-size="11.5" font-weight="800" fill="#64748b" text-anchor="middle" font-family="Georgia,serif">'+degreeLabels[gi]+'</text>';
+      if(dy+TON_SG*0.6 > ledgerMaxY) ledgerMaxY = dy+TON_SG*0.6;
     }
     /* Podpis pod akordem: funkcja (T/S/D) i nazwa akordu (np. "E-dur") —
        dwie linijki pod najniższą nutą kolumny. */
@@ -418,7 +426,8 @@ function tonRenderDetail(){
   const scaleRows = {};
   if(tonHand==='rh' || tonHand==='both') scaleRows.rh = scaleFingerRH;
   if(tonHand==='lh' || tonHand==='both') scaleRows.lh = scaleFingerLH;
-  document.getElementById('tonScaleStaff').innerHTML = tonBuildStaffSvg(scaleNotes.map(function(n){ return [n]; }), scaleRows, keySig);
+  const scaleDegrees = scaleNotes.map(function(n, i){ return TON_ROMAN[i%7]; });
+  document.getElementById('tonScaleStaff').innerHTML = tonBuildStaffSvg(scaleNotes.map(function(n){ return [n]; }), scaleRows, keySig, null, null, null, scaleDegrees);
 
   /* Akordy T – S – D, trzy kolumny, każda to triada — pod każdą
      podpisana funkcja i nazwa akordu (np. "E-dur"). D jest zawsze
@@ -441,7 +450,8 @@ function tonRenderDetail(){
   const arpRows = {};
   if(tonHand==='rh' || tonHand==='both') arpRows.rh = arp.fingerRH;
   if(tonHand==='lh' || tonHand==='both') arpRows.lh = arp.fingerLH;
-  document.getElementById('tonPassage').innerHTML = tonBuildStaffSvg(arp.notes.map(function(n){ return [n]; }), arpRows, keySig);
+  const arpDegrees = arp.notes.map(function(n, i){ return ['I','III','V'][i%3]; });
+  document.getElementById('tonPassage').innerHTML = tonBuildStaffSvg(arp.notes.map(function(n){ return [n]; }), arpRows, keySig, null, null, null, arpDegrees);
 }
 
 /* Palcowanie gamy na 2 oktawy z tabeli 1-oktawowej. Ostatni palec w

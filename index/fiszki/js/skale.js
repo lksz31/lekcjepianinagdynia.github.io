@@ -285,6 +285,10 @@ function skStaffSvg(cols, opts){
   const ch = SG*TON_CLEF.chMul, cw = ch*TON_CLEF.ratio;
   const cyClef = (top + TON_CLEF.refIdx*SG) - TON_CLEF.pct*ch;
   body += '<image href="'+TON_CLEF.url+'" x="8" y="'+cyClef.toFixed(1)+'" width="'+cw.toFixed(1)+'" height="'+ch.toFixed(1)+'" preserveAspectRatio="none"/>';
+  /* Wspólna linia dla podpisów stopni — pod najniższą nutą/palcowaniem. */
+  const lowestY = cols.reduce(function(m, col){ return Math.max(m, tonNoteY(col.note.l, col.note.o)); }, bot);
+  const anyLh = cols.some(function(col){ return col.lh!=null; });
+  const labelY = lowestY + SG*(anyLh ? 2.9 : 1.7);
   const lastAcc = {}; /* litera+oktawa → ostatni znak (do kasowników) */
   cols.forEach(function(col, i){
     const n = col.note;
@@ -322,8 +326,8 @@ function skStaffSvg(cols, opts){
       if(fy+SG*0.6>maxY) maxY = fy+SG*0.6;
     }
     if(col.label){
-      const ly = Math.max(y, bot) + SG*(col.lh!=null ? 2.9 : 1.7);
-      g += '<text x="'+cx+'" y="'+ly.toFixed(1)+'" font-size="11" font-weight="700" fill="'+(col.labelColor||'#64748b')+'" text-anchor="middle">'+col.label+'</text>';
+      const ly = labelY;
+      g += '<text x="'+cx+'" y="'+ly.toFixed(1)+'" font-size="11.5" font-weight="800" fill="'+(col.labelColor||'#64748b')+'" text-anchor="middle" font-family="Georgia,serif">'+col.label+'</text>';
       if(ly+SG*0.6>maxY) maxY = ly+SG*0.6;
     }
     if(y-SG*1.6<minY) minY = y-SG*1.6;
@@ -423,7 +427,7 @@ function skDerivation(scale, rootLetter, rootAcc){
   const fullCols = function(ns, extra){
     const lay = skLayout(ns, 1, extra && extra.letters);
     return lay.map(function(n, i){
-      const col = {note:n};
+      const col = {note:n, label: TON_ROMAN[i%ns.length]};
       if(extra && extra.colorOf) col.color = extra.colorOf(n, i);
       if(extra && extra.crossOf) col.crossed = extra.crossOf(n, i);
       if(extra && extra.ringOf) col.ring = extra.ringOf(n, i);
@@ -549,6 +553,7 @@ function skCardHTML(scale){
     if(fing.rh && (skHand==='rh' || skHand==='both')) col.rh = fing.rh[i];
     if(fing.lh && (skHand==='lh' || skHand==='both')) col.lh = fing.lh[i];
     if(n.deg===0) col.color = '#1e3a8a';
+    col.label = TON_ROMAN[n.deg] || String(n.deg+1);
     return col;
   });
   const stepsTxt = notes.map(function(n, i){
