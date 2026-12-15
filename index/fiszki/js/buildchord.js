@@ -892,9 +892,9 @@ function bcKbUpdateCaseBtn(){
 }
 function bcKbLetter(letter){
   const input = document.getElementById('bcTypedInput');
-  /* Po angielsku "bb" (B♭) i "b"+"b" (H, H) wyglądałyby tak samo —
-     odstęp między dźwiękami usuwa tę niejednoznaczność. */
-  if(bcKbLang==='en' && input.value && !/\s$/.test(input.value)) input.value += ' ';
+  /* Każdy nowy dźwięk oddzielamy spacją (w obu zapisach) — czytelniej,
+     a po angielsku "bb" (B♭) i "b"+"b" (H, H) przestają się mylić. */
+  if(input.value && !/\s$/.test(input.value)) input.value += ' ';
   const upper = bcKbLang==='en' ? !bcNextUpper : bcNextUpper; /* po angielsku domyślnie wielka */
   input.value += bcKbToken(letter, '', upper);
   bcLastTypedLetter = letter;
@@ -1055,7 +1055,9 @@ function bcCheckTypedAnswer(){
   const cleaned = bcCleanInput(raw);
   const matched = bcAcceptedVariants(bcCurrent).find(function(v){ return bcAnswerMatchesTarget(cleaned, v); });
   const isRight = !!matched;
-  const parsed = bcTokenize(cleaned);
+  /* Podpowiedź o nierozpoznanych znakach — według zapisu (polski albo
+     angielski), który pasuje do wpisu lepiej. */
+  const parsed = bcParseTypedNotes(raw);
   bcCurrent.answered = true;
   bcScore.total++; if(isRight) bcScore.correct++;
   const fb = document.getElementById('bcTypedFeedback');
