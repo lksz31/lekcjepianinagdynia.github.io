@@ -209,26 +209,44 @@ function bcSlashSuffix(chordInfo, lang){
   return '/'+(lang==='pl' ? bcNoteSymbolPL(chordInfo.slashBass.note) : bcNoteSymbolEN(chordInfo.slashBass.note));
 }
 
-function bcChordNamePL(chordInfo){
+/* Dla akordów podstawowych (dur/moll/zmniejszony/zwiększony — zostają
+   pełnym polskim słowem) i dla "noStack" (m(maj7), gdzie nawias znaczy
+   coś innego niż napięcie) — cała gotowa nazwa, bez rozkładania na
+   stos. Osobna funkcja, żeby bcChordNamePL/EN i bcChordLabelParts nie
+   wołały się nawzajem w kółko. */
+function bcBasicFullName(chordInfo, lang){
   const stem = bcStem(chordInfo.rootLetter, chordInfo.rootAcc);
   const q = chordInfo.quality;
-  const slash = bcSlashSuffix(chordInfo, 'pl');
-  if(q.tier==='basic'){
-    if(q.id==='maj') return stem.charAt(0).toUpperCase()+stem.slice(1)+'-dur'+slash;
-    if(q.id==='min') return stem+'-moll'+slash;
-    return stem+' '+q.plWord+slash;
+  const slash = bcSlashSuffix(chordInfo, lang);
+  if(lang==='pl'){
+    if(q.tier==='basic'){
+      if(q.id==='maj') return stem.charAt(0).toUpperCase()+stem.slice(1)+'-dur'+slash;
+      if(q.id==='min') return stem+'-moll'+slash;
+      return stem+' '+q.plWord+slash;
+    }
+    const symStem = stem==='b' ? 'b' : stem.charAt(0).toUpperCase()+stem.slice(1);
+    const suffix = q.enSuffix + (chordInfo.addOn ? '('+chordInfo.addOn.label+')' : '');
+    return symStem+suffix+slash;
   }
-  const suffix = q.enSuffix + (chordInfo.addOn ? '('+chordInfo.addOn.label+')' : '');
-  const symStem = stem==='b' ? 'b' : stem.charAt(0).toUpperCase()+stem.slice(1);
-  return symStem+suffix+slash;
-}
-
-function bcChordNameEN(chordInfo){
   const enLetter = BC_EN_LETTER[chordInfo.rootLetter];
   const accSym = chordInfo.rootAcc==='#' ? '#' : (chordInfo.rootAcc==='b' ? 'b' : '');
-  const q = chordInfo.quality;
   const suffix = q.tier==='basic' ? q.enSuffix : q.enSuffix + (chordInfo.addOn ? '('+chordInfo.addOn.label+')' : '');
-  return enLetter+accSym+suffix+bcSlashSuffix(chordInfo, 'en');
+  return enLetter+accSym+suffix+slash;
+}
+
+/* Wersje "płaskiego tekstu" (do zdań z informacją zwrotną, "Nazwij
+   akord" itd.) — dla akordów zaawansowanych po prostu spłaszczają ten
+   sam, poprawnie zlokalizowany wynik co stos w bcRenderLabelHTML
+   (usuwając znaczniki <span>), więc obie wersje zawsze się zgadzają. */
+function bcChordNamePL(chordInfo){
+  const q = chordInfo.quality;
+  if(q.tier==='basic' || q.noStack) return bcBasicFullName(chordInfo, 'pl');
+  return bcUnescapeHtml(bcRenderLabelHTML(chordInfo, 'pl').replace(/<[^>]+>/g, ''));
+}
+function bcChordNameEN(chordInfo){
+  const q = chordInfo.quality;
+  if(q.tier==='basic' || q.noStack) return bcBasicFullName(chordInfo, 'en');
+  return bcUnescapeHtml(bcRenderLabelHTML(chordInfo, 'en').replace(/<[^>]+>/g, ''));
 }
 
 function bcSymbolRootPL(chordInfo){
@@ -258,18 +276,27 @@ function bcParseNumberTokens(str){
    słowna (zwykły tekst) i stos cyfr napięć (7/9/11/13 + dostawka "add..."),
    malejąco od góry — tak jak w prawdziwym zapisie akordowym/cyfrowanym
    basie, zamiast ciągnącego się "(addb13)" na końcu. */
+/* Po polsku alteracje zapisuje się strzałką PO liczbie — "<" podwyższa,
+   ">" obniża (np. "13>" = obniżona 13, "9<" = podwyższona 9) — zamiast
+   międzynarodowych ♭/♯. Słowo "dim" też nie istnieje po polsku: sama
+   zmniejszona jakość to "5>" (obniżona kwinta). */
+function bcPolishizeRemainder(text){
+  if(text==='dim') return '5>';
+  return text.replace(/([#b])(\d+)/g, function(_, acc, num){ return num+(acc==='#'?'<':'>'); });
+}
+
 function bcChordLabelParts(chordInfo, lang){
   const root = lang==='pl' ? bcSymbolRootPL(chordInfo) : bcSymbolRootEN(chordInfo);
   const q = chordInfo.quality;
   if(q.tier==='basic' || q.noStack){
-    const full = lang==='pl' ? bcChordNamePL(chordInfo) : bcChordNameEN(chordInfo);
-    return {root: full, text:'', stack:[]};
+    return {root: bcBasicFullName(chordInfo, lang), text:'', stack:[]};
   }
   const parsedBase = bcParseNumberTokens(q.stackSuffix || q.enSuffix);
   const entries = parsedBase.entries.slice();
   if(chordInfo.addOn) entries.push.apply(entries, bcParseNumberTokens(chordInfo.addOn.label).entries);
   entries.sort(function(a,b){ return b.num-a.num; });
-  return {root:root, text:parsedBase.remainder, stack:entries};
+  const text = lang==='pl' ? bcPolishizeRemainder(parsedBase.remainder) : parsedBase.remainder;
+  return {root:root, text:text, stack:entries};
 }
 
 function bcAccGlyph(acc){ return acc==='#' ? '♯' : (acc==='b' ? '♭' : ''); }
@@ -280,7 +307,8 @@ function bcRenderLabelHTML(chordInfo, lang){
   if(parts.text) html += bcEscapeHtml(parts.text);
   if(parts.stack.length){
     html += '<span class="bc-num-stack">'+parts.stack.map(function(e){
-      return '<span class="bc-num-line">'+bcEscapeHtml(bcAccGlyph(e.acc)+e.num)+'</span>';
+      const label = lang==='pl' ? (e.num+(e.acc==='#'?'<':e.acc==='b'?'>':'')) : (bcAccGlyph(e.acc)+e.num);
+      return '<span class="bc-num-line">'+bcEscapeHtml(label)+'</span>';
     }).join('')+'</span>';
   }
   /* parts.root dla basic/noStack to już cała gotowa nazwa (łącznie ze
@@ -294,6 +322,9 @@ function bcRenderLabelHTML(chordInfo, lang){
 
 function bcEscapeHtml(s){
   return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; });
+}
+function bcUnescapeHtml(s){
+  return String(s).replace(/&lt;|&gt;|&amp;|&quot;/g, function(c){ return {'&lt;':'<','&gt;':'>','&amp;':'&','&quot;':'"'}[c]; });
 }
 
 /* ── Parser odpowiedzi wpisywanej (zawsze polskie nazwy dźwięków,
@@ -587,8 +618,10 @@ function bcRenderPrompt(){
    nazwę akordu spośród kilku — rozróżniane po (literze+znaku+jakości),
    nigdy po samej etykiecie, bo etykieta zależy od wybranego języka. ── */
 let bcTaskMode = 'findNotes'; /* 'findNotes' | 'nameChord' */
+let bcNameAnswerMode = 'choice'; /* 'choice' | 'typed' */
 let bcNameScore = {total:0, correct:0};
 let bcNameOptions = [];
+let bcGivenNotesShuffled = [];
 
 function bcChordKey(info){
   const bass = info.slashBass ? info.slashBass.note.l+info.slashBass.note.a : '';
