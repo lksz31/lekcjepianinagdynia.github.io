@@ -419,13 +419,20 @@
       </div>
     </div>
     <div class="tonacje-ctrl-group">
+      <span class="tonacje-ctrl-label">Co robisz</span>
+      <div class="tonacje-btn-row" id="bcTaskModeRow">
+        <button type="button" class="tonacje-opt-btn active" data-task="findNotes" onclick="bcSetTaskMode('findNotes')">Wskaż dźwięki</button>
+        <button type="button" class="tonacje-opt-btn" data-task="nameChord" onclick="bcSetTaskMode('nameChord')">Nazwij akord</button>
+      </div>
+    </div>
+    <div class="tonacje-ctrl-group">
       <span class="tonacje-ctrl-label">Nazwa akordu</span>
       <div class="tonacje-btn-row" id="bcLangRow">
         <button type="button" class="tonacje-opt-btn active" data-lang="pl" onclick="bcSetNameLang('pl')">Polska</button>
         <button type="button" class="tonacje-opt-btn" data-lang="en" onclick="bcSetNameLang('en')">Angielska</button>
       </div>
     </div>
-    <div class="tonacje-ctrl-group">
+    <div class="tonacje-ctrl-group" id="bcAnswerModeGroup">
       <span class="tonacje-ctrl-label">Odpowiadasz</span>
       <div class="tonacje-btn-row" id="bcAnswerModeRow">
         <button type="button" class="tonacje-opt-btn active" data-answer="piano" onclick="bcSetAnswerMode('piano')">🎹 Klawiatura pianina</button>
@@ -434,20 +441,29 @@
     </div>
   </div>
 
-  <div class="bc-prompt" id="bcPrompt">—</div>
+  <div class="bc-answer-wrap" id="bcFindNotesWrap" style="display:flex;">
+    <div class="bc-prompt" id="bcPrompt">—</div>
 
-  <div class="bc-answer-wrap" id="bcPianoWrap" style="display:flex;">
-    <div class="bc-piano-outer" id="bcPianoKeys"></div>
-    <button type="button" class="tonacje-opt-btn bc-check-btn" onclick="bcCheckPiano()">Sprawdź</button>
-    <div class="gc-feedback" id="bcPianoFeedback"></div>
+    <div class="bc-answer-wrap" id="bcPianoWrap" style="display:flex;">
+      <div class="bc-piano-outer" id="bcPianoKeys"></div>
+      <button type="button" class="tonacje-opt-btn bc-check-btn" onclick="bcCheckPiano()">Sprawdź</button>
+      <div class="gc-feedback" id="bcPianoFeedback"></div>
+    </div>
+
+    <div class="bc-answer-wrap" id="bcTypedWrap" style="display:none;">
+      <p class="bc-typed-hint">Wpisz dźwięki po polsku, jeden za drugim — np. „acise” dla A-dur (a cis e). Spacje, przecinki itp. nie mają znaczenia.</p>
+      <input type="text" id="bcTypedInput" class="bc-typed-input" placeholder="np. acise" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <div class="bc-letter-kb" id="bcLetterKb"></div>
+      <button type="button" class="tonacje-opt-btn bc-check-btn" onclick="bcCheckTypedAnswer()">Sprawdź</button>
+      <div class="gc-feedback" id="bcTypedFeedback"></div>
+    </div>
   </div>
 
-  <div class="bc-answer-wrap" id="bcTypedWrap" style="display:none;">
-    <p class="bc-typed-hint">Wpisz dźwięki po polsku, jeden za drugim — np. „acise” dla A-dur (a cis e). Spacje, przecinki itp. nie mają znaczenia.</p>
-    <input type="text" id="bcTypedInput" class="bc-typed-input" placeholder="np. acise" autocomplete="off" autocapitalize="off" spellcheck="false">
-    <div class="bc-letter-kb" id="bcLetterKb"></div>
-    <button type="button" class="tonacje-opt-btn bc-check-btn" onclick="bcCheckTypedAnswer()">Sprawdź</button>
-    <div class="gc-feedback" id="bcTypedFeedback"></div>
+  <div class="bc-answer-wrap" id="bcNameChordWrap" style="display:none;">
+    <p class="bc-typed-hint">Appka podaje dźwięki akordu po polsku — wybierz jego poprawną nazwę.</p>
+    <div class="bc-prompt" id="bcGivenNotes">—</div>
+    <div class="gc-answers" id="bcNameAnswers"></div>
+    <div class="gc-feedback" id="bcNameFeedback"></div>
   </div>
 
   <div class="gc-score" id="bcScore"></div>

@@ -333,9 +333,9 @@ function bcFlatSuffix(letter, level){
   return level===1 ? lower+'es' : lower+'eses';
 }
 
-function bcKbLetter(letter, upper){
+function bcKbLetter(letter){
   const input = document.getElementById('bcTypedInput');
-  input.value += upper ? letter.toUpperCase() : letter.toLowerCase();
+  input.value += letter.toLowerCase();
   bcLastTypedLetter = letter;
   bcLastAccLevel = 0;
   input.focus();
@@ -373,27 +373,18 @@ function bcKbBackspace(){
   input.focus();
 }
 
-let bcKbUpper = false;
-function bcToggleKbCase(){
-  bcKbUpper = !bcKbUpper;
-  document.getElementById('bcKbCaseBtn').classList.toggle('active', bcKbUpper);
-  bcRenderLetterKb();
-}
-
 function bcRenderLetterKb(){
   const letters = ['C','D','E','F','G','A','H'];
   let html = '<div class="bc-kb-row">';
   letters.forEach(function(l){
-    html += '<button type="button" class="bc-kb-btn bc-kb-letter" onclick="bcKbLetter(\''+l+'\','+bcKbUpper+')">'+(bcKbUpper?l:l.toLowerCase())+'</button>';
+    html += '<button type="button" class="bc-kb-btn bc-kb-letter" onclick="bcKbLetter(\''+l+'\')">'+l.toLowerCase()+'</button>';
   });
   html += '</div><div class="bc-kb-row">'+
     '<button type="button" class="bc-kb-btn bc-kb-acc" onclick="bcKbSharp()">♯</button>'+
     '<button type="button" class="bc-kb-btn bc-kb-acc" onclick="bcKbFlat()">♭</button>'+
-    '<button type="button" class="bc-kb-btn" id="bcKbCaseBtn" onclick="bcToggleKbCase()">⇧ Wielkość liter</button>'+
+    '<button type="button" class="bc-kb-btn" onclick="bcKbInsert(\' \')">␣ Spacja</button>'+
     '<button type="button" class="bc-kb-btn" onclick="bcKbBackspace()">⌫</button>'+
     '<button type="button" class="bc-kb-btn" onclick="bcKbClear()">Wyczyść</button>'+
-    '</div><div class="bc-kb-row">'+
-    ['m','maj','dim','aug','(',')'].map(function(t){ return '<button type="button" class="bc-kb-btn bc-kb-extra" onclick="bcKbInsert(\''+t+'\')">'+t+'</button>'; }).join('')+
     '</div>';
   document.getElementById('bcLetterKb').innerHTML = html;
 }
@@ -419,8 +410,9 @@ function bcCheckTypedAnswer(){
 function bcRenderScore(){
   const el = document.getElementById('bcScore');
   if(!el) return;
-  const pct = bcScore.total ? Math.round(100*bcScore.correct/bcScore.total) : 0;
-  el.textContent = 'Wynik: '+bcScore.correct+'/'+bcScore.total+(bcScore.total ? ' ('+pct+'%)' : '');
+  const score = bcTaskMode==='nameChord' ? bcNameScore : bcScore;
+  const pct = score.total ? Math.round(100*score.correct/score.total) : 0;
+  el.textContent = 'Wynik: '+score.correct+'/'+score.total+(score.total ? ' ('+pct+'%)' : '');
 }
 
 function bcRenderPrompt(){
@@ -431,10 +423,87 @@ function bcRenderPrompt(){
     : bcChordNameEN(bcCurrent);
 }
 
+/* ── Podtryb "Nazwij akord": podane są dźwięki (zawsze po polsku,
+   tak jak w odpowiadaniu przez wpisywanie), trzeba wybrać poprawną
+   nazwę akordu spośród kilku — rozróżniane po (literze+znaku+jakości),
+   nigdy po samej etykiecie, bo etykieta zależy od wybranego języka. ── */
+let bcTaskMode = 'findNotes'; /* 'findNotes' | 'nameChord' */
+let bcNameScore = {total:0, correct:0};
+let bcNameOptions = [];
+
+function bcChordKey(info){
+  return info.rootLetter+'|'+info.rootAcc+'|'+info.quality.id+'|'+(info.addOn?info.addOn.label:'');
+}
+function bcShuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const t=a[i]; a[i]=a[j]; a[j]=t; }
+  return a;
+}
+function bcGenerateNameOptions(correct){
+  const used = new Set([bcChordKey(correct)]);
+  const options = [correct];
+  let guard = 0;
+  while(options.length<4 && guard<300){
+    guard++;
+    const cand = bcRandomChord();
+    const key = bcChordKey(cand);
+    if(used.has(key)) continue;
+    used.add(key);
+    options.push(cand);
+  }
+  return bcShuffle(options);
+}
+function bcRenderNameChordLabels(){
+  const wrap = document.getElementById('bcNameAnswers');
+  if(!wrap) return;
+  wrap.innerHTML = bcNameOptions.map(function(opt, idx){
+    const label = bcNameLang==='pl' ? bcChordNamePL(opt) : bcChordNameEN(opt);
+    return '<button type="button" class="gc-answer-btn" onclick="bcAnswerName('+idx+')">'+label+'</button>';
+  }).join('');
+}
+function bcRenderNameChord(){
+  if(!bcCurrent) return;
+  const given = document.getElementById('bcGivenNotes');
+  if(given) given.textContent = bcCurrent.notes.map(function(n){ return bcStem(n.l,n.a); }).join(' ');
+  bcNameOptions = bcGenerateNameOptions(bcCurrent);
+  bcRenderNameChordLabels();
+  const fb = document.getElementById('bcNameFeedback');
+  if(fb){ fb.textContent=''; fb.className='gc-feedback'; }
+}
+function bcAnswerName(idx){
+  if(!bcCurrent || bcCurrent.answered) return;
+  const correctKey = bcChordKey(bcCurrent);
+  const isRight = bcChordKey(bcNameOptions[idx])===correctKey;
+  bcCurrent.answered = true;
+  bcNameScore.total++; if(isRight) bcNameScore.correct++;
+  document.querySelectorAll('#bcNameAnswers .gc-answer-btn').forEach(function(b, i){
+    b.disabled = true;
+    if(bcChordKey(bcNameOptions[i])===correctKey) b.classList.add('gc-correct');
+    else if(i===idx) b.classList.add('gc-wrong');
+  });
+  const correctLabel = bcNameLang==='pl' ? bcChordNamePL(bcCurrent) : bcChordNameEN(bcCurrent);
+  const fb = document.getElementById('bcNameFeedback');
+  fb.textContent = (isRight ? '✓ Dobrze! ' : '✗ Niepoprawnie. Poprawna odpowiedź: ') + correctLabel + (isRight?'':'.');
+  fb.className = 'gc-feedback ' + (isRight ? 'gc-ok' : 'gc-bad');
+  bcRenderScore();
+  document.getElementById('bcNextBtn').style.display = 'inline-block';
+}
+
+function bcSetTaskMode(m){
+  bcTaskMode = m;
+  document.querySelectorAll('#bcTaskModeRow .tonacje-opt-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.task===m); });
+  document.getElementById('bcFindNotesWrap').style.display = m==='findNotes' ? 'flex' : 'none';
+  document.getElementById('bcNameChordWrap').style.display = m==='nameChord' ? 'flex' : 'none';
+  const answerGroup = document.getElementById('bcAnswerModeGroup');
+  if(answerGroup) answerGroup.style.display = m==='findNotes' ? 'flex' : 'none';
+  bcNewChord();
+}
+
 function bcSetNameLang(lang){
   bcNameLang = lang;
   document.querySelectorAll('#bcLangRow .tonacje-opt-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.lang===lang); });
-  bcRenderPrompt();
+  if(bcTaskMode==='nameChord') bcRenderNameChordLabels();
+  else bcRenderPrompt();
 }
 
 function bcSetDifficulty(level){
@@ -455,13 +524,18 @@ function bcNewChord(){
   bcCurrent.answered = false;
   bcSelectedPcs = new Set();
   bcLastTypedLetter = null; bcLastAccLevel = 0;
-  bcRenderPrompt();
-  bcRenderPiano();
-  const typedInput = document.getElementById('bcTypedInput');
-  if(typedInput) typedInput.value = '';
-  const pf = document.getElementById('bcPianoFeedback'); if(pf){ pf.textContent=''; pf.className='gc-feedback'; }
-  const tf = document.getElementById('bcTypedFeedback'); if(tf){ tf.textContent=''; tf.className='gc-feedback'; }
   document.getElementById('bcNextBtn').style.display = 'none';
+  if(bcTaskMode==='nameChord'){
+    bcRenderNameChord();
+  } else {
+    bcRenderPrompt();
+    bcRenderPiano();
+    const typedInput = document.getElementById('bcTypedInput');
+    if(typedInput) typedInput.value = '';
+    const pf = document.getElementById('bcPianoFeedback'); if(pf){ pf.textContent=''; pf.className='gc-feedback'; }
+    const tf = document.getElementById('bcTypedFeedback'); if(tf){ tf.textContent=''; tf.className='gc-feedback'; }
+  }
+  bcRenderScore();
 }
 
 function showBuildChordMode(){
