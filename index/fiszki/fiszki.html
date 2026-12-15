@@ -408,7 +408,7 @@
 
 <!-- WIDOK: ZBUDUJ AKORD (podtryb fiszek nutowych) -->
 <div class="card buildchord-view" id="buildChordView" style="display:none;">
-  <p class="instructions">Appka losuje akord w losowej tonacji. Wskaż jego dźwięki — klikając klawisze pianina albo wpisując nazwy dźwięków po polsku.</p>
+  <p class="instructions">Appka losuje akord w losowej tonacji. Wskaż jego dźwięki (klikając klawisze pianina albo wpisując nazwy dźwięków po polsku lub angielsku) albo nazwij akord z podanych dźwięków.</p>
 
   <div class="tonacje-controls">
     <div class="tonacje-ctrl-group">
@@ -480,7 +480,14 @@
   </div>
 
   <div class="bc-answer-wrap" id="bcNameChordWrap" style="display:none;">
-    <p class="bc-typed-hint">Appka podaje dźwięki akordu po polsku (w Trudnym poziomie — w losowej kolejności) — rozpoznaj i podpisz nazwę akordu.</p>
+    <p class="bc-typed-hint">Appka podaje dźwięki akordu — nazwami albo na pięciolinii (w Trudnym poziomie: po kolei, w losowej kolejności). Rozpoznaj akord i podpisz go: wybierz albo wpisz nazwę.</p>
+    <div class="tonacje-ctrl-group">
+      <span class="tonacje-ctrl-label">Dźwięki pokazane jako</span>
+      <div class="tonacje-btn-row" id="bcGivenDisplayRow">
+        <button type="button" class="tonacje-opt-btn active" data-given="text" onclick="bcSetGivenDisplay('text')">Nazwy dźwięków</button>
+        <button type="button" class="tonacje-opt-btn" data-given="staff" onclick="bcSetGivenDisplay('staff')">🎼 Pięciolinia</button>
+      </div>
+    </div>
     <div class="bc-prompt" id="bcGivenNotes">—</div>
     <button type="button" class="play-btn" onclick="bcPlayCurrent()">▶ Odtwórz akord</button>
 

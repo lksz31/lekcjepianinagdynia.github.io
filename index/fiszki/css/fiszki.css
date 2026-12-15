@@ -495,3 +495,7 @@ body.kid-mode .place-arrow-btn:hover{background:linear-gradient(135deg,#29b6f6,#
 
 .bc-btn-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center;}
 .bc-play-hint{font-size:0.75rem;color:#64748b;min-height:1em;text-align:center;}
+.bc-kb-langrow{align-items:center;}
+.bc-kb-langlbl{font-size:0.7rem;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:0.06em;}
+.bc-kb-btn.bc-kb-lang{font-size:0.72rem;padding:5px 10px;}
+.bc-prompt.bc-given-staff{width:100%;max-width:520px;}

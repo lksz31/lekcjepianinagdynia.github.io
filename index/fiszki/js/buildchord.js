@@ -820,20 +820,34 @@ function bcCheckPiano(){
    przesuwają ostatnio wpisany dźwięk o pół tonu i przepisują go od nowa
    (c → cis → cisis, a ♭ po ♯ wraca: cis → c). */
 const BC_ACC_BY_LEVEL = {'-2':'bb','-1':'b','0':'','1':'#','2':'##'};
+/* Klawiatura literowa w dwóch wersjach: polskiej (c d e f g a h, ♯ → -is,
+   ♭ → -es) i angielskiej (C D E F G A B, ♯ → #, ♭ → b). Odpowiedź i tak
+   jest sprawdzana w obu zapisach — przełącznik zmienia tylko to, co
+   wstawiają przyciski. */
+let bcKbLang = 'pl';
+function bcKbToken(letter, acc){
+  return bcKbLang==='en' ? BC_EN_LETTER[letter]+acc : bcStem(letter, acc);
+}
 function bcKbLetter(letter){
   const input = document.getElementById('bcTypedInput');
-  input.value += letter.toLowerCase();
+  /* Po angielsku "bb" (B♭) i "b"+"b" (H, H) wyglądałyby tak samo —
+     odstęp między dźwiękami usuwa tę niejednoznaczność. */
+  if(bcKbLang==='en' && input.value && !/\s$/.test(input.value)) input.value += ' ';
+  input.value += bcKbToken(letter, '');
   bcLastTypedLetter = letter;
   bcLastAccLevel = 0;
   input.focus();
 }
 function bcKbShiftAcc(delta){
   const input = document.getElementById('bcTypedInput');
-  if(!bcLastTypedLetter){ input.value += delta>0 ? 'is' : 'es'; input.focus(); return; }
+  if(!bcLastTypedLetter){
+    input.value += bcKbLang==='en' ? (delta>0 ? '#' : 'b') : (delta>0 ? 'is' : 'es');
+    input.focus(); return;
+  }
   const next = Math.max(-2, Math.min(2, bcLastAccLevel+delta));
   if(next!==bcLastAccLevel){
-    const cur = bcStem(bcLastTypedLetter, BC_ACC_BY_LEVEL[String(bcLastAccLevel)]);
-    input.value = input.value.slice(0, -cur.length) + bcStem(bcLastTypedLetter, BC_ACC_BY_LEVEL[String(next)]);
+    const cur = bcKbToken(bcLastTypedLetter, BC_ACC_BY_LEVEL[String(bcLastAccLevel)]);
+    input.value = input.value.slice(0, -cur.length) + bcKbToken(bcLastTypedLetter, BC_ACC_BY_LEVEL[String(next)]);
     bcLastAccLevel = next;
   }
   input.focus();
@@ -857,12 +871,24 @@ function bcKbBackspace(){
   bcLastTypedLetter = null; bcLastAccLevel = 0;
   input.focus();
 }
+function bcSetKbLang(lang){
+  bcKbLang = lang;
+  bcLastTypedLetter = null; bcLastAccLevel = 0;
+  bcRenderLetterKb();
+  const input = document.getElementById('bcTypedInput');
+  if(input) input.placeholder = lang==='en' ? 'np. A C# E' : 'np. acise';
+}
 
 function bcRenderLetterKb(){
   const letters = ['C','D','E','F','G','A','H'];
-  let html = '<div class="bc-kb-row">';
+  let html = '<div class="bc-kb-row bc-kb-langrow">'+
+    '<span class="bc-kb-langlbl">Zapis:</span>'+
+    '<button type="button" class="bc-kb-btn bc-kb-lang'+(bcKbLang==='pl'?' active':'')+'" data-kblang="pl" onclick="bcSetKbLang(\'pl\')">polski (cis, es, b)</button>'+
+    '<button type="button" class="bc-kb-btn bc-kb-lang'+(bcKbLang==='en'?' active':'')+'" data-kblang="en" onclick="bcSetKbLang(\'en\')">angielski (C#, Eb, Bb)</button>'+
+    '</div><div class="bc-kb-row">';
   letters.forEach(function(l){
-    html += '<button type="button" class="bc-kb-btn bc-kb-letter" onclick="bcKbLetter(\''+l+'\')">'+l.toLowerCase()+'</button>';
+    const lbl = bcKbLang==='en' ? BC_EN_LETTER[l] : l.toLowerCase();
+    html += '<button type="button" class="bc-kb-btn bc-kb-letter" onclick="bcKbLetter(\''+l+'\')">'+lbl+'</button>';
   });
   html += '</div><div class="bc-kb-row">'+
     '<button type="button" class="bc-kb-btn bc-kb-acc" onclick="bcKbSharp()">♯</button>'+
@@ -1116,7 +1142,15 @@ function bcRenderNameChord(){
   /* Przy akordzie ze slashem trzeba wiedzieć, co jest w basie — inaczej
      "/bas" byłby nie do odgadnięcia. */
   const bassInfo = bcCurrent.slashBass ? ' (w basie: '+bcStem(bcCurrent.slashBass.note.l, bcCurrent.slashBass.note.a)+')' : '';
-  if(given) given.textContent = bcGivenNotesShuffled.map(function(n){ return bcStem(n.l,n.a); }).join(' ') + bassInfo;
+  if(given){
+    if(bcGivenDisplay==='staff'){
+      given.innerHTML = bcChordStaffSvg(bcCurrent, bcDifficulty!=='basic');
+      given.classList.add('bc-given-staff');
+    } else {
+      given.textContent = bcGivenNotesShuffled.map(function(n){ return bcStem(n.l,n.a); }).join(' ') + bassInfo;
+      given.classList.remove('bc-given-staff');
+    }
+  }
   if(bcNameAnswerMode==='choice'){
     bcNameOptions = bcGenerateNameOptions(bcCurrent);
     bcRenderNameChordLabels();
@@ -1129,6 +1163,128 @@ function bcRenderNameChord(){
     if(fb){ fb.textContent=''; fb.className='gc-feedback'; }
   }
 }
+/* ── Dźwięki na pięciolinii (klucz wiolinowy) ──
+   Podstawowe: akord zapisany pionowo (wszystkie dźwięki naraz, w
+   układzie tercjowym od basu). Trudne: te same dźwięki po kolei, w
+   losowej kolejności — trzeba samemu złożyć z nich akord. Bas ze slasha
+   jest zawsze najniższy (w trudnym — pierwszy i podpisany "bas"). */
+let bcGivenDisplay = 'text'; /* 'text' | 'staff' */
+function bcSetGivenDisplay(m){
+  bcGivenDisplay = m;
+  document.querySelectorAll('#bcGivenDisplayRow .tonacje-opt-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.given===m); });
+  if(bcCurrent && bcTaskMode==='nameChord'){
+    /* Bez losowania nowego akordu — tylko inny sposób pokazania. */
+    const given = document.getElementById('bcGivenNotes');
+    const bassInfo = bcCurrent.slashBass ? ' (w basie: '+bcStem(bcCurrent.slashBass.note.l, bcCurrent.slashBass.note.a)+')' : '';
+    if(m==='staff'){ given.innerHTML = bcChordStaffSvg(bcCurrent, bcDifficulty!=='basic'); given.classList.add('bc-given-staff'); }
+    else { given.textContent = bcGivenNotesShuffled.map(function(n){ return bcStem(n.l,n.a); }).join(' ') + bassInfo; given.classList.remove('bc-given-staff'); }
+  }
+}
+const BC_ACC_SEMI = {'':0,'#':1,'##':2,'b':-1,'bb':-2};
+/* Nuty z wysokościami (MIDI) → {l,a,o} dla pięciolinii (o=0: oktawa
+   razkreślna, jak w tonacje.js). Litera decyduje o oktawie zapisu, np.
+   ces¹ to MIDI 59, ale zapisuje się w oktawie razkreślnej. */
+function bcStaffNote(n, midi){
+  const natural = midi - BC_ACC_SEMI[n.a];
+  return {l:n.l, a:n.a, o:Math.floor(natural/12)-5, midi:midi};
+}
+/* Układ do zapisu: bas (jeśli jest) na dole, nad nim akord tercjami;
+   całość przesunięta tak, by środek wypadł w okolicy h¹ (środkowa
+   linia) — jak najmniej linii dodanych. */
+function bcStaffVoicing(chord){
+  const sb = chord.slashBass;
+  let ordered = chord.notes.slice();
+  if(sb && sb.foreign) ordered = ordered.filter(function(n){ return !(n.l===sb.note.l && n.a===sb.note.a); });
+  if(sb && !sb.foreign){
+    const bi = ordered.findIndex(function(n){ return n.l===sb.note.l && n.a===sb.note.a; });
+    ordered = ordered.slice(bi).concat(ordered.slice(0, bi));
+  } else if(sb){
+    ordered = [sb.note].concat(ordered);
+  }
+  const midis = bcVoiceNotes(ordered, null);
+  const shift = Math.round(((71 - (midis[0]+midis[midis.length-1])/2))/12)*12;
+  return ordered.map(function(n, i){ return bcStaffNote(n, midis[i]+shift); });
+}
+function bcChordStaffSvg(chord, sequential){
+  const notes = bcStaffVoicing(chord);
+  let columns;
+  if(sequential){
+    const hasBass = !!chord.slashBass;
+    const rest = bcShuffle(hasBass ? notes.slice(1) : notes);
+    columns = (hasBass ? [{notes:[notes[0]], label:'bas'}] : []).concat(rest.map(function(n){ return {notes:[n]}; }));
+  } else {
+    columns = [{notes:notes}];
+  }
+  return bcStaffSvg(columns);
+}
+function bcStaffStep(n){ return n.o*7 + BC_LETTERS.indexOf(n.l); } /* pozycja na pięciolinii */
+function bcStaffSvg(columns){
+  if(typeof tonNoteY!=='function') return '';
+  const c = '#1e3a8a', SG = TON_SG, top = TON_STAFF_TOP, bot = TON_STAFF_TOP+4*SG;
+  const clefW = SG*TON_CLEF.chMul*TON_CLEF.ratio;
+  /* Szerokość kolumny zależy od liczby kolumn znaków chromatycznych. */
+  const layout = columns.map(function(col){
+    const sorted = col.notes.slice().sort(function(a,b){ return bcStaffStep(a)-bcStaffStep(b); });
+    /* Sekunda w akordzie: wyższa nuta idzie na prawo od laski. */
+    const xoff = [];
+    sorted.forEach(function(n, i){
+      xoff[i] = (i>0 && bcStaffStep(n)-bcStaffStep(sorted[i-1])===1 && xoff[i-1]===0) ? 1 : 0;
+    });
+    /* Znaki chromatyczne w kolumnach (od góry): znak trafia do pierwszej
+       kolumny, w której najbliższy znak jest co najmniej sekstę dalej. */
+    const accCol = [], colsLast = [];
+    for(let i=sorted.length-1;i>=0;i--){
+      if(!sorted[i].a) continue;
+      const st = bcStaffStep(sorted[i]);
+      let k = 0;
+      while(colsLast[k]!=null && colsLast[k]-st < 6) k++;
+      colsLast[k] = st; accCol[i] = k;
+    }
+    return {sorted:sorted, xoff:xoff, accCol:accCol, nAcc:colsLast.length, label:col.label};
+  });
+  const accW = 13, headW = 15;
+  let x = clefW + 26, body = '', minY = top, maxY = bot;
+  const colX = layout.map(function(L){
+    const cx = x + L.nAcc*accW + 10;
+    x = cx + headW + (L.xoff.some(Boolean) ? headW : 0) + 20;
+    return cx;
+  });
+  const W = x + 6;
+  for(let i=0;i<5;i++){ const ly = top+i*SG; body += '<line x1="6" y1="'+ly+'" x2="'+(W-6)+'" y2="'+ly+'" stroke="'+c+'" stroke-width="2"/>'; }
+  const ch = SG*TON_CLEF.chMul, cw = ch*TON_CLEF.ratio;
+  const cyClef = (top + TON_CLEF.refIdx*SG) - TON_CLEF.pct*ch;
+  body += '<image href="'+TON_CLEF.url+'" x="8" y="'+cyClef.toFixed(1)+'" width="'+cw.toFixed(1)+'" height="'+ch.toFixed(1)+'" preserveAspectRatio="none"/>';
+  layout.forEach(function(L, ci){
+    const cx = colX[ci];
+    let lowY = -Infinity;
+    L.sorted.forEach(function(n, i){
+      const y = tonNoteY(n.l, n.o);
+      const nx = cx + L.xoff[i]*headW;
+      const lw = 11;
+      if(y > bot + SG*0.5){ for(let ly=bot+SG; ly<=y+SG*0.3; ly+=SG) body += '<line x1="'+(nx-lw)+'" y1="'+ly+'" x2="'+(nx+lw)+'" y2="'+ly+'" stroke="'+c+'" stroke-width="1.8"/>'; }
+      if(y < top - SG*0.5){ for(let ly=top-SG; ly>=y-SG*0.3; ly-=SG) body += '<line x1="'+(nx-lw)+'" y1="'+ly+'" x2="'+(nx+lw)+'" y2="'+ly+'" stroke="'+c+'" stroke-width="1.8"/>'; }
+      if(n.a){
+        const sym = n.a==='bb' ? '𝄫' : tonAccSymbol(n.a);
+        const gs = tonAccGlyphStyle(n.a==='bb' ? '♭' : sym);
+        const ax = cx - 14 - (L.accCol[i]||0)*accW;
+        body += '<text x="'+ax+'" y="'+(y+gs.dy)+'" font-size="'+gs.size+'" font-weight="700" fill="'+c+'" text-anchor="middle">'+sym+'</text>';
+      }
+      body += '<ellipse cx="'+nx+'" cy="'+y.toFixed(1)+'" rx="7.2" ry="5.6" fill="'+c+'" transform="rotate(-18,'+nx+','+y.toFixed(1)+')"/>';
+      if(y-SG*1.6<minY) minY = y-SG*1.6;
+      if(y+SG*1.6>maxY) maxY = y+SG*1.6;
+      if(y>lowY) lowY = y;
+    });
+    if(L.label){
+      const ly = Math.max(lowY, bot) + SG*1.6;
+      body += '<text x="'+cx+'" y="'+ly.toFixed(1)+'" font-size="12" font-weight="700" fill="#8a6d1a" text-anchor="middle">'+L.label+'</text>';
+      if(ly+SG*0.6>maxY) maxY = ly+SG*0.6;
+    }
+  });
+  const vbTop = Math.min(0, minY), vbBot = Math.max(bot+24, maxY);
+  const H = vbBot-vbTop;
+  return '<svg class="bc-staff-svg" viewBox="0 '+vbTop.toFixed(1)+' '+W.toFixed(1)+' '+H.toFixed(1)+'" style="width:'+Math.round(W*1.35)+'px;max-width:100%;height:auto;display:block;margin:0 auto;">'+body+'</svg>';
+}
+
 function bcAnswerName(idx){
   if(!bcCurrent || bcCurrent.answered) return;
   const correctKey = bcChordKey(bcCurrent);
@@ -1184,6 +1340,7 @@ function bcSetTaskMode(m){
 
 function bcSetNameLang(lang){
   bcNameLang = lang;
+  if(document.getElementById('bcLetterKb')) bcSetKbLang(lang);
   document.querySelectorAll('#bcLangRow .tonacje-opt-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.lang===lang); });
   if(bcTaskMode==='nameChord') bcRenderNameChordLabels();
   else bcRenderPrompt();
