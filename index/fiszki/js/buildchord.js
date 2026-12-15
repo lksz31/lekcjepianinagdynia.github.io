@@ -123,6 +123,34 @@ function bcBuildChord(rootLetter, rootAcc, components){
   return out;
 }
 
+/* Akord "ze slashem" (np. "Bsus4(add9)/A"): bas pod spodem, albo jeden z
+   dźwięków, które akord już ma (zwykły przewrót — nic nowego do zagrania,
+   tylko inaczej podpisane), albo "obcy" bas spoza akordu (2. albo 4.
+   stopień od prymy, pierwszy wolny slot) — wtedy trzeba go też zagrać. */
+function bcPickSlashBass(rootLetter, rootAcc, components, notes){
+  if(Math.random() >= 0.35) return null;
+  const useForeign = Math.random() < 0.4;
+  if(useForeign){
+    const usedIdx = components.map(function(c){ return c.idx; });
+    const rootIdx = BC_LETTERS.indexOf(rootLetter);
+    const rootPc = bcPc(rootLetter, rootAcc);
+    const candidates = [];
+    if(usedIdx.indexOf(4)<0) candidates.push({idx:4, semi:2});
+    if(usedIdx.indexOf(5)<0) candidates.push({idx:5, semi:5});
+    if(candidates.length){
+      const pick = candidates[Math.floor(Math.random()*candidates.length)];
+      const letter = BC_LETTERS[(rootIdx + pick.idx*2) % 7];
+      const targetPc = ((rootPc + pick.semi) % 12 + 12) % 12;
+      const spelled = bcSpellNote(letter, targetPc);
+      if(spelled) return {note:spelled, foreign:true};
+    }
+  }
+  const nonRootNotes = notes.slice(1);
+  if(!nonRootNotes.length) return null;
+  const pick = nonRootNotes[Math.floor(Math.random()*nonRootNotes.length)];
+  return {note:pick, foreign:false};
+}
+
 let bcDifficulty = 'adv'; /* 'basic' | 'adv' */
 
 function bcRandomChord(){
@@ -147,10 +175,20 @@ function bcRandomChord(){
     if(notes){
       const pcs = notes.map(function(n){ return bcPc(n.l,n.a); });
       const uniquePcs = new Set(pcs);
-      if(uniquePcs.size === notes.length) return {rootLetter:rootLetter, rootAcc:rootAcc, quality:quality, addOn:addOn, notes:notes};
+      if(uniquePcs.size === notes.length){
+        let slashBass = bcPickSlashBass(rootLetter, rootAcc, components, notes);
+        let finalNotes = notes;
+        if(slashBass && slashBass.foreign){
+          const withBass = notes.concat([slashBass.note]);
+          const bassPcs = withBass.map(function(n){ return bcPc(n.l,n.a); });
+          if(new Set(bassPcs).size === withBass.length) finalNotes = withBass;
+          else slashBass = null; /* dublowałoby wysokość już obecną — porzuć bas tej rundy */
+        }
+        return {rootLetter:rootLetter, rootAcc:rootAcc, quality:quality, addOn:addOn, slashBass:slashBass, notes:finalNotes};
+      }
     }
   }
-  return {rootLetter:'C', rootAcc:'', quality:BC_BASIC_QUALITIES[0], addOn:null, notes:bcBuildChord('C','',BC_BASIC_QUALITIES[0].components)};
+  return {rootLetter:'C', rootAcc:'', quality:BC_BASIC_QUALITIES[0], addOn:null, slashBass:null, notes:bcBuildChord('C','',BC_BASIC_QUALITIES[0].components)};
 }
 
 /* Dla akordów podstawowych (dur/moll/zmniejszony/zwiększony) — pełne
@@ -158,17 +196,31 @@ function bcRandomChord(){
    zaawansowanych — uniwersalny symbol jazzowy, różni się tylko zapis
    prymy (cis/C#, h/B...); prymę "b" (h obniżone) celowo zostawiamy małą
    literą nawet w pozycji "symbolu", żeby nie pomylić jej z angielskim B. */
+function bcNoteSymbolPL(note){
+  const stem = bcStem(note.l, note.a);
+  return stem==='b' ? 'b' : stem.charAt(0).toUpperCase()+stem.slice(1);
+}
+function bcNoteSymbolEN(note){
+  const accSym = note.a==='#' ? '#' : (note.a==='b' ? 'b' : '');
+  return BC_EN_LETTER[note.l]+accSym;
+}
+function bcSlashSuffix(chordInfo, lang){
+  if(!chordInfo.slashBass) return '';
+  return '/'+(lang==='pl' ? bcNoteSymbolPL(chordInfo.slashBass.note) : bcNoteSymbolEN(chordInfo.slashBass.note));
+}
+
 function bcChordNamePL(chordInfo){
   const stem = bcStem(chordInfo.rootLetter, chordInfo.rootAcc);
   const q = chordInfo.quality;
+  const slash = bcSlashSuffix(chordInfo, 'pl');
   if(q.tier==='basic'){
-    if(q.id==='maj') return stem.charAt(0).toUpperCase()+stem.slice(1)+'-dur';
-    if(q.id==='min') return stem+'-moll';
-    return stem+' '+q.plWord;
+    if(q.id==='maj') return stem.charAt(0).toUpperCase()+stem.slice(1)+'-dur'+slash;
+    if(q.id==='min') return stem+'-moll'+slash;
+    return stem+' '+q.plWord+slash;
   }
   const suffix = q.enSuffix + (chordInfo.addOn ? '('+chordInfo.addOn.label+')' : '');
   const symStem = stem==='b' ? 'b' : stem.charAt(0).toUpperCase()+stem.slice(1);
-  return symStem+suffix;
+  return symStem+suffix+slash;
 }
 
 function bcChordNameEN(chordInfo){
@@ -176,16 +228,14 @@ function bcChordNameEN(chordInfo){
   const accSym = chordInfo.rootAcc==='#' ? '#' : (chordInfo.rootAcc==='b' ? 'b' : '');
   const q = chordInfo.quality;
   const suffix = q.tier==='basic' ? q.enSuffix : q.enSuffix + (chordInfo.addOn ? '('+chordInfo.addOn.label+')' : '');
-  return enLetter+accSym+suffix;
+  return enLetter+accSym+suffix+bcSlashSuffix(chordInfo, 'en');
 }
 
 function bcSymbolRootPL(chordInfo){
-  const stem = bcStem(chordInfo.rootLetter, chordInfo.rootAcc);
-  return stem==='b' ? 'b' : stem.charAt(0).toUpperCase()+stem.slice(1);
+  return bcNoteSymbolPL({l:chordInfo.rootLetter, a:chordInfo.rootAcc});
 }
 function bcSymbolRootEN(chordInfo){
-  const accSym = chordInfo.rootAcc==='#' ? '#' : (chordInfo.rootAcc==='b' ? 'b' : '');
-  return BC_EN_LETTER[chordInfo.rootLetter]+accSym;
+  return bcNoteSymbolEN({l:chordInfo.rootLetter, a:chordInfo.rootAcc});
 }
 
 /* Wyciąga z tekstu zapisu wszystkie "piętra z cyframi" (7/9/11/13,
@@ -228,10 +278,17 @@ function bcRenderLabelHTML(chordInfo, lang){
   const parts = bcChordLabelParts(chordInfo, lang);
   let html = bcEscapeHtml(parts.root);
   if(parts.text) html += bcEscapeHtml(parts.text);
-  if(!parts.stack.length) return html;
-  html += '<span class="bc-num-stack">'+parts.stack.map(function(e){
-    return '<span class="bc-num-line">'+bcEscapeHtml(bcAccGlyph(e.acc)+e.num)+'</span>';
-  }).join('')+'</span>';
+  if(parts.stack.length){
+    html += '<span class="bc-num-stack">'+parts.stack.map(function(e){
+      return '<span class="bc-num-line">'+bcEscapeHtml(bcAccGlyph(e.acc)+e.num)+'</span>';
+    }).join('')+'</span>';
+  }
+  /* parts.root dla basic/noStack to już cała gotowa nazwa (łącznie ze
+     slashem, z bcChordNamePL/EN) — tu dopisujemy slash tylko wtedy, gdy
+     NIE poszliśmy tamtą ścieżką, żeby się nie zdublował. */
+  if(chordInfo.quality.tier!=='basic' && !chordInfo.quality.noStack){
+    html += bcEscapeHtml(bcSlashSuffix(chordInfo, lang));
+  }
   return html;
 }
 
@@ -534,7 +591,8 @@ let bcNameScore = {total:0, correct:0};
 let bcNameOptions = [];
 
 function bcChordKey(info){
-  return info.rootLetter+'|'+info.rootAcc+'|'+info.quality.id+'|'+(info.addOn?info.addOn.label:'');
+  const bass = info.slashBass ? info.slashBass.note.l+info.slashBass.note.a : '';
+  return info.rootLetter+'|'+info.rootAcc+'|'+info.quality.id+'|'+(info.addOn?info.addOn.label:'')+'|'+bass;
 }
 function bcShuffle(arr){
   const a = arr.slice();
