@@ -505,6 +505,7 @@
       <div class="tonacje-btn-row" id="bcKeyboardSizeRow">
         <button type="button" class="tonacje-opt-btn active" data-size="oneOct" onclick="bcSetKeyboardSize('oneOct')">1 oktawa</button>
         <button type="button" class="tonacje-opt-btn" data-size="wide" onclick="bcSetKeyboardSize('wide')">f – f²</button>
+        <button type="button" class="tonacje-opt-btn bc-keysound-btn" onclick="bcSetKeySound(!bcKeySound)">🔇 Klawisze bez dźwięku</button>
       </div>
       <div class="bc-piano-outer" id="bcPianoKeys"></div>
       <div class="bc-btn-row">
@@ -538,6 +539,7 @@
       </div>
     </div>
     <div class="bc-prompt" id="bcGivenNotes">—</div>
+    <button type="button" class="tonacje-opt-btn" onclick="bcToggleMiniPiano()">🎹 Pomocnicza klawiatura</button>
     <button type="button" class="play-btn" onclick="bcPlayCurrent()">▶ Odtwórz akord</button>
 
     <div class="bc-answer-wrap" id="bcNameChoiceWrap" style="display:flex;">
@@ -558,6 +560,15 @@
     </div>
   </div>
 
+  <div class="bc-mini-piano" id="bcMiniPiano" style="display:none;">
+    <div class="bc-mini-head"><span>🎹 Klawiatura pomocnicza</span><span class="bc-mini-drag">⠿ przesuń</span><button type="button" class="bc-mini-x" onclick="bcToggleMiniPiano(false)">✕</button></div>
+    <div class="bc-mini-keys" id="bcMiniKeys"></div>
+    <div class="bc-mini-tools">
+      <button type="button" class="tonacje-opt-btn bc-keysound-btn" onclick="bcSetKeySound(!bcKeySound)">🔇 Klawisze bez dźwięku</button>
+      <button type="button" class="play-btn" onclick="bcMiniPlay()">▶ Zaznaczone</button>
+      <button type="button" class="sk-mini-btn" onclick="bcMiniClear()">Wyczyść</button>
+    </div>
+  </div>
   <div class="gc-score" id="bcScore"></div>
   <button type="button" class="tonacje-opt-btn gc-next-btn" id="bcNextBtn" onclick="bcNewChord()" style="display:none;">Losuj kolejny akord →</button>
 </div>

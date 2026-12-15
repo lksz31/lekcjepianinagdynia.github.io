@@ -457,14 +457,14 @@ body.kid-mode .place-arrow-btn:hover{background:linear-gradient(135deg,#29b6f6,#
 .gc-next-btn{margin-top:4px;}
 
 /* Zbuduj akord */
-.buildchord-view{width:100%;max-width:640px;flex-direction:column;align-items:center;gap:6px;margin:0 auto;}
+.buildchord-view{width:100%;max-width:780px;flex-direction:column;align-items:center;gap:6px;margin:0 auto;}
 .bc-prompt{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,5vw,2.6rem);font-weight:700;color:var(--navy);margin:6px 0 2px;text-align:center;}
 .bc-num-stack{display:inline-flex;flex-direction:column;align-items:flex-start;vertical-align:text-top;margin-left:3px;line-height:1.05;transform:translateY(0.12em);}
 .bc-num-line{font-size:max(0.36em,11px);font-weight:800;}
 .gc-answer-btn .bc-num-stack{margin-left:2px;}
 .gc-answer-btn .bc-num-line{font-size:0.62em;}
 .bc-answer-wrap{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;}
-.bc-piano-outer{display:flex;justify-content:center;width:100%;overflow-x:auto;padding:6px 0;}
+.bc-piano-outer{display:flex;justify-content:center;width:100%;padding:6px 0;}
 .bc-piano{position:relative;height:120px;margin:0 auto;}
 .bc-key{position:absolute;top:0;display:flex;align-items:flex-end;justify-content:center;border-radius:0 0 6px 6px;cursor:pointer;transition:background 0.15s;user-select:none;padding-bottom:6px;}
 .bc-key-lbl{font-family:'Poppins',sans-serif;font-weight:700;pointer-events:none;white-space:nowrap;}
@@ -549,3 +549,16 @@ body.kid-mode .place-arrow-btn:hover{background:linear-gradient(135deg,#29b6f6,#
 .sk-usage-list li{margin-bottom:6px;}
 .sk-chord-lbl.sk-inline{font-size:1.15rem;}
 .sk-ex-staff{margin-top:4px;}
+
+.bc-mini-piano{position:fixed;right:18px;bottom:90px;z-index:900;width:min(320px,calc(100vw - 24px));flex-direction:column;gap:8px;background:white;border:1.5px solid var(--border);border-radius:16px;box-shadow:0 12px 40px rgba(15,23,42,0.22);padding:0 10px 10px;}
+.bc-mini-head{display:flex;align-items:center;gap:8px;margin:0 -10px;padding:7px 10px;background:var(--navy);color:white;border-radius:14px 14px 0 0;font-size:0.76rem;font-weight:800;cursor:grab;touch-action:none;user-select:none;}
+.bc-mini-head:active{cursor:grabbing;}
+.bc-mini-drag{margin-left:auto;font-weight:600;opacity:0.7;font-size:0.68rem;}
+.bc-mini-x{background:none;border:none;color:white;font-size:0.9rem;cursor:pointer;padding:0 2px;}
+.bc-mini-keys .bc-piano{height:104px;}
+.bc-mini-tools{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;}
+.bc-mini-tools .tonacje-opt-btn{font-size:0.68rem;padding:4px 10px;}
+.bc-keysound-btn.active{background:var(--gold);border-color:var(--gold);color:white;}
+.bc-mini-keys .bc-white{height:104px;}
+.bc-mini-keys .bc-black{height:64px;}
+.bc-mini-keys{width:100%;display:flex;justify-content:center;}
