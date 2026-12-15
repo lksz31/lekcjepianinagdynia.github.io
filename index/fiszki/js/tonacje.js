@@ -470,6 +470,7 @@ function tonInitView(){
    kwintowe w ich miejsce. */
 function showTonacjeMode(){
   if(typeof hideGenChordsMode==='function') hideGenChordsMode();
+  if(typeof hideBuildChordMode==='function') hideBuildChordMode();
   document.querySelectorAll('.mode-btns .mb').forEach(function(b){ b.classList.remove('active'); });
   const btn = document.getElementById('mb-tonacje');
   if(btn) btn.classList.add('active');

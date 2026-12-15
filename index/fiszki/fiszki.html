@@ -83,6 +83,7 @@
         <button class="mb"        id="mb-choice"  onclick="setMode('choice')">Zgadnij odpowiedź</button>
         <button class="mb"        id="mb-tonacje" onclick="showTonacjeMode()">Wyświetl tonację</button>
         <button class="mb"        id="mb-genchords" onclick="showGenChordsMode()">Generuj akordy</button>
+        <button class="mb"        id="mb-buildchord" onclick="showBuildChordMode()">Zbuduj akord</button>
       </div>
     </div>
     <button class="ctrl-collapse-btn" id="collapseBtn" onclick="togglePanel()">▲ Zwiń</button>
@@ -405,6 +406,47 @@
   <button type="button" class="tonacje-opt-btn gc-next-btn" id="gcNextBtn" onclick="gcNewRound()" style="display:none;">Losuj kolejny akord →</button>
 </div>
 
+<!-- WIDOK: ZBUDUJ AKORD (podtryb fiszek nutowych) -->
+<div class="card buildchord-view" id="buildChordView" style="display:none;">
+  <p class="instructions">Appka losuje akord (dur / moll / zmniejszony / zwiększony) w losowej tonacji. Wskaż jego dźwięki — klikając klawisze pianina albo wpisując nazwy dźwięków po polsku.</p>
+
+  <div class="tonacje-controls">
+    <div class="tonacje-ctrl-group">
+      <span class="tonacje-ctrl-label">Nazwa akordu</span>
+      <div class="tonacje-btn-row" id="bcLangRow">
+        <button type="button" class="tonacje-opt-btn active" data-lang="pl" onclick="bcSetNameLang('pl')">Polska</button>
+        <button type="button" class="tonacje-opt-btn" data-lang="en" onclick="bcSetNameLang('en')">Angielska</button>
+      </div>
+    </div>
+    <div class="tonacje-ctrl-group">
+      <span class="tonacje-ctrl-label">Odpowiadasz</span>
+      <div class="tonacje-btn-row" id="bcAnswerModeRow">
+        <button type="button" class="tonacje-opt-btn active" data-answer="piano" onclick="bcSetAnswerMode('piano')">🎹 Klawiatura pianina</button>
+        <button type="button" class="tonacje-opt-btn" data-answer="typed" onclick="bcSetAnswerMode('typed')">⌨️ Wpisywanie</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="bc-prompt" id="bcPrompt">—</div>
+
+  <div class="bc-answer-wrap" id="bcPianoWrap" style="display:flex;">
+    <div class="bc-piano-outer" id="bcPianoKeys"></div>
+    <button type="button" class="tonacje-opt-btn bc-check-btn" onclick="bcCheckPiano()">Sprawdź</button>
+    <div class="gc-feedback" id="bcPianoFeedback"></div>
+  </div>
+
+  <div class="bc-answer-wrap" id="bcTypedWrap" style="display:none;">
+    <p class="bc-typed-hint">Wpisz dźwięki po polsku, jeden za drugim — np. „acise” dla A-dur (a cis e). Spacje, przecinki itp. nie mają znaczenia.</p>
+    <input type="text" id="bcTypedInput" class="bc-typed-input" placeholder="np. acise" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <div class="bc-letter-kb" id="bcLetterKb"></div>
+    <button type="button" class="tonacje-opt-btn bc-check-btn" onclick="bcCheckTypedAnswer()">Sprawdź</button>
+    <div class="gc-feedback" id="bcTypedFeedback"></div>
+  </div>
+
+  <div class="gc-score" id="bcScore"></div>
+  <button type="button" class="tonacje-opt-btn gc-next-btn" id="bcNextBtn" onclick="bcNewChord()" style="display:none;">Losuj kolejny akord →</button>
+</div>
+
 <div class="score-bar">
   Wylosowanych: <strong id="sCnt">0</strong>
   &nbsp;·&nbsp;
@@ -508,6 +550,7 @@
 <script src="js/ui.js"></script>
 <script src="js/tonacje.js"></script>
 <script src="js/genchords.js"></script>
+<script src="js/buildchord.js"></script>
 <script src="js/form.js"></script>
 <script>
   /* START – inicjalizacja */

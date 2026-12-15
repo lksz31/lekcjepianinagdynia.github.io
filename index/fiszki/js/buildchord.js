@@ -1,0 +1,412 @@
+/* ═══════════════════════════════════════
+   buildchord.js – podtryb "Zbuduj akord": pokazuje nazwę akordu
+   (dur/moll/zmniejszony/zwiększony, po polsku lub angielsku) i każe
+   wskazać jego dźwięki — klikając na klawiaturze pianina (sprawdzane
+   enharmonicznie, bo klawisz fizyczny nie niesie informacji o pisowni)
+   albo wpisując nazwy dźwięków po polsku (sprawdzane z dokładną,
+   poprawną pisownią — np. "cis" a nie "des" dla tercji A-dur).
+   ═══════════════════════════════════════ */
+
+const BC_LETTERS = ['C','D','E','F','G','A','H'];
+const BC_LETTER_PC = {C:0,D:2,E:4,F:5,G:7,A:9,H:11};
+const BC_EN_LETTER = {C:'C',D:'D',E:'E',F:'F',G:'G',A:'A',H:'B'};
+const BC_QUALITIES = [
+  {id:'maj', intervals:[0,4,7], plWord:'dur',          enSuffix:'maj'},
+  {id:'min', intervals:[0,3,7], plWord:'moll',         enSuffix:'m'},
+  {id:'dim', intervals:[0,3,6], plWord:'zmniejszony',  enSuffix:'dim'},
+  {id:'aug', intervals:[0,4,8], plWord:'zwiększony',   enSuffix:'aug'}
+];
+const BC_QUALITIES_BY_ID = {};
+BC_QUALITIES.forEach(function(q){ BC_QUALITIES_BY_ID[q.id]=q; });
+
+/* ── Pisownia dźwięków (litera + znak chromatyczny → stem "cis"/"es"/"b"...) ── */
+function bcStem(letter, acc){
+  const lower = letter.toLowerCase();
+  if(acc==='#') return lower+'is';
+  if(acc==='##') return lower+'isis';
+  if(acc==='b'){
+    if(letter==='H') return 'b';
+    if(letter==='E') return 'es';
+    if(letter==='A') return 'as';
+    return lower+'es';
+  }
+  if(acc==='bb'){
+    if(letter==='H') return 'heses';
+    if(letter==='E') return 'eses';
+    if(letter==='A') return 'asas';
+    return lower+'eses';
+  }
+  return lower;
+}
+
+function bcPc(letter, acc){
+  let pc = BC_LETTER_PC[letter];
+  if(acc==='#') pc+=1; else if(acc==='##') pc+=2;
+  else if(acc==='b') pc-=1; else if(acc==='bb') pc-=2;
+  return ((pc%12)+12)%12;
+}
+
+/* Dobiera literę + znak tak, żeby trafić w zadaną wysokość (targetPc),
+   zachowując poprawny zapis tercjowy (nigdy nie zamienia litery na inną
+   enharmonicznie równoważną). Zwraca null, gdy wymagałoby to więcej niż
+   podwójnego krzyżyka/bemola — taki akord jest odrzucany przy losowaniu. */
+function bcSpellNote(letter, targetPc){
+  const naturalPc = BC_LETTER_PC[letter];
+  let d = ((targetPc - naturalPc) % 12 + 12) % 12;
+  if(d>6) d -= 12;
+  const map = {'-2':'bb','-1':'b','0':'','1':'#','2':'##'};
+  if(!(String(d) in map)) return null;
+  return {l:letter, a:map[String(d)]};
+}
+
+function bcBuildChord(rootLetter, rootAcc, qualityId){
+  const q = BC_QUALITIES_BY_ID[qualityId];
+  const rootIdx = BC_LETTERS.indexOf(rootLetter);
+  const rootPc = bcPc(rootLetter, rootAcc);
+  const out = [];
+  for(let i=0;i<q.intervals.length;i++){
+    const letter = BC_LETTERS[(rootIdx + i*2) % 7];
+    const targetPc = ((rootPc + q.intervals[i]) % 12 + 12) % 12;
+    const spelled = bcSpellNote(letter, targetPc);
+    if(!spelled) return null;
+    out.push(spelled);
+  }
+  return out;
+}
+
+function bcRandomChord(){
+  for(let attempt=0; attempt<50; attempt++){
+    const rootLetter = BC_LETTERS[Math.floor(Math.random()*BC_LETTERS.length)];
+    const accPool = ['','','#','b']; /* naturalne trafiają się 2x częściej */
+    const rootAcc = accPool[Math.floor(Math.random()*accPool.length)];
+    const quality = BC_QUALITIES[Math.floor(Math.random()*BC_QUALITIES.length)];
+    const notes = bcBuildChord(rootLetter, rootAcc, quality.id);
+    if(notes) return {rootLetter:rootLetter, rootAcc:rootAcc, quality:quality, notes:notes};
+  }
+  return {rootLetter:'C', rootAcc:'', quality:BC_QUALITIES[0], notes:bcBuildChord('C','','maj')};
+}
+
+function bcChordNamePL(rootLetter, rootAcc, qualityId){
+  const stem = bcStem(rootLetter, rootAcc);
+  const q = BC_QUALITIES_BY_ID[qualityId];
+  if(qualityId==='maj') return stem.charAt(0).toUpperCase()+stem.slice(1)+'-dur';
+  if(qualityId==='min') return stem+'-moll';
+  return stem+' '+q.plWord;
+}
+
+function bcChordNameEN(rootLetter, rootAcc, qualityId){
+  const enLetter = BC_EN_LETTER[rootLetter];
+  const accSym = rootAcc==='#' ? '#' : (rootAcc==='b' ? 'b' : '');
+  const q = BC_QUALITIES_BY_ID[qualityId];
+  return enLetter+accSym+q.enSuffix;
+}
+
+/* ── Parser odpowiedzi wpisywanej (zawsze polskie nazwy dźwięków,
+   niezależnie od języka wyświetlanej nazwy akordu) ── */
+const BC_CLEAN_RE = /[\s,;.\-–—/\\|()]+/g;
+function bcCleanInput(raw){ return raw.toLowerCase().replace(BC_CLEAN_RE,''); }
+
+function bcTokenCandidates(letter){
+  const lower = letter.toLowerCase();
+  let flat, doubleFlat;
+  if(letter==='H'){ flat=null; doubleFlat='heses'; }
+  else if(letter==='E'){ flat='es'; doubleFlat='eses'; }
+  else if(letter==='A'){ flat='as'; doubleFlat='asas'; }
+  else { flat=lower+'es'; doubleFlat=lower+'eses'; }
+  const list = [{suffix:lower+'isis', acc:'##'}, {suffix:lower+'is', acc:'#'}, {suffix:lower, acc:''}];
+  if(doubleFlat) list.push({suffix:doubleFlat, acc:'bb'});
+  if(flat) list.push({suffix:flat, acc:'b'});
+  list.sort(function(a,b){ return b.suffix.length-a.suffix.length; });
+  return list;
+}
+
+function bcCandidatesAt(cleaned, pos){
+  const ch = cleaned[pos];
+  const out = [];
+  if(ch==='b') out.push({len:1, note:{l:'H', a:'b'}});
+  if('cdefgah'.indexOf(ch) >= 0){
+    const letter = ch.toUpperCase();
+    bcTokenCandidates(letter).forEach(function(c){
+      if(cleaned.startsWith(c.suffix, pos)) out.push({len:c.suffix.length, note:{l:letter, a:c.acc}});
+    });
+  }
+  return out;
+}
+
+/* Zachłanne dopasowanie najdłuższego pasującego tokenu — używane TYLKO
+   do wyświetlenia podpowiedzi o nierozpoznanych znakach przy błędnej
+   odpowiedzi, nigdy do oceny poprawności (patrz bcAnswerMatchesTarget
+   poniżej — ciąg bez spacji bywa niejednoznaczny, np. "cesges" dałoby
+   się zachłannie rozbić na "ces"+"g"+"es" ZAMIAST zamierzonego
+   "c"+"es"+"ges", więc ocena musi iść wprost od znanej pisowni akordu,
+   a nie od ogólnego, zgadującego parsera). */
+function bcTokenize(cleaned){
+  const notes = [], bad = [];
+  let i = 0;
+  while(i < cleaned.length){
+    const candidates = bcCandidatesAt(cleaned, i).sort(function(a,b){ return b.len-a.len; });
+    if(candidates.length){ notes.push(candidates[0].note); i += candidates[0].len; }
+    else { bad.push(cleaned[i]); i += 1; }
+  }
+  return {notes:notes, bad:bad};
+}
+
+function bcPermutations(arr){
+  if(arr.length<=1) return [arr];
+  const result = [];
+  for(let i=0;i<arr.length;i++){
+    const rest = arr.slice(0,i).concat(arr.slice(i+1));
+    bcPermutations(rest).forEach(function(p){ result.push([arr[i]].concat(p)); });
+  }
+  return result;
+}
+
+/* Jedyne właściwe źródło prawdy o poprawności: czy wpisany (oczyszczony)
+   ciąg jest DOKŁADNIE konkatenacją pisowni docelowych dźwięków akordu
+   w JAKIEJKOLWIEK kolejności — bez zgadywania ogólnego podziału ciągu,
+   więc żadna przypadkowa dwuznaczność nie zaniża wyniku. */
+function bcAnswerMatchesTarget(cleaned, targetNotes){
+  return bcPermutations(targetNotes).some(function(perm){
+    return perm.map(function(n){ return bcStem(n.l,n.a); }).join('') === cleaned;
+  });
+}
+
+/* ── Klawiatura pianina (klikalna, 1 oktawa, sprawdzanie enharmoniczne) ── */
+const BC_WHITE = [{pc:0,l:'C'},{pc:2,l:'D'},{pc:4,l:'E'},{pc:5,l:'F'},{pc:7,l:'G'},{pc:9,l:'A'},{pc:11,l:'H'}];
+const BC_BLACK = [
+  {pc:1,  afterWhiteIdx:0, sharpOf:['C','#'], flatOf:['D','b']},
+  {pc:3,  afterWhiteIdx:1, sharpOf:['D','#'], flatOf:['E','b']},
+  {pc:6,  afterWhiteIdx:3, sharpOf:['F','#'], flatOf:['G','b']},
+  {pc:8,  afterWhiteIdx:4, sharpOf:['G','#'], flatOf:['A','b']},
+  {pc:10, afterWhiteIdx:5, sharpOf:['A','#'], flatOf:['H','b']}
+];
+
+let bcCurrent = null;
+let bcSelectedPcs = new Set();
+let bcNameLang = 'pl';
+let bcAnswerMode = 'piano';
+let bcScore = {total:0, correct:0};
+let bcLastTypedLetter = null;
+let bcLastAccLevel = 0;
+
+function bcToggleKey(pc){
+  if(bcCurrent && bcCurrent.answered) return;
+  if(bcSelectedPcs.has(pc)) bcSelectedPcs.delete(pc); else bcSelectedPcs.add(pc);
+  bcRenderPiano();
+}
+
+function bcRenderPiano(){
+  const wkW = 40, wkGap = 2, bkW = 24;
+  const totalW = BC_WHITE.length*(wkW+wkGap)-wkGap;
+  const targetPcs = bcCurrent ? new Set(bcCurrent.notes.map(function(n){ return bcPc(n.l,n.a); })) : new Set();
+  const answered = !!(bcCurrent && bcCurrent.answered);
+  let html = '<div class="bc-piano" style="width:'+totalW+'px;">';
+  BC_WHITE.forEach(function(w, idx){
+    const x = idx*(wkW+wkGap);
+    const cls = bcKeyClass(w.pc, targetPcs, answered);
+    html += '<div class="bc-key bc-white'+cls+'" style="left:'+x+'px;width:'+wkW+'px;" onclick="bcToggleKey('+w.pc+')"><span class="bc-key-lbl">'+w.l+'</span></div>';
+  });
+  BC_BLACK.forEach(function(b){
+    const whiteX = b.afterWhiteIdx*(wkW+wkGap);
+    const x = whiteX + wkW - bkW/2;
+    const cls = bcKeyClass(b.pc, targetPcs, answered);
+    const sharpLbl = bcStem(b.sharpOf[0],b.sharpOf[1]);
+    const flatLbl = bcStem(b.flatOf[0],b.flatOf[1]);
+    html += '<div class="bc-key bc-black'+cls+'" title="'+sharpLbl+' / '+flatLbl+'" style="left:'+x+'px;width:'+bkW+'px;" onclick="bcToggleKey('+b.pc+')"><span class="bc-key-lbl">'+sharpLbl+'</span></div>';
+  });
+  html += '</div>';
+  document.getElementById('bcPianoKeys').innerHTML = html;
+}
+
+function bcKeyClass(pc, targetPcs, answered){
+  const isSel = bcSelectedPcs.has(pc);
+  if(answered){
+    const isTarget = targetPcs.has(pc);
+    if(isSel && isTarget) return ' bc-correct';
+    if(isSel && !isTarget) return ' bc-wrong';
+    if(!isSel && isTarget) return ' bc-missed';
+    return '';
+  }
+  return isSel ? ' sel' : '';
+}
+
+function bcCheckPiano(){
+  if(!bcCurrent || bcCurrent.answered) return;
+  const targetPcs = new Set(bcCurrent.notes.map(function(n){ return bcPc(n.l,n.a); }));
+  let isRight = bcSelectedPcs.size===targetPcs.size;
+  if(isRight) targetPcs.forEach(function(pc){ if(!bcSelectedPcs.has(pc)) isRight=false; });
+  bcCurrent.answered = true;
+  bcScore.total++; if(isRight) bcScore.correct++;
+  bcRenderPiano();
+  const fb = document.getElementById('bcPianoFeedback');
+  const correctStr = bcCurrent.notes.map(function(n){ return bcStem(n.l,n.a); }).join(' ');
+  fb.textContent = (isRight ? '✓ Dobrze! ' : '✗ Niepoprawnie. Poprawne dźwięki: ') + correctStr;
+  fb.className = 'gc-feedback ' + (isRight ? 'gc-ok' : 'gc-bad');
+  bcRenderScore();
+  document.getElementById('bcNextBtn').style.display = 'inline-block';
+}
+
+/* ── Wpisywanie z klawiatury (zawsze po polsku) ── */
+function bcFlatSuffix(letter, level){
+  const lower = letter.toLowerCase();
+  if(letter==='H') return level===1 ? 'b' : 'heses';
+  if(letter==='E') return level===1 ? 'es' : 'eses';
+  if(letter==='A') return level===1 ? 'as' : 'asas';
+  return level===1 ? lower+'es' : lower+'eses';
+}
+
+function bcKbLetter(letter, upper){
+  const input = document.getElementById('bcTypedInput');
+  input.value += upper ? letter.toUpperCase() : letter.toLowerCase();
+  bcLastTypedLetter = letter;
+  bcLastAccLevel = 0;
+  input.focus();
+}
+function bcKbSharp(){
+  const input = document.getElementById('bcTypedInput');
+  input.value += 'is';
+  if(bcLastTypedLetter && bcLastAccLevel<2) bcLastAccLevel++;
+  input.focus();
+}
+function bcKbFlat(){
+  const input = document.getElementById('bcTypedInput');
+  if(!bcLastTypedLetter || bcLastAccLevel>=2){ input.value += 'es'; input.focus(); return; }
+  const L = bcLastTypedLetter;
+  const removeLen = bcLastAccLevel===0 ? 1 : bcFlatSuffix(L,1).length;
+  input.value = input.value.slice(0, -removeLen) + bcFlatSuffix(L, bcLastAccLevel+1);
+  bcLastAccLevel++;
+  input.focus();
+}
+function bcKbInsert(text){
+  const input = document.getElementById('bcTypedInput');
+  input.value += text;
+  bcLastTypedLetter = null; bcLastAccLevel = 0;
+  input.focus();
+}
+function bcKbClear(){
+  document.getElementById('bcTypedInput').value = '';
+  bcLastTypedLetter = null; bcLastAccLevel = 0;
+  document.getElementById('bcTypedInput').focus();
+}
+function bcKbBackspace(){
+  const input = document.getElementById('bcTypedInput');
+  input.value = input.value.slice(0,-1);
+  bcLastTypedLetter = null; bcLastAccLevel = 0;
+  input.focus();
+}
+
+let bcKbUpper = false;
+function bcToggleKbCase(){
+  bcKbUpper = !bcKbUpper;
+  document.getElementById('bcKbCaseBtn').classList.toggle('active', bcKbUpper);
+  bcRenderLetterKb();
+}
+
+function bcRenderLetterKb(){
+  const letters = ['C','D','E','F','G','A','H'];
+  let html = '<div class="bc-kb-row">';
+  letters.forEach(function(l){
+    html += '<button type="button" class="bc-kb-btn bc-kb-letter" onclick="bcKbLetter(\''+l+'\','+bcKbUpper+')">'+(bcKbUpper?l:l.toLowerCase())+'</button>';
+  });
+  html += '</div><div class="bc-kb-row">'+
+    '<button type="button" class="bc-kb-btn bc-kb-acc" onclick="bcKbSharp()">♯</button>'+
+    '<button type="button" class="bc-kb-btn bc-kb-acc" onclick="bcKbFlat()">♭</button>'+
+    '<button type="button" class="bc-kb-btn" id="bcKbCaseBtn" onclick="bcToggleKbCase()">⇧ Wielkość liter</button>'+
+    '<button type="button" class="bc-kb-btn" onclick="bcKbBackspace()">⌫</button>'+
+    '<button type="button" class="bc-kb-btn" onclick="bcKbClear()">Wyczyść</button>'+
+    '</div><div class="bc-kb-row">'+
+    ['m','maj','dim','aug','(',')'].map(function(t){ return '<button type="button" class="bc-kb-btn bc-kb-extra" onclick="bcKbInsert(\''+t+'\')">'+t+'</button>'; }).join('')+
+    '</div>';
+  document.getElementById('bcLetterKb').innerHTML = html;
+}
+
+function bcCheckTypedAnswer(){
+  if(!bcCurrent || bcCurrent.answered) return;
+  const raw = document.getElementById('bcTypedInput').value;
+  const cleaned = bcCleanInput(raw);
+  const isRight = bcAnswerMatchesTarget(cleaned, bcCurrent.notes);
+  const parsed = bcTokenize(cleaned);
+  bcCurrent.answered = true;
+  bcScore.total++; if(isRight) bcScore.correct++;
+  const fb = document.getElementById('bcTypedFeedback');
+  const correctStr = bcCurrent.notes.map(function(n){ return bcStem(n.l,n.a); }).join(' ');
+  let msg = (isRight ? '✓ Dobrze! ' : '✗ Niepoprawnie. Poprawne dźwięki: ') + correctStr + '.';
+  if(!isRight && parsed.bad.length) msg += ' (Nierozpoznane znaki pominięto: "'+parsed.bad.join('')+'")';
+  fb.textContent = msg;
+  fb.className = 'gc-feedback ' + (isRight ? 'gc-ok' : 'gc-bad');
+  bcRenderScore();
+  document.getElementById('bcNextBtn').style.display = 'inline-block';
+}
+
+function bcRenderScore(){
+  const el = document.getElementById('bcScore');
+  if(!el) return;
+  const pct = bcScore.total ? Math.round(100*bcScore.correct/bcScore.total) : 0;
+  el.textContent = 'Wynik: '+bcScore.correct+'/'+bcScore.total+(bcScore.total ? ' ('+pct+'%)' : '');
+}
+
+function bcRenderPrompt(){
+  const el = document.getElementById('bcPrompt');
+  if(!el || !bcCurrent) return;
+  el.textContent = bcNameLang==='pl'
+    ? bcChordNamePL(bcCurrent.rootLetter, bcCurrent.rootAcc, bcCurrent.quality.id)
+    : bcChordNameEN(bcCurrent.rootLetter, bcCurrent.rootAcc, bcCurrent.quality.id);
+}
+
+function bcSetNameLang(lang){
+  bcNameLang = lang;
+  document.querySelectorAll('#bcLangRow .tonacje-opt-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.lang===lang); });
+  bcRenderPrompt();
+}
+
+function bcSetAnswerMode(m){
+  bcAnswerMode = m;
+  document.querySelectorAll('#bcAnswerModeRow .tonacje-opt-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.answer===m); });
+  document.getElementById('bcPianoWrap').style.display = m==='piano' ? 'flex' : 'none';
+  document.getElementById('bcTypedWrap').style.display = m==='typed' ? 'flex' : 'none';
+}
+
+function bcNewChord(){
+  bcCurrent = bcRandomChord();
+  bcCurrent.answered = false;
+  bcSelectedPcs = new Set();
+  bcLastTypedLetter = null; bcLastAccLevel = 0;
+  bcRenderPrompt();
+  bcRenderPiano();
+  const typedInput = document.getElementById('bcTypedInput');
+  if(typedInput) typedInput.value = '';
+  const pf = document.getElementById('bcPianoFeedback'); if(pf){ pf.textContent=''; pf.className='gc-feedback'; }
+  const tf = document.getElementById('bcTypedFeedback'); if(tf){ tf.textContent=''; tf.className='gc-feedback'; }
+  document.getElementById('bcNextBtn').style.display = 'none';
+}
+
+function showBuildChordMode(){
+  if(typeof hideTonacjeMode==='function') hideTonacjeMode();
+  if(typeof hideGenChordsMode==='function') hideGenChordsMode();
+  document.querySelectorAll('.mode-btns .mb').forEach(function(b){ b.classList.remove('active'); });
+  const btn = document.getElementById('mb-buildchord');
+  if(btn) btn.classList.add('active');
+  const ctrlBody = document.getElementById('ctrlBody');
+  if(ctrlBody) ctrlBody.style.display = 'none';
+  const card = document.getElementById('card');
+  if(card) card.style.display = 'none';
+  const scoreBar = document.querySelector('.score-bar');
+  if(scoreBar) scoreBar.style.display = 'none';
+  const micOuter = document.getElementById('micSettingsOuter');
+  if(micOuter) micOuter.style.display = 'none';
+  document.getElementById('buildChordView').style.display = 'flex';
+  if(!document.getElementById('bcLetterKb').innerHTML) bcRenderLetterKb();
+  if(!bcCurrent) bcNewChord();
+}
+function hideBuildChordMode(){
+  const view = document.getElementById('buildChordView');
+  if(view) view.style.display = 'none';
+  const btn = document.getElementById('mb-buildchord');
+  if(btn) btn.classList.remove('active');
+  const ctrlBody = document.getElementById('ctrlBody');
+  if(ctrlBody) ctrlBody.style.display = '';
+  const card = document.getElementById('card');
+  if(card) card.style.display = '';
+  const scoreBar = document.querySelector('.score-bar');
+  if(scoreBar) scoreBar.style.display = '';
+}
