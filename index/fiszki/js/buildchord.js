@@ -459,15 +459,59 @@ function bcTokenize(cleaned){
   return {notes:notes, bad:bad};
 }
 
-function bcPermutations(arr){
-  if(arr.length<=1) return [arr];
-  const result = [];
-  for(let i=0;i<arr.length;i++){
-    const rest = arr.slice(0,i).concat(arr.slice(i+1));
-    bcPermutations(rest).forEach(function(p){ result.push([arr[i]].concat(p)); });
+/* Czy ciąg da się złożyć DOKŁADNIE z podanych tokenów (każdy użyty raz,
+   w dowolnej kolejności) — przeszukiwanie wsteczne zamiast wszystkich
+   permutacji, bo przy alt sprawdzamy kilkadziesiąt wariantów. */
+function bcMatchesTokens(cleaned, tokens){
+  const used = tokens.map(function(){ return false; });
+  function go(pos, count){
+    if(pos===cleaned.length) return count===tokens.length;
+    for(let i=0;i<tokens.length;i++){
+      if(!used[i] && cleaned.startsWith(tokens[i], pos)){
+        used[i] = true;
+        if(go(pos+tokens[i].length, count+1)) return true;
+        used[i] = false;
+      }
+    }
+    return false;
   }
-  return result;
+  return go(0, 0);
 }
+
+/* Akord alt nie ma jednego poprawnego zestawu dźwięków: obowiązkowe są
+   pryma, tercja wielka i septyma mała, a do tego dowolny niepusty wybór
+   alteracji — 9>, 9<, 11< (albo ten sam dźwięk zapisany jako 5>), 13>
+   (albo 5<). Bez czystej kwinty, nony, undecymy i tercdecymy. */
+const BC_ALT_REQUIRED = [{idx:0,semi:0},{idx:1,semi:4},{idx:3,semi:10}];
+const BC_ALT_OPTIONAL = [
+  {idx:4,semi:1}, {idx:4,semi:3}, /* 9>, 9< */
+  {idx:5,semi:6}, {idx:2,semi:6}, /* 11<, 5> */
+  {idx:6,semi:8}, {idx:2,semi:8}  /* 13>, 5< */
+];
+function bcAltVariants(chord){
+  const req = bcBuildChord(chord.rootLetter, chord.rootAcc, BC_ALT_REQUIRED);
+  if(!req) return [chord.notes];
+  if(chord.slashBass && chord.slashBass.foreign) req.push(chord.slashBass.note);
+  const opts = BC_ALT_OPTIONAL.map(function(c){ const n = bcBuildChord(chord.rootLetter, chord.rootAcc, [c]); return n ? n[0] : null; });
+  const out = [];
+  for(let mask=1; mask<(1<<opts.length); mask++){
+    const notes = req.slice();
+    let ok = true;
+    for(let i=0;i<opts.length;i++){
+      if(mask & (1<<i)){ if(!opts[i]){ ok=false; break; } notes.push(opts[i]); }
+    }
+    if(!ok) continue;
+    const pcs = notes.map(function(n){ return bcPc(n.l,n.a); });
+    if(new Set(pcs).size===pcs.length) out.push(notes);
+  }
+  return out.length ? out : [chord.notes];
+}
+/* Wszystkie poprawne zestawy dźwięków dla danego akordu (dla większości
+   jakości jeden, dla alt — wiele). */
+function bcAcceptedVariants(chord){
+  return chord.quality.id==='alt' ? bcAltVariants(chord) : [chord.notes];
+}
+const BC_ALT_HINT = ' (alt = pryma, tercja wielka, septyma mała + dowolne alteracje: 9>, 9<, 11< lub 5>, 13> lub 5<)';
 
 /* Jedyne właściwe źródło prawdy o poprawności: czy wpisany (oczyszczony)
    ciąg jest DOKŁADNIE konkatenacją pisowni docelowych dźwięków akordu
@@ -487,11 +531,8 @@ function bcEnglishStem(letter, acc){
    polskie samo "b" znaczą różne dźwięki, więc nie da się ich mieszać
    w jednej odpowiedzi — ale każdy z dwóch spójnych zapisów się liczy). */
 function bcAnswerMatchesTarget(cleaned, targetNotes){
-  return bcPermutations(targetNotes).some(function(perm){
-    const pl = perm.map(function(n){ return bcStem(n.l,n.a); }).join('');
-    const en = perm.map(function(n){ return bcEnglishStem(n.l,n.a); }).join('');
-    return pl===cleaned || en===cleaned;
-  });
+  return bcMatchesTokens(cleaned, targetNotes.map(function(n){ return bcStem(n.l,n.a); }))
+      || bcMatchesTokens(cleaned, targetNotes.map(function(n){ return bcEnglishStem(n.l,n.a); }));
 }
 
 /* ── Klawiatura pianina (klikalna, sprawdzanie enharmoniczne — klawisz
@@ -551,7 +592,10 @@ function bcRenderPiano(){
      pełny test bez podpowiedzi. */
   const showWhiteLbl = bcDifficulty==='basic';
   const totalW = layout.whites.length*(wkW+wkGap)-wkGap;
-  const targetPcs = bcCurrent ? new Set(bcCurrent.notes.map(function(n){ return bcPc(n.l,n.a); })) : new Set();
+  /* Po odpowiedzi podświetlamy ten wariant, który uczeń faktycznie trafił
+     (przy alt może być inny niż "kanoniczny" zestaw dźwięków). */
+  const shownNotes = bcCurrent ? (bcCurrent.matchedNotes || bcCurrent.notes) : [];
+  const targetPcs = new Set(shownNotes.map(function(n){ return bcPc(n.l,n.a); }));
   const answered = !!(bcCurrent && bcCurrent.answered);
   let html = '<div class="bc-piano" style="width:'+totalW+'px;">';
   layout.whites.forEach(function(w, idx){
@@ -584,15 +628,25 @@ function bcKeyClass(pc, targetPcs, answered){
 
 function bcCheckPiano(){
   if(!bcCurrent || bcCurrent.answered) return;
-  const targetPcs = new Set(bcCurrent.notes.map(function(n){ return bcPc(n.l,n.a); }));
-  let isRight = bcSelectedPcs.size===targetPcs.size;
-  if(isRight) targetPcs.forEach(function(pc){ if(!bcSelectedPcs.has(pc)) isRight=false; });
+  const matched = bcAcceptedVariants(bcCurrent).find(function(v){
+    const pcs = new Set(v.map(function(n){ return bcPc(n.l,n.a); }));
+    if(pcs.size!==bcSelectedPcs.size) return false;
+    let all = true;
+    pcs.forEach(function(pc){ if(!bcSelectedPcs.has(pc)) all = false; });
+    return all;
+  });
+  const isRight = !!matched;
+  if(matched) bcCurrent.matchedNotes = matched;
   bcCurrent.answered = true;
   bcScore.total++; if(isRight) bcScore.correct++;
   bcRenderPiano();
   const fb = document.getElementById('bcPianoFeedback');
-  const correctStr = bcCurrent.notes.map(function(n){ return bcStem(n.l,n.a); }).join(' ');
-  fb.textContent = (isRight ? '✓ Dobrze! ' : '✗ Niepoprawnie. Poprawne dźwięki: ') + correctStr;
+  const isAlt = bcCurrent.quality.id==='alt';
+  const shown = matched || bcCurrent.notes;
+  const correctStr = shown.map(function(n){ return bcStem(n.l,n.a); }).join(' ');
+  fb.textContent = isRight
+    ? '✓ Dobrze! ' + correctStr
+    : '✗ Niepoprawnie. ' + (isAlt ? 'Przykładowe poprawne dźwięki: ' : 'Poprawne dźwięki: ') + correctStr + (isAlt ? BC_ALT_HINT : '');
   fb.className = 'gc-feedback ' + (isRight ? 'gc-ok' : 'gc-bad');
   bcRenderScore();
   document.getElementById('bcNextBtn').style.display = 'inline-block';
@@ -667,13 +721,17 @@ function bcCheckTypedAnswer(){
   if(!bcCurrent || bcCurrent.answered) return;
   const raw = document.getElementById('bcTypedInput').value;
   const cleaned = bcCleanInput(raw);
-  const isRight = bcAnswerMatchesTarget(cleaned, bcCurrent.notes);
+  const matched = bcAcceptedVariants(bcCurrent).find(function(v){ return bcAnswerMatchesTarget(cleaned, v); });
+  const isRight = !!matched;
   const parsed = bcTokenize(cleaned);
   bcCurrent.answered = true;
   bcScore.total++; if(isRight) bcScore.correct++;
   const fb = document.getElementById('bcTypedFeedback');
-  const correctStr = bcCurrent.notes.map(function(n){ return bcStem(n.l,n.a); }).join(' ');
-  let msg = (isRight ? '✓ Dobrze! ' : '✗ Niepoprawnie. Poprawne dźwięki: ') + correctStr + '.';
+  const isAlt = bcCurrent.quality.id==='alt';
+  const correctStr = (matched || bcCurrent.notes).map(function(n){ return bcStem(n.l,n.a); }).join(' ');
+  let msg = isRight
+    ? '✓ Dobrze! ' + correctStr + '.'
+    : '✗ Niepoprawnie. ' + (isAlt ? 'Przykładowe poprawne dźwięki: ' : 'Poprawne dźwięki: ') + correctStr + '.' + (isAlt ? BC_ALT_HINT : '');
   if(!isRight && parsed.bad.length) msg += ' (Nierozpoznane znaki pominięto: "'+parsed.bad.join('')+'")';
   fb.textContent = msg;
   fb.className = 'gc-feedback ' + (isRight ? 'gc-ok' : 'gc-bad');
