@@ -413,8 +413,8 @@ function tonRenderDetail(){
   /* Gama — 1 lub 2 oktawy, z palcowaniem wg wybranej ręki/rąk */
   const steps = tonOctaves*7;
   const scaleNotes = kd.scalePool.slice(0, steps+1);
-  const scaleFingerRH = tonOctaves===1 ? kd.fingerRH.slice(0,8) : kd.fingerRH.slice(0,8).concat(kd.fingerRH.slice(1,8));
-  const scaleFingerLH = tonOctaves===1 ? kd.fingerLH.slice(0,8) : kd.fingerLH.slice(0,8).concat(kd.fingerLH.slice(1,8));
+  const scaleFingerRH = tonOctaves===1 ? kd.fingerRH.slice(0,8) : tonTwoOctaveFingering(kd.fingerRH, 'rh');
+  const scaleFingerLH = tonOctaves===1 ? kd.fingerLH.slice(0,8) : tonTwoOctaveFingering(kd.fingerLH, 'lh');
   const scaleRows = {};
   if(tonHand==='rh' || tonHand==='both') scaleRows.rh = scaleFingerRH;
   if(tonHand==='lh' || tonHand==='both') scaleRows.lh = scaleFingerLH;
@@ -444,12 +444,37 @@ function tonRenderDetail(){
   document.getElementById('tonPassage').innerHTML = tonBuildStaffSvg(arp.notes.map(function(n){ return [n]; }), arpRows, keySig);
 }
 
+/* Palcowanie gamy na 2 oktawy z tabeli 1-oktawowej. Ostatni palec w
+   tabeli (np. 5 w C-dur PR) to palec KOŃCOWY, a pierwsze palce przed
+   pierwszym kciukiem (np. 2-3 w Des-dur) to palce POCZĄTKOWE — w środku
+   gamy gra się palcami, które ciągną bieg dalej:
+   - tonika w środku: kciuk, jeśli gama zaczyna się kciukiem; inaczej
+     kolejny palec po ostatnim z 1. oktawy (Des-dur: …1 → 2),
+   - dźwięki przed pierwszym kciukiem w 2. oktawie — dalsze palce tej
+     samej grupy (gis-moll: …1 2 | 3 4 | 1…), reszta jak w tabeli.
+   Lewa ręka w górę to lustro prawej w dół — liczymy to samo na
+   odwróconej tabeli. */
+function tonContinueOctave(f){
+  if(f[0]===1) return f.slice(0,7).concat([1], f.slice(1,8));
+  const firstThumb = f.indexOf(1);
+  const mid = f[6]+1;
+  const part = [];
+  for(let k=1;k<firstThumb;k++) part.push(mid+k);
+  return f.slice(0,7).concat([mid], part, f.slice(firstThumb,8));
+}
+function tonTwoOctaveFingering(f, hand){
+  if(hand==='rh') return tonContinueOctave(f);
+  return tonContinueOctave(f.slice().reverse()).reverse();
+}
+
 function tonBuildArpeggio(kd, octaves){
   const notes = [], fingerRH = [], fingerLH = [];
   for(let oct=0; oct<octaves; oct++){
     notes.push(kd.scalePool[oct*7+0], kd.scalePool[oct*7+2], kd.scalePool[oct*7+4]);
     fingerRH.push(1,2,3);
-    fingerLH.push(5,3,2);
+    /* LR: 5 tylko na samym dole — tonika w środku pasażu to kciuk
+       (5 3 2 1 3 2 1), potem 3. palec przechodzi nad kciukiem. */
+    fingerLH.push(oct===0 ? 5 : 1, 3, 2);
   }
   notes.push(kd.scalePool[octaves*7+0]);
   fingerRH.push(5);
