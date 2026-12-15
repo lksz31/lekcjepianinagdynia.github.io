@@ -330,6 +330,12 @@
 
 <!-- WIDOK: WYŚWIETL TONACJĘ (koło kwintowe) -->
 <div class="card tonacje-view" id="tonacjeView" style="display:none;">
+  <div class="tonacje-btn-row ton-pane-row" id="tonPaneRow">
+    <button type="button" class="tonacje-opt-btn active" data-pane="cof" onclick="tonSetPane('cof')">⭕ Koło kwintowe (dur i moll)</button>
+    <button type="button" class="tonacje-opt-btn" data-pane="scales" onclick="tonSetPane('scales')">🎼 Skale (modalne, jazzowe, egzotyczne)</button>
+  </div>
+
+  <div class="ton-cof-pane" id="tonCofPane">
   <p class="instructions">Kliknij tonację na kole kwintowym (zewnętrzny pierścień — dur, wewnętrzny — moll), żeby zobaczyć jej gamę z palcowaniem, akordy T–S–D i pasaż (rozłożony akord toniki) z palcowaniem.</p>
 
   <div class="circle-of-fifths-wrap" id="cofWrap"></div>
@@ -378,6 +384,48 @@
       <h4>Pasaż — rozłożony akord toniki (z palcowaniem)</h4>
       <div class="ton-staff-wrap" id="tonPassage"></div>
     </div>
+  </div>
+  </div>
+
+  <div class="sk-pane" id="skalePane" style="display:none;">
+    <p class="instructions">Skale spoza systemu dur–moll. Wybierz dźwięk, od którego mają się zaczynać, i zaznacz jedną, kilka albo wszystkie skale — każda pojawi się na osobnej pięciolinii z palcowaniem, opisem i akordami. „▶ Zagraj” pokazuje dźwięki po kolei, „✨ Jak powstała?” krok po kroku tłumaczy, skąd się wzięła.</p>
+    <div class="tonacje-ctrl-group sk-ctrl-wide">
+      <span class="tonacje-ctrl-label">Od dźwięku</span>
+      <div class="tonacje-btn-row sk-tonic-row" id="skTonicRow"></div>
+    </div>
+    <div class="sk-groups" id="skScaleGroups"></div>
+    <div class="bc-btn-row">
+      <button type="button" class="sk-mini-btn" onclick="skSelectAll(true)">Zaznacz wszystkie</button>
+      <button type="button" class="sk-mini-btn" onclick="skSelectAll(false)">Odznacz wszystkie</button>
+    </div>
+    <div class="tonacje-controls">
+      <div class="tonacje-ctrl-group">
+        <span class="tonacje-ctrl-label">Oktawy</span>
+        <div class="tonacje-btn-row" id="skOctRow">
+          <button type="button" class="tonacje-opt-btn active" data-oct="1" onclick="skSetOctaves(1)">1 oktawa</button>
+          <button type="button" class="tonacje-opt-btn" data-oct="2" onclick="skSetOctaves(2)">2 oktawy</button>
+        </div>
+      </div>
+      <div class="tonacje-ctrl-group">
+        <span class="tonacje-ctrl-label">Palcowanie</span>
+        <div class="tonacje-btn-row" id="skHandRow">
+          <button type="button" class="tonacje-opt-btn active" data-hand="rh" onclick="skSetHand('rh')">Prawa</button>
+          <button type="button" class="tonacje-opt-btn" data-hand="lh" onclick="skSetHand('lh')">Lewa</button>
+          <button type="button" class="tonacje-opt-btn" data-hand="both" onclick="skSetHand('both')">Obie</button>
+          <button type="button" class="tonacje-opt-btn" data-hand="none" onclick="skSetHand('none')">Bez</button>
+        </div>
+      </div>
+      <div class="tonacje-ctrl-group">
+        <span class="tonacje-ctrl-label">Tempo animacji</span>
+        <input type="range" id="skTempo" min="300" max="950" value="720" oninput="skSetTempo(this.value)">
+      </div>
+    </div>
+    <div class="bc-btn-row">
+      <button type="button" class="play-btn" onclick="skPlayAll()">▶ Zagraj wszystkie zaznaczone po kolei</button>
+      <button type="button" class="sk-mini-btn" onclick="skStopAnim()">■ Stop</button>
+    </div>
+    <p class="ton-hint">Palcowanie: złote cyfry nad nutami — prawa ręka, brązowe pod nutami — lewa. Znaki chromatyczne zapisane przy nutach (bez znaków przykluczowych).</p>
+    <div class="sk-cards" id="skCards"></div>
   </div>
 </div>
 
@@ -616,6 +664,7 @@
 <script src="js/tonacje.js"></script>
 <script src="js/genchords.js"></script>
 <script src="js/buildchord.js"></script>
+<script src="js/skale.js"></script>
 <script src="js/form.js"></script>
 <script>
   /* START – inicjalizacja */
