@@ -35,7 +35,9 @@ const BC_ADV_QUALITIES = [
      żeby nie mylił się z m7b5, gdzie septyma jest zwykła (mała). */
   {id:'dim7',    tier:'adv', enSuffix:'dim7', plSuffix:'m7>5>', components:[{idx:0,semi:0},{idx:1,semi:3},{idx:2,semi:6},{idx:3,semi:9}]},
   {id:'m7b5',    tier:'adv', enSuffix:'m7b5',        components:[{idx:0,semi:0},{idx:1,semi:3},{idx:2,semi:6},{idx:3,semi:10}]},
-  {id:'mMaj7',   tier:'adv', enSuffix:'m(maj7)', noStack:true, components:[{idx:0,semi:0},{idx:1,semi:3},{idx:2,semi:7},{idx:3,semi:11}]},
+  /* Po polsku wielka septyma to podwyższona 7 ("7<"), więc m(maj7) to
+     mała litera prymy + 7< (np. "c" z małym 7<). */
+  {id:'mMaj7',   tier:'adv', enSuffix:'m(maj7)', plSuffix:'m7<', components:[{idx:0,semi:0},{idx:1,semi:3},{idx:2,semi:7},{idx:3,semi:11}]},
   {id:'aug7',    tier:'adv', enSuffix:'7#5',         components:[{idx:0,semi:0},{idx:1,semi:4},{idx:2,semi:8},{idx:3,semi:10}]},
   {id:'six',     tier:'adv', enSuffix:'6',           components:[{idx:0,semi:0},{idx:1,semi:4},{idx:2,semi:7},{idx:6,semi:9}]},
   {id:'m6',      tier:'adv', enSuffix:'m6',          components:[{idx:0,semi:0},{idx:1,semi:3},{idx:2,semi:7},{idx:6,semi:9}]},
@@ -350,6 +352,13 @@ function bcChordLabelParts(chordInfo, lang, ascending){
     const extra = bcPolishExtractAllDigits(text);
     entries.push.apply(entries, extra.entries);
     text = extra.remainder;
+    /* Po polsku "maj7" zapisuje się jako podwyższona septyma: 7< w stosie
+       (Cmaj7 → C⁷<, Cmaj9 → C⁹₇<, Cmaj7#11 → C¹¹<₇<). */
+    if(/maj/.test(text)){
+      text = text.replace('maj','');
+      const sev = entries.find(function(e){ return e.num===7 && !e.acc; });
+      if(sev) sev.acc = '#';
+    }
     /* Po polsku moll = mała litera prymy, bez "m" (np. "a" zamiast "Am"). */
     if(bcIsMinorSuffix(text)){
       text = text.slice(1);
@@ -434,6 +443,8 @@ function bcNameVariantsOf(chord){
     const sym = chord.quality.id==='min' ? stem : stem.charAt(0).toUpperCase()+stem.slice(1);
     v.push({s:sym+bcSlashSuffix(chord,'pl'), ci:false, lang:'pl'});
   }
+  /* Dawny polski zapis słowny (Cmaj7, h(maj7)) też się liczy. */
+  if(chord.quality.tier!=='basic') v.push({s:bcBasicFullName(chord,'pl'), ci:false, lang:'pl'});
   bcEnSynonyms(bcBasicFullName(chord,'en')).forEach(function(s){ v.push({s:s, ci:false, lang:'en'}); });
   return v;
 }
