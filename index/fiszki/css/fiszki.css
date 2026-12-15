@@ -459,6 +459,10 @@ body.kid-mode .place-arrow-btn:hover{background:linear-gradient(135deg,#29b6f6,#
 /* Zbuduj akord */
 .buildchord-view{width:100%;max-width:640px;flex-direction:column;align-items:center;gap:6px;margin:0 auto;}
 .bc-prompt{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,5vw,2.6rem);font-weight:700;color:var(--navy);margin:6px 0 2px;text-align:center;}
+.bc-num-stack{display:inline-flex;flex-direction:column;align-items:flex-start;vertical-align:text-top;margin-left:3px;line-height:1.05;transform:translateY(0.12em);}
+.bc-num-line{font-size:0.36em;font-weight:800;}
+.gc-answer-btn .bc-num-stack{margin-left:2px;}
+.gc-answer-btn .bc-num-line{font-size:0.62em;}
 .bc-answer-wrap{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;}
 .bc-piano-outer{display:flex;justify-content:center;width:100%;overflow-x:auto;padding:6px 0;}
 .bc-piano{position:relative;height:120px;margin:0 auto;}

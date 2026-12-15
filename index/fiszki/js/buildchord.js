@@ -33,13 +33,13 @@ const BC_ADV_QUALITIES = [
   {id:'m7',      tier:'adv', enSuffix:'m7',          components:[{idx:0,semi:0},{idx:1,semi:3},{idx:2,semi:7},{idx:3,semi:10}]},
   {id:'dim7',    tier:'adv', enSuffix:'dim7',        components:[{idx:0,semi:0},{idx:1,semi:3},{idx:2,semi:6},{idx:3,semi:9}]},
   {id:'m7b5',    tier:'adv', enSuffix:'m7b5',        components:[{idx:0,semi:0},{idx:1,semi:3},{idx:2,semi:6},{idx:3,semi:10}]},
-  {id:'mMaj7',   tier:'adv', enSuffix:'m(maj7)',     components:[{idx:0,semi:0},{idx:1,semi:3},{idx:2,semi:7},{idx:3,semi:11}]},
+  {id:'mMaj7',   tier:'adv', enSuffix:'m(maj7)', noStack:true, components:[{idx:0,semi:0},{idx:1,semi:3},{idx:2,semi:7},{idx:3,semi:11}]},
   {id:'aug7',    tier:'adv', enSuffix:'7#5',         components:[{idx:0,semi:0},{idx:1,semi:4},{idx:2,semi:8},{idx:3,semi:10}]},
   {id:'six',     tier:'adv', enSuffix:'6',           components:[{idx:0,semi:0},{idx:1,semi:4},{idx:2,semi:7},{idx:6,semi:9}]},
   {id:'m6',      tier:'adv', enSuffix:'m6',          components:[{idx:0,semi:0},{idx:1,semi:3},{idx:2,semi:7},{idx:6,semi:9}]},
-  {id:'dom9',    tier:'adv', enSuffix:'9',           components:[{idx:0,semi:0},{idx:1,semi:4},{idx:2,semi:7},{idx:3,semi:10},{idx:4,semi:2}]},
-  {id:'maj9',    tier:'adv', enSuffix:'maj9',        components:[{idx:0,semi:0},{idx:1,semi:4},{idx:2,semi:7},{idx:3,semi:11},{idx:4,semi:2}]},
-  {id:'m9',      tier:'adv', enSuffix:'m9',          components:[{idx:0,semi:0},{idx:1,semi:3},{idx:2,semi:7},{idx:3,semi:10},{idx:4,semi:2}]},
+  {id:'dom9',    tier:'adv', enSuffix:'9',    stackSuffix:'7 9',     components:[{idx:0,semi:0},{idx:1,semi:4},{idx:2,semi:7},{idx:3,semi:10},{idx:4,semi:2}]},
+  {id:'maj9',    tier:'adv', enSuffix:'maj9', stackSuffix:'maj7 9',  components:[{idx:0,semi:0},{idx:1,semi:4},{idx:2,semi:7},{idx:3,semi:11},{idx:4,semi:2}]},
+  {id:'m9',      tier:'adv', enSuffix:'m9',   stackSuffix:'m7 9',    components:[{idx:0,semi:0},{idx:1,semi:3},{idx:2,semi:7},{idx:3,semi:10},{idx:4,semi:2}]},
   {id:'dom7b9',  tier:'adv', enSuffix:'7b9',         components:[{idx:0,semi:0},{idx:1,semi:4},{idx:2,semi:7},{idx:3,semi:10},{idx:4,semi:1}]},
   {id:'dom7s9',  tier:'adv', enSuffix:'7#9',         components:[{idx:0,semi:0},{idx:1,semi:4},{idx:2,semi:7},{idx:3,semi:10},{idx:4,semi:3}]},
   {id:'maj7s11', tier:'adv', enSuffix:'maj7#11',     components:[{idx:0,semi:0},{idx:1,semi:4},{idx:2,semi:7},{idx:3,semi:11},{idx:5,semi:6}]},
@@ -179,6 +179,66 @@ function bcChordNameEN(chordInfo){
   return enLetter+accSym+suffix;
 }
 
+function bcSymbolRootPL(chordInfo){
+  const stem = bcStem(chordInfo.rootLetter, chordInfo.rootAcc);
+  return stem==='b' ? 'b' : stem.charAt(0).toUpperCase()+stem.slice(1);
+}
+function bcSymbolRootEN(chordInfo){
+  const accSym = chordInfo.rootAcc==='#' ? '#' : (chordInfo.rootAcc==='b' ? 'b' : '');
+  return BC_EN_LETTER[chordInfo.rootLetter]+accSym;
+}
+
+/* Wyciąga z tekstu zapisu wszystkie "piętra z cyframi" (7/9/11/13,
+   ewentualnie z poprzedzającym krzyżykiem/bemolem) — np. z "7#9" wyjdą
+   7 i ♯9, z "maj7#11" wyjdzie "maj" (zostaje w tekście) oraz 7 i ♯11.
+   Reszta (słowny człon — m/dim/aug/sus/maj/alt...) zostaje jako zwykły,
+   niewielki tekst obok prymy. */
+function bcParseNumberTokens(str){
+  /* Tylko prawdziwe "napięcia" (7/9/11/13, ew. w nawiasie/"add") trafiają
+     do stosu — 2/4/5/6 (sus2, sus4, m7b5, akord sekstowy) to struktura
+     akordu, nie napięcie, więc zostają zwykłym tekstem obok prymy. */
+  const re = /\(?(?:add)?([#b]?)(13|11|9|7)\)?/g;
+  const entries = [];
+  let m;
+  while((m = re.exec(str))) entries.push({num: parseInt(m[2],10), acc: m[1]});
+  return {entries:entries, remainder: str.replace(re,'').replace(/\s+/g,' ').trim()};
+}
+
+/* Buduje części do wyświetlenia: pryma (zawsze zwykłym tekstem), reszta
+   słowna (zwykły tekst) i stos cyfr napięć (7/9/11/13 + dostawka "add..."),
+   malejąco od góry — tak jak w prawdziwym zapisie akordowym/cyfrowanym
+   basie, zamiast ciągnącego się "(addb13)" na końcu. */
+function bcChordLabelParts(chordInfo, lang){
+  const root = lang==='pl' ? bcSymbolRootPL(chordInfo) : bcSymbolRootEN(chordInfo);
+  const q = chordInfo.quality;
+  if(q.tier==='basic' || q.noStack){
+    const full = lang==='pl' ? bcChordNamePL(chordInfo) : bcChordNameEN(chordInfo);
+    return {root: full, text:'', stack:[]};
+  }
+  const parsedBase = bcParseNumberTokens(q.stackSuffix || q.enSuffix);
+  const entries = parsedBase.entries.slice();
+  if(chordInfo.addOn) entries.push.apply(entries, bcParseNumberTokens(chordInfo.addOn.label).entries);
+  entries.sort(function(a,b){ return b.num-a.num; });
+  return {root:root, text:parsedBase.remainder, stack:entries};
+}
+
+function bcAccGlyph(acc){ return acc==='#' ? '♯' : (acc==='b' ? '♭' : ''); }
+
+function bcRenderLabelHTML(chordInfo, lang){
+  const parts = bcChordLabelParts(chordInfo, lang);
+  let html = bcEscapeHtml(parts.root);
+  if(parts.text) html += bcEscapeHtml(parts.text);
+  if(!parts.stack.length) return html;
+  html += '<span class="bc-num-stack">'+parts.stack.map(function(e){
+    return '<span class="bc-num-line">'+bcEscapeHtml(bcAccGlyph(e.acc)+e.num)+'</span>';
+  }).join('')+'</span>';
+  return html;
+}
+
+function bcEscapeHtml(s){
+  return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; });
+}
+
 /* ── Parser odpowiedzi wpisywanej (zawsze polskie nazwy dźwięków,
    niezależnie od języka wyświetlanej nazwy akordu) ── */
 const BC_CLEAN_RE = /[\s,;.\-–—/\\|()]+/g;
@@ -243,29 +303,69 @@ function bcPermutations(arr){
    ciąg jest DOKŁADNIE konkatenacją pisowni docelowych dźwięków akordu
    w JAKIEJKOLWIEK kolejności — bez zgadywania ogólnego podziału ciągu,
    więc żadna przypadkowa dwuznaczność nie zaniża wyniku. */
+/* Angielska pisownia dźwięku (litera + sam znak #/b, bez polskich
+   końcówek is/es) — np. H→b "b", Hb→"bb", Cis→"c#". Akcenty # i b już
+   mamy zapisane dokładnie w stylu angielskim, więc wystarczy podmienić
+   tylko literę (H→B). */
+function bcEnglishStem(letter, acc){
+  return BC_EN_LETTER[letter].toLowerCase()+acc;
+}
+
+/* Odpowiedź może być wpisana CAŁA po polsku (cis, es, b...) ALBO CAŁA
+   po angielsku (c#, eb, bb...) — sprawdzamy oba warianty na raz, żeby
+   nie zgadywać z góry, którego zapisu użyto (angielskie samo "b" i
+   polskie samo "b" znaczą różne dźwięki, więc nie da się ich mieszać
+   w jednej odpowiedzi — ale każdy z dwóch spójnych zapisów się liczy). */
 function bcAnswerMatchesTarget(cleaned, targetNotes){
   return bcPermutations(targetNotes).some(function(perm){
-    return perm.map(function(n){ return bcStem(n.l,n.a); }).join('') === cleaned;
+    const pl = perm.map(function(n){ return bcStem(n.l,n.a); }).join('');
+    const en = perm.map(function(n){ return bcEnglishStem(n.l,n.a); }).join('');
+    return pl===cleaned || en===cleaned;
   });
 }
 
-/* ── Klawiatura pianina (klikalna, 1 oktawa, sprawdzanie enharmoniczne) ── */
-const BC_WHITE = [{pc:0,l:'C'},{pc:2,l:'D'},{pc:4,l:'E'},{pc:5,l:'F'},{pc:7,l:'G'},{pc:9,l:'A'},{pc:11,l:'H'}];
-const BC_BLACK = [
-  {pc:1,  afterWhiteIdx:0, sharpOf:['C','#'], flatOf:['D','b']},
-  {pc:3,  afterWhiteIdx:1, sharpOf:['D','#'], flatOf:['E','b']},
-  {pc:6,  afterWhiteIdx:3, sharpOf:['F','#'], flatOf:['G','b']},
-  {pc:8,  afterWhiteIdx:4, sharpOf:['G','#'], flatOf:['A','b']},
-  {pc:10, afterWhiteIdx:5, sharpOf:['A','#'], flatOf:['H','b']}
-];
+/* ── Klawiatura pianina (klikalna, sprawdzanie enharmoniczne — klawisz
+   fizyczny nie niesie informacji o pisowni, liczy się tylko wysokość).
+   Układ budowany parametrycznie (litera startowa + liczba białych
+   klawiszy), żeby ta sama logika obsłużyła zarówno "1 oktawę" (C–H),
+   jak i szerszy zakres "f–f²" (2 oktawy). */
+const BC_WHITE_STEP = {C:2,D:2,E:1,F:2,G:2,A:2,H:1}; /* półtonów do następnego białego */
+function bcBuildKeyboardLayout(startLetter, numWhiteKeys){
+  const whites = [], blacks = [];
+  let letterIdx = BC_LETTERS.indexOf(startLetter);
+  let pc = BC_LETTER_PC[startLetter];
+  for(let i=0;i<numWhiteKeys;i++){
+    const letter = BC_LETTERS[letterIdx%7];
+    whites.push({pc: ((pc%12)+12)%12, l:letter});
+    const step = BC_WHITE_STEP[letter];
+    if(step===2 && i<numWhiteKeys-1){
+      const nextLetter = BC_LETTERS[(letterIdx+1)%7];
+      blacks.push({pc: ((pc+1)%12+12)%12, afterWhiteIdx:i, sharpOf:[letter,'#'], flatOf:[nextLetter,'b']});
+    }
+    pc += step;
+    letterIdx++;
+  }
+  return {whites:whites, blacks:blacks};
+}
+const BC_KB_LAYOUTS = {
+  oneOct: bcBuildKeyboardLayout('C', 7),
+  wide:   bcBuildKeyboardLayout('F', 15) /* f małe .. f² */
+};
 
 let bcCurrent = null;
 let bcSelectedPcs = new Set();
 let bcNameLang = 'pl';
 let bcAnswerMode = 'piano';
+let bcKeyboardSize = 'oneOct'; /* 'oneOct' | 'wide' */
 let bcScore = {total:0, correct:0};
 let bcLastTypedLetter = null;
 let bcLastAccLevel = 0;
+
+function bcSetKeyboardSize(size){
+  bcKeyboardSize = size;
+  document.querySelectorAll('#bcKeyboardSizeRow .tonacje-opt-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.size===size); });
+  bcRenderPiano();
+}
 
 function bcToggleKey(pc){
   if(bcCurrent && bcCurrent.answered) return;
@@ -275,22 +375,26 @@ function bcToggleKey(pc){
 
 function bcRenderPiano(){
   const wkW = 40, wkGap = 2, bkW = 24;
-  const totalW = BC_WHITE.length*(wkW+wkGap)-wkGap;
+  const layout = BC_KB_LAYOUTS[bcKeyboardSize];
+  /* Podstawowe: białe klawisze podpisane, czarne nie (sam trzeba
+     rozpoznać krzyżyk/bemol). Trudne: żaden klawisz nie jest podpisany —
+     pełny test bez podpowiedzi. */
+  const showWhiteLbl = bcDifficulty==='basic';
+  const totalW = layout.whites.length*(wkW+wkGap)-wkGap;
   const targetPcs = bcCurrent ? new Set(bcCurrent.notes.map(function(n){ return bcPc(n.l,n.a); })) : new Set();
   const answered = !!(bcCurrent && bcCurrent.answered);
   let html = '<div class="bc-piano" style="width:'+totalW+'px;">';
-  BC_WHITE.forEach(function(w, idx){
+  layout.whites.forEach(function(w, idx){
     const x = idx*(wkW+wkGap);
     const cls = bcKeyClass(w.pc, targetPcs, answered);
-    html += '<div class="bc-key bc-white'+cls+'" style="left:'+x+'px;width:'+wkW+'px;" onclick="bcToggleKey('+w.pc+')"><span class="bc-key-lbl">'+w.l+'</span></div>';
+    const lbl = showWhiteLbl ? '<span class="bc-key-lbl">'+w.l+'</span>' : '';
+    html += '<div class="bc-key bc-white'+cls+'" style="left:'+x+'px;width:'+wkW+'px;" onclick="bcToggleKey('+w.pc+')">'+lbl+'</div>';
   });
-  BC_BLACK.forEach(function(b){
+  layout.blacks.forEach(function(b){
     const whiteX = b.afterWhiteIdx*(wkW+wkGap);
     const x = whiteX + wkW - bkW/2;
     const cls = bcKeyClass(b.pc, targetPcs, answered);
-    const sharpLbl = bcStem(b.sharpOf[0],b.sharpOf[1]);
-    const flatLbl = bcStem(b.flatOf[0],b.flatOf[1]);
-    html += '<div class="bc-key bc-black'+cls+'" title="'+sharpLbl+' / '+flatLbl+'" style="left:'+x+'px;width:'+bkW+'px;" onclick="bcToggleKey('+b.pc+')"><span class="bc-key-lbl">'+sharpLbl+'</span></div>';
+    html += '<div class="bc-key bc-black'+cls+'" style="left:'+x+'px;width:'+bkW+'px;" onclick="bcToggleKey('+b.pc+')"></div>';
   });
   html += '</div>';
   document.getElementById('bcPianoKeys').innerHTML = html;
@@ -418,9 +522,7 @@ function bcRenderScore(){
 function bcRenderPrompt(){
   const el = document.getElementById('bcPrompt');
   if(!el || !bcCurrent) return;
-  el.textContent = bcNameLang==='pl'
-    ? bcChordNamePL(bcCurrent)
-    : bcChordNameEN(bcCurrent);
+  el.innerHTML = bcRenderLabelHTML(bcCurrent, bcNameLang);
 }
 
 /* ── Podtryb "Nazwij akord": podane są dźwięki (zawsze po polsku,
@@ -457,8 +559,7 @@ function bcRenderNameChordLabels(){
   const wrap = document.getElementById('bcNameAnswers');
   if(!wrap) return;
   wrap.innerHTML = bcNameOptions.map(function(opt, idx){
-    const label = bcNameLang==='pl' ? bcChordNamePL(opt) : bcChordNameEN(opt);
-    return '<button type="button" class="gc-answer-btn" onclick="bcAnswerName('+idx+')">'+label+'</button>';
+    return '<button type="button" class="gc-answer-btn" onclick="bcAnswerName('+idx+')">'+bcRenderLabelHTML(opt, bcNameLang)+'</button>';
   }).join('');
 }
 function bcRenderNameChord(){

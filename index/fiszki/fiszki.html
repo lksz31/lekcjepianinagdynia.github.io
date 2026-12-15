@@ -445,13 +445,17 @@
     <div class="bc-prompt" id="bcPrompt">—</div>
 
     <div class="bc-answer-wrap" id="bcPianoWrap" style="display:flex;">
+      <div class="tonacje-btn-row" id="bcKeyboardSizeRow">
+        <button type="button" class="tonacje-opt-btn active" data-size="oneOct" onclick="bcSetKeyboardSize('oneOct')">1 oktawa</button>
+        <button type="button" class="tonacje-opt-btn" data-size="wide" onclick="bcSetKeyboardSize('wide')">f – f²</button>
+      </div>
       <div class="bc-piano-outer" id="bcPianoKeys"></div>
       <button type="button" class="tonacje-opt-btn bc-check-btn" onclick="bcCheckPiano()">Sprawdź</button>
       <div class="gc-feedback" id="bcPianoFeedback"></div>
     </div>
 
     <div class="bc-answer-wrap" id="bcTypedWrap" style="display:none;">
-      <p class="bc-typed-hint">Wpisz dźwięki po polsku, jeden za drugim — np. „acise” dla A-dur (a cis e). Spacje, przecinki itp. nie mają znaczenia.</p>
+      <p class="bc-typed-hint">Wpisz dźwięki jeden za drugim — po polsku (np. „acise” dla A-dur: a cis e) albo po angielsku (np. „ac#e”: a c# e). Spacje, przecinki itp. nie mają znaczenia.</p>
       <input type="text" id="bcTypedInput" class="bc-typed-input" placeholder="np. acise" autocomplete="off" autocapitalize="off" spellcheck="false">
       <div class="bc-letter-kb" id="bcLetterKb"></div>
       <button type="button" class="tonacje-opt-btn bc-check-btn" onclick="bcCheckTypedAnswer()">Sprawdź</button>
