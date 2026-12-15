@@ -1324,15 +1324,20 @@ function bcStaffSvg(notes){
      przy lasce w dół niższa nuta idzie na lewo. */
   const xoff = sorted.map(function(){ return 0; });
   if(stemUp){
-    for(let i=1;i<sorted.length;i++) if(bcStaffStep(sorted[i])-bcStaffStep(sorted[i-1])===1 && xoff[i-1]===0) xoff[i] = 1;
+    for(let i=1;i<sorted.length;i++) if(bcStaffStep(sorted[i])-bcStaffStep(sorted[i-1])<=1 && xoff[i-1]===0) xoff[i] = 1;
   } else {
-    for(let i=sorted.length-2;i>=0;i--) if(bcStaffStep(sorted[i+1])-bcStaffStep(sorted[i])===1 && xoff[i+1]===0) xoff[i] = -1;
+    for(let i=sorted.length-2;i>=0;i--) if(bcStaffStep(sorted[i+1])-bcStaffStep(sorted[i])<=1 && xoff[i+1]===0) xoff[i] = -1;
   }
+  /* Ta sama litera dwa razy (np. des i dis w 7alt) — dźwięk bez znaku
+     dostaje kasownik. */
+  const natural = sorted.map(function(n){
+    return !n.a && sorted.some(function(m){ return m!==n && m.l===n.l && m.o===n.o && m.a; });
+  });
   /* Znaki chromatyczne w kolumnach od góry: znak trafia do pierwszej
      kolumny, w której najbliższy znak jest co najmniej septymę dalej. */
   const accCol = [], colsLast = [];
   for(let i=sorted.length-1;i>=0;i--){
-    if(!sorted[i].a) continue;
+    if(!sorted[i].a && !natural[i]) continue;
     const st = bcStaffStep(sorted[i]);
     let k = 0;
     while(colsLast[k]!=null && colsLast[k]-st < 6) k++;
@@ -1356,8 +1361,8 @@ function bcStaffSvg(notes){
   sorted.forEach(function(n, i){
     const y = tonNoteY(n.l, n.o);
     const nx = cx + xoff[i]*headW;
-    if(n.a){
-      const sym = n.a==='bb' ? '𝄫' : tonAccSymbol(n.a);
+    if(n.a || natural[i]){
+      const sym = natural[i] ? '♮' : (n.a==='bb' ? '𝄫' : tonAccSymbol(n.a));
       const gs = tonAccGlyphStyle(n.a==='bb' ? '♭' : sym);
       body += '<text x="'+(accBaseX - (accCol[i]||0)*accW)+'" y="'+(y+gs.dy)+'" font-size="'+gs.size+'" font-weight="700" fill="'+c+'" text-anchor="middle">'+sym+'</text>';
     }
