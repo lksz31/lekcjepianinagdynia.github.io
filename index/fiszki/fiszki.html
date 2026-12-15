@@ -439,6 +439,13 @@
         <button type="button" class="tonacje-opt-btn" data-answer="typed" onclick="bcSetAnswerMode('typed')">⌨️ Wpisywanie</button>
       </div>
     </div>
+    <div class="tonacje-ctrl-group" id="bcNameAnswerModeGroup" style="display:none;">
+      <span class="tonacje-ctrl-label">Odpowiadasz</span>
+      <div class="tonacje-btn-row" id="bcNameAnswerModeRow">
+        <button type="button" class="tonacje-opt-btn active" data-nameanswer="choice" onclick="bcSetNameAnswerMode('choice')">Wybór</button>
+        <button type="button" class="tonacje-opt-btn" data-nameanswer="typed" onclick="bcSetNameAnswerMode('typed')">⌨️ Wpisywanie</button>
+      </div>
+    </div>
   </div>
 
   <div class="bc-answer-wrap" id="bcFindNotesWrap" style="display:flex;">
@@ -464,10 +471,20 @@
   </div>
 
   <div class="bc-answer-wrap" id="bcNameChordWrap" style="display:none;">
-    <p class="bc-typed-hint">Appka podaje dźwięki akordu po polsku — wybierz jego poprawną nazwę.</p>
+    <p class="bc-typed-hint">Appka podaje dźwięki akordu po polsku (w Trudnym poziomie — w losowej kolejności) — rozpoznaj i podpisz nazwę akordu.</p>
     <div class="bc-prompt" id="bcGivenNotes">—</div>
-    <div class="gc-answers" id="bcNameAnswers"></div>
-    <div class="gc-feedback" id="bcNameFeedback"></div>
+
+    <div class="bc-answer-wrap" id="bcNameChoiceWrap" style="display:flex;">
+      <div class="gc-answers" id="bcNameAnswers"></div>
+      <div class="gc-feedback" id="bcNameFeedback"></div>
+    </div>
+
+    <div class="bc-answer-wrap" id="bcNameTypedWrap" style="display:none;">
+      <p class="bc-typed-hint">Wpisz nazwę akordu — po polsku albo po angielsku, np. „Es7#9b13” (nawiasy, spacje i wielkość liter nie mają znaczenia).</p>
+      <input type="text" id="bcNameTypedInput" class="bc-typed-input" placeholder="np. Es7#9b13" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <button type="button" class="tonacje-opt-btn bc-check-btn" onclick="bcCheckNameTypedAnswer()">Sprawdź</button>
+      <div class="gc-feedback" id="bcNameTypedFeedback"></div>
+    </div>
   </div>
 
   <div class="gc-score" id="bcScore"></div>
