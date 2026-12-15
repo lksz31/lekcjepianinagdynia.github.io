@@ -7,7 +7,7 @@
 <link rel="icon" href="/index/grafiki-index/favicon-96.png" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="/index/grafiki-index/apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Brief No. 2 – Alikwoty | Historia Postrzegania Muzyki</title>
+<title>Brief No. 4 – Alikwoty | Historia Postrzegania Muzyki</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,700&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -144,7 +144,7 @@
 <header class="site-header">
   <div class="header-inner">
     <div class="header-left">
-      <img class="logo-img" src="https://imgur.com/7HNwsrN.png" alt="Logo">
+      <img class="logo-img" src="/index/grafiki-index/logo.png" alt="Logo">
       <div><div class="series-label">Seria</div><div class="series-title">Teoria Muzyki</div></div>
     </div>
     <a href="https://lekcjepianinagdynia.pl" class="back-btn">
@@ -159,14 +159,14 @@
     <a href="/index.html"><span class="mn-icon">🏠</span>Główna</a>
     <a href="/index.html#o-mnie"><span class="mn-icon">👤</span>O mnie</a>
     <a href="/index.html#terminy" class="mn-cta">🎹 Kontakt</a>
-    <a href="/index/fiszki.html"><span class="mn-icon">🎼</span>Fiszki</a>
+    <a href="/index/fiszki/fiszki.html"><span class="mn-icon">🎼</span>Fiszki</a>
     <a href="/index/podrecznik/podrecznik.html"><span class="mn-icon">📖</span>Podręcznik</a>
   </div>
 </nav>
 
 <div class="hero">
   <div class="hero-inner">
-    <div class="brief-badge"><div class="brief-badge-line"></div><div class="brief-badge-text">Brief No. 2</div></div>
+    <div class="brief-badge"><div class="brief-badge-line"></div><div class="brief-badge-text">Brief No. 4</div></div>
     <h1>Alikwoty –<br><em>ukryte dźwięki w każdym dźwięku</em></h1>
     <p class="hero-lead">Dlaczego pianino brzmi inaczej niż skrzypce, choć grają tę samą nutę? Odpowiedź kryje się w alikwotach — dźwiękach ukrytych w każdym dźwięku.</p>
   </div>
@@ -209,10 +209,10 @@
       <tr><td>2</td><td>C</td><td>Oktawa (8)</td></tr>
       <tr><td>3</td><td>G</td><td>Kwinta + oktawa (duodecyma)</td></tr>
       <tr><td>4</td><td>c</td><td>Dwie oktawy</td></tr>
-      <tr><td>5</td><td>e¹</td><td>Tercja wielka + dwie oktawy</td></tr>
-      <tr><td>6</td><td>g¹</td><td>Kwinta + dwie oktawy</td></tr>
-      <tr><td>7</td><td>b♭¹</td><td>Septyma mała + dwie oktawy</td></tr>
-      <tr><td>8</td><td>c²</td><td>Trzy oktawy</td></tr>
+      <tr><td>5</td><td>e</td><td>Tercja wielka + dwie oktawy</td></tr>
+      <tr><td>6</td><td>g</td><td>Kwinta + dwie oktawy</td></tr>
+      <tr><td>7</td><td>b (czyli B♭)</td><td>Septyma mała + dwie oktawy</td></tr>
+      <tr><td>8</td><td>c¹</td><td>Trzy oktawy</td></tr>
     </table>
 
     <p>Alikwoty są <strong>wykorzystywane w muzyce współczesnej</strong> — kompozytorzy i wykonawcy świadomie operują barwą dźwięku, wiedząc, że różne instrumenty wzmacniają różne harmoniczne, co daje każdemu z nich niepowtarzalne brzmienie.</p>
@@ -260,7 +260,7 @@
   <div class="footer-main-inner">
     <div>
       <div class="footer-brand-row">
-        <img src="https://imgur.com/7HNwsrN.png" alt="Logo" class="footer-logo-img">
+        <img src="/index/grafiki-index/logo.png" alt="Logo" class="footer-logo-img">
         <div><div class="footer-nm">Łukasz Ganczarek</div><div class="footer-tg">Nauka gry na pianinie</div></div>
       </div>
       <div class="footer-rl"></div>
@@ -302,26 +302,26 @@ const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersec
 // QUIZ
 const questions = [
   {
-    q: "Ile rodzajów dźwieków wyróżniono w briefie?",
+    q: "Ile rodzajów dźwięków wyróżniono w briefie?",
     answers: [
       "Dwa: muzyczny i niemuzyczny",
       "Trzy: prosty, muzyczny i niemuzyczny",
       "Cztery: prosty, złożony, muzyczny i szum",
-      "Jeden — każdy dźwiek jest taki sam"
+      "Jeden — każdy dźwięk jest taki sam"
     ],
     correct: 1,
-    explain: "Brief wyróżnił trzy rodzaje dźwieków: dźwiek prosty (jedna częstotliwość), dźwiek muzyczny złożony (kilka dźwieków prostych, regularne drgania) oraz dźwiek niemuzyczny, czyli hałasy i szumy (drgania nieregularne)."
+    explain: "Brief wyróżnił trzy rodzaje dźwięków: dźwięk prosty (jedna częstotliwość), dźwięk muzyczny złożony (kilka dźwięków prostych, regularne drgania) oraz dźwięk niemuzyczny, czyli hałasy i szumy (drgania nieregularne)."
   },
   {
-    q: "Czym różni się dźwiek muzyczny od niemuzycznego?",
+    q: "Czym różni się dźwięk muzyczny od niemuzycznego?",
     answers: [
-      "Dźwiek muzyczny jest zawsze głośniejszy",
-      "Dźwiek muzyczny ma regularnie powtarzające się drgania, niemuzyczny — nieregularne",
-      "Dźwiek niemuzyczny składa się z większej liczby częstotliwości",
+      "Dźwięk muzyczny jest zawsze głośniejszy",
+      "Dźwięk muzyczny ma regularnie powtarzające się drgania, niemuzyczny — nieregularne",
+      "Dźwięk niemuzyczny składa się z większej liczby częstotliwości",
       "Nie ma między nimi żadnej różnicy fizycznej"
     ],
     correct: 1,
-    explain: "Kluczowa różnica to regularność drgań. Dźwiek muzyczny składa się z dźwieków prostych i regularnie powtarzających się drgań. Hałasy i szumy również składają się z dźwieków prostych, ale ich drgania są nieregularne."
+    explain: "Kluczowa różnica to regularność drgań. Dźwięk muzyczny składa się z dźwięków prostych i regularnie powtarzających się drgań. Hałasy i szumy również składają się z dźwięków prostych, ale ich drgania są nieregularne."
   },
   {
     q: "Jak inaczej można nazwać alikwoty?",
@@ -332,7 +332,7 @@ const questions = [
       "Modulatory lub filtry"
     ],
     correct: 1,
-    explain: "Alikwoty mają kilka równoważnych nazw: przytony, tony górne lub harmoniczne. Wszystkie oznaczają to samo — ukryte składowe dźwieków muzycznych, które razem tworzą jego barwę."
+    explain: "Alikwoty mają kilka równoważnych nazw: przytony, tony górne lub harmoniczne. Wszystkie oznaczają to samo — ukryte składowe dźwięków muzycznych, które razem tworzą jego barwę."
   },
   {
     q: "W jakim stosunku pozostają kolejne tony harmoniczne?",
@@ -346,7 +346,7 @@ const questions = [
     explain: "Kolejne tony harmoniczne pozostają do siebie w stosunku kolejnych liczb naturalnych: 1 : 2 : 3 : 4 : 5… Wynika to z fizyki drgań struny, która samorzutnie dzieli się na połowy, trzecie części, ćwiartki itd."
   },
   {
-    q: "Jaki džwięk pojawia się jako trzecia harmoniczna w szeregu alikwotów dźwięku C?",
+    q: "Jaki dźwięk pojawia się jako trzecia harmoniczna w szeregu alikwotów dźwięku C?",
     answers: [
       "E (tercja wielka)",
       "F (kwarta)",
@@ -357,7 +357,7 @@ const questions = [
     explain: "Trzecia harmoniczna dźwięku C to G — odległość kwinty powyżej oktawy, czyli duodecyma. Szereg alikwotów C zaczyna się od: C₁ (ton podstawowy), C (oktawa), G (duodecyma), c (dwie oktawy), e¹…"
   },
   {
-    q: "Dlaczego pianino brzmi inaczej niż skrzypce grające ten sam džwięk?",
+    q: "Dlaczego pianino brzmi inaczej niż skrzypce grające ten sam dźwięk?",
     answers: [
       "Bo pianino gra głośniej",
       "Bo różne instrumenty wzmacniają różne harmoniczne, co tworzy ich niepowtarzalną barwę",
@@ -365,9 +365,17 @@ const questions = [
       "Bo skrzypce nie mają alikwotów"
     ],
     correct: 1,
-    explain: "Różne instrumenty wzmacniają różne alikwoty — jedne bardziej, inne mniej. To właśnie różna kompozycja harmonicznych tworzy barwę džwięku, która sprawia, że pianino brzmi jak pianino, a skrzypce jak skrzypce, nawet gdy grają ten sam džwięk."
+    explain: "Różne instrumenty wzmacniają różne alikwoty — jedne bardziej, inne mniej. To właśnie różna kompozycja harmonicznych tworzy barwę dźwięku, która sprawia, że pianino brzmi jak pianino, a skrzypce jak skrzypce, nawet gdy grają ten sam dźwięk."
   }
 ];
+
+// Losowa kolejność odpowiedzi — poprawna nie stoi zawsze w tym samym miejscu.
+questions.forEach(function(q){
+  const order = q.answers.map(function(_, i){ return i; });
+  for(let i=order.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const t=order[i]; order[i]=order[j]; order[j]=t; }
+  q.answers = order.map(function(i){ return q.answers[i]; });
+  q.correct = order.indexOf(q.correct);
+});
 
 let current = 0;
 let score = 0;

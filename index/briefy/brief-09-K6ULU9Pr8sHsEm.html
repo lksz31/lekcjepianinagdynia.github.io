@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/index/grafiki-index/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="icon" href="/index/grafiki-index/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/index/grafiki-index/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brief No. 9 – Skale | Teoria postrzegania muzyki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,700&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--gold:#d4af37;--gold-light:#f0d060;--navy:#1e3a8a;--border:#f0f0f0;--text:#334155;--text-mid:#64748b;--bg:#faf9f7;}
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--bg);font-family:'Poppins',sans-serif;color:var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+
+  /* HEADER */
+  .site-header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.93);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 5%;}
+  .header-inner{max-width:960px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:12px 0;gap:1rem;}
+  .header-left{display:flex;align-items:center;gap:14px;}
+  .logo-img{width:40px;height:40px;border-radius:10px;object-fit:cover;flex-shrink:0;box-shadow:0 4px 12px rgba(30,58,138,0.15);}
+  .series-label{font-size:0.65rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--gold);margin-bottom:1px;}
+  .series-title{font-family:'Playfair Display',serif;font-size:0.88rem;font-weight:600;color:var(--navy);}
+  .back-btn{display:inline-flex;align-items:center;gap:8px;background:var(--navy);color:white;padding:8px 18px;border-radius:50px;font-size:0.78rem;font-weight:700;text-decoration:none;transition:0.25s;white-space:nowrap;flex-shrink:0;}
+  .back-btn:hover{background:var(--gold);transform:translateY(-1px);}
+  .back-btn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+  @media(max-width:500px){.back-btn span{display:none;}.back-btn{padding:8px 12px;}}
+
+  /* MOBILE NAV */
+  .mobile-nav{display:none;position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,0.97);backdrop-filter:blur(10px);border-top:1px solid var(--border);padding:8px 0 env(safe-area-inset-bottom,8px);z-index:1000;box-shadow:0 -5px 20px rgba(0,0,0,0.08);}
+  .mobile-nav-inner{display:flex;justify-content:space-around;align-items:center;}
+  .mobile-nav a{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:#94a3b8;font-size:0.57rem;font-weight:600;gap:3px;transition:0.2s;flex:1;max-width:72px;}
+  .mobile-nav a .mn-icon{font-size:1.15rem;}
+  .mobile-nav a:hover,.mobile-nav a.mn-home{color:var(--navy);}
+  .mobile-nav a.mn-cta{background:var(--navy);color:white!important;padding:7px 10px;border-radius:50px;flex-direction:row;gap:4px;font-size:0.65rem;max-width:none;flex:none;}
+  .mobile-nav a.mn-cta:hover{background:var(--gold);}
+  @media(max-width:700px){.mobile-nav{display:block;}body{padding-bottom:68px;}}
+
+  /* HERO */
+  .hero{background:var(--navy);padding:60px 5% 55px;position:relative;overflow:hidden;}
+  .hero::before{content:'♪';position:absolute;font-size:22rem;font-family:serif;color:rgba(255,255,255,0.03);top:-60px;right:-40px;pointer-events:none;line-height:1;}
+  .hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:4px;background:linear-gradient(to right,var(--gold),var(--gold-light),var(--gold));}
+  .hero-inner{max-width:960px;margin:0 auto;position:relative;z-index:1;}
+  .brief-badge{display:inline-flex;align-items:center;gap:10px;margin-bottom:18px;opacity:0;animation:fadeUp 0.7s ease forwards 0.1s;}
+  .brief-badge-line{width:32px;height:2px;background:var(--gold);flex-shrink:0;}
+  .brief-badge-text{font-size:0.72rem;font-weight:800;text-transform:uppercase;letter-spacing:0.18em;color:var(--gold);}
+  .hero h1{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,5vw,3.4rem);color:white;line-height:1.15;margin-bottom:18px;opacity:0;animation:fadeUp 0.7s ease forwards 0.25s;}
+  .hero h1 em{font-style:italic;color:var(--gold);}
+  .hero-lead{font-size:clamp(0.88rem,2vw,1.05rem);color:rgba(255,255,255,0.6);max-width:560px;line-height:1.7;font-weight:300;padding-left:18px;border-left:3px solid var(--gold);opacity:0;animation:fadeUp 0.7s ease forwards 0.4s;}
+
+  /* ARTYKUŁ */
+  .article-wrap{max-width:960px;margin:0 auto;padding:44px 5% 50px;}
+  .article-card{background:white;border-radius:28px;border:1px solid var(--border);box-shadow:0 4px 28px rgba(0,0,0,0.07);padding:50px 58px;opacity:0;transform:translateY(24px);transition:opacity 0.8s cubic-bezier(0.2,0.8,0.2,1),transform 0.8s cubic-bezier(0.2,0.8,0.2,1);}
+  .article-card.visible{opacity:1;transform:translateY(0);}
+  @media(max-width:700px){.article-card{padding:26px 22px;}}
+  .article-card .art-label{font-size:0.68rem;font-weight:800;text-transform:uppercase;letter-spacing:0.15em;color:var(--gold);margin-bottom:14px;display:block;}
+  .article-card h2{font-family:'Playfair Display',serif;font-size:clamp(1.45rem,3vw,2rem);color:var(--navy);margin-bottom:26px;line-height:1.2;}
+  .article-card p{font-size:1rem;line-height:1.9;color:var(--text);margin-bottom:20px;text-align:justify;hyphens:auto;}
+  .article-card p:last-child{margin-bottom:0;}
+  .article-card strong{color:var(--navy);font-weight:600;}
+  .clearfix::after{content:'';display:table;clear:both;}
+  .article-card h3{font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--navy);margin:32px 0 14px;padding-left:16px;border-left:3px solid var(--gold);clear:both;}
+  .blockquote{margin:28px 0;padding:16px 24px;border-left:4px solid var(--navy);background:#f0f4ff;border-radius:0 12px 12px 0;clear:both;}
+  .blockquote p{font-family:'Playfair Display',serif!important;font-style:italic;color:var(--navy)!important;font-size:1.05rem!important;line-height:1.65!important;margin:0!important;text-align:left!important;}
+
+  /* TABELA NOTACJI */
+  .notation-table{width:100%;border-collapse:collapse;margin:24px 0;clear:both;}
+  .notation-table th{background:var(--navy);color:white;padding:10px 14px;font-size:0.8rem;font-weight:600;text-align:left;}
+  .notation-table td{padding:9px 14px;font-size:0.85rem;border-bottom:1px solid var(--border);}
+  .notation-table tr:nth-child(even) td{background:#f8fafc;}
+  .notation-table td:first-child{font-weight:700;color:var(--navy);}
+
+  /* TIMELINE NOTACJI */
+  .timeline{margin:32px 0;clear:both;}
+  .tl-item{display:flex;gap:20px;margin-bottom:22px;align-items:flex-start;}
+  .tl-dot{flex-shrink:0;width:38px;height:38px;border-radius:50%;background:var(--navy);color:white;display:flex;align-items:center;justify-content:center;font-size:0.65rem;font-weight:800;letter-spacing:0.05em;text-align:center;line-height:1.2;}
+  .tl-content{padding-top:6px;}
+  .tl-title{font-weight:700;color:var(--navy);font-size:0.95rem;margin-bottom:4px;}
+  .tl-desc{font-size:0.88rem;color:var(--text-mid);line-height:1.65;}
+
+  /* INFOGRAFIKA B — z obrazami */
+  .b-box{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:28px 0;clear:both;}
+  @media(max-width:560px){.b-box{grid-template-columns:1fr;}}
+  .b-card{border:2px solid var(--border);border-radius:16px;padding:20px 22px;text-align:center;background:#f8fafc;}
+  .b-card.quad{border-color:var(--navy);background:#f0f4ff;}
+  .b-card.round{border-color:var(--gold);background:#fffbf0;}
+  .b-img-wrap{margin-bottom:12px;}
+  .b-img-wrap img{width:100%;max-height:90px;object-fit:contain;display:block;margin:0 auto;}
+  .b-img-wrap figcaption{font-size:0.66rem;color:var(--text-mid);margin-top:5px;font-style:italic;}
+  .b-name{font-size:0.72rem;font-weight:800;text-transform:uppercase;letter-spacing:0.12em;color:var(--text-mid);margin-bottom:6px;}
+  .b-card.quad .b-name{color:var(--navy);}
+  .b-card.round .b-name{color:#b07a00;}
+  .b-desc{font-size:0.83rem;color:var(--text);line-height:1.55;}
+
+  /* B NA PIĘCIOLINII */
+  .b-staff-fig{margin:24px 0 28px;clear:both;border-radius:14px;overflow:hidden;border:1px solid var(--border);box-shadow:0 4px 20px rgba(0,0,0,0.07);background:#fff;}
+  .b-staff-fig img{width:100%;display:block;object-fit:contain;max-height:160px;padding:16px;box-sizing:border-box;}
+  .b-staff-fig figcaption{font-size:0.7rem;color:var(--text-mid);padding:8px 12px;text-align:center;font-style:italic;background:#f8fafc;border-top:1px solid var(--border);}
+
+  /* TIMELINE Z OBRAZEM */
+  .tl-img{margin-top:12px;border-radius:10px;overflow:hidden;border:1px solid var(--border);}
+  .tl-img img{width:100%;display:block;max-height:540px;object-fit:contain;background:#fff;}
+  .tl-img figcaption{font-size:0.66rem;color:var(--text-mid);padding:6px 10px;text-align:center;font-style:italic;background:#f8fafc;border-top:1px solid var(--border);}
+
+  .tags-section{margin-top:36px;padding-top:26px;border-top:1px solid var(--border);clear:both;}
+  .tags-label{font-size:0.68rem;font-weight:800;text-transform:uppercase;letter-spacing:0.15em;color:var(--gold);margin-bottom:12px;display:block;}
+  .tags-wrap{display:flex;flex-wrap:wrap;gap:8px;}
+  .tag{border:1.5px solid var(--navy);color:var(--navy);padding:5px 16px;border-radius:50px;font-size:0.75rem;font-weight:600;transition:0.2s;cursor:default;}
+  .tag:hover{background:var(--navy);color:white;}
+
+  /* ŹRÓDŁA */
+  .sources-wrap{max-width:960px;margin:0 auto;padding:0 5% 40px;}
+  .sources-inner{background:#f8fafc;border-radius:20px;border:1px solid var(--border);padding:24px 32px;opacity:0;transform:translateY(16px);transition:opacity 0.7s 0.1s,transform 0.7s 0.1s;}
+  .sources-inner.visible{opacity:1;transform:translateY(0);}
+  .src-label{font-size:0.68rem;font-weight:800;text-transform:uppercase;letter-spacing:0.15em;color:var(--gold);margin-bottom:12px;display:block;}
+  .sources-inner ol{padding-left:18px;font-size:0.8rem;color:var(--text-mid);line-height:1.8;}
+  .sources-inner a{color:var(--navy);font-weight:500;}
+  .sources-inner a:hover{color:var(--gold);}
+
+  /* KALENDARZ */
+  .cal-wrap{max-width:960px;margin:0 auto;padding:0 5% 50px;}
+  .cal-inner{background:white;border-radius:24px;border:1px solid var(--border);box-shadow:0 4px 20px rgba(0,0,0,0.06);padding:28px 32px;opacity:0;transform:translateY(16px);transition:opacity 0.7s 0.2s,transform 0.7s 0.2s;}
+  .cal-inner.visible{opacity:1;transform:translateY(0);}
+  .cal-label{font-size:0.68rem;font-weight:800;text-transform:uppercase;letter-spacing:0.15em;color:var(--gold);margin-bottom:12px;display:block;}
+  .cal-cta-btn{display:inline-block;background:var(--navy);color:#fff;padding:13px 28px;border-radius:50px;font-weight:700;font-size:0.85rem;text-decoration:none;transition:0.2s;}
+  .cal-cta-btn:hover{background:var(--gold);color:var(--navy);}
+
+  /* STOPKA */
+  .site-footer-main{background:white;border-top:1px solid #e8eaee;padding:0 5%;font-family:'Poppins',sans-serif;margin-top:10px;}
+  .footer-main-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:3rem;padding:3rem 0 2.5rem;align-items:start;}
+  @media(max-width:900px){.footer-main-inner{grid-template-columns:1fr 1fr;gap:2rem;}}
+  @media(max-width:560px){.footer-main-inner{grid-template-columns:1fr;padding:2rem 0;}}
+  .footer-brand-row{display:flex;align-items:center;gap:12px;margin-bottom:1.2rem;}
+  .footer-logo-img{width:48px;height:48px;border-radius:8px;object-fit:cover;flex-shrink:0;}
+  .footer-nm{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:#1a1a22;}
+  .footer-tg{font-size:10px;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:#8a8a9a;margin-top:2px;}
+  .footer-rl{height:2px;background:linear-gradient(to right,#1e3a8a 28px,#e0e3ea 28px);margin-bottom:1.1rem;}
+  .footer-contacts{display:flex;flex-direction:column;gap:7px;}
+  .footer-cr{display:flex;align-items:baseline;gap:14px;}
+  .footer-cl{font-size:10px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#aaa;min-width:38px;}
+  .footer-cv{font-size:13px;color:var(--navy);text-decoration:none;}
+  .footer-cv:hover{color:var(--gold);}
+  .footer-ct{font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#aaa;margin-bottom:0.75rem;}
+  .footer-lnks{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px;}
+  .footer-lnks a{font-size:13.5px;color:#3d3d4a;text-decoration:none;transition:color 0.2s;}
+  .footer-lnks a:hover{color:var(--navy);}
+  .footer-bot-inner{max-width:1100px;margin:0 auto;}
+  .footer-bot{border-top:1px solid #e8eaee;padding:0.85rem 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;}
+  .footer-cop{font-size:11px;color:#c0c0cc;}
+  .footer-loc{font-size:12px;color:#aaa;}
+
+  @keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+
+  /* EPITAFIUM — float right, text wraps left */
+  .epitafium-fig{float:right;width:180px;margin:0 0 18px 24px;border-radius:12px;overflow:hidden;border:1px solid var(--border);box-shadow:0 4px 16px rgba(0,0,0,0.09);background:#f8fafc;}
+  .epitafium-fig img{width:100%;display:block;object-fit:contain;}
+  .epitafium-fig figcaption{font-size:0.65rem;color:var(--text-mid);padding:7px 10px;text-align:center;font-style:italic;background:#f8fafc;border-top:1px solid var(--border);}
+  @media(max-width:560px){.epitafium-fig{float:none;width:130px;margin:0 auto 18px;display:block;}}
+
+  /* INTERVAL VISUAL */
+  .interval-visual{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:20px 0;clear:both;}
+  @media(max-width:500px){.interval-visual{grid-template-columns:1fr;}}
+  .iv-item{border-radius:12px;padding:14px 12px;text-align:center;border:2px solid var(--border);}
+  .iv-item.cons{background:#f0fdf4;border-color:#16a34a;}
+  .iv-item.diab{background:#fef2f2;border-color:#dc2626;}
+  .iv-name{font-weight:700;font-size:0.85rem;color:var(--navy);margin-bottom:6px;}
+  .iv-item.diab .iv-name{color:#dc2626;}
+  .iv-badge{display:inline-block;font-size:0.62rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;padding:2px 8px;border-radius:99px;background:#16a34a;color:white;margin-bottom:8px;}
+  .iv-badge.bad{background:#dc2626;}
+  .iv-desc{font-size:0.78rem;color:var(--text-mid);line-height:1.5;}
+
+  /* THEORY CARDS */
+  .theories-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0;clear:both;}
+  @media(max-width:560px){.theories-grid{grid-template-columns:1fr;}}
+  .theory-card{border:1.5px solid var(--border);border-radius:14px;padding:18px 16px;background:#f8fafc;transition:0.2s;}
+  .theory-card:hover{border-color:var(--navy);background:#f0f4ff;}
+  .theory-header{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+  .theory-icon{font-size:1.3rem;line-height:1;flex-shrink:0;}
+  .theory-name{font-weight:700;font-size:0.88rem;color:var(--navy);margin:0;}
+  .theory-text{font-size:0.82rem;color:var(--text);line-height:1.6;}
+  /* TRADITION BOXES */
+  .tradition-box{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0;clear:both;}
+  @media(max-width:560px){.tradition-box{grid-template-columns:1fr;}}
+  .trad-card{border-radius:16px;padding:20px 22px;border:2px solid var(--border);}
+  .trad-card.eng{border-color:#1e3a8a;background:#f0f4ff;}
+  .trad-card.ger{border-color:#b07a00;background:#fffbf0;}
+  .trad-title{font-size:0.78rem;font-weight:800;margin-bottom:10px;color:var(--navy);}
+  .trad-card.ger .trad-title{color:#b07a00;}
+  .trad-scale{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;letter-spacing:0.08em;color:var(--navy);margin-bottom:10px;}
+  .trad-card.ger .trad-scale{color:#b07a00;}
+  .trad-desc{font-size:0.83rem;color:var(--text);line-height:1.6;}
+
+  /* QUIZ — fix visibility */
+  .quiz-wrap{max-width:960px;margin:0 auto;padding:0 5% 40px;}
+  .quiz-inner{background:white;border-radius:24px;border:1px solid var(--border);box-shadow:0 4px 20px rgba(0,0,0,0.06);padding:32px 40px;}
+  @media(max-width:700px){.quiz-inner{padding:22px 18px;}}
+  .quiz-label{font-size:0.68rem;font-weight:800;text-transform:uppercase;letter-spacing:0.15em;color:var(--gold);margin-bottom:10px;display:block;}
+  .quiz-lead{font-size:0.88rem;color:var(--text-mid);margin-bottom:24px;line-height:1.6;}
+  .quiz-progress{display:flex;align-items:center;gap:14px;margin-bottom:20px;}
+  .quiz-num{font-size:0.72rem;font-weight:700;color:var(--text-mid);white-space:nowrap;}
+  .quiz-bar{flex:1;height:5px;background:#e8eaee;border-radius:99px;overflow:hidden;}
+  .quiz-bar-fill{height:100%;background:var(--gold);border-radius:99px;transition:width 0.4s ease;}
+  .quiz-question{font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--navy);font-weight:600;line-height:1.45;margin-bottom:18px;}
+  .quiz-answers{display:flex;flex-direction:column;gap:10px;margin-bottom:16px;}
+  .quiz-btn{background:#f8fafc;border:2px solid var(--border);border-radius:12px;padding:12px 16px;font-family:'Poppins',sans-serif;font-size:0.88rem;color:var(--text);text-align:left;cursor:pointer;transition:0.2s;line-height:1.4;}
+  .quiz-btn:hover:not(:disabled){border-color:var(--navy);background:#f0f4ff;color:var(--navy);}
+  .quiz-btn.correct{border-color:#16a34a;background:#f0fdf4;color:#15803d;font-weight:600;}
+  .quiz-btn.wrong{border-color:#dc2626;background:#fef2f2;color:#dc2626;}
+  .quiz-btn:disabled{cursor:default;}
+  .quiz-explain{font-size:0.85rem;line-height:1.65;color:var(--text);background:#f8fafc;border-radius:10px;padding:12px 16px;margin-bottom:14px;border-left:3px solid var(--gold);}
+  .quiz-next{background:var(--navy);color:white;border:none;padding:10px 22px;border-radius:50px;font-family:'Poppins',sans-serif;font-size:0.82rem;font-weight:700;cursor:pointer;transition:0.2s;}
+  .quiz-next:hover{background:var(--gold);}
+  .quiz-score-box{text-align:center;padding:20px 0;}
+  .quiz-score-emoji{font-size:3rem;margin-bottom:10px;}
+  .quiz-score-num{font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:700;color:var(--navy);}
+  .quiz-score-pct{font-size:1rem;color:var(--text-mid);margin-bottom:12px;}
+  .quiz-score-msg{font-size:0.95rem;color:var(--text);margin-bottom:22px;line-height:1.5;}
+  .quiz-retry{background:var(--navy);color:white;border:none;padding:10px 26px;border-radius:50px;font-family:'Poppins',sans-serif;font-size:0.82rem;font-weight:700;cursor:pointer;transition:0.2s;}
+  .quiz-retry:hover{background:var(--gold);}
+</style>
+
+<style>
+  .chant-fig,.neume-grid,.scale-fig{clear:both;margin:22px 0;}
+  .chant-fig{background:#fffdf7;border:1px solid #f1e3b5;border-radius:14px;padding:12px 10px 6px;}
+  .chant-svg{width:100%;height:auto;display:block;max-width:640px;margin:0 auto;}
+  .chant-fig figcaption,.neume-grid figcaption{font-size:0.78rem;color:var(--text-mid,#64748b);text-align:center;margin-top:4px;}
+  .neume-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+  @media(max-width:600px){.neume-grid{grid-template-columns:repeat(2,1fr);}}
+  .neume-card{background:#fffdf7;border:1px solid #f1e3b5;border-radius:12px;padding:8px;text-align:center;}
+  .neume-svg{width:100%;max-width:110px;height:auto;display:block;margin:0 auto;}
+  .neume-name{font-family:'Playfair Display',serif;font-weight:700;color:var(--navy);font-size:0.95rem;}
+  .neume-desc{font-size:0.76rem;color:#475569;line-height:1.4;}
+  .try-box{clear:both;margin:24px 0 8px;padding:16px 18px;border-radius:14px;background:linear-gradient(135deg,#eef2ff,#fffbeb);border:1px solid #dbe3f7;font-size:0.92rem;line-height:1.6;}
+  .try-box a{color:var(--navy);font-weight:700;}
+  @media(max-width:600px){.notation-table th,.notation-table td{padding:7px 7px;font-size:0.74rem;overflow-wrap:anywhere;}}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-left">
+      <img class="logo-img" src="/index/grafiki-index/logo.png" alt="Logo">
+      <div><div class="series-label">Seria</div><div class="series-title">Teoria postrzegania muzyki</div></div>
+    </div>
+    <a href="https://lekcjepianinagdynia.pl" class="back-btn">
+      <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+      <span>Strona główna</span>
+    </a>
+  </div>
+</header>
+
+<nav class="mobile-nav">
+  <div class="mobile-nav-inner">
+    <a href="/index.html"><span class="mn-icon">🏠</span>Główna</a>
+    <a href="/index.html#o-mnie"><span class="mn-icon">👤</span>O mnie</a>
+    <a href="/index.html#terminy" class="mn-cta">🎹 Kontakt</a>
+    <a href="/index/fiszki/fiszki.html"><span class="mn-icon">🎼</span>Fiszki</a>
+    <a href="/index/podrecznik/podrecznik.html"><span class="mn-icon">📖</span>Podręcznik</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="brief-badge"><div class="brief-badge-line"></div><div class="brief-badge-text">Brief No. 9</div></div>
+    <h1>Skale –<br><em>od gamy do modusów</em></h1>
+    <p class="hero-lead">Czym jest skala, dlaczego dur brzmi jasno, a moll ciemno, i co mają wspólnego białe klawisze ze średniowiecznymi modusami.</p>
+  </div>
+</div>
+
+<div class="article-wrap">
+  <div class="article-card clearfix" id="article">
+    <span class="art-label">Teoria muzyki · Skale</span>
+    <h2>Uporządkowane dźwięki</h2>
+    <p><strong>Skala</strong> to zbiór dźwięków ułożonych po kolei — w górę albo w dół — zwykle w obrębie oktawy. Pierwszy dźwięk to <strong>tonika</strong>, czyli „dom”, do którego melodia chce wracać. Skalę zagraną od toniki do toniki nazywamy po polsku <strong>gamą</strong> (np. gama C-dur). O charakterze skali decyduje to, <strong>gdzie leżą półtony</strong>.</p>
+    <div class="interval-visual">
+      <div class="iv-item cons"><div class="iv-name">Półton</div><div class="iv-badge">½</div><div class="iv-desc">najbliższy dźwięk<br>np. e–f, h–c</div></div>
+      <div class="iv-item cons"><div class="iv-name">Cały ton</div><div class="iv-badge">1</div><div class="iv-desc">dwa półtony<br>np. c–d, f–g</div></div>
+      <div class="iv-item cons"><div class="iv-name">Oktawa</div><div class="iv-badge">12 półtonów</div><div class="iv-desc">ten sam dźwięk<br>wyżej lub niżej</div></div>
+    </div>
+    <h3>Dur i moll</h3>
+    <p>W muzyce, którą słyszymy na co dzień, najważniejsze są skale <strong>durowe</strong> (jasne, „wesołe”) i <strong>molowe</strong> (ciemniejsze, „smutniejsze”). Każdą można zbudować od dowolnego dźwięku — wystarczy zachować kolejność tonów i półtonów:</p>
+    <table class="notation-table">
+      <tr><th>Skala</th><th>Budowa (1 = cały ton, ½ = półton)</th><th>Od c</th></tr>
+      <tr><td>dur</td><td>1 – 1 – ½ – 1 – 1 – 1 – ½</td><td>c d e f g a h c</td></tr>
+      <tr><td>moll naturalny</td><td>1 – ½ – 1 – 1 – ½ – 1 – 1</td><td>c d es f g as b c</td></tr>
+      <tr><td>moll harmoniczny</td><td>1 – ½ – 1 – 1 – ½ – 1½ – ½</td><td>c d es f g as h c</td></tr>
+      <tr><td>moll melodyczny (w górę)</td><td>1 – ½ – 1 – 1 – 1 – 1 – ½</td><td>c d es f g a h c</td></tr>
+    </table>
+    <p>Gama <strong>harmoniczna</strong> ma podwyższony 7. stopień — powstaje <strong>dźwięk prowadzący</strong>, który „ciągnie” do toniki, i charakterystyczna zwiększona sekunda (1½) brzmiąca trochę orientalnie. W gamie <strong>melodycznej</strong> podwyższa się 6. i 7. stopień — w muzyce klasycznej tylko w górę, w dół gra się ją jak naturalną.</p>
+    <p>Skale mogą być ze sobą spokrewnione. <strong>Równoległe</strong> mają te same znaki przykluczowe (C-dur i a-moll — same białe klawisze), <strong>jednoimienne</strong> — tę samą tonikę (C-dur i c-moll). Wszystkie tonacje porządkuje <strong>koło kwintowe</strong>.</p>
+    <h3>Skale modalne — starsze niż dur i moll</h3>
+    <p>Chorał gregoriański (<em>Brief No. 8</em>) nie znał podziału na dur i moll. Opierał się na <strong>skalach modalnych</strong> (kościelnych) — najłatwiej poznać je, grając <strong>same białe klawisze</strong>, ale zaczynając od różnych dźwięków:</p>
+    <table class="notation-table">
+      <tr><th>Skala</th><th>Białe klawisze od…</th><th>Charakter</th></tr>
+      <tr><td>jońska</td><td>c</td><td>to samo co dur</td></tr>
+      <tr><td>dorycka</td><td>d</td><td>molowa, ale jaśniejsza (wielka seksta)</td></tr>
+      <tr><td>frygijska</td><td>e</td><td>ciemna, „hiszpańska” — półton tuż nad toniką</td></tr>
+      <tr><td>lidyjska</td><td>f</td><td>bardzo jasna, „unosząca się” (zwiększona kwarta)</td></tr>
+      <tr><td>miksolidyjska</td><td>g</td><td>durowa, ale z małą septymą — rockowa, folkowa</td></tr>
+      <tr><td>eolska</td><td>a</td><td>to samo co moll naturalny</td></tr>
+      <tr><td>lokrycka</td><td>h</td><td>najbardziej niestabilna — zmniejszona kwinta</td></tr>
+    </table>
+    <p>Greckie nazwy nadali tym skalom teoretycy średniowieczni i renesansowi — nie znaczą tego samego co w starożytnej Grecji (<em>Brief No. 2</em>). Skale jońską i eolską opisał dopiero w XVI wieku Henricus Glareanus (<em>Dodecachordon</em>, 1547) — i właśnie z nich wyrosły późniejsze dur i moll. Dziś skale modalne wróciły w jazzie, muzyce filmowej, rocku i folku.</p>
+    <h3>Inne ważne skale</h3>
+    <div class="theories-grid">
+      <div class="theory-card"><div class="theory-header"><div class="theory-icon">⚫</div><div class="theory-name">Pentatonika</div></div><div class="theory-text">Pięć dźwięków <strong>bez półtonów</strong> — nic w niej nie zgrzyta. Same czarne klawisze to pentatonika! Spotkasz ją w muzyce ludowej z całego świata, w bluesie i rocku.</div></div>
+      <div class="theory-card"><div class="theory-header"><div class="theory-icon">🎹</div><div class="theory-name">Chromatyczna</div></div><div class="theory-text">Wszystkie <strong>12 półtonów</strong> po kolei — białe i czarne klawisze. To „materiał”, z którego wybiera się dźwięki każdej innej skali.</div></div>
+      <div class="theory-card"><div class="theory-header"><div class="theory-icon">🌫️</div><div class="theory-name">Całotonowa</div></div><div class="theory-text">Sześć dźwięków, <strong>same całe tony</strong>. Brzmi sennie i „rozmyto” — uwielbiał ją Claude Debussy.</div></div>
+      <div class="theory-card"><div class="theory-header"><div class="theory-icon">🎷</div><div class="theory-name">Bluesowa</div></div><div class="theory-text">Pentatonika molowa z dodaną <strong>„blue note”</strong> (zmniejszoną kwintą) — podstawa bluesa i wielu solówek gitarowych.</div></div>
+    </div>
+    <p><strong>Ciekawostka:</strong> polskie słowo <strong>gama</strong> pochodzi od greckiej litery <strong>Γ (gamma)</strong>, którą w średniowieczu oznaczano najniższy dźwięk całego systemu — więcej w <em>Brief No. 10</em>.</p>
+    <div class="try-box">🎹 <strong>Wypróbuj sam:</strong> w <a href="/index/fiszki/fiszki.html">Fiszkach nutowych</a> → <em>Wyświetl tonacje</em> znajdziesz gamy dur i moll z palcowaniem, a w zakładce <em>Skale</em> — wszystkie skale z tego briefa (i wiele innych) z animacją, dźwiękiem i ćwiczeniami.</div>
+    <div class="tags-section">
+      <span class="tags-label">Pojęcia kluczowe</span>
+      <div class="tags-wrap">
+        <span class="tag">Skala i gama</span><span class="tag">Tonika</span><span class="tag">Półton i cały ton</span><span class="tag">Dur i moll</span><span class="tag">Moll harmoniczny i melodyczny</span><span class="tag">Dźwięk prowadzący</span><span class="tag">Tonacje równoległe i jednoimienne</span><span class="tag">Skale modalne</span><span class="tag">Pentatonika</span><span class="tag">Skala chromatyczna</span><span class="tag">Skala całotonowa</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div class="quiz-wrap">
+  <div class="quiz-inner">
+    <span class="quiz-label">🎵 Sprawdź się — krótki quiz</span>
+    <p class="quiz-lead">Kilka pytań z treści briefa. Kliknij odpowiedź i sprawdź, ile zapamiętałeś!</p>
+    <div id="quiz-container"></div>
+    <div id="quiz-result" style="display:none;"></div>
+  </div>
+</div>
+
+<div class="sources-wrap">
+  <div class="sources-inner" id="src">
+    <span class="src-label">Źródła</span>
+    <ol>
+      <li>Franciszek Wesołowski, <em>Zasady muzyki</em> (Kraków: Polskie Wydawnictwo Muzyczne).</li>
+      <li>Kazimierz Sikorski, <em>Harmonia</em>, cz. I (Kraków: Polskie Wydawnictwo Muzyczne).</li>
+      <li>Józef M. Chomiński, Krystyna Wilkowska-Chomińska, <em>Historia muzyki</em>, cz. 1 (Kraków: Polskie Wydawnictwo Muzyczne, 1989).</li>
+    </ol>
+  </div>
+</div>
+
+<div class="cal-wrap">
+  <div class="cal-inner" id="cal">
+    <span class="cal-label">📅 Wolne terminy zajęć</span>
+    <p style="margin:0 0 18px;color:var(--text-mid);font-size:0.92rem;line-height:1.6;">Sprawdź aktualne wolne terminy i umów lekcję na stronie głównej.</p>
+    <a href="/index.html#terminy" class="cal-cta-btn">Zobacz wolne terminy</a>
+  </div>
+</div>
+
+<footer class="site-footer-main">
+  <div class="footer-main-inner">
+    <div>
+      <div class="footer-brand-row">
+        <img src="/index/grafiki-index/logo.png" alt="Logo" class="footer-logo-img">
+        <div><div class="footer-nm">Łukasz Ganczarek</div><div class="footer-tg">Nauka gry na pianinie</div></div>
+      </div>
+      <div class="footer-rl"></div>
+      <div class="footer-contacts">
+        <div class="footer-cr"><span class="footer-cl">Tel</span><a href="tel:727711642" class="footer-cv">727 711 642</a></div>
+        <div class="footer-cr"><span class="footer-cl">Email</span><a href="mailto:lukaszgkorepetycje@gmail.com" class="footer-cv">lukaszgkorepetycje@gmail.com</a></div>
+        <div class="footer-cr"><span class="footer-cl">WWW</span><a href="https://lekcjepianinagdynia.pl" class="footer-cv">lekcjepianinagdynia.pl</a></div>
+      </div>
+    </div>
+    <div>
+      <div class="footer-ct">Nawigacja</div>
+      <ul class="footer-lnks">
+        <li><a href="/index.html">Strona główna</a></li>
+        <li><a href="/index.html#kontakt">Dla ucznia</a></li>
+        <li><a href="/index.html#terminy">Wolne terminy</a></li>
+        <li><a href="/index.html#kontakt">Kontakt</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-ct">Strona główna</div>
+      <ul class="footer-lnks">
+        <li><a href="https://buki.org.pl/user-123621/" target="_blank">Profil Buki.org</a></li>
+        <li><a href="https://www.superprof.pl/lekcje-pianina-60min-99zl-podstaw-srednioozawansowanych-umow-mna-lekcje-514-338-875.html" target="_blank">Profil Superprof</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bot-inner">
+    <div class="footer-bot">
+      <span class="footer-loc">♪ Gdynia · online</span>
+      <span class="footer-cop">© 2026 Łukasz Ganczarek. Wszelkie prawa zastrzeżone.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:0.08});
+['article','src','cal'].forEach(id=>{const el=document.getElementById(id);if(el)obs.observe(el);});
+
+// QUIZ
+const questions = [
+  {
+    "q": "Jaka jest budowa gamy durowej?",
+    "answers": [
+      "1 – ½ – 1 – 1 – ½ – 1 – 1",
+      "1 – 1 – ½ – 1 – 1 – 1 – ½",
+      "½ – 1 – 1 – ½ – 1 – 1 – 1",
+      "Same całe tony"
+    ],
+    "correct": 1,
+    "explain": "Gama durowa: cały ton, cały ton, półton, trzy całe tony, półton (1 – 1 – ½ – 1 – 1 – 1 – ½). Np. c d e f g a h c — półtony leżą między e–f i h–c."
+  },
+  {
+    "q": "Ile półtonów ma cały ton?",
+    "answers": [
+      "Jeden",
+      "Dwa",
+      "Trzy",
+      "Dwanaście"
+    ],
+    "correct": 1,
+    "explain": "Cały ton to dwa półtony — np. od c do d (przez cis)."
+  },
+  {
+    "q": "Która gama jest równoległa do C-dur?",
+    "answers": [
+      "c-moll",
+      "G-dur",
+      "a-moll",
+      "e-moll"
+    ],
+    "correct": 2,
+    "explain": "Gamy równoległe mają te same znaki przykluczowe. C-dur i a-moll nie mają żadnych znaków — obie gra się na białych klawiszach. C-dur i c-moll to gamy jednoimienne."
+  },
+  {
+    "q": "Co charakteryzuje gamę molową harmoniczną?",
+    "answers": [
+      "Podwyższony 7. stopień — dźwięk prowadzący do toniki",
+      "Brak półtonów",
+      "Same całe tony",
+      "Obniżony 2. stopień"
+    ],
+    "correct": 0,
+    "explain": "W gamie harmonicznej podwyższa się 7. stopień. Powstaje dźwięk prowadzący i zwiększona sekunda (1½ tonu) między 6. a 7. stopniem."
+  },
+  {
+    "q": "Od którego białego klawisza zaczyna się skala dorycka?",
+    "answers": [
+      "od c",
+      "od d",
+      "od f",
+      "od a"
+    ],
+    "correct": 1,
+    "explain": "Dorycka to białe klawisze od d. Od c — jońska (dur), od e — frygijska, od f — lidyjska, od g — miksolidyjska, od a — eolska (moll), od h — lokrycka."
+  },
+  {
+    "q": "Ile dźwięków ma pentatonika?",
+    "answers": [
+      "Pięć",
+      "Sześć",
+      "Siedem",
+      "Dwanaście"
+    ],
+    "correct": 0,
+    "explain": "Pentatonika (gr. pente — pięć) ma pięć dźwięków i nie ma półtonów. Same czarne klawisze tworzą pentatonikę."
+  },
+  {
+    "q": "Skąd pochodzi polskie słowo „gama”?",
+    "answers": [
+      "Od nazwiska wynalazcy pianina",
+      "Od greckiej litery gamma (Γ), oznaczającej najniższy dźwięk średniowiecznego systemu",
+      "Od włoskiego słowa oznaczającego schody",
+      "Od nazwy klawisza w organach"
+    ],
+    "correct": 1,
+    "explain": "W średniowieczu najniższy dźwięk systemu oznaczano grecką literą Γ (gamma) — od niej nazwa przeszła na cały szereg dźwięków, a potem na gamę."
+  }
+];
+
+// Losowa kolejność odpowiedzi — poprawna nie stoi zawsze w tym samym miejscu.
+questions.forEach(function(q){
+  const order = q.answers.map(function(_, i){ return i; });
+  for(let i=order.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const t=order[i]; order[i]=order[j]; order[j]=t; }
+  q.answers = order.map(function(i){ return q.answers[i]; });
+  q.correct = order.indexOf(q.correct);
+});
+
+let current = 0;
+let score = 0;
+let answered = false;
+
+function renderQuestion() {
+  const c = document.getElementById('quiz-container');
+  const q = questions[current];
+  c.innerHTML = `
+    <div class="quiz-progress">
+      <span class="quiz-num">Pytanie ${current+1} / ${questions.length}</span>
+      <div class="quiz-bar"><div class="quiz-bar-fill" style="width:${(current/questions.length)*100}%"></div></div>
+    </div>
+    <div class="quiz-question">${q.q}</div>
+    <div class="quiz-answers">
+      ${q.answers.map((a,i)=>`<button class="quiz-btn" onclick="answer(${i})">${a}</button>`).join('')}
+    </div>
+    <div class="quiz-explain" id="quiz-explain" style="display:none;"></div>
+    <button class="quiz-next" id="quiz-next" style="display:none;" onclick="nextQ()">Następne pytanie →</button>
+  `;
+  answered = false;
+}
+
+function answer(idx) {
+  if (answered) return;
+  answered = true;
+  const q = questions[current];
+  const btns = document.querySelectorAll('.quiz-btn');
+  btns.forEach((b,i) => {
+    b.disabled = true;
+    if (i === q.correct) b.classList.add('correct');
+    else if (i === idx && idx !== q.correct) b.classList.add('wrong');
+  });
+  if (idx === q.correct) score++;
+  const exp = document.getElementById('quiz-explain');
+  exp.style.display = 'block';
+  exp.innerHTML = (idx === q.correct ? '✅ ' : '❌ ') + q.explain;
+  const nx = document.getElementById('quiz-next');
+  nx.style.display = 'block';
+  nx.textContent = current < questions.length-1 ? 'Następne pytanie →' : 'Zobacz wynik 🎯';
+}
+
+function nextQ() {
+  current++;
+  if (current >= questions.length) {
+    showResult();
+  } else {
+    renderQuestion();
+  }
+}
+
+function showResult() {
+  document.getElementById('quiz-container').style.display = 'none';
+  const r = document.getElementById('quiz-result');
+  r.style.display = 'block';
+  const pct = Math.round((score/questions.length)*100);
+  let msg, emoji;
+  if (pct === 100) { msg = 'Perfekcja! Skale masz w małym palcu.'; emoji = '🏆'; }
+  else if (pct >= 66) { msg = 'Świetnie! Teraz zagraj je w Fiszkach.'; emoji = '🎹'; }
+  else if (pct >= 33) { msg = 'Nieźle — powtórz budowę dur i moll.'; emoji = '😅'; }
+  else { msg = 'Wróć do briefa — i policz półtony jeszcze raz!'; emoji = '🎼'; }
+  r.innerHTML = `
+    <div class="quiz-score-box">
+      <div class="quiz-score-emoji">${emoji}</div>
+      <div class="quiz-score-num">${score} / ${questions.length}</div>
+      <div class="quiz-score-pct">${pct}%</div>
+      <div class="quiz-score-msg">${msg}</div>
+      <button class="quiz-retry" onclick="restartQuiz()">↺ Spróbuj jeszcze raz</button>
+    </div>
+  `;
+}
+
+function restartQuiz() {
+  current = 0; score = 0; answered = false;
+  document.getElementById('quiz-container').style.display = 'block';
+  document.getElementById('quiz-result').style.display = 'none';
+  renderQuestion();
+}
+
+document.addEventListener('DOMContentLoaded', renderQuestion);
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6382ff89750343d58cd6eb36d9a66e95"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

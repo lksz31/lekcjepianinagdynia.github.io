@@ -141,7 +141,7 @@
 <header class="site-header">
   <div class="header-inner">
     <div class="header-left">
-      <img class="logo-img" src="https://imgur.com/7HNwsrN.png" alt="Logo">
+      <img class="logo-img" src="/index/grafiki-index/logo.png" alt="Logo">
       <div><div class="series-label">Seria</div><div class="series-title">Skąd się wzięło pianino?</div></div>
     </div>
     <a href="https://lekcjepianinagdynia.pl" class="back-btn">
@@ -155,7 +155,7 @@
     <a href="/index.html"><span class="mn-icon">🏠</span>Główna</a>
     <a href="/index.html#o-mnie"><span class="mn-icon">👤</span>O mnie</a>
     <a href="/index.html#terminy" class="mn-cta">🎹 Kontakt</a>
-    <a href="/index/fiszki.html"><span class="mn-icon">🎼</span>Fiszki</a>
+    <a href="/index/fiszki/fiszki.html"><span class="mn-icon">🎼</span>Fiszki</a>
     <a href="/index/podrecznik/podrecznik.html"><span class="mn-icon">📖</span>Podręcznik</a>
   </div>
 </nav>
@@ -244,7 +244,7 @@
   <div class="footer-main-inner">
     <div>
       <div class="footer-brand-row">
-        <img src="https://imgur.com/7HNwsrN.png" alt="Logo" class="footer-logo-img">
+        <img src="/index/grafiki-index/logo.png" alt="Logo" class="footer-logo-img">
         <div><div class="footer-nm">Łukasz Ganczarek</div><div class="footer-tg">Nauka gry na pianinie</div></div>
       </div>
       <div class="footer-rl"></div>
@@ -350,6 +350,14 @@ const questions = [
     explain: "Dużą zaletą klawikordu była możliwość subtelnego cieniowania dynamicznego zależnego od siły nacisku klawisza. Wykonawca mógł też lekko poruszać palcem na klawiszu, wprowadzając strunę w delikatne drgania i uzyskując efekt podobny do wibrata."
   }
 ];
+
+// Losowa kolejność odpowiedzi — poprawna nie stoi zawsze w tym samym miejscu.
+questions.forEach(function(q){
+  const order = q.answers.map(function(_, i){ return i; });
+  for(let i=order.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const t=order[i]; order[i]=order[j]; order[j]=t; }
+  q.answers = order.map(function(i){ return q.answers[i]; });
+  q.correct = order.indexOf(q.correct);
+});
 
 let current = 0, score = 0, answered = false;
 
