@@ -29,8 +29,10 @@ const SK_GROUPS = [
   {id:'church', name:'Skale kościelne (modalne)'},
   {id:'mel', name:'Mody molowej melodycznej (jazz)'},
   {id:'harm', name:'Mody molowej harmonicznej'},
-  {id:'other', name:'Pentatoniki, blues i skale symetryczne'}
+  {id:'other', name:'Pentatoniki, blues i skale symetryczne'},
+  {id:'messiaen', name:'Skale Messiaena (modusy o ograniczonej transpozycji)'}
 ];
+const SK_MESSIAEN_INTRO = 'Olivier Messiaen (1908–1992), francuski kompozytor i organista, opisał 7 takich modusów w książce „Technique de mon langage musical” (1944). Każdy jest zbudowany z powtarzanego wzoru odstępów, więc po kilku transpozycjach wraca do tych samych dźwięków — Messiaen nazywał to „urokiem niemożliwości”. Miał synestezję: modusy kojarzyły mu się z konkretnymi kolorami.';
 const SK_SCALES = [
   /* ── kościelne: mody gamy durowej ── */
   {id:'ionian', group:'church', name:'jońska', en:'Ionian', semis:[0,2,4,5,7,9,11], origin:{type:'mode', parent:'dur', degree:0}, chord:'maj7',
@@ -136,7 +138,30 @@ const SK_SCALES = [
          'Gra się ją na akordach dominantowych 7♭9 (także 13♭9, 7♯9) — tzw. skala dominantowa zmniejszona.']},
   {id:'dimwh', group:'other', name:'zmniejszona cały ton–półton', en:'Diminished (whole–half)', semis:[0,2,3,5,6,8,9,11], letters:[0,1,2,3,4,5,5,6], origin:{type:'pattern', pattern:[2,1]}, chord:'dim7',
    info:['Osiem dźwięków na przemian: cały ton, półton. Jej dźwięki 1–3–5–7 (i co drugi dźwięk) tworzą akordy zmniejszone septymowe.',
-         'Gra się ją na akordzie zmniejszonym septymowym (dim7). Ciekawostka: Rimski-Korsakow używał jej tak często, że w Rosji nazywa się ją „skalą Rimskiego”.']}
+         'Gra się ją na akordzie zmniejszonym septymowym (dim7). Ciekawostka: Rimski-Korsakow używał jej tak często, że w Rosji nazywa się ją „skalą Rimskiego”.']},
+
+  /* ── Messiaen ── */
+  {id:'mess1', group:'messiaen', name:'1. modus Messiaena', en:'Messiaen mode 1', semis:[0,2,4,6,8,10], letters:[0,1,2,3,4,5], origin:{type:'pattern', pattern:[2]}, chord:'aug7', transp:2,
+   info:['To skala całotonowa: wzór „cały ton” powtórzony 6 razy. Ma tylko 2 różne transpozycje.',
+         'Messiaen uważał, że Debussy i Dukas wykorzystali ją już tak bardzo, że sam używał jej rzadko i raczej „ukrytej” w fakturze.', SK_MESSIAEN_INTRO]},
+  {id:'mess2', group:'messiaen', name:'2. modus Messiaena', en:'Messiaen mode 2', semis:[0,1,3,4,6,7,9,10], letters:[0,1,2,2,3,4,5,6], origin:{type:'pattern', pattern:[1,2]}, chord:'dom7b9', transp:3,
+   info:['To skala zmniejszona (oktatoniczna): półton, cały ton — na przemian. Ma 3 różne transpozycje.',
+         'Jeden z ulubionych modusów Messiaena — brzmi m.in. w „Kwartecie na koniec czasu”. Wcześniej używali jej Rimski-Korsakow, Strawiński i Skriabin, a w jazzie gra się ją na akordach 7♭9.']},
+  {id:'mess3', group:'messiaen', name:'3. modus Messiaena', en:'Messiaen mode 3', semis:[0,2,3,4,6,7,8,10,11], letters:[0,1,2,2,3,4,5,6,6], origin:{type:'pattern', pattern:[2,1,1]}, chord:null, transp:4,
+   info:['Dziewięć dźwięków: cały ton, półton, półton — wzór powtórzony 3 razy. Dzieli oktawę na trzy równe części (co tercję wielką: c – e – gis). Ma 4 różne transpozycje.',
+         'Obok 2. modusu najczęściej używany przez Messiaena; zawiera trzy akordy zwiększone i bogate, „opalizujące” współbrzmienia.']},
+  {id:'mess4', group:'messiaen', name:'4. modus Messiaena', en:'Messiaen mode 4', semis:[0,1,2,5,6,7,8,11], letters:[0,1,1,3,3,4,5,6], origin:{type:'pattern', pattern:[1,1,3,1]}, chord:null, transp:6,
+   info:['Osiem dźwięków: półton, półton, półtora tonu, półton — wzór powtórzony 2 razy (symetria co tryton). Ma 6 różnych transpozycji.',
+         'Dużo półtonów obok siebie daje gęste, chromatyczne „klastery” — brzmi mrocznie i tajemniczo.']},
+  {id:'mess5', group:'messiaen', name:'5. modus Messiaena', en:'Messiaen mode 5', semis:[0,1,5,6,7,11], letters:[0,1,3,3,4,6], origin:{type:'pattern', pattern:[1,4,1]}, chord:null, transp:6,
+   info:['Sześć dźwięków: półton, dwa tony, półton — wzór powtórzony 2 razy. To „odchudzony” 4. modus. Ma 6 różnych transpozycji.',
+         'Zawiera dwie kwarty zwiększone i dwie czyste kwinty — surowy, przejrzysty dźwięk.']},
+  {id:'mess6', group:'messiaen', name:'6. modus Messiaena', en:'Messiaen mode 6', semis:[0,2,4,5,6,8,10,11], letters:[0,1,2,3,3,4,5,6], origin:{type:'pattern', pattern:[2,2,1,1]}, chord:null, transp:6,
+   info:['Osiem dźwięków: cały ton, cały ton, półton, półton — wzór powtórzony 2 razy. Ma 6 różnych transpozycji.',
+         'Łączy fragmenty skali całotonowej z półtonami — brzmi jak całotonowa, ale z wyraźniejszymi „punktami oparcia”.']},
+  {id:'mess7', group:'messiaen', name:'7. modus Messiaena', en:'Messiaen mode 7', semis:[0,1,2,3,5,6,7,8,9,11], letters:[0,1,1,2,3,3,4,5,5,6], origin:{type:'pattern', pattern:[1,1,1,2,1]}, chord:null, transp:6,
+   info:['Dziesięć dźwięków — najbogatszy modus: półton, półton, półton, cały ton, półton — wzór powtórzony 2 razy. Brakuje w nim tylko 2 dźwięków skali chromatycznej. Ma 6 różnych transpozycji.',
+         'Daje ogromny wybór współbrzmień; Messiaen używał go rzadziej, bo jest bliski pełnej chromatyce.']}
 ];
 const SK_BY_ID = {};
 SK_SCALES.forEach(function(s){ SK_BY_ID[s.id] = s; });
@@ -260,17 +285,21 @@ function skStaffSvg(cols, opts){
   const ch = SG*TON_CLEF.chMul, cw = ch*TON_CLEF.ratio;
   const cyClef = (top + TON_CLEF.refIdx*SG) - TON_CLEF.pct*ch;
   body += '<image href="'+TON_CLEF.url+'" x="8" y="'+cyClef.toFixed(1)+'" width="'+cw.toFixed(1)+'" height="'+ch.toFixed(1)+'" preserveAspectRatio="none"/>';
+  const lastAcc = {}; /* litera+oktawa → ostatni znak (do kasowników) */
   cols.forEach(function(col, i){
     const n = col.note;
     const cx = left + i*stepX + stepX/2;
+    const slot = n.l+n.o;
+    const showNatural = !n.a && lastAcc[slot];
+    lastAcc[slot] = n.a || '';
     const y = tonNoteY(n.l, n.o);
     const color = col.color || c;
     let g = '';
     const lw = 11;
     if(y > bot + SG*0.5){ for(let ly=bot+SG; ly<=y+SG*0.3; ly+=SG) g += '<line x1="'+(cx-lw)+'" y1="'+ly+'" x2="'+(cx+lw)+'" y2="'+ly+'" stroke="'+c+'" stroke-width="1.8"/>'; }
     if(y < top - SG*0.5){ for(let ly=top-SG; ly>=y-SG*0.3; ly-=SG) g += '<line x1="'+(cx-lw)+'" y1="'+ly+'" x2="'+(cx+lw)+'" y2="'+ly+'" stroke="'+c+'" stroke-width="1.8"/>'; }
-    if(n.a){
-      const sym = n.a==='bb' ? '𝄫' : tonAccSymbol(n.a);
+    if(n.a || showNatural){
+      const sym = showNatural ? '♮' : (n.a==='bb' ? '𝄫' : tonAccSymbol(n.a));
       const gs = tonAccGlyphStyle(n.a==='bb' ? '♭' : sym);
       g += '<text x="'+(cx-15)+'" y="'+(y+gs.dy)+'" font-size="'+gs.size+'" font-weight="700" fill="'+color+'" text-anchor="middle">'+sym+'</text>';
     }
@@ -451,9 +480,13 @@ function skDerivation(scale, rootLetter, rootAcc){
       steps.push({caption:'Dodaj „blue note” — zmniejszoną kwintę ('+skNoteName(notes[blueIdx])+') między 4. a 5. stopniem. Tak powstaje '+scaleName+'.', cols:fullCols(notes, {letters:scale.letters, colorOf:function(n,i){ return i===blueIdx ? '#2563eb' : null; }, ringOf:function(n,i){ return i===blueIdx; }}), play:true, steps:true});
     }
   } else if(o.type==='pattern'){
-    const pat = o.pattern.map(function(s){ return s===1 ? 'półton' : 'cały ton'; }).join(', ');
-    steps.push({caption:'Zaczynamy od '+skNoteName(notes[0])+' i idziemy w górę według stałego wzoru: '+pat+(o.pattern.length>1 ? ' — na przemian' : ' — i tak w kółko')+'.', cols:fullCols(notes, {letters:scale.letters}), play:true, steps:true});
-    steps.push({caption:'Po '+notes.length+' krokach wracamy do '+skNoteName(notes[0])+' — skala jest symetryczna, więc od kilku różnych dźwięków wychodzą te same dźwięki.', cols:fullCols(notes, {letters:scale.letters, colorOf:function(n,i){ return i===0||i===notes.length ? '#d4af37' : null; }}), play:false, steps:true});
+    const stepWord = function(v){ return v===1 ? 'półton' : (v===2 ? 'cały ton' : (v===3 ? 'półtora tonu' : (v===4 ? 'dwa tony' : v/2+' tonu'))); };
+    const pat = o.pattern.map(stepWord).join(', ');
+    const reps = 12/o.pattern.reduce(function(a,b){ return a+b; }, 0);
+    steps.push({caption:'Zaczynamy od '+skNoteName(notes[0])+' i idziemy w górę według stałego wzoru: '+pat+(o.pattern.length>1 ? ' — powtórzonego '+reps+' razy' : ' — i tak w kółko')+'.', cols:fullCols(notes, {letters:scale.letters}), play:true, steps:true});
+    /* Granice powtórzeń wzoru — złote nuty */
+    const patLen = o.pattern.length;
+    steps.push({caption:'Złote nuty to początki kolejnych powtórzeń wzoru — dzielą oktawę na '+reps+' równe części. Dlatego skala jest symetryczna'+(scale.transp ? ' i ma tylko '+scale.transp+(scale.transp<=4 ? ' różne transpozycje' : ' różnych transpozycji') : '')+' — od tych złotych dźwięków wychodzą dokładnie te same dźwięki.', cols:fullCols(notes, {letters:scale.letters, colorOf:function(n,i){ return i%patLen===0 ? '#d4af37' : null; }, ringOf:function(n,i){ return i%patLen===0; }}), play:false, steps:true});
   }
   /* Ostatni krok: porównanie z dur/moll od tej samej toniki */
   const cmp = skCompare(scale);
