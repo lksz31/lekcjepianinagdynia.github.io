@@ -224,8 +224,10 @@ function bcBasicFullName(chordInfo, lang){
       if(q.id==='min') return stem+'-moll'+slash;
       return stem+' '+q.plWord+slash;
     }
-    const symStem = stem==='b' ? 'b' : stem.charAt(0).toUpperCase()+stem.slice(1);
-    const suffix = q.enSuffix + (chordInfo.addOn ? '('+chordInfo.addOn.label+')' : '');
+    /* Po polsku moll = mała litera prymy, bez "m" (np. "h(maj7)"). */
+    const isMinor = bcIsMinorSuffix(q.enSuffix);
+    const symStem = (isMinor || stem==='b') ? stem : stem.charAt(0).toUpperCase()+stem.slice(1);
+    const suffix = (isMinor ? q.enSuffix.slice(1) : q.enSuffix) + (chordInfo.addOn ? '('+chordInfo.addOn.label+')' : '');
     return symStem+suffix+slash;
   }
   const enLetter = BC_EN_LETTER[chordInfo.rootLetter];
@@ -308,8 +310,11 @@ function bcPolishExtractAllDigits(text){
   return {entries:entries, remainder: text.replace(re,'').trim()};
 }
 
+/* Przyrostek akordu molowego zaczyna się od "m", ale nie od "maj". */
+function bcIsMinorSuffix(s){ return /^m(?!aj)/.test(s); }
+
 function bcChordLabelParts(chordInfo, lang, ascending){
-  const root = lang==='pl' ? bcSymbolRootPL(chordInfo) : bcSymbolRootEN(chordInfo);
+  let root = lang==='pl' ? bcSymbolRootPL(chordInfo) : bcSymbolRootEN(chordInfo);
   const q = chordInfo.quality;
   if(!bcUsesStack(chordInfo, lang)){
     return {root: bcBasicFullName(chordInfo, lang), text:'', stack:[]};
@@ -323,6 +328,11 @@ function bcChordLabelParts(chordInfo, lang, ascending){
     const extra = bcPolishExtractAllDigits(text);
     entries.push.apply(entries, extra.entries);
     text = extra.remainder;
+    /* Po polsku moll = mała litera prymy, bez "m" (np. "a" zamiast "Am"). */
+    if(bcIsMinorSuffix(text)){
+      text = text.slice(1);
+      root = bcStem(chordInfo.rootLetter, chordInfo.rootAcc);
+    }
   }
   entries.sort(function(a,b){ return ascending ? a.num-b.num : b.num-a.num; });
   return {root:root, text:text, stack:entries};
