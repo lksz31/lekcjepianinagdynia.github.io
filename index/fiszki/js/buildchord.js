@@ -285,7 +285,7 @@ function bcPolishizeRemainder(text){
   return text.replace(/([#b])(\d+)/g, function(_, acc, num){ return num+(acc==='#'?'<':'>'); });
 }
 
-function bcChordLabelParts(chordInfo, lang){
+function bcChordLabelParts(chordInfo, lang, ascending){
   const root = lang==='pl' ? bcSymbolRootPL(chordInfo) : bcSymbolRootEN(chordInfo);
   const q = chordInfo.quality;
   if(q.tier==='basic' || q.noStack){
@@ -294,9 +294,48 @@ function bcChordLabelParts(chordInfo, lang){
   const parsedBase = bcParseNumberTokens(q.stackSuffix || q.enSuffix);
   const entries = parsedBase.entries.slice();
   if(chordInfo.addOn) entries.push.apply(entries, bcParseNumberTokens(chordInfo.addOn.label).entries);
-  entries.sort(function(a,b){ return b.num-a.num; });
+  entries.sort(function(a,b){ return ascending ? a.num-b.num : b.num-a.num; });
   const text = lang==='pl' ? bcPolishizeRemainder(parsedBase.remainder) : parsedBase.remainder;
   return {root:root, text:text, stack:entries};
+}
+
+/* Płaska wersja z liczbami w rosnącej kolejności (np. "Eb7#9b13" zamiast
+   "Eb♭13♯97") — niektórzy piszą napięcia właśnie tak, od septymy w górę,
+   więc wpisywana odpowiedź w "Nazwij akord" akceptuje obie kolejności. */
+function bcChordNameVariant(chordInfo, lang, ascending, plAscii){
+  const q = chordInfo.quality;
+  if(q.tier==='basic' || q.noStack) return bcBasicFullName(chordInfo, lang);
+  const parts = bcChordLabelParts(chordInfo, lang, ascending);
+  /* plAscii: pryma i reszta po polsku, ale napięcia zapisane uniwersalnym
+     #/b zamiast strzałek — ktoś może tak wpisać z przyzwyczajenia do
+     międzynarodowego zapisu, więc akceptujemy i to. */
+  let text = parts.text;
+  if(lang==='pl' && plAscii){
+    const parsedBase = bcParseNumberTokens(q.stackSuffix || q.enSuffix);
+    text = parsedBase.remainder;
+  }
+  let s = parts.root + text;
+  parts.stack.forEach(function(e){
+    if(lang==='pl' && plAscii) s += (e.acc||'')+e.num;
+    else if(lang==='pl') s += e.num+(e.acc==='#'?'<':e.acc==='b'?'>':'');
+    else s += bcAccGlyph(e.acc)+e.num;
+  });
+  return s + bcSlashSuffix(chordInfo, lang);
+}
+
+function bcNormalizeNameAnswer(s){
+  return s.toLowerCase().replace(/[\s,()]+/g,'').replace(/add/g,'').replace(/♭/g,'b').replace(/♯/g,'#');
+}
+
+function bcNameAnswerAccepted(raw, chordInfo){
+  const cleaned = bcNormalizeNameAnswer(raw);
+  if(!cleaned) return false;
+  const variants = [
+    bcChordNameVariant(chordInfo,'pl',false), bcChordNameVariant(chordInfo,'pl',true),
+    bcChordNameVariant(chordInfo,'pl',false,true), bcChordNameVariant(chordInfo,'pl',true,true),
+    bcChordNameVariant(chordInfo,'en',false), bcChordNameVariant(chordInfo,'en',true)
+  ].map(bcNormalizeNameAnswer);
+  return variants.indexOf(cleaned) >= 0;
 }
 
 function bcAccGlyph(acc){ return acc==='#' ? '♯' : (acc==='b' ? '♭' : ''); }
@@ -655,12 +694,23 @@ function bcRenderNameChordLabels(){
 }
 function bcRenderNameChord(){
   if(!bcCurrent) return;
+  /* Podstawowe: dźwięki w naturalnej kolejności (pryma, tercja, kwinta...)
+     — łatwiej rozpoznać strukturę. Trudne: w losowej kolejności, więc
+     trzeba samemu dociec, który dźwięk jest prymą. */
+  bcGivenNotesShuffled = bcDifficulty==='basic' ? bcCurrent.notes.slice() : bcShuffle(bcCurrent.notes);
   const given = document.getElementById('bcGivenNotes');
-  if(given) given.textContent = bcCurrent.notes.map(function(n){ return bcStem(n.l,n.a); }).join(' ');
-  bcNameOptions = bcGenerateNameOptions(bcCurrent);
-  bcRenderNameChordLabels();
-  const fb = document.getElementById('bcNameFeedback');
-  if(fb){ fb.textContent=''; fb.className='gc-feedback'; }
+  if(given) given.textContent = bcGivenNotesShuffled.map(function(n){ return bcStem(n.l,n.a); }).join(' ');
+  if(bcNameAnswerMode==='choice'){
+    bcNameOptions = bcGenerateNameOptions(bcCurrent);
+    bcRenderNameChordLabels();
+    const fb = document.getElementById('bcNameFeedback');
+    if(fb){ fb.textContent=''; fb.className='gc-feedback'; }
+  } else {
+    const input = document.getElementById('bcNameTypedInput');
+    if(input) input.value = '';
+    const fb = document.getElementById('bcNameTypedFeedback');
+    if(fb){ fb.textContent=''; fb.className='gc-feedback'; }
+  }
 }
 function bcAnswerName(idx){
   if(!bcCurrent || bcCurrent.answered) return;
@@ -681,6 +731,28 @@ function bcAnswerName(idx){
   document.getElementById('bcNextBtn').style.display = 'inline-block';
 }
 
+function bcCheckNameTypedAnswer(){
+  if(!bcCurrent || bcCurrent.answered) return;
+  const raw = document.getElementById('bcNameTypedInput').value;
+  const isRight = bcNameAnswerAccepted(raw, bcCurrent);
+  bcCurrent.answered = true;
+  bcNameScore.total++; if(isRight) bcNameScore.correct++;
+  const correctLabel = bcNameLang==='pl' ? bcChordNamePL(bcCurrent) : bcChordNameEN(bcCurrent);
+  const fb = document.getElementById('bcNameTypedFeedback');
+  fb.textContent = (isRight ? '✓ Dobrze! ' : '✗ Niepoprawnie. Poprawna odpowiedź: ') + correctLabel + (isRight?'':'.');
+  fb.className = 'gc-feedback ' + (isRight ? 'gc-ok' : 'gc-bad');
+  bcRenderScore();
+  document.getElementById('bcNextBtn').style.display = 'inline-block';
+}
+
+function bcSetNameAnswerMode(m){
+  bcNameAnswerMode = m;
+  document.querySelectorAll('#bcNameAnswerModeRow .tonacje-opt-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.nameanswer===m); });
+  document.getElementById('bcNameChoiceWrap').style.display = m==='choice' ? 'flex' : 'none';
+  document.getElementById('bcNameTypedWrap').style.display = m==='typed' ? 'flex' : 'none';
+  bcNewChord();
+}
+
 function bcSetTaskMode(m){
   bcTaskMode = m;
   document.querySelectorAll('#bcTaskModeRow .tonacje-opt-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.task===m); });
@@ -688,6 +760,8 @@ function bcSetTaskMode(m){
   document.getElementById('bcNameChordWrap').style.display = m==='nameChord' ? 'flex' : 'none';
   const answerGroup = document.getElementById('bcAnswerModeGroup');
   if(answerGroup) answerGroup.style.display = m==='findNotes' ? 'flex' : 'none';
+  const nameAnswerGroup = document.getElementById('bcNameAnswerModeGroup');
+  if(nameAnswerGroup) nameAnswerGroup.style.display = m==='nameChord' ? 'flex' : 'none';
   bcNewChord();
 }
 
