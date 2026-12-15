@@ -31,7 +31,9 @@ const BC_ADV_QUALITIES = [
   {id:'dom7',    tier:'adv', enSuffix:'7',           components:[{idx:0,semi:0},{idx:1,semi:4},{idx:2,semi:7},{idx:3,semi:10}]},
   {id:'maj7',    tier:'adv', enSuffix:'maj7',        components:[{idx:0,semi:0},{idx:1,semi:4},{idx:2,semi:7},{idx:3,semi:11}]},
   {id:'m7',      tier:'adv', enSuffix:'m7',          components:[{idx:0,semi:0},{idx:1,semi:3},{idx:2,semi:7},{idx:3,semi:10}]},
-  {id:'dim7',    tier:'adv', enSuffix:'dim7',        components:[{idx:0,semi:0},{idx:1,semi:3},{idx:2,semi:6},{idx:3,semi:9}]},
+  /* Po polsku: moll (mała litera) + obniżona septyma i obniżona kwinta —
+     żeby nie mylił się z m7b5, gdzie septyma jest zwykła (mała). */
+  {id:'dim7',    tier:'adv', enSuffix:'dim7', plSuffix:'m7>5>', components:[{idx:0,semi:0},{idx:1,semi:3},{idx:2,semi:6},{idx:3,semi:9}]},
   {id:'m7b5',    tier:'adv', enSuffix:'m7b5',        components:[{idx:0,semi:0},{idx:1,semi:3},{idx:2,semi:6},{idx:3,semi:10}]},
   {id:'mMaj7',   tier:'adv', enSuffix:'m(maj7)', noStack:true, components:[{idx:0,semi:0},{idx:1,semi:3},{idx:2,semi:7},{idx:3,semi:11}]},
   {id:'aug7',    tier:'adv', enSuffix:'7#5',         components:[{idx:0,semi:0},{idx:1,semi:4},{idx:2,semi:8},{idx:3,semi:10}]},
@@ -48,7 +50,9 @@ const BC_ADV_QUALITIES = [
   {id:'sus2',    tier:'adv', enSuffix:'sus2',        components:[{idx:0,semi:0},{idx:4,semi:2},{idx:2,semi:7}]},
   {id:'sus4',    tier:'adv', enSuffix:'sus4',        components:[{idx:0,semi:0},{idx:5,semi:5},{idx:2,semi:7}]},
   {id:'dom7sus4',tier:'adv', enSuffix:'7sus4',       components:[{idx:0,semi:0},{idx:5,semi:5},{idx:2,semi:7},{idx:3,semi:10}]},
-  {id:'susb9',   tier:'adv', enSuffix:'sus4(b9)',    components:[{idx:0,semi:0},{idx:5,semi:5},{idx:3,semi:10},{idx:4,semi:1}]},
+  /* Septyma jest w akordzie, więc jest i w nazwie (bez niej "sus4(b9)"
+     brzmiało jak sus4 z dodaną b9, czyli inny akord — z kwintą, bez 7). */
+  {id:'susb9',   tier:'adv', enSuffix:'7sus4(b9)',    components:[{idx:0,semi:0},{idx:5,semi:5},{idx:3,semi:10},{idx:4,semi:1}]},
   {id:'sus4add9',tier:'adv', enSuffix:'sus4(add9)',  components:[{idx:0,semi:0},{idx:5,semi:5},{idx:2,semi:7},{idx:4,semi:2}]},
   {id:'alt',     tier:'adv', enSuffix:'7alt',        components:[{idx:0,semi:0},{idx:1,semi:4},{idx:3,semi:10},{idx:4,semi:1},{idx:5,semi:6},{idx:6,semi:8}]}
 ];
@@ -67,6 +71,21 @@ const BC_ADD_TENSIONS = [
 const BC_QUALITIES = BC_BASIC_QUALITIES.concat(BC_ADV_QUALITIES);
 const BC_QUALITIES_BY_ID = {};
 BC_QUALITIES.forEach(function(q){ BC_QUALITIES_BY_ID[q.id]=q; });
+
+/* "Odcisk" zestawu składników — żeby nie losować dostawki, która daje
+   dokładnie akord mający już własną nazwę (C7 + add9 to po prostu C9). */
+function bcComponentsSig(components){
+  return components.map(function(c){ return c.idx+':'+c.semi; }).sort().join(',');
+}
+const BC_QUALITY_SIGS = new Set(BC_QUALITIES.map(function(q){ return bcComponentsSig(q.components); }));
+/* Kwinta czysta jest w akordach opcjonalna, więc C7sus4 z dodaną b9 to
+   po prostu C7sus4(b9) — porównujemy też podpisy bez kwinty. */
+function bcSigNo5(components){ return bcComponentsSig(components.filter(function(c){ return !(c.idx===2 && c.semi===7); })); }
+const BC_QUALITY_SIGS_NO5 = new Set(BC_QUALITIES.map(function(q){ return bcSigNo5(q.components); }));
+function bcAddOnDuplicatesQuality(quality, addOn){
+  const comps = quality.components.concat([addOn]);
+  return BC_QUALITY_SIGS.has(bcComponentsSig(comps)) || BC_QUALITY_SIGS_NO5.has(bcSigNo5(comps));
+}
 
 /* ── Pisownia dźwięków (litera + znak chromatyczny → stem "cis"/"es"/"b"...) ── */
 function bcStem(letter, acc){
@@ -163,7 +182,9 @@ function bcRandomChord(){
     let addOn = null;
     if(bcDifficulty==='adv' && Math.random()<0.35){
       const usedIdx = quality.components.map(function(c){ return c.idx; });
-      const compatible = BC_ADD_TENSIONS.filter(function(t){ return usedIdx.indexOf(t.idx)<0; });
+      const compatible = BC_ADD_TENSIONS.filter(function(t){
+        return usedIdx.indexOf(t.idx)<0 && !bcAddOnDuplicatesQuality(quality, t);
+      });
       if(compatible.length) addOn = compatible[Math.floor(Math.random()*compatible.length)];
     }
     const components = addOn ? quality.components.concat([{idx:addOn.idx, semi:addOn.semi}]) : quality.components;
@@ -191,18 +212,17 @@ function bcRandomChord(){
   return {rootLetter:'C', rootAcc:'', quality:BC_BASIC_QUALITIES[0], addOn:null, slashBass:null, notes:bcBuildChord('C','',BC_BASIC_QUALITIES[0].components)};
 }
 
-/* Dla akordów podstawowych (dur/moll/zmniejszony/zwiększony) — pełne
-   polskie słowo, tak jak uczy się tego w szkole muzycznej. Dla
-   zaawansowanych — uniwersalny symbol jazzowy, różni się tylko zapis
-   prymy (cis/C#, h/B...); prymę "b" (h obniżone) celowo zostawiamy małą
-   literą nawet w pozycji "symbolu", żeby nie pomylić jej z angielskim B. */
+/* Pryma "durowa" wielką literą — także h obniżone: "B" (jak w "B-dur").
+   Mała litera oznacza po polsku moll, więc "b" zostaje tylko dla
+   akordów molowych (b-moll). */
 function bcNoteSymbolPL(note){
   const stem = bcStem(note.l, note.a);
-  return stem==='b' ? 'b' : stem.charAt(0).toUpperCase()+stem.slice(1);
+  return stem.charAt(0).toUpperCase()+stem.slice(1);
 }
 function bcNoteSymbolEN(note){
-  const accSym = note.a==='#' ? '#' : (note.a==='b' ? 'b' : '');
-  return BC_EN_LETTER[note.l]+accSym;
+  /* note.a to już angielski zapis znaku ('', '#', '##', 'b', 'bb') —
+     wcześniej podwójne znaki ginęły (Abdim7/Gbb wychodziło jako "/G"). */
+  return BC_EN_LETTER[note.l]+note.a;
 }
 function bcSlashSuffix(chordInfo, lang){
   if(!chordInfo.slashBass) return '';
@@ -226,7 +246,7 @@ function bcBasicFullName(chordInfo, lang){
     }
     /* Po polsku moll = mała litera prymy, bez "m" (np. "h(maj7)"). */
     const isMinor = bcIsMinorSuffix(q.enSuffix);
-    const symStem = (isMinor || stem==='b') ? stem : stem.charAt(0).toUpperCase()+stem.slice(1);
+    const symStem = isMinor ? stem : stem.charAt(0).toUpperCase()+stem.slice(1);
     const suffix = (isMinor ? q.enSuffix.slice(1) : q.enSuffix) + (chordInfo.addOn ? '('+chordInfo.addOn.label+')' : '');
     return symStem+suffix+slash;
   }
@@ -319,7 +339,9 @@ function bcChordLabelParts(chordInfo, lang, ascending){
   if(!bcUsesStack(chordInfo, lang)){
     return {root: bcBasicFullName(chordInfo, lang), text:'', stack:[]};
   }
-  const parsedBase = bcParseNumberTokens(q.stackSuffix || q.enSuffix);
+  /* plSuffix: gotowy polski zapis tam, gdzie nie da się go wyprowadzić
+     z angielskiego symbolu (dim7). */
+  const parsedBase = q.plSuffix ? {entries:[], remainder:q.plSuffix} : bcParseNumberTokens(q.stackSuffix || q.enSuffix);
   const entries = parsedBase.entries.slice();
   if(chordInfo.addOn) entries.push.apply(entries, bcParseNumberTokens(chordInfo.addOn.label).entries);
   let text = parsedBase.remainder;
@@ -366,19 +388,151 @@ function bcChordNameVariant(chordInfo, lang, ascending, plAscii){
   return s + bcSlashSuffix(chordInfo, lang);
 }
 
-function bcNormalizeNameAnswer(s){
-  return s.toLowerCase().replace(/[\s,()]+/g,'').replace(/add/g,'').replace(/♭/g,'b').replace(/♯/g,'#');
+/* Wielkość litery PRYMY (i basu po "/") ma znaczenie — po polsku "a7"
+   to a-moll z septymą, a "A7" to akord dominantowy. Wielkość pozostałych
+   liter nie ma znaczenia, z wyjątkiem samodzielnego "M" (CM7 = Cmaj7,
+   a Cm7 to moll). Spacje, przecinki, nawiasy, myślniki i "add" są
+   pomijane. */
+function bcNormalizeNameAnswer(s, keepAdd){
+  s = s.replace(/[\s,()\-]+/g,'');
+  if(!keepAdd) s = s.replace(/add/gi,'');
+  s = s.replace(/♭/g,'b').replace(/♯/g,'#');
+  let out = '';
+  for(let i=0;i<s.length;i++){
+    const ch = s[i];
+    const keep = i===0 || s[i-1]==='/' || (ch==='M' && s.substr(i+1,2).toLowerCase()!=='aj');
+    out += keep ? ch : ch.toLowerCase();
+  }
+  return out;
+}
+
+/* Popularne angielskie zamienniki zapisu (CM7/CΔ7, Cø7, C°7, C+, Cmin7). */
+function bcEnSynonyms(str){
+  const out = [str];
+  [[/m7b5/,'ø7'],[/m7b5/,'ø'],[/dim7/,'°7'],[/dim7/,'o7'],[/dim(?!7)/,'°'],[/dim(?!7)/,'o'],
+   [/aug/,'+'],[/maj/,'M'],[/maj/,'Δ'],[/^([A-H][#b]?)m(?!aj)/,'$1min']].forEach(function(r){
+    if(r[0].test(str)) out.push(str.replace(r[0], r[1]));
+  });
+  return out;
+}
+
+/* Wszystkie akceptowane zapisy nazwy jednego akordu. ci = porównanie bez
+   względu na wielkość liter (tylko polskie nazwy słowne: dur/moll/...,
+   gdzie jakość niesie słowo, a nie wielkość litery). */
+function bcNameVariantsOf(chord){
+  const ci = chord.quality.tier==='basic';
+  const v = [];
+  [false,true].forEach(function(asc){
+    v.push({s:bcChordNameVariant(chord,'pl',asc), ci:ci, lang:'pl'});
+    v.push({s:bcChordNameVariant(chord,'pl',asc,true), ci:ci, lang:'pl'});
+  });
+  /* Krótki polski zapis triad: moll = sama mała litera ("a", "fis"),
+     dur = wielka ("A", "Fis", "B" = b-dur) — tu wielkość litery ma
+     znaczenie, bo to ona odróżnia dur od moll. */
+  if(chord.quality.id==='min' || chord.quality.id==='maj'){
+    const stem = bcStem(chord.rootLetter, chord.rootAcc);
+    const sym = chord.quality.id==='min' ? stem : stem.charAt(0).toUpperCase()+stem.slice(1);
+    v.push({s:sym+bcSlashSuffix(chord,'pl'), ci:false, lang:'pl'});
+  }
+  bcEnSynonyms(bcBasicFullName(chord,'en')).forEach(function(s){ v.push({s:s, ci:false, lang:'en'}); });
+  return v;
+}
+
+function bcNoteSetKey(notes){ return notes.map(function(n){ return n.l+n.a; }).sort().join(','); }
+
+/* Te same (tak samo zapisane) dźwięki mogą mieć kilka poprawnych nazw —
+   np. c e g a to C6 albo Am7. W "Nazwij akord" dźwięki bywają wymieszane,
+   więc zaliczamy każdą nazwę akordu o identycznym zestawie dźwięków. Gdy
+   akord ma podany bas (slash), alternatywa musi mieć ten sam bas: albo
+   ten sam "/bas", albo prymę równą basowi. */
+/* Wszystkie akordy, jakie da się nazwać (21 prym × jakości × dostawki,
+   bez slasha) — liczone raz, potem z pamięci. */
+let bcAllCandidatesCache = null;
+function bcAllCandidates(){
+  if(bcAllCandidatesCache) return bcAllCandidatesCache;
+  const out = [];
+  const addOns = [null].concat(BC_ADD_TENSIONS);
+  BC_LETTERS.forEach(function(l){ ['','#','b'].forEach(function(a){
+    BC_QUALITIES.forEach(function(q){ addOns.forEach(function(ad){
+      if(ad && (q.tier==='basic' || q.components.some(function(c){ return c.idx===ad.idx; }) || bcAddOnDuplicatesQuality(q, ad))) return;
+      const notes = bcBuildChord(l, a, ad ? q.components.concat([ad]) : q.components);
+      if(!notes) return;
+      out.push({rootLetter:l, rootAcc:a, quality:q, addOn:ad, slashBass:null, notes:notes, setKey:bcNoteSetKey(notes)});
+    }); });
+  }); });
+  bcAllCandidatesCache = out;
+  return out;
+}
+
+function bcEquivalentChords(chord){
+  const target = bcNoteSetKey(chord.notes);
+  const bass = chord.slashBass ? chord.slashBass.note : null;
+  const out = [chord];
+  bcAllCandidates().forEach(function(cand){
+    if(!bass){ if(cand.setKey===target) out.push(cand); return; }
+    if(cand.rootLetter===bass.l && cand.rootAcc===bass.a){ if(cand.setKey===target) out.push(cand); return; }
+    const inChord = cand.notes.some(function(n){ return n.l===bass.l && n.a===bass.a; });
+    const withBass = inChord ? cand.notes : cand.notes.concat([bass]);
+    if(bcNoteSetKey(withBass)===target){
+      out.push({rootLetter:cand.rootLetter, rootAcc:cand.rootAcc, quality:cand.quality, addOn:cand.addOn, slashBass:{note:bass, foreign:!inChord}, notes:withBass});
+    }
+  });
+  return out;
+}
+
+/* Rozpoznaje wpisaną nazwę akordu (po polsku albo po angielsku, z
+   ewentualnym "/bas") — do przycisku "Odtwórz wpisaną nazwę". */
+function bcParseNoteSymbol(s, lang){
+  for(let i=0;i<BC_LETTERS.length;i++){
+    const l = BC_LETTERS[i];
+    for(const a of ['','#','b','##','bb']){
+      const sym = lang==='pl' ? bcStem(l,a) : bcEnglishStem(l,a);
+      if(sym===s.toLowerCase()) return {l:l, a:a};
+    }
+  }
+  return null;
+}
+function bcParseChordName(raw){
+  const slashAt = raw.lastIndexOf('/');
+  const basePart = slashAt>=0 ? raw.slice(0, slashAt) : raw;
+  const bassPart = slashAt>=0 ? raw.slice(slashAt+1).trim() : '';
+  if(!bcNormalizeNameAnswer(basePart)) return null;
+  const cands = bcAllCandidates();
+  /* Niejednoznaczne zapisy (np. "B": po polsku b-dur, po angielsku
+     H-dur) czytamy najpierw w notacji wybranej w aplikacji; najpierw
+     też dokładnie (z "add"), dopiero potem luźniej (bez "add"). */
+  const langOrder = bcNameLang==='en' ? ['en','pl'] : ['pl','en'];
+  for(let pass=0;pass<4;pass++){
+  const keepAdd = pass<2;
+  const cleaned = bcNormalizeNameAnswer(basePart, keepAdd);
+  for(let i=0;i<cands.length;i++){
+    const vars = bcNameVariantsOf(cands[i]);
+    for(let j=0;j<vars.length;j++){
+      if(vars[j].lang!==langOrder[pass%2]) continue;
+      const norm = bcNormalizeNameAnswer(vars[j].s, keepAdd);
+      if(vars[j].ci ? norm.toLowerCase()===cleaned.toLowerCase() : norm===cleaned){
+        const chord = cands[i];
+        if(!bassPart) return chord;
+        const bass = bcParseNoteSymbol(bassPart, vars[j].lang) || bcParseNoteSymbol(bassPart, vars[j].lang==='pl' ? 'en' : 'pl');
+        if(!bass) return chord;
+        const inChord = chord.notes.some(function(n){ return n.l===bass.l && n.a===bass.a; });
+        return Object.assign({}, chord, {slashBass:{note:bass, foreign:!inChord}, notes: inChord ? chord.notes : chord.notes.concat([bass])});
+      }
+    }
+  }
+  }
+  return null;
 }
 
 function bcNameAnswerAccepted(raw, chordInfo){
   const cleaned = bcNormalizeNameAnswer(raw);
   if(!cleaned) return false;
-  const variants = [
-    bcChordNameVariant(chordInfo,'pl',false), bcChordNameVariant(chordInfo,'pl',true),
-    bcChordNameVariant(chordInfo,'pl',false,true), bcChordNameVariant(chordInfo,'pl',true,true),
-    bcChordNameVariant(chordInfo,'en',false), bcChordNameVariant(chordInfo,'en',true)
-  ].map(bcNormalizeNameAnswer);
-  return variants.indexOf(cleaned) >= 0;
+  return bcEquivalentChords(chordInfo).some(function(eq){
+    return bcNameVariantsOf(eq).some(function(v){
+      const norm = bcNormalizeNameAnswer(v.s);
+      return v.ci ? norm.toLowerCase()===cleaned.toLowerCase() : norm===cleaned;
+    });
+  });
 }
 
 function bcAccGlyph(acc){ return acc==='#' ? '♯' : (acc==='b' ? '♭' : ''); }
@@ -412,7 +566,7 @@ function bcUnescapeHtml(s){
 /* ── Parser odpowiedzi wpisywanej (zawsze polskie nazwy dźwięków,
    niezależnie od języka wyświetlanej nazwy akordu) ── */
 const BC_CLEAN_RE = /[\s,;.\-–—/\\|()]+/g;
-function bcCleanInput(raw){ return raw.toLowerCase().replace(BC_CLEAN_RE,''); }
+function bcCleanInput(raw){ return raw.replace(/♯/g,'#').replace(/♭/g,'b').toLowerCase().replace(BC_CLEAN_RE,''); }
 
 function bcTokenCandidates(letter){
   const lower = letter.toLowerCase();
@@ -491,7 +645,12 @@ const BC_ALT_OPTIONAL = [
 function bcAltVariants(chord){
   const req = bcBuildChord(chord.rootLetter, chord.rootAcc, BC_ALT_REQUIRED);
   if(!req) return [chord.notes];
-  if(chord.slashBass && chord.slashBass.foreign) req.push(chord.slashBass.note);
+  /* Bas spod "/" musi być w każdej wersji — także gdy to jedna z
+     alteracji (np. A7alt/B: b9 obowiązkowa, reszta dowolna). */
+  if(chord.slashBass){
+    const b = chord.slashBass.note;
+    if(!req.some(function(n){ return bcPc(n.l,n.a)===bcPc(b.l,b.a); })) req.push(b);
+  }
   const opts = BC_ALT_OPTIONAL.map(function(c){ const n = bcBuildChord(chord.rootLetter, chord.rootAcc, [c]); return n ? n[0] : null; });
   const out = [];
   for(let mask=1; mask<(1<<opts.length); mask++){
@@ -541,17 +700,18 @@ function bcAnswerMatchesTarget(cleaned, targetNotes){
    klawiszy), żeby ta sama logika obsłużyła zarówno "1 oktawę" (C–H),
    jak i szerszy zakres "f–f²" (2 oktawy). */
 const BC_WHITE_STEP = {C:2,D:2,E:1,F:2,G:2,A:2,H:1}; /* półtonów do następnego białego */
-function bcBuildKeyboardLayout(startLetter, numWhiteKeys){
+function bcBuildKeyboardLayout(startLetter, numWhiteKeys, startMidi){
   const whites = [], blacks = [];
   let letterIdx = BC_LETTERS.indexOf(startLetter);
   let pc = BC_LETTER_PC[startLetter];
+  const midiOffset = startMidi - pc;
   for(let i=0;i<numWhiteKeys;i++){
     const letter = BC_LETTERS[letterIdx%7];
-    whites.push({pc: ((pc%12)+12)%12, l:letter});
+    whites.push({pc: ((pc%12)+12)%12, l:letter, midi: midiOffset+pc});
     const step = BC_WHITE_STEP[letter];
     if(step===2 && i<numWhiteKeys-1){
       const nextLetter = BC_LETTERS[(letterIdx+1)%7];
-      blacks.push({pc: ((pc+1)%12+12)%12, afterWhiteIdx:i, sharpOf:[letter,'#'], flatOf:[nextLetter,'b']});
+      blacks.push({pc: ((pc+1)%12+12)%12, midi: midiOffset+pc+1, afterWhiteIdx:i, sharpOf:[letter,'#'], flatOf:[nextLetter,'b']});
     }
     pc += step;
     letterIdx++;
@@ -559,8 +719,8 @@ function bcBuildKeyboardLayout(startLetter, numWhiteKeys){
   return {whites:whites, blacks:blacks};
 }
 const BC_KB_LAYOUTS = {
-  oneOct: bcBuildKeyboardLayout('C', 7),
-  wide:   bcBuildKeyboardLayout('F', 15) /* f małe .. f² */
+  oneOct: bcBuildKeyboardLayout('C', 7, 60),  /* c¹ .. h¹ */
+  wide:   bcBuildKeyboardLayout('F', 15, 53) /* f małe .. f² */
 };
 
 let bcCurrent = null;
@@ -578,7 +738,10 @@ function bcSetKeyboardSize(size){
   bcRenderPiano();
 }
 
-function bcToggleKey(pc){
+function bcToggleKey(pc, midi){
+  /* Każde kliknięcie klawisza daje dźwięk — także po odpowiedzi, żeby
+     można było sobie "przegrać" pokazany akord. */
+  if(typeof midi==='number') bcPlayMidis([midi], 0.7, 0);
   if(bcCurrent && bcCurrent.answered) return;
   if(bcSelectedPcs.has(pc)) bcSelectedPcs.delete(pc); else bcSelectedPcs.add(pc);
   bcRenderPiano();
@@ -602,13 +765,13 @@ function bcRenderPiano(){
     const x = idx*(wkW+wkGap);
     const cls = bcKeyClass(w.pc, targetPcs, answered);
     const lbl = showWhiteLbl ? '<span class="bc-key-lbl">'+w.l+'</span>' : '';
-    html += '<div class="bc-key bc-white'+cls+'" style="left:'+x+'px;width:'+wkW+'px;" onclick="bcToggleKey('+w.pc+')">'+lbl+'</div>';
+    html += '<div class="bc-key bc-white'+cls+'" style="left:'+x+'px;width:'+wkW+'px;" onclick="bcToggleKey('+w.pc+','+w.midi+')">'+lbl+'</div>';
   });
   layout.blacks.forEach(function(b){
     const whiteX = b.afterWhiteIdx*(wkW+wkGap);
     const x = whiteX + wkW - bkW/2;
     const cls = bcKeyClass(b.pc, targetPcs, answered);
-    html += '<div class="bc-key bc-black'+cls+'" style="left:'+x+'px;width:'+bkW+'px;" onclick="bcToggleKey('+b.pc+')"></div>';
+    html += '<div class="bc-key bc-black'+cls+'" style="left:'+x+'px;width:'+bkW+'px;" onclick="bcToggleKey('+b.pc+','+b.midi+')"></div>';
   });
   html += '</div>';
   document.getElementById('bcPianoKeys').innerHTML = html;
@@ -652,15 +815,11 @@ function bcCheckPiano(){
   document.getElementById('bcNextBtn').style.display = 'inline-block';
 }
 
-/* ── Wpisywanie z klawiatury (zawsze po polsku) ── */
-function bcFlatSuffix(letter, level){
-  const lower = letter.toLowerCase();
-  if(letter==='H') return level===1 ? 'b' : 'heses';
-  if(letter==='E') return level===1 ? 'es' : 'eses';
-  if(letter==='A') return level===1 ? 'as' : 'asas';
-  return level===1 ? lower+'es' : lower+'eses';
-}
-
+/* ── Wpisywanie z klawiatury (zawsze po polsku) ──
+   bcLastAccLevel: -2..2 (bemole ujemne, krzyżyki dodatnie). ♯ i ♭
+   przesuwają ostatnio wpisany dźwięk o pół tonu i przepisują go od nowa
+   (c → cis → cisis, a ♭ po ♯ wraca: cis → c). */
+const BC_ACC_BY_LEVEL = {'-2':'bb','-1':'b','0':'','1':'#','2':'##'};
 function bcKbLetter(letter){
   const input = document.getElementById('bcTypedInput');
   input.value += letter.toLowerCase();
@@ -668,21 +827,19 @@ function bcKbLetter(letter){
   bcLastAccLevel = 0;
   input.focus();
 }
-function bcKbSharp(){
+function bcKbShiftAcc(delta){
   const input = document.getElementById('bcTypedInput');
-  input.value += 'is';
-  if(bcLastTypedLetter && bcLastAccLevel<2) bcLastAccLevel++;
+  if(!bcLastTypedLetter){ input.value += delta>0 ? 'is' : 'es'; input.focus(); return; }
+  const next = Math.max(-2, Math.min(2, bcLastAccLevel+delta));
+  if(next!==bcLastAccLevel){
+    const cur = bcStem(bcLastTypedLetter, BC_ACC_BY_LEVEL[String(bcLastAccLevel)]);
+    input.value = input.value.slice(0, -cur.length) + bcStem(bcLastTypedLetter, BC_ACC_BY_LEVEL[String(next)]);
+    bcLastAccLevel = next;
+  }
   input.focus();
 }
-function bcKbFlat(){
-  const input = document.getElementById('bcTypedInput');
-  if(!bcLastTypedLetter || bcLastAccLevel>=2){ input.value += 'es'; input.focus(); return; }
-  const L = bcLastTypedLetter;
-  const removeLen = bcLastAccLevel===0 ? 1 : bcFlatSuffix(L,1).length;
-  input.value = input.value.slice(0, -removeLen) + bcFlatSuffix(L, bcLastAccLevel+1);
-  bcLastAccLevel++;
-  input.focus();
-}
+function bcKbSharp(){ bcKbShiftAcc(1); }
+function bcKbFlat(){ bcKbShiftAcc(-1); }
 function bcKbInsert(text){
   const input = document.getElementById('bcTypedInput');
   input.value += text;
@@ -715,6 +872,10 @@ function bcRenderLetterKb(){
     '<button type="button" class="bc-kb-btn" onclick="bcKbClear()">Wyczyść</button>'+
     '</div>';
   document.getElementById('bcLetterKb').innerHTML = html;
+  /* Ręczne pisanie w polu kasuje "pamięć" ostatniej litery, żeby ♯/♭ nie
+     przepisały czegoś, co użytkownik sam zmienił. */
+  const input = document.getElementById('bcTypedInput');
+  if(input) input.oninput = function(){ bcLastTypedLetter = null; bcLastAccLevel = 0; };
 }
 
 function bcCheckTypedAnswer(){
@@ -737,6 +898,151 @@ function bcCheckTypedAnswer(){
   fb.className = 'gc-feedback ' + (isRight ? 'gc-ok' : 'gc-bad');
   bcRenderScore();
   document.getElementById('bcNextBtn').style.display = 'inline-block';
+}
+
+/* ── Odtwarzanie dźwięku ──
+   Akord układamy "od dołu do góry" w kolejności składników: pryma w
+   oktawie małej (c–h), każdy kolejny dźwięk na najbliższej wyższej
+   wysokości (więc 9, 11, 13 lądują nad septymą, jak w prawdziwym
+   układzie rozległym). Bas ze slasha — pod prymą. */
+function bcMidiToFreq(m){ return 440*Math.pow(2,(m-69)/12); }
+function bcVoiceNotes(notes, bassNote){
+  const midis = [];
+  let prev = null;
+  notes.forEach(function(n){
+    const pc = bcPc(n.l,n.a);
+    let m;
+    if(prev===null) m = 48+pc;
+    else { m = prev + (((pc-prev)%12)+12)%12; if(m===prev) m += 12; }
+    midis.push(m); prev = m;
+  });
+  if(bassNote && midis.length){
+    const bpc = bcPc(bassNote.l, bassNote.a);
+    const down = (((midis[0]-bpc)%12)+12)%12 || 12;
+    midis.unshift(midis[0]-down);
+  }
+  return midis;
+}
+/* stagger: odstęp między kolejnymi dźwiękami (lekkie "arpeggio" na
+   początku, potem wszystko brzmi razem). */
+function bcPlayMidis(midis, dur, stagger){
+  if(!midis.length || typeof getACtx!=='function') return;
+  const ac = getACtx();
+  if(ac.state==='suspended' && ac.resume) ac.resume();
+  const now = ac.currentTime + 0.02;
+  const tune = (typeof micTuneSteps!=='undefined') ? micTuneSteps : 0;
+  const vol = 0.32/Math.sqrt(midis.length);
+  const st = (typeof stagger==='number') ? stagger : 0.07;
+  midis.forEach(function(m, i){
+    const t0 = now + i*st;
+    const end = now + (midis.length-1)*st + dur;
+    const osc = ac.createOscillator(), gain = ac.createGain();
+    osc.type = 'triangle';
+    osc.frequency.value = bcMidiToFreq(m)*Math.pow(2, tune/12);
+    gain.gain.setValueAtTime(0, t0);
+    gain.gain.linearRampToValueAtTime(vol, t0+0.02);
+    gain.gain.setValueAtTime(vol, end-0.12);
+    gain.gain.linearRampToValueAtTime(0, end);
+    osc.connect(gain); gain.connect(ac.destination);
+    osc.start(t0); osc.stop(end+0.01);
+  });
+}
+function bcPlayChordInfo(chord){
+  if(!chord) return;
+  /* Po odpowiedzi na alt gramy ten wariant, który uczeń trafił. */
+  const notes = chord.matchedNotes || chord.notes;
+  const sb = chord.slashBass;
+  const upper = (sb && sb.foreign)
+    ? notes.filter(function(n){ return !(n.l===sb.note.l && n.a===sb.note.a); })
+    : notes;
+  bcPlayMidis(bcVoiceNotes(upper, sb ? sb.note : null), 1.6);
+}
+function bcPlayCurrent(){ bcPlayChordInfo(bcCurrent); }
+function bcPlaySelected(){
+  const pcs = Array.from(bcSelectedPcs).sort(function(a,b){ return a-b; });
+  bcSetPlayHint('bcPianoPlayHint', pcs.length ? '' : 'Najpierw zaznacz klawisze.');
+  bcPlayMidis(pcs.map(function(pc){ return 60+pc; }), 1.4);
+}
+function bcSetPlayHint(id, text){
+  const el = document.getElementById(id);
+  if(el) el.textContent = text;
+}
+/* Wpisane dźwięki — po polsku (cis, es, b) albo po angielsku (c#, eb,
+   bb). Gdy wpis pasuje do aktualnego akordu, bierzemy dokładnie tę
+   pisownię (rozbiór bez zgadywania); inaczej zgadujemy zapis: ten,
+   który zostawia mniej nierozpoznanych znaków. */
+function bcTokenizeEnglish(cleaned){
+  const notes = [], bad = [];
+  let i = 0;
+  while(i < cleaned.length){
+    const m = /^([a-g])(##|#|bb|b)?/.exec(cleaned.slice(i));
+    if(m){
+      const l = m[1]==='b' ? 'H' : m[1].toUpperCase();
+      notes.push({l:l, a:m[2]||''});
+      i += m[0].length;
+    } else { bad.push(cleaned[i]); i += 1; }
+  }
+  return {notes:notes, bad:bad};
+}
+function bcParseTypedNotes(raw){
+  const cleaned = bcCleanInput(raw);
+  if(!cleaned) return {notes:[], bad:[]};
+  if(bcCurrent){
+    const variants = bcAcceptedVariants(bcCurrent);
+    for(let i=0;i<variants.length;i++){
+      if(bcAnswerMatchesTarget(cleaned, variants[i])) return {notes:bcOrderAsTyped(cleaned, variants[i]), bad:[]};
+    }
+  }
+  /* Spacje/przecinki rozdzielają dźwięki — rozbieramy każdy kawałek
+     osobno, żeby "c es g" nie zlało się w "ces g". */
+  const chunks = raw.replace(/♯/g,'#').replace(/♭/g,'b').toLowerCase().split(BC_CLEAN_RE).filter(Boolean);
+  function byChunks(fn){
+    const out = {notes:[], bad:[]};
+    chunks.forEach(function(c){ const r = fn(c); out.notes = out.notes.concat(r.notes); out.bad = out.bad.concat(r.bad); });
+    return out;
+  }
+  const pl = byChunks(bcTokenize), en = byChunks(bcTokenizeEnglish);
+  if(pl.bad.length!==en.bad.length) return pl.bad.length<en.bad.length ? pl : en;
+  if(cleaned.indexOf('#')>=0) return en;
+  if(/is|es|as/.test(cleaned)) return pl;
+  return bcNameLang==='en' ? en : pl;
+}
+/* Kolejność dźwięków taka, jak w wpisie (dla brzmienia: pierwszy wpisany
+   na dole). */
+function bcOrderAsTyped(cleaned, notes){
+  const sets = [notes.map(function(n){ return bcStem(n.l,n.a); }), notes.map(function(n){ return bcEnglishStem(n.l,n.a); })];
+  for(let s=0;s<sets.length;s++){
+    const toks = sets[s], used = toks.map(function(){ return false; }), order = [];
+    const ok = (function go(pos){
+      if(pos===cleaned.length) return order.length===toks.length;
+      for(let i=0;i<toks.length;i++){
+        if(!used[i] && cleaned.startsWith(toks[i], pos)){
+          used[i] = true; order.push(i);
+          if(go(pos+toks[i].length)) return true;
+          used[i] = false; order.pop();
+        }
+      }
+      return false;
+    })(0);
+    if(ok) return order.map(function(i){ return notes[i]; });
+  }
+  return notes;
+}
+function bcPlayTyped(){
+  const parsed = bcParseTypedNotes(document.getElementById('bcTypedInput').value);
+  let hint = '';
+  if(!parsed.notes.length) hint = 'Najpierw wpisz dźwięki.';
+  else if(parsed.bad.length) hint = 'Pominięto nierozpoznane znaki: "'+parsed.bad.join('')+'"';
+  bcSetPlayHint('bcTypedPlayHint', hint);
+  bcPlayMidis(bcVoiceNotes(parsed.notes, null), 1.6);
+}
+function bcPlayTypedName(){
+  const raw = document.getElementById('bcNameTypedInput').value;
+  if(!raw.trim()){ bcSetPlayHint('bcNameTypedPlayHint', 'Najpierw wpisz nazwę akordu.'); return; }
+  const chord = bcParseChordName(raw);
+  if(!chord){ bcSetPlayHint('bcNameTypedPlayHint', 'Nie rozpoznaję tej nazwy akordu — sprawdź zapis.'); return; }
+  bcSetPlayHint('bcNameTypedPlayHint', '♪ '+chord.notes.map(function(n){ return bcStem(n.l,n.a); }).join(' '));
+  bcPlayChordInfo(chord);
 }
 
 function bcRenderScore(){
@@ -772,8 +1078,12 @@ function bcShuffle(arr){
   for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const t=a[i]; a[i]=a[j]; a[j]=t; }
   return a;
 }
+function bcPcSetKey(notes){
+  return notes.map(function(n){ return bcPc(n.l,n.a); }).sort(function(a,b){ return a-b; }).join(',');
+}
 function bcGenerateNameOptions(correct){
   const used = new Set([bcChordKey(correct)]);
+  const correctPcs = bcPcSetKey(correct.notes);
   const options = [correct];
   let guard = 0;
   while(options.length<4 && guard<300){
@@ -781,6 +1091,9 @@ function bcGenerateNameOptions(correct){
     const cand = bcRandomChord();
     const key = bcChordKey(cand);
     if(used.has(key)) continue;
+    /* Odrzucamy opcję brzmiącą tak samo jak poprawna (np. C6 przy Am7) —
+       inaczej "błędna" odpowiedź też byłaby poprawną nazwą tych dźwięków. */
+    if(bcPcSetKey(cand.notes)===correctPcs) continue;
     used.add(key);
     options.push(cand);
   }
@@ -800,7 +1113,10 @@ function bcRenderNameChord(){
      trzeba samemu dociec, który dźwięk jest prymą. */
   bcGivenNotesShuffled = bcDifficulty==='basic' ? bcCurrent.notes.slice() : bcShuffle(bcCurrent.notes);
   const given = document.getElementById('bcGivenNotes');
-  if(given) given.textContent = bcGivenNotesShuffled.map(function(n){ return bcStem(n.l,n.a); }).join(' ');
+  /* Przy akordzie ze slashem trzeba wiedzieć, co jest w basie — inaczej
+     "/bas" byłby nie do odgadnięcia. */
+  const bassInfo = bcCurrent.slashBass ? ' (w basie: '+bcStem(bcCurrent.slashBass.note.l, bcCurrent.slashBass.note.a)+')' : '';
+  if(given) given.textContent = bcGivenNotesShuffled.map(function(n){ return bcStem(n.l,n.a); }).join(' ') + bassInfo;
   if(bcNameAnswerMode==='choice'){
     bcNameOptions = bcGenerateNameOptions(bcCurrent);
     bcRenderNameChordLabels();
@@ -891,6 +1207,7 @@ function bcNewChord(){
   bcCurrent.answered = false;
   bcSelectedPcs = new Set();
   bcLastTypedLetter = null; bcLastAccLevel = 0;
+  ['bcPianoPlayHint','bcTypedPlayHint','bcNameTypedPlayHint'].forEach(function(id){ bcSetPlayHint(id, ''); });
   document.getElementById('bcNextBtn').style.display = 'none';
   if(bcTaskMode==='nameChord'){
     bcRenderNameChord();
