@@ -528,7 +528,7 @@
   </div>
 
   <div class="bc-answer-wrap" id="bcNameChordWrap" style="display:none;">
-    <p class="bc-typed-hint">Appka podaje dźwięki akordu — nazwami albo na pięciolinii (w Trudnym poziomie: po kolei, w losowej kolejności). Rozpoznaj akord i podpisz go: wybierz albo wpisz nazwę.</p>
+    <p class="bc-typed-hint">Appka podaje dźwięki akordu — nazwami (w Trudnym poziomie w losowej kolejności) albo jako akord na pięciolinii. Rozpoznaj akord i podpisz go: wybierz albo wpisz nazwę.</p>
     <div class="tonacje-ctrl-group">
       <span class="tonacje-ctrl-label">Dźwięki pokazane jako</span>
       <div class="tonacje-btn-row" id="bcGivenDisplayRow">
@@ -545,8 +545,9 @@
     </div>
 
     <div class="bc-answer-wrap" id="bcNameTypedWrap" style="display:none;">
-      <p class="bc-typed-hint">Wpisz nazwę akordu — po polsku albo po angielsku, np. „Es7#9b13” (nawiasy, spacje i wielkość liter nie mają znaczenia).</p>
-      <input type="text" id="bcNameTypedInput" class="bc-typed-input" placeholder="np. Es7#9b13" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <p class="bc-typed-hint">Wpisz nazwę akordu — po polsku (np. „Es13&gt;9&lt;7”: cyfry ze stosu po kolei, &lt; podwyższa, &gt; obniża; wielka litera = dur, mała = moll) albo po angielsku (np. „Eb7#9b13”). Spacje i nawiasy nie mają znaczenia.</p>
+      <input type="text" id="bcNameTypedInput" class="bc-typed-input" placeholder="np. Es13>9<7" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <div class="bc-letter-kb" id="bcNameKb"></div>
       <div class="bc-btn-row">
         <button type="button" class="play-btn" onclick="bcPlayTypedName()">▶ Odtwórz wpisaną nazwę</button>
         <button type="button" class="tonacje-opt-btn bc-check-btn" onclick="bcCheckNameTypedAnswer()">Sprawdź</button>
