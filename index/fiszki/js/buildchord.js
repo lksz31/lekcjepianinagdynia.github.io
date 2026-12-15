@@ -19,7 +19,7 @@ const BC_EN_LETTER = {C:'C',D:'D',E:'E',F:'F',G:'G',A:'A',H:'B'};
    mod 12, więc np. nona = taki sam offset jak sekunda). Litera dla idx
    wychodzi zawsze inna (0..6 to pełny, jednorazowy obieg 7 liter). */
 const BC_BASIC_QUALITIES = [
-  {id:'maj', tier:'basic', components:[{idx:0,semi:0},{idx:1,semi:4},{idx:2,semi:7}], plWord:'dur',          enSuffix:'maj'},
+  {id:'maj', tier:'basic', components:[{idx:0,semi:0},{idx:1,semi:4},{idx:2,semi:7}], plWord:'dur',          enSuffix:''},
   {id:'min', tier:'basic', components:[{idx:0,semi:0},{idx:1,semi:3},{idx:2,semi:7}], plWord:'moll',         enSuffix:'m'},
   {id:'dim', tier:'basic', components:[{idx:0,semi:0},{idx:1,semi:3},{idx:2,semi:6}], plWord:'zmniejszony',  enSuffix:'dim'},
   {id:'aug', tier:'basic', components:[{idx:0,semi:0},{idx:1,semi:4},{idx:2,semi:8}], plWord:'zwiększony',   enSuffix:'aug'}
