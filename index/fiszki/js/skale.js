@@ -601,12 +601,115 @@ function skCardHTML(scale){
     '</div>'+
     chordsTable+
     '<div class="sk-info">'+info+'</div>'+
+    skUsageHTML(scale, notes)+
   '</div>';
 }
 
 function skEnTonic(){
   const t = skTonic;
   return BC_EN_LETTER[t[0]]+(t[1]==='#'?'♯':(t[1]==='b'?'♭':''));
+}
+
+/* ── "Jak wykorzystać tę skalę" — praktyczne opracowanie ──
+   Nad jakim akordem ją grać (z odsłuchem: akord trzymany + skala),
+   skąd ją wziąć w zwykłej tonacji (dla modów), który dźwięk ją
+   charakteryzuje, ćwiczenia (tercje, motyw) i wskazówki do improwizacji. */
+function skBackingChord(scale, notes){
+  if(scale.chord && BC_QUALITIES_BY_ID[scale.chord]){
+    const cn = bcBuildChord(notes[0].l, notes[0].a, BC_QUALITIES_BY_ID[scale.chord].components);
+    if(cn) return cn;
+  }
+  if(notes.length===7) return [0,2,4,6].map(function(k){ return notes[k]; });
+  return [notes[0]];
+}
+function skCharDegrees(scale){
+  const cmp = skCompare(scale);
+  return cmp ? cmp.diffs.map(function(d){ return d.deg; }) : [];
+}
+function skMotifDegrees(scale, n){
+  if(n===7){
+    const ch = skCharDegrees(scale);
+    const c = ch.length ? ch[ch.length-1] : 2;
+    return [0,2,4,c+(c<4?7:0),4,2,1,0];
+  }
+  const up = []; for(let i=0;i<Math.min(n,5);i++) up.push(i);
+  const down = up.slice(0,-1).reverse();
+  return up.concat(down);
+}
+function skThirdsDegrees(n){
+  const out = [];
+  for(let i=0;i<n;i++){ out.push(i, i+2); }
+  out.push(n);
+  return out;
+}
+function skUsageHTML(scale, notes){
+  const id = scale.id;
+  const tonic = skNoteName(notes[0]);
+  const backing = skBackingChord(scale, notes);
+  const backingInfo = skFindChord(backing[0], backing);
+  const backingLbl = backingInfo ? bcRenderLabelHTML(backingInfo,'pl') : backing.map(skNoteName).join('–');
+  const items = [];
+  items.push('<li><b>Posłuchaj koloru.</b> Lewa ręka trzyma akord <span class="sk-chord-lbl sk-inline">'+backingLbl+'</span> ('+backing.map(skNoteName).join(' ')+'), prawa gra skalę. '+
+    '<button type="button" class="play-btn sk-play-small" onclick="skPlayOverChord(\''+id+'\',\'scale\')">▶ Akord + skala</button></li>');
+  /* Mody: skąd je wziąć w zwykłej tonacji */
+  const o = scale.origin;
+  if(o.type==='mode' && o.degree>0){
+    const par = SK_PARENTS[o.parent];
+    const parentLetter = BC_LETTERS[(BC_LETTERS.indexOf(notes[0].l)-o.degree+7)%7];
+    const parentRoot = bcSpellNote(parentLetter, (bcPc(notes[0].l, notes[0].a)-par.semis[o.degree]+12)%12);
+    if(parentRoot){
+      const parentName = par.name(skNoteName(parentRoot));
+      items.push('<li><b>Skąd ją wziąć?</b> To te same dźwięki co '+parentName+'. Gdy grasz utwór w '+parentName+', a harmonia zatrzymuje się na akordzie z <b>'+(o.degree+1)+'. stopnia</b> ('+tonic+'), te same dźwięki grane „od '+tonic+'” to właśnie '+skCap(tonic)+' '+scale.name+' — nie musisz uczyć się nowych dźwięków, tylko innego „środka ciężkości”.'+
+        (o.parent==='dur' && o.degree===1 ? ' Klasyczny przykład: kadencja II–V–I — na II gra się dorycką, na V miksolidyjską, na I jońską.' : '')+'</li>');
+    }
+  }
+  /* Dźwięk charakterystyczny */
+  const ch = skCharDegrees(scale);
+  if(ch.length){
+    items.push('<li><b>Podkreślaj dźwięk charakterystyczny:</b> '+ch.map(function(d){ return '<b>'+skNoteName(notes[d])+'</b> ('+(d+1)+'. stopień)'; }).join(', ')+
+      ' — to on odróżnia tę skalę od zwykłego '+(skCompare(scale).isMajor ? 'duru' : 'molla')+'. Zatrzymuj się na nim w melodii, zaczynaj od niego frazy; bez niego skala brzmi jak zwykły dur/moll.</li>');
+  } else if(scale.id==='blues'){
+    items.push('<li><b>Blue note</b> ('+skNoteName(notes[3])+') graj przejściowo — w drodze między '+skNoteName(notes[2])+' a '+skNoteName(notes[4])+', nie zatrzymuj się na niej długo.</li>');
+  } else if(o.type==='pattern'){
+    items.push('<li><b>Myśl wzorem, nie dźwiękami:</b> skala jest symetryczna, więc ten sam motyw przesunięty o '+(o.pattern.reduce(function(a,b){ return a+b; },0)/2)+' '+(o.pattern.reduce(function(a,b){ return a+b; },0)===2 ? 'ton' : 'tony')+' w górę dalej pasuje — to typowy chwyt w jazzie i u Messiaena.</li>');
+  } else if(o.type==='remove'){
+    items.push('<li><b>Bez obaw o „złe” dźwięki:</b> w pentatonice nie ma półtonów, więc każdy dźwięk pasuje do akordu. Zacznij improwizację od samych tych dźwięków, w dowolnej kolejności i rytmie.</li>');
+  }
+  items.push('<li><b>Ćwiczenie 1 — w górę i w dół</b> z palcowaniem powyżej, najpierw każdą ręką osobno, potem razem; zacznij wolno (suwak tempa), równo jak metronom.</li>');
+  const thirdsTxt = skThirdsDegrees(Math.min(notes.length,7)).slice(0,8).map(function(d){ return skNoteName(notes[d%notes.length]); });
+  items.push('<li><b>Ćwiczenie 2 — tercjami:</b> '+thirdsTxt.slice(0,2).join('–')+', '+thirdsTxt.slice(2,4).join('–')+', '+thirdsTxt.slice(4,6).join('–')+'… — uczy „widzieć” akordy w skali. '+
+    '<button type="button" class="play-btn sk-play-small" onclick="skPlayExercise(\''+id+'\',\'thirds\')">▶ Posłuchaj</button></li>');
+  items.push('<li><b>Ćwiczenie 3 — motyw:</b> krótka fraza oparta na dźwiękach skali'+(ch.length ? ' z dźwiękiem charakterystycznym' : '')+', zagrana na tle akordu. Powtórz ją, potem zmieniaj rytm i kolejność dźwięków. '+
+    '<button type="button" class="play-btn sk-play-small" onclick="skPlayExercise(\''+id+'\',\'motif\')">▶ Motyw na tle akordu</button></li>');
+  items.push('<li><b>Improwizacja:</b> lewa ręka powtarza akord (albo sam bas '+tonic+'), prawa improwizuje dźwiękami skali. Zaczynaj i kończ frazy na '+tonic+' albo na dźwiękach akordu; dźwięki spoza akordu traktuj jak „przejścia”.</li>');
+  return '<details class="sk-details sk-usage"><summary>Jak wykorzystać tę skalę — ćwiczenia i wskazówki</summary>'+
+    '<ol class="sk-usage-list">'+items.join('')+'</ol>'+
+    '<div class="ton-staff-wrap sk-ex-staff" id="sk-ex-'+id+'"></div></details>';
+}
+function skPlayOverChord(id, kind){
+  const s = SK_BY_ID[id];
+  const notes = skScaleNotes(id);
+  if(!s || !notes) return;
+  const backing = skBackingChord(s, notes);
+  const len = skOctaves*notes.length+1;
+  bcPlayMidis(bcVoiceNotes(backing, null).map(function(m){ return m-12; }), len*skTempo/1000+0.8, 0.02);
+  setTimeout(function(){ skPlayScale(id); }, 350);
+}
+function skPlayExercise(id, kind){
+  const s = SK_BY_ID[id];
+  const notes = skScaleNotes(id);
+  const box = document.getElementById('sk-ex-'+id);
+  if(!s || !notes || !box) return;
+  const lay = skLayout(notes, 2, s.letters);
+  const n = notes.length;
+  const degs = kind==='thirds' ? skThirdsDegrees(Math.min(n,7)).filter(function(d){ return d<=n+2; }) : skMotifDegrees(s, n);
+  const cols = degs.map(function(d){ return {note: lay[Math.min(d, lay.length-1)]}; });
+  box.innerHTML = skStaffSvg(cols, {hidden:true});
+  if(kind==='motif'){
+    const backing = skBackingChord(s, notes);
+    bcPlayMidis(bcVoiceNotes(backing, null).map(function(m){ return m-12; }), cols.length*skTempo/1000+0.8, 0.02);
+  }
+  setTimeout(function(){ skAnimateStaff(box, cols.map(function(c){ return c.note.midi; })); }, kind==='motif' ? 350 : 0);
 }
 
 /* ── Akcje ── */
