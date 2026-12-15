@@ -492,3 +492,6 @@ body.kid-mode .place-arrow-btn:hover{background:linear-gradient(135deg,#29b6f6,#
 .bc-kb-btn.bc-kb-acc{font-size:1rem;}
 .bc-kb-btn.bc-kb-extra{font-size:0.72rem;color:#64748b;}
 .bc-kb-btn.active{background:var(--gold);border-color:var(--gold);color:white;}
+
+.bc-btn-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center;}
+.bc-play-hint{font-size:0.75rem;color:#64748b;min-height:1em;text-align:center;}

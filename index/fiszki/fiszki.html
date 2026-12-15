@@ -450,6 +450,7 @@
 
   <div class="bc-answer-wrap" id="bcFindNotesWrap" style="display:flex;">
     <div class="bc-prompt" id="bcPrompt">—</div>
+    <button type="button" class="play-btn" onclick="bcPlayCurrent()">▶ Odtwórz akord</button>
 
     <div class="bc-answer-wrap" id="bcPianoWrap" style="display:flex;">
       <div class="tonacje-btn-row" id="bcKeyboardSizeRow">
@@ -457,7 +458,11 @@
         <button type="button" class="tonacje-opt-btn" data-size="wide" onclick="bcSetKeyboardSize('wide')">f – f²</button>
       </div>
       <div class="bc-piano-outer" id="bcPianoKeys"></div>
-      <button type="button" class="tonacje-opt-btn bc-check-btn" onclick="bcCheckPiano()">Sprawdź</button>
+      <div class="bc-btn-row">
+        <button type="button" class="play-btn" onclick="bcPlaySelected()">▶ Odtwórz zaznaczone</button>
+        <button type="button" class="tonacje-opt-btn bc-check-btn" onclick="bcCheckPiano()">Sprawdź</button>
+      </div>
+      <div class="bc-play-hint" id="bcPianoPlayHint"></div>
       <div class="gc-feedback" id="bcPianoFeedback"></div>
     </div>
 
@@ -465,7 +470,11 @@
       <p class="bc-typed-hint">Wpisz dźwięki jeden za drugim — po polsku (np. „acise” dla A-dur: a cis e) albo po angielsku (np. „ac#e”: a c# e). Spacje, przecinki itp. nie mają znaczenia.</p>
       <input type="text" id="bcTypedInput" class="bc-typed-input" placeholder="np. acise" autocomplete="off" autocapitalize="off" spellcheck="false">
       <div class="bc-letter-kb" id="bcLetterKb"></div>
-      <button type="button" class="tonacje-opt-btn bc-check-btn" onclick="bcCheckTypedAnswer()">Sprawdź</button>
+      <div class="bc-btn-row">
+        <button type="button" class="play-btn" onclick="bcPlayTyped()">▶ Odtwórz wpisane</button>
+        <button type="button" class="tonacje-opt-btn bc-check-btn" onclick="bcCheckTypedAnswer()">Sprawdź</button>
+      </div>
+      <div class="bc-play-hint" id="bcTypedPlayHint"></div>
       <div class="gc-feedback" id="bcTypedFeedback"></div>
     </div>
   </div>
@@ -473,6 +482,7 @@
   <div class="bc-answer-wrap" id="bcNameChordWrap" style="display:none;">
     <p class="bc-typed-hint">Appka podaje dźwięki akordu po polsku (w Trudnym poziomie — w losowej kolejności) — rozpoznaj i podpisz nazwę akordu.</p>
     <div class="bc-prompt" id="bcGivenNotes">—</div>
+    <button type="button" class="play-btn" onclick="bcPlayCurrent()">▶ Odtwórz akord</button>
 
     <div class="bc-answer-wrap" id="bcNameChoiceWrap" style="display:flex;">
       <div class="gc-answers" id="bcNameAnswers"></div>
@@ -482,7 +492,11 @@
     <div class="bc-answer-wrap" id="bcNameTypedWrap" style="display:none;">
       <p class="bc-typed-hint">Wpisz nazwę akordu — po polsku albo po angielsku, np. „Es7#9b13” (nawiasy, spacje i wielkość liter nie mają znaczenia).</p>
       <input type="text" id="bcNameTypedInput" class="bc-typed-input" placeholder="np. Es7#9b13" autocomplete="off" autocapitalize="off" spellcheck="false">
-      <button type="button" class="tonacje-opt-btn bc-check-btn" onclick="bcCheckNameTypedAnswer()">Sprawdź</button>
+      <div class="bc-btn-row">
+        <button type="button" class="play-btn" onclick="bcPlayTypedName()">▶ Odtwórz wpisaną nazwę</button>
+        <button type="button" class="tonacje-opt-btn bc-check-btn" onclick="bcCheckNameTypedAnswer()">Sprawdź</button>
+      </div>
+      <div class="bc-play-hint" id="bcNameTypedPlayHint"></div>
       <div class="gc-feedback" id="bcNameTypedFeedback"></div>
     </div>
   </div>
