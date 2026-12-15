@@ -758,43 +758,58 @@ function bcSetKeyboardSize(size){
   bcRenderPiano();
 }
 
+/* Dźwięk przy klikaniu klawiszy — domyślnie wyłączony (w zadaniu
+   trzeba znaleźć dźwięki samemu); można włączyć przełącznikiem. */
+let bcKeySound = false;
+try { bcKeySound = localStorage.getItem('bcKeySound')==='1'; } catch(e){}
+function bcSetKeySound(on){
+  bcKeySound = on;
+  try { localStorage.setItem('bcKeySound', on ? '1' : '0'); } catch(e){}
+  document.querySelectorAll('.bc-keysound-btn').forEach(function(b){
+    b.classList.toggle('active', on);
+    b.textContent = on ? '🔊 Klawisze grają' : '🔇 Klawisze bez dźwięku';
+  });
+}
 function bcToggleKey(pc, midi){
-  /* Każde kliknięcie klawisza daje dźwięk — także po odpowiedzi, żeby
-     można było sobie "przegrać" pokazany akord. */
-  if(typeof midi==='number') bcPlayMidis([midi], 0.7, 0);
+  if(bcKeySound && typeof midi==='number') bcPlayMidis([midi], 0.7, 0);
   if(bcCurrent && bcCurrent.answered) return;
   if(bcSelectedPcs.has(pc)) bcSelectedPcs.delete(pc); else bcSelectedPcs.add(pc);
   bcRenderPiano();
 }
 
 function bcRenderPiano(){
-  const wkW = 40, wkGap = 2, bkW = 24;
   const layout = BC_KB_LAYOUTS[bcKeyboardSize];
   /* Podstawowe: białe klawisze podpisane, czarne nie (sam trzeba
      rozpoznać krzyżyk/bemol). Trudne: żaden klawisz nie jest podpisany —
      pełny test bez podpowiedzi. */
   const showWhiteLbl = bcDifficulty==='basic';
-  const totalW = layout.whites.length*(wkW+wkGap)-wkGap;
   /* Po odpowiedzi podświetlamy ten wariant, który uczeń faktycznie trafił
      (przy alt może być inny niż "kanoniczny" zestaw dźwięków). */
   const shownNotes = bcCurrent ? (bcCurrent.matchedNotes || bcCurrent.notes) : [];
   const targetPcs = new Set(shownNotes.map(function(n){ return bcPc(n.l,n.a); }));
   const answered = !!(bcCurrent && bcCurrent.answered);
-  let html = '<div class="bc-piano" style="width:'+totalW+'px;">';
+  document.getElementById('bcPianoKeys').innerHTML = bcPianoHTML(layout, {
+    labels: showWhiteLbl,
+    keyClass: function(pc){ return bcKeyClass(pc, targetPcs, answered); },
+    onclick: function(k){ return 'bcToggleKey('+k.pc+','+k.midi+')'; },
+    maxKeyW: 42
+  });
+}
+/* Klawiatura w procentach szerokości — zawsze mieści się w okienku
+   (na wąskim ekranie klawisze się zwężają zamiast przewijać). */
+function bcPianoHTML(layout, opts){
+  const n = layout.whites.length;
+  const wPct = 100/n, bPct = wPct*0.6;
+  let html = '<div class="bc-piano" style="width:100%;max-width:'+(n*(opts.maxKeyW||42))+'px;">';
   layout.whites.forEach(function(w, idx){
-    const x = idx*(wkW+wkGap);
-    const cls = bcKeyClass(w.pc, targetPcs, answered);
-    const lbl = showWhiteLbl ? '<span class="bc-key-lbl">'+w.l+'</span>' : '';
-    html += '<div class="bc-key bc-white'+cls+'" style="left:'+x+'px;width:'+wkW+'px;" onclick="bcToggleKey('+w.pc+','+w.midi+')">'+lbl+'</div>';
+    const lbl = opts.labels ? '<span class="bc-key-lbl">'+w.l+'</span>' : '';
+    html += '<div class="bc-key bc-white'+opts.keyClass(w.pc)+'" style="left:calc('+(idx*wPct)+'% + 1px);width:calc('+wPct+'% - 2px);" onclick="'+opts.onclick(w)+'">'+lbl+'</div>';
   });
-  layout.blacks.forEach(function(b){
-    const whiteX = b.afterWhiteIdx*(wkW+wkGap);
-    const x = whiteX + wkW - bkW/2;
-    const cls = bcKeyClass(b.pc, targetPcs, answered);
-    html += '<div class="bc-key bc-black'+cls+'" style="left:'+x+'px;width:'+bkW+'px;" onclick="bcToggleKey('+b.pc+','+b.midi+')"></div>';
+  layout.blacks.forEach(function(k){
+    const x = (k.afterWhiteIdx+1)*wPct - bPct/2;
+    html += '<div class="bc-key bc-black'+opts.keyClass(k.pc)+'" style="left:'+x+'%;width:'+bPct+'%;" onclick="'+opts.onclick(k)+'"></div>';
   });
-  html += '</div>';
-  document.getElementById('bcPianoKeys').innerHTML = html;
+  return html+'</div>';
 }
 
 function bcKeyClass(pc, targetPcs, answered){
@@ -1389,6 +1404,61 @@ function bcStaffSvg(notes){
   return '<svg class="bc-staff-svg" viewBox="0 '+vbTop.toFixed(1)+' '+W.toFixed(1)+' '+H.toFixed(1)+'" style="width:'+Math.round(W*1.6)+'px;max-width:100%;height:auto;display:block;margin:0 auto;">'+body+'</svg>';
 }
 
+/* ── Pomocnicza mini-klawiatura (Nazwij akord) ──
+   Pływające okienko z jedną oktawą c–h bez podpisów: można zaznaczać
+   klawisze (np. odtworzyć sobie podane dźwięki), przesuwać okienko
+   za pasek tytułu, odsłuchać zaznaczone. */
+let bcMiniSel = new Set();
+const BC_MINI_LAYOUT = bcBuildKeyboardLayout('C', 7, 60);
+function bcToggleMiniPiano(force){
+  const el = document.getElementById('bcMiniPiano');
+  if(!el) return;
+  if(el.parentNode!==document.body) document.body.appendChild(el); /* fixed względem okna, nie karty */
+  const show = typeof force==='boolean' ? force : el.style.display==='none';
+  el.style.display = show ? 'flex' : 'none';
+  if(show){ bcRenderMiniPiano(); bcSetKeySound(bcKeySound); }
+}
+function bcRenderMiniPiano(){
+  const box = document.getElementById('bcMiniKeys');
+  if(!box) return;
+  box.innerHTML = bcPianoHTML(BC_MINI_LAYOUT, {
+    labels:false,
+    keyClass: function(pc){ return bcMiniSel.has(pc) ? ' sel' : ''; },
+    onclick: function(k){ return 'bcMiniKey('+k.pc+','+k.midi+')'; },
+    maxKeyW: 38
+  });
+}
+function bcMiniKey(pc, midi){
+  if(bcKeySound) bcPlayMidis([midi], 0.7, 0);
+  if(bcMiniSel.has(pc)) bcMiniSel.delete(pc); else bcMiniSel.add(pc);
+  bcRenderMiniPiano();
+}
+function bcMiniPlay(){
+  const pcs = Array.from(bcMiniSel).sort(function(a,b){ return a-b; });
+  bcPlayMidis(pcs.map(function(pc){ return 60+pc; }), 1.4);
+}
+function bcMiniClear(){ bcMiniSel = new Set(); bcRenderMiniPiano(); }
+(function bcInitMiniDrag(){
+  let drag = null;
+  document.addEventListener('pointerdown', function(e){
+    const head = e.target.closest && e.target.closest('#bcMiniPiano .bc-mini-head');
+    if(!head || e.target.closest('button')) return;
+    const win = document.getElementById('bcMiniPiano');
+    const r = win.getBoundingClientRect();
+    drag = {dx:e.clientX-r.left, dy:e.clientY-r.top, win:win};
+    head.setPointerCapture && head.setPointerCapture(e.pointerId);
+    e.preventDefault();
+  });
+  document.addEventListener('pointermove', function(e){
+    if(!drag) return;
+    const w = drag.win, W = window.innerWidth, H = window.innerHeight;
+    const x = Math.max(0, Math.min(W - w.offsetWidth, e.clientX - drag.dx));
+    const y = Math.max(0, Math.min(H - 40, e.clientY - drag.dy));
+    w.style.left = x+'px'; w.style.top = y+'px'; w.style.right = 'auto'; w.style.bottom = 'auto';
+  });
+  document.addEventListener('pointerup', function(){ drag = null; });
+})();
+
 function bcAnswerName(idx){
   if(!bcCurrent || bcCurrent.answered) return;
   const correctKey = bcChordKey(bcCurrent);
@@ -1432,6 +1502,7 @@ function bcSetNameAnswerMode(m){
 
 function bcSetTaskMode(m){
   bcTaskMode = m;
+  if(m!=='nameChord') bcToggleMiniPiano(false);
   document.querySelectorAll('#bcTaskModeRow .tonacje-opt-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.task===m); });
   document.getElementById('bcFindNotesWrap').style.display = m==='findNotes' ? 'flex' : 'none';
   document.getElementById('bcNameChordWrap').style.display = m==='nameChord' ? 'flex' : 'none';
@@ -1470,6 +1541,7 @@ function bcNewChord(){
   bcSelectedPcs = new Set();
   bcLastTypedLetter = null; bcLastAccLevel = 0;
   ['bcPianoPlayHint','bcTypedPlayHint','bcNameTypedPlayHint'].forEach(function(id){ bcSetPlayHint(id, ''); });
+  bcMiniSel = new Set(); bcRenderMiniPiano();
   document.getElementById('bcNextBtn').style.display = 'none';
   if(bcTaskMode==='nameChord'){
     bcRenderNameChord();
@@ -1500,11 +1572,13 @@ function showBuildChordMode(){
   if(micOuter) micOuter.style.display = 'none';
   document.getElementById('buildChordView').style.display = 'flex';
   if(!document.getElementById('bcLetterKb').innerHTML) bcRenderLetterKb();
+  bcSetKeySound(bcKeySound);
   const nk = document.getElementById('bcNameKb');
   if(nk && !nk.innerHTML) bcRenderNameKb();
   if(!bcCurrent) bcNewChord();
 }
 function hideBuildChordMode(){
+  bcToggleMiniPiano(false);
   const view = document.getElementById('buildChordView');
   if(view) view.style.display = 'none';
   const btn = document.getElementById('mb-buildchord');
