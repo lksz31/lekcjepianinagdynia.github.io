@@ -285,6 +285,25 @@ function bcPolishizeRemainder(text){
   return text.replace(/([#b])(\d+)/g, function(_, acc, num){ return num+(acc==='#'?'<':'>'); });
 }
 
+/* Po polsku KAŻDA cyfra jest małą, "stosowaną" figurą — nie tylko
+   doczepione napięcia (7/9/11/13), ale też cyfry strukturalne (2 w
+   sus2, 4 w sus4, 5 w m7b5, 6 w akordzie sekstowym). Dlatego po
+   zbudowaniu zwykłego stosu i zamianie słów na strzałki (bcPolishizeRemainder)
+   wyłuskujemy z tego, co zostało w tekście, WSZYSTKIE pozostałe cyfry
+   (ewentualnie już ze strzałką z poprzedniego kroku) i też dokładamy je
+   do stosu — zostawiając w zwykłym tekście już tylko same litery
+   (m/sus/maj/alt...). Po angielsku tego drugiego przebiegu nie ma —
+   tam w stosie lądują tylko prawdziwe "dodane" napięcia. */
+function bcPolishExtractAllDigits(text){
+  const re = /(\d+)([<>]?)/g;
+  const entries = [];
+  let m;
+  while((m = re.exec(text))){
+    entries.push({num: parseInt(m[1],10), acc: m[2]==='<' ? '#' : (m[2]==='>' ? 'b' : '')});
+  }
+  return {entries:entries, remainder: text.replace(re,'').trim()};
+}
+
 function bcChordLabelParts(chordInfo, lang, ascending){
   const root = lang==='pl' ? bcSymbolRootPL(chordInfo) : bcSymbolRootEN(chordInfo);
   const q = chordInfo.quality;
@@ -294,8 +313,14 @@ function bcChordLabelParts(chordInfo, lang, ascending){
   const parsedBase = bcParseNumberTokens(q.stackSuffix || q.enSuffix);
   const entries = parsedBase.entries.slice();
   if(chordInfo.addOn) entries.push.apply(entries, bcParseNumberTokens(chordInfo.addOn.label).entries);
+  let text = parsedBase.remainder;
+  if(lang==='pl'){
+    text = bcPolishizeRemainder(text);
+    const extra = bcPolishExtractAllDigits(text);
+    entries.push.apply(entries, extra.entries);
+    text = extra.remainder;
+  }
   entries.sort(function(a,b){ return ascending ? a.num-b.num : b.num-a.num; });
-  const text = lang==='pl' ? bcPolishizeRemainder(parsedBase.remainder) : parsedBase.remainder;
   return {root:root, text:text, stack:entries};
 }
 
@@ -305,20 +330,24 @@ function bcChordLabelParts(chordInfo, lang, ascending){
 function bcChordNameVariant(chordInfo, lang, ascending, plAscii){
   const q = chordInfo.quality;
   if(q.tier==='basic' || q.noStack) return bcBasicFullName(chordInfo, lang);
-  const parts = bcChordLabelParts(chordInfo, lang, ascending);
-  /* plAscii: pryma i reszta po polsku, ale napięcia zapisane uniwersalnym
-     #/b zamiast strzałek — ktoś może tak wpisać z przyzwyczajenia do
-     międzynarodowego zapisu, więc akceptujemy i to. */
-  let text = parts.text;
+  const root = lang==='pl' ? bcSymbolRootPL(chordInfo) : bcSymbolRootEN(chordInfo);
+  /* plAscii: pryma po polsku, ale reszta zapisana po staremu — jak
+     angielski symbol jazzowy (m7b5, sus4, #/b zamiast strzałek, cyfry
+     strukturalne zostają w tekście zamiast w stosie) — ktoś może tak
+     wpisać z przyzwyczajenia, więc akceptujemy i to. */
   if(lang==='pl' && plAscii){
     const parsedBase = bcParseNumberTokens(q.stackSuffix || q.enSuffix);
-    text = parsedBase.remainder;
+    const entries = parsedBase.entries.slice();
+    if(chordInfo.addOn) entries.push.apply(entries, bcParseNumberTokens(chordInfo.addOn.label).entries);
+    entries.sort(function(a,b){ return ascending ? a.num-b.num : b.num-a.num; });
+    let s = root + parsedBase.remainder;
+    entries.forEach(function(e){ s += (e.acc||'')+e.num; });
+    return s + bcSlashSuffix(chordInfo, lang);
   }
-  let s = parts.root + text;
+  const parts = bcChordLabelParts(chordInfo, lang, ascending);
+  let s = parts.root + parts.text;
   parts.stack.forEach(function(e){
-    if(lang==='pl' && plAscii) s += (e.acc||'')+e.num;
-    else if(lang==='pl') s += e.num+(e.acc==='#'?'<':e.acc==='b'?'>':'');
-    else s += bcAccGlyph(e.acc)+e.num;
+    s += lang==='pl' ? (e.num+(e.acc==='#'?'<':e.acc==='b'?'>':'')) : (bcAccGlyph(e.acc)+e.num);
   });
   return s + bcSlashSuffix(chordInfo, lang);
 }
