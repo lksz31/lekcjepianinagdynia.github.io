@@ -10,12 +10,61 @@
 const BC_LETTERS = ['C','D','E','F','G','A','H'];
 const BC_LETTER_PC = {C:0,D:2,E:4,F:5,G:7,A:9,H:11};
 const BC_EN_LETTER = {C:'C',D:'D',E:'E',F:'F',G:'G',A:'A',H:'B'};
-const BC_QUALITIES = [
-  {id:'maj', intervals:[0,4,7], plWord:'dur',          enSuffix:'maj'},
-  {id:'min', intervals:[0,3,7], plWord:'moll',         enSuffix:'m'},
-  {id:'dim', intervals:[0,3,6], plWord:'zmniejszony',  enSuffix:'dim'},
-  {id:'aug', intervals:[0,4,8], plWord:'zwiększony',   enSuffix:'aug'}
+
+/* Każdy składnik akordu to {idx, semi}: idx = numer "piętra" w stosie
+   tercji licząc literami (0=prymes,1=tercja,2=kwinta,3=septyma,
+   4=nona/sekunda,5=undecyma/kwarta,6=tercdecyma/seksta — ta sama litera
+   co 2/4/6 stopień, bo w zapisie bez oktaw liczy się tylko wysokość mod
+   12), semi = docelowa wysokość w półtonach od prymy (już zredukowana
+   mod 12, więc np. nona = taki sam offset jak sekunda). Litera dla idx
+   wychodzi zawsze inna (0..6 to pełny, jednorazowy obieg 7 liter). */
+const BC_BASIC_QUALITIES = [
+  {id:'maj', tier:'basic', components:[{idx:0,semi:0},{idx:1,semi:4},{idx:2,semi:7}], plWord:'dur',          enSuffix:'maj'},
+  {id:'min', tier:'basic', components:[{idx:0,semi:0},{idx:1,semi:3},{idx:2,semi:7}], plWord:'moll',         enSuffix:'m'},
+  {id:'dim', tier:'basic', components:[{idx:0,semi:0},{idx:1,semi:3},{idx:2,semi:6}], plWord:'zmniejszony',  enSuffix:'dim'},
+  {id:'aug', tier:'basic', components:[{idx:0,semi:0},{idx:1,semi:4},{idx:2,semi:8}], plWord:'zwiększony',   enSuffix:'aug'}
 ];
+/* Akordy zaawansowane (septymowe, z napięciami, sus, alt...) — nazwa
+   zawsze w formie uniwersalnego symbolu jazzowego (tak samo po polsku
+   i angielsku, różni się tylko zapis prymy: cis/C#, h/B...). */
+const BC_ADV_QUALITIES = [
+  {id:'dom7',    tier:'adv', enSuffix:'7',           components:[{idx:0,semi:0},{idx:1,semi:4},{idx:2,semi:7},{idx:3,semi:10}]},
+  {id:'maj7',    tier:'adv', enSuffix:'maj7',        components:[{idx:0,semi:0},{idx:1,semi:4},{idx:2,semi:7},{idx:3,semi:11}]},
+  {id:'m7',      tier:'adv', enSuffix:'m7',          components:[{idx:0,semi:0},{idx:1,semi:3},{idx:2,semi:7},{idx:3,semi:10}]},
+  {id:'dim7',    tier:'adv', enSuffix:'dim7',        components:[{idx:0,semi:0},{idx:1,semi:3},{idx:2,semi:6},{idx:3,semi:9}]},
+  {id:'m7b5',    tier:'adv', enSuffix:'m7b5',        components:[{idx:0,semi:0},{idx:1,semi:3},{idx:2,semi:6},{idx:3,semi:10}]},
+  {id:'mMaj7',   tier:'adv', enSuffix:'m(maj7)',     components:[{idx:0,semi:0},{idx:1,semi:3},{idx:2,semi:7},{idx:3,semi:11}]},
+  {id:'aug7',    tier:'adv', enSuffix:'7#5',         components:[{idx:0,semi:0},{idx:1,semi:4},{idx:2,semi:8},{idx:3,semi:10}]},
+  {id:'six',     tier:'adv', enSuffix:'6',           components:[{idx:0,semi:0},{idx:1,semi:4},{idx:2,semi:7},{idx:6,semi:9}]},
+  {id:'m6',      tier:'adv', enSuffix:'m6',          components:[{idx:0,semi:0},{idx:1,semi:3},{idx:2,semi:7},{idx:6,semi:9}]},
+  {id:'dom9',    tier:'adv', enSuffix:'9',           components:[{idx:0,semi:0},{idx:1,semi:4},{idx:2,semi:7},{idx:3,semi:10},{idx:4,semi:2}]},
+  {id:'maj9',    tier:'adv', enSuffix:'maj9',        components:[{idx:0,semi:0},{idx:1,semi:4},{idx:2,semi:7},{idx:3,semi:11},{idx:4,semi:2}]},
+  {id:'m9',      tier:'adv', enSuffix:'m9',          components:[{idx:0,semi:0},{idx:1,semi:3},{idx:2,semi:7},{idx:3,semi:10},{idx:4,semi:2}]},
+  {id:'dom7b9',  tier:'adv', enSuffix:'7b9',         components:[{idx:0,semi:0},{idx:1,semi:4},{idx:2,semi:7},{idx:3,semi:10},{idx:4,semi:1}]},
+  {id:'dom7s9',  tier:'adv', enSuffix:'7#9',         components:[{idx:0,semi:0},{idx:1,semi:4},{idx:2,semi:7},{idx:3,semi:10},{idx:4,semi:3}]},
+  {id:'maj7s11', tier:'adv', enSuffix:'maj7#11',     components:[{idx:0,semi:0},{idx:1,semi:4},{idx:2,semi:7},{idx:3,semi:11},{idx:5,semi:6}]},
+  {id:'dom7s11', tier:'adv', enSuffix:'7#11',        components:[{idx:0,semi:0},{idx:1,semi:4},{idx:2,semi:7},{idx:3,semi:10},{idx:5,semi:6}]},
+  {id:'dom7b13', tier:'adv', enSuffix:'7b13',        components:[{idx:0,semi:0},{idx:1,semi:4},{idx:2,semi:7},{idx:3,semi:10},{idx:6,semi:8}]},
+  {id:'sus2',    tier:'adv', enSuffix:'sus2',        components:[{idx:0,semi:0},{idx:4,semi:2},{idx:2,semi:7}]},
+  {id:'sus4',    tier:'adv', enSuffix:'sus4',        components:[{idx:0,semi:0},{idx:5,semi:5},{idx:2,semi:7}]},
+  {id:'dom7sus4',tier:'adv', enSuffix:'7sus4',       components:[{idx:0,semi:0},{idx:5,semi:5},{idx:2,semi:7},{idx:3,semi:10}]},
+  {id:'susb9',   tier:'adv', enSuffix:'sus4(b9)',    components:[{idx:0,semi:0},{idx:5,semi:5},{idx:3,semi:10},{idx:4,semi:1}]},
+  {id:'sus4add9',tier:'adv', enSuffix:'sus4(add9)',  components:[{idx:0,semi:0},{idx:5,semi:5},{idx:2,semi:7},{idx:4,semi:2}]},
+  {id:'alt',     tier:'adv', enSuffix:'7alt',        components:[{idx:0,semi:0},{idx:1,semi:4},{idx:3,semi:10},{idx:4,semi:1},{idx:5,semi:6},{idx:6,semi:8}]}
+];
+/* Opcjonalna dodatkowa "doczepiona" nuta (jak w "Cmaj7(add13)" albo
+   "Bm(maj7)(add9)") — losowana tylko gdy jej idx NIE koliduje z żadnym
+   składnikiem bazowego akordu. */
+const BC_ADD_TENSIONS = [
+  {idx:4, semi:2, label:'add9'},
+  {idx:4, semi:1, label:'addb9'},
+  {idx:4, semi:3, label:'add#9'},
+  {idx:5, semi:5, label:'add11'},
+  {idx:5, semi:6, label:'add#11'},
+  {idx:6, semi:9, label:'add13'},
+  {idx:6, semi:8, label:'addb13'}
+];
+const BC_QUALITIES = BC_BASIC_QUALITIES.concat(BC_ADV_QUALITIES);
 const BC_QUALITIES_BY_ID = {};
 BC_QUALITIES.forEach(function(q){ BC_QUALITIES_BY_ID[q.id]=q; });
 
@@ -59,14 +108,14 @@ function bcSpellNote(letter, targetPc){
   return {l:letter, a:map[String(d)]};
 }
 
-function bcBuildChord(rootLetter, rootAcc, qualityId){
-  const q = BC_QUALITIES_BY_ID[qualityId];
+function bcBuildChord(rootLetter, rootAcc, components){
   const rootIdx = BC_LETTERS.indexOf(rootLetter);
   const rootPc = bcPc(rootLetter, rootAcc);
   const out = [];
-  for(let i=0;i<q.intervals.length;i++){
-    const letter = BC_LETTERS[(rootIdx + i*2) % 7];
-    const targetPc = ((rootPc + q.intervals[i]) % 12 + 12) % 12;
+  for(let i=0;i<components.length;i++){
+    const comp = components[i];
+    const letter = BC_LETTERS[(rootIdx + comp.idx*2) % 7];
+    const targetPc = ((rootPc + comp.semi) % 12 + 12) % 12;
     const spelled = bcSpellNote(letter, targetPc);
     if(!spelled) return null;
     out.push(spelled);
@@ -74,31 +123,60 @@ function bcBuildChord(rootLetter, rootAcc, qualityId){
   return out;
 }
 
+let bcDifficulty = 'adv'; /* 'basic' | 'adv' */
+
 function bcRandomChord(){
-  for(let attempt=0; attempt<50; attempt++){
+  const pool = bcDifficulty==='basic' ? BC_BASIC_QUALITIES : BC_ADV_QUALITIES;
+  for(let attempt=0; attempt<300; attempt++){
     const rootLetter = BC_LETTERS[Math.floor(Math.random()*BC_LETTERS.length)];
     const accPool = ['','','#','b']; /* naturalne trafiają się 2x częściej */
     const rootAcc = accPool[Math.floor(Math.random()*accPool.length)];
-    const quality = BC_QUALITIES[Math.floor(Math.random()*BC_QUALITIES.length)];
-    const notes = bcBuildChord(rootLetter, rootAcc, quality.id);
-    if(notes) return {rootLetter:rootLetter, rootAcc:rootAcc, quality:quality, notes:notes};
+    const quality = pool[Math.floor(Math.random()*pool.length)];
+    let addOn = null;
+    if(bcDifficulty==='adv' && Math.random()<0.35){
+      const usedIdx = quality.components.map(function(c){ return c.idx; });
+      const compatible = BC_ADD_TENSIONS.filter(function(t){ return usedIdx.indexOf(t.idx)<0; });
+      if(compatible.length) addOn = compatible[Math.floor(Math.random()*compatible.length)];
+    }
+    const components = addOn ? quality.components.concat([{idx:addOn.idx, semi:addOn.semi}]) : quality.components;
+    const notes = bcBuildChord(rootLetter, rootAcc, components);
+    /* Odrzuć, jeśli dwa różne "piętra" akordu (np. zmniejszona kwinta i
+       dostawiona #11) trafiają enharmonicznie w ten sam klawisz — na
+       pianinie nie da się tego pokazać jako dwóch odrębnych dźwięków,
+       a w ćwiczeniu tylko myli. */
+    if(notes){
+      const pcs = notes.map(function(n){ return bcPc(n.l,n.a); });
+      const uniquePcs = new Set(pcs);
+      if(uniquePcs.size === notes.length) return {rootLetter:rootLetter, rootAcc:rootAcc, quality:quality, addOn:addOn, notes:notes};
+    }
   }
-  return {rootLetter:'C', rootAcc:'', quality:BC_QUALITIES[0], notes:bcBuildChord('C','','maj')};
+  return {rootLetter:'C', rootAcc:'', quality:BC_BASIC_QUALITIES[0], addOn:null, notes:bcBuildChord('C','',BC_BASIC_QUALITIES[0].components)};
 }
 
-function bcChordNamePL(rootLetter, rootAcc, qualityId){
-  const stem = bcStem(rootLetter, rootAcc);
-  const q = BC_QUALITIES_BY_ID[qualityId];
-  if(qualityId==='maj') return stem.charAt(0).toUpperCase()+stem.slice(1)+'-dur';
-  if(qualityId==='min') return stem+'-moll';
-  return stem+' '+q.plWord;
+/* Dla akordów podstawowych (dur/moll/zmniejszony/zwiększony) — pełne
+   polskie słowo, tak jak uczy się tego w szkole muzycznej. Dla
+   zaawansowanych — uniwersalny symbol jazzowy, różni się tylko zapis
+   prymy (cis/C#, h/B...); prymę "b" (h obniżone) celowo zostawiamy małą
+   literą nawet w pozycji "symbolu", żeby nie pomylić jej z angielskim B. */
+function bcChordNamePL(chordInfo){
+  const stem = bcStem(chordInfo.rootLetter, chordInfo.rootAcc);
+  const q = chordInfo.quality;
+  if(q.tier==='basic'){
+    if(q.id==='maj') return stem.charAt(0).toUpperCase()+stem.slice(1)+'-dur';
+    if(q.id==='min') return stem+'-moll';
+    return stem+' '+q.plWord;
+  }
+  const suffix = q.enSuffix + (chordInfo.addOn ? '('+chordInfo.addOn.label+')' : '');
+  const symStem = stem==='b' ? 'b' : stem.charAt(0).toUpperCase()+stem.slice(1);
+  return symStem+suffix;
 }
 
-function bcChordNameEN(rootLetter, rootAcc, qualityId){
-  const enLetter = BC_EN_LETTER[rootLetter];
-  const accSym = rootAcc==='#' ? '#' : (rootAcc==='b' ? 'b' : '');
-  const q = BC_QUALITIES_BY_ID[qualityId];
-  return enLetter+accSym+q.enSuffix;
+function bcChordNameEN(chordInfo){
+  const enLetter = BC_EN_LETTER[chordInfo.rootLetter];
+  const accSym = chordInfo.rootAcc==='#' ? '#' : (chordInfo.rootAcc==='b' ? 'b' : '');
+  const q = chordInfo.quality;
+  const suffix = q.tier==='basic' ? q.enSuffix : q.enSuffix + (chordInfo.addOn ? '('+chordInfo.addOn.label+')' : '');
+  return enLetter+accSym+suffix;
 }
 
 /* ── Parser odpowiedzi wpisywanej (zawsze polskie nazwy dźwięków,
@@ -349,14 +427,20 @@ function bcRenderPrompt(){
   const el = document.getElementById('bcPrompt');
   if(!el || !bcCurrent) return;
   el.textContent = bcNameLang==='pl'
-    ? bcChordNamePL(bcCurrent.rootLetter, bcCurrent.rootAcc, bcCurrent.quality.id)
-    : bcChordNameEN(bcCurrent.rootLetter, bcCurrent.rootAcc, bcCurrent.quality.id);
+    ? bcChordNamePL(bcCurrent)
+    : bcChordNameEN(bcCurrent);
 }
 
 function bcSetNameLang(lang){
   bcNameLang = lang;
   document.querySelectorAll('#bcLangRow .tonacje-opt-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.lang===lang); });
   bcRenderPrompt();
+}
+
+function bcSetDifficulty(level){
+  bcDifficulty = level;
+  document.querySelectorAll('#bcDifficultyRow .tonacje-opt-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.level===level); });
+  bcNewChord();
 }
 
 function bcSetAnswerMode(m){
