@@ -860,17 +860,47 @@ const BC_ACC_BY_LEVEL = {'-2':'bb','-1':'b','0':'','1':'#','2':'##'};
    jest sprawdzana w obu zapisach — przełącznik zmienia tylko to, co
    wstawiają przyciski. */
 let bcKbLang = 'pl';
-function bcKbToken(letter, acc){
-  return bcKbLang==='en' ? BC_EN_LETTER[letter]+acc : bcStem(letter, acc);
+let bcLastUpper = false;  /* czy ostatnio wpisana litera jest wielka */
+let bcNextUpper = false;  /* "⇧" wciśnięte przed literą — następna będzie wielka */
+function bcKbToken(letter, acc, upper){
+  const t = bcKbLang==='en' ? BC_EN_LETTER[letter].toLowerCase()+acc : bcStem(letter, acc);
+  if(upper===undefined) upper = bcLastUpper;
+  return upper ? t.charAt(0).toUpperCase()+t.slice(1) : t;
+}
+/* ⇧ Aa: zmienia wielkość ostatnio wpisanej litery (h → H, heses →
+   Heses); bez wpisanej litery — następna litera będzie wielka. Wielkość
+   liter nie wpływa na ocenę odpowiedzi. */
+function bcKbCase(){
+  const input = document.getElementById('bcTypedInput');
+  if(bcLastTypedLetter){
+    const acc = BC_ACC_BY_LEVEL[String(bcLastAccLevel)];
+    const cur = bcKbToken(bcLastTypedLetter, acc, bcLastUpper);
+    if(input.value.endsWith(cur)){
+      bcLastUpper = !bcLastUpper;
+      input.value = input.value.slice(0, -cur.length) + bcKbToken(bcLastTypedLetter, acc, bcLastUpper);
+      input.focus();
+      return;
+    }
+  }
+  bcNextUpper = !bcNextUpper;
+  bcKbUpdateCaseBtn();
+  input.focus();
+}
+function bcKbUpdateCaseBtn(){
+  const b = document.getElementById('bcKbCaseBtn');
+  if(b) b.classList.toggle('active', bcNextUpper);
 }
 function bcKbLetter(letter){
   const input = document.getElementById('bcTypedInput');
   /* Po angielsku "bb" (B♭) i "b"+"b" (H, H) wyglądałyby tak samo —
      odstęp między dźwiękami usuwa tę niejednoznaczność. */
   if(bcKbLang==='en' && input.value && !/\s$/.test(input.value)) input.value += ' ';
-  input.value += bcKbToken(letter, '');
+  const upper = bcKbLang==='en' ? !bcNextUpper : bcNextUpper; /* po angielsku domyślnie wielka */
+  input.value += bcKbToken(letter, '', upper);
   bcLastTypedLetter = letter;
   bcLastAccLevel = 0;
+  bcLastUpper = upper;
+  bcNextUpper = false; bcKbUpdateCaseBtn();
   input.focus();
 }
 function bcKbShiftAcc(delta){
@@ -928,6 +958,7 @@ function bcRenderLetterKb(){
   html += '</div><div class="bc-kb-row">'+
     '<button type="button" class="bc-kb-btn bc-kb-acc" onclick="bcKbSharp()">♯</button>'+
     '<button type="button" class="bc-kb-btn bc-kb-acc" onclick="bcKbFlat()">♭</button>'+
+    '<button type="button" class="bc-kb-btn" id="bcKbCaseBtn" onclick="bcKbCase()" title="Wielka/mała litera">⇧ Aa</button>'+
     '<button type="button" class="bc-kb-btn" onclick="bcKbInsert(\' \')">␣ Spacja</button>'+
     '<button type="button" class="bc-kb-btn" onclick="bcKbBackspace()">⌫</button>'+
     '<button type="button" class="bc-kb-btn" onclick="bcKbClear()">Wyczyść</button>'+
