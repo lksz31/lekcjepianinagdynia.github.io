@@ -244,9 +244,13 @@ function bcChordNamePL(chordInfo){
   return bcUnescapeHtml(bcRenderLabelHTML(chordInfo, 'pl').replace(/<[^>]+>/g, ''));
 }
 function bcChordNameEN(chordInfo){
-  const q = chordInfo.quality;
-  if(q.tier==='basic' || q.noStack) return bcBasicFullName(chordInfo, 'en');
-  return bcUnescapeHtml(bcRenderLabelHTML(chordInfo, 'en').replace(/<[^>]+>/g, ''));
+  return bcBasicFullName(chordInfo, 'en');
+}
+
+/* Mały stos cyfr to wyłącznie polska konwencja — angielski symbol
+   jazzowy zapisuje wszystko w jednej linii (np. "Cb7(addb13)"). */
+function bcUsesStack(chordInfo, lang){
+  return lang==='pl' && chordInfo.quality.tier!=='basic' && !chordInfo.quality.noStack;
 }
 
 function bcSymbolRootPL(chordInfo){
@@ -307,7 +311,7 @@ function bcPolishExtractAllDigits(text){
 function bcChordLabelParts(chordInfo, lang, ascending){
   const root = lang==='pl' ? bcSymbolRootPL(chordInfo) : bcSymbolRootEN(chordInfo);
   const q = chordInfo.quality;
-  if(q.tier==='basic' || q.noStack){
+  if(!bcUsesStack(chordInfo, lang)){
     return {root: bcBasicFullName(chordInfo, lang), text:'', stack:[]};
   }
   const parsedBase = bcParseNumberTokens(q.stackSuffix || q.enSuffix);
@@ -329,8 +333,8 @@ function bcChordLabelParts(chordInfo, lang, ascending){
    więc wpisywana odpowiedź w "Nazwij akord" akceptuje obie kolejności. */
 function bcChordNameVariant(chordInfo, lang, ascending, plAscii){
   const q = chordInfo.quality;
-  if(q.tier==='basic' || q.noStack) return bcBasicFullName(chordInfo, lang);
-  const root = lang==='pl' ? bcSymbolRootPL(chordInfo) : bcSymbolRootEN(chordInfo);
+  if(!bcUsesStack(chordInfo, lang)) return bcBasicFullName(chordInfo, lang);
+  const root = bcSymbolRootPL(chordInfo);
   /* plAscii: pryma po polsku, ale reszta zapisana po staremu — jak
      angielski symbol jazzowy (m7b5, sus4, #/b zamiast strzałek, cyfry
      strukturalne zostają w tekście zamiast w stosie) — ktoś może tak
@@ -382,7 +386,7 @@ function bcRenderLabelHTML(chordInfo, lang){
   /* parts.root dla basic/noStack to już cała gotowa nazwa (łącznie ze
      slashem, z bcChordNamePL/EN) — tu dopisujemy slash tylko wtedy, gdy
      NIE poszliśmy tamtą ścieżką, żeby się nie zdublował. */
-  if(chordInfo.quality.tier!=='basic' && !chordInfo.quality.noStack){
+  if(bcUsesStack(chordInfo, lang)){
     html += bcEscapeHtml(bcSlashSuffix(chordInfo, lang));
   }
   return html;
