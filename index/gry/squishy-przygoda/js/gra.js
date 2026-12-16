@@ -36,6 +36,17 @@ function ch(k) {
   return b ? Object.assign({ img: 'zwierzatka/' + k + '.webp', color: '#ff5fa2' }, b) : null;
 }
 const hasChar = k => ST.chars.includes(k);
+/* Pozy 3D (stoi / skacze / leci / ups) — na razie dla części zwierzątek; reszta ma jeden obrazek. */
+const SQ_POSED = 'CDEF';
+function poseImg(k, pose) {
+  return SQ_POSED.includes(k) && pose !== 'stoi' ? 'zwierzatka/' + k + '-' + pose + '.webp' : (ch(k) || {}).img;
+}
+function setPose(img, k, pose, backMs) {
+  if (!img || !SQ_POSED.includes(k)) return;
+  img.src = poseImg(k, pose);
+  if (backMs) { clearTimeout(img._pt); img._pt = setTimeout(() => { if (img.isConnected) img.src = poseImg(k, img.dataset.base || 'stoi'); }, backMs); }
+}
+SQ_POSED.split('').forEach(k => ['skacze', 'leci', 'ups'].forEach(p => { const im = new Image(); im.src = 'zwierzatka/' + k + '-' + p + '.webp'; }));
 
 
 /* Mowa zwierzątek: „zwierzęca” (sylabki na nucie zwierzątka) albo lektor przeglądarki. */
@@ -225,6 +236,7 @@ function critterClick(el, k) {
   }
   el.classList.remove('hop'); void el.offsetWidth; el.classList.add('hop');
   setTimeout(() => el.classList.remove('hop'), 650);
+  setPose(el.querySelector('.cr-body img'), k, 'skacze', 900);
   critterTalk(el, k);
 }
 function startAmbient() {
@@ -351,6 +363,7 @@ function goHome() {
 function kibicSay(text, ms = 1900) {
   const k = $('#kibic'); if (!k.firstChild) return;
   k.classList.remove('cheer'); void k.offsetWidth; k.classList.add('cheer');
+  setPose(k.querySelector('img'), ST.kibic, 'skacze', 1300);
   bubble(k, esc(text), ms, { tag: 'kibic' });
   if (G && !G.useMic) say(text, ch(ST.kibic) || ch('C'), { max: 24 });
 }
@@ -459,7 +472,7 @@ function spawnFlyer() {
   G.lastLane = lane;
   const el = document.createElement('div');
   el.className = 'flyer';
-  el.innerHTML = '<span class="wing l"></span><span class="wing r"></span><img class="fimg" src="' + c.img + '" alt="">' +
+  el.innerHTML = '<span class="wing l"></span><span class="wing r"></span><img class="fimg" src="' + poseImg(n, 'leci') + '" alt="">' +
     (G.L.letters ? '<span class="badge" style="background:' + c.color + '">' + n + '</span>' : '');
   const sh = document.createElement('div'); sh.className = 'shadow';
   stage.firstChild.appendChild(sh); stage.firstChild.appendChild(el);
@@ -513,7 +526,7 @@ function flyLoop(ts) {
       const s = f.s0 + (f.s1 - f.s0) * e;
       f.el.style.transform = 'translate(' + (x - g.base / 2) + 'px,' + (y - g.base) + 'px) scale(' + s + ') rotate(' + (f.dir * 360 * e) + 'deg)';
       f.sh.style.opacity = Math.max(0, 1 - t * 2);
-      if (t >= 1) { f.state = 'sit'; f.el.classList.add('sit'); f.el.style.zIndex = 5; f.sh.remove(); }
+      if (t >= 1) { f.state = 'sit'; f.el.classList.add('sit'); f.el.style.zIndex = 5; f.sh.remove(); setPose(f.el.querySelector('.fimg'), f.n, 'stoi'); }
     }
   });
   G.flyers = G.flyers.filter(f => f.state !== 'gone');
@@ -533,6 +546,7 @@ function flyPress(n, src) {
   if (src !== 'mic') flashKey(n, 'bad');
   // złe zwierzątko odlatuje do tyłu i już nie wraca
   front.state = 'back'; front.bt = 0; front.p0 = front.p;
+  setPose(front.el.querySelector('.fimg'), front.n, 'ups');
   const c = ch(front.n);
   const tmp = document.createElement('div');
   tmp.style.cssText = 'position:absolute;left:' + (front.x - 10) + 'px;top:' + Math.max(40, front.y - flyGeom().base * front.s * 0.9) + 'px;width:20px;height:20px;';
@@ -556,6 +570,7 @@ function flyHit(f, src) {
   f.y1 = g.H - 6 - row * sitSize * 0.75;
   f.s1 = sitSize / g.base;
   f.el.querySelectorAll('.wing').forEach(w => w.remove());
+  setPose(f.el.querySelector('.fimg'), f.n, 'skacze');
   if (G.hits % 3 === 1 || G.L.count - G.hits < 1) { const hl = rnd(SQ_HIT_LINES); bubble(f.el.querySelector('.fimg'), esc(hl), 1000, { tag: 'fly' }); if (src !== 'mic') setTimeout(() => say(hl, ch(f.n), { max: 6 }), 380); }
   $('#flyCount').textContent = '🐾 ' + G.hits + ' / ' + G.L.count;
   if (G.streak === 5 || G.streak === 10) kibicSay(G.streak === 5 ? 'Ale seria! 5 z rzędu!' : 'Niesamowite! 10 z rzędu!');
@@ -565,6 +580,7 @@ function flyMiss(f) {
   f.el.style.transition = 'transform 0.45s, opacity 0.45s';
   f.el.style.transform += ' scale(1.5)';
   f.el.classList.add('bonk'); f.sh.remove();
+  setPose(f.el.querySelector('.fimg'), f.n, 'ups');
   setTimeout(() => f.el.remove(), 500);
   if (!G.useMic) SqAudio.bump();
   stage.classList.remove('shake'); void stage.offsetWidth; stage.classList.add('shake');
@@ -702,7 +718,7 @@ function stripPress(n, src, set) {
   G.wrong++; G.wrongRun++; G.streak = 0;
   if (src !== 'mic' && kbdNotes.includes(n)) flashKey(n, 'bad');
   const el = curTokEl();
-  el.querySelectorAll('.pic:not(.gone)').forEach(p => { p.classList.remove('shake'); void p.offsetWidth; p.classList.add('shake'); });
+  el.querySelectorAll('.pic:not(.gone)').forEach(p => { p.classList.remove('shake'); void p.offsetWidth; p.classList.add('shake'); setPose(p.querySelector('img'), p.dataset.n, 'ups', 650); });
   const want = remaining[0], c = ch(want);
   const heard = n.length > 1 ? 'To był czarny klawisz (' + n.replace('#', '♯') + ')!' : (src === 'mic' ? 'Słyszę ' + n + '…' : rnd(SQ_WRONG_LINES));
   bubble(el, esc(heard) + '<br>Szukamy: ' + esc(c.name) + ' — <b>' + want + '</b>', 1700, { tag: 'strip' });
@@ -714,7 +730,7 @@ function tokHit(tok, n, src) {
   G.wrongRun = 0;
   const el = curTokEl();
   const pic = el && el.querySelector('.pic[data-n="' + n + '"]');
-  if (pic) pic.classList.add('gone');
+  if (pic) { setPose(pic.querySelector('img'), n, 'skacze'); pic.classList.add('gone'); }
   if (src !== 'mic') flashKey(n, 'good');
 }
 function advance() {
