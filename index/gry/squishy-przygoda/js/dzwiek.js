@@ -146,7 +146,7 @@ const SqMic = (() => {
     if (onLevel) onLevel(rms);
     const now = performance.now(), thr = SENS[api.sens] || SENS.mid;
     minWin.push(rms); if (minWin.length > 8) minWin.shift();
-    if (now < api.mutedUntil || SqVoice.speaking()) { pending = null; return; }
+    if (now < api.mutedUntil || SqVoice.speaking() || (typeof SqBabble !== 'undefined' && SqBabble.speaking())) { pending = null; return; }
     const mn = Math.min.apply(null, minWin);
     if (!pending && rms > thr && rms > mn * 1.6 + thr * 0.3 && now - lastOnset > 200) {
       lastOnset = now; pending = { t: now, votes: {} };
@@ -191,6 +191,70 @@ const SqMic = (() => {
     running = false; pending = null;
     if (stream) stream.getTracks().forEach(t => t.stop());
     stream = null; onNote = onLevel = null;
+  };
+  return api;
+})();
+
+/* „Zwierzęca mowa” w stylu gier (animalese): każda litera to krótka sylabka.
+   Wysokość głosu = nuta zwierzątka (Czesio mówi na C, Dino na D … Hania na H),
+   o oktawę wyżej, żeby brzmiało wesoło; pytanie idzie w górę, wykrzyknik podskakuje. */
+const SqBabble = (() => {
+  const VOW = { a: [800, 1200], e: [500, 1900], i: [320, 2300], o: [520, 900], u: [360, 800], y: [420, 1600] };
+  const LIST = Object.values(VOW);
+  const PL = { 'ą': 'a', 'ę': 'e', 'ó': 'o', 'ś': 's', 'ć': 'c', 'ż': 'z', 'ź': 'z', 'ń': 'n', 'ł': 'l' };
+  let nodes = [], endAt = 0, token = 0;
+  const api = { enabled: true };
+  function stop() {
+    token++;
+    nodes.forEach(n => { try { n.stop(); } catch (e) {} });
+    nodes = []; endAt = 0;
+  }
+  api.stop = stop;
+  api.speaking = () => performance.now() < endAt + 300;
+  /* note: 'C'…'H'; opts.max — maks. liczba sylab; zwraca czas trwania w ms */
+  api.speak = (text, note, opts = {}) => {
+    if (!api.enabled || !SqAudio.enabled || SqAudio.quiet) return 0;
+    const c = SqAudio.ac(); if (!c) return 0;
+    stop();
+    const base = (SqAudio.FREQ[note] || SqAudio.FREQ.E) * 2;
+    const clean = String(text).replace(/<[^>]+>/g, '').toLowerCase();
+    const max = opts.max || 70;
+    const out = c.createGain(); out.gain.value = 0.3; out.connect(c.destination);
+    let t = c.currentTime + 0.03, n = 0;
+    const ends = /[?]\s*$/.test(clean) ? 'up' : /!\s*$/.test(clean) ? 'hop' : '';
+    const chars = [...clean];
+    chars.forEach((ch0, idx) => {
+      if (n >= max) return;
+      const ch = PL[ch0] || ch0;
+      if (ch === ' ') { t += 0.035; return; }
+      if (/[.,;:!?—–-]/.test(ch)) { t += 0.12; return; }
+      if (!/[a-z0-9]/.test(ch)) return;
+      n++;
+      const left = chars.length - idx;
+      let semi = (n % 3 === 0 ? 0.35 : 0) - (n % 5 === 0 ? 0.3 : 0);  // drobne „gadanie”, ale nuta zostaje czytelna
+      if (ends === 'up' && left < 5) semi += 3;
+      if (ends === 'hop' && left < 4) semi += 2;
+      const f = base * Math.pow(2, semi / 12);
+      const v = VOW[ch] || LIST[ch.charCodeAt(0) % LIST.length];
+      const isVowel = !!VOW[ch], dur = isVowel ? 0.07 : 0.045;
+      const o = c.createOscillator(); o.type = 'sawtooth'; o.frequency.setValueAtTime(f, t);
+      o.frequency.linearRampToValueAtTime(f * (isVowel ? 1.03 : 0.98), t + dur);
+      const env = c.createGain();
+      env.gain.setValueAtTime(0.0001, t); env.gain.linearRampToValueAtTime(1, t + 0.008);
+      env.gain.exponentialRampToValueAtTime(0.0005, t + dur);
+      v.forEach((fr, k) => {
+        const bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = fr; bp.Q.value = 6;
+        const g = c.createGain(); g.gain.value = k ? 0.6 : 1;
+        o.connect(bp); bp.connect(g); g.connect(env);
+      });
+      const dry = c.createGain(); dry.gain.value = 0.25; o.connect(dry); dry.connect(env);   // słychać też samą nutę
+      env.connect(out);
+      o.start(t); o.stop(t + dur + 0.02); nodes.push(o);
+      t += dur + 0.012;
+    });
+    const ms = (t - c.currentTime) * 1000;
+    endAt = performance.now() + ms;
+    return ms;
   };
   return api;
 })();

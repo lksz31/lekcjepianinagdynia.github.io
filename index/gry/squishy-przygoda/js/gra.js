@@ -8,13 +8,14 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 /* ══ Stan i zapis ══ */
 const SAVE_KEY = 'squishyPrzygoda.v1';
 const ST = { stars: {}, chars: ['C', 'D', 'E'], seen: {}, kibic: 'C',
-             set: { sound: true, voice: true, micSens: 'mid', teacher: false } };
+             set: { sound: true, voice: true, voiceMode: 'zwierzaki', micSens: 'mid', teacher: false } };
 function load() {
   try {
     const d = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null');
     if (d && typeof d === 'object') {
       Object.assign(ST, d);
-      ST.set = Object.assign({ sound: true, voice: true, micSens: 'mid', teacher: false }, d.set || {});
+      ST.set = Object.assign({ sound: true, voice: true, voiceMode: 'zwierzaki', micSens: 'mid', teacher: false }, d.set || {});
+      if (d.set && d.set.voice === false && !d.set.voiceMode) ST.set.voiceMode = 'cisza';
     }
   } catch (e) { /* brak dostępu do pamięci — gra działa bez zapisu */ }
   applySettings();
@@ -22,7 +23,8 @@ function load() {
 function save() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(ST)); } catch (e) {} }
 function applySettings() {
   SqAudio.enabled = ST.set.sound;
-  SqVoice.enabled = ST.set.voice;
+  SqVoice.enabled = ST.set.voiceMode === 'lektor';
+  SqBabble.enabled = ST.set.voiceMode === 'zwierzaki';
   SqMic.sens = ST.set.micSens;
 }
 
@@ -34,6 +36,15 @@ function ch(k) {
 }
 const hasChar = k => ST.chars.includes(k);
 
+
+/* Mowa zwierzątek: „zwierzęca” (sylabki na nucie zwierzątka) albo lektor przeglądarki. */
+function voiceNote(c) { return (c && (c.voice || c.note)) || 'E'; }
+function say(text, c, opts) {
+  if (ST.set.voiceMode === 'zwierzaki') return SqBabble.speak(text, voiceNote(c), opts);
+  if (ST.set.voiceMode === 'lektor') SqVoice.speak(text, c ? c.pitch : 1.2);
+  return 0;
+}
+function stopTalk() { SqVoice.stop(); SqBabble.stop(); }
 /* ══ Zadanka (płaska lista przystanków) ══ */
 const STATIONS = [];
 SQ_CHAPTERS.forEach((c, ci) => c.stations.forEach((s, si) => {
@@ -81,8 +92,8 @@ function dialog(seq, done, opts = {}) {
       '<div class="say">' + text + '</div>' +
       '<div class="btns"><button class="big-btn' + (last ? '' : ' blue') + '" id="dlgNext">' + (last ? (opts.lastLabel || 'Super! ▶') : 'Dalej ▶') + '</button></div></div>');
     if (opts.confetti && i === 0) confetti(card);
-    SqVoice.speak(text, c.pitch);
-    $('#dlgNext').onclick = () => { SqAudio.pop(); i++; if (i < seq.length) show(); else { SqVoice.stop(); closeOv(); if (done) done(); } };
+    say(text, c);
+    $('#dlgNext').onclick = () => { SqAudio.pop(); i++; if (i < seq.length) show(); else { stopTalk(); closeOv(); if (done) done(); } };
   };
   show();
 }
@@ -177,7 +188,7 @@ function critterTalk(el, k) {
   const b = bubble(el, esc(line) + (ST.kibic !== k ? '<button class="bub-btn">⭐ Wybierz mnie na kibica</button>' : ''), 3600, { tag: 'crit', replace: true });
   const btn = b.querySelector('.bub-btn');
   if (btn) btn.onclick = () => { ST.kibic = k; save(); SqAudio.sparkle(); renderHome(); };
-  SqVoice.speak(line, c.pitch);
+  say(line, c);
   if (c.note) SqAudio.note(c.note, 0.8);
 }
 function critterClick(el, k) {
@@ -214,7 +225,7 @@ function pickKibic() {
     '<div class="btns"><button class="big-btn gray" id="pkClose">Zamknij</button></div></div>');
   card.querySelectorAll('.picker button').forEach(b => b.onclick = () => {
     ST.kibic = b.dataset.k; save(); SqAudio.pop();
-    const c = ch(ST.kibic); SqVoice.speak(rnd(['Hura! Będę ci kibicować!', 'Super! Lecimy razem!']), c.pitch);
+    const c = ch(ST.kibic); say(rnd(['Hura! Będę ci kibicować!', 'Super! Lecimy razem!']), c);
     closeOv(); renderHome();
   });
   $('#pkClose').onclick = closeOv;
@@ -225,14 +236,16 @@ function openSettings() {
   const sw = (id, on) => '<button class="switch' + (on ? ' on' : '') + '" id="' + id + '" aria-pressed="' + on + '"></button>';
   openOv('<div class="dlg" style="text-align:left;align-items:stretch"><h2 style="text-align:center">⚙️ Ustawienia</h2>' +
     '<div class="set-row"><div>🔊 Dźwięki gry</div>' + sw('sSound', ST.set.sound) + '</div>' +
-    '<div class="set-row"><div>🗣️ Czytanie dymków na głos<small>' + (SqVoice.available() ? 'Zwierzątka mówią głosem przeglądarki.' : 'Ta przeglądarka nie umie czytać na głos.') + '</small></div>' + sw('sVoice', ST.set.voice) + '</div>' +
+    '<div class="set-row"><div>🗣️ Głos zwierzątek<small>„Zwierzęcy” — gadają sylabkami, każde na swojej nucie (Czesio na C … Hania na H).</small></div><select id="sVoiceMode"><option value="zwierzaki">zwierzęcy</option><option value="lektor"' + (SqVoice.available() ? '' : ' disabled') + '>lektor czyta słowa</option><option value="cisza">bez głosu</option></select></div>' +
     '<div class="set-row"><div>🎤 Czułość mikrofonu<small>Wyższa — słyszy cichsze pianino, ale też więcej hałasu.</small></div><select id="sMic"><option value="low">niska</option><option value="mid">średnia</option><option value="high">wysoka</option></select></div>' +
     '<div class="set-row"><div>👩‍🏫 Tryb nauczyciela<small>Wszystkie zadanka otwarte od razu (gwiazdki i postacie nadal zdobywa się normalnie).</small></div>' + sw('sTeach', ST.set.teacher) + '</div>' +
     '<div class="set-row" style="border:none"><div>🔄 Zacznij przygodę od nowa<small>Usuwa gwiazdki i odblokowane postacie.</small></div><button class="chip-btn" id="sReset">Wyczyść</button></div>' +
     '<div class="btns"><button class="big-btn blue" id="sClose">Gotowe</button></div></div>');
   $('#sMic').value = ST.set.micSens;
   const tog = (id, key) => $(id).onclick = e => { ST.set[key] = !ST.set[key]; e.currentTarget.classList.toggle('on', ST.set[key]); applySettings(); save(); };
-  tog('#sSound', 'sound'); tog('#sVoice', 'voice'); tog('#sTeach', 'teacher');
+  tog('#sSound', 'sound'); tog('#sTeach', 'teacher');
+  $('#sVoiceMode').value = ST.set.voiceMode;
+  $('#sVoiceMode').onchange = e => { ST.set.voiceMode = e.target.value; applySettings(); save(); const c = ch(ST.kibic) || ch('C'); say('Cześć! Tak teraz mówię!', c); };
   $('#sMic').onchange = e => { ST.set.micSens = e.target.value; applySettings(); save(); };
   $('#sReset').onclick = () => {
     if (!confirm('Na pewno zacząć od nowa? Gwiazdki i postacie znikną.')) return;
@@ -260,10 +273,10 @@ function openStation(i) {
       ? '<button class="big-btn" id="goMic">🎤 Gram na pianinie<small>mikrofon słucha</small></button><button class="big-btn blue" id="goTap">👆 Klikam klawisze<small>na ekranie</small></button>'
       : '<button class="big-btn" id="goTap">▶ Start<small>klikam klawisze</small></button><button class="big-btn blue" id="goMic">🎤 Gram na pianinie<small>mikrofon słucha</small></button>') +
     '</div><div class="btns"><button class="big-btn gray" id="goBack">← Mapa</button></div></div>');
-  SqVoice.speak(text, c.pitch);
-  $('#goTap').onclick = () => { SqVoice.stop(); closeOv(); startPlay(i, false); };
-  $('#goMic').onclick = () => { SqVoice.stop(); closeOv(); startPlay(i, true); };
-  $('#goBack').onclick = () => { SqVoice.stop(); closeOv(); };
+  say(text, c);
+  $('#goTap').onclick = () => { stopTalk(); closeOv(); startPlay(i, false); };
+  $('#goMic').onclick = () => { stopTalk(); closeOv(); startPlay(i, true); };
+  $('#goBack').onclick = () => { stopTalk(); closeOv(); };
 }
 
 /* ══ Ekran gry: wspólne ══ */
@@ -296,7 +309,7 @@ function startPlay(i, useMic) {
 function stopPlay() {
   cancelAnimationFrame(rafId);
   if (G) G.done = true;
-  SqMic.stop(); SqAudio.quiet = false; SqVoice.stop();
+  SqMic.stop(); SqAudio.quiet = false; stopTalk();
   $('#micBox').classList.add('hidden'); $('#btnMic').classList.remove('on');
   clearBubbles();
   G = null;
@@ -310,6 +323,7 @@ function kibicSay(text, ms = 1900) {
   const k = $('#kibic'); if (!k.firstChild) return;
   k.classList.remove('cheer'); void k.offsetWidth; k.classList.add('cheer');
   bubble(k, esc(text), ms, { tag: 'kibic' });
+  if (G && !G.useMic) say(text, ch(ST.kibic) || ch('C'), { max: 24 });
 }
 
 /* Klawiatura na ekranie (białe klawisze zwierzątek + czarne klawisze dla orientacji). */
@@ -499,7 +513,7 @@ function flyHit(f, src) {
   f.y1 = g.H - 6 - row * sitSize * 0.75;
   f.s1 = sitSize / g.base;
   f.el.querySelectorAll('.wing').forEach(w => w.remove());
-  if (G.hits % 3 === 1 || G.L.count - G.hits < 1) bubble(f.el.querySelector('.fimg'), esc(rnd(SQ_HIT_LINES)), 1000, { tag: 'fly' });
+  if (G.hits % 3 === 1 || G.L.count - G.hits < 1) { const hl = rnd(SQ_HIT_LINES); bubble(f.el.querySelector('.fimg'), esc(hl), 1000, { tag: 'fly' }); if (src !== 'mic') setTimeout(() => say(hl, ch(f.n), { max: 6 }), 380); }
   $('#flyCount').textContent = '🐾 ' + G.hits + ' / ' + G.L.count;
   if (G.streak === 5 || G.streak === 10) kibicSay(G.streak === 5 ? 'Ale seria! 5 z rzędu!' : 'Niesamowite! 10 z rzędu!');
 }
@@ -715,9 +729,9 @@ function finishStation(stars, stats) {
   const sp = card.querySelectorAll('.result-stars span');
   for (let i = 0; i < stars; i++) setTimeout(() => { sp[i].classList.add('on'); SqAudio.note(['C', 'E', 'G'][i], 0.5, 0, 0.3); }, 350 + i * 320);
   if (stars) { setTimeout(() => SqAudio.fanfare(), 350 + stars * 320); if (stars === 3) setTimeout(() => confetti(card), 1300); }
-  SqVoice.speak(msg, kc.pitch);
+  say(msg, kc);
   const usedMic = G.useMic;
-  const after = cb => { SqVoice.stop(); closeOv(); runUnlocks(cb); };
+  const after = cb => { stopTalk(); closeOv(); runUnlocks(cb); };
   if ($('#rNext')) $('#rNext').onclick = () => after(() => { stopPlay(); showHomeQuiet(); openStation(next.idx); });
   $('#rAgain').onclick = () => after(() => { stopPlay(); startPlay(s.idx, usedMic); });
   $('#rMap').onclick = () => after(() => goHome());
@@ -750,7 +764,7 @@ function startIntro() {
 $('#btnSettings').onclick = openSettings;
 $('#btnBack').onclick = () => { if (!G || G.done || confirm('Wrócić na mapę? To zadanko nie zostanie zapisane.')) goHome(); };
 $('#replayIntro').onclick = e => { e.preventDefault(); startIntro(); };
-document.addEventListener('visibilitychange', () => { if (document.hidden) SqVoice.stop(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) stopTalk(); });
 load();
 renderHome();
 if (!ST.seen.intro) setTimeout(startIntro, 400);
