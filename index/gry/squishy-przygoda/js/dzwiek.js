@@ -29,20 +29,30 @@ const SqAudio = (() => {
     if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur * 0.8);
     o.connect(dest); o.start(t); o.stop(t + dur + 0.05);
   }
-  /* Dźwięk „pianinka”: kilka harmonicznych z szybkim wybrzmieniem. */
-  api.note = (n, dur = 1.1, when = 0, vol = 0.42) => {
+  /* Dźwięk pianina: harmoniczne lekko „nieharmoniczne” jak w strunie, wyższe gasną szybciej,
+     krótki stuk młoteczka na początku. */
+  api.note = (n, dur = 1.6, when = 0, vol = 0.42, oct = 4) => {
     const c = ok(); if (!c || !FREQ[n]) return;
-    const t = c.currentTime + when, f = FREQ[n];
-    const g = c.createGain();
-    g.gain.setValueAtTime(0.0001, t);
-    g.gain.linearRampToValueAtTime(vol, t + 0.006);
-    g.gain.exponentialRampToValueAtTime(vol * 0.3, t + 0.22);
-    g.gain.exponentialRampToValueAtTime(0.0005, t + dur);
-    g.connect(master);
-    [[1, 1, 'triangle'], [2, 0.32, 'sine'], [3, 0.11, 'sine'], [4, 0.05, 'sine']].forEach(([m, a, type]) => {
-      const og = c.createGain(); og.gain.value = a; og.connect(g);
-      osc(c, type, f * m, t, dur, og);
+    const t = c.currentTime + when, f = FREQ[n] * Math.pow(2, oct - 4);
+    const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 5200; lp.connect(master);
+    const g = c.createGain(); g.connect(lp);
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + 0.004);
+    g.gain.exponentialRampToValueAtTime(vol * 0.45, t + 0.18);
+    g.gain.exponentialRampToValueAtTime(0.0004, t + dur);
+    [[1, 1], [2, 0.5], [3, 0.28], [4, 0.13], [5, 0.07], [6, 0.04]].forEach(([m, a]) => {
+      const o = c.createOscillator(); o.type = 'sine';
+      o.frequency.value = f * m * (1 + 0.00035 * m * m);
+      const og = c.createGain(); og.gain.setValueAtTime(a, t);
+      og.gain.exponentialRampToValueAtTime(a * 0.01, t + dur / (1 + 0.7 * (m - 1)));
+      o.connect(og); og.connect(g); o.start(t); o.stop(t + dur + 0.05);
     });
+    // stuk młoteczka
+    const len = Math.floor(c.sampleRate * 0.02), nb = c.createBuffer(1, len, c.sampleRate), d = nb.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+    const ns = c.createBufferSource(); ns.buffer = nb;
+    const bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = Math.min(4000, f * 6); bp.Q.value = 1.2;
+    const ng = c.createGain(); ng.gain.value = vol * 0.12;
+    ns.connect(bp); bp.connect(ng); ng.connect(lp); ns.start(t);
   };
   api.boing = () => { const c = ok(); if (!c) return; const t = c.currentTime; osc(c, 'sine', 240, t, 0.28, env(c, t, 0.22, 0.01, 0.3), 760); };
   api.pop = () => { const c = ok(); if (!c) return; const t = c.currentTime; osc(c, 'sine', 520, t, 0.12, env(c, t, 0.2, 0.005, 0.13), 1100); };
@@ -255,6 +265,110 @@ const SqBabble = (() => {
     const ms = (t - c.currentTime) * 1000;
     endAt = performance.now() + ms;
     return ms;
+  };
+  return api;
+})();
+
+
+/* Spokojna muzyczka w tle (mapa i lot): C – a – F – G, miękki pad, bas i rzadkie, delikatne dźwięki. */
+const SqMusic = (() => {
+  const PROG = [['C', 'E', 'G'], ['A', 'C', 'E'], ['F', 'A', 'C'], ['G', 'H', 'D']];
+  const BEAT = 60 / 66;
+  let timer = null, nextT = 0, step = 0, bus = null, on = false;
+  const api = { enabled: true };
+  const fr = (n, oct) => SqAudio.FREQ[n] * Math.pow(2, oct - 4);
+  function voice(c, f, type, t, dur, vol, att, cutoff) {
+    const o = c.createOscillator(); o.type = type; o.frequency.value = f;
+    const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = cutoff;
+    const g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + att);
+    g.gain.setValueAtTime(vol, t + Math.max(att, dur - 0.8)); g.gain.linearRampToValueAtTime(0.0001, t + dur);
+    o.connect(lp); lp.connect(g); g.connect(bus); o.start(t); o.stop(t + dur + 0.05);
+  }
+  function pluck(c, f, t, vol) {
+    const o = c.createOscillator(); o.type = 'sine'; o.frequency.value = f;
+    const o2 = c.createOscillator(); o2.type = 'triangle'; o2.frequency.value = f * 2;
+    const g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0004, t + 1.6);
+    const g2 = c.createGain(); g2.gain.value = 0.15;
+    o.connect(g); o2.connect(g2); g2.connect(g); g.connect(bus);
+    o.start(t); o2.start(t); o.stop(t + 1.7); o2.stop(t + 1.7);
+  }
+  function schedule() {
+    const c = SqAudio.ac(); if (!c || !on) return;
+    while (nextT < c.currentTime + 0.7) {
+      const bar = Math.floor(step / 4), beat = step % 4, ch = PROG[Math.floor(bar / 2) % 4];
+      if (step % 8 === 0) ch.forEach((n, i) => voice(c, fr(n, i ? 4 : 3), 'triangle', nextT, BEAT * 8 + 0.6, 0.045, 1.2, 700));
+      if (beat === 0) pluck(c, fr(ch[0], 3), nextT, 0.07);
+      if (Math.random() < 0.5) {
+        const pool = ch.concat(['D', 'A']);
+        pluck(c, fr(pool[Math.floor(Math.random() * pool.length)], 5), nextT + (Math.random() < 0.5 ? 0 : BEAT / 2), 0.03);
+      }
+      nextT += BEAT; step++;
+    }
+  }
+  api.playing = () => on;
+  api.play = () => {
+    if (on || !api.enabled || !SqAudio.enabled || SqAudio.quiet) return;
+    const c = SqAudio.ac(); if (!c) return;
+    bus = c.createGain(); bus.gain.setValueAtTime(0.0001, c.currentTime); bus.gain.linearRampToValueAtTime(0.9, c.currentTime + 2);
+    bus.connect(c.destination);
+    nextT = c.currentTime + 0.15; step = 0; on = true;
+    schedule(); timer = setInterval(schedule, 150);
+  };
+  api.stop = () => {
+    if (!on) return; on = false; clearInterval(timer);
+    const c = SqAudio.ac(), b = bus;
+    if (c && b) { b.gain.cancelScheduledValues(c.currentTime); b.gain.setValueAtTime(b.gain.value, c.currentTime); b.gain.linearRampToValueAtTime(0.0001, c.currentTime + 0.7); setTimeout(() => b.disconnect(), 900); }
+  };
+  return api;
+})();
+
+/* Akordy, które „czekają” na dźwięk: miękki pad brzmi i delikatnie pulsuje,
+   dopóki dziecko nie zagra właściwej nuty; potem płynnie zmienia się na następny. */
+const SqChords = (() => {
+  let bus = null, voices = [], curKey = '', pulse = null, cur = null;
+  const api = { enabled: true };
+  const fr = (n, oct) => SqAudio.FREQ[n] * Math.pow(2, oct - 4);
+  function ensureBus(c) { if (!bus) { bus = c.createGain(); bus.gain.value = 0.8; bus.connect(c.destination); } }
+  function fadeOut(c, vs, sec) {
+    vs.forEach(v => { v.g.gain.cancelScheduledValues(c.currentTime); v.g.gain.setValueAtTime(v.g.gain.value, c.currentTime);
+      v.g.gain.linearRampToValueAtTime(0.0001, c.currentTime + sec); v.o.stop(c.currentTime + sec + 0.05); });
+  }
+  function pluck(c, f, t, vol) {
+    const o = c.createOscillator(); o.type = 'triangle'; o.frequency.value = f;
+    const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1400;
+    const g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0004, t + 1.4);
+    o.connect(lp); lp.connect(g); g.connect(bus); o.start(t); o.stop(t + 1.5);
+  }
+  api.set = (chord) => {
+    if (!api.enabled || !SqAudio.enabled || SqAudio.quiet) return;
+    const c = SqAudio.ac(); if (!c) return; ensureBus(c);
+    const key = chord.join('');
+    if (key === curKey) return;
+    fadeOut(c, voices, 0.25);
+    curKey = key; cur = chord;
+    voices = chord.map((n, i) => {
+      const o = c.createOscillator(); o.type = i ? 'sine' : 'triangle';
+      o.frequency.value = fr(n, i ? 4 : 3);
+      const g = c.createGain(); const vol = i ? 0.04 : 0.06;
+      g.gain.setValueAtTime(0.0001, c.currentTime); g.gain.linearRampToValueAtTime(vol, c.currentTime + 0.3);
+      o.connect(g); g.connect(bus); o.start();
+      return { o, g };
+    });
+    // delikatne „czekanie”: co 2,2 s cichutkie rozłożenie akordu
+    clearInterval(pulse);
+    const arp = () => { if (!cur) return; const t = c.currentTime + 0.02; cur.forEach((n, i) => pluck(c, fr(n, 4), t + i * 0.16, 0.035)); };
+    arp(); pulse = setInterval(arp, 2200);
+  };
+  api.stop = (sec = 0.5) => {
+    clearInterval(pulse); pulse = null; cur = null; curKey = '';
+    const c = SqAudio.ac(); if (c) fadeOut(c, voices, sec); voices = [];
+  };
+  /* zakończenie: akord C rozłożony w górę i wyciszenie */
+  api.resolve = () => {
+    const c = SqAudio.ac(); if (!c || !api.enabled || SqAudio.quiet || !SqAudio.enabled) { api.stop(); return; }
+    ensureBus(c); api.stop(1.2);
+    const t = c.currentTime + 0.05; ['C', 'E', 'G'].forEach((n, i) => pluck(c, fr(n, 4), t + i * 0.12, 0.05)); pluck(c, fr('C', 3), t, 0.07);
   };
   return api;
 })();
