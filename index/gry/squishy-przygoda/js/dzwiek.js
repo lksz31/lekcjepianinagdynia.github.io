@@ -340,28 +340,40 @@ const SqChords = (() => {
     const g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0004, t + 1.4);
     o.connect(lp); lp.connect(g); g.connect(bus); o.start(t); o.stop(t + 1.5);
   }
+  const mf = m => 440 * Math.pow(2, (m - 69) / 12);
+  /* chord: plan z SqHarm ({bass, up:[midi], sus:{i, from}, label}) albo lista nazw (stary format) */
   api.set = (chord) => {
     if (!api.enabled || !SqAudio.enabled || SqAudio.quiet) return;
     const c = SqAudio.ac(); if (!c) return; ensureBus(c);
-    const key = chord.join('');
+    const spec = Array.isArray(chord) ? { bass: null, up: null, names: chord } : chord;
+    const key = spec.names ? spec.names.join('') : spec.bass + ':' + spec.up.join(',') + (spec.sus ? 's' : '');
     if (key === curKey) return;
-    fadeOut(c, voices, 0.25);
-    curKey = key; cur = chord;
-    voices = chord.map((n, i) => {
-      const o = c.createOscillator(); o.type = i ? 'sine' : 'triangle';
-      o.frequency.value = fr(n, i ? 4 : 3);
-      const g = c.createGain(); const vol = i ? 0.04 : 0.06;
-      g.gain.setValueAtTime(0.0001, c.currentTime); g.gain.linearRampToValueAtTime(vol, c.currentTime + 0.3);
+    fadeOut(c, voices, 0.35);
+    curKey = key; api.current = spec.label || key;
+    const t0 = c.currentTime;
+    let freqs;                                         // [freq, typ, głośność, (freq startowa opóźnienia)]
+    if (spec.names) freqs = spec.names.map((n, i) => [fr(n, i ? 4 : 3), i ? 'sine' : 'triangle', i ? 0.04 : 0.06]);
+    else {
+      freqs = [[mf(spec.bass), 'triangle', 0.06]].concat(spec.up.map((m, i) => [mf(m), 'sine', 0.032, spec.sus && spec.sus.i === i ? mf(spec.sus.from) : null]));
+    }
+    cur = freqs.slice(1).map(f => f[0]);
+    voices = freqs.map(([f, type, vol, from]) => {
+      const o = c.createOscillator(); o.type = type;
+      if (from) { o.frequency.setValueAtTime(from, t0); o.frequency.setValueAtTime(from, t0 + 0.85); o.frequency.exponentialRampToValueAtTime(f, t0 + 0.97); }
+      else o.frequency.value = f;
+      const g = c.createGain();
+      g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(vol, t0 + 0.3);
       o.connect(g); g.connect(bus); o.start();
       return { o, g };
     });
-    // delikatne „czekanie”: co 2,2 s cichutkie rozłożenie akordu
+    // delikatne „czekanie”: co 2,2 s cichutkie rozłożenie akordu (po rozwiązaniu opóźnienia)
     clearInterval(pulse);
-    const arp = () => { if (!cur) return; const t = c.currentTime + 0.02; cur.forEach((n, i) => pluck(c, fr(n, 4), t + i * 0.16, 0.035)); };
-    arp(); pulse = setInterval(arp, 2200);
+    const arp = () => { if (!cur) return; const t = c.currentTime + 0.02; cur.forEach((f, i) => pluck(c, f < 300 ? f * 2 : f, t + i * 0.16, 0.03)); };
+    if (spec.sus) setTimeout(arp, 1000); else arp();
+    pulse = setInterval(arp, 2200);
   };
   api.stop = (sec = 0.5) => {
-    clearInterval(pulse); pulse = null; cur = null; curKey = '';
+    clearInterval(pulse); pulse = null; cur = null; curKey = ''; api.current = null;
     const c = SqAudio.ac(); if (c) fadeOut(c, voices, sec); voices = [];
   };
   /* zakończenie: akord C rozłożony w górę i wyciszenie */

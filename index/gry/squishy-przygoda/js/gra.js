@@ -66,6 +66,8 @@ function updateMusic() {
 function stripChord() {
   if (G.wantMic && !G.micTried) return;
   const tok = flatTokens(G.li)[G.ti]; if (!tok) return;
+  const pl = G.plan && G.plan[G.li] && G.plan[G.li][G.ti];
+  if (pl) { G.chord = pl.label; SqChords.set(pl); return; }
   G.chord = chordFor(tok.notes, G.chord);
   SqChords.set(CHORDS[G.chord]);
 }
@@ -601,7 +603,9 @@ function startStrips(s) {
   stage.innerHTML = '<div class="strip-scene" style="background:' + SQ_CHAPTERS[s.ch].bg + '"><div class="ex-instr">' + ex.instr + '</div><div class="strips" id="strips"></div></div>';
   const lines = parseEx(ex);
   const total = lines.reduce((a, l) => a + l.reduce((b, p) => b + p.length, 0), 0);
-  Object.assign(G, { kind: 'strip', ex, lines, li: 0, ti: 0, total, doneTok: 0, lastHit: { n: null, t: 0 } });
+  let plan = null;
+  try { plan = SqHarm.plan(lines, s.ch + 1); } catch (e) { plan = null; }
+  Object.assign(G, { kind: 'strip', ex, lines, li: 0, ti: 0, total, doneTok: 0, lastHit: { n: null, t: 0 }, plan, chord: null });
   renderStrips(true);
   window.addEventListener('resize', fitStrips);
 }
