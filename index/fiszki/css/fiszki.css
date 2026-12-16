@@ -562,3 +562,8 @@ body.kid-mode .place-arrow-btn:hover{background:linear-gradient(135deg,#29b6f6,#
 .bc-mini-keys .bc-white{height:104px;}
 .bc-mini-keys .bc-black{height:64px;}
 .bc-mini-keys{width:100%;display:flex;justify-content:center;}
+
+.bc-noslash{margin-top:6px;font-size:0.82rem;font-weight:600;color:#475569;}
+.bc-noslash-name{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700;color:var(--navy);vertical-align:middle;}
+.bc-noslash-name .bc-num-line{font-size:0.5em;}
+.bc-noslash-fig{color:#8a6d1a;font-weight:700;}

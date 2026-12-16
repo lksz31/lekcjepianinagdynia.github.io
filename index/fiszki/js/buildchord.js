@@ -824,6 +824,71 @@ function bcKeyClass(pc, targetPcs, answered){
   return isSel ? ' sel' : '';
 }
 
+/* ── Akord ze slashem zapisany bez slasha ──
+   Te same dźwięki czytane od basu (bas = pryma). Jeśli istnieje zwykła
+   nazwa (np. G9/H → hm7♭5 z dodaną ♭13) — pokazujemy ją; jeśli nie
+   (np. As7/Des), wypisujemy dźwięki od basu z cyframi interwałów. */
+function bcNoSlashInfo(chord){
+  if(!chord || !chord.slashBass) return null;
+  const bass = chord.slashBass.note;
+  const key = bcNoteSetKey(chord.notes);
+  const cands = bcAllCandidates().filter(function(c){
+    return c.rootLetter===bass.l && c.rootAcc===bass.a && c.setKey===key;
+  });
+  if(cands.length){
+    cands.sort(function(a,b){
+      return (a.addOn?1:0)-(b.addOn?1:0) || (a.quality.tier==='basic'?0:1)-(b.quality.tier==='basic'?0:1) ||
+             bcChordNameEN(a).length-bcChordNameEN(b).length;
+    });
+    return {chord:cands[0]};
+  }
+  /* Brak gotowej nazwy — interwały od basu */
+  const BASE=[0,2,4,5,7,9,11];
+  const bpc = bcPc(bass.l, bass.a), bi = BC_LETTERS.indexOf(bass.l);
+  const seen = {}, items = [];
+  chord.notes.forEach(function(n){
+    const k = n.l+n.a; if(seen[k] || (n.l===bass.l && n.a===bass.a)) return; seen[k]=1;
+    const d = (BC_LETTERS.indexOf(n.l)-bi+7)%7, st = ((bcPc(n.l,n.a)-bpc)%12+12)%12;
+    let diff = ((st-BASE[d]+6)%12+12)%12-6;
+    items.push({n:n, d:d, diff:diff});
+  });
+  const has7 = items.some(function(it){ return it.d===6; });
+  items.forEach(function(it){
+    const num = {1:has7?9:2, 2:3, 3:has7?11:4, 4:5, 5:has7?13:6, 6:7}[it.d];
+    it.num = num;
+    let pl, en;
+    if(it.d===6){
+      pl = it.diff===-1 ? '7' : it.diff===0 ? '7<' : it.diff===-2 ? '7>' : '7'+(it.diff>0?'<':'>');
+      en = it.diff===-1 ? '7' : it.diff===0 ? 'maj7' : it.diff===-2 ? 'bb7' : (it.diff>0?'#':'b')+'7';
+    } else {
+      const m = it.diff>0 ? '<'.repeat(it.diff) : '>'.repeat(-it.diff);
+      pl = num+m; en = (it.diff>0 ? '#'.repeat(it.diff) : 'b'.repeat(-it.diff))+num;
+    }
+    it.pl=pl; it.en=en;
+  });
+  items.sort(function(a,b){ return a.num-b.num; });
+  return {bass:bass, items:items, inversion:!chord.slashBass.foreign};
+}
+function bcAppendNoSlash(fb, chord){
+  const info = bcNoSlashInfo(chord);
+  if(!fb || !info) return;
+  const en = bcNameLang==='en';
+  const el = document.createElement('div');
+  el.className = 'bc-noslash';
+  const bassName = en ? bcNoteSymbolEN(chord.slashBass.note) : bcStem(chord.slashBass.note.l, chord.slashBass.note.a);
+  if(info.chord){
+    el.innerHTML = 'Bez slasha (czytając od basu <b>'+bcEscapeHtml(bassName)+'</b>): <span class="bc-noslash-name">'+bcRenderLabelHTML(info.chord, bcNameLang)+'</span>';
+  } else {
+    const nm = function(n){ return en ? bcNoteSymbolEN(n) : bcStem(n.l,n.a); };
+    const lead = info.inversion
+      ? 'Bez slasha to po prostu ten sam akord <b>w przewrocie</b> (w basie jest dźwięk akordu, nie pryma). Od basu <b>'
+      : 'Bez slasha nie ma na to jednej standardowej nazwy. Od basu <b>';
+    el.innerHTML = lead+bcEscapeHtml(bassName)+'</b>: '+
+      info.items.map(function(it){ return bcEscapeHtml(nm(it.n))+' <span class="bc-noslash-fig">('+bcEscapeHtml(en?it.en:it.pl)+')</span>'; }).join(', ')+'.';
+  }
+  fb.appendChild(el);
+}
+
 function bcCheckPiano(){
   if(!bcCurrent || bcCurrent.answered) return;
   const matched = bcAcceptedVariants(bcCurrent).find(function(v){
@@ -846,6 +911,7 @@ function bcCheckPiano(){
     ? '✓ Dobrze! ' + correctStr
     : '✗ Niepoprawnie. ' + (isAlt ? 'Przykładowe poprawne dźwięki: ' : 'Poprawne dźwięki: ') + correctStr + (isAlt ? BC_ALT_HINT : '');
   fb.className = 'gc-feedback ' + (isRight ? 'gc-ok' : 'gc-bad');
+  bcAppendNoSlash(fb, bcCurrent);
   bcRenderScore();
   document.getElementById('bcNextBtn').style.display = 'inline-block';
 }
@@ -1069,6 +1135,7 @@ function bcCheckTypedAnswer(){
   if(!isRight && parsed.bad.length) msg += ' (Nierozpoznane znaki pominięto: "'+parsed.bad.join('')+'")';
   fb.textContent = msg;
   fb.className = 'gc-feedback ' + (isRight ? 'gc-ok' : 'gc-bad');
+  bcAppendNoSlash(fb, bcCurrent);
   bcRenderScore();
   document.getElementById('bcNextBtn').style.display = 'inline-block';
 }
@@ -1507,6 +1574,7 @@ function bcAnswerName(idx){
   const fb = document.getElementById('bcNameFeedback');
   fb.textContent = (isRight ? '✓ Dobrze! ' : '✗ Niepoprawnie. Poprawna odpowiedź: ') + correctLabel + (isRight?'':'.');
   fb.className = 'gc-feedback ' + (isRight ? 'gc-ok' : 'gc-bad');
+  bcAppendNoSlash(fb, bcCurrent);
   bcRenderScore();
   document.getElementById('bcNextBtn').style.display = 'inline-block';
 }
@@ -1521,6 +1589,7 @@ function bcCheckNameTypedAnswer(){
   const fb = document.getElementById('bcNameTypedFeedback');
   fb.textContent = (isRight ? '✓ Dobrze! ' : '✗ Niepoprawnie. Poprawna odpowiedź: ') + correctLabel + (isRight?'':'.');
   fb.className = 'gc-feedback ' + (isRight ? 'gc-ok' : 'gc-bad');
+  bcAppendNoSlash(fb, bcCurrent);
   bcRenderScore();
   document.getElementById('bcNextBtn').style.display = 'inline-block';
 }
