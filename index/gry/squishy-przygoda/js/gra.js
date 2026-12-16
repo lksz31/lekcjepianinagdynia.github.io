@@ -496,6 +496,14 @@ function flyLoop(ts) {
     if (f.state === 'fly') {
       f.p += dt / G.L.travel;
       if (f.p >= 1) { f.p = 1; placeFlyer(f, g); flyMiss(f); } else placeFlyer(f, g);
+    } else if (f.state === 'back') {
+      f.bt = Math.min(1, f.bt + dt / 0.9);
+      const e = f.bt * f.bt;
+      f.p = Math.max(0, f.p0 * (1 - e));
+      placeFlyer(f, g);
+      f.el.style.opacity = String(1 - e);
+      f.sh.style.opacity = String((1 - e) * 0.5);
+      if (f.bt >= 1) { f.state = 'gone'; f.el.remove(); f.sh.remove(); }
     } else if (f.state === 'jump') {
       f.jt = Math.min(1, f.jt + dt / 0.75);
       const t = f.jt, e = t * (2 - t);
@@ -508,7 +516,7 @@ function flyLoop(ts) {
   });
   G.flyers = G.flyers.filter(f => f.state !== 'gone');
   $('#progBar').style.width = ((G.hits + G.miss) / G.L.count * 100) + '%';
-  if (G.spawned >= G.L.count && !G.flyers.some(f => f.state === 'fly' || f.state === 'jump') && !G.finishing) {
+  if (G.spawned >= G.L.count && !G.flyers.some(f => f.state === 'fly' || f.state === 'jump' || f.state === 'back') && !G.finishing) {
     G.finishing = true;
     setTimeout(() => { if (G && !G.done) flyFinish(); }, 700);
   }
@@ -518,17 +526,23 @@ function flyPress(n, src) {
   if (cand.length) { flyHit(cand[0], src); return; }
   const front = G.flyers.filter(f => f.state === 'fly').sort((a, b) => b.p - a.p)[0];
   if (!front) return;                              // nic nie leci — nie liczymy jako błąd
-  G.wrong++; G.wrongRun++; G.streak = 0;
+  if (src === 'mic' && G.lastFlyHit && n === G.lastFlyHit.n && performance.now() - G.lastFlyHit.t < 700) return;   // echo poprzedniego dźwięku
+  G.wrong++; G.wrongRun++; G.streak = 0; G.miss++;
   if (src !== 'mic') flashKey(n, 'bad');
-  front.el.classList.remove('shake'); void front.el.offsetWidth; front.el.classList.add('shake');
+  // złe zwierzątko odlatuje do tyłu i już nie wraca
+  front.state = 'back'; front.bt = 0; front.p0 = front.p;
   const c = ch(front.n);
-  bubble(front.el.querySelector('.fimg'), esc(rnd(SQ_WRONG_LINES)) + (G.L.letters || G.wrongRun >= 2 ? '<br>Jestem ' + esc(c.name) + ' — klawisz <b>' + front.n + '</b>' : ''), 1500, { tag: 'fly' });
+  const tmp = document.createElement('div');
+  tmp.style.cssText = 'position:absolute;left:' + (front.x - 10) + 'px;top:' + Math.max(40, front.y - flyGeom().base * front.s * 0.9) + 'px;width:20px;height:20px;';
+  stage.appendChild(tmp);
+  bubble(tmp, esc(rnd(['Ups, to nie mój klawisz! Odlatuję…', 'Ojej! Lecę z powrotem…', 'Pa pa! Następnym razem!'])) + '<br>Jestem ' + esc(c.name) + ' — klawisz <b>' + front.n + '</b>', 1600, { tag: 'fly' });
+  setTimeout(() => tmp.remove(), 50);
   if (G.wrongRun >= 2) hintKey(front.n);
   if (G.wrongRun === 3) kibicSay('Popatrz na czarne klawisze — pomagają znaleźć drogę!', 2600);
 }
 function flyHit(f, src) {
   const g = flyGeom();
-  G.hits++; G.streak++; G.wrongRun = 0;
+  G.hits++; G.streak++; G.wrongRun = 0; G.lastFlyHit = { n: f.n, t: performance.now() };
   if (src !== 'mic') { flashKey(f.n, 'good'); setTimeout(() => SqAudio.boing(), 140); }
   f.state = 'jump'; f.jt = 0;
   f.dir = f.x < g.W / 2 ? -1 : (f.x > g.W / 2 ? 1 : (G.hits % 2 ? -1 : 1));
@@ -562,7 +576,7 @@ function flyMiss(f) {
   if (G.miss === 2) kibicSay('Nic nie szkodzi! Próbuj dalej!');
 }
 function flyFinish() {
-  const acc = G.hits / (G.L.count + G.wrong * 0.5);
+  const acc = G.hits / G.L.count;                 // pomyłka = zwierzątko odlatuje, więc już kosztuje punkt
   const stars = acc >= 0.9 ? 3 : acc >= 0.7 ? 2 : acc >= 0.4 ? 1 : 0;
   finishStation(stars, 'Złapane: <b>' + G.hits + '</b> z ' + G.L.count + ' · pomyłki: ' + G.wrong);
 }
