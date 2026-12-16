@@ -43,8 +43,9 @@ function poseImg(k, pose) {
 }
 function setPose(img, k, pose, backMs) {
   if (!img || !SQ_POSED.includes(k)) return;
+  clearTimeout(img._pt);
   img.src = poseImg(k, pose);
-  if (backMs) { clearTimeout(img._pt); img._pt = setTimeout(() => { if (img.isConnected) img.src = poseImg(k, img.dataset.base || 'stoi'); }, backMs); }
+  if (backMs) { img._pt = setTimeout(() => { if (img.isConnected) img.src = poseImg(k, img.dataset.base || 'stoi'); }, backMs); }
 }
 SQ_POSED.split('').forEach(k => ['skacze', 'leci', 'ups'].forEach(p => { const im = new Image(); im.src = 'zwierzatka/' + k + '-' + p + '.webp'; }));
 
@@ -730,7 +731,7 @@ function tokHit(tok, n, src) {
   G.wrongRun = 0;
   const el = curTokEl();
   const pic = el && el.querySelector('.pic[data-n="' + n + '"]');
-  if (pic) { setPose(pic.querySelector('img'), n, 'skacze'); pic.classList.add('gone'); }
+  if (pic) { pic.classList.remove('shake'); setPose(pic.querySelector('img'), n, 'skacze'); pic.classList.add('gone'); }
   if (src !== 'mic') flashKey(n, 'good');
 }
 function advance() {
