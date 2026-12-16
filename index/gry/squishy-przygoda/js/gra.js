@@ -8,13 +8,13 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 /* ══ Stan i zapis ══ */
 const SAVE_KEY = 'squishyPrzygoda.v1';
 const ST = { stars: {}, chars: ['C', 'D', 'E'], seen: {}, kibic: 'C',
-             set: { sound: true, voice: true, voiceMode: 'zwierzaki', micSens: 'mid', teacher: false } };
+             set: { sound: true, music: true, voice: true, voiceMode: 'zwierzaki', micSens: 'mid', teacher: false } };
 function load() {
   try {
     const d = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null');
     if (d && typeof d === 'object') {
       Object.assign(ST, d);
-      ST.set = Object.assign({ sound: true, voice: true, voiceMode: 'zwierzaki', micSens: 'mid', teacher: false }, d.set || {});
+      ST.set = Object.assign({ sound: true, music: true, voice: true, voiceMode: 'zwierzaki', micSens: 'mid', teacher: false }, d.set || {});
       if (d.set && d.set.voice === false && !d.set.voiceMode) ST.set.voiceMode = 'cisza';
     }
   } catch (e) { /* brak dostępu do pamięci — gra działa bez zapisu */ }
@@ -25,6 +25,7 @@ function applySettings() {
   SqAudio.enabled = ST.set.sound;
   SqVoice.enabled = ST.set.voiceMode === 'lektor';
   SqBabble.enabled = ST.set.voiceMode === 'zwierzaki';
+  SqMusic.enabled = SqChords.enabled = ST.set.music !== false;
   SqMic.sens = ST.set.micSens;
 }
 
@@ -45,6 +46,29 @@ function say(text, c, opts) {
   return 0;
 }
 function stopTalk() { SqVoice.stop(); SqBabble.stop(); }
+
+/* ══ Muzyka: spokojne tło (mapa, lot) i akordy czekające na dźwięk (paski) ══ */
+const CHORDS = { C: ['C', 'E', 'G'], Dm: ['D', 'F', 'A'], Em: ['E', 'G', 'H'], F: ['F', 'A', 'C'], G: ['G', 'H', 'D'], Am: ['A', 'C', 'E'] };
+const CHORD_PREF = { C: ['C', 'F', 'Am'], D: ['G', 'Dm'], E: ['C', 'Em', 'Am'], F: ['F', 'Dm'], G: ['C', 'G', 'Em'], A: ['F', 'Am', 'Dm'], H: ['G', 'Em'] };
+function chordFor(notes, prev) {
+  const fits = k => notes.every(n => CHORDS[k].includes(n));
+  if (prev && fits(prev)) return prev;
+  for (const k of (CHORD_PREF[notes[0]] || ['C'])) if (fits(k)) return k;
+  for (const k of Object.keys(CHORDS)) if (fits(k)) return k;
+  return (CHORD_PREF[notes[0]] || ['C'])[0];
+}
+function updateMusic() {
+  const silent = document.hidden || SqAudio.quiet || !SqAudio.enabled || ST.set.music === false;
+  if (silent || (G && (G.useMic || G.done || G.kind === 'strip'))) SqMusic.stop();
+  else SqMusic.play();
+  if (G && G.kind === 'strip' && !G.done && !G.useMic && !silent) stripChord(); else if (!G || G.useMic || silent) SqChords.stop();
+}
+function stripChord() {
+  if (G.wantMic && !G.micTried) return;
+  const tok = flatTokens(G.li)[G.ti]; if (!tok) return;
+  G.chord = chordFor(tok.notes, G.chord);
+  SqChords.set(CHORDS[G.chord]);
+}
 /* ══ Zadanka (płaska lista przystanków) ══ */
 const STATIONS = [];
 SQ_CHAPTERS.forEach((c, ci) => c.stations.forEach((s, si) => {
@@ -236,14 +260,15 @@ function openSettings() {
   const sw = (id, on) => '<button class="switch' + (on ? ' on' : '') + '" id="' + id + '" aria-pressed="' + on + '"></button>';
   openOv('<div class="dlg" style="text-align:left;align-items:stretch"><h2 style="text-align:center">⚙️ Ustawienia</h2>' +
     '<div class="set-row"><div>🔊 Dźwięki gry</div>' + sw('sSound', ST.set.sound) + '</div>' +
+    '<div class="set-row"><div>🎵 Muzyczka i akordy<small>Spokojna muzyka na mapie, a w paskach akordy czekające na dźwięk.</small></div>' + sw('sMusic', ST.set.music !== false) + '</div>' +
     '<div class="set-row"><div>🗣️ Głos zwierzątek<small>„Zwierzęcy” — gadają sylabkami, każde na swojej nucie (Czesio na C … Hania na H).</small></div><select id="sVoiceMode"><option value="zwierzaki">zwierzęcy</option><option value="lektor"' + (SqVoice.available() ? '' : ' disabled') + '>lektor czyta słowa</option><option value="cisza">bez głosu</option></select></div>' +
     '<div class="set-row"><div>🎤 Czułość mikrofonu<small>Wyższa — słyszy cichsze pianino, ale też więcej hałasu.</small></div><select id="sMic"><option value="low">niska</option><option value="mid">średnia</option><option value="high">wysoka</option></select></div>' +
     '<div class="set-row"><div>👩‍🏫 Tryb nauczyciela<small>Wszystkie zadanka otwarte od razu (gwiazdki i postacie nadal zdobywa się normalnie).</small></div>' + sw('sTeach', ST.set.teacher) + '</div>' +
     '<div class="set-row" style="border:none"><div>🔄 Zacznij przygodę od nowa<small>Usuwa gwiazdki i odblokowane postacie.</small></div><button class="chip-btn" id="sReset">Wyczyść</button></div>' +
     '<div class="btns"><button class="big-btn blue" id="sClose">Gotowe</button></div></div>');
   $('#sMic').value = ST.set.micSens;
-  const tog = (id, key) => $(id).onclick = e => { ST.set[key] = !ST.set[key]; e.currentTarget.classList.toggle('on', ST.set[key]); applySettings(); save(); };
-  tog('#sSound', 'sound'); tog('#sTeach', 'teacher');
+  const tog = (id, key) => $(id).onclick = e => { ST.set[key] = !(ST.set[key] !== false); e.currentTarget.classList.toggle('on', ST.set[key]); applySettings(); save(); updateMusic(); };
+  tog('#sSound', 'sound'); tog('#sMusic', 'music'); tog('#sTeach', 'teacher');
   $('#sVoiceMode').value = ST.set.voiceMode;
   $('#sVoiceMode').onchange = e => { ST.set.voiceMode = e.target.value; applySettings(); save(); const c = ch(ST.kibic) || ch('C'); say('Cześć! Tak teraz mówię!', c); };
   $('#sMic').onchange = e => { ST.set.micSens = e.target.value; applySettings(); save(); };
@@ -294,7 +319,7 @@ function startPlay(i, useMic) {
   $('#progBar').style.width = '0%';
   const kc = ch(ST.kibic) || ch('C');
   $('#kibic').innerHTML = '<img src="' + kc.img + '" alt="">';
-  G = { st: s, notes: notes.split(''), useMic: false, wrong: 0, wrongRun: 0, streak: 0, done: false, paused: false };
+  G = { st: s, notes: notes.split(''), useMic: false, wantMic: useMic, wrong: 0, wrongRun: 0, streak: 0, done: false, paused: false };
   if (s.fly) {
     const L = SQ_FLY_LEVELS[s.fly];
     buildKbd(G.notes, { icons: L.keyIcons, letters: L.keyLetters });
@@ -303,13 +328,14 @@ function startPlay(i, useMic) {
     buildKbd(G.notes, { icons: true, letters: true });
     startStrips(s);
   }
-  setMic(useMic);
+  setMic(useMic).then(() => { if (G) G.micTried = true; updateMusic(); });
+  updateMusic();
   setTimeout(() => kibicSay(rnd(['Dasz radę!', 'Kibicuję ci!', 'Do dzieła!', 'Powodzenia!'])), 500);
 }
 function stopPlay() {
   cancelAnimationFrame(rafId);
   if (G) G.done = true;
-  SqMic.stop(); SqAudio.quiet = false; stopTalk();
+  SqMic.stop(); SqAudio.quiet = false; stopTalk(); SqChords.stop();
   $('#micBox').classList.add('hidden'); $('#btnMic').classList.remove('on');
   clearBubbles();
   G = null;
@@ -318,6 +344,7 @@ function goHome() {
   stopPlay();
   $('#play').classList.add('hidden'); $('#home').classList.remove('hidden');
   renderHome();
+  updateMusic();
 }
 function kibicSay(text, ms = 1900) {
   const k = $('#kibic'); if (!k.firstChild) return;
@@ -368,7 +395,7 @@ document.addEventListener('keydown', e => {
 /* Wejście z dowolnego źródła: klik, klawiatura komputera, mikrofon. */
 function press(n, src, set) {
   if (!G || G.done || G.paused) return;
-  if (src !== 'mic' && kbdNotes.includes(n)) flashKey(n, 'down');
+  if (src !== 'mic' && kbdNotes.includes(n)) { flashKey(n, 'down'); SqAudio.note(n, 1.6); }
   if (G.kind === 'fly') { if (n) flyPress(n, src); }
   else stripPress(n, src, set);
 }
@@ -399,7 +426,7 @@ async function setMic(on) {
   $('#micBox').classList.remove('hidden'); $('#btnMic').classList.add('on');
   kibicSay('Słucham! Graj na pianinie 🎹', 2200);
 }
-$('#btnMic').onclick = () => { if (G) setMic(!G.useMic); };
+$('#btnMic').onclick = () => { if (G) setMic(!G.useMic).then(updateMusic); };
 
 /* ══ TRYB „LOT”: zwierzątka lecą w naszą stronę ══ */
 function startFly(s) {
@@ -492,7 +519,7 @@ function flyPress(n, src) {
   const front = G.flyers.filter(f => f.state === 'fly').sort((a, b) => b.p - a.p)[0];
   if (!front) return;                              // nic nie leci — nie liczymy jako błąd
   G.wrong++; G.wrongRun++; G.streak = 0;
-  if (src !== 'mic') { flashKey(n, 'bad'); SqAudio.oops(); }
+  if (src !== 'mic') flashKey(n, 'bad');
   front.el.classList.remove('shake'); void front.el.offsetWidth; front.el.classList.add('shake');
   const c = ch(front.n);
   bubble(front.el.querySelector('.fimg'), esc(rnd(SQ_WRONG_LINES)) + (G.L.letters || G.wrongRun >= 2 ? '<br>Jestem ' + esc(c.name) + ' — klawisz <b>' + front.n + '</b>' : ''), 1500, { tag: 'fly' });
@@ -502,7 +529,7 @@ function flyPress(n, src) {
 function flyHit(f, src) {
   const g = flyGeom();
   G.hits++; G.streak++; G.wrongRun = 0;
-  if (src !== 'mic') { flashKey(f.n, 'good'); SqAudio.note(f.n, 0.9); setTimeout(() => SqAudio.boing(), 90); }
+  if (src !== 'mic') { flashKey(f.n, 'good'); setTimeout(() => SqAudio.boing(), 140); }
   f.state = 'jump'; f.jt = 0;
   f.dir = f.x < g.W / 2 ? -1 : (f.x > g.W / 2 ? 1 : (G.hits % 2 ? -1 : 1));
   const k = f.dir < 0 ? G.benchL++ : G.benchR++;
@@ -592,7 +619,7 @@ function renderStrips(first) {
   fitStrips();
   markNow();
   if (!first) {
-    setTimeout(() => { const el = curTokEl(); if (el && G) bubble(el, esc(rnd(['Teraz ten pasek!', 'Następny pasek!', 'Hop, dalej!'])), 1100, { tag: 'strip' }); }, 300);
+    setTimeout(() => { if (!G || G.done || G.kind !== 'strip') return; const el = curTokEl(); if (el) bubble(el, esc(rnd(['Teraz ten pasek!', 'Następny pasek!', 'Hop, dalej!'])), 1100, { tag: 'strip' }); }, 300);
   }
 }
 function fitStrips() {
@@ -630,6 +657,7 @@ function curTokEl() { return $('#stripCur .tok[data-t="' + G.ti + '"]'); }
 function markNow() {
   document.querySelectorAll('#stripCur .tok.now').forEach(e => e.classList.remove('now'));
   const el = curTokEl(); if (el) el.classList.add('now');
+  if (!G.useMic && !(G.wantMic && !G.micTried)) stripChord();
 }
 function stripPress(n, src, set) {
   if (G.transit) { G.queued.push([n, src, set]); return; }
@@ -654,7 +682,7 @@ function stripPress(n, src, set) {
   const now = performance.now();
   if (src === 'mic' && n === G.lastHit.n && now - G.lastHit.t < 700) return;   // echo poprzedniego dźwięku
   G.wrong++; G.wrongRun++; G.streak = 0;
-  if (src !== 'mic' && kbdNotes.includes(n)) { flashKey(n, 'bad'); SqAudio.oops(); }
+  if (src !== 'mic' && kbdNotes.includes(n)) flashKey(n, 'bad');
   const el = curTokEl();
   el.querySelectorAll('.pic:not(.gone)').forEach(p => { p.classList.remove('shake'); void p.offsetWidth; p.classList.add('shake'); });
   const want = remaining[0], c = ch(want);
@@ -669,7 +697,7 @@ function tokHit(tok, n, src) {
   const el = curTokEl();
   const pic = el && el.querySelector('.pic[data-n="' + n + '"]');
   if (pic) pic.classList.add('gone');
-  if (src !== 'mic') { flashKey(n, 'good'); SqAudio.note(n, tok.long ? 1.5 : 0.8); }
+  if (src !== 'mic') flashKey(n, 'good');
 }
 function advance() {
   G.streak++; G.doneTok++;
@@ -710,6 +738,7 @@ function finishStation(stars, stats) {
   G.done = true;
   cancelAnimationFrame(rafId);
   SqMic.stop(); SqAudio.quiet = false;
+  SqMusic.stop(); if (G.kind === 'strip' && !G.useMic) SqChords.resolve(); else SqChords.stop();
   $('#micBox').classList.add('hidden'); $('#btnMic').classList.remove('on');
   const prev = ST.stars[s.id] || 0;
   if (stars > prev) ST.stars[s.id] = stars;
@@ -736,7 +765,7 @@ function finishStation(stars, stats) {
   $('#rAgain').onclick = () => after(() => { stopPlay(); startPlay(s.idx, usedMic); });
   $('#rMap').onclick = () => after(() => goHome());
 }
-function showHomeQuiet() { $('#play').classList.add('hidden'); $('#home').classList.remove('hidden'); renderHome(); }
+function showHomeQuiet() { $('#play').classList.add('hidden'); $('#home').classList.remove('hidden'); renderHome(); updateMusic(); }
 function pendingUnlocks() {
   const out = [];
   SQ_CHAPTERS.forEach((c, ci) => { if (chapterDone(ci)) c.unlocks.forEach(k => { if (!hasChar(k)) out.push({ k, seq: SQ_STORY.unlock[k] }); }); });
@@ -764,7 +793,9 @@ function startIntro() {
 $('#btnSettings').onclick = openSettings;
 $('#btnBack').onclick = () => { if (!G || G.done || confirm('Wrócić na mapę? To zadanko nie zostanie zapisane.')) goHome(); };
 $('#replayIntro').onclick = e => { e.preventDefault(); startIntro(); };
-document.addEventListener('visibilitychange', () => { if (document.hidden) stopTalk(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) stopTalk(); updateMusic(); });
+// przeglądarka pozwala grać dopiero po pierwszym dotknięciu
+['pointerdown', 'keydown'].forEach(ev => document.addEventListener(ev, () => updateMusic(), { once: true }));
 load();
 renderHome();
 if (!ST.seen.intro) setTimeout(startIntro, 400);
