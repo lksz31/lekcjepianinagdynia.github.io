@@ -173,6 +173,18 @@ function bcPickSlashBass(rootLetter, rootAcc, components, notes){
 }
 
 let bcDifficulty = 'adv'; /* 'basic' | 'adv' */
+/* Podstawowe: pryma akordu musi być toniką istniejącej tonacji — dur tylko
+   od tonik tonacji durowych (C…Cis, F…Ces), moll od tonik mollowych
+   (a…ais, d…as), zmniejszony/zwiększony od toniki dowolnej tonacji.
+   Dzięki temu nie pojawiają się np. Gis-dur, Des-moll, Eis, His czy Fes. */
+const BC_MAJOR_TONICS = ['C','G','D','A','E','H','F#','C#','F','Hb','Eb','Ab','Db','Gb','Cb'];
+const BC_MINOR_TONICS = ['A','E','H','F#','C#','G#','D#','A#','D','G','C','F','Hb','Eb','Ab'];
+function bcBasicRootOk(letter, acc, qualityId){
+  const k = letter + acc;
+  if(qualityId==='maj') return BC_MAJOR_TONICS.indexOf(k)>=0;
+  if(qualityId==='min') return BC_MINOR_TONICS.indexOf(k)>=0;
+  return BC_MAJOR_TONICS.indexOf(k)>=0 || BC_MINOR_TONICS.indexOf(k)>=0;
+}
 
 function bcRandomChord(){
   const pool = bcDifficulty==='basic' ? BC_BASIC_QUALITIES : BC_ADV_QUALITIES;
@@ -181,6 +193,7 @@ function bcRandomChord(){
     const accPool = ['','','#','b']; /* naturalne trafiają się 2x częściej */
     const rootAcc = accPool[Math.floor(Math.random()*accPool.length)];
     const quality = pool[Math.floor(Math.random()*pool.length)];
+    if(bcDifficulty==='basic' && !bcBasicRootOk(rootLetter, rootAcc, quality.id)) continue;
     let addOn = null;
     if(bcDifficulty==='adv' && Math.random()<0.35){
       const usedIdx = quality.components.map(function(c){ return c.idx; });
