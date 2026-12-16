@@ -232,6 +232,13 @@
   .neume-svg{width:100%;max-width:110px;height:auto;display:block;margin:0 auto;}
   .neume-name{font-family:'Playfair Display',serif;font-weight:700;color:var(--navy);font-size:0.95rem;}
   .neume-desc{font-size:0.76rem;color:#475569;line-height:1.4;}
+  .chant-play{display:inline-flex;align-items:center;gap:4px;margin:6px auto 2px;padding:5px 14px;border-radius:50px;border:2px solid var(--gold,#d4af37);background:#fff;color:#7a5800;font-family:'Poppins',sans-serif;font-weight:700;font-size:0.74rem;cursor:pointer;transition:.2s}
+  .chant-play:hover{background:var(--gold,#d4af37);color:#fff}
+  .chant-fig{text-align:center}
+  .neume-card.playing,.chant-fig.playing{box-shadow:0 0 0 3px rgba(212,175,55,.55);background:#fff8e1}
+  .chant-svg rect.cn{transition:fill .15s}
+  .chant-svg rect.cn.on{fill:#d4af37 !important}
+  .chant-note{font-size:0.78rem;color:#64748b;text-align:center;margin:-6px 0 18px}
   .try-box{clear:both;margin:24px 0 8px;padding:16px 18px;border-radius:14px;background:linear-gradient(135deg,#eef2ff,#fffbeb);border:1px solid #dbe3f7;font-size:0.92rem;line-height:1.6;}
   .try-box a{color:var(--navy);font-weight:700;}
   @media(max-width:600px){.notation-table th,.notation-table td{padding:7px 7px;font-size:0.74rem;overflow-wrap:anywhere;}}
