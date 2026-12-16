@@ -121,11 +121,22 @@
 
   /* KALENDARZ */
   .cal-wrap{max-width:960px;margin:0 auto;padding:0 5% 50px;}
-  .cal-inner{background:white;border-radius:24px;border:1px solid var(--border);box-shadow:0 4px 20px rgba(0,0,0,0.06);padding:28px 32px;opacity:0;transform:translateY(16px);transition:opacity 0.7s 0.2s,transform 0.7s 0.2s;}
+  .cal-inner{position:relative;overflow:hidden;display:flex;gap:26px;align-items:center;background:linear-gradient(135deg,#1e3a8a 0%,#1a3278 60%,#152a66 100%);border-radius:24px;box-shadow:0 14px 40px rgba(30,58,138,0.25);padding:32px 36px 36px;color:#fff;opacity:0;transform:translateY(16px);transition:opacity 0.7s 0.2s,transform 0.7s 0.2s;}
+  .cal-inner::before{content:'♪';position:absolute;font-size:13rem;font-family:serif;color:rgba(255,255,255,0.05);top:-50px;right:-10px;pointer-events:none;line-height:1;}
+  .cal-inner::after{content:'';position:absolute;bottom:0;left:0;right:0;height:4px;background:linear-gradient(to right,var(--gold),var(--gold-light,#f0d060),var(--gold));}
   .cal-inner.visible{opacity:1;transform:translateY(0);}
-  .cal-label{font-size:0.68rem;font-weight:800;text-transform:uppercase;letter-spacing:0.15em;color:var(--gold);margin-bottom:12px;display:block;}
-  .cal-cta-btn{display:inline-block;background:var(--navy);color:#fff;padding:13px 28px;border-radius:50px;font-weight:700;font-size:0.85rem;text-decoration:none;transition:0.2s;}
-  .cal-cta-btn:hover{background:var(--gold);color:var(--navy);}
+  .cal-icon{flex:0 0 auto;width:84px;height:84px;border-radius:22px;background:rgba(255,255,255,0.08);border:1px solid rgba(212,175,55,0.45);display:flex;align-items:center;justify-content:center;}
+  .cal-icon svg{width:50px;height:50px;}
+  .cal-body{position:relative;z-index:1;flex:1;min-width:0;}
+  .cal-label{font-size:0.68rem;font-weight:800;text-transform:uppercase;letter-spacing:0.15em;color:var(--gold);margin-bottom:6px;display:block;}
+  .cal-title{font-family:'Playfair Display',serif;font-size:clamp(1.3rem,3vw,1.65rem);font-weight:700;color:#fff;margin:0 0 8px;line-height:1.2;}
+  .cal-text{margin:0 0 20px;color:rgba(255,255,255,0.72);font-size:0.9rem;line-height:1.6;max-width:520px;}
+  .cal-btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center;}
+  .cal-cta-btn{display:inline-block;background:var(--gold);color:var(--navy);padding:13px 26px;border-radius:50px;font-weight:700;font-size:0.85rem;text-decoration:none;transition:0.2s;box-shadow:0 6px 18px rgba(212,175,55,0.3);}
+  .cal-cta-btn:hover{background:#fff;color:var(--navy);transform:translateY(-2px);}
+  .cal-tel{display:inline-block;color:#fff;border:1.5px solid rgba(255,255,255,0.35);padding:12px 22px;border-radius:50px;font-weight:600;font-size:0.85rem;text-decoration:none;transition:0.2s;}
+  .cal-tel:hover{border-color:var(--gold);color:var(--gold);}
+  @media(max-width:600px){.cal-inner{flex-direction:column;align-items:flex-start;gap:16px;padding:26px 22px 30px;}.cal-icon{width:64px;height:64px;border-radius:18px;}.cal-icon svg{width:38px;height:38px;}}
 
   /* STOPKA */
   .site-footer-main{background:white;border-top:1px solid #e8eaee;padding:0 5%;font-family:'Poppins',sans-serif;margin-top:10px;}
@@ -352,9 +363,13 @@
 
 <div class="cal-wrap">
   <div class="cal-inner" id="cal">
-    <span class="cal-label">📅 Wolne terminy zajęć</span>
-    <p style="margin:0 0 18px;color:var(--text-mid);font-size:0.92rem;line-height:1.6;">Sprawdź aktualne wolne terminy i umów lekcję na stronie głównej.</p>
-    <a href="/index.html#terminy" class="cal-cta-btn">Zobacz wolne terminy</a>
+    <div class="cal-icon"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="6" y="10" width="36" height="32" rx="6" stroke="#d4af37" stroke-width="3"/><path d="M6 19h36" stroke="#d4af37" stroke-width="3"/><path d="M16 6v8M32 6v8" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="27" r="2.4" fill="#fff"/><circle cx="24" cy="27" r="2.4" fill="#fff"/><circle cx="32" cy="27" r="2.4" fill="#d4af37"/><circle cx="16" cy="35" r="2.4" fill="#fff"/><circle cx="24" cy="35" r="2.4" fill="#fff"/></svg></div>
+    <div class="cal-body">
+      <span class="cal-label">Wolne terminy zajęć</span>
+      <h3 class="cal-title">Umów lekcję pianina</h3>
+      <p class="cal-text">Sprawdź aktualne wolne terminy w kalendarzu i zarezerwuj lekcję — w studiu w Gdyni (Mały Kack) albo z dojazdem do Ciebie.</p>
+      <div class="cal-btns"><a href="/index.html#terminy" class="cal-cta-btn">Zobacz wolne terminy →</a><a href="tel:727711642" class="cal-tel">Zadzwoń: 727 711 642</a></div>
+    </div>
   </div>
 </div>
 
