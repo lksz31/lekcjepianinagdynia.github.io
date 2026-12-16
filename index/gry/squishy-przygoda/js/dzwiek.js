@@ -207,7 +207,7 @@ const SqMic = (() => {
 
 /* „Zwierzęca mowa” w stylu gier (animalese): każda litera to krótka sylabka.
    Wysokość głosu = nuta zwierzątka (Czesio mówi na C, Dino na D … Hania na H),
-   o oktawę wyżej, żeby brzmiało wesoło; pytanie idzie w górę, wykrzyknik podskakuje. */
+   łagodna barwa (trójkąt + miękki filtr, bez ostrych ataków); pytanie idzie w górę, wykrzyknik podskakuje. */
 const SqBabble = (() => {
   const VOW = { a: [800, 1200], e: [500, 1900], i: [320, 2300], o: [520, 900], u: [360, 800], y: [420, 1600] };
   const LIST = Object.values(VOW);
@@ -226,10 +226,12 @@ const SqBabble = (() => {
     if (!api.enabled || !SqAudio.enabled || SqAudio.quiet) return 0;
     const c = SqAudio.ac(); if (!c) return 0;
     stop();
-    const base = (SqAudio.FREQ[note] || SqAudio.FREQ.E) * 2;
+    const base = (SqAudio.FREQ[note] || SqAudio.FREQ.E);
     const clean = String(text).replace(/<[^>]+>/g, '').toLowerCase();
     const max = opts.max || 70;
-    const out = c.createGain(); out.gain.value = 0.3; out.connect(c.destination);
+    const out = c.createGain(); out.gain.value = 0.22;
+    const soft = c.createBiquadFilter(); soft.type = 'lowpass'; soft.frequency.value = 2000; soft.Q.value = 0.5;
+    out.connect(soft); soft.connect(c.destination);
     let t = c.currentTime + 0.03, n = 0;
     const ends = /[?]\s*$/.test(clean) ? 'up' : /!\s*$/.test(clean) ? 'hop' : '';
     const chars = [...clean];
@@ -241,26 +243,26 @@ const SqBabble = (() => {
       if (!/[a-z0-9]/.test(ch)) return;
       n++;
       const left = chars.length - idx;
-      let semi = (n % 3 === 0 ? 0.35 : 0) - (n % 5 === 0 ? 0.3 : 0);  // drobne „gadanie”, ale nuta zostaje czytelna
+      let semi = (n % 3 === 0 ? 0.25 : 0) - (n % 5 === 0 ? 0.2 : 0);  // drobne „gadanie”, ale nuta zostaje czytelna
       if (ends === 'up' && left < 5) semi += 3;
       if (ends === 'hop' && left < 4) semi += 2;
       const f = base * Math.pow(2, semi / 12);
       const v = VOW[ch] || LIST[ch.charCodeAt(0) % LIST.length];
-      const isVowel = !!VOW[ch], dur = isVowel ? 0.07 : 0.045;
-      const o = c.createOscillator(); o.type = 'sawtooth'; o.frequency.setValueAtTime(f, t);
-      o.frequency.linearRampToValueAtTime(f * (isVowel ? 1.03 : 0.98), t + dur);
+      const isVowel = !!VOW[ch], dur = isVowel ? 0.085 : 0.055;
+      const o = c.createOscillator(); o.type = 'triangle'; o.frequency.setValueAtTime(f, t);
+      o.frequency.linearRampToValueAtTime(f * (isVowel ? 1.015 : 0.99), t + dur);
       const env = c.createGain();
-      env.gain.setValueAtTime(0.0001, t); env.gain.linearRampToValueAtTime(1, t + 0.008);
+      env.gain.setValueAtTime(0.0001, t); env.gain.linearRampToValueAtTime(isVowel ? 1 : 0.6, t + 0.022);
       env.gain.exponentialRampToValueAtTime(0.0005, t + dur);
       v.forEach((fr, k) => {
-        const bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = fr; bp.Q.value = 6;
+        const bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = fr; bp.Q.value = 2.5;
         const g = c.createGain(); g.gain.value = k ? 0.6 : 1;
         o.connect(bp); bp.connect(g); g.connect(env);
       });
-      const dry = c.createGain(); dry.gain.value = 0.25; o.connect(dry); dry.connect(env);   // słychać też samą nutę
+      const dry = c.createGain(); dry.gain.value = 0.55; o.connect(dry); dry.connect(env);   // słychać też samą nutę
       env.connect(out);
       o.start(t); o.stop(t + dur + 0.02); nodes.push(o);
-      t += dur + 0.012;
+      t += dur + 0.006;
     });
     const ms = (t - c.currentTime) * 1000;
     endAt = performance.now() + ms;
