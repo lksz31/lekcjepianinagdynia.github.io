@@ -567,3 +567,8 @@ body.kid-mode .place-arrow-btn:hover{background:linear-gradient(135deg,#29b6f6,#
 .bc-noslash-name{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700;color:var(--navy);vertical-align:middle;}
 .bc-noslash-name .bc-num-line{font-size:0.5em;}
 .bc-noslash-fig{color:#8a6d1a;font-weight:700;}
+
+/* składnik akordu na klawiszu po sprawdzeniu */
+.bc-key{flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;}
+.bc-deg{pointer-events:none;min-width:22px;height:20px;padding:0 5px;border-radius:10px;background:#1e3a8a;color:#fff;font:800 0.72rem/20px 'Poppins',sans-serif;text-align:center;box-shadow:0 1px 2px rgba(0,0,0,.25);white-space:nowrap;}
+.bc-black .bc-deg{background:#fff;color:#1e3a8a;font-size:0.64rem;min-width:18px;height:18px;line-height:18px;padding:0 3px;margin-bottom:2px;}

@@ -788,8 +788,11 @@ function bcRenderPiano(){
   const shownNotes = bcCurrent ? (bcCurrent.matchedNotes || bcCurrent.notes) : [];
   const targetPcs = new Set(shownNotes.map(function(n){ return bcPc(n.l,n.a); }));
   const answered = !!(bcCurrent && bcCurrent.answered);
+  /* Po sprawdzeniu: na klawiszach dźwięków akordu — który to składnik (1, 3, 5, 7…). */
+  const degrees = answered ? bcDegreeMap(bcCurrent, shownNotes) : null;
   document.getElementById('bcPianoKeys').innerHTML = bcPianoHTML(layout, {
     labels: showWhiteLbl,
+    degreeOf: degrees ? function(pc){ return degrees[pc]; } : null,
     keyClass: function(pc){ return bcKeyClass(pc, targetPcs, answered); },
     onclick: function(k){ return 'bcToggleKey('+k.pc+','+k.midi+')'; },
     maxKeyW: 42
@@ -802,14 +805,52 @@ function bcPianoHTML(layout, opts){
   const wPct = 100/n, bPct = wPct*0.6;
   let html = '<div class="bc-piano" style="width:100%;max-width:'+(n*(opts.maxKeyW||42))+'px;">';
   layout.whites.forEach(function(w, idx){
-    const lbl = opts.labels ? '<span class="bc-key-lbl">'+w.l+'</span>' : '';
+    const deg = opts.degreeOf ? opts.degreeOf(w.pc) : null;
+    const lbl = (deg ? '<span class="bc-deg">'+deg+'</span>' : '') + (opts.labels ? '<span class="bc-key-lbl">'+w.l+'</span>' : '');
     html += '<div class="bc-key bc-white'+opts.keyClass(w.pc)+'" style="left:calc('+(idx*wPct)+'% + 1px);width:calc('+wPct+'% - 2px);" onclick="'+opts.onclick(w)+'">'+lbl+'</div>';
   });
   layout.blacks.forEach(function(k){
     const x = (k.afterWhiteIdx+1)*wPct - bPct/2;
-    html += '<div class="bc-key bc-black'+opts.keyClass(k.pc)+'" style="left:'+x+'%;width:'+bPct+'%;" onclick="'+opts.onclick(k)+'"></div>';
+    const deg = opts.degreeOf ? opts.degreeOf(k.pc) : null;
+    html += '<div class="bc-key bc-black'+opts.keyClass(k.pc)+'" style="left:'+x+'%;width:'+bPct+'%;" onclick="'+opts.onclick(k)+'">'+(deg ? '<span class="bc-deg">'+deg+'</span>' : '')+'</div>';
   });
   return html+'</div>';
+}
+
+/* Składnik akordu dla dźwięku (względem prymy): 1, 3, 5, 7, 9, 11, 13 —
+   z alteracjami po polsku (3>, 5>, 7<, 9<…) albo po angielsku (b3, b5, maj7,
+   #9…), zależnie od wybranego zapisu nazwy. Sus2/sus4/akordy sekstowe
+   dostają 2/4/6. Obcy bas ze slasha — "bas". */
+function bcDegreeLabel(chord, n){
+  const BASE=[0,2,4,5,7,9,11];
+  const ri = BC_LETTERS.indexOf(chord.rootLetter), rpc = bcPc(chord.rootLetter, chord.rootAcc);
+  const d = (BC_LETTERS.indexOf(n.l)-ri+7)%7;
+  const st = ((bcPc(n.l,n.a)-rpc)%12+12)%12;
+  const diff = ((st-BASE[d]+6)%12+12)%12-6;
+  const q = chord.quality.id;
+  const num = d===0 ? 1 : d===1 ? (q==='sus2'?2:9) : d===2 ? 3 :
+              d===3 ? (/sus4|susb9|^sus4add9$/.test(q)?4:11) : d===4 ? 5 :
+              d===5 ? ((q==='six'||q==='m6')?6:13) : 7;
+  const en = bcNameLang==='en';
+  if(num===7){
+    if(diff===-1) return '7';
+    if(diff===0) return en ? 'maj7' : '7<';
+    if(diff===-2) return en ? 'bb7' : '7>';
+  }
+  if(num===1) return '1';
+  if(!diff) return String(num);
+  if(en) return (diff>0 ? '#'.repeat(diff) : 'b'.repeat(-diff))+num;
+  return num+(diff>0 ? '<'.repeat(diff) : '>'.repeat(-diff));
+}
+function bcDegreeMap(chord, notes){
+  const map = {};
+  const sb = chord.slashBass;
+  notes.forEach(function(n){
+    const pc = bcPc(n.l,n.a);
+    if(sb && sb.foreign && n.l===sb.note.l && n.a===sb.note.a){ if(!map[pc]) map[pc]='bas'; return; }
+    map[pc] = bcDegreeLabel(chord, n);
+  });
+  return map;
 }
 
 function bcKeyClass(pc, targetPcs, answered){
