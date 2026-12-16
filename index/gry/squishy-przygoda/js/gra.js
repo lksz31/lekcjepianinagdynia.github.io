@@ -600,7 +600,7 @@ function stripHTML(li) {
     const c0 = ch(t.notes[0]);
     return '<div class="tok' + (t.long ? ' long' : '') + (t.notes.length > 1 ? ' chord' : '') + '" data-t="' + idx + '" style="--i:' + idx + '">' +
       '<div class="fing">' + (t.fing ? t.fing.map(f => '<span>' + f + '</span>').join('') : '') + '</div>' +
-      '<div class="pics">' + (t.long ? '<span class="tail" style="background:repeating-linear-gradient(90deg,' + c0.color + ' 0 8px,transparent 8px 14px)"></span>' : '') +
+      '<div class="pics">' + (t.long ? '<span class="tail" style="background:repeating-linear-gradient(90deg,' + c0.color + ' 0 8px,' + c0.color + '00 8px 14px)"></span>' : '') +
       t.notes.map(n => { const c = ch(n); return '<div class="pic" data-n="' + n + '"><img src="' + c.img + '" alt="' + n + '"><span class="nl" style="background:' + c.color + '">' + n + '</span></div>'; }).join('') +
       '</div><div class="syl">' + esc(t.syl || '') + '</div></div>';
   }).join('') + '</div>').join('');
