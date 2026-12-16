@@ -52,11 +52,50 @@ SQ_POSED.split('').forEach(k => ['skacze', 'leci', 'ups'].forEach(p => { const i
 
 /* Mowa zwierzątek: „zwierzęca” (sylabki na nucie zwierzątka) albo lektor przeglądarki. */
 function voiceNote(c) { return (c && (c.voice || c.note)) || 'E'; }
+/* Mówienie: zwraca plan wypowiedzi (czas każdego wyrazu) — także gdy dźwięk jest wyłączony,
+   żeby napisy i tak pojawiały się słowo po słowie. */
 function say(text, c, opts) {
-  if (ST.set.voiceMode === 'zwierzaki') return SqBabble.speak(text, voiceNote(c), opts);
-  if (ST.set.voiceMode === 'lektor') SqVoice.speak(text, c ? c.pitch : 1.2);
-  return 0;
+  let p = null;
+  if (ST.set.voiceMode === 'zwierzaki') p = SqBabble.speak(text, voiceNote(c), opts);
+  else if (ST.set.voiceMode === 'lektor') SqVoice.speak(text, c ? c.pitch : 1.2);
+  return p || SqBabble.plan(text, opts);
 }
+/* Napis „pisany ołówkiem”: wyrazy pojawiają się po kolei, równo z głosem;
+   wypowiadany wyraz trzęsie się, a cały tekst lekko drży, dopóki postać mówi. */
+function writeOut(el, plan, delay = 0) {
+  if (!el || !plan) return 0;
+  (el._wt || []).forEach(clearTimeout); el._wt = [];
+  const words = []; let idx = -1, inWord = false;
+  const walk = node => [...node.childNodes].forEach(n => {
+    if (n.nodeType === 3) {
+      const frag = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach(pt => {
+        if (!pt) return;
+        if (/^\s+$/.test(pt)) { inWord = false; frag.appendChild(document.createTextNode(pt)); return; }
+        if (!inWord) { idx++; inWord = true; }
+        const sp = document.createElement('span'); sp.className = 'w'; sp.textContent = pt;
+        (words[idx] = words[idx] || []).push(sp); frag.appendChild(sp);
+      });
+      n.replaceWith(frag);
+    } else if (n.nodeName === 'BR') inWord = false;
+    else if (n.nodeType === 1 && !(n.classList && n.classList.contains('bub-btn'))) walk(n);
+  });
+  walk(el);
+  const pw = plan.words, lastE = pw.length ? pw[pw.length - 1].e : 0;
+  const T = (fn, ms) => el._wt.push(setTimeout(fn, delay + ms));
+  el.classList.add('writing');
+  T(() => el.classList.add('talking'), 0);
+  words.forEach((spans, i) => {
+    const w = pw[i] || { s: lastE + (i - pw.length) * 0.15, e: lastE + (i - pw.length + 1) * 0.15 };
+    T(() => spans.forEach(sp => sp.classList.add('on', 'now')), w.s * 1000);
+    T(() => spans.forEach(sp => sp.classList.remove('now')), Math.max(w.e, w.s + 0.14) * 1000);
+  });
+  const end = Math.max(plan.ms, (words.length > pw.length ? lastE + (words.length - pw.length) * 0.15 : 0) * 1000) + 120;
+  T(() => el.classList.remove('talking'), end);
+  return delay + end;
+}
+/* powiedz i napisz naraz */
+function sayWrite(el, text, c, opts) { return writeOut(el, say(text, c, opts)); }
 function stopTalk() { SqVoice.stop(); SqBabble.stop(); }
 
 /* ══ Muzyka: spokojne tło (mapa, lot) i akordy czekające na dźwięk (paski) ══ */
@@ -130,7 +169,7 @@ function dialog(seq, done, opts = {}) {
       '<div class="say">' + text + '</div>' +
       '<div class="btns"><button class="big-btn' + (last ? '' : ' blue') + '" id="dlgNext">' + (last ? (opts.lastLabel || 'Super! ▶') : 'Dalej ▶') + '</button></div></div>');
     if (opts.confetti && i === 0) confetti(card);
-    say(text, c);
+    sayWrite(card.querySelector('.say'), text, c);
     $('#dlgNext').onclick = () => { SqAudio.pop(); i++; if (i < seq.length) show(); else { stopTalk(); closeOv(); if (done) done(); } };
   };
   show();
@@ -223,10 +262,11 @@ function renderHome() {
 function critterTalk(el, k) {
   const c = ch(k);
   const line = rnd(c.lines);
-  const b = bubble(el, esc(line) + (ST.kibic !== k ? '<button class="bub-btn">⭐ Wybierz mnie na kibica</button>' : ''), 3600, { tag: 'crit', replace: true });
+  const ms = Math.max(3600, SqBabble.plan(line).ms + 2200);
+  const b = bubble(el, esc(line) + (ST.kibic !== k ? '<button class="bub-btn">⭐ Wybierz mnie na kibica</button>' : ''), ms, { tag: 'crit', replace: true });
   const btn = b.querySelector('.bub-btn');
   if (btn) btn.onclick = () => { ST.kibic = k; save(); SqAudio.sparkle(); renderHome(); };
-  say(line, c);
+  sayWrite(b, line, c);
   if (c.note) SqAudio.note(c.note, 0.8);
 }
 function critterClick(el, k) {
@@ -313,7 +353,7 @@ function openStation(i) {
       ? '<button class="big-btn" id="goMic">🎤 Gram na pianinie<small>mikrofon słucha</small></button><button class="big-btn blue" id="goTap">👆 Klikam klawisze<small>na ekranie</small></button>'
       : '<button class="big-btn" id="goTap">▶ Start<small>klikam klawisze</small></button><button class="big-btn blue" id="goMic">🎤 Gram na pianinie<small>mikrofon słucha</small></button>') +
     '</div><div class="btns"><button class="big-btn gray" id="goBack">← Mapa</button></div></div>');
-  say(text, c);
+  sayWrite($('#overlay .say'), text, c);
   $('#goTap').onclick = () => { stopTalk(); closeOv(); startPlay(i, false); };
   $('#goMic').onclick = () => { stopTalk(); closeOv(); startPlay(i, true); };
   $('#goBack').onclick = () => { stopTalk(); closeOv(); };
@@ -365,8 +405,9 @@ function kibicSay(text, ms = 1900) {
   const k = $('#kibic'); if (!k.firstChild) return;
   k.classList.remove('cheer'); void k.offsetWidth; k.classList.add('cheer');
   setPose(k.querySelector('img'), ST.kibic, 'skacze', 1300);
-  bubble(k, esc(text), ms, { tag: 'kibic' });
-  if (G && !G.useMic) say(text, ch(ST.kibic) || ch('C'), { max: 24 });
+  const plan = SqBabble.plan(text, { max: 24 });
+  const b = bubble(k, esc(text), Math.max(ms, plan.ms + 1100), { tag: 'kibic' });
+  writeOut(b, G && !G.useMic ? say(text, ch(ST.kibic) || ch('C'), { max: 24 }) : plan);
 }
 
 /* Klawiatura na ekranie (białe klawisze zwierzątek + czarne klawisze dla orientacji). */
@@ -572,7 +613,9 @@ function flyHit(f, src) {
   f.s1 = sitSize / g.base;
   f.el.querySelectorAll('.wing').forEach(w => w.remove());
   setPose(f.el.querySelector('.fimg'), f.n, 'skacze');
-  if (G.hits % 3 === 1 || G.L.count - G.hits < 1) { const hl = rnd(SQ_HIT_LINES); bubble(f.el.querySelector('.fimg'), esc(hl), 1000, { tag: 'fly' }); if (src !== 'mic') setTimeout(() => say(hl, ch(f.n), { max: 6 }), 380); }
+  if (G.hits % 3 === 1 || G.L.count - G.hits < 1) { const hl = rnd(SQ_HIT_LINES), hp = SqBabble.plan(hl, { max: 6 });
+    const hb = bubble(f.el.querySelector('.fimg'), esc(hl), Math.max(1000, hp.ms + 900), { tag: 'fly' });
+    if (src !== 'mic') { writeOut(hb, hp, 380); setTimeout(() => say(hl, ch(f.n), { max: 6 }), 380); } }
   $('#flyCount').textContent = '🐾 ' + G.hits + ' / ' + G.L.count;
   if (G.streak === 5 || G.streak === 10) kibicSay(G.streak === 5 ? 'Ale seria! 5 z rzędu!' : 'Niesamowite! 10 z rzędu!');
 }
@@ -793,7 +836,7 @@ function finishStation(stars, stats) {
   const sp = card.querySelectorAll('.result-stars span');
   for (let i = 0; i < stars; i++) setTimeout(() => { sp[i].classList.add('on'); SqAudio.note(['C', 'E', 'G'][i], 0.5, 0, 0.3); }, 350 + i * 320);
   if (stars) { setTimeout(() => SqAudio.fanfare(), 350 + stars * 320); if (stars === 3) setTimeout(() => confetti(card), 1300); }
-  say(msg, kc);
+  sayWrite(card.querySelector('.say'), msg, kc);
   const usedMic = G.useMic;
   const after = cb => { stopTalk(); closeOv(); runUnlocks(cb); };
   if ($('#rNext')) $('#rNext').onclick = () => after(() => { stopPlay(); showHomeQuiet(); openStation(next.idx); });

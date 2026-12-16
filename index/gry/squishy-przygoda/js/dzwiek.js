@@ -221,34 +221,49 @@ const SqBabble = (() => {
   }
   api.stop = stop;
   api.speaking = () => performance.now() < endAt + 300;
-  /* note: 'C'…'H'; opts.max — maks. liczba sylab; zwraca czas trwania w ms */
-  api.speak = (text, note, opts = {}) => {
-    if (!api.enabled || !SqAudio.enabled || SqAudio.quiet) return 0;
-    const c = SqAudio.ac(); if (!c) return 0;
-    stop();
-    const base = (SqAudio.FREQ[note] || SqAudio.FREQ.E);
-    const clean = String(text).replace(/<[^>]+>/g, '').toLowerCase();
-    const max = opts.max || 70;
-    const out = c.createGain(); out.gain.value = 0.22;
-    const soft = c.createBiquadFilter(); soft.type = 'lowpass'; soft.frequency.value = 2000; soft.Q.value = 0.5;
-    out.connect(soft); soft.connect(c.destination);
-    let t = c.currentTime + 0.03, n = 0;
-    const ends = /[?]\s*$/.test(clean) ? 'up' : /!\s*$/.test(clean) ? 'hop' : '';
+  /* Plan wypowiedzi (bez dźwięku): czas każdej sylabki i każdego wyrazu.
+     Ten sam plan steruje dźwiękiem i pojawianiem się napisów, więc słowa idą równo z głosem.
+     opts.max — dla długich tekstów mowa przyspiesza (najwyżej do ~0,55 tempa). */
+  api.plan = (text, opts = {}) => {
+    const clean = String(text).replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, '').replace(/&[a-z#0-9]+;/gi, '_').toLowerCase();
     const chars = [...clean];
+    const letters = chars.filter(ch => /[a-z0-9]/.test(PL[ch] || ch)).length;
+    const cap = opts.max ? Math.max(opts.max * 1.6, 14) : 70;
+    const rate = Math.max(0.55, Math.min(1, cap / Math.max(1, letters)));
+    const ends = /[?]\s*$/.test(clean) ? 'up' : /!\s*$/.test(clean) ? 'hop' : '';
+    const words = [], syl = [];
+    let t = 0.03, n = 0, cur = null;
     chars.forEach((ch0, idx) => {
-      if (n >= max) return;
       const ch = PL[ch0] || ch0;
-      if (ch === ' ') { t += 0.035; return; }
-      if (/[.,;:!?—–-]/.test(ch)) { t += 0.12; return; }
+      if (/\s/.test(ch)) { cur = null; t += 0.035 * rate; return; }
+      if (!cur) { cur = { s: t, e: t }; words.push(cur); }
+      if (/[.,;:!?—–…-]/.test(ch)) { t += 0.12 * rate; return; }
       if (!/[a-z0-9]/.test(ch)) return;
       n++;
       const left = chars.length - idx;
       let semi = (n % 3 === 0 ? 0.25 : 0) - (n % 5 === 0 ? 0.2 : 0);  // drobne „gadanie”, ale nuta zostaje czytelna
       if (ends === 'up' && left < 5) semi += 3;
       if (ends === 'hop' && left < 4) semi += 2;
-      const f = base * Math.pow(2, semi / 12);
-      const v = VOW[ch] || LIST[ch.charCodeAt(0) % LIST.length];
-      const isVowel = !!VOW[ch], dur = isVowel ? 0.085 : 0.055;
+      const isVowel = !!VOW[ch], dur = (isVowel ? 0.085 : 0.055) * Math.max(0.8, rate);
+      syl.push({ t, dur, semi, isVowel, v: VOW[ch] || LIST[ch.charCodeAt(0) % LIST.length] });
+      t += dur + 0.006 * rate;
+      cur.e = t;
+    });
+    return { words, syl, ms: t * 1000 };
+  };
+  /* note: 'C'…'H'; zwraca plan (słowa i czas) albo null, gdy mowa jest wyłączona */
+  api.speak = (text, note, opts = {}) => {
+    if (!api.enabled || !SqAudio.enabled || SqAudio.quiet) return null;
+    const c = SqAudio.ac(); if (!c) return null;
+    stop();
+    const plan = api.plan(text, opts);
+    const base = (SqAudio.FREQ[note] || SqAudio.FREQ.E);
+    const out = c.createGain(); out.gain.value = 0.22;
+    const soft = c.createBiquadFilter(); soft.type = 'lowpass'; soft.frequency.value = 2000; soft.Q.value = 0.5;
+    out.connect(soft); soft.connect(c.destination);
+    const t0 = c.currentTime;
+    plan.syl.forEach(({ t: ts, dur, semi, isVowel, v }) => {
+      const t = t0 + ts, f = base * Math.pow(2, semi / 12);
       const o = c.createOscillator(); o.type = 'triangle'; o.frequency.setValueAtTime(f, t);
       o.frequency.linearRampToValueAtTime(f * (isVowel ? 1.015 : 0.99), t + dur);
       const env = c.createGain();
@@ -262,11 +277,9 @@ const SqBabble = (() => {
       const dry = c.createGain(); dry.gain.value = 0.55; o.connect(dry); dry.connect(env);   // słychać też samą nutę
       env.connect(out);
       o.start(t); o.stop(t + dur + 0.02); nodes.push(o);
-      t += dur + 0.006;
     });
-    const ms = (t - c.currentTime) * 1000;
-    endAt = performance.now() + ms;
-    return ms;
+    endAt = performance.now() + plan.ms;
+    return plan;
   };
   return api;
 })();
