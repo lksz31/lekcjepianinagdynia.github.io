@@ -110,7 +110,7 @@ function chordFor(notes, prev) {
 }
 function updateMusic() {
   const silent = document.hidden || SqAudio.quiet || !SqAudio.enabled || ST.set.music === false;
-  if (silent || (G && (G.useMic || G.done || G.kind === 'strip'))) SqMusic.stop();
+  if (silent || (G && (G.useMic || G.done || G.kind !== 'fly'))) SqMusic.stop();
   else SqMusic.play();
   if (G && G.kind === 'strip' && !G.done && !G.useMic && !silent) stripChord(); else if (!G || G.useMic || silent) SqChords.stop();
 }
@@ -123,14 +123,18 @@ function stripChord() {
   SqChords.set(CHORDS[G.chord]);
 }
 /* ══ Zadanka (płaska lista przystanków) ══ */
+/* Minigry (s.game) to dodatkowe przystanki: mają własne id i nie blokują dalszej drogi,
+   więc numeracja i postęp zwykłych zadanek się nie zmieniają. */
 const STATIONS = [];
-SQ_CHAPTERS.forEach((c, ci) => c.stations.forEach((s, si) => {
-  STATIONS.push(Object.assign({ ch: ci, si, id: (ci + 1) + '-' + (si + 1), idx: STATIONS.length }, s));
-}));
-function stTitle(s) { return s.fly ? SQ_FLY_LEVELS[s.fly].title : SQ_EX[s.ex - 1].title; }
-function stUnlocked(i) { return ST.set.teacher || i === 0 || (ST.stars[STATIONS[i - 1].id] || 0) > 0; }
+SQ_CHAPTERS.forEach((c, ci) => { let si = 0; c.stations.forEach(s => {
+  const id = s.game ? (ci + 1) + '-' + s.game : (ci + 1) + '-' + (++si);
+  STATIONS.push(Object.assign({ ch: ci, si: si, id, idx: STATIONS.length }, s));
+}); });
+function stTitle(s) { return s.game ? SQ_GAMES[s.game].title + (s.game === 'paletka' ? ': ' + SQ_EX[s.ex - 1].title : '') : s.fly ? SQ_FLY_LEVELS[s.fly].title : SQ_EX[s.ex - 1].title; }
+function prevCore(i) { for (let k = i - 1; k >= 0; k--) if (!STATIONS[k].game) return STATIONS[k]; return null; }
+function stUnlocked(i) { const p = prevCore(i); return ST.set.teacher || !p || (ST.stars[STATIONS[i].id] || 0) > 0 || (ST.stars[p.id] || 0) > 0; }
 function totalStars() { return Object.values(ST.stars).reduce((a, b) => a + b, 0); }
-function chapterDone(ci) { const c = SQ_CHAPTERS[ci]; return (ST.stars[(ci + 1) + '-' + c.stations.length] || 0) > 0; }
+function chapterDone(ci) { const core = STATIONS.filter(s => s.ch === ci && !s.game); return (ST.stars[core[core.length - 1].id] || 0) > 0; }
 
 /* ══ Dymki ══ */
 const bubLayer = $('#bubbles');
@@ -213,12 +217,13 @@ function renderHome() {
   $('#pickKibic').onclick = pickKibic;
   // rozdziały
   const chap = $('#chapters'); chap.innerHTML = '';
-  const cur = STATIONS.findIndex((s, i) => stUnlocked(i) && !(ST.stars[s.id] > 0));
+  const cur = STATIONS.findIndex((s, i) => !s.game && stUnlocked(i) && !(ST.stars[s.id] > 0));
   SQ_CHAPTERS.forEach((c, ci) => {
     const first = STATIONS.find(s => s.ch === ci);
     const open = stUnlocked(first.idx);
-    const got = c.stations.reduce((a, _, si) => a + (ST.stars[(ci + 1) + '-' + (si + 1)] || 0), 0);
-    const doneN = c.stations.filter((_, si) => ST.stars[(ci + 1) + '-' + (si + 1)] > 0).length;
+    const chs = STATIONS.filter(s => s.ch === ci);
+    const got = chs.reduce((a, s) => a + (ST.stars[s.id] || 0), 0);
+    const doneN = chs.filter(s => ST.stars[s.id] > 0).length;
     const div = document.createElement('div');
     div.className = 'chapter' + (open ? '' : ' locked');
     div.style.background = open ? c.bg : '';
@@ -229,8 +234,8 @@ function renderHome() {
     h += '<div class="nodes">';
     STATIONS.filter(s => s.ch === ci).forEach(s => {
       const un = stUnlocked(s.idx), stars = ST.stars[s.id] || 0;
-      const icon = s.fly ? SQ_FLY_LEVELS[s.fly].icon : '🎵<small>' + s.ex + '</small>';
-      h += '<button class="node' + (s.fly ? ' fly' : '') + (un ? '' : ' locked') + (s.idx === cur ? ' current' : '') + '" data-i="' + s.idx + '">' +
+      const icon = s.game ? SQ_GAMES[s.game].icon : s.fly ? SQ_FLY_LEVELS[s.fly].icon : '🎵<small>' + s.ex + '</small>';
+      h += '<button class="node' + (s.fly ? ' fly' : '') + (s.game ? ' game' : '') + (un ? '' : ' locked') + (s.idx === cur ? ' current' : '') + '" data-i="' + s.idx + '">' +
         (s.idx === cur ? '<img class="here" src="' + kc.img + '" alt="">' : '') +
         '<span class="circle">' + (un ? icon : '🔒') + '</span>' +
         '<span class="stars">' + [1, 2, 3].map(n => '<span class="' + (n <= stars ? '' : 'off') + '">★</span>').join('') + '</span>' +
@@ -337,14 +342,15 @@ function openSettings() {
 
 /* ══ Wstęp do zadanka ══ */
 function hostOf(s) {
+  if (s.game && s.game !== 'paletka') return SQ_CHAPTERS[s.ch].host;
   if (s.ex) { const ex = SQ_EX[s.ex - 1]; const first = ex.lines[0].replace(/[|+\-]/g, ' ').trim().split(/\s+/)[0]; return first; }
   return SQ_CHAPTERS[s.ch].host;
 }
 function openStation(i) {
   const s = STATIONS[i], c = ch(hostOf(s));
-  const isEx = !!s.ex, ex = isEx ? SQ_EX[s.ex - 1] : null, L = isEx ? null : SQ_FLY_LEVELS[s.fly];
-  const text = isEx ? ex.instr : L.desc;
-  const tag = 'Rozdział ' + (s.ch + 1) + ' · ' + (isEx ? 'melodia z kart nr ' + s.ex : 'lecące zwierzątka');
+  const isEx = !!s.ex && !s.game, ex = s.ex ? SQ_EX[s.ex - 1] : null, L = s.fly ? SQ_FLY_LEVELS[s.fly] : null;
+  const text = s.game ? SQ_GAMES[s.game].desc + (s.game === 'skakanka' && ST.records && ST.records[s.id] ? ' Twój rekord: <b>' + ST.records[s.id] + '</b>.' : '') : isEx ? ex.instr : L.desc;
+  const tag = 'Rozdział ' + (s.ch + 1) + ' · ' + (s.game ? 'minigra' + (s.game === 'paletka' ? ' · melodia z kart nr ' + s.ex : '') : isEx ? 'melodia z kart nr ' + s.ex : 'lecące zwierzątka');
   openOv('<div class="dlg"><div class="tag">' + tag + '</div><h2>' + esc(stTitle(s)) + '</h2>' + (isEx && ex.src ? '<div class="src">' + esc(ex.src) + '</div>' : '') +
     '<div class="portrait talk"><img src="' + c.img + '" alt=""></div>' +
     '<div class="say">' + text + '</div>' +
@@ -369,13 +375,17 @@ function startPlay(i, useMic) {
   $('#home').classList.add('hidden'); $('#play').classList.remove('hidden');
   window.scrollTo(0, 0);
   const notes = s.ex ? ({ 1: 'CDE', 2: 'CDEFG', 3: 'CDEFGAH' })[SQ_EX[s.ex - 1].level] : SQ_CHAPTERS[s.ch].notes;
+  const isGame = !!s.game;
   $('#playTitle').textContent = stTitle(s);
   $('#playSub').textContent = 'Rozdział ' + (s.ch + 1) + ': ' + SQ_CHAPTERS[s.ch].name + (s.ex ? ' · karta nr ' + s.ex : '');
   $('#progBar').style.width = '0%';
   const kc = ch(ST.kibic) || ch('C');
   $('#kibic').innerHTML = '<img src="' + kc.img + '" alt="">';
   G = { st: s, notes: notes.split(''), useMic: false, wantMic: useMic, wrong: 0, wrongRun: 0, streak: 0, done: false, paused: false };
-  if (s.fly) {
+  if (isGame) {
+    buildKbd(G.notes, { icons: true, letters: true });
+    MG.start(s);
+  } else if (s.fly) {
     const L = SQ_FLY_LEVELS[s.fly];
     buildKbd(G.notes, { icons: L.keyIcons, letters: L.keyLetters });
     startFly(s);
@@ -454,6 +464,7 @@ function press(n, src, set) {
   if (!G || G.done || G.paused) return;
   if (src !== 'mic' && kbdNotes.includes(n)) { flashKey(n, 'down'); SqAudio.note(n, 1.6); }
   if (G.kind === 'fly') { if (n) flyPress(n, src); }
+  else if (MG.kinds.includes(G.kind)) MG.press(n, src, set);
   else stripPress(n, src, set);
 }
 
