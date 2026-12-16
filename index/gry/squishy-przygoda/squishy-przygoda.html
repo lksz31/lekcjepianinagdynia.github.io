@@ -224,6 +224,15 @@ img{user-select:none;-webkit-user-drag:none;}
 .dlg .say{background:#f4f7ff;border:2px solid #e3e9fb;border-radius:20px;padding:14px 16px;font-weight:800;font-size:clamp(1rem,3vw,1.15rem);line-height:1.45;position:relative;width:100%;}
 .dlg .say::before{content:'';position:absolute;left:50%;top:-10px;width:16px;height:16px;background:#f4f7ff;border-left:2px solid #e3e9fb;border-top:2px solid #e3e9fb;transform:translateX(-50%) rotate(45deg);}
 .dlg .say b{color:var(--navy);}
+/* napisy „pisane ołówkiem”, słowo po słowie, równo z głosem */
+.writing .w{display:inline-block;opacity:0;}
+.writing .w.on{opacity:1;animation:pencil 0.22s linear both;}
+.writing.talking .w.on{animation:pencil 0.22s linear both, jig 0.42s ease-in-out infinite;}
+.writing.talking .w.on.now{animation:pencil 0.22s linear both, wob 0.18s ease-in-out infinite;}
+@keyframes pencil{0%{clip-path:inset(-30% 100% -30% -4%);filter:grayscale(1) opacity(0.55);}70%{filter:grayscale(1) opacity(0.75);}100%{clip-path:inset(-30% -8% -30% -4%);filter:none;}}
+@keyframes jig{0%,100%{transform:translate(0,0);}25%{transform:translate(0.4px,-0.4px);}75%{transform:translate(-0.4px,0.4px);}}
+@keyframes wob{0%,100%{transform:translate(0,0) rotate(0);}25%{transform:translate(0.8px,-1.4px) rotate(-2.5deg);}75%{transform:translate(-0.8px,0.6px) rotate(2.5deg);}}
+@media (prefers-reduced-motion:reduce){.writing.talking .w.on,.writing.talking .w.on.now{animation:pencil 0.22s linear both;}}
 .dlg .src{font-size:0.8rem;color:var(--muted);font-weight:700;margin-top:-4px;}
 .dlg .tag{font-size:0.72rem;font-weight:900;text-transform:uppercase;letter-spacing:0.1em;color:#ff3d8b;}
 .dlg h2{margin:0;font-size:1.4rem;font-weight:900;color:var(--navy);}
