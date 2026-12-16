@@ -61,12 +61,12 @@
   },
   {
     "nr": "07",
-    "autor": "Michał Anioł",
-    "tytul_pl": "Stworzenie Adama",
-    "rok": "ok. 1512",
-    "plik_commons": "Michelangelo - Creation of Adam (cropped).jpg",
-    "url": "https://commons.wikimedia.org/wiki/File:Michelangelo_-_Creation_of_Adam_(cropped).jpg",
-    "licencja": "Public domain",
+    "autor": "Jean-Baptiste Siméon Chardin",
+    "tytul_pl": "Domek z kart",
+    "rok": "ok. 1737",
+    "plik_commons": "Jean Siméon Chardin, The House of Cards, probably 1737, NGA 97.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Jean_Sim%C3%A9on_Chardin,_The_House_of_Cards,_probably_1737,_NGA_97.jpg",
+    "licencja": "CC0 (domena publiczna)",
     "zastepstwo": null
   },
   {
@@ -161,11 +161,11 @@
   },
   {
     "nr": "17",
-    "autor": "Albrecht Dürer",
-    "tytul_pl": "Modlące się ręce",
-    "rok": "1508",
-    "plik_commons": "Albrecht Dürer - Praying Hands, 1508 - Google Art Project.jpg",
-    "url": "https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer_-_Praying_Hands,_1508_-_Google_Art_Project.jpg",
+    "autor": "Édouard Manet",
+    "tytul_pl": "Mały fleciarz (Le Fifre)",
+    "rok": "1866",
+    "plik_commons": "Manet, Edouard - Young Flautist, or The Fifer, 1866 (2).jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Manet,_Edouard_-_Young_Flautist,_or_The_Fifer,_1866_(2).jpg",
     "licencja": "Public domain",
     "zastepstwo": null
   },
