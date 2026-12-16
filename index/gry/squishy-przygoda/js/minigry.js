@@ -1,0 +1,380 @@
+/* ══ Minigry rytmiczne: ping-pong, skakanka, paletka ══
+   Wszystkie trzy uczą trafiania w klawisz W ODPOWIEDNIEJ CHWILI (rytm), a nie tylko „który klawisz”.
+   Czas gry G.t liczony jest jak w trybie lotu (dt z requestAnimationFrame, pauza przy oknach).
+   Mikrofon wykrywa dźwięk z lekkim opóźnieniem — dlatego jego naciśnięcia cofamy o MIC_LAG. */
+const MG = (() => {
+  const MIC_LAG = 0.12;
+  const api = { kinds: ['pong', 'jump', 'pad'] };
+  const now = src => G.t - (src === 'mic' ? MIC_LAG : 0);
+  const el = (cls, html, parent) => { const d = document.createElement('div'); d.className = cls; if (html) d.innerHTML = html; (parent || stage.firstChild).appendChild(d); return d; };
+  const img = (k, pose) => '<img src="' + poseImg(k, pose || 'stoi') + '" alt="">';
+  const geo = () => ({ W: stage.clientWidth, H: stage.clientHeight });
+  const prog = p => { $('#progBar').style.width = Math.min(100, p * 100) + '%'; };
+  const lvl = s => s.ch + 1;
+  function popText(x, y, text, cls) {
+    const d = el('mg-pop ' + (cls || ''), esc(text));
+    d.style.left = x + 'px'; d.style.top = y + 'px';
+    setTimeout(() => d.remove(), 900);
+  }
+  function loop(step) {
+    const f = ts => {
+      if (!G || G.done || !api.kinds.includes(G.kind)) return;
+      rafId = requestAnimationFrame(f);
+      const dt = G.last ? Math.min(0.05, (ts - G.last) / 1000) : 0; G.last = ts;
+      if (G.paused || ovOpen || document.hidden) return;
+      G.t += dt;
+      step(dt);
+    };
+    rafId = requestAnimationFrame(f);
+  }
+
+  api.start = s => {
+    G.t = 0; G.last = 0;
+    if (s.game === 'pong') startPong(s);
+    else if (s.game === 'skakanka') startJump(s);
+    else startPad(s);
+  };
+  api.press = (n, src, set) => {
+    if (!n) return;
+    if (G.kind === 'pong') pongPress(n, src);
+    else if (G.kind === 'jump') jumpPress(n, src);
+    else padPress(n, src, set);
+  };
+
+  /* ───────── PING-PONG ─────────
+     Zwierzątko po drugiej stronie stołu odbija piłeczkę w jego kolorze.
+     Trzeba nacisnąć jego klawisz, gdy piłeczka dolatuje do paletki (zamyka się kółko). */
+  function startPong(s) {
+    stage.innerHTML = '<div class="mg-scene pong-scene"><div class="pong-table"><i class="net"></i><i class="mid"></i></div>' +
+      '<div class="pong-opp" id="pOpp"></div><div class="pong-pad" id="pPad"><i></i></div><div class="pong-ring" id="pRing"></div>' +
+      '<div class="pong-shadow" id="pSh"></div><div class="pong-ball" id="pBall"></div><div class="mg-score" id="pScore"></div></div>';
+    const total = [15, 18, 20][s.ch] || 15;
+    Object.assign(G, { kind: 'pong', total, served: 0, hits: 0, miss: 0, perfect: 0, period: [2.7, 2.4, 2.1][s.ch] || 2.4, ball: null, wait: 1.2 });
+    pongScore();
+    loop(pongStep);
+  }
+  function pongScore() { $('#pScore').innerHTML = '🏓 <b>' + G.hits + '</b> / ' + G.total; prog((G.served - (G.ball && G.ball.state === 'in' ? 1 : 0)) / G.total); }
+  function pongServe() {
+    const n = rnd(G.notes.filter(x => !G.ball || x !== G.ball.n || G.notes.length === 1));
+    const c = ch(n);
+    $('#pOpp').innerHTML = img(n, 'skacze') + '<span class="nl" style="background:' + c.color + '">' + n + '</span>';
+    $('#pOpp').classList.remove('hit'); void $('#pOpp').offsetWidth; $('#pOpp').classList.add('hit');
+    const ball = $('#pBall');
+    ball.style.background = 'radial-gradient(circle at 35% 30%, #fff 0 18%, ' + c.color + ' 55%)';
+    ball.textContent = n;
+    const fly = G.period * 0.55;
+    G.ball = { n, state: 'in', t0: G.t, tArr: G.t + fly, side: (Math.random() - 0.5) * 0.3 };
+    G.served++;
+    SqAudio.pop();
+    pongScore();
+  }
+  function pongPos(u, g, side, back) {
+    // u: 0 = u przeciwnika, 1 = przy naszej paletce; odbicie od stołu w u = 0.55
+    const cx = g.W / 2, yTop = g.H * 0.2, yBot = g.H * 0.8;
+    const x = cx + side * g.W * (1 - u) * 0.6;
+    const y0 = yTop + (yBot - yTop) * u;
+    const a = u < 0.55 ? u / 0.55 : (u - 0.55) / 0.45;
+    const hgt = (u < 0.55 ? 0.13 : 0.1) * g.H * 4 * a * (1 - a);
+    const size = g.H * (0.045 + 0.05 * u);
+    return { x, y: y0 - hgt, gy: y0, size };
+  }
+  function pongStep(dt) {
+    const g = geo(), b = G.ball, ball = $('#pBall'), ring = $('#pRing'), sh = $('#pSh');
+    if (!b) {
+      G.wait -= dt;
+      if (G.wait <= 0) { if (G.served >= G.total) { pongFinish(); return; } pongServe(); }
+      ball.style.opacity = 0; sh.style.opacity = 0; ring.style.opacity = 0;
+      return;
+    }
+    let u;
+    if (b.state === 'in') {
+      u = (G.t - b.t0) / (b.tArr - b.t0);
+      if (u > 1 && G.t > b.tArr + 0.26) { pongMiss('late'); return; }
+      const left = b.tArr - G.t;
+      ring.style.opacity = left < 0.9 && left > -0.2 ? 1 : 0;
+      ring.style.transform = 'translate(-50%,-50%) scale(' + (1 + 1.6 * Math.max(0, left) / 0.9) + ')';
+      ring.style.borderColor = ch(b.n).color;
+    } else if (b.state === 'out') {
+      u = 1 - (G.t - b.t0) / (b.tEnd - b.t0);
+      ring.style.opacity = 0;
+      if (u <= 0) { G.ball = null; G.wait = 0.05; return; }
+    } else {                                          // upadek po pudle
+      const k = (G.t - b.t0) / 0.7;
+      ball.style.transform = 'translate(-50%,-50%) translate(0,' + (k * g.H * 0.3) + 'px)';
+      ball.style.opacity = String(Math.max(0, 1 - k));
+      if (k >= 1) { G.ball = null; G.wait = 0.6; }
+      return;
+    }
+    if (b.state === 'in' && u > 1) u = 1 + (u - 1) * 0.3;
+    const p = pongPos(Math.min(1.08, u), g, b.side);
+    ball.style.opacity = 1; ball.style.left = p.x + 'px'; ball.style.top = p.y + 'px';
+    ball.style.width = ball.style.height = p.size + 'px'; ball.style.fontSize = (p.size * 0.5) + 'px';
+    ball.style.transform = 'translate(-50%,-50%)';
+    sh.style.opacity = 0.35; sh.style.left = p.x + 'px'; sh.style.top = p.gy + 'px'; sh.style.width = (p.size * 0.9) + 'px';
+  }
+  function pongPress(n, src) {
+    const b = G.ball;
+    if (!b || b.state !== 'in') return;
+    const dt = now(src) - b.tArr;
+    const g = geo();
+    if (dt < -0.45) return;                                         // dużo za wcześnie — nie liczymy
+    if (dt < -0.26) { popText(g.W / 2, g.H * 0.68, 'Za wcześnie!', 'meh'); return; }
+    if (n !== b.n) { pongMiss('wrong', n); return; }
+    // trafienie!
+    G.hits++; G.wrongRun = 0;
+    const perfect = Math.abs(dt) < 0.12;
+    if (perfect) G.perfect++;
+    popText(g.W / 2, g.H * 0.66, perfect ? 'Super!' : 'Dobrze!', perfect ? 'good' : 'ok');
+    $('#pPad').classList.remove('swing'); void $('#pPad').offsetWidth; $('#pPad').classList.add('swing');
+    setTimeout(() => SqAudio.pop(), 20);
+    b.state = 'out'; b.t0 = G.t; b.tEnd = G.t + G.period * 0.45;
+    G.period = Math.max(1.35, G.period * 0.975);
+    if (G.hits % 5 === 0) kibicSay(rnd(['Ale odbicia!', 'Mistrz ping-ponga!', 'Super seria!']));
+    pongScore();
+  }
+  function pongMiss(why, n) {
+    const b = G.ball, g = geo(), c = ch(b.n);
+    G.miss++; G.wrong++;
+    b.state = 'drop'; b.t0 = G.t;
+    $('#pRing').style.opacity = 0;
+    const msg = why === 'late' ? 'Za późno!' : 'To był ' + c.name + ' — ' + b.n;
+    popText(g.W / 2, g.H * 0.66, msg, 'bad');
+    if (why === 'wrong' && n) flashKey(n, 'bad');
+    hintKey(b.n);
+    if (!G.useMic) SqAudio.bump();
+    pongScore();
+  }
+  function pongFinish() {
+    const r = G.hits / G.total;
+    const stars = r >= 0.85 ? 3 : r >= 0.65 ? 2 : r >= 0.4 ? 1 : 0;
+    finishStation(stars, 'Odbite piłeczki: <b>' + G.hits + '</b> z ' + G.total + ' · idealnie w czas: ' + G.perfect);
+  }
+
+  /* ───────── SKAKANKA ─────────
+     Dwa zwierzątka kręcą skakanką, trzecie skacze. Klawisz skaczącego trzeba nacisnąć
+     tuż PRZED tym, jak skakanka dotknie ziemi. Co 8 skoków skacze ktoś inny. 3 szanse, gra na rekord. */
+  function startJump(s) {
+    stage.innerHTML = '<div class="mg-scene jump-scene"><div class="jump-ground"></div>' +
+      '<svg class="rope back" id="rBack"><path/></svg><div class="jump-hold l" id="jL"></div><div class="jump-hold r" id="jR"></div>' +
+      '<div class="jump-kid" id="jKid"><div class="jk-body"></div><span class="nl"></span></div><div class="jump-spot" id="jSpot"></div>' +
+      '<svg class="rope front" id="rFront"><path/></svg><div class="mg-score" id="jScore"></div><div class="jump-lives" id="jLives"></div></div>';
+    ST.records = ST.records || {};
+    Object.assign(G, { kind: 'jump', count: 0, lives: 3, period: [1.6, 1.45, 1.3][s.ch] || 1.5, phi: Math.PI, jumper: 0, sinceSwap: 0,
+      jumpAt: -9, pauseUntil: 1.2, record: ST.records[s.id] || 0, tripped: false });
+    setJumper(0, true);
+    jumpScore();
+    loop(jumpStep);
+  }
+  function jumpKey() { return G.notes[G.jumper % G.notes.length]; }
+  function setJumper(i, first) {
+    G.jumper = i;
+    const n = jumpKey(), others = G.notes.filter(x => x !== n);
+    const l = others.length ? others[(i) % others.length] : n, r = others.length ? others[(i + 1) % others.length] : n;
+    $('#jL').innerHTML = img(l); $('#jR').innerHTML = img(r);
+    $('#jKid .jk-body').innerHTML = img(n);
+    const nl = $('#jKid .nl'); nl.textContent = n; nl.style.background = ch(n).color;
+    if (!first) {
+      G.pauseUntil = G.t + 1.6; G.phi = Math.PI;
+      bubble($('#jKid'), 'Teraz skacze ' + esc(ch(n).name) + '! Klawisz <b>' + n + '</b>', 1800, { tag: 'jump' });
+    } else setTimeout(() => { if (G && G.kind === 'jump') bubble($('#jKid'), 'Skaczę ja — ' + esc(ch(n).name) + '! Klawisz <b>' + n + '</b>', 1800, { tag: 'jump' }); }, 300);
+  }
+  function jumpScore() {
+    $('#jScore').innerHTML = '🪢 <b>' + G.count + '</b>' + (G.record ? ' <small>rekord: ' + Math.max(G.record, G.count) + '</small>' : '');
+    $('#jLives').innerHTML = [0, 1, 2].map(i => '<span class="' + (i < G.lives ? '' : 'off') + '">❤</span>').join('');
+    prog(Math.min(1, G.count / 45));
+  }
+  const JUMP_DUR = () => Math.min(0.56, G.period * 0.6);
+  function airborne(t) { return t > G.jumpAt + 0.03 && t < G.jumpAt + JUMP_DUR() - 0.02; }
+  function jumpStep(dt) {
+    const g = geo();
+    if (G.t >= G.pauseUntil && !G.tripped) {
+      const before = G.phi;
+      G.phi += 2 * Math.PI * dt / G.period;
+      // skakanka przeszła przez dół (φ = 2πk)
+      if (Math.floor(before / (2 * Math.PI)) !== Math.floor(G.phi / (2 * Math.PI))) {
+        if (airborne(G.t)) {
+          G.count++; G.sinceSwap++;
+          G.period = Math.max(0.72, G.period * 0.985);
+          SqAudio.pop();
+          if (G.count === G.record + 1 && G.record > 0) kibicSay('Nowy rekord!');
+          else if (G.count % 10 === 0) kibicSay(rnd(['Ale skacze!', 'Hop, hop, hop!', 'Brawo!']));
+          if (G.sinceSwap >= 8 && G.notes.length > 1) { G.sinceSwap = 0; setJumper(G.jumper + 1); }
+          jumpScore();
+        } else jumpTrip();
+      }
+    }
+    // rysowanie
+    const ground = g.H * 0.86, hy = g.H * 0.58, cx = g.W / 2, hx = g.W * 0.25;
+    const c = Math.cos(G.phi);
+    const mid = hy + (ground - hy) * c;
+    const cy = 2 * mid - hy;
+    const d = 'M' + (cx - hx) + ',' + hy + ' Q' + cx + ',' + cy + ' ' + (cx + hx) + ',' + hy;
+    const front = c > -0.05 && Math.sin(G.phi) >= -1;
+    const inFront = Math.cos(G.phi) > 0;
+    $('#rFront path').setAttribute('d', d); $('#rBack path').setAttribute('d', d);
+    $('#rFront').style.opacity = inFront ? 1 : 0; $('#rBack').style.opacity = inFront ? 0 : 1;
+    $('#rFront path').style.strokeWidth = (3 + 3 * Math.max(0, c)) + 'px';
+    // skok
+    const kid = $('#jKid');
+    const jt = (G.t - G.jumpAt) / JUMP_DUR();
+    const lift = jt >= 0 && jt <= 1 ? Math.sin(Math.PI * jt) * g.H * 0.16 : 0;
+    kid.style.transform = 'translate(-50%,0) translateY(' + (-lift) + 'px)' + (G.tripped ? ' rotate(-12deg)' : '');
+    // podpowiedź: plamka pod nogami świeci, gdy trzeba skakać
+    const toBottom = ((2 * Math.PI - (G.phi % (2 * Math.PI))) % (2 * Math.PI)) / (2 * Math.PI) * G.period;
+    $('#jSpot').style.opacity = G.t >= G.pauseUntil && !G.tripped && toBottom < 0.45 ? String(1 - toBottom / 0.45 * 0.6) : '0.15';
+    void front;
+  }
+  function jumpPress(n, src) {
+    if (G.tripped) return;
+    const t = now(src);
+    if (n !== jumpKey()) {
+      flashKey(n, 'bad');
+      bubble($('#jKid'), 'Skacze ' + esc(ch(jumpKey()).name) + ' — klawisz <b>' + jumpKey() + '</b>!', 1300, { tag: 'jump' });
+      return;
+    }
+    if (airborne(t) || t < G.pauseUntil - 0.3) return;
+    G.jumpAt = t;
+    const im = $('#jKid img'); setPose(im, jumpKey(), 'skacze', Math.round(JUMP_DUR() * 1000));
+  }
+  function jumpTrip() {
+    G.lives--; G.wrong++; G.tripped = true; G.sinceSwap = 0;
+    const im = $('#jKid img'); setPose(im, jumpKey(), 'ups', 1200);
+    stage.classList.remove('shake'); void stage.offsetWidth; stage.classList.add('shake');
+    if (!G.useMic) SqAudio.bump();
+    jumpScore();
+    bubble($('#jKid'), G.lives > 0 ? rnd(['Ups! Zaplątałem się!', 'Ojej! Jeszcze raz!']) : 'Koniec skakania!', 1300, { tag: 'jump' });
+    setTimeout(() => {
+      if (!G || G.kind !== 'jump' || G.done) return;
+      if (G.lives <= 0) { jumpFinish(); return; }
+      G.tripped = false; G.phi = Math.PI; G.pauseUntil = G.t + 0.9;
+      G.period = Math.min(G.period * 1.08, [1.6, 1.45, 1.3][G.st.ch] || 1.5);   // po potknięciu odrobinę wolniej
+    }, 1300);
+  }
+  function jumpFinish() {
+    const s = G.st, rec = ST.records[s.id] || 0, n = G.count;
+    if (n > rec) { ST.records[s.id] = n; save(); }
+    const stars = n >= 40 ? 3 : n >= 22 ? 2 : n >= 8 ? 1 : 0;
+    finishStation(stars, 'Podskoki: <b>' + n + '</b> · rekord: ' + Math.max(rec, n) + (n > rec && rec > 0 ? ' 🎉 nowy rekord!' : '') +
+      '<br><small>⭐ 8 · ⭐⭐ 22 · ⭐⭐⭐ 40 podskoków</small>');
+  }
+
+  /* ───────── PALETKA ─────────
+     Melodia z karty to kolejka zwierzątek. Piłeczka spada na paletkę w równym rytmie;
+     przy każdym odbiciu trzeba zagrać kolejne zwierzątko. Długa nuta = piłeczka leci 2 razy dłużej.
+     Brak/zły dźwięk w czasie → piłeczka spada i podrzucamy ją jeszcze raz od tego samego miejsca. */
+  const WIN = 0.24;
+  function startPad(s) {
+    const ex = SQ_EX[s.ex - 1];
+    const toks = parseEx(ex).flat(2).map(t => ({ notes: t.notes, long: t.long }));
+    stage.innerHTML = '<div class="mg-scene pad-scene" style="background:' + SQ_CHAPTERS[s.ch].bg + '"><div class="pad-queue" id="padQ"></div>' +
+      '<div class="pad-ball" id="padBall"></div><div class="pad-shadow" id="padSh"></div><div class="pad-racket" id="padR"><i></i></div>' +
+      '<div class="pad-count" id="padCnt"></div><div class="mg-score" id="padScore"></div></div>';
+    const P = [1.05, 0.95, 0.85][ex.level - 1] || 1;
+    Object.assign(G, { kind: 'pad', ex, toks, k: 0, P, drops: 0, hits: 0, hitSet: new Set(), ok: false, flightFrom: 0, flightTo: 0, apex: 0, dropping: false });
+    padQueue();
+    padServe(1.0);
+    loop(padStep);
+  }
+  function padQueue() {
+    const q = $('#padQ'), k = G.k;
+    const from = Math.max(0, k - 2), to = Math.min(G.toks.length, from + 8);
+    q.innerHTML = G.toks.slice(from, to).map((t, j) => {
+      const i = from + j, st = i < k ? ' done' : i === k ? ' now' : '';
+      return '<div class="pq' + st + (t.long ? ' long' : '') + '">' + t.notes.map(n => '<div class="pqi">' + img(n) + '<span class="nl" style="background:' + ch(n).color + '">' + n + '</span></div>').join('') + '</div>';
+    }).join('');
+    prog(G.k / G.toks.length);
+    $('#padScore').innerHTML = '🏸 <b>' + G.k + '</b> / ' + G.toks.length + (G.drops ? ' · upadki: ' + G.drops : '');
+  }
+  // podrzucenie: piłeczka spada z góry i ląduje na paletce za `lead` s (+ odliczanie w rytmie)
+  function padServe(lead) {
+    const beats = 3;
+    G.flightFrom = G.t + Math.max(lead, 2 * G.P);   // początek spadania z góry (najpierw odliczanie)
+    G.flightTo = G.flightFrom + G.P;    // lądowanie = pierwsze uderzenie
+    G.apex = 1; G.serve = true; G.dropping = false; G.ok = false; G.hitSet = new Set();
+    G.countIn = [];
+    for (let i = 0; i < beats; i++) G.countIn.push(G.flightTo - (beats - i) * G.P);
+    G.countShown = -1;
+  }
+  function padY(g) {
+    const top = g.H * 0.2, bot = g.H * 0.78;
+    if (G.dropping) { const k = (G.t - G.dropT) / 0.7; return { y: bot + k * k * g.H * 0.35, a: Math.max(0, 1 - k) }; }
+    if (G.serve) {
+      if (G.t < G.flightFrom) return { y: top - g.H * 0.05, a: 0.9 };
+      const u = Math.min(1.3, (G.t - G.flightFrom) / (G.flightTo - G.flightFrom));
+      return { y: top + (bot - top) * u * u, a: 1 };
+    }
+    const u = (G.t - G.flightFrom) / (G.flightTo - G.flightFrom);
+    const h = (bot - top) * Math.min(1, 0.55 * G.apex);
+    const uu = Math.min(1.15, u);
+    return { y: bot - h * 4 * uu * (1 - uu), a: 1 };
+  }
+  function padStep() {
+    const g = geo();
+    // odliczanie przy podrzucie
+    if (G.serve && G.countIn) {
+      const i = G.countIn.findIndex((t, j) => j > G.countShown && G.t >= t);
+      if (i >= 0) { G.countShown = i; const c = $('#padCnt'); c.textContent = String(G.countIn.length - i); c.classList.remove('on'); void c.offsetWidth; c.classList.add('on'); SqAudio.note(G.toks[G.k].notes[0], 0.25, 0, 0.12); }
+    }
+    // odbicie w chwili lądowania (gdy zagrano wcześniej) albo upadek po oknie trafienia
+    if (!G.dropping && G.ok && G.t >= G.flightTo) padBounce();
+    else if (!G.dropping && G.t > G.flightTo + WIN) padDrop();
+    const p = padY(g);
+    const ball = $('#padBall'), sh = $('#padSh');
+    ball.style.top = p.y + 'px'; ball.style.opacity = p.a;
+    const near = Math.max(0, 1 - Math.abs(G.flightTo - G.t) / 0.6);
+    sh.style.opacity = G.dropping ? 0 : 0.15 + 0.5 * near;
+    sh.style.transform = 'translate(-50%,-50%) scale(' + (0.5 + 0.6 * near) + ')';
+    if (G.dropping && G.t > G.dropT + 1.1) padServe(0.2);
+  }
+  function padPress(n, src, set) {
+    if (G.dropping) return;
+    const t = now(src), dt = t - G.flightTo;
+    if (dt < -WIN - 0.25) return;                       // dużo za wcześnie — ignorujemy
+    const tok = G.toks[G.k];
+    const want = tok.notes;
+    const hits = src === 'mic' && set ? want.filter(x => x === n || set.has(x)) : (want.includes(n) ? [n] : []);
+    if (!hits.length) {
+      if (src === 'mic') return;                        // mikrofon: pomyłki-echa pomijamy
+      flashKey(n, 'bad'); padDrop('wrong', n); return;
+    }
+    if (dt < -WIN) { popText(g0().W / 2, g0().H * 0.6, 'Za wcześnie!', 'meh'); return; }
+    hits.forEach(x => G.hitSet.add(x));
+    if (want.every(x => G.hitSet.has(x)) && !G.ok) {
+      G.ok = true; G.okDt = dt;
+      if (dt >= 0) padBounce();                        // spóźnione (ale w oknie) — odbijamy od razu
+    }
+  }
+  const g0 = geo;
+  function padBounce() {
+    const tok = G.toks[G.k];
+    const perfect = Math.abs(G.okDt) < 0.11;
+    popText(g0().W / 2, g0().H * 0.62, perfect ? 'Super!' : 'Dobrze!', perfect ? 'good' : 'ok');
+    $('#padR').classList.remove('hit'); void $('#padR').offsetWidth; $('#padR').classList.add('hit');
+    G.hits++; G.wrongRun = 0;
+    const beats = tok.long ? 2 : 1;
+    const land = G.flightTo;
+    G.k++;
+    if (G.k >= G.toks.length) { padQueue(); G.dropping = false; G.serve = false; G.flightFrom = G.t; G.flightTo = G.t + 99; setTimeout(padFinish, 600); return; }
+    G.serve = false; G.ok = false; G.hitSet = new Set();
+    G.flightFrom = Math.max(land, G.t - 0.02);
+    G.flightTo = land + beats * G.P;
+    G.apex = beats === 2 ? 1.75 : 1;
+    padQueue();
+  }
+  function padDrop(why, n) {
+    if (G.dropping) return;
+    G.dropping = true; G.dropT = G.t; G.drops++; G.wrong++;
+    const tok = G.toks[G.k], c = ch(tok.notes[0]);
+    bubble($('#padR'), (why === 'wrong' ? 'Ojej, to ' + esc(n) + '!' : 'Piłeczka spadła!') + '<br>Teraz: ' + esc(c.name) + ' — <b>' + tok.notes.join('+') + '</b>', 1600, { tag: 'pad' });
+    hintKey(tok.notes[0]);
+    if (!G.useMic) SqAudio.bump();
+    padQueue();
+  }
+  function padFinish() {
+    if (!G || G.done) return;
+    const d = G.drops;
+    const stars = d <= 1 ? 3 : d <= 3 ? 2 : 1;
+    finishStation(stars, 'Odbicia w rytm: <b>' + G.toks.length + '</b> · upadki piłeczki: ' + d);
+  }
+  return api;
+})();
