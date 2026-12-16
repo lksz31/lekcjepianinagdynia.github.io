@@ -470,7 +470,7 @@ async function setMic(on) {
   const ok = await SqMic.start(ev => {
     $('#micNote').textContent = ev.pc || [...ev.set].slice(0, 2).join('+') || '—';
     if (G && !G.done) press(ev.pc, 'mic', ev.set);
-  }, rms => { $('#micVu').style.width = Math.min(100, rms * 900) + '%'; });
+  }, rms => { $('#micVu').style.width = Math.min(100, rms * 900) + '%'; holdLevel(rms); });
   if (G !== g) { if (ok) SqMic.stop(); return; }
   g.paused = false;
   if (!ok) {
@@ -768,11 +768,52 @@ function stripPress(n, src, set) {
   bubble(el, esc(heard) + '<br>Szukamy: ' + esc(c.name) + ' — <b>' + want + '</b>', 1700, { tag: 'strip' });
   if (G.wrongRun >= 2) hintKey(want);
 }
+/* ══ Długie nuty: falka na ogonku pokazuje, że dźwięk jest naprawdę trzymany ══
+   Falka rośnie, dopóki klawisz jest wciśnięty (mikrofon: dopóki dźwięk brzmi),
+   a gdy nuta trwała już wystarczająco długo — zatrzymuje się sama. */
+const HOLD_MS = 1000;
+let HOLD = null;
+function startHold(el, n, src) {
+  endHold(false);
+  const tail = el && el.querySelector('.tail'); if (!tail) return;
+  const w = document.createElement('span'); w.className = 'wave live';
+  tail.appendChild(w);
+  HOLD = { w, n, src, t0: performance.now(), quietSince: 0 };
+  const h = HOLD;
+  const step = () => {
+    if (HOLD !== h) return;
+    const p = Math.min(1, (performance.now() - h.t0) / HOLD_MS);
+    w.style.width = (p * 100) + '%';
+    if (p >= 1) { endHold(true); return; }
+    h.raf = requestAnimationFrame(step);
+  };
+  step();
+}
+function endHold(full) {
+  const h = HOLD; if (!h) return;
+  HOLD = null; cancelAnimationFrame(h.raf);
+  h.w.classList.remove('live');
+  h.w.classList.add(full ? 'full' : 'short');
+}
+function releaseHold(n, src) { if (HOLD && HOLD.src === src && (!n || HOLD.n === n)) endHold(false); }
+document.addEventListener('keyup', e => { let n = e.key.toUpperCase(); if (n === 'B') n = 'H'; releaseHold(n, 'key'); });
+['pointerup', 'pointercancel'].forEach(ev => document.addEventListener(ev, () => releaseHold(null, 'tap')));
+window.addEventListener('blur', () => endHold(false));
+function holdLevel(rms) {                          // mikrofon: falka trwa, dopóki dźwięk brzmi
+  if (!HOLD || HOLD.src !== 'mic') return;
+  const now = performance.now();
+  if (rms > 0.006) HOLD.quietSince = 0;
+  else if (!HOLD.quietSince) HOLD.quietSince = now;
+  else if (now - HOLD.quietSince > 140) endHold(false);
+}
+
 function tokHit(tok, n, src) {
   tok.hit.add(n);
   G.lastHit = { n, t: performance.now() };
   G.wrongRun = 0;
   const el = curTokEl();
+  if (tok.long && (tok.notes.length === 1 || tok.hit.size === 1)) startHold(el, n, src);
+  else if (HOLD && !tok.long) endHold(false);
   const pic = el && el.querySelector('.pic[data-n="' + n + '"]');
   if (pic) { pic.classList.remove('shake'); setPose(pic.querySelector('img'), n, 'skacze'); pic.classList.add('gone'); }
   if (src !== 'mic') flashKey(n, 'good');
@@ -788,7 +829,7 @@ function advance() {
   if (!G.useMic) setTimeout(() => SqAudio.sparkle(), 250);
   const g = G;
   g.transit = true; g.queued = [];
-  setTimeout(() => {
+  afterHold(() => {
     if (G !== g || g.done) return;
     if (g.li + 1 >= g.lines.length) { stripFinish(); return; }
     $('#stripCur').classList.add('leave');
@@ -800,7 +841,16 @@ function advance() {
       const q = g.queued; g.queued = [];
       q.forEach(a => { if (G === g && !g.done) stripPress.apply(null, a); });   // dźwięki zagrane w trakcie zmiany paska
     }, 380);
-  }, 450);
+  });
+}
+/* koniec paska czeka, aż skończy się trzymana długa nuta (żeby było widać całą falkę) */
+function afterHold(cb) {
+  const t0 = performance.now();
+  const tick = () => {
+    if (HOLD && performance.now() - t0 < HOLD_MS + 100) { setTimeout(tick, 50); return; }
+    setTimeout(cb, Math.max(performance.now() - t0 > 60 ? 350 : 0, 450 - (performance.now() - t0)));
+  };
+  tick();
 }
 function stripFinish() {
   window.removeEventListener('resize', fitStrips);
