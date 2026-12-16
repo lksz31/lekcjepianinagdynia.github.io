@@ -401,42 +401,43 @@ const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersec
 // QUIZ
 
 // ── Głos chorałowy (synteza w przeglądarce) ──
-// Trzy lekko rozstrojone „głosy męskie” (piła przez filtry formantowe samogłoski „a”),
-// łagodne vibrato i pogłos kościoła (splot z wygenerowaną odpowiedzią impulsową).
+// Trzy lekko rozstrojone „głosy męskie” (piła przez filtry formantowe ciemnej samogłoski „o”),
+// prawie bez vibrato, wyraźnie oddzielone nuty i krótki, delikatny pogłos.
 let chantCtx=null, chantDry=null, chantToken=0;
 function chantInit(){
   if(chantCtx) return;
   const AC=window.AudioContext||window.webkitAudioContext; chantCtx=new AC();
-  const len=Math.floor(chantCtx.sampleRate*3.2), ir=chantCtx.createBuffer(2,len,chantCtx.sampleRate);
-  for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<len;i++){d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3)*(i<chantCtx.sampleRate*0.02?i/(chantCtx.sampleRate*0.02):1);}}
+  const len=Math.floor(chantCtx.sampleRate*1.2), ir=chantCtx.createBuffer(2,len,chantCtx.sampleRate);
+  for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<len;i++){d[i]=(Math.random()*2-1)*Math.pow(1-i/len,4)*(i<chantCtx.sampleRate*0.02?i/(chantCtx.sampleRate*0.02):1);}}
   const comp=chantCtx.createDynamicsCompressor(); comp.threshold.value=-14; comp.knee.value=10; comp.ratio.value=4; comp.attack.value=0.01; comp.release.value=0.25;
-  comp.connect(chantCtx.destination);
+  const master=chantCtx.createGain(); master.gain.value=0.45; comp.connect(master); master.connect(chantCtx.destination);
   const rev=chantCtx.createConvolver(); rev.buffer=ir;
-  const wet=chantCtx.createGain(); wet.gain.value=0.5; rev.connect(wet); wet.connect(comp);
-  chantDry=chantCtx.createGain(); chantDry.gain.value=0.55; chantDry.connect(comp); chantDry.connect(rev);
+  const wet=chantCtx.createGain(); wet.gain.value=0.16; rev.connect(wet); wet.connect(comp);
+  chantDry=chantCtx.createGain(); chantDry.gain.value=0.8; chantDry.connect(comp); chantDry.connect(rev);
 }
-const CHANT_FORMANTS=[[730,90,1],[1090,110,0.55],[2440,170,0.25],[3300,220,0.08]];
+const CHANT_FORMANTS=[[460,80,1],[820,100,0.4],[2600,220,0.05]];
 function chantVoice(midi,t,dur,detune){
   const ac=chantCtx, f=440*Math.pow(2,(midi-69)/12);
   const osc=ac.createOscillator(); osc.type='sawtooth'; osc.frequency.value=f; osc.detune.value=detune;
   const lfo=ac.createOscillator(); lfo.frequency.value=4.6+Math.random()*0.9;
-  const lg=ac.createGain(); lg.gain.setValueAtTime(0,t); lg.gain.linearRampToValueAtTime(f*0.005,t+Math.min(0.35,dur*0.6));
+  const lg=ac.createGain(); lg.gain.setValueAtTime(0,t); lg.gain.linearRampToValueAtTime(f*0.0015,t+dur);
   lfo.connect(lg); lg.connect(osc.frequency);
   const env=ac.createGain();
-  env.gain.setValueAtTime(0.0001,t); env.gain.linearRampToValueAtTime(1,t+0.1);
-  env.gain.setValueAtTime(1,t+Math.max(0.12,dur-0.14)); env.gain.linearRampToValueAtTime(0.0001,t+dur+0.06);
-  const out=ac.createGain(); out.gain.value=1.5;
+  env.gain.setValueAtTime(0.0001,t); env.gain.linearRampToValueAtTime(1,t+0.035);
+  env.gain.setValueAtTime(1,t+Math.max(0.06,dur-0.06)); env.gain.linearRampToValueAtTime(0.0001,t+dur);
+  const out=ac.createGain(); out.gain.value=0.9;
+  const lp=ac.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=2200; lp.Q.value=0.5;
   CHANT_FORMANTS.forEach(function(fm){ const bp=ac.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=fm[0]; bp.Q.value=fm[0]/fm[1];
     const g=ac.createGain(); g.gain.value=fm[2]; osc.connect(bp); bp.connect(g); g.connect(env); });
-  env.connect(out); out.connect(chantDry);
-  osc.start(t); lfo.start(t); osc.stop(t+dur+0.12); lfo.stop(t+dur+0.12);
+  env.connect(lp); lp.connect(out); out.connect(chantDry);
+  osc.start(t); lfo.start(t); osc.stop(t+dur+0.05); lfo.stop(t+dur+0.05);
 }
 function chantPlay(midis, btn){
   chantInit(); if(chantCtx.state==='suspended') chantCtx.resume();
-  const token=++chantToken, step=0.62, t0=chantCtx.currentTime+0.06;
+  const token=++chantToken, step=0.4, t0=chantCtx.currentTime+0.06;
   midis.forEach(function(m,i){
-    const dur = i===midis.length-1 ? step*1.9 : step+0.05;
-    [-8,0,7].forEach(function(d,k){ chantVoice(m, t0+i*step+k*0.015, dur, d); });
+    const dur = i===midis.length-1 ? step*1.6 : step*0.88;
+    [-6,0,5].forEach(function(d,k){ chantVoice(m, t0+i*step+k*0.008, dur, d); });
   });
   const box = btn.closest('.neume-card, .chant-fig');
   document.querySelectorAll('.playing').forEach(function(el){ el.classList.remove('playing'); });
@@ -449,7 +450,7 @@ function chantPlay(midis, btn){
     notes.forEach(function(n){ n.classList.remove('on'); });
     if(notes.length===midis.length) notes[i].classList.add('on');
   }, (i*step+0.06)*1000); });
-  setTimeout(function(){ if(token!==chantToken) return; box.classList.remove('playing'); notes.forEach(function(n){ n.classList.remove('on'); }); }, (midis.length*step+1.2)*1000);
+  setTimeout(function(){ if(token!==chantToken) return; box.classList.remove('playing'); notes.forEach(function(n){ n.classList.remove('on'); }); }, (midis.length*step+0.7)*1000);
 }
 const questions = [
   {
