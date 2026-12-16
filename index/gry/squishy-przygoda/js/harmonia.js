@@ -2,6 +2,11 @@
    Przed zadaniem komputer „czyta” całą melodię i układa pod nią akordy:
    - frazy (oddzielone kreską) dostają kadencje: w środku otwarte, na końcu linijki
      półkadencja albo tonika, na samym końcu G(7) → C,
+   - akordy zmieniają się w rytmie taktów, nie co nutę: w środku taktu akord zwykle
+     trwa (ta sama nuta = ten sam akord), a na początku nowego taktu przychodzi nowa
+     funkcja — zawsze, gdy melodia powtarza tę samą nutę przez kreskę taktową,
+   - tonika nie wraca co chwilę: zamiast niej często TVI (Am), TIII (Em), S (F), SII (Dm),
+     a przed dominantą w kadencji bywa kwartsekstakord kadencyjny D64 (C/G → G),
    - oprócz zwykłych trójdźwięków pojawiają się septymy (G7, Dm7, Am7, Fmaj7…),
      dodane nony, Gsus4, dominanty poboczne (D7→G, A7→Dm, E7→Am, C7→F, H7→Em)
      i mollowa subdominanta (Fm→C),
@@ -15,7 +20,7 @@ const SqHarm = (() => {
   const NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'B', 'H'];
   // [nazwa, pryma, składniki, poziom trudności, akord docelowy (dla dominant pobocznych)]
   const LIST = [
-    ['C', 0, [0, 4, 7], 1], ['Cmaj7', 0, [0, 4, 7, 11], 2], ['Cadd9', 0, [0, 4, 7, 2], 2],
+    ['C', 0, [0, 4, 7], 1], ['C64', 0, [0, 4, 7], 1], ['Cmaj7', 0, [0, 4, 7, 11], 2], ['Cadd9', 0, [0, 4, 7, 2], 2],
     ['Dm', 2, [2, 5, 9], 1], ['Dm7', 2, [2, 5, 9, 0], 2],
     ['Em', 4, [4, 7, 11], 1], ['Em7', 4, [4, 7, 11, 2], 2],
     ['F', 5, [5, 9, 0], 1], ['Fmaj7', 5, [5, 9, 0, 4], 2], ['Fadd9', 5, [5, 9, 0, 7], 3],
@@ -26,32 +31,36 @@ const SqHarm = (() => {
     ['Fm', 5, [5, 8, 0], 3, 0],
   ].map(([name, root, pcs, lvl, target]) => ({ name, root, pcs, lvl, target, triad: pcs.slice(0, 3) }));
   const BY = {}; LIST.forEach(c => BY[c.name] = c);
+  const isTonic = c => c && c.root === 0 && c.target === undefined && c.name !== 'C64';
+  const isDom = c => c && c.root === 7 && c.target === undefined;
   const MINOR_TARGET = { 2: 'Dm', 9: 'Am', 4: 'Em' };   // dominanta poboczna → do jakiego akordu prowadzi
   // dobre następstwa (wg pryma): toniki, subdominanty, dominanty
   const GOOD = {
-    0: { 5: 1, 9: .8, 7: .9, 2: .7, 4: .3 }, 2: { 7: 1.2, 4: .2, 5: .3, 9: .2 }, 4: { 9: 1, 5: .6, 0: .2, 2: .3 },
-    5: { 7: 1, 0: .8, 2: .6, 4: .2, 9: .3 }, 7: { 0: 1.2, 9: .8, 5: .3, 4: .3 }, 9: { 2: 1, 5: 1, 4: .4, 7: .5, 0: .3 }, 11: { 4: 1, 0: .2 },
+    0: { 5: 1, 9: 1.1, 7: .7, 2: .8, 4: .8 }, 2: { 7: 1.2, 4: .3, 5: .3, 9: .3 }, 4: { 9: 1.1, 5: .9, 0: .2, 2: .5 },
+    5: { 7: 1, 0: .6, 2: .7, 4: .3, 9: .4 }, 7: { 0: 1, 9: 1, 5: .3, 4: .5 }, 9: { 2: 1, 5: 1, 4: .5, 7: .5, 0: .2 }, 11: { 4: 1, 0: .2 },
   };
   const isTargetOf = (sec, b) => sec.target !== undefined && b.root === sec.target && !b.target &&
     (MINOR_TARGET[sec.target] ? b.name.startsWith(MINOR_TARGET[sec.target]) : !b.name.startsWith(NAMES[sec.target] + 'm'));
 
-  function emit(c, mel) {                      // jak akord pasuje do granej nuty (−Infinity = zgrzyt)
+  function emit(c, mel, passing) {             // jak akord pasuje do granej nuty (−Infinity = zgrzyt)
     let s = 0;
     for (const m of mel) {
       for (const p of c.pcs) { const d = Math.abs(p - m) % 12; if (d === 1 || d === 11) return -Infinity; }
       if (c.triad.includes(m)) s += (m === c.root ? 0.25 : m === c.triad[1] ? 0.2 : 0);
       else if (c.pcs.includes(m)) s += 0.05;     // nuta = septyma / nona akordu — ładny kolor
-      else s -= 1.2;                             // dźwięk obcy (bez zgrzytu, ale lepiej unikać)
+      else s -= passing ? 0.35 : 1.2;            // dźwięk obcy: w przejściu w środku taktu nie szkodzi
     }
     return s;
   }
   function trans(a, b, hold) {
     if (!a) return 0;
+    if (a === b) return 0;                                                  // trzymanie akordu ocenia rytm harmonii
+    if (a.name === 'C64') return isDom(b) && !b.name.includes('sus') ? 2.2 : -3;   // D64 → D
+    if (b.name === 'C64') return ({ 5: 1, 2: 1, 9: .6, 4: .4 })[a.root] || (isTonic(a) ? -0.6 : -0.3);
     if (a.target !== undefined) return isTargetOf(a, b) ? 2.2 : -3;
     if (a.name === 'Fm') return b.name === 'C' || b.name === 'Cadd9' ? 1.6 : -2;
     if (a.name === 'Gsus4') return b.root === 7 && b !== a ? 1.3 : b.root === 0 ? 0.9 : a === b ? -0.5 : -1;
-    if (a === b) return 0.7 - (hold >= 2 ? 0.9 * (hold - 1) : 0);
-    if (a.root === b.root) return 0.35 - (hold >= 3 ? 0.8 : 0);   // np. G → G7 (ten sam akord, nowy kolor)
+    if (a.root === b.root) return 0.35;                                   // np. G → G7 (ten sam akord, nowy kolor)
     if (b.target !== undefined || b.name === 'Fm') return 0.4;
     return (GOOD[a.root] && GOOD[a.root][b.root]) || -0.4;
   }
@@ -65,11 +74,29 @@ const SqHarm = (() => {
       const mel = t.notes.map(n => PC[n]).filter(x => x !== undefined);
       const next = new Map();
       const last = i === N - 1;
+      const m = (opt.meta && opt.meta[i]) || { bar: i === 0, half: false, same: false };
+      const passing = !m.bar && !m.half && !t.long;
       for (const st of layer.values()) for (const c of cands) {
-        let e = emit(c, mel); if (e === -Infinity) continue;
+        let e = emit(c, mel, passing); if (e === -Infinity) continue;
         const hold = st.c === c ? st.hold + 1 : 0;
         let s = st.s + e + trans(st.c, c, st.hold) + (opt.noise() - 0.5) * opt.spice;
         if (c.lvl > 1) s -= opt.plain;                 // na łatwych poziomach częściej zwykłe trójdźwięki
+        // rytm harmonii: zmiana na początku taktu, w środku taktu akord trwa
+        if (st.c) {
+          const change = st.c !== c;
+          if (m.bar) s += change ? 0.4 : (m.same ? -4 : -1.6);          // nowy takt → nowa funkcja
+          else if (m.half) s += change ? (m.same ? -2.5 : -0.5) : 0.2;
+          else if (change) s -= m.same ? 3 : 1.8;                        // ta sama nuta w takcie → ten sam akord
+        }
+        if (isTonic(c) && st.c !== c && !(opt.start && i === 0) && !(last && opt.end === 'final')) {
+          const dist = [];                                               // ostatnie różne akordy
+          for (let k = st.path.length - 1; k >= 0 && dist.length < 2; k--) if (!dist.length || dist[dist.length - 1] !== st.path[k]) dist.push(st.path[k]);
+          s -= 0.45 + 0.6 * dist.filter(n => isTonic(BY[n])).length;    // tonika nie co chwilę
+        }
+        if (c.name === 'C64') {                        // D64 tylko w kadencji na końcu linijki, i nie zawsze
+          if (!opt.allow64 || opt.end === 'mid' || i < N - 4 || last) continue;
+          s += 0.3 - 0.5 * st.path.slice(-2).filter(n => isTonic(BY[n])).length;
+        }
         if (i === 0 && st.c === c) s -= 0.5;           // nowa fraza — raczej nowy akord
         if (t.long && st.c !== c) s += 0.2;
         if (opt.start && i === 0) s += c.name === 'C' ? 2 : c.name === 'Am' ? 0.6 : c.target !== undefined || c.name === 'Fm' ? -2 : -0.4;
@@ -78,7 +105,7 @@ const SqHarm = (() => {
           if (opt.end === 'final') { if (c.name !== 'C') continue; s += 1; if (st.c && st.c.root === 7) s += 1.5; else if (st.c && (st.c.root === 5)) s += 0.8; }
           else if (opt.end === 'line') s += c.root === 7 && !c.target ? 0.9 : c.name === 'C' ? 0.7 : c.name === 'Am' ? 0.3 : -0.3;
           else s += (c.root === 7 || c.name === 'C') ? 0.3 : 0;
-          if (c.target !== undefined || c.name === 'Fm' || c.name === 'Gsus4') s -= 3;   // fraza nie kończy się „w zawieszeniu” bez rozwiązania
+          if (c.target !== undefined || c.name === 'Fm' || c.name === 'Gsus4' || c.name === 'C64') s -= 3;   // fraza nie kończy się „w zawieszeniu” bez rozwiązania
         }
         if (opt.end === 'final' && i === N - 2 && c.root === 7) s += 0.6;
         const key = c.name + '|' + Math.min(hold, H);
@@ -108,7 +135,9 @@ const SqHarm = (() => {
       const third = c.triad[1];
       const thirdB = [36, 48].map(o => o + third).filter(x => x >= 38 && x <= 54).sort((a, b) => Math.abs(a - prevBass) - Math.abs(b - prevBass))[0];
       const sameAsPrev = prev && prev.name === c.name;
-      if (sameAsPrev) bass = out[i - 1].bass;
+      if (i === seq.length - 1 && !it.name.includes('sus')) bass = rootB;          // ostatni akord utworu w postaci zasadniczej
+      else if (c.name === 'C64') bass = 43;                                       // kwartsekstakord: G w basie
+      else if (sameAsPrev) bass = out[i - 1].bass;
       else if (c.name.includes('sus')) bass = rootB;
       else if (thirdB && Math.abs(thirdB - prevBass) <= 2 && Math.abs(rootB - prevBass) > 4 && opt.noise() < 0.65) bass = thirdB;   // płynny bas (przewrót)
       else if (it.invert && thirdB && !c.name.includes('sus')) bass = thirdB;
@@ -124,7 +153,7 @@ const SqHarm = (() => {
       }
       // opóźnienie: przy zmianie akordu, gdy poprzedni akord przygotował dźwięk
       let sus = null;
-      if (!sameAsPrev && prev && !c.target && !c.name.includes('sus')) {
+      if (!sameAsPrev && prev && !c.target && !c.name.includes('sus') && c.name !== 'C64' && !(prev && prev.name === 'C64')) {
         const r = c.root, q3 = c.triad[1], susPc = (r + 5) % 12, ninePc = (r + 2) % 12;
         const near = (pc) => mel.some(m => { const d = Math.abs(m - pc) % 12; return d <= 1 || d >= 11; });
         const cad = it.cad;
@@ -137,7 +166,7 @@ const SqHarm = (() => {
         }
       }
       prevUp = bestV; prevBass = bass;
-      out.push({ name: c.name, bass, up: bestV, sus, label: c.name + (bass % 12 !== c.root ? '/' + NAMES[bass % 12] : '') + (sus ? ' (opóźnienie)' : '') });
+      out.push({ name: c.name, bass, up: bestV, sus, label: (c.name === 'C64' ? 'C' : c.name) + (bass % 12 !== c.root ? '/' + NAMES[bass % 12] : '') + (c.name === 'C64' ? ' (D64)' : '') + (sus ? ' (opóźnienie)' : '') });
     });
     return out;
   }
@@ -147,13 +176,28 @@ const SqHarm = (() => {
     const noise = rand || Math.random;
     const opt0 = { lvl: Math.max(1, Math.min(3, level)), noise,
       spice: level >= 3 ? 1.1 : level === 2 ? 0.9 : 0.6, plain: level >= 3 ? 0 : level === 2 ? 0.25 : 0.55, susP: level >= 2 ? 1 : 0.6 };
+    // takty: krótka nuta = 1 miara, długa (z „-”) = 2; kreska „|” zaczyna nowy takt
+    const segBeats = [];
+    lines.forEach(line => line.forEach(ph => { if (line.length > 1) segBeats.push(ph.reduce((a, t) => a + (t.long ? 2 : 1), 0)); }));
+    const meter = segBeats.filter(b => b === 3).length > segBeats.filter(b => b === 4).length ? 3 : 4;
+    const metaOf = (ph, prevTok) => {
+      let beat = 0, prev = prevTok;
+      return ph.map(t => {
+        const pos = beat % meter, sig = t.notes.join('+');
+        const m = { bar: pos === 0, half: meter === 4 && pos === 2, same: !!prev && prev === sig };
+        beat += t.long ? 2 : 1; prev = sig;
+        return m;
+      });
+    };
+    let prevSig = null;
     const seen = new Map();             // podpis frazy → akordy (powtórki)
     const flat = [];                    // [{name, mel, cad, li}]
     let prev = null, hold = 0;
     lines.forEach((line, li) => line.forEach((ph, pi) => {
       const sig = ph.map(t => t.notes.join('+') + (t.long ? '-' : '')).join(' ');
       const end = li === lines.length - 1 && pi === line.length - 1 ? 'final' : pi === line.length - 1 ? 'line' : 'mid';
-      const opt = Object.assign({}, opt0, { end, start: li === 0 && pi === 0 });
+      const opt = Object.assign({}, opt0, { end, start: li === 0 && pi === 0, allow64: noise() < 0.45, meta: metaOf(ph, prevSig) });
+      prevSig = ph[ph.length - 1].notes.join('+');
       const old = seen.get(sig);
       let names;
       if (old && old.end === end && noise() < 0.75) names = old.names.slice();                 // dokładna powtórka
