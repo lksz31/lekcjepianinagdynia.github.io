@@ -1,0 +1,756 @@
+/* Squishy Przygoda — logika gry: mapa przygody, gromadka, tryb „lot” i tryb „paski”. */
+'use strict';
+
+const $ = s => document.querySelector(s);
+const rnd = a => a[Math.floor(Math.random() * a.length)];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+/* ══ Stan i zapis ══ */
+const SAVE_KEY = 'squishyPrzygoda.v1';
+const ST = { stars: {}, chars: ['C', 'D', 'E'], seen: {}, kibic: 'C',
+             set: { sound: true, voice: true, micSens: 'mid', teacher: false } };
+function load() {
+  try {
+    const d = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null');
+    if (d && typeof d === 'object') {
+      Object.assign(ST, d);
+      ST.set = Object.assign({ sound: true, voice: true, micSens: 'mid', teacher: false }, d.set || {});
+    }
+  } catch (e) { /* brak dostępu do pamięci — gra działa bez zapisu */ }
+  applySettings();
+}
+function save() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(ST)); } catch (e) {} }
+function applySettings() {
+  SqAudio.enabled = ST.set.sound;
+  SqVoice.enabled = ST.set.voice;
+  SqMic.sens = ST.set.micSens;
+}
+
+/* ══ Postacie ══ */
+function ch(k) {
+  if (SQ_CHARS[k]) return Object.assign({ key: k, note: k, img: 'zwierzatka/' + k + '.webp' }, SQ_CHARS[k]);
+  const b = SQ_BONUS.find(x => x.key === k);
+  return b ? Object.assign({ img: 'zwierzatka/' + k + '.webp', color: '#ff5fa2' }, b) : null;
+}
+const hasChar = k => ST.chars.includes(k);
+
+/* ══ Zadanka (płaska lista przystanków) ══ */
+const STATIONS = [];
+SQ_CHAPTERS.forEach((c, ci) => c.stations.forEach((s, si) => {
+  STATIONS.push(Object.assign({ ch: ci, si, id: (ci + 1) + '-' + (si + 1), idx: STATIONS.length }, s));
+}));
+function stTitle(s) { return s.fly ? SQ_FLY_LEVELS[s.fly].title : SQ_EX[s.ex - 1].title; }
+function stUnlocked(i) { return ST.set.teacher || i === 0 || (ST.stars[STATIONS[i - 1].id] || 0) > 0; }
+function totalStars() { return Object.values(ST.stars).reduce((a, b) => a + b, 0); }
+function chapterDone(ci) { const c = SQ_CHAPTERS[ci]; return (ST.stars[(ci + 1) + '-' + c.stations.length] || 0) > 0; }
+
+/* ══ Dymki ══ */
+const bubLayer = $('#bubbles');
+function bubble(target, html, ms = 2200, opts = {}) {
+  const r = target.getBoundingClientRect();
+  if (opts.replace !== false) bubLayer.querySelectorAll('.bub[data-for="' + (opts.tag || '') + '"]').forEach(b => b.remove());
+  const b = document.createElement('div');
+  b.className = 'bub'; b.dataset.for = opts.tag || '';
+  b.innerHTML = html;
+  bubLayer.appendChild(b);
+  const cx = r.left + r.width / 2, top = Math.max(r.top - 4, b.offsetHeight + 6);
+  const half = b.offsetWidth / 2;
+  const x = Math.min(window.innerWidth - half - 8, Math.max(half + 8, cx));
+  b.style.left = x + 'px'; b.style.top = top + 'px';
+  b.style.setProperty('--tail', Math.max(14, Math.min(b.offsetWidth - 14, cx - x + half)) + 'px');
+  if (ms) setTimeout(() => { b.classList.add('out'); setTimeout(() => b.remove(), 320); }, ms);
+  return b;
+}
+function clearBubbles() { bubLayer.innerHTML = ''; }
+
+/* ══ Nakładka (okna dialogowe) ══ */
+const ov = $('#overlay');
+let ovOpen = false;
+function openOv(html) { ov.innerHTML = '<div class="card">' + html + '</div>'; ov.classList.remove('hidden'); ovOpen = true; return ov.firstChild; }
+function closeOv() { ov.classList.add('hidden'); ov.innerHTML = ''; ovOpen = false; }
+
+/* Rozmowa: sekwencja [postać, tekst]; klik/„Dalej” przechodzi dalej. */
+function dialog(seq, done, opts = {}) {
+  let i = 0;
+  const show = () => {
+    const [k, text] = seq[i], c = ch(k), last = i === seq.length - 1;
+    const card = openOv(
+      '<div class="dlg">' + (opts.tag ? '<div class="tag">' + esc(opts.tag) + '</div>' : '') +
+      '<div class="portrait talk' + (opts.reveal && i === 0 ? ' reveal' : '') + '"><img src="' + c.img + '" alt=""></div>' +
+      '<div class="who">' + esc(c.name) + (c.note ? ' <small>· klawisz ' + c.note + '</small>' : ' <small>· ' + esc(c.kind) + '</small>') + '</div>' +
+      '<div class="say">' + text + '</div>' +
+      '<div class="btns"><button class="big-btn' + (last ? '' : ' blue') + '" id="dlgNext">' + (last ? (opts.lastLabel || 'Super! ▶') : 'Dalej ▶') + '</button></div></div>');
+    if (opts.confetti && i === 0) confetti(card);
+    SqVoice.speak(text, c.pitch);
+    $('#dlgNext').onclick = () => { SqAudio.pop(); i++; if (i < seq.length) show(); else { SqVoice.stop(); closeOv(); if (done) done(); } };
+  };
+  show();
+}
+function confetti(card) {
+  const box = document.createElement('div'); box.className = 'unlock-burst';
+  const cols = ['#ff5fa2', '#f5b301', '#4caf50', '#3b82f6', '#c084fc'];
+  for (let i = 0; i < 40; i++) {
+    const p = document.createElement('i');
+    p.style.left = '50%'; p.style.top = '30%'; p.style.background = rnd(cols);
+    p.style.setProperty('--dx', (Math.random() * 520 - 260) + 'px');
+    p.style.setProperty('--dy', (Math.random() * 420 - 120) + 'px');
+    p.style.animationDelay = (Math.random() * 0.2) + 's';
+    box.appendChild(p);
+  }
+  card.appendChild(box);
+  SqAudio.sparkle();
+}
+
+/* ══ EKRAN GŁÓWNY ══ */
+let ambientTimer = null;
+function renderHome() {
+  $('#starTotal').textContent = totalStars();
+  // gromadka
+  const box = $('#critters'); box.innerHTML = '';
+  const keys = SQ_ORDER.split('').concat(SQ_BONUS.filter(b => hasChar(b.key)).map(b => b.key));
+  keys.forEach(k => {
+    const c = ch(k), locked = !hasChar(k);
+    const el = document.createElement('button');
+    el.className = 'critter' + (locked ? ' locked' : '');
+    el.dataset.k = k;
+    el.innerHTML = '<div class="cr-body" style="animation-delay:' + (-Math.random() * 2.6).toFixed(2) + 's"><img src="' + c.img + '" alt="' + esc(c.name) + '"></div>' +
+      (locked ? '<span class="cr-q">?</span>' : (c.note ? '<span class="cr-note" style="background:' + c.color + '">' + c.note + '</span>' : '')) +
+      '<span class="cr-name">' + (locked ? '???' : esc(c.name)) + '</span>';
+    el.onclick = () => critterClick(el, k);
+    box.appendChild(el);
+  });
+  // kibic
+  const kc = ch(ST.kibic) || ch('C');
+  $('#kibicRow').innerHTML = 'Twój kibic: <img src="' + kc.img + '" alt=""><b>' + esc(kc.name) + '</b> <button class="chip-btn" id="pickKibic">Zmień kibica</button>';
+  $('#pickKibic').onclick = pickKibic;
+  // rozdziały
+  const chap = $('#chapters'); chap.innerHTML = '';
+  const cur = STATIONS.findIndex((s, i) => stUnlocked(i) && !(ST.stars[s.id] > 0));
+  SQ_CHAPTERS.forEach((c, ci) => {
+    const first = STATIONS.find(s => s.ch === ci);
+    const open = stUnlocked(first.idx);
+    const got = c.stations.reduce((a, _, si) => a + (ST.stars[(ci + 1) + '-' + (si + 1)] || 0), 0);
+    const doneN = c.stations.filter((_, si) => ST.stars[(ci + 1) + '-' + (si + 1)] > 0).length;
+    const div = document.createElement('div');
+    div.className = 'chapter' + (open ? '' : ' locked');
+    div.style.background = open ? c.bg : '';
+    let h = '<div class="chapter-head"><span class="chapter-icon">' + c.icon + '</span><div><h2>Rozdział ' + (ci + 1) + ': ' + esc(c.name) + '</h2>' +
+      '<div class="sub">' + c.notes.length + ' zwierzątek: ' + c.notes.split('').join(' ') + ' · ukończone ' + doneN + '/' + c.stations.length + ' · ⭐ ' + got + '/' + (c.stations.length * 3) + '</div></div>' +
+      '<div class="chapter-chars">' + c.notes.split('').map(n => '<img src="zwierzatka/' + n + '.webp" alt="' + n + '" style="' + (hasChar(n) ? '' : 'filter:brightness(0) opacity(0.3)') + '">').join('') + '</div></div>';
+    if (!open) h += '<div class="lockmsg">🔒 Ukończ poprzedni rozdział, żeby tu wejść i znaleźć nowych przyjaciół.</div>';
+    h += '<div class="nodes">';
+    STATIONS.filter(s => s.ch === ci).forEach(s => {
+      const un = stUnlocked(s.idx), stars = ST.stars[s.id] || 0;
+      const icon = s.fly ? SQ_FLY_LEVELS[s.fly].icon : '🎵<small>' + s.ex + '</small>';
+      h += '<button class="node' + (s.fly ? ' fly' : '') + (un ? '' : ' locked') + (s.idx === cur ? ' current' : '') + '" data-i="' + s.idx + '">' +
+        (s.idx === cur ? '<img class="here" src="' + kc.img + '" alt="">' : '') +
+        '<span class="circle">' + (un ? icon : '🔒') + '</span>' +
+        '<span class="stars">' + [1, 2, 3].map(n => '<span class="' + (n <= stars ? '' : 'off') + '">★</span>').join('') + '</span>' +
+        '<span class="lbl">' + esc(stTitle(s)) + '</span></button>';
+    });
+    h += '</div>';
+    div.innerHTML = h;
+    chap.appendChild(div);
+  });
+  chap.querySelectorAll('.node').forEach(n => n.onclick = () => {
+    const i = +n.dataset.i;
+    if (!stUnlocked(i)) { SqAudio.oops(); bubble(n, 'Najpierw ukończ poprzednie zadanko!', 1800, { tag: 'node' }); return; }
+    SqAudio.pop(); openStation(i);
+  });
+  // przyjaciele bonusowi
+  const tot = totalStars();
+  $('#bonus').innerHTML = '<h3>🎁 Przyjaciele za gwiazdki</h3><div class="bonus-list">' + SQ_BONUS.map(b => {
+    const un = hasChar(b.key);
+    return '<button class="bonus-item' + (un ? '' : ' locked') + '" data-k="' + b.key + '"><img src="zwierzatka/' + b.key + '.webp" alt="">' +
+      (un ? esc(b.name) : '⭐ ' + Math.min(tot, b.stars) + '/' + b.stars) + '</button>';
+  }).join('') + '</div>';
+  $('#bonus').querySelectorAll('.bonus-item').forEach(el => el.onclick = () => {
+    const b = SQ_BONUS.find(x => x.key === el.dataset.k);
+    if (hasChar(b.key)) critterTalk(el, b.key);
+    else bubble(el, 'Zbierz ' + b.stars + ' ⭐, a ktoś nowy dołączy do gromadki!', 2200, { tag: 'bonus' });
+  });
+  startAmbient();
+}
+function critterTalk(el, k) {
+  const c = ch(k);
+  const line = rnd(c.lines);
+  const b = bubble(el, esc(line) + (ST.kibic !== k ? '<button class="bub-btn">⭐ Wybierz mnie na kibica</button>' : ''), 3600, { tag: 'crit', replace: true });
+  const btn = b.querySelector('.bub-btn');
+  if (btn) btn.onclick = () => { ST.kibic = k; save(); SqAudio.sparkle(); renderHome(); };
+  SqVoice.speak(line, c.pitch);
+  if (c.note) SqAudio.note(c.note, 0.8);
+}
+function critterClick(el, k) {
+  if (!hasChar(k)) {
+    const ci = SQ_CHAPTERS.findIndex(c => c.notes.includes(k));
+    bubble(el, 'Ktoś tu się ukrywa… Znajdziesz go w rozdziale ' + (ci + 1) + '!', 2200, { tag: 'crit' });
+    return;
+  }
+  el.classList.remove('hop'); void el.offsetWidth; el.classList.add('hop');
+  setTimeout(() => el.classList.remove('hop'), 650);
+  critterTalk(el, k);
+}
+function startAmbient() {
+  clearInterval(ambientTimer);
+  let n = 0;
+  ambientTimer = setInterval(() => {
+    if ($('#home').classList.contains('hidden') || ovOpen || document.hidden) return;
+    const els = [...document.querySelectorAll('.critter:not(.locked)')];
+    if (!els.length) return;
+    const el = rnd(els);
+    n++;
+    if (Math.random() < 0.5) { el.classList.toggle('flip'); }
+    else { el.classList.remove('hop'); void el.offsetWidth; el.classList.add('hop'); setTimeout(() => el.classList.remove('hop'), 650); }
+    if (n % 4 === 0 && !bubLayer.querySelector('.bub')) {
+      const c = ch(el.dataset.k);
+      bubble(el, esc(rnd(['Pograsz ze mną?', 'Hej! Tu jestem!', 'Lalala…', 'Ale ładna pogoda!', 'Kliknij mnie!', c.note ? 'Mieszkam na ' + c.note + '!' : 'Kibicuję ci!'])), 1800, { tag: 'amb' });
+    }
+  }, 1700);
+}
+function pickKibic() {
+  const keys = ST.chars;
+  const card = openOv('<div class="dlg"><h2>Wybierz kibica</h2><div class="say" style="font-size:0.95rem">Kibic siedzi w rogu ekranu podczas zadanek i dopinguje cię!</div>' +
+    '<div class="picker">' + keys.map(k => { const c = ch(k); return '<button data-k="' + k + '" class="' + (k === ST.kibic ? 'sel' : '') + '"><img src="' + c.img + '" alt="">' + esc(c.name) + '</button>'; }).join('') + '</div>' +
+    '<div class="btns"><button class="big-btn gray" id="pkClose">Zamknij</button></div></div>');
+  card.querySelectorAll('.picker button').forEach(b => b.onclick = () => {
+    ST.kibic = b.dataset.k; save(); SqAudio.pop();
+    const c = ch(ST.kibic); SqVoice.speak(rnd(['Hura! Będę ci kibicować!', 'Super! Lecimy razem!']), c.pitch);
+    closeOv(); renderHome();
+  });
+  $('#pkClose').onclick = closeOv;
+}
+
+/* ══ Ustawienia ══ */
+function openSettings() {
+  const sw = (id, on) => '<button class="switch' + (on ? ' on' : '') + '" id="' + id + '" aria-pressed="' + on + '"></button>';
+  openOv('<div class="dlg" style="text-align:left;align-items:stretch"><h2 style="text-align:center">⚙️ Ustawienia</h2>' +
+    '<div class="set-row"><div>🔊 Dźwięki gry</div>' + sw('sSound', ST.set.sound) + '</div>' +
+    '<div class="set-row"><div>🗣️ Czytanie dymków na głos<small>' + (SqVoice.available() ? 'Zwierzątka mówią głosem przeglądarki.' : 'Ta przeglądarka nie umie czytać na głos.') + '</small></div>' + sw('sVoice', ST.set.voice) + '</div>' +
+    '<div class="set-row"><div>🎤 Czułość mikrofonu<small>Wyższa — słyszy cichsze pianino, ale też więcej hałasu.</small></div><select id="sMic"><option value="low">niska</option><option value="mid">średnia</option><option value="high">wysoka</option></select></div>' +
+    '<div class="set-row"><div>👩‍🏫 Tryb nauczyciela<small>Wszystkie zadanka otwarte od razu (gwiazdki i postacie nadal zdobywa się normalnie).</small></div>' + sw('sTeach', ST.set.teacher) + '</div>' +
+    '<div class="set-row" style="border:none"><div>🔄 Zacznij przygodę od nowa<small>Usuwa gwiazdki i odblokowane postacie.</small></div><button class="chip-btn" id="sReset">Wyczyść</button></div>' +
+    '<div class="btns"><button class="big-btn blue" id="sClose">Gotowe</button></div></div>');
+  $('#sMic').value = ST.set.micSens;
+  const tog = (id, key) => $(id).onclick = e => { ST.set[key] = !ST.set[key]; e.currentTarget.classList.toggle('on', ST.set[key]); applySettings(); save(); };
+  tog('#sSound', 'sound'); tog('#sVoice', 'voice'); tog('#sTeach', 'teacher');
+  $('#sMic').onchange = e => { ST.set.micSens = e.target.value; applySettings(); save(); };
+  $('#sReset').onclick = () => {
+    if (!confirm('Na pewno zacząć od nowa? Gwiazdki i postacie znikną.')) return;
+    const set = ST.set; Object.assign(ST, { stars: {}, chars: ['C', 'D', 'E'], seen: {}, kibic: 'C', set }); save();
+    closeOv(); renderHome(); startIntro();
+  };
+  $('#sClose').onclick = () => { closeOv(); if (!$('#home').classList.contains('hidden')) renderHome(); };
+}
+
+/* ══ Wstęp do zadanka ══ */
+function hostOf(s) {
+  if (s.ex) { const ex = SQ_EX[s.ex - 1]; const first = ex.lines[0].replace(/[|+\-]/g, ' ').trim().split(/\s+/)[0]; return first; }
+  return SQ_CHAPTERS[s.ch].host;
+}
+function openStation(i) {
+  const s = STATIONS[i], c = ch(hostOf(s));
+  const isEx = !!s.ex, ex = isEx ? SQ_EX[s.ex - 1] : null, L = isEx ? null : SQ_FLY_LEVELS[s.fly];
+  const text = isEx ? ex.instr : L.desc;
+  const tag = 'Rozdział ' + (s.ch + 1) + ' · ' + (isEx ? 'melodia z kart nr ' + s.ex : 'lecące zwierzątka');
+  openOv('<div class="dlg"><div class="tag">' + tag + '</div><h2>' + esc(stTitle(s)) + '</h2>' + (isEx && ex.src ? '<div class="src">' + esc(ex.src) + '</div>' : '') +
+    '<div class="portrait talk"><img src="' + c.img + '" alt=""></div>' +
+    '<div class="say">' + text + '</div>' +
+    '<div class="btns">' +
+    (isEx
+      ? '<button class="big-btn" id="goMic">🎤 Gram na pianinie<small>mikrofon słucha</small></button><button class="big-btn blue" id="goTap">👆 Klikam klawisze<small>na ekranie</small></button>'
+      : '<button class="big-btn" id="goTap">▶ Start<small>klikam klawisze</small></button><button class="big-btn blue" id="goMic">🎤 Gram na pianinie<small>mikrofon słucha</small></button>') +
+    '</div><div class="btns"><button class="big-btn gray" id="goBack">← Mapa</button></div></div>');
+  SqVoice.speak(text, c.pitch);
+  $('#goTap').onclick = () => { SqVoice.stop(); closeOv(); startPlay(i, false); };
+  $('#goMic').onclick = () => { SqVoice.stop(); closeOv(); startPlay(i, true); };
+  $('#goBack').onclick = () => { SqVoice.stop(); closeOv(); };
+}
+
+/* ══ Ekran gry: wspólne ══ */
+let G = null;          // bieżąca rozgrywka
+let rafId = 0;
+const stage = $('#stage');
+function startPlay(i, useMic) {
+  const s = STATIONS[i];
+  clearInterval(ambientTimer); clearBubbles();
+  $('#home').classList.add('hidden'); $('#play').classList.remove('hidden');
+  window.scrollTo(0, 0);
+  const notes = s.ex ? ({ 1: 'CDE', 2: 'CDEFG', 3: 'CDEFGAH' })[SQ_EX[s.ex - 1].level] : SQ_CHAPTERS[s.ch].notes;
+  $('#playTitle').textContent = stTitle(s);
+  $('#playSub').textContent = 'Rozdział ' + (s.ch + 1) + ': ' + SQ_CHAPTERS[s.ch].name + (s.ex ? ' · karta nr ' + s.ex : '');
+  $('#progBar').style.width = '0%';
+  const kc = ch(ST.kibic) || ch('C');
+  $('#kibic').innerHTML = '<img src="' + kc.img + '" alt="">';
+  G = { st: s, notes: notes.split(''), useMic: false, wrong: 0, wrongRun: 0, streak: 0, done: false, paused: false };
+  if (s.fly) {
+    const L = SQ_FLY_LEVELS[s.fly];
+    buildKbd(G.notes, { icons: L.keyIcons, letters: L.keyLetters });
+    startFly(s);
+  } else {
+    buildKbd(G.notes, { icons: true, letters: true });
+    startStrips(s);
+  }
+  setMic(useMic);
+  setTimeout(() => kibicSay(rnd(['Dasz radę!', 'Kibicuję ci!', 'Do dzieła!', 'Powodzenia!'])), 500);
+}
+function stopPlay() {
+  cancelAnimationFrame(rafId);
+  if (G) G.done = true;
+  SqMic.stop(); SqAudio.quiet = false; SqVoice.stop();
+  $('#micBox').classList.add('hidden'); $('#btnMic').classList.remove('on');
+  clearBubbles();
+  G = null;
+}
+function goHome() {
+  stopPlay();
+  $('#play').classList.add('hidden'); $('#home').classList.remove('hidden');
+  renderHome();
+}
+function kibicSay(text, ms = 1900) {
+  const k = $('#kibic'); if (!k.firstChild) return;
+  k.classList.remove('cheer'); void k.offsetWidth; k.classList.add('cheer');
+  bubble(k, esc(text), ms, { tag: 'kibic' });
+}
+
+/* Klawiatura na ekranie (białe klawisze zwierzątek + czarne klawisze dla orientacji). */
+let kbdNotes = [];
+function buildKbd(notes, o) {
+  kbdNotes = notes;
+  const box = $('#kbd');
+  const w = 100 / notes.length;
+  let h = '<div class="kbd-keys" style="--kw:' + w + '%">';
+  notes.forEach(n => {
+    const c = ch(n);
+    h += '<button class="wkey" data-n="' + n + '" aria-label="' + n + ' — ' + esc(c.name) + '">' +
+      (o.icons ? '<img src="' + c.img + '" alt="">' : '') + (o.letters ? '<b>' + n + '</b>' : '<b>&nbsp;</b>') + '</button>';
+  });
+  // czarne klawisze między C-D, D-E, F-G, G-A, A-H
+  notes.forEach((n, i) => {
+    if (i < notes.length - 1 && 'CDFGA'.includes(n)) h += '<span class="bkey" style="left:' + ((i + 1) * w) + '%"></span>';
+  });
+  h += '</div>';
+  box.innerHTML = h;
+  box.querySelectorAll('.wkey').forEach(k => {
+    k.addEventListener('pointerdown', e => { e.preventDefault(); press(k.dataset.n, 'tap'); });
+  });
+}
+function keyEl(n) { return $('#kbd .wkey[data-n="' + n + '"]'); }
+function flashKey(n, cls) {
+  const k = keyEl(n); if (!k) return;
+  k.classList.add(cls); setTimeout(() => k.classList.remove(cls), cls === 'down' ? 140 : 450);
+}
+function hintKey(n) {
+  const k = keyEl(n); if (!k) return;
+  k.classList.remove('hint'); void k.offsetWidth; k.classList.add('hint');
+  setTimeout(() => k.classList.remove('hint'), 1600);
+}
+document.addEventListener('keydown', e => {
+  if (!G || G.done || ovOpen || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+  let n = e.key.toUpperCase();
+  if (n === 'B') n = 'H';
+  if (kbdNotes.includes(n)) { e.preventDefault(); press(n, 'key'); }
+});
+
+/* Wejście z dowolnego źródła: klik, klawiatura komputera, mikrofon. */
+function press(n, src, set) {
+  if (!G || G.done || G.paused) return;
+  if (src !== 'mic' && kbdNotes.includes(n)) flashKey(n, 'down');
+  if (G.kind === 'fly') { if (n) flyPress(n, src); }
+  else stripPress(n, src, set);
+}
+
+/* Mikrofon */
+async function setMic(on) {
+  if (!G) return;
+  if (!on) {
+    SqMic.stop(); G.useMic = false; SqAudio.quiet = false;
+    $('#micBox').classList.add('hidden'); $('#btnMic').classList.remove('on');
+    return;
+  }
+  const g = G;
+  g.paused = true;
+  const ok = await SqMic.start(ev => {
+    $('#micNote').textContent = ev.pc || [...ev.set].slice(0, 2).join('+') || '—';
+    if (G && !G.done) press(ev.pc, 'mic', ev.set);
+  }, rms => { $('#micVu').style.width = Math.min(100, rms * 900) + '%'; });
+  if (G !== g) { if (ok) SqMic.stop(); return; }
+  g.paused = false;
+  if (!ok) {
+    kibicSay('Nie mogę włączyć mikrofonu… Klikaj klawisze na ekranie!', 3200);
+    return;
+  }
+  g.useMic = true;
+  // przy mikrofonie gra nie wydaje dźwięków nut, żeby sama siebie nie „usłyszała”
+  SqAudio.quiet = true;
+  $('#micBox').classList.remove('hidden'); $('#btnMic').classList.add('on');
+  kibicSay('Słucham! Graj na pianinie 🎹', 2200);
+}
+$('#btnMic').onclick = () => { if (G) setMic(!G.useMic); };
+
+/* ══ TRYB „LOT”: zwierzątka lecą w naszą stronę ══ */
+function startFly(s) {
+  const L = SQ_FLY_LEVELS[s.fly], c = SQ_CHAPTERS[s.ch];
+  stage.innerHTML = '<div class="fly-scene" style="background:linear-gradient(180deg,#bfe7ff 0%,#e9f7ff 40%)">' +
+    '<div class="sun"></div><div class="cloud" style="top:10%;animation-delay:-5s"></div><div class="cloud" style="top:22%;animation-delay:-20s"></div>' +
+    '<div class="hills"></div><div class="ground"></div><div class="flowers"></div><div class="path"></div>' +
+    '<div class="fly-count" id="flyCount">🐾 0 / ' + L.count + '</div></div>';
+  Object.assign(G, { kind: 'fly', L, flyers: [], spawned: 0, hits: 0, miss: 0, t: 0, nextSpawn: 1.0, last: 0, benchL: 0, benchR: 0, lastLane: 0 });
+  // kolejka nut: każde zwierzątko co najmniej raz, bez trzech takich samych z rzędu
+  const q = [];
+  while (q.length < L.count) {
+    const pool = G.notes.filter(n => !(q.length >= 2 && q[q.length - 1] === n && q[q.length - 2] === n));
+    q.push(q.length < G.notes.length ? null : rnd(pool));
+  }
+  const firsts = G.notes.slice().sort(() => Math.random() - 0.5);
+  for (let i = 0; i < firsts.length && i < q.length; i++) q[i] = firsts[i];
+  G.queue = q;
+  rafId = requestAnimationFrame(flyLoop);
+}
+function flyGeom() {
+  const W = stage.clientWidth, H = stage.clientHeight;
+  return { W, H, base: Math.min(W * 0.3, H * 0.5, 230), hy: H * 0.4, by: H * 0.97 };
+}
+function spawnFlyer() {
+  const n = G.queue[G.spawned++], c = ch(n);
+  let lane; do { lane = [-1, 0, 1][Math.floor(Math.random() * 3)]; } while (lane === G.lastLane && Math.random() < 0.7);
+  G.lastLane = lane;
+  const el = document.createElement('div');
+  el.className = 'flyer';
+  el.innerHTML = '<span class="wing l"></span><span class="wing r"></span><img class="fimg" src="' + c.img + '" alt="">' +
+    (G.L.letters ? '<span class="badge" style="background:' + c.color + '">' + n + '</span>' : '');
+  const sh = document.createElement('div'); sh.className = 'shadow';
+  stage.firstChild.appendChild(sh); stage.firstChild.appendChild(el);
+  G.flyers.push({ n, el, sh, p: 0, lane, phase: Math.random() * 6, state: 'fly' });
+}
+function placeFlyer(f, g) {
+  const pe = f.p * f.p;
+  const s = 0.14 + 0.92 * pe;
+  const size = g.base;
+  const x = g.W / 2 + f.lane * g.W * 0.27 * (0.1 + pe);
+  const ground = g.hy + (g.by - g.hy) * pe;
+  const lift = (40 + 30 * Math.sin(G.t * 2.2 + f.phase)) * s + g.H * 0.08 * (1 - pe);
+  f.x = x; f.y = ground - lift; f.s = s;
+  f.el.style.width = f.el.style.height = size + 'px';
+  f.el.style.setProperty('--sz', size + 'px');
+  f.el.style.transform = 'translate(' + (x - size / 2) + 'px,' + (f.y - size) + 'px) scale(' + s + ') rotate(' + (Math.sin(G.t * 3 + f.phase) * 6) + 'deg)';
+  f.el.style.zIndex = 10 + Math.round(f.p * 100);
+  const sw = size * s * 0.7;
+  f.sh.style.width = sw + 'px'; f.sh.style.height = sw * 0.22 + 'px';
+  f.sh.style.transform = 'translate(' + (x - sw / 2) + 'px,' + (ground - sw * 0.11) + 'px)';
+  f.sh.style.opacity = 0.35 + 0.65 * pe;
+}
+function flyLoop(ts) {
+  if (!G || G.done || G.kind !== 'fly') return;
+  rafId = requestAnimationFrame(flyLoop);
+  const dt = G.last ? Math.min(0.05, (ts - G.last) / 1000) : 0; G.last = ts;
+  if (G.paused || ovOpen || document.hidden) return;
+  G.t += dt;
+  const g = flyGeom();
+  const flying = G.flyers.filter(f => f.state === 'fly');
+  if (G.spawned < G.L.count && G.t >= G.nextSpawn && flying.length < 3) {
+    spawnFlyer();
+    G.nextSpawn = G.t + G.L.gap * (0.85 + Math.random() * 0.3);
+  }
+  G.flyers.forEach(f => {
+    if (f.state === 'fly') {
+      f.p += dt / G.L.travel;
+      if (f.p >= 1) { f.p = 1; placeFlyer(f, g); flyMiss(f); } else placeFlyer(f, g);
+    } else if (f.state === 'jump') {
+      f.jt = Math.min(1, f.jt + dt / 0.75);
+      const t = f.jt, e = t * (2 - t);
+      const x = f.x0 + (f.x1 - f.x0) * e, y = f.y0 + (f.y1 - f.y0) * t - 160 * 4 * t * (1 - t) * Math.max(0.4, f.s0);
+      const s = f.s0 + (f.s1 - f.s0) * e;
+      f.el.style.transform = 'translate(' + (x - g.base / 2) + 'px,' + (y - g.base) + 'px) scale(' + s + ') rotate(' + (f.dir * 360 * e) + 'deg)';
+      f.sh.style.opacity = Math.max(0, 1 - t * 2);
+      if (t >= 1) { f.state = 'sit'; f.el.classList.add('sit'); f.el.style.zIndex = 5; f.sh.remove(); }
+    }
+  });
+  G.flyers = G.flyers.filter(f => f.state !== 'gone');
+  $('#progBar').style.width = ((G.hits + G.miss) / G.L.count * 100) + '%';
+  if (G.spawned >= G.L.count && !G.flyers.some(f => f.state === 'fly' || f.state === 'jump') && !G.finishing) {
+    G.finishing = true;
+    setTimeout(() => { if (G && !G.done) flyFinish(); }, 700);
+  }
+}
+function flyPress(n, src) {
+  const cand = G.flyers.filter(f => f.state === 'fly' && f.n === n && f.p > 0.04).sort((a, b) => b.p - a.p);
+  if (cand.length) { flyHit(cand[0], src); return; }
+  const front = G.flyers.filter(f => f.state === 'fly').sort((a, b) => b.p - a.p)[0];
+  if (!front) return;                              // nic nie leci — nie liczymy jako błąd
+  G.wrong++; G.wrongRun++; G.streak = 0;
+  if (src !== 'mic') { flashKey(n, 'bad'); SqAudio.oops(); }
+  front.el.classList.remove('shake'); void front.el.offsetWidth; front.el.classList.add('shake');
+  const c = ch(front.n);
+  bubble(front.el.querySelector('.fimg'), esc(rnd(SQ_WRONG_LINES)) + (G.L.letters || G.wrongRun >= 2 ? '<br>Jestem ' + esc(c.name) + ' — klawisz <b>' + front.n + '</b>' : ''), 1500, { tag: 'fly' });
+  if (G.wrongRun >= 2) hintKey(front.n);
+  if (G.wrongRun === 3) kibicSay('Popatrz na czarne klawisze — pomagają znaleźć drogę!', 2600);
+}
+function flyHit(f, src) {
+  const g = flyGeom();
+  G.hits++; G.streak++; G.wrongRun = 0;
+  if (src !== 'mic') { flashKey(f.n, 'good'); SqAudio.note(f.n, 0.9); setTimeout(() => SqAudio.boing(), 90); }
+  f.state = 'jump'; f.jt = 0;
+  f.dir = f.x < g.W / 2 ? -1 : (f.x > g.W / 2 ? 1 : (G.hits % 2 ? -1 : 1));
+  const k = f.dir < 0 ? G.benchL++ : G.benchR++;
+  const sitSize = Math.min(56, g.W * 0.09);
+  const col = k % 3, row = Math.floor(k / 3);
+  f.x0 = f.x; f.y0 = f.y; f.s0 = f.s;
+  f.x1 = f.dir < 0 ? 12 + sitSize / 2 + col * sitSize * 0.9 : g.W - 12 - sitSize / 2 - col * sitSize * 0.9;
+  f.y1 = g.H - 6 - row * sitSize * 0.75;
+  f.s1 = sitSize / g.base;
+  f.el.querySelectorAll('.wing').forEach(w => w.remove());
+  if (G.hits % 3 === 1 || G.L.count - G.hits < 1) bubble(f.el.querySelector('.fimg'), esc(rnd(SQ_HIT_LINES)), 1000, { tag: 'fly' });
+  $('#flyCount').textContent = '🐾 ' + G.hits + ' / ' + G.L.count;
+  if (G.streak === 5 || G.streak === 10) kibicSay(G.streak === 5 ? 'Ale seria! 5 z rzędu!' : 'Niesamowite! 10 z rzędu!');
+}
+function flyMiss(f) {
+  f.state = 'gone'; G.miss++; G.streak = 0;
+  f.el.style.transition = 'transform 0.45s, opacity 0.45s';
+  f.el.style.transform += ' scale(1.5)';
+  f.el.classList.add('bonk'); f.sh.remove();
+  setTimeout(() => f.el.remove(), 500);
+  if (!G.useMic) SqAudio.bump();
+  stage.classList.remove('shake'); void stage.offsetWidth; stage.classList.add('shake');
+  const c = ch(f.n);
+  const tmp = document.createElement('div');
+  tmp.style.cssText = 'position:absolute;left:' + (f.x - 10) + 'px;top:' + (stage.clientHeight * 0.45) + 'px;width:20px;height:20px;';
+  stage.appendChild(tmp);
+  bubble(tmp, esc(rnd(SQ_MISS_LINES)) + '<br>To był ' + esc(c.name) + ' — <b>' + f.n + '</b>', 1700, { tag: 'fly' });
+  setTimeout(() => tmp.remove(), 50);
+  hintKey(f.n);
+  if (G.miss === 2) kibicSay('Nic nie szkodzi! Próbuj dalej!');
+}
+function flyFinish() {
+  const acc = G.hits / (G.L.count + G.wrong * 0.5);
+  const stars = acc >= 0.9 ? 3 : acc >= 0.7 ? 2 : acc >= 0.4 ? 1 : 0;
+  finishStation(stars, 'Złapane: <b>' + G.hits + '</b> z ' + G.L.count + ' · pomyłki: ' + G.wrong);
+}
+
+/* ══ TRYB „PASKI”: paski ze zwierzątkami, mikrofon słyszy granie ══ */
+function parseEx(ex) {
+  let syl = 0;
+  return ex.lines.map((line, li) => {
+    const fmap = ex.fmaps ? ex.fmaps[li] : ex.fingers;
+    return line.split('|').map(ph => ph.trim().split(/\s+/).map(tok => {
+      const long = tok.endsWith('-');
+      const notes = tok.replace(/-$/, '').split('+').sort((a, b) => SQ_ORDER.indexOf(a) - SQ_ORDER.indexOf(b));
+      let fing = null;
+      if (ex.pairfing && notes.length > 1) fing = [1, 3];
+      else if (fmap) fing = notes.map(n => fmap[n]).filter(Boolean);
+      return { notes, long, fing, syl: ex.syl ? ex.syl[syl++] : '', hit: new Set() };
+    }));
+  });
+}
+function startStrips(s) {
+  const ex = SQ_EX[s.ex - 1];
+  stage.innerHTML = '<div class="strip-scene" style="background:' + SQ_CHAPTERS[s.ch].bg + '"><div class="ex-instr">' + ex.instr + '</div><div class="strips" id="strips"></div></div>';
+  const lines = parseEx(ex);
+  const total = lines.reduce((a, l) => a + l.reduce((b, p) => b + p.length, 0), 0);
+  Object.assign(G, { kind: 'strip', ex, lines, li: 0, ti: 0, total, doneTok: 0, lastHit: { n: null, t: 0 } });
+  renderStrips(true);
+  window.addEventListener('resize', fitStrips);
+}
+function flatTokens(li) { return G.lines[li].flat(); }
+function stripHTML(li) {
+  const ex = G.ex; let i = 0;
+  let h = (ex.line_notes ? '<span class="lnote">' + esc(ex.line_notes[li]) + '</span>' : '');
+  h += G.lines[li].map((ph, pi) => (pi ? '<span class="bar"></span>' : '') + '<div class="phrase">' + ph.map(t => {
+    const idx = i++;
+    const c0 = ch(t.notes[0]);
+    return '<div class="tok' + (t.long ? ' long' : '') + (t.notes.length > 1 ? ' chord' : '') + '" data-t="' + idx + '" style="--i:' + idx + '">' +
+      '<div class="fing">' + (t.fing ? t.fing.map(f => '<span>' + f + '</span>').join('') : '') + '</div>' +
+      '<div class="pics">' + (t.long ? '<span class="tail" style="background:repeating-linear-gradient(90deg,' + c0.color + ' 0 8px,transparent 8px 14px)"></span>' : '') +
+      t.notes.map(n => { const c = ch(n); return '<div class="pic" data-n="' + n + '"><img src="' + c.img + '" alt="' + n + '"><span class="nl" style="background:' + c.color + '">' + n + '</span></div>'; }).join('') +
+      '</div><div class="syl">' + esc(t.syl || '') + '</div></div>';
+  }).join('') + '</div>').join('');
+  return h;
+}
+function renderStrips(first) {
+  const box = $('#strips');
+  box.innerHTML = '';
+  const cur = document.createElement('div'); cur.className = 'strip enter'; cur.id = 'stripCur';
+  cur.innerHTML = stripHTML(G.li);
+  box.appendChild(cur);
+  if (G.li + 1 < G.lines.length) {
+    const nx = document.createElement('div'); nx.className = 'strip next'; nx.innerHTML = stripHTML(G.li + 1);
+    box.appendChild(nx);
+  }
+  fitStrips();
+  markNow();
+  if (!first) {
+    setTimeout(() => { const el = curTokEl(); if (el && G) bubble(el, esc(rnd(['Teraz ten pasek!', 'Następny pasek!', 'Hop, dalej!'])), 1100, { tag: 'strip' }); }, 300);
+  }
+}
+function fitStrips() {
+  if (!G || G.kind !== 'strip') return;
+  const box = $('#strips'); if (!box) return;
+  const W = box.clientWidth - 24, H = box.clientHeight;
+  box.querySelectorAll('.strip').forEach((s, k) => {
+    const li = G.li + k; if (!G.lines[li]) return;
+    // szerokość fraz w jednostkach u, wysokość wiersza zależy od akordów
+    const phr = G.lines[li].map(ph => ph.reduce((a, t) => a + (t.long ? 1.6 : 1) + (t.notes.length > 1 ? 0.1 : 0), 0) + (ph.length - 1) * 0.12);
+    const chord = G.lines[li].some(ph => ph.some(t => t.notes.length > 1));
+    const rowH = chord ? 2.6 : 1.85;
+    let u;
+    if (k === 0) {
+      const withNext = G.li + 1 < G.lines.length ? fitU(phr, rowH, W, H * 0.6) : 0;
+      const tight = !(withNext >= 52);
+      box.classList.toggle('tight', tight);
+      u = tight ? (fitU(phr, rowH, W, H * 0.9) || 36) : withNext;
+    } else u = fitU(phr, rowH, W, H * 0.6) || 36;
+    s.style.setProperty('--u', u + 'px');
+  });
+}
+function fitU(phr, rowH, W, maxH) {
+    for (let u = 110; u >= 36; u -= 2) {
+      const inner = W - 0.6 * u;
+      if (Math.max.apply(null, phr) * u > inner) continue;
+      let rows = 1, x = 0;
+      phr.forEach((w, i) => { const add = w * u + (i ? 0.7 * u + 3 : 0); if (x && x + add > inner) { rows++; x = w * u; } else x += add; });
+      const h = rows * rowH * u + (rows - 1) * 0.18 * u + 0.5 * u;
+      if (h <= maxH) return u;
+    }
+  return 0;
+}
+function curTokEl() { return $('#stripCur .tok[data-t="' + G.ti + '"]'); }
+function markNow() {
+  document.querySelectorAll('#stripCur .tok.now').forEach(e => e.classList.remove('now'));
+  const el = curTokEl(); if (el) el.classList.add('now');
+}
+function stripPress(n, src, set) {
+  if (G.transit) { G.queued.push([n, src, set]); return; }
+  const tok = flatTokens(G.li)[G.ti];
+  if (!tok) return;
+  if (!n) {                                                   // mikrofon: tylko widmo (akord)
+    if (tok.notes.length < 2 || !set) return;
+    const hitsSet = tok.notes.filter(x => !tok.hit.has(x) && set.has(x));
+    if (hitsSet.length) { hitsSet.forEach(x => tokHit(tok, x, src)); if (tok.notes.every(x => tok.hit.has(x))) advance(); }
+    return;
+  }
+  const remaining = tok.notes.filter(x => !tok.hit.has(x));
+  let hits = [];
+  if (remaining.includes(n)) hits = [n];
+  if (src === 'mic' && tok.notes.length > 1 && set) hits = remaining.filter(x => x === n || set.has(x));
+  if (hits.length) {
+    hits.forEach(x => tokHit(tok, x, src));
+    if (tok.notes.every(x => tok.hit.has(x))) advance();
+    return;
+  }
+  if (tok.notes.includes(n)) return;                          // już zagrany dźwięk akordu
+  const now = performance.now();
+  if (src === 'mic' && n === G.lastHit.n && now - G.lastHit.t < 700) return;   // echo poprzedniego dźwięku
+  G.wrong++; G.wrongRun++; G.streak = 0;
+  if (src !== 'mic' && kbdNotes.includes(n)) { flashKey(n, 'bad'); SqAudio.oops(); }
+  const el = curTokEl();
+  el.querySelectorAll('.pic:not(.gone)').forEach(p => { p.classList.remove('shake'); void p.offsetWidth; p.classList.add('shake'); });
+  const want = remaining[0], c = ch(want);
+  const heard = n.length > 1 ? 'To był czarny klawisz (' + n.replace('#', '♯') + ')!' : (src === 'mic' ? 'Słyszę ' + n + '…' : rnd(SQ_WRONG_LINES));
+  bubble(el, esc(heard) + '<br>Szukamy: ' + esc(c.name) + ' — <b>' + want + '</b>', 1700, { tag: 'strip' });
+  if (G.wrongRun >= 2) hintKey(want);
+}
+function tokHit(tok, n, src) {
+  tok.hit.add(n);
+  G.lastHit = { n, t: performance.now() };
+  G.wrongRun = 0;
+  const el = curTokEl();
+  const pic = el && el.querySelector('.pic[data-n="' + n + '"]');
+  if (pic) pic.classList.add('gone');
+  if (src !== 'mic') { flashKey(n, 'good'); SqAudio.note(n, tok.long ? 1.5 : 0.8); }
+}
+function advance() {
+  G.streak++; G.doneTok++;
+  $('#progBar').style.width = (G.doneTok / G.total * 100) + '%';
+  if (G.streak === 8) kibicSay(rnd(['Pięknie grasz!', 'Ale równo!', 'Super seria!']));
+  const toks = flatTokens(G.li);
+  if (G.ti + 1 < toks.length) { G.ti++; markNow(); return; }
+  // koniec paska
+  document.querySelectorAll('#stripCur .tok.now').forEach(e => e.classList.remove('now'));
+  if (!G.useMic) setTimeout(() => SqAudio.sparkle(), 250);
+  const g = G;
+  g.transit = true; g.queued = [];
+  setTimeout(() => {
+    if (G !== g || g.done) return;
+    if (g.li + 1 >= g.lines.length) { stripFinish(); return; }
+    $('#stripCur').classList.add('leave');
+    const nx = $('#strips .strip.next'); if (nx) nx.style.opacity = 0;
+    setTimeout(() => {
+      if (G !== g || g.done) return;
+      g.li++; g.ti = 0; renderStrips(false);
+      g.transit = false;
+      const q = g.queued; g.queued = [];
+      q.forEach(a => { if (G === g && !g.done) stripPress.apply(null, a); });   // dźwięki zagrane w trakcie zmiany paska
+    }, 380);
+  }, 450);
+}
+function stripFinish() {
+  window.removeEventListener('resize', fitStrips);
+  const w = G.wrong;
+  const stars = w <= 1 ? 3 : w <= 4 ? 2 : 1;
+  finishStation(stars, 'Zagrane dźwięki: <b>' + G.total + '</b> · pomyłki: ' + w);
+}
+
+/* ══ Koniec zadanka, gwiazdki i odblokowania ══ */
+function finishStation(stars, stats) {
+  if (!G || G.done) return;
+  const s = G.st;
+  G.done = true;
+  cancelAnimationFrame(rafId);
+  SqMic.stop(); SqAudio.quiet = false;
+  $('#micBox').classList.add('hidden'); $('#btnMic').classList.remove('on');
+  const prev = ST.stars[s.id] || 0;
+  if (stars > prev) ST.stars[s.id] = stars;
+  save();
+  const kc = ch(ST.kibic) || ch('C');
+  const msg = stars === 3 ? rnd(['Wow! Trzy gwiazdki! Mistrzostwo!', 'Perfekcyjnie! Brawo!', 'Niesamowite! Same gwiazdki!'])
+    : stars === 2 ? rnd(['Bardzo dobrze! Spróbujesz zdobyć trzy gwiazdki?', 'Super! Jeszcze troszkę i będą trzy!'])
+    : stars === 1 ? rnd(['Udało się! Poćwicz jeszcze, a będzie więcej gwiazdek.', 'Brawo! Następnym razem pójdzie jeszcze lepiej.'])
+    : 'Ojej, tym razem się nie udało. Spróbujmy jeszcze raz — dasz radę!';
+  const next = STATIONS[s.idx + 1];
+  const card = openOv('<div class="dlg"><div class="tag">' + (stars ? 'Zadanko ukończone!' : 'Jeszcze raz?') + '</div><h2>' + esc(stTitle(s)) + '</h2>' +
+    '<div class="result-stars">' + [1, 2, 3].map(() => '<span>★</span>').join('') + '</div>' +
+    '<div class="result-stats">' + stats + '</div>' +
+    '<div class="portrait talk"><img src="' + kc.img + '" alt=""></div><div class="say">' + esc(msg) + '</div>' +
+    '<div class="btns">' + (stars && next ? '<button class="big-btn" id="rNext">Dalej ▶</button>' : '') +
+    '<button class="big-btn ' + (stars ? 'blue' : '') + '" id="rAgain">↻ Jeszcze raz</button><button class="big-btn gray" id="rMap">Mapa</button></div></div>');
+  const sp = card.querySelectorAll('.result-stars span');
+  for (let i = 0; i < stars; i++) setTimeout(() => { sp[i].classList.add('on'); SqAudio.note(['C', 'E', 'G'][i], 0.5, 0, 0.3); }, 350 + i * 320);
+  if (stars) { setTimeout(() => SqAudio.fanfare(), 350 + stars * 320); if (stars === 3) setTimeout(() => confetti(card), 1300); }
+  SqVoice.speak(msg, kc.pitch);
+  const usedMic = G.useMic;
+  const after = cb => { SqVoice.stop(); closeOv(); runUnlocks(cb); };
+  if ($('#rNext')) $('#rNext').onclick = () => after(() => { stopPlay(); showHomeQuiet(); openStation(next.idx); });
+  $('#rAgain').onclick = () => after(() => { stopPlay(); startPlay(s.idx, usedMic); });
+  $('#rMap').onclick = () => after(() => goHome());
+}
+function showHomeQuiet() { $('#play').classList.add('hidden'); $('#home').classList.remove('hidden'); renderHome(); }
+function pendingUnlocks() {
+  const out = [];
+  SQ_CHAPTERS.forEach((c, ci) => { if (chapterDone(ci)) c.unlocks.forEach(k => { if (!hasChar(k)) out.push({ k, seq: SQ_STORY.unlock[k] }); }); });
+  const tot = totalStars();
+  SQ_BONUS.forEach(b => { if (tot >= b.stars && !hasChar(b.key)) out.push({ k: b.key, seq: [[b.key, 'Nowy przyjaciel! ' + b.lines[0]], [b.key, 'Masz już ' + b.stars + ' ⭐, więc dołączam do gromadki!']] }); });
+  if (chapterDone(SQ_CHAPTERS.length - 1) && !ST.seen.finale) out.push({ finale: true, seq: SQ_STORY.finale });
+  return out;
+}
+function runUnlocks(done) {
+  const q = pendingUnlocks();
+  const step = () => {
+    const u = q.shift();
+    if (!u) { done(); return; }
+    if (u.finale) ST.seen.finale = true; else ST.chars.push(u.k);
+    save();
+    dialog(u.seq, step, { tag: u.finale ? 'Koniec przygody… na razie!' : 'Nowa postać odblokowana!', reveal: !u.finale, confetti: true, lastLabel: 'Hura! ▶' });
+  };
+  step();
+}
+
+/* ══ Start ══ */
+function startIntro() {
+  dialog(SQ_STORY.intro, () => { ST.seen.intro = true; save(); renderHome(); }, { tag: 'Squishy Przygoda', lastLabel: 'Zaczynamy! ▶' });
+}
+$('#btnSettings').onclick = openSettings;
+$('#btnBack').onclick = () => { if (!G || G.done || confirm('Wrócić na mapę? To zadanko nie zostanie zapisane.')) goHome(); };
+$('#replayIntro').onclick = e => { e.preventDefault(); startIntro(); };
+document.addEventListener('visibilitychange', () => { if (document.hidden) SqVoice.stop(); });
+load();
+renderHome();
+if (!ST.seen.intro) setTimeout(startIntro, 400);
