@@ -427,6 +427,25 @@ h1.logo img{height:clamp(34px,6vw,54px);width:auto;display:block;filter:drop-sha
 /* konfetti 3D przy trzech gwiazdkach i nowych przyjaciołach */
 .unlock-burst img.kf{position:absolute;left:50%;top:32%;width:min(90%,420px);transform:translate(-50%,-50%) scale(0.3);opacity:0;animation:kfPop 1.6s ease-out forwards;}
 @keyframes kfPop{0%{opacity:0;transform:translate(-50%,-50%) scale(0.3) rotate(-10deg);}25%{opacity:1;transform:translate(-50%,-50%) scale(1.05) rotate(0);}100%{opacity:0;transform:translate(-50%,-40%) scale(1.2) rotate(6deg);}}
+
+/* ══ elementy 3D, część 2: ping-pong, paletka, skakanka, mapa ══ */
+.pong-table{clip-path:none!important;background:none!important;left:50%;transform:translateX(-50%);}
+.pong-table img{width:100%;height:100%;display:block;filter:drop-shadow(0 10px 14px rgba(0,0,0,0.18));}
+.pong-table .net,.pong-table .mid{display:none;}
+.pong-pad i{background:url('ui/paletka-pp.webp') center/contain no-repeat!important;border:none!important;border-radius:0!important;box-shadow:none!important;inset:-14% -4% -6%!important;opacity:1!important;filter:drop-shadow(0 6px 8px rgba(0,0,0,0.25));}
+.pong-pad i::after{display:none!important;}
+.pong-ball{box-shadow:0 3px 6px rgba(0,0,0,0.2)!important;}
+.pad-ball{background:url('ui/pileczka.webp') center/contain no-repeat!important;box-shadow:none!important;filter:drop-shadow(0 5px 6px rgba(0,0,0,0.22));}
+.pad-racket{width:auto!important;aspect-ratio:49/400;height:min(34vh,240px)!important;}
+.pad-racket i{background:url('ui/paletka-bok.webp') center/contain no-repeat!important;border-radius:0!important;box-shadow:none!important;filter:drop-shadow(6px 6px 8px rgba(0,0,0,0.2));}
+.pad-racket i::after{display:none!important;}
+.pad-reel{width:min(30vh,190px)!important;height:auto!important;aspect-ratio:705/621;background:url('ui/kolowrotek.webp') center/100% 100% no-repeat;}
+.pad-reel .reel-win{left:15.6%!important;top:18.4%!important;right:auto!important;bottom:auto!important;width:56.5%;height:63.1%;inset:auto;border:none!important;border-radius:10px!important;box-shadow:inset 0 8px 10px -6px rgba(0,0,0,0.25),inset 0 -8px 10px -6px rgba(0,0,0,0.25)!important;}
+.pad-reel .reel-arm{display:none;}
+.pad-reel .reel-card{height:100%;}
+.rope-h{position:absolute;left:0;top:0;width:min(13vh,92px);z-index:5;pointer-events:none;filter:drop-shadow(0 3px 3px rgba(0,0,0,0.2));}
+.mnode.locked .mc{background:url('ui/kamien.webp') center/contain no-repeat!important;border:none!important;box-shadow:none!important;}
+.mnode.locked .mc img.lk{width:46%;height:46%;}
 </style>
 </head>
 <body>
