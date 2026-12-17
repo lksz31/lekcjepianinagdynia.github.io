@@ -37,7 +37,7 @@ function ch(k) {
 }
 const hasChar = k => ST.chars.includes(k);
 /* Pozy 3D (stoi / skacze / leci / ups) — na razie dla części zwierzątek; reszta ma jeden obrazek. */
-const SQ_POSED = 'CDEFG';
+const SQ_POSED = 'CDEFGAH';
 function poseImg(k, pose) {
   return SQ_POSED.includes(k) && pose !== 'stoi' ? 'zwierzatka/' + k + '-' + pose + '.webp' : (ch(k) || {}).img;
 }
