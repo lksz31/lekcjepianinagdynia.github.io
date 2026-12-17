@@ -403,8 +403,10 @@ const MG = (() => {
      Melodia z karty to kolejka zwierzątek. Piłeczka lata na boki: od ściany po lewej do paletki
      po prawej i z powrotem, w równym rytmie;
      przy każdym odbiciu trzeba zagrać kolejne zwierzątko. Długa nuta = piłeczka leci 2 razy dłużej.
-     Brak/zły dźwięk w czasie → piłeczka spada i podrzucamy ją jeszcze raz od tego samego miejsca. */
+     Gdy nie zdążysz, piłeczka czeka przy paletce (podskakuje) — odbijasz, kiedy zagrasz; spada dopiero po długim czekaniu
+     albo po złym dźwięku i wtedy podrzucamy ją jeszcze raz od tego samego miejsca. */
   const WIN = 0.24;
+  const PAD_WAIT = () => Math.max(5, 5 * G.P);         // tyle sekund piłeczka cierpliwie czeka przy paletce
   function startPad(s) {
     const ex = SQ_EX[s.ex - 1];
     const toks = parseEx(ex).flat(2).map(t => ({ notes: t.notes, long: t.long }));
@@ -415,7 +417,7 @@ const MG = (() => {
     const P = [1.05, 0.95, 0.85][ex.level - 1] || 1;
     let hplan = null;
     try { hplan = SqHarm.plan(parseEx(ex), ex.level).flat(); } catch (e) { hplan = null; }
-    Object.assign(G, { kind: 'pad', ex, toks, k: 0, P, hplan, drops: 0, hits: 0, hitSet: new Set(), ok: false, flightFrom: 0, flightTo: 0, apex: 0, dropping: false });
+    Object.assign(G, { kind: 'pad', ex, toks, k: 0, P, hplan, drops: 0, late: 0, hits: 0, hitSet: new Set(), ok: false, flightFrom: 0, flightTo: 0, apex: 0, dropping: false });
     padQueue();
     padServe(1.0);
     loop(padStep);
@@ -454,6 +456,8 @@ const MG = (() => {
     const h = win.clientHeight;
     st.querySelectorAll('.reel-card').forEach(c => c.style.height = h + 'px');   // karta = dokładnie okienko
     void st.offsetWidth;
+    const arm = $('#padW .reel-arm');                      // ktoś pociąga za wajchę — kołowrotek rusza
+    if (arm) { arm.classList.remove('pull'); void arm.offsetWidth; arm.classList.add('pull'); }
     st.style.transition = 'transform ' + Math.max(0.25, dur).toFixed(2) + 's cubic-bezier(.2,.75,.25,1)';
     st.style.transform = 'translateY(' + (-(cards.length - 1) * h) + 'px)';
   }
@@ -461,7 +465,7 @@ const MG = (() => {
     const beats = 3;
     G.flightFrom = G.t + Math.max(lead, 2 * G.P);   // start od ściany (najpierw odliczanie)
     G.flightTo = G.flightFrom + G.P;    // lądowanie = pierwsze uderzenie
-    G.apex = 1; G.serve = true; G.dropping = false; G.ok = false; G.hitSet = new Set();
+    G.apex = 1; G.serve = true; G.dropping = false; G.ok = false; G.hitSet = new Set(); G.waitHint = false;
     G.countIn = [];
     for (let i = 0; i < beats; i++) G.countIn.push(G.flightTo - (beats - i) * G.P);
     G.countShown = -1;
@@ -476,14 +480,20 @@ const MG = (() => {
     if (G.dropping) { const k = (G.t - G.dropT) / 0.7; return { x: xp - k * 40, y: yc + k * k * g.H * 0.45, a: Math.max(0, 1 - k), h: 1 }; }
     if (G.serve) {
       if (G.t < G.flightFrom) return { x: xw, y: yc, a: 0.95, h: 0 };
-      const u = Math.min(1.2, (G.t - G.flightFrom) / (G.flightTo - G.flightFrom));
-      return { x: xw + (xp - xw) * u, y: yc - h * 4 * Math.min(1, u) * (1 - Math.min(1, u)), a: 1, h: u };
+      const u = (G.t - G.flightFrom) / (G.flightTo - G.flightFrom);
+      if (u >= 1) return padWait(xp, yc);
+      return { x: xw + (xp - xw) * u, y: yc - h * 4 * u * (1 - u), a: 1, h: u };
     }
-    const u = Math.min(1.15, (G.t - G.flightFrom) / (G.flightTo - G.flightFrom));
-    if (u >= 1) return { x: xp + (u - 1) * 60, y: yc, a: 1, h: 0 };
+    const u = (G.t - G.flightFrom) / (G.flightTo - G.flightFrom);
+    if (u >= 1) return padWait(xp, yc);
     const back = u >= 0.5, a = back ? 2 * u - 1 : 2 * u;
     if (back && !G.wallHit) { G.wallHit = true; const w = $('#padW'); w.classList.remove('hit'); void w.offsetWidth; w.classList.add('hit'); SqAudio.pop(); }
     return { x: back ? xw + (xp - xw) * a : xp - (xp - xw) * a, y: yc - h * 4 * a * (1 - a), a: 1, h: a };
+  }
+  // piłeczka czeka przy paletce: delikatnie podskakuje i stuka o okładzinę
+  function padWait(xp, yc) {
+    const w = G.t - G.flightTo, b = Math.abs(Math.sin(w * Math.PI / Math.max(0.35, G.P * 0.5)));
+    return { x: xp - 4 * b, y: yc - 14 * b, a: 1, h: 0 };
   }
   function padStep() {
     const g = geo();
@@ -494,7 +504,13 @@ const MG = (() => {
     }
     // odbicie w chwili lądowania (gdy zagrano wcześniej) albo upadek po oknie trafienia
     if (!G.dropping && G.ok && G.t >= G.flightTo) padBounce();
-    else if (!G.dropping && G.t > G.flightTo + WIN) padDrop();
+    else if (!G.dropping && G.t > G.flightTo + PAD_WAIT()) padDrop('tired');
+    else if (!G.dropping && !G.ok && !G.waitHint && G.t > G.flightTo + WIN + 0.5 && G.k < G.toks.length) {
+      G.waitHint = true;                                  // podpowiedź: piłeczka czeka na ten klawisz
+      const tok = G.toks[G.k];
+      hintKey(tok.notes[0]);
+      bubble($('#padR'), 'Piłeczka czeka! Zagraj <b>' + tok.notes.join('+') + '</b>', 1600, { tag: 'pad' });
+    }
     const p = padPos(g);
     const ball = $('#padBall'), sh = $('#padSh');
     ball.style.left = p.x + 'px'; ball.style.top = p.y + 'px'; ball.style.opacity = p.a;
@@ -525,12 +541,14 @@ const MG = (() => {
   const g0 = geo;
   function padBounce() {
     const tok = G.toks[G.k];
-    const perfect = Math.abs(G.okDt) < 0.11;
-    popText(g0().W * 0.74, g0().H * 0.4, perfect ? 'Super!' : 'Dobrze!', perfect ? 'good' : 'ok');
+    const late = G.t - G.flightTo > WIN;                 // odbite dopiero po czekaniu — rytm zaczyna się od nowa
+    const perfect = !late && Math.abs(G.okDt) < 0.11;
+    if (late) G.late++;
+    popText(g0().W * 0.74, g0().H * 0.4, late ? 'Odbite!' : perfect ? 'Super!' : 'Dobrze!', late ? 'meh' : perfect ? 'good' : 'ok');
     $('#padR').classList.remove('hit'); void $('#padR').offsetWidth; $('#padR').classList.add('hit');
     G.hits++; G.wrongRun = 0;
     const beats = tok.long ? 2 : 1;
-    const land = G.flightTo;
+    const land = late ? G.t : G.flightTo;
     // harfa: akord pod zagraną nutą (z planu harmonii), rozłożony na czas lotu piłeczki
     const hp = G.hplan && G.hplan[G.k];
     if (hp) {
@@ -540,7 +558,7 @@ const MG = (() => {
     }
     G.k++;
     if (G.k >= G.toks.length) { padQueue(); G.dropping = false; G.serve = false; G.flightFrom = G.t; G.flightTo = G.t + 99; setTimeout(padFinish, 600); return; }
-    G.serve = false; G.ok = false; G.hitSet = new Set();
+    G.serve = false; G.ok = false; G.hitSet = new Set(); G.waitHint = false;
     G.flightFrom = Math.max(land, G.t - 0.02);
     G.flightTo = land + beats * G.P; G.wallHit = false;
     reelSpin(G.k, (G.flightTo - G.flightFrom) / 2 - 0.06);
@@ -551,16 +569,16 @@ const MG = (() => {
     if (G.dropping) return;
     G.dropping = true; G.dropT = G.t; G.drops++; G.wrong++;
     const tok = G.toks[G.k], c = ch(tok.notes[0]);
-    bubble($('#padR'), (why === 'wrong' ? 'Ojej, to ' + esc(n) + '!' : 'Piłeczka spadła!') + '<br>Teraz: ' + esc(c.name) + ' — <b>' + tok.notes.join('+') + '</b>', 1600, { tag: 'pad' });
+    bubble($('#padR'), (why === 'wrong' ? 'Ojej, to ' + esc(n) + '!' : 'Piłeczka zmęczyła się czekaniem!') + '<br>Teraz: ' + esc(c.name) + ' — <b>' + tok.notes.join('+') + '</b>', 1600, { tag: 'pad' });
     hintKey(tok.notes[0]);
     if (!G.useMic) SqAudio.bump();
     padQueue();
   }
   function padFinish() {
     if (!G || G.done) return;
-    const d = G.drops;
-    const stars = d <= 1 ? 3 : d <= 3 ? 2 : 1;
-    finishStation(stars, 'Odbicia w rytm: <b>' + G.toks.length + '</b> · upadki piłeczki: ' + d);
+    const d = G.drops, miss = d + Math.floor(G.late / 2);   // spóźnione odbicia liczą się po połowie
+    const stars = miss <= 1 ? 3 : miss <= 3 ? 2 : 1;
+    finishStation(stars, 'Odbicia: <b>' + G.toks.length + '</b> · w rytm: ' + (G.toks.length - G.late) + ' · upadki piłeczki: ' + d);
   }
   return api;
 })();
