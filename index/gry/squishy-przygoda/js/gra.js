@@ -149,6 +149,9 @@ function renderMap(kc, cur) {
   if (window.SqGora) {
     window.SqGora.show(box, {
       cur, kibicImg: kc.img,
+      // żyzność góry: ile zadanek każdego rozdziału już przegrano (ostatnia wartość = cała przygoda)
+      life: (() => { const f = SQ_CHAPTERS.map((_, ci) => { const c = STATIONS.filter(s => s.ch === ci && !s.game); return c.filter(s => (ST.stars[s.id] || 0) > 0).length / c.length; });
+        return f.concat([f.every(v => v >= 1) ? 1 : 0]); })(),
       stations: STATIONS.map(s => {
         const un = stUnlocked(s.idx), stars = ST.stars[s.id] || 0;
         return { idx: s.idx, ch: s.ch, stars: un ? stars : 0, state: !un ? 'lock' : s.idx === cur ? 'cur' : stars ? 'done' : 'open',
