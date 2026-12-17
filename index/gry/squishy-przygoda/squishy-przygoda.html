@@ -36,7 +36,9 @@ img{user-select:none;-webkit-user-drag:none;}
 /* ── ekran główny ── */
 #home{min-height:100vh;}
 .wrap{max-width:1040px;margin:0 auto;padding:16px 14px 50px;}
-.meadow{position:relative;height:clamp(190px,30vw,250px);border-radius:28px;overflow:hidden;background:linear-gradient(180deg,#bfe7ff 0%,#e7f7ff 52%,#9fdc8f 52.5%,#7dcc6d 100%);box-shadow:0 10px 30px rgba(30,58,138,0.12);}
+.meadow{position:relative;height:clamp(220px,34vw,330px);border-radius:28px;overflow:hidden;background:url('tla/tlo-laka.webp') center 68%/cover no-repeat,linear-gradient(180deg,#bfe7ff 0%,#e7f7ff 52%,#9fdc8f 52.5%,#7dcc6d 100%);box-shadow:0 10px 30px rgba(30,58,138,0.12);}
+/* tło łąki 3D ma już słońce i chmurki */
+.meadow .sun,.meadow .cloud{display:none;}
 .meadow .sun{position:absolute;right:7%;top:12%;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle,#fff6b0,#ffd84d 60%,#ffc21a);box-shadow:0 0 40px #ffe27a;}
 .meadow .cloud,.fly-scene .cloud{position:absolute;background:white;border-radius:999px;opacity:0.9;}
 .meadow .cloud::before,.meadow .cloud::after,.fly-scene .cloud::before,.fly-scene .cloud::after{content:'';position:absolute;background:white;border-radius:50%;}
