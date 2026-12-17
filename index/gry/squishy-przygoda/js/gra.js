@@ -25,7 +25,7 @@ function applySettings() {
   SqAudio.enabled = ST.set.sound;
   SqVoice.enabled = ST.set.voiceMode === 'lektor';
   SqBabble.enabled = ST.set.voiceMode === 'zwierzaki';
-  SqMusic.enabled = SqChords.enabled = ST.set.music !== false;
+  SqMusic.enabled = SqChords.enabled = SqInst.enabled = ST.set.music !== false;
   SqMic.sens = ST.set.micSens;
 }
 

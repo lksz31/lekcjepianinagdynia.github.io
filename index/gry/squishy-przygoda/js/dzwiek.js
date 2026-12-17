@@ -399,3 +399,78 @@ const SqChords = (() => {
   };
   return api;
 })();
+
+/* ══ Instrumenty do minigier: gitara (szarpana struna, Karplus-Strong) i harfa ══
+   Muzyka minigier gra W RYTMIE GRY — nuty planujemy na chwile zdarzeń (odbicie, skakanka na dole),
+   więc zawsze zgadza się z tym, co dzieje się na ekranie. Nie gra przy mikrofonie (SqAudio.quiet). */
+const SqInst = (() => {
+  const api = { enabled: true };
+  let bus = null;
+  const cache = new Map();
+  const mf = m => 440 * Math.pow(2, (m - 69) / 12);
+  function ready() {
+    if (!api.enabled || !SqAudio.enabled || SqAudio.quiet) return null;
+    const c = SqAudio.ac(); if (!c) return null;
+    if (!bus) {
+      bus = c.createGain(); bus.gain.value = 0.9;
+      const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 4200;
+      bus.connect(lp); lp.connect(c.destination);
+    }
+    return c;
+  }
+  // struna gitary: bufor z algorytmu Karplusa-Stronga (liczony raz dla każdej wysokości)
+  function stringBuf(c, midi) {
+    const key = midi + ':' + c.sampleRate;
+    if (cache.has(key)) return cache.get(key);
+    const sr = c.sampleRate, f = mf(midi), N = Math.max(2, Math.round(sr / f)), len = Math.round(sr * 2.2);
+    const buf = c.createBuffer(1, len, sr), d = buf.getChannelData(0), line = new Float32Array(N);
+    for (let i = 0; i < N; i++) line[i] = Math.random() * 2 - 1;
+    let p = 0, prev = 0;
+    const damp = 0.996 - Math.max(0, midi - 60) * 0.0004;
+    for (let i = 0; i < len; i++) {
+      const cur = line[p];
+      const nx = damp * 0.5 * (cur + prev);
+      prev = cur; line[p] = nx; d[i] = cur; p = (p + 1) % N;
+    }
+    cache.set(key, buf);
+    return buf;
+  }
+  api.guitar = (midi, when = 0, vol = 0.18) => {
+    const c = ready(); if (!c) return;
+    const t = c.currentTime + Math.max(0, when);
+    const s = c.createBufferSource(); s.buffer = stringBuf(c, midi);
+    const g = c.createGain(); g.gain.value = vol;
+    s.connect(g); g.connect(bus); s.start(t); s.stop(t + 2.2);
+  };
+  // akord na gitarze: brzdąknięcie w dół (od basu) albo w górę
+  api.strum = (midis, when = 0, vol = 0.16, up = false) => {
+    const list = up ? midis.slice().reverse() : midis;
+    list.forEach((m, i) => api.guitar(m, when + i * 0.018, vol * (i === 0 && !up ? 1.15 : 1)));
+  };
+  // harfa: czysty ton z lekkimi alikwotami, szybki atak i długie wybrzmienie
+  api.harp = (midi, when = 0, vol = 0.12) => {
+    const c = ready(); if (!c) return;
+    const t = c.currentTime + Math.max(0, when), f = mf(midi);
+    const g = c.createGain();
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + 0.006);
+    g.gain.exponentialRampToValueAtTime(vol * 0.35, t + 0.25);
+    g.gain.exponentialRampToValueAtTime(0.0004, t + 2.2);
+    g.connect(bus);
+    [[1, 1], [2, 0.28], [3, 0.08]].forEach(([h, a]) => {
+      const o = c.createOscillator(); o.type = 'sine'; o.frequency.value = f * h;
+      const og = c.createGain(); og.gain.value = a; o.connect(og); og.connect(g);
+      o.start(t); o.stop(t + 2.3);
+    });
+  };
+  // gotowe akordy (MIDI): gitara w pozycji otwartej, harfa szeroko
+  api.CH = {
+    C:  { gtr: [48, 52, 55, 60, 64], harp: [36, 48, 55, 60, 64, 67, 72] },
+    Am: { gtr: [45, 52, 57, 60, 64], harp: [33, 45, 52, 57, 60, 64, 69] },
+    F:  { gtr: [41, 48, 53, 57, 60], harp: [29, 41, 48, 53, 57, 60, 65] },
+    G:  { gtr: [43, 47, 50, 55, 59, 67], harp: [31, 43, 50, 55, 59, 62, 67] },
+    Dm: { gtr: [50, 57, 62, 65], harp: [38, 50, 57, 62, 65, 69, 74] },
+    Em: { gtr: [40, 47, 52, 55, 59, 64], harp: [28, 40, 47, 52, 55, 59, 64] },
+  };
+  api.PROG = ['C', 'Am', 'F', 'G', 'C', 'Em', 'Dm', 'G'];
+  return api;
+})();
