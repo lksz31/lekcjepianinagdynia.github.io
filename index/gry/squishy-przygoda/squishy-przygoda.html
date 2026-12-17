@@ -316,24 +316,28 @@ img{user-select:none;-webkit-user-drag:none;}
 .jump-lives{position:absolute;right:70px;top:12px;font-size:1.4rem;z-index:30;color:#ef4444;text-shadow:0 2px 4px rgba(0,0,0,0.15);}
 .jump-lives .off{color:#cbd5e1;}
 /* paletka */
-.pad-queue{position:absolute;left:0;right:38%;top:50%;transform:translateY(-50%);display:flex;flex-wrap:nowrap;justify-content:center;align-items:flex-end;gap:12px;padding:0 14px;z-index:5;}
+.pad-queue{position:absolute;left:0;right:0;top:50px;display:flex;flex-wrap:nowrap;justify-content:center;align-items:flex-end;gap:12px;padding:0 70px;z-index:5;}
 .pq{display:flex;flex-direction:column-reverse;align-items:center;background:rgba(255,255,255,0.88);border-radius:22px;padding:6px;transition:transform 0.25s,opacity 0.25s;}
 .pq.long{padding-right:30px;background:linear-gradient(90deg,rgba(255,255,255,0.92) 60%,rgba(255,255,255,0.5));}
-.pq .pqi{position:relative;width:min(15vh,9vw,108px);height:min(15vh,9vw,108px);}
+.pq .pqi{position:relative;width:min(13vh,12vw,100px);height:min(13vh,12vw,100px);}
 .pq .pqi img{width:100%;height:100%;object-fit:contain;}
-.pq .nl{width:30px;height:30px;font-size:1rem;}
-.pq.now{transform:scale(1.3);box-shadow:0 0 0 5px #ffd54a,0 10px 22px rgba(0,0,0,0.16);margin:0 16px;}
+.pq .nl{width:28px;height:28px;font-size:0.95rem;}
+.pq.now{transform:scale(1.25);transform-origin:50% 0;box-shadow:0 0 0 5px #ffd54a,0 10px 22px rgba(0,0,0,0.16);margin:0 16px;}
 .pq.done{opacity:0.35;transform:scale(0.85);}
-/* paletka i piłeczka po prawej stronie */
-.pad-ball{position:absolute;left:70%;top:30%;width:62px;height:62px;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 35% 30%,#fff 0 22%,#fde047 45%,#f59e0b);box-shadow:0 5px 10px rgba(0,0,0,0.25);z-index:8;}
-.pad-racket{position:absolute;left:70%;top:78%;width:min(34vh,30vw,250px);height:24px;transform:translate(-50%,0);z-index:6;}
-/* paletka widziana z boku: cienka okładzina na drewnie, rączka w bok */
-.pad-racket i{position:absolute;inset:0;border-radius:12px / 50%;background:linear-gradient(180deg,#4ade80 0 42%,#15803d 42% 58%,#e2b27a 58% 100%);box-shadow:0 8px 12px rgba(0,0,0,0.18);}
-.pad-racket i::after{content:'';position:absolute;left:96%;top:22%;width:34%;height:16px;background:linear-gradient(180deg,#c2854a,#92400e);border-radius:8px;transform-origin:0 50%;transform:rotate(24deg);}
+/* boisko: ściana po lewej, paletka (pionowo, z boku) po prawej, piłeczka lata na boki */
+.pad-floor{position:absolute;left:0;right:0;top:84%;bottom:0;background:linear-gradient(180deg,rgba(255,255,255,0.55),rgba(255,255,255,0.2));border-top:3px solid rgba(255,255,255,0.8);}
+.pad-wall{position:absolute;left:4%;width:6%;top:40%;bottom:16%;border-radius:14px 14px 6px 6px;background:repeating-linear-gradient(180deg,#f59e8b 0 18px,#e98a76 18px 20px),#f59e8b;box-shadow:inset -6px 0 0 rgba(0,0,0,0.08),0 6px 12px rgba(0,0,0,0.12);z-index:3;}
+.pad-wall.hit{animation:wallHit 0.25s ease-out;}
+@keyframes wallHit{0%{filter:brightness(1);}30%{filter:brightness(1.25);transform:translateX(-4px);}100%{filter:brightness(1);transform:none;}}
+.pad-ball{position:absolute;left:50%;top:62%;width:62px;height:62px;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 35% 30%,#fff 0 22%,#fde047 45%,#f59e0b);box-shadow:0 5px 10px rgba(0,0,0,0.25);z-index:8;}
+.pad-racket{position:absolute;left:86%;top:64%;width:24px;height:min(30vh,210px);transform:translate(-50%,-50%);z-index:6;}
+/* paletka widziana z boku, ustawiona pionowo: okładzina od strony piłeczki, rączka w dół */
+.pad-racket i{position:absolute;inset:0;border-radius:50% / 12px;background:linear-gradient(90deg,#4ade80 0 42%,#15803d 42% 58%,#e2b27a 58% 100%);box-shadow:8px 6px 12px rgba(0,0,0,0.18);}
+.pad-racket i::after{content:'';position:absolute;top:96%;left:22%;width:16px;height:34%;background:linear-gradient(90deg,#c2854a,#92400e);border-radius:8px;transform-origin:50% 0;transform:rotate(-18deg);}
 .pad-racket.hit{animation:racketHit 0.25s ease-out;}
-@keyframes racketHit{0%{transform:translate(-50%,0) rotate(0);}40%{transform:translate(-50%,-12px) rotate(-5deg);}100%{transform:translate(-50%,0) rotate(0);}}
-.pad-shadow{position:absolute;left:70%;top:78%;width:76px;height:12px;border-radius:50%;background:rgba(0,0,0,0.35);filter:blur(2px);transform:translate(-50%,-50%);z-index:7;opacity:0.2;}
-.pad-count{position:absolute;left:70%;top:40%;transform:translate(-50%,-50%);font-weight:900;font-size:clamp(3rem,12vh,6rem);color:var(--navy);opacity:0;z-index:20;pointer-events:none;}
+@keyframes racketHit{0%{transform:translate(-50%,-50%) rotate(0);}40%{transform:translate(calc(-50% - 12px),-50%) rotate(-6deg);}100%{transform:translate(-50%,-50%) rotate(0);}}
+.pad-shadow{position:absolute;left:50%;top:84%;width:62px;height:12px;border-radius:50%;background:rgba(0,0,0,0.35);filter:blur(2px);transform:translate(-50%,-50%);z-index:2;opacity:0.3;}
+.pad-count{position:absolute;left:50%;top:55%;transform:translate(-50%,-50%);font-weight:900;font-size:clamp(3rem,12vh,6rem);color:var(--navy);opacity:0;z-index:20;pointer-events:none;}
 .pad-count.on{animation:countPop 0.7s ease-out;}
 @keyframes countPop{0%{opacity:0;transform:translate(-50%,-50%) scale(0.5);}25%{opacity:1;transform:translate(-50%,-50%) scale(1.15);}100%{opacity:0;transform:translate(-50%,-50%) scale(1);}}
 </style>
