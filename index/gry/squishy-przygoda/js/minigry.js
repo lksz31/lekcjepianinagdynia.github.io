@@ -147,7 +147,11 @@ const MG = (() => {
   function pongFinish() {
     const r = G.hits / G.total;
     const stars = r >= 0.85 ? 3 : r >= 0.65 ? 2 : r >= 0.4 ? 1 : 0;
-    finishStation(stars, 'Odbite piłeczki: <b>' + G.hits + '</b> z ' + G.total + ' · idealnie w czas: ' + G.perfect);
+    ST.records = ST.records || {};
+    const s = G.st, rec = ST.records[s.id] || 0, best = G.hits * 10 + G.perfect;          // rekord: odbicia (+ te idealne)
+    if (s.practice && best > rec) { ST.records[s.id] = best; save(); }
+    finishStation(stars, 'Odbite piłeczki: <b>' + G.hits + '</b> z ' + G.total + ' · idealnie w czas: ' + G.perfect +
+      (s.practice ? '<br>Punkty: <b>' + best + '</b> · rekord: ' + Math.max(rec, best) + (best > rec && rec ? ' 🎉 nowy rekord!' : '') : ''));
   }
 
   /* ───────── SKAKANKA ─────────
@@ -268,7 +272,7 @@ const MG = (() => {
     const ex = SQ_EX[s.ex - 1];
     const toks = parseEx(ex).flat(2).map(t => ({ notes: t.notes, long: t.long }));
     stage.innerHTML = '<div class="mg-scene pad-scene" style="background:' + SQ_CHAPTERS[s.ch].bg + '"><div class="pad-queue" id="padQ"></div>' +
-      '<div class="pad-floor"></div><div class="pad-wall" id="padW"></div>' +
+      '<div class="pad-floor"></div><div class="pad-reel" id="padW"><div class="reel-win" id="reelWin"><div class="reel-strip" id="reelStrip"></div></div><div class="reel-arm"></div></div>' +
       '<div class="pad-ball" id="padBall"></div><div class="pad-shadow" id="padSh"></div><div class="pad-racket" id="padR"><i></i></div>' +
       '<div class="pad-count" id="padCnt"></div><div class="mg-score" id="padScore"></div></div>';
     const P = [1.05, 0.95, 0.85][ex.level - 1] || 1;
@@ -288,6 +292,32 @@ const MG = (() => {
     $('#padScore').innerHTML = '🏸 <b>' + G.k + '</b> / ' + G.toks.length + (G.drops ? ' · upadki: ' + G.drops : '');
   }
   // podanie: piłeczka czeka przy ścianie (odliczanie w rytmie), potem leci do paletki
+  /* kołowrotek po drugiej stronie: kręci się, gdy piłeczka do niego leci, i zatrzymuje na zwierzątku,
+     które odbije — to samo zwierzątko (ten sam klawisz) trzeba zagrać, gdy piłeczka wróci */
+  function reelCard(t) {
+    return '<div class="reel-card' + (t.notes.length > 1 ? ' duo' : '') + '">' + t.notes.map(n => '<div class="rc">' + img(n) + '<span class="nl" style="background:' + ch(n).color + '">' + n + '</span></div>').join('') + '</div>';
+  }
+  function reelShow(k) {
+    const st = $('#reelStrip'); if (!st || !G.toks[k]) return;
+    st.style.transition = 'none'; st.style.transform = 'translateY(0)';
+    st.innerHTML = reelCard(G.toks[k]);
+    st.firstChild.style.height = $('#reelWin').clientHeight + 'px';
+  }
+  function reelSpin(k, dur) {
+    const st = $('#reelStrip'), win = $('#reelWin'); if (!st || !G.toks[k]) return;
+    const N = 7, cards = [];
+    const last = G.toks[k - 1];
+    if (last) cards.push(last);
+    for (let i = 0; i < N; i++) cards.push({ notes: [rnd(G.notes)] });
+    cards.push(G.toks[k]);
+    st.style.transition = 'none'; st.style.transform = 'translateY(0)';
+    st.innerHTML = cards.map(reelCard).join('');
+    const h = win.clientHeight;
+    st.querySelectorAll('.reel-card').forEach(c => c.style.height = h + 'px');   // karta = dokładnie okienko
+    void st.offsetWidth;
+    st.style.transition = 'transform ' + Math.max(0.25, dur).toFixed(2) + 's cubic-bezier(.2,.75,.25,1)';
+    st.style.transform = 'translateY(' + (-(cards.length - 1) * h) + 'px)';
+  }
   function padServe(lead) {
     const beats = 3;
     G.flightFrom = G.t + Math.max(lead, 2 * G.P);   // start od ściany (najpierw odliczanie)
@@ -296,10 +326,11 @@ const MG = (() => {
     G.countIn = [];
     for (let i = 0; i < beats; i++) G.countIn.push(G.flightTo - (beats - i) * G.P);
     G.countShown = -1;
+    reelShow(G.k);
   }
   // pozycja piłeczki: ściana po lewej (xw) ↔ paletka po prawej (xp), łuk nad linią yc
   function padPos(g) {
-    const r = 31, xw = g.W * 0.1 + r, xp = g.W * 0.86 - 12 - r, yc = g.H * 0.64;
+    const r = 31, xw = g.W * 0.03 + Math.min(g.H * 0.22, 150) + r, xp = g.W * 0.86 - 12 - r, yc = g.H * 0.64;
     const h = g.H * (G.apex > 1.2 ? 0.16 : 0.1);
     if (G.dropping) { const k = (G.t - G.dropT) / 0.7; return { x: xp - k * 40, y: yc + k * k * g.H * 0.45, a: Math.max(0, 1 - k), h: 1 }; }
     if (G.serve) {
@@ -310,7 +341,7 @@ const MG = (() => {
     const u = Math.min(1.15, (G.t - G.flightFrom) / (G.flightTo - G.flightFrom));
     if (u >= 1) return { x: xp + (u - 1) * 60, y: yc, a: 1, h: 0 };
     const back = u >= 0.5, a = back ? 2 * u - 1 : 2 * u;
-    if (back && !G.wallHit) { G.wallHit = true; const w = $('#padW'); w.classList.remove('hit'); void w.offsetWidth; w.classList.add('hit'); }
+    if (back && !G.wallHit) { G.wallHit = true; const w = $('#padW'); w.classList.remove('hit'); void w.offsetWidth; w.classList.add('hit'); SqAudio.pop(); }
     return { x: back ? xw + (xp - xw) * a : xp - (xp - xw) * a, y: yc - h * 4 * a * (1 - a), a: 1, h: a };
   }
   function padStep() {
@@ -364,6 +395,7 @@ const MG = (() => {
     G.serve = false; G.ok = false; G.hitSet = new Set();
     G.flightFrom = Math.max(land, G.t - 0.02);
     G.flightTo = land + beats * G.P; G.wallHit = false;
+    reelSpin(G.k, (G.flightTo - G.flightFrom) / 2 - 0.06);
     G.apex = beats === 2 ? 1.75 : 1;
     padQueue();
   }

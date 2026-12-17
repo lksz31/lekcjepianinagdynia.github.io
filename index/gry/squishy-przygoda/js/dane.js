@@ -106,29 +106,30 @@ const SQ_FLY_LEVELS = {
        desc: 'Klawisze nie mają już podpisów — jak na prawdziwym pianinie! Patrz na czarne klawisze. I lecimy szybciej!' },
 };
 
-/* Minigry rytmiczne (dodatkowe przystanki — nie blokują dalszej drogi). */
+/* Minigry rytmiczne: paletka to dodatkowy przystanek na mapie (nie blokuje drogi),
+   ping-pong i skakanka są zawsze dostępne w „Treningu” — z nutami, które już odkryto. */
 const SQ_GAMES = {
   pong:     { title: 'Ping-pong', icon: '🏓',
               desc: 'Gramy w ping-ponga! Zwierzątko odbija piłeczkę w twoją stronę — piłeczka ma jego kolor i literkę. <b>Naciśnij jego klawisz dokładnie wtedy, gdy piłeczka doleci do twojej paletki</b> (kiedy kółko się zamknie).' },
   skakanka: { title: 'Skakanka', icon: '🪢',
               desc: 'Skaczemy na skakance — na rekord! Naciśnij klawisz skaczącego zwierzątka <b>tuż przed tym, jak skakanka dotknie ziemi</b>. Skakanka kręci się coraz szybciej. Masz trzy szanse!' },
   paletka:  { title: 'Paletka', icon: '🏸',
-              desc: 'Podbijaj piłeczkę paletką! Za każdym razem, gdy piłeczka spada na paletkę, <b>zagraj kolejne zwierzątko z melodii</b>. Graj równo, w rytm — inaczej piłeczka spadnie. Szerokie zwierzątko = piłeczka leci wyżej i dłużej.' },
+              desc: 'Odbijaj piłeczkę paletką! Po drugiej stronie kręci się <b>kołowrotek ze zwierzątkami</b> i zatrzymuje się na tym, kto odbije piłeczkę. Gdy odbije Ela (E), ty też odbijasz klawiszem <b>E</b> — dokładnie wtedy, gdy piłeczka doleci do paletki. Graj w rytm melodii, inaczej piłeczka spadnie!' },
 };
 
 const SQ_CHAPTERS = [
   { name: 'Polanka Czesia', notes: 'CDE', icon: '🌼', host: 'C', unlocks: ['F', 'G'],
     bg: 'linear-gradient(180deg,#dff3ff 0%,#eafbe2 55%,#c8eec0 100%)',
-    stations: [{ fly: 1 }, { ex: 1 }, { ex: 2 }, { ex: 3 }, { game: 'pong' }, { fly: 2 }, { ex: 4 }, { ex: 5 }, { ex: 6 }, { game: 'paletka', ex: 1 },
-               { ex: 7 }, { ex: 8 }, { ex: 9 }, { ex: 10 }, { game: 'skakanka' }, { fly: 3 }] },
+    stations: [{ fly: 1 }, { ex: 1 }, { ex: 2 }, { ex: 3 }, { fly: 2 }, { ex: 4 }, { ex: 5 }, { ex: 6 }, { game: 'paletka', ex: 1 },
+               { ex: 7 }, { ex: 8 }, { ex: 9 }, { ex: 10 }, { fly: 3 }] },
   { name: 'Staw Feli', notes: 'CDEFG', icon: '🪷', host: 'F', unlocks: ['A', 'H'],
     bg: 'linear-gradient(180deg,#e0f2fe 0%,#d7f0f7 55%,#bfe3ef 100%)',
-    stations: [{ fly: 1 }, { ex: 11 }, { ex: 12 }, { ex: 13 }, { game: 'pong' }, { ex: 14 }, { fly: 2 }, { ex: 15 }, { ex: 16 }, { game: 'paletka', ex: 12 },
-               { ex: 17 }, { ex: 18 }, { ex: 19 }, { ex: 20 }, { game: 'skakanka' }, { fly: 3 }] },
+    stations: [{ fly: 1 }, { ex: 11 }, { ex: 12 }, { ex: 13 }, { ex: 14 }, { fly: 2 }, { ex: 15 }, { ex: 16 }, { game: 'paletka', ex: 12 },
+               { ex: 17 }, { ex: 18 }, { ex: 19 }, { ex: 20 }, { fly: 3 }] },
   { name: 'Las Hani', notes: 'CDEFGAH', icon: '🌲', host: 'H', unlocks: [],
     bg: 'linear-gradient(180deg,#ecfdf5 0%,#d9f5e4 55%,#b9e6c9 100%)',
-    stations: [{ fly: 1 }, { ex: 21 }, { ex: 22 }, { ex: 23 }, { game: 'pong' }, { ex: 24 }, { fly: 2 }, { ex: 25 }, { ex: 26 }, { game: 'paletka', ex: 22 },
-               { ex: 27 }, { ex: 28 }, { ex: 29 }, { ex: 30 }, { game: 'skakanka' }, { fly: 3 }] },
+    stations: [{ fly: 1 }, { ex: 21 }, { ex: 22 }, { ex: 23 }, { ex: 24 }, { fly: 2 }, { ex: 25 }, { ex: 26 }, { game: 'paletka', ex: 22 },
+               { ex: 27 }, { ex: 28 }, { ex: 29 }, { ex: 30 }, { fly: 3 }] },
 ];
 
 const SQ_EX=[{"level":1,"title":"Schodki","instr":"Poznaj zwierzątka: <b>Czesio (C)</b>, <b>Dino (D)</b> i <b>Ela (E)</b>! Naciskaj je <b>po kolei, od lewej do prawej</b> — najpierw schodki w górę, potem w dół.","lines":["C D E- | E D C-","C D E D C-"]},

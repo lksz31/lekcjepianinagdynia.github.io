@@ -130,7 +130,13 @@ SQ_CHAPTERS.forEach((c, ci) => { let si = 0; c.stations.forEach(s => {
   const id = s.game ? (ci + 1) + '-' + s.game : (ci + 1) + '-' + (++si);
   STATIONS.push(Object.assign({ ch: ci, si: si, id, idx: STATIONS.length }, s));
 }); });
-function stTitle(s) { return s.game ? SQ_GAMES[s.game].title + (s.game === 'paletka' ? ': ' + SQ_EX[s.ex - 1].title : '') : s.fly ? SQ_FLY_LEVELS[s.fly].title : SQ_EX[s.ex - 1].title; }
+/* Trening (poza mapą): ping-pong i skakanka z odkrytymi już zwierzątkami-nutami. */
+function practiceStation(game) {
+  const notes = SQ_ORDER.split('').filter(hasChar).join('') || 'CDE';
+  const ch = notes.length >= 7 ? 2 : notes.length >= 5 ? 1 : 0;
+  return { practice: true, game, notes, ch, id: 'trening-' + game + '-' + notes.length, idx: -1 };
+}
+function stTitle(s) { if (s.practice) return SQ_GAMES[s.game].title + ' — trening'; return s.game ? SQ_GAMES[s.game].title + (s.game === 'paletka' ? ': ' + SQ_EX[s.ex - 1].title : '') : s.fly ? SQ_FLY_LEVELS[s.fly].title : SQ_EX[s.ex - 1].title; }
 function prevCore(i) { for (let k = i - 1; k >= 0; k--) if (!STATIONS[k].game) return STATIONS[k]; return null; }
 function stUnlocked(i) { const p = prevCore(i); return ST.set.teacher || !p || (ST.stars[STATIONS[i].id] || 0) > 0 || (ST.stars[p.id] || 0) > 0; }
 function totalStars() { return Object.values(ST.stars).reduce((a, b) => a + b, 0); }
@@ -215,6 +221,13 @@ function renderHome() {
   const kc = ch(ST.kibic) || ch('C');
   $('#kibicRow').innerHTML = 'Twój kibic: <img src="' + kc.img + '" alt=""><b>' + esc(kc.name) + '</b> <button class="chip-btn" id="pickKibic">Zmień kibica</button>';
   $('#pickKibic').onclick = pickKibic;
+  // trening: zawsze dostępne minigry z odkrytymi nutami
+  const known = SQ_ORDER.split('').filter(hasChar);
+  $('#practice').innerHTML = '<h3>🎮 Trening — zawsze dostępny</h3><div class="sub">Ćwicz z odkrytymi zwierzątkami: ' + known.join(' ') + '</div><div class="practice-list">' +
+    ['pong', 'skakanka'].map(g => { const ps = practiceStation(g), rec = ST.records && ST.records[ps.id];
+      return '<button class="practice-item" data-g="' + g + '"><span class="pi-icon">' + SQ_GAMES[g].icon + '</span><b>' + SQ_GAMES[g].title + '</b>' +
+        '<small>' + (rec ? 'rekord: ' + rec : 'zagraj!') + '</small></button>'; }).join('') + '</div>';
+  $('#practice').querySelectorAll('.practice-item').forEach(b => b.onclick = () => { SqAudio.pop(); openStation(practiceStation(b.dataset.g)); });
   // rozdziały
   const chap = $('#chapters'); chap.innerHTML = '';
   const cur = STATIONS.findIndex((s, i) => !s.game && stUnlocked(i) && !(ST.stars[s.id] > 0));
@@ -342,15 +355,17 @@ function openSettings() {
 
 /* ══ Wstęp do zadanka ══ */
 function hostOf(s) {
+  if (s.practice) return s.notes.includes(ST.kibic) ? ST.kibic : s.notes[0];
   if (s.game && s.game !== 'paletka') return SQ_CHAPTERS[s.ch].host;
   if (s.ex) { const ex = SQ_EX[s.ex - 1]; const first = ex.lines[0].replace(/[|+\-]/g, ' ').trim().split(/\s+/)[0]; return first; }
   return SQ_CHAPTERS[s.ch].host;
 }
 function openStation(i) {
-  const s = STATIONS[i], c = ch(hostOf(s));
+  const s = typeof i === 'object' ? i : STATIONS[i], c = ch(hostOf(s));
   const isEx = !!s.ex && !s.game, ex = s.ex ? SQ_EX[s.ex - 1] : null, L = s.fly ? SQ_FLY_LEVELS[s.fly] : null;
-  const text = s.game ? SQ_GAMES[s.game].desc + (s.game === 'skakanka' && ST.records && ST.records[s.id] ? ' Twój rekord: <b>' + ST.records[s.id] + '</b>.' : '') : isEx ? ex.instr : L.desc;
-  const tag = 'Rozdział ' + (s.ch + 1) + ' · ' + (s.game ? 'minigra' + (s.game === 'paletka' ? ' · melodia z kart nr ' + s.ex : '') : isEx ? 'melodia z kart nr ' + s.ex : 'lecące zwierzątka');
+  const rec = ST.records && ST.records[s.id];
+  const text = s.game ? SQ_GAMES[s.game].desc + (s.practice ? ' Grasz zwierzątkami: <b>' + s.notes.split('').join(' ') + '</b>.' : '') + (rec ? ' Twój rekord: <b>' + rec + '</b>.' : '') : isEx ? ex.instr : L.desc;
+  const tag = s.practice ? 'Trening · zawsze dostępny' : 'Rozdział ' + (s.ch + 1) + ' · ' + (s.game ? 'minigra' + (s.game === 'paletka' ? ' · melodia z kart nr ' + s.ex : '') : isEx ? 'melodia z kart nr ' + s.ex : 'lecące zwierzątka');
   openOv('<div class="dlg"><div class="tag">' + tag + '</div><h2>' + esc(stTitle(s)) + '</h2>' + (isEx && ex.src ? '<div class="src">' + esc(ex.src) + '</div>' : '') +
     '<div class="portrait talk"><img src="' + c.img + '" alt=""></div>' +
     '<div class="say">' + text + '</div>' +
@@ -358,7 +373,7 @@ function openStation(i) {
     (isEx
       ? '<button class="big-btn" id="goMic">🎤 Gram na pianinie<small>mikrofon słucha</small></button><button class="big-btn blue" id="goTap">👆 Klikam klawisze<small>na ekranie</small></button>'
       : '<button class="big-btn" id="goTap">▶ Start<small>klikam klawisze</small></button><button class="big-btn blue" id="goMic">🎤 Gram na pianinie<small>mikrofon słucha</small></button>') +
-    '</div><div class="btns"><button class="big-btn gray" id="goBack">← Mapa</button></div></div>');
+    '</div><div class="btns"><button class="big-btn gray" id="goBack">← ' + (s.practice ? 'Wróć' : 'Mapa') + '</button></div></div>');
   sayWrite($('#overlay .say'), text, c);
   $('#goTap').onclick = () => { stopTalk(); closeOv(); startPlay(i, false); };
   $('#goMic').onclick = () => { stopTalk(); closeOv(); startPlay(i, true); };
@@ -370,14 +385,14 @@ let G = null;          // bieżąca rozgrywka
 let rafId = 0;
 const stage = $('#stage');
 function startPlay(i, useMic) {
-  const s = STATIONS[i];
+  const s = typeof i === 'object' ? i : STATIONS[i];
   clearInterval(ambientTimer); clearBubbles();
   $('#home').classList.add('hidden'); $('#play').classList.remove('hidden');
   window.scrollTo(0, 0);
-  const notes = s.ex ? ({ 1: 'CDE', 2: 'CDEFG', 3: 'CDEFGAH' })[SQ_EX[s.ex - 1].level] : SQ_CHAPTERS[s.ch].notes;
+  const notes = s.practice ? s.notes : s.ex ? ({ 1: 'CDE', 2: 'CDEFG', 3: 'CDEFGAH' })[SQ_EX[s.ex - 1].level] : SQ_CHAPTERS[s.ch].notes;
   const isGame = !!s.game;
   $('#playTitle').textContent = stTitle(s);
-  $('#playSub').textContent = 'Rozdział ' + (s.ch + 1) + ': ' + SQ_CHAPTERS[s.ch].name + (s.ex ? ' · karta nr ' + s.ex : '');
+  $('#playSub').textContent = s.practice ? 'Trening · zwierzątka: ' + s.notes.split('').join(' ') : 'Rozdział ' + (s.ch + 1) + ': ' + SQ_CHAPTERS[s.ch].name + (s.ex ? ' · karta nr ' + s.ex : '');
   $('#progBar').style.width = '0%';
   const kc = ch(ST.kibic) || ch('C');
   $('#kibic').innerHTML = '<img src="' + kc.img + '" alt="">';
@@ -879,16 +894,15 @@ function finishStation(stars, stats) {
   SqMic.stop(); SqAudio.quiet = false;
   SqMusic.stop(); if (G.kind === 'strip' && !G.useMic) SqChords.resolve(); else SqChords.stop();
   $('#micBox').classList.add('hidden'); $('#btnMic').classList.remove('on');
-  const prev = ST.stars[s.id] || 0;
-  if (stars > prev) ST.stars[s.id] = stars;
+  if (!s.practice) { const prev = ST.stars[s.id] || 0; if (stars > prev) ST.stars[s.id] = stars; }
   save();
   const kc = ch(ST.kibic) || ch('C');
   const msg = stars === 3 ? rnd(['Wow! Trzy gwiazdki! Mistrzostwo!', 'Perfekcyjnie! Brawo!', 'Niesamowite! Same gwiazdki!'])
     : stars === 2 ? rnd(['Bardzo dobrze! Spróbujesz zdobyć trzy gwiazdki?', 'Super! Jeszcze troszkę i będą trzy!'])
     : stars === 1 ? rnd(['Udało się! Poćwicz jeszcze, a będzie więcej gwiazdek.', 'Brawo! Następnym razem pójdzie jeszcze lepiej.'])
     : 'Ojej, tym razem się nie udało. Spróbujmy jeszcze raz — dasz radę!';
-  const next = STATIONS[s.idx + 1];
-  const card = openOv('<div class="dlg"><div class="tag">' + (stars ? 'Zadanko ukończone!' : 'Jeszcze raz?') + '</div><h2>' + esc(stTitle(s)) + '</h2>' +
+  const next = s.practice ? null : STATIONS[s.idx + 1];
+  const card = openOv('<div class="dlg"><div class="tag">' + (s.practice ? 'Trening' : stars ? 'Zadanko ukończone!' : 'Jeszcze raz?') + '</div><h2>' + esc(stTitle(s)) + '</h2>' +
     '<div class="result-stars">' + [1, 2, 3].map(() => '<span>★</span>').join('') + '</div>' +
     '<div class="result-stats">' + stats + '</div>' +
     '<div class="portrait talk"><img src="' + kc.img + '" alt=""></div><div class="say">' + esc(msg) + '</div>' +
@@ -901,7 +915,7 @@ function finishStation(stars, stats) {
   const usedMic = G.useMic;
   const after = cb => { stopTalk(); closeOv(); runUnlocks(cb); };
   if ($('#rNext')) $('#rNext').onclick = () => after(() => { stopPlay(); showHomeQuiet(); openStation(next.idx); });
-  $('#rAgain').onclick = () => after(() => { stopPlay(); startPlay(s.idx, usedMic); });
+  $('#rAgain').onclick = () => after(() => { stopPlay(); startPlay(s.practice ? practiceStation(s.game) : s.idx, usedMic); });
   $('#rMap').onclick = () => after(() => goHome());
 }
 function showHomeQuiet() { $('#play').classList.add('hidden'); $('#home').classList.remove('hidden'); renderHome(); updateMusic(); }
