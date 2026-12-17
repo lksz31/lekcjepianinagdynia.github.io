@@ -319,7 +319,7 @@ const MG = (() => {
   function startPad(s) {
     const ex = SQ_EX[s.ex - 1];
     const toks = parseEx(ex).flat(2).map(t => ({ notes: t.notes, long: t.long }));
-    stage.innerHTML = '<div class="mg-scene pad-scene" style="background:' + SQ_CHAPTERS[s.ch].bg + '"><div class="pad-queue" id="padQ"></div>' +
+    stage.innerHTML = '<div class="mg-scene pad-scene" style="background:' + chBg(s.ch) + '"><div class="pad-queue" id="padQ"></div>' +
       '<div class="pad-floor"></div><div class="pad-reel" id="padW"><div class="reel-win" id="reelWin"><div class="reel-strip" id="reelStrip"></div></div><div class="reel-arm"></div></div>' +
       '<div class="pad-ball" id="padBall"></div><div class="pad-shadow" id="padSh"></div><div class="pad-racket" id="padR"><i></i></div>' +
       '<div class="pad-count" id="padCnt"></div><div class="mg-score" id="padScore"></div></div>';

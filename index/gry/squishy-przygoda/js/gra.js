@@ -130,6 +130,43 @@ SQ_CHAPTERS.forEach((c, ci) => { let si = 0; c.stations.forEach(s => {
   const id = s.game ? (ci + 1) + '-' + s.game : (ci + 1) + '-' + (++si);
   STATIONS.push(Object.assign({ ch: ci, si: si, id, idx: STATIONS.length }, s));
 }); });
+/* ══ Mapa przygody: zadanka jako kółka na kamieniach ścieżki ══ */
+function mapPoints(n0, n1, n2) {
+  const P = SQ_MAP.path.map(([x, y]) => [x / 100 * SQ_MAP.w, y / 100 * SQ_MAP.h]);
+  const d = [0]; for (let i = 1; i < P.length; i++) d.push(d[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]));
+  const L = d[d.length - 1];
+  const at = s => { let i = 1; while (i < d.length - 1 && d[i] < s) i++; const t = (s - d[i - 1]) / (d[i] - d[i - 1] || 1);
+    return [(P[i - 1][0] + (P[i][0] - P[i - 1][0]) * t) / SQ_MAP.w * 100, (P[i - 1][1] + (P[i][1] - P[i - 1][1]) * t) / SQ_MAP.h * 100]; };
+  const cross = yPct => { const Y = yPct / 100 * SQ_MAP.h; for (let i = 1; i < P.length; i++) if (P[i][1] <= Y) { const t = (P[i - 1][1] - Y) / (P[i - 1][1] - P[i][1]); return d[i - 1] + (d[i] - d[i - 1]) * t; } return L; };
+  const bounds = [0, cross(SQ_MAP.areas[0]), cross(SQ_MAP.areas[1]), L];
+  return [n0, n1, n2].map((n, c) => { const a = bounds[c], b = bounds[c + 1], st = (b - a) / n; return Array.from({ length: n }, (_, k) => at(a + st * (k + 0.5))); });
+}
+function renderMap(kc, cur) {
+  const box = $('#advMap'); if (!box) return;
+  const byCh = SQ_CHAPTERS.map((_, ci) => STATIONS.filter(s => s.ch === ci));
+  const pts = mapPoints(byCh[0].length, byCh[1].length, byCh[2].length);
+  let h = '<div class="amap" style="background-image:url(' + SQ_MAP.img + ')">';
+  SQ_CHAPTERS.forEach((c, ci) => {
+    const first = byCh[ci][0], open = stUnlocked(first.idx);
+    h += '<div class="msign' + (open ? '' : ' locked') + '" style="left:' + SQ_MAP.signs[ci][0] + '%;top:' + SQ_MAP.signs[ci][1] + '%">' + c.icon + ' <b>Rozdział ' + (ci + 1) + '</b><small>' + esc(c.name) + '</small></div>';
+    byCh[ci].forEach((s, k) => {
+      const [x, y] = pts[ci][k], un = stUnlocked(s.idx), stars = ST.stars[s.id] || 0;
+      const icon = s.game ? SQ_GAMES[s.game].icon : s.fly ? SQ_FLY_LEVELS[s.fly].icon : '<b>' + s.ex + '</b>';
+      h += '<button class="mnode' + (s.fly ? ' fly' : '') + (s.game ? ' game' : '') + (un ? '' : ' locked') + (stars ? ' done' : '') + (s.idx === cur ? ' current' : '') + '" data-i="' + s.idx + '" style="left:' + x + '%;top:' + y + '%" title="' + esc(stTitle(s)) + '">' +
+        (s.idx === cur ? '<img class="here" src="' + kc.img + '" alt="">' : '') +
+        '<span class="mc">' + (un ? icon : '🔒') + '</span>' +
+        (un ? '<span class="ms">' + [1, 2, 3].map(n => '<i class="' + (n <= stars ? 'on' : '') + '">★</i>').join('') + '</span>' : '') + '</button>';
+    });
+  });
+  box.innerHTML = h + '</div>';
+  box.querySelectorAll('.mnode').forEach(n => n.onclick = () => {
+    const i = +n.dataset.i;
+    if (!stUnlocked(i)) { SqAudio.oops(); bubble(n, 'Najpierw ukończ poprzednie zadanko!', 1800, { tag: 'node' }); return; }
+    SqAudio.pop(); openStation(i);
+  });
+}
+$('#mapToggle') && ($('#mapToggle').onclick = () => { const l = $('#chapters'); l.classList.toggle('hidden'); $('#mapToggle').textContent = l.classList.contains('hidden') ? '📋 Pokaż listę zadanek' : '📋 Ukryj listę zadanek'; });
+
 /* Trening (poza mapą): ping-pong i skakanka z odkrytymi już zwierzątkami-nutami. */
 function practiceStation(game) {
   const notes = SQ_ORDER.split('').filter(hasChar).join('') || 'CDE';
@@ -258,6 +295,7 @@ function renderHome() {
     div.innerHTML = h;
     chap.appendChild(div);
   });
+  renderMap(kc, cur);
   chap.querySelectorAll('.node').forEach(n => n.onclick = () => {
     const i = +n.dataset.i;
     if (!stUnlocked(i)) { SqAudio.oops(); bubble(n, 'Najpierw ukończ poprzednie zadanko!', 1800, { tag: 'node' }); return; }
@@ -514,7 +552,7 @@ $('#btnMic').onclick = () => { if (G) setMic(!G.useMic).then(updateMusic); };
 /* ══ TRYB „LOT”: zwierzątka lecą w naszą stronę ══ */
 function startFly(s) {
   const L = SQ_FLY_LEVELS[s.fly], c = SQ_CHAPTERS[s.ch];
-  stage.innerHTML = '<div class="fly-scene" style="background:linear-gradient(180deg,#bfe7ff 0%,#e9f7ff 40%)">' +
+  stage.innerHTML = '<div class="fly-scene img" style="background:url(tla/tlo-lot.webp) center bottom/cover no-repeat,linear-gradient(180deg,#bfe7ff 0%,#e9f7ff 40%)">' +
     '<div class="sun"></div><div class="cloud" style="top:10%;animation-delay:-5s"></div><div class="cloud" style="top:22%;animation-delay:-20s"></div>' +
     '<div class="hills"></div><div class="ground"></div><div class="flowers"></div><div class="path"></div>' +
     '<div class="fly-count" id="flyCount">🐾 0 / ' + L.count + '</div></div>';
@@ -532,7 +570,9 @@ function startFly(s) {
 }
 function flyGeom() {
   const W = stage.clientWidth, H = stage.clientHeight;
-  return { W, H, base: Math.min(W * 0.3, H * 0.5, 230), hy: H * 0.4, by: H * 0.97 };
+  // horyzont = koniec ścieżki na obrazku tła (65,5% wysokości obrazka; obrazek „cover”, dosunięty do dołu)
+  const sc = Math.max(W / 1344, H / 756), ih = 756 * sc, hz = H - ih + 0.655 * ih;
+  return { W, H, base: Math.min(W * 0.3, H * 0.5, 230), hy: Math.max(H * 0.3, Math.min(H * 0.7, hz)), by: H * 0.97 };
 }
 function spawnFlyer() {
   const n = G.queue[G.spawned++], c = ch(n);
@@ -684,9 +724,10 @@ function parseEx(ex) {
     }));
   });
 }
+function chBg(ci) { const c = SQ_CHAPTERS[ci]; return (c.img ? 'url(' + c.img + ') center/cover no-repeat,' : '') + c.bg; }
 function startStrips(s) {
   const ex = SQ_EX[s.ex - 1];
-  stage.innerHTML = '<div class="strip-scene" style="background:' + SQ_CHAPTERS[s.ch].bg + '"><div class="ex-instr">' + ex.instr + '</div><div class="strips" id="strips"></div></div>';
+  stage.innerHTML = '<div class="strip-scene" style="background:' + chBg(s.ch) + '"><div class="ex-instr">' + ex.instr + '</div><div class="strips" id="strips"></div></div>';
   const lines = parseEx(ex);
   const total = lines.reduce((a, l) => a + l.reduce((b, p) => b + p.length, 0), 0);
   let plan = null;

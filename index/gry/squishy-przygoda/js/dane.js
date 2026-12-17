@@ -118,15 +118,15 @@ const SQ_GAMES = {
 };
 
 const SQ_CHAPTERS = [
-  { name: 'Polanka Czesia', notes: 'CDE', icon: '🌼', host: 'C', unlocks: ['F', 'G'],
+  { name: 'Polanka Czesia', notes: 'CDE', icon: '🌼', host: 'C', unlocks: ['F', 'G'], img: 'tla/tlo-polanka.webp',
     bg: 'linear-gradient(180deg,#dff3ff 0%,#eafbe2 55%,#c8eec0 100%)',
     stations: [{ fly: 1 }, { ex: 1 }, { ex: 2 }, { ex: 3 }, { fly: 2 }, { ex: 4 }, { ex: 5 }, { ex: 6 }, { game: 'paletka', ex: 1 },
                { ex: 7 }, { ex: 8 }, { ex: 9 }, { ex: 10 }, { fly: 3 }] },
-  { name: 'Staw Feli', notes: 'CDEFG', icon: '🪷', host: 'F', unlocks: ['A', 'H'],
+  { name: 'Staw Feli', notes: 'CDEFG', icon: '🪷', host: 'F', unlocks: ['A', 'H'], img: 'tla/tlo-staw.webp',
     bg: 'linear-gradient(180deg,#e0f2fe 0%,#d7f0f7 55%,#bfe3ef 100%)',
     stations: [{ fly: 1 }, { ex: 11 }, { ex: 12 }, { ex: 13 }, { ex: 14 }, { fly: 2 }, { ex: 15 }, { ex: 16 }, { game: 'paletka', ex: 12 },
                { ex: 17 }, { ex: 18 }, { ex: 19 }, { ex: 20 }, { fly: 3 }] },
-  { name: 'Las Hani', notes: 'CDEFGAH', icon: '🌲', host: 'H', unlocks: [],
+  { name: 'Las Hani', notes: 'CDEFGAH', icon: '🌲', host: 'H', unlocks: [], img: 'tla/tlo-las.webp',
     bg: 'linear-gradient(180deg,#ecfdf5 0%,#d9f5e4 55%,#b9e6c9 100%)',
     stations: [{ fly: 1 }, { ex: 21 }, { ex: 22 }, { ex: 23 }, { ex: 24 }, { fly: 2 }, { ex: 25 }, { ex: 26 }, { game: 'paletka', ex: 22 },
                { ex: 27 }, { ex: 28 }, { ex: 29 }, { ex: 30 }, { fly: 3 }] },
@@ -164,3 +164,12 @@ const SQ_EX=[{"level":1,"title":"Schodki","instr":"Poznaj zwierzątka: <b>Czesio
 {"level":3,"title":"Tęczowe tercje","instr":"Dwa squishy naraz, zawsze <b>kciukiem i środkowym palcem (1+3)</b> — cała ręka wędruje w górę po tęczy i wraca.","lines":["C+E D+F E+G F+A G+H-","G+H F+A E+G D+F C+E-"],"pairfing":true},
 {"level":3,"title":"Dzwony","instr":"Wielkie dzwony to <b>dwa squishy razem</b> (C+G, D+A) — przytrzymaj je długo. Między nimi gra mała melodia.","lines":["C+G- E D | C+G- E D","D+A- F E | C+G-"]},
 {"level":3,"title":"Wielki finał: Mrugaj, gwiazdko z dzwoneczkami","instr":"Wszystko, czego się nauczyliśmy! Melodia „Mrugaj, gwiazdko”, a w złotych ramkach — <b>dwa squishy naraz</b>. Najpierw zagraj powoli, potem coraz płynniej. <b>Brawo!</b>","lines":["C+E C G+E G | A+F A G+E- | F+D F E+C E | D+H D C+E-","G+E G F+D F | E+C E D+H- | G+E G F+D F | E+C E D+H-","C+E C G+E G | A+F A G+E- | F+D F E+C E | D+H D C+E-"],"src":"„Twinkle, Twinkle, Little Star”"}];
+
+/* Mapa przygody (tla/mapa-przygody.webp): środki kamieni na ścieżce, od dołu (polanka) do góry (las),
+   w procentach szerokości i wysokości obrazka. Zadanka rozkładane są równo wzdłuż tej linii. */
+const SQ_MAP = { img: 'tla/mapa-przygody.webp', w: 756, h: 1344,
+  path: [[52.22, 96.06], [48.58, 92.52], [41.3, 90.4], [33.23, 88.75], [26.52, 86.45], [23.66, 83.44], [26.34, 80.36], [32.91, 78.09], [41.16, 76.65], [50.21, 75.91], [59.11, 75.06], [67.33, 73.49], [73.8, 71.13], [77.47, 68.07], [77.79, 64.76], [75.44, 61.62], [71.56, 58.76], [65.83, 56.36], [57.58, 54.73], [48.41, 53.58], [39.3, 52.43], [31.65, 50.45], [26.51, 47.37], [25.16, 43.55], [29.1, 40.32], [33.93, 37.55], [41.35, 35.63], [49.76, 34.54], [58.53, 33.52], [66.51, 31.99], [72.95, 29.65], [75.73, 26.48], [73.97, 23.28], [68.24, 20.77], [60.48, 18.94], [53.65, 16.78], [49.84, 13.78]],
+  // granice obszarów (wysokość w %): polanka → staw, staw → las
+  areas: [72, 35.5],
+  // tabliczki rozdziałów (lewy górny róg, %) — w wolnych miejscach obok ścieżki
+  signs: [[4, 91], [4, 68], [66, 37]] };

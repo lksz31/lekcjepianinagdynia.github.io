@@ -69,6 +69,29 @@ img{user-select:none;-webkit-user-drag:none;}
 .chip-btn{border:2px solid #dbe3ff;background:white;color:var(--navy);font-weight:800;border-radius:999px;padding:6px 12px;cursor:pointer;font-size:0.82rem;}
 .chip-btn:hover{background:#eef2ff;}
 
+.fly-scene.img .sun,.fly-scene.img .cloud,.fly-scene.img .hills,.fly-scene.img .ground,.fly-scene.img .flowers,.fly-scene.img .path{display:none;}
+.pong-scene{background:url('tla/tlo-trening.webp') center/cover no-repeat,#fde68a !important;}
+.jump-scene{background:url('tla/tlo-trening.webp') center 70%/cover no-repeat,#dbeafe !important;}
+.jump-scene .jump-ground{opacity:0;}
+/* mapa przygody */
+#advMap{margin-top:18px;}
+.amap{position:relative;width:min(100%,560px);margin:0 auto;aspect-ratio:756/1344;background-size:100% 100%;border-radius:28px;box-shadow:0 10px 30px rgba(30,58,138,0.15);overflow:hidden;}
+.mnode{position:absolute;transform:translate(-50%,-50%);width:max(30px,7.4%);aspect-ratio:1;border:none;background:none;padding:0;cursor:pointer;z-index:2;}
+.mnode .mc{position:absolute;inset:0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:clamp(0.8rem,2.6vw,1.1rem);color:white;background:linear-gradient(160deg,#7aa2ff,#4f6ef7);box-shadow:0 4px 0 #3446b8,0 6px 12px rgba(0,0,0,0.25);border:2px solid white;}
+.mnode.fly .mc{background:linear-gradient(160deg,#ff9ccc,#ff5fa2);box-shadow:0 4px 0 #c9337a,0 6px 12px rgba(0,0,0,0.25);}
+.mnode.game .mc{background:linear-gradient(160deg,#ffd76a,#f5a524);box-shadow:0 4px 0 #c27c0e,0 6px 12px rgba(0,0,0,0.25);}
+.mnode.locked .mc{background:#cbd5e1;box-shadow:0 4px 0 #94a3b8;font-size:0.75rem;}
+.mnode.done .mc{border-color:#ffd54a;}
+.mnode.current .mc{animation:nodePulse 1.2s ease-in-out infinite;}
+@keyframes nodePulse{0%,100%{transform:scale(1);}50%{transform:scale(1.12);}}
+.mnode .ms{position:absolute;left:50%;top:96%;transform:translateX(-50%);white-space:nowrap;font-size:clamp(0.5rem,1.6vw,0.7rem);letter-spacing:-1px;text-shadow:0 1px 2px rgba(0,0,0,0.35);}
+.mnode .ms i{font-style:normal;color:rgba(255,255,255,0.75);}
+.mnode .ms i.on{color:#ffd23f;}
+.mnode .here{position:absolute;left:50%;bottom:78%;width:150%;transform:translateX(-50%);filter:drop-shadow(0 3px 3px rgba(0,0,0,0.3));pointer-events:none;animation:breathe 1.6s ease-in-out infinite;}
+.msign{position:absolute;background:rgba(255,255,255,0.9);border-radius:14px;padding:5px 10px;font-size:clamp(0.62rem,2vw,0.85rem);color:var(--navy);box-shadow:0 4px 10px rgba(0,0,0,0.15);z-index:1;display:flex;flex-direction:column;line-height:1.15;max-width:36%;}
+.msign small{color:var(--muted);font-weight:800;}
+.msign.locked{opacity:0.75;}
+.map-toggle-row{text-align:center;margin-top:12px;}
 .chapter{background:var(--card);border-radius:26px;padding:18px 16px 20px;margin-top:18px;box-shadow:0 8px 26px rgba(30,58,138,0.08);border:2px solid #edf1ff;position:relative;overflow:hidden;}
 .chapter-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;}
 .chapter-icon{font-size:1.9rem;}
@@ -384,7 +407,9 @@ img{user-select:none;-webkit-user-drag:none;}
     </div>
     <div class="kibic-row" id="kibicRow"></div>
     <div class="practice" id="practice"></div>
-    <div id="chapters"></div>
+    <div id="advMap"></div>
+    <div class="map-toggle-row"><button class="chip-btn" id="mapToggle">📋 Pokaż listę zadanek</button></div>
+    <div id="chapters" class="hidden"></div>
     <div class="bonus" id="bonus"></div>
     <p class="home-foot">
       Graj na prawdziwym pianinie (mikrofon słyszy dźwięki) albo klikaj klawisze na ekranie.<br>
