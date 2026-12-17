@@ -64,6 +64,11 @@ const MG = (() => {
     ball.textContent = n;
     const fly = G.period * 0.55;
     G.ball = { n, state: 'in', t0: G.t, tArr: G.t + fly, side: (Math.random() - 0.5) * 0.3 };
+    // gitara: przeciwnik odbija = brzdąknięcie, odbicie od stołu = bas
+    const chd = SqInst.CH[SqInst.PROG[(G.rally = (G.rally || 0) + 1) % SqInst.PROG.length]];
+    G.chd = chd;
+    SqInst.strum(chd.gtr, 0, 0.15);
+    SqInst.guitar(chd.gtr[0] - 12 < 40 ? chd.gtr[0] : chd.gtr[0] - 12, fly * 0.55, 0.2);
     G.served++;
     SqAudio.pop();
     pongScore();
@@ -139,6 +144,7 @@ const MG = (() => {
     popText(g.W / 2, g.H * 0.66, perfect ? 'Super!' : 'Dobrze!', perfect ? 'good' : 'ok');
     $('#pPad').classList.remove('swing'); void $('#pPad').offsetWidth; $('#pPad').classList.add('swing');
     setTimeout(() => SqAudio.pop(), 20);
+    if (G.chd) SqInst.strum(G.chd.gtr.slice(1), 0.03, 0.11, true);      // nasze odbicie = brzdąknięcie w górę
     b.state = 'out'; b.t0 = G.t; b.tEnd = G.t + G.period * 0.45; b.final = G.served >= G.total;
     G.period = Math.max(1.35, G.period * 0.975);
     if (G.hits % 5 === 0) kibicSay(rnd(['Ale odbicia!', 'Mistrz ping-ponga!', 'Super seria!']));
@@ -208,6 +214,11 @@ const MG = (() => {
       G.phi += 2 * Math.PI * dt / G.period;
       // skakanka przeszła przez dół (φ = 2πk)
       if (Math.floor(before / (2 * Math.PI)) !== Math.floor(G.phi / (2 * Math.PI))) {
+        // harfa: bas, gdy skakanka uderza o ziemię, i rozłożony akord przez cały obrót
+        G.turns = (G.turns || 0) + 1;
+        const hc = SqInst.CH[SqInst.PROG[Math.floor(G.turns / 2) % SqInst.PROG.length]].harp;
+        SqInst.harp(hc[0], 0, 0.16);
+        [hc[3], hc[4], hc[5]].forEach((m, i) => SqInst.harp(m, G.period * (i + 1) / 4, 0.09));
         if (airborne(G.t)) {
           G.count++; G.sinceSwap++;
           G.period = Math.max(0.72, G.period * 0.985);
@@ -288,7 +299,9 @@ const MG = (() => {
       '<div class="pad-ball" id="padBall"></div><div class="pad-shadow" id="padSh"></div><div class="pad-racket" id="padR"><i></i></div>' +
       '<div class="pad-count" id="padCnt"></div><div class="mg-score" id="padScore"></div></div>';
     const P = [1.05, 0.95, 0.85][ex.level - 1] || 1;
-    Object.assign(G, { kind: 'pad', ex, toks, k: 0, P, drops: 0, hits: 0, hitSet: new Set(), ok: false, flightFrom: 0, flightTo: 0, apex: 0, dropping: false });
+    let hplan = null;
+    try { hplan = SqHarm.plan(parseEx(ex), ex.level).flat(); } catch (e) { hplan = null; }
+    Object.assign(G, { kind: 'pad', ex, toks, k: 0, P, hplan, drops: 0, hits: 0, hitSet: new Set(), ok: false, flightFrom: 0, flightTo: 0, apex: 0, dropping: false });
     padQueue();
     padServe(1.0);
     loop(padStep);
@@ -402,6 +415,12 @@ const MG = (() => {
     G.hits++; G.wrongRun = 0;
     const beats = tok.long ? 2 : 1;
     const land = G.flightTo;
+    // harfa: akord pod zagraną nutą (z planu harmonii), rozłożony na czas lotu piłeczki
+    const hp = G.hplan && G.hplan[G.k];
+    if (hp) {
+      SqInst.harp(hp.bass, 0, 0.15);
+      hp.up.forEach((m, i) => SqInst.harp(m, (i + 1) * beats * G.P / (hp.up.length + 1), 0.08));
+    }
     G.k++;
     if (G.k >= G.toks.length) { padQueue(); G.dropping = false; G.serve = false; G.flightFrom = G.t; G.flightTo = G.t + 99; setTimeout(padFinish, 600); return; }
     G.serve = false; G.ok = false; G.hitSet = new Set();
