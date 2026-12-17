@@ -386,6 +386,47 @@ img{user-select:none;-webkit-user-drag:none;}
 .pad-count{position:absolute;left:50%;top:55%;transform:translate(-50%,-50%);font-weight:900;font-size:clamp(3rem,12vh,6rem);color:var(--navy);opacity:0;z-index:20;pointer-events:none;}
 .pad-count.on{animation:countPop 0.7s ease-out;}
 @keyframes countPop{0%{opacity:0;transform:translate(-50%,-50%) scale(0.5);}25%{opacity:1;transform:translate(-50%,-50%) scale(1.15);}100%{opacity:0;transform:translate(-50%,-50%) scale(1);}}
+
+/* ══ elementy 3D (ui/*.webp) ══ */
+h1.logo{margin:0;line-height:0;}
+h1.logo img{height:clamp(34px,6vw,54px);width:auto;display:block;filter:drop-shadow(0 3px 4px rgba(30,58,138,0.15));}
+.ico{height:1.25em;width:auto;vertical-align:-0.28em;}
+#btnMic .ico{height:24px;vertical-align:middle;}
+.big-btn{border:0 solid transparent;border-image:url('ui/guzik-rozowy.webp') 48% 21% fill / 50% 26px / 0 stretch;background:none;box-shadow:none;color:#8a1c4c;text-shadow:0 1px 0 rgba(255,255,255,0.55);padding:15px 26px;}
+.big-btn small{color:#9d3a63;}
+.big-btn.blue{border-image-source:url('ui/guzik-niebieski.webp');background:none;box-shadow:none;color:#1e3a8a;}
+.big-btn.blue small{color:#2f4fa3;}
+.big-btn.gray{border-image:none;}
+.result-stars span{width:1em;height:1em;color:transparent!important;text-shadow:none!important;background:url('ui/gwiazdka-pusta.webp') center/contain no-repeat;margin:0 2px;}
+.result-stars span.on{background-image:url('ui/gwiazdka.webp');filter:drop-shadow(0 5px 8px rgba(245,179,1,0.45));}
+.node .stars span{display:inline-block;width:15px;height:15px;color:transparent;background:url('ui/gwiazdka.webp') center/contain no-repeat;}
+.node .stars span.off{background-image:url('ui/gwiazdka-pusta.webp');color:transparent;}
+.mnode .ms i{display:inline-block;width:1.25em;height:1.25em;color:transparent!important;background:url('ui/gwiazdka-pusta.webp') center/contain no-repeat;filter:drop-shadow(0 1px 1px rgba(0,0,0,0.3));}
+.mnode .ms i.on{background-image:url('ui/gwiazdka.webp');}
+.mnode .mc img.lk{width:62%;height:62%;object-fit:contain;filter:drop-shadow(0 1px 1px rgba(0,0,0,0.25));}
+.mnode.locked .mc{background:rgba(226,232,240,0.92);}
+.node .circle img.lk{width:58%;height:58%;object-fit:contain;}
+.node .circle img.nt{width:50%;height:50%;object-fit:contain;margin-top:-8px;filter:drop-shadow(0 1px 1px rgba(0,0,0,0.25)) brightness(1.6);}
+.bonus h3 .ico{height:1.5em;}
+.msign{background:none;box-shadow:none;border:0 solid transparent;border-image:url('ui/tabliczka.webp') 32% 20% 30% fill / 14px 16px / 0 stretch;padding:12px 16px 12px;color:#5b3a17;}
+.msign small{color:#7a5530;}
+/* klawisze 3D: obrazek klawisza, a podświetlenia jako półprzezroczysta nakładka */
+.wkey{background:none;box-shadow:none;border:0 solid transparent;border-image:url('ui/klawisz-bialy.webp') 9% 18% 12% fill / 12px 14px 16px / 0 stretch;}
+.wkey::after{content:'';position:absolute;inset:3px 4px 10px;border-radius:14px;pointer-events:none;transition:background 0.12s;}
+.wkey.down{background:none;box-shadow:none;}
+.wkey.down::after{background:rgba(99,125,255,0.18);}
+.wkey.hint{background:none;}
+.wkey.hint::after{background:rgba(255,213,74,0.45);}
+.wkey.good{background:none;}
+.wkey.good::after{background:rgba(34,197,94,0.35);}
+.wkey.bad{background:none;}
+.wkey.bad::after{background:rgba(239,68,68,0.32);}
+.bkey{background:none;box-shadow:none;border:0 solid transparent;border-image:url('ui/klawisz-czarny.webp') 9% 18% 12% fill / 8px 8px 10px / 0 stretch;}
+/* skrzydełka 3D */
+.flyer .wing::before{background-image:url('ui/skrzydlo.webp')!important;}
+/* konfetti 3D przy trzech gwiazdkach i nowych przyjaciołach */
+.unlock-burst img.kf{position:absolute;left:50%;top:32%;width:min(90%,420px);transform:translate(-50%,-50%) scale(0.3);opacity:0;animation:kfPop 1.6s ease-out forwards;}
+@keyframes kfPop{0%{opacity:0;transform:translate(-50%,-50%) scale(0.3) rotate(-10deg);}25%{opacity:1;transform:translate(-50%,-50%) scale(1.05) rotate(0);}100%{opacity:0;transform:translate(-50%,-40%) scale(1.2) rotate(6deg);}}
 </style>
 </head>
 <body>
@@ -394,9 +435,9 @@ img{user-select:none;-webkit-user-drag:none;}
 <section id="home">
   <header class="topbar">
     <a class="tb-btn" href="/#gry">← <span class="hide-sm">Strona główna</span></a>
-    <h1>Squishy <span>Przygoda</span></h1>
+    <h1 class="logo"><img src="ui/logo.webp" alt="Squishy Przygoda"></h1>
     <div class="tb-right">
-      <span class="starcount" title="Zebrane gwiazdki">⭐ <b id="starTotal">0</b></span>
+      <span class="starcount" title="Zebrane gwiazdki"><img class="ico" src="ui/gwiazdka.webp" alt="⭐"> <b id="starTotal">0</b></span>
       <button class="tb-btn icon" id="btnSettings" title="Ustawienia" aria-label="Ustawienia">⚙️</button>
     </div>
   </header>
@@ -429,7 +470,7 @@ img{user-select:none;-webkit-user-drag:none;}
     <div class="pt"><div id="playTitle"></div><div id="playSub"></div></div>
     <div class="tb-right">
       <div class="micbox hidden" id="micBox" title="Mikrofon słucha"><span>🎤</span><span id="micNote">—</span><div class="vu"><i id="micVu"></i></div></div>
-      <button class="tb-btn icon" id="btnMic" title="Graj na pianinie (mikrofon)" aria-label="Mikrofon">🎤</button>
+      <button class="tb-btn icon" id="btnMic" title="Graj na pianinie (mikrofon)" aria-label="Mikrofon"><img class="ico" src="ui/mikrofon.webp" alt="🎤"></button>
     </div>
   </header>
   <div class="progress"><i id="progBar"></i></div>
