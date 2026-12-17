@@ -105,6 +105,9 @@ const SqMic = (() => {
   const SENS = { low: 0.03, mid: 0.012, high: 0.005 };
   let an = null, stream = null, buf = null, fbuf = null, sr = 48000, running = false;
   let onNote = null, onLevel = null, minWin = [], lastOnset = 0, pending = null;
+  // śledzenie wysokości: nowa nuta zagrana, gdy poprzednia jeszcze brzmi, nie daje dużego skoku głośności —
+  // wtedy łapiemy ją po zmianie wysokości (stabilnej przez kilka klatek) połączonej z choćby małym wzrostem głośności
+  let trk = { pc: null, n: 0 }, lastPc = null, lastReport = 0, lastRise = 0, hist = [], quietSince = 0;
   const api = { sens: 'mid', mutedUntil: 0, active: () => running };
 
   function yin(x) {
@@ -158,16 +161,30 @@ const SqMic = (() => {
     minWin.push(rms); if (minWin.length > 8) minWin.shift();
     if (now < api.mutedUntil || SqVoice.speaking() || (typeof SqBabble !== 'undefined' && SqBabble.speaking())) { pending = null; return; }
     const mn = Math.min.apply(null, minWin);
-    if (!pending && rms > thr && rms > mn * 1.6 + thr * 0.3 && now - lastOnset > 200) {
+    hist.push(rms); if (hist.length > 14) hist.shift();
+    const before = hist.length > 4 ? Math.min.apply(null, hist.slice(0, -3)) : rms;
+    if (rms > before * 1.12 + thr * 0.05) lastRise = now;
+    if (rms < thr * 0.6) { if (!quietSince) quietSince = now; else if (now - quietSince > 250) lastPc = null; } else quietSince = 0;
+    if (!pending && rms > thr && rms > mn * 1.35 + thr * 0.3 && now - lastOnset > 180) {
       lastOnset = now; pending = { t: now, votes: {} };
     }
-    if (!pending) return;
+    if (!pending) {
+      if (rms > thr * 0.8) {
+        const pc = pcOf(yin(w));
+        if (pc && pc === trk.pc) trk.n++; else trk = { pc, n: pc ? 1 : 0 };
+        if (trk.pc && trk.n >= 4 && trk.pc !== lastPc && now - lastRise < 260 && now - lastReport > 150) {
+          lastPc = trk.pc; lastReport = now; lastOnset = now;
+          if (onNote) onNote({ pc: trk.pc, set: present() });
+        }
+      } else trk = { pc: null, n: 0 };
+      return;
+    }
     const age = now - pending.t;
     if (age > 30) {
       const pc = pcOf(yin(w));
       if (pc) {
         pending.votes[pc] = (pending.votes[pc] || 0) + 1;
-        if (pending.votes[pc] >= 3) { const set = present(); pending = null; if (onNote) onNote({ pc, set }); return; }
+        if (pending.votes[pc] >= 3) { const set = present(); pending = null; lastPc = pc; lastReport = now; trk = { pc, n: 3 }; if (onNote) onNote({ pc, set }); return; }
       }
     }
     // akord (dwa dźwięki naraz) często nie ma jednej wysokości — wtedy zgłaszamy same dźwięki z widma
@@ -176,7 +193,7 @@ const SqMic = (() => {
       let best = null, bv = 0;
       for (const [k, v] of Object.entries(pending.votes)) if (v > bv) { bv = v; best = k; }
       pending = null;
-      if (best && bv >= 2 && onNote) onNote({ pc: best, set: present() });
+      if (best && bv >= 2) { lastPc = best; lastReport = now; if (onNote) onNote({ pc: best, set: present() }); }
     }
   }
   api.start = async (noteCb, levelCb) => {
@@ -192,7 +209,7 @@ const SqMic = (() => {
     an = c.createAnalyser(); an.fftSize = 8192; an.smoothingTimeConstant = 0;
     src.connect(an);
     buf = new Float32Array(an.fftSize); fbuf = new Float32Array(an.frequencyBinCount);
-    running = true; minWin = []; pending = null;
+    running = true; minWin = []; pending = null; hist = []; trk = { pc: null, n: 0 }; lastPc = null;
     requestAnimationFrame(loop);
     return true;
   };
