@@ -74,7 +74,8 @@ const MG = (() => {
     const x = cx + side * g.W * (1 - u) * 0.6;
     const y0 = yTop + (yBot - yTop) * u;
     const a = u < 0.55 ? u / 0.55 : (u - 0.55) / 0.45;
-    const hgt = (u < 0.55 ? 0.13 : 0.1) * g.H * 4 * a * (1 - a);
+    const aa = Math.max(0, a);
+    const hgt = (u < 0.55 ? 0.13 : 0.1) * g.H * 4 * aa * (1 - aa);
     const size = g.H * (0.045 + 0.05 * u);
     return { x, y: y0 - hgt, gy: y0, size };
   }
@@ -97,7 +98,17 @@ const MG = (() => {
     } else if (b.state === 'out') {
       u = 1 - (G.t - b.t0) / (b.tEnd - b.t0);
       ring.style.opacity = 0;
-      if (u <= 0) { G.ball = null; G.wait = 0.05; return; }
+      if (b.final) {                                  // ostatnia piłeczka: przeciwnik jej nie odbija — punkt dla nas!
+        if (u <= 0.05 && !b.passed) {
+          b.passed = true;
+          const im = $('#pOpp img'); if (im) im.src = poseImg(b.n, 'ups');
+          $('#pOpp').classList.add('missed');
+          popText(g.W / 2, g.H * 0.3, 'Punkt dla ciebie!', 'good');
+          SqAudio.sparkle();
+        }
+        if (u <= -0.45) { G.ball = null; G.wait = 0.9; return; }
+        ball.style.opacity = String(Math.min(1, Math.max(0, 1 + u / 0.45)));
+      } else if (u <= 0) { G.ball = null; G.wait = 0.05; return; }
     } else {                                          // upadek po pudle
       const k = (G.t - b.t0) / 0.7;
       ball.style.transform = 'translate(-50%,-50%) translate(0,' + (k * g.H * 0.3) + 'px)';
@@ -107,7 +118,8 @@ const MG = (() => {
     }
     if (b.state === 'in' && u > 1) u = 1 + (u - 1) * 0.3;
     const p = pongPos(Math.min(1.08, u), g, b.side);
-    ball.style.opacity = 1; ball.style.left = p.x + 'px'; ball.style.top = p.y + 'px';
+    if (!(b.final && u < 0)) ball.style.opacity = 1;
+    ball.style.left = p.x + 'px'; ball.style.top = p.y + 'px';
     ball.style.width = ball.style.height = p.size + 'px'; ball.style.fontSize = (p.size * 0.5) + 'px';
     ball.style.transform = 'translate(-50%,-50%)';
     sh.style.opacity = 0.35; sh.style.left = p.x + 'px'; sh.style.top = p.gy + 'px'; sh.style.width = (p.size * 0.9) + 'px';
@@ -127,7 +139,7 @@ const MG = (() => {
     popText(g.W / 2, g.H * 0.66, perfect ? 'Super!' : 'Dobrze!', perfect ? 'good' : 'ok');
     $('#pPad').classList.remove('swing'); void $('#pPad').offsetWidth; $('#pPad').classList.add('swing');
     setTimeout(() => SqAudio.pop(), 20);
-    b.state = 'out'; b.t0 = G.t; b.tEnd = G.t + G.period * 0.45;
+    b.state = 'out'; b.t0 = G.t; b.tEnd = G.t + G.period * 0.45; b.final = G.served >= G.total;
     G.period = Math.max(1.35, G.period * 0.975);
     if (G.hits % 5 === 0) kibicSay(rnd(['Ale odbicia!', 'Mistrz ping-ponga!', 'Super seria!']));
     pongScore();
