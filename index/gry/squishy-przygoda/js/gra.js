@@ -145,6 +145,26 @@ function mapPoints(n0, n1, n2) {
 }
 function renderMap(kc, cur) {
   const box = $('#advMap'); if (!box) return;
+  // Śpiąca Góra (pseudo-3D, js/gora.js); dopóki się nie wczyta albo gdy brak WebGL — płaska mapa
+  if (window.SqGora) {
+    window.SqGora.show(box, {
+      cur, kibicImg: kc.img,
+      stations: STATIONS.map(s => {
+        const un = stUnlocked(s.idx), stars = ST.stars[s.id] || 0;
+        return { idx: s.idx, ch: s.ch, stars: un ? stars : 0, state: !un ? 'lock' : s.idx === cur ? 'cur' : stars ? 'done' : 'open',
+          label: s.game ? SQ_GAMES[s.game].icon : s.fly ? SQ_FLY_LEVELS[s.fly].icon : String(s.ex) };
+      }),
+      onPick: (i, x, y) => {
+        const a = document.createElement('div'); a.style.cssText = 'position:fixed;left:' + x + 'px;top:' + (y - 20) + 'px;width:1px;height:1px';
+        document.body.appendChild(a); setTimeout(() => a.remove(), 50);
+        if (!stUnlocked(i)) { SqAudio.oops(); bubble(a, 'Najpierw ukończ poprzednie zadanko!', 1800, { tag: 'node' }); return; }
+        bubble(a, esc(stTitle(STATIONS[i])), 900, { tag: 'node' });
+        SqAudio.pop(); openStation(i);
+      },
+    });
+    return;
+  }
+  window.SqMapPending = () => { window.SqMapPending = null; renderMap(kc, cur); };
   const byCh = SQ_CHAPTERS.map((_, ci) => STATIONS.filter(s => s.ch === ci));
   const pts = mapPoints(byCh[0].length, byCh[1].length, byCh[2].length);
   let h = '<div class="amap" style="background-image:url(' + SQ_MAP.img + ')">';
