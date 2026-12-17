@@ -259,7 +259,8 @@ const MG = (() => {
   }
 
   /* ───────── PALETKA ─────────
-     Melodia z karty to kolejka zwierzątek. Piłeczka spada na paletkę w równym rytmie;
+     Melodia z karty to kolejka zwierzątek. Piłeczka lata na boki: od ściany po lewej do paletki
+     po prawej i z powrotem, w równym rytmie;
      przy każdym odbiciu trzeba zagrać kolejne zwierzątko. Długa nuta = piłeczka leci 2 razy dłużej.
      Brak/zły dźwięk w czasie → piłeczka spada i podrzucamy ją jeszcze raz od tego samego miejsca. */
   const WIN = 0.24;
@@ -267,6 +268,7 @@ const MG = (() => {
     const ex = SQ_EX[s.ex - 1];
     const toks = parseEx(ex).flat(2).map(t => ({ notes: t.notes, long: t.long }));
     stage.innerHTML = '<div class="mg-scene pad-scene" style="background:' + SQ_CHAPTERS[s.ch].bg + '"><div class="pad-queue" id="padQ"></div>' +
+      '<div class="pad-floor"></div><div class="pad-wall" id="padW"></div>' +
       '<div class="pad-ball" id="padBall"></div><div class="pad-shadow" id="padSh"></div><div class="pad-racket" id="padR"><i></i></div>' +
       '<div class="pad-count" id="padCnt"></div><div class="mg-score" id="padScore"></div></div>';
     const P = [1.05, 0.95, 0.85][ex.level - 1] || 1;
@@ -285,28 +287,31 @@ const MG = (() => {
     prog(G.k / G.toks.length);
     $('#padScore').innerHTML = '🏸 <b>' + G.k + '</b> / ' + G.toks.length + (G.drops ? ' · upadki: ' + G.drops : '');
   }
-  // podrzucenie: piłeczka spada z góry i ląduje na paletce za `lead` s (+ odliczanie w rytmie)
+  // podanie: piłeczka czeka przy ścianie (odliczanie w rytmie), potem leci do paletki
   function padServe(lead) {
     const beats = 3;
-    G.flightFrom = G.t + Math.max(lead, 2 * G.P);   // początek spadania z góry (najpierw odliczanie)
+    G.flightFrom = G.t + Math.max(lead, 2 * G.P);   // start od ściany (najpierw odliczanie)
     G.flightTo = G.flightFrom + G.P;    // lądowanie = pierwsze uderzenie
     G.apex = 1; G.serve = true; G.dropping = false; G.ok = false; G.hitSet = new Set();
     G.countIn = [];
     for (let i = 0; i < beats; i++) G.countIn.push(G.flightTo - (beats - i) * G.P);
     G.countShown = -1;
   }
-  function padY(g) {
-    const top = g.H * 0.16, bot = g.H * 0.78 - 31;     // piłeczka dotyka górnej okładziny paletki
-    if (G.dropping) { const k = (G.t - G.dropT) / 0.7; return { y: bot + k * k * g.H * 0.35, a: Math.max(0, 1 - k) }; }
+  // pozycja piłeczki: ściana po lewej (xw) ↔ paletka po prawej (xp), łuk nad linią yc
+  function padPos(g) {
+    const r = 31, xw = g.W * 0.1 + r, xp = g.W * 0.86 - 12 - r, yc = g.H * 0.64;
+    const h = g.H * (G.apex > 1.2 ? 0.16 : 0.1);
+    if (G.dropping) { const k = (G.t - G.dropT) / 0.7; return { x: xp - k * 40, y: yc + k * k * g.H * 0.45, a: Math.max(0, 1 - k), h: 1 }; }
     if (G.serve) {
-      if (G.t < G.flightFrom) return { y: top - g.H * 0.05, a: 0.9 };
-      const u = Math.min(1.3, (G.t - G.flightFrom) / (G.flightTo - G.flightFrom));
-      return { y: top + (bot - top) * u * u, a: 1 };
+      if (G.t < G.flightFrom) return { x: xw, y: yc, a: 0.95, h: 0 };
+      const u = Math.min(1.2, (G.t - G.flightFrom) / (G.flightTo - G.flightFrom));
+      return { x: xw + (xp - xw) * u, y: yc - h * 4 * Math.min(1, u) * (1 - Math.min(1, u)), a: 1, h: u };
     }
-    const u = (G.t - G.flightFrom) / (G.flightTo - G.flightFrom);
-    const h = (bot - top) * Math.min(1, 0.55 * G.apex);
-    const uu = Math.min(1.15, u);
-    return { y: bot - h * 4 * uu * (1 - uu), a: 1 };
+    const u = Math.min(1.15, (G.t - G.flightFrom) / (G.flightTo - G.flightFrom));
+    if (u >= 1) return { x: xp + (u - 1) * 60, y: yc, a: 1, h: 0 };
+    const back = u >= 0.5, a = back ? 2 * u - 1 : 2 * u;
+    if (back && !G.wallHit) { G.wallHit = true; const w = $('#padW'); w.classList.remove('hit'); void w.offsetWidth; w.classList.add('hit'); }
+    return { x: back ? xw + (xp - xw) * a : xp - (xp - xw) * a, y: yc - h * 4 * a * (1 - a), a: 1, h: a };
   }
   function padStep() {
     const g = geo();
@@ -318,12 +323,13 @@ const MG = (() => {
     // odbicie w chwili lądowania (gdy zagrano wcześniej) albo upadek po oknie trafienia
     if (!G.dropping && G.ok && G.t >= G.flightTo) padBounce();
     else if (!G.dropping && G.t > G.flightTo + WIN) padDrop();
-    const p = padY(g);
+    const p = padPos(g);
     const ball = $('#padBall'), sh = $('#padSh');
-    ball.style.top = p.y + 'px'; ball.style.opacity = p.a;
-    const near = Math.max(0, 1 - Math.abs(G.flightTo - G.t) / 0.6);
-    sh.style.opacity = G.dropping ? 0 : 0.15 + 0.5 * near;
-    sh.style.transform = 'translate(-50%,-50%) scale(' + (0.5 + 0.6 * near) + ')';
+    ball.style.left = p.x + 'px'; ball.style.top = p.y + 'px'; ball.style.opacity = p.a;
+    const lift = (g.H * 0.64 - p.y) / (g.H * 0.16);
+    sh.style.left = p.x + 'px';
+    sh.style.opacity = G.dropping ? 0 : String(0.4 - 0.25 * lift);
+    sh.style.transform = 'translate(-50%,-50%) scale(' + (1 - 0.4 * lift) + ')';
     if (G.dropping && G.t > G.dropT + 1.1) padServe(0.2);
   }
   function padPress(n, src, set) {
@@ -337,7 +343,7 @@ const MG = (() => {
       if (src === 'mic') return;                        // mikrofon: pomyłki-echa pomijamy
       flashKey(n, 'bad'); padDrop('wrong', n); return;
     }
-    if (dt < -WIN) { popText(g0().W * 0.68, g0().H * 0.55, 'Za wcześnie!', 'meh'); return; }
+    if (dt < -WIN) { popText(g0().W * 0.74, g0().H * 0.4, 'Za wcześnie!', 'meh'); return; }
     hits.forEach(x => G.hitSet.add(x));
     if (want.every(x => G.hitSet.has(x)) && !G.ok) {
       G.ok = true; G.okDt = dt;
@@ -348,7 +354,7 @@ const MG = (() => {
   function padBounce() {
     const tok = G.toks[G.k];
     const perfect = Math.abs(G.okDt) < 0.11;
-    popText(g0().W * 0.68, g0().H * 0.55, perfect ? 'Super!' : 'Dobrze!', perfect ? 'good' : 'ok');
+    popText(g0().W * 0.74, g0().H * 0.4, perfect ? 'Super!' : 'Dobrze!', perfect ? 'good' : 'ok');
     $('#padR').classList.remove('hit'); void $('#padR').offsetWidth; $('#padR').classList.add('hit');
     G.hits++; G.wrongRun = 0;
     const beats = tok.long ? 2 : 1;
@@ -357,7 +363,7 @@ const MG = (() => {
     if (G.k >= G.toks.length) { padQueue(); G.dropping = false; G.serve = false; G.flightFrom = G.t; G.flightTo = G.t + 99; setTimeout(padFinish, 600); return; }
     G.serve = false; G.ok = false; G.hitSet = new Set();
     G.flightFrom = Math.max(land, G.t - 0.02);
-    G.flightTo = land + beats * G.P;
+    G.flightTo = land + beats * G.P; G.wallHit = false;
     G.apex = beats === 2 ? 1.75 : 1;
     padQueue();
   }
