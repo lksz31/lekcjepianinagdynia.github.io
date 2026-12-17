@@ -45,14 +45,24 @@ const MG = (() => {
      Zwierzątko po drugiej stronie stołu odbija piłeczkę w jego kolorze.
      Trzeba nacisnąć jego klawisz, gdy piłeczka dolatuje do paletki (zamyka się kółko). */
   function startPong(s) {
-    stage.innerHTML = '<div class="mg-scene pong-scene"><div class="pong-table"><i class="net"></i><i class="mid"></i></div>' +
+    stage.innerHTML = '<div class="mg-scene pong-scene"><div class="pong-table" id="pTable"><img src="ui/stol.webp" alt=""></div>' +
       '<div class="pong-opp" id="pOpp"></div><div class="pong-pad" id="pPad"><i></i></div><div class="pong-ring" id="pRing"></div>' +
       '<div class="pong-shadow" id="pSh"></div><div class="pong-ball" id="pBall"></div><div class="mg-score" id="pScore"></div></div>';
     const total = [15, 18, 20][s.ch] || 15;
     Object.assign(G, { kind: 'pong', total, served: 0, hits: 0, miss: 0, perfect: 0, period: [2.7, 2.4, 2.1][s.ch] || 2.4, ball: null, wait: 1.2 });
     pongScore();
+    pongLayout();
     loop(pongStep);
   }
+  /* stół 3D: daleki brzeg przy przeciwniku (~20% wysokości), linia przy nas (83% obrazka) na wysokości paletki (80%) */
+  function pongLayout() {
+    const t = $('#pTable'); if (!t) return;
+    const g = geo();
+    let h = g.H * 0.61 / 0.83, w = h * 900 / 473;
+    if (w > g.W * 0.98) { w = g.W * 0.98; h = w * 473 / 900; }
+    t.style.width = w + 'px'; t.style.height = h + 'px'; t.style.top = (g.H * 0.8 - 0.83 * h) + 'px';
+  }
+  window.addEventListener('resize', () => { if (G && G.kind === 'pong') pongLayout(); });
   function pongScore() { $('#pScore').innerHTML = '🏓 <b>' + G.hits + '</b> / ' + G.total; prog((G.served - (G.ball && G.ball.state === 'in' ? 1 : 0)) / G.total); }
   function pongServe() {
     const n = rnd(G.notes.filter(x => !G.ball || x !== G.ball.n || G.notes.length === 1));
@@ -60,7 +70,8 @@ const MG = (() => {
     $('#pOpp').innerHTML = img(n, 'skacze') + '<span class="nl" style="background:' + c.color + '">' + n + '</span>';
     $('#pOpp').classList.remove('hit'); void $('#pOpp').offsetWidth; $('#pOpp').classList.add('hit');
     const ball = $('#pBall');
-    ball.style.background = 'radial-gradient(circle at 35% 30%, #fff 0 18%, ' + c.color + ' 55%)';
+    ball.style.background = 'url(ui/pilka.webp) center/contain no-repeat, ' + c.color;   // biała piłeczka 3D zabarwiona kolorem zwierzątka
+    ball.style.backgroundBlendMode = 'multiply';
     ball.textContent = n;
     const fly = G.period * 0.55;
     G.ball = { n, state: 'in', t0: G.t, tArr: G.t + fly, side: (Math.random() - 0.5) * 0.3 };
@@ -181,7 +192,7 @@ const MG = (() => {
     stage.innerHTML = '<div class="mg-scene jump-scene"><div class="jump-ground"></div>' +
       '<svg class="rope back" id="rBack"><path/></svg><div class="jump-hold l" id="jL"></div><div class="jump-hold r" id="jR"></div>' +
       '<div class="jump-kid" id="jKid"><div class="jk-body"></div><span class="nl"></span></div><div class="jump-spot" id="jSpot"></div>' +
-      '<svg class="rope front" id="rFront"><path/></svg><div class="mg-score" id="jScore"></div><div class="jump-lives" id="jLives"></div></div>';
+      '<svg class="rope front" id="rFront"><path/></svg><img class="rope-h" id="hL" src="ui/raczka.webp" alt=""><img class="rope-h r" id="hR" src="ui/raczka.webp" alt=""><div class="mg-score" id="jScore"></div><div class="jump-lives" id="jLives"></div></div>';
     ST.records = ST.records || {};
     Object.assign(G, { kind: 'jump', count: 0, lives: 3, period: [1.6, 1.45, 1.3][s.ch] || 1.5, phi: 0, jumper: 0, sinceSwap: 0,
       jumpAt: -9, pauseUntil: 99, record: ST.records[s.id] || 0, tripped: false, spin: 1.45, cd: [] });
@@ -266,6 +277,10 @@ const MG = (() => {
     $('#rFront path').setAttribute('d', d); $('#rBack path').setAttribute('d', d);
     $('#rFront').style.opacity = inFront ? 1 : 0; $('#rBack').style.opacity = inFront ? 0 : 1;
     $('#rFront path').style.strokeWidth = (4 + 3 * Math.max(0, -sn)) + 'px';
+    // rączki skakanki w łapkach kręcących — obracają się razem ze skakanką
+    const deg = G.phi * 180 / Math.PI;
+    $('#hL').style.transform = 'translate(' + (cx - hx) + 'px,' + hy + 'px) translate(-50%,-50%) rotate(' + (-deg) + 'deg)';
+    $('#hR').style.transform = 'translate(' + (cx + hx) + 'px,' + hy + 'px) translate(-50%,-50%) scaleX(-1) rotate(' + (-deg) + 'deg)';
     // skok
     const kid = $('#jKid');
     const jt = (G.t - G.jumpAt) / JUMP_DUR();
@@ -380,7 +395,9 @@ const MG = (() => {
   }
   // pozycja piłeczki: ściana po lewej (xw) ↔ paletka po prawej (xp), łuk nad linią yc
   function padPos(g) {
-    const r = 31, xw = g.W * 0.03 + Math.min(g.H * 0.22, 150) + r, xp = g.W * 0.86 - 12 - r, yc = g.H * 0.64;
+    const re = $('#padW'), rk = $('#padR');
+    const r = 31, xw = (re ? re.offsetLeft + re.offsetWidth * 0.86 : g.W * 0.2) + r;          // prawy brzeg ramki kołowrotka
+    const xp = (rk ? rk.offsetLeft - rk.offsetWidth / 2 + 3 : g.W * 0.86 - 12) - r, yc = g.H * 0.64;   // zielona okładzina paletki
     const h = g.H * (G.apex > 1.2 ? 0.16 : 0.1);
     if (G.dropping) { const k = (G.t - G.dropT) / 0.7; return { x: xp - k * 40, y: yc + k * k * g.H * 0.45, a: Math.max(0, 1 - k), h: 1 }; }
     if (G.serve) {
