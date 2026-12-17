@@ -189,11 +189,14 @@ img{user-select:none;-webkit-user-drag:none;}
 .fly-scene .flowers{position:absolute;left:0;right:0;bottom:0;height:60%;background-image:radial-gradient(circle,#fff 0 3px,transparent 4px),radial-gradient(circle,#ffd1e8 0 3px,transparent 4px);background-size:90px 70px,130px 90px;background-position:10px 20px,50px 5px;opacity:0.7;}
 .flyer{position:absolute;left:0;top:0;transform-origin:50% 100%;will-change:transform;pointer-events:none;}
 .flyer .fimg{width:100%;height:100%;object-fit:contain;display:block;position:relative;z-index:2;filter:drop-shadow(0 6px 6px rgba(0,0,0,0.2));}
-.flyer .wing{position:absolute;top:18%;width:42%;height:34%;background:radial-gradient(ellipse at 50% 60%,#ffffff 0 55%,#dff1ff 70%,rgba(255,255,255,0) 72%);border-radius:50%;z-index:1;opacity:0.95;}
-.flyer .wing.l{left:-18%;transform-origin:90% 60%;animation:flapL 0.32s ease-in-out infinite;}
-.flyer .wing.r{right:-18%;transform-origin:10% 60%;animation:flapR 0.32s ease-in-out infinite;}
-@keyframes flapL{0%,100%{transform:rotate(18deg) scaleY(1);}50%{transform:rotate(-22deg) scaleY(0.75);}}
-@keyframes flapR{0%,100%{transform:rotate(-18deg) scaleY(1);}50%{transform:rotate(22deg) scaleY(0.75);}}
+.flyer .wing{position:absolute;top:4%;width:62%;height:44%;z-index:1;pointer-events:none;}
+.flyer .wing::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%2070%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%271%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23ffffff%27/%3E%3Cstop%20offset%3D%270.6%27%20stop-color%3D%27%23f4f9ff%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23cfe6fb%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20d%3D%27M96%2030%20C82%206%2044%200%208%2012%20C15%2018%2011%2024%204%2030%20C15%2033%2013%2040%208%2047%20C21%2047%2023%2054%2021%2061%20C39%2057%2051%2055%2061%2052%20C77%2047%2089%2040%2096%2030%20Z%27%20fill%3D%27url%28%23g%29%27%20stroke%3D%27%23bcd7f2%27%20stroke-width%3D%272.2%27%20stroke-linejoin%3D%27round%27/%3E%3Cpath%20d%3D%27M88%2031%20C70%2022%2044%2022%2018%2030%20M86%2036%20C68%2033%2046%2036%2026%2046%20M80%2041%20C66%2042%2052%2047%2040%2055%27%20fill%3D%27none%27%20stroke%3D%27%23cfe2f6%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 3px 3px rgba(0,0,0,0.15));}
+/* lewe skrzydełko wychodzi w lewo, prawe to lustrzane odbicie; machają wokół „ramienia” */
+.flyer .wing.l{left:-40%;transform-origin:92% 55%;animation:flapL 0.3s ease-in-out infinite;}
+.flyer .wing.r{right:-40%;transform-origin:8% 55%;animation:flapR 0.3s ease-in-out infinite;}
+.flyer .wing.r::before{transform:scaleX(-1);}
+@keyframes flapL{0%,100%{transform:rotate(28deg) scaleY(1.05);}50%{transform:rotate(-30deg) scaleY(0.7);}}
+@keyframes flapR{0%,100%{transform:rotate(-28deg) scaleY(1.05);}50%{transform:rotate(30deg) scaleY(0.7);}}
 .flyer .badge{position:absolute;right:2%;bottom:4%;width:34%;aspect-ratio:1;border-radius:50%;color:white;font-weight:900;display:flex;align-items:center;justify-content:center;border:3px solid white;z-index:3;font-size:calc(var(--sz) * 0.2);}
 .flyer.shake .fimg{animation:wiggle 0.4s;}
 .flyer.sit .wing{display:none;}
