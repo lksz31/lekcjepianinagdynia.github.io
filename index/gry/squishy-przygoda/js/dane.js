@@ -57,12 +57,10 @@ const SQ_BONUS = [
     lines: ['Grrr… tylko żartuję! Jestem Tymek i kibicuję ci z całych sił!', 'Tygryski lubią szybkie melodie!', 'Pokaż mi, jak grasz — ja zamruczę do rytmu.'] },
   { voice: 'E', key: 'jurek',  name: 'Jurek',  kind: 'jeżyk',      stars: 18, pitch: 1.3,
     lines: ['Jestem Jurek. Mam kolce, ale jestem bardzo miły!', 'Jeżyki chodzą tup-tup-tup — zupełnie jak marsz zabawek.', 'Brawo, że ćwiczysz codziennie!'] },
-  { voice: 'D', key: 'bablo',  name: 'Bąbel',  kind: 'ślimaczek',  stars: 36, pitch: 1.2,
-    lines: ['Bul, bul! Jestem Bąbel. Wolno chodzę, ale szybko się uczę!', 'Powoli, a dokładnie — to mój sposób na muzykę.', 'Bul! To był dźwięk bąbelka.'] },
-  { voice: 'A', key: 'pasiak', name: 'Łatka',  kind: 'ślimaczek',  stars: 60, pitch: 1.4,
-    lines: ['Jestem Łatka! Mam łatki czarne jak czarne klawisze.', 'Czarne i białe — jak klawiatura pianina!', 'Ale pięknie grasz!'] },
-  { voice: 'C', key: 'smyk',   name: 'Smyk',   kind: 'smoczek',    stars: 90, pitch: 0.85,
-    lines: ['Jestem Smyk, mały smoczek! Zamiast ognia zieję muzyką!', 'Uff, ale gorąca melodia!', 'Mistrz Squishy w akcji — jestem z ciebie dumny!'] },
+  { voice: 'D', key: 'bablo',  name: 'Bąbel',  kind: 'foczka',     stars: 36, pitch: 1.2,
+    lines: ['Bul, bul! Jestem Bąbel, mała foczka. Macham płetwą do rytmu!', 'Foczki klaszczą płetwami — klap, klap, brawo!', 'Bul! To był dźwięk bąbelka.'] },
+  { voice: 'C', key: 'smyk',   name: 'Smyk',   kind: 'stegozaurek', stars: 70, pitch: 0.85,
+    lines: ['Jestem Smyk, mały stegozaurek! Mam płytki na grzbiecie jak klawisze!', 'Tup, tup — dinozaurowa melodia!', 'Mistrz Squishy w akcji — jestem z ciebie dumny!'] },
 ];
 
 const SQ_HIT_LINES = ['Juhu!', 'Hop!', 'Wiiii!', 'Udało się!', 'Brawo!', 'Super!', 'Hura!', 'Dziękuję!'];

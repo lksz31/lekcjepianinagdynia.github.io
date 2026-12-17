@@ -16,6 +16,8 @@ function load() {
       Object.assign(ST, d);
       ST.set = Object.assign({ sound: true, music: true, voice: true, voiceMode: 'zwierzaki', micSens: 'mid', teacher: false }, d.set || {});
       if (d.set && d.set.voice === false && !d.set.voiceMode) ST.set.voiceMode = 'cisza';
+      ST.chars = (ST.chars || []).filter(k => SQ_CHARS[k] || SQ_BONUS.some(b => b.key === k));   // usunięci przyjaciele znikają z zapisu
+      if (!ST.chars.includes(ST.kibic)) ST.kibic = 'C';
     }
   } catch (e) { /* brak dostępu do pamięci — gra działa bez zapisu */ }
   applySettings();
