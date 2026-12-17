@@ -325,12 +325,13 @@ img{user-select:none;-webkit-user-drag:none;}
 .pq.now{transform:scale(1.3);box-shadow:0 0 0 4px #ffd54a,0 8px 18px rgba(0,0,0,0.15);margin:0 10px;}
 .pq.done{opacity:0.35;transform:scale(0.85);}
 .pad-ball{position:absolute;left:50%;top:30%;width:44px;height:44px;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 35% 30%,#fff 0 22%,#fde047 45%,#f59e0b);box-shadow:0 4px 8px rgba(0,0,0,0.25);z-index:8;}
-.pad-racket{position:absolute;left:50%;top:78%;width:min(22vh,170px);height:min(9vh,64px);transform:translate(-50%,0);z-index:6;}
-.pad-racket i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(ellipse at 50% 35%,#86efac,#16a34a 70%);border:5px solid #166534;box-shadow:0 6px 12px rgba(0,0,0,0.22);}
-.pad-racket i::after{content:'';position:absolute;left:50%;top:90%;width:16%;height:110%;transform:translateX(-50%);background:linear-gradient(90deg,#b45309,#92400e);border-radius:8px;z-index:-1;}
+.pad-racket{position:absolute;left:50%;top:78%;width:min(26vh,190px);height:16px;transform:translate(-50%,0);z-index:6;}
+/* paletka widziana z boku: cienka okładzina na drewnie, rączka w bok */
+.pad-racket i{position:absolute;inset:0;border-radius:9px / 50%;background:linear-gradient(180deg,#4ade80 0 42%,#15803d 42% 58%,#e2b27a 58% 100%);box-shadow:0 7px 10px rgba(0,0,0,0.18);}
+.pad-racket i::after{content:'';position:absolute;left:96%;top:22%;width:34%;height:12px;background:linear-gradient(180deg,#c2854a,#92400e);border-radius:6px;transform-origin:0 50%;transform:rotate(24deg);}
 .pad-racket.hit{animation:racketHit 0.25s ease-out;}
-@keyframes racketHit{0%{transform:translate(-50%,0);}40%{transform:translate(-50%,-14%) scale(1.06,0.92);}100%{transform:translate(-50%,0);}}
-.pad-shadow{position:absolute;left:50%;top:calc(78% + min(4.5vh,32px));width:60px;height:20px;border-radius:50%;background:rgba(0,0,0,0.35);filter:blur(2px);transform:translate(-50%,-50%);z-index:7;opacity:0.2;}
+@keyframes racketHit{0%{transform:translate(-50%,0) rotate(0);}40%{transform:translate(-50%,-10px) rotate(-5deg);}100%{transform:translate(-50%,0) rotate(0);}}
+.pad-shadow{position:absolute;left:50%;top:78%;width:56px;height:10px;border-radius:50%;background:rgba(0,0,0,0.35);filter:blur(2px);transform:translate(-50%,-50%);z-index:7;opacity:0.2;}
 .pad-count{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);font-weight:900;font-size:clamp(3rem,12vh,6rem);color:var(--navy);opacity:0;z-index:20;pointer-events:none;}
 .pad-count.on{animation:countPop 0.7s ease-out;}
 @keyframes countPop{0%{opacity:0;transform:translate(-50%,-50%) scale(0.5);}25%{opacity:1;transform:translate(-50%,-50%) scale(1.15);}100%{opacity:0;transform:translate(-50%,-50%) scale(1);}}
