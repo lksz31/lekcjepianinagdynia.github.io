@@ -277,7 +277,7 @@ const MG = (() => {
   }
   function padQueue() {
     const q = $('#padQ'), k = G.k;
-    const from = Math.max(0, k - 2), to = Math.min(G.toks.length, from + 8);
+    const from = Math.max(0, k - 1), to = Math.min(G.toks.length, from + 4);
     q.innerHTML = G.toks.slice(from, to).map((t, j) => {
       const i = from + j, st = i < k ? ' done' : i === k ? ' now' : '';
       return '<div class="pq' + st + (t.long ? ' long' : '') + '">' + t.notes.map(n => '<div class="pqi">' + img(n) + '<span class="nl" style="background:' + ch(n).color + '">' + n + '</span></div>').join('') + '</div>';
@@ -296,7 +296,7 @@ const MG = (() => {
     G.countShown = -1;
   }
   function padY(g) {
-    const top = g.H * 0.2, bot = g.H * 0.78 - 21;     // piłeczka dotyka górnej okładziny paletki
+    const top = g.H * 0.16, bot = g.H * 0.78 - 31;     // piłeczka dotyka górnej okładziny paletki
     if (G.dropping) { const k = (G.t - G.dropT) / 0.7; return { y: bot + k * k * g.H * 0.35, a: Math.max(0, 1 - k) }; }
     if (G.serve) {
       if (G.t < G.flightFrom) return { y: top - g.H * 0.05, a: 0.9 };
@@ -337,7 +337,7 @@ const MG = (() => {
       if (src === 'mic') return;                        // mikrofon: pomyłki-echa pomijamy
       flashKey(n, 'bad'); padDrop('wrong', n); return;
     }
-    if (dt < -WIN) { popText(g0().W / 2, g0().H * 0.6, 'Za wcześnie!', 'meh'); return; }
+    if (dt < -WIN) { popText(g0().W * 0.68, g0().H * 0.55, 'Za wcześnie!', 'meh'); return; }
     hits.forEach(x => G.hitSet.add(x));
     if (want.every(x => G.hitSet.has(x)) && !G.ok) {
       G.ok = true; G.okDt = dt;
@@ -348,7 +348,7 @@ const MG = (() => {
   function padBounce() {
     const tok = G.toks[G.k];
     const perfect = Math.abs(G.okDt) < 0.11;
-    popText(g0().W / 2, g0().H * 0.62, perfect ? 'Super!' : 'Dobrze!', perfect ? 'good' : 'ok');
+    popText(g0().W * 0.68, g0().H * 0.55, perfect ? 'Super!' : 'Dobrze!', perfect ? 'good' : 'ok');
     $('#padR').classList.remove('hit'); void $('#padR').offsetWidth; $('#padR').classList.add('hit');
     G.hits++; G.wrongRun = 0;
     const beats = tok.long ? 2 : 1;
