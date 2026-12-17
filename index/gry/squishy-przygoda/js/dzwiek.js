@@ -417,68 +417,123 @@ const SqChords = (() => {
   return api;
 })();
 
-/* ══ Instrumenty do minigier: gitara (szarpana struna, Karplus-Strong) i harfa ══
+/* ══ Instrumenty do minigier: miękka gitara (szarpana struna, Karplus-Strong), miękka harfa i tło (pad) ══
    Muzyka minigier gra W RYTMIE GRY — nuty planujemy na chwile zdarzeń (odbicie, skakanka na dole),
-   więc zawsze zgadza się z tym, co dzieje się na ekranie. Nie gra przy mikrofonie (SqAudio.quiet). */
+   więc zawsze zgadza się z tym, co dzieje się na ekranie. Pod spodem cicho brzmi tło (pad) z bieżącym akordem.
+   Po udanym odbiciu gracza harfa i gitara grają unisono arpeggio albo ozdobnik.
+   Nie gra przy mikrofonie (SqAudio.quiet). */
 const SqInst = (() => {
   const api = { enabled: true };
-  let bus = null;
+  let bus = null, padBus = null, padVoices = [], padKey = '';
   const cache = new Map();
   const mf = m => 440 * Math.pow(2, (m - 69) / 12);
   function ready() {
     if (!api.enabled || !SqAudio.enabled || SqAudio.quiet) return null;
     const c = SqAudio.ac(); if (!c) return null;
     if (!bus) {
-      bus = c.createGain(); bus.gain.value = 0.9;
-      const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 4200;
+      bus = c.createGain(); bus.gain.value = 0.85;
+      const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2600; lp.Q.value = 0.4;
       bus.connect(lp); lp.connect(c.destination);
+      padBus = c.createGain(); padBus.gain.value = 1;
+      const plp = c.createBiquadFilter(); plp.type = 'lowpass'; plp.frequency.value = 1100;
+      padBus.connect(plp); plp.connect(c.destination);
     }
     return c;
   }
-  // struna gitary: bufor z algorytmu Karplusa-Stronga (liczony raz dla każdej wysokości)
+  // miękka struna nylonowa: wygładzony szum na start i ciemniejsze tłumienie
   function stringBuf(c, midi) {
     const key = midi + ':' + c.sampleRate;
     if (cache.has(key)) return cache.get(key);
-    const sr = c.sampleRate, f = mf(midi), N = Math.max(2, Math.round(sr / f)), len = Math.round(sr * 2.2);
+    const sr = c.sampleRate, f = mf(midi), N = Math.max(2, Math.round(sr / f)), len = Math.round(sr * 2.4);
     const buf = c.createBuffer(1, len, sr), d = buf.getChannelData(0), line = new Float32Array(N);
     for (let i = 0; i < N; i++) line[i] = Math.random() * 2 - 1;
+    for (let pass = 0; pass < 3; pass++) for (let i = 1; i < N; i++) line[i] = 0.5 * (line[i] + line[i - 1]);   // miękkie szarpnięcie (palcem, nie kostką)
+    let mean = 0; for (let i = 0; i < N; i++) mean += line[i]; mean /= N;
+    for (let i = 0; i < N; i++) line[i] -= mean;
     let p = 0, prev = 0;
-    const damp = 0.996 - Math.max(0, midi - 60) * 0.0004;
+    const damp = 0.9975 - Math.max(0, midi - 60) * 0.0004;
     for (let i = 0; i < len; i++) {
       const cur = line[p];
-      const nx = damp * 0.5 * (cur + prev);
+      const nx = damp * (0.42 * cur + 0.58 * prev);       // ciemniejszy filtr pętli = cieplejsza barwa
       prev = cur; line[p] = nx; d[i] = cur; p = (p + 1) % N;
     }
+    let mx = 0; for (let i = 0; i < Math.min(len, 4000); i++) mx = Math.max(mx, Math.abs(d[i]));
+    if (mx > 0) for (let i = 0; i < len; i++) d[i] /= mx;
     cache.set(key, buf);
     return buf;
   }
-  api.guitar = (midi, when = 0, vol = 0.18) => {
+  api.guitar = (midi, when = 0, vol = 0.12) => {
     const c = ready(); if (!c) return;
     const t = c.currentTime + Math.max(0, when);
     const s = c.createBufferSource(); s.buffer = stringBuf(c, midi);
-    const g = c.createGain(); g.gain.value = vol;
-    s.connect(g); g.connect(bus); s.start(t); s.stop(t + 2.2);
+    const g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + 0.008);
+    const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1800 + (midi - 48) * 20;
+    s.connect(lp); lp.connect(g); g.connect(bus); s.start(t); s.stop(t + 2.4);
   };
-  // akord na gitarze: brzdąknięcie w dół (od basu) albo w górę
-  api.strum = (midis, when = 0, vol = 0.16, up = false) => {
+  // akord na gitarze: miękkie brzdąknięcie w dół (od basu) albo w górę
+  api.strum = (midis, when = 0, vol = 0.1, up = false) => {
     const list = up ? midis.slice().reverse() : midis;
-    list.forEach((m, i) => api.guitar(m, when + i * 0.018, vol * (i === 0 && !up ? 1.15 : 1)));
+    list.forEach((m, i) => api.guitar(m, when + i * 0.028, vol * (i === 0 && !up ? 1.1 : 0.9)));
   };
-  // harfa: czysty ton z lekkimi alikwotami, szybki atak i długie wybrzmienie
-  api.harp = (midi, when = 0, vol = 0.12) => {
+  // miękka harfa: prawie czysty sinus, łagodny atak, długie wybrzmienie
+  api.harp = (midi, when = 0, vol = 0.09) => {
     const c = ready(); if (!c) return;
     const t = c.currentTime + Math.max(0, when), f = mf(midi);
     const g = c.createGain();
-    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + 0.006);
-    g.gain.exponentialRampToValueAtTime(vol * 0.35, t + 0.25);
-    g.gain.exponentialRampToValueAtTime(0.0004, t + 2.2);
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + 0.014);
+    g.gain.exponentialRampToValueAtTime(vol * 0.45, t + 0.35);
+    g.gain.exponentialRampToValueAtTime(0.0004, t + 2.6);
     g.connect(bus);
-    [[1, 1], [2, 0.28], [3, 0.08]].forEach(([h, a]) => {
+    [[1, 1], [2, 0.14], [3, 0.03]].forEach(([h, a]) => {
       const o = c.createOscillator(); o.type = 'sine'; o.frequency.value = f * h;
       const og = c.createGain(); og.gain.value = a; o.connect(og); og.connect(g);
-      o.start(t); o.stop(t + 2.3);
+      o.start(t); o.stop(t + 2.7);
     });
   };
+  // harfa + gitara unisono
+  const duo = (m, when, vol) => { api.harp(m, when, vol); api.guitar(m, when, vol * 1.1); };
+  /* ozdobnik po udanym odbiciu: arpeggio w górę / w dół, obiegnik albo mordent na najwyższym dźwięku akordu.
+     tones: dźwięki akordu (MIDI) w średnim rejestrze; step: długość „szesnastki” w sekundach */
+  api.flourish = (tones, when = 0, step = 0.075, vol = 0.07) => {
+    if (!ready() || !tones || !tones.length) return;
+    const tt = tones.slice().sort((a, b) => a - b).map(m => { while (m < 60) m += 12; while (m > 79) m -= 12; return m; })
+      .filter((m, i, a) => a.indexOf(m) === i).sort((a, b) => a - b);
+    const top = tt[tt.length - 1];
+    const scale = [0, 2, 4, 5, 7, 9, 11];
+    const nb = (m, dir) => { for (let k = 1; k <= 2; k++) { const x = m + dir * k; if (scale.includes(((x % 12) + 12) % 12)) return x; } return m + dir; };
+    const kinds = ['up', 'down', 'turn', 'mordent'];
+    const kind = kinds[Math.floor(Math.random() * kinds.length)];
+    let seq;
+    if (kind === 'up') seq = tt.slice(-4).concat([tt[0] + 12]);
+    else if (kind === 'down') seq = [tt[0] + 12].concat(tt.slice(-4).reverse());
+    else if (kind === 'turn') seq = [nb(top, 1), top, nb(top, -1), top];
+    else seq = [top, nb(top, 1), top];
+    seq.forEach((m, i) => duo(m, when + i * step * (kind === 'mordent' && i < 2 ? 0.6 : 1), vol * (i === seq.length - 1 ? 1.15 : 1)));
+  };
+  // tło: cichy, ciepły akord trzymany aż do następnej zmiany (płynne przejście)
+  api.pad = (midis) => {
+    const c = ready(); if (!c || !midis || !midis.length) return;
+    const key = midis.join(',');
+    if (key === padKey) return;
+    padKey = key;
+    const t = c.currentTime;
+    padVoices.forEach(v => { v.g.gain.cancelScheduledValues(t); v.g.gain.setValueAtTime(v.g.gain.value, t); v.g.gain.linearRampToValueAtTime(0.0001, t + 0.9); v.o.forEach(o => o.stop(t + 1)); });
+    padVoices = midis.map((m, i) => {
+      const g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(i === 0 ? 0.035 : 0.022, t + 0.8);
+      g.connect(padBus);
+      const o = [0, 4].map(det => { const x = c.createOscillator(); x.type = det ? 'triangle' : 'sine'; x.frequency.value = mf(m); x.detune.value = det; x.connect(g); x.start(t); return x; });
+      return { g, o };
+    });
+  };
+  api.padStop = (sec = 0.8) => {
+    padKey = '';
+    const c = SqAudio.ac(); if (!c) { padVoices = []; return; }
+    const t = c.currentTime;
+    padVoices.forEach(v => { v.g.gain.cancelScheduledValues(t); v.g.gain.setValueAtTime(v.g.gain.value, t); v.g.gain.linearRampToValueAtTime(0.0001, t + sec); v.o.forEach(o => o.stop(t + sec + 0.1)); });
+    padVoices = [];
+  };
+  // pad z akordu gitarowego/harfowego: bas o oktawę wyżej + trzy środkowe dźwięki
+  api.padChord = name => { const h = api.CH[name]; if (h) api.pad([h.harp[0] + 12, h.harp[2], h.harp[3], h.harp[4]]); };
   // gotowe akordy (MIDI): gitara w pozycji otwartej, harfa szeroko
   api.CH = {
     C:  { gtr: [48, 52, 55, 60, 64], harp: [36, 48, 55, 60, 64, 67, 72] },

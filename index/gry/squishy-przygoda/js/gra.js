@@ -415,7 +415,7 @@ function startPlay(i, useMic) {
 function stopPlay() {
   cancelAnimationFrame(rafId);
   if (G) G.done = true;
-  SqMic.stop(); SqAudio.quiet = false; stopTalk(); SqChords.stop();
+  SqMic.stop(); SqAudio.quiet = false; stopTalk(); SqChords.stop(); SqInst.padStop(0.4);
   $('#micBox').classList.add('hidden'); $('#btnMic').classList.remove('on');
   clearBubbles();
   G = null;
@@ -505,7 +505,7 @@ async function setMic(on) {
   }
   g.useMic = true;
   // przy mikrofonie gra nie wydaje dźwięków nut, żeby sama siebie nie „usłyszała”
-  SqAudio.quiet = true;
+  SqAudio.quiet = true; SqInst.padStop(0.3);
   $('#micBox').classList.remove('hidden'); $('#btnMic').classList.add('on');
   kibicSay('Słucham! Graj na pianinie 🎹', 2200);
 }
@@ -892,7 +892,7 @@ function finishStation(stars, stats) {
   G.done = true;
   cancelAnimationFrame(rafId);
   SqMic.stop(); SqAudio.quiet = false;
-  SqMusic.stop(); if (G.kind === 'strip' && !G.useMic) SqChords.resolve(); else SqChords.stop();
+  SqMusic.stop(); if (G.kind === 'strip' && !G.useMic) SqChords.resolve(); else SqChords.stop(); SqInst.padStop(1.2);
   $('#micBox').classList.add('hidden'); $('#btnMic').classList.remove('on');
   if (!s.practice) { const prev = ST.stars[s.id] || 0; if (stars > prev) ST.stars[s.id] = stars; }
   save();

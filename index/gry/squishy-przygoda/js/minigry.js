@@ -65,10 +65,11 @@ const MG = (() => {
     const fly = G.period * 0.55;
     G.ball = { n, state: 'in', t0: G.t, tArr: G.t + fly, side: (Math.random() - 0.5) * 0.3 };
     // gitara: przeciwnik odbija = brzdąknięcie, odbicie od stołu = bas
-    const chd = SqInst.CH[SqInst.PROG[(G.rally = (G.rally || 0) + 1) % SqInst.PROG.length]];
+    const cname = SqInst.PROG[(G.rally = (G.rally || 0) + 1) % SqInst.PROG.length], chd = SqInst.CH[cname];
     G.chd = chd;
-    SqInst.strum(chd.gtr, 0, 0.15);
-    SqInst.guitar(chd.gtr[0] - 12 < 40 ? chd.gtr[0] : chd.gtr[0] - 12, fly * 0.55, 0.2);
+    SqInst.padChord(cname);                                  // tło: akord trwa przez całą wymianę
+    SqInst.strum(chd.gtr, 0, 0.07);                          // przeciwnik odbija: miękkie brzdąknięcie
+    SqInst.guitar(chd.gtr[0], fly * 0.55, 0.09);              // odbicie od stołu: bas
     G.served++;
     SqAudio.pop();
     pongScore();
@@ -144,7 +145,7 @@ const MG = (() => {
     popText(g.W / 2, g.H * 0.66, perfect ? 'Super!' : 'Dobrze!', perfect ? 'good' : 'ok');
     $('#pPad').classList.remove('swing'); void $('#pPad').offsetWidth; $('#pPad').classList.add('swing');
     setTimeout(() => SqAudio.pop(), 20);
-    if (G.chd) SqInst.strum(G.chd.gtr.slice(1), 0.03, 0.11, true);      // nasze odbicie = brzdąknięcie w górę
+    if (G.chd) SqInst.flourish(G.chd.harp.slice(2, 6), 0.02, Math.min(0.09, G.period / 16));   // nasze odbicie: harfa + gitara unisono
     b.state = 'out'; b.t0 = G.t; b.tEnd = G.t + G.period * 0.45; b.final = G.served >= G.total;
     G.period = Math.max(1.35, G.period * 0.975);
     if (G.hits % 5 === 0) kibicSay(rnd(['Ale odbicia!', 'Mistrz ping-ponga!', 'Super seria!']));
@@ -173,21 +174,33 @@ const MG = (() => {
   }
 
   /* ───────── SKAKANKA ─────────
-     Dwa zwierzątka kręcą skakanką, trzecie skacze. Klawisz skaczącego trzeba nacisnąć
-     tuż PRZED tym, jak skakanka dotknie ziemi. Co 8 skoków skacze ktoś inny. 3 szanse, gra na rekord. */
+     Dwa zwierzątka kręcą skakanką, trzecie skacze. Na starcie skakanka leży na ziemi za skaczącym;
+     po odliczaniu 3-2-1 „Hop!” zatacza koło (w górę, nad głową, w dół przed nim) — i gdy wraca na ziemię,
+     trzeba nacisnąć klawisz skaczącego. Pierwsze obroty są wolniejsze, potem skakanka nabiera tempa. Co 8 skoków skacze ktoś inny. 3 szanse, gra na rekord. */
   function startJump(s) {
     stage.innerHTML = '<div class="mg-scene jump-scene"><div class="jump-ground"></div>' +
       '<svg class="rope back" id="rBack"><path/></svg><div class="jump-hold l" id="jL"></div><div class="jump-hold r" id="jR"></div>' +
       '<div class="jump-kid" id="jKid"><div class="jk-body"></div><span class="nl"></span></div><div class="jump-spot" id="jSpot"></div>' +
       '<svg class="rope front" id="rFront"><path/></svg><div class="mg-score" id="jScore"></div><div class="jump-lives" id="jLives"></div></div>';
     ST.records = ST.records || {};
-    Object.assign(G, { kind: 'jump', count: 0, lives: 3, period: [1.6, 1.45, 1.3][s.ch] || 1.5, phi: Math.PI, jumper: 0, sinceSwap: 0,
-      jumpAt: -9, pauseUntil: 1.2, record: ST.records[s.id] || 0, tripped: false });
+    Object.assign(G, { kind: 'jump', count: 0, lives: 3, period: [1.6, 1.45, 1.3][s.ch] || 1.5, phi: 0, jumper: 0, sinceSwap: 0,
+      jumpAt: -9, pauseUntil: 99, record: ST.records[s.id] || 0, tripped: false, spin: 1.45, cd: [] });
     setJumper(0, true);
+    ropeRestart(3, 0.9);
     jumpScore();
     loop(jumpStep);
   }
   function jumpKey() { return G.notes[G.jumper % G.notes.length]; }
+  /* skakanka kładzie się na ziemi; odliczanie, a na „Hop!” rusza (najpierw wolniej) */
+  function ropeRestart(from, delay) {
+    G.phi = 0; G.spin = 1.45;
+    const step = 0.6, t0 = G.t + (delay || 0.4);
+    G.cd = [];
+    for (let i = 0; i < from; i++) G.cd.push({ t: t0 + i * step, txt: String(from - i) });
+    G.cd.push({ t: t0 + from * step, txt: 'Hop!', go: true });
+    G.pauseUntil = t0 + from * step;
+    SqInst.padChord('C');
+  }
   function setJumper(i, first) {
     G.jumper = i;
     const n = jumpKey(), others = G.notes.filter(x => x !== n);
@@ -196,7 +209,7 @@ const MG = (() => {
     $('#jKid .jk-body').innerHTML = img(n);
     const nl = $('#jKid .nl'); nl.textContent = n; nl.style.background = ch(n).color;
     if (!first) {
-      G.pauseUntil = G.t + 1.6; G.phi = Math.PI;
+      ropeRestart(2, 0.9);
       bubble($('#jKid'), 'Teraz skacze ' + esc(ch(n).name) + '! Klawisz <b>' + n + '</b>', 1800, { tag: 'jump' });
     } else setTimeout(() => { if (G && G.kind === 'jump') bubble($('#jKid'), 'Skaczę ja — ' + esc(ch(n).name) + '! Klawisz <b>' + n + '</b>', 1800, { tag: 'jump' }); }, 300);
   }
@@ -209,16 +222,27 @@ const MG = (() => {
   function airborne(t) { return t > G.jumpAt + 0.03 && t < G.jumpAt + JUMP_DUR() - 0.02; }
   function jumpStep(dt) {
     const g = geo();
+    // odliczanie przed startem skakanki
+    G.cd.forEach(c => {
+      if (!c.shown && G.t >= c.t) {
+        c.shown = true;
+        popText(g.W / 2, g.H * 0.32, c.txt, 'cd' + (c.go ? ' good' : ''));
+        SqInst.harp(c.go ? 79 : 72, 0, 0.08);
+      }
+    });
     if (G.t >= G.pauseUntil && !G.tripped) {
       const before = G.phi;
-      G.phi += 2 * Math.PI * dt / G.period;
+      G.phi += 2 * Math.PI * dt / (G.period * G.spin);
       // skakanka przeszła przez dół (φ = 2πk)
       if (Math.floor(before / (2 * Math.PI)) !== Math.floor(G.phi / (2 * Math.PI))) {
         // harfa: bas, gdy skakanka uderza o ziemię, i rozłożony akord przez cały obrót
         G.turns = (G.turns || 0) + 1;
-        const hc = SqInst.CH[SqInst.PROG[Math.floor(G.turns / 2) % SqInst.PROG.length]].harp;
-        SqInst.harp(hc[0], 0, 0.16);
-        [hc[3], hc[4], hc[5]].forEach((m, i) => SqInst.harp(m, G.period * (i + 1) / 4, 0.09));
+        const cname = SqInst.PROG[Math.floor(G.turns / 2) % SqInst.PROG.length], hc = SqInst.CH[cname].harp;
+        SqInst.padChord(cname);
+        const per = G.period * G.spin;
+        SqInst.harp(hc[0] + 12, 0, 0.1);
+        [hc[3], hc[4], hc[5]].forEach((m, i) => SqInst.harp(m, per * (i + 1) / 4, 0.06));
+        G.spin = Math.max(1, G.spin - 0.25);                  // skakanka nabiera tempa
         if (airborne(G.t)) {
           G.count++; G.sinceSwap++;
           G.period = Math.max(0.72, G.period * 0.985);
@@ -236,20 +260,20 @@ const MG = (() => {
     const mid = hy + (ground - hy) * c;
     const cy = 2 * mid - hy;
     const d = 'M' + (cx - hx) + ',' + hy + ' Q' + cx + ',' + cy + ' ' + (cx + hx) + ',' + hy;
-    const front = c > -0.05 && Math.sin(G.phi) >= -1;
-    const inFront = Math.cos(G.phi) > 0;
+    // φ = 0: skakanka leży na ziemi ZA skaczącym; rośnie w górę za plecami, nad głową (π)
+    // i opada PRZED nim, aż uderzy o ziemię (2π) — wtedy trzeba skoczyć
+    const sn = Math.sin(G.phi), inFront = sn < -0.02;
     $('#rFront path').setAttribute('d', d); $('#rBack path').setAttribute('d', d);
     $('#rFront').style.opacity = inFront ? 1 : 0; $('#rBack').style.opacity = inFront ? 0 : 1;
-    $('#rFront path').style.strokeWidth = (3 + 3 * Math.max(0, c)) + 'px';
+    $('#rFront path').style.strokeWidth = (4 + 3 * Math.max(0, -sn)) + 'px';
     // skok
     const kid = $('#jKid');
     const jt = (G.t - G.jumpAt) / JUMP_DUR();
     const lift = jt >= 0 && jt <= 1 ? Math.sin(Math.PI * jt) * g.H * 0.16 : 0;
     kid.style.transform = 'translate(-50%,0) translateY(' + (-lift) + 'px)' + (G.tripped ? ' rotate(-12deg)' : '');
     // podpowiedź: plamka pod nogami świeci, gdy trzeba skakać
-    const toBottom = ((2 * Math.PI - (G.phi % (2 * Math.PI))) % (2 * Math.PI)) / (2 * Math.PI) * G.period;
+    const toBottom = ((2 * Math.PI - (G.phi % (2 * Math.PI))) % (2 * Math.PI)) / (2 * Math.PI) * G.period * G.spin;
     $('#jSpot').style.opacity = G.t >= G.pauseUntil && !G.tripped && toBottom < 0.45 ? String(1 - toBottom / 0.45 * 0.6) : '0.15';
-    void front;
   }
   function jumpPress(n, src) {
     if (G.tripped) return;
@@ -273,8 +297,9 @@ const MG = (() => {
     setTimeout(() => {
       if (!G || G.kind !== 'jump' || G.done) return;
       if (G.lives <= 0) { jumpFinish(); return; }
-      G.tripped = false; G.phi = Math.PI; G.pauseUntil = G.t + 0.9;
+      G.tripped = false;
       G.period = Math.min(G.period * 1.08, [1.6, 1.45, 1.3][G.st.ch] || 1.5);   // po potknięciu odrobinę wolniej
+      ropeRestart(2, 0.2);
     }, 1300);
   }
   function jumpFinish() {
@@ -418,8 +443,9 @@ const MG = (() => {
     // harfa: akord pod zagraną nutą (z planu harmonii), rozłożony na czas lotu piłeczki
     const hp = G.hplan && G.hplan[G.k];
     if (hp) {
-      SqInst.harp(hp.bass, 0, 0.15);
-      hp.up.forEach((m, i) => SqInst.harp(m, (i + 1) * beats * G.P / (hp.up.length + 1), 0.08));
+      SqInst.pad([hp.bass].concat(hp.up));                     // tło: akord z planu harmonii
+      SqInst.harp(hp.bass, 0, 0.08);
+      SqInst.flourish(hp.up, 0.02, Math.min(0.09, G.P / 8));   // ozdobnik harfy i gitary po odbiciu
     }
     G.k++;
     if (G.k >= G.toks.length) { padQueue(); G.dropping = false; G.serve = false; G.flightFrom = G.t; G.flightTo = G.t + 99; setTimeout(padFinish, 600); return; }
