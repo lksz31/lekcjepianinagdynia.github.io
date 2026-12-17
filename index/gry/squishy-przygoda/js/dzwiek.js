@@ -517,14 +517,15 @@ const SqInst = (() => {
     if (key === padKey) return;
     padKey = key;
     const t = c.currentTime;
-    padVoices.forEach(v => { v.g.gain.cancelScheduledValues(t); v.g.gain.setValueAtTime(v.g.gain.value, t); v.g.gain.linearRampToValueAtTime(0.0001, t + 0.9); v.o.forEach(o => o.stop(t + 1)); });
+    padVoices.forEach(v => { v.g.gain.cancelScheduledValues(t); v.g.gain.setValueAtTime(v.g.gain.value, t); v.g.gain.linearRampToValueAtTime(0.0001, t + 1.4); v.o.forEach(o => o.stop(t + 1.5)); });
     padVoices = midis.map((m, i) => {
-      const g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(i === 0 ? 0.035 : 0.022, t + 0.8);
+      const g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(i === 0 ? 0.024 : 0.015, t + 1.4);   // cicho i z wolnym wejściem
       g.connect(padBus);
       const o = [0, 4].map(det => { const x = c.createOscillator(); x.type = det ? 'triangle' : 'sine'; x.frequency.value = mf(m); x.detune.value = det; x.connect(g); x.start(t); return x; });
       return { g, o };
     });
   };
+  api.padOn = () => padVoices.length > 0;
   api.padStop = (sec = 0.8) => {
     padKey = '';
     const c = SqAudio.ac(); if (!c) { padVoices = []; return; }

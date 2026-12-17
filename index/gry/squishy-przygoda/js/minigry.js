@@ -59,7 +59,8 @@ const MG = (() => {
     const t = $('#pTable'); if (!t) return;
     const g = geo();
     let h = g.H * 0.61 / 0.83, w = h * 900 / 473;
-    if (w > g.W * 0.98) { w = g.W * 0.98; h = w * 473 / 900; }
+    if (w > g.W * 0.92) { w = g.W * 0.92; h = w * 473 / 900; }          // cały stół zawsze widoczny, z marginesem po bokach
+    if (t._w === g.W && t._h === g.H) return; t._w = g.W; t._h = g.H;
     t.style.width = w + 'px'; t.style.height = h + 'px'; t.style.top = (g.H * 0.8 - 0.83 * h) + 'px';
   }
   window.addEventListener('resize', () => { if (G && G.kind === 'pong') pongLayout(); });
@@ -97,6 +98,7 @@ const MG = (() => {
     return { x, y: y0 - hgt, gy: y0, size };
   }
   function pongStep(dt) {
+    pongLayout();                                   // tani: przelicza tylko, gdy zmienił się rozmiar sceny
     const g = geo(), b = G.ball, ball = $('#pBall'), ring = $('#pRing'), sh = $('#pSh');
     if (!b) {
       G.wait -= dt;
@@ -190,9 +192,10 @@ const MG = (() => {
      trzeba nacisnąć klawisz skaczącego. Pierwsze obroty są wolniejsze, potem skakanka nabiera tempa. Co 8 skoków skacze ktoś inny. 3 szanse, gra na rekord. */
   function startJump(s) {
     stage.innerHTML = '<div class="mg-scene jump-scene"><div class="jump-ground"></div>' +
-      '<svg class="rope back" id="rBack"><path/></svg><div class="jump-hold l" id="jL"></div><div class="jump-hold r" id="jR"></div>' +
+      '<canvas class="rope back" id="rBack"></canvas><div class="jump-hold l" id="jL"></div><div class="jump-hold r" id="jR"></div>' +
+      '<img class="rope-h" id="hL" src="ui/raczka.webp" alt=""><img class="rope-h r" id="hR" src="ui/raczka.webp" alt="">' +
       '<div class="jump-kid" id="jKid"><div class="jk-body"></div><span class="nl"></span></div><div class="jump-spot" id="jSpot"></div>' +
-      '<svg class="rope front" id="rFront"><path/></svg><img class="rope-h" id="hL" src="ui/raczka.webp" alt=""><img class="rope-h r" id="hR" src="ui/raczka.webp" alt=""><div class="mg-score" id="jScore"></div><div class="jump-lives" id="jLives"></div></div>';
+      '<canvas class="rope front" id="rFront"></canvas><div class="mg-score" id="jScore"></div><div class="jump-lives" id="jLives"></div></div>';
     ST.records = ST.records || {};
     Object.assign(G, { kind: 'jump', count: 0, lives: 3, period: [1.6, 1.45, 1.3][s.ch] || 1.5, phi: 0, jumper: 0, sinceSwap: 0,
       jumpAt: -9, pauseUntil: 99, record: ST.records[s.id] || 0, tripped: false, spin: 1.45, cd: [] });
@@ -200,6 +203,83 @@ const MG = (() => {
     ropeRestart(3, 0.9);
     jumpScore();
     loop(jumpStep);
+  }
+  /* w którą stronę patrzy zwierzątko na obrazku (L = w lewo, R = w prawo) */
+  const FACE = { C: 'L', D: 'L', E: 'R', F: 'L', G: 'L', A: 'L', H: 'L' };
+  /* pleciony sznurek: tekstura rysowana raz (jaśniejsza góra, cień u dołu, skośne sploty) */
+  let ropeTexC = null;
+  function ropeTex() {
+    if (ropeTexC) return ropeTexC;
+    const c = document.createElement('canvas'); c.width = 240; c.height = 24;
+    const x = c.getContext('2d');
+    const gr = x.createLinearGradient(0, 0, 0, 24);
+    gr.addColorStop(0, '#ffc29c'); gr.addColorStop(0.3, '#f59563'); gr.addColorStop(0.75, '#d9693a'); gr.addColorStop(1, '#a94a22');
+    x.fillStyle = gr; x.fillRect(0, 0, 240, 24);
+    for (let i = -24; i < 264; i += 8) {               // sploty: skośne „ziarenka” jak w prawdziwej skakance
+      x.save(); x.translate(i, 12); x.rotate(-0.75);
+      const eg = x.createLinearGradient(0, -6, 0, 6);
+      eg.addColorStop(0, 'rgba(255,220,195,0.55)'); eg.addColorStop(0.5, 'rgba(255,255,255,0)'); eg.addColorStop(1, 'rgba(120,45,15,0.45)');
+      x.fillStyle = eg; x.beginPath(); x.ellipse(0, 0, 9, 3.6, 0, 0, Math.PI * 2); x.fill(); x.restore();
+    }
+    const sh = x.createLinearGradient(0, 0, 0, 24);
+    sh.addColorStop(0, 'rgba(255,255,255,0.25)'); sh.addColorStop(0.25, 'rgba(255,255,255,0)'); sh.addColorStop(0.8, 'rgba(0,0,0,0)'); sh.addColorStop(1, 'rgba(80,25,5,0.35)');
+    x.fillStyle = sh; x.fillRect(0, 0, 240, 24);
+    ropeTexC = c; return c;
+  }
+  /* sznurek wzdłuż krzywej: krótkie odcinki tekstury obrócone wzdłuż linii */
+  function paintRope(cv, W, H, p0, pc, p1, w, on) {
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+    const x = cv.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, W, H);
+    if (!on) return;
+    const tex = ropeTex(), N = 64, k = 24 / w;           // k: pikseli tekstury na piksel ekranu
+    const P = t => [(1 - t) * (1 - t) * p0[0] + 2 * t * (1 - t) * pc[0] + t * t * p1[0], (1 - t) * (1 - t) * p0[1] + 2 * t * (1 - t) * pc[1] + t * t * p1[1]];
+    // miękki cień pod sznurkiem
+    x.strokeStyle = 'rgba(90,40,10,0.18)'; x.lineWidth = w + 2; x.lineCap = 'round';
+    x.beginPath(); x.moveTo(p0[0], p0[1] + 1.5); x.quadraticCurveTo(pc[0], pc[1] + 1.5, p1[0], p1[1] + 1.5); x.stroke();
+    let dist = 0, a = P(0);
+    for (let i = 1; i <= N; i++) {
+      const b = P(i / N), dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy);
+      if (len > 0.01) {
+        let sx = (dist * k) % 200;                        // tekstura powtarza się co 200 px (wielokrotność splotu)
+        const sw = Math.min(40, Math.max(1, (len + 1) * k));
+        x.save(); x.translate(a[0], a[1]); x.rotate(Math.atan2(dy, dx));
+        x.drawImage(tex, sx, 0, sw, 24, -0.5, -w / 2, len + 1, w);
+        x.restore();
+      }
+      dist += len; a = b;
+    }
+  }
+  /* rączka w łapce kręcącego: łapka zatacza małe kółko, rączka przechyla się za sznurkiem;
+     zwraca punkt, z którego wychodzi sznurek */
+  function placeHandle(el, paw, side, size, phi) {
+    const c = Math.cos(phi), s = Math.sin(phi);
+    const r = size * 0.16;
+    const px = paw[0] + side * r * 0.25 * s, py = paw[1] + r * c;           // kółko łapki (widziane z przodu: głównie góra–dół)
+    const th = (-38 + 30 * c) * Math.PI / 180;                              // kąt rączki: przy ziemi bardziej poziomo, na górze stromo
+    const cx = px + side * Math.cos(th) * size * 0.3, cy = py + Math.sin(th) * size * 0.3;
+    el.style.width = size + 'px';
+    el.style.transform = 'translate(' + cx + 'px,' + cy + 'px) translate(-50%,-50%)' + (side < 0 ? ' scaleX(-1)' : '') + ' rotate(' + ((th * 180 / Math.PI) + 43) + 'deg)';
+    return [px + side * Math.cos(th) * size * 0.9, py + Math.sin(th) * size * 0.9];
+  }
+  function drawRope(g) {
+    const stR = stage.getBoundingClientRect();
+    const L = $('#jL').getBoundingClientRect(), R = $('#jR').getBoundingClientRect(), K = $('#jKid').getBoundingClientRect();
+    const hs = Math.max(34, L.height * 0.34);                                // rączka proporcjonalna do zwierzątka
+    // łapki: wewnętrzna strona kręcącego, mniej więcej w połowie wysokości
+    const pawL = [L.left - stR.left + L.width * 0.7, L.top - stR.top + L.height * 0.58];
+    const pawR = [R.left - stR.left + R.width * 0.3, R.top - stR.top + R.height * 0.58];
+    const aL = placeHandle($('#hL'), pawL, 1, hs, G.phi), aR = placeHandle($('#hR'), pawR, -1, hs, G.phi);
+    const ground = K.bottom - stR.top + 4, top = K.top - stR.top - K.height * 0.25;
+    const hy = (aL[1] + aR[1]) / 2, c = Math.cos(G.phi);
+    // φ = 0: skakanka leży na ziemi ZA skaczącym; rośnie w górę za plecami, nad głową (π)
+    // i opada PRZED nim, aż uderzy o ziemię (2π) — wtedy trzeba skoczyć
+    const mid = c > 0 ? hy + c * (ground - hy) : hy + c * (hy - top);
+    const pc = [(aL[0] + aR[0]) / 2, 2 * mid - hy];
+    const sn = Math.sin(G.phi), inFront = sn < -0.02;
+    const w = Math.max(5, Math.min(12, g.H * 0.012));
+    paintRope($('#rBack'), g.W, g.H, aL, pc, aR, w * 0.9, !inFront);
+    paintRope($('#rFront'), g.W, g.H, aL, pc, aR, w * (1 + 0.45 * Math.max(0, -sn)), inFront);
   }
   function jumpKey() { return G.notes[G.jumper % G.notes.length]; }
   /* skakanka kładzie się na ziemi; odliczanie, a na „Hop!” rusza (najpierw wolniej) */
@@ -210,18 +290,26 @@ const MG = (() => {
     for (let i = 0; i < from; i++) G.cd.push({ t: t0 + i * step, txt: String(from - i) });
     G.cd.push({ t: t0 + from * step, txt: 'Hop!', go: true });
     G.pauseUntil = t0 + from * step;
-    SqInst.padChord('C');
+    if (!SqInst.padOn()) SqInst.padChord('C');            // tło gra dalej — bez nowego, głośnego wejścia akordu
   }
   function setJumper(i, first) {
     G.jumper = i;
     const n = jumpKey(), others = G.notes.filter(x => x !== n);
     const l = others.length ? others[(i) % others.length] : n, r = others.length ? others[(i + 1) % others.length] : n;
     $('#jL').innerHTML = img(l); $('#jR').innerHTML = img(r);
+    // kręcący patrzą do środka (na skaczącego)
+    const fl = $('#jL img'), fr = $('#jR img');
+    if (fl) fl.style.transform = FACE[l] === 'R' ? '' : 'scaleX(-1)';
+    if (fr) fr.style.transform = FACE[r] === 'R' ? 'scaleX(-1)' : '';
     $('#jKid .jk-body').innerHTML = img(n);
     const nl = $('#jKid .nl'); nl.textContent = n; nl.style.background = ch(n).color;
     if (!first) {
       ropeRestart(2, 0.9);
-      bubble($('#jKid'), 'Teraz skacze ' + esc(ch(n).name) + '! Klawisz <b>' + n + '</b>', 1800, { tag: 'jump' });
+      const refill = G.lives < 3;
+      G.lives = 3;                                           // nowy skoczek = znowu trzy serduszka
+      jumpScore();
+      if (refill) { const lv = $('#jLives'); lv.classList.remove('refill'); void lv.offsetWidth; lv.classList.add('refill'); }
+      bubble($('#jKid'), 'Teraz skacze ' + esc(ch(n).name) + '! Klawisz <b>' + n + '</b>' + (refill ? '<br><small>Serduszka odnowione ❤❤❤</small>' : ''), 1900, { tag: 'jump' });
     } else setTimeout(() => { if (G && G.kind === 'jump') bubble($('#jKid'), 'Skaczę ja — ' + esc(ch(n).name) + '! Klawisz <b>' + n + '</b>', 1800, { tag: 'jump' }); }, 300);
   }
   function jumpScore() {
@@ -266,21 +354,7 @@ const MG = (() => {
       }
     }
     // rysowanie
-    const ground = g.H * 0.86, hy = g.H * 0.58, cx = g.W / 2, hx = g.W * 0.25;
-    const c = Math.cos(G.phi);
-    const mid = hy + (ground - hy) * c;
-    const cy = 2 * mid - hy;
-    const d = 'M' + (cx - hx) + ',' + hy + ' Q' + cx + ',' + cy + ' ' + (cx + hx) + ',' + hy;
-    // φ = 0: skakanka leży na ziemi ZA skaczącym; rośnie w górę za plecami, nad głową (π)
-    // i opada PRZED nim, aż uderzy o ziemię (2π) — wtedy trzeba skoczyć
-    const sn = Math.sin(G.phi), inFront = sn < -0.02;
-    $('#rFront path').setAttribute('d', d); $('#rBack path').setAttribute('d', d);
-    $('#rFront').style.opacity = inFront ? 1 : 0; $('#rBack').style.opacity = inFront ? 0 : 1;
-    $('#rFront path').style.strokeWidth = (4 + 3 * Math.max(0, -sn)) + 'px';
-    // rączki skakanki w łapkach kręcących — obracają się razem ze skakanką
-    const deg = G.phi * 180 / Math.PI;
-    $('#hL').style.transform = 'translate(' + (cx - hx) + 'px,' + hy + 'px) translate(-50%,-50%) rotate(' + (-deg) + 'deg)';
-    $('#hR').style.transform = 'translate(' + (cx + hx) + 'px,' + hy + 'px) translate(-50%,-50%) scaleX(-1) rotate(' + (-deg) + 'deg)';
+    drawRope(g);
     // skok
     const kid = $('#jKid');
     const jt = (G.t - G.jumpAt) / JUMP_DUR();
