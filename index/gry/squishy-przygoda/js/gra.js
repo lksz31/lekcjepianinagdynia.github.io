@@ -154,7 +154,7 @@ function renderMap(kc, cur) {
       const icon = s.game ? SQ_GAMES[s.game].icon : s.fly ? SQ_FLY_LEVELS[s.fly].icon : '<b>' + s.ex + '</b>';
       h += '<button class="mnode' + (s.fly ? ' fly' : '') + (s.game ? ' game' : '') + (un ? '' : ' locked') + (stars ? ' done' : '') + (s.idx === cur ? ' current' : '') + '" data-i="' + s.idx + '" style="left:' + x + '%;top:' + y + '%" title="' + esc(stTitle(s)) + '">' +
         (s.idx === cur ? '<img class="here" src="' + kc.img + '" alt="">' : '') +
-        '<span class="mc">' + (un ? icon : '🔒') + '</span>' +
+        '<span class="mc">' + (un ? icon : '<img class="lk" src="ui/klodka.webp" alt="🔒">') + '</span>' +
         (un ? '<span class="ms">' + [1, 2, 3].map(n => '<i class="' + (n <= stars ? 'on' : '') + '">★</i>').join('') + '</span>' : '') + '</button>';
     });
   });
@@ -232,6 +232,7 @@ function confetti(card) {
     p.style.animationDelay = (Math.random() * 0.2) + 's';
     box.appendChild(p);
   }
+  const kf = document.createElement('img'); kf.className = 'kf'; kf.src = 'ui/konfetti.webp'; kf.alt = ''; box.appendChild(kf);
   card.appendChild(box);
   SqAudio.sparkle();
 }
@@ -284,10 +285,10 @@ function renderHome() {
     h += '<div class="nodes">';
     STATIONS.filter(s => s.ch === ci).forEach(s => {
       const un = stUnlocked(s.idx), stars = ST.stars[s.id] || 0;
-      const icon = s.game ? SQ_GAMES[s.game].icon : s.fly ? SQ_FLY_LEVELS[s.fly].icon : '🎵<small>' + s.ex + '</small>';
+      const icon = s.game ? SQ_GAMES[s.game].icon : s.fly ? SQ_FLY_LEVELS[s.fly].icon : '<img class="nt" src="ui/nutka.webp" alt="🎵"><small>' + s.ex + '</small>';
       h += '<button class="node' + (s.fly ? ' fly' : '') + (s.game ? ' game' : '') + (un ? '' : ' locked') + (s.idx === cur ? ' current' : '') + '" data-i="' + s.idx + '">' +
         (s.idx === cur ? '<img class="here" src="' + kc.img + '" alt="">' : '') +
-        '<span class="circle">' + (un ? icon : '🔒') + '</span>' +
+        '<span class="circle">' + (un ? icon : '<img class="lk" src="ui/klodka.webp" alt="🔒">') + '</span>' +
         '<span class="stars">' + [1, 2, 3].map(n => '<span class="' + (n <= stars ? '' : 'off') + '">★</span>').join('') + '</span>' +
         '<span class="lbl">' + esc(stTitle(s)) + '</span></button>';
     });
@@ -303,7 +304,7 @@ function renderHome() {
   });
   // przyjaciele bonusowi
   const tot = totalStars();
-  $('#bonus').innerHTML = '<h3>🎁 Przyjaciele za gwiazdki</h3><div class="bonus-list">' + SQ_BONUS.map(b => {
+  $('#bonus').innerHTML = '<h3><img class="ico" src="ui/prezent.webp" alt="🎁"> Przyjaciele za gwiazdki</h3><div class="bonus-list">' + SQ_BONUS.map(b => {
     const un = hasChar(b.key);
     return '<button class="bonus-item' + (un ? '' : ' locked') + '" data-k="' + b.key + '"><img src="zwierzatka/' + b.key + '.webp" alt="">' +
       (un ? esc(b.name) : '⭐ ' + Math.min(tot, b.stars) + '/' + b.stars) + '</button>';
