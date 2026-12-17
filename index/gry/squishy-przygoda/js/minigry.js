@@ -296,7 +296,7 @@ const MG = (() => {
     G.countShown = -1;
   }
   function padY(g) {
-    const top = g.H * 0.2, bot = g.H * 0.78;
+    const top = g.H * 0.2, bot = g.H * 0.78 - 21;     // piłeczka dotyka górnej okładziny paletki
     if (G.dropping) { const k = (G.t - G.dropT) / 0.7; return { y: bot + k * k * g.H * 0.35, a: Math.max(0, 1 - k) }; }
     if (G.serve) {
       if (G.t < G.flightFrom) return { y: top - g.H * 0.05, a: 0.9 };
