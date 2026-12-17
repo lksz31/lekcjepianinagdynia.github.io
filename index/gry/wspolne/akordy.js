@@ -47,7 +47,7 @@
     }
     return pool[Math.floor(Math.random() * pool.length)];
   }
-  const FADE_IN = 2.6, FADE_OUT = 3.4;                                  // długie, miękkie przejścia między akordami
+  const FADE_IN = 0.9, FADE_OUT = 1.2;                                  // krótkie, ale miękkie przejścia między akordami
   function stopVoices(sec) {
     const c = ctx; if (!c) return;
     voices.forEach(v => fadeOut(v, sec));
@@ -111,13 +111,13 @@
     if (note === 'B') note = 'H';
     if (!PC.hasOwnProperty(note)) return;
     const since = performance.now() - lastChange;
-    if (cur && cur.notes.includes(note) && since < 4500) {           // dźwięk pasuje — akord trwa dalej
+    if (cur && cur.notes.includes(note) && since < 2400) {           // dźwięk pasuje — akord trwa dalej
       clearTimeout(idleTimer); idleTimer = setTimeout(() => { stopVoices(5); clearInterval(sparkle); cur = null; }, 10000);
       return;
     }
-    if (since < 2800) {                                                // nie zmieniaj akordu za często
+    if (since < 1400) {                                                // nie zmieniaj akordu za często
       clearTimeout(pending);
-      pending = setTimeout(() => play(pick(note)), 2800 - since);
+      pending = setTimeout(() => play(pick(note)), 1400 - since);
       return;
     }
     play(pick(note));
