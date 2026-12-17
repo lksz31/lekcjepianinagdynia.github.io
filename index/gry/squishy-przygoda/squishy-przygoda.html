@@ -298,6 +298,8 @@ img{user-select:none;-webkit-user-drag:none;}
 .pong-opp{position:absolute;left:50%;top:1%;width:min(17vh,130px);height:min(17vh,130px);transform:translateX(-50%);z-index:3;}
 .pong-opp img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 4px rgba(0,0,0,0.2));}
 .pong-opp.hit img{animation:hop 0.45s ease-out;}
+.pong-opp.missed img{animation:oppMiss 0.6s ease-out forwards;}
+@keyframes oppMiss{0%{transform:none;}40%{transform:translateX(18px) rotate(14deg);}100%{transform:translateX(10px) rotate(8deg);}}
 .pong-pad{position:absolute;left:50%;top:80%;width:min(16vh,120px);height:min(16vh,120px);transform:translate(-50%,-50%);z-index:5;}
 .pong-pad i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 40% 35%,#ff8a8a,#e11d48 70%);border:5px solid #9f1239;box-shadow:0 6px 14px rgba(0,0,0,0.25);opacity:0.92;}
 .pong-pad i::after{content:'';position:absolute;left:50%;top:92%;width:22%;height:55%;transform:translateX(-50%);background:linear-gradient(90deg,#b45309,#92400e);border-radius:8px;}
