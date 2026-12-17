@@ -340,20 +340,20 @@ img{user-select:none;-webkit-user-drag:none;}
 /* skakanka */
 .jump-scene{background:linear-gradient(180deg,#dbeafe 0%,#eef6ff 55%);}
 .jump-ground{position:absolute;left:0;right:0;top:86%;bottom:0;background:linear-gradient(180deg,#a3e08f,#6fc25e);}
-.jump-scene svg.rope{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;}
-.jump-scene svg.rope path{fill:none;stroke:#c2410c;stroke-width:4px;stroke-linecap:round;}
-.jump-scene svg.rope.back{z-index:2;}.jump-scene svg.rope.front{z-index:6;}
-.jump-scene svg.rope.back path{stroke:#ea8a5a;}
+.jump-scene canvas.rope{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;}
+.jump-scene canvas.rope.back{z-index:2;}.jump-scene canvas.rope.front{z-index:6;}
 .jump-hold{position:absolute;top:86%;width:min(22vh,160px);height:min(22vh,160px);transform:translate(-50%,-100%);z-index:3;}
 .jump-hold.l{left:22%;}.jump-hold.r{left:78%;}
+@media (max-width:700px){.jump-hold{width:min(22vh,26vw);height:min(22vh,26vw);}.jump-hold.l{left:14%;}.jump-hold.r{left:86%;}.jump-kid{width:min(26vh,32vw);height:min(26vh,32vw);}}
 .jump-hold img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 4px rgba(0,0,0,0.18));}
-.jump-hold.r img{transform:scaleX(-1);}
 .jump-kid{position:absolute;left:50%;bottom:14%;width:min(26vh,190px);height:min(26vh,190px);transform:translate(-50%,0);z-index:4;}
 .jump-kid .jk-body,.jump-kid img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 5px 5px rgba(0,0,0,0.2));}
 .jump-kid .nl{width:32px;height:32px;font-size:1rem;}
 .jump-spot{position:absolute;left:50%;top:86%;width:min(30vh,220px);height:22px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(ellipse,rgba(255,213,74,0.95),rgba(255,213,74,0) 70%);z-index:1;opacity:0.15;}
 .jump-lives{position:absolute;right:70px;top:12px;font-size:1.4rem;z-index:30;color:#ef4444;text-shadow:0 2px 4px rgba(0,0,0,0.15);}
 .jump-lives .off{color:#cbd5e1;}
+.jump-lives.refill span{display:inline-block;animation:heartPop .6s ease-out;}
+@keyframes heartPop{0%{transform:scale(.4);}60%{transform:scale(1.5);}100%{transform:scale(1);}}
 /* paletka */
 .pad-queue{position:absolute;left:0;right:0;top:50px;display:flex;flex-wrap:nowrap;justify-content:center;align-items:flex-end;gap:12px;padding:0 70px;z-index:5;}
 .pq{display:flex;flex-direction:column-reverse;align-items:center;background:rgba(255,255,255,0.88);border-radius:22px;padding:6px;transition:transform 0.25s,opacity 0.25s;}
@@ -429,7 +429,7 @@ h1.logo img{height:clamp(34px,6vw,54px);width:auto;display:block;filter:drop-sha
 @keyframes kfPop{0%{opacity:0;transform:translate(-50%,-50%) scale(0.3) rotate(-10deg);}25%{opacity:1;transform:translate(-50%,-50%) scale(1.05) rotate(0);}100%{opacity:0;transform:translate(-50%,-40%) scale(1.2) rotate(6deg);}}
 
 /* ══ elementy 3D, część 2: ping-pong, paletka, skakanka, mapa ══ */
-.pong-table{clip-path:none!important;background:none!important;left:50%;transform:translateX(-50%);}
+.pong-table{clip-path:none!important;background:none!important;left:50%;transform:translateX(-50%);width:min(92%,1200px);}
 .pong-table img{width:100%;height:100%;display:block;filter:drop-shadow(0 10px 14px rgba(0,0,0,0.18));}
 .pong-table .net,.pong-table .mid{display:none;}
 .pong-pad i{background:url('ui/paletka-pp.webp') center/contain no-repeat!important;border:none!important;border-radius:0!important;box-shadow:none!important;inset:-14% -4% -6%!important;opacity:1!important;filter:drop-shadow(0 6px 8px rgba(0,0,0,0.25));}
@@ -501,10 +501,10 @@ h1.logo img{height:clamp(34px,6vw,54px);width:auto;display:block;filter:drop-sha
 <div id="overlay" class="overlay hidden"></div>
 <div id="bubbles"></div>
 
-<script src="js/dane.js"></script>
-<script src="js/dzwiek.js"></script>
-<script src="js/harmonia.js"></script>
-<script src="js/gra.js"></script>
-<script src="js/minigry.js"></script>
+<script src="js/dane.js?v=202612171940"></script>
+<script src="js/dzwiek.js?v=202612171940"></script>
+<script src="js/harmonia.js?v=202612171940"></script>
+<script src="js/gra.js?v=202612171940"></script>
+<script src="js/minigry.js?v=202612171940"></script>
 </body>
 </html>
