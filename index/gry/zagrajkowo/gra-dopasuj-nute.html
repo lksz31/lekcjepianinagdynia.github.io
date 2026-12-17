@@ -77,7 +77,9 @@
   .letter-target.bin-happy{animation:binShake 0.55s ease;}
   @keyframes binShake{0%,100%{transform:rotate(0);}20%{transform:rotate(-7deg);}40%{transform:rotate(6deg);}60%{transform:rotate(-4deg);}80%{transform:rotate(3deg);}}
 
-  .sparkle{position:fixed;pointer-events:none;font-size:1.1rem;z-index:600;animation:sparkleFly 0.7s ease-out forwards;}
+  /* gwiazdki też position:absolute względem .game-area (jak latający śmieć) —
+     przy fixed na telefonie po przybliżeniu/przewinięciu pojawiały się obok kosza */
+  .sparkle{position:absolute;transform-origin:center;margin:-0.6em 0 0 -0.5em;pointer-events:none;font-size:1.1rem;z-index:600;animation:sparkleFly 0.7s ease-out forwards;}
   @keyframes sparkleFly{0%{opacity:1;transform:translate(0,0) scale(0.6);}100%{opacity:0;transform:translate(var(--sx),var(--sy)) scale(1.3);}}
 
   .feedback-msg{min-height:28px;font-weight:800;font-size:1rem;text-align:center;}
@@ -411,10 +413,27 @@ let audioCtx = null;
 function getAudioCtx(){
   if(!audioCtx){
     const Ctx = window.AudioContext || window.webkitAudioContext;
-    audioCtx = new Ctx();
+    try{ audioCtx = new Ctx({latencyHint:'interactive'}); }catch(e){ audioCtx = new Ctx(); }
   }
   return audioCtx;
 }
+
+/* Dźwięk „po czasie”: przeglądarki (zwłaszcza na telefonach) usypiają cichy kontekst audio
+   i budzą go dopiero przy następnym dźwięku — stąd opóźnienie dzwoneczka po dobrej odpowiedzi.
+   Po odblokowaniu trzymamy więc kontekst w ruchu niesłyszalnym, stałym sygnałem,
+   a po powrocie do karty od razu go wznawiamy. */
+let keepAliveStarted = false;
+function startKeepAlive(ctx){
+  if(keepAliveStarted) return;
+  keepAliveStarted = true;
+  try{
+    const g = ctx.createGain(); g.gain.value = 0.00001; g.connect(ctx.destination);
+    const o = ctx.createOscillator(); o.frequency.value = 30; o.connect(g); o.start();
+  }catch(e){}
+}
+document.addEventListener('visibilitychange', function(){
+  if(!document.hidden && audioCtx && audioCtx.state !== 'running') audioCtx.resume().catch(function(){});
+});
 
 /* Samo resume() bywa niewystarczające na niektórych przeglądarkach
    mobilnych (głównie starsze/nietypowe WebView) — kontekst zgłasza stan
@@ -455,7 +474,7 @@ function ensureAudioRunning(){
    niektórych przeglądarkach mobilnych tylko niektóre z nich liczą się
    jako "gest użytkownika" uprawniający do odblokowania audio. */
 function unlockAudioOnce(){
-  ensureAudioRunning();
+  ensureAudioRunning().then(startKeepAlive).catch(function(){});
   document.removeEventListener('pointerdown', unlockAudioOnce);
   document.removeEventListener('touchstart', unlockAudioOnce);
   document.removeEventListener('mousedown', unlockAudioOnce);
@@ -489,7 +508,7 @@ function playErrorBeep(){
 
 /* ══ Dźwięk poprawnej odpowiedzi — dzwoneczki jak przy gwiazdkach ══ */
 function playSuccessChime(){
-  ensureAudioRunning().then(function(ctx){
+  const run = function(ctx){
     const now = ctx.currentTime;
     function tone(freq, start, dur, vol){
       const osc = ctx.createOscillator(), gain = ctx.createGain();
@@ -505,21 +524,26 @@ function playSuccessChime(){
     tone(1318.5, 0.07, 0.18, 0.13);
     tone(1568.0, 0.14, 0.22, 0.14);
     tone(2093.0, 0.22, 0.30, 0.12);
-  }).catch(function(){});
+  };
+  const ctx = getAudioCtx();
+  if(ctx.state === 'running') run(ctx);          // od razu, bez czekania na Promise
+  else ensureAudioRunning().then(run).catch(function(){});
 }
 
 function spawnSparkles(x, y){
   const icons = ['✨','⭐','✨','💫'];
+  const ga = document.querySelector('.game-area');
+  const gaRect = ga.getBoundingClientRect();
   for(let i=0;i<6;i++){
     const el = document.createElement('div');
     el.className = 'sparkle';
     el.textContent = icons[i % icons.length];
-    el.style.left = x+'px';
-    el.style.top = y+'px';
+    el.style.left = (x - gaRect.left)+'px';
+    el.style.top = (y - gaRect.top)+'px';
     const ang = Math.random()*Math.PI*2, dist = 40+Math.random()*30;
     el.style.setProperty('--sx', (Math.cos(ang)*dist).toFixed(0)+'px');
     el.style.setProperty('--sy', (Math.sin(ang)*dist).toFixed(0)+'px');
-    document.body.appendChild(el);
+    ga.appendChild(el);
     setTimeout(()=>el.remove(), 750);
   }
 }
@@ -583,6 +607,7 @@ function returnToStaff(){
 
 function onFlyingPointerDown(e){
   if(!landed || flying) return;
+  ensureAudioRunning().then(startKeepAlive).catch(function(){});   // obudź dźwięk już przy chwyceniu śmiecia
   const el = document.getElementById('flyingItem');
   e.preventDefault();
   flying = true;
