@@ -1353,10 +1353,10 @@ function scheduleKick(t) {
   const ac = audioCtx;
   const osc = ac.createOscillator();
   const g = ac.createGain();
-  osc.type = 'square';
+  osc.type = 'sine';
   osc.frequency.setValueAtTime(120, t);
   osc.frequency.exponentialRampToValueAtTime(38, t + 0.07);
-  g.gain.setValueAtTime(0.55, t);
+  g.gain.setValueAtTime(0.22, t);
   g.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
   osc.connect(g); g.connect(musicMasterGain);
   osc.start(t); osc.stop(t + 0.13);
@@ -1378,7 +1378,7 @@ function technoTick() {
     const sd = CHIP_STEP * 0.88;
 
     const mn = MELODY_SEQ[s];
-    if (mn !== -1) chipNote(t, midiHz(mn), sd, 0.22, 'square');
+    if (mn !== -1) chipNote(t, midiHz(mn), sd, 0.16, 'triangle');
 
     const bn = BASS_SEQ[s];
     if (bn !== -1) chipNote(t, midiHz(bn), CHIP_STEP * 1.85, 0.18, 'triangle');
@@ -1387,11 +1387,10 @@ function technoTick() {
     const chord    = ARP_CHORDS[chordIdx];
     const arpNote  = chord[arpPhase % chord.length];
     arpPhase++;
-    chipNote(t, midiHz(arpNote) * 2, CHIP_STEP * 0.5, 0.06, 'square');
+    chipNote(t, midiHz(arpNote) * 2, CHIP_STEP * 0.9, 0.025, 'sine');
 
-    if (isKick(s))       scheduleKick(t);
-    if (isSnare(s))      scheduleNoise(t, 0.055, 0.30, 5000);
-    if (isHihat(s))      scheduleNoise(t, 0.020, 0.10, 14000);
+    if (isKick(s) && s % 16 === 0) scheduleKick(t);           // spokojniej: delikatna stopa co pół taktu, cichy werbel, bez hi-hatu
+    if (isSnare(s))      scheduleNoise(t, 0.05, 0.08, 2200);
 
     technoStep16++;
     technoNextBeat += CHIP_STEP;
@@ -2640,7 +2639,7 @@ function updateCreatureHUD(){
   el.textContent='\uD83D\uDC3E '+caught+'/'+total;
 }
 </script>
-<script src="/index/gry/wspolne/akordy.js"></script>
+<script src="/index/gry/wspolne/akordy.js?v=20261217b"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6382ff89750343d58cd6eb36d9a66e95"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

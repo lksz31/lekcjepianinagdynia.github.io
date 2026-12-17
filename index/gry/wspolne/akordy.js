@@ -28,69 +28,81 @@
       const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
       ctx = new AC();
       const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -20; comp.ratio.value = 3;
-      bus = ctx.createGain(); bus.gain.value = 0.55; bus.connect(comp); comp.connect(ctx.destination);
+      bus = ctx.createGain(); bus.gain.value = 0.45; bus.connect(comp); comp.connect(ctx.destination);
     }
     if (ctx.state === 'suspended') ctx.resume();
     return ctx;
   }
   function pick(note) {
     const cands = CHORDS.filter(c => c.notes.includes(note) && (!cur || c.name !== cur.name));
-    const wantRich = Math.random() < 0.55;              // czasem bogatszy, czasem prostszy
+    const wantRich = Math.random() < 0.4;              // czasem bogatszy, czasem prostszy
     let pool = cands.filter(c => c.lvl === (wantRich ? 1 : 0));
     if (!pool.length) pool = cands;
     // płynniej: wolimy akordy, które mają wspólne dźwięki z poprzednim
     if (cur) {
       const share = c => c.notes.filter(n => cur.notes.includes(n)).length;
       const best = Math.max(...pool.map(share));
-      const smooth = pool.filter(c => share(c) >= Math.max(1, best - 1));
+      const smooth = pool.filter(c => share(c) >= Math.max(1, best));
       if (smooth.length) pool = smooth;
     }
     return pool[Math.floor(Math.random() * pool.length)];
   }
+  const FADE_IN = 2.6, FADE_OUT = 3.4;                                  // długie, miękkie przejścia między akordami
   function stopVoices(sec) {
     const c = ctx; if (!c) return;
-    voices.forEach(v => {
-      v.g.gain.cancelScheduledValues(c.currentTime); v.g.gain.setValueAtTime(v.g.gain.value, c.currentTime);
-      v.g.gain.linearRampToValueAtTime(0.0001, c.currentTime + sec);
-      v.oscs.forEach(o => o.stop(c.currentTime + sec + 0.1));
-    });
+    voices.forEach(v => fadeOut(v, sec));
     voices = [];
   }
-  function voice(f, vol, type, detune) {
+  function fadeOut(v, sec) {
     const c = ctx, t = c.currentTime;
-    const g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + 1.4);
-    const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 3800;
-    lp.connect(g); g.connect(bus);
-    const oscs = [0, detune].map(d => { const o = c.createOscillator(); o.type = type; o.frequency.value = f; o.detune.value = d; o.connect(lp); o.start(t); return o; });
-    voices.push({ g, oscs });
+    v.g.gain.cancelScheduledValues(t); v.g.gain.setValueAtTime(v.g.gain.value, t);
+    v.g.gain.linearRampToValueAtTime(0.0001, t + sec);
+    v.o.stop(t + sec + 0.1);
+  }
+  // jeden czysty sinus na dźwięk (bez rozstrojenia — nic nie „pulsuje”), z miękkim filtrem
+  function voice(key, f, vol) {
+    const c = ctx, t = c.currentTime;
+    const g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + FADE_IN);
+    const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2200;
+    const o = c.createOscillator(); o.type = 'sine'; o.frequency.value = f;
+    o.connect(lp); lp.connect(g); g.connect(bus); o.start(t);
+    return { key, g, o, vol };
   }
   function play(ch) {
     const c = ac(); if (!c) return;
-    stopVoices(1.6);
     cur = ch; lastChange = performance.now();
-    const root = ch.notes[0];
-    voice(fr(root, root === 'H' ? 1 : 2), 0.16, 'sine', 0);              // bas (oktawa 2; H niżej, żeby nie udawał „c”)
-    if (ch.notes[2]) voice(fr(ch.notes[2], ch.notes[2] === 'H' ? 1 : 2), 0.07, 'sine', 0);
-    const upper = ch.notes.slice(1);                                     // górne dźwięki w oktawach 5–6
-    let oct = 5, prev = -1;
-    upper.forEach(n => {
+    // dźwięki nowego akordu
+    const want = [], root = ch.notes[0];
+    want.push({ key: root + (root === 'H' ? 1 : 2), f: fr(root, root === 'H' ? 1 : 2), vol: 0.13 });   // bas (oktawa 2; H niżej, żeby nie udawał „c”)
+    if (ch.notes[2]) { const n = ch.notes[2], o = n === 'H' ? 1 : 2; want.push({ key: n + o + 'b', f: fr(n, o), vol: 0.05 }); }
+    let oct = 5, prev = -1;                                              // górne dźwięki w oktawach 5–6
+    ch.notes.slice(1).forEach(n => {
       if (PC[n] <= prev) oct++;
       prev = PC[n];
-      voice(fr(n, Math.min(oct, 6)), 0.045, 'sine', 4);
+      const o = Math.min(oct, 6);
+      want.push({ key: n + o, f: fr(n, o), vol: o >= 6 ? 0.018 : 0.028 });
     });
-    // delikatne „pozytywkowe” dźwięki z akordu
+    // wspólne dźwięki zostają (brzmią dalej bez przerwy), reszta łagodnie gaśnie, nowe łagodnie wchodzą
+    const t = c.currentTime, keep = [];
+    voices.forEach(v => {
+      const w = want.find(x => x.key === v.key);
+      if (w) { v.g.gain.cancelScheduledValues(t); v.g.gain.setValueAtTime(v.g.gain.value, t); v.g.gain.linearRampToValueAtTime(w.vol, t + FADE_IN); keep.push(v); }
+      else fadeOut(v, FADE_OUT);
+    });
+    voices = keep.concat(want.filter(w => !keep.some(v => v.key === w.key)).map(w => voice(w.key, w.f, w.vol)));
+    // rzadkie, ciche „pozytywkowe” dźwięki z akordu
     clearInterval(sparkle);
     sparkle = setInterval(() => {
-      if (!cur || !ctx) return;
+      if (!cur || !ctx || Math.random() < 0.4) return;
       const n = cur.notes[Math.floor(Math.random() * cur.notes.length)];
       const t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
-      o.type = 'sine'; o.frequency.value = fr(n, 6);
-      g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.03, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0003, t + 1.8);
-      o.connect(g); g.connect(bus); o.start(t); o.stop(t + 1.9);
-    }, 1700 + Math.random() * 900);
+      o.type = 'sine'; o.frequency.value = fr(n, 5);
+      g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.014, t + 0.06); g.gain.exponentialRampToValueAtTime(0.0003, t + 2.4);
+      o.connect(g); g.connect(bus); o.start(t); o.stop(t + 2.5);
+    }, 3200 + Math.random() * 1600);
     // po dłuższej ciszy akord sam łagodnie wygasa
     clearTimeout(idleTimer);
-    idleTimer = setTimeout(() => { stopVoices(4); clearInterval(sparkle); cur = null; }, 9000);
+    idleTimer = setTimeout(() => { stopVoices(5); clearInterval(sparkle); cur = null; }, 10000);
     label(ch.name);
   }
   function onNote(note) {
@@ -99,13 +111,13 @@
     if (note === 'B') note = 'H';
     if (!PC.hasOwnProperty(note)) return;
     const since = performance.now() - lastChange;
-    if (cur && cur.notes.includes(note) && since < 2200) {           // dźwięk pasuje — akord trwa dalej
-      clearTimeout(idleTimer); idleTimer = setTimeout(() => { stopVoices(4); clearInterval(sparkle); cur = null; }, 9000);
+    if (cur && cur.notes.includes(note) && since < 4500) {           // dźwięk pasuje — akord trwa dalej
+      clearTimeout(idleTimer); idleTimer = setTimeout(() => { stopVoices(5); clearInterval(sparkle); cur = null; }, 10000);
       return;
     }
-    if (since < 1300) {                                                // nie zmieniaj akordu za często
+    if (since < 2800) {                                                // nie zmieniaj akordu za często
       clearTimeout(pending);
-      pending = setTimeout(() => play(pick(note)), 1300 - since);
+      pending = setTimeout(() => play(pick(note)), 2800 - since);
       return;
     }
     play(pick(note));
@@ -129,7 +141,7 @@
     };
     btn.onclick = () => {
       enabled = !enabled; try { localStorage.setItem(KEY, enabled ? '1' : '0'); } catch (e) {}
-      if (!enabled) { stopVoices(1); clearInterval(sparkle); cur = null; if (gameMusic) gameMusic.off(); } else { ac(); if (gameMusic) gameMusic.on(); }
+      if (!enabled) { stopVoices(1.5); clearInterval(sparkle); cur = null; if (gameMusic) gameMusic.off(); } else { ac(); if (gameMusic) gameMusic.on(); }
       paint();
     };
     paint();
