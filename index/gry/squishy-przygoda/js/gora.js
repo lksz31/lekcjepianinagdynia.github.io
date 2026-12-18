@@ -87,11 +87,12 @@ if (R) {
      (wygląda, jakbyśmy obchodzili górę dookoła). Robi to shader dla wszystkiego, co leży na górze. */
   const BU = { uCamX: { value: 0 }, uYB0: { value: 0 }, uYT: { value: 1 }, uW: { value: W }, uYC: { value: YC } };
   BU.uYT.value = TOP - 2.5;
+  const CAP_Y0 = TOP - 3.2, CAP_Y1 = TOP - 2.0;   // od CAP_Y0 czubek pokrywa „czapa” z tekstury skał (bez rozciągania); ściany kończą się na CAP_Y1
   const BEND_GLSL = `uniform float uCamX, uYB0, uYT, uW, uYC;
-    varying float vBA;
+    varying float vBA; varying float vBY;
     vec3 bendP(vec3 p) {
-      float b = smoothstep(uYB0, uYT, p.y);
-      vBA = 0.0;
+      float b = 0.24 + 0.76 * smoothstep(uYB0, uYT, p.y);   // całość lekko zakrzywiona: dalekie boki uciekają za górę
+      vBA = 0.0; vBY = p.y;
       if (b < 0.0005) return p;
       float r = uW / (6.2831853 * b);
       float zs = (p.y >= 0.0 ? -0.42 * p.y : -0.42 * p.y + 0.16 * p.y * p.y) - (p.y > uYC ? 0.2 * (p.y - uYC) * (p.y - uYC) : 0.0);
@@ -99,7 +100,8 @@ if (R) {
       vBA = ang;
       // czubek domyka się łagodnie i nieregularnie, a na samej górze zbiega się w jeden punkt
       float cl = smoothstep(uYT - 4.0, uYT + 2.5, p.y);   // górna krawędź (TOP) zawsze domyka się w punkt
-      float n = 0.14 * sin(3.0 * ang + 1.3) + 0.08 * sin(7.0 * ang + 0.4) + 0.05 * sin(13.0 * ang + 2.2);
+      float a0 = p.x * 6.2831853 / uW;   // stały kąt na górze (kształt czubka nie zmienia się przy obrocie)
+      float n = 0.14 * sin(3.0 * a0 + 1.3) + 0.08 * sin(7.0 * a0 + 0.4) + 0.05 * sin(13.0 * a0 + 2.2);
       rr *= max(0.0, 1.0 - pow(cl, 1.25) * (1.0 + n * (1.0 - cl)));
       float yy = p.y + r * 0.28 * cl * cl * (1.0 + 1.6 * n);
       return vec3(uCamX + rr * sin(ang), yy, zs - r + rr * cos(ang));
@@ -115,7 +117,7 @@ if (R) {
         .replace('#include <project_vertex>', 'vec4 wpB = modelMatrix * vec4(transformed, 1.0); wpB.xyz = bendP(wpB.xyz); vec4 mvPosition = viewMatrix * wpB; gl_Position = projectionMatrix * mvPosition;')
         .replace('vec4 mvPosition = modelViewMatrix * vec4( 0.0, 0.0, 0.0, 1.0 );', 'vec4 wcB = modelMatrix * vec4(0.0, 0.0, 0.0, 1.0); wcB.xyz = bendP(wcB.xyz); vec4 mvPosition = viewMatrix * wcB;');
       // zawinięta góra rysowana tylko raz dookoła (bez nakładających się kopii zbocza)
-      if (sh.vertexShader.includes('wpB')) sh.fragmentShader = 'varying float vBA;\n' + sh.fragmentShader.replace('void main() {', 'void main() {\n  if (abs(vBA) > 3.14159) discard;');
+      if (sh.vertexShader.includes('wpB')) sh.fragmentShader = 'varying float vBA; varying float vBY;\n' + sh.fragmentShader.replace('void main() {', 'void main() {\n  if (abs(vBA) > 3.14159) discard;' + (mat.userData.cap || !mat.userData.wall ? '' : '\n  if (vBY > ' + CAP_Y1.toFixed(3) + ') discard;'));
     };
     mat.customProgramCacheKey = () => 'bend|' + mat.type + '|' + (prev ? prev.toString().length : 0);
     mat.needsUpdate = true;
@@ -141,12 +143,35 @@ if (R) {
     }
     g.computeVertexNormals();
     const mat = withLife(new THREE.MeshLambertMaterial({ map, transparent: idx > 0, polygonOffset: true, polygonOffsetFactor: -idx, polygonOffsetUnits: -idx }), CH_OF[T.name]);
+    mat.userData.wall = true;
     [-1, 0, 1].forEach(k => { const m = new THREE.Mesh(g, mat); m.position.x = k * W; m.renderOrder = idx; walls.add(m); });
   }
-  let built = false, capM = null;
+  let built = false, capM = null, pixReady = false;
   function build() {
     if (built) return; built = true;
-    TIERS.forEach((T, i) => panoTex(T.pano, i > 0).then(t => wall(T, t, i)).catch(() => {}));
+    let loaded = 0;
+    TIERS.forEach((T, i) => panoTex(T.pano, i > 0).then(t => {
+      wall(T, t, i);
+      // mała kopia pikseli: po niej szukamy na obrazku ziemnych dróżek, na których staną kółka zadanek
+      const src = t.image, w = 768, h = Math.round(src.height * w / src.width), c = document.createElement('canvas'); c.width = w; c.height = h;
+      const x = c.getContext('2d'); x.drawImage(src, 0, 0, w, h); T.pix = { d: x.getImageData(0, 0, w, h).data, w, h, ov: i > 0 ? T.h * FADE / (1 - FADE) : 0 };
+    }).catch(() => {}).finally(() => { if (++loaded === TIERS.length) { pixReady = true; if (data) layout(); } }));
+    { // czapa szczytu
+      const tex = L.load(A + 'pano/p4a.webp'); tex.colorSpace = THREE.SRGBColorSpace; tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      const H = TOP - CAP_Y0, g = new THREE.PlaneGeometry(W, H, 256, 28), p = g.attributes.position, uv = g.attributes.uv, col = [];
+      const uYT = TOP - 2.5, sm = (a, b, v) => { const t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
+      for (let i = 0; i < p.count; i++) {
+        const x = p.getX(i) + W / 2, yy = p.getY(i) + CAP_Y0 + H / 2, th = TAU * x / W;
+        p.setXYZ(i, x, yy, zOf(x, yy) + 0.02);
+        const cl = sm(uYT - 4, uYT + 2.5, yy), n = 0.14 * Math.sin(3 * th + 1.3) + 0.08 * Math.sin(7 * th + 0.4) + 0.05 * Math.sin(13 * th + 2.2);
+        const rr = (W / TAU + bump(x, yy)) * Math.max(0, 1 - Math.pow(cl, 1.25) * (1 + n * (1 - cl)));
+        uv.setXY(i, 0.5 + rr * Math.sin(th) / 17, 0.5 + rr * Math.cos(th) / 7.5);
+        col.push(1, 1, 1, sm(CAP_Y0, CAP_Y1, yy));                        // miękkie przejście ze ściany w czapę
+      }
+      g.setAttribute('color', new THREE.Float32BufferAttribute(col, 4)); g.computeVertexNormals();
+      const mat = withLife(new THREE.MeshLambertMaterial({ map: tex, transparent: true, vertexColors: true, depthWrite: false }), 3); mat.userData.cap = true;
+      [-1, 0, 1].forEach(k => { const m = new THREE.Mesh(g, mat); m.position.x = k * W; m.renderOrder = 12; walls.add(m); });
+    }
     { const t = L.load(A + 'pano/p4b.webp'); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.repeat.set(3, 0.6);
       capM = new THREE.Mesh(new THREE.CylinderGeometry(0.5, W / (2 * Math.PI) + 0.3, 2.2, 64, 1, false), withLife(new THREE.MeshLambertMaterial({ map: t }), 3));
       capM.userData.noBend = true; capM.visible = false; }
@@ -189,6 +214,23 @@ if (R) {
         o.connect(g); o2.connect(g2); g2.connect(g); g.connect(c.destination); o.start(t + k * step); o2.start(t + k * step); o.stop(t + k * step + dur + 0.05); o2.stop(t + k * step + dur + 0.05); });
     } catch (e) {}
   }
+  // „ziemistość” miejsca na zboczu: ile wokół jest brązowej, ubitej ziemi (dróżki) na panoramie
+  function dirt(x, yy) {
+    const T = TIERS.find(t => yy >= t.y0 && yy < t.y0 + t.h); if (!T || !T.pix) return 0;
+    const P = T.pix, H = T.h + P.ov; let n = 0, k = 0;
+    for (let a = -2; a <= 2; a++) for (let b = -2; b <= 2; b++) {
+      const xx = x + a * 0.16, y2 = yy + b * 0.12, u = (((xx % W) + W) % W) / W, v = (T.y0 + T.h - y2) / H;
+      if (v < 0 || v >= 1) continue;
+      const i = (Math.floor(v * P.h) * P.w + Math.floor(u * P.w)) * 4, r = P.d[i], g = P.d[i + 1], bl = P.d[i + 2], al = P.d[i + 3];
+      if (al < 128) continue; k++;
+      const m = (r + g + bl) / 3;
+      if (r >= g - 2 && g > bl + 4 && r - bl > 16 && m > 70 && m < 205) n++;
+    }
+    return k ? n / k : 0;
+  }
+  // punkt ścieżki dla ułamkowej pozycji u (między kółkami)
+  const posAt = u => { const i0 = Math.max(0, Math.min(marks.length - 1, Math.floor(u))), i1 = Math.min(marks.length - 1, i0 + 1), f = u - i0, a = marks[i0].userData, b = marks[i1].userData;
+    return { x: a.x + (b.x - a.x) * f, y: a.yy + (b.yy - a.yy) * f, lift: a.lift && i1 !== i0, f }; };
   const uToY = u => { const i0 = Math.max(0, Math.min(marks.length - 1, Math.floor(u))), i1 = Math.min(marks.length - 1, i0 + 1), f = u - i0; return marks[i0].userData.yy + (marks[i1].userData.yy - marks[i0].userData.yy) * f; };
   const sky = Array.from({ length: 12 }, (_, i) => {
     const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: clouds[i % 4], transparent: true, depthWrite: false, fog: false, opacity: 0.95 }));
@@ -201,7 +243,7 @@ if (R) {
   const PY0 = 0.8, PY1 = TOP - 2.2, LOOPS = 3;
   const pathX = yy => (yy - PY0) / (PY1 - PY0) * W * LOOPS;
   const nearPath = (x, yy) => Math.abs(wrapTo(x, pathX(yy)) - pathX(yy)) < 3;
-  const CH_Y = [[PY0, tierY('P1')[1]], [tierY('Ł1')[0] + 0.6, tierY('P2')[1]], [tierY('Ł2')[0] + 0.6, PY1]];
+  const CH_Y = [[PY0, tierY('P1')[1] - 0.5], [tierY('P2')[0] + 0.6, tierY('P2')[1] - 0.5], [tierY('P3')[0] + 0.6, PY1]];   // łączniki między piętrami pokonujemy kolejką
 
   /* obiekty z 8 widokami (pokazują stronę widzianą z kamery) */
   const ASP = { ptak: 1.02, 'ptak-spiew': 1.11, wagonik: 1.27, 'stacja-gora': 1.08, 'stacja-dol': 0.87, zrodlo: 1.23, echo: 0.72, swietlik: 0.96, mgielka: 0.81, 'chmurka-wesola': 0.95, 'chmurka-smutna': 1.0,
@@ -295,17 +337,6 @@ if (R) {
     // Świetliki w lesie: pojawiają się, gdy las ożyje (po 2. rozdziale), unoszą się i świecą
     for (let i = 0; i < 7; i++) { const yy = CH_Y[2][0] + (CH_Y[2][1] - CH_Y[2][0]) * (i + 0.5) / 7, [fx, fy] = besidePath(yy, (i % 2 ? -1 : 1) * rnd(1.4, 2.4), rnd(-1, 1));
       deco('swietlik', fx, fy, 0.55, { when: () => story >= 2, bob: 0.5, glow: true, out: 0.8 }); }
-    // Wyciąg: stacja dolna nad Tarasami, górna w Lesie, liny-pięciolinia i jeżdżący wagonik (rusza, gdy las ożyje)
-    const y0 = tierY('Ł2')[0] + 0.4, y1 = y0 + 6.5, [lx, ly] = besidePath(y0, 2.6), ux = lx + 9, uy = y1;
-    deco('stacja-dol', lx, ly, 2.3, { view: 1, ci: 1 }); deco('stacja-gora', ux, uy, 2.2, { view: 1, ci: 2 });
-    const a = new THREE.Vector3(lx + 0.35, ly + 2.0, zOf(lx, ly) + 0.5), b = new THREE.Vector3(ux - 0.4, uy + 1.3, zOf(ux, uy) + 0.5);
-    lift = { a, b, g: new THREE.Group(), bx: lx };
-    for (let k = 0; k < 5; k++) {                     // pięć lin jak pięciolinia
-      const pts = []; for (let j = 0; j <= 20; j++) { const t = j / 20, p = a.clone().lerp(b, t); p.y += k * 0.07 - 0.14 - Math.sin(t * Math.PI) * 0.35; pts.push(p); }
-      lift.g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: '#b89a6c' })));
-    }
-    lift.g.renderOrder = 26; M.add(lift.g);
-    deco('wagonik', lx, ly, 0.95, { view: 1, ci: 2, out: 0.6 }).then(m => { wag = m; });
     // Ptaszek-podpowiadacz: siedzi przy bieżącym zadanku, czasem śpiewa podpowiedź, przelatuje do następnego
     deco('ptak', 0, 0, 1.05, { when: () => bird.mode === 'sit', out: 0.5, bird: true }).then(m => { bird.sit = m; });
     deco('ptak-spiew', 0, 0, 1.12, { when: () => bird.mode === 'sing', out: 0.5, bird: true }).then(m => { bird.sing = m; });
@@ -388,6 +419,27 @@ if (R) {
   }
   const follow = o => { o.matrix.elements[12] = wrapTo(o.userData.bx, camX); };
 
+  let lifts = [];
+  function buildLifts() {
+    lifts.forEach(L2 => { M.remove(L2.g); L2.parts.forEach(pr => pr.then(m => { M.remove(m); const i = views.indexOf(m); if (i >= 0) views.splice(i, 1); })); });
+    lifts = [];
+    marks.forEach((m, i) => {
+      if (!m.userData.lift || !marks[i + 1]) return;
+      const A = m.userData, B = marks[i + 1].userData, k = lifts.length;
+      const a = new THREE.Vector3(A.x + 0.5, A.yy + 1.9, zOf(A.x, A.yy) + 0.6), b = new THREE.Vector3(B.x - 0.5, B.yy + 1.6, zOf(B.x, B.yy) + 0.6);
+      const g = new THREE.Group();
+      for (let r = 0; r < 5; r++) {                       // pięć lin jak pięciolinia
+        const pts = []; for (let j = 0; j <= 24; j++) { const t = j / 24, p = a.clone().lerp(b, t); p.y += r * 0.07 - 0.14 - Math.sin(t * Math.PI) * 0.4; pts.push(p); }
+        g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: '#b89a6c' })));
+      }
+      g.renderOrder = 26; M.add(g);
+      const L2 = { a, b, g, bx: A.x, k, i, parts: [
+        deco('stacja-dol', A.x - 0.9, A.yy - 0.2, 2.2, { view: 1, ci: k }), deco('stacja-gora', B.x + 0.9, B.yy - 0.2, 2.1, { view: 1, ci: k + 1 }),
+        deco('wagonik', A.x, A.yy, 0.95, { view: 1, ci: k + 1, out: 0.7 }) ] };
+      L2.parts[2].then(w => { L2.wag = w; });
+      lifts.push(L2);
+    });
+  }
   function layout() {
     marks.forEach(m => M.remove(m)); dots.forEach(d => M.remove(d)); extras.forEach(m => M.remove(m)); marks = []; dots = []; extras = [];
     // treningi (ping-pong, skakanka): zawsze otwarte kółka u podnóża, obok początku ścieżki
@@ -399,14 +451,26 @@ if (R) {
     const pos = [];
     [0, 1, 2].forEach(ci => {
       const list = data.stations.filter(s => s.ch === ci), [y0, y1] = CH_Y[ci];
-      list.forEach((s, k) => { const yy = y0 + (y1 - y0) * (k + 0.5) / list.length; pos.push({ s, yy, x: pathX(yy) }); });
+      list.forEach((s, k) => {
+        const yy = y0 + (y1 - y0) * (k + 0.5) / list.length; let best = { x: pathX(yy), yy, sc: -1 };
+        if (pixReady) for (let dx = -3; dx <= 3.001; dx += 0.3) for (let dy = -0.7; dy <= 0.701; dy += 0.175) {
+          const y2 = Math.min(y1, Math.max(y0, yy + dy)), d = dirt(pathX(yy) + dx, y2), sc = d - 0.04 * Math.abs(dx) - 0.12 * Math.abs(dy);
+          if (d > 0.3 && sc > best.sc) best = { x: pathX(yy) + dx, yy: y2, sc };
+        }
+        const prev = pos[pos.length - 1];
+        if (prev && Math.hypot(best.x - prev.x, best.yy - prev.yy) < 1.25) best = { x: pathX(yy), yy };   // nie zlepiaj kółek
+        pos.push({ s, yy: best.yy, x: best.x });
+      });
     });
     pos.forEach((p, i) => {
       const m = stick(new THREE.Mesh(markGeo, new THREE.MeshBasicMaterial({ map: markTex(p.s), transparent: true, opacity: p.s.state === 'cur' ? 1 : p.s.state === 'lock' ? 0.7 : 0.92, depthWrite: false, depthTest: false })), p.x, p.yy, 0.06);
       Object.assign(m.userData, { idx: p.s.idx, x: p.x, yy: p.yy }); m.renderOrder = 30; M.add(m); marks.push(m);
       const nx = pos[i + 1]; if (!nx) return;
-      for (let k = 1; k <= 3; k++) { const y2 = p.yy + (nx.yy - p.yy) * k / 4, d = stick(new THREE.Mesh(dotGeo, dotMat.clone()), pathX(y2), y2, 0.05); d.userData.u = i + k / 4; d.userData.lit = -1e9; d.renderOrder = 30; M.add(d); dots.push(d); }
+      if (nx.s.ch !== p.s.ch) { m.userData.lift = true; return; }   // przejście między rozdziałami: kolejka zamiast kropek
+      const steps = Math.max(3, Math.round(Math.hypot(nx.x - p.x, nx.yy - p.yy) / 0.55));
+      for (let k = 1; k < steps; k++) { const y2 = p.yy + (nx.yy - p.yy) * k / steps, x2 = p.x + (nx.x - p.x) * k / steps, d = stick(new THREE.Mesh(dotGeo, dotMat.clone()), x2, y2, 0.05); d.userData.u = i + k / steps; d.userData.lit = -1e9; d.renderOrder = 30; M.add(d); dots.push(d); }
     });
+    buildLifts();
     const ci = Math.max(0, marks.findIndex(m => m.userData.idx === data.cur));
     if (lastCur >= 0 && ci > lastCur) pending = { from: lastCur, to: ci };   // nowe zadanko → fala światła wzdłuż ścieżki
     lastCur = ci; cur = ci; autoPan = true;
@@ -440,7 +504,8 @@ if (R) {
       else if (!drag) { camU = Math.max(0, Math.min(marks.length - 1, camU + vel)); vel *= 0.9; }
       { const i0 = Math.max(0, Math.min(marks.length - 1, Math.floor(camU))), i1 = Math.min(marks.length - 1, i0 + 1), f = camU - i0;
         const ty = marks[i0].userData.yy + (marks[i1].userData.yy - marks[i0].userData.yy) * f;   // punkt ścieżki pod kamerą
-        camY += (ty - camY) * Math.min(1, dt * 6); camX = pathX(camY); }
+        const tx = marks[i0].userData.x + (marks[i1].userData.x - marks[i0].userData.x) * f;
+        camY += (ty - camY) * Math.min(1, dt * 6); camX += (tx - camX) * Math.min(1, dt * 6); }
       if (far) { cam.position.set(camX, TOP * 0.45, 48); cam.lookAt(camX, TOP * 0.42, zBase(TOP * 0.42)); }
       else { cam.position.set(camX, camY + 2.6, zBase(camY) + 12.5); cam.lookAt(camX, camY + 1.6, zBase(camY + 1.6)); }
       walls.position.x = W * Math.round(camX / W);
@@ -471,34 +536,35 @@ if (R) {
       marks.forEach(follow); dots.forEach(follow); extras.forEach(follow);
       { // kółka i kropki na odwrotnej stronie zawiniętego szczytu nie prześwitują przez górę
         const y0b = tierY('P3')[0], y1b = TOP - 2.5;
-        const front = o => { const e = o.matrix.elements, yy = e[13], t = Math.min(1, Math.max(0, (yy - y0b) / (y1b - y0b))), b = t * t * (3 - 2 * t);
+        const front = o => { const e = o.matrix.elements, yy = e[13], t = Math.min(1, Math.max(0, (yy - y0b) / (y1b - y0b))), b = 0.24 + 0.76 * t * t * (3 - 2 * t);
           if (b < 0.0005) return true; const r = W / (2 * Math.PI * b); return Math.abs((e[12] - camX) / r) < 1.25; };
         marks.forEach(m => { m.visible = !far && front(m); }); dots.forEach(d => { d.visible = !far && front(d); });
       }
       birdStep(now, pulse || pending);
-      if (lift) {
-        lift.g.position.x = wrapTo(lift.bx, camX) - lift.bx; lift.g.visible = !far;
-        if (wag) {                                       // wagonik jeździ tam i z powrotem, gdy las ożył; wcześniej stoi na dole
-          const t = story >= 2 ? 0.5 - 0.5 * Math.cos(now / 6000) : 0.04, p = lift.a.clone().lerp(lift.b, t);
-          p.y -= Math.sin(t * Math.PI) * 0.35 + 0.95;
-          wag.userData.bx = p.x; wag.userData.by = p.y; wag.position.z = p.z + 0.1;
-        }
-      }
+      lifts.forEach(L2 => {
+        L2.g.position.x = wrapTo(L2.bx, camX) - L2.bx; L2.g.visible = !far;
+        if (!L2.wag) return;
+        // wagonik wiezie kibica, gdy ten przejeżdża; potem kursuje tam i z powrotem (gdy rozdział jest już przejęty)
+        const kp = Math.floor(kibU) === L2.i ? kibU - L2.i : null;
+        const t = kp !== null ? kp : story >= L2.k + 1 ? 0.5 - 0.5 * Math.cos(now / 6000 + L2.k) : 0.03, p = L2.a.clone().lerp(L2.b, t);
+        p.y -= Math.sin(t * Math.PI) * 0.4 + 0.95;
+        L2.wag.userData.bx = p.x; L2.wag.userData.by = p.y; L2.wag.position.z = p.z + 0.1;
+      });
       if (zSpr) { zSpr.visible = !finaleSeen && !far; zCrack.visible = zSpr.visible && story > 0;
         zCrack.position.x = wrapTo(zCrack.userData.bx, camX); zCrack.material.opacity = 0.65 + 0.35 * Math.sin(now / 500); }
       const sk = (now - shakeT) / 1000;                 // góra wierci się przez sen
       if (sk < 1.6) { const a = shakeA * (1 - sk / 1.6); cam.position.x += Math.sin(now / 37) * a * 0.25; cam.position.y += Math.sin(now / 29) * a * 0.18; }
       kibU += (goalU - kibU) * Math.min(1, dt * (pU !== null ? 12 : 3));
       glow.visible = pU !== null && !far;
-      if (glow.visible) { const gy = uToY(pU), gx = pathX(gy); glow.position.set(wrapTo(gx, camX), gy + 0.2, zOf(gx, gy) + 0.4); const sc = 2.2 + 0.5 * Math.sin(now / 90); glow.scale.set(sc, sc, 1);
+      if (glow.visible) { const gq = posAt(pU), gy = gq.y, gx = gq.x; glow.position.set(wrapTo(gx, camX), gy + 0.2, zOf(gx, gy) + 0.4); const sc = 2.2 + 0.5 * Math.sin(now / 90); glow.scale.set(sc, sc, 1);
         dots.forEach(d => { if (Math.abs(d.userData.u - pU) < 0.15) d.userData.lit = now; }); }
       dots.forEach(d => { const a = Math.max(0, 1 - (now - d.userData.lit) / 2500); d.material.color.setRGB(0.96, 0.94 - 0.1 * a, 0.89 - 0.5 * a); d.material.opacity = 0.5 + 0.5 * a; });
       { const rt = (now - (ring.userData.t0 || -1e9)) / 1000; ring.visible = rt < 1.2 && !far;
-        if (ring.visible) { const ry = marks[Math.min(marks.length - 1, ring.userData.u)].userData.yy, rx = pathX(ry), sc = 1 + rt * 5; ring.position.set(wrapTo(rx, camX), ry, zOf(rx, ry) + 0.5); ring.scale.set(sc, sc, 1); ring.material.opacity = 1 - rt / 1.2; } }
+        if (ring.visible) { const rq = marks[Math.min(marks.length - 1, ring.userData.u)].userData, ry = rq.yy, rx = rq.x, sc = 1 + rt * 5; ring.position.set(wrapTo(rx, camX), ry, zOf(rx, ry) + 0.5); ring.scale.set(sc, sc, 1); ring.material.opacity = 1 - rt / 1.2; } }
       if (!pulse && !pending) fogY += (fogT - fogY) * Math.min(1, dt * 0.7);   // chmury rozwiewają się dopiero po fali
       const i0 = Math.max(0, Math.min(marks.length - 1, Math.floor(kibU))), i1 = Math.min(marks.length - 1, i0 + 1), f = kibU - i0;
-      const ky = marks[i0].userData.yy + (marks[i1].userData.yy - marks[i0].userData.yy) * f, kx = pathX(ky);
-      stick(kib, kx, ky + 0.8, 0.14); follow(kib); stick(kibSh, kx, ky + 0.05, 0.1, 1, 0.45); follow(kibSh);
+      const kp = posAt(kibU), ky = kp.y + (kp.lift ? 1.1 - Math.sin(kp.f * Math.PI) * 0.4 : 0), kx = kp.x;   // w kolejce kibic jedzie wagonikiem po linie
+      stick(kib, kx, ky + 0.8, 0.14); follow(kib); kibSh.visible = !kp.lift && !far; stick(kibSh, kx, ky + 0.05, 0.1, 1, 0.45); follow(kibSh);
       cover.forEach(s => { const u = s.userData; u.dx += u.sp * dt; if (u.dx > 32) u.dx -= 64; const yy = fogY + u.r * 2.6 + u.dy, show = yy < TOP + 6 && !far;
         s.visible = show; if (show) s.position.set(camX + u.dx, yy, zBase(yy) + 0.5 + (u.r % 2) * 0.3); });
       sky.forEach(s => { const u = s.userData; u.x += u.sp * dt; if (u.x > 110) u.x = -110; s.position.set(camX + u.x, camY + u.dy, u.z); });
@@ -533,7 +599,7 @@ if (R) {
       return { x: r.left + (v.x + 1) / 2 * r.width, y: r.top + (1 - v.y) / 2 * r.height - 40 };
     },
     debug: { pan: u => { autoPan = false; camU = u; vel = 0; }, marks: () => marks.length,
-      clean(on = true) { far = on; if (lift) lift.g.visible = !on; [...marks, ...dots, kib, kibSh, ...views, ...high, ...sky].forEach(o => o.visible = !on); scene.fog.far = on ? 400 : 46; scene.fog.near = on ? 300 : 16; } },
+      clean(on = true) { far = on; lifts.forEach(L2 => { L2.g.visible = !on; }); [...marks, ...dots, kib, kibSh, ...views, ...high, ...sky].forEach(o => o.visible = !on); scene.fog.far = on ? 400 : 46; scene.fog.near = on ? 300 : 16; } },
   };
   if (typeof window.SqMapPending === 'function') window.SqMapPending();
 }
