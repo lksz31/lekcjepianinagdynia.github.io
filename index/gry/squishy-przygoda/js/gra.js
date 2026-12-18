@@ -160,6 +160,8 @@ function renderMap(kc, cur) {
         return { idx: s.idx, ch: s.ch, stars: un ? stars : 0, state: !un ? 'lock' : s.idx === cur ? 'cur' : stars ? 'done' : 'open',
           label: s.game ? SQ_GAMES[s.game].icon : s.fly ? SQ_FLY_LEVELS[s.fly].icon : String(s.ex) };
       }),
+      extra: Object.keys(SQ_GAMES).filter(g => g !== 'paletka').map(g => ({ key: g, label: SQ_GAMES[g].icon, title: SQ_GAMES[g].title + ' — trening' })),
+      onExtra: g => { SqAudio.pop(); openStation(practiceStation(g)); },
       onPick: (i, x, y) => {
         const a = document.createElement('div'); a.style.cssText = 'position:fixed;left:' + x + 'px;top:' + (y - 20) + 'px;width:1px;height:1px';
         document.body.appendChild(a); setTimeout(() => a.remove(), 50);
@@ -405,8 +407,7 @@ function openSettings() {
     '<div class="set-row"><div>🗣️ Głos zwierzątek<small>„Zwierzęcy” — gadają sylabkami, każde na swojej nucie (Czesio na C … Hania na H).</small></div><select id="sVoiceMode"><option value="zwierzaki">zwierzęcy</option><option value="lektor"' + (SqVoice.available() ? '' : ' disabled') + '>lektor czyta słowa</option><option value="cisza">bez głosu</option></select></div>' +
     '<div class="set-row"><div>🎤 Czułość mikrofonu<small>Wyższa — słyszy cichsze pianino, ale też więcej hałasu.</small></div><select id="sMic"><option value="low">niska</option><option value="mid">średnia</option><option value="high">wysoka</option></select></div>' +
     '<div class="set-row"><div>👩‍🏫 Tryb nauczyciela<small>Wszystkie zadanka otwarte od razu (gwiazdki i postacie nadal zdobywa się normalnie).</small></div>' + sw('sTeach', ST.set.teacher) + '</div>' +
-    '<div class="set-row"><div>🗺️ Resetuj mapę<small>Zeruje gwiazdki i fabułę góry (Zator, scenki, finał). Postacie zostają.</small></div><button class="chip-btn" id="sResetMap">Resetuj</button></div>' +
-    '<div class="set-row" style="border:none"><div>🔄 Zacznij przygodę od nowa<small>Usuwa gwiazdki i odblokowane postacie.</small></div><button class="chip-btn" id="sReset">Wyczyść</button></div>' +
+    '<div class="set-row" style="border:none"><div>🔄 Resetuj postęp w grze<small>Zeruje gwiazdki, rekordy, fabułę góry i odblokowane postacie. Ustawienia zostają.</small></div><button class="chip-btn" id="sResetMap">Resetuj</button></div>' +
     '<div class="btns"><button class="big-btn blue" id="sClose">Gotowe</button></div></div>');
   $('#sMic').value = ST.set.micSens;
   const tog = (id, key) => $(id).onclick = e => { ST.set[key] = !(ST.set[key] !== false); e.currentTarget.classList.toggle('on', ST.set[key]); applySettings(); save(); updateMusic(); };
@@ -415,14 +416,9 @@ function openSettings() {
   $('#sVoiceMode').onchange = e => { ST.set.voiceMode = e.target.value; applySettings(); save(); const c = ch(ST.kibic) || ch('C'); say('Cześć! Tak teraz mówię!', c); };
   $('#sMic').onchange = e => { ST.set.micSens = e.target.value; applySettings(); save(); };
   $('#sResetMap').onclick = () => {
-    if (!confirm('Zresetować mapę? Gwiazdki i postęp fabuły znikną, postacie zostaną.')) return;
-    ST.stars = {}; ST.seen = { intro: true }; save();
+    if (!confirm('Zresetować cały postęp w grze? Gwiazdki, rekordy, fabuła i odblokowane postacie znikną.')) return;
+    Object.assign(ST, { stars: {}, chars: ['C', 'D', 'E'], seen: { intro: true }, kibic: 'C', records: {} }); save();
     closeOv(); renderHome();
-  };
-  $('#sReset').onclick = () => {
-    if (!confirm('Na pewno zacząć od nowa? Gwiazdki i postacie znikną.')) return;
-    const set = ST.set; Object.assign(ST, { stars: {}, chars: ['C', 'D', 'E'], seen: {}, kibic: 'C', set }); save();
-    closeOv(); renderHome(); startIntro();
   };
   $('#sClose').onclick = () => { closeOv(); if (!$('#home').classList.contains('hidden')) renderHome(); };
 }
