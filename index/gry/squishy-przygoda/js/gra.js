@@ -114,7 +114,7 @@ function updateMusic() {
   const silent = document.hidden || SqAudio.quiet || !SqAudio.enabled || ST.set.music === false;
   if (silent || (G && (G.useMic || G.done || G.kind !== 'fly'))) SqMusic.stop();
   else SqMusic.play();
-  if (G && G.kind === 'strip' && !G.done && !G.useMic && !silent) stripChord(); else if (!G || G.useMic || silent) SqChords.stop();
+  if (G && G.kind === 'strip' && !G.done && !G.useMic && !silent && !G.chordOn) { G.chordOn = true; stripChord(); } else if (!G || G.useMic || silent) SqChords.stop();
 }
 function stripChord() {
   if (G.wantMic && !G.micTried) return;
@@ -670,7 +670,12 @@ function flyLoop(ts) {
       const s = f.s0 + (f.s1 - f.s0) * e;
       f.el.style.transform = 'translate(' + (x - g.base / 2) + 'px,' + (y - g.base) + 'px) scale(' + s + ') rotate(' + (f.dir * 360 * e) + 'deg)';
       f.sh.style.opacity = Math.max(0, 1 - t * 2);
-      if (t >= 1) { f.state = 'sit'; f.el.classList.add('sit'); f.el.style.zIndex = 5; f.sh.remove(); setPose(f.el.querySelector('.fimg'), f.n, 'stoi'); }
+      if (t >= 1) { f.state = 'sit'; f.el.classList.add('sit'); f.el.style.zIndex = 5; f.sh.remove(); setPose(f.el.querySelector('.fimg'), f.n, 'stoi');
+        if (f.cheer) {                                   // dymek pojawia się tam, gdzie zwierzątko naprawdę siedzi
+          const { hl, talk } = f.cheer, hp = SqBabble.plan(hl, { max: 6 }); f.cheer = null;
+          const hb = bubble(f.el.querySelector('.fimg'), esc(hl), Math.max(1000, hp.ms + 900), { tag: 'fly' });
+          if (talk) { writeOut(hb, hp, 120); setTimeout(() => say(hl, ch(f.n), { max: 6 }), 120); }
+        } }
     }
   });
   G.flyers = G.flyers.filter(f => f.state !== 'gone');
@@ -715,9 +720,7 @@ function flyHit(f, src) {
   f.s1 = sitSize / g.base;
   f.el.querySelectorAll('.wing').forEach(w => w.remove());
   setPose(f.el.querySelector('.fimg'), f.n, 'skacze');
-  if (G.hits % 3 === 1 || G.L.count - G.hits < 1) { const hl = rnd(SQ_HIT_LINES), hp = SqBabble.plan(hl, { max: 6 });
-    const hb = bubble(f.el.querySelector('.fimg'), esc(hl), Math.max(1000, hp.ms + 900), { tag: 'fly' });
-    if (src !== 'mic') { writeOut(hb, hp, 380); setTimeout(() => say(hl, ch(f.n), { max: 6 }), 380); } }
+  if (G.hits % 3 === 1 || G.L.count - G.hits < 1) f.cheer = { hl: rnd(SQ_HIT_LINES), talk: src !== 'mic' };   // powie to po wylądowaniu
   $('#flyCount').textContent = '🐾 ' + G.hits + ' / ' + G.L.count;
   if (G.streak === 5 || G.streak === 10) kibicSay(G.streak === 5 ? 'Ale seria! 5 z rzędu!' : 'Niesamowite! 10 z rzędu!');
 }
@@ -838,7 +841,8 @@ function curTokEl() { return $('#stripCur .tok[data-t="' + G.ti + '"]'); }
 function markNow() {
   document.querySelectorAll('#stripCur .tok.now').forEach(e => e.classList.remove('now'));
   const el = curTokEl(); if (el) el.classList.add('now');
-  if (!G.useMic && !(G.wantMic && !G.micTried)) stripChord();
+  // pierwszy akord brzmi od razu; kolejne dopiero wtedy, gdy zagrasz właściwy dźwięk (żeby nic nie zgrzytało)
+  if (!G.chordOn && !G.useMic && !(G.wantMic && !G.micTried)) { G.chordOn = true; stripChord(); }
 }
 function stripPress(n, src, set) {
   if (G.transit) { G.queued.push([n, src, set]); return; }
@@ -912,6 +916,7 @@ function holdLevel(rms) {                          // mikrofon: falka trwa, dop�
 
 function tokHit(tok, n, src) {
   tok.hit.add(n);
+  if (!G.useMic && !(G.wantMic && !G.micTried)) { G.chordOn = true; stripChord(); }   // akord pod właśnie zagraną nutą
   G.lastHit = { n, t: performance.now() };
   G.wrongRun = 0;
   const el = curTokEl();
