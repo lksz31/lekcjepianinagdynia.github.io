@@ -173,6 +173,12 @@ function renderMap(kc, cur) {
     return;
   }
   window.SqMapPending = () => { window.SqMapPending = null; renderMap(kc, cur); };
+  // góra jeszcze się wczytuje: pasek zamiast starej, płaskiej mapy (płaska tylko, gdy przeglądarka nie ma WebGL)
+  if (!window.SqGoraNoGL && !renderMap.gaveUp) {
+    if (!box.querySelector('.gora-load')) box.innerHTML = '<div class="gora-wrap"><div class="gora-load wait"><div class="gl-t">Wczytywanie góry…</div><div class="gl-bar"><i></i></div></div></div>';
+    clearTimeout(renderMap.t); renderMap.t = setTimeout(() => { if (!window.SqGora) { renderMap.gaveUp = true; renderMap(kc, cur); } }, 15000);
+    return;
+  }
   const byCh = SQ_CHAPTERS.map((_, ci) => STATIONS.filter(s => s.ch === ci));
   const pts = mapPoints(byCh[0].length, byCh[1].length, byCh[2].length);
   let h = '<div class="amap" style="background-image:url(' + SQ_MAP.img + ')">';
