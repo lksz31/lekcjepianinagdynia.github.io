@@ -98,7 +98,7 @@ if (R) {
       float rr = r + (p.z - zs), ang = (p.x - uCamX) / r;
       vBA = ang;
       // czubek domyka się łagodnie i nieregularnie, a na samej górze zbiega się w jeden punkt
-      float cl = smoothstep(uYT - 4.0, uYT + 4.7, p.y);
+      float cl = smoothstep(uYT - 4.0, uYT + 2.5, p.y);   // górna krawędź (TOP) zawsze domyka się w punkt
       float n = 0.14 * sin(3.0 * ang + 1.3) + 0.08 * sin(7.0 * ang + 0.4) + 0.05 * sin(13.0 * ang + 2.2);
       rr *= max(0.0, 1.0 - pow(cl, 1.25) * (1.0 + n * (1.0 - cl)));
       float yy = p.y + r * 0.28 * cl * cl * (1.0 + 1.6 * n);
@@ -137,7 +137,6 @@ if (R) {
     const g = new THREE.PlaneGeometry(W, H, 220, 24), p = g.attributes.position;
     for (let i = 0; i < p.count; i++) {
       const x = p.getX(i) + W / 2; let yy = p.getY(i) + cy;
-      if (T.name === 'P4') { const f = Math.max(0, (yy - (TOP - 2.5)) / 2.5); yy += ridge(x) * f * f; }   // szczyty wystają nad grzbiet
       p.setXYZ(i, x, yy, zOf(x, yy) + 0.012 * idx);
     }
     g.computeVertexNormals();
