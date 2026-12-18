@@ -229,7 +229,14 @@ if (R) {
     return k ? n / k : 0;
   }
   // punkt ścieżki dla ułamkowej pozycji u (między kółkami)
+  let routes = [];
+  function routeAt(R, sl) {                           // punkt trasy w odległości sl od jej początku
+    const c = R.cum; sl = Math.max(0, Math.min(R.L, sl)); let lo = 0, hi = c.length - 1;
+    while (hi - lo > 1) { const m = (lo + hi) >> 1; if (c[m] <= sl) lo = m; else hi = m; }
+    const f = (sl - c[lo]) / ((c[hi] - c[lo]) || 1), a = R.pts[lo], b = R.pts[hi]; return { x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f };
+  }
   const posAt = u => { const i0 = Math.max(0, Math.min(marks.length - 1, Math.floor(u))), i1 = Math.min(marks.length - 1, i0 + 1), f = u - i0, a = marks[i0].userData, b = marks[i1].userData;
+    if (a.ci === b.ci && routes[a.ci]) { const q = routeAt(routes[a.ci], a.sl + (b.sl - a.sl) * f); return { x: q.x, y: q.y, lift: false, f }; }
     return { x: a.x + (b.x - a.x) * f, y: a.yy + (b.yy - a.yy) * f, lift: a.lift && i1 !== i0, f }; };
   const uToY = u => { const i0 = Math.max(0, Math.min(marks.length - 1, Math.floor(u))), i1 = Math.min(marks.length - 1, i0 + 1), f = u - i0; return marks[i0].userData.yy + (marks[i1].userData.yy - marks[i0].userData.yy) * f; };
   const sky = Array.from({ length: 12 }, (_, i) => {
@@ -448,27 +455,41 @@ if (R) {
       const m = stick(new THREE.Mesh(markGeo, new THREE.MeshBasicMaterial({ map: markTex({ state: 'open', label: e.label, stars: 0 }), transparent: true, opacity: 0.95, depthWrite: false, depthTest: false })), ex, ey, 0.06);
       Object.assign(m.userData, { extra: e.key }); m.renderOrder = 30; M.add(m); extras.push(m);
     });
-    const pos = [];
+    // trasa każdego rozdziału: ciągła linia wzdłuż zbocza, która trzyma się dróżek z panoram (programowanie dynamiczne),
+    // a kółka stoją na niej w równych odstępach — kropki biegną po tej samej trasie
+    const pos = []; routes = [];
     [0, 1, 2].forEach(ci => {
-      const list = data.stations.filter(s => s.ch === ci), [y0, y1] = CH_Y[ci];
-      list.forEach((s, k) => {
-        const yy = y0 + (y1 - y0) * (k + 0.5) / list.length; let best = { x: pathX(yy), yy, sc: -1 };
-        if (pixReady) for (let dx = -3; dx <= 3.001; dx += 0.3) for (let dy = -0.7; dy <= 0.701; dy += 0.175) {
-          const y2 = Math.min(y1, Math.max(y0, yy + dy)), d = dirt(pathX(yy) + dx, y2), sc = d - 0.04 * Math.abs(dx) - 0.12 * Math.abs(dy);
-          if (d > 0.3 && sc > best.sc) best = { x: pathX(yy) + dx, yy: y2, sc };
+      const list = data.stations.filter(s => s.ch === ci), [y0, y1] = CH_Y[ci], X0 = ci * W, X1 = ci * W + 0.94 * W;   // każdy rozdział = pełne okrążenie góry (duże odstępy)
+      const cols = Math.max(2, Math.round((X1 - X0) / 0.4)), DY = 0.15, NJ = 25, pts = [];
+      if (pixReady) {
+        const cost = [], from = [];
+        for (let c = 0; c <= cols; c++) {
+          const x = X0 + (X1 - X0) * c / cols, yc = y0 + (y1 - y0) * c / cols; cost.push([]); from.push([]);
+          for (let j = 0; j < NJ; j++) {
+            const yy = Math.min(y1 + 0.4, Math.max(y0 - 0.4, yc + (j - (NJ - 1) / 2) * DY));
+            const own = -dirt(x, yy) + 0.05 * Math.abs(yy - yc);
+            if (!c) { cost[c][j] = own; continue; }
+            let best = 1e9, bj = 0;
+            for (let k = Math.max(0, j - 3); k <= Math.min(NJ - 1, j + 3); k++) { const v = cost[c - 1][k] + 0.06 * (j - k) * (j - k); if (v < best) { best = v; bj = k; } }
+            cost[c][j] = best + own; from[c][j] = bj;
+          }
         }
-        const prev = pos[pos.length - 1];
-        if (prev && Math.hypot(best.x - prev.x, best.yy - prev.yy) < 1.25) best = { x: pathX(yy), yy };   // nie zlepiaj kółek
-        pos.push({ s, yy: best.yy, x: best.x });
-      });
+        let j = cost[cols].indexOf(Math.min(...cost[cols]));
+        for (let c = cols; c >= 0; c--) { const yc = y0 + (y1 - y0) * c / cols; pts.unshift({ x: X0 + (X1 - X0) * c / cols, y: Math.min(y1 + 0.4, Math.max(y0 - 0.4, yc + (j - (NJ - 1) / 2) * DY)) }); if (c) j = from[c][j]; }
+      } else for (let c = 0; c <= cols; c++) pts.push({ x: X0 + (X1 - X0) * c / cols, y: y0 + (y1 - y0) * c / cols });
+      for (let it = 0; it < 3; it++) for (let c = 1; c < pts.length - 1; c++) pts[c].y = (pts[c - 1].y + 2 * pts[c].y + pts[c + 1].y) / 4;   // wygładzenie
+      const cum = [0]; for (let c = 1; c < pts.length; c++) cum.push(cum[c - 1] + Math.hypot(pts[c].x - pts[c - 1].x, pts[c].y - pts[c - 1].y));
+      const R = { pts, cum, L: cum[cum.length - 1] }; routes[ci] = R;
+      list.forEach((s, k) => { const sl = R.L * (k + 0.5) / list.length, q = routeAt(R, sl); pos.push({ s, x: q.x, yy: q.y, ci, sl }); });
     });
     pos.forEach((p, i) => {
       const m = stick(new THREE.Mesh(markGeo, new THREE.MeshBasicMaterial({ map: markTex(p.s), transparent: true, opacity: p.s.state === 'cur' ? 1 : p.s.state === 'lock' ? 0.7 : 0.92, depthWrite: false, depthTest: false })), p.x, p.yy, 0.06);
-      Object.assign(m.userData, { idx: p.s.idx, x: p.x, yy: p.yy }); m.renderOrder = 30; M.add(m); marks.push(m);
+      Object.assign(m.userData, { idx: p.s.idx, x: p.x, yy: p.yy, ci: p.ci, sl: p.sl }); m.renderOrder = 30; M.add(m); marks.push(m);
       const nx = pos[i + 1]; if (!nx) return;
-      if (nx.s.ch !== p.s.ch) { m.userData.lift = true; return; }   // przejście między rozdziałami: kolejka zamiast kropek
-      const steps = Math.max(3, Math.round(Math.hypot(nx.x - p.x, nx.yy - p.yy) / 0.55));
-      for (let k = 1; k < steps; k++) { const y2 = p.yy + (nx.yy - p.yy) * k / steps, x2 = p.x + (nx.x - p.x) * k / steps, d = stick(new THREE.Mesh(dotGeo, dotMat.clone()), x2, y2, 0.05); d.userData.u = i + k / steps; d.userData.lit = -1e9; d.renderOrder = 30; M.add(d); dots.push(d); }
+      if (nx.ci !== p.ci) { m.userData.lift = true; return; }   // przejście między rozdziałami: kolejka zamiast kropek
+      const R = routes[p.ci], steps = Math.max(3, Math.round((nx.sl - p.sl) / 0.6));
+      for (let k = 1; k < steps; k++) { const q = routeAt(R, p.sl + (nx.sl - p.sl) * k / steps), d = stick(new THREE.Mesh(dotGeo, dotMat.clone()), q.x, q.y, 0.05);
+        d.userData.u = i + k / steps; d.userData.lit = -1e9; d.renderOrder = 30; M.add(d); dots.push(d); }
     });
     buildLifts();
     const ci = Math.max(0, marks.findIndex(m => m.userData.idx === data.cur));
@@ -503,8 +524,7 @@ if (R) {
       if (autoPan && !drag) camU += (goalU - camU) * Math.min(1, dt * 2.2);
       else if (!drag) { camU = Math.max(0, Math.min(marks.length - 1, camU + vel)); vel *= 0.9; }
       { const i0 = Math.max(0, Math.min(marks.length - 1, Math.floor(camU))), i1 = Math.min(marks.length - 1, i0 + 1), f = camU - i0;
-        const ty = marks[i0].userData.yy + (marks[i1].userData.yy - marks[i0].userData.yy) * f;   // punkt ścieżki pod kamerą
-        const tx = marks[i0].userData.x + (marks[i1].userData.x - marks[i0].userData.x) * f;
+        const cq = posAt(camU), ty = cq.y, tx = cq.x;   // punkt trasy pod kamerą
         camY += (ty - camY) * Math.min(1, dt * 6); camX += (tx - camX) * Math.min(1, dt * 6); }
       if (far) { cam.position.set(camX, TOP * 0.45, 48); cam.lookAt(camX, TOP * 0.42, zBase(TOP * 0.42)); }
       else { cam.position.set(camX, camY + 2.6, zBase(camY) + 12.5); cam.lookAt(camX, camY + 1.6, zBase(camY + 1.6)); }
