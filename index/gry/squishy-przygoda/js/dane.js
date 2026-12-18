@@ -72,33 +72,33 @@ const SQ_STORY = {
   // Wstęp: nikt jeszcze nie wie, że góra to śpiący olbrzym (to tajemnica aż do finału)
   intro: [
     ['C', 'Cześć! Jestem Czesio, chomik z klawisza C.'],
-    ['D', 'A ja jestem Dino, z klawisza D. Ciii… słyszysz to zgrzytanie?'],
-    ['E', 'Jestem Ela, z klawisza E. To zgrzyta coś w głębi tej wielkiej góry. Mgiełki szepczą, że ktoś tam śpi…'],
-    ['C', 'Przez te zgrzyty strumyk ze szczytu wysechł, łąka zrobiła się szara, a nasi przyjaciele rozbiegli się po górze!'],
-    ['D', 'Na samym szczycie coś zatkało źródło. Musimy tam wejść!'],
+    ['D', 'A ja jestem Dino, z klawisza D. Ciii… słyszysz to zgrzytanie?', 'gora/sceny/wstep-zgrzyt.webp'],
+    ['E', 'Jestem Ela, z klawisza E. To zgrzyta coś w głębi tej wielkiej góry. Wiatr szepcze, że ktoś tam śpi…', 'gora/sceny/wstep-zgrzyt.webp'],
+    ['C', 'Przez te zgrzyty strumyk ze szczytu wysechł, łąka zrobiła się szara, a nasi przyjaciele rozbiegli się po górze!', 'gora/sceny/wstep-dolina.webp'],
+    ['D', 'Na samym szczycie coś zatkało źródło. Musimy tam wejść!', 'gora/sceny/zator-caly.webp'],
     ['E', 'Zgrzyty uspokajają tylko dźwięki, które się lubią — piękna muzyka. Graj zadanka, a góra znów się zazieleni.'],
     ['C', 'Za każde zadanko dostaniesz gwiazdki. Do dzieła!'],
   ],
   // Po każdym ukończonym rozdziale (scenka na mapie)
   chapter: [
-    [['C', 'Słyszysz? Zgrzytanie trochę ucichło! Polanka znów jest zielona, a dzwonki podnoszą główki.'],
-     ['E', 'Wysoko na szczycie coś pękło… To Zator — kolczasta bryła, która zatkała źródło!'],
+    [['C', 'Słyszysz? Zgrzytanie trochę ucichło! Polanka znów jest zielona, a dzwonki podnoszą główki.', 'gora/sceny/rozdzial-1.webp'],
+     ['E', 'Wysoko na szczycie coś pękło… To Zator — kolczasta bryła, która zatkała źródło!', 'gora/sceny/zator-rysa.webp'],
      ['D', 'Dźwięki, które się lubią — jak C i E — zrobiły w nim pierwszą rysę. Idziemy wyżej, do Stawu!']],
-    [['F', 'Kwa! Na tarasach znów robi się zielono, a echo w górach powtarza nasze melodie coraz ładniej…'],
-     ['C', 'Zator pęka coraz mocniej! Ale ziemia wciąż czasem drży, jakby ktoś przewracał się przez sen.'],
+    [['F', 'Kwa! Na tarasach znów robi się zielono, a echo w górach powtarza nasze melodie coraz ładniej…', 'gora/sceny/rozdzial-2.webp'],
+     ['C', 'Zator pęka coraz mocniej! Ale ziemia wciąż czasem drży, jakby ktoś przewracał się przez sen.', 'gora/sceny/zator-pekniety.webp'],
      ['G', 'Ciekawe, kto tu tak niespokojnie śpi… Chodźmy do Lasu!']],
-    [['H', 'Hop! Las ożył, grzybki świecą, a Zator ledwo się trzyma!'],
+    [['H', 'Hop! Las ożył, grzybki świecą, a Zator ledwo się trzyma!', 'gora/sceny/rozdzial-3.webp'],
      ['C', 'Jeszcze tylko ostatni krok na szczyt. Zagrajmy wszyscy razem!']],
   ],
   // Finał: odkrycie — „szczyt” to tylko ramię śpiącego olbrzyma; olbrzym się nie budzi, tylko uspokaja
   finale: [
-    ['C', 'Udało się! Wszystkie nuty zagrały razem i Zator rozsypał się w błyszczący piasek. Źródło znów tryska!'],
-    ['H', 'Patrzcie… mgła się rozstępuje…'],
-    ['G', 'To nie był szczyt… to było RAMIĘ! Cała ta góra to olbrzym, który śpi od tysiąca lat!', 'gora/olbrzym-spi.webp'],
-    ['E', 'Zgrzytał przez sen, bo śnił coś smutnego. Twoja muzyka go uspokoiła — zobacz, jak się uśmiecha!', 'gora/olbrzym-spokoj.webp'],
-    ['D', 'A to echo, które uczyło się melodii… to był jego głos! Przez sen nucił razem z tobą.', 'gora/olbrzym-spokoj.webp'],
-    ['F', 'Znaleźliśmy wszystkich przyjaciół, a dolina znów jest kolorowa. Jesteś Mistrzem Squishy!'],
-    ['C', 'A prawdziwy szczyt… jest jeszcze wyżej, w chmurach. Ale to już następna przygoda!'],
+    ['C', 'Udało się! Wszystkie nuty zagrały razem i Zator rozsypał się w błyszczący piasek. Źródło znów tryska!', 'gora/sceny/final-zator.webp'],
+    ['H', 'Patrzcie… mgła się rozstępuje…', 'gora/sceny/olbrzym-spi.webp'],
+    ['G', 'To nie był szczyt… to było RAMIĘ! Cała ta góra to olbrzym, który śpi od tysiąca lat!', 'gora/sceny/olbrzym-spi.webp'],
+    ['E', 'Zgrzytał przez sen, bo śnił coś smutnego. Twoja muzyka go uspokoiła — zobacz, jak się uśmiecha!', 'gora/sceny/olbrzym-spokoj.webp'],
+    ['D', 'A to echo, które uczyło się melodii… to był jego głos! Przez sen nucił razem z tobą.', 'gora/sceny/olbrzym-spokoj.webp'],
+    ['F', 'Znaleźliśmy wszystkich przyjaciół, a dolina znów jest kolorowa. Jesteś Mistrzem Squishy!', 'gora/sceny/rozdzial-1.webp'],
+    ['C', 'A prawdziwy szczyt… jest jeszcze wyżej, w chmurach. Ale to już następna przygoda!', 'gora/sceny/final-szczyt.webp'],
   ],
   unlock: {
     F: [['F', 'Kwa, kwa! Hura, znalazłam się! Jestem Fela, kaczuszka z klawisza F.'],
@@ -111,7 +111,7 @@ const SQ_STORY = {
         ['H', 'Teraz jest nas siedmioro — cała gromadka! W lesie czekają ostatnie zadanka.']],
   },
   // Szepty na mapie, gdy góra wierci się przez sen (im dalej w przygodzie, tym spokojniej)
-  rumble: ['Słyszysz? Coś zgrzyta w głębi góry…', 'Mgiełki szepczą: ciii… ktoś tu śpi.', 'Ziemia lekko zadrżała!', 'Brrr… to zgrzytanie dochodzi ze środka góry.', 'Echo powtarza nasze melodie… coraz ładniej.'],
+  rumble: ['Słyszysz? Coś zgrzyta w głębi góry…', 'Wiatr szepcze: ciii… ktoś tu śpi.', 'Ziemia lekko zadrżała!', 'Brrr… to zgrzytanie dochodzi ze środka góry.', 'Echo powtarza nasze melodie… coraz ładniej.'],
 };
 
 /* Zadanka „lot”: zwierzątka lecą w twoją stronę. */
