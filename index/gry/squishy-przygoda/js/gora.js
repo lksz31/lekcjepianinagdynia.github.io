@@ -153,16 +153,32 @@ if (R) {
       m.center.set(0.5, 0.12); m.scale.set(h * ASP[n], h, 1);
       m.position.set(x, yy, zOf(x, yy) + 0.15); m.userData = { bx: x, t, n, ci, h, ph: Math.random() * 6.28 }; m.renderOrder = 25;
       M.add(m); views.push(m);
+      if (n === 'zator') { zSpr = m; zCrack.position.copy(m.position); zCrack.position.z += 0.25; zCrack.userData.bx = x; }
     });
+  }
+  /* pęknięcia Zatora: świecące rysy, coraz więcej z każdym rozdziałem */
+  let zSpr = null, story = 0, finaleSeen = false, shakeT = -9, shakeA = 0;
+  const crackCv = document.createElement('canvas'); crackCv.width = crackCv.height = 256;
+  const crackT = new THREE.CanvasTexture(crackCv); crackT.colorSpace = THREE.SRGBColorSpace;
+  const zCrack = new THREE.Sprite(new THREE.SpriteMaterial({ map: crackT, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }));
+  zCrack.center.set(0.5, 0.12); zCrack.scale.set(2.4, 2.4, 1); zCrack.renderOrder = 27; M.add(zCrack);
+  function drawCracks(level) {                      // level 0..3 (ile rozdziałów ukończono)
+    const x = crackCv.getContext('2d'); x.clearRect(0, 0, 256, 256);
+    let r = 7; const rn = () => (r = (r * 9301 + 49297) % 233280) / 233280;
+    const n = [0, 3, 6, 10][Math.min(3, level)];
+    for (let i = 0; i < n; i++) {
+      let px = 128 + (rn() - 0.5) * 60, py = 150 + (rn() - 0.5) * 50;
+      x.beginPath(); x.moveTo(px, py);
+      for (let k = 0; k < 5; k++) { px += (rn() - 0.5) * 46; py += (rn() - 0.65) * 40; x.lineTo(px, py); }
+      x.shadowColor = '#ffd36b'; x.shadowBlur = 14; x.strokeStyle = 'rgba(255,226,140,0.95)'; x.lineWidth = 3 + level; x.stroke();
+    }
+    crackT.needsUpdate = true;
   }
   function scatterAll() {
     const inT = n => { const [a, b] = tierY(n); return rnd(a + 0.6, b - 0.8); };
     const put = (n, cnt, h, tier) => { for (let i = 0, tries = 0; i < cnt && tries < 80; tries++) {
       const yy = inT(tier), x = rnd(0, W); if (nearPath(x, yy)) continue; spr(n, x, yy, h * rnd(0.9, 1.1), CH_OF[tier]); i++; } };
-    [['domek', 4, 1.3], ['palec', 3, 0.9], ['dzwonek', 6, 0.7], ['trzciny', 3, 0.9], ['schodki', 2, 1.0]].forEach(o => put(...o, 'P1'));
-    [['dzwonek', 3, 0.6]].forEach(o => put(...o, 'Ł0'));
-    [['metronom', 2, 1.6], ['metronom2', 2, 1.6], ['bebniak', 3, 0.9], ['paproc', 5, 0.7], ['mostek', 2, 0.9]].forEach(o => put(...o, 'P2'));
-    [['grota', 3, 1.4], ['grzybki', 5, 0.7], ['kolejka', 3, 1.4], ['bebniak', 2, 0.9]].forEach(o => put(...o, 'P3'));
+    // bez dodatkowych obiektów (domki, rośliny itd.) — tylko panoramy; Zator na szczycie zostaje jako cel wspinaczki
     spr('zator', pathX(PY1) % W, PY1 + 1.6, 2.6, 3);
   }
 
@@ -181,7 +197,7 @@ if (R) {
   function markTex(st) {
     const key = st.state + '|' + st.label + '|' + st.stars; if (texCache[key]) return texCache[key];
     const c = document.createElement('canvas'); c.width = c.height = 160; const x = c.getContext('2d');
-    const col = { done: ['rgba(255,226,140,0.9)', '#8a5d0c'], cur: ['rgba(255,255,255,0.96)', '#2f6b5a'], open: ['rgba(255,255,255,0.8)', '#2f6b5a'], lock: ['rgba(235,238,232,0.5)', 'rgba(70,80,75,0.7)'] }[st.state];
+    const col = { done: ['rgba(255,226,140,0.42)', '#8a5d0c'], cur: ['rgba(255,255,255,0.55)', '#2f6b5a'], open: ['rgba(255,255,255,0.32)', '#2f6b5a'], lock: ['rgba(235,238,232,0.18)', 'rgba(70,80,75,0.55)'] }[st.state];
     const g = x.createRadialGradient(80, 76, 12, 80, 76, 66); g.addColorStop(0, col[0]); g.addColorStop(0.78, col[0]); g.addColorStop(1, 'rgba(255,255,255,0)');
     x.fillStyle = g; x.beginPath(); x.arc(80, 76, 66, 0, 7); x.fill();
     x.lineWidth = 6; x.strokeStyle = col[1]; x.globalAlpha = st.state === 'lock' ? 0.5 : 0.9; x.beginPath(); x.arc(80, 76, 48, 0, 7); x.stroke(); x.globalAlpha = 1;
@@ -192,7 +208,7 @@ if (R) {
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return (texCache[key] = t);
   }
   const markGeo = new THREE.PlaneGeometry(1.35, 1.35), dotGeo = new THREE.CircleGeometry(0.09, 12);
-  const dotMat = new THREE.MeshBasicMaterial({ color: '#f4efe2', transparent: true, opacity: 0.75, depthWrite: false });
+  const dotMat = new THREE.MeshBasicMaterial({ color: '#f4efe2', transparent: true, opacity: 0.5, depthWrite: false });
   let marks = [], dots = [];
 
   /* kibic: leży płasko na zboczu nad zadankiem, przesuwa się po ścieżce */
@@ -230,7 +246,7 @@ if (R) {
       list.forEach((s, k) => { const yy = y0 + (y1 - y0) * (k + 0.5) / list.length; pos.push({ s, yy, x: pathX(yy) }); });
     });
     pos.forEach((p, i) => {
-      const m = stick(new THREE.Mesh(markGeo, new THREE.MeshBasicMaterial({ map: markTex(p.s), transparent: true, depthWrite: false })), p.x, p.yy, 0.06);
+      const m = stick(new THREE.Mesh(markGeo, new THREE.MeshBasicMaterial({ map: markTex(p.s), transparent: true, opacity: p.s.state === 'cur' ? 0.92 : p.s.state === 'lock' ? 0.55 : 0.75, depthWrite: false })), p.x, p.yy, 0.06);
       Object.assign(m.userData, { idx: p.s.idx, x: p.x, yy: p.yy }); m.renderOrder = 30; M.add(m); marks.push(m);
       const nx = pos[i + 1]; if (!nx) return;
       for (let k = 1; k <= 3; k++) { const y2 = p.yy + (nx.yy - p.yy) * k / 4, d = stick(new THREE.Mesh(dotGeo, dotMat), pathX(y2), y2, 0.05); d.renderOrder = 30; M.add(d); dots.push(d); }
@@ -271,6 +287,10 @@ if (R) {
         u.t.offset.x = (((Math.round(rel / (Math.PI / 4)) % 8) + 8) % 8) / 8;
       });
       marks.forEach(follow); dots.forEach(follow);
+      if (zSpr) { zSpr.visible = !finaleSeen && !far; zCrack.visible = zSpr.visible && story > 0;
+        zCrack.position.x = wrapTo(zCrack.userData.bx, camX); zCrack.material.opacity = 0.65 + 0.35 * Math.sin(now / 500); }
+      const sk = (now - shakeT) / 1000;                 // góra wierci się przez sen
+      if (sk < 1.6) { const a = shakeA * (1 - sk / 1.6); cam.position.x += Math.sin(now / 37) * a * 0.25; cam.position.y += Math.sin(now / 29) * a * 0.18; }
       kibU += (cur - kibU) * Math.min(1, dt * 3);
       const i0 = Math.max(0, Math.min(marks.length - 1, Math.floor(kibU))), i1 = Math.min(marks.length - 1, i0 + 1), f = kibU - i0;
       const ky = marks[i0].userData.yy + (marks[i1].userData.yy - marks[i0].userData.yy) * f, kx = pathX(ky);
@@ -291,7 +311,16 @@ if (R) {
       box = container; data = d; build();
       if (wrap.parentNode !== container) { container.innerHTML = ''; container.appendChild(wrap); }
       (d.life || []).forEach((v, i) => { lifeWant[i] = 0.15 + 0.85 * v; });
+      const lv = (d.life || []).slice(0, 3).filter(v => v >= 1).length;
+      if (lv !== story) { story = lv; drawCracks(lv); if (lv > 0) shakeT = performance.now(), shakeA = 0.35; }
+      finaleSeen = !!d.finaleSeen;
       layout(); kick();
+    },
+    rumble(a = 0.5) { shakeT = performance.now(); shakeA = a; },
+    kibicScreen() {                                     // gdzie na ekranie jest kibic (do dymków)
+      if (!box || !visible()) return null;
+      const v = new THREE.Vector3().setFromMatrixPosition(kib.matrixWorld).project(cam), r = cv.getBoundingClientRect();
+      return { x: r.left + (v.x + 1) / 2 * r.width, y: r.top + (1 - v.y) / 2 * r.height - 40 };
     },
     debug: { pan: x => { autoPan = false; camX = x; vel = 0; }, marks: () => marks.length,
       clean(on = true) { far = on; [...marks, ...dots, kib, kibSh, ...views, ...high, ...sky].forEach(o => o.visible = !on); scene.fog.far = on ? 400 : 46; scene.fog.near = on ? 300 : 16; } },
