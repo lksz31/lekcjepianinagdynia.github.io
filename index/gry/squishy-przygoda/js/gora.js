@@ -142,7 +142,8 @@ if (R) {
   const CH_Y = [[PY0, tierY('P1')[1]], [tierY('Ł1')[0] + 0.6, tierY('P2')[1]], [tierY('Ł2')[0] + 0.6, PY1]];
 
   /* obiekty z 8 widokami (pokazują stronę widzianą z kamery) */
-  const ASP = { domek: 1.23, palec: 2.12, schodki: 1.09, dzwonek: 1.0, trzciny: 0.6, metronom: 0.59, metronom2: 0.62, mostek: 1.76,
+  const ASP = { wagonik: 1.27, 'stacja-gora': 1.08, 'stacja-dol': 0.87, zrodlo: 1.23, echo: 0.72, swietlik: 0.96, mgielka: 0.81, 'chmurka-wesola': 0.95, 'chmurka-smutna': 1.0,
+    domek: 1.23, palec: 2.12, schodki: 1.09, dzwonek: 1.0, trzciny: 0.6, metronom: 0.59, metronom2: 0.62, mostek: 1.76,
     paproc: 0.78, bebniak: 0.99, grota: 0.99, grzybki: 0.85, kolejka: 0.87, zator: 1.06 };
   const views = [], atlas = {};
   const loadAtlas = n => atlas[n] || (atlas[n] = new Promise(r => L.load(A + 'spr/' + n + '.webp', t => { t.colorSpace = THREE.SRGBColorSpace; r(t); })));
@@ -174,12 +175,51 @@ if (R) {
     }
     crackT.needsUpdate = true;
   }
+  /* mieszkańcy i elementy fabuły: stoją przy ścieżce (nad nią albo pod nią), widoczne zależnie od postępu */
+  const STORY = { story: () => story, fin: () => finaleSeen };
+  function deco(n, x, yy, h, o = {}) {              // jak spr(), ale z opcjami: when (kiedy widać), bob (unoszenie), view (stały widok), glow
+    return loadAtlas(n).then(base => {
+      const t = base.clone(); t.repeat.set(1 / 8, 1); t.needsUpdate = true;
+      const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, alphaTest: 0.05, depthWrite: !o.glow }));
+      m.center.set(0.5, 0.12); m.scale.set(h * ASP[n], h, 1);
+      m.position.set(x, yy, zOf(x, yy) + (o.out || 0.3));
+      m.userData = Object.assign({ bx: x, by: yy, t, n, ci: 3, h, ph: Math.random() * 6.28, deco: true }, o);
+      m.renderOrder = o.glow ? 33 : 26; M.add(m); views.push(m); return m;
+    });
+  }
+  const besidePath = (yy, dy, dx = 0) => [pathX(yy) + dx, yy + dy];
+  let lift = null, wag = null, mgielki = [];
+  function storyObjects() {
+    // Chmurka-Mruczka na przejściu Polanka → Staw: smutna, dopóki 1. rozdział nie jest ukończony, potem wesoła
+    const yc = CH_Y[1][0] - 0.2, [cx, cy] = besidePath(yc, 2.3);
+    deco('chmurka-smutna', cx, cy, 1.5, { when: () => story < 1, bob: 0.25, out: 0.9 });
+    deco('chmurka-wesola', cx, cy, 1.5, { when: () => story >= 1, bob: 0.35, out: 0.9 });
+    // Echo: dwa kamienne duszki przy ścieżce na tarasach
+    [0.25, 0.7].forEach((f, i) => { const yy = CH_Y[1][0] + (CH_Y[1][1] - CH_Y[1][0]) * f, [ex, ey] = besidePath(yy, i ? -1.7 : 1.9); deco('echo', ex, ey, 1.0, { ci: 1 }); });
+    // Świetliki w lesie: pojawiają się, gdy las ożyje (po 2. rozdziale), unoszą się i świecą
+    for (let i = 0; i < 7; i++) { const yy = CH_Y[2][0] + (CH_Y[2][1] - CH_Y[2][0]) * (i + 0.5) / 7, [fx, fy] = besidePath(yy, (i % 2 ? -1 : 1) * rnd(1.4, 2.4), rnd(-1, 1));
+      deco('swietlik', fx, fy, 0.55, { when: () => story >= 2, bob: 0.5, glow: true, out: 0.8 }); }
+    // Wyciąg: stacja dolna nad Tarasami, górna w Lesie, liny-pięciolinia i jeżdżący wagonik (rusza, gdy las ożyje)
+    const y0 = tierY('Ł2')[0] + 0.4, y1 = y0 + 6.5, [lx, ly] = besidePath(y0, 2.6), ux = lx + 9, uy = y1;
+    deco('stacja-dol', lx, ly, 2.3, { view: 1, ci: 1 }); deco('stacja-gora', ux, uy, 2.2, { view: 1, ci: 2 });
+    const a = new THREE.Vector3(lx + 0.35, ly + 2.0, zOf(lx, ly) + 0.5), b = new THREE.Vector3(ux - 0.4, uy + 1.3, zOf(ux, uy) + 0.5);
+    lift = { a, b, g: new THREE.Group(), bx: lx };
+    for (let k = 0; k < 5; k++) {                     // pięć lin jak pięciolinia
+      const pts = []; for (let j = 0; j <= 20; j++) { const t = j / 20, p = a.clone().lerp(b, t); p.y += k * 0.07 - 0.14 - Math.sin(t * Math.PI) * 0.35; pts.push(p); }
+      lift.g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: '#b89a6c' })));
+    }
+    lift.g.renderOrder = 26; M.add(lift.g);
+    deco('wagonik', lx, ly, 0.95, { view: 1, ci: 2, out: 0.6 }).then(m => { wag = m; });
+    // Źródło na szczycie: zamiast Zatora po finale
+    deco('zrodlo', pathX(PY1) % W, PY1 + 1.6, 2.6, { when: () => finaleSeen });
+  }
   function scatterAll() {
     const inT = n => { const [a, b] = tierY(n); return rnd(a + 0.6, b - 0.8); };
     const put = (n, cnt, h, tier) => { for (let i = 0, tries = 0; i < cnt && tries < 80; tries++) {
       const yy = inT(tier), x = rnd(0, W); if (nearPath(x, yy)) continue; spr(n, x, yy, h * rnd(0.9, 1.1), CH_OF[tier]); i++; } };
     // bez dodatkowych obiektów (domki, rośliny itd.) — tylko panoramy; Zator na szczycie zostaje jako cel wspinaczki
     spr('zator', pathX(PY1) % W, PY1 + 1.6, 2.6, 3);
+    storyObjects();
   }
 
   /* płaskie rzeczy „przyklejone” do zbocza */
@@ -282,8 +322,19 @@ if (R) {
       walls.position.x = W * Math.round(camX / W);
       lifeU.forEach((u, i) => { u.value += (lifeWant[i] - u.value) * Math.min(1, dt * 1.5); });
       views.forEach(m => {
-        const u = m.userData; m.position.x = wrapTo(u.bx, camX);
-        if (u.n !== 'zator') {
+        const u = m.userData;
+        if (u.follow && marks[cur]) { const mk = marks[cur].userData; u.bx = mk.x + u.follow * 2.6; u.by = mk.yy + 1.5; }
+        m.position.x = wrapTo(u.bx, camX);
+        if (u.deco) {
+          m.visible = !far && (!u.when || u.when());
+          m.position.y = u.by + (u.bob ? Math.sin(now / 900 + u.ph) * u.bob : 0);
+          if (u.follow) m.position.z = zOf(m.position.x, u.by) + u.out;
+          const life = lifeU[u.ci].value;
+          if (u.glow) m.material.opacity = 0.75 + 0.25 * Math.sin(now / 300 + u.ph);
+          else if (u.n === 'mgielka') m.material.opacity = 0.75;
+          else m.material.color.setRGB(0.7 + 0.3 * life, 0.72 + 0.28 * life, 0.68 + 0.32 * life);
+          if (u.view !== undefined) { u.t.offset.x = u.view / 8; return; }
+        } else if (u.n !== 'zator') {
           const life = lifeU[u.ci].value, sway = { dzwonek: 0.16, trzciny: 0.1, paproc: 0.08, grzybki: 0.03 }[u.n] || 0;
           if (sway) m.material.rotation = Math.sin(now / 700 + u.ph) * sway * (0.4 + life);
           const grow = (u.n === 'dzwonek' || u.n === 'paproc') ? 0.8 + 0.35 * life : 1;
@@ -294,6 +345,14 @@ if (R) {
         u.t.offset.x = (((Math.round(rel / (Math.PI / 4)) % 8) + 8) % 8) / 8;
       });
       marks.forEach(follow); dots.forEach(follow);
+      if (lift) {
+        lift.g.position.x = wrapTo(lift.bx, camX) - lift.bx; lift.g.visible = !far;
+        if (wag) {                                       // wagonik jeździ tam i z powrotem, gdy las ożył; wcześniej stoi na dole
+          const t = story >= 2 ? 0.5 - 0.5 * Math.cos(now / 6000) : 0.04, p = lift.a.clone().lerp(lift.b, t);
+          p.y -= Math.sin(t * Math.PI) * 0.35 + 0.95;
+          wag.userData.bx = p.x; wag.userData.by = p.y; wag.position.z = p.z + 0.1;
+        }
+      }
       if (zSpr) { zSpr.visible = !finaleSeen && !far; zCrack.visible = zSpr.visible && story > 0;
         zCrack.position.x = wrapTo(zCrack.userData.bx, camX); zCrack.material.opacity = 0.65 + 0.35 * Math.sin(now / 500); }
       const sk = (now - shakeT) / 1000;                 // góra wierci się przez sen
@@ -330,7 +389,7 @@ if (R) {
       return { x: r.left + (v.x + 1) / 2 * r.width, y: r.top + (1 - v.y) / 2 * r.height - 40 };
     },
     debug: { pan: u => { autoPan = false; camU = u; vel = 0; }, marks: () => marks.length,
-      clean(on = true) { far = on; [...marks, ...dots, kib, kibSh, ...views, ...high, ...sky].forEach(o => o.visible = !on); scene.fog.far = on ? 400 : 46; scene.fog.near = on ? 300 : 16; } },
+      clean(on = true) { far = on; if (lift) lift.g.visible = !on; [...marks, ...dots, kib, kibSh, ...views, ...high, ...sky].forEach(o => o.visible = !on); scene.fog.far = on ? 400 : 46; scene.fog.near = on ? 300 : 16; } },
   };
   if (typeof window.SqMapPending === 'function') window.SqMapPending();
 }
