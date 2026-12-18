@@ -97,9 +97,11 @@ if (R) {
       float zs = (p.y >= 0.0 ? -0.42 * p.y : -0.42 * p.y + 0.16 * p.y * p.y) - (p.y > uYC ? 0.2 * (p.y - uYC) * (p.y - uYC) : 0.0);
       float rr = r + (p.z - zs), ang = (p.x - uCamX) / r;
       vBA = ang;
-      float cl = smoothstep(uYT - 1.0, uYT + 3.5, p.y);       // sam czubek domyka się jak kopuła
-      rr *= 1.0 - 0.92 * cl * cl;
-      float yy = p.y + r * 0.35 * cl * cl;
+      // czubek domyka się łagodnie i nieregularnie, a na samej górze zbiega się w jeden punkt
+      float cl = smoothstep(uYT - 4.0, uYT + 4.7, p.y);
+      float n = 0.14 * sin(3.0 * ang + 1.3) + 0.08 * sin(7.0 * ang + 0.4) + 0.05 * sin(13.0 * ang + 2.2);
+      rr *= max(0.0, 1.0 - pow(cl, 1.25) * (1.0 + n * (1.0 - cl)));
+      float yy = p.y + r * 0.28 * cl * cl * (1.0 + 1.6 * n);
       return vec3(uCamX + rr * sin(ang), yy, zs - r + rr * cos(ang));
     }
   `;
