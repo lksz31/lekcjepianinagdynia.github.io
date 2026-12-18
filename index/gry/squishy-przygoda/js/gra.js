@@ -153,6 +153,8 @@ function renderMap(kc, cur) {
       life: (() => { const f = SQ_CHAPTERS.map((_, ci) => { const c = STATIONS.filter(s => s.ch === ci && !s.game); return c.filter(s => (ST.stars[s.id] || 0) > 0).length / c.length; });
         return f.concat([f.every(v => v >= 1) ? 1 : 0]); })(),
       finaleSeen: !!ST.seen.finale,
+      // ptaszek-podpowiadacz ćwierka pierwszą nutę bieżącego zadanka
+      hint: (() => { try { const st = STATIONS[cur]; return st && st.ex ? parseEx(SQ_EX[st.ex - 1]).flat(2)[0].notes[0] : (st && st.notes ? st.notes[0] : 'C'); } catch (e) { return 'C'; } })(),
       stations: STATIONS.map(s => {
         const un = stUnlocked(s.idx), stars = ST.stars[s.id] || 0;
         return { idx: s.idx, ch: s.ch, stars: un ? stars : 0, state: !un ? 'lock' : s.idx === cur ? 'cur' : stars ? 'done' : 'open',
@@ -403,6 +405,7 @@ function openSettings() {
     '<div class="set-row"><div>🗣️ Głos zwierzątek<small>„Zwierzęcy” — gadają sylabkami, każde na swojej nucie (Czesio na C … Hania na H).</small></div><select id="sVoiceMode"><option value="zwierzaki">zwierzęcy</option><option value="lektor"' + (SqVoice.available() ? '' : ' disabled') + '>lektor czyta słowa</option><option value="cisza">bez głosu</option></select></div>' +
     '<div class="set-row"><div>🎤 Czułość mikrofonu<small>Wyższa — słyszy cichsze pianino, ale też więcej hałasu.</small></div><select id="sMic"><option value="low">niska</option><option value="mid">średnia</option><option value="high">wysoka</option></select></div>' +
     '<div class="set-row"><div>👩‍🏫 Tryb nauczyciela<small>Wszystkie zadanka otwarte od razu (gwiazdki i postacie nadal zdobywa się normalnie).</small></div>' + sw('sTeach', ST.set.teacher) + '</div>' +
+    '<div class="set-row"><div>🗺️ Resetuj mapę<small>Zeruje gwiazdki i fabułę góry (Zator, scenki, finał). Postacie zostają.</small></div><button class="chip-btn" id="sResetMap">Resetuj</button></div>' +
     '<div class="set-row" style="border:none"><div>🔄 Zacznij przygodę od nowa<small>Usuwa gwiazdki i odblokowane postacie.</small></div><button class="chip-btn" id="sReset">Wyczyść</button></div>' +
     '<div class="btns"><button class="big-btn blue" id="sClose">Gotowe</button></div></div>');
   $('#sMic').value = ST.set.micSens;
@@ -411,6 +414,11 @@ function openSettings() {
   $('#sVoiceMode').value = ST.set.voiceMode;
   $('#sVoiceMode').onchange = e => { ST.set.voiceMode = e.target.value; applySettings(); save(); const c = ch(ST.kibic) || ch('C'); say('Cześć! Tak teraz mówię!', c); };
   $('#sMic').onchange = e => { ST.set.micSens = e.target.value; applySettings(); save(); };
+  $('#sResetMap').onclick = () => {
+    if (!confirm('Zresetować mapę? Gwiazdki i postęp fabuły znikną, postacie zostaną.')) return;
+    ST.stars = {}; ST.seen = { intro: true }; save();
+    closeOv(); renderHome();
+  };
   $('#sReset').onclick = () => {
     if (!confirm('Na pewno zacząć od nowa? Gwiazdki i postacie znikną.')) return;
     const set = ST.set; Object.assign(ST, { stars: {}, chars: ['C', 'D', 'E'], seen: {}, kibic: 'C', set }); save();

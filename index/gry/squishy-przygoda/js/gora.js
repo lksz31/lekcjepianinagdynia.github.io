@@ -32,7 +32,8 @@ if (R) {
 
   /* zbocze: x wzdłuż góry (pętla o długości W), y w górę, z w głąb (zbocze odchyla się do tyłu, podnóże rozlewa się do przodu) */
   const W = 64, TAU = Math.PI * 2;
-  const zBase = y => y >= 0 ? -0.42 * y : -0.42 * y + 0.16 * y * y;
+  let YC = 1e9;                                    // od tej wysokości zbocze zwija się do tyłu (szczyt)
+  const zBase = y => (y >= 0 ? -0.42 * y : -0.42 * y + 0.16 * y * y) - (y > YC ? 0.2 * (y - YC) * (y - YC) : 0);
   const bump = (x, y) => { const k = TAU * x / W; return 0.35 * Math.sin(3 * k + 0.25 * y) + 0.18 * Math.sin(7 * k - 0.4 * y + 1.7) + 0.1 * Math.sin(13 * k + 0.8 * y + 0.4); };
   const zOf = (x, y) => zBase(y) + bump(x, y);
   const wrapTo = (x, ref) => x + W * Math.round((ref - x) / W);       // ta kopia x, która jest najbliżej ref
@@ -48,7 +49,9 @@ if (R) {
   ].map(([name, pano]) => ({ name, pano, h: W / (PANO_ASP * pano.length) * 1.12 }));   // wysokość z proporcji — nic nie jest rozciągnięte
   let y = -TIERS[0].h;
   TIERS.forEach(T => { T.y0 = y; y += T.h; });
-  const TOP = y;
+  const TOP = y; YC = TOP - 5;
+  // postrzępiony grzbiet szczytu (okresowy w poziomie, więc pętla się zgadza)
+  const ridge = x => { const k = TAU * x / W; return 1.4 * Math.pow(0.5 + 0.5 * Math.sin(3 * k + 0.7), 2) + 0.6 * Math.pow(0.5 + 0.5 * Math.sin(7 * k + 2.1), 3) + 0.25 * Math.sin(17 * k); };
   const tierY = n => { const T = TIERS.find(t => t.name === n); return [T.y0, T.y0 + T.h]; };
 
   const loadImg = s => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = s; });
@@ -96,7 +99,8 @@ if (R) {
     const ov = idx > 0 ? T.h * FADE / (1 - FADE) : 0, H = T.h + ov, cy = T.y0 - ov + H / 2;
     const g = new THREE.PlaneGeometry(W, H, 220, 24), p = g.attributes.position;
     for (let i = 0; i < p.count; i++) {
-      const x = p.getX(i) + W / 2, yy = p.getY(i) + cy;
+      const x = p.getX(i) + W / 2; let yy = p.getY(i) + cy;
+      if (T.name === 'P4') { const f = Math.max(0, (yy - (TOP - 2.5)) / 2.5); yy += ridge(x) * f * f; }   // szczyty wystają nad grzbiet
       p.setXYZ(i, x, yy, zOf(x, yy) + 0.012 * idx);
     }
     g.computeVertexNormals();
@@ -115,10 +119,6 @@ if (R) {
   { const x = puff.getContext('2d'), g = x.createRadialGradient(64, 64, 4, 64, 64, 62);
     g.addColorStop(0, 'rgba(255,255,255,0.95)'); g.addColorStop(0.5, 'rgba(255,255,255,0.55)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128); }
   const puffT = new THREE.CanvasTexture(puff), high = [];
-  for (let k = 0; k < 5; k++) for (let i = 0; i < 16; i++) {                    // mgła ponad bieżącym miejscem (tajemnica: nie widać, jak wysoko sięga góra)
-    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: puffT, transparent: true, opacity: 0.5 + k * 0.1, depthWrite: false, fog: false }));
-    s.userData = { dx: (i / 16 - 0.5) * 60 + rnd(-2, 2), k, sp: rnd(0.1, 0.3) }; s.scale.set(12, 6, 1); s.renderOrder = 41; M.add(s); high.push(s);
-  }
   function cloudTex(seed) {
     const c = document.createElement('canvas'); c.width = 512; c.height = 256; const x = c.getContext('2d');
     let r = seed; const rn = () => (r = (r * 9301 + 49297) % 233280) / 233280;
@@ -128,6 +128,29 @@ if (R) {
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
   }
   const clouds = Array.from({ length: 4 }, (_, i) => cloudTex(i * 7919 + 13));
+  /* chmury spowijające nieodkryte etapy aż po szczyt; podnoszą się (rozwiewają) z każdym odkrytym zadankiem */
+  const cover = [];
+  for (let r = 0; r < 18; r++) for (let i = 0; i < 9; i++) {
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: clouds[(r + i) % 4], transparent: true, depthWrite: false, fog: false, opacity: r ? 0.97 : 0.75 }));
+    s.center.set(0.5, 0.0); s.scale.set(rnd(12, 15), rnd(6, 7.5), 1);
+    s.userData = { dx: (i / 9 - 0.5) * 64 + rnd(-2, 2), r, sp: rnd(0.15, 0.35), dy: rnd(-0.3, 0.3) }; s.renderOrder = 41; M.add(s); cover.push(s); high.push(s);
+  }
+  let fogY = null, fogT = 0, lastCur = -1, pending = null, pulse = null;
+  const glowMat = new THREE.SpriteMaterial({ map: puffT, color: '#ffd76a', transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false });
+  const glow = new THREE.Sprite(glowMat); glow.scale.set(2.4, 2.4, 1); glow.renderOrder = 35; glow.visible = false; M.add(glow);
+  const ring = new THREE.Sprite(new THREE.SpriteMaterial({ map: puffT, color: '#fff1b8', transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }));
+  ring.renderOrder = 35; ring.visible = false; M.add(ring);
+  function tones(freqs, step, vol, dur = 1.4) {      // delikatne dzwoneczki (fala dźwięku / melodia rozwiewająca chmury)
+    try {
+      if (typeof SqAudio === 'undefined' || !SqAudio.enabled || SqAudio.quiet) return;
+      const c = SqAudio.ac(); if (!c) return; const t = c.currentTime;
+      freqs.forEach((f, k) => { const o = c.createOscillator(), o2 = c.createOscillator(), g = c.createGain(); o.type = 'sine'; o2.type = 'sine';
+        o.frequency.value = f; o2.frequency.value = f * 2; const g2 = c.createGain(); g2.gain.value = 0.18;
+        g.gain.setValueAtTime(0.0001, t + k * step); g.gain.linearRampToValueAtTime(vol, t + k * step + 0.02); g.gain.exponentialRampToValueAtTime(0.0003, t + k * step + dur);
+        o.connect(g); o2.connect(g2); g2.connect(g); g.connect(c.destination); o.start(t + k * step); o2.start(t + k * step); o.stop(t + k * step + dur + 0.05); o2.stop(t + k * step + dur + 0.05); });
+    } catch (e) {}
+  }
+  const uToY = u => { const i0 = Math.max(0, Math.min(marks.length - 1, Math.floor(u))), i1 = Math.min(marks.length - 1, i0 + 1), f = u - i0; return marks[i0].userData.yy + (marks[i1].userData.yy - marks[i0].userData.yy) * f; };
   const sky = Array.from({ length: 12 }, (_, i) => {
     const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: clouds[i % 4], transparent: true, depthWrite: false, fog: false, opacity: 0.95 }));
     const w = 30 + Math.random() * 30; s.scale.set(w, w / 2, 1);
@@ -142,7 +165,7 @@ if (R) {
   const CH_Y = [[PY0, tierY('P1')[1]], [tierY('Ł1')[0] + 0.6, tierY('P2')[1]], [tierY('Ł2')[0] + 0.6, PY1]];
 
   /* obiekty z 8 widokami (pokazują stronę widzianą z kamery) */
-  const ASP = { wagonik: 1.27, 'stacja-gora': 1.08, 'stacja-dol': 0.87, zrodlo: 1.23, echo: 0.72, swietlik: 0.96, mgielka: 0.81, 'chmurka-wesola': 0.95, 'chmurka-smutna': 1.0,
+  const ASP = { ptak: 1.02, 'ptak-spiew': 1.11, wagonik: 1.27, 'stacja-gora': 1.08, 'stacja-dol': 0.87, zrodlo: 1.23, echo: 0.72, swietlik: 0.96, mgielka: 0.81, 'chmurka-wesola': 0.95, 'chmurka-smutna': 1.0,
     domek: 1.23, palec: 2.12, schodki: 1.09, dzwonek: 1.0, trzciny: 0.6, metronom: 0.59, metronom2: 0.62, mostek: 1.76,
     paproc: 0.78, bebniak: 0.99, grota: 0.99, grzybki: 0.85, kolejka: 0.87, zator: 1.06 };
   const views = [], atlas = {};
@@ -189,6 +212,40 @@ if (R) {
   }
   const besidePath = (yy, dy, dx = 0) => [pathX(yy) + dx, yy + dy];
   let lift = null, wag = null, mgielki = [];
+  const bird = { mode: 'sit', at: -1, from: null, t0: 0, next: 4000, sit: null, sing: null, fly: null };
+  function birdSpot(i) { const mk = marks[i].userData; return { x: mk.x + 1.5, y: mk.yy + 0.45 }; }
+  function chirp(note) {                              // krótkie ćwierknięcie: dwie szybkie nutki w wysokiej oktawie
+    try {
+      if (typeof SqAudio === 'undefined' || !SqAudio.enabled || SqAudio.quiet) return;
+      const c = SqAudio.ac(); if (!c) return;
+      const f = (SqAudio.FREQ[note] || 523.25) * 4, t = c.currentTime;
+      [0, 0.13, 0.3].forEach((d, k) => {
+        const o = c.createOscillator(), g = c.createGain(); o.type = 'sine';
+        o.frequency.setValueAtTime(f * (k === 1 ? 1.12 : 1), t + d); o.frequency.exponentialRampToValueAtTime(f * (k === 1 ? 1.25 : 1.06), t + d + 0.08);
+        g.gain.setValueAtTime(0.0001, t + d); g.gain.linearRampToValueAtTime(0.035, t + d + 0.015); g.gain.exponentialRampToValueAtTime(0.0003, t + d + 0.12);
+        o.connect(g); g.connect(c.destination); o.start(t + d); o.stop(t + d + 0.14);
+      });
+    } catch (e) {}
+  }
+  function birdStep(now, busy) {
+    if (!bird.sit || !marks[cur]) return;
+    const to = birdSpot(cur);
+    if (bird.at < 0) { bird.at = cur; bird.x = to.x; bird.y = to.y; }
+    if (bird.at !== cur && !busy) { bird.from = { x: bird.x, y: bird.y }; bird.at = cur; bird.t0 = now; bird.mode = 'fly'; }
+    if (bird.mode === 'fly') {                         // przelot łukiem do nowego zadanka
+      const T = 1100, k = Math.min(1, (now - bird.t0) / T), e = k * k * (3 - 2 * k), dx = wrapTo(to.x, bird.from.x) - bird.from.x;
+      bird.x = bird.from.x + dx * e; bird.y = bird.from.y + (to.y - bird.from.y) * e + Math.sin(k * Math.PI) * 1.6;
+      if (k >= 1) { bird.mode = 'sit'; bird.next = now + 2500; }
+      const f = bird.fly; f.visible = !far; f.position.set(wrapTo(bird.x, camX), bird.y, zOf(bird.x, bird.y) + 0.9);
+      f.material.map.offset.x = ((dx < 0 ? 2 : 0) + (Math.floor(now / 110) % 2)) / 4;
+    } else {
+      if (bird.fly) bird.fly.visible = false;
+      bird.x = to.x; bird.y = to.y;
+      if (bird.mode === 'sit' && now > bird.next && story < 3 && !finaleSeen) { bird.mode = 'sing'; bird.next = now + 1500; chirp(data && data.hint); }
+      else if (bird.mode === 'sing' && now > bird.next) { bird.mode = 'sit'; bird.next = now + 7000 + Math.random() * 5000; }
+    }
+    [bird.sit, bird.sing].forEach(m => { if (m) { m.userData.bx = bird.x; m.userData.by = bird.y + (bird.mode === 'sing' ? Math.abs(Math.sin(now / 120)) * 0.08 : 0); } });
+  }
   function storyObjects() {
     // Chmurka-Mruczka na przejściu Polanka → Staw: smutna, dopóki 1. rozdział nie jest ukończony, potem wesoła
     const yc = CH_Y[1][0] - 0.2, [cx, cy] = besidePath(yc, 2.3);
@@ -210,6 +267,15 @@ if (R) {
     }
     lift.g.renderOrder = 26; M.add(lift.g);
     deco('wagonik', lx, ly, 0.95, { view: 1, ci: 2, out: 0.6 }).then(m => { wag = m; });
+    // Ptaszek-podpowiadacz: siedzi przy bieżącym zadanku, czasem śpiewa podpowiedź, przelatuje do następnego
+    deco('ptak', 0, 0, 1.05, { when: () => bird.mode === 'sit', out: 0.5, bird: true }).then(m => { bird.sit = m; });
+    deco('ptak-spiew', 0, 0, 1.12, { when: () => bird.mode === 'sing', out: 0.5, bird: true }).then(m => { bird.sing = m; });
+    L.load(A + 'spr/ptak-lot.webp', t => { t.colorSpace = THREE.SRGBColorSpace; t.repeat.set(1 / 4, 1);
+      const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, alphaTest: 0.05 }));
+      m.center.set(0.5, 0.3); m.scale.set(1.2 * 1.11, 1.2, 1); m.renderOrder = 34; m.visible = false; M.add(m); bird.fly = m; });
+    // gdy góra ożyje w całości, w lesie siedzi i śpiewa więcej ptaszków
+    for (let i = 0; i < 6; i++) { const yy = CH_Y[2][0] + (CH_Y[2][1] - CH_Y[2][0]) * (i + 0.5) / 6, [bx, by] = besidePath(yy, (i % 2 ? 1 : -1) * rnd(1.6, 2.6), rnd(-1.5, 1.5));
+      deco(i % 2 ? 'ptak-spiew' : 'ptak', bx, by, 0.6, { when: () => story >= 3 || finaleSeen, bob: 0.06, ci: 2 }); }
     // Źródło na szczycie: zamiast Zatora po finale
     deco('zrodlo', pathX(PY1) % W, PY1 + 1.6, 2.6, { when: () => finaleSeen });
   }
@@ -294,10 +360,15 @@ if (R) {
       const m = stick(new THREE.Mesh(markGeo, new THREE.MeshBasicMaterial({ map: markTex(p.s), transparent: true, opacity: p.s.state === 'cur' ? 0.92 : p.s.state === 'lock' ? 0.55 : 0.75, depthWrite: false })), p.x, p.yy, 0.06);
       Object.assign(m.userData, { idx: p.s.idx, x: p.x, yy: p.yy }); m.renderOrder = 30; M.add(m); marks.push(m);
       const nx = pos[i + 1]; if (!nx) return;
-      for (let k = 1; k <= 3; k++) { const y2 = p.yy + (nx.yy - p.yy) * k / 4, d = stick(new THREE.Mesh(dotGeo, dotMat), pathX(y2), y2, 0.05); d.renderOrder = 30; M.add(d); dots.push(d); }
+      for (let k = 1; k <= 3; k++) { const y2 = p.yy + (nx.yy - p.yy) * k / 4, d = stick(new THREE.Mesh(dotGeo, dotMat.clone()), pathX(y2), y2, 0.05); d.userData.u = i + k / 4; d.userData.lit = -1e9; d.renderOrder = 30; M.add(d); dots.push(d); }
     });
     const ci = Math.max(0, marks.findIndex(m => m.userData.idx === data.cur));
-    cur = ci; autoPan = true;
+    if (lastCur >= 0 && ci > lastCur) pending = { from: lastCur, to: ci };   // nowe zadanko → fala światła wzdłuż ścieżki
+    lastCur = ci; cur = ci; autoPan = true;
+    const lock = data.stations.findIndex(s => s.state === 'lock');
+    const li = lock < 0 ? -1 : marks.findIndex(m => m.userData.idx === data.stations[lock].idx);
+    fogT = li < 0 ? TOP + 12 : Math.max(marks[li].userData.yy - 0.2, marks[ci].userData.yy + 2.0);   // bieżące zadanko i kibic zawsze widoczne
+    if (fogY === null) fogY = fogT;
     if (kibU < 0) { kibU = ci; camU = ci; camY = marks[ci].userData.yy; camX = marks[ci].userData.x; }
     if (data.kibicImg !== kibImg) { kibImg = data.kibicImg; L.load(kibImg, t => { t.colorSpace = THREE.SRGBColorSpace; kibMat.map = t; kibMat.needsUpdate = true; }); }
   }
@@ -312,7 +383,15 @@ if (R) {
     size();
     const st = marks[cur];
     if (st) {
-      if (autoPan && !drag) camU += (cur - camU) * Math.min(1, dt * 2.2);
+      if (pending && !(typeof ovOpen !== 'undefined' && ovOpen)) {
+        pulse = { from: pending.from, to: pending.to, t0: now, dur: 1400 + 500 * (pending.to - pending.from) }; pending = null;
+        tones([523.25, 659.25, 783.99, 1046.5, 1318.5], 0.12, 0.05);
+      }
+      let pU = null;
+      if (pulse) { const k = Math.min(1, (now - pulse.t0) / pulse.dur), e = k * k * (3 - 2 * k); pU = pulse.from + (pulse.to - pulse.from) * e;
+        if (k >= 1) { const p = pulse; pulse = null; pU = null; ring.userData.t0 = now; ring.userData.u = p.to; if (fogT > fogY + 0.1) { tones([392, 493.88, 587.33, 783.99], 0.18, 0.035, 2.2); } } }
+      const goalU = pU !== null ? pU : pending ? pending.from : cur;
+      if (autoPan && !drag) camU += (goalU - camU) * Math.min(1, dt * 2.2);
       else if (!drag) { camU = Math.max(0, Math.min(marks.length - 1, camU + vel)); vel *= 0.9; }
       { const i0 = Math.max(0, Math.min(marks.length - 1, Math.floor(camU))), i1 = Math.min(marks.length - 1, i0 + 1), f = camU - i0;
         const ty = marks[i0].userData.yy + (marks[i1].userData.yy - marks[i0].userData.yy) * f;   // punkt ścieżki pod kamerą
@@ -328,7 +407,7 @@ if (R) {
         if (u.deco) {
           m.visible = !far && (!u.when || u.when());
           m.position.y = u.by + (u.bob ? Math.sin(now / 900 + u.ph) * u.bob : 0);
-          if (u.follow) m.position.z = zOf(m.position.x, u.by) + u.out;
+          if (u.follow || u.bird) m.position.z = zOf(m.position.x, u.by) + u.out;
           const life = lifeU[u.ci].value;
           if (u.glow) m.material.opacity = 0.75 + 0.25 * Math.sin(now / 300 + u.ph);
           else if (u.n === 'mgielka') m.material.opacity = 0.75;
@@ -345,6 +424,7 @@ if (R) {
         u.t.offset.x = (((Math.round(rel / (Math.PI / 4)) % 8) + 8) % 8) / 8;
       });
       marks.forEach(follow); dots.forEach(follow);
+      birdStep(now, pulse || pending);
       if (lift) {
         lift.g.position.x = wrapTo(lift.bx, camX) - lift.bx; lift.g.visible = !far;
         if (wag) {                                       // wagonik jeździ tam i z powrotem, gdy las ożył; wcześniej stoi na dole
@@ -357,12 +437,19 @@ if (R) {
         zCrack.position.x = wrapTo(zCrack.userData.bx, camX); zCrack.material.opacity = 0.65 + 0.35 * Math.sin(now / 500); }
       const sk = (now - shakeT) / 1000;                 // góra wierci się przez sen
       if (sk < 1.6) { const a = shakeA * (1 - sk / 1.6); cam.position.x += Math.sin(now / 37) * a * 0.25; cam.position.y += Math.sin(now / 29) * a * 0.18; }
-      kibU += (cur - kibU) * Math.min(1, dt * 3);
+      kibU += (goalU - kibU) * Math.min(1, dt * (pU !== null ? 12 : 3));
+      glow.visible = pU !== null && !far;
+      if (glow.visible) { const gy = uToY(pU), gx = pathX(gy); glow.position.set(wrapTo(gx, camX), gy + 0.2, zOf(gx, gy) + 0.4); const sc = 2.2 + 0.5 * Math.sin(now / 90); glow.scale.set(sc, sc, 1);
+        dots.forEach(d => { if (Math.abs(d.userData.u - pU) < 0.15) d.userData.lit = now; }); }
+      dots.forEach(d => { const a = Math.max(0, 1 - (now - d.userData.lit) / 2500); d.material.color.setRGB(0.96, 0.94 - 0.1 * a, 0.89 - 0.5 * a); d.material.opacity = 0.5 + 0.5 * a; });
+      { const rt = (now - (ring.userData.t0 || -1e9)) / 1000; ring.visible = rt < 1.2 && !far;
+        if (ring.visible) { const ry = marks[Math.min(marks.length - 1, ring.userData.u)].userData.yy, rx = pathX(ry), sc = 1 + rt * 5; ring.position.set(wrapTo(rx, camX), ry, zOf(rx, ry) + 0.5); ring.scale.set(sc, sc, 1); ring.material.opacity = 1 - rt / 1.2; } }
+      if (!pulse && !pending) fogY += (fogT - fogY) * Math.min(1, dt * 0.7);   // chmury rozwiewają się dopiero po fali
       const i0 = Math.max(0, Math.min(marks.length - 1, Math.floor(kibU))), i1 = Math.min(marks.length - 1, i0 + 1), f = kibU - i0;
       const ky = marks[i0].userData.yy + (marks[i1].userData.yy - marks[i0].userData.yy) * f, kx = pathX(ky);
       stick(kib, kx, ky + 0.8, 0.14); follow(kib); stick(kibSh, kx, ky + 0.05, 0.1, 1, 0.45); follow(kibSh);
-      const fogBase = Math.min(TOP + 4, st.userData.yy + 6);
-      high.forEach(s => { const u = s.userData; u.dx += u.sp * dt; if (u.dx > 30) u.dx -= 60; const xx = camX + u.dx, yy = fogBase + u.k * 1.5; s.position.set(xx, yy, zBase(yy) + 1.5); });
+      cover.forEach(s => { const u = s.userData; u.dx += u.sp * dt; if (u.dx > 32) u.dx -= 64; const yy = fogY + u.r * 2.6 + u.dy, show = yy < TOP + 6 && !far;
+        s.visible = show; if (show) s.position.set(camX + u.dx, yy, zBase(yy) + 0.5 + (u.r % 2) * 0.3); });
       sky.forEach(s => { const u = s.userData; u.x += u.sp * dt; if (u.x > 110) u.x = -110; s.position.set(camX + u.x, camY + u.dy, u.z); });
     }
     R.render(scene, cam);
@@ -382,6 +469,7 @@ if (R) {
       finaleSeen = !!d.finaleSeen;
       layout(); kick();
     },
+    birdSing() { bird.next = 0; }, birdMode: () => bird.mode,
     rumble(a = 0.5) { shakeT = performance.now(); shakeA = a; },
     kibicScreen() {                                     // gdzie na ekranie jest kibic (do dymków)
       if (!box || !visible()) return null;
