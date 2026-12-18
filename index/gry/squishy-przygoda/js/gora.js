@@ -83,6 +83,33 @@ if (R) {
   }
   const CH_OF = { B: 0, 'Ł0': 0, P1: 0, 'Ł1': 1, P2: 1, 'Ł2': 2, P3: 2, 'Ł3': 2, P4: 3 };
   const lifeU = [0, 1, 2, 3].map(() => ({ value: 0.15 })), lifeWant = [0.15, 0.15, 0.15, 0.15];
+  /* Zawijanie pod szczytem: na dole zbocze jest płaskie, wyżej coraz mocniej zawija się w walec wokół szczytu
+     (wygląda, jakbyśmy obchodzili górę dookoła). Robi to shader dla wszystkiego, co leży na górze. */
+  const BU = { uCamX: { value: 0 }, uYB0: { value: 0 }, uYT: { value: 1 }, uW: { value: W }, uYC: { value: YC } };
+  BU.uYT.value = TOP + 0.5;
+  const BEND_GLSL = `uniform float uCamX, uYB0, uYT, uW, uYC;
+    vec3 bendP(vec3 p) {
+      float b = smoothstep(uYB0, uYT, p.y);
+      if (b < 0.0005) return p;
+      float r = uW / (6.2831853 * b);
+      float zs = (p.y >= 0.0 ? -0.42 * p.y : -0.42 * p.y + 0.16 * p.y * p.y) - (p.y > uYC ? 0.2 * (p.y - uYC) * (p.y - uYC) : 0.0);
+      float rr = r + (p.z - zs), ang = (p.x - uCamX) / r;
+      return vec3(uCamX + rr * sin(ang), p.y, zs - r + rr * cos(ang));
+    }
+  `;
+  function bendify(mat) {
+    if (mat.__b) return; mat.__b = true;
+    const prev = mat.onBeforeCompile;
+    mat.onBeforeCompile = (sh, r) => {
+      if (prev) prev.call(mat, sh, r);
+      Object.assign(sh.uniforms, BU);
+      sh.vertexShader = BEND_GLSL + sh.vertexShader
+        .replace('#include <project_vertex>', 'vec4 wpB = modelMatrix * vec4(transformed, 1.0); wpB.xyz = bendP(wpB.xyz); vec4 mvPosition = viewMatrix * wpB; gl_Position = projectionMatrix * mvPosition;')
+        .replace('vec4 mvPosition = modelViewMatrix * vec4( 0.0, 0.0, 0.0, 1.0 );', 'vec4 wcB = modelMatrix * vec4(0.0, 0.0, 0.0, 1.0); wcB.xyz = bendP(wcB.xyz); vec4 mvPosition = viewMatrix * wcB;');
+    };
+    mat.customProgramCacheKey = () => 'bend|' + mat.type + '|' + (prev ? prev.toString().length : 0);
+    mat.needsUpdate = true;
+  }
   function withLife(mat, ci) {                     // wyschnięta, płowa ziemia ↔ soczyste kolory (zależnie od postępu)
     mat.onBeforeCompile = sh => {
       sh.uniforms.uLife = lifeU[ci];
@@ -107,10 +134,13 @@ if (R) {
     const mat = withLife(new THREE.MeshLambertMaterial({ map, transparent: idx > 0, polygonOffset: true, polygonOffsetFactor: -idx, polygonOffsetUnits: -idx }), CH_OF[T.name]);
     [-1, 0, 1].forEach(k => { const m = new THREE.Mesh(g, mat); m.position.x = k * W; m.renderOrder = idx; walls.add(m); });
   }
-  let built = false;
+  let built = false, capM = null;
   function build() {
     if (built) return; built = true;
     TIERS.forEach((T, i) => panoTex(T.pano, i > 0).then(t => wall(T, t, i)).catch(() => {}));
+    { const t = L.load(A + 'pano/p4b.webp'); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.repeat.set(3, 0.6);
+      capM = new THREE.Mesh(new THREE.CylinderGeometry(0.5, W / (2 * Math.PI) + 0.3, 2.2, 64, 1, false), withLife(new THREE.MeshLambertMaterial({ map: t }), 3));
+      capM.userData.noBend = true; capM.visible = false; M.add(capM); }
     scatterAll();
   }
 
@@ -315,7 +345,7 @@ if (R) {
   }
   const markGeo = new THREE.PlaneGeometry(1.35, 1.35), dotGeo = new THREE.CircleGeometry(0.09, 12);
   const dotMat = new THREE.MeshBasicMaterial({ color: '#f4efe2', transparent: true, opacity: 0.5, depthWrite: false });
-  let marks = [], dots = [];
+  let marks = [], dots = [], extras = [];
 
   /* kibic: leży płasko na zboczu nad zadankiem, przesuwa się po ścieżce */
   const kibMat = new THREE.MeshBasicMaterial({ transparent: true, alphaTest: 0.05, depthWrite: false });
@@ -344,13 +374,19 @@ if (R) {
     const r = cv.getBoundingClientRect();
     ndc.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
     M.updateMatrixWorld(true); ray.setFromCamera(ndc, cam);
-    const hit = ray.intersectObjects(marks, false)[0];
-    if (hit) data.onPick(hit.object.userData.idx, e.clientX, e.clientY);
+    const hit = ray.intersectObjects(marks.concat(extras), false)[0];
+    if (hit) { if (hit.object.userData.extra) data.onExtra(hit.object.userData.extra); else data.onPick(hit.object.userData.idx, e.clientX, e.clientY); }
   }
   const follow = o => { o.matrix.elements[12] = wrapTo(o.userData.bx, camX); };
 
   function layout() {
-    marks.forEach(m => M.remove(m)); dots.forEach(d => M.remove(d)); marks = []; dots = [];
+    marks.forEach(m => M.remove(m)); dots.forEach(d => M.remove(d)); extras.forEach(m => M.remove(m)); marks = []; dots = []; extras = [];
+    // treningi (ping-pong, skakanka): zawsze otwarte kółka u podnóża, obok początku ścieżki
+    (data.extra || []).forEach((e, k) => {
+      const ex = -3.2 - k * 2.6, ey = PY0 + 0.15 + (k % 2) * 0.5;
+      const m = stick(new THREE.Mesh(markGeo, new THREE.MeshBasicMaterial({ map: markTex({ state: 'open', label: e.label, stars: 0 }), transparent: true, opacity: 0.9, depthWrite: false })), ex, ey, 0.06);
+      Object.assign(m.userData, { extra: e.key }); m.renderOrder = 30; M.add(m); extras.push(m);
+    });
     const pos = [];
     [0, 1, 2].forEach(ci => {
       const list = data.stations.filter(s => s.ch === ci), [y0, y1] = CH_Y[ci];
@@ -423,7 +459,7 @@ if (R) {
         const rel = Math.atan2(cam.position.x - m.position.x, cam.position.z - m.position.z);   // obiekty patrzą do przodu (+z)
         u.t.offset.x = (((Math.round(rel / (Math.PI / 4)) % 8) + 8) % 8) / 8;
       });
-      marks.forEach(follow); dots.forEach(follow);
+      marks.forEach(follow); dots.forEach(follow); extras.forEach(follow);
       birdStep(now, pulse || pending);
       if (lift) {
         lift.g.position.x = wrapTo(lift.bx, camX) - lift.bx; lift.g.visible = !far;
@@ -451,6 +487,11 @@ if (R) {
       cover.forEach(s => { const u = s.userData; u.dx += u.sp * dt; if (u.dx > 32) u.dx -= 64; const yy = fogY + u.r * 2.6 + u.dy, show = yy < TOP + 6 && !far;
         s.visible = show; if (show) s.position.set(camX + u.dx, yy, zBase(yy) + 0.5 + (u.r % 2) * 0.3); });
       sky.forEach(s => { const u = s.userData; u.x += u.sp * dt; if (u.x > 110) u.x = -110; s.position.set(camX + u.x, camY + u.dy, u.z); });
+    }
+    BU.uCamX.value = camX; BU.uYB0.value = tierY('Ł3')[0] - 2;
+    M.traverse(o => { if (o.material && !o.material.__b && !o.userData.noBend) bendify(o.material); });
+    if (capM) {                                        // czubek: stożek nad zawiniętym szczytem, obraca się razem z kamerą
+      const rT = W / (2 * Math.PI); capM.position.set(camX, TOP + 0.5 + 1.1, zBase(TOP + 0.5) - rT); capM.rotation.y = -camX / rT; capM.visible = true;
     }
     R.render(scene, cam);
     requestAnimationFrame(frame);
