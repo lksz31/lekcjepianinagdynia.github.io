@@ -152,6 +152,7 @@ function renderMap(kc, cur) {
       // żyzność góry: ile zadanek każdego rozdziału już przegrano (ostatnia wartość = cała przygoda)
       life: (() => { const f = SQ_CHAPTERS.map((_, ci) => { const c = STATIONS.filter(s => s.ch === ci && !s.game); return c.filter(s => (ST.stars[s.id] || 0) > 0).length / c.length; });
         return f.concat([f.every(v => v >= 1) ? 1 : 0]); })(),
+      finaleSeen: !!ST.seen.finale,
       stations: STATIONS.map(s => {
         const un = stUnlocked(s.idx), stars = ST.stars[s.id] || 0;
         return { idx: s.idx, ch: s.ch, stars: un ? stars : 0, state: !un ? 'lock' : s.idx === cur ? 'cur' : stars ? 'done' : 'open',
@@ -233,10 +234,11 @@ function closeOv() { ov.classList.add('hidden'); ov.innerHTML = ''; ovOpen = fal
 function dialog(seq, done, opts = {}) {
   let i = 0;
   const show = () => {
-    const [k, text] = seq[i], c = ch(k), last = i === seq.length - 1;
+    const [k, text, scene] = seq[i], c = ch(k), last = i === seq.length - 1;
     const card = openOv(
       '<div class="dlg">' + (opts.tag ? '<div class="tag">' + esc(opts.tag) + '</div>' : '') +
-      '<div class="portrait talk' + (opts.reveal && i === 0 ? ' reveal' : '') + '"><img src="' + c.img + '" alt=""></div>' +
+      (scene ? '<div class="dlg-scene"><img src="' + scene + '" alt=""></div>' : '') +
+      '<div class="portrait talk' + (scene ? ' small' : '') + (opts.reveal && i === 0 ? ' reveal' : '') + '"><img src="' + c.img + '" alt=""></div>' +
       '<div class="who">' + esc(c.name) + (c.note ? ' <small>· klawisz ' + c.note + '</small>' : ' <small>· ' + esc(c.kind) + '</small>') + '</div>' +
       '<div class="say">' + text + '</div>' +
       '<div class="btns"><button class="big-btn' + (last ? '' : ' blue') + '" id="dlgNext">' + (last ? (opts.lastLabel || 'Super! ▶') : 'Dalej ▶') + '</button></div></div>');
@@ -988,7 +990,10 @@ function finishStation(stars, stats) {
 function showHomeQuiet() { $('#play').classList.add('hidden'); $('#home').classList.remove('hidden'); renderHome(); updateMusic(); }
 function pendingUnlocks() {
   const out = [];
-  SQ_CHAPTERS.forEach((c, ci) => { if (chapterDone(ci)) c.unlocks.forEach(k => { if (!hasChar(k)) out.push({ k, seq: SQ_STORY.unlock[k] }); }); });
+  SQ_CHAPTERS.forEach((c, ci) => {
+    if (chapterDone(ci) && ci < SQ_CHAPTERS.length - 1 && !ST.seen['gora' + ci]) out.push({ beat: ci, seq: SQ_STORY.chapter[ci] });   // scenka fabuły
+    if (chapterDone(ci)) c.unlocks.forEach(k => { if (!hasChar(k)) out.push({ k, seq: SQ_STORY.unlock[k] }); });
+  });
   const tot = totalStars();
   SQ_BONUS.forEach(b => { if (tot >= b.stars && !hasChar(b.key)) out.push({ k: b.key, seq: [[b.key, 'Nowy przyjaciel! ' + b.lines[0]], [b.key, 'Masz już ' + b.stars + ' ⭐, więc dołączam do gromadki!']] }); });
   if (chapterDone(SQ_CHAPTERS.length - 1) && !ST.seen.finale) out.push({ finale: true, seq: SQ_STORY.finale });
@@ -999,9 +1004,10 @@ function runUnlocks(done) {
   const step = () => {
     const u = q.shift();
     if (!u) { done(); return; }
-    if (u.finale) ST.seen.finale = true; else ST.chars.push(u.k);
+    if (u.finale) ST.seen.finale = true; else if (u.beat !== undefined) ST.seen['gora' + u.beat] = true; else ST.chars.push(u.k);
     save();
-    dialog(u.seq, step, { tag: u.finale ? 'Koniec przygody… na razie!' : 'Nowa postać odblokowana!', reveal: !u.finale, confetti: true, lastLabel: 'Hura! ▶' });
+    if (u.beat !== undefined) { dialog(u.seq, step, { tag: 'Rozdział ' + (u.beat + 1) + ' ukończony!', confetti: true, lastLabel: 'Idziemy wyżej! ▶' }); return; }
+    dialog(u.seq, step, { tag: u.finale ? 'Tajemnica góry' : 'Nowa postać odblokowana!', reveal: !u.finale, confetti: true, lastLabel: 'Hura! ▶' });
   };
   step();
 }
@@ -1016,6 +1022,33 @@ $('#replayIntro').onclick = e => { e.preventDefault(); startIntro(); };
 document.addEventListener('visibilitychange', () => { if (document.hidden) stopTalk(); updateMusic(); });
 // przeglądarka pozwala grać dopiero po pierwszym dotknięciu
 ['pointerdown', 'keydown'].forEach(ev => document.addEventListener(ev, () => updateMusic(), { once: true }));
+/* Góra wierci się przez sen: niski zgrzyt, drżenie mapy i szept kibica. Im dalej w przygodzie, tym rzadziej i ciszej. */
+function storyProgress() { return SQ_CHAPTERS.filter((_, ci) => chapterDone(ci)).length / SQ_CHAPTERS.length; }
+function grumble(vol) {
+  if (!SqAudio.enabled || SqAudio.quiet || ST.set.sound === false) return;
+  const c = SqAudio.ac(); if (!c) return;
+  const t = c.currentTime, g = c.createGain(), lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 420;
+  g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + 0.5); g.gain.exponentialRampToValueAtTime(0.0003, t + 2.6);
+  lp.connect(g); g.connect(c.destination);
+  [[73.4, 0], [77.8, 0], [146.8, 0.4], [155.6, 0.4]].forEach(([f, d]) => {        // d i es: dwa dźwięki, które się „przepychają”
+    const o = c.createOscillator(); o.type = 'triangle'; o.frequency.setValueAtTime(f, t + d); o.frequency.linearRampToValueAtTime(f * 0.97, t + 2.4);
+    o.connect(lp); o.start(t + d); o.stop(t + 2.7);
+  });
+}
+let rumbleN = 0;
+setInterval(() => {
+  if (!window.SqGora || ovOpen || document.hidden || $('#home').classList.contains('hidden')) return;
+  const p = storyProgress(); if (p >= 1 || Math.random() > 0.55 - p * 0.3) return;
+  const s = 1 - p;
+  SqGora.rumble(0.25 + 0.5 * s); grumble(0.05 + 0.07 * s);
+  const r = SqGora.kibicScreen && SqGora.kibicScreen();
+  if (r) {
+    const a = document.createElement('div'); a.style.cssText = 'position:fixed;left:' + r.x + 'px;top:' + r.y + 'px;width:1px;height:1px';
+    document.body.appendChild(a); setTimeout(() => a.remove(), 60);
+    const lines = SQ_STORY.rumble, line = p > 0.3 && rumbleN % 3 === 2 ? lines[lines.length - 1] : lines[rumbleN % (lines.length - 1)];
+    rumbleN++; bubble(a, line, 2600, { tag: 'rumble' });
+  }
+}, 16000);
 load();
 renderHome();
 if (!ST.seen.intro) setTimeout(startIntro, 400);
