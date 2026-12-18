@@ -219,13 +219,18 @@ if (R) {
   let kibImg = '', kibU = -1;
 
   /* stan i sterowanie: przeciąganie przesuwa w bok bez końca */
-  let far = false, data = null, cur = 0, camX = 0, vel = 0, drag = false, moved = 0, lx = 0, autoPan = true, camY = 3, running = false, last = 0, box = null;
+  let far = false, data = null, cur = 0, camU = 0, camX = 0, vel = 0, drag = false, moved = 0, lx = 0, autoPan = true, camY = 3, running = false, last = 0, box = null;
   const wrap = document.createElement('div'); wrap.className = 'gora-wrap';
-  wrap.innerHTML = '<div class="gora-hint">Przeciągnij w bok · kliknij kółko</div>';
+  wrap.innerHTML = '<div class="gora-hint">Przeciągnij, by iść po ścieżce · kliknij kółko</div>';
   wrap.prepend(cv);
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
-  cv.addEventListener('pointerdown', e => { drag = true; moved = 0; lx = e.clientX; try { cv.setPointerCapture(e.pointerId); } catch (_) {} });
-  cv.addEventListener('pointermove', e => { if (!drag) return; const d = -(e.clientX - lx) / Math.max(320, cv.clientWidth) * 16; moved += Math.abs(e.clientX - lx); camX += d; vel = d; lx = e.clientX; if (moved > 6) autoPan = false; });
+  // przeciąganie przesuwa kamerę WZDŁUŻ ŚCIEŻKI (w lewo/w górę = dalej, w prawo/w dół = wcześniejsze zadanka)
+  let ly = 0;
+  cv.addEventListener('pointerdown', e => { drag = true; moved = 0; lx = e.clientX; ly = e.clientY; try { cv.setPointerCapture(e.pointerId); } catch (_) {} });
+  cv.addEventListener('pointermove', e => { if (!drag) return;
+    const dx = e.clientX - lx, dy = e.clientY - ly, d = (-dx / Math.max(320, cv.clientWidth) + dy / Math.max(320, cv.clientHeight)) * 7;
+    moved += Math.abs(dx) + Math.abs(dy); camU = Math.max(0, Math.min(marks.length - 1, camU + d)); vel = d; lx = e.clientX; ly = e.clientY; if (moved > 6) autoPan = false; });
+  cv.addEventListener('wheel', e => { if (!marks.length) return; e.preventDefault(); autoPan = false; camU = Math.max(0, Math.min(marks.length - 1, camU + (e.deltaY + e.deltaX) / 120 * 0.8)); }, { passive: false });
   cv.addEventListener('pointerup', e => { drag = false; if (moved <= 6) pick(e); });
   cv.addEventListener('pointercancel', () => { drag = false; });
   function pick(e) {
@@ -253,7 +258,7 @@ if (R) {
     });
     const ci = Math.max(0, marks.findIndex(m => m.userData.idx === data.cur));
     cur = ci; autoPan = true;
-    if (kibU < 0) { kibU = ci; camY = marks[ci].userData.yy; camX = marks[ci].userData.x; }
+    if (kibU < 0) { kibU = ci; camU = ci; camY = marks[ci].userData.yy; camX = marks[ci].userData.x; }
     if (data.kibicImg !== kibImg) { kibImg = data.kibicImg; L.load(kibImg, t => { t.colorSpace = THREE.SRGBColorSpace; kibMat.map = t; kibMat.needsUpdate = true; }); }
   }
   function size() {
@@ -267,9 +272,11 @@ if (R) {
     size();
     const st = marks[cur];
     if (st) {
-      if (autoPan && !drag) { const tx = wrapTo(st.userData.x, camX); camX += (tx - camX) * Math.min(1, dt * 2.5); }
-      else if (!drag) { camX += vel; vel *= 0.92; }
-      camY += (st.userData.yy - camY) * Math.min(1, dt * 2);
+      if (autoPan && !drag) camU += (cur - camU) * Math.min(1, dt * 2.2);
+      else if (!drag) { camU = Math.max(0, Math.min(marks.length - 1, camU + vel)); vel *= 0.9; }
+      { const i0 = Math.max(0, Math.min(marks.length - 1, Math.floor(camU))), i1 = Math.min(marks.length - 1, i0 + 1), f = camU - i0;
+        const ty = marks[i0].userData.yy + (marks[i1].userData.yy - marks[i0].userData.yy) * f;   // punkt ścieżki pod kamerą
+        camY += (ty - camY) * Math.min(1, dt * 6); camX = pathX(camY); }
       if (far) { cam.position.set(camX, TOP * 0.45, 48); cam.lookAt(camX, TOP * 0.42, zBase(TOP * 0.42)); }
       else { cam.position.set(camX, camY + 2.6, zBase(camY) + 12.5); cam.lookAt(camX, camY + 1.6, zBase(camY + 1.6)); }
       walls.position.x = W * Math.round(camX / W);
@@ -322,7 +329,7 @@ if (R) {
       const v = new THREE.Vector3().setFromMatrixPosition(kib.matrixWorld).project(cam), r = cv.getBoundingClientRect();
       return { x: r.left + (v.x + 1) / 2 * r.width, y: r.top + (1 - v.y) / 2 * r.height - 40 };
     },
-    debug: { pan: x => { autoPan = false; camX = x; vel = 0; }, marks: () => marks.length,
+    debug: { pan: u => { autoPan = false; camU = u; vel = 0; }, marks: () => marks.length,
       clean(on = true) { far = on; [...marks, ...dots, kib, kibSh, ...views, ...high, ...sky].forEach(o => o.visible = !on); scene.fog.far = on ? 400 : 46; scene.fog.near = on ? 300 : 16; } },
   };
   if (typeof window.SqMapPending === 'function') window.SqMapPending();
