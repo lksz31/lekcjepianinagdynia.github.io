@@ -86,15 +86,21 @@ if (R) {
   /* Zawijanie pod szczytem: na dole zbocze jest płaskie, wyżej coraz mocniej zawija się w walec wokół szczytu
      (wygląda, jakbyśmy obchodzili górę dookoła). Robi to shader dla wszystkiego, co leży na górze. */
   const BU = { uCamX: { value: 0 }, uYB0: { value: 0 }, uYT: { value: 1 }, uW: { value: W }, uYC: { value: YC } };
-  BU.uYT.value = TOP + 0.5;
+  BU.uYT.value = TOP - 2.5;
   const BEND_GLSL = `uniform float uCamX, uYB0, uYT, uW, uYC;
+    varying float vBA;
     vec3 bendP(vec3 p) {
       float b = smoothstep(uYB0, uYT, p.y);
+      vBA = 0.0;
       if (b < 0.0005) return p;
       float r = uW / (6.2831853 * b);
       float zs = (p.y >= 0.0 ? -0.42 * p.y : -0.42 * p.y + 0.16 * p.y * p.y) - (p.y > uYC ? 0.2 * (p.y - uYC) * (p.y - uYC) : 0.0);
       float rr = r + (p.z - zs), ang = (p.x - uCamX) / r;
-      return vec3(uCamX + rr * sin(ang), p.y, zs - r + rr * cos(ang));
+      vBA = ang;
+      float cl = smoothstep(uYT - 1.0, uYT + 3.5, p.y);       // sam czubek domyka się jak kopuła
+      rr *= 1.0 - 0.92 * cl * cl;
+      float yy = p.y + r * 0.35 * cl * cl;
+      return vec3(uCamX + rr * sin(ang), yy, zs - r + rr * cos(ang));
     }
   `;
   function bendify(mat) {
@@ -106,6 +112,8 @@ if (R) {
       sh.vertexShader = BEND_GLSL + sh.vertexShader
         .replace('#include <project_vertex>', 'vec4 wpB = modelMatrix * vec4(transformed, 1.0); wpB.xyz = bendP(wpB.xyz); vec4 mvPosition = viewMatrix * wpB; gl_Position = projectionMatrix * mvPosition;')
         .replace('vec4 mvPosition = modelViewMatrix * vec4( 0.0, 0.0, 0.0, 1.0 );', 'vec4 wcB = modelMatrix * vec4(0.0, 0.0, 0.0, 1.0); wcB.xyz = bendP(wcB.xyz); vec4 mvPosition = viewMatrix * wcB;');
+      // zawinięta góra rysowana tylko raz dookoła (bez nakładających się kopii zbocza)
+      if (sh.vertexShader.includes('wpB')) sh.fragmentShader = 'varying float vBA;\n' + sh.fragmentShader.replace('void main() {', 'void main() {\n  if (abs(vBA) > 3.14159) discard;');
     };
     mat.customProgramCacheKey = () => 'bend|' + mat.type + '|' + (prev ? prev.toString().length : 0);
     mat.needsUpdate = true;
@@ -140,7 +148,7 @@ if (R) {
     TIERS.forEach((T, i) => panoTex(T.pano, i > 0).then(t => wall(T, t, i)).catch(() => {}));
     { const t = L.load(A + 'pano/p4b.webp'); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.repeat.set(3, 0.6);
       capM = new THREE.Mesh(new THREE.CylinderGeometry(0.5, W / (2 * Math.PI) + 0.3, 2.2, 64, 1, false), withLife(new THREE.MeshLambertMaterial({ map: t }), 3));
-      capM.userData.noBend = true; capM.visible = false; M.add(capM); }
+      capM.userData.noBend = true; capM.visible = false; }
     scatterAll();
   }
 
@@ -343,14 +351,14 @@ if (R) {
     if (st.stars) { x.font = '700 26px system-ui,sans-serif'; x.fillStyle = '#e9a400'; x.fillText('★'.repeat(st.stars), 80, 148); }
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return (texCache[key] = t);
   }
-  const markGeo = new THREE.PlaneGeometry(1.35, 1.35), dotGeo = new THREE.CircleGeometry(0.09, 12);
-  const dotMat = new THREE.MeshBasicMaterial({ color: '#f4efe2', transparent: true, opacity: 0.5, depthWrite: false });
+  const markGeo = new THREE.PlaneGeometry(1.7, 1.7), dotGeo = new THREE.CircleGeometry(0.09, 12);
+  const dotMat = new THREE.MeshBasicMaterial({ color: '#f4efe2', transparent: true, opacity: 0.5, depthWrite: false, depthTest: false });
   let marks = [], dots = [], extras = [];
 
   /* kibic: leży płasko na zboczu nad zadankiem, przesuwa się po ścieżce */
-  const kibMat = new THREE.MeshBasicMaterial({ transparent: true, alphaTest: 0.05, depthWrite: false });
+  const kibMat = new THREE.MeshBasicMaterial({ transparent: true, alphaTest: 0.05, depthWrite: false, depthTest: false });
   const kib = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 1.6), kibMat);
-  const kibSh = new THREE.Mesh(new THREE.CircleGeometry(0.55, 24), new THREE.MeshBasicMaterial({ color: '#2a3328', transparent: true, opacity: 0.22, depthWrite: false }));
+  const kibSh = new THREE.Mesh(new THREE.CircleGeometry(0.55, 24), new THREE.MeshBasicMaterial({ color: '#2a3328', transparent: true, opacity: 0.22, depthWrite: false, depthTest: false }));
   kibSh.renderOrder = 31; kib.renderOrder = 32; M.add(kibSh); M.add(kib);
   let kibImg = '', kibU = -1;
 
@@ -384,7 +392,7 @@ if (R) {
     // treningi (ping-pong, skakanka): zawsze otwarte kółka u podnóża, obok początku ścieżki
     (data.extra || []).forEach((e, k) => {
       const ex = -3.2 - k * 2.6, ey = PY0 + 0.15 + (k % 2) * 0.5;
-      const m = stick(new THREE.Mesh(markGeo, new THREE.MeshBasicMaterial({ map: markTex({ state: 'open', label: e.label, stars: 0 }), transparent: true, opacity: 0.9, depthWrite: false })), ex, ey, 0.06);
+      const m = stick(new THREE.Mesh(markGeo, new THREE.MeshBasicMaterial({ map: markTex({ state: 'open', label: e.label, stars: 0 }), transparent: true, opacity: 0.95, depthWrite: false, depthTest: false })), ex, ey, 0.06);
       Object.assign(m.userData, { extra: e.key }); m.renderOrder = 30; M.add(m); extras.push(m);
     });
     const pos = [];
@@ -393,7 +401,7 @@ if (R) {
       list.forEach((s, k) => { const yy = y0 + (y1 - y0) * (k + 0.5) / list.length; pos.push({ s, yy, x: pathX(yy) }); });
     });
     pos.forEach((p, i) => {
-      const m = stick(new THREE.Mesh(markGeo, new THREE.MeshBasicMaterial({ map: markTex(p.s), transparent: true, opacity: p.s.state === 'cur' ? 0.92 : p.s.state === 'lock' ? 0.55 : 0.75, depthWrite: false })), p.x, p.yy, 0.06);
+      const m = stick(new THREE.Mesh(markGeo, new THREE.MeshBasicMaterial({ map: markTex(p.s), transparent: true, opacity: p.s.state === 'cur' ? 1 : p.s.state === 'lock' ? 0.7 : 0.92, depthWrite: false, depthTest: false })), p.x, p.yy, 0.06);
       Object.assign(m.userData, { idx: p.s.idx, x: p.x, yy: p.yy }); m.renderOrder = 30; M.add(m); marks.push(m);
       const nx = pos[i + 1]; if (!nx) return;
       for (let k = 1; k <= 3; k++) { const y2 = p.yy + (nx.yy - p.yy) * k / 4, d = stick(new THREE.Mesh(dotGeo, dotMat.clone()), pathX(y2), y2, 0.05); d.userData.u = i + k / 4; d.userData.lit = -1e9; d.renderOrder = 30; M.add(d); dots.push(d); }
@@ -420,7 +428,7 @@ if (R) {
     const st = marks[cur];
     if (st) {
       if (pending && !(typeof ovOpen !== 'undefined' && ovOpen)) {
-        pulse = { from: pending.from, to: pending.to, t0: now, dur: 1400 + 500 * (pending.to - pending.from) }; pending = null;
+        pulse = { from: pending.from, to: pending.to, t0: now, dur: Math.min(3000, 1400 + 500 * (pending.to - pending.from)) }; pending = null;
         tones([523.25, 659.25, 783.99, 1046.5, 1318.5], 0.12, 0.05);
       }
       let pU = null;
@@ -460,6 +468,12 @@ if (R) {
         u.t.offset.x = (((Math.round(rel / (Math.PI / 4)) % 8) + 8) % 8) / 8;
       });
       marks.forEach(follow); dots.forEach(follow); extras.forEach(follow);
+      { // kółka i kropki na odwrotnej stronie zawiniętego szczytu nie prześwitują przez górę
+        const y0b = tierY('P3')[0], y1b = TOP - 2.5;
+        const front = o => { const e = o.matrix.elements, yy = e[13], t = Math.min(1, Math.max(0, (yy - y0b) / (y1b - y0b))), b = t * t * (3 - 2 * t);
+          if (b < 0.0005) return true; const r = W / (2 * Math.PI * b); return Math.abs((e[12] - camX) / r) < 1.25; };
+        marks.forEach(m => { m.visible = !far && front(m); }); dots.forEach(d => { d.visible = !far && front(d); });
+      }
       birdStep(now, pulse || pending);
       if (lift) {
         lift.g.position.x = wrapTo(lift.bx, camX) - lift.bx; lift.g.visible = !far;
@@ -488,9 +502,9 @@ if (R) {
         s.visible = show; if (show) s.position.set(camX + u.dx, yy, zBase(yy) + 0.5 + (u.r % 2) * 0.3); });
       sky.forEach(s => { const u = s.userData; u.x += u.sp * dt; if (u.x > 110) u.x = -110; s.position.set(camX + u.x, camY + u.dy, u.z); });
     }
-    BU.uCamX.value = camX; BU.uYB0.value = tierY('Ł3')[0] - 2;
+    BU.uCamX.value = camX; BU.uYB0.value = tierY('P3')[0];
     M.traverse(o => { if (o.material && !o.material.__b && !o.userData.noBend) bendify(o.material); });
-    if (capM) {                                        // czubek: stożek nad zawiniętym szczytem, obraca się razem z kamerą
+    if (false && capM) {                                        // czubek: stożek nad zawiniętym szczytem, obraca się razem z kamerą
       const rT = W / (2 * Math.PI); capM.position.set(camX, TOP + 0.5 + 1.1, zBase(TOP + 0.5) - rT); capM.rotation.y = -camX / rT; capM.visible = true;
     }
     R.render(scene, cam);
