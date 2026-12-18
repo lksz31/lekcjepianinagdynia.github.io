@@ -99,11 +99,12 @@ if (R) {
       float rr = r + (p.z - zs), ang = (p.x - uCamX) / r;
       vBA = ang;
       // czubek domyka się łagodnie i nieregularnie, a na samej górze zbiega się w jeden punkt
-      float cl = smoothstep(uYT - 4.0, uYT + 2.5, p.y);   // górna krawędź (TOP) zawsze domyka się w punkt
-      float a0 = p.x * 6.2831853 / uW;   // stały kąt na górze (kształt czubka nie zmienia się przy obrocie)
-      float n = 0.14 * sin(3.0 * a0 + 1.3) + 0.08 * sin(7.0 * a0 + 0.4) + 0.05 * sin(13.0 * a0 + 2.2);
-      rr *= max(0.0, 1.0 - pow(cl, 1.25) * (1.0 + n * (1.0 - cl)));
-      float yy = p.y + r * 0.28 * cl * cl * (1.0 + 1.6 * n);
+      // kopuła: od uYT-3.5 do górnej krawędzi (uYT+2.5) zbocze zaokrągla się jak ćwiartka okręgu i zamyka w punkcie
+      float a0 = p.x * 6.2831853 / uW;   // stały kąt (kształt czubka nie zmienia się przy obrocie)
+      float n = 0.12 * sin(3.0 * a0 + 1.3) + 0.07 * sin(7.0 * a0 + 0.4) + 0.04 * sin(13.0 * a0 + 2.2);
+      float ys = uYT - 3.5, t = clamp((p.y - ys) / 6.0, 0.0, 1.0), ph = t * 1.5707963;
+      rr *= pow(cos(ph), 1.0 + n);
+      float yy = p.y < ys ? p.y : ys + sin(ph) * (6.0 + r * 0.22 * (1.0 + 1.5 * n));
       return vec3(uCamX + rr * sin(ang), yy, zs - r + rr * cos(ang));
     }
   `;
@@ -155,7 +156,7 @@ if (R) {
       // mała kopia pikseli: po niej szukamy na obrazku ziemnych dróżek, na których staną kółka zadanek
       const src = t.image, w = 768, h = Math.round(src.height * w / src.width), c = document.createElement('canvas'); c.width = w; c.height = h;
       const x = c.getContext('2d'); x.drawImage(src, 0, 0, w, h); T.pix = { d: x.getImageData(0, 0, w, h).data, w, h, ov: i > 0 ? T.h * FADE / (1 - FADE) : 0 };
-    }).catch(() => {}).finally(() => { if (++loaded === TIERS.length) { pixReady = true; if (data) layout(); } }));
+    }).catch(() => {}).finally(() => { ++loaded; setLoad(loaded / TIERS.length); if (loaded === TIERS.length) { pixReady = true; if (data) layout(); } }));
     { // czapa szczytu
       const tex = L.load(A + 'pano/szczyt.webp'); tex.colorSpace = THREE.SRGBColorSpace; tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
       const H = TOP - CAP_Y0, g = new THREE.PlaneGeometry(W, H, 256, 28), p = g.attributes.position, uv = g.attributes.uv, col = [];
@@ -163,8 +164,9 @@ if (R) {
       for (let i = 0; i < p.count; i++) {
         const x = p.getX(i) + W / 2, yy = p.getY(i) + CAP_Y0 + H / 2, th = TAU * x / W;
         p.setXYZ(i, x, yy, zOf(x, yy) + 0.02);
-        const cl = sm(uYT - 4, uYT + 2.5, yy), n = 0.14 * Math.sin(3 * th + 1.3) + 0.08 * Math.sin(7 * th + 0.4) + 0.05 * Math.sin(13 * th + 2.2);
-        const rr = (W / TAU + bump(x, yy)) * Math.max(0, 1 - Math.pow(cl, 1.25) * (1 + n * (1 - cl)));
+        const n = 0.12 * Math.sin(3 * th + 1.3) + 0.07 * Math.sin(7 * th + 0.4) + 0.04 * Math.sin(13 * th + 2.2);
+        const bb = 0.24 + 0.76 * sm(tierY('P3')[0], uYT, yy), t = Math.min(1, Math.max(0, (yy - (uYT - 3.5)) / 6));
+        const rr = (W / (TAU * bb) + bump(x, yy)) * Math.pow(Math.cos(t * Math.PI / 2), 1 + n);
         uv.setXY(i, 0.5 + rr * Math.sin(th) / 6.5, 0.5 + rr * Math.cos(th) / 6.5);   // tekstura szczytu (widok z góry, kafelkowana)
         col.push(1, 1, 1, sm(CAP_Y0, CAP_Y1, yy));                        // miękkie przejście ze ściany w czapę
       }
@@ -273,7 +275,7 @@ if (R) {
   const crackCv = document.createElement('canvas'); crackCv.width = crackCv.height = 256;
   const crackT = new THREE.CanvasTexture(crackCv); crackT.colorSpace = THREE.SRGBColorSpace;
   const zCrack = new THREE.Sprite(new THREE.SpriteMaterial({ map: crackT, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }));
-  zCrack.center.set(0.5, 0.12); zCrack.scale.set(2.4, 2.4, 1); zCrack.renderOrder = 27; M.add(zCrack);
+  zCrack.center.set(0.5, 0.12); zCrack.scale.set(2.4, 2.4, 1); zCrack.renderOrder = 27; zCrack.visible = false; M.add(zCrack);
   function drawCracks(level) {                      // level 0..3 (ile rozdziałów ukończono)
     const x = crackCv.getContext('2d'); x.clearRect(0, 0, 256, 256);
     let r = 7; const rn = () => (r = (r * 9301 + 49297) % 233280) / 233280;
@@ -361,7 +363,7 @@ if (R) {
     const put = (n, cnt, h, tier) => { for (let i = 0, tries = 0; i < cnt && tries < 80; tries++) {
       const yy = inT(tier), x = rnd(0, W); if (nearPath(x, yy)) continue; spr(n, x, yy, h * rnd(0.9, 1.1), CH_OF[tier]); i++; } };
     // bez dodatkowych obiektów (domki, rośliny itd.) — tylko panoramy; Zator na szczycie zostaje jako cel wspinaczki
-    spr('zator', pathX(PY1) % W, PY1 + 1.6, 2.6, 3);
+    // (Zator nie siedzi już na samym czubku)
     storyObjects();
   }
 
@@ -404,7 +406,18 @@ if (R) {
   /* stan i sterowanie: przeciąganie przesuwa w bok bez końca */
   let far = false, data = null, cur = 0, camU = 0, camX = 0, vel = 0, drag = false, moved = 0, lx = 0, autoPan = true, camY = 3, running = false, last = 0, box = null;
   const wrap = document.createElement('div'); wrap.className = 'gora-wrap';
-  wrap.innerHTML = '<div class="gora-hint">Przeciągnij, by iść po ścieżce · kliknij kółko</div>';
+  wrap.innerHTML = '<div class="gora-hint">Przeciągnij, by iść po ścieżce · kliknij kółko</div>' +
+    '<button class="gora-fs" type="button" aria-label="Pełny ekran" title="Pełny ekran">⛶</button>' +
+    '<div class="gora-load"><div class="gl-t">Wczytywanie góry…</div><div class="gl-bar"><i></i></div></div>';
+  const fsBtn = wrap.querySelector('.gora-fs'), loadEl = wrap.querySelector('.gora-load'), loadBar = wrap.querySelector('.gl-bar i');
+  const fsOn = () => document.fullscreenElement === wrap || wrap.classList.contains('fs');
+  fsBtn.onclick = () => {
+    if (fsOn()) { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); wrap.classList.remove('fs'); }
+    else if (wrap.requestFullscreen) wrap.requestFullscreen().catch(() => wrap.classList.add('fs'));
+    else wrap.classList.add('fs');                      // np. iPhone: „pełny ekran” w obrębie strony
+  };
+  document.addEventListener('fullscreenchange', () => { fsBtn.textContent = fsOn() ? '✕' : '⛶'; });
+  const setLoad = f => { loadBar.style.width = Math.round(f * 100) + '%'; if (f >= 1) setTimeout(() => loadEl.classList.add('done'), 250); };
   wrap.prepend(cv);
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
   // przeciąganie przesuwa kamerę WZDŁUŻ ŚCIEŻKI (w lewo/w górę = dalej, w prawo/w dół = wcześniejsze zadanka)
@@ -451,7 +464,7 @@ if (R) {
     marks.forEach(m => M.remove(m)); dots.forEach(d => M.remove(d)); extras.forEach(m => M.remove(m)); marks = []; dots = []; extras = [];
     // treningi (ping-pong, skakanka): zawsze otwarte kółka u podnóża, obok początku ścieżki
     (data.extra || []).forEach((e, k) => {
-      const ex = -3.2 - k * 2.6, ey = PY0 + 0.15 + (k % 2) * 0.5;
+      const ex = -3.2 - k * 2.6, ey = PY0 + 0.15;   // pozycję i tak ustawia klatka: obok kibica
       const m = stick(new THREE.Mesh(markGeo, new THREE.MeshBasicMaterial({ map: markTex({ state: 'open', label: e.label, stars: 0 }), transparent: true, opacity: 0.95, depthWrite: false, depthTest: false })), ex, ey, 0.06);
       Object.assign(m.userData, { extra: e.key }); m.renderOrder = 30; M.add(m); extras.push(m);
     });
@@ -553,7 +566,7 @@ if (R) {
         const rel = Math.atan2(cam.position.x - m.position.x, cam.position.z - m.position.z);   // obiekty patrzą do przodu (+z)
         u.t.offset.x = (((Math.round(rel / (Math.PI / 4)) % 8) + 8) % 8) / 8;
       });
-      marks.forEach(follow); dots.forEach(follow); extras.forEach(follow);
+      marks.forEach(follow); dots.forEach(follow); 
       { // kółka i kropki na odwrotnej stronie zawiniętego szczytu nie prześwitują przez górę
         const y0b = tierY('P3')[0], y1b = TOP - 2.5;
         const front = o => { const e = o.matrix.elements, yy = e[13], t = Math.min(1, Math.max(0, (yy - y0b) / (y1b - y0b))), b = 0.24 + 0.76 * t * t * (3 - 2 * t);
@@ -584,6 +597,7 @@ if (R) {
       if (!pulse && !pending) fogY += (fogT - fogY) * Math.min(1, dt * 0.7);   // chmury rozwiewają się dopiero po fali
       const i0 = Math.max(0, Math.min(marks.length - 1, Math.floor(kibU))), i1 = Math.min(marks.length - 1, i0 + 1), f = kibU - i0;
       const kp = posAt(kibU), ky = kp.y + (kp.lift ? 1.1 - Math.sin(kp.f * Math.PI) * 0.4 : 0), kx = kp.x;   // w kolejce kibic jedzie wagonikiem po linie
+      extras.forEach((e, k) => { const ox = k ? 2.6 : -2.6; stick(e, kx + ox, ky - 1.25, 0.06); follow(e); e.visible = !far; });   // ping-pong i skakanka zawsze obok nas
       stick(kib, kx, ky + 0.8, 0.14); follow(kib); kibSh.visible = !kp.lift && !far; stick(kibSh, kx, ky + 0.05, 0.1, 1, 0.45); follow(kibSh);
       cover.forEach(s => { const u = s.userData; u.dx += u.sp * dt; if (u.dx > 32) u.dx -= 64; const yy = fogY + u.r * 2.6 + u.dy, show = yy < TOP + 6 && !far;
         s.visible = show; if (show) s.position.set(camX + u.dx, yy, zBase(yy) + 0.5 + (u.r % 2) * 0.3); });
@@ -622,4 +636,4 @@ if (R) {
       clean(on = true) { far = on; lifts.forEach(L2 => { L2.g.visible = !on; }); [...marks, ...dots, kib, kibSh, ...views, ...high, ...sky].forEach(o => o.visible = !on); scene.fog.far = on ? 400 : 38; scene.fog.near = on ? 300 : 15; } },
   };
   if (typeof window.SqMapPending === 'function') window.SqMapPending();
-}
+} else window.SqGoraNoGL = true;

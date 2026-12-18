@@ -78,6 +78,16 @@ img{user-select:none;-webkit-user-drag:none;}
 .gora-wrap{position:relative;height:min(74vh,680px);min-height:380px;border-radius:24px;overflow:hidden;background:#e6edf0;box-shadow:0 10px 28px rgba(40,60,50,0.18);}
 .gora-wrap canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;}
 .gora-wrap canvas:active{cursor:grabbing;}
+.gora-fs{position:absolute;right:10px;top:10px;z-index:5;width:44px;height:44px;border-radius:12px;border:none;background:rgba(255,255,255,0.85);color:#2a3a33;font-size:1.3rem;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,0.15);}
+.gora-wrap.fs{position:fixed;inset:0;z-index:9999;height:100dvh!important;border-radius:0;}
+.gora-wrap:fullscreen{height:100vh!important;border-radius:0;}
+.gora-load{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:linear-gradient(180deg,#cfe2ee,#eef3f0);transition:opacity .5s;}
+.gora-load.done{opacity:0;pointer-events:none;}
+.gora-load .gl-t{font-weight:900;color:#2a3a33;font-size:1.05rem;}
+.gora-load .gl-bar{width:min(320px,70%);height:12px;border-radius:99px;background:rgba(255,255,255,0.7);overflow:hidden;box-shadow:inset 0 1px 3px rgba(0,0,0,0.12);}
+.gora-load .gl-bar i{display:block;height:100%;width:4%;border-radius:99px;background:linear-gradient(90deg,#7cc27a,#3f8f6b);transition:width .3s;}
+.gora-load.wait .gl-bar i{width:35%;animation:glWait 1.2s ease-in-out infinite alternate;}
+@keyframes glWait{from{transform:translateX(-30%);}to{transform:translateX(220%);}}
 .gora-hint{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:rgba(255,255,255,0.82);color:#2a3a33;border-radius:12px;padding:5px 12px;font-size:0.85rem;white-space:nowrap;pointer-events:none;max-width:calc(100% - 20px);overflow:hidden;text-overflow:ellipsis;}
 .amap{position:relative;width:min(100%,560px);margin:0 auto;aspect-ratio:756/1344;background-size:100% 100%;border-radius:28px;box-shadow:0 10px 30px rgba(30,58,138,0.15);overflow:hidden;}
 .mnode{position:absolute;transform:translate(-50%,-50%);width:max(30px,7.4%);aspect-ratio:1;border:none;background:none;padding:0;cursor:pointer;z-index:2;}
@@ -514,8 +524,8 @@ h1.logo img{height:clamp(34px,6vw,54px);width:auto;display:block;filter:drop-sha
 <script src="js/dane.js?v=202612180500"></script>
 <script src="js/dzwiek.js?v=202612172200"></script>
 <script src="js/harmonia.js?v=202612172200"></script>
-<script src="js/gra.js?v=202612181100"></script>
+<script src="js/gra.js?v=202612182000"></script>
 <script src="js/minigry.js?v=202612172200"></script>
-<script type="module" src="js/gora.js?v=202612181910"></script>
+<script type="module" src="js/gora.js?v=202612182000"></script>
 </body>
 </html>
