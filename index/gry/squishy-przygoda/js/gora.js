@@ -18,7 +18,7 @@ if (R) {
   R.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); R.outputColorSpace = THREE.SRGBColorSpace;
   const cv = R.domElement; cv.className = 'gora-cv';
   const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(new THREE.Color('#e6edf0'), 16, 46);
+  scene.fog = new THREE.Fog(new THREE.Color('#e6edf0'), 15, 38);
   { const sky = document.createElement('canvas'); sky.width = 4; sky.height = 256;
     const x = sky.getContext('2d'), g = x.createLinearGradient(0, 0, 0, 256);
     g.addColorStop(0, '#a9c9e0'); g.addColorStop(0.65, '#dde9f0'); g.addColorStop(1, '#eef2f1'); x.fillStyle = g; x.fillRect(0, 0, 4, 256);
@@ -157,7 +157,7 @@ if (R) {
       const x = c.getContext('2d'); x.drawImage(src, 0, 0, w, h); T.pix = { d: x.getImageData(0, 0, w, h).data, w, h, ov: i > 0 ? T.h * FADE / (1 - FADE) : 0 };
     }).catch(() => {}).finally(() => { if (++loaded === TIERS.length) { pixReady = true; if (data) layout(); } }));
     { // czapa szczytu
-      const tex = L.load(A + 'pano/p4a.webp'); tex.colorSpace = THREE.SRGBColorSpace; tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      const tex = L.load(A + 'pano/szczyt.webp'); tex.colorSpace = THREE.SRGBColorSpace; tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
       const H = TOP - CAP_Y0, g = new THREE.PlaneGeometry(W, H, 256, 28), p = g.attributes.position, uv = g.attributes.uv, col = [];
       const uYT = TOP - 2.5, sm = (a, b, v) => { const t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
       for (let i = 0; i < p.count; i++) {
@@ -165,7 +165,7 @@ if (R) {
         p.setXYZ(i, x, yy, zOf(x, yy) + 0.02);
         const cl = sm(uYT - 4, uYT + 2.5, yy), n = 0.14 * Math.sin(3 * th + 1.3) + 0.08 * Math.sin(7 * th + 0.4) + 0.05 * Math.sin(13 * th + 2.2);
         const rr = (W / TAU + bump(x, yy)) * Math.max(0, 1 - Math.pow(cl, 1.25) * (1 + n * (1 - cl)));
-        uv.setXY(i, 0.5 + rr * Math.sin(th) / 17, 0.5 + rr * Math.cos(th) / 7.5);
+        uv.setXY(i, 0.5 + rr * Math.sin(th) / 6.5, 0.5 + rr * Math.cos(th) / 6.5);   // tekstura szczytu (widok z góry, kafelkowana)
         col.push(1, 1, 1, sm(CAP_Y0, CAP_Y1, yy));                        // miękkie przejście ze ściany w czapę
       }
       g.setAttribute('color', new THREE.Float32BufferAttribute(col, 4)); g.computeVertexNormals();
@@ -619,7 +619,7 @@ if (R) {
       return { x: r.left + (v.x + 1) / 2 * r.width, y: r.top + (1 - v.y) / 2 * r.height - 40 };
     },
     debug: { pan: u => { autoPan = false; camU = u; vel = 0; }, marks: () => marks.length,
-      clean(on = true) { far = on; lifts.forEach(L2 => { L2.g.visible = !on; }); [...marks, ...dots, kib, kibSh, ...views, ...high, ...sky].forEach(o => o.visible = !on); scene.fog.far = on ? 400 : 46; scene.fog.near = on ? 300 : 16; } },
+      clean(on = true) { far = on; lifts.forEach(L2 => { L2.g.visible = !on; }); [...marks, ...dots, kib, kibSh, ...views, ...high, ...sky].forEach(o => o.visible = !on); scene.fog.far = on ? 400 : 38; scene.fog.near = on ? 300 : 15; } },
   };
   if (typeof window.SqMapPending === 'function') window.SqMapPending();
 }
