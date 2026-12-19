@@ -255,7 +255,7 @@ if (R) {
   const CH_Y = [[PY0, tierY('P1')[1] - 0.5], [tierY('P2')[0] + 0.6, tierY('P2')[1] - 0.5], [tierY('P3')[0] + 0.6, PY1]];   // łączniki między piętrami pokonujemy kolejką
 
   /* obiekty z 8 widokami (pokazują stronę widzianą z kamery) */
-  const ASP = { 'dzwonek-kwiat': 2.17, ptak: 1.02, 'ptak-spiew': 1.11, wagonik: 1.27, 'stacja-gora': 1.08, 'stacja-dol': 0.87, zrodlo: 1.23, echo: 0.72, swietlik: 0.96, mgielka: 0.81, 'chmurka-wesola': 0.95, 'chmurka-smutna': 1.0,
+  const ASP = { 'dzwonek-kwiat': 2.28, ptak: 1.02, 'ptak-spiew': 1.11, wagonik: 1.27, 'stacja-gora': 1.08, 'stacja-dol': 0.87, zrodlo: 1.23, echo: 0.72, swietlik: 0.96, mgielka: 0.81, 'chmurka-wesola': 0.95, 'chmurka-smutna': 1.0,
     domek: 1.23, palec: 2.12, schodki: 1.09, dzwonek: 1.0, trzciny: 0.6, metronom: 0.59, metronom2: 0.62, mostek: 1.76,
     paproc: 0.78, bebniak: 0.99, grota: 0.99, grzybki: 0.85, kolejka: 0.87, zator: 1.06 };
   const views = [], atlas = {};
