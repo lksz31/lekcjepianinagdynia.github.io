@@ -419,8 +419,7 @@ if (R) {
     deco('chmurka-smutna', cx, cy, 2.9, { when: () => story < 1, bob: 0.2, out: 0.9, wide: 1.75, storm: true });
     deco('chmurka-wesola', cx, cy, 2.8, { when: () => story >= 1, bob: 0.35, out: 0.9, wide: 1.35 });
     stormFx(cx, cy, 2.9, () => story < 1);
-    // Echo: dwa kamienne duszki przy ścieżce na tarasach
-    [0.25, 0.7].forEach((f, i) => { const yy = CH_Y[1][0] + (CH_Y[1][1] - CH_Y[1][0]) * f, [ex, ey] = besidePath(yy, i ? -1.7 : 1.9); deco('echo', ex, ey, 1.0, { ci: 1 }); });
+
     // Świetliki w lesie: drobne plamki światła w gromadkach, krążą i migoczą, gdy las ożyje (po 2. rozdziale)
     for (let i = 0; i < 7; i++) { const yy = CH_Y[2][0] + (CH_Y[2][1] - CH_Y[2][0]) * (i + 0.5) / 7, [fx, fy] = besidePath(yy, (i % 2 ? -1 : 1) * rnd(1.4, 2.6), rnd(-1, 1));
       for (let j = 0, nj = 7 + Math.floor(Math.random() * 6); j < nj; j++) {
@@ -497,13 +496,14 @@ if (R) {
     '<button class="gora-fs" type="button" aria-label="Pełny ekran" title="Pełny ekran">⛶</button>' +
     '<div class="gora-load"><div class="gl-t">Wczytywanie góry…</div><div class="gl-bar"><i></i></div></div>';
   const fsBtn = wrap.querySelector('.gora-fs'), loadEl = wrap.querySelector('.gora-load'), loadBar = wrap.querySelector('.gl-bar i');
-  const fsOn = () => document.fullscreenElement === wrap || wrap.classList.contains('fs');
+  // pełny ekran obejmuje CAŁĄ stronę (a mapa wypełnia okno), więc rozmowy, dymki i zadanka są widoczne także w tym trybie
+  const fsOn = () => wrap.classList.contains('fs');
+  const fsSet = on => { wrap.classList.toggle('fs', on); fsBtn.textContent = on ? '✕' : '⛶'; setTimeout(kick, 60); };   // rozmiar płótna klatka i tak dopasowuje sama
   fsBtn.onclick = () => {
-    if (fsOn()) { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); wrap.classList.remove('fs'); }
-    else if (wrap.requestFullscreen) wrap.requestFullscreen().catch(() => wrap.classList.add('fs'));
-    else wrap.classList.add('fs');                      // np. iPhone: „pełny ekran” w obrębie strony
+    if (fsOn()) { fsSet(false); if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); }
+    else { fsSet(true); const de = document.documentElement; if (de.requestFullscreen) de.requestFullscreen().catch(() => {}); }   // np. iPhone: tylko w obrębie strony
   };
-  document.addEventListener('fullscreenchange', () => { fsBtn.textContent = fsOn() ? '✕' : '⛶'; });
+  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && fsOn()) fsSet(false); });
   const setLoad = f => { loadBar.style.width = Math.round(f * 100) + '%'; if (f >= 1) setTimeout(() => loadEl.classList.add('done'), 250); };
   wrap.prepend(cv);
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
