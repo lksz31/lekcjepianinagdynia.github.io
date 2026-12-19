@@ -675,7 +675,7 @@ const MG = (() => {
     if (!force && G._lw === L.W && G._lh === L.H) return; G._lw = L.W; G._lh = L.H; G.L = L;
     // grube plecione liny (obrazek powtarzany w poziomie) i drewniany słup z pięcioma kołami — koła wypadają dokładnie na linach
     const th = Math.max(8, L.sp * 0.2), px = L.px;
-    let ropes = '<div class="ln-poles" id="lnPoles"></div>';
+    let ropes = '<i class="ln-forest" style="height:' + Math.max(L.sp * 0.75, L.H - (L.y1 + L.sp * 1.75)) + 'px;--fs:' + (L.sp * 0.9) + 'px"></i><div class="ln-poles" id="lnPoles"></div>';
     for (let i = 0; i < 5; i++) ropes += '<i class="ln-rope" style="top:' + (L.y1 - i * L.sp - th / 2) + 'px;height:' + th + 'px"></i>';
     // ozdoby na linach: śpiący ptaszek na górnej linie i lampion pod nią
     ropes += '<i class="ln-ozd" style="--sx:2;--sy:0;left:' + (L.W * 0.62) + 'px;top:' + (L.y1 - 4 * L.sp) + 'px;--s:' + L.sp + 'px"></i>' +
@@ -724,12 +724,19 @@ const MG = (() => {
         '<i class="g-snow" style="top:' + (y - th * 0.95) + 'px;height:' + (th * 0.9) + 'px"></i>';
     }
     // choinki w naturalnych proporcjach: czubek najwyższej tuż pod luką, niżej gęsty las aż do ziemi
+    // gęsty las od dołu: dużo choinek w kilku rzędach; najwyższe sięgają aż pod lukę
     if (botStart < L.H - 4) {
-      const TA = 490 / 723, tw = Math.min(w * 0.95, (L.H - botStart + L.sp * 0.6) * TA * 1.0), th = tw / TA;
-      const tr = (cx, top, sc, cls) => '<img class="g-tree ' + cls + '" src="ui/kolejka/choinka.webp" alt="" style="left:' + (cx - tw * sc / 2) + 'px;top:' + top + 'px;width:' + (tw * sc) + 'px;height:' + (th * sc) + 'px">';
-      let t = '', y = botStart, row = 0;
-      while (y < L.H) { if (row) { t = tr(w * 0.1, y + th * 0.1, 0.8, 'back') + tr(w * 0.9, y, 0.8, 'back') + t; } else t += tr(w / 2, y, 1, ''); y += th * 0.55; row++; }
-      h += t + tr(w / 2, botStart, 1, '');
+      const TA = 490 / 723, tr = (cx, top, tw, cls) => '<img class="g-tree ' + cls + '" src="ui/kolejka/choinka.webp" alt="" style="left:' + (cx - tw / 2) + 'px;top:' + top + 'px;width:' + tw + 'px;height:' + (tw / TA) + 'px">';
+      let seed = col.gap.charCodeAt(0) * 31 + G.wave * 7; const rr = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+      const big = Math.min(w * 0.62, L.sp * 1.5), rows = [];
+      for (let y = botStart, row = 0; y < L.H + big; y += big * 0.42, row++) {
+        const n = 3 + (row % 2), tw = big * (0.72 + 0.12 * rr());
+        let r = '';
+        for (let k = 0; k < n; k++) { const cx = w * (k + (row % 2 ? 0 : 0.5)) / (n - (row % 2 ? 1 : 0)) + (rr() - 0.5) * w * 0.12, dy = row === 0 ? (Math.abs(cx - w / 2) / w) * big * 0.9 : rr() * big * 0.15;
+          r += tr(cx, y + dy, row === 0 && Math.abs(cx - w / 2) < w * 0.2 ? big : tw, row ? 'back' : ''); }
+        rows.push(r);
+      }
+      h += rows.reverse().join('');
     }
     h += '</div>';
     $('#lnCol').innerHTML = h;
