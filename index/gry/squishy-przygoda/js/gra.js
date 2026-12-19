@@ -247,7 +247,7 @@ function dialog(seq, done, opts = {}) {
     const [k, text, scene] = seq[i], c = ch(k), last = i === seq.length - 1;
     const card = openOv(
       '<div class="dlg">' + (opts.tag ? '<div class="tag">' + esc(opts.tag) + '</div>' : '') +
-      (scene ? '<div class="dlg-scene"><img src="' + scene + '" alt=""></div>' : '') +
+      (scene ? '<div class="dlg-scene"><img src="' + scene + '" alt="" onerror="const d=this.closest(\'.dlg\');this.parentNode.remove();if(d)d.querySelector(\'.portrait\').classList.remove(\'small\')"></div>' : '') +
       '<div class="portrait talk' + (scene ? ' small' : '') + (opts.reveal && i === 0 ? ' reveal' : '') + '"><img src="' + c.img + '" alt=""></div>' +
       '<div class="who">' + esc(c.name) + (c.note ? ' <small>· klawisz ' + c.note + '</small>' : ' <small>· ' + esc(c.kind) + '</small>') + '</div>' +
       '<div class="say">' + text + '</div>' +
