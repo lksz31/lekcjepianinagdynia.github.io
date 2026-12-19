@@ -438,7 +438,7 @@ if (R) {
     const r = cv.getBoundingClientRect();
     ndc.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
     M.updateMatrixWorld(true); ray.setFromCamera(ndc, cam);
-    const hit = ray.intersectObjects(marks.concat(extras), false)[0];
+    const hit = ray.intersectObjects(marks.concat(extras).filter(o => o.visible), false)[0];   // ukryte kółka (za górą) nie przechwytują kliknięć
     if (hit) { if (hit.object.userData.extra) data.onExtra(hit.object.userData.extra); else data.onPick(hit.object.userData.idx, e.clientX, e.clientY); }
   }
   const follow = o => { o.matrix.elements[12] = wrapTo(o.userData.bx, camX); };
@@ -639,6 +639,8 @@ if (R) {
     },
     birdSing() { bird.next = 0; }, birdMode: () => bird.mode,
     rumble(a = 0.5) { shakeT = performance.now(); shakeA = a; },
+    markScreen(i) { const m = marks[i]; if (!m) return null; M.updateMatrixWorld(true); const v = new THREE.Vector3().setFromMatrixPosition(m.matrixWorld).project(cam), r = cv.getBoundingClientRect();
+      return { x: r.left + (v.x + 1) / 2 * r.width, y: r.top + (1 - v.y) / 2 * r.height, vis: m.visible }; },
     kibicScreen() {                                     // gdzie na ekranie jest kibic (do dymków)
       if (!box || !visible()) return null;
       const v = new THREE.Vector3().setFromMatrixPosition(kib.matrixWorld).project(cam), r = cv.getBoundingClientRect();

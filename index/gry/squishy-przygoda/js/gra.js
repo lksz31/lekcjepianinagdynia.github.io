@@ -437,6 +437,7 @@ function hostOf(s) {
   return SQ_CHAPTERS[s.ch].host;
 }
 function openStation(i) {
+  if (typeof i !== 'object' && !stUnlocked(i)) { SqAudio.oops(); return; }   // zamknięte zadanko (bez trybu nauczyciela) nigdy się nie otwiera
   const s = typeof i === 'object' ? i : STATIONS[i], c = ch(hostOf(s));
   const isEx = !!s.ex && !s.game, ex = s.ex ? SQ_EX[s.ex - 1] : null, L = s.fly ? SQ_FLY_LEVELS[s.fly] : null;
   const rec = ST.records && ST.records[s.id];
