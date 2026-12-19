@@ -632,13 +632,14 @@ const MG = (() => {
   function startLines(s) {
     const lv = Math.min(3, s.lvl || (G.notes.length >= 7 ? 2 : 1));
     stage.innerHTML = '<div class="mg-scene lines-scene"><div class="ln-ropes" id="lnRopes"></div><svg class="ln-svg" id="lnSvg"></svg><div class="ln-col" id="lnCol"></div>' +
-      '<div class="ln-uwrap" id="lnU">' + LN_U + '</div><div class="ln-chair" id="lnChair"><i class="lnc-hang"></i><i class="lnc-clamp"></i><div class="lnc-seat"></div></div>' +
+      '<div class="ln-uwrap" id="lnU">' + LN_U + '</div><div class="ln-chair" id="lnChair"><div class="lnc-zoom"><i class="lnc-hang"></i><i class="lnc-clamp"></i><div class="lnc-seat"></div></div></div>' +
       '<div class="ln-arrows"><button id="lnUp" aria-label="w górę">▲</button><button id="lnDn" aria-label="w dół">▼</button></div><div class="mg-score" id="lnScore"></div></div>';
     buildKbd(G.notes, { icons: lv <= 2, letters: true });
     const order = G.notes.slice().sort((a, b) => STEP[a] - STEP[b]);
     const total = [0, 8, 10, 12][lv], queue = [];
     while (queue.length < total) { const bag = G.notes.slice().sort(() => Math.random() - 0.5); bag.forEach(n => { if (queue.length < total && n !== queue[queue.length - 1]) queue.push(n); }); }
-    Object.assign(G, { kind: 'lines', lv, order, total, queue, wave: 0, ok: 0, crash: 0, col: null, slot: null, fy: null, wait: 0.9, old: [], dragY: null });
+    Object.assign(G, { kind: 'lines', lv, order, total, queue, wave: 0, ok: 0, crash: 0, col: null, slot: null, fy: null, fv: 0, wait: 2.4, old: [], dragY: null,
+      speed: 0, ropeX: 0, wheelA: 0, poles: [], started: false });
     G.slot = rnd(order.filter(n => n !== queue[0]));
     linesLayout(true); linesScore(); lnPassenger();
     const sc = stage.firstChild;
@@ -656,8 +657,9 @@ const MG = (() => {
   document.addEventListener('keydown', e => { if (!G || G.done || G.kind !== 'lines') return;
     if (e.key === 'ArrowUp') { e.preventDefault(); lnStep(1); } else if (e.key === 'ArrowDown') { e.preventDefault(); lnStep(-1); } });
   function lnGeo() {
-    const g = geo(), sp = Math.max(24, Math.min(68, (g.H - 30) / 6.3)), px = sp * 1.15;
-    return { W: g.W, H: g.H, sp, px, y1: g.H / 2 + 1.7 * sp, fx: Math.max(px + sp * 2.3, g.W * 0.26) };
+    // większe odstępy między linami: pięciolinia zajmuje prawie całą wysokość
+    const g = geo(), sp = Math.max(26, Math.min(86, (g.H - 16) / 6.1));
+    return { W: g.W, H: g.H, sp, px: sp * 0.45, y1: g.H / 2 + 1.55 * sp, fx: Math.max(sp * 1.9, g.W * 0.24), gw: Math.max(sp * 2.3, Math.min(g.W * 0.2, sp * 4.2)) };
   }
   const slotY = (L, n) => L.y1 - STEP[n] * L.sp / 2;
   function lnNearest(y) { const L = G.L; let best = G.order[0], d = 1e9; G.order.forEach(n => { const dd = Math.abs(slotY(L, n) - y); if (dd < d) { d = dd; best = n; } }); return best; }
@@ -665,20 +667,22 @@ const MG = (() => {
   function lnMoveTo(n) {
     if (!n || n === G.slot || (G.col && G.col.res === 'crash')) return;
     G.slot = n; SqAudio.pop();
+    const z = $('#lnChair .lnc-zoom'); if (z) { z.classList.remove('zoom'); void z.offsetWidth; z.classList.add('zoom'); }   // „hop” przy każdej zmianie miejsca
   }
   function linesLayout(force) {
     const svg = $('#lnSvg'); if (!svg) return;
     const L = lnGeo();
     if (!force && G._lw === L.W && G._lh === L.H) return; G._lw = L.W; G._lh = L.H; G.L = L;
     // grube plecione liny (obrazek powtarzany w poziomie) i drewniany słup z pięcioma kołami — koła wypadają dokładnie na linach
-    const th = Math.max(8, L.sp * 0.2), kP = L.sp / 187, px = L.px;
-    let ropes = '';
+    const th = Math.max(8, L.sp * 0.2), px = L.px;
+    let ropes = '<div class="ln-poles" id="lnPoles"></div>';
     for (let i = 0; i < 5; i++) ropes += '<i class="ln-rope" style="top:' + (L.y1 - i * L.sp - th / 2) + 'px;height:' + th + 'px"></i>';
-    ropes += '<img class="ln-pole" src="ui/kolejka/slup.webp" alt="" style="left:' + (px - 216 * kP) + 'px;top:' + (L.y1 - 1015 * kP) + 'px;width:' + (432 * kP) + 'px">';
     // ozdoby na linach: śpiący ptaszek na górnej linie i lampion pod nią
     ropes += '<i class="ln-ozd" style="--sx:2;--sy:0;left:' + (L.W * 0.62) + 'px;top:' + (L.y1 - 4 * L.sp) + 'px;--s:' + L.sp + 'px"></i>' +
       '<i class="ln-ozd hang" style="--sx:1;--sy:0;left:' + (L.W * 0.86) + 'px;top:' + (L.y1 - 3 * L.sp) + 'px;--s:' + L.sp + 'px"></i>';
     $('#lnRopes').innerHTML = ropes;
+    G.poles = []; G.poleGap = Math.max(L.W * 0.85, L.sp * 9);
+    for (let x = L.fx - L.sp * 1.4; x < L.W + G.poleGap; x += G.poleGap) lnAddPole(x);
     let h = '';
     if (G.lv === 1) G.order.forEach(n => { const y = slotY(L, n), tx = px + L.sp * 0.5; h += '<g class="ln-tag"><rect x="' + tx + '" y="' + (y - 10) + '" width="22" height="20" rx="5" fill="' + ch(n).color + '"/><text x="' + (tx + 11) + '" y="' + (y + 5) + '" text-anchor="middle">' + n + '</text></g>'; });
     svg.setAttribute('viewBox', '0 0 ' + L.W + ' ' + L.H); svg.innerHTML = h;
@@ -688,27 +692,46 @@ const MG = (() => {
     if (G.col) lnBuildGate();
   }
   window.addEventListener('resize', () => { if (G && G.kind === 'lines') linesLayout(); });
+  /* słup wyciągu: drewniany, sięga ziemi, pięć kół kręci się na linach (słupy mijamy po drodze) */
+  function lnAddPole(x) {
+    const L = G.L, k = L.sp / 187, el = document.createElement('div'); el.className = 'ln-polebox';
+    const top = L.y1 - 1015 * k;
+    let h = '<i class="lp-post" style="left:' + (-46 * k) + 'px;top:' + (top + 1000 * k) + 'px;width:' + (92 * k) + 'px;height:' + (L.H - top - 1000 * k + 4) + 'px"></i>' +
+      '<img src="ui/kolejka/slup.webp" alt="" style="left:' + (-216 * k) + 'px;top:' + top + 'px;width:' + (432 * k) + 'px">';
+    [268, 456, 643, 830, 1015].forEach(y => { h += '<i class="lp-wheel" style="left:' + (-75 * k) + 'px;top:' + (top + (y - 75) * k) + 'px;width:' + (150 * k) + 'px;height:' + (150 * k) + 'px"></i>'; });
+    h += '<i class="lp-foot" style="left:' + (-1.3 * L.sp / 2) + 'px;width:' + (1.3 * L.sp) + 'px"></i>';
+    el.innerHTML = h; $('#lnPoles').appendChild(el); G.poles.push({ el, x });
+  }
   function linesScore() { $('#lnScore').innerHTML = '🚡 <b>' + G.ok + '</b> / ' + G.total; prog(G.wave / G.total); }
   function lnPassenger(reveal) {
     const seat = $('#lnChair .lnc-seat'); if (!seat) return;
     const n = G.queue[Math.min(G.wave, G.total - 1)], c = ch(n);
     const withAnimal = G.lv <= 2 || reveal;
-    seat.innerHTML = '<img src="ui/kolejka/siedzisko-' + (withAnimal ? n : '0') + '.webp" alt="">' +
+    seat.innerHTML = '<img src="ui/kolejka/siedzisko-' + (withAnimal ? n : '0') + '.webp?v=2" alt="">' +
       (withAnimal ? (G.lv === 1 || reveal ? '<span class="nl" style="background:' + c.color + '">' + n + '</span>' : '') : '<i class="ln-head" style="background:' + c.color + '"></i>');
   }
   /* brama: od góry zaśnieżone sople aż do luki, od dołu choinki — wolne jest tylko miejsce pasażera */
   function lnBuildGate() {
     const L = G.L, col = G.col, gy = slotY(L, col.gap), gh = L.sp * 0.62;
-    const w = L.sp * 2.3, topEnd = gy - gh, botStart = gy + gh;
+    const w = L.gw, topEnd = gy - gh, botStart = gy + gh;
     let h = '<div class="ln-gate" style="left:' + (-w / 2) + 'px;width:' + w + 'px;height:' + L.H + 'px">';
-    if (topEnd > 4) h += '<img class="g-ice" src="ui/kolejka/sople.webp" alt="" style="height:' + (topEnd + L.sp * 0.08) + 'px">';
+    // sople: obrazek w naturalnych proporcjach, powtarzany w górę (rzędy oblodzonych lin), czubki sopli kończą się nad luką
+    // sople wiszą prosto na linach wyciągu (oblodzony odcinek liny ze śniegiem), od każdej liny nad luką w dół
+    if (topEnd > 4) for (let i = 4; i >= 0; i--) {
+      const y = L.y1 - i * L.sp; if (y >= topEnd - 2) continue;
+      const len = Math.min(topEnd, y + L.sp * 0.92) - y, th = Math.max(8, L.sp * 0.2);
+      h += '<i class="g-ice" style="top:' + y + 'px;height:' + len + 'px;background-size:' + (len * 0.95) + 'px 100%"></i>' +
+        '<i class="g-snow" style="top:' + (y - th * 0.95) + 'px;height:' + (th * 0.9) + 'px"></i>';
+    }
+    // choinki w naturalnych proporcjach: czubek najwyższej tuż pod luką, niżej gęsty las aż do ziemi
     if (botStart < L.H - 4) {
-      const tree = (cx, top, hMax, cls) => { const hh = Math.max(L.sp * 0.8, L.H - top + L.sp * 0.25), tw = Math.min(hh * 0.678, hMax);
-        return '<img class="g-tree ' + cls + '" src="ui/kolejka/choinka.webp" alt="" style="left:' + (cx - tw / 2) + 'px;top:' + top + 'px;width:' + tw + 'px;height:' + hh + 'px">'; };
-      h += tree(w * 0.12, botStart + L.sp * 0.7, w * 0.55, 'back') + tree(w * 0.9, botStart + L.sp * 0.45, w * 0.55, 'back') + tree(w / 2, botStart, w * 1.05, '');
+      const TA = 490 / 723, tw = Math.min(w * 0.95, (L.H - botStart + L.sp * 0.6) * TA * 1.0), th = tw / TA;
+      const tr = (cx, top, sc, cls) => '<img class="g-tree ' + cls + '" src="ui/kolejka/choinka.webp" alt="" style="left:' + (cx - tw * sc / 2) + 'px;top:' + top + 'px;width:' + (tw * sc) + 'px;height:' + (th * sc) + 'px">';
+      let t = '', y = botStart, row = 0;
+      while (y < L.H) { if (row) { t = tr(w * 0.1, y + th * 0.1, 0.8, 'back') + tr(w * 0.9, y, 0.8, 'back') + t; } else t += tr(w / 2, y, 1, ''); y += th * 0.55; row++; }
+      h += t + tr(w / 2, botStart, 1, '');
     }
     h += '</div>';
-    if (col.gap === 'C') h += '<div class="ln-uwrap on still" style="--sp:' + L.sp + 'px;left:0;top:' + L.y1 + 'px">' + LN_U + '</div>';   // dodana linia w luce C
     $('#lnCol').innerHTML = h;
   }
   function lnSpawn() {
@@ -721,6 +744,13 @@ const MG = (() => {
   function linesStep(dt) {
     linesLayout();
     const L = G.L, col = G.col, c = $('#lnChair');
+    if (!G.started && G.t > 0.5) { G.started = true; popText(L.W / 2, L.H * 0.25, 'Ruszamy!', 'cd good'); SqAudio.note('C', 0.5, 0, 0.25); SqAudio.note('G', 0.6, 0.18, 0.25); }
+    const base = L.W / 5.2, target = !G.started ? 0 : col ? (col.hold > 0 ? 0 : col.v) : base;
+    G.speed += (target - G.speed) * Math.min(1, dt * (G.speed < base * 0.5 && target > 0 ? 0.9 : 3));   // wyciąg rusza powoli, potem jedzie równo
+    G.ropeX += G.speed * dt; G.wheelA += G.speed * dt / (75 * L.sp / 187) * 57.3;
+    $('#lnRopes').style.setProperty('--rx', (-G.ropeX) + 'px'); $('#lnRopes').style.setProperty('--wa', (-G.wheelA) + 'deg');
+    G.poles.forEach(p => { p.x -= G.speed * dt; p.el.style.transform = 'translateX(' + p.x + 'px)'; });
+    if (G.poles.length && G.poles[0].x < -L.sp * 3) { G.poles.shift().el.remove(); lnAddPole(G.poles[G.poles.length - 1].x + G.poleGap); }
     if (!col) {
       G.wait -= dt;
       if (G.wait <= 0) { if (G.wave >= G.total) return linesFinish(); lnSpawn(); }
@@ -739,8 +769,9 @@ const MG = (() => {
     }
     G.old = G.old.filter(o => { o.x -= o.v * dt; o.el.style.transform = 'translateX(' + o.x + 'px)'; if (o.x < -L.sp * 3) { o.el.remove(); return false; } return true; });
     const ty = slotY(L, G.slot);
-    G.fy += (ty - G.fy) * Math.min(1, dt * 14);
+    G.fv += (ty - G.fy) * 260 * dt; G.fv *= Math.pow(0.0006, dt); G.fy += G.fv * dt;      // sprężysty przeskok z lekkim przeciągnięciem
     c.style.transform = 'translate(' + L.fx + 'px,' + G.fy + 'px)';
+    const z = c.firstChild; if (z) z.style.rotate = Math.max(-14, Math.min(14, -G.fv * 0.025 + Math.sin(G.t * 2.2) * 1.5)) + 'deg';   // przechył w ruchu i lekkie bujanie
     const onLine = STEP[G.slot] % 2 === 0;
     c.classList.toggle('sp', !onLine); c.classList.toggle('led', G.slot === 'C');
     $('#lnU').classList.toggle('on', G.slot === 'C');                 // linka dowiesza się z podskokiem, gdy krzesełko jedzie na C
