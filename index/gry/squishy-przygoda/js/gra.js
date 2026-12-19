@@ -853,7 +853,7 @@ function stripPress(n, src, set) {
   if (!n) {                                                   // mikrofon: tylko widmo (akord)
     if (tok.notes.length < 2 || !set) return;
     const hitsSet = tok.notes.filter(x => !tok.hit.has(x) && set.has(x));
-    if (hitsSet.length) { hitsSet.forEach(x => tokHit(tok, x, src)); if (tok.notes.every(x => tok.hit.has(x))) advance(); }
+    if (hitsSet.length) { hitsSet.forEach(x => tokHit(tok, x, src)); if (tok.notes.every(x => tok.hit.has(x)) && readyTok(tok)) advance(); }
     return;
   }
   const remaining = tok.notes.filter(x => !tok.hit.has(x));
@@ -862,7 +862,7 @@ function stripPress(n, src, set) {
   if (src === 'mic' && tok.notes.length > 1 && set) hits = remaining.filter(x => x === n || set.has(x));
   if (hits.length) {
     hits.forEach(x => tokHit(tok, x, src));
-    if (tok.notes.every(x => tok.hit.has(x))) advance();
+    if (tok.notes.every(x => tok.hit.has(x)) && readyTok(tok)) advance();
     return;
   }
   if (tok.notes.includes(n)) return;                          // już zagrany dźwięk akordu
@@ -903,6 +903,19 @@ function endHold(full) {
   HOLD = null; cancelAnimationFrame(h.raf);
   h.w.classList.remove('live');
   h.w.classList.add(full ? 'full' : 'short');
+  // długa nuta zaliczona dopiero, gdy falka dojdzie do końca
+  const tok = G && G.kind === 'strip' && !G.done ? flatTokens(G.li)[G.ti] : null;
+  if (!tok || !tok.long) return;
+  if (full) { tok.held = true; if (tok.notes.every(x => tok.hit.has(x)) && !G.transit) advance(); return; }
+  if (tok.held) return;
+  tok.hit.clear();                                   // za krótko — gramy tę nutę jeszcze raz
+  const el = curTokEl();
+  if (el) {
+    el.querySelectorAll('.pic.gone').forEach(p => { p.classList.remove('gone'); setPose(p.querySelector('img'), p.dataset.n, 'ups', 650); });
+    setTimeout(() => { if (h.w.parentNode) h.w.remove(); }, 700);
+    bubble(el, 'Trzymaj dłużej, aż falka dojdzie do końca!', 1700, { tag: 'strip' });
+  }
+  hintKey(tok.notes[0]);
 }
 function releaseHold(n, src) { if (HOLD && HOLD.src === src && (!n || HOLD.n === n)) endHold(false); }
 document.addEventListener('keyup', e => { let n = e.key.toUpperCase(); if (n === 'B') n = 'H'; releaseHold(n, 'key'); });
@@ -916,6 +929,8 @@ function holdLevel(rms) {                          // mikrofon: falka trwa, dop�
   else if (now - HOLD.quietSince > 140) endHold(false);
 }
 
+// krótka nuta: od razu dalej; długa: dopiero po pełnej falce (advance wywoła endHold(true))
+function readyTok(tok) { return !tok.long || tok.held || !HOLD; }
 function tokHit(tok, n, src) {
   tok.hit.add(n);
   if (!G.useMic && !(G.wantMic && !G.micTried)) { G.chordOn = true; stripChord(); }   // akord pod właśnie zagraną nutą
