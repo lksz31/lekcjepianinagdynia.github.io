@@ -147,7 +147,7 @@ const SQ_CHAPTERS = [
   { name: 'Las Hani', notes: 'CDEFGAH', icon: '🌲', host: 'H', unlocks: [], img: 'tla/tlo-las.webp',
     bg: 'linear-gradient(180deg,#ecfdf5 0%,#d9f5e4 55%,#b9e6c9 100%)',
     stations: [{ fly: 1 }, { ex: 21 }, { ex: 22 }, { ex: 23 }, { ex: 24 }, { fly: 2 }, { ex: 25 }, { ex: 26 }, { game: 'paletka', ex: 22 },
-               { ex: 27 }, { ex: 28 }, { ex: 29 }, { ex: 30 }, { fly: 3 }] },
+               { ex: 27 }, { ex: 28 }, { ex: 29 }, { ex: 30 }, { fly: 3 }, { ex: 31, boss: true }] },
 ];
 
 const SQ_EX=[{"level":1,"title":"Schodki","instr":"Poznaj zwierzątka: <b>Czesio (C)</b>, <b>Dino (D)</b> i <b>Ela (E)</b>! Naciskaj je <b>po kolei, od lewej do prawej</b> — najpierw schodki w górę, potem w dół.","lines":["C D E- | E D C-","C D E D C-"]},
@@ -181,7 +181,8 @@ const SQ_EX=[{"level":1,"title":"Schodki","instr":"Poznaj zwierzątka: <b>Czesio
 {"C":1,"D":2,"E":3,"F":4,"G":5}],"line_notes":["kciuk na C","kciuk na E","kciuk na C"]},
 {"level":3,"title":"Tęczowe tercje","instr":"Dwa squishy naraz, zawsze <b>kciukiem i środkowym palcem (1+3)</b> — cała ręka wędruje w górę po tęczy i wraca.","lines":["C+E D+F E+G F+A G+H-","G+H F+A E+G D+F C+E-"],"pairfing":true},
 {"level":3,"title":"Dzwony","instr":"Wielkie dzwony to <b>dwa squishy razem</b> (C+G, D+A) — przytrzymaj je długo. Między nimi gra mała melodia.","lines":["C+G- E D | C+G- E D","D+A- F E | C+G-"]},
-{"level":3,"title":"Wielki finał: Mrugaj, gwiazdko z dzwoneczkami","instr":"Wszystko, czego się nauczyliśmy! Melodia „Mrugaj, gwiazdko”, a w złotych ramkach — <b>dwa squishy naraz</b>. Najpierw zagraj powoli, potem coraz płynniej. <b>Brawo!</b>","lines":["C+E C G+E G | A+F A G+E- | F+D F E+C E | D+H D C+E-","G+E G F+D F | E+C E D+H- | G+E G F+D F | E+C E D+H-","C+E C G+E G | A+F A G+E- | F+D F E+C E | D+H D C+E-"],"src":"„Twinkle, Twinkle, Little Star”"}];
+{"level":3,"title":"Wielki finał: Mrugaj, gwiazdko z dzwoneczkami","instr":"Wszystko, czego się nauczyliśmy! Melodia „Mrugaj, gwiazdko”, a w złotych ramkach — <b>dwa squishy naraz</b>. Najpierw zagraj powoli, potem coraz płynniej. <b>Brawo!</b>","lines":["C+E C G+E G | A+F A G+E- | F+D F E+C E | D+H D C+E-","G+E G F+D F | E+C E D+H- | G+E G F+D F | E+C E D+H-","C+E C G+E G | A+F A G+E- | F+D F E+C E | D+H D C+E-"],"src":"„Twinkle, Twinkle, Little Star”"},
+{"level": 3, "title": "Wielki akord: rozbij Zator!", "instr": "Finał! Wszystkie nutki grają razem. Graj <b>dźwięki, które się lubią</b> — każda linijka to fala muzyki, która robi rysę w Zatorze. Na końcu wielki akord rozbije go na kawałki!", "lines": ["C D E F | G A H C+E-", "C+E D+F E+G C+G-", "F+A G+H E+G C+E-", "G F E D | C+E+G-"]}];
 
 /* Mapa przygody (tla/mapa-przygody.webp): środki kamieni na ścieżce, od dołu (polanka) do góry (las),
    w procentach szerokości i wysokości obrazka. Zadanka rozkładane są równo wzdłuż tej linii. */

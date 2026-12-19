@@ -78,6 +78,22 @@ img{user-select:none;-webkit-user-drag:none;}
 .gora-wrap{position:relative;height:min(74vh,680px);min-height:380px;border-radius:24px;overflow:hidden;background:#e6edf0;box-shadow:0 10px 28px rgba(40,60,50,0.18);}
 .gora-wrap canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;}
 .gora-wrap canvas:active{cursor:grabbing;}
+.boss-zator{position:absolute;right:max(12px,3%);top:12px;width:min(24vh,170px);z-index:4;pointer-events:none;filter:drop-shadow(0 8px 10px rgba(0,0,0,0.25));}
+.boss-zator img{width:100%;display:block;}
+.boss-zator .bz-cracks{position:absolute;left:10%;top:6%;width:80%;height:80%;}
+.boss-zator .bz-cracks path{fill:none;stroke:#ffd36b;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 3px #ffb300);stroke-dasharray:80;stroke-dashoffset:80;transition:stroke-dashoffset .6s ease-out;}
+.boss-zator .bz-cracks path.on{stroke-dashoffset:0;}
+.boss-zator .bz-hp{height:9px;margin:4px 12% 0;border-radius:99px;background:rgba(255,255,255,0.75);overflow:hidden;}
+.boss-zator .bz-hp i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#a78bfa,#7c3aed);transition:width .6s;}
+.boss-zator.tick{animation:bzTick .25s;}
+.boss-zator.hit{animation:bzHit .6s;}
+.boss-zator.burst img,.boss-zator.burst .bz-cracks{animation:bzBurst 1.4s ease-in forwards;}
+.boss-zator.burst::after{content:'';position:absolute;inset:-30%;background:radial-gradient(circle,rgba(255,226,140,0.95) 0 20%,rgba(255,226,140,0) 60%);animation:bzFlash 1.4s ease-out forwards;}
+@keyframes bzTick{50%{transform:translateX(-3px) rotate(-2deg);}}
+@keyframes bzHit{20%{transform:translateX(-8px) rotate(-5deg) scale(1.05);}45%{transform:translateX(7px) rotate(4deg);}70%{transform:translateX(-4px);}}
+@keyframes bzBurst{0%{transform:none;opacity:1;}30%{transform:scale(1.15) rotate(-4deg);opacity:1;}100%{transform:scale(1.6) rotate(12deg);opacity:0;filter:blur(3px) brightness(2);}}
+@keyframes bzFlash{0%{opacity:0;transform:scale(.4);}35%{opacity:1;}100%{opacity:0;transform:scale(1.4);}}
+@media (max-width:600px){.boss-zator{width:min(18vh,110px);top:6px;}}
 .gora-fs{position:absolute;right:10px;top:10px;z-index:5;width:44px;height:44px;border-radius:12px;border:none;background:rgba(255,255,255,0.85);color:#2a3a33;font-size:1.3rem;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,0.15);}
 .gora-wrap.fs{position:fixed;inset:0;z-index:9999;height:100dvh!important;border-radius:0;}
 .gora-wrap:fullscreen{height:100vh!important;border-radius:0;}
@@ -521,10 +537,10 @@ h1.logo img{height:clamp(34px,6vw,54px);width:auto;display:block;filter:drop-sha
 <div id="overlay" class="overlay hidden"></div>
 <div id="bubbles"></div>
 
-<script src="js/dane.js?v=202612180500"></script>
+<script src="js/dane.js?v=202612190500"></script>
 <script src="js/dzwiek.js?v=202612172200"></script>
 <script src="js/harmonia.js?v=202612172200"></script>
-<script src="js/gra.js?v=202612190410"></script>
+<script src="js/gra.js?v=202612190500"></script>
 <script src="js/minigry.js?v=202612172200"></script>
 <script type="module" src="js/gora.js?v=202612190410"></script>
 </body>
