@@ -33,15 +33,16 @@ function applySettings() {
 
 /* ══ Postacie ══ */
 function ch(k) {
-  if (SQ_CHARS[k]) return Object.assign({ key: k, note: k, img: 'zwierzatka/' + k + '.webp' }, SQ_CHARS[k]);
+  if (SQ_CHARS[k]) return Object.assign({ key: k, note: k, img: 'zwierzatka/' + k + '.webp' + SQ_IMGV }, SQ_CHARS[k]);
   const b = SQ_BONUS.find(x => x.key === k);
   return b ? Object.assign({ img: 'zwierzatka/' + k + '.webp', color: '#ff5fa2' }, b) : null;
 }
 const hasChar = k => ST.chars.includes(k);
 /* Pozy 3D (stoi / skacze / leci / ups) — na razie dla części zwierzątek; reszta ma jeden obrazek. */
+const SQ_IMGV = '?v=20261220';   // zmień, gdy podmieniasz obrazki zwierzątek (żeby przeglądarki pobrały nowe)
 const SQ_POSED = 'CDEFGAH';
 function poseImg(k, pose) {
-  return SQ_POSED.includes(k) && pose !== 'stoi' ? 'zwierzatka/' + k + '-' + pose + '.webp' : (ch(k) || {}).img;
+  return SQ_POSED.includes(k) && pose !== 'stoi' ? 'zwierzatka/' + k + '-' + pose + '.webp' + SQ_IMGV : (ch(k) || {}).img;
 }
 function setPose(img, k, pose, backMs) {
   if (!img || !SQ_POSED.includes(k)) return;
@@ -49,7 +50,7 @@ function setPose(img, k, pose, backMs) {
   img.src = poseImg(k, pose);
   if (backMs) { img._pt = setTimeout(() => { if (img.isConnected) img.src = poseImg(k, img.dataset.base || 'stoi'); }, backMs); }
 }
-SQ_POSED.split('').forEach(k => ['skacze', 'leci', 'ups'].forEach(p => { const im = new Image(); im.src = 'zwierzatka/' + k + '-' + p + '.webp'; }));
+SQ_POSED.split('').forEach(k => ['skacze', 'leci', 'ups'].forEach(p => { const im = new Image(); im.src = 'zwierzatka/' + k + '-' + p + '.webp' + SQ_IMGV; }));
 
 
 /* Mowa zwierzątek: „zwierzęca” (sylabki na nucie zwierzątka) albo lektor przeglądarki. */
