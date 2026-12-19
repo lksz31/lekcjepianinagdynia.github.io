@@ -137,23 +137,23 @@ const SQ_GAMES = {
   linie:    { title: 'Podróż kolejką', icon: '🎼', names: ['', 'zwierzątka z literkami', 'zwierzątka bez literek', 'kolorowe nutki'],
               desc: 'Jedziemy kolejką! Liny są jak pięciolinia, a każde zwierzątko ma na niej swoje miejsce: <b>C</b> na dodanej linii pod spodem, <b>D</b> pod 1. linią, <b>E</b> na 1. linii, <b>F</b> między 1. a 2., <b>G</b> na 2. linii, <b>A</b> między 2. a 3., <b>H</b> na 3. linii. Wszędzie indziej drogę zagradzają sople i choinki. <b>Przerzuć krzesełko</b> z pasażerem na jego miejsce: przeciągnij w górę lub w dół, użyj strzałek albo naciśnij klawisz.',
               lv: ['', ' Na słupie wiszą tabliczki z literkami — podpowiedź, kto gdzie mieszka.', ' Teraz bez tabliczek i bez literek — pamiętasz, kto gdzie mieszka?', ' Zamiast zwierzątek jadą <b>kolorowe nutki</b>! Każda ma to samo miejsce co jej zwierzątko.'] },
-  krzeselka: { title: 'Wsiadanie do kolejki', icon: '🚡',
-              desc: 'Krzesełka czekają na stacji! <b>Przeciągnij</b> zwierzątka na krzesełka <b>po kolei</b>: od lewej C, D, E… Potem jeszcze raz, ale od końca. Gdy wszyscy siedzą, każde zwierzątko zaśpiewa swoją nutkę i ruszamy!' },
+  krzeselka: { title: 'Kolejka', icon: '🚡',
+              desc: 'Wsiadamy do kolejki! <b>Przeciągnij</b> zwierzątka na krzesełka — z peronu albo prosto z klawiatury — <b>po kolei</b>: od lewej C, D, E… Potem zwierzątka zechcą usiąść <b>od końca</b>. Na koniec pociągnij <b>wajchę</b> i jedziemy: liny są jak pięciolinia, a każdy pasażer musi przejechać przez <b>swoje miejsce</b> (C na dodanej linii, E na 1. linii, G na 2., H na 3.) — wszędzie indziej drogę zagradzają sople i choinki!' },
 };
 
 const SQ_CHAPTERS = [
   { name: 'Polanka Czesia', notes: 'CDE', icon: '🌼', host: 'C', unlocks: ['F', 'G'], img: 'tla/tlo-polanka.webp',
     bg: 'linear-gradient(180deg,#dff3ff 0%,#eafbe2 55%,#c8eec0 100%)',
     stations: [{ fly: 1 }, { ex: 1 }, { ex: 2 }, { ex: 3 }, { fly: 2 }, { ex: 4 }, { ex: 5 }, { ex: 6 }, { game: 'paletka', ex: 1 },
-               { ex: 7 }, { ex: 8 }, { ex: 9 }, { ex: 10 }, { fly: 3 }, { game: 'krzeselka', notes: 'CDEFG' }, { game: 'linie', lvl: 1, notes: 'CDEFG' }] },
+               { ex: 7 }, { ex: 8 }, { ex: 9 }, { ex: 10 }, { fly: 3 }, { game: 'krzeselka', notes: 'CDEFG', ride: 1 }] },
   { name: 'Staw Feli', notes: 'CDEFG', icon: '🪷', host: 'F', unlocks: ['A', 'H'], img: 'tla/tlo-staw.webp',
     bg: 'linear-gradient(180deg,#e0f2fe 0%,#d7f0f7 55%,#bfe3ef 100%)',
     stations: [{ fly: 1 }, { ex: 11 }, { ex: 12 }, { ex: 13 }, { ex: 14 }, { fly: 2 }, { ex: 15 }, { ex: 16 }, { game: 'paletka', ex: 12 },
-               { ex: 17 }, { ex: 18 }, { ex: 19 }, { ex: 20 }, { fly: 3 }, { game: 'krzeselka', notes: 'CDEFGAH' }, { game: 'linie', lvl: 2, notes: 'CDEFGAH' }] },
+               { ex: 17 }, { ex: 18 }, { ex: 19 }, { ex: 20 }, { fly: 3 }, { game: 'krzeselka', notes: 'CDEFGAH', ride: 2 }] },
   { name: 'Las Hani', notes: 'CDEFGAH', icon: '🌲', host: 'H', unlocks: [], img: 'tla/tlo-las.webp',
     bg: 'linear-gradient(180deg,#ecfdf5 0%,#d9f5e4 55%,#b9e6c9 100%)',
     stations: [{ fly: 1 }, { ex: 21 }, { ex: 22 }, { ex: 23 }, { ex: 24 }, { fly: 2 }, { ex: 25 }, { ex: 26 }, { game: 'paletka', ex: 22 },
-               { ex: 27 }, { ex: 28 }, { ex: 29 }, { ex: 30 }, { fly: 3 }, { game: 'krzeselka' }, { game: 'linie', lvl: 3 }, { ex: 31, boss: true }] },
+               { ex: 27 }, { ex: 28 }, { ex: 29 }, { ex: 30 }, { fly: 3 }, { game: 'krzeselka', ride: 3 }, { ex: 31, boss: true }] },
 ];
 
 const SQ_EX=[{"level":1,"title":"Schodki","instr":"Poznaj zwierzątka: <b>Czesio (C)</b>, <b>Dino (D)</b> i <b>Ela (E)</b>! Naciskaj je <b>po kolei, od lewej do prawej</b> — najpierw schodki w górę, potem w dół.","lines":["C D E- | E D C-","C D E D C-"]},

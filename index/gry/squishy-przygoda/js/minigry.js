@@ -18,8 +18,9 @@ const MG = (() => {
     setTimeout(() => d.remove(), 900);
   }
   function loop(step) {
+    const id = G.loopId = (G.loopId || 0) + 1;                // nowa pętla zastępuje poprzednią (np. wsiadanie → jazda)
     const f = ts => {
-      if (!G || G.done || !api.kinds.includes(G.kind)) return;
+      if (!G || G.done || !api.kinds.includes(G.kind) || G.loopId !== id) return;
       rafId = requestAnimationFrame(f);
       const dt = G.last ? Math.min(0.05, (ts - G.last) / 1000) : 0; G.last = ts;
       if (G.paused || ovOpen || document.hidden) return;
@@ -630,15 +631,15 @@ const MG = (() => {
   /* dodana linia dla C: krótka lina jak spłaszczone „U”, zawieszona na 1. linie (wisi aż do miejsca C) */
   const LN_U = '<img class="ln-u" src="ui/kolejka/linka-u.webp" alt="">';
   function startLines(s) {
-    const lv = Math.min(3, s.lvl || (G.notes.length >= 7 ? 2 : 1));
+    const lv = Math.min(3, s.ride || s.lvl || (G.notes.length >= 7 ? 2 : 1));
     stage.innerHTML = '<div class="mg-scene lines-scene"><div class="ln-ropes" id="lnRopes"></div><svg class="ln-svg" id="lnSvg"></svg><div class="ln-col" id="lnCol"></div>' +
-      '<div class="ln-uwrap" id="lnU">' + LN_U + '</div><div class="ln-chair" id="lnChair"><div class="lnc-zoom"><i class="lnc-hang"></i><i class="lnc-clamp"></i><div class="lnc-seat"></div></div></div>' +
+      '<div class="ln-uwrap" id="lnU">' + LN_U + '</div><div class="ln-chair" id="lnChair"><div class="lnc-zoom"><i class="lnc-hang"></i><img class="lnc-clamp" src="ui/kolejka/klamra.webp" alt=""><div class="lnc-seat"></div></div></div>' +
       '<div class="ln-arrows"><button id="lnUp" aria-label="w górę">▲</button><button id="lnDn" aria-label="w dół">▼</button></div><div class="mg-score" id="lnScore"></div></div>';
     buildKbd(G.notes, { icons: lv <= 2, letters: true });
     const order = G.notes.slice().sort((a, b) => STEP[a] - STEP[b]);
     const total = [0, 8, 10, 12][lv], queue = [];
     while (queue.length < total) { const bag = G.notes.slice().sort(() => Math.random() - 0.5); bag.forEach(n => { if (queue.length < total && n !== queue[queue.length - 1]) queue.push(n); }); }
-    Object.assign(G, { kind: 'lines', lv, order, total, queue, wave: 0, ok: 0, crash: 0, col: null, slot: null, fy: null, fv: 0, wait: 2.4, old: [], dragY: null,
+    Object.assign(G, { kind: 'lines', lv, order, total, queue, wave: 0, ok: 0, crash: 0, col: null, slot: null, fy: null, fv: 0, wait: 2.2, old: [], dragY: null, ropeImg: lnRopeImg,
       speed: 0, ropeX: 0, wheelA: 0, poles: [], started: false });
     G.slot = rnd(order.filter(n => n !== queue[0]));
     linesLayout(true); linesScore(); lnPassenger();
@@ -658,8 +659,8 @@ const MG = (() => {
     if (e.key === 'ArrowUp') { e.preventDefault(); lnStep(1); } else if (e.key === 'ArrowDown') { e.preventDefault(); lnStep(-1); } });
   function lnGeo() {
     // większe odstępy między linami: pięciolinia zajmuje prawie całą wysokość
-    const g = geo(), sp = Math.max(26, Math.min(86, (g.H - 16) / 6.1));
-    return { W: g.W, H: g.H, sp, px: sp * 0.45, y1: g.H / 2 + 1.55 * sp, fx: Math.max(sp * 1.9, g.W * 0.24), gw: Math.max(sp * 2.3, Math.min(g.W * 0.2, sp * 4.2)) };
+    const g = geo(), sp = Math.max(28, Math.min(98, (g.H - 6) / 5.75));
+    return { W: g.W, H: g.H, sp, px: sp * 0.45, y1: g.H - 1.8 * sp, fx: Math.max(sp * 1.9, g.W * 0.24), gw: Math.max(sp * 2.3, Math.min(g.W * 0.2, sp * 4.2)), sag: sp * 0.13 };
   }
   const slotY = (L, n) => L.y1 - STEP[n] * L.sp / 2;
   function lnNearest(y) { const L = G.L; let best = G.order[0], d = 1e9; G.order.forEach(n => { const dd = Math.abs(slotY(L, n) - y); if (dd < d) { d = dd; best = n; } }); return best; }
@@ -675,8 +676,7 @@ const MG = (() => {
     if (!force && G._lw === L.W && G._lh === L.H) return; G._lw = L.W; G._lh = L.H; G.L = L;
     // grube plecione liny (obrazek powtarzany w poziomie) i drewniany słup z pięcioma kołami — koła wypadają dokładnie na linach
     const th = Math.max(8, L.sp * 0.2), px = L.px;
-    let ropes = '<i class="ln-forest" style="height:' + Math.max(L.sp * 0.75, L.H - (L.y1 + L.sp * 1.75)) + 'px;--fs:' + (L.sp * 0.9) + 'px"></i><div class="ln-poles" id="lnPoles"></div>';
-    for (let i = 0; i < 5; i++) ropes += '<i class="ln-rope" style="top:' + (L.y1 - i * L.sp - th / 2) + 'px;height:' + th + 'px"></i>';
+    let ropes = '<i class="ln-forest" style="height:' + (L.sp * 0.7) + 'px;--fs:' + (L.sp * 0.85) + 'px"></i><canvas class="ln-cv" id="lnCv"></canvas><div class="ln-poles" id="lnPoles"></div>';
     // ozdoby na linach: śpiący ptaszek na górnej linie i lampion pod nią
     ropes += '<i class="ln-ozd" style="--sx:2;--sy:0;left:' + (L.W * 0.62) + 'px;top:' + (L.y1 - 4 * L.sp) + 'px;--s:' + L.sp + 'px"></i>' +
       '<i class="ln-ozd hang" style="--sx:1;--sy:0;left:' + (L.W * 0.86) + 'px;top:' + (L.y1 - 3 * L.sp) + 'px;--s:' + L.sp + 'px"></i>';
@@ -692,6 +692,38 @@ const MG = (() => {
     if (G.col) lnBuildGate();
   }
   window.addEventListener('resize', () => { if (G && G.kind === 'lines') linesLayout(); });
+  /* liny jako plecione pasy rysowane na płótnie: lekko opadają między słupami (zwis), a tuż nad każdą
+     biegnie cieńsza, bledsza „powrotna” lina jadąca w przeciwną stronę */
+  const lnRopeImg = new Image(); lnRopeImg.src = 'ui/kolejka/lina.webp?v=2';
+  function lnSag(x) {
+    const L = G.L, P = G.poles; if (!P || !P.length) return 0;
+    let a = P[0].x - G.poleGap, b = P[0].x;
+    for (let i = 0; i < P.length; i++) { if (P[i].x > x) { b = P[i].x; a = i ? P[i - 1].x : b - G.poleGap; break; } a = P[i].x; b = a + G.poleGap; }
+    const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return L.sag * 4 * t * (1 - t);
+  }
+  function lnDrawRopes() {
+    const cv = $('#lnCv'), L = G.L, img = lnRopeImg; if (!cv || !img.complete || !img.naturalWidth) return;
+    const dpr = Math.min(2, window.devicePixelRatio || 1), W = L.W, H = L.H;
+    if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+    const x = cv.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, W, H);
+    const th = Math.max(8, L.sp * 0.2), iw = img.naturalWidth, ih = img.naturalHeight, step = 18;
+    const strand = (yb, t, off, alpha) => {
+      const tw = iw * t / ih; x.globalAlpha = alpha;
+      for (let px = -step; px < W + step; px += step) {
+        const y0 = yb + lnSag(px), y1 = yb + lnSag(px + step), ang = Math.atan2(y1 - y0, step);
+        let sx = (((px + off) % tw) + tw) % tw, done = 0;
+        x.save(); x.translate(px, y0); x.rotate(ang);
+        while (done < step + 1) { const w = Math.min(step + 1 - done, tw - sx); x.drawImage(img, sx * ih / t, 0, w * ih / t, ih, done, -t / 2, w, t); done += w; sx = 0; }
+        x.restore();
+      }
+    };
+    for (let i = 0; i < 5; i++) {
+      const yb = L.y1 - i * L.sp;
+      strand(yb - th * 0.95, th * 0.62, -G.ropeX * 0.8 + i * 37, 0.3);   // powrotna lina (bledsza, cieńsza, jedzie w drugą stronę)
+      strand(yb, th, G.ropeX, 1);
+    }
+    x.globalAlpha = 1;
+  }
   /* słup wyciągu: drewniany, sięga ziemi, pięć kół kręci się na linach (słupy mijamy po drodze) */
   function lnAddPole(x) {
     const L = G.L, k = L.sp / 187, el = document.createElement('div'); el.className = 'ln-polebox';
@@ -702,12 +734,12 @@ const MG = (() => {
     h += '<i class="lp-foot" style="left:' + (-1.3 * L.sp / 2) + 'px;width:' + (1.3 * L.sp) + 'px"></i>';
     el.innerHTML = h; $('#lnPoles').appendChild(el); G.poles.push({ el, x });
   }
-  function linesScore() { $('#lnScore').innerHTML = '🚡 <b>' + G.ok + '</b> / ' + G.total; prog(G.wave / G.total); }
+  function linesScore() { $('#lnScore').innerHTML = '🚡 <b>' + G.ok + '</b> / ' + G.total; prog((G.chairStats ? 0.5 : 0) + G.wave / G.total * (G.chairStats ? 0.5 : 1)); }
   function lnPassenger(reveal) {
     const seat = $('#lnChair .lnc-seat'); if (!seat) return;
     const n = G.queue[Math.min(G.wave, G.total - 1)], c = ch(n);
     const withAnimal = G.lv <= 2 || reveal;
-    seat.innerHTML = '<img src="ui/kolejka/siedzisko-' + (withAnimal ? n : '0') + '.webp?v=2" alt="">' +
+    seat.innerHTML = '<img src="ui/kolejka/siedzisko-' + (withAnimal ? n : '0') + '.webp?v=3" alt="">' +
       (withAnimal ? (G.lv === 1 || reveal ? '<span class="nl" style="background:' + c.color + '">' + n + '</span>' : '') : '<i class="ln-head" style="background:' + c.color + '"></i>');
   }
   /* brama: od góry zaśnieżone sople aż do luki, od dołu choinki — wolne jest tylko miejsce pasażera */
@@ -720,7 +752,7 @@ const MG = (() => {
     if (topEnd > 4) for (let i = 4; i >= 0; i--) {
       const y = L.y1 - i * L.sp; if (y >= topEnd - 2) continue;
       const len = Math.min(topEnd, y + L.sp * 0.92) - y, th = Math.max(8, L.sp * 0.2);
-      h += '<i class="g-ice" style="top:' + y + 'px;height:' + len + 'px;background-size:' + (len * 0.95) + 'px 100%"></i>' +
+      h += '<i class="g-ice" style="top:' + y + 'px;height:' + len + 'px"></i>' +
         '<i class="g-snow" style="top:' + (y - th * 0.95) + 'px;height:' + (th * 0.9) + 'px"></i>';
     }
     // choinki w naturalnych proporcjach: czubek najwyższej tuż pod luką, niżej gęsty las aż do ziemi
@@ -743,7 +775,7 @@ const MG = (() => {
   }
   function lnSpawn() {
     const L = G.L, gap = G.queue[G.wave], f = G.wave / Math.max(1, G.total - 1);
-    const T = [0, [6.2, 4.6], [5.6, 4.1], [5.2, 3.8]][G.lv], dur = T[0] + (T[1] - T[0]) * f, x0 = L.W + L.sp * 1.2;
+    const T = [0, [5.7, 4.2], [5.2, 3.8], [4.8, 3.5]][G.lv], dur = T[0] + (T[1] - T[0]) * f, x0 = L.W + L.sp * 1.2;
     G.col = { gap, x: x0, v: (x0 - L.fx) / dur, res: null, hold: 0 };
     lnBuildGate(); lnPassenger();
     const c = $('#lnChair'); c.classList.remove('bonk', 'pass', 'new'); void c.offsetWidth; c.classList.add('new');
@@ -757,6 +789,7 @@ const MG = (() => {
     G.ropeX += G.speed * dt; G.wheelA += G.speed * dt / (75 * L.sp / 187) * 57.3;
     $('#lnRopes').style.setProperty('--rx', (-G.ropeX) + 'px'); $('#lnRopes').style.setProperty('--wa', (-G.wheelA) + 'deg');
     G.poles.forEach(p => { p.x -= G.speed * dt; p.el.style.transform = 'translateX(' + p.x + 'px)'; });
+    lnDrawRopes();
     if (G.poles.length && G.poles[0].x < -L.sp * 3) { G.poles.shift().el.remove(); lnAddPole(G.poles[G.poles.length - 1].x + G.poleGap); }
     if (!col) {
       G.wait -= dt;
@@ -764,20 +797,21 @@ const MG = (() => {
     } else {
       if (col.hold > 0) { col.hold -= dt; if (col.hold <= 0 && col.res === 'crash') { G.slot = col.gap; hintKey(col.gap); } }
       else col.x -= col.v * dt;
-      $('#lnCol').style.transform = 'translateX(' + col.x + 'px)';
+      $('#lnCol').style.transform = 'translate(' + col.x + 'px,' + lnSag(col.x) + 'px)';
       if (!col.res && col.x <= L.fx + L.sp * 0.9) lnResolve();
       if (col.retire && G.t > col.retire) {
         const el = $('#lnCol'); el.removeAttribute('id');
         G.old.push({ el, x: col.x, v: col.v * 1.5 });
         const nc = document.createElement('div'); nc.className = 'ln-col'; nc.id = 'lnCol';
         el.parentNode.insertBefore(nc, c);
-        G.col = null; G.wave++; G.wait = 0.6; linesScore();
+        G.col = null; G.wave++; G.wait = 0.35; linesScore();
       }
     }
     G.old = G.old.filter(o => { o.x -= o.v * dt; o.el.style.transform = 'translateX(' + o.x + 'px)'; if (o.x < -L.sp * 3) { o.el.remove(); return false; } return true; });
     const ty = slotY(L, G.slot);
     G.fv += (ty - G.fy) * 260 * dt; G.fv *= Math.pow(0.0006, dt); G.fy += G.fv * dt;      // sprężysty przeskok z lekkim przeciągnięciem
-    c.style.transform = 'translate(' + L.fx + 'px,' + G.fy + 'px)';
+    const sg = lnSag(L.fx); c.style.transform = 'translate(' + L.fx + 'px,' + (G.fy + sg) + 'px)';
+    $('#lnU').style.translate = '0 ' + sg + 'px';
     const z = c.firstChild; if (z) z.style.rotate = Math.max(-14, Math.min(14, -G.fv * 0.025 + Math.sin(G.t * 2.2) * 1.5)) + 'deg';   // przechył w ruchu i lekkie bujanie
     const onLine = STEP[G.slot] % 2 === 0;
     c.classList.toggle('sp', !onLine); c.classList.toggle('led', G.slot === 'C');
@@ -802,63 +836,84 @@ const MG = (() => {
   }
   function linesPress(n) { if (G.notes.includes(n) && G.L) lnMoveTo(n); }
   function linesFinish() {
-    const e = G.crash, stars = e === 0 ? 3 : e <= 2 ? 2 : e <= G.total / 2 ? 1 : 0;
-    finishStation(stars, 'Przejazdy bez zderzenia: <b>' + (G.total - G.crash) + '</b> z ' + G.total +
-      '<br><small>C — dodana linia · E — 1. linia · G — 2. linia · H — 3. linia</small>');
+    if (G.outro) return; G.outro = true;
+    const e = G.crash, lineStars = e === 0 ? 3 : e <= 2 ? 2 : e <= G.total / 2 ? 1 : 0;
+    const ch = G.chairStats, stars = ch ? Math.min(ch.stars, Math.max(1, lineStars)) : lineStars;
+    const stats = (ch ? 'Wsiadanie: <b>' + ch.seated + '</b> z ' + ch.total + ' · pomyłki: ' + ch.err + '<br>' : '') +
+      'Przejazdy bez zderzenia: <b>' + (G.total - G.crash) + '</b> z ' + G.total + '<br><small>C — dodana linia · E — 1. linia · G — 2. linia · H — 3. linia</small>';
+    lnOutro(() => finishStation(stars, stats));
+  }
+  /* na koniec każde zwierzątko po kolei wjeżdża kolejką na górę (po skosie, coraz mniejsze w oddali) */
+  function lnOutro(done) {
+    const sc = stage.firstChild, L = G.L, box = document.createElement('div'); box.className = 'ln-outro';
+    box.style.setProperty('--sp', L.sp + 'px');
+    box.innerHTML = '<i class="lo-rope"></i>' + G.notes.map((n, i) => '<div class="lo-chair" style="animation-delay:' + (0.2 + i * 0.42) + 's"><img src="ui/kolejka/siedzisko-' + n + '.webp?v=3" alt=""></div>').join('');
+    sc.appendChild(box);
+    G.notes.forEach((n, i) => setTimeout(() => { if (G && !G.done) SqAudio.note(n, 0.7, 0, 0.26); }, 300 + i * 420));
+    popText(L.W / 2, L.H * 0.2, 'Jedziemy na górę!', 'ok');
+    setTimeout(() => { if (G && !G.done) done(); }, 900 + G.notes.length * 420 + 1600);
   }
 
-  /* ───────── KRZESEŁKA (wsiadanie na stacji) ─────────
-     Krzesełka stoją na stacji w rzędzie. Zwierzątka czekają pomieszane na peronie — trzeba je PRZECIĄGNĄĆ na krzesełka
-     po kolei: od lewej C, D, E… Za drugim razem od końca (od lewej najwyższy). Gdy wszystkie siedzą, każde śpiewa swoją
-     nutkę i wyciąg rusza. Klawisz pianina wsadza dane zwierzątko na pierwsze wolne krzesełko (dla grających na pianinie). */
+  /* ───────── KOLEJKA: wsiadanie na stacji, wajcha, a potem od razu jazda ─────────
+     Krzesełka stoją na stacji w rzędzie, zwierzątka czekają pomieszane na peronie. Przeciągamy je na krzesełka
+     (z peronu albo prosto z klawiatury) po kolei: od lewej C, D, E… Potem wszyscy wysiadają — „chcemy usiąść
+     od końca!” — i drugi raz od najwyższego. Na koniec pociągamy wajchę, krzesełka odjeżdżają i zaczyna się
+     jazda kolejką (gra „linie”) w tym samym zadanku. Stuknięcie klawisza wsadza na pierwsze wolne krzesełko. */
+  const CHAIR_V = '?v=3';
   function startChairs(s) {
     stage.innerHTML = '<div class="mg-scene chair-scene"><div class="ch-ropes" id="chRopes"></div><svg class="ch-svg" id="chSvg"></svg><div class="ch-plat" id="chPlat"><i></i></div>' +
       '<div class="ch-chairs" id="chC"></div><div class="ch-queue" id="chQ"></div><div class="ch-sign" id="chSign"></div><div class="mg-score" id="chScore"></div></div>';
     const up = G.notes.slice();
-    Object.assign(G, { kind: 'chairs', rounds: [up, up.slice().reverse()], round: 0, seats: [], queue: [], err: 0, seated: 0, total: up.length * 2, busy: false, hints: {} });
-    chairsLayout(true); chairsRound(); chairsScore();
+    Object.assign(G, { kind: 'chairs', st: s, rounds: [up, up.slice().reverse()], round: 0, seats: [], queue: [], err: 0, seated: 0, total: up.length * 2, busy: false, hints: {} });
+    up.concat('0').forEach(k => { const im = new Image(); im.src = 'ui/kolejka/krzeslo-' + k + '.webp' + CHAIR_V; });   // bez mrugania przy wsiadaniu
+    chairsLayout(true); chairsRound(true); chairsScore();
     window.addEventListener('pointermove', chDragMove); window.addEventListener('pointerup', chDragEnd);
+    const kb = $('#kbd'); if (kb && !kb._chairs) { kb._chairs = true; kb.addEventListener('pointerdown', chKeyDown, true); }
     loop(() => {});
   }
-  /* układ: krzesełka w jednym rzędzie (na wąskim ekranie w dwóch), pod nimi peron z czekającymi zwierzątkami */
   function chGeo() {
-    const g = geo(), W = g.W, H = g.H, N = G.notes.length, m = 10, top = 62;
+    const g = geo(), W = g.W, H = g.H, N = G.notes.length, m = 10, top = 96;
     const rows = N > 5 && W < 640 ? 2 : 1, per = Math.ceil(N / rows), slot = (W - 2 * m) / per;
     const qs0 = Math.min(H * 0.17, (W - 2 * m) / N * 1.1);
-    const cw = Math.max(34, Math.min(slot * 0.9, (H - top - qs0 - 60) / (rows * 2.15)));
-    const qs = Math.min(qs0, cw * 1.1), rowH = cw * 2.1 + 10;
+    const cw = Math.max(34, Math.min(slot * 0.9, (H - top - qs0 - 50) / (rows * 2.05)));
+    const qs = Math.min(qs0, cw * 1.1), rowH = cw * 1.95 + 10;
     const rope = r => top + r * rowH;
     const at = i => { const r = Math.floor(i / per), c = i % per, cnt = r < rows - 1 ? per : N - per * (rows - 1); return { r, x: (W - cnt * slot) / 2 + (c + 0.5) * slot, y: rope(r) }; };
-    const plat = rope(rows - 1) + cw * 1.95 + 6;
+    const plat = rope(rows - 1) + cw * 1.85 + 6;
     return { W, H, N, m, rows, per, slot, cw, qs, rope, at, plat, feet: plat + qs + 16 };
   }
   function chairsLayout(force) {
     const svg = $('#chSvg'); if (!svg) return;
     const g = geo(); if (!force && G._cw === g.W && G._ch === g.H) return; G._cw = g.W; G._ch = g.H;
     const C = G.C = chGeo();
-    svg.setAttribute('viewBox', '0 0 ' + C.W + ' ' + C.H);
+    svg.setAttribute('viewBox', '0 0 ' + C.W + ' ' + C.H); svg.innerHTML = '';
     let h = '';
-    svg.innerHTML = '';
-    for (let r = 0; r < C.rows; r++) h += '<i class="ch-rope" style="top:' + (C.rope(r) - C.cw * 0.1) + 'px;height:' + (C.cw * 0.2) + 'px"></i>';
+    for (let r = 0; r < C.rows; r++) h += '<i class="ch-rope" style="top:' + (C.rope(r) - C.cw * 0.09) + 'px;height:' + (C.cw * 0.18) + 'px"></i>';
     $('#chRopes').innerHTML = h;
     const pl = $('#chPlat'); pl.style.top = C.plat + 'px'; pl.style.height = (C.feet - C.plat + 22) + 'px'; pl.style.bottom = 'auto'; pl.style.width = '100%';
     $('#chC').style.setProperty('--cw', C.cw + 'px'); $('#chQ').style.setProperty('--qs', C.qs + 'px');
     chairsDraw(); chairsQueue();
   }
   window.addEventListener('resize', () => { if (G && G.kind === 'chairs') chairsLayout(); });
-  function chairsScore() { $('#chScore').innerHTML = '🚡 <b>' + G.seated + '</b> / ' + G.total; prog(G.seated / G.total); }
-  function chairsRound() {
+  function chairsScore() { $('#chScore').innerHTML = '🚡 <b>' + G.seated + '</b> / ' + G.total; prog(G.seated / G.total * 0.5); }
+  function chairsSign(big) {
+    const seq = G.rounds[G.round], sg = $('#chSign');
+    sg.innerHTML = '<b>' + (G.round === 0 ? 'Wsadź po kolei' : 'Od końca!') + '</b><span>' + seq.map((n, i) => '<i style="background:' + ch(n).color + '">' + n + '</i>' + (i < seq.length - 1 ? '<em>›</em>' : '')).join('') + '</span>';
+    sg.classList.remove('flash', 'big'); void sg.offsetWidth; sg.classList.add(big ? 'big' : 'flash');
+    if (big) setTimeout(() => sg.classList.remove('big'), 2600);
+  }
+  function chairsRound(first) {
     const seq = G.rounds[G.round];
     G.seats = seq.map(() => null); G.hints = {};
     G.queue = seq.slice().sort(() => Math.random() - 0.5);
     if (G.queue.join('') === seq.join('')) G.queue.reverse();
-    $('#chSign').innerHTML = '<b>' + (G.round === 0 ? 'Wsadź po kolei' : 'Teraz od końca') + '</b><span>' + seq[0] + ' → ' + seq[seq.length - 1] + '</span>';
-    chairsDraw(true); chairsQueue();
+    chairsSign(!first); chairsDraw(first); chairsQueue();
   }
+  const chairImg = n => 'ui/kolejka/krzeslo-' + (n || '0') + '.webp' + CHAIR_V;
   function chairsDraw(arrive) {
     const C = G.C, box = $('#chC'); if (!C || !box) return;
-    box.innerHTML = G.seats.map((n, i) => { const a = C.at(i); return '<div class="kchair' + (arrive ? ' arrive' : '') + '" data-i="' + i + '" style="left:' + (a.x - C.cw / 2) + 'px;top:' + (a.y - C.cw * 0.152) + 'px;animation-delay:' + (i * 0.08) + 's">' +
-      '<img src="ui/kolejka/krzeslo-' + (n || '0') + '.webp" alt="">' + (!n && G.hints[i] ? '<span class="kc-hint">' + G.rounds[G.round][i] + '</span>' : '') + '</div>'; }).join('');
+    box.innerHTML = G.seats.map((n, i) => { const a = C.at(i); return '<div class="kchair' + (arrive ? ' arrive' : '') + '" data-i="' + i + '" style="left:' + (a.x - C.cw / 2) + 'px;top:' + (a.y - C.cw * 0.175) + 'px;animation-delay:' + (i * 0.08) + 's">' +
+      '<img src="' + chairImg(n) + '" alt=""><span class="kc-hint"' + (!n && G.hints[i] ? '' : ' hidden') + '>' + G.rounds[G.round][i] + '</span></div>'; }).join('');
   }
   function chairsQueue() {
     const C = G.C, q = $('#chQ'); if (!C || !q) return;
@@ -870,9 +925,23 @@ const MG = (() => {
     if (!G || G.kind !== 'chairs' || G.busy) return;
     e.preventDefault();
     const w = e.currentTarget, r = stage.getBoundingClientRect(), b = w.getBoundingClientRect();
-    G.drag = { n: w.dataset.n, el: w, dx: e.clientX - b.left, dy: e.clientY - b.bottom, x0: w.style.left, y0: w.style.top, r };
+    G.drag = { n: w.dataset.n, el: w, dx: e.clientX - b.left, dy: e.clientY - b.bottom, x0: w.style.left, y0: w.style.top, r, sx: e.clientX, sy: e.clientY };
     w.classList.add('drag'); setPose(w.querySelector('img'), w.dataset.n, 'skacze');
     SqAudio.note(w.dataset.n, 0.5, 0, 0.2);
+  }
+  /* zwierzątko wyciągnięte prosto z klawisza: pojawia się nad klawiszem i leci za palcem */
+  function chKeyDown(e) {
+    if (!G || G.kind !== 'chairs' || G.busy || G.done) return;
+    const key = e.target.closest('.wkey'); if (!key) return;
+    e.stopPropagation(); e.preventDefault();
+    const n = key.dataset.n; flashKey(n, 'down'); SqAudio.note(n, 0.6, 0, 0.25);
+    if (!G.queue.includes(n)) { popText(geo().W / 2, geo().H * 0.5, ch(n).name + ' już siedzi!', 'meh'); return; }
+    const r = stage.getBoundingClientRect(), C = G.C, el = document.createElement('div');
+    el.className = 'ch-wait drag from-key'; el.dataset.n = n; el.innerHTML = img(n, 'skacze');
+    el.style.setProperty('--qs', C.qs + 'px'); $('#chQ').appendChild(el);
+    const dx = C.qs / 2, dy = -C.qs * 0.15;
+    el.style.left = (e.clientX - r.left - dx) + 'px'; el.style.top = (e.clientY - r.top - dy) + 'px';
+    G.drag = { n, el, dx, dy, r, key: true, sx: e.clientX, sy: e.clientY };
   }
   function chDragMove(e) {
     const d = G && G.drag; if (!d) return;
@@ -882,16 +951,22 @@ const MG = (() => {
   }
   function chChairAt(x, y) {
     const C = G.C; let best = -1, bd = 1e9;
-    for (let i = 0; i < C.N; i++) { if (G.seats[i]) continue; const a = C.at(i), cy = a.y + C.cw * 1.45, dx = Math.abs(x - a.x), dy = Math.abs(y - cy);
-      if (dx < C.slot * 0.55 && dy < C.cw * 0.95 && dx + dy < bd) { bd = dx + dy; best = i; } }
+    for (let i = 0; i < C.N; i++) { if (G.seats[i]) continue; const a = C.at(i), cy = a.y + C.cw * 1.25, dx = Math.abs(x - a.x), dy = Math.abs(y - cy);
+      if (dx < C.slot * 0.55 && dy < C.cw * 1.0 && dx + dy < bd) { bd = dx + dy; best = i; } }
     return best;
   }
   function chDragEnd(e) {
     const d = G && G.drag; if (!d) return;
     G.drag = null; qa('#chC .kchair').forEach(c => c.classList.remove('over'));
-    const i = chChairAt(e.clientX - d.r.left, e.clientY - d.r.top);
-    if (i < 0) { d.el.classList.remove('drag'); d.el.style.left = d.x0; d.el.style.top = d.y0; setPose(d.el.querySelector('img'), d.n, 'stoi'); return; }
-    chSeat(d.n, i, d.el);
+    let i = chChairAt(e.clientX - d.r.left, e.clientY - d.r.top);
+    const tap = Math.hypot(e.clientX - d.sx, e.clientY - d.sy) < 10;
+    if (i < 0 && tap && d.key) i = G.seats.findIndex(x => !x);             // stuknięcie w klawisz = pierwsze wolne krzesełko
+    if (i < 0) {
+      if (d.key) { d.el.remove(); return; }
+      d.el.classList.remove('drag'); d.el.style.left = d.x0; d.el.style.top = d.y0; setPose(d.el.querySelector('img'), d.n, 'stoi'); return;
+    }
+    if (d.key) d.el.remove();
+    chSeat(d.n, i, d.key ? null : d.el);
   }
   function chSeat(n, i, el) {
     const C = G.C, want = G.rounds[G.round][i];
@@ -899,49 +974,82 @@ const MG = (() => {
       G.err++; SqAudio.oops();
       G.hints[i] = (G.hints[i] || 0) + 1;
       popText(C.at(i).x, C.at(i).y + C.cw * 0.5, 'To nie miejsce dla ' + n + '!', 'bad');
-      chairsDraw(); chairsQueue();
+      if (el) { el.classList.remove('drag'); chairsQueue(); }
       const w = $('#chQ .ch-wait[data-n="' + n + '"]'); if (w) { w.classList.add('nope'); setPose(w.querySelector('img'), n, 'ups', 800); }
-      const c = $('#chC .kchair[data-i="' + i + '"]'); if (c) c.classList.add('no');
+      const c = $('#chC .kchair[data-i="' + i + '"]'); if (c) { c.classList.remove('no'); void c.offsetWidth; c.classList.add('no'); const hn = c.querySelector('.kc-hint'); if (hn) hn.hidden = false; }
       return;
     }
     G.seats[i] = n; G.seated++;
     G.queue = G.queue.filter(k => k !== n);
     SqAudio.note(n, 0.9, 0, 0.32);
     popText(C.at(i).x, C.at(i).y + C.cw * 0.4, rnd(['Hop!', 'Super!', 'Siedzi!']), 'good');
-    chairsDraw(); chairsQueue(); chairsScore();
-    const c = $('#chC .kchair[data-i="' + i + '"]'); if (c) c.classList.add('sit');
-    if (G.seats.every(Boolean)) chairsGo();
+    const c = $('#chC .kchair[data-i="' + i + '"]');
+    if (c) { const im = c.querySelector('img'); im.src = chairImg(n); const hn = c.querySelector('.kc-hint'); if (hn) hn.hidden = true; c.classList.remove('sit'); void c.offsetWidth; c.classList.add('sit'); }   // podmiana tylko tego krzesełka — bez mrugania
+    if (el) el.remove();
+    chairsQueue(); chairsScore();
+    if (G.seats.every(Boolean)) chairsAllIn();
   }
-  function chairsGo() {
+  function chairsAllIn() {
     G.busy = true;
     const seq = G.rounds[G.round];
     seq.forEach((n, i) => setTimeout(() => {           // każde zwierzątko śpiewa swoją nutkę po kolei
       if (!G || G.kind !== 'chairs' || G.done) return;
       SqAudio.note(n, 0.8, 0, 0.32);
       const c = $('#chC .kchair[data-i="' + i + '"]'); if (c) { c.classList.remove('sit'); void c.offsetWidth; c.classList.add('sit'); }
-    }, 500 + i * 330));
+    }, 400 + i * 300));
     setTimeout(() => {
       if (!G || G.kind !== 'chairs' || G.done) return;
-      qa('#chC .kchair').forEach((c, i) => { c.style.animationDelay = (i * 0.06) + 's'; c.classList.add('go'); });
+      if (G.round === 0) chairsSwap(); else chairsLever();
+    }, 700 + seq.length * 300);
+  }
+  /* wszyscy wysiadają: „Chcemy usiąść inaczej — od końca!” */
+  function chairsSwap() {
+    const C = G.C;
+    qa('#chC .kchair').forEach((c, i) => {
+      const n = G.seats[i], a = C.at(i); if (!n) return;
+      setTimeout(() => { if (!G || G.done) return; c.querySelector('img').src = chairImg(null); c.classList.remove('sit'); void c.offsetWidth; c.classList.add('sit');
+        const hop = document.createElement('div'); hop.className = 'ch-hopoff'; hop.style.cssText = 'left:' + (a.x - C.qs / 2) + 'px;top:' + (a.y + C.cw * 1.4) + 'px;width:' + C.qs + 'px;height:' + C.qs + 'px';
+        hop.innerHTML = img(n, 'skacze'); $('#chQ').appendChild(hop); setTimeout(() => hop.remove(), 900);
+        if (i === 0) bubble(hop, 'Chcemy usiąść inaczej — od końca!', 2400, { tag: 'chairs' }); }, i * 90);
+    });
+    setTimeout(() => {
+      if (!G || G.done) return;
+      G.round = 1; G.busy = false; chairsRound(false);
+      popText(C.W / 2, C.H * 0.52, 'Od końca: ' + G.rounds[1][0] + ' → ' + G.rounds[1][G.rounds[1].length - 1], 'cd good');
+    }, 900 + G.notes.length * 90);
+  }
+  /* wajcha: pociągnij, żeby wystartować */
+  function chairsLever() {
+    const C = G.C, sc = stage.firstChild, lv = document.createElement('button');
+    lv.className = 'ch-lever'; lv.innerHTML = '<span class="lv-box"><img src="ui/wajcha.webp" alt=""></span><b>Pociągnij wajchę!</b>';
+    sc.appendChild(lv);
+    const go = () => {
+      if (lv.classList.contains('pulled')) return;
+      lv.classList.add('pulled'); SqAudio.note('C', 0.4, 0, 0.3); SqAudio.note('G', 0.6, 0.12, 0.3);
       setTimeout(() => {
-        if (!G || G.kind !== 'chairs' || G.done) return;
-        G.round++; G.busy = false;
-        if (G.round >= G.rounds.length) return chairsFinish();
-        chairsRound();
-        popText(geo().W / 2, geo().H * 0.5, 'Jeszcze raz — od końca!', 'ok');
-        const sg = $('#chSign'); sg.classList.remove('flash'); void sg.offsetWidth; sg.classList.add('flash');
-      }, 1700);
-    }, 700 + seq.length * 330);
+        qa('#chC .kchair').forEach((c, i) => { c.style.animationDelay = (i * 0.12) + 's'; c.classList.add('go'); });
+        setTimeout(() => chairsFinish(), 1500 + G.notes.length * 120);
+      }, 450);
+    };
+    lv.onclick = go; G.leverGo = go;
   }
   function chairsPress(n) {
-    if (!G.notes.includes(n) || G.busy || !G.queue.includes(n)) return;
+    if (!G.notes.includes(n)) return;
+    if (G.leverGo) { G.leverGo(); return; }                   // dowolny klawisz / dźwięk pociąga wajchę
+    if (G.busy || !G.queue.includes(n)) return;
     const i = G.seats.findIndex(x => !x); if (i < 0) return;
     chSeat(n, i);
   }
   function chairsFinish() {
     if (!G || G.done) return;
     window.removeEventListener('pointermove', chDragMove); window.removeEventListener('pointerup', chDragEnd);
-    const stars = G.err <= 1 ? 3 : G.err <= 3 ? 2 : 1;
+    const stars = G.err <= 1 ? 3 : G.err <= 3 ? 2 : 1, s = G.st;
+    if (s.ride) {                                            // od razu jazda kolejką w tym samym zadanku
+      const stats = { stars, seated: G.seated, total: G.total, err: G.err };
+      G.leverGo = null; G.wrong = 0;
+      startLines(s); G.chairStats = stats; prog(0.5);
+      return;
+    }
     finishStation(stars, 'Wsiadło po kolei: <b>' + G.seated + '</b> z ' + G.total + ' · pomyłki: ' + G.err);
   }
   return api;
