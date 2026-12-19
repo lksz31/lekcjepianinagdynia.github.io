@@ -94,11 +94,11 @@ const SQ_STORY = {
   finale: [
     ['C', 'Udało się! Wszystkie nuty zagrały razem i Zator rozsypał się w błyszczący piasek. Źródło znów tryska!', 'gora/sceny/final-zator.webp'],
     ['H', 'Patrzcie… mgła się rozstępuje…', 'gora/sceny/final-ramie.webp'],
-    ['G', 'To nie był szczyt… to było RAMIĘ! Cała ta góra to olbrzym, który śpi od tysiąca lat!', 'gora/sceny/olbrzym-spi.webp'],
-    ['E', 'Zgrzytał przez sen, bo śnił coś smutnego. Twoja muzyka go uspokoiła — zobacz, jak się uśmiecha!', 'gora/sceny/olbrzym-spokoj.webp'],
-    ['D', 'A to echo, które uczyło się melodii… to był jego głos! Przez sen nucił razem z tobą.', 'gora/sceny/olbrzym-spokoj.webp'],
+    ['G', 'To nie był szczyt… to było RAMIĘ! Cała ta góra to olbrzym, który śpi od tysiąca lat!', 'gora/sceny/olbrzym-reka.webp'],
+    ['E', 'Zgrzytał przez sen, bo śnił coś smutnego. Twoja muzyka go uspokoiła — słyszysz, jak spokojnie oddycha?', 'gora/sceny/olbrzym-oddech.webp'],
+    ['D', 'A to echo, które uczyło się melodii… to był jego głos! Przez sen nucił razem z tobą.', 'gora/sceny/olbrzym-oddech.webp'],
     ['F', 'Znaleźliśmy wszystkich przyjaciół, a dolina znów jest kolorowa. Jesteś Mistrzem Squishy!', 'gora/sceny/mistrz.webp'],
-    ['C', 'A prawdziwy szczyt… jest jeszcze wyżej, w chmurach. Ale to już następna przygoda!', 'gora/sceny/final-szczyt.webp'],
+    ['C', 'A prawdziwy szczyt… jest jeszcze wyżej, w chmurach. Ale to już następna przygoda!', 'gora/sceny/final-chmury.webp'],
   ],
   unlock: {
     F: [['F', 'Kwa, kwa! Hura, znalazłam się! Jestem Fela, kaczuszka z klawisza F.', 'gora/sceny/spotkanie-fela.webp'],

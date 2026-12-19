@@ -140,10 +140,11 @@ if (R) {
     mat.onBeforeCompile = sh => {
       sh.uniforms.uLife = lifeU[ci];
       sh.fragmentShader = 'uniform float uLife;\n' + sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
+        // świat jest kolorowy od początku (lekko przygaszony i ciepły), a z postępem coraz bardziej soczysty
         float lum = dot(diffuseColor.rgb, vec3(0.299, 0.587, 0.114));
-        vec3 dry = vec3(lum) * vec3(1.04, 0.98, 0.88);
-        diffuseColor.rgb = mix(dry, diffuseColor.rgb, uLife * 1.3);
-        diffuseColor.rgb *= mix(0.86, 1.05, uLife);`);
+        vec3 warm = vec3(lum) * vec3(1.03, 0.99, 0.92);
+        diffuseColor.rgb = max(mix(warm, diffuseColor.rgb, 0.72 + 0.5 * uLife), 0.0);
+        diffuseColor.rgb *= mix(0.98, 1.05, uLife);`);
     };
     return mat;
   }
@@ -293,7 +294,7 @@ if (R) {
   function spr(n, x, yy, h, ci = 3) {
     loadAtlas(n).then(base => {
       const t = base.clone(); t.repeat.set(1 / 8, 1); t.needsUpdate = true;
-      const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, alphaTest: 0.08, color: n === 'zator' ? '#ffffff' : '#c9cdbd' }));
+      const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, alphaTest: 0.08, color: n === 'zator' ? '#ffffff' : '#e4e6dc' }));
       m.center.set(0.5, n === 'dzwonek-kwiat' ? 0.04 : 0.12); m.scale.set(h * ASP[n], h, 1);
       m.position.set(x, yy, zOf(x, yy) + 0.15); m.userData = { bx: x, t, n, ci, h, ph: Math.random() * 6.28, side: Math.random() < 0.5 ? -1 : 1, p: lifeU[ci] ? lifeU[ci].value : 0.15, v: 0 }; m.renderOrder = 25;
       M.add(m); views.push(m);
@@ -657,7 +658,7 @@ if (R) {
           if (u.glow) m.material.opacity = 0.75 + 0.25 * Math.sin(now / 300 + u.ph);
           else if (u.storm) { const l = storm.lit || 0; m.material.color.setRGB(0.4 + 0.6 * l, 0.4 + 0.6 * l, 0.47 + 0.53 * l); }
           else if (u.n === 'mgielka') m.material.opacity = 0.75;
-          else m.material.color.setRGB(0.7 + 0.3 * life, 0.72 + 0.28 * life, 0.68 + 0.32 * life);
+          else m.material.color.setRGB(0.88 + 0.12 * life, 0.88 + 0.12 * life, 0.86 + 0.14 * life);
           if (u.view !== undefined) { u.t.offset.x = u.view / 8; return; }
         } else if (u.n === 'dzwonek-kwiat') {
           // dzwonki: na suchej ziemi zwiędłe (oklapnięte, pochylone, płowe); gdy ziemia ożywa, prostują się ze sprężystym „podskokiem”
@@ -666,13 +667,13 @@ if (R) {
           const l = Math.max(0, Math.min(1.15, u.p)), d = Math.max(0, 1 - l);
           m.material.rotation = u.side * 0.55 * d * d + Math.sin(now / 750 + u.ph) * 0.07 * (0.3 + l);
           m.scale.set(u.h * ASP[u.n] * (0.92 + 0.08 * l), u.h * (0.5 + 0.5 * l), 1);
-          m.material.color.setRGB(0.66 + 0.34 * l, 0.6 + 0.4 * l, 0.48 + 0.52 * l);
+          m.material.color.setRGB(0.88 + 0.12 * l, 0.84 + 0.16 * l, 0.76 + 0.24 * l);
         } else if (u.n !== 'zator') {
           const life = lifeU[u.ci].value, sway = { dzwonek: 0.16, trzciny: 0.1, paproc: 0.08, grzybki: 0.03 }[u.n] || 0;
           if (sway) m.material.rotation = Math.sin(now / 700 + u.ph) * sway * (0.4 + life);
           const grow = (u.n === 'dzwonek' || u.n === 'paproc') ? 0.8 + 0.35 * life : 1;
           m.scale.set(u.h * ASP[u.n] * (0.9 + 0.1 * grow), u.h * grow, 1);
-          m.material.color.setRGB(0.62 + 0.38 * life, 0.64 + 0.36 * life, 0.58 + 0.42 * life);
+          m.material.color.setRGB(0.86 + 0.14 * life, 0.87 + 0.13 * life, 0.84 + 0.16 * life);
         }
         const rel = Math.atan2(cam.position.x - m.position.x, cam.position.z - m.position.z);   // obiekty patrzą do przodu (+z)
         u.t.offset.x = (((Math.round(rel / (Math.PI / 4)) % 8) + 8) % 8) / 8;
