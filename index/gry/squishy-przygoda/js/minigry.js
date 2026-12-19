@@ -267,6 +267,30 @@ const MG = (() => {
     el.style.transform = 'translate(' + cx + 'px,' + cy + 'px) translate(-50%,-50%)' + (side < 0 ? ' scaleX(-1)' : '') + ' rotate(' + ((th * 180 / Math.PI) + 43) + 'deg)';
     return [px + side * Math.cos(th) * size * 0.9, py + Math.sin(th) * size * 0.9];
   }
+  /* skakanka z obrazka: 8 faz jednego obrotu (ui/skakanka-fazy.webp, klatki 330×325, końce sznurka w (8, 165)).
+     Faza k odpowiada φ = k·π/4: 0 — przy ziemi, 1–3 — za skaczącym w górę, 4 — nad głową, 5–7 — przed nim w dół.
+     Sąsiednie fazy płynnie się przenikają; wysokość dopasowujemy do ziemi i do czubka głowy skaczącego. */
+  const ROPE_F = { w: 330, h: 325, x0: 8, y0: 165, span: [313, 311, 313, 310, 313, 313, 311, 312], amp: [147, 103, 66, -80, -156, -115, -61, 59] };
+  const ropeImg = new Image(); ropeImg.src = 'ui/skakanka-fazy.webp';
+  function ropeCtx(cv, W, H) {
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+    const x = cv.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, W, H); return x;
+  }
+  function drawRopeSprite(g, aL, aR, ground, top) {
+    const back = ropeCtx($('#rBack'), g.W, g.H), front = ropeCtx($('#rFront'), g.W, g.H);
+    const u = ((G.phi % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI) / (2 * Math.PI) * 8, i0 = Math.floor(u) % 8, f = u - Math.floor(u);
+    const hy = (aL[1] + aR[1]) / 2, len = Math.hypot(aR[0] - aL[0], aR[1] - aL[1]), th = Math.atan2(aR[1] - aL[1], aR[0] - aL[0]);
+    const syDown = Math.max(0.2, (ground - hy) / 147), syUp = Math.max(0.2, (hy - top) / 156);
+    [[i0, 1 - f], [(i0 + 1) % 8, f]].forEach(([k, wgt]) => {
+      if (wgt < 0.02) return;
+      const x = (k === 0 || k >= 5) ? front : back;                       // przed skaczącym: fazy 5–7 i uderzenie o ziemię
+      x.save(); x.globalAlpha = Math.min(1, wgt * 1.6);
+      x.translate(aL[0], aL[1]); x.rotate(th); x.scale(len / ROPE_F.span[k], ROPE_F.amp[k] > 0 ? syDown : syUp);
+      x.drawImage(ropeImg, k * ROPE_F.w, 0, ROPE_F.w, ROPE_F.h, -ROPE_F.x0, -ROPE_F.y0, ROPE_F.w, ROPE_F.h);
+      x.restore();
+    });
+  }
   function drawRope(g) {
     const stR = stage.getBoundingClientRect();
     const L = $('#jL').getBoundingClientRect(), R = $('#jR').getBoundingClientRect(), K = $('#jKid').getBoundingClientRect();
@@ -276,6 +300,7 @@ const MG = (() => {
     const pawR = [R.left - stR.left + R.width * 0.3, R.top - stR.top + R.height * 0.58];
     const aL = placeHandle($('#hL'), pawL, 1, hs, G.phi), aR = placeHandle($('#hR'), pawR, -1, hs, G.phi);
     const ground = K.bottom - stR.top + 4, top = K.top - stR.top - K.height * 0.25;
+    if (ropeImg.complete && ropeImg.naturalWidth) return drawRopeSprite(g, aL, aR, ground, top);
     const hy = (aL[1] + aR[1]) / 2, c = Math.cos(G.phi);
     // φ = 0: skakanka leży na ziemi ZA skaczącym; rośnie w górę za plecami, nad głową (π)
     // i opada PRZED nim, aż uderzy o ziemię (2π) — wtedy trzeba skoczyć
