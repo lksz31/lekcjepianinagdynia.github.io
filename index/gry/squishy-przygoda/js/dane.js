@@ -69,7 +69,7 @@ const SQ_MISS_LINES = ['Bum! Za późno…', 'Ups! Złap mnie następnym razem!'
 
 /* Opowieść: wstęp i odblokowania. [postać, tekst] */
 const SQ_STORY = {
-  // Wstęp: nikt jeszcze nie wie, że góra to śpiący olbrzym (to tajemnica aż do finału)
+  // Wstęp: coś zgrzyta w głębi góry — dopiero w finale okaże się, że to sama góra niespokojnie śpi
   intro: [
     ['C', 'Cześć! Jestem Czesio, chomik z klawisza C.', 'gora/sceny/wstep-czesio.webp'],
     ['D', 'A ja jestem Dino, z klawisza D. Ciii… słyszysz to zgrzytanie?', 'gora/sceny/wstep-zgrzyt.webp'],
@@ -90,13 +90,13 @@ const SQ_STORY = {
     [['H', 'Hop! Las ożył, grzybki świecą, a Zator ledwo się trzyma!', 'gora/sceny/rozdzial-3.webp'],
      ['C', 'Jeszcze tylko ostatni krok na szczyt. Zagrajmy wszyscy razem!', 'gora/sceny/wszyscy-razem.webp']],
   ],
-  // Finał: odkrycie — „szczyt” to tylko ramię śpiącego olbrzyma; olbrzym się nie budzi, tylko uspokaja
+  // Finał: to góra niespokojnie spała i zgrzytała przez sen; muzyka ją uspokaja (góra nie ma twarzy ani ciała)
   finale: [
     ['C', 'Udało się! Wszystkie nuty zagrały razem i Zator rozsypał się w błyszczący piasek. Źródło znów tryska!', 'gora/sceny/final-zator.webp'],
-    ['H', 'Patrzcie… mgła się rozstępuje…', 'gora/sceny/final-ramie.webp'],
-    ['G', 'To nie był szczyt… to było RAMIĘ! Cała ta góra to olbrzym, który śpi od tysiąca lat!', 'gora/sceny/olbrzym-reka.webp'],
-    ['E', 'Zgrzytał przez sen, bo śnił coś smutnego. Twoja muzyka go uspokoiła — słyszysz, jak spokojnie oddycha?', 'gora/sceny/olbrzym-oddech.webp'],
-    ['D', 'A to echo, które uczyło się melodii… to był jego głos! Przez sen nucił razem z tobą.', 'gora/sceny/olbrzym-oddech.webp'],
+    ['H', 'Patrzcie… mgła się rozstępuje! Widać całą dolinę!', 'gora/sceny/final-mgla.webp'],
+    ['G', 'To góra tak niespokojnie spała! Zgrzytała przez sen, bo zatkane źródło nie dawało jej spokoju.', 'gora/sceny/strumyk-wraca.webp'],
+    ['E', 'Twoja muzyka ją uspokoiła — słyszysz? Góra już nie zgrzyta, tylko cichutko szumi strumykami.', 'gora/sceny/gora-spokojna.webp'],
+    ['D', 'A echo, które uczyło się melodii… to góra nuciła razem z tobą!', 'gora/sceny/gora-spokojna.webp'],
     ['F', 'Znaleźliśmy wszystkich przyjaciół, a dolina znów jest kolorowa. Jesteś Mistrzem Squishy!', 'gora/sceny/mistrz.webp'],
     ['C', 'A prawdziwy szczyt… jest jeszcze wyżej, w chmurach. Ale to już następna przygoda!', 'gora/sceny/final-chmury.webp'],
   ],
