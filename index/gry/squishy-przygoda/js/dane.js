@@ -73,24 +73,25 @@ const SQ_STORY = {
   intro: [
     ['C', 'Cześć! Jestem Czesio, chomik z klawisza C.', 'gora/sceny/wstep-czesio.webp'],
     ['D', 'A ja jestem Dino, z klawisza D. Ciii… słyszysz to zgrzytanie?', 'gora/sceny/wstep-zgrzyt.webp'],
-    ['E', 'Jestem Ela, z klawisza E. To zgrzyta coś w głębi tej wielkiej góry. Wiatr szepcze, że ktoś tam śpi…', 'gora/sceny/wstep-zgrzyt.webp'],
-    ['C', 'Przez te zgrzyty strumyk ze szczytu wysechł, łąka zrobiła się szara, a nasi przyjaciele rozbiegli się po górze!', 'gora/sceny/wstep-dolina.webp'],
-    ['D', 'Na samym szczycie coś zatkało źródło. Musimy tam wejść!', 'gora/sceny/zator-caly.webp'],
-    ['E', 'Zgrzyty uspokajają tylko dźwięki, które się lubią — piękna muzyka. Graj zadanka, a góra znów się zazieleni.', 'gora/sceny/wstep-muzyka.webp'],
+    ['E', 'Jestem Ela, z klawisza E. Coś zgrzyta w głębi tej wielkiej góry… Nikt nie wie, co to jest.', 'gora/sceny/wstep-zgrzyt.webp'],
+    ['C', 'Strumyk wysechł, łąka zrobiła się szara, a nasi przyjaciele rozbiegli się po górze. Dlaczego? Tego nie wie nikt!', 'gora/sceny/wstep-dolina.webp'],
+    ['D', 'Suche koryto strumyka prowadzi w górę. Pójdźmy jego śladem — może na górze znajdziemy odpowiedź.'],
+    ['E', 'Kiedy gramy piękną muzykę, zgrzytanie cichnie, a trawa się zieleni. Graj zadanka!', 'gora/sceny/wstep-muzyka.webp'],
     ['C', 'Za każde zadanko dostaniesz gwiazdki. Do dzieła!', 'gora/sceny/wstep-wyprawa.webp'],
   ],
-  // Po każdym ukończonym rozdziale (scenka na mapie)
+  // Po każdym ukończonym rozdziale (scenka na mapie). Przyczyna suszy to tajemnica aż do końca 3. rozdziału:
+  // dopiero tam wszyscy docierają do koryta zatkanego głazami — i zaczynają śpiewać, żeby je rozbić.
   chapter: [
     [['C', 'Słyszysz? Zgrzytanie trochę ucichło! Polanka znów jest zielona, a dzwonki podnoszą główki.', 'gora/sceny/rozdzial-1.webp'],
-     ['E', 'Wysoko na szczycie coś pękło… To Zator — kolczasta bryła, która zatkała źródło!', 'gora/sceny/zator-rysa.webp'],
-     ['D', 'Dźwięki, które się lubią — jak C i E — zrobiły w nim pierwszą rysę. Idziemy wyżej, do Stawu!', 'gora/sceny/dzwieki-rysa.webp']],
+     ['E', 'Ale strumyk wciąż jest suchy… Jego koryto ciągnie się dalej w górę.'],
+     ['D', 'Idziemy jego śladem, do Stawu!']],
     [['F', 'Kwa! Na tarasach znów robi się zielono, a echo w górach powtarza nasze melodie coraz ładniej…', 'gora/sceny/rozdzial-2.webp'],
-     ['C', 'Zator pęka coraz mocniej! Ale ziemia wciąż czasem drży, jakby ktoś przewracał się przez sen.', 'gora/sceny/zator-pekniety.webp'],
-     ['G', 'Ciekawe, kto tu tak niespokojnie śpi… Chodźmy do Lasu!', 'gora/sceny/droga-do-lasu.webp']],
-    [['H', 'Hop! Las ożył, grzybki świecą, a Zator ledwo się trzyma!', 'gora/sceny/rozdzial-3.webp'],
-     ['C', 'Jeszcze tylko ostatni krok na szczyt. Zagrajmy wszyscy razem!', 'gora/sceny/wszyscy-razem.webp']],
+     ['C', 'Staw jednak napełnił się tylko deszczówką. Suche koryto biegnie jeszcze wyżej — aż pod sam szczyt.'],
+     ['G', 'A ziemia czasem drży, jakby góra przewracała się przez sen… Chodźmy do Lasu!', 'gora/sceny/droga-do-lasu.webp']],
+    [['H', 'Hop! Las ożył, grzybki świecą… A tam, pod samym szczytem — patrzcie!', 'gora/sceny/rozdzial-3.webp'],
+     ['C', 'To dlatego! Wielki zator z głazów zatkał koryto i źródło. Woda nie może spłynąć, a góra zgrzyta przez sen.', 'gora/sceny/zator-caly.webp'],
+     ['E', 'Zaśpiewajmy wszyscy razem! Dźwięki, które się lubią, rozbiją te głazy!', 'gora/sceny/wszyscy-razem.webp']],
   ],
-  // Finał: to góra niespokojnie spała i zgrzytała przez sen; muzyka ją uspokaja (góra nie ma twarzy ani ciała)
   finale: [
     ['C', 'Udało się! Wszystkie nuty zagrały razem i Zator rozsypał się w błyszczący piasek. Źródło znów tryska!', 'gora/sceny/final-zator.webp'],
     ['H', 'Patrzcie… mgła się rozstępuje! Widać całą dolinę!', 'gora/sceny/final-mgla.webp'],
@@ -187,7 +188,7 @@ const SQ_EX=[{"level":1,"title":"Schodki","instr":"Poznaj zwierzątka: <b>Czesio
 {"level":3,"title":"Tęczowe tercje","instr":"Dwa squishy naraz, zawsze <b>kciukiem i środkowym palcem (1+3)</b> — cała ręka wędruje w górę po tęczy i wraca.","lines":["C+E D+F E+G F+A G+H-","G+H F+A E+G D+F C+E-"],"pairfing":true},
 {"level":3,"title":"Dzwony","instr":"Wielkie dzwony to <b>dwa squishy razem</b> (C+G, D+A) — przytrzymaj je długo. Między nimi gra mała melodia.","lines":["C+G- E D | C+G- E D","D+A- F E | C+G-"]},
 {"level":3,"title":"Wielki finał: Mrugaj, gwiazdko z dzwoneczkami","instr":"Wszystko, czego się nauczyliśmy! Melodia „Mrugaj, gwiazdko”, a w złotych ramkach — <b>dwa squishy naraz</b>. Najpierw zagraj powoli, potem coraz płynniej. <b>Brawo!</b>","lines":["C+E C G+E G | A+F A G+E- | F+D F E+C E | D+H D C+E-","G+E G F+D F | E+C E D+H- | G+E G F+D F | E+C E D+H-","C+E C G+E G | A+F A G+E- | F+D F E+C E | D+H D C+E-"],"src":"„Twinkle, Twinkle, Little Star”"},
-{"level": 3, "title": "Wielki akord: rozbij Zator!", "instr": "Finał! Wszystkie nutki grają razem. Graj <b>dźwięki, które się lubią</b> — każda linijka to fala muzyki, która robi rysę w Zatorze. Na końcu wielki akord rozbije go na kawałki!", "lines": ["C D E F | G A H C+E-", "C+E D+F E+G C+G-", "F+A G+H E+G C+E-", "G F E D | C+E+G-"]}];
+{"level": 3, "title": "Wielki akord: rozbij Zator!", "instr": "Finał! Wszystkie nutki grają razem. Wreszcie wiemy, co zatkało źródło! Graj <b>dźwięki, które się lubią</b> — każda linijka to fala muzyki, która robi rysę w zatorze z głazów. Na końcu wielki akord rozbije go na kawałki!", "lines": ["C D E F | G A H C+E-", "C+E D+F E+G C+G-", "F+A G+H E+G C+E-", "G F E D | C+E+G-"]}];
 
 /* Mapa przygody (tla/mapa-przygody.webp): środki kamieni na ścieżce, od dołu (polanka) do góry (las),
    w procentach szerokości i wysokości obrazka. Zadanka rozkładane są równo wzdłuż tej linii. */
