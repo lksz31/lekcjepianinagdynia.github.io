@@ -60,6 +60,13 @@ img{user-select:none;-webkit-user-drag:none;}
 .critter.locked .cr-body img{filter:brightness(0) opacity(0.28);}
 .critter.locked .cr-name{background:rgba(100,116,139,0.6);}
 .critter.locked .cr-q{position:absolute;top:28%;left:50%;transform:translateX(-50%);font-size:1.4rem;font-weight:900;color:white;text-shadow:0 2px 4px rgba(0,0,0,0.3);}
+.critter.idle-wiggle .cr-body{animation:idleWig .9s ease-in-out;}
+@keyframes idleWig{0%,100%{rotate:0}25%{rotate:-8deg}50%{rotate:7deg}75%{rotate:-4deg}}
+.critter.idle-walk{animation:idleWalk 2.6s ease-in-out;}
+.critter.idle-walk .cr-body{animation:idleStep .32s ease-in-out 8;}
+@keyframes idleWalk{0%,100%{translate:0 0}40%,60%{translate:var(--wx) 0}}
+@keyframes idleStep{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(3deg)}}
+@keyframes kibLook{0%,40%,100%{rotate:0}45%{rotate:-6deg}55%{rotate:6deg}60%{rotate:0}}
 @keyframes breathe{0%,100%{transform:scale(1,1);}50%{transform:scale(1.04,0.95);}}
 @keyframes hop{0%{transform:translateY(0) scale(1.1,0.85);}35%{transform:translateY(-34px) scale(0.92,1.1);}70%{transform:translateY(0) scale(1.12,0.86);}100%{transform:translateY(0) scale(1,1);}}
 
@@ -287,7 +294,7 @@ img{user-select:none;-webkit-user-drag:none;}
 
 /* kibic w rogu */
 #kibic{position:absolute;right:10px;top:70px;z-index:15;width:clamp(52px,9vw,76px);pointer-events:none;}
-#kibic img{width:100%;animation:breathe 2.2s ease-in-out infinite;filter:drop-shadow(0 4px 4px rgba(0,0,0,0.2));transform-origin:50% 100%;}
+#kibic img{width:100%;animation:breathe 2.2s ease-in-out infinite,kibLook 7s ease-in-out infinite;filter:drop-shadow(0 4px 4px rgba(0,0,0,0.2));transform-origin:50% 100%;}
 #kibic.cheer img{animation:hop 0.6s ease-out 2;}
 
 /* dymki */
@@ -628,7 +635,7 @@ h1.logo img{height:clamp(34px,6vw,54px);width:auto;display:block;filter:drop-sha
 <script src="js/dane.js?v=202612210300"></script>
 <script src="js/dzwiek.js?v=202612172200"></script>
 <script src="js/harmonia.js?v=202612172200"></script>
-<script src="js/gra.js?v=202612200500"></script>
+<script src="js/gra.js?v=202612210900"></script>
 <script src="js/minigry.js?v=202612210700"></script>
 <script type="module" src="js/gora.js?v=202612210300"></script>
 </body>

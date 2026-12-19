@@ -293,6 +293,7 @@ function renderHome() {
     el.onclick = () => critterClick(el, k);
     box.appendChild(el);
   });
+  critterIdle();
   // kibic
   const kc = ch(ST.kibic) || ch('C');
   $('#kibicRow').innerHTML = 'Twój kibic: <img src="' + kc.img + '" alt=""><b>' + esc(kc.name) + '</b> <button class="chip-btn" id="pickKibic">Zmień kibica</button>';
@@ -363,6 +364,32 @@ function critterTalk(el, k) {
   if (btn) btn.onclick = () => { ST.kibic = k; save(); SqAudio.sparkle(); renderHome(); };
   sayWrite(b, line, c);
   if (c.note) SqAudio.note(c.note, 0.8);
+}
+/* zwierzątka w gromadce żyją same: co chwilę któreś podskoczy, rozejrzy się, pokiwa, przejdzie kawałek albo mrugnie
+   (mruganie, gdy jest obrazek zwierzatka/X-mrug.webp) */
+let idleTimer = 0;
+const blinkOk = {};
+function critterIdle() {
+  clearInterval(idleTimer);
+  idleTimer = setInterval(() => {
+    const box = $('#critters'); if (!box || $('#home').classList.contains('hidden') || document.hidden) return;
+    const all = [...box.querySelectorAll('.critter:not(.locked)')]; if (!all.length) return;
+    const el = all[Math.floor(Math.random() * all.length)], k = el.dataset.k, r = Math.random();
+    if (el.classList.contains('hop') || el.classList.contains('idle')) return;
+    const img = el.querySelector('.cr-body img');
+    if (r < 0.3 && SQ_POSED.includes(k)) {                         // mrugnięcie
+      const src = 'zwierzatka/' + k + '-mrug.webp' + SQ_IMGV;
+      if (blinkOk[k] === false) return;
+      const go = () => { const old = img.src; img.src = src; setTimeout(() => { if (img.isConnected) img.src = old; }, 160); };
+      if (blinkOk[k]) go(); else { const t = new Image(); t.onload = () => { blinkOk[k] = true; go(); }; t.onerror = () => { blinkOk[k] = false; }; t.src = src; }
+      return;
+    }
+    const kind = r < 0.5 ? 'idle-look' : r < 0.68 ? 'idle-wiggle' : r < 0.84 ? 'idle-walk' : 'hop';
+    if (kind === 'idle-look') { el.classList.toggle('flip'); setTimeout(() => el.isConnected && el.classList.toggle('flip'), 1400 + Math.random() * 1200); return; }
+    if (kind === 'idle-walk') { const d = (Math.random() < 0.5 ? -1 : 1) * (8 + Math.random() * 14); el.style.setProperty('--wx', d + 'px'); }
+    el.classList.add(kind === 'hop' ? 'hop' : 'idle', kind);
+    setTimeout(() => el.classList.remove('hop', 'idle', kind), kind === 'idle-walk' ? 2600 : 900);
+  }, 1300);
 }
 function critterClick(el, k) {
   if (!hasChar(k)) {
