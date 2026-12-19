@@ -442,7 +442,7 @@ function openStation(i) {
   const isEx = !!s.ex && !s.game, ex = s.ex ? SQ_EX[s.ex - 1] : null, L = s.fly ? SQ_FLY_LEVELS[s.fly] : null;
   const rec = ST.records && ST.records[s.id];
   const text = s.game ? SQ_GAMES[s.game].desc + (s.practice ? ' Grasz zwierzątkami: <b>' + s.notes.split('').join(' ') + '</b>.' : '') + (rec ? ' Twój rekord: <b>' + rec + '</b>.' : '') : isEx ? ex.instr : L.desc;
-  const tag = s.practice ? 'Trening · zawsze dostępny' : 'Rozdział ' + (s.ch + 1) + ' · ' + (s.game ? 'minigra' + (s.game === 'paletka' ? ' · melodia z kart nr ' + s.ex : '') : isEx ? 'melodia z kart nr ' + s.ex : 'lecące zwierzątka');
+  const tag = s.practice ? 'Trening · zawsze dostępny' : 'Rozdział ' + (s.ch + 1) + ' · ' + (s.game ? 'minigra' + (s.game === 'paletka' ? ' · melodia z kart nr ' + s.ex : '') : s.boss ? 'wielki finał' : isEx ? 'melodia z kart nr ' + s.ex : 'lecące zwierzątka');
   openOv('<div class="dlg"><div class="tag">' + tag + '</div><h2>' + esc(stTitle(s)) + '</h2>' + (isEx && ex.src ? '<div class="src">' + esc(ex.src) + '</div>' : '') +
     '<div class="portrait talk"><img src="' + c.img + '" alt=""></div>' +
     '<div class="say">' + text + '</div>' +
@@ -469,7 +469,7 @@ function startPlay(i, useMic) {
   const notes = s.practice ? s.notes : s.ex ? ({ 1: 'CDE', 2: 'CDEFG', 3: 'CDEFGAH' })[SQ_EX[s.ex - 1].level] : SQ_CHAPTERS[s.ch].notes;
   const isGame = !!s.game;
   $('#playTitle').textContent = stTitle(s);
-  $('#playSub').textContent = s.practice ? 'Trening · zwierzątka: ' + s.notes.split('').join(' ') : 'Rozdział ' + (s.ch + 1) + ': ' + SQ_CHAPTERS[s.ch].name + (s.ex ? ' · karta nr ' + s.ex : '');
+  $('#playSub').textContent = s.practice ? 'Trening · zwierzątka: ' + s.notes.split('').join(' ') : 'Rozdział ' + (s.ch + 1) + ': ' + SQ_CHAPTERS[s.ch].name + (s.boss ? ' · finał' : s.ex ? ' · karta nr ' + s.ex : '');
   $('#progBar').style.width = '0%';
   const kc = ch(ST.kibic) || ch('C');
   $('#kibic').innerHTML = '<img src="' + kc.img + '" alt="">';
@@ -775,6 +775,14 @@ function startStrips(s) {
   let plan = null;
   try { plan = SqHarm.plan(lines, s.ch + 1); } catch (e) { plan = null; }
   Object.assign(G, { kind: 'strip', ex, lines, li: 0, ti: 0, total, doneTok: 0, lastHit: { n: null, t: 0 }, plan, chord: null });
+  if (s.boss) {                                           // finał: Zator stoi z boku i pęka z każdą linijką
+    const z = document.createElement('div'); z.className = 'boss-zator'; z.id = 'bossZ';
+    z.innerHTML = '<img src="gora/zator-front.webp" alt="Zator"><svg viewBox="0 0 100 100" class="bz-cracks">' +
+      ['M50 30 L44 46 L52 55 L46 70', 'M40 40 L28 50 L32 62', 'M60 42 L72 50 L68 64 L78 72', 'M48 56 L60 62 L56 78', 'M36 58 L46 66 L38 80', 'M62 30 L66 40 L58 48', 'M30 36 L40 30 L44 22']
+        .map((d, k) => '<path d="' + d + '" data-k="' + k + '"/>').join('') + '</svg><div class="bz-hp"><i></i></div>';
+    stage.querySelector('.strip-scene').appendChild(z);
+    G.boss = { hits: 0, need: lines.length };
+  }
   renderStrips(true);
   window.addEventListener('resize', fitStrips);
 }
@@ -932,8 +940,20 @@ function holdLevel(rms) {                          // mikrofon: falka trwa, dop�
 
 // krótka nuta: od razu dalej; długa: dopiero po pełnej falce (advance wywoła endHold(true))
 function readyTok(tok) { return !tok.long || tok.held || !HOLD; }
+function bossHit(final) {                               // fala muzyki uderza w Zator: rysy, wstrząs, pasek wytrzymałości
+  const z = $('#bossZ'); if (!z || !G.boss) return;
+  G.boss.hits++;
+  const k = Math.ceil(G.boss.hits / G.boss.need * 7);
+  z.querySelectorAll('.bz-cracks path').forEach(p => p.classList.toggle('on', +p.dataset.k < k));
+  z.querySelector('.bz-hp i').style.width = Math.max(0, 100 - G.boss.hits / G.boss.need * 100) + '%';
+  z.classList.remove('hit'); void z.offsetWidth; z.classList.add('hit');
+  if (!G.useMic) { SqAudio.bump(); setTimeout(() => SqAudio.sparkle(), 120); }
+  if (final) { z.classList.add('burst'); setTimeout(() => { if (!G.useMic) SqAudio.fanfare(); }, 500); }
+  else kibicSay(rnd(['Pękło!', 'Jeszcze trochę!', 'Zator się trzęsie!', 'Tak trzymaj!']));
+}
 function tokHit(tok, n, src) {
   tok.hit.add(n);
+  if (G.boss) { const z = $('#bossZ'); if (z) { z.classList.remove('tick'); void z.offsetWidth; z.classList.add('tick'); } }
   if (!G.useMic && !(G.wantMic && !G.micTried)) { G.chordOn = true; stripChord(); }   // akord pod właśnie zagraną nutą
   G.lastHit = { n, t: performance.now() };
   G.wrongRun = 0;
@@ -957,7 +977,8 @@ function advance() {
   g.transit = true; g.queued = [];
   afterHold(() => {
     if (G !== g || g.done) return;
-    if (g.li + 1 >= g.lines.length) { stripFinish(); return; }
+    if (g.li + 1 >= g.lines.length) { if (g.boss) { bossHit(true); setTimeout(() => { if (G === g && !g.done) stripFinish(); }, 1900); } else stripFinish(); return; }
+    if (g.boss) bossHit(false);
     $('#stripCur').classList.add('leave');
     const nx = $('#strips .strip.next'); if (nx) nx.style.opacity = 0;
     setTimeout(() => {
