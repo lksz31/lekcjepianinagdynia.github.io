@@ -255,7 +255,7 @@ if (R) {
   const CH_Y = [[PY0, tierY('P1')[1] - 0.5], [tierY('P2')[0] + 0.6, tierY('P2')[1] - 0.5], [tierY('P3')[0] + 0.6, PY1]];   // łączniki między piętrami pokonujemy kolejką
 
   /* obiekty z 8 widokami (pokazują stronę widzianą z kamery) */
-  const ASP = { ptak: 1.02, 'ptak-spiew': 1.11, wagonik: 1.27, 'stacja-gora': 1.08, 'stacja-dol': 0.87, zrodlo: 1.23, echo: 0.72, swietlik: 0.96, mgielka: 0.81, 'chmurka-wesola': 0.95, 'chmurka-smutna': 1.0,
+  const ASP = { 'dzwonek-kwiat': 2.17, ptak: 1.02, 'ptak-spiew': 1.11, wagonik: 1.27, 'stacja-gora': 1.08, 'stacja-dol': 0.87, zrodlo: 1.23, echo: 0.72, swietlik: 0.96, mgielka: 0.81, 'chmurka-wesola': 0.95, 'chmurka-smutna': 1.0,
     domek: 1.23, palec: 2.12, schodki: 1.09, dzwonek: 1.0, trzciny: 0.6, metronom: 0.59, metronom2: 0.62, mostek: 1.76,
     paproc: 0.78, bebniak: 0.99, grota: 0.99, grzybki: 0.85, kolejka: 0.87, zator: 1.06 };
   const views = [], atlas = {};
@@ -264,8 +264,8 @@ if (R) {
     loadAtlas(n).then(base => {
       const t = base.clone(); t.repeat.set(1 / 8, 1); t.needsUpdate = true;
       const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, alphaTest: 0.08, color: n === 'zator' ? '#ffffff' : '#c9cdbd' }));
-      m.center.set(0.5, 0.12); m.scale.set(h * ASP[n], h, 1);
-      m.position.set(x, yy, zOf(x, yy) + 0.15); m.userData = { bx: x, t, n, ci, h, ph: Math.random() * 6.28 }; m.renderOrder = 25;
+      m.center.set(0.5, n === 'dzwonek-kwiat' ? 0.04 : 0.12); m.scale.set(h * ASP[n], h, 1);
+      m.position.set(x, yy, zOf(x, yy) + 0.15); m.userData = { bx: x, t, n, ci, h, ph: Math.random() * 6.28, side: Math.random() < 0.5 ? -1 : 1, p: lifeU[ci] ? lifeU[ci].value : 0.15, v: 0 }; m.renderOrder = 25;
       M.add(m); views.push(m);
       if (n === 'zator') { zSpr = m; zCrack.position.copy(m.position); zCrack.position.z += 0.25; zCrack.userData.bx = x; }
     });
@@ -339,8 +339,8 @@ if (R) {
   function storyObjects() {
     // Chmurka-Mruczka na przejściu Polanka → Staw: smutna, dopóki 1. rozdział nie jest ukończony, potem wesoła
     const yc = CH_Y[1][0] - 0.2, [cx, cy] = besidePath(yc, 2.3);
-    deco('chmurka-smutna', cx, cy, 1.5, { when: () => story < 1, bob: 0.25, out: 0.9 });
-    deco('chmurka-wesola', cx, cy, 1.5, { when: () => story >= 1, bob: 0.35, out: 0.9 });
+    deco('chmurka-smutna', cx, cy, 2.8, { when: () => story < 1, bob: 0.25, out: 0.9 });
+    deco('chmurka-wesola', cx, cy, 2.8, { when: () => story >= 1, bob: 0.35, out: 0.9 });
     // Echo: dwa kamienne duszki przy ścieżce na tarasach
     [0.25, 0.7].forEach((f, i) => { const yy = CH_Y[1][0] + (CH_Y[1][1] - CH_Y[1][0]) * f, [ex, ey] = besidePath(yy, i ? -1.7 : 1.9); deco('echo', ex, ey, 1.0, { ci: 1 }); });
     // Świetliki w lesie: pojawiają się, gdy las ożyje (po 2. rozdziale), unoszą się i świecą
@@ -364,6 +364,10 @@ if (R) {
       const yy = inT(tier), x = rnd(0, W); if (nearPath(x, yy)) continue; spr(n, x, yy, h * rnd(0.9, 1.1), CH_OF[tier]); i++; } };
     // bez dodatkowych obiektów (domki, rośliny itd.) — tylko panoramy; Zator na szczycie zostaje jako cel wspinaczki
     // (Zator nie siedzi już na samym czubku)
+    // jedyne dodatkowe rośliny: kępki dzwonków na łące — więdną i prostują się razem z postępem
+    const clump = (tier, cnt) => { for (let i = 0; i < cnt; i++) { const yy = inT(tier), x = rnd(0, W);
+      for (let j = 0, nj = 1 + Math.floor(Math.random() * 3); j < nj; j++) spr('dzwonek-kwiat', x + rnd(-1.4, 1.4), yy + rnd(-0.3, 0.3), rnd(1.0, 1.35), CH_OF[tier]); } };
+    clump('P1', 14); clump('Ł0', 5); clump('Ł1', 4);
     storyObjects();
   }
 
@@ -556,6 +560,14 @@ if (R) {
           else if (u.n === 'mgielka') m.material.opacity = 0.75;
           else m.material.color.setRGB(0.7 + 0.3 * life, 0.72 + 0.28 * life, 0.68 + 0.32 * life);
           if (u.view !== undefined) { u.t.offset.x = u.view / 8; return; }
+        } else if (u.n === 'dzwonek-kwiat') {
+          // dzwonki: na suchej ziemi zwiędłe (oklapnięte, pochylone, płowe); gdy ziemia ożywa, prostują się ze sprężystym „podskokiem”
+          const target = lifeU[u.ci].value, k = Math.min(1, dt * 60);
+          u.v += ((target - u.p) * 0.035 - u.v * 0.12) * k; u.p += u.v * k;
+          const l = Math.max(0, Math.min(1.15, u.p)), d = Math.max(0, 1 - l);
+          m.material.rotation = u.side * 0.55 * d * d + Math.sin(now / 750 + u.ph) * 0.07 * (0.3 + l);
+          m.scale.set(u.h * ASP[u.n] * (0.92 + 0.08 * l), u.h * (0.5 + 0.5 * l), 1);
+          m.material.color.setRGB(0.66 + 0.34 * l, 0.6 + 0.4 * l, 0.48 + 0.52 * l);
         } else if (u.n !== 'zator') {
           const life = lifeU[u.ci].value, sway = { dzwonek: 0.16, trzciny: 0.1, paproc: 0.08, grzybki: 0.03 }[u.n] || 0;
           if (sway) m.material.rotation = Math.sin(now / 700 + u.ph) * sway * (0.4 + life);
