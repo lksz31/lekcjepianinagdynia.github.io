@@ -311,7 +311,7 @@ if (R) {
   const CH_Y = [[PY0, tierY('P1')[1] - 0.5], [tierY('P2')[0] + 0.6, tierY('P2')[1] - 0.5], [tierY('P3')[0] + 0.6, PY1]];   // łączniki między piętrami pokonujemy kolejką
 
   /* obiekty z 8 widokami (pokazują stronę widzianą z kamery) */
-  const ASP = { 'dzwonek-kwiat': 2.28, ptak: 1.02, 'ptak-spiew': 1.11, wagonik: 1.27, 'stacja-gora': 1.08, 'stacja-dol': 0.87, zrodlo: 1.23, echo: 0.72, swietlik: 0.96, mgielka: 0.81, 'chmurka-wesola': 0.95, 'chmurka-smutna': 1.0,
+  const ASP = { 'dzwonek-kwiat': 2.28, ptak: 1.02, 'ptak-spiew': 1.11, wagonik: 1.27, 'stacja-gora': 1.08, 'stacja-dol': 0.87, zrodlo: 1.23, echo: 0.72, swietlik: 0.96, mgielka: 0.81, 'chmurka-wesola': 1.275, 'chmurka-smutna': 1.2875,
     domek: 1.23, palec: 2.12, schodki: 1.09, dzwonek: 1.0, trzciny: 0.6, metronom: 0.59, metronom2: 0.62, mostek: 1.76,
     paproc: 0.78, bebniak: 0.99, grota: 0.99, grzybki: 0.85, kolejka: 0.87, zator: 1.06 };
   const views = [], atlas = {};
@@ -324,6 +324,21 @@ if (R) {
       m.position.set(x, yy, zOf(x, yy) + 0.15); m.userData = { bx: x, t, n, ci, h, ph: Math.random() * 6.28, side: Math.random() < 0.5 ? -1 : 1, p: lifeU[ci] ? lifeU[ci].value : 0.15, v: 0 }; m.renderOrder = 25;
       M.add(m); views.push(m);
       if (n === 'zator') { zSpr = m; zCrack.position.copy(m.position); zCrack.position.z += 0.25; zCrack.userData.bx = x; }
+    });
+  }
+  /* kwiatki: arkusz 9×2 (wiersz górny — świeże, dolny — zwiędnięte); dwie warstwy przenikają się z postępem */
+  let kwT = null;
+  const kwLoad = () => kwT || (kwT = new Promise(r => L.load(A + 'spr/kwiatki.webp', t => { t.colorSpace = THREE.SRGBColorSpace;
+    const sub = []; for (let row = 0; row < 2; row++) for (let k = 0; k < 9; k++) { const c = t.clone(); c.repeat.set(1 / 9, 1 / 2); c.offset.set(k / 9, row ? 0 : 0.5); c.needsUpdate = true; sub.push(c); }
+    r(sub); })));
+  function flower(k, x, yy, h, ci) {
+    kwLoad().then(sub => {
+      const mk = (tex, ro) => { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, alphaTest: 0.04, depthWrite: false }));
+        m.center.set(0.5, 0.03); m.scale.set(h, h, 1); m.position.set(x, yy, zOf(x, yy) + 0.15 + ro); m.renderOrder = 25; M.add(m); return m; };
+      const dry = mk(sub[9 + k], 0), fresh = mk(sub[k], 0.01);
+      fresh.userData = { bx: x, n: 'kwiat', ci, h, dry, ph: Math.random() * 6.28, p: lifeU[ci] ? lifeU[ci].value : 0.15, v: 0, side: Math.random() < 0.5 ? -1 : 1 };
+      dry.userData = { bx: x, n: 'kwiat-dry' };
+      views.push(fresh);
     });
   }
   /* pęknięcia Zatora: świecące rysy, coraz więcej z każdym rozdziałem */
@@ -409,6 +424,31 @@ if (R) {
       const s = f.sc * (0.75 + 0.45 * tw); f.m.scale.set(s, s, 1);
     });
   }
+  /* łapki Chmurki: miękkie obłoczki po bokach. Burzowa wygraża piąstkami (a przy błyskawicy podnosi łapki),
+     wesoła macha na powitanie. Obracają się wokół „barku” przy ciele chmurki. */
+  // geometria w pikselach obrazka ciała (769×603): barki, w których łapki łączą się z ciałem, i rozmiary łapek
+  const ARM = { bw: 769, bh: 603, l: { px: 76, py: 352, w: 101, h: 125, src: 'chmurka-reka-l' }, r: { px: 696, py: 352, w: 100, h: 126, src: 'chmurka-reka-p' } };
+  const arms = [];
+  function cloudArms(body) {
+    [['l', -1], ['r', 1]].forEach(([k, side]) => {
+      const g = ARM[k], t = L.load(A + 'spr/' + g.src + '.webp'); t.colorSpace = THREE.SRGBColorSpace;
+      const a = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false, alphaTest: 0.05 }));
+      a.center.set(side < 0 ? 1 : 0, 0); a.renderOrder = 27; a.visible = false; M.add(a);
+      arms.push({ a, body, side, g, ph: Math.random() * 6 });
+    });
+  }
+  function armsStep(now) {
+    const t = now / 1000;
+    arms.forEach(A => {
+      const b = A.body, u = b.userData; A.a.visible = b.visible; if (!b.visible) return;
+      const kx = b.scale.x / ARM.bw, ky = b.scale.y / ARM.bh, g = A.g;        // świat na piksel (z „oddychaniem” ciała)
+      A.a.scale.set(g.w * kx, g.h * ky, 1);
+      A.a.position.set(b.position.x + (g.px - 0.5 * ARM.bw) * kx, b.position.y + ((1 - b.center.y) * ARM.bh - g.py) * ky, b.position.z + 0.02);
+      // machanie: prawa łapka żwawo, lewa wolniej i trochę inaczej
+      A.a.material.rotation = A.side > 0 ? -0.32 * Math.sin(t * 5.2) - 0.05 : 0.22 * Math.sin(t * 3.1 + 1.3) + 0.04;
+      A.a.material.color.copy(b.material.color);
+    });
+  }
   /* deszcz i błyskawice pod burzową Chmurką */
   const storm = { flash: 0, next: 2500, rain: null, bolt: null };
   function stormFx(x, yy, h, when) {
@@ -441,8 +481,9 @@ if (R) {
     // Chmurka-Mruczka na przejściu Polanka → Staw: smutna, dopóki 1. rozdział nie jest ukończony, potem wesoła
     const yc = CH_Y[1][0] - 0.2, [cx, cy] = besidePath(yc, 2.3);
     // smutna = burzowa: szeroka, ciemna, z deszczem i błyskawicami; po udobruchaniu (1. rozdział) jasna i wesoła
-    deco('chmurka-smutna', cx, cy, 2.9, { when: () => story < 1, bob: 0.2, out: 0.9, wide: 1.75, storm: true });
-    deco('chmurka-wesola', cx, cy, 2.8, { when: () => story >= 1, bob: 0.35, out: 0.9, wide: 1.35 });
+    // burzowa ma ręce założone (są na obrazku) — trzęsie się i błyska; wesoła macha prawdziwymi łapkami wyciętymi z obrazka
+    deco('chmurka-smutna', cx, cy, 3.4, { when: () => story < 1, bob: 0.2, out: 0.9, wide: 1.15, storm: true, cloud: true });
+    deco('chmurka-wesola', cx, cy, 3.3, { when: () => story >= 1, bob: 0.35, out: 0.9, cloud: true }).then(m => cloudArms(m));
     stormFx(cx, cy, 2.9, () => story < 1);
 
     // Świetliki w lesie: drobne plamki światła w gromadkach, krążą i migoczą, gdy las ożyje (po 2. rozdziale)
@@ -471,10 +512,13 @@ if (R) {
     // bez dodatkowych obiektów (domki, rośliny itd.) — tylko panoramy; Zator na szczycie zostaje jako cel wspinaczki
     // (Zator nie siedzi już na samym czubku)
     // jedyne dodatkowe rośliny: kępki dzwonków na łące — więdną i prostują się razem z postępem
-    const clump = (tier, cnt) => { for (let i = 0; i < cnt; i++) { const yy = inT(tier), x = rnd(0, W);
-      if (nearPath(x, yy)) { i--; continue; }
-      for (let j = 0, nj = 2 + Math.floor(Math.random() * 4); j < nj; j++) spr('dzwonek-kwiat', x + rnd(-1.1, 1.1), yy + rnd(-0.35, 0.35), rnd(0.42, 0.62), CH_OF[tier]); } };
-    clump('P1', 46); clump('B', 16); clump('Ł0', 14); clump('Ł1', 10); clump('P2', 12);
+    // kwiatki z arkusza (9 rodzajów, świeże i zwiędnięte) — każde piętro ma swoje
+    const KIND = { B: [0, 1, 3, 5, 7], 'Ł0': [0, 1, 3, 5, 7], P1: [0, 1, 3, 5, 7, 6], 'Ł1': [2, 4, 0, 7], P2: [2, 4, 0, 7, 1], P3: [8, 6, 2, 7] };
+    const clump = (tier, cnt) => { for (let i = 0, tries = 0; i < cnt && tries < cnt * 6; tries++) { const yy = inT(tier), x = rnd(0, W);
+      if (nearPath(x, yy)) continue; i++;
+      const kinds = KIND[tier], k0 = kinds[Math.floor(Math.random() * kinds.length)];
+      for (let j = 0, nj = 2 + Math.floor(Math.random() * 3); j < nj; j++) flower(Math.random() < 0.8 ? k0 : kinds[Math.floor(Math.random() * kinds.length)], x + rnd(-1.1, 1.1), yy + rnd(-0.35, 0.35), rnd(0.5, 0.72), CH_OF[tier]); } };
+    clump('P1', 46); clump('B', 16); clump('Ł0', 14); clump('Ł1', 10); clump('P2', 14); clump('P3', 16);
     storyObjects();
   }
 
@@ -681,6 +725,11 @@ if (R) {
         if (u.deco) {
           m.visible = !far && (!u.when || u.when());
           m.position.y = u.by + (u.bob ? Math.sin(now / 900 + u.ph) * u.bob : 0);
+          if (u.cloud) {                                 // chmurka „oddycha”: lekko się rozdyma i przechyla (burzowa nerwowo)
+            const k = Math.sin(now / (u.storm ? 230 : 650) + u.ph);
+            m.scale.set(u.h * ASP[u.n] * (u.wide || 1) * (1 + 0.035 * k), u.h * (1 - 0.03 * k), 1);
+            m.material.rotation = u.storm ? 0.025 * Math.sin(now / 70) * (0.4 + (storm.lit || 0)) : 0.04 * Math.sin(now / 1300 + u.ph);
+          }
           if (u.follow || u.bird) m.position.z = zOf(m.position.x, u.by) + u.out;
           const life = lifeU[u.ci].value;
           if (u.fly) {                                  // świetlik lata zakosami: przechylony do przodu, bokiem w stronę lotu
@@ -693,10 +742,20 @@ if (R) {
             return;
           }
           if (u.glow) m.material.opacity = 0.75 + 0.25 * Math.sin(now / 300 + u.ph);
-          else if (u.storm) { const l = storm.lit || 0; m.material.color.setRGB(0.4 + 0.6 * l, 0.4 + 0.6 * l, 0.47 + 0.53 * l); }
+          else if (u.storm) { const l = storm.lit || 0; m.material.color.setRGB(0.86 + 0.14 * l, 0.86 + 0.14 * l, 0.9 + 0.1 * l); }   // obrazek już jest burzowy; przy błysku rozjaśnia się
           else if (u.n === 'mgielka') m.material.opacity = 0.75;
           else m.material.color.setRGB(0.88 + 0.12 * life, 0.88 + 0.12 * life, 0.86 + 0.14 * life);
           if (u.view !== undefined) { u.t.offset.x = u.view / 8; return; }
+        } else if (u.n === 'kwiat') {
+          // świeży kwiatek pojawia się na zwiędniętym, gdy ziemia ożywa, i prostuje się ze sprężystym podskokiem
+          const target = lifeU[u.ci].value, k = Math.min(1, dt * 60);
+          u.v += ((target - u.p) * 0.035 - u.v * 0.12) * k; u.p += u.v * k;
+          const l = Math.max(0, Math.min(1.15, u.p)), f = Math.max(0, Math.min(1, (l - 0.2) / 0.6));
+          const sway = Math.sin(now / 800 + u.ph) * 0.06 * (0.3 + l);
+          m.material.opacity = f; m.material.rotation = sway; m.scale.set(u.h * (0.96 + 0.04 * l), u.h * (0.9 + 0.12 * Math.min(1, l)), 1);
+          const d = u.dry; d.visible = !far && f < 0.99; d.position.x = m.position.x; d.material.opacity = 1 - f * f; d.material.rotation = sway * 0.5; d.scale.set(u.h, u.h * 0.97, 1);
+          m.visible = !far && f > 0.01;
+          return;
         } else if (u.n === 'dzwonek-kwiat') {
           // dzwonki: na suchej ziemi zwiędłe (oklapnięte, pochylone, płowe); gdy ziemia ożywa, prostują się ze sprężystym „podskokiem”
           const target = lifeU[u.ci].value, k = Math.min(1, dt * 60);
@@ -720,7 +779,7 @@ if (R) {
         const front = o => Math.abs((o.matrix.elements[12] - camX) / BU.uRC.value) < 1.25;
         marks.forEach(m => { m.visible = !far && front(m); }); dots.forEach(d => { d.visible = !far && front(d); });
       }
-      birdStep(now, pulse || pending); stormStep(now); fliesStep(now);
+      birdStep(now, pulse || pending); stormStep(now); fliesStep(now); armsStep(now);
       lifts.forEach(L2 => {
         L2.g.position.x = wrapTo(L2.bx, camX) - L2.bx; L2.g.visible = !far;
         if (!L2.wag) return;
