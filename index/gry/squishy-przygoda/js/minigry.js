@@ -628,10 +628,10 @@ const MG = (() => {
      zwierzątka jedzie kolorowa nutka. */
   const STEP = { C: -2, D: -1, E: 0, F: 1, G: 2, A: 3, H: 4 };
   /* dodana linia dla C: krótka lina jak spłaszczone „U”, zawieszona na 1. linie (wisi aż do miejsca C) */
-  const LN_U = '<svg class="ln-u" viewBox="0 0 200 116" preserveAspectRatio="none"><path d="M12 4 C12 70 32 100 62 100 L138 100 C168 100 188 70 188 4" fill="none" stroke="#3b4a6b" stroke-width="15" stroke-linecap="round"/><path d="M12 4 C12 70 32 100 62 100 L138 100 C168 100 188 70 188 4" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="4" stroke-dasharray="9 7"/><circle cx="12" cy="6" r="11" fill="#1e293b"/><circle cx="188" cy="6" r="11" fill="#1e293b"/></svg>';
+  const LN_U = '<img class="ln-u" src="ui/kolejka/linka-u.webp" alt="">';
   function startLines(s) {
     const lv = Math.min(3, s.lvl || (G.notes.length >= 7 ? 2 : 1));
-    stage.innerHTML = '<div class="mg-scene lines-scene"><svg class="ln-svg" id="lnSvg"></svg><div class="ln-col" id="lnCol"></div>' +
+    stage.innerHTML = '<div class="mg-scene lines-scene"><div class="ln-ropes" id="lnRopes"></div><svg class="ln-svg" id="lnSvg"></svg><div class="ln-col" id="lnCol"></div>' +
       '<div class="ln-uwrap" id="lnU">' + LN_U + '</div><div class="ln-chair" id="lnChair"><i class="lnc-hang"></i><i class="lnc-clamp"></i><div class="lnc-seat"></div></div>' +
       '<div class="ln-arrows"><button id="lnUp" aria-label="w górę">▲</button><button id="lnDn" aria-label="w dół">▼</button></div><div class="mg-score" id="lnScore"></div></div>';
     buildKbd(G.notes, { icons: lv <= 2, letters: true });
@@ -656,8 +656,8 @@ const MG = (() => {
   document.addEventListener('keydown', e => { if (!G || G.done || G.kind !== 'lines') return;
     if (e.key === 'ArrowUp') { e.preventDefault(); lnStep(1); } else if (e.key === 'ArrowDown') { e.preventDefault(); lnStep(-1); } });
   function lnGeo() {
-    const g = geo(), sp = Math.max(24, Math.min(68, (g.H - 30) / 6.3));
-    return { W: g.W, H: g.H, sp, y1: g.H / 2 + 1.7 * sp, fx: Math.max(sp * 1.9 + 30, g.W * 0.24) };
+    const g = geo(), sp = Math.max(24, Math.min(68, (g.H - 30) / 6.3)), px = sp * 1.15;
+    return { W: g.W, H: g.H, sp, px, y1: g.H / 2 + 1.7 * sp, fx: Math.max(px + sp * 2.3, g.W * 0.26) };
   }
   const slotY = (L, n) => L.y1 - STEP[n] * L.sp / 2;
   function lnNearest(y) { const L = G.L; let best = G.order[0], d = 1e9; G.order.forEach(n => { const dd = Math.abs(slotY(L, n) - y); if (dd < d) { d = dd; best = n; } }); return best; }
@@ -670,21 +670,20 @@ const MG = (() => {
     const svg = $('#lnSvg'); if (!svg) return;
     const L = lnGeo();
     if (!force && G._lw === L.W && G._lh === L.H) return; G._lw = L.W; G._lh = L.H; G.L = L;
-    let h = '<defs><linearGradient id="lnRope" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7c8db5"/><stop offset=".45" stop-color="#3b4a6b"/><stop offset="1" stop-color="#1e293b"/></linearGradient>' +
-      '<pattern id="lnTwist" width="14" height="10" patternUnits="userSpaceOnUse"><path d="M0 10 L10 0" stroke="rgba(255,255,255,.28)" stroke-width="2.5"/></pattern></defs>';
-    const th = Math.max(6, L.sp * 0.16);
-    for (let i = 0; i < 5; i++) {
-      const y = L.y1 - i * L.sp;
-      h += '<rect x="0" y="' + (y - th / 2) + '" width="' + L.W + '" height="' + th + '" rx="' + th / 2 + '" fill="url(#lnRope)"/><rect x="0" y="' + (y - th / 2) + '" width="' + L.W + '" height="' + th + '" rx="' + th / 2 + '" fill="url(#lnTwist)"/>';
-    }
-    // drewniany słup z kołami po lewej (w poziomie 1 z tabliczkami „kto tu mieszka”)
-    const px = Math.max(18, L.W * 0.04), top = L.y1 - 4 * L.sp - 26;
-    h += '<rect x="' + (px - 7) + '" y="' + top + '" width="14" height="' + (L.H - top) + '" rx="5" class="pole"/><rect x="' + (px - 20) + '" y="' + (top - 4) + '" width="40" height="11" rx="5" class="pole"/>';
-    for (let i = 0; i < 5; i++) h += '<circle cx="' + px + '" cy="' + (L.y1 - i * L.sp) + '" r="' + (th * 0.9) + '" class="knob"/>';
-    if (G.lv === 1) G.order.forEach(n => { const y = slotY(L, n); h += '<g class="ln-tag"><rect x="' + (px + 10) + '" y="' + (y - 10) + '" width="22" height="20" rx="5" fill="' + ch(n).color + '"/><text x="' + (px + 21) + '" y="' + (y + 5) + '" text-anchor="middle">' + n + '</text></g>'; });
+    // grube plecione liny (obrazek powtarzany w poziomie) i drewniany słup z pięcioma kołami — koła wypadają dokładnie na linach
+    const th = Math.max(8, L.sp * 0.2), kP = L.sp / 187, px = L.px;
+    let ropes = '';
+    for (let i = 0; i < 5; i++) ropes += '<i class="ln-rope" style="top:' + (L.y1 - i * L.sp - th / 2) + 'px;height:' + th + 'px"></i>';
+    ropes += '<img class="ln-pole" src="ui/kolejka/slup.webp" alt="" style="left:' + (px - 216 * kP) + 'px;top:' + (L.y1 - 1015 * kP) + 'px;width:' + (432 * kP) + 'px">';
+    // ozdoby na linach: śpiący ptaszek na górnej linie i lampion pod nią
+    ropes += '<i class="ln-ozd" style="--sx:2;--sy:0;left:' + (L.W * 0.62) + 'px;top:' + (L.y1 - 4 * L.sp) + 'px;--s:' + L.sp + 'px"></i>' +
+      '<i class="ln-ozd hang" style="--sx:1;--sy:0;left:' + (L.W * 0.86) + 'px;top:' + (L.y1 - 3 * L.sp) + 'px;--s:' + L.sp + 'px"></i>';
+    $('#lnRopes').innerHTML = ropes;
+    let h = '';
+    if (G.lv === 1) G.order.forEach(n => { const y = slotY(L, n), tx = px + L.sp * 0.5; h += '<g class="ln-tag"><rect x="' + tx + '" y="' + (y - 10) + '" width="22" height="20" rx="5" fill="' + ch(n).color + '"/><text x="' + (tx + 11) + '" y="' + (y + 5) + '" text-anchor="middle">' + n + '</text></g>'; });
     svg.setAttribute('viewBox', '0 0 ' + L.W + ' ' + L.H); svg.innerHTML = h;
     const c = $('#lnChair'); c.style.setProperty('--sp', L.sp + 'px');
-    const u = $('#lnU'); u.style.setProperty('--sp', L.sp + 'px'); u.style.left = L.fx + 'px'; u.style.top = (L.y1 - 0.06 * L.sp) + 'px';
+    const u = $('#lnU'); u.style.setProperty('--sp', L.sp + 'px'); u.style.left = L.fx + 'px'; u.style.top = L.y1 + 'px';
     if (G.fy == null) G.fy = slotY(L, G.slot);
     if (G.col) lnBuildGate();
   }
@@ -693,47 +692,23 @@ const MG = (() => {
   function lnPassenger(reveal) {
     const seat = $('#lnChair .lnc-seat'); if (!seat) return;
     const n = G.queue[Math.min(G.wave, G.total - 1)], c = ch(n);
-    const who = G.lv <= 2 || reveal ? img(n, reveal ? 'skacze' : 'stoi') + (G.lv === 1 || reveal ? '<span class="nl" style="background:' + c.color + '">' + n + '</span>' : '')
-      : '<i class="ln-head" style="background:' + c.color + '"></i>';
-    seat.innerHTML = chairBack('#f59e0b') + '<div class="lnc-who">' + who + '</div>' + chairFront('#f59e0b');
+    const withAnimal = G.lv <= 2 || reveal;
+    seat.innerHTML = '<img src="ui/kolejka/siedzisko-' + (withAnimal ? n : '0') + '.webp" alt="">' +
+      (withAnimal ? (G.lv === 1 || reveal ? '<span class="nl" style="background:' + c.color + '">' + n + '</span>' : '') : '<i class="ln-head" style="background:' + c.color + '"></i>');
   }
   /* brama: od góry zaśnieżone sople aż do luki, od dołu choinki — wolne jest tylko miejsce pasażera */
   function lnBuildGate() {
     const L = G.L, col = G.col, gy = slotY(L, col.gap), gh = L.sp * 0.62;
     const w = L.sp * 2.3, topEnd = gy - gh, botStart = gy + gh;
-    let h = '<svg class="ln-gate" width="' + w + '" height="' + L.H + '" viewBox="0 0 ' + w + ' ' + L.H + '" style="left:' + (-w / 2) + 'px">' +
-      '<defs><linearGradient id="ice" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#dff1ff"/><stop offset="1" stop-color="#a7d6f7"/></linearGradient>' +
-      '<linearGradient id="ice2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cfe8fb"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="#b9def8"/></linearGradient></defs>';
-    let seed = col.gap.charCodeAt(0) * 7 + G.wave * 13; const rr = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
-    if (topEnd > 4) {
-      // tylna warstwa: krótsze sople; przednia: długie sople sięgające aż do luki
-      for (let layer = 0; layer < 2; layer++) {
-        const n = layer ? 7 : 9;
-        for (let k = 0; k < n; k++) {
-          const cx = (k + 0.5) * w / n + (layer ? 0 : w / n / 2) - (layer ? 0 : w / n / 2), hw = w / n * (layer ? 0.62 : 0.55);
-          const len = layer ? topEnd * (k % 3 === 1 ? 1 : 0.78 + 0.2 * rr()) : topEnd * (0.55 + 0.3 * rr());
-          h += '<path d="M' + (cx - hw) + ' -2 Q' + (cx - hw * 0.4) + ' ' + (len * 0.6) + ' ' + cx + ' ' + len + ' Q' + (cx + hw * 0.4) + ' ' + (len * 0.6) + ' ' + (cx + hw) + ' -2 Z" fill="url(#' + (layer ? 'ice2' : 'ice') + ')" stroke="#bfe0f7" stroke-width="1" opacity="' + (layer ? 1 : 0.8) + '"/>';
-        }
-      }
-      // czapy śniegu na linach i grube zaspy u góry
-      for (let i = 0; i < 5; i++) { const y = L.y1 - i * L.sp; if (y < topEnd + L.sp * 0.1) h += '<path d="M' + (-w * 0.05) + ' ' + (y + 3) + ' Q' + (w * 0.15) + ' ' + (y - L.sp * 0.32) + ' ' + (w * 0.42) + ' ' + (y - L.sp * 0.22) + ' Q' + (w * 0.7) + ' ' + (y - L.sp * 0.4) + ' ' + (w * 1.05) + ' ' + (y + 3) + ' Z" fill="#ffffff" stroke="#dbeafe" stroke-width="1.5"/>'; }
-      h += '<ellipse cx="' + w / 2 + '" cy="0" rx="' + w * 0.62 + '" ry="' + L.sp * 0.35 + '" fill="#ffffff"/>';
+    let h = '<div class="ln-gate" style="left:' + (-w / 2) + 'px;width:' + w + 'px;height:' + L.H + 'px">';
+    if (topEnd > 4) h += '<img class="g-ice" src="ui/kolejka/sople.webp" alt="" style="height:' + (topEnd + L.sp * 0.08) + 'px">';
+    if (botStart < L.H - 4) {
+      const tree = (cx, top, hMax, cls) => { const hh = Math.max(L.sp * 0.8, L.H - top + L.sp * 0.25), tw = Math.min(hh * 0.678, hMax);
+        return '<img class="g-tree ' + cls + '" src="ui/kolejka/choinka.webp" alt="" style="left:' + (cx - tw / 2) + 'px;top:' + top + 'px;width:' + tw + 'px;height:' + hh + 'px">'; };
+      h += tree(w * 0.12, botStart + L.sp * 0.7, w * 0.55, 'back') + tree(w * 0.9, botStart + L.sp * 0.45, w * 0.55, 'back') + tree(w / 2, botStart, w * 1.05, '');
     }
-    if (botStart < L.H - 4) {                         // trzy choinki: środkowa sięga aż pod lukę, boczne niższe
-      const tree = (cx, topY, maxHw, dark) => {
-        const tiers = Math.max(1, Math.ceil((L.H - topY) / (L.sp * 0.7)));
-        let t2 = '<rect x="' + (cx - L.sp * 0.12) + '" y="' + (topY + L.sp * 0.5) + '" width="' + (L.sp * 0.24) + '" height="' + L.H + '" fill="#7c5a3a"/>';
-        for (let t = tiers - 1; t >= 0; t--) {
-          const y0 = topY + t * L.sp * 0.7, hw = Math.min(maxHw, L.sp * (0.4 + t * 0.24));
-          t2 += '<path d="M' + cx + ' ' + y0 + ' L' + (cx + hw) + ' ' + (y0 + L.sp * 0.9) + ' Q' + cx + ' ' + (y0 + L.sp * 1.02) + ' ' + (cx - hw) + ' ' + (y0 + L.sp * 0.9) + ' Z" fill="' + (dark ? (t % 2 ? '#276749' : '#2f855a') : (t % 2 ? '#2f855a' : '#38a169')) + '"/>' +
-            '<path d="M' + cx + ' ' + y0 + ' L' + (cx + hw * 0.42) + ' ' + (y0 + L.sp * 0.38) + ' Q' + cx + ' ' + (y0 + L.sp * 0.46) + ' ' + (cx - hw * 0.42) + ' ' + (y0 + L.sp * 0.38) + ' Z" fill="#ffffff" opacity=".92"/>';
-        }
-        return t2;
-      };
-      h += tree(w * 0.18, botStart + L.sp * 0.9, w * 0.3, true) + tree(w * 0.84, botStart + L.sp * 0.6, w * 0.3, true) + tree(w / 2, botStart, w * 0.5, false);
-    }
-    h += '</svg>';
-    if (col.gap === 'C') h += '<div class="ln-uwrap on still" style="--sp:' + L.sp + 'px;left:0;top:' + (L.y1 - 0.06 * L.sp) + 'px">' + LN_U + '</div>';   // dodana linia w luce C
+    h += '</div>';
+    if (col.gap === 'C') h += '<div class="ln-uwrap on still" style="--sp:' + L.sp + 'px;left:0;top:' + L.y1 + 'px">' + LN_U + '</div>';   // dodana linia w luce C
     $('#lnCol').innerHTML = h;
   }
   function lnSpawn() {
@@ -799,7 +774,7 @@ const MG = (() => {
      po kolei: od lewej C, D, E… Za drugim razem od końca (od lewej najwyższy). Gdy wszystkie siedzą, każde śpiewa swoją
      nutkę i wyciąg rusza. Klawisz pianina wsadza dane zwierzątko na pierwsze wolne krzesełko (dla grających na pianinie). */
   function startChairs(s) {
-    stage.innerHTML = '<div class="mg-scene chair-scene"><svg class="ch-svg" id="chSvg"></svg><div class="ch-plat" id="chPlat"><i></i></div>' +
+    stage.innerHTML = '<div class="mg-scene chair-scene"><div class="ch-ropes" id="chRopes"></div><svg class="ch-svg" id="chSvg"></svg><div class="ch-plat" id="chPlat"><i></i></div>' +
       '<div class="ch-chairs" id="chC"></div><div class="ch-queue" id="chQ"></div><div class="ch-sign" id="chSign"></div><div class="mg-score" id="chScore"></div></div>';
     const up = G.notes.slice();
     Object.assign(G, { kind: 'chairs', rounds: [up, up.slice().reverse()], round: 0, seats: [], queue: [], err: 0, seated: 0, total: up.length * 2, busy: false, hints: {} });
@@ -812,11 +787,11 @@ const MG = (() => {
     const g = geo(), W = g.W, H = g.H, N = G.notes.length, m = 10, top = 62;
     const rows = N > 5 && W < 640 ? 2 : 1, per = Math.ceil(N / rows), slot = (W - 2 * m) / per;
     const qs0 = Math.min(H * 0.17, (W - 2 * m) / N * 1.1);
-    const cw = Math.max(34, Math.min(slot * 0.9, (H - top - qs0 - 60) / (rows * 1.9)));
-    const qs = Math.min(qs0, cw * 1.1), rowH = cw * 1.8 + 12;
+    const cw = Math.max(34, Math.min(slot * 0.9, (H - top - qs0 - 60) / (rows * 2.15)));
+    const qs = Math.min(qs0, cw * 1.1), rowH = cw * 2.1 + 10;
     const rope = r => top + r * rowH;
     const at = i => { const r = Math.floor(i / per), c = i % per, cnt = r < rows - 1 ? per : N - per * (rows - 1); return { r, x: (W - cnt * slot) / 2 + (c + 0.5) * slot, y: rope(r) }; };
-    const plat = rope(rows - 1) + cw * 1.8 + 8;
+    const plat = rope(rows - 1) + cw * 1.95 + 6;
     return { W, H, N, m, rows, per, slot, cw, qs, rope, at, plat, feet: plat + qs + 16 };
   }
   function chairsLayout(force) {
@@ -825,8 +800,9 @@ const MG = (() => {
     const C = G.C = chGeo();
     svg.setAttribute('viewBox', '0 0 ' + C.W + ' ' + C.H);
     let h = '';
-    for (let r = 0; r < C.rows; r++) { const y = C.rope(r), d = 'M0 ' + (y + 4) + ' L' + C.W + ' ' + (y - 4); h += '<path d="' + d + '" class="rope"/><path d="' + d + '" class="rope-hi"/>'; }
-    svg.innerHTML = h;
+    svg.innerHTML = '';
+    for (let r = 0; r < C.rows; r++) h += '<i class="ch-rope" style="top:' + (C.rope(r) - C.cw * 0.1) + 'px;height:' + (C.cw * 0.2) + 'px"></i>';
+    $('#chRopes').innerHTML = h;
     const pl = $('#chPlat'); pl.style.top = C.plat + 'px'; pl.style.height = (C.feet - C.plat + 22) + 'px'; pl.style.bottom = 'auto'; pl.style.width = '100%';
     $('#chC').style.setProperty('--cw', C.cw + 'px'); $('#chQ').style.setProperty('--qs', C.qs + 'px');
     chairsDraw(); chairsQueue();
@@ -843,8 +819,8 @@ const MG = (() => {
   }
   function chairsDraw(arrive) {
     const C = G.C, box = $('#chC'); if (!C || !box) return;
-    box.innerHTML = G.seats.map((n, i) => { const a = C.at(i); return '<div class="kchair' + (arrive ? ' arrive' : '') + '" data-i="' + i + '" style="left:' + (a.x - C.cw / 2) + 'px;top:' + a.y + 'px;animation-delay:' + (i * 0.08) + 's">' +
-      chairBack(SEAT_COL[i % SEAT_COL.length]) + '<div class="kc-ride">' + (n ? img(n) : G.hints[i] ? '<span class="kc-hint">' + G.rounds[G.round][i] + '</span>' : '') + '</div>' + chairFront(SEAT_COL[i % SEAT_COL.length]) + '</div>'; }).join('');
+    box.innerHTML = G.seats.map((n, i) => { const a = C.at(i); return '<div class="kchair' + (arrive ? ' arrive' : '') + '" data-i="' + i + '" style="left:' + (a.x - C.cw / 2) + 'px;top:' + (a.y - C.cw * 0.152) + 'px;animation-delay:' + (i * 0.08) + 's">' +
+      '<img src="ui/kolejka/krzeslo-' + (n || '0') + '.webp" alt="">' + (!n && G.hints[i] ? '<span class="kc-hint">' + G.rounds[G.round][i] + '</span>' : '') + '</div>'; }).join('');
   }
   function chairsQueue() {
     const C = G.C, q = $('#chQ'); if (!C || !q) return;
@@ -868,7 +844,7 @@ const MG = (() => {
   }
   function chChairAt(x, y) {
     const C = G.C; let best = -1, bd = 1e9;
-    for (let i = 0; i < C.N; i++) { if (G.seats[i]) continue; const a = C.at(i), cy = a.y + C.cw * 1.25, dx = Math.abs(x - a.x), dy = Math.abs(y - cy);
+    for (let i = 0; i < C.N; i++) { if (G.seats[i]) continue; const a = C.at(i), cy = a.y + C.cw * 1.45, dx = Math.abs(x - a.x), dy = Math.abs(y - cy);
       if (dx < C.slot * 0.55 && dy < C.cw * 0.95 && dx + dy < bd) { bd = dx + dy; best = i; } }
     return best;
   }
@@ -895,7 +871,7 @@ const MG = (() => {
     SqAudio.note(n, 0.9, 0, 0.32);
     popText(C.at(i).x, C.at(i).y + C.cw * 0.4, rnd(['Hop!', 'Super!', 'Siedzi!']), 'good');
     chairsDraw(); chairsQueue(); chairsScore();
-    const c = $('#chC .kchair[data-i="' + i + '"]'); if (c) { c.classList.add('sit'); const im = c.querySelector('.kc-ride img'); setPose(im, n, 'skacze', 700); }
+    const c = $('#chC .kchair[data-i="' + i + '"]'); if (c) c.classList.add('sit');
     if (G.seats.every(Boolean)) chairsGo();
   }
   function chairsGo() {
