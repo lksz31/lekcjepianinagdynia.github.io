@@ -547,3 +547,63 @@ const SqInst = (() => {
   api.PROG = ['C', 'Am', 'F', 'G', 'C', 'Em', 'Dm', 'G'];
   return api;
 })();
+
+/* Muzyka kolejki „9D”: miękki syntezator — ciepły pad i kryształkowe arpeggio, które powoli wędrują
+   między lewym a prawym uchem (dwa panoramery sterowane wolnymi LFO w przeciwnych fazach) + delikatne echo. */
+const SqMusic9 = (() => {
+  const PROG = [['C', 'E', 'G', 'H'], ['A', 'C', 'E', 'G'], ['F', 'A', 'C', 'E'], ['G', 'H', 'D', 'F']];
+  const BEAT = 60 / 92;
+  let timer = null, nextT = 0, step = 0, bus = null, padBus = null, arpBus = null, lfos = [], on = false;
+  const api = {};
+  const fr = (n, oct) => SqAudio.FREQ[n] * Math.pow(2, oct - 4);
+  function pad(c, notes, t, dur) {
+    notes.forEach((n, i) => [-7, 7].forEach(det => {
+      const o = c.createOscillator(); o.type = 'sawtooth'; o.frequency.value = fr(n, i ? 4 : 3); o.detune.value = det;
+      const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.setValueAtTime(380, t); lp.frequency.linearRampToValueAtTime(900, t + dur * 0.5); lp.frequency.linearRampToValueAtTime(420, t + dur); lp.Q.value = 0.6;
+      const g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.012, t + 1.4); g.gain.setValueAtTime(0.012, t + dur - 1.2); g.gain.linearRampToValueAtTime(0.0001, t + dur + 0.6);
+      o.connect(lp); lp.connect(g); g.connect(padBus); o.start(t); o.stop(t + dur + 0.7);
+    }));
+  }
+  function bell(c, f, t, vol) {
+    const o = c.createOscillator(); o.type = 'sine'; o.frequency.value = f;
+    const o2 = c.createOscillator(); o2.type = 'triangle'; o2.frequency.value = f * 2.001;
+    const g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0003, t + 1.8);
+    const g2 = c.createGain(); g2.gain.value = 0.25; o.connect(g); o2.connect(g2); g2.connect(g); g.connect(arpBus);
+    o.start(t); o2.start(t); o.stop(t + 1.9); o2.stop(t + 1.9);
+  }
+  function schedule() {
+    const c = SqAudio.ac(); if (!c || !on) return;
+    while (nextT < c.currentTime + 0.7) {
+      const bar = Math.floor(step / 8), ch = PROG[bar % 4];
+      if (step % 16 === 0) pad(c, ch.slice(0, 3), nextT, BEAT * 16);
+      const pat = [0, 1, 2, 3, 2, 1, 2, 3], n = ch[pat[step % 8]];
+      bell(c, fr(n, step % 8 === 3 ? 6 : 5), nextT, step % 2 ? 0.018 : 0.026);
+      if (step % 8 === 0) bell(c, fr(ch[0], 3), nextT, 0.035);
+      nextT += BEAT / 2; step++;
+    }
+  }
+  api.playing = () => on;
+  api.play = () => {
+    if (on || !SqAudio.enabled || SqAudio.quiet) return;
+    const c = SqAudio.ac(); if (!c) return;
+    bus = c.createGain(); bus.gain.setValueAtTime(0.0001, c.currentTime); bus.gain.linearRampToValueAtTime(1, c.currentTime + 2.5); bus.connect(c.destination);
+    const mk = (rate, depth) => {                                   // panorama wędrująca L↔P
+      const p = c.createStereoPanner(), l = c.createOscillator(), lg = c.createGain();
+      l.frequency.value = rate; lg.gain.value = depth; l.connect(lg); lg.connect(p.pan); l.start(); lfos.push(l);
+      p.connect(bus); return p;
+    };
+    padBus = c.createGain(); padBus.connect(mk(0.07, -0.75));
+    arpBus = c.createGain(); const arpPan = mk(0.13, 0.95); arpBus.connect(arpPan);
+    const dl = c.createDelay(1); dl.delayTime.value = BEAT * 0.75; const fb = c.createGain(); fb.gain.value = 0.32;
+    const dPan = mk(0.11, -0.9); arpBus.connect(dl); dl.connect(fb); fb.connect(dl); fb.connect(dPan);   // echo po przeciwnej stronie
+    nextT = c.currentTime + 0.2; step = 0; on = true;
+    schedule(); timer = setInterval(schedule, 150);
+  };
+  api.stop = () => {
+    if (!on) return; on = false; clearInterval(timer);
+    const c = SqAudio.ac(), b = bus, ls = lfos; lfos = [];
+    if (c && b) { b.gain.cancelScheduledValues(c.currentTime); b.gain.setValueAtTime(b.gain.value, c.currentTime); b.gain.linearRampToValueAtTime(0.0001, c.currentTime + 0.8);
+      setTimeout(() => { b.disconnect(); ls.forEach(l => { try { l.stop(); } catch (_) {} }); }, 1000); }
+  };
+  return api;
+})();

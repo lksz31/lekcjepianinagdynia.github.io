@@ -113,8 +113,10 @@ function chordFor(notes, prev) {
 }
 function updateMusic() {
   const silent = document.hidden || SqAudio.quiet || !SqAudio.enabled || ST.set.music === false;
+  const ride = G && (G.kind === 'chairs' || G.kind === 'lines');
   if (silent || (G && (G.useMic || G.done || G.kind !== 'fly'))) SqMusic.stop();
   else SqMusic.play();
+  if (typeof SqMusic9 !== 'undefined') { if (!silent && ride && !G.useMic && !G.done) SqMusic9.play(); else SqMusic9.stop(); }   // kolejka: miękki syntezator 9D
   if (G && G.kind === 'strip' && !G.done && !G.useMic && !silent && !G.chordOn) { G.chordOn = true; stripChord(); } else if (!G || G.useMic || silent) SqChords.stop();
 }
 function stripChord() {
@@ -520,7 +522,7 @@ function startPlay(i, useMic) {
 function stopPlay() {
   cancelAnimationFrame(rafId);
   if (G) G.done = true;
-  SqMic.stop(); SqAudio.quiet = false; stopTalk(); SqChords.stop(); SqInst.padStop(0.4);
+  SqMic.stop(); SqAudio.quiet = false; stopTalk(); SqChords.stop(); SqInst.padStop(0.4); if (typeof SqMusic9 !== 'undefined') SqMusic9.stop();
   $('#micBox').classList.add('hidden'); $('#btnMic').classList.remove('on');
   clearBubbles();
   G = null;
@@ -1041,7 +1043,7 @@ function finishStation(stars, stats) {
   G.done = true;
   cancelAnimationFrame(rafId);
   SqMic.stop(); SqAudio.quiet = false;
-  SqMusic.stop(); if (G.kind === 'strip' && !G.useMic) SqChords.resolve(); else SqChords.stop(); SqInst.padStop(1.2);
+  SqMusic.stop(); if (typeof SqMusic9 !== 'undefined') SqMusic9.stop(); if (G.kind === 'strip' && !G.useMic) SqChords.resolve(); else SqChords.stop(); SqInst.padStop(1.2);
   $('#micBox').classList.add('hidden'); $('#btnMic').classList.remove('on');
   if (!s.practice) { const prev = ST.stars[s.id] || 0; if (stars > prev) ST.stars[s.id] = stars; }
   save();

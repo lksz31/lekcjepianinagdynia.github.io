@@ -46,7 +46,7 @@ if (R) {
     ['Ł1', twice('l1')], ['P2', ['p2a', 'p2b', 'p2c', 'p2d'].map(pn)],
     ['Ł2', twice('l2')], ['P3', ['p3a', 'p3b', 'p3c', 'p3d'].map(pn)],
     ['Ł3', twice('l3')], ['P4', ['p4a', 'p4b', 'p4c', 'p4a'].map(pn)],
-  ].map(([name, pano]) => ({ name, pano, h: W / (PANO_ASP * pano.length) * 1.12 }));   // wysokość z proporcji — nic nie jest rozciągnięte
+  ].map(([name, pano]) => ({ name, pano, h: W / (PANO_ASP * pano.length) * 1.12 * (name[0] === 'P' ? 1.32 : 1.12) }));   // piętra wyższe: kolejne okrążenia ścieżki są dalej od siebie   // wysokość z proporcji — nic nie jest rozciągnięte
   let y = -TIERS[0].h;
   TIERS.forEach(T => { T.y0 = y; y += T.h; });
   const TOP = y; YC = TOP - 5;
@@ -371,7 +371,7 @@ if (R) {
       m.center.set(0.5, 0.12); m.scale.set(h * ASP[n] * (o.wide || 1), h, 1);
       m.position.set(x, yy, zOf(x, yy) + (o.out || 0.3));
       m.userData = Object.assign({ bx: x, by: yy, t, n, ci: 3, h, ph: Math.random() * 6.28, deco: true }, o);
-      m.renderOrder = o.glow ? 33 : 26; M.add(m); views.push(m); return m;
+      m.renderOrder = o.glow ? 33 : o.gate ? 31 : 26; if (o.gate) m.material.depthTest = false; M.add(m); views.push(m); return m;   // chmurka-bramka zasłania kropki ścieżki
     });
   }
   const besidePath = (yy, dy, dx = 0) => [pathX(yy) + dx, yy + dy];
@@ -595,7 +595,22 @@ if (R) {
     views.forEach(m => { const u = m.userData; if (u.gate) { u.bx = CLOUD.x; u.by = CLOUD.y; } });
     if (storm.rain) [storm.rain, storm.bolt].forEach(o => { o.userData.bx = CLOUD.x; o.userData.by = CLOUD.y + 2.9 * 0.32; });
   }
+  /* chmurki bliżej gracza (przed górą), nad i pod ścieżką — nie zasłaniają kółek */
+  const nearClouds = [];
+  function nearCloudsBuild() {
+    for (let i = 0; i < 18; i++) {
+      const u = (i + Math.random() * 0.6) / 18, yy = PY0 + (PY1 - PY0) * u, side = i % 2 ? 1 : -1;
+      const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: clouds[i % 4], transparent: true, depthWrite: false, depthTest: false, opacity: 0.82 }));
+      const w = rnd(3.2, 5.2); m.scale.set(w, w / 2, 1); m.renderOrder = 36; M.add(m);
+      nearClouds.push({ m, x: pathX(yy) + rnd(-6, 6), y: yy + side * rnd(2.4, 3.4), sp: rnd(0.15, 0.4) * (Math.random() < 0.5 ? -1 : 1), ph: Math.random() * 6 });
+    }
+  }
+  function nearCloudsStep(now, dt) {
+    nearClouds.forEach(c => { c.x += c.sp * dt; const x = wrapTo(c.x, camX);
+      c.m.visible = !far; c.m.position.set(x, c.y + Math.sin(now / 2400 + c.ph) * 0.15, zOf(x, c.y) + 3.2); });
+  }
   function storyObjects() {
+    nearCloudsBuild();
     // Chmurka-Mruczka na przejściu Polanka → Staw: smutna, dopóki 1. rozdział nie jest ukończony, potem wesoła
     // Chmurka-Mruczka zagradza ścieżkę w 1. rozdziale (w dużej przerwie między dwoma zadankami, bez kółka).
     // Burzowa stoi na drodze, kibic zatrzymuje się przed nią; po ukończeniu zadanka przed nią rozpogadza się i odsuwa na bok.
@@ -797,7 +812,7 @@ if (R) {
       for (let it = 0; it < 3; it++) for (let c = 1; c < pts.length - 1; c++) pts[c].y = (pts[c - 1].y + 2 * pts[c].y + pts[c + 1].y) / 4;   // wygładzenie
       const cum = [0]; for (let c = 1; c < pts.length; c++) cum.push(cum[c - 1] + Math.hypot(pts[c].x - pts[c - 1].x, pts[c].y - pts[c - 1].y));
       const R = { pts, cum, L: cum[cum.length - 1] }; routes[ci] = R;
-      const gk = ci === 0 ? list.findIndex(s => s.label === '6') : -1, GAP = 2.4, tot = list.length + (gk >= 0 ? GAP : 0);   // za zadankiem 6 stoi chmurka
+      const gk = ci === 0 ? list.findIndex(s => s.label === '6') : -1, GAP = 4.2, tot = list.length + (gk >= 0 ? GAP : 0);   // za zadankiem 6 stoi chmurka
       list.forEach((s, k) => { const sl = R.L * (k + 0.5 + (gk >= 0 && k > gk ? GAP : 0)) / tot, q = routeAt(R, sl); pos.push({ s, x: q.x, yy: q.y, ci, sl }); });
       if (gk >= 0) { const q = routeAt(R, R.L * (gk + 1 + GAP / 2) / tot), was = CLOUD.open, first = !CLOUD.k++;
         CLOUD.px = q.x; CLOUD.py = q.y; CLOUD.open = list[gk].state === 'done';
@@ -912,7 +927,7 @@ if (R) {
         const front = o => Math.abs((o.matrix.elements[12] - camX) / BU.uRC.value) < 1.25;
         marks.forEach(m => { m.visible = !far && front(m); }); dots.forEach(d => { d.visible = !far && front(d); });
       }
-      birdStep(now, pulse || pending); cloudStep(dt); stormStep(now); fliesStep(now); armsStep(now); riverStep(now, dt); hillsStep();
+      birdStep(now, pulse || pending); cloudStep(dt); nearCloudsStep(now, dt); stormStep(now); fliesStep(now); armsStep(now); riverStep(now, dt); hillsStep();
       lifts.forEach(L2 => {
         L2.g.position.x = wrapTo(L2.bx, camX) - L2.bx; L2.g.visible = !far;
         if (!L2.wag) return;
@@ -974,7 +989,7 @@ if (R) {
       const w = new THREE.Vector3().setFromMatrixPosition(kib.matrixWorld), v = bendJS(w.x, w.y, w.z).project(cam), r = cv.getBoundingClientRect();
       return { x: r.left + (v.x + 1) / 2 * r.width, y: r.top + (1 - v.y) / 2 * r.height - 40 };
     },
-    debug: { pan: u => { autoPan = false; camU = u; vel = 0; }, marks: () => marks.length,
+    debug: { pan: u => { autoPan = false; camU = u; vel = 0; }, marks: () => marks.length, cloud: () => ({ ...CLOUD, mk: marks.slice(6, 9).map(m => [m.userData.x.toFixed(1), m.userData.yy.toFixed(1)]) }),
       routeImg(ci, tn) {                                 // podgląd trasy na płaskiej panoramie piętra (do sprawdzania)
         const T = TIERS.find(t => t.name === tn), P = T.pix, H = T.h + P.ov, c = document.createElement('canvas'); c.width = P.w; c.height = P.h;
         const x = c.getContext('2d'), im = x.createImageData(P.w, P.h); im.data.set(P.d); x.putImageData(im, 0, 0);
