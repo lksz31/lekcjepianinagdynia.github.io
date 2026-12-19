@@ -129,7 +129,7 @@ function stripChord() {
    więc numeracja i postęp zwykłych zadanek się nie zmieniają. */
 const STATIONS = [];
 SQ_CHAPTERS.forEach((c, ci) => { let si = 0; c.stations.forEach(s => {
-  const id = s.game ? (ci + 1) + '-' + s.game : (ci + 1) + '-' + (++si);
+  const id = s.game ? (ci + 1) + '-' + s.game + (s.lvl || '') : (ci + 1) + '-' + (++si);
   STATIONS.push(Object.assign({ ch: ci, si: si, id, idx: STATIONS.length }, s));
 }); });
 /* ══ Mapa przygody: zadanka jako kółka na kamieniach ścieżki ══ */
@@ -160,7 +160,7 @@ function renderMap(kc, cur) {
         return { idx: s.idx, ch: s.ch, stars: un ? stars : 0, state: !un ? 'lock' : s.idx === cur ? 'cur' : stars ? 'done' : 'open',
           label: s.game ? SQ_GAMES[s.game].icon : s.fly ? SQ_FLY_LEVELS[s.fly].icon : String(s.ex) };
       }),
-      extra: Object.keys(SQ_GAMES).filter(g => g !== 'paletka').map(g => ({ key: g, label: SQ_GAMES[g].icon, title: SQ_GAMES[g].title + ' — trening' })),
+      extra: ['pong', 'skakanka'].map(g => ({ key: g, label: SQ_GAMES[g].icon, title: SQ_GAMES[g].title + ' — trening' })),
       onExtra: g => { SqAudio.pop(); openStation(practiceStation(g)); },
       onPick: (i, x, y) => {
         const a = document.createElement('div'); a.style.cssText = 'position:fixed;left:' + x + 'px;top:' + (y - 20) + 'px;width:1px;height:1px';
@@ -209,7 +209,7 @@ function practiceStation(game) {
   const ch = notes.length >= 7 ? 2 : notes.length >= 5 ? 1 : 0;
   return { practice: true, game, notes, ch, id: 'trening-' + game + '-' + notes.length, idx: -1 };
 }
-function stTitle(s) { if (s.practice) return SQ_GAMES[s.game].title + ' — trening'; return s.game ? SQ_GAMES[s.game].title + (s.game === 'paletka' ? ': ' + SQ_EX[s.ex - 1].title : '') : s.fly ? SQ_FLY_LEVELS[s.fly].title : SQ_EX[s.ex - 1].title; }
+function stTitle(s) { if (s.practice) return SQ_GAMES[s.game].title + ' — trening'; return s.game ? SQ_GAMES[s.game].title + (s.game === 'paletka' ? ': ' + SQ_EX[s.ex - 1].title : s.lvl && SQ_GAMES[s.game].names ? ' ' + s.lvl + ': ' + SQ_GAMES[s.game].names[s.lvl] : '') : s.fly ? SQ_FLY_LEVELS[s.fly].title : SQ_EX[s.ex - 1].title; }
 function prevCore(i) { for (let k = i - 1; k >= 0; k--) if (!STATIONS[k].game) return STATIONS[k]; return null; }
 function stUnlocked(i) { const p = prevCore(i); return ST.set.teacher || !p || (ST.stars[STATIONS[i].id] || 0) > 0 || (ST.stars[p.id] || 0) > 0; }
 function totalStars() { return Object.values(ST.stars).reduce((a, b) => a + b, 0); }
@@ -441,7 +441,7 @@ function openStation(i) {
   const s = typeof i === 'object' ? i : STATIONS[i], c = ch(hostOf(s));
   const isEx = !!s.ex && !s.game, ex = s.ex ? SQ_EX[s.ex - 1] : null, L = s.fly ? SQ_FLY_LEVELS[s.fly] : null;
   const rec = ST.records && ST.records[s.id];
-  const text = s.game ? SQ_GAMES[s.game].desc + (s.practice ? ' Grasz zwierzątkami: <b>' + s.notes.split('').join(' ') + '</b>.' : '') + (rec ? ' Twój rekord: <b>' + rec + '</b>.' : '') : isEx ? ex.instr : L.desc;
+  const text = s.game ? SQ_GAMES[s.game].desc + (s.lvl && SQ_GAMES[s.game].lv ? SQ_GAMES[s.game].lv[s.lvl] : '') + (s.practice ? ' Grasz zwierzątkami: <b>' + s.notes.split('').join(' ') + '</b>.' : '') + (rec ? ' Twój rekord: <b>' + rec + '</b>.' : '') : isEx ? ex.instr : L.desc;
   const tag = s.practice ? 'Trening · zawsze dostępny' : 'Rozdział ' + (s.ch + 1) + ' · ' + (s.game ? 'minigra' + (s.game === 'paletka' ? ' · melodia z kart nr ' + s.ex : '') : s.boss ? 'wielki finał' : isEx ? 'melodia z kart nr ' + s.ex : 'lecące zwierzątka');
   openOv('<div class="dlg"><div class="tag">' + tag + '</div><h2>' + esc(stTitle(s)) + '</h2>' + (isEx && ex.src ? '<div class="src">' + esc(ex.src) + '</div>' : '') +
     '<div class="portrait talk"><img src="' + c.img + '" alt=""></div>' +
@@ -466,7 +466,7 @@ function startPlay(i, useMic) {
   clearInterval(ambientTimer); clearBubbles();
   $('#home').classList.add('hidden'); $('#play').classList.remove('hidden');
   window.scrollTo(0, 0);
-  const notes = s.practice ? s.notes : s.ex ? ({ 1: 'CDE', 2: 'CDEFG', 3: 'CDEFGAH' })[SQ_EX[s.ex - 1].level] : SQ_CHAPTERS[s.ch].notes;
+  const notes = s.notes ? s.notes : s.ex ? ({ 1: 'CDE', 2: 'CDEFG', 3: 'CDEFGAH' })[SQ_EX[s.ex - 1].level] : SQ_CHAPTERS[s.ch].notes;
   const isGame = !!s.game;
   $('#playTitle').textContent = stTitle(s);
   $('#playSub').textContent = s.practice ? 'Trening · zwierzątka: ' + s.notes.split('').join(' ') : 'Rozdział ' + (s.ch + 1) + ': ' + SQ_CHAPTERS[s.ch].name + (s.boss ? ' · finał' : s.ex ? ' · karta nr ' + s.ex : '');

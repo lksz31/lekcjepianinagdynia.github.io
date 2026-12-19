@@ -4,7 +4,7 @@
    Mikrofon wykrywa dźwięk z lekkim opóźnieniem — dlatego jego naciśnięcia cofamy o MIC_LAG. */
 const MG = (() => {
   const MIC_LAG = 0.12;
-  const api = { kinds: ['pong', 'jump', 'pad'] };
+  const api = { kinds: ['pong', 'jump', 'pad', 'lines', 'chairs'] };
   const now = src => G.t - (src === 'mic' ? MIC_LAG : 0);
   const el = (cls, html, parent) => { const d = document.createElement('div'); d.className = cls; if (html) d.innerHTML = html; (parent || stage.firstChild).appendChild(d); return d; };
   const img = (k, pose) => '<img src="' + poseImg(k, pose || 'stoi') + '" alt="">';
@@ -32,12 +32,16 @@ const MG = (() => {
     G.t = 0; G.last = 0;
     if (s.game === 'pong') startPong(s);
     else if (s.game === 'skakanka') startJump(s);
+    else if (s.game === 'linie') startLines(s);
+    else if (s.game === 'krzeselka') startChairs(s);
     else startPad(s);
   };
   api.press = (n, src, set) => {
     if (!n) return;
     if (G.kind === 'pong') pongPress(n, src);
     else if (G.kind === 'jump') jumpPress(n, src);
+    else if (G.kind === 'lines') linesPress(n, src);
+    else if (G.kind === 'chairs') chairsPress(n, src);
     else padPress(n, src, set);
   };
 
@@ -579,6 +583,301 @@ const MG = (() => {
     const d = G.drops, miss = d + Math.floor(G.late / 2);   // spóźnione odbicia liczą się po połowie
     const stars = miss <= 1 ? 3 : miss <= 3 ? 2 : 1;
     finishStation(stars, 'Odbicia: <b>' + G.toks.length + '</b> · w rytm: ' + (G.toks.length - G.late) + ' · upadki piłeczki: ' + d);
+  }
+
+  /* ───────── LINIE ─────────
+     Pięć lin kolejki (sieć trakcyjna) to pięciolinia. Każde zwierzątko ma na niej swoje miejsce:
+     C — na dodanej linii pod spodem, D — pod pierwszą linią, E — na 1. linii, F — między 1. a 2., G — na 2. linii,
+     A — między 2. a 3., H — na 3. linii. Z prawej nadjeżdża kolumna wagoników-nutek: zajmują wszystkie miejsca
+     poza jednym. Lecące zwierzątko trzeba ustawić (klawiszem) dokładnie w tej luce, inaczej bęc w wagonik.
+     Poziomy coraz bardziej przypominają nuty: 1 — zwierzątko z literką i podpowiedź w luce, 2 — bez literek,
+     3 — leci kolorowa główka nuty, 4 — czarna główka nuty (trzeba odczytać miejsce na pięciolinii). */
+  const STEP = { C: -2, D: -1, E: 0, F: 1, G: 2, A: 3, H: 4 };
+  function startLines(s) {
+    const lv = s.lvl || (G.notes.length >= 7 ? 2 : 1);
+    stage.innerHTML = '<div class="mg-scene lines-scene"><svg class="ln-svg" id="lnSvg"></svg><div class="ln-col" id="lnCol"></div>' +
+      '<div class="ln-fly" id="lnFly"><i class="ln-ledger"></i><div class="ln-body"></div></div><div class="mg-score" id="lnScore"></div></div>';
+    buildKbd(G.notes, { icons: lv <= 2, letters: true });
+    Object.assign(G, { kind: 'lines', lv, total: lv === 1 ? 12 : 14, wave: 0, ok: 0, perfect: 0, crash: 0, fix: 0, col: null,
+      slot: null, fy: null, wait: 1.2, lastGap: null, old: [] });
+    linesLayout(true); linesScore();
+    loop(linesStep);
+  }
+  function lnGeo() {
+    // od miejsca czekania nad pięciolinią (y1 − 4,75 sp) po C na dodanej linii (y1 + sp) — wszystko musi się zmieścić
+    const g = geo(), sp = Math.max(24, Math.min(66, (g.H - 16) / 7.3));
+    return { W: g.W, H: g.H, sp, y1: g.H / 2 + 2.02 * sp, fx: Math.max(70, g.W * 0.2) };
+  }
+  /* slot null = zwierzątko jeszcze nieustawione: czeka nad liniami, nigdy na cudzym miejscu */
+  const slotY = (L, n) => n ? L.y1 - STEP[n] * L.sp / 2 : L.y1 - 4.75 * L.sp;
+  function linesLayout(force) {
+    const svg = $('#lnSvg'); if (!svg) return;
+    const L = lnGeo();
+    if (!force && G._lw === L.W && G._lh === L.H) return; G._lw = L.W; G._lh = L.H; G.L = L;
+    let h = '';
+    for (let i = 0; i < 5; i++) {
+      const y = (L.y1 - i * L.sp).toFixed(1);
+      h += '<line x1="0" y1="' + y + '" x2="' + L.W + '" y2="' + y + '" class="cab"/><line x1="0" y1="' + (y - 1.2) + '" x2="' + L.W + '" y2="' + (y - 1.2) + '" class="cab-hi"/>';
+    }
+    // słupy na końcach lin
+    [L.W * 0.035, L.W * 0.965].forEach(x => {
+      h += '<rect x="' + (x - 5) + '" y="' + (L.y1 - 4 * L.sp - 18) + '" width="10" height="' + (L.H - (L.y1 - 4 * L.sp - 18)) + '" rx="4" class="pole"/>' +
+        '<rect x="' + (x - 16) + '" y="' + (L.y1 - 4 * L.sp - 22) + '" width="32" height="9" rx="4" class="pole"/>';
+      for (let i = 0; i < 5; i++) h += '<circle cx="' + x + '" cy="' + (L.y1 - i * L.sp) + '" r="5" class="knob"/>';
+    });
+    svg.setAttribute('viewBox', '0 0 ' + L.W + ' ' + L.H); svg.innerHTML = h;
+    const fl = $('#lnFly');
+    fl.style.setProperty('--sp', L.sp + 'px'); $('#lnCol').style.setProperty('--sp', L.sp + 'px');
+    if (G.fy == null) G.fy = slotY(L, G.slot);
+    if (G.col) lnBuildCol();
+    lnFlyLook();
+  }
+  window.addEventListener('resize', () => { if (G && G.kind === 'lines') linesLayout(); });
+  function linesScore() { $('#lnScore').innerHTML = '🚡 <b>' + G.ok + '</b> / ' + G.total; prog(G.wave / G.total); }
+  /* wygląd lecącego: zależny od poziomu (zwierzątko → kolorowa główka → czarna główka) */
+  function lnFlyLook(reveal) {
+    const b = $('#lnFly .ln-body'); if (!b) return;
+    if (!G.col) { if (!reveal) b.innerHTML = ''; return; }
+    const n = G.col.gap, c = ch(n);
+    if (G.lv <= 2 || reveal) b.innerHTML = img(n, reveal ? 'skacze' : 'leci') + (G.lv === 1 || reveal ? '<span class="nl" style="background:' + c.color + '">' + n + '</span>' : '');
+    else b.innerHTML = '<i class="ln-head" style="background:' + (G.lv === 3 ? c.color : '#1e293b') + '"></i>';
+    $('#lnFly').classList.toggle('head', G.lv > 2 && !reveal);
+  }
+  function lnBuildCol() {
+    const L = G.L, col = G.col, box = $('#lnCol');
+    const k = L.sp / 150, w = 184 * k, hh = 160 * k, r = 69 * k;   // wagonik-nuta.webp: środek kulki (72, 91), promień 69; haczyk sięga liny powyżej
+    let h = '';
+    G.notes.forEach(n => {
+      const line = STEP[n] % 2 === 0, x = line ? 0 : r * 1.85, y = slotY(L, n);
+      if (n === 'C') h += '<i class="ln-led" style="left:' + (-r * 1.7) + 'px;top:' + y + 'px;width:' + (r * 3.4) + 'px"></i>';
+      if (n === col.gap) {
+        if (G.lv === 1) h += '<div class="ln-ghost" style="left:' + (x - r) + 'px;top:' + (y - r) + 'px;width:' + (2 * r) + 'px;height:' + (2 * r) + 'px;border-color:' + ch(n).color + '">' + n + '</div>';
+        return;
+      }
+      h += '<div class="ln-wag' + (line ? ' on' : ' hang') + '" data-n="' + n + '" style="left:' + (x - 72 * k) + 'px;top:' + (y - 91 * k) + 'px;width:' + w + 'px;height:' + hh + 'px">' +
+        '<img src="ui/wagonik-nuta.webp" alt="">' + (line ? '<i class="clamp l" style="left:' + (72 * k - r - 4) + 'px;top:' + (91 * k) + 'px"></i><i class="clamp r" style="left:' + (72 * k + r - 4) + 'px;top:' + (91 * k) + 'px"></i>' : '<i class="hook" style="left:' + (72 * k) + 'px;top:' + (91 * k - L.sp / 2 - 3) + 'px"></i>') + '</div>';
+    });
+    box.innerHTML = h;
+  }
+  function lnSpawn() {
+    G.slot = null;                                   // nowe zwierzątko startuje nad liniami
+    const pool = G.notes.filter(n => n !== G.lastGap);
+    const gap = rnd(pool.length ? pool : G.notes);
+    const L = G.L, f = G.wave / Math.max(1, G.total - 1);
+    const T = [0, [5.2, 3.8], [4.6, 3.4], [4.6, 3.4], [4.3, 3.1]][G.lv];
+    const dur = T[0] + (T[1] - T[0]) * f, x0 = L.W + L.sp;
+    G.col = { gap, x: x0, v: (x0 - L.fx) / dur, first: null, res: null, hold: 0 };
+    G.lastGap = gap;
+    lnBuildCol(); lnFlyLook();
+    $('#lnFly').classList.remove('bonk', 'pass');
+  }
+  function linesStep(dt) {
+    linesLayout();
+    const L = G.L, col = G.col, fl = $('#lnFly');
+    if (!col) {
+      G.wait -= dt;
+      if (G.wait <= 0) { if (G.wave >= G.total) return linesFinish(); lnSpawn(); }
+    } else {
+      if (col.hold > 0) { col.hold -= dt; if (col.hold <= 0 && col.res === 'crash') { G.slot = col.gap; hintKey(col.gap); } }
+      else col.x -= col.v * dt;
+      $('#lnCol').style.transform = 'translateX(' + col.x + 'px)';
+      if (!col.res && col.x <= L.fx + L.sp * 0.35) lnResolve();
+      if (col.retire && G.t > col.retire) {
+        // przejechana kolumna odjeżdża sama, a od razu szykujemy następną falę
+        const el = $('#lnCol'); el.removeAttribute('id');
+        G.old.push({ el, x: col.x, v: col.v * 1.5 });
+        const nc = document.createElement('div'); nc.className = 'ln-col'; nc.id = 'lnCol'; nc.style.setProperty('--sp', L.sp + 'px');
+        el.parentNode.insertBefore(nc, $('#lnFly'));
+        G.col = null; G.wave++; G.wait = 0.45; linesScore();
+      }
+    }
+    G.old = G.old.filter(o => { o.x -= o.v * dt; o.el.style.transform = 'translateX(' + o.x + 'px)'; if (o.x < -L.sp * 3) { o.el.remove(); return false; } return true; });
+    const ty = slotY(L, G.slot);
+    G.fy += (ty - G.fy) * Math.min(1, dt * 13);
+    fl.style.transform = 'translate(' + L.fx + 'px,' + G.fy + 'px)';
+    fl.classList.toggle('led', G.slot === 'C' && Math.abs(G.fy - ty) < L.sp * 0.3);
+    fl.classList.toggle('wait', !G.slot);
+  }
+  function lnResolve() {
+    const col = G.col, L = G.L, fl = $('#lnFly');
+    if (G.slot === col.gap) {
+      col.res = 'pass'; G.ok++; col.retire = G.t + 0.35;
+      const clean = col.first === col.gap;
+      if (clean) G.perfect++; else if (col.first) G.fix++;
+      SqAudio.note(col.gap, 0.9, 0, 0.3);
+      fl.classList.add('pass');
+      if (G.lv > 2) { lnFlyLook(true); setTimeout(() => { if (G && G.kind === 'lines') lnFlyLook(); }, 700); }
+      popText(L.fx + L.sp * 1.4, G.fy - L.sp, clean ? rnd(['Brawo!', 'Super!', 'Idealnie!']) : 'Udało się!', clean ? 'good' : 'ok');
+    } else {
+      col.res = 'crash'; G.crash++; col.hold = 0.75; col.retire = G.t + 1.5;
+      SqAudio.bump();
+      const w = G.slot && $('#lnCol .ln-wag[data-n="' + G.slot + '"]'); if (w) { w.classList.remove('hit'); void w.offsetWidth; w.classList.add('hit'); }
+      fl.classList.remove('bonk'); void fl.offsetWidth; fl.classList.add('bonk');
+      if (G.lv <= 2) setPose(fl.querySelector('img'), col.gap, 'ups', 700);
+      popText(L.fx + L.sp, G.fy + L.sp * (G.slot ? -1 : 1.2), (G.slot ? 'Bęc! ' : 'Nie zdążyło! ') + 'Miejsce ' + col.gap + ' jest tutaj', 'bad');
+    }
+    linesScore();
+  }
+  function linesPress(n, src) {
+    if (!G.notes.includes(n) || !G.L) return;
+    const col = G.col;
+    if (col && !col.res) { if (!col.first) col.first = n; if (n !== col.gap) flashKey(n, 'bad'); }
+    if (col && col.res === 'crash') return;          // po zderzeniu sami pokazujemy właściwe miejsce
+    G.slot = n;
+  }
+  function linesFinish() {
+    const err = G.crash + G.fix * 0.5;
+    const stars = err <= 1 ? 3 : err <= 3 ? 2 : err <= G.total / 2 ? 1 : 0;
+    finishStation(stars, 'Przeloty bez zderzenia: <b>' + (G.total - G.crash) + '</b> z ' + G.total + ' · od razu dobrze: ' + G.perfect +
+      '<br><small>C — dodana linia · E — 1. linia · G — 2. linia · H — 3. linia</small>');
+  }
+
+  /* ───────── KRZESEŁKA ─────────
+     Wsiadamy do kolejki krzesełkowej: każde krzesełko wisi osobno na linie (jak wyciąg narciarski) i jedzie
+     ciągle, nie zatrzymuje się. Zwierzątka czekają w kolejce na peronie, pomieszane. Trzeba je wsadzać
+     PO KOLEI — najpierw od C w górę, potem od końca (od H/G w dół) — naciskając klawisz tego, kto ma teraz wsiąść,
+     dokładnie wtedy, gdy krzesełko przejeżdża nad peronem (kółko się zamyka). */
+  const SEAT_COL = ['#ef4444', '#0ea5e9', '#f59e0b', '#10b981', '#a855f7', '#f97316', '#14b8a6'];
+  function startChairs(s) {
+    stage.innerHTML = '<div class="mg-scene chair-scene"><svg class="ch-svg" id="chSvg"></svg><div class="ch-plat" id="chPlat"><i></i></div>' +
+      '<div class="ch-spot" id="chSpot"></div><div class="ch-queue" id="chQ"></div><div class="ch-chairs" id="chC"></div>' +
+      '<div class="ch-sign" id="chSign"></div><div class="mg-score" id="chScore"></div></div>';
+    const up = G.notes.slice();
+    Object.assign(G, { kind: 'chairs', rounds: [up, up.slice().reverse()], round: 0, pos: 0, chairs: [], spawn: 0.4, made: 0,
+      P: G.notes.length >= 7 ? 2.25 : 2.6, seated: 0, total: up.length * 2, err: 0, perfect: 0, pause: 2.4, queue: [], end: 0 });
+    chairsLayout(true); chairsQueue(); chairsSign(); chairsScore();
+    loop(chairsStep);
+  }
+  function chGeo() {
+    const g = geo(), W = g.W, H = g.H;
+    const cw = Math.min(H * 0.2, W * 0.22), yA = H * 0.4;
+    const P0 = { x: -cw * 1.2, y: yA }, P1 = { x: W * 0.5, y: yA }, P2 = { x: W + cw * 1.5, y: -cw * 2.4 };
+    const l1 = P1.x - P0.x, l2 = Math.hypot(P2.x - P1.x, P2.y - P1.y);
+    const plat = yA + cw * 1.62, bx = W * 0.36;
+    return { W, H, cw, yA, P0, P1, P2, l1, len: l1 + l2, plat, bx, sB: bx - P0.x, v: Math.max(W * 0.3, cw * 1.7) / G.P };
+  }
+  function chAt(C, s) {
+    if (s <= C.l1) return { x: C.P0.x + s, y: C.yA };
+    const f = (s - C.l1) / (C.len - C.l1);
+    return { x: C.P1.x + (C.P2.x - C.P1.x) * f, y: C.P1.y + (C.P2.y - C.P1.y) * f };
+  }
+  function chairsLayout(force) {
+    const svg = $('#chSvg'); if (!svg) return;
+    const g = geo();
+    if (!force && G._cw === g.W && G._ch === g.H) return; G._cw = g.W; G._ch = g.H;
+    const C = G.C = chGeo();
+    svg.setAttribute('viewBox', '0 0 ' + C.W + ' ' + C.H);
+    const rope = 'M' + C.P0.x + ' ' + C.yA + ' L' + C.P1.x + ' ' + C.yA + ' L' + C.P2.x + ' ' + C.P2.y;
+    svg.innerHTML =
+      '<rect x="' + (C.P1.x - 7) + '" y="' + (C.yA - 6) + '" width="14" height="' + (C.H - C.yA) + '" rx="5" class="pole"/>' +
+      '<rect x="' + (C.P1.x - 26) + '" y="' + (C.yA - 12) + '" width="52" height="12" rx="5" class="pole"/>' +
+      '<circle cx="' + C.P1.x + '" cy="' + C.yA + '" r="10" class="wheel"/>' +
+      '<path d="' + rope + '" class="rope"/><path d="' + rope + '" class="rope-hi"/>';
+    const pl = $('#chPlat'); pl.style.top = C.plat + 'px'; pl.style.width = (C.bx + C.cw * 0.9) + 'px';
+    const sp = $('#chSpot'); sp.style.left = C.bx + 'px'; sp.style.top = C.plat + 'px'; sp.style.width = (C.cw * 1.1) + 'px';
+    $('#chC').style.setProperty('--cw', C.cw + 'px'); $('#chQ').style.setProperty('--cw', C.cw + 'px');
+    chairsQueue();
+  }
+  window.addEventListener('resize', () => { if (G && G.kind === 'chairs') chairsLayout(); });
+  function chairsScore() { $('#chScore').innerHTML = '🚡 <b>' + G.seated + '</b> / ' + G.total; prog(G.seated / G.total); }
+  function chairsSign() {
+    const seq = G.rounds[G.round];
+    $('#chSign').innerHTML = '<b>' + (G.round === 0 ? 'Po kolei w górę' : 'Teraz od końca') + '</b><span>' + seq[0] + ' → ' + seq[seq.length - 1] + '</span>';
+  }
+  function chairsQueue(fresh) {
+    const C = G.C, q = $('#chQ'); if (!C || !q) return;
+    if (fresh || !G.queue.length && G.pos === 0) { G.queue = G.rounds[G.round].slice(); for (let i = G.queue.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [G.queue[i], G.queue[j]] = [G.queue[j], G.queue[i]]; } }
+    const room = C.bx - C.cw * 0.7, n = G.queue.length, step = Math.min(C.cw * 0.95, room / Math.max(1, n));
+    q.innerHTML = G.queue.map((k, i) => {
+      const back = i % 2 === 1 && step < C.cw * 0.8;
+      return '<div class="ch-wait' + (back ? ' back' : '') + '" data-n="' + k + '" style="left:' + (C.cw * 0.15 + i * step) + 'px;top:' + (C.plat - (back ? C.cw * 0.12 : 0)) + 'px">' + img(k) + '</div>';
+    }).join('');
+  }
+  function chairsStep(dt) {
+    chairsLayout();
+    const C = G.C, box = $('#chC');
+    const need = G.rounds[G.round] && G.rounds[G.round][G.pos];
+    if (G.pause > 0) {
+      G.pause -= dt;
+    } else if (need && G.queue.length) {
+      G.spawn -= dt;
+      if (G.spawn <= 0) {
+        G.spawn += G.P;
+        const d = document.createElement('div'); d.className = 'chair';
+        const c = SEAT_COL[G.made++ % SEAT_COL.length];
+        d.innerHTML = '<svg class="ch-back" viewBox="0 0 100 180"><rect x="42" y="-5" width="16" height="12" rx="3" fill="#334155"/><path d="M50 4 V118" stroke="#64748b" stroke-width="5" stroke-linecap="round"/>' +
+          '<path d="M50 60 H22 V150 M50 60 H78 V150" stroke="#94a3b8" stroke-width="4" fill="none" stroke-linecap="round"/>' +
+          '<rect x="20" y="92" width="60" height="52" rx="10" fill="' + c + '"/></svg><div class="ch-ride"></div>' +
+          '<svg class="ch-front" viewBox="0 0 100 180"><rect x="12" y="142" width="76" height="13" rx="6" fill="' + c + '" stroke="rgba(0,0,0,.18)" stroke-width="2"/>' +
+          '<path d="M16 118 H84" stroke="#475569" stroke-width="4" stroke-linecap="round"/><path d="M30 155 V170 H70 V155" stroke="#64748b" stroke-width="3" fill="none"/></svg><i class="ch-ring"></i>';
+        box.appendChild(d);
+        G.chairs.push({ s: 0, el: d, n: null, tried: false, gone: false });
+      }
+    }
+    const win = C.v * 0.5;
+    G.chairs.forEach(c => {
+      c.s += C.v * dt;
+      const p = chAt(C, c.s);
+      c.el.style.transform = 'translate(' + (p.x - C.cw / 2) + 'px,' + p.y + 'px)';
+      const dd = c.s - C.sB;
+      const ring = c.el.querySelector('.ch-ring');
+      if (!c.n && !c.tried && dd > -win * 2.2 && dd < win) { ring.style.opacity = 1; ring.style.transform = 'scale(' + (1 + Math.max(0, -dd) / win * 0.9) + ')'; }
+      else ring.style.opacity = 0;
+      if (!c.n && !c.tried && !c.gone && dd > win) {
+        c.gone = true;
+        if (G.queue.length && G.pause <= 0) { G.err += 0.5; popText(C.bx, C.plat - C.cw * 1.3, 'Pojechało puste!', 'meh'); hintKey(need); }
+      }
+      if (c.s > C.len + C.cw) { c.el.remove(); c.dead = true; }
+    });
+    G.chairs = G.chairs.filter(c => !c.dead);
+    if (G.end && G.t > G.end) chairsFinish();
+  }
+  function chairsPress(n, src) {
+    if (!G.notes.includes(n) || !G.C) return;
+    const C = G.C, need = G.rounds[G.round] && G.rounds[G.round][G.pos];
+    if (!need) return;
+    const lag = src === 'mic' ? MIC_LAG * C.v : 0, win = C.v * 0.5;
+    const c = G.chairs.find(c => !c.n && !c.tried && Math.abs(c.s - lag - C.sB) <= win);
+    const w = $('#chQ .ch-wait[data-n="' + n + '"]');
+    if (!c) {
+      const soon = G.chairs.some(c => !c.n && !c.tried && c.s < C.sB);
+      if (soon) popText(C.bx, C.plat - C.cw * 1.3, 'Poczekaj na krzesełko…', 'meh');
+      return;
+    }
+    c.tried = true;
+    if (n !== need) {
+      G.err++; SqAudio.oops();
+      if (w) { w.classList.remove('nope'); void w.offsetWidth; w.classList.add('nope'); setPose(w.querySelector('img'), n, 'ups', 800); }
+      popText(C.bx, C.plat - C.cw * 1.3, (w ? 'Jeszcze nie ' + n + '!' : 'Ups!') + ' Teraz ' + need, 'bad');
+      hintKey(need);
+      return;
+    }
+    c.n = n;
+    const exact = Math.abs(c.s - lag - C.sB) < win * 0.4;
+    if (exact) G.perfect++;
+    c.el.querySelector('.ch-ride').innerHTML = img(n, 'skacze');
+    c.el.classList.add('full');
+    setTimeout(() => { const im = c.el.querySelector('.ch-ride img'); if (im) im.src = poseImg(n, 'stoi'); }, 650);
+    G.queue = G.queue.filter(k => k !== n); chairsQueue();
+    SqAudio.note(n, 0.9, 0, 0.32);
+    popText(C.bx, C.plat - C.cw * 1.4, exact ? rnd(['Idealnie!', 'Hop!', 'Super!']) : 'Hop, na krzesełko!', exact ? 'good' : 'ok');
+    G.pos++; G.seated++; chairsScore();
+    if (G.pos >= G.rounds[G.round].length) {
+      G.round++; G.pos = 0;
+      if (G.round >= G.rounds.length) { G.end = G.t + 2.6; return; }
+      G.pause = 3.2; G.spawn = 0.2;
+      setTimeout(() => {
+        if (!G || G.kind !== 'chairs' || G.done) return;
+        chairsSign(); chairsQueue(true);
+        popText(geo().W / 2, geo().H * 0.22, 'Jeszcze raz — od końca!', 'ok');
+        const sg = $('#chSign'); sg.classList.remove('flash'); void sg.offsetWidth; sg.classList.add('flash');
+      }, 1500);
+    }
+  }
+  function chairsFinish() {
+    if (!G || G.done) return;
+    const stars = G.err <= 1 ? 3 : G.err <= 3 ? 2 : 1;
+    finishStation(stars, 'Wsiadło po kolei: <b>' + G.seated + '</b> z ' + G.total + ' · idealnie w czas: ' + G.perfect + ' · pomyłki: ' + G.err);
   }
   return api;
 })();
