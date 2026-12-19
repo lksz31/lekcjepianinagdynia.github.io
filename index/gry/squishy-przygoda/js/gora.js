@@ -365,6 +365,23 @@ if (R) {
     }
     [bird.sit, bird.sing].forEach(m => { if (m) { m.userData.bx = bird.x; m.userData.by = bird.y + (bird.mode === 'sing' ? Math.abs(Math.sin(now / 120)) * 0.08 : 0); } });
   }
+  /* świetliki: miękka świecąca plamka (żółto-zielona) */
+  const glowC = document.createElement('canvas'); glowC.width = glowC.height = 64;
+  { const x = glowC.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+    g.addColorStop(0, 'rgba(255,255,225,1)'); g.addColorStop(0.18, 'rgba(255,246,150,0.95)'); g.addColorStop(0.5, 'rgba(210,240,110,0.3)'); g.addColorStop(1, 'rgba(200,235,100,0)');
+    x.fillStyle = g; x.fillRect(0, 0, 64, 64); }
+  const glowT = new THREE.CanvasTexture(glowC), flies = [];
+  function fliesStep(now) {
+    const on = !far && story >= 2, t = now / 1000;
+    flies.forEach(f => {
+      f.m.visible = on; if (!on) return;
+      const dx = 1.1 * Math.sin(t * 0.13 + f.cx), dy = 0.35 * Math.sin(t * 0.21 + f.cx * 1.3);          // cała gromadka powoli wędruje
+      const x = wrapTo(f.cx + dx + f.rx * Math.sin(t * f.a + f.ph), camX), y = f.cy + dy + f.ry * Math.sin(t * f.b + f.ph * 1.7);
+      f.m.position.set(x, y, zOf(x, y) + 0.9);
+      const tw = Math.max(0, Math.sin(t * f.k + f.ph)); f.m.material.opacity = 0.25 + 0.75 * tw * tw;      // migotanie
+      const s = f.sc * (0.75 + 0.45 * tw); f.m.scale.set(s, s, 1);
+    });
+  }
   /* deszcz i błyskawice pod burzową Chmurką */
   const storm = { flash: 0, next: 2500, rain: null, bolt: null };
   function stormFx(x, yy, h, when) {
@@ -402,9 +419,13 @@ if (R) {
     stormFx(cx, cy, 2.9, () => story < 1);
     // Echo: dwa kamienne duszki przy ścieżce na tarasach
     [0.25, 0.7].forEach((f, i) => { const yy = CH_Y[1][0] + (CH_Y[1][1] - CH_Y[1][0]) * f, [ex, ey] = besidePath(yy, i ? -1.7 : 1.9); deco('echo', ex, ey, 1.0, { ci: 1 }); });
-    // Świetliki w lesie: pojawiają się, gdy las ożyje (po 2. rozdziale), unoszą się i świecą
-    for (let i = 0; i < 7; i++) { const yy = CH_Y[2][0] + (CH_Y[2][1] - CH_Y[2][0]) * (i + 0.5) / 7, [fx, fy] = besidePath(yy, (i % 2 ? -1 : 1) * rnd(1.4, 2.4), rnd(-1, 1));
-      deco('swietlik', fx, fy, 0.62, { when: () => story >= 2, glow: true, out: 0.8, fly: true }); }
+    // Świetliki w lesie: drobne plamki światła w gromadkach, krążą i migoczą, gdy las ożyje (po 2. rozdziale)
+    for (let i = 0; i < 7; i++) { const yy = CH_Y[2][0] + (CH_Y[2][1] - CH_Y[2][0]) * (i + 0.5) / 7, [fx, fy] = besidePath(yy, (i % 2 ? -1 : 1) * rnd(1.4, 2.6), rnd(-1, 1));
+      for (let j = 0, nj = 7 + Math.floor(Math.random() * 6); j < nj; j++) {
+        const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowT, transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, fog: false }));
+        const sc = rnd(0.13, 0.28); m.scale.set(sc, sc, 1); m.renderOrder = 33; m.visible = false; M.add(m);
+        flies.push({ m, cx: fx, cy: fy + 0.4, ph: rnd(0, 6.28), a: rnd(0.35, 1.0), b: rnd(0.45, 1.2), rx: rnd(0.25, 1.0), ry: rnd(0.15, 0.55), sc, k: rnd(1.5, 3.2) });
+      } }
     // Ptaszek-podpowiadacz: siedzi przy bieżącym zadanku, czasem śpiewa podpowiedź, przelatuje do następnego
     deco('ptak', 0, 0, 1.05, { when: () => bird.mode === 'sit', out: 0.5, bird: true }).then(m => { bird.sit = m; });
     deco('ptak-spiew', 0, 0, 1.12, { when: () => bird.mode === 'sing', out: 0.5, bird: true }).then(m => { bird.sing = m; });
@@ -660,7 +681,7 @@ if (R) {
         const front = o => Math.abs((o.matrix.elements[12] - camX) / BU.uRC.value) < 1.25;
         marks.forEach(m => { m.visible = !far && front(m); }); dots.forEach(d => { d.visible = !far && front(d); });
       }
-      birdStep(now, pulse || pending); stormStep(now);
+      birdStep(now, pulse || pending); stormStep(now); fliesStep(now);
       lifts.forEach(L2 => {
         L2.g.position.x = wrapTo(L2.bx, camX) - L2.bx; L2.g.visible = !far;
         if (!L2.wag) return;
