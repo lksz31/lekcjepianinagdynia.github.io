@@ -87,7 +87,7 @@ if (R) {
      (wygląda, jakbyśmy obchodzili górę dookoła). Robi to shader dla wszystkiego, co leży na górze. */
   const BU = { uCamX: { value: 0 }, uYB0: { value: 0 }, uYT: { value: 1 }, uW: { value: W }, uYC: { value: YC } };
   BU.uYT.value = TOP - 2.5;
-  const CAP_Y0 = TOP - 3.2, CAP_Y1 = TOP - 2.0;   // od CAP_Y0 czubek pokrywa „czapa” z tekstury skał (bez rozciągania); ściany kończą się na CAP_Y1
+  const CAP_Y0 = TOP - 9.2, CAP_Y1 = TOP - 4.6;   // od CAP_Y0 całą kopułę szczytu pokrywa „czapa” z tekstury skał (bez rozciągania); ściany kończą się na CAP_Y1
   const BEND_GLSL = `uniform float uCamX, uYB0, uYT, uW, uYC;
     varying float vBA; varying float vBY;
     vec3 bendP(vec3 p) {
@@ -118,7 +118,7 @@ if (R) {
         .replace('#include <project_vertex>', 'vec4 wpB = modelMatrix * vec4(transformed, 1.0); wpB.xyz = bendP(wpB.xyz); vec4 mvPosition = viewMatrix * wpB; gl_Position = projectionMatrix * mvPosition;')
         .replace('vec4 mvPosition = modelViewMatrix * vec4( 0.0, 0.0, 0.0, 1.0 );', 'vec4 wcB = modelMatrix * vec4(0.0, 0.0, 0.0, 1.0); wcB.xyz = bendP(wcB.xyz); vec4 mvPosition = viewMatrix * wcB;');
       // zawinięta góra rysowana tylko raz dookoła (bez nakładających się kopii zbocza)
-      if (sh.vertexShader.includes('wpB')) sh.fragmentShader = 'varying float vBA; varying float vBY;\n' + sh.fragmentShader.replace('void main() {', 'void main() {\n  if (abs(vBA) > 3.14159) discard;' + (mat.userData.cap || !mat.userData.wall ? '' : '\n  if (vBY > ' + CAP_Y1.toFixed(3) + ') discard;'));
+      if (sh.vertexShader.includes('wpB')) sh.fragmentShader = 'varying float vBA; varying float vBY;\n' + sh.fragmentShader.replace('void main() {', 'void main() {\n  if (abs(vBA) > 3.14159) discard;' + (mat.userData.cap || !mat.userData.wall ? '' : '\n  if (vBY > ' + (CAP_Y1 + 1.3).toFixed(3) + ') discard;'));
     };
     mat.customProgramCacheKey = () => 'bend|' + mat.type + '|' + (prev ? prev.toString().length : 0);
     mat.needsUpdate = true;
@@ -159,19 +159,28 @@ if (R) {
     }).catch(() => {}).finally(() => { ++loaded; setLoad(loaded / TIERS.length); if (loaded === TIERS.length) { pixReady = true; if (data) layout(); } }));
     { // czapa szczytu
       const tex = L.load(A + 'pano/szczyt.webp'); tex.colorSpace = THREE.SRGBColorSpace; tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-      const H = TOP - CAP_Y0, g = new THREE.PlaneGeometry(W, H, 256, 28), p = g.attributes.position, uv = g.attributes.uv, col = [];
+      const H = TOP - CAP_Y0, NX = 256, NY = 64, g = new THREE.PlaneGeometry(W, H, NX, NY), p = g.attributes.position, uv = g.attributes.uv, col = [];
       const uYT = TOP - 2.5, sm = (a, b, v) => { const t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
+      const TILE = 7.5, sAcc = new Float32Array(NX + 1), prev = [];
+      // tekstura szczytu „rozwinięta” od wierzchołka: odległość liczona po powierzchni kopuły (jak skórka pomarańczy),
+      // więc skały nie są ani rozciągnięte na zboczach, ani ściągnięte w punkt na samej górze
       for (let i = 0; i < p.count; i++) {
+        const row = Math.floor(i / (NX + 1)), c = i % (NX + 1);
         const x = p.getX(i) + W / 2, yy = p.getY(i) + CAP_Y0 + H / 2, th = TAU * x / W;
-        p.setXYZ(i, x, yy, zOf(x, yy) + 0.02);
+        p.setXYZ(i, x, yy, zOf(x, yy) + 0.3);           // trochę nad ścianą, żeby nigdzie jej nie przebijała (brzeg i tak jest przezroczysty)
         const n = 0.12 * Math.sin(3 * th + 1.3) + 0.07 * Math.sin(7 * th + 0.4) + 0.04 * Math.sin(13 * th + 2.2);
-        const bb = 0.24 + 0.76 * sm(tierY('P3')[0], uYT, yy), t = Math.min(1, Math.max(0, (yy - (uYT - 3.5)) / 6));
-        const rr = (W / (TAU * bb) + bump(x, yy)) * Math.pow(Math.cos(t * Math.PI / 2), 1 + n);
-        uv.setXY(i, 0.5 + rr * Math.sin(th) / 6.5, 0.5 + rr * Math.cos(th) / 6.5);   // tekstura szczytu (widok z góry, kafelkowana)
-        col.push(1, 1, 1, sm(CAP_Y0, CAP_Y1, yy));                        // miękkie przejście ze ściany w czapę
+        const bb = 0.24 + 0.76 * sm(tierY('P3')[0], uYT, yy), r = W / (TAU * bb), ys = uYT - 3.5;
+        const t = Math.min(1, Math.max(0, (yy - ys) / 6)), ph = t * Math.PI / 2;
+        const rr = (r + bump(x, yy) + 0.3) * Math.pow(Math.cos(ph), 1 + n);           // jak w shaderze (bendP)
+        const yb = yy < ys ? yy : ys + Math.sin(ph) * (6 + r * 0.22 * (1 + 1.5 * n));
+        if (row === 0) sAcc[c] = 0; else sAcc[c] += Math.hypot(rr - prev[c][0], yb - prev[c][1]);
+        prev[c] = [rr, yb];
+        uv.setXY(i, 0.5 + sAcc[c] * Math.sin(th) / TILE, 0.5 + sAcc[c] * Math.cos(th) / TILE);
+        const jag = 1.1 * Math.sin(5 * th + 0.8) + 0.6 * Math.sin(11 * th + 2.3) + 0.35 * Math.sin(23 * th + 1.1);   // poszarpana granica, jak linia śniegu
+        col.push(1, 1, 1, Math.pow(sm(CAP_Y0 + 1.6 + jag, CAP_Y1 - 0.4 + jag * 0.6, yy), 0.8));   // miękkie, nieregularne przejście ze ściany w czapę
       }
       g.setAttribute('color', new THREE.Float32BufferAttribute(col, 4)); g.computeVertexNormals();
-      const mat = withLife(new THREE.MeshLambertMaterial({ map: tex, transparent: true, vertexColors: true, depthWrite: false }), 3); mat.userData.cap = true;
+      const mat = withLife(new THREE.MeshLambertMaterial({ map: tex, transparent: true, vertexColors: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -12, polygonOffsetUnits: -12 }), 3); mat.userData.cap = true;
       [-1, 0, 1].forEach(k => { const m = new THREE.Mesh(g, mat); m.position.x = k * W; m.renderOrder = 12; walls.add(m); });
     }
     { const t = L.load(A + 'pano/p4b.webp'); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.repeat.set(3, 0.6);
@@ -366,8 +375,9 @@ if (R) {
     // (Zator nie siedzi już na samym czubku)
     // jedyne dodatkowe rośliny: kępki dzwonków na łące — więdną i prostują się razem z postępem
     const clump = (tier, cnt) => { for (let i = 0; i < cnt; i++) { const yy = inT(tier), x = rnd(0, W);
-      for (let j = 0, nj = 1 + Math.floor(Math.random() * 3); j < nj; j++) spr('dzwonek-kwiat', x + rnd(-1.4, 1.4), yy + rnd(-0.3, 0.3), rnd(1.0, 1.35), CH_OF[tier]); } };
-    clump('P1', 14); clump('Ł0', 5); clump('Ł1', 4);
+      if (nearPath(x, yy)) { i--; continue; }
+      for (let j = 0, nj = 2 + Math.floor(Math.random() * 4); j < nj; j++) spr('dzwonek-kwiat', x + rnd(-1.1, 1.1), yy + rnd(-0.35, 0.35), rnd(0.42, 0.62), CH_OF[tier]); } };
+    clump('P1', 46); clump('B', 16); clump('Ł0', 14); clump('Ł1', 10); clump('P2', 12);
     storyObjects();
   }
 
