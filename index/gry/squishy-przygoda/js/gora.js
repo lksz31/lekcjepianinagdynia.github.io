@@ -104,8 +104,9 @@ if (R) {
       float a0 = p.x * 6.2831853 / uW;   // stały kąt (kształt czubka nie zmienia się przy obrocie)
       float n = 0.12 * sin(3.0 * a0 + 1.3) + 0.07 * sin(7.0 * a0 + 0.4) + 0.04 * sin(13.0 * a0 + 2.2);
       float ys = uYT - 3.5, t = clamp((p.y - ys) / 6.0, 0.0, 1.0), ph = t * 1.5707963;
-      rr *= pow(cos(ph), 1.0 + n);
-      float yy = p.y < ys ? p.y : ys + sin(ph) * (6.0 + r * 0.22 * (1.0 + 1.5 * n));
+      // nierówności zanikają przy samym wierzchołku: wszystkie pasy schodzą się w JEDEN gładki, zaokrąglony punkt (bez szwów i dziur)
+      rr *= pow(max(cos(ph), 0.0), 1.0 + n * cos(ph));
+      float yy = p.y < ys ? p.y : ys + sin(ph) * (6.0 + r * 0.22) + r * 0.16 * n * sin(2.0 * ph);
       return vec3(uCamX + rr * sin(ang), yy, zs - r + rr * cos(ang));
     }
   `;
@@ -116,8 +117,8 @@ if (R) {
     let rr = r + (z - zs); const ang = (x - cx) / BU.uRC.value, a0 = x * TAU / W;
     const n = 0.12 * Math.sin(3 * a0 + 1.3) + 0.07 * Math.sin(7 * a0 + 0.4) + 0.04 * Math.sin(13 * a0 + 2.2);
     const ys = uYT - 3.5, t = Math.min(1, Math.max(0, (y - ys) / 6)), ph = t * Math.PI / 2;
-    rr *= Math.pow(Math.cos(ph), 1 + n);
-    const yy = y < ys ? y : ys + Math.sin(ph) * (6 + r * 0.22 * (1 + 1.5 * n));
+    rr *= Math.pow(Math.max(Math.cos(ph), 0), 1 + n * Math.cos(ph));
+    const yy = y < ys ? y : ys + Math.sin(ph) * (6 + r * 0.22) + r * 0.16 * n * Math.sin(2 * ph);
     return new THREE.Vector3(cx + rr * Math.sin(ang), yy, zs - r + rr * Math.cos(ang));
   }
   function bendify(mat) {
@@ -183,8 +184,8 @@ if (R) {
         const n = 0.12 * Math.sin(3 * th + 1.3) + 0.07 * Math.sin(7 * th + 0.4) + 0.04 * Math.sin(13 * th + 2.2);
         const r = W / (TAU * (0.24 + 0.76 * sm(tierY('P3')[0], uYT, yy))), ys = uYT - 3.5;
         const t = Math.min(1, Math.max(0, (yy - ys) / 6)), ph = t * Math.PI / 2;
-        const rr = (r + bump(x, yy) + 0.3) * Math.pow(Math.cos(ph), 1 + n);           // jak w shaderze (bendP)
-        const yb = yy < ys ? yy : ys + Math.sin(ph) * (6 + r * 0.22 * (1 + 1.5 * n));
+        const rr = (r + bump(x, yy) + 0.3) * Math.pow(Math.max(Math.cos(ph), 0), 1 + n * Math.cos(ph));           // jak w shaderze (bendP)
+        const yb = yy < ys ? yy : ys + Math.sin(ph) * (6 + r * 0.22) + r * 0.16 * n * Math.sin(2 * ph);
         if (row === 0) sAcc[c] = 0; else sAcc[c] += Math.hypot(rr - prev[c][0], yb - prev[c][1]);
         prev[c] = [rr, yb];
         uv.setXY(i, 0.5 + sAcc[c] * Math.sin(th) / TILE, 0.5 + sAcc[c] * Math.cos(th) / TILE);
