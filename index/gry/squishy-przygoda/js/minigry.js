@@ -602,10 +602,12 @@ const MG = (() => {
      Poziomy: 1 — zwierzątka z literką i tabliczki z adresami na słupie, 2 — bez literek i tabliczek, 3 — zamiast
      zwierzątka jedzie kolorowa nutka. */
   const STEP = { C: -2, D: -1, E: 0, F: 1, G: 2, A: 3, H: 4 };
+  /* dodana linia dla C: krótka lina jak spłaszczone „U”, zawieszona na 1. linie (wisi aż do miejsca C) */
+  const LN_U = '<svg class="ln-u" viewBox="0 0 200 116" preserveAspectRatio="none"><path d="M12 4 C12 70 32 100 62 100 L138 100 C168 100 188 70 188 4" fill="none" stroke="#3b4a6b" stroke-width="15" stroke-linecap="round"/><path d="M12 4 C12 70 32 100 62 100 L138 100 C168 100 188 70 188 4" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="4" stroke-dasharray="9 7"/><circle cx="12" cy="6" r="11" fill="#1e293b"/><circle cx="188" cy="6" r="11" fill="#1e293b"/></svg>';
   function startLines(s) {
     const lv = Math.min(3, s.lvl || (G.notes.length >= 7 ? 2 : 1));
     stage.innerHTML = '<div class="mg-scene lines-scene"><svg class="ln-svg" id="lnSvg"></svg><div class="ln-col" id="lnCol"></div>' +
-      '<div class="ln-chair" id="lnChair"><i class="lnc-led"></i><i class="lnc-hang"></i><i class="lnc-clamp"></i><div class="lnc-seat"></div></div>' +
+      '<div class="ln-uwrap" id="lnU">' + LN_U + '</div><div class="ln-chair" id="lnChair"><i class="lnc-hang"></i><i class="lnc-clamp"></i><div class="lnc-seat"></div></div>' +
       '<div class="ln-arrows"><button id="lnUp" aria-label="w górę">▲</button><button id="lnDn" aria-label="w dół">▼</button></div><div class="mg-score" id="lnScore"></div></div>';
     buildKbd(G.notes, { icons: lv <= 2, letters: true });
     const order = G.notes.slice().sort((a, b) => STEP[a] - STEP[b]);
@@ -630,7 +632,7 @@ const MG = (() => {
     if (e.key === 'ArrowUp') { e.preventDefault(); lnStep(1); } else if (e.key === 'ArrowDown') { e.preventDefault(); lnStep(-1); } });
   function lnGeo() {
     const g = geo(), sp = Math.max(24, Math.min(68, (g.H - 30) / 6.3));
-    return { W: g.W, H: g.H, sp, y1: g.H / 2 + 1.7 * sp, fx: Math.max(64, g.W * 0.22) };
+    return { W: g.W, H: g.H, sp, y1: g.H / 2 + 1.7 * sp, fx: Math.max(sp * 1.9 + 30, g.W * 0.24) };
   }
   const slotY = (L, n) => L.y1 - STEP[n] * L.sp / 2;
   function lnNearest(y) { const L = G.L; let best = G.order[0], d = 1e9; G.order.forEach(n => { const dd = Math.abs(slotY(L, n) - y); if (dd < d) { d = dd; best = n; } }); return best; }
@@ -657,6 +659,7 @@ const MG = (() => {
     if (G.lv === 1) G.order.forEach(n => { const y = slotY(L, n); h += '<g class="ln-tag"><rect x="' + (px + 10) + '" y="' + (y - 10) + '" width="22" height="20" rx="5" fill="' + ch(n).color + '"/><text x="' + (px + 21) + '" y="' + (y + 5) + '" text-anchor="middle">' + n + '</text></g>'; });
     svg.setAttribute('viewBox', '0 0 ' + L.W + ' ' + L.H); svg.innerHTML = h;
     const c = $('#lnChair'); c.style.setProperty('--sp', L.sp + 'px');
+    const u = $('#lnU'); u.style.setProperty('--sp', L.sp + 'px'); u.style.left = L.fx + 'px'; u.style.top = (L.y1 - 0.06 * L.sp) + 'px';
     if (G.fy == null) G.fy = slotY(L, G.slot);
     if (G.col) lnBuildGate();
   }
@@ -705,7 +708,7 @@ const MG = (() => {
       h += tree(w * 0.18, botStart + L.sp * 0.9, w * 0.3, true) + tree(w * 0.84, botStart + L.sp * 0.6, w * 0.3, true) + tree(w / 2, botStart, w * 0.5, false);
     }
     h += '</svg>';
-    if (col.gap === 'C') h += '<i class="ln-led" style="left:' + (-w * 0.7) + 'px;top:' + gy + 'px;width:' + (w * 1.4) + 'px"></i>';   // dodana linia w luce C
+    if (col.gap === 'C') h += '<div class="ln-uwrap on still" style="--sp:' + L.sp + 'px;left:0;top:' + (L.y1 - 0.06 * L.sp) + 'px">' + LN_U + '</div>';   // dodana linia w luce C
     $('#lnCol').innerHTML = h;
   }
   function lnSpawn() {
@@ -740,6 +743,7 @@ const MG = (() => {
     c.style.transform = 'translate(' + L.fx + 'px,' + G.fy + 'px)';
     const onLine = STEP[G.slot] % 2 === 0;
     c.classList.toggle('sp', !onLine); c.classList.toggle('led', G.slot === 'C');
+    $('#lnU').classList.toggle('on', G.slot === 'C');                 // linka dowiesza się z podskokiem, gdy krzesełko jedzie na C
   }
   function lnResolve() {
     const col = G.col, L = G.L, c = $('#lnChair');
