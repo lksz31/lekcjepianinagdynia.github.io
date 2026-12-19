@@ -261,6 +261,31 @@ if (R) {
     }
     return k ? n / k : 0;
   }
+  /* „chodliwość” miejsca na panoramie: trawa i ziemia są dobre, szare skały i ich pionowe ściany — złe.
+     Ściany wykrywamy po ostrym skoku jasności w pionie (krawędź półki skalnej). */
+  function lumAt(T, P, H, xx, y2) {
+    const u = (((xx % W) + W) % W) / W, v = (T.y0 + T.h - y2) / H; if (v < 0 || v >= 1) return -1;
+    const i = (Math.floor(v * P.h) * P.w + Math.floor(u * P.w)) * 4; if (P.d[i + 3] < 128) return -1;
+    return (P.d[i] + P.d[i + 1] + P.d[i + 2]) / 3;
+  }
+  function walk(x, yy) {
+    const T = TIERS.find(t => yy >= t.y0 && yy < t.y0 + t.h); if (!T || !T.pix) return 0;
+    const P = T.pix, H = T.h + P.ov; let sc = 0, k = 0, edge = 0;
+    for (let a = -2; a <= 2; a++) for (let b = -1; b <= 1; b++) {
+      const xx = x + a * 0.18, y2 = yy + b * 0.14, u = (((xx % W) + W) % W) / W, v = (T.y0 + T.h - y2) / H;
+      if (v < 0 || v >= 1) continue;
+      const i = (Math.floor(v * P.h) * P.w + Math.floor(u * P.w)) * 4, r = P.d[i], g = P.d[i + 1], bl = P.d[i + 2];
+      if (P.d[i + 3] < 128) continue; k++;
+      const m = (r + g + bl) / 3, sat = Math.max(r, g, bl) - Math.min(r, g, bl);
+      if (m < 52) sc -= 0.7;                                                   // ciemne szczeliny i cienie pod ścianą
+      else if (r >= g - 2 && g > bl + 4 && r - bl > 16 && m < 205) sc += 1;    // ziemna dróżka
+      else if (g >= r - 4 && g > bl + 6 && sat > 16) sc += 0.75;               // trawa
+      else if (sat < 24) sc -= 1;                                              // szara skała
+      const up = lumAt(T, P, H, xx, y2 + 0.3), dn = lumAt(T, P, H, xx, y2 - 0.3);
+      if (up >= 0 && dn >= 0) edge += Math.min(1, Math.abs(up - dn) / 60);
+    }
+    return k ? (sc - 1.2 * edge) / k : 0;
+  }
   // punkt ścieżki dla ułamkowej pozycji u (między kółkami)
   let routes = [];
   function routeAt(R, sl) {                           // punkt trasy w odległości sl od jej początku
@@ -567,22 +592,34 @@ if (R) {
     const pos = []; routes = [];
     [0, 1, 2].forEach(ci => {
       const list = data.stations.filter(s => s.ch === ci), [y0, y1] = CH_Y[ci], X0 = ci * W, X1 = ci * W + 0.94 * W;   // każdy rozdział = pełne okrążenie góry (duże odstępy)
-      const cols = Math.max(2, Math.round((X1 - X0) / 0.4)), DY = 0.15, NJ = 25, pts = [];
+      const cols = Math.max(2, Math.round((X1 - X0) / 0.4)), DY = 0.15, NJ = 41, pts = [];
       if (pixReady) {
-        const cost = [], from = [];
+        // trasa trzyma się jednej trawiastej półki (nisko), nie przecina skalnych ścian, a wspina się dopiero na końcu — przy kolejce
+        const sm = t => t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t);
+        // „czysty” pas piętra: nad dołem piętra, a pod miejscem, gdzie wchodzi rozmyty dół piętra powyżej
+        const TN = ['P1', 'P2', 'P3'][ci], [ta, tb] = tierY(TN), ti = TIERS.findIndex(t => t.name === TN), nxt = TIERS[ti + 1];
+        const ovN = nxt ? nxt.h * FADE / (1 - FADE) : 0, lo = Math.max(y0, ta + 0.15 * (tb - ta)), hi = Math.max(lo + 0.6, tb - 0.55 * ovN);
+        const mid = (lo + hi) / 2, yEnd = Math.max(hi, y1);
+        const ycOf = c => mid + (yEnd - mid) * sm((c / cols - 0.86) / 0.14);
+        const yOf = (c, j) => Math.min(Math.max(hi, ycOf(c)) + 0.3, Math.max(lo - 0.2, ycOf(c) + (j - (NJ - 1) / 2) * DY));
+        const wv = [], cost = [], from = [];
+        for (let c = 0; c <= cols; c++) { const x = X0 + (X1 - X0) * c / cols; wv.push([]); for (let j = 0; j < NJ; j++) wv[c][j] = walk(x, yOf(c, j)); }
         for (let c = 0; c <= cols; c++) {
-          const x = X0 + (X1 - X0) * c / cols, yc = y0 + (y1 - y0) * c / cols; cost.push([]); from.push([]);
+          cost.push([]); from.push([]);
           for (let j = 0; j < NJ; j++) {
-            const yy = Math.min(y1 + 0.4, Math.max(y0 - 0.4, yc + (j - (NJ - 1) / 2) * DY));
-            const own = -dirt(x, yy) + 0.05 * Math.abs(yy - yc);
+            const own = -wv[c][j] + 0.03 * Math.abs(yOf(c, j) - ycOf(c));
             if (!c) { cost[c][j] = own; continue; }
             let best = 1e9, bj = 0;
-            for (let k = Math.max(0, j - 3); k <= Math.min(NJ - 1, j + 3); k++) { const v = cost[c - 1][k] + 0.06 * (j - k) * (j - k); if (v < best) { best = v; bj = k; } }
+            for (let k = Math.max(0, j - 3); k <= Math.min(NJ - 1, j + 3); k++) {
+              let cross = 0; for (let q = Math.min(j, k); q <= Math.max(j, k); q++) cross = Math.max(cross, -wv[c][q]);   // przejście w pionie przez skałę/ścianę
+              const v = cost[c - 1][k] + 0.06 * (j - k) * (j - k) + (j !== k ? 1.6 * Math.max(0, cross) : 0);
+              if (v < best) { best = v; bj = k; }
+            }
             cost[c][j] = best + own; from[c][j] = bj;
           }
         }
         let j = cost[cols].indexOf(Math.min(...cost[cols]));
-        for (let c = cols; c >= 0; c--) { const yc = y0 + (y1 - y0) * c / cols; pts.unshift({ x: X0 + (X1 - X0) * c / cols, y: Math.min(y1 + 0.4, Math.max(y0 - 0.4, yc + (j - (NJ - 1) / 2) * DY)) }); if (c) j = from[c][j]; }
+        for (let c = cols; c >= 0; c--) { pts.unshift({ x: X0 + (X1 - X0) * c / cols, y: yOf(c, j) }); if (c) j = from[c][j]; }
       } else for (let c = 0; c <= cols; c++) pts.push({ x: X0 + (X1 - X0) * c / cols, y: y0 + (y1 - y0) * c / cols });
       for (let it = 0; it < 3; it++) for (let c = 1; c < pts.length - 1; c++) pts[c].y = (pts[c - 1].y + 2 * pts[c].y + pts[c + 1].y) / 4;   // wygładzenie
       const cum = [0]; for (let c = 1; c < pts.length; c++) cum.push(cum[c - 1] + Math.hypot(pts[c].x - pts[c - 1].x, pts[c].y - pts[c - 1].y));
@@ -746,6 +783,13 @@ if (R) {
       return { x: r.left + (v.x + 1) / 2 * r.width, y: r.top + (1 - v.y) / 2 * r.height - 40 };
     },
     debug: { pan: u => { autoPan = false; camU = u; vel = 0; }, marks: () => marks.length,
+      routeImg(ci, tn) {                                 // podgląd trasy na płaskiej panoramie piętra (do sprawdzania)
+        const T = TIERS.find(t => t.name === tn), P = T.pix, H = T.h + P.ov, c = document.createElement('canvas'); c.width = P.w; c.height = P.h;
+        const x = c.getContext('2d'), im = x.createImageData(P.w, P.h); im.data.set(P.d); x.putImageData(im, 0, 0);
+        x.strokeStyle = '#ff2d55'; x.lineWidth = 3; x.beginPath();
+        routes[ci].pts.forEach((q, i) => { const u = (((q.x % W) + W) % W) / W * P.w, v = (T.y0 + T.h - q.y) / H * P.h; if (i && Math.abs(u - x._pu) > P.w / 2) x.moveTo(u, v); else if (i) x.lineTo(u, v); else x.moveTo(u, v); x._pu = u; });
+        x.stroke(); return c.toDataURL('image/png');
+      },
       clean(on = true) { far = on; lifts.forEach(L2 => { L2.g.visible = !on; }); [...marks, ...dots, kib, kibSh, ...views, ...high, ...sky].forEach(o => o.visible = !on); scene.fog.far = on ? 400 : 38; scene.fog.near = on ? 300 : 15; } },
   };
   if (typeof window.SqMapPending === 'function') window.SqMapPending();
