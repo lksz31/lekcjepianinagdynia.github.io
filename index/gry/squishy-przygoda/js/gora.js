@@ -18,10 +18,10 @@ if (R) {
   R.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); R.outputColorSpace = THREE.SRGBColorSpace;
   const cv = R.domElement; cv.className = 'gora-cv';
   const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(new THREE.Color('#e6edf0'), 15, 38);
+  scene.fog = new THREE.Fog(new THREE.Color('#e3eef5'), 15, 38);
   { const sky = document.createElement('canvas'); sky.width = 4; sky.height = 256;
     const x = sky.getContext('2d'), g = x.createLinearGradient(0, 0, 0, 256);
-    g.addColorStop(0, '#a9c9e0'); g.addColorStop(0.65, '#dde9f0'); g.addColorStop(1, '#eef2f1'); x.fillStyle = g; x.fillRect(0, 0, 4, 256);
+    g.addColorStop(0, '#5fa8e6'); g.addColorStop(0.45, '#9fd0f2'); g.addColorStop(0.78, '#f7e3d2'); g.addColorStop(1, '#ffd9bf'); x.fillStyle = g; x.fillRect(0, 0, 4, 256);
     scene.background = new THREE.CanvasTexture(sky); }
   const cam = new THREE.PerspectiveCamera(55, 1, 0.1, 400);
   const L = new THREE.TextureLoader();
@@ -168,7 +168,7 @@ if (R) {
     TIERS.forEach((T, i) => panoTex(T.pano, i > 0).then(t => {
       wall(T, t, i);
       // mała kopia pikseli: po niej szukamy na obrazku ziemnych dróżek, na których staną kółka zadanek
-      const src = t.image, w = 768, h = Math.round(src.height * w / src.width), c = document.createElement('canvas'); c.width = w; c.height = h;
+      const src = t.image, w = 1536, h = Math.round(src.height * w / src.width), c = document.createElement('canvas'); c.width = w; c.height = h;
       const x = c.getContext('2d'); x.drawImage(src, 0, 0, w, h); T.pix = { d: x.getImageData(0, 0, w, h).data, w, h, ov: i > 0 ? T.h * FADE / (1 - FADE) : 0 };
     }).catch(() => {}).finally(() => { ++loaded; setLoad(loaded / TIERS.length); if (loaded === TIERS.length) { pixReady = true; if (data) layout(); } }));
     { // czapa szczytu
@@ -271,20 +271,22 @@ if (R) {
   function walk(x, yy) {
     const T = TIERS.find(t => yy >= t.y0 && yy < t.y0 + t.h); if (!T || !T.pix) return 0;
     const P = T.pix, H = T.h + P.ov; let sc = 0, k = 0, edge = 0;
-    for (let a = -2; a <= 2; a++) for (let b = -1; b <= 1; b++) {
-      const xx = x + a * 0.18, y2 = yy + b * 0.14, u = (((xx % W) + W) % W) / W, v = (T.y0 + T.h - y2) / H;
+    for (let a = -3; a <= 3; a++) for (let b = -2; b <= 2; b++) {
+      const xx = x + a * 0.14, y2 = yy + b * 0.1, u = (((xx % W) + W) % W) / W, v = (T.y0 + T.h - y2) / H;
       if (v < 0 || v >= 1) continue;
       const i = (Math.floor(v * P.h) * P.w + Math.floor(u * P.w)) * 4, r = P.d[i], g = P.d[i + 1], bl = P.d[i + 2];
       if (P.d[i + 3] < 128) continue; k++;
       const m = (r + g + bl) / 3, sat = Math.max(r, g, bl) - Math.min(r, g, bl);
       if (m < 52) sc -= 0.7;                                                   // ciemne szczeliny i cienie pod ścianą
+      else if ((g > r + 5 && m < 128) || (g >= r && m < 98)) sc -= 1.2;                          // ciemna zieleń = korony drzew (las) — tędy nie chodzimy
       else if (r >= g - 2 && g > bl + 4 && r - bl > 16 && m < 205) sc += 1;    // ziemna dróżka
       else if (g >= r - 4 && g > bl + 6 && sat > 16) sc += 0.75;               // trawa
-      else if (sat < 24) sc -= 1;                                              // szara skała
+      else if (sat < 24 && m > 168) sc += 0.25;                                // jasny żwir — osuwisko, da się przejść
+      else if (sat < 24) sc -= 1.2;                                            // szara skała
       const up = lumAt(T, P, H, xx, y2 + 0.3), dn = lumAt(T, P, H, xx, y2 - 0.3);
       if (up >= 0 && dn >= 0) edge += Math.min(1, Math.abs(up - dn) / 60);
     }
-    return k ? (sc - 1.2 * edge) / k : 0;
+    return k ? (sc - 2.0 * edge) / k : 0;
   }
   // punkt ścieżki dla ułamkowej pozycji u (między kółkami)
   let routes = [];
@@ -307,6 +309,7 @@ if (R) {
   /* ścieżka: wznosi się po skosie, trzy pełne okrążenia góry */
   const PY0 = 0.8, PY1 = TOP - 2.2, LOOPS = 3;
   const pathX = yy => (yy - PY0) / (PY1 - PY0) * W * LOOPS;
+  const SPRING = { x: ((pathX(PY1) % W) + W) % W, y: PY1 + 1.6 };   // źródło pod szczytem: tu zaczyna się koryto strumyka
   const nearPath = (x, yy) => Math.abs(wrapTo(x, pathX(yy)) - pathX(yy)) < 3;
   const CH_Y = [[PY0, tierY('P1')[1] - 0.5], [tierY('P2')[0] + 0.6, tierY('P2')[1] - 0.5], [tierY('P3')[0] + 0.6, PY1]];   // łączniki między piętrami pokonujemy kolejką
 
@@ -407,6 +410,113 @@ if (R) {
     }
     [bird.sit, bird.sing].forEach(m => { if (m) { m.userData.bx = bird.x; m.userData.by = bird.y + (bird.mode === 'sing' ? Math.abs(Math.sin(now / 120)) * 0.08 : 0); } });
   }
+  /* ══ Strumyk: od źródła pod szczytem meandruje w dół zbocza. Do finału suche koryto (kamyki), źródło zatyka
+     zator z głazów. Po rozbiciu zatoru tryska gorące źródło (para), a woda spływa korytem aż na sam dół. ══ */
+  const riverX = y => SPRING.x + 2.2 * Math.sin((SPRING.y - y) * 0.33) + 1.1 * Math.sin((SPRING.y - y) * 0.81 + 1.3);
+  function stripTex(kind) {
+    const c = document.createElement('canvas'); c.width = 128; c.height = 512; const x = c.getContext('2d');
+    const edge = x.createLinearGradient(0, 0, 128, 0);
+    if (kind === 'dry') {
+      edge.addColorStop(0, 'rgba(120,98,72,0)'); edge.addColorStop(0.18, 'rgba(128,104,78,0.85)'); edge.addColorStop(0.5, 'rgba(146,124,96,0.95)'); edge.addColorStop(0.82, 'rgba(128,104,78,0.85)'); edge.addColorStop(1, 'rgba(120,98,72,0)');
+      x.fillStyle = edge; x.fillRect(0, 0, 128, 512);
+      for (let i = 0; i < 420; i++) { const px = 16 + Math.random() * 96, py = Math.random() * 512, r = 2 + Math.random() * 6, l = 150 + Math.random() * 70;
+        const g = x.createRadialGradient(px - r * 0.3, py - r * 0.3, 0.5, px, py, r); g.addColorStop(0, 'rgb(' + (l + 30) + ',' + (l + 26) + ',' + (l + 18) + ')'); g.addColorStop(1, 'rgb(' + (l - 60) + ',' + (l - 64) + ',' + (l - 70) + ')');
+        x.fillStyle = g; x.beginPath(); x.ellipse(px, py, r * 1.2, r, Math.random() * 3, 0, 7); x.fill(); }
+      x.strokeStyle = 'rgba(70,52,36,0.35)'; x.lineWidth = 1.5;
+      for (let i = 0; i < 14; i++) { let px = 30 + Math.random() * 68, py = Math.random() * 512; x.beginPath(); x.moveTo(px, py); for (let k = 0; k < 4; k++) { px += (Math.random() - 0.5) * 14; py += 6 + Math.random() * 10; x.lineTo(px, py); } x.stroke(); }   // spękana ziemia
+    } else {
+      edge.addColorStop(0, 'rgba(140,190,210,0)'); edge.addColorStop(0.2, 'rgba(110,165,190,0.7)'); edge.addColorStop(0.5, 'rgba(150,200,220,0.85)'); edge.addColorStop(0.8, 'rgba(110,165,190,0.7)'); edge.addColorStop(1, 'rgba(140,190,210,0)');
+      x.fillStyle = edge; x.fillRect(0, 0, 128, 512);
+      x.strokeStyle = 'rgba(255,255,255,0.55)'; x.lineCap = 'round';
+      for (let i = 0; i < 60; i++) { const px = 26 + Math.random() * 76, py = Math.random() * 512; x.lineWidth = 1 + Math.random() * 2.5; x.beginPath(); x.moveTo(px, py); x.quadraticCurveTo(px + (Math.random() - 0.5) * 10, py + 10, px + (Math.random() - 0.5) * 6, py + 18 + Math.random() * 20); x.stroke(); }
+    }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapT = THREE.RepeatWrapping; return t;
+  }
+  const river = { water: null, colors: null, fill: 0, want: 0, steam: [], jam: null, n: 0 };
+  function riverBuild() {
+    const y0 = SPRING.y - 0.2, y1 = PY0 - 3, N = 240, Wd = 0.95;
+    const mk = (tex, lift, op) => {
+      const g = new THREE.PlaneGeometry(1, 1, 1, N), p = g.attributes.position, uv = g.attributes.uv, col = [];
+      for (let i = 0; i < p.count; i++) {
+        const side = p.getX(i) < 0 ? -1 : 1, t = 0.5 - p.getY(i), y = y0 + (y1 - y0) * t, xc = riverX(y);
+        const dx = riverX(y + 0.05) - riverX(y - 0.05), k = 1 / Math.hypot(dx / 0.1, 1);       // szerokość prostopadle do koryta
+        const w = Wd * (0.75 + 0.35 * Math.min(1, t * 6)), x = xc + side * w / 2 * k;
+        p.setXYZ(i, x, y + side * (w / 2) * (dx / 0.1) * k * -0.0, zOf(x, y) + lift);
+        uv.setXY(i, side < 0 ? 0 : 1, t * (y0 - y1) / 1.6);
+        col.push(1, 1, 1, 1);
+      }
+      g.setAttribute('color', new THREE.Float32BufferAttribute(col, 4));
+      const m = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, vertexColors: true, opacity: op, polygonOffset: true, polygonOffsetFactor: -14, polygonOffsetUnits: -14 });
+      const mesh = new THREE.Mesh(g, m); mesh.renderOrder = 13; return mesh;
+    };
+    [-1, 0, 1].forEach(k => {                                  // kopie co okrążenie (pętla), jak ściany
+      const bed = mk(stripTex('dry'), 0.36, 1); bed.position.x = k * W; walls.add(bed);
+    });
+    const wt = stripTex('water'); river.waters = [];
+    [-1, 0, 1].forEach(k => { const w = mk(wt, 0.38, 0.95); w.position.x = k * W; walls.add(w); river.waters.push(w); });
+    river.tex = wt; river.N = N;
+    // zator z głazów zatykający źródło (obrazek, jeśli jest; inaczej rysowane głazy)
+    const jamTex = () => { const c = document.createElement('canvas'); c.width = 512; c.height = 300; const x = c.getContext('2d');
+      const stones = [[110, 220, 80], [250, 230, 95], [390, 222, 82], [180, 150, 70], [320, 150, 74], [250, 85, 60], [60, 255, 45], [455, 258, 44]];
+      stones.forEach(([sx, sy, r], i) => { const g = x.createRadialGradient(sx - r * 0.35, sy - r * 0.4, r * 0.1, sx, sy, r * 1.05); const l = 150 + (i * 23) % 40;
+        g.addColorStop(0, 'rgb(' + (l + 50) + ',' + (l + 48) + ',' + (l + 44) + ')'); g.addColorStop(0.7, 'rgb(' + l + ',' + (l - 2) + ',' + (l - 8) + ')'); g.addColorStop(1, 'rgb(' + (l - 70) + ',' + (l - 72) + ',' + (l - 76) + ')');
+        x.fillStyle = g; x.beginPath(); x.ellipse(sx, sy, r * 1.12, r * 0.9, (i % 3 - 1) * 0.3, 0, 7); x.fill();
+        x.fillStyle = 'rgba(120,150,80,0.55)'; x.beginPath(); x.ellipse(sx - r * 0.2, sy - r * 0.75, r * 0.45, r * 0.16, 0, 0, 7); x.fill(); });   // mech na czubkach
+      const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
+    const jm = new THREE.Sprite(new THREE.SpriteMaterial({ map: jamTex(), transparent: true, alphaTest: 0.05 }));
+    jm.center.set(0.5, 0.1); jm.scale.set(3.2, 3.2 * 300 / 512, 1); jm.renderOrder = 26; M.add(jm); river.jam = jm;
+    L.load(A + 'spr/zator-glazy.webp', t => { t.colorSpace = THREE.SRGBColorSpace; jm.material.map = t; jm.material.needsUpdate = true; jm.scale.set(3.4, 3.4 * t.image.height / t.image.width, 1); }, undefined, () => {});
+    // para gorącego źródła
+    for (let i = 0; i < 10; i++) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: puffT, transparent: true, depthWrite: false, opacity: 0 })); sp.renderOrder = 34; sp.visible = false; M.add(sp); river.steam.push({ sp, ph: i / 10 }); }
+  }
+  function riverStep(now, dt) {
+    if (!river.waters) return;
+    river.want = finaleSeen ? 1 : 0;
+    river.fill += (river.want - river.fill) * Math.min(1, dt * 0.25) + (river.want > river.fill ? dt * 0.02 : 0);   // woda spływa w dół kilka sekund
+    river.fill = Math.max(0, Math.min(1, river.fill));
+    river.tex.offset.y -= dt * 0.55;                          // nurt
+    if (Math.abs(river.fill - (river.lastFill ?? -1)) > 0.002) {
+      river.lastFill = river.fill;
+      river.waters.forEach(w => { const c = w.geometry.attributes.color, uv = w.geometry.attributes.uv, n = c.count;
+        for (let i = 0; i < n; i++) { const t = (0.5 - w.geometry.attributes.position.getY ? 0 : 0); }
+        for (let i = 0; i < n; i++) { const row = Math.floor(i / 2), t = row / river.N, a = Math.max(0, Math.min(1, (river.fill * 1.08 - t) / 0.04)); c.setW(i, a); }
+        c.needsUpdate = true; });
+    }
+    const sx = wrapTo(SPRING.x, camX);
+    if (river.jam) { river.jam.visible = !finaleSeen && !far; river.jam.position.set(sx, SPRING.y - 0.25, zOf(sx, SPRING.y) + 0.6); }
+    river.steam.forEach(s => {                                 // para unosi się nad gorącym źródłem
+      const on = finaleSeen && !far; s.sp.visible = on; if (!on) return;
+      const t = ((now / 4200 + s.ph) % 1), r = 0.5 + t * 1.6;
+      s.sp.position.set(sx + Math.sin(t * 6 + s.ph * 9) * 0.5 * t, SPRING.y + 0.6 + t * 2.6, zOf(sx, SPRING.y) + 0.9);
+      s.sp.scale.set(r, r, 1); s.sp.material.opacity = 0.55 * Math.sin(Math.PI * t);
+    });
+  }
+  /* ══ Góry w tle: pasma coraz bledsze w oddali; obraz przesuwa się wolniej niż góra (głębia) ══ */
+  const hills = [];
+  function hillTex(seed, col, top, amp) {
+    const c = document.createElement('canvas'); c.width = 2048; c.height = 512; const x = c.getContext('2d');
+    let r = seed; const rn = () => (r = (r * 9301 + 49297) % 233280) / 233280;
+    const ph = [rn() * 6, rn() * 6, rn() * 6, rn() * 6];
+    const h = u => top + amp * (0.55 * Math.sin(u * 2 * Math.PI * 3 + ph[0]) + 0.3 * Math.sin(u * 2 * Math.PI * 7 + ph[1]) + 0.15 * Math.abs(Math.sin(u * 2 * Math.PI * 13 + ph[2])) + 0.25 * Math.max(0, Math.sin(u * 2 * Math.PI * 2 + ph[3])) * 1.6);
+    const g = x.createLinearGradient(0, 0, 0, 512); g.addColorStop(0, col[0]); g.addColorStop(1, col[1]);
+    x.fillStyle = g; x.beginPath(); x.moveTo(0, 512);
+    for (let i = 0; i <= 512; i++) { const u = i / 512; x.lineTo(u * 2048, 512 - h(u)); }
+    x.lineTo(2048, 512); x.closePath(); x.fill();
+    x.fillStyle = 'rgba(255,255,255,0.75)';                    // śnieżne czapy na najwyższych szczytach
+    for (let i = 0; i <= 512; i++) { const u = i / 512, hh = h(u); if (hh > top + amp * 0.85) { x.beginPath(); x.ellipse(u * 2048, 512 - hh + 10, 7, 12, 0, 0, 7); x.fill(); } }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; return t;
+  }
+  [[11, ['#9db9dd', '#c9dcef'], 330, 130, -150, 0.12], [29, ['#7fa7b9', '#b7d0d6'], 250, 115, -130, 0.2], [47, ['#6f9e6b', '#a9cc93'], 160, 85, -110, 0.3]].forEach(([seed, col, top, amp, z, par], i) => {
+    const t = hillTex(seed, col, top, amp);
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(420, 105), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, fog: false }));
+    m.renderOrder = -3 + i * 0.1; m.userData = { z, par }; scene.add(m); hills.push(m);
+  });
+  L.load(A + 'pano/tlo-gory.webp', t => {                     // jeśli jest obrazek pasma gór, zastępuje rysowane pasma
+    t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; hills.forEach((h, i) => { h.visible = i === 1; }); hills[1].material.map = t; hills[1].material.needsUpdate = true; }, undefined, () => {});
+  function hillsStep() {
+    hills.forEach(h => { const u = h.userData; h.position.set(cam.position.x, cam.position.y - 44 + 0.32 * (-u.z) * 0.32, u.z);
+      h.material.map.offset.x = (camX / W) * u.par; h.visible = h.visible !== false && !(far && false); });
+  }
   /* świetliki: miękka świecąca plamka (żółto-zielona) */
   const glowC = document.createElement('canvas'); glowC.width = glowC.height = 64;
   { const x = glowC.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
@@ -414,9 +524,9 @@ if (R) {
     x.fillStyle = g; x.fillRect(0, 0, 64, 64); }
   const glowT = new THREE.CanvasTexture(glowC), flies = [];
   function fliesStep(now) {
-    const on = !far && story >= 2, t = now / 1000;
+    const t = now / 1000;
     flies.forEach(f => {
-      f.m.visible = on; if (!on) return;
+      const on = !far && f.when(); f.m.visible = on; if (!on) return;
       const dx = 1.1 * Math.sin(t * 0.13 + f.cx), dy = 0.35 * Math.sin(t * 0.21 + f.cx * 1.3);          // cała gromadka powoli wędruje
       const x = wrapTo(f.cx + dx + f.rx * Math.sin(t * f.a + f.ph), camX), y = f.cy + dy + f.ry * Math.sin(t * f.b + f.ph * 1.7);
       f.m.position.set(x, y, zOf(x, y) + 0.9);
@@ -477,18 +587,36 @@ if (R) {
     bolt.position.x += storm.bx || 0;
     storm.lit = on && f < 320 ? 1 - f / 320 : 0;
   }
+  const CLOUD = { x: 0, y: CH_Y[0][0] + 3, px: 0, py: 0, open: false, k: 0 };   // px/py: miejsce na ścieżce; po otwarciu odpływa w bok
+  function cloudStep(dt) {
+    const tx = CLOUD.open ? CLOUD.px + 1.2 : CLOUD.px, ty = CLOUD.open ? CLOUD.py + 2.6 : CLOUD.py + 0.15;
+    if (CLOUD.snap) { CLOUD.x = tx; CLOUD.y = ty; CLOUD.snap = false; }
+    CLOUD.x += (tx - CLOUD.x) * Math.min(1, dt * 0.9); CLOUD.y += (ty - CLOUD.y) * Math.min(1, dt * 0.9);
+    views.forEach(m => { const u = m.userData; if (u.gate) { u.bx = CLOUD.x; u.by = CLOUD.y; } });
+    if (storm.rain) [storm.rain, storm.bolt].forEach(o => { o.userData.bx = CLOUD.x; o.userData.by = CLOUD.y + 2.9 * 0.32; });
+  }
   function storyObjects() {
     // Chmurka-Mruczka na przejściu Polanka → Staw: smutna, dopóki 1. rozdział nie jest ukończony, potem wesoła
-    const yc = CH_Y[1][0] - 0.2, [cx, cy] = besidePath(yc, 2.3);
-    // smutna = burzowa: szeroka, ciemna, z deszczem i błyskawicami; po udobruchaniu (1. rozdział) jasna i wesoła
-    // burzowa ma ręce założone (są na obrazku) — trzęsie się i błyska; wesoła macha prawdziwymi łapkami wyciętymi z obrazka
-    deco('chmurka-smutna', cx, cy, 3.4, { when: () => story < 1, bob: 0.2, out: 0.9, wide: 1.15, storm: true, cloud: true });
-    deco('chmurka-wesola', cx, cy, 3.3, { when: () => story >= 1, bob: 0.35, out: 0.9, cloud: true }).then(m => cloudArms(m));
-    stormFx(cx, cy, 2.9, () => story < 1);
+    // Chmurka-Mruczka zagradza ścieżkę w 1. rozdziale (w dużej przerwie między dwoma zadankami, bez kółka).
+    // Burzowa stoi na drodze, kibic zatrzymuje się przed nią; po ukończeniu zadanka przed nią rozpogadza się i odsuwa na bok.
+    const cx = CLOUD.x, cy = CLOUD.y;
+    deco('chmurka-smutna', cx, cy, 3.4, { when: () => !CLOUD.open, bob: 0.2, out: 0.9, wide: 1.15, storm: true, cloud: true, gate: true });
+    deco('chmurka-wesola', cx, cy, 3.3, { when: () => CLOUD.open, bob: 0.35, out: 0.9, cloud: true, gate: true }).then(m => cloudArms(m));
+    stormFx(cx, cy, 2.9, () => !CLOUD.open);
 
     // Świetliki w lesie: drobne plamki światła w gromadkach, krążą i migoczą, gdy las ożyje (po 2. rozdziale)
-    for (let i = 0; i < 7; i++) { const yy = CH_Y[2][0] + (CH_Y[2][1] - CH_Y[2][0]) * (i + 0.5) / 7, [fx, fy] = besidePath(yy, (i % 2 ? -1 : 1) * rnd(1.4, 2.6), rnd(-1, 1));
-      for (let j = 0, nj = 7 + Math.floor(Math.random() * 6); j < nj; j++) {
+    const swarm = (fx, fy, n, when, big = 1) => {
+      for (let j = 0; j < n; j++) {
+        const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowT, transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, fog: false }));
+        const sc = rnd(0.14, 0.3) * big; m.scale.set(sc, sc, 1); m.renderOrder = 33; m.visible = false; M.add(m);
+        flies.push({ m, when, cx: fx, cy: fy + 0.4, ph: rnd(0, 6.28), a: rnd(0.35, 1.0), b: rnd(0.45, 1.2), rx: rnd(0.25, 1.0), ry: rnd(0.15, 0.55), sc, k: rnd(1.5, 3.2) });
+      } };
+    // tarasy (po 1. rozdziale, nieliczne), las (po 2. — dużo), źródło na szczycie (po finale)
+    for (let i = 0; i < 4; i++) { const yy = CH_Y[1][0] + (CH_Y[1][1] - CH_Y[1][0]) * (i + 0.5) / 4, [fx, fy] = besidePath(yy, (i % 2 ? 1 : -1) * rnd(1.6, 2.8), rnd(-1, 1)); swarm(fx, fy, 5, () => story >= 1, 0.85); }
+    for (let i = 0; i < 12; i++) { const yy = CH_Y[2][0] + (CH_Y[2][1] - CH_Y[2][0]) * (i + 0.5) / 12, [fx, fy] = besidePath(yy, (i % 2 ? -1 : 1) * rnd(1.4, 3.0), rnd(-1.5, 1.5)); swarm(fx, fy, 8 + Math.floor(Math.random() * 6), () => story >= 2, 1.1); }
+    for (let i = 0; i < 3; i++) swarm(SPRING.x + rnd(-2.5, 2.5), SPRING.y - rnd(0.5, 2), 7, () => finaleSeen, 1.2);
+    for (let i = 0; i < 0; i++) { const fx = 0, fy = 0;
+      for (let j = 0, nj = 0; j < nj; j++) {
         const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowT, transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, fog: false }));
         const sc = rnd(0.13, 0.28); m.scale.set(sc, sc, 1); m.renderOrder = 33; m.visible = false; M.add(m);
         flies.push({ m, cx: fx, cy: fy + 0.4, ph: rnd(0, 6.28), a: rnd(0.35, 1.0), b: rnd(0.45, 1.2), rx: rnd(0.25, 1.0), ry: rnd(0.15, 0.55), sc, k: rnd(1.5, 3.2) });
@@ -503,7 +631,8 @@ if (R) {
     for (let i = 0; i < 6; i++) { const yy = CH_Y[2][0] + (CH_Y[2][1] - CH_Y[2][0]) * (i + 0.5) / 6, [bx, by] = besidePath(yy, (i % 2 ? 1 : -1) * rnd(1.6, 2.6), rnd(-1.5, 1.5));
       deco(i % 2 ? 'ptak-spiew' : 'ptak', bx, by, 0.6, { when: () => story >= 3 || finaleSeen, bob: 0.06, ci: 2 }); }
     // Źródło na szczycie: zamiast Zatora po finale
-    deco('zrodlo', pathX(PY1) % W, PY1 + 1.6, 2.6, { when: () => finaleSeen });
+    deco('zrodlo', SPRING.x, SPRING.y, 2.6, { when: () => finaleSeen });
+    riverBuild();
   }
   function scatterAll() {
     const inT = n => { const [a, b] = tierY(n); return rnd(a + 0.6, b - 0.8); };
@@ -642,8 +771,8 @@ if (R) {
         const sm = t => t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t);
         // „czysty” pas piętra: nad dołem piętra, a pod miejscem, gdzie wchodzi rozmyty dół piętra powyżej
         const TN = ['P1', 'P2', 'P3'][ci], [ta, tb] = tierY(TN), ti = TIERS.findIndex(t => t.name === TN), nxt = TIERS[ti + 1];
-        const ovN = nxt ? nxt.h * FADE / (1 - FADE) : 0, lo = Math.max(y0, ta + 0.15 * (tb - ta)), hi = Math.max(lo + 0.6, tb - 0.55 * ovN);
-        const mid = (lo + hi) / 2, yEnd = Math.max(hi, y1);
+        const ovN = nxt ? nxt.h * FADE / (1 - FADE) : 0, lo = Math.max(y0, ta + (ci === 2 ? 0.04 : 0.15) * (tb - ta)), hi = Math.max(lo + 0.6, tb - 0.55 * ovN);
+        const mid = ci === 2 ? lo + 0.3 * (hi - lo) : (lo + hi) / 2, yEnd = Math.max(hi, y1);   // w lesie trzymamy się niżej, pod drzewami
         const ycOf = c => mid + (yEnd - mid) * sm((c / cols - 0.86) / 0.14);
         const yOf = (c, j) => Math.min(Math.max(hi, ycOf(c)) + 0.3, Math.max(lo - 0.2, ycOf(c) + (j - (NJ - 1) / 2) * DY));
         const wv = [], cost = [], from = [];
@@ -651,12 +780,12 @@ if (R) {
         for (let c = 0; c <= cols; c++) {
           cost.push([]); from.push([]);
           for (let j = 0; j < NJ; j++) {
-            const own = -wv[c][j] + 0.03 * Math.abs(yOf(c, j) - ycOf(c));
+            const own = -wv[c][j] + (ci === 2 ? 0.012 : 0.03) * Math.abs(yOf(c, j) - ycOf(c));
             if (!c) { cost[c][j] = own; continue; }
             let best = 1e9, bj = 0;
             for (let k = Math.max(0, j - 3); k <= Math.min(NJ - 1, j + 3); k++) {
               let cross = 0; for (let q = Math.min(j, k); q <= Math.max(j, k); q++) cross = Math.max(cross, -wv[c][q]);   // przejście w pionie przez skałę/ścianę
-              const v = cost[c - 1][k] + 0.06 * (j - k) * (j - k) + (j !== k ? 1.6 * Math.max(0, cross) : 0);
+              const v = cost[c - 1][k] + 0.05 * (j - k) * (j - k) + (j !== k ? 2.4 * Math.max(0, cross) : 0);
               if (v < best) { best = v; bj = k; }
             }
             cost[c][j] = best + own; from[c][j] = bj;
@@ -668,7 +797,11 @@ if (R) {
       for (let it = 0; it < 3; it++) for (let c = 1; c < pts.length - 1; c++) pts[c].y = (pts[c - 1].y + 2 * pts[c].y + pts[c + 1].y) / 4;   // wygładzenie
       const cum = [0]; for (let c = 1; c < pts.length; c++) cum.push(cum[c - 1] + Math.hypot(pts[c].x - pts[c - 1].x, pts[c].y - pts[c - 1].y));
       const R = { pts, cum, L: cum[cum.length - 1] }; routes[ci] = R;
-      list.forEach((s, k) => { const sl = R.L * (k + 0.5) / list.length, q = routeAt(R, sl); pos.push({ s, x: q.x, yy: q.y, ci, sl }); });
+      const gk = ci === 0 ? list.findIndex(s => s.label === '6') : -1, GAP = 2.4, tot = list.length + (gk >= 0 ? GAP : 0);   // za zadankiem 6 stoi chmurka
+      list.forEach((s, k) => { const sl = R.L * (k + 0.5 + (gk >= 0 && k > gk ? GAP : 0)) / tot, q = routeAt(R, sl); pos.push({ s, x: q.x, yy: q.y, ci, sl }); });
+      if (gk >= 0) { const q = routeAt(R, R.L * (gk + 1 + GAP / 2) / tot), was = CLOUD.open, first = !CLOUD.k++;
+        CLOUD.px = q.x; CLOUD.py = q.y; CLOUD.open = list[gk].state === 'done';
+        if (first) CLOUD.snap = true; else if (CLOUD.open && !was) { shakeT = performance.now(); shakeA = 0.2; } }
     });
     pos.forEach((p, i) => {
       const m = stick(new THREE.Mesh(markGeo, new THREE.MeshBasicMaterial({ map: markTex(p.s), transparent: true, opacity: p.s.state === 'cur' ? 1 : p.s.state === 'lock' ? 0.7 : 0.92, depthWrite: false, depthTest: false })), p.x, p.yy, 0.06);
@@ -779,7 +912,7 @@ if (R) {
         const front = o => Math.abs((o.matrix.elements[12] - camX) / BU.uRC.value) < 1.25;
         marks.forEach(m => { m.visible = !far && front(m); }); dots.forEach(d => { d.visible = !far && front(d); });
       }
-      birdStep(now, pulse || pending); stormStep(now); fliesStep(now); armsStep(now);
+      birdStep(now, pulse || pending); cloudStep(dt); stormStep(now); fliesStep(now); armsStep(now); riverStep(now, dt); hillsStep();
       lifts.forEach(L2 => {
         L2.g.position.x = wrapTo(L2.bx, camX) - L2.bx; L2.g.visible = !far;
         if (!L2.wag) return;
