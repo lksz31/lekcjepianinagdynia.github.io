@@ -688,7 +688,7 @@ const MG = (() => {
     if (G.lv === 1) G.order.forEach(n => { const y = slotY(L, n), tx = px + L.sp * 0.5; h += '<g class="ln-tag"><rect x="' + tx + '" y="' + (y - 10) + '" width="22" height="20" rx="5" fill="' + ch(n).color + '"/><text x="' + (tx + 11) + '" y="' + (y + 5) + '" text-anchor="middle">' + n + '</text></g>'; });
     svg.setAttribute('viewBox', '0 0 ' + L.W + ' ' + L.H); svg.innerHTML = h;
     const c = $('#lnChair'); c.style.setProperty('--sp', L.sp + 'px'); c.style.setProperty('--cs', L.cs + 'px');
-    const u = $('#lnU'); u.style.setProperty('--sp', L.sp + 'px'); u.style.left = L.fx + 'px'; u.style.top = L.y1 + 'px';
+    const u = $('#lnU'); u.style.setProperty('--sp', L.sp + 'px'); u.style.setProperty('--cs', L.cs + 'px'); u.style.left = L.fx + 'px'; u.style.top = L.y1 + 'px';
     if (G.fy == null) G.fy = slotY(L, G.slot);
     if (G.col) lnBuildGate();
   }
@@ -758,8 +758,11 @@ const MG = (() => {
     if (topEnd > 4) for (let i = 4; i >= 0; i--) {
       const y = L.y1 - i * L.sp; if (y >= topEnd - 2) continue;
       const len = Math.min(topEnd, y + L.sp * 0.92) - y, th = Math.max(8, L.sp * 0.2);
-      h += '<i class="g-ice" style="top:' + y + 'px;height:' + len + 'px"></i>' +
-        '<i class="g-snow" style="top:' + (y - th * 0.95) + 'px;height:' + (th * 0.9) + 'px"></i>';
+      // duże sople (obrazek ma własną czapę śniegu — chowa się pod liną), a na wierzchu oblodzony odcinek liny ze śniegiem i soplikami
+      // lina-sople: lina ma ~160 px grubości na 376 px wysokości obrazka, środek liny 118 px od góry
+      const lh = th * 376 / 160;
+      h += '<i class="g-ice" style="top:' + (y - th * 0.35) + 'px;height:' + (len + th * 0.35) + 'px"></i>' +
+        '<i class="g-lina" style="top:' + (y - th * 118 / 160) + 'px;height:' + lh + 'px;background-size:auto ' + lh + 'px"></i>';
     }
     // choinki w naturalnych proporcjach: czubek najwyższej tuż pod luką, niżej gęsty las aż do ziemi
     // szeroka zapora z kilku dużych drzew: widać tylko czubki, środkowe sięgają pod samą lukę
