@@ -635,7 +635,7 @@ const MG = (() => {
     stage.innerHTML = '<div class="mg-scene lines-scene"><div class="ln-ropes" id="lnRopes"></div><svg class="ln-svg" id="lnSvg"></svg><div class="ln-col" id="lnCol"></div>' +
       '<div class="ln-uwrap" id="lnU">' + LN_U + '</div><div class="ln-chair" id="lnChair"><div class="lnc-zoom"><i class="lnc-hang"></i><img class="lnc-clamp" src="ui/kolejka/klamra.webp" alt=""><div class="lnc-seat"></div></div></div>' +
       '<div class="ln-arrows"><button id="lnUp" aria-label="w górę">▲</button><button id="lnDn" aria-label="w dół">▼</button></div><div class="mg-score" id="lnScore"></div></div>';
-    buildKbd(G.notes, { icons: lv <= 2, letters: true });
+    $('#play').classList.add('no-kbd');                     // w jeździe tylko palec / myszka — bez klawiatury
     const order = G.notes.slice().sort((a, b) => STEP[a] - STEP[b]);
     const total = [0, 8, 10, 12][lv], queue = [];
     while (queue.length < total) { const bag = G.notes.slice().sort(() => Math.random() - 0.5); bag.forEach(n => { if (queue.length < total && n !== queue[queue.length - 1]) queue.push(n); }); }
@@ -658,9 +658,10 @@ const MG = (() => {
   document.addEventListener('keydown', e => { if (!G || G.done || G.kind !== 'lines') return;
     if (e.key === 'ArrowUp') { e.preventDefault(); lnStep(1); } else if (e.key === 'ArrowDown') { e.preventDefault(); lnStep(-1); } });
   function lnGeo() {
-    // większe odstępy między linami: pięciolinia zajmuje prawie całą wysokość
-    const g = geo(), sp = Math.max(28, Math.min(98, (g.H - 6) / 5.75));
-    return { W: g.W, H: g.H, sp, px: sp * 0.45, y1: g.H - 1.8 * sp, fx: Math.max(sp * 1.9, g.W * 0.24), gw: Math.max(sp * 2.3, Math.min(g.W * 0.2, sp * 4.2)), sag: sp * 0.13 };
+    // duże odstępy między linami; krzesełko ma własny rozmiar (cs), żeby nie rosło razem z odstępami
+    const g = geo(), sp0 = (g.H - 10) / 5.6, cs = Math.max(44, Math.min(96, sp0 * 0.62, g.W * 0.17));
+    const sp = Math.max(34, Math.min(170, (g.H - 0.82 * cs - 8) / 4.95));
+    return { W: g.W, H: g.H, sp, cs, px: sp * 0.45, y1: g.H - sp - 0.82 * cs - 4, fx: Math.max(cs * 1.6, g.W * 0.24), gw: Math.max(cs * 2.6, Math.min(g.W * 0.36, sp * 3)), sag: sp * 0.1 };
   }
   const slotY = (L, n) => L.y1 - STEP[n] * L.sp / 2;
   function lnNearest(y) { const L = G.L; let best = G.order[0], d = 1e9; G.order.forEach(n => { const dd = Math.abs(slotY(L, n) - y); if (dd < d) { d = dd; best = n; } }); return best; }
@@ -676,17 +677,17 @@ const MG = (() => {
     if (!force && G._lw === L.W && G._lh === L.H) return; G._lw = L.W; G._lh = L.H; G.L = L;
     // grube plecione liny (obrazek powtarzany w poziomie) i drewniany słup z pięcioma kołami — koła wypadają dokładnie na linach
     const th = Math.max(8, L.sp * 0.2), px = L.px;
-    let ropes = '<i class="ln-forest" style="height:' + (L.sp * 0.62) + 'px;--fs:' + (L.sp * 2.6) + 'px"></i><canvas class="ln-cv" id="lnCv"></canvas><div class="ln-poles" id="lnPoles"></div>';
+    let ropes = '<i class="ln-forest" style="height:' + (L.cs * 0.75) + 'px;--fs:' + (L.cs * 2.8) + 'px"></i><canvas class="ln-cv" id="lnCv"></canvas><div class="ln-poles" id="lnPoles"></div>';
     // ozdoby na linach: śpiący ptaszek na górnej linie i lampion pod nią
-    ropes += '<i class="ln-ozd" style="--sx:2;--sy:0;left:' + (L.W * 0.62) + 'px;top:' + (L.y1 - 4 * L.sp) + 'px;--s:' + L.sp + 'px"></i>' +
-      '<i class="ln-ozd hang" style="--sx:1;--sy:0;left:' + (L.W * 0.86) + 'px;top:' + (L.y1 - 3 * L.sp) + 'px;--s:' + L.sp + 'px"></i>';
+    ropes += '<i class="ln-ozd" style="--sx:2;--sy:0;left:' + (L.W * 0.62) + 'px;top:' + (L.y1 - 4 * L.sp) + 'px;--s:' + L.cs + 'px"></i>' +
+      '<i class="ln-ozd hang" style="--sx:1;--sy:0;left:' + (L.W * 0.86) + 'px;top:' + (L.y1 - 3 * L.sp) + 'px;--s:' + L.cs + 'px"></i>';
     $('#lnRopes').innerHTML = ropes;
     G.poles = []; G.poleGap = Math.max(L.W * 0.85, L.sp * 9);
     for (let x = L.fx - L.sp * 1.4; x < L.W + G.poleGap; x += G.poleGap) lnAddPole(x);
     let h = '';
     if (G.lv === 1) G.order.forEach(n => { const y = slotY(L, n), tx = px + L.sp * 0.5; h += '<g class="ln-tag"><rect x="' + tx + '" y="' + (y - 10) + '" width="22" height="20" rx="5" fill="' + ch(n).color + '"/><text x="' + (tx + 11) + '" y="' + (y + 5) + '" text-anchor="middle">' + n + '</text></g>'; });
     svg.setAttribute('viewBox', '0 0 ' + L.W + ' ' + L.H); svg.innerHTML = h;
-    const c = $('#lnChair'); c.style.setProperty('--sp', L.sp + 'px');
+    const c = $('#lnChair'); c.style.setProperty('--sp', L.sp + 'px'); c.style.setProperty('--cs', L.cs + 'px');
     const u = $('#lnU'); u.style.setProperty('--sp', L.sp + 'px'); u.style.left = L.fx + 'px'; u.style.top = L.y1 + 'px';
     if (G.fy == null) G.fy = slotY(L, G.slot);
     if (G.col) lnBuildGate();
@@ -726,12 +727,16 @@ const MG = (() => {
   }
   /* słup wyciągu: drewniany, sięga ziemi, pięć kół kręci się na linach (słupy mijamy po drodze) */
   function lnAddPole(x) {
-    const L = G.L, k = L.sp / 187, el = document.createElement('div'); el.className = 'ln-polebox';
-    const top = L.y1 - 1015 * k;
-    let h = '<i class="lp-post" style="left:' + (-46 * k) + 'px;top:' + (top + 1000 * k) + 'px;width:' + (92 * k) + 'px;height:' + (L.H - top - 1000 * k + 4) + 'px"></i>' +
-      '<img src="ui/kolejka/slup.webp" alt="" style="left:' + (-216 * k) + 'px;top:' + top + 'px;width:' + (432 * k) + 'px">';
-    [268, 456, 643, 830, 1015].forEach(y => { h += '<i class="lp-wheel" style="left:' + (-75 * k) + 'px;top:' + (top + (y - 75) * k) + 'px;width:' + (150 * k) + 'px;height:' + (150 * k) + 'px"></i>'; });
-    h += '<i class="lp-foot" style="left:' + (-1.3 * L.sp / 2) + 'px;width:' + (1.3 * L.sp) + 'px"></i>';
+    // słup składany z kawałków obrazka: każde koło siedzi na swojej linie, a między kołami jest sam pal —
+    // dzięki temu duży rozstaw lin nie robi z kół olbrzymów
+    const L = G.L, k = Math.min(L.sp, L.cs * 1.5) / 187, el = document.createElement('div'); el.className = 'ln-polebox';
+    const WY = [268, 456, 643, 830, 1015], R = 94, ly = j => L.y1 - (4 - j) * L.sp, top = ly(0) - WY[0] * k;
+    const seg = (y0, y1, at) => '<i class="lp-seg" style="left:' + (-216 * k) + 'px;top:' + at + 'px;width:' + (432 * k) + 'px;height:' + ((y1 - y0) * k) + 'px;background-size:' + (432 * k) + 'px auto;background-position:0 ' + (-y0 * k) + 'px"></i>';
+    let h = '<i class="lp-post" style="left:' + (-46 * k) + 'px;top:' + (top + 150 * k) + 'px;width:' + (92 * k) + 'px;height:' + (L.H - top - 150 * k + 4) + 'px"></i>';
+    h += seg(0, WY[0] + R, top);
+    WY.forEach((y, j) => { if (j) h += seg(y - R, y + R, ly(j) - R * k); });
+    WY.forEach((y, j) => { h += '<i class="lp-wheel" style="left:' + (-75 * k) + 'px;top:' + (ly(j) - 75 * k) + 'px;width:' + (150 * k) + 'px;height:' + (150 * k) + 'px"></i>'; });
+    h += '<i class="lp-foot" style="left:' + (-0.65 * L.cs) + 'px;width:' + (1.3 * L.cs) + 'px"></i>';
     el.innerHTML = h; $('#lnPoles').appendChild(el); G.poles.push({ el, x });
   }
   function linesScore() { $('#lnScore').innerHTML = '🚡 <b>' + G.ok + '</b> / ' + G.total; prog((G.chairStats ? 0.5 : 0) + G.wave / G.total * (G.chairStats ? 0.5 : 1)); }
@@ -756,10 +761,13 @@ const MG = (() => {
         '<i class="g-snow" style="top:' + (y - th * 0.95) + 'px;height:' + (th * 0.9) + 'px"></i>';
     }
     // choinki w naturalnych proporcjach: czubek najwyższej tuż pod luką, niżej gęsty las aż do ziemi
-    // jedno duże drzewo: widać tylko jego czubek, który sięga pod samą lukę (reszta drzewa jest poniżej ekranu)
+    // szeroka zapora z kilku dużych drzew: widać tylko czubki, środkowe sięgają pod samą lukę
     if (botStart < L.H - 4) {
-      const TA = 490 / 723, tw = Math.max(w * 1.15, L.sp * 2.2), th = tw / TA;
-      h += '<img class="g-tree" src="ui/kolejka/choinka.webp" alt="" style="left:' + ((w - tw) / 2) + 'px;top:' + botStart + 'px;width:' + tw + 'px;height:' + th + 'px">';
+      const TA = 490 / 723, tw = Math.max(L.cs * 1.7, w * 0.62), th = tw / TA, n = 4;
+      let t = '';
+      for (let k = 0; k < n; k++) { const cx = w * (k + 0.5) / n, drop = Math.abs(k - (n - 1) / 2) < 1 ? 0 : L.sp * 0.22;
+        t += '<img class="g-tree' + (drop ? ' back' : '') + '" src="ui/kolejka/choinka.webp" alt="" style="left:' + (cx - tw / 2) + 'px;top:' + (botStart + drop) + 'px;width:' + tw + 'px;height:' + th + 'px">'; }
+      h += t;
     }
     h += '</div>';
     $('#lnCol').innerHTML = h;
@@ -825,7 +833,7 @@ const MG = (() => {
     }
     linesScore();
   }
-  function linesPress(n) { if (G.notes.includes(n) && G.L) lnMoveTo(n); }
+  function linesPress(n) { }                               // jazda: sterowanie tylko palcem lub myszką
   function linesFinish() {
     if (G.outro) return; G.outro = true;
     const e = G.crash, lineStars = e === 0 ? 3 : e <= 2 ? 2 : e <= G.total / 2 ? 1 : 0;
