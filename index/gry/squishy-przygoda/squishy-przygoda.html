@@ -26,7 +26,7 @@
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
 html,body{margin:0;height:100%;}
-body{font-family:'Nunito',system-ui,sans-serif;color:var(--ink);background:url("ui/tlo-kawaii.webp") center top/480px auto repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M24 30c-4-6 4-11 8-5 4-6 12-1 8 5l-8 8z' fill='%23ffc6dd'/%3E%3Cpath d='M118 22l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z' fill='%23ffe7a3'/%3E%3Ccircle cx='86' cy='88' r='4' fill='%23c9e7ff'/%3E%3Cpath d='M40 118a9 9 0 0 1 17-3 7 7 0 0 1 9 8H38a6 6 0 0 1 2-5z' fill='%23ffffff'/%3E%3Cpath d='M128 112c-3-5 3-9 6-4 3-5 10-1 6 4l-6 6z' fill='%23d9ccff'/%3E%3Ccircle cx='70' cy='26' r='3' fill='%23c8f0d8'/%3E%3Cpath d='M98 140l2 4 4 1-3 3 1 4-4-2-4 2 1-4-3-3 4-1z' fill='%23ffd2b8'/%3E%3C/g%3E%3C/svg%3E") 0 0/160px 160px repeat,linear-gradient(160deg,#fff0f7 0%,#f1f0ff 45%,#e9f7ff 100%) fixed;background-color:#f6f2ff;overflow-x:hidden;}   /* kawaii: pastelowe serduszka, gwiazdki i chmurki */
+body{font-family:'Nunito',system-ui,sans-serif;color:var(--ink);background:url("ui/tlo-kawaii.webp?v=2") center top/520px auto repeat,linear-gradient(160deg,#fff0f7 0%,#f1f0ff 45%,#e9f7ff 100%) fixed;background-color:#f6f2ff;overflow-x:hidden;}   /* kawaii: pastelowe serduszka, gwiazdki i chmurki */
 button{font-family:inherit;}
 .hidden{display:none!important;}
 img{user-select:none;-webkit-user-drag:none;}
@@ -212,7 +212,8 @@ img{user-select:none;-webkit-user-drag:none;}
 #play.kbd-big .wkey.seated img{opacity:.25;filter:grayscale(1);}
 #play.kbd-big .wkey.nope{animation:chNope .8s ease-out;}
 .ln-outro.meta{background:center bottom/cover no-repeat;}
-.ln-outro.meta .lo-station{display:none;}
+.ln-outro.meta .lo-station,.ln-outro.meta .lo-rope{display:none;}
+.ln-outro.meta .lo-chair{top:0;}
 @keyframes lvPulse{0%,100%{scale:1}50%{scale:1.07}}
 .dlg.dlg-st{height:min(88vh,600px);display:flex;flex-direction:column;align-items:center;}   /* okno zadanka zawsze tej samej wysokości */
 .dlg.dlg-st .say{flex:1 1 auto;min-height:5em;overflow-y:auto;}
@@ -247,6 +248,11 @@ img{user-select:none;-webkit-user-drag:none;}
 @keyframes finTremble{0%,100%{translate:0 0}20%{translate:-3px 1px}40%{translate:3px -1px}60%{translate:-2px 0}80%{translate:2px 1px}}
 .fin-fount{position:absolute;left:50%;bottom:36%;width:min(20%,150px);height:44%;transform:translateX(-50%) scaleY(0);transform-origin:50% 100%;transition:transform .7s cubic-bezier(.3,1.4,.5,1);background:url('ui/final/fontanna.webp') center bottom/contain no-repeat;}
 .fin-scene.fountain .fin-fount{transform:translateX(-50%) scaleY(1);}
+.fin-scene.has-fount .fin-fount i{display:none;}
+.fin-scene.has-fount .fin-fount{width:min(26%,190px);height:52%;}
+.fin-scene.has-bg .fin-bed{display:none;}
+.fin-scene.has-bg .fin-bg{background-size:cover;background-position:center 70%;}
+.fin-cr{transition:opacity .4s;}
 .fin-fount i{position:absolute;left:50%;bottom:0;width:26%;height:100%;margin-left:-13%;border-radius:50% 50% 30% 30%;background:linear-gradient(0deg,rgba(126,203,234,.95),rgba(220,245,255,.85) 70%,rgba(255,255,255,0));animation:finJet 1s ease-in-out infinite alternate;}
 .fin-fount i:nth-child(2){width:18%;margin-left:-32%;height:70%;rotate:-18deg;transform-origin:50% 100%;animation-delay:.3s;}
 .fin-fount i:nth-child(3){width:18%;margin-left:14%;height:70%;rotate:18deg;transform-origin:50% 100%;animation-delay:.6s;}
@@ -756,11 +762,11 @@ h1.logo img{height:clamp(34px,6vw,54px);width:auto;display:block;filter:drop-sha
 <div id="overlay" class="overlay hidden"></div>
 <div id="bubbles"></div>
 
-<script src="js/dane.js?v=202612201900"></script>
+<script src="js/dane.js?v=202612202120"></script>
 <script src="js/dzwiek.js?v=202612211500"></script>
 <script src="js/harmonia.js?v=202612172200"></script>
-<script src="js/gra.js?v=202612202000"></script>
-<script src="js/minigry.js?v=202612202010"></script>
-<script type="module" src="js/gora.js?v=202612202000"></script>
+<script src="js/gra.js?v=202612202120"></script>
+<script src="js/minigry.js?v=202612202120"></script>
+<script type="module" src="js/gora.js?v=202612202120"></script>
 </body>
 </html>

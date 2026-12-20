@@ -725,13 +725,7 @@ if (R) {
       deco(i % 2 ? 'ptak-spiew' : 'ptak', bx, by, 0.6, { when: () => story >= 3 || finaleSeen, bob: 0.06, ci: 2 }); }
     // Źródło na szczycie: zamiast Zatora po finale
     deco('zrodlo', JAM_X + 0.5, JAM_Y - 0.5, 2.2, { when: () => finaleSeen });   // źródło tryska tam, gdzie stał zator; wodospadzik trafia w koryto
-    // jezioro na samym czubku (obrazek gora/spr/jezioro.webp — jedna klatka, jeśli jest)
-    L.load(A + 'spr/jezioro.webp?v=1', t => { t.colorSpace = THREE.SRGBColorSpace;
-      const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, alphaTest: 0.05 })), w = 5.2;
-      m.center.set(0.5, 0.2); m.scale.set(w, w * t.image.height / t.image.width, 1); m.renderOrder = 26;
-      m.position.set(SPRING.x, SPRING.y + 0.2, zOf(SPRING.x, SPRING.y + 0.2) + 0.4);
-      m.userData = { bx: SPRING.x, by: SPRING.y + 0.2, deco: true, n: 'jezioro', h: w, ci: 3, ph: 0, t, view: 0 }; M.add(m); views.push(m);
-    }, undefined, () => {});
+    // jezioro na czubku jest na obrazku szczytu widzianego z góry (pano/szczyt-kolo.webp)
     riverBuild();
   }
   function scatterAll() {
