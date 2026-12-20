@@ -31,7 +31,7 @@ if (R) {
   const rnd = (a, b) => a + Math.random() * (b - a);
 
   /* zbocze: x wzdłuż góry (pętla o długości W), y w górę, z w głąb (zbocze odchyla się do tyłu, podnóże rozlewa się do przodu) */
-  const W = 64, TAU = Math.PI * 2;
+  const W = 128, TAU = Math.PI * 2;   // obszerna góra: 8 panoram dookoła na każdym piętrze
   let YC = 1e9;                                    // od tej wysokości zbocze zwija się do tyłu (szczyt)
   const zBase = y => (y >= 0 ? -0.42 * y : -0.42 * y + 0.16 * y * y) - (y > YC ? 0.2 * (y - YC) * (y - YC) : 0);
   const bump = (x, y) => { const k = TAU * x / W; return 0.35 * Math.sin(3 * k + 0.25 * y) + 0.18 * Math.sin(7 * k - 0.4 * y + 1.7) + 0.1 * Math.sin(13 * k + 0.8 * y + 0.4); };
@@ -41,18 +41,13 @@ if (R) {
   const pn = k => A + 'pano/' + k + '.webp', twice = k => [pn(k), { src: pn(k), flip: true }, pn(k), { src: pn(k), flip: true }];
   const PANO_ASP = 1493 / 640;                     // panoramy 1493×640 — piętra mają dokładnie ich proporcje (bez rozciągania)
   const meadow = ['p1a', 'p1b', 'p1c', 'p1d'].map(pn), wide = meadow.concat(meadow.map(src => ({ src, flip: true })));
-  const flipped = ks => ks.map(k => ({ src: pn(k), flip: true }));
-  // dodatkowe piętra (Q) wydłużają górę; dopóki nie ma do nich osobnych grafik (p1e…, p2e…, p3e…), używają odbitych panoram
-  // swojego rozdziału w innej kolejności — każda klatka zachowuje swoje proporcje
-  const more = (ks, fallback) => ks.map((k, i) => ({ src: pn(k), alt: fallback[i] }));
+  const eight = k => [0, 1, 2, 3, 4, 5, 6, 7].map(i => i % 2 ? { src: pn(k), flip: true } : pn(k));
+  // każdy rozdział to jedno szerokie piętro z 8 panoram (stare a–d + nowe e–h) — tak jak na sklejonej mapie
   const TIERS = [
-    ['B', wide], ['Ł0', twice('l0')], ['P1', ['p1a', 'p1b', 'p1c', 'p1d'].map(pn)],
-    ['Q1', more(['p1e', 'p1f', 'p1g', 'p1h'], flipped(['p1c', 'p1a', 'p1d', 'p1b']))],
-    ['Ł1', twice('l1')], ['P2', ['p2a', 'p2b', 'p2c', 'p2d'].map(pn)],
-    ['Q2', more(['p2e', 'p2f', 'p2g', 'p2h'], flipped(['p2c', 'p2a', 'p2d', 'p2b']))],
-    ['Ł2', twice('l2')], ['P3', ['p3a', 'p3b', 'p3c'].map(pn).concat([{ src: pn('p3b'), flip: true }])],   // bez panoramy z nutową kolejką (niespójna z resztą)
-    ['Q3', more(['p3e', 'p3f', 'p3g', 'p3h'], flipped(['p3c', 'p3a', 'p3b', 'p3c']))],
-    ['Ł3', twice('l3')], ['P4', ['p4a', 'p4b', 'p4c', 'p4a'].map(pn)],
+    ['B', wide], ['Ł0', eight('l0')], ['P1', ['p1a', 'p1b', 'p1c', 'p1d', 'p1e', 'p1f', 'p1g', 'p1h'].map(pn)],
+    ['Ł1', eight('l1')], ['P2', ['p2a', 'p2b', 'p2c', 'p2d', 'p2e', 'p2f', 'p2g', 'p2h'].map(pn)],
+    ['Ł2', eight('l2')], ['P3', ['p3a', 'p3b', 'p3c', 'p3e', 'p3f', 'p3g', 'p3h'].map(pn).concat([{ src: pn('p3b'), flip: true }])],
+    ['Ł3', eight('l3')], ['P4', ['p4a', 'p4b', 'p4c', 'p4a', 'p4b', 'p4c', 'p4a', 'p4b'].map(pn)],
   ].map(([name, pano]) => ({ name, pano, h: W / (PANO_ASP * pano.length) }));
   let y = -TIERS[0].h;
   TIERS.forEach(T => { T.y0 = y; y += T.h; });
@@ -66,7 +61,8 @@ if (R) {
   async function panoTex(list, fade) {           // kilka panoram dookoła, z miękkim przejściem między nimi
     const items = await Promise.all(list.map(async e => {            // brak nowej grafiki → zastępcza (alt)
       try { return { img: await loadImg(e.src || e), flip: !!e.flip }; } catch (err) { if (!e.alt) throw err; return { img: await loadImg(e.alt.src || e.alt), flip: !!e.alt.flip }; } }));
-    const H = Math.max(...items.map(o => o.img.height)), ws = items.map(o => o.img.width * H / o.img.height);
+    const H0 = Math.max(...items.map(o => o.img.height)), w0 = items.reduce((a, o) => a + o.img.width * H0 / o.img.height, 0) * 0.86;
+    const H = Math.round(Math.min(H0, H0 * 8192 / w0)), ws = items.map(o => o.img.width * H / o.img.height);   // tekstura najwyżej 8192 px szerokości
     const ov = Math.round(Math.min(...ws) * 0.14), W = Math.round(ws.reduce((a, b) => a + b, 0) - items.length * ov);
     const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
     const seg = (o, w, fade) => {
@@ -89,7 +85,7 @@ if (R) {
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.anisotropy = 8;
     return t;
   }
-  const CH_OF = { B: 0, 'Ł0': 0, P1: 0, Q1: 0, 'Ł1': 1, P2: 1, Q2: 1, 'Ł2': 2, P3: 2, Q3: 2, 'Ł3': 2, P4: 3 };
+  const CH_OF = { B: 0, 'Ł0': 0, P1: 0, 'Ł1': 1, P2: 1, 'Ł2': 2, P3: 2, 'Ł3': 2, P4: 3 };
   const lifeU = [0, 1, 2, 3].map(() => ({ value: 0.15 })), lifeWant = [0.15, 0.15, 0.15, 0.15];
   /* Zawijanie pod szczytem: na dole zbocze jest płaskie, wyżej coraz mocniej zawija się w walec wokół szczytu
      (wygląda, jakbyśmy obchodzili górę dookoła). Robi to shader dla wszystkiego, co leży na górze. */
@@ -100,7 +96,7 @@ if (R) {
     varying float vBA; varying float vBY;
     vec3 bendP(vec3 p) {
       // kształt: podnóże szerokie i prawie płaskie, wyżej coraz węższe (promień r zależy od wysokości)
-      float b = 0.24 + 0.76 * smoothstep(uYB0, uYT, p.y);
+      float b = 0.42 + 0.58 * smoothstep(uYB0, uYT, p.y);
       vBA = 0.0; vBY = p.y;
       float r = uW / (6.2831853 * b);
       float zs = (p.y >= 0.0 ? -0.42 * p.y : -0.42 * p.y + 0.16 * p.y * p.y) - (p.y > uYC ? 0.2 * (p.y - uYC) * (p.y - uYC) : 0.0);
@@ -119,7 +115,7 @@ if (R) {
     }
   `;
   const smJ = (a, b, v) => { const t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
-  const radAt = y => W / (TAU * (0.24 + 0.76 * smJ(BU.uYB0.value, BU.uYT.value, y)));   // promień góry na danej wysokości
+  const radAt = y => W / (TAU * (0.42 + 0.58 * smJ(BU.uYB0.value, BU.uYT.value, y)));   // promień góry na danej wysokości
   function bendJS(x, y, z) {                          // to samo co bendP w shaderze — gdzie punkt naprawdę ląduje na ekranie
     const uYT = BU.uYT.value, r = radAt(y), zs = zBase(y), cx = BU.uCamX.value;
     let rr = r + (z - zs); const ang = (x - cx) / BU.uRC.value, a0 = x * TAU / W;
@@ -193,7 +189,7 @@ if (R) {
         const x = p.getX(i) + W / 2, yy = p.getY(i) + CAP_Y0 + H / 2, th = TAU * x / W;
         p.setXYZ(i, x, yy, zOf(x, yy) + 0.3);           // trochę nad ścianą, żeby nigdzie jej nie przebijała (brzeg i tak jest przezroczysty)
         const n = 0.12 * Math.sin(3 * th + 1.3) + 0.07 * Math.sin(7 * th + 0.4) + 0.04 * Math.sin(13 * th + 2.2);
-        const r = W / (TAU * (0.24 + 0.76 * sm(tierY('P3')[0], uYT, yy))), ys = uYT - 3.5;
+        const r = W / (TAU * (0.42 + 0.58 * sm(tierY('Ł2')[0], uYT, yy))), ys = uYT - 3.5;
         const t = Math.min(1, Math.max(0, (yy - ys) / 6)), ph = t * Math.PI / 2;
         const rr = (r + bump(x, yy) + 0.3) * Math.pow(Math.max(Math.cos(ph), 0), 1 + n * Math.cos(ph));           // jak w shaderze (bendP)
         const yb = yy < ys ? yy : ys + Math.sin(ph) * (6 + r * 0.22) + r * 0.16 * n * Math.sin(2 * ph);
@@ -307,6 +303,10 @@ if (R) {
   }
   const posAt = u => { const i0 = Math.max(0, Math.min(marks.length - 1, Math.floor(u))), i1 = Math.min(marks.length - 1, i0 + 1), f = u - i0, a = marks[i0].userData, b = marks[i1].userData;
     if (a.ci === b.ci && routes[a.ci]) { const q = routeAt(routes[a.ci], a.sl + (b.sl - a.sl) * f); return { x: q.x, y: q.y, lift: false, f }; }
+    if (a.lift && i1 !== i0 && routes[b.ci]) {            // kolejka do początku trasy, potem pieszo po trasie do kółka
+      const R2 = routes[b.ci], S = R2.pts[0], lw = Math.hypot(S.x - a.x, S.y - a.yy), sp = lw / (lw + b.sl * 2.5 + 1e-6);
+      if (f < sp) { const g = f / sp; return { x: a.x + (S.x - a.x) * g, y: a.yy + (S.y - a.yy) * g, lift: true, f: g }; }
+      const q = routeAt(R2, b.sl * (f - sp) / (1 - sp)); return { x: q.x, y: q.y, lift: false, f }; }
     return { x: a.x + (b.x - a.x) * f, y: a.yy + (b.yy - a.yy) * f, lift: a.lift && i1 !== i0, f }; };
   const uToY = u => { const i0 = Math.max(0, Math.min(marks.length - 1, Math.floor(u))), i1 = Math.min(marks.length - 1, i0 + 1), f = u - i0; return marks[i0].userData.yy + (marks[i1].userData.yy - marks[i0].userData.yy) * f; };
   const sky = Array.from({ length: 12 }, (_, i) => {
@@ -317,11 +317,22 @@ if (R) {
   });
 
   /* ścieżka: wznosi się po skosie, trzy pełne okrążenia góry */
-  const PY0 = 0.8, PY1 = TOP - 2.2, LOOPS = 3;
-  const pathX = yy => (yy - PY0) / (PY1 - PY0) * W * LOOPS;
-  const SPRING = { x: ((pathX(PY1) % W) + W) % W, y: PY1 + 1.6 };   // źródło pod szczytem: tu zaczyna się koryto strumyka
+  /* trasa narysowana na sklejonej mapie (obraz 1546×796, 9 pasów pięter, od góry: szczyt … podnóże):
+     0 — rozdział 1, 1 — rozdział 2, 2 — rozdział 3, 3 — szczyt; między nimi kolejki */
+  const DRAWN = [[[686.0, 698.2], [696.0, 697.9], [706.0, 697.5], [716.0, 696.4], [726.0, 693.8], [736.0, 689.7], [746.0, 684.2], [756.0, 678.3], [766.0, 672.7], [776.0, 668.1], [786.0, 664.5], [796.0, 661.5], [806.0, 658.8], [816.0, 655.8], [826.0, 652.0], [836.0, 647.4], [846.0, 642.8], [856.0, 638.6], [866.0, 634.9], [876.0, 630.7], [886.0, 625.8], [896.0, 620.5], [906.0, 614.6], [916.0, 607.6], [926.0, 599.6], [936.0, 590.6], [946.0, 581.9], [956.0, 574.8], [966.0, 570.0], [976.0, 567.0], [986.0, 565.1], [996.0, 565.0], [1006.0, 567.0]], [[1067.0, 410.7], [1077.0, 407.2], [1087.0, 403.2], [1097.0, 399.1], [1107.0, 395.5], [1117.0, 393.0], [1127.0, 390.9], [1137.0, 387.6], [1147.0, 382.1], [1157.0, 375.6], [1167.0, 370.3], [1177.0, 367.7], [1187.0, 367.3], [1197.0, 368.4], [1207.0, 370.4], [1217.0, 373.1], [1227.0, 376.3], [1237.0, 380.0], [1247.0, 383.4], [1257.0, 386.0], [1267.0, 387.8], [1277.0, 389.9], [1287.0, 393.2], [1297.0, 397.1], [1307.0, 400.4], [1317.0, 402.1], [1327.0, 401.5], [1337.0, 399.1], [1347.0, 396.0], [1357.0, 394.0], [1367.0, 393.4]], [[1497.0, 218.9], [1487.0, 218.7], [1477.0, 219.1], [1467.0, 220.6], [1457.0, 223.6], [1447.0, 227.5], [1437.0, 231.2], [1427.0, 234.3], [1417.0, 236.5], [1407.0, 237.8], [1397.0, 238.3], [1387.0, 238.3], [1377.0, 237.6], [1367.0, 235.7], [1357.0, 232.5], [1347.0, 228.7], [1337.0, 224.5], [1327.0, 220.3], [1317.0, 216.7], [1307.0, 214.2], [1297.0, 213.0], [1287.0, 212.6], [1277.0, 212.4], [1267.0, 211.9], [1257.0, 210.7], [1247.0, 208.7], [1237.0, 205.8], [1227.0, 202.3], [1217.0, 198.6], [1207.0, 194.8], [1197.0, 191.6], [1187.0, 189.4], [1177.0, 188.2], [1167.0, 188.2], [1157.0, 189.6], [1147.0, 191.3], [1137.0, 192.2], [1127.0, 192.7], [1117.0, 194.5], [1107.0, 199.1], [1097.0, 205.4], [1087.0, 210.9], [1077.0, 213.6], [1067.0, 213.6], [1057.0, 211.8], [1047.0, 209.6], [1037.0, 207.1], [1027.0, 204.5], [1017.0, 202.2], [1007.0, 200.6], [997.0, 199.7], [987.0, 199.2], [977.0, 198.7], [967.0, 198.1], [957.0, 198.4], [947.0, 200.5], [937.0, 204.7], [927.0, 209.5], [917.0, 213.1], [907.0, 214.8], [897.0, 214.8], [887.0, 213.6], [877.0, 211.5], [867.0, 209.2], [857.0, 206.8], [847.0, 204.7], [837.0, 203.2], [827.0, 202.4], [817.0, 202.1], [807.0, 202.3], [797.0, 202.6], [787.0, 202.1], [777.0, 201.0], [767.0, 200.3], [757.0, 201.4], [747.0, 204.5], [737.0, 208.8], [727.0, 213.3], [717.0, 217.4], [707.0, 220.5], [697.0, 221.8], [687.0, 222.2], [677.0, 222.5], [667.0, 222.7], [657.0, 222.5], [647.0, 221.7], [637.0, 220.5], [627.0, 219.0], [617.0, 217.1], [607.0, 214.7], [597.0, 212.5], [587.0, 210.9]], [[396.0, 110.8], [386.0, 112.5], [376.0, 115.2], [366.0, 118.7], [356.0, 121.8], [346.0, 123.6], [336.0, 124.3], [326.0, 124.4], [316.0, 124.0], [306.0, 122.6], [296.0, 119.6], [286.0, 114.6], [276.0, 107.5], [266.0, 99.5], [256.0, 92.0], [246.0, 86.4], [236.0, 83.3], [226.0, 82.0], [216.0, 81.4], [206.0, 80.5], [196.0, 78.7], [186.0, 76.1], [176.0, 72.8], [166.0, 69.3], [156.0, 65.7], [146.0, 60.9], [136.0, 52.7], [126.0, 41.5], [116.0, 30.1]]];
+  const D2W = ([dx, dy]) => {
+    const rowH = 796 * 223 / 2085, r = Math.max(0, Math.min(8, Math.floor(dy / rowH))), T = TIERS[8 - r];
+    const ov = r === 8 ? 0 : T.h * FADE / (1 - FADE), f = (dy - r * rowH) / (rowH * (223 + 78) / 223);
+    return { x: dx * W / 1546, y: T.y0 + T.h - f * (T.h + (r === 8 ? T.h * 0.35 : ov)) };
+  };
+  const ROUTE_W = DRAWN.map(seg => seg.map(D2W));
+  const ALLP = ROUTE_W.flat();
+  const PY0 = ROUTE_W[0][0].y, PY1 = ROUTE_W[3][ROUTE_W[3].length - 1].y;
+  const pathX = yy => { let best = ALLP[0], d = 1e9; ALLP.forEach(p => { const e = Math.abs(p.y - yy); if (e < d) { d = e; best = p; } }); return best.x; };
+  const SPRING = { x: ROUTE_W[3][ROUTE_W[3].length - 1].x, y: Math.min(TOP - 0.6, PY1 + 1.6) };   // źródło pod szczytem: tu zaczyna się koryto strumyka
   const nearPath = (x, yy) => Math.abs(wrapTo(x, pathX(yy)) - pathX(yy)) < 3;
-  const CH_Y = [[PY0, tierY('P1')[1] - 0.5], [tierY('P2')[0] + 0.6, tierY('P2')[1] - 0.5], [tierY('P3')[0] + 0.6, PY1]];   // łączniki między piętrami pokonujemy kolejką
+  const yr = pts => [Math.min(...pts.map(p => p.y)), Math.max(...pts.map(p => p.y))];
+  const CH_Y = [yr(ROUTE_W[0]), yr(ROUTE_W[1]), [yr(ROUTE_W[2])[0], PY1]];   // wysokości rozdziałów (z narysowanej trasy)   // łączniki między piętrami pokonujemy kolejką
 
   /* obiekty z 8 widokami (pokazują stronę widzianą z kamery) */
   const ASP = { 'dzwonek-kwiat': 2.28, ptak: 1.02, 'ptak-spiew': 1.11, wagonik: 1.27, 'stacja-gora': 1.095, 'stacja-dol': 0.882, zrodlo: 1.533, echo: 0.72, swietlik: 0.96, mgielka: 0.81, 'chmurka-wesola': 1.275, 'chmurka-smutna': 1.2875,
@@ -377,8 +388,8 @@ if (R) {
   function deco(n, x, yy, h, o = {}) {              // jak spr(), ale z opcjami: when (kiedy widać), bob (unoszenie), view (stały widok), glow
     return loadAtlas(n).then(base => {
       const t = base.clone(); t.repeat.set(1 / 8, 1); t.needsUpdate = true;
-      const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, alphaTest: 0.05, depthWrite: !o.glow }));
-      m.center.set(0.5, 0.12); m.scale.set(h * ASP[n] * (o.wide || 1), h, 1);
+      const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, alphaTest: 0.05, depthWrite: !o.glow, side: o.flip ? THREE.DoubleSide : THREE.FrontSide }));   // lustrzane odbicie: ujemna skala, więc obie strony
+      m.center.set(0.5, 0.12); m.scale.set(h * ASP[n] * (o.wide || 1) * (o.flip ? -1 : 1), h, 1);
       m.position.set(x, yy, zOf(x, yy) + (o.out || 0.3));
       m.userData = Object.assign({ bx: x, by: yy, t, n, ci: 3, h, ph: Math.random() * 6.28, deco: true }, o);
       m.renderOrder = o.glow ? 33 : o.gate ? 44 : 26; if (o.gate) m.material.depthTest = false; M.add(m); views.push(m); return m;   // chmurka-bramka zasłania kropki ścieżki
@@ -885,7 +896,7 @@ if (R) {
     lifts = [];
     marks.forEach((m, i) => {
       if (!m.userData.lift || !marks[i + 1]) return;
-      const A = m.userData, B = marks[i + 1].userData, k = lifts.length;
+      const A = m.userData, S = routes[marks[i + 1].userData.ci].pts[0], B = { x: S.x, yy: S.y }, k = lifts.length, dir = B.x >= A.x ? 1 : -1;   // kolejka do początku ścieżki następnego rozdziału
       // liny nie są rysowane od nowa „gdzieś” — zaczynają się dokładnie tam, gdzie kończą się liny namalowane
       // na ilustracjach stacji (dolnej i górnej), więc wyglądają jak jeden ciągły sznur od domku do domku
       const g = new THREE.Group(); g.renderOrder = 25; M.add(g);
@@ -897,8 +908,8 @@ if (R) {
         return [mk(0.03, '#8f7b5e'), mk(0.016, '#f1e8d4')];   // ciemniejszy brzeg + jasny środek, jak na obrazkach
       });
       const L2 = { g, ropes, bx: A.x, k, i, A, B, parts: [
-        deco('stacja-dol', A.x - 0.9, A.yy - 0.2, 2.2, { view: 1, ci: k }), deco('stacja-gora', B.x + 0.9, B.yy - 0.2, 2.1, { view: 1, ci: k + 1 }),
-        deco('wagonik', A.x, A.yy, 0.95, { view: 1, ci: k + 1, out: 0.7 }) ] };
+        deco('stacja-dol', A.x - 0.9 * dir, A.yy - 0.2, 2.2, { view: 1, ci: k, flip: dir < 0 }), deco('stacja-gora', B.x + 0.9 * dir, B.yy - 0.2, 2.1, { view: 1, ci: k + 1, flip: dir < 0 }),
+        deco('wagonik', A.x, A.yy, 0.95, { view: 1, ci: k + 1, out: 0.7, flip: dir < 0 }) ] };
       L2.parts[0].then(m => { L2.sa = m; }); L2.parts[1].then(m => { L2.sb = m; });
       L2.parts[2].then(w => { L2.wag = w; });
       lifts.push(L2);
@@ -915,51 +926,29 @@ if (R) {
     // trasa każdego rozdziału: ciągła linia wzdłuż zbocza, która trzyma się dróżek z panoram (programowanie dynamiczne),
     // a kółka stoją na niej w równych odstępach — kropki biegną po tej samej trasie
     const pos = []; routes = [];
-    [0, 1, 2].forEach(ci => {
-      const list = data.stations.filter(s => s.ch === ci), [y0, y1] = CH_Y[ci], X0 = ci * W, X1 = ci * W + 0.94 * W;   // każdy rozdział = pełne okrążenie góry (duże odstępy)
-      const cols = Math.max(2, Math.round((X1 - X0) / 0.4)), DY = 0.15, NJ = 41, pts = [];
-      if (pixReady) {
-        // trasa trzyma się jednej trawiastej półki (nisko), nie przecina skalnych ścian, a wspina się dopiero na końcu — przy kolejce
-        const sm = t => t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t);
-        // „czysty” pas piętra: nad dołem piętra, a pod miejscem, gdzie wchodzi rozmyty dół piętra powyżej
-        const TN = ['P1', 'P2', 'P3'][ci], [ta, tb] = tierY(TN), ti = TIERS.findIndex(t => t.name === TN), nxt = TIERS[ti + 1];
-        const ovN = nxt ? nxt.h * FADE / (1 - FADE) : 0, lo = Math.max(y0, ta + (ci === 2 ? 0.04 : 0.15) * (tb - ta)), hi = Math.max(lo + 0.6, tb - 0.55 * ovN);
-        const mid = ci === 2 ? lo + 0.3 * (hi - lo) : (lo + hi) / 2, yEnd = Math.max(hi, y1);   // w lesie trzymamy się niżej, pod drzewami
-        const ycOf = c => mid + (yEnd - mid) * sm((c / cols - 0.86) / 0.14);
-        const yOf = (c, j) => Math.min(Math.max(hi, ycOf(c)) + 0.3, Math.max(lo - 0.2, ycOf(c) + (j - (NJ - 1) / 2) * DY));
-        const wv = [], cost = [], from = [];
-        for (let c = 0; c <= cols; c++) { const x = X0 + (X1 - X0) * c / cols; wv.push([]); for (let j = 0; j < NJ; j++) wv[c][j] = walk(x, yOf(c, j)); }
-        for (let c = 0; c <= cols; c++) {
-          cost.push([]); from.push([]);
-          for (let j = 0; j < NJ; j++) {
-            const own = -wv[c][j] + (ci === 2 ? 0.012 : 0.03) * Math.abs(yOf(c, j) - ycOf(c));
-            if (!c) { cost[c][j] = own; continue; }
-            let best = 1e9, bj = 0;
-            for (let k = Math.max(0, j - 3); k <= Math.min(NJ - 1, j + 3); k++) {
-              let cross = 0; for (let q = Math.min(j, k); q <= Math.max(j, k); q++) cross = Math.max(cross, -wv[c][q]);   // przejście w pionie przez skałę/ścianę
-              const v = cost[c - 1][k] + 0.05 * (j - k) * (j - k) + (j !== k ? 2.4 * Math.max(0, cross) : 0);
-              if (v < best) { best = v; bj = k; }
-            }
-            cost[c][j] = best + own; from[c][j] = bj;
-          }
-        }
-        let j = cost[cols].indexOf(Math.min(...cost[cols]));
-        for (let c = cols; c >= 0; c--) { pts.unshift({ x: X0 + (X1 - X0) * c / cols, y: yOf(c, j) }); if (c) j = from[c][j]; }
-      } else for (let c = 0; c <= cols; c++) pts.push({ x: X0 + (X1 - X0) * c / cols, y: y0 + (y1 - y0) * c / cols });
-      for (let it = 0; it < 3; it++) for (let c = 1; c < pts.length - 1; c++) pts[c].y = (pts[c - 1].y + 2 * pts[c].y + pts[c + 1].y) / 4;   // wygładzenie
+    ROUTE_W.forEach((pts0, ri) => {                   // trasy z rysunku: kółka w równych odstępach, pierwsze i ostatnie na końcach (tam kolejki)
+      const pts = pts0.map(p => ({ x: p.x, y: p.y }));
       const cum = [0]; for (let c = 1; c < pts.length; c++) cum.push(cum[c - 1] + Math.hypot(pts[c].x - pts[c - 1].x, pts[c].y - pts[c - 1].y));
-      const R = { pts, cum, L: cum[cum.length - 1] }; routes[ci] = R;
-      const gk = ci === 0 ? list.findIndex(s => s.label === '6') : -1, GAP = 4.2, tot = list.length + (gk >= 0 ? GAP : 0);   // za zadankiem 6 stoi chmurka
-      list.forEach((s, k) => { const sl = R.L * (k + 0.5 + (gk >= 0 && k > gk ? GAP : 0)) / tot, q = routeAt(R, sl); pos.push({ s, x: q.x, yy: q.y, ci, sl }); });
-      if (gk >= 0) { const q = routeAt(R, R.L * (gk + 1 + GAP / 2) / tot), was = CLOUD.open, first = !CLOUD.k++;
+      routes[ri] = { pts, cum, L: cum[cum.length - 1] };
+    });
+    [0, 1, 2].forEach(ci => {
+      const all = data.stations.filter(s => s.ch === ci), boss = ci === 2 ? all.filter(s => s.boss) : [], list = all.filter(s => !boss.includes(s));
+      const R = routes[ci], n = list.length, gk = ci === 0 ? list.findIndex(s => s.label === '6') : -1, GAP = 4.2, tot = Math.max(1, n - 1 + (gk >= 0 ? GAP : 0));   // za zadankiem 6 stoi chmurka
+      list.forEach((s, k) => { const sl = R.L * (k + (gk >= 0 && k > gk ? GAP : 0)) / tot, q = routeAt(R, sl); pos.push({ s, x: q.x, yy: q.y, ci, sl }); });
+      if (gk >= 0) { const q = routeAt(R, R.L * (gk + 0.5 + GAP / 2) / tot), was = CLOUD.open, first = !CLOUD.k++;
         CLOUD.px = q.x; CLOUD.py = q.y; CLOUD.open = list[gk].state === 'done';
         if (first) CLOUD.snap = true; else if (CLOUD.open && !was) { shakeT = performance.now(); shakeA = 0.2; } }
+      boss.forEach(s => { const R3 = routes[3], q = routeAt(R3, R3.L); pos.push({ s, x: q.x, yy: q.y, ci: 3, sl: R3.L }); });   // finał na szczycie, na końcu ścieżki
     });
     pos.forEach((p, i) => {
       const m = stick(new THREE.Mesh(markGeo, new THREE.MeshBasicMaterial({ map: markTex(p.s), transparent: true, opacity: p.s.state === 'cur' ? 1 : p.s.state === 'lock' ? 0.7 : 0.92, depthWrite: false, depthTest: false })), p.x, p.yy, 0.06);
       Object.assign(m.userData, { idx: p.s.idx, x: p.x, yy: p.yy, ci: p.ci, sl: p.sl }); m.renderOrder = 30; M.add(m); marks.push(m);
       const nx = pos[i + 1]; if (!nx) return;
-      if (nx.ci !== p.ci) { m.userData.lift = true; return; }   // przejście między rozdziałami: kolejka zamiast kropek
+      if (nx.ci !== p.ci) { m.userData.lift = true;            // przejście między rozdziałami: kolejka zamiast kropek, potem pieszo do kółka
+        const R2 = routes[nx.ci], steps = Math.round(nx.sl / 0.6);
+        for (let k = 1; k < steps; k++) { const q = routeAt(R2, nx.sl * k / steps), d = stick(new THREE.Mesh(dotGeo, dotMat.clone()), q.x, q.y, 0.05);
+          d.userData.u = i + 0.5 + 0.5 * k / steps; d.userData.lit = -1e9; d.renderOrder = 30; M.add(d); dots.push(d); }
+        return; }
       const R = routes[p.ci], steps = Math.max(3, Math.round((nx.sl - p.sl) / 0.6));
       for (let k = 1; k < steps; k++) { const q = routeAt(R, p.sl + (nx.sl - p.sl) * k / steps), d = stick(new THREE.Mesh(dotGeo, dotMat.clone()), q.x, q.y, 0.05);
         d.userData.u = i + k / steps; d.userData.lit = -1e9; d.renderOrder = 30; M.add(d); dots.push(d); }
@@ -1072,7 +1061,7 @@ if (R) {
       lifts.forEach(L2 => {
         if (!L2.wag) return;
         // wagonik wiezie kibica, gdy ten przejeżdża; potem kursuje tam i z powrotem (gdy rozdział jest już przejęty)
-        const kp = Math.floor(kibU) === L2.i ? kibU - L2.i : null;
+        const kq = Math.floor(kibU) === L2.i ? posAt(kibU) : null, kp = kq ? (kq.lift ? kq.f : 1) : null;   // faza jazdy kolejką (potem pieszo)
         if (!L2.sa || !L2.sb) return;
         const t = kp !== null ? kp : story >= L2.k + 1 ? 0.5 - 0.5 * Math.cos(now / 6000 + L2.k) : 0.03, p = liftPt(L2, t);
         p.y -= 0.95;
@@ -1099,7 +1088,7 @@ if (R) {
         s.visible = show; if (show) s.position.set(camX + u.dx, yy, zBase(yy) + 0.5 + (u.r % 2) * 0.3); });
       sky.forEach(s => { const u = s.userData; u.x += u.sp * dt; if (u.x > 110) u.x = -110; s.position.set(camX + u.x, camY + u.dy, u.z); });
     }
-    BU.uCamX.value = camX; BU.uYB0.value = tierY('P3')[0];
+    BU.uCamX.value = camX; BU.uYB0.value = tierY('Ł2')[0];
     { const yc = far ? TOP * 0.42 : camY + 1.6; BU.uRC.value += (radAt(yc) - BU.uRC.value) * (BU.uRC.value > 5 ? 0.15 : 1); }   // promień obrotu z wysokości kamery (płynnie)
     ropesStep();
     M.traverse(o => { if (o.material && !o.material.__b && !o.userData.noBend) bendify(o.material); });
