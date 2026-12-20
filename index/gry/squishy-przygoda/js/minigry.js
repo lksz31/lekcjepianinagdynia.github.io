@@ -767,7 +767,7 @@ const MG = (() => {
     const seat = $('#lnChair .lnc-seat'); if (!seat) return;
     const n = G.queue[Math.min(G.wave, G.total - 1)], c = ch(n);
     const withAnimal = G.lv <= 2 || reveal;
-    seat.innerHTML = '<img src="ui/kolejka/siedzisko-' + (withAnimal ? n : '0') + '.webp?v=4" alt="">' +
+    seat.innerHTML = '<img src="ui/kolejka/siedzisko-' + (withAnimal ? n : '0') + '.webp?v=5" alt="">' +
       (withAnimal ? (G.lv === 1 || reveal ? '<span class="nl" style="background:' + c.color + '">' + n + '</span>' : '') : '<i class="ln-head" style="background:' + c.color + '"></i>');
   }
   /* brama: od góry zaśnieżone sople aż do luki, od dołu choinki — wolne jest tylko miejsce pasażera */
@@ -903,7 +903,7 @@ const MG = (() => {
     box.innerHTML = '<i class="lo-rope" style="width:' + (stopX + sh * 0.2) + 'px"></i>' +
       '<div class="lo-station"><img src="ui/kolejka/stacja-meta.webp" alt="" onerror="this.remove()"></div>' +
       G.notes.map((n, k) => '<div class="lo-chair" style="transform:translateX(' + (-gap * (k + 1) - cs) + 'px);transition:transform ' + dur + 's cubic-bezier(.25,.1,.3,1) ' + (0.15) + 's" data-to="' + (stopX - k * gap - cs * 1.3) + '">' +
-        '<i class="lo-hang"></i><img src="ui/kolejka/siedzisko-' + n + '.webp?v=4" alt=""></div>').join('');
+        '<i class="lo-hang"></i><img src="ui/kolejka/siedzisko-' + n + '.webp?v=5" alt=""></div>').join('');
     sc.appendChild(box); sc.classList.add('outro');
     if (meta) {                                              // krzesełka jadą po linie namalowanej na obrazku mety, aż pod pomost domku
       // cała ilustracja zawsze widoczna: na wąskim ekranie wypełnia go, na szerokim mieści się na wysokość, a boki to jej rozmyta kopia
@@ -944,7 +944,7 @@ const MG = (() => {
      (z peronu albo prosto z klawiatury) po kolei: od lewej C, D, E… Potem wszyscy wysiadają — „chcemy usiąść
      od końca!” — i drugi raz od najwyższego. Na koniec pociągamy wajchę, krzesełka odjeżdżają i zaczyna się
      jazda kolejką (gra „linie”) w tym samym zadanku. Stuknięcie klawisza wsadza na pierwsze wolne krzesełko. */
-  const CHAIR_V = '?v=4';
+  const CHAIR_V = '?v=5';
   const bubLayerClear = () => qa('#bubbles .bub[data-for="chairs-say"]').forEach(b => b.remove());
   function startChairs(s) {
     stage.innerHTML = '<div class="mg-scene chair-scene"><div class="ch-ropes" id="chRopes"></div><svg class="ch-svg" id="chSvg"></svg><div class="ch-plat" id="chPlat"><i></i></div>' +
@@ -1081,7 +1081,13 @@ const MG = (() => {
     G.drag = null; qa('#chC .kchair').forEach(c => c.classList.remove('over'));
     let i = chChairAt(e.clientX - d.r.left, e.clientY - d.r.top);
     const tap = Math.hypot(e.clientX - d.sx, e.clientY - d.sy) < 10;
-    if (i < 0 && tap && d.key) i = G.seats.findIndex(x => !x);             // stuknięcie w klawisz = pierwsze wolne krzesełko
+    if (i < 0 && tap && d.key) {                                          // stuknięcie w klawisz = wskakuje (lotem) na pierwsze wolne krzesełko
+      i = G.seats.findIndex(x => !x);
+      if (i >= 0) { const k = keyOf(d.n), c = $('#chC .kchair[data-i="' + i + '"]'); d.el.remove();
+        if (k && c) { const kr = k.getBoundingClientRect(), cr = c.getBoundingClientRect(); G.busy = true;
+          flyBetween(d.n, { x: kr.left + kr.width / 2, y: kr.top + kr.height * 0.4 }, { x: cr.left + cr.width / 2, y: cr.top + cr.height * 0.62 }, cr.width * 0.9,
+            () => { G.busy = false; k.classList.remove('lifting'); G.flyFrom = { x: cr.left + cr.width / 2, y: cr.top + cr.height * 0.62, w: cr.width }; chSeat(d.n, i, null); G.flyFrom = null; }); return; } }
+    }
     if (i < 0) {
       if (d.key) { const r = d.el.getBoundingClientRect(); d.el.remove(); keyOf(d.n) && keyOf(d.n).classList.remove('lifting'); flyToKey(d.n, { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width }); return; }
       d.el.classList.remove('drag'); d.el.style.left = d.x0; d.el.style.top = d.y0; setPose(d.el.querySelector('img'), d.n, 'stoi'); return;
@@ -1128,6 +1134,15 @@ const MG = (() => {
   /* nagle jedno po drugim: „A jednak chcę gdzie indziej!” — zeskakuje z krzesełka; potem układamy jeszcze raz (od końca) */
   const CHANGE = ['A jednak chcę gdzie indziej!', 'Oj, zmieniam zdanie!', 'Chcę usiąść inaczej!', 'Hop — przesiadam się!', 'Tu mi nie pasuje!'];
   /* zwierzątko leci łukiem z punktu (x,y na ekranie) na swój klawisz; klawisz podskakuje, gdy wyląduje */
+  function flyBetween(n, from, to, size, done) {
+    const el = document.createElement('div'); el.className = 'ch-fly'; el.innerHTML = img(n, 'skacze');
+    el.style.cssText = 'left:' + (from.x - size / 2) + 'px;top:' + (from.y - size / 2) + 'px;width:' + size + 'px;height:' + size + 'px';
+    document.body.appendChild(el);
+    const dx = to.x - from.x, dy = to.y - from.y, up = -Math.max(70, Math.min(170, Math.abs(dx) * 0.35 + 70));
+    const a = el.animate([{ transform: 'translate(0,0) scale(.8)' }, { transform: 'translate(' + dx * 0.45 + 'px,' + (dy * 0.45 + up) + 'px) scale(1.15) rotate(' + (dx > 0 ? 15 : -15) + 'deg)', offset: 0.5 },
+      { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(1)' }], { duration: 650, easing: 'cubic-bezier(.3,.1,.4,1)', fill: 'forwards' });
+    a.onfinish = () => { el.remove(); if (done) done(); };
+  }
   function flyToKey(n, from, done) {
     const k = keyOf(n); if (!k) { if (done) done(); return; }
     const r = k.getBoundingClientRect(), s0 = Math.min(110, Math.max(56, from.w || 80)), el = document.createElement('div');
