@@ -93,6 +93,10 @@ img{user-select:none;-webkit-user-drag:none;}
 .lines-scene{background:#cfe8ff !important;touch-action:none;overflow:hidden;}
 .ln-bg{position:absolute;top:0;bottom:0;left:0;width:140%;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.3)),url('tla/tlo-lot.webp') center/cover no-repeat;will-change:transform;pointer-events:none;}
 .ln-ghost{pointer-events:none;z-index:4;}
+.ln-bg.pano{width:100%;background-size:auto 100%!important;background-repeat:repeat-x!important;background-position:0 50%;}
+.ln-bg.fade{background:#cfe8ff!important;}
+.ln-bgl{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;transition:opacity 2.8s ease-in-out;}
+.ln-bgl.on{opacity:1;}
 .lines-scene.outro .ln-ropes,.lines-scene.outro .ln-col,.lines-scene.outro .ln-chair,.lines-scene.outro .ln-uwrap,.lines-scene.outro .ln-arrows,.lines-scene.outro .ln-svg{opacity:0;transition:opacity .6s;}
 .ln-svg{position:absolute;inset:0;width:100%;height:100%;}
 .ln-svg .pole{fill:#7c5a3a;}
@@ -202,6 +206,13 @@ img{user-select:none;-webkit-user-drag:none;}
 .ch-hopoff img{width:100%;height:100%;object-fit:contain;}
 @keyframes chHopOff{0%{translate:0 -40%}40%{translate:0 -90%}100%{translate:0 120%;opacity:.0}}
 .ch-wait.from-key{z-index:12;}
+#play.kbd-big .kbd-keys{height:clamp(130px,22vh,190px);}
+#play.kbd-big .wkey img{width:min(135%,100px);max-width:none;margin:0 -20%;position:relative;z-index:2;filter:drop-shadow(0 3px 4px rgba(0,0,0,.2));}
+#play.kbd-big .wkey{cursor:grab;touch-action:none;}
+#play.kbd-big .wkey.seated img{opacity:.25;filter:grayscale(1);}
+#play.kbd-big .wkey.nope{animation:chNope .8s ease-out;}
+.ln-outro.meta{background:center bottom/cover no-repeat;}
+.ln-outro.meta .lo-station{display:none;}
 @keyframes lvPulse{0%,100%{scale:1}50%{scale:1.07}}
 .dlg.dlg-st{height:min(88vh,600px);display:flex;flex-direction:column;align-items:center;}   /* okno zadanka zawsze tej samej wysokości */
 .dlg.dlg-st .say{flex:1 1 auto;min-height:5em;overflow-y:auto;}
@@ -695,11 +706,11 @@ h1.logo img{height:clamp(34px,6vw,54px);width:auto;display:block;filter:drop-sha
 <div id="overlay" class="overlay hidden"></div>
 <div id="bubbles"></div>
 
-<script src="js/dane.js?v=202612201400"></script>
+<script src="js/dane.js?v=202612201900"></script>
 <script src="js/dzwiek.js?v=202612211500"></script>
 <script src="js/harmonia.js?v=202612172200"></script>
-<script src="js/gra.js?v=202612201810"></script>
-<script src="js/minigry.js?v=202612201700"></script>
-<script type="module" src="js/gora.js?v=202612201800"></script>
+<script src="js/gra.js?v=202612201900"></script>
+<script src="js/minigry.js?v=202612201900"></script>
+<script type="module" src="js/gora.js?v=202612201900"></script>
 </body>
 </html>
