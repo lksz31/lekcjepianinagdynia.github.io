@@ -18,7 +18,7 @@ if (R) {
   R.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); R.outputColorSpace = THREE.SRGBColorSpace;
   const cv = R.domElement; cv.className = 'gora-cv';
   const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(new THREE.Color('#e3eef5'), 15, 38);
+  scene.fog = new THREE.Fog(new THREE.Color('#d6ecff'), 20, 52);
   { const sky = document.createElement('canvas'); sky.width = 4; sky.height = 256;
     const x = sky.getContext('2d'), g = x.createLinearGradient(0, 0, 0, 256);
     g.addColorStop(0, '#5fa8e6'); g.addColorStop(0.45, '#9fd0f2'); g.addColorStop(0.78, '#f7e3d2'); g.addColorStop(1, '#ffd9bf'); x.fillStyle = g; x.fillRect(0, 0, 4, 256);
@@ -150,9 +150,11 @@ if (R) {
       sh.fragmentShader = 'uniform float uLife;\n' + sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
         // świat jest kolorowy od początku (lekko przygaszony i ciepły), a z postępem coraz bardziej soczysty
         float lum = dot(diffuseColor.rgb, vec3(0.299, 0.587, 0.114));
-        vec3 warm = vec3(lum) * vec3(1.03, 0.99, 0.92);
-        diffuseColor.rgb = max(mix(warm, diffuseColor.rgb, 0.72 + 0.5 * uLife), 0.0);
-        diffuseColor.rgb *= mix(0.98, 1.05, uLife);`);
+        // mocniej nasycone barwy od samego początku (szare skały dostają ciepły odcień), z postępem jeszcze bardziej soczyste
+        vec3 warm = vec3(lum) * vec3(1.05, 1.0, 0.9);
+        diffuseColor.rgb = max(mix(warm, diffuseColor.rgb, 1.35 + 0.35 * uLife), 0.0);
+        diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(1.02, 1.06, 0.96), 0.6);   // odrobinę więcej zieleni
+        diffuseColor.rgb *= mix(1.05, 1.1, uLife);`);
     };
     return mat;
   }
@@ -1139,7 +1141,7 @@ if (R) {
         routes[ci].pts.forEach((q, i) => { const u = (((q.x % W) + W) % W) / W * P.w, v = (T.y0 + T.h - q.y) / H * P.h; if (i && Math.abs(u - x._pu) > P.w / 2) x.moveTo(u, v); else if (i) x.lineTo(u, v); else x.moveTo(u, v); x._pu = u; });
         x.stroke(); return c.toDataURL('image/png');
       },
-      clean(on = true) { far = on; lifts.forEach(L2 => { L2.g.visible = !on && !!(L2.sa && L2.sb); }); [...marks, ...dots, kib, kibSh, ...views, ...high, ...sky].forEach(o => o.visible = !on); scene.fog.far = on ? 400 : 38; scene.fog.near = on ? 300 : 15; } },
+      clean(on = true) { far = on; lifts.forEach(L2 => { L2.g.visible = !on && !!(L2.sa && L2.sb); }); [...marks, ...dots, kib, kibSh, ...views, ...high, ...sky].forEach(o => o.visible = !on); scene.fog.far = on ? 400 : 52; scene.fog.near = on ? 300 : 20; } },
   };
   if (typeof window.SqMapPending === 'function') window.SqMapPending();
 } else window.SqGoraNoGL = true;
