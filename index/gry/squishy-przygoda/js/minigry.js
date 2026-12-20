@@ -1149,11 +1149,12 @@ const MG = (() => {
     el.className = 'ch-fly'; el.innerHTML = img(n, 'skacze'); el.style.cssText = 'left:' + (from.x - s0 / 2) + 'px;top:' + (from.y - s0 / 2) + 'px;width:' + s0 + 'px;height:' + s0 + 'px';
     document.body.appendChild(el);
     const dx = r.left + r.width / 2 - from.x, dy = r.top + r.height * 0.45 - from.y, up = -Math.max(60, Math.min(160, Math.abs(dx) * 0.4 + 60)), sk = Math.max(0.45, (r.width * 0.9) / s0);
-    const a = el.animate([
-      { transform: 'translate(0,0) scale(1) rotate(0)' },
-      { transform: 'translate(' + dx * 0.15 + 'px,' + up + 'px) scale(1.12) rotate(' + (dx > 0 ? 12 : -12) + 'deg)', offset: 0.3 },
-      { transform: 'translate(' + dx * 0.7 + 'px,' + (dy * 0.55 + up * 0.4) + 'px) scale(' + (0.4 + sk * 0.6) + ') rotate(' + (dx > 0 ? 300 : -300) + 'deg)', offset: 0.75 },
-      { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + sk + ') rotate(360deg)' }], { duration: 700 + Math.min(500, Math.hypot(dx, dy)), easing: 'cubic-bezier(.35,.1,.45,1)', fill: 'forwards' });
+    const a = el.animate([                                        // przysiad → wybicie w górę → lot łukiem → lądowanie na klawiszu
+      { transform: 'translate(0,0) scale(1,1)' },
+      { transform: 'translate(0,6px) scale(1.12,.82)', offset: 0.1 },
+      { transform: 'translate(' + dx * 0.05 + 'px,' + (up * 1.1) + 'px) scale(.95,1.12) rotate(' + (dx > 0 ? 8 : -8) + 'deg)', offset: 0.35 },
+      { transform: 'translate(' + dx * 0.6 + 'px,' + (dy * 0.45 + up * 0.7) + 'px) scale(' + (0.5 + sk * 0.5) + ') rotate(' + (dx > 0 ? 200 : -200) + 'deg)', offset: 0.72 },
+      { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + sk + ') rotate(' + (dx > 0 ? 360 : -360) + 'deg)' }], { duration: 950 + Math.min(500, Math.hypot(dx, dy)), easing: 'ease-in-out', fill: 'forwards' });
     a.onfinish = () => { el.remove(); k.classList.remove('seated', 'land'); void k.offsetWidth; k.classList.add('land'); SqAudio.pop && SqAudio.pop(); if (done) done(); };
   }
   function chairsSwap() {
@@ -1164,7 +1165,7 @@ const MG = (() => {
       bubble(c, '<span class="ch-say">' + chip(n) + ' ' + rnd(CHANGE) + '</span>', 1400, { tag: 'chairs-say' });
       SqAudio.note(n, 0.5, 0, 0.2);
       setTimeout(() => { if (!G || G.done) return; c.querySelector('img').src = chairImg(null); c.classList.remove('sit'); void c.offsetWidth; c.classList.add('sit');
-        const r = c.getBoundingClientRect(); G.queue.push(n);      // wyskakuje z krzesełka i leci z powrotem na swój klawisz
+        const r = c.getBoundingClientRect(); G.queue.push(n); SqAudio.note(n, 0.6, 0, 0.22);   // puste krzesełko, zwierzątko wyskakuje i leci na swój klawisz
         flyToKey(n, { x: r.left + r.width / 2, y: r.top + r.height * 0.7, w: r.width * 1.1 }); }, 450);
     }, 300 + k * STEP_MS));
     setTimeout(() => {
