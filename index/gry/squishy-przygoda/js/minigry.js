@@ -677,7 +677,7 @@ const MG = (() => {
     if (!force && G._lw === L.W && G._lh === L.H) return; G._lw = L.W; G._lh = L.H; G.L = L;
     // grube plecione liny (obrazek powtarzany w poziomie) i drewniany słup z pięcioma kołami — koła wypadają dokładnie na linach
     const th = Math.max(8, L.sp * 0.2), px = L.px;
-    let ropes = '<i class="ln-forest" style="height:' + (L.cs * 0.75) + 'px;--fs:' + (L.cs * 2.8) + 'px"></i><canvas class="ln-cv" id="lnCv"></canvas><div class="ln-poles" id="lnPoles"></div>';
+    let ropes = '<i class="ln-forest" style="height:' + (L.cs * 1.0) + 'px;--fs:' + (L.cs * 2.7) + 'px"></i><canvas class="ln-cv" id="lnCv"></canvas><div class="ln-poles" id="lnPoles"></div>';
     // ozdoby na linach: śpiący ptaszek na górnej linie i lampion pod nią
     ropes += '<i class="ln-ozd" style="--sx:2;--sy:0;left:' + (L.W * 0.62) + 'px;top:' + (L.y1 - 4 * L.sp) + 'px;--s:' + L.cs + 'px"></i>' +
       '<i class="ln-ozd hang" style="--sx:1;--sy:0;left:' + (L.W * 0.86) + 'px;top:' + (L.y1 - 3 * L.sp) + 'px;--s:' + L.cs + 'px"></i>';
@@ -726,6 +726,7 @@ const MG = (() => {
     x.globalAlpha = 1;
   }
   /* słup wyciągu: drewniany, sięga ziemi, pięć kół kręci się na linach (słupy mijamy po drodze) */
+  const GATE_TREES = [['choinka', 490 / 723], ['choinka-szyszki', 412 / 600], ['drzewo-snieg', 427 / 600]];   // zapora: same choinki (spiczaste czubki)
   function lnAddPole(x) {
     // słup składany z kawałków obrazka: każde koło siedzi na swojej linie, a między kołami jest sam pal —
     // dzięki temu duży rozstaw lin nie robi z kół olbrzymów
@@ -763,10 +764,10 @@ const MG = (() => {
     // choinki w naturalnych proporcjach: czubek najwyższej tuż pod luką, niżej gęsty las aż do ziemi
     // szeroka zapora z kilku dużych drzew: widać tylko czubki, środkowe sięgają pod samą lukę
     if (botStart < L.H - 4) {
-      const TA = 490 / 723, tw = Math.max(L.cs * 1.7, w * 0.62), th = tw / TA, n = 4;
+      const tw = Math.max(L.cs * 1.7, w * 0.62), n = 4;
       let t = '';
-      for (let k = 0; k < n; k++) { const cx = w * (k + 0.5) / n, drop = Math.abs(k - (n - 1) / 2) < 1 ? 0 : L.sp * 0.22;
-        t += '<img class="g-tree' + (drop ? ' back' : '') + '" src="ui/kolejka/choinka.webp" alt="" style="left:' + (cx - tw / 2) + 'px;top:' + (botStart + drop) + 'px;width:' + tw + 'px;height:' + th + 'px">'; }
+      for (let k = 0; k < n; k++) { const cx = w * (k + 0.5) / n, drop = Math.abs(k - (n - 1) / 2) < 1 ? 0 : L.sp * 0.22, [src, TA] = rnd(GATE_TREES), th = tw / TA;
+        t += '<img class="g-tree' + (drop ? ' back' : '') + '" src="ui/kolejka/' + src + '.webp" alt="" style="left:' + (cx - tw / 2) + 'px;top:' + (botStart + drop) + 'px;width:' + tw + 'px;height:' + th + 'px">'; }
       h += t;
     }
     h += '</div>';
