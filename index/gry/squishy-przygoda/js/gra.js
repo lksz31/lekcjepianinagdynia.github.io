@@ -507,7 +507,7 @@ function startPlay(i, useMic) {
   const kc = ch(ST.kibic) || ch('C');
   $('#kibic').innerHTML = '<img src="' + kc.img + '" alt="">';
   G = { st: s, notes: notes.split(''), useMic: false, wantMic: useMic, wrong: 0, wrongRun: 0, streak: 0, done: false, paused: false };
-  if (isGame) {
+  if (isGame || s.boss) {                                    // finał też jest minigrą: filmik + wspólne śpiewanie
     buildKbd(G.notes, { icons: true, letters: true });
     MG.start(s);
   } else if (s.fly) {
@@ -1101,6 +1101,11 @@ function runUnlocks(done) {
     if (u.finale) ST.seen.finale = true; else if (u.beat !== undefined) ST.seen['gora' + u.beat] = true; else ST.chars.push(u.k);
     save();
     if (u.beat !== undefined) { dialog(u.seq, step, { tag: 'Rozdział ' + (u.beat + 1) + ' ukończony!', confetti: true, lastLabel: 'Idziemy wyżej! ▶' }); return; }
+    if (u.finale && window.SqGora && SqGora.flowFinale) {      // najpierw woda spływa z gór — kamera płynie razem z nią, kwiaty rozkwitają
+      renderHome(); const gw = $('.gora-wrap'); if (gw) gw.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(() => SqGora.flowFinale(() => dialog(u.seq, step, { tag: 'Tajemnica góry', confetti: true, lastLabel: 'Hura! ▶' })), 900);
+      return;
+    }
     dialog(u.seq, step, { tag: u.finale ? 'Tajemnica góry' : 'Nowa postać odblokowana!', reveal: !u.finale, confetti: true, lastLabel: 'Hura! ▶' });
   };
   step();
