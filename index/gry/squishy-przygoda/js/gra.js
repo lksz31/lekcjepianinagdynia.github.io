@@ -372,7 +372,26 @@ function critterTalk(el, k) {
    (mruganie, gdy jest obrazek zwierzatka/X-mrug.webp) */
 let idleTimer = 0;
 const blinkOk = {};
+let blinkTimer = 0;
+function critterBlink() {                                      // każde zwierzątko mruga samo, co kilka sekund (czasem podwójnie)
+  clearInterval(blinkTimer);
+  blinkTimer = setInterval(() => {
+    const box = $('#critters'); if (!box || $('#home').classList.contains('hidden') || document.hidden) return;
+    box.querySelectorAll('.critter:not(.locked)').forEach(el => {
+      const k = el.dataset.k; if (!SQ_POSED.includes(k) || blinkOk[k] === false) return;
+      el._nb = el._nb || performance.now() + 800 + Math.random() * 3500;
+      if (performance.now() < el._nb) return;
+      el._nb = performance.now() + 2500 + Math.random() * 3500;
+      const img = el.querySelector('.cr-body img'); if (!img || el.classList.contains('hop')) return;
+      const src = 'zwierzatka/' + k + '-mrug.webp' + SQ_IMGV, twice = Math.random() < 0.25;
+      const go = () => { const old = img.src; img.src = src; setTimeout(() => { if (!img.isConnected) return; img.src = old;
+        if (twice) setTimeout(() => { if (!img.isConnected) return; img.src = src; setTimeout(() => { if (img.isConnected) img.src = old; }, 140); }, 160); }, 150); };
+      if (blinkOk[k]) go(); else { const t = new Image(); t.onload = () => { blinkOk[k] = true; go(); }; t.onerror = () => { blinkOk[k] = false; }; t.src = src; }
+    });
+  }, 250);
+}
 function critterIdle() {
+  critterBlink();
   clearInterval(idleTimer);
   idleTimer = setInterval(() => {
     const box = $('#critters'); if (!box || $('#home').classList.contains('hidden') || document.hidden) return;
@@ -380,7 +399,7 @@ function critterIdle() {
     const el = all[Math.floor(Math.random() * all.length)], k = el.dataset.k, r = Math.random();
     if (el.classList.contains('hop') || el.classList.contains('idle')) return;
     const img = el.querySelector('.cr-body img');
-    if (r < 0.3 && SQ_POSED.includes(k)) {                         // mrugnięcie
+    if (false) {                                                    // mruganie ma własny zegar (critterBlink)
       const src = 'zwierzatka/' + k + '-mrug.webp' + SQ_IMGV;
       if (blinkOk[k] === false) return;
       const go = () => { const old = img.src; img.src = src; setTimeout(() => { if (img.isConnected) img.src = old; }, 160); };
