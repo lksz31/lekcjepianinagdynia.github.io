@@ -724,18 +724,28 @@ if (R) {
     obj.userData.bx = obj.matrix.elements[12]; return obj;
   }
   const texCache = {};
+  const iconImg = {};                               // własne ikonki zadanek (ui/ikony/<nazwa>.webp); brak pliku → emoji
+  const loadIcon = k => iconImg[k] || (iconImg[k] = new Promise(ok => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => ok(null); im.src = 'ui/ikony/' + k + '.webp'; }));
   function markTex(st) {
-    const key = st.state + '|' + st.label + '|' + st.stars; if (texCache[key]) return texCache[key];
-    const c = document.createElement('canvas'); c.width = c.height = 160; const x = c.getContext('2d');
+    const key = st.state + '|' + st.label + '|' + st.stars + '|' + (st.icon || ''); if (texCache[key]) return texCache[key];
+    const c = document.createElement('canvas'); c.width = c.height = 160;
+    const t = drawMark(c, st, null);
+    if (st.icon && st.state !== 'lock') loadIcon(st.icon).then(im => { if (im) { drawMark(c, st, im); t.needsUpdate = true; } });
+    return (texCache[key] = t);
+  }
+  function drawMark(c, st, icon) {
+    const x = c.getContext('2d'); x.clearRect(0, 0, 160, 160);
     const col = { done: ['rgba(255,226,140,0.42)', '#8a5d0c'], cur: ['rgba(255,255,255,0.55)', '#2f6b5a'], open: ['rgba(255,255,255,0.32)', '#2f6b5a'], lock: ['rgba(235,238,232,0.18)', 'rgba(70,80,75,0.55)'] }[st.state];
     const g = x.createRadialGradient(80, 76, 12, 80, 76, 66); g.addColorStop(0, col[0]); g.addColorStop(0.78, col[0]); g.addColorStop(1, 'rgba(255,255,255,0)');
     x.fillStyle = g; x.beginPath(); x.arc(80, 76, 66, 0, 7); x.fill();
     x.lineWidth = 6; x.strokeStyle = col[1]; x.globalAlpha = st.state === 'lock' ? 0.5 : 0.9; x.beginPath(); x.arc(80, 76, 48, 0, 7); x.stroke(); x.globalAlpha = 1;
     x.fillStyle = col[1]; x.textAlign = 'center'; x.textBaseline = 'middle';
     x.font = (/^\d+$/.test(st.label) ? '700 52px' : '46px') + ' system-ui,"Segoe UI Emoji","Apple Color Emoji",sans-serif';
-    x.fillText(st.state === 'lock' ? '🔒' : st.label, 80, 80);
+    if (icon) x.drawImage(icon, 80 - 40, 76 - 40, 80, 80);
+    else x.fillText(st.state === 'lock' ? '🔒' : st.label, 80, 80);
     if (st.stars) { x.font = '700 26px system-ui,sans-serif'; x.fillStyle = '#e9a400'; x.fillText('★'.repeat(st.stars), 80, 148); }
-    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return (texCache[key] = t);
+    if (c._t) return c._t;
+    const t = c._t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
   }
   const markGeo = new THREE.PlaneGeometry(1.7, 1.7), dotGeo = new THREE.CircleGeometry(0.09, 12);
   const dotMat = new THREE.MeshBasicMaterial({ color: '#f4efe2', transparent: true, opacity: 0.5, depthWrite: false, depthTest: false });
@@ -864,7 +874,7 @@ if (R) {
     // treningi (ping-pong, skakanka): zawsze otwarte kółka u podnóża, obok początku ścieżki
     (data.extra || []).forEach((e, k) => {
       const ex = -3.2 - k * 2.6, ey = PY0 + 0.15;   // pozycję i tak ustawia klatka: obok kibica
-      const m = stick(new THREE.Mesh(markGeo, new THREE.MeshBasicMaterial({ map: markTex({ state: 'open', label: e.label, stars: 0 }), transparent: true, opacity: 0.95, depthWrite: false, depthTest: false })), ex, ey, 0.06);
+      const m = stick(new THREE.Mesh(markGeo, new THREE.MeshBasicMaterial({ map: markTex({ state: 'open', label: e.label, icon: e.icon, stars: 0 }), transparent: true, opacity: 0.95, depthWrite: false, depthTest: false })), ex, ey, 0.06);
       Object.assign(m.userData, { extra: e.key }); m.renderOrder = 30; M.add(m); extras.push(m);
     });
     // trasa każdego rozdziału: ciągła linia wzdłuż zbocza, która trzyma się dróżek z panoram (programowanie dynamiczne),

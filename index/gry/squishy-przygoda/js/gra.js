@@ -161,9 +161,10 @@ function renderMap(kc, cur) {
       stations: STATIONS.map(s => {
         const un = stUnlocked(s.idx), stars = ST.stars[s.id] || 0;
         return { idx: s.idx, ch: s.ch, stars: un ? stars : 0, state: !un ? 'lock' : s.idx === cur ? 'cur' : stars ? 'done' : 'open',
-          label: s.game ? SQ_GAMES[s.game].icon : s.fly ? SQ_FLY_LEVELS[s.fly].icon : String(s.ex) };
+          label: s.game ? SQ_GAMES[s.game].icon : s.fly ? SQ_FLY_LEVELS[s.fly].icon : String(s.ex),
+          icon: s.game ? s.game : s.fly ? 'lot' + s.fly : null };   // własna ikonka ui/ikony/<icon>.webp (jeśli jest)
       }),
-      extra: ['pong', 'skakanka'].map(g => ({ key: g, label: SQ_GAMES[g].icon, title: SQ_GAMES[g].title + ' — trening' })),
+      extra: ['pong', 'skakanka'].map(g => ({ key: g, label: SQ_GAMES[g].icon, icon: g, title: SQ_GAMES[g].title + ' — trening' })),
       onExtra: g => { SqAudio.pop(); openStation(practiceStation(g)); },
       onPick: (i, x, y) => {
         const a = document.createElement('div'); a.style.cssText = 'position:fixed;left:' + x + 'px;top:' + (y - 20) + 'px;width:1px;height:1px';
@@ -304,7 +305,7 @@ function renderHome() {
   const known = SQ_ORDER.split('').filter(hasChar);
   $('#practice').innerHTML = '<h3>🎮 Trening — zawsze dostępny</h3><div class="sub">Ćwicz z odkrytymi zwierzątkami: ' + known.join(' ') + '</div><div class="practice-list">' +
     ['pong', 'skakanka'].map(g => { const ps = practiceStation(g), rec = ST.records && ST.records[ps.id];
-      return '<button class="practice-item" data-g="' + g + '"><span class="pi-icon">' + SQ_GAMES[g].icon + '</span><b>' + SQ_GAMES[g].title + '</b>' +
+      return '<button class="practice-item" data-g="' + g + '"><span class="pi-icon">' + btnIcon(g, SQ_GAMES[g].icon) + '</span><b>' + SQ_GAMES[g].title + '</b>' +
         '<small>' + (rec ? 'rekord: ' + rec : 'zagraj!') + '</small></button>'; }).join('') + '</div>';
   $('#practice').querySelectorAll('.practice-item').forEach(b => b.onclick = () => { SqAudio.pop(); openStation(practiceStation(b.dataset.g)); });
   // rozdziały
@@ -466,6 +467,8 @@ function hostOf(s) {
   if (s.ex) { const ex = SQ_EX[s.ex - 1]; const first = ex.lines[0].replace(/[|+\-]/g, ' ').trim().split(/\s+/)[0]; return first; }
   return SQ_CHAPTERS[s.ch].host;
 }
+/* ikonka przycisku: własna grafika ui/ikony/<nazwa>.webp, a dopóki jej nie ma — emoji */
+const btnIcon = (k, emo) => '<i class="bi"><img src="ui/ikony/' + k + '.webp" alt="" onerror="this.parentNode.textContent=\'' + emo + '\'"></i>';
 function openStation(i) {
   if (typeof i !== 'object' && !stUnlocked(i)) { SqAudio.oops(); return; }   // zamknięte zadanko (bez trybu nauczyciela) nigdy się nie otwiera
   const s = typeof i === 'object' ? i : STATIONS[i], c = ch(hostOf(s));
@@ -473,13 +476,13 @@ function openStation(i) {
   const rec = ST.records && ST.records[s.id];
   const text = s.game ? SQ_GAMES[s.game].desc + (s.lvl && SQ_GAMES[s.game].lv ? SQ_GAMES[s.game].lv[s.lvl] : '') + (s.practice ? ' Grasz zwierzątkami: <b>' + s.notes.split('').join(' ') + '</b>.' : '') + (rec ? ' Twój rekord: <b>' + rec + '</b>.' : '') : isEx ? ex.instr : L.desc;
   const tag = s.practice ? 'Trening · zawsze dostępny' : 'Rozdział ' + (s.ch + 1) + ' · ' + (s.game ? 'minigra' + (s.game === 'paletka' ? ' · melodia z kart nr ' + s.ex : '') : s.boss ? 'wielki finał' : isEx ? 'melodia z kart nr ' + s.ex : 'lecące zwierzątka');
-  openOv('<div class="dlg"><div class="tag">' + tag + '</div><h2>' + esc(stTitle(s)) + '</h2>' + (isEx && ex.src ? '<div class="src">' + esc(ex.src) + '</div>' : '') +
+  openOv('<div class="dlg dlg-st"><div class="tag">' + tag + '</div><h2>' + esc(stTitle(s)) + '</h2>' + (isEx && ex.src ? '<div class="src">' + esc(ex.src) + '</div>' : '') +
     '<div class="portrait talk"><img src="' + c.img + '" alt=""></div>' +
     '<div class="say">' + text + '</div>' +
     '<div class="btns">' +
-    (isEx
-      ? '<button class="big-btn" id="goMic">🎤 Gram na pianinie<small>mikrofon słucha</small></button><button class="big-btn blue" id="goTap">👆 Klikam klawisze<small>na ekranie</small></button>'
-      : '<button class="big-btn" id="goTap">▶ Start<small>klikam klawisze</small></button><button class="big-btn blue" id="goMic">🎤 Gram na pianinie<small>mikrofon słucha</small></button>') +
+    // zawsze ta sama kolejność i to samo miejsce: z lewej pianino (mikrofon), z prawej tablet (klikanie)
+    '<button class="big-btn go-btn" id="goMic">' + btnIcon('pianino', '🎹') + '<span>Gram na pianinie<small>mikrofon słucha</small></span></button>' +
+    '<button class="big-btn blue go-btn" id="goTap">' + btnIcon('tablet', '👆') + '<span>Klikam na tablecie<small>klawisze na ekranie</small></span></button>' +
     '</div><div class="btns"><button class="big-btn gray" id="goBack">← ' + (s.practice ? 'Wróć' : 'Mapa') + '</button></div></div>');
   sayWrite($('#overlay .say'), text, c);
   $('#goTap').onclick = () => { stopTalk(); closeOv(); startPlay(i, false); };
