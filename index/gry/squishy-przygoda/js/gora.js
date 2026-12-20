@@ -747,22 +747,68 @@ if (R) {
   const follow = o => { o.matrix.elements[12] = wrapTo(o.userData.bx, camX); };
 
   let lifts = [];
+  // końce namalowanych lin na ilustracjach (widok 1 z arkusza): u = x / szerokość klatki, v = y / wysokość, od góry obrazka;
+  // kolejność: od liny najbardziej „górnej” do najniższej — n-ta lina z dołu łączy się z n-tą liną na górze
+  const ROPE_N = 28, ROPE_TIPS = {
+    dol: [[157.5, 4.7], [171.7, 5.3], [186.7, 5.8], [186.7, 18], [186.7, 30.5]].map(([x, y]) => [x / 209.6, y / 240]),
+    gora: [[1.7, 218.3], [7.5, 226.5], [21, 231], [33, 233.5], [46, 237.5]].map(([x, y]) => [x / 258.75, y / 240])
+  };
+  // punkt na obrazku sprite'a → świat (przybliżenie bez zgięcia) i → ekran po zgięciu (dokładnie tak, jak rysuje go shader sprite'a)
+  const tipW = (m, [u, v]) => { const d = m.userData; return new THREE.Vector3(m.position.x + (u - 0.5) * m.scale.x, d.by + (1 - v - 0.12) * m.scale.y, m.position.z); };
+  const _r = new THREE.Vector3(), _u = new THREE.Vector3(), _f = new THREE.Vector3();
+  const tipB = (m, [u, v]) => { const c = bendJS(m.position.x, m.position.y, m.position.z);
+    return c.addScaledVector(_r, (u - 0.5) * m.scale.x).addScaledVector(_u, (1 - v - 0.12) * m.scale.y); };
+  const ropeSag = (wa, wb) => 0.08 + 0.05 * wa.distanceTo(wb);
+  function liftPt(L2, t) {                          // punkt na środkowej linie (świat, bez zgięcia) — po nim jeździ wagonik
+    const r = (ROPE_TIPS.dol.length - 1) >> 1, wa = tipW(L2.sa, ROPE_TIPS.dol[r]), wb = tipW(L2.sb, ROPE_TIPS.gora[r]);
+    wb.x = wa.x + (L2.sb.userData.bx - L2.sa.userData.bx) + (wb.x - L2.sb.position.x) - (wa.x - L2.sa.position.x);
+    const p = wa.clone().lerp(wb, t); p.y -= Math.sin(t * Math.PI) * ropeSag(wa, wb); return p;
+  }
+  function ropesStep() {
+    cam.updateMatrixWorld(); _r.setFromMatrixColumn(cam.matrixWorld, 0); _u.setFromMatrixColumn(cam.matrixWorld, 1); _f.setFromMatrixColumn(cam.matrixWorld, 2);
+    lifts.forEach(L2 => {
+      L2.g.visible = !far && !!(L2.sa && L2.sb);
+      if (!L2.g.visible) return;
+      const sa = L2.sa, sb = L2.sb, dxB = (sb.userData.bx - sa.userData.bx) - (sb.position.x - sa.position.x);   // obie stacje po tej samej stronie zawinięcia
+      sb.position.x += dxB;
+      L2.ropes.forEach((pair, r) => {
+        const ta = ROPE_TIPS.dol[r], tb = ROPE_TIPS.gora[r], wa = tipW(sa, ta), wb = tipW(sb, tb), S = ropeSag(wa, wb);
+        const ca = tipB(sa, ta).sub(bendJS(wa.x, wa.y, wa.z)), cb = tipB(sb, tb).sub(bendJS(wb.x, wb.y, wb.z));
+        const P = [];
+        for (let j = 0; j <= ROPE_N; j++) { const t = j / ROPE_N, w = wa.clone().lerp(wb, t); w.y -= Math.sin(t * Math.PI) * S;
+          P.push(bendJS(w.x, w.y, w.z).add(ca.clone().lerp(cb, t))); }
+        pair.forEach(({ me, w }) => {
+          const arr = me.geometry.attributes.position.array;
+          for (let j = 0; j <= ROPE_N; j++) {
+            const T = P[Math.min(ROPE_N, j + 1)].clone().sub(P[Math.max(0, j - 1)]), sd = T.cross(_f).normalize().multiplyScalar(w / 2);
+            arr.set([P[j].x + sd.x, P[j].y + sd.y, P[j].z + sd.z, P[j].x - sd.x, P[j].y - sd.y, P[j].z - sd.z], j * 6);
+          }
+          me.geometry.attributes.position.needsUpdate = true;
+        });
+      });
+      sb.position.x -= dxB;
+    });
+  }
   function buildLifts() {
     lifts.forEach(L2 => { M.remove(L2.g); L2.parts.forEach(pr => pr.then(m => { M.remove(m); const i = views.indexOf(m); if (i >= 0) views.splice(i, 1); })); });
     lifts = [];
     marks.forEach((m, i) => {
       if (!m.userData.lift || !marks[i + 1]) return;
       const A = m.userData, B = marks[i + 1].userData, k = lifts.length;
-      const a = new THREE.Vector3(A.x + 0.5, A.yy + 1.9, zOf(A.x, A.yy) + 0.6), b = new THREE.Vector3(B.x - 0.5, B.yy + 1.6, zOf(B.x, B.yy) + 0.6);
-      const g = new THREE.Group();
-      for (let r = 0; r < 5; r++) {                       // pięć lin jak pięciolinia
-        const pts = []; for (let j = 0; j <= 24; j++) { const t = j / 24, p = a.clone().lerp(b, t); p.y += r * 0.07 - 0.14 - Math.sin(t * Math.PI) * 0.4; pts.push(p); }
-        g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: '#b89a6c' })));
-      }
-      g.renderOrder = 26; M.add(g);
-      const L2 = { a, b, g, bx: A.x, k, i, parts: [
+      // liny nie są rysowane od nowa „gdzieś” — zaczynają się dokładnie tam, gdzie kończą się liny namalowane
+      // na ilustracjach stacji (dolnej i górnej), więc wyglądają jak jeden ciągły sznur od domku do domku
+      const g = new THREE.Group(); g.renderOrder = 25; M.add(g);
+      const ropes = ROPE_TIPS.dol.map(() => {
+        const mk = (w, col) => { const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array((ROPE_N + 1) * 6), 3));
+          const ix = []; for (let j = 0; j < ROPE_N; j++) { const q = j * 2; ix.push(q, q + 1, q + 2, q + 1, q + 3, q + 2); } geo.setIndex(ix);
+          const me = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: col, side: THREE.DoubleSide, depthTest: false, depthWrite: false, transparent: true, opacity: 0.96 }));
+          me.userData.noBend = true; me.frustumCulled = false; me.renderOrder = 25; g.add(me); return { me, w }; };
+        return [mk(0.03, '#8f7b5e'), mk(0.016, '#f1e8d4')];   // ciemniejszy brzeg + jasny środek, jak na obrazkach
+      });
+      const L2 = { g, ropes, bx: A.x, k, i, A, B, parts: [
         deco('stacja-dol', A.x - 0.9, A.yy - 0.2, 2.2, { view: 1, ci: k }), deco('stacja-gora', B.x + 0.9, B.yy - 0.2, 2.1, { view: 1, ci: k + 1 }),
         deco('wagonik', A.x, A.yy, 0.95, { view: 1, ci: k + 1, out: 0.7 }) ] };
+      L2.parts[0].then(m => { L2.sa = m; }); L2.parts[1].then(m => { L2.sb = m; });
       L2.parts[2].then(w => { L2.wag = w; });
       lifts.push(L2);
     });
@@ -929,12 +975,12 @@ if (R) {
       }
       birdStep(now, pulse || pending); cloudStep(dt); nearCloudsStep(now, dt); stormStep(now); fliesStep(now); armsStep(now); riverStep(now, dt); hillsStep();
       lifts.forEach(L2 => {
-        L2.g.position.x = wrapTo(L2.bx, camX) - L2.bx; L2.g.visible = !far;
         if (!L2.wag) return;
         // wagonik wiezie kibica, gdy ten przejeżdża; potem kursuje tam i z powrotem (gdy rozdział jest już przejęty)
         const kp = Math.floor(kibU) === L2.i ? kibU - L2.i : null;
-        const t = kp !== null ? kp : story >= L2.k + 1 ? 0.5 - 0.5 * Math.cos(now / 6000 + L2.k) : 0.03, p = L2.a.clone().lerp(L2.b, t);
-        p.y -= Math.sin(t * Math.PI) * 0.4 + 0.95;
+        if (!L2.sa || !L2.sb) return;
+        const t = kp !== null ? kp : story >= L2.k + 1 ? 0.5 - 0.5 * Math.cos(now / 6000 + L2.k) : 0.03, p = liftPt(L2, t);
+        p.y -= 0.95;
         L2.wag.userData.bx = p.x; L2.wag.userData.by = p.y; L2.wag.position.z = p.z + 0.1;
       });
       if (zSpr) { zSpr.visible = !finaleSeen && !far; zCrack.visible = zSpr.visible && story > 0;
@@ -950,7 +996,8 @@ if (R) {
         if (ring.visible) { const rq = marks[Math.min(marks.length - 1, ring.userData.u)].userData, ry = rq.yy, rx = rq.x, sc = 1 + rt * 5; ring.position.set(wrapTo(rx, camX), ry, zOf(rx, ry) + 0.5); ring.scale.set(sc, sc, 1); ring.material.opacity = 1 - rt / 1.2; } }
       if (!pulse && !pending) fogY += (fogT - fogY) * Math.min(1, dt * 0.7);   // chmury rozwiewają się dopiero po fali
       const i0 = Math.max(0, Math.min(marks.length - 1, Math.floor(kibU))), i1 = Math.min(marks.length - 1, i0 + 1), f = kibU - i0;
-      const kp = posAt(kibU), ky = kp.y + (kp.lift ? 1.1 - Math.sin(kp.f * Math.PI) * 0.4 : 0), kx = kp.x;   // w kolejce kibic jedzie wagonikiem po linie
+      const kp = posAt(kibU); let ky = kp.y + (kp.lift ? 1.1 - Math.sin(kp.f * Math.PI) * 0.4 : 0), kx = kp.x;
+      if (kp.lift) { const L2 = lifts.find(l => l.i === Math.floor(kibU)); if (L2 && L2.sa && L2.sb) { const q = liftPt(L2, kp.f); kx = q.x - (L2.sa.position.x - L2.sa.userData.bx); ky = q.y - 0.8; } }   // w kolejce kibic jedzie wagonikiem po linie
       extras.forEach((e, k) => { const ox = k ? 2.6 : -2.6; stick(e, kx + ox, ky - 1.25, 0.06); follow(e); e.visible = !far; });   // ping-pong i skakanka zawsze obok nas
       stick(kib, kx, ky + 0.8, 0.14); follow(kib); kibSh.visible = !kp.lift && !far; stick(kibSh, kx, ky + 0.05, 0.1, 1, 0.45); follow(kibSh);
       cover.forEach(s => { const u = s.userData; u.dx += u.sp * dt; if (u.dx > 32) u.dx -= 64; const yy = fogY + u.r * 2.6 + u.dy, show = yy < TOP + 6 && !far;
@@ -959,6 +1006,7 @@ if (R) {
     }
     BU.uCamX.value = camX; BU.uYB0.value = tierY('P3')[0];
     { const yc = far ? TOP * 0.42 : camY + 1.6; BU.uRC.value += (radAt(yc) - BU.uRC.value) * (BU.uRC.value > 5 ? 0.15 : 1); }   // promień obrotu z wysokości kamery (płynnie)
+    ropesStep();
     M.traverse(o => { if (o.material && !o.material.__b && !o.userData.noBend) bendify(o.material); });
     if (false && capM) {                                        // czubek: stożek nad zawiniętym szczytem, obraca się razem z kamerą
       const rT = W / (2 * Math.PI); capM.position.set(camX, TOP + 0.5 + 1.1, zBase(TOP + 0.5) - rT); capM.rotation.y = -camX / rT; capM.visible = true;
@@ -989,7 +1037,7 @@ if (R) {
       const w = new THREE.Vector3().setFromMatrixPosition(kib.matrixWorld), v = bendJS(w.x, w.y, w.z).project(cam), r = cv.getBoundingClientRect();
       return { x: r.left + (v.x + 1) / 2 * r.width, y: r.top + (1 - v.y) / 2 * r.height - 40 };
     },
-    debug: { pan: u => { autoPan = false; camU = u; vel = 0; }, marks: () => marks.length, cloud: () => ({ ...CLOUD, mk: marks.slice(6, 9).map(m => [m.userData.x.toFixed(1), m.userData.yy.toFixed(1)]) }),
+    debug: { pan: u => { autoPan = false; camU = u; vel = 0; }, marks: () => marks.length, lifts: () => lifts.map(l => l.i), cloud: () => ({ ...CLOUD, mk: marks.slice(6, 9).map(m => [m.userData.x.toFixed(1), m.userData.yy.toFixed(1)]) }),
       routeImg(ci, tn) {                                 // podgląd trasy na płaskiej panoramie piętra (do sprawdzania)
         const T = TIERS.find(t => t.name === tn), P = T.pix, H = T.h + P.ov, c = document.createElement('canvas'); c.width = P.w; c.height = P.h;
         const x = c.getContext('2d'), im = x.createImageData(P.w, P.h); im.data.set(P.d); x.putImageData(im, 0, 0);
@@ -997,7 +1045,7 @@ if (R) {
         routes[ci].pts.forEach((q, i) => { const u = (((q.x % W) + W) % W) / W * P.w, v = (T.y0 + T.h - q.y) / H * P.h; if (i && Math.abs(u - x._pu) > P.w / 2) x.moveTo(u, v); else if (i) x.lineTo(u, v); else x.moveTo(u, v); x._pu = u; });
         x.stroke(); return c.toDataURL('image/png');
       },
-      clean(on = true) { far = on; lifts.forEach(L2 => { L2.g.visible = !on; }); [...marks, ...dots, kib, kibSh, ...views, ...high, ...sky].forEach(o => o.visible = !on); scene.fog.far = on ? 400 : 38; scene.fog.near = on ? 300 : 15; } },
+      clean(on = true) { far = on; lifts.forEach(L2 => { L2.g.visible = !on && !!(L2.sa && L2.sb); }); [...marks, ...dots, kib, kibSh, ...views, ...high, ...sky].forEach(o => o.visible = !on); scene.fog.far = on ? 400 : 38; scene.fog.near = on ? 300 : 15; } },
   };
   if (typeof window.SqMapPending === 'function') window.SqMapPending();
 } else window.SqGoraNoGL = true;
