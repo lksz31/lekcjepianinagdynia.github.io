@@ -44,7 +44,7 @@ if (R) {
   const TIERS = [
     ['B', wide], ['Ł0', twice('l0')], ['P1', ['p1a', 'p1b', 'p1c', 'p1d'].map(pn)],
     ['Ł1', twice('l1')], ['P2', ['p2a', 'p2b', 'p2c', 'p2d'].map(pn)],
-    ['Ł2', twice('l2')], ['P3', ['p3a', 'p3b', 'p3c', 'p3d'].map(pn)],
+    ['Ł2', twice('l2')], ['P3', ['p3a', 'p3b', 'p3c'].map(pn).concat([{ src: pn('p3b'), flip: true }])],   // bez panoramy z nutową kolejką (niespójna z resztą)
     ['Ł3', twice('l3')], ['P4', ['p4a', 'p4b', 'p4c', 'p4a'].map(pn)],
   ].map(([name, pano]) => ({ name, pano, h: W / (PANO_ASP * pano.length) * 1.12 * (name[0] === 'P' ? 1.32 : 1.12) }));   // piętra wyższe: kolejne okrążenia ścieżki są dalej od siebie   // wysokość z proporcji — nic nie jest rozciągnięte
   let y = -TIERS[0].h;
