@@ -497,7 +497,7 @@ const stage = $('#stage');
 function startPlay(i, useMic) {
   const s = typeof i === 'object' ? i : STATIONS[i];
   clearInterval(ambientTimer); clearBubbles();
-  $('#home').classList.add('hidden'); $('#play').classList.remove('hidden', 'no-kbd');
+  $('#home').classList.add('hidden'); $('#play').classList.remove('hidden', 'no-kbd', 'kbd-big');
   window.scrollTo(0, 0);
   const notes = s.notes ? s.notes : s.ex ? ({ 1: 'CDE', 2: 'CDEFG', 3: 'CDEFGAH' })[SQ_EX[s.ex - 1].level] : SQ_CHAPTERS[s.ch].notes;
   const isGame = !!s.game;

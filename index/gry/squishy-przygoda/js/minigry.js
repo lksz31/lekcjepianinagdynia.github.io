@@ -641,7 +641,7 @@ const MG = (() => {
     while (queue.length < total) { const bag = G.notes.slice().sort(() => Math.random() - 0.5); bag.forEach(n => { if (queue.length < total && n !== queue[queue.length - 1]) queue.push(n); }); }
     Object.assign(G, { kind: 'lines', lv, order, total, queue, wave: 0, ok: 0, crash: 0, col: null, slot: null, fy: null, fv: 0, wait: 2.2, old: [], dragY: null, ropeImg: lnRopeImg,
       speed: 0, ropeX: 0, wheelA: 0, poles: [], started: false, cx: null, ghosts: [] });
-    { const t = new Image(); t.onload = () => { const b = $('#lnBg'); if (b) b.style.backgroundImage = 'url(ui/kolejka/tlo-jazda.webp)'; }; t.src = 'ui/kolejka/tlo-jazda.webp'; }   // szersze tło, jeśli jest
+    lnBgInit();
     G.slot = rnd(order.filter(n => n !== queue[0]));
     linesLayout(true); linesScore(); lnPassenger();
     const sc = stage.firstChild;
@@ -658,6 +658,24 @@ const MG = (() => {
   }
   document.addEventListener('keydown', e => { if (!G || G.done || G.kind !== 'lines') return;
     if (e.key === 'ArrowUp') { e.preventDefault(); lnStep(1); } else if (e.key === 'ArrowDown') { e.preventDefault(); lnStep(-1); } });
+  /* tło jazdy: 1) ui/kolejka/tlo-jazda.webp — szeroka, zapętlona panorama przesuwana bez końca;
+     2) ui/kolejka/tlo-jazda-1…4.webp — kilka obrazków, które płynnie przechodzą jeden w drugi; inaczej zwykłe tło */
+  function lnBgInit() {
+    G.bgMode = 'pan';
+    const load = src => new Promise(ok => { const t = new Image(); t.onload = () => ok(t); t.onerror = () => ok(null); t.src = src; });
+    load('ui/kolejka/tlo-jazda.webp').then(t => {
+      const b = $('#lnBg'); if (!b || !G || G.kind !== 'lines') return;
+      if (t && t.width / t.height > 1.9) { G.bgMode = 'pano'; b.classList.add('pano'); b.style.backgroundImage = 'url(' + t.src + ')'; return; }
+      Promise.all([1, 2, 3, 4].map(i => load('ui/kolejka/tlo-jazda-' + i + '.webp'))).then(list => {
+        const ok = list.filter(Boolean); if (!G || G.kind !== 'lines') return;
+        if (ok.length < 2) { if (t) b.style.backgroundImage = 'url(' + t.src + ')'; return; }
+        b.classList.add('fade'); b.innerHTML = ok.map((im, i) => '<i class="ln-bgl' + (i ? '' : ' on') + '" style="background-image:url(' + im.src + ')"></i>').join('');
+        let k = 0; clearInterval(G.bgT);
+        G.bgT = setInterval(() => { const ls = qa('#lnBg .ln-bgl'); if (!ls.length || !G || G.kind !== 'lines') return clearInterval(G.bgT);
+          ls[k].classList.remove('on'); k = (k + 1) % ls.length; ls[k].classList.add('on'); }, 9000);
+      });
+    });
+  }
   function lnGeo() {
     // duże odstępy między linami; krzesełko ma własny rozmiar (cs), żeby nie rosło razem z odstępami
     const g = geo(), sp0 = (g.H - 10) / 5.6, cs = Math.max(44, Math.min(96, sp0 * 0.62, g.W * 0.17));
@@ -793,7 +811,9 @@ const MG = (() => {
     G.speed += (target - G.speed) * Math.min(1, dt * (G.speed < base * 0.5 && target > 0 ? 0.9 : 3));   // wyciąg rusza powoli, potem jedzie równo
     G.ropeX += G.speed * dt; G.wheelA += G.speed * dt / (75 * L.sp / 187) * 57.3;
     $('#lnRopes').style.setProperty('--rx', (-G.ropeX) + 'px'); $('#lnRopes').style.setProperty('--wa', (-G.wheelA) + 'deg');
-    { const b = $('#lnBg'); if (b) b.style.transform = 'translateX(' + (-Math.min(L.W * 0.39, G.ropeX * 0.03)) + 'px)'; }   // tło przesuwa się powoli (daleko)
+    { const b = $('#lnBg'); if (b) {                               // tło przesuwa się powoli (daleko)
+      if (G.bgMode === 'pano') b.style.backgroundPositionX = (-G.ropeX * 0.06) + 'px';   // zapętlona panorama — bez końca
+      else b.style.transform = 'translateX(' + (-Math.min(L.W * 0.39, G.ropeX * 0.03)) + 'px)'; } }
     G.poles.forEach(p => { p.x -= G.speed * dt; p.el.style.transform = 'translateX(' + p.x + 'px)'; });
     lnDrawRopes();
     if (G.poles.length && G.poles[0].x < -L.sp * 3) { G.poles.shift().el.remove(); lnAddPole(G.poles[G.poles.length - 1].x + G.poleGap); }
@@ -875,6 +895,7 @@ const MG = (() => {
       G.notes.map((n, k) => '<div class="lo-chair" style="transform:translateX(' + (-gap * (k + 1) - cs) + 'px);transition:transform ' + dur + 's cubic-bezier(.25,.1,.3,1) ' + (0.15) + 's" data-to="' + (stopX - k * gap - cs * 1.3) + '">' +
         '<i class="lo-hang"></i><img src="ui/kolejka/siedzisko-' + n + '.webp?v=3" alt=""></div>').join('');
     sc.appendChild(box); sc.classList.add('outro');
+    { const t = new Image(); t.onload = () => { box.classList.add('meta'); box.style.backgroundImage = 'url(' + t.src + ')'; }; t.src = 'ui/kolejka/tlo-meta.webp'; }   // całe tło mety (dom na skarpie), jeśli jest
     requestAnimationFrame(() => requestAnimationFrame(() => box.querySelectorAll('.lo-chair').forEach(e => { e.style.transform = 'translateX(' + e.dataset.to + 'px)'; })));
     popText(L.W / 2, L.H * 0.16, 'Jedziemy do domku!', 'ok');
     G.notes.forEach((n, i) => setTimeout(() => { if (G && !G.done) SqAudio.note(n, 0.6, 0, 0.24); }, 500 + i * 330));
@@ -908,6 +929,7 @@ const MG = (() => {
     const up = G.notes.slice();
     Object.assign(G, { kind: 'chairs', st: s, rounds: [up, up.slice().reverse()], round: 0, seats: [], queue: [], err: 0, seated: 0, total: up.length * 2, busy: false, hints: {} });
     up.concat('0').forEach(k => { const im = new Image(); im.src = 'ui/kolejka/krzeslo-' + k + '.webp' + CHAIR_V; });   // bez mrugania przy wsiadaniu
+    $('#play').classList.add('kbd-big');                    // duże zwierzątka na klawiszach — stamtąd się je bierze
     chairsLayout(true); chairsRound(true); chairsScore(); leverInit();
     window.addEventListener('pointermove', chDragMove); window.addEventListener('pointerup', chDragEnd);
     const kb = $('#kbd'); if (kb && !kb._chairs) { kb._chairs = true; kb.addEventListener('pointerdown', chKeyDown, true); }
@@ -916,7 +938,7 @@ const MG = (() => {
   function chGeo() {
     const g = geo(), W = g.W, H = g.H, N = G.notes.length, m = 10, top = 96;
     const rows = N > 5 && W < 640 ? 2 : 1, per = Math.ceil(N / rows), slot = (W - 2 * m) / per;
-    const qs0 = Math.min(H * 0.17, (W - 2 * m) / N * 1.1);
+    const qs0 = Math.min(H * 0.17, (W - 2 * m) / N * 1.1) * 0.25;   // bez peronu: krzesełka mogą być większe
     const cw = Math.max(34, Math.min(slot * 0.9, (H - top - qs0 - 50) / (rows * 2.05)));
     const qs = Math.min(qs0, cw * 1.1), rowH = cw * 1.95 + 10;
     const rope = r => top + r * rowH;
@@ -932,7 +954,7 @@ const MG = (() => {
     let h = '';
     for (let r = 0; r < C.rows; r++) h += '<i class="ch-rope" style="top:' + (C.rope(r) - C.cw * 0.09) + 'px;height:' + (C.cw * 0.18) + 'px"></i>';
     $('#chRopes').innerHTML = h;
-    const pl = $('#chPlat'); pl.style.top = C.plat + 'px'; pl.style.height = (C.feet - C.plat + 22) + 'px'; pl.style.bottom = 'auto'; pl.style.width = '100%';
+    const pl = $('#chPlat'); pl.style.display = 'none';
     $('#chC').style.setProperty('--cw', C.cw + 'px'); $('#chQ').style.setProperty('--qs', C.qs + 'px');
     chairsDraw(); chairsQueue();
   }
@@ -966,7 +988,7 @@ const MG = (() => {
       : c.t === 'after' ? 'Ja chcę siedzieć <b>zaraz za</b> ' + chip(c.x) + '!' : c.t === 'before' ? 'Ja chcę siedzieć <b>tuż przed</b> ' + chip(c.x) + '!' : 'Ja chcę usiąść <b>obok</b> ' + chip(c.x) + '!';
   }
   function chSay(n, el, ms) {                                 // zwierzątko mówi, gdzie chce siedzieć
-    const t = el || $('#chQ .ch-wait[data-n="' + n + '"]'); if (!t) return;
+    const t = el || keyOf(n); if (!t) return;
     bubble(t, '<span class="ch-say">' + chip(n) + ' ' + clueText(n) + '</span>', ms || 2600, { tag: 'chairs-say' });
     SqAudio.note(n, 0.45, 0, 0.18);
   }
@@ -991,11 +1013,10 @@ const MG = (() => {
     box.innerHTML = G.seats.map((n, i) => { const a = C.at(i); return '<div class="kchair' + (arrive ? ' arrive' : '') + '" data-i="' + i + '" style="left:' + (a.x - C.cw / 2) + 'px;top:' + (a.y - C.cw * 0.175) + 'px;animation-delay:' + (i * 0.08) + 's">' +
       '<img src="' + chairImg(n) + '" alt=""><span class="kc-hint"' + (!n && G.hints[i] >= 2 ? '' : ' hidden') + '>' + G.rounds[G.round][i] + '</span></div>'; }).join('');
   }
+  /* zwierzątka czekają na klawiszach (bez peronu): przeciąga się je prosto z klawisza; kto już siedzi — przygaszony klawisz */
+  const keyOf = n => $('#kbd .wkey[data-n="' + n + '"]');
   function chairsQueue() {
-    const C = G.C, q = $('#chQ'); if (!C || !q) return;
-    const n = G.queue.length, lw = LEVER_W + 8, step = Math.min(C.qs * 1.05, (C.W - 2 * C.m - lw) / Math.max(1, n)), x0 = (C.W - lw - step * n) / 2;   // prawy róg zajmuje dźwignia
-    q.innerHTML = G.queue.map((k, i) => '<div class="ch-wait" data-n="' + k + '" style="left:' + (x0 + i * step + (step - C.qs) / 2) + 'px;top:' + C.feet + 'px">' + img(k) + '</div>').join('');
-    q.querySelectorAll('.ch-wait').forEach(w => w.addEventListener('pointerdown', chDragStart));
+    qa('#kbd .wkey').forEach(k => k.classList.toggle('seated', !G.queue.includes(k.dataset.n)));
   }
   function chDragStart(e) {
     if (!G || G.kind !== 'chairs' || G.busy) return;
@@ -1052,9 +1073,9 @@ const MG = (() => {
       G.hints[i] = (G.hints[i] || 0) + 1;
       popText(C.at(i).x, C.at(i).y + C.cw * 0.5, 'Nie tutaj!', 'bad');
       if (el) { el.classList.remove('drag'); chairsQueue(); }
-      const w = $('#chQ .ch-wait[data-n="' + n + '"]'); if (w) { w.classList.add('nope'); setPose(w.querySelector('img'), n, 'ups', 800); }
+      const w = keyOf(n); if (w) { w.classList.remove('nope'); void w.offsetWidth; w.classList.add('nope'); }
       const c = $('#chC .kchair[data-i="' + i + '"]'); if (c) { c.classList.remove('no'); void c.offsetWidth; c.classList.add('no'); const hn = c.querySelector('.kc-hint'); if (hn && G.hints[i] >= 2) hn.hidden = false; }
-      setTimeout(() => { if (G && G.kind === 'chairs' && G.queue.includes(n)) bubble($('#chQ .ch-wait[data-n="' + n + '"]') || c, '<span class="ch-say">' + chip(n) + ' Nie tu! ' + clueText(n) + '</span>', 2800, { tag: 'chairs-say' }); }, 60);
+      setTimeout(() => { if (G && G.kind === 'chairs' && G.queue.includes(n)) bubble(keyOf(n) || c, '<span class="ch-say">' + chip(n) + ' Nie tu! ' + clueText(n) + '</span>', 2800, { tag: 'chairs-say' }); }, 60);
       return;
     }
     G.seats[i] = n; G.seated++;
@@ -1135,7 +1156,7 @@ const MG = (() => {
     if (!G || G.done) return;
     window.removeEventListener('pointermove', chDragMove); window.removeEventListener('pointerup', chDragEnd);
     const stars = G.err <= 1 ? 3 : G.err <= 3 ? 2 : 1, s = G.st;
-    clearTimeout(G.sayT); bubLayerClear();
+    clearTimeout(G.sayT); bubLayerClear(); $('#play').classList.remove('kbd-big'); qa('#kbd .wkey').forEach(k => k.classList.remove('seated'));
     if (s.ride) {                                            // od razu jazda kolejką w tym samym zadanku
       const stats = { stars, seated: G.seated, total: G.total, err: G.err };
       G.leverGo = null; G.wrong = 0;

@@ -421,6 +421,7 @@ if (R) {
   /* ══ Strumyk: od źródła pod szczytem meandruje w dół zbocza. Do finału suche koryto (kamyki), źródło zatyka
      zator z głazów. Po rozbiciu zatoru tryska gorące źródło (para), a woda spływa korytem aż na sam dół. ══ */
   const riverX = y => SPRING.x + 2.2 * Math.sin((SPRING.y - y) * 0.33) + 1.1 * Math.sin((SPRING.y - y) * 0.81 + 1.3);
+  const JAM_Y = SPRING.y - 3.2, JAM_X = riverX(SPRING.y - 3.2);   // zator stoi niżej, na korycie — od niego koryto biegnie w dół; na czubku jest jezioro
   function stripTex(kind) {
     const c = document.createElement('canvas'); c.width = 128; c.height = 512; const x = c.getContext('2d');
     const edge = x.createLinearGradient(0, 0, 128, 0);
@@ -434,7 +435,7 @@ if (R) {
       for (let i = 0; i < 14; i++) { let px = 30 + Math.random() * 68, py = Math.random() * 512; x.beginPath(); x.moveTo(px, py); for (let k = 0; k < 4; k++) { px += (Math.random() - 0.5) * 14; py += 6 + Math.random() * 10; x.lineTo(px, py); } x.stroke(); }   // spękana ziemia
     } else if (kind === 'flow') {                                   // same białe smużki nurtu (na obrazek z wodą), tylko środkiem koryta
       x.strokeStyle = 'rgba(255,255,255,0.6)'; x.lineCap = 'round';
-      for (let i = 0; i < 46; i++) { const px = 46 + Math.random() * 36, py = Math.random() * 512; x.lineWidth = 1 + Math.random() * 2; x.beginPath(); x.moveTo(px, py); x.quadraticCurveTo(px + (Math.random() - 0.5) * 8, py + 10, px + (Math.random() - 0.5) * 5, py + 16 + Math.random() * 18); x.stroke(); }
+      for (let i = 0; i < 60; i++) { const px = 46 + Math.random() * 36, py = Math.random() * 512; x.lineWidth = 1 + Math.random() * 2; x.beginPath(); x.moveTo(px, py); x.quadraticCurveTo(px + (Math.random() - 0.5) * 8, py + 10, px + (Math.random() - 0.5) * 5, py + 16 + Math.random() * 18); x.stroke(); }
     } else {
       edge.addColorStop(0, 'rgba(140,190,210,0)'); edge.addColorStop(0.2, 'rgba(110,165,190,0.7)'); edge.addColorStop(0.5, 'rgba(150,200,220,0.85)'); edge.addColorStop(0.8, 'rgba(110,165,190,0.7)'); edge.addColorStop(1, 'rgba(140,190,210,0)');
       x.fillStyle = edge; x.fillRect(0, 0, 128, 512);
@@ -445,7 +446,7 @@ if (R) {
   }
   const river = { water: null, colors: null, fill: 0, want: 0, steam: [], jam: null, n: 0 };
   function riverBuild() {
-    const y0 = SPRING.y - 0.2, y1 = PY0 - 3, N = 360, SX = 12, Wd = 1.6;
+    const y0 = JAM_Y - 0.15, y1 = PY0 - 3, N = 360, SX = 12, Wd = 1.6;
     Object.assign(river, { y0, y1, Wd, SX });
     const mk = (tex, lift, op) => {
       const g = new THREE.PlaneGeometry(1, 1, SX, N), p = g.attributes.position, uv = g.attributes.uv, col = [];
@@ -528,12 +529,12 @@ if (R) {
         for (let i = 0; i < n; i++) { const row = Math.floor(i / (river.SX + 1)), t = row / river.N, a = Math.max(0, Math.min(1, (river.fill * 1.08 - t) / 0.04)); c.setW(i, a * (mk ? mk[i] : 1)); }
         c.needsUpdate = true; });
     }
-    const sx = wrapTo(SPRING.x, camX);
-    if (river.jam) { river.jam.visible = !finaleSeen && !far; river.jam.position.set(sx, SPRING.y - 1.1, zOf(sx, SPRING.y - 1.1) + 0.6); }   // niżej, na widocznej stronie czubka (nie na linii horyzontu)
+    const sx = wrapTo(JAM_X, camX);
+    if (river.jam) { river.jam.visible = !finaleSeen && !far; river.jam.position.set(sx, JAM_Y - 0.35, zOf(sx, JAM_Y) + 0.6); }
     river.steam.forEach(s => {                                 // para unosi się nad gorącym źródłem
       const on = finaleSeen && !far; s.sp.visible = on; if (!on) return;
       const t = ((now / 4200 + s.ph) % 1), r = 0.5 + t * 1.6;
-      s.sp.position.set(sx + Math.sin(t * 6 + s.ph * 9) * 0.5 * t, SPRING.y + 0.6 + t * 2.6, zOf(sx, SPRING.y) + 0.9);
+      s.sp.position.set(sx + Math.sin(t * 6 + s.ph * 9) * 0.5 * t, JAM_Y + 0.3 + t * 2.6, zOf(sx, JAM_Y) + 0.9);
       s.sp.scale.set(r, r, 1); s.sp.material.opacity = 0.55 * Math.sin(Math.PI * t);
     });
   }
@@ -621,12 +622,36 @@ if (R) {
     bolt.center.set(0.5, 1); bolt.scale.set(h * 0.45, h * 0.9, 1); bolt.renderOrder = 45;
     [rain, bolt].forEach(o => { o.userData = { bx: x, by: yy + h * 0.32, when }; o.visible = false; o.material.depthTest = false; M.add(o); });
     storm.rain = rain; storm.bolt = bolt;
+    // deszcz z pojedynczych kropel: każda spada z innego miejsca pod chmurką i znika na innej wysokości — kształt ciągle się zmienia
+    const dc = document.createElement('canvas'); dc.width = 16; dc.height = 64; const dx = dc.getContext('2d');
+    const gr = dx.createLinearGradient(0, 0, 0, 64); gr.addColorStop(0, 'rgba(120,160,210,0)'); gr.addColorStop(0.6, 'rgba(110,150,205,0.85)'); gr.addColorStop(1, 'rgba(170,205,240,1)');
+    dx.fillStyle = gr; dx.beginPath(); dx.moveTo(8, 0); dx.quadraticCurveTo(13, 50, 8, 62); dx.quadraticCurveTo(3, 50, 8, 0); dx.fill();
+    const dt = new THREE.CanvasTexture(dc); storm.drops = [];
+    for (let i = 0; i < 60; i++) {
+      const d = new THREE.Sprite(new THREE.SpriteMaterial({ map: dt, transparent: true, depthWrite: false, depthTest: false, opacity: 0 }));
+      d.renderOrder = 43; d.visible = false; d.material.rotation = 0.12; M.add(d);
+      storm.drops.push({ d, t: Math.random(), sp: 0, ox: 0, len: 0, fall: 0 });
+    }
+    storm.h = h;
   }
   function stormStep(now) {
     const { rain, bolt } = storm; if (!rain) return;
     const on = !far && rain.userData.when();
     [rain, bolt].forEach(o => { o.position.set(wrapTo(o.userData.bx, camX), o.userData.by + Math.sin(now / 900) * 0.2, zOf(wrapTo(o.userData.bx, camX), o.userData.by) + 0.9); });
-    rain.visible = on; rain.material.map.offset.y = (now / 450) % 1;
+    rain.visible = false;
+    const h = storm.h || 3, cx = rain.position.x, top = rain.position.y, z = rain.position.z, dtt = Math.min(0.05, (now - (storm.lastT || now)) / 1000); storm.lastT = now;
+    const spread = h * (0.42 + 0.12 * Math.sin(now / 1700));                 // szerokość ulewy „oddycha”
+    (storm.drops || []).forEach(q => {
+      q.d.visible = on; if (!on) return;
+      q.t += dtt * q.sp;
+      if (q.t >= 1 || !q.sp) {                                               // nowa kropla: losowe miejsce, długość i jak nisko doleci
+        const u = (Math.random() + Math.random() + Math.random()) / 3 - 0.5; q.ox = u * 2 * spread; q.t = q.sp ? 0 : Math.random();
+        q.sp = 1.0 + Math.random() * 0.8; q.len = 0.34 + Math.random() * 0.26; q.fall = h * (0.45 + Math.random() * 0.55) * (1 - Math.abs(u) * 0.9);
+      }
+      const y = top - 0.1 - q.t * q.fall;
+      q.d.position.set(cx + q.ox - q.t * q.fall * 0.12, y, z + 0.05); q.d.scale.set(q.len * 0.3, q.len, 1);
+      q.d.material.opacity = Math.min(1, q.t * 6) * Math.min(1, (1 - q.t) * 3) * 0.9;
+    });
     if (on && now > storm.next) { storm.flash = now; storm.next = now + 2600 + Math.random() * 4200; storm.bx = (Math.random() - 0.5) * 1.6; }
     const f = now - storm.flash;
     bolt.visible = on && (f < 120 || (f > 200 && f < 290));
@@ -692,7 +717,14 @@ if (R) {
     for (let i = 0; i < 6; i++) { const yy = CH_Y[2][0] + (CH_Y[2][1] - CH_Y[2][0]) * (i + 0.5) / 6, [bx, by] = besidePath(yy, (i % 2 ? 1 : -1) * rnd(1.6, 2.6), rnd(-1.5, 1.5));
       deco(i % 2 ? 'ptak-spiew' : 'ptak', bx, by, 0.6, { when: () => story >= 3 || finaleSeen, bob: 0.06, ci: 2 }); }
     // Źródło na szczycie: zamiast Zatora po finale
-    deco('zrodlo', SPRING.x + 0.5, SPRING.y - 0.35, 2.2, { when: () => finaleSeen });   // wodospadzik z oczka trafia w początek koryta
+    deco('zrodlo', JAM_X + 0.5, JAM_Y - 0.5, 2.2, { when: () => finaleSeen });   // źródło tryska tam, gdzie stał zator; wodospadzik trafia w koryto
+    // jezioro na samym czubku (obrazek gora/spr/jezioro.webp — jedna klatka, jeśli jest)
+    L.load(A + 'spr/jezioro.webp?v=1', t => { t.colorSpace = THREE.SRGBColorSpace;
+      const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, alphaTest: 0.05 })), w = 5.2;
+      m.center.set(0.5, 0.2); m.scale.set(w, w * t.image.height / t.image.width, 1); m.renderOrder = 26;
+      m.position.set(SPRING.x, SPRING.y + 0.2, zOf(SPRING.x, SPRING.y + 0.2) + 0.4);
+      m.userData = { bx: SPRING.x, by: SPRING.y + 0.2, deco: true, n: 'jezioro', h: w, ci: 3, ph: 0, t, view: 0 }; M.add(m); views.push(m);
+    }, undefined, () => {});
     riverBuild();
   }
   function scatterAll() {
