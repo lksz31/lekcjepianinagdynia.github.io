@@ -90,7 +90,10 @@ img{user-select:none;-webkit-user-drag:none;}
 .jump-scene{background:url('tla/tlo-trening.webp') center 70%/cover no-repeat,#dbeafe !important;}
 .jump-scene .jump-ground{opacity:0;}
 /* Linie kolejki: grube liny luźno jak pięciolinia, sople i choinki zagradzają drogę */
-.lines-scene{background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.3)),url('tla/tlo-lot.webp') center/cover no-repeat,#cfe8ff !important;touch-action:none;}
+.lines-scene{background:#cfe8ff !important;touch-action:none;overflow:hidden;}
+.ln-bg{position:absolute;top:0;bottom:0;left:0;width:140%;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.3)),url('tla/tlo-lot.webp') center/cover no-repeat;will-change:transform;pointer-events:none;}
+.ln-ghost{pointer-events:none;z-index:4;}
+.lines-scene.outro .ln-ropes,.lines-scene.outro .ln-col,.lines-scene.outro .ln-chair,.lines-scene.outro .ln-uwrap,.lines-scene.outro .ln-arrows,.lines-scene.outro .ln-svg{opacity:0;transition:opacity .6s;}
 .ln-svg{position:absolute;inset:0;width:100%;height:100%;}
 .ln-svg .pole{fill:#7c5a3a;}
 .ln-svg .knob{fill:#475569;stroke:#e2e8f0;stroke-width:2;}
@@ -113,11 +116,18 @@ img{user-select:none;-webkit-user-drag:none;}
 .ln-chair .lnc-seat .nl{right:2%;bottom:34%;width:calc(var(--cs)*.42);height:calc(var(--cs)*.42);font-size:calc(var(--cs)*.26);}
 .ln-ropes{position:absolute;inset:0;pointer-events:none;}
 .ln-cv{position:absolute;left:0;top:0;width:100%;height:100%;z-index:1;}
-.ln-outro{position:absolute;inset:0;z-index:40;pointer-events:none;background:rgba(255,255,255,.25);}
-.ln-outro .lo-rope{position:absolute;left:-10%;top:92%;width:130%;height:calc(var(--sp)*.18);background:url('ui/kolejka/lina.webp') 0 0/auto 100% repeat-x;transform-origin:0 0;rotate:-24deg;}
-.lo-chair{position:absolute;left:-8%;top:92%;width:calc(var(--sp)*1.3);height:calc(var(--sp)*1.625);margin:calc(var(--sp)*-.1) 0 0 calc(var(--sp)*-.39);opacity:0;animation:loRide 2.6s ease-in-out forwards;}
-.lo-chair img{width:100%;height:100%;}
-@keyframes loRide{0%{opacity:0;translate:0 0;scale:1.1}8%{opacity:1}100%{opacity:1;translate:120vw -54vw;scale:.55}}
+.ln-outro{position:absolute;inset:0;z-index:40;pointer-events:none;}
+.ln-outro .lo-rope{position:absolute;left:0;top:calc(var(--ry) - var(--cs)*.09);height:calc(var(--cs)*.18);background:url('ui/kolejka/lina.webp') 0 0/auto 100% repeat-x;}
+.lo-station{position:absolute;right:-2%;top:calc(var(--ry) - var(--sh)*.42);width:calc(var(--sh)*.9);height:var(--sh);background:url('gora/spr/stacja-gora.webp') 14.2857% 0/800% 100% no-repeat;}
+.lo-station img{width:100%;height:100%;object-fit:contain;}
+.lo-chair{position:absolute;left:0;top:var(--ry);width:calc(var(--cs)*1.3);height:calc(var(--cs)*2.1);}
+.lo-chair img{position:absolute;left:0;bottom:0;width:100%;height:calc(var(--cs)*1.625);transform-origin:30% 0;}
+.lo-chair .lo-hang{position:absolute;left:calc(30% - 3px);top:0;width:6px;height:calc(var(--cs)*.6);border-radius:3px;background:linear-gradient(90deg,#9aa4ae,#e2e8f0,#9aa4ae);}
+.lo-chair.stop{animation:loSwing 1.4s ease-out;transform-origin:30% 0;}
+@keyframes loSwing{0%{rotate:0deg}25%{rotate:7deg}55%{rotate:-4deg}80%{rotate:2deg}100%{rotate:0deg}}
+.lo-view{position:absolute;inset:0;pointer-events:auto;cursor:pointer;animation:bubIn .6s ease-out;background:#0f172a;}
+.lo-view img{width:100%;height:100%;object-fit:cover;}
+.lo-view b{position:absolute;left:50%;bottom:8%;transform:translateX(-50%);background:rgba(255,255,255,.92);border-radius:16px;padding:8px 16px;font:900 clamp(.95rem,3vw,1.3rem) Nunito,system-ui,sans-serif;color:#1e3a8a;white-space:nowrap;}
 .ln-rope{position:absolute;left:0;right:0;z-index:1;background:url('ui/kolejka/lina.webp') var(--rx,0) 0/auto 100% repeat-x;filter:drop-shadow(0 3px 2px rgba(15,23,42,.25));}
 .ln-poles{position:absolute;inset:0;z-index:2;}
 .ln-polebox{position:absolute;left:0;top:0;width:0;height:0;will-change:transform;}
@@ -175,7 +185,7 @@ img{user-select:none;-webkit-user-drag:none;}
 @keyframes kSit{0%{transform:rotate(0)}30%{transform:rotate(7deg)}65%{transform:rotate(-4deg)}100%{transform:rotate(0)}}
 @keyframes kNo{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 @keyframes kArrive{0%{transform:translateX(-120vw)}80%{transform:translateX(6px) rotate(-3deg)}100%{transform:none}}
-@keyframes kGo{0%{transform:none}15%{transform:rotate(-5deg)}100%{transform:translate(120vw,-18vh) rotate(-4deg)}}
+@keyframes kGo{0%{transform:none}15%{transform:rotate(-4deg)}100%{transform:translate(120vw,0) rotate(-3deg)}}   /* odjazd prosto po linie */
 .ch-queue{position:absolute;inset:0;z-index:6;pointer-events:none;}
 .ch-wait{position:absolute;width:var(--qs);height:var(--qs);transform:translateY(-100%);pointer-events:auto;cursor:grab;touch-action:none;transition:left .3s,top .3s;}
 .ch-wait.drag{transition:none;z-index:10;cursor:grabbing;filter:drop-shadow(0 10px 10px rgba(15,23,42,.3));transform:translateY(-100%) scale(1.12);}
@@ -192,12 +202,18 @@ img{user-select:none;-webkit-user-drag:none;}
 .ch-hopoff img{width:100%;height:100%;object-fit:contain;}
 @keyframes chHopOff{0%{translate:0 -40%}40%{translate:0 -90%}100%{translate:0 120%;opacity:.0}}
 .ch-wait.from-key{z-index:12;}
-.ch-lever{position:absolute;right:16px;bottom:16px;z-index:45;display:flex;align-items:center;gap:10px;border:0;border-radius:18px;padding:10px 16px;background:#fef3c7;border:3px solid #92400e;font:900 1.05rem Nunito,system-ui,sans-serif;color:#78350f;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.2);animation:lvPulse 1.2s ease-in-out infinite;}
-.ch-lever .lv-box{display:inline-block;width:34px;height:60px;}
-.ch-lever img{width:100%;height:100%;object-fit:contain;transform-origin:50% 90%;rotate:-25deg;transition:rotate .35s cubic-bezier(.3,1.6,.5,1);}
-.ch-lever.pulled img{rotate:28deg;}
-.ch-lever.pulled{animation:none;opacity:.85;}
 @keyframes lvPulse{0%,100%{scale:1}50%{scale:1.07}}
+.ch-lever{position:absolute;right:8px;bottom:8px;z-index:45;width:64px;height:96px;padding:5px;border:3px solid #92400e;border-radius:16px;background:#fef3c7;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center;transition:filter .3s,opacity .3s;}
+.ch-lever .lv-box{display:block;width:100%;height:100%;}
+.ch-lever img{width:100%;height:100%;object-fit:contain;transform-origin:50% 90%;rotate:-25deg;transition:rotate .35s cubic-bezier(.3,1.6,.5,1);}
+.ch-lever.locked{filter:grayscale(.75);opacity:.8;}
+.ch-lever.ready{animation:lvPulse 1.2s ease-in-out infinite;box-shadow:0 0 0 4px #fbbf24,0 8px 22px rgba(0,0,0,.25);}
+.ch-lever.pulled img{rotate:28deg;}
+.ch-lever.sheet img{display:none;}
+.ch-lever.sheet .lv-box{background:url('ui/kolejka/dzwignia.webp') 0 0/200% 100% no-repeat;}
+.ch-lever.sheet.pulled .lv-box{background-position:100% 0;}
+.ch-say{display:inline;}
+.ch-say .cl,.bub .cl{display:inline-flex;align-items:center;justify-content:center;width:1.5em;height:1.5em;border-radius:50%;color:#fff;font-style:normal;font-weight:900;vertical-align:middle;margin:0 2px;}
 .ch-sign.flash{animation:chFlash 1s ease-out;}
 @keyframes chFlash{0%,100%{transform:translateX(-50%) scale(1)}30%{transform:translateX(-50%) scale(1.25)}}
 /* mapa przygody */
@@ -560,7 +576,10 @@ h1.logo img{height:clamp(34px,6vw,54px);width:auto;display:block;filter:drop-sha
 .big-btn.blue small{color:#2f4fa3;}
 .big-btn.gray{border-image:none;}
 .result-stars span{width:1em;height:1em;color:transparent!important;text-shadow:none!important;background:url('ui/gwiazdka-pusta.webp') center/contain no-repeat;margin:0 2px;}
-.result-stars span.on{background-image:url('ui/gwiazdka.webp');filter:drop-shadow(0 5px 8px rgba(245,179,1,0.45));}
+.result-stars span{position:relative;}
+.result-stars span i{position:absolute;inset:0;background:url('ui/gwiazdka.webp') center/contain no-repeat;clip-path:inset(0 100% 0 0);transition:clip-path .9s cubic-bezier(.3,.7,.3,1);}
+.result-stars span.on i{clip-path:inset(0 calc((1 - var(--f,1)) * 100%) 0 0);}
+.result-stars span.on{filter:drop-shadow(0 5px 8px rgba(245,179,1,0.45));}
 .node .stars span{display:inline-block;width:15px;height:15px;color:transparent;background:url('ui/gwiazdka.webp') center/contain no-repeat;}
 .node .stars span.off{background-image:url('ui/gwiazdka-pusta.webp');color:transparent;}
 .mnode .ms i{display:inline-block;width:1.25em;height:1.25em;color:transparent!important;background:url('ui/gwiazdka-pusta.webp') center/contain no-repeat;filter:drop-shadow(0 1px 1px rgba(0,0,0,0.3));}
@@ -602,6 +621,8 @@ h1.logo img{height:clamp(34px,6vw,54px);width:auto;display:block;filter:drop-sha
 .pad-racket i{background:url('ui/paletka-bok.webp') center/contain no-repeat!important;border-radius:0!important;box-shadow:none!important;filter:drop-shadow(6px 6px 8px rgba(0,0,0,0.2));}
 .pad-racket i::after{display:none!important;}
 .pad-reel{width:min(30vh,190px)!important;height:auto!important;aspect-ratio:705/621;background:url('ui/kolowrotek-rama.webp') center/100% 100% no-repeat;}
+.pad-reel::before{content:'';position:absolute;left:15.2%;top:18%;width:57.2%;height:64%;background:#fff;border-radius:12px;z-index:0;}   /* białe wypełnienie okna — nie prześwituje, gdy bęben drga */
+.pad-reel .reel-win{z-index:1;}
 .pad-reel .reel-win{left:15.6%!important;top:18.4%!important;right:auto!important;bottom:auto!important;width:56.5%;height:63.1%;inset:auto;border:none!important;border-radius:10px!important;box-shadow:inset 0 8px 10px -6px rgba(0,0,0,0.25),inset 0 -8px 10px -6px rgba(0,0,0,0.25)!important;}
 .pad-reel .reel-arm{display:block!important;left:89.76%!important;top:21.08%!important;width:10.24%!important;height:24.32%!important;margin:0!important;border-radius:0!important;background:url('ui/wajcha.webp') center/100% 100% no-repeat!important;transform:none;transform-origin:47% 96%;}
 .pad-reel .reel-arm.pull{animation:leverPull 0.75s cubic-bezier(.3,.7,.4,1);}
@@ -668,8 +689,8 @@ h1.logo img{height:clamp(34px,6vw,54px);width:auto;display:block;filter:drop-sha
 <script src="js/dane.js?v=202612201400"></script>
 <script src="js/dzwiek.js?v=202612211500"></script>
 <script src="js/harmonia.js?v=202612172200"></script>
-<script src="js/gra.js?v=202612201400"></script>
-<script src="js/minigry.js?v=202612201510"></script>
-<script type="module" src="js/gora.js?v=202612201400"></script>
+<script src="js/gra.js?v=202612201700"></script>
+<script src="js/minigry.js?v=202612201700"></script>
+<script type="module" src="js/gora.js?v=202612201710"></script>
 </body>
 </html>

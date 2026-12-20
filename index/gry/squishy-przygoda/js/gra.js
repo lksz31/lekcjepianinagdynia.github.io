@@ -1037,6 +1037,12 @@ function stripFinish() {
 }
 
 /* ══ Koniec zadanka, gwiazdki i odblokowania ══ */
+/* jaki procent zadanka się udał: z „<b>7</b> z 10” w podsumowaniu (średnia), albo G.pct, albo z liczby gwiazdek */
+function starPct(stars, stats) {
+  if (G && typeof G.pct === 'number') return Math.max(0, Math.min(1, G.pct));
+  const r = [...String(stats || '').matchAll(/<b>(\d+)<\/b>\s*(?:z|\/)\s*(\d+)/g)].map(m => +m[2] ? +m[1] / +m[2] : null).filter(v => v !== null);
+  return r.length ? r.reduce((a, b) => a + b, 0) / r.length : stars / 3;
+}
 function finishStation(stars, stats) {
   if (!G || G.done) return;
   const s = G.st;
@@ -1054,13 +1060,16 @@ function finishStation(stars, stats) {
     : 'Ojej, tym razem się nie udało. Spróbujmy jeszcze raz — dasz radę!';
   const next = s.practice ? null : STATIONS[s.idx + 1];
   const card = openOv('<div class="dlg"><div class="tag">' + (s.practice ? 'Trening' : stars ? 'Zadanko ukończone!' : 'Jeszcze raz?') + '</div><h2>' + esc(stTitle(s)) + '</h2>' +
-    '<div class="result-stars">' + [1, 2, 3].map(() => '<span>★</span>').join('') + '</div>' +
+    '<div class="result-stars">' + [1, 2, 3].map(() => '<span>★<i></i></span>').join('') + '</div>' +
     '<div class="result-stats">' + stats + '</div>' +
     '<div class="portrait talk"><img src="' + kc.img + '" alt=""></div><div class="say">' + esc(msg) + '</div>' +
     '<div class="btns">' + (stars && next ? '<button class="big-btn" id="rNext">Dalej ▶</button>' : '') +
     '<button class="big-btn ' + (stars ? 'blue' : '') + '" id="rAgain">↻ Jeszcze raz</button><button class="big-btn gray" id="rMap">Mapa</button></div></div>');
   const sp = card.querySelectorAll('.result-stars span');
-  for (let i = 0; i < stars; i++) setTimeout(() => { sp[i].classList.add('on'); SqAudio.note(['C', 'E', 'G'][i], 0.5, 0, 0.3); }, 350 + i * 320);
+  // gwiazdki zapełniają się procentowo: zdobyte są pełne, a następna wypełnia się tyle, ile brakuje do niej w wyniku
+  const pct = starPct(stars, stats), fill = Math.max(stars, Math.min(3, pct * 3));
+  [0, 1, 2].forEach(i => { const f = Math.max(0, Math.min(1, fill - i)); if (f <= 0.02) return;
+    setTimeout(() => { sp[i].classList.add('on'); sp[i].style.setProperty('--f', f.toFixed(3)); if (i < stars) SqAudio.note(['C', 'E', 'G'][i], 0.5, 0, 0.3); }, 350 + i * 420); });
   if (stars) { setTimeout(() => SqAudio.fanfare(), 350 + stars * 320); if (stars === 3) setTimeout(() => confetti(card), 1300); }
   sayWrite(card.querySelector('.say'), msg, kc);
   const usedMic = G.useMic;
