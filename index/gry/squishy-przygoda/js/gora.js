@@ -515,8 +515,15 @@ if (R) {
     });
     river.lastFill = -1;
   }
+  const flow = { on: false, done: null };
   function riverStep(now, dt) {
     if (!river.waters) return;
+    if (flow.on) {                                          // szybkie, filmowe napełnianie koryta; kwiaty ożywają tam, gdzie dopłynęła woda
+      river.fill = Math.min(1, river.fill + dt * 0.065);
+      const fy = river.y0 + (river.y1 - river.y0) * river.fill;
+      lifeWant[3] = 1; CH_Y.forEach(([a, b], ci) => { if (fy < b) lifeWant[ci] = 1; });
+      if (river.fill >= 1) { flow.on = false; const cb = flow.done; flow.done = null; if (cb) setTimeout(cb, 1200); }
+    }
     if (pixReady && !river.masked) riverMask();
     river.want = finaleSeen ? 1 : 0;
     river.fill += (river.want - river.fill) * Math.min(1, dt * 0.25) + (river.want > river.fill ? dt * 0.02 : 0);   // woda spływa w dół kilka sekund
@@ -994,7 +1001,9 @@ if (R) {
       if (autoPan && !drag) camU += (goalU - camU) * Math.min(1, dt * 2.2);
       else if (!drag) { camU = Math.max(0, Math.min(marks.length - 1, camU + vel)); vel *= 0.9; }
       { const i0 = Math.max(0, Math.min(marks.length - 1, Math.floor(camU))), i1 = Math.min(marks.length - 1, i0 + 1), f = camU - i0;
-        const cq = posAt(camU), ty = cq.y, tx = cq.x;   // punkt trasy pod kamerą
+        const cq = posAt(camU); let ty = cq.y, tx = cq.x;   // punkt trasy pod kamerą
+        if (flow.on && river.y0 !== undefined) {           // finał: kamera płynie razem z czołem wody w dół koryta
+          const fy = river.y0 + (river.y1 - river.y0) * Math.min(1, river.fill * 1.04); ty = fy + 0.4; tx = wrapTo(riverX(fy), camX); }
         camY += (ty - camY) * Math.min(1, dt * 6); camX += (tx - camX) * Math.min(1, dt * 6); }
       if (far) { cam.position.set(camX, TOP * 0.45, 48); cam.lookAt(camX, TOP * 0.42, zBase(TOP * 0.42)); }
       else {   // pod samym szczytem kamera unosi się i patrzy w dół — widać czubek góry z góry
@@ -1119,6 +1128,7 @@ if (R) {
       layout(); kick();
     },
     birdSing() { bird.next = 0; }, birdMode: () => bird.mode,
+    flowFinale(cb) { finaleSeen = true; river.fill = 0; river.lastFill = -1; autoPan = false; flow.on = true; flow.done = cb; kick(); },
     rumble(a = 0.5) { shakeT = performance.now(); shakeA = a; },
     markScreen(i) { const m = marks[i]; if (!m) return null; M.updateMatrixWorld(true); const w = new THREE.Vector3().setFromMatrixPosition(m.matrixWorld), v = bendJS(w.x, w.y, w.z).project(cam), r = cv.getBoundingClientRect();
       return { x: r.left + (v.x + 1) / 2 * r.width, y: r.top + (1 - v.y) / 2 * r.height, vis: m.visible }; },
