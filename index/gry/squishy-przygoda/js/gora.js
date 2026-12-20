@@ -314,7 +314,7 @@ if (R) {
   const CH_Y = [[PY0, tierY('P1')[1] - 0.5], [tierY('P2')[0] + 0.6, tierY('P2')[1] - 0.5], [tierY('P3')[0] + 0.6, PY1]];   // łączniki między piętrami pokonujemy kolejką
 
   /* obiekty z 8 widokami (pokazują stronę widzianą z kamery) */
-  const ASP = { 'dzwonek-kwiat': 2.28, ptak: 1.02, 'ptak-spiew': 1.11, wagonik: 1.27, 'stacja-gora': 1.08, 'stacja-dol': 0.87, zrodlo: 1.23, echo: 0.72, swietlik: 0.96, mgielka: 0.81, 'chmurka-wesola': 1.275, 'chmurka-smutna': 1.2875,
+  const ASP = { 'dzwonek-kwiat': 2.28, ptak: 1.02, 'ptak-spiew': 1.11, wagonik: 1.27, 'stacja-gora': 1.095, 'stacja-dol': 0.882, zrodlo: 1.533, echo: 0.72, swietlik: 0.96, mgielka: 0.81, 'chmurka-wesola': 1.275, 'chmurka-smutna': 1.2875,
     domek: 1.23, palec: 2.12, schodki: 1.09, dzwonek: 1.0, trzciny: 0.6, metronom: 0.59, metronom2: 0.62, mostek: 1.76,
     paproc: 0.78, bebniak: 0.99, grota: 0.99, grzybki: 0.85, kolejka: 0.87, zator: 1.06 };
   const views = [], atlas = {};
@@ -424,6 +424,9 @@ if (R) {
         x.fillStyle = g; x.beginPath(); x.ellipse(px, py, r * 1.2, r, Math.random() * 3, 0, 7); x.fill(); }
       x.strokeStyle = 'rgba(70,52,36,0.35)'; x.lineWidth = 1.5;
       for (let i = 0; i < 14; i++) { let px = 30 + Math.random() * 68, py = Math.random() * 512; x.beginPath(); x.moveTo(px, py); for (let k = 0; k < 4; k++) { px += (Math.random() - 0.5) * 14; py += 6 + Math.random() * 10; x.lineTo(px, py); } x.stroke(); }   // spękana ziemia
+    } else if (kind === 'flow') {                                   // same białe smużki nurtu (na obrazek z wodą), tylko środkiem koryta
+      x.strokeStyle = 'rgba(255,255,255,0.6)'; x.lineCap = 'round';
+      for (let i = 0; i < 46; i++) { const px = 46 + Math.random() * 36, py = Math.random() * 512; x.lineWidth = 1 + Math.random() * 2; x.beginPath(); x.moveTo(px, py); x.quadraticCurveTo(px + (Math.random() - 0.5) * 8, py + 10, px + (Math.random() - 0.5) * 5, py + 16 + Math.random() * 18); x.stroke(); }
     } else {
       edge.addColorStop(0, 'rgba(140,190,210,0)'); edge.addColorStop(0.2, 'rgba(110,165,190,0.7)'); edge.addColorStop(0.5, 'rgba(150,200,220,0.85)'); edge.addColorStop(0.8, 'rgba(110,165,190,0.7)'); edge.addColorStop(1, 'rgba(140,190,210,0)');
       x.fillStyle = edge; x.fillRect(0, 0, 128, 512);
@@ -434,7 +437,7 @@ if (R) {
   }
   const river = { water: null, colors: null, fill: 0, want: 0, steam: [], jam: null, n: 0 };
   function riverBuild() {
-    const y0 = SPRING.y - 0.2, y1 = PY0 - 3, N = 240, Wd = 0.95;
+    const y0 = SPRING.y - 0.2, y1 = PY0 - 3, N = 240, Wd = 1.35;
     const mk = (tex, lift, op) => {
       const g = new THREE.PlaneGeometry(1, 1, 1, N), p = g.attributes.position, uv = g.attributes.uv, col = [];
       for (let i = 0; i < p.count; i++) {
@@ -449,12 +452,19 @@ if (R) {
       const m = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, vertexColors: true, opacity: op, polygonOffset: true, polygonOffsetFactor: -14, polygonOffsetUnits: -14 });
       const mesh = new THREE.Mesh(g, m); mesh.renderOrder = 13; return mesh;
     };
+    const beds = [];
     [-1, 0, 1].forEach(k => {                                  // kopie co okrążenie (pętla), jak ściany
-      const bed = mk(stripTex('dry'), 0.36, 1); bed.position.x = k * W; walls.add(bed);
+      const bed = mk(stripTex('dry'), 0.36, 1); bed.position.x = k * W; walls.add(bed); beds.push(bed);
     });
-    const wt = stripTex('water'); river.waters = [];
-    [-1, 0, 1].forEach(k => { const w = mk(wt, 0.38, 0.95); w.position.x = k * W; walls.add(w); river.waters.push(w); });
+    const wt = stripTex('water'), flow = stripTex('flow'), wmesh = []; river.waters = [];
+    [-1, 0, 1].forEach(k => { const w = mk(wt, 0.38, 0.95); w.position.x = k * W; walls.add(w); river.waters.push(w); wmesh.push(w);
+      const f = mk(flow, 0.385, 0.5); f.position.x = k * W; f.visible = false; walls.add(f); river.waters.push(f); });
     river.tex = wt; river.N = N;
+    // malowane koryto (suche i z wodą — ta sama kompozycja brzegów); obrazek 384×1536 ≈ 1.35 × 5.4 jednostki
+    const bedImg = (file, meshes, then) => L.load(A + 'spr/' + file, t => { t.colorSpace = THREE.SRGBColorSpace; t.wrapT = THREE.RepeatWrapping; t.repeat.y = 1.6 / 5.4;
+      meshes.forEach(m => { m.material.map = t; m.material.needsUpdate = true; }); if (then) then(); }, undefined, () => {});
+    bedImg('koryto-suche.webp', beds);
+    bedImg('koryto-woda.webp', wmesh, () => { river.tex = flow; wmesh.forEach(m => { m.material.opacity = 1; }); river.waters.forEach(m => { if (!wmesh.includes(m)) m.visible = true; }); });
     // zator z głazów zatykający źródło (obrazek, jeśli jest; inaczej rysowane głazy)
     const jamTex = () => { const c = document.createElement('canvas'); c.width = 512; c.height = 300; const x = c.getContext('2d');
       const stones = [[110, 220, 80], [250, 230, 95], [390, 222, 82], [180, 150, 70], [320, 150, 74], [250, 85, 60], [60, 255, 45], [455, 258, 44]];
@@ -646,7 +656,7 @@ if (R) {
     for (let i = 0; i < 6; i++) { const yy = CH_Y[2][0] + (CH_Y[2][1] - CH_Y[2][0]) * (i + 0.5) / 6, [bx, by] = besidePath(yy, (i % 2 ? 1 : -1) * rnd(1.6, 2.6), rnd(-1.5, 1.5));
       deco(i % 2 ? 'ptak-spiew' : 'ptak', bx, by, 0.6, { when: () => story >= 3 || finaleSeen, bob: 0.06, ci: 2 }); }
     // Źródło na szczycie: zamiast Zatora po finale
-    deco('zrodlo', SPRING.x, SPRING.y, 2.6, { when: () => finaleSeen });
+    deco('zrodlo', SPRING.x + 0.5, SPRING.y - 0.35, 2.2, { when: () => finaleSeen });   // wodospadzik z oczka trafia w początek koryta
     riverBuild();
   }
   function scatterAll() {
@@ -750,8 +760,8 @@ if (R) {
   // końce namalowanych lin na ilustracjach (widok 1 z arkusza): u = x / szerokość klatki, v = y / wysokość, od góry obrazka;
   // kolejność: od liny najbardziej „górnej” do najniższej — n-ta lina z dołu łączy się z n-tą liną na górze
   const ROPE_N = 28, ROPE_TIPS = {
-    dol: [[157.5, 4.7], [171.7, 5.3], [186.7, 5.8], [186.7, 18], [186.7, 30.5]].map(([x, y]) => [x / 209.6, y / 240]),
-    gora: [[1.7, 218.3], [7.5, 226.5], [21, 231], [33, 233.5], [46, 237.5]].map(([x, y]) => [x / 258.75, y / 240])
+    dol: [[197, 3], [214, 4], [234, 4], [234.4, 19.4], [234, 35.6]].map(([x, y]) => [x / 262, y / 297]),          // stacja-dol: obrazek 262×297
+    gora: [[7.5, 1038.6], [32.5, 1082], [95, 1101], [157.5, 1118], [222, 1136.8]].map(([x, y]) => [x / 1256, y / 1148])   // stacja-gora: obrazek 1256×1148
   };
   // punkt na obrazku sprite'a → świat (przybliżenie bez zgięcia) i → ekran po zgięciu (dokładnie tak, jak rysuje go shader sprite'a)
   const tipW = (m, [u, v]) => { const d = m.userData; return new THREE.Vector3(m.position.x + (u - 0.5) * m.scale.x, d.by + (1 - v - 0.12) * m.scale.y, m.position.z); };
