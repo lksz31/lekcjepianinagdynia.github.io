@@ -160,7 +160,7 @@ function renderMap(kc, cur) {
       hint: (() => { try { const st = STATIONS[cur]; return st && st.ex ? parseEx(SQ_EX[st.ex - 1]).flat(2)[0].notes[0] : (st && st.notes ? st.notes[0] : 'C'); } catch (e) { return 'C'; } })(),
       stations: STATIONS.map(s => {
         const un = stUnlocked(s.idx), stars = ST.stars[s.id] || 0;
-        return { idx: s.idx, ch: s.ch, stars: un ? stars : 0, state: !un ? 'lock' : s.idx === cur ? 'cur' : stars ? 'done' : 'open',
+        return { idx: s.idx, ch: s.ch, boss: !!s.boss, stars: un ? stars : 0, state: !un ? 'lock' : s.idx === cur ? 'cur' : stars ? 'done' : 'open',
           label: s.game ? SQ_GAMES[s.game].icon : s.fly ? SQ_FLY_LEVELS[s.fly].icon : String(s.ex),
           icon: s.game ? s.game : s.fly ? 'lot' + s.fly : null };   // własna ikonka ui/ikony/<icon>.webp (jeśli jest)
       }),
