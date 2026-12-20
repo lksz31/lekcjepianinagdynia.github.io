@@ -767,7 +767,7 @@ const MG = (() => {
     const seat = $('#lnChair .lnc-seat'); if (!seat) return;
     const n = G.queue[Math.min(G.wave, G.total - 1)], c = ch(n);
     const withAnimal = G.lv <= 2 || reveal;
-    seat.innerHTML = '<img src="ui/kolejka/siedzisko-' + (withAnimal ? n : '0') + '.webp?v=5" alt="">' +
+    seat.innerHTML = '<img src="ui/kolejka/siedzisko-' + (withAnimal ? n : '0') + '.webp?v=6" alt="">' +
       (withAnimal ? (G.lv === 1 || reveal ? '<span class="nl" style="background:' + c.color + '">' + n + '</span>' : '') : '<i class="ln-head" style="background:' + c.color + '"></i>');
   }
   /* brama: od góry zaśnieżone sople aż do luki, od dołu choinki — wolne jest tylko miejsce pasażera */
@@ -903,7 +903,7 @@ const MG = (() => {
     box.innerHTML = '<i class="lo-rope" style="width:' + (stopX + sh * 0.2) + 'px"></i>' +
       '<div class="lo-station"><img src="ui/kolejka/stacja-meta.webp" alt="" onerror="this.remove()"></div>' +
       G.notes.map((n, k) => '<div class="lo-chair" style="transform:translateX(' + (-gap * (k + 1) - cs) + 'px);transition:transform ' + dur + 's cubic-bezier(.25,.1,.3,1) ' + (0.15) + 's" data-to="' + (stopX - k * gap - cs * 1.3) + '">' +
-        '<i class="lo-hang"></i><img src="ui/kolejka/siedzisko-' + n + '.webp?v=5" alt=""></div>').join('');
+        '<i class="lo-hang"></i><img src="ui/kolejka/siedzisko-' + n + '.webp?v=6" alt=""></div>').join('');
     sc.appendChild(box); sc.classList.add('outro');
     if (meta) {                                              // krzesełka jadą po linie namalowanej na obrazku mety, aż pod pomost domku
       // cała ilustracja zawsze widoczna: na wąskim ekranie wypełnia go, na szerokim mieści się na wysokość, a boki to jej rozmyta kopia
@@ -944,7 +944,7 @@ const MG = (() => {
      (z peronu albo prosto z klawiatury) po kolei: od lewej C, D, E… Potem wszyscy wysiadają — „chcemy usiąść
      od końca!” — i drugi raz od najwyższego. Na koniec pociągamy wajchę, krzesełka odjeżdżają i zaczyna się
      jazda kolejką (gra „linie”) w tym samym zadanku. Stuknięcie klawisza wsadza na pierwsze wolne krzesełko. */
-  const CHAIR_V = '?v=5';
+  const CHAIR_V = '?v=6';
   const bubLayerClear = () => qa('#bubbles .bub[data-for="chairs-say"]').forEach(b => b.remove());
   function startChairs(s) {
     stage.innerHTML = '<div class="mg-scene chair-scene"><div class="ch-ropes" id="chRopes"></div><svg class="ch-svg" id="chSvg"></svg><div class="ch-plat" id="chPlat"><i></i></div>' +
