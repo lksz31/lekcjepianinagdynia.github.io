@@ -548,7 +548,7 @@ if (R) {
         c.needsUpdate = true; });
     }
     const sx = wrapTo(JAM_X, camX);
-    if (river.jam) { river.jam.visible = !finaleSeen && !far; river.jam.position.set(sx, JAM_Y - 0.35, zOf(sx, JAM_Y) + 0.6); }
+    if (river.jam) { river.jam.visible = false; river.jam.position.set(sx, JAM_Y - 0.35, zOf(sx, JAM_Y) + 0.6); }   // zator jest namalowany na czubku — osobna sterta niepotrzebna
     river.steam.forEach(s => {                                 // para unosi się nad gorącym źródłem
       const on = finaleSeen && !far; s.sp.visible = on; if (!on) return;
       const t = ((now / 4200 + s.ph) % 1), r = 0.5 + t * 1.6;
@@ -1046,6 +1046,10 @@ if (R) {
           const grow = (u.n === 'dzwonek' || u.n === 'paproc') ? 0.8 + 0.35 * life : 1;
           m.scale.set(u.h * ASP[u.n] * (0.9 + 0.1 * grow), u.h * grow, 1);
           m.material.color.setRGB(0.86 + 0.14 * life, 0.87 + 0.13 * life, 0.84 + 0.16 * life);
+          if (u.n === 'zrodlo') {                         // przemiana po finale: namalowana sterta głazów zmienia się w źródło (sprężyste wyskoczenie)
+            if (!m.visible) u.t0 = 0; else { if (!u.t0) { u.t0 = now; shakeT = now; shakeA = 0.18; } const k = Math.min(1, (now - u.t0) / 900), c = 2.2, e = k < 1 ? 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2) : 1;
+              m.scale.set(u.h * ASP[u.n] * e, u.h * e, 1); m.material.opacity = Math.min(1, k * 2.5); }
+          }
         }
         const rel = Math.atan2(cam.position.x - m.position.x, cam.position.z - m.position.z);   // obiekty patrzą do przodu (+z)
         u.t.offset.x = (((Math.round(rel / (Math.PI / 4)) % 8) + 8) % 8) / 8;
