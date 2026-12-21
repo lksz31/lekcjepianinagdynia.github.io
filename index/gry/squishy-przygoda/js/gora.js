@@ -496,7 +496,7 @@ if (R) {
       const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
     const jm = new THREE.Sprite(new THREE.SpriteMaterial({ map: jamTex(), transparent: true, alphaTest: 0.05 }));
     jm.center.set(0.5, 0.1); jm.scale.set(2.4, 2.4 * 300 / 512, 1); jm.renderOrder = 26; M.add(jm); river.jam = jm;
-    L.load(A + 'spr/zator-glazy.webp', t => { t.colorSpace = THREE.SRGBColorSpace; jm.material.map = t; jm.material.needsUpdate = true; jm.scale.set(2.6, 2.6 * t.image.height / t.image.width, 1); }, undefined, () => {});   // mniejszy niż dawniej
+    L.load(A + 'spr/zator-glazy.webp?v=3', t => { t.colorSpace = THREE.SRGBColorSpace; jm.material.map = t; jm.material.needsUpdate = true; jm.scale.set(2.6, 2.6 * t.image.height / t.image.width, 1); }, undefined, () => {});   // mniejszy niż dawniej
     // para gorącego źródła
     for (let i = 0; i < 10; i++) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: puffT, transparent: true, depthWrite: false, opacity: 0 })); sp.renderOrder = 34; sp.visible = false; M.add(sp); river.steam.push({ sp, ph: i / 10 }); }
   }
