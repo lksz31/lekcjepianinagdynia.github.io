@@ -407,25 +407,56 @@ if (R) {
       });
     } catch (e) {}
   }
-  function birdStep(now, busy) {
-    if (!bird.sit || !marks[cur]) return;
-    const to = birdSpot(cur);
-    if (bird.at < 0) { bird.at = cur; bird.x = to.x; bird.y = to.y; }
+  function birdStep(now, busy) {                   // ptaszek-podpowiadacz: mały, z profilu, krąży nad bieżącym zadankiem i czasem ćwierka pierwszą nutę
+    const f = bird.fly; if (!f || !marks[cur]) return;
+    const to = birdSpot(cur), t = now / 1000;
+    if (bird.at < 0) { bird.at = cur; bird.x = to.x; bird.y = to.y + 1; }
     if (bird.at !== cur && !busy) { bird.from = { x: bird.x, y: bird.y }; bird.at = cur; bird.t0 = now; bird.mode = 'fly'; }
+    let x, y;
     if (bird.mode === 'fly') {                         // przelot łukiem do nowego zadanka
-      const T = 1100, k = Math.min(1, (now - bird.t0) / T), e = k * k * (3 - 2 * k), dx = wrapTo(to.x, bird.from.x) - bird.from.x;
-      bird.x = bird.from.x + dx * e; bird.y = bird.from.y + (to.y - bird.from.y) * e + Math.sin(k * Math.PI) * 1.6;
+      const T = 1300, k = Math.min(1, (now - bird.t0) / T), e = k * k * (3 - 2 * k), dx = wrapTo(to.x, bird.from.x) - bird.from.x;
+      x = bird.from.x + dx * e; y = bird.from.y + (to.y + 1 - bird.from.y) * e + Math.sin(k * Math.PI) * 1.6;
       if (k >= 1) { bird.mode = 'sit'; bird.next = now + 2500; }
-      const f = bird.fly; f.visible = !far; f.position.set(wrapTo(bird.x, camX), bird.y, zOf(bird.x, bird.y) + 0.9);
-      f.material.map.offset.x = ((dx < 0 ? 2 : 0) + (Math.floor(now / 110) % 2)) / 4;
-    } else {
-      if (bird.fly) bird.fly.visible = false;
-      bird.x = to.x; bird.y = to.y;
+    } else {                                           // krąży nad zadankiem (sit = leci spokojnie, sing = ćwierka i podskakuje w locie)
+      x = to.x + 1.3 * Math.sin(t * 0.7); y = to.y + 1 + 0.3 * Math.sin(t * 1.4) + (bird.mode === 'sing' ? Math.abs(Math.sin(now / 110)) * 0.15 : 0);
       if (bird.mode === 'sit' && now > bird.next && story < 3 && !finaleSeen) { bird.mode = 'sing'; bird.next = now + 1500; chirp(data && data.hint); }
       else if (bird.mode === 'sing' && now > bird.next) { bird.mode = 'sit'; bird.next = now + 7000 + Math.random() * 5000; }
     }
-    [bird.sit, bird.sing].forEach(m => { if (m) { m.userData.bx = bird.x; m.userData.by = bird.y + (bird.mode === 'sing' ? Math.abs(Math.sin(now / 120)) * 0.08 : 0); } });
+    const dir = wrapTo(x, bird.x) - bird.x; if (Math.abs(dir) > 0.0005) bird.face = dir > 0 ? 1 : -1;
+    bird.x = x; bird.y = y;
+    f.visible = !far; f.position.set(wrapTo(x, camX), y, zOf(x, y) + 0.9);
+    f.material.map.offset.x = ((bird.face < 0 ? 2 : 0) + (Math.floor(now / (bird.mode === 'sing' ? 70 : 120)) % 2)) / 4;
   }
+  /* ptaki-NPC: małe, z profilu (nie patrzą w ekran), latają nad mapą; czasem któryś przelatuje tuż przed kamerą jak chmurka */
+  const flock = [], frontBirds = [];
+  function flockBuild(tex) {
+    const mk = (sc, ro, inScene) => { const t = tex.clone(); t.repeat.set(1 / 4, 1); t.needsUpdate = true;
+      const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, alphaTest: 0.05, fog: !inScene, depthTest: !inScene }));
+      m.center.set(0.5, 0.5); m.scale.set(sc * 1.11, sc, 1); m.renderOrder = ro; (inScene ? scene : M).add(m); return m; };
+    for (let i = 0; i < 8; i++) { const sc = rnd(0.34, 0.55); flock.push({ m: mk(sc, 34), sc, x: camX + rnd(-20, 20), y: camY + rnd(-2, 6), vx: rnd(0.9, 1.8) * (Math.random() < 0.5 ? -1 : 1), amp: rnd(0.2, 0.6), w: rnd(0.8, 1.6), ph: rnd(0, 6.3), fl: rnd(90, 140) }); }
+    for (let i = 0; i < 2; i++) { const m = mk(1, 47, true); m.visible = false; frontBirds.push({ m, on: false, next: performance.now() + 3000 + i * 6000 }); }
+  }
+  function flockStep(now, dt) {
+    const t = now / 1000;
+    flock.forEach(b => {
+      b.x += b.vx * dt; let rx = wrapTo(b.x, camX) - camX;
+      if (Math.abs(rx) > 24) { b.vx = Math.abs(b.vx) * (rx > 0 ? -1 : 1); b.x = camX + (rx > 0 ? 22 : -22); b.y = camY + rnd(-2, 6); rx = b.x - camX; }   // za kadrem: wraca z drugiej strony
+      const y = b.y + b.amp * Math.sin(t * b.w + b.ph), x = camX + rx;
+      b.m.visible = !far; b.m.position.set(x, y, zOf(x, y) + 1.6);
+      b.m.material.map.offset.x = ((b.vx < 0 ? 2 : 0) + (Math.floor(now / b.fl + b.ph) % 2)) / 4;
+    });
+    if (!frontBirds.length) return;
+    cam.updateMatrixWorld(); const R = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0), U = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 1), F = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 2).multiplyScalar(-1);
+    frontBirds.forEach(b => {
+      if (!b.on) { b.m.visible = false; if (now > b.next && !far) { b.on = true; b.t0 = now; b.dir = Math.random() < 0.5 ? 1 : -1; b.dur = rnd(2600, 3800); b.yy = rnd(-0.6, 1.4); b.d = rnd(5, 7); } return; }
+      const k = (now - b.t0) / b.dur; if (k >= 1) { b.on = false; b.next = now + rnd(9000, 16000); b.m.visible = false; return; }
+      const half = b.d * Math.tan(cam.fov * Math.PI / 360) * cam.aspect + 1, X = b.dir * (-half + 2 * half * k), Y = b.yy + 0.4 * Math.sin(k * Math.PI * 2);
+      b.m.visible = true; b.m.position.copy(cam.position).addScaledVector(F, b.d).addScaledVector(R, X).addScaledVector(U, Y);
+      const sc = 0.55 + 0.1 * Math.sin(k * 6); b.m.scale.set(sc * 1.11, sc, 1);
+      b.m.material.map.offset.x = ((b.dir < 0 ? 2 : 0) + (Math.floor(now / 90) % 2)) / 4;
+    });
+  }
+
   /* ══ Strumyk: od źródła pod szczytem meandruje w dół zbocza. Do finału suche koryto (kamyki), źródło zatyka
      zator z głazów. Po rozbiciu zatoru tryska gorące źródło (para), a woda spływa korytem aż na sam dół. ══ */
   const riverX0 = y => SPRING.x + 2.2 * Math.sin((SPRING.y - y) * 0.33) + 1.1 * Math.sin((SPRING.y - y) * 0.81 + 1.3);
@@ -745,14 +776,13 @@ if (R) {
         flies.push({ m, cx: fx, cy: fy + 0.4, ph: rnd(0, 6.28), a: rnd(0.35, 1.0), b: rnd(0.45, 1.2), rx: rnd(0.25, 1.0), ry: rnd(0.15, 0.55), sc, k: rnd(1.5, 3.2) });
       } }
     // Ptaszek-podpowiadacz: siedzi przy bieżącym zadanku, czasem śpiewa podpowiedź, przelatuje do następnego
-    deco('ptak', 0, 0, 1.05, { when: () => bird.mode === 'sit', out: 0.5, bird: true }).then(m => { bird.sit = m; });
-    deco('ptak-spiew', 0, 0, 1.12, { when: () => bird.mode === 'sing', out: 0.5, bird: true }).then(m => { bird.sing = m; });
+
     L.load(A + 'spr/ptak-lot.webp', t => { t.colorSpace = THREE.SRGBColorSpace; t.repeat.set(1 / 4, 1);
       const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, alphaTest: 0.05 }));
-      m.center.set(0.5, 0.3); m.scale.set(1.2 * 1.11, 1.2, 1); m.renderOrder = 34; m.visible = false; M.add(m); bird.fly = m; });
+      m.center.set(0.5, 0.3); m.scale.set(0.62 * 1.11, 0.62, 1); m.renderOrder = 34; m.visible = false; M.add(m); bird.fly = m; flockBuild(t); });   // mniejszy
     // gdy góra ożyje w całości, w lesie siedzi i śpiewa więcej ptaszków
     for (let i = 0; i < 6; i++) { const yy = CH_Y[2][0] + (CH_Y[2][1] - CH_Y[2][0]) * (i + 0.5) / 6, [bx, by] = besidePath(yy, (i % 2 ? 1 : -1) * rnd(1.6, 2.6), rnd(-1.5, 1.5));
-      deco(i % 2 ? 'ptak-spiew' : 'ptak', bx, by, 0.6, { when: () => story >= 3 || finaleSeen, bob: 0.06, ci: 2 }); }
+      /* ozdobne siedzące ptaki usunięte — zamiast nich latają ptaki-NPC (flock) */ }
     // Źródło na szczycie: zamiast Zatora po finale
     deco('zrodlo', JAM_X + 0.5, JAM_Y - 0.5, 2.2, { when: () => finaleSeen });   // źródło tryska tam, gdzie stał zator; wodospadzik trafia w koryto
     // jezioro na czubku jest na obrazku szczytu widzianego z góry (pano/szczyt-kolo.webp)
@@ -1078,7 +1108,7 @@ if (R) {
         const front = o => Math.abs((o.matrix.elements[12] - camX) / BU.uRC.value) < 1.25;
         marks.forEach(m => { m.visible = !far && front(m); }); dots.forEach(d => { d.visible = !far && front(d); });
       }
-      birdStep(now, pulse || pending); cloudStep(dt); nearCloudsStep(now, dt); stormStep(now); fliesStep(now); armsStep(now); riverStep(now, dt); hillsStep();
+      birdStep(now, pulse || pending); flockStep(now, dt); cloudStep(dt); nearCloudsStep(now, dt); stormStep(now); fliesStep(now); armsStep(now); riverStep(now, dt); hillsStep();
       lifts.forEach(L2 => {
         if (!L2.wag) return;
         // wagonik wiezie kibica, gdy ten przejeżdża; potem kursuje tam i z powrotem (gdy rozdział jest już przejęty)
