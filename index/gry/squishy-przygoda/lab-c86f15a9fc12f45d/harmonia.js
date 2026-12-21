@@ -81,6 +81,7 @@ const SqHarm = (() => {
         const hold = st.c === c ? st.hold + 1 : 0;
         let s = st.s + e + trans(st.c, c, st.hold) + (opt.noise() - 0.5) * opt.spice;
         if (c.lvl > 1) s -= opt.plain;                 // na łatwych poziomach częściej zwykłe trójdźwięki
+        if (c.target !== undefined) s -= 0.6;          // dominanty poboczne rzadziej (mocniej „ciągną”)
         // rytm harmonii: zmiana na początku taktu, w środku taktu akord trwa
         if (st.c) {
           const change = st.c !== c;
@@ -174,8 +175,9 @@ const SqHarm = (() => {
   /* lines: [[fraza: [tok]]]; level 1–3 (rozdział). Zwraca plan[li][ti] — zgodny z flatTokens(li). */
   function plan(lines, level, rand) {
     const noise = rand || Math.random;
-    const opt0 = { lvl: Math.max(1, Math.min(3, level)), noise,
-      spice: level >= 3 ? 1.1 : level === 2 ? 0.9 : 0.6, plain: level >= 3 ? 0 : level === 2 ? 0.25 : 0.55, susP: level >= 2 ? 1 : 0.6 };
+    // spokojniej: ciekawe, ale bez mocno dysonujących barw (bez C7, H7, Fm, Fadd9), mniej septym i opóźnień
+    const opt0 = { lvl: Math.max(1, Math.min(2, level)), noise,
+      spice: level >= 3 ? 0.75 : level === 2 ? 0.6 : 0.45, plain: level >= 3 ? 0.45 : level === 2 ? 0.65 : 0.9, susP: level >= 2 ? 0.4 : 0.25 };
     // takty: krótka nuta = 1 miara, długa (z „-”) = 2; kreska „|” zaczyna nowy takt
     const segBeats = [];
     lines.forEach(line => line.forEach(ph => { if (line.length > 1) segBeats.push(ph.reduce((a, t) => a + (t.long ? 2 : 1), 0)); }));

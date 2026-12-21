@@ -136,12 +136,87 @@ const SqLab = (() => {
     else later(g, 1600, () => wyzejRound(g));
   }
 
+  /* ── jazzowe combo do stawu: perkusja (ride + hi-hat), kroczący bas, akordy fortepianu i instrument prowadzący,
+        który zmienia się za każdym razem, gdy ktoś wskoczy do wody ── */
+  const JZ = (() => {
+    const LEADS = [
+      { id: 'sax', name: '🎷 Saksofon' }, { id: 'vib', name: '🎶 Wibrafon' }, { id: 'tr', name: '🎺 Trąbka z tłumikiem' },
+      { id: 'fl', name: '🪈 Flet' }, { id: 'cl', name: '🎵 Klarnet' }, { id: 'gt', name: '🎸 Gitara' } ];
+    const PROG = [[2, [2, 5, 9, 0]], [7, [7, 11, 2, 5]], [0, [0, 4, 7, 11]], [9, [9, 1, 4, 7]],
+                  [2, [2, 5, 9, 0]], [7, [7, 11, 2, 5]], [0, [0, 4, 7, 9]], [0, [0, 4, 7, 9]]];   // Dm7 G7 Cmaj7 A7 | Dm7 G7 C6 C6
+    const SCALE = [0, 2, 4, 5, 7, 9, 11];
+    let c = null, bus = null, nb = null, timer = null, me = null, beat = 60 / 112, start = 0, eighth = 0, lead = 0, leadMidi = 72, burst = 0;
+    const hz = m => 440 * Math.pow(2, (m - 69) / 12);
+    const noise = () => { if (nb) return nb; nb = c.createBuffer(1, c.sampleRate, c.sampleRate); const d = nb.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; return nb; };
+    function env(t, a, d, v) { const g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(v, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + d); g.connect(bus); return g; }
+    function hit(t, hp, bp, d, v) { const s = c.createBufferSource(); s.buffer = noise(); const f1 = c.createBiquadFilter(); f1.type = 'highpass'; f1.frequency.value = hp;
+      const f2 = c.createBiquadFilter(); f2.type = 'bandpass'; f2.frequency.value = bp; f2.Q.value = 0.8; s.connect(f1); f1.connect(f2); f2.connect(env(t, 0.002, d, v)); s.start(t, Math.random() * 0.5); s.stop(t + d + 0.05); }
+    function osc(t, type, f, g, dur) { const o = c.createOscillator(); o.type = type; o.frequency.setValueAtTime(f, t); o.connect(g); o.start(t); o.stop(t + dur + 0.1); return o; }
+    function bass(t, m) { const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 700; lp.connect(env(t, 0.01, beat * 0.95, 0.32));
+      osc(t, 'triangle', hz(m), lp, beat); osc(t, 'sine', hz(m), lp, beat); }
+    function keys(t, ms, v) { ms.forEach(m => { const g = env(t, 0.006, 0.55, v); osc(t, 'sine', hz(m), g, 0.6); const g2 = env(t, 0.004, 0.18, v * 0.25); osc(t, 'sine', hz(m) * 2, g2, 0.25); }); }
+    function vib(o, t, rate, depth) { const l = c.createOscillator(), lg = c.createGain(); l.frequency.value = rate; lg.gain.value = depth; l.connect(lg); lg.connect(o.frequency); l.start(t); l.stop(t + 2); }
+    function play(t, m, dur) {                                   // jedna nuta instrumentu prowadzącego
+      const id = LEADS[lead].id, f = hz(m);
+      if (id === 'gt') { SqInst.guitar(m, Math.max(0, t - c.currentTime), 0.16); return; }
+      if (id === 'vib') { const g = env(t, 0.004, 1.1, 0.16); osc(t, 'sine', f, g, 1.2); const g2 = env(t, 0.003, 0.25, 0.05); osc(t, 'sine', f * 4, g2, 0.3); return; }
+      const g = env(t, id === 'fl' ? 0.05 : 0.025, dur * 1.1, id === 'tr' ? 0.1 : 0.13);
+      const lp = c.createBiquadFilter(); lp.type = id === 'tr' ? 'bandpass' : 'lowpass'; lp.frequency.value = { sax: 1900, tr: 1400, fl: 3000, cl: 1500 }[id]; lp.Q.value = id === 'tr' ? 2.2 : 0.7; lp.connect(g);
+      const o = osc(t, { sax: 'sawtooth', tr: 'sawtooth', fl: 'sine', cl: 'square' }[id], f, lp, dur * 1.2);
+      if (id === 'sax' || id === 'fl' || id === 'cl') vib(o, t + 0.12, 5.2, f * 0.006);
+      if (id === 'sax') { const o2 = osc(t, 'sawtooth', f * 1.004, lp, dur * 1.2); }
+    }
+    function lick(t, bar) {                                       // krótka improwizacja na tonach akordu i gamy
+      const [, q] = PROG[bar % PROG.length], ok = pc => SCALE.includes(pc) || q.includes(pc);
+      let m = leadMidi + (Math.random() < 0.5 ? -2 : 2); m = Math.max(67, Math.min(84, m));
+      while (!ok(((m % 12) + 12) % 12)) m++;
+      if (q.includes(((m % 12) + 12) % 12) || Math.random() < 0.4) leadMidi = m;
+      return m;
+    }
+    function tick() {
+      if (!G || G !== me || G.done) { stop(); return; }
+      if (typeof ovOpen !== 'undefined' && ovOpen) { eighth = Math.max(eighth, Math.ceil((c.currentTime + 0.2 - start) / (beat / 2))); return; }
+      while (true) {
+        const k = eighth, bi = Math.floor(k / 2), off = k % 2, t = start + bi * beat + (off ? beat * 0.66 : 0);   // swing
+        if (t > c.currentTime + 0.15) break;
+        eighth++; if (t < c.currentTime - 0.02) continue;
+        const bar = Math.floor(bi / 4), pos = bi % 4, [root, q] = PROG[bar % PROG.length], nextRoot = PROG[(bar + 1) % PROG.length][0];
+        if (!off) hit(t, 6500, 3800, 0.32, pos % 2 ? 0.07 : 0.05);                    // ride na każdą ćwierćnutę
+        if (off && pos % 2) hit(t, 6500, 3800, 0.22, 0.045);                          // „ding-ding-a-ding”
+        if (!off && pos % 2) hit(t, 5000, 7000, 0.05, 0.05);                          // hi-hat nogą na 2 i 4
+        if (!off) {                                                                   // kroczący bas
+          const b = 36 + root, m = pos === 0 ? b : pos === 1 ? 36 + q[1] + (q[1] < root ? 12 : 0) : pos === 2 ? 36 + q[2] + (q[2] < root ? 12 : 0) : 36 + nextRoot + (Math.random() < 0.5 ? 1 : -1);
+          bass(t, m > 50 ? m - 12 : m);
+        }
+        if ((pos === 0 && !off) || (pos === 1 && off)) keys(t, q.map(pc => 55 + ((pc - 7 + 12) % 12)), 0.045);   // Charleston w lewej ręce
+        const solo = burst > 0 || (bar % 4 < 2);                                      // prowadzący gra frazami, z oddechem
+        if (solo && Math.random() < (burst > 0 ? 0.85 : 0.5)) { play(t, lick(t, bar), beat * (off ? 0.4 : 0.6)); }
+        if (burst > 0) burst--;
+      }
+    }
+    function startJ() {
+      if (SqAudio.enabled === false || (typeof ST !== 'undefined' && ST.set && ST.set.sound === false)) return false;
+      c = SqAudio.ac && SqAudio.ac(); if (!c) return false;
+      bus = c.createGain(); bus.gain.value = 0.9; bus.connect(c.destination);
+      me = G; start = c.currentTime + 0.15; eighth = 0; lead = 0; leadMidi = 72; burst = 0;
+      clearInterval(timer); timer = setInterval(tick, 30); return true;
+    }
+    function stop() { clearInterval(timer); timer = null; if (bus && c) { try { bus.gain.setTargetAtTime(0.0001, c.currentTime, 0.3); } catch (e) {} } me = null; }
+    return {
+      start: startJ, stop,
+      running: () => !!timer,
+      nextBeat(after) { if (!timer) return null; const now = c.currentTime, k = Math.ceil((now + after - start) / beat); return start + k * beat - now; },   // za ile sekund wypada najbliższa miara
+      swap() { if (!timer) return null; lead = (lead + 1) % LEADS.length; burst = 6; return LEADS[lead].name; },   // ktoś wpadł do wody: nowy instrument zaczyna solówkę
+      name: () => LEADS[lead].name,
+    };
+  })();
+
   /* ═════════ 3. KĄPIEL W STAWIE ═════════ */
   MG.add('staw', 'staw', {
     start(s) {
       scene('staw-scene', '<div class="st-pond"></div><div class="st-board"></div><div class="st-ring" id="stRing"></div><div class="st-jumper" id="stJ"></div>');
       Object.assign(G, { kind: 'staw', total: 16, n: 0, hits: 0, perfect: 0, cur: null, wait: 1.0 });
-      stawScore(); MG.tools.loop(stawStep);
+      stawScore(); MG.tools.loop(stawStep); G.jazz = JZ.start();
     },
     press(n, src) {
       const g = G, j = g.cur; if (!j || j.done) return;
@@ -157,9 +232,10 @@ const SqLab = (() => {
     const g = G, q = stG();
     $('#stRing').style.cssText = 'left:' + q.wx + 'px;top:' + q.wy + 'px';
     if (!g.cur || (g.cur.done && G.t > g.cur.land + 0.45)) {
-      if (g.n >= g.total) { if (!g.fin) { g.fin = true; later(g, 600, () => finish(g.hits / g.total, 'Wskoki w rytm: <b>' + g.hits + '</b> z ' + g.total + ' · idealne: ' + g.perfect)); } return; }
+      if (g.n >= g.total) { if (!g.fin) { g.fin = true; JZ.stop(); later(g, 600, () => finish(g.hits / g.total, 'Wskoki w rytm: <b>' + g.hits + '</b> z ' + g.total + ' · idealne: ' + g.perfect)); } return; }
       g.wait -= dt; if (g.wait > 0) return;
-      const D = 1.7 - 0.6 * g.n / g.total, n = pick(g.notes);
+      let D = 1.7 - 0.6 * g.n / g.total; const n = pick(g.notes);
+      if (g.jazz) { const nb = JZ.nextBeat(D); if (nb) D = nb; }   // plusk wypada na miarę jazzu
       g.cur = { n, t0: G.t, land: G.t + D, D, done: false }; g.n++; g.wait = 0.25;
       $('#stJ').innerHTML = animal(n, 'skacze') + '<b style="background:' + color(n) + '">' + n + '</b>';
       stawScore();
@@ -172,6 +248,7 @@ const SqLab = (() => {
   }
   function stawMiss(j, why) { if (j.done) return; j.done = true; SqAudio.oops(); stawSplash(false, why); stawScore(); }
   function stawSplash(ok, text) {
+    const nm = G.jazz ? JZ.swap() : null; if (nm) later(G, 450, () => { const q2 = stG(); pop(q2.W * 0.5, q2.H * 0.18, nm + ' prowadzi!', 'good'); });   // wpadł do wody → nowy instrument prowadzący
     const q = stG(), d = MG.tools.el('st-splash' + (ok ? '' : ' bad'), ok ? '💦' : '💧');
     d.style.left = q.wx + 'px'; d.style.top = q.wy + 'px'; setTimeout(() => d.remove(), 800);
     if (ok) SqAudio.pop(); pop(q.wx, q.wy - q.s, text, ok ? 'good' : 'bad');
@@ -461,6 +538,7 @@ const SqLab = (() => {
   /* ───────── lista zadań (zamiast mapy) ───────── */
   const st = (o, ci, key) => { const lv = o.notes ? 'nuty ' + o.notes.split('').join(' ') : LV[ci];
     return Object.assign({ lab: true, ch: ci, idx: -1, id: 'lab-' + key + '-' + ci, tag: 'Wersja testowa · ' + lv, sub: 'Wersja testowa · ' + lv }, o); };
+  const STAW_PO = () => st({ game: 'staw', title: 'Kąpiel w stawie' }, 2, 'staw-po');
   const CAT = [
     { h: 'Zadania z gry (oryginalne wersje)', items: [
       { key: 'paski', icon: '🎵', title: 'Melodia z kart (paski)', desc: 'Paski z nutkami-zwierzątkami — te same melodie co na kartach „Squishy” z lekcji (karty 1–30). Grasz po kolei nutę po nucie, długie nuty trzeba przytrzymać, w tle grają akordy. Mikrofon słyszy pianino.',
@@ -473,7 +551,8 @@ const SqLab = (() => {
         variants: [1, 2, 3].map(v => ({ label: v + ': ' + SQ_GAMES.linie.names[v], make: ci => st({ game: 'linie', lvl: v, notes: 'CDEFGAH' }, 2, 'linie' + v) })) },
       { key: 'pong', icon: '🏓', title: 'Ping-pong', desc: SQ_GAMES.pong.desc, make: ci => st({ game: 'pong', notes: NOTES[ci] }, ci, 'pong'), levels: true },
       { key: 'skakanka', icon: '🪢', title: 'Skakanka', desc: SQ_GAMES.skakanka.desc, make: ci => st({ game: 'skakanka', notes: NOTES[ci] }, ci, 'skakanka'), levels: true },
-      { key: 'final', icon: '🏔️', title: 'Wielki finał (Zator)', desc: 'Filmik ze spritów, a potem 6 linijek wspólnego grania — każda linijka robi rysę w Zatorze, a na końcu wielki akord rozbija go i tryska fontanna.', make: () => st({ ex: 31, boss: true }, 2, 'final') },
+      { key: 'final', icon: '🏔️', title: 'Wielki finał (Zator)', desc: 'Filmik ze spritów, a potem 6 linijek wspólnego grania — każda linijka robi rysę w Zatorze, a na końcu wielki akord rozbija go i tryska fontanna.', make: () => st({ ex: 31, boss: true, next: () => STAW_PO() }, 2, 'final') },
+      { key: 'staw-po', icon: '💦', title: 'Kąpiel w stawie (po finale)', desc: 'Ostatnie zadanie rozdziału, zaraz po rozbiciu Zatora: zwierzątka wskakują do stawu, a w tle gra jazz — po każdym plusku prowadzi inny instrument.', make: () => STAW_PO() },
     ] },
     { h: 'Nowe tryby — do przetestowania', items: ['echo', 'wyzej', 'staw', 'ogrod', 'pociag', 'dlugie', 'chmurki', 'koncert', 'grzadki'].map(g => (
       { key: g, icon: SQ_GAMES[g].icon, title: SQ_GAMES[g].title, desc: SQ_GAMES[g].desc, make: ci => st({ game: g }, ci, g), levels: true, fresh: true })) },
