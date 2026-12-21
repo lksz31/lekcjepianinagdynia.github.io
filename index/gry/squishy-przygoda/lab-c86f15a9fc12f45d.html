@@ -255,7 +255,8 @@ img{user-select:none;-webkit-user-drag:none;}
 .fin-scene.fountain .fin-water{transform:rotate(14deg) scaleX(1);}
 /* woda wraca: tło z wodą odsłaniane maską od źródła, piana na czole, kwiatki z suchych w żywe */
 .fin-wet{position:absolute;inset:0;background-size:cover;background-position:center 70%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-image:linear-gradient(transparent,transparent);mask-image:linear-gradient(transparent,transparent);pointer-events:none;}
-.fin-foam img{position:absolute;pointer-events:none;transition:opacity .6s;filter:drop-shadow(0 0 6px rgba(255,255,255,.8));}
+.fin-foam-in{position:absolute;pointer-events:none;transition:opacity .6s;}
+.fin-foam-in img{position:absolute;left:0;bottom:0;width:100%;height:auto;transition:opacity .12s linear;filter:drop-shadow(0 0 6px rgba(255,255,255,.8));}
 .fin-flowers{position:absolute;inset:0;pointer-events:none;}
 .fin-fl{position:absolute;transform:translate(-50%,-88%);}
 .fin-fl i{position:absolute;inset:0;background:url('gora/spr/kwiatki.webp') 0 0/900% 200% no-repeat;transform-origin:50% 100%;transition:opacity .7s,transform .7s cubic-bezier(.3,1.6,.5,1);}
@@ -943,11 +944,11 @@ h1.logo img{height:clamp(34px,6vw,54px);width:auto;display:block;filter:drop-sha
 <div id="overlay" class="overlay hidden"></div>
 <div id="bubbles"></div>
 
-<script src="lab-c86f15a9fc12f45d/dane.js?v=202612212100"></script>
-<script src="lab-c86f15a9fc12f45d/dzwiek.js?v=202612212100"></script>
-<script src="lab-c86f15a9fc12f45d/harmonia.js?v=202612212100"></script>
-<script src="lab-c86f15a9fc12f45d/gra.js?v=202612212100"></script>
-<script src="lab-c86f15a9fc12f45d/minigry.js?v=202612212100"></script>
-<script src="lab-c86f15a9fc12f45d/lab.js?v=202612212100"></script>
+<script src="lab-c86f15a9fc12f45d/dane.js?v=202612212140"></script>
+<script src="lab-c86f15a9fc12f45d/dzwiek.js?v=202612212140"></script>
+<script src="lab-c86f15a9fc12f45d/harmonia.js?v=202612212140"></script>
+<script src="lab-c86f15a9fc12f45d/gra.js?v=202612212140"></script>
+<script src="lab-c86f15a9fc12f45d/minigry.js?v=202612212140"></script>
+<script src="lab-c86f15a9fc12f45d/lab.js?v=202612212140"></script>
 </body>
 </html>

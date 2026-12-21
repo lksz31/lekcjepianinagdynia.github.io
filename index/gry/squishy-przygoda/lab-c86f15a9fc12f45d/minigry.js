@@ -1452,7 +1452,8 @@ const MG = (() => {
   function finWaterInit() {
     const wet = new Image(); wet.onload = () => { const e = $('#finWet'); if (e) { e.style.backgroundImage = 'url(' + wet.src + ')'; $('#finS').classList.add('has-wet'); } };
     wet.src = 'ui/final/tlo-szczyt-woda.webp';
-    const foam = new Image(); foam.onload = () => { G.foam = foam.src; }; foam.src = 'ui/final/piana.webp';
+    G.foams = [];                                                  // 4 klatki piany — na czole wody zmieniają się jak animacja
+    [1, 2, 3, 4].forEach(i => { const f = new Image(); f.onload = () => { if (G && G.foams) G.foams[i - 1] = f.src; }; f.src = 'ui/final/piana-' + i + '.webp'; });
     const box = $('#finFl'); if (!box) return;
     FIN_FLOWERS.forEach(([u, side], i) => {                       // para: zwiędnięty i żywy kwiatek
       // arkusz z mapy gora/spr/kwiatki.webp: 9 kwiatków, górny wiersz żywe, dolny zwiędnięte
@@ -1472,7 +1473,9 @@ const MG = (() => {
     const S = $('#finS'), wet = $('#finWet'); if (!S || !wet) return;
     finPlaceFlowers(); S.classList.add('flowing');
     const L = finSum[finSum.length - 1], t0 = performance.now(), fm = $('#finFoam');
-    let foamEl = null; if (G.foam && fm) { fm.innerHTML = '<img src="' + G.foam + '" alt="">'; foamEl = fm.firstChild; }
+    let foamEl = null, frames = [];
+    const fs = (G.foams || []).filter(Boolean);
+    if (fs.length && fm) { fm.innerHTML = '<div class="fin-foam-in">' + fs.map((src, i) => '<img src="' + src + '" alt="" style="opacity:' + (i ? 0 : 1) + '">').join('') + '</div>'; foamEl = fm.firstChild; frames = [...foamEl.children]; }
     const step = () => {
       if (!G || G.done || G.kind !== 'finale') return;
       const g = finGeo(); if (!g) return;
@@ -1481,7 +1484,8 @@ const MG = (() => {
         masks.push('radial-gradient(circle at ' + (g.ox + p.x * g.sc).toFixed(1) + 'px ' + (g.oy + p.y * g.sc).toFixed(1) + 'px, #000 ' + (r * 0.72).toFixed(1) + 'px, transparent ' + r.toFixed(1) + 'px)'); }
       const m = masks.length ? masks.join(',') : 'linear-gradient(transparent,transparent)';
       wet.style.webkitMaskImage = m; wet.style.maskImage = m;
-      if (foamEl) { const p = finAt(sl), w = 120 * g.sc; foamEl.style.cssText = 'left:' + (g.ox + p.x * g.sc) + 'px;top:' + (g.oy + p.y * g.sc) + 'px;width:' + w + 'px;transform:translate(-50%,-50%) rotate(' + (p.ang * 180 / Math.PI) + 'deg);opacity:' + (u < 1 ? 1 : 0); }
+      if (foamEl) { const p = finAt(sl), w = 190 * g.sc; foamEl.style.cssText = 'left:' + (g.ox + p.x * g.sc) + 'px;top:' + (g.oy + p.y * g.sc) + 'px;width:' + w + 'px;height:' + (w * 0.16) + 'px;transform:translate(-50%,-50%) rotate(' + (p.ang * 180 / Math.PI) + 'deg);opacity:' + (u < 1 ? 1 : 0);
+        const fr = Math.floor(performance.now() / 130) % frames.length; frames.forEach((im, i) => { im.style.opacity = i === fr ? 1 : 0; }); }
       qa('#finFl .fin-fl:not(.bloom)').forEach(d => { if (+d.dataset.u <= e + 0.02) { d.classList.add('bloom'); SqAudio.sparkle && SqAudio.sparkle(); } });
       if (u < 1) requestAnimationFrame(step);
     };
