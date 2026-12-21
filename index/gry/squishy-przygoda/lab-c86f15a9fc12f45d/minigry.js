@@ -226,6 +226,8 @@ const MG = (() => {
   }
   /* w którą stronę patrzy zwierzątko na obrazku (L = w lewo, R = w prawo) */
   const FACE = { C: 'L', D: 'L', E: 'R', F: 'L', G: 'L', A: 'L', H: 'L' };
+  /* pozy kręcących (zwierzatka/X-kreci.webp, zwrócone w prawo): gdzie jest zaciśnięta łapka (ułamek szerokości, wysokości) */
+  const KRECI = { C: [0.937, 0.533], D: [0.978, 0.552], E: [0.611, 0.63], F: [0.935, 0.576], G: [0.927, 0.544], A: [0.939, 0.584], H: [0.86, 0.665] };
   /* pleciony sznurek: tekstura rysowana raz (jaśniejsza góra, cień u dołu, skośne sploty) */
   let ropeTexC = null;
   function ropeTex() {
@@ -311,8 +313,14 @@ const MG = (() => {
     const L = $('#jL').getBoundingClientRect(), R = $('#jR').getBoundingClientRect(), K = $('#jKid').getBoundingClientRect();
     const hs = Math.max(34, L.height * 0.34);                                // rączka proporcjonalna do zwierzątka
     // łapki: wewnętrzna strona kręcącego, mniej więcej w połowie wysokości
-    const pawL = [L.left - stR.left + L.width * 0.7, L.top - stR.top + L.height * 0.58];
-    const pawR = [R.left - stR.left + R.width * 0.3, R.top - stR.top + R.height * 0.58];
+    const fist = (box, side) => {                                            // łapka na obrazku pozy (object-fit: contain)
+      const im = box.querySelector('img'), k = im && im.dataset.k; if (!k || !KRECI[k] || !im.naturalWidth) return null;
+      const r = im.getBoundingClientRect(), ar = im.naturalWidth / im.naturalHeight; let cw = r.width, chh = r.height, ox = 0, oy = 0;
+      if (r.width / r.height > ar) { cw = r.height * ar; ox = (r.width - cw) / 2; } else { chh = r.width / ar; oy = (r.height - chh) / 2; }
+      const fx = side > 0 ? KRECI[k][0] : 1 - KRECI[k][0];
+      return [r.left - stR.left + ox + fx * cw, r.top - stR.top + oy + KRECI[k][1] * chh]; };
+    const pawL = fist($('#jL'), 1) || [L.left - stR.left + L.width * 0.7, L.top - stR.top + L.height * 0.58];
+    const pawR = fist($('#jR'), -1) || [R.left - stR.left + R.width * 0.3, R.top - stR.top + R.height * 0.58];
     const aL = placeHandle($('#hL'), pawL, 1, hs, G.phi), aR = placeHandle($('#hR'), pawR, -1, hs, G.phi);
     const ground = K.bottom - stR.top + 4, top = K.top - stR.top - K.height * 0.25;
     // skakanka kręci się po KOLE wokół osi między łapkami (widok z przodu): środek sznurka ma wysokość hy + R·cos φ.
@@ -345,11 +353,12 @@ const MG = (() => {
     G.jumper = i;
     const n = jumpKey(), others = G.notes.filter(x => x !== n);
     const l = others.length ? others[(i) % others.length] : n, r = others.length ? others[(i + 1) % others.length] : n;
-    $('#jL').innerHTML = img(l); $('#jR').innerHTML = img(r);
-    // kręcący patrzą do środka (na skaczącego)
+    // kręcący: własne pozy z łapką zaciśniętą na (dorysowanej) rączce; obrazki patrzą w prawo, prawy kręcący jest odbity
+    const pose = (k, flip) => KRECI[k] ? '<img src="zwierzatka/' + k + '-kreci.webp' + SQ_IMGV + '" data-k="' + k + '" alt=""' + (flip ? ' style="transform:scaleX(-1)"' : '') + '>' : img(k);
+    $('#jL').innerHTML = pose(l, false); $('#jR').innerHTML = pose(r, true);
     const fl = $('#jL img'), fr = $('#jR img');
-    if (fl) fl.style.transform = FACE[l] === 'R' ? '' : 'scaleX(-1)';
-    if (fr) fr.style.transform = FACE[r] === 'R' ? 'scaleX(-1)' : '';
+    if (fl && !KRECI[l]) fl.style.transform = FACE[l] === 'R' ? '' : 'scaleX(-1)';
+    if (fr && !KRECI[r]) fr.style.transform = FACE[r] === 'R' ? 'scaleX(-1)' : '';
     $('#jKid .jk-body').innerHTML = img(n);
     const nl = $('#jKid .nl'); nl.textContent = n; nl.style.background = ch(n).color;
     if (!first) {
@@ -911,10 +920,13 @@ const MG = (() => {
      a potem widać górę z miejsca, w którym są (ui/kolejka/widok-<poziom>.webp, jeśli jest) */
   // meta: obrazek ui/kolejka/tlo-meta.webp (756×1344) — środkowa lina biegnie od (0,1258) do pomostu domku (429,769)
   const META = { w: 756, h: 1344, a: [0, 1258], b: [429, 769] };
+  // pozioma meta (ui/kolejka/tlo-meta-szeroka.webp, 1344×756): liny od lewego dolnego rogu do pomostu domku
+  const META_W = { w: 1344, h: 756, a: [0, 735], b: [985, 392] };
   function lnOutro(done) {
     const t = new Image(); let fired = false;
     const f = ok => { if (fired) return; fired = true; lnOutroGo(done, ok ? t : null); };
-    t.onload = () => f(true); t.onerror = () => f(false); setTimeout(() => f(false), 1500); t.src = 'ui/kolejka/tlo-meta.webp';
+    const wide = G.L && G.L.W / G.L.H >= 1; t.wide = wide;          // szeroki ekran: pozioma meta, wąski: pionowa
+    t.onload = () => f(true); t.onerror = () => f(false); setTimeout(() => f(false), 1500); t.src = wide ? 'ui/kolejka/tlo-meta-szeroka.webp' : 'ui/kolejka/tlo-meta.webp';
   }
   function lnOutroGo(done, meta) {
     if (!G || G.done) return;
@@ -930,10 +942,10 @@ const MG = (() => {
     if (meta) {                                              // krzesełka jadą po linie namalowanej na obrazku mety, aż pod pomost domku
       // cała ilustracja zawsze widoczna: na wąskim ekranie wypełnia go, na szerokim mieści się na wysokość, a boki to jej rozmyta kopia
       box.classList.add('meta');
-      const cover = L.W / L.H < 0.75, s = cover ? Math.max(L.W / META.w, L.H / META.h) : L.H / META.h, ox = (L.W - META.w * s) / 2, oy = L.H - META.h * s;
-      box.insertAdjacentHTML('afterbegin', '<i class="lo-blur" style="background-image:url(' + meta.src + ')"></i><i class="lo-img" style="left:' + ox + 'px;top:' + oy + 'px;width:' + META.w * s + 'px;height:' + META.h * s + 'px;background-image:url(' + meta.src + ')"></i>');
-      const P = u => [ox + (META.a[0] + (META.b[0] - META.a[0]) * u) * s, oy + (META.a[1] + (META.b[1] - META.a[1]) * u) * s];
-      const len = Math.hypot((META.b[0] - META.a[0]) * s, (META.b[1] - META.a[1]) * s), gu = cs * 1.45 / len;
+      const MT = meta.wide ? META_W : META, cover = meta.wide || L.W / L.H < 0.75, s = cover ? Math.max(L.W / MT.w, L.H / MT.h) : L.H / MT.h, ox = (L.W - MT.w * s) / 2, oy = L.H - MT.h * s;
+      box.insertAdjacentHTML('afterbegin', '<i class="lo-blur" style="background-image:url(' + meta.src + ')"></i><i class="lo-img" style="left:' + ox + 'px;top:' + oy + 'px;width:' + MT.w * s + 'px;height:' + MT.h * s + 'px;background-image:url(' + meta.src + ')"></i>');
+      const P = u => [ox + (MT.a[0] + (MT.b[0] - MT.a[0]) * u) * s, oy + (MT.a[1] + (MT.b[1] - MT.a[1]) * u) * s];
+      const len = Math.hypot((MT.b[0] - MT.a[0]) * s, (MT.b[1] - MT.a[1]) * s), gu = cs * 1.45 / len;
       box.querySelectorAll('.lo-chair').forEach((e, k) => {
         const u = 0.93 - k * gu, [x0, y0] = P(u - 1.4), [x1, y1] = P(u), hx = 0;
         e.style.transition = 'none'; e.style.transform = 'translate(' + (x0 - hx) + 'px,' + y0 + 'px)';
