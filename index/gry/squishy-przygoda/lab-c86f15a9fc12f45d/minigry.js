@@ -1309,10 +1309,15 @@ const MG = (() => {
     finStory();
   }
   // czekanie w filmiku: przerywa się (wyjątek), gdy finał został zamknięty — stara scenka nie może ruszać nowego zadanka
-  const fWait = ms => { const me = G; return new Promise((r, x) => { const t0 = performance.now(), f = () => { if (!G || G !== me || G.done || G.kind !== 'finale') return x('stop'); if (G.skip || performance.now() - t0 >= ms) return r(); setTimeout(f, ovOpen || document.hidden ? 200 : 60); }; f(); }); };
+  const fWait = ms => { const me = G; return new Promise((r, x) => { const t0 = performance.now(), f = () => { if (!G || G !== me || G.done || G.kind !== 'finale') return x('stop'); if (G.skip || (performance.now() - t0 >= ms && performance.now() >= (G.talkEnd || 0))) return r(); setTimeout(f, ovOpen || document.hidden ? 200 : 60); }; f(); }); };
   const finAni = n => $('#finA .fin-ani[data-n="' + n + '"]');
-  const finSay = (n, text, ms = 2600) => { const a = finAni(n); if (!a || G.skip) return; bubble(a, '<span class="ch-say"><i class="cl" style="background:' + ch(n).color + '">' + n + '</i> ' + text + '</span>', ms, { tag: 'fin', replace: false }); };
-  const finCap = text => { const c = $('#finCap'); if (!c) return; c.classList.remove('on'); void c.offsetWidth; c.innerHTML = text; if (text) c.classList.add('on'); };
+  // postać mówi swoim głosem (sylabki na jej nucie), a tekst pisze się wyraz po wyrazie równo z głosem;
+  // filmik czeka, aż skończy mówić (G.talkEnd), żeby wypowiedzi na siebie nie wchodziły
+  const finSay = (n, text, ms = 2600) => { const a = finAni(n); if (!a || G.skip) return;
+    const plan = say(text, ch(n), { max: 34 });
+    const b = bubble(a, '<span class="ch-say"><i class="cl" style="background:' + ch(n).color + '">' + n + '</i> <span class="tx">' + text + '</span></span>', Math.max(ms, plan.ms + 1300), { tag: 'fin', replace: false });
+    writeOut(b.querySelector('.tx'), plan); G.talkEnd = performance.now() + plan.ms + 350; };
+  const finCap = text => { const c = $('#finCap'); if (!c) return; c.classList.remove('on', 'writing', 'talking'); void c.offsetWidth; c.innerHTML = text; if (text) { c.classList.add('on'); writeOut(c, SqBabble.plan(text, { max: 40 })); } };   // napis pisze się po wyrazie (bez głosu)
   function finZoom(n, k) {                                  // kamera: przybliżenie na jedno zwierzątko (albo powrót)
     const cam = $('#finCam'); if (!cam) return;
     if (!n) { cam.style.transform = ''; return; }
@@ -1462,7 +1467,7 @@ const MG = (() => {
   // koryto na obrazku tla-szczyt (756×1344): od źródła (prawy górny koniec) w dół w lewo
   const FIN_STREAM = [[610, 805], [540, 830], [470, 855], [400, 880], [330, 905], [275, 945], [215, 1000], [150, 1040], [80, 1070], [0, 1100]];
   // ok. 24 kwiatki po obu stronach koryta, w różnej odległości od wody i w różnych rozmiarach (stałe — bez losowania przy każdym starcie)
-  const FIN_FLOWERS = Array.from({ length: 24 }, (_, i) => [0.03 + i * 0.041, i % 2 ? -1 : 1, 62 + ((i * 37) % 5) * 22, 0.75 + ((i * 53) % 4) * 0.14]);
+  const FIN_FLOWERS = Array.from({ length: 34 }, (_, i) => [0.02 + i * 0.0295, i % 2 ? -1 : 1, 62 + ((i * 37) % 5) * 22, 0.75 + ((i * 53) % 4) * 0.14]);
   function finGeo() {
     const el = $('#finWet'); if (!el) return null;
     const W = el.clientWidth, H = el.clientHeight, sc = Math.max(W / 756, H / 1344);
@@ -1490,28 +1495,55 @@ const MG = (() => {
   }
   function finPlaceFlowers() {
     const g = finGeo(); if (!g) return; const L = finSum[finSum.length - 1];
+    const jm = $('#finJam'), wt = $('#finWet'); let J = null;
+    if (jm && wt) { const r = jm.getBoundingClientRect(), R = wt.getBoundingClientRect(), mx = r.width * 0.25;   // strefa głazów (z zapasem, bo połówki się rozsuwają)
+      J = { l: r.left - R.left - mx, r: r.right - R.left + mx, t: r.top - R.top - r.height * 0.1, b: r.bottom - R.top + r.height * 0.15 }; }
     qa('#finFl .fin-fl').forEach(d => { const p = finAt(+d.dataset.u * L), side = +d.dataset.side, nx = -Math.sin(p.ang) * side, ny = Math.cos(p.ang) * side, off = +d.dataset.off || 78;
       const x = g.ox + (p.x + nx * off) * g.sc, y = g.oy + (p.y + ny * off) * g.sc, w = 70 * (+d.dataset.sz || 1) * g.sc;
-      d.style.cssText = 'left:' + x + 'px;top:' + y + 'px;width:' + w + 'px;height:' + w + 'px'; });
+      d.style.cssText = 'left:' + x + 'px;top:' + y + 'px;width:' + w + 'px;height:' + w + 'px';
+      // nie na tle głazów zatoru (ani przed, ani po rozbiciu) — tylko po bokach
+      d.hidden = !!(J && x + w * 0.5 > J.l && x - w * 0.5 < J.r && y > J.t && y - w < J.b); });
   }
-  function finFlow(ms) {                                           // odsłanianie wody od źródła w dół koryta
+  // gdzie na korycie (długość sl w px obrazka) stoi wytrysk — od tego miejsca woda rozlewa się w górę i w dół koryta
+  function finS0() {
+    const g = finGeo(), f = $('#finFount') || $('#finJam'), wet = $('#finWet'); if (!g || !f || !wet) return finSum[finSum.length - 1] * 0.4;
+    const r = f.getBoundingClientRect(), R = wet.getBoundingClientRect();
+    const ix = (r.left + r.width / 2 - R.left - g.ox) / g.sc, iy = (r.bottom - R.top - g.oy) / g.sc;   // podstawa wytrysku
+    const L = finSum[finSum.length - 1]; let best = 0, bd = 1e9;
+    for (let d = 0; d <= L; d += 4) { const p = finAt(d), q = Math.hypot(p.x - ix, (p.y - iy) * 1.4); if (q < bd) { bd = q; best = d; } }
+    return best;
+  }
+  function finFlow(ms) {                                           // mokry obrazek wyłania się od wytrysku w górę i w dół koryta, czoło wody przykrywa piana
     const S = $('#finS'), wet = $('#finWet'); if (!S || !wet) return;
     finPlaceFlowers(); S.classList.add('flowing');
-    const L = finSum[finSum.length - 1], t0 = performance.now(), fm = $('#finFoam');
-    let foamEl = null, frames = [];
-    const fs = (G.foams || []).filter(Boolean);
-    if (fs.length && fm) { fm.innerHTML = '<div class="fin-foam-in">' + fs.map((src, i) => '<img src="' + src + '" alt="" style="opacity:' + (i ? 0 : 1) + '">').join('') + '</div>'; foamEl = fm.firstChild; frames = [...foamEl.children]; }
+    const L = finSum[finSum.length - 1], t0 = performance.now(), fm = $('#finFoam'), s0 = finS0();
+    const fs = (G.foams || []).filter(Boolean), fronts = [];
+    if (fs.length && fm) {
+      fm.innerHTML = [0, 1].map(() => '<div class="fin-foam-in">' + fs.map((src, i) => '<img src="' + src + '" alt="" style="opacity:' + (i ? 0 : 1) + '">').join('') + '</div>').join('');
+      [...fm.children].forEach((el, k) => fronts.push({ el, frames: [...el.children], k }));
+    }
+    const FADE = 70;                                               // miękkie czoło wody (px obrazka) — pod pianą
     const step = () => {
       if (!G || G.done || G.kind !== 'finale') return;
       const g = finGeo(); if (!g) return;
-      const u = Math.min(1, (performance.now() - t0) / ms), e = 1 - Math.pow(1 - u, 2), sl = e * L;
-      const masks = []; for (let d = 0; d <= sl; d += 22) { const p = finAt(d), r = (46 + 10 * Math.sin(d / 37)) * g.sc;
-        masks.push('radial-gradient(circle at ' + (g.ox + p.x * g.sc).toFixed(1) + 'px ' + (g.oy + p.y * g.sc).toFixed(1) + 'px, #000 ' + (r * 0.72).toFixed(1) + 'px, transparent ' + r.toFixed(1) + 'px)'); }
+      const now = performance.now(), u = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - u, 2);
+      const lo = s0 * (1 - e), hi = s0 + (L - s0) * e;              // odcinek koryta, który już ma wodę
+      const masks = [];
+      for (let d = lo; d <= hi + 0.1; d += 16) {
+        const p = finAt(d), r = (50 + 10 * Math.sin(d / 37)) * g.sc;
+        const a = Math.min(1, lo <= 0.5 ? 1 : (d - lo) / FADE + 0.15, hi >= L - 0.5 ? 1 : (hi - d) / FADE + 0.15);
+        masks.push('radial-gradient(circle at ' + (g.ox + p.x * g.sc).toFixed(1) + 'px ' + (g.oy + p.y * g.sc).toFixed(1) + 'px, rgba(0,0,0,' + a.toFixed(2) + ') ' + (r * 0.6).toFixed(1) + 'px, transparent ' + r.toFixed(1) + 'px)');
+      }
       const m = masks.length ? masks.join(',') : 'linear-gradient(transparent,transparent)';
       wet.style.webkitMaskImage = m; wet.style.maskImage = m;
-      if (foamEl) { const p = finAt(sl), w = 190 * g.sc; foamEl.style.cssText = 'left:' + (g.ox + p.x * g.sc) + 'px;top:' + (g.oy + p.y * g.sc) + 'px;width:' + w + 'px;height:' + (w * 0.16) + 'px;transform:translate(-50%,-50%) rotate(' + (p.ang * 180 / Math.PI) + 'deg);opacity:' + (u < 1 ? 1 : 0);
-        const fr = Math.floor(performance.now() / 130) % frames.length; frames.forEach((im, i) => { im.style.opacity = i === fr ? 1 : 0; }); }
-      qa('#finFl .fin-fl:not(.bloom)').forEach((d, i) => { if (+d.dataset.u <= e + 0.02) { d.classList.add('bloom'); FSX.bloom(i); } });
+      const fr = Math.floor(now / 130);
+      fronts.forEach(F => {                                         // dwie fale piany: jedna płynie w górę koryta, druga w dół
+        const at = F.k ? hi : lo, done = F.k ? hi >= L - 1 : lo <= 1, p = finAt(at + (F.k ? -FADE * 0.35 : FADE * 0.35)), w = 118 * g.sc;   // fala tak szeroka jak koryto
+        const ang = p.ang * 180 / Math.PI + 90;                     // w poprzek koryta
+        F.el.style.cssText = 'left:' + (g.ox + p.x * g.sc) + 'px;top:' + (g.oy + p.y * g.sc) + 'px;width:' + w + 'px;height:' + (w * 0.32) + 'px;transform:translate(-50%,-50%) rotate(' + ang + 'deg)' + (F.k ? ' scaleY(-1)' : '') + ';opacity:' + (done || u >= 1 ? 0 : Math.min(1, e * 6));
+        F.frames.forEach((im, i) => { im.style.opacity = i === (fr + F.k * 2) % F.frames.length ? 1 : 0; });
+      });
+      qa('#finFl .fin-fl:not(.bloom)').forEach((d, i) => { const sl = +d.dataset.u * L; if (sl >= lo - 20 && sl <= hi + 20) { d.classList.add('bloom'); FSX.bloom(i); } });
       if (u < 1) requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
@@ -1572,6 +1604,18 @@ const MG = (() => {
     finCap('Źródło znów tryska! Woda wypełnia koryto…');
     G.notes.forEach((n, i) => setTimeout(() => finSing(n, 'skacze', 900), 300 + i * 150));
     await fWait(3600);
+    // radość na koniec: zwierzątka skaczą falą, wołają z radości i śpiewają razem — dopiero potem wynik
+    const N = G.notes, wave = (pose, ms) => N.forEach((n, i) => setTimeout(() => { if (G && !G.done) finSing(n, pose, ms); }, i * 110));
+    finCap('Hurra! Kraina znów ożyła!'); SqAudio.fanfare(); wave('skacze', 800); await fWait(1100);
+    wave('skacze', 800); await fWait(600);
+    finSay('D', 'Hura! Woda wróciła!', 2000); await fWait(300);
+    finSay('G', 'Patrzcie, kwiatki znów kwitną!', 2200); wave('skacze', 700); await fWait(300);
+    finSay('E', 'Udało się — bo śpiewaliśmy razem!', 2400); await fWait(300);
+    finCap('');
+    N.forEach((n, i) => { SqAudio.note(n, 0.5, i * 0.16, 0.22); setTimeout(() => { if (G && !G.done) finSing(n, 'spiewa', 900); }, i * 160); });   // wspólna gama na radość
+    await fWait(N.length * 160 + 900);
+    wave('skacze', 900); SqAudio.note('C', 1.2, 0, 0.26); SqAudio.note('E', 1.2, 0, 0.22); SqAudio.note('G', 1.2, 0, 0.22);
+    await fWait(2000); allPose('stoi');
     const e = G.err, stars = e <= 2 ? 3 : e <= 6 ? 2 : 1;
     finishStation(stars, 'Wspólne śpiewanie: <b>6</b> z 6 linijek · pomyłki: ' + e + '<br><small>Zator rozbity! Zobacz, jak woda spływa po całej górze.</small>');
   }
