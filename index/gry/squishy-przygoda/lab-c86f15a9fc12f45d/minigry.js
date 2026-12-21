@@ -472,7 +472,7 @@ const MG = (() => {
       '<div class="pad-floor"></div><div class="pad-reel" id="padW"><div class="reel-win" id="reelWin"><div class="reel-strip" id="reelStrip"></div></div><div class="reel-arm"></div></div>' +
       '<div class="pad-ball" id="padBall"></div><div class="pad-shadow" id="padSh"></div><div class="pad-racket" id="padR"><i></i></div>' +
       '<div class="pad-count" id="padCnt"></div><div class="mg-score" id="padScore"></div></div>';
-    const P = [1.55, 1.4, 1.25][ex.level - 1] || 1.5;   // wolniej: piłeczka od maszyny leci spokojnie, da się ją zobaczyć i odbić
+    const P = [1.95, 1.8, 1.65][ex.level - 1] || 1.85;   // jeszcze wolniej: piłeczka od maszyny leci spokojnie, da się ją zobaczyć i odbić
     let hplan = null;
     try { hplan = SqHarm.plan(parseEx(ex), ex.level).flat(); } catch (e) { hplan = null; }
     Object.assign(G, { kind: 'pad', ex, toks, k: 0, P, hplan, drops: 0, late: 0, hits: 0, hitSet: new Set(), ok: false, flightFrom: 0, flightTo: 0, apex: 0, dropping: false });
@@ -1616,6 +1616,11 @@ const MG = (() => {
     await fWait(N.length * 160 + 900);
     wave('skacze', 900); SqAudio.note('C', 1.2, 0, 0.26); SqAudio.note('E', 1.2, 0, 0.22); SqAudio.note('G', 1.2, 0, 0.22);
     await fWait(2000); allPose('stoi');
+    // na koniec: wszyscy biegną w głąb, do stawu — a następne zadanie to skakanie do wody
+    finSay('E', 'A teraz… wszyscy do stawu! Kto pierwszy wskoczy?', 2400); await fWait(400);
+    finCap('Zwierzątka biegną do stawu…');
+    N.forEach((n, i) => setTimeout(() => { const a = finAni(n); if (!a || !G || G.done) return; finSing(n, 'skacze', 2600); a.classList.add('walk-off'); }, 300 + i * 170));
+    await fWait(3400);
     const e = G.err, stars = e <= 2 ? 3 : e <= 6 ? 2 : 1;
     finishStation(stars, 'Wspólne śpiewanie: <b>6</b> z 6 linijek · pomyłki: ' + e + '<br><small>Zator rozbity! Zobacz, jak woda spływa po całej górze.</small>');
   }

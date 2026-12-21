@@ -692,26 +692,38 @@ if (R) {
   L.load(A + 'pano/tlo-gory.webp', t => {                     // jeśli jest obrazek pasma gór, zastępuje rysowane pasma
     t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; hills.forEach((h, i) => { h.visible = i === 1; }); hills[1].material.map = t; hills[1].material.needsUpdate = true; }, undefined, () => {});
   /* druga góra w rogu (na kolejną część gry): ta sama „sklejanka” pięter, owinięta na stożek i oddalona w mgiełkę */
-  let twin = null; const TWIN_P = { k: 0.8, y: 5, py: 0.18, z: -120, s: 0.6 };   // k: jak daleko w prawo (ułamek połowy szerokości widoku)
+  let twin = null; const TWIN_P = { k: 0.8, y: 14, py: 0.18, z: -120, s: 0.6 };   // k: jak daleko w prawo (ułamek połowy szerokości widoku)
   function buildTwin() {
     if (twin) return;
-    const Wc = 2048, k = 128 / 9.798, Hc = Math.round((TOP + TIERS[0].h) * k), c = document.createElement('canvas'); c.width = Wc; c.height = Hc;
+    // mała tekstura = miękko rozmyta (góra daleko w mgle)
+    const Wc = 384, k = 24 / 9.798, Hc = Math.round((TOP + TIERS[0].h) * k), c = document.createElement('canvas'); c.width = Wc; c.height = Hc;
     const x = c.getContext('2d');
     TIERS.forEach((T, i) => { if (!T.src) return; const ov = i ? T.h * FADE / (1 - FADE) : 0, top = (TOP - (T.y0 + T.h)) * k;
       x.drawImage(T.src, 0, top, Wc, (T.h + ov) * k); });          // od podnóża w górę, wyższe piętra przenikają w niższe jak na głównej górze
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.anisotropy = 4;
-    // zaokrąglona kopuła (szerokie ramiona, okrągły wierzch), nie stożek
-    const prof = Array.from({ length: 25 }, (_, i) => { const y = i / 24; return [Math.pow(Math.max(0, 1 - Math.pow(y, 2.3)), 0.62), y]; });
-    const R = 34, H = 74, g = new THREE.LatheGeometry(prof.map(([r, y]) => new THREE.Vector2(r * R, y * H)), 96);
+    // góra stołowa: strome, lekko zaokrąglone zbocza i szeroki, płaski wierzch
+    const prof = [[1, 0], [0.97, 0.15], [0.93, 0.34], [0.88, 0.54], [0.83, 0.71], [0.78, 0.83], [0.72, 0.91], [0.62, 0.965], [0.45, 0.99], [0.22, 0.998], [0, 1]];
+    const R = 34, H = 62, g = new THREE.LatheGeometry(prof.map(([r, y]) => new THREE.Vector2(r * R, y * H)), 96);
     const uv = g.attributes.uv, pos = g.attributes.position;          // tekstura wg wysokości (nie wg numeru punktu profilu) — piętra mają swoje proporcje
     for (let i = 0; i < uv.count; i++) uv.setY(i, pos.getY(i) / H);
-    const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: t, fog: false, color: '#dfe8f2', transparent: true, opacity: 0.97 }));
-    m.renderOrder = -2; scene.add(m); twin = m;
+    const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: t, fog: false, color: '#e6edf4', transparent: true, opacity: 0.78 }));   // za mgłą: jaśniejsza, chłodniejsza
+    m.renderOrder = -2; m.rotation.y = 0.6;
+    const grp = new THREE.Group(); grp.add(m);
+    // chmury otulające górę: wierzch częściowo schowany, pasy chmur na zboczach
+    const pc = document.createElement('canvas'); pc.width = pc.height = 128; { const x2 = pc.getContext('2d');
+      for (let i = 0; i < 7; i++) { const cx = 46 + Math.random() * 36, cy = 56 + Math.random() * 16, r = 20 + Math.random() * 14 /* w całości w kanwie: bez ostrych krawędzi */, gr = x2.createRadialGradient(cx, cy, 0, cx, cy, r);
+        gr.addColorStop(0, 'rgba(255,255,255,0.95)'); gr.addColorStop(0.6, 'rgba(250,252,255,0.6)'); gr.addColorStop(1, 'rgba(245,248,255,0)'); x2.fillStyle = gr; x2.fillRect(0, 0, 128, 128); } }
+    const ptex = new THREE.CanvasTexture(pc); ptex.colorSpace = THREE.SRGBColorSpace;
+    [[-0.5, 0.97, 26], [0.1, 1.0, 30], [0.62, 0.95, 24], [-0.85, 0.62, 20], [0.9, 0.55, 22], [-0.2, 0.5, 18], [0.4, 0.72, 20], [-0.6, 0.3, 16], [0.75, 0.25, 18]].forEach(([u, v, sz], i) => {
+      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: ptex, transparent: true, depthWrite: false, fog: false, opacity: v > 0.9 ? 0.95 : 0.8 }));
+      sp.scale.set(sz * 1.6, sz * 0.7, 1); sp.position.set(u * R * 1.05, v * H, R * 0.9); sp.renderOrder = -1; sp.userData = { ph: i * 1.7, x0: u * R * 1.05 }; grp.add(sp); });
+    scene.add(grp); twin = grp;
   }
   function hillsStep() {
-    if (twin) { const P = TWIN_P, narrow = cam.aspect < 1; twin.visible = !far; { const k = P.s * (narrow ? 1.2 : 1); twin.scale.set(k * 1.45, k, k * 1.45); }   // podłużna: szersza niż wyższa, jak długi grzbiet   /* na telefonie wyżej i trochę większa, żeby wystawała zza zbocza */
+    if (twin) { const P = TWIN_P, narrow = cam.aspect < 1; twin.visible = !far; { const k = P.s * (narrow ? 1.2 : 1); twin.scale.set(k * 2.3, k, k); }   // długa, stołowa   /* na telefonie wyżej i trochę większa, żeby wystawała zza zbocza */
       const d = cam.position.z - P.z, dx = P.dx !== undefined ? P.dx : d * Math.tan(cam.fov * Math.PI / 360) * cam.aspect * P.k;   // zawsze w prawym rogu, też na wąskim ekranie
-      twin.position.set(cam.position.x + dx, P.y + (narrow ? 14 : 0) + cam.position.y * P.py, P.z); twin.rotation.y = -camX / W * TAU * 0.35; }
+      twin.position.set(cam.position.x + dx, P.y + (narrow ? 14 : 0) + cam.position.y * P.py, P.z); twin.rotation.y = 0;   // stoi zawsze tak samo, z każdego miejsca
+      twin.children.forEach(o => { if (o.isSprite) o.position.x = o.userData.x0 + Math.sin(performance.now() / 9000 + o.userData.ph) * 2.5; }); }
     hills.forEach(h => { const u = h.userData; h.position.set(cam.position.x, cam.position.y - 44 + 0.32 * (-u.z) * 0.32, u.z);
       h.material.map.offset.x = (camX / W) * u.par; h.visible = h.visible !== false && !(far && false); });
   }
@@ -885,7 +897,7 @@ if (R) {
       const kinds = KIND[tier], k0 = kinds[Math.floor(Math.random() * kinds.length)];
       for (let j = 0, nj = 2 + Math.floor(Math.random() * 3); j < nj; j++) flower(Math.random() < 0.8 ? k0 : kinds[Math.floor(Math.random() * kinds.length)], x + rnd(-1.1, 1.1), yy + rnd(-0.35, 0.35), rnd(0.5, 0.72), CH_OF[tier]); } };
     clump('P1', 100); clump('B', 36); clump('Ł0', 32); clump('Ł1', 24); clump('P2', 34); clump('P3', 36);
-    critterPlace(inT);
+    // bohaterowie (zwierzątka z nutami) nie stoją na mapie; critterPlace czeka na osobne zwierzątka-NPC (owce, kozy…)
     storyObjects();
   }
 
@@ -1258,7 +1270,7 @@ if (R) {
       const w = new THREE.Vector3().setFromMatrixPosition(kib.matrixWorld), v = bendJS(w.x, w.y, w.z).project(cam), r = cv.getBoundingClientRect();
       return { x: r.left + (v.x + 1) / 2 * r.width, y: r.top + (1 - v.y) / 2 * r.height - 40 };
     },
-    debug: { pan: u => { autoPan = false; camU = u; vel = 0; }, flock: () => flock.map(g => ({ mode: g.mode, x: g.x, y: g.y })), critters: () => critters.map(c => ({ n: c.n, x: c.x, y: c.y, on: !!(c.m && c.m.visible) })), twin: o => Object.assign(TWIN_P, o), project: (x, y) => { const r = cv.getBoundingClientRect(), v = bendJS(wrapTo(x, camX), y, zOf(wrapTo(x, camX), y)).project(cam); return [r.left + (v.x + 1) / 2 * r.width, r.top + (1 - v.y) / 2 * r.height]; }, jamXY: () => [JAM_X, JAM_Y, SPRING.x, SPRING.y], walk: (x, y) => walk(x, y), tiers: () => TIERS, FADE, marks: () => marks.length, lifts: () => lifts.map(l => l.i), cloud: () => ({ ...CLOUD, mk: marks.slice(6, 9).map(m => [m.userData.x.toFixed(1), m.userData.yy.toFixed(1)]) }),
+    debug: { pan: u => { autoPan = false; camU = u; vel = 0; }, twinInfo: () => { if (!twin) return null; const v = twin.position.clone().project(cam); return { vis: twin.visible, sx: v.x, sy: v.y, sc: twin.scale.x }; }, flock: () => flock.map(g => ({ mode: g.mode, x: g.x, y: g.y })), critters: () => critters.map(c => ({ n: c.n, x: c.x, y: c.y, on: !!(c.m && c.m.visible) })), twin: o => Object.assign(TWIN_P, o), project: (x, y) => { const r = cv.getBoundingClientRect(), v = bendJS(wrapTo(x, camX), y, zOf(wrapTo(x, camX), y)).project(cam); return [r.left + (v.x + 1) / 2 * r.width, r.top + (1 - v.y) / 2 * r.height]; }, jamXY: () => [JAM_X, JAM_Y, SPRING.x, SPRING.y], walk: (x, y) => walk(x, y), tiers: () => TIERS, FADE, marks: () => marks.length, lifts: () => lifts.map(l => l.i), cloud: () => ({ ...CLOUD, mk: marks.slice(6, 9).map(m => [m.userData.x.toFixed(1), m.userData.yy.toFixed(1)]) }),
       routeImg(ci, tn) {                                 // podgląd trasy na płaskiej panoramie piętra (do sprawdzania)
         const T = TIERS.find(t => t.name === tn), P = T.pix, H = T.h + P.ov, c = document.createElement('canvas'); c.width = P.w; c.height = P.h;
         const x = c.getContext('2d'), im = x.createImageData(P.w, P.h); im.data.set(P.d); x.putImageData(im, 0, 0);

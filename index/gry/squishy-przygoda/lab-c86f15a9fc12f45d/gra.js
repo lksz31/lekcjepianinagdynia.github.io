@@ -1084,11 +1084,12 @@ function finishStation(stars, stats) {
     : stars === 1 ? rnd(['Udało się! Poćwicz jeszcze, a będzie więcej gwiazdek.', 'Brawo! Następnym razem pójdzie jeszcze lepiej.'])
     : 'Ojej, tym razem się nie udało. Spróbujmy jeszcze raz — dasz radę!';
   const next = s.practice || s.lab ? null : STATIONS[s.idx + 1];
+  const labNext = s.lab && s.next && stars ? s.next() : null;   // wersja testowa: po finale od razu staw
   const card = openOv('<div class="dlg"><div class="tag">' + (s.practice ? 'Trening' : stars ? 'Zadanko ukończone!' : 'Jeszcze raz?') + '</div><h2>' + esc(stTitle(s)) + '</h2>' +
     '<div class="result-stars">' + [1, 2, 3].map(() => '<span>★<i></i></span>').join('') + '</div>' +
     '<div class="result-stats">' + stats + '</div>' +
     '<div class="portrait talk"><img src="' + kc.img + '" alt=""></div><div class="say">' + esc(msg) + '</div>' +
-    '<div class="btns">' + (stars && next ? '<button class="big-btn" id="rNext">Dalej ▶</button>' : '') +
+    '<div class="btns">' + (stars && (next || labNext) ? '<button class="big-btn" id="rNext">' + (labNext ? 'Dalej: do stawu 💦' : 'Dalej ▶') + '</button>' : '') +
     '<button class="big-btn ' + (stars ? 'blue' : '') + '" id="rAgain">↻ Jeszcze raz</button><button class="big-btn gray" id="rMap">' + (s.lab ? 'Lista' : 'Mapa') + '</button></div></div>');
   const sp = card.querySelectorAll('.result-stars span');
   // gwiazdki zapełniają się procentowo: zdobyte są pełne, a następna wypełnia się tyle, ile brakuje do niej w wyniku
@@ -1099,7 +1100,7 @@ function finishStation(stars, stats) {
   sayWrite(card.querySelector('.say'), msg, kc);
   const usedMic = G.useMic;
   const after = cb => { stopTalk(); closeOv(); if (s.lab) cb(); else runUnlocks(cb); };
-  if ($('#rNext')) $('#rNext').onclick = () => after(() => { stopPlay(); showHomeQuiet(); openStation(next.idx); });
+  if ($('#rNext')) $('#rNext').onclick = () => after(() => { stopPlay(); if (labNext) { openStation(labNext); return; } showHomeQuiet(); openStation(next.idx); });
   $('#rAgain').onclick = () => after(() => { stopPlay(); startPlay(s.lab ? s : s.practice ? practiceStation(s.game) : s.idx, usedMic); });
   $('#rMap').onclick = () => after(() => goHome());
 }
