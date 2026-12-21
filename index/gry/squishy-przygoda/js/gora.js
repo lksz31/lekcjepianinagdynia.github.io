@@ -427,35 +427,74 @@ if (R) {
     f.visible = !far; f.position.set(wrapTo(x, camX), y, zOf(x, y) + 0.9);
     f.material.map.offset.x = ((bird.face < 0 ? 2 : 0) + (Math.floor(now / (bird.mode === 'sing' ? 70 : 120)) % 2)) / 4;
   }
-  /* ptaki-NPC: małe, z profilu (nie patrzą w ekran), latają nad mapą; czasem któryś przelatuje tuż przed kamerą jak chmurka */
+  /* ptaki-NPC jak kawki: małe, z profilu, w grupkach. Grupka lata, ląduje na zboczu, ptaki chodzą, podskakują
+     i dziobią ziemię, potem zrywają się i lecą dalej. Czasem grupka przelatuje tuż przed kamerą jak chmurka. */
   const flock = [], frontBirds = [];
-  function flockBuild(tex) {
-    const mk = (sc, ro, inScene) => { const t = tex.clone(); t.repeat.set(1 / 4, 1); t.needsUpdate = true;
-      const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, alphaTest: 0.05, fog: !inScene, depthTest: !inScene }));
-      m.center.set(0.5, 0.5); m.scale.set(sc * 1.11, sc, 1); m.renderOrder = ro; (inScene ? scene : M).add(m); return m; };
-    for (let i = 0; i < 8; i++) { const sc = rnd(0.34, 0.55); flock.push({ m: mk(sc, 34), sc, x: camX + rnd(-20, 20), y: camY + rnd(-2, 6), vx: rnd(0.9, 1.8) * (Math.random() < 0.5 ? -1 : 1), amp: rnd(0.2, 0.6), w: rnd(0.8, 1.6), ph: rnd(0, 6.3), fl: rnd(90, 140) }); }
-    for (let i = 0; i < 2; i++) { const m = mk(1, 47, true); m.visible = false; frontBirds.push({ m, on: false, next: performance.now() + 3000 + i * 6000 }); }
+  let sitTex = null;
+  function flockBuild(flyTex) {
+    L.load(A + 'spr/ptak.webp', st => { st.colorSpace = THREE.SRGBColorSpace; sitTex = st;
+      const clone = (t, n) => { const c = t.clone(); c.repeat.set(1 / n, 1); c.needsUpdate = true; return c; };
+      const mk = (sc, ro, inScene) => { const fly = clone(flyTex, 4), sit = clone(st, 8);
+        const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: fly, transparent: true, alphaTest: 0.35, fog: !inScene, depthTest: !inScene }));   // wyższy próg: bez ciemnej obwódki
+        m.center.set(0.5, 0.2); m.scale.set(sc * 1.11, sc, 1); m.renderOrder = ro; (inScene ? scene : M).add(m); m.userData = { fly, sit }; return m; };
+      for (let g = 0; g < 3; g++) {
+        const grp = { mode: 'fly', t0: performance.now() - g * 2500, dur: rnd(5000, 8000), x: camX + rnd(-16, 16), y: camY + rnd(0, 5), vx: rnd(1.3, 2) * (g % 2 ? -1 : 1), birds: [] };
+        for (let k = 0; k < 4; k++) { const sc = rnd(0.2, 0.27); grp.birds.push({ m: mk(sc, 34), sc, ox: (k - 1.5) * 0.45 + rnd(-0.15, 0.15), oy: rnd(-0.25, 0.25), ph: rnd(0, 6.3), fl: rnd(85, 125), gx: 0, gv: 0, face: 1, peck: 0, nextAct: 0 }); }
+        flock.push(grp);
+      }
+      for (let k = 0; k < 3; k++) { const m = mk(0.3, 47, true); m.visible = false; frontBirds.push({ m, k }); }
+      frontBirds.next = performance.now() + 4000; frontBirds.on = false;
+    }, undefined, () => {});
   }
   function flockStep(now, dt) {
     const t = now / 1000;
-    flock.forEach(b => {
-      b.x += b.vx * dt; let rx = wrapTo(b.x, camX) - camX;
-      if (Math.abs(rx) > 24) { b.vx = Math.abs(b.vx) * (rx > 0 ? -1 : 1); b.x = camX + (rx > 0 ? 22 : -22); b.y = camY + rnd(-2, 6); rx = b.x - camX; }   // za kadrem: wraca z drugiej strony
-      const y = b.y + b.amp * Math.sin(t * b.w + b.ph), x = camX + rx;
-      b.m.visible = !far; b.m.position.set(x, y, zOf(x, y) + 1.6);
-      b.m.material.map.offset.x = ((b.vx < 0 ? 2 : 0) + (Math.floor(now / b.fl + b.ph) % 2)) / 4;
+    flock.forEach(g => {
+      let rx = wrapTo(g.x, camX) - camX;
+      if (g.mode === 'fly') {
+        g.x += g.vx * dt; rx = wrapTo(g.x, camX) - camX;
+        if (Math.abs(rx) > 24) { g.vx = Math.abs(g.vx) * (rx > 0 ? -1 : 1); g.x = camX + (rx > 0 ? 22 : -22); g.y = camY + rnd(0, 5); rx = g.x - camX; }
+        if (now - g.t0 > g.dur && Math.abs(rx) < 15) {                     // ląduje na zboczu niedaleko
+          g.mode = 'land'; g.t0 = now; g.fx = g.x; g.fy = g.y; g.tx = g.x + g.vx * 1.2; g.ty = Math.max(PY0 - 1, camY + rnd(-2.5, 2)); }
+      } else if (g.mode === 'land') {
+        const k = Math.min(1, (now - g.t0) / 1200), e = k * k * (3 - 2 * k);
+        g.x = g.fx + (g.tx - g.fx) * e; g.y = g.fy + (g.ty - g.fy) * e + Math.sin(k * Math.PI) * 0.4; rx = wrapTo(g.x, camX) - camX;
+        if (k >= 1) { g.mode = 'ground'; g.t0 = now; g.dur = rnd(5000, 9000); g.birds.forEach(b => { b.gx = b.ox; b.gv = 0; b.nextAct = now + rnd(200, 1200); }); }
+      } else if (g.mode === 'ground' && now - g.t0 > g.dur) { g.mode = 'fly'; g.t0 = now; g.dur = rnd(5000, 9000); g.vx = rnd(1.3, 2) * (Math.random() < 0.5 ? -1 : 1); g.y += 1.2; }
+      g.birds.forEach(b => {
+        const m = b.m, u = m.userData; m.visible = !far;
+        if (g.mode === 'ground') {                                       // chodzi, podskakuje i dziobie jak kawka
+          if (now > b.nextAct) { const r = Math.random();
+            if (r < 0.45) { b.gv = rnd(0.35, 0.7) * (Math.random() < 0.5 ? -1 : 1); b.nextAct = now + rnd(500, 1300); }   // drepcze
+            else if (r < 0.85) { b.gv = 0; b.peck = now; b.nextAct = now + rnd(500, 900); }                              // dziobie
+            else { b.gv = 0; b.nextAct = now + rnd(600, 1400); } }                                                       // stoi
+          b.gx = Math.max(-1.3, Math.min(1.3, b.gx + b.gv * dt)); if (b.gv) b.face = b.gv > 0 ? 1 : -1;
+          const x = g.x + b.gx, y = g.y + b.oy * 0.5, hop = b.gv ? Math.abs(Math.sin(now / 90 + b.ph)) * 0.05 : 0, pk = Math.max(0, 1 - (now - b.peck) / 280);
+          if (m.material.map !== u.sit) { m.material.map = u.sit; m.material.needsUpdate = true; }
+          u.sit.offset.x = (b.face > 0 ? 2 : 6) / 8;                     // profil w prawo / w lewo
+          m.material.rotation = -b.face * 0.55 * Math.sin(pk * Math.PI);   // pochyla głowę do ziemi
+          m.scale.set(b.sc * 1.05, b.sc * (1 - 0.12 * Math.sin(pk * Math.PI)), 1);
+          m.position.set(camX + wrapTo(x, camX) - camX, y + hop, zOf(x, y) + 0.2);
+        } else {
+          const x = g.x + b.ox + 0.12 * Math.sin(t * 2 + b.ph), y = g.y + b.oy + 0.15 * Math.sin(t * 2.6 + b.ph);
+          if (m.material.map !== u.fly) { m.material.map = u.fly; m.material.needsUpdate = true; }
+          m.material.rotation = 0; m.scale.set(b.sc * 1.11, b.sc, 1);
+          const dir = g.mode === 'land' ? Math.sign(g.tx - g.fx) || 1 : Math.sign(g.vx);
+          u.fly.offset.x = ((dir < 0 ? 2 : 0) + (Math.floor(now / b.fl + b.ph) % 2)) / 4;
+          m.position.set(camX + wrapTo(x, camX) - camX, y, zOf(x, y) + 1.4);
+        }
+      });
     });
-    if (!frontBirds.length) return;
+    if (!frontBirds.length) return;                                       // grupka 3 ptaków przelatuje tuż przed kamerą
     cam.updateMatrixWorld(); const R = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0), U = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 1), F = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 2).multiplyScalar(-1);
-    frontBirds.forEach(b => {
-      if (!b.on) { b.m.visible = false; if (now > b.next && !far) { b.on = true; b.t0 = now; b.dir = Math.random() < 0.5 ? 1 : -1; b.dur = rnd(2600, 3800); b.yy = rnd(-0.6, 1.4); b.d = rnd(5, 7); } return; }
-      const k = (now - b.t0) / b.dur; if (k >= 1) { b.on = false; b.next = now + rnd(9000, 16000); b.m.visible = false; return; }
-      const half = b.d * Math.tan(cam.fov * Math.PI / 360) * cam.aspect + 1, X = b.dir * (-half + 2 * half * k), Y = b.yy + 0.4 * Math.sin(k * Math.PI * 2);
-      b.m.visible = true; b.m.position.copy(cam.position).addScaledVector(F, b.d).addScaledVector(R, X).addScaledVector(U, Y);
-      const sc = 0.55 + 0.1 * Math.sin(k * 6); b.m.scale.set(sc * 1.11, sc, 1);
-      b.m.material.map.offset.x = ((b.dir < 0 ? 2 : 0) + (Math.floor(now / 90) % 2)) / 4;
-    });
+    const fb = frontBirds;
+    if (!fb.on) { fb.forEach(b => { b.m.visible = false; }); if (now > fb.next && !far) { fb.on = true; fb.t0 = now; fb.dir = Math.random() < 0.5 ? 1 : -1; fb.dur = rnd(2800, 3800); fb.yy = rnd(-0.4, 1.2); fb.d = rnd(5, 7); } return; }
+    const k = (now - fb.t0) / fb.dur; if (k >= 1) { fb.on = false; fb.next = now + rnd(10000, 18000); fb.forEach(b => { b.m.visible = false; }); return; }
+    const half = fb.d * Math.tan(cam.fov * Math.PI / 360) * cam.aspect + 1.5;
+    fb.forEach((b, i) => { const kk = k - i * 0.06, X = fb.dir * (-half + 2 * half * kk) - fb.dir * i * 0.3, Y = fb.yy + (i - 1) * 0.28 + 0.3 * Math.sin(kk * Math.PI * 2 + i);
+      b.m.visible = true; b.m.position.copy(cam.position).addScaledVector(F, fb.d).addScaledVector(R, X).addScaledVector(U, Y);
+      b.m.scale.set(0.3 * 1.11, 0.3, 1); b.m.material.map.offset.x = ((fb.dir < 0 ? 2 : 0) + (Math.floor(now / 85 + i * 3) % 2)) / 4; });
   }
+
 
   /* ══ Strumyk: od źródła pod szczytem meandruje w dół zbocza. Do finału suche koryto (kamyki), źródło zatyka
      zator z głazów. Po rozbiciu zatoru tryska gorące źródło (para), a woda spływa korytem aż na sam dół. ══ */
@@ -779,7 +818,7 @@ if (R) {
 
     L.load(A + 'spr/ptak-lot.webp', t => { t.colorSpace = THREE.SRGBColorSpace; t.repeat.set(1 / 4, 1);
       const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, alphaTest: 0.05 }));
-      m.center.set(0.5, 0.3); m.scale.set(0.62 * 1.11, 0.62, 1); m.renderOrder = 34; m.visible = false; M.add(m); bird.fly = m; flockBuild(t); });   // mniejszy
+      m.center.set(0.5, 0.3); m.scale.set(0.42 * 1.11, 0.42, 1); m.renderOrder = 34; m.visible = false; M.add(m); bird.fly = m; flockBuild(t); });   // mały
     // gdy góra ożyje w całości, w lesie siedzi i śpiewa więcej ptaszków
     for (let i = 0; i < 6; i++) { const yy = CH_Y[2][0] + (CH_Y[2][1] - CH_Y[2][0]) * (i + 0.5) / 6, [bx, by] = besidePath(yy, (i % 2 ? 1 : -1) * rnd(1.6, 2.6), rnd(-1.5, 1.5));
       /* ozdobne siedzące ptaki usunięte — zamiast nich latają ptaki-NPC (flock) */ }
@@ -1173,7 +1212,7 @@ if (R) {
       const w = new THREE.Vector3().setFromMatrixPosition(kib.matrixWorld), v = bendJS(w.x, w.y, w.z).project(cam), r = cv.getBoundingClientRect();
       return { x: r.left + (v.x + 1) / 2 * r.width, y: r.top + (1 - v.y) / 2 * r.height - 40 };
     },
-    debug: { pan: u => { autoPan = false; camU = u; vel = 0; }, twin: o => Object.assign(TWIN_P, o), project: (x, y) => { const r = cv.getBoundingClientRect(), v = bendJS(wrapTo(x, camX), y, zOf(wrapTo(x, camX), y)).project(cam); return [r.left + (v.x + 1) / 2 * r.width, r.top + (1 - v.y) / 2 * r.height]; }, jamXY: () => [JAM_X, JAM_Y, SPRING.x, SPRING.y], walk: (x, y) => walk(x, y), tiers: () => TIERS, FADE, marks: () => marks.length, lifts: () => lifts.map(l => l.i), cloud: () => ({ ...CLOUD, mk: marks.slice(6, 9).map(m => [m.userData.x.toFixed(1), m.userData.yy.toFixed(1)]) }),
+    debug: { pan: u => { autoPan = false; camU = u; vel = 0; }, flock: () => flock.map(g => ({ mode: g.mode, x: g.x, y: g.y })), twin: o => Object.assign(TWIN_P, o), project: (x, y) => { const r = cv.getBoundingClientRect(), v = bendJS(wrapTo(x, camX), y, zOf(wrapTo(x, camX), y)).project(cam); return [r.left + (v.x + 1) / 2 * r.width, r.top + (1 - v.y) / 2 * r.height]; }, jamXY: () => [JAM_X, JAM_Y, SPRING.x, SPRING.y], walk: (x, y) => walk(x, y), tiers: () => TIERS, FADE, marks: () => marks.length, lifts: () => lifts.map(l => l.i), cloud: () => ({ ...CLOUD, mk: marks.slice(6, 9).map(m => [m.userData.x.toFixed(1), m.userData.yy.toFixed(1)]) }),
       routeImg(ci, tn) {                                 // podgląd trasy na płaskiej panoramie piętra (do sprawdzania)
         const T = TIERS.find(t => t.name === tn), P = T.pix, H = T.h + P.ov, c = document.createElement('canvas'); c.width = P.w; c.height = P.h;
         const x = c.getContext('2d'), im = x.createImageData(P.w, P.h); im.data.set(P.d); x.putImageData(im, 0, 0);
