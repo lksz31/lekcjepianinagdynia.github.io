@@ -177,7 +177,7 @@ if (R) {
       // mała kopia pikseli: po niej szukamy na obrazku ziemnych dróżek, na których staną kółka zadanek
       const src = t.image; T.src = src; const w = 1536, h = Math.round(src.height * w / src.width), c = document.createElement('canvas'); c.width = w; c.height = h;
       const x = c.getContext('2d'); x.drawImage(src, 0, 0, w, h); T.pix = { d: x.getImageData(0, 0, w, h).data, w, h, ov: i > 0 ? T.h * FADE / (1 - FADE) : 0 };
-    }).catch(() => {}).finally(() => { ++loaded; setLoad(loaded / TIERS.length); if (loaded === TIERS.length) { pixReady = true; if (data) layout(); } }));
+    }).catch(() => {}).finally(() => { ++loaded; setLoad(loaded / TIERS.length); if (loaded === TIERS.length) { pixReady = true; buildTwin(); if (data) layout(); } }));
     { // czapa szczytu
       const tex = L.load(A + 'pano/szczyt.webp'); tex.colorSpace = THREE.SRGBColorSpace; tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
       const H = TOP - CAP_Y0, NX = 256, NY = 64, g = new THREE.PlaneGeometry(W, H, NX, NY), p = g.attributes.position, uv = g.attributes.uv, col = [];
@@ -578,7 +578,26 @@ if (R) {
   });
   L.load(A + 'pano/tlo-gory.webp', t => {                     // jeśli jest obrazek pasma gór, zastępuje rysowane pasma
     t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; hills.forEach((h, i) => { h.visible = i === 1; }); hills[1].material.map = t; hills[1].material.needsUpdate = true; }, undefined, () => {});
+  /* druga góra w rogu (na kolejną część gry): ta sama „sklejanka” pięter, owinięta na stożek i oddalona w mgiełkę */
+  let twin = null; const TWIN_P = { k: 0.8, y: 5, py: 0.18, z: -120, s: 0.6 };   // k: jak daleko w prawo (ułamek połowy szerokości widoku)
+  function buildTwin() {
+    if (twin) return;
+    const Wc = 2048, k = 128 / 9.798, Hc = Math.round((TOP + TIERS[0].h) * k), c = document.createElement('canvas'); c.width = Wc; c.height = Hc;
+    const x = c.getContext('2d');
+    TIERS.forEach((T, i) => { if (!T.src) return; const ov = i ? T.h * FADE / (1 - FADE) : 0, top = (TOP - (T.y0 + T.h)) * k;
+      x.drawImage(T.src, 0, top, Wc, (T.h + ov) * k); });          // od podnóża w górę, wyższe piętra przenikają w niższe jak na głównej górze
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.anisotropy = 4;
+    const prof = [[1, 0], [0.95, 0.12], [0.88, 0.25], [0.8, 0.38], [0.71, 0.5], [0.61, 0.61], [0.5, 0.71], [0.38, 0.8], [0.26, 0.88], [0.15, 0.94], [0.06, 0.985], [0, 1]];
+    const R = 34, H = 58, g = new THREE.LatheGeometry(prof.map(([r, y]) => new THREE.Vector2(r * R, y * H)), 96);
+    const uv = g.attributes.uv, pos = g.attributes.position;          // tekstura wg wysokości (nie wg numeru punktu profilu) — piętra mają swoje proporcje
+    for (let i = 0; i < uv.count; i++) uv.setY(i, pos.getY(i) / H);
+    const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: t, fog: false, color: '#dfe8f2', transparent: true, opacity: 0.97 }));
+    m.renderOrder = -2; scene.add(m); twin = m;
+  }
   function hillsStep() {
+    if (twin) { const P = TWIN_P, narrow = cam.aspect < 1; twin.visible = !far; twin.scale.setScalar(P.s * (narrow ? 1.2 : 1));   /* na telefonie wyżej i trochę większa, żeby wystawała zza zbocza */
+      const d = cam.position.z - P.z, dx = P.dx !== undefined ? P.dx : d * Math.tan(cam.fov * Math.PI / 360) * cam.aspect * P.k;   // zawsze w prawym rogu, też na wąskim ekranie
+      twin.position.set(cam.position.x + dx, P.y + (narrow ? 14 : 0) + cam.position.y * P.py, P.z); twin.rotation.y = -camX / W * TAU * 0.35; }
     hills.forEach(h => { const u = h.userData; h.position.set(cam.position.x, cam.position.y - 44 + 0.32 * (-u.z) * 0.32, u.z);
       h.material.map.offset.x = (camX / W) * u.par; h.visible = h.visible !== false && !(far && false); });
   }
@@ -1124,7 +1143,7 @@ if (R) {
       const w = new THREE.Vector3().setFromMatrixPosition(kib.matrixWorld), v = bendJS(w.x, w.y, w.z).project(cam), r = cv.getBoundingClientRect();
       return { x: r.left + (v.x + 1) / 2 * r.width, y: r.top + (1 - v.y) / 2 * r.height - 40 };
     },
-    debug: { pan: u => { autoPan = false; camU = u; vel = 0; }, project: (x, y) => { const r = cv.getBoundingClientRect(), v = bendJS(wrapTo(x, camX), y, zOf(wrapTo(x, camX), y)).project(cam); return [r.left + (v.x + 1) / 2 * r.width, r.top + (1 - v.y) / 2 * r.height]; }, jamXY: () => [JAM_X, JAM_Y, SPRING.x, SPRING.y], walk: (x, y) => walk(x, y), tiers: () => TIERS, FADE, marks: () => marks.length, lifts: () => lifts.map(l => l.i), cloud: () => ({ ...CLOUD, mk: marks.slice(6, 9).map(m => [m.userData.x.toFixed(1), m.userData.yy.toFixed(1)]) }),
+    debug: { pan: u => { autoPan = false; camU = u; vel = 0; }, twin: o => Object.assign(TWIN_P, o), project: (x, y) => { const r = cv.getBoundingClientRect(), v = bendJS(wrapTo(x, camX), y, zOf(wrapTo(x, camX), y)).project(cam); return [r.left + (v.x + 1) / 2 * r.width, r.top + (1 - v.y) / 2 * r.height]; }, jamXY: () => [JAM_X, JAM_Y, SPRING.x, SPRING.y], walk: (x, y) => walk(x, y), tiers: () => TIERS, FADE, marks: () => marks.length, lifts: () => lifts.map(l => l.i), cloud: () => ({ ...CLOUD, mk: marks.slice(6, 9).map(m => [m.userData.x.toFixed(1), m.userData.yy.toFixed(1)]) }),
       routeImg(ci, tn) {                                 // podgląd trasy na płaskiej panoramie piętra (do sprawdzania)
         const T = TIERS.find(t => t.name === tn), P = T.pix, H = T.h + P.ov, c = document.createElement('canvas'); c.width = P.w; c.height = P.h;
         const x = c.getContext('2d'), im = x.createImageData(P.w, P.h); im.data.set(P.d); x.putImageData(im, 0, 0);
