@@ -42,11 +42,12 @@ if (R) {
   const PANO_ASP = 1493 / 640;                     // panoramy 1493×640 — piętra mają dokładnie ich proporcje (bez rozciągania)
   const meadow = ['p1a', 'p1b', 'p1c', 'p1d'].map(pn), wide = meadow.concat(meadow.map(src => ({ src, flip: true })));
   const eight = k => [0, 1, 2, 3, 4, 5, 6, 7].map(i => i % 2 ? { src: pn(k), flip: true } : pn(k));
-  // każdy rozdział to jedno szerokie piętro z 8 panoram (stare a–d + nowe e–h) — tak jak na sklejonej mapie
+  // każdy rozdział to jedno szerokie piętro z 8 panoram; panoramy z dróżką (e–h) leżą na zmianę na lewej i prawej połowie,
+  // więc trasa przez kolejne rozdziały cały czas idzie w prawo (rozdział 1: x 0–64, 2: 64–128, 3: znowu 0–64 piętro wyżej)
   const TIERS = [
-    ['B', wide], ['Ł0', eight('l0')], ['P1', ['p1a', 'p1b', 'p1c', 'p1d', 'p1e', 'p1f', 'p1g', 'p1h'].map(pn)],
+    ['B', wide], ['Ł0', eight('l0')], ['P1', ['p1e', 'p1f', 'p1g', 'p1h', 'p1a', 'p1b', 'p1c', 'p1d'].map(pn)],
     ['Ł1', eight('l1')], ['P2', ['p2a', 'p2b', 'p2c', 'p2d', 'p2e', 'p2f', 'p2g', 'p2h'].map(pn)],
-    ['Ł2', eight('l2')], ['P3', ['p3a', 'p3b', 'p3c', 'p3e', 'p3f', 'p3g', 'p3h'].map(pn).concat([{ src: pn('p3b'), flip: true }])],
+    ['Ł2', eight('l2')], ['P3', ['p3e', 'p3f', 'p3g', 'p3h', 'p3a', 'p3b', 'p3c'].map(pn).concat([{ src: pn('p3b'), flip: true }])],
     ['Ł3', eight('l3')], ['P4', ['p4a', 'p4b', 'p4c', 'p4a', 'p4b', 'p4c', 'p4a', 'p4b'].map(pn)],
   ].map(([name, pano]) => ({ name, pano, h: W / (PANO_ASP * pano.length) }));
   let y = -TIERS[0].h;
@@ -174,7 +175,7 @@ if (R) {
     TIERS.forEach((T, i) => panoTex(T.pano, i > 0).then(t => {
       wall(T, t, i);
       // mała kopia pikseli: po niej szukamy na obrazku ziemnych dróżek, na których staną kółka zadanek
-      const src = t.image, w = 1536, h = Math.round(src.height * w / src.width), c = document.createElement('canvas'); c.width = w; c.height = h;
+      const src = t.image; T.src = src; const w = 1536, h = Math.round(src.height * w / src.width), c = document.createElement('canvas'); c.width = w; c.height = h;
       const x = c.getContext('2d'); x.drawImage(src, 0, 0, w, h); T.pix = { d: x.getImageData(0, 0, w, h).data, w, h, ov: i > 0 ? T.h * FADE / (1 - FADE) : 0 };
     }).catch(() => {}).finally(() => { ++loaded; setLoad(loaded / TIERS.length); if (loaded === TIERS.length) { pixReady = true; if (data) layout(); } }));
     { // czapa szczytu
@@ -316,21 +317,15 @@ if (R) {
     s.renderOrder = -1; scene.add(s); return s;
   });
 
-  /* ścieżka: wznosi się po skosie, trzy pełne okrążenia góry */
-  /* trasa narysowana na sklejonej mapie (obraz 1546×796, 9 pasów pięter, od góry: szczyt … podnóże):
-     0 — rozdział 1, 1 — rozdział 2, 2 — rozdział 3, 3 — szczyt; między nimi kolejki */
-  const DRAWN = [[[686.0, 698.2], [696.0, 697.9], [706.0, 697.5], [716.0, 696.4], [726.0, 693.8], [736.0, 689.7], [746.0, 684.2], [756.0, 678.3], [766.0, 672.7], [776.0, 668.1], [786.0, 664.5], [796.0, 661.5], [806.0, 658.8], [816.0, 655.8], [826.0, 652.0], [836.0, 647.4], [846.0, 642.8], [856.0, 638.6], [866.0, 634.9], [876.0, 630.7], [886.0, 625.8], [896.0, 620.5], [906.0, 614.6], [916.0, 607.6], [926.0, 599.6], [936.0, 590.6], [946.0, 581.9], [956.0, 574.8], [966.0, 570.0], [976.0, 567.0], [986.0, 565.1], [996.0, 565.0], [1006.0, 567.0]], [[1067.0, 410.7], [1077.0, 407.2], [1087.0, 403.2], [1097.0, 399.1], [1107.0, 395.5], [1117.0, 393.0], [1127.0, 390.9], [1137.0, 387.6], [1147.0, 382.1], [1157.0, 375.6], [1167.0, 370.3], [1177.0, 367.7], [1187.0, 367.3], [1197.0, 368.4], [1207.0, 370.4], [1217.0, 373.1], [1227.0, 376.3], [1237.0, 380.0], [1247.0, 383.4], [1257.0, 386.0], [1267.0, 387.8], [1277.0, 389.9], [1287.0, 393.2], [1297.0, 397.1], [1307.0, 400.4], [1317.0, 402.1], [1327.0, 401.5], [1337.0, 399.1], [1347.0, 396.0], [1357.0, 394.0], [1367.0, 393.4]], [[1497.0, 218.9], [1487.0, 218.7], [1477.0, 219.1], [1467.0, 220.6], [1457.0, 223.6], [1447.0, 227.5], [1437.0, 231.2], [1427.0, 234.3], [1417.0, 236.5], [1407.0, 237.8], [1397.0, 238.3], [1387.0, 238.3], [1377.0, 237.6], [1367.0, 235.7], [1357.0, 232.5], [1347.0, 228.7], [1337.0, 224.5], [1327.0, 220.3], [1317.0, 216.7], [1307.0, 214.2], [1297.0, 213.0], [1287.0, 212.6], [1277.0, 212.4], [1267.0, 211.9], [1257.0, 210.7], [1247.0, 208.7], [1237.0, 205.8], [1227.0, 202.3], [1217.0, 198.6], [1207.0, 194.8], [1197.0, 191.6], [1187.0, 189.4], [1177.0, 188.2], [1167.0, 188.2], [1157.0, 189.6], [1147.0, 191.3], [1137.0, 192.2], [1127.0, 192.7], [1117.0, 194.5], [1107.0, 199.1], [1097.0, 205.4], [1087.0, 210.9], [1077.0, 213.6], [1067.0, 213.6], [1057.0, 211.8], [1047.0, 209.6], [1037.0, 207.1], [1027.0, 204.5], [1017.0, 202.2], [1007.0, 200.6], [997.0, 199.7], [987.0, 199.2], [977.0, 198.7], [967.0, 198.1], [957.0, 198.4], [947.0, 200.5], [937.0, 204.7], [927.0, 209.5], [917.0, 213.1], [907.0, 214.8], [897.0, 214.8], [887.0, 213.6], [877.0, 211.5], [867.0, 209.2], [857.0, 206.8], [847.0, 204.7], [837.0, 203.2], [827.0, 202.4], [817.0, 202.1], [807.0, 202.3], [797.0, 202.6], [787.0, 202.1], [777.0, 201.0], [767.0, 200.3], [757.0, 201.4], [747.0, 204.5], [737.0, 208.8], [727.0, 213.3], [717.0, 217.4], [707.0, 220.5], [697.0, 221.8], [687.0, 222.2], [677.0, 222.5], [667.0, 222.7], [657.0, 222.5], [647.0, 221.7], [637.0, 220.5], [627.0, 219.0], [617.0, 217.1], [607.0, 214.7], [597.0, 212.5], [587.0, 210.9]], [[396.0, 110.8], [386.0, 112.5], [376.0, 115.2], [366.0, 118.7], [356.0, 121.8], [346.0, 123.6], [336.0, 124.3], [326.0, 124.4], [316.0, 124.0], [306.0, 122.6], [296.0, 119.6], [286.0, 114.6], [276.0, 107.5], [266.0, 99.5], [256.0, 92.0], [246.0, 86.4], [236.0, 83.3], [226.0, 82.0], [216.0, 81.4], [206.0, 80.5], [196.0, 78.7], [186.0, 76.1], [176.0, 72.8], [166.0, 69.3], [156.0, 65.7], [146.0, 60.9], [136.0, 52.7], [126.0, 41.5], [116.0, 30.1]]];
-  const D2W = ([dx, dy]) => {
-    const rowH = 796 * 223 / 2085, r = Math.max(0, Math.min(8, Math.floor(dy / rowH))), T = TIERS[8 - r];
-    const ov = r === 8 ? 0 : T.h * FADE / (1 - FADE), f = (dy - r * rowH) / (rowH * (223 + 78) / 223);
-    return { x: dx * W / 1546, y: T.y0 + T.h - f * (T.h + (r === 8 ? T.h * 0.35 : ov)) };
-  };
-  const ROUTE_W = DRAWN.map(seg => seg.map(D2W));
+  /* trasy rozdziałów (świat: x w prawo dookoła góry, y w górę). Wyznaczone po namalowanych dróżkach panoram:
+     szukanie najtańszej ścieżki, która idzie ZAWSZE w prawo (kamera płynnie sunie w jedną stronę), trzyma się ziemnych
+     dróżek i trawy, a omija skały, drzewa i cienie. Rozdział 1: x 2–62, 2: 67–126, 3: 131–190 (piętro wyżej), szczyt: 195–206 (wspina się na czubek, nad zator). */
+  const ROUTE_W = [[[2,8.1],[3,7.7],[4,7.61],[5,7.76],[6,7.69],[7,7.47],[8,7.35],[9,7.46],[10,7.84],[11,8.15],[12,8.26],[13,8.25],[14,7.99],[15,7.66],[16,7.73],[17,8.79],[18,9.16],[19,8.83],[20,8.53],[21,8.5],[22,8.67],[23,8.79],[24,8.73],[25,8.59],[26,8.36],[27,8.1],[28,7.78],[29,7.13],[30,6.63],[31,6.5],[32,6.62],[33,7.81],[34,8.89],[35,8.84],[36,8.31],[37,8.03],[38,8.15],[39,8.41],[40,8.44],[41,8.1],[42,7.91],[43,7.9],[44,7.84],[45,7.54],[46,7.31],[47,7.17],[48,7.86],[49,7.97],[50,7.82],[51,7.62],[52,7.38],[53,7.25],[54,7],[55,6.2],[56,5.57],[57,5.37],[58,5.58],[59,6.63],[60,7.71],[61,7.89],[62,8]],[[67,21.7],[68,21.63],[69,21.89],[70,22.19],[71,22.28],[72,22.13],[73,21.5],[74,21.26],[75,21.06],[76,20.93],[77,21.17],[78,21.61],[79,21.71],[80,21.93],[81,22.48],[82,22.84],[83,22.68],[84,22.24],[85,21.95],[86,21.98],[87,21.95],[88,21.55],[89,21.3],[90,21.05],[91,21.01],[92,21.19],[93,21.3],[94,21.36],[95,21.75],[96,22.24],[97,22.9],[98,24.08],[99,23.97],[100,23.6],[101,23.5],[102,23.44],[103,23.16],[104,22.67],[105,21.92],[106,21.64],[107,21.56],[108,21.29],[109,20.98],[110,20.82],[111,20.5],[112,20.89],[113,21.93],[114,22.71],[115,22.74],[116,22.3],[117,21.95],[118,21.88],[119,21.61],[120,21.42],[121,21.5],[122,21.65],[123,21.87],[124,22.03],[125,21.97],[126,21.7]],[[131,36.1],[132,35.87],[133,35.89],[134,35.88],[135,35.74],[136,35.34],[137,35.01],[138,34.92],[139,34.99],[140,34.9],[141,34.76],[142,34.62],[143,34.75],[144,35.1],[145,35.56],[146,36.64],[147,36.96],[148,37.54],[149,37.99],[150,38.27],[151,37.72],[152,37.36],[153,37.3],[154,37.1],[155,36.03],[156,35.44],[157,35.23],[158,35.03],[159,34.84],[160,34.91],[161,35.75],[162,37.09],[163,37.15],[164,36.73],[165,36.66],[166,36.5],[167,36.19],[168,35.67],[169,35.4],[170,35.16],[171,34.91],[172,34.67],[173,34.39],[174,34.38],[175,34.32],[176,34.38],[177,35.24],[178,36.78],[179,37.42],[180,37.1],[181,36.92],[182,36.88],[183,36.68],[184,36.29],[185,35.83],[186,35.49],[187,35.31],[188,35.3],[189,35.22],[190,35]],[[195,47.1],[196,47.22],[197,47.55],[198,48.05],[199,48.66],[200,49.35],[201,50.05],[202,50.74],[203,51.35],[204,51.85],[205,52.18],[206,52.3]]].map(seg => seg.map(([x, y]) => ({ x, y })));
   const ALLP = ROUTE_W.flat();
   const PY0 = ROUTE_W[0][0].y, PY1 = ROUTE_W[3][ROUTE_W[3].length - 1].y;
   const pathX = yy => { let best = ALLP[0], d = 1e9; ALLP.forEach(p => { const e = Math.abs(p.y - yy); if (e < d) { d = e; best = p; } }); return best.x; };
   const SPRING = { x: ROUTE_W[3][ROUTE_W[3].length - 1].x, y: Math.min(TOP - 0.6, PY1 + 1.6) };   // źródło pod szczytem: tu zaczyna się koryto strumyka
-  const nearPath = (x, yy) => Math.abs(wrapTo(x, pathX(yy)) - pathX(yy)) < 3;
+  const nearPath = (x, yy) => ALLP.some(p => Math.abs(wrapTo(x, p.x) - p.x) < 1.6 && Math.abs(yy - p.y) < 1.3);   // ozdoby nie stają na trasie
   const yr = pts => [Math.min(...pts.map(p => p.y)), Math.max(...pts.map(p => p.y))];
   const CH_Y = [yr(ROUTE_W[0]), yr(ROUTE_W[1]), [yr(ROUTE_W[2])[0], PY1]];   // wysokości rozdziałów (z narysowanej trasy)   // łączniki między piętrami pokonujemy kolejką
 
@@ -1122,7 +1117,7 @@ if (R) {
       const w = new THREE.Vector3().setFromMatrixPosition(kib.matrixWorld), v = bendJS(w.x, w.y, w.z).project(cam), r = cv.getBoundingClientRect();
       return { x: r.left + (v.x + 1) / 2 * r.width, y: r.top + (1 - v.y) / 2 * r.height - 40 };
     },
-    debug: { pan: u => { autoPan = false; camU = u; vel = 0; }, marks: () => marks.length, lifts: () => lifts.map(l => l.i), cloud: () => ({ ...CLOUD, mk: marks.slice(6, 9).map(m => [m.userData.x.toFixed(1), m.userData.yy.toFixed(1)]) }),
+    debug: { pan: u => { autoPan = false; camU = u; vel = 0; }, walk: (x, y) => walk(x, y), tiers: () => TIERS, FADE, marks: () => marks.length, lifts: () => lifts.map(l => l.i), cloud: () => ({ ...CLOUD, mk: marks.slice(6, 9).map(m => [m.userData.x.toFixed(1), m.userData.yy.toFixed(1)]) }),
       routeImg(ci, tn) {                                 // podgląd trasy na płaskiej panoramie piętra (do sprawdzania)
         const T = TIERS.find(t => t.name === tn), P = T.pix, H = T.h + P.ov, c = document.createElement('canvas'); c.width = P.w; c.height = P.h;
         const x = c.getContext('2d'), im = x.createImageData(P.w, P.h); im.data.set(P.d); x.putImageData(im, 0, 0);
