@@ -428,8 +428,11 @@ if (R) {
   }
   /* ══ Strumyk: od źródła pod szczytem meandruje w dół zbocza. Do finału suche koryto (kamyki), źródło zatyka
      zator z głazów. Po rozbiciu zatoru tryska gorące źródło (para), a woda spływa korytem aż na sam dół. ══ */
-  const riverX = y => SPRING.x + 2.2 * Math.sin((SPRING.y - y) * 0.33) + 1.1 * Math.sin((SPRING.y - y) * 0.81 + 1.3);
-  const JAM_Y = SPRING.y - 3.2, JAM_X = riverX(SPRING.y - 3.2);   // zator stoi niżej, na korycie — od niego koryto biegnie w dół; na czubku jest jezioro
+  const riverX0 = y => SPRING.x + 2.2 * Math.sin((SPRING.y - y) * 0.33) + 1.1 * Math.sin((SPRING.y - y) * 0.81 + 1.3);
+  // zator stoi na namalowanej kupie głazów na czubku (trochę w lewo i wyżej od dawnego miejsca);
+  // koryto zaczyna się przy nim i po kilku jednostkach w dół wraca na swój dawny bieg
+  const JAM_Y = SPRING.y - 2.2, JAM_DX = -4.8, JAM_X = riverX0(JAM_Y) + JAM_DX;
+  const riverX = y => { const t = Math.max(0, Math.min(1, (JAM_Y - y) / 6)), k = 1 - t * t * (3 - 2 * t); return riverX0(y) + JAM_DX * k; };
   function stripTex(kind) {
     const c = document.createElement('canvas'); c.width = 128; c.height = 512; const x = c.getContext('2d');
     const edge = x.createLinearGradient(0, 0, 128, 0);
@@ -492,8 +495,8 @@ if (R) {
         x.fillStyle = 'rgba(120,150,80,0.55)'; x.beginPath(); x.ellipse(sx - r * 0.2, sy - r * 0.75, r * 0.45, r * 0.16, 0, 0, 7); x.fill(); });   // mech na czubkach
       const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
     const jm = new THREE.Sprite(new THREE.SpriteMaterial({ map: jamTex(), transparent: true, alphaTest: 0.05 }));
-    jm.center.set(0.5, 0.1); jm.scale.set(3.2, 3.2 * 300 / 512, 1); jm.renderOrder = 26; M.add(jm); river.jam = jm;
-    L.load(A + 'spr/zator-glazy.webp', t => { t.colorSpace = THREE.SRGBColorSpace; jm.material.map = t; jm.material.needsUpdate = true; jm.scale.set(4.4, 4.4 * t.image.height / t.image.width, 1); }, undefined, () => {});
+    jm.center.set(0.5, 0.1); jm.scale.set(2.4, 2.4 * 300 / 512, 1); jm.renderOrder = 26; M.add(jm); river.jam = jm;
+    L.load(A + 'spr/zator-glazy.webp', t => { t.colorSpace = THREE.SRGBColorSpace; jm.material.map = t; jm.material.needsUpdate = true; jm.scale.set(2.6, 2.6 * t.image.height / t.image.width, 1); }, undefined, () => {});   // mniejszy niż dawniej
     // para gorącego źródła
     for (let i = 0; i < 10; i++) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: puffT, transparent: true, depthWrite: false, opacity: 0 })); sp.renderOrder = 34; sp.visible = false; M.add(sp); river.steam.push({ sp, ph: i / 10 }); }
   }
@@ -1117,7 +1120,7 @@ if (R) {
       const w = new THREE.Vector3().setFromMatrixPosition(kib.matrixWorld), v = bendJS(w.x, w.y, w.z).project(cam), r = cv.getBoundingClientRect();
       return { x: r.left + (v.x + 1) / 2 * r.width, y: r.top + (1 - v.y) / 2 * r.height - 40 };
     },
-    debug: { pan: u => { autoPan = false; camU = u; vel = 0; }, walk: (x, y) => walk(x, y), tiers: () => TIERS, FADE, marks: () => marks.length, lifts: () => lifts.map(l => l.i), cloud: () => ({ ...CLOUD, mk: marks.slice(6, 9).map(m => [m.userData.x.toFixed(1), m.userData.yy.toFixed(1)]) }),
+    debug: { pan: u => { autoPan = false; camU = u; vel = 0; }, project: (x, y) => { const r = cv.getBoundingClientRect(), v = bendJS(wrapTo(x, camX), y, zOf(wrapTo(x, camX), y)).project(cam); return [r.left + (v.x + 1) / 2 * r.width, r.top + (1 - v.y) / 2 * r.height]; }, jamXY: () => [JAM_X, JAM_Y, SPRING.x, SPRING.y], walk: (x, y) => walk(x, y), tiers: () => TIERS, FADE, marks: () => marks.length, lifts: () => lifts.map(l => l.i), cloud: () => ({ ...CLOUD, mk: marks.slice(6, 9).map(m => [m.userData.x.toFixed(1), m.userData.yy.toFixed(1)]) }),
       routeImg(ci, tn) {                                 // podgląd trasy na płaskiej panoramie piętra (do sprawdzania)
         const T = TIERS.find(t => t.name === tn), P = T.pix, H = T.h + P.ov, c = document.createElement('canvas'); c.width = P.w; c.height = P.h;
         const x = c.getContext('2d'), im = x.createImageData(P.w, P.h); im.data.set(P.d); x.putImageData(im, 0, 0);
