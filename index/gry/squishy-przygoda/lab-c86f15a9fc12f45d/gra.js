@@ -606,6 +606,7 @@ document.addEventListener('keydown', e => {
 
 /* Wejście z dowolnego źródła: klik, klawiatura komputera, mikrofon. */
 function press(n, src, set) {
+  if (G) G.lastAct = performance.now();                    // dla podpowiedzi po 7 s bezczynności (wersja testowa)
   if (!G || G.done || G.paused) return;
   if (src !== 'mic' && kbdNotes.includes(n)) { flashKey(n, 'down'); SqAudio.note(n, 1.6); }
   if (G.kind === 'fly') { if (n) flyPress(n, src); }
