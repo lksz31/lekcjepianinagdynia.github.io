@@ -256,7 +256,8 @@ img{user-select:none;-webkit-user-drag:none;}
 /* woda wraca: tło z wodą odsłaniane maską od źródła, piana na czole, kwiatki z suchych w żywe */
 .fin-wet{position:absolute;inset:0;background-size:cover;background-position:center 70%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-image:linear-gradient(transparent,transparent);mask-image:linear-gradient(transparent,transparent);pointer-events:none;}
 .fin-foam-in{position:absolute;pointer-events:none;transition:opacity .6s;}
-.fin-foam-in img{position:absolute;left:0;bottom:0;width:100%;height:auto;transition:opacity .12s linear;filter:drop-shadow(0 0 6px rgba(255,255,255,.8));}
+.fin-foam-in{-webkit-mask-image:radial-gradient(ellipse 50% 60% at 50% 50%,#000 60%,transparent 100%);mask-image:radial-gradient(ellipse 50% 60% at 50% 50%,#000 60%,transparent 100%);}
+.fin-foam-in img{position:absolute;left:0;bottom:0;width:100%;height:100%;object-fit:fill;transition:opacity .12s linear;filter:drop-shadow(0 0 6px rgba(255,255,255,.8));}
 .fin-flowers{position:absolute;inset:0;pointer-events:none;}
 .fin-fl{position:absolute;transform:translate(-50%,-88%);}
 .fin-fl i{position:absolute;inset:0;background:url('gora/spr/kwiatki.webp') 0 0/900% 200% no-repeat;transform-origin:50% 100%;transition:opacity .7s,transform .7s cubic-bezier(.3,1.6,.5,1);}
@@ -294,7 +295,7 @@ img{user-select:none;-webkit-user-drag:none;}
 .fin-ani{position:absolute;left:var(--x);bottom:4%;width:min(19%,190px);aspect-ratio:1;transform:translate(calc(-50% + var(--off)),0);transition:transform 1.6s cubic-bezier(.3,.8,.4,1) var(--d);pointer-events:auto;cursor:pointer;}
 .fin-scene.gather .fin-ani{transform:translate(-50%,0);}
 .fin-ani img{width:100%;height:100%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 6px 6px rgba(0,0,0,.18));}
-.fin-ani b{position:absolute;right:4%;top:0;width:1.5em;height:1.5em;border-radius:50%;color:#fff;font:900 .8rem Nunito,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 4px rgba(0,0,0,.2);}
+.fin-ani b{display:none!important;position:absolute;right:4%;top:0;width:1.5em;height:1.5em;border-radius:50%;color:#fff;font:900 .8rem Nunito,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 4px rgba(0,0,0,.2);}
 .fin-ani.hop{animation:finHop .5s ease-out;}
 @keyframes finHop{0%,100%{translate:0 0}40%{translate:0 -16%}}
 .fin-fx{position:absolute;inset:0;pointer-events:none;}
@@ -852,8 +853,11 @@ h1.logo img{height:clamp(34px,6vw,54px);width:auto;display:block;filter:drop-sha
 .dl-balloon{position:absolute;left:50%;top:44%;width:150px;height:150px;transform:translateX(-50%);}
 .dl-balloon i{position:absolute;left:50%;bottom:0;width:calc(30px + 120px * var(--f,0));height:calc(36px + 130px * var(--f,0));transform:translateX(-50%);border-radius:50% 50% 46% 46%;background:radial-gradient(circle at 35% 30%,#ffd1e8,#ff7eb6 60%,#e0558f);transition:width 0.05s,height 0.05s;}
 .dl-balloon:not(.long) i{background:radial-gradient(circle at 35% 30%,#d9ffd1,#6fd36f 60%,#3fa64a);}
-.dl-balloon .dl-mark{position:absolute;left:50%;bottom:0;width:150px;height:166px;transform:translateX(-50%);border:3px dashed rgba(30,58,138,0.25);border-radius:50% 50% 46% 46%;}
-.dl-balloon:not(.long) .dl-mark{width:90px;height:101px;}
+.dl-balloon i{z-index:2;}
+.dl-balloon .dl-mark{position:absolute;left:50%;bottom:0;transform:translateX(-50%);border-radius:50% 50% 46% 46%;z-index:1;}
+.dl-balloon .dl-mark.hi{width:calc(30px + 120px * var(--b,1));height:calc(36px + 130px * var(--b,1));background:rgba(74,190,110,0.16);border:3px dashed rgba(46,150,80,0.55);}
+.dl-balloon .dl-mark.lo{width:calc(30px + 120px * var(--a,0.5));height:calc(36px + 130px * var(--a,0.5));border:3px dashed rgba(46,150,80,0.55);background:rgba(255,255,255,0.35);}
+.dl-balloon.inzone i{box-shadow:0 0 0 4px rgba(74,190,110,0.55),0 0 18px rgba(74,190,110,0.6);}
 .dl-balloon.popok i{animation:blOk 0.6s;}
 .dl-balloon.popbad i{animation:shake 0.4s;}
 @keyframes blOk{50%{transform:translateX(-50%) scale(1.25)}100%{transform:translateX(-50%) scale(0);opacity:0}}
@@ -958,8 +962,8 @@ h1.logo img{height:clamp(34px,6vw,54px);width:auto;display:block;filter:drop-sha
 <script src="lab-c86f15a9fc12f45d/dane.js?v=202612212230"></script>
 <script src="lab-c86f15a9fc12f45d/dzwiek.js?v=202612212230"></script>
 <script src="lab-c86f15a9fc12f45d/harmonia.js?v=202612212230"></script>
-<script src="lab-c86f15a9fc12f45d/gra.js?v=202612212230"></script>
-<script src="lab-c86f15a9fc12f45d/minigry.js?v=202612212230"></script>
-<script src="lab-c86f15a9fc12f45d/lab.js?v=202612212230"></script>
+<script src="lab-c86f15a9fc12f45d/gra.js?v=202612212310"></script>
+<script src="lab-c86f15a9fc12f45d/minigry.js?v=202612212350"></script>
+<script src="lab-c86f15a9fc12f45d/lab.js?v=202612212300"></script>
 </body>
 </html>
