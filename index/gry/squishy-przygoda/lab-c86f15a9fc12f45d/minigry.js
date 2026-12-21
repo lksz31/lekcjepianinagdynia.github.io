@@ -59,7 +59,7 @@ const MG = (() => {
      Zwierzątko po drugiej stronie stołu odbija piłeczkę w jego kolorze.
      Trzeba nacisnąć jego klawisz, gdy piłeczka dolatuje do paletki (zamyka się kółko). */
   function startPong(s) {
-    stage.innerHTML = '<div class="mg-scene pong-scene"><div class="pong-table" id="pTable"><img src="ui/stol.webp" alt=""></div>' +
+    stage.innerHTML = '<div class="mg-scene pong-scene"><div class="pong-table" id="pTable"><img src="lab-c86f15a9fc12f45d/stol.webp" alt=""></div>' +
       '<div class="pong-opp" id="pOpp"></div><div class="pong-pad" id="pPad"><i></i></div><div class="pong-ring" id="pRing"></div>' +
       '<div class="pong-shadow" id="pSh"></div><div class="pong-ball" id="pBall"></div><div class="mg-score" id="pScore"></div></div>';
     const total = [15, 18, 20][s.ch] || 15;
@@ -72,10 +72,16 @@ const MG = (() => {
   function pongLayout() {
     const t = $('#pTable'); if (!t) return;
     const g = geo();
-    let h = g.H * 0.61 / 0.83, w = h * 900 / 473;
-    if (w > g.W * 0.92) { w = g.W * 0.92; h = w * 473 / 900; }          // cały stół zawsze widoczny, z marginesem po bokach
+    // nowy stół (924×584, z nogami i całą siatką): daleki brzeg na 0,7%, linia przy nas na 70,7% wysokości obrazka
+    const NEAR = 0.707, FAR = 0.007, AR = 924 / 584;
+    let h = g.H * 0.6 / (NEAR - FAR), w = h * AR;
+    if (w > g.W * 0.92) { w = g.W * 0.92; h = w / AR; }          // cały stół zawsze widoczny, z marginesem po bokach
     if (t._w === g.W && t._h === g.H) return; t._w = g.W; t._h = g.H;
-    t.style.width = w + 'px'; t.style.height = h + 'px'; t.style.top = (g.H * 0.8 - 0.83 * h) + 'px';
+    const top = g.H * 0.8 - NEAR * h;
+    t.style.width = w + 'px'; t.style.height = h + 'px'; t.style.top = top + 'px';
+    // na wąskim ekranie stół jest niższy: przeciwnik staje przy dalekim brzegu, a piłka startuje stamtąd
+    G.pFar = Math.max(g.H * 0.2, top + (FAR + 0.06) * h);
+    const o = $('#pOpp'); if (o) o.style.top = Math.max(4, G.pFar - o.offsetHeight * 0.95) + 'px';
   }
   window.addEventListener('resize', () => { if (G && G.kind === 'pong') pongLayout(); });
   function pongScore() { $('#pScore').innerHTML = '🏓 <b>' + G.hits + '</b> / ' + G.total; prog((G.served - (G.ball && G.ball.state === 'in' ? 1 : 0)) / G.total); }
@@ -102,7 +108,7 @@ const MG = (() => {
   }
   function pongPos(u, g, side, back) {
     // u: 0 = u przeciwnika, 1 = przy naszej paletce; odbicie od stołu w u = 0.55
-    const cx = g.W / 2, yTop = g.H * 0.2, yBot = g.H * 0.8;
+    const cx = g.W / 2, yTop = G.pFar || g.H * 0.2, yBot = g.H * 0.8;
     const x = cx + side * g.W * (1 - u) * 0.6;
     const y0 = yTop + (yBot - yTop) * u;
     const a = u < 0.55 ? u / 0.55 : (u - 0.55) / 0.45;
@@ -1436,9 +1442,10 @@ const MG = (() => {
     wet.src = 'ui/final/tlo-szczyt-woda.webp';
     const foam = new Image(); foam.onload = () => { G.foam = foam.src; }; foam.src = 'ui/final/piana.webp';
     const box = $('#finFl'); if (!box) return;
-    FIN_FLOWERS.forEach(([u, side], i) => {                       // para: suchy i żywy kwiatek; bez obu obrazków kwiatek znika
-      const k = i % 3 + 1, d = document.createElement('div'); d.className = 'fin-fl'; d.dataset.u = u; d.dataset.side = side;
-      d.innerHTML = '<img class="s" src="ui/final/kwiat-suchy-' + k + '.webp" alt="" onerror="this.parentNode.remove()"><img class="z" src="ui/final/kwiat-zywy-' + k + '.webp" alt="" onerror="this.parentNode.remove()">';
+    FIN_FLOWERS.forEach(([u, side], i) => {                       // para: zwiędnięty i żywy kwiatek
+      // arkusz z mapy gora/spr/kwiatki.webp: 9 kwiatków, górny wiersz żywe, dolny zwiędnięte
+      const k = (i * 4 + 1) % 9, pos = (k / 8 * 100).toFixed(3) + '% ', d = document.createElement('div'); d.className = 'fin-fl'; d.dataset.u = u; d.dataset.side = side;
+      d.innerHTML = '<i class="s" style="background-position:' + pos + '100%"></i><i class="z" style="background-position:' + pos + '0%"></i>';
       box.appendChild(d);
     });
     finPlaceFlowers();
