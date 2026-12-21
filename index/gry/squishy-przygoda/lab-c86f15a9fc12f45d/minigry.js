@@ -1379,6 +1379,12 @@ const MG = (() => {
     finCap('Szczyt góry. Przed nami wielki zator z głazów…'); S.classList.add('gather');
     N.forEach((n, i) => setTimeout(() => finSing(n, 'skacze', 900), 200 + i * 180));
     await fWait(3400);
+    // 1b. góra jęczy: kamienie przesuwają się pod naporem wody, która chce się wydostać — dźwięki się kłócą (dysonans)
+    const grind = () => { const j = $('#finJam'); if (j) { j.classList.remove('grind'); void j.offsetWidth; j.classList.add('grind'); } FSX.groan(); finSmoke(3); };
+    finCap('<i>Nagle… góra zajęczała.</i>'); grind(); allPose('zdziwiony'); await fWait(2600);
+    finSay('G', 'To kamienie! Przesuwają się… pod nimi jest woda i chce się wydostać!', 3000); await fWait(1700); grind(); await fWait(1500);
+    finSay('E', 'Słyszycie? Te dźwięki się kłócą — aż zgrzyta w uszach!', 2800); await fWait(3000);
+    finCap('<i>Woda naciska, głazy zgrzytają — a każdy zgrzyt to dysonans.</i>'); grind(); await fWait(2800); allPose('stoi'); finCap('');
     // 2. przybliżenie: Czesio patrzy na głazy
     finZoom('C', 1.9); finCap(''); await fWait(900);
     finSay('C', 'Ojej… Jak my ruszymy te głazy? Są ogromne!', 2600); finPose(finAni('C').querySelector('img'), 'C', 'zdziwiony'); await fWait(2800);
@@ -1546,6 +1552,13 @@ const MG = (() => {
       stream(dur) { const c = ctx(); if (!c) return; const t = c.currentTime;               // szum strumienia + krople
         burst(c, t, dur + 1, 'lowpass', 1300, 700, 0.5, 0.16, 0.6);
         for (let i = 0; i < 14; i++) { const d = Math.random() * dur, f = 700 + Math.random() * 900; tone(c, t + d, 0.12, 'sine', f, f * 0.45, 0.07 + Math.random() * 0.05); } },
+      groan() { const c = ctx(); if (!c) return; const t = c.currentTime;           // jęk góry: dwie pary dźwięków o pół tonu (dysonans) + zgrzyt kamieni
+        const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 650; const g = c.createGain();
+        g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.2, t + 0.5); g.gain.setValueAtTime(0.2, t + 1.7); g.gain.exponentialRampToValueAtTime(0.0001, t + 2.8); lp.connect(g); g.connect(c.destination);
+        [[146.8, 0], [155.6, 0.12], [220, 0.55], [233.1, 0.7]].forEach(([f, d]) => { const o = c.createOscillator(); o.type = 'sawtooth'; o.frequency.setValueAtTime(f, t + d); o.frequency.linearRampToValueAtTime(f * 0.985, t + 2.6);
+          const og = c.createGain(); og.gain.value = 0.22; o.connect(og); og.connect(lp); o.start(t + d); o.stop(t + 2.9); });
+        burst(c, t + 0.2, 2.2, 'bandpass', 320, 210, 4, 0.12, 0.6);                    // zgrzyt przesuwanych głazów
+        for (let i = 0; i < 5; i++) burst(c, t + 0.3 + i * 0.42 + Math.random() * 0.1, 0.12, 'bandpass', 500 + Math.random() * 400, 0, 3, 0.1); },   // trzaski
       bloom(i) { const c = ctx(); if (!c) return; const t = c.currentTime + Math.random() * 0.05;   // zakwitnięcie: delikatne „plim” w skali C-dur
         const f = [523.3, 587.3, 659.3, 784, 880, 1046.5][i % 6]; tone(c, t, 0.35, 'sine', f, f, 0.05); tone(c, t, 0.25, 'sine', f * 2, f * 2, 0.02); },
     };
