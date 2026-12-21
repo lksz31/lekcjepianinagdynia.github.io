@@ -36,6 +36,21 @@ const SqLab = (() => {
     return { ex, toks: parseEx(ex).flat(2).map(t => ({ n: t.notes[0], long: t.long })).filter(t => ORD.includes(t.n)) };
   };
   const pop = (x, y, text, cls) => MG.tools.popText(x, y, text, cls);
+  /* bez podpowiedzi na klawiszach — dopiero gdy przez 7 s nikt nic nie zagra, świeci klawisz, na który czeka gra */
+  const IDLE_MS = 7000, EXPECT = {
+    echo: g => g.listen ? g.seq[g.pos] : null,
+    ogrod: g => !g.busy ? g.seq[g.pos] : null,
+    pociag: g => !g.busy && g.rounds[g.round] ? g.rounds[g.round][g.pos] : null,
+    dlugie: g => !g.hold && !g.lock && g.seq[g.pos] ? g.seq[g.pos].n : null,
+  };
+  setInterval(() => {
+    const g = G; if (!g || g.done || g.paused || ovOpen || !EXPECT[g.kind]) return;
+    const n = EXPECT[g.kind](g), now = performance.now();
+    if (!n) { g.lastAct = now; return; }
+    if (now - (g.lastAct || now) > IDLE_MS) { hintKey(n); g.lastAct = now; }
+  }, 400);
+  document.addEventListener('pointerdown', () => { if (G) G.lastAct = performance.now(); }, true);
+  document.addEventListener('keydown', () => { if (G) G.lastAct = performance.now(); }, true);
 
   /* ═════════ 1. ECHO W GROCIE ═════════ */
   MG.add('echo', 'echo', {
@@ -78,8 +93,8 @@ const SqLab = (() => {
     g.listen = false; g.pos = 0; $('#ecM').textContent = 'Posłuchaj…';
     const im = $('#ecS img'); if (im) im.src = poseImg(g.singer, 'spiewa');
     const dots = [...document.querySelectorAll('#ecD i')]; dots.forEach(d => d.className = '');
-    g.seq.forEach((n, i) => later(g, i * 650, () => { sing(n, 0.6); dots[i].className = 'on'; if (g.st.ch === 0) hintKey(n); }));
-    later(g, g.seq.length * 650 + 250, () => { dots.forEach(d => d.className = ''); g.listen = true; $('#ecM').textContent = 'Teraz ty — powtórz!'; if (im) im.src = poseImg(g.singer, 'stoi'); });
+    g.seq.forEach((n, i) => later(g, i * 650, () => { sing(n, 0.6); dots[i].className = 'on'; }));
+    later(g, g.seq.length * 650 + 250, () => { dots.forEach(d => d.className = ''); g.listen = true; g.lastAct = performance.now(); $('#ecM').textContent = 'Teraz ty — powtórz!'; if (im) im.src = poseImg(g.singer, 'stoi'); });
   }
 
   /* ═════════ 2. KTO MIESZKA WYŻEJ? ═════════ */
@@ -174,7 +189,7 @@ const SqLab = (() => {
     press(n, src) {
       const g = G; if (g.busy || deaf(src)) return;
       const bed = document.querySelectorAll('.og-bed')[g.pos];
-      if (n !== g.seq[g.pos]) { g.miss++; SqAudio.oops(); const c = $('#ogC'); c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake'); hintKey(g.seq[g.pos]); return; }
+      if (n !== g.seq[g.pos]) { g.miss++; SqAudio.oops(); const c = $('#ogC'); c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake'); return; }
       bed.classList.add('bloom'); bed.querySelector('.og-flower').textContent = pick(['🌷', '🌸', '🌼', '🌻', '🌺', '💐']);
       g.pos++; ogrodScore();
       if (g.pos >= g.seq.length) {
@@ -214,7 +229,7 @@ const SqLab = (() => {
     if (g.busy || !alive(g)) return;
     const seq = g.rounds[g.round], w = document.querySelector('.pc-wagon[data-n="' + n + '"]:not(.on)');
     if (src === 'tap') SqAudio.note(n, 0.7);
-    if (n !== seq[g.pos] || !w) { g.miss++; SqAudio.oops(); if (w) { w.classList.remove('shake'); void w.offsetWidth; w.classList.add('shake'); } hintKey(seq[g.pos]); return; }
+    if (n !== seq[g.pos] || !w) { g.miss++; SqAudio.oops(); if (w) { w.classList.remove('shake'); void w.offsetWidth; w.classList.add('shake'); } return; }
     w.classList.add('on'); $('#pcT').appendChild(w); g.pos++; g.done2++; pcScore();
     if (g.pos >= seq.length) {
       g.busy = true; $('#pcM').textContent = 'Wszyscy na pokładzie! Ruszamy! 🎶';
@@ -238,7 +253,7 @@ const SqLab = (() => {
     press(n, src) {
       const g = G; if (g.hold || g.lock || deaf(src)) return;
       const q = g.seq[g.pos]; if (!q) return;
-      if (n !== q.n) { SqAudio.oops(); hintKey(q.n); $('#dlM').textContent = 'To nie ' + ch(n).name + '! Teraz gra ' + ch(q.n).name + '.'; return; }
+      if (n !== q.n) { SqAudio.oops(); $('#dlM').textContent = 'To nie ' + ch(n).name + '! Spróbuj jeszcze raz.'; return; }
       g.hold = { n, src, t0: G.t, quietSince: 0 };
     },
   });

@@ -241,16 +241,16 @@ const MG = (() => {
     ropeTexC = c; return c;
   }
   /* sznurek wzdłuż krzywej: krótkie odcinki tekstury obrócone wzdłuż linii */
-  function paintRope(cv, W, H, p0, pc, p1, w, on) {
+  function paintRope(cv, W, H, p0, pc, p1, w, on, Pf) {
     const dpr = Math.min(2, window.devicePixelRatio || 1);
     if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
     const x = cv.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, W, H);
     if (!on) return;
     const tex = ropeTex(), N = 64, k = 24 / w;           // k: pikseli tekstury na piksel ekranu
-    const P = t => [(1 - t) * (1 - t) * p0[0] + 2 * t * (1 - t) * pc[0] + t * t * p1[0], (1 - t) * (1 - t) * p0[1] + 2 * t * (1 - t) * pc[1] + t * t * p1[1]];
+    const P = Pf || (t => [(1 - t) * (1 - t) * p0[0] + 2 * t * (1 - t) * pc[0] + t * t * p1[0], (1 - t) * (1 - t) * p0[1] + 2 * t * (1 - t) * pc[1] + t * t * p1[1]]);
     // miękki cień pod sznurkiem
-    x.strokeStyle = 'rgba(90,40,10,0.18)'; x.lineWidth = w + 2; x.lineCap = 'round';
-    x.beginPath(); x.moveTo(p0[0], p0[1] + 1.5); x.quadraticCurveTo(pc[0], pc[1] + 1.5, p1[0], p1[1] + 1.5); x.stroke();
+    x.strokeStyle = 'rgba(90,40,10,0.18)'; x.lineWidth = w + 2; x.lineCap = 'round'; x.lineJoin = 'round';
+    x.beginPath(); for (let i = 0; i <= N; i++) { const q = P(i / N); if (i) x.lineTo(q[0], q[1] + 1.5); else x.moveTo(q[0], q[1] + 1.5); } x.stroke();
     let dist = 0, a = P(0);
     for (let i = 1; i <= N; i++) {
       const b = P(i / N), dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy);
@@ -309,16 +309,20 @@ const MG = (() => {
     const pawR = [R.left - stR.left + R.width * 0.3, R.top - stR.top + R.height * 0.58];
     const aL = placeHandle($('#hL'), pawL, 1, hs, G.phi), aR = placeHandle($('#hR'), pawR, -1, hs, G.phi);
     const ground = K.bottom - stR.top + 4, top = K.top - stR.top - K.height * 0.25;
-    if (ropeImg.complete && ropeImg.naturalWidth) return drawRopeSprite(g, aL, aR, ground, top);
-    const hy = (aL[1] + aR[1]) / 2, c = Math.cos(G.phi);
-    // φ = 0: skakanka leży na ziemi ZA skaczącym; rośnie w górę za plecami, nad głową (π)
-    // i opada PRZED nim, aż uderzy o ziemię (2π) — wtedy trzeba skoczyć
-    const mid = c > 0 ? hy + c * (ground - hy) : hy + c * (hy - top);
-    const pc = [(aL[0] + aR[0]) / 2, 2 * mid - hy];
-    const sn = Math.sin(G.phi), inFront = sn < -0.02;
+    // skakanka kręci się po KOLE wokół osi między łapkami (widok z przodu): środek sznurka ma wysokość hy + R·cos φ.
+    // φ = 0: na ziemi ZA skaczącym; za plecami w górę, nad głową (π), PRZED nim w dół i uderzenie o ziemię (2π) — wtedy skok.
+    // Przy ziemi sznurek nie schodzi niżej: kładzie się płasko (dłuższy płaski odcinek), więc nie zawija się pod postacią.
+    const hy = (aL[1] + aR[1]) / 2, c = Math.cos(G.phi), sn = Math.sin(G.phi), inFront = sn < -0.02;
+    const RR = Math.max(ground - hy, hy - top) * 1.04, raw = hy + RR * c, apex = Math.min(raw, ground);
+    const flat = Math.max(0, Math.min(1, (raw - ground) / (RR * 0.25)));        // 0…1: jak bardzo sznurek leży na ziemi
+    const len = aR[0] - aL[0], d = len * (0.2 + 0.22 * flat);                   // kształt łuku: okrągły w powietrzu, płaski na ziemi
+    const yc = (4 * apex - hy) / 3;                                              // punkt kontrolny tak, by środek krzywej był w apex
+    const c1 = [aL[0] + d, yc + (aL[1] - hy)], c2 = [aR[0] - d, yc + (aR[1] - hy)];
+    const Pf = t => { const u = 1 - t; return [u * u * u * aL[0] + 3 * u * u * t * c1[0] + 3 * u * t * t * c2[0] + t * t * t * aR[0],
+      Math.min(ground, u * u * u * aL[1] + 3 * u * u * t * c1[1] + 3 * u * t * t * c2[1] + t * t * t * aR[1])]; };
     const w = Math.max(5, Math.min(12, g.H * 0.012));
-    paintRope($('#rBack'), g.W, g.H, aL, pc, aR, w * 0.9, !inFront);
-    paintRope($('#rFront'), g.W, g.H, aL, pc, aR, w * (1 + 0.45 * Math.max(0, -sn)), inFront);
+    paintRope($('#rBack'), g.W, g.H, aL, null, aR, w * (0.9 - 0.15 * Math.max(0, sn)), !inFront, Pf);   // za skaczącym: cieńszy (dalej)
+    paintRope($('#rFront'), g.W, g.H, aL, null, aR, w * (1 + 0.45 * Math.max(0, -sn)), inFront, Pf);
   }
   function jumpKey() { return G.notes[G.jumper % G.notes.length]; }
   /* skakanka kładzie się na ziemi; odliczanie, a na „Hop!” rusza (najpierw wolniej) */
@@ -1269,16 +1273,17 @@ const MG = (() => {
   function startFinale(s) {
     const notes = G.notes.slice();
     stage.innerHTML = '<div class="mg-scene fin-scene" id="finS"><div class="fin-cam" id="finCam"><div class="fin-bg"></div>' +
-      '<div class="fin-bed"></div><div class="fin-water" id="finWater"></div>' +
+      '<div class="fin-wet" id="finWet"></div><div class="fin-flowers" id="finFl"></div><div class="fin-foam" id="finFoam"></div>' +
       '<div class="fin-jam" id="finJam"><img src="gora/spr/zator-glazy.webp?v=2" alt=""><canvas id="finCr" width="380" height="245"></canvas></div>' +
       '<div class="fin-fount" id="finFount"><i></i><i></i><i></i></div>' +
-      '<div class="fin-anis" id="finA">' + notes.map((n, i) => '<div class="fin-ani" data-n="' + n + '" style="--x:' + (7 + i * (86 / Math.max(1, notes.length - 1))) + '%;--d:' + (i * 0.18) + 's;--off:' + (i < notes.length / 2 ? '-70vw' : '70vw') + '"><img src="' + poseImg(n, 'stoi') + '" alt=""><b style="background:' + ch(n).color + '">' + n + '</b></div>').join('') + '</div>' +
+      '<div class="fin-anis" id="finA">' + notes.map((n, i) => '<div class="fin-ani" data-n="' + n + '" style="--x:' + (16 + i * (68 / Math.max(1, notes.length - 1))) + '%;--d:' + (i * 0.18) + 's;--off:' + (i < notes.length / 2 ? '-70vw' : '70vw') + '"><img src="' + poseImg(n, 'stoi') + '" alt=""><b style="background:' + ch(n).color + '">' + n + '</b></div>').join('') + '</div>' +
       '<div class="fin-fx" id="finFx"></div></div>' +
       '<div class="fin-seq" id="finSeq" hidden></div><div class="fin-cap" id="finCap"></div><div class="fin-big" id="finBig"></div>' +
       '<button class="fin-skip" id="finSkip">Pomiń ▶▶</button><div class="mg-score" id="finScore" hidden></div></div>';
     Object.assign(G, { kind: 'finale', notes, line: 0, tok: 0, got: new Set(), err: 0, crack: 0, playing: false, skip: false });
     { const t = new Image(); t.onload = () => { const b = $('#finS .fin-bg'); if (b) { b.style.backgroundImage = 'url(' + t.src + ')'; $('#finS').classList.add('has-bg'); } }; t.src = 'ui/final/tlo-szczyt.webp'; }
     { const t = new Image(); t.onload = () => { const S = $('#finS'); if (S) S.classList.add('has-fount'); }; t.src = 'ui/final/fontanna.webp'; }
+    finWaterInit();
     [1, 2, 3].forEach(i => { const t = new Image(); t.src = 'ui/final/zator-' + i + '.webp'; });   // wczytane z góry — podmiana bez mrugnięcia
     qa('#finA .fin-ani').forEach(a => a.addEventListener('pointerdown', e => { e.preventDefault(); if (G.playing) finalePress(a.dataset.n, 'tap'); }));
     $('#finSkip').onclick = () => { G.skip = true; $('#finSkip').hidden = true; qa('#bubbles .bub[data-for="fin"]').forEach(b => b.remove()); };
@@ -1376,12 +1381,18 @@ const MG = (() => {
     const q = $('#finSeq'); if (!q) return;
     if (G.line >= FIN_LINES.length) { q.hidden = true; prog(1); return; }
     q.hidden = false;
-    q.innerHTML = '<span class="fs-l">' + (G.line + 1) + '/6</span>' + FIN_LINES[G.line].map((t, i) => '<span class="fs-t' + (i < G.tok ? ' done' : i === G.tok ? ' now' : '') + '">' +
-      t.split('+').map(n => '<i style="background:' + ch(n).color + '" class="' + (i === G.tok && G.got.has(n) ? 'got' : '') + '"><img src="' + ch(n).img + '" alt="">' + n + '</i>').join('') + '</span>').join('');
-    const sc = $('#finScore'); sc.hidden = false; sc.innerHTML = '💥 <b>' + G.line + '</b> / 6';
+    // linijka wygląda jak pasek w zwykłych utworkach: duże zwierzątka z literkami, bieżąca nuta świeci, akordy w żółtej ramce
+    const toks = FIN_LINES[G.line], u = Math.round(Math.max(44, Math.min(82, stage.clientWidth * 0.86 / (toks.length * 1.45), stage.clientHeight * 0.16))), so = 'CDEFGAH';
+    q.classList.add('as-strip');
+    q.innerHTML = '<div class="strip fin-strip" style="--u:' + u + 'px"><span class="lnote">Linijka ' + (G.line + 1) + ' z 6</span><div class="phrase">' + toks.map((t, i) => {
+      const ns = t.split('+').sort((a, b) => so.indexOf(a) - so.indexOf(b));
+      return '<div class="tok' + (ns.length > 1 ? ' chord' : '') + (i < G.tok ? ' done' : i === G.tok ? ' now' : '') + '" style="--i:' + i + '"><div class="fing"></div><div class="pics">' +
+        ns.map(n => '<div class="pic' + (i === G.tok && G.got.has(n) ? ' got' : '') + '" data-n="' + n + '"><img src="' + ch(n).img + '" alt="' + n + '"><span class="nl" style="background:' + ch(n).color + '">' + n + '</span></div>').join('') +
+        '</div><div class="syl"></div></div>'; }).join('') + '</div></div>';
+    const sc = $('#finScore'); sc.hidden = true;   // „Linijka x z 6” jest już na pasku
     prog(G.line / 6);
   }
-  function finPlay() { G.playing = true; G.line = 0; G.tok = 0; G.got = new Set(); finSeqDraw(); hintKey && finTok().forEach(n => hintKey(n)); }
+  function finPlay() { G.playing = true; G.line = 0; G.tok = 0; G.got = new Set(); finSeqDraw(); }   // bez podpowiedzi na klawiszach
   function finalePress(n, src) {
     if (!G.playing || !G.notes.includes(n)) return;
     flashKey && flashKey(n, 'down');
@@ -1402,15 +1413,67 @@ const MG = (() => {
       }
     }
     finSeqDraw();
-    if (G.playing && hintKey) finTok().filter(k => !G.got.has(k)).forEach(k => hintKey(k));
   }
   function finBoom() { finBoom2().catch(() => {}); }
+  /* ── woda wraca: wersja tła Z WODĄ odsłania się od źródła wzdłuż koryta (maska), na czole wody piana,
+     a suche kwiatki przy brzegach zakwitają, gdy dopłynie do nich woda. Bez obrazków ten efekt się pomija. ── */
+  // koryto na obrazku tla-szczyt (756×1344): od źródła (prawy górny koniec) w dół w lewo
+  const FIN_STREAM = [[610, 805], [540, 830], [470, 855], [400, 880], [330, 905], [275, 945], [215, 1000], [150, 1040], [80, 1070], [0, 1100]];
+  const FIN_FLOWERS = [[0.12, 1], [0.24, -1], [0.36, 1], [0.48, -1], [0.6, 1], [0.72, -1], [0.84, 1], [0.95, -1]];
+  function finGeo() {
+    const el = $('#finWet'); if (!el) return null;
+    const W = el.clientWidth, H = el.clientHeight, sc = Math.max(W / 756, H / 1344);
+    return { sc, ox: (W - 756 * sc) / 2, oy: (H - 1344 * sc) * 0.7 };
+  }
+  const finSum = (() => { const cum = [0]; for (let i = 1; i < FIN_STREAM.length; i++) cum.push(cum[i - 1] + Math.hypot(FIN_STREAM[i][0] - FIN_STREAM[i - 1][0], FIN_STREAM[i][1] - FIN_STREAM[i - 1][1])); return cum; })();
+  function finAt(sl) {                                           // punkt i kierunek koryta po długości sl (px obrazka)
+    const c = finSum, L = c[c.length - 1]; sl = Math.max(0, Math.min(L, sl)); let i = 1; while (i < c.length - 1 && c[i] < sl) i++;
+    const a = FIN_STREAM[i - 1], b = FIN_STREAM[i], f = (sl - c[i - 1]) / ((c[i] - c[i - 1]) || 1);
+    return { x: a[0] + (b[0] - a[0]) * f, y: a[1] + (b[1] - a[1]) * f, ang: Math.atan2(b[1] - a[1], b[0] - a[0]) };
+  }
+  function finWaterInit() {
+    const wet = new Image(); wet.onload = () => { const e = $('#finWet'); if (e) { e.style.backgroundImage = 'url(' + wet.src + ')'; $('#finS').classList.add('has-wet'); } };
+    wet.src = 'ui/final/tlo-szczyt-woda.webp';
+    const foam = new Image(); foam.onload = () => { G.foam = foam.src; }; foam.src = 'ui/final/piana.webp';
+    const box = $('#finFl'); if (!box) return;
+    FIN_FLOWERS.forEach(([u, side], i) => {                       // para: suchy i żywy kwiatek; bez obu obrazków kwiatek znika
+      const k = i % 3 + 1, d = document.createElement('div'); d.className = 'fin-fl'; d.dataset.u = u; d.dataset.side = side;
+      d.innerHTML = '<img class="s" src="ui/final/kwiat-suchy-' + k + '.webp" alt="" onerror="this.parentNode.remove()"><img class="z" src="ui/final/kwiat-zywy-' + k + '.webp" alt="" onerror="this.parentNode.remove()">';
+      box.appendChild(d);
+    });
+    finPlaceFlowers();
+  }
+  function finPlaceFlowers() {
+    const g = finGeo(); if (!g) return; const L = finSum[finSum.length - 1];
+    qa('#finFl .fin-fl').forEach(d => { const p = finAt(+d.dataset.u * L), side = +d.dataset.side, nx = -Math.sin(p.ang) * side, ny = Math.cos(p.ang) * side;
+      const x = g.ox + (p.x + nx * 78) * g.sc, y = g.oy + (p.y + ny * 78) * g.sc, w = 74 * g.sc;
+      d.style.cssText = 'left:' + x + 'px;top:' + y + 'px;width:' + w + 'px;height:' + w + 'px'; });
+  }
+  function finFlow(ms) {                                           // odsłanianie wody od źródła w dół koryta
+    const S = $('#finS'), wet = $('#finWet'); if (!S || !wet) return;
+    finPlaceFlowers(); S.classList.add('flowing');
+    const L = finSum[finSum.length - 1], t0 = performance.now(), fm = $('#finFoam');
+    let foamEl = null; if (G.foam && fm) { fm.innerHTML = '<img src="' + G.foam + '" alt="">'; foamEl = fm.firstChild; }
+    const step = () => {
+      if (!G || G.done || G.kind !== 'finale') return;
+      const g = finGeo(); if (!g) return;
+      const u = Math.min(1, (performance.now() - t0) / ms), e = 1 - Math.pow(1 - u, 2), sl = e * L;
+      const masks = []; for (let d = 0; d <= sl; d += 22) { const p = finAt(d), r = (46 + 10 * Math.sin(d / 37)) * g.sc;
+        masks.push('radial-gradient(circle at ' + (g.ox + p.x * g.sc).toFixed(1) + 'px ' + (g.oy + p.y * g.sc).toFixed(1) + 'px, #000 ' + (r * 0.72).toFixed(1) + 'px, transparent ' + r.toFixed(1) + 'px)'); }
+      const m = masks.length ? masks.join(',') : 'linear-gradient(transparent,transparent)';
+      wet.style.webkitMaskImage = m; wet.style.maskImage = m;
+      if (foamEl) { const p = finAt(sl), w = 120 * g.sc; foamEl.style.cssText = 'left:' + (g.ox + p.x * g.sc) + 'px;top:' + (g.oy + p.y * g.sc) + 'px;width:' + w + 'px;transform:translate(-50%,-50%) rotate(' + (p.ang * 180 / Math.PI) + 'deg);opacity:' + (u < 1 ? 1 : 0); }
+      qa('#finFl .fin-fl:not(.bloom)').forEach(d => { if (+d.dataset.u <= e + 0.02) { d.classList.add('bloom'); SqAudio.sparkle && SqAudio.sparkle(); } });
+      if (u < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
   async function finBoom2() {                                   // wybuch, fontanna, woda zalewa koryto
     finCap(''); const S = $('#finS');
     await fWait(500); G.notes.forEach((n, i) => SqAudio.note(n, 0.9, i * 0.05, 0.3));
     S.classList.add('flash'); finShake(3); finBurst(60, true); $('#finJam').classList.add('gone');
     await fWait(700);
-    S.classList.add('fountain'); allPose('skacze');
+    S.classList.add('fountain'); allPose('skacze'); finFlow(3400);
     finCap('Źródło znów tryska! Woda wypełnia koryto…');
     G.notes.forEach((n, i) => setTimeout(() => finSing(n, 'skacze', 900), 300 + i * 150));
     await fWait(3600);
