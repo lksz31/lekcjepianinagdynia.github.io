@@ -355,9 +355,45 @@ if (R) {
       const mk = (tex, ro) => { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, alphaTest: 0.04, depthWrite: false }));
         m.center.set(0.5, 0.03); m.scale.set(h, h, 1); m.position.set(x, yy, zOf(x, yy) + 0.15 + ro); m.renderOrder = 25; M.add(m); return m; };
       const dry = mk(sub[9 + k], 0), fresh = mk(sub[k], 0.01);
-      fresh.userData = { bx: x, n: 'kwiat', ci, h, dry, ph: Math.random() * 6.28, p: lifeU[ci] ? lifeU[ci].value : 0.15, v: 0, side: Math.random() < 0.5 ? -1 : 1 };
+      fresh.userData = { bx: x, by: yy, n: 'kwiat', ci, h, dry, ph: Math.random() * 6.28, p: lifeU[ci] ? lifeU[ci].value : 0.15, v: 0, side: Math.random() < 0.5 ? -1 : 1 };
       dry.userData = { bx: x, n: 'kwiat-dry' };
       views.push(fresh);
+    });
+  }
+  /* zwierzątka rozsiane po zboczach: na suchej ziemi smutne, gdy rozdział ożyje — mrugają, podskakują i śpiewają.
+     Sprite powstaje dopiero, gdy zwierzątko pierwszy raz trafi w pobliże kadru; poza kadrem jest ukryte i nie liczone. */
+  const critters = [], crTex = {};
+  const crLoad = k => crTex[k] || (crTex[k] = new Promise(r => L.load('zwierzatka/' + k + '.webp', t => { t.colorSpace = THREE.SRGBColorSpace; r(t); }, undefined, () => r(null))));
+  function critterPlace(inT) {
+    const WHO = ['C', 'D', 'E', 'F', 'G', 'A', 'H'], SPOTS = { B: 3, 'Ł0': 3, P1: 7, 'Ł1': 3, P2: 5, P3: 4 };
+    let w = 0;
+    Object.entries(SPOTS).forEach(([tier, cnt]) => { for (let i = 0, tries = 0; i < cnt && tries < 60; tries++) {
+      const yy = inT(tier), x = rnd(0, W); if (nearPath(x, yy) || critters.some(c => Math.abs(wrapTo(x, c.x) - c.x) < 5 && Math.abs(c.y - yy) < 2)) continue;
+      const nb = critters.filter(c => Math.abs(wrapTo(x, c.x) - c.x) < 12 && Math.abs(c.y - yy) < 6).map(c => c.n), pool = WHO.filter(k => !nb.includes(k));
+      critters.push({ n: pool.length ? pool[w++ % pool.length] : WHO[w++ % WHO.length], x, y: yy, ci: CH_OF[tier], h: rnd(0.85, 1.05), ph: rnd(0, 6.3), m: null, pose: '', next: 0, hop: -1e9, sing: 0, flip: Math.random() < 0.5 }); i++; } });
+  }
+  function critterStep(now) {
+    critters.forEach(c => {
+      const near = !far && Math.abs(wrapTo(c.x, camX) - camX) < 15 && Math.abs(c.y - camY) < 11;
+      if (!near) { if (c.m) c.m.visible = false; return; }
+      if (!c.m) {                                         // tworzymy dopiero teraz
+        const m = new THREE.Sprite(new THREE.SpriteMaterial({ transparent: true, alphaTest: 0.3, depthWrite: true }));
+        m.center.set(0.5, 0.06); m.renderOrder = 26; m.visible = false; M.add(m); c.m = m;
+      }
+      const happy = lifeU[c.ci] && lifeU[c.ci].value > 0.55;
+      if (now > c.next) { const r = Math.random();
+        if (!happy) { c.want = r < 0.25 ? '-mrug' : '-smutny'; c.next = now + (c.want === '-mrug' ? 160 : rnd(2500, 5000)); }
+        else if (r < 0.3) { c.want = '-mrug'; c.next = now + 160; }
+        else if (r < 0.55) { c.want = '-skacze'; c.hop = now; c.next = now + 650; }
+        else if (r < 0.7) { c.want = '-spiewa'; c.next = now + rnd(1400, 2200); }
+        else { c.want = ''; c.next = now + rnd(1800, 4200); } }
+      const key = c.n + (c.want || '');
+      if (c.pose !== key) { c.pose = key; crLoad(key).then(t => { if (t && c.pose === key) { c.m.material.map = t; c.m.material.needsUpdate = true; c.m.visible = true; } }); }
+      const ht = (now - c.hop) / 650, jump = ht < 1 ? Math.sin(ht * Math.PI) * 0.35 : 0, sq = ht < 1 ? 1 + 0.06 * Math.cos(ht * Math.PI * 2) : 1 + 0.015 * Math.sin(now / 500 + c.ph);
+      const x = camX + wrapTo(c.x, camX) - camX;
+      c.m.scale.set(c.h * (c.flip ? -1 : 1) * (2 - sq), c.h * sq, 1);
+      c.m.position.set(x, c.y + jump, zOf(x, c.y) + 0.25);
+      if (c.m.material.map) c.m.visible = true;
     });
   }
   /* pęknięcia Zatora: świecące rysy, coraz więcej z każdym rozdziałem */
@@ -431,18 +467,20 @@ if (R) {
      i dziobią ziemię, potem zrywają się i lecą dalej. Czasem grupka przelatuje tuż przed kamerą jak chmurka. */
   const flock = [], frontBirds = [];
   let sitTex = null;
-  function flockBuild(flyTex) {
-    L.load(A + 'spr/ptak.webp', st => { st.colorSpace = THREE.SRGBColorSpace; sitTex = st;
-      const clone = (t, n) => { const c = t.clone(); c.repeat.set(1 / n, 1); c.needsUpdate = true; return c; };
-      const mk = (sc, ro, inScene) => { const fly = clone(flyTex, 4), sit = clone(st, 8);
-        const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: fly, transparent: true, alphaTest: 0.35, fog: !inScene, depthTest: !inScene }));   // wyższy próg: bez ciemnej obwódki
-        m.center.set(0.5, 0.2); m.scale.set(sc * 1.11, sc, 1); m.renderOrder = ro; (inScene ? scene : M).add(m); m.userData = { fly, sit }; return m; };
-      for (let g = 0; g < 3; g++) {
+  // arkusz ptak-ruch.webp: 8 kolumn (0–3 w prawo, 4–7 w lewo) × 5 wierszy: lot, chód, dziobanie, start/lądowanie, trzy czwarte od tyłu
+  const PR = { lot: 0, chod: 1, dziob: 2, start: 3, tyl: 4 };
+  const pFrame = (t, row, c, face) => { t.offset.set(((face < 0 ? 4 : 0) + c) / 8, 1 - (row + 1) / 5); };
+  function flockBuild() {
+    L.load(A + 'spr/ptak-ruch.webp?v=1', st => { st.colorSpace = THREE.SRGBColorSpace; sitTex = st;
+      const mk = (sc, ro, inScene) => { const t = st.clone(); t.repeat.set(1 / 8, 1 / 5); t.needsUpdate = true;
+        const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, alphaTest: 0.35, fog: !inScene, depthTest: !inScene }));   // wyższy próg: bez ciemnej obwódki
+        m.center.set(0.5, 0.1); m.scale.set(sc, sc, 1); m.renderOrder = ro; (inScene ? scene : M).add(m); m.userData = { t }; return m; };
+      for (let g = 0; g < 5; g++) {
         const grp = { mode: 'fly', t0: performance.now() - g * 2500, dur: rnd(5000, 8000), x: camX + rnd(-16, 16), y: camY + rnd(0, 5), vx: rnd(1.3, 2) * (g % 2 ? -1 : 1), birds: [] };
-        for (let k = 0; k < 4; k++) { const sc = rnd(0.2, 0.27); grp.birds.push({ m: mk(sc, 34), sc, ox: (k - 1.5) * 0.45 + rnd(-0.15, 0.15), oy: rnd(-0.25, 0.25), ph: rnd(0, 6.3), fl: rnd(85, 125), gx: 0, gv: 0, face: 1, peck: 0, nextAct: 0 }); }
+        for (let k = 0; k < 4; k++) { const sc = rnd(0.24, 0.32); grp.birds.push({ m: mk(sc, 34), sc, ox: (k - 1.5) * 0.45 + rnd(-0.15, 0.15), oy: rnd(-0.25, 0.25), ph: rnd(0, 6.3), fl: rnd(60, 85), gx: 0, gv: 0, gvy: 0, gyo: 0, face: 1, peck: -1e9, nextAct: 0, look: 0 }); }
         flock.push(grp);
       }
-      for (let k = 0; k < 3; k++) { const m = mk(0.3, 47, true); m.visible = false; frontBirds.push({ m, k }); }
+      for (let k = 0; k < 3; k++) { const m = mk(0.36, 47, true); m.visible = false; frontBirds.push({ m, k }); }
       frontBirds.next = performance.now() + 4000; frontBirds.on = false;
     }, undefined, () => {});
   }
@@ -451,35 +489,40 @@ if (R) {
     flock.forEach(g => {
       let rx = wrapTo(g.x, camX) - camX;
       if (g.mode === 'fly') {
-        g.x += g.vx * dt; rx = wrapTo(g.x, camX) - camX;
-        if (Math.abs(rx) > 24) { g.vx = Math.abs(g.vx) * (rx > 0 ? -1 : 1); g.x = camX + (rx > 0 ? 22 : -22); g.y = camY + rnd(0, 5); rx = g.x - camX; }
+        g.x += g.vx * dt; if (g.up && now - g.t0 < 900) g.y += dt * 1.4;   // zerwanie się z ziemi: najpierw w górę
+        rx = wrapTo(g.x, camX) - camX;
+        if (Math.abs(rx) > 24) { g.vx = Math.abs(g.vx) * (rx > 0 ? -1 : 1); g.x = camX + (rx > 0 ? 22 : -22); g.y = camY + rnd(0, 5); g.up = false; rx = g.x - camX; }
         if (now - g.t0 > g.dur && Math.abs(rx) < 15) {                     // ląduje na zboczu niedaleko
           g.mode = 'land'; g.t0 = now; g.fx = g.x; g.fy = g.y; g.tx = g.x + g.vx * 1.2; g.ty = Math.max(PY0 - 1, camY + rnd(-2.5, 2)); }
       } else if (g.mode === 'land') {
         const k = Math.min(1, (now - g.t0) / 1200), e = k * k * (3 - 2 * k);
         g.x = g.fx + (g.tx - g.fx) * e; g.y = g.fy + (g.ty - g.fy) * e + Math.sin(k * Math.PI) * 0.4; rx = wrapTo(g.x, camX) - camX;
-        if (k >= 1) { g.mode = 'ground'; g.t0 = now; g.dur = rnd(5000, 9000); g.birds.forEach(b => { b.gx = b.ox; b.gv = 0; b.nextAct = now + rnd(200, 1200); }); }
-      } else if (g.mode === 'ground' && now - g.t0 > g.dur) { g.mode = 'fly'; g.t0 = now; g.dur = rnd(5000, 9000); g.vx = rnd(1.3, 2) * (Math.random() < 0.5 ? -1 : 1); g.y += 1.2; }
+        if (k >= 1) { g.mode = 'ground'; g.t0 = now; g.dur = rnd(5000, 9000); g.birds.forEach(b => { b.gx = b.ox; b.gyo = 0; b.gv = b.gvy = 0; b.look = 0; b.face = Math.sign(g.tx - g.fx) || 1; b.nextAct = now + rnd(200, 1200); }); }
+      } else if (g.mode === 'ground' && now - g.t0 > g.dur) { g.mode = 'fly'; g.up = true; g.t0 = now; g.dur = rnd(5000, 9000); g.vx = rnd(1.3, 2) * (Math.random() < 0.5 ? -1 : 1); }
       g.birds.forEach(b => {
-        const m = b.m, u = m.userData; m.visible = !far;
+        const m = b.m, tx = m.userData.t; m.visible = !far; m.material.rotation = 0; m.scale.set(b.sc, b.sc, 1);
         if (g.mode === 'ground') {                                       // chodzi, podskakuje i dziobie jak kawka
           if (now > b.nextAct) { const r = Math.random();
-            if (r < 0.45) { b.gv = rnd(0.35, 0.7) * (Math.random() < 0.5 ? -1 : 1); b.nextAct = now + rnd(500, 1300); }   // drepcze
-            else if (r < 0.85) { b.gv = 0; b.peck = now; b.nextAct = now + rnd(500, 900); }                              // dziobie
-            else { b.gv = 0; b.nextAct = now + rnd(600, 1400); } }                                                       // stoi
-          b.gx = Math.max(-1.3, Math.min(1.3, b.gx + b.gv * dt)); if (b.gv) b.face = b.gv > 0 ? 1 : -1;
-          const x = g.x + b.gx, y = g.y + b.oy * 0.5, hop = b.gv ? Math.abs(Math.sin(now / 90 + b.ph)) * 0.05 : 0, pk = Math.max(0, 1 - (now - b.peck) / 280);
-          if (m.material.map !== u.sit) { m.material.map = u.sit; m.material.needsUpdate = true; }
-          u.sit.offset.x = (b.face > 0 ? 2 : 6) / 8;                     // profil w prawo / w lewo
-          m.material.rotation = -b.face * 0.55 * Math.sin(pk * Math.PI);   // pochyla głowę do ziemi
-          m.scale.set(b.sc * 1.05, b.sc * (1 - 0.12 * Math.sin(pk * Math.PI)), 1);
+            if (r < 0.45) { const a = rnd(0, Math.PI * 2), v = rnd(0.35, 0.7); b.gv = v * Math.cos(a); b.gvy = v * 0.6 * Math.sin(a); b.look = 0; b.nextAct = now + rnd(500, 1300); }   // drepcze w różne strony
+            else if (r < 0.8) { b.gv = b.gvy = 0; b.look = 0; b.peck = now; b.nextAct = now + rnd(700, 1100); }        // dziobie
+            else { b.gv = b.gvy = 0; b.look = Math.random() < 0.6 ? 1 : 0; b.nextAct = now + rnd(600, 1400); } }      // stoi, czasem odwraca się w głąb zbocza
+          b.gx = Math.max(-1.3, Math.min(1.3, b.gx + b.gv * dt)); b.gyo = Math.max(-0.45, Math.min(0.45, b.gyo + b.gvy * dt));
+          if (Math.abs(b.gv) > 0.05) b.face = b.gv > 0 ? 1 : -1;
+          const moving = b.gv || b.gvy, x = g.x + b.gx, y = g.y + b.oy * 0.5 + b.gyo, pt = now - b.peck;
+          // nie zawsze idealnie bokiem: idąc w górę zbocza albo rozglądając się — trzy czwarte od tyłu; nigdy przodem do ekranu
+          const away = b.look || (b.gvy > 0.12 && b.gvy > Math.abs(b.gv) * 0.5);
+          let hop = 0;
+          if (pt < 640) pFrame(tx, PR.dziob, [0, 1, 2, 2, 2, 3, 3, 0][Math.floor(pt / 80)] || 0, b.face);   // pochyla się, dziobie ziarenko, unosi głowę
+          else if (away) { pFrame(tx, PR.tyl, 0, b.face); if (moving) hop = Math.abs(Math.sin(now / 90 + b.ph)) * 0.04; }
+          else if (moving) pFrame(tx, PR.chod, Math.floor(now / 110 + b.ph) % 4, b.face);
+          else pFrame(tx, PR.chod, 3, b.face);
           m.position.set(camX + wrapTo(x, camX) - camX, y + hop, zOf(x, y) + 0.2);
         } else {
           const x = g.x + b.ox + 0.12 * Math.sin(t * 2 + b.ph), y = g.y + b.oy + 0.15 * Math.sin(t * 2.6 + b.ph);
-          if (m.material.map !== u.fly) { m.material.map = u.fly; m.material.needsUpdate = true; }
-          m.material.rotation = 0; m.scale.set(b.sc * 1.11, b.sc, 1);
-          const dir = g.mode === 'land' ? Math.sign(g.tx - g.fx) || 1 : Math.sign(g.vx);
-          u.fly.offset.x = ((dir < 0 ? 2 : 0) + (Math.floor(now / b.fl + b.ph) % 2)) / 4;
+          const dir = g.mode === 'land' ? Math.sign(g.tx - g.fx) || 1 : Math.sign(g.vx), since = now - g.t0;
+          if (g.mode === 'land' && since > 850) pFrame(tx, PR.start, 3, dir);                                    // lądowanie: skrzydła w górę, nóżki do przodu
+          else if (g.mode === 'fly' && g.up && since < 330) pFrame(tx, PR.start, Math.min(2, Math.floor(since / 110)), dir);   // przysiad, wyskok, skrzydła
+          else pFrame(tx, PR.lot, Math.floor(now / b.fl + b.ph) % 4, dir);
           m.position.set(camX + wrapTo(x, camX) - camX, y, zOf(x, y) + 1.4);
         }
       });
@@ -492,7 +535,7 @@ if (R) {
     const half = fb.d * Math.tan(cam.fov * Math.PI / 360) * cam.aspect + 1.5;
     fb.forEach((b, i) => { const kk = k - i * 0.06, X = fb.dir * (-half + 2 * half * kk) - fb.dir * i * 0.3, Y = fb.yy + (i - 1) * 0.28 + 0.3 * Math.sin(kk * Math.PI * 2 + i);
       b.m.visible = true; b.m.position.copy(cam.position).addScaledVector(F, fb.d).addScaledVector(R, X).addScaledVector(U, Y);
-      b.m.scale.set(0.3 * 1.11, 0.3, 1); b.m.material.map.offset.x = ((fb.dir < 0 ? 2 : 0) + (Math.floor(now / 85 + i * 3) % 2)) / 4; });
+      pFrame(b.m.material.map, PR.lot, Math.floor(now / 65 + i * 3) % 4, fb.dir); });
   }
 
 
@@ -657,15 +700,16 @@ if (R) {
     TIERS.forEach((T, i) => { if (!T.src) return; const ov = i ? T.h * FADE / (1 - FADE) : 0, top = (TOP - (T.y0 + T.h)) * k;
       x.drawImage(T.src, 0, top, Wc, (T.h + ov) * k); });          // od podnóża w górę, wyższe piętra przenikają w niższe jak na głównej górze
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.anisotropy = 4;
-    const prof = [[1, 0], [0.95, 0.12], [0.88, 0.25], [0.8, 0.38], [0.71, 0.5], [0.61, 0.61], [0.5, 0.71], [0.38, 0.8], [0.26, 0.88], [0.15, 0.94], [0.06, 0.985], [0, 1]];
-    const R = 34, H = 58, g = new THREE.LatheGeometry(prof.map(([r, y]) => new THREE.Vector2(r * R, y * H)), 96);
+    // zaokrąglona kopuła (szerokie ramiona, okrągły wierzch), nie stożek
+    const prof = Array.from({ length: 25 }, (_, i) => { const y = i / 24; return [Math.pow(Math.max(0, 1 - Math.pow(y, 2.3)), 0.62), y]; });
+    const R = 34, H = 74, g = new THREE.LatheGeometry(prof.map(([r, y]) => new THREE.Vector2(r * R, y * H)), 96);
     const uv = g.attributes.uv, pos = g.attributes.position;          // tekstura wg wysokości (nie wg numeru punktu profilu) — piętra mają swoje proporcje
     for (let i = 0; i < uv.count; i++) uv.setY(i, pos.getY(i) / H);
     const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: t, fog: false, color: '#dfe8f2', transparent: true, opacity: 0.97 }));
     m.renderOrder = -2; scene.add(m); twin = m;
   }
   function hillsStep() {
-    if (twin) { const P = TWIN_P, narrow = cam.aspect < 1; twin.visible = !far; twin.scale.setScalar(P.s * (narrow ? 1.2 : 1));   /* na telefonie wyżej i trochę większa, żeby wystawała zza zbocza */
+    if (twin) { const P = TWIN_P, narrow = cam.aspect < 1; twin.visible = !far; { const k = P.s * (narrow ? 1.2 : 1); twin.scale.set(k * 1.45, k, k * 1.45); }   // podłużna: szersza niż wyższa, jak długi grzbiet   /* na telefonie wyżej i trochę większa, żeby wystawała zza zbocza */
       const d = cam.position.z - P.z, dx = P.dx !== undefined ? P.dx : d * Math.tan(cam.fov * Math.PI / 360) * cam.aspect * P.k;   // zawsze w prawym rogu, też na wąskim ekranie
       twin.position.set(cam.position.x + dx, P.y + (narrow ? 14 : 0) + cam.position.y * P.py, P.z); twin.rotation.y = -camX / W * TAU * 0.35; }
     hills.forEach(h => { const u = h.userData; h.position.set(cam.position.x, cam.position.y - 44 + 0.32 * (-u.z) * 0.32, u.z);
@@ -818,7 +862,7 @@ if (R) {
 
     L.load(A + 'spr/ptak-lot.webp', t => { t.colorSpace = THREE.SRGBColorSpace; t.repeat.set(1 / 4, 1);
       const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, alphaTest: 0.05 }));
-      m.center.set(0.5, 0.3); m.scale.set(0.42 * 1.11, 0.42, 1); m.renderOrder = 34; m.visible = false; M.add(m); bird.fly = m; flockBuild(t); });   // mały
+      m.center.set(0.5, 0.3); m.scale.set(0.42 * 1.11, 0.42, 1); m.renderOrder = 34; m.visible = false; M.add(m); bird.fly = m; flockBuild(); });   // mały
     // gdy góra ożyje w całości, w lesie siedzi i śpiewa więcej ptaszków
     for (let i = 0; i < 6; i++) { const yy = CH_Y[2][0] + (CH_Y[2][1] - CH_Y[2][0]) * (i + 0.5) / 6, [bx, by] = besidePath(yy, (i % 2 ? 1 : -1) * rnd(1.6, 2.6), rnd(-1.5, 1.5));
       /* ozdobne siedzące ptaki usunięte — zamiast nich latają ptaki-NPC (flock) */ }
@@ -840,7 +884,8 @@ if (R) {
       if (nearPath(x, yy)) continue; i++;
       const kinds = KIND[tier], k0 = kinds[Math.floor(Math.random() * kinds.length)];
       for (let j = 0, nj = 2 + Math.floor(Math.random() * 3); j < nj; j++) flower(Math.random() < 0.8 ? k0 : kinds[Math.floor(Math.random() * kinds.length)], x + rnd(-1.1, 1.1), yy + rnd(-0.35, 0.35), rnd(0.5, 0.72), CH_OF[tier]); } };
-    clump('P1', 46); clump('B', 16); clump('Ł0', 14); clump('Ł1', 10); clump('P2', 14); clump('P3', 16);
+    clump('P1', 100); clump('B', 36); clump('Ł0', 32); clump('Ł1', 24); clump('P2', 34); clump('P3', 36);
+    critterPlace(inT);
     storyObjects();
   }
 
@@ -1111,6 +1156,7 @@ if (R) {
           else m.material.color.setRGB(0.88 + 0.12 * life, 0.88 + 0.12 * life, 0.86 + 0.14 * life);
           if (u.view !== undefined) { u.t.offset.x = u.view / 8; return; }
         } else if (u.n === 'kwiat') {
+          if (far || Math.abs(m.position.x - camX) > 16 || Math.abs(u.by - camY) > 12) { m.visible = u.dry.visible = false; return; }   // poza kadrem: nie ma ich (nie rysujemy, nie liczymy)
           // świeży kwiatek pojawia się na zwiędniętym, gdy ziemia ożywa, i prostuje się ze sprężystym podskokiem
           const target = lifeU[u.ci].value, k = Math.min(1, dt * 60);
           u.v += ((target - u.p) * 0.035 - u.v * 0.12) * k; u.p += u.v * k;
@@ -1147,7 +1193,7 @@ if (R) {
         const front = o => Math.abs((o.matrix.elements[12] - camX) / BU.uRC.value) < 1.25;
         marks.forEach(m => { m.visible = !far && front(m); }); dots.forEach(d => { d.visible = !far && front(d); });
       }
-      birdStep(now, pulse || pending); flockStep(now, dt); cloudStep(dt); nearCloudsStep(now, dt); stormStep(now); fliesStep(now); armsStep(now); riverStep(now, dt); hillsStep();
+      birdStep(now, pulse || pending); flockStep(now, dt); critterStep(now); cloudStep(dt); nearCloudsStep(now, dt); stormStep(now); fliesStep(now); armsStep(now); riverStep(now, dt); hillsStep();
       lifts.forEach(L2 => {
         if (!L2.wag) return;
         // wagonik wiezie kibica, gdy ten przejeżdża; potem kursuje tam i z powrotem (gdy rozdział jest już przejęty)
@@ -1212,7 +1258,7 @@ if (R) {
       const w = new THREE.Vector3().setFromMatrixPosition(kib.matrixWorld), v = bendJS(w.x, w.y, w.z).project(cam), r = cv.getBoundingClientRect();
       return { x: r.left + (v.x + 1) / 2 * r.width, y: r.top + (1 - v.y) / 2 * r.height - 40 };
     },
-    debug: { pan: u => { autoPan = false; camU = u; vel = 0; }, flock: () => flock.map(g => ({ mode: g.mode, x: g.x, y: g.y })), twin: o => Object.assign(TWIN_P, o), project: (x, y) => { const r = cv.getBoundingClientRect(), v = bendJS(wrapTo(x, camX), y, zOf(wrapTo(x, camX), y)).project(cam); return [r.left + (v.x + 1) / 2 * r.width, r.top + (1 - v.y) / 2 * r.height]; }, jamXY: () => [JAM_X, JAM_Y, SPRING.x, SPRING.y], walk: (x, y) => walk(x, y), tiers: () => TIERS, FADE, marks: () => marks.length, lifts: () => lifts.map(l => l.i), cloud: () => ({ ...CLOUD, mk: marks.slice(6, 9).map(m => [m.userData.x.toFixed(1), m.userData.yy.toFixed(1)]) }),
+    debug: { pan: u => { autoPan = false; camU = u; vel = 0; }, flock: () => flock.map(g => ({ mode: g.mode, x: g.x, y: g.y })), critters: () => critters.map(c => ({ n: c.n, x: c.x, y: c.y, on: !!(c.m && c.m.visible) })), twin: o => Object.assign(TWIN_P, o), project: (x, y) => { const r = cv.getBoundingClientRect(), v = bendJS(wrapTo(x, camX), y, zOf(wrapTo(x, camX), y)).project(cam); return [r.left + (v.x + 1) / 2 * r.width, r.top + (1 - v.y) / 2 * r.height]; }, jamXY: () => [JAM_X, JAM_Y, SPRING.x, SPRING.y], walk: (x, y) => walk(x, y), tiers: () => TIERS, FADE, marks: () => marks.length, lifts: () => lifts.map(l => l.i), cloud: () => ({ ...CLOUD, mk: marks.slice(6, 9).map(m => [m.userData.x.toFixed(1), m.userData.yy.toFixed(1)]) }),
       routeImg(ci, tn) {                                 // podgląd trasy na płaskiej panoramie piętra (do sprawdzania)
         const T = TIERS.find(t => t.name === tn), P = T.pix, H = T.h + P.ov, c = document.createElement('canvas'); c.width = P.w; c.height = P.h;
         const x = c.getContext('2d'), im = x.createImageData(P.w, P.h); im.data.set(P.d); x.putImageData(im, 0, 0);
