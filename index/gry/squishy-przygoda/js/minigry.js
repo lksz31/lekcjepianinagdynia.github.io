@@ -1257,7 +1257,7 @@ const MG = (() => {
     const notes = G.notes.slice();
     stage.innerHTML = '<div class="mg-scene fin-scene" id="finS"><div class="fin-cam" id="finCam"><div class="fin-bg"></div>' +
       '<div class="fin-bed"></div><div class="fin-water" id="finWater"></div>' +
-      '<div class="fin-jam" id="finJam"><img src="gora/spr/zator-glazy.webp?v=2" alt=""><canvas id="finCr" width="380" height="245"></canvas></div>' +
+      '<div class="fin-jam" id="finJam"><img src="gora/spr/zator-glazy.webp?v=3" alt=""><canvas id="finCr" width="380" height="245"></canvas></div>' +
       '<div class="fin-fount" id="finFount"><i></i><i></i><i></i></div>' +
       '<div class="fin-anis" id="finA">' + notes.map((n, i) => '<div class="fin-ani" data-n="' + n + '" style="--x:' + (7 + i * (86 / Math.max(1, notes.length - 1))) + '%;--d:' + (i * 0.18) + 's;--off:' + (i < notes.length / 2 ? '-70vw' : '70vw') + '"><img src="' + poseImg(n, 'stoi') + '" alt=""><b style="background:' + ch(n).color + '">' + n + '</b></div>').join('') + '</div>' +
       '<div class="fin-fx" id="finFx"></div></div>' +
