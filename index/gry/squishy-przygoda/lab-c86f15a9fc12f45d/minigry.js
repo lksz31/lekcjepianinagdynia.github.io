@@ -1334,11 +1334,29 @@ const MG = (() => {
     const fx = $('#finFx'), j = $('#finJam'); if (!fx || !j) return;
     const S = $('#finCam').getBoundingClientRect(), r = j.getBoundingClientRect(), cx = r.left - S.left + r.width / 2, cy = r.top - S.top + r.height * 0.55;
     for (let i = 0; i < n; i++) {
-      const d = document.createElement('i'); d.className = 'fin-rock' + (Math.random() < 0.3 ? ' dust' : '');
+      const d = document.createElement('i'); d.className = 'fin-rock' + (!big && Math.random() < 0.3 ? ' dust' : '');   // przy wybuchu pył robi finSmoke
       const a = -Math.PI * (0.1 + Math.random() * 0.8), v = (big ? 160 : 60) + Math.random() * (big ? 260 : 90), sz = (big ? 10 : 6) + Math.random() * (big ? 22 : 10);
       d.style.cssText = 'left:' + cx + 'px;top:' + cy + 'px;width:' + sz + 'px;height:' + sz * 0.8 + 'px;--dx:' + Math.cos(a) * v + 'px;--dy:' + Math.sin(a) * v + 'px;--rt:' + (Math.random() * 540 - 270) + 'deg;animation-duration:' + (0.8 + Math.random() * 0.7) + 's';
       fx.appendChild(d); setTimeout(() => d.remove(), 1600);
     }
+  }
+  function finSmoke(n) {                                     // miękkie kłęby kurzu: puchną, unoszą się i znikają (bez szarych kulek)
+    const fx = $('#finFx'), j = $('#finJam'); if (!fx || !j) return;
+    const S = $('#finCam').getBoundingClientRect(), r = j.getBoundingClientRect();
+    for (let i = 0; i < n; i++) {
+      const d = document.createElement('i'); d.className = 'fin-smoke';
+      const x = r.left - S.left + r.width * (0.2 + 0.6 * Math.random()), y = r.top - S.top + r.height * (0.35 + 0.4 * Math.random()), sz = r.width * (0.22 + 0.18 * Math.random());
+      d.style.cssText = 'left:' + x + 'px;top:' + y + 'px;width:' + sz + 'px;height:' + sz + 'px;--dx:' + ((x - (r.left - S.left + r.width / 2)) * 0.8) + 'px;--dy:' + (-40 - Math.random() * 90) + 'px;--s:' + (1.8 + Math.random()) + ';--t:' + (1.6 + Math.random() * 0.9) + 's;animation-delay:' + (Math.random() * 0.25) + 's';
+      fx.appendChild(d); setTimeout(() => d.remove(), 3000);
+    }
+  }
+  function finSplit() {                                      // zator pęka na dwie części, które rozsuwają się na boki — głazy zostają
+    const j = $('#finJam'), im = j && j.querySelector('img'); if (!j || !im) return;
+    const cr = $('#finCr'); if (cr) cr.style.opacity = 0;
+    const src = im.src; im.style.visibility = 'hidden';
+    j.insertAdjacentHTML('beforeend', '<img class="fin-half l" src="' + src + '" alt=""><img class="fin-half r" src="' + src + '" alt="">');
+    const f = $('#finFount'); if (f) { f.classList.add('in-jam'); j.insertBefore(f, j.firstChild); }   // fontanna wyrasta spomiędzy głazów (za nimi)
+    requestAnimationFrame(() => requestAnimationFrame(() => j.classList.add('split')));
   }
   function finShake(k) { const c = $('#finS'); if (!c) return; c.style.setProperty('--sh', (k || 1) * 6 + 'px'); c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake'); }
   function finNote(n) {                                       // nutka leci od zwierzątka do zatora
@@ -1437,7 +1455,8 @@ const MG = (() => {
      a suche kwiatki przy brzegach zakwitają, gdy dopłynie do nich woda. Bez obrazków ten efekt się pomija. ── */
   // koryto na obrazku tla-szczyt (756×1344): od źródła (prawy górny koniec) w dół w lewo
   const FIN_STREAM = [[610, 805], [540, 830], [470, 855], [400, 880], [330, 905], [275, 945], [215, 1000], [150, 1040], [80, 1070], [0, 1100]];
-  const FIN_FLOWERS = [[0.12, 1], [0.24, -1], [0.36, 1], [0.48, -1], [0.6, 1], [0.72, -1], [0.84, 1], [0.95, -1]];
+  // ok. 24 kwiatki po obu stronach koryta, w różnej odległości od wody i w różnych rozmiarach (stałe — bez losowania przy każdym starcie)
+  const FIN_FLOWERS = Array.from({ length: 24 }, (_, i) => [0.03 + i * 0.041, i % 2 ? -1 : 1, 62 + ((i * 37) % 5) * 22, 0.75 + ((i * 53) % 4) * 0.14]);
   function finGeo() {
     const el = $('#finWet'); if (!el) return null;
     const W = el.clientWidth, H = el.clientHeight, sc = Math.max(W / 756, H / 1344);
@@ -1455,9 +1474,9 @@ const MG = (() => {
     G.foams = [];                                                  // 4 klatki piany — na czole wody zmieniają się jak animacja
     [1, 2, 3, 4].forEach(i => { const f = new Image(); f.onload = () => { if (G && G.foams) G.foams[i - 1] = f.src; }; f.src = 'ui/final/piana-' + i + '.webp'; });
     const box = $('#finFl'); if (!box) return;
-    FIN_FLOWERS.forEach(([u, side], i) => {                       // para: zwiędnięty i żywy kwiatek
+    FIN_FLOWERS.forEach(([u, side, off, sz], i) => {             // para: zwiędnięty i żywy kwiatek
       // arkusz z mapy gora/spr/kwiatki.webp: 9 kwiatków, górny wiersz żywe, dolny zwiędnięte
-      const k = (i * 4 + 1) % 9, pos = (k / 8 * 100).toFixed(3) + '% ', d = document.createElement('div'); d.className = 'fin-fl'; d.dataset.u = u; d.dataset.side = side;
+      const k = (i * 4 + 1) % 9, pos = (k / 8 * 100).toFixed(3) + '% ', d = document.createElement('div'); d.className = 'fin-fl'; d.dataset.u = u; d.dataset.side = side; d.dataset.off = off; d.dataset.sz = sz;
       d.innerHTML = '<i class="s" style="background-position:' + pos + '100%"></i><i class="z" style="background-position:' + pos + '0%"></i>';
       box.appendChild(d);
     });
@@ -1465,8 +1484,8 @@ const MG = (() => {
   }
   function finPlaceFlowers() {
     const g = finGeo(); if (!g) return; const L = finSum[finSum.length - 1];
-    qa('#finFl .fin-fl').forEach(d => { const p = finAt(+d.dataset.u * L), side = +d.dataset.side, nx = -Math.sin(p.ang) * side, ny = Math.cos(p.ang) * side;
-      const x = g.ox + (p.x + nx * 78) * g.sc, y = g.oy + (p.y + ny * 78) * g.sc, w = 74 * g.sc;
+    qa('#finFl .fin-fl').forEach(d => { const p = finAt(+d.dataset.u * L), side = +d.dataset.side, nx = -Math.sin(p.ang) * side, ny = Math.cos(p.ang) * side, off = +d.dataset.off || 78;
+      const x = g.ox + (p.x + nx * off) * g.sc, y = g.oy + (p.y + ny * off) * g.sc, w = 70 * (+d.dataset.sz || 1) * g.sc;
       d.style.cssText = 'left:' + x + 'px;top:' + y + 'px;width:' + w + 'px;height:' + w + 'px'; });
   }
   function finFlow(ms) {                                           // odsłanianie wody od źródła w dół koryta
@@ -1486,17 +1505,57 @@ const MG = (() => {
       wet.style.webkitMaskImage = m; wet.style.maskImage = m;
       if (foamEl) { const p = finAt(sl), w = 190 * g.sc; foamEl.style.cssText = 'left:' + (g.ox + p.x * g.sc) + 'px;top:' + (g.oy + p.y * g.sc) + 'px;width:' + w + 'px;height:' + (w * 0.16) + 'px;transform:translate(-50%,-50%) rotate(' + (p.ang * 180 / Math.PI) + 'deg);opacity:' + (u < 1 ? 1 : 0);
         const fr = Math.floor(performance.now() / 130) % frames.length; frames.forEach((im, i) => { im.style.opacity = i === fr ? 1 : 0; }); }
-      qa('#finFl .fin-fl:not(.bloom)').forEach(d => { if (+d.dataset.u <= e + 0.02) { d.classList.add('bloom'); SqAudio.sparkle && SqAudio.sparkle(); } });
+      qa('#finFl .fin-fl:not(.bloom)').forEach((d, i) => { if (+d.dataset.u <= e + 0.02) { d.classList.add('bloom'); FSX.bloom(i); } });
       if (u < 1) requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
   }
+  /* ── dźwięki wybuchu i wody (Web Audio): dudnienie, huk z trzaskiem, staczające się głazy, syk gejzeru, szum strumienia, krople ── */
+  const FSX = (() => {
+    let nb = null;
+    const ctx = () => { if (SqAudio.enabled === false || (typeof ST !== 'undefined' && ST.set && ST.set.sound === false)) return null; const c = SqAudio.ac && SqAudio.ac(); return c && c.state !== 'closed' ? c : null; };
+    const noise = c => { if (nb && nb.sampleRate === c.sampleRate) return nb; nb = c.createBuffer(1, c.sampleRate * 2, c.sampleRate); const d = nb.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; return nb; };
+    const out = (c, vol) => { const g = c.createGain(); g.gain.value = vol; g.connect(c.destination); return g; };
+    function burst(c, t, dur, type, f0, f1, q, vol, att = 0.005) {   // przefiltrowany szum o zadanej obwiedni
+      const s = c.createBufferSource(); s.buffer = noise(c); s.loop = true;
+      const f = c.createBiquadFilter(); f.type = type; f.frequency.setValueAtTime(f0, t); if (f1) f.frequency.exponentialRampToValueAtTime(f1, t + dur); f.Q.value = q;
+      const g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + att); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      s.connect(f); f.connect(g); g.connect(c.destination); s.start(t, Math.random()); s.stop(t + dur + 0.05);
+    }
+    function tone(c, t, dur, type, f0, f1, vol) {
+      const o = c.createOscillator(); o.type = type; o.frequency.setValueAtTime(f0, t); if (f1) o.frequency.exponentialRampToValueAtTime(f1, t + dur);
+      const g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + dur + 0.05);
+    }
+    return {
+      rumble() { const c = ctx(); if (!c) return; const t = c.currentTime;                 // narastające dudnienie przed wybuchem
+        burst(c, t, 0.9, 'lowpass', 90, 180, 0.7, 0.5, 0.7); tone(c, t, 0.9, 'sine', 48, 58, 0.25); },
+      boom() { const c = ctx(); if (!c) return; const t = c.currentTime;                   // huk + trzask pękającej skały
+        burst(c, t, 0.08, 'highpass', 1800, 0, 0.7, 0.55); burst(c, t + 0.02, 1.4, 'lowpass', 420, 70, 0.8, 0.9);
+        tone(c, t, 1.1, 'sine', 95, 38, 0.6); tone(c, t + 0.03, 0.5, 'triangle', 160, 60, 0.18);
+        for (let i = 0; i < 9; i++) { const d = 0.25 + Math.random() * 1.1, f = 260 + Math.random() * 700;   // staczające się głazy i kamyki
+          burst(c, t + d, 0.09 + Math.random() * 0.12, 'bandpass', f, f * 0.7, 3, 0.18 + Math.random() * 0.18); } },
+      gush(dur) { const c = ctx(); if (!c) return; const t = c.currentTime;               // gejzer: syk wody narasta, trwa i cichnie
+        const s = c.createBufferSource(); s.buffer = noise(c); s.loop = true;
+        const f = c.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = 0.7; f.frequency.setValueAtTime(700, t); f.frequency.linearRampToValueAtTime(1900, t + 0.5);
+        const lfo = c.createOscillator(), lg = c.createGain(); lfo.frequency.value = 5.5; lg.gain.value = 260; lfo.connect(lg); lg.connect(f.frequency);
+        const g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.32, t + 0.35); g.gain.setValueAtTime(0.32, t + dur * 0.55); g.gain.linearRampToValueAtTime(0.14, t + dur);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + dur + 1.2);
+        s.connect(f); f.connect(g); g.connect(c.destination); lfo.start(t); s.start(t); s.stop(t + dur + 1.3); lfo.stop(t + dur + 1.3);
+        for (let i = 0; i < 4; i++) burst(c, t + 0.05 + i * 0.07, 0.35, 'highpass', 2500, 0, 0.6, 0.12); },   // pierwsze chlapnięcia
+      stream(dur) { const c = ctx(); if (!c) return; const t = c.currentTime;               // szum strumienia + krople
+        burst(c, t, dur + 1, 'lowpass', 1300, 700, 0.5, 0.16, 0.6);
+        for (let i = 0; i < 14; i++) { const d = Math.random() * dur, f = 700 + Math.random() * 900; tone(c, t + d, 0.12, 'sine', f, f * 0.45, 0.07 + Math.random() * 0.05); } },
+      bloom(i) { const c = ctx(); if (!c) return; const t = c.currentTime + Math.random() * 0.05;   // zakwitnięcie: delikatne „plim” w skali C-dur
+        const f = [523.3, 587.3, 659.3, 784, 880, 1046.5][i % 6]; tone(c, t, 0.35, 'sine', f, f, 0.05); tone(c, t, 0.25, 'sine', f * 2, f * 2, 0.02); },
+    };
+  })();
   async function finBoom2() {                                   // wybuch, fontanna, woda zalewa koryto
     finCap(''); const S = $('#finS');
-    await fWait(500); G.notes.forEach((n, i) => SqAudio.note(n, 0.9, i * 0.05, 0.3));
-    S.classList.add('flash'); finShake(3); finBurst(60, true); $('#finJam').classList.add('gone');
+    FSX.rumble(); await fWait(500); G.notes.forEach((n, i) => SqAudio.note(n, 0.9, i * 0.05, 0.3));
+    S.classList.add('flash'); finShake(3); finBurst(16, true); finSmoke(11); finSplit(); FSX.boom();
     await fWait(700);
-    S.classList.add('fountain'); allPose('skacze'); finFlow(3400);
+    S.classList.add('fountain'); allPose('skacze'); FSX.gush(3.6); finFlow(3400); setTimeout(() => FSX.stream(3.4), 400);
     finCap('Źródło znów tryska! Woda wypełnia koryto…');
     G.notes.forEach((n, i) => setTimeout(() => finSing(n, 'skacze', 900), 300 + i * 150));
     await fWait(3600);
