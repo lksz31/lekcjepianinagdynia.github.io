@@ -463,6 +463,7 @@ function openSettings() {
     '<div class="set-row"><div>🗣️ Głos zwierzątek<small>„Zwierzęcy” — gadają sylabkami, każde na swojej nucie (Czesio na C … Hania na H).</small></div><select id="sVoiceMode"><option value="zwierzaki">zwierzęcy</option><option value="lektor"' + (SqVoice.available() ? '' : ' disabled') + '>lektor czyta słowa</option><option value="cisza">bez głosu</option></select></div>' +
     '<div class="set-row"><div>🎤 Czułość mikrofonu<small>Wyższa — słyszy cichsze pianino, ale też więcej hałasu.</small></div><select id="sMic"><option value="low">niska</option><option value="mid">średnia</option><option value="high">wysoka</option></select></div>' +
     '<div class="set-row"><div>👩‍🏫 Tryb nauczyciela<small>Wszystkie zadanka otwarte od razu (gwiazdki i postacie nadal zdobywa się normalnie).</small></div>' + sw('sTeach', ST.set.teacher) + '</div>' +
+    '<div class="set-row"><div>🔑 Kod<small>Kod dostępu do wersji testowej.</small></div><span class="code-in"><input id="sCode" type="password" autocomplete="off" autocapitalize="off" placeholder="kod"><button class="chip-btn" id="sCodeOk">OK</button></span></div>' +
     '<div class="set-row" style="border:none"><div>🔄 Resetuj postęp w grze<small>Zeruje gwiazdki, rekordy, fabułę góry i odblokowane postacie. Ustawienia zostają.</small></div><button class="chip-btn" id="sResetMap">Resetuj</button></div>' +
     '<div class="btns"><button class="big-btn blue" id="sClose">Gotowe</button></div></div>');
   $('#sMic').value = ST.set.micSens;
@@ -477,6 +478,18 @@ function openSettings() {
     closeOv(); renderHome();
   };
   $('#sClose').onclick = () => { closeOv(); if (!$('#home').classList.contains('hidden')) renderHome(); };
+  // kod otwiera ukrytą wersję testową; w źródle jest tylko skrót (hash) kodu, a nazwa strony wynika z samego kodu
+  const tryCode = async () => {
+    const raw = $('#sCode').value.trim().toLowerCase().replace(/ł/g, 'l').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    if (!raw) return;
+    try {
+      const hx = async t => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))].map(b => b.toString(16).padStart(2, '0')).join('');
+      if ((await hx('squishy-check:' + raw)).slice(0, 24) === 'b0527c5581ab22869d013219') { location.href = 'lab-' + (await hx('squishy-page:' + raw)).slice(0, 16) + '.html'; return; }
+    } catch (e) {}
+    SqAudio.oops(); $('#sCode').value = ''; $('#sCode').placeholder = 'zły kod';
+  };
+  $('#sCodeOk').onclick = tryCode;
+  $('#sCode').onkeydown = e => { if (e.key === 'Enter') tryCode(); };
 }
 
 /* ══ Wstęp do zadanka ══ */

@@ -1,0 +1,485 @@
+/* ══ Squishy Przygoda — WERSJA TESTOWA (kod „Lukasz”) ══
+   Bez mapy: każde zadanie osobno, w oryginalnej wersji, z opisem — plus nowe tryby do przetestowania.
+   Ta wersja ma osobny zapis postępu i swoje kopie skryptów (zmiany tutaj nie dotykają gry dla wszystkich). */
+'use strict';
+const SqLab = (() => {
+  const api = {};
+  const NOTES = ['CDE', 'CDEFG', 'CDEFGAH'];
+  const LV = ['Poziom 1 · C D E', 'Poziom 2 · C D E F G', 'Poziom 3 · C D E F G A H'];
+  const ORD = 'CDEFGAH';
+  ST.chars = SQ_ORDER.split(''); ST.seen.intro = true; ST.set.teacher = true;
+
+  /* ───────── wspólne narzędzia nowych trybów ───────── */
+  const rndI = n => Math.floor(Math.random() * n);
+  const pick = a => a[rndI(a.length)];
+  const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rndI(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const alive = g => G === g && !g.done;
+  const later = (g, ms, f) => setTimeout(() => { if (alive(g)) f(); }, ms);
+  const score = html => { const e = $('#labScore'); if (e) e.innerHTML = html; };
+  const prog = p => { $('#progBar').style.width = Math.min(100, p * 100) + '%'; };
+  const starsOf = p => p >= 0.9 ? 3 : p >= 0.7 ? 2 : p >= 0.4 ? 1 : 0;
+  const finish = (p, stats) => { G.pct = p; finishStation(starsOf(p), stats); };
+  const animal = (k, pose, cls) => '<img class="' + (cls || '') + '" src="' + poseImg(k, pose || 'stoi') + '" alt="' + k + '" draggable="false">';
+  const color = k => (ch(k) || {}).color || '#64748b';
+  function scene(cls, html) {
+    stage.innerHTML = '<div class="mg-scene lab-scene ' + cls + '">' + html + '<div class="mg-score" id="labScore"></div></div>';
+    return stage.firstChild;
+  }
+  // nuty grane przez samą grę: słychać je także przy mikrofonie, a mikrofon w tym czasie „nie słucha”
+  function sing(n, dur = 0.8, when = 0, vol = 0.42) {
+    const q = SqAudio.quiet; SqAudio.quiet = false; SqAudio.note(n, dur, when, vol); SqAudio.quiet = q;
+    if (G) G.deaf = Math.max(G.deaf || 0, performance.now() + (when + Math.min(dur, 0.9)) * 1000 + 250);
+  }
+  const deaf = src => src === 'mic' && G.deaf && performance.now() < G.deaf;
+  const cardNotes = ci => {                       // melodia z losowej karty tego poziomu (pojedyncze nuty, bez pauz)
+    const ex = pick(SQ_EX.filter(e => e.level === ci + 1 && !e.lines.join(' ').includes('+')).concat([]));
+    return { ex, toks: parseEx(ex).flat(2).map(t => ({ n: t.notes[0], long: t.long })).filter(t => ORD.includes(t.n)) };
+  };
+  const pop = (x, y, text, cls) => MG.tools.popText(x, y, text, cls);
+
+  /* ═════════ 1. ECHO W GROCIE ═════════ */
+  MG.add('echo', 'echo', {
+    start(s) {
+      scene('echo-scene', '<div class="echo-crystal" id="ecCr"><i></i></div><div class="echo-singer" id="ecS"></div><div class="echo-dots" id="ecD"></div><div class="lab-msg" id="ecM"></div>');
+      Object.assign(G, { kind: 'echo', round: 0, total: 6, len: [2, 3, 4][s.ch], seq: [], pos: 0, ok: 0, miss: 0, listen: false, err: 0 });
+      echoScore(); later(G, 700, () => echoRound(G));
+    },
+    press(n, src) {
+      const g = G; if (!g.listen || deaf(src)) return;
+      const dots = [...document.querySelectorAll('#ecD i')];
+      if (n === g.seq[g.pos]) {
+        dots[g.pos].className = 'ok'; g.pos++;
+        const q = SqAudio.quiet; SqAudio.quiet = false; SqAudio.note(n, 0.6, 0.32, 0.12); SqAudio.quiet = q;   // grota odpowiada cichym echem
+        if (g.pos >= g.seq.length) {
+          g.listen = false; g.round++; if (!g.err) g.ok++;
+          const cr = $('#ecCr'); cr.style.setProperty('--s', (0.45 + 0.11 * g.round).toFixed(2)); cr.classList.remove('glow'); void cr.offsetWidth; cr.classList.add('glow');
+          SqAudio.sparkle(); $('#ecM').textContent = g.err ? 'Udało się!' : rnd(['Brawo! Kryształ rośnie!', 'Pięknie powtórzone!', 'Super echo!']);
+          echoScore();
+          if (g.round >= g.total) later(g, 1300, () => finish((g.ok + 0.5 * (g.total - g.ok)) / g.total, 'Rundy bez pomyłki: <b>' + g.ok + '</b> z ' + g.total));
+          else later(g, 1300, () => echoRound(g));
+        }
+      } else {
+        g.listen = false; g.err++; g.miss++; SqAudio.oops();
+        dots.forEach(d => d.className = ''); $('#ecM').textContent = 'Ups! Posłuchaj jeszcze raz…';
+        const im = $('#ecS img'); if (im) setPose(im, g.singer, 'zdziwiony', 900);
+        later(g, 1100, () => echoPlay(g));
+      }
+    },
+  });
+  function echoScore() { score('💎 <b>' + G.round + '</b> / ' + G.total); prog(G.round / G.total); }
+  function echoRound(g) {
+    const L = Math.min(g.len + (g.round >= 3 ? 1 : 0), 5);
+    g.seq = Array.from({ length: L }, () => pick(g.notes)); g.err = 0; g.singer = pick(g.notes);
+    $('#ecS').innerHTML = animal(g.singer, 'spiewa');
+    $('#ecD').innerHTML = g.seq.map(() => '<i></i>').join('');
+    echoPlay(g);
+  }
+  function echoPlay(g) {
+    g.listen = false; g.pos = 0; $('#ecM').textContent = 'Posłuchaj…';
+    const im = $('#ecS img'); if (im) im.src = poseImg(g.singer, 'spiewa');
+    const dots = [...document.querySelectorAll('#ecD i')]; dots.forEach(d => d.className = '');
+    g.seq.forEach((n, i) => later(g, i * 650, () => { sing(n, 0.6); dots[i].className = 'on'; if (g.st.ch === 0) hintKey(n); }));
+    later(g, g.seq.length * 650 + 250, () => { dots.forEach(d => d.className = ''); g.listen = true; $('#ecM').textContent = 'Teraz ty — powtórz!'; if (im) im.src = poseImg(g.singer, 'stoi'); });
+  }
+
+  /* ═════════ 2. KTO MIESZKA WYŻEJ? ═════════ */
+  MG.add('wyzej', 'wyzej', {
+    start(s) {
+      const kc = ST.kibic || 'C';
+      scene('wyzej-scene', '<div class="wz-stairs" id="wzSt">' + Array.from({ length: 10 }, (_, i) => '<i style="--i:' + i + '"></i>').join('') + '<div class="wz-climber" id="wzC">' + animal(kc, 'stoi') + '</div></div>' +
+        '<div class="wz-pair"><button class="wz-card" id="wzA"></button><button class="wz-card" id="wzB"></button></div><div class="lab-msg" id="wzM"></div><button class="chip-btn wz-again" id="wzR">🔁 Posłuchaj jeszcze raz</button>');
+      Object.assign(G, { kind: 'wyzej', round: 0, total: 10, ok: 0, step: 0, listen: false, a: null, b: null });
+      $('#wzA').onclick = () => wyzejPick(G, G.a, 'tap'); $('#wzB').onclick = () => wyzejPick(G, G.b, 'tap');
+      $('#wzR').onclick = () => { if (G.listen) wyzejPlay(G); };
+      wyzejScore(); later(G, 600, () => wyzejRound(G));
+    },
+    press(n, src) { if (deaf(src)) return; if (n === G.a || n === G.b) wyzejPick(G, n, src); },
+  });
+  function wyzejScore() { score('🪜 <b>' + G.ok + '</b> / ' + G.total); prog(G.round / G.total); }
+  function wyzejRound(g) {
+    let a, b; do { a = pick(g.notes); b = pick(g.notes); } while (a === b);
+    g.a = a; g.b = b;
+    $('#wzA').innerHTML = animal(a) + '<b style="background:' + color(a) + '">' + a + '</b>'; $('#wzB').innerHTML = animal(b) + '<b style="background:' + color(b) + '">' + b + '</b>';
+    ['#wzA', '#wzB'].forEach(q => $(q).className = 'wz-card');
+    wyzejPlay(g);
+  }
+  function wyzejPlay(g) {
+    g.listen = false; $('#wzM').textContent = 'Posłuchaj: kto zaśpiewa wyżej?';
+    [[g.a, '#wzA', 0], [g.b, '#wzB', 900]].forEach(([n, q, t]) => later(g, t, () => { sing(n, 0.8); const c = $(q); c.classList.remove('sing'); void c.offsetWidth; c.classList.add('sing'); }));
+    later(g, 1700, () => { g.listen = true; $('#wzM').textContent = 'Kto był wyżej? Kliknij albo zagraj jego nutę.'; });
+  }
+  function wyzejPick(g, n, src) {
+    if (!g.listen || !alive(g)) return; g.listen = false;
+    if (src === 'tap') SqAudio.note(n, 0.6);
+    const hi = ORD.indexOf(g.a) > ORD.indexOf(g.b) ? g.a : g.b, good = n === hi;
+    $(hi === g.a ? '#wzA' : '#wzB').classList.add('right');
+    if (good) { g.ok++; g.step++; SqAudio.note('G', 0.3, 0.1, 0.25); SqAudio.note('C', 0.5, 0.22, 0.25, 5); $('#wzM').textContent = 'Tak! ' + ch(hi).name + ' (' + hi + ') mieszka wyżej.'; }
+    else { SqAudio.oops(); $('#wzM').textContent = 'Wyżej był ' + ch(hi).name + ' (' + hi + ') — posłuchaj różnicy.'; $(n === g.a ? '#wzA' : '#wzB').classList.add('wrong'); }
+    $('#wzC').style.setProperty('--k', g.step);
+    g.round++; wyzejScore();
+    if (g.round >= g.total) later(g, 1500, () => finish(g.ok / g.total, 'Dobre odpowiedzi: <b>' + g.ok + '</b> z ' + g.total));
+    else later(g, 1600, () => wyzejRound(g));
+  }
+
+  /* ═════════ 3. KĄPIEL W STAWIE ═════════ */
+  MG.add('staw', 'staw', {
+    start(s) {
+      scene('staw-scene', '<div class="st-pond"></div><div class="st-board"></div><div class="st-ring" id="stRing"></div><div class="st-jumper" id="stJ"></div>');
+      Object.assign(G, { kind: 'staw', total: 16, n: 0, hits: 0, perfect: 0, cur: null, wait: 1.0 });
+      stawScore(); MG.tools.loop(stawStep);
+    },
+    press(n, src) {
+      const g = G, j = g.cur; if (!j || j.done) return;
+      const t = G.t - (src === 'mic' ? 0.12 : 0), dt = t - j.land;
+      if (n !== j.n || Math.abs(dt) > 0.32) { if (dt > -0.6) stawMiss(j, n !== j.n ? 'To nie ' + ch(n).name + '!' : dt < 0 ? 'Za wcześnie!' : 'Za późno!'); return; }
+      j.done = true; g.hits++; const perfect = Math.abs(dt) < 0.12; if (perfect) g.perfect++;
+      stawSplash(true, perfect ? 'Idealnie!' : 'Plusk!'); stawScore();
+    },
+  });
+  const stG = () => { const W = stage.clientWidth, H = stage.clientHeight; return { W, H, bx: W * 0.16, by: H * 0.38, wx: W * 0.62, wy: H * 0.78, s: Math.min(W, H) * 0.2 }; };
+  function stawScore() { score('💦 <b>' + G.hits + '</b> / ' + G.total); prog(G.n / G.total); }
+  function stawStep(dt) {
+    const g = G, q = stG();
+    $('#stRing').style.cssText = 'left:' + q.wx + 'px;top:' + q.wy + 'px';
+    if (!g.cur || (g.cur.done && G.t > g.cur.land + 0.45)) {
+      if (g.n >= g.total) { if (!g.fin) { g.fin = true; later(g, 600, () => finish(g.hits / g.total, 'Wskoki w rytm: <b>' + g.hits + '</b> z ' + g.total + ' · idealne: ' + g.perfect)); } return; }
+      g.wait -= dt; if (g.wait > 0) return;
+      const D = 1.7 - 0.6 * g.n / g.total, n = pick(g.notes);
+      g.cur = { n, t0: G.t, land: G.t + D, D, done: false }; g.n++; g.wait = 0.25;
+      $('#stJ').innerHTML = animal(n, 'skacze') + '<b style="background:' + color(n) + '">' + n + '</b>';
+      stawScore();
+    }
+    const j = g.cur, u = Math.min(1, (G.t - j.t0) / j.D), x = q.bx + (q.wx - q.bx) * u, y = q.by + (q.wy - q.by) * u - Math.sin(Math.PI * u) * q.s * 1.3;
+    const el = $('#stJ'); el.style.cssText = 'left:' + x + 'px;top:' + y + 'px;width:' + q.s + 'px;opacity:' + (j.done && G.t > j.land ? 0 : 1) + ';transform:translate(-50%,-80%) rotate(' + (u * 300 - 150) * (u < 1 ? 0.2 : 0) + 'deg)';
+    const r = $('#stRing'), left = Math.max(0, j.land - G.t);
+    r.style.transform = 'translate(-50%,-50%) scale(' + (1 + 2.2 * left / j.D).toFixed(3) + ')'; r.style.opacity = j.done ? 0 : 1; r.style.borderColor = color(j.n);
+    if (!j.done && G.t > j.land + 0.32) stawMiss(j, 'Za późno!');
+  }
+  function stawMiss(j, why) { if (j.done) return; j.done = true; SqAudio.oops(); stawSplash(false, why); stawScore(); }
+  function stawSplash(ok, text) {
+    const q = stG(), d = MG.tools.el('st-splash' + (ok ? '' : ' bad'), ok ? '💦' : '💧');
+    d.style.left = q.wx + 'px'; d.style.top = q.wy + 'px'; setTimeout(() => d.remove(), 800);
+    if (ok) SqAudio.pop(); pop(q.wx, q.wy - q.s, text, ok ? 'good' : 'bad');
+  }
+
+  /* ═════════ 4. OGRÓD NUTEK ═════════ */
+  MG.add('ogrod', 'ogrod', {
+    start(s) {
+      const { ex, toks } = cardNotes(s.ch), notes = toks.slice(0, [8, 10, 12][s.ch]).map(t => t.n);
+      scene('ogrod-scene', '<div class="og-title">🎼 ' + esc(ex.title) + '</div><div class="og-beds" id="ogB">' +
+        notes.map((n, i) => '<div class="og-bed" data-i="' + i + '"><span class="og-flower">🌱</span><b style="background:' + color(n) + '">' + n + '</b></div>').join('') + '</div><div class="og-can" id="ogC">🚿</div><div class="lab-msg" id="ogM">Zagraj nutę kwiatka, nad którym jest konewka!</div>');
+      Object.assign(G, { kind: 'ogrod', seq: notes, pos: 0, miss: 0, busy: false });
+      ogrodScore(); later(G, 200, () => ogrodCan(G));
+    },
+    press(n, src) {
+      const g = G; if (g.busy || deaf(src)) return;
+      const bed = document.querySelectorAll('.og-bed')[g.pos];
+      if (n !== g.seq[g.pos]) { g.miss++; SqAudio.oops(); const c = $('#ogC'); c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake'); hintKey(g.seq[g.pos]); return; }
+      bed.classList.add('bloom'); bed.querySelector('.og-flower').textContent = pick(['🌷', '🌸', '🌼', '🌻', '🌺', '💐']);
+      g.pos++; ogrodScore();
+      if (g.pos >= g.seq.length) {
+        g.busy = true; $('#ogC').classList.add('gone'); $('#ogM').textContent = 'Cały ogród kwitnie! Posłuchaj swojej melodii…';
+        document.querySelectorAll('.og-bed').forEach((b, i) => later(g, 500 + i * 420, () => { b.classList.remove('dance'); void b.offsetWidth; b.classList.add('dance'); sing(g.seq[i], 0.5); }));
+        later(g, 900 + g.seq.length * 420, () => finish(g.seq.length / (g.seq.length + g.miss), 'Podlane kwiatki: <b>' + g.seq.length + '</b> · pomyłki: ' + g.miss));
+      } else ogrodCan(g);
+    },
+  });
+  function ogrodScore() { score('🌷 <b>' + G.pos + '</b> / ' + G.seq.length); prog(G.pos / G.seq.length); }
+  function ogrodCan(g) {
+    const bed = document.querySelectorAll('.og-bed')[g.pos], r = bed.getBoundingClientRect(), sr = stage.getBoundingClientRect(), c = $('#ogC');
+    c.style.left = (r.left - sr.left + r.width * 0.5) + 'px'; c.style.top = (r.top - sr.top - 8) + 'px';
+    document.querySelectorAll('.og-bed').forEach((b, i) => b.classList.toggle('now', i === g.pos));
+  }
+
+  /* ═════════ 5. POCIĄG Z WAGONIKAMI ═════════ */
+  MG.add('pociag', 'pociag', {
+    start(s) {
+      scene('pociag-scene', '<div class="pc-yard" id="pcY"></div><div class="pc-track"><div class="pc-train" id="pcT"><span class="pc-loco">🚂</span></div></div><div class="lab-msg" id="pcM"></div>');
+      const up = G.notes.slice();
+      Object.assign(G, { kind: 'pociag', rounds: s.ch === 0 ? [up, up.slice().reverse(), up] : [up, up.slice().reverse()], round: -1, pos: 0, miss: 0, busy: true, done2: 0 });
+      pcScore(); later(G, 300, () => pcRound(G));
+    },
+    press(n, src) { if (!deaf(src)) pcPick(G, n, src); },
+  });
+  function pcScore() { const tot = G.rounds.reduce((a, r) => a + r.length, 0); score('🚃 <b>' + G.done2 + '</b> / ' + tot); prog(G.done2 / tot); }
+  function pcRound(g) {
+    g.round++; g.pos = 0; g.busy = false;
+    const seq = g.rounds[g.round], dir = g.round === 1 ? 'od końca: od ' + seq[0] + ' w dół do ' + seq[seq.length - 1] : 'po kolei: ' + seq[0] + ', ' + seq[1] + ', ' + seq[2] + '…';
+    $('#pcM').textContent = 'Doczep wagoniki ' + dir;
+    const t = $('#pcT'); t.className = 'pc-train'; t.innerHTML = '<span class="pc-loco">🚂</span>';
+    $('#pcY').innerHTML = shuffle(seq).map(n => '<button class="pc-wagon" data-n="' + n + '" style="--c:' + color(n) + '">' + animal(n) + '<b>' + n + '</b></button>').join('');
+    document.querySelectorAll('.pc-wagon').forEach(w => w.onclick = () => pcPick(g, w.dataset.n, 'tap'));
+  }
+  function pcPick(g, n, src) {
+    if (g.busy || !alive(g)) return;
+    const seq = g.rounds[g.round], w = document.querySelector('.pc-wagon[data-n="' + n + '"]:not(.on)');
+    if (src === 'tap') SqAudio.note(n, 0.7);
+    if (n !== seq[g.pos] || !w) { g.miss++; SqAudio.oops(); if (w) { w.classList.remove('shake'); void w.offsetWidth; w.classList.add('shake'); } hintKey(seq[g.pos]); return; }
+    w.classList.add('on'); $('#pcT').appendChild(w); g.pos++; g.done2++; pcScore();
+    if (g.pos >= seq.length) {
+      g.busy = true; $('#pcM').textContent = 'Wszyscy na pokładzie! Ruszamy! 🎶';
+      const t = $('#pcT'); later(g, 500, () => t.classList.add('go'));
+      [...t.querySelectorAll('.pc-wagon')].forEach((wg, i) => later(g, 700 + i * 330, () => { wg.classList.add('sing'); sing(wg.dataset.n, 0.45); }));
+      const last = g.round >= g.rounds.length - 1;
+      later(g, 1300 + seq.length * 330, () => last ? finish(g.done2 / (g.done2 + g.miss), 'Doczepione wagoniki: <b>' + g.done2 + '</b> · pomyłki: ' + g.miss) : pcRound(g));
+    }
+  }
+
+  /* ═════════ 6. DŁUGIE I KRÓTKIE ═════════ */
+  const LONG_S = 1.2, SHORT_MAX = 0.5;
+  MG.add('dlugie', 'dlugie', {
+    start(s) {
+      const N = 10, seq = Array.from({ length: N }, (_, i) => ({ n: pick(G.notes), long: i % 3 === 1 ? true : Math.random() < 0.4 }));
+      scene('dlugie-scene', '<div class="dl-row" id="dlR">' + seq.map((q, i) => '<div class="dl-card' + (q.long ? ' long' : '') + '" data-i="' + i + '">' + animal(q.n) + '<span class="dl-who">' + (q.long ? '🐌' : '🐸') + '</span><b style="background:' + color(q.n) + '">' + q.n + '</b></div>').join('') + '</div>' +
+        '<div class="dl-balloon" id="dlB"><i></i><span class="dl-mark"></span></div><div class="lab-msg" id="dlM"></div>');
+      Object.assign(G, { kind: 'dlugie', seq, pos: 0, ok: 0, hold: null });
+      dlShow(G); MG.tools.loop(dlStep);
+    },
+    press(n, src) {
+      const g = G; if (g.hold || g.lock || deaf(src)) return;
+      const q = g.seq[g.pos]; if (!q) return;
+      if (n !== q.n) { SqAudio.oops(); hintKey(q.n); $('#dlM').textContent = 'To nie ' + ch(n).name + '! Teraz gra ' + ch(q.n).name + '.'; return; }
+      g.hold = { n, src, t0: G.t, quietSince: 0 };
+    },
+  });
+  function dlShow(g) {
+    const q = g.seq[g.pos]; if (!q) return; g.lock = false;
+    document.querySelectorAll('.dl-card').forEach((c, i) => c.classList.toggle('now', i === g.pos));
+    const cur = document.querySelector('.dl-card.now'); if (cur) cur.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+    const b = $('#dlB'); b.className = 'dl-balloon' + (q.long ? ' long' : ''); b.style.setProperty('--f', 0);
+    $('#dlM').innerHTML = q.long ? '🐌 Ślimak: <b>przytrzymaj ' + q.n + '</b>, aż balonik się nadmucha!' : '🐸 Żabka: <b>krótko</b> — szybko puść ' + q.n + '!';
+    score('🎈 <b>' + g.ok + '</b> / ' + g.seq.length); prog(g.pos / g.seq.length);
+  }
+  function dlStep() {
+    const g = G, h = g.hold; if (!h) return;
+    const q = g.seq[g.pos], d = G.t - h.t0;
+    $('#dlB').style.setProperty('--f', Math.min(1, d / (q.long ? LONG_S : SHORT_MAX * 2)).toFixed(3));
+    if (q.long && d >= LONG_S) dlJudge(true, 'Balonik pełny! Brawo!');
+    else if (!q.long && d > SHORT_MAX + 0.25) dlJudge(false, 'Za długo! Żabka skacze krótko — puść szybciej.');
+  }
+  function dlRelease(src, n) {
+    const g = G; if (!g || g.kind !== 'dlugie' || !g.hold || g.hold.src !== src || (n && n !== g.hold.n)) return;
+    const q = g.seq[g.pos], d = G.t - g.hold.t0;
+    if (q.long) dlJudge(false, 'Za krótko! Ślimak gra długo — trzymaj dłużej.');
+    else dlJudge(d <= SHORT_MAX + 0.25, 'Krótko i skocznie!');
+  }
+  function dlJudge(ok, text) {
+    const g = G; g.hold = null; g.lock = true;            // krótka przerwa przed następną kartą
+    const card = document.querySelectorAll('.dl-card')[g.pos]; card.classList.add(ok ? 'ok' : 'bad');
+    if (ok) { g.ok++; SqAudio.pop(); } else SqAudio.oops();
+    $('#dlM').textContent = text; g.pos++;
+    const b = $('#dlB'); b.classList.add(ok ? 'popok' : 'popbad');
+    if (g.pos >= g.seq.length) { score('🎈 <b>' + g.ok + '</b> / ' + g.seq.length); prog(1); later(g, 900, () => finish(g.ok / g.seq.length, 'Dobra długość: <b>' + g.ok + '</b> z ' + g.seq.length)); }
+    else later(g, 750, () => dlShow(g));
+  }
+  ['pointerup', 'pointercancel'].forEach(ev => document.addEventListener(ev, () => dlRelease('tap')));
+  document.addEventListener('keyup', e => { let n = e.key.toUpperCase(); if (n === 'B') n = 'H'; dlRelease('key', n); });
+  api.level = rms => {                                     // mikrofon: dźwięk trwa, dopóki jest głośno
+    const g = G; if (!g || g.kind !== 'dlugie' || !g.hold || g.hold.src !== 'mic') return;
+    const now = performance.now();
+    if (rms > 0.006) g.hold.quietSince = 0; else if (!g.hold.quietSince) g.hold.quietSince = now; else if (now - g.hold.quietSince > 140) dlRelease('mic');
+  };
+
+  /* ═════════ 7. CHMURKI-PYTAJKI ═════════ */
+  const STEP = { C: -2, D: -1, E: 0, F: 1, G: 2, A: 3, H: 4 };
+  function staffSVG(n, lvl) {
+    const y0 = 50, gap = 8, y = y0 - STEP[n] * gap / 2, col = lvl < 2 ? color(n) : '#1f2a44';
+    let s = '<svg viewBox="0 0 80 64" class="cl-staff">';
+    for (let i = 0; i < 5; i++) s += '<line x1="4" x2="76" y1="' + (y0 - i * gap) + '" y2="' + (y0 - i * gap) + '" stroke="#64748b" stroke-width="1.4"/>';
+    if (n === 'C') s += '<line x1="30" x2="54" y1="' + (y0 + gap) + '" y2="' + (y0 + gap) + '" stroke="#64748b" stroke-width="1.6"/>';
+    s += '<ellipse cx="42" cy="' + y + '" rx="6.2" ry="4.6" transform="rotate(-20 42 ' + y + ')" fill="' + col + '"/>';
+    if (lvl === 0) s += '<text x="64" y="' + (y + 4) + '" font-size="11" font-weight="900" fill="' + col + '">' + n + '</text>';
+    return s + '</svg>';
+  }
+  MG.add('chmurki', 'chmurki', {
+    start(s) {
+      scene('chmurki-scene', '<div class="cl-peak">⛰️</div><div class="cl-sky" id="clS"></div>');
+      Object.assign(G, { kind: 'chmurki', total: 12, n: 0, caught: 0, lost: 0, wrong: 0, clouds: [], wait: 0.6 });
+      clScore(); MG.tools.loop(clStep);
+    },
+    press(n, src) {
+      const g = G, live = g.clouds.filter(c => !c.out && c.n === n).sort((a, b) => b.u - a.u);
+      if (!live.length) { if (!deaf(src)) { g.wrong++; SqAudio.oops(); } return; }
+      const c = live[0]; c.out = true; g.caught++; c.el.classList.add('rainbow'); c.el.innerHTML = '<span class="cl-rb">🌈</span>';
+      SqAudio.sparkle(); setTimeout(() => c.el.remove(), 900); clScore();
+    },
+  });
+  function clScore() { score('🌈 <b>' + G.caught + '</b> / ' + G.total); prog((G.caught + G.lost) / G.total); }
+  function clStep(dt) {
+    const g = G, W = stage.clientWidth, H = stage.clientHeight, D = 9 - 3.5 * g.n / g.total;
+    g.wait -= dt;
+    if (g.n < g.total && g.wait <= 0 && g.clouds.filter(c => !c.out).length < 2) {
+      const n = pick(g.notes), el = document.createElement('div'); el.className = 'cl-cloud'; el.innerHTML = staffSVG(n, g.st.ch);
+      $('#clS').appendChild(el); g.clouds.push({ n, el, u: 0, D, x: 0.15 + Math.random() * 0.6, out: false }); g.n++; g.wait = D * 0.45;
+    }
+    g.clouds.forEach(c => {
+      if (c.out) return;
+      c.u += dt / c.D;
+      c.el.style.left = (c.x * W) + 'px'; c.el.style.top = (H * (0.92 - 0.8 * c.u)) + 'px';
+      if (c.u >= 1) { c.out = true; g.lost++; c.el.classList.add('rain'); c.el.innerHTML = '<span class="cl-rb">🌧️</span>'; SqAudio.bump(); setTimeout(() => c.el.remove(), 900); clScore(); }
+    });
+    if (g.caught + g.lost >= g.total && !g.fin) { g.fin = true; later(g, 900, () => finish(g.caught / g.total, 'Złapane chmurki: <b>' + g.caught + '</b> z ' + g.total + ' · pomyłki: ' + g.wrong)); }
+  }
+
+  /* ═════════ 8. KONCERT GROMADKI ═════════ */
+  MG.add('koncert', 'koncert', {
+    start(s) {
+      const { ex, toks } = cardNotes(s.ch), mel = toks.slice(0, 16), who = [...new Set(mel.map(t => t.n))].sort((a, b) => ORD.indexOf(a) - ORD.indexOf(b));
+      scene('koncert-scene', '<div class="kn-title">🎼 ' + esc(ex.title) + '</div><div class="kn-band" id="knB">' + who.map(n => '<div class="kn-mus" data-n="' + n + '">' + animal(n, 'spiewa') + '</div>').join('') + '</div>' +
+        '<div class="kn-beat" id="knP"></div><button class="kn-baton" id="knT">🪄<span>Machnij batutą w rytm!</span></button><div class="lab-msg" id="knM">Machaj batutą na każde uderzenie — wtedy orkiestra gra równo.</div>');
+      $('#play').classList.add('no-kbd');
+      const beats = []; mel.forEach(t => { beats.push(t.n); if (t.long) beats.push(null); });   // długa nuta = dwa uderzenia
+      Object.assign(G, { kind: 'koncert', beats, b: -1, next: 1.6, base: 0.62, iv: 0.62, good: 0, hit: false, lastTap: -9 });
+      $('#knT').onpointerdown = e => { e.preventDefault(); knTap(G); };
+      knScore(); MG.tools.loop(knStep);
+    },
+    press(n, src) { knTap(G); },
+  });
+  document.addEventListener('keydown', e => { if (G && G.kind === 'koncert' && !G.done && !e.repeat && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); knTap(G); } });
+  function knScore() { score('🎶 <b>' + G.good + '</b> / ' + G.beats.length); prog((G.b + 1) / G.beats.length); }
+  function knTap(g) {
+    if (!g || g.kind !== 'koncert' || g.done) return;
+    const t = G.t; g.lastTap = t;
+    const b = $('#knT'); b.classList.remove('wave'); void b.offsetWidth; b.classList.add('wave');
+    if (Math.abs(t - g.beatAt) < 0.2 && !g.hit && g.b >= 0) { g.hit = true; g.good++; knScore(); }
+    else if (Math.abs(t - g.next) < 0.2) g.early = true;      // tuż przed kolejnym uderzeniem też się liczy
+  }
+  function knStep() {
+    const g = G;
+    if (G.t < g.next) return;
+    if (g.b >= 0 && !g.hit) {                                  // nikt nie machnął — orkiestra zwalnia i smutnieje
+      g.iv = Math.min(g.base * 1.6, g.iv * 1.1);
+      document.querySelectorAll('.kn-mus img').forEach(im => setPose(im, im.parentNode.dataset.n, 'smutny', 500));
+      $('#knM').textContent = 'Orkiestra zwalnia… machaj batutą na każde uderzenie!';
+    } else if (g.b >= 0) { g.iv = Math.max(g.base, g.iv * 0.93); $('#knM').textContent = rnd(['Równiutko!', 'Pięknie dyrygujesz!', 'Tak trzymaj!']); }
+    g.b++;
+    if (g.b >= g.beats.length) {
+      if (!g.fin) {
+        g.fin = true; g.next = Infinity;
+        document.querySelectorAll('.kn-mus').forEach(m => { m.classList.add('bow'); const im = m.querySelector('img'); im.src = poseImg(m.dataset.n, 'skacze'); });
+        $('#knM').textContent = 'Ukłon! Brawa dla dyrygenta! 👏'; SqAudio.fanfare();
+        later(g, 1800, () => finish(g.good / g.beats.length, 'Uderzenia w rytm: <b>' + g.good + '</b> z ' + g.beats.length));
+      }
+      return;
+    }
+    g.beatAt = g.next; g.hit = g.early; g.early = false; if (g.hit) { g.good++; }
+    g.next += g.iv;
+    const n = g.beats[g.b];
+    if (n) {
+      if (!g.useMic) SqAudio.note(n, Math.min(1.2, g.iv * 1.6), 0, 0.36);       // przy mikrofonie orkiestra gra „po cichu” — słychać twoje pianino
+      const m = document.querySelector('.kn-mus[data-n="' + n + '"]'); if (m) { m.classList.remove('play'); void m.offsetWidth; m.classList.add('play'); }
+    }
+    const p = $('#knP'); p.classList.remove('on'); void p.offsetWidth; p.classList.add('on');
+    knScore();
+  }
+
+  /* ═════════ 9. WARZYWNE GRZĄDKI (delikatnie jak pięciolinia) ═════════
+     Pięć długich grządek to linie, trawa między nimi to pola. Zwierzątko prosi o warzywko „u siebie”:
+     sadzimy NA grządce (linia) albo POMIĘDZY grządkami (pole). C ma krótką grządkę pod spodem (linia dodana). */
+  const VEG = ['🥕', '🍅', '🥒', '🍓', '🥦', '🌽', '🍆', '🫑', '🍉', '🥬'];
+  MG.add('grzadki', 'grzadki', {
+    start(s) {
+      scene('grzadki-scene', '<div class="gz-ask" id="gzA"></div><div class="gz-field" id="gzF">' + [0, 2, 4, 6, 8].map(p => '<i class="gz-bed" style="top:' + gzY(p) + '"></i>').join('') +
+        '<i class="gz-bed gz-short" style="top:' + gzY(-2) + '"></i><div class="gz-signs" id="gzS"></div><div class="gz-plants" id="gzP"></div><div class="gz-hint" id="gzH">👉</div></div><div class="lab-msg" id="gzM"></div>');
+      $('#play').classList.add('no-kbd');
+      Object.assign(G, { kind: 'grzadki', round: 0, total: 10, ok: 0, miss: 0, busy: true, want: null });
+      if (s.ch === 0) $('#gzS').innerHTML = ORD.split('').map(n => '<span style="top:' + gzY(STEP[n]) + ';background:' + color(n) + '">' + n + '</span>').join('');   // poziom 1: tabliczki z literkami
+      $('#gzF').onpointerdown = e => gzTap(G, e);
+      gzScore(); later(G, 500, () => gzRound(G));
+    },
+    press() { },                                            // tu sadzimy palcem / myszką
+  });
+  const GZ_TOP = 0.1, GZ_GAP = 0.155;                                          // grządka górna na 10% pola, odstępy 15,5% (jak w CSS)
+  const gzY = p => ((GZ_TOP + (4 - p / 2) * GZ_GAP) * 100).toFixed(2) + '%';   // pozycja (krok pięciolinii) → wysokość na polu
+  function gzScore() { score('🧺 <b>' + G.ok + '</b> / ' + G.total); prog(G.round / G.total); }
+  function gzRound(g) {
+    const pool = g.notes.length > 3 ? g.notes : ['C', 'D', 'E', 'F', 'G'].slice(0, 5);
+    let n; do { n = pick(pool); } while (n === g.want && pool.length > 1);
+    g.want = n; g.veg = pick(VEG); g.busy = false; $('#gzH').classList.remove('on');
+    const lvl = g.st.ch;
+    $('#gzA').innerHTML = animal(n, 'spiewa') + '<div class="gz-bubble">' + g.veg + ' Posadź mi ' + (lvl === 2 ? 'warzywko <b>tam, gdzie mieszkam</b> — posłuchaj, kto śpiewa!' : 'warzywko u mnie: <b style="color:' + color(n) + '">' + n + '</b>') + '</div>';
+    if (lvl === 2) $('#gzA img').style.filter = 'brightness(0) opacity(0.35)';        // poziom 3: tylko słuch
+    sing(n, 0.9);
+    $('#gzM').textContent = 'Stuknij miejsce: na grządce czy pomiędzy grządkami?';
+  }
+  function gzTap(g, e) {
+    if (!alive(g) || g.busy) return;
+    const F = $('#gzF'), r = F.getBoundingClientRect(), top = GZ_TOP * r.height, gap = GZ_GAP * r.height;
+    const y = e.clientY - r.top, p = Math.round((4 - (y - top) / gap) * 2);           // najbliższe miejsce: linia albo pole
+    if (p < -3 || p > 9) return;
+    g.busy = true;
+    const x = Math.max(8, Math.min(92, (e.clientX - r.left) / r.width * 100)), good = p === STEP[g.want];
+    const v = document.createElement('span'); v.className = 'gz-veg' + (good ? ' grow' : ' bad'); v.textContent = g.veg;
+    v.style.left = x + '%'; v.style.top = gzY(p); $('#gzP').appendChild(v);
+    const im = $('#gzA img');
+    if (good) {
+      g.ok++; sing(g.want, 0.7); SqAudio.sparkle(); if (im) { im.style.filter = ''; setPose(im, g.want, 'skacze', 900); }
+      $('#gzM').textContent = rnd(['Rośnie! Dobre miejsce!', 'Pięknie posadzone!', 'Mniam! Brawo!']) + ' (' + g.want + (STEP[g.want] % 2 === 0 ? ' — na grządce)' : ' — pomiędzy grządkami)');
+    } else {
+      g.miss++; SqAudio.oops(); if (im) { im.style.filter = ''; setPose(im, g.want, 'smutny', 1200); }
+      setTimeout(() => v.remove(), 1100);
+      const h = $('#gzH'); h.style.top = gzY(STEP[g.want]); h.classList.add('on');
+      $('#gzM').textContent = g.want + ' mieszka ' + (STEP[g.want] === -2 ? 'na małej grządce pod spodem' : STEP[g.want] % 2 === 0 ? 'NA grządce' : 'POMIĘDZY grządkami') + ' — tu, gdzie strzałka.';
+    }
+    g.round++; gzScore();
+    if (g.round >= g.total) later(g, 1500, () => finish(g.ok / g.total, 'Dobrze posadzone: <b>' + g.ok + '</b> z ' + g.total));
+    else later(g, good ? 1300 : 2000, () => gzRound(g));
+  }
+
+  /* ───────── nowe tryby: tytuły i opisy (pokazują się przy starcie) ───────── */
+  Object.assign(SQ_GAMES, {
+    echo:    { title: 'Echo w grocie', icon: '💎', desc: 'Zwierzątko śpiewa krótką melodię z kilku nut — <b>posłuchaj i zagraj ją tak samo</b>. Grota odpowiada echem, a za każdą powtórzoną melodię rośnie świecący kryształ. Na poziomie 1 klawisze podpowiadają, potem już tylko słuch!' },
+    wyzej:   { title: 'Kto mieszka wyżej?', icon: '🪜', desc: 'Dwa zwierzątka zaśpiewają po kolei. <b>Kliknij to, które zaśpiewało wyżej</b> (albo zagraj jego nutę). Za dobrą odpowiedź kibic wchodzi o stopień wyżej po schodkach.' },
+    staw:    { title: 'Kąpiel w stawie', icon: '💦', desc: 'Zwierzątka skaczą z pomostu do stawu. <b>Zagraj nutę zwierzątka dokładnie wtedy, gdy dotknie wody</b> — kiedy kółko na wodzie się zamknie. Z każdym skokiem jest trochę szybciej!' },
+    ogrod:   { title: 'Ogród nutek', icon: '🌷', desc: 'Na grządkach rosną kwiatki z literkami — to nutki melodii z kart. <b>Zagraj nutę kwiatka, nad którym jest konewka</b>, a zakwitnie. Na koniec cały ogród kwitnie i zagra twoją melodię.' },
+    pociag:  { title: 'Pociąg z wagonikami', icon: '🚂', desc: 'Wagoniki z literkami się pomieszały! <b>Doczepiaj je po kolei jak w gamie</b> — C, D, E… (klikaj wagoniki albo graj nuty). W drugiej rundzie od końca. Potem pociąg odjeżdża, a każdy wagonik gra swoją nutę.' },
+    dlugie:  { title: 'Długie i krótkie', icon: '🐌', desc: 'Ślimak 🐌 to <b>długa nuta</b> — trzymaj klawisz, aż balonik się nadmucha. Żabka 🐸 to <b>krótka nuta</b> — szybko puść. Na pianinie: niech dźwięk brzmi długo albo krótko.' },
+    chmurki: { title: 'Chmurki-pytajki', icon: '🌈', desc: 'Nad górą płyną chmurki z nutką na pięciolinii. <b>Zagraj tę nutę, zanim chmurka doleci do szczytu</b> — zamieni się w tęczę! (C na dodanej linii pod spodem, E na 1. linii, G na 2., H na 3.)' },
+    grzadki: { title: 'Warzywne grządki', icon: '🥕', desc: 'Pięć długich grządek i trawa między nimi — trochę jak pięciolinia! Zwierzątko prosi o warzywko u siebie: <b>posadź je NA grządce albo POMIĘDZY grządkami</b>. E mieszka na 1. grządce, F między 1. a 2., G na 2., A między 2. a 3., H na 3.; D pod 1. grządką, a C na małej grządce pod spodem. Poziom 1: tabliczki z literkami, poziom 3: tylko słuch.' },
+    koncert: { title: 'Koncert gromadki', icon: '🪄', desc: 'Jesteś dyrygentem! Gromadka gra melodię, a ty <b>machasz batutą na każde uderzenie</b> (przycisk, spacja albo dowolny dźwięk na pianinie). Gdy nie machasz w rytm, orkiestra zwalnia. Na końcu — ukłon i brawa!' },
+  });
+
+  /* ───────── lista zadań (zamiast mapy) ───────── */
+  const st = (o, ci, key) => { const lv = o.notes ? 'nuty ' + o.notes.split('').join(' ') : LV[ci];
+    return Object.assign({ lab: true, ch: ci, idx: -1, id: 'lab-' + key + '-' + ci, tag: 'Wersja testowa · ' + lv, sub: 'Wersja testowa · ' + lv }, o); };
+  const CAT = [
+    { h: 'Zadania z gry (oryginalne wersje)', items: [
+      { key: 'paski', icon: '🎵', title: 'Melodia z kart (paski)', desc: 'Paski z nutkami-zwierzątkami — te same melodie co na kartach „Squishy” z lekcji (karty 1–30). Grasz po kolei nutę po nucie, długie nuty trzeba przytrzymać, w tle grają akordy. Mikrofon słyszy pianino.',
+        variants: SQ_EX.slice(0, 30).map((e, i) => ({ label: (i + 1) + '. ' + e.title + ' (poz. ' + e.level + ')', make: () => st({ ex: i + 1 }, e.level - 1, 'ex' + (i + 1)) })) },
+      { key: 'lot', icon: '🪽', title: 'Lecące zwierzątka', desc: 'Zwierzątka lecą w twoją stronę — naciśnij klawisz zwierzątka, zanim doleci. Trzy wersje: z obrazkami na klawiszach, bez literek i „Wielki lot” (klawisze bez podpisów, szybciej).',
+        variants: [1, 2, 3].map(v => ({ label: SQ_FLY_LEVELS[v].icon + ' ' + SQ_FLY_LEVELS[v].title, make: ci => st({ fly: v }, ci, 'fly' + v) })), levels: true },
+      { key: 'paletka', icon: '🏸', title: 'Paletka', desc: SQ_GAMES.paletka.desc, make: ci => st({ game: 'paletka', ex: [1, 12, 22][ci] }, ci, 'paletka'), levels: true },
+      { key: 'kolejka', icon: '🚡', title: 'Kolejka: wsiadanie + jazda', desc: SQ_GAMES.krzeselka.desc, make: ci => st({ game: 'krzeselka', ride: ci + 1, notes: [ 'CDEFG', 'CDEFGAH', 'CDEFGAH'][ci] }, ci, 'krzeselka'), levels: true },
+      { key: 'linie', icon: '🎼', title: 'Podróż kolejką (sama jazda)', desc: SQ_GAMES.linie.desc,
+        variants: [1, 2, 3].map(v => ({ label: v + ': ' + SQ_GAMES.linie.names[v], make: ci => st({ game: 'linie', lvl: v, notes: 'CDEFGAH' }, 2, 'linie' + v) })) },
+      { key: 'pong', icon: '🏓', title: 'Ping-pong', desc: SQ_GAMES.pong.desc, make: ci => st({ game: 'pong', notes: NOTES[ci] }, ci, 'pong'), levels: true },
+      { key: 'skakanka', icon: '🪢', title: 'Skakanka', desc: SQ_GAMES.skakanka.desc, make: ci => st({ game: 'skakanka', notes: NOTES[ci] }, ci, 'skakanka'), levels: true },
+      { key: 'final', icon: '🏔️', title: 'Wielki finał (Zator)', desc: 'Filmik ze spritów, a potem 6 linijek wspólnego grania — każda linijka robi rysę w Zatorze, a na końcu wielki akord rozbija go i tryska fontanna.', make: () => st({ ex: 31, boss: true }, 2, 'final') },
+    ] },
+    { h: 'Nowe tryby — do przetestowania', items: ['echo', 'wyzej', 'staw', 'ogrod', 'pociag', 'dlugie', 'chmurki', 'koncert', 'grzadki'].map(g => (
+      { key: g, icon: SQ_GAMES[g].icon, title: SQ_GAMES[g].title, desc: SQ_GAMES[g].desc, make: ci => st({ game: g }, ci, g), levels: true, fresh: true })) },
+  ];
+  const sel = {};
+  api.render = () => {
+    document.querySelectorAll('#home .wrap > *').forEach(e => { if (e.id !== 'labList') e.classList.add('hidden'); });
+    let box = $('#labList'); if (!box) { box = document.createElement('div'); box.id = 'labList'; $('#home .wrap').prepend(box); }
+    $('#starTotal').textContent = totalStars();
+    box.innerHTML = '<div class="lab-head"><h2>🧪 Wersja testowa</h2><p>Bez mapy — każde zadanie osobno, z opisem. Wybierz poziom i zagraj. Zmiany najpierw trafiają tutaj; postęp zapisuje się osobno.</p></div>' +
+      CAT.map((c, ci) => '<h3 class="lab-h">' + c.h + '</h3><div class="lab-grid">' + c.items.map(it => {
+        const s0 = sel[it.key] || { v: 0, l: 0 };
+        return '<div class="lab-card' + (it.fresh ? ' fresh' : '') + '" data-k="' + it.key + '"><div class="lc-top"><span class="lc-icon">' + (it.fresh ? '' : btnIcon(it.key === 'kolejka' ? 'krzeselka' : it.key, '')) + it.icon + '</span><h4>' + esc(it.title) + '</h4>' + (it.fresh ? '<span class="lc-new">NOWE</span>' : '') + '</div>' +
+          '<p>' + it.desc + '</p><div class="lc-ctl">' +
+          (it.variants ? '<select class="lc-var">' + it.variants.map((v, i) => '<option value="' + i + '"' + (i === s0.v ? ' selected' : '') + '>' + esc(v.label) + '</option>').join('') + '</select>' : '') +
+          (it.levels ? '<span class="lc-lv">' + [0, 1, 2].map(l => '<button class="chip-btn' + (l === s0.l ? ' on' : '') + '" data-l="' + l + '">' + (l + 1) + '</button>').join('') + '</span>' : '') +
+          '<button class="big-btn lc-go">▶ Zagraj</button></div></div>';
+      }).join('') + '</div>').join('');
+    box.querySelectorAll('.lc-icon .bi').forEach(b => b.remove());   // w liście wystarczy emoji
+    box.querySelectorAll('.lab-card').forEach(card => {
+      const it = CAT.flatMap(c => c.items).find(x => x.key === card.dataset.k), s0 = sel[it.key] = sel[it.key] || { v: 0, l: 0 };
+      const v = card.querySelector('.lc-var'); if (v) v.onchange = () => { s0.v = +v.value; };
+      card.querySelectorAll('.lc-lv button').forEach(b => b.onclick = () => { s0.l = +b.dataset.l; card.querySelectorAll('.lc-lv button').forEach(x => x.classList.toggle('on', x === b)); });
+      card.querySelector('.lc-go').onclick = () => { SqAudio.pop(); const mk = it.variants ? it.variants[s0.v].make : it.make; openStation(mk(s0.l)); };
+    });
+  };
+  return api;
+})();
