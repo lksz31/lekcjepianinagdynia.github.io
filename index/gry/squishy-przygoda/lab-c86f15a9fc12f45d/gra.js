@@ -1090,7 +1090,7 @@ function finishStation(stars, stats) {
     '<div class="result-stats">' + stats + '</div>' +
     '<div class="portrait talk"><img src="' + kc.img + '" alt=""></div><div class="say">' + esc(msg) + '</div>' +
     '<div class="btns">' + (stars && (next || labNext) ? '<button class="big-btn" id="rNext">' + (labNext ? 'Dalej: do stawu 💦' : 'Dalej ▶') + '</button>' : '') +
-    '<button class="big-btn ' + (stars ? 'blue' : '') + '" id="rAgain">↻ Jeszcze raz</button><button class="big-btn gray" id="rMap">' + (s.lab ? 'Lista' : 'Mapa') + '</button></div></div>');
+    (s.lab && s.game === 'dlugie' ? '<button class="big-btn" id="rCont">▶ Graj dalej</button>' : '') + '<button class="big-btn ' + (stars ? 'blue' : '') + '" id="rAgain">↻ Jeszcze raz</button><button class="big-btn gray" id="rMap">' + (s.lab ? 'Lista' : 'Mapa') + '</button></div></div>');
   const sp = card.querySelectorAll('.result-stars span');
   // gwiazdki zapełniają się procentowo: zdobyte są pełne, a następna wypełnia się tyle, ile brakuje do niej w wyniku
   const pct = starPct(stars, stats), fill = Math.max(stars, Math.min(3, pct * 3));
@@ -1101,6 +1101,7 @@ function finishStation(stars, stats) {
   const usedMic = G.useMic;
   const after = cb => { stopTalk(); closeOv(); if (s.lab) cb(); else runUnlocks(cb); };
   if ($('#rNext')) $('#rNext').onclick = () => after(() => { stopPlay(); if (labNext) { openStation(labNext); return; } showHomeQuiet(); openStation(next.idx); });
+  if ($('#rCont')) $('#rCont').onclick = () => after(() => { stopPlay(); startPlay(Object.assign({}, s, { cont: true }), usedMic); });   // wersja testowa: ten sam poziom dalej (zebrane balony zostają)
   $('#rAgain').onclick = () => after(() => { stopPlay(); startPlay(s.lab ? s : s.practice ? practiceStation(s.game) : s.idx, usedMic); });
   $('#rMap').onclick = () => after(() => goHome());
 }

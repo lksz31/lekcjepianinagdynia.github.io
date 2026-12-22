@@ -1315,8 +1315,8 @@ const MG = (() => {
   // filmik czeka, aż skończy mówić (G.talkEnd), żeby wypowiedzi na siebie nie wchodziły
   const finSay = (n, text, ms = 2600) => { const a = finAni(n); if (!a || G.skip) return;
     const plan = say(text, ch(n), { max: 34 });
-    const b = bubble(a, '<span class="ch-say"><i class="cl" style="background:' + ch(n).color + '">' + n + '</i> <span class="tx">' + text + '</span></span>', Math.max(ms, plan.ms + 1300), { tag: 'fin', replace: false });
-    writeOut(b.querySelector('.tx'), plan); G.talkEnd = performance.now() + plan.ms + 350; };
+    const b = bubble(a, '<span class="ch-say"><i class="cl" style="background:' + ch(n).color + '">' + n + '</i> <span class="tx">' + text + '</span></span>', Math.max(ms, plan.ms + 2800), { tag: 'fin', replace: false });
+    writeOut(b.querySelector('.tx'), plan); G.talkEnd = performance.now() + plan.ms + 1700; };   // po wypowiedzi chwila na przeczytanie
   const finCap = text => { const c = $('#finCap'); if (!c) return; c.classList.remove('on', 'writing', 'talking'); void c.offsetWidth; c.innerHTML = text; if (text) { c.classList.add('on'); writeOut(c, SqBabble.plan(text, { max: 40 })); } };   // napis pisze się po wyrazie (bez głosu)
   function finZoom(n, k) {                                  // kamera: przybliżenie na jedno zwierzątko (albo powrót)
     const cam = $('#finCam'); if (!cam) return;
