@@ -230,10 +230,11 @@ function obrazek(e,px){
 
 /* ---------- noc i potwory ----------
    Potworami rusza gospodarz, tak jak mieszkańcami. Serca każdy liczy u siebie. */
-const POTWORY=window.SWIAT_POTWORY,SERC=5;
+const POTWORY=window.SWIAT_POTWORY,SERC=5,NA_NOC=10,NARAZ=3;
 let wrogowie=[],nrWroga=1,zegarWroga=0,byloCiemno=false,serca=SERC,zegarSerca=0;
 const pora=()=>(Date.now()/1000%480)/480; // doba trwa 8 minut
 const ciemno=()=>Math.cos(pora()*Math.PI*2)>.6;
+const nrNocy=()=>Math.floor((Date.now()/1000+240)/480); // zmienia się w południe, więc jedna noc ma jeden numer
 const wDomuJest=p=>DZIALKI.some(d=>p.x>d.x0&&p.x<d.x0+7&&p.y>d.y0&&p.y<d.y0+5);
 const przySwietle=(x,y)=>M.rzeczy.some(q=>q.typ==='latarnia'&&zniszczony(q)&&odl(q.x,q.y,x,y)<3.2);
 const ruszaSie=w=>!(w.mroz>0||w.taniec>0||w.walka>0);
@@ -251,11 +252,13 @@ function ruszWrogow(dt){
   if(!c){if(wrogowie.length){wrogowie.forEach(w=>efekty.push({typ:'dym',x:w.x,y:w.y,t:0,max:.8}));wrogowie=[]}return}
   const cele=[otwarte?null:ja,on].filter(p=>p&&!wDomuJest(p)),lv=Math.max(poziom(),on?1+Math.floor(innyXp/30):0);
   if(lv<2||otwarte&&!on)return;
-  if((zegarWroga-=dt)<0&&cele.length&&wrogowie.length<Math.min(7,2+Math.floor(lv/3))+(on?1:0)){
-    zegarWroga=6;const p=los(cele);
+  // najwyżej 10 potworów na noc, licząc też te sprzed odświeżenia strony
+  if(!P.noc||P.noc.nr!==nrNocy())P.noc={nr:nrNocy(),ile:0};
+  if((zegarWroga-=dt)<0&&cele.length&&P.noc.ile<NA_NOC&&wrogowie.length<NARAZ){
+    zegarWroga=12;const p=los(cele);
     for(let i=0;i<20;i++){const k=Math.random()*6.28,r=8+Math.random()*3,x=p.x+Math.cos(k)*r,y=p.y+Math.sin(k)*r;
       if(x<1||y<1||x>W-1||y>H-1||!M.osiag[M.I(x|0,y|0)]||naDzialce(x,y)||przySwietle(x,y)||!wejdzie(x,y))continue;
-      const rodz=los(Object.keys(POTWORY).filter(r=>POTWORY[r][4]<=lv));wrogowie.push(nowyWrog(nrWroga++,rodz,x,y,POTWORY[rodz][2]));efekty.push({typ:'dym',x,y,t:0,max:.8});break}
+      const rodz=los(Object.keys(POTWORY).filter(r=>POTWORY[r][4]<=lv));wrogowie.push(nowyWrog(nrWroga++,rodz,x,y,POTWORY[rodz][2]));P.noc.ile++;zapisz();efekty.push({typ:'dym',x,y,t:0,max:.8});break}
   }
   for(const w of wrogowie){
     w.idzie=false;if(!ruszaSie(w))continue;
