@@ -152,10 +152,10 @@ function rysuj(){
 function uloz(){const r=$('karty'),t=r.getBoundingClientRect().top+window.scrollY;r.style.height=Math.max(500,Math.min(860,window.innerHeight-t-10))+'px'}
 
 /* ---------- pojedynek z mieszkańcem, tylko na tym urządzeniu ---------- */
-function pojedynek(root,{npc,postac,slowa,poziomy,koniec}){
+function pojedynek(root,{npc,twarz,slowa,poziomy,koniec}){
   let zegar=0,zyje=true;
   const g=rozdaj({},[slowa,tasuj([...slowa,...slowa.slice(0,3)])],poziomy);
-  const o={imie:k=>k?npc.imie:'Ty',awatar:k=>api.awatar(k?'@'+npc.e:postac),akcja:d=>{if(ruch(g,0,d))po()},dalej:()=>{clearTimeout(zegar);nastepna(g);po()},koniec:w=>koniec(w)};
+  const o={imie:k=>k?npc.imie:'Ty',awatar:twarz,akcja:d=>{if(ruch(g,0,d))po()},dalej:()=>{clearTimeout(zegar);nastepna(g);po()},koniec:w=>koniec(w)};
   function po(){
     if(!zyje)return;dzwiekRuchu(g);widok(root,g,0,o);clearTimeout(zegar);
     if(g.faza==='gra'&&g.tura===1)zegar=setTimeout(()=>{if(zyje&&ruch(g,1,bot(g)))po()},1400);

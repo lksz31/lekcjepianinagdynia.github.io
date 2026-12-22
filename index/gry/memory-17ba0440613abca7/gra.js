@@ -17,7 +17,7 @@ const tasuj=a=>{for(let i=a.length-1;i>0;i--){const j=losuj(i+1);[a[i],a[j]]=[a[
 const el=(tag,klasa,tekst)=>{const e=document.createElement(tag);if(klasa)e.className=klasa;if(tekst!=null)e.textContent=tekst;return e};
 
 const TRYBY={memory:'Memory',bieg:'Bieg do słowa',quiz:'Quiz na czas',karty:'Bitwa na karty',swiat:'Otwarty świat'};
-let ust=Object.assign({tryb:'memory',rund:10,sek:7,poziomy:['A1'],kol:4,wie:4,imie:'',postac:'toro',zdjecia:true},trwale('ust'));
+let ust=Object.assign({tryb:'memory',rund:10,sek:7,poziomy:['A1'],kol:4,wie:4,imie:'',postac:'czesio',zdjecia:true},trwale('ust'));
 let rola=null;            // 'solo' | 'host' | 'gosc'
 let G=null;               // stan gry
 let kod=null, czasomierz=0;

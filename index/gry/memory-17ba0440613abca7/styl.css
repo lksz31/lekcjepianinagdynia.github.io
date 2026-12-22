@@ -229,6 +229,9 @@ button:disabled{opacity:.45;cursor:not-allowed}
 #quiz[data-faza=pyt] .qOdp:disabled:not(.moja){opacity:.4}
 .qOdp.zla{opacity:.4}.qOdp.dobra{box-shadow:0 0 0 4px var(--szafran)}
 .qKto{position:absolute;right:6px;top:-8px;display:flex}.qKto .awatar{width:34px;height:34px;font-size:22px;border:2px solid #fff}
+.awatar.sq canvas{width:100%;height:100%;object-fit:contain}
+.swTwarz.awatar{width:92px;height:92px;background:none;overflow:visible;border-radius:0}
+.swZagadka .awatar{width:110px;height:110px;margin:auto;background:none;border-radius:0}
 /* bitwa na karty */
 #karty,#swOkno.karty{display:flex;flex-direction:column;gap:6px;border-radius:10px;background:#3b2417 radial-gradient(ellipse at center,#6b4329,#2f1b10);color:var(--biel);container-type:size}
 #karty{position:relative;overflow:hidden;padding:6px;isolation:isolate}#swOkno.karty{padding:6px;place-items:stretch;overflow:hidden}

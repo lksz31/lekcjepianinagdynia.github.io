@@ -29,7 +29,7 @@ window.SWIAT_TEKSTY={
  hej:[['¡Hola! ¿Qué tal?','Cześć! Co słychać?'],['¡Buenos días, viajero!','Dzień dobry, wędrowcze!'],['¡Qué bien verte!','Jak dobrze Cię widzieć!'],['Hace buen tiempo, ¿verdad?','Ładna pogoda, prawda?']],
  maga:['Conozco palabras legendarias. ¿Te atreves?','Znam legendarne słowa. Odważysz się?'],
  foto:[s=>[`Necesito una foto: «${s}». ¿Me ayudas?`,'Potrzebuję zdjęcia tej rzeczy. Pomożesz mi?'],s=>[`Busco «${s}». ¿Puedes hacerle una foto?`,'Szukam tego. Zrobisz temu zdjęcie?']],
- ogien:['Está muy oscuro. ¿Enciendes tres faroles?','Jest bardzo ciemno. Zapalisz trzy latarnie?'],
+ ogien:['Está muy oscuro. ¿Enciendes tres setas mágicas?','Jest bardzo ciemno. Zapalisz trzy magiczne grzyby?'],
  glaz:['Hay demasiadas piedras. ¿Rompes tres?','Jest za dużo głazów. Rozbijesz trzy?'],
  zlodziej:['¡El ladrón corre muy rápido! ¿Lo detienes?','Złodziej biega bardzo szybko! Zatrzymasz go?'],
  czekam:['Todavía te espero.','Wciąż na Ciebie czekam.'],
@@ -37,4 +37,10 @@ window.SWIAT_TEKSTY={
  pelno:['Ya tienes tres tareas.','Masz już trzy zadania.'],
  zlapany:['¡Vale, vale! Me rindo.','Dobra, dobra! Poddaję się.'],
  auc:['¡Ay!','¡Quema!','¡Oye!','¡Cuidado!'],trzesie:['¡Ay, ay, ay!','¡Socorro!','¡Tiembla todo!'],mroz:['¡Qué frío!','¡Brrr!']
+};
+/* grafiki ze Squishy Przygody: mieszkańcy, słowa i zastępstwa dla postaci, które mają tylko emoji */
+window.SWIAT_SQ={
+ npc:{rosa:'owca',luis:'ptak',paco:'jurek',ines:'tymek',maria:'krowa',pedro:'smyk',duende:'bebniak',mar:'bablo',luz:'swietlik',ladron:'lis'},
+ slowa:{'el cumpleaños':'prezent','el estribillo':'mikrofon','el éxito':'gwiazdka','el ensayo':'pianino','pírrico':'E','terco':'koza','pusilánime':'krolik','la tregua':'ptak-lot','el aguacero':'chmurka-smutna','inefable':'chmurka-wesola','el vaivén':'hustawka','el desarrollo':'paproc','el rencor':'zator','la hecatombe':'pekniete'},
+ gracz:{czesio:'C',dino:'D',ela:'E',fela:'F',gucio:'G',adas:'A',hania:'H',toro:'E',lince:'C',flamenco:'D',zorro:'F',alpaca:'H',guacamayo:'A',tortuga:'C',pulpo:'D'}
 };
