@@ -3,7 +3,7 @@
 (function(){
 'use strict';
 const $=id=>document.getElementById(id);
-const POZIOMY=Object.keys(window.SLOWKA), PARY=[6,8,10,12,15];
+const POZIOMY=Object.keys(window.SLOWKA), MAKS=15;
 const PREFIKS='memo-espl-17ba04-', ZNAKI='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const PODGLAD=1900, CISZA=12000;
 
@@ -16,27 +16,30 @@ const losuj=n=>crypto.getRandomValues(new Uint32Array(1))[0]%n;
 const tasuj=a=>{for(let i=a.length-1;i>0;i--){const j=losuj(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 const el=(tag,klasa,tekst)=>{const e=document.createElement(tag);if(klasa)e.className=klasa;if(tekst!=null)e.textContent=tekst;return e};
 
-let ust=Object.assign({poziomy:['A1'],pary:8,imie:''},trwale('ust'));
+let ust=Object.assign({poziomy:['A1'],kol:4,wie:4,imie:''},trwale('ust'));
 let rola=null;            // 'solo' | 'host' | 'gosc'
 let G=null;               // stan gry
 let kod=null, czasomierz=0;
 
 /* ---------- zasady ---------- */
-function dobierz(){
+const parNa=(kol,wie)=>Math.floor(kol*wie/2);
+const ileSlow=poziomy=>poziomy.reduce((n,p)=>n+window.SLOWKA[p].length,0);
+const zaMalo=(poziomy,par)=>ileSlow(poziomy)<par?`Ta plansza potrzebuje ${par} słów, a wybrane poziomy mają ${ileSlow(poziomy)}. Zaznacz więcej poziomów${par>ileSlow(POZIOMY)?' albo zmniejsz planszę':''}.`:'';
+function dobierz(poziomy,par){
   const widziane=trwale('widziane')||{};
   // najpierw słowa najrzadziej widziane, żeby kolejne gry się nie powtarzały
-  const pula=tasuj(ust.poziomy.flatMap(p=>window.SLOWKA[p].map(s=>[p,...s])))
-    .sort((a,b)=>(widziane[a[1]]||0)-(widziane[b[1]]||0)).slice(0,ust.pary);
+  const pula=tasuj(poziomy.flatMap(p=>window.SLOWKA[p].map(s=>[p,...s])))
+    .sort((a,b)=>(widziane[a[1]]||0)-(widziane[b[1]]||0)).slice(0,par);
   pula.forEach(s=>widziane[s[1]]=(widziane[s[1]]||0)+1);
   trwale('widziane',widziane);
   return pula;
 }
-function nowaGra(imiona){
+function nowaGra(imiona,poziomy,kol,wie){
   clearTimeout(czasomierz);
-  const slowa=dobierz(), runda=G?G.runda+1:1;
+  const slowa=dobierz(poziomy,parNa(kol,wie)), runda=G?G.runda+1:1;
   G={id:losuj(1e9),runda,slowa,talia:tasuj(slowa.flatMap((_,i)=>[[i,'pl'],[i,'es']])),
      otwarte:[],czyje:slowa.map(()=>null),kolej:[],tura:(runda-1)%imiona.length,imiona,
-     pkt:imiona.map(()=>0),proby:0,blok:false};
+     pkt:imiona.map(()=>0),proby:0,blok:false,poziomy,kol,wie,prop:null,odmowa:null,seria:0};
   rozglos();
 }
 const koniec=()=>G.czyje.every(c=>c!==null);
@@ -49,8 +52,8 @@ function odkryj(i,gracz){
   if(G.otwarte.length===2){
     G.proby++;
     if(G.talia[G.otwarte[0]][0]===s){
-      G.czyje[s]=gracz;G.pkt[gracz]++;G.kolej.push(s);G.otwarte=[];
-    }else{G.blok=true;czasomierz=setTimeout(zakryj,PODGLAD)}
+      G.czyje[s]=gracz;G.pkt[gracz]++;G.kolej.push(s);G.otwarte=[];G.seria=(G.seria||0)+1;
+    }else{G.blok=true;G.seria=0;czasomierz=setTimeout(zakryj,PODGLAD)}
   }
   rozglos();
 }
@@ -59,6 +62,25 @@ function zakryj(){
   G.otwarte=[];G.blok=false;G.tura=(G.tura+1)%G.imiona.length;
   rozglos();
 }
+/* Nowe losowanie i zmiana poziomów. We dwoje: jedna osoba proponuje, druga musi potwierdzić. */
+function zaproponuj(lista,gracz){
+  if(!G||G.prop||!Array.isArray(lista))return;
+  const poziomy=POZIOMY.filter(p=>lista.includes(p));
+  if(!poziomy.length||zaMalo(poziomy,G.slowa.length))return;
+  if(rola==='solo')return nowaGra(G.imiona,poziomy,G.kol,G.wie);
+  G.prop={id:losuj(1e9),kto:gracz,poziomy};G.odmowa=null;rozglos();
+}
+function odpowiedz(id,zgoda,gracz){
+  if(!G)return;
+  if(G.odmowa===gracz&&id===0){G.odmowa=null;return rozglos()}
+  const p=G.prop;
+  if(!p||p.id!==id)return;
+  if(p.kto===gracz){if(!zgoda){G.prop=null;rozglos()}return} // autor może tylko wycofać
+  if(zgoda)nowaGra(G.imiona,p.poziomy,G.kol,G.wie);
+  else{G.prop=null;G.odmowa=p.kto;rozglos()}
+}
+const wyslijPropozycje=poziomy=>rola==='gosc'?Siec.wyslij({t:'prop',poziomy}):zaproponuj(poziomy,0);
+const wyslijOdpowiedz=(id,zgoda)=>rola==='gosc'?Siec.wyslij({t:'odp',id,zgoda}):odpowiedz(id,zgoda,0);
 function rozglos(){
   sesja('gra',{rola,kod,G});
   if(rola==='host')Siec.wyslij({t:'stan',G});
@@ -73,25 +95,30 @@ function ruch(i){
 const ja=()=>rola==='gosc'?1:0;
 function ekran(id){for(const e of ['start','pokoj','gra'])$(e).hidden=e!==id;window.scrollTo(0,0)}
 
-let narysowana=null, znanych=0;
+let narysowana=null, znanych=0, kafle=[], bylyOtwarte=[];
 function rysuj(){
   if($('gra').hidden)ekran('gra');
   const nowa=narysowana!==G.id;
   if(nowa){
     narysowana=G.id;znanych=G.kolej.length;$('arkusz').hidden=true;$('lista').textContent='';
     G.kolej.forEach(s=>$('lista').prepend(wpis(s)));
-    $('plansza').replaceChildren(...G.talia.map(([s,j],i)=>{
+    kafle=G.talia.map(([s,j],i)=>{
       const b=el('button','karta '+j),sr=el('span','srodek'),przod=el('span','przod');
       b.type='button';sr.setAttribute('aria-hidden','true');
       const t=el('span','',G.slowa[s][j==='es'?1:2]);t.lang=j;
       przod.append(t);sr.append(el('span','tyl'),przod);b.append(sr);
       b.onclick=()=>{$('arkusz').hidden=true;ruch(i)};
       return b;
-    }));
+    });
+    bylyOtwarte=[];
+    const pola=[...kafle];
+    if(G.kol*G.wie%2){const s=el('div','srodkowy');s.setAttribute('aria-hidden','true');pola.splice(pola.length/2,0,s)} // nieparzysta plansza: ozdobny środek
+    $('plansza').replaceChildren(...pola);$('plansza').scrollLeft=0;
+    opcje('poziomyGra','checkbox',POZIOMY,G.poziomy);opisPanelu();panel(false);
     uloz();window.scrollTo(0,0);
   }
   const moja=G.tura===ja(), online=rola!=='solo', fin=koniec();
-  [...$('plansza').children].forEach((b,i)=>{
+  kafle.forEach((b,i)=>{
     const [s,j]=G.talia[i],c=G.czyje[s],widac=c!==null||G.otwarte.includes(i);
     b.classList.toggle('widac',widac);
     b.classList.toggle('para',c!==null);
@@ -99,6 +126,15 @@ function rysuj(){
     b.classList.toggle('jego',c!==null&&c!==ja());
     b.setAttribute('aria-label',`Karta ${i+1}, ${j==='es'?'hiszpańska':'polska'}: `+(widac?G.slowa[s][j==='es'?1:2]+(c!==null?' (znaleziona)':''):'zakryta'));
   });
+  // na dużej planszy pokaż kartę, którą odkryła druga osoba poza ekranem
+  const swieza=G.otwarte.find(i=>!bylyOtwarte.includes(i));
+  if(online&&!moja&&swieza!==undefined&&!nowa)kafle[swieza].scrollIntoView({behavior:'smooth',block:'nearest',inline:'nearest'});
+  if(!nowa){
+    if(G.kolej.length>znanych)swietuj(G.kolej[G.kolej.length-1],fin);
+    else if(swieza!==undefined){Dzwiek.karta();if(G.blok)Dzwiek.pudlo()}
+  }
+  bylyOtwarte=[...G.otwarte];
+  rysujPropozycje();
   $('plansza').classList.toggle('czeka',online&&!moja&&!fin);
 
   $('wynik').replaceChildren(...(online?[ja(),1-ja()].map(g=>{
@@ -121,6 +157,86 @@ function rysuj(){
     $('koniecTytul').textContent=!online?'Wszystkie pary znalezione':a===b?'Remis':a>b?'Wygrywasz!':`Wygrywa ${G.imiona[1-ja()]||'druga osoba'}`;
     $('koniecOpis').textContent=online?`Wynik ${a} : ${b}. Poniżej możesz powtórzyć wszystkie słowa.`:`Liczba prób: ${G.proby}. Poniżej możesz powtórzyć wszystkie słowa.`;
     document.querySelector('aside').scrollTop=0;
+  }
+}
+let pokazana='';
+function rysujPropozycje(){
+  const p=G.prop,b=$('propozycja'),klucz=p?'p'+p.id:G.odmowa===ja()?'odmowa':'';
+  opisPanelu();
+  if(klucz===pokazana&&b.hidden===!klucz)return;
+  pokazana=klucz;b.hidden=!klucz;
+  if(!klucz){b.replaceChildren();return uloz()}
+  const guzik=(tekst,klasa,id,zgoda)=>{const g=el('button',klasa,tekst);g.type='button';g.onclick=()=>wyslijOdpowiedz(id,zgoda);return g};
+  const opis=t=>el('p','',t);
+  if(!p)b.replaceChildren(opis('Druga osoba nie zgadza się na zmianę. Gracie dalej na tej planszy.'),guzik('OK','drugi',0,false));
+  else if(p.kto===ja())b.replaceChildren(opis(`Czekam na zgodę drugiej osoby. Nowe losowanie: ${p.poziomy.join(', ')}.`),guzik('Wycofaj','drugi',p.id,false));
+  else{
+    $('arkusz').hidden=true;panel(false);
+    b.replaceChildren(opis(`${G.imiona[p.kto]||'Druga osoba'} proponuje nowe losowanie: ${p.poziomy.join(', ')}.`+(koniec()?'':' Obecna plansza i wynik przepadną.')),guzik('Zgadzam się','glowny',p.id,true),guzik('Nie','drugi',p.id,false));
+  }
+  uloz();
+}
+const zaznaczone=gdzie=>[...$(gdzie).querySelectorAll(':checked')].map(i=>i.value);
+function opisPanelu(){
+  if(!G)return;
+  const brak=zaMalo(zaznaczone('poziomyGra'),G.slowa.length);
+  $('panelOpis').textContent=brak||(rola==='solo'?'Losowanie zaczyna nową planszę.':'Nowa plansza ruszy dopiero, gdy druga osoba się zgodzi.');
+  $('losuj').disabled=!!brak||!!G.prop;$('jeszcze').disabled=!!G.prop;
+}
+function panel(otwarty){$('panel').classList.toggle('otwarty',otwarty);$('pokazPanel').setAttribute('aria-expanded',otwarty)}
+/* ---------- dźwięki i serie ---------- */
+const Dzwiek=(function(){
+  let ctx=null,wl=trwale('dzwiek')!==false;
+  const SKALA=[64,65,68,69,71,72,74,76,77,80,81,83]; // E frygijska dominantowa, „hiszpańska”
+  // przeglądarka pozwala na dźwięk dopiero po dotknięciu strony
+  const obudz=()=>{if(!wl)return;try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume()}catch(e){}};
+  addEventListener('pointerdown',obudz,true);addEventListener('keydown',obudz,true);
+  function struna(midi,za,glosnosc=.2,dlugo=.9){
+    if(!wl||!ctx||ctx.state!=='running')return;
+    const t=ctx.currentTime+za,f=440*2**((midi-69)/12),g=ctx.createGain(),lp=ctx.createBiquadFilter();
+    lp.type='lowpass';lp.frequency.setValueAtTime(f*7,t);lp.frequency.exponentialRampToValueAtTime(f*1.5,t+dlugo*.6);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(glosnosc,t+.006);g.gain.exponentialRampToValueAtTime(.0005,t+dlugo);
+    for(const [typ,m,r] of [['triangle',1,1],['sawtooth',1.003,.25]]){
+      const o=ctx.createOscillator(),v=ctx.createGain();o.type=typ;o.frequency.value=f*m;v.gain.value=r;
+      o.connect(v).connect(lp);o.start(t);o.stop(t+dlugo);
+    }
+    lp.connect(g).connect(ctx.destination);
+  }
+  return {
+    karta(){struna(76,0,.05,.12)},
+    pudlo(){struna(53,.25,.12,.5);struna(52,.4,.12,.7)},
+    // im dłuższa seria, tym wyżej i więcej nut
+    para(seria){const od=Math.min(seria-1,5),ile=Math.min(3+seria-1,6);for(let i=0;i<ile;i++)struna(SKALA[Math.min(od+i*2,11)],.12+i*.085,.17)},
+    // kadencja andaluzyjska: a–G–F–E
+    koniec(){[[57,60,64],[55,59,62],[53,57,60],[52,56,59,64]].forEach((a,k)=>a.forEach((m,i)=>struna(m+12,.7+k*.34+i*.03,.12,k===3?2:.7)))},
+    wlaczony:()=>wl,
+    przelacz(){wl=!wl;trwale('dzwiek',wl);obudz();return wl}
+  };
+})();
+const spokojnie=matchMedia('(prefers-reduced-motion:reduce)');
+let znikanie=0;
+function swietuj(s,fin){
+  const n=G.seria||1;
+  Dzwiek.para(n);if(fin)Dzwiek.koniec();
+  if(n>1){
+    const b=$('seria');
+    b.replaceChildren(el('strong','',n<3?'¡Bien!':n<4?'¡Olé!':n<5?'¡Qué crack!':'¡Imparable!'),el('span','',`${n} ${n<5?'pary':'par'} z rzędu`));
+    b.className='';void b.offsetWidth;b.className='gra';
+    clearTimeout(znikanie);znikanie=setTimeout(()=>b.className='',1700);
+  }
+  if(!spokojnie.matches)kafle.forEach((k,i)=>{if(G.talia[i][0]===s)odlamki(k,Math.min(4+n*4,24))});
+}
+/* odłamki kafelków, tym więcej, im dłuższa seria */
+function odlamki(k,ile){
+  const r=k.getBoundingClientRect(),kolory=['#f6b830','#c2412d','#2456b8','#f7f9ff'];
+  k.firstChild.animate([{scale:1},{scale:1.12},{scale:1}],{duration:380,delay:200,easing:'ease-out'});
+  if(r.bottom<0||r.top>innerHeight||r.right<0||r.left>innerWidth)return;
+  for(let i=0;i<ile;i++){
+    const o=el('i','odlamek'),kat=Math.random()*6.28,d=50+Math.random()*(50+ile*5),x=Math.cos(kat)*d,y=Math.sin(kat)*d;
+    o.style.left=r.left+r.width/2+'px';o.style.top=r.top+r.height/2+'px';o.style.background=kolory[i%4];
+    document.body.append(o);
+    o.animate([{transform:'translate(-50%,-50%) scale(.3)',opacity:1},{transform:`translate(${x}px,${y}px) rotate(${x*3}deg)`,opacity:1,offset:.55},{transform:`translate(${x*1.2}px,${y+110}px) rotate(${x*6}deg)`,opacity:0}],
+      {duration:900+Math.random()*400,delay:200,easing:'cubic-bezier(.2,.7,.4,1)',fill:'backwards'}).onfinish=()=>o.remove();
   }
 }
 const GLOSNIK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12"/></svg>';
@@ -150,23 +266,20 @@ function powiedz(tekst){
   speechSynthesis.cancel();speechSynthesis.speak(u);
 }
 
-/* największe karty, które mieszczą się na ekranie */
+/* największe karty, które mieszczą się na ekranie przy wybranym układzie */
 function uloz(){
   if(!G||$('gra').hidden)return;
-  const p=$('plansza'),n=G.talia.length,luka=8,W=p.clientWidth,
-    H=window.innerHeight-p.getBoundingClientRect().top-window.scrollY-14;
-  let naj=null;
-  for(let k=3;k<=8;k++){
-    const r=Math.ceil(n/k),w=Math.min(190,(W-luka*(k-1))/k),h=Math.min(w*1.05,Math.max(64,(H-luka*(r-1))/r));
-    if(w<74&&k>3)break;
-    const ocena=Math.min(w,h*1.5)*Math.min(h,w)*(n%k?.8:1)*(r*(h+luka)>H+luka+1?.6:1);
-    if(!naj||ocena>naj.ocena)naj={ocena,k,w,h};
-  }
-  p.style.gridTemplateColumns=`repeat(${naj.k},${Math.floor(naj.w)}px)`;
-  p.style.gridAutoRows=Math.floor(naj.h)+'px';
+  const p=$('plansza'),luka=G.kol>7?5:8,W=p.clientWidth-4,
+    H=window.innerHeight-p.getBoundingClientRect().top-window.scrollY-18;
+  // poniżej 72 px słowa są nieczytelne: wtedy plansza się przewija
+  const w=Math.floor(Math.max(72,Math.min(190,(W-luka*(G.kol-1))/G.kol)));
+  const h=Math.floor(Math.min(w*1.05,Math.max(54,(H-luka*(G.wie-1))/G.wie)));
+  p.style.gap=luka+'px';
+  p.style.gridTemplateColumns=`repeat(${G.kol},${w}px)`;
+  p.style.gridAutoRows=h+'px';
   for(const t of p.querySelectorAll('.przod span')){
     const f=t.parentNode;
-    let px=Math.min(26,naj.w/5);
+    let px=Math.min(26,w/5);
     do{t.style.fontSize=px+'px';px-=.5}while(px>8&&(t.scrollWidth>f.clientWidth-10||t.offsetWidth>f.clientWidth-10||t.offsetHeight>f.clientHeight-10));
   }
 }
@@ -218,9 +331,10 @@ const Siec=(function(){
     if(rola==='host'){
       if(d.t==='czesc'){
         const imie=String(d.imie||'').slice(0,14);
-        if(G){G.imiona[1]=imie;rozglos()}else nowaGra([ust.imie,imie]);
+        if(G){G.imiona[1]=imie;rozglos()}else nowaGra([ust.imie,imie],ust.poziomy,ust.kol,ust.wie);
       }else if(d.t==='karta')odkryj(d.i,1);
-      else if(d.t==='jeszcze'&&G&&koniec())nowaGra(G.imiona);
+      else if(d.t==='prop')zaproponuj(d.poziomy,1);
+      else if(d.t==='odp')odpowiedz(d.id,d.zgoda===true,1);
       else if(d.t==='koniec'){const c=conn;conn=null;c.close();pokazLacze('Druga osoba wyszła z gry. Może wrócić tym samym linkiem albo kodem '+kod+'.')}
     }else if(rola==='gosc'){
       if(d.t==='stan'){G=d.G;rysuj();pokazLacze()}
@@ -304,25 +418,41 @@ function opcje(gdzie,typ,wartosci,wybrane){
   }));
 }
 opcje('poziomy','checkbox',POZIOMY,ust.poziomy);
-opcje('pary','radio',PARY,[ust.pary]);
+for(const id of ['kol','wie']){
+  for(let n=2;n<=MAKS;n++)$(id).append(new Option(n,n));
+  $(id).value=ust[id];
+}
+function opisRozmiaru(){
+  const n=ust.kol*ust.wie,par=parNa(ust.kol,ust.wie),brak=zaMalo(ust.poziomy,par);
+  $('rozmiarOpis').textContent=brak||`Kafelki: ${par*2}, pary: ${par}.`+(n%2?' Środkowe pole jest puste.':'')+(ust.kol>5?' Na telefonie szeroką planszę przesuwa się palcem.':'');
+  $('rozmiarOpis').classList.toggle('uwaga',!!brak);$('solo').disabled=$('zaloz').disabled=!!brak;
+}
+opisRozmiaru();
 $('imie').value=ust.imie;
 $('ustawienia').addEventListener('change',e=>{
-  const zazn=[...$('poziomy').querySelectorAll(':checked')].map(i=>i.value);
-  if(!zazn.length)e.target.checked=true; // co najmniej jeden poziom
-  zapiszUst();
+  if(!zaznaczone('poziomy').length)e.target.checked=true; // co najmniej jeden poziom
+  zapiszUst();opisRozmiaru();
 });
 function zapiszUst(){
-  ust={poziomy:[...$('poziomy').querySelectorAll(':checked')].map(i=>i.value),
-       pary:+$('pary').querySelector(':checked').value,imie:$('imie').value.trim().slice(0,14)};
+  ust={poziomy:zaznaczone('poziomy'),kol:+$('kol').value,wie:+$('wie').value,imie:$('imie').value.trim().slice(0,14)};
   trwale('ust',ust);
 }
 $('ustawienia').onsubmit=e=>e.preventDefault();
-$('solo').onclick=()=>{zapiszUst();blad('');rola='solo';G=null;nowaGra([ust.imie])};
+$('solo').onclick=()=>{zapiszUst();blad('');rola='solo';G=null;nowaGra([ust.imie],ust.poziomy,ust.kol,ust.wie)};
 $('zaloz').onclick=()=>{zapiszUst();blad('');zaloz()};
 $('dolacz').onsubmit=e=>{e.preventDefault();zapiszUst();blad('');dolacz($('kod').value)};
 $('anuluj').onclick=wyjdz;
 $('zakoncz').onclick=()=>{if(!G||koniec()||!G.proby||confirm('Zakończyć tę grę? Wynik przepadnie.'))wyjdz()};
-$('jeszcze').onclick=()=>{if(rola==='gosc')Siec.wyslij({t:'jeszcze'});else nowaGra(G.imiona)};
+$('jeszcze').onclick=()=>wyslijPropozycje(G.poziomy);
+$('dzwiek').setAttribute('aria-pressed',Dzwiek.wlaczony());
+$('dzwiek').onclick=()=>$('dzwiek').setAttribute('aria-pressed',Dzwiek.przelacz());
+$('pokazPanel').onclick=()=>{$('arkusz').hidden=true;panel(!$('panel').classList.contains('otwarty'))};
+$('panel').addEventListener('change',e=>{if(!zaznaczone('poziomyGra').length)e.target.checked=true;opisPanelu()});
+$('panel').onsubmit=e=>{
+  e.preventDefault();
+  if(rola==='solo'&&G.proby&&!koniec()&&!confirm('Wylosować nową planszę? Ta gra przepadnie.'))return;
+  panel(false);wyslijPropozycje(zaznaczone('poziomyGra'));
+};
 $('udostepnij').onclick=async()=>{
   try{
     if(navigator.share)await navigator.share({title:'Memory ES–PL',url:link()});
@@ -331,7 +461,9 @@ $('udostepnij').onclick=async()=>{
 };
 
 /* ---------- wejście z linku albo powrót po odświeżeniu ---------- */
-const zapis=sesja('gra'), zHasha=location.hash.slice(1);
+const zapis=sesja('gra');
+if(zapis&&zapis.G&&!zapis.G.kol)zapis.G=null; // gra zapisana przez starszą wersję strony
+const zHasha=location.hash.slice(1);
 if(zHasha&&!(zapis&&zapis.rola==='host'&&zapis.kod===zHasha))dolacz(zHasha);
 else if(zapis&&zapis.rola==='solo'&&zapis.G){rola='solo';G=zapis.G;rysuj();if(G.blok)czasomierz=setTimeout(zakryj,PODGLAD)}
 else if(zapis&&zapis.rola==='host'){
