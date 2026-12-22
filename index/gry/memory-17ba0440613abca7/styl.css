@@ -440,3 +440,11 @@ aside{padding-top:1.5rem}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 [data-tryb=quiz] .gracz.ja i{flex-shrink:0}
+
+/* więcej osób w pokoju */
+#zapros{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .8rem;margin-bottom:.8rem;padding:.6rem .8rem;border-radius:8px;background:#0b1530}#zapros[hidden]{display:none}#zapros p{margin:0}#zaprosKod{letter-spacing:.12em;color:var(--szafran)}#zaprosStan:empty{display:none}
+#wynik{overflow-x:auto;scrollbar-width:none}#wynik:has(.gracz:nth-child(3)){justify-content:flex-start}#wynik:has(.gracz:nth-child(3)) .gracz{flex:none;padding-inline:.3rem;gap:.35em}#wynik:has(.gracz:nth-child(3)) :is(small,.stosik){display:none}#wynik:has(.gracz:nth-child(3)) .gracz i{max-width:8.5em}
+#fotelOn.wielu{display:grid;grid-template-columns:repeat(2,auto);gap:2px 6px}#fotelOn.wielu .fotel{zoom:.62}
+@media(max-width:699px){#fotelOn.wielu{gap:2px;justify-content:center}#fotelOn.wielu .fotel{zoom:.42}#fotelOn.wielu .fotel b{display:none}}
+.duszek.para2{margin-left:-50px}.duszek.para3{margin-left:50px}.duszek.para4{margin-left:-8px;margin-top:-18px}.duszek.para5{margin-left:12px;margin-top:18px}
+.kKibic{margin:auto;font-weight:700;text-align:center}

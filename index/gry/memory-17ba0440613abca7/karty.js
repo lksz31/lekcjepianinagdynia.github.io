@@ -100,17 +100,18 @@ function pasek(g,k,ja,o){
   const zy=el('span','kZycia','♥'.repeat(Math.max(0,g.zycia[k]))+'♡'.repeat(2-Math.max(0,g.zycia[k])));zy.setAttribute('aria-label','Życia: '+g.zycia[k]);
   p.append(o.awatar(k),el('b','',o.imie(k)),zy,el('span','kIle',`${g.rece[k].length} kart`));if(g.pas[k]&&g.faza==='gra')p.append(el('span','kPas','pas'));p.append(el('strong','kSuma',suma(g,k)));return p;
 }
-const opisRuchu=(g,ja,o)=>{const x=g.ost;if(!x)return g.tura===ja?'Zaczynasz! Wybierz kartę, a potem rząd.':`Zaczyna ${o.imie(g.tura)}.`;const kto=x.k===ja?'Ty':o.imie(x.k);return kto+': '+(x.co==='pas'?'pas':x.co==='moc'?MOCE[x.m][0]+' '+MOCE[x.m][1]:`${RZEDY[x.r||0][0]} ${g.slowa[x.s][1]} (${g.slowa[x.s][2]})`+(x.ok?'':', złe tłumaczenie, pół siły'))+(x.ciosy&&x.ciosy.length?`, −${x.ciosy.reduce((a,c)=>a+c.ile,0)}`:'')};
+const opisRuchu=(g,ja,o)=>{const x=g.ost;if(!x)return g.tura===ja&&!o.kibic?'Zaczynasz! Wybierz kartę, a potem rząd.':`Zaczyna ${o.imie(g.tura)}.`;const kto=o.imie(x.k);return kto+': '+(x.co==='pas'?'pas':x.co==='moc'?MOCE[x.m][0]+' '+MOCE[x.m][1]:`${RZEDY[x.r||0][0]} ${g.slowa[x.s][1]} (${g.slowa[x.s][2]})`+(x.ok?'':', złe tłumaczenie, pół siły'))+(x.ciosy&&x.ciosy.length?`, −${x.ciosy.reduce((a,c)=>a+c.ile,0)}`:'')};
 /* o: {imie(k),awatar(k),akcja(d),dalej(),koniec?} */
 function widok(root,g,ja,o,swiezy){
   const plansza=el('div','kPlansza'),sr=el('p','kOpis',opisRuchu(g,ja,o));sr.setAttribute('role','status');
   plansza.append(pasek(g,wrog(ja),ja,o),strona(g,wrog(ja),ja),sr,strona(g,ja,ja),pasek(g,ja,ja,o));
-  const moge=g.faza==='gra'&&g.tura===ja&&!g.pas[ja],stara=root.querySelector('.kReka'),x=stara?stara.scrollLeft:0,reka=el('div','kReka'+(moge?'':' czeka'));
-  for(const s of [...g.rece[ja]].sort((a,b)=>SILA[g.slowa[b][0]]-SILA[g.slowa[a][0]])){
+  const moge=!o.kibic&&g.faza==='gra'&&g.tura===ja&&!g.pas[ja],stara=root.querySelector('.kReka'),x=stara?stara.scrollLeft:0,reka=el('div','kReka'+(moge?'':' czeka'));
+  if(o.kibic)reka.append(el('p','kKibic',`Kibicujesz. Walczą: ${o.imie(0)} i ${o.imie(1)}.`));
+  for(const s of (o.kibic?[]:[...g.rece[ja]]).sort((a,b)=>SILA[g.slowa[b][0]]-SILA[g.slowa[a][0]])){
     const w=g.slowa[s],b=el('button','kKarta p'+w[0]);b.type='button';b.disabled=!moge;b.append(el('b','',SILA[w[0]]));const n=el('span','',w[1]);n.lang='es';b.append(n);
     b.setAttribute('aria-label',`${w[1]}, siła ${SILA[w[0]]}`);b.setAttribute('aria-pressed','false');b.onclick=()=>wybierzRzad(root,g,ja,s,b,o);reka.append(b);
   }
-  for(const m of g.moce[ja]){
+  for(const m of o.kibic?[]:g.moce[ja]){
     const [e,n,op]=MOCE[m],b=el('button','kKarta kMoc');b.type='button';b.disabled=!moge||!(m==='rog'?g.stol[ja].length:g.stol[wrog(ja)].length);b.append(el('i','',e),el('span','',n));
     b.onclick=()=>zapytajMoc(root,m,o);b.title=op;reka.append(b);
   }
@@ -118,7 +119,7 @@ function widok(root,g,ja,o,swiezy){
   root.classList.remove('wybiera');root.replaceChildren(plansza,dol);reka.scrollLeft=x;
   if(g.faza!=='gra'){
     const [a,b]=g.wynikRundy,m=ja?b:a,w=ja?a:b,k=el('div','swKarta');
-    if(g.faza==='runda'){k.append(el('h2','',m===w?'Remis w rundzie':m>w?'Wygrywasz rundę!':'Rundę wygrywa '+o.imie(wrog(ja))),el('p','',`${m} : ${w}`));const d=el('button','glowny','Dalej');d.type='button';d.onclick=o.dalej;k.append(d)}
+    if(g.faza==='runda'){k.append(el('h2','',m===w?'Remis w rundzie':m>w&&!o.kibic?'Wygrywasz rundę!':'Rundę wygrywa '+o.imie(m>w?ja:wrog(ja))),el('p','',`${m} : ${w}`));const d=el('button','glowny','Dalej');d.type='button';d.onclick=o.dalej;k.append(d)}
     else{if(!o.koniec)return;const z=zwyciezca(g);k.append(...o.koniec(z===ja?1:z<0?0:-1))}
     const t=el('div','kNad');t.append(k);root.append(t);
   }
@@ -167,26 +168,30 @@ function dzwiekRuchu(g){const x=g.ost;if(!x)return;if(x.co==='moc')api.Dzwiek.gr
 let idGry=null,ruchy=-1,stanW='';
 function nowa(baza,o,talie){
   if(baza.imiona.length<2){baza.bot=true;baza.imiona=[baza.imiona[0],'Don Ramón'];baza.postacie=[baza.postacie[0],'@🤵'];talie=[talie[0],talie[0]]}
-  return rozdaj(baza,talie,o.poziomy);
+  const [a,b]=baza.bot||!o.gracze||o.gracze.length!==2?[0,1]:o.gracze;baza.gracze=[a,b];
+  return rozdaj(baza,[talie[a]||[],talie[b]||[]],o.poziomy);
 }
 function tik(){
   const g=G();if(!g||g.faza==='koniec')return;
   if(g.faza==='runda')return api.zegar(dalej,7000);
-  if(g.bot&&g.tura===1)api.zegar(()=>{const g=G();if(g&&g.tryb==='karty')akcja(1,bot(g))},1500+(maScene(g.ost)?SCENA:0));
+  if(!g.bot&&!api.obecni().includes(g.gracze[g.tura]))return api.zegar(()=>{const g=G();if(g&&g.tryb==='karty'&&!api.obecni().includes(g.gracze[g.tura]))wykonaj(g.tura,{co:'pas'})},12000); // ktoś wyszedł
+  if(g.bot&&g.tura===1)api.zegar(()=>{const g=G();if(g&&g.tryb==='karty')wykonaj(1,bot(g))},1500+(maScene(g.ost)?SCENA:0));
 }
-function akcja(k,d){const g=G();if(!g||g.tryb!=='karty'||!d||!api.gotowe())return;if(!ruch(g,k,d))return;g.proby++;api.rozglos();tik()}
-function dalej(){const g=G();if(!g||g.tryb!=='karty'||g.faza!=='runda')return;nastepna(g);api.rozglos();tik()}
+/* kto: numer osoby w pokoju; kibic nie ma miejsca przy stole */
+function akcja(kto,d){const g=G();if(g&&g.gracze&&g.gracze.includes(kto))wykonaj(g.gracze.indexOf(kto),d)}
+function wykonaj(k,d){const g=G();if(!g||g.tryb!=='karty'||!d||!api.gotowe())return;if(!ruch(g,k,d))return;g.proby++;api.rozglos();tik()}
+function dalej(kto=0){const g=G();if(g&&g.gracze&&!g.gracze.includes(kto))return;if(!g||g.tryb!=='karty'||g.faza!=='runda')return;nastepna(g);api.rozglos();tik()}
 function rysuj(){
-  const g=G(),ja=api.ja(),nowaGra=idGry!==g.id,imie=k=>k===ja?'Ty':g.imiona[k]||'Druga osoba';
+  const g=G(),kibic=!g.gracze.includes(api.ja()),ja=kibic?0:g.gracze.indexOf(api.ja()),nowaGra=idGry!==g.id,imie=k=>api.nick(g.gracze[k]);
   if(nowaGra){idGry=g.id;ruchy=g.ruchy;stanW='';api.nowyEkran();$('lista').textContent='';g.kolej.forEach(s=>$('lista').prepend(api.wpis(s)));uloz()}
   const st=JSON.stringify([g.ruchy,g.faza,g.starcie,g.tura,g.imiona]);
   if(stanW!==st){ // nie przerywaj pytania o tłumaczenie, gdy przychodzi stan bez zmian w grze
-    stanW=st;widok($('karty'),g,ja,{imie,awatar:k=>api.awatar(g.postacie[k]),akcja:d=>api.gosc()?api.wyslij({t:'kruch',d}):akcja(0,d),dalej:()=>api.gosc()?api.wyslij({t:'dalej'}):dalej()},g.ruchy!==ruchy);
-    if(g.ruchy!==ruchy){ruchy=g.ruchy;dzwiekRuchu(g);if(g.ost&&g.ost.co==='karta')$('lista').prepend(api.wpis(g.ost.s))}
+    stanW=st;widok($('karty'),g,ja,{imie,kibic,awatar:k=>api.awatar(g.postacie[g.gracze[k]]),akcja:d=>api.gosc()?api.wyslij({t:'kruch',d}):akcja(0,d),dalej:()=>api.gosc()?api.wyslij({t:'dalej'}):dalej(0)},g.ruchy!==ruchy);
+    if(g.ruchy!==ruchy){ruchy=g.ruchy;dzwiekRuchu(g);if(g.ost&&g.ost.co==='karta'&&(kibic||g.ost.k!==ja))api.Dzwiek.ciszej(.6,()=>g.ost.ok?api.Dzwiek.para(1):api.Dzwiek.pudlo());if(g.ost&&g.ost.co==='karta')$('lista').prepend(api.wpis(g.ost.s))}
   }
-  $('wynik').replaceChildren(...[ja,1-ja].map(i=>api.gracz(i,imie(i),'gracz '+(i===ja?'ja':'on')+(g.faza==='gra'&&g.tura===i?' tura':''))));
+  $('wynik').replaceChildren(...[ja,1-ja].map(i=>api.gracz(g.gracze[i],imie(i),'gracz '+(i===ja?'ja':'on')+(g.faza==='gra'&&g.tura===i?' tura':''))));
   $('reakcje').hidden=!!g.bot;$('odliczanie').hidden=true;api.rysujPropozycje();$('pusto').hidden=g.kolej.length>0;
-  if(g.faza==='koniec'){const z=zwyciezca(g);api.finisz(nowaGra,`Wygrane rundy ${g.pkt[ja]} : ${g.pkt[1-ja]}. Dobrze przetłumaczone karty ${g.traf[ja].length} : ${g.traf[1-ja].length}.`,z<0?0:z===ja?1:-1)}
+  if(g.faza==='koniec'){const z=zwyciezca(g);api.finisz(nowaGra,`Wygrane rundy ${g.pkt[ja]} : ${g.pkt[1-ja]}. Dobrze przetłumaczone karty ${g.traf[ja].length} : ${g.traf[1-ja].length}.`,z<0?0:z===ja&&!kibic?1:-1,g.gracze[z<0?0:z])}
 }
 function uloz(){const r=$('karty'),t=r.getBoundingClientRect().top+window.scrollY;r.style.height=Math.max(500,Math.min(860,window.innerHeight-t-10))+'px'}
 
@@ -201,5 +206,5 @@ function pojedynek(root,{npc,twarz,slowa,poziomy,koniec}){
   }
   po();return()=>{zyje=false;clearTimeout(zegar)};
 }
-return {nowa,tik,akcja,dalej,rysuj,uloz,stop(){idGry=null;stanW=''},pojedynek,zasady:{rozdaj,ruch,bot,nastepna,zwyciezca,suma}};
+return {nowa,tik,sprawdz(){tik();return false},akcja,dalej,rysuj,uloz,stop(){idGry=null;stanW=''},pojedynek,zasady:{rozdaj,ruch,bot,nastepna,zwyciezca,suma}};
 };

@@ -5,7 +5,7 @@ window.stworzBieg=function(api){
 'use strict';
 const {$,el,losuj,tasuj}=api, G=()=>api.stan();
 const POLA=[[3,34,45,29],[52,34,45,29],[2,68,30.5,29],[34.75,68,30.5,29],[67.5,68,30.5,29]]; // x, y, szer., wys.
-const START=[[42,29],[58,29]], PREDKOSC=52, NA_WYNIK=12;
+const START=[[42,29],[58,29],[28,29],[72,29],[15,29],[85,29]], PREDKOSC=52, NA_WYNIK=12;
 // znaczenia zbyt bliskie, żeby stały obok siebie jako dobra i zła odpowiedź
 const BLISKIE=[['la entelequia','la quimera'],['el intríngulis','el busilis','el quebradero de cabeza'],['el ajetreo','el bullicio'],
   ['el sinsabor','el quebradero de cabeza','el rencor','la zozobra'],['deslumbrar','encandilar','engatusar'],['boquiabierto','patidifuso'],['terco','pertinaz'],
@@ -15,7 +15,7 @@ const BLISKIE=[['la entelequia','la quimera'],['el intríngulis','el busilis','e
   ['cabizbajo','cariacontecido'],['el vericueto','el atajo','la encrucijada'],['el retraso','procrastinar']];
 const pole=(x,y)=>POLA.findIndex(([a,b,w,h])=>x>=a&&x<=a+w&&y>=b&&y<=b+h);
 
-let mnie=null,cel=null,obcy=null,obcyCel=null,klatka=0,ostatnia=0,wyslano=0,klawisze=new Set();
+let mnie=null,cel=null,obcy={},obcyCel={},krokCzas=0,klatka=0,ostatnia=0,wyslano=0,klawisze=new Set();
 let idGry=null,runda='',faza='',pola=[],duszki=[],opozniony=0;
 
 /* ---------- zasady (gospodarz) ---------- */
@@ -54,7 +54,7 @@ function tik(){
 }
 function ocen(){
   const g=G();if(!g||g.faza!=='stop')return;
-  const p=g.pyt[g.nr],gdzie=[mnie||START[0],obcy||START[1]].slice(0,g.imiona.length).map(([x,y])=>pole(x,y));
+  const p=g.pyt[g.nr],tu=api.obecni(),gdzie=g.imiona.map((_,i)=>tu.includes(i)?pole(...(i===api.ja()?mnie||START[0]:obcyCel[i]||obcy[i]||START[i])):-1);
   g.wyniki=gdzie.map(k=>({pole:k,ok:k===p.ok}));
   g.wyniki.forEach((w,i)=>{
     g.serie[i]=w.ok?g.serie[i]+1:0;
@@ -73,14 +73,15 @@ function nastepne(){
 function dalej(kto){
   const g=G();if(!g||g.tryb!=='bieg'||g.faza!=='wynik'||g.gotowi.includes(kto))return;
   g.gotowi.push(kto);
-  if(g.gotowi.length>=g.imiona.length)nastepne();else api.rozglos();
+  if(!sprawdz())api.rozglos();
 }
-/* pozycja drugiej osoby */
-function poz(d){
+const sprawdz=()=>{const g=G();if(g.faza!=='wynik'||!api.obecni().every(i=>g.gotowi.includes(i)))return false;nastepne();return true};
+/* pozycja innej osoby */
+function poz(d,od=1-api.ja()){
   const g=G();
   if(!g||g.tryb!=='bieg'||d.nr!==g.nr||!Number.isFinite(d.x)||!Number.isFinite(d.y))return;
-  obcyCel=[Math.max(0,Math.min(100,d.x)),Math.max(0,Math.min(100,d.y))];
-  if(d.stop||!obcy)obcy=[...obcyCel];
+  if(od===api.ja()||!START[od])return;obcyCel[od]=[Math.max(0,Math.min(100,d.x)),Math.max(0,Math.min(100,d.y))];
+  if(d.stop||!obcy[od])obcy[od]=[...obcyCel[od]];
 }
 const nadaj=stop=>{if(mnie)api.wyslij({t:'poz',x:mnie[0],y:mnie[1],nr:G().nr,stop})};
 
@@ -101,12 +102,14 @@ function petla(t){
     mnie=[Math.max(4,Math.min(96,mnie[0])),Math.max(24,Math.min(98,mnie[1]))];
     if(idzie&&t-wyslano>80){wyslano=t;nadaj()}
   }
-  let onIdzie=false;
-  if(obcy&&obcyCel){
-    const a=obcyCel[0]-obcy[0],b=obcyCel[1]-obcy[1];onIdzie=Math.hypot(a,b)>.6;
-    const k=Math.min(1,dt*12);obcy=[obcy[0]+a*k,obcy[1]+b*k];
+  let inniIda=false;
+  for(const i in obcy){
+    let onIdzie=false;const o=obcy[i],c=obcyCel[i];
+    if(c){const a=c[0]-o[0],b=c[1]-o[1],k=Math.min(1,dt*12);onIdzie=Math.hypot(a,b)>.6;obcy[i]=[o[0]+a*k,o[1]+b*k]}
+    inniIda=inniIda||onIdzie;ustaw(duszki[i],obcy[i],onIdzie);
   }
-  ustaw(duszki[api.ja()],mnie,idzie);if(duszki.length>1)ustaw(duszki[1-api.ja()],obcy,onIdzie);
+  ustaw(duszki[api.ja()],mnie,idzie);
+  if((idzie||inniIda)&&t-krokCzas>270){krokCzas=t;api.Dzwiek.ciszej(idzie?.8:.5,()=>api.Dzwiek.krok())} // słychać kroki każdej osoby
   if(g.faza==='ruch'){const n=pole(...mnie);pola.forEach((p,i)=>p.classList.toggle('tu',i===n))}
   klatka=requestAnimationFrame(petla);
 }
@@ -130,6 +133,11 @@ addEventListener('keydown',e=>{
 addEventListener('keyup',e=>klawisze.delete(KL[e.key]||KL[e.key.toLowerCase()]));
 addEventListener('blur',()=>klawisze.clear());
 
+function duszek(i){
+  const g=G(),d=el('div','duszek '+(i===api.ja()?'ja':'on')+(g.imiona.length>1?' para'+i:''));d.append(api.awatar(g.postacie[i]));
+  if(g.imiona.length>1)d.append(el('span','imie',api.nick(i)));
+  return d;
+}
 /* ---------- rysowanie ---------- */
 function rysuj(){
   const g=G(),ja=api.ja(),online=g.imiona.length>1,nowaGra=idGry!==g.id,klucz=g.id+':'+g.nr;
@@ -142,7 +150,7 @@ function rysuj(){
   if(nowaRunda){
     runda=klucz;faza='';clearTimeout(opozniony);$('arkusz').hidden=true;
     const p=g.pyt[g.nr],es=g.slowa[p.s][1];
-    mnie=[...START[ja]];cel=null;obcy=online?[...START[1-ja]]:null;obcyCel=null;
+    mnie=[...START[ja]];cel=null;obcyCel={};obcy=Object.fromEntries(api.inni().map(i=>[i,[...START[i]]]));
     const tabl=el('div','haslo-bieg'),st=el('strong','',es);st.lang='es';tabl.append(st,api.glosnik(es));
     pola=p.odp.map((t,i)=>{
       const b=el('button','pole-odp'),s=el('span','',t),[x,y,w,h]=POLA[i];b.type='button';s.lang='pl';
@@ -150,16 +158,14 @@ function rysuj(){
       b.onclick=e=>{if(!e.detail)cel=[x+w/2,y+h*.75]}; // z klawiatury; dotyk obsługuje cała plansza
       return b;
     });
-    duszki=g.imiona.map((n,i)=>{
-      const d=el('div','duszek '+(i===ja?'ja':'on')+(online?' para'+i:''));d.append(api.awatar(g.postacie[i]));
-      if(online)d.append(el('span','imie',i===ja?'Ty':n||'Druga osoba'));
-      return d;
-    });
+    duszki=g.imiona.map((_,i)=>duszek(i));
     const info=el('div','bieg-info');info.append(el('span','bieg-tekst'));
     const dal=el('button','glowny','Dalej');dal.type='button';dal.id='dalej';dal.hidden=true;dal.onclick=kliknijDalej;info.append(dal);
     arena.replaceChildren(tabl,info,...pola,...duszki);
     $('glos').textContent=`Słowo ${g.nr+1}: ${es}. Odpowiedzi: ${p.odp.join('; ')}`;
   }
+  // ktoś dołączył albo wyszedł w trakcie rundy
+  g.imiona.forEach((_,i)=>{if(!duszki[i]){duszki[i]=duszek(i);arena.append(duszki[i])}if(i!==ja&&!obcy[i])obcy[i]=[...START[i]];duszki[i].hidden=!api.obecni().includes(i)});
   const tekst=arena.querySelector('.bieg-tekst'),dal=$('dalej'),p=g.pyt[g.nr];
   arena.dataset.faza=g.faza;
   if(g.faza==='ruch'){
@@ -169,10 +175,10 @@ function rysuj(){
   }
   if(g.faza==='stop'&&faza!=='stop'){tekst.textContent='Stop!';cel=null;klawisze.clear();nadaj(true)}
   if(g.wyniki&&faza!=='wynik'&&(g.faza==='wynik'||g.faza==='koniec')){
-    const w=g.wyniki[ja],swiezo=!nowaRunda&&!nowaGra;
+    const w=g.wyniki[ja]||{},swiezo=!nowaRunda&&!nowaGra;
     pola.forEach((b,i)=>{b.classList.remove('tu');b.classList.add(i===p.ok?'dobre':'zle')});
-    duszki.forEach((d,i)=>d.classList.add(g.wyniki[i].ok?'radosc':'smutek'));
-    const kto=g.wyniki.map((x,i)=>x.ok?(i===ja?'Ty':g.imiona[i]||'Druga osoba')+' +'+x.pkt:null).filter(Boolean);
+    duszki.forEach((d,i)=>d.classList.add(g.wyniki[i]&&g.wyniki[i].ok?'radosc':'smutek'));
+    const kto=g.wyniki.map((x,i)=>x.ok?api.nick(i)+' +'+x.pkt:null).filter(Boolean);
     tekst.classList.remove('malo');tekst.textContent=kto.length?kto.join(', '):'Nikt nie trafił';
     $('glos').textContent=`Dobra odpowiedź: ${p.odp[p.ok]}. ${tekst.textContent}`;
     const li=api.wpis(p.s);li.classList.add('nowe');$('lista').prepend(li);
@@ -188,16 +194,16 @@ function rysuj(){
   faza=g.faza==='koniec'?'wynik':g.faza;
 
   const fin=g.faza==='koniec';
-  $('wynik').replaceChildren(...(online?[ja,1-ja]:[0]).map(i=>api.gracz(i,online?g.imiona[i]||(i===ja?'Ty':'Druga osoba'):`trafione: ${g.traf[0].length}/${g.kolej.length}`,'gracz '+(i===ja?'ja':'on')+(online?'':' solo'))));
+  $('wynik').replaceChildren(...(online?[ja,...api.inni()]:[0]).map(i=>api.gracz(i,online?g.imiona[i]||api.nick(i):`trafione: ${g.traf[0].length}/${g.kolej.length}`,'gracz '+(i===ja?'ja':'on')+(online?'':' solo'))));
   $('reakcje').hidden=!online;$('odliczanie').hidden=true;
   api.rysujPropozycje();
   $('pusto').hidden=g.kolej.length>0;
   const byl=$('koniec').hidden;$('koniec').hidden=!fin;
   if(fin&&byl){
     clearTimeout(opozniony);$('arkusz').hidden=true;
-    const [a,b]=[g.pkt[ja],g.pkt[1-ja]],n=g.pyt.length;
-    $('koniecTytul').textContent=!online?`Trafione: ${g.traf[0].length} z ${n}`:a===b?'Remis':a>b?'Wygrywasz!':`Wygrywa ${g.imiona[1-ja]||'druga osoba'}`;
-    $('koniecOpis').textContent=(online?`Punkty ${a} : ${b}. Trafione słowa ${g.traf[ja].length} : ${g.traf[1-ja].length}. `:`Punkty: ${a}. `)+(nowaGra?'':api.rekordBiegu(n,g.traf[ja].length))+api.nagrodaSwiata(!online||a>b);
+    const {a,b}=api.porownaj(),n=g.pyt.length,dwoje=api.obecni().length<3;
+    $('koniecTytul').textContent=!online?`Trafione: ${g.traf[0].length} z ${n}`:api.tytulKonca();
+    $('koniecOpis').textContent=(online?api.punktyKonca()+(dwoje?` Trafione słowa ${g.traf[ja].length} : ${g.traf[api.inni()[0]??1-ja].length}. `:` Twoje trafione słowa: ${g.traf[ja].length}. `):`Punkty: ${a}. `)+(nowaGra?'':api.rekordBiegu(n,g.traf[ja].length))+api.nagrodaSwiata(!online||a>b);
     $('stol').classList.add('fin');if(!nowaGra)api.Dzwiek.koniec();window.scrollTo(0,0);
   }
   if(nowaGra)uloz();
@@ -209,5 +215,5 @@ function uloz(){
   arena.style.height=Math.max(400,Math.min(760,window.innerHeight-gora-14))+'px';
 }
 function stop(){cancelAnimationFrame(klatka);klatka=0;clearTimeout(opozniony);idGry=null;runda='';mnie=null;klawisze.clear()}
-return {pytania,nowa,tik,dalej,poz,rysuj,uloz,stop};
+return {pytania,nowa,tik,dalej,poz,rysuj,uloz,stop,sprawdz};
 };
