@@ -44,9 +44,20 @@ function nowaGra(imiona,poziomy,kol,wie){
   const slowa=dobierz(poziomy,parNa(kol,wie)), runda=G?G.runda+1:1;
   G={id:losuj(1e9),runda,slowa,talia:tasuj(slowa.flatMap((_,i)=>[[i,'pl'],[i,'es']])),
      otwarte:[],czyje:slowa.map(()=>null),kolej:[],tura:(runda-1)%imiona.length,imiona,
-     pkt:imiona.map(()=>0),proby:0,blok:false,poziomy,kol,wie,prop:null,odmowa:null,seria:0,widziane:[],zdarz:null,postacie:[ust.postac,postacGoscia]};
-  rozglos();
+     pkt:imiona.map(()=>0),proby:0,blok:false,poziomy,kol,wie,prop:null,odmowa:null,seria:0,widziane:[],zdarz:null,postacie:[ust.postac,postacGoscia],podglad:0};
+  // na start wszystkie karty są chwilę odkryte: od 4 s na małej planszy do 15 s na największej
+  G.podglad=Math.round(Math.min(15,3+slowa.length*.35));G.blok=true;
+  rozglos();odliczaj();
 }
+function odliczaj(){
+  clearTimeout(czasomierz);
+  czasomierz=setTimeout(()=>{
+    if(!G||!G.podglad)return;
+    G.podglad--;if(!G.podglad)G.blok=false;
+    rozglos();if(G.podglad)odliczaj();
+  },1000);
+}
+const wznow=()=>{if(G.podglad)odliczaj();else if(G.blok)czasomierz=setTimeout(zakryj,PODGLAD)};
 const koniec=()=>G.czyje.every(c=>c!==null);
 function odkryj(i,gracz){
   if(!G||G.blok||gracz!==G.tura||!Number.isInteger(i)||!G.talia[i])return;
@@ -70,7 +81,7 @@ function odkryj(i,gracz){
   rozglos();
 }
 function zakryj(){
-  if(!G||!G.blok)return;
+  if(!G||!G.blok||G.podglad)return;
   G.otwarte=[];G.blok=false;G.tura=(G.tura+1)%G.imiona.length;
   rozglos();
 }
@@ -133,7 +144,7 @@ function rysuj(){
   }
   const moja=G.tura===ja(), online=rola!=='solo', fin=koniec();
   kafle.forEach((b,i)=>{
-    const [s,j]=G.talia[i],c=G.czyje[s],widac=c!==null||G.otwarte.includes(i);
+    const [s,j]=G.talia[i],c=G.czyje[s],widac=c!==null||G.podglad>0||G.otwarte.includes(i);
     b.classList.toggle('widac',widac);
     b.classList.toggle('para',c!==null);
     b.classList.toggle('moja',c!==null&&c===ja());
@@ -148,12 +159,13 @@ function rysuj(){
     else if(swieza!==undefined){Dzwiek.karta();if(G.blok)Dzwiek.pudlo()}
   }
   bylyOtwarte=[...G.otwarte];
+  $('odliczanie').hidden=!G.podglad;$('odliczanie').textContent=G.podglad?`Zapamiętaj karty! Zakryją się za ${G.podglad} s`:'';
   rysujPropozycje();
-  $('plansza').classList.toggle('czeka',online&&!moja&&!fin);
+  $('plansza').classList.toggle('czeka',online&&!moja&&!fin&&!G.podglad);
 
   $('wynik').replaceChildren(...(online?[ja(),1-ja()].map(g=>{
     return gracz(g,G.imiona[g]||(g===ja()?'Ty':'Druga osoba'),'gracz '+(g===ja()?'ja':'on')+(g===G.tura&&!fin?' tura':''));
-  }):[gracz(0,`próby: ${G.proby}`,'gracz ja')]));
+  }):[gracz(0,`próby: ${G.proby}`,'gracz ja solo')]));
   $('reakcje').hidden=!online;
   zapiszZdarzenie(nowa);
   if(!nowa&&G.kolej.length>znanych)zabierz(G.kolej.slice(znanych));
@@ -436,7 +448,7 @@ function uloz(){
     const f=t.parentNode,zdj=ust.zdjecia&&f.querySelector('.foto');
     const maxH=zdj?f.clientHeight*.5:f.clientHeight-10;
     let px=Math.min(zdj?20:26,w/5);
-    do{t.style.fontSize=px+'px';px-=.5}while(px>8&&(t.scrollWidth>f.clientWidth-10||t.offsetWidth>f.clientWidth-10||t.offsetHeight>maxH));
+    do{t.style.fontSize=px+'px';px-=.5}while(px>7&&(t.scrollWidth>f.clientWidth-10||t.offsetWidth>f.clientWidth-10||t.offsetHeight>maxH));
   }
 }
 addEventListener('resize',uloz);
@@ -645,10 +657,10 @@ if(zapis&&zapis.G&&!zapis.G.widziane)zapis.G=null; // gra zapisana przez starsz�
 const zHasha=location.hash.slice(1);
 if(zHasha&&!(zapis&&zapis.rola!=='solo'&&zapis.kod===zHasha))trybGoscia(zHasha);
 else if(zapis&&zapis.rola==='gosc'&&zapis.kod===zHasha)dolacz(zHasha);
-else if(zapis&&zapis.rola==='solo'&&zapis.G){rola='solo';G=zapis.G;rysuj();if(G.blok)czasomierz=setTimeout(zakryj,PODGLAD)}
+else if(zapis&&zapis.rola==='solo'&&zapis.G){rola='solo';G=zapis.G;rysuj();wznow()}
 else if(zapis&&zapis.rola==='host'){
   rola='host';kod=zapis.kod;G=zapis.G;
-  if(G){rysuj();if(G.blok)czasomierz=setTimeout(zakryj,PODGLAD)}else czekajWPokoju();
+  if(G){rysuj();wznow()}else czekajWPokoju();
   Siec.start();pokazLacze();
 }
 addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(k&&k!==kod){if(rola)wyjdz();history.replaceState(null,'','#'+k);trybGoscia(k)}});

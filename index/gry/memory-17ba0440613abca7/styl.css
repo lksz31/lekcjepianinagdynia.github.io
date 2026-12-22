@@ -86,7 +86,9 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .dymek{position:fixed;z-index:6;transform:translateX(-50%);padding:.35rem .9rem;border-radius:10px;background:var(--biel);color:var(--czerwien);font-size:2.6rem;font-weight:800;line-height:1.1;pointer-events:none;animation:dymek .35s cubic-bezier(.2,1.4,.4,1)}
 .dymek.moj{font-size:1.3rem;opacity:.85}
 @keyframes dymek{from{transform:translateX(-50%) scale(.2);opacity:0}}
-@media(max-width:699px){#gra header{flex-wrap:wrap;gap:.2rem .5rem;justify-content:flex-end;padding:.2rem 0}#wynik{order:9;flex:1 0 100%;justify-content:space-between}#reakcje{margin-right:auto}.gracz{flex:0 1 auto}.gracz small{display:none}#propozycja{top:104px}}
+@media(max-width:699px){#gra header{flex-wrap:wrap;gap:.2rem .5rem;justify-content:flex-end;padding:.2rem 0}#wynik{order:9;flex:1 0 100%;justify-content:space-between}#reakcje{margin-right:auto}.gracz{flex:0 1 auto}.gracz:not(.solo) small{display:none}#propozycja{top:104px}}
+#odliczanie{position:fixed;z-index:4;pointer-events:none;left:50%;top:max(.4rem,env(safe-area-inset-top));transform:translateX(-50%);width:max-content;max-width:94vw;margin:0;padding:.6rem 1.2rem;border-radius:8px;background:var(--szafran);color:var(--tusz);font-size:1.2rem;font-weight:800;box-shadow:0 6px 24px #0008;font-variant-numeric:tabular-nums}
+.podpis a{color:var(--blady)}
 #lacze{margin:0 0 .5rem;padding:.4rem .8rem;border-radius:6px;background:var(--biel);color:var(--tusz)}
 #plansza{display:grid;gap:8px;justify-content:safe center;align-content:start;overflow-x:auto;padding:4px 2px 8px;overscroll-behavior-x:contain}
 .srodkowy{border-radius:7px;border:2px dashed var(--linia)}
@@ -98,10 +100,10 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .srodek{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .38s cubic-bezier(.3,.7,.3,1)}
 .karta.widac .srodek{transform:rotateY(180deg)}
 .tyl,.przod{position:absolute;inset:0;border-radius:7px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
-/* azulejo: ćwiartki kół w rogach i gwiazda w środku */
-.tyl{background:var(--biel) center/56px 56px;box-shadow:inset 0 0 0 4px var(--biel)}
-.pl .tyl{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%232456b8' stroke-width='5'%3E%3Ccircle r='16'/%3E%3Ccircle cx='56' r='16'/%3E%3Ccircle cy='56' r='16'/%3E%3Ccircle cx='56' cy='56' r='16'/%3E%3C/g%3E%3Cpath fill='%232456b8' d='M28 8l6 14 14 6-14 6-6 14-6-14-14-6 14-6z'/%3E%3Ccircle cx='28' cy='28' r='4' fill='%23f6b830'/%3E%3Cg fill='%23f6b830'%3E%3Ccircle r='6'/%3E%3Ccircle cx='56' r='6'/%3E%3Ccircle cy='56' r='6'/%3E%3Ccircle cx='56' cy='56' r='6'/%3E%3C/g%3E%3C/svg%3E")}
-.es .tyl{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23c2412d' stroke-width='5'%3E%3Ccircle r='16'/%3E%3Ccircle cx='56' r='16'/%3E%3Ccircle cy='56' r='16'/%3E%3Ccircle cx='56' cy='56' r='16'/%3E%3C/g%3E%3Cpath fill='%23c2412d' d='M28 8l6 14 14 6-14 6-6 14-6-14-14-6 14-6z'/%3E%3Ccircle cx='28' cy='28' r='4' fill='%23f6b830'/%3E%3Cg fill='%23f6b830'%3E%3Ccircle r='6'/%3E%3Ccircle cx='56' r='6'/%3E%3Ccircle cy='56' r='6'/%3E%3Ccircle cx='56' cy='56' r='6'/%3E%3C/g%3E%3C/svg%3E")}
+/* rewersy: flaga Polski i flaga Hiszpanii */
+.tyl{box-shadow:inset 0 0 0 1px #0002}
+.pl .tyl{background:linear-gradient(#fff 50%,#d4213d 50%)}
+.es .tyl{background:linear-gradient(#aa151b 25%,#f1bf00 25% 75%,#aa151b 75%)}
 .przod{transform:rotateY(180deg);display:grid;place-items:center;padding:5px;background:var(--biel);color:var(--tusz);font-weight:700;line-height:1.08;text-align:center}
 .pl .przod{box-shadow:inset 0 0 0 3px var(--kobalt)}
 .es .przod{box-shadow:inset 0 0 0 3px var(--czerwien);color:#9c2f1e}
