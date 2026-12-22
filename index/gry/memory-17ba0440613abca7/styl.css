@@ -130,6 +130,34 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .czeka .karta:not(.widac) .tyl{filter:brightness(.72)}
 @media(hover:hover){.karta:not(.widac):hover .srodek{transform:translateY(-3px)}.czeka .karta:not(.widac):hover .srodek{transform:none}}
 
+/* bieg do słowa */
+[data-tryb=bieg] #plansza,[data-tryb=memory] #arena,.fin #arena{display:none}
+#arena{position:relative;isolation:isolate;min-height:400px;touch-action:none;user-select:none;-webkit-user-select:none;border-radius:10px;background:var(--noc2);overflow:hidden;cursor:pointer}
+.haslo-bieg{position:absolute;left:2%;right:2%;top:2%;height:15%;display:flex;align-items:center;justify-content:center;gap:.8rem;border-radius:8px;background:linear-gradient(#aa151b 14%,#f1bf00 14% 86%,#aa151b 86%);color:var(--tusz)}
+.haslo-bieg strong{font-size:clamp(1.3rem,5.4vw,2.4rem);line-height:1;font-weight:800;text-align:center}
+.haslo-bieg .mow{width:40px;height:40px}
+.bieg-info{position:absolute;left:2%;right:2%;top:18.5%;height:14%;display:flex;align-items:flex-start;justify-content:space-between;gap:.6rem;font-weight:800;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.bieg-tekst{padding:.2rem .1rem;white-space:pre}
+.bieg-tekst.malo{color:var(--szafran);font-size:1.5rem;line-height:1.1}
+#arena[data-faza=wynik] .bieg-tekst{white-space:normal;color:var(--szafran)}
+#dalej{min-height:44px;padding:.2rem 1.1rem;position:relative;z-index:3}
+.pole-odp{position:absolute;padding:.6rem .4rem;border:3px solid #d4213d;border-radius:8px;background:var(--biel);color:var(--tusz);font-weight:700;font-size:clamp(.95rem,1.3vw + .6rem,1.5rem);line-height:1.1;display:flex;align-items:flex-start;justify-content:center;text-align:center;cursor:pointer}
+.pole-odp span{max-width:100%;overflow-wrap:anywhere;hyphens:auto;text-wrap:balance}
+.pole-odp.tu{background:#ffe3a0;border-color:var(--szafran)}
+.pole-odp.dobre{background:#bdf0c8;border-color:#1f9d4d}
+.pole-odp.zle{opacity:.38}
+.duszek{position:absolute;z-index:2;display:grid;justify-items:center;transform:translate(-50%,-78%);pointer-events:none}
+.duszek .awatar{width:56px;height:56px;font-size:36px;border:3px solid var(--on);background:var(--noc)}
+.duszek.ja{z-index:3}.duszek.ja .awatar{border-color:var(--ja)}
+.duszek .imie{margin-top:-6px;padding:0 .45em;border-radius:4px;background:var(--noc);color:var(--biel);font-size:.8rem;font-weight:700;white-space:nowrap}
+.duszek.para0{margin-left:-24px}.duszek.para1{margin-left:24px}
+.duszek.idzie .awatar{animation:krok .28s infinite alternate}
+@keyframes krok{from{transform:rotate(-9deg)}to{transform:translateY(-7px) rotate(9deg)}}
+.duszek.radosc .awatar{animation:hop .45s 4 alternate cubic-bezier(.3,.7,.4,1)}
+@keyframes hop{to{transform:translateY(-22px) scale(1.12)}}
+.duszek.smutek .awatar{filter:grayscale(1);transform:rotate(-14deg)}
+#panel #trybGra{margin-bottom:.7rem}
+#panel #trybGra label{flex:1 0 40%}
 aside.stos>:not(#stosBok){display:none!important}
 #stosOkno{width:min(1000px,calc(100vw - 1.2rem));max-height:calc(100dvh - 1.2rem);padding:1rem;border:0;border-radius:12px;background:var(--noc);color:var(--biel);overflow:auto}
 #stosOkno::backdrop{background:#050b1ad9}
