@@ -18,7 +18,7 @@ const rng=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t
 /* ---------- postęp na tym urządzeniu ---------- */
 let P=null;
 function wczytaj(){
-  P=Object.assign({ziarno:losuj(1e9),slowa:[],xp:0,zad:[],zniszczone:{},poz:null,dom:null,zw:[]},api.trwale('swiat'));
+  P=Object.assign({ziarno:losuj(1e9),slowa:[],xp:0,zad:[],zniszczone:{},poz:null,dom:null,zw:[],monety:30},api.trwale('swiat'));
   if(P.mapa!==2)Object.assign(P,{mapa:2,poz:null,zniszczone:{}}); // stare położenie dotyczy poprzedniej, mniejszej mapy
   P.slowa=P.slowa.filter(x=>SLOWNIK[x]);
 }
@@ -175,7 +175,7 @@ const mojSq=i=>SQ.gracz[G().postacie[i]]||'C';
 
 /* ---------- stan na ekranie ---------- */
 let ja=null,inni={},npc=[],kule=[],efekty=[],napisy=[],droga=[],cel=null,klatka=0,czas=0,wstrzas=0,zegarSieci=0,zegarZapisu=0,idGry=null,otwarte=false,gotowaMoc={},bliski=null;
-const obcy=()=>Object.values(inni),duchKogos=nr=>Object.assign(duch(...START),{nr,xp:0,slowa:[],dom:-1}); // inni gracze: numer → postać
+const obcy=()=>Object.values(inni),duchKogos=nr=>Object.assign(duch(...START),{nr,xp:0,slowa:[],dom:-1,meble:null,barwa:0,lok:null,cena:0,gosc:-1}); // inni gracze: numer → postać
 const najXp=()=>Math.max(0,...obcy().map(p=>p.xp));
 let kl=new Set(),trzyma=null;
 const plotno=$('swPlotno'),ctx=plotno.getContext('2d');let T=48,VW=0,VH=0,dpr=1;
@@ -217,7 +217,7 @@ function rysuj(){
   uloz();
   if(!klatka){czas=performance.now();klatka=requestAnimationFrame(petla)}
 }
-function ogloszJa(){wyslij({k:'ja',xp:P.xp,slowa:P.slowa,dom:P.dom?P.dom.cegly:-1})}
+function ogloszJa(){wyslij({k:'ja',xp:P.xp,slowa:P.slowa,dom:P.dom?P.dom.cegly:-1,...(P.dom?{meble:P.dom.meble||null,barwa:P.dom.barwa||0,lok:P.dom.lok?P.dom.lok.id:null,cena:P.dom.cena||0,gosc:goscDomu()}:{})})}
 function uloz(){
   const s=$('swiat'),gora=s.getBoundingClientRect().top+window.scrollY,h=Math.max(380,window.innerHeight-gora-10);
   s.style.height=h+'px';const r=s.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1);
@@ -276,7 +276,7 @@ const nowyWrog=(id,r,x,y,hp)=>({typ:'wrog',id,r,x,y,sx:x,sy:y,hp,mroz:0,taniec:0
 function ranny(){
   serca--;zegarSerca=0;ja.zdziwiony=performance.now()+1200;napis(ja.x,ja.y-1.5,'¡Ay! −1 ❤️');glosno('pudlo');
   if(serca<1){ // nic się nie traci: budzisz się w domu albo na rynku
-    const d=DZIALKI[api.ja()],dom=etap(cegly(d))>=GOTOWY;serca=SERC;ja.x=dom?d.x0+3.5:START[0];ja.y=dom?d.y0+2.7:START[1];ja.odporny=performance.now()+4000;droga=[];cel=null;napis(ja.x,ja.y-1.8,dom?'Budzisz się we własnym łóżku':'Budzisz się na rynku');
+    const noc=P.nocleg&&P.nocleg.do>Date.now()&&inni[P.nocleg.nr],d=DZIALKI[noc?P.nocleg.nr:api.ja()],dom=etap(cegly(d))>=GOTOWY;serca=SERC;ja.x=dom?d.x0+3.5:START[0];ja.y=dom?d.y0+2.7:START[1];ja.odporny=performance.now()+4000;droga=[];cel=null;napis(ja.x,ja.y-1.8,dom?(noc?'Budzisz się w wynajętym domu':'Budzisz się we własnym łóżku'):'Budzisz się na rynku');
   }
   zadania();
 }
@@ -661,10 +661,19 @@ function postawZwierza(z,x,y,t){
 const etap=n=>{let e=-1;ETAPY.forEach((q,i)=>{if(n>=q[0])e=i});return e};
 const cegly=d=>d.nr===api.ja()?(P&&P.dom?P.dom.cegly:-1):inni[d.nr]?inni[d.nr].dom:-1;
 const GOTOWY=9; // od tego etapu można wejść do środka
-function wDomu(d,a,b){const n=cegly(d),e=etap(n);return e<1||e>=GOTOWY&&(b===4||b===0||a===0||a===6?a===3&&b===4:!MEBLE.some(m=>n>=m[0]&&m[1]!=='la alfombra'&&m[3]===a&&m[4]===b))}
-const napisDzialki=d=>{const n=cegly(d),e=etap(n),moja=d.nr===api.ja();return e<0?(moja?'Działka do wynajęcia':inni[d.nr]?'Działka: '+api.nick(d.nr):'Wolna działka'):(moja?'Twój dom':'Dom: '+api.nick(d.nr))+(e<GOTOWY?`, ${ETAPY[e][2]}`:'')};
-function mebelObok(){let naj=null;for(const d of DZIALKI){const n=cegly(d);if(etap(n)<GOTOWY||ja.x<d.x0||ja.x>d.x0+7||ja.y<d.y0||ja.y>d.y0+4.6)continue;for(const m of MEBLE)if(n>=m[0]){const x=d.x0+m[3]+.5,y=d.y0+m[4]+.9,o=odl(ja.x,ja.y,x,y);if(o<1.35&&(!naj||o<naj.o))naj={o,x,y,es:m[1],pl:m[2]}}}return naj}
-const BARWY=[['#f7dcc8','#e3b79c','#d06b5c','#a4483d'],['#d9ecdc','#a9cbb0','#5f9fa6','#3f757c']];
+function wDomu(d,a,b){const n=cegly(d),e=etap(n);return e<1||e>=GOTOWY&&(b===4||b===0||a===0||a===6?a===3&&b===4:!meble(d).some(m=>m[0]!=='la alfombra'&&m[1]===a&&m[2]===b))}
+const napisDzialki=d=>{const n=cegly(d),e=etap(n),moja=d.nr===api.ja();return e<0?(moja?'Działka do wynajęcia':inni[d.nr]?'Działka: '+api.nick(d.nr):'Wolna działka'):(moja?'Twój dom':'Dom: '+api.nick(d.nr))+(e<GOTOWY?`, ${ETAPY[e][2]}`:lokator(d)?', mieszka: '+NPC_IMIE[lokator(d)]:'')};
+function mebelObok(){let naj=null;for(const d of DZIALKI){const n=cegly(d);if(etap(n)<GOTOWY||ja.x<d.x0||ja.x>d.x0+7||ja.y<d.y0||ja.y>d.y0+4.6)continue;for(const m of meble(d)){const x=d.x0+m[1]+.5,y=d.y0+m[2]+.9,o=odl(ja.x,ja.y,x,y);if(o<1.35&&(!naj||o<naj.o))naj={o,x,y,es:m[0],pl:PO_POLSKU[m[0]]}}}return naj}
+const NPC_IMIE=Object.fromEntries(window.SWIAT_NPC.map(n=>[n[0],n[2]]));
+const BARWY=[['#f7dcc8','#e3b79c','#d06b5c','#a4483d'],['#d9ecdc','#a9cbb0','#5f9fa6','#3f757c'],['#dfe3fb','#b3bbec','#7a6cc4','#54489a'],['#fff0c2','#ecd08a','#d98a3d','#a8622a'],['#fbd9e6','#eda9c2','#c9557f','#96375a'],['#eef1f5','#c9d2dd','#4f6480','#34465e']];
+/* wyposażenie: [nazwa po hiszpańsku, pole w poprzek, pole w głąb]; dopóki ktoś nie urządza domu po swojemu, stoi układ domyślny */
+const SKLEP=window.SWIAT_SKLEP,LOKATORZY=window.SWIAT_LOKATORZY,PO_POLSKU=Object.fromEntries(SKLEP.map(m=>[m[0],m[1]])),DOBA=480000;
+const dobryMebel=m=>Array.isArray(m)&&Object.hasOwn(PO_POLSKU,m[0])&&m[1]>=1&&m[1]<=5&&m[2]>=1&&m[2]<=3;
+const domyslne=n=>MEBLE.filter(m=>n>=m[0]).map(m=>[m[1],m[3],m[4]]);
+const meble=d=>{const n=cegly(d);if(etap(n)<GOTOWY)return[];return(d.nr===api.ja()?P.dom.meble:inni[d.nr]&&inni[d.nr].meble)||domyslne(n)};
+const barwa=d=>BARWY[d.nr===api.ja()?(P&&P.dom&&P.dom.barwa!=null?P.dom.barwa:d.nr%BARWY.length):inni[d.nr]?inni[d.nr].barwa:0];
+const lokator=d=>d.nr===api.ja()?(P&&P.dom&&P.dom.lok?P.dom.lok.id:null):inni[d.nr]?inni[d.nr].lok:null;
+function goscDomu(){const g=P&&P.dom&&P.dom.gosc;return g&&g.do>Date.now()?g.nr:-1}
 const WYS=e=>e<5?0:e===5?.6:1.9;
 /* wszystkie części w polach, punkt 0,0 to lewy górny róg domu na ziemi */
 const CZESCI={
@@ -718,12 +727,26 @@ const MEBEL={
 'el sofá'(g){rr(g,-.5,-1.12,1,.8,.24,'#d9825f');rr(g,-.38,-.62,.76,.36,.14,'#f3a988');rr(g,-.5,-.72,.22,.68,.11,'#e8956f');rr(g,.28,-.72,.22,.68,.11,'#e8956f');rr(g,-.4,-.3,.8,.26,.08,'#c97252');rr(g,-.18,-.92,.36,.34,.1,'#fff0a8')},
 'la estantería'(g){rr(g,-.47,-1.75,.94,1.75,.08,'#a8713f');for(let j=0;j<3;j++){rr(g,-.39,-1.66+j*.55,.78,.46,.03,'#7a4e2c');for(let i=0;i<6;i++){const h=.3+((i*7+j*5)%4)*.04;rr(g,-.36+i*.125,-1.2+j*.55-h,.11,h,.03,['#e8604f','#5f8fe0','#f6c64e','#93dcc6','#bba2ea'][(i+j*2)%5])}}},
 };
+Object.assign(MEBEL,{
+'la silla'(g){for(const a of [-.26,.17])rr(g,a,-.42,.09,.42,.03,'#8d5f3e');rr(g,-.3,-1.1,.6,.66,.12,'#c98f5c');rr(g,-.2,-1,.4,.4,.08,'#a8713f');rr(g,-.32,-.56,.64,.24,.1,'#f58fb0')},
+'la lámpara'(g){g.fillStyle='#fff3b040';g.beginPath();g.arc(0,-1.3,.6,0,7);g.fill();rr(g,-.2,-.1,.4,.1,.05,'#7a5534');rr(g,-.035,-1.1,.07,1.05,.03,'#a8713f');g.fillStyle='#f6c64e';g.beginPath();g.moveTo(-.18,-1.6);g.lineTo(.18,-1.6);g.lineTo(.34,-1.08);g.lineTo(-.34,-1.08);g.fill();rr(g,-.34,-1.12,.68,.07,.03,'#d99a2b')},
+'el escritorio'(g){for(const a of [-.44,.3])rr(g,a,-.6,.14,.6,.04,'#8d5f3e');skrz(g,-.48,-.5,.96,.14,.34,'#c98f5c','#a8713f');rr(g,-.3,-1.36,.5,.36,.05,'#39424f');rr(g,-.26,-1.32,.42,.28,.03,'#8fd8f5');rr(g,-.08,-1,.08,.12,.02,'#39424f');rr(g,.26,-.96,.14,.1,.03,'#e8604f')},
+'la nevera'(g){rr(g,-.38,-1.7,.76,1.7,.12,pion(g,-1.7,0,'#f7fbff','#c3d3e2'));rr(g,-.38,-1.08,.76,.05,0,'#93a7ba');rr(g,.2,-1.5,.07,.3,.03,'#7f93a6');rr(g,.2,-.92,.07,.4,.03,'#7f93a6');rr(g,-.24,-1.5,.16,.14,.03,'#f58fb0');rr(g,-.2,-.86,.14,.14,.03,'#93dcc6')},
+'el armario'(g){rr(g,-.47,-1.8,.94,1.8,.08,'#8d5f3e');rr(g,-.41,-1.72,.39,1.58,.05,'#c98f5c');rr(g,.02,-1.72,.39,1.58,.05,'#c98f5c');for(const a of [-.34,.09])rr(g,a,-1.62,.25,.6,.04,'#b97f4c');for(const a of [-.08,.05]){g.fillStyle='#f6c64e';g.beginPath();g.arc(a,-.85,.04,0,7);g.fill()}},
+'el televisor'(g){skrz(g,-.46,0,.92,.3,.26,'#c98f5c','#8d5f3e');rr(g,-.46,-1.28,.92,.7,.08,'#222a36');const f=g.createLinearGradient(-.4,-1.2,.4,-.66);f.addColorStop(0,'#c60b1e');f.addColorStop(.5,'#ffc400');f.addColorStop(1,'#c60b1e');rr(g,-.4,-1.22,.8,.56,.04,f);rr(g,-.1,-.6,.2,.08,.02,'#222a36')},
+'la bañera'(g){g.fillStyle='#b8c7d6';for(const a of [-.34,.34]){g.beginPath();g.arc(a,-.04,.08,0,7);g.fill()}rr(g,-.5,-.62,1,.56,.24,pion(g,-.62,0,'#ffffff','#cddbe8'));g.fillStyle='#8fd8f5';g.beginPath();g.ellipse(0,-.6,.42,.14,0,0,7);g.fill();for(const [a,b,r] of [[-.2,-.68,.11],[0,-.72,.13],[.18,-.66,.1]]){g.fillStyle='#ffffffe0';g.beginPath();g.arc(a,b,r,0,7);g.fill()}rr(g,.36,-1,.07,.36,.03,'#93a7ba');rr(g,.22,-1.02,.2,.07,.03,'#93a7ba')},
+'el acuario'(g){skrz(g,-.44,0,.88,.44,.2,'#a8713f','#7a4e2c');rr(g,-.44,-1.3,.88,.74,.08,'#d8f3ff');rr(g,-.4,-1.18,.8,.58,.06,pion(g,-1.18,-.6,'#7fd0f2','#3f93c9'));rr(g,-.4,-.7,.8,.1,.03,'#f0d9a0');for(const [a,b,k] of [[-.16,-1,'#ff8a2b'],[.18,-.86,'#f6e04e']]){g.fillStyle=k;g.beginPath();g.ellipse(a,b,.1,.06,0,0,7);g.fill();g.beginPath();g.moveTo(a-.08,b);g.lineTo(a-.17,b-.06);g.lineTo(a-.17,b+.06);g.fill()}rr(g,.02,-.86,.05,.2,.02,'#4fae5a')},
+'la chimenea'(g){rr(g,-.34,-2,.68,.8,.05,'#b9a08c');rr(g,-.5,-1.24,1,1.24,.08,'#cdb7a4');rr(g,-.54,-1.32,1.08,.16,.06,'#8d5f3e');rr(g,-.32,-.92,.64,.9,.16,'#33211a');for(const [r,k] of [[.24,'#ff7a2b'],[.16,'#ffc04a'],[.08,'#fff3b0']]){g.fillStyle=k;g.beginPath();g.moveTo(-r,-.1);g.quadraticCurveTo(-r,-.1-r*1.4,0,-.1-r*2.7);g.quadraticCurveTo(r,-.1-r*1.4,r,-.1);g.fill()}rr(g,-.26,-.12,.52,.1,.04,'#7a4e2c')},
+});
+const zAtlasu={'la planta':['paproc',1.15],'el piano':['pianino',1.25]};
+/* mebel w polach, do okien z meblami */
+function mebelW(g,id){const z=zAtlasu[id];if(!z)return MEBEL[id](g);if(!atlasJest)return;const [x,y,w,h]=ATLAS[z[0]],H=z[1];g.drawImage(atlas,x,y,w,h,-w*H/h/2,-H,w*H/h,H)}
 function mebel(m,x,y){
-  if(m[1]==='la planta')return sq('paproc',x,y,T*1.15);if(m[1]==='el piano')return sq('pianino',x,y,T*1.25);
-  wstaw(zrob('m'+m[1],3,2.2,g=>{g.translate(1.5,2);MEBEL[m[1]](g)}),x-T*1.5,y-T*2);
+  if(m[0]==='la planta')return sq('paproc',x,y,T*1.15);if(m[0]==='el piano')return sq('pianino',x,y,T*1.25);
+  wstaw(zrob('m'+m[0],3,2.2,g=>{g.translate(1.5,2);MEBEL[m[0]](g)}),x-T*1.5,y-T*2);
 }
 const RAMKI={grunt:[-1,-1.1,9,7.3],tyl:[0,-2,7,7],przod:[0,2.2,7,2.9],dach:[-.5,-3.2,8,7]};
-function czesc(d,e,cz,niski){const [a,b,w,h]=RAMKI[cz];wstaw(zrob(`d${d.nr}|${e}|${cz}${niski?1:''}`,w,h,g=>{g.translate(-a,-b);CZESCI[cz](g,e,BARWY[d.nr],niski)}),(d.x0+a)*T,(d.y0+b)*T)}
+function czesc(d,e,cz,niski){const [a,b,w,h]=RAMKI[cz];wstaw(zrob(`d${barwa(d)[3]}|${e}|${cz}${niski?1:''}`,w,h,g=>{g.translate(-a,-b);CZESCI[cz](g,e,barwa(d),niski)}),(d.x0+a)*T,(d.y0+b)*T)}
 function czesciDzialki(d){
   const n=cegly(d),e=etap(n),X=d.x0,Y=d.y0,wsr=e>=GOTOWY&&ja.x>X&&ja.x<X+7&&ja.y>Y+.5&&ja.y<Y+5,za=e>=8&&ja.x>X-.6&&ja.x<X+7.6&&ja.y<=Y+.5&&ja.y>Y-2.2,chce=wsr?0:za?.45:1;
   d.alfa+=(chce-d.alfa)*.12;if(Math.abs(chce-d.alfa)<.01)d.alfa=chce;
@@ -732,15 +755,19 @@ function czesciDzialki(d){
     q.push({y:Y+.75,rys:()=>czesc(d,e,'tyl')},{y:Y+5,rys:()=>{
       if(d.alfa<1)czesc(d,e,'przod',true);
       if(d.alfa>0){ctx.globalAlpha=d.alfa;czesc(d,e,'przod');czesc(d,e,'dach');ctx.globalAlpha=1}}});
-    if(e>=GOTOWY&&d.alfa<1)for(const m of MEBLE)if(n>=m[0])q.push({plaski:m[1]==='la alfombra',y:Y+m[4]+.9,rys:()=>mebel(m,(X+m[3]+.5)*T,(Y+m[4]+.9)*T)});
+    if(e>=GOTOWY&&d.alfa<1){
+      for(const m of meble(d))q.push({plaski:m[0]==='la alfombra',y:Y+m[2]+.9,rys:()=>mebel(m,(X+m[1]+.5)*T,(Y+m[2]+.9)*T)});
+      const l=lokator(d),w=l&&wolnePole(d);if(w)q.push({y:Y+w[1]+.7,rys:()=>{sq(SQ.npc[l],(X+w[0]+.5)*T,(Y+w[1]+.7)*T-Math.abs(Math.sin(performance.now()/600))*T*.04,T*1.1);tabliczka(X+w[0]+.5,Y+w[1]+1,NPC_IMIE[l],true,true)}});
+    }
   }
   return q;
 }
+const wolnePole=d=>{const m=meble(d);for(const [a,b] of [[2,2],[4,2],[2,3],[4,3],[1,2],[5,3],[1,3],[5,2],[3,1]])if(!m.some(q=>q[0]!=='la alfombra'&&q[1]===a&&q[2]===b))return[a,b];return null};
 function tablica(d,e){wstaw(zrob('tab'+(e<0),1.2,1.4,g=>{g.translate(.6,1.35);g.fillStyle='#3d4a1a38';g.beginPath();g.ellipse(0,0,.35,.1,0,0,7);g.fill();rr(g,-.07,-.7,.14,.7,.04,'#8d5f3e');rr(g,-.5,-1.22,1,.66,.12,'#8d5f3e');rr(g,-.5,-1.26,1,.64,.12,'#dca876');g.font='.46px "Apple Color Emoji","Noto Color Emoji",sans-serif';g.textAlign='center';g.fillText(e<0?'🔑':'🔨',0,-.77)}),d.x*T-T*.6,d.y*T-T*1.35)}
 /* cały dom w okienku */
 function widokDomu(n){
   const c=el('canvas','swDomek'),e=etap(n),s=44;c.width=9.2*s;c.height=9.4*s;c.setAttribute('aria-hidden','true');const g=c.getContext('2d');g.scale(s,s);g.translate(1.1,3.2);
-  for(const cz of ['grunt','tyl','przod','dach'])CZESCI[cz](g,e,BARWY[api.ja()]);return c;
+  for(const cz of ['grunt','tyl','przod','dach'])CZESCI[cz](g,e,barwa(DZIALKI[api.ja()]));return c;
 }
 
 /* rzeczy bez grafiki squishy: emoji jako miękka naklejka z kremowym brzegiem */
@@ -800,14 +827,14 @@ function idzTam(e,pierwszy){
 plotno.addEventListener('pointerdown',e=>{if(otwarte||!M||!M.kam)return;trzyma=idzTam(e,true)?null:performance.now()});
 plotno.addEventListener('pointermove',e=>{if(trzyma!==null&&!otwarte&&performance.now()-trzyma>90){trzyma=performance.now();idzTam(e)}});
 addEventListener('pointerup',()=>trzyma=null);addEventListener('pointercancel',()=>trzyma=null);
-const stale=()=>[...M.miejsca.map(o=>({typ:'miejsce',o})),...obcy().map(o=>({typ:'gracz',o})),...M.obiekty.map(o=>({typ:'obiekt',o})),...M.zwierzaki.map(o=>({typ:'zwierz',o})),...wrogowie.map(o=>({typ:'wrog',o})),{typ:'dzialka',o:DZIALKI[api.ja()]}];
+const stale=()=>[...M.miejsca.map(o=>({typ:'miejsce',o})),...obcy().map(o=>({typ:'gracz',o})),...M.obiekty.map(o=>({typ:'obiekt',o})),...M.zwierzaki.map(o=>({typ:'zwierz',o})),...wrogowie.map(o=>({typ:'wrog',o})),{typ:'dzialka',o:DZIALKI[api.ja()]},...obcy().filter(p=>etap(p.dom)>=GOTOWY).map(p=>({typ:'cudzy',o:DZIALKI[p.nr]}))];
 function szukajBliskiego(){
   const k=[...npc.filter(n=>n.id!=='ladron'||n.mroz>0).map(o=>({typ:'npc',o})),...stale()].map(k=>[k,odl(ja.x,ja.y,k.o.x,k.o.y),k.o.id==='ladron'?-9:k.typ==='gracz'?.4:k.typ==='zwierz'?5:k.typ==='wrog'?-6:0]).filter(k=>k[1]<BLISKO+(k[0].typ==='miejsce'?.4:0)).sort((a,b)=>a[1]+a[2]-b[1]-b[2])[0];
   const n=k?k[0]:null;if((n&&n.o)===(bliski&&bliski.o))return;
-  bliski=n;const b=$('swAkcja');b.hidden=!n;if(n)b.textContent=n.typ==='npc'?(n.o.id==='ladron'?'✋ Złap':'💬 Porozmawiaj'):n.typ==='miejsce'?'🎮 Zagraj':n.typ==='wrog'?'⚔️ Walcz':n.typ==='zwierz'?'❤️ Pogłaszcz':n.typ==='dzialka'?(P.dom?'🔨 Buduj dom':'🏡 Wynajmij'):n.typ==='gracz'?'⚔️ Zmierz się':'📷 Zrób zdjęcie';
+  bliski=n;const b=$('swAkcja');b.hidden=!n;if(n)b.textContent=n.typ==='npc'?(n.o.id==='ladron'?'✋ Złap':'💬 Porozmawiaj'):n.typ==='miejsce'?'🎮 Zagraj':n.typ==='wrog'?'⚔️ Walcz':n.typ==='zwierz'?'❤️ Pogłaszcz':n.typ==='dzialka'?(P.dom?'🔨 Buduj dom':'🏡 Wynajmij'):n.typ==='cudzy'?'🏠 Zobacz dom':n.typ==='gracz'?'⚔️ Zmierz się':'📷 Zrób zdjęcie';
 }
 $('swAkcja').onclick=()=>{if(bliski&&!otwarte)dzialaj(bliski)};
-function dzialaj(k){kl.clear();if(k.typ==='npc')rozmowa(k.o);else if(k.typ==='miejsce')miejsce(k.o);else if(k.typ==='zwierz')poglaszcz(k.o);else if(k.typ==='wrog')walka(k.o);else if(k.typ==='dzialka')dzialka();else if(k.typ==='gracz')wyzwanie(k.o);else foto(k.o)}
+function dzialaj(k){kl.clear();if(k.typ==='npc')rozmowa(k.o);else if(k.typ==='miejsce')miejsce(k.o);else if(k.typ==='zwierz')poglaszcz(k.o);else if(k.typ==='wrog')walka(k.o);else if(k.typ==='dzialka')dzialka();else if(k.typ==='cudzy')cudzyDom(k.o);else if(k.typ==='gracz')wyzwanie(k.o);else foto(k.o)}
 
 /* ---------- okna ---------- */
 function okno(...t){otwarte=true;kl.clear();droga=[];cel=null;ja&&(ja.idzie=false);const o=$('swOkno');o.className='';o.replaceChildren(...t);o.hidden=false;const b=o.querySelector('.glowny')||o.querySelector('button');if(b)b.focus({preventScroll:true})}
@@ -850,7 +877,7 @@ function awans(przed){
   d.append(el('b','',`Poziom ${poziom()}!`));n.forEach(m=>d.append(el('span','',` Nowa moc: ${m.e} ${m.n}.`)));if(!n.length){const nast=MOCE.find(m=>m.lv>poziom());if(nast)d.append(el('span','',` Następna moc na poziomie ${nast.lv}: ${nast.n}.`))}
   moce();api.okrzyk(5,`poziom ${poziom()}`,'¡Nivel!');return d;
 }
-function nagroda(ile){const przed=poziom();P.xp+=ile;zapisz();ogloszJa();api.rozglosLokalnie();return poziom()>przed?awans(przed):null}
+function nagroda(ile){const przed=poziom();P.xp+=ile;P.monety=(P.monety||0)+ile;zapisz();ogloszJa();api.rozglosLokalnie();return poziom()>przed?awans(przed):null}
 
 /* Sznurki: z góry spadają hiszpańskie słowa, na nie przeciąga się polskie. Od 30% błędów zrywa się wszystko. */
 function sznurki(n,nowe,koniec,uzyte=[]){
@@ -901,18 +928,95 @@ function dzialka(){
   if(!P.dom)return okno(karta(el('h2','','Działka do wynajęcia'),widokDomu(-1),el('p','','Czynsz płaci się słowami: przetłumacz 3 słowa na sznurkach, a działka jest Twoja. Potem każde dobrze użyte słowo to kolejna cegiełka domu.'),
     guzik('Wynajmuję','glowny',()=>sznurki(3,null,ok=>{if(!ok)return porazka(dzialka);P.dom={cegly:0,uzyte:[]};bliski=null;zapisz();ogloszJa();glosno('koniec');dzialka()})),guzik('Nie teraz','tekstowy ciemny',zamknijOkno)));
   const n=P.dom.cegly,e=etap(n),k=karta(el('h2','','Twój dom'),widokDomu(n),el('p','',`Teraz: ${e<GOTOWY?`${ETAPY[e][1]} (${ETAPY[e][2]})`:'gotowy dom, można wejść przez drzwi'}. Użyte słowa: ${n}.`),pasek(n));
-  if(nastepny(n))k.append(guzik('🧱 Buduję: 5 słów','glowny',buduj));k.append(guzik('Na razie wystarczy','tekstowy ciemny',zamknijOkno));okno(k);
+  if(nastepny(n))k.append(guzik('🧱 Buduję: 5 słów','glowny',buduj));
+  if(e>=GOTOWY){
+    const l=P.dom.lok,r=el('div','swWybor');if(l)k.insertBefore(el('p','swNagroda',`Mieszka tu ${NPC_IMIE[l.id]}. Czynsz do odebrania: ${czynsz()} 🪙`),k.lastChild);
+    r.append(guzik('🛋️ Urządzam dom','drugi ciemnyD',()=>urzadz()),guzik('🔑 Wynajmuję komuś','drugi ciemnyD',najem),guzik('🎨 Kolor domu','drugi ciemnyD',kolory));k.append(r);
+  }k.append(guzik('Na razie wystarczy','tekstowy ciemny',zamknijOkno));okno(k);
 }
 /* najpierw idą słowa, których w tym domu jeszcze nie było; błąd nie burzy tego, co już stoi */
 function buduj(){
   sznurki(5,null,(ok,dobre)=>{
     const d=P.dom,przed=d.cegly;d.cegly+=dobre.length;d.uzyte=[...new Set([...d.uzyte,...dobre])];if(P.slowa.every(x=>d.uzyte.includes(x)))d.uzyte=[];
     const a=dobre.length?nagroda(dobre.length):null;zapisz();ogloszJa();
+    if(d.meble)for(const m of MEBLE)if(m[0]>przed&&m[0]<=d.cegly)(d.magazyn=d.magazyn||[]).push(m[1]); // przy własnym układzie nowy mebel czeka w magazynie
     const nowe=[...ETAPY,...MEBLE].filter(q=>q[0]>przed&&q[0]<=d.cegly),k=karta(el('h2','',nowe.length?`¡${nowe[nowe.length-1][1]}!`:dobre.length?'Dom rośnie':'Sznurki się zerwały'),widokDomu(d.cegly),el('p','',(nowe.length?`Nowość na działce: ${nowe.map(q=>q[2]).join(', ')}. `:'')+(dobre.length?`+${dobre.length} ${SLOW(dobre.length)} w murach.`:'Tym razem żadne słowo nie trafiło do domu.')));
     if(d.cegly>=45&&przed<45)k.append(el('p','swNagroda','Możesz wejść do środka przez drzwi!'));
     if(a)k.append(a);if(nowe.length)glosno('koniec');
     k.append(pasek(d.cegly));if(nastepny(d.cegly))k.append(guzik('🧱 Buduję dalej','glowny',buduj));k.append(guzik('Wracam do świata','tekstowy ciemny',zamknijOkno));okno(k);
   },P.dom.uzyte);
+}
+/* ---------- urządzanie domu ----------
+   Meble kupuje się za monety (tyle, ile doświadczenia), a sprzedawca pyta o hiszpańską nazwę. */
+function wnetrze(){ // pokój z góry: 5 × 3 pola, punkt 0,0 to róg domu
+  const c=el('canvas','swWnetrze'),s=52,g=c.getContext('2d');c.width=5.4*s;c.height=4.6*s;g.scale(s,s);g.translate(-.8,.5);
+  CZESCI.grunt(g,GOTOWY);rr(g,.5,-.5,6,1.35,.05,pion(g,-.5,.85,'#ffeccd','#f3d3a6'));
+  for(const m of [...meble(DZIALKI[api.ja()])].sort((a,b)=>(a[0]==='la alfombra'?-9:a[2])-(b[0]==='la alfombra'?-9:b[2]))){g.save();g.translate(m[1]+.5,m[2]+.9);mebelW(g,m[0]);g.restore()}
+  return c;
+}
+function obrazMebla(id){const c=el('canvas','swMebel'),g=c.getContext('2d');c.width=c.height=112;g.translate(56,104);g.scale(id==='la alfombra'?38:50,id==='la alfombra'?38:50);mebelW(g,id);c.setAttribute('aria-hidden','true');return c}
+/* wybrany: {id, z:'magazyn'} albo {id, i: numer stojącego mebla} */
+function urzadz(wybrany=null,info=''){
+  const D=P.dom,dz=DZIALKI[api.ja()];if(!D.meble){D.meble=domyslne(D.cegly);D.magazyn=D.magazyn||[]}
+  const zapiszDom=()=>{zapisz();ogloszJa()},pokoj=el('div','swPokoj'),op=el('p','swOpis2',info||(wybrany?`${wybrany.id} (${PO_POLSKU[wybrany.id]}): dotknij pola, na którym ma stanąć.`:'Dotknij mebla, żeby go przestawić, albo wybierz coś z listy.'));op.setAttribute('role','status');
+  pokoj.append(wnetrze());
+  for(let b=1;b<4;b++)for(let a=1;a<6;a++){
+    const i=D.meble.findIndex(m=>m[0]!=='la alfombra'&&m[1]===a&&m[2]===b),j=i<0&&!wybrany?D.meble.findIndex(m=>m[0]==='la alfombra'&&m[1]===a&&m[2]===b):i,m=D.meble[j];
+    const p=guzik('','swPole'+(wybrany&&wybrany.i===j&&j>=0?' wybrane':wybrany&&i<0?' wolne':''),()=>{
+      if(!wybrany)return m?urzadz({id:m[0],i:j}):null;
+      if(wybrany.i!==undefined&&wybrany.i===j)return urzadz();
+      if(wybrany.id!=='la alfombra'){
+        if(i>=0)return urzadz(wybrany,'Tu już coś stoi. Wybierz wolne pole.');
+        if(a===3&&b===3)return urzadz(wybrany,'Tędy wchodzi się do domu. Wybierz inne pole.');
+      }
+      if(wybrany.i!==undefined)D.meble[wybrany.i]=[wybrany.id,a,b];else{D.meble.push([wybrany.id,a,b]);D.magazyn.splice(D.magazyn.indexOf(wybrany.id),1)}
+      zapiszDom();glosno('gra',[60,67],.06);urzadz();
+    });
+    p.style.left=(a-.8)/5.4*100+'%';p.style.top=(b+.5)/4.6*100+'%';p.setAttribute('aria-label',m?`${m[0]}, ${PO_POLSKU[m[0]]}`:`Wolne pole ${a}, ${b}`);pokoj.append(p);
+  }
+  const k=karta(el('h2','',`Urządzasz dom · 🪙 ${P.monety}`),pokoj,op);k.classList.add('szeroka');
+  if(wybrany&&wybrany.i!==undefined)k.append(guzik('Schowaj do magazynu','drugi ciemnyD',()=>{D.meble.splice(wybrany.i,1);D.magazyn.push(wybrany.id);zapiszDom();urzadz()}));
+  const lista=el('div','swSklep');
+  for(const id of [...new Set(D.magazyn)]){const ile=D.magazyn.filter(x=>x===id).length,b=guzik('','swTowar mam',()=>urzadz({id}));b.append(obrazMebla(id),el('b','',id),el('small','',PO_POLSKU[id]+(ile>1?` × ${ile}`:'')),el('span','','w magazynie'));if(wybrany&&wybrany.i===undefined&&wybrany.id===id)b.setAttribute('aria-pressed','true');lista.append(b)}
+  for(const [id,pl,cena] of SKLEP){const b=guzik('','swTowar',()=>kup(id,pl,cena));b.disabled=P.monety<cena;b.append(obrazMebla(id),el('b','',pl),el('span','',`🪙 ${cena}`));lista.append(b)}
+  k.append(lista,guzik('Gotowe','glowny',()=>dzialka()));const y=$('swOkno').querySelector('.swSklep'),x=y?y.scrollLeft:0;okno(k);lista.scrollLeft=x;
+}
+function kup(id,pl,cena){
+  const odp=tasuj([id,...tasuj(SKLEP.map(m=>m[0]).filter(x=>x!==id)).slice(0,2)]),k=karta(obrazMebla(id),el('h2','',`Jak jest po hiszpańsku „${pl}”?`),el('p','',`Dobra odpowiedź i ${cena} 🪙, a mebel jest Twój. Zła nic nie kosztuje.`)),o=el('div','swOdp');
+  odp.forEach(x=>o.append(guzik(x,'odp',e=>{
+    const ok=x===id;for(const b of o.children){b.disabled=true;if(b.textContent===id)b.classList.add('dobra')}if(!ok)e.currentTarget.classList.add('zla');
+    glosno(...(ok?['para',2]:['pudlo']));if(ok){P.monety-=cena;P.dom.magazyn.push(id);zapisz();zadania()}
+    setTimeout(()=>{if(k.isConnected)urzadz(ok?{id}:null,ok?'':`${pl} to: ${id}. Spróbuj jeszcze raz.`)},ok?700:1600);
+  })));
+  k.append(o,guzik('Wracam','tekstowy ciemny',()=>urzadz()));okno(k);
+}
+function kolory(){
+  const r=el('div','swKolory');BARWY.forEach((b,i)=>{const g=guzik('','',()=>{P.dom.barwa=i;zapisz();ogloszJa();kolory()});g.style.background=`linear-gradient(${b[2]} 45%,${b[0]} 45%)`;g.setAttribute('aria-label','Kolor '+(i+1));g.setAttribute('aria-pressed',barwa(DZIALKI[api.ja()])===b);r.append(g)});
+  okno(karta(el('h2','','Kolor domu'),widokDomu(P.dom.cegly),r,guzik('Gotowe','glowny',()=>dzialka())));
+}
+/* ---------- wynajem ----------
+   Mieszkaniec płaci co dobę (8 minut), także gdy nikt nie gra, ale najwyżej za 5 dób. Inni gracze płacą z góry za jedną. */
+const zaDobe=()=>5+2*Math.min(15,(P.dom.meble||domyslne(P.dom.cegly)).length);
+const czynsz=()=>P.dom.lok?Math.min(5,Math.floor((Date.now()-P.dom.lok.zap)/DOBA))*zaDobe():0;
+function najem(){
+  const D=P.dom,l=D.lok,k=karta(el('h2','','Wynajem domu')),mam=(D.meble||domyslne(D.cegly)).map(m=>m[0]);k.classList.add('szeroka');
+  if(l){
+    const ile=czynsz();k.append(twarz(SQ.npc[l.id]),el('p','',`${NPC_IMIE[l.id]} płaci ${zaDobe()} 🪙 za dobę (8 minut). Im więcej mebli, tym wyższy czynsz. Do odebrania: ${ile} 🪙.`));
+    const b=guzik(`Odbieram ${ile} 🪙`,'glowny',()=>{P.monety+=ile;l.zap=Date.now()-(Date.now()-l.zap)%DOBA;zapisz();zadania();glosno('koniec');najem()});b.disabled=!ile;k.append(b,guzik('Kończę wynajem','drugi ciemnyD',()=>{P.monety+=ile;D.lok=null;zapisz();zadania();ogloszJa();najem()}));
+  }else{
+    k.append(el('p','',`Kto ma tu zamieszkać? Każdy potrzebuje trzech mebli. Czynsz: ${zaDobe()} 🪙 za dobę (8 minut).`));const r=el('div','swLokatorzy');
+    for(const id in LOKATORZY){const brak=LOKATORZY[id].filter(x=>!mam.includes(x)),b=guzik('','swLokator',()=>{D.lok={id,zap:Date.now()};zapisz();ogloszJa();glosno('koniec');najem()});b.disabled=brak.length>0;b.append(twarz(SQ.npc[id]),el('b','',NPC_IMIE[id]),el('small','',brak.length?'Brakuje: '+brak.map(x=>`${x} (${PO_POLSKU[x]})`).join(', '):'Zamieszka od razu'));r.append(b)}
+    k.append(r);
+  }
+  const g=el('div','swCeny');k.append(el('p','swOpis2',goscDomu()>=0?`Teraz nocuje tu ${api.nick(goscDomu())}.`:'Noclegi dla innych graczy:'),g);
+  for(const c of [0,5,10,20]){const b=guzik(c?`${c} 🪙`:'Zamknięte','',()=>{D.cena=c;zapisz();ogloszJa();najem()});b.setAttribute('aria-pressed',(D.cena||0)===c);g.append(b)}
+  k.append(guzik('Wracam','tekstowy ciemny',()=>dzialka()));okno(k);
+}
+/* dom innej osoby: można go obejrzeć i wynająć na dobę */
+function cudzyDom(d){
+  const p=inni[d.nr];if(!p)return;const mieszkam=p.gosc===api.ja(),k=karta(el('h2','','Dom: '+api.nick(d.nr)),el('p','',mieszkam?'Ten dom jest dziś Twój. Gdy potwory Cię pokonają, obudzisz się tutaj.':p.gosc>=0?`Dziś mieszka tu ${api.nick(p.gosc)}.`:p.cena?`Nocleg na jedną dobę (8 minut) kosztuje ${p.cena} 🪙. Odzyskasz wszystkie serca, a po przegranej z potworem obudzisz się tutaj.`:'Można zajrzeć do środka. Noclegów teraz nie ma.'));
+  if(!mieszkam&&p.gosc<0&&p.cena){const b=guzik(`Wynajmuję za ${p.cena} 🪙`,'glowny',()=>{P.monety-=p.cena;p.gosc=api.ja();serca=SERC;P.nocleg={nr:d.nr,do:Date.now()+DOBA};zapisz();zadania();wyslij({k:'najem',do:d.nr});glosno('koniec');cudzyDom(d)});b.disabled=P.monety<p.cena;k.append(b)}
+  k.append(guzik('Dobrze','tekstowy ciemny',zamknijOkno));okno(k);
 }
 function poglaszcz(z){
   z.radosc=performance.now()+2600;const [es,pl]=GAT[z.g],nowe=!P.zw.includes(z.g);
@@ -943,7 +1047,7 @@ function zrobione(z){z.gotowe=true;const n=npc.find(n=>n.id===z.npc);napis(ja.x,
 function zaliczFoto(es){for(const z of P.zad)if(z.typ==='foto'&&z.cel===es&&!z.gotowe)zrobione(z);zapisz();zadania()}
 const opisZad=z=>z.typ==='foto'?`📷 ${z.cel}: ${z.gdzie}`:z.typ==='ogien'?`🍄 Zapal grzyby ognistą kulą: ${z.ile}/3`:z.typ==='glaz'?`💥 Rozbij głazy: ${z.ile}/3`:'❄️ Zamroź i złap złodzieja';
 function zadania(){
-  $('swZad').replaceChildren(...(groznie()&&poziom()>1||serca<SERC?[Object.assign(el('li','serca','❤️'.repeat(serca)+'🤍'.repeat(SERC-serca)),{ariaLabel:`Serca: ${serca} z ${SERC}`})]:[]),...P.zad.map(z=>{const n=npc.find(n=>n.id===z.npc);return el('li',z.gotowe?'gotowe':'',z.gotowe?`✅ Wróć do: ${n?n.imie:''}`:opisZad(z))}));
+  $('swZad').replaceChildren(...(groznie()&&poziom()>1||serca<SERC?[Object.assign(el('li','serca','❤️'.repeat(serca)+'🤍'.repeat(SERC-serca)),{ariaLabel:`Serca: ${serca} z ${SERC}`})]:[]),...(P.dom?[Object.assign(el('li','monety','🪙 '+P.monety),{ariaLabel:'Monety: '+P.monety})]:[]),...P.zad.map(z=>{const n=npc.find(n=>n.id===z.npc);return el('li',z.gotowe?'gotowe':'',z.gotowe?`✅ Wróć do: ${n?n.imie:''}`:opisZad(z))}));
 }
 function noweZadanie(n){
   const lv=poziom(),typy=['foto','foto'];if(lv>=3)typy.push('ogien');if(lv>=4&&(n.id==='ines'||losuj(3)===0))typy.push('zlodziej','zlodziej');if(lv>=5)typy.push('glaz');
@@ -1021,13 +1125,14 @@ function odbierz(d,od=1-api.ja()){
   else if(d.k==='padl'&&api.gosc()&&pkt()&&Object.hasOwn(POTWORY,d.r))padl(d);
   if(d.k==='moc'&&pkt()&&MOCE.some(m=>m.id===d.m)&&(d.m==='teleport'||L1(d.kx)&&L1(d.ky)&&Math.hypot(d.kx,d.ky)<1.01)){if(d.m==='teleport'&&on){on.x=on.cx=d.x;on.y=on.cy=d.y}wykonaj(d,od)}
   else if(d.k==='dz'&&pkt())uslysz(d)
+  else if(d.k==='najem'&&d.do===api.ja()&&P.dom&&P.dom.cena&&goscDomu()<0){P.monety+=P.dom.cena;P.dom.gosc={nr:od,do:Date.now()+DOBA};zapisz();zadania();ogloszJa();napis(ja.x,ja.y-1.7,`${api.nick(od)} wynajmuje Twój dom, +${P.dom.cena} 🪙`);api.Dzwiek.koniec()}
   else if(d.k==='traf'&&!api.gosc()&&typeof d.id==='string'&&M.rzeczy.some(q=>q.id===d.id&&q.twardy)&&!g.zniszczone[d.id]){g.zniszczone[d.id]=Date.now();api.rozglos()}
-  else if(d.k==='ja'&&Array.isArray(d.slowa)&&L1(d.xp)){if(!on)return;if(L1(d.dom))on.dom=Math.max(-1,Math.min(999,d.dom|0));const s=d.slowa.filter(x=>typeof x==='string'&&Object.hasOwn(SLOWNIK,x));if(s.length!==on.slowa.length||d.xp!==on.xp){on.slowa=s;on.xp=d.xp;api.slowaOsoby(od,s);rysuj()}}
+  else if(d.k==='ja'&&Array.isArray(d.slowa)&&L1(d.xp)){if(!on)return;if(L1(d.dom)){on.dom=Math.max(-1,Math.min(999,d.dom|0));on.meble=Array.isArray(d.meble)?d.meble.slice(0,30).filter(dobryMebel):null;on.barwa=(d.barwa|0)%BARWY.length;on.lok=typeof d.lok==='string'&&Object.hasOwn(LOKATORZY,d.lok)?d.lok:null;on.cena=Math.max(0,Math.min(50,d.cena|0));on.gosc=Number.isInteger(d.gosc)?d.gosc:-1}const s=d.slowa.filter(x=>typeof x==='string'&&Object.hasOwn(SLOWNIK,x));if(s.length!==on.slowa.length||d.xp!==on.xp){on.slowa=s;on.xp=d.xp;api.slowaOsoby(od,s);rysuj()}}
 }
 function stop(){if(ja&&P&&idGry){P.poz=[ja.x,ja.y,M.ziarno];zapisz()}cancelAnimationFrame(klatka);klatka=0;idGry=null;kl.clear();if(P)zamknijOkno();otwarte=false;inni={};$('swOkno').hidden=true;P=null}
 /* plansza Memory w świecie rośnie z poziomem */
 const plansza=()=>{const lv=P?Math.max(poziom(),1+Math.floor(najXp()/30)):1;return[[1,4,4],[3,5,4],[5,6,4],[7,6,5],[10,6,6],[13,7,6],[16,8,6],[20,8,8]].filter(q=>q[0]<=lv).pop().slice(1)};
 /* muzyka zależy od tego, co robi gracz */
-function nastroj(){const o=$('swOkno');return !otwarte?(P&&ciemno()?'noc':'swiat'):o.className==='karty'?'karty':o.querySelector('.swPotwor')?'walka':o.querySelector('.swLiny')?'sznurki':P&&ciemno()?'noc':'swiat'}
-return {nowa,tik(){},rysuj,uloz,stop,odbierz,plansza,ciemno,nastroj,potwory(wl){if(api.gosc())wyslij({k:'potwory',wl});else{G().potwory=wl;api.rozglos()}},slowa:g=>(g===api.ja()?P?P.slowa:[]:inni[g]?inni[g].slowa:[]).map(wpisz)};
+function nastroj(){const o=$('swOkno');return !otwarte?(P&&ciemno()?'noc':'swiat'):o.classList.contains('karty')?'karty':o.querySelector('.swPotwor')?'walka':o.querySelector('.swLiny')?'sznurki':P&&ciemno()?'noc':'swiat'}
+return {nowa,tik(){},rysuj,uloz,stop,odbierz,plansza,ciemno,nastroj,postac:i=>twarz(mojSq(i)),potwory(wl){if(api.gosc())wyslij({k:'potwory',wl});else{G().potwory=wl;api.rozglos()}},slowa:g=>(g===api.ja()?P?P.slowa:[]:inni[g]?inni[g].slowa:[]).map(wpisz)};
 };

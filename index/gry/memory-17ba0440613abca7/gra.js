@@ -739,6 +739,7 @@ const Siec=(function(){
       else if(d.t==='karta')odkryj(d.i,od);
       else if(d.t==='start')nacisnijStart(od);
       else if(d.t==='prop')zaproponuj(d.poziomy,d.tryb,od,d.z);
+      else if(d.t==='chod')Chodzik.odbierz(d,od);
       else if(d.t==='poz')Bieg.poz(d,od);
       else if(d.t==='sw')Swiat.odbierz(d,od);
       else if(d.t==='dalej'){if(G)G.tryb==='karty'?Karty.dalej(od):G.tryb==='quiz'?Quiz.dalej(od):Bieg.dalej(od)}
@@ -755,6 +756,7 @@ const Siec=(function(){
       const kto=Number.isInteger(d.od)?d.od:0;
       if(d.t==='stan'){if(Number.isInteger(d.ja)&&d.ja>0)mojNr=d.ja;G=d.G;rysuj();pokazLacze()}
       else if(!G&&d.t!=='pelny'&&d.t!=='przejete'&&d.t!=='koniec')return;
+      else if(d.t==='chod')Chodzik.odbierz(d,kto);
       else if(d.t==='poz')Bieg.poz(d,kto);
       else if(d.t==='sw')Swiat.odbierz(d,kto);
       else if(d.t==='dzwonek'){if(d.nr!==ja())Dzwiek.gra([67,72,76],.09)}
@@ -764,7 +766,7 @@ const Siec=(function(){
       else if(d.t==='koniec'){wyjdz();blad('Osoba, która założyła pokój, zakończyła grę.')}
     }
   }
-  const DO_WSZYSTKICH=['ja','poz','moc','walka','dz'];
+  const DO_WSZYSTKICH=['ja','poz','moc','walka','dz','najem'];
   // co 3 s: znak życia, a gdy coś padło (uśpiony telefon, zmiana sieci) – łączenie od nowa
   function pilnuj(){
     if(!rola||rola==='solo')return;
@@ -866,6 +868,7 @@ const Bieg=window.stworzBieg(apiGier);
 Object.assign(apiGier,{trescHasla,finisz,pytania:Bieg.pytania,zapamietaj:zapamietajTrudne});
 const Quiz=window.stworzQuiz(apiGier),Karty=window.stworzKarty(apiGier);
 const Swiat=window.stworzSwiat(Object.assign({trwale,karty:Karty,tryby:TRYBY,zagraj:(tryb,z)=>wyslijPropozycje(G.poziomy,tryb,z),slowaOsoby(i,s){if(goscie[i])goscie[i].slowa=s},trudne:()=>trwale('trudne')||{},rozglosLokalnie:()=>{if(G&&G.tryb==='swiat')Swiat.rysuj()}},apiGier));
+const Chodzik=window.stworzChodzik(Object.assign({trwale,postac:i=>Swiat.postac(i)},apiGier));
 const GRY={bieg:Bieg,quiz:Quiz,karty:Karty,swiat:Swiat};
 opcje('tryb','radio',Object.keys(TRYBY),[ust.tryb],TRYBY);
 opcje('rund','radio',[5,10,15,20],[ust.rund]);

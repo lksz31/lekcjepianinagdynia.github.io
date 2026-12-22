@@ -50,6 +50,10 @@ window.SWIAT_ZWIERZETA={jelen:['el ciervo','jeleń',1.75],sarna:['el corzo','sar
 window.SWIAT_DOM=[[0,'la tierra','wypielona ziemia'],[3,'el hoyo','dziura'],[6,'el hoyo grande','większa dziura'],[10,'las tuberías','rury'],[15,'el cemento','cement'],[20,'los ladrillos','niskie ściany'],[26,'las paredes','wysokie ściany'],[32,'las ventanas y la puerta','okna i drzwi'],[38,'el tejado','dach'],[45,'la fachada','elewacja']];
 /* meble: od ilu słów, po hiszpańsku, po polsku, pole w domu */
 window.SWIAT_MEBLE=[[50,'la alfombra','dywan',3,2],[55,'la cama','łóżko',1,1],[60,'la cocina','kuchenka',2,1],[65,'la mesa','stół',5,2],[70,'el sofá','kanapa',5,1],[75,'la estantería','regał',3,1],[80,'la planta','roślina',1,3],[85,'el piano','pianino',4,1]];
+/* sklep z meblami: po hiszpańsku, po polsku, cena w monetach */
+window.SWIAT_SKLEP=[['la silla','krzesło',8],['la lámpara','lampa',10],['la planta','roślina',10],['la alfombra','dywan',12],['el escritorio','biurko',16],['la mesa','stół',16],['la cama','łóżko',18],['la nevera','lodówka',18],['la cocina','kuchenka',20],['el armario','szafa',20],['la estantería','regał',20],['el sofá','kanapa',22],['el televisor','telewizor',26],['la bañera','wanna',28],['el acuario','akwarium',32],['la chimenea','kominek',36],['el piano','pianino',45]];
+/* kto wynajmie dom i czego w nim potrzebuje */
+window.SWIAT_LOKATORZY={rosa:['la cama','la cocina','la chimenea'],luis:['la cama','el escritorio','la estantería'],paco:['la cama','la cocina','la nevera'],ines:['la cama','el armario','el televisor'],maria:['la cama','la mesa','la planta'],pedro:['la cama','la mesa','la nevera'],mar:['la cama','la bañera','el acuario'],luz:['la cama','la lámpara','la estantería']};
 /* potwory nocne: po hiszpańsku, po polsku, życie, szybkość, od poziomu, grafika */
 window.SWIAT_POTWORY={cien:['la sombra','cień',2,2.3,1,null],chmura:['la nube furiosa','wściekła chmura',2,2.9,3,'chmurka-smutna'],glaz:['el monstruo de piedra','kamienny potwór',4,1.7,4,'zator']};
 /* rozmowy z wyborem: kwestia mieszkańca, potem odpowiedzi; + pasuje, - nie pasuje */
