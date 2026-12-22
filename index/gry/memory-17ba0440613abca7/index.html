@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<!-- Strona prywatna: celowo bez linków z serwisu, poza sitemap.xml i robots.txt (robots.txt zdradziłby adres). -->
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#152a52">
+<title>Memory ES–PL</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;0,800;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styl.css">
+</head>
+<body>
+
+<main id="start" class="ekran">
+  <h1>Memory <span lang="es">español</span></h1>
+  <p class="wstep">Znajdź pary: słowo po polsku i to samo po hiszpańsku. Po każdej parze zobaczysz, skąd się wzięło słowo albo jak je zapamiętać.</p>
+
+  <form id="ustawienia" autocomplete="off">
+    <fieldset>
+      <legend>Poziom <small>można łączyć</small></legend>
+      <div class="wybor" id="poziomy"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Liczba par</legend>
+      <div class="wybor" id="pary"></div>
+    </fieldset>
+    <label class="pole">Imię <small>widoczne w grze na dwa urządzenia</small>
+      <input id="imie" maxlength="14" autocomplete="off">
+    </label>
+    <div class="akcje">
+      <button type="button" class="glowny" id="solo">Graj solo</button>
+      <button type="button" class="drugi" id="zaloz">Graj na dwa urządzenia</button>
+    </div>
+  </form>
+
+  <form id="dolacz" autocomplete="off">
+    <label class="pole">Masz kod pokoju?
+      <span class="rzad">
+        <input id="kod" maxlength="6" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="np. K7M2QX">
+        <button class="drugi">Dołącz</button>
+      </span>
+    </label>
+  </form>
+  <p class="blad" id="bladStart" role="alert"></p>
+</main>
+
+<main id="pokoj" class="ekran" hidden>
+  <h1 id="pokojTytul"></h1>
+  <div id="pokojHost">
+    <p class="wstep">Zeskanuj kod drugim urządzeniem albo wyślij na nie link. Gra ruszy sama, gdy się połączy.</p>
+    <div id="qr"></div>
+    <p class="kodPokoju" id="kodPokoju"></p>
+    <button class="glowny" id="udostepnij">Wyślij link</button>
+  </div>
+  <p class="stan" id="pokojStan" role="status"></p>
+  <button class="tekstowy" id="anuluj">Wróć do ustawień</button>
+</main>
+
+<main id="gra" hidden>
+  <header>
+    <div id="wynik"></div>
+    <button class="tekstowy" id="zakoncz">Zakończ</button>
+  </header>
+  <p id="lacze" role="status" hidden></p>
+  <div id="stol">
+    <section id="plansza" aria-label="Karty"></section>
+    <aside>
+      <div id="koniec" hidden>
+        <h2 id="koniecTytul"></h2>
+        <p id="koniecOpis"></p>
+        <button class="glowny" id="jeszcze">Jeszcze raz, nowe słowa</button>
+      </div>
+      <h2 id="listaTytul">Znalezione słowa</h2>
+      <p class="pusto" id="pusto">Tu zbierają się znalezione pary z wyjaśnieniami. Niebieskie karty są po polsku, czerwone po hiszpańsku.</p>
+      <ol id="lista"></ol>
+    </aside>
+  </div>
+  <div id="arkusz" role="dialog" aria-label="Znaleziona para" hidden></div>
+</main>
+
+<p id="glos" class="sr" aria-live="polite"></p>
+
+<script src="slowka.js"></script>
+<script src="vendor/peerjs.min.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script src="gra.js"></script>
+</body>
+</html>
