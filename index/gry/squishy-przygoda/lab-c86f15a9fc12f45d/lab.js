@@ -318,15 +318,17 @@ const SqLab = (() => {
     }
   }
 
-  /* ═════════ 6. DŁUGIE I KRÓTKIE ═════════ */
+  /* ═════════ 6. GUMA BALONOWA (długie i krótkie) ═════════
+     Każde zwierzątko dmucha balon z gumy: duży (długa nuta — trzymaj) albo mały (krótka nuta). Za duży pęka i oblepia buzię,
+     za mały — „mógł być większy”. Liczy się zielona strefa wokół buzi. */
   // margines błędu: balonik ma być w strefie (nie dużo mniejszy ani dużo większy niż trzeba)
   const DL_WIN = { long: [1.0, 1.75], short: [0.08, 0.5] }, DL_FULL = 2.0;
   const dlWin = q => DL_WIN[q.long ? 'long' : 'short'];
   MG.add('dlugie', 'dlugie', {
     start(s) {
       const N = 10, seq = Array.from({ length: N }, (_, i) => ({ n: pick(G.notes), long: i % 3 === 1 ? true : Math.random() < 0.4 }));
-      scene('dlugie-scene', '<div class="dl-row" id="dlR">' + seq.map((q, i) => '<div class="dl-card' + (q.long ? ' long' : '') + '" data-i="' + i + '">' + animal(q.n) + '<span class="dl-who">' + (q.long ? '🐌' : '🐸') + '</span><b style="background:' + color(q.n) + '">' + q.n + '</b></div>').join('') + '</div>' +
-        '<div class="dl-balloon" id="dlB"><span class="dl-mark hi"></span><span class="dl-mark lo"></span><i></i></div><div class="lab-msg" id="dlM"></div>');
+      scene('dlugie-scene', '<div class="dl-row" id="dlR">' + seq.map((q, i) => '<div class="dl-card' + (q.long ? ' long' : '') + '" data-i="' + i + '">' + animal(q.n) + '<span class="dl-who"><i class="' + (q.long ? 'big' : 'small') + '"></i></span><b style="background:' + color(q.n) + '">' + q.n + '</b></div>').join('') + '</div>' +
+        '<div class="dl-stage"><div class="dl-blower" id="dlA"></div><div class="dl-balloon" id="dlB"><span class="dl-mark hi"></span><span class="dl-mark lo"></span><i></i></div><div class="dl-splat" id="dlS"></div></div><div class="lab-msg" id="dlM"></div>');
       Object.assign(G, { kind: 'dlugie', seq, pos: 0, ok: 0, hold: null });
       dlShow(G); MG.tools.loop(dlStep);
     },
@@ -341,33 +343,36 @@ const SqLab = (() => {
     const q = g.seq[g.pos]; if (!q) return; g.lock = false;
     document.querySelectorAll('.dl-card').forEach((c, i) => c.classList.toggle('now', i === g.pos));
     const cur = document.querySelector('.dl-card.now'); if (cur) cur.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+    $('#dlA').innerHTML = animal(q.n, 'stoi'); $('#dlS').className = 'dl-splat';
     const b = $('#dlB'), w = dlWin(q); b.className = 'dl-balloon' + (q.long ? ' long' : ''); b.style.setProperty('--f', 0);
     b.style.setProperty('--a', (w[0] / DL_FULL).toFixed(3)); b.style.setProperty('--b', (w[1] / DL_FULL).toFixed(3));
-    $('#dlM').innerHTML = q.long ? '🐌 Ślimak: <b>przytrzymaj ' + q.n + '</b> i puść, gdy balonik jest w zielonej strefie!' : '🐸 Żabka: <b>krótko</b> — szybko puść ' + q.n + '!';
-    score('🎈 <b>' + g.ok + '</b> / ' + g.seq.length); prog(g.pos / g.seq.length);
+    $('#dlM').innerHTML = q.long ? ch(q.n).name + ' dmucha <b>duży balon</b>: przytrzymaj ' + q.n + ' i puść w zielonej strefie!' : ch(q.n).name + ' dmucha <b>mały balonik</b>: krótko naciśnij ' + q.n + '!';
+    score('🫧 <b>' + g.ok + '</b> / ' + g.seq.length); prog(g.pos / g.seq.length);
   }
   function dlStep() {
     const g = G, h = g.hold; if (!h) return;
     const q = g.seq[g.pos], d = G.t - h.t0;
     const w = dlWin(q), b = $('#dlB');
     b.style.setProperty('--f', Math.min(1, d / DL_FULL).toFixed(3)); b.classList.toggle('inzone', d >= w[0] && d <= w[1]);
-    if (d > w[1]) dlJudge(false, q.long ? 'Ojej, balonik za duży — puść, gdy jest w zielonej strefie!' : 'Za długo! Żabka skacze krótko — puść szybciej.');
+    if (d > w[1]) dlJudge(false, 'Pęk! Za duży balon — guma oblepiła buzię!', 'burst');
   }
   function dlRelease(src, n) {
     const g = G; if (!g || g.kind !== 'dlugie' || !g.hold || g.hold.src !== src || (n && n !== g.hold.n)) return;
     const q = g.seq[g.pos], d = G.t - g.hold.t0;
     const w = dlWin(q);
-    if (d < w[0]) dlJudge(false, q.long ? 'Za krótko! Balonik za mały — ślimak gra długo, trzymaj dłużej.' : 'Odrobinę za szybko — przytrzymaj chwilkę.');
-    else dlJudge(true, q.long ? 'Balonik w sam raz! Brawo!' : 'Krótko i skocznie!');
+    if (d < w[0]) dlJudge(false, 'Mógł być większy! Przytrzymaj trochę dłużej.', 'small');
+    else dlJudge(true, q.long ? 'Wielki balon — w sam raz!' : 'Mały balonik — w sam raz!', 'ok');
   }
-  function dlJudge(ok, text) {
+  function dlJudge(ok, text, how) {
     const g = G; g.hold = null; g.lock = true;            // krótka przerwa przed następną kartą
     const card = document.querySelectorAll('.dl-card')[g.pos]; card.classList.add(ok ? 'ok' : 'bad');
-    if (ok) { g.ok++; SqAudio.pop(); } else SqAudio.oops();
+    const q = g.seq[g.pos], A = $('#dlA');
+    if (ok) { g.ok++; SqAudio.pop(); if (A) A.innerHTML = animal(q.n, 'skacze'); } else { SqAudio.oops(); if (how === 'burst') SqAudio.pop(); }
+    if (how === 'burst') { $('#dlS').classList.add('on'); if (A) A.innerHTML = animal(q.n, 'ups'); }      // pękł: guma na buzi
     $('#dlM').textContent = text; g.pos++;
-    const b = $('#dlB'); b.classList.remove('inzone'); b.classList.add(ok ? 'popok' : 'popbad');
-    if (g.pos >= g.seq.length) { score('🎈 <b>' + g.ok + '</b> / ' + g.seq.length); prog(1); later(g, 900, () => finish(g.ok / g.seq.length, 'Dobra długość: <b>' + g.ok + '</b> z ' + g.seq.length)); }
-    else later(g, 750, () => dlShow(g));
+    const b = $('#dlB'); b.classList.remove('inzone'); b.classList.add(how === 'burst' ? 'burst' : how === 'small' ? 'shrink' : 'popok');
+    if (g.pos >= g.seq.length) { score('🫧 <b>' + g.ok + '</b> / ' + g.seq.length); prog(1); later(g, 1200, () => finish(g.ok / g.seq.length, 'Balony w sam raz: <b>' + g.ok + '</b> z ' + g.seq.length)); }
+    else later(g, how === 'burst' ? 1500 : 1000, () => dlShow(g));
   }
   ['pointerup', 'pointercancel'].forEach(ev => document.addEventListener(ev, () => dlRelease('tap')));
   document.addEventListener('keyup', e => { let n = e.key.toUpperCase(); if (n === 'B') n = 'H'; dlRelease('key', n); });
@@ -637,7 +642,7 @@ const SqLab = (() => {
     staw:    { title: 'Kąpiel w stawie', icon: '💦', desc: 'Zwierzątka skaczą z pomostu do stawu. <b>Zagraj nutę zwierzątka dokładnie wtedy, gdy dotknie wody</b> — kiedy kółko na wodzie się zamknie. Z każdym skokiem jest trochę szybciej!' },
     ogrod:   { title: 'Ogród nutek', icon: '🌷', desc: 'Na grządkach rosną kwiatki z literkami — to nutki melodii z kart. <b>Zagraj nutę kwiatka, nad którym jest konewka</b>, a zakwitnie. Na koniec cały ogród kwitnie i zagra twoją melodię.' },
     pociag:  { title: 'Pociąg z wagonikami', icon: '🚂', desc: 'Wagoniki z literkami się pomieszały! <b>Doczepiaj je po kolei jak w gamie</b> — C, D, E… (klikaj wagoniki albo graj nuty). W drugiej rundzie od końca. Potem pociąg odjeżdża, a każdy wagonik gra swoją nutę.' },
-    dlugie:  { title: 'Długie i krótkie', icon: '🐌', desc: 'Ślimak 🐌 to <b>długa nuta</b> — trzymaj klawisz, aż balonik trafi w zieloną strefę i wtedy puść (nie za mały, nie za duży). Żabka 🐸 to <b>krótka nuta</b> — szybko puść. Na pianinie: niech dźwięk brzmi długo albo krótko.' },
+    dlugie:  { title: 'Guma balonowa', icon: '🫧', desc: 'Każde zwierzątko dmucha balon z gumy. <b>Duży balon</b> (długa nuta): trzymaj klawisz, aż balon trafi w zieloną strefę, i puść. <b>Mały balonik</b> (krótka nuta): krótko naciśnij. Za duży balon pęka i oblepia buzię, a za mały — mógł być większy!' },
     chmurki: { title: 'Chmurki-pytajki', icon: '🌈', desc: 'Nad górą płyną chmurki z nutką na pięciolinii. <b>Zagraj tę nutę, zanim chmurka doleci do szczytu</b> — zamieni się w tęczę! (C na dodanej linii pod spodem, E na 1. linii, G na 2., H na 3.)' },
     grzadki: { title: 'Warzywne grządki', icon: '🥕', desc: 'Pięć długich grządek i trawa między nimi — trochę jak pięciolinia! Zwierzątko prosi o warzywko u siebie: <b>posadź je NA grządce albo POMIĘDZY grządkami</b>. E mieszka na 1. grządce, F między 1. a 2., G na 2., A między 2. a 3., H na 3.; D pod 1. grządką, a C na małej grządce pod spodem. Poziom 1: tabliczki z literkami, poziom 3: tylko słuch.' },
     burza:   { title: 'Rozgniewana chmurka', icon: '⛈️', desc: 'Burzowa chmurka zagradza ścieżkę i zrzuca krople z nutkami. <b>Zagraj nutkę każdej kropli, zanim spadnie</b> — kropla zamienia się w iskierkę, a chmurka z każdą złapaną kroplą się uspokaja. Na końcu rozpogadza się i wychodzi tęcza. Poziom 1: literki na kroplach, 2: tylko kolory, 3: chmurka mruczy dźwięk kropli.' },
