@@ -1326,7 +1326,13 @@ const MG = (() => {
     const K = k || 1.9, W = R.width, H = R.height, cl = (v, lo) => Math.max(lo, Math.min(0, v));   // przybliżenie nie odsłania pustki poza sceną
     cam.style.transformOrigin = '0 0'; cam.style.transform = 'translate(' + cl(W / 2 - K * cx, W - K * W) + 'px,' + cl(H * 0.45 - K * cy, H - K * H) + 'px) scale(' + K + ')';
   }
-  function finCracks(level) {                                // rysy na zatorze: coraz więcej z każdą linijką
+  // etapy kruszenia zatora (obrazki): 0 cały, 1 jedna rysa, 2 kilka rys, 3 dużo rys i pęknięte głazy, 4 wybuch z wodą; potem dwie połówki
+  const FIN_STAGE = ['gora/spr/zator-glazy.webp?v=3', 'lab-c86f15a9fc12f45d/zator/etap-1.webp', 'lab-c86f15a9fc12f45d/zator/etap-2.webp', 'lab-c86f15a9fc12f45d/zator/etap-3.webp', 'lab-c86f15a9fc12f45d/zator/etap-4.webp'];
+  const FIN_HALF = ['lab-c86f15a9fc12f45d/zator/polowa-l.webp', 'lab-c86f15a9fc12f45d/zator/polowa-r.webp'];
+  FIN_STAGE.concat(FIN_HALF).forEach(src => { const im = new Image(); im.src = src; });   // wczytane z góry, żeby podmiana była natychmiastowa
+  function finStage(k) { const im = $('#finJam img'); if (!im) return; const src = FIN_STAGE[Math.max(0, Math.min(4, k))]; if (!im.src.endsWith(src)) im.src = src; }
+  function finCracks(level) {                                // rysy na zatorze: obrazek etapu wg liczby rys (1 → etap 1 … 6–7 → etap 3)
+    finStage(level <= 2 ? 1 : level <= 4 ? 2 : 3); const cv = $('#finCr'); if (cv) cv.style.opacity = 0; return;
     const c = $('#finCr'); if (!c) return; const x = c.getContext('2d'); x.clearRect(0, 0, c.width, c.height);
     let r = 11; const rn = () => (r = (r * 9301 + 49297) % 233280) / 233280;
     for (let i = 0; i < level * 3; i++) {
@@ -1358,8 +1364,8 @@ const MG = (() => {
   function finSplit() {                                      // zator pęka na dwie części, które rozsuwają się na boki — głazy zostają
     const j = $('#finJam'), im = j && j.querySelector('img'); if (!j || !im) return;
     const cr = $('#finCr'); if (cr) cr.style.opacity = 0;
-    const src = im.src; im.style.visibility = 'hidden';
-    j.insertAdjacentHTML('beforeend', '<img class="fin-half l" src="' + src + '" alt=""><img class="fin-half r" src="' + src + '" alt="">');
+    im.style.visibility = 'hidden';                          // prawdziwe połówki rozbitego zatora (każda na pełnym kadrze, pasują do siebie)
+    j.insertAdjacentHTML('beforeend', '<img class="fin-half real l" src="' + FIN_HALF[0] + '" alt=""><img class="fin-half real r" src="' + FIN_HALF[1] + '" alt="">');
     const f = $('#finFount'); if (f) { f.classList.add('in-jam'); j.insertBefore(f, j.firstChild); }   // fontanna wyrasta spomiędzy głazów (za nimi)
     requestAnimationFrame(() => requestAnimationFrame(() => j.classList.add('split')));
   }
@@ -1597,7 +1603,7 @@ const MG = (() => {
   })();
   async function finBoom2() {                                   // wybuch, fontanna, woda zalewa koryto
     finCap(''); const S = $('#finS');
-    FSX.rumble(); await fWait(500); G.notes.forEach((n, i) => SqAudio.note(n, 0.9, i * 0.05, 0.3));
+    FSX.rumble(); finStage(4); finShake(1.5); await fWait(650); G.notes.forEach((n, i) => SqAudio.note(n, 0.9, i * 0.05, 0.3));   // etap 4: woda i światło tryskają ze szczeliny, potem rozpad
     S.classList.add('flash'); finShake(3); finBurst(16, true); finSmoke(11); finSplit(); FSX.boom();
     await fWait(700);
     S.classList.add('fountain'); allPose('skacze'); FSX.gush(3.6); finFlow(3400); setTimeout(() => FSX.stream(3.4), 400);

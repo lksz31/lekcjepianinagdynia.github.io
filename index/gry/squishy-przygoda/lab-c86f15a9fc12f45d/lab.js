@@ -383,9 +383,9 @@ const SqLab = (() => {
      Poziom 1: krople z literką i kolorem · 2: tylko kolor · 3: zwykła kropla, chmurka „mruczy” jej dźwięk. */
   MG.add('burza', 'burza', {
     start(s) {
-      scene('burza-scene', '<div class="bz-dark" id="bzD"></div><div class="bz-cloud" id="bzC"><i class="angry"></i><i class="happy"></i></div><div class="bz-flash" id="bzF"></div>' +
+      scene('burza-scene', '<div class="bz-pour" id="bzP"></div><div class="bz-dark" id="bzD"></div><div class="bz-cloud" id="bzC"><i class="angry"></i><i class="happy"></i></div><div class="bz-flash" id="bzF"></div>' +
         '<div class="bz-rain" id="bzR"></div><div class="bz-ground"></div><div class="bz-row" id="bzW">' + G.notes.map(n => '<div class="bz-ani" data-n="' + n + '">' + animal(n, 'smutny') + '</div>').join('') + '</div><div class="lab-msg" id="bzM"></div>');
-      Object.assign(G, { kind: 'burza', total: 14, n: 0, caught: 0, lost: 0, wrong: 0, drops: [], wait: 1.2, calm: 0 });
+      Object.assign(G, { kind: 'burza', total: 32, n: 0, caught: 0, lost: 0, wrong: 0, drops: [], wait: 1.2, calm: 0, burst: null });
       $('#bzM').textContent = 'Chmurka się złości! Zagraj nutkę każdej kropli, zanim spadnie.';
       bzMood(); bzScore(); MG.tools.loop(bzStep);
     },
@@ -401,7 +401,7 @@ const SqLab = (() => {
   function bzScore() { score('💧 <b>' + G.caught + '</b> / ' + G.total); prog((G.caught + G.lost) / G.total); }
   function bzMood() {                                      // im spokojniej, tym jaśniej i mniej się trzęsie
     const c = $('#bzC'), k = G.calm; if (!c) return;
-    c.style.setProperty('--calm', k.toFixed(2)); $('#bzD').style.opacity = (0.55 * (1 - k)).toFixed(2);
+    c.style.setProperty('--calm', k.toFixed(2)); $('#bzD').style.opacity = (0.55 * (1 - k)).toFixed(2); $('#bzP').style.opacity = (0.75 * (1 - k)).toFixed(2);   // ulewa słabnie
   }
   function bzThunder(v) {                                  // błysk + grzmot
     const f = $('#bzF'); if (f) { f.classList.remove('on'); void f.offsetWidth; f.classList.add('on'); }
@@ -414,11 +414,16 @@ const SqLab = (() => {
   function bzStep(dt) {
     const g = G, W = stage.clientWidth, H = stage.clientHeight, lvl = g.st.ch, D = 5.6 - 2 * g.n / g.total;
     g.wait -= dt;
-    if (g.n < g.total && g.wait <= 0 && g.drops.filter(d => !d.out).length < 2) {
-      const n = pick(g.notes), el = document.createElement('div');
+    if (g.n < g.total && g.wait <= 0 && g.drops.filter(d => !d.out).length < 6) {
+      // ulewa: seria wielu kropli z tą samą nutą pod rząd (w jednym strumieniu), potem kolejna seria z inną nutą
+      if (!g.burst || g.burst.left <= 0) { const prev = g.burst && g.burst.n, pool = g.notes.length > 1 ? g.notes.filter(x => x !== prev) : g.notes;
+        g.burst = { n: pick(pool), left: Math.min(g.total - g.n, 3 + Math.floor(Math.random() * (lvl + 3))), x: 0.22 + Math.random() * 0.56 }; }
+      const n = g.burst.n, el = document.createElement('div');
       el.className = 'bz-drop'; el.style.setProperty('--c', lvl < 2 ? color(n) : '#5aa9e6'); el.innerHTML = lvl === 0 ? '<b>' + n + '</b>' : '';
-      $('#bzR').appendChild(el); g.drops.push({ n, el, u: 0, D, x: 0.25 + Math.random() * 0.5, out: false }); g.n++; g.wait = D * 0.5;
-      if (lvl === 2) sing(n, 0.7, 0, 0.3);                 // poziom 3: chmurka mruczy dźwięk kropli
+      $('#bzR').appendChild(el); g.drops.push({ n, el, u: 0, D, x: g.burst.x + (Math.random() - 0.5) * 0.04, out: false }); g.n++;
+      const first = !g.burst.started; g.burst.started = true; g.burst.left--;
+      g.wait = g.burst.left > 0 ? 0.42 : D * 0.45 + 0.6;
+      if (lvl === 2 && first) sing(n, 0.7, 0, 0.3);        // poziom 3: chmurka mruczy dźwięk serii
     }
     g.drops.forEach(d => {
       if (d.out) return;
@@ -428,7 +433,7 @@ const SqLab = (() => {
     });
     if (g.caught + g.lost >= g.total && !g.fin) {
       g.fin = true; const ok = g.caught / g.total;
-      if (ok >= 0.4) { $('#bzC').classList.add('sunny'); $('#bzD').style.opacity = 0; SqAudio.fanfare(); $('#bzM').textContent = 'Chmurka się uśmiecha — tęcza!';
+      if (ok >= 0.4) { $('#bzC').classList.add('sunny'); $('#bzD').style.opacity = 0; $('#bzP').style.opacity = 0; SqAudio.fanfare(); $('#bzM').textContent = 'Chmurka się uśmiecha — tęcza!';
         document.querySelectorAll('.bz-ani').forEach(a => { a.innerHTML = animal(a.dataset.n, 'skacze'); a.classList.add('hop'); }); }
       later(g, 2400, () => finish(ok, 'Złapane krople: <b>' + g.caught + '</b> z ' + g.total + ' · pomyłki: ' + g.wrong));
     }
