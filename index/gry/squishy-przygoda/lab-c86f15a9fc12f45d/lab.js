@@ -42,6 +42,7 @@ const SqLab = (() => {
     ogrod: g => !g.busy ? g.seq[g.pos] : null,
     pociag: g => !g.busy && g.rounds[g.round] ? g.rounds[g.round][g.pos] : null,
     dlugie: g => !g.hold && !g.lock && g.seq[g.pos] ? g.seq[g.pos].n : null,
+    burza: g => { const d = g.drops.filter(d => !d.out).sort((a, b) => b.u - a.u)[0]; return d ? d.n : null; },
   };
   setInterval(() => {
     const g = G; if (!g || g.done || g.paused || ovOpen || !EXPECT[g.kind]) return;
@@ -376,6 +377,63 @@ const SqLab = (() => {
     if (rms > 0.006) g.hold.quietSince = 0; else if (!g.hold.quietSince) g.hold.quietSince = now; else if (now - g.hold.quietSince > 140) dlRelease('mic');
   };
 
+  /* ═════════ ROZGNIEWANA CHMURKA (zadanie przy chmurce na ścieżce) ═════════
+     Burzowa chmurka zrzuca krople z nutkami. Zagraj nutę kropli, zanim spadnie — kropla zamienia się w iskierkę,
+     a chmurka z każdą złapaną kroplą się uspokaja (jaśnieje, mniej się trzęsie). Na końcu rozpogadza się i wychodzi tęcza.
+     Poziom 1: krople z literką i kolorem · 2: tylko kolor · 3: zwykła kropla, chmurka „mruczy” jej dźwięk. */
+  MG.add('burza', 'burza', {
+    start(s) {
+      scene('burza-scene', '<div class="bz-dark" id="bzD"></div><div class="bz-cloud" id="bzC"><i class="angry"></i><i class="happy"></i></div><div class="bz-flash" id="bzF"></div>' +
+        '<div class="bz-rain" id="bzR"></div><div class="bz-ground"></div><div class="bz-row" id="bzW">' + G.notes.map(n => '<div class="bz-ani" data-n="' + n + '">' + animal(n, 'smutny') + '</div>').join('') + '</div><div class="lab-msg" id="bzM"></div>');
+      Object.assign(G, { kind: 'burza', total: 14, n: 0, caught: 0, lost: 0, wrong: 0, drops: [], wait: 1.2, calm: 0 });
+      $('#bzM').textContent = 'Chmurka się złości! Zagraj nutkę każdej kropli, zanim spadnie.';
+      bzMood(); bzScore(); MG.tools.loop(bzStep);
+    },
+    press(n, src) {
+      const g = G, live = g.drops.filter(d => !d.out && d.n === n).sort((a, b) => b.u - a.u);
+      if (!live.length) { if (!deaf(src)) { g.wrong++; SqAudio.oops(); bzThunder(0.5); } return; }
+      const d = live[0]; d.out = true; g.caught++; g.calm = g.caught / g.total;
+      d.el.classList.add('catch'); setTimeout(() => d.el.remove(), 700); SqAudio.sparkle();
+      const a = document.querySelector('.bz-ani[data-n="' + n + '"]'); if (a) { a.innerHTML = animal(n, 'skacze'); a.classList.remove('hop'); void a.offsetWidth; a.classList.add('hop'); }
+      bzMood(); bzScore();
+    },
+  });
+  function bzScore() { score('💧 <b>' + G.caught + '</b> / ' + G.total); prog((G.caught + G.lost) / G.total); }
+  function bzMood() {                                      // im spokojniej, tym jaśniej i mniej się trzęsie
+    const c = $('#bzC'), k = G.calm; if (!c) return;
+    c.style.setProperty('--calm', k.toFixed(2)); $('#bzD').style.opacity = (0.55 * (1 - k)).toFixed(2);
+  }
+  function bzThunder(v) {                                  // błysk + grzmot
+    const f = $('#bzF'); if (f) { f.classList.remove('on'); void f.offsetWidth; f.classList.add('on'); }
+    const c = SqAudio.ac && SqAudio.ac(); if (!c || SqAudio.enabled === false || (ST.set && ST.set.sound === false)) return;
+    const t = c.currentTime, len = 1.4, b = c.createBuffer(1, c.sampleRate * len, c.sampleRate), dd = b.getChannelData(0);
+    for (let i = 0; i < dd.length; i++) dd[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / dd.length, 2);
+    const s = c.createBufferSource(); s.buffer = b; const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.setValueAtTime(900, t); lp.frequency.exponentialRampToValueAtTime(90, t + len);
+    const g = c.createGain(); g.gain.value = 0.5 * v; s.connect(lp); lp.connect(g); g.connect(c.destination); s.start(t);
+  }
+  function bzStep(dt) {
+    const g = G, W = stage.clientWidth, H = stage.clientHeight, lvl = g.st.ch, D = 5.6 - 2 * g.n / g.total;
+    g.wait -= dt;
+    if (g.n < g.total && g.wait <= 0 && g.drops.filter(d => !d.out).length < 2) {
+      const n = pick(g.notes), el = document.createElement('div');
+      el.className = 'bz-drop'; el.style.setProperty('--c', lvl < 2 ? color(n) : '#5aa9e6'); el.innerHTML = lvl === 0 ? '<b>' + n + '</b>' : '';
+      $('#bzR').appendChild(el); g.drops.push({ n, el, u: 0, D, x: 0.25 + Math.random() * 0.5, out: false }); g.n++; g.wait = D * 0.5;
+      if (lvl === 2) sing(n, 0.7, 0, 0.3);                 // poziom 3: chmurka mruczy dźwięk kropli
+    }
+    g.drops.forEach(d => {
+      if (d.out) return;
+      d.u += dt / d.D;
+      d.el.style.left = (d.x * W) + 'px'; d.el.style.top = (H * (0.3 + 0.5 * d.u)) + 'px';
+      if (d.u >= 1) { d.out = true; g.lost++; d.el.classList.add('splat'); setTimeout(() => d.el.remove(), 600); bzThunder(1); g.calm = Math.max(0, g.calm - 0.04); bzMood(); bzScore(); }
+    });
+    if (g.caught + g.lost >= g.total && !g.fin) {
+      g.fin = true; const ok = g.caught / g.total;
+      if (ok >= 0.4) { $('#bzC').classList.add('sunny'); $('#bzD').style.opacity = 0; SqAudio.fanfare(); $('#bzM').textContent = 'Chmurka się uśmiecha — tęcza!';
+        document.querySelectorAll('.bz-ani').forEach(a => { a.innerHTML = animal(a.dataset.n, 'skacze'); a.classList.add('hop'); }); }
+      later(g, 2400, () => finish(ok, 'Złapane krople: <b>' + g.caught + '</b> z ' + g.total + ' · pomyłki: ' + g.wrong));
+    }
+  }
+
   /* ═════════ 7. CHMURKI-PYTAJKI ═════════ */
   const STEP = { C: -2, D: -1, E: 0, F: 1, G: 2, A: 3, H: 4 };
   function staffSVG(n, lvl) {
@@ -532,6 +590,7 @@ const SqLab = (() => {
     dlugie:  { title: 'Długie i krótkie', icon: '🐌', desc: 'Ślimak 🐌 to <b>długa nuta</b> — trzymaj klawisz, aż balonik trafi w zieloną strefę i wtedy puść (nie za mały, nie za duży). Żabka 🐸 to <b>krótka nuta</b> — szybko puść. Na pianinie: niech dźwięk brzmi długo albo krótko.' },
     chmurki: { title: 'Chmurki-pytajki', icon: '🌈', desc: 'Nad górą płyną chmurki z nutką na pięciolinii. <b>Zagraj tę nutę, zanim chmurka doleci do szczytu</b> — zamieni się w tęczę! (C na dodanej linii pod spodem, E na 1. linii, G na 2., H na 3.)' },
     grzadki: { title: 'Warzywne grządki', icon: '🥕', desc: 'Pięć długich grządek i trawa między nimi — trochę jak pięciolinia! Zwierzątko prosi o warzywko u siebie: <b>posadź je NA grządce albo POMIĘDZY grządkami</b>. E mieszka na 1. grządce, F między 1. a 2., G na 2., A między 2. a 3., H na 3.; D pod 1. grządką, a C na małej grządce pod spodem. Poziom 1: tabliczki z literkami, poziom 3: tylko słuch.' },
+    burza:   { title: 'Rozgniewana chmurka', icon: '⛈️', desc: 'Burzowa chmurka zagradza ścieżkę i zrzuca krople z nutkami. <b>Zagraj nutkę każdej kropli, zanim spadnie</b> — kropla zamienia się w iskierkę, a chmurka z każdą złapaną kroplą się uspokaja. Na końcu rozpogadza się i wychodzi tęcza. Poziom 1: literki na kroplach, 2: tylko kolory, 3: chmurka mruczy dźwięk kropli.' },
     koncert: { title: 'Koncert gromadki', icon: '🪄', desc: 'Jesteś dyrygentem! Gromadka gra melodię, a ty <b>machasz batutą na każde uderzenie</b> (przycisk, spacja albo dowolny dźwięk na pianinie). Gdy nie machasz w rytm, orkiestra zwalnia. Na końcu — ukłon i brawa!' },
   });
 
@@ -551,6 +610,7 @@ const SqLab = (() => {
         variants: [1, 2, 3].map(v => ({ label: v + ': ' + SQ_GAMES.linie.names[v], make: ci => st({ game: 'linie', lvl: v, notes: 'CDEFGAH' }, 2, 'linie' + v) })) },
       { key: 'pong', icon: '🏓', title: 'Ping-pong', desc: SQ_GAMES.pong.desc, make: ci => st({ game: 'pong', notes: NOTES[ci] }, ci, 'pong'), levels: true },
       { key: 'skakanka', icon: '🪢', title: 'Skakanka', desc: SQ_GAMES.skakanka.desc, make: ci => st({ game: 'skakanka', notes: NOTES[ci] }, ci, 'skakanka'), levels: true },
+      { key: 'burza', icon: '⛈️', title: 'Rozgniewana chmurka (za zadankiem 6)', desc: SQ_GAMES.burza.desc, make: ci => st({ game: 'burza', title: 'Rozgniewana chmurka' }, ci, 'burza'), levels: true, fresh: true },
       { key: 'final', icon: '🏔️', title: 'Wielki finał (Zator)', desc: 'Filmik ze spritów, a potem 6 linijek wspólnego grania — każda linijka robi rysę w Zatorze, a na końcu wielki akord rozbija go i tryska fontanna.', make: () => st({ ex: 31, boss: true, next: () => STAW_PO() }, 2, 'final') },
       { key: 'staw-po', icon: '💦', title: 'Kąpiel w stawie (po finale)', desc: 'Ostatnie zadanie rozdziału, zaraz po rozbiciu Zatora: zwierzątka wskakują do stawu, a w tle gra jazz — po każdym plusku prowadzi inny instrument.', make: () => STAW_PO() },
     ] },

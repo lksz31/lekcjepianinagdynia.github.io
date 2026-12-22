@@ -863,6 +863,29 @@ h1.logo img{height:clamp(34px,6vw,54px);width:auto;display:block;filter:drop-sha
 .dl-balloon.popbad i{animation:shake 0.4s;}
 @keyframes blOk{50%{transform:translateX(-50%) scale(1.25)}100%{transform:translateX(-50%) scale(0);opacity:0}}
 /* chmurki */
+.burza-scene{background:linear-gradient(180deg,#8fb6d6 0%,#c7e3f5 55%,#e9f6ff 100%);overflow:hidden;}
+.bz-dark{position:absolute;inset:0;background:linear-gradient(180deg,#2a3a55,#56688a 70%,transparent);opacity:.55;transition:opacity 1s;pointer-events:none;}
+.bz-cloud{--calm:0;position:absolute;left:50%;top:4%;width:min(46%,330px);aspect-ratio:1.2875;transform:translateX(-50%);animation:bzShake calc(0.12s + var(--calm) * 0.5s) ease-in-out infinite alternate;}
+.bz-cloud i{position:absolute;inset:0;background:url('gora/spr/chmurka-smutna.webp') 0 0/800% 100% no-repeat;transition:opacity 1.2s,filter 1s;filter:brightness(calc(0.85 + var(--calm) * 0.45));}
+.bz-cloud i.happy{background-image:url('gora/spr/chmurka-wesola.webp');opacity:0;}
+.bz-cloud.sunny{animation:bzFloat 2.4s ease-in-out infinite alternate;}
+.bz-cloud.sunny i.angry{opacity:0;}.bz-cloud.sunny i.happy{opacity:1;filter:none;}
+@keyframes bzShake{from{translate:calc(-3px * (1 - var(--calm))) 0;}to{translate:calc(3px * (1 - var(--calm))) 1px;}}
+@keyframes bzFloat{from{translate:0 0;}to{translate:0 -8px;}}
+.bz-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;}
+.bz-flash.on{animation:bzFl .5s ease-out;}
+@keyframes bzFl{0%{opacity:.75}20%{opacity:.1}35%{opacity:.5}100%{opacity:0}}
+.bz-drop{position:absolute;width:46px;height:58px;transform:translate(-50%,-50%);background:radial-gradient(circle at 35% 35%,rgba(255,255,255,.85),var(--c) 60%);border-radius:50% 50% 50% 50%/60% 60% 40% 40%;clip-path:path('M23 0 C23 0 46 28 46 39 A23 19 0 0 1 0 39 C0 28 23 0 23 0Z');display:flex;align-items:flex-end;justify-content:center;padding-bottom:9px;box-sizing:border-box;}
+.bz-drop b{color:#fff;font:900 1.05rem Nunito,system-ui,sans-serif;text-shadow:0 1px 2px rgba(0,0,0,.35);}
+.bz-drop.catch{animation:bzCatch .7s ease-out forwards;}
+@keyframes bzCatch{to{transform:translate(-50%,-50%) scale(1.8);opacity:0;filter:brightness(2.2);}}
+.bz-drop.splat{animation:bzSplat .6s ease-out forwards;}
+@keyframes bzSplat{to{transform:translate(-50%,-10%) scale(1.6,.3);opacity:0;}}
+.bz-ground{position:absolute;left:0;right:0;bottom:0;height:20%;background:linear-gradient(180deg,#9fd68a,#6fb35a);}
+.bz-row{position:absolute;left:4%;right:4%;bottom:6%;display:flex;justify-content:space-around;align-items:flex-end;}
+.bz-ani{width:min(12%,88px);aspect-ratio:1;}
+.bz-ani img{width:100%;height:100%;object-fit:contain;object-position:bottom;}
+.bz-ani.hop{animation:hop .5s;}
 .chmurki-scene{background:linear-gradient(180deg,#9ed8ff 0%,#d8f0ff 60%,#f2fbff 100%);}
 .cl-peak{position:absolute;left:50%;top:-4px;transform:translateX(-50%);font-size:64px;opacity:0.8;}
 .cl-cloud{position:absolute;width:118px;height:86px;transform:translate(-50%,-50%);background:#fff;border-radius:44px;box-shadow:0 8px 18px rgba(30,58,138,0.15),-30px 10px 0 -8px #fff,30px 10px 0 -8px #fff;display:flex;align-items:center;justify-content:center;}
@@ -965,6 +988,6 @@ h1.logo img{height:clamp(34px,6vw,54px);width:auto;display:block;filter:drop-sha
 <script src="lab-c86f15a9fc12f45d/harmonia.js?v=202612220000"></script>
 <script src="lab-c86f15a9fc12f45d/gra.js?v=202612220100"></script>
 <script src="lab-c86f15a9fc12f45d/minigry.js?v=202612220100"></script>
-<script src="lab-c86f15a9fc12f45d/lab.js?v=202612220100"></script>
+<script src="lab-c86f15a9fc12f45d/lab.js?v=202612220200"></script>
 </body>
 </html>
