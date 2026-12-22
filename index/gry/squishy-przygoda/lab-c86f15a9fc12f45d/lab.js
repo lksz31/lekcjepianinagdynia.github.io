@@ -385,11 +385,12 @@ const SqLab = (() => {
     start(s) {
       scene('burza-scene', '<div class="bz-pour" id="bzP"></div><div class="bz-dark" id="bzD"></div><div class="bz-cloud" id="bzC"><i class="angry"></i><i class="happy"></i></div><div class="bz-flash" id="bzF"></div>' +
         '<div class="bz-rain" id="bzR"></div><div class="bz-ground"></div><div class="bz-row" id="bzW">' + G.notes.map(n => '<div class="bz-ani" data-n="' + n + '">' + animal(n, 'smutny') + '</div>').join('') + '</div><div class="lab-msg" id="bzM"></div>');
-      Object.assign(G, { kind: 'burza', total: 32, n: 0, caught: 0, lost: 0, wrong: 0, drops: [], wait: 1.2, calm: 0, burst: null });
-      $('#bzM').textContent = 'Chmurka się złości! Zagraj nutkę każdej kropli, zanim spadnie.';
-      bzMood(); bzScore(); MG.tools.loop(bzStep);
+      Object.assign(G, { kind: 'burza', total: 60, n: 0, caught: 0, lost: 0, wrong: 0, drops: [], wait: 1.2, calm: 0, burst: null, intro: true });
+      stage.firstChild.insertAdjacentHTML('beforeend', '<button class="fin-skip bz-skip" id="bzSkip">Pomiń ▶▶</button>');
+      bzMood(); bzScore(); MG.tools.loop(bzStep); bzIntro(G);
     },
     press(n, src) {
+      if (G.intro) return;                                  // w czasie scenki nic nie spada
       const g = G, live = g.drops.filter(d => !d.out && d.n === n).sort((a, b) => b.u - a.u);
       if (!live.length) { if (!deaf(src)) { g.wrong++; SqAudio.oops(); bzThunder(0.5); } return; }
       const d = live[0]; d.out = true; g.caught++; g.calm = g.caught / g.total;
@@ -398,6 +399,48 @@ const SqLab = (() => {
       bzMood(); bzScore();
     },
   });
+  /* scenka przed zadaniem: zwierzątka widzą rozgniewaną chmurkę na drodze, ulewa i grzmoty nie dają przejść, więc z nią rozmawiają.
+     Chmurka jest zła, bo inne chmurki grały koncert nad szczytem, a ją przegoniły — „za głośno grzmi”. */
+  const CLOUD_VOICE = { voice: 'C' };
+  function bzTalk(g, who, text, extra) {                 // dymek z głosem i pisanym tekstem; zwraca czas trwania (ms)
+    if (!alive(g) || !g.intro) return Promise.resolve();
+    const el = who === 'cloud' ? $('#bzC') : document.querySelector('.bz-ani[data-n="' + who + '"]');
+    const plan = say(text, who === 'cloud' ? CLOUD_VOICE : ch(who), { max: 34 });
+    const head = who === 'cloud' ? '<i class="cl" style="background:#4b5563">⛈️</i> ' : '<i class="cl" style="background:' + color(who) + '">' + who + '</i> ';
+    const b = bubble(el, '<span class="ch-say">' + head + '<span class="tx">' + text + '</span></span>', plan.ms + 1400, { tag: 'bz', replace: true });
+    writeOut(b.querySelector('.tx'), plan);
+    if (extra) extra();
+    return new Promise(r => later(g, plan.ms + 700, r));
+  }
+  function bzPose(n, pose) { const a = document.querySelector('.bz-ani[data-n="' + n + '"]'); if (a) a.innerHTML = animal(n, pose); }
+  async function bzIntro(g) {
+    const N = g.notes, pick2 = (a, i) => a[Math.min(i, a.length - 1)];
+    const [A1, A2, A3, A4] = [pick2(N, 0), pick2(N, 1), pick2(N, 2), pick2(N, N.length - 1)];
+    $('#bzM').textContent = '';
+    N.forEach(n => bzPose(n, 'stoi'));
+    const thunder = setInterval(() => { if (!alive(g) || !g.intro) { clearInterval(thunder); return; } if (Math.random() < 0.5) bzThunder(0.6); }, 2600);
+    $('#bzSkip').onclick = () => { g.introSkip = true; document.querySelectorAll('#bubbles .bub[data-for="bz"]').forEach(b => b.remove()); stopTalk(); bzGo(g); };
+    const step = async (who, text, extra) => { if (g.introSkip) return; await bzTalk(g, who, text, extra); };
+    await new Promise(r => later(g, 900, r)); bzThunder(1);
+    N.forEach(n => bzPose(n, 'zdziwiony'));
+    await step(A1, 'Ojej! Co to za chmura na środku drogi?');
+    await step(A2, 'Taka ulewa i te grzmoty… Nie przejdziemy!', () => bzThunder(0.8));
+    await step(A3, 'Porozmawiajmy z nią. Chmurko, dlaczego się tak złościsz?', () => N.forEach(n => bzPose(n, 'stoi')));
+    await step('cloud', 'Bo dziś wszystkie chmurki grały koncert nad szczytem… a mnie przegoniły!', () => bzThunder(1));
+    await step('cloud', 'Mówią, że za głośno grzmię. Hmpf!', () => N.forEach(n => bzPose(n, 'smutny')));
+    await step(A4, 'Ale twoje krople to przecież nutki! Każda dzwoni inaczej.', () => bzPose(A4, 'spiewa'));
+    await step(A1, 'Zagrajmy z tobą! Złapiemy każdą kroplę i zrobimy z nich melodię.', () => N.forEach(n => bzPose(n, 'skacze')));
+    await step('cloud', 'Zobaczymy… Łapcie, jeśli potraficie!', () => bzThunder(0.7));
+    bzGo(g);
+  }
+  function bzGo(g) {                                      // koniec scenki: rusza zadanie
+    if (!alive(g) || !g.intro) return;
+    g.intro = false; const sk = $('#bzSkip'); if (sk) sk.remove();
+    g.notes.forEach(n => bzPose(n, 'smutny'));
+    $('#bzM').textContent = 'Zagraj nutkę każdej kropli, zanim spadnie!';
+    later(g, 4000, () => { const m = $('#bzM'); if (m && m.textContent.startsWith('Zagraj')) m.textContent = ''; });
+  }
+
   function bzScore() { score('💧 <b>' + G.caught + '</b> / ' + G.total); prog((G.caught + G.lost) / G.total); }
   function bzMood() {                                      // im spokojniej, tym jaśniej i mniej się trzęsie
     const c = $('#bzC'), k = G.calm; if (!c) return;
@@ -413,16 +456,17 @@ const SqLab = (() => {
   }
   function bzStep(dt) {
     const g = G, W = stage.clientWidth, H = stage.clientHeight, lvl = g.st.ch, D = 5.6 - 2 * g.n / g.total;
+    if (g.intro) return;
     g.wait -= dt;
-    if (g.n < g.total && g.wait <= 0 && g.drops.filter(d => !d.out).length < 6) {
+    if (g.n < g.total && g.wait <= 0 && g.drops.filter(d => !d.out).length < 12) {
       // ulewa: seria wielu kropli z tą samą nutą pod rząd (w jednym strumieniu), potem kolejna seria z inną nutą
       if (!g.burst || g.burst.left <= 0) { const prev = g.burst && g.burst.n, pool = g.notes.length > 1 ? g.notes.filter(x => x !== prev) : g.notes;
-        g.burst = { n: pick(pool), left: Math.min(g.total - g.n, 3 + Math.floor(Math.random() * (lvl + 3))), x: 0.22 + Math.random() * 0.56 }; }
+        g.burst = { n: pick(pool), left: Math.min(g.total - g.n, 6 + Math.floor(Math.random() * 10)),   /* seria nawet do 15 kropli tej samej nuty */ x: 0.22 + Math.random() * 0.56 }; }
       const n = g.burst.n, el = document.createElement('div');
       el.className = 'bz-drop'; el.style.setProperty('--c', lvl < 2 ? color(n) : '#5aa9e6'); el.innerHTML = lvl === 0 ? '<b>' + n + '</b>' : '';
       $('#bzR').appendChild(el); g.drops.push({ n, el, u: 0, D, x: g.burst.x + (Math.random() - 0.5) * 0.04, out: false }); g.n++;
       const first = !g.burst.started; g.burst.started = true; g.burst.left--;
-      g.wait = g.burst.left > 0 ? 0.42 : D * 0.45 + 0.6;
+      g.wait = g.burst.left > 0 ? 0.3 : D * 0.4 + 0.8;
       if (lvl === 2 && first) sing(n, 0.7, 0, 0.3);        // poziom 3: chmurka mruczy dźwięk serii
     }
     g.drops.forEach(d => {
@@ -433,9 +477,10 @@ const SqLab = (() => {
     });
     if (g.caught + g.lost >= g.total && !g.fin) {
       g.fin = true; const ok = g.caught / g.total;
-      if (ok >= 0.4) { $('#bzC').classList.add('sunny'); $('#bzD').style.opacity = 0; $('#bzP').style.opacity = 0; SqAudio.fanfare(); $('#bzM').textContent = 'Chmurka się uśmiecha — tęcza!';
+      if (ok >= 0.4) { later(g, 300, () => { const plan = say('To był najpiękniejszy koncert! Dziękuję!', CLOUD_VOICE, { max: 34 }); const b = bubble($('#bzC'), '<span class="ch-say"><i class="cl" style="background:#38bdf8">🌈</i> <span class="tx">To był najpiękniejszy koncert! Dziękuję!</span></span>', plan.ms + 1600, { tag: 'bz' }); writeOut(b.querySelector('.tx'), plan); });
+        $('#bzC').classList.add('sunny'); $('#bzD').style.opacity = 0; $('#bzP').style.opacity = 0; SqAudio.fanfare(); $('#bzM').textContent = 'Chmurka się uśmiecha — tęcza!';
         document.querySelectorAll('.bz-ani').forEach(a => { a.innerHTML = animal(a.dataset.n, 'skacze'); a.classList.add('hop'); }); }
-      later(g, 2400, () => finish(ok, 'Złapane krople: <b>' + g.caught + '</b> z ' + g.total + ' · pomyłki: ' + g.wrong));
+      later(g, 4200, () => finish(ok, 'Złapane krople: <b>' + g.caught + '</b> z ' + g.total + ' · pomyłki: ' + g.wrong));
     }
   }
 
