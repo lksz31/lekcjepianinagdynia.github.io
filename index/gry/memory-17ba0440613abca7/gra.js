@@ -16,7 +16,7 @@ const losuj=n=>crypto.getRandomValues(new Uint32Array(1))[0]%n;
 const tasuj=a=>{for(let i=a.length-1;i>0;i--){const j=losuj(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 const el=(tag,klasa,tekst)=>{const e=document.createElement(tag);if(klasa)e.className=klasa;if(tekst!=null)e.textContent=tekst;return e};
 
-const TRYBY={memory:'Memory',bieg:'Bieg do słowa',swiat:'Otwarty świat'};
+const TRYBY={memory:'Memory',bieg:'Bieg do słowa',quiz:'Quiz na czas',karty:'Bitwa na karty',swiat:'Otwarty świat'};
 let ust=Object.assign({tryb:'memory',rund:10,sek:7,poziomy:['A1'],kol:4,wie:4,imie:'',postac:'toro',zdjecia:true},trwale('ust'));
 let rola=null;            // 'solo' | 'host' | 'gosc'
 let G=null;               // stan gry
@@ -25,7 +25,7 @@ let kod=null, czasomierz=0;
 /* ---------- zasady ---------- */
 let trudneGoscia={}, postacGoscia='lince';
 const parNa=(kol,wie)=>Math.floor(kol*wie/2);
-const ileTrzeba=o=>o.tryb==='swiat'?0:o.tryb==='bieg'?o.rund:parNa(o.kol,o.wie);
+const ileTrzeba=o=>o.tryb==='swiat'||o.tryb==='karty'?0:o.tryb==='bieg'||o.tryb==='quiz'?o.rund:parNa(o.kol,o.wie);
 const ileSlow=poziomy=>poziomy.reduce((n,p)=>n+window.SLOWKA[p].length,0);
 const zaMalo=(poziomy,par)=>ileSlow(poziomy)<par?`Ta plansza potrzebuje ${par} słów, a wybrane poziomy mają ${ileSlow(poziomy)}. Zaznacz więcej poziomów${par>ileSlow(POZIOMY)?' albo zmniejsz planszę':''}.`:'';
 function dobierz(poziomy,par){
@@ -50,11 +50,14 @@ function nowaGra(imiona,o){
     G=Swiat.nowa({id:losuj(1e9),tryb,runda,slowa:[],imiona,pkt:imiona.map(()=>0),proby:0,kolej:[],poziomy,kol,wie,rund,sek,prop:null,odmowa:null,postacie:[ust.postac,postacGoscia]},o);
     return rozglos();
   }
-  if(tryb==='bieg'){
-    G=Bieg.nowa({id:losuj(1e9),tryb,runda,slowa,imiona,pkt:imiona.map(()=>0),proby:0,poziomy,kol,wie,rund,sek,prop:null,odmowa:null,postacie:[ust.postac,postacGoscia]},o);
-    rozglos();return Bieg.tik();
+  // gra zaczęta w świecie pamięta, dokąd wrócić
+  const zeSwiata=!!G&&(G.tryb==='swiat'||!!G.zeSwiata);
+  if(tryb!=='memory'){
+    const gra=GRY[tryb];
+    G=gra.nowa({id:losuj(1e9),tryb,runda,slowa,imiona,pkt:imiona.map(()=>0),proby:0,poziomy,kol,wie,rund,sek,prop:null,odmowa:null,postacie:[ust.postac,postacGoscia],zeSwiata},o,[mojeSlowa(),slowaGoscia]);
+    rozglos();return gra.tik();
   }
-  G={tryb,rund,sek,id:losuj(1e9),runda,slowa,talia:tasuj(slowa.flatMap((_,i)=>[[i,'pl'],[i,'es']])),
+  G={tryb,zeSwiata,rund,sek,id:losuj(1e9),runda,slowa,talia:tasuj(slowa.flatMap((_,i)=>[[i,'pl'],[i,'es']])),
      otwarte:[],czyje:slowa.map(()=>null),kolej:[],tura:(runda-1)%imiona.length,imiona,
      pkt:imiona.map(()=>0),proby:0,blok:false,poziomy,kol,wie,prop:null,odmowa:null,seria:0,widziane:[],zdarz:null,postacie:[ust.postac,postacGoscia],podglad:0};
   // na start wszystkie karty są chwilę odkryte: od 4 s na małej planszy do 15 s na największej
@@ -91,8 +94,8 @@ function odliczaj(){
     rozglos();if(G.podglad)odliczaj();
   },1000);
 }
-const wznow=()=>{if(G.tryb==='swiat')return;if(G.tryb==='bieg')Bieg.tik();else if(G.nauka){if(G.nauka.sek)odliczajStart()}else if(G.podglad)odliczaj();else if(G.blok)czasomierz=setTimeout(zakryj,PODGLAD)};
-const koniec=()=>G.tryb==='swiat'?false:G.tryb==='bieg'?G.faza==='koniec':G.czyje.every(c=>c!==null);
+const wznow=()=>{if(G.tryb==='swiat')return;if(G.tryb!=='memory')GRY[G.tryb].tik();else if(G.nauka){if(G.nauka.sek)odliczajStart()}else if(G.podglad)odliczaj();else if(G.blok)czasomierz=setTimeout(zakryj,PODGLAD)};
+const koniec=()=>G.tryb==='swiat'?false:G.tryb!=='memory'?G.faza==='koniec':G.czyje.every(c=>c!==null);
 function odkryj(i,gracz){
   if(!G||G.tryb!=='memory'||G.blok||gracz!==G.tura||!Number.isInteger(i)||!G.talia[i])return;
   if(G.otwarte.length===1&&G.talia[i]&&G.talia[i][1]===G.talia[G.otwarte[0]][1])return; // druga karta tylko w drugim języku
@@ -125,7 +128,7 @@ function zaproponuj(lista,tryb,gracz){
   if(!G||G.prop||!Array.isArray(lista)||!Object.hasOwn(TRYBY,tryb))return;
   const poziomy=POZIOMY.filter(p=>lista.includes(p));
   if(!poziomy.length||zaMalo(poziomy,ileTrzeba({...G,tryb})))return;
-  if(rola==='solo')return nowaGra(G.imiona,{...G,poziomy,tryb});
+  if(rola==='solo')return nowaGra([G.imiona[0]],{...G,poziomy,tryb});
   G.prop={id:losuj(1e9),kto:gracz,poziomy,tryb};G.odmowa=null;rozglos();
 }
 function odpowiedz(id,zgoda,gracz){
@@ -157,10 +160,9 @@ let narysowana=null, znanych=0, kafle=[], bylyOtwarte=[];
 function rysuj(){
   if($('gra').hidden)ekran('gra');
   $('gra').dataset.tryb=G.tryb;
-  if(G.tryb!=='bieg')Bieg.stop();
-  if(G.tryb!=='swiat')Swiat.stop();
-  if(G.tryb==='bieg')return Bieg.rysuj();
-  if(G.tryb==='swiat')return Swiat.rysuj();
+  for(const t in GRY)if(t!==G.tryb)GRY[t].stop();
+  $('doSwiata').hidden=!G.zeSwiata;
+  if(G.tryb!=='memory')return GRY[G.tryb].rysuj();
   const nowa=narysowana!==G.id,uczySie=!!G.nauka,byloNauki=$('gra').dataset.nauka==='1';
   $('gra').dataset.nauka=uczySie?'1':'';
   if(nowa){
@@ -232,6 +234,7 @@ function rysuj(){
     setTimeout(()=>{if(G&&G.id===gra&&koniec())$('stol').classList.add('fin')},nowa?0:4500); // chwila na ostatnie objaśnienie w telewizorze
     $('koniecTytul').textContent=!online?'Wszystkie pary znalezione':a===b?'Remis':a>b?'Wygrywasz!':`Wygrywa ${G.imiona[1-ja()]||'druga osoba'}`;
     $('koniecOpis').textContent=online?`Punkty ${a} : ${b}. Kliknij stosik, żeby powtórzyć słowa.`:`Próby: ${G.proby}, punkty: ${a}. ${rekord}`;
+    $('koniecOpis').textContent+=nagrodaSwiata(!online||a>b);
     document.querySelector('aside').scrollTop=0;
   }
 }
@@ -262,6 +265,19 @@ function opisPanelu(){
   $('panelOpis').textContent=brak||(tryb==='swiat'?'W świecie Twoje słowa i poziom zostają zapisane.'+(rola==='solo'?'':' Zmiana wymaga zgody drugiej osoby.'):rola==='solo'?'Losowanie zaczyna nową grę.':'Nowa gra ruszy dopiero, gdy druga osoba się zgodzi.');
   $('losuj').textContent=tryb==='swiat'?'Wejdź do świata':'Losuj nowe słowa';
   $('losuj').disabled=!!brak||!!G.prop;$('jeszcze').disabled=!!G.prop;
+}
+/* wspólny koniec quizu i kart; wygrana: 1, 0 albo -1 */
+function finisz(nowa,opis,wygrana){
+  if(!$('koniec').hidden)return;
+  const [a,b]=[G.pkt[ja()],G.pkt[1-ja()]];if(wygrana===undefined)wygrana=Math.sign(a-b);
+  $('koniec').hidden=false;$('koniecTytul').textContent=!wygrana?'Remis':wygrana>0?'Wygrywasz!':`Wygrywa ${G.imiona[1-ja()]||'druga osoba'}`;
+  $('koniecOpis').textContent=opis+nagrodaSwiata(wygrana>0);$('stol').classList.add('fin');if(!nowa)Dzwiek.koniec();window.scrollTo(0,0);
+}
+/* gra zaczęta w świecie daje tam doświadczenie, raz na grę */
+function nagrodaSwiata(wygrana){
+  if(!G.zeSwiata||sesja('nagroda')===G.id)return '';
+  sesja('nagroda',G.id);const ile=Math.min(20,paryGracza(ja()).length*2)+(wygrana?10:0),p=trwale('swiat');
+  if(!p||!ile)return '';p.xp+=ile;trwale('swiat',p);return ` W świecie: +${ile} pkt doświadczenia.`;
 }
 function panel(otwarty){$('panel').classList.toggle('otwarty',otwarty);$('pokazPanel').setAttribute('aria-expanded',otwarty)}
 /* ---------- nauka słów przed grą ---------- */
@@ -432,12 +448,13 @@ function ustawZdjecia(wl){
   uloz();
 }
 function awatar(id){
+  if(id&&id[0]==='@'){const b=el('span','awatar',id.slice(1));b.setAttribute('aria-hidden','true');return b} // bot
   const p=window.POSTACIE.find(x=>x[0]===id)||window.POSTACIE[0],a=el('span','awatar');a.setAttribute('aria-hidden','true');
   if(p[3]){const i=el('img');i.alt='';i.src='postacie/'+p[3];a.append(i)}else a.textContent=p[2];
   return a;
 }
 const slowo=s=>typeof s==='number'?G.slowa[s]:s;
-const paryGracza=g=>G.tryb==='swiat'?Swiat.slowa(g):G.tryb==='bieg'?[...G.traf[g]]:G.kolej.filter(s=>G.czyje[s]===g);
+const paryGracza=g=>G.tryb==='swiat'?Swiat.slowa(g):G.tryb!=='memory'?[...G.traf[g]]:G.kolej.filter(s=>G.czyje[s]===g);
 function gracz(g,nazwa,klasa){
   const b=el('button',klasa),n=paryGracza(g).length,st=el('span','stosik'+(n?'':' pusty'),n);
   b.type='button';b.dataset.g=g;st.dataset.ile=Math.min(n,3);
@@ -564,8 +581,7 @@ function dymek(i,g){
 /* największe karty, które mieszczą się na ekranie przy wybranym układzie */
 function uloz(){
   if(!G||$('gra').hidden)return;
-  if(G.tryb==='bieg')return Bieg.uloz();
-  if(G.tryb==='swiat')return Swiat.uloz();
+  if(G.tryb!=='memory')return GRY[G.tryb].uloz();
   if(G.nauka)return;
   $('gra').style.setProperty('--glowka',document.querySelector('#gra header').offsetHeight+'px');
   const p=$('plansza'),luka=G.kol>7?5:8,W=p.clientWidth-4,
@@ -619,7 +635,7 @@ const Siec=(function(){
     let kto=sesja('kto');if(!kto)sesja('kto',kto=String(losuj(4e9))+losuj(4e9));
     const c=peer.connect(PREFIKS+kod,{reliable:true,serialization:'json',metadata:{kto}});
     if(!c)return;
-    c.on('open',()=>{if(rola!=='gosc')return c.close();przyjmij(c);c.send({t:'czesc',imie:ust.imie,postac:ust.postac,trudne:Object.keys(trwale('trudne')||{}).slice(0,80)})});
+    c.on('open',()=>{if(rola!=='gosc')return c.close();przyjmij(c);c.send({t:'czesc',slowa:mojeSlowa(),imie:ust.imie,postac:ust.postac,trudne:Object.keys(trwale('trudne')||{}).slice(0,80)})});
   }
   function przyjmij(c){
     conn=c;ostatnio=Date.now();
@@ -634,6 +650,7 @@ const Siec=(function(){
         const imie=String(d.imie||'').slice(0,14);
         postacGoscia=window.POSTACIE.some(p=>p[0]===d.postac)?d.postac:'lince';
         trudneGoscia={};if(Array.isArray(d.trudne))d.trudne.slice(0,80).forEach(x=>{if(typeof x==='string')trudneGoscia[x]=1});
+        slowaGoscia=Array.isArray(d.slowa)?d.slowa.filter(x=>typeof x==='string').slice(0,300):[];
         if(G){G.imiona[1]=imie;G.postacie[1]=postacGoscia;rozglos()}else nowaGra([ust.imie,imie],ust);
       }else if(d.t==='reakcja')dymek(d.r,1);
       else if(d.t==='karta')odkryj(d.i,1);
@@ -641,7 +658,10 @@ const Siec=(function(){
       else if(d.t==='prop')zaproponuj(d.poziomy,d.tryb,1);
       else if(d.t==='poz')Bieg.poz(d);
       else if(d.t==='sw')Swiat.odbierz(d);
-      else if(d.t==='dalej')Bieg.dalej(1);
+      else if(d.t==='dalej'){if(G)G.tryb==='karty'?Karty.dalej():G.tryb==='quiz'?Quiz.dalej(1):Bieg.dalej(1)}
+      else if(d.t==='quiz')Quiz.odpowiedz(1,d);
+      else if(d.t==='kruch')Karty.akcja(1,d.d);
+      else if(d.t==='doSwiata')wrocDoSwiata();
       else if(d.t==='odp')odpowiedz(d.id,d.zgoda===true,1);
       else if(d.t==='koniec'){const c=conn;conn=null;c.close();pokazLacze('Druga osoba wyszła z gry. Może wrócić tym samym linkiem albo kodem '+kod+'.')}
     }else if(rola==='gosc'){
@@ -714,7 +734,7 @@ function dolacz(k){
   ekran('pokoj');Siec.start();
 }
 function wyjdz(){
-  clearTimeout(czasomierz);Siec.stop();Bieg.stop();Swiat.stop();
+  clearTimeout(czasomierz);Siec.stop();for(const t in GRY)GRY[t].stop();
   rola=null;G=null;kod=null;narysowana=null;sesja('gra',null);
   history.replaceState(null,'',location.pathname+location.search);
   if(blokada){blokada.release().catch(()=>{});blokada=null}
@@ -728,7 +748,7 @@ function opcje(gdzie,typ,wartosci,wybrane,nazwy){
     l.append(i,el('span','',nazwy?nazwy[v]:v));return l;
   }));
 }
-const apiGier={$,el,losuj,tasuj,Dzwiek,okrzyk,odlamki,awatar,gracz,wpis,glosnik,rysujPropozycje,rekordBiegu,ja,rozglos,
+const apiGier={$,el,losuj,tasuj,Dzwiek,okrzyk,odlamki,awatar,gracz,wpis,glosnik,rysujPropozycje,nagrodaSwiata,rekordBiegu,ja,rozglos,
   stan:()=>G,
   zegar(f,ms){clearTimeout(czasomierz);czasomierz=setTimeout(f,ms)},
   gotowe:()=>rola!=='host'||Siec.jest(), // bez drugiej osoby czas stoi
@@ -741,8 +761,14 @@ const apiGier={$,el,losuj,tasuj,Dzwiek,okrzyk,odlamki,awatar,gracz,wpis,glosnik,
     const r=trwale('rekordy')||{};if(ok&&seria>(r.seria||0)){r.seria=seria;trwale('rekordy',r)}
   }
 };
+let slowaGoscia=[];
+const mojeSlowa=()=>(trwale('swiat')||{}).slowa||[];
+const wrocDoSwiata=()=>{if(G&&G.zeSwiata&&koniec())nowaGra(rola==='solo'?[G.imiona[0]]:G.imiona,{...G,tryb:'swiat'})};
 const Bieg=window.stworzBieg(apiGier);
-const Swiat=window.stworzSwiat(Object.assign({trwale,trescHasla,zapamietaj:zapamietajTrudne,trudne:()=>trwale('trudne')||{},rozglosLokalnie:()=>{if(G&&G.tryb==='swiat')Swiat.rysuj()}},apiGier));
+Object.assign(apiGier,{trescHasla,finisz,pytania:Bieg.pytania,zapamietaj:zapamietajTrudne});
+const Quiz=window.stworzQuiz(apiGier),Karty=window.stworzKarty(apiGier);
+const Swiat=window.stworzSwiat(Object.assign({trwale,karty:Karty,tryby:TRYBY,zagraj:tryb=>wyslijPropozycje(G.poziomy,tryb),slowaDrugiej(s){slowaGoscia=s},trudne:()=>trwale('trudne')||{},rozglosLokalnie:()=>{if(G&&G.tryb==='swiat')Swiat.rysuj()}},apiGier));
+const GRY={bieg:Bieg,quiz:Quiz,karty:Karty,swiat:Swiat};
 opcje('tryb','radio',Object.keys(TRYBY),[ust.tryb],TRYBY);
 opcje('rund','radio',[5,10,15,20],[ust.rund]);
 opcje('sek','radio',[5,7,10,15],[ust.sek]);
@@ -752,9 +778,15 @@ for(const id of ['kol','wie']){
   $(id).value=ust[id];
 }
 function opisRozmiaru(){
-  const n=ust.kol*ust.wie,par=parNa(ust.kol,ust.wie),bieg=ust.tryb==='bieg',swiat=ust.tryb==='swiat',brak=zaMalo(ust.poziomy,ileTrzeba(ust));
-  $('polaMemory').hidden=bieg||swiat||!!zaproszenie;$('polaBieg').hidden=!bieg||!!zaproszenie;
-  $('wstep').textContent=swiat?'Chodź po świecie, fotografuj rzeczy, pomagaj mieszkańcom i zdobywaj słowa. Nowe słowa dają poziomy i moce. Postęp zapisuje się na tym urządzeniu.':bieg?'Widzisz hiszpańskie słowo i 5 polskich tłumaczeń. Doprowadź swoją postać na dobre pole, zanim skończy się czas.':'Znajdź pary: słowo po polsku i to samo po hiszpańsku. Po każdej parze zobaczysz, skąd się wzięło słowo albo jak je zapamiętać.';
+  const n=ust.kol*ust.wie,par=parNa(ust.kol,ust.wie),bieg=ust.tryb==='bieg'||ust.tryb==='quiz',brak=zaMalo(ust.poziomy,ileTrzeba(ust));
+  $('polaMemory').hidden=ust.tryb!=='memory'||!!zaproszenie;$('polaBieg').hidden=!bieg||!!zaproszenie;
+  $('wstep').textContent={
+    memory:'Najpierw poznaj słowa, potem znajdź pary: słowo po polsku i to samo po hiszpańsku. Telewizor w studiu objaśni każdą parę.',
+    bieg:'Widzisz hiszpańskie słowo i 5 polskich tłumaczeń. Doprowadź swoją postać na dobre pole, zanim skończy się czas.',
+    quiz:'Fiszka i cztery odpowiedzi. Kto szybciej wybierze dobrą, dostaje więcej punktów. Solo grasz z botem Luisem.',
+    karty:'Pojedynek na karty ze słów zdobytych w otwartym świecie, do dwóch wygranych rund. Trudniejsze słowo to silniejsza karta, ale musisz znać jego tłumaczenie.',
+    swiat:'Chodź po świecie, fotografuj rzeczy, pomagaj mieszkańcom i zdobywaj słowa. Nowe słowa dają poziomy i moce. Postęp zapisuje się na tym urządzeniu.'
+  }[ust.tryb];
   $('rozmiarOpis').textContent=brak||`Kafelki: ${par*2}, pary: ${par}.`+(n%2?' Środkowe pole jest puste.':'')+(ust.kol>5?' Na telefonie szeroką planszę przesuwa się palcem.':'');
   $('rozmiarOpis').classList.toggle('uwaga',!!brak);$('solo').disabled=$('zaloz').disabled=!!brak;
 }
@@ -795,6 +827,7 @@ $('anuluj').onclick=wyjdz;
 $('zakoncz').onclick=()=>{if(!G||koniec()||G.tryb==='swiat'||!G.proby||confirm('Zakończyć tę grę? Wynik przepadnie.'))wyjdz()};
 $('naukaStart').onclick=()=>rola==='gosc'?Siec.wyslij({t:'start'}):nacisnijStart(0);
 $('tv').onclick=e=>{if(!e.target.closest('.mow'))Studio.powieksz()};
+$('doSwiata').onclick=()=>rola==='gosc'?Siec.wyslij({t:'doSwiata'}):wrocDoSwiata();
 $('jeszcze').onclick=()=>wyslijPropozycje(G.poziomy,G.tryb);
 $('dzwiek').setAttribute('aria-pressed',Dzwiek.wlaczony());
 $('dzwiek').onclick=()=>$('dzwiek').setAttribute('aria-pressed',Dzwiek.przelacz());

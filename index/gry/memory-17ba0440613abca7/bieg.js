@@ -19,14 +19,14 @@ let mnie=null,cel=null,obcy=null,obcyCel=null,klatka=0,ostatnia=0,wyslano=0,klaw
 let idGry=null,runda='',faza='',pola=[],duszki=[],opozniony=0;
 
 /* ---------- zasady (gospodarz) ---------- */
-function pytania(slowa,poziomy){
+function pytania(slowa,poziomy,ile=4){
   const pula=poziomy.flatMap(p=>window.SLOWKA[p].map(w=>[...w,p])),rzecz=w=>/^(el|la|los) /.test(w);
   return slowa.map((s,i)=>{
     const es=s[1],obok=new Set(BLISKIE.filter(g=>g.includes(es)).flat());
     const inne=tasuj(pula.filter(w=>w[0]!==es&&!obok.has(w[0])));
     // najpierw ta sama część mowy i ten sam poziom, żeby nie dało się zgadnąć bez znajomości słowa
     const obca=w=>(rzecz(w[0])===rzecz(es)?0:2)+(w[4]===s[0]?0:1);
-    const zle=inne.sort((a,b)=>obca(a)-obca(b)).slice(0,4).map(w=>w[1]);
+    const zle=inne.sort((a,b)=>obca(a)-obca(b)).slice(0,ile).map(w=>w[1]);
     const odp=tasuj([s[2],...zle]);
     return {s:i,odp,ok:odp.indexOf(s[2])};
   });
@@ -197,7 +197,7 @@ function rysuj(){
     clearTimeout(opozniony);$('arkusz').hidden=true;
     const [a,b]=[g.pkt[ja],g.pkt[1-ja]],n=g.pyt.length;
     $('koniecTytul').textContent=!online?`Trafione: ${g.traf[0].length} z ${n}`:a===b?'Remis':a>b?'Wygrywasz!':`Wygrywa ${g.imiona[1-ja]||'druga osoba'}`;
-    $('koniecOpis').textContent=(online?`Punkty ${a} : ${b}. Trafione słowa ${g.traf[ja].length} : ${g.traf[1-ja].length}. `:`Punkty: ${a}. `)+(nowaGra?'':api.rekordBiegu(n,g.traf[ja].length));
+    $('koniecOpis').textContent=(online?`Punkty ${a} : ${b}. Trafione słowa ${g.traf[ja].length} : ${g.traf[1-ja].length}. `:`Punkty: ${a}. `)+(nowaGra?'':api.rekordBiegu(n,g.traf[ja].length))+api.nagrodaSwiata(!online||a>b);
     $('stol').classList.add('fin');if(!nowaGra)api.Dzwiek.koniec();window.scrollTo(0,0);
   }
   if(nowaGra)uloz();
@@ -209,5 +209,5 @@ function uloz(){
   arena.style.height=Math.max(400,Math.min(760,window.innerHeight-gora-14))+'px';
 }
 function stop(){cancelAnimationFrame(klatka);klatka=0;clearTimeout(opozniony);idGry=null;runda='';mnie=null;klawisze.clear()}
-return {nowa,tik,dalej,poz,rysuj,uloz,stop};
+return {pytania,nowa,tik,dalej,poz,rysuj,uloz,stop};
 };

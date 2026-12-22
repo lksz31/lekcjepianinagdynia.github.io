@@ -48,7 +48,8 @@ function budujMape(ziarno,poziomy){
     const q=daj('dom',e,x,y,3.1,{});q.x=x+.5;for(let a=-1;a<2;a++)for(let b=-1;b<1;b++)if(kaf[I(x+a,y+b)]!==1)twarde[I(x+a,y+b)]=1;
   }
   daj('ozdoba','⛲',33,28,2.2,{twardy:1});
-  for(const [x,y,e] of [[30,26,'🎪'],[36,26,'🏪']])daj('ozdoba',e,x,y,2,{twardy:1});
+  // miejsca, w których gra się w pozostałe tryby
+  const miejsca=[[30,26,'🎪','memory','Teleturniej'],[36,26,'🏛️','quiz','Quiz'],[31,35,'🏟️','bieg','Arena'],[36,34,'🏰','karty','Bitwa na karty']].map(([x,y,e,tryb,n])=>daj('miejsce',e,x,y,2.1,{twardy:1,tryb,n}));
   // tajemne miejsca: wyspa (teleport), kolczaste krzaki (ogień), głazy (trzęsienie)
   const tajne=[[12,52],[6,20],[41,6]];
   const krag=(cx,cy,typ,e)=>{for(let a=-2;a<3;a++)for(let b=-2;b<3;b++){const k=I(cx+a,cy+b);if(Math.max(Math.abs(a),Math.abs(b))===2){kaf[k]=kaf[k]===1?6:kaf[k];daj(typ,e,cx+a,cy+b,1.25,{twardy:1,brama:1})}else twarde[k]=0}};
@@ -67,7 +68,7 @@ function budujMape(ziarno,poziomy){
     else if(k===6&&r()<.05)daj('ozdoba',r()<.6?'🍄':'🌿',x,y,.55,{plaski:1});
   }
   for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(kaf[I(x,y)]===5&&(x+y)%2===0)daj('ozdoba',y<30?'🌽':'🥬',x,y,.75,{plaski:1});
-  M={kaf,twarde,rzeczy,I,wolne:(x,y)=>{x|=0;y|=0;return x>=0&&y>=0&&x<W&&y<H&&!twarde[I(x,y)]&&kaf[I(x,y)]!==3}};
+  M={kaf,twarde,rzeczy,miejsca,I,wolne:(x,y)=>{x|=0;y|=0;return x>=0&&y>=0&&x<W&&y<H&&!twarde[I(x,y)]&&kaf[I(x,y)]!==3}};
   // pola, do których da się dojść bez mocy
   const osiag=new Uint8Array(W*H),kol=[[START[0]|0,START[1]|0]];osiag[I(...kol[0])]=1;
   while(kol.length){const [x,y]=kol.pop();for(const [a,b] of [[1,0],[-1,0],[0,1],[0,-1]])if(M.wolne(x+a,y+b)&&!osiag[I(x+a,y+b)]){osiag[I(x+a,y+b)]=1;kol.push([x+a,y+b])}}
@@ -122,6 +123,7 @@ let ja=null,on=null,npc=[],kule=[],efekty=[],napisy=[],droga=[],cel=null,klatka=
 let innySlowa=[],innyXp=0,kl=new Set(),trzyma=null;
 const plotno=$('swPlotno'),ctx=plotno.getContext('2d');let T=48,VW=0,VH=0,dpr=1;
 const duch=(x,y)=>({x,y,kx:0,ky:1,idzie:false});
+let zatrzymajKarty=null;
 function nowa(baza,o){wczytaj();zapisz();return Object.assign(baza,{ziarno:P.ziarno,zniszczone:Object.assign({},P.zniszczone)})}
 const wyslij=d=>api.wyslij(Object.assign({t:'sw'},d));
 const zniszczony=q=>!!G().zniszczone[q.id];
@@ -195,7 +197,7 @@ function ruszJa(dt){
   let dx=0,dy=0;for(const k of kl){dx+=k==='l'?-1:k==='r'?1:0;dy+=k==='u'?-1:k==='d'?1:0}
   if(dx||dy){droga=[];cel=null}
   else{
-    if(cel){const [a,b]=cel.typ==='npc'?[cel.o.x,cel.o.y]:[cel.o.x,cel.o.y];if(odl(ja.x,ja.y,a,b)<BLISKO*.85){const c=cel;cel=null;droga=[];dzialaj(c);return}
+    if(cel){const [a,b]=cel.typ==='npc'?[cel.o.x,cel.o.y]:[cel.o.x,cel.o.y];if(odl(ja.x,ja.y,a,b)<BLISKO*(cel.typ==='miejsce'?1.15:.85)){const c=cel;cel=null;droga=[];dzialaj(c);return}
       if(cel.typ==='npc'&&!droga.length)droga=trasa(a,b)}
     if(droga.length){dx=droga[0][0]-ja.x;dy=droga[0][1]-ja.y;if(Math.hypot(dx,dy)<.12){droga.shift();if(!droga.length)cel=cel&&cel.typ==='npc'?cel:null;return}}
   }
@@ -323,6 +325,7 @@ function maluj(t){
   noc(kx,ky);
   ctx.textAlign='center';
   if(bliski&&bliski.typ==='obiekt')tabliczka(bliski.o.x,bliski.o.y-1.35,umie(bliski.o.es)?bliski.o.es:'¿?',umie(bliski.o.es));
+  for(const m of M.miejsca)if(wid(m))tabliczka(m.x,m.y+.25,m.n,true,true);
   for(const n of npc)if(wid(n))tabliczka(n.x,n.y+.32,n.imie,true,true);
   if(on)tabliczka(on.x,on.y+.32,G().imiona[1-api.ja()]||'Druga osoba',true,true);
   napisy=napisy.filter(n=>{n.czas+=1/60;tabliczka(n.x,n.y-n.czas*.5,n.t,true);return n.czas<1.5});
@@ -390,7 +393,7 @@ function gdzie(e){const r=plotno.getBoundingClientRect();return[(e.clientX-r.lef
 function idzTam(e,pierwszy){
   const [x,y]=gdzie(e);
   if(pierwszy){
-    const kand=[...npc.map(o=>({typ:'npc',o})),...M.obiekty.map(o=>({typ:'obiekt',o}))].map(k=>[k,odl(x,y,k.o.x,k.o.y-.5)]).sort((a,b)=>a[1]-b[1])[0];
+    const kand=[...npc.map(o=>({typ:'npc',o})),...M.miejsca.map(o=>({typ:'miejsce',o})),...(on?[{typ:'gracz',o:on}]:[]),...M.obiekty.map(o=>({typ:'obiekt',o}))].map(k=>[k,odl(x,y,k.o.x,k.o.y-.5)]).sort((a,b)=>a[1]-b[1])[0];
     if(kand&&kand[1]<.85){cel=kand[0];droga=trasa(cel.o.x,cel.o.y);return true}
   }
   cel=null;droga=trasa(x,y);
@@ -399,16 +402,16 @@ plotno.addEventListener('pointerdown',e=>{if(otwarte||!M||!M.kam)return;trzyma=i
 plotno.addEventListener('pointermove',e=>{if(trzyma!==null&&!otwarte&&performance.now()-trzyma>90){trzyma=performance.now();idzTam(e)}});
 addEventListener('pointerup',()=>trzyma=null);addEventListener('pointercancel',()=>trzyma=null);
 function szukajBliskiego(){
-  const k=[...npc.filter(n=>n.id!=='ladron'||n.mroz>0).map(o=>({typ:'npc',o})),...M.obiekty.map(o=>({typ:'obiekt',o}))].map(k=>[k,odl(ja.x,ja.y,k.o.x,k.o.y),k.o.id==='ladron'?-9:0]).filter(k=>k[1]<BLISKO).sort((a,b)=>a[1]+a[2]-b[1]-b[2])[0];
+  const k=[...npc.filter(n=>n.id!=='ladron'||n.mroz>0).map(o=>({typ:'npc',o})),...M.miejsca.map(o=>({typ:'miejsce',o})),...(on?[{typ:'gracz',o:on}]:[]),...M.obiekty.map(o=>({typ:'obiekt',o}))].map(k=>[k,odl(ja.x,ja.y,k.o.x,k.o.y),k.o.id==='ladron'?-9:k.typ==='gracz'?.4:0]).filter(k=>k[1]<BLISKO+(k[0].typ==='miejsce'?.4:0)).sort((a,b)=>a[1]+a[2]-b[1]-b[2])[0];
   const n=k?k[0]:null;if((n&&n.o)===(bliski&&bliski.o))return;
-  bliski=n;const b=$('swAkcja');b.hidden=!n;if(n)b.textContent=n.typ==='npc'?(n.o.id==='ladron'?'✋ Złap':'💬 Porozmawiaj'):'📷 Zrób zdjęcie';
+  bliski=n;const b=$('swAkcja');b.hidden=!n;if(n)b.textContent=n.typ==='npc'?(n.o.id==='ladron'?'✋ Złap':'💬 Porozmawiaj'):n.typ==='miejsce'?'🎮 Zagraj':n.typ==='gracz'?'⚔️ Zmierz się':'📷 Zrób zdjęcie';
 }
 $('swAkcja').onclick=()=>{if(bliski&&!otwarte)dzialaj(bliski)};
-function dzialaj(k){kl.clear();if(k.typ==='npc')rozmowa(k.o);else foto(k.o)}
+function dzialaj(k){kl.clear();if(k.typ==='npc')rozmowa(k.o);else if(k.typ==='miejsce')miejsce(k.o);else if(k.typ==='gracz')wyzwanie();else foto(k.o)}
 
 /* ---------- okna ---------- */
 function okno(...t){otwarte=true;kl.clear();droga=[];cel=null;ja&&(ja.idzie=false);const o=$('swOkno');o.className='';o.replaceChildren(...t);o.hidden=false;const b=o.querySelector('.glowny')||o.querySelector('button');if(b)b.focus({preventScroll:true})}
-function zamknijOkno(){otwarte=false;$('swOkno').hidden=true;$('swOkno').replaceChildren()}
+function zamknijOkno(){if(zatrzymajKarty){zatrzymajKarty();zatrzymajKarty=null}otwarte=false;$('swOkno').hidden=true;$('swOkno').replaceChildren()}
 const guzik=(t,klasa,f)=>{const b=el('button',klasa,t);b.type='button';b.onclick=f;return b};
 function karta(...t){const k=el('div','swKarta');k.append(...t);return k}
 function samouczek(){
@@ -485,6 +488,24 @@ function sznurki(n,nowe,koniec){
   okno(opis,pole,dol);$('swOkno').className='sznurki';
 }
 
+/* ---------- gry w świecie ---------- */
+const OPISY={memory:'Znajdź pary na oczach publiczności.',quiz:'Fiszka, cztery odpowiedzi i zegar. Szybszy bierze więcej.',bieg:'Dobiegnij postacią do dobrego tłumaczenia.',karty:'Pojedynek na karty ze słów, które masz w albumie.'};
+const zapro=t=>{const d=!!on;zamknijOkno();api.zagraj(t);if(d)napis(ja.x,ja.y-1.6,'Zaproszenie wysłane')};
+function miejsce(m){
+  okno(karta(el('h2','',api.tryby[m.tryb]),el('p','',OPISY[m.tryb]+(on?' Druga osoba dostanie zaproszenie.':'')+' Za grę dostaniesz doświadczenie, a potem wrócisz do świata.'),guzik(on?'Zaproś do gry':'Zagraj','glowny',()=>zapro(m.tryb)),guzik('Nie teraz','tekstowy ciemny',zamknijOkno)));
+}
+function wyzwanie(){
+  const r=el('div','swWybor');['quiz','karty','bieg','memory'].forEach((t,i)=>r.append(guzik(api.tryby[t],i?'drugi ciemnyD':'glowny',()=>zapro(t))));
+  okno(karta(el('h2','',`Zmierz się: ${G().imiona[1-api.ja()]||'druga osoba'}`),el('p','','W co gracie? Druga osoba musi się zgodzić.'),r,guzik('Nie teraz','tekstowy ciemny',zamknijOkno)));
+}
+function pojedynek(n){
+  okno(el('div'));const o=$('swOkno');o.className='karty';
+  zatrzymajKarty=api.karty.pojedynek(o,{npc:n,postac:G().postacie[api.ja()],slowa:[...P.slowa],poziomy:G().poziomy,koniec:w=>{
+    const a=nagroda(w>0?15:5),t=[el('h2','',w>0?'¡Victoria! Wygrywasz!':w<0?`Wygrywa ${n.imie}`:'Remis'),el('p','swNagroda',`+${w>0?15:5} pkt doświadczenia`)];if(a)t.push(a);
+    if(w>0)api.Dzwiek.koniec();t.push(guzik('Dalej','glowny',zamknijOkno));return t;
+  }});
+}
+
 /* ---------- mieszkańcy i zadania ---------- */
 function zrobione(z){z.gotowe=true;const n=npc.find(n=>n.id===z.npc);napis(ja.x,ja.y-1.6,'Zadanie gotowe!');api.Dzwiek.gra([76,80,83,88],.08);if(n)$('glos').textContent=`Zadanie gotowe. Wróć do: ${n.imie}`}
 function zaliczFoto(es){for(const z of P.zad)if(z.typ==='foto'&&z.cel===es&&!z.gotowe)zrobione(z);zapisz();zadania()}
@@ -525,7 +546,7 @@ function rozmowa(n){
     const q=noweZadanie(n),t=q.typ==='foto'?los(TX.foto)(q.cel):TX[q.typ];
     const k=dymek(n,t,guzik('Biorę','glowny',()=>{P.zad.push(q);zapisz();zadania();zamknijOkno()}),guzik('Nie teraz','tekstowy ciemny',zamknijOkno));
     k.insertBefore(el('p','swNagroda',q.typ==='foto'?`Szukaj ${q.gdzie}.`:opisZad(q)),k.lastChild);okno(k);
-  }),lekcja,guzik('Na razie!','tekstowy ciemny',zamknijOkno)));
+  }),lekcja,guzik('🃏 Zagrajmy w karty','drugi ciemnyD',()=>pojedynek(n)),guzik('Na razie!','tekstowy ciemny',zamknijOkno)));
 }
 /* słowa, których nie ma w świecie jako rzeczy, tłumaczą mieszkańcy */
 function nauka(n){
@@ -545,8 +566,8 @@ function odbierz(d){
   else if(d.k==='npc'&&api.gosc()&&Array.isArray(d.a))d.a.forEach((a,i)=>{const n=npc[i];if(n&&L1(a[0])&&L1(a[1])){n.sx=a[0];n.sy=a[1];if(a[2])n.mroz=Math.max(n.mroz,.4);else if(n.mroz>.1&&n.mroz<4.5)n.mroz=0}});
   else if(d.k==='moc'&&pkt()&&MOCE.some(m=>m.id===d.m)&&(d.m==='teleport'||L1(d.kx)&&L1(d.ky)&&Math.hypot(d.kx,d.ky)<1.01)){if(d.m==='teleport'&&on){on.x=on.cx=d.x;on.y=on.cy=d.y}wykonaj(d,false)}
   else if(d.k==='traf'&&!api.gosc()&&typeof d.id==='string'&&M.rzeczy.some(q=>q.id===d.id&&q.twardy)&&!g.zniszczone[d.id]){g.zniszczone[d.id]=Date.now();api.rozglos()}
-  else if(d.k==='ja'&&Array.isArray(d.slowa)&&L1(d.xp)){const s=d.slowa.filter(x=>typeof x==='string'&&Object.hasOwn(SLOWNIK,x));if(s.length!==innySlowa.length||d.xp!==innyXp){innySlowa=s;innyXp=d.xp;rysuj()}}
+  else if(d.k==='ja'&&Array.isArray(d.slowa)&&L1(d.xp)){const s=d.slowa.filter(x=>typeof x==='string'&&Object.hasOwn(SLOWNIK,x));if(s.length!==innySlowa.length||d.xp!==innyXp){innySlowa=s;innyXp=d.xp;api.slowaDrugiej(s);rysuj()}}
 }
-function stop(){if(ja&&P&&idGry){const g=G();if(g)P.poz=[ja.x,ja.y,g.ziarno];zapisz()}cancelAnimationFrame(klatka);klatka=0;idGry=null;kl.clear();otwarte=false;innySlowa=[];innyXp=0;$('swOkno').hidden=true;P=null}
-return {nowa,rysuj,uloz,stop,odbierz,slowa:g=>(g===api.ja()?P?P.slowa:[]:innySlowa).map(wpisz)};
+function stop(){if(ja&&P&&idGry){const g=G();if(g)P.poz=[ja.x,ja.y,g.ziarno];zapisz()}cancelAnimationFrame(klatka);klatka=0;idGry=null;kl.clear();if(P)zamknijOkno();otwarte=false;innySlowa=[];innyXp=0;$('swOkno').hidden=true;P=null}
+return {nowa,tik(){},rysuj,uloz,stop,odbierz,slowa:g=>(g===api.ja()?P?P.slowa:[]:innySlowa).map(wpisz)};
 };
