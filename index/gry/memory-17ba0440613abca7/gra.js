@@ -44,6 +44,8 @@ function dobierz(poziomy,par){
 /* o: {tryb,poziomy,kol,wie,rund,sek} */
 function nowaGra(imiona,o){
   clearTimeout(czasomierz);
+  // Memory zaczęte w świecie: plansza rośnie z poziomem gracza
+  if(G&&G.tryb==='swiat'&&o.tryb==='memory'){const [kol,wie]=Swiat.plansza();if(kol*wie>o.kol*o.wie&&!zaMalo(o.poziomy,parNa(kol,wie)))o={...o,kol,wie}}
   const {tryb,poziomy,kol,wie,rund,sek}=o;
   const slowa=dobierz(poziomy,ileTrzeba(o)), runda=G?G.runda+1:1;
   if(tryb==='swiat'){
@@ -160,6 +162,7 @@ let narysowana=null, znanych=0, kafle=[], bylyOtwarte=[];
 function rysuj(){
   if($('gra').hidden)ekran('gra');
   $('gra').dataset.tryb=G.tryb;
+  $('gra').dataset.popup=G.zeSwiata&&G.tryb!=='swiat'?'1':'';$('popupTytul').textContent=TRYBY[G.tryb];
   for(const t in GRY)if(t!==G.tryb)GRY[t].stop();
   $('doSwiata').hidden=!G.zeSwiata;
   if(G.tryb!=='memory')return GRY[G.tryb].rysuj();
@@ -824,6 +827,7 @@ $('solo').onclick=()=>{zapiszUst();blad('');rola='solo';G=null;nowaGra([ust.imie
 $('zaloz').onclick=()=>{zapiszUst();blad('');zaloz()};
 $('dolacz').onsubmit=e=>{e.preventDefault();zapiszUst();blad('');dolacz($('kod').value)};
 $('anuluj').onclick=wyjdz;
+$('zPopupu').onclick=()=>{if(!G)return;if(koniec())$('doSwiata').click();else if(!G.proby||confirm('Przerwać tę grę? Wynik przepadnie.'))wyslijPropozycje(G.poziomy,'swiat')};
 $('zakoncz').onclick=()=>{if(!G||koniec()||G.tryb==='swiat'||!G.proby||confirm('Zakończyć tę grę? Wynik przepadnie.'))wyjdz()};
 $('naukaStart').onclick=()=>rola==='gosc'?Siec.wyslij({t:'start'}):nacisnijStart(0);
 $('tv').onclick=e=>{if(!e.target.closest('.mow'))Studio.powieksz()};
