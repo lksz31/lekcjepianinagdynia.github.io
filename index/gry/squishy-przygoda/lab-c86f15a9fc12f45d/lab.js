@@ -215,44 +215,59 @@ const SqLab = (() => {
   /* ═════════ 3. KĄPIEL W STAWIE ═════════ */
   MG.add('staw', 'staw', {
     start(s) {
-      scene('staw-scene', '<div class="st-pond"></div><div class="st-board"></div><div class="st-ring" id="stRing"></div><div class="st-jumper" id="stJ"></div>');
-      Object.assign(G, { kind: 'staw', total: 16, n: 0, hits: 0, perfect: 0, cur: null, wait: 1.0 });
-      stawScore(); MG.tools.loop(stawStep); G.jazz = JZ.start();
+      scene('staw-scene', '<div class="st-pier"><i></i><i></i><i></i><u></u><u></u></div><div class="st-queue" id="stQ"></div><div class="st-swim" id="stW"></div>' +
+        '<div class="st-ring" id="stRing"></div><div class="st-jumper" id="stJ"></div><div class="st-fx" id="stF"></div>');
+      const total = 16, order = Array.from({ length: total }, () => pick(G.notes));
+      Object.assign(G, { kind: 'staw', total, order, n: 0, hits: 0, perfect: 0, cur: null, wait: 1.0 });
+      stawQueue(); stawScore(); MG.tools.loop(stawStep); G.jazz = JZ.start();
     },
     press(n, src) {
       const g = G, j = g.cur; if (!j || j.done) return;
       const t = G.t - (src === 'mic' ? 0.12 : 0), dt = t - j.land;
       if (n !== j.n || Math.abs(dt) > 0.32) { if (dt > -0.6) stawMiss(j, n !== j.n ? 'To nie ' + ch(n).name + '!' : dt < 0 ? 'Za wcześnie!' : 'Za późno!'); return; }
       j.done = true; g.hits++; const perfect = Math.abs(dt) < 0.12; if (perfect) g.perfect++;
-      stawSplash(true, perfect ? 'Idealnie!' : 'Plusk!'); stawScore();
+      stawSplash(j, true, perfect ? 'Idealnie!' : 'Plusk!'); stawScore();
     },
   });
-  const stG = () => { const W = stage.clientWidth, H = stage.clientHeight; return { W, H, bx: W * 0.16, by: H * 0.38, wx: W * 0.62, wy: H * 0.78, s: Math.min(W, H) * 0.2 }; };
+  // pomost z lewej, na nim kolejka zwierzątek; każde biegnie na koniec pomostu i skacze w inne miejsce stawu
+  const stG = () => { const W = stage.clientWidth, H = stage.clientHeight; return { W, H, bx: W * 0.25, by: H * 0.6, s: Math.min(W, H) * 0.17 }; };
   function stawScore() { score('💦 <b>' + G.hits + '</b> / ' + G.total); prog(G.n / G.total); }
+  function stawQueue() {                                  // następni w kolejce stoją na pomoście
+    const g = G, q = stG(), box = $('#stQ'); if (!box) return;
+    box.innerHTML = g.order.slice(g.n, g.n + 3).map((n, i) => '<div class="st-wait" style="left:' + (q.bx - q.s * (0.75 + i * 0.62)) + 'px;top:' + q.by + 'px;width:' + q.s * 0.78 + 'px">' + animal(n, i ? 'stoi' : 'skacze') + '</div>').join('');
+  }
   function stawStep(dt) {
     const g = G, q = stG();
-    $('#stRing').style.cssText = 'left:' + q.wx + 'px;top:' + q.wy + 'px';
     if (!g.cur || (g.cur.done && G.t > g.cur.land + 0.45)) {
-      if (g.n >= g.total) { if (!g.fin) { g.fin = true; JZ.stop(); later(g, 600, () => finish(g.hits / g.total, 'Wskoki w rytm: <b>' + g.hits + '</b> z ' + g.total + ' · idealne: ' + g.perfect)); } return; }
+      if (g.n >= g.total) { if (!g.fin) { g.fin = true; JZ.stop(); later(g, 900, () => finish(g.hits / g.total, 'Wskoki w rytm: <b>' + g.hits + '</b> z ' + g.total + ' · idealne: ' + g.perfect)); } return; }
       g.wait -= dt; if (g.wait > 0) return;
-      let D = 1.7 - 0.6 * g.n / g.total; const n = pick(g.notes);
+      let D = 1.7 - 0.6 * g.n / g.total; const n = g.order[g.n];
       if (g.jazz) { const nb = JZ.nextBeat(D); if (nb) D = nb; }   // plusk wypada na miarę jazzu
-      g.cur = { n, t0: G.t, land: G.t + D, D, done: false }; g.n++; g.wait = 0.25;
-      $('#stJ').innerHTML = animal(n, 'skacze') + '<b style="background:' + color(n) + '">' + n + '</b>';
-      stawScore();
+      g.cur = { n, t0: G.t, land: G.t + D, D, done: false, wx: q.W * (0.46 + Math.random() * 0.34), wy: q.H * (0.72 + Math.random() * 0.13) }; g.n++; g.wait = 0.25;
+      $('#stJ').innerHTML = animal(n, 'skacze') + (g.st.ch === 0 ? '<b style="background:' + color(n) + '">' + n + '</b>' : '');
+      stawQueue(); stawScore();
     }
-    const j = g.cur, u = Math.min(1, (G.t - j.t0) / j.D), x = q.bx + (q.wx - q.bx) * u, y = q.by + (q.wy - q.by) * u - Math.sin(Math.PI * u) * q.s * 1.3;
-    const el = $('#stJ'); el.style.cssText = 'left:' + x + 'px;top:' + y + 'px;width:' + q.s + 'px;opacity:' + (j.done && G.t > j.land ? 0 : 1) + ';transform:translate(-50%,-80%) rotate(' + (u * 300 - 150) * (u < 1 ? 0.2 : 0) + 'deg)';
+    const j = g.cur, u = Math.min(1, (G.t - j.t0) / j.D), x = q.bx + (j.wx - q.bx) * u, y = q.by + (j.wy - q.by) * u - Math.sin(Math.PI * u) * q.s * 1.6;
+    const inWater = j.done && G.t > j.land;
+    const el = $('#stJ'); el.style.cssText = 'left:' + x + 'px;top:' + y + 'px;width:' + q.s + 'px;opacity:' + (inWater ? 0 : 1) + ';transform:translate(-50%,-80%) rotate(' + (u < 1 ? (u * 40 - 10) : 0) + 'deg)';
     const r = $('#stRing'), left = Math.max(0, j.land - G.t);
-    r.style.transform = 'translate(-50%,-50%) scale(' + (1 + 2.2 * left / j.D).toFixed(3) + ')'; r.style.opacity = j.done ? 0 : 1; r.style.borderColor = color(j.n);
+    r.style.cssText = 'left:' + j.wx + 'px;top:' + j.wy + 'px;transform:translate(-50%,-50%) scale(' + (1 + 2.2 * left / j.D).toFixed(3) + ');opacity:' + (j.done ? 0 : 1) + ';border-color:' + (g.st.ch === 0 ? color(j.n) : '#fff');
     if (!j.done && G.t > j.land + 0.32) stawMiss(j, 'Za późno!');
   }
-  function stawMiss(j, why) { if (j.done) return; j.done = true; SqAudio.oops(); stawSplash(false, why); stawScore(); }
-  function stawSplash(ok, text) {
-    const nm = G.jazz ? JZ.swap() : null; if (nm) later(G, 450, () => { const q2 = stG(); pop(q2.W * 0.5, q2.H * 0.18, nm + ' prowadzi!', 'good'); });   // wpadł do wody → nowy instrument prowadzący
-    const q = stG(), d = MG.tools.el('st-splash' + (ok ? '' : ' bad'), ok ? '💦' : '💧');
-    d.style.left = q.wx + 'px'; d.style.top = q.wy + 'px'; setTimeout(() => d.remove(), 800);
-    if (ok) SqAudio.pop(); pop(q.wx, q.wy - q.s, text, ok ? 'good' : 'bad');
+  function stawMiss(j, why) { if (j.done) return; j.done = true; SqAudio.oops(); stawSplash(j, false, why); stawScore(); }
+  function stawSplash(j, ok, text) {
+    const nm = G.jazz ? JZ.swap() : null; if (nm) later(G, 450, () => { const q2 = stG(); pop(q2.W * 0.5, q2.H * 0.16, nm + ' prowadzi!', 'good'); });   // wpadł do wody → nowy instrument prowadzący
+    const q = stG(), fx = $('#stF'); if (!fx) return;
+    const sp = document.createElement('div'); sp.className = 'st-sp' + (ok ? '' : ' bad'); sp.style.left = j.wx + 'px'; sp.style.top = j.wy + 'px';
+    let h = '<span class="rg"></span><span class="rg r2"></span>';
+    for (let i = 0; i < 9; i++) { const a = -Math.PI * (0.12 + 0.76 * i / 8), v = (ok ? 46 : 30) + Math.random() * 30; h += '<i style="--dx:' + (Math.cos(a) * v).toFixed(0) + 'px;--dy:' + (Math.sin(a) * v * 1.4).toFixed(0) + 'px;animation-delay:' + (Math.random() * 0.06).toFixed(2) + 's"></i>'; }
+    sp.innerHTML = h; fx.appendChild(sp); setTimeout(() => sp.remove(), 1000);
+    if (ok) {                                             // po udanym skoku zwierzątko pływa w stawie (wystaje głowa) i odpływa
+      SqAudio.pop();
+      const sw = document.createElement('div'); sw.className = 'st-swimmer'; sw.style.cssText = 'left:' + j.wx + 'px;top:' + j.wy + 'px;width:' + q.s * 0.8 + 'px;--dx:' + ((Math.random() < 0.5 ? -1 : 1) * q.W * 0.12).toFixed(0) + 'px';
+      sw.innerHTML = animal(j.n, 'skacze'); later(G, 220, () => $('#stW') && $('#stW').appendChild(sw)); setTimeout(() => sw.remove(), 6400);
+    }
+    pop(j.wx, j.wy - q.s, text, ok ? 'good' : 'bad');
   }
 
   /* ═════════ 4. OGRÓD NUTEK ═════════ */
@@ -324,13 +339,36 @@ const SqLab = (() => {
   // margines błędu: balonik ma być w strefie (nie dużo mniejszy ani dużo większy niż trzeba)
   const DL_WIN = { long: [1.0, 1.75], short: [0.08, 0.5] }, DL_FULL = 2.0;
   const dlWin = q => DL_WIN[q.long ? 'long' : 'short'];
+  let DL_KEEP = [];                                       // zebrane balony (zostają przy „Graj dalej”)
+  // miejsce dla n-tego balonu na górze ekranu: rzędy od prawej górnej części, bez nachodzenia na siebie
+  function dlSlot(i, sz) {
+    const W = stage.clientWidth, H = stage.clientHeight, cell = Math.max(58, Math.min(84, W / 12)), x0 = W * 0.36, cols = Math.max(3, Math.floor((W - x0 - 10) / cell));
+    const r = Math.floor(i / cols), c = i % cols;
+    const top = (document.querySelector('.dl-row') || { getBoundingClientRect: () => ({ bottom: 0 }) }).getBoundingClientRect().bottom - stage.getBoundingClientRect().top + 8;   // pod rzędem kart
+    return { x: x0 + cell * (c + 0.5) + (r % 2 ? cell * 0.25 : 0), y: Math.max(H * 0.24, top) + cell * 1.05 * (r + 0.5), d: Math.min(cell - 12, sz) };
+  }
+  function dlPlaceKept() {
+    document.querySelectorAll('.dl-kept').forEach(e => e.remove());
+    DL_KEEP.forEach((k, i) => { const q = dlSlot(i, k.d), e = document.createElement('div'); e.className = 'dl-kept'; e.style.cssText = 'left:' + q.x + 'px;top:' + q.y + 'px;width:' + q.d + 'px;height:' + q.d + 'px;--h:' + k.h + ';animation-delay:' + (-i * 0.37) + 's'; e.innerHTML = '<b>' + k.n + '</b>'; stage.firstChild.appendChild(e); });
+  }
+  function dlFloat(q, bigPx) {                              // udany balon odrywa się i odlatuje na swoje miejsce na górze
+    const src = document.querySelector('#dlB i'); if (!src) return;
+    const r = src.getBoundingClientRect(), S = stage.getBoundingClientRect(), hue = { C: 150, D: 340, E: 210, F: 50, G: 0, A: 230, H: 300 }[q.n] || 330;
+    const k = { n: q.n, d: q.long ? 74 : 44, h: hue }; DL_KEEP.push(k);
+    const slot = dlSlot(DL_KEEP.length - 1, k.d), e = document.createElement('div'); e.className = 'dl-kept flying';
+    e.style.cssText = 'left:' + (r.left - S.left + r.width / 2) + 'px;top:' + (r.top - S.top + r.height / 2) + 'px;width:' + r.width + 'px;height:' + r.height + 'px;--h:' + hue;
+    e.innerHTML = '<b>' + q.n + '</b>'; stage.firstChild.appendChild(e);
+    requestAnimationFrame(() => requestAnimationFrame(() => { e.style.left = slot.x + 'px'; e.style.top = slot.y + 'px'; e.style.width = slot.d + 'px'; e.style.height = slot.d + 'px'; }));
+    setTimeout(() => e.classList.remove('flying'), 1700);
+  }
   MG.add('dlugie', 'dlugie', {
     start(s) {
       const N = 10, seq = Array.from({ length: N }, (_, i) => ({ n: pick(G.notes), long: i % 3 === 1 ? true : Math.random() < 0.4 }));
       scene('dlugie-scene', '<div class="dl-row" id="dlR">' + seq.map((q, i) => '<div class="dl-card' + (q.long ? ' long' : '') + '" data-i="' + i + '">' + animal(q.n) + '<span class="dl-who"><i class="' + (q.long ? 'big' : 'small') + '"></i></span><b style="background:' + color(q.n) + '">' + q.n + '</b></div>').join('') + '</div>' +
         '<div class="dl-stage"><div class="dl-blower" id="dlA"></div><div class="dl-balloon" id="dlB"><span class="dl-mark hi"></span><span class="dl-mark lo"></span><i></i></div><div class="dl-splat" id="dlS"></div></div><div class="lab-msg" id="dlM"></div>');
       Object.assign(G, { kind: 'dlugie', seq, pos: 0, ok: 0, hold: null });
-      dlShow(G); MG.tools.loop(dlStep);
+      if (!s.cont) DL_KEEP = [];                          // „Graj dalej” zostawia zebrane balony
+      dlPlaceKept(); dlShow(G); MG.tools.loop(dlStep);
     },
     press(n, src) {
       const g = G; if (g.hold || g.lock || deaf(src)) return;
@@ -367,10 +405,10 @@ const SqLab = (() => {
     const g = G; g.hold = null; g.lock = true;            // krótka przerwa przed następną kartą
     const card = document.querySelectorAll('.dl-card')[g.pos]; card.classList.add(ok ? 'ok' : 'bad');
     const q = g.seq[g.pos], A = $('#dlA');
-    if (ok) { g.ok++; SqAudio.pop(); if (A) A.innerHTML = animal(q.n, 'skacze'); } else { SqAudio.oops(); if (how === 'burst') SqAudio.pop(); }
+    if (ok) { g.ok++; SqAudio.pop(); if (A) A.innerHTML = animal(q.n, 'skacze'); dlFloat(q); } else { SqAudio.oops(); if (how === 'burst') SqAudio.pop(); }
     if (how === 'burst') { $('#dlS').classList.add('on'); if (A) A.innerHTML = animal(q.n, 'ups'); }      // pękł: guma na buzi
     $('#dlM').textContent = text; g.pos++;
-    const b = $('#dlB'); b.classList.remove('inzone'); b.classList.add(how === 'burst' ? 'burst' : how === 'small' ? 'shrink' : 'popok');
+    const b = $('#dlB'); b.classList.remove('inzone'); b.classList.add(how === 'burst' ? 'burst' : how === 'small' ? 'shrink' : 'gone');
     if (g.pos >= g.seq.length) { score('🫧 <b>' + g.ok + '</b> / ' + g.seq.length); prog(1); later(g, 1200, () => finish(g.ok / g.seq.length, 'Balony w sam raz: <b>' + g.ok + '</b> z ' + g.seq.length)); }
     else later(g, how === 'burst' ? 1500 : 1000, () => dlShow(g));
   }
@@ -412,10 +450,10 @@ const SqLab = (() => {
     const el = who === 'cloud' ? $('#bzC') : document.querySelector('.bz-ani[data-n="' + who + '"]');
     const plan = say(text, who === 'cloud' ? CLOUD_VOICE : ch(who), { max: 34 });
     const head = who === 'cloud' ? '<i class="cl" style="background:#4b5563">⛈️</i> ' : '<i class="cl" style="background:' + color(who) + '">' + who + '</i> ';
-    const b = bubble(el, '<span class="ch-say">' + head + '<span class="tx">' + text + '</span></span>', plan.ms + 1400, { tag: 'bz', replace: true });
+    const b = bubble(el, '<span class="ch-say">' + head + '<span class="tx">' + text + '</span></span>', plan.ms + 2600, { tag: 'bz', replace: true });
     writeOut(b.querySelector('.tx'), plan);
     if (extra) extra();
-    return new Promise(r => later(g, plan.ms + 700, r));
+    return new Promise(r => later(g, plan.ms + 1900, r));   // chwila na przeczytanie
   }
   function bzPose(n, pose) { const a = document.querySelector('.bz-ani[data-n="' + n + '"]'); if (a) a.innerHTML = animal(n, pose); }
   async function bzIntro(g) {
