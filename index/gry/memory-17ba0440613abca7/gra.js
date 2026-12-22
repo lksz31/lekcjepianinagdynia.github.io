@@ -162,7 +162,7 @@ let narysowana=null, znanych=0, kafle=[], bylyOtwarte=[];
 function rysuj(){
   if($('gra').hidden)ekran('gra');
   $('gra').dataset.tryb=G.tryb;
-  $('gra').dataset.popup=G.zeSwiata&&G.tryb!=='swiat'?'1':'';$('popupTytul').textContent=TRYBY[G.tryb];
+  $('gra').dataset.popup=G.zeSwiata&&G.tryb!=='swiat'?'1':'';$('popupTytul').textContent=TRYBY[G.tryb];$('pokazPanel').textContent=G.tryb==='swiat'?'Ustawienia':'Zmień grę';
   for(const t in GRY)if(t!==G.tryb)GRY[t].stop();
   $('doSwiata').hidden=!G.zeSwiata;
   if(G.tryb!=='memory')return GRY[G.tryb].rysuj();
@@ -782,12 +782,12 @@ for(const id of ['kol','wie']){
 }
 function opisRozmiaru(){
   const n=ust.kol*ust.wie,par=parNa(ust.kol,ust.wie),bieg=ust.tryb==='bieg'||ust.tryb==='quiz',brak=zaMalo(ust.poziomy,ileTrzeba(ust));
-  $('polaMemory').hidden=ust.tryb!=='memory'||!!zaproszenie;$('polaBieg').hidden=!bieg||!!zaproszenie;
+  $('polaMemory').hidden=ust.tryb!=='memory'||!!zaproszenie;$('potworyPole').hidden=ust.tryb!=='swiat'||!!zaproszenie;$('polaBieg').hidden=!bieg||!!zaproszenie;
   $('wstep').textContent={
     memory:'Najpierw poznaj słowa, potem znajdź pary: słowo po polsku i to samo po hiszpańsku. Telewizor w studiu objaśni każdą parę.',
     bieg:'Widzisz hiszpańskie słowo i 5 polskich tłumaczeń. Doprowadź swoją postać na dobre pole, zanim skończy się czas.',
     quiz:'Fiszka i cztery odpowiedzi. Kto szybciej wybierze dobrą, dostaje więcej punktów. Solo grasz z botem Luisem.',
-    karty:'Pojedynek na karty ze słów zdobytych w otwartym świecie, do dwóch wygranych rund. Trudniejsze słowo to silniejsza karta, ale musisz znać jego tłumaczenie.',
+    karty:'Pojedynek na karty ze słów zdobytych w otwartym świecie, do dwóch wygranych rund. Trudniejsze słowo to silniejsza karta, ale musisz znać jego tłumaczenie. Rząd wybierasz sam: atak, łucznicy albo obrona.',
     swiat:'Chodź po świecie, fotografuj rzeczy, pomagaj mieszkańcom i zdobywaj słowa. Nowe słowa dają poziomy i moce. Postęp zapisuje się na tym urządzeniu.'
   }[ust.tryb];
   $('rozmiarOpis').textContent=brak||`Kafelki: ${par*2}, pary: ${par}.`+(n%2?' Środkowe pole jest puste.':'')+(ust.kol>5?' Na telefonie szeroką planszę przesuwa się palcem.':'');
@@ -833,6 +833,11 @@ $('naukaStart').onclick=()=>rola==='gosc'?Siec.wyslij({t:'start'}):nacisnijStart
 $('tv').onclick=e=>{if(!e.target.closest('.mow'))Studio.powieksz()};
 $('doSwiata').onclick=()=>rola==='gosc'?Siec.wyslij({t:'doSwiata'}):wrocDoSwiata();
 $('jeszcze').onclick=()=>wyslijPropozycje(G.poziomy,G.tryb);
+const Muzyka=window.stworzMuzyke({trwale,gram:()=>!$('gra').hidden,noc:()=>!!G&&G.tryb==='swiat'&&Swiat.ciemno()});
+$('muzyka').setAttribute('aria-pressed',Muzyka.wlaczona());
+$('muzyka').onclick=()=>$('muzyka').setAttribute('aria-pressed',Muzyka.przelacz());
+$('potwory').checked=ust.potwory!==false;
+for(const id of ['potwory','potworyGra'])$(id).onchange=e=>{ust.potwory=$('potwory').checked=$('potworyGra').checked=e.target.checked;trwale('ust',ust);if(G&&G.tryb==='swiat')Swiat.potwory(ust.potwory)};
 $('dzwiek').setAttribute('aria-pressed',Dzwiek.wlaczony());
 $('dzwiek').onclick=()=>$('dzwiek').setAttribute('aria-pressed',Dzwiek.przelacz());
 $('pokazPanel').onclick=()=>{$('arkusz').hidden=true;panel(!$('panel').classList.contains('otwarty'))};
