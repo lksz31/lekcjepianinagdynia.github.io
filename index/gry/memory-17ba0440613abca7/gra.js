@@ -5,7 +5,7 @@
 const $=id=>document.getElementById(id);
 const POZIOMY=Object.keys(window.SLOWKA), MAKS=15;
 const PREFIKS='memo-espl-17ba04-', ZNAKI='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
-const PODGLAD=1900, CISZA=12000;
+const PODGLAD=1900, CISZA=30000;
 
 const pamiec=(sklad,k,v)=>{try{
   if(v===undefined)return JSON.parse(sklad.getItem('memoes-'+k));
@@ -608,7 +608,8 @@ if(document.fonts){document.fonts.ready.then(uloz);document.fonts.addEventListen
 
 /* ---------- łączność ---------- */
 const Siec=(function(){
-  let peer=null,conn=null,ostatnio=0,proba=0,straz=0,otwarty=false,zatrzask=0;
+  const karta=String(Math.random()),PORCJA=4000; // PeerJS odrzuca wiadomości ponad 16 kB, więc długie idą w kawałkach
+  let peer=null,conn=null,czekajace=null,ostatnio=0,proba=0,straz=0,otwarty=false,zatrzask=0;
   const jest=()=>!!(conn&&conn.open);
   function stworz(){
     if(peer){const p=peer;peer=null;p.destroy()}
@@ -620,8 +621,10 @@ const Siec=(function(){
       c.on('open',()=>{
         const ten=c.metadata&&c.metadata.kto;
         const obecny=conn&&conn.metadata&&conn.metadata.kto;
-        if(jest()&&ten!==obecny){c.send({t:'pelny'});setTimeout(()=>c.close(),500);return}
-        const stary=conn;przyjmij(c);if(stary&&stary!==c)stary.close();
+        // kto inny nie wchodzi, dopóki druga osoba daje znaki życia
+        if(jest()&&ten!==obecny&&Date.now()-ostatnio<8000){c.send({t:'pelny'});setTimeout(()=>c.close(),500);return}
+        const stary=conn;if(jest()&&(ten!==obecny||c.metadata.karta!==stary.metadata.karta))try{stary.send({t:'przejete'})}catch(e){}
+        przyjmij(c);if(stary&&stary!==c)setTimeout(()=>stary.close(),400);
       });
     });
     p.on('disconnected',()=>{if(p===peer)otwarty=false});
@@ -633,16 +636,19 @@ const Siec=(function(){
     });
   }
   function polacz(){
-    if(!peer||!otwarty||jest()||Date.now()-proba<9000)return;
-    proba=Date.now();
-    let kto=sesja('kto');if(!kto)sesja('kto',kto=String(losuj(4e9))+losuj(4e9));
-    const c=peer.connect(PREFIKS+kod,{reliable:true,serialization:'json',metadata:{kto}});
-    if(!c)return;
-    c.on('open',()=>{if(rola!=='gosc')return c.close();przyjmij(c);c.send({t:'czesc',slowa:mojeSlowa(),imie:ust.imie,postac:ust.postac,trudne:Object.keys(trwale('trudne')||{}).slice(0,80)})});
+    if(!peer||!otwarty||jest()||document.hidden||Date.now()-proba<12000)return;
+    proba=Date.now();if(czekajace){const c=czekajace;czekajace=null;c.close()}
+    // ten sam numer w każdej karcie przeglądarki, żeby po powrocie z innej aplikacji nie być „trzecią osobą”
+    let kto=trwale('kto');if(!kto)trwale('kto',kto=String(losuj(4e9))+losuj(4e9));
+    const c=peer.connect(PREFIKS+kod,{reliable:true,serialization:'json',metadata:{kto,karta}});
+    if(!c)return;czekajace=c;
+    c.on('open',()=>{if(rola!=='gosc'||c!==czekajace)return c.close();czekajace=null;przyjmij(c);c.send({t:'czesc',slowa:mojeSlowa(),imie:ust.imie,postac:ust.postac,trudne:Object.keys(trwale('trudne')||{}).slice(0,80)})});
   }
   function przyjmij(c){
-    conn=c;ostatnio=Date.now();
-    c.on('data',d=>{if(c!==conn||!d||typeof d!=='object')return;ostatnio=Date.now();odbierz(d)});
+    conn=c;ostatnio=Date.now();let calosc='';
+    c.on('data',d=>{if(c!==conn||!d||typeof d!=='object')return;ostatnio=Date.now();
+      if(d.t==='kaw'){calosc=(d.i?calosc:'')+d.s;if(!d.o||calosc.length>2e6)return;try{d=JSON.parse(calosc)}catch(e){return}finally{calosc=''}}
+      odbierz(d)});
     c.on('close',()=>{if(c===conn){conn=null;proba=0;pokazLacze()}});
     c.on('error',()=>{});
     pokazLacze();
@@ -672,7 +678,8 @@ const Siec=(function(){
       else if(d.t==='poz')Bieg.poz(d);
       else if(d.t==='sw')Swiat.odbierz(d);
       else if(d.t==='reakcja')dymek(d.r,0);
-      else if(d.t==='pelny'){wyjdz();blad('W tym pokoju grają już dwie osoby.')}
+      else if(d.t==='pelny'){const c=conn;conn=null;c.close();stan('W tym pokoju grają już dwie osoby. Próbuję dalej…');pokazLacze()}
+      else if(d.t==='przejete'){wyjdz();blad('Gra jest teraz otwarta w innej karcie albo na innym urządzeniu.')}
       else if(d.t==='koniec'){wyjdz();blad('Druga osoba zakończyła grę.')}
     }
   }
@@ -691,15 +698,21 @@ const Siec=(function(){
     }
     else {zatrzask=Date.now();if(rola==='gosc')polacz()}
   }
-  function wyslij(d){if(jest())try{conn.send(d)}catch(e){}}
+  function wyslij(d){
+    if(!jest())return;
+    try{
+      const s=JSON.stringify(d);if(s.length<=PORCJA)return conn.send(d);
+      for(let i=0;i<s.length;i+=PORCJA)conn.send({t:'kaw',i,o:i+PORCJA>=s.length,s:s.slice(i,i+PORCJA)});
+    }catch(e){}
+  }
   function start(){stop();stworz();straz=setInterval(pilnuj,3000)}
   function stop(){
     clearInterval(straz);
-    const p=peer,c=conn;peer=conn=null;proba=0;
+    const p=peer,c=conn;peer=conn=czekajace=null;proba=0;
     if(c&&c.open)try{c.send({t:'koniec'})}catch(e){}
     if(p)setTimeout(()=>p.destroy(),c?300:0);
   }
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden){ostatnio=Math.max(ostatnio,Date.now()-CISZA+4000);pilnuj()}});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){ostatnio=Math.max(ostatnio,Date.now()-CISZA+10000);pilnuj()}});
   return {jest,wyslij,start,stop};
 })();
 function stan(t){$('pokojStan').textContent=t}
