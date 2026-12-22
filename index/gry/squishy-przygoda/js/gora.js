@@ -205,11 +205,13 @@ if (R) {
       const mat = withLife(new THREE.MeshLambertMaterial({ map: tex, transparent: true, vertexColors: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -12, polygonOffsetUnits: -12 }), 3); mat.userData.cap = true;
       [-1, 0, 1].forEach(k => { const m = new THREE.Mesh(g, mat); m.position.x = k * W; m.renderOrder = 12; walls.add(m); });
       // jeśli jest okrągły obrazek całego szczytu z góry (szczyt-kolo.webp), kładziemy go raz na całą kopułę: środek = wierzchołek, brzeg = dół czapy
-      L.load(A + 'pano/szczyt-kolo.webp', t2 => {
+      L.load(A + 'pano/szczyt-kolo.webp?v=2', t2 => {
         t2.colorSpace = THREE.SRGBColorSpace; t2.anisotropy = 8;
         let sMax = 0; for (let i = 1; i < polar.length; i += 2) sMax = Math.max(sMax, polar[i]);
         for (let i = 0; i < p.count; i++) { const th = polar[2 * i], q = polar[2 * i + 1] / sMax * 0.49; uv.setXY(i, 0.5 + q * Math.sin(th), 0.5 + q * Math.cos(th)); }
-        uv.needsUpdate = true; mat.map = t2; mat.needsUpdate = true;
+        uv.needsUpdate = true; mat.map = t2; mat.needsUpdate = true; sumMat = mat; sumTex.sucha = t2;
+        // po finale: ten sam szczyt, ale kupa głazów rozbita i koryto z wodą
+        L.load(A + 'pano/szczyt-kolo-woda.webp?v=1', t3 => { t3.colorSpace = THREE.SRGBColorSpace; t3.anisotropy = 8; sumTex.woda = t3; }, undefined, () => {});
       }, undefined, () => {});
     }
     { const t = L.load(A + 'pano/p4b.webp'); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.repeat.set(3, 0.6);
@@ -366,7 +368,7 @@ if (R) {
   const NPC = {   // a: proporcje klatki, h: wysokość, st: stoi, wk: klatki chodu, eat: jedzenie, rest/alert/hop/leap/flap: zachowania
     owca:   { a: 1.345, h: 0.6,  st: 0, wk: [1, 0], eat: [2, 2, 3], sp: 0.22 },
     krowa:  { a: 1.49,  h: 0.92, st: 0, wk: [1, 0], eat: [2], rest: 3, sp: 0.16 },
-    koza:   { a: 0.99,  h: 0.62, st: 1, wk: [1], eat: [3], leap: 2, sp: 0.3 },
+    koza:   { a: 0.99,  h: 0.62, st: 1, wk: [1, 2], eat: [3], leap: 2, sp: 0.3 },
     ges:    { a: 1.06,  h: 0.46, st: 0, wk: [1, 0], eat: [2], flap: 3, sp: 0.2, alt: 'ges2' },
     krolik: { a: 1.225, h: 0.34, st: 0, hop: [1, 2], eat: [3], sp: 0.55 },
     lis:    { a: 1.48,  h: 0.5,  st: 0, wk: [1, 0], eat: [2], rest: 3, sp: 0.4 },
@@ -375,23 +377,27 @@ if (R) {
     los:    { a: 1.22,  h: 1.25, st: 0, wk: [1, 0], eat: [2], alert: 3, sp: 0.2 },
   };
   // gdzie kto mieszka: [gatunek, ile grup, wielkość grupy od–do]
+  // gdzie kto mieszka: [gatunek, ile stad, wielkość stada od–do]; duże stada owiec (~20), krów (~15) i saren (~7), reszta w małych grupkach
   const HABITAT = {
-    B:    [['owca', 2, 3, 4], ['krowa', 1, 2, 2], ['ges', 1, 3, 4], ['krolik', 2, 1, 2]],
-    'Ł0': [['owca', 1, 3, 4], ['ges', 1, 2, 3], ['krolik', 1, 1, 2], ['krowa', 1, 1, 1]],
-    P1:   [['owca', 1, 3, 3], ['koza', 2, 1, 2], ['krolik', 2, 1, 1], ['lis', 1, 1, 1], ['sarna', 1, 1, 2]],
-    'Ł1': [['sarna', 1, 2, 2], ['jelen', 1, 1, 1], ['lis', 1, 1, 1]],
-    P2:   [['jelen', 2, 1, 1], ['sarna', 1, 1, 2], ['los', 1, 1, 1], ['lis', 1, 1, 1], ['krolik', 1, 1, 1]],
-    P3:   [['koza', 3, 1, 2]],
+    B:    [['owca', 1, 18, 22], ['krowa', 1, 13, 16], ['ges', 1, 4, 6], ['krolik', 2, 1, 2], ['owca', 1, 1, 1]],
+    'Ł0': [['owca', 1, 17, 21], ['ges', 1, 3, 5], ['krolik', 1, 1, 2], ['krowa', 1, 1, 1]],
+    P1:   [['krowa', 1, 13, 15], ['koza', 1, 3, 5], ['krolik', 2, 1, 1], ['lis', 1, 1, 1], ['owca', 1, 1, 1]],
+    'Ł1': [['sarna', 1, 6, 8], ['jelen', 1, 1, 1], ['lis', 1, 1, 1]],
+    P2:   [['sarna', 1, 6, 8], ['jelen', 1, 2, 3], ['los', 1, 1, 1], ['lis', 1, 1, 1], ['krolik', 1, 1, 1], ['sarna', 1, 1, 1]],
+    P3:   [['koza', 2, 2, 4]],
   };
   const critters = [], crTex = {};
   const crLoad = k => crTex[k] || (crTex[k] = new Promise(r => L.load(A + 'spr/npc-' + k + '.webp?v=1', t => { t.colorSpace = THREE.SRGBColorSpace; r(t); }, undefined, () => r(null))));
   function critterPlace(inT) {
     Object.entries(HABITAT).forEach(([tier, list]) => list.forEach(([kind, groups, g0, g1]) => {
-      for (let gi = 0; gi < groups; gi++) for (let tries = 0; tries < 40; tries++) {
+      for (let gi = 0; gi < groups; gi++) for (let tries = 0; tries < 160; tries++) {
         const yy = inT(tier), x = rnd(0, W);
-        if (nearPath(x, yy) || critters.some(c => Math.abs(wrapTo(x, c.hx) - c.hx) < 4 && Math.abs(c.hy - yy) < 1.5)) continue;
-        const n = g0 + Math.floor(Math.random() * (g1 - g0 + 1));
-        for (let k = 0; k < n; k++) { const cx = x + (k ? rnd(-1.3, 1.3) : 0), cy = yy + (k ? rnd(-0.3, 0.3) : 0); if (k && nearPath(cx, cy)) continue;
+        if (nearPath(x, yy) || blockedAt(x, yy, 0.3) || critters.some(c => Math.abs(wrapTo(x, c.hx) - c.hx) < 4 && Math.abs(c.hy - yy) < 1.5)) continue;
+        const n = g0 + Math.floor(Math.random() * (g1 - g0 + 1)), rx = 0.9 + 0.55 * Math.sqrt(n), ry = 0.3 + 0.12 * Math.sqrt(n);   // stado rozłożone na łące
+        for (let k = 0; k < n; k++) { let cx = x, cy = yy, ok = !k;
+          for (let t = 0; k && t < 10 && !ok; t++) { const a = Math.random() * TAU, d = Math.sqrt(Math.random()); cx = x + Math.cos(a) * rx * d; cy = yy + Math.sin(a) * ry * d;
+            ok = !nearPath(cx, cy) && !blockedAt(cx, cy, 0.22) && !critters.some(c => c.kind === kind && Math.abs(c.hx - cx) < 0.35 && Math.abs(c.hy - cy) < 0.12); }
+          if (!ok) continue;
           const C = NPC[kind], sheet = C.alt && Math.random() < 0.5 ? C.alt : kind;
           critters.push({ kind, sheet, C, hx: cx, hy: cy, x: cx, y: cy, ci: CH_OF[tier], h: C.h * rnd(0.9, 1.08), face: Math.random() < 0.5 ? 1 : -1, ph: rnd(0, 6.3),
             m: null, st: 'eat', until: 0, t0: 0, vx: 0 }); }
@@ -401,12 +407,15 @@ if (R) {
   }
   function crNext(c, now) {                                 // następne zachowanie
     const C = c.C, r = Math.random(); c.t0 = now; c.vx = 0;
-    if (r < 0.38) { c.st = 'eat'; c.until = now + rnd(2500, 6000); }
+    if (c.turnTo) { /* dokończ obrót: od razu idzie w nową stronę */ }
+    else if (r < 0.38) { c.st = 'eat'; c.until = now + rnd(2500, 6000); }
     else if (r < 0.6) { c.st = 'stand'; c.until = now + rnd(1500, 3500); }
-    else if (r < 0.88) {                                    // spacer, ale niedaleko od domu
-      const off = wrapTo(c.x, c.hx) - c.hx, dir = Math.abs(off) > 1.8 ? -Math.sign(off) : (Math.random() < 0.5 ? -1 : 1);
-      c.st = C.hop ? 'hop' : 'walk'; c.face = dir; c.vx = dir * C.sp; c.until = now + rnd(1500, 3500);
-    } else if (C.rest !== undefined) { c.st = 'rest'; c.until = now + rnd(3500, 7000); }
+    if (c.turnTo || (r >= 0.6 && r < 0.88)) {               // spacer, ale niedaleko od domu
+      const off = wrapTo(c.x, c.hx) - c.hx, dir = c.turnTo || (Math.abs(off) > 2.4 ? -Math.sign(off) : (Math.random() < 0.65 ? c.face : -c.face));
+      if (dir !== c.face) { c.st = 'stand'; c.face = dir; c.turnTo = dir; c.until = now + rnd(350, 600); return; }   // najpierw się odwraca, potem idzie (nigdy tyłem)
+      c.turnTo = 0; c.st = C.hop ? 'hop' : 'walk'; c.vx = dir * C.sp; c.until = now + rnd(1500, 3500);
+    } else if (r < 0.6) { /* jedzenie / stanie — ustawione wyżej */ }
+    else if (C.rest !== undefined) { c.st = 'rest'; c.until = now + rnd(3500, 7000); }
     else if (C.leap !== undefined) { const dir = Math.abs(wrapTo(c.x, c.hx) - c.hx) > 1.5 ? -Math.sign(wrapTo(c.x, c.hx) - c.hx) : c.face; c.face = dir; c.st = 'leap'; c.vx = dir * C.sp * 3; c.until = now + 650; }
     else if (C.flap !== undefined) { c.st = 'flap'; c.until = now + 900; }
     else if (C.alert !== undefined) { c.st = 'alert'; c.until = now + rnd(1800, 3200); }
@@ -425,16 +434,20 @@ if (R) {
       if (now > c.until) crNext(c, now);
       const C = c.C, k = now - c.t0; let f = C.st, lift = 0;
       if (c.st === 'eat') f = C.eat[Math.floor(k / 700 + c.ph) % C.eat.length];
-      else if (c.st === 'walk') f = C.wk[Math.floor(k / 260) % C.wk.length];
+      else if (c.st === 'walk') f = C.wk[Math.floor(k / 170) % C.wk.length];   // szybsze przebieranie nogami
       else if (c.st === 'hop') { const u = (k % 520) / 520; f = u < 0.6 ? C.hop[0] : C.hop[1]; lift = Math.sin(Math.min(1, u / 0.6) * Math.PI) * 0.12; }
       else if (c.st === 'leap') { const u = Math.min(1, k / 650); f = C.leap; lift = Math.sin(u * Math.PI) * 0.35; }
       else if (c.st === 'flap') { f = C.flap; lift = Math.sin(Math.min(1, k / 900) * Math.PI) * 0.08; }
       else if (c.st === 'rest') f = C.rest;
       else if (c.st === 'alert') f = C.alert;
-      if (c.vx && !(c.st === 'hop' && lift <= 0.001)) c.x += c.vx * dt;
+      if (c.vx && !(c.st === 'hop' && lift <= 0.001)) {
+        const nx = c.x + c.vx * dt, ahead = nx + Math.sign(c.vx) * c.h * C.a * 0.5;
+        if (blockedAt(ahead, c.y, 0.12) || nearPath(ahead, c.y)) { c.vx = 0; c.st = 'stand'; c.until = now + rnd(500, 900); c.turnTo = -c.face; c.face = -c.face; }   // przed drzewem / skałą / ścieżką zawraca
+        else c.x = nx;
+      }
       const bob = c.st === 'walk' ? Math.abs(Math.sin(k / 130)) * 0.015 : 0, life = lifeU[c.ci] ? lifeU[c.ci].value : 1;
-      c.m.material.map.offset.x = f / 4;
-      c.m.scale.set(c.h * C.a * c.face, c.h, 1);
+      const tm = c.m.material.map; tm.repeat.x = c.face > 0 ? 0.25 : -0.25; tm.offset.x = c.face > 0 ? f / 4 : (f + 1) / 4;   // w lewo: lustrzane odbicie tekstury (ujemna skala sprite'a nie odwraca)
+      c.m.scale.set(c.h * C.a, c.h, 1);
       const x = camX + wrapTo(c.x, camX) - camX;
       c.m.position.set(x, c.y + lift + bob, zOf(x, c.y) + 0.22);
       c.m.material.color.setScalar(0.86 + 0.14 * Math.min(1, life));
@@ -613,14 +626,15 @@ if (R) {
     }
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapT = THREE.RepeatWrapping; return t;
   }
+  let sumMat = null; const sumTex = {};                 // kopuła szczytu: obrazek z całą kupą głazów / po rozbiciu (z wodą)
   const river = { water: null, colors: null, fill: 0, want: 0, steam: [], jam: null, n: 0 };
   function riverBuild() {
-    const y0 = JAM_Y - 0.15, y1 = PY0 - 3, N = 360, SX = 12, Wd = 1.6;
-    Object.assign(river, { y0, y1, Wd, SX });
+    const y0 = JAM_Y - 0.15, y1 = PY0 - 3, N = 360, SX = 12, Wd = 1.6, XO = -W * Math.floor(riverX(y0) / W);   // XO: przesunięcie do zakresu 0..W (kopie co okrążenie)
+    Object.assign(river, { y0, y1, Wd, SX, XO });
     const mk = (tex, lift, op) => {
       const g = new THREE.PlaneGeometry(1, 1, SX, N), p = g.attributes.position, uv = g.attributes.uv, col = [];
       for (let i = 0; i < p.count; i++) {
-        const u = p.getX(i) + 0.5, t = 0.5 - p.getY(i), y = y0 + (y1 - y0) * t, xc = riverX(y);
+        const u = p.getX(i) + 0.5, t = 0.5 - p.getY(i), y = y0 + (y1 - y0) * t, xc = riverX(y) + XO;
         const dx = riverX(y + 0.05) - riverX(y - 0.05), k = 1 / Math.hypot(dx / 0.1, 1);       // szerokość prostopadle do koryta
         const w = Wd * (0.75 + 0.35 * Math.min(1, t * 6)), x = xc + (u - 0.5) * w * k;
         p.setXYZ(i, x, y, zOf(x, y) + lift);
@@ -660,14 +674,26 @@ if (R) {
   }
   /* koryto jest wcięte w zbocze: tam, gdzie na panoramie są korony drzew albo większe skały, rzeka chowa się pod nimi
      (maska przezroczystości liczona z pikseli panoram, wzdłuż i w poprzek koryta) */
-  function riverCovered(x, yy) {
+  // czy w tym miejscu panoramy jest drzewo albo skała (zwierzęta i kwiatki stoją tylko na trawie / ziemi)
+  function grassAt(x, yy) {                        // tylko trawa (zielono-żółta, nie ciemna korona drzewa): nie skała, dach, ścieżka ani woda
+    const T = TIERS.find(t => yy >= t.y0 && yy < t.y0 + t.h); if (!T || !T.pix) return true;
+    const P = T.pix, H = T.h + P.ov, u = (((x % W) + W) % W) / W, v = (T.y0 + T.h - yy) / H; if (v < 0 || v >= 1) return true;
+    const i = (Math.floor(v * P.h) * P.w + Math.floor(u * P.w)) * 4, r = P.d[i], g = P.d[i + 1], b = P.d[i + 2];
+    const m = (r + g + b) / 3;
+    return g > b + 12 && g >= r - 12 && m >= 80 && m <= 205;
+  }
+  function blockedAt(x, yy, rr = 0.18) {
+    for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) { const px = x + a * rr, py = yy + b * rr; if (riverCovered(px, py, true) || !grassAt(px, py)) return true; }
+    return false;
+  }
+  function riverCovered(x, yy, rock) {
     const T = TIERS.find(t => yy >= t.y0 && yy < t.y0 + t.h); if (!T || !T.pix) return 0;
     const P = T.pix, H = T.h + P.ov, u = (((x % W) + W) % W) / W, v = (T.y0 + T.h - yy) / H; if (v < 0 || v >= 1) return 0;
     const i = (Math.floor(v * P.h) * P.w + Math.floor(u * P.w)) * 4, r = P.d[i], g = P.d[i + 1], b = P.d[i + 2]; if (P.d[i + 3] < 128) return 0;
     const m = (r + g + b) / 3, sat = Math.max(r, g, b) - Math.min(r, g, b);
     if ((g > r + 5 && m < 128) || (g >= r && m < 98)) return 1;            // korony drzew
     if (m < 52) return 1;                                                  // cień pod drzewem / szczelina
-    if (sat < 22 && m >= 60 && m <= 175) return 1;                         // szara skała
+    if (rock && sat < 22 && m >= 60 && m <= 190) return 1;                 // szara skała (dla zwierząt i kwiatków)
     return 0;
   }
   function riverMask() {                          // przezroczystość w wierzchołkach koryta: 0 pod drzewem/skałą, 1 na otwartym zboczu
@@ -695,6 +721,7 @@ if (R) {
     }
     if (pixReady && !river.masked) riverMask();
     river.want = finaleSeen ? 1 : 0;
+    if (sumMat) { const want = finaleSeen ? sumTex.woda : sumTex.sucha; if (want && sumMat.map !== want) { sumMat.map = want; sumMat.needsUpdate = true; } }
     river.fill += (river.want - river.fill) * Math.min(1, dt * 0.25) + (river.want > river.fill ? dt * 0.02 : 0);   // woda spływa w dół kilka sekund
     river.fill = Math.max(0, Math.min(1, river.fill));
     river.tex.offset.y -= dt * 0.55;                          // nurt
@@ -937,12 +964,15 @@ if (R) {
     // jedyne dodatkowe rośliny: kępki dzwonków na łące — więdną i prostują się razem z postępem
     // kwiatki z arkusza (9 rodzajów, świeże i zwiędnięte) — każde piętro ma swoje
     const KIND = { B: [0, 1, 3, 5, 7], 'Ł0': [0, 1, 3, 5, 7], P1: [0, 1, 3, 5, 7, 6], 'Ł1': [2, 4, 0, 7], P2: [2, 4, 0, 7, 1], P3: [8, 6, 2, 7] };
-    const clump = (tier, cnt) => { for (let i = 0, tries = 0; i < cnt && tries < cnt * 6; tries++) { const yy = inT(tier), x = rnd(0, W);
-      if (nearPath(x, yy)) continue; i++;
+    const flowerAt = (k, x, yy, h, ci) => { if (!blockedAt(x, yy, 0.12)) flower(k, x, yy, h, ci); };   // nie na kamieniach i nie na drzewach
+    const clump = (tier, cnt) => { for (let i = 0, tries = 0; i < cnt && tries < cnt * 20; tries++) { const yy = inT(tier), x = rnd(0, W);
+      if (nearPath(x, yy) || blockedAt(x, yy)) continue; i++;
       const kinds = KIND[tier], k0 = kinds[Math.floor(Math.random() * kinds.length)];
-      for (let j = 0, nj = 2 + Math.floor(Math.random() * 3); j < nj; j++) flower(Math.random() < 0.8 ? k0 : kinds[Math.floor(Math.random() * kinds.length)], x + rnd(-1.1, 1.1), yy + rnd(-0.35, 0.35), rnd(0.5, 0.72), CH_OF[tier]); } };
-    clump('P1', 100); clump('B', 36); clump('Ł0', 32); clump('Ł1', 24); clump('P2', 34); clump('P3', 36);
-    critterPlace(inT);   // zwierzęta-NPC (bohaterowie z nutami nie stoją na mapie)
+      for (let j = 0, nj = 2 + Math.floor(Math.random() * 3); j < nj; j++) flowerAt(Math.random() < 0.8 ? k0 : kinds[Math.floor(Math.random() * kinds.length)], x + rnd(-1.1, 1.1), yy + rnd(-0.35, 0.35), rnd(0.5, 0.72), CH_OF[tier]); } };
+    const life = () => { if (!pixReady) { setTimeout(life, 250); return; }      // czekamy na piksele panoram (żeby wiedzieć, gdzie są drzewa i skały)
+      clump('P1', 100); clump('B', 36); clump('Ł0', 32); clump('Ł1', 24); clump('P2', 34); clump('P3', 36);
+      critterPlace(inT); };
+    life();   // zwierzęta-NPC (bohaterowie z nutami nie stoją na mapie)
     storyObjects();
   }
 
@@ -1315,7 +1345,7 @@ if (R) {
       const w = new THREE.Vector3().setFromMatrixPosition(kib.matrixWorld), v = bendJS(w.x, w.y, w.z).project(cam), r = cv.getBoundingClientRect();
       return { x: r.left + (v.x + 1) / 2 * r.width, y: r.top + (1 - v.y) / 2 * r.height - 40 };
     },
-    debug: { pan: u => { autoPan = false; camU = u; vel = 0; }, twinInfo: () => { if (!twin) return null; const v = twin.position.clone().project(cam); return { vis: twin.visible, sx: v.x, sy: v.y, sc: twin.scale.x }; }, flock: () => flock.map(g => ({ mode: g.mode, x: g.x, y: g.y })), critters: () => critters.map(c => ({ n: c.kind, x: c.x, y: c.y, st: c.st, on: !!(c.m && c.m.visible) })), twin: o => Object.assign(TWIN_P, o), project: (x, y) => { const r = cv.getBoundingClientRect(), v = bendJS(wrapTo(x, camX), y, zOf(wrapTo(x, camX), y)).project(cam); return [r.left + (v.x + 1) / 2 * r.width, r.top + (1 - v.y) / 2 * r.height]; }, jamXY: () => [JAM_X, JAM_Y, SPRING.x, SPRING.y], walk: (x, y) => walk(x, y), tiers: () => TIERS, FADE, marks: () => marks.length, lifts: () => lifts.map(l => l.i), cloud: () => ({ ...CLOUD, mk: marks.slice(6, 9).map(m => [m.userData.x.toFixed(1), m.userData.yy.toFixed(1)]) }),
+    debug: { pan: u => { autoPan = false; camU = u; vel = 0; }, riverInfo: () => { const b = walls.children.filter(m => m.userData.river && !m.userData.water); const mk = b[0] && b[0].userData.mask; let s = 0; if (mk) mk.forEach(v => s += v); return { beds: b.length, vis: b.map(m => m.visible), maskAvg: mk ? s / mk.length : null, y0: river.y0, y1: river.y1, x: riverX((river.y0 + river.y1) / 2), fill: river.fill, map: !!(b[0] && b[0].material.map && b[0].material.map.image) }; }, riverHere: () => { const x = camX + wrapTo(riverX(camY), camX) - camX, v = new THREE.Vector3(x, camY, zOf(x, camY)).project(cam); return [v.x, v.y, camX, camY]; }, riverTint: c => { walls.children.filter(m => m.userData.river && !m.userData.water).forEach(m => { m.material.map = null; m.material.color.set(c); m.material.vertexColors = false; m.material.needsUpdate = true; }); }, riverPt: t => { const y = river.y0 + (river.y1 - river.y0) * t; return [riverX(y), y]; }, twinInfo: () => { if (!twin) return null; const v = twin.position.clone().project(cam); return { vis: twin.visible, sx: v.x, sy: v.y, sc: twin.scale.x }; }, flock: () => flock.map(g => ({ mode: g.mode, x: g.x, y: g.y })), critters: () => critters.map(c => ({ n: c.kind, x: c.x, y: c.y, st: c.st, on: !!(c.m && c.m.visible) })), twin: o => Object.assign(TWIN_P, o), project: (x, y) => { const r = cv.getBoundingClientRect(), v = bendJS(wrapTo(x, camX), y, zOf(wrapTo(x, camX), y)).project(cam); return [r.left + (v.x + 1) / 2 * r.width, r.top + (1 - v.y) / 2 * r.height]; }, jamXY: () => [JAM_X, JAM_Y, SPRING.x, SPRING.y], walk: (x, y) => walk(x, y), tiers: () => TIERS, FADE, marks: () => marks.length, lifts: () => lifts.map(l => l.i), cloud: () => ({ ...CLOUD, mk: marks.slice(6, 9).map(m => [m.userData.x.toFixed(1), m.userData.yy.toFixed(1)]) }),
       routeImg(ci, tn) {                                 // podgląd trasy na płaskiej panoramie piętra (do sprawdzania)
         const T = TIERS.find(t => t.name === tn), P = T.pix, H = T.h + P.ov, c = document.createElement('canvas'); c.width = P.w; c.height = P.h;
         const x = c.getContext('2d'), im = x.createImageData(P.w, P.h); im.data.set(P.d); x.putImageData(im, 0, 0);
