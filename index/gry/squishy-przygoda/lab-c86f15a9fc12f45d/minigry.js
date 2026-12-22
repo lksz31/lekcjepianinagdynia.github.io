@@ -1303,7 +1303,7 @@ const MG = (() => {
     { const t = new Image(); t.onload = () => { const S = $('#finS'); if (S) S.classList.add('has-fount'); }; t.src = 'ui/final/fontanna.webp'; }
     finWaterInit();
     [1, 2, 3].forEach(i => { const t = new Image(); t.src = 'ui/final/zator-' + i + '.webp'; });   // wczytane z góry — podmiana bez mrugnięcia
-    qa('#finA .fin-ani').forEach(a => a.addEventListener('pointerdown', e => { e.preventDefault(); if (G.playing) finalePress(a.dataset.n, 'tap'); }));
+    qa('#finA .fin-ani').forEach(a => a.addEventListener('pointerdown', e => { e.preventDefault(); if (G.playing || G.waitKey) finalePress(a.dataset.n, 'tap'); }));
     $('#finSkip').onclick = () => { G.skip = true; $('#finSkip').hidden = true; qa('#bubbles .bub[data-for="fin"]').forEach(b => b.remove()); };
     loop(() => {});
     finStory();
@@ -1313,8 +1313,33 @@ const MG = (() => {
   const finAni = n => $('#finA .fin-ani[data-n="' + n + '"]');
   // postać mówi swoim głosem (sylabki na jej nucie), a tekst pisze się wyraz po wyrazie równo z głosem;
   // filmik czeka, aż skończy mówić (G.talkEnd), żeby wypowiedzi na siebie nie wchodziły
+  // postać ZAWSZE mówi swoim głosem (sylabki na swojej nucie), niezależnie od ustawienia głosu — chyba że dźwięk jest wyłączony
+  function finVoice(n, text) {
+    const opts = { max: 34 }; let plan = null;
+    if (SqAudio.enabled !== false && !(typeof ST !== 'undefined' && ST.set && ST.set.sound === false)) {
+      const was = SqBabble.enabled, q = SqAudio.quiet; SqBabble.enabled = true; SqAudio.quiet = false;
+      plan = SqBabble.speak(text, (ch(n) && (ch(n).voice || ch(n).note)) || n, opts); SqBabble.enabled = was; SqAudio.quiet = q; }
+    return plan || SqBabble.plan(text, opts);
+  }
+  /* rozmowa w scence: dymek zostaje, a scenka idzie dalej dopiero, gdy zagrasz nutkę mówiącego zwierzątka
+     (mówiący delikatnie pulsuje; po dłuższej chwili pojawia się podpowiedź) */
+  function finTalk(n, text) {
+    return new Promise(res => {
+      const me = G; if (!G || G.skip || G.done) return res();
+      const a = finAni(n); if (!a) return res();
+      const plan = finVoice(n, text);
+      const b = bubble(a, '<span class="ch-say"><i class="cl" style="background:' + ch(n).color + '">' + n + '</i> <span class="tx">' + text + '</span></span>', 0, { tag: 'fin', replace: true });
+      writeOut(b.querySelector('.tx'), plan); a.classList.add('say-wait');
+      let hinted = false;
+      const hintT = setTimeout(() => { if (G === me && G.waitKey === n) { hinted = true; finCap('Zagraj nutkę <b>' + n + '</b> (' + esc(ch(n).name) + '), żeby posłuchać dalej'); } }, plan.ms + 7000);
+      const done = () => { clearTimeout(hintT); a.classList.remove('say-wait'); b.classList.add('out'); setTimeout(() => b.remove(), 320);
+        if (G === me) { G.waitKey = null; G.waitRes = null; } if (hinted) finCap(''); res(); };
+      G.waitKey = n; G.waitRes = done; G.waitFrom = performance.now() + plan.ms * 0.5;
+      const poll = () => { if (!G || G !== me || G.done) { clearTimeout(hintT); return; } if (G.skip) { done(); return; } if (G.waitKey === n) setTimeout(poll, 120); }; poll();
+    });
+  }
   const finSay = (n, text, ms = 2600) => { const a = finAni(n); if (!a || G.skip) return;
-    const plan = say(text, ch(n), { max: 34 });
+    const plan = finVoice(n, text);
     const b = bubble(a, '<span class="ch-say"><i class="cl" style="background:' + ch(n).color + '">' + n + '</i> <span class="tx">' + text + '</span></span>', Math.max(ms, plan.ms + 2800), { tag: 'fin', replace: false });
     writeOut(b.querySelector('.tx'), plan); G.talkEnd = performance.now() + plan.ms + 1700; };   // po wypowiedzi chwila na przeczytanie
   const finCap = text => { const c = $('#finCap'); if (!c) return; c.classList.remove('on', 'writing', 'talking'); void c.offsetWidth; c.innerHTML = text; if (text) { c.classList.add('on'); writeOut(c, SqBabble.plan(text, { max: 40 })); } };   // napis pisze się po wyrazie (bez głosu)
@@ -1385,47 +1410,56 @@ const MG = (() => {
   const allPose = pose => G.notes.forEach(n => finPose(finAni(n) && finAni(n).querySelector('img'), n, pose));
   function finStory() { finStory2().catch(() => {}); }
   async function finStory2() {
-    const N = G.notes, S = $('#finS');
+    const N = G.notes, S = $('#finS'), T = finTalk, has = n => N.includes(n);
+    const solo = async (n, poseCap) => {                     // jedno zwierzątko śpiewa samo… i nic się nie dzieje
+      if (!has(n) || G.skip) return;
+      [0, 380, 760].forEach(t => setTimeout(() => { if (G && !G.done && !G.skip) SqAudio.note(n, 0.5, 0, 0.24); }, t));
+      finSing(n, 'spiewa', 1300); await fWait(1600);
+      finCap('<i>' + poseCap + '</i>'); finSing(n, 'smutny', 1400); await fWait(1700); finCap('');
+    };
     // 1. zbiórka pod zatorem
     finCap('Szczyt góry. Przed nami wielki zator z głazów…'); S.classList.add('gather');
     N.forEach((n, i) => setTimeout(() => finSing(n, 'skacze', 900), 200 + i * 180));
     await fWait(3400);
-    // 1b. góra jęczy: kamienie przesuwają się pod naporem wody, która chce się wydostać — dźwięki się kłócą (dysonans)
+    // 1b. góra jęczy: kamienie przesuwają się pod naporem wody — dźwięki się kłócą (dysonans)
     const grind = () => { const j = $('#finJam'); if (j) { j.classList.remove('grind'); void j.offsetWidth; j.classList.add('grind'); } FSX.groan(); finSmoke(3); };
-    finCap('<i>Nagle… góra zajęczała.</i>'); grind(); allPose('zdziwiony'); await fWait(2600);
-    finSay('G', 'To kamienie! Przesuwają się… pod nimi jest woda i chce się wydostać!', 3000); await fWait(1700); grind(); await fWait(1500);
-    finSay('E', 'Słyszycie? Te dźwięki się kłócą — aż zgrzyta w uszach!', 2800); await fWait(3000);
+    finCap('<i>Nagle… góra zajęczała.</i>'); grind(); allPose('zdziwiony'); await fWait(2600); finCap('');
+    await T('G', 'To kamienie! Przesuwają się… pod nimi jest woda i chce się wydostać!'); grind();
+    await T('E', 'Słyszycie? Te dźwięki się kłócą — aż zgrzyta w uszach!');
     finCap('<i>Woda naciska, głazy zgrzytają — a każdy zgrzyt to dysonans.</i>'); grind(); await fWait(2800); allPose('stoi'); finCap('');
-    // 2. przybliżenie: Czesio patrzy na głazy
-    finZoom('C', 1.9); finCap(''); await fWait(900);
-    finSay('C', 'Ojej… Jak my ruszymy te głazy? Są ogromne!', 2600); finPose(finAni('C').querySelector('img'), 'C', 'zdziwiony'); await fWait(2800);
-    finZoom(null); await fWait(700);
-    finSay('D', 'Pchamy? Ciągniemy? Nic nie drgnie!', 2300); finSing('D', 'ups', 1600); await fWait(2500);
-    // 3. Hania nuci — kamyczki drżą, nikt nie zauważa
-    finSay('H', 'Mmm-mmm-mmm…', 2000); [0, 450, 900].forEach(t => setTimeout(() => { if (G && !G.done && !G.skip) SqAudio.note('H', 0.5, 0, 0.18); }, t));
-    finSing('H', 'spiewa', 1500);
-    setTimeout(() => { const j = $('#finJam'); if (j) { j.classList.remove('tremble'); void j.offsetWidth; j.classList.add('tremble'); } }, 700);
-    finCap('<i>Kamyczki zadrżały… ale nikt tego nie zauważył.</i>'); await fWait(3000);
-    // 4. smutek
-    allPose('smutny'); finCap('');
-    finSay('E', 'Nie uratujemy krainy…', 2400); await fWait(1200); finSay('G', 'Bez wody kwiatki całkiem zwiędną…', 2400); await fWait(2600);
-    // 5. wspólne „UGH!” — kamyczki się kruszą
-    finCap('Wtedy wszyscy naraz westchnęli:'); await fWait(900);
-    const big = $('#finBig'); if (big) { big.textContent = 'UGH!'; big.classList.remove('on'); void big.offsetWidth; big.classList.add('on'); }
-    N.forEach(n => { SqAudio.note(n, 0.7, 0, 0.16); finSing(n, 'ups', 900); });
-    setTimeout(() => { if (!G || G.done) return; G.crack = 1; finCracks(1); finBurst(10, false); finShake(1); }, 250);
-    await fWait(2000);
-    // 6. zdziwienie i chaotyczne śpiewanie
-    allPose('zdziwiony'); finCap('');
-    finSay('F', 'Kwa! Zator pękł! Reaguje na nasze głosy!', 2400); await fWait(1400); finSay('A', 'Na harmonię! Śpiewajmy!', 2200); await fWait(2000);
-    finCap('Każdy śpiewa po swojemu… i nic się nie dzieje.');
-    for (let k = 0; k < 16 && !G.skip; k++) { const n = rnd(N); SqAudio.note(n, 0.4, 0, 0.12); finSing(n, 'spiewa', 300); await fWait(130); }
-    await fWait(800); allPose('stoi');
-    // 7. zrozumienie
-    finSay('C', 'Stop! Tylko RAZEM — po kolei, tak jak pokazują nutki!', 2800); await fWait(2200);
-    finSay('E', 'Pomożesz nam? Zaśpiewaj z nami!', 2400); await fWait(2200);
+    // 2. jak ruszyć głazy?
+    finZoom('C', 1.9); await fWait(900); finPose(finAni('C').querySelector('img'), 'C', 'zdziwiony');
+    await T('C', 'Ojej… Jak my ruszymy te głazy? Są ogromne!');
+    finZoom(null); await fWait(600); finSing('D', 'ups', 1600);
+    await T('D', 'Pchamy? Ciągniemy? Nic nie drgnie!');
+    // 3. smutek
+    allPose('smutny');
+    await T('E', 'Nie uratujemy krainy…');
+    await T('G', 'Bez wody kwiatki całkiem zwiędną…');
+    // 4. długie, wspólne westchnienie — i w trakcie nagle pęka stosik
+    finCap('Wtedy wszyscy naraz ciężko westchnęli…'); await fWait(1100);
+    const big = $('#finBig'); if (big) { big.textContent = 'Eeeech…'; big.classList.remove('on'); void big.offsetWidth; big.classList.add('on', 'long'); }
+    N.forEach((n, i) => { SqAudio.note(n, 3.2, i * 0.04, 0.09); finSing(n, 'smutny', 3200); });
+    await fWait(1900);
+    if (G && !G.done) { G.crack = 1; finCracks(1); finBurst(12, false); finShake(1.6); FSX.groan(); finSmoke(5); if (big) { big.classList.remove('on', 'long'); void big.offsetWidth; big.textContent = 'TRZASK!'; big.classList.add('on'); } }
+    await fWait(1400); allPose('zdziwiony'); finCap('');
+    // 5. co to było?
+    await T('D', 'Co… co to było?!');
+    await T('G', 'Zator pękł… akurat kiedy westchnęliśmy!');
+    await T('E', 'To chyba… nasze głosy!');
+    // 6. każdy próbuje sam — i nic
+    await T('F', 'To ja zaśpiewam! Kwa-kwa-kwaaa!'); await solo('F', '…i nic się nie dzieje.');
+    await T('A', 'To może ja? Laaa-la-la!'); await solo('A', 'Dalej nic…');
+    await T('H', 'A teraz ja! Mmm-laaa!'); await solo('H', 'Zator ani drgnie.');
+    allPose('smutny'); await fWait(1200);
+    // 7. zrozumienie: tylko razem
+    allPose('stoi');
+    await T('C', 'Hmm… Kiedy westchnęliśmy wszyscy RAZEM — wtedy pękło!');
+    await T('G', 'Sami nic nie zdziałamy. Musimy śpiewać razem!');
+    allPose('skacze');
+    await T('E', 'Pomożesz nam? Zaśpiewaj z nami — po kolei, tak jak pokazują nutki!');
     if (!G || G.done) return;
-    G.skip = false; $('#finSkip').hidden = true; finZoom(null);
+    G.skip = false; G.waitKey = null; $('#finSkip').hidden = true; finZoom(null); allPose('stoi');
     finCap('Klikaj zwierzątka w kolejności z góry albo naciskaj klawisze. 6 linijek!');
     await fWait(2800); finCap(''); finPlay();
   }
@@ -1447,6 +1481,10 @@ const MG = (() => {
   }
   function finPlay() { G.playing = true; G.line = 0; G.tok = 0; G.got = new Set(); finSeqDraw(); }   // bez podpowiedzi na klawiszach
   function finalePress(n, src) {
+    if (G.waitKey) {                                          // scenka czeka na nutkę mówiącego zwierzątka
+      if (n === G.waitKey && performance.now() >= G.waitFrom) { SqAudio.note(n, 0.45, 0, 0.26); finSing(n, 'skacze', 500); const r = G.waitRes; if (r) r(); }
+      return;
+    }
     if (!G.playing || !G.notes.includes(n)) return;
     flashKey && flashKey(n, 'down');
     const need = finTok();

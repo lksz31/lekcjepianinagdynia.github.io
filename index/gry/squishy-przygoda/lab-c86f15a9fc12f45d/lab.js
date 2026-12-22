@@ -339,27 +339,58 @@ const SqLab = (() => {
   // margines błędu: balonik ma być w strefie (nie dużo mniejszy ani dużo większy niż trzeba)
   const DL_WIN = { long: [1.0, 1.75], short: [0.08, 0.5] }, DL_FULL = 2.0;
   const dlWin = q => DL_WIN[q.long ? 'long' : 'short'];
-  let DL_KEEP = [];                                       // zebrane balony (zostają przy „Graj dalej”)
-  // miejsce dla n-tego balonu na górze ekranu: rzędy od prawej górnej części, bez nachodzenia na siebie
-  function dlSlot(i, sz) {
-    const W = stage.clientWidth, H = stage.clientHeight, cell = Math.max(58, Math.min(84, W / 12)), x0 = W * 0.36, cols = Math.max(3, Math.floor((W - x0 - 10) / cell));
-    const r = Math.floor(i / cols), c = i % cols;
-    const top = (document.querySelector('.dl-row') || { getBoundingClientRect: () => ({ bottom: 0 }) }).getBoundingClientRect().bottom - stage.getBoundingClientRect().top + 8;   // pod rzędem kart
-    return { x: x0 + cell * (c + 0.5) + (r % 2 ? cell * 0.25 : 0), y: Math.max(H * 0.24, top) + cell * 1.05 * (r + 0.5), d: Math.min(cell - 12, sz) };
+  /* zebrane balony mają fizykę: wypór niesie je do samej góry ekranu, odbijają się od siebie i od ścian;
+     można złapać balon palcem/myszką, przesuwać go i rzucać nim w inne balony. Zostają przy „Graj dalej”. */
+  let DL_KEEP = [], dlRaf = 0, dlDrag = null;
+  const DL_HUE = { C: 150, D: 340, E: 210, F: 50, G: 0, A: 230, H: 300 };
+  function dlMakeEl(k) {
+    const e = document.createElement('div'); e.className = 'dl-kept'; e.style.setProperty('--h', k.h); e.style.width = e.style.height = (k.r * 2) + 'px';
+    e.innerHTML = '<b>' + k.n + '</b>'; stage.firstChild.appendChild(e); k.el = e;
+    e.addEventListener('pointerdown', ev => { ev.preventDefault(); ev.stopPropagation(); const S = stage.getBoundingClientRect();
+      dlDrag = { k, id: ev.pointerId, ox: ev.clientX - S.left - k.x, oy: ev.clientY - S.top - k.y, lx: ev.clientX, ly: ev.clientY, lt: performance.now() }; k.vx = k.vy = 0; e.classList.add('grab');
+      try { e.setPointerCapture(ev.pointerId); } catch (x) {} });
+    e.addEventListener('pointermove', ev => { if (!dlDrag || dlDrag.k !== k) return; const S = stage.getBoundingClientRect(), now = performance.now(), dt = Math.max(0.008, (now - dlDrag.lt) / 1000);
+      const nx = ev.clientX - S.left - dlDrag.ox, ny = ev.clientY - S.top - dlDrag.oy;
+      k.vx = (nx - k.x) / dt * 0.6 + k.vx * 0.4; k.vy = (ny - k.y) / dt * 0.6 + k.vy * 0.4; k.x = nx; k.y = ny; dlDrag.lt = now; });
+    const up = () => { if (dlDrag && dlDrag.k === k) { dlDrag = null; e.classList.remove('grab'); k.vx = Math.max(-1400, Math.min(1400, k.vx)); k.vy = Math.max(-1400, Math.min(1400, k.vy)); } };
+    e.addEventListener('pointerup', up); e.addEventListener('pointercancel', up);
   }
-  function dlPlaceKept() {
-    document.querySelectorAll('.dl-kept').forEach(e => e.remove());
-    DL_KEEP.forEach((k, i) => { const q = dlSlot(i, k.d), e = document.createElement('div'); e.className = 'dl-kept'; e.style.cssText = 'left:' + q.x + 'px;top:' + q.y + 'px;width:' + q.d + 'px;height:' + q.d + 'px;--h:' + k.h + ';animation-delay:' + (-i * 0.37) + 's'; e.innerHTML = '<b>' + k.n + '</b>'; stage.firstChild.appendChild(e); });
+  function dlPhysics(g) {
+    cancelAnimationFrame(dlRaf); let last = performance.now();
+    const tick = now => {
+      if (G !== g || !stage.firstChild) return;
+      const dt = Math.min(0.033, (now - last) / 1000); last = now;
+      const W = stage.clientWidth, H = stage.clientHeight, floor = H * 0.97, B = DL_KEEP;
+      for (const k of B) {
+        if (dlDrag && dlDrag.k === k) continue;
+        k.vy -= (k.big ? 260 : 300) * dt;                                  // wypór: do góry
+        k.vx += Math.sin(now / 900 + k.ph) * 6 * dt;                        // lekki powiew
+        k.vx *= Math.pow(0.6, dt); k.vy *= Math.pow(0.55, dt);              // opór powietrza
+        k.x += k.vx * dt; k.y += k.vy * dt;
+      }
+      for (let it = 0; it < 3; it++) for (let i = 0; i < B.length; i++) for (let j = i + 1; j < B.length; j++) {   // zderzenia
+        const a = B[i], b = B[j], dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 0.01, min = a.r + b.r;
+        if (d >= min) continue;
+        const nx = dx / d, ny = dy / d, ov = (min - d), ma = dlDrag && dlDrag.k === a ? 0 : 1 / a.r, mb = dlDrag && dlDrag.k === b ? 0 : 1 / b.r, ms = (ma + mb) || 1;
+        a.x -= nx * ov * ma / ms; a.y -= ny * ov * ma / ms; b.x += nx * ov * mb / ms; b.y += ny * ov * mb / ms;
+        const rv = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
+        if (rv < 0) { const imp = -(1 + 0.55) * rv / ms; a.vx -= imp * ma * nx; a.vy -= imp * ma * ny; b.vx += imp * mb * nx; b.vy += imp * mb * ny; }
+      }
+      for (const k of B) {                                                  // ściany i sufit
+        if (k.x < k.r) { k.x = k.r; k.vx = Math.abs(k.vx) * 0.5; } if (k.x > W - k.r) { k.x = W - k.r; k.vx = -Math.abs(k.vx) * 0.5; }
+        if (k.y < k.r) { k.y = k.r; k.vy = Math.abs(k.vy) * 0.4; } if (k.y > floor - k.r) { k.y = floor - k.r; k.vy = -Math.abs(k.vy) * 0.4; }
+        if (k.el) { k.el.style.left = k.x + 'px'; k.el.style.top = k.y + 'px'; }
+      }
+      dlRaf = requestAnimationFrame(tick);
+    };
+    dlRaf = requestAnimationFrame(tick);
   }
-  function dlFloat(q, bigPx) {                              // udany balon odrywa się i odlatuje na swoje miejsce na górze
+  function dlPlaceKept() { document.querySelectorAll('.dl-kept').forEach(e => e.remove()); DL_KEEP.forEach(k => dlMakeEl(k)); }
+  function dlFloat(q) {                                     // udany balon odrywa się od buzi i leci w górę
     const src = document.querySelector('#dlB i'); if (!src) return;
-    const r = src.getBoundingClientRect(), S = stage.getBoundingClientRect(), hue = { C: 150, D: 340, E: 210, F: 50, G: 0, A: 230, H: 300 }[q.n] || 330;
-    const k = { n: q.n, d: q.long ? 74 : 44, h: hue }; DL_KEEP.push(k);
-    const slot = dlSlot(DL_KEEP.length - 1, k.d), e = document.createElement('div'); e.className = 'dl-kept flying';
-    e.style.cssText = 'left:' + (r.left - S.left + r.width / 2) + 'px;top:' + (r.top - S.top + r.height / 2) + 'px;width:' + r.width + 'px;height:' + r.height + 'px;--h:' + hue;
-    e.innerHTML = '<b>' + q.n + '</b>'; stage.firstChild.appendChild(e);
-    requestAnimationFrame(() => requestAnimationFrame(() => { e.style.left = slot.x + 'px'; e.style.top = slot.y + 'px'; e.style.width = slot.d + 'px'; e.style.height = slot.d + 'px'; }));
-    setTimeout(() => e.classList.remove('flying'), 1700);
+    const r = src.getBoundingClientRect(), S = stage.getBoundingClientRect();
+    const k = { n: q.n, big: q.long, r: q.long ? 40 : 25, h: DL_HUE[q.n] || 330, x: r.left - S.left + r.width / 2, y: r.top - S.top + r.height / 2, vx: 40 + Math.random() * 60, vy: -120, ph: Math.random() * 6 };
+    DL_KEEP.push(k); dlMakeEl(k);
   }
   MG.add('dlugie', 'dlugie', {
     start(s) {
@@ -368,7 +399,7 @@ const SqLab = (() => {
         '<div class="dl-stage"><div class="dl-blower" id="dlA"></div><div class="dl-balloon" id="dlB"><span class="dl-mark hi"></span><span class="dl-mark lo"></span><i></i></div><div class="dl-splat" id="dlS"></div></div><div class="lab-msg" id="dlM"></div>');
       Object.assign(G, { kind: 'dlugie', seq, pos: 0, ok: 0, hold: null });
       if (!s.cont) DL_KEEP = [];                          // „Graj dalej” zostawia zebrane balony
-      dlPlaceKept(); dlShow(G); MG.tools.loop(dlStep);
+      dlPlaceKept(); dlPhysics(G); dlShow(G); MG.tools.loop(dlStep);
     },
     press(n, src) {
       const g = G; if (g.hold || g.lock || deaf(src)) return;
@@ -448,7 +479,9 @@ const SqLab = (() => {
   function bzTalk(g, who, text, extra) {                 // dymek z głosem i pisanym tekstem; zwraca czas trwania (ms)
     if (!alive(g) || !g.intro) return Promise.resolve();
     const el = who === 'cloud' ? $('#bzC') : document.querySelector('.bz-ani[data-n="' + who + '"]');
-    const plan = say(text, who === 'cloud' ? CLOUD_VOICE : ch(who), { max: 34 });
+    let plan = null; const vo = who === 'cloud' ? 'C' : ((ch(who) && (ch(who).voice || ch(who).note)) || who);   // zawsze swój głos
+    if (SqAudio.enabled !== false && !(ST.set && ST.set.sound === false)) { const was = SqBabble.enabled; SqBabble.enabled = true; plan = SqBabble.speak(text, vo, { max: 34 }); SqBabble.enabled = was; }
+    plan = plan || SqBabble.plan(text, { max: 34 });
     const head = who === 'cloud' ? '<i class="cl" style="background:#4b5563">⛈️</i> ' : '<i class="cl" style="background:' + color(who) + '">' + who + '</i> ';
     const b = bubble(el, '<span class="ch-say">' + head + '<span class="tx">' + text + '</span></span>', plan.ms + 2600, { tag: 'bz', replace: true });
     writeOut(b.querySelector('.tx'), plan);
