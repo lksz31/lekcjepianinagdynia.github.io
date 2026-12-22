@@ -1605,6 +1605,7 @@ const MG = (() => {
     finCap(''); const S = $('#finS');
     FSX.rumble(); finStage(4); finShake(1.5); await fWait(650); G.notes.forEach((n, i) => SqAudio.note(n, 0.9, i * 0.05, 0.3));   // etap 4: woda i światło tryskają ze szczeliny, potem rozpad
     S.classList.add('flash'); finShake(3); finBurst(16, true); finSmoke(11); finSplit(); FSX.boom();
+    { const j = $('#finJam'); if (j) { const d = document.createElement('i'); d.className = 'fin-boomsmoke'; j.appendChild(d); setTimeout(() => d.remove(), 2400); } }   // kłąb dymu z wybuchu (4 klatki)
     await fWait(700);
     S.classList.add('fountain'); allPose('skacze'); FSX.gush(3.6); finFlow(3400); setTimeout(() => FSX.stream(3.4), 400);
     finCap('Źródło znów tryska! Woda wypełnia koryto…');
