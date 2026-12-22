@@ -229,6 +229,21 @@ button:disabled{opacity:.45;cursor:not-allowed}
 #quiz[data-faza=pyt] .qOdp:disabled:not(.moja){opacity:.4}
 .qOdp.zla{opacity:.4}.qOdp.dobra{box-shadow:0 0 0 4px var(--szafran)}
 .qKto{position:absolute;right:6px;top:-8px;display:flex}.qKto .awatar{width:34px;height:34px;font-size:22px;border:2px solid #fff}
+.awatar.sq canvas{width:100%;height:100%;object-fit:contain}
+.swTwarz.awatar{width:92px;height:92px;background:none;overflow:visible;border-radius:0}
+.swZagadka .awatar{width:110px;height:110px;margin:auto;background:none;border-radius:0}
+/* gra otwarta w świecie: okno nad zamglonym światem */
+#zPopupu,#popupTytul{display:none}
+[data-popup="1"]#gra{max-width:1180px;margin:12px auto 0;width:calc(100% - 16px);padding:6px 10px 4px;border:4px solid var(--szafran);border-radius:20px;background:var(--noc);box-shadow:0 14px 60px #000a}
+[data-popup="1"] #pokazPanel,[data-popup="1"] #zakoncz,[data-popup="1"] #panel{display:none!important}
+[data-popup="1"] #zPopupu{display:block;padding:.35rem .8rem;font-size:1rem}
+[data-popup="1"] #popupTytul{display:block;font-size:1.25rem;margin-right:auto}
+[data-popup="1"] #stol #swiat{display:block;position:fixed;inset:0;height:100dvh!important;width:100vw;z-index:-1;border-radius:0;filter:blur(3px) brightness(.55);pointer-events:none}
+[data-popup="1"] #swiat>:not(#swPlotno){display:none}
+[data-popup="1"] #swPlotno{object-fit:cover}
+.swPasek{height:16px;border-radius:8px;background:#d9dff0;overflow:hidden;margin:.3rem 0 .8rem}.swPasek i{display:block;height:100%;border-radius:8px;background:linear-gradient(#ffd169,#f0a92b)}
+.swEtapy{columns:2;font-size:.95rem;list-style:none;padding:0!important}.swEtapy li{margin:0!important;color:#7d8aa8}.swEtapy .jest{color:var(--tusz);font-weight:700}
+.swDomek{display:block;margin:0 auto .4rem;max-width:100%;height:min(190px,28cqh)}
 /* bitwa na karty */
 #karty,#swOkno.karty{display:flex;flex-direction:column;gap:6px;border-radius:10px;background:#3b2417 radial-gradient(ellipse at center,#6b4329,#2f1b10);color:var(--biel);container-type:size}
 #karty{position:relative;overflow:hidden;padding:6px;isolation:isolate}#swOkno.karty{padding:6px;place-items:stretch;overflow:hidden}
@@ -267,8 +282,15 @@ button:disabled{opacity:.45;cursor:not-allowed}
 #swZad{position:absolute;left:8px;top:8px;margin:0;padding:0;list-style:none;display:grid;gap:4px;justify-items:start;max-width:calc(100% - 140px);pointer-events:none}
 #swZad li{padding:.2rem .6rem;border-radius:5px;background:#152a52e0;font-size:.92rem;font-weight:700;line-height:1.25}
 #swZad .gotowe{background:#1f7d42}
-#swMapa{position:absolute;right:8px;top:8px;width:108px;height:87px;border:2px solid var(--biel);border-radius:6px;pointer-events:none}
-#swMoce{position:absolute;left:8px;bottom:8px;display:flex;gap:5px;max-width:calc(100% - 16px)}
+#swMapa{position:absolute;right:8px;top:8px;width:120px;height:100px;border:2px solid var(--biel);border-radius:8px;cursor:zoom-in;z-index:1}
+#swMapa.duza{width:min(96cqw - 16px,115cqh - 16px,720px);height:auto;aspect-ratio:6/5;cursor:zoom-out;z-index:2}
+#swMoce{position:absolute;left:8px;bottom:8px;display:flex;flex-wrap:wrap;gap:5px;max-width:calc(100% - 16px)}
+.moc kbd{position:absolute;right:3px;top:1px;font:700 .7rem/1.2 'Alegreya Sans',sans-serif;color:var(--szafran)}@media(hover:none){.moc kbd{display:none}}
+@media(max-width:699px){.moc{width:58px;min-height:52px}.moc span{font-size:20px}.moc small{font-size:.66rem}}
+#swZad .serca{background:#4a1f3ae0;letter-spacing:1px}
+.swPotwor{width:92px;height:92px;flex:none}.swOdp{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:.6rem}.odp{min-height:52px;padding:.4rem;border:2px solid #b9c4de;border-radius:8px;background:#fff;color:var(--tusz);font-weight:700;font-size:1.08rem;line-height:1.15}.odp:disabled{opacity:1;color:var(--tusz)}.odp:disabled:not(.dobra,.zla){background:#eef1f8;color:#5a6a8c}.odp.dobra{background:#bfe8c9;border-color:#1f7d42}.odp.zla{background:#f6c5bd;border-color:#b3301f}
+.swWybory{display:grid;gap:.45rem}.swWybory .odp{text-align:left;padding:.45rem .8rem;min-height:46px}.swWybory small{display:block;font-weight:500;color:#41557f;font-size:.95rem;margin:0}.swReakcja{min-height:1.5em;font-weight:700;margin:.5rem 0 0!important}
+.czasomierz i{width:100%;animation:ubywa 8s linear forwards;transform-origin:left}@keyframes ubywa{to{transform:scaleX(0)}}
 .moc{position:relative;overflow:hidden;width:62px;min-height:60px;padding:4px 2px;border:2px solid var(--szafran);border-radius:8px;background:#152a52e0;display:grid;justify-items:center;align-content:center;gap:1px;line-height:1.02}
 .moc span{font-size:24px}
 .moc small{margin:0;font-size:.72rem;font-weight:700;color:var(--biel)}
