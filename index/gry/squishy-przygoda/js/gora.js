@@ -360,40 +360,85 @@ if (R) {
       views.push(fresh);
     });
   }
-  /* zwierzątka rozsiane po zboczach: na suchej ziemi smutne, gdy rozdział ożyje — mrugają, podskakują i śpiewają.
-     Sprite powstaje dopiero, gdy zwierzątko pierwszy raz trafi w pobliże kadru; poza kadrem jest ukryte i nie liczone. */
+  /* zwierzęta-NPC na zboczach (owce, krowy, kozy, gęsi, króliki, lisy, sarny, jelenie, łosie) — każde z arkusza 4 klatek.
+     Chodzą, skubią trawę, odpoczywają, czasem skaczą. Sprite powstaje dopiero, gdy zwierzę pierwszy raz trafi w pobliże
+     kadru; poza kadrem jest ukryte i nie liczone (żadnych obliczeń ani rysowania). */
+  const NPC = {   // a: proporcje klatki, h: wysokość, st: stoi, wk: klatki chodu, eat: jedzenie, rest/alert/hop/leap/flap: zachowania
+    owca:   { a: 1.345, h: 0.6,  st: 0, wk: [1, 0], eat: [2, 2, 3], sp: 0.22 },
+    krowa:  { a: 1.49,  h: 0.92, st: 0, wk: [1, 0], eat: [2], rest: 3, sp: 0.16 },
+    koza:   { a: 0.99,  h: 0.62, st: 1, wk: [1], eat: [3], leap: 2, sp: 0.3 },
+    ges:    { a: 1.06,  h: 0.46, st: 0, wk: [1, 0], eat: [2], flap: 3, sp: 0.2, alt: 'ges2' },
+    krolik: { a: 1.225, h: 0.34, st: 0, hop: [1, 2], eat: [3], sp: 0.55 },
+    lis:    { a: 1.48,  h: 0.5,  st: 0, wk: [1, 0], eat: [2], rest: 3, sp: 0.4 },
+    sarna:  { a: 1.205, h: 0.82, st: 0, wk: [1, 0], eat: [2], leap: 3, sp: 0.3 },
+    jelen:  { a: 0.965, h: 1.05, st: 0, wk: [1, 0], eat: [2], alert: 3, sp: 0.26 },
+    los:    { a: 1.22,  h: 1.25, st: 0, wk: [1, 0], eat: [2], alert: 3, sp: 0.2 },
+  };
+  // gdzie kto mieszka: [gatunek, ile grup, wielkość grupy od–do]
+  const HABITAT = {
+    B:    [['owca', 2, 3, 4], ['krowa', 1, 2, 2], ['ges', 1, 3, 4], ['krolik', 2, 1, 2]],
+    'Ł0': [['owca', 1, 3, 4], ['ges', 1, 2, 3], ['krolik', 1, 1, 2], ['krowa', 1, 1, 1]],
+    P1:   [['owca', 1, 3, 3], ['koza', 2, 1, 2], ['krolik', 2, 1, 1], ['lis', 1, 1, 1], ['sarna', 1, 1, 2]],
+    'Ł1': [['sarna', 1, 2, 2], ['jelen', 1, 1, 1], ['lis', 1, 1, 1]],
+    P2:   [['jelen', 2, 1, 1], ['sarna', 1, 1, 2], ['los', 1, 1, 1], ['lis', 1, 1, 1], ['krolik', 1, 1, 1]],
+    P3:   [['koza', 3, 1, 2]],
+  };
   const critters = [], crTex = {};
-  const crLoad = k => crTex[k] || (crTex[k] = new Promise(r => L.load('zwierzatka/' + k + '.webp', t => { t.colorSpace = THREE.SRGBColorSpace; r(t); }, undefined, () => r(null))));
+  const crLoad = k => crTex[k] || (crTex[k] = new Promise(r => L.load(A + 'spr/npc-' + k + '.webp?v=1', t => { t.colorSpace = THREE.SRGBColorSpace; r(t); }, undefined, () => r(null))));
   function critterPlace(inT) {
-    const WHO = ['C', 'D', 'E', 'F', 'G', 'A', 'H'], SPOTS = { B: 3, 'Ł0': 3, P1: 7, 'Ł1': 3, P2: 5, P3: 4 };
-    let w = 0;
-    Object.entries(SPOTS).forEach(([tier, cnt]) => { for (let i = 0, tries = 0; i < cnt && tries < 60; tries++) {
-      const yy = inT(tier), x = rnd(0, W); if (nearPath(x, yy) || critters.some(c => Math.abs(wrapTo(x, c.x) - c.x) < 5 && Math.abs(c.y - yy) < 2)) continue;
-      const nb = critters.filter(c => Math.abs(wrapTo(x, c.x) - c.x) < 12 && Math.abs(c.y - yy) < 6).map(c => c.n), pool = WHO.filter(k => !nb.includes(k));
-      critters.push({ n: pool.length ? pool[w++ % pool.length] : WHO[w++ % WHO.length], x, y: yy, ci: CH_OF[tier], h: rnd(0.85, 1.05), ph: rnd(0, 6.3), m: null, pose: '', next: 0, hop: -1e9, sing: 0, flip: Math.random() < 0.5 }); i++; } });
+    Object.entries(HABITAT).forEach(([tier, list]) => list.forEach(([kind, groups, g0, g1]) => {
+      for (let gi = 0; gi < groups; gi++) for (let tries = 0; tries < 40; tries++) {
+        const yy = inT(tier), x = rnd(0, W);
+        if (nearPath(x, yy) || critters.some(c => Math.abs(wrapTo(x, c.hx) - c.hx) < 4 && Math.abs(c.hy - yy) < 1.5)) continue;
+        const n = g0 + Math.floor(Math.random() * (g1 - g0 + 1));
+        for (let k = 0; k < n; k++) { const cx = x + (k ? rnd(-1.3, 1.3) : 0), cy = yy + (k ? rnd(-0.3, 0.3) : 0); if (k && nearPath(cx, cy)) continue;
+          const C = NPC[kind], sheet = C.alt && Math.random() < 0.5 ? C.alt : kind;
+          critters.push({ kind, sheet, C, hx: cx, hy: cy, x: cx, y: cy, ci: CH_OF[tier], h: C.h * rnd(0.9, 1.08), face: Math.random() < 0.5 ? 1 : -1, ph: rnd(0, 6.3),
+            m: null, st: 'eat', until: 0, t0: 0, vx: 0 }); }
+        break;
+      }
+    }));
   }
-  function critterStep(now) {
+  function crNext(c, now) {                                 // następne zachowanie
+    const C = c.C, r = Math.random(); c.t0 = now; c.vx = 0;
+    if (r < 0.38) { c.st = 'eat'; c.until = now + rnd(2500, 6000); }
+    else if (r < 0.6) { c.st = 'stand'; c.until = now + rnd(1500, 3500); }
+    else if (r < 0.88) {                                    // spacer, ale niedaleko od domu
+      const off = wrapTo(c.x, c.hx) - c.hx, dir = Math.abs(off) > 1.8 ? -Math.sign(off) : (Math.random() < 0.5 ? -1 : 1);
+      c.st = C.hop ? 'hop' : 'walk'; c.face = dir; c.vx = dir * C.sp; c.until = now + rnd(1500, 3500);
+    } else if (C.rest !== undefined) { c.st = 'rest'; c.until = now + rnd(3500, 7000); }
+    else if (C.leap !== undefined) { const dir = Math.abs(wrapTo(c.x, c.hx) - c.hx) > 1.5 ? -Math.sign(wrapTo(c.x, c.hx) - c.hx) : c.face; c.face = dir; c.st = 'leap'; c.vx = dir * C.sp * 3; c.until = now + 650; }
+    else if (C.flap !== undefined) { c.st = 'flap'; c.until = now + 900; }
+    else if (C.alert !== undefined) { c.st = 'alert'; c.until = now + rnd(1800, 3200); }
+    else { c.st = 'stand'; c.until = now + 2000; }
+  }
+  function critterStep(now, dt) {
     critters.forEach(c => {
       const near = !far && Math.abs(wrapTo(c.x, camX) - camX) < 15 && Math.abs(c.y - camY) < 11;
       if (!near) { if (c.m) c.m.visible = false; return; }
-      if (!c.m) {                                         // tworzymy dopiero teraz
-        const m = new THREE.Sprite(new THREE.SpriteMaterial({ transparent: true, alphaTest: 0.3, depthWrite: true }));
-        m.center.set(0.5, 0.06); m.renderOrder = 26; m.visible = false; M.add(m); c.m = m;
+      if (!c.m) {                                           // tworzymy dopiero teraz
+        const m = new THREE.Sprite(new THREE.SpriteMaterial({ transparent: true, alphaTest: 0.3 }));
+        m.center.set(0.5, 0.03); m.renderOrder = 26; m.visible = false; M.add(m); c.m = m;
+        crLoad(c.sheet).then(t => { if (!t) return; const tx = t.clone(); tx.repeat.set(0.25, 1); tx.needsUpdate = true; m.material.map = tx; m.material.needsUpdate = true; c.ready = true; });
       }
-      const happy = lifeU[c.ci] && lifeU[c.ci].value > 0.55;
-      if (now > c.next) { const r = Math.random();
-        if (!happy) { c.want = r < 0.25 ? '-mrug' : '-smutny'; c.next = now + (c.want === '-mrug' ? 160 : rnd(2500, 5000)); }
-        else if (r < 0.3) { c.want = '-mrug'; c.next = now + 160; }
-        else if (r < 0.55) { c.want = '-skacze'; c.hop = now; c.next = now + 650; }
-        else if (r < 0.7) { c.want = '-spiewa'; c.next = now + rnd(1400, 2200); }
-        else { c.want = ''; c.next = now + rnd(1800, 4200); } }
-      const key = c.n + (c.want || '');
-      if (c.pose !== key) { c.pose = key; crLoad(key).then(t => { if (t && c.pose === key) { c.m.material.map = t; c.m.material.needsUpdate = true; c.m.visible = true; } }); }
-      const ht = (now - c.hop) / 650, jump = ht < 1 ? Math.sin(ht * Math.PI) * 0.35 : 0, sq = ht < 1 ? 1 + 0.06 * Math.cos(ht * Math.PI * 2) : 1 + 0.015 * Math.sin(now / 500 + c.ph);
+      if (!c.ready) return;
+      if (now > c.until) crNext(c, now);
+      const C = c.C, k = now - c.t0; let f = C.st, lift = 0;
+      if (c.st === 'eat') f = C.eat[Math.floor(k / 700 + c.ph) % C.eat.length];
+      else if (c.st === 'walk') f = C.wk[Math.floor(k / 260) % C.wk.length];
+      else if (c.st === 'hop') { const u = (k % 520) / 520; f = u < 0.6 ? C.hop[0] : C.hop[1]; lift = Math.sin(Math.min(1, u / 0.6) * Math.PI) * 0.12; }
+      else if (c.st === 'leap') { const u = Math.min(1, k / 650); f = C.leap; lift = Math.sin(u * Math.PI) * 0.35; }
+      else if (c.st === 'flap') { f = C.flap; lift = Math.sin(Math.min(1, k / 900) * Math.PI) * 0.08; }
+      else if (c.st === 'rest') f = C.rest;
+      else if (c.st === 'alert') f = C.alert;
+      if (c.vx && !(c.st === 'hop' && lift <= 0.001)) c.x += c.vx * dt;
+      const bob = c.st === 'walk' ? Math.abs(Math.sin(k / 130)) * 0.015 : 0, life = lifeU[c.ci] ? lifeU[c.ci].value : 1;
+      c.m.material.map.offset.x = f / 4;
+      c.m.scale.set(c.h * C.a * c.face, c.h, 1);
       const x = camX + wrapTo(c.x, camX) - camX;
-      c.m.scale.set(c.h * (c.flip ? -1 : 1) * (2 - sq), c.h * sq, 1);
-      c.m.position.set(x, c.y + jump, zOf(x, c.y) + 0.25);
-      if (c.m.material.map) c.m.visible = true;
+      c.m.position.set(x, c.y + lift + bob, zOf(x, c.y) + 0.22);
+      c.m.material.color.setScalar(0.86 + 0.14 * Math.min(1, life));
+      c.m.visible = true;
     });
   }
   /* pęknięcia Zatora: świecące rysy, coraz więcej z każdym rozdziałem */
@@ -897,7 +942,7 @@ if (R) {
       const kinds = KIND[tier], k0 = kinds[Math.floor(Math.random() * kinds.length)];
       for (let j = 0, nj = 2 + Math.floor(Math.random() * 3); j < nj; j++) flower(Math.random() < 0.8 ? k0 : kinds[Math.floor(Math.random() * kinds.length)], x + rnd(-1.1, 1.1), yy + rnd(-0.35, 0.35), rnd(0.5, 0.72), CH_OF[tier]); } };
     clump('P1', 100); clump('B', 36); clump('Ł0', 32); clump('Ł1', 24); clump('P2', 34); clump('P3', 36);
-    // bohaterowie (zwierzątka z nutami) nie stoją na mapie; critterPlace czeka na osobne zwierzątka-NPC (owce, kozy…)
+    critterPlace(inT);   // zwierzęta-NPC (bohaterowie z nutami nie stoją na mapie)
     storyObjects();
   }
 
@@ -1205,7 +1250,7 @@ if (R) {
         const front = o => Math.abs((o.matrix.elements[12] - camX) / BU.uRC.value) < 1.25;
         marks.forEach(m => { m.visible = !far && front(m); }); dots.forEach(d => { d.visible = !far && front(d); });
       }
-      birdStep(now, pulse || pending); flockStep(now, dt); critterStep(now); cloudStep(dt); nearCloudsStep(now, dt); stormStep(now); fliesStep(now); armsStep(now); riverStep(now, dt); hillsStep();
+      birdStep(now, pulse || pending); flockStep(now, dt); critterStep(now, dt); cloudStep(dt); nearCloudsStep(now, dt); stormStep(now); fliesStep(now); armsStep(now); riverStep(now, dt); hillsStep();
       lifts.forEach(L2 => {
         if (!L2.wag) return;
         // wagonik wiezie kibica, gdy ten przejeżdża; potem kursuje tam i z powrotem (gdy rozdział jest już przejęty)
@@ -1270,7 +1315,7 @@ if (R) {
       const w = new THREE.Vector3().setFromMatrixPosition(kib.matrixWorld), v = bendJS(w.x, w.y, w.z).project(cam), r = cv.getBoundingClientRect();
       return { x: r.left + (v.x + 1) / 2 * r.width, y: r.top + (1 - v.y) / 2 * r.height - 40 };
     },
-    debug: { pan: u => { autoPan = false; camU = u; vel = 0; }, twinInfo: () => { if (!twin) return null; const v = twin.position.clone().project(cam); return { vis: twin.visible, sx: v.x, sy: v.y, sc: twin.scale.x }; }, flock: () => flock.map(g => ({ mode: g.mode, x: g.x, y: g.y })), critters: () => critters.map(c => ({ n: c.n, x: c.x, y: c.y, on: !!(c.m && c.m.visible) })), twin: o => Object.assign(TWIN_P, o), project: (x, y) => { const r = cv.getBoundingClientRect(), v = bendJS(wrapTo(x, camX), y, zOf(wrapTo(x, camX), y)).project(cam); return [r.left + (v.x + 1) / 2 * r.width, r.top + (1 - v.y) / 2 * r.height]; }, jamXY: () => [JAM_X, JAM_Y, SPRING.x, SPRING.y], walk: (x, y) => walk(x, y), tiers: () => TIERS, FADE, marks: () => marks.length, lifts: () => lifts.map(l => l.i), cloud: () => ({ ...CLOUD, mk: marks.slice(6, 9).map(m => [m.userData.x.toFixed(1), m.userData.yy.toFixed(1)]) }),
+    debug: { pan: u => { autoPan = false; camU = u; vel = 0; }, twinInfo: () => { if (!twin) return null; const v = twin.position.clone().project(cam); return { vis: twin.visible, sx: v.x, sy: v.y, sc: twin.scale.x }; }, flock: () => flock.map(g => ({ mode: g.mode, x: g.x, y: g.y })), critters: () => critters.map(c => ({ n: c.kind, x: c.x, y: c.y, st: c.st, on: !!(c.m && c.m.visible) })), twin: o => Object.assign(TWIN_P, o), project: (x, y) => { const r = cv.getBoundingClientRect(), v = bendJS(wrapTo(x, camX), y, zOf(wrapTo(x, camX), y)).project(cam); return [r.left + (v.x + 1) / 2 * r.width, r.top + (1 - v.y) / 2 * r.height]; }, jamXY: () => [JAM_X, JAM_Y, SPRING.x, SPRING.y], walk: (x, y) => walk(x, y), tiers: () => TIERS, FADE, marks: () => marks.length, lifts: () => lifts.map(l => l.i), cloud: () => ({ ...CLOUD, mk: marks.slice(6, 9).map(m => [m.userData.x.toFixed(1), m.userData.yy.toFixed(1)]) }),
       routeImg(ci, tn) {                                 // podgląd trasy na płaskiej panoramie piętra (do sprawdzania)
         const T = TIERS.find(t => t.name === tn), P = T.pix, H = T.h + P.ov, c = document.createElement('canvas'); c.width = P.w; c.height = P.h;
         const x = c.getContext('2d'), im = x.createImageData(P.w, P.h); im.data.set(P.d); x.putImageData(im, 0, 0);
