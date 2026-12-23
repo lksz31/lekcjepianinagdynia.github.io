@@ -4,7 +4,7 @@
    Coś krąży po lesie: trzaski gałęzi, szepty, wycie, mignięcia sylwetki między drzewami.
    Pomyłki w jednej mapie:
      1 i 2 — cięcie na widok zza krzaka: ktoś obserwuje naszego bohatera,
-     3     — dziwna postać ujawnia się i zaczyna nas gonić,
+     3     — dziwna postać ujawnia się i odtąd stoi między drzewami, wpatrując się w nas (nie goni),
      4     — obraz przełącza się na jej wzrok: biegnie prosto na bohatera… i poziom zaczyna się od nowa.
    Moduł korzysta z globalnych zmiennych gry (scene, camera, character, waypoints, currentIdx, currentPuzzle…). */
 (function () {
@@ -203,7 +203,7 @@
     if (!S || S.busy) return;
     S.mistakes++;
     if (S.mistakes <= 2) watcherShot();
-    else if (S.mistakes === 3) { S.phase = 'chase'; revealChase(); }
+    else if (S.mistakes === 3) { S.phase = 'watch'; revealChase(); }
     else povRun();
   };
   function freeze(on) { S.lock = on; doraEventActive = on; const pp = document.getElementById('puzzlePanel'); if (pp) pp.style.visibility = on ? 'hidden' : ''; if (on && document.pointerLockElement) try { document.exitPointerLock(); } catch (e) {} }
@@ -246,9 +246,8 @@
     const p = character.position, fwd = { x: -Math.sin(S.yaw), z: -Math.cos(S.yaw) }, q = { x: p.x + fwd.x * 11, z: p.z + fwd.z * 11 };
     S.cr.position.set(q.x, groundLevelAt(q.x, q.z), q.z); S.cr.visible = true; S.cr.lookAt(p.x, S.cr.position.y, p.z);
     S.red.classList.add('on'); setTimeout(() => S && S.red.classList.remove('on'), 400);
-    if (window.JT && JT.say) JT.say('TO cię zobaczyło. Uciekaj… i graj dobrze!', 3600);
-    setTimeout(() => { if (!S) return; // znika w mroku i zachodzi od tyłu
-      const b = freeSpotAround(character.position, 16, 20, true); S.cr.position.set(b.x, groundLevelAt(b.x, b.z), b.z); S.busy = false; }, 1800);
+    if (window.JT && JT.say) JT.say('TO cię zobaczyło. Patrzy… Nie pomyl się już ani razu.', 3600);
+    setTimeout(() => { if (!S) return; S.busy = false; S.nextMove = performance.now() + R(7000, 12000); }, 1800);
   }
   /* 4: obraz przełącza się na jej wzrok — biegnie do bohatera */
   function povRun() {
@@ -280,6 +279,7 @@
     if (!S) return;
     if (S.scene !== scene) { D.teardown(); return; }
     const dt = Math.min(0.1, (now - S.last) / 1000); S.last = now; const t = now / 1000;
+    if (typeof companions !== 'undefined') companions.forEach(c => { c.visible = false; });   // w dora1 jesteśmy sami
     if (S.shot) { S.shot(); return; }
     // poruszanie się
     const K = S.keys || {}; let mx = 0, mz = 0;
@@ -319,7 +319,7 @@
     } else S.arrow.style.display = 'none';
     // zdarzenia w lesie: trzaski, szepty, wycie
     if (now > S.nextEvent && !S.busy) {
-      S.nextEvent = now + R(S.phase === 'chase' ? 3500 : 7000, S.phase === 'chase' ? 7000 : 15000);
+      S.nextEvent = now + R(S.phase === 'watch' ? 4500 : 7000, S.phase === 'watch' ? 9000 : 15000);
       const r = Math.random(), pan = R(-1, 1);
       if (r < 0.45) SND.twig(pan, R(0.25, 0.5)); else if (r < 0.75) SND.whisper(pan); else SND.howl(pan);
     }
@@ -333,23 +333,19 @@
     }
     if (S.phase === 'calm' && S.cr.visible && now > (S.glimpse || 0)) S.cr.visible = false;
     if (S.phase === 'calm' && S.cr.visible) animCreature(t, 0);
-    // pościg
-    if (S.phase === 'chase' && !S.busy) {
+    // po 3. pomyłce: postać stoi w oddali między drzewami i się wpatruje (nie goni); co jakiś czas, gdy nie patrzymy, zmienia miejsce
+    if (S.phase === 'watch' && !S.busy) {
       const cr = S.cr; cr.visible = true;
       const dx = character.position.x - cr.position.x, dz = character.position.z - cr.position.z, d = Math.hypot(dx, dz);
-      const stop = currentPuzzle ? 5.5 : 1.4, sp = d > 22 ? 0 : (currentPuzzle ? 0.9 : 2.25);
-      if (d > 26) { const b = freeSpotAround(character.position, 15, 18, true); cr.position.set(b.x, groundLevelAt(b.x, b.z), b.z); }   // zgubił trop? pojawia się znów za plecami
-      else if (d > stop) { cr.position.x += dx / d * sp * dt; cr.position.z += dz / d * sp * dt; cr.position.y = groundLevelAt(cr.position.x, cr.position.z); }
-      else if (!currentPuzzle) {                                     // dopadł — skok, krzyk i znika w mroku (do 4. pomyłki nie łapie)
-        SND.sting(0.08); S.red.classList.add('on'); setTimeout(() => S && S.red.classList.remove('on'), 350);
-        const b = freeSpotAround(character.position, 16, 20, true); cr.position.set(b.x, groundLevelAt(b.x, b.z), b.z);
+      const f = { x: -Math.sin(S.yaw), z: -Math.cos(S.yaw) }, seen = (-dx * f.x - dz * f.z) / (d || 1) > 0.6;
+      if ((now > (S.nextMove || 0) && !seen) || d > 24 || d < 8) {
+        const q = freeSpotAround(character.position, 12, 17, false); cr.position.set(q.x, groundLevelAt(q.x, q.z), q.z);
+        S.nextMove = now + R(9000, 15000); if (Math.random() < 0.6) SND.twig(panOf(cr.position), 0.3);
       }
       cr.lookAt(character.position.x, cr.position.y, character.position.z);
-      animCreature(t, d > stop ? sp / 2 : 0);
-      S.stepC = (S.stepC || 0) - dt * sp; if (S.stepC <= 0 && sp > 0) { S.stepC = 1.1; SND.step(panOf(cr.position), clamp(0.5 - d / 40, 0.05, 0.45)); }
-      // bicie serca szybsze, gdy jest blisko
-      S.hb -= dt; if (S.hb <= 0) { S.hb = clamp(d / 14, 0.32, 1.3); SND.heart(clamp(0.45 - d / 50, 0.08, 0.4)); }
-      S.red.style.opacity = d < 8 ? String(clamp((8 - d) / 8, 0, 0.8)) : '';
+      animCreature(t, 0);
+      S.hb -= dt; if (S.hb <= 0) { S.hb = seen ? 0.55 : 1.0; SND.heart(seen ? 0.22 : 0.12); }
+      S.red.style.opacity = '';
     }
   };
 })();
