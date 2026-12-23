@@ -77,7 +77,7 @@ ulica:[g=>{niebo(g,'#8fd3f4','#d5eefa','#fff4dc');obloki(g,'#ffffffcc',9);for(le
   g.fillStyle='#b9c98a';g.fillRect(0,540,W,60);rr(g,0,560,W,70,0,'#d9d2c6');for(let i=0;i<20;i++)rr(g,i*82,564,78,30,4,i%2?'#cfc7ba':'#e4ddd2');
   g.fillStyle=pion(g,625,790,'#6d7480','#545b68');g.fillRect(0,625,W,165);for(let i=0;i<9;i++)rr(g,30+i*185,700,100,13,5,'#fff6c8');rr(g,0,618,W,12,0,'#f1ece2');
   rr(g,0,786,W,12,0,'#f1ece2');rr(g,0,796,W,110,0,'#d9d2c6');for(let j=0;j<2;j++)for(let i=-1;i<14;i++)rr(g,i*124+j*60,802+j*48,118,44,5,(i+j)%2?'#cfc7ba':'#e4ddd2');
-  for(const x of [90,455])rr(g,x-6,545,12,x<99?110:62,5,'#7f8794');
+  for(const x of [90,455])rr(g,x-6,545,12,x<99?250:62,5,'#a9b1bd');
   rr(g,692,350,16,250,6,'#3f4a5c');rr(g,660,345,80,14,7,'#3f4a5c');kolo(g,665,372,24,28,'#fff3b0');kolo(g,735,372,24,28,'#fff3b0');rr(g,676,592,48,14,5,'#2f3848');
   rr(g,1452,360,34,230,10,'#8d5f3e');kepa(g,1470,300,130,'#8cc05c','#6fa548','#5a8f3c')}],
 teatr:[null,g=>{
