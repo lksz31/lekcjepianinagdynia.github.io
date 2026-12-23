@@ -496,3 +496,4 @@ aside{padding-top:1.5rem}
 @media(prefers-reduced-motion:reduce){.mMikrofon{animation:none;box-shadow:0 0 0 6px #f6b83044}}
 .mPisz input{padding:0 .8rem;background:var(--noc);border:2px solid var(--linia);border-radius:6px}
 #mowa .qNag{align-self:flex-start}
+#tryb{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr))}#tryb label{text-align:center}
