@@ -130,7 +130,7 @@ function stripChord() {
   SqChords.set(CHORDS[G.chord]);
 }
 /* ══ Zadanka (płaska lista przystanków) ══ */
-/* Minigry (s.game) to dodatkowe przystanki: mają własne id i nie blokują dalszej drogi,
+/* Minigry (s.game) to dodatkowe przystanki: mają własne id i nie blokują dalszej drogi (wyjątek: rozgniewana chmurka),
    więc numeracja i postęp zwykłych zadanek się nie zmieniają. */
 const STATIONS = [];
 SQ_CHAPTERS.forEach((c, ci) => { let si = 0; c.stations.forEach(s => {
@@ -171,7 +171,7 @@ function renderMap(kc, cur) {
       onPick: (i, x, y) => {
         const a = document.createElement('div'); a.style.cssText = 'position:fixed;left:' + x + 'px;top:' + (y - 20) + 'px;width:1px;height:1px';
         document.body.appendChild(a); setTimeout(() => a.remove(), 50);
-        if (!stUnlocked(i)) { SqAudio.oops(); bubble(a, 'Najpierw ukończ poprzednie zadanko!', 1800, { tag: 'node' }); return; }
+        if (!stUnlocked(i)) { SqAudio.oops(); bubble(a, lockText(i), 1800, { tag: 'node' }); return; }
         bubble(a, esc(stTitle(STATIONS[i])), 900, { tag: 'node' });
         SqAudio.pop(); openStation(i);
       },
@@ -203,7 +203,7 @@ function renderMap(kc, cur) {
   box.innerHTML = h + '</div>';
   box.querySelectorAll('.mnode').forEach(n => n.onclick = () => {
     const i = +n.dataset.i;
-    if (!stUnlocked(i)) { SqAudio.oops(); bubble(n, 'Najpierw ukończ poprzednie zadanko!', 1800, { tag: 'node' }); return; }
+    if (!stUnlocked(i)) { SqAudio.oops(); bubble(n, lockText(i), 1800, { tag: 'node' }); return; }
     SqAudio.pop(); openStation(i);
   });
 }
@@ -217,15 +217,19 @@ function practiceStation(game) {
 }
 function stTitle(s) { if (s.practice) return SQ_GAMES[s.game].title + ' — trening'; return s.game ? SQ_GAMES[s.game].title + (s.game === 'paletka' ? ': ' + SQ_EX[s.ex - 1].title : s.lvl && SQ_GAMES[s.game].names ? ' ' + s.lvl + ': ' + SQ_GAMES[s.game].names[s.lvl] : '') : s.fly ? SQ_FLY_LEVELS[s.fly].title : SQ_EX[s.ex - 1].title; }
 function prevCore(i) { for (let k = i - 1; k >= 0; k--) if (!STATIONS[k].game) return STATIONS[k]; return null; }
-function stUnlocked(i) { const p = prevCore(i); return ST.set.teacher || !p || (ST.stars[STATIONS[i].id] || 0) > 0 || (ST.stars[p.id] || 0) > 0; }
-/* Rozgniewana chmurka stoi na drodze za zadankiem 6: czeka, dopóki się jej nie rozweseli.
-   Kto był już dalej, zanim pojawiło się to zadanie, ma drogę wolną — nic się nie blokuje. */
+function stUnlocked(i) {
+  const p = prevCore(i); if (ST.set.teacher || !p || (ST.stars[STATIONS[i].id] || 0) > 0) return true;
+  return (ST.stars[p.id] || 0) > 0 && (i <= STORM || stormCleared());   // za chmurkę można przejść dopiero, gdy się rozweseli
+}
+const lockText = i => i > STORM && stUnlocked(STORM) && !stormCleared() ? 'Chmurka nie daje przejść! Najpierw ją rozwesel.' : 'Najpierw ukończ poprzednie zadanko!';
+/* Rozgniewana chmurka stoi na drodze za zadankiem 6 i nie przepuszcza dalej, dopóki się jej nie rozweseli (choć 1 gwiazdka).
+   Kto ukończył coś dalej, zanim pojawiło się to zadanie, ma drogę wolną. */
 const STORM = STATIONS.findIndex(s => s.game === 'burza');
 function stormCleared() { return STORM < 0 || (ST.stars[STATIONS[STORM].id] || 0) > 0 || STATIONS.some((s, i) => i > STORM && !s.game && (ST.stars[s.id] || 0) > 0); }
 /* bieżące zadanko: pierwsze nieukończone; przed chmurką zatrzymujemy się na rozmowę z nią */
 function currentStation() {
   const core = STATIONS.findIndex((s, i) => !s.game && stUnlocked(i) && !(ST.stars[s.id] > 0));
-  return !stormCleared() && core > STORM ? STORM : core;
+  return !stormCleared() && stUnlocked(STORM) && (core < 0 || core > STORM) ? STORM : core;
 }
 function totalStars() { return Object.values(ST.stars).reduce((a, b) => a + b, 0); }
 function chapterDone(ci) { const core = STATIONS.filter(s => s.ch === ci && !s.game); return (ST.stars[core[core.length - 1].id] || 0) > 0; }
@@ -352,7 +356,7 @@ function renderHome() {
   renderMap(kc, cur);
   chap.querySelectorAll('.node').forEach(n => n.onclick = () => {
     const i = +n.dataset.i;
-    if (!stUnlocked(i)) { SqAudio.oops(); bubble(n, 'Najpierw ukończ poprzednie zadanko!', 1800, { tag: 'node' }); return; }
+    if (!stUnlocked(i)) { SqAudio.oops(); bubble(n, lockText(i), 1800, { tag: 'node' }); return; }
     SqAudio.pop(); openStation(i);
   });
   // przyjaciele bonusowi
