@@ -343,6 +343,8 @@ const SqLab = (() => {
      można złapać balon palcem/myszką, przesuwać go i rzucać nim w inne balony. Zostają przy „Graj dalej”. */
   let DL_KEEP = [], dlRaf = 0, dlDrag = null;
   const DL_HUE = { C: 150, D: 340, E: 210, F: 50, G: 0, A: 230, H: 300 };
+  /* gdzie na obrazku „X-dmucha” jest buzia (x, y w ułamkach obrazka) i w którą stronę rośnie balonik (dx, dy) */
+  const DL_MOUTH = { A: [0.79, 0.4, 0.35, 0.1], C: [0.425, 0.43, 0, 0.3], D: [0.76, 0.42, 0.35, 0.1], E: [0.61, 0.435, 0.3, 0.35], F: [0.41, 0.385, 0, 0.3], G: [0.64, 0.405, 0.55, 0.2], H: [0.59, 0.405, 0.55, 0.2] };
   function dlMakeEl(k) {
     const e = document.createElement('div'); e.className = 'dl-kept'; e.style.setProperty('--h', k.h); e.style.width = e.style.height = (k.r * 2) + 'px';
     e.innerHTML = '<b>' + k.n + '</b>'; stage.firstChild.appendChild(e); k.el = e;
@@ -412,8 +414,11 @@ const SqLab = (() => {
     const q = g.seq[g.pos]; if (!q) return; g.lock = false;
     document.querySelectorAll('.dl-card').forEach((c, i) => c.classList.toggle('now', i === g.pos));
     const cur = document.querySelector('.dl-card.now'); if (cur) cur.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
-    $('#dlA').innerHTML = animal(q.n, 'stoi'); $('#dlS').className = 'dl-splat';
+    const mo = DL_MOUTH[q.n];
+    $('#dlA').innerHTML = animal(q.n, mo ? 'dmucha' : 'stoi'); $('#dlS').className = 'dl-splat';
     const b = $('#dlB'), w = dlWin(q); b.className = 'dl-balloon' + (q.long ? ' long' : ''); b.style.setProperty('--f', 0);
+    if (mo) { b.style.left = (mo[0] * 100) + '%'; b.style.top = (mo[1] * 100) + '%'; b.style.setProperty('--dx', mo[2]); b.style.setProperty('--dy', mo[3]); }   // balonik wyrasta z buzi
+    else { b.style.left = b.style.top = ''; b.style.setProperty('--dx', 0); b.style.setProperty('--dy', 0); }
     b.style.setProperty('--a', (w[0] / DL_FULL).toFixed(3)); b.style.setProperty('--b', (w[1] / DL_FULL).toFixed(3));
     $('#dlM').innerHTML = q.long ? ch(q.n).name + ' dmucha <b>duży balon</b>: przytrzymaj ' + q.n + ' i puść w zielonej strefie!' : ch(q.n).name + ' dmucha <b>mały balonik</b>: krótko naciśnij ' + q.n + '!';
     score('🫧 <b>' + g.ok + '</b> / ' + g.seq.length); prog(g.pos / g.seq.length);
@@ -437,7 +442,7 @@ const SqLab = (() => {
     const card = document.querySelectorAll('.dl-card')[g.pos]; card.classList.add(ok ? 'ok' : 'bad');
     const q = g.seq[g.pos], A = $('#dlA');
     if (ok) { g.ok++; SqAudio.pop(); if (A) A.innerHTML = animal(q.n, 'skacze'); dlFloat(q); } else { SqAudio.oops(); if (how === 'burst') SqAudio.pop(); }
-    if (how === 'burst') { $('#dlS').classList.add('on'); if (A) A.innerHTML = animal(q.n, 'ups'); }      // pękł: guma na buzi
+    if (how === 'burst') { if (A) A.innerHTML = animal(q.n, DL_MOUTH[q.n] ? 'guma' : 'ups'); if (!DL_MOUTH[q.n]) $('#dlS').classList.add('on'); }      // pękł: cała buzia w gumie (obrazek „X-guma”)
     $('#dlM').textContent = text; g.pos++;
     const b = $('#dlB'); b.classList.remove('inzone'); b.classList.add(how === 'burst' ? 'burst' : how === 'small' ? 'shrink' : 'gone');
     if (g.pos >= g.seq.length) { score('🫧 <b>' + g.ok + '</b> / ' + g.seq.length); prog(1); later(g, 1200, () => finish(g.ok / g.seq.length, 'Balony w sam raz: <b>' + g.ok + '</b> z ' + g.seq.length)); }

@@ -8,13 +8,13 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 /* ══ Stan i zapis ══ */
 const SAVE_KEY = 'squishyPrzygoda.v1';
 const ST = { stars: {}, chars: ['C', 'D', 'E'], seen: {}, kibic: 'C',
-             set: { sound: true, music: true, voice: true, voiceMode: 'zwierzaki', micSens: 'mid', teacher: false } };
+             set: { sound: true, music: true, voice: true, voiceMode: 'zwierzaki', micSens: 'mid', teacher: false, fx: 'auto' } };
 function load() {
   try {
     const d = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null');
     if (d && typeof d === 'object') {
       Object.assign(ST, d);
-      ST.set = Object.assign({ sound: true, music: true, voice: true, voiceMode: 'zwierzaki', micSens: 'mid', teacher: false }, d.set || {});
+      ST.set = Object.assign({ sound: true, music: true, voice: true, voiceMode: 'zwierzaki', micSens: 'mid', teacher: false, fx: 'auto' }, d.set || {});
       if (d.set && d.set.voice === false && !d.set.voiceMode) ST.set.voiceMode = 'cisza';
       ST.chars = (ST.chars || []).filter(k => SQ_CHARS[k] || SQ_BONUS.some(b => b.key === k));   // usunięci przyjaciele znikają z zapisu
       if (!ST.chars.includes(ST.kibic)) ST.kibic = 'C';
@@ -29,6 +29,8 @@ function applySettings() {
   SqBabble.enabled = ST.set.voiceMode === 'zwierzaki';
   SqMusic.enabled = SqChords.enabled = SqInst.enabled = ST.set.music !== false;
   SqMic.sens = ST.set.micSens;
+  window.SQ_FX = ST.set.fx || 'auto';               // efekty graficzne mapy (gora.js czyta to przy starcie i po zmianie)
+  if (window.sqFxApply) window.sqFxApply();
 }
 
 /* ══ Postacie ══ */
@@ -462,6 +464,7 @@ function openSettings() {
     '<div class="set-row"><div>🎵 Muzyczka i akordy<small>Spokojna muzyka na mapie, a w paskach akordy czekające na dźwięk.</small></div>' + sw('sMusic', ST.set.music !== false) + '</div>' +
     '<div class="set-row"><div>🗣️ Głos zwierzątek<small>„Zwierzęcy” — gadają sylabkami, każde na swojej nucie (Czesio na C … Hania na H).</small></div><select id="sVoiceMode"><option value="zwierzaki">zwierzęcy</option><option value="lektor"' + (SqVoice.available() ? '' : ' disabled') + '>lektor czyta słowa</option><option value="cisza">bez głosu</option></select></div>' +
     '<div class="set-row"><div>🎤 Czułość mikrofonu<small>Wyższa — słyszy cichsze pianino, ale też więcej hałasu.</small></div><select id="sMic"><option value="low">niska</option><option value="mid">średnia</option><option value="high">wysoka</option></select></div>' +
+    '<div class="set-row"><div>✨ Efekty graficzne mapy<small>Światło, cienie chmur, mgła, poświata. Na słabszym telefonie wybierz „lekkie” albo „wyłączone”.</small></div><select id="sFx"><option value="auto">automatycznie</option><option value="2">pełne</option><option value="1">lekkie</option><option value="0">wyłączone</option></select></div>' +
     '<div class="set-row"><div>👩‍🏫 Tryb nauczyciela<small>Wszystkie zadanka otwarte od razu (gwiazdki i postacie nadal zdobywa się normalnie).</small></div>' + sw('sTeach', ST.set.teacher) + '</div>' +
     '<div class="set-row"><div>🔑 Kod<small>Kod dostępu do wersji testowej.</small></div><span class="code-in"><input id="sCode" type="password" autocomplete="off" autocapitalize="off" placeholder="kod"><button class="chip-btn" id="sCodeOk">OK</button></span></div>' +
     '<div class="set-row" style="border:none"><div>🔄 Resetuj postęp w grze<small>Zeruje gwiazdki, rekordy, fabułę góry i odblokowane postacie. Ustawienia zostają.</small></div><button class="chip-btn" id="sResetMap">Resetuj</button></div>' +
@@ -472,6 +475,8 @@ function openSettings() {
   $('#sVoiceMode').value = ST.set.voiceMode;
   $('#sVoiceMode').onchange = e => { ST.set.voiceMode = e.target.value; applySettings(); save(); const c = ch(ST.kibic) || ch('C'); say('Cześć! Tak teraz mówię!', c); };
   $('#sMic').onchange = e => { ST.set.micSens = e.target.value; applySettings(); save(); };
+  $('#sFx').value = ST.set.fx || 'auto';
+  $('#sFx').onchange = e => { ST.set.fx = e.target.value; applySettings(); save(); };
   $('#sResetMap').onclick = () => {
     if (!confirm('Zresetować cały postęp w grze? Gwiazdki, rekordy, fabuła i odblokowane postacie znikną.')) return;
     Object.assign(ST, { stars: {}, chars: ['C', 'D', 'E'], seen: { intro: true }, kibic: 'C', records: {} }); save();
