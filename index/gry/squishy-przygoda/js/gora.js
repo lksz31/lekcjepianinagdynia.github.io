@@ -77,7 +77,12 @@ if (R) {
   let YC = 1e9;                                    // od tej wysokości zbocze zwija się do tyłu (szczyt)
   const zBase = y => (y >= 0 ? -0.42 * y : -0.42 * y + 0.16 * y * y) - (y > YC ? 0.2 * (y - YC) * (y - YC) : 0);
   const bump = (x, y) => { const k = TAU * x / W; return 0.35 * Math.sin(3 * k + 0.25 * y) + 0.18 * Math.sin(7 * k - 0.4 * y + 1.7) + 0.1 * Math.sin(13 * k + 0.8 * y + 0.4); };
-  const zOf = (x, y) => zBase(y) + bump(x, y);
+  const zS = (x, y) => zBase(y) + bump(x, y);      // gładkie zbocze
+  /* Rzeźba terenu: mapy wysokości policzone z tych samych obrazków (gora/wys/*.webp, jaśniej = wyżej). Skały na zboczach i głazy na czubku
+     naprawdę wystają z góry. Pod ścieżką, mostkiem, stacjami i korytem rzeki teren jest wyrównany (REL.mask). */
+  const REL = { wall: null, mask: null, MW: 1024, MH: 0, sum: {}, K: 0.95, SK: 1.9 };
+  let relief = () => 0;
+  const zOf = (x, y) => zS(x, y) + relief(x, y);
   const wrapTo = (x, ref) => x + W * Math.round((ref - x) / W);       // ta kopia x, która jest najbliżej ref
 
   const pn = k => A + 'pano/' + k + '.webp', twice = k => [pn(k), { src: pn(k), flip: true }, pn(k), { src: pn(k), flip: true }];
@@ -132,8 +137,8 @@ if (R) {
   const lifeU = [0, 1, 2, 3].map(() => ({ value: 0.15 })), lifeWant = [0.15, 0.15, 0.15, 0.15];
   /* Zawijanie pod szczytem: na dole zbocze jest płaskie, wyżej coraz mocniej zawija się w walec wokół szczytu
      (wygląda, jakbyśmy obchodzili górę dookoła). Robi to shader dla wszystkiego, co leży na górze. */
-  const BU = { uCamX: { value: 0 }, uYB0: { value: 0 }, uYT: { value: 1 }, uW: { value: W }, uYC: { value: YC }, uRC: { value: W / TAU } };
-  BU.uYT.value = TOP - 2.5;
+  const BU = { uCamX: { value: 0 }, uYB0: { value: 0 }, uYT: { value: 1 }, uW: { value: W }, uYC: { value: YC }, uRC: { value: W / TAU }, uRiv: { value: null }, uRivY: { value: new THREE.Vector4() } };
+  BU.uYT.value = TOP - 2.5; BU.uYB0.value = tierY('Ł2')[0];
   const CAP_Y0 = TOP - 9.2, CAP_Y1 = TOP - 4.6;   // od CAP_Y0 całą kopułę szczytu pokrywa „czapa” z tekstury skał (bez rozciągania); ściany kończą się na CAP_Y1
   const BEND_GLSL = `uniform float uCamX, uYB0, uYT, uW, uYC, uRC;
     varying float vBA; varying float vBY;
@@ -168,19 +173,37 @@ if (R) {
     const yy = y < ys ? y : ys + Math.sin(ph) * (6 + r * 0.22) + r * 0.16 * n * Math.sin(2 * ph);
     return new THREE.Vector3(cx + rr * Math.sin(ang), yy, zs - r + rr * Math.cos(ang));
   }
+  // to samo miejsce na nieruchomej górze (do mierzenia odległości na kopule): rr — odległość od osi, yb — wysokość, th — kąt, r — promień zbocza
+  function domeP(x, y) {
+    const uYT = TOP - 2.5, th = TAU * x / W, n = 0.12 * Math.sin(3 * th + 1.3) + 0.07 * Math.sin(7 * th + 0.4) + 0.04 * Math.sin(13 * th + 2.2);
+    const r = W / (TAU * (0.42 + 0.58 * smJ(tierY('Ł2')[0], uYT, y))), ys = uYT - 3.5, t = Math.min(1, Math.max(0, (y - ys) / 6)), ph = t * Math.PI / 2;
+    return { rr: (r + bump(x, y) + 0.3) * Math.pow(Math.max(Math.cos(ph), 0), 1 + n * Math.cos(ph)), yb: y < ys ? y : ys + Math.sin(ph) * (6 + r * 0.22) + r * 0.16 * n * Math.sin(2 * ph), th, r };
+  }
   function bendify(mat) {
     if (mat.__b) return; mat.__b = true;
     const prev = mat.onBeforeCompile;
     mat.onBeforeCompile = (sh, r) => {
       if (prev) prev.call(mat, sh, r);
-      Object.assign(sh.uniforms, BU);
-      sh.vertexShader = BEND_GLSL + sh.vertexShader
-        .replace('#include <project_vertex>', 'vec4 wpB = modelMatrix * vec4(transformed, 1.0); wpB.xyz = bendP(wpB.xyz); vec4 mvPosition = viewMatrix * wpB; gl_Position = projectionMatrix * mvPosition;')
+      Object.assign(sh.uniforms, BU); const cap = !!mat.userData.cap; if (cap) Object.assign(sh.uniforms, capU);
+      sh.vertexShader = BEND_GLSL + (cap ? `uniform sampler2D uHm; uniform float uHk; attribute float aM; varying vec3 vcT, vcV, vcN; varying vec3 vcH;
+        float zsF(float y) { return (y >= 0.0 ? -0.42 * y : -0.42 * y + 0.16 * y * y) - (y > uYC ? 0.2 * (y - uYC) * (y - uYC) : 0.0); }\n` : '') + sh.vertexShader
+        .replace('#include <project_vertex>', 'vec4 wpB = modelMatrix * vec4(transformed, 1.0); ' + (cap ? `vec3 pw = wpB.xyz, cT = bendP(pw + vec3(0.08, 0.0, 0.0)), cV = bendP(vec3(pw.x, pw.y - 0.05, pw.z - zsF(pw.y) + zsF(pw.y - 0.05)));` : '') + 'wpB.xyz = bendP(wpB.xyz); ' + (cap ? `
+          // głazy: punkt siatki wysuwa się prostopadle do powierzchni kopuły o wysokość z mapy
+          cT -= wpB.xyz; cV = wpB.xyz - cV; vcT = length(cT) > 1e-4 ? normalize(cT) : vec3(1.0, 0.0, 0.0); vcV = normalize(cV + vec3(0.0, 1e-5, 0.0)); vcN = cross(vcT, vcV); vcN = length(vcN) > 1e-3 ? normalize(vcN) : vec3(0.0, 1.0, 0.0);
+          vcH = vec3(uv, aM); wpB.xyz += vcN * (texture2D(uHm, uv).r * uHk * aM);` : '') + 'vec4 mvPosition = viewMatrix * wpB; gl_Position = projectionMatrix * mvPosition;')
         .replace('vec4 mvPosition = modelViewMatrix * vec4( 0.0, 0.0, 0.0, 1.0 );', 'vec4 wcB = modelMatrix * vec4(0.0, 0.0, 0.0, 1.0); wcB.xyz = bendP(wcB.xyz); vec4 mvPosition = viewMatrix * wcB;');
       // zawinięta góra rysowana tylko raz dookoła (bez nakładających się kopii zbocza)
-      if (sh.vertexShader.includes('wpB')) sh.fragmentShader = 'varying float vBA; varying float vBY;\n' + sh.fragmentShader.replace('void main() {', 'void main() {\n  if (abs(vBA) > 3.14159) discard;' + (mat.userData.cap || !mat.userData.wall ? '' : '\n  if (vBY > ' + (CAP_Y1 + 1.3).toFixed(3) + ') discard;'));
+      const ground = mat.userData.wall || mat.userData.cap;   // ziemia: w miejscu rzeki ma otwór, w którym leży wklęsłe koryto
+      if (sh.vertexShader.includes('wpB')) sh.fragmentShader = 'varying float vBA; varying float vBY;\n' + (ground ? 'uniform float uCamX, uRC; uniform sampler2D uRiv; uniform vec4 uRivY;\n' : '') + (cap ? 'uniform sampler2D uHm; uniform float uHk, uHw; varying vec3 vcT, vcV, vcN; varying vec3 vcH;\n' : '') + sh.fragmentShader.replace('void main() {', 'void main() {\n  if (abs(vBA) > 3.14159) discard;' + (ground ? `
+        { float ry = (vBY - uRivY.x) / (uRivY.y - uRivY.x);
+          if (ry > 0.0 && ry < 1.0) { vec4 rv = texture2D(uRiv, vec2(0.5, ry)); float dx = vBA * uRC + uCamX - uRivY.z - rv.r; dx -= uRivY.w * floor(dx / uRivY.w + 0.5); if (abs(dx) < rv.g) discard; } }` : '') + (mat.userData.cap || !mat.userData.wall ? '' : '\n  if (vBY > ' + (CAP_Y1 + 1.3).toFixed(3) + ') discard;'));
+      if (cap) sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_begin>', `#include <normal_fragment_begin>
+        { // normalna z mapy wysokości: każdy głaz ma swoją jasną i ciemną stronę
+          const float e = 1.0 / 512.0; vec2 g = vec2(texture2D(uHm, vcH.xy + vec2(e, 0.0)).r - texture2D(uHm, vcH.xy - vec2(e, 0.0)).r, texture2D(uHm, vcH.xy + vec2(0.0, e)).r - texture2D(uHm, vcH.xy - vec2(0.0, e)).r) / (2.0 * e) * uHk * vcH.z / uHw;
+          float gl = length(g); g *= min(1.0, 1.7 / max(gl, 1e-3)); vec2 rd = normalize(vcH.xy - 0.5 + 1e-5), td = vec2(rd.y, -rd.x);
+          vec3 nw = normalize(mix(vec3(0.0, 1.0, 0.0), vcN - vcT * dot(g, td) + vcV * dot(g, rd), smoothstep(0.003, 0.03, length(vcH.xy - 0.5)))); normal = normalize((viewMatrix * vec4(nw, 0.0)).xyz); }`);
     };
-    mat.customProgramCacheKey = () => 'bend|' + mat.type + '|' + (prev ? prev.toString().length : 0);
+    mat.customProgramCacheKey = () => 'bend|' + (mat.userData.wall ? 'w|' : mat.userData.cap ? 'c|' : '') + mat.type + '|' + (prev ? prev.toString().length : 0);
     mat.needsUpdate = true;
   }
   function withLife(mat, ci) {                     // wyschnięta, płowa ziemia ↔ soczyste kolory (zależnie od postępu)
@@ -200,12 +223,15 @@ if (R) {
   const walls = new THREE.Group(); M.add(walls);       // trzy kopie zbocza obok siebie — przesuwane razem z kamerą (pętla)
   function wall(T, map, idx) {
     const ov = idx > 0 ? T.h * FADE / (1 - FADE) : 0, H = T.h + ov, cy = T.y0 - ov + H / 2;
-    const g = new THREE.PlaneGeometry(W, H, 220, 24), p = g.attributes.position;
-    for (let i = 0; i < p.count; i++) {
-      const x = p.getX(i) + W / 2; let yy = p.getY(i) + cy;
-      p.setXYZ(i, x, yy, zOf(x, yy) + 0.012 * idx);
-    }
-    g.computeVertexNormals();
+    // siatka wszystkich pięter jest ta sama (co 0,2 jednostki), więc w zakładkach powierzchnie dokładnie się pokrywają
+    const NX = REL.wall ? 640 : 224, dy = TH / (REL.wall ? 35 : 14), NY = Math.round(H / dy), Z = new Float32Array((NX + 1) * (NY + 1)), y0 = T.y0 - ov, dx = W / NX, CN = 8, cw = NX / CN, geos = [];
+    for (let j = 0; j <= NY; j++) for (let i = 0; i <= NX; i++) Z[j * (NX + 1) + i] = zOf(i * dx, y0 + j * dy);
+    for (let c = 0; c < CN; c++) { const P = [], N = [], U = [], I = [];
+      for (let j = 0; j <= NY; j++) for (let i = 0; i <= cw; i++) { const q = c * cw + i, k = j * (NX + 1), x = q * dx, yy = y0 + j * dy;
+        P.push(x, yy, Z[k + q] + 0.012 * idx); U.push(q / NX, j / NY);
+        const gx = (Z[k + (q + 1) % NX] - Z[k + (q - 1 + NX) % NX]) / (2 * dx), a = Math.max(0, j - 1), b = Math.min(NY, j + 1), gy = (Z[b * (NX + 1) + q] - Z[a * (NX + 1) + q]) / ((b - a) * dy), l = Math.hypot(gx, gy, 1); N.push(-gx / l, -gy / l, 1 / l);
+        if (j < NY && i < cw) { const v = j * (cw + 1) + i, w = v + cw + 1; I.push(v, v + 1, w, w, v + 1, w + 1); } }
+      const g = new THREE.BufferGeometry(); g.setIndex(I); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); geos.push(g); }
     const fm = fxMaps(map);
     const mat = withLife(new THREE.MeshStandardMaterial({ map, normalMap: fm && fm.nt, normalScale: new THREE.Vector2(0.7, 0.7), roughnessMap: fm && fm.rt, roughness: 1, metalness: 0, transparent: idx > 0, polygonOffset: true, polygonOffsetFactor: -idx, polygonOffsetUnits: -idx }), CH_OF[T.name]);
     { const pv = mat.onBeforeCompile; mat.onBeforeCompile = (sh, r) => { if (pv) pv.call(mat, sh, r); sh.uniforms.uTime = FXU.uTime;
@@ -220,11 +246,57 @@ if (R) {
     // wersja bez efektów (jak przed shaderami) — przełączana w Ustawieniach
     const plain = withLife(new THREE.MeshLambertMaterial({ map, transparent: idx > 0, polygonOffset: true, polygonOffsetFactor: -idx, polygonOffsetUnits: -idx }), CH_OF[T.name]);
     plain.userData.wall = true;
-    [-1, 0, 1].forEach(k => { const m = new THREE.Mesh(g, FXC.level > 0 ? mat : plain); m.userData.fxM = mat; m.userData.plM = plain; m.position.x = k * W; m.renderOrder = idx; walls.add(m); });
+    [-1, 0, 1].forEach(k => geos.forEach((g, c) => { const m = new THREE.Mesh(g, FXC.level > 0 ? mat : plain); Object.assign(m.userData, { fxM: mat, plM: plain, cx: (c + 0.5) * W / CN + k * W, y0, y1: y0 + H }); m.frustumCulled = false; m.position.x = k * W; m.renderOrder = idx; walls.add(m); }));
   }
+  const WYS = ['l0', 'l1', 'l2', 'l3', 'p1a', 'p1b', 'p1c', 'p1d', 'p1e', 'p1f', 'p1g', 'p1h', 'p2a', 'p2b', 'p2c', 'p2d', 'p2e', 'p2f', 'p2g', 'p2h', 'p3a', 'p3b', 'p3c', 'p3d', 'p3e', 'p3f', 'p3g', 'p3h', 'p4a', 'p4b', 'p4c'];
+  const TH = TIERS[0].h, OVY = TH * FADE / (1 - FADE);   // wysokość piętra i zakładki, w której piętra się przenikają
+  const grayOf = async n => { const im = await loadImg(A + 'wys/' + n + '.webp?v=1'), c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d', { willReadFrequently: true });
+    x.drawImage(im, 0, 0); const d = x.getImageData(0, 0, c.width, c.height).data, g = new Uint8Array(c.width * c.height); for (let i = 0; i < g.length; i++) g[i] = d[i * 4]; return { g, w: c.width, h: c.height, im }; };
+  const smp = (G, x, y, x0, y0, x1, y1) => { x = Math.min(x1, Math.max(x0, x)); y = Math.min(y1, Math.max(y0, y)); const i = Math.min(x1 - 1, Math.floor(x)), j = Math.min(y1 - 1, Math.floor(y)), a = x - i, b = y - j, k = j * G.w + i;
+    return ((G.g[k] * (1 - a) + G.g[k + 1] * a) * (1 - b) + (G.g[k + G.w] * (1 - a) + G.g[k + G.w + 1] * a) * b) / 255; };
+  function reliefMask() {                          // 1 — teren rzeźbiony, 0 — wyrównany
+    const w = REL.MW, y0 = TIERS[0].y0, k = w / W, h = REL.MH = Math.ceil((TOP - y0) * k), m = REL.mask = new Float32Array(w * h).fill(1);
+    const st = (x, y, r0, r1) => { const cx = x * k, cy = (y - y0) * k, R = r1 * k; for (let j = Math.max(0, Math.floor(cy - R)); j <= Math.min(h - 1, cy + R); j++) for (let i = Math.floor(cx - R); i <= cx + R; i++) {
+      const d = Math.hypot(i - cx, j - cy) / k, v = smJ(r0, r1, d), q = j * w + ((i % w) + w) % w; if (v < m[q]) m[q] = v; } };
+    ROUTE_W.forEach(R => { for (let i = 1; i < R.length; i++) for (let s = 0; s < 4; s++) { const f = s / 4; st(R[i - 1].x + (R[i].x - R[i - 1].x) * f, R[i - 1].y + (R[i].y - R[i - 1].y) * f, 0.5, 1.15); }
+      [R[0], R[R.length - 1]].forEach(p => st(p.x, p.y + 0.6, 1.3, 2.4)); });
+    for (let i = 0; i < river.rows.length; i += 3) { const q = river.rows[i], hw = q.hw / q.m.sx; st(q.x, q.y, hw * 1.45, hw * 1.45 + 0.7); }
+    st(BRIDGE.x, BRIDGE.y, 1.6, 2.6);
+  }
+  const panoH = (T, x, yy) => {                    // wysokość z obrazków jednego piętra; sąsiednie panoramy przenikają się tak samo jak w panoTex
+    const u = ((x / W) % 1 + 1) % 1 * 8, k = Math.min(7, Math.floor(u)), l = (u - k) * 0.86, v = (T.y0 + T.h - yy) / (TH + OVY);
+    const one = (i, q) => { const e = T.pano[(i + 8) % 8], n = (e.src || e).match(/(\w+)\.webp/)[1], id = WYS.indexOf(n); if (id < 0) return 0; const cx = (id % 8) * 320, cy = Math.floor(id / 8) * 137;
+      return smp(REL.wall, cx + (e.flip ? 1 - q : q) * 319, cy + v * 136, cx, cy, cx + 319, cy + 136); };
+    const a = one(k, l); if (l >= 0.14) return a; const f = l / 0.14; return a * f + one(k - 1, l + 0.86) * (1 - f); };
+  function wallRelief(x, y) {
+    const ti = Math.min(TIERS.length - 1, Math.max(0, Math.floor((y - TIERS[0].y0) / TH + 1e-6))); let h = panoH(TIERS[ti], x, y);
+    const up = TIERS[ti + 1]; if (up) { const f = (y - up.y0 + OVY) / OVY; if (f > 0) h += (panoH(up, x, y) - h) * (f < 0.55 ? f / 0.55 * 0.6 : 0.6 + (f - 0.55) / 0.45 * 0.4); }   // w zakładce oba piętra mają JEDNĄ wspólną rzeźbę
+    const k = REL.MW / W, j = Math.min(REL.MH - 1, Math.max(0, Math.round((y - TIERS[0].y0) * k))), i = ((Math.round(x * k) % REL.MW) + REL.MW) % REL.MW;
+    return h * REL.K * REL.mask[j * REL.MW + i] * (1 - smJ(CAP_Y0 - 0.6, CAP_Y0 + 1.6, y)) * smJ(TIERS[0].y0, TIERS[0].y0 + 1.5, y);
+  }
+  /* czubek: gdzie na okrągłym obrazku szczytu leży punkt (x, y) i jak wysoki jest tam głaz */
+  const capS = { max: 0, c: new Map() };
+  const capArc = (x, y) => { let s = 0, p = null; const n = 90, H = TOP - CAP_Y0; for (let k = 0; k <= n; k++) { const yy = Math.max(y, TOP - H * k / n), q = domeP(x, yy); if (p) s += Math.hypot(q.rr - p.rr, q.yb - p.yb); p = q; if (yy <= y) break; } return s; };
+  const capMask = (x, y) => {                       // rynna, brzegi jeziorka i ścieżka zostają na równym
+    if (y < CAP_Y0) return 0; let d = 9; const near = river.rows; for (let i = 0; i < near.length && near[i].y > CAP_Y0 - 1; i += 2) { const q = near[i]; d = Math.min(d, Math.hypot((wrapTo(q.x, x) - x) * q.m.sx, (q.y - y) * q.m.sy) - q.hw * 1.3); }
+    if (y < 51) { const S0 = ROUTE_W[3][0], m = metric(x, y); d = Math.min(d, Math.hypot((wrapTo(S0.x, x) - x) * m.sx, (S0.y + 0.5 - y) * m.sy) - 1.9);      // przy stacji kolejki i wzdłuż dróżki teren jest wydeptany
+      for (let i = 1; i <= BREACH; i++) for (let s = 0; s < 3; s++) { const a = ROUTE_W[3][i - 1], b = ROUTE_W[3][i], f = s / 3; d = Math.min(d, Math.hypot((wrapTo(a.x + (b.x - a.x) * f, x) - x) * m.sx, (a.y + (b.y - a.y) * f - y) * m.sy) - 0.45); } }
+    return smJ(0.0, 0.5, d) * smJ(CAP_Y0 + 0.9, CAP_Y0 + 2.6, y); };
+  function capRelief(x, y) {
+    if (y <= CAP_Y0 || !REL.sum.sucha || !capS.max) return 0; const G = finaleSeen && REL.sum.woda || REL.sum.sucha, key = (G === REL.sum.woda ? 'w' : 's') + Math.round(((x % W) + W) % W * 40) + ',' + Math.round(y * 40);
+    let v = capS.c.get(key); if (v !== undefined) return v; if (capS.c.size > 4000) capS.c.clear();
+    const th = TAU * x / W, q = capArc(x, y) / capS.max * 0.49; v = smp(G, (0.5 + q * Math.sin(th)) * G.w, (0.5 - q * Math.cos(th)) * G.h, 0, 0, G.w - 1, G.h - 1) * REL.SK * capMask(x, y); capS.c.set(key, v); return v;
+  }
+  const capU = { uHm: { value: null }, uHk: { value: 0 }, uHw: { value: 1 } };
   let built = false, capM = null, pixReady = false;
   function build() {
     if (built) return; built = true;
+    Promise.all([grayOf('zbocza'), grayOf('szczyt'), grayOf('szczyt-woda')]).then(([a, b, c]) => {
+      REL.wall = a; REL.sum.sucha = b; REL.sum.woda = c; [b, c].forEach(G => { const x = new THREE.Texture(G.im); x.colorSpace = THREE.NoColorSpace; x.generateMipmaps = false; x.minFilter = x.magFilter = THREE.LinearFilter; x.needsUpdate = true; G.t = x; });
+      reliefMask(); relief = wallRelief;
+    }).catch(() => {}).then(buildAll);             // bez map wysokości góra jest po prostu gładka
+  }
+  function buildAll() {
     let loaded = 0;
     TIERS.forEach((T, i) => panoTex(T.pano, i > 0).then(t => {
       wall(T, t, i);
@@ -234,15 +306,19 @@ if (R) {
     }).catch(() => {}).finally(() => { ++loaded; setLoad(loaded / TIERS.length); if (loaded === TIERS.length) { pixReady = true; buildTwin(); if (data) layout(); } }));
     { // czapa szczytu
       const tex = L.load(A + 'pano/szczyt.webp'); tex.colorSpace = THREE.SRGBColorSpace; tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-      const H = TOP - CAP_Y0, NX = 256, NY = 64, g = new THREE.PlaneGeometry(W, H, NX, NY), p = g.attributes.position, uv = g.attributes.uv, col = [];
+      const H = TOP - CAP_Y0, NX = 300, NY = 104, g = new THREE.PlaneGeometry(W, H, NX, NY), p = g.attributes.position, uv = g.attributes.uv, col = [];
       const uYT = TOP - 2.5, sm = (a, b, v) => { const t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
       const TILE = 7.5, sAcc = new Float32Array(NX + 1), prev = [], polar = [];
+      // siatka gęstsza tam, gdzie leży sterta głazów (x ≈ 69), rzadsza po drugiej stronie góry
+      const dens = (n, a, b, w) => { const N = 2000, A = [0]; for (let i = 0; i < N; i++) A.push(A[i] + w(a + (b - a) * (i + 0.5) / N)); const R = []; for (let i = 0, k = 0; i <= n; i++) { const q = A[N] * i / n; while (k < N && A[k + 1] < q) k++; R.push(i === n ? b : a + (b - a) * (k + Math.min(1, (q - A[k]) / ((A[k + 1] - A[k]) || 1))) / N); } return R; };
+      const colX = dens(NX, 0, W, x => 1 + 1.6 * smJ(13, 8, Math.abs(x - 69))), arc = y => { const a = domeP(69, y + 0.01), b = domeP(69, y - 0.01); return Math.hypot(a.rr - b.rr, a.yb - b.yb) / 0.02; };
+      const rowY = dens(NY, TOP, CAP_Y0, y => arc(Math.min(TOP - 0.02, y)) * (1 + 1.1 * smJ(CAP_Y0 + 2, CAP_Y0 + 3.5, y) * smJ(TOP - 0.6, TOP - 1.2, y))), msk = [];
       // tekstura szczytu „rozwinięta” od wierzchołka: odległość liczona po powierzchni kopuły (jak skórka pomarańczy),
       // więc skały nie są ani rozciągnięte na zboczach, ani ściągnięte w punkt na samej górze
       for (let i = 0; i < p.count; i++) {
         const row = Math.floor(i / (NX + 1)), c = i % (NX + 1);
-        const x = p.getX(i) + W / 2, yy = p.getY(i) + CAP_Y0 + H / 2, th = TAU * x / W;
-        p.setXYZ(i, x, yy, zOf(x, yy) + 0.3);           // trochę nad ścianą, żeby nigdzie jej nie przebijała (brzeg i tak jest przezroczysty)
+        const x = colX[c], yy = rowY[row], th = TAU * x / W;
+        msk.push(capMask(x, yy)); p.setXYZ(i, x, yy, zS(x, yy) + 0.3);           // trochę nad ścianą, żeby nigdzie jej nie przebijała (brzeg i tak jest przezroczysty)
         const n = 0.12 * Math.sin(3 * th + 1.3) + 0.07 * Math.sin(7 * th + 0.4) + 0.04 * Math.sin(13 * th + 2.2);
         const r = W / (TAU * (0.42 + 0.58 * sm(tierY('Ł2')[0], uYT, yy))), ys = uYT - 3.5;
         const t = Math.min(1, Math.max(0, (yy - ys) / 6)), ph = t * Math.PI / 2;
@@ -253,11 +329,14 @@ if (R) {
         uv.setXY(i, 0.5 + sAcc[c] * Math.sin(th) / TILE, 0.5 + sAcc[c] * Math.cos(th) / TILE);
         polar.push(th, sAcc[c]);
         const jag = 1.1 * Math.sin(5 * th + 0.8) + 0.6 * Math.sin(11 * th + 2.3) + 0.35 * Math.sin(23 * th + 1.1);   // poszarpana granica, jak linia śniegu
-        col.push(1, 1, 1, Math.pow(sm(CAP_Y0 + 1.6 + jag, CAP_Y1 - 0.4 + jag * 0.6, yy), 0.8));   // miękkie, nieregularne przejście ze ściany w czapę
+        col.push(1, 1, 1, Math.pow(sm(CAP_Y0 + 0.6 + jag * 0.45, CAP_Y0 + 2.5 + jag * 0.45, yy), 0.8));   // miękkie, nieregularne przejście ze ściany w czapę
       }
+      for (let i = 1; i < polar.length; i += 2) capS.max = Math.max(capS.max, polar[i]);
+      for (let i = 0; i < p.count; i++) col[i * 4 + 3] *= sm(0.4415, 0.427, polar[i * 2 + 1] / capS.max * 0.49);   // okrągły obrazek kończy się na 0,44 — czapa musi zniknąć wcześniej
+      g.setAttribute('aM', new THREE.Float32BufferAttribute(msk, 1)); capU.uHw.value = capS.max / 0.49; if (REL.sum.sucha) { capU.uHm.value = REL.sum.sucha.t; capU.uHk.value = REL.SK; }
       g.setAttribute('color', new THREE.Float32BufferAttribute(col, 4)); g.computeVertexNormals();
-      const mat = withLife(new THREE.MeshLambertMaterial({ map: tex, transparent: true, vertexColors: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -12, polygonOffsetUnits: -12 }), 3); mat.userData.cap = true;
-      [-1, 0, 1].forEach(k => { const m = new THREE.Mesh(g, mat); m.position.x = k * W; m.renderOrder = 12; walls.add(m); });
+      const mat = withLife(new THREE.MeshLambertMaterial({ map: tex, transparent: true, vertexColors: true, alphaTest: 0.03, polygonOffset: true, polygonOffsetFactor: -12, polygonOffsetUnits: -12 }), 3); mat.userData.cap = true;   // zapisuje głębię: inaczej mgła robi na czubku białą, półprzezroczystą warstwę
+      [-1, 0, 1].forEach(k => { const m = new THREE.Mesh(g, mat); m.frustumCulled = false; m.position.x = k * W; m.renderOrder = 12; walls.add(m); });   // bez odrzucania: kształt powstaje w shaderze (inaczej znikał klin z tyłu czubka)
       // jeśli jest okrągły obrazek całego szczytu z góry (szczyt-kolo.webp), kładziemy go raz na całą kopułę: środek = wierzchołek, brzeg = dół czapy
       L.load(A + 'pano/szczyt-kolo.webp?v=2', t2 => {
         t2.colorSpace = THREE.SRGBColorSpace; t2.anisotropy = 8;
@@ -291,7 +370,7 @@ if (R) {
   /* chmury spowijające nieodkryte etapy aż po szczyt; podnoszą się (rozwiewają) z każdym odkrytym zadankiem */
   const cover = [];
   for (let r = 0; r < 18; r++) for (let i = 0; i < 9; i++) {
-    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: clouds[(r + i) % 4], transparent: true, depthWrite: false, fog: false, opacity: r ? 0.97 : 0.75 }));
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: clouds[(r + i) % 4], transparent: true, depthWrite: false, depthTest: false, fog: false, opacity: r ? 0.97 : 0.75 }));
     s.center.set(0.5, 0.0); s.scale.set(rnd(12, 15), rnd(6, 7.5), 1);
     s.userData = { dx: (i / 9 - 0.5) * 64 + rnd(-2, 2), r, sp: rnd(0.15, 0.35), dy: rnd(-0.3, 0.3) }; s.renderOrder = 41; M.add(s); cover.push(s); high.push(s);
   }
@@ -375,12 +454,14 @@ if (R) {
 
   /* trasy rozdziałów (świat: x w prawo dookoła góry, y w górę). Wyznaczone po namalowanych dróżkach panoram:
      szukanie najtańszej ścieżki, która idzie ZAWSZE w prawo (kamera płynnie sunie w jedną stronę), trzyma się ziemnych
-     dróżek i trawy, a omija skały, drzewa i cienie. Rozdział 1: x 2–62, 2: 67–126, 3: 131–190 (piętro wyżej), szczyt: 195–206 (wspina się na czubek, nad zator). */
-  const ROUTE_W = [[[2,8.1],[3,7.7],[4,7.61],[5,7.76],[6,7.69],[7,7.47],[8,7.35],[9,7.46],[10,7.84],[11,8.15],[12,8.26],[13,8.25],[14,7.99],[15,7.66],[16,7.73],[17,8.79],[18,9.16],[19,8.83],[20,8.53],[21,8.5],[22,8.67],[23,8.79],[24,8.73],[25,8.59],[26,8.36],[27,8.1],[28,7.78],[29,7.13],[30,6.63],[31,6.5],[32,6.62],[33,7.81],[34,8.89],[35,8.84],[36,8.31],[37,8.03],[38,8.15],[39,8.41],[40,8.44],[41,8.1],[42,7.91],[43,7.9],[44,7.84],[45,7.54],[46,7.31],[47,7.17],[48,7.86],[49,7.97],[50,7.82],[51,7.62],[52,7.38],[53,7.25],[54,7],[55,6.2],[56,5.57],[57,5.37],[58,5.58],[59,6.63],[60,7.71],[61,7.89],[62,8]],[[67,21.7],[68,21.63],[69,21.89],[70,22.19],[71,22.28],[72,22.13],[73,21.5],[74,21.26],[75,21.06],[76,20.93],[77,21.17],[78,21.61],[79,21.71],[80,21.93],[81,22.48],[82,22.84],[83,22.68],[84,22.24],[85,21.95],[86,21.98],[87,21.95],[88,21.55],[89,21.3],[90,21.05],[91,21.01],[92,21.19],[93,21.3],[94,21.36],[95,21.75],[96,22.24],[97,22.9],[98,24.08],[99,23.97],[100,23.6],[101,23.5],[102,23.44],[103,23.16],[104,22.67],[105,21.92],[106,21.64],[107,21.56],[108,21.29],[109,20.98],[110,20.82],[111,20.5],[112,20.89],[113,21.93],[114,22.71],[115,22.74],[116,22.3],[117,21.95],[118,21.88],[119,21.61],[120,21.42],[121,21.5],[122,21.65],[123,21.87],[124,22.03],[125,21.97],[126,21.7]],[[131,36.1],[132,35.87],[133,35.89],[134,35.88],[135,35.74],[136,35.34],[137,35.01],[138,34.92],[139,34.99],[140,34.9],[141,34.76],[142,34.62],[143,34.75],[144,35.1],[145,35.56],[146,36.64],[147,36.96],[148,37.54],[149,37.99],[150,38.27],[151,37.72],[152,37.36],[153,37.3],[154,37.1],[155,36.03],[156,35.44],[157,35.23],[158,35.03],[159,34.84],[160,34.91],[161,35.75],[162,37.09],[163,37.15],[164,36.73],[165,36.66],[166,36.5],[167,36.19],[168,35.67],[169,35.4],[170,35.16],[171,34.91],[172,34.67],[173,34.39],[174,34.38],[175,34.32],[176,34.38],[177,35.24],[178,36.78],[179,37.42],[180,37.1],[181,36.92],[182,36.88],[183,36.68],[184,36.29],[185,35.83],[186,35.49],[187,35.31],[188,35.3],[189,35.22],[190,35]],[[195,47.1],[196,47.22],[197,47.55],[198,48.05],[199,48.66],[200,49.35],[201,50.05],[202,50.74],[203,51.35],[204,51.85],[205,52.18],[206,52.3]]].map(seg => seg.map(([x, y]) => ({ x, y })));
+     dróżek i trawy, a omija skały, drzewa i cienie. Rozdział 1: x 2–62, 2: 67–126, 3: 131–190 (piętro wyżej), szczyt: 195 → rozpadlina skalna (197,4) → dookoła sterty głazów nad jeziorko. */
+  const BREACH = 5;   // punkt trasy szczytu, w którym jest rozpadlina (tam stoi finał i tam zaczyna się rzeka)
+  const ROUTE_W = [[[2,8.1],[3,7.7],[4,7.61],[5,7.76],[6,7.69],[7,7.47],[8,7.35],[9,7.46],[10,7.84],[11,8.15],[12,8.26],[13,8.25],[14,7.99],[15,7.66],[16,7.73],[17,8.79],[18,9.16],[19,8.83],[20,8.53],[21,8.5],[22,8.67],[23,8.79],[24,8.73],[25,8.59],[26,8.36],[27,8.1],[28,7.78],[29,7.13],[30,6.63],[31,6.5],[32,6.62],[33,7.81],[34,8.89],[35,8.84],[36,8.31],[37,8.03],[38,8.15],[39,8.41],[40,8.44],[41,8.1],[42,7.91],[43,7.9],[44,7.84],[45,7.54],[46,7.31],[47,7.17],[48,7.86],[49,7.97],[50,7.82],[51,7.62],[52,7.38],[53,7.25],[54,7],[55,6.2],[56,5.57],[57,5.37],[58,5.58],[59,6.63],[60,7.71],[61,7.89],[62,8]],[[67,21.7],[68,21.63],[69,21.89],[70,22.19],[71,22.28],[72,22.13],[73,21.5],[74,21.26],[75,21.06],[76,20.93],[77,21.17],[78,21.61],[79,21.71],[80,21.93],[81,22.48],[82,22.84],[83,22.68],[84,22.24],[85,21.95],[86,21.98],[87,21.95],[88,21.55],[89,21.3],[90,21.05],[91,21.01],[92,21.19],[93,21.3],[94,21.36],[95,21.75],[96,22.24],[97,22.9],[98,24.08],[99,23.97],[100,23.6],[101,23.5],[102,23.44],[103,23.16],[104,22.67],[105,21.92],[106,21.64],[107,21.56],[108,21.29],[109,20.98],[110,20.82],[111,20.5],[112,20.89],[113,21.93],[114,22.71],[115,22.74],[116,22.3],[117,21.95],[118,21.88],[119,21.61],[120,21.42],[121,21.5],[122,21.65],[123,21.87],[124,22.03],[125,21.97],[126,21.7]],[[131,36.1],[132,35.87],[133,35.89],[134,35.88],[135,35.74],[136,35.34],[137,35.01],[138,34.92],[139,34.99],[140,34.9],[141,34.76],[142,34.62],[143,34.75],[144,35.1],[145,35.56],[146,36.64],[147,36.96],[148,37.54],[149,37.99],[150,38.27],[151,37.72],[152,37.36],[153,37.3],[154,37.1],[155,36.03],[156,35.44],[157,35.23],[158,35.03],[159,34.84],[160,34.91],[161,35.75],[162,37.09],[163,37.15],[164,36.73],[165,36.66],[166,36.5],[167,36.19],[168,35.67],[169,35.4],[170,35.16],[171,34.91],[172,34.67],[173,34.39],[174,34.38],[175,34.32],[176,34.38],[177,35.24],[178,36.78],[179,37.42],[180,37.1],[181,36.92],[182,36.88],[183,36.68],[184,36.29],[185,35.83],[186,35.49],[187,35.31],[188,35.3],[189,35.22],[190,35]],[[195,47.1],[196,47.25],[196.9,47.75],[197.45,48.6],[197.5,49.7],[197.35,50.7],[195.6,50.62],[192.62,50.75],[190.1,50.88],[187.77,51.29],[185.79,51.89],[184.25,52.59],[182.93,53.22],[182.37,53.72],[182.55,54.11],[183.39,54.37]]].map(seg => seg.map(([x, y]) => ({ x, y })));
   const ALLP = ROUTE_W.flat();
   const PY0 = ROUTE_W[0][0].y, PY1 = ROUTE_W[3][ROUTE_W[3].length - 1].y;
   const pathX = yy => { let best = ALLP[0], d = 1e9; ALLP.forEach(p => { const e = Math.abs(p.y - yy); if (e < d) { d = e; best = p; } }); return best.x; };
-  const SPRING = { x: ROUTE_W[3][ROUTE_W[3].length - 1].x, y: Math.min(TOP - 0.6, PY1 + 1.6) };   // źródło pod szczytem: tu zaczyna się koryto strumyka
+  const SPRING = { x: ROUTE_W[3][BREACH].x, y: ROUTE_W[3][BREACH].y + 1.2 };   // sterta głazów tuż nad rozpadliną
+  const LAKE = ROUTE_W[3][ROUTE_W[3].length - 1];   // jeziorko na czubku: ostatni poziom (basen)
   const nearPath = (x, yy) => ALLP.some(p => Math.abs(wrapTo(x, p.x) - p.x) < 1.6 && Math.abs(yy - p.y) < 1.3);   // ozdoby nie stają na trasie
   const yr = pts => [Math.min(...pts.map(p => p.y)), Math.max(...pts.map(p => p.y))];
   const CH_Y = [yr(ROUTE_W[0]), yr(ROUTE_W[1]), [yr(ROUTE_W[2])[0], PY1]];   // wysokości rozdziałów (z narysowanej trasy)   // łączniki między piętrami pokonujemy kolejką
@@ -652,102 +733,142 @@ if (R) {
       });
     });
     if (!frontBirds.length) return;                                       // grupka 3 ptaków przelatuje tuż przed kamerą
-    cam.updateMatrixWorld(); const R = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0), U = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 1), F = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 2).multiplyScalar(-1);
     const fb = frontBirds;
-    if (!fb.on) { fb.forEach(b => { b.m.visible = false; }); if (now > fb.next && !far) { fb.on = true; fb.t0 = now; fb.dir = Math.random() < 0.5 ? 1 : -1; fb.dur = rnd(2800, 3800); fb.yy = rnd(-0.4, 1.2); fb.d = rnd(5, 7); } return; }
+    if (!fb.on) { fb.forEach(b => { b.m.visible = false; }); if (now > fb.next && !far) { fb.on = true; fb.t0 = now; fb.dir = Math.random() < 0.5 ? 1 : -1; fb.dur = rnd(2800, 3800); fb.yy = rnd(-0.4, 1.2); fb.d = rnd(5, 7);
+      // tor lotu zostaje w świecie (tam, gdzie teraz patrzymy) — gdy przesuwamy mapę, ptaki zostają na swojej drodze
+      cam.updateMatrixWorld(); fb.P = cam.position.clone(); [fb.R, fb.U, fb.F] = [0, 1, 2].map(i => new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, i)); fb.F.negate();
+      fb.half = fb.d * Math.tan(cam.fov * Math.PI / 360) * cam.aspect + 1.5; } return; }
     const k = (now - fb.t0) / fb.dur; if (k >= 1) { fb.on = false; fb.next = now + rnd(10000, 18000); fb.forEach(b => { b.m.visible = false; }); return; }
-    const half = fb.d * Math.tan(cam.fov * Math.PI / 360) * cam.aspect + 1.5;
+    const half = fb.half;
     fb.forEach((b, i) => { const kk = k - i * 0.06, X = fb.dir * (-half + 2 * half * kk) - fb.dir * i * 0.3, Y = fb.yy + (i - 1) * 0.28 + 0.3 * Math.sin(kk * Math.PI * 2 + i);
-      b.m.visible = true; b.m.position.copy(cam.position).addScaledVector(F, fb.d).addScaledVector(R, X).addScaledVector(U, Y);
+      b.m.visible = true; b.m.position.copy(fb.P).addScaledVector(fb.F, fb.d).addScaledVector(fb.R, X).addScaledVector(fb.U, Y);
       pFrame(b.m.material.map, PR.lot, Math.floor(now / 65 + i * 3) % 4, fb.dir); });
   }
 
 
-  /* ══ Strumyk: od źródła pod szczytem meandruje w dół zbocza. Do finału suche koryto (kamyki), źródło zatyka
-     zator z głazów. Po rozbiciu zatoru tryska gorące źródło (para), a woda spływa korytem aż na sam dół. ══ */
-  const riverX0 = y => SPRING.x + 2.2 * Math.sin((SPRING.y - y) * 0.33) + 1.1 * Math.sin((SPRING.y - y) * 0.81 + 1.3);
-  // zator stoi na namalowanej kupie głazów na czubku (trochę w lewo i wyżej od dawnego miejsca);
-  // koryto zaczyna się przy nim i po kilku jednostkach w dół wraca na swój dawny bieg
-  const JAM_Y = SPRING.y - 2.2, JAM_DX = -4.8, JAM_X = riverX0(JAM_Y) + JAM_DX;
-  const riverX = y => { const t = Math.max(0, Math.min(1, (JAM_Y - y) / 6)), k = 1 - t * t * (3 - 2 * t); return riverX0(y) + JAM_DX * k; };
-  function stripTex(kind) {
-    const c = document.createElement('canvas'); c.width = 128; c.height = 512; const x = c.getContext('2d');
-    const edge = x.createLinearGradient(0, 0, 128, 0);
-    if (kind === 'dry') {
-      edge.addColorStop(0, 'rgba(120,98,72,0)'); edge.addColorStop(0.18, 'rgba(128,104,78,0.85)'); edge.addColorStop(0.5, 'rgba(146,124,96,0.95)'); edge.addColorStop(0.82, 'rgba(128,104,78,0.85)'); edge.addColorStop(1, 'rgba(120,98,72,0)');
-      x.fillStyle = edge; x.fillRect(0, 0, 128, 512);
-      for (let i = 0; i < 420; i++) { const px = 16 + Math.random() * 96, py = Math.random() * 512, r = 2 + Math.random() * 6, l = 150 + Math.random() * 70;
-        const g = x.createRadialGradient(px - r * 0.3, py - r * 0.3, 0.5, px, py, r); g.addColorStop(0, 'rgb(' + (l + 30) + ',' + (l + 26) + ',' + (l + 18) + ')'); g.addColorStop(1, 'rgb(' + (l - 60) + ',' + (l - 64) + ',' + (l - 70) + ')');
-        x.fillStyle = g; x.beginPath(); x.ellipse(px, py, r * 1.2, r, Math.random() * 3, 0, 7); x.fill(); }
-      x.strokeStyle = 'rgba(70,52,36,0.35)'; x.lineWidth = 1.5;
-      for (let i = 0; i < 14; i++) { let px = 30 + Math.random() * 68, py = Math.random() * 512; x.beginPath(); x.moveTo(px, py); for (let k = 0; k < 4; k++) { px += (Math.random() - 0.5) * 14; py += 6 + Math.random() * 10; x.lineTo(px, py); } x.stroke(); }   // spękana ziemia
-    } else if (kind === 'flow') {                                   // same białe smużki nurtu (na obrazek z wodą), tylko środkiem koryta
-      x.strokeStyle = 'rgba(255,255,255,0.6)'; x.lineCap = 'round';
-      for (let i = 0; i < 60; i++) { const px = 46 + Math.random() * 36, py = Math.random() * 512; x.lineWidth = 1 + Math.random() * 2; x.beginPath(); x.moveTo(px, py); x.quadraticCurveTo(px + (Math.random() - 0.5) * 8, py + 10, px + (Math.random() - 0.5) * 5, py + 16 + Math.random() * 18); x.stroke(); }
-    } else {
-      edge.addColorStop(0, 'rgba(140,190,210,0)'); edge.addColorStop(0.2, 'rgba(110,165,190,0.7)'); edge.addColorStop(0.5, 'rgba(150,200,220,0.85)'); edge.addColorStop(0.8, 'rgba(110,165,190,0.7)'); edge.addColorStop(1, 'rgba(140,190,210,0)');
-      x.fillStyle = edge; x.fillRect(0, 0, 128, 512);
-      x.strokeStyle = 'rgba(255,255,255,0.55)'; x.lineCap = 'round';
-      for (let i = 0; i < 60; i++) { const px = 26 + Math.random() * 76, py = Math.random() * 512; x.lineWidth = 1 + Math.random() * 2.5; x.beginPath(); x.moveTo(px, py); x.quadraticCurveTo(px + (Math.random() - 0.5) * 10, py + 10, px + (Math.random() - 0.5) * 6, py + 18 + Math.random() * 20); x.stroke(); }
+  /* ══ Rzeka: zaczyna się w rozpadlinie pod stertą głazów na szczycie i wije się w dół aż do podnóża.
+     Koryto jest NAPRAWDĘ wycięte w zboczu: ściany góry mają w tym miejscu otwór (patrz bendify), a pod nim leży wklęsła rynna
+     z kamykami i spękaną ziemią, liczonymi w shaderze. Do finału jest sucha; po rozbiciu zatoru wypełnia się wodą z góry na dół. ══ */
+  const RIV = [[197.35, 51.05], [197.72, 50.7], [198.55, 50.2], [199.45, 49.5], [199.72, 48.6], [199.84, 47], [200.2, 46], [200.42, 45], [200.4, 44], [200.12, 43], [200.3, 42], [200.9, 41],
+    [201.5, 40], [202.1, 38.8], [202.9, 37.6], [203.5, 36.7], [203.7, 35.8], [203.1, 35], [202.1, 34.3], [201.5, 33.5], [201, 32.5], [200.7, 31.5], [200.9, 30.5], [200.6, 29.3],
+    [199.9, 28.2], [199.9, 27.5], [200.4, 26.6], [200.5, 25.7], [200, 24.7], [199.8, 23.6], [200.1, 22.6], [200.35, 21.6], [200.9, 20.6], [200.85, 19.6], [200.7, 18.5], [200.9, 17.4],
+    [200.6, 16], [200, 14.5], [200.4, 13], [199.6, 11], [200.2, 9], [199.3, 7], [199.9, 5], [199.1, 3], [200.2, 1], [201, -1], [201.4, -3], [201.4, -5]];
+  const riverX = y => {                                // gładka krzywa przez punkty (Catmull–Rom po wysokości)
+    if (y >= RIV[0][1]) return RIV[0][0]; let i = 1; while (i < RIV.length - 1 && RIV[i][1] > y) i++;
+    const a = RIV[i - 1], b = RIV[i], p = RIV[i - 2] || a, n = RIV[i + 1] || b, h = b[1] - a[1], t = Math.max(0, Math.min(1, (y - a[1]) / h));
+    const m0 = (b[0] - p[0]) / ((b[1] - p[1]) || 1) * h, m1 = (n[0] - a[0]) / ((n[1] - a[1]) || 1) * h, t2 = t * t, t3 = t2 * t;
+    return (2 * t3 - 3 * t2 + 1) * a[0] + (t3 - 2 * t2 + t) * m0 + (3 * t2 - 2 * t3) * b[0] + (t3 - t2) * m1; };
+  const RIV_Y0 = RIV[0][1], RIV_Y1 = RIV[RIV.length - 1][1];
+  // wymiary na zboczu: ile prawdziwych jednostek ma krok w bok (sx) i w górę (sy) — na kopule zupełnie inne niż na ścianach
+  const frontP = (x, y) => { const q = domeP(x, y); return [q.rr, zBase(y) - q.r + q.rr, q.yb, q.r]; };
+  const metric = (x, y) => { const a = frontP(x, y - 0.02), b = frontP(x, y + 0.02), c = frontP(x, y); return { sx: c[0] / c[3], sy: Math.hypot(b[1] - a[1], b[2] - a[2]) / 0.04 }; };
+  const river = { fill: 0, want: 0, steam: [], y0: RIV_Y0, y1: RIV_Y1, rows: null, S: 1, U: { uFill: { value: -5 }, uTime: FXU.uTime, uFx: FXU.uFx, uFogC: { value: scene.fog.color }, uFogN: { value: 20 }, uFogF: { value: 52 }, uLife: { value: 0.3 } } };
+  {
+    const N = 1024, rows = [], data = new Float32Array((N + 1) * 4); let s = 0;
+    for (let k = 0; k <= N; k++) {
+      const y = RIV_Y0 + (RIV_Y1 - RIV_Y0) * k / N, x = riverX(y), m = metric(x, y), dx = (riverX(y - 0.03) - riverX(y + 0.03)) * m.sx, dy = -0.06 * m.sy, L = Math.hypot(dx, dy);
+      if (k) { const p = rows[k - 1]; s += Math.hypot((x - p.x) * m.sx, (y - p.y) * m.sy); }
+      const src = Math.min(1, s / 1.1), wob = 1 + 0.16 * Math.sin(s * 1.7 + 0.6) + 0.1 * Math.sin(s * 3.9 + 2);
+      const hw = (0.32 + 0.2 * Math.min(1, s / 7) + 0.12 * k / N) * wob * Math.sqrt(0.05 + 0.95 * src), D = (0.34 + 0.14 * Math.min(1, s / 6)) * (0.35 + 0.65 * src);
+      rows.push({ x, y, s, hw, D, m, tx: dx / L, ty: dy / L });
+      const o = (N - k) * 4; data[o] = x - 200; data[o + 1] = hw * 0.94 / (m.sx * Math.max(0.35, Math.abs(dy) / L)) * (k ? 1 : 0);
     }
-    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapT = THREE.RepeatWrapping; return t;
+    river.rows = rows; river.S = s;
+    const half = new Uint16Array(data.length); for (let i = 0; i < data.length; i++) half[i] = THREE.DataUtils.toHalfFloat(data[i]);
+    const t = new THREE.DataTexture(half, 1, N + 1, THREE.RGBAFormat, THREE.HalfFloatType); t.minFilter = t.magFilter = THREE.LinearFilter; t.needsUpdate = true;
+    BU.uRiv.value = t; BU.uRivY.value.set(RIV_Y1, RIV_Y0, 200, W);
+  }
+  const riverAtS = s => { const r = river.rows; let lo = 0, hi = r.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (r[m].s <= s) lo = m; else hi = m; } return r[lo]; };
+  const nearRiver = (x, y, d) => y < RIV_Y0 + d && y > RIV_Y1 - d && Math.abs(wrapTo(riverX(y), x) - x) < d + 0.7;
+  function riverBuild() {
+    const R0 = river.rows, SX = 26, step = 2, O = Array.from({ length: SX + 1 }, (_, i) => { const u = i / SX * 2 - 1; return Math.sign(u) * Math.pow(Math.abs(u), 0.85) * 1.8; });
+    const pos = [], pu = [], pv = [], ar = [], ix = [], e = 0.03;
+    const at = (x, y) => { const l = 0.13 + 0.21 * smJ(CAP_Y0 - 0.4, CAP_Y0 + 0.3, y); return [x, y, zOf(x, y) + l]; };
+    let n = 0;
+    for (let k = 0; k < R0.length; k += step) { const r = R0[k];
+      O.forEach(o => { const nx = -r.ty, ny = r.tx, x = r.x + nx * o * r.hw / r.m.sx, y = r.y + ny * o * r.hw / r.m.sy;   // w poprzek nurtu, w prawdziwych jednostkach
+        pos.push(...at(x, y)); pu.push(...at(x + e, y)); pv.push(...at(x, y + e)); ar.push(o, r.s, r.hw, r.D); });
+      if (n) for (let i = 0; i < SX; i++) { const a = (n - 1) * (SX + 1) + i, b = a + SX + 1; ix.push(a, b, a + 1, a + 1, b, b + 1); }
+      n++; }
+    const g = new THREE.BufferGeometry(); g.setIndex(ix);
+    [['position', pos, 3], ['aPu', pu, 3], ['aPv', pv, 3], ['aR', ar, 4]].forEach(([k, a, c]) => g.setAttribute(k, new THREE.Float32BufferAttribute(a, c)));
+    const mat = new THREE.ShaderMaterial({ transparent: true, side: THREE.DoubleSide, uniforms: Object.assign({}, BU, river.U),
+      vertexShader: BEND_GLSL + `
+      attribute vec3 aPu, aPv; attribute vec4 aR; uniform float uFill;
+      varying vec4 vR; varying vec3 vT, vU, vN, vP; varying float vF, vD;
+      void main() {
+        vec3 U = bendP((modelMatrix * vec4(aPu, 1.0)).xyz), V = bendP((modelMatrix * vec4(aPv, 1.0)).xyz), C = bendP((modelMatrix * vec4(position, 1.0)).xyz);
+        vT = normalize(U - C); vU = normalize(V - C); vN = normalize(cross(vT, vU));
+        float a = abs(aR.x), D = aR.w;
+        float h = -D * (1.0 - smoothstep(0.42, 1.0, a)) * (1.0 - 0.12 * a) + 0.05 * exp(-pow((a - 1.12) / 0.16, 2.0));
+        vF = smoothstep(uFill + 0.2, uFill - 1.6, aR.y);                              // ile wody już tu dopłynęło
+        float lvl = mix(-D * 1.05, -D * 0.42, vF);
+        vec3 p = C + vN * (max(h, lvl) + 0.02);
+        vR = aR; vP = p; vec4 mv = viewMatrix * vec4(p, 1.0); vD = -mv.z; gl_Position = projectionMatrix * mv;
+      }`,
+      fragmentShader: `
+      precision highp float;
+      uniform float uTime, uFx, uFogN, uFogF, uLife; uniform vec3 uFogC; varying float vBA; varying float vBY;
+      varying vec4 vR; varying vec3 vT, vU, vN, vP; varying float vF, vD;
+      ${NOISE_GLSL}
+      vec2 h2(vec2 p) { return fract(sin(vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)))) * 43758.5453); }
+      // zaokrąglone kamyki: xy — nachylenie, z — wysokość, w — który kamyk
+      vec4 stones(vec2 p, float fill) { vec2 c = floor(p); vec4 best = vec4(0.0);
+        for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) { vec2 g = c + vec2(float(i), float(j)), r = h2(g); if (r.y > fill) continue;
+          vec2 q = p - g - 0.5 - (h2(g + 7.3) - 0.5) * 0.55; float rad = 0.26 + 0.24 * r.x, an = r.y * 9.0; q = mat2(cos(an), -sin(an), sin(an), cos(an)) * q; q.y *= 1.25 + 0.4 * r.x;
+          float d = dot(q, q) / (rad * rad); if (d < 1.0) { float z = sqrt(1.0 - d); if (z * rad > best.z) best = vec4(q / rad, z * rad, r.x * 0.98 + 0.01); } }
+        return best; }
+      float crack(vec2 p) { vec2 c = floor(p); float a = 9.0, b = 9.0; for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) { vec2 g = c + vec2(float(i), float(j)); float d = length(g + h2(g) - p); if (d < a) { b = a; a = d; } else if (d < b) b = d; } return b - a; }
+      void main() {
+        if (abs(vBA) > 3.14159) discard;
+        float o = vR.x, a = abs(o), D = vR.w; vec2 p = vec2(o * vR.z, vR.y);
+        float n1 = fxF(p * 2.3), n2 = fxN(p * 9.0);
+        float edge = a + (n1 - 0.5) * 0.5 + (n2 - 0.5) * 0.14, al = max(1.0 - smoothstep(1.16, 1.5, edge), 1.0 - smoothstep(1.0, 1.07, a));
+        if (al < 0.02) discard;
+        float side = smoothstep(0.42, 1.0, a), inside = 1.0 - smoothstep(0.96, 1.04, a);
+        float slope = a < 1.0 ? D * 6.0 * clamp((a - 0.42) / 0.58, 0.0, 1.0) * (1.0 - clamp((a - 0.42) / 0.58, 0.0, 1.0)) / (0.58 * vR.z) : 0.0;
+        vec3 n = vec3(-sign(o) * slope, 0.0, 1.0);
+        // dno: piasek i spękana ziemia, na brzegach ciemniejsza gleba z korzonkami trawy
+        float sm = fxN(vec2(p.x * 7.0 + n1 * 2.0, p.y * 0.8));   // smugi namyte dawnym nurtem
+        vec3 sand = mix(vec3(0.56, 0.43, 0.275), vec3(0.34, 0.25, 0.155), clamp(n1 * 0.75 + sm * 0.45, 0.0, 1.0)), soil = mix(vec3(0.17, 0.12, 0.075), vec3(0.25, 0.18, 0.105), n2), col = mix(sand, soil, smoothstep(0.55, 0.95, a) * 0.85);
+        float ck = crack(p * 4.6 + n1); col *= mix(1.0, 0.55, (1.0 - smoothstep(0.015, 0.075, ck)) * (1.0 - side) * (1.0 - vF) * smoothstep(0.42, 0.6, fxN(p * 0.9 + 9.0)));
+        vec3 grass = mix(vec3(0.12, 0.17, 0.035), vec3(0.24, 0.28, 0.07), n2); col = mix(col, grass, smoothstep(1.0, 1.25, a + (n1 - 0.5) * 0.6) * (0.55 + 0.35 * uLife));
+        float hb = -D * (1.0 - side);
+        // kamienie: duże przy brzegach, drobne na dnie
+        vec4 s1 = stones(p * vec2(3.4, 3.1), 0.36 + 0.52 * smoothstep(0.35, 0.95, a) * (1.0 - smoothstep(1.15, 1.4, a))), s2 = stones(p * 6.5 + 3.7, 0.62 - 0.35 * smoothstep(1.0, 1.4, a));
+        vec4 st = s1.z > 0.0 ? s1 : s2; float big = s1.z > 0.0 ? 1.0 : 0.45;
+        if (st.z > 0.0) { float g = st.w; vec3 sc = mix(vec3(0.24, 0.235, 0.22), vec3(0.47, 0.44, 0.385), fract(g * 7.7)); sc *= 0.82 + 0.36 * fxN(p * 22.0); sc = mix(sc, vec3(0.16, 0.2, 0.05), smoothstep(0.62, 0.9, fxN(p * 5.0 + 4.0)) * 0.6 * big);
+          float rim = smoothstep(0.0, 0.35, st.z / 0.4); col = mix(col * 0.55, sc, rim); n = normalize(vec3(st.xy * 1.15 + n.xy * 0.5, 0.75)); hb += st.z * 0.28 * big; }
+        else col *= 0.8 + 0.2 * smoothstep(0.0, 0.5, n1);
+        n = normalize(n + vec3((fxN(p * 16.0) - 0.5) * 0.35, (fxN(p * 16.0 + 31.0) - 0.5) * 0.35, 0.0));
+        float ao = mix(0.62, 1.0, smoothstep(-1.0, 0.25, hb / D)) * (1.0 - 0.5 * smoothstep(0.82, 0.97, a) * inside);      // głębiej i pod krawędzią ciemniej
+        vec3 L = normalize(vec3(-8.0, 14.0, 10.0)), V = normalize(cameraPosition - vP), nw = normalize(vT * n.x + vU * n.y + vN * n.z);
+        float dl = max(dot(nw, L), 0.0) * mix(0.12, 1.0, smoothstep(-0.92, -0.25, o + (n2 - 0.5) * 0.12) * inside + (1.0 - inside));   // lewy brzeg rzuca cień na dno
+        vec3 lit = col * ao * (mix(vec3(0.27, 0.32, 0.22), vec3(0.47), 0.5 + 0.5 * nw.y) + vec3(0.42, 0.40, 0.36) * dl * 1.5);
+        // woda: płaska tafla niżej niż brzegi; głębia, drobne fale spływające w dół, odbicie nieba, piana przy kamieniach
+        float lv = mix(-D * 1.05, -D * 0.42, vF), wd = lv - hb, wet = smoothstep(-0.02, 0.012, wd) * smoothstep(0.02, 0.2, vF) * inside;
+        lit *= mix(1.0, 0.6, vF * smoothstep(0.1, -0.02, -wd) * inside);              // mokre kamienie są ciemniejsze
+        if (wet > 0.0) {
+          vec2 q = vec2(p.x * 3.4 + sin(p.y * 1.3) * 0.4, p.y * 1.5 - uTime * 2.1); float w1 = fxN(q * 2.0), w2 = fxN(q * 4.3 + vec2(3.0, uTime * 0.7)), f = w1 * 0.65 + w2 * 0.35;
+          vec3 wn = normalize(vT * (fxN(q * 2.0 + vec2(0.35, 0.0)) - w1) * 1.3 + vU * (fxN(q * 2.0 + vec2(0.0, 0.35)) - w1) * 0.9 + vN);
+          float dep = 1.0 - exp(-wd * 8.0), fr = 0.05 + 0.45 * pow(1.0 - max(dot(wn, V), 0.0), 3.0);
+          vec3 wc = mix(lit * vec3(0.55, 0.85, 0.85), mix(vec3(0.012, 0.13, 0.17), vec3(0.05, 0.30, 0.33), f), dep * 0.86);
+          wc = mix(wc, vec3(0.55, 0.74, 0.9), fr);
+          float w3 = fxN(vec2(p.x * 15.0 + w1 * 2.0, p.y * 3.4 - uTime * 3.4)), foam = smoothstep(0.66, 0.92, f * 0.62 + w3 * 0.38 + 0.4 * exp(-wd * 34.0) + 0.4 * exp(-vR.y * 0.7)) + smoothstep(0.35, 0.0, abs(vF - 0.35)) * 0.8;
+          wc = mix(wc, vec3(0.75, 0.86, 0.88), clamp(foam, 0.0, 1.0) * 0.7);
+          wc += vec3(1.0, 0.95, 0.85) * pow(max(dot(reflect(-L, wn), V), 0.0), 42.0) * 0.7 * uFx;
+          lit = mix(lit, wc, wet);
+        }
+        lit = mix(lit, uFogC, clamp((vD - uFogN) / (uFogF - uFogN), 0.0, 1.0));
+        gl_FragColor = vec4(lit, al);
+        #include <colorspace_fragment>
+      }` });
+    mat.__b = true;                                      // własne zawijanie w shaderze wyżej
+    const mesh = new THREE.Mesh(g, mat); mesh.renderOrder = 13; mesh.frustumCulled = false; M.add(mesh); river.mesh = mesh;
+    // para nad ciepłym jeziorkiem na czubku
+    for (let i = 0; i < 12; i++) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: puffT, transparent: true, depthWrite: false, opacity: 0 })); sp.renderOrder = 29; sp.visible = false; sp.userData.noBend = true; M.add(sp); river.steam.push({ sp, ph: i / 12, a: Math.random() * TAU }); }
   }
   let sumMat = null; const sumTex = {};                 // kopuła szczytu: obrazek z całą kupą głazów / po rozbiciu (z wodą)
-  const river = { water: null, colors: null, fill: 0, want: 0, steam: [], jam: null, n: 0 };
-  function riverBuild() {
-    const y0 = JAM_Y - 0.15, y1 = PY0 - 3, N = 360, SX = 12, Wd = 1.6, XO = -W * Math.floor(riverX(y0) / W);   // XO: przesunięcie do zakresu 0..W (kopie co okrążenie)
-    Object.assign(river, { y0, y1, Wd, SX, XO });
-    const mk = (tex, lift, op) => {
-      const g = new THREE.PlaneGeometry(1, 1, SX, N), p = g.attributes.position, uv = g.attributes.uv, col = [];
-      for (let i = 0; i < p.count; i++) {
-        const u = p.getX(i) + 0.5, t = 0.5 - p.getY(i), y = y0 + (y1 - y0) * t, xc = riverX(y) + XO;
-        const dx = riverX(y + 0.05) - riverX(y - 0.05), k = 1 / Math.hypot(dx / 0.1, 1);       // szerokość prostopadle do koryta
-        const w = Wd * (0.75 + 0.35 * Math.min(1, t * 6)), x = xc + (u - 0.5) * w * k;
-        p.setXYZ(i, x, y, zOf(x, y) + lift);
-        uv.setXY(i, u, t * (y0 - y1) / 1.6);
-        col.push(1, 1, 1, 1);
-      }
-      g.setAttribute('color', new THREE.Float32BufferAttribute(col, 4));
-      const m = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, vertexColors: true, opacity: op, polygonOffset: true, polygonOffsetFactor: -14, polygonOffsetUnits: -14 });
-      m.onBeforeCompile = sh => { sh.uniforms.uTime = FXU.uTime; sh.uniforms.uFx = FXU.uFx; sh.fragmentShader = 'uniform float uTime, uFx;\n' + sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
-        vec2 fxP = vMapUv * vec2(7.0, 26.0); float fxT = uTime * 0.9, fxC = 0.0;
-        for (int i = 0; i < 3; i++) { fxP += vec2(sin(fxP.y * 1.3 + fxT), cos(fxP.x * 1.7 - fxT)) * 0.45; fxC += abs(sin(fxP.x) + sin(fxP.y)); }
-        fxC = pow(clamp(1.0 - fxC / 4.0, 0.0, 1.0), 3.0);
-        diffuseColor.rgb += vec3(0.65, 0.95, 1.0) * fxC * 0.35 * uFx;                  // 08 kaustyki
-        float fxSky = 0.5 + 0.5 * sin(vMapUv.y * 9.0 + uTime * 0.6);
-        diffuseColor.rgb = mix(diffuseColor.rgb, mix(vec3(0.62,0.8,0.98), vec3(1.0,0.97,0.9), fxSky * 0.4), 0.12 * uFx);   // 07 odbicie nieba (płaskie lustro)
-        `); };
-      const mesh = new THREE.Mesh(g, m); mesh.renderOrder = 13; mesh.userData.river = true; return mesh;
-    };
-    const beds = [];
-    [-1, 0, 1].forEach(k => {                                  // kopie co okrążenie (pętla), jak ściany
-      const bed = mk(stripTex('dry'), 0.36, 1); bed.position.x = k * W; walls.add(bed); beds.push(bed);
-    });
-    const wt = stripTex('water'), flow = stripTex('flow'), wmesh = []; river.waters = [];
-    [-1, 0, 1].forEach(k => { const w = mk(wt, 0.38, 0.95); w.position.x = k * W; w.userData.water = true; walls.add(w); river.waters.push(w); wmesh.push(w);
-      const f = mk(flow, 0.385, 0.5); f.position.x = k * W; f.visible = false; f.userData.water = true; walls.add(f); river.waters.push(f); });
-    river.tex = wt; river.N = N;
-    // malowane koryto (suche i z wodą — ta sama kompozycja brzegów); obrazek 384×1536 ≈ 1.35 × 5.4 jednostki
-    const bedImg = (file, meshes, then) => L.load(A + 'spr/' + file, t => { t.colorSpace = THREE.SRGBColorSpace; t.wrapT = THREE.RepeatWrapping; t.repeat.y = 1.6 / 5.4;
-      meshes.forEach(m => { m.material.map = t; m.material.needsUpdate = true; }); if (then) then(); }, undefined, () => {});
-    bedImg('koryto-suche.webp', beds);
-    bedImg('koryto-woda.webp', wmesh, () => { river.tex = flow; wmesh.forEach(m => { m.material.opacity = 1; }); river.waters.forEach(m => { if (!wmesh.includes(m)) m.visible = true; }); });
-    // zator z głazów zatykający źródło (obrazek, jeśli jest; inaczej rysowane głazy)
-    const jamTex = () => { const c = document.createElement('canvas'); c.width = 512; c.height = 300; const x = c.getContext('2d');
-      const stones = [[110, 220, 80], [250, 230, 95], [390, 222, 82], [180, 150, 70], [320, 150, 74], [250, 85, 60], [60, 255, 45], [455, 258, 44]];
-      stones.forEach(([sx, sy, r], i) => { const g = x.createRadialGradient(sx - r * 0.35, sy - r * 0.4, r * 0.1, sx, sy, r * 1.05); const l = 150 + (i * 23) % 40;
-        g.addColorStop(0, 'rgb(' + (l + 50) + ',' + (l + 48) + ',' + (l + 44) + ')'); g.addColorStop(0.7, 'rgb(' + l + ',' + (l - 2) + ',' + (l - 8) + ')'); g.addColorStop(1, 'rgb(' + (l - 70) + ',' + (l - 72) + ',' + (l - 76) + ')');
-        x.fillStyle = g; x.beginPath(); x.ellipse(sx, sy, r * 1.12, r * 0.9, (i % 3 - 1) * 0.3, 0, 7); x.fill();
-        x.fillStyle = 'rgba(120,150,80,0.55)'; x.beginPath(); x.ellipse(sx - r * 0.2, sy - r * 0.75, r * 0.45, r * 0.16, 0, 0, 7); x.fill(); });   // mech na czubkach
-      const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
-    const jm = new THREE.Sprite(new THREE.SpriteMaterial({ map: jamTex(), transparent: true, alphaTest: 0.05 }));
-    jm.center.set(0.5, 0.1); jm.scale.set(2.4, 2.4 * 300 / 512, 1); jm.renderOrder = 26; M.add(jm); river.jam = jm;
-    L.load(A + 'spr/zator-glazy.webp?v=3', t => { t.colorSpace = THREE.SRGBColorSpace; jm.material.map = t; jm.material.needsUpdate = true; jm.scale.set(2.6, 2.6 * t.image.height / t.image.width, 1); }, undefined, () => {});   // mniejszy niż dawniej
-    // para gorącego źródła
-    for (let i = 0; i < 10; i++) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: puffT, transparent: true, depthWrite: false, opacity: 0 })); sp.renderOrder = 34; sp.visible = false; M.add(sp); river.steam.push({ sp, ph: i / 10 }); }
-  }
-  /* koryto jest wcięte w zbocze: tam, gdzie na panoramie są korony drzew albo większe skały, rzeka chowa się pod nimi
-     (maska przezroczystości liczona z pikseli panoram, wzdłuż i w poprzek koryta) */
   // czy w tym miejscu panoramy jest drzewo albo skała (zwierzęta i kwiatki stoją tylko na trawie / ziemi)
   function grassAt(x, yy) {                        // tylko trawa (zielono-żółta, nie ciemna korona drzewa): nie skała, dach, ścieżka ani woda
     const T = TIERS.find(t => yy >= t.y0 && yy < t.y0 + t.h); if (!T || !T.pix) return true;
@@ -757,6 +878,7 @@ if (R) {
     return g > b + 12 && g >= r - 12 && m >= 80 && m <= 205;
   }
   function blockedAt(x, yy, rr = 0.18) {
+    if (nearRiver(x, yy, rr + 0.4)) return true;
     for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) { const px = x + a * rr, py = yy + b * rr; if (riverCovered(px, py, true) || !grassAt(px, py)) return true; }
     return false;
   }
@@ -770,50 +892,26 @@ if (R) {
     if (rock && sat < 22 && m >= 60 && m <= 190) return 1;                 // szara skała (dla zwierząt i kwiatków)
     return 0;
   }
-  function riverMask() {                          // przezroczystość w wierzchołkach koryta: 0 pod drzewem/skałą, 1 na otwartym zboczu
-    river.masked = true;
-    walls.children.filter(m => m.userData.river).forEach(m => {
-      const p = m.geometry.attributes.position, c = m.geometry.attributes.color, mask = new Float32Array(p.count);
-      for (let i = 0; i < p.count; i++) {
-        const x = p.getX(i), y = p.getY(i); let cv = 0;
-        for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) cv += riverCovered(x + a * 0.06, y + b * 0.06);
-        mask[i] = Math.max(0, 1 - cv / 9 * 1.3);
-        if (!m.userData.water) c.setW(i, mask[i]);
-      }
-      m.userData.mask = mask; c.needsUpdate = true;
-    });
-    river.lastFill = -1;
-  }
   const flow = { on: false, done: null };
   function riverStep(now, dt) {
-    if (!river.waters) return;
+    if (!river.mesh) return;
     if (flow.on) {                                          // szybkie, filmowe napełnianie koryta; kwiaty ożywają tam, gdzie dopłynęła woda
-      river.fill = Math.min(1, river.fill + dt * 0.065);
-      const fy = river.y0 + (river.y1 - river.y0) * river.fill;
+      river.fill = Math.min(1, river.fill + dt * 0.062);
+      const fy = riverAtS(river.fill * river.S).y;
       lifeWant[3] = 1; CH_Y.forEach(([a, b], ci) => { if (fy < b) lifeWant[ci] = 1; });
       if (river.fill >= 1) { flow.on = false; const cb = flow.done; flow.done = null; if (cb) setTimeout(cb, 1200); }
     }
-    if (pixReady && !river.masked) riverMask();
     river.want = finaleSeen ? 1 : 0;
-    if (sumMat) { const want = finaleSeen ? sumTex.woda : sumTex.sucha; if (want && sumMat.map !== want) { sumMat.map = want; sumMat.needsUpdate = true; } }
-    river.fill += (river.want - river.fill) * Math.min(1, dt * 0.25) + (river.want > river.fill ? dt * 0.02 : 0);   // woda spływa w dół kilka sekund
-    river.fill = Math.max(0, Math.min(1, river.fill));
-    river.tex.offset.y -= dt * 0.55;                          // nurt
-    if (Math.abs(river.fill - (river.lastFill ?? -1)) > 0.002) {
-      river.lastFill = river.fill;
-      river.waters.forEach(w => { const c = w.geometry.attributes.color, uv = w.geometry.attributes.uv, n = c.count;
-        const mk = w.userData.mask;
-        for (let i = 0; i < n; i++) { const row = Math.floor(i / (river.SX + 1)), t = row / river.N, a = Math.max(0, Math.min(1, (river.fill * 1.08 - t) / 0.04)); c.setW(i, a * (mk ? mk[i] : 1)); }
-        c.needsUpdate = true; });
-    }
-    const sx = wrapTo(JAM_X, camX);
-    if (river.jam) { river.jam.visible = false; river.jam.position.set(sx, JAM_Y - 0.35, zOf(sx, JAM_Y) + 0.6); }   // zator jest namalowany na czubku — osobna sterta niepotrzebna
-    river.steam.forEach(s => {                                 // para unosi się nad gorącym źródłem
-      const on = finaleSeen && !far; s.sp.visible = on; if (!on) return;
-      const t = ((now / 4200 + s.ph) % 1), r = 0.5 + t * 1.6;
-      s.sp.position.set(sx + Math.sin(t * 6 + s.ph * 9) * 0.5 * t, JAM_Y + 0.3 + t * 2.6, zOf(sx, JAM_Y) + 0.9);
-      s.sp.scale.set(r, r, 1); s.sp.material.opacity = 0.55 * Math.sin(Math.PI * t);
-    });
+    if (sumMat) { const want = finaleSeen ? sumTex.woda : sumTex.sucha; if (want && sumMat.map !== want) { sumMat.map = want; sumMat.needsUpdate = true; const G = want === sumTex.woda ? REL.sum.woda : REL.sum.sucha; if (G) capU.uHm.value = G.t; } }
+    if (!flow.on) river.fill = finaleSeen ? 1 : 0;           // koryto pełne dopiero po rozbiciu zatoru
+    river.U.uFill.value = -2 + (river.S + 5) * river.fill; river.U.uLife.value = lifeU[3].value;
+    river.U.uFogN.value = scene.fog.near; river.U.uFogF.value = scene.fog.far;
+    river.mesh.visible = !far; river.mesh.position.x = wrapTo(200, camX) - 200;
+    const on = !far && camY > TOP - 12;                      // para nad ciepłym jeziorkiem
+    if (on) { const lx = wrapTo(LAKE.x, camX), c = bendJS(lx, LAKE.y, zOf(lx, LAKE.y));
+      river.steam.forEach(s => { const t = ((now / 5200 + s.ph) % 1), r = 0.6 + t * 1.5, a = s.a + t * 0.8;
+        s.sp.visible = true; s.sp.position.set(c.x + Math.cos(a) * 2.1, c.y + 0.1 + t * 2.1, c.z + Math.sin(a) * 1.1 - 1); s.sp.scale.set(r, r, 1); s.sp.material.opacity = 0.34 * Math.sin(Math.PI * t); }); }
+    else river.steam.forEach(s => { s.sp.visible = false; });
   }
   /* ══ Góry w tle: pasma coraz bledsze w oddali; obraz przesuwa się wolniej niż góra (głębia) ══ */
   const hills = [];
@@ -837,6 +935,15 @@ if (R) {
   });
   L.load(A + 'pano/tlo-gory.webp', t => {                     // jeśli jest obrazek pasma gór, zastępuje rysowane pasma
     t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; hills.forEach((h, i) => { h.visible = i === 1; }); hills[1].material.map = t; hills[1].material.needsUpdate = true; }, undefined, () => {});
+  // morze chmur pod pasmem gór: widać je, gdy z czubka patrzymy w dół (bez niego widoczna była dolna krawędź obrazka)
+  let sea = null;
+  { const c = document.createElement('canvas'); c.width = 1024; c.height = 256; const x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 0, 256);
+    g.addColorStop(0, 'rgba(214,226,229,0)'); g.addColorStop(0.16, 'rgba(214,226,229,1)'); g.addColorStop(0.5, 'rgba(228,236,240,1)'); g.addColorStop(1, 'rgba(240,245,248,1)'); x.fillStyle = g; x.fillRect(0, 0, 1024, 256);
+    let q = 77; const rn = () => (q = (q * 9301 + 49297) % 233280) / 233280;
+    for (let i = 0; i < 150; i++) { const v = rn(), px = rn() * 1024, py = 34 + v * 215, R = 14 + v * 46; [-1024, 0, 1024].forEach(o => { x.save(); x.translate(px + o, py); x.scale(2.1, 0.62);
+      const b = x.createRadialGradient(0, -R * 0.25, R * 0.1, 0, 0, R); b.addColorStop(0, 'rgba(255,255,255,0.75)'); b.addColorStop(0.6, 'rgba(246,250,252,0.35)'); b.addColorStop(1, 'rgba(225,234,240,0)'); x.fillStyle = b; x.fillRect(-R, -R, 2 * R, 2 * R); x.restore(); }); }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping;
+    sea = new THREE.Mesh(new THREE.PlaneGeometry(420, 110), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, fog: false })); sea.renderOrder = -2.5; scene.add(sea); }
   /* druga góra w rogu (na kolejną część gry): ta sama „sklejanka” pięter, owinięta na stożek i oddalona w mgiełkę */
   let twin = null; const TWIN_P = { k: 0.8, y: 14, py: 0.18, z: -120, s: 0.6 };   // k: jak daleko w prawo (ułamek połowy szerokości widoku)
   function buildTwin() {
@@ -866,11 +973,12 @@ if (R) {
     scene.add(grp); twin = grp;
   }
   function hillsStep() {
-    if (twin) { const P = TWIN_P, narrow = cam.aspect < 1; twin.visible = !far; { const k = P.s * (narrow ? 1.2 : 1); twin.scale.set(k * 2.3, k, k); }   // długa, stołowa   /* na telefonie wyżej i trochę większa, żeby wystawała zza zbocza */
+    if (twin) { const P = TWIN_P, narrow = cam.aspect < 1; twin.visible = !far && topK < 0.98; twin.children.forEach(o => { if (o.userData.op === undefined) o.userData.op = o.material.opacity; o.material.opacity = o.userData.op * (1 - topK); }); { const k = P.s * (narrow ? 1.2 : 1); twin.scale.set(k * 2.3, k, k); }   // długa, stołowa   /* na telefonie wyżej i trochę większa, żeby wystawała zza zbocza */
       const d = cam.position.z - P.z, dx = P.dx !== undefined ? P.dx : d * Math.tan(cam.fov * Math.PI / 360) * cam.aspect * P.k;   // zawsze w prawym rogu, też na wąskim ekranie
       twin.position.set(cam.position.x + dx, P.y + (narrow ? 14 : 0) + cam.position.y * P.py, P.z); twin.rotation.y = 0;   // stoi zawsze tak samo, z każdego miejsca
       twin.children.forEach(o => { if (o.isSprite) o.position.x = o.userData.x0 + Math.sin(performance.now() / 9000 + o.userData.ph) * 2.5; }); }
     hills.forEach(h => { const u = h.userData; h.position.set(cam.position.x, cam.position.y - 44 + 0.32 * (-u.z) * 0.32, u.z);
+      if (h === hills[1]) { sea.position.set(h.position.x, h.position.y - 52.5 - 55 + 20, u.z + 0.5); sea.material.map.offset.x = (camX / W) * u.par + performance.now() / 900000; }
       h.material.map.offset.x = (camX / W) * u.par; h.visible = h.visible !== false && !(far && false); });
   }
   /* świetliki: miękka świecąca plamka (żółto-zielona) */
@@ -980,7 +1088,8 @@ if (R) {
   function nearCloudsBuild() {
     for (let i = 0; i < 18; i++) {
       const u = (i + Math.random() * 0.6) / 18, yy = PY0 + (PY1 - PY0) * u, side = i % 2 ? 1 : -1;
-      const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: clouds[i % 4], transparent: true, depthWrite: false, depthTest: false, opacity: 0.82 }));
+      const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: clouds[i % 4], transparent: true, depthWrite: false, depthTest: false, opacity: 0.97 }));   // prawie pełne krycie: liny kolejki nie prześwitują przez chmurkę
+     
       const w = rnd(3.2, 5.2); m.scale.set(w, w / 2, 1); m.renderOrder = 46; M.add(m);   // chmurki zawsze na wierzchu
       nearClouds.push({ m, x: pathX(yy) + rnd(-6, 6), y: yy + side * rnd(2.4, 3.4), sp: rnd(0.15, 0.4) * (Math.random() < 0.5 ? -1 : 1), ph: Math.random() * 6 });
     }
@@ -1025,9 +1134,9 @@ if (R) {
     for (let i = 0; i < 6; i++) { const yy = CH_Y[2][0] + (CH_Y[2][1] - CH_Y[2][0]) * (i + 0.5) / 6, [bx, by] = besidePath(yy, (i % 2 ? 1 : -1) * rnd(1.6, 2.6), rnd(-1.5, 1.5));
       /* ozdobne siedzące ptaki usunięte — zamiast nich latają ptaki-NPC (flock) */ }
     // Źródło na szczycie: zamiast Zatora po finale
-    deco('zrodlo', JAM_X + 0.5, JAM_Y - 0.5, 2.2, { when: () => finaleSeen });   // źródło tryska tam, gdzie stał zator; wodospadzik trafia w koryto
     // jezioro na czubku jest na obrazku szczytu widzianego z góry (pano/szczyt-kolo.webp)
     riverBuild();
+    deco('mostek', BRIDGE.x, BRIDGE.y - 0.35, 1.72, { view: 0, ci: 1, out: 0.55 });   // ścieżka przechodzi nad rzeką
   }
   function scatterAll() {
     const inT = n => { const [a, b] = tierY(n); return rnd(a + 0.6, b - 0.8); };
@@ -1052,7 +1161,7 @@ if (R) {
 
   /* płaskie rzeczy „przyklejone” do zbocza */
   function surf(x, yy) {
-    const P = (x2, y2) => new THREE.Vector3(x2, y2, zOf(x2, y2));
+    const rl = relief(x, yy), P = (x2, y2) => new THREE.Vector3(x2, y2, zS(x2, y2) + rl);
     const p = P(x, yy), r = P(x + 0.05, yy).sub(P(x - 0.05, yy)).normalize(), u = P(x, yy + 0.05).sub(P(x, yy - 0.05)).normalize();
     return { p, r, u, n: new THREE.Vector3().crossVectors(r, u).normalize() };
   }
@@ -1061,6 +1170,23 @@ if (R) {
     obj.matrix.makeBasis(s.r.multiplyScalar(sx), s.u.multiplyScalar(sy), s.n).setPosition(s.p.addScaledVector(s.n, off));
     obj.userData.bx = obj.matrix.elements[12]; return obj;
   }
+  /* Kółka, kropki i kibic leżą na zboczu, ale nie są zawijane razem z nim (na czubku rozciągało to numerki w długie jajo):
+     liczymy, gdzie na ekranie wypada ich miejsce, i kładziemy tam równe kółko, lekko pochylone w stronę kamery.
+     right/up — przesunięcie w bok i w górę w prawdziwych jednostkach, tilt — jak mocno obraca się przodem do nas. */
+  const CAMU = new THREE.Vector3(), _w = new THREE.Vector3();
+  function lay(o, fx, fy, off, tilt, sx = 1, sy = 1, right = 0, up = 0) {
+    const x = wrapTo(fx, camX), y = Math.min(fy, TOP - 0.06), e = 0.05, u = o.userData; u.fx = fx; u.fy = fy;
+    if (far || Math.abs(x - camX) > 34) { u.show = false; o.visible = false; return; }
+    const C = bendJS(x, y, zS(x, y)), N = bendJS(x + e, y, zS(x + e, y)).sub(C).cross(bendJS(x, y + e, zS(x, y + e)).sub(C)).normalize(); off += relief(x, y) + capRelief(x, y);
+    const D = _w.copy(cam.position).sub(C).normalize(); u.show = N.dot(D) > 0.02;                // po drugiej stronie góry: nie widać
+    N.addScaledVector(D, tilt).normalize();
+    const U = CAMU.clone().addScaledVector(N, -CAMU.dot(N)).normalize(), Rr = new THREE.Vector3().crossVectors(U, N);
+    C.addScaledVector(Rr, right).addScaledVector(U, up).addScaledVector(N, off);
+    o.matrixAutoUpdate = false; o.matrix.makeBasis(Rr.multiplyScalar(sx), U.multiplyScalar(sy), N).setPosition(C); o.matrixWorldNeedsUpdate = true; o.userData.noBend = true; o.visible = u.show;
+  }
+  // mostek nad rzeką: ścieżka (kropki i kibic) idzie po nim łukiem
+  const BRIDGE = (() => { const R1 = ROUTE_W[1]; let b = null; for (let i = 1; i < R1.length; i++) for (let k = 0; k < 20; k++) { const f = k / 20, x = R1[i - 1].x + f, yy = R1[i - 1].y + (R1[i].y - R1[i - 1].y) * f, d = Math.abs(wrapTo(riverX(yy), x) - x); if (!b || d < b.d) b = { x, y: yy, d }; } return b; })();
+  const overBridge = (x, yy) => { const d = Math.abs(wrapTo(x, BRIDGE.x) - BRIDGE.x) / 1.35; return d < 1 && Math.abs(yy - BRIDGE.y) < 2 ? 0.62 * (1 - d * d) : 0; };
   const texCache = {};
   const iconImg = {};                               // własne ikonki zadanek (ui/ikony/<nazwa>.webp); brak pliku → emoji
   const loadIcon = k => iconImg[k] || (iconImg[k] = new Promise(ok => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => ok(null); im.src = 'ui/ikony/' + k + '.webp'; }));
@@ -1131,9 +1257,9 @@ if (R) {
     const cx = e.clientX - r.left, cy = e.clientY - r.top;
     let hit = null, best = 1e9;                    // ukryte kółka (za górą) nie przechwytują kliknięć
     marks.concat(extras).filter(o => o.visible).forEach(o => {
-      const w = new THREE.Vector3().setFromMatrixPosition(o.matrixWorld), b = bendJS(w.x, w.y + (o.center ? o.scale.y * (0.5 - o.center.y) : 0), w.z), v = b.clone().project(cam);
+      const b = new THREE.Vector3().setFromMatrixPosition(o.matrixWorld), v = b.clone().project(cam);
       const px = (v.x + 1) / 2 * r.width, py = (1 - v.y) / 2 * r.height;
-      const rad = Math.max(22, o.scale.y * 0.5 * r.height / (2 * Math.tan(cam.fov * Math.PI / 360) * b.distanceTo(cam.position)));
+      const rad = Math.max(22, 0.62 * r.height / (2 * Math.tan(cam.fov * Math.PI / 360) * b.distanceTo(cam.position)));
       const d = Math.hypot(px - cx, py - cy); if (d < rad * 1.15 && d < best) { best = d; hit = { object: o }; }
     });
     if (hit) { if (hit.object.userData.extra) data.onExtra(hit.object.userData.extra); else data.onPick(hit.object.userData.idx, e.clientX, e.clientY); }
@@ -1161,7 +1287,8 @@ if (R) {
   function ropesStep() {
     cam.updateMatrixWorld(); _r.setFromMatrixColumn(cam.matrixWorld, 0); _u.setFromMatrixColumn(cam.matrixWorld, 1); _f.setFromMatrixColumn(cam.matrixWorld, 2);
     lifts.forEach(L2 => {
-      L2.g.visible = !far && !!(L2.sa && L2.sb);
+      // tylko kolejka w kadrze: liny z drugiej strony góry prześwitywały przez skały jako cienka biała kreska
+      L2.g.visible = !far && !!(L2.sa && L2.sb) && L2.B.yy > camY - 10 && L2.A.yy < camY + 12 && Math.abs(wrapTo((L2.A.x + L2.B.x) / 2, camX) - camX) / BU.uRC.value < 1.3;
       if (!L2.g.visible) return;
       const sa = L2.sa, sb = L2.sb, dxB = (sb.userData.bx - sa.userData.bx) - (sb.position.x - sa.position.x);   // obie stacje po tej samej stronie zawinięcia
       sb.position.x += dxB;
@@ -1191,7 +1318,7 @@ if (R) {
       const A = m.userData, S = routes[marks[i + 1].userData.ci].pts[0], B = { x: S.x, yy: S.y }, k = lifts.length, dir = B.x >= A.x ? 1 : -1;   // kolejka do początku ścieżki następnego rozdziału
       // liny nie są rysowane od nowa „gdzieś” — zaczynają się dokładnie tam, gdzie kończą się liny namalowane
       // na ilustracjach stacji (dolnej i górnej), więc wyglądają jak jeden ciągły sznur od domku do domku
-      const g = new THREE.Group(); g.renderOrder = 25; M.add(g);
+      const g = new THREE.Group(); M.add(g);   // bez renderOrder na grupie: grupa z własną kolejnością rysuje się po wszystkim innym, czyli liny wychodziły NAD chmury
       const ropes = ROPE_TIPS.dol.map(() => {
         const mk = (w, col) => { const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array((ROPE_N + 1) * 6), 3));
           const ix = []; for (let j = 0; j < ROPE_N; j++) { const q = j * 2; ix.push(q, q + 1, q + 2, q + 1, q + 3, q + 2); } geo.setIndex(ix);
@@ -1200,50 +1327,52 @@ if (R) {
         return [mk(0.03, '#8f7b5e'), mk(0.016, '#f1e8d4')];   // ciemniejszy brzeg + jasny środek, jak na obrazkach
       });
       const L2 = { g, ropes, bx: A.x, k, i, A, B, parts: [
-        deco('stacja-dol', A.x - 0.9 * dir, A.yy - 0.2, 2.2, { view: 1, ci: k, flip: dir < 0 }), deco('stacja-gora', B.x + 0.9 * dir, B.yy - 0.2, 2.1, { view: 1, ci: k + 1, flip: dir < 0 }),
+        deco('stacja-dol', A.x - 0.9 * dir, A.yy - 0.2, 2.2, { view: 1, ci: k, flip: dir < 0 }), deco('stacja-gora', B.x + 0.9 * dir, B.yy - 0.2, 2.1, { view: 1, ci: k + 1, flip: dir < 0, out: B.yy > CAP_Y0 ? 1.0 : 0.3 }),
         deco('wagonik', A.x, A.yy, 0.95, { view: 1, ci: k + 1, out: 0.7, flip: dir < 0 }) ] };
       L2.parts[0].then(m => { L2.sa = m; }); L2.parts[1].then(m => { L2.sb = m; });
       L2.parts[2].then(w => { L2.wag = w; });
       lifts.push(L2);
     });
   }
+  const mkDot = q => { const d = new THREE.Mesh(dotGeo, dotMat.clone()); d.userData = { noBend: true, fx: q.x, fy: q.y, up: overBridge(q.x, q.y) }; return d; };
   function layout() {
     marks.forEach(m => M.remove(m)); dots.forEach(d => M.remove(d)); extras.forEach(m => M.remove(m)); marks = []; dots = []; extras = [];
     // treningi (ping-pong, skakanka, guma): zawsze otwarte kółka u podnóża, obok początku ścieżki
     (data.extra || []).forEach((e, k) => {
       const ex = -3.2 - k * 2.6, ey = PY0 + 0.15;   // pozycję i tak ustawia klatka: obok kibica
-      const m = stick(new THREE.Mesh(markGeo, new THREE.MeshBasicMaterial({ map: markTex({ state: 'open', label: e.label, icon: e.icon, stars: 0 }), transparent: true, opacity: 0.95, depthWrite: false, depthTest: false })), ex, ey, 0.06);
-      Object.assign(m.userData, { extra: e.key }); m.renderOrder = 30; M.add(m); extras.push(m);
+      const m = new THREE.Mesh(markGeo, new THREE.MeshBasicMaterial({ map: markTex({ state: 'open', label: e.label, icon: e.icon, stars: 0 }), transparent: true, opacity: 0.95, depthWrite: false, depthTest: false }));
+      Object.assign(m.userData, { extra: e.key, noBend: true, fx: ex, fy: ey }); m.renderOrder = 30; M.add(m); extras.push(m);
     });
     // trasa każdego rozdziału: ciągła linia wzdłuż zbocza, która trzyma się dróżek z panoram (programowanie dynamiczne),
     // a kółka stoją na niej w równych odstępach — kropki biegną po tej samej trasie
     const pos = []; routes = [];
     ROUTE_W.forEach((pts0, ri) => {                   // trasy z rysunku: kółka w równych odstępach, pierwsze i ostatnie na końcach (tam kolejki)
       const pts = pts0.map(p => ({ x: p.x, y: p.y }));
-      const cum = [0]; for (let c = 1; c < pts.length; c++) cum.push(cum[c - 1] + Math.hypot(pts[c].x - pts[c - 1].x, pts[c].y - pts[c - 1].y));
+      const cum = [0], P3 = p => { const q = domeP(p.x, p.y); return new THREE.Vector3(q.rr * Math.sin(q.th), q.yb, q.rr * Math.cos(q.th)); };   // na kopule liczą się prawdziwe odległości
+      for (let c = 1; c < pts.length; c++) cum.push(cum[c - 1] + (ri === 3 ? P3(pts[c]).distanceTo(P3(pts[c - 1])) : Math.hypot(pts[c].x - pts[c - 1].x, pts[c].y - pts[c - 1].y)));
       routes[ri] = { pts, cum, L: cum[cum.length - 1] };
     });
     [0, 1, 2].forEach(ci => {
-      const all = data.stations.filter(s => s.ch === ci), boss = ci === 2 ? all.filter(s => s.boss) : [], list = all.filter(s => !boss.includes(s));
+      const all = data.stations.filter(s => s.ch === ci), bi = all.findIndex(s => s.boss), boss = bi < 0 ? [] : all.slice(bi), list = all.filter(s => !boss.includes(s));
       const R = routes[ci], n = list.length, gk = ci === 0 ? list.findIndex(s => s.label === '6') : -1, GAP = 4.2, gb = gk >= 0 && list[gk + 1] && list[gk + 1].icon === 'burza' ? gk + 1 : -1;   // za zadankiem 6 stoi chmurka, a tuż przed nią kółko z jej zadaniem
       const tot = Math.max(1, n - 1 - (gb >= 0 ? 1 : 0) + (gk >= 0 ? GAP : 0)), slot = k => k === gb ? gk + 1.15 : k - (gb >= 0 && k > gb ? 1 : 0) + (gk >= 0 && k > gk ? GAP : 0);   // to kółko mieści się w przerwie, więc reszta stoi tam, gdzie stała
       list.forEach((s, k) => { const sl = R.L * slot(k) / tot, q = routeAt(R, sl); pos.push({ s, x: q.x, yy: q.y, ci, sl }); });
       if (gk >= 0) { const q = routeAt(R, R.L * (gk + 0.5 + GAP / 2) / tot), was = CLOUD.open, first = !CLOUD.k++;
         CLOUD.px = q.x; CLOUD.py = q.y; CLOUD.open = data.cloudOpen !== undefined ? data.cloudOpen : list[gk].state === 'done';
         if (first) CLOUD.snap = true; else if (CLOUD.open && !was) { shakeT = performance.now(); shakeA = 0.2; } }
-      boss.forEach(s => { const R3 = routes[3], q = routeAt(R3, R3.L); pos.push({ s, x: q.x, yy: q.y, ci: 3, sl: R3.L }); });   // finał na szczycie, na końcu ścieżki
+      boss.forEach((s, k) => { const R3 = routes[3], s0 = R3.cum[BREACH], sl = boss.length > 1 ? s0 + (R3.L - s0) * k / (boss.length - 1) : s0, q = routeAt(R3, sl); pos.push({ s, x: q.x, yy: q.y, ci: 3, sl }); });   // finał w rozpadlinie skalnej, ostatni poziom (basen) nad jeziorkiem
     });
     pos.forEach((p, i) => {
-      const m = stick(new THREE.Mesh(markGeo, new THREE.MeshBasicMaterial({ map: markTex(p.s), transparent: true, opacity: p.s.state === 'cur' ? 1 : p.s.state === 'lock' ? 0.7 : 0.92, depthWrite: false, depthTest: false })), p.x, p.yy, 0.06);
-      Object.assign(m.userData, { idx: p.s.idx, x: p.x, yy: p.yy, ci: p.ci, sl: p.sl }); m.renderOrder = 30; M.add(m); marks.push(m);
+      const m = new THREE.Mesh(markGeo, new THREE.MeshBasicMaterial({ map: markTex(p.s), transparent: true, opacity: p.s.state === 'cur' ? 1 : p.s.state === 'lock' ? 0.7 : 0.92, depthWrite: false, depthTest: false }));
+      Object.assign(m.userData, { noBend: true, fx: p.x, fy: p.yy, st: p.s.state, idx: p.s.idx, x: p.x, yy: p.yy, ci: p.ci, sl: p.sl }); m.renderOrder = 30; M.add(m); marks.push(m);
       const nx = pos[i + 1]; if (!nx) return;
       if (nx.ci !== p.ci) { m.userData.lift = true;            // przejście między rozdziałami: kolejka zamiast kropek, potem pieszo do kółka
         const R2 = routes[nx.ci], steps = Math.round(nx.sl / 0.6);
-        for (let k = 1; k < steps; k++) { const q = routeAt(R2, nx.sl * k / steps), d = stick(new THREE.Mesh(dotGeo, dotMat.clone()), q.x, q.y, 0.05);
+        for (let k = 1; k < steps; k++) { const q = routeAt(R2, nx.sl * k / steps), d = mkDot(q);
           d.userData.u = i + 0.5 + 0.5 * k / steps; d.userData.lit = -1e9; d.renderOrder = 30; M.add(d); dots.push(d); }
         return; }
       const R = routes[p.ci], steps = Math.max(3, Math.round((nx.sl - p.sl) / 0.6));
-      for (let k = 1; k < steps; k++) { const q = routeAt(R, p.sl + (nx.sl - p.sl) * k / steps), d = stick(new THREE.Mesh(dotGeo, dotMat.clone()), q.x, q.y, 0.05);
+      for (let k = 1; k < steps; k++) { const q = routeAt(R, p.sl + (nx.sl - p.sl) * k / steps), d = mkDot(q);
         d.userData.u = i + k / steps; d.userData.lit = -1e9; d.renderOrder = 30; M.add(d); dots.push(d); }
     });
     buildLifts();
@@ -1261,6 +1390,9 @@ if (R) {
     const w = Math.max(200, wrap.clientWidth), h = Math.max(200, wrap.clientHeight);
     if (cv.width !== Math.round(w * R.getPixelRatio()) || cv.height !== Math.round(h * R.getPixelRatio())) { R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
   }
+  const bendTop = y => { const r = radAt(y), q = domeP(camX, y); return { y: q.yb, z: zBase(y) - r + q.rr }; };
+  let topK = 0;                                      // 1 = jesteśmy na czubku
+  let lookAt = null;                                 // podgląd dowolnego miejsca (debug)
   const visible = () => box && box.isConnected && box.offsetParent !== null && !document.hidden;
   function frame(now) {
     if (!visible()) { running = false; return; }
@@ -1279,15 +1411,20 @@ if (R) {
       if (autoPan && !drag) camU += (goalU - camU) * Math.min(1, dt * 2.2);
       else if (!drag) { camU = Math.max(0, Math.min(marks.length - 1, camU + vel)); vel *= 0.9; }
       { const i0 = Math.max(0, Math.min(marks.length - 1, Math.floor(camU))), i1 = Math.min(marks.length - 1, i0 + 1), f = camU - i0;
-        const cq = posAt(camU); let ty = cq.y, tx = cq.x;   // punkt trasy pod kamerą
+        const cq = lookAt || posAt(camU); let ty = cq.y, tx = lookAt ? wrapTo(cq.x, camX) : cq.x;   // punkt trasy pod kamerą
         if (flow.on && river.y0 !== undefined) {           // finał: kamera płynie razem z czołem wody w dół koryta
-          const fy = river.y0 + (river.y1 - river.y0) * Math.min(1, river.fill * 1.04); ty = fy + 0.4; tx = wrapTo(riverX(fy), camX); }
+          const fy = riverAtS(river.fill * river.S).y; ty = fy + 0.4; tx = wrapTo(riverX(fy), camX); }
         camY += (ty - camY) * Math.min(1, dt * 6); camX += (tx - camX) * Math.min(1, dt * 6); }
       if (far) { cam.position.set(camX, TOP * 0.45, 48); cam.lookAt(camX, TOP * 0.42, zBase(TOP * 0.42)); }
       else {   // pod samym szczytem kamera unosi się i patrzy w dół — widać czubek góry z góry
-        const tk = Math.max(0, Math.min(1, (camY - (TOP - 7)) / 4.5)), kk = tk * tk * (3 - 2 * tk);
-        cam.position.set(camX, camY + 2.6 + 7.5 * kk, zBase(camY) + 12.5 - 3.5 * kk); cam.lookAt(camX, camY + 1.6 + 1.8 * kk, zBase(camY + 1.6 + 1.8 * kk)); }
+        const tk = Math.max(0, Math.min(1, (camY - (TOP - 7)) / 3.4)), kk = tk * tk * (3 - 2 * tk), T = bendTop(camY), y1 = camY + 1.6;   // T: punkt zbocza przed nami
+        const lk = smJ(TOP - 2.6, TOP - 0.7, camY);        // nad samym jeziorkiem patrzymy bardziej z góry
+        cam.position.set(camX, T.y + 2.6 + 6.6 * kk + 3.6 * lk, T.z + 12.5 - 2.2 * kk - 1.6 * lk);
+        cam.lookAt(camX, y1 + (T.y + 0.7 - y1) * kk - 0.6 * lk, zBase(y1) + (T.z - 0.4 - zBase(y1)) * kk - 1.2 * lk); topK = kk; }
+      BU.uCamX.value = camX; { const yc = far ? TOP * 0.42 : camY + 1.6; BU.uRC.value += (radAt(yc) - BU.uRC.value) * (BU.uRC.value > 5 ? Math.min(1, dt * 9) : 1); }   // promień obrotu z wysokości kamery (płynnie)
+      cam.updateMatrixWorld(); CAMU.setFromMatrixColumn(cam.matrixWorld, 1);
       walls.position.x = W * Math.round(camX / W);
+      walls.children.forEach(m => { const u = m.userData; if (u.cx !== undefined) m.visible = Math.abs(u.cx + walls.position.x - camX) < W / 4 + 10 && (far || (u.y1 > camY - 13 && u.y0 < camY + 17)); });   // tylko to, co przed nami
       lifeU.forEach((u, i) => { u.value += (lifeWant[i] - u.value) * Math.min(1, dt * 1.5); });
       views.forEach(m => {
         const u = m.userData;
@@ -1350,11 +1487,8 @@ if (R) {
         const rel = Math.atan2(cam.position.x - m.position.x, cam.position.z - m.position.z);   // obiekty patrzą do przodu (+z)
         u.t.offset.x = (((Math.round(rel / (Math.PI / 4)) % 8) + 8) % 8) / 8;
       });
-      marks.forEach(follow); dots.forEach(follow); 
-      { // kółka i kropki na odwrotnej stronie zawiniętego szczytu nie prześwitują przez górę
-        const front = o => Math.abs((o.matrix.elements[12] - camX) / BU.uRC.value) < 1.25;
-        marks.forEach(m => { m.visible = !far && front(m); }); dots.forEach(d => { d.visible = !far && front(d); });
-      }
+      marks.forEach(m => lay(m, m.userData.fx, m.userData.fy, 0.06, 0.45));
+      dots.forEach(d => lay(d, d.userData.fx, d.userData.fy, 0.05, 0.3, 1, 1, 0, d.userData.up));
       birdStep(now, pulse || pending); flockStep(now, dt); critterStep(now, dt); cloudStep(dt); nearCloudsStep(now, dt); stormStep(now); fliesStep(now); armsStep(now); riverStep(now, dt); hillsStep();
       lifts.forEach(L2 => {
         if (!L2.wag) return;
@@ -1380,14 +1514,13 @@ if (R) {
       const i0 = Math.max(0, Math.min(marks.length - 1, Math.floor(kibU))), i1 = Math.min(marks.length - 1, i0 + 1), f = kibU - i0;
       const kp = posAt(kibU); let ky = kp.y + (kp.lift ? 1.1 - Math.sin(kp.f * Math.PI) * 0.4 : 0), kx = kp.x;
       if (kp.lift) { const L2 = lifts.find(l => l.i === Math.floor(kibU)); if (L2 && L2.sa && L2.sb) { const q = liftPt(L2, kp.f); kx = q.x - (L2.sa.position.x - L2.sa.userData.bx); ky = q.y - 0.8; } }   // w kolejce kibic jedzie wagonikiem po linie
-      extras.forEach((e, k) => { const ox = [-2.6, 2.6, 0][k] || 0, oy = k === 2 ? -2.3 : -1.25; stick(e, kx + ox, ky + oy, 0.06); follow(e); e.visible = !far; });   // treningi zawsze obok nas
-      stick(kib, kx, ky + 0.8, 0.14); follow(kib); kibSh.visible = !kp.lift && !far; stick(kibSh, kx, ky + 0.05, 0.1, 1, 0.45); follow(kibSh);
+      extras.forEach((e, k) => { const [ox, oy] = [[-2.6, -1.25], [2.6, -1.25], [0, -2.3]][k] || [0, 0]; lay(e, kx, ky, 0.06, 0.45, 1, 1, ox, oy); });   // treningi zawsze obok nas
+      const kb = kp.lift ? 0 : overBridge(kx, ky);
+      lay(kib, kx, ky, 0.14, 1.2, 1, 1, 0, 0.8 + kb); lay(kibSh, kx, ky, 0.1, 0, 1, 0.45, 0, 0.05 + kb); if (kp.lift || far) kibSh.visible = false;
       cover.forEach(s => { const u = s.userData; u.dx += u.sp * dt; if (u.dx > 32) u.dx -= 64; const yy = fogY + u.r * 2.6 + u.dy, show = yy < TOP + 6 && !far;
-        s.visible = show; if (show) s.position.set(camX + u.dx, yy, zBase(yy) + 0.5 + (u.r % 2) * 0.3); });
-      sky.forEach(s => { const u = s.userData; u.x += u.sp * dt; if (u.x > 110) u.x = -110; s.position.set(camX + u.x, camY + u.dy, u.z); });
+        s.visible = show; if (show) { const q = u.dx - camX, dx = q - 64 * Math.round(q / 64); s.position.set(camX + dx, yy, zBase(yy) + 0.5 + (u.r % 2) * 0.3); } });
+      sky.forEach(s => { const u = s.userData; u.x += u.sp * dt; if (u.x > 110) u.x = -110; { const q = u.x - camX * 0.3, dx = q - 220 * Math.round(q / 220); s.position.set(camX + dx, camY + u.dy, u.z); } });
     }
-    BU.uCamX.value = camX; BU.uYB0.value = tierY('Ł2')[0];
-    { const yc = far ? TOP * 0.42 : camY + 1.6; BU.uRC.value += (radAt(yc) - BU.uRC.value) * (BU.uRC.value > 5 ? 0.15 : 1); }   // promień obrotu z wysokości kamery (płynnie)
     ropesStep();
     M.traverse(o => { if (o.material && !o.material.__b && !o.userData.noBend) bendify(o.material); });
     if (false && capM) {                                        // czubek: stożek nad zawiniętym szczytem, obraca się razem z kamerą
@@ -1478,16 +1611,16 @@ if (R) {
       layout(); kick();
     },
     birdSing() { bird.next = 0; }, birdMode: () => bird.mode,
-    flowFinale(cb) { finaleSeen = true; river.fill = 0; river.lastFill = -1; autoPan = false; flow.on = true; flow.done = cb; kick(); },
+    flowFinale(cb) { finaleSeen = true; river.fill = 0; autoPan = false; flow.on = true; flow.done = cb; kick(); },
     rumble(a = 0.5) { shakeT = performance.now(); shakeA = a; },
-    markScreen(i) { const m = marks[i]; if (!m) return null; M.updateMatrixWorld(true); const w = new THREE.Vector3().setFromMatrixPosition(m.matrixWorld), v = bendJS(w.x, w.y, w.z).project(cam), r = cv.getBoundingClientRect();
+    markScreen(i) { const m = marks[i]; if (!m) return null; M.updateMatrixWorld(true); const v = new THREE.Vector3().setFromMatrixPosition(m.matrixWorld).project(cam), r = cv.getBoundingClientRect();
       return { x: r.left + (v.x + 1) / 2 * r.width, y: r.top + (1 - v.y) / 2 * r.height, vis: m.visible }; },
     kibicScreen() {                                     // gdzie na ekranie jest kibic (do dymków)
       if (!box || !visible()) return null;
-      const w = new THREE.Vector3().setFromMatrixPosition(kib.matrixWorld), v = bendJS(w.x, w.y, w.z).project(cam), r = cv.getBoundingClientRect();
+      const v = new THREE.Vector3().setFromMatrixPosition(kib.matrixWorld).project(cam), r = cv.getBoundingClientRect();
       return { x: r.left + (v.x + 1) / 2 * r.width, y: r.top + (1 - v.y) / 2 * r.height - 40 };
     },
-    debug: { pan: u => { autoPan = false; camU = u; vel = 0; }, riverInfo: () => { const b = walls.children.filter(m => m.userData.river && !m.userData.water); const mk = b[0] && b[0].userData.mask; let s = 0; if (mk) mk.forEach(v => s += v); return { beds: b.length, vis: b.map(m => m.visible), maskAvg: mk ? s / mk.length : null, y0: river.y0, y1: river.y1, x: riverX((river.y0 + river.y1) / 2), fill: river.fill, map: !!(b[0] && b[0].material.map && b[0].material.map.image) }; }, riverHere: () => { const x = camX + wrapTo(riverX(camY), camX) - camX, v = new THREE.Vector3(x, camY, zOf(x, camY)).project(cam); return [v.x, v.y, camX, camY]; }, riverTint: c => { walls.children.filter(m => m.userData.river && !m.userData.water).forEach(m => { m.material.map = null; m.material.color.set(c); m.material.vertexColors = false; m.material.needsUpdate = true; }); }, riverPt: t => { const y = river.y0 + (river.y1 - river.y0) * t; return [riverX(y), y]; }, twinInfo: () => { if (!twin) return null; const v = twin.position.clone().project(cam); return { vis: twin.visible, sx: v.x, sy: v.y, sc: twin.scale.x }; }, flock: () => flock.map(g => ({ mode: g.mode, x: g.x, y: g.y })), critters: () => critters.map(c => ({ n: c.kind, x: c.x, y: c.y, st: c.st, on: !!(c.m && c.m.visible) })), twin: o => Object.assign(TWIN_P, o), project: (x, y) => { const r = cv.getBoundingClientRect(), v = bendJS(wrapTo(x, camX), y, zOf(wrapTo(x, camX), y)).project(cam); return [r.left + (v.x + 1) / 2 * r.width, r.top + (1 - v.y) / 2 * r.height]; }, jamXY: () => [JAM_X, JAM_Y, SPRING.x, SPRING.y], walk: (x, y) => walk(x, y), tiers: () => TIERS, FADE, marks: () => marks.length, lifts: () => lifts.map(l => l.i), cloud: () => ({ ...CLOUD, mk: marks.slice(6, 9).map(m => [m.userData.x.toFixed(1), m.userData.yy.toFixed(1)]) }),
+    debug: { look: (x, y) => { lookAt = x === undefined ? null : { x, y }; autoPan = false; fogY = fogT; }, bridge: () => BRIDGE, tierList: TIERS, root: M, marks: () => marks.map(m => m.userData), pan: u => { autoPan = false; camU = u; vel = 0; }, riverAt: s => riverAtS(s * river.S), setFill: v => { finaleSeen = v > 0; }, twinInfo: () => { if (!twin) return null; const v = twin.position.clone().project(cam); return { vis: twin.visible, sx: v.x, sy: v.y, sc: twin.scale.x }; }, flock: () => flock.map(g => ({ mode: g.mode, x: g.x, y: g.y })), critters: () => critters.map(c => ({ n: c.kind, x: c.x, y: c.y, st: c.st, on: !!(c.m && c.m.visible) })), twin: o => Object.assign(TWIN_P, o), project: (x, y) => { const r = cv.getBoundingClientRect(), v = bendJS(wrapTo(x, camX), y, zOf(wrapTo(x, camX), y)).project(cam); return [r.left + (v.x + 1) / 2 * r.width, r.top + (1 - v.y) / 2 * r.height]; }, walk: (x, y) => walk(x, y), FADE, lifts: () => lifts.map(l => l.i), cloud: () => ({ ...CLOUD, mk: marks.slice(6, 9).map(m => [m.userData.x.toFixed(1), m.userData.yy.toFixed(1)]) }),
       routeImg(ci, tn) {                                 // podgląd trasy na płaskiej panoramie piętra (do sprawdzania)
         const T = TIERS.find(t => t.name === tn), P = T.pix, H = T.h + P.ov, c = document.createElement('canvas'); c.width = P.w; c.height = P.h;
         const x = c.getContext('2d'), im = x.createImageData(P.w, P.h); im.data.set(P.d); x.putImageData(im, 0, 0);
