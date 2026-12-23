@@ -804,6 +804,7 @@ function startGame(){
   document.getElementById('charSelect').style.display = 'none';
   document.getElementById('sceneWrap').style.display = 'block';
   stopMenuCritters();
+  if(window.JT){ JT.startSelected(); return; }
   initScene();
 }
 
@@ -1053,6 +1054,9 @@ const LEVEL_DRIVE_PATH_POINTS = [
   {x:-0.8, z:-24}, {x:0.8, z:-30}, {x:-0.5, z:-36}, {x:0, z:-42}
 ];
 let PATH_POINTS = DEFAULT_PATH_POINTS;
+/* Tryb baśni (vendor/utils/jungle-tales.js): TALE = opis bieżącej baśni albo null (klasyczna dżungla).
+   PATH_LINE = gęsta, wygładzona linia ścieżki (zakręty między przystankami); null = proste odcinki. */
+let TALE = null, PATH_LINE = null;
 
 function buildCharacter(kind){
   /* Remaster głównych postaci: proporcje „chibi" (duża głowa), miękkie futro (sheen), oczy z błyskiem,
@@ -3002,8 +3006,9 @@ function buildMarker(){
    którym mogłaby wyrosnąć roślinność wprost na ścieżce. */
 function distToPath(x, z){
   let min = Infinity;
-  for(let i=0;i<PATH_POINTS.length-1;i++){
-    const a = PATH_POINTS[i], b = PATH_POINTS[i+1];
+  const PL = PATH_LINE || PATH_POINTS;
+  for(let i=0;i<PL.length-1;i++){
+    const a = PL[i], b = PL[i+1];
     const abx = b.x-a.x, abz = b.z-a.z;
     const lenSq = abx*abx + abz*abz;
     let t = lenSq > 0 ? ((x-a.x)*abx + (z-a.z)*abz) / lenSq : 0;
@@ -3045,6 +3050,7 @@ function bridgeDeckHalf(){
   return currentLevel >= 2 ? BRIDGE_DECK_HALF + 0.4 : BRIDGE_DECK_HALF;
 }
 function groundLevelAt(x, z){
+  if(TALE) return JT.groundAt(x, z);
   const base = terrainHeight(x, z);
   if(currentLevel > 2) return base; /* bez rzeki/mostu na tych poziomach — zwykły teren */
   if(Math.abs(x) > 2.0) return base;
@@ -3116,6 +3122,7 @@ function nearRiverL3(x, z){
    wgłębienie doliny rzeki. Używane zarówno do odkształcenia siatki
    ziemi, jak i do ustawiania wysokości Y rozrzuconych obiektów. */
 function terrainHeight(x, z){
+  if(TALE) return JT.height(x, z);
   if(currentLevel === 4) return 0; /* wnętrze sklepiku (poziom 4) — płaska podłoga */
   if(nearHouse(x, z)) return 0;
   if(nearCave(x, z)) return 0;
@@ -4134,6 +4141,7 @@ function onCanvasPointerUp(e){
   const x = ((e.clientX-rect.left)/rect.width)*2-1;
   const y = -((e.clientY-rect.top)/rect.height)*2+1;
   raycaster.setFromCamera({x:x,y:y}, camera);
+  if(TALE && JT.onTap(raycaster)) return;
   for(let i=0;i<interactiveNpcs.length;i++){
     const npc = interactiveNpcs[i];
     const npcHits = raycaster.intersectObject(npc.mesh, true);
@@ -4230,20 +4238,22 @@ function buildKeyboardPuzzle(idx){
 
 /* Poziom 2: kilka nut (trzy) na jednej stacji zamiast jednej — trudniejsza
    minizagadka do rozwiązania w całości, zanim stacja liczy się jako zaliczona. */
+/* trudność zagadek: w baśniach z opisu baśni (TALE.pl), w klasycznej dżungli = numer poziomu */
+function puzzleLevel(){ return TALE ? TALE.pl : currentLevel; }
 function buildPuzzleForWaypoint(idx){
   /* Wariant z kilkoma nutami z rzędu na stację był kiedyś tu, pod
-     currentLevel===5 — ale to był dawny poziom 5 (jezioro/sklepik),
+     puzzleLevel()===5 — ale to był dawny poziom 5 (jezioro/sklepik),
      którego już nie ma jako osobnego poziomu po przebudowie na 6
      poziomów; nowy poziom 5 (powrót do auta, dawny poziom 7) używa
      zwykłej, pojedynczej zagadki na klawiaturze jak pozostałe poziomy
      4+ (patrz gałąź niżej). */
-  if(currentLevel >= 4){
+  if(puzzleLevel() >= 4){
     return [buildKeyboardPuzzle(idx)];
   }
-  if(currentLevel === 3){
+  if(puzzleLevel() === 3){
     return [idx % 2 === 0 ? buildBasketPuzzle(idx) : buildOctavePuzzle(idx)];
   }
-  const notesPerStation = currentLevel === 2 ? 3 : 1;
+  const notesPerStation = puzzleLevel() === 2 ? 3 : 1;
   const puzzles = [];
   for(let n=0;n<notesPerStation;n++){
     const pos = (idx-1)*notesPerStation + n;
@@ -4280,12 +4290,12 @@ function showCurrentSubPuzzle(){
 
   renderPuzzleStaff(currentPuzzle.letter, currentPuzzle.clef, currentPuzzle.octaveShift);
   const stepLabel = puzzleQueue.length > 1 ? ' — nuta ' + (puzzleQueueIdx+1) + '/' + puzzleQueue.length : '';
-  const octaveLabel = currentLevel === 3 ? ' — oktawa ' + OCTAVES[currentPuzzle.clef][currentPuzzle.octaveIdx].name : '';
+  const octaveLabel = puzzleLevel() === 3 ? ' — oktawa ' + OCTAVES[currentPuzzle.clef][currentPuzzle.octaveIdx].name : '';
   document.getElementById('puzzleTitle').textContent =
     (currentPuzzle.clef === 'treble' ? 'Jaki to dźwięk? (klucz wiolinowy)' : 'Jaki to dźwięk? (klucz basowy)') + stepLabel + octaveLabel;
 
   let options;
-  if(currentLevel === 3){
+  if(puzzleLevel() === 3){
     /* dystraktory to inne litery I inne oktawy w tym samym kluczu — dziecko
        musi rozpoznać zarówno literę, jak i to, która to oktawa */
     const pool = [];
@@ -4309,11 +4319,11 @@ function showCurrentSubPuzzle(){
   row.innerHTML = '';
   options.forEach(function(opt){
     const food = FOOD_BY_LETTER[opt.letter];
-    const label = currentLevel === 3 ? noteNotation(opt.letter, opt.clef, opt.octaveIdx) : opt.letter;
+    const label = puzzleLevel() === 3 ? noteNotation(opt.letter, opt.clef, opt.octaveIdx) : opt.letter;
     /* "C" (wielka) i "c" (mała) wyglądają prawie identycznie dla liter
        okrągłych (np. C) — dla oktawy małej (samo małe c, bez indeksu górnego)
        zmniejszamy czcionkę, żeby rozmiar sam podkreślał różnicę wielkości liter. */
-    const isBareSmallOctave = currentLevel === 3 && opt.clef === 'bass' && opt.octaveIdx === 1;
+    const isBareSmallOctave = puzzleLevel() === 3 && opt.clef === 'bass' && opt.octaveIdx === 1;
     const tile = document.createElement('div');
     tile.className = 'fruit-tile';
     tile.innerHTML = '<img class="fruit-img" src="'+food.img+'" alt="'+food.word+'">' +
@@ -4385,7 +4395,7 @@ function showKeyboardPuzzle(){
   /* Poziom 4: klawisze BEZ podpisanej litery — tylko delikatny obrazek
      jedzonka, żeby rozpoznanie nuty opierało się na czytaniu pięciolinii,
      nie na podpowiedzi w postaci litery. */
-  const showKeyLabel = currentLevel !== 4;
+  const showKeyLabel = puzzleLevel() !== 4;
   const keysEl = document.getElementById('pianoKeys');
   keysEl.innerHTML = '';
   LETTERS_ORDER.forEach(function(letter, i){
@@ -5044,6 +5054,7 @@ function hideMarker(idx){
 
 function walkTo(idx){
   if(walking) return;
+  if(waypoints[idx].line){ walking = true; JT.walkLine(waypoints[idx].line, function(){ walking = false; currentIdx = idx; onArrive(idx); }); return; }
   walking = true;
   const target = waypoints[idx].pos;
   const start = character.position.clone();
@@ -5105,6 +5116,7 @@ const LEVEL4_CLEARING = {x: -1.3, z: -49.6};
    punkt, który kadruje kamera w getArrivalShot(), więc postać "wchodzi"
    dokładnie tam, gdzie widzieliśmy drzwi w cutscence na starcie poziomu. */
 function doorApproachPoint(){
+  if(TALE) return JT.door();
   if(currentLevel === 4) return {x: LEVEL6_CHECKOUT.x, z: LEVEL6_CHECKOUT.z};
   if(currentLevel === 5) return {x: CAR_DEST_L7.x, z: CAR_DEST_L7.z};
   const hx = houseX(), hz = houseZ();
@@ -5153,8 +5165,9 @@ let inCutscene = false, cutsceneSkip = false, cutsceneLookTarget = null;
 function tweenCamera(toPos, toLook, duration, onDone){
   const fromPos = camera.position.clone();
   const fromLook = cutsceneLookTarget ? cutsceneLookTarget.clone() : toLook.clone();
-  const t0 = performance.now();
+  const t0 = performance.now(), gen0 = animGen;
   function step(now){
+    if(!camera || gen0 !== animGen) return;   /* poziom zmieniony albo powrót do menu w trakcie lotu kamery */
     if(cutsceneSkip){
       camera.position.copy(toPos);
       camera.lookAt(toLook);
@@ -5185,6 +5198,7 @@ function tweenCamera(toPos, toLook, duration, onDone){
    kończy się przy żadnym budynku z drzwiami na zewnątrz — sam JEST
    budynkiem. */
 function getArrivalShot(){
+  if(TALE) return JT.arrivalShot();
   /* Poziom 4 (wnętrze sklepiku) nie ma budynku na końcu trasy — sam
      poziom JEST budynkiem — więc zamiast kadru na drzwiach dajemy
      spojrzenie na ladę kasy w ostatnim pomieszczeniu (patrz
@@ -5357,9 +5371,12 @@ function updateOccludingObjects(){
   });
 }
 
-function animate(now){
-  if(!sceneRunning) return;
-  requestAnimationFrame(animate);
+/* numer bieżącej pętli animacji — po zmianie poziomu stara pętla sama się kończy
+   (wcześniej działała dalej obok nowej i każdy kolejny poziom renderował się podwójnie) */
+let animGen = 0;
+function animate(now, gen){
+  if(!sceneRunning || gen !== animGen) return;
+  requestAnimationFrame(function(t){ animate(t, gen); });
   idleT += 0.016;
   if(character && !walking){
     character.position.y = groundLevelAt(character.position.x, character.position.z) + Math.sin(idleT*2.2) * 0.015;
@@ -5376,6 +5393,7 @@ function animate(now){
   updateLevel3CrossingFrogs();
   updateCampfires();
   updateInteractiveNpcs();
+  if(TALE) JT.update(now);
   if(!inCutscene) updateCamera();
   updateLurkers();
   updateOccludingObjects();
@@ -5383,26 +5401,29 @@ function animate(now){
 }
 
 function initScene(){
-  PATH_POINTS = currentLevel === 3 ? LEVEL3_PATH_POINTS :
+  if(TALE){ PATH_POINTS = JT.stations(); PATH_LINE = JT.line(); } else { PATH_LINE = null; PATH_POINTS = currentLevel === 3 ? LEVEL3_PATH_POINTS :
     (currentLevel === 4 ? LEVEL6_PATH_POINTS :
     (currentLevel === 5 ? LEVEL7_PATH_POINTS :
-    (currentLevel === 6 ? LEVEL_DRIVE_PATH_POINTS : DEFAULT_PATH_POINTS)));
+    (currentLevel === 6 ? LEVEL_DRIVE_PATH_POINTS : DEFAULT_PATH_POINTS))); }
   potentialOccluders = [];
   scene = new THREE.Scene();
-  const isNight = nightMode && currentLevel >= 2;
+  const isNight = nightMode && currentLevel >= 2 && !TALE;
   sceneIsNight = isNight;
   doraLives = 3;
   doraEventActive = false;
   hideDoraVignette();
 
   const wrap = document.getElementById('sceneWrap');
-  camera = new THREE.PerspectiveCamera(50, wrap.clientWidth/wrap.clientHeight || 1, 0.1, 200);
+  camera = new THREE.PerspectiveCamera(50, wrap.clientWidth/wrap.clientHeight || 1, 0.1, TALE ? JT.far() : 200);
 
   renderer = new THREE.WebGLRenderer({canvas: document.getElementById('c3d'), antialias:true, alpha:false});
   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 2));
   resizeRenderer();
 
-  if(currentLevel === 4){
+  if(TALE){
+    /* baśń: niebo, mgła i światło z nastroju baśni (jungle-tales.js) */
+    JT.setupSky();
+  }else if(currentLevel === 4){
     /* Wnętrze sklepiku (poziom 4) — w trybie dziennym jasno i kolorowo
        (patrz spawnShopClerks), ale w trybie "dora" sklep wygląda na
        opuszczony: przygaszone, chłodniejsze światło, bez ciepłego, jasnego
@@ -5444,7 +5465,9 @@ function initScene(){
   const npcPanelEl = document.getElementById('npcPanel');
   if(npcPanelEl) npcPanelEl.classList.remove('show');
   spawnLurkers();
-  if(currentLevel === 4){
+  if(TALE){
+    JT.buildWorld();
+  }else if(currentLevel === 4){
     buildShopInterior(isNight);
     if(!isNight) spawnShopClerks();
   }else{
@@ -5556,7 +5579,10 @@ function initScene(){
     }
   }
   const levelBadge = document.getElementById('levelBadge');
-  if(currentLevel > 1){
+  if(TALE){
+    levelBadge.innerHTML = TALE.emoji + '<span class="lb-title"> ' + TALE.title + '</span>';
+    levelBadge.style.display = 'flex';
+  }else if(currentLevel > 1){
     levelBadge.textContent = LEVEL_BADGE_TEXT[currentLevel] || ('Poziom ' + currentLevel);
     levelBadge.style.display = 'flex';
   }else{
@@ -5580,6 +5606,8 @@ function initScene(){
     }
     return wp;
   });
+  document.getElementById('totalVal').textContent = waypoints.filter(function(w, i){ return i > 0 && !w.noPuzzle; }).length;
+  if(TALE) JT.afterWaypoints(waypoints);
 
   character = buildCharacter(chosenChar);
   character.position.copy(waypoints[0].pos);
@@ -5603,7 +5631,8 @@ function initScene(){
   window.addEventListener('resize', resizeRenderer);
 
   sceneRunning = true;
-  requestAnimationFrame(animate);
+  const gen = ++animGen;
+  requestAnimationFrame(function(t){ animate(t, gen); });
   startAmbient();
 
   /* Zanim gracz przejmie sterowanie, kamera przelatuje nad całą trasą aż
@@ -5623,6 +5652,7 @@ function initScene(){
       }, 2200);
       return;
     }
+    if(TALE) JT.onStart();
     renderer.domElement.addEventListener('pointerdown', onCanvasPointerDown);
     renderer.domElement.addEventListener('pointermove', onCanvasPointerMove);
     renderer.domElement.addEventListener('pointerup', onCanvasPointerUp);
@@ -5647,6 +5677,7 @@ const LEVEL_WIN_TITLES = {
   6: 'Dotarliście bezpiecznie do domu!'
 };
 function showWin(){
+  if(TALE){ JT.showWin(score); spawnWinCelebration(); return; }
   /* Nie liczymy PATH_POINTS.length-1 wprost — punkty oznaczone noPuzzle
      (patrz LEVEL4_PATH_POINTS) to same zakręty trasy bez zagadki, więc
      nie wliczają się do faktycznej puli nutek do zebrania. */
@@ -5663,8 +5694,22 @@ function showWin(){
   spawnWinCelebration();
 }
 
-function goToLevel(level){
+/* zwalnia pamięć karty graficznej po poprzednim poziomie (geometrie, materiały, tekstury, programy shaderów) —
+   bez tego kolejne poziomy z rzędu działały coraz wolniej */
+function disposeScene(){
+  if(scene){
+    const seen = new Set();
+    scene.traverse(function(o){
+      if(o.geometry && !seen.has(o.geometry)){ seen.add(o.geometry); o.geometry.dispose(); }
+      const mats = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : [];
+      mats.forEach(function(m){ if(seen.has(m)) return; seen.add(m); for(const k in m){ const v = m[k]; if(v && v.isTexture && !seen.has(v)){ seen.add(v); v.dispose(); } } m.dispose(); });
+    });
+  }
+  if(renderer){ try{ renderer.renderLists.dispose(); renderer.dispose(); }catch(e){} }
+}
+function goToLevel(level, tale){
   currentLevel = level;
+  TALE = tale || null; if(window.JT) JT.hideUI();
   document.getElementById('winOverlay').classList.remove('show');
   sceneRunning = false;
   if(renderer){
@@ -5674,6 +5719,7 @@ function goToLevel(level){
     renderer.domElement.removeEventListener('pointercancel', onCanvasPointerCancel);
     window.removeEventListener('resize', resizeRenderer);
   }
+  disposeScene();
   scene = null; camera = null; renderer = null; waypoints = []; currentPuzzle = null; walking = false;
   initScene();
 }
@@ -5685,6 +5731,7 @@ function startLevel6(){ goToLevel(6); }
 
 function restartGame(){
   sceneRunning = false;
+  if(window.JT){ JT.hideUI(); JT.renderMenu(); }
   currentLevel = 1;
   document.getElementById('levelBadge').style.display = 'none';
   document.getElementById('winOverlay').classList.remove('show');
@@ -5737,8 +5784,10 @@ if(AMBIENT_PREVIEW){
 }
 </script>
 <script src="/index/gry/zagrajkowo/vendor/three.min.js"></script>
-<script src="/index/gry/zagrajkowo/vendor/utils/jungle-nature.js?v=2"></script>
-<script src="/index/gry/zagrajkowo/vendor/utils/jungle-fx.js?v=3"></script>
+<script src="/index/gry/zagrajkowo/vendor/utils/jungle-nature.js?v=3"></script>
+<script src="/index/gry/zagrajkowo/vendor/utils/jungle-fx.js?v=4"></script>
+<script src="/index/gry/zagrajkowo/vendor/utils/jungle-tales.js?v=1"></script>
+<script src="/index/gry/zagrajkowo/vendor/utils/jungle-tales-data.js?v=1"></script>
 <script type="module">
 import { GLTFLoader } from '/index/gry/zagrajkowo/vendor/loaders/GLTFLoader.js';
 window.GLTFLoader = GLTFLoader;

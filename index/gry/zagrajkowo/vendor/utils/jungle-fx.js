@@ -11,15 +11,15 @@
   'use strict';
   const T = window.THREE; if (!T) return;
   try { if (new URLSearchParams(location.search).get('fx') === '-1') return; } catch (e) {}   // ?fx=-1: bez efektów (porównanie)
-  const U = { uTime: { value: 0 } };
+  const U = { uTime: { value: 0 }, uRim: { value: 1 } };
   const NOISE = `
     float jxH(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7))) * 43758.5453); }
     float jxN(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);
       return mix(mix(jxH(i),jxH(i+vec2(1,0)),f.x), mix(jxH(i+vec2(0,1)),jxH(i+vec2(1,1)),f.x), f.y); }
     float jxF(vec2 p){ float v=0.0, a=0.5; for(int i=0;i<4;i++){ v+=a*jxN(p); p*=2.03; a*=0.5; } return v; }
 `;
-  const S = { level: 2, renderer: null, scene: null, camera: null, sun: null, waters: [], post: null, refl: null, frames: 0, dtAvg: 16, lastT: 0, slow: 0, waterY: 0.05 };
-  try { if (window.matchMedia && matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 700) S.level = 1; } catch (e) {}   // telefon: bez SSAO i odbić na start
+  const S = { mood: { grade: [1, 1, 1], myst: 0, rays: 0 }, coarse: false, level: 2, renderer: null, scene: null, camera: null, sun: null, waters: [], post: null, refl: null, frames: 0, dtAvg: 16, lastT: 0, slow: 0, waterY: 0.05 };
+  try { if (window.matchMedia && matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 700) { S.level = 1; S.coarse = true; } } catch (e) {}   // telefon: bez SSAO i odbić na start
   try { const q = new URLSearchParams(location.search).get('fx'); if (q !== null) S.level = Math.max(0, Math.min(2, +q)); } catch (e) {}
 
   /* 02 + 03: mapa normalnych i chropowatości z jasności tekstury (Sobel), liczona raz na teksturę */
@@ -59,12 +59,12 @@
     const prev = mat.onBeforeCompile;
     mat.onBeforeCompile = (sh, r) => {
       if (prev) prev.call(mat, sh, r);
-      sh.uniforms.uTime = U.uTime;
+      sh.uniforms.uTime = U.uTime; sh.uniforms.uRim = U.uRim;
       sh.vertexShader = 'varying vec3 jxW;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n jxW = (modelMatrix * vec4(transformed, 1.0)).xyz;');   // begin_vertex: działa też z materiałami z wiatrem (własny project_vertex)
-      sh.fragmentShader = 'uniform float uTime; varying vec3 jxW;\n' + NOISE + sh.fragmentShader.replace('#include <opaque_fragment>', `
+      sh.fragmentShader = 'uniform float uTime, uRim; varying vec3 jxW;\n' + NOISE + sh.fragmentShader.replace('#include <opaque_fragment>', `
         vec3 jxV = normalize(vViewPosition); float jxNV = clamp(dot(normalize(normal), jxV), 0.0, 1.0);
-        outgoingLight += vec3(1.0, 0.92, 0.78) * pow(1.0 - jxNV, 3.0) * ${big ? '0.06' : '0.28'};          // 09 obwódka Fresnela
-        ${big ? '' : 'outgoingLight += diffuseColor.rgb * vec3(1.0, 0.55, 0.4) * pow(1.0 - jxNV, 1.6) * 0.22;   // 06 SSS: ciepło przeświecające przez brzegi'}
+        outgoingLight += vec3(1.0, 0.92, 0.78) * pow(1.0 - jxNV, 3.0) * ${big ? '0.06' : '0.28'} * uRim;          // 09 obwódka Fresnela
+        ${big ? '' : 'outgoingLight += diffuseColor.rgb * vec3(1.0, 0.55, 0.4) * pow(1.0 - jxNV, 1.6) * 0.22 * uRim;   // 06 SSS: ciepło przeświecające przez brzegi'}
         float jxC = jxF(jxW.xz * 0.07 + vec2(uTime * 0.025, uTime * 0.012));
         outgoingLight *= 0.86 + 0.22 * smoothstep(0.32, 0.68, jxC);                                 // 01 cienie przesuwających się chmur
         #include <opaque_fragment>`);
@@ -110,8 +110,9 @@
     });
     if (S.sun && !S.sun.__jx) {                              // 05 miękkie cienie
       const L = S.sun; L.__jx = true; L.castShadow = true;
-      const sz = S.level >= 2 ? 2048 : 1024; L.shadow.mapSize.set(sz, sz); L.shadow.radius = 4; L.shadow.bias = -0.0006; L.shadow.normalBias = 0.02;
-      const c = L.shadow.camera; c.left = -16; c.right = 16; c.top = 16; c.bottom = -16; c.near = 0.5; c.far = 80; c.updateProjectionMatrix();
+      const pc = S.level >= 2 && !S.coarse;                  // komputer: większa i ostrzejsza mapa cieni, szerszy zasięg
+      const sz = pc ? 4096 : (S.level >= 2 ? 2048 : 1024); L.shadow.mapSize.set(sz, sz); L.shadow.radius = 4; L.shadow.bias = -0.0006; L.shadow.normalBias = 0.02;
+      const e = pc ? 26 : 16, c = L.shadow.camera; c.left = -e; c.right = e; c.top = e; c.bottom = -e; c.near = 0.5; c.far = 110; c.updateProjectionMatrix();
       S.sunOff = L.position.clone(); if (!L.target.parent) S.scene.add(L.target);
     }
   }
@@ -145,9 +146,10 @@
       fragmentShader: 'uniform sampler2D tC; varying vec2 vUv; void main(){ vec3 c = texture2D(tC, vUv).rgb; float l = dot(c, vec3(0.299,0.587,0.114)); gl_FragColor = vec4(c * smoothstep(0.8, 1.1, l), 1.0); }' });
     const blur = new T.ShaderMaterial({ uniforms: { tC: { value: null }, uD: { value: new T.Vector2() } }, vertexShader: vs, depthTest: false,
       fragmentShader: 'uniform sampler2D tC; uniform vec2 uD; varying vec2 vUv; void main(){ vec3 s = texture2D(tC, vUv).rgb * 0.227; float w[4]; w[0]=0.194; w[1]=0.121; w[2]=0.054; w[3]=0.016; for(int i=1;i<5;i++){ s += (texture2D(tC, vUv + uD*float(i)).rgb + texture2D(tC, vUv - uD*float(i)).rgb) * w[i-1]; } gl_FragColor = vec4(s, 1.0); }' });
-    const comp = new T.ShaderMaterial({ uniforms: { tC: { value: main.texture }, tD: { value: main.depthTexture }, tB: { value: b1.texture }, uRes: { value: new T.Vector2(w, h) }, uN: { value: 0.1 }, uF: { value: 200 }, uTime: U.uTime, uFog: { value: new T.Color(0xa9e6fb) }, uAO: { value: 1 }, uNight: { value: 0 } },
+    const comp = new T.ShaderMaterial({ uniforms: { tC: { value: main.texture }, tD: { value: main.depthTexture }, tB: { value: b1.texture }, uRes: { value: new T.Vector2(w, h) }, uN: { value: 0.1 }, uF: { value: 200 }, uTime: U.uTime, uFog: { value: new T.Color(0xa9e6fb) }, uAO: { value: 1 }, uNight: { value: 0 },
+        uSun: { value: new T.Vector2(0.2, 0.9) }, uSunOn: { value: 0 }, uRays: { value: 0 }, uGrade: { value: new T.Vector3(1, 1, 1) }, uMyst: { value: 0 } },
       vertexShader: vs, depthTest: false, fragmentShader: `
-      uniform sampler2D tC, tD, tB; uniform vec2 uRes; uniform float uN, uF, uTime, uAO, uNight; uniform vec3 uFog; varying vec2 vUv;
+      uniform sampler2D tC, tD, tB; uniform vec2 uRes, uSun; uniform float uN, uF, uTime, uAO, uNight, uSunOn, uRays, uMyst; uniform vec3 uFog, uGrade; varying vec2 vUv;
       ${NOISE}
       float lin(float d){ float z = d * 2.0 - 1.0; return 2.0 * uN * uF / (uF + uN - z * (uF - uN)); }
       vec3 aces(vec3 x){ return clamp((x*(2.51*x+0.03))/(x*(2.43*x+0.59)+0.14), 0.0, 1.0); }
@@ -165,11 +167,21 @@
         fog *= 0.6 + 0.8 * jxF(vUv * vec2(3.0, 2.0) + vec2(uTime * 0.02, -uTime * 0.012));
         float sunG = (1.0 - uNight) * pow(max(0.0, 1.0 - distance(vUv, vec2(0.2, 0.92)) * 1.25), 3.0);
         c = mix(c, mix(uFog, vec3(1.0, 0.93, 0.78), sunG), clamp(fog, 0.0, 0.38)) + vec3(1.0, 0.86, 0.62) * sunG * 0.1;
+        if (uRays > 0.0 && uSunOn > 0.0) {                                    // 13 promienie słońca: jasne prześwity rozmyte w stronę słońca
+          vec2 dv = (vUv - uSun) / 28.0, ru = vUv; float dec = 1.0; vec3 acc = vec3(0.0);
+          for (int i = 0; i < 28; i++) { ru -= dv; acc += texture2D(tB, ru).rgb * dec; dec *= 0.95; }
+          float flick = 0.8 + 0.2 * jxN(vec2(uTime * 0.4, vUv.x * 3.0));
+          c += acc / 28.0 * uRays * uSunOn * flick * smoothstep(1.5, 0.1, distance(vUv, uSun)) * vec3(1.0, 0.92, 0.75);
+        }
         c += texture2D(tB, vUv).rgb * 0.55;                                    // 11 bloom
         float lc = dot(c, vec3(0.299,0.587,0.114)); c = max(mix(vec3(lc), c, 1.12), 0.0);
         c = aces(c * 1.0);                                                      // 12 ACES
+        c *= uGrade;                                                            // 14 kolorystyka baśni
+        float lm = dot(c, vec3(0.299,0.587,0.114));
+        c = mix(c, c * vec3(0.72, 0.78, 1.18), uMyst * (1.0 - smoothstep(0.05, 0.55, lm)));   // 15 tajemnicze, chłodne cienie
         c = pow(c, vec3(1.0 / 2.2));
-        gl_FragColor = vec4(c * mix(0.85, 1.0, smoothstep(1.2, 0.4, distance(vUv, vec2(0.5)))), 1.0);
+        c += (jxH(vUv * uRes + fract(uTime) * 61.0) - 0.5) * 0.02 * uMyst;     // delikatne ziarno
+        gl_FragColor = vec4(c * mix(0.85 - 0.25 * uMyst, 1.0, smoothstep(1.2, 0.4 - 0.1 * uMyst, distance(vUv, vec2(0.5)))), 1.0);
       }` });
     return { w, h, main, b1, b2, bright, blur, comp, sB: quad(bright), sBl: quad(blur), sC: quad(comp), oc: new T.OrthographicCamera(-1, 1, 1, -1, 0, 1) };
   }
@@ -206,9 +218,18 @@
       }
       const cu = P.comp.uniforms; cu.uRes.value.set(w, h); cu.uN.value = camera.near; cu.uF.value = camera.far; cu.uAO.value = S.level >= 2 ? 1 : 0;
       if (scene.background && scene.background.isColor) { cu.uFog.value.copy(scene.background); cu.uNight.value = scene.background.getHSL({}).l < 0.25 ? 1 : 0; }
+      const M = S.mood; cu.uGrade.value.set(M.grade[0], M.grade[1], M.grade[2]); cu.uMyst.value = M.myst; cu.uRays.value = M.rays; cu.uSunOn.value = 0;
+      if (S.sun && S.sunOff && M.rays > 0) {                    // pozycja słońca na ekranie (dla promieni)
+        const dir = S.sunOff.clone().normalize(), cd = new T.Vector3(); camera.getWorldDirection(cd);
+        const facing = cd.dot(dir);
+        if (facing > 0.05) { const sp = camera.position.clone().addScaledVector(dir, 400).project(camera); cu.uSun.value.set(sp.x * 0.5 + 0.5, sp.y * 0.5 + 0.5); cu.uSunOn.value = Math.min(1, facing * 2.5); }
+      }
       renderer.setRenderTarget(null); renderer.render(P.sC, P.oc);
     },
     level: () => S.level,
+    coarse: () => S.coarse,
+    /* nastrój sceny: grade = mnożnik barw [r,g,b], myst = 0..1 (chłodne cienie, winieta, ziarno), rays = siła promieni słońca */
+    mood(m) { m = m || {}; S.mood = { grade: m.grade || [1, 1, 1], myst: m.myst || 0, rays: m.rays || 0 }; U.uRim.value = m.rim != null ? m.rim : 1; },
   };
   window.JungleFX = api;
 })();
