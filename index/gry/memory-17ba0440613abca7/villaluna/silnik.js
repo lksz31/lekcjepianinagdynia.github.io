@@ -275,8 +275,8 @@ const niebo=new THREE.Mesh(new THREE.SphereGeometry(4500,32,24),new THREE.Shader
     c+=uTar*uBl*(smoothstep(.99955,.9998,mu)*mix(26.,3.,uNoc))*(1.-b*bz*.8);if(d.y<0.)c=mix(c,uHor*.55,smoothstep(0.,-.12,d.y));gl_FragColor=vec4(c,0.);}`}));niebo.frustumCulled=false;
 const kS=(a,b,c)=>new THREE.Color(a,b,c);
 const PORY={
-  dzien:{el:50,az:-140,sl:kS(1,.95,.86),mo:4.0,zen:kS(.10,.27,.66),hor:kS(.58,.74,.92),bl:kS(1,.93,.8),ch:kS(1.15,1.15,1.15),mg:.00042,eks:.80,noc:0,env:.85,poz:0,ray:.12},
-  zachod:{el:13,az:-166,sl:kS(1,.60,.30),mo:4.6,zen:kS(.13,.23,.50),hor:kS(.98,.60,.36),bl:kS(1.25,.62,.24),ch:kS(1.12,.70,.50),mg:.00062,eks:.95,noc:0,env:.95,poz:.25,ray:.42},
+  dzien:{el:50,az:-140,sl:kS(1,.95,.86),mo:4.0,zen:kS(.10,.27,.66),hor:kS(.58,.74,.92),bl:kS(1,.93,.8),ch:kS(1.15,1.15,1.15),mg:.00028,eks:.80,noc:0,env:.85,poz:0,ray:.12},
+  zachod:{el:13,az:-166,sl:kS(1,.60,.30),mo:4.6,zen:kS(.13,.23,.50),hor:kS(.98,.60,.36),bl:kS(1.25,.62,.24),ch:kS(1.12,.70,.50),mg:.00046,eks:.95,noc:0,env:.95,poz:.25,ray:.42},
   noc:{el:34,az:-152,sl:kS(.50,.64,1),mo:.55,zen:kS(.006,.011,.032),hor:kS(.028,.046,.095),bl:kS(.10,.13,.20),ch:kS(.035,.048,.085),mg:.00055,eks:1.55,noc:1,env:1.15,poz:1,ray:.05}};
 const slonce=new THREE.DirectionalLight(0xffffff,1);slonce.castShadow=true;const sm=dotyk?1536:3072;slonce.shadow.mapSize.set(sm,sm);slonce.shadow.bias=-.00025;slonce.shadow.normalBias=.035;slonce.shadow.radius=2.2;
 const pmrem=new THREE.PMREMGenerator(rend),scNieba=new THREE.Scene();let env=null;
@@ -299,7 +299,7 @@ const koniec=new ShaderPass({uniforms:{tDiffuse:{value:null},uSl:{value:new THRE
       vec3 a=texture2D(tDiffuse,vUv+px*1.6).rgb,b2=texture2D(tDiffuse,vUv-px*1.6).rgb,d=texture2D(tDiffuse,vUv+px*vec2(1.6,-1.6)).rgb,e=texture2D(tDiffuse,vUv+px*vec2(-1.6,1.6)).rgb;float kr=(length(a-b2)+length(d-e))/(length(a+b2+d+e)*.5+.1);
       c=mix(naj,c,.18)*(1.-.30*smoothstep(.5,1.2,kr));c=mix(vec3(dot(c,vec3(.3,.59,.11))),c,1.22)*1.12;}
     if(uSl.z>0.&&uProm>0.){vec2 d=(uSl.xy-vUv)/22.;vec2 p=vUv+d*h(gl_FragCoord.xy);vec3 s=vec3(0.);float w=1.;for(int i=0;i<18;i++){vec3 q=texture2D(tDiffuse,clamp(p,0.,1.)).rgb;s+=min(max(q-.85,0.),1.6)*w;w*=.93;p+=d;}c+=s/18.*uProm*uSl.z*(1.-smoothstep(.2,1.15,distance(vUv,uSl.xy)));}
-    c*=uEks/.6;c=aces(c);float l=dot(c,vec3(.2126,.7152,.0722));c=mix(vec3(l),c,1.10);c=pow(c,vec3(1./2.2));vec2 v=vUv-.5;c*=1.-dot(v,v)*.42;c+=(h(gl_FragCoord.xy+fract(uC)*91.)-.5)*.014;gl_FragColor=vec4(c,texture2D(tDiffuse,vUv).a);}`});
+    c*=uEks/.6;c=aces(c);float l=dot(c,vec3(.2126,.7152,.0722));c=mix(vec3(l),c,1.10);c=pow(c,vec3(1./2.2));vec2 v=vUv-.5;c*=1.-dot(v,v)*.10;c+=(h(gl_FragCoord.xy+fract(uC)*91.)-.5)*.014;gl_FragColor=vec4(c,texture2D(tDiffuse,vUv).a);}`});
 
 
 export {THREE,$,V,dotyk,spokojnie,rng,R,kl,gl,mix,plotno,rend,scena,kam,czas,slonceU,slonceK,srodekU,siec,szum,fbm,TK,te,MORZE,SW,srodekKan,MOST,PLASKIE,ZEJSCIE,DROGI,odLinii,odDrogi,dnoKan,lustroRzeki,H,trawaTu,PLAC,wstrzyk,mat,materialy,uklad,cele,przeszkody,macierz,tu,w,daj,zlej,grupa,klocek,toczony,walec,luk,slowo,przeszkoda,pek,korona,zlejLiscie,pien,drzewoP,oliwka,cyprys,donica,okno,latarnia,lampy,polac,dom,cienPod,dzwonnica,domy,plac,trawa,dachy,cienie,krople,nieboU,niebo,PORY,slonce,sm,swiatlaL,ustawPore,otoczenie,mieszaj,koniec,stanKr};

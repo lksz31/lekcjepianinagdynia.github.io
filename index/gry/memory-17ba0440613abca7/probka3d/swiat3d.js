@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import {EffectComposer} from './vendor/postprocessing/EffectComposer.js';
 import {RenderPass} from './vendor/postprocessing/RenderPass.js';
 import {ShaderPass} from './vendor/postprocessing/ShaderPass.js';
-import {postac3d,GRACZE} from './postacie3d.js?v=2';
+import {postac3d,GRACZE} from './postacie3d.js?v=3';
 import {UnrealBloomPass} from './vendor/postprocessing/UnrealBloomPass.js';
 
 const $=id=>document.getElementById(id),V=(x,y,z)=>new THREE.Vector3(x,y,z),dotyk=matchMedia('(pointer:coarse)').matches,spokojnie=matchMedia('(prefers-reduced-motion:reduce)').matches;

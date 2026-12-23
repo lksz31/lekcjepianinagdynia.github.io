@@ -9,7 +9,7 @@
 <title>Villaluna: miasto bez słów</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styl.css?v=2">
+<link rel="stylesheet" href="styl.css?v=3">
 <script type="importmap">{"imports":{"three":"../probka3d/vendor/three.module.min.js"}}</script>
 </head>
 <body>
@@ -20,7 +20,8 @@
 <div id="wizja" class="ukryte" hidden role="status"></div>
 <div id="karteczki" class="ukryte" aria-live="polite"></div>
 <div id="nazwy" aria-hidden="true"></div>
-<div id="dotykowe"><div id="drazek" aria-hidden="true"><i></i></div><button id="bAkcja" aria-label="Użyj">✋</button><button id="bAparat" aria-label="Aparat">▣</button><button id="bZmien" aria-label="Weź inną rzecz">⇄</button><button id="bNotes" aria-label="Notes" hidden>≡</button></div>
+<div id="dotykowe"><div id="drazek" aria-hidden="true"><i></i></div><button id="bAparat" aria-label="Wyciągnij aparat" hidden></button><button id="bNotes" aria-label="Otwórz notes" hidden></button></div>
+<div id="wizjer" hidden><button id="schowajAp">Schowaj aparat</button><button id="spust" aria-label="Zrób zdjęcie"></button></div>
 <section id="mowa" class="ukryte" hidden role="dialog" aria-labelledby="mKto"></section>
 <section id="arkusz" class="ukryte" hidden role="dialog" aria-modal="true"></section>
 <section id="notes" class="ukryte" hidden role="dialog" aria-modal="true" aria-label="Notes"></section>
@@ -33,6 +34,7 @@
   <fieldset><legend>Kto jedzie?</legend><div id="zwierzaki"></div></fieldset>
   <label>Imię <input id="imie" maxlength="14" autocomplete="off"></label>
   <p class="maly">Mieszkańcom odpowiadasz na głos, po hiszpańsku, więc przyda się mikrofon. Mowę rozpoznaje usługa Twojej przeglądarki. Bez mikrofonu też się da: odpowiedzi można wybierać ręką.</p>
+  <p class="maly">Klikaj osoby i rzeczy, żeby coś z nimi zrobić. Aparat i notes czekają w rogu.</p>
   <div class="guziki"><button id="jade" class="duzy">Jadę na obiad</button><button id="zapros">Zaproś drugą osobę</button></div>
   <form id="mamKod"><label>Mam kod od drugiej osoby <input id="kod" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false"></label><button>Dołącz</button></form>
   </div>
@@ -44,6 +46,6 @@
 <script src="../muzyka.js?v=22"></script>
 <script src="../mowa.js?v=22"></script>
 <script src="../glos.js?v=22"></script>
-<script type="module" src="gra.js?v=3"></script>
+<script type="module" src="gra.js?v=6"></script>
 </body>
 </html>
