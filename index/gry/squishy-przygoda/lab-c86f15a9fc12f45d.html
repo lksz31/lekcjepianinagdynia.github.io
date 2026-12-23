@@ -928,17 +928,18 @@ h1.logo img{height:clamp(34px,6vw,54px);width:auto;display:block;filter:drop-sha
 @keyframes dlSplat{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}12%{opacity:.95;transform:translate(-50%,-50%) scale(1.05)}75%{opacity:.9;transform:translate(-50%,-45%) scale(1)}100%{opacity:0;transform:translate(-50%,-38%) scale(.95)}}
 @keyframes blOk{50%{transform:translateX(-50%) scale(1.25)}100%{transform:translateX(-50%) scale(0);opacity:0}}
 /* chmurki */
-.burza-scene{background:linear-gradient(180deg,#6d6670 0%,#d9c07a 38%,#b7c24f 100%);overflow:hidden;}
+.burza-scene{background:linear-gradient(180deg,#2f3b56 0%,#8fa9a4 38%,#6fa06a 100%);overflow:hidden;}
 .bz-view{position:absolute;pointer-events:none;}
-.bz-bg{position:absolute;inset:0;background:url('tla/tlo-burza.webp') 0 0/100% 100% no-repeat;}
-.bz-bg.po{background-image:url('tla/tlo-burza-po.webp');opacity:0;transition:opacity 1.8s;}
-.bz-bg.blysk{background-image:url('tla/tlo-burza-blysk.webp');opacity:0;}
+.bz-bg{position:absolute;inset:0;background:url('tla/tlo-burza.webp?v=2') 0 0/100% 100% no-repeat;}
+.bz-bg.po{background-image:url('tla/tlo-burza-po.webp');opacity:0;transition:opacity 2.6s ease-in-out;}
+.burza-scene.po .bz-bg.po{opacity:1;}
+.bz-bg.blysk{background-image:url('tla/tlo-burza-blysk.webp?v=2');opacity:0;}
 .bz-bg.blysk.on{animation:bzBolt .9s ease-out;}
 @keyframes bzBolt{0%{opacity:0}6%{opacity:1}22%{opacity:.35}34%{opacity:1}55%{opacity:.9}100%{opacity:0}}
 .bz-pour{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
 .bz-cloud{--calm:0;position:absolute;left:50%;top:4%;width:min(46%,330px);aspect-ratio:1.2875;transform:translateX(-50%);animation:bzShake calc(0.12s + var(--calm) * 0.5s) ease-in-out infinite alternate;}
-.bz-cloud i{position:absolute;inset:0;background:url('gora/spr/chmurka-smutna.webp') 0 0/800% 100% no-repeat;transition:opacity 1.2s,filter 1s;filter:brightness(calc(0.92 + var(--calm) * 0.38));}
-.bz-cloud i.happy{background-image:url('gora/spr/chmurka-wesola.webp');opacity:0;}
+.bz-cloud i{position:absolute;inset:0;background:url('gora/spr/chmurka-zla-cala.webp') 0 0/100% auto no-repeat;transition:opacity 1.2s,filter 1s;filter:brightness(calc(0.92 + var(--calm) * 0.38));}
+.bz-cloud i.happy{inset:auto;left:-3.4%;top:0;width:106.9%;aspect-ratio:822/603;background-image:url('gora/spr/chmurka-wesola-cala.webp');opacity:0;}
 .bz-cloud.sunny{animation:bzFloat 2.4s ease-in-out infinite alternate;}
 .bz-cloud.sunny i.angry{opacity:0;}.bz-cloud.sunny i.happy{opacity:1;filter:none;}
 @keyframes bzShake{from{translate:calc(-3px * (1 - var(--calm))) 0;}to{translate:calc(3px * (1 - var(--calm))) 1px;}}
@@ -952,10 +953,12 @@ h1.logo img{height:clamp(34px,6vw,54px);width:auto;display:block;filter:drop-sha
 @keyframes bzCatch{to{transform:translate(-50%,-50%) scale(1.8);opacity:0;filter:brightness(2.2);}}
 .bz-drop.splat{animation:bzSplat .6s ease-out forwards;}
 @keyframes bzSplat{to{transform:translate(-50%,-10%) scale(1.6,.3);opacity:0;}}
-.bz-row{position:absolute;inset:0;pointer-events:none;}
+.bz-row{position:absolute;inset:0;pointer-events:none;isolation:isolate;}
 .bz-ani{position:absolute;}
-.bz-ani::before{content:'';position:absolute;left:18%;bottom:-3%;width:88%;height:15%;border-radius:50%;background:radial-gradient(closest-side,rgba(70,60,20,.42),rgba(70,60,20,0));}
-.bz-ani img{position:relative;filter:sepia(.1) saturate(1.08);width:100%;height:100%;object-fit:contain;object-position:bottom;}
+.bz-ani::before{content:'';position:absolute;left:18%;bottom:-3%;width:88%;height:15%;border-radius:50%;background:radial-gradient(closest-side,rgba(40,55,45,.45),rgba(40,55,45,0));}
+.bz-ani img{position:relative;filter:brightness(.93) saturate(.92);transition:filter 2.6s;transform-origin:50% 100%;animation:bzIdle 3s ease-in-out var(--id,0s) infinite;width:100%;height:100%;object-fit:contain;object-position:bottom;}
+.burza-scene.po .bz-ani img{filter:sepia(.1) saturate(1.08);}
+@keyframes bzIdle{0%,100%{transform:none}50%{transform:scale(.99,1.02)}}
 .bz-ani.hop{animation:hop .5s;}
 .bz-skip{z-index:6;right:auto;left:10px;top:40%;}
 .burza-scene .lab-msg{bottom:auto;top:45%;}
@@ -1063,6 +1066,6 @@ h1.logo img{height:clamp(34px,6vw,54px);width:auto;display:block;filter:drop-sha
 <script src="lab-c86f15a9fc12f45d/harmonia.js?v=202612220000"></script>
 <script src="lab-c86f15a9fc12f45d/gra.js?v=202612221830"></script>
 <script src="lab-c86f15a9fc12f45d/minigry.js?v=202612222100"></script>
-<script src="lab-c86f15a9fc12f45d/lab.js?v=202612232010"></script>
+<script src="lab-c86f15a9fc12f45d/lab.js?v=202612232110"></script>
 </body>
 </html>

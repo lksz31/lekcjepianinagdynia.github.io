@@ -508,7 +508,13 @@ const SqLab = (() => {
     },
   });
   /* sceneria: szerokie tło 3D (2,6 : 1) przycięte do planszy tak, by zawsze było widać chmurę, drogę i zwierzątka.
-     tlo-burza = ulewa, tlo-burza-blysk = to samo w świetle pioruna, tlo-burza-po = po burzy. Położenia podane są w ułamkach tła. */
+     tlo-burza = ulewa (chłodne światło), tlo-burza-blysk = to samo w świetle pioruna, tlo-burza-po = złote słońce po burzy. Położenia podane są w ułamkach tła. */
+  const BZ_SPOTS = {
+    3: [[0.372, 0.912], [0.417, 0.957], [0.487, 0.921]],
+    5: [[0.356, 0.946], [0.391, 0.872], [0.437, 0.921], [0.507, 0.968], [0.548, 0.893]],
+    7: [[0.355, 0.944], [0.385, 0.866], [0.423, 0.922], [0.468, 0.858], [0.509, 0.968], [0.552, 0.892], [0.589, 0.945]],
+  };
+  const BZ_SIZE = { C: 1, D: 1.03, E: 1.05, F: 0.88, G: 1.02, A: 1.06, H: 0.95 };
   function bzFit(g) {
     const W = stage.clientWidth, H = stage.clientHeight, vw = Math.max(W, 2.6 * H), vh = vw / 2.6;
     const vx = Math.max(W - vw, Math.min(0, W / 2 - 0.49 * vw)), vy = (H - vh) * 0.55, low = H < 260;
@@ -516,12 +522,11 @@ const SqLab = (() => {
     const px = (e, o) => { if (e) for (const k in o) e.style[k] = o[k].toFixed(1) + 'px'; };
     px($('#bzV'), { left: vx, top: vy, width: vw, height: vh });
     const cw = Math.min(0.185 * vw, 0.72 * H, 0.52 * W); px($('#bzC'), { left: vx + 0.506 * vw, top: 0.02 * H, width: cw });
-    // gromadka: do 3 zwierzątek w jednym rzędzie na płycie, więcej — w dwóch rzędach na przemian
-    const el = [...document.querySelectorAll('.bz-ani')], N = el.length, nf = N > 3 ? Math.ceil(N / 2) : N, nb = N - nf, s = (low ? 0.36 : N > 3 ? 0.185 : 0.19) * H;
-    const x0 = N > 3 ? 0.365 : 0.372, gap = N > 3 ? 0.22 / Math.max(3, nf - 1) : 0.056;
-    el.forEach((e, i) => { const back = nb && i % 2 === 1, k = nb ? i >> 1 : i, x = vx + (x0 + gap * (k + (back ? 0.5 : 0))) * vw;
-      const foot = Math.min(H * 0.985, vy + vh * (back ? 0.85 : N > 3 ? 0.97 : 0.945)) - (back && low ? H * 0.1 : 0);
-      px(e, { left: x - s / 2, top: foot - s, width: s, height: s }); e.style.zIndex = back ? 1 : 2; });
+    // swobodna grupka: każde zwierzątko ma swoje miejsce [x, stopa] na tle — nierówne odstępy i głębokość, dalsze są odrobinę mniejsze
+    const el = [...document.querySelectorAll('.bz-ani')], P = BZ_SPOTS[el.length] || BZ_SPOTS[7], s0 = (low ? 0.36 : 0.19) * H;
+    el.forEach((e, i) => { const q = P[i % P.length], s = s0 * (1 + (q[1] - 0.92) * 1.5) * (BZ_SIZE[e.dataset.n] || 1), x = vx + q[0] * vw;
+      const foot = low ? H * (0.985 - (0.97 - q[1]) * 1.1) : Math.min(H * 0.985, vy + vh * q[1]);
+      px(e, { left: x - s / 2, top: foot - s, width: s, height: s }); e.style.zIndex = Math.round(q[1] * 100); e.style.setProperty('--id', (-0.7 * i * i % 3).toFixed(2) + 's'); });
     const cv = $('#bzP'), r = Math.min(1.5, window.devicePixelRatio || 1); if (cv) { cv.width = Math.round(W * r); cv.height = Math.round(H * r); g.rainR = r; }
   }
   /* ulewa na drodze: gliniane krople spadają z chmury i rozpryskują się na kałużach; słabnie, gdy chmurka się uspokaja */
@@ -589,7 +594,7 @@ const SqLab = (() => {
   function bzScore() { score('💧 <b>' + G.caught + '</b> / ' + G.total); prog((G.caught + G.lost) / G.total); }
   function bzMood() {                                      // im spokojniej, tym jaśniej i mniej się trzęsie
     const c = $('#bzC'), k = G.calm; if (!c) return;
-    c.style.setProperty('--calm', k.toFixed(2)); $('#bzD').style.opacity = (0.4 * k * k).toFixed(2);   // niebo powoli się przeciera; ulewa słabnie w bzRain
+    c.style.setProperty('--calm', k.toFixed(2)); // ulewa słabnie w bzRain; złote światło wychodzi dopiero, gdy chmurka się rozweseli
   }
   function bzThunder(v) {                                  // błysk + grzmot
     ['#bzF', '#bzB'].forEach(q => { const f = $(q); if (f) { f.classList.remove('on'); void f.offsetWidth; f.classList.add('on'); } });   // piorun rozświetla krajobraz
@@ -625,7 +630,8 @@ const SqLab = (() => {
     if (g.caught + g.lost >= g.total && !g.fin) {
       g.fin = true; const ok = g.caught / g.total;
       if (ok >= 0.4) { later(g, 300, () => { const plan = say('To był najpiękniejszy koncert! Dziękuję!', CLOUD_VOICE, { max: 34 }); const b = bubble($('#bzC'), '<span class="ch-say"><i class="cl" style="background:#38bdf8">🌈</i> <span class="tx">To był najpiękniejszy koncert! Dziękuję!</span></span>', plan.ms + 1600, { tag: 'bz' }); writeOut(b.querySelector('.tx'), plan); });
-        $('#bzC').classList.add('sunny'); $('#bzD').style.opacity = 1; SqAudio.fanfare(); $('#bzM').textContent = 'Chmurka się uśmiecha — tęcza!';
+        $('#bzC').classList.add('sunny'); $('#bzD').closest('.burza-scene').classList.add('po'); SqAudio.fanfare();   // zza chmur wychodzi złote słońce
+        $('#bzM').textContent = 'Chmurka się uśmiecha — tęcza!';
         document.querySelectorAll('.bz-ani').forEach(a => { a.innerHTML = animal(a.dataset.n, 'skacze'); a.classList.add('hop'); }); }
       later(g, 4200, () => finish(ok, 'Złapane krople: <b>' + g.caught + '</b> z ' + g.total + ' · pomyłki: ' + g.wrong));
     }
