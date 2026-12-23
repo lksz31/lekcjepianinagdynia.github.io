@@ -35,7 +35,7 @@
     start(s) {
       scene('burza-scene', '<div class="bz-view" id="bzV"><i class="bz-bg"></i><i class="bz-bg po" id="bzD"></i><i class="bz-bg blysk" id="bzB"></i></div><canvas class="bz-pour" id="bzP"></canvas><div class="bz-cloud" id="bzC"><i class="angry"></i><i class="happy"></i></div><div class="bz-flash" id="bzF"></div>' +
         '<div class="bz-row" id="bzW">' + G.notes.map(n => '<div class="bz-ani" data-n="' + n + '">' + animal(n, 'smutny') + '</div>').join('') + '</div><div class="bz-rain" id="bzR"></div><div class="bz-msg" id="bzM"></div>');
-      Object.assign(G, { kind: 'burza', total: 60, n: 0, caught: 0, lost: 0, wrong: 0, drops: [], wait: 1.2, calm: 0, burst: null, intro: true });
+      Object.assign(G, { kind: 'burza', total: s.ch === 0 ? 40 : 60,   /* pierwszy rozdział: krótsza ulewa */ n: 0, caught: 0, lost: 0, wrong: 0, drops: [], wait: 1.2, calm: 0, burst: null, intro: true });
       stage.firstChild.insertAdjacentHTML('beforeend', '<button class="fin-skip bz-skip" id="bzSkip">Pomiń ▶▶</button>');
       bzFit(G); bzMood(); bzScore(); MG.tools.loop(bzStep); bzIntro(G);
     },
