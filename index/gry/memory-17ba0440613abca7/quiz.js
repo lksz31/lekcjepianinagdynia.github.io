@@ -74,7 +74,7 @@ function wybierz(i){
 let moja=null;
 addEventListener('keydown',e=>{const g=G();if(g&&g.tryb==='quiz'&&/^[1-4]$/.test(e.key)&&!/^(INPUT|SELECT)$/.test(e.target.tagName))wybierz(e.key-1)});
 const kliknijDalej=()=>{if(api.gosc())api.wyslij({t:'dalej'});else dalej(0)};
-const nazwa=i=>api.nick(i);let odpowiedzialo=0;
+const nazwa=i=>api.nick(i);
 
 function rysuj(){
   const g=G(),ja=api.ja(),root=$('quiz'),nowaGra=idGry!==g.id,k=g.id+':'+g.nr,p=g.pyt[g.nr],s=g.slowa[p.s];
@@ -84,7 +84,7 @@ function rysuj(){
   }
   const nowe=klucz!==k;
   if(nowe){
-    klucz=k;faza='';moja=null;odpowiedzialo=0;
+    klucz=k;faza='';moja=null;
     const f=el('div','qFiszka'),w=el('strong','',s[1]);w.lang='es';f.append(w,api.glosnik(s[1]));
     kafle=p.odp.map((t,i)=>{const b=el('button','qOdp q'+i);b.type='button';b.lang='pl';const z=el('i','',KSZTALTY[i]);z.setAttribute('aria-hidden','true');b.append(z,el('span','',t),el('div','qKto'));b.onclick=()=>wybierz(i);return b});
     const gora=el('div','qGora');gora.append(el('span','qNr'),el('b','qCzas'),el('span','qStan'));
@@ -101,7 +101,6 @@ function rysuj(){
   }
   if(g.faza==='pyt'){
     const inni=api.inni(),juzOni=inni.filter(i=>g.odp[i]),czekam=inni.filter(i=>!g.odp[i]),me=g.odp[ja]||moja!==null;
-    if(juzOni.length>odpowiedzialo)api.Dzwiek.ciszej(.7,()=>api.Dzwiek.karta());odpowiedzialo=juzOni.length; // słychać, że ktoś już wybrał
    if(g.odp[ja]&&moja===null){moja=g.odp[ja].w;kafle[moja].classList.add('moja')}
     kafle.forEach(b=>b.disabled=!!me||g.czas<=0);
     q('.qStan').textContent=inni.length>1?(me&&czekam.length?'Czekamy: '+czekam.map(nazwa).join(', '):juzOni.length?`Już: ${juzOni.length} z ${inni.length}`:''):juzOni.length?`${nazwa(inni[0])}: już!`:me&&inni.length?`Czekamy: ${nazwa(inni[0])}`:'';

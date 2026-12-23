@@ -37,16 +37,16 @@ function petla(t){
     ja.x=Math.max(2,Math.min(98,ja.x));ja.y=Math.max(Math.min(50,5500/H),Math.min(99.5,ja.y));
   }
   if((ja.idzie||byl)&&(t-wyslano>90||!ja.idzie)&&p.id!=='swOkno'){wyslano=t;api.wyslij({t:'chod',x:+ja.x.toFixed(2),y:+ja.y.toFixed(2),g:G().id})}
-  const tu=api.inni();let inniIda=false;
+  const tu=api.inni();
   for(const i in ludzie){
     const o=ludzie[i];if(+i!==api.ja()){
       if(!tu.includes(+i)){if(o.e)o.e.remove();delete ludzie[i];continue}
-      const a=o.cx-o.x,b=o.cy-o.y,k=Math.min(1,dt*11);o.idzie=Math.hypot(a,b)>.5;if(Math.abs(a)>.3)o.lewo=a<0;o.x+=a*k;o.y+=b*k;inniIda=inniIda||o.idzie;
+      const a=o.cx-o.x,b=o.cy-o.y,k=Math.min(1,dt*11);o.idzie=Math.hypot(a,b)>.5;if(Math.abs(a)>.3)o.lewo=a<0;o.x+=a*k;o.y+=b*k;
     }
     if(!o.e)o.e=postac(+i);if(o.e.parentNode!==p)p.append(o.e); // widok kart i quizu buduje się od nowa po każdym ruchu
     o.e.style.transform=`translate(${o.x*W/100}px,${o.y*H/100}px)`;o.e.classList.toggle('idzie',!!o.idzie);o.e.classList.toggle('lewo',!!o.lewo);
   }
-  if((ja.idzie||inniIda)&&t-krokOd>250){krokOd=t;api.Dzwiek.ciszej(ja.idzie?.6:.4,()=>api.Dzwiek.krok())}
+  if(ja.idzie&&t-krokOd>250){krokOd=t;api.Dzwiek.ciszej(.6,()=>api.Dzwiek.krok())}
   if(klawiatura){
     const r=ja.e.getBoundingClientRect(),x=r.left+27,y=r.top+50;let g=null;
     for(const [a,c] of [[0,0],[0,-9],[0,9],[-9,0],[9,0]]){const b=document.elementFromPoint(x+a,y+c),q=b&&b.closest('button');if(q&&p.contains(q)&&!q.disabled){g=q;break}} // szczeliny między polami nie gubią wyboru

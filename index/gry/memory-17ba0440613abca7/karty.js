@@ -191,7 +191,7 @@ function scenaAtaku(root,g,ja,o){
   if(rodz==='luk'||rodz==='ogien'||rodz==='mroz')for(let i=0;i<(rodz==='luk'?5:7);i++){const p=el('i','kPocisk',{luk:'➶',ogien:'🔥',mroz:'❄️'}[rodz]);p.style.setProperty('--i',i);p.style.setProperty('--y',(i*37%60-30)+'px');pole.append(p)}
   const padlo=x.ciosy.filter(c=>c.padl).length;
   pole.append(kto,ost,cel);t.append(el('h2','',{miecz:'¡Al ataque!',luk:'¡Flechas!',ogien:'¡Fuego!',mroz:'¡Hielo!'}[rodz]),pole,el('p','',padlo?(padlo===1?'Karta pokonana!':`Pokonane karty: ${padlo}`):`${moj?'Przeciwnik traci':'Tracisz'} ${x.ciosy.reduce((a,c)=>a+c.ile,0)} pkt siły`));
-  t.onclick=()=>t.remove();root.append(t);setTimeout(()=>api.Dzwiek.gra(rodz==='mroz'?[88,81]:[45,40,33],.05),620);
+  t.onclick=()=>t.remove();root.append(t);if(x.k===ja&&!o.kibic)setTimeout(()=>api.Dzwiek.gra(rodz==='mroz'?[88,81]:[45,40,33],.05),620);
   setTimeout(()=>{if(!t.isConnected)return;t.remove();for(const c of x.ciosy){const m=root.querySelector(`.kMala[data-s="${c.s}"]`);if(m)m.classList.add('drgnela')}},SCENA);
 }
 const SCENA=2000;
@@ -200,7 +200,7 @@ function scenaZdolnosci(root,g,ja,o){
   d.append(el('b','',x.sila),el('span','',g.slowa[x.s][1]),el('small','',g.slowa[x.s][2]));k.append(o.awatar(x.k),d);
   const kto=x.k===ja&&!o.kibic?'Ty':o.imie(x.k);
   t.append(el('h2','',z[2]),k,el('div','kOstrze',z[0]),el('p','',x.zdol==='szpieg'?`${kto}: nowe karty w ręce: ${x.efekt}`:x.zdol==='medyk'?`${kto}: karta wraca z cmentarza`:x.zdol==='morale'?`${kto}: +1 dla ${x.efekt} ${x.efekt===1?'karty':'kart'}`:`${kto}: karty z więzią dostają po +3`));
-  t.onclick=()=>t.remove();root.append(t);setTimeout(()=>api.Dzwiek.gra(x.zdol==='szpieg'?[60,63,66,69]:[67,71,74,79],.08),350);setTimeout(()=>t.remove(),SCENA);
+  t.onclick=()=>t.remove();root.append(t);if(x.k===ja&&!o.kibic)setTimeout(()=>api.Dzwiek.gra(x.zdol==='szpieg'?[60,63,66,69]:[67,71,74,79],.08),350);setTimeout(()=>t.remove(),SCENA);
 }
 function wybierzWodza(root,g,ja,o){
   const t=el('div','kNad'),k=el('div','swKarta');k.append(el('h2','','👑 Dowódca'),el('p','','Jeden rozkaz na cały pojedynek.'));
@@ -253,7 +253,7 @@ function rysuj(){
   const st=JSON.stringify([g.ruchy,g.faza,g.starcie,g.tura,g.imiona]);
   if(stanW!==st){ // nie przerywaj pytania o tłumaczenie, gdy przychodzi stan bez zmian w grze
     stanW=st;widok($('karty'),g,ja,{imie,kibic,awatar:k=>api.awatar(g.postacie[g.gracze[k]]),akcja:d=>api.gosc()?api.wyslij({t:'kruch',d}):akcja(0,d),dalej:()=>api.gosc()?api.wyslij({t:'dalej'}):dalej(0)},g.ruchy!==ruchy);
-    if(g.ruchy!==ruchy){ruchy=g.ruchy;dzwiekRuchu(g);if(g.ost&&g.ost.co==='karta'&&(kibic||g.ost.k!==ja))api.Dzwiek.ciszej(.6,()=>g.ost.ok?api.Dzwiek.para(1):api.Dzwiek.pudlo());if(g.ost&&g.ost.co==='karta')$('lista').prepend(api.wpis(g.ost.s))}
+    if(g.ruchy!==ruchy){ruchy=g.ruchy;if(!kibic&&g.ost&&g.ost.k===ja)dzwiekRuchu(g);if(g.ost&&g.ost.co==='karta')$('lista').prepend(api.wpis(g.ost.s))}
   }
   $('wynik').replaceChildren(...[ja,1-ja].map(i=>api.gracz(g.gracze[i],imie(i),'gracz '+(i===ja?'ja':'on')+(g.faza==='gra'&&g.tura===i?' tura':''))));
   $('reakcje').hidden=!!g.bot;$('odliczanie').hidden=true;api.rysujPropozycje();$('pusto').hidden=g.kolej.length>0;

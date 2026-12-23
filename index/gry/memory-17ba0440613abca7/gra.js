@@ -249,7 +249,7 @@ function rysuj(){
   if(online&&!moja&&swieza!==undefined&&!nowa)kafle[swieza].scrollIntoView({behavior:'smooth',block:'nearest',inline:'nearest'});
   if(!nowa){
     if(G.kolej.length>znanych)swietuj(G.kolej[G.kolej.length-1],fin);
-    else if(swieza!==undefined){Dzwiek.karta();if(G.blok){Dzwiek.pudlo();Studio.pudlo()}}
+    else if(swieza!==undefined){const slychac=!online||moja;if(slychac)Dzwiek.karta();if(G.blok){if(slychac)Dzwiek.pudlo();Studio.pudlo()}} // słychać tylko własne karty
   }
   bylyOtwarte=[...G.otwarte];
   $('odliczanie').hidden=!G.podglad;$('odliczanie').textContent=G.podglad?`Zapamiętaj karty! Zakryją się za ${G.podglad} s`:'';
@@ -368,7 +368,7 @@ const Studio=(function(){
     usadz,
     nowaGra(){ostatnie=G.kolej.length?G.kolej[G.kolej.length-1]:null;$('tvEkran').dataset.co='';if(ostatnie!==null)this.pokaz(ostatnie)},
     pokaz(s){ostatnie=s;$('tvEkran').dataset.co='para';ekranTv(trescHasla(s))},
-    para(s){this.pokaz(s);nastroj('brawa',2600);Dzwiek.oklaski()},
+    para(s){this.pokaz(s);nastroj('brawa',2600);if(mojaPara(s))Dzwiek.oklaski()},
     pudlo(){nastroj('ojej',1500)},
     rysuj(moja,online,fin){
       const j=ja(),chce=(online?[j,...inni()]:[0,null]).map((g,i)=>fotel(g,(i?'on':'ja')+(!fin&&(online?G.tura===g:!i)?' tura':'')));
@@ -385,14 +385,14 @@ const Studio=(function(){
 
 /* ---------- dźwięki i serie ---------- */
 const Dzwiek=(function(){
-  let ctx=null,mn=1,wl=trwale('dzwiek')!==false;
+  let ctx=null,mn=1,milczy=false,wl=trwale('dzwiek')!==false;
   const AKORDY=[[60,64,67,72,76],[65,69,72,76,79],[62,65,69,72,77],[67,71,74,76,79],[57,64,69,72,76],[65,69,72,74,77]]; // C, Fmaj7, Dm7, G6, Am, F6
   // przeglądarka pozwala na dźwięk dopiero po dotknięciu strony
   // telefony uznają dopiero puszczenie palca, dlatego kilka zdarzeń
   const obudz=()=>{ctx=window.Glosnia.obudz()};
   for(const z of ['pointerdown','pointerup','touchend','click','keydown'])addEventListener(z,obudz,true);
   function struna(midi,za,glosnosc=.2,dlugo=.9){
-    if(!wl||!ctx||ctx.state!=='running')return;
+    if(!wl||milczy||!ctx||ctx.state!=='running')return;
     glosnosc*=mn;const t=ctx.currentTime+za,f=440*2**((midi-69)/12),g=ctx.createGain(),lp=ctx.createBiquadFilter();
     lp.type='lowpass';lp.frequency.setValueAtTime(f*7,t);lp.frequency.exponentialRampToValueAtTime(f*1.5,t+dlugo*.6);
     g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(glosnosc,t+.006);g.gain.exponentialRampToValueAtTime(.0005,t+dlugo);
@@ -404,7 +404,7 @@ const Dzwiek=(function(){
   }
   // dzwonek: czysty ton z cichą oktawą, która szybko gaśnie; bez brzęczących składowych
   function dzwonek(midi,za,glosnosc,dlugo,atak=.012){
-    if(!wl||!ctx||ctx.state!=='running')return;
+    if(!wl||milczy||!ctx||ctx.state!=='running')return;
     const t=ctx.currentTime+za,f=440*2**((midi-69)/12);
     for(const [m,r,d] of [[1,1,1],[2,.16,.45]]){
       const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f*m;
@@ -418,7 +418,7 @@ const Dzwiek=(function(){
     pudlo(){struna(53,.25,.12,.5);struna(52,.4,.12,.7)},
     // brawa: krótkie trzaski szumu, najpierw gęste, potem cichnące
     oklaski(){
-      if(!wl||!ctx||ctx.state!=='running')return;
+      if(!wl||milczy||!ctx||ctx.state!=='running')return;
       const sr=ctx.sampleRate,b=ctx.createBuffer(1,sr*1.8,sr),d=b.getChannelData(0);
       for(let k=0;k<230;k++){const t=Math.random()**1.5*1.7,o=t*sr|0,gl=(1-t/1.8)*(.3+Math.random()*.7);for(let i=0;i<sr*.012&&o+i<d.length;i++)d[o+i]+=(Math.random()*2-1)*gl*Math.exp(-i/(sr*.003))}
       const s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();s.buffer=b;f.type='bandpass';f.frequency.value=1500;f.Q.value=.6;g.gain.value=.09*mn;
@@ -428,28 +428,31 @@ const Dzwiek=(function(){
     // seria: ciche dzwonki. Każdy krok to następny łagodny akord, a nie wyższy i głośniejszy dźwięk; od trzeciego dochodzi miękkie tło
     para(seria){
       const n=Math.max(1,seria|0),a=AKORDY[(n-1)%AKORDY.length],ile=Math.min(n+1,5);
-      for(let i=0;i<ile;i++)dzwonek(a[i],.1+i*.095,.1-i*.008,1.1+i*.12);
-      if(n>2)for(const m of a.slice(0,3))dzwonek(m-12,.1,.028,2.2,.16);
+      for(let i=0;i<ile;i++)dzwonek(a[i]+12,.1+i*.095,.12-i*.01,1.1+i*.12);
+      if(n>2)for(const m of a.slice(0,3))dzwonek(m,.1,.03,2.2,.16);
     },
     // kadencja andaluzyjska: a–G–F–E
     koniec(){[[57,60,64],[55,59,62],[53,57,60],[52,56,59,64]].forEach((a,k)=>a.forEach((m,i)=>struna(m+12,.7+k*.34+i*.03,.12,k===3?2:.7)))},
     // miękki krok: krótki, ciemny szmer
     krok(){
-      if(!wl||!ctx||ctx.state!=='running')return;
+      if(!wl||milczy||!ctx||ctx.state!=='running')return;
       const t=ctx.currentTime,s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();s.buffer=szmer();f.type='lowpass';f.frequency.value=330+Math.random()*180;
       g.gain.setValueAtTime(.11*mn,t);g.gain.exponentialRampToValueAtTime(.0004,t+.09);s.connect(f).connect(g).connect(ctx.destination);s.start(t,Math.random()*.3);s.stop(t+.1);
     },
-    /* to samo ciszej: dźwięki innych osób, tym cichsze, im dalej stoją */
     ciszej(ile,f){const byl=mn;mn=ile;try{f()}finally{mn=byl}},
+    /* to, co robi inna osoba, widać, ale nie słychać */
+    cicho(f){const byl=milczy;milczy=true;try{f()}finally{milczy=byl}},
+    milczy:()=>milczy,
     wlaczony:()=>wl,
     przelacz(){wl=!wl;trwale('dzwiek',wl);obudz();return wl}
   };
 })();
 const spokojnie=matchMedia('(prefers-reduced-motion:reduce)');
 let znikanie=0;
+const mojaPara=s=>rola==='solo'||G.czyje[s]===ja();
 function swietuj(s,fin){
   const n=G.seria||1;
-  Dzwiek.para(n);if(fin)Dzwiek.koniec();
+  if(mojaPara(s))Dzwiek.para(n);if(fin)Dzwiek.koniec();
   if(n>1)okrzyk(n,(n<5?'pary':'par')+' z rzędu');
   if(!spokojnie.matches)kafle.forEach((k,i)=>{if(G.talia[i][0]===s)odlamki(k,Math.min(4+n*4,24))});
 }
@@ -729,7 +732,6 @@ const Siec=(function(){
     const stary=lacza.get(nr);przyjmij(nr,c);c.nr=nr;if(stary&&stary.c!==c)setTimeout(()=>stary.c.close(),400);
     if(!G)return nowaGra([ust.imie,imie],ust);
     dopisz(nr,imie,postac);G.nieobecni=(G.nieobecni||[]).filter(i=>i!==nr);
-    if(G.imiona.length>2){Dzwiek.gra([67,72,76],.09);wyslij({t:'dzwonek',nr})}
     rozglos();
   }
   function przyjmij(nr,c){
@@ -774,14 +776,13 @@ const Siec=(function(){
       else if(d.t==='chod')Chodzik.odbierz(d,kto);
       else if(d.t==='poz')Bieg.poz(d,kto);
       else if(d.t==='sw')Swiat.odbierz(d,kto);
-      else if(d.t==='dzwonek'){if(d.nr!==ja())Dzwiek.gra([67,72,76],.09)}
       else if(d.t==='reakcja')dymek(d.r,kto);
       else if(d.t==='pelny'){const l=lacza.get(0);lacza.delete(0);l.c.close();stan('W tym pokoju nie ma już wolnego miejsca. Próbuję dalej…');pokazLacze()}
       else if(d.t==='przejete'){wyjdz();blad('Gra jest teraz otwarta w innej karcie albo na innym urządzeniu.')}
       else if(d.t==='koniec'){wyjdz();blad('Osoba, która założyła pokój, zakończyła grę.')}
     }
   }
-  const DO_WSZYSTKICH=['ja','poz','moc','walka','dz','najem'];
+  const DO_WSZYSTKICH=['ja','poz','moc','walka','najem'];
   // co 3 s: znak życia, a gdy coś padło (uśpiony telefon, zmiana sieci) – łączenie od nowa
   function pilnuj(){
     if(!rola||rola==='solo')return;
@@ -885,6 +886,8 @@ const Quiz=window.stworzQuiz(apiGier),Mowa=window.stworzMowe(apiGier),Karty=wind
 const Swiat=window.stworzSwiat(Object.assign({trwale,karty:Karty,tryby:TRYBY,zagraj:(tryb,z)=>wyslijPropozycje(G.poziomy,tryb,z),slowaOsoby(i,s){if(goscie[i])goscie[i].slowa=s},trudne:()=>trwale('trudne')||{},rozglosLokalnie:()=>{if(G&&G.tryb==='swiat')Swiat.rysuj()}},apiGier));
 const Chodzik=window.stworzChodzik(Object.assign({trwale,postac:i=>Swiat.postac(i)},apiGier));
 const GRY={bieg:Bieg,quiz:Quiz,mowa:Mowa,karty:Karty,swiat:Swiat};
+/* ze strony głównej wchodzi się adresem ?swiat: od razu wybrany jest otwarty świat */
+if(new URLSearchParams(location.search).has('swiat')){ust={...ust,tryb:'swiat'};document.title='Świat słów: hiszpański za darmo';$('start').querySelector('h1').textContent='Świat słów'}
 opcje('tryb','radio',Object.keys(TRYBY),[ust.tryb],TRYBY);
 opcje('rund','radio',[5,10,15,20],[ust.rund]);
 opcje('sek','radio',[5,7,10,15],[ust.sek]);
@@ -947,13 +950,12 @@ $('naukaStart').onclick=()=>rola==='gosc'?Siec.wyslij({t:'start'}):nacisnijStart
 $('tv').onclick=e=>{if(!e.target.closest('.mow'))Studio.powieksz()};
 $('doSwiata').onclick=()=>rola==='gosc'?Siec.wyslij({t:'doSwiata'}):wrocDoSwiata();
 $('jeszcze').onclick=()=>wyslijPropozycje(G.poziomy,G.tryb);
-const Muzyka=window.stworzMuzyke({trwale,gram:()=>!$('gra').hidden&&!Mowa.mowi(), // cisza, gdy ktoś mówi do mikrofonu
- 
+const Muzyka=window.stworzMuzyke({trwale,gram:()=>!Mowa.mowi(), // także na ekranie startowym; cisza, gdy ktoś mówi do mikrofonu
   styl:()=>!G?'swiat':G.tryb==='swiat'?Swiat.nastroj():G.tryb==='memory'?(G.nauka?'nauka':'memory'):G.tryb,
   // ostatnie sekundy na odpowiedź: 0 spokojnie, 1 tuż przed końcem
   napiecie:()=>G&&(G.faza==='pyt'||G.faza==='ruch')&&G.sek?1-G.czas/G.sek:0});
-$('muzyka').setAttribute('aria-pressed',Muzyka.wlaczona());
-$('muzyka').onclick=()=>$('muzyka').setAttribute('aria-pressed',Muzyka.przelacz());
+const stanMuzyki=wl=>{$('muzyka').setAttribute('aria-pressed',wl);$('muzykaStart').checked=wl};stanMuzyki(Muzyka.wlaczona());
+$('muzyka').onclick=$('muzykaStart').onchange=()=>stanMuzyki(Muzyka.przelacz());
 $('grafika').checked=$('grafikaGra').checked=ust.grafika!==false;
 for(const id of ['grafika','grafikaGra'])$(id).onchange=e=>{ust.grafika=$('grafika').checked=$('grafikaGra').checked=e.target.checked;trwale('ust',ust);Swiat.grafika(ust.grafika)};
 $('potwory').checked=ust.potwory!==false;

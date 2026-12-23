@@ -190,7 +190,7 @@ function rysuj(){
   const k=[g.id,g.nr,g.faza,g.mowca,g.proba.length].join(':'),zmiana=k!==klucz;root.dataset.faza=g.faza;
   if(zmiana){
     klucz=k;klikniete='';wyslane=false;przestan();if(document.activeElement&&root.contains(document.activeElement))document.activeElement.blur();
-    if(!nowaGra&&g.proba.length>ileProb&&g.faza!=='wynik')api.Dzwiek.pudlo();ileProb=g.proba.length;
+    if(!nowaGra&&g.proba.length>ileProb&&g.faza!=='wynik'&&g.proba.at(-1).kto===ja)api.Dzwiek.pudlo();ileProb=g.proba.length;
     if(g.faza==='start')ekranStartu(root);
     else{
       const gora=el('div','qGora');gora.append(el('span','qNr'),el('b','qCzas'),el('span','qStan'));
@@ -202,12 +202,12 @@ function rysuj(){
         if(g.faza==='wynik'){const li=api.wpis(p.s);li.classList.add('nowe');$('lista').prepend(li)}
         if(g.faza==='wynik'&&!nowaGra){
           const probowalem=g.proba.some(x=>x.kto===ja);if(probowalem||g.kto===null)api.zapiszWynik(p.s,g.kto===ja,g.serie[ja]);
-          if(g.kto===ja){api.Dzwiek.para(g.serie[ja]);api.odlamki(karta,16);if(g.serie[ja]>1)api.okrzyk(g.serie[ja],'z rzędu')}else if(g.kto===null)api.Dzwiek.pudlo();else api.Dzwiek.ciszej(.6,()=>api.Dzwiek.para(1));
+          if(g.kto===ja){api.Dzwiek.para(g.serie[ja]);api.odlamki(karta,16);if(g.serie[ja]>1)api.okrzyk(g.serie[ja],'z rzędu')}else if(g.kto===null&&g.proba.length&&g.proba.at(-1).kto===ja)api.Dzwiek.pudlo();
         }
       }else{
         root.replaceChildren(gora,pytanie(g,p),proby,dol);
         if(g.faza==='mowi'&&g.mowca===ja){moja();if(!pisze)sluchaj(false);api.Dzwiek.ciszej(.5,()=>api.Dzwiek.gra([72,79],.06))}
-        else{const b=el('button','glowny mWiem');b.type='button';b.onclick=wiem;const o=el('p','mSlysze');if(g.faza==='mowi')o.append(api.awatar(g.postacie[g.mowca]),` ${api.nick(g.mowca)} ma głos…`);dol.append(o,b,el('p','mKolejka'));if(g.faza==='mowi')api.Dzwiek.ciszej(.5,()=>api.Dzwiek.gra([67],.06))}
+        else{const b=el('button','glowny mWiem');b.type='button';b.onclick=wiem;const o=el('p','mSlysze');if(g.faza==='mowi')o.append(api.awatar(g.postacie[g.mowca]),` ${api.nick(g.mowca)} ma głos…`);dol.append(o,b,el('p','mKolejka'));}
         if(g.faza==='pyt'){od=performance.now();if(!g.proba.length){api.Dzwiek.gra([64,69,76],.07);$('glos').textContent=FLAGA[p.kier]+': '+(p.kier==='es'?s[2]:s[1])}}
       }
     }

@@ -102,14 +102,13 @@ function petla(t){
     mnie=[Math.max(4,Math.min(96,mnie[0])),Math.max(24,Math.min(98,mnie[1]))];
     if(idzie&&t-wyslano>80){wyslano=t;nadaj()}
   }
-  let inniIda=false;
   for(const i in obcy){
     let onIdzie=false;const o=obcy[i],c=obcyCel[i];
     if(c){const a=c[0]-o[0],b=c[1]-o[1],k=Math.min(1,dt*12);onIdzie=Math.hypot(a,b)>.6;obcy[i]=[o[0]+a*k,o[1]+b*k]}
-    inniIda=inniIda||onIdzie;ustaw(duszki[i],obcy[i],onIdzie);
+    ustaw(duszki[i],obcy[i],onIdzie);
   }
   ustaw(duszki[api.ja()],mnie,idzie);
-  if((idzie||inniIda)&&t-krokCzas>270){krokCzas=t;api.Dzwiek.ciszej(idzie?.8:.5,()=>api.Dzwiek.krok())} // słychać kroki każdej osoby
+  if(idzie&&t-krokCzas>270){krokCzas=t;api.Dzwiek.ciszej(.8,()=>api.Dzwiek.krok())}
   if(g.faza==='ruch'){const n=pole(...mnie);pola.forEach((p,i)=>p.classList.toggle('tu',i===n))}
   klatka=requestAnimationFrame(petla);
 }
