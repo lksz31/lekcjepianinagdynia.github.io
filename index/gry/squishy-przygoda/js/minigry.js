@@ -1,10 +1,10 @@
-/* ══ Minigry rytmiczne: ping-pong, skakanka, paletka ══
-   Wszystkie trzy uczą trafiania w klawisz W ODPOWIEDNIEJ CHWILI (rytm), a nie tylko „który klawisz”.
+/* ══ Minigry rytmiczne: paletka i kolejka (ping-pong i skakanka są w js/zabawy.js) ══
+   Uczą trafiania w klawisz W ODPOWIEDNIEJ CHWILI (rytm), a nie tylko „który klawisz”.
    Czas gry G.t liczony jest jak w trybie lotu (dt z requestAnimationFrame, pauza przy oknach).
    Mikrofon wykrywa dźwięk z lekkim opóźnieniem — dlatego jego naciśnięcia cofamy o MIC_LAG. */
 const MG = (() => {
   const MIC_LAG = 0.12;
-  const api = { kinds: ['pong', 'jump', 'pad', 'lines', 'chairs', 'finale'] };
+  const api = { kinds: ['pad', 'lines', 'chairs', 'finale'] };
   const now = src => G.t - (src === 'mic' ? MIC_LAG : 0);
   const el = (cls, html, parent) => { const d = document.createElement('div'); d.className = cls; if (html) d.innerHTML = html; (parent || stage.firstChild).appendChild(d); return d; };
   const img = (k, pose) => '<img src="' + poseImg(k, pose || 'stoi') + '" alt="">';
@@ -33,13 +33,11 @@ const MG = (() => {
   /* gry z osobnych plików rejestrują się tutaj: MG.add('kind', 'gra', { start, press }) */
   const EXT = {}, EXT_KIND = {};
   api.add = (kind, game, impl) => { if (!api.kinds.includes(kind)) api.kinds.push(kind); EXT[game] = impl; EXT_KIND[kind] = impl; };
-  api.tools = { loop: s => loop(s), el, img, geo, popText, prog, qa };
+  api.tools = { loop: s => loop(s), el, img, geo, popText, prog, qa, now };
   api.start = s => {
     G.t = 0; G.last = 0;
     if (s.game && EXT[s.game]) EXT[s.game].start(s, api.tools);
     else if (s.boss) startFinale(s);
-    else if (s.game === 'pong') startPong(s);
-    else if (s.game === 'skakanka') startJump(s);
     else if (s.game === 'linie') startLines(s);
     else if (s.game === 'krzeselka') startChairs(s);
     else startPad(s);
@@ -47,404 +45,20 @@ const MG = (() => {
   api.press = (n, src, set) => {
     if (!n) return;
     if (EXT_KIND[G.kind]) EXT_KIND[G.kind].press(n, src, set);
-    else if (G.kind === 'pong') pongPress(n, src);
-    else if (G.kind === 'jump') jumpPress(n, src);
     else if (G.kind === 'lines') linesPress(n);
     else if (G.kind === 'chairs') chairsPress(n);
     else if (G.kind === 'finale') finalePress(n);
     else padPress(n, src, set);
   };
 
-  /* ───────── PING-PONG ─────────
-     Zwierzątko po drugiej stronie stołu odbija piłeczkę w jego kolorze.
-     Trzeba nacisnąć jego klawisz, gdy piłeczka dolatuje do paletki (zamyka się kółko). */
-  function startPong(s) {
-    stage.innerHTML = '<div class="mg-scene pong-scene"><div class="pong-table" id="pTable"><img src="ui/stol.webp" alt=""></div>' +
-      '<div class="pong-opp" id="pOpp"></div><div class="pong-pad" id="pPad"><i></i></div><div class="pong-ring" id="pRing"></div>' +
-      '<div class="pong-shadow" id="pSh"></div><div class="pong-ball" id="pBall"></div><div class="mg-score" id="pScore"></div></div>';
-    const total = [15, 18, 20][s.ch] || 15;
-    Object.assign(G, { kind: 'pong', total, served: 0, hits: 0, miss: 0, perfect: 0, period: [2.7, 2.4, 2.1][s.ch] || 2.4, ball: null, wait: 1.2 });
-    pongScore();
-    pongLayout();
-    loop(pongStep);
-  }
-  /* stół 3D: daleki brzeg przy przeciwniku (~20% wysokości), linia przy nas (83% obrazka) na wysokości paletki (80%) */
-  function pongLayout() {
-    const t = $('#pTable'); if (!t) return;
-    const g = geo();
-    let h = g.H * 0.61 / 0.83, w = h * 900 / 473;
-    if (w > g.W * 0.92) { w = g.W * 0.92; h = w * 473 / 900; }          // cały stół zawsze widoczny, z marginesem po bokach
-    if (t._w === g.W && t._h === g.H) return; t._w = g.W; t._h = g.H;
-    t.style.width = w + 'px'; t.style.height = h + 'px'; t.style.top = (g.H * 0.8 - 0.83 * h) + 'px';
-  }
-  window.addEventListener('resize', () => { if (G && G.kind === 'pong') pongLayout(); });
-  function pongScore() { $('#pScore').innerHTML = '🏓 <b>' + G.hits + '</b> / ' + G.total; prog((G.served - (G.ball && G.ball.state === 'in' ? 1 : 0)) / G.total); }
-  function pongServe() {
-    const n = rnd(G.notes.filter(x => !G.ball || x !== G.ball.n || G.notes.length === 1));
-    const c = ch(n);
-    $('#pOpp').innerHTML = img(n, 'skacze') + '<span class="nl" style="background:' + c.color + '">' + n + '</span>';
-    $('#pOpp').classList.remove('hit'); void $('#pOpp').offsetWidth; $('#pOpp').classList.add('hit');
-    const ball = $('#pBall');
-    ball.style.background = 'url(ui/pilka.webp) center/contain no-repeat, ' + c.color;   // biała piłeczka 3D zabarwiona kolorem zwierzątka
-    ball.style.backgroundBlendMode = 'multiply';
-    ball.textContent = n;
-    const fly = G.period * 0.55;
-    G.ball = { n, state: 'in', t0: G.t, tArr: G.t + fly, side: (Math.random() - 0.5) * 0.3 };
-    // gitara: przeciwnik odbija = brzdąknięcie, odbicie od stołu = bas
-    const cname = SqInst.PROG[(G.rally = (G.rally || 0) + 1) % SqInst.PROG.length], chd = SqInst.CH[cname];
-    G.chd = chd;
-    SqInst.padChord(cname);                                  // tło: akord trwa przez całą wymianę
-    SqInst.strum(chd.gtr, 0, 0.07);                          // przeciwnik odbija: miękkie brzdąknięcie
-    SqInst.guitar(chd.gtr[0], fly * 0.55, 0.09);              // odbicie od stołu: bas
-    G.served++;
-    SqAudio.pop();
-    pongScore();
-  }
-  function pongPos(u, g, side, back) {
-    // u: 0 = u przeciwnika, 1 = przy naszej paletce; odbicie od stołu w u = 0.55
-    const cx = g.W / 2, yTop = g.H * 0.2, yBot = g.H * 0.8;
-    const x = cx + side * g.W * (1 - u) * 0.6;
-    const y0 = yTop + (yBot - yTop) * u;
-    const a = u < 0.55 ? u / 0.55 : (u - 0.55) / 0.45;
-    const aa = Math.max(0, a);
-    const hgt = (u < 0.55 ? 0.13 : 0.1) * g.H * 4 * aa * (1 - aa);
-    const size = g.H * (0.045 + 0.05 * u);
-    return { x, y: y0 - hgt, gy: y0, size };
-  }
-  function pongStep(dt) {
-    pongLayout();                                   // tani: przelicza tylko, gdy zmienił się rozmiar sceny
-    const g = geo(), b = G.ball, ball = $('#pBall'), ring = $('#pRing'), sh = $('#pSh');
-    if (!b) {
-      G.wait -= dt;
-      if (G.wait <= 0) { if (G.served >= G.total) { pongFinish(); return; } pongServe(); }
-      ball.style.opacity = 0; sh.style.opacity = 0; ring.style.opacity = 0;
-      return;
-    }
-    let u;
-    if (b.state === 'in') {
-      u = (G.t - b.t0) / (b.tArr - b.t0);
-      if (u > 1 && G.t > b.tArr + 0.26) { pongMiss('late'); return; }
-      const left = b.tArr - G.t;
-      ring.style.opacity = left < 0.9 && left > -0.2 ? 1 : 0;
-      ring.style.transform = 'translate(-50%,-50%) scale(' + (1 + 1.6 * Math.max(0, left) / 0.9) + ')';
-      ring.style.borderColor = ch(b.n).color;
-    } else if (b.state === 'out') {
-      u = 1 - (G.t - b.t0) / (b.tEnd - b.t0);
-      ring.style.opacity = 0;
-      if (b.final) {                                  // ostatnia piłeczka: przeciwnik jej nie odbija — punkt dla nas!
-        if (u <= 0.05 && !b.passed) {
-          b.passed = true;
-          const im = $('#pOpp img'); if (im) im.src = poseImg(b.n, 'ups');
-          $('#pOpp').classList.add('missed');
-          popText(g.W / 2, g.H * 0.3, 'Punkt dla ciebie!', 'good');
-          SqAudio.sparkle();
-        }
-        if (u <= -0.45) { G.ball = null; G.wait = 0.9; return; }
-        ball.style.opacity = String(Math.min(1, Math.max(0, 1 + u / 0.45)));
-      } else if (u <= 0) { G.ball = null; G.wait = 0.05; return; }
-    } else {                                          // upadek po pudle
-      const k = (G.t - b.t0) / 0.7;
-      ball.style.transform = 'translate(-50%,-50%) translate(0,' + (k * g.H * 0.3) + 'px)';
-      ball.style.opacity = String(Math.max(0, 1 - k));
-      if (k >= 1) { G.ball = null; G.wait = 0.6; }
-      return;
-    }
-    if (b.state === 'in' && u > 1) u = 1 + (u - 1) * 0.3;
-    const p = pongPos(Math.min(1.08, u), g, b.side);
-    if (!(b.final && u < 0)) ball.style.opacity = 1;
-    ball.style.left = p.x + 'px'; ball.style.top = p.y + 'px';
-    ball.style.width = ball.style.height = p.size + 'px'; ball.style.fontSize = (p.size * 0.5) + 'px';
-    ball.style.transform = 'translate(-50%,-50%)';
-    sh.style.opacity = 0.35; sh.style.left = p.x + 'px'; sh.style.top = p.gy + 'px'; sh.style.width = (p.size * 0.9) + 'px';
-  }
-  function pongPress(n, src) {
-    const b = G.ball;
-    if (!b || b.state !== 'in') return;
-    const dt = now(src) - b.tArr;
-    const g = geo();
-    if (dt < -0.45) return;                                         // dużo za wcześnie — nie liczymy
-    if (dt < -0.26) { popText(g.W / 2, g.H * 0.68, 'Za wcześnie!', 'meh'); return; }
-    if (n !== b.n) { pongMiss('wrong', n); return; }
-    // trafienie!
-    G.hits++; G.wrongRun = 0;
-    const perfect = Math.abs(dt) < 0.12;
-    if (perfect) G.perfect++;
-    popText(g.W / 2, g.H * 0.66, perfect ? 'Super!' : 'Dobrze!', perfect ? 'good' : 'ok');
-    $('#pPad').classList.remove('swing'); void $('#pPad').offsetWidth; $('#pPad').classList.add('swing');
-    setTimeout(() => SqAudio.pop(), 20);
-    if (G.chd) SqInst.flourish(G.chd.harp.slice(2, 6), 0.02, Math.min(0.09, G.period / 16));   // nasze odbicie: harfa + gitara unisono
-    b.state = 'out'; b.t0 = G.t; b.tEnd = G.t + G.period * 0.45; b.final = G.served >= G.total;
-    G.period = Math.max(1.35, G.period * 0.975);
-    if (G.hits % 5 === 0) kibicSay(rnd(['Ale odbicia!', 'Mistrz ping-ponga!', 'Super seria!']));
-    pongScore();
-  }
-  function pongMiss(why, n) {
-    const b = G.ball, g = geo(), c = ch(b.n);
-    G.miss++; G.wrong++;
-    b.state = 'drop'; b.t0 = G.t;
-    $('#pRing').style.opacity = 0;
-    const msg = why === 'late' ? 'Za późno!' : 'To był ' + c.name + ' — ' + b.n;
-    popText(g.W / 2, g.H * 0.66, msg, 'bad');
-    if (why === 'wrong' && n) flashKey(n, 'bad');
-    hintKey(b.n);
-    if (!G.useMic) SqAudio.bump();
-    pongScore();
-  }
-  function pongFinish() {
-    const r = G.hits / G.total;
-    const stars = r >= 0.85 ? 3 : r >= 0.65 ? 2 : r >= 0.4 ? 1 : 0;
-    ST.records = ST.records || {};
-    const s = G.st, rec = ST.records[s.id] || 0, best = G.hits * 10 + G.perfect;          // rekord: odbicia (+ te idealne)
-    if (s.practice && best > rec) { ST.records[s.id] = best; save(); }
-    finishStation(stars, 'Odbite piłeczki: <b>' + G.hits + '</b> z ' + G.total + ' · idealnie w czas: ' + G.perfect +
-      (s.practice ? '<br>Punkty: <b>' + best + '</b> · rekord: ' + Math.max(rec, best) + (best > rec && rec ? ' 🎉 nowy rekord!' : '') : ''));
-  }
-
-  /* ───────── SKAKANKA ─────────
-     Dwa zwierzątka kręcą skakanką, trzecie skacze. Na starcie skakanka leży na ziemi za skaczącym;
-     po odliczaniu 3-2-1 „Hop!” zatacza koło (w górę, nad głową, w dół przed nim) — i gdy wraca na ziemię,
-     trzeba nacisnąć klawisz skaczącego. Pierwsze obroty są wolniejsze, potem skakanka nabiera tempa. Co 8 skoków skacze ktoś inny. 3 szanse, gra na rekord. */
-  function startJump(s) {
-    stage.innerHTML = '<div class="mg-scene jump-scene"><div class="jump-ground"></div>' +
-      '<canvas class="rope back" id="rBack"></canvas><div class="jump-hold l" id="jL"></div><div class="jump-hold r" id="jR"></div>' +
-      '<img class="rope-h" id="hL" src="ui/raczka.webp" alt=""><img class="rope-h r" id="hR" src="ui/raczka.webp" alt="">' +
-      '<div class="jump-kid" id="jKid"><div class="jk-body"></div><span class="nl"></span></div><div class="jump-spot" id="jSpot"></div>' +
-      '<canvas class="rope front" id="rFront"></canvas><div class="mg-score" id="jScore"></div><div class="jump-lives" id="jLives"></div></div>';
-    ST.records = ST.records || {};
-    Object.assign(G, { kind: 'jump', count: 0, lives: 3, period: [1.6, 1.45, 1.3][s.ch] || 1.5, phi: 0, jumper: 0, sinceSwap: 0,
-      jumpAt: -9, pauseUntil: 99, record: ST.records[s.id] || 0, tripped: false, spin: 1.45, cd: [] });
-    setJumper(0, true);
-    ropeRestart(3, 0.9);
-    jumpScore();
-    loop(jumpStep);
-  }
-  /* w którą stronę patrzy zwierzątko na obrazku (L = w lewo, R = w prawo) */
-  const FACE = { C: 'L', D: 'L', E: 'R', F: 'L', G: 'L', A: 'L', H: 'L' };
-  /* pleciony sznurek: tekstura rysowana raz (jaśniejsza góra, cień u dołu, skośne sploty) */
-  let ropeTexC = null;
-  function ropeTex() {
-    if (ropeTexC) return ropeTexC;
-    const c = document.createElement('canvas'); c.width = 240; c.height = 24;
-    const x = c.getContext('2d');
-    const gr = x.createLinearGradient(0, 0, 0, 24);
-    gr.addColorStop(0, '#ffc29c'); gr.addColorStop(0.3, '#f59563'); gr.addColorStop(0.75, '#d9693a'); gr.addColorStop(1, '#a94a22');
-    x.fillStyle = gr; x.fillRect(0, 0, 240, 24);
-    for (let i = -24; i < 264; i += 8) {               // sploty: skośne „ziarenka” jak w prawdziwej skakance
-      x.save(); x.translate(i, 12); x.rotate(-0.75);
-      const eg = x.createLinearGradient(0, -6, 0, 6);
-      eg.addColorStop(0, 'rgba(255,220,195,0.55)'); eg.addColorStop(0.5, 'rgba(255,255,255,0)'); eg.addColorStop(1, 'rgba(120,45,15,0.45)');
-      x.fillStyle = eg; x.beginPath(); x.ellipse(0, 0, 9, 3.6, 0, 0, Math.PI * 2); x.fill(); x.restore();
-    }
-    const sh = x.createLinearGradient(0, 0, 0, 24);
-    sh.addColorStop(0, 'rgba(255,255,255,0.25)'); sh.addColorStop(0.25, 'rgba(255,255,255,0)'); sh.addColorStop(0.8, 'rgba(0,0,0,0)'); sh.addColorStop(1, 'rgba(80,25,5,0.35)');
-    x.fillStyle = sh; x.fillRect(0, 0, 240, 24);
-    ropeTexC = c; return c;
-  }
-  /* sznurek wzdłuż krzywej: krótkie odcinki tekstury obrócone wzdłuż linii */
-  function paintRope(cv, W, H, p0, pc, p1, w, on) {
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
-    if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
-    const x = cv.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, W, H);
-    if (!on) return;
-    const tex = ropeTex(), N = 64, k = 24 / w;           // k: pikseli tekstury na piksel ekranu
-    const P = t => [(1 - t) * (1 - t) * p0[0] + 2 * t * (1 - t) * pc[0] + t * t * p1[0], (1 - t) * (1 - t) * p0[1] + 2 * t * (1 - t) * pc[1] + t * t * p1[1]];
-    // miękki cień pod sznurkiem
-    x.strokeStyle = 'rgba(90,40,10,0.18)'; x.lineWidth = w + 2; x.lineCap = 'round';
-    x.beginPath(); x.moveTo(p0[0], p0[1] + 1.5); x.quadraticCurveTo(pc[0], pc[1] + 1.5, p1[0], p1[1] + 1.5); x.stroke();
-    let dist = 0, a = P(0);
-    for (let i = 1; i <= N; i++) {
-      const b = P(i / N), dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy);
-      if (len > 0.01) {
-        let sx = (dist * k) % 200;                        // tekstura powtarza się co 200 px (wielokrotność splotu)
-        const sw = Math.min(40, Math.max(1, (len + 1) * k));
-        x.save(); x.translate(a[0], a[1]); x.rotate(Math.atan2(dy, dx));
-        x.drawImage(tex, sx, 0, sw, 24, -0.5, -w / 2, len + 1, w);
-        x.restore();
-      }
-      dist += len; a = b;
-    }
-  }
-  /* rączka w łapce kręcącego: łapka zatacza małe kółko, rączka przechyla się za sznurkiem;
-     zwraca punkt, z którego wychodzi sznurek */
-  function placeHandle(el, paw, side, size, phi) {
-    const c = Math.cos(phi), s = Math.sin(phi);
-    const r = size * 0.16;
-    const px = paw[0] + side * r * 0.25 * s, py = paw[1] + r * c;           // kółko łapki (widziane z przodu: głównie góra–dół)
-    const th = (-38 + 30 * c) * Math.PI / 180;                              // kąt rączki: przy ziemi bardziej poziomo, na górze stromo
-    const cx = px + side * Math.cos(th) * size * 0.3, cy = py + Math.sin(th) * size * 0.3;
-    el.style.width = size + 'px';
-    el.style.transform = 'translate(' + cx + 'px,' + cy + 'px) translate(-50%,-50%)' + (side < 0 ? ' scaleX(-1)' : '') + ' rotate(' + ((th * 180 / Math.PI) + 43) + 'deg)';
-    return [px + side * Math.cos(th) * size * 0.9, py + Math.sin(th) * size * 0.9];
-  }
-  /* skakanka z obrazka: 8 faz jednego obrotu (ui/skakanka-fazy.webp, klatki 330×325, końce sznurka w (8, 165)).
-     Faza k odpowiada φ = k·π/4: 0 — przy ziemi, 1–3 — za skaczącym w górę, 4 — nad głową, 5–7 — przed nim w dół.
-     Sąsiednie fazy płynnie się przenikają; wysokość dopasowujemy do ziemi i do czubka głowy skaczącego. */
-  const ROPE_F = { w: 330, h: 325, x0: 8, y0: 165, span: [313, 311, 313, 310, 313, 313, 311, 312], amp: [147, 103, 66, -80, -156, -115, -61, 59] };
-  const ropeImg = new Image(); ropeImg.src = 'ui/skakanka-fazy.webp';
-  function ropeCtx(cv, W, H) {
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
-    if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
-    const x = cv.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, W, H); return x;
-  }
-  function drawRopeSprite(g, aL, aR, ground, top) {
-    const back = ropeCtx($('#rBack'), g.W, g.H), front = ropeCtx($('#rFront'), g.W, g.H);
-    const u = ((G.phi % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI) / (2 * Math.PI) * 8, i0 = Math.floor(u) % 8, f = u - Math.floor(u);
-    const hy = (aL[1] + aR[1]) / 2, len = Math.hypot(aR[0] - aL[0], aR[1] - aL[1]), th = Math.atan2(aR[1] - aL[1], aR[0] - aL[0]);
-    const syDown = Math.max(0.2, (ground - hy) / 147), syUp = Math.max(0.2, (hy - top) / 156);
-    [[i0, 1 - f], [(i0 + 1) % 8, f]].forEach(([k, wgt]) => {
-      if (wgt < 0.02) return;
-      const x = (k === 0 || k >= 5) ? front : back;                       // przed skaczącym: fazy 5–7 i uderzenie o ziemię
-      x.save(); x.globalAlpha = Math.min(1, wgt * 1.6);
-      x.translate(aL[0], aL[1]); x.rotate(th); x.scale(len / ROPE_F.span[k], ROPE_F.amp[k] > 0 ? syDown : syUp);
-      x.drawImage(ropeImg, k * ROPE_F.w, 0, ROPE_F.w, ROPE_F.h, -ROPE_F.x0, -ROPE_F.y0, ROPE_F.w, ROPE_F.h);
-      x.restore();
-    });
-  }
-  function drawRope(g) {
-    const stR = stage.getBoundingClientRect();
-    const L = $('#jL').getBoundingClientRect(), R = $('#jR').getBoundingClientRect(), K = $('#jKid').getBoundingClientRect();
-    const hs = Math.max(34, L.height * 0.34);                                // rączka proporcjonalna do zwierzątka
-    // łapki: wewnętrzna strona kręcącego, mniej więcej w połowie wysokości
-    const pawL = [L.left - stR.left + L.width * 0.7, L.top - stR.top + L.height * 0.58];
-    const pawR = [R.left - stR.left + R.width * 0.3, R.top - stR.top + R.height * 0.58];
-    const aL = placeHandle($('#hL'), pawL, 1, hs, G.phi), aR = placeHandle($('#hR'), pawR, -1, hs, G.phi);
-    const ground = K.bottom - stR.top + 4, top = K.top - stR.top - K.height * 0.25;
-    if (ropeImg.complete && ropeImg.naturalWidth) return drawRopeSprite(g, aL, aR, ground, top);
-    const hy = (aL[1] + aR[1]) / 2, c = Math.cos(G.phi);
-    // φ = 0: skakanka leży na ziemi ZA skaczącym; rośnie w górę za plecami, nad głową (π)
-    // i opada PRZED nim, aż uderzy o ziemię (2π) — wtedy trzeba skoczyć
-    const mid = c > 0 ? hy + c * (ground - hy) : hy + c * (hy - top);
-    const pc = [(aL[0] + aR[0]) / 2, 2 * mid - hy];
-    const sn = Math.sin(G.phi), inFront = sn < -0.02;
-    const w = Math.max(5, Math.min(12, g.H * 0.012));
-    paintRope($('#rBack'), g.W, g.H, aL, pc, aR, w * 0.9, !inFront);
-    paintRope($('#rFront'), g.W, g.H, aL, pc, aR, w * (1 + 0.45 * Math.max(0, -sn)), inFront);
-  }
-  function jumpKey() { return G.notes[G.jumper % G.notes.length]; }
-  /* skakanka kładzie się na ziemi; odliczanie, a na „Hop!” rusza (najpierw wolniej) */
-  function ropeRestart(from, delay) {
-    G.phi = 0; G.spin = 1.45;
-    const step = 0.6, t0 = G.t + (delay || 0.4);
-    G.cd = [];
-    for (let i = 0; i < from; i++) G.cd.push({ t: t0 + i * step, txt: String(from - i) });
-    G.cd.push({ t: t0 + from * step, txt: 'Hop!', go: true });
-    G.pauseUntil = t0 + from * step;
-    if (!SqInst.padOn()) SqInst.padChord('C');            // tło gra dalej — bez nowego, głośnego wejścia akordu
-  }
-  function setJumper(i, first) {
-    G.jumper = i;
-    const n = jumpKey(), others = G.notes.filter(x => x !== n);
-    const l = others.length ? others[(i) % others.length] : n, r = others.length ? others[(i + 1) % others.length] : n;
-    $('#jL').innerHTML = img(l); $('#jR').innerHTML = img(r);
-    // kręcący patrzą do środka (na skaczącego)
-    const fl = $('#jL img'), fr = $('#jR img');
-    if (fl) fl.style.transform = FACE[l] === 'R' ? '' : 'scaleX(-1)';
-    if (fr) fr.style.transform = FACE[r] === 'R' ? 'scaleX(-1)' : '';
-    $('#jKid .jk-body').innerHTML = img(n);
-    const nl = $('#jKid .nl'); nl.textContent = n; nl.style.background = ch(n).color;
-    if (!first) {
-      ropeRestart(2, 0.9);
-      const refill = G.lives < 3;
-      G.lives = 3;                                           // nowy skoczek = znowu trzy serduszka
-      jumpScore();
-      if (refill) { const lv = $('#jLives'); lv.classList.remove('refill'); void lv.offsetWidth; lv.classList.add('refill'); }
-      bubble($('#jKid'), 'Teraz skacze ' + esc(ch(n).name) + '! Klawisz <b>' + n + '</b>' + (refill ? '<br><small>Serduszka odnowione ❤❤❤</small>' : ''), 1900, { tag: 'jump' });
-    } else setTimeout(() => { if (G && G.kind === 'jump') bubble($('#jKid'), 'Skaczę ja — ' + esc(ch(n).name) + '! Klawisz <b>' + n + '</b>', 1800, { tag: 'jump' }); }, 300);
-  }
-  function jumpScore() {
-    $('#jScore').innerHTML = '🪢 <b>' + G.count + '</b>' + (G.record ? ' <small>rekord: ' + Math.max(G.record, G.count) + '</small>' : '');
-    $('#jLives').innerHTML = [0, 1, 2].map(i => '<span class="' + (i < G.lives ? '' : 'off') + '">❤</span>').join('');
-    prog(Math.min(1, G.count / 45));
-  }
-  const JUMP_DUR = () => Math.min(0.56, G.period * 0.6);
-  function airborne(t) { return t > G.jumpAt + 0.03 && t < G.jumpAt + JUMP_DUR() - 0.02; }
-  function jumpStep(dt) {
-    const g = geo();
-    // odliczanie przed startem skakanki
-    G.cd.forEach(c => {
-      if (!c.shown && G.t >= c.t) {
-        c.shown = true;
-        popText(g.W / 2, g.H * 0.32, c.txt, 'cd' + (c.go ? ' good' : ''));
-        SqInst.harp(c.go ? 79 : 72, 0, 0.08);
-      }
-    });
-    if (G.t >= G.pauseUntil && !G.tripped) {
-      const before = G.phi;
-      G.phi += 2 * Math.PI * dt / (G.period * G.spin);
-      // skakanka przeszła przez dół (φ = 2πk)
-      if (Math.floor(before / (2 * Math.PI)) !== Math.floor(G.phi / (2 * Math.PI))) {
-        // harfa: bas, gdy skakanka uderza o ziemię, i rozłożony akord przez cały obrót
-        G.turns = (G.turns || 0) + 1;
-        const cname = SqInst.PROG[Math.floor(G.turns / 2) % SqInst.PROG.length], hc = SqInst.CH[cname].harp;
-        SqInst.padChord(cname);
-        const per = G.period * G.spin;
-        SqInst.harp(hc[0] + 12, 0, 0.1);
-        [hc[3], hc[4], hc[5]].forEach((m, i) => SqInst.harp(m, per * (i + 1) / 4, 0.06));
-        G.spin = Math.max(1, G.spin - 0.25);                  // skakanka nabiera tempa
-        if (airborne(G.t)) {
-          G.count++; G.sinceSwap++;
-          G.period = Math.max(0.72, G.period * 0.985);
-          SqAudio.pop();
-          if (G.count === G.record + 1 && G.record > 0) kibicSay('Nowy rekord!');
-          else if (G.count % 10 === 0) kibicSay(rnd(['Ale skacze!', 'Hop, hop, hop!', 'Brawo!']));
-          if (G.sinceSwap >= 8 && G.notes.length > 1) { G.sinceSwap = 0; setJumper(G.jumper + 1); }
-          jumpScore();
-        } else jumpTrip();
-      }
-    }
-    // rysowanie
-    drawRope(g);
-    // skok
-    const kid = $('#jKid');
-    const jt = (G.t - G.jumpAt) / JUMP_DUR();
-    const lift = jt >= 0 && jt <= 1 ? Math.sin(Math.PI * jt) * g.H * 0.16 : 0;
-    kid.style.transform = 'translate(-50%,0) translateY(' + (-lift) + 'px)' + (G.tripped ? ' rotate(-12deg)' : '');
-    // podpowiedź: plamka pod nogami świeci, gdy trzeba skakać
-    const toBottom = ((2 * Math.PI - (G.phi % (2 * Math.PI))) % (2 * Math.PI)) / (2 * Math.PI) * G.period * G.spin;
-    $('#jSpot').style.opacity = G.t >= G.pauseUntil && !G.tripped && toBottom < 0.45 ? String(1 - toBottom / 0.45 * 0.6) : '0.15';
-  }
-  function jumpPress(n, src) {
-    if (G.tripped) return;
-    const t = now(src);
-    if (n !== jumpKey()) {
-      flashKey(n, 'bad');
-      bubble($('#jKid'), 'Skacze ' + esc(ch(jumpKey()).name) + ' — klawisz <b>' + jumpKey() + '</b>!', 1300, { tag: 'jump' });
-      return;
-    }
-    if (airborne(t) || t < G.pauseUntil - 0.3) return;
-    G.jumpAt = t;
-    const im = $('#jKid img'); setPose(im, jumpKey(), 'skacze', Math.round(JUMP_DUR() * 1000));
-  }
-  function jumpTrip() {
-    G.lives--; G.wrong++; G.tripped = true; G.sinceSwap = 0;
-    const im = $('#jKid img'); setPose(im, jumpKey(), 'ups', 1200);
-    stage.classList.remove('shake'); void stage.offsetWidth; stage.classList.add('shake');
-    if (!G.useMic) SqAudio.bump();
-    jumpScore();
-    bubble($('#jKid'), G.lives > 0 ? rnd(['Ups! Zaplątałem się!', 'Ojej! Jeszcze raz!']) : 'Koniec skakania!', 1300, { tag: 'jump' });
-    setTimeout(() => {
-      if (!G || G.kind !== 'jump' || G.done) return;
-      if (G.lives <= 0) { jumpFinish(); return; }
-      G.tripped = false;
-      G.period = Math.min(G.period * 1.08, [1.6, 1.45, 1.3][G.st.ch] || 1.5);   // po potknięciu odrobinę wolniej
-      ropeRestart(2, 0.2);
-    }, 1300);
-  }
-  function jumpFinish() {
-    const s = G.st, rec = ST.records[s.id] || 0, n = G.count;
-    if (n > rec) { ST.records[s.id] = n; save(); }
-    const stars = n >= 40 ? 3 : n >= 22 ? 2 : n >= 8 ? 1 : 0;
-    finishStation(stars, 'Podskoki: <b>' + n + '</b> · rekord: ' + Math.max(rec, n) + (n > rec && rec > 0 ? ' 🎉 nowy rekord!' : '') +
-      '<br><small>⭐ 8 · ⭐⭐ 22 · ⭐⭐⭐ 40 podskoków</small>');
-  }
-
   /* ───────── PALETKA ─────────
      Melodia z karty to kolejka zwierzątek. Piłeczka lata na boki: od ściany po lewej do paletki
      po prawej i z powrotem, w równym rytmie;
-     przy każdym odbiciu trzeba zagrać kolejne zwierzątko. Długa nuta = piłeczka leci 2 razy dłużej.
+     przy każdym odbiciu trzeba zagrać kolejne zwierzątko. Długa nuta = piłeczka leci wyżej i wyraźnie dłużej.
      Gdy nie zdążysz, piłeczka czeka przy paletce (podskakuje) — odbijasz, kiedy zagrasz; spada dopiero po długim czekaniu
      albo po złym dźwięku i wtedy podrzucamy ją jeszcze raz od tego samego miejsca. */
   const WIN = 0.24;
+  const PAD_LONG = 1.6, PAD_BEAT = 0.95;               // długa nuta względem krótkiej; tempo odliczania „3, 2, 1”
   const PAD_WAIT = () => Math.max(5, 5 * G.P);         // tyle sekund piłeczka cierpliwie czeka przy paletce
   function startPad(s) {
     const ex = SQ_EX[s.ex - 1];
@@ -453,7 +67,7 @@ const MG = (() => {
       '<div class="pad-floor"></div><div class="pad-reel" id="padW"><div class="reel-win" id="reelWin"><div class="reel-strip" id="reelStrip"></div></div><div class="reel-arm"></div></div>' +
       '<div class="pad-ball" id="padBall"></div><div class="pad-shadow" id="padSh"></div><div class="pad-racket" id="padR"><i></i></div>' +
       '<div class="pad-count" id="padCnt"></div><div class="mg-score" id="padScore"></div></div>';
-    const P = [1.55, 1.4, 1.25][ex.level - 1] || 1.5;   // wolniej: piłeczka od maszyny leci spokojnie, da się ją zobaczyć i odbić
+    const P = [2.7, 2.5, 2.3][ex.level - 1] || 2.6;      // spokojny lot: krótka nuta = tyle sekund do ściany i z powrotem
     let hplan = null;
     try { hplan = SqHarm.plan(parseEx(ex), ex.level).flat(); } catch (e) { hplan = null; }
     Object.assign(G, { kind: 'pad', ex, toks, k: 0, P, hplan, drops: 0, late: 0, hits: 0, hitSet: new Set(), ok: false, flightFrom: 0, flightTo: 0, apex: 0, dropping: false });
@@ -463,9 +77,11 @@ const MG = (() => {
   }
   function padQueue() {
     const q = $('#padQ'), k = G.k;
-    const from = Math.max(0, k - 1), to = Math.min(G.toks.length, from + 4);
-    q.innerHTML = G.toks.slice(from, to).map((t, j) => {
-      const i = from + j, st = i < k ? ' done' : i === k ? ' now' : '';
+    const to = Math.min(G.toks.length, k + 4);               // tylko te, które dopiero trzeba zagrać — zagrane od razu znika z kolejki
+    const moved = G.qk !== undefined && G.qk !== k; G.qk = k;
+    q.classList.remove('step'); if (moved) { void q.offsetWidth; q.classList.add('step'); }
+    q.innerHTML = G.toks.slice(k, to).map((t, j) => {
+      const st = j === 0 ? ' now' : '';
       return '<div class="pq' + st + (t.long ? ' long' : '') + '">' + t.notes.map(n => '<div class="pqi">' + img(n) + '<span class="nl" style="background:' + ch(n).color + '">' + n + '</span></div>').join('') + '</div>';
     }).join('');
     prog(G.k / G.toks.length);
@@ -501,12 +117,12 @@ const MG = (() => {
     st.style.transform = 'translateY(' + (-(cards.length - 1) * h) + 'px)';
   }
   function padServe(lead) {
-    const beats = 3;
-    G.flightFrom = G.t + Math.max(lead, 2 * G.P);   // start od ściany (najpierw odliczanie)
-    G.flightTo = G.flightFrom + G.P;    // lądowanie = pierwsze uderzenie
+    const beats = 3, fly = Math.max(1.3, G.P * 0.6);
+    G.flightFrom = G.t + Math.max(lead, beats * PAD_BEAT - fly + 0.15);   // start od ściany (najpierw odliczanie)
+    G.flightTo = G.flightFrom + fly;    // lądowanie = pierwsze uderzenie
     G.apex = 1; G.serve = true; G.dropping = false; G.ok = false; G.hitSet = new Set(); G.waitHint = false;
     G.countIn = [];
-    for (let i = 0; i < beats; i++) G.countIn.push(G.flightTo - (beats - i) * G.P);
+    for (let i = 0; i < beats; i++) G.countIn.push(G.flightTo - (beats - i) * PAD_BEAT);
     G.countShown = -1;
     reelShow(G.k);
   }
@@ -531,7 +147,7 @@ const MG = (() => {
   }
   // piłeczka czeka przy paletce: delikatnie podskakuje i stuka o okładzinę
   function padWait(xp, yc) {
-    const w = G.t - G.flightTo, b = Math.abs(Math.sin(w * Math.PI / Math.max(0.35, G.P * 0.5)));
+    const w = G.t - G.flightTo, b = Math.abs(Math.sin(w * Math.PI / 0.7));
     return { x: xp - 4 * b, y: yc - 14 * b, a: 1, h: 0 };
   }
   function padStep() {
@@ -586,7 +202,7 @@ const MG = (() => {
     popText(g0().W * 0.74, g0().H * 0.4, late ? 'Odbite!' : perfect ? 'Super!' : 'Dobrze!', late ? 'meh' : perfect ? 'good' : 'ok');
     $('#padR').classList.remove('hit'); void $('#padR').offsetWidth; $('#padR').classList.add('hit');
     G.hits++; G.wrongRun = 0;
-    const beats = tok.long ? 2 : 1;
+    const beats = tok.long ? PAD_LONG : 1;
     const land = late ? G.t : G.flightTo;
     // harfa: akord pod zagraną nutą (z planu harmonii), rozłożony na czas lotu piłeczki
     const hp = G.hplan && G.hplan[G.k];
@@ -601,7 +217,7 @@ const MG = (() => {
     G.flightFrom = Math.max(land, G.t - 0.02);
     G.flightTo = land + beats * G.P; G.wallHit = false;
     reelSpin(G.k, (G.flightTo - G.flightFrom) / 2 - 0.06);
-    G.apex = beats === 2 ? 1.75 : 1;
+    G.apex = tok.long ? 1.75 : 1;
     padQueue();
   }
   function padDrop(why, n) {
@@ -637,6 +253,7 @@ const MG = (() => {
      zwierzątka jedzie kolorowa nutka. */
   const STEP = { C: -2, D: -1, E: 0, F: 1, G: 2, A: 3, H: 4 };
   /* dodana linia dla C: krótka lina jak spłaszczone „U”, zawieszona na 1. linie (wisi aż do miejsca C) */
+  const KOL = (kind, k) => 'ui/kolejka/' + kind + '-' + k + '.webp?v=7';       // obrazki krzesełek
   const LN_U = '<img class="ln-u" src="ui/kolejka/linka-u.webp" alt="">';
   function startLines(s) {
     const lv = Math.min(3, s.ride || s.lvl || (G.notes.length >= 7 ? 2 : 1));
@@ -662,6 +279,7 @@ const MG = (() => {
     sc.addEventListener('pointerup', e => { if (!G || G.kind !== 'lines' || G.dragY == null) return;
       if (!G.dragMoved) { const y = e.clientY - sc.getBoundingClientRect().top; lnStep(y < G.fy ? 1 : -1); }   // stuknięcie nad/pod krzesełkiem = o jedno miejsce
       G.dragY = null; });
+    G.fx3 = typeof SqShader !== 'undefined' ? SqShader.ride(sc) : null;      // shadery: woda, wiatr, cienie chmur, las w cieniu, błyski na lodzie
     loop(linesStep);
   }
   document.addEventListener('keydown', e => { if (!G || G.done || G.kind !== 'lines') return;
@@ -686,15 +304,16 @@ const MG = (() => {
   }
   function lnGeo() {
     // duże odstępy między linami; krzesełko ma własny rozmiar (cs), żeby nie rosło razem z odstępami
-    const g = geo(), sp0 = (g.H - 10) / 5.6, cs = Math.max(44, Math.min(96, sp0 * 0.62, g.W * 0.17));
-    const sp = Math.max(34, Math.min(170, (g.H - 0.82 * cs - 8) / 4.95));
-    return { W: g.W, H: g.H, sp, cs, px: sp * 0.45, y1: g.H - sp - 0.82 * cs - 4, fx: Math.max(cs * 1.6, g.W * 0.24), gw: Math.max(cs * 2.6, Math.min(g.W * 0.36, sp * 3)), sag: sp * 0.1 };
+    // na dole zostaje pas ozdobnego lasu (las): nawet krzesełko na C przejeżdża nad czubkami drzew
+    const g = geo(), sp0 = (g.H - 10) / 5.6, cs = Math.max(44, Math.min(96, sp0 * 0.62, g.W * 0.17)), las = Math.round(cs * 0.6);
+    const sp = Math.max(34, Math.min(170, (g.H - 0.82 * cs - las - 16) / 5.12));   // górna lina też cała na ekranie
+    return { W: g.W, H: g.H, sp, cs, las, px: sp * 0.45, y1: g.H - sp - 0.82 * cs - las - 8, fx: Math.max(cs * 1.6, g.W * 0.24), gw: Math.max(cs * 2.6, Math.min(g.W * 0.36, sp * 3)), sag: sp * 0.1 };
   }
   const slotY = (L, n) => L.y1 - STEP[n] * L.sp / 2;
   function lnNearest(y) { const L = G.L; let best = G.order[0], d = 1e9; G.order.forEach(n => { const dd = Math.abs(slotY(L, n) - y); if (dd < d) { d = dd; best = n; } }); return best; }
   function lnStep(dir) { const i = G.order.indexOf(G.slot); lnMoveTo(G.order[Math.max(0, Math.min(G.order.length - 1, i + dir))]); }
   function lnMoveTo(n) {
-    if (!n || n === G.slot || (G.col && G.col.res === 'crash' && G.col.hold > 0)) return;   // blokada tylko na chwilę „bęc”
+    if (!n || n === G.slot || (G.col && G.col.res)) return;   // w środku przeszkody jedzie się prosto — zmiana miejsca dopiero za nią
     G.slot = n; SqAudio.pop();
     const z = $('#lnChair .lnc-zoom'); if (z) { z.classList.remove('zoom'); void z.offsetWidth; z.classList.add('zoom'); }   // „hop” przy każdej zmianie miejsca
   }
@@ -704,7 +323,7 @@ const MG = (() => {
     if (!force && G._lw === L.W && G._lh === L.H) return; G._lw = L.W; G._lh = L.H; G.L = L;
     // grube plecione liny (obrazek powtarzany w poziomie) i drewniany słup z pięcioma kołami — koła wypadają dokładnie na linach
     const th = Math.max(8, L.sp * 0.2), px = L.px;
-    let ropes = '<i class="ln-forest" style="height:' + (L.cs * 1.0) + 'px;--fs:' + (L.cs * 2.7) + 'px"></i><canvas class="ln-cv" id="lnCv"></canvas><div class="ln-poles" id="lnPoles"></div>';
+    let ropes = '<i class="ln-forest" style="height:' + L.las + 'px;--fs:' + (L.cs * 2.2) + 'px"></i><canvas class="ln-cv" id="lnCv"></canvas><div class="ln-poles" id="lnPoles"></div>';
     // ozdoby na linach: śpiący ptaszek na górnej linie i lampion pod nią
     ropes += '<i class="ln-ozd" style="--sx:2;--sy:0;left:' + (L.W * 0.62) + 'px;top:' + (L.y1 - 4 * L.sp) + 'px;--s:' + L.cs + 'px"></i>' +
       '<i class="ln-ozd hang" style="--sx:1;--sy:0;left:' + (L.W * 0.86) + 'px;top:' + (L.y1 - 3 * L.sp) + 'px;--s:' + L.cs + 'px"></i>';
@@ -756,14 +375,14 @@ const MG = (() => {
   /* słup wyciągu: drewniany, sięga ziemi, pięć kół kręci się na linach (słupy mijamy po drodze) */
   const GATE_TREES = [['choinka', 490 / 723], ['choinka-szyszki', 412 / 600], ['drzewo-snieg', 427 / 600]];   // zapora: same choinki (spiczaste czubki)
   function lnAddPole(x) {
-    // słup składany z kawałków obrazka: każde koło siedzi na swojej linie, a między kołami jest sam pal —
+    // słup składany z kawałków obrazka: każde koło (z całym okuciem) siedzi na swojej linie, a między kołami jest sam pal —
     // dzięki temu duży rozstaw lin nie robi z kół olbrzymów
     const L = G.L, k = Math.min(L.sp, L.cs * 1.5) / 187, el = document.createElement('div'); el.className = 'ln-polebox';
-    const WY = [268, 456, 643, 830, 1015], R = 94, ly = j => L.y1 - (4 - j) * L.sp, top = ly(0) - WY[0] * k;
+    const WY = [268, 456, 643, 830, 1015], ly = j => L.y1 - (4 - j) * L.sp, top = ly(0) - WY[0] * k;
     const seg = (y0, y1, at) => '<i class="lp-seg" style="left:' + (-216 * k) + 'px;top:' + at + 'px;width:' + (432 * k) + 'px;height:' + ((y1 - y0) * k) + 'px;background-size:' + (432 * k) + 'px auto;background-position:0 ' + (-y0 * k) + 'px"></i>';
-    let h = '<i class="lp-post" style="left:' + (-46 * k) + 'px;top:' + (top + 150 * k) + 'px;width:' + (92 * k) + 'px;height:' + (L.H - top - 150 * k + 4) + 'px"></i>';
-    h += seg(0, WY[0] + R, top);
-    WY.forEach((y, j) => { if (j) h += seg(y - R, y + R, ly(j) - R * k); });
+    let h = '<i class="lp-post" style="left:' + (-42 * k) + 'px;top:' + (top + 150 * k) + 'px;width:' + (84 * k) + 'px;height:' + (L.H - top - 150 * k + 4) + 'px;background-size:100% ' + (256 * k) + 'px"></i>';
+    h += seg(0, WY[0] + 80, top);
+    WY.forEach((y, j) => { if (j) { const src = Math.min(y, WY[3]); h += seg(src - 106, src + 80, ly(j) - 106 * k); } });   // piąte koło na obrazku jest ucięte, więc dolne rysujemy tak jak czwarte
     WY.forEach((y, j) => { h += '<i class="lp-wheel" style="left:' + (-75 * k) + 'px;top:' + (ly(j) - 75 * k) + 'px;width:' + (150 * k) + 'px;height:' + (150 * k) + 'px"></i>'; });
     h += '<i class="lp-foot" style="left:' + (-0.65 * L.cs) + 'px;width:' + (1.3 * L.cs) + 'px"></i>';
     el.innerHTML = h; $('#lnPoles').appendChild(el); G.poles.push({ el, x });
@@ -773,32 +392,36 @@ const MG = (() => {
     const seat = $('#lnChair .lnc-seat'); if (!seat) return;
     const n = G.queue[Math.min(G.wave, G.total - 1)], c = ch(n);
     const withAnimal = G.lv <= 2 || reveal;
-    seat.innerHTML = '<img src="ui/kolejka/siedzisko-' + (withAnimal ? n : '0') + '.webp?v=6" alt="">' +
+    seat.innerHTML = '<img src="' + KOL('siedzisko', withAnimal ? n : '0') + '" alt="">' +
       (withAnimal ? (G.lv === 1 || reveal ? '<span class="nl" style="background:' + c.color + '">' + n + '</span>' : '') : '<i class="ln-head" style="background:' + c.color + '"></i>');
   }
   /* brama: od góry zaśnieżone sople aż do luki, od dołu choinki — wolne jest tylko miejsce pasażera */
   function lnBuildGate() {
     const L = G.L, col = G.col, gy = slotY(L, col.gap), gh = L.sp * 0.42;   // luka tylko na jedno miejsce (sąsiednie są o pół odstępu dalej)
-    const w = L.gw, topEnd = gy - gh, botStart = gy + gh;
+    const w = L.gw, topEnd = gy - gh, botStart = gy + 0.82 * L.cs + 5;   // czubki choinek kończą się tuż pod siedziskiem: zagradzają miejsce niżej, ale nie zaczepiają o krzesełko
     let h = '<div class="ln-gate" style="left:' + (-w / 2) + 'px;width:' + w + 'px;height:' + L.H + 'px">';
-    // sople: obrazek w naturalnych proporcjach, powtarzany w górę (rzędy oblodzonych lin), czubki sopli kończą się nad luką
-    // sople wiszą prosto na linach wyciągu (oblodzony odcinek liny ze śniegiem), od każdej liny nad luką w dół
+    // sople wiszą prosto na oblodzonych linach wyciągu, od każdej liny nad luką w dół aż do następnej liny.
+    // Gdy pasażer jedzie MIĘDZY liniami, lina tuż nad nim jest zupełnie czysta: ani sopli, ani śniegu, ani małych sopelków
+    col.ice = [];
     if (topEnd > 4) for (let i = 4; i >= 0; i--) {
-      const y = L.y1 - i * L.sp; if (y >= topEnd - 2) continue;
-      const len = Math.min(topEnd, y + L.sp * 0.92) - y, th = Math.max(8, L.sp * 0.2);
+      const y = L.y1 - i * L.sp; if (y > gy - L.sp * 0.75) continue;
+      const len = Math.min(topEnd, y + L.sp) - y, th = Math.max(8, L.sp * 0.2);
       // duże sople (obrazek ma własną czapę śniegu — chowa się pod liną), a na wierzchu oblodzony odcinek liny ze śniegiem i soplikami
       // lina-sople: lina ma ~160 px grubości na 376 px wysokości obrazka, środek liny 118 px od góry
       const lh = th * 376 / 160;
-      h += '<i class="g-ice" style="top:' + (y - th * 0.35) + 'px;height:' + (len + th * 0.35) + 'px"></i>' +
-        '<i class="g-lina" style="top:' + (y - th * 118 / 160) + 'px;height:' + lh + 'px;background-size:auto ' + lh + 'px"></i>';
+      const ih = len + th * 0.35, cw8 = ih * 900 / 282 / 4, iw = cw8 * Math.max(2, Math.floor(1.04 * w / cw8));   // brzeg wypada zawsze w przerwie między soplami
+      const lw = Math.max(w * 1.06, iw + th);
+      col.ice.push([y - th * 0.35, ih, iw / 2]);
+      h += '<i class="g-ice" style="left:' + ((w - iw) / 2) + 'px;width:' + iw + 'px;top:' + (y - th * 0.35) + 'px;height:' + ih + 'px"></i>' +
+        '<i class="g-lina" style="left:' + ((w - lw) / 2) + 'px;width:' + lw + 'px;top:' + (y - th * 118 / 160) + 'px;height:' + lh + 'px;background-size:auto ' + lh + 'px"></i>';
     }
     // choinki w naturalnych proporcjach: czubek najwyższej tuż pod luką, niżej gęsty las aż do ziemi
     // szeroka zapora z kilku dużych drzew: widać tylko czubki, środkowe sięgają pod samą lukę
-    if (botStart < L.H - 4) {
+    if (col.gap !== 'C' && botStart < L.H - 4) {             // C to najniższe miejsce — pod nim nie ma już czego zagradzać
       const tw = Math.max(L.cs * 1.7, w * 0.62), n = 4;
       let t = '';
-      for (let k = 0; k < n; k++) { const cx = w * (k + 0.5) / n, drop = Math.abs(k - (n - 1) / 2) < 1 ? 0 : L.sp * 0.22, [src, TA] = rnd(GATE_TREES), th = tw / TA;
-        t += '<img class="g-tree' + (drop ? ' back' : '') + '" src="ui/kolejka/' + src + '.webp" alt="" style="left:' + (cx - tw / 2) + 'px;top:' + (botStart + drop) + 'px;width:' + tw + 'px;height:' + th + 'px">'; }
+      for (let k = 0; k < n; k++) { const cx = w * (k + 0.5) / n, drop = Math.abs(k - (n - 1) / 2) < 1 ? 0 : L.sp * 0.12, [src, TA] = rnd(GATE_TREES), th = Math.max(tw / TA, (L.H - botStart) * 1.12), tw2 = th * TA;   // pień zawsze poniżej dolnej krawędzi
+        t += '<img class="g-tree' + (drop ? ' back' : '') + '" src="ui/kolejka/' + src + '.webp" alt="" style="left:' + (cx - tw2 / 2) + 'px;top:' + (botStart + drop) + 'px;width:' + tw2 + 'px;height:' + th + 'px">'; }
       h += t;
     }
     h += '</div>';
@@ -833,27 +456,31 @@ const MG = (() => {
       else col.x -= col.v * dt;
       $('#lnCol').style.transform = 'translate(' + col.x + 'px,' + lnSag(col.x) + 'px)';
       if (!col.res && col.x - L.gw / 2 <= L.fx + L.cs * 0.55) lnResolve();   // przednia krawędź bramy dojechała do krzesełka
-      if (col.retire && G.t > col.retire) {
+      if (col.res && col.hold <= 0 && col.x + L.gw / 2 < L.fx - L.cs * 0.9) {   // zwierzątko przejechało przez całą bramę
         const el = $('#lnCol'); el.removeAttribute('id');
-        G.old.push({ el, x: col.x, v: col.v * 1.5 });
+        G.old.push({ el, x: col.x, v: col.v * 1.5, ice: col.ice });
         const nc = document.createElement('div'); nc.className = 'ln-col'; nc.id = 'lnCol';
         el.parentNode.insertBefore(nc, c);
-        G.col = null; G.wave++; G.wait = 0.2; linesScore();
+        G.col = null; G.wave++; G.wait = 0.7; linesScore();
         if (G.wave < G.total) lnOvertake();
       }
     }
     G.old = G.old.filter(o => { o.x -= G.speed * dt; o.el.style.transform = 'translate(' + o.x + 'px,' + lnSag(o.x) + 'px)'; if (o.x < -L.sp * 3) { o.el.remove(); return false; } return true; });
     const ty = slotY(L, G.slot);
     G.fv += (ty - G.fy) * 260 * dt; G.fv *= Math.pow(0.0006, dt); G.fy += G.fv * dt;      // sprężysty przeskok z lekkim przeciągnięciem
-    if (G.cx < L.fx) G.cx = Math.min(L.fx, G.cx + Math.max(L.W * 0.12, (L.fx - G.cx) * 2.4) * dt);   // nowe krzesełko dogania i wyprzedza
+    if (G.cx < L.fx && !G.ghosts.some(o => o.x > -L.cs * 0.6)) G.cx = Math.min(L.fx, G.cx + Math.max(L.W * 0.16, (L.fx - G.cx) * 3.2) * dt);   // nowe krzesełko nadjeżdża, gdy poprzednie zjechało z ekranu
     const sg = lnSag(G.cx); c.style.transform = 'translate(' + G.cx + 'px,' + (G.fy + sg) + 'px)';
     $('#lnU').style.translate = (G.cx - L.fx) + 'px ' + sg + 'px';
-    G.ghosts = G.ghosts.filter(o => { o.v += L.W * 0.55 * dt; o.x -= o.v * dt;   // przejechane krzesełko zostaje w tyle i znika za lewą krawędzią
-      o.t += dt; o.el.style.opacity = Math.max(0, 1 - o.t * 1.2); o.el.style.transform = 'translate(' + o.x + 'px,' + o.y + 'px)'; if (o.x < -L.cs * 2.5 || o.t > 0.9) { o.el.remove(); return false; } return true; });
+    // przejechane krzesełko zostaje w tyle: nabiera rozpędu w lewo i jest usuwane dopiero, gdy całe jest za krawędzią ekranu
+    G.ghosts = G.ghosts.filter(o => {
+      o.v += L.W * 0.95 * dt; o.x -= o.v * dt; const os = lnSag(o.x);
+      o.el.style.transform = 'translate(' + o.x + 'px,' + (o.y + os) + 'px)'; if (o.u) o.u.style.translate = (o.x - L.fx) + 'px ' + os + 'px';
+      if (o.x < -L.cs * 2.6) { o.el.remove(); if (o.u) o.u.remove(); return false; } return true; });
     const z = c.firstChild; if (z) z.style.rotate = Math.max(-14, Math.min(14, -G.fv * 0.025 + Math.sin(G.t * 2.2) * 1.5)) + 'deg';   // przechył w ruchu i lekkie bujanie
     const onLine = STEP[G.slot] % 2 === 0;
     c.classList.toggle('sp', !onLine); c.classList.toggle('led', G.slot === 'C');
     $('#lnU').classList.toggle('on', G.slot === 'C');                 // linka dowiesza się z podskokiem, gdy krzesełko jedzie na C
+    if (G.fx3) G.fx3.draw({ L, t: G.t, dt, rope: G.ropeX, pan: G.bgMode === 'pano' ? G.ropeX * 0.06 : null, gates: G.old.concat(col ? [col] : []).map(o => ({ x: o.x, y: lnSag(o.x), ice: o.ice || [] })) });
   }
   function lnResolve() {
     const col = G.col, L = G.L, c = $('#lnChair');
@@ -881,23 +508,29 @@ const MG = (() => {
       'Przejazdy bez zderzenia: <b>' + (G.total - G.crash) + '</b> z ' + G.total + '<br><small>C — dodana linia · E — 1. linia · G — 2. linia · H — 3. linia</small>';
     lnOutro(() => finishStation(stars, stats));
   }
-  /* po przejeździe: to krzesełko zostaje w tyle (odjeżdża w lewo poza ekran), a następne nadjeżdża z tyłu
-     piętro wyżej albo niżej, wyprzedza je i staje się pierwsze */
+  /* po przejeździe przez całą przeszkodę: to krzesełko zostaje w tyle (odjeżdża w lewo poza ekran, nie zanika),
+     a potem z tyłu nadjeżdża następne i staje się pierwsze */
   function lnOvertake() {
     const c = $('#lnChair'), L = G.L; if (!c) return;
     const gh = c.cloneNode(true); gh.removeAttribute('id'); gh.classList.add('ln-ghost'); gh.classList.remove('new', 'pass', 'bonk');
-    c.parentNode.insertBefore(gh, c); G.ghosts.push({ el: gh, x: G.cx, y: G.fy + lnSag(G.cx), v: 0, t: 0 });
+    c.parentNode.insertBefore(gh, c);
+    let u = null;
+    if (G.slot === 'C') { u = $('#lnU').cloneNode(true); u.removeAttribute('id'); u.classList.add('still'); c.parentNode.insertBefore(u, c); }   // zawieszona linka odjeżdża razem z krzesełkiem
+    G.ghosts.push({ el: gh, u, x: G.cx, y: G.fy, v: 0 });
     G.fy = slotY(L, G.slot); G.fv = 0; G.cx = -L.cs * 1.8;   // nowe krzesełko wjeżdża na tę samą linię, na której stało poprzednie
     lnPassenger();
   }
   /* koniec jazdy: wszystkie zwierzątka naraz jadą prosto po linie do domku stacji i tam stają,
      a potem widać górę z miejsca, w którym są (ui/kolejka/widok-<poziom>.webp, jeśli jest) */
   // meta: obrazek ui/kolejka/tlo-meta.webp (756×1344) — środkowa lina biegnie od (0,1258) do pomostu domku (429,769)
-  const META = { w: 756, h: 1344, a: [0, 1258], b: [429, 769] };
+  const META = { w: 756, h: 1344, a: [0, 1258], b: [429, 769], see: [0.6, 450, 0.55, 850] };   // see: który punkt obrazka ma być gdzie na ekranie
+  // pozioma meta (ui/kolejka/tlo-meta-szeroka.webp, 1344×756): liny od lewego dolnego rogu do pomostu domku
+  const META_W = { w: 1344, h: 756, a: [0, 735], b: [985, 392], see: [0.66, 985, 0.5, 400] };
   function lnOutro(done) {
     const t = new Image(); let fired = false;
     const f = ok => { if (fired) return; fired = true; lnOutroGo(done, ok ? t : null); };
-    t.onload = () => f(true); t.onerror = () => f(false); setTimeout(() => f(false), 1500); t.src = 'ui/kolejka/tlo-meta.webp';
+    const wide = G.L && G.L.W / G.L.H >= 0.95; t.wide = wide;          // szeroki ekran: pozioma meta, wąski: pionowa
+    t.onload = () => f(true); t.onerror = () => f(false); setTimeout(() => f(false), 1500); t.src = wide ? 'ui/kolejka/tlo-meta-szeroka.webp' : 'ui/kolejka/tlo-meta.webp';
   }
   function lnOutroGo(done, meta) {
     if (!G || G.done) return;
@@ -908,17 +541,18 @@ const MG = (() => {
     box.innerHTML = '<i class="lo-rope" style="width:' + (stopX + sh * 0.2) + 'px"></i>' +
       '<div class="lo-station"><img src="ui/kolejka/stacja-meta.webp" alt="" onerror="this.remove()"></div>' +
       G.notes.map((n, k) => '<div class="lo-chair" style="transform:translateX(' + (-gap * (k + 1) - cs) + 'px);transition:transform ' + dur + 's cubic-bezier(.25,.1,.3,1) ' + (0.15) + 's" data-to="' + (stopX - k * gap - cs * 1.3) + '">' +
-        '<i class="lo-hang"></i><img src="ui/kolejka/siedzisko-' + n + '.webp?v=6" alt=""></div>').join('');
+        '<img src="' + KOL('krzeslo', n) + '" alt=""></div>').join('');   // całe krzesełko: klamra obejmuje linę
     sc.appendChild(box); sc.classList.add('outro');
     if (meta) {                                              // krzesełka jadą po linie namalowanej na obrazku mety, aż pod pomost domku
-      // cała ilustracja zawsze widoczna: na wąskim ekranie wypełnia go, na szerokim mieści się na wysokość, a boki to jej rozmyta kopia
+      // ilustracja zawsze wypełnia cały ekran; kadr trzyma się domku stacji i pomostu
       box.classList.add('meta');
-      const cover = L.W / L.H < 0.75, s = cover ? Math.max(L.W / META.w, L.H / META.h) : L.H / META.h, ox = (L.W - META.w * s) / 2, oy = L.H - META.h * s;
-      box.insertAdjacentHTML('afterbegin', '<i class="lo-blur" style="background-image:url(' + meta.src + ')"></i><i class="lo-img" style="left:' + ox + 'px;top:' + oy + 'px;width:' + META.w * s + 'px;height:' + META.h * s + 'px;background-image:url(' + meta.src + ')"></i>');
-      const P = u => [ox + (META.a[0] + (META.b[0] - META.a[0]) * u) * s, oy + (META.a[1] + (META.b[1] - META.a[1]) * u) * s];
-      const len = Math.hypot((META.b[0] - META.a[0]) * s, (META.b[1] - META.a[1]) * s), gu = cs * 1.45 / len;
+      const MT = meta.wide ? META_W : META, s = Math.max(L.W / MT.w, L.H / MT.h);
+      const ox = Math.max(L.W - MT.w * s, Math.min(0, L.W * MT.see[0] - MT.see[1] * s)), oy = Math.max(L.H - MT.h * s, Math.min(0, L.H * MT.see[2] - MT.see[3] * s));
+      box.insertAdjacentHTML('afterbegin', '<i class="lo-img" style="left:' + ox + 'px;top:' + oy + 'px;width:' + MT.w * s + 'px;height:' + MT.h * s + 'px;background-image:url(' + meta.src + ')"></i>');
+      const P = u => [ox + (MT.a[0] + (MT.b[0] - MT.a[0]) * u) * s, oy + (MT.a[1] + (MT.b[1] - MT.a[1]) * u) * s];
+      const len = Math.hypot((MT.b[0] - MT.a[0]) * s, (MT.b[1] - MT.a[1]) * s), gu = cs * 1.45 / len;
       box.querySelectorAll('.lo-chair').forEach((e, k) => {
-        const u = 0.93 - k * gu, [x0, y0] = P(u - 1.4), [x1, y1] = P(u), hx = cs * 1.3 * 0.3;
+        const u = 0.93 - k * gu, [x0, y0] = P(u - 1.4), [x1, y1] = P(u), hx = 0;
         e.style.transition = 'none'; e.style.transform = 'translate(' + (x0 - hx) + 'px,' + y0 + 'px)';
         e.dataset.to = ''; e.dataset.tx = (x1 - hx) + 'px,' + y1 + 'px';
       });
@@ -949,14 +583,13 @@ const MG = (() => {
      (z peronu albo prosto z klawiatury) po kolei: od lewej C, D, E… Potem wszyscy wysiadają — „chcemy usiąść
      od końca!” — i drugi raz od najwyższego. Na koniec pociągamy wajchę, krzesełka odjeżdżają i zaczyna się
      jazda kolejką (gra „linie”) w tym samym zadanku. Stuknięcie klawisza wsadza na pierwsze wolne krzesełko. */
-  const CHAIR_V = '?v=6';
   const bubLayerClear = () => qa('#bubbles .bub[data-for="chairs-say"]').forEach(b => b.remove());
   function startChairs(s) {
     stage.innerHTML = '<div class="mg-scene chair-scene"><div class="ch-ropes" id="chRopes"></div><svg class="ch-svg" id="chSvg"></svg><div class="ch-plat" id="chPlat"><i></i></div>' +
       '<div class="ch-chairs" id="chC"></div><div class="ch-queue" id="chQ"></div><div class="mg-score" id="chScore"></div>' + LEVER_HTML + '</div>';
     const up = G.notes.slice();
     Object.assign(G, { kind: 'chairs', st: s, rounds: [up, up.slice().reverse()], round: 0, seats: [], queue: [], err: 0, seated: 0, total: up.length * 2, busy: false, hints: {} });
-    up.concat('0').forEach(k => { const im = new Image(); im.src = 'ui/kolejka/krzeslo-' + k + '.webp' + CHAIR_V; });   // bez mrugania przy wsiadaniu
+    up.concat('0').forEach(k => { const im = new Image(); im.src = KOL('krzeslo', k); });   // bez mrugania przy wsiadaniu
     $('#play').classList.add('kbd-big');                    // duże zwierzątka na klawiszach — stamtąd się je bierze
     chairsLayout(true); chairsRound(true); chairsScore(); leverInit();
     window.addEventListener('pointermove', chDragMove); window.addEventListener('pointerup', chDragEnd);
@@ -967,12 +600,13 @@ const MG = (() => {
     const g = geo(), W = g.W, H = g.H, N = G.notes.length, m = 10, top = 96;
     const rows = N > 5 && W < 640 ? 2 : 1, per = Math.ceil(N / rows), slot = (W - 2 * m) / per;
     const qs0 = Math.min(H * 0.17, (W - 2 * m) / N * 1.1) * 0.25;   // bez peronu: krzesełka mogą być większe
-    const cw = Math.max(34, Math.min(slot * 0.9, (H - top - qs0 - 50) / (rows * 2.05)));
+    const lev = Math.max(96, Math.min(240, H * 0.33, W * 0.36));      // wysokość wajchy, która stoi pośrodku pod krzesełkami
+    const cw = Math.max(34, Math.min(slot * 0.9, (H - top - lev + 6) / (rows * 2.02)));
     const qs = Math.min(qs0, cw * 1.1), rowH = cw * 1.95 + 10;
     const rope = r => top + r * rowH;
     const at = i => { const r = Math.floor(i / per), c = i % per, cnt = r < rows - 1 ? per : N - per * (rows - 1); return { r, x: (W - cnt * slot) / 2 + (c + 0.5) * slot, y: rope(r) }; };
     const plat = rope(rows - 1) + cw * 1.85 + 6;
-    return { W, H, N, m, rows, per, slot, cw, qs, rope, at, plat, feet: plat + qs + 16 };
+    return { W, H, N, m, rows, per, slot, cw, qs, rope, at, plat, lev, feet: plat + qs + 16 };
   }
   function chairsLayout(force) {
     const svg = $('#chSvg'); if (!svg) return;
@@ -983,59 +617,40 @@ const MG = (() => {
     for (let r = 0; r < C.rows; r++) h += '<i class="ch-rope" style="top:' + (C.rope(r) - C.cw * 0.09) + 'px;height:' + (C.cw * 0.18) + 'px"></i>';
     $('#chRopes').innerHTML = h;
     const pl = $('#chPlat'); pl.style.display = 'none';
+    const lv = $('#chLever'); if (lv) lv.style.setProperty('--lh', C.lev + 'px');
     $('#chC').style.setProperty('--cw', C.cw + 'px'); $('#chQ').style.setProperty('--qs', C.qs + 'px');
     chairsDraw(); chairsQueue();
   }
   window.addEventListener('resize', () => { if (G && G.kind === 'chairs') chairsLayout(); });
   function chairsScore() { $('#chScore').innerHTML = '🚡 <b>' + G.seated + '</b> / ' + G.total; prog(G.seated / G.total * 0.5); }
-  /* podpowiedzi mówią same zwierzątka: „Ja chcę siedzieć pierwszy”, „…zaraz za C”, „…obok D”, „…tuż przed F”.
-     Zestaw wskazówek losujemy tak długo, aż da się z niego ułożyć dokładnie jedną kolejność (sprawdzamy wszystkie ułożenia). */
+  /* zwierzątka mówią po kolei i najprościej, jak się da: „Ja chcę być pierwszy!”, „A ja drugi!”, „A ja trzeci!”… „A ja na końcu, piąty!” */
   const chip = n => '<i class="cl" style="background:' + ch(n).color + '">' + n + '</i>';
-  function cluesFor(seq) {
-    const N = seq.length, perms = [];
-    const permute = (a, k) => { if (k === a.length) { perms.push(a.slice()); return; } for (let i = k; i < a.length; i++) { [a[k], a[i]] = [a[i], a[k]]; permute(a, k + 1); [a[k], a[i]] = [a[i], a[k]]; } };
-    permute(seq.slice(), 0);
-    const ok = (p, n, c) => { const i = p.indexOf(n), j = c.x ? p.indexOf(c.x) : -1;
-      return c.t === 'first' ? i === 0 : c.t === 'last' ? i === N - 1 : c.t === 'after' ? i === j + 1 : c.t === 'before' ? i === j - 1 : Math.abs(i - j) === 1; };
-    for (let tries = 0; tries < 80; tries++) {
-      const cl = {};
-      seq.forEach((n, i) => {
-        const opts = [];
-        if (i === 0) opts.push({ t: 'first' }, { t: 'first' }); if (i === N - 1) opts.push({ t: 'last' });
-        if (i > 0) opts.push({ t: 'after', x: seq[i - 1] }, { t: 'next', x: seq[i - 1] });
-        if (i < N - 1) opts.push({ t: 'before', x: seq[i + 1] }, { t: 'next', x: seq[i + 1] });
-        cl[n] = rnd(opts);
-      });
-      if (perms.filter(p => seq.every(n => ok(p, n, cl[n]))).length === 1) return cl;
-    }
-    const cl = {}; seq.forEach((n, i) => { cl[n] = i ? { t: 'after', x: seq[i - 1] } : { t: 'first' }; }); return cl;
-  }
+  const ORDINAL = ['pierwszy', 'drugi', 'trzeci', 'czwarty', 'piąty', 'szósty', 'siódmy'];
   function clueText(n) {
-    const c = G.clues[n];
-    return c.t === 'first' ? 'Ja chcę siedzieć <b>pierwszy</b> — na krzesełku z lewej!' : c.t === 'last' ? 'Ja chcę siedzieć <b>na końcu</b> — na ostatnim krzesełku!'
-      : c.t === 'after' ? 'Ja chcę siedzieć <b>zaraz za</b> ' + chip(c.x) + '!' : c.t === 'before' ? 'Ja chcę siedzieć <b>tuż przed</b> ' + chip(c.x) + '!' : 'Ja chcę usiąść <b>obok</b> ' + chip(c.x) + '!';
+    const seq = G.rounds[G.round], i = seq.indexOf(n), o = '<b>' + ORDINAL[i] + '</b>';
+    return i === 0 ? 'Ja chcę być ' + o + '!' : i === seq.length - 1 ? 'A ja na końcu, ' + o + '!' : 'A ja ' + o + '!';
   }
   function chSay(n, el, ms) {                                 // zwierzątko mówi, gdzie chce siedzieć
     const t = el || keyOf(n); if (!t) return;
     bubble(t, '<span class="ch-say">' + chip(n) + ' ' + clueText(n) + '</span>', ms || 2600, { tag: 'chairs-say' });
     SqAudio.note(n, 0.45, 0, 0.18);
   }
-  function chIntro() {                                        // po kolei każde zwierzątko na peronie mówi swoje życzenie
-    clearTimeout(G.sayT); const list = G.queue.slice(); let k = 0;
+  function chIntro() {                                        // każde zwierzątko mówi swoje życzenie: od pierwszego krzesełka do ostatniego
+    clearTimeout(G.sayT); const list = G.rounds[G.round].slice(); let k = 0;
     const next = () => { if (!G || G.kind !== 'chairs' || G.done || k >= list.length) return;
-      const n = list[k++]; if (G.queue.includes(n) && !G.drag) chSay(n, null, 2300); G.sayT = setTimeout(next, 2500); };
+      const n = list[k++]; if (G.queue.includes(n) && !G.drag) chSay(n, null, 1900); G.sayT = setTimeout(next, 2000); };
     G.sayT = setTimeout(next, 700);
   }
   function chairsRound(first) {
     const seq = G.rounds[G.round];
-    G.seats = seq.map(() => null); G.hints = {}; G.clues = cluesFor(seq);
+    G.seats = seq.map(() => null); G.hints = {};
     G.queue = seq.slice().sort(() => Math.random() - 0.5);
     if (G.queue.join('') === seq.join('')) G.queue.reverse();
     chairsDraw(first); chairsQueue();
     popText(G.C.W / 2, G.C.H * 0.42, first ? 'Posłuchaj, kto gdzie chce siedzieć!' : 'Posłuchaj jeszcze raz!', 'good');
     chIntro();
   }
-  const chairImg = n => 'ui/kolejka/krzeslo-' + (n || '0') + '.webp' + CHAIR_V;
+  const chairImg = n => KOL('krzeslo', n || '0');
   function chairsDraw(arrive) {
     const C = G.C, box = $('#chC'); if (!C || !box) return;
     box.innerHTML = G.seats.map((n, i) => { const a = C.at(i); return '<div class="kchair' + (arrive ? ' arrive' : '') + '" data-i="' + i + '" style="left:' + (a.x - C.cw / 2) + 'px;top:' + (a.y - C.cw * 0.175) + 'px;animation-delay:' + (i * 0.08) + 's">' +
@@ -1204,7 +819,7 @@ const MG = (() => {
   /* dźwignia: cały czas w prawym dolnym rogu; działa dopiero, gdy wszyscy siedzą drugi raz. Obrazek ui/kolejka/dzwignia.webp
      (dwie klatki obok siebie: podniesiona | pociągnięta); dopóki go nie ma — stara wajcha obracana w CSS */
   const LEVER_W = 64;
-  const LEVER_HTML = '<button class="ch-lever locked" id="chLever" aria-label="dźwignia"><span class="lv-box"><img src="ui/wajcha.webp" alt=""></span></button>';
+  const LEVER_HTML = '<button class="ch-lever locked" id="chLever" aria-label="wajcha"><span class="lv-box"><img src="ui/wajcha.webp" alt=""></span></button>';
   function leverInit() {
     const lv = $('#chLever'); if (!lv) return;
     const t = new Image(); t.onload = () => { lv.classList.add('sheet'); }; t.src = 'ui/kolejka/dzwignia.webp';
@@ -1213,19 +828,36 @@ const MG = (() => {
       bubble(lv, G.round === 0 ? 'Najpierw wszyscy muszą usiąść — dwa razy!' : 'Jeszcze nie wszyscy siedzą!', 1800, { tag: 'chairs-say' }); SqAudio.oops();
     };
   }
+  /* gdy długo nikt nie rusza wajchy, jedno ze zwierzątek (za każdym razem inne) przypomina, że trzeba ją przekręcić */
+  const LEVER_SAY = ['Halo! Trzeba <b>przekręcić wajchę</b>, żebyśmy pojechali!', 'Siedzimy i czekamy… Przekręć <b>wajchę</b>!', 'Ta wajcha na środku — <b>przekręć ją</b>, proszę!', 'Bez wajchy nie ruszymy! <b>Przekręć ją!</b>'];
+  const LEVER_IDLE = 7000;
+  function leverRemind() {
+    const lv = $('#chLever'); if (!lv || !G || G.kind !== 'chairs' || G.done || !G.leverGo || lv.classList.contains('pulled')) return;
+    G.leverT = setTimeout(leverRemind, LEVER_IDLE + 1500);
+    if (G.paused || ovOpen || document.hidden) return;
+    const free = G.seats.map((n, i) => i).filter(i => i !== G.leverWho), i = rnd(free.length ? free : [0]), n = G.seats[i], c = $('#chC .kchair[data-i="' + i + '"]');
+    G.leverWho = i; G.leverSay = ((G.leverSay === undefined ? -1 : G.leverSay) + 1) % LEVER_SAY.length;
+    if (!c) return;
+    c.classList.remove('sit'); void c.offsetWidth; c.classList.add('sit');
+    bubble(c, '<span class="ch-say">' + chip(n) + ' ' + LEVER_SAY[G.leverSay] + '</span>', 4200, { tag: 'chairs-say' });
+    SqAudio.note(n, 0.45, 0, 0.2); if (!G.useMic) say('Trzeba przekręcić wajchę!', ch(n), { max: 24 });
+    lv.classList.remove('call'); void lv.offsetWidth; lv.classList.add('call');
+  }
   function chairsLever() {
     const lv = $('#chLever'); if (!lv) return;
     lv.classList.remove('locked'); lv.classList.add('ready');
-    popText(G.C.W / 2, G.C.H * 0.42, 'Wszyscy siedzą! Pociągnij dźwignię!', 'good');
+    popText(G.C.W / 2, G.C.H * 0.42, 'Wszyscy siedzą! Przekręć wajchę!', 'good');
     const go = () => {
       if (lv.classList.contains('pulled')) return;
-      lv.classList.remove('ready'); lv.classList.add('pulled'); SqAudio.note('C', 0.4, 0, 0.3); SqAudio.note('G', 0.6, 0.12, 0.3);
+      clearTimeout(G.leverT); bubLayerClear();
+      lv.classList.remove('ready', 'call'); lv.classList.add('pulled'); SqAudio.note('C', 0.4, 0, 0.3); SqAudio.note('G', 0.6, 0.12, 0.3);
       setTimeout(() => {
         qa('#chC .kchair').forEach((c, i) => { c.style.animationDelay = (i * 0.12) + 's'; c.classList.add('go'); });
         setTimeout(() => chairsFinish(), 1100 + G.notes.length * 80);
       }, 450);
     };
     G.leverGo = go;
+    clearTimeout(G.leverT); G.leverT = setTimeout(leverRemind, LEVER_IDLE);
   }
   function chairsPress(n) {
     if (!G.notes.includes(n)) return;
@@ -1238,7 +870,7 @@ const MG = (() => {
     if (!G || G.done) return;
     window.removeEventListener('pointermove', chDragMove); window.removeEventListener('pointerup', chDragEnd);
     const stars = G.err <= 1 ? 3 : G.err <= 3 ? 2 : 1, s = G.st;
-    clearTimeout(G.sayT); bubLayerClear(); $('#play').classList.remove('kbd-big'); qa('#kbd .wkey').forEach(k => k.classList.remove('seated'));
+    clearTimeout(G.sayT); clearTimeout(G.leverT); bubLayerClear(); $('#play').classList.remove('kbd-big'); qa('#kbd .wkey').forEach(k => k.classList.remove('seated'));
     if (s.ride) {                                            // od razu jazda kolejką w tym samym zadanku
       const stats = { stars, seated: G.seated, total: G.total, err: G.err };
       G.leverGo = null; G.wrong = 0;

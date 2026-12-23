@@ -147,7 +147,7 @@
     const g = c.createGain(); g.gain.value = 0.5 * v; s.connect(lp); lp.connect(g); g.connect(c.destination); s.start(t);
   }
   function bzStep(dt) {
-    const g = G, W = stage.clientWidth, H = stage.clientHeight, lvl = g.st.ch, D = 5.6 - 2 * g.n / g.total;
+    const g = G, W = stage.clientWidth, H = stage.clientHeight, lvl = g.st.ch, D = [8, 7.2, 6.6][lvl] - 1.2 * g.n / g.total;   // tyle sekund spada kropla (spokojnie, pod koniec odrobinę szybciej)
     if (!g.view || g.view.W !== W || g.view.H !== H) bzFit(g);
     bzRain(g, dt);
     if (g.intro) return;
@@ -160,7 +160,7 @@
       el.className = 'bz-drop'; el.style.setProperty('--c', lvl < 2 ? color(n) : '#5aa9e6'); el.innerHTML = lvl === 0 ? '<b>' + n + '</b>' : '';
       $('#bzR').appendChild(el); g.drops.push({ n, el, u: 0, D, x: g.burst.x + (Math.random() - 0.5) * 0.04, out: false }); g.n++;
       const first = !g.burst.started; g.burst.started = true; g.burst.left--;
-      g.wait = g.burst.left > 0 ? 0.3 : D * 0.4 + 0.8;
+      g.wait = g.burst.left > 0 ? [0.95, 0.8, 0.7][lvl] : D * 0.35 + 1;   // odstęp między kroplami serii i przerwa przed następną serią
       if (lvl === 2 && first) sing(n, 0.7, 0, 0.3);        // poziom 3: chmurka mruczy dźwięk serii
     }
     g.drops.forEach(d => {

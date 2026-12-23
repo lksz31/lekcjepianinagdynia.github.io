@@ -1,0 +1,73 @@
+/* ══ Squishy Przygoda — wspólne style zabaw (gra i wersja testowa): ping-pong, skakanka, paletka, kolejka ══ */
+
+/* gromadka: zwierzątka ustawiane z js/zabawy.js */
+.jump-scene,.pong-scene{isolation:isolate;}
+.zb-world{position:absolute;inset:0;pointer-events:none;}
+.zb-act{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;}
+.zb-act .sh{position:absolute;left:14%;right:14%;bottom:-4%;height:12%;border-radius:50%;background:radial-gradient(ellipse,rgba(15,23,42,.36),rgba(15,23,42,0) 70%);}
+.zb-act .bd{position:absolute;inset:0;transform-origin:50% 100%;}
+.zb-act .bd img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;}
+.zb-act b{position:absolute;right:2%;top:-4%;width:1.9em;height:1.9em;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font:900 clamp(.95rem,2.4vh,1.25rem) Nunito,system-ui,sans-serif;border:3px solid #fff;box-shadow:0 3px 6px rgba(0,0,0,.25);transform:scale(0);transition:transform .25s cubic-bezier(.3,1.7,.5,1);}
+.zb-act.on b{transform:scale(1);}
+.zb-pad{position:absolute;display:none;width:33%;height:49%;background:url('ui/paletka-pp.webp') center/contain no-repeat;filter:drop-shadow(0 3px 3px rgba(0,0,0,.22));}
+.zb-act.pad .zb-pad{display:block;}
+canvas.zb-rope{position:absolute;pointer-events:none;}
+
+/* skakanka */
+.jump-scene{background:url('tla/tlo-trening.webp') center 70%/cover no-repeat,#dbeafe !important;overflow:hidden;}
+.jump-spot{position:absolute;border-radius:50%;background:radial-gradient(ellipse,rgba(255,213,74,.95),rgba(255,213,74,0) 70%);opacity:.15;}
+.jump-lives{position:absolute;right:70px;top:12px;font-size:1.4rem;z-index:3000;color:#ef4444;text-shadow:0 2px 4px rgba(0,0,0,.15);}
+.jump-lives .off{color:#cbd5e1;}
+.jump-lives.refill span{display:inline-block;animation:heartPop .6s ease-out;}
+@keyframes heartPop{0%{transform:scale(.4);}60%{transform:scale(1.5);}100%{transform:scale(1);}}
+.jump-scene .mg-pop,.pong-scene .mg-pop,.jump-scene .mg-score,.pong-scene .mg-score{z-index:3000;}
+
+/* ping-pong */
+.pong-scene{background:#fde68a !important;overflow:hidden;}
+.zb-bg{position:absolute;background:url('tla/tlo-trening.webp') center/100% 100% no-repeat;}
+.pong-table{position:absolute;transform:translateX(-50%);z-index:1000;pointer-events:none;}
+.pong-table img{width:100%;height:100%;display:block;}
+.pong-shadow{position:absolute;height:10px;border-radius:50%;background:rgba(0,0,0,.5);transform:translate(-50%,-50%);z-index:1001;opacity:0;filter:blur(2px);}
+.pong-ball{position:absolute;width:30px;height:30px;border-radius:50%;transform:translate(-50%,-50%);z-index:1004;color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 6px rgba(0,0,0,.2);text-shadow:0 1px 2px rgba(0,0,0,.4);opacity:0;}
+.pong-pad{position:absolute;transform:translate(-50%,-50%);z-index:1002;}
+.pong-pad i{position:absolute;inset:-14% -4% -6%;background:url('ui/paletka-pp.webp') center/contain no-repeat;filter:drop-shadow(0 6px 8px rgba(0,0,0,.25));}
+.pong-pad.swing i{animation:padSwing .35s ease-out;}
+@keyframes padSwing{0%{transform:none;}40%{transform:translateY(-12%) rotate(-18deg) scale(1.08);}100%{transform:none;}}
+.pong-ring{position:absolute;border-radius:50%;border:5px solid #ff5fa2;transform:translate(-50%,-50%);opacity:0;z-index:1003;pointer-events:none;box-sizing:border-box;}
+
+/* paletka: zagrane zwierzątko znika z kolejki, reszta się przesuwa; na szerokim ekranie krótszy lot = wolniejsza piłeczka */
+.pad-queue.step{animation:pqStep .3s ease-out;}
+@keyframes pqStep{0%{transform:translateX(70px);}100%{transform:none;}}
+.pad-queue.step .pq.now{animation:pqNow .35s ease-out;}
+@keyframes pqNow{0%{transform:scale(1);}100%{transform:scale(1.25);}}
+@media (min-width:1100px){.pad-scene .pad-reel{left:calc(50% - 520px);}.pad-scene .pad-racket{left:calc(50% + 440px)!important;right:auto!important;}}
+
+/* wajcha: na środku pod krzesełkami, stoi tam przez całą grę */
+.ch-lever{position:absolute;left:50%;right:auto;bottom:6px;z-index:45;height:var(--lh,150px);width:calc(var(--lh,150px)*.667);margin-left:calc(var(--lh,150px)*-.29);aspect-ratio:auto;padding:0;border:0;background:none;cursor:pointer;transform-origin:44% 100%;transition:scale .35s cubic-bezier(.3,1.6,.5,1);}
+.ch-lever::after{content:'';position:absolute;left:0;right:6%;bottom:-1%;height:13%;border-radius:50%;background:rgba(40,30,20,.34);filter:blur(5px);z-index:-1;}
+.ch-lever,.ch-lever.locked{filter:none;}
+.ch-lever.ready{scale:1.16;animation:lvPulse 1.2s ease-in-out infinite;filter:drop-shadow(0 0 12px rgba(255,214,90,.95));}
+@keyframes lvPulse{0%,100%{transform:scale(1);}50%{transform:scale(1.07);}}
+.ch-lever.ready.call{animation:lvCall .9s ease-in-out,lvPulse 1.2s ease-in-out .9s infinite;}
+@keyframes lvCall{0%,100%{transform:rotate(0);}15%{transform:rotate(-7deg) scale(1.08);}35%{transform:rotate(7deg) scale(1.1);}55%{transform:rotate(-6deg) scale(1.1);}75%{transform:rotate(5deg) scale(1.05);}}
+
+/* podróż kolejką */
+.ln-gl,.ln-glfx{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;}
+.ln-gl{display:none;}
+.ln-glfx{z-index:9;}
+.lines-scene.gl .ln-gl{display:block;}
+.lines-scene.gl .ln-bg,.lines-scene.gl .ln-forest{visibility:hidden;}
+.lines-scene.outro .ln-gl,.lines-scene.outro .ln-glfx{opacity:0;transition:opacity .6s;}
+.ln-forest{filter:brightness(.62) saturate(.7);}
+.ln-uwrap.still .ln-u{animation:none!important;}
+.ln-svg{z-index:2;}
+.ln-ghost .lnc-seat,.ln-ghost .lnc-zoom{animation:none!important;}
+.lp-seg{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 3%,#000 97%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 3%,#000 97%,transparent 100%);filter:none;}
+.lp-seg:nth-of-type(2){-webkit-mask-image:none;mask-image:none;}
+.lp-post{border-radius:0;background:url('ui/kolejka/pal.webp') 0 0/100% 256px repeat-y;filter:drop-shadow(0 6px 8px rgba(15,23,42,.22));}
+/* meta na całym ekranie, krzesełka z klamrą na linie */
+.ln-outro .lo-img{box-shadow:none;}
+.lo-chair{width:0;height:0;}
+.lo-chair img{left:calc(var(--cs)*-.598);top:calc(var(--cs)*-.189);bottom:auto;width:calc(var(--cs)*1.3);height:calc(var(--cs)*2.519);filter:drop-shadow(0 4px 5px rgba(15,23,42,.25));}
+.lo-chair.stop{animation:none;}
+.lo-chair.stop img{animation:loSwing 1.4s ease-out;transform-origin:46% 7.5%;}

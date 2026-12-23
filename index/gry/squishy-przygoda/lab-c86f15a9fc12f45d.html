@@ -76,9 +76,6 @@ img{user-select:none;-webkit-user-drag:none;}
 .chip-btn:hover{background:#eef2ff;}
 
 .fly-scene.img .sun,.fly-scene.img .cloud,.fly-scene.img .hills,.fly-scene.img .ground,.fly-scene.img .flowers,.fly-scene.img .path{display:none;}
-.pong-scene{background:url('tla/tlo-trening.webp') center/cover no-repeat,#fde68a !important;}
-.jump-scene{background:url('tla/tlo-trening.webp') center 70%/cover no-repeat,#dbeafe !important;}
-.jump-scene .jump-ground{opacity:0;}
 /* Linie kolejki: grube liny luźno jak pięciolinia, sople i choinki zagradzają drogę */
 .lines-scene{background:#cfe8ff !important;touch-action:none;overflow:hidden;}
 .ln-bg{position:absolute;top:0;bottom:0;left:0;width:140%;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.3)),url('tla/tlo-lot.webp') center/cover no-repeat;will-change:transform;pointer-events:none;}
@@ -225,13 +222,8 @@ img{user-select:none;-webkit-user-drag:none;}
 .ln-outro .lo-img{position:absolute;background:center/100% 100% no-repeat;box-shadow:0 0 40px rgba(0,0,0,.12);}
 .ln-outro.meta .lo-station,.ln-outro.meta .lo-rope{display:none;}
 .ln-outro.meta .lo-chair{top:0;}
-@keyframes lvPulse{0%,100%{scale:1}50%{scale:1.07}}
-.ch-lever{position:absolute;right:10px;bottom:4px;z-index:45;width:clamp(72px,11vw,120px);aspect-ratio:2/3;padding:0;border:0;background:none;cursor:pointer;transition:filter .3s;filter:drop-shadow(0 6px 6px rgba(40,30,20,.35));}
-.ch-lever::after{content:'';position:absolute;left:12%;right:12%;bottom:2%;height:9%;border-radius:50%;background:rgba(40,30,20,.25);filter:blur(4px);z-index:-1;}
 .ch-lever .lv-box{display:block;width:100%;height:100%;}
 .ch-lever img{width:100%;height:100%;object-fit:contain;transform-origin:50% 90%;rotate:-25deg;transition:rotate .35s cubic-bezier(.3,1.6,.5,1);}
-.ch-lever.locked{filter:grayscale(.55) brightness(.95) drop-shadow(0 6px 6px rgba(40,30,20,.3));}
-.ch-lever.ready{animation:lvPulse 1.2s ease-in-out infinite;filter:drop-shadow(0 0 10px rgba(255,214,90,.95)) drop-shadow(0 6px 6px rgba(40,30,20,.35));}
 .ch-lever.pulled img{rotate:28deg;}
 .ch-lever.sheet img{display:none;}
 .ch-lever.sheet .lv-box{background:url('ui/kolejka/dzwignia.webp') 0 0/200% 100% no-repeat;}
@@ -625,47 +617,6 @@ img{user-select:none;-webkit-user-drag:none;}
 .mg-pop.cd{font-size:clamp(2.6rem,10vh,5rem);color:var(--navy);}
 .mg-pop.good{color:#16a34a;}.mg-pop.ok{color:#2563eb;}.mg-pop.meh{color:#d97706;}.mg-pop.bad{color:#e11d48;font-size:clamp(0.95rem,3.4vw,1.3rem);}
 @keyframes mgPop{0%{opacity:0;transform:translate(-50%,-30%) scale(0.7);}20%{opacity:1;transform:translate(-50%,-50%) scale(1.1);}100%{opacity:0;transform:translate(-50%,-110%) scale(1);}}
-/* ping-pong */
-.pong-scene{background:linear-gradient(180deg,#fef3c7 0%,#fde68a 100%);}
-.pong-table{position:absolute;left:50%;top:16%;width:96%;height:70%;transform:translateX(-50%);background:linear-gradient(180deg,#3b82f6,#1d4ed8);clip-path:polygon(27% 0,73% 0,96% 100%,4% 100%);}
-.pong-table .mid{position:absolute;left:50%;top:0;bottom:0;width:3px;transform:translateX(-50%);background:rgba(255,255,255,0.7);}
-.pong-table .net{position:absolute;left:14%;right:14%;top:34%;height:10px;background:repeating-linear-gradient(90deg,rgba(255,255,255,0.95) 0 2px,rgba(255,255,255,0.35) 2px 6px);border-top:3px solid white;}
-.pong-opp{position:absolute;left:50%;top:1%;width:min(17vh,130px);height:min(17vh,130px);transform:translateX(-50%);z-index:3;}
-.pong-opp img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 4px rgba(0,0,0,0.2));}
-.pong-opp.hit img{animation:hop 0.45s ease-out;}
-/* paletka przeciwnika: trzyma ją w łapce z boku, przy serwie zamach do tyłu i uderzenie w stronę stołu */
-.pong-opp .opp-pad{position:absolute;right:-30%;top:18%;width:42%;height:66%;background:url('ui/paletka-pp.webp') center/contain no-repeat;transform-origin:50% 92%;transform:rotate(18deg);z-index:2;filter:drop-shadow(0 3px 4px rgba(0,0,0,0.25));}
-.pong-opp.hit .opp-pad{animation:oppSwing 0.55s ease-out;}
-@keyframes oppSwing{0%{transform:rotate(62deg) translateY(4%)}22%{transform:rotate(-38deg) scale(1.12)}45%{transform:rotate(-22deg)}100%{transform:rotate(18deg)}}
-.pong-opp.hit img{animation:oppLean 0.55s ease-out!important;}
-@keyframes oppLean{0%{transform:rotate(6deg) translateY(2%)}22%{transform:rotate(-8deg) translateY(-6%) scale(1.04)}60%{transform:rotate(-2deg)}100%{transform:none}}
-.pong-opp.missed img{animation:oppMiss 0.6s ease-out forwards;}
-@keyframes oppMiss{0%{transform:none;}40%{transform:translateX(18px) rotate(14deg);}100%{transform:translateX(10px) rotate(8deg);}}
-.pong-pad{position:absolute;left:50%;top:80%;width:min(16vh,120px);height:min(16vh,120px);transform:translate(-50%,-50%);z-index:5;}
-.pong-pad i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 40% 35%,#ff8a8a,#e11d48 70%);border:5px solid #9f1239;box-shadow:0 6px 14px rgba(0,0,0,0.25);opacity:0.92;}
-.pong-pad i::after{content:'';position:absolute;left:50%;top:92%;width:22%;height:55%;transform:translateX(-50%);background:linear-gradient(90deg,#b45309,#92400e);border-radius:8px;}
-.pong-pad.swing{animation:padSwing 0.35s ease-out;}
-@keyframes padSwing{0%{transform:translate(-50%,-50%) rotate(0);}40%{transform:translate(-50%,-62%) rotate(-18deg) scale(1.08);}100%{transform:translate(-50%,-50%) rotate(0);}}
-.pong-ring{position:absolute;left:50%;top:80%;width:min(16vh,120px);height:min(16vh,120px);border-radius:50%;border:5px solid #ff5fa2;transform:translate(-50%,-50%);opacity:0;z-index:6;pointer-events:none;}
-.pong-ball{position:absolute;left:50%;top:20%;width:30px;height:30px;border-radius:50%;transform:translate(-50%,-50%);z-index:8;color:white;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 6px rgba(0,0,0,0.25);text-shadow:0 1px 2px rgba(0,0,0,0.4);opacity:0;}
-.pong-shadow{position:absolute;height:10px;border-radius:50%;background:rgba(0,0,0,0.5);transform:translate(-50%,-50%);z-index:2;opacity:0;filter:blur(2px);}
-/* skakanka */
-.jump-scene{background:linear-gradient(180deg,#dbeafe 0%,#eef6ff 55%);}
-.jump-ground{position:absolute;left:0;right:0;top:86%;bottom:0;background:linear-gradient(180deg,#a3e08f,#6fc25e);}
-.jump-scene canvas.rope{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;}
-.jump-scene canvas.rope.back{z-index:2;}.jump-scene canvas.rope.front{z-index:6;}
-.jump-hold{position:absolute;top:86%;width:min(22vh,160px);height:min(22vh,160px);transform:translate(-50%,-100%);z-index:3;}
-.jump-hold.l{left:22%;}.jump-hold.r{left:78%;}
-@media (max-width:700px){.jump-hold{width:min(22vh,26vw);height:min(22vh,26vw);}.jump-hold.l{left:14%;}.jump-hold.r{left:86%;}.jump-scene .jump-kid{width:min(22vh,26vw);height:min(22vh,26vw);}}
-.jump-hold img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 4px rgba(0,0,0,0.18));}
-.jump-kid{position:absolute;left:50%;bottom:14%;width:min(23vh,168px);height:min(23vh,168px);transform:translate(-50%,0);z-index:4;}
-.jump-kid .jk-body,.jump-kid img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 5px 5px rgba(0,0,0,0.2));}
-.jump-kid .nl{width:32px;height:32px;font-size:1rem;}
-.jump-spot{position:absolute;left:50%;top:86%;width:min(30vh,220px);height:22px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(ellipse,rgba(255,213,74,0.95),rgba(255,213,74,0) 70%);z-index:1;opacity:0.15;}
-.jump-lives{position:absolute;right:70px;top:12px;font-size:1.4rem;z-index:30;color:#ef4444;text-shadow:0 2px 4px rgba(0,0,0,0.15);}
-.jump-lives .off{color:#cbd5e1;}
-.jump-lives.refill span{display:inline-block;animation:heartPop .6s ease-out;}
-@keyframes heartPop{0%{transform:scale(.4);}60%{transform:scale(1.5);}100%{transform:scale(1);}}
 /* paletka */
 .pad-queue{position:absolute;left:0;right:0;top:50px;display:flex;flex-wrap:nowrap;justify-content:center;align-items:flex-end;gap:12px;padding:0 70px;z-index:5;}
 .pq{display:flex;flex-direction:column-reverse;align-items:center;background:rgba(255,255,255,0.88);border-radius:22px;padding:6px;transition:transform 0.25s,opacity 0.25s;}
@@ -674,7 +625,6 @@ img{user-select:none;-webkit-user-drag:none;}
 .pq .pqi img{width:100%;height:100%;object-fit:contain;}
 .pq .nl{width:28px;height:28px;font-size:0.95rem;}
 .pq.now{transform:scale(1.25);transform-origin:50% 0;box-shadow:0 0 0 5px #ffd54a,0 10px 22px rgba(0,0,0,0.16);margin:0 16px;}
-.pq.done{opacity:0.35;transform:scale(0.85);}
 /* boisko: ściana po lewej, paletka (pionowo, z boku) po prawej, piłeczka lata na boki */
 .pad-floor{position:absolute;left:0;right:0;top:84%;bottom:0;background:linear-gradient(180deg,rgba(255,255,255,0.55),rgba(255,255,255,0.2));border-top:3px solid rgba(255,255,255,0.8);}
 .pad-reel{position:absolute;left:3%;top:64%;width:min(22vh,150px);height:min(22vh,150px);transform:translateY(-50%);z-index:3;}
@@ -744,12 +694,6 @@ h1.logo img{height:clamp(34px,6vw,54px);width:auto;display:block;filter:drop-sha
 @keyframes kfPop{0%{opacity:0;transform:translate(-50%,-50%) scale(0.3) rotate(-10deg);}25%{opacity:1;transform:translate(-50%,-50%) scale(1.05) rotate(0);}100%{opacity:0;transform:translate(-50%,-40%) scale(1.2) rotate(6deg);}}
 
 /* ══ elementy 3D, część 2: ping-pong, paletka, skakanka, mapa ══ */
-.pong-table{clip-path:none!important;background:none!important;left:50%;transform:translateX(-50%);width:min(92%,1200px);}
-.pong-table img{width:100%;height:100%;display:block;filter:drop-shadow(0 10px 14px rgba(0,0,0,0.18));}
-.pong-table .net,.pong-table .mid{display:none;}
-.pong-pad i{background:url('ui/paletka-pp.webp') center/contain no-repeat!important;border:none!important;border-radius:0!important;box-shadow:none!important;inset:-14% -4% -6%!important;opacity:1!important;filter:drop-shadow(0 6px 8px rgba(0,0,0,0.25));}
-.pong-pad i::after{display:none!important;}
-.pong-ball{box-shadow:0 3px 6px rgba(0,0,0,0.2)!important;}
 .pad-ball{background:url('ui/pileczka.webp') center/contain no-repeat!important;box-shadow:none!important;filter:drop-shadow(0 5px 6px rgba(0,0,0,0.22));}
 .pad-racket{width:auto!important;aspect-ratio:49/400;height:min(34vh,240px)!important;}
 .pad-racket i{background:url('ui/paletka-bok.webp') center/contain no-repeat!important;border-radius:0!important;box-shadow:none!important;filter:drop-shadow(6px 6px 8px rgba(0,0,0,0.2));}
@@ -762,7 +706,6 @@ h1.logo img{height:clamp(34px,6vw,54px);width:auto;display:block;filter:drop-sha
 .pad-reel .reel-arm.pull{animation:leverPull 0.75s cubic-bezier(.3,.7,.4,1);}
 @keyframes leverPull{0%{transform:none;}30%{transform:scaleY(-0.8) rotate(4deg);}50%{transform:scaleY(-0.8) rotate(4deg);}80%{transform:scaleY(1.06);}100%{transform:none;}}
 .pad-reel .reel-card{height:100%;}
-.rope-h{position:absolute;left:0;top:0;width:min(13vh,92px);z-index:5;pointer-events:none;filter:drop-shadow(0 3px 3px rgba(0,0,0,0.2));}
 .mnode.locked .mc{background:url('ui/kamien.webp') center/contain no-repeat!important;border:none!important;box-shadow:none!important;}
 .mnode.locked .mc img.lk{width:46%;height:46%;}
 .code-in{display:flex;gap:6px;align-items:center;}.code-in input{width:110px;padding:7px 10px;border:2px solid var(--line);border-radius:12px;font:inherit;font-weight:700;}
@@ -1010,6 +953,7 @@ h1.logo img{height:clamp(34px,6vw,54px);width:auto;display:block;filter:drop-sha
 @keyframes knW{50%{transform:translateX(-50%) rotate(-10deg) scale(0.95)}}
 
 </style>
+<link rel="stylesheet" href="zabawy.css?v=202612240900">
 </head>
 <body>
 
@@ -1068,7 +1012,9 @@ h1.logo img{height:clamp(34px,6vw,54px);width:auto;display:block;filter:drop-sha
 <script src="lab-c86f15a9fc12f45d/dzwiek.js?v=202612212230"></script>
 <script src="lab-c86f15a9fc12f45d/harmonia.js?v=202612220000"></script>
 <script src="lab-c86f15a9fc12f45d/gra.js?v=202612221830"></script>
-<script src="lab-c86f15a9fc12f45d/minigry.js?v=202612222100"></script>
-<script src="lab-c86f15a9fc12f45d/lab.js?v=202612240100"></script>
+<script src="lab-c86f15a9fc12f45d/minigry.js?v=202612240900"></script>
+<script src="js/shadery.js?v=202612240900"></script>
+<script src="js/zabawy.js?v=202612240900"></script>
+<script src="lab-c86f15a9fc12f45d/lab.js?v=202612240900"></script>
 </body>
 </html>
