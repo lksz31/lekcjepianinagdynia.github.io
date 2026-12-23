@@ -5201,7 +5201,7 @@ function animate(now){
   if(!inCutscene) updateCamera();
   updateLurkers();
   updateOccludingObjects();
-  renderer.render(scene, camera);
+  if(window.JungleFX) JungleFX.render(renderer, scene, camera, now); else renderer.render(scene, camera);   /* 12 shaderów (vendor/utils/jungle-fx.js) */
 }
 
 function initScene(){
@@ -5549,6 +5549,7 @@ if(AMBIENT_PREVIEW){
 }
 </script>
 <script src="/index/gry/zagrajkowo/vendor/three.min.js"></script>
+<script src="/index/gry/zagrajkowo/vendor/utils/jungle-fx.js?v=1"></script>
 <script type="module">
 import { GLTFLoader } from '/index/gry/zagrajkowo/vendor/loaders/GLTFLoader.js';
 window.GLTFLoader = GLTFLoader;
