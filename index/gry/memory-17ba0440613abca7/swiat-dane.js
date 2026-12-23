@@ -1,17 +1,4 @@
-/* Dane otwartego świata: słowo → [obrazek, okolica]. Słowa bez obrazka uczą mieszkańcy. */
-window.SWIAT_OBIEKTY=(()=>{
-const t=`
-rynek|el desayuno 🍳|la cuchara 🥄|el tenedor 🍴|el cuchillo 🔪|el queso 🧀|el bocadillo 🥪|el abrelatas 🥫|la tarjeta 💳|el sueldo 💵|la sobremesa ☕|el soborno ✉️|el presupuesto 🧮|la apuesta 🎲|la resaca 🍻|la enjundia 🍲|el paniaguado 🍞|el batiburrillo 🥗
-wies|la ventana 🪟|la silla 🪑|el gato 🐈|el cumpleaños 🎂|la escuela 🏫|el bolígrafo 🖊️|el baño 🛁|el coche 🚗|el rascacielos 🏢|el ordenador 💻|la boda 💒|el billete 🎫|el bolsillo 👖|el enchufe 🔌|el despertador ⏰|el rompecabezas 🧩|el bombero 🚒|el ladrillo 🧱|mudarse 📦|el altavoz 🔊|la bombilla 💡|el ajedrez ♟️|la basura 🗑️|el compromiso 🤝|el rechazo 🛑|el barrio 🏘️|el ensayo 🎻|el esbozo ✏️|el chantaje ☎️|el estribillo 🎤|el inquilino 🔑|el embotellamiento 🚦|fingir 🎭|el aguafiestas 🎈|tergiversar 📰|el umbral 🚪|hogareño 🛋️|el desenlace 🎬|la prosapia 🛡️|procrastinar 📅|el galimatías 🧶|acérrimo 📣|inexorable ⏳
-farma|el perro 🐕|la leche 🥛|la manzana 🍎|la verdura 🥦|el aceite 🫒|la sandía 🍉|la naranja 🍊|el desarrollo 🌱|la herramienta 🛠️|la zanahoria 🥕|la cosecha 🌾|terco 🐐|el sinsabor 🍋|despotricar 🐎|pírrico 🐘
-las|la llave 🗝️|el ojo 👁️|la mochila 🎒|enamorarse 💘|el orgullo 🦚|la esperanza 🕯️|averiguar 🔍|la pesadilla 👻|la trampa 🪤|la telaraña 🕸️|el atajo 🥾|desapercibido 🦎|la perspicacia 🦉|el correveidile 🦜|siniestro 🦇|pusilánime 🐇|la entelequia 🦄|el ápice 🐞|el busilis ❓
-gory|el invierno ☃️|la cabeza 🗿|la lluvia 🌧️|la nevera 🧊|el paracaídas 🪂|la izquierda ⬅️|el éxito 🏆|rendirse 🏳️|ojalá 🌠|la hazaña 🧗|el hallazgo 🏺|el entorno 🏞️|el aguacero ⛈️|el escalofrío 🥶|la víspera 🎄|socavar ⛏️|sobrecogedor ⚡|el rencor 🌵|la hecatombe 🌋|el escrúpulo 💍|draconiano 🐉|aquilatar 💎|amilanarse 🦅|inefable 🌈|la quimera 🐲|el ostracismo ⚱️
-plaza|el paraguas ☂️|la playa 🏖️|el pescado 🐟|la maleta 🧳|el aeropuerto 🛫|amanecer 🌅|la tregua 🕊️|ahogarse 🛟|los altibajos 🎢|hacer hincapié 👣|zarpar ⛵|el vaivén 🌊|la zozobra 🚣|efímero 🫧|pertinaz ☔`;
-const o={};
-for(const l of t.trim().split('\n')){const [okolica,...w]=l.split('|');for(const x of w){const i=x.lastIndexOf(' ');o[x.slice(0,i)]=[x.slice(i+1),okolica]}}
-return o;
-})();
-window.SWIAT_OKOLICE={rynek:'na rynku w wiosce',wies:'w wiosce',farma:'na farmie, na wschodzie',las:'w lesie, na zachodzie',gory:'w górach, na północy',plaza:'na plaży, na południu'};
+/* Dane otwartego świata. Rzeczy i miejsca, w których stoją, są w sceny-dane.js; pozostałych słów uczą mieszkańcy. */
 /* mieszkańcy: id, obrazek, imię, okolica, x, y */
 window.SWIAT_NPC=[
  ['rosa','👵','Abuela Rosa','wies',48,38],
@@ -48,8 +35,8 @@ window.SWIAT_SQ={
 window.SWIAT_ZWIERZETA={jelen:['el ciervo','jeleń',1.75],sarna:['el corzo','sarna',1.3],los:['el alce','łoś',1.85],lis:['el zorro','lis',.95],krolik:['el conejo','królik',.8],krowa:['la vaca','krowa',1.45],owca:['la oveja','owca',1.1],koza:['la cabra','koza',1.1],ges:['el ganso','gęś',1.05]};
 /* budowa domu: od ilu słów, po hiszpańsku, po polsku */
 window.SWIAT_DOM=[[0,'la tierra','wypielona ziemia'],[3,'el hoyo','dziura'],[6,'el hoyo grande','większa dziura'],[10,'las tuberías','rury'],[15,'el cemento','cement'],[20,'los ladrillos','niskie ściany'],[26,'las paredes','wysokie ściany'],[32,'las ventanas y la puerta','okna i drzwi'],[38,'el tejado','dach'],[45,'la fachada','elewacja']];
-/* meble: od ilu słów, po hiszpańsku, po polsku, pole w domu */
-window.SWIAT_MEBLE=[[50,'la alfombra','dywan',3,2],[55,'la cama','łóżko',1,1],[60,'la cocina','kuchenka',2,1],[65,'la mesa','stół',5,2],[70,'el sofá','kanapa',5,1],[75,'la estantería','regał',3,1],[80,'la planta','roślina',1,3],[85,'el piano','pianino',4,1]];
+/* meble, które stoją w domu od razu po wybudowaniu: od ilu słów, po hiszpańsku, po polsku, pole w domu */
+window.SWIAT_MEBLE=[[45,'la alfombra','dywan',3,2],[45,'la cama','łóżko',1,1],[45,'la cocina','kuchenka',2,1],[45,'la mesa','stół',5,2],[45,'el sofá','kanapa',5,1],[45,'la estantería','regał',3,1],[45,'la planta','roślina',1,3],[45,'el piano','pianino',4,1]];
 /* sklep z meblami: po hiszpańsku, po polsku, cena w monetach */
 window.SWIAT_SKLEP=[['la silla','krzesło',8],['la lámpara','lampa',10],['la planta','roślina',10],['la alfombra','dywan',12],['el escritorio','biurko',16],['la mesa','stół',16],['la cama','łóżko',18],['la nevera','lodówka',18],['la cocina','kuchenka',20],['el armario','szafa',20],['la estantería','regał',20],['el sofá','kanapa',22],['el televisor','telewizor',26],['la bañera','wanna',28],['el acuario','akwarium',32],['la chimenea','kominek',36],['el piano','pianino',45]];
 /* kto wynajmie dom i czego w nim potrzebuje */
