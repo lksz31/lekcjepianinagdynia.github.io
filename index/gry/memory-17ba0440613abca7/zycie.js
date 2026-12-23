@@ -156,8 +156,8 @@ const lista=d=>d.nr===api.ja()?(P()&&P().dom?P().ogrod.map((g,i)=>g?[i,ROSLINY.f
 const budowle=d=>d.nr===api.ja()?P()&&P().roz||[]:api.inny(d.nr)&&api.inny(d.nr).roz||[];
 const wyglad=()=>({ogr:lista({nr:api.ja()})||[],roz:P().roz});
 const dobryOgrod=a=>Array.isArray(a)?a.slice(0,GRZ).filter(q=>Array.isArray(q)&&q.every(Number.isInteger)&&q[0]>=0&&q[0]<GRZ&&ROSLINY[q[1]]&&q[2]>=0&&q[2]<4):[],dobreRoz=a=>Array.isArray(a)?ROZB.map(r=>r[0]).filter(x=>a.includes(x)):[];
-function roslina(g,nr,et,T,t,f){ // podstawa w punkcie 0,0; jedno pole ma T
-  const wiatr=Math.sin(t/900+f)*.05;g.save();g.rotate(wiatr);g.lineCap='round';
+function roslina(g,nr,et,T,t,f,gnie){ // podstawa w punkcie 0,0; jedno pole ma T
+  const wiatr=gnie===undefined?Math.sin(t/900+f)*.05:gnie*.16;g.save();g.rotate(wiatr);g.lineCap='round';
   const listek=(x,y,s,k,a)=>{g.save();g.translate(x*T,y*T);g.rotate(a);g.fillStyle=k;g.beginPath();g.ellipse(s*T*.5,0,s*T*.5,s*T*.24,0,0,7);g.fill();g.restore()};
   if(et===0){g.fillStyle='#7a4e33';g.beginPath();g.ellipse(0,-T*.06,T*.17,T*.09,0,0,7);g.fill();g.fillStyle='#f0e0b0';for(const a of [-.07,.06])g.fillRect(a*T,-T*.12,T*.05,T*.035)}
   else{const h=et===1?.26:et===2?.46:.42;g.strokeStyle='#4f8a3a';g.lineWidth=T*.06;g.beginPath();g.moveTo(0,0);g.lineTo(0,-h*T);g.stroke();
@@ -172,7 +172,7 @@ function czesci(d,t){
     ctx.fillStyle='#3a201466';for(const i of m){ctx.beginPath();ctx.roundRect((X+i%4+.05)*T,(Y+(i/4|0)+.05)*T,T*.9,T*.92,T*.16);ctx.fill()}}});
   const plot=(x,y,dl)=>q.push({y:Y+y,rys:()=>api.wstaw(api.zrob('plot'+dl,dl,.9,g=>{for(const a of [.32,.58])rr(g,0,a,dl,.12,.05,'#c98f5c');for(let i=0;i<=dl;i++)rr(g,Math.min(dl-.14,Math.max(0,i-.07)),.12,.14,.76,.06,'#a8713f')}),(X+x)*T,(Y+y-.85)*T,true)});
   plot(-.5,-.35,5);plot(-.5,5.75,2);plot(2.5,5.75,2);
-  for(const [i,nr,et] of l)q.push({y:Y+(i/4|0)+.86,rys(){ctx.save();ctx.translate((X+i%4+.5)*T,(Y+(i/4|0)+.84)*T);roslina(ctx,nr,et,T,t,i);ctx.restore()}});
+  for(const [i,nr,et] of l)q.push({y:Y+(i/4|0)+.86,rys(){ctx.save();ctx.translate((X+i%4+.5)*T,(Y+(i/4|0)+.84)*T);roslina(ctx,nr,et,T,t,i,api.powiew(X+i%4,Y+(i/4|0),t));ctx.restore()}});
   q.push({y:Y+5.25,rys(){api.wstaw(api.zrob('skrz',1.2,1.2,g=>{g.translate(.6,1.1);rr(g,-.5,-.62,1,.62,.08,'#a8713f');for(let i=0;i<4;i++)rr(g,-.46+i*.235,-.58,.21,.54,.03,i%2?'#c98f5c':'#bd8450');rr(g,-.56,-.8,1.12,.24,.08,'#dca876');rr(g,-.16,-.46,.32,.26,.05,'#fff6e0');g.fillStyle='#e8604f';g.beginPath();g.arc(0,-.33,.08,0,7);g.fill()}),(X+.7-.6)*T,(Y+5.25-1.1)*T,true)}});
   if(b.includes('studnia'))q.push({y:Y+5.3,rys(){api.wstaw(api.zrob('stud',1.6,1.9,g=>{g.translate(.8,1.75);rr(g,-.55,-.62,1.1,.62,.2,'#8f8a84');for(let j=0;j<2;j++)for(let i=0;i<4;i++)rr(g,-.5+i*.26-(j?.08:0),-.56+j*.27,.23,.23,.06,(i+j)%2?'#bdb8b1':'#cfcac3');g.fillStyle='#3f93c9';g.beginPath();g.ellipse(0,-.62,.46,.14,0,0,7);g.fill();for(const a of [-.5,.4])rr(g,a,-1.4,.1,.85,.03,'#a8713f');g.fillStyle='#c4412d';g.beginPath();g.moveTo(-.72,-1.32);g.lineTo(0,-1.72);g.lineTo(.72,-1.32);g.fill()}),(X+3.2-.8)*T,(Y+5.3-1.75)*T,true)}});
   if(b.includes('szklarnia'))q.push({y:Y+4.3,rys(){ctx.save();const x=(X-.25)*T,y=(Y-1.5)*T,w=4.5*T,h=5.75*T;ctx.fillStyle='#dff6ff38';ctx.strokeStyle='#fffffff0';ctx.lineWidth=T*.09;ctx.beginPath();ctx.moveTo(x,y+h);ctx.lineTo(x,y+T*1.4);ctx.quadraticCurveTo(x+w/2,y-T*.9,x+w,y+T*1.4);ctx.lineTo(x+w,y+h);ctx.closePath();ctx.fill();ctx.stroke();ctx.lineWidth=T*.045;ctx.beginPath();for(const a of [.25,.5,.75]){ctx.moveTo(x+w*a,y+h);ctx.lineTo(x+w*a,y+T*(a===.5?.26:.55))}ctx.moveTo(x,y+T*1.4);ctx.lineTo(x+w,y+T*1.4);ctx.moveTo(x,y+T*3.4);ctx.lineTo(x+w,y+T*3.4);ctx.stroke();ctx.restore()}});
@@ -194,7 +194,7 @@ function kopalnia(){
   const p=P(),k=karta(el('h2','','La mina, czyli kopalnia'),el('p','','Rozbijaj skały kilofem, zbieraj kruszce i przeganiaj drobne potworki mieczem. Zejście niżej kryje się pod jedną ze skał. Znalezione rzeczy zostają Twoje, nawet gdy zabraknie serc.')),r=el('div','swWybor'),od=[...new Set([1,6,11,16].filter(x=>x<=p.kop.pietro))];
   od.reverse().forEach((x,i)=>r.append(guzik(`⛏️ Schodzę na piętro ${x}: ${BIOMY[biom(x)][0]}`,i?'drugi ciemnyD':'glowny',()=>podziemia(x))));
   r.append(guzik('⚒️ Ulepszam narzędzia','drugi ciemnyD',()=>warsztat(kopalnia)),guzik('🪙 Sprzedaję znaleziska','drugi ciemnyD',()=>targ(kopalnia)));
-  if(api.bezPotworow())k.append(el('p','swOpis2','Potwory są wyłączone w ustawieniach, więc w kopalni też jest spokojnie.'));k.append(r,guzik('Nie teraz','tekstowy ciemny',zamknijOkno));okno(k);
+  if(api.bezPotworow())k.append(el('p','swOpis2','Potworki są wyłączone w ustawieniach, więc w kopalni jest spokojnie.'));k.append(r,guzik('Nie teraz','tekstowy ciemny',zamknijOkno));okno(k);
 }
 function warsztat(wroc){
   const p=P(),k=karta(el('h2','',`Narzędzia · 🪙 ${p.monety}`));k.classList.add('szeroka');
@@ -382,7 +382,7 @@ function klatka(v,t){
     [v.y,()=>rysGracz(g,v,T,t)],...api.towarzysze().filter(q=>!v.pokoj&&q.kop.p===v.p).map(q=>[q.kop.y,()=>{g.globalAlpha=.85;gracz(g,q.kop.x*T,q.kop.y*T,T,q.nr,t,false,q.kop.x<(q.kop.px??q.kop.x));g.globalAlpha=1;tabl(g,q.kop.x*T,(q.kop.y+.32)*T,api.nick(q.nr),1)}])];
   co.sort((a,b)=>a[0]-b[0]).forEach(q=>q[1]());
   v.czastki=v.czastki.filter(c=>{c.c+=dt;c.x+=c.vx*dt;c.y+=c.vy*dt;c.vy+=9*dt;g.globalAlpha=Math.max(0,1-c.c/.6);g.fillStyle=c.k;g.fillRect(c.x*T-3,c.y*T-3,6,6);g.globalAlpha=1;return c.c<.6});
-  if(!v.pokoj)mrok(g,v,kx,ky,t);
+  if(!v.pokoj){mrok(g,v,kx,ky,t);poswiata(g,v,kx,ky,t)}
   const n=v.stop?null:najblizszy(v),et=n?NAZWY[n.t]:'⛏️ Uderz';if(v.akc.textContent!==et)v.akc.textContent=et;v.akc.hidden=!!v.pokoj&&!n;
   if(n&&n.o.n)tabl(g,n.x*T,(n.y+.75)*T,n.o.n);
   v.napisy=v.napisy.filter(q=>{q.c+=dt;tabl(g,q.x*T,(q.y-Math.max(0,q.c)*.45)*T,q.t);return q.c<1.7});
@@ -399,6 +399,23 @@ function mrok(g,v,kx,ky,t){
   const s=.5;cien=cien||document.createElement('canvas');const w=Math.ceil(v.w*s),h=Math.ceil(v.hh*s);if(cien.width!==w||cien.height!==h){cien.width=w;cien.height=h}const c=cien.getContext('2d');c.globalCompositeOperation='source-over';c.clearRect(0,0,w,h);c.fillStyle='rgba(10,8,26,.62)';c.fillRect(0,0,w,h);c.globalCompositeOperation='destination-out';
   const sw=(x,y,r)=>{const X=(x*v.T-kx)*s,Y=(y*v.T-ky)*s,R=r*v.T*s,q=c.createRadialGradient(X,Y,0,X,Y,R);q.addColorStop(0,'#000');q.addColorStop(.45,'#000c');q.addColorStop(1,'#0000');c.fillStyle=q;c.fillRect(X-R,Y-R,R*2,R*2)};
   sw(v.x,v.y-.4,5.2+Math.sin(t/300)*.08);sw(v.wyj[0]+.5,v.wyj[1],2.6);for(const k of v.krysz)sw(k.x+.5,k.y+.4,2.2);if(v.zej)sw(v.zej[0]+.5,v.zej[1]+.5,2);for(const q of v.skaly.values())if(q.blysk)sw(q.x+.5,q.y+.4,1.6);g.drawImage(cien,kx,ky,v.w,v.hh);
+}
+/* połysk kruszców i drżące powietrze (swiatlo.js); im głębiej, tym goręcej */
+let glebia;const barwa=new Map();
+function kolorR(co){ // średni kolor rysunku kruszcu
+  if(barwa.has(co))return barwa.get(co);const e=RZECZ[co].e;let r=[1,.9,.6];
+  if(e[0]==='#')r=[1,3,5].map(i=>parseInt(e.slice(i,i+2),16)/255);
+  else{const c=obrazek(e,40),d=c.getContext('2d').getImageData(0,0,c.width,c.height).data,q=[0,0,0,1];for(let i=0;i<d.length;i+=16)if(d[i+3]>200){for(let j=0;j<3;j++)q[j]+=d[i+j];q[3]++}r=q.slice(0,3).map(x=>x/q[3]/255)}
+  const m=Math.max(...r,.01);r=r.map(x=>Math.pow(x/m,1.6));barwa.set(co,r);return r;
+}
+function poswiata(g,v,kx,ky,t){
+  if(!api.efekty())return;if(glebia===undefined)glebia=window.stworzSwiatlo('kopalnia');if(!glebia)return;
+  const T=v.T,wid=(x,y)=>x*T>kx-T&&x*T<kx+v.w+T&&y*T>ky-T&&y*T<ky+v.hh+T,b=[];
+  for(const k of v.krysz)if(wid(k.x,k.y))b.push({x:k.x+.5,y:k.y+.45,r:k.f/9,m:1,k:[.72,.5,1]});
+  for(const s of v.skaly.values())if(s.co!=='la piedra'&&wid(s.x,s.y))b.push({x:s.x+.5,y:s.y+.5,r:s.f/9,m:.8,k:kolorR(s.co),o:odl(s.x,s.y,v.x,v.y)});
+  b.sort((a,c)=>(a.o||0)-(c.o||0));glebia.skala=api.ostrosc();
+  const w=glebia.glebia({plotno:v.c,T,dpr:v.d,kam:[kx/T,ky/T],czas:api.spokojnie()?0:t/1000%3600,zar:Math.max(0,Math.min(1,(v.p-5)/12)),blaski:b});
+  if(w){g.save();g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.drawImage(w,0,0,v.c.width,v.c.height);g.restore()}
 }
 const KL={ArrowLeft:'l',ArrowRight:'r',ArrowUp:'u',ArrowDown:'d',a:'l',d:'r',w:'u',s:'d'};
 addEventListener('keydown',e=>{

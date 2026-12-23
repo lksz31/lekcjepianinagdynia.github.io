@@ -782,7 +782,7 @@ const Siec=(function(){
       else if(d.t==='koniec'){wyjdz();blad('Osoba, która założyła pokój, zakończyła grę.')}
     }
   }
-  const DO_WSZYSTKICH=['ja','poz','moc','walka','najem'];
+  const DO_WSZYSTKICH=['ja','poz','moc','najem'];
   // co 3 s: znak życia, a gdy coś padło (uśpiony telefon, zmiana sieci) – łączenie od nowa
   function pilnuj(){
     if(!rola||rola==='solo')return;
