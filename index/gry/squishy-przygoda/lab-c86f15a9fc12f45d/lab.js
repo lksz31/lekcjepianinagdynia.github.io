@@ -442,7 +442,7 @@ const SqLab = (() => {
     g.L = { W, H, S, a, gy, post: [rx + 1.12 * a, gy - 0.04 * a], table: [qx, gy], tw: 1.5 * a };
     g.P = {
       K0: [cx, fy, S], K1: [cx - 0.76 * S, fy - 0.16 * S, 0.68 * S], K2: [cx + (tall ? 0.86 : 0.98) * S, fy - 0.2 * S, 0.66 * S],
-      RT: [rx - 1.1 * a, gy, a], RJ: [rx + 0.05 * a, gy + 0.03 * a, 0.95 * a], PL: [qx - 1.08 * a, gy + 0.02 * a, a], PR: [qx + 1.08 * a, gy + 0.02 * a, a],
+      RT: [rx - 1.1 * a, gy, a], RJ: [rx + 0.05 * a, gy + 0.03 * a, 0.95 * a], PL: [qx - (g.slots.includes('PR') ? 1.08 : 0.2) * a, gy + 0.02 * a, a], PR: [qx + 1.08 * a, gy + 0.02 * a, a],
     };
     px($('#dlRug'), { left: cx + 0.06 * S, top: fy - 0.09 * S, width: 2.3 * S, height: 0.5 * S });
     px($('#dlStage'), { left: cx - S / 2, top: fy - S, width: S, height: S }); $('#dlStage').style.setProperty('--u', (S / 300).toFixed(3));
@@ -482,6 +482,7 @@ const SqLab = (() => {
   }
   function dlFist(o, side) { const f = DL_FIST[o.n], w = o.s * f[0]; return [o.x + side * (f[1] - 0.5) * w, o.y - o.s * (1 - f[2])]; }
   function dlRopeDraw(g, dt) {
+    if (!g.slots.includes('RT')) return;
     const R = g.rope, a = g.L.a, T = dlAt(g, 'RT'), J = dlAt(g, 'RJ'), cv = $('#dlRope'), c = cv.getContext('2d'), P1 = [g.L.post[0] - 0.09 * a, g.L.post[1] - 0.5 * a], gy = g.L.gy + 0.03 * a, TAU = Math.PI * 2, per = 1.15;
     if (T) R.phi += TAU * dt / per; else R.phi = 0;                                         // nie ma kto kręcić: skakanka leży
     const u = (R.phi / TAU) % 1, near = Math.min(u, 1 - u) * per; R.lift = T && J && R.phi > 3 && near < 0.27 ? Math.cos(near / 0.27 * Math.PI / 2) * 0.24 * a : 0;
@@ -493,12 +494,15 @@ const SqLab = (() => {
     const w = Math.max(2.6, 0.045 * a); line('#c9584a', w, w * 0.2); line('#f28272', w * 0.8, 0); line('rgba(255,215,205,.8)', w * 0.25, -w * 0.18);
   }
   function dlPong(g, dt) {
-    const p = g.pong, a = g.L.a, A = dlAt(g, 'PL'), B = dlAt(g, 'PR'), ball = $('#dlBall'), top = g.L.gy - 0.52 * a, now = G.t;
+    if (!g.slots.includes('PL')) { $('#dlP1').style.display = $('#dlP2').style.display = 'none'; return; }
+    const p = g.pong, a = g.L.a, A = dlAt(g, 'PL'), B = dlAt(g, 'PR'), ball = $('#dlBall'), top = g.L.gy - 0.52 * a, now = G.t, solo = !g.slots.includes('PR');
     [['PL', A, 1, '#dlP1'], ['PR', B, -1, '#dlP2']].forEach(([k, o, side, id]) => {              // paletki w łapkach
       const e = $(id); e.style.display = o ? '' : 'none'; if (!o) return; const f = dlFist(o, side), sw = Math.max(0, 1 - (now - (p['h' + k] || -9)) / 0.32);
-      e.style.width = (0.3 * a) + 'px'; e.style.height = (0.47 * a) + 'px'; e.style.zIndex = Math.round(o.y) + 1; e.style.transform = 'translate(' + (f[0] - 0.15 * a).toFixed(1) + 'px,' + (f[1] - 0.42 * a).toFixed(1) + 'px) rotate(' + (side * (14 + 38 * Math.sin(sw * Math.PI))).toFixed(1) + 'deg)'; });
+      e.style.width = (0.3 * a) + 'px'; e.style.height = (0.47 * a) + 'px'; e.style.zIndex = Math.round(o.y) + 1; e.style.transform = 'translate(' + (f[0] - 0.15 * a).toFixed(1) + 'px,' + (f[1] - 0.42 * a).toFixed(1) + 'px) rotate(' + (solo ? 80 - 9 * Math.sin(sw * Math.PI) : side * (14 + 38 * Math.sin(sw * Math.PI))).toFixed(1) + 'deg)'; });
     const r = 0.075 * a; let x, y;
-    if (!A || !B) { x = g.L.table[0] + 0.25 * a; y = top - r; p.t = 0; p.dir = A ? 1 : -1; p.on = false; }                                // brakuje gracza: piłeczka czeka na stole
+    if (solo) {                                                                                 // gra sam: odbija piłeczkę na paletce
+      if (A) { p.t += dt / 0.78; if (p.t >= 1) { p.t -= 1; p.hPL = now; } const f = dlFist(A, 1); x = f[0] + 0.27 * a; y = f[1] - 0.09 * a - r - 0.62 * a * 4 * p.t * (1 - p.t); } else { x = g.P.PL[0] + 0.3 * a; y = g.L.gy - r; p.t = 0; }
+    } else if (!A || !B) { x = g.L.table[0] + 0.25 * a; y = top - r; p.t = 0; p.dir = A ? 1 : -1; p.on = false; }                                // brakuje gracza: piłeczka czeka na stole
     else { if (!p.on) { p.on = true; p.t = 0; p['h' + (p.dir > 0 ? 'PL' : 'PR')] = now; } p.t += dt / 0.72;
       if (p.t >= 1) { p.t -= 1; p.dir = -p.dir; p['h' + (p.dir > 0 ? 'PL' : 'PR')] = now; }
       const xa = g.L.table[0] - p.dir * 0.62 * a, xb = -xa + 2 * g.L.table[0], u = p.t, k = 0.66, y0 = g.L.gy - 0.66 * a; x = xa + (xb - xa) * u;
@@ -514,8 +518,11 @@ const SqLab = (() => {
       Object.assign(G, { kind: 'dlugie', seq, pos: 0, ok: 0, hold: null, lock: true, act: {}, pong: { t: 0, dir: 1 }, rope: null });
       ORD.split('').forEach(k => ['dmucha', 'guma', 'kreci'].forEach(p => { const im = new Image(); im.src = poseImg(k, p); }));
       // w kółeczku stoją ci, którzy umieją zagrać (nutki poziomu); jedno z nich na razie się bawi, żeby było się z kim zamieniać
-      const can = shuffle(G.notes), rest = shuffle(ORD.split('').filter(n => !can.includes(n))), inC = Math.min(3, can.length - 1), circle = can.slice(0, inC).concat(rest.splice(0, 3 - inC)), play = shuffle(can.slice(inC).concat(rest));
-      ['K0', 'K1', 'K2'].concat(DL_PLAY).forEach((at, i) => { const n = i < 3 ? circle[i] : play[i - 3]; if (!n) return;
+      const cast = s.lab ? ORD.split('') : G.notes.slice(), can = shuffle(G.notes), rest = shuffle(cast.filter(n => !can.includes(n))), inC = Math.min(3, can.length - 1), circle = can.slice(0, inC).concat(rest.splice(0, 3 - inC)), play = shuffle(can.slice(inC).concat(rest));
+      // im więcej zwierzątek, tym więcej zabaw: jedno odbija piłeczkę samo, dwa grają w ping-ponga albo skaczą na skakance, cztery robią jedno i drugie
+      G.slots = play.length > 3 ? DL_PLAY : play.length === 3 ? ['RT', 'RJ', 'PL'] : play.length === 2 ? pick([['RT', 'RJ'], ['PL', 'PR']]) : ['PL'];
+      [['#dlRope', 'RT'], ['#dlPost', 'RT'], ['#dlTab', 'PR'], ['#dlBall', 'PL']].forEach(([q, at]) => { $(q).style.display = G.slots.includes(at) ? '' : 'none'; });
+      circle.concat(play).forEach((n, i) => { const at = i < circle.length ? 'K' + i : G.slots[i - circle.length]; if (!at) return;
         const el = document.createElement('div'); el.className = 'dl-act'; el.innerHTML = '<i class="sh"></i><div class="bd"><img alt="' + n + '" draggable="false"></div><b style="background:' + color(n) + '">' + n + '</b>'; $('#dlW').appendChild(el);
         const o = G.act[n] = { n, el, body: el.querySelector('.bd'), img: el.querySelector('img'), sh: el.querySelector('.sh'), at, dir: 'R', ph: i * 1.3, since: i, hop: 0 }; dlPose(o, DL_ROLE[at][0], DL_ROLE[at][1]); });
       if (!s.cont) DL_KEEP = [];                          // „Graj dalej” zostawia zebrane balony

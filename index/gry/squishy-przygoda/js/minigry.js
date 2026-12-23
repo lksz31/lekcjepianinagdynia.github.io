@@ -30,9 +30,14 @@ const MG = (() => {
     rafId = requestAnimationFrame(f);
   }
 
+  /* gry z osobnych plików rejestrują się tutaj: MG.add('kind', 'gra', { start, press }) */
+  const EXT = {}, EXT_KIND = {};
+  api.add = (kind, game, impl) => { if (!api.kinds.includes(kind)) api.kinds.push(kind); EXT[game] = impl; EXT_KIND[kind] = impl; };
+  api.tools = { loop: s => loop(s), el, img, geo, popText, prog, qa };
   api.start = s => {
     G.t = 0; G.last = 0;
-    if (s.boss) startFinale(s);
+    if (s.game && EXT[s.game]) EXT[s.game].start(s, api.tools);
+    else if (s.boss) startFinale(s);
     else if (s.game === 'pong') startPong(s);
     else if (s.game === 'skakanka') startJump(s);
     else if (s.game === 'linie') startLines(s);
@@ -41,7 +46,8 @@ const MG = (() => {
   };
   api.press = (n, src, set) => {
     if (!n) return;
-    if (G.kind === 'pong') pongPress(n, src);
+    if (EXT_KIND[G.kind]) EXT_KIND[G.kind].press(n, src, set);
+    else if (G.kind === 'pong') pongPress(n, src);
     else if (G.kind === 'jump') jumpPress(n, src);
     else if (G.kind === 'lines') linesPress(n);
     else if (G.kind === 'chairs') chairsPress(n);

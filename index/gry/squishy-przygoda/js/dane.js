@@ -126,12 +126,14 @@ const SQ_FLY_LEVELS = {
 };
 
 /* Minigry rytmiczne: paletka to dodatkowy przystanek na mapie (nie blokuje drogi),
-   ping-pong i skakanka są zawsze dostępne w „Treningu” — z nutami, które już odkryto. */
+   ping-pong, skakanka i guma balonowa są zawsze dostępne w „Treningu” — z nutami, które już odkryto. */
 const SQ_GAMES = {
   pong:     { title: 'Ping-pong', icon: '🏓',
               desc: 'Gramy w ping-ponga! Zwierzątko odbija piłeczkę w twoją stronę — piłeczka ma jego kolor i literkę. <b>Naciśnij jego klawisz dokładnie wtedy, gdy piłeczka doleci do twojej paletki</b> (kiedy kółko się zamknie).' },
   skakanka: { title: 'Skakanka', icon: '🪢',
               desc: 'Skaczemy na skakance — na rekord! Naciśnij klawisz skaczącego zwierzątka <b>tuż przed tym, jak skakanka dotknie ziemi</b>. Skakanka kręci się coraz szybciej. Masz trzy szanse!' },
+  guma:     { title: 'Guma balonowa', icon: '🫧',
+              desc: 'Zwierzątka po kolei dmuchają balony z gumy, a reszta się bawi — potem się zamieniają. Zagraj nutkę tego, kto dmucha. <b>Duży balon</b>: trzymaj klawisz, aż balon trafi w zieloną strefę, i puść. <b>Mały balonik</b>: krótko naciśnij. Za duży balon pęka i oblepia buzię!' },
   paletka:  { title: 'Paletka', icon: '🏸',
               desc: 'Odbijaj piłeczkę paletką! Po drugiej stronie kręci się <b>kołowrotek ze zwierzątkami</b> i zatrzymuje się na tym, kto odbije piłeczkę. Gdy odbije Ela (E), ty też odbijasz klawiszem <b>E</b> — dokładnie wtedy, gdy piłeczka doleci do paletki. Graj w rytm melodii, inaczej piłeczka spadnie!' },
   linie:    { title: 'Podróż kolejką', icon: '🎼', names: ['', 'zwierzątka z literkami', 'zwierzątka bez literek', 'kolorowe nutki'],
