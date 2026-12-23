@@ -310,9 +310,8 @@ button:disabled{opacity:.45;cursor:not-allowed}
 #swMapa{position:absolute;right:8px;top:8px;width:126px;height:84px;border:2px solid var(--biel);border-radius:8px;cursor:zoom-in;z-index:1}
 #swMapa.duza{width:min(96cqw - 16px,115cqh - 16px,720px);height:auto;aspect-ratio:3/2;cursor:zoom-out;z-index:2}
 #swZad .serca{background:#4a1f3ae0;letter-spacing:1px}
-.swPotwor{width:92px;height:92px;flex:none}.swOdp{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:.6rem}.odp{min-height:52px;padding:.4rem;border:2px solid #b9c4de;border-radius:8px;background:#fff;color:var(--tusz);font-weight:700;font-size:1.08rem;line-height:1.15}.odp:disabled{opacity:1;color:var(--tusz)}.odp:disabled:not(.dobra,.zla){background:#eef1f8;color:#5a6a8c}.odp.dobra{background:#bfe8c9;border-color:#1f7d42}.odp.zla{background:#f6c5bd;border-color:#b3301f}
+.swOdp{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:.6rem}.odp{min-height:52px;padding:.4rem;border:2px solid #b9c4de;border-radius:8px;background:#fff;color:var(--tusz);font-weight:700;font-size:1.08rem;line-height:1.15}.odp:disabled{opacity:1;color:var(--tusz)}.odp:disabled:not(.dobra,.zla){background:#eef1f8;color:#5a6a8c}.odp.dobra{background:#bfe8c9;border-color:#1f7d42}.odp.zla{background:#f6c5bd;border-color:#b3301f}
 .swWybory{display:grid;gap:.45rem}.swWybory .odp{text-align:left;padding:.45rem .8rem;min-height:46px}.swWybory small{display:block;font-weight:500;color:#41557f;font-size:.95rem;margin:0}.swReakcja{min-height:1.5em;font-weight:700;margin:.5rem 0 0!important}
-.czasomierz i{width:100%;animation:ubywa 8s linear forwards;transform-origin:left}@keyframes ubywa{to{transform:scaleX(0)}}
 #swAkcja{position:absolute;right:8px;bottom:80px;box-shadow:0 4px 18px #0007}
 #swBlysk{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
 #swBlysk.pstryk{animation:pstryk .45s}

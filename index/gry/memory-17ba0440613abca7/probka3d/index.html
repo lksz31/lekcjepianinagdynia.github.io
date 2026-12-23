@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- ukryta próbka: świat słów w 3D; tylko dla osób z linkiem -->
+<meta name="robots" content="noindex,nofollow">
+<title>Próbka 3D: Villaluna</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#1b2740;color:#fff;font:500 17px/1.4 "Alegreya Sans",system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+.gora{position:fixed;top:max(10px,env(safe-area-inset-top));left:12px;right:12px;display:flex;gap:8px;align-items:flex-start;justify-content:space-between;pointer-events:none}
+.gora>*{pointer-events:auto}.pory{display:flex;gap:6px;border:0;margin:0;padding:0}
+button,.licznik,.wroc{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #ffffff40;background:#101b33c7;color:#fff;font:inherit;font-weight:700;display:inline-flex;align-items:center;text-decoration:none}
+button{cursor:pointer}button[aria-pressed=true]{background:#f6b830;color:#14233f;border-color:#f6b830}:focus-visible{outline:3px solid #ffd76a;outline-offset:2px}
+.slowo{position:fixed;left:50%;bottom:max(26px,env(safe-area-inset-bottom));transform:translateX(-50%);background:#fffdf6;color:#14233f;padding:12px 22px;border-radius:14px;text-align:center;box-shadow:0 10px 40px #0008;max-width:min(92vw,460px)}
+.slowo b{display:block;font-size:1.7rem;line-height:1.15;color:#9c2f1e}.slowo[hidden]{display:none}
+.rada{position:fixed;left:50%;top:72px;transform:translateX(-50%);background:#101b33c7;padding:8px 16px;border-radius:10px;text-align:center;width:max-content;max-width:92vw;transition:opacity .6s}
+.drazek{position:fixed;left:22px;bottom:max(24px,env(safe-area-inset-bottom));width:118px;height:118px;border-radius:50%;background:#ffffff26;border:2px solid #ffffff66;touch-action:none;display:none}.drazek i{position:absolute;left:35px;top:35px;width:44px;height:44px;border-radius:50%;background:#fffd}
+@media(pointer:coarse){.drazek{display:block}.slowo{bottom:160px}}
+#start{position:fixed;inset:0;display:grid;place-items:center;background:#1b2740;text-align:center;padding:20px;transition:opacity .8s}#start p{max-width:34ch}
+@media(max-width:560px){.gora{flex-wrap:wrap}button,.licznik,.wroc{padding:0 11px;font-size:15px}.rada{top:124px}}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<canvas id="plotno" aria-label="Hiszpańskie miasteczko w 3D: chodź strzałkami, rozglądaj się, przeciągając, dotykaj rzeczy, żeby poznać słowa"></canvas>
+<div class="gora"><a class="wroc" href="../?swiat">← Gra</a><div class="pory" role="group" aria-label="Pora dnia"><button data-p="dzien">Dzień</button><button data-p="zachod">Zachód</button><button data-p="noc">Noc</button></div><span class="licznik" id="licznik"></span></div>
+<p class="rada" id="rada"></p>
+<div class="slowo" id="slowo" role="status" hidden></div>
+<div class="drazek" id="drazek" aria-hidden="true"><i></i></div>
+<div id="start"><p id="stan">Buduję miasteczko…</p></div>
+<script type="module" src="swiat3d.js?v=1"></script>
+</body>
+</html>

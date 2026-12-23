@@ -58,7 +58,6 @@ const STYLE={
   karty:{bpm:70,miary:3,naAkord:1,akordy:[['Am','G','F','E'],['Dm','Am','E','Am']],tlo:.024,ciemno:520,akompI:'gitara',brzdek:1,akomp:[[0,-1,.085],[1,9,.034],[2,9,.03],[2.5,9,.022]],melI:'gitara',okt:69,skala:FRYG,motywy:[[[0,1],[1,.5],[1.5,1.5]],[[0,.5],[.5,.5],[1,2]],[[1,.5],[1.5,.5],[2,1]]],kontury:[[2,1,0],[0,1,0],[3,2,1]],glos:.05,ozdoby:['mordent','tryl','przednutka'],czesto:.5,szmer:[[2.5,.009,2400],[2.75,.007,2400]],rubato:.08,fala:.35},
   sznurki:{bpm:72,miary:3,naAkord:1,akordy:[['C','G','Am','F'],['F','C','Dm','G']],tlo:.028,ciemno:650,akompI:'harfa',akomp:[[0,-1,.06],[.5,1,.026],[1,2,.03],[1.5,3,.034],[2,2,.028],[2.5,1,.024]],melI:'flet',okt:72,skala:DUR,motywy:[[[0,2],[2,1]],[[0,1],[1,2]]],kontury:[[0,1],[2,1],[1,2]],glos:.03,ozdoby:['obiegnik'],czesto:.25,rubato:.06,fala:.25},
   kopalnia:{bpm:68,miary:4,naAkord:2,akordy:[['Am','Dm','F','E'],['Dm','Am','F','Am']],tlo:.034,ciemno:900,akompI:'marimba',akomp:[[0,-1,.06],[1.5,2,.03],[2.5,1,.034]],melI:'dzwonek',okt:72,skala:MOL,rzadko:.4,glos:.034,ozdoby:['przednutka'],czesto:.25,szmer:[[3.5,.007,5200]],rubato:.04,fala:.25},
-  walka:{bpm:92,miary:4,naAkord:2,akordy:[['Am','F','Dm','E']],tlo:.028,ciemno:1100,akompI:'pizz',akomp:[[0,-1,.09],[1,-1,.05],[1.5,-1,.05],[2,1,.044],[3,-1,.06],[3.5,1,.036]],melI:'marimba',okt:69,skala:MOL,motywy:[[[0,.5],[.5,.5],[1,1]],[[2,.5],[2.5,.5],[3,1]]],kontury:[[0,1,0],[2,1,0]],glos:.036,ozdoby:['mordent'],czesto:.3,szmer:[[1,.01,1800],[3,.01,1800]],rubato:0,fala:.3}
 };
 
 /* ---------- takt ---------- */
@@ -68,7 +67,7 @@ function takt(c,w,t,n,nazwa='swiat',nap=0){
   // agogika: fraza ma 4 takty, na jej końcu lekkie zwolnienie; w wyścigu z czasem tempo rośnie
   const wFr=n%4,b=60/(s.bpm*(1+(s.ped||0)*nap)*(wFr===3?1-s.rubato:1));
   const dyn=(1+s.fala*Math.sin((n%8+.5)/8*Math.PI*2-.6))*(1+.18*nap),hum=()=>(R()-.5)*.012;
-  const bas=doOktawy(pcs[0],nazwa==='walka'||nazwa==='noc'?33:40),gl=[bas+12];for(const pc of [...pcs.slice(1),pcs[0]])gl.push(doOktawy(pc,gl[gl.length-1]+1));
+  const bas=doOktawy(pcs[0],nazwa==='noc'?33:40),gl=[bas+12];for(const pc of [...pcs.slice(1),pcs[0]])gl.push(doOktawy(pc,gl[gl.length-1]+1));
   if(n%s.naAkord===0)[bas,...gl.slice(1,4)].forEach((m,i)=>pad(c,w,t,m,s.tlo*(i?.7:1),b*s.miary*s.naAkord,s.ciemno));
   for(const [kiedy,co,g] of s.akomp){
     if(kiedy&&R()<.08)continue;const T=t+kiedy*b+Math.abs(hum());
@@ -98,7 +97,7 @@ function takt(c,w,t,n,nazwa='swiat',nap=0){
 /* ---------- odtwarzanie: przy zmianie stylu stary cichnie, nowy wchodzi ---------- */
 let wl=trwale('muzyka')!==false,teraz=null; // teraz: {styl,wyj,nast,nr}
 /* głośność stylów wyrównana: niskie i rzadkie brzmienia potrzebują więcej, żeby było je słychać z telefonu */
-const GLOSNOSC={swiat:1.75,noc:1.85,nauka:1.95,memory:1.9,bieg:2.4,quiz:2.1,mowa:2.1,karty:1.75,sznurki:2,walka:2.1,kopalnia:1.9};
+const GLOSNOSC={swiat:1.75,noc:1.85,nauka:1.95,memory:1.9,bieg:2.4,quiz:2.1,mowa:2.1,karty:1.75,sznurki:2,kopalnia:1.9};
 function tor(c){ // lekkie echo
   const g=c.createGain(),d=c.createDelay(1),s=c.createGain(),e=c.createGain();d.delayTime.value=.34;s.gain.value=.26;e.gain.value=.24;
   g.connect(c.destination);g.connect(d);d.connect(s).connect(d);d.connect(e).connect(c.destination);g.koniec=()=>{for(const x of [g,d,s,e])x.disconnect()};return g;
