@@ -98,7 +98,7 @@
   }
 
   const MAT = {};
-  const barkMat = () => MAT.bark || (MAT.bark = windify(new T.MeshStandardMaterial({ map: barkTex(), color: 0xd8c4b0, roughness: 0.95 }), { amp: 0.035, h: 3 }));
+  const barkMat = (tint) => { const k = 'bark' + (tint || ''); return MAT[k] || (MAT[k] = windify(new T.MeshStandardMaterial({ map: barkTex(), color: tint || 0xd8c4b0, roughness: 0.95 }), { amp: 0.035, h: 3 })); };
   const palmBarkMat = () => MAT.pbark || (MAT.pbark = windify(new T.MeshStandardMaterial({ map: palmBarkTex(), roughness: 0.9 }), { amp: 0.06, h: 3 }));
   const leafMat = () => MAT.leaf || (MAT.leaf = windify(new T.MeshStandardMaterial({ map: leafTex(), alphaTest: 0.45, side: T.DoubleSide, roughness: 0.75 }), { amp: 0.06, h: 3, flutter: 0.018 }));
   const needleMat = () => MAT.needle || (MAT.needle = windify(new T.MeshStandardMaterial({ map: needleTex(), alphaTest: 0.4, side: T.DoubleSide, roughness: 0.85 }), { amp: 0.04, h: 3.2, flutter: 0.008 }));
@@ -108,8 +108,10 @@
   const tmpM = new T.Matrix4(), tmpQ = new T.Quaternion(), tmpE = new T.Euler(), tmpV = new T.Vector3(), tmpS = new T.Vector3(), tmpC = new T.Color();
 
   /* liściaste drzewo: lekko pochylony pień, 5–7 konarów, korona z ok. 500 liści w kilku kępach */
-  function broadleaf() {
-    const g = new T.Group(), H = rnd(2.3, 2.9), lean = new T.Vector3(rnd(-0.25, 0.25), 0, rnd(-0.25, 0.25));
+  /* o (opcjonalnie): { leaf:[h,s,l] barwa korony, bark: kolor kory (np. 0xf2efe6 brzoza, 0x4a3a35 mroczne), per: liści na kępę, h: wysokość, fruit: kolor owoców } */
+  function broadleaf(o) {
+    o = o || {};
+    const g = new T.Group(), H = (o.h || 1) * rnd(2.3, 2.9), lean = new T.Vector3(rnd(-0.25, 0.25), 0, rnd(-0.25, 0.25));
     const trunkC = new T.CatmullRomCurve3([new T.Vector3(0, 0, 0), new T.Vector3(lean.x * 0.3, H * 0.35, lean.z * 0.3), new T.Vector3(lean.x * 0.7, H * 0.7, lean.z * 0.7), new T.Vector3(lean.x, H, lean.z)]);
     const geos = [taperTube(trunkC, 0.2, 0.07, 10, 8)];
     const flare = new T.CylinderGeometry(0.2, 0.32, 0.25, 8, 1, true).translate(0, 0.12, 0); geos.push(flare);   // rozszerzenie u nasady
@@ -122,10 +124,12 @@
       geos.push(taperTube(new T.CatmullRomCurve3([p0, p1, p2]), 0.06, 0.02, 5, 5)); tips.push(p2);
     }
     tips.push(trunkC.getPointAt(1).add(new T.Vector3(0, 0.2, 0)));
-    const trunk = new T.Mesh(mergeGeos(geos), barkMat()); trunk.castShadow = trunk.receiveShadow = true; g.add(trunk);
+    const trunk = new T.Mesh(mergeGeos(geos), barkMat(o.bark)); trunk.castShadow = trunk.receiveShadow = true; g.add(trunk);
     // korona: kępy liści wokół końców konarów (instancje, każda kępa z lekko inną zielenią)
-    const per = 70, n = tips.length * per, leaves = new T.InstancedMesh(leafQuad, leafMat(), n);
-    let k = 0; const base = [0.2 + Math.random() * 0.15, 0.85, 0.5];
+    const per = o.per != null ? o.per : 70, n = tips.length * per;
+    if (!n) return g;
+    const leaves = new T.InstancedMesh(leafQuad, leafMat(), n);
+    let k = 0; const base = o.leaf ? [o.leaf[0] + rnd(-0.02, 0.02), o.leaf[1], o.leaf[2]] : [0.2 + Math.random() * 0.15, 0.85, 0.5];
     tips.forEach((tp, ti) => { const R = rnd(0.55, 0.8);
       for (let j = 0; j < per; j++) {
         const u = Math.random(), v = Math.random(), th = u * Math.PI * 2, ph = Math.acos(2 * v - 1), rr = R * Math.cbrt(Math.random()) ;
@@ -135,12 +139,19 @@
         const outer = (rr / R); tmpC.setHSL(base[0] + rnd(-0.03, 0.03) + ti * 0.005, base[1] * rnd(0.75, 1), base[2] * (0.62 + 0.45 * outer) * rnd(0.9, 1.1)); leaves.setColorAt(k, tmpC); k++;
       } });
     leaves.castShadow = true; leaves.receiveShadow = true; g.add(leaves);
+    if (o.fruit) {                                           // owoce (jabłka, pomarańcze…) w koronie
+      const fm = new T.MeshStandardMaterial({ color: o.fruit, roughness: 0.35 }), fg = new T.SphereGeometry(0.09, 10, 8);
+      for (let i = 0; i < 14; i++) { const tp = tips[i % tips.length], a = Math.random() * 6.28, r = rnd(0.35, 0.7);
+        const f = new T.Mesh(fg, fm); f.position.set(tp.x + Math.cos(a) * r, tp.y - rnd(0.1, 0.4), tp.z + Math.sin(a) * r); g.add(f); }
+    }
     return g;
   }
 
   /* świerk: prosty pień i piętra opadających gałązek (karty z igłami) */
-  function conifer() {
-    const g = new T.Group(), H = rnd(3.0, 3.6);
+  /* o: { h: skala wysokości, light: jasność igieł, snow: true — ośnieżone końce gałązek, hue } */
+  function conifer(o) {
+    o = o || {};
+    const g = new T.Group(), H = (o.h || 1) * rnd(3.0, 3.6);
     const trunk = new T.Mesh(taperTube(new T.CatmullRomCurve3([new T.Vector3(0, 0, 0), new T.Vector3(0, H * 0.5, 0), new T.Vector3(0, H, 0)]), 0.15, 0.03, 6, 7), barkMat()); trunk.castShadow = true; g.add(trunk);
     const card = new T.PlaneGeometry(0.2, 0.62).translate(0, 0.3, 0);   // mniejsze, gęstsze gałązki — czytają się jak igliwie, nie jak płaskie liście
     const tiers = 13, per = 15, n = tiers * per, inst = new T.InstancedMesh(card, needleMat(), n * 2); let k = 0;
@@ -153,7 +164,9 @@
         const spin = new T.Quaternion().setFromAxisAngle(new T.Vector3(0, 1, 0), dbl ? Math.PI / 2 : 0);
         const q = tmpQ.clone().multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(0, 1, 0), Math.PI / 2)).multiply(tilt).multiply(spin);
         tmpV.set(0, y + rnd(-0.05, 0.05), 0); tmpS.set(1, len, 1); tmpM.compose(tmpV, q, tmpS); inst.setMatrixAt(k, tmpM);
-        tmpC.setHSL(0.37 + rnd(-0.02, 0.02), 0.55, 0.42 + ti * 0.02 + rnd(-0.04, 0.04)); inst.setColorAt(k, tmpC); k++;
+        if (o.snow && (dbl || Math.random() < 0.35)) tmpC.setHSL(0.58, 0.25, 0.9 + rnd(-0.04, 0.04));
+        else tmpC.setHSL((o.hue != null ? o.hue : 0.37) + rnd(-0.02, 0.02), 0.55, (o.light || 0.42) + ti * 0.02 + rnd(-0.04, 0.04));
+        inst.setColorAt(k, tmpC); k++;
       }
     }
     inst.castShadow = true; g.add(inst);
@@ -207,11 +220,12 @@
     const pv = m.onBeforeCompile; m.onBeforeCompile = (sh, r) => { pv(sh, r); sh.vertexShader = 'varying float jnGy;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n jnGy = clamp(position.y / 0.4, 0.0, 1.0);');
       sh.fragmentShader = 'varying float jnGy;\n' + sh.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n diffuseColor.rgb *= mix(0.45, 1.15, jnGy);'); };   // ciemniej u nasady, jaśniej na czubkach
     return m; })());
-  function scatterGrass(scene, count, place) {
+  function scatterGrass(scene, count, place, hsl) {
+    const H = hsl || [0.27, 0.55, 0.38];
     const geo = tuftGeo(), mesh = new T.InstancedMesh(geo, grassMat(), count); let k = 0;
     for (let i = 0; i < count * 3 && k < count; i++) { const p = place(); if (!p) continue;
       tmpQ.setFromAxisAngle(new T.Vector3(0, 1, 0), Math.random() * Math.PI * 2); const s = rnd(0.7, 1.4); tmpS.set(s, s * rnd(0.8, 1.3), s); tmpV.set(p.x, p.y, p.z);
-      tmpM.compose(tmpV, tmpQ, tmpS); mesh.setMatrixAt(k, tmpM); tmpC.setHSL(0.27 + rnd(-0.04, 0.05), 0.55 + rnd(-0.1, 0.15), 0.38 + rnd(-0.06, 0.08)); mesh.setColorAt(k, tmpC); k++; }
+      tmpM.compose(tmpV, tmpQ, tmpS); mesh.setMatrixAt(k, tmpM); tmpC.setHSL(H[0] + rnd(-0.04, 0.05), H[1] + rnd(-0.1, 0.15), H[2] + rnd(-0.06, 0.08)); mesh.setColorAt(k, tmpC); k++; }
     mesh.count = k; mesh.receiveShadow = true; mesh.frustumCulled = false; scene.add(mesh); return mesh;
   }
 
