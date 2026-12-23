@@ -1394,27 +1394,29 @@ function updateCompanions(){
     pathHistory.push({x:character.position.x, z:character.position.z});
     if(pathHistory.length > PATH_HISTORY_MAX) pathHistory.shift();
   }
+  /* gromadka zamiast wężyka: każdy towarzysz ma swoje miejsce obok i trochę za bohaterem
+     (w układzie postaci: x — w prawo, z — do tyłu), lekko się kołysze i dobiega, gdy zostanie w tyle */
+  if(character){
+    const ry = character.rotation.y;
+    if(updateCompanions.hd === undefined) updateCompanions.hd = ry;
+    let dh = ry - updateCompanions.hd; dh = Math.atan2(Math.sin(dh), Math.cos(dh));
+    updateCompanions.hd += dh * 0.05;                       /* wygładzony kierunek — gromadka nie szarpie przy zakrętach */
+  }
+  const HD = updateCompanions.hd || 0, fx = Math.sin(HD), fz = Math.cos(HD), rx = -fz, rz = fx;
+  const SLOTS = [[-0.85,0.35],[0.85,0.35],[-1.35,-0.35],[1.35,-0.35],[-0.5,1.05],[0.55,1.0],[-1.75,0.55],[1.8,0.5],[0,1.6],[-1.1,1.5]];
   companions.forEach(function(animal, i){
-    const idx = Math.max(0, pathHistory.length - 1 - (i+1)*COMPANION_GAP);
-    const target = pathHistory[idx];
-    if(!target) return;
-    /* Kierunek marszu w tym miejscu śladu, żeby policzyć bok — towarzysze
-       mają iść OBOK ścieżki gracza, a nie dokładnie w jego śladach (na
-       przemian lewo/prawo, kolejne pary szerzej od osi). */
-    const prev = pathHistory[Math.max(0, idx-1)] || target;
-    const hx = target.x - prev.x, hz = target.z - prev.z;
-    const hlen = Math.hypot(hx, hz);
-    const dirx = hlen > 0.001 ? hx/hlen : 0, dirz = hlen > 0.001 ? hz/hlen : 1;
-    const side = (i % 2 === 0) ? 1 : -1;
-    const sideDist = 0.55 + Math.floor(i/2)*0.4;
-    const tx = target.x + (-dirz)*side*sideDist;
-    const tz = target.z + dirx*side*sideDist;
-    const dx = tx - animal.position.x, dz = tz - animal.position.z;
-    if(Math.hypot(dx, dz) > 0.02){
-      animal.position.x += dx*0.18;
-      animal.position.z += dz*0.18;
-      animal.rotation.y = Math.atan2(dx, dz); /* zwierzątka to zwykłe grupy bez
-        wpieczonego obrotu z FBX, więc bezpiecznie ustawiamy .rotation.y wprost */
+    const sl = SLOTS[i % SLOTS.length], wob = idleT*0.6 + i*1.7;
+    const lx = sl[0] + Math.sin(wob)*0.18, lz = sl[1] + Math.cos(wob*0.8)*0.15 + Math.floor(i/SLOTS.length)*0.9;
+    const tx = character.position.x + rx*lx - fx*lz;
+    const tz = character.position.z + rz*lx - fz*lz;
+    const dx = tx - animal.position.x, dz = tz - animal.position.z, dist = Math.hypot(dx, dz);
+    if(dist > 0.03){
+      const k = Math.min(0.3, 0.06 + dist*0.04);           /* daleko — dobiega szybciej */
+      animal.position.x += dx*k;
+      animal.position.z += dz*k;
+      const want = dist > 0.12 ? Math.atan2(dx, dz) : HD;
+      let d = want - animal.rotation.y; d = Math.atan2(Math.sin(d), Math.cos(d));
+      animal.rotation.y += d*0.15;
     }
     const groundY = groundLevelAt(animal.position.x, animal.position.z);
     const bobH = animal.userData.flies ? 0.3 : 0.05;
@@ -5844,7 +5846,7 @@ if(AMBIENT_PREVIEW){
 <script src="/index/gry/zagrajkowo/vendor/utils/jungle-fx.js?v=4"></script>
 <script src="/index/gry/zagrajkowo/vendor/utils/jungle-tales.js?v=1"></script>
 <script src="/index/gry/zagrajkowo/vendor/utils/jungle-tales-data.js?v=1"></script>
-<script src="/index/gry/zagrajkowo/vendor/utils/jungle-dora1.js?v=1"></script>
+<script src="/index/gry/zagrajkowo/vendor/utils/jungle-dora1.js?v=2"></script>
 <script type="module">
 import { GLTFLoader } from '/index/gry/zagrajkowo/vendor/loaders/GLTFLoader.js';
 window.GLTFLoader = GLTFLoader;
