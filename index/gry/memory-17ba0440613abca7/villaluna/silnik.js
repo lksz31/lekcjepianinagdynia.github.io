@@ -148,6 +148,8 @@ function klocek(a,b,c,k=skl){const g=new THREE.BoxGeometry(a,b,c),u=g.attributes
 const toczony=(p,n=32,k=1)=>{const g=new THREE.LatheGeometry(p.map(q=>new THREE.Vector2(...q)),n),u=g.attributes.uv;for(let i=0;i<u.count;i++)u.setXY(i,u.getX(i)*4*k,u.getY(i)*2*k);return g};
 const walec=(a,b,h,n=10)=>new THREE.CylinderGeometry(a,b,h,n);
 const luk=(r,g,gl0,n=14)=>{const s=new THREE.Shape();s.absarc(0,0,r+g,0,Math.PI);s.absarc(0,0,r,Math.PI,0,true);const q=new THREE.ExtrudeGeometry(s,{depth:gl0,bevelEnabled:false,curveSegments:n});return q};
+/* części rzeczy, które mają własne słowa; wypełnia je slowa.js */
+const CZE={};const cze=(n,...a)=>CZE[n]&&CZE[n](...a);
 function slowo(es,pl,x,y,z,r,zn=y){const p=V(x,y,z).applyMatrix4(tu()),q=V(x,zn,z).applyMatrix4(tu());cele.push({es,pl,p,r,q})}
 const przeszkoda=(x,z,r)=>{const p=V(x,0,z).applyMatrix4(tu());przeszkody.push({x:p.x,z:p.z,r})};
 
@@ -169,17 +171,17 @@ function pien(x,y,z,h,r,kr,ile,kol){ // pień z rozgałęzieniami; zwraca końce
 }
 function drzewoP(x,z,s=1){const y=H(x,z);w(macierz(x,y,z,R()*6,0,0,s),()=>{for(const k of pien(0,0,0,1.35,.13,.5,3,0xb8a890))korona('pomarancza',k.x*.9,k.y+.1,k.z*.9,.62,.52,.62,26,.62);korona('pomarancza',0,2.75,0,1.25,.95,1.25,110,.66);
   for(let i=0;i<26;i++){const a=R()*6.28,u=R()*1.5-.8,q=Math.sqrt(1-Math.min(1,u*u));daj('gladki',new THREE.SphereGeometry(.062,10,8),Math.cos(a)*q*1.3,2.72+u*.92,Math.sin(a)*q*1.3,0,0,0,R()<.3?0xf39a1e:0xee7a10)}
-  daj('mur',toczony([[.62,0],[.7,.0],[.7,.16],[.58,.18]],20,.6),0,.02,0)});przeszkoda(x,z,.6)}
-function oliwka(x,z,s=1){const y=H(x,z);w(macierz(x,y,z,R()*6,0,0,s),()=>{for(const k of pien(0,0,0,1.15,.27,.75,3,0xa79e90))korona('oliwka',k.x,k.y+.15,k.z,.85,.6,.85,34,.72);korona('oliwka',0,2.9,0,1.9,1,1.9,90,.75)});przeszkoda(x,z,.55*s)}
-function cyprys(x,z,h=8){const y=H(x,z);w(macierz(x,y,z,R()*6),()=>{daj('kora',walec(.08,.17,h*.9,8),0,h*.42,0,0,0,0,0x8f7d68);const n=h*62|0;for(let i=0;i<n;i++){const t=Math.pow(R(),.85),a=R()*6.283,r=(.16+.72*Math.pow(Math.sin(Math.PI*Math.pow(t*.93+.05,.62)),.9))*(.75+R()*.3)*h/8;pek('cyprys',Math.cos(a)*r,.35+t*h*.97,Math.sin(a)*r,Math.cos(a),.35,Math.sin(a),.62+R()*.4,.7+R()*.5)}});przeszkoda(x,z,.6)}
-function donica(x,z,s=1,rodz='pelargonia',y=0){w(macierz(x,y,z,R()*6,0,0,s),()=>{daj('gladki',toczony([[0,0],[.15,0],[.17,.03],[.23,.3],[.26,.31],[.26,.36],[.21,.36],[.2,.32],[0,.32]],18),0,0,0,0,0,0,0xb5613c);korona(rodz,0,.52,0,.24,.2,.24,16,.34)})}
+  daj('mur',toczony([[.62,0],[.7,.0],[.7,.16],[.58,.18]],20,.6),0,.02,0);cze('pomarancza')});przeszkoda(x,z,.6)}
+function oliwka(x,z,s=1){const y=H(x,z);w(macierz(x,y,z,R()*6,0,0,s),()=>{for(const k of pien(0,0,0,1.15,.27,.75,3,0xa79e90))korona('oliwka',k.x,k.y+.15,k.z,.85,.6,.85,34,.72);korona('oliwka',0,2.9,0,1.9,1,1.9,90,.75);cze('oliwka')});przeszkoda(x,z,.55*s)}
+function cyprys(x,z,h=8){const y=H(x,z);w(macierz(x,y,z,R()*6),()=>{daj('kora',walec(.08,.17,h*.9,8),0,h*.42,0,0,0,0,0x8f7d68);const n=h*62|0;for(let i=0;i<n;i++){const t=Math.pow(R(),.85),a=R()*6.283,r=(.16+.72*Math.pow(Math.sin(Math.PI*Math.pow(t*.93+.05,.62)),.9))*(.75+R()*.3)*h/8;pek('cyprys',Math.cos(a)*r,.35+t*h*.97,Math.sin(a)*r,Math.cos(a),.35,Math.sin(a),.62+R()*.4,.7+R()*.5)}cze('cyprys',h)});przeszkoda(x,z,.6)}
+function donica(x,z,s=1,rodz='pelargonia',y=0){w(macierz(x,y,z,R()*6,0,0,s),()=>{daj('gladki',toczony([[0,0],[.15,0],[.17,.03],[.23,.3],[.26,.31],[.26,.36],[.21,.36],[.2,.32],[0,.32]],18),0,0,0,0,0,0,0xb5613c);korona(rodz,0,.52,0,.24,.2,.24,16,.34);if(s>.8)cze('donica')})}
 
 function okno(x,y,z,o){const a=o.sz||.95,b=o.wy||1.35;w(macierz(x,y,z),()=>{
   daj('szyba',new THREE.PlaneGeometry(a,b),0,0,.035);daj('gladki',klocek(a+.34,.16,.14),0,b/2+.09,.05,0,0,0,o.obr);daj('gladki',klocek(a+.44,.1,.30),0,-b/2-.05,.12,0,0,0,o.obr);for(const q of [-1,1])daj('gladki',klocek(.15,b,.12),q*(a/2+.08),0,.05,0,0,0,o.obr);
   for(const [X,W,Y,Hh] of [[0,.05,0,b],[-a/2+.03,.05,0,b],[a/2-.03,.05,0,b],[0,a,b*.17,.045],[0,a,-b/2+.03,.05],[0,a,b/2-.03,.05]])daj('drewno',klocek(W,Hh,.05),X,Y,.055,0,0,0,o.stol);
   for(const q of [-1,1])w(macierz(q*(a/2+.17),0,.10,q*.12),()=>{daj('gladki',klocek(a/2+.04,b+.04,.045,1.4),q*(a/4),0,0,0,0,0,o.okien);for(let i=0;i<9;i++)daj('gladki',klocek(a/2-.07,.035,.03),q*(a/4),-b/2+.16+i*(b-.3)/8,.03,0,.5,0,o.okien)});
   if(o.kwiaty)for(let i=0;i<3;i++)donica((i-1)*.3,.17,.52,'pelargonia',-b/2)})}
-function latarnia(x,z,ry=0){w(macierz(x,H(x,z),z,ry),()=>{daj('zelazo',toczony([[.2,0],[.2,.1],[.12,.18],[.09,.6],[.055,.7],[.045,2.9],[.07,2.95],[.03,3.05]],14));daj('lampa',walec(.17,.10,.36,6),0,3.28,0);daj('zelazo',new THREE.ConeGeometry(.24,.2,6),0,3.56,0);for(let i=0;i<6;i++){const a=i*Math.PI/3;daj('zelazo',klocek(.018,.38,.018),Math.sin(a)*.145,3.28,Math.cos(a)*.145)}lampy.push(V(0,3.25,0).applyMatrix4(tu()))});przeszkoda(x,z,.3)}
+function latarnia(x,z,ry=0){w(macierz(x,H(x,z),z,ry),()=>{daj('zelazo',toczony([[.2,0],[.2,.1],[.12,.18],[.09,.6],[.055,.7],[.045,2.9],[.07,2.95],[.03,3.05]],14));daj('lampa',walec(.17,.10,.36,6),0,3.28,0);daj('zelazo',new THREE.ConeGeometry(.24,.2,6),0,3.56,0);for(let i=0;i<6;i++){const a=i*Math.PI/3;daj('zelazo',klocek(.018,.38,.018),Math.sin(a)*.145,3.28,Math.cos(a)*.145)}lampy.push(V(0,3.25,0).applyMatrix4(tu()));cze('latarnia')});przeszkoda(x,z,.3)}
 const lampy=[];
 /* dachówka: połówka rury; układana rzędami, każda trochę inna */
 function polac(x,y,z,dl,sk,kat,ry){w(macierz(x,y,z,ry),()=>{const k=.235,r=.40,nx=Math.round(dl/k),nr=Math.ceil(sk/r);daj('gladki',klocek(dl,.08,sk),0,-Math.sin(kat)*sk/2-.03,Math.cos(kat)*sk/2,0,kat,0,0x7c4630);
@@ -201,7 +203,7 @@ function dom(k,r,o){
     if(o.balkon){const [X,Y,W]=o.balkon;w(macierz(X,Y,f),()=>{daj('gladki',klocek(W,.14,.95),0,0,.47,0,0,0,o.obr);for(const q of [-1,1])daj('zelazo',klocek(.05,.35,.6),q*(W/2-.2),-.22,.3,0,.6);const n=W/.12|0;for(let i=0;i<=n;i++)daj('zelazo',klocek(.016,.92,.016),-W/2+.03+i*(W-.06)/n,.53,.92);for(const q of [-1,1])for(let i=0;i<7;i++)daj('zelazo',klocek(.016,.92,.016),q*(W/2-.03),.53,.05+i*.14);daj('zelazo',klocek(W,.035,.045),0,1,.92);for(const q of [-1,1])daj('zelazo',klocek(.045,.035,.92),q*(W/2-.03),1,.47);for(let i=0;i<W/.6;i++)donica(-W/2+.35+i*.6,.72,.8,'pelargonia',.07)})}
     if(o.pnacze){const [X,W,Hh]=o.pnacze;for(let i=0;i<W*Hh*26;i++){const a=R(),b=Math.pow(R(),.7),q=(R()-.5)*W*(.35+.65*b);pek(R()<.8?'kwiat':'pomarancza',X+q,.3+b*Hh,f+.08+R()*.28*b,(R()-.5)*.8,.35,1,.42+R()*.25,.65+R()*.5+a*.05)}daj('kora',walec(.04,.07,Hh*.8,7),X,Hh*.4,f+.09,0,0,.05,0x8f7d68)}
     for(let a=-1;a<2;a++)przeszkody.push(...[-1,0,1].map(b=>{const p=V(a*(sz/2-g*.25),0,b*g*.28).applyMatrix4(tu());return{x:p.x,z:p.z,r:g*.36}}));
-    if(o.slowa)o.slowa();
+    cze('dom',o);if(o.slowa)o.slowa();
     cienPod(0,0,sz,g);domy.push({x,z,r:Math.hypot(sz,g)*.44,h:top});
   });
 }
@@ -227,7 +229,7 @@ function plac(){
   const v=(r,y)=>{const m=new THREE.Mesh(new THREE.CircleGeometry(r,48).rotateX(-Math.PI/2),mat.fontanna);m.position.y=y;m.receiveShadow=true;scena.add(m)};v(1.93,.58);v(.9,1.75);v(.37,2.235);przeszkoda(0,0,2.55);
   slowo('la fuente','fontanna',0,1.2,0,2,2.95);slowo('el agua','woda',0,.6,1.45,.55,.8);
   // ławki, latarnie, donice
-  for(const [a,r] of [[.95,8.2],[-.95,8.2],[2.25,8.6],[-2.25,8.6]])w(macierz(Math.sin(a)*r,0,Math.cos(a)*r,a+Math.PI),()=>{for(let i=0;i<4;i++)daj('drewno',klocek(1.9,.045,.1),0,.46,-.17+i*.125,0,0,0,0xb98a5c);for(let i=0;i<3;i++)daj('drewno',klocek(1.9,.1,.04),0,.62+i*.14,-.27-i*.035,0,-.22,0,0xb98a5c);for(const q of [-.78,.78]){daj('zelazo',klocek(.05,.46,.05),q,.23,.2);daj('zelazo',klocek(.05,1,.05),q,.48,-.26,0,-.16);daj('zelazo',klocek(.05,.05,.5),q,.43,-.02);daj('zelazo',klocek(.045,.045,.46),q,.68,0)}for(const q of [-.6,0,.6])przeszkoda(q,0,.35);if(a===.95)slowo('el banco','ławka',0,.6,0,.9,1.25)});
+  for(const [a,r] of [[.95,8.2],[-.95,8.2],[2.25,8.6],[-2.25,8.6]])w(macierz(Math.sin(a)*r,0,Math.cos(a)*r,a+Math.PI),()=>{for(let i=0;i<4;i++)daj('drewno',klocek(1.9,.045,.1),0,.46,-.17+i*.125,0,0,0,0xb98a5c);for(let i=0;i<3;i++)daj('drewno',klocek(1.9,.1,.04),0,.62+i*.14,-.27-i*.035,0,-.22,0,0xb98a5c);for(const q of [-.78,.78]){daj('zelazo',klocek(.05,.46,.05),q,.23,.2);daj('zelazo',klocek(.05,1,.05),q,.48,-.26,0,-.16);daj('zelazo',klocek(.05,.05,.5),q,.43,-.02);daj('zelazo',klocek(.045,.045,.46),q,.68,0)}for(const q of [-.6,0,.6])przeszkoda(q,0,.35);cze('lawka')});
   for(const a of [.52,-.52,1.75,-1.75])latarnia(Math.sin(a)*10.9,Math.cos(a)*10.9);latarnia(3.3,-24);latarnia(-3.3,-24);w(macierz(Math.sin(-.52)*10.9,0,Math.cos(.52)*10.9),()=>slowo('la farola','latarnia uliczna',0,2.4,0,.7,2.4));
   for(const [a,s] of [[1.4,1.05],[-1.4,1],[2.72,1.05],[-2.72,.95]])drzewoP(Math.sin(a)*8.9,Math.cos(a)*8.9,s);w(macierz(Math.sin(-2.72)*8.9,0,Math.cos(-2.72)*8.9),()=>slowo('el naranjo','drzewko pomarańczowe',0,2.6,0,1.4,2.1));
   // murki przy ulicy i taras
@@ -302,4 +304,4 @@ const koniec=new ShaderPass({uniforms:{tDiffuse:{value:null},uSl:{value:new THRE
     c*=uEks/.6;c=aces(c);float l=dot(c,vec3(.2126,.7152,.0722));c=mix(vec3(l),c,1.10);c=pow(c,vec3(1./2.2));vec2 v=vUv-.5;c*=1.-dot(v,v)*.10;c+=(h(gl_FragCoord.xy+fract(uC)*91.)-.5)*.014;gl_FragColor=vec4(c,texture2D(tDiffuse,vUv).a);}`});
 
 
-export {THREE,$,V,dotyk,spokojnie,rng,R,kl,gl,mix,plotno,rend,scena,kam,czas,slonceU,slonceK,srodekU,siec,szum,fbm,TK,te,MORZE,SW,srodekKan,MOST,PLASKIE,ZEJSCIE,DROGI,odLinii,odDrogi,dnoKan,lustroRzeki,H,trawaTu,PLAC,wstrzyk,mat,materialy,uklad,cele,przeszkody,macierz,tu,w,daj,zlej,grupa,klocek,toczony,walec,luk,slowo,przeszkoda,pek,korona,zlejLiscie,pien,drzewoP,oliwka,cyprys,donica,okno,latarnia,lampy,polac,dom,cienPod,dzwonnica,domy,plac,trawa,dachy,cienie,krople,nieboU,niebo,PORY,slonce,sm,swiatlaL,ustawPore,otoczenie,mieszaj,koniec,stanKr};
+export {THREE,$,V,dotyk,spokojnie,rng,R,kl,gl,mix,plotno,rend,scena,kam,czas,slonceU,slonceK,srodekU,siec,szum,fbm,TK,te,MORZE,SW,srodekKan,MOST,PLASKIE,ZEJSCIE,DROGI,odLinii,odDrogi,dnoKan,lustroRzeki,H,trawaTu,PLAC,wstrzyk,mat,materialy,uklad,CZE,cele,przeszkody,macierz,tu,w,daj,zlej,grupa,klocek,toczony,walec,luk,slowo,przeszkoda,pek,korona,zlejLiscie,pien,drzewoP,oliwka,cyprys,donica,okno,latarnia,lampy,polac,dom,cienPod,dzwonnica,domy,plac,trawa,dachy,cienie,krople,nieboU,niebo,PORY,slonce,sm,swiatlaL,ustawPore,otoczenie,mieszaj,koniec,stanKr};

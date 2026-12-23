@@ -8,6 +8,7 @@ import {stworzRece} from './rece.js';
 import {Karta} from './papier.js';
 import {malarz} from './malarstwo.js';
 import {stworzKieszen} from './kieszen.js';
+import {biezace} from './slowa.js';
 import {postac3d,GRACZE} from '../probka3d/postacie3d.js?v=3';
 import {EffectComposer} from '../probka3d/vendor/postprocessing/EffectComposer.js';
 import {RenderPass} from '../probka3d/vendor/postprocessing/RenderPass.js';
@@ -181,17 +182,24 @@ let mojB=null,rece=null;
 /* ---------- aparat ---------- */
 const wewn=()=>{for(const n of W.wnetrza){const p=V(ja.x,0,ja.z).applyMatrix4(n.m);if(Math.abs(p.x)<n.a&&Math.abs(p.z)<n.b&&ja.y>n.y0-.6&&ja.y<n.y1)return n.id}return null};
 const _v=V();function zasloniety(p,c){const k=kam.position,L=k.distanceTo(p);if(L<4)return false;for(let i=1;i<14;i++){const t=i/14;_v.lerpVectors(k,p,t);if(W.ziemia(_v.x,_v.z)>_v.y+.4&&(1-t)*L>(c.r||1)+1)return true}for(const d of [...X.domy,...W.bryly]){const a=p.x-k.x,b=p.z-k.z,l=a*a+b*b,t=((d.x-k.x)*a+(d.z-k.z)*b)/l;if(t<.03||t>1||Math.hypot(d.x-p.x,d.z-p.z)<d.r+2.4)continue;if(Math.hypot(k.x+a*t-d.x,k.z+b*t-d.z)<d.r*.85&&mix(k.y,p.y,t)<d.h-.5)return true}return false}
+/* Co widać na zdjęciu. Liczy się wielkość na odbitce, więc przybliżenie odsłania drobiazgi: żuki, śruby, okruchy.
+   Znaki rozkładają się tak, żeby żaden nie wchodził na drugi. */
+const ODBITKA=[880,634],BAZA=Math.tan(35*Math.PI/180),powiekszenie=()=>BAZA/Math.tan(kam.fov*Math.PI/360)*(innerWidth<innerHeight?1.3:1);
 function wKadrze(){
-  const wn=wewn(),k=kam.position,l=[];for(const c of X.cele){if(c.wn?c.wn!==wn:wn&&!c.duzy)continue;const o=c.p.distanceTo(k);if(!c.duzy&&o>(c.dal||kl(c.r*42,5,60)))continue;_v.copy(c.p).project(kam);if(_v.z>1||Math.abs(_v.x)>.86||Math.abs(_v.y)>.86)continue;const x=_v.x,y=_v.y,roz=c.r/o;if(roz<.012||!c.duzy&&zasloniety(c.p,c))continue;l.push({c,x,y,roz,zna:zna(c.es)})}
-  const byly=new Set();return l.sort((a,b)=>a.zna-b.zna||b.roz-a.roz).filter(q=>!byly.has(q.c.es)&&byly.add(q.c.es)&&(!q.zna||byly.size<16)).slice(0,14);
+  const wn=wewn(),k=kam.position,po=powiekszenie(),l=[],poz=[],byly=new Set(),sk=Math.min(innerWidth/ODBITKA[0],innerHeight/ODBITKA[1]);
+  for(const c of [...X.cele,...biezace(kam,S,npc,srPola,wn)]){if(c.wn?c.wn!==wn:wn&&!c.duzy&&!c.zyje)continue;const o=c.p.distanceTo(k);if(!c.duzy&&!c.niebo&&o>(c.dal||kl(c.r*46*Math.sqrt(po),4,70)))continue;
+    _v.copy(c.p).project(kam);if(_v.z>1||Math.abs(_v.y)>.9)continue;const x=_v.x*innerWidth/2/sk,y=-_v.y*innerHeight/2/sk;if(Math.abs(x)>400||Math.abs(y)>285)continue;
+    const roz=c.r/o*po;if(roz<(c.drobne?.034:.013)||c.drobne&&po<1.5||roz>1.6&&!c.duzy)continue;l.push({c,x:_v.x,y:_v.y,u:x/880+.5,v:y/634+.5-(c.drobne?.03:0),X:x,Y:y,roz,zna:zna(c.es),w:Math.min(roz,.16)+.10*(1-Math.hypot(x/400,y/285))+(c.drobne?.12:0)-(c.niebo?.06:0)})}
+  l.sort((a,b)=>a.zna-b.zna||b.w-a.w);const w=[];for(const q of l){if(byly.has(q.c.es)||poz.some(p=>Math.hypot(p.X-q.X,p.Y-q.Y)<(q.zna||p.zna?58:66)))continue;if(!q.c.duzy&&!q.c.niebo&&zasloniety(q.c.p,q.c))continue;byly.add(q.c.es);poz.push(q);w.push(q);if(w.length>=22)break}
+  return w;
 }
 function aparat(wl){if(wl&&(!P.narz.includes('camara')||ja.jask))return;ja.ap=wl;ja.zoom=0;ja.idzie=ja.praca=null;$('celownik').hidden=$('wizjer').hidden=!wl;if(wl){DZ.wez();wybierz('camara',true)}else if(ja.narz==='camara')wybierz('mano',true);rozmiar();pas()}
 function zdjecie(){
   const l=wKadrze();rece.gr.visible=false;scenaKart.visible=false;rysuj(0);scenaKart.visible=true;const c=el('canvas'),W0=880,Hh=W0*.72,r=c.getContext('2d'),pw=X.plotno.width,ph=X.plotno.height,sk=Math.min(pw/W0,ph/Hh),sw=W0*sk,sh=Hh*sk;c.width=W0;c.height=Hh;r.drawImage(X.plotno,(pw-sw)/2,(ph-sh)/2,sw,sh,0,0,W0,Hh);
   DZ.migawka();$('blysk').classList.remove('jest');void $('blysk').offsetWidth;$('blysk').classList.add('jest');aparat(false);klaw.clear();
-  const f=el('div','foto'),k=el('div','kadr wywol'),pod=el('div','podpis');pod.setAttribute('role','status');k.append(c);const nowych=l.filter(q=>!q.zna).length;pod.append(el('p','pl',l.length?(nowych?`Kliknij znaki ✗, żeby poznać słowa. Nowych: ${nowych}.`:'Wszystko na tym zdjęciu już znasz.'):'Na tym zdjęciu nic się nie wyróżnia. Podejdź bliżej.'));
-  for(const q of l){const px=(q.x*.5+.5)*pw,py=(.5-q.y*.5)*ph,u=(px-(pw-sw)/2)/sw*100,v=(py-(ph-sh)/2)/sh*100;if(u<2||u>98||v<3||v>97)continue;const b=el('button',q.zna?'zna':'',q.zna?'✓':'✗');b.type='button';b.style.left=u+'%';b.style.top=v+'%';b.setAttribute('aria-label',q.zna?q.c.es:'Nieznana rzecz');
-    b.onclick=()=>{const m=el('canvas');m.width=m.height=112;const wx=u/100*W0,wy=v/100*Hh,z=kl(q.roz*W0*1.6,120,420);m.getContext('2d').drawImage(c,kl(wx-z/2,0,W0-z),kl(wy-z/2,0,Hh-z),z,z,0,0,112,112);const nowe=poznaj(q.c.es,q.c.pl,m.toDataURL('image/jpeg',.72));zdjecia.add(q.c.es);P.zdj=[...zdjecia].slice(-60);b.className='zna';b.textContent='✓';b.setAttribute('aria-label',q.c.es);const g=el('div','rzad'),gl2=gzik('🔊',()=>czytaj(q.c.es));gl2.setAttribute('aria-label','Posłuchaj');const t=esB(q.c.es);pod.replaceChildren(t,el('p','pl',q.c.pl+(nowe?' · nowe słowo':'')));if('speechSynthesis' in window)t.after(' ',gl2);const m2=mikrofon(),es=q.c.es;pod.append(m2);P.mow=P.mow||{};if(SR&&!P.bezGlosu)sluchaj((t,k2)=>{if(!t.some(x=>Mowa.pasuje(x,es,'es')))return false;if(!P.mow[es]){P.mow[es]=1;dostan({monety:2},true)}DZ.slowo();setTimeout(()=>napiszS('Pięknie powiedziane!'),30);return true})};k.append(b)}
+  const f=el('div','foto'),k=el('div','kadr wywol'),pod=el('div','podpis');pod.setAttribute('role','status');k.append(c);const nowych=l.filter(q=>!q.zna).length;pod.append(el('p','pl',l.length?(nowych?`Kliknij znaki ×, żeby poznać słowa. Nowych: ${nowych}.`:'Wszystko na tym zdjęciu już znasz.'):'Na tym zdjęciu nic się nie wyróżnia. Podejdź bliżej.'));
+  for(const q of l){const u=q.u*100,v=q.v*100,b=el('button',q.zna?'zna':'',q.zna?'·':'×');b.type='button';b.style.left=u+'%';b.style.top=v+'%';b.setAttribute('aria-label',q.zna?q.c.es:'Nieznana rzecz');
+    b.onclick=()=>{const m=el('canvas');m.width=m.height=112;const wx=u/100*W0,wy=v/100*Hh,z=kl(q.roz*W0*1.6,120,420);m.getContext('2d').drawImage(c,kl(wx-z/2,0,W0-z),kl(wy-z/2,0,Hh-z),z,z,0,0,112,112);const nowe=poznaj(q.c.es,q.c.pl,m.toDataURL('image/jpeg',.72));zdjecia.add(q.c.es);P.zdj=[...zdjecia].slice(-60);b.className='zna';b.textContent='·';b.setAttribute('aria-label',q.c.es);const g=el('div','rzad'),gl2=gzik('🔊',()=>czytaj(q.c.es));gl2.setAttribute('aria-label','Posłuchaj');const t=esB(q.c.es);pod.replaceChildren(t,el('p','pl',q.c.pl+(nowe?' · nowe słowo':'')));if('speechSynthesis' in window)t.after(' ',gl2);const m2=mikrofon(),es=q.c.es;pod.append(m2);P.mow=P.mow||{};if(SR&&!P.bezGlosu)sluchaj((t,k2)=>{if(!t.some(x=>Mowa.pasuje(x,es,'es')))return false;if(!P.mow[es]){P.mow[es]=1;dostan({monety:2},true)}DZ.slowo();setTimeout(()=>napiszS('Pięknie powiedziane!'),30);return true})};k.append(b)}
   const r2=el('div','rzad');r2.append(gzik('Schowaj zdjęcie',schowajZdj,'wazny'));f.append(k,pod,r2);$('polaroid').replaceChildren(f);$('polaroid').hidden=false;karty.polaroid.od=0;
 }
 function schowajZdj(){przestan();$('polaroid').hidden=true;if(P.intro===1&&Object.keys(P.slowa).length>=3){P.intro=2;zapisz();setTimeout(()=>seria('rosa',OBIAD.po,()=>{ja.siedzi=false;pokazUi();zastosuj();kartka('Aparat i notes masz zawsze w rogu. Klikaj to, z czym chcesz coś zrobić. Wieś jest za drzwiami, po prawej stronie drogi.',null,7000)}),500)}else if(P.intro===1)kartka(`Poznaj jeszcze ${3-Object.keys(P.slowa).length} słowa ze zdjęcia stołu.`)}
@@ -479,7 +487,7 @@ function tykniecie(t,dt){
   if(ja.zwrot){const q=ja.zwrot;ja.k=obrot(ja.k,Math.atan2(q.x-ja.x,q.z-ja.z),1-Math.exp(-dt*8));if((q.t-=dt)<0||palec)ja.zwrot=null}
   if(ja.narz!=='mano'&&!ja.ap&&!ja.jask&&!ja.praca&&!(wedka&&wedka.jest)&&czas.value>(ja.odloz||0))wybierz('mano',true);
   if(t-oferOd>90){oferOd=t;odswiezMetke()}
-  if(ja.ap&&t-iksOd>120){iksOd=t;const l=wKadrze();$('iksy').replaceChildren(...l.map(q=>{const b=el('b',q.zna?'zna':'',q.zna?'✓':'✗');b.style.left=(q.x*.5+.5)*100+'%';b.style.top=(.5-q.y*.5)*100+'%';return b}));$('zblizenie').textContent=(1+ja.zoom*2.4).toFixed(1)+'×'}
+  if(ja.ap&&t-iksOd>120){iksOd=t;const l=wKadrze();$('iksy').replaceChildren(...l.map(q=>{const b=el('b',q.zna?'zna':'');b.style.left=(q.x*.5+.5)*100+'%';b.style.top=(.5-q.y*.5)*100+'%';return b}));$('zblizenie').textContent=(1+ja.zoom*2.4).toFixed(1)+'×'}
   if(Siec.rola()&&t-pozOd>110){pozOd=t;Siec.wyslij({t:'poz',x:+ja.x.toFixed(2),z:+ja.z.toFixed(2),y:+(ja.siedzi?ja.y+.28:ja.y+(ja.sk||0)).toFixed(2),k:+ja.k.toFixed(2),j:ja.jask?1:0,ap:ja.ap?1:0})}
 }
 function wspolne(t,dt){
@@ -510,4 +518,4 @@ await etap('Sieję trawę…',()=>{trawaG=X.trawa(dotyk?9000:26000);ptaki=W.ptak
 await etap('Zapraszam mieszkańców…',mieszkancy);
 sklad=new EffectComposer(rend,new THREE.WebGLRenderTarget(4,4,{type:THREE.HalfFloatType,samples:dotyk?2:4}));for(const c of [sklad.renderTarget1,sklad.renderTarget2]){c.depthTexture=new THREE.DepthTexture(4,4,THREE.UnsignedIntType)}sklad.addPass(new RenderPass(scena,kam));sklad.addPass(new UnrealBloomPass(new THREE.Vector2(256,256),.20,.6,1.15));sklad.addPass(X.koniec);
 addEventListener('resize',rozmiar);rozmiar();for(let n=0;n<MAKS;n++)if(!S.domy[n])S.domy[n]={etap:0,meble:[]};zastosuj();$('stan').textContent='';$('zaproszenie').hidden=false;if(!window.RECZNIE)requestAnimationFrame(t=>{ost=t;klatka(t)});
-let rt=1000;window.VILLA={idz,zlap,zlapana,wyjdzieStad,poraSnu,krok(n=1,dt=.05){for(let i=0;i<n;i++){rt+=dt*1000;czas.value+=dt;tykniecie(rt,dt);ulozKarty(rt,dt)}},rysuj:()=>rysuj(.016),karty,ja,P,X,W,J,npc,osoby,Siec,Glos,zrob,akcja,aparat,zdjecie,wKadrze,zagadaj,notes,wybierz,zamknij,wewn,tykniecie,rozmiar,targ,katalog,buduj,szukaj,wykonaj,HASLA,S:()=>S,nr:()=>nr,gram:()=>gram,oferta:()=>oferta,mapaJ:()=>mapaJ,klik,celuj,droga,kieszen,scenaKart,wedka:()=>wedka,domy,meb,info:()=>({...rend.info.render,rozd})};
+let rt=1000;window.VILLA={idz,zlap,zlapana,wyjdzieStad,poraSnu,krok(n=1,dt=.05){for(let i=0;i<n;i++){rt+=dt*1000;czas.value+=dt;tykniecie(rt,dt);ulozKarty(rt,dt)}},rysuj:()=>rysuj(.016),karty,ja,P,X,W,J,npc,osoby,Siec,Glos,zrob,akcja,aparat,zdjecie,schowajZdj,wKadrze,kam,zagadaj,notes,wybierz,zamknij,wewn,tykniecie,rozmiar,targ,katalog,buduj,szukaj,wykonaj,HASLA,S:()=>S,nr:()=>nr,gram:()=>gram,oferta:()=>oferta,mapaJ:()=>mapaJ,klik,celuj,droga,kieszen,scenaKart,wedka:()=>wedka,domy,meb,info:()=>({...rend.info.render,rozd})};
