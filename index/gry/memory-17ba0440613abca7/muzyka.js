@@ -57,6 +57,7 @@ const STYLE={
   mowa:{bpm:80,miary:4,naAkord:1,akordy:[['G','Em','C','D'],['Em','C','G','D']],tlo:.022,ciemno:620,akompI:'gitara',akomp:[[0,-1,.075],[1,1,.034],[1.5,2,.03],[2.5,3,.034],[3,1,.03]],melI:'marimba',okt:74,skala:[7,9,11,2,4],motywy:[[[0,.5],[.5,1],[2,1]],[[1,.5],[1.5,.5],[2,1.5]]],kontury:[[0,1,3],[2,1,0],[1,3,2]],glos:.034,ozdoby:['przednutka','obiegnik'],czesto:.3,rubato:.02,fala:.2},
   karty:{bpm:70,miary:3,naAkord:1,akordy:[['Am','G','F','E'],['Dm','Am','E','Am']],tlo:.024,ciemno:520,akompI:'gitara',brzdek:1,akomp:[[0,-1,.085],[1,9,.034],[2,9,.03],[2.5,9,.022]],melI:'gitara',okt:69,skala:FRYG,motywy:[[[0,1],[1,.5],[1.5,1.5]],[[0,.5],[.5,.5],[1,2]],[[1,.5],[1.5,.5],[2,1]]],kontury:[[2,1,0],[0,1,0],[3,2,1]],glos:.05,ozdoby:['mordent','tryl','przednutka'],czesto:.5,szmer:[[2.5,.009,2400],[2.75,.007,2400]],rubato:.08,fala:.35},
   sznurki:{bpm:72,miary:3,naAkord:1,akordy:[['C','G','Am','F'],['F','C','Dm','G']],tlo:.028,ciemno:650,akompI:'harfa',akomp:[[0,-1,.06],[.5,1,.026],[1,2,.03],[1.5,3,.034],[2,2,.028],[2.5,1,.024]],melI:'flet',okt:72,skala:DUR,motywy:[[[0,2],[2,1]],[[0,1],[1,2]]],kontury:[[0,1],[2,1],[1,2]],glos:.03,ozdoby:['obiegnik'],czesto:.25,rubato:.06,fala:.25},
+  kopalnia:{bpm:68,miary:4,naAkord:2,akordy:[['Am','Dm','F','E'],['Dm','Am','F','Am']],tlo:.034,ciemno:900,akompI:'marimba',akomp:[[0,-1,.06],[1.5,2,.03],[2.5,1,.034]],melI:'dzwonek',okt:72,skala:MOL,rzadko:.4,glos:.034,ozdoby:['przednutka'],czesto:.25,szmer:[[3.5,.007,5200]],rubato:.04,fala:.25},
   walka:{bpm:92,miary:4,naAkord:2,akordy:[['Am','F','Dm','E']],tlo:.028,ciemno:1100,akompI:'pizz',akomp:[[0,-1,.09],[1,-1,.05],[1.5,-1,.05],[2,1,.044],[3,-1,.06],[3.5,1,.036]],melI:'marimba',okt:69,skala:MOL,motywy:[[[0,.5],[.5,.5],[1,1]],[[2,.5],[2.5,.5],[3,1]]],kontury:[[0,1,0],[2,1,0]],glos:.036,ozdoby:['mordent'],czesto:.3,szmer:[[1,.01,1800],[3,.01,1800]],rubato:0,fala:.3}
 };
 
@@ -97,7 +98,7 @@ function takt(c,w,t,n,nazwa='swiat',nap=0){
 /* ---------- odtwarzanie: przy zmianie stylu stary cichnie, nowy wchodzi ---------- */
 let wl=trwale('muzyka')!==false,teraz=null; // teraz: {styl,wyj,nast,nr}
 /* głośność stylów wyrównana: niskie i rzadkie brzmienia potrzebują więcej, żeby było je słychać z telefonu */
-const GLOSNOSC={swiat:1.75,noc:1.85,nauka:1.95,memory:1.9,bieg:2.4,quiz:2.1,mowa:2.1,karty:1.75,sznurki:2,walka:2.1};
+const GLOSNOSC={swiat:1.75,noc:1.85,nauka:1.95,memory:1.9,bieg:2.4,quiz:2.1,mowa:2.1,karty:1.75,sznurki:2,walka:2.1,kopalnia:1.9};
 function tor(c){ // lekkie echo
   const g=c.createGain(),d=c.createDelay(1),s=c.createGain(),e=c.createGain();d.delayTime.value=.34;s.gain.value=.26;e.gain.value=.24;
   g.connect(c.destination);g.connect(d);d.connect(s).connect(d);d.connect(e).connect(c.destination);g.koniec=()=>{for(const x of [g,d,s,e])x.disconnect()};return g;

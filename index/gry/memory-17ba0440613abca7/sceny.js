@@ -149,6 +149,9 @@ function maluj(g,id,x,y,s,w,h,k,t=0){
   g.restore();
 }
 
+/* polaroid od strony oka: okienko wizjera jest dziurą, przez którą widać kadr (120 × 90 w miejscu 140, 60) */
+const KORPUS=`<svg viewBox="0 0 400 340" aria-hidden="true"><path fill="#f4ead6" fill-rule="evenodd" d="M60 40h280q26 0 28 26l10 228q0 34-34 34H56q-34 0-34-34L32 66q2-26 28-26ZM118 44v116a28 28 0 0 0 28 28h108a28 28 0 0 0 28-28V44Z"/><path fill="#d9cbb0" d="M23 270h354l1 24q0 34-34 34H56q-34 0-34-34Z"/><g><path fill="#e5483d" d="M28 212h344l.6 11H27.4Z"/><path fill="#f6a94f" d="M27.4 223h345.2l.6 11H26.8Z"/><path fill="#f6d64e" d="M26.8 234h346.4l.5 11H26.3Z"/><path fill="#5fb878" d="M26.3 245h347.4l.5 11H25.8Z"/><path fill="#4f8fd8" d="M25.8 256h348.4l.5 11H25.3Z"/></g><rect class="szybka" x="140" y="60" width="120" height="90" rx="8" fill="#1b2438"/><circle cx="338" cy="92" r="17" fill="#e5483d" stroke="#b5302a" stroke-width="4"/><rect x="46" y="76" width="42" height="28" rx="6" fill="#3a3342"/><path fill="#2a2430" fill-rule="evenodd" d="M130 24h140q20 0 20 20v116q0 22-22 22H132q-22 0-22-22V44q0-20 20-20ZM148 60q-8 0-8 8v74q0 8 8 8h104q8 0 8-8V68q0-8-8-8Z"/><rect x="138" y="58" width="124" height="94" rx="9" fill="none" stroke="#0e0b12" stroke-width="4"/><rect x="60" y="292" width="280" height="12" rx="6" fill="#2a2430"/></svg>`;
+const korpus=()=>{const d=el('div','scKorpus');d.innerHTML=KORPUS;return d};
 /* ---------- widok na żywo ---------- */
 let V=null; // {id,k,x,y,zoom,aparat,root,...}
 const ogranicz=()=>{const w=V.w/V.s,h=V.h/V.s;V.x=Math.max(0,Math.min(W-w,V.x));V.y=Math.max(0,Math.min(H-h,V.y))};
@@ -170,7 +173,7 @@ function klatka(v,t){
   const ruch=!lagodnie.matches,kx=V.x,ky=V.y;const g=V.c.getContext('2d');g.setTransform(V.d,0,0,V.d,0,0);maluj(g,V.id,kx,ky,V.s,V.w,V.h,V.k,ruch?t:0);
   ustawPola(V.pola,kx,ky,V.s,V.w,V.h);
   V.lewo.hidden=V.x<8;V.prawo.hidden=V.x>W-V.w/V.s-8;
-  if(V.aparat){const [a,b,w,h]=kadr(),q=V.ramka.style;q.left=a+'px';q.top=b+'px';q.width=w+'px';q.height=h+'px';const n=wKadrze(kadrSceny()).length;V.licz.textContent=n?`W kadrze: ${n}`:'Pusty kadr'}
+  if(V.aparat){const [a,b,w,h]=kadr(),q=V.ramka.style;q.left=a+'px';q.top=b+'px';q.width=w+'px';q.height=h+'px';const sk=w/120,kq=V.korpus.style;kq.width=400*sk+'px';kq.height=340*sk+'px';kq.left=a-140*sk+'px';kq.top=b-60*sk+'px';const n=wKadrze(kadrSceny()).length;V.licz.textContent=n?`W kadrze: ${n}`:'Pusty kadr'}
 }
 /* przyciski leżą dokładnie na rzeczach, więc działają też klawiatura i czytnik ekranu */
 function polaRzeczy(id,klik){
@@ -200,14 +203,18 @@ function otworz(id,o={}){
   const but=(t,kl,f,et)=>{const b=el('button',kl,t);b.type='button';b.onclick=f;if(et)b.setAttribute('aria-label',et);return b};
   gora.append(but('✕','scX',()=>V0.aparat?ustawAparat(false):api.zamknij(),'Zamknij'));
   V.lewo=but('‹','scStrzalka lewo',()=>{V0.cel=[V0.x-V0.w/V0.s*.6,V0.y]},'Popatrz w lewo');V.prawo=but('›','scStrzalka prawo',()=>{V0.cel=[V0.x+V0.w/V0.s*.6,V0.y]},'Popatrz w prawo');
-  V.ramka=el('div','scRamka');V.licz=el('span','scLicz');V.ramka.append(el('i'),el('i'),el('i'),el('i'),V.licz);
+  V.ramka=el('div','scRamka');V.licz=el('span','scLicz');V.ramka.append(el('i'),el('i'),el('i'),el('i'),V.licz);V.korpus=korpus();
   const dol=el('div','scDol'),zwykly=el('div','scPrzyciski'),foto=el('div','scPrzyciski foto');
   if(o.pokoje){const p=el('div','scPokoje');for(const x of o.pokoje)p.append(Object.assign(but(SCENY[x].pl.split(' ')[0],'',()=>otworz(x,Object.assign({},o,{x:null,zoom:1,aparat:V0.aparat}))),{ariaPressed:String(x===id)}));gora.append(p)}
   zwykly.append(but('📷 Aparat','glowny',()=>ustawAparat(true)),but(`🖼️ Zdjęcia (${api.zdjecia().length})`,'drugi',()=>album(znow)));
   foto.append(but('−','scZoom',()=>skala(V0.zoom/1.25),'Oddal'),but('','scMigawka',()=>pstryk(znow),'Zrób zdjęcie'),but('+','scZoom',()=>skala(V0.zoom*1.25),'Przybliż'));
   dol.append(info,zwykly,foto);const podpowiedz=t=>{const p=el('p','',t);info.replaceChildren(p);setTimeout(()=>p.remove(),5000)};
-  function ustawAparat(wl){V0.aparat=wl;root.classList.toggle('aparat',wl);if(!wl)skala(1);podpowiedz(wl?'Przesuń obraz i przybliż, a potem zrób zdjęcie.':'Przeciągnij, żeby się rozejrzeć. Dotknij rzeczy, żeby ją zbadać.')}
-  widok.append(c,pola,V.ramka,V.lewo,V.prawo);root.append(widok,gora,dol);
+  function ustawAparat(wl){
+    const bylo=root.classList.contains('aparat');V0.aparat=wl;root.classList.toggle('aparat',wl);
+    // polaroid unosi się z dołu do oka, aż wizjer wypełni kadr
+    if(wl&&!bylo&&!lagodnie.matches){V0.korpus.firstChild.animate([{transform:'translateY(38%) scale(.16) rotate(-9deg)'},{transform:'translateY(9%) scale(.2) rotate(-3deg)',offset:.4},{transform:'none'}],{duration:820,easing:'cubic-bezier(.5,0,.2,1)'});V0.ramka.animate([{opacity:0},{opacity:0,offset:.8},{opacity:1}],{duration:950})}
+    if(!wl)skala(1);podpowiedz(wl?'Patrzysz przez wizjer. Celuj, przesuwając obraz, przybliż i zrób zdjęcie.':'Przeciągnij, żeby się rozejrzeć. Dotknij rzeczy, żeby ją zbadać.')}
+  widok.append(c,pola,V.korpus,V.ramka,V.lewo,V.prawo);root.append(widok,gora,dol);
   // rozglądanie: przeciąganie po całym obrazie, także zaczęte na rzeczy
   let d=null,ciag=false;const palce=new Map();
   widok.addEventListener('pointerdown',e=>{palce.set(e.pointerId,[e.clientX,e.clientY]);if(palce.size===1){d=[e.clientX,e.clientY,V0.x,V0.y];ciag=false;V0.cel=null}else if(V0.aparat){const [a,b]=[...palce.values()];d=null;V0.szczyp=[Math.hypot(a[0]-b[0],a[1]-b[1]),V0.zoom];ciag=true}});
@@ -236,6 +243,15 @@ function zdjecie(z,wroc,nowe){
   kart.append(obrazZdjecia(z,760),pola);p.append(kart,pod);info.append(el('p','',r.length?'Dotknij rzeczy na zdjęciu, żeby ją poznać.':'Na tym zdjęciu nic nie ma. Spróbuj inny kadr.'));
   const g=el('div','scPrzyciski'),a=el('button','glowny',nowe?'📷 Następne zdjęcie':'Wracam'),b=el('button','drugi','Usuń zdjęcie');a.type=b.type='button';a.onclick=wroc;b.onclick=()=>{api.usun(z);wroc()};g.append(a,b);
   root.append(p,info,g);api.okno(root,'scena');
+  /* tło: rozmyte miejsce za aparatem; polaroid opuszcza się od oka i wysuwa zdjęcie, które potem się wywołuje */
+  const tl=obrazZdjecia(z,320);tl.className='scTlo';root.prepend(tl);
+  if(nowe&&!lagodnie.matches){
+    const k=korpus();k.classList.add('opuszczany');root.append(k);const R=root.getBoundingClientRect(),f=p.getBoundingClientRect(),w=Math.min(330,R.width*.8),h=w*.85,x=(R.width-w)/2,y=R.height-h*.92,czas=3000;
+    Object.assign(k.style,{width:w+'px',height:h+'px',left:x+'px',top:y+'px'});const s0=Math.min(6,R.width*.9/(w*.3)),q=w*.56/f.width,px=R.width/2-(f.left-R.left+f.width/2),srodek=f.top-R.top+f.height/2,tr=(cy,s,o=0)=>`translate(${px}px,${cy-srodek}px) scale(${s}) rotate(${o}deg)`,ph=f.height*q;
+    k.firstChild.animate([{transform:`translateY(${R.height*.4-(y+h*.31)}px) scale(${s0})`,transformOrigin:'50% 31%'},{transform:'none',transformOrigin:'50% 31%',offset:.27,easing:'linear'},{transform:'translateY(4px)',offset:.33},{transform:'translateY(-2px)',offset:.4},{transform:'translateY(2px)',offset:.48},{transform:'none',offset:.62,easing:'ease-in'},{transform:'translateY(130%) rotate(5deg)',offset:.86},{transform:'translateY(130%)'}],{duration:czas,easing:'cubic-bezier(.4,0,.2,1)'}).onfinish=()=>k.remove();
+    p.animate([{transform:tr(y+h*.14+ph/2,q),opacity:0},{transform:tr(y+h*.14+ph/2,q),opacity:0,offset:.26},{transform:tr(y+h*.14+ph/2,q),opacity:1,offset:.29,easing:'linear'},{transform:tr(y+h*.14-ph/2,q),opacity:1,offset:.6,easing:'cubic-bezier(.3,0,.2,1)'},{transform:tr(srodek,1.03,-2),offset:.88},{transform:'none'}],{duration:czas});
+    for(const e of [info,g])e.animate([{opacity:0},{opacity:0,offset:.85},{opacity:1}],{duration:czas});setTimeout(()=>root.isConnected&&api.wysuwa(),czas*.29);
+  }
   const uloz=()=>{if(!root.isConnected)return obs.disconnect();const w=kart.clientWidth;if(w)ustawPola(pola,z.q[0],z.q[1],w/z.q[2],w,w*z.q[3]/z.q[2])};const obs=new ResizeObserver(uloz);obs.observe(kart);uloz();
 }
 function album(wroc){

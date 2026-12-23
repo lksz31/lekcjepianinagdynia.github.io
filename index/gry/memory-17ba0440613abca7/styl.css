@@ -307,8 +307,8 @@ button:disabled{opacity:.45;cursor:not-allowed}
 #swZad{position:absolute;left:8px;top:8px;margin:0;padding:0;list-style:none;display:grid;gap:4px;justify-items:start;max-width:calc(100% - 140px);pointer-events:none}
 #swZad li{padding:.2rem .6rem;border-radius:5px;background:#152a52e0;font-size:.92rem;font-weight:700;line-height:1.25}
 #swZad .gotowe{background:#1f7d42}
-#swMapa{position:absolute;right:8px;top:8px;width:120px;height:100px;border:2px solid var(--biel);border-radius:8px;cursor:zoom-in;z-index:1}
-#swMapa.duza{width:min(96cqw - 16px,115cqh - 16px,720px);height:auto;aspect-ratio:6/5;cursor:zoom-out;z-index:2}
+#swMapa{position:absolute;right:8px;top:8px;width:126px;height:84px;border:2px solid var(--biel);border-radius:8px;cursor:zoom-in;z-index:1}
+#swMapa.duza{width:min(96cqw - 16px,115cqh - 16px,720px);height:auto;aspect-ratio:3/2;cursor:zoom-out;z-index:2}
 #swMoce{position:absolute;left:8px;bottom:8px;display:flex;flex-wrap:wrap;gap:5px;max-width:calc(100% - 16px)}
 .moc kbd{position:absolute;right:3px;top:1px;font:700 .7rem/1.2 'Alegreya Sans',sans-serif;color:var(--szafran)}@media(hover:none){.moc kbd{display:none}}
 @media(max-width:699px){.moc{width:58px;min-height:52px}.moc span{font-size:20px}.moc small{font-size:.66rem}}
@@ -499,8 +499,9 @@ aside{padding-top:1.5rem}
 #tryb{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr))}#tryb label{text-align:center}
 
 /* widok z pierwszej osoby i zdjęcia */
-#swAlbum{position:absolute;right:8px;top:114px;width:120px;min-height:40px;border:2px solid var(--biel);border-radius:8px;background:#152a52e0;color:var(--biel);font-weight:700}
-#swMapa.duza~#swAlbum{display:none}
+.swBok{position:absolute;right:8px;width:126px;min-height:40px;border:2px solid var(--biel);border-radius:8px;background:#152a52e0;color:var(--biel);font-weight:700}#swAparat{top:98px}#swAlbum{top:142px}#swTorba{top:186px}
+#swMapa.duza~.swBok{display:none}
+@media(max-width:600px){.swBok{width:40px;padding:0;font-size:1.15rem}.swBok span{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}#swAparat,#swAlbum,#swTorba{top:98px}#swAparat{right:94px}#swAlbum{right:51px}}
 #swOkno.scena{display:block;padding:0;background:#0b1530;overflow:hidden}
 .scena{position:absolute;inset:0;color:var(--biel)}.scWidok{position:absolute;inset:0 0 72px;overflow:hidden;touch-action:none;cursor:grab}.scWidok:active{cursor:grabbing}.scWidok canvas{display:block;width:100%;height:100%}
 .scPola{position:absolute;inset:0;overflow:hidden;pointer-events:none}.scPola .scRzecz{position:absolute;left:0;top:0;padding:0;border:0;background:none;border-radius:50%;pointer-events:auto;cursor:pointer;touch-action:none;min-height:0}
@@ -519,9 +520,18 @@ aside{padding-top:1.5rem}
 .scPokoje{order:1;flex:0 1 auto;margin:0 auto;display:flex;gap:4px;padding:4px;border-radius:8px;background:#152a52e8}.scPokoje button{min-height:44px;padding:0 .9rem;border:0;border-radius:6px;background:none;color:var(--biel);font-weight:700}.scPokoje [aria-pressed=true]{background:var(--szafran);color:var(--tusz)}
 .scPrzyciski.foto,.scRamka{display:none}.aparat .scPrzyciski.foto{display:flex;gap:26px}.aparat .scPrzyciski:not(.foto),.aparat .scPokoje,.aparat .scStrzalka,.aparat .scPola{display:none}
 .scMigawka{width:76px;height:76px;border-radius:50%;border:6px solid #fff;background:radial-gradient(#e5483d 58%,#14233f 60%)}.scMigawka:active{transform:scale(.92)}.scZoom{width:52px;height:52px;border:0;border-radius:50%;background:#152a52e8;color:var(--biel);font-size:1.7rem;font-weight:700}
-.aparat .scRamka{display:block;position:absolute;box-shadow:0 0 0 2000px #0b1530b0;pointer-events:none}.scRamka i{position:absolute;width:34px;height:34px;border:0 solid #fff}.scRamka i:nth-child(1){left:0;top:0;border-width:4px 0 0 4px}.scRamka i:nth-child(2){right:0;top:0;border-width:4px 4px 0 0}.scRamka i:nth-child(3){left:0;bottom:0;border-width:0 0 4px 4px}.scRamka i:nth-child(4){right:0;bottom:0;border-width:0 4px 4px 0}.scLicz{position:absolute;right:8px;bottom:8px;padding:.1rem .6rem;border-radius:6px;background:#14233fcc;font-weight:700}
+.aparat .scRamka{display:block;position:absolute;pointer-events:none}.scRamka i{position:absolute;width:34px;height:34px;border:0 solid #fff}.scRamka i:nth-child(1){left:0;top:0;border-width:4px 0 0 4px}.scRamka i:nth-child(2){right:0;top:0;border-width:4px 4px 0 0}.scRamka i:nth-child(3){left:0;bottom:0;border-width:0 0 4px 4px}.scRamka i:nth-child(4){right:0;bottom:0;border-width:0 4px 4px 0}.scLicz{position:absolute;right:8px;bottom:8px;padding:.1rem .6rem;border-radius:6px;background:#14233fcc;font-weight:700}
 .scZdjecie,.scAlbum{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;gap:12px;padding:12px;overflow:auto;background:#1d2b4f}.scZdjecie>:first-child{margin-top:auto}.scZdjecie>:last-child{margin-bottom:auto}
 .scPolaroid{padding:12px 12px 6px;border:0;border-radius:4px;background:#fffdf6;color:var(--tusz);box-shadow:0 8px 26px #0007;text-align:center}.scZdjecie .scPolaroid{width:min(100%,680px,calc((100cqh - 230px)*1.33))}.scObraz{position:relative}.scPolaroid canvas{display:block;width:100%;height:auto}.scPodpis{margin:.4rem 0 .2rem;font-weight:700}
-.wywolywane{animation:scWysuwa .5s cubic-bezier(.2,1.2,.4,1)}.wywolywane canvas{animation:scWywolaj 1.6s ease-out}@keyframes scWysuwa{from{transform:translateY(60%) rotate(-5deg)}}@keyframes scWywolaj{from{filter:brightness(2.4) saturate(0)}}
+.wywolywane canvas,.wywolywane .scPola{animation:scWywolaj 4.4s ease-in}.wywolywane .scPola{animation-name:scKropki}@keyframes scWywolaj{0%,42%{filter:brightness(.16) sepia(1) saturate(.6)}70%{filter:brightness(.7) sepia(.7) contrast(.8)}}@keyframes scKropki{0%,75%{opacity:0}}
 .scAlbum h2{margin:0}.scLista{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;width:min(100%,860px)}.scLista .scPolaroid{display:grid;padding:8px 8px 6px;cursor:pointer}.scLista small{margin:0;color:var(--tusz)}.scLista span{margin-top:.3rem;font-weight:700;line-height:1.15}
 @media(prefers-reduced-motion:reduce){.wywolywane,.wywolywane canvas,.scRzecz::after{animation:none!important}}
+
+/* polaroid przy oku */
+.scKorpus{position:absolute;display:none;pointer-events:none}.scKorpus svg{display:block;width:100%;height:100%;transform-origin:50% 31%;filter:drop-shadow(0 10px 24px #0008)}.aparat .scKorpus{display:block}.scKorpus.opuszczany{display:block;z-index:2}.aparat .scWidok{background:#1b1720}
+.scZdjecie .scTlo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(9px) brightness(.55);margin:0}.scZdjecie{overflow:hidden auto}.scZdjecie>*{position:relative;flex:none}.scZdjecie>.scTlo,.scZdjecie>.scKorpus{position:absolute}.scZdjecie>.scTlo+*{margin-top:auto}.scZdjecie>.scPrzyciski{margin-bottom:auto}
+/* ogród, plecak, rozbudowa, kopalnia */
+.zySiatka{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px;max-height:52cqh;overflow:auto;padding:2px;margin:.4rem 0 .8rem}.zySiatka .swTowar{min-width:0;overflow-wrap:anywhere}.zySiatka .swTowar span{font-weight:700}.zyIkona{display:block}.swOdp~.zyIkona,.swKarta>.zyIkona{margin:0 auto .4rem}.zyBrak{opacity:.55}.zyBrak .zyIkona{filter:brightness(0) opacity(.35)}
+.zyRoz{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;padding:.6rem 0;border-top:2px solid #dbe2f1}.zyRoz i{font-style:normal;font-size:1.9rem;text-align:center}.zyRoz div{display:grid;line-height:1.25}.zyRoz small{margin:0;color:#41557f}.zyRoz span{font-weight:700}.zyRoz .glowny,.zyRoz .drugi{width:auto;margin:0;padding:0 1rem}@media(max-width:480px){.zyRoz{grid-template-columns:36px 1fr}.zyRoz button{grid-column:2}}
+.scena.zyPod{background:#120c18}.zyWidok{position:absolute;inset:0;touch-action:none;cursor:crosshair}.zyWidok canvas{display:block;width:100%;height:100%}.zyAkcja{position:absolute;right:12px;bottom:16px;min-height:60px;box-shadow:0 4px 18px #0007;touch-action:none}.zyNad{position:absolute;inset:0;display:grid;place-items:center;padding:10px;background:#0b153099;z-index:3}.zySlowo{font-size:1.7rem;text-align:center}#swZad .dramat{background:#7a2f63e8}
+.scKorpus .szybka{opacity:0}.scKorpus.opuszczany .szybka{opacity:1;animation:scSzybka .8s}@keyframes scSzybka{0%,40%{opacity:0}}
