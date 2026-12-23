@@ -390,7 +390,7 @@ if (R) {
     domek: 1.23, palec: 2.12, schodki: 1.09, dzwonek: 1.0, trzciny: 0.6, metronom: 0.59, metronom2: 0.62, mostek: 1.76,
     paproc: 0.78, bebniak: 0.99, grota: 0.99, grzybki: 0.85, kolejka: 0.87, zator: 1.06 };
   const views = [], atlas = {};
-  const loadAtlas = n => atlas[n] || (atlas[n] = new Promise(r => L.load(A + 'spr/' + n + '.webp?v=2', t => { t.colorSpace = THREE.SRGBColorSpace; r(t); })));
+  const loadAtlas = n => atlas[n] || (atlas[n] = new Promise(r => L.load(A + 'spr/' + n + '.webp?v=3', t => { t.colorSpace = THREE.SRGBColorSpace; r(t); })));
   function spr(n, x, yy, h, ci = 3) {
     loadAtlas(n).then(base => {
       const t = base.clone(); t.repeat.set(1 / 8, 1); t.needsUpdate = true;
@@ -893,13 +893,13 @@ if (R) {
   /* łapki Chmurki: miękkie obłoczki po bokach. Burzowa wygraża piąstkami (a przy błyskawicy podnosi łapki),
      wesoła macha na powitanie. Obracają się wokół „barku” przy ciele chmurki. */
   // geometria w pikselach obrazka ciała (769×603): barki, w których łapki łączą się z ciałem, i rozmiary łapek
-  const ARM = { bw: 769, bh: 603, l: { px: 76, py: 352, w: 101, h: 125, src: 'chmurka-reka-l' }, r: { px: 696, py: 352, w: 100, h: 126, src: 'chmurka-reka-p' } };
+  const ARM = { bw: 769, bh: 603, l: { px: 89, py: 355, w: 145, h: 154, cx: 0.8, src: 'chmurka-reka-l' }, r: { px: 683, py: 355, w: 143, h: 154, cx: 0.203, src: 'chmurka-reka-p' }, cy: 0.156 };   // cx, cy: bark na obrazku łapki
   const arms = [];
   function cloudArms(body) {
     [['l', -1], ['r', 1]].forEach(([k, side]) => {
-      const g = ARM[k], t = L.load(A + 'spr/' + g.src + '.webp'); t.colorSpace = THREE.SRGBColorSpace;
+      const g = ARM[k], t = L.load(A + 'spr/' + g.src + '.webp?v=2'); t.colorSpace = THREE.SRGBColorSpace;
       const a = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false, alphaTest: 0.05 }));
-      a.center.set(side < 0 ? 1 : 0, 0); a.renderOrder = 27; a.visible = false; M.add(a);
+      a.center.set(g.cx, ARM.cy); a.renderOrder = body.renderOrder + 1; a.material.depthTest = body.material.depthTest; a.visible = false; M.add(a);
       arms.push({ a, body, side, g, ph: Math.random() * 6 });
     });
   }
@@ -1209,7 +1209,7 @@ if (R) {
   }
   function layout() {
     marks.forEach(m => M.remove(m)); dots.forEach(d => M.remove(d)); extras.forEach(m => M.remove(m)); marks = []; dots = []; extras = [];
-    // treningi (ping-pong, skakanka): zawsze otwarte kółka u podnóża, obok początku ścieżki
+    // treningi (ping-pong, skakanka, guma): zawsze otwarte kółka u podnóża, obok początku ścieżki
     (data.extra || []).forEach((e, k) => {
       const ex = -3.2 - k * 2.6, ey = PY0 + 0.15;   // pozycję i tak ustawia klatka: obok kibica
       const m = stick(new THREE.Mesh(markGeo, new THREE.MeshBasicMaterial({ map: markTex({ state: 'open', label: e.label, icon: e.icon, stars: 0 }), transparent: true, opacity: 0.95, depthWrite: false, depthTest: false })), ex, ey, 0.06);
@@ -1379,7 +1379,7 @@ if (R) {
       const i0 = Math.max(0, Math.min(marks.length - 1, Math.floor(kibU))), i1 = Math.min(marks.length - 1, i0 + 1), f = kibU - i0;
       const kp = posAt(kibU); let ky = kp.y + (kp.lift ? 1.1 - Math.sin(kp.f * Math.PI) * 0.4 : 0), kx = kp.x;
       if (kp.lift) { const L2 = lifts.find(l => l.i === Math.floor(kibU)); if (L2 && L2.sa && L2.sb) { const q = liftPt(L2, kp.f); kx = q.x - (L2.sa.position.x - L2.sa.userData.bx); ky = q.y - 0.8; } }   // w kolejce kibic jedzie wagonikiem po linie
-      extras.forEach((e, k) => { const ox = k ? 2.6 : -2.6; stick(e, kx + ox, ky - 1.25, 0.06); follow(e); e.visible = !far; });   // ping-pong i skakanka zawsze obok nas
+      extras.forEach((e, k) => { const ox = [-2.6, 2.6, 0][k] || 0, oy = k === 2 ? -2.3 : -1.25; stick(e, kx + ox, ky + oy, 0.06); follow(e); e.visible = !far; });   // treningi zawsze obok nas
       stick(kib, kx, ky + 0.8, 0.14); follow(kib); kibSh.visible = !kp.lift && !far; stick(kibSh, kx, ky + 0.05, 0.1, 1, 0.45); follow(kibSh);
       cover.forEach(s => { const u = s.userData; u.dx += u.sp * dt; if (u.dx > 32) u.dx -= 64; const yy = fogY + u.r * 2.6 + u.dy, show = yy < TOP + 6 && !far;
         s.visible = show; if (show) s.position.set(camX + u.dx, yy, zBase(yy) + 0.5 + (u.r % 2) * 0.3); });

@@ -729,6 +729,51 @@ h1.logo img{height:clamp(34px,6vw,54px);width:auto;display:block;filter:drop-sha
 .mnode.locked .mc{background:url('ui/kamien.webp') center/contain no-repeat!important;border:none!important;box-shadow:none!important;}
 .mnode.locked .mc img.lk{width:46%;height:46%;}
 .code-in{display:flex;gap:6px;align-items:center;}.code-in input{width:110px;padding:7px 10px;border:2px solid var(--line);border-radius:12px;font:inherit;font-weight:700;}
+/* ══ Minigra: guma balonowa (js/guma.js) ══ */
+.dl-msg{position:absolute;background:rgba(255,255,255,0.95);border-radius:16px;padding:8px 16px;font-weight:800;color:var(--navy);text-align:center;box-shadow:0 4px 12px rgba(15,23,42,0.12);z-index:20;}
+.dl-msg:empty{display:none;}
+.guma-scene{background:#cfeaf5;overflow:hidden;}
+.dl-bg{position:absolute;background:url('tla/tlo-polanka.webp') 0 0/100% 100% no-repeat;pointer-events:none;}
+.dl-rug{position:absolute;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,#ffd9ea 0 58%,#fff 59% 66%,#ffb3d1 67% 90%,#f79cc0 91% 100%);box-shadow:0 5px 0 #e58bb0,0 12px 18px rgba(60,90,30,.28);pointer-events:none;}
+.dl-world{position:absolute;inset:0;isolation:isolate;pointer-events:none;}
+.dl-act{position:absolute;left:0;top:0;will-change:transform;}
+.dl-act .bd{position:absolute;inset:0;transform-origin:50% 100%;}
+.dl-act img{width:100%;height:100%;object-fit:contain;object-position:bottom;display:block;}
+.dl-act .sh{position:absolute;left:12%;right:12%;bottom:-4%;height:13%;border-radius:50%;background:radial-gradient(closest-side,rgba(50,75,25,.38),rgba(50,75,25,0));}
+.dl-act b{position:absolute;left:2%;top:4%;width:34px;height:34px;border-radius:50%;border:3px solid #fff;color:#fff;font:900 1.1rem Nunito,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(30,58,138,.25);opacity:0;transform:scale(.3);transition:opacity .2s,transform .25s;}
+.dl-act.on b{opacity:1;transform:none;}
+.dl-post{position:absolute;transform:translate(-50%,-100%);width:auto;}
+.dl-tab{position:absolute;transform:translate(-50%,-100%);height:auto;filter:drop-shadow(0 5px 4px rgba(50,75,25,.25));}
+.dl-rope{position:absolute;}
+.dl-pad,.dl-ball{position:absolute;left:0;top:0;}
+.dl-pad{background:url('ui/paletka-pp.webp') center/contain no-repeat;transform-origin:50% 90%;}
+.dl-ball{background:url('ui/pileczka.webp') center/contain no-repeat;}
+.dl-msg{left:0;right:0;bottom:8px;margin:0 auto;transform:none;width:max-content;max-width:94%;}
+@media (max-width:640px){.dl-msg{font-size:.86rem;padding:7px 13px;}}
+@media (max-height:430px){.dl-msg{font-size:.74rem;padding:3px 12px;bottom:3px;}.dl-act b{width:24px;height:24px;font-size:.85rem;border-width:2px;}}
+.dl-stage{position:absolute;pointer-events:none;--u:1;}
+.dl-balloon{position:absolute;left:62%;top:42%;width:0;height:0;}
+.dl-balloon i,.dl-balloon .dl-mark{position:absolute;left:0;top:0;transform:translate(-50%,-50%);border-radius:50%;}
+.dl-balloon i{z-index:3;width:calc((22px + 200px * var(--f,0)) * var(--u,1));height:calc((22px + 200px * var(--f,0)) * var(--u,1));background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95) 0 6%,rgba(255,214,236,.9) 14%,rgba(255,140,198,.85) 55%,rgba(226,87,154,.9) 100%);box-shadow:inset -6px -8px 16px rgba(180,40,110,.25);transition:opacity .2s;}
+.dl-balloon .dl-mark{z-index:2;}
+.dl-balloon i{margin-left:calc(var(--dx,0) * (11px + 100px * var(--f,0)) * var(--u,1));margin-top:calc(var(--dy,0) * (11px + 100px * var(--f,0)) * var(--u,1));}
+.dl-balloon .dl-mark.hi{margin-left:calc(var(--dx,0) * (11px + 100px * var(--b,1)) * var(--u,1));margin-top:calc(var(--dy,0) * (11px + 100px * var(--b,1)) * var(--u,1));}
+.dl-balloon .dl-mark.lo{margin-left:calc(var(--dx,0) * (11px + 100px * var(--a,0.5)) * var(--u,1));margin-top:calc(var(--dy,0) * (11px + 100px * var(--a,0.5)) * var(--u,1));}
+.dl-balloon .dl-mark.hi{width:calc((22px + 200px * var(--b,1)) * var(--u,1));height:calc((22px + 200px * var(--b,1)) * var(--u,1));background:rgba(74,190,110,0.14);border:3px dashed rgba(46,150,80,0.6);}
+.dl-balloon .dl-mark.lo{width:calc((22px + 200px * var(--a,0.5)) * var(--u,1));height:calc((22px + 200px * var(--a,0.5)) * var(--u,1));border:3px dashed rgba(46,150,80,0.6);background:rgba(255,255,255,0.3);}
+.dl-balloon.inzone i{box-shadow:0 0 0 4px rgba(74,190,110,0.55),0 0 18px rgba(74,190,110,0.6),inset -6px -8px 16px rgba(180,40,110,.25);}
+.dl-balloon.popok i{animation:dlPyk .5s ease-out forwards;}
+.dl-balloon.gone i{opacity:0;transition:none;}
+.dl-kept{position:absolute;transform:translate(-50%,-50%);border-radius:50%;pointer-events:auto;touch-action:none;cursor:grab;z-index:7;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95) 0 6%,hsla(var(--h),95%,88%,.92) 14%,hsla(var(--h),85%,68%,.88) 58%,hsla(var(--h),70%,52%,.92) 100%);box-shadow:inset -5px -7px 12px rgba(0,0,0,.12);display:flex;align-items:center;justify-content:center;user-select:none;}
+.dl-kept.grab{cursor:grabbing;filter:brightness(1.08);}
+.dl-kept b{color:#fff;font:900 .95rem Nunito,system-ui,sans-serif;text-shadow:0 1px 2px rgba(0,0,0,.3);}
+.dl-kept::after{content:'';position:absolute;left:50%;top:100%;width:2px;height:14px;background:rgba(120,90,110,.45);transform:translateX(-50%);}
+.dl-balloon.burst i{animation:dlBurst .25s ease-out forwards;}
+.dl-balloon.burst .dl-mark,.dl-balloon.gone .dl-mark,.dl-balloon.shrink .dl-mark{opacity:0;transition:opacity .2s;}
+.dl-balloon.shrink i{animation:dlShrink .6s ease-in forwards;}
+@keyframes dlPyk{0%{transform:translate(-50%,-50%) scale(1)}40%{transform:translate(-50%,-50%) scale(1.08)}100%{transform:translate(-50%,-50%) scale(1.15);opacity:0}}
+@keyframes dlBurst{to{transform:translate(-50%,-50%) scale(1.5);opacity:0}}
+@keyframes dlShrink{to{transform:translate(-50%,-50%) scale(.1);opacity:.4}}
 </style>
 </head>
 <body>
@@ -784,11 +829,12 @@ h1.logo img{height:clamp(34px,6vw,54px);width:auto;display:block;filter:drop-sha
 <div id="overlay" class="overlay hidden"></div>
 <div id="bubbles"></div>
 
-<script src="js/dane.js?v=202612202120"></script>
+<script src="js/dane.js?v=202612240100"></script>
 <script src="js/dzwiek.js?v=202612211500"></script>
 <script src="js/harmonia.js?v=202612172200"></script>
-<script src="js/gra.js?v=202612231200"></script>
-<script src="js/minigry.js?v=202612211400"></script>
-<script type="module" src="js/gora.js?v=202612231200"></script>
+<script src="js/gra.js?v=202612240100"></script>
+<script src="js/minigry.js?v=202612240100"></script>
+<script src="js/guma.js?v=202612240100"></script>
+<script type="module" src="js/gora.js?v=202612240100"></script>
 </body>
 </html>

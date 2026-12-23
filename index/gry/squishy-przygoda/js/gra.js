@@ -166,7 +166,7 @@ function renderMap(kc, cur) {
           label: s.game ? SQ_GAMES[s.game].icon : s.fly ? SQ_FLY_LEVELS[s.fly].icon : String(s.ex),
           icon: s.game ? s.game : s.fly ? 'lot' + s.fly : null };   // własna ikonka ui/ikony/<icon>.webp (jeśli jest)
       }),
-      extra: ['pong', 'skakanka'].map(g => ({ key: g, label: SQ_GAMES[g].icon, icon: g, title: SQ_GAMES[g].title + ' — trening' })),
+      extra: ['pong', 'skakanka', 'guma'].map(g => ({ key: g, label: SQ_GAMES[g].icon, icon: g, title: SQ_GAMES[g].title + ' — trening' })),
       onExtra: g => { SqAudio.pop(); openStation(practiceStation(g)); },
       onPick: (i, x, y) => {
         const a = document.createElement('div'); a.style.cssText = 'position:fixed;left:' + x + 'px;top:' + (y - 20) + 'px;width:1px;height:1px';
@@ -209,7 +209,7 @@ function renderMap(kc, cur) {
 }
 $('#mapToggle') && ($('#mapToggle').onclick = () => { const l = $('#chapters'); l.classList.toggle('hidden'); $('#mapToggle').textContent = l.classList.contains('hidden') ? '📋 Pokaż listę zadanek' : '📋 Ukryj listę zadanek'; });
 
-/* Trening (poza mapą): ping-pong i skakanka z odkrytymi już zwierzątkami-nutami. */
+/* Trening (poza mapą): ping-pong, skakanka i guma balonowa z odkrytymi już zwierzątkami-nutami. */
 function practiceStation(game) {
   const notes = SQ_ORDER.split('').filter(hasChar).join('') || 'CDE';
   const ch = notes.length >= 7 ? 2 : notes.length >= 5 ? 1 : 0;
@@ -306,7 +306,7 @@ function renderHome() {
   // trening: zawsze dostępne minigry z odkrytymi nutami
   const known = SQ_ORDER.split('').filter(hasChar);
   $('#practice').innerHTML = '<h3>🎮 Trening — zawsze dostępny</h3><div class="sub">Ćwicz z odkrytymi zwierzątkami: ' + known.join(' ') + '</div><div class="practice-list">' +
-    ['pong', 'skakanka'].map(g => { const ps = practiceStation(g), rec = ST.records && ST.records[ps.id];
+    ['pong', 'skakanka', 'guma'].map(g => { const ps = practiceStation(g), rec = ST.records && ST.records[ps.id];
       return '<button class="practice-item" data-g="' + g + '"><span class="pi-icon">' + btnIcon(g, SQ_GAMES[g].icon) + '</span><b>' + SQ_GAMES[g].title + '</b>' +
         '<small>' + (rec ? 'rekord: ' + rec : 'zagraj!') + '</small></button>'; }).join('') + '</div>';
   $('#practice').querySelectorAll('.practice-item').forEach(b => b.onclick = () => { SqAudio.pop(); openStation(practiceStation(b.dataset.g)); });
@@ -1001,6 +1001,7 @@ document.addEventListener('keyup', e => { let n = e.key.toUpperCase(); if (n ===
 ['pointerup', 'pointercancel'].forEach(ev => document.addEventListener(ev, () => releaseHold(null, 'tap')));
 window.addEventListener('blur', () => endHold(false));
 function holdLevel(rms) {                          // mikrofon: falka trwa, dopóki dźwięk brzmi
+  if (typeof SqGuma !== 'undefined') SqGuma.level(rms);   // guma balonowa też słucha, jak długo brzmi nuta
   if (!HOLD || HOLD.src !== 'mic') return;
   const now = performance.now();
   if (rms > 0.006) HOLD.quietSince = 0;
@@ -1104,7 +1105,7 @@ function finishStation(stars, stats) {
     '<div class="result-stats">' + stats + '</div>' +
     '<div class="portrait talk"><img src="' + kc.img + '" alt=""></div><div class="say">' + esc(msg) + '</div>' +
     '<div class="btns">' + (stars && next ? '<button class="big-btn" id="rNext">Dalej ▶</button>' : '') +
-    '<button class="big-btn ' + (stars ? 'blue' : '') + '" id="rAgain">↻ Jeszcze raz</button><button class="big-btn gray" id="rMap">Mapa</button></div></div>');
+    (s.game === 'guma' ? '<button class="big-btn" id="rCont">▶ Graj dalej</button>' : '') + '<button class="big-btn ' + (stars ? 'blue' : '') + '" id="rAgain">↻ Jeszcze raz</button><button class="big-btn gray" id="rMap">Mapa</button></div></div>');
   const sp = card.querySelectorAll('.result-stars span');
   // gwiazdki zapełniają się procentowo: zdobyte są pełne, a następna wypełnia się tyle, ile brakuje do niej w wyniku
   const pct = starPct(stars, stats), fill = Math.max(stars, Math.min(3, pct * 3));
@@ -1115,6 +1116,7 @@ function finishStation(stars, stats) {
   const usedMic = G.useMic;
   const after = cb => { stopTalk(); closeOv(); runUnlocks(cb); };
   if ($('#rNext')) $('#rNext').onclick = () => after(() => { stopPlay(); showHomeQuiet(); openStation(next.idx); });
+  if ($('#rCont')) $('#rCont').onclick = () => after(() => { stopPlay(); startPlay(Object.assign(practiceStation(s.game), { cont: true }), usedMic); });   // guma: zebrane balony zostają
   $('#rAgain').onclick = () => after(() => { stopPlay(); startPlay(s.practice ? practiceStation(s.game) : s.idx, usedMic); });
   $('#rMap').onclick = () => after(() => goHome());
 }
