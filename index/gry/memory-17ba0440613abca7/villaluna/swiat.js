@@ -88,7 +88,7 @@ export function chata(id,x,y,z,ry,etap,o={}){
     przebij(sz,[[2.2,...ow],[-2.2,...ow]],(s,L,a,b)=>{const e=(Math.abs(s-L/2+X)<.01?-rog:0)+(Math.abs(s+L/2-X)<.01?rog:0);mur(L+Math.abs(e),b-a,gr2,s+e/2,y0+(a+b)/2,-Z)});sciana(-X,-Z,X,-Z,.2);okna.push([2.2,-Z,Math.PI],[-2.2,-Z,Math.PI]);
     for(const q of [-1,1]){const l=q>0?[[.9,...ow]]:[[1.6,...ow]];przebij(g,l,(s,L,a,b)=>mur(gr2,b-a,L,q*X,y0+(a+b)/2,s));sciana(q*X,-Z,q*X,Z,.2);okna.push([q*X,l[0][0],q*Math.PI/2])}
     daj('tynk',klocek(sz+.34,.5,gr2+.06),0,.32,-Z,0,0,0,akc);for(const q of [-1,1])daj('tynk',klocek(gr2+.06,.5,g+.34),q*X,.32,0,0,0,0,akc);for(const q of [-1,1])daj('tynk',klocek(X-.65,.5,gr2+.06),q*(X+.65)/2,.32,Z,0,0,0,akc);
-    wn={id,x,z,m:tu().clone().invert(),a:X,b:Z,y0:y,y1:y+wy+2.4};
+    wn={id,x,z,m:tu().clone().invert(),a:X,b:Z,y0:y,y1:y+wy+2.4,dach:etap>=5,okna:okna.map(([a,b,k])=>[a,b,-Math.sin(k),-Math.cos(k)])};
     const cg=(es,pl,a,b,c,r,zz=b)=>{slowo(es,pl,a,b,c,r,zz);cele.at(-1).wn=id};
     cg('el suelo','podłoga',-1.2,.25,1.6,.55,.3);cg('la pared','ściana',-X+.2,1.9,-1.4,.6);
     if(etap>=3){daj('drewno',klocek(1.5,.16,.42),0,2.52,Z,0,0,0,KOL.ciemne);for(const q of [-1,1])daj('drewno',klocek(.1,2.25,.36),q*.62,1.32,Z,0,0,0,KOL.ciemne);w(macierz(-.58,.2,Z+.14,-1.75),()=>{daj('drewno',klocek(1.14,2.18,.07,.9),.57,1.1,0,0,0,0,akc);daj('metal',new THREE.SphereGeometry(.04,12,8),1.03,1.05,.06,0,0,0,0xd0a040);for(const q of [.35,1.85])daj('zelazo',klocek(.7,.05,.085),.4,q,0)});slowo('la puerta','drzwi',-.9,1.3,Z+.7,.6)}
