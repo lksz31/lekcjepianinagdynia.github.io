@@ -992,8 +992,8 @@ if (R) {
   function storyObjects() {
     nearCloudsBuild();
     // Chmurka-Mruczka na przejściu Polanka → Staw: smutna, dopóki 1. rozdział nie jest ukończony, potem wesoła
-    // Chmurka-Mruczka zagradza ścieżkę w 1. rozdziale (w dużej przerwie między dwoma zadankami, bez kółka).
-    // Burzowa stoi na drodze, kibic zatrzymuje się przed nią; po ukończeniu zadanka przed nią rozpogadza się i odsuwa na bok.
+    // Chmurka-Mruczka zagradza ścieżkę w 1. rozdziale (w dużej przerwie za zadankiem 6).
+    // Burzowa stoi na drodze, kibic zatrzymuje się przed nią na kółku z jej zadaniem (js/burza.js); po nim rozpogadza się i odsuwa na bok.
     const cx = CLOUD.x, cy = CLOUD.y;
     deco('chmurka-smutna', cx, cy, 3.4, { when: () => !CLOUD.open, bob: 0.2, out: 0.9, wide: 1.15, storm: true, cloud: true, gate: true });
     deco('chmurka-wesola', cx, cy, 3.3, { when: () => CLOUD.open, bob: 0.35, out: 0.9, cloud: true, gate: true }).then(m => cloudArms(m));
@@ -1225,10 +1225,11 @@ if (R) {
     });
     [0, 1, 2].forEach(ci => {
       const all = data.stations.filter(s => s.ch === ci), boss = ci === 2 ? all.filter(s => s.boss) : [], list = all.filter(s => !boss.includes(s));
-      const R = routes[ci], n = list.length, gk = ci === 0 ? list.findIndex(s => s.label === '6') : -1, GAP = 4.2, tot = Math.max(1, n - 1 + (gk >= 0 ? GAP : 0));   // za zadankiem 6 stoi chmurka
-      list.forEach((s, k) => { const sl = R.L * (k + (gk >= 0 && k > gk ? GAP : 0)) / tot, q = routeAt(R, sl); pos.push({ s, x: q.x, yy: q.y, ci, sl }); });
+      const R = routes[ci], n = list.length, gk = ci === 0 ? list.findIndex(s => s.label === '6') : -1, GAP = 4.2, gb = gk >= 0 && list[gk + 1] && list[gk + 1].icon === 'burza' ? gk + 1 : -1;   // za zadankiem 6 stoi chmurka, a tuż przed nią kółko z jej zadaniem
+      const tot = Math.max(1, n - 1 - (gb >= 0 ? 1 : 0) + (gk >= 0 ? GAP : 0)), slot = k => k === gb ? gk + 1.15 : k - (gb >= 0 && k > gb ? 1 : 0) + (gk >= 0 && k > gk ? GAP : 0);   // to kółko mieści się w przerwie, więc reszta stoi tam, gdzie stała
+      list.forEach((s, k) => { const sl = R.L * slot(k) / tot, q = routeAt(R, sl); pos.push({ s, x: q.x, yy: q.y, ci, sl }); });
       if (gk >= 0) { const q = routeAt(R, R.L * (gk + 0.5 + GAP / 2) / tot), was = CLOUD.open, first = !CLOUD.k++;
-        CLOUD.px = q.x; CLOUD.py = q.y; CLOUD.open = list[gk].state === 'done';
+        CLOUD.px = q.x; CLOUD.py = q.y; CLOUD.open = data.cloudOpen !== undefined ? data.cloudOpen : list[gk].state === 'done';
         if (first) CLOUD.snap = true; else if (CLOUD.open && !was) { shakeT = performance.now(); shakeA = 0.2; } }
       boss.forEach(s => { const R3 = routes[3], q = routeAt(R3, R3.L); pos.push({ s, x: q.x, yy: q.y, ci: 3, sl: R3.L }); });   // finał na szczycie, na końcu ścieżki
     });

@@ -157,7 +157,7 @@ function renderMap(kc, cur) {
       // żyzność góry: ile zadanek każdego rozdziału już przegrano (ostatnia wartość = cała przygoda)
       life: (() => { const f = SQ_CHAPTERS.map((_, ci) => { const c = STATIONS.filter(s => s.ch === ci && !s.game); return c.filter(s => (ST.stars[s.id] || 0) > 0).length / c.length; });
         return f.concat([f.every(v => v >= 1) ? 1 : 0]); })(),
-      finaleSeen: !!ST.seen.finale,
+      finaleSeen: !!ST.seen.finale, cloudOpen: stormCleared(),
       // ptaszek-podpowiadacz ćwierka pierwszą nutę bieżącego zadanka
       hint: (() => { try { const st = STATIONS[cur]; return st && st.ex ? parseEx(SQ_EX[st.ex - 1]).flat(2)[0].notes[0] : (st && st.notes ? st.notes[0] : 'C'); } catch (e) { return 'C'; } })(),
       stations: STATIONS.map(s => {
@@ -218,6 +218,15 @@ function practiceStation(game) {
 function stTitle(s) { if (s.practice) return SQ_GAMES[s.game].title + ' — trening'; return s.game ? SQ_GAMES[s.game].title + (s.game === 'paletka' ? ': ' + SQ_EX[s.ex - 1].title : s.lvl && SQ_GAMES[s.game].names ? ' ' + s.lvl + ': ' + SQ_GAMES[s.game].names[s.lvl] : '') : s.fly ? SQ_FLY_LEVELS[s.fly].title : SQ_EX[s.ex - 1].title; }
 function prevCore(i) { for (let k = i - 1; k >= 0; k--) if (!STATIONS[k].game) return STATIONS[k]; return null; }
 function stUnlocked(i) { const p = prevCore(i); return ST.set.teacher || !p || (ST.stars[STATIONS[i].id] || 0) > 0 || (ST.stars[p.id] || 0) > 0; }
+/* Rozgniewana chmurka stoi na drodze za zadankiem 6: czeka, dopóki się jej nie rozweseli.
+   Kto był już dalej, zanim pojawiło się to zadanie, ma drogę wolną — nic się nie blokuje. */
+const STORM = STATIONS.findIndex(s => s.game === 'burza');
+function stormCleared() { return STORM < 0 || (ST.stars[STATIONS[STORM].id] || 0) > 0 || STATIONS.some((s, i) => i > STORM && !s.game && (ST.stars[s.id] || 0) > 0); }
+/* bieżące zadanko: pierwsze nieukończone; przed chmurką zatrzymujemy się na rozmowę z nią */
+function currentStation() {
+  const core = STATIONS.findIndex((s, i) => !s.game && stUnlocked(i) && !(ST.stars[s.id] > 0));
+  return !stormCleared() && core > STORM ? STORM : core;
+}
 function totalStars() { return Object.values(ST.stars).reduce((a, b) => a + b, 0); }
 function chapterDone(ci) { const core = STATIONS.filter(s => s.ch === ci && !s.game); return (ST.stars[core[core.length - 1].id] || 0) > 0; }
 
@@ -312,7 +321,7 @@ function renderHome() {
   $('#practice').querySelectorAll('.practice-item').forEach(b => b.onclick = () => { SqAudio.pop(); openStation(practiceStation(b.dataset.g)); });
   // rozdziały
   const chap = $('#chapters'); chap.innerHTML = '';
-  const cur = STATIONS.findIndex((s, i) => !s.game && stUnlocked(i) && !(ST.stars[s.id] > 0));
+  const cur = currentStation();
   SQ_CHAPTERS.forEach((c, ci) => {
     const first = STATIONS.find(s => s.ch === ci);
     const open = stUnlocked(first.idx);
