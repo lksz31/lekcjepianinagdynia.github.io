@@ -215,11 +215,16 @@ const SqLab = (() => {
   /* ═════════ 3. KĄPIEL W STAWIE ═════════ */
   MG.add('staw', 'staw', {
     start(s) {
-      scene('staw-scene', '<div class="st-pier"><i></i><i></i><i></i><u></u><u></u></div><div class="st-queue" id="stQ"></div><div class="st-swim" id="stW"></div>' +
-        '<div class="st-ring" id="stRing"></div><div class="st-jumper" id="stJ"></div><div class="st-fx" id="stF"></div>');
-      const total = 16, order = Array.from({ length: total }, () => pick(G.notes));
-      Object.assign(G, { kind: 'staw', total, order, n: 0, hits: 0, perfect: 0, cur: null, wait: 1.0 });
-      stawQueue(); stawScore(); MG.tools.loop(stawStep); G.jazz = JZ.start();
+      scene('staw-scene', '<div class="st-pier"><i></i><i></i><i></i><u></u><u></u></div><div class="st-actors" id="stA"></div>' +
+        '<div class="st-ring" id="stRing"></div><div class="st-fx" id="stF"></div>');
+      const total = 16;
+      Object.assign(G, { kind: 'staw', total, n: 0, hits: 0, perfect: 0, cur: null, wait: 1.0, actors: {}, pier: [], lastN: null });
+      /* każde zwierzątko jest tylko raz: na pomoście (kolejka), w skoku albo w stawie; pierwsze cztery czekają na pomoście, reszta już pływa */
+      const q = stG(), uniq = [...new Set(G.notes)];
+      uniq.forEach((n, i) => { const a = stawActor(n); G.actors[n] = a;
+        if (i < 4) { a.st = 'pier'; G.pier.push(a); a.x = q.bx - q.s * (0.75 + i * 0.62); a.y = q.by; }
+        else { a.st = 'swim'; a.sx = a.x = q.W * (0.5 + Math.random() * 0.35); a.sy = a.y = q.H * (0.74 + Math.random() * 0.1); a.t0 = -20 - i; a.ph = Math.random() * 6; } });
+      stawScore(); MG.tools.loop(stawStep); G.jazz = JZ.start();
     },
     press(n, src) {
       const g = G, j = g.cur; if (!j || j.done) return;
@@ -229,30 +234,58 @@ const SqLab = (() => {
       stawSplash(j, true, perfect ? 'Idealnie!' : 'Plusk!'); stawScore();
     },
   });
-  // pomost z lewej, na nim kolejka zwierzątek; każde biegnie na koniec pomostu i skacze w inne miejsce stawu
-  const stG = () => { const W = stage.clientWidth, H = stage.clientHeight; return { W, H, bx: W * 0.25, by: H * 0.6, s: Math.min(W, H) * 0.17 }; };
+  // pomost z lewej; zwierzątka stoją na nim przodem do wody, skaczą do stawu i w nim zostają.
+  // Gdy na pomoście robi się pusto, najdłużej pływające zwierzątko powolutku podpływa do drabinki, wychodzi i wraca na koniec kolejki.
+  const stG = () => { const W = stage.clientWidth, H = stage.clientHeight; return { W, H, bx: W * 0.25, by: H * 0.575, s: Math.min(W, H) * 0.17 }; };
   function stawScore() { score('💦 <b>' + G.hits + '</b> / ' + G.total); prog(G.n / G.total); }
-  function stawQueue() {                                  // następni w kolejce stoją na pomoście
-    const g = G, q = stG(), box = $('#stQ'); if (!box) return;
-    box.innerHTML = g.order.slice(g.n, g.n + 3).map((n, i) => '<div class="st-wait" style="left:' + (q.bx - q.s * (0.75 + i * 0.62)) + 'px;top:' + q.by + 'px;width:' + q.s * 0.78 + 'px">' + animal(n, i ? 'stoi' : 'skacze') + '</div>').join('');
+  function stawActor(n) {
+    const e = document.createElement('div'); e.className = 'st-actor'; e.innerHTML = '<span class="sf">' + animal(n, 'stoi') + '</span>'; $('#stA').appendChild(e);
+    return { n, el: e, img: e.querySelector('img'), sf: e.querySelector('.sf'), st: 'pier', x: 0, y: 0, face: 1, pose: 'stoi', t0: 0, ph: Math.random() * 6 };
   }
+  function stawPose(a, pose) { if (a.pose === pose) return; a.pose = pose; a.img.src = poseImg(a.n, pose); }
+  function stawMove(a, tx, ty, sp, dt) { const dx = tx - a.x, dy = ty - a.y, d = Math.hypot(dx, dy); if (d < 1) { a.x = tx; a.y = ty; return true; } const k = Math.min(1, sp * dt / d); a.x += dx * k; a.y += dy * k; if (Math.abs(dx) > 1) a.face = dx > 0 ? 1 : -1; return false; }
   function stawStep(dt) {
-    const g = G, q = stG();
-    if (!g.cur || (g.cur.done && G.t > g.cur.land + 0.45)) {
-      if (g.n >= g.total) { if (!g.fin) { g.fin = true; JZ.stop(); later(g, 900, () => finish(g.hits / g.total, 'Wskoki w rytm: <b>' + g.hits + '</b> z ' + g.total + ' · idealne: ' + g.perfect)); } return; }
-      g.wait -= dt; if (g.wait > 0) return;
-      let D = 1.7 - 0.6 * g.n / g.total; const n = g.order[g.n];
-      if (g.jazz) { const nb = JZ.nextBeat(D); if (nb) D = nb; }   // plusk wypada na miarę jazzu
-      g.cur = { n, t0: G.t, land: G.t + D, D, done: false, wx: q.W * (0.46 + Math.random() * 0.34), wy: q.H * (0.72 + Math.random() * 0.13) }; g.n++; g.wait = 0.25;
-      $('#stJ').innerHTML = animal(n, 'skacze') + (g.st.ch === 0 ? '<b style="background:' + color(n) + '">' + n + '</b>' : '');
-      stawQueue(); stawScore();
+    const g = G, q = stG(), T = G.t;
+    // kolejny skok: losowe zwierzątko z pomostu (jeśli się da — inne niż poprzednio)
+    if (!g.cur || (g.cur.done && T > g.cur.land + 0.45)) {
+      if (g.n >= g.total) { if (!g.fin) { g.fin = true; JZ.stop(); later(g, 900, () => finish(g.hits / g.total, 'Wskoki w rytm: <b>' + g.hits + '</b> z ' + g.total + ' · idealne: ' + g.perfect)); } }
+      else if ((g.wait -= dt) <= 0 && g.pier.length && g.pier[0].arrived) {
+        const ready = g.pier.filter(a => a.arrived), cand = ready.length > 1 ? ready.filter(a => a.n !== g.lastN) : ready, a = pick(cand.length ? cand : ready);
+        g.pier.splice(g.pier.indexOf(a), 1); g.lastN = a.n;
+        let D = 1.7 - 0.6 * g.n / g.total; if (g.jazz) { const nb = JZ.nextBeat(D); if (nb) D = nb; }   // plusk wypada na miarę jazzu
+        a.st = 'jump'; a.x0 = a.x; a.y0 = a.y;
+        let wx = 0, wy = 0, bestD = -1;                       // miejsce lądowania jak najdalej od pływających
+        for (let k = 0; k < 8; k++) { const x = q.W * (0.42 + Math.random() * 0.4), y = q.H * (0.72 + Math.random() * 0.13);
+          const dmin = Object.values(g.actors).filter(o => o.st === 'swim' || o.st === 'out').reduce((m, o) => Math.min(m, Math.hypot(o.x - x, (o.y - y) * 2)), 1e9);
+          if (dmin > bestD) { bestD = dmin; wx = x; wy = y; } }
+        g.cur = { n: a.n, a, t0: T, land: T + D, D, done: false, wx, wy }; g.n++; g.wait = 0.25;
+        if (g.st.ch === 0) { const b = document.createElement('b'); b.style.background = color(a.n); b.textContent = a.n; a.el.appendChild(b); a.badge = b; }
+        stawScore();
+      }
     }
-    const j = g.cur, u = Math.min(1, (G.t - j.t0) / j.D), x = q.bx + (j.wx - q.bx) * u, y = q.by + (j.wy - q.by) * u - Math.sin(Math.PI * u) * q.s * 1.6;
-    const inWater = j.done && G.t > j.land;
-    const el = $('#stJ'); el.style.cssText = 'left:' + x + 'px;top:' + y + 'px;width:' + q.s + 'px;opacity:' + (inWater ? 0 : 1) + ';transform:translate(-50%,-80%) rotate(' + (u < 1 ? (u * 40 - 10) : 0) + 'deg)';
-    const r = $('#stRing'), left = Math.max(0, j.land - G.t);
+    // ktoś musi wrócić na pomost, żeby było kogo wysłać do skoku
+    const all = Object.values(g.actors), going = all.filter(a => a.st === 'out' || a.st === 'climb').length;
+    if (g.n < g.total && g.pier.length + going < 2) { const sw = all.filter(a => a.st === 'swim').sort((a, b) => a.t0 - b.t0)[0]; if (sw) sw.st = 'out'; }
+    const lx = q.bx + q.s * 0.15, ly = q.by + q.s * 0.5;           // drabinka przy końcu pomostu
+    all.forEach(a => {
+      let rot = 0, swim = false;
+      if (a.st === 'pier') { const i = g.pier.indexOf(a); a.arrived = stawMove(a, q.bx - q.s * (0.75 + i * 0.62), q.by, q.s * 1.5, dt); if (a.arrived) a.face = 1; stawPose(a, i === 0 ? 'skacze' : 'stoi'); a.el.classList.toggle('hop', i === 0 && a.arrived); }
+      else if (a.st === 'jump') { const j = g.cur, u = Math.min(1, (T - j.t0) / j.D); a.face = 1; stawPose(a, 'skacze'); a.el.classList.remove('hop');
+        a.x = a.x0 + (j.wx - a.x0) * u; a.y = a.y0 + (j.wy - a.y0) * u - Math.sin(Math.PI * u) * q.s * 2.0; rot = u * 40 - 10;
+        if (u >= 1) { a.st = 'swim'; a.t0 = T; a.sx = j.wx; a.sy = j.wy; if (a.badge) { a.badge.remove(); a.badge = null; } } }
+      else if (a.st === 'swim') { swim = true; const k = (T - a.t0) * 0.35 + a.ph, nx = a.sx + Math.sin(k) * q.s * 0.55, ny = a.sy + Math.cos(k * 0.8) * q.s * 0.1;
+        if (Math.abs(nx - a.x) > 0.2) a.face = nx > a.x ? 1 : -1; a.x = nx; a.y = ny; stawPose(a, 'skacze'); }
+      else if (a.st === 'out') { swim = true; if (stawMove(a, lx, ly, q.s * 0.55, dt)) { a.st = 'climb'; a.t0 = T; } }
+      else if (a.st === 'climb') { const u = Math.min(1, (T - a.t0) / 0.9); a.x = lx + (q.bx - q.s * 0.2 - lx) * u; a.y = ly + (q.by - ly) * u - Math.sin(Math.PI * u) * q.s * 0.25; a.face = -1;
+        if (u >= 1) { a.st = 'pier'; a.arrived = false; g.pier.push(a); } }
+      a.el.classList.toggle('swim', swim);
+      a.el.style.cssText = 'left:' + a.x + 'px;top:' + a.y + 'px;width:' + (q.s * 0.85) + 'px;transform:translate(-50%,' + (swim ? '-62%' : '-92%') + ') rotate(' + rot.toFixed(1) + 'deg)';
+      a.sf.style.transform = a.face > 0 ? 'scaleX(-1)' : '';       // obrazki patrzą w lewo — w prawo odbijamy
+    });
+    const j = g.cur; if (!j) return;
+    const r = $('#stRing'), left = Math.max(0, j.land - T);
     r.style.cssText = 'left:' + j.wx + 'px;top:' + j.wy + 'px;transform:translate(-50%,-50%) scale(' + (1 + 2.2 * left / j.D).toFixed(3) + ');opacity:' + (j.done ? 0 : 1) + ';border-color:' + (g.st.ch === 0 ? color(j.n) : '#fff');
-    if (!j.done && G.t > j.land + 0.32) stawMiss(j, 'Za późno!');
+    if (!j.done && T > j.land + 0.32) stawMiss(j, 'Za późno!');
   }
   function stawMiss(j, why) { if (j.done) return; j.done = true; SqAudio.oops(); stawSplash(j, false, why); stawScore(); }
   function stawSplash(j, ok, text) {
@@ -262,11 +295,7 @@ const SqLab = (() => {
     let h = '<span class="rg"></span><span class="rg r2"></span>';
     for (let i = 0; i < 9; i++) { const a = -Math.PI * (0.12 + 0.76 * i / 8), v = (ok ? 46 : 30) + Math.random() * 30; h += '<i style="--dx:' + (Math.cos(a) * v).toFixed(0) + 'px;--dy:' + (Math.sin(a) * v * 1.4).toFixed(0) + 'px;animation-delay:' + (Math.random() * 0.06).toFixed(2) + 's"></i>'; }
     sp.innerHTML = h; fx.appendChild(sp); setTimeout(() => sp.remove(), 1000);
-    if (ok) {                                             // po udanym skoku zwierzątko pływa w stawie (wystaje głowa) i odpływa
-      SqAudio.pop();
-      const sw = document.createElement('div'); sw.className = 'st-swimmer'; sw.style.cssText = 'left:' + j.wx + 'px;top:' + j.wy + 'px;width:' + q.s * 0.8 + 'px;--dx:' + ((Math.random() < 0.5 ? -1 : 1) * q.W * 0.12).toFixed(0) + 'px';
-      sw.innerHTML = animal(j.n, 'skacze'); later(G, 220, () => $('#stW') && $('#stW').appendChild(sw)); setTimeout(() => sw.remove(), 6400);
-    }
+    if (ok) SqAudio.pop();
     pop(j.wx, j.wy - q.s, text, ok ? 'good' : 'bad');
   }
 

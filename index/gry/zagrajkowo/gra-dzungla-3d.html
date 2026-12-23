@@ -279,6 +279,28 @@
   ]
 }
 </script>
+<style>
+  /* ══ ekran startowy w klimacie baśni ══ */
+  .char-select{background:linear-gradient(180deg,#ffe9c8 0%,#ffe2bd 22%,#d9efc3 60%,#bfe2a6 100%);}
+  .char-select h2{font-size:clamp(1.25rem,4.8vw,1.85rem);color:#5a2e0e;text-shadow:0 2px 0 #fff6e0,0 4px 14px rgba(255,200,120,.6);letter-spacing:.01em;}
+  .char-select h2::before{content:'✨ Kraina Baśni ✨';display:block;font:800 .62em/1.6 system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#b0662a;text-shadow:none;}
+  .char-select p{background:rgba(255,250,236,.82);border:1.5px solid #ead7a8;border-radius:14px;padding:6px 12px;color:#5c4022;backdrop-filter:blur(4px);}
+  .clef-settings{background:rgba(255,250,236,.86);border:1.5px solid #ead7a8;border-radius:16px;padding:6px 12px 8px;box-shadow:0 4px 14px rgba(120,80,20,.12);backdrop-filter:blur(4px);}
+  .clef-settings-label{color:#8a5a2a;}
+  .clef-btn{background:#fffdf6;border-color:#ecdcb4;color:#5c4022;}
+  .clef-btn.active{background:linear-gradient(180deg,#ffd76a,#f2b33a);border-color:#e3a22e;color:#4a2a08;box-shadow:0 2px 8px rgba(230,160,40,.45);}
+  .tale-menu{background:rgba(255,250,236,.9);border:2px solid #e6cf98;border-radius:20px;padding:10px 12px 12px;box-shadow:0 8px 26px rgba(120,80,20,.18);backdrop-filter:blur(5px);}
+  .tale-menu-title{color:#6a3a12;font-family:'Playfair Display',Georgia,serif;font-size:1.02rem;}
+  .tale-card{background:linear-gradient(180deg,#fffef8,#fbf1d8);border-color:#ead9ae;box-shadow:0 2px 6px rgba(120,80,20,.1);}
+  .tale-card:hover:not(.locked){transform:translateY(-2px);box-shadow:0 6px 14px rgba(120,80,20,.18);}
+  .char-card{background:linear-gradient(180deg,#fffef8,#fbf0d6);border-color:#ead9ae;border-radius:20px;box-shadow:0 6px 18px rgba(120,80,20,.15);}
+  .char-card.selected{border-color:#e08a2c;background:linear-gradient(180deg,#fff9ea,#ffe9bf);box-shadow:0 0 0 4px rgba(240,170,60,.35),0 10px 22px rgba(120,80,20,.2);}
+  .char-card .char-name{color:#6a3a12;}
+  .start-btn{background:linear-gradient(180deg,#ffd76a,#f0a52e);color:#4a2306;padding:13px 44px;font-size:1.08rem;box-shadow:0 6px 0 #c9801c,0 10px 24px rgba(220,140,30,.35);}
+  .start-btn.active{animation:startGlow 2.4s ease-in-out infinite;}
+  .start-btn.active:active{transform:translateY(4px);box-shadow:0 2px 0 #c9801c;}
+  @keyframes startGlow{50%{box-shadow:0 6px 0 #c9801c,0 10px 30px rgba(255,190,60,.7);}}
+</style>
 </head>
 <body>
 
@@ -814,8 +836,9 @@ function startGame(){
    jumpToLevel() (żeby nie renderować dwóch scen naraz), a wraca w
    restartGame(), gdy gracz znów zobaczy ten ekran. */
 let menuCritterState = null;
-function initMenuCritters(){
-  if(typeof THREE === 'undefined'){ setTimeout(initMenuCritters, 60); return; }
+function initMenuCritters(tries){
+  tries = tries || 0;
+  if(typeof THREE === 'undefined' || (!window.JungleFriends && tries < 60)){ setTimeout(function(){ initMenuCritters(tries + 1); }, 60); return; }
   const canvas = document.getElementById('menuCritterCanvas');
   const wrap = document.getElementById('charSelect');
   if(!canvas || !wrap) return;
@@ -835,7 +858,7 @@ function initMenuCritters(){
 
   const ground = new THREE.Mesh(
     new THREE.PlaneGeometry(40, 40),
-    new THREE.MeshStandardMaterial({color:0x8fd47a, roughness:1})
+    new THREE.MeshStandardMaterial({color:0x9ad77e, roughness:1})
   );
   ground.rotation.x = -Math.PI/2;
   scene.add(ground);
@@ -852,7 +875,7 @@ function initMenuCritters(){
     const x = Math.cos(ang)*r, z = Math.sin(ang)*r;
     if(Math.abs(x) < PEN_HALF_X+1.5 && Math.abs(z) < PEN_HALF_Z+1.5) continue;
     if(z > 6) continue; /* nie zasłaniaj kamery od strony widza */
-    const tree = buildTree();
+    const tree = window.JungleNature ? (Math.random() < 0.55 ? JungleNature.broadleaf({leaf:[0.24 + Math.random()*0.06, 0.7, 0.45]}) : JungleNature.conifer()) : buildTree();
     tree.position.set(x, 0, z);
     tree.scale.multiplyScalar(1.6 + Math.random()*1.1);
     tree.rotation.y = Math.random()*Math.PI*2;
@@ -874,9 +897,28 @@ function initMenuCritters(){
      modele co "towarzysze" pojawiający się przy rozwiązanych bazach w
      grze (patrz ANIMAL_BUILDERS), pomijając motyla (lata, nie ucieka
      biegiem po ziemi jak reszta). */
-  const builders = [buildSheep, buildDuck, buildSparrow, buildTurtle, buildFrog, buildSquirrel, buildToucan, buildHedgehog, buildFoxCub];
+  const builders = window.JungleFriends ? JungleFriends.list.filter(function(b){ return b !== JungleFriends.owl; }) : [buildSheep, buildDuck, buildSparrow, buildTurtle, buildFrog, buildSquirrel, buildToucan, buildHedgehog, buildFoxCub];
+  /* bajkowa łąka: kępy kwiatów i muchomory dookoła wybiegu */
+  (function(){
+    const cols = [0xff6f91, 0xffd166, 0xffffff, 0xc77dff, 0x7fc8ff], head = new THREE.SphereGeometry(0.07, 8, 6), stem = new THREE.CylinderGeometry(0.01, 0.01, 0.3, 4);
+    const hm = new THREE.InstancedMesh(head, new THREE.MeshStandardMaterial({color:0xffffff, roughness:0.6}), 420), sm = new THREE.InstancedMesh(stem, new THREE.MeshStandardMaterial({color:0x3f8a34}), 420), m4 = new THREE.Matrix4(), c = new THREE.Color();
+    for(let i=0;i<420;i++){
+      let x, z; do { x = (Math.random()*2-1)*13; z = (Math.random()*2-1)*9 - 1; } while(Math.abs(x) < PEN_HALF_X*0.8 && Math.abs(z) < PEN_HALF_Z*0.8);
+      m4.makeTranslation(x, 0.15, z); sm.setMatrixAt(i, m4); m4.makeTranslation(x, 0.31, z); hm.setMatrixAt(i, m4); c.set(cols[i % cols.length]); hm.setColorAt(i, c);
+    }
+    scene.add(hm); scene.add(sm);
+    for(let i=0;i<14;i++){
+      const g = new THREE.Group(), s2 = 0.6 + Math.random()*0.8;
+      const st = new THREE.Mesh(new THREE.CylinderGeometry(0.07*s2, 0.1*s2, 0.35*s2, 10), new THREE.MeshStandardMaterial({color:0xf4ecd8})); st.position.y = 0.17*s2; g.add(st);
+      const cap = new THREE.Mesh(new THREE.SphereGeometry(0.24*s2, 16, 10, 0, Math.PI*2, 0, Math.PI/2), new THREE.MeshStandardMaterial({color:0xd8322b, roughness:0.45})); cap.position.y = 0.33*s2; cap.scale.y = 0.7; g.add(cap);
+      for(let k=0;k<6;k++){ const a = Math.random()*6.28, r = (0.06 + Math.random()*0.12)*s2; const d = new THREE.Mesh(new THREE.SphereGeometry(0.025*s2, 6, 5), new THREE.MeshStandardMaterial({color:0xffffff})); d.position.set(Math.cos(a)*r, 0.33*s2 + Math.sqrt(Math.max(0, 0.055*s2*s2 - r*r))*0.7, Math.sin(a)*r); g.add(d); }
+      let x, z; do { x = (Math.random()*2-1)*11; z = (Math.random()*2-1)*7; } while(Math.abs(x) < PEN_HALF_X+0.5 && Math.abs(z) < PEN_HALF_Z+0.5);
+      g.position.set(x, 0, z); scene.add(g);
+    }
+  })();
   const critters = builders.map(function(build){
     const g = build();
+    if(window.JungleFriends) g.scale.multiplyScalar(1.7);
     const x = (Math.random()*2-1)*PEN_HALF_X*0.7;
     const z = (Math.random()*2-1)*PEN_HALF_Z*0.7;
     g.position.set(x, 0, z);
@@ -1338,7 +1380,8 @@ function spawnCompanion(waypointIdx){
   /* Poziom 4 (sklepik) — zamiast zwierzątek dołączających do "wężyka" za
      postacią, mają iść torby z zakupami (patrz buildShoppingBag): to
      sklep, nie dżungla, więc zbierane rzeczy powinny pasować do miejsca. */
-  const kind = currentLevel === 4 ? buildShoppingBag : ANIMAL_BUILDERS[(waypointIdx-1) % ANIMAL_BUILDERS.length];
+  const FR = window.JungleFriends ? JungleFriends.list : ANIMAL_BUILDERS;   /* leśni przyjaciele (vendor/utils/jungle-friends.js) */
+  const kind = currentLevel === 4 ? buildShoppingBag : FR[(waypointIdx-1) % FR.length];
   const animal = kind();
   const wp = waypoints[waypointIdx].pos;
   animal.position.set(wp.x, groundLevelAt(wp.x, wp.z), wp.z);
@@ -5652,6 +5695,11 @@ function initScene(){
        leci w kółko, jakby "ktoś" grał sam, bez oczekiwania na dotyk. */
     if(AMBIENT_PREVIEW){
       setTimeout(function(){
+        if(window.JT && JT.tales().length){   /* podgląd przewija kolejne baśnie */
+          const n = JT.tales().length, cur = TALE ? JT.tales().indexOf(TALE) : -1;
+          JT.go((cur + 1) % n);
+          return;
+        }
         ambientLevelCycle = ambientLevelCycle >= 6 ? 1 : ambientLevelCycle + 1;
         goToLevel(ambientLevelCycle);
       }, 2200);
@@ -5792,6 +5840,7 @@ if(AMBIENT_PREVIEW){
 </script>
 <script src="/index/gry/zagrajkowo/vendor/three.min.js"></script>
 <script src="/index/gry/zagrajkowo/vendor/utils/jungle-nature.js?v=3"></script>
+<script src="/index/gry/zagrajkowo/vendor/utils/jungle-friends.js?v=1"></script>
 <script src="/index/gry/zagrajkowo/vendor/utils/jungle-fx.js?v=4"></script>
 <script src="/index/gry/zagrajkowo/vendor/utils/jungle-tales.js?v=1"></script>
 <script src="/index/gry/zagrajkowo/vendor/utils/jungle-tales-data.js?v=1"></script>

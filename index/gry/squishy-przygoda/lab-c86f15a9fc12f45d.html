@@ -829,6 +829,15 @@ h1.logo img{height:clamp(34px,6vw,54px);width:auto;display:block;filter:drop-sha
 .st-pier u:nth-of-type(1){left:40%;}.st-pier u:nth-of-type(2){right:6%;}
 .st-pier i{display:none;}
 .st-queue{position:absolute;inset:0;pointer-events:none;z-index:3;}
+.st-actors{position:absolute;inset:0;pointer-events:none;z-index:5;}
+.st-actor{position:absolute;transform:translate(-50%,-92%);z-index:5;}
+.st-actor .sf{display:block;}
+.st-actor img{width:100%;display:block;}
+.st-actor.hop img{animation:hop .9s infinite;transform-origin:50% 100%;}
+.st-actor.swim{clip-path:inset(0 0 42% 0);z-index:4;}
+.st-actor.swim img{animation:stBob 1.1s ease-in-out infinite alternate;}
+.st-actor.swim::after{content:'';position:absolute;left:8%;right:8%;top:55%;height:10%;border-radius:50%;border:2px solid rgba(255,255,255,.7);}
+.st-actor b{position:absolute;right:-4px;top:-4px;color:#fff;border-radius:50%;width:26px;height:26px;display:flex;align-items:center;justify-content:center;font-size:0.9rem;border:2px solid #fff;}
 .st-wait{position:absolute;transform:translate(-50%,-92%);}
 .st-wait img{width:100%;}
 .st-wait:first-child{animation:hop .9s infinite;}
@@ -1048,6 +1057,6 @@ h1.logo img{height:clamp(34px,6vw,54px);width:auto;display:block;filter:drop-sha
 <script src="lab-c86f15a9fc12f45d/harmonia.js?v=202612220000"></script>
 <script src="lab-c86f15a9fc12f45d/gra.js?v=202612221830"></script>
 <script src="lab-c86f15a9fc12f45d/minigry.js?v=202612222100"></script>
-<script src="lab-c86f15a9fc12f45d/lab.js?v=202612231700"></script>
+<script src="lab-c86f15a9fc12f45d/lab.js?v=202612231900"></script>
 </body>
 </html>
