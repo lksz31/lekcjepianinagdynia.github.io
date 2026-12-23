@@ -60,7 +60,7 @@
     mat.onBeforeCompile = (sh, r) => {
       if (prev) prev.call(mat, sh, r);
       sh.uniforms.uTime = U.uTime;
-      sh.vertexShader = 'varying vec3 jxW;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n jxW = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+      sh.vertexShader = 'varying vec3 jxW;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n jxW = (modelMatrix * vec4(transformed, 1.0)).xyz;');   // begin_vertex: działa też z materiałami z wiatrem (własny project_vertex)
       sh.fragmentShader = 'uniform float uTime; varying vec3 jxW;\n' + NOISE + sh.fragmentShader.replace('#include <opaque_fragment>', `
         vec3 jxV = normalize(vViewPosition); float jxNV = clamp(dot(normalize(normal), jxV), 0.0, 1.0);
         outgoingLight += vec3(1.0, 0.92, 0.78) * pow(1.0 - jxNV, 3.0) * ${big ? '0.06' : '0.28'};          // 09 obwódka Fresnela
