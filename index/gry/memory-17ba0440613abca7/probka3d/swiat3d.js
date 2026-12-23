@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import {EffectComposer} from './vendor/postprocessing/EffectComposer.js';
 import {RenderPass} from './vendor/postprocessing/RenderPass.js';
 import {ShaderPass} from './vendor/postprocessing/ShaderPass.js';
+import {postac3d,GRACZE} from './postacie3d.js?v=1';
 import {UnrealBloomPass} from './vendor/postprocessing/UnrealBloomPass.js';
 
 const $=id=>document.getElementById(id),V=(x,y,z)=>new THREE.Vector3(x,y,z),dotyk=matchMedia('(pointer:coarse)').matches,spokojnie=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -269,7 +270,7 @@ const pmrem=new THREE.PMREMGenerator(rend),scNieba=new THREE.Scene();let env=nul
 const swiatlaL=[];
 function ustawPore(p){
   const el=p.el*Math.PI/180,az=p.az*Math.PI/180;slonceU.value.set(Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el));slonce.color.copy(p.sl);slonce.intensity=p.mo;slonceK.value.copy(p.sl).multiplyScalar(p.mo);
-  nieboU.uZen.value.copy(p.zen);nieboU.uHor.value.copy(p.hor);nieboU.uBl.value.copy(p.bl);nieboU.uCh.value.copy(p.ch);nieboU.uNoc.value=p.noc;scena.fog.color.copy(p.hor).lerp(p.zen,.22);scena.fog.density=p.mg;scena.environmentIntensity=p.env;
+  nieboU.uZen.value.copy(p.zen);nieboU.uHor.value.copy(p.hor);nieboU.uBl.value.copy(p.bl);nieboU.uCh.value.copy(p.ch);nieboU.uNoc.value=p.noc;scena.fog.color.copy(p.hor).lerp(p.zen,.22);scena.fog.density=plasko?0:p.mg;scena.environmentIntensity=p.env;
   koniec.uniforms.uEks.value=p.eks;koniec.uniforms.uProm.value=p.ray;mat.szyba.emissiveIntensity=p.poz*1.1;mat.lampa.emissiveIntensity=p.poz*7+.05;for(const l of swiatlaL)l.intensity=p.poz*17;kr.uK.value.copy(p.hor).multiplyScalar(.75).add(p.sl.clone().multiplyScalar(p.mo*.09));
 }
 function otoczenie(){scNieba.add(niebo);niebo.position.set(0,0,0);nieboU.uTar.value=0;const n=pmrem.fromScene(scNieba,.01,1,6000);nieboU.uTar.value=1;scena.add(niebo);if(env)env.dispose();env=n;scena.environment=n.texture}
@@ -277,11 +278,15 @@ const mieszaj=(a,b,t)=>{const o={};for(const k in a)o[k]=a[k].isColor?a[k].clone
 function pora(n,odRazu){for(const b of document.querySelectorAll('[data-p]'))b.setAttribute('aria-pressed',b.dataset.p===n);if(odRazu){stan=PORY[n];ustawPore(stan);otoczenie()}else cel={od:stan,do:PORY[n],t:0}}
 
 /* ---------- obraz końcowy: smugi słońca, poświata, tonowanie, winieta ---------- */
-const koniec=new ShaderPass({uniforms:{tDiffuse:{value:null},uSl:{value:new THREE.Vector3()},uEks:{value:1},uProm:{value:0},uC:czas,uMak:{value:0},uPx:{value:new THREE.Vector2()}},vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:`varying vec2 vUv;uniform sampler2D tDiffuse;uniform vec3 uSl;uniform float uEks,uProm,uC,uMak;uniform vec2 uPx;
+const koniec=new ShaderPass({uniforms:{tDiffuse:{value:null},uSl:{value:new THREE.Vector3()},uEks:{value:1},uProm:{value:0},uC:czas,uMak:{value:0},uMal:{value:0},uPx:{value:new THREE.Vector2()}},vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:`varying vec2 vUv;uniform sampler2D tDiffuse;uniform vec3 uSl;uniform float uEks,uProm,uC,uMak,uMal;uniform vec2 uPx;
   float h(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
   vec3 aces(vec3 v){v=mat3(.59719,.076,.0284,.35458,.90834,.13383,.04823,.01566,.83777)*v;v=(v*(v+.0245786)-.000090537)/(v*(.983729*v+.4329510)+.238081);return clamp(mat3(1.60475,-.10208,-.00327,-.53108,1.10813,-.07276,-.07367,-.00605,1.07602)*v,0.,1.);}
   void main(){vec3 c=texture2D(tDiffuse,vUv).rgb;vec3 b=(texture2D(tDiffuse,vUv+vec2(uPx.x,0.)).rgb+texture2D(tDiffuse,vUv-vec2(uPx.x,0.)).rgb+texture2D(tDiffuse,vUv+vec2(0.,uPx.y)).rgb+texture2D(tDiffuse,vUv-vec2(0.,uPx.y)).rgb)*.25;c=max(c+clamp(c-b,-.25,.25)*.28,0.);
     float ro=uMak*smoothstep(.20,.52,abs(vUv.y-.47));if(ro>.01){vec3 s=c;for(int i=0;i<20;i++){float k=float(i)*2.4+h(gl_FragCoord.xy)*.6,r=sqrt(float(i)+.5)/4.5;s+=min(texture2D(tDiffuse,vUv+vec2(cos(k)*uPx.x/uPx.y,sin(k))*r*ro*.0085).rgb,3.);}c=s/21.;}
+    // 2D: filtr Kuwahary zamienia obraz w płaskie plamy farby, a krawędzie dostają cienki kontur
+    if(uMal>0.&&texture2D(tDiffuse,vUv).a>-1.){vec2 px=uPx*max(1.,1./(uPx.y*900.));vec3 naj=c;float nw=1e9;for(int k=0;k<4;k++){vec2 zn=vec2(k==0||k==3?-1.:1.,k<2?-1.:1.);vec3 s=vec3(0.),q=vec3(0.);for(int i=0;i<4;i++)for(int j=0;j<4;j++){vec3 t=min(texture2D(tDiffuse,vUv+zn*vec2(float(i),float(j))*px).rgb,2.);s+=t;q+=t*t;}s/=16.;float w=dot(abs(q/16.-s*s),vec3(1.))/(dot(s,s)+.02);if(w<nw){nw=w;naj=s;}}
+      vec3 a=texture2D(tDiffuse,vUv+px*1.6).rgb,b2=texture2D(tDiffuse,vUv-px*1.6).rgb,d=texture2D(tDiffuse,vUv+px*vec2(1.6,-1.6)).rgb,e=texture2D(tDiffuse,vUv+px*vec2(-1.6,1.6)).rgb;float kr=(length(a-b2)+length(d-e))/(length(a+b2+d+e)*.5+.1);
+      c=mix(naj,c,.18)*(1.-.30*smoothstep(.5,1.2,kr));c=mix(vec3(dot(c,vec3(.3,.59,.11))),c,1.22)*1.12;}
     if(uSl.z>0.&&uProm>0.){vec2 d=(uSl.xy-vUv)/22.;vec2 p=vUv+d*h(gl_FragCoord.xy);vec3 s=vec3(0.);float w=1.;for(int i=0;i<18;i++){vec3 q=texture2D(tDiffuse,clamp(p,0.,1.)).rgb;s+=min(max(q-.85,0.),1.6)*w;w*=.93;p+=d;}c+=s/18.*uProm*uSl.z*(1.-smoothstep(.2,1.15,distance(vUv,uSl.xy)));}
     c*=uEks/.6;c=aces(c);float l=dot(c,vec3(.2126,.7152,.0722));c=mix(vec3(l),c,1.10);c=pow(c,vec3(1./2.2));vec2 v=vUv-.5;c*=1.-dot(v,v)*.42;c+=(h(gl_FragCoord.xy+fract(uC)*91.)-.5)*.014;gl_FragColor=vec4(c,1.);}`});
 
@@ -299,25 +304,30 @@ let znane;try{znane=new Set(JSON.parse(localStorage.getItem('memoes-3d')||'[]').
 for(const c of cele){c.zn=new THREE.Sprite(new THREE.SpriteMaterial({map:punktTx,transparent:true,depthWrite:false,fog:false,toneMapped:false}));c.zn.position.copy(c.q);c.zn.visible=!znane.has(c.es);scena.add(c.zn)}
 const licz=()=>$('licznik').textContent=`${znane.size} z ${cele.length} słów`;licz();
 
-/* ---------- postacie ze Squishy: płaskie rysunki stojące w świecie, ze światłem i cieniem ---------- */
+/* ---------- postacie ze Squishy: rzeźba 3D (postacie3d.js) i ten sam rysunek 2D do porównania ---------- */
 const SQ=window.SQUISHY,postacie=[],GOSCIE=[['tymek',-4.2,4.6,1.2],['jurek',4.4,2.4,1.1],['owca',-6.4,-3.4,1.25],['bebniak',5.6,-6.2,1.1],['krowa',-9.5,30,1.6],['krolik',4.6,21.5,.7]];
-const mojSq=(()=>{try{return window.SWIAT_SQ.gracz[JSON.parse(localStorage.getItem('memoes-ust')).postac]||'C'}catch{return'C'}})();
-const atlas=await new THREE.TextureLoader().loadAsync('../squishy/atlas.webp?v=8').catch(()=>null);
+let mojSq='C';try{mojSq=localStorage.getItem('memoes-3d-postac')||window.SWIAT_SQ.gracz[JSON.parse(localStorage.getItem('memoes-ust')).postac]}catch{}if(!GRACZE.includes(mojSq))mojSq='C';
+const atlas=await new THREE.TextureLoader().loadAsync('../squishy/atlas.webp?v=8').catch(()=>new THREE.DataTexture(new Uint8Array(4),1,1));
 const plamaM=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),q=g.createRadialGradient(32,32,2,32,32,32);q.addColorStop(0,'#000c');q.addColorStop(.5,'#0006');q.addColorStop(1,'#0000');g.fillStyle=q;g.fillRect(0,0,64,64);return new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3})})();
 function postac(n,x,z,h){
-  if(!atlas||!SQ[n])return null;const [a,b,c,d]=SQ[n],t=atlas.clone(),W=atlas.image.width,Hh=atlas.image.height;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=aniz;t.repeat.set(c/W,d/Hh);t.offset.set(a/W,1-(b+d)/Hh);t.needsUpdate=true;
-  const g=new THREE.PlaneGeometry(h*c/d,h).translate(0,h/2,0),m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({map:t,alphaTest:.5,roughness:.75,side:THREE.DoubleSide,emissiveMap:t,emissive:0xffffff,emissiveIntensity:.10}));
+  const [a,b,c,d]=SQ[n],t=atlas.clone(),W=atlas.image.width,Hh=atlas.image.height;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=aniz;t.repeat.set(c/W,d/Hh);t.offset.set(a/W,1-(b+d)/Hh);t.needsUpdate=true;
+  const g=new THREE.PlaneGeometry(h*c/d,h).translate(0,h/2,0),m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({map:t,alphaTest:.5,roughness:.75,side:THREE.DoubleSide,emissiveMap:t,emissive:0xffffff,emissiveIntensity:.16}));
+  // ujemna przezroczystość to znak dla ostatniego przebiegu: tego rysunku nie zamieniaj w plamy farby
+  m.material.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <dithering_fragment>','#include <dithering_fragment>\ngl_FragColor.a=-8.;')};
   // normalne do góry: rysunek ma już swoje cieniowanie, więc światło pada na całą postać równo
   const nn=g.attributes.normal;for(let i=0;i<nn.count;i++)nn.setXYZ(i,0,.8,.6);m.castShadow=true;m.customDepthMaterial=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,map:t,alphaTest:.5,side:THREE.DoubleSide});
-  const sl=new THREE.Mesh(new THREE.PlaneGeometry(h*.95,h*.55).rotateX(-Math.PI/2),plamaM);scena.add(sl);m.position.set(x,H(x,z)+.04,z);scena.add(m);const q={m,x,z,sl,f:R()*6};postacie.push(q);return q;
+  const sl=new THREE.Mesh(new THREE.PlaneGeometry(h*.95,h*.55).rotateX(-Math.PI/2),plamaM);scena.add(sl);m.position.set(x,H(x,z)+.04,z);scena.add(m);const b3=postac3d(n,h,{slonceU,slonceK});scena.add(b3.m);const q={m,b3,x,z,sl,f:R()*6,k:Math.atan2(-x,9-z),k0:Math.atan2(-x,9-z)};postacie.push(q);return q;
 }
 for(const [n,x,z,h] of GOSCIE){if(postac(n,x,z,h))przeszkody.push({x,z,r:.35})}
-const moja=postac(mojSq,0,0,1.35);
-let zGory=new URLSearchParams(location.search).get('widok')==='gora';
+let moja=postac(mojSq,0,0,1.35);
+function zmienPostac(n){postacie.splice(postacie.indexOf(moja),1);scena.remove(moja.m,moja.sl,moja.b3.m);moja.b3.zwolnij();moja.m.material.map.dispose();moja.m.material.dispose();moja.m.geometry.dispose();const k=moja.k;moja=postac(mojSq=n,ja.x,ja.z,1.35);moja.k=k;try{localStorage.setItem('memoes-3d-postac',n)}catch{}}
+const pyt=new URLSearchParams(location.search);let plasko=pyt.get('styl')==='2d',zGory=plasko||pyt.get('widok')==='gora';
 const kat={k:Math.PI,odl:21,p:.74};
 /* kamera unosi się, gdy między nią a postacią stoi dom */
 function nachylenie(){for(let p=.74;p<1.3;p+=.07){const a=-Math.sin(kat.k),b=-Math.cos(kat.k);if(!domy.some(d=>{const u=(d.x-ja.x)*a+(d.z-ja.z)*b,w=Math.abs((d.x-ja.x)*b-(d.z-ja.z)*a);return u>0&&w<d.r+.6&&Math.max(.5,u-d.r*.6)*Math.tan(p)+.8<d.h&&u-d.r<Math.cos(p)*kat.odl}))return p}return 1.3}
-function widok(g){zGory=g;$('widok').textContent=g?'👁️ Z oczu':'🗺️ Z góry';$('widok').setAttribute('aria-label',g?'Przełącz na widok z oczu postaci':'Przełącz na widok z góry');$('rada').textContent=(g?(dotyk?'Dotknij miejsca albo użyj drążka, żeby iść. Przeciągnij, żeby obrócić widok':'Kliknij miejsce albo chodź strzałkami. Przeciągnij, żeby obrócić widok'):dotyk?'Chodź drążkiem, rozglądaj się palcem':'Chodź strzałkami albo WASD, rozglądaj się, przeciągając myszą')+'. Dotykaj rzeczy z kropką';idzDo=null;if(g){kat.k=Math.PI;kat.p=nachylenie()}else{ja.g=.015}rozmiar()}
+/* do porównania: to samo miejsce jako płaska, malowana ilustracja, bez perspektywy */
+function styl(p){plasko=p;if(p!==zGory&&p)widok(true);$('styl').textContent=p?'🧊 3D':'🎨 2D';$('styl').setAttribute('aria-label',p?'Pokaż w 3D':'Pokaż dla porównania w 2D');koniec.uniforms.uMal.value=p?1:0;kat.odl=p?190:21;scena.fog.density=p?0:stan?stan.mg:.0005;rozmiar();if(p){kat.k=Math.PI;kat.p=nachylenie()}}
+function widok(g){zGory=g;if(!g&&plasko)styl(false);$('postac').hidden=!g;$('widok').textContent=g?'👁️ Z oczu':'🗺️ Z góry';$('widok').setAttribute('aria-label',g?'Przełącz na widok z oczu postaci':'Przełącz na widok z góry');$('rada').textContent=(g?(dotyk?'Dotknij miejsca albo użyj drążka, żeby iść. Przeciągnij, żeby obrócić widok':'Kliknij miejsce albo chodź strzałkami. Przeciągnij, żeby obrócić widok'):dotyk?'Chodź drążkiem, rozglądaj się palcem':'Chodź strzałkami albo WASD, rozglądaj się, przeciągając myszą')+'. Dotykaj rzeczy z kropką';idzDo=null;if(g){kat.k=Math.PI;kat.p=nachylenie()}else{ja.g=.015}rozmiar()}
 let idzDo=null;
 
 /* ---------- chodzenie i dotykanie ---------- */
@@ -333,7 +343,7 @@ dz.addEventListener('pointerdown',e=>{dz.setPointerCapture(e.pointerId);ster(e)}
 let schowana=false;function schowaj(){if(schowana)return;schowana=true;setTimeout(()=>$('rada').style.opacity=0,2500)}
 const prom=new THREE.Raycaster();let zegarS=0;
 function dotknij(x,y){ // wygrywa rzecz, której środek jest najbliżej promienia, w stosunku do jej wielkości
-  prom.setFromCamera(new THREE.Vector2(x,y),kam);const r=prom.ray;let naj=null,w=1;for(const c of cele){const o=c.p.distanceTo(r.origin);if(o>(c.duzy?2000:zGory?48:30))continue;for(const [p,R0] of [[c.p,c.r],[c.q,Math.max(.25,o*.03)]]){if(p.clone().sub(r.origin).dot(r.direction)<0)continue;const d=r.distanceToPoint(p)/R0*(1+Math.min(o,60)*.012);if(d<w){w=d;naj=c}}}
+  prom.setFromCamera(new THREE.Vector2(x,y),kam);const r=prom.ray;let naj=null,w=1;for(const c of cele){const o=c.p.distanceTo(r.origin)-(plasko?169:0);if(o>(c.duzy?2000:zGory?48:30))continue;for(const [p,R0] of [[c.p,c.r],[c.q,Math.max(.25,o*.03)]]){if(p.clone().sub(r.origin).dot(r.direction)<0)continue;const d=r.distanceToPoint(p)/R0*(1+Math.min(o,60)*.012);if(d<w){w=d;naj=c}}}
   if(!naj){if(zGory&&r.direction.y<-.05){const l=(ja.y-r.origin.y)/r.direction.y;idzDo=[r.origin.x+r.direction.x*l,r.origin.z+r.direction.z*l]}return}const s=$('slowo'),nowe=!znane.has(naj.es);znane.add(naj.es);naj.zn.visible=false;try{localStorage.setItem('memoes-3d',JSON.stringify([...znane]))}catch{}licz();const b=document.createElement('b');b.lang='es';b.textContent=naj.es;s.replaceChildren(b,naj.pl+(nowe&&znane.size===cele.length?' · To już wszystkie słowa!':''));s.hidden=false;clearTimeout(zegarS);zegarS=setTimeout(()=>s.hidden=true,4500);
 }
 function wejdz(x,z){for(let i=0;i<2;i++)for(const p of przeszkody){const a=x-p.x,b=z-p.z,d=Math.hypot(a,b),r=p.r+.32;if(d<r&&d>.001){x+=a/d*(r-d);z+=b/d*(r-d)}}const m=Math.hypot(x,z-10);if(m>52){x*=52/m;z=10+(z-10)*52/m}return[x,Math.max(z,Math.abs(x)<4?-31:-34)]}
@@ -346,15 +356,20 @@ function idz(dt){
   if(zGory){kat.p=mix(kat.p,nachylenie(),1-Math.exp(-dt*3.5));const p=kat.p,o=kat.odl;kam.position.set(ja.x-Math.sin(kat.k)*Math.cos(p)*o,ja.y+.8+Math.sin(p)*o,ja.z-Math.cos(kat.k)*Math.cos(p)*o);kam.lookAt(ja.x,ja.y+.8,ja.z)}
   else{kam.position.set(ja.x,ja.y+1.66+(spokojnie?0:Math.sin(ja.krok*2)*.022*Math.min(1,pr/2)),ja.z);kam.lookAt(kam.position.x+Math.sin(ja.k)*Math.cos(ja.g),kam.position.y+Math.sin(ja.g),kam.position.z+Math.cos(ja.k)*Math.cos(ja.g));}
   // rysunki obracają się do kamery i lekko sprężynują, własna postać podskakuje w biegu
-  if(moja){moja.x=ja.x;moja.z=ja.z;moja.m.visible=zGory;const bok=ja.vx*Math.cos(kat.k)-ja.vz*Math.sin(kat.k);if(Math.abs(bok)>.4)moja.lewo=bok>0}
-  for(const q of postacie){const m=q.m,b=q===moja&&pr>.5?Math.abs(Math.sin(ja.krok*2.2)):0,e=1+Math.sin(czas.value*2+q.f)*.015-b*.03;m.position.set(q.x,H(q.x,q.z)+.01+b*.14,q.z);m.rotation.set(0,Math.atan2(kam.position.x-q.x,kam.position.z-q.z),0,'YXZ');if(zGory)m.rotateX(-.34);q.sl.position.set(q.x,H(q.x,q.z)+.055,q.z);q.sl.rotation.y=m.rotation.y;q.sl.visible=m.visible;m.scale.set((q.lewo?-1:1)*(2-e),e,1)}
-  srodekU.value.set(zGory?ja.x:kam.position.x,zGory?ja.z:kam.position.z);koniec.uniforms.uMak.value=zGory?1:0;
+  moja.x=ja.x;moja.z=ja.z;moja.jest=zGory;const bok=ja.vx*Math.cos(kat.k)-ja.vz*Math.sin(kat.k);if(Math.abs(bok)>.4)moja.lewo=bok>0;
+  for(const q of postacie){const ide=q===moja?Math.min(1,pr/2.5):0,f=ja.krok*2.2,b=Math.abs(Math.sin(f))*ide,e=1+Math.sin(czas.value*2+q.f)*.012-b*.03,y=H(q.x,q.z)+.01,jest=q.jest!==false,m=q.m,g=q.b3.m;
+    // kto stoi blisko gracza, odwraca się do niego; gracz patrzy tam, gdzie idzie
+    const cel=q===moja?(pr>.4?Math.atan2(ja.vx,ja.vz):q.k):Math.hypot(q.x-ja.x,q.z-ja.z)<5.5?Math.atan2(ja.x-q.x,ja.z-q.z):q.k0;q.k+=Math.atan2(Math.sin(cel-q.k),Math.cos(cel-q.k))*(1-Math.exp(-dt*(q===moja?11:3)));
+    m.visible=jest&&plasko;g.visible=jest&&!plasko;q.sl.visible=jest;q.sl.position.set(q.x,y+.045,q.z);q.sl.rotation.y=plasko?Math.atan2(kam.position.x-q.x,kam.position.z-q.z):q.k;
+    if(plasko){m.position.set(q.x,y+b*.14,q.z);m.rotation.set(0,q.sl.rotation.y,0,'YXZ');m.rotateX(-.34);m.scale.set((q.lewo?-1:1)*(2-e),e,1)}
+    else{const s=g.userData.s??=g.scale.x;g.position.set(q.x,y+b*.055,q.z);g.rotation.set(0,q.k,Math.sin(f)*.045*ide,'YXZ');g.scale.set(s*(2-e),s*e,s*(2-e));const n=Math.sin(f)*.62*ide,o=Math.sin(czas.value*1.6+q.f)*.05;q.b3.ruch.set(n,-n,-n*.75+o,n*.75-o)}}
+  srodekU.value.set(zGory?ja.x:kam.position.x,zGory?ja.z:kam.position.z);koniec.uniforms.uMak.value=zGory&&!plasko?1:0;
 }
 
 /* ---------- pętla ---------- */
 const cel0=new THREE.WebGLRenderTarget(4,4,{type:THREE.HalfFloatType,samples:dotyk?2:4});skladacz=new EffectComposer(rend,cel0);skladacz.addPass(new RenderPass(scena,kam));poswiata=new UnrealBloomPass(new THREE.Vector2(256,256),.20,.6,1.15);skladacz.addPass(poswiata);skladacz.addPass(koniec);
-function rozmiar(){const a=innerWidth,b=innerHeight;kam.aspect=a/b;kam.fov=zGory?(a<b?46:36):a<b?74:60;kam.updateProjectionMatrix();rend.setPixelRatio(rozd);rend.setSize(a,b,false);skladacz.setPixelRatio(rozd);skladacz.setSize(a,b);koniec.uniforms.uPx.value.set(1/a/rozd,1/b/rozd);kr.uP.value=b*rozd}
-addEventListener('resize',rozmiar);widok(zGory);$('widok').onclick=()=>widok(!zGory);for(const b of document.querySelectorAll('[data-p]'))b.onclick=()=>pora(b.dataset.p);pora('zachod',true);
+function rozmiar(){const a=innerWidth,b=innerHeight;kam.aspect=a/b;kam.near=plasko?80:.08;kam.fov=plasko?(a<b?5.2:4):zGory?(a<b?46:36):a<b?74:60;kam.updateProjectionMatrix();rend.setPixelRatio(rozd);rend.setSize(a,b,false);skladacz.setPixelRatio(rozd);skladacz.setSize(a,b);koniec.uniforms.uPx.value.set(1/a/rozd,1/b/rozd);kr.uP.value=b*rozd}
+addEventListener('resize',rozmiar);widok(zGory);styl(plasko);$('widok').onclick=()=>widok(!zGory);$('styl').onclick=()=>styl(!plasko);$('postac').onclick=()=>zmienPostac(GRACZE[(GRACZE.indexOf(mojSq)+1)%GRACZE.length]);for(const b of document.querySelectorAll('[data-p]'))b.onclick=()=>pora(b.dataset.p);pora('zachod',true);
 let ost=performance.now(),suma=0,ile=0,start=ost;
 function klatka(t){
   requestAnimationFrame(klatka);const ms=t-ost,dt=Math.min(.05,Math.max(0,ms/1000));ost=t;if(!spokojnie)czas.value+=dt;
@@ -365,8 +380,8 @@ function klatka(t){
   // cienie idą za graczem, skokami o cały piksel mapy, żeby nie migotały
   const z=30,kr0=z*2/sm*4,prz=zGory?0:16,fx=Math.round((ja.x+Math.sin(ja.k)*prz)/kr0)*kr0,fz=Math.round((ja.z+Math.cos(ja.k)*prz)/kr0)*kr0,c=slonce.shadow.camera;slonce.target.position.set(fx,0,fz);slonce.position.set(fx,0,fz).addScaledVector(slonceU.value,120);if(c.right!==z){c.left=c.bottom=-z;c.right=c.top=z;c.near=10;c.far=230;c.updateProjectionMatrix()}
   lodz.position.y=-12+Math.sin(czas.value*.8)*.15;lodz.rotation.z=Math.sin(czas.value*.6)*.05;
-  for(const q of cele)if(q.zn.visible){const o=q.q.distanceTo(kam.position);q.zn.scale.setScalar(kl(o*.030,.10,60)*(1+Math.sin(t/420)*.08));q.zn.material.opacity=q.duzy?.8:(zGory?gl(46,34,o):gl(26,16,o))*.9}
+  for(const q of cele)if(q.zn.visible){const o=q.q.distanceTo(kam.position)-(plasko?169:0);q.zn.scale.setScalar(kl(o*.030,.10,60)*(1+Math.sin(t/420)*.08));q.zn.material.opacity=q.duzy?.8:(zGory?gl(46,34,o):gl(26,16,o))*.9}
   const p=kam.position.clone().addScaledVector(slonceU.value,1000).project(kam),przod=slonceU.value.dot(kam.getWorldDirection(new THREE.Vector3()));koniec.uniforms.uSl.value.set(p.x*.5+.5,p.y*.5+.5,gl(.15,.6,przod));skladacz.render(dt);
 }
 rend.compile(scena,kam);requestAnimationFrame(t=>{ost=start=t;klatka(t);$('start').style.opacity=0;setTimeout(()=>$('start').remove(),850)});
-window.PROBKA={ja,kam,widok,kat,doKad:()=>idzDo,cele,znane,pora:n=>pora(n,true),dotknij,klatka,stan:()=>({rozd,troj:rend.info.render.triangles,trawa:gTrawy.instanceCount,slowa:cele.map(c=>c.es)})};
+window.PROBKA={postac,zmienPostac,styl,postacie,ja,kam,widok,kat,doKad:()=>idzDo,cele,znane,pora:n=>pora(n,true),dotknij,klatka,stan:()=>({rozd,troj:rend.info.render.triangles,trawa:gTrawy.instanceCount,slowa:cele.map(c=>c.es)})};
