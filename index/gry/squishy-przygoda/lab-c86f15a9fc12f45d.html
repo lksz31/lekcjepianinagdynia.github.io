@@ -896,6 +896,9 @@ h1.logo img{height:clamp(34px,6vw,54px);width:auto;display:block;filter:drop-sha
 .dl-balloon i,.dl-balloon .dl-mark{position:absolute;left:0;top:0;transform:translate(-50%,-50%);border-radius:50%;}
 .dl-balloon i{z-index:3;width:calc(22px + 200px * var(--f,0));height:calc(22px + 200px * var(--f,0));background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95) 0 6%,rgba(255,214,236,.9) 14%,rgba(255,140,198,.85) 55%,rgba(226,87,154,.9) 100%);box-shadow:inset -6px -8px 16px rgba(180,40,110,.25);transition:opacity .2s;}
 .dl-balloon .dl-mark{z-index:2;}
+.dl-balloon i{margin-left:calc(var(--dx,0) * (11px + 100px * var(--f,0)));margin-top:calc(var(--dy,0) * (11px + 100px * var(--f,0)));}
+.dl-balloon .dl-mark.hi{margin-left:calc(var(--dx,0) * (11px + 100px * var(--b,1)));margin-top:calc(var(--dy,0) * (11px + 100px * var(--b,1)));}
+.dl-balloon .dl-mark.lo{margin-left:calc(var(--dx,0) * (11px + 100px * var(--a,0.5)));margin-top:calc(var(--dy,0) * (11px + 100px * var(--a,0.5)));}
 .dl-balloon .dl-mark.hi{width:calc(22px + 200px * var(--b,1));height:calc(22px + 200px * var(--b,1));background:rgba(74,190,110,0.14);border:3px dashed rgba(46,150,80,0.6);}
 .dl-balloon .dl-mark.lo{width:calc(22px + 200px * var(--a,0.5));height:calc(22px + 200px * var(--a,0.5));border:3px dashed rgba(46,150,80,0.6);background:rgba(255,255,255,0.3);}
 .dl-balloon.inzone i{box-shadow:0 0 0 4px rgba(74,190,110,0.55),0 0 18px rgba(74,190,110,0.6),inset -6px -8px 16px rgba(180,40,110,.25);}
@@ -906,6 +909,7 @@ h1.logo img{height:clamp(34px,6vw,54px);width:auto;display:block;filter:drop-sha
 .dl-kept b{color:#fff;font:900 .95rem Nunito,system-ui,sans-serif;text-shadow:0 1px 2px rgba(0,0,0,.3);}
 .dl-kept::after{content:'';position:absolute;left:50%;top:100%;width:2px;height:14px;background:rgba(120,90,110,.45);transform:translateX(-50%);}
 .dl-balloon.burst i{animation:dlBurst .25s ease-out forwards;}
+.dl-balloon.burst .dl-mark,.dl-balloon.gone .dl-mark,.dl-balloon.shrink .dl-mark{opacity:0;transition:opacity .2s;}
 .dl-balloon.shrink i{animation:dlShrink .6s ease-in forwards;}
 @keyframes dlPyk{0%{transform:translate(-50%,-50%) scale(1)}40%{transform:translate(-50%,-50%) scale(1.08)}100%{transform:translate(-50%,-50%) scale(1.15);opacity:0}}
 @keyframes dlBurst{to{transform:translate(-50%,-50%) scale(1.5);opacity:0}}
@@ -1044,6 +1048,6 @@ h1.logo img{height:clamp(34px,6vw,54px);width:auto;display:block;filter:drop-sha
 <script src="lab-c86f15a9fc12f45d/harmonia.js?v=202612220000"></script>
 <script src="lab-c86f15a9fc12f45d/gra.js?v=202612221830"></script>
 <script src="lab-c86f15a9fc12f45d/minigry.js?v=202612222100"></script>
-<script src="lab-c86f15a9fc12f45d/lab.js?v=202612222100"></script>
+<script src="lab-c86f15a9fc12f45d/lab.js?v=202612231500"></script>
 </body>
 </html>
