@@ -886,6 +886,8 @@ const Quiz=window.stworzQuiz(apiGier),Mowa=window.stworzMowe(apiGier),Karty=wind
 const Swiat=window.stworzSwiat(Object.assign({trwale,karty:Karty,tryby:TRYBY,zagraj:(tryb,z)=>wyslijPropozycje(G.poziomy,tryb,z),slowaOsoby(i,s){if(goscie[i])goscie[i].slowa=s},trudne:()=>trwale('trudne')||{},rozglosLokalnie:()=>{if(G&&G.tryb==='swiat')Swiat.rysuj()}},apiGier));
 const Chodzik=window.stworzChodzik(Object.assign({trwale,postac:i=>Swiat.postac(i)},apiGier));
 const GRY={bieg:Bieg,quiz:Quiz,mowa:Mowa,karty:Karty,swiat:Swiat};
+/* ze strony głównej wchodzi się adresem ?swiat: od razu wybrany jest otwarty świat */
+if(new URLSearchParams(location.search).has('swiat')){ust={...ust,tryb:'swiat'};document.title='Świat słów: hiszpański za darmo';$('start').querySelector('h1').textContent='Świat słów'}
 opcje('tryb','radio',Object.keys(TRYBY),[ust.tryb],TRYBY);
 opcje('rund','radio',[5,10,15,20],[ust.rund]);
 opcje('sek','radio',[5,7,10,15],[ust.sek]);

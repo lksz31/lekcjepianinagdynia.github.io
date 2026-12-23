@@ -309,18 +309,10 @@ button:disabled{opacity:.45;cursor:not-allowed}
 #swZad .gotowe{background:#1f7d42}
 #swMapa{position:absolute;right:8px;top:8px;width:126px;height:84px;border:2px solid var(--biel);border-radius:8px;cursor:zoom-in;z-index:1}
 #swMapa.duza{width:min(96cqw - 16px,115cqh - 16px,720px);height:auto;aspect-ratio:3/2;cursor:zoom-out;z-index:2}
-#swMoce{position:absolute;left:8px;bottom:8px;display:flex;flex-wrap:wrap;gap:5px;max-width:calc(100% - 16px)}
-.moc kbd{position:absolute;right:3px;top:1px;font:700 .7rem/1.2 'Alegreya Sans',sans-serif;color:var(--szafran)}@media(hover:none){.moc kbd{display:none}}
-@media(max-width:699px){.moc{width:58px;min-height:52px}.moc span{font-size:20px}.moc small{font-size:.66rem}}
 #swZad .serca{background:#4a1f3ae0;letter-spacing:1px}
 .swPotwor{width:92px;height:92px;flex:none}.swOdp{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:.6rem}.odp{min-height:52px;padding:.4rem;border:2px solid #b9c4de;border-radius:8px;background:#fff;color:var(--tusz);font-weight:700;font-size:1.08rem;line-height:1.15}.odp:disabled{opacity:1;color:var(--tusz)}.odp:disabled:not(.dobra,.zla){background:#eef1f8;color:#5a6a8c}.odp.dobra{background:#bfe8c9;border-color:#1f7d42}.odp.zla{background:#f6c5bd;border-color:#b3301f}
 .swWybory{display:grid;gap:.45rem}.swWybory .odp{text-align:left;padding:.45rem .8rem;min-height:46px}.swWybory small{display:block;font-weight:500;color:#41557f;font-size:.95rem;margin:0}.swReakcja{min-height:1.5em;font-weight:700;margin:.5rem 0 0!important}
 .czasomierz i{width:100%;animation:ubywa 8s linear forwards;transform-origin:left}@keyframes ubywa{to{transform:scaleX(0)}}
-.moc{position:relative;overflow:hidden;width:62px;min-height:60px;padding:4px 2px;border:2px solid var(--szafran);border-radius:8px;background:#152a52e0;display:grid;justify-items:center;align-content:center;gap:1px;line-height:1.02}
-.moc span{font-size:24px}
-.moc small{margin:0;font-size:.72rem;font-weight:700;color:var(--biel)}
-.moc i{position:absolute;left:0;right:0;bottom:0;background:#0b1530c0}
-.moc:disabled{opacity:.7;border-color:var(--linia)}.moc:disabled span{font-size:16px}
 #swAkcja{position:absolute;right:8px;bottom:80px;box-shadow:0 4px 18px #0007}
 #swBlysk{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
 #swBlysk.pstryk{animation:pstryk .45s}
@@ -535,3 +527,5 @@ aside{padding-top:1.5rem}
 .zyRoz{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;padding:.6rem 0;border-top:2px solid #dbe2f1}.zyRoz i{font-style:normal;font-size:1.9rem;text-align:center}.zyRoz div{display:grid;line-height:1.25}.zyRoz small{margin:0;color:#41557f}.zyRoz span{font-weight:700}.zyRoz .glowny,.zyRoz .drugi{width:auto;margin:0;padding:0 1rem}@media(max-width:480px){.zyRoz{grid-template-columns:36px 1fr}.zyRoz button{grid-column:2}}
 .scena.zyPod{background:#120c18}.zyWidok{position:absolute;inset:0;touch-action:none;cursor:crosshair}.zyWidok canvas{display:block;width:100%;height:100%}.zyAkcja{position:absolute;right:12px;bottom:16px;min-height:60px;box-shadow:0 4px 18px #0007;touch-action:none}.zyNad{position:absolute;inset:0;display:grid;place-items:center;padding:10px;background:#0b153099;z-index:3}.zySlowo{font-size:1.7rem;text-align:center}#swZad .dramat{background:#7a2f63e8}
 .scKorpus .szybka{opacity:0}.scKorpus.opuszczany .szybka{opacity:1;animation:scSzybka .8s}@keyframes scSzybka{0%,40%{opacity:0}}
+/* pasek do następnego poziomu */
+#swPostep{position:absolute;left:8px;bottom:8px;display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;width:min(330px,calc(100% - 16px));padding:7px 12px;border-radius:8px;background:#152a52e0;color:var(--biel);box-sizing:border-box}#swPostep small{margin:0;color:inherit;font-weight:700}.swDoPoziomu{height:12px;border-radius:6px;background:#0b1530;overflow:hidden}.swDoPoziomu i{display:block;height:100%;border-radius:6px;background:linear-gradient(#ffd169,#f0a92b);transition:width .5s}#swAkcja{bottom:16px}@media(max-width:699px){#swAkcja{bottom:58px}}

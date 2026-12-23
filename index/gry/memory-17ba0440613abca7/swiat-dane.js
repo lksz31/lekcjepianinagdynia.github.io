@@ -23,7 +23,6 @@ window.SWIAT_TEKSTY={
  dzieki:['¡Muchas gracias! ¡Eres genial!','Bardzo dziękuję! Świetna robota!'],
  pelno:['Ya tienes tres tareas.','Masz już trzy zadania.'],
  zlapany:['¡Vale, vale! Me rindo.','Dobra, dobra! Poddaję się.'],
- auc:['¡Ay!','¡Quema!','¡Oye!','¡Cuidado!'],trzesie:['¡Ay, ay, ay!','¡Socorro!','¡Tiembla todo!'],mroz:['¡Qué frío!','¡Brrr!']
 };
 /* grafiki ze Squishy Przygody: mieszkańcy, słowa i zastępstwa dla postaci, które mają tylko emoji */
 window.SWIAT_SQ={
