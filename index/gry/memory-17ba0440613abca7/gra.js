@@ -880,7 +880,7 @@ for(const id of ['kol','wie']){
 }
 function opisRozmiaru(){
   const n=ust.kol*ust.wie,par=parNa(ust.kol,ust.wie),bieg=ust.tryb==='bieg'||ust.tryb==='quiz',brak=zaMalo(ust.poziomy,ileTrzeba(ust));
-  $('polaMemory').hidden=ust.tryb!=='memory'||!!zaproszenie;$('potworyPole').hidden=ust.tryb!=='swiat'||!!zaproszenie;$('polaBieg').hidden=!bieg||!!zaproszenie;
+  $('polaMemory').hidden=ust.tryb!=='memory'||!!zaproszenie;$('potworyPole').hidden=ust.tryb!=='swiat'||!!zaproszenie;$('grafikaPole').hidden=ust.tryb!=='swiat';$('polaBieg').hidden=!bieg||!!zaproszenie;
   $('wstep').textContent={
     memory:'Najpierw poznaj słowa, potem znajdź pary: słowo po polsku i to samo po hiszpańsku. Telewizor w studiu objaśni każdą parę.',
     bieg:'Widzisz hiszpańskie słowo i 5 polskich tłumaczeń. Doprowadź swoją postać na dobre pole, zanim skończy się czas.',
@@ -937,6 +937,8 @@ const Muzyka=window.stworzMuzyke({trwale,gram:()=>!$('gra').hidden,
   napiecie:()=>G&&(G.faza==='pyt'||G.faza==='ruch')&&G.sek?1-G.czas/G.sek:0});
 $('muzyka').setAttribute('aria-pressed',Muzyka.wlaczona());
 $('muzyka').onclick=()=>$('muzyka').setAttribute('aria-pressed',Muzyka.przelacz());
+$('grafika').checked=$('grafikaGra').checked=ust.grafika!==false;
+for(const id of ['grafika','grafikaGra'])$(id).onchange=e=>{ust.grafika=$('grafika').checked=$('grafikaGra').checked=e.target.checked;trwale('ust',ust);Swiat.grafika(ust.grafika)};
 $('potwory').checked=ust.potwory!==false;
 for(const id of ['potwory','potworyGra'])$(id).onchange=e=>{ust.potwory=$('potwory').checked=$('potworyGra').checked=e.target.checked;trwale('ust',ust);if(G&&G.tryb==='swiat')Swiat.potwory(ust.potwory)};
 $('dzwiek').setAttribute('aria-pressed',Dzwiek.wlaczony());
