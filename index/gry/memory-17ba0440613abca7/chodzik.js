@@ -8,6 +8,7 @@ let ludzie={},klawisze=new Set(),cel=null,klatka=0,czas=0,wyslano=0,krokOd=0,klu
 function pole(){
   const g=G();if(!g||$('gra').hidden)return null;
   if(g.tryb==='swiat'){const o=$('swOkno');return !o.hidden&&o.classList.contains('karty')?o:null}
+  if(g.tryb==='fabula')return g.faza==='czeka'||g.faza==='wstep'||g.faza==='koniec'?null:$('fabula');
   if(!g.zeSwiata||g.faza==='koniec'||!$('koniec').hidden)return null;
   return g.tryb==='memory'?(g.nauka?null:$('plansza')):g.tryb==='quiz'?$('quiz'):g.tryb==='mowa'?(g.faza==='start'?null:$('mowa')):g.tryb==='karty'?$('karty'):null;
 }

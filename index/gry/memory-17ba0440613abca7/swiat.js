@@ -992,7 +992,7 @@ function miejsce(m){
   okno(karta(el('h2','',api.tryby[m.tryb]),el('p','',OPISY[m.tryb]+(obcy().length>1?' Pozostałe osoby dostaną zaproszenie.':obcy().length?' Druga osoba dostanie zaproszenie.':'')+(m.tryb==='memory'?` Na Twoim poziomie plansza ma ${plansza().join(' × ')} kafelków, a z poziomem rośnie.`:'')+' Za grę dostaniesz doświadczenie, a potem wrócisz do świata.'),guzik(obcy().length?'Zaproś do gry':'Zagraj','glowny',()=>zapro(m.tryb)),guzik('Nie teraz','tekstowy ciemny',zamknijOkno)));
 }
 function wyzwanie(p=obcy()[0]){
-  const r=el('div','swWybor');['quiz','mowa','karty','bieg','memory'].forEach((t,i)=>r.append(guzik(api.tryby[t],i?'drugi ciemnyD':'glowny',()=>zapro(t,p.nr))));
+  const r=el('div','swWybor');['quiz','mowa','karty','bieg','memory','fabula'].forEach((t,i)=>r.append(guzik(api.tryby[t],i?'drugi ciemnyD':'glowny',()=>zapro(t,p.nr))));
   okno(karta(el('h2','',`Zmierz się: ${api.nick(p.nr)}`),el('p','',obcy().length>1?'W co gracie? Wszyscy muszą się zgodzić. Na karty walczycie we dwoje, reszta kibicuje.':'W co gracie? Druga osoba musi się zgodzić.'),r,guzik('Nie teraz','tekstowy ciemny',zamknijOkno)));
 }
 function pojedynek(n){
@@ -1093,5 +1093,5 @@ function stop(){if(ja&&P&&idGry){P.poz=[ja.x,ja.y,M.ziarno];zapisz()}cancelAnima
 const plansza=()=>{const lv=P?Math.max(poziom(),1+Math.floor(najXp()/30)):1;return[[1,4,4],[3,5,4],[5,6,4],[7,6,5],[10,6,6],[13,7,6],[16,8,6],[20,8,8]].filter(q=>q[0]<=lv).pop().slice(1)};
 /* muzyka zależy od tego, co robi gracz */
 function nastroj(){const o=$('swOkno');return !otwarte?(P&&ciemno()?'noc':'swiat'):o.classList.contains('karty')?'karty':o.querySelector('.zyWidok')?'kopalnia':o.querySelector('.swLiny')?'sznurki':P&&ciemno()?'noc':'swiat'}
-return {nowa,tik(){},rysuj,uloz,stop,odbierz,plansza,ciemno,nastroj,postac:i=>twarz(mojSq(i)),grafika(wl){grafikaWl=wl;wolne=probki=0;startSwiatla=performance.now();if(silnik)silnik.skala=1},potwory(wl){if(api.gosc())wyslij({k:'potwory',wl});else{G().potwory=wl;api.rozglos()}},slowa:g=>(g===api.ja()?P?P.slowa:[]:inni[g]?inni[g].slowa:[]).map(wpisz)};
+return {nowa,tik(){},rysuj,uloz,stop,odbierz,plansza,ciemno,nastroj,postac:i=>{wczytajAtlas();return twarz(mojSq(i))},rysunek:n=>{wczytajAtlas();return twarz(n)},grafika(wl){grafikaWl=wl;wolne=probki=0;startSwiatla=performance.now();if(silnik)silnik.skala=1},potwory(wl){if(api.gosc())wyslij({k:'potwory',wl});else{G().potwory=wl;api.rozglos()}},slowa:g=>(g===api.ja()?P?P.slowa:[]:inni[g]?inni[g].slowa:[]).map(wpisz)};
 };
