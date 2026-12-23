@@ -1055,75 +1055,101 @@ const LEVEL_DRIVE_PATH_POINTS = [
 let PATH_POINTS = DEFAULT_PATH_POINTS;
 
 function buildCharacter(kind){
+  /* Remaster głównych postaci: proporcje „chibi" (duża głowa), miękkie futro (sheen), oczy z błyskiem,
+     mruganie, łapki na stawach (przebierają w marszu), ogon i uszy w ruchu. Kierunek patrzenia: +Z. */
+  const cat = kind === 'cat';
   const g = new THREE.Group();
-  const bodyColor = kind === 'cat' ? 0xf3934a : 0xb9814f;
-  const bellyColor = 0xfdf3e0;
-  const mat = new THREE.MeshStandardMaterial({color:bodyColor, roughness:0.75});
-  const bellyMat = new THREE.MeshStandardMaterial({color:bellyColor, roughness:0.8});
+  const fur = (col, sheen) => new THREE.MeshPhysicalMaterial({color:col, roughness:0.62, sheen:1, sheenRoughness:0.45, sheenColor:new THREE.Color(sheen||0xffffff)});
+  const bodyCol = cat ? 0xf39a4e : 0xc08a55, lightCol = 0xfff4e4, darkCol = cat ? 0xd06f2a : 0x7a5332;
+  const mat = fur(bodyCol, cat ? 0xffd2a8 : 0xf0d2b0), light = fur(lightCol, 0xffffff), dark = fur(darkCol, 0xe0b080);
+  const glossy = c => new THREE.MeshStandardMaterial({color:c, roughness:0.18, metalness:0.0});
+  const add = (geo, m, x, y, z, parent) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); (parent||g).add(o); return o; };
 
-  const body = new THREE.Mesh(new THREE.SphereGeometry(0.4, 16, 12), mat);
-  body.scale.set(1, 0.85, 1.35);
-  body.position.y = 0.5;
-  g.add(body);
+  /* tułów i brzuszek */
+  const body = add(new THREE.CapsuleGeometry(0.27, 0.34, 8, 18), mat, 0, 0.47, -0.02);
+  body.rotation.x = Math.PI/2; body.scale.set(1, 1, 0.92);
+  const belly = add(new THREE.SphereGeometry(0.22, 18, 14), light, 0, 0.4, 0.12); belly.scale.set(0.95, 0.85, 1.05);
+  /* obroża z dzwoneczkiem / blaszką */
+  const collar = add(new THREE.TorusGeometry(0.2, 0.03, 8, 24), glossy(cat ? 0xe0344f : 0x2f7de1), 0, 0.73, 0.28); collar.rotation.x = Math.PI/2 - 0.35;
+  add(cat ? new THREE.SphereGeometry(0.05, 12, 10) : new THREE.CylinderGeometry(0.05, 0.05, 0.015, 14), new THREE.MeshStandardMaterial({color:0xf2c14e, roughness:0.25, metalness:0.85}), 0, 0.64, 0.44).rotation.x = cat ? 0 : Math.PI/2;
 
-  const belly = new THREE.Mesh(new THREE.SphereGeometry(0.24, 12, 10), bellyMat);
-  belly.scale.set(0.9, 0.8, 1.1);
-  belly.position.set(0, 0.42, 0.18);
-  g.add(belly);
-
-  const head = new THREE.Mesh(new THREE.SphereGeometry(0.33, 16, 14), mat);
-  head.position.set(0, 0.86, 0.5);
-  g.add(head);
-
-  const muzzle = new THREE.Mesh(new THREE.SphereGeometry(0.16, 10, 8), bellyMat);
-  muzzle.position.set(0, 0.78, 0.76);
-  muzzle.scale.set(1, 0.8, 0.9);
-  g.add(muzzle);
-
-  const nose = new THREE.Mesh(new THREE.SphereGeometry(0.045, 8, 8), new THREE.MeshStandardMaterial({color:0x2a1a12}));
-  nose.position.set(0, 0.82, 0.9);
-  g.add(nose);
-
-  const eyeMat = new THREE.MeshStandardMaterial({color:0x1a1a1a});
-  [-0.13, 0.13].forEach(function(dx){
-    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.045, 8, 8), eyeMat);
-    eye.position.set(dx, 0.9, 0.78);
-    g.add(eye);
-  });
-
-  if(kind === 'cat'){
-    [-0.19, 0.19].forEach(function(dx){
-      const ear = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.22, 4), mat);
-      ear.position.set(dx, 1.13, 0.46);
-      ear.rotation.y = Math.PI/4;
-      g.add(ear);
-    });
-    const tail = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.08, 0.7, 8), mat);
-    tail.position.set(0, 0.72, -0.62);
-    tail.rotation.x = -0.9;
-    g.add(tail);
+  /* głowa (osobna grupa — kręci się i kiwa) */
+  const head = new THREE.Group(); head.position.set(0, 0.95, 0.36); g.add(head);
+  const skull = add(new THREE.SphereGeometry(0.36, 26, 20), mat, 0, 0, 0, head); skull.scale.set(1.05, 0.95, 1);
+  if(cat){
+    [-1, 1].forEach(s => { const ch = add(new THREE.SphereGeometry(0.12, 16, 12), light, s*0.085, -0.1, 0.27, head); ch.scale.set(1, 0.8, 0.8); });
+    add(new THREE.SphereGeometry(0.035, 10, 8), glossy(0xf2829a), 0, -0.03, 0.36, head).scale.set(1.3, 0.8, 0.8);   // różowy nosek
+    const wMat = new THREE.MeshStandardMaterial({color:0xfafafa, roughness:0.5});
+    [-1, 1].forEach(s => [0.02, -0.03].forEach((dy, i) => { const w = add(new THREE.CylinderGeometry(0.004, 0.004, 0.28, 4), wMat, s*0.2, -0.08 + dy, 0.3, head); w.rotation.z = Math.PI/2 + s*(i ? -0.12 : 0.1); w.rotation.y = s*0.35; }));
+    [-0.07, 0, 0.07].forEach((x, i) => { const st = add(new THREE.CapsuleGeometry(0.018, 0.09 - i%2*0.02, 4, 8), dark, x, 0.25, 0.16, head); st.rotation.x = -0.6; });   // paski pręgowanego kota
   }else{
-    [-0.22, 0.22].forEach(function(dx){
-      const ear = new THREE.Mesh(new THREE.SphereGeometry(0.13, 10, 8), mat);
-      ear.scale.set(0.6, 1.2, 0.4);
-      ear.position.set(dx, 0.98, 0.48);
-      ear.rotation.z = dx < 0 ? 0.3 : -0.3;
-      g.add(ear);
-    });
-    const tail = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.07, 0.4, 8), mat);
-    tail.position.set(0, 0.62, -0.68);
-    tail.rotation.x = -0.5;
-    g.add(tail);
+    const muz = add(new THREE.SphereGeometry(0.17, 18, 14), light, 0, -0.1, 0.27, head); muz.scale.set(1.1, 0.8, 0.95);
+    add(new THREE.SphereGeometry(0.06, 14, 10), glossy(0x231612), 0, -0.04, 0.42, head).scale.set(1.25, 0.85, 0.9);   // błyszczący nos
+    const tongue = add(new THREE.SphereGeometry(0.05, 12, 8), new THREE.MeshStandardMaterial({color:0xf06a7e, roughness:0.4}), 0, -0.21, 0.33, head); tongue.scale.set(1, 0.4, 1.2);
+    add(new THREE.SphereGeometry(0.11, 14, 10), dark, 0.17, 0.12, 0.2, head).scale.set(0.9, 1, 0.6);   // łatka przy oku
   }
-
-  const legMat = mat;
-  const legPositions = [[-0.2,0.16,0.32],[0.2,0.16,0.32],[-0.2,0.16,-0.32],[0.2,0.16,-0.32]];
-  legPositions.forEach(function(p){
-    const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.32, 8), legMat);
-    leg.position.set(p[0], p[1], p[2]);
-    g.add(leg);
+  /* oczy: białko, tęczówka, źrenica i dwa błyski; powieka (mruganie) */
+  const eyes = [];
+  [-1, 1].forEach(s => {
+    const eg = new THREE.Group(); eg.position.set(s*0.135, 0.05, 0.29); eg.rotation.y = s*0.25; head.add(eg);
+    add(new THREE.SphereGeometry(0.075, 18, 14), new THREE.MeshStandardMaterial({color:0xffffff, roughness:0.3}), 0, 0, 0, eg).scale.set(1, 1.15, 0.6);
+    add(new THREE.SphereGeometry(0.056, 18, 14), glossy(cat ? 0x3fa35a : 0x5a3a20), 0, -0.004, 0.03, eg).scale.set(1, 1.15, 0.55);
+    add(new THREE.SphereGeometry(0.034, 14, 10), glossy(0x0d0d0d), 0, -0.006, 0.05, eg).scale.set(cat ? 0.6 : 1, 1.2, 0.5);
+    add(new THREE.SphereGeometry(0.014, 8, 6), new THREE.MeshBasicMaterial({color:0xffffff}), 0.018, 0.026, 0.066, eg);
+    add(new THREE.SphereGeometry(0.007, 6, 5), new THREE.MeshBasicMaterial({color:0xffffff}), -0.016, -0.018, 0.066, eg);
+    const lid = add(new THREE.SphereGeometry(0.08, 16, 10, 0, Math.PI*2, 0, Math.PI/2), mat, 0, 0, 0.004, eg); lid.scale.set(1.04, 0.05, 0.66);
+    eyes.push(lid);
+  });
+  [-1, 1].forEach(s => { const b = add(new THREE.CircleGeometry(0.05, 16), new THREE.MeshBasicMaterial({color:0xff8aa0, transparent:true, opacity:0.45, depthWrite:false}), s*0.22, -0.08, 0.27, head); b.rotation.y = s*0.6; });   // rumieńce
+  /* uszy */
+  const ears = [];
+  [-1, 1].forEach(s => {
+    const ep = new THREE.Group(); head.add(ep);
+    if(cat){
+      ep.position.set(s*0.2, 0.26, -0.02); ep.rotation.z = -s*0.32;
+      add(new THREE.ConeGeometry(0.12, 0.25, 12), mat, 0, 0.1, 0, ep).scale.set(1, 1, 0.55);
+      add(new THREE.ConeGeometry(0.075, 0.17, 12), fur(0xf7b6c2), 0, 0.085, 0.035, ep).scale.set(1, 1, 0.4);
+    }else{
+      ep.position.set(s*0.29, 0.14, -0.02); ep.rotation.z = s*0.25;
+      add(new THREE.SphereGeometry(0.13, 16, 12), dark, 0, -0.14, 0, ep).scale.set(0.55, 1.25, 0.32);
+    }
+    ears.push(ep);
   });
 
+  /* łapki: na stawach (biodra/barki), z jaśniejszymi poduszkami */
+  const legs = [];
+  [[-0.15, 0.24], [0.15, 0.24], [-0.15, -0.24], [0.15, -0.24]].forEach((p, i) => {
+    const hip = new THREE.Group(); hip.position.set(p[0], 0.36, p[1]); g.add(hip);
+    add(new THREE.CapsuleGeometry(0.075, 0.18, 6, 12), mat, 0, -0.15, 0, hip);
+    const paw = add(new THREE.SphereGeometry(0.09, 14, 10), light, 0, -0.3, 0.03, hip); paw.scale.set(1, 0.6, 1.2);
+    legs.push(hip);
+  });
+  /* ogon */
+  const tailPivot = new THREE.Group(); tailPivot.position.set(0, 0.55, -0.42); g.add(tailPivot);
+  const tailCurve = cat
+    ? new THREE.CatmullRomCurve3([new THREE.Vector3(0,0,0), new THREE.Vector3(0,0.12,-0.2), new THREE.Vector3(0,0.42,-0.32), new THREE.Vector3(0.06,0.62,-0.22)])
+    : new THREE.CatmullRomCurve3([new THREE.Vector3(0,0,0), new THREE.Vector3(0,0.12,-0.12), new THREE.Vector3(0,0.28,-0.16)]);
+  add(new THREE.TubeGeometry(tailCurve, 16, cat ? 0.055 : 0.06, 10, false), mat, 0, 0, 0, tailPivot);
+  add(new THREE.SphereGeometry(cat ? 0.06 : 0.065, 12, 10), cat ? dark : light, tailCurve.points[tailCurve.points.length-1].x, tailCurve.points[tailCurve.points.length-1].y, tailCurve.points[tailCurve.points.length-1].z, tailPivot);
+
+  /* animacja: łapki w marszu (gdy postać się przesuwa), ogon, uszy, mruganie, lekkie oddychanie */
+  const st = { last: null, speed: 0, phase: 0, blinkAt: performance.now() + 2500 };
+  body.onBeforeRender = function(){
+    const now = performance.now(), t = now / 1000, p = g.position;
+    if(st.last){ const d = Math.hypot(p.x - st.last.x, p.z - st.last.z); st.speed += (Math.min(1, d * 25) - st.speed) * 0.2; }
+    st.last = p.clone();
+    st.phase += 0.16 + st.speed * 0.25;
+    legs.forEach((L, i) => { L.rotation.x = Math.sin(st.phase + (i === 0 || i === 3 ? 0 : Math.PI)) * 0.75 * st.speed; });
+    tailPivot.rotation.y = Math.sin(t * (cat ? 2.2 : 9)) * (cat ? 0.35 : 0.6);
+    tailPivot.rotation.x = cat ? -0.1 + Math.sin(t * 1.3) * 0.08 : -0.3;
+    ears.forEach((e, i) => { e.rotation.x = Math.sin(t * 2.4 + i * 1.7) * (cat ? 0.05 : 0.12) + (Math.sin(t * 0.7 + i) > 0.97 ? 0.25 : 0); });
+    const breathe = 1 + Math.sin(t * 2.2) * 0.015 * (1 - st.speed); body.scale.set(breathe, breathe, 0.92 * breathe);
+    head.rotation.z = Math.sin(t * 1.1) * 0.04 * (1 - st.speed);
+    let lid = 0.05; const bt = now - st.blinkAt;
+    if(bt > 0){ lid = bt < 90 ? 0.05 + bt / 90 : bt < 180 ? 1.05 - (bt - 90) / 90 : 0.05; if(bt > 180) st.blinkAt = now + 2200 + Math.random() * 3000; }
+    eyes.forEach(e => { e.scale.y = Math.max(0.05, Math.min(1.05, lid)); });
+  };
+  g.traverse(o => { if(o.isMesh){ o.castShadow = true; } });
   g.userData.head = head;
   return g;
 }
@@ -1651,6 +1677,7 @@ function updateTinyFrogs(){
 /* Kilka gatunków drzew, losowanych przy rozstawianiu, żeby dżungla nie
    wyglądała na sklonowaną z jednego modelu. */
 function buildTreeConifer(){
+  if(window.JungleNature) return JungleNature.conifer();   /* remaster: realistyczny świerk z wiatrem */
   const g = new THREE.Group();
   const trunkMat = new THREE.MeshStandardMaterial({color:0x6b4a28, roughness:0.9});
   const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.24, 1.6, 7), trunkMat);
@@ -1668,6 +1695,7 @@ function buildTreeConifer(){
 }
 
 function buildTreeBroadleaf(){
+  if(window.JungleNature) return JungleNature.broadleaf();   /* remaster: korona z liści, wiatr */
   const g = new THREE.Group();
   const trunkMat = new THREE.MeshStandardMaterial({color:0x7a5530, roughness:0.9});
   const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.22, 1.5, 7), trunkMat);
@@ -1689,6 +1717,7 @@ function buildTreeBroadleaf(){
 }
 
 function buildTreePalm(){
+  if(window.JungleNature) return JungleNature.palm();   /* remaster: palma z łukowatymi liśćmi */
   /* Prawdziwy model z Ultimate Stylized Nature Pack, jak jest gotowy —
      przeskalowany w dół, bo w oryginale palmy są większe niż nasze
      proceduralne drzewa. Proceduralna wersja niżej zostaje jako
@@ -2920,7 +2949,8 @@ function buildShopInterior(dora){
   potentialOccluders.push(checkout);
 }
 
-const TREE_BUILDERS = [buildTreeConifer, buildTreeBroadleaf, buildTreePalm];
+/* remaster: realistyczne drzewa z koronami z liści i wiatrem (vendor/utils/jungle-nature.js); stare zostają jako zapas */
+const TREE_BUILDERS = window.JungleNature ? [JungleNature.broadleaf, JungleNature.broadleaf, JungleNature.broadleaf, JungleNature.conifer, JungleNature.palm] : [buildTreeConifer, buildTreeBroadleaf, buildTreePalm];
 function buildTree(){
   const pick = TREE_BUILDERS[Math.floor(Math.random()*TREE_BUILDERS.length)];
   return pick();
@@ -3277,6 +3307,28 @@ function buildGrassTuft(){
   return g;
 }
 
+/* Remaster: gęsty podszyt — tysiące kępek trawy (instancje z wiatrem) i paprocie wzdłuż całej trasy,
+   poza ścieżką, rzeką, domkiem i jaskinią. Punkty losujemy przy ścieżce, więc działa dla każdego kształtu poziomu. */
+function lushSpot(minD, maxD){
+  const seg = Math.floor(Math.random()*(PATH_POINTS.length-1)), a = PATH_POINTS[seg], b = PATH_POINTS[seg+1], t = Math.random();
+  const px = a.x + (b.x-a.x)*t, pz = a.z + (b.z-a.z)*t, ang = Math.random()*Math.PI*2, r = minD + Math.random()*(maxD-minD);
+  const x = px + Math.cos(ang)*r, z = pz + Math.sin(ang)*r;
+  if(distToPath(x, z) < minD) return null;
+  if(currentLevel <= 2 && nearRiver(x, z)) return null;
+  if(nearHouse(x, z) || nearCave(x, z) || nearRiverL3(x, z)) return null;
+  return {x:x, y:terrainHeight(x, z), z:z};
+}
+function scatterLushUndergrowth(){
+  if(!window.JungleNature || currentLevel === 4) return;
+  const coarse = window.matchMedia && matchMedia('(pointer: coarse)').matches;
+  JungleNature.scatterGrass(scene, coarse ? 3500 : 7000, function(){ return lushSpot(0.9, 11); });
+  for(let i=0;i<(coarse ? 40 : 70);i++){
+    const p = lushSpot(1.4, 9); if(!p) continue;
+    const f = JungleNature.fern(0.8 + Math.random()*0.8);
+    f.position.set(p.x, p.y, p.z); f.rotation.y = Math.random()*Math.PI*2; scene.add(f);
+  }
+}
+
 function scatterGrassTufts(){
   for(let i=0;i<60;i++){
     const x = (Math.random()*2-1) * 9.5;
@@ -3401,6 +3453,29 @@ function buildRiverAndBridge(){
     plank.position.set(curveX(pz), BRIDGE_Y + 0.045, pz);
     scene.add(plank);
   }
+
+  /* Zjazdy na oba brzegi: deski idą dokładnie po wysokości, po której chodzi postać (groundLevelAt),
+     a pod nimi nasyp z ziemi/kamieni aż do terenu — koniec pokładu nie wisi już nad dziurą. */
+  const earthMat = new THREE.MeshStandardMaterial({color:0x7a6248, roughness:1});
+  const stoneMat = new THREE.MeshStandardMaterial({color:0x8d8a84, roughness:0.95});
+  [-1, 1].forEach(function(side){
+    const z0 = RIVER_Z + side*deckHalf, x0 = curveX(z0), N = 12;
+    for(let i=0;i<=N;i++){
+      const f = i/N, z = z0 + side*(BRIDGE_RAMP + 0.4)*f, x = x0*(1-f);
+      const walkY = groundLevelAt(0, z), ter = terrainHeight(x, z);
+      const plank = new THREE.Mesh(new THREE.BoxGeometry(deckWidth*0.94, 0.04, (BRIDGE_RAMP + 0.4)/N*0.95), deckMat);
+      plank.position.set(x, walkY - 0.005, z); plank.rotation.x = side * Math.atan2(walkY - groundLevelAt(0, z + side*0.05), 0.05) * 0; scene.add(plank);
+      const fillH = Math.max(0.05, walkY - ter + 0.25);
+      const fill = new THREE.Mesh(new THREE.BoxGeometry(deckWidth + 0.25, fillH, (BRIDGE_RAMP + 0.4)/N*1.02), earthMat);
+      fill.position.set(x, walkY - 0.03 - fillH/2, z); scene.add(fill);
+    }
+    /* kamienny przyczółek pod samym końcem pokładu */
+    const terEnd = terrainHeight(x0, z0), abH = BRIDGE_Y - terEnd + 0.35;
+    const ab = new THREE.Mesh(new THREE.BoxGeometry(deckWidth + 0.45, abH, 0.7), stoneMat);
+    ab.position.set(x0, BRIDGE_Y - 0.02 - abH/2, z0 + side*0.15); scene.add(ab);
+    [-1, 1].forEach(function(s2){ for(let k=0;k<3;k++){ const st = new THREE.Mesh(new THREE.DodecahedronGeometry(0.16 + Math.random()*0.1, 0), stoneMat);
+      st.position.set(x0 + s2*(deckWidth/2 + 0.25), terEnd + 0.05 + k*0.05, z0 + side*(0.1 + k*0.35)); st.rotation.set(Math.random(), Math.random(), Math.random()); scene.add(st); } });
+  });
 
   /* nogi podpierające most, w 1/4 i 3/4 rozpiętości */
   const legMat = new THREE.MeshStandardMaterial({color:0x6b4a28, roughness:0.9});
@@ -5304,6 +5379,7 @@ function initScene(){
     }
     scatterTrees();
     scatterGrassTufts();
+    scatterLushUndergrowth();
     scatterRocks();
     scatterFlowers();
     scatterBushes();
@@ -5549,7 +5625,8 @@ if(AMBIENT_PREVIEW){
 }
 </script>
 <script src="/index/gry/zagrajkowo/vendor/three.min.js"></script>
-<script src="/index/gry/zagrajkowo/vendor/utils/jungle-fx.js?v=1"></script>
+<script src="/index/gry/zagrajkowo/vendor/utils/jungle-nature.js?v=2"></script>
+<script src="/index/gry/zagrajkowo/vendor/utils/jungle-fx.js?v=2"></script>
 <script type="module">
 import { GLTFLoader } from '/index/gry/zagrajkowo/vendor/loaders/GLTFLoader.js';
 window.GLTFLoader = GLTFLoader;
