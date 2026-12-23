@@ -622,12 +622,10 @@ const secretCodeInput = document.getElementById('secretCodeInput');
 if(secretCodeInput){
   secretCodeInput.addEventListener('input', function(e){
     const val = e.target.value.trim().toLowerCase();
-    if(val === 'dora'){
-      setNightMode(!nightMode);
-      e.target.value = '';
-      e.target.blur();
-    }else if(val === 'ador'){
-      setNightMode(false);
+    /* „dora1” — wersja dla dorosłych: z pierwszej osoby, nocą, z czymś, co nas goni (vendor/utils/jungle-dora1.js).
+       Dawny zwykły tryb „dora” został usunięty. */
+    if(val === 'dora1'){
+      if(window.DoraFP) DoraFP.enable();
       e.target.value = '';
       e.target.blur();
     }else if(val === 'akord'){
@@ -4116,12 +4114,14 @@ const DRAG_THRESHOLD = 6; /* px — poniżej tego to wciąż zwykły dotyk, nie 
 let dragPointerId = null, dragStartX = 0, dragLastX = 0, dragMoved = false;
 
 function onCanvasPointerDown(e){
+  if(window.DoraFP && DoraFP.on) return;   /* dora1 ma własne sterowanie */
   dragPointerId = e.pointerId;
   dragStartX = dragLastX = e.clientX;
   dragMoved = false;
   try{ renderer.domElement.setPointerCapture(e.pointerId); }catch(err){}
 }
 function onCanvasPointerMove(e){
+  if(window.DoraFP && DoraFP.on) return;   /* dora1 ma własne sterowanie */
   if(dragPointerId === null || e.pointerId !== dragPointerId) return;
   if(Math.abs(e.clientX - dragStartX) > DRAG_THRESHOLD) dragMoved = true;
   if(dragMoved){
@@ -4131,6 +4131,7 @@ function onCanvasPointerMove(e){
   }
 }
 function onCanvasPointerUp(e){
+  if(window.DoraFP && DoraFP.on) return;   /* dora1 ma własne sterowanie */
   if(dragPointerId === null || e.pointerId !== dragPointerId) return;
   dragPointerId = null;
   const wasTap = !dragMoved;
@@ -4648,6 +4649,7 @@ function updateDoraLivesUI(){
 }
 
 function registerDoraMistake(){
+  if(window.DoraFP && DoraFP.on){ DoraFP.mistake(); return; }
   if(!sceneIsNight || currentLevel < 2 || doraEventActive || !scene || !character) return;
   doraLives--;
   updateDoraLivesUI();
@@ -5217,6 +5219,7 @@ function getArrivalShot(){
 }
 
 function runIntroCutscene(onDone){
+  if(window.DoraFP && DoraFP.on){ inCutscene = false; onDone(); return; }   /* dora1: od razu oczami bohatera */
   inCutscene = true;
   cutsceneSkip = false;
   cutsceneLookTarget = null;
@@ -5394,9 +5397,10 @@ function animate(now, gen){
   updateCampfires();
   updateInteractiveNpcs();
   if(TALE) JT.update(now);
-  if(!inCutscene) updateCamera();
+  const fp = window.DoraFP && DoraFP.on;
+  if(fp) DoraFP.update(now); else if(!inCutscene) updateCamera();
   updateLurkers();
-  updateOccludingObjects();
+  if(!fp) updateOccludingObjects();
   if(window.JungleFX) JungleFX.render(renderer, scene, camera, now); else renderer.render(scene, camera);   /* 12 shaderów (vendor/utils/jungle-fx.js) */
 }
 
@@ -5629,6 +5633,7 @@ function initScene(){
   camera.lookAt(character.position.x, character.position.y + initCam.lookY, character.position.z);
 
   window.addEventListener('resize', resizeRenderer);
+  if(window.DoraFP && DoraFP.on) DoraFP.setup();
 
   sceneRunning = true;
   const gen = ++animGen;
@@ -5697,6 +5702,7 @@ function showWin(){
 /* zwalnia pamięć karty graficznej po poprzednim poziomie (geometrie, materiały, tekstury, programy shaderów) —
    bez tego kolejne poziomy z rzędu działały coraz wolniej */
 function disposeScene(){
+  if(window.DoraFP) DoraFP.teardown();
   if(scene){
     const seen = new Set();
     scene.traverse(function(o){
@@ -5732,6 +5738,7 @@ function startLevel6(){ goToLevel(6); }
 function restartGame(){
   sceneRunning = false;
   if(window.JT){ JT.hideUI(); JT.renderMenu(); }
+  if(window.DoraFP) DoraFP.teardown();
   currentLevel = 1;
   document.getElementById('levelBadge').style.display = 'none';
   document.getElementById('winOverlay').classList.remove('show');
@@ -5788,6 +5795,7 @@ if(AMBIENT_PREVIEW){
 <script src="/index/gry/zagrajkowo/vendor/utils/jungle-fx.js?v=4"></script>
 <script src="/index/gry/zagrajkowo/vendor/utils/jungle-tales.js?v=1"></script>
 <script src="/index/gry/zagrajkowo/vendor/utils/jungle-tales-data.js?v=1"></script>
+<script src="/index/gry/zagrajkowo/vendor/utils/jungle-dora1.js?v=1"></script>
 <script type="module">
 import { GLTFLoader } from '/index/gry/zagrajkowo/vendor/loaders/GLTFLoader.js';
 window.GLTFLoader = GLTFLoader;
