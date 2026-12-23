@@ -272,7 +272,7 @@ const niebo=new THREE.Mesh(new THREE.SphereGeometry(4500,32,24),new THREE.Shader
     if(uNoc>.01&&d.y>0.){vec2 g=vec2(atan(d.x,d.z)*160.,d.y*200.);vec2 k=floor(g);float s=h(k);c+=uNoc*step(.988,s)*smoothstep(.42,.0,length(fract(g)-.5))*vec3(.8,.88,1.)*(.35+.65*sin(uC*1.7+s*999.)*.5+.3)*smoothstep(0.,.2,d.y);}
     vec2 p=d.xz/(d.y+.16)*.95+uC*.0025;float a=fb(p*1.15),b=smoothstep(.47,.80,a+.13*fb(p*4.)),cie=smoothstep(.0,.35,fb((p+uSl.xz*.13)*1.15)-.42);float bz=smoothstep(.015,.20,d.y);
     c=mix(c,mix(uCh,uHor*.62+uZen*.25,cie*.75)+uBl*pow(mu,7.)*.55*(1.-cie*.6),b*bz*.86);
-    c+=uTar*uBl*(smoothstep(.99955,.9998,mu)*mix(26.,3.,uNoc))*(1.-b*bz*.8);if(d.y<0.)c=mix(c,uHor*.55,smoothstep(0.,-.12,d.y));gl_FragColor=vec4(c,1.);}`}));niebo.frustumCulled=false;
+    c+=uTar*uBl*(smoothstep(.99955,.9998,mu)*mix(26.,3.,uNoc))*(1.-b*bz*.8);if(d.y<0.)c=mix(c,uHor*.55,smoothstep(0.,-.12,d.y));gl_FragColor=vec4(c,0.);}`}));niebo.frustumCulled=false;
 const kS=(a,b,c)=>new THREE.Color(a,b,c);
 const PORY={
   dzien:{el:50,az:-140,sl:kS(1,.95,.86),mo:4.0,zen:kS(.10,.27,.66),hor:kS(.58,.74,.92),bl:kS(1,.93,.8),ch:kS(1.15,1.15,1.15),mg:.00042,eks:.80,noc:0,env:.85,poz:0,ray:.12},
@@ -299,7 +299,7 @@ const koniec=new ShaderPass({uniforms:{tDiffuse:{value:null},uSl:{value:new THRE
       vec3 a=texture2D(tDiffuse,vUv+px*1.6).rgb,b2=texture2D(tDiffuse,vUv-px*1.6).rgb,d=texture2D(tDiffuse,vUv+px*vec2(1.6,-1.6)).rgb,e=texture2D(tDiffuse,vUv+px*vec2(-1.6,1.6)).rgb;float kr=(length(a-b2)+length(d-e))/(length(a+b2+d+e)*.5+.1);
       c=mix(naj,c,.18)*(1.-.30*smoothstep(.5,1.2,kr));c=mix(vec3(dot(c,vec3(.3,.59,.11))),c,1.22)*1.12;}
     if(uSl.z>0.&&uProm>0.){vec2 d=(uSl.xy-vUv)/22.;vec2 p=vUv+d*h(gl_FragCoord.xy);vec3 s=vec3(0.);float w=1.;for(int i=0;i<18;i++){vec3 q=texture2D(tDiffuse,clamp(p,0.,1.)).rgb;s+=min(max(q-.85,0.),1.6)*w;w*=.93;p+=d;}c+=s/18.*uProm*uSl.z*(1.-smoothstep(.2,1.15,distance(vUv,uSl.xy)));}
-    c*=uEks/.6;c=aces(c);float l=dot(c,vec3(.2126,.7152,.0722));c=mix(vec3(l),c,1.10);c=pow(c,vec3(1./2.2));vec2 v=vUv-.5;c*=1.-dot(v,v)*.42;c+=(h(gl_FragCoord.xy+fract(uC)*91.)-.5)*.014;gl_FragColor=vec4(c,1.);}`});
+    c*=uEks/.6;c=aces(c);float l=dot(c,vec3(.2126,.7152,.0722));c=mix(vec3(l),c,1.10);c=pow(c,vec3(1./2.2));vec2 v=vUv-.5;c*=1.-dot(v,v)*.42;c+=(h(gl_FragCoord.xy+fract(uC)*91.)-.5)*.014;gl_FragColor=vec4(c,texture2D(tDiffuse,vUv).a);}`});
 
 
 export {THREE,$,V,dotyk,spokojnie,rng,R,kl,gl,mix,plotno,rend,scena,kam,czas,slonceU,slonceK,srodekU,siec,szum,fbm,TK,te,MORZE,SW,srodekKan,MOST,PLASKIE,ZEJSCIE,DROGI,odLinii,odDrogi,dnoKan,lustroRzeki,H,trawaTu,PLAC,wstrzyk,mat,materialy,uklad,cele,przeszkody,macierz,tu,w,daj,zlej,grupa,klocek,toczony,walec,luk,slowo,przeszkoda,pek,korona,zlejLiscie,pien,drzewoP,oliwka,cyprys,donica,okno,latarnia,lampy,polac,dom,cienPod,dzwonnica,domy,plac,trawa,dachy,cienie,krople,nieboU,niebo,PORY,slonce,sm,swiatlaL,ustawPore,otoczenie,mieszaj,koniec,stanKr};

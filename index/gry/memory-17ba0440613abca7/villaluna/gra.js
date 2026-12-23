@@ -326,7 +326,7 @@ addEventListener('keyup',e=>klaw.delete(KL[e.code]));addEventListener('blur',()=
 function akcja(){if(!gram||otwarte())return;if(ja.ap)return zdjecie();if(ja.narz==='camara'&&!ja.jask&&(!oferta||P.intro===1))return aparat(true);if(oferta){oferta.f();return}if(ja.narz!=='mano'&&ja.narz!=='camara'){rece.zamach();szur(1500,.12,.06)}}
 let palec=null;const patrz=(a,b,s)=>{const q=s*(ja.ap?mix(.8,.3,ja.zoom):1);ja.k-=a*q;ja.g=kl(ja.g-b*q,-1.35,1.35)};
 /* kartki w łapach */
-const karty={},gUI=new THREE.Group(),promien=new THREE.Raycaster();kam.add(gUI);
+const karty={},gUI=new THREE.Group(),promien=new THREE.Raycaster();promien.layers.set(KARTKI);kam.add(gUI);
 {const k=(n,s,st,W0,H0,o)=>{const q=karty[n]=new Karta(s,st,W0,H0,o);return q},pion=innerWidth<innerHeight;
  gUI.add(k('notes',$('notes'),'notes',pion?820:1340,pion?1360:960,{zam:1,minH:pion?1360:960}).m,k('arkusz',$('arkusz'),'papier',pion?760:860,pion?1180:960,{}).m,k('polaroid',$('polaroid'),'foto',pion?760:980,1100,{mg:34}).m,k('slip',$('karteczki'),'papier',620,460,{mg:26,rzad:24,sk:1.2}).m);
  const od=el('div'),kw=el('div');karty.odp=new Karta(od,'papier',pion?760:900,pion?900:760,{mg:30,rzad:22});karty.dymek=new Karta(kw,'dymek',760,620,{mg:40,rzad:21,es:52});gUI.add(karty.odp.m);karty.metka=new Karta($('metka'),'metka',430,300,{mg:20,rzad:18,es:60,sk:1.25});karty.wizja=new Karta($('wizja'),'wizja',1100,620,{es:84,rzad:19,sk:1.45});scena.add(karty.dymek.m,karty.metka.m,karty.wizja.m);for(const k in karty)karty[k].m.layers.set(KARTKI)}
@@ -395,7 +395,7 @@ function rozmiar(){const a=innerWidth,b=innerHeight;kam.aspect=a/b;kam.updatePro
 const twL=[];function twarze(f){ // najbliższe twarze na ekranie, żeby pędzel ich nie zamazał
   twL.length=0;const w=innerWidth*rozd,h=innerHeight*rozd;if(gram)for(const z of [npc,osoby])for(const i in z){const q=z[i];if(!q.jest)continue;_v.set(q.x,q.y+q.h*.66,q.z);const d=_v.distanceTo(kam.position);if(d>22||d<.3)continue;_v.project(kam);if(_v.z<1&&Math.abs(_v.x)<1.3&&Math.abs(_v.y)<1.3)twL.push([d,(_v.x*.5+.5)*w,(_v.y*.5+.5)*h,q.h*.40/d*f])}
   twL.sort((a,b)=>a[0]-b[0]);malarz.U.uTw.value.forEach((v,i)=>{const t=twL[i];t?v.set(t[1],t[2],t[3],1-gl(14,22,t[0])):v.set(0,0,0,0)})}
-function rysuj(dt){const f=innerHeight*rozd/2/Math.tan(kam.fov*Math.PI/360);if(ja.jask)malarz.kotwica(ja.x*f/14,-ja.z*f/15.5);else malarz.kotwica(-ja.k*f,ja.g*f);malarz.U.uNoc.value=poraTeraz.noc;twarze(f);malarz.maluj(sklad,dt)}
+function rysuj(dt){const f=innerHeight*rozd/2/Math.tan(kam.fov*Math.PI/360);if(ja.jask)malarz.kotwica(ja.x*f/14,-ja.z*f/15.5);else malarz.kotwica(-ja.k*f,ja.g*f);malarz.U.uNoc.value=poraTeraz.noc;malarz.U.uNieb.value=ja.jask?0:1;twarze(f);malarz.maluj(sklad,dt)}
 function odswiezMetke(){oferta=szukaj();const m=$('metka');m.hidden=!oferta;if(oferta){const w0=LUDZIE_NAZWY.has(oferta.es)||zna(oferta.es),k=(w0?oferta.es:'¿…?')+oferta.czyn;if(m.dataset.k!==k){m.dataset.k=k;m.replaceChildren(esB(w0?oferta.es:'¿…?'),el('small','',oferta.czyn+(dotyk?'':' · E')))}}}
 const LUDZIE_NAZWY=new Set([...Object.values(LUDZIE).map(l=>l.i),'la tía Rosa','construir','letrero','la salida','el letrero','el cofre','la caña de pescar']);
 let ost=0,suma=0,ileK=0,start=0;
