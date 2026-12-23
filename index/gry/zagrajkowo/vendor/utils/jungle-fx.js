@@ -161,10 +161,10 @@
           c *= 1.0 - 0.6 * occ / 10.0;
         }
         // 10 mgła wolumetryczna: gęstnieje z odległością, kłębi się (szum) i świeci od słońca
-        float fog = (1.0 - exp(-pow(max(d - 9.0, 0.0) * 0.022, 1.5))) * (raw < 0.9999 ? 1.0 : 0.0);
+        float fog = (1.0 - exp(-pow(max(d - 14.0, 0.0) * 0.015, 1.5))) * (raw < 0.9999 ? 1.0 : 0.0);
         fog *= 0.6 + 0.8 * jxF(vUv * vec2(3.0, 2.0) + vec2(uTime * 0.02, -uTime * 0.012));
         float sunG = (1.0 - uNight) * pow(max(0.0, 1.0 - distance(vUv, vec2(0.2, 0.92)) * 1.25), 3.0);
-        c = mix(c, mix(uFog, vec3(1.0, 0.93, 0.78), sunG), clamp(fog, 0.0, 0.5)) + vec3(1.0, 0.86, 0.62) * sunG * 0.1;
+        c = mix(c, mix(uFog, vec3(1.0, 0.93, 0.78), sunG), clamp(fog, 0.0, 0.38)) + vec3(1.0, 0.86, 0.62) * sunG * 0.1;
         c += texture2D(tB, vUv).rgb * 0.55;                                    // 11 bloom
         float lc = dot(c, vec3(0.299,0.587,0.114)); c = max(mix(vec3(lc), c, 1.12), 0.0);
         c = aces(c * 1.0);                                                      // 12 ACES
