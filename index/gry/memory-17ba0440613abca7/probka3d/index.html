@@ -25,11 +25,13 @@ button{cursor:pointer}button[aria-pressed=true]{background:#f6b830;color:#14233f
 </head>
 <body>
 <canvas id="plotno" aria-label="Hiszpańskie miasteczko w 3D: chodź strzałkami, rozglądaj się, przeciągając, dotykaj rzeczy, żeby poznać słowa"></canvas>
-<div class="gora"><a class="wroc" href="../?swiat">← Gra</a><div class="pory" role="group" aria-label="Pora dnia"><button data-p="dzien">Dzień</button><button data-p="zachod">Zachód</button><button data-p="noc">Noc</button></div><span class="licznik" id="licznik"></span></div>
+<div class="gora"><a class="wroc" href="../?swiat">← Gra</a><div class="pory" role="group" aria-label="Pora dnia"><button data-p="dzien">Dzień</button><button data-p="zachod">Zachód</button><button data-p="noc">Noc</button></div><button id="widok">🗺️ Z góry</button><span class="licznik" id="licznik"></span></div>
 <p class="rada" id="rada"></p>
 <div class="slowo" id="slowo" role="status" hidden></div>
 <div class="drazek" id="drazek" aria-hidden="true"><i></i></div>
 <div id="start"><p id="stan">Buduję miasteczko…</p></div>
-<script type="module" src="swiat3d.js?v=1"></script>
+<script src="../squishy/atlas.js?v=21"></script>
+<script src="../swiat-dane.js?v=21"></script>
+<script type="module" src="swiat3d.js?v=2"></script>
 </body>
 </html>
