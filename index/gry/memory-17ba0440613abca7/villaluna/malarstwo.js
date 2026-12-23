@@ -3,7 +3,7 @@
 import {THREE,rend,scena,kam,dotyk} from './silnik.js';
 const VS='varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}';
 const cel=o=>new THREE.WebGLRenderTarget(4,4,{depthBuffer:false,generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter,magFilter:THREE.LinearFilter,...o});
-const obraz=cel({}),kier=cel({type:THREE.HalfFloatType}),farba=cel({});
+const obraz=cel({}),kier=cel({type:THREE.HalfFloatType}),farba=cel({generateMipmaps:false,minFilter:THREE.LinearFilter});
 const mk=(f,u)=>new THREE.ShaderMaterial({vertexShader:VS,fragmentShader:f,uniforms:u,depthTest:false,depthWrite:false,toneMapped:false});
 const U={tO:{value:obraz.texture},tK:{value:kier.texture},tF:{value:farba.texture},uR:{value:new THREE.Vector2()},uPrz:{value:new THREE.Vector2()},uSk:{value:1},uNoc:{value:0},uDrobne:{value:1},uNieb:{value:1},uPole:{value:1},uKx:{value:new THREE.Vector3()},uKy:{value:new THREE.Vector3()},uKz:{value:new THREE.Vector3()},uTw:{value:Array.from({length:6},()=>new THREE.Vector4())}};
 /* kierunek kształtów (tensor struktury); wygładzają go mipmapy */
@@ -34,14 +34,14 @@ const mFarba=mk(`varying vec2 vUv;uniform sampler2D tO,tK;uniform vec2 uR,uPrz;u
     ni=mix(ni,vec3(.86,.88,.62),smoothstep(.10,.03,abs(wr.z-.56+(r.x-.5)*.06))*.62*uNoc);   // nocą gwiazdy, w dzień jasne kłęby
     return mix(ni,r.w<.5?ci:ja,step(.76,r.y)*mix(.26,.40,uNoc)*(1.-wr.z*.8))*(1.+(r.z-.5)*.10);}
   /* rozmiar kratki, długość i szerokość pędzla, od jakiej ilości szczegółu warstwa się pojawia */
-  /* pole ostrości: 1 w dużym środku, 0 przy brzegach; granica nieregularna, żeby nie robił się tunel */
-  float ostre(vec2 uv){vec2 e=abs(uv-.5)*vec2(1.88,1.92);float r=pow(e.x*e.x*e.x+e.y*e.y*e.y,.3333);vec2 q=(uv*uR+uPrz)/uSk;r+=(sz(q/190.)-.5)*.17+(sz(q/60.+7.)-.5)*.06;return 1.-smoothstep(.60,1.03,r*uPole);}
-  void warstwa(inout vec4 c,float tw,float s,float dl,float sz0,float od,float doo,float zi){
+  /* jak dokładnie namalowane: 1 w dużym środku, potem stopniowo coraz luźniej, bez rozmywania */
+  float ostre(vec2 uv){vec2 e=abs(uv-.5)*vec2(1.88,1.92);float r=pow(e.x*e.x*e.x+e.y*e.y*e.y,.3333);vec2 q=(uv*uR+uPrz)/uSk;r+=(sz(q/190.)-.5)*.17+(sz(q/60.+7.)-.5)*.06;return 1.-smoothstep(.46,1.10,r*uPole);}
+  void warstwa(inout vec4 c,float tw,float s,float dl,float sz0,float od,float doo,float zi,float q0,float q1){
     vec2 fr=vUv*uR,p=fr+uPrz,g=floor(p/s);float lod=log2(max(1.,s*.30));
     for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){
       vec2 id=g+vec2(float(i),float(j));vec4 r=h4(id+zi);vec2 q=(id+.5+(r.xy-.5)*.8)*s-uPrz,uv=q/uR;
       vec3 k=textureLod(tK,uv,2.).rgb;float e=k.x+k.z,det=sqrt(e);float ku=uNieb*smoothstep(.55,.95,1.-textureLod(tO,uv,lod).a);bool ni=ku>.5;
-      float wi=smoothstep(od,doo,det+(r.z-.5)*od*.8+tw*.05);if(od>.05){float q=ostre(uv);wi=max(smoothstep(od*.35,doo*.6,det)*q,wi*smoothstep(.15,.6,q));}if(ni)wi=od<0.?1.:zi>100.?0.:step(.42,r.w)*.92;if(wi<.02)continue;
+      float wi=smoothstep(od,doo,det+(r.z-.5)*od*.8+tw*.05);float os=ostre(uv);if(od>.05)wi=max(smoothstep(od*.35,doo*.6,det)*os,wi);if(ni)wi=od<0.?1.:zi>100.?0.:step(.42,r.w)*.92;wi*=smoothstep(min(q0,q1),max(q0,q1),os+(r.x-.5)*.30)*sign(q1-q0)+step(q1,q0);if(wi<.02)continue;
       vec2 an=vec2(k.x-k.z,2.*k.y);float si=length(an)/(e+.0008);
       float fa=(sz((q+uPrz)/(150.*uSk))-.5)*3.2+.5+(r.w-.5)*.7;                         // w gładkich miejscach pędzel idzie falą
       vec2 pod=-an/(length(an)+1e-6)*si+vec2(cos(2.*fa),sin(2.*fa))*.22;float th=.5*atan(pod.y,pod.x);
@@ -49,42 +49,38 @@ const mFarba=mk(`varying vec2 vUv;uniform sampler2D tO,tK;uniform vec2 uR,uPrz;u
       vec2 t=vec2(cos(th),sin(th)),d=fr-q;float u=dot(d,t)/(s*(ni?1.16:dl)),v=dot(d,vec2(-t.y,t.x))/(s*(ni?.43+r.y*.13:sz0));
       if(abs(u)>1.||abs(v)>1.)continue;
       float wl=sz(vec2(v*5.5+r.x*91.,u*1.1+r.y*37.)),wl2=sz(vec2(v*13.+r.y*51.,u*2.+r.z*17.));  // włosie
-      float a=smoothstep(1.,.72,abs(v)+(wl-.5)*.34)*smoothstep(1.,.62,abs(u)+(wl2-.35)*.5)*wi;a*=mix(1.,smoothstep(.12,.5,wl*.6+wl2*.5),smoothstep(-.1,.95,u)*.75);
+      float mi=1.-os,a=smoothstep(1.,.72+mi*.10,abs(v)+(wl-.5)*.34)*smoothstep(1.,.62+mi*.12,abs(u)+(wl2-.35)*.5)*wi;a*=mix(1.,smoothstep(.12,.5,wl*.6+wl2*.5),smoothstep(-.1,.95,u)*.75);
       // ciapka na niebie: krótka, gruba i miękka, bez śladów włosia
-      float pl=sz(vec2(v*1.6+r.x*91.,u*1.3+r.y*37.));if(ni)a=smoothstep(1.,.78,length(vec2(u*.98,v))+(pl-.5)*.26)*wi;
-      vec3 b=textureLod(tO,uv,lod).rgb;float sp=mix(.55,1.,smoothstep(.006,.05,det));float w=((r.z-.5)*.13+(wl-.5)*.07)*sp;if(ni)b=kolorNieba(b,wr,r);else b*=1.+w;
-      b+=(vec3(r.x,r.y,r.w)-.5)*.034*sp*(ni?.4:1.);
+      float pl=sz(vec2(v*1.6+r.x*91.,u*1.3+r.y*37.));if(ni)a=smoothstep(1.,.78+mi*.06,length(vec2(u*.98,v))+(pl-.5)*.26)*wi;
+      vec3 b=textureLod(tO,uv,lod).rgb;float sp=mix(.55,1.,smoothstep(.006,.05,det));float w=((r.z-.5)*(.13+mi*.17)+(wl-.5)*(.07+mi*.13))*mix(sp,1.,mi);if(ni)b=kolorNieba(b,wr,r);else b*=1.+w;
+      b+=(vec3(r.x,r.y,r.w)-.5)*(.034+mi*.040)*mix(sp,1.,mi)*(ni?.4:1.);
       c=vec4(mix(c.rgb,b,a),mix(c.a,ni?.42+r.w*.16+pl*.10:.34+wl*.36+wl2*.16-abs(v)*.16+r.w*.10,a));
     }}
-  void main(){float s=uSk,tw=twarz(vUv*uR);vec3 o=textureLod(tO,vUv,0.).rgb;vec4 c=vec4(textureLod(tO,vUv,2.+log2(max(s,1.))).rgb,.35);
-    warstwa(c,tw,30.*s,1.14,.62,-1.,-.5,3.);
-    warstwa(c,tw,14.*s,1.12,.56,.020,.055,71.);
-    if(uDrobne>.5)warstwa(c,tw,6.4*s,1.12,.52,.055,.12,143.);
+  void main(){float s=uSk,tw=twarz(vUv*uR);vec3 o=textureLod(tO,vUv,0.).rgb;float os=ostre(vUv);vec4 c=vec4(textureLod(tO,vUv,2.+(1.-os)*1.6+log2(max(s,1.))).rgb,.35);
+    warstwa(c,tw,30.*s,1.14,.62,-1.,-.5,3.,-2.,-1.);
+    if(os>.12)warstwa(c,tw,14.*s,1.12,.56,.020,.055,71.,.28,.62);
+    if(uDrobne>.5&&os>.45)warstwa(c,tw,6.4*s,1.12,.52,.055,.12,143.,.62,.92);
+    if(os<.62)warstwa(c,tw,42.*s,1.16,.50,-1.,-.5,211.,.46,.12);   // przy brzegach same szerokie pociągnięcia
     // oczy, litery i cienkie linie zostają czytelne
-    vec3 k=textureLod(tK,vUv,1.).rgb;float d=sqrt(k.x+k.z),os=ostre(vUv);c.rgb=mix(c.rgb,o,max((smoothstep(mix(.16,.05,os),mix(.44,.24,os),d)*mix(.22,.66,os)+os*.12)*mix(1.,textureLod(tO,vUv,2.).a,uNieb),tw*(.10+.78*smoothstep(.012,.07,d))));
+    vec3 k=textureLod(tK,vUv,1.).rgb;float d=sqrt(k.x+k.z),oq=smoothstep(.35,1.,os);c.rgb=mix(c.rgb,o,max((smoothstep(.05,.24,d)*.66+.12)*oq*mix(1.,textureLod(tO,vUv,2.).a,uNieb),tw*oq*(.10+.78*smoothstep(.012,.07,d))));
     gl_FragColor=vec4(clamp(c.rgb,0.,1.),c.a);}`,U);
 const mKon=mk(`varying vec2 vUv;uniform sampler2D tF;uniform vec2 uR,uPrz;uniform float uSk,uNoc,uNieb,uPole;
   float h1(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
   float sz(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1.,0.)),f.x),mix(h1(i+vec2(0.,1.)),h1(i+1.),f.x),f.y);}
-  /* pole ostrości: 1 w dużym środku, 0 przy brzegach; granica nieregularna, żeby nie robił się tunel */
-  float ostre(vec2 uv){vec2 e=abs(uv-.5)*vec2(1.88,1.92);float r=pow(e.x*e.x*e.x+e.y*e.y*e.y,.3333);vec2 q=(uv*uR+uPrz)/uSk;r+=(sz(q/190.)-.5)*.17+(sz(q/60.+7.)-.5)*.06;return 1.-smoothstep(.60,1.03,r*uPole);}
+  /* jak dokładnie namalowane: 1 w dużym środku, potem stopniowo coraz luźniej, bez rozmywania */
+  float ostre(vec2 uv){vec2 e=abs(uv-.5)*vec2(1.88,1.92);float r=pow(e.x*e.x*e.x+e.y*e.y*e.y,.3333);vec2 q=(uv*uR+uPrz)/uSk;r+=(sz(q/190.)-.5)*.17+(sz(q/60.+7.)-.5)*.06;return 1.-smoothstep(.46,1.10,r*uPole);}
   void main(){vec2 x=vec2(1.2*uSk/uR.x,0.),y=vec2(0.,1.2*uSk/uR.y);vec4 f=textureLod(tF,vUv,0.);vec3 c=f.rgb;float os=ostre(vUv),br=1.-os;
-    // środek wyostrzony, brzegi rozmyte jak mokry pastel
+    // środek wyostrzony; dalej o wyrazistości decyduje już tylko wielkość pociągnięć
     if(os>.02){vec2 q=1.5*uSk/uR;vec3 b=(textureLod(tF,vUv+vec2(q.x,0.),0.).rgb+textureLod(tF,vUv-vec2(q.x,0.),0.).rgb+textureLod(tF,vUv+vec2(0.,q.y),0.).rgb+textureLod(tF,vUv-vec2(0.,q.y),0.).rgb)*.25;c+=clamp(c-b,-.16,.16)*.55*os;}
-    if(br>.02){ // pastel roztarty palcem: szeroko i wszędzie w jednym kierunku, z ziarnem papieru
-      vec2 kt=vec2(.83,.56),kp=vec2(-.56,.83),q=(vUv*uR+uPrz)/uSk;float pr=smoothstep(0.,.55,br)*uSk,a=h1(floor(vUv*uR))*6.28;vec3 s=vec3(0.);float w=0.;
-      float fal=(sz(q/60.)-.5)*22.*pr;for(int i=0;i<18;i++){float k=float(i)*2.39996+a*.15,r=sqrt((float(i)+.5)/18.),g=1.-r*.55;s+=textureLod(tF,vUv+(kt*(cos(k)*r*58.*pr+fal)+kp*sin(k)*r*30.*pr)/uR,log2(1.+11.*pr)).rgb*g;w+=g;}
-      c=mix(c,s/w,smoothstep(.02,.22,br));
-      float kre=sz(vec2(dot(q,kt)*.018,dot(q,kp)*.17))*.6+sz(vec2(dot(q,kt)*.05+5.,dot(q,kp)*.45))*.4,zi=sz(q*.95)*.6+sz(q*.45+3.)*.4;c*=1.+((kre-.5)*.17+(zi-.5)*.13)*smoothstep(.1,.7,br);}
     // grubość farby łapie światło z lewej góry
     float gx=textureLod(tF,vUv+x,0.).a-textureLod(tF,vUv-x,0.).a,gy=textureLod(tF,vUv+y,0.).a-textureLod(tF,vUv-y,0.).a,sw=clamp(gx-gy,-.5,.5);
     float l=dot(c,vec3(.3,.59,.11));
     // paleta malarska: cienie w błękit i fiolet, światła w ciepły krem
     float sa=max(c.r,max(c.g,c.b))-min(c.r,min(c.g,c.b));c=mix(vec3(l),c,mix(1.34,1.03,smoothstep(.22,.70,sa)));c=mix(c,c*c*(3.-2.*c),mix(.06,.56,os));c=mix(c,max((c-.028)/.972,0.),os);float cie=clamp((c.r-c.b)*2.2+.35,0.,1.);c+=mix(vec3(.006,.002,.045),mix(vec3(-.020,-.002,.020),vec3(.024,.006,-.030),cie),smoothstep(.10,.75,l))*(1.-uNoc*.6)*mix(1.,.55,os);
     // pastel ku brzegom: jaśniej, bielej, bez głębokich cieni; nocą i pod ziemią tylko lekko
-    {float g=dot(c,vec3(.3,.59,.11)),si=br*mix(.30,1.,uNieb*(1.-uNoc));c=mix(c,mix(vec3(g),c,.92)*.70+vec3(.290,.274,.262),si*.85);}
+    {float g=dot(c,vec3(.3,.59,.11)),si=br*mix(.12,.34,uNieb*(1.-uNoc));c=mix(c,mix(vec3(g),c,.92)*.70+vec3(.290,.274,.262),si*.85);}
     c=mix(c,vec3(1.,.975,.92),smoothstep(.86,1.06,l)*.16*br);
-    c*=1.+sw*mix(.12,.26,os);
+    c*=1.+sw*mix(.34,.26,os);
     // płótno pod farbą
     vec2 p=(vUv*uR+uPrz)/uSk;float pl=(sin(p.x*2.1+sz(p*.25)*2.)*sin(p.y*2.1+sz(p*.25+9.)*2.))*.5+(sz(p*.8)-.5)*.8;c*=1.+pl*.028*(1.4-l);
     gl_FragColor=vec4(c,1.);}`,U);
