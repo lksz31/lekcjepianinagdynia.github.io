@@ -132,6 +132,8 @@ const SQ_GAMES = {
               desc: 'Gramy w ping-ponga! Zwierzątko odbija piłeczkę w twoją stronę — piłeczka ma jego kolor i literkę. <b>Naciśnij jego klawisz dokładnie wtedy, gdy piłeczka doleci do twojej paletki</b> (kiedy kółko się zamknie).' },
   skakanka: { title: 'Skakanka', icon: '🪢',
               desc: 'Skaczemy na skakance — na rekord! Naciśnij klawisz skaczącego zwierzątka <b>tuż przed tym, jak skakanka dotknie ziemi</b>. Skakanka kręci się coraz szybciej. Masz trzy szanse!' },
+  burza:    { title: 'Rozgniewana chmurka', icon: '⛈️',
+              desc: 'Burzowa chmurka zagradza ścieżkę i zrzuca krople z nutkami. <b>Zagraj nutkę każdej kropli, zanim spadnie</b> — kropla zamieni się w iskierkę, a chmurka z każdą złapaną kroplą będzie spokojniejsza. Na końcu się rozpogodzi i wyjdzie tęcza!' },
   guma:     { title: 'Guma balonowa', icon: '🫧',
               desc: 'Zwierzątka po kolei dmuchają balony z gumy, a reszta się bawi — potem się zamieniają. Zagraj nutkę tego, kto dmucha. <b>Duży balon</b>: trzymaj klawisz, aż balon trafi w zieloną strefę, i puść. <b>Mały balonik</b>: krótko naciśnij. Za duży balon pęka i oblepia buzię!' },
   paletka:  { title: 'Paletka', icon: '🏸',
@@ -146,7 +148,7 @@ const SQ_GAMES = {
 const SQ_CHAPTERS = [
   { name: 'Polanka Czesia', notes: 'CDE', icon: '🌼', host: 'C', unlocks: ['F', 'G'], img: 'tla/tlo-polanka.webp',
     bg: 'linear-gradient(180deg,#dff3ff 0%,#eafbe2 55%,#c8eec0 100%)',
-    stations: [{ fly: 1 }, { ex: 1 }, { ex: 2 }, { ex: 3 }, { fly: 2 }, { ex: 4 }, { ex: 5 }, { ex: 6 }, { game: 'paletka', ex: 1 },
+    stations: [{ fly: 1 }, { ex: 1 }, { ex: 2 }, { ex: 3 }, { fly: 2 }, { ex: 4 }, { ex: 5 }, { ex: 6 }, { game: 'burza', notes: 'CDE' }, { game: 'paletka', ex: 1 },
                { ex: 7 }, { ex: 8 }, { ex: 9 }, { ex: 10 }, { fly: 3 }, { game: 'krzeselka', notes: 'CDEFG', ride: 1 }] },
   { name: 'Staw Feli', notes: 'CDEFG', icon: '🪷', host: 'F', unlocks: ['A', 'H'], img: 'tla/tlo-staw.webp',
     bg: 'linear-gradient(180deg,#e0f2fe 0%,#d7f0f7 55%,#bfe3ef 100%)',
