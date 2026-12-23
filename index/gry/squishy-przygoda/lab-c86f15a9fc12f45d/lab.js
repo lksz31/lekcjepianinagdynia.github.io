@@ -344,7 +344,7 @@ const SqLab = (() => {
   let DL_KEEP = [], dlRaf = 0, dlDrag = null;
   const DL_HUE = { C: 150, D: 340, E: 210, F: 50, G: 0, A: 230, H: 300 };
   /* gdzie na obrazku „X-dmucha” jest buzia (x, y w ułamkach obrazka) i w którą stronę rośnie balonik (dx, dy) */
-  const DL_MOUTH = { A: [0.81, 0.39, 1, 0], C: [0.425, 0.43, 0, 0.3], D: [0.78, 0.41, 1, 0], E: [0.79, 0.165, 0.75, -0.65], F: [0.41, 0.385, 0, 0.3], G: [0.64, 0.405, 0.55, 0.2], H: [0.59, 0.405, 0.55, 0.2] };
+  const DL_MOUTH = { A: [0.79, 0.4, 0.35, 0.1], C: [0.425, 0.43, 0, 0.3], D: [0.76, 0.42, 0.35, 0.1], E: [0.61, 0.435, 0.3, 0.35], F: [0.41, 0.385, 0, 0.3], G: [0.64, 0.405, 0.55, 0.2], H: [0.59, 0.405, 0.55, 0.2] };
   function dlMakeEl(k) {
     const e = document.createElement('div'); e.className = 'dl-kept'; e.style.setProperty('--h', k.h); e.style.width = e.style.height = (k.r * 2) + 'px';
     e.innerHTML = '<b>' + k.n + '</b>'; stage.firstChild.appendChild(e); k.el = e;
