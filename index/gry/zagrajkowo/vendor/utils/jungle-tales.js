@@ -18,6 +18,7 @@
   const sm = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
   let coarse = false;
   try { coarse = matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 900; } catch (e) {}
+  try { if (new URLSearchParams(location.search).get('ambient') === '1') coarse = true; } catch (e) {}   // podgląd na banerze: lżejsza scena
   JT.coarse = () => coarse;
   const Q = (pc, mob) => coarse ? mob : pc;          // ilość detali: komputer / telefon
 
@@ -689,6 +690,7 @@
   };
   JT.startSelected = function () {
     let i = SV.sel || 0; if (!unlocked(i)) i = 0;
+    try { if (new URLSearchParams(location.search).get('ambient') === '1') i = Math.floor(Math.random() * TALES.length); } catch (e) {}
     prepare(TALES[i]); TALE = TALES[i]; currentLevel = 50; initScene();
   };
   function renderMenu() {
