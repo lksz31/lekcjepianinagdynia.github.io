@@ -178,7 +178,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 #widowniaL{left:6px}#widowniaP{right:6px}
 .karta.zlyJezyk{opacity:.28;filter:grayscale(.7);cursor:not-allowed}
 /* bieg do słowa */
-[data-tryb]:not([data-tryb=memory]) #scena,[data-tryb]:not([data-tryb=memory]) #nauka,#gra:not([data-nauka="1"]) #nauka,[data-nauka="1"] #scena,[data-tryb]:not([data-tryb=bieg]) #arena,.fin #arena,[data-tryb]:not([data-tryb=quiz]) #quiz,.fin #quiz,[data-tryb]:not([data-tryb=karty]) #karty,.fin #karty,[data-tryb]:not([data-tryb=swiat]) #swiat{display:none}
+[data-tryb]:not([data-tryb=memory]) #scena,[data-tryb]:not([data-tryb=memory]) #nauka,#gra:not([data-nauka="1"]) #nauka,[data-nauka="1"] #scena,[data-tryb]:not([data-tryb=bieg]) #arena,.fin #arena,[data-tryb]:not([data-tryb=quiz]) #quiz,.fin #quiz,[data-tryb]:not([data-tryb=mowa]) #mowa,.fin #mowa,[data-tryb]:not([data-tryb=karty]) #karty,.fin #karty,[data-tryb]:not([data-tryb=swiat]) #swiat{display:none}
 #arena{position:relative;isolation:isolate;min-height:400px;touch-action:none;user-select:none;-webkit-user-select:none;border-radius:10px;background:var(--noc2);overflow:hidden;cursor:pointer}
 .haslo-bieg{position:absolute;left:2%;right:2%;top:2%;height:15%;display:flex;align-items:center;justify-content:center;gap:.8rem;border-radius:8px;background:linear-gradient(#aa151b 14%,#f1bf00 14% 86%,#aa151b 86%);color:var(--tusz)}
 .haslo-bieg strong{font-size:clamp(1.3rem,5.4vw,2.4rem);line-height:1;font-weight:800;text-align:center}
@@ -467,7 +467,7 @@ aside{padding-top:1.5rem}
 .swLokatorzy{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}.swLokator{display:grid;grid-template-columns:52px 1fr;gap:0 10px;align-items:center;padding:8px;border:2px solid #1f9d4d;border-radius:10px;background:#eefbf1;color:var(--tusz);text-align:left}.swLokator .awatar{grid-row:1/3;width:52px;height:52px}.swLokator small{margin:0;color:#41557f;line-height:1.2}.swLokator:disabled{border-color:#c5cee2;background:#f3f5fa}
 .swKarta.szeroka,.swKarta:has(.swKolory){animation:none}.swLokator:disabled{opacity:1}.swLokator:disabled .awatar{opacity:.55}
 /* bieganie postacią w grach otwartych w świecie */
-#plansza,#quiz{position:relative}
+#plansza,#quiz,#mowa{position:relative}
 .biegacz{position:absolute;left:0;top:0;z-index:5;width:54px;margin:-54px 0 0 -27px;pointer-events:none;display:grid;justify-items:center;will-change:transform}
 .biegacz .awatar{width:54px;height:54px;background:none;border:0;overflow:visible;filter:drop-shadow(0 3px 3px #0007)}.biegacz .awatar canvas{width:100%;height:100%}
 .biegacz.idzie .awatar{animation:krok .28s infinite alternate}.biegacz.lewo .awatar canvas{transform:scaleX(-1)}
@@ -475,3 +475,24 @@ aside{padding-top:1.5rem}
 .podNogami{outline:4px solid var(--szafran)!important;outline-offset:2px}
 #biegPodpis{position:absolute;left:50%;top:8px;z-index:6;translate:-50% 0;width:max-content;max-width:92%;padding:.35rem .8rem;border-radius:8px;background:#0b1530ee;color:var(--biel);font-weight:700;font-size:.95rem;text-align:center;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.biegacz.idzie .awatar{animation:none}}
+
+/* powiedz słowo */
+#mowa{display:flex;flex-direction:column;gap:8px;min-height:430px;padding:10px;border-radius:10px;background:var(--noc2);overflow:hidden auto}
+.mFiszka{flex:1;min-height:0;display:flex;flex-direction:column;border-radius:8px;overflow:hidden;background:var(--biel);color:var(--tusz)}
+#mowa[data-faza=gotow] .mFiszka{animation:qwejscie .5s cubic-bezier(.2,1.3,.4,1)}
+.mFoto{flex:1;min-height:0;width:100%;height:0;object-fit:cover}
+.mSlowo{flex:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.2rem .7rem;padding:.7rem;text-align:center}.mFiszka.pl .mSlowo{flex:1;align-content:center}
+.mSlowo strong{font-size:clamp(1.7rem,6vw,3rem);line-height:1.05;font-weight:800}.mFiszka.pl strong{font-size:clamp(2rem,8vw,3.8rem)}
+.mPolecenie{flex:0 0 100%;font-weight:700;font-size:1.05rem}.mPolecenie::before{content:'';display:inline-block;width:1.5em;height:1em;margin-right:.45em;vertical-align:-.12em;border-radius:2px;box-shadow:0 0 0 1px #0003}
+.mPolecenie.es::before{background:linear-gradient(#aa151b 25%,#f1bf00 25% 75%,#aa151b 75%)}.mPolecenie.pl::before{background:linear-gradient(#fff 50%,#dc143c 50%)}
+.mProby{flex:none;display:flex;flex-wrap:wrap;gap:4px 8px;margin:0;padding:0;list-style:none}.mProby li{display:flex;align-items:center;gap:.4rem;padding:.15rem .6rem .15rem .2rem;border-radius:6px;background:#7c2030;color:#fff;font-weight:700;line-height:1.2}.mProby li.dobra{background:#1f7d42}.mProby .awatar{width:28px;height:28px;font-size:18px}
+.mDol{flex:none;min-height:128px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;align-content:center;gap:.4rem .8rem}
+.mSlysze{flex:0 0 100%;display:flex;align-items:center;justify-content:center;gap:.5rem;margin:0;font-weight:700;font-size:1.15rem;text-align:center;overflow-wrap:anywhere}.mSlysze:empty,.mKolejka:empty{display:none}.mSlysze .awatar{width:40px;height:40px;font-size:26px}.mSlysze.slucha{color:var(--szafran)}
+.mKolejka{flex:0 0 100%;margin:0;text-align:center;font-weight:700}
+.mWiem{min-height:76px;width:min(100%,420px);font-size:1.6rem}.mWiem:disabled{font-size:1.15rem}
+.mMikrofon{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--szafran);font-size:30px;animation:mpuls 1.1s infinite alternate ease-in-out}@keyframes mpuls{to{box-shadow:0 0 0 12px #f6b83044}}
+.mMow{min-height:60px;font-size:1.25rem}.mPisz{flex:0 1 460px;display:flex;gap:8px}.mPisz input{flex:1;min-width:0;min-height:52px;font-size:1.2rem}
+.mStart{margin:auto;width:min(100%,520px);display:grid;gap:.6rem;text-align:center}.mStart h2,.mStart p{margin:0}.mStart .podpis{opacity:.85}
+@media(prefers-reduced-motion:reduce){.mMikrofon{animation:none;box-shadow:0 0 0 6px #f6b83044}}
+.mPisz input{padding:0 .8rem;background:var(--noc);border:2px solid var(--linia);border-radius:6px}
+#mowa .qNag{align-self:flex-start}

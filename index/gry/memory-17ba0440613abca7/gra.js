@@ -17,7 +17,7 @@ const losuj=n=>crypto.getRandomValues(new Uint32Array(1))[0]%n;
 const tasuj=a=>{for(let i=a.length-1;i>0;i--){const j=losuj(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 const el=(tag,klasa,tekst)=>{const e=document.createElement(tag);if(klasa)e.className=klasa;if(tekst!=null)e.textContent=tekst;return e};
 
-const TRYBY={memory:'Memory',bieg:'Bieg do słowa',quiz:'Quiz na czas',karty:'Bitwa na karty',swiat:'Otwarty świat'};
+const TRYBY={memory:'Memory',bieg:'Bieg do słowa',quiz:'Quiz na czas',mowa:'Powiedz słowo',karty:'Bitwa na karty',swiat:'Otwarty świat'};
 let ust=Object.assign({tryb:'memory',rund:10,sek:7,poziomy:['A1'],kol:4,wie:4,imie:'',postac:'czesio',zdjecia:true},trwale('ust'));
 let rola=null;            // 'solo' | 'host' | 'gosc'
 let G=null;               // stan gry
@@ -60,7 +60,7 @@ function sprawdzObecnosc(){
 }
 const nastepnaTura=()=>{let t=G.tura;do t=(t+1)%G.imiona.length;while(!jestem(t)&&t!==G.tura);return t};
 const parNa=(kol,wie)=>Math.floor(kol*wie/2);
-const ileTrzeba=o=>o.tryb==='swiat'||o.tryb==='karty'?0:o.tryb==='bieg'||o.tryb==='quiz'?o.rund:parNa(o.kol,o.wie);
+const ileTrzeba=o=>o.tryb==='swiat'||o.tryb==='karty'?0:o.tryb==='bieg'||o.tryb==='quiz'||o.tryb==='mowa'?o.rund:parNa(o.kol,o.wie);
 const ileSlow=poziomy=>poziomy.reduce((n,p)=>n+window.SLOWKA[p].length,0);
 const zaMalo=(poziomy,par)=>ileSlow(poziomy)<par?`Ta plansza potrzebuje ${par} słów, a wybrane poziomy mają ${ileSlow(poziomy)}. Zaznacz więcej poziomów${par>ileSlow(POZIOMY)?' albo zmniejsz planszę':''}.`:'';
 function dobierz(poziomy,par){
@@ -386,7 +386,7 @@ const Studio=(function(){
 /* ---------- dźwięki i serie ---------- */
 const Dzwiek=(function(){
   let ctx=null,mn=1,wl=trwale('dzwiek')!==false;
-  const SKALA=[64,65,68,69,71,72,74,76,77,80,81,83]; // E frygijska dominantowa, „hiszpańska”
+  const AKORDY=[[60,64,67,72,76],[65,69,72,76,79],[62,65,69,72,77],[67,71,74,76,79],[57,64,69,72,76],[65,69,72,74,77]]; // C, Fmaj7, Dm7, G6, Am, F6
   // przeglądarka pozwala na dźwięk dopiero po dotknięciu strony
   // telefony uznają dopiero puszczenie palca, dlatego kilka zdarzeń
   const obudz=()=>{ctx=window.Glosnia.obudz()};
@@ -402,6 +402,16 @@ const Dzwiek=(function(){
     }
     lp.connect(g).connect(ctx.destination);
   }
+  // dzwonek: czysty ton z cichą oktawą, która szybko gaśnie; bez brzęczących składowych
+  function dzwonek(midi,za,glosnosc,dlugo,atak=.012){
+    if(!wl||!ctx||ctx.state!=='running')return;
+    const t=ctx.currentTime+za,f=440*2**((midi-69)/12);
+    for(const [m,r,d] of [[1,1,1],[2,.16,.45]]){
+      const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f*m;
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(glosnosc*mn*r,t+atak);g.gain.exponentialRampToValueAtTime(.0002,t+dlugo*d);
+      o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+dlugo*d+.02);
+    }
+  }
   let szum=null;const szmer=()=>{if(!szum||szum.sampleRate!==ctx.sampleRate){szum=ctx.createBuffer(1,ctx.sampleRate*.5|0,ctx.sampleRate);const d=szum.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}return szum};
   return {
     karta(){struna(76,0,.05,.12)},
@@ -411,12 +421,16 @@ const Dzwiek=(function(){
       if(!wl||!ctx||ctx.state!=='running')return;
       const sr=ctx.sampleRate,b=ctx.createBuffer(1,sr*1.8,sr),d=b.getChannelData(0);
       for(let k=0;k<230;k++){const t=Math.random()**1.5*1.7,o=t*sr|0,gl=(1-t/1.8)*(.3+Math.random()*.7);for(let i=0;i<sr*.012&&o+i<d.length;i++)d[o+i]+=(Math.random()*2-1)*gl*Math.exp(-i/(sr*.003))}
-      const s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();s.buffer=b;f.type='bandpass';f.frequency.value=1500;f.Q.value=.6;g.gain.value=.16*mn;
+      const s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();s.buffer=b;f.type='bandpass';f.frequency.value=1500;f.Q.value=.6;g.gain.value=.09*mn;
       s.connect(f).connect(g).connect(ctx.destination);s.start(ctx.currentTime+.35);
     },
     gra(nuty,co){nuty.forEach((n,i)=>struna(n,i*co,.13,.5))},
-    // im dłuższa seria, tym wyżej i więcej nut
-    para(seria){const od=Math.min(seria-1,5),ile=Math.min(3+seria-1,6);for(let i=0;i<ile;i++)struna(SKALA[Math.min(od+i*2,11)],.12+i*.085,.17)},
+    // seria: ciche dzwonki. Każdy krok to następny łagodny akord, a nie wyższy i głośniejszy dźwięk; od trzeciego dochodzi miękkie tło
+    para(seria){
+      const n=Math.max(1,seria|0),a=AKORDY[(n-1)%AKORDY.length],ile=Math.min(n+1,5);
+      for(let i=0;i<ile;i++)dzwonek(a[i],.1+i*.095,.1-i*.008,1.1+i*.12);
+      if(n>2)for(const m of a.slice(0,3))dzwonek(m-12,.1,.028,2.2,.16);
+    },
     // kadencja andaluzyjska: a–G–F–E
     koniec(){[[57,60,64],[55,59,62],[53,57,60],[52,56,59,64]].forEach((a,k)=>a.forEach((m,i)=>struna(m+12,.7+k*.34+i*.03,.12,k===3?2:.7)))},
     // miękki krok: krótki, ciemny szmer
@@ -742,8 +756,9 @@ const Siec=(function(){
       else if(d.t==='chod')Chodzik.odbierz(d,od);
       else if(d.t==='poz')Bieg.poz(d,od);
       else if(d.t==='sw')Swiat.odbierz(d,od);
-      else if(d.t==='dalej'){if(G)G.tryb==='karty'?Karty.dalej(od):G.tryb==='quiz'?Quiz.dalej(od):Bieg.dalej(od)}
+      else if(d.t==='dalej'){if(G)G.tryb==='karty'?Karty.dalej(od):G.tryb==='quiz'?Quiz.dalej(od):G.tryb==='mowa'?Mowa.dalej(od):Bieg.dalej(od)}
       else if(d.t==='quiz')Quiz.odpowiedz(od,d);
+      else if(d.t==='mowa')Mowa.odbierz(od,d);
       else if(d.t==='kruch')Karty.akcja(od,d.d);
       else if(d.t==='doSwiata')wrocDoSwiata();
       else if(d.t==='odp')odpowiedz(d.id,d.zgoda===true,od);
@@ -865,11 +880,11 @@ const apiGier={$,el,losuj,tasuj,Dzwiek,okrzyk,odlamki,awatar,gracz,wpis,glosnik,
 const mojeSlowa=()=>(trwale('swiat')||{}).slowa||[];
 const wrocDoSwiata=()=>{if(G&&G.zeSwiata&&koniec())nowaGra(rola==='solo'?[G.imiona[0]]:G.imiona,{...G,tryb:'swiat'})};
 const Bieg=window.stworzBieg(apiGier);
-Object.assign(apiGier,{trescHasla,finisz,pytania:Bieg.pytania,zapamietaj:zapamietajTrudne});
-const Quiz=window.stworzQuiz(apiGier),Karty=window.stworzKarty(apiGier);
+Object.assign(apiGier,{zdjecie,trescHasla,finisz,pytania:Bieg.pytania,zapamietaj:zapamietajTrudne});
+const Quiz=window.stworzQuiz(apiGier),Mowa=window.stworzMowe(apiGier),Karty=window.stworzKarty(apiGier);
 const Swiat=window.stworzSwiat(Object.assign({trwale,karty:Karty,tryby:TRYBY,zagraj:(tryb,z)=>wyslijPropozycje(G.poziomy,tryb,z),slowaOsoby(i,s){if(goscie[i])goscie[i].slowa=s},trudne:()=>trwale('trudne')||{},rozglosLokalnie:()=>{if(G&&G.tryb==='swiat')Swiat.rysuj()}},apiGier));
 const Chodzik=window.stworzChodzik(Object.assign({trwale,postac:i=>Swiat.postac(i)},apiGier));
-const GRY={bieg:Bieg,quiz:Quiz,karty:Karty,swiat:Swiat};
+const GRY={bieg:Bieg,quiz:Quiz,mowa:Mowa,karty:Karty,swiat:Swiat};
 opcje('tryb','radio',Object.keys(TRYBY),[ust.tryb],TRYBY);
 opcje('rund','radio',[5,10,15,20],[ust.rund]);
 opcje('sek','radio',[5,7,10,15],[ust.sek]);
@@ -879,12 +894,13 @@ for(const id of ['kol','wie']){
   $(id).value=ust[id];
 }
 function opisRozmiaru(){
-  const n=ust.kol*ust.wie,par=parNa(ust.kol,ust.wie),bieg=ust.tryb==='bieg'||ust.tryb==='quiz',brak=zaMalo(ust.poziomy,ileTrzeba(ust));
+  const n=ust.kol*ust.wie,par=parNa(ust.kol,ust.wie),bieg=ust.tryb==='bieg'||ust.tryb==='quiz'||ust.tryb==='mowa',brak=zaMalo(ust.poziomy,ileTrzeba(ust));
   $('polaMemory').hidden=ust.tryb!=='memory'||!!zaproszenie;$('potworyPole').hidden=ust.tryb!=='swiat'||!!zaproszenie;$('grafikaPole').hidden=ust.tryb!=='swiat';$('polaBieg').hidden=!bieg||!!zaproszenie;
   $('wstep').textContent={
     memory:'Najpierw poznaj słowa, potem znajdź pary: słowo po polsku i to samo po hiszpańsku. Telewizor w studiu objaśni każdą parę.',
     bieg:'Widzisz hiszpańskie słowo i 5 polskich tłumaczeń. Doprowadź swoją postać na dobre pole, zanim skończy się czas.',
     quiz:'Fiszka i cztery odpowiedzi. Kto szybciej wybierze dobrą, dostaje więcej punktów. Solo grasz z botem Luisem.',
+    mowa:'Mówisz do mikrofonu: zdjęcie i polską nazwę po hiszpańsku, a hiszpańskie słowo po polsku. Kto pierwszy naciśnie „Wiem!”, ma głos. Solo grasz z botem Luisem.',
     karty:'Pojedynek na karty ze słów zdobytych w otwartym świecie, do dwóch wygranych rund. Trudniejsze słowo to silniejsza karta, ale musisz znać jego tłumaczenie. Rząd wybierasz sam: atak, łucznicy albo obrona.',
     swiat:'Chodź po świecie, fotografuj rzeczy, pomagaj mieszkańcom i zdobywaj słowa. Nowe słowa dają poziomy i moce. Postęp zapisuje się na tym urządzeniu.'
   }[ust.tryb];
@@ -917,7 +933,7 @@ $('ustawienia').addEventListener('change',e=>{
   zapiszUst();opisRozmiaru();
 });
 function zapiszUst(){
-  ust={tryb:zaznaczone('tryb')[0],rund:+zaznaczone('rund')[0],sek:+zaznaczone('sek')[0],poziomy:zaznaczone('poziomy'),kol:+$('kol').value,wie:+$('wie').value,postac:$('postacie').querySelector(':checked').value,zdjecia:$('zdjecia').checked,imie:$('imie').value.trim().slice(0,14)};
+  ust={tryb:zaznaczone('tryb')[0],rund:+zaznaczone('rund')[0],sek:+zaznaczone('sek')[0],poziomy:zaznaczone('poziomy'),kol:+$('kol').value,wie:+$('wie').value,postac:$('postacie').querySelector(':checked').value,zdjecia:$('zdjecia').checked,potwory:$('potwory').checked,grafika:$('grafika').checked,imie:$('imie').value.trim().slice(0,14)};
   trwale('ust',ust);
 }
 $('ustawienia').onsubmit=e=>e.preventDefault();
@@ -931,7 +947,8 @@ $('naukaStart').onclick=()=>rola==='gosc'?Siec.wyslij({t:'start'}):nacisnijStart
 $('tv').onclick=e=>{if(!e.target.closest('.mow'))Studio.powieksz()};
 $('doSwiata').onclick=()=>rola==='gosc'?Siec.wyslij({t:'doSwiata'}):wrocDoSwiata();
 $('jeszcze').onclick=()=>wyslijPropozycje(G.poziomy,G.tryb);
-const Muzyka=window.stworzMuzyke({trwale,gram:()=>!$('gra').hidden,
+const Muzyka=window.stworzMuzyke({trwale,gram:()=>!$('gra').hidden&&!Mowa.mowi(), // cisza, gdy ktoś mówi do mikrofonu
+ 
   styl:()=>!G?'swiat':G.tryb==='swiat'?Swiat.nastroj():G.tryb==='memory'?(G.nauka?'nauka':'memory'):G.tryb,
   // ostatnie sekundy na odpowiedź: 0 spokojnie, 1 tuż przed końcem
   napiecie:()=>G&&(G.faza==='pyt'||G.faza==='ruch')&&G.sek?1-G.czas/G.sek:0});

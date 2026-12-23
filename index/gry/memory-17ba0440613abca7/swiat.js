@@ -38,7 +38,7 @@ function budujMape(ziarno,poziomy){
   const r=rng(ziarno),kaf=new Uint8Array(W*H),twarde=new Uint8Array(W*H),rzeczy=[],I=(x,y)=>y*W+x;
   const rzeka=y=>74+4*Math.sin(y*.16),wyspa=(x,y)=>odl(x,y,20,94)<2.7;
   // place przed budynkami z grami: x, y wejścia
-  const GRY=[[61,31,'memory','Teleturniej'],[84,44,'quiz','Quiz'],[61,79,'bieg','Arena'],[36,44,'karty','Bitwa na karty']];
+  const GRY=[[61,31,'memory','Teleturniej'],[84,44,'quiz','Quiz'],[61,79,'bieg','Arena'],[36,44,'karty','Bitwa na karty'],[105,33,'mowa','Powiedz słowo']];
   for(let y=0;y<H;y++)for(let x=0;x<W;x++){
     let k=0;
     if(y<20+1.5*Math.sin(x*.25))k=4;
@@ -618,7 +618,7 @@ function iksik(x,y,ranga){
 }
 
 /* duże budynki z grami: ściany, cień, dach, cień dachu, znak */
-const KOLORY={memory:['#6d9bea','#3c62c4','#f6a94f','#c4702a','📺'],quiz:['#93dcc6','#4a9f88','#f58fb0','#c4567a','🎤'],bieg:['#f8d0a8','#d08d58','#ea6555','#a8352c','🎯'],karty:['#bba2ea','#7a5ab6','#f4cd55','#bd8d24','🃏']};
+const KOLORY={memory:['#6d9bea','#3c62c4','#f6a94f','#c4702a','📺'],quiz:['#93dcc6','#4a9f88','#f58fb0','#c4567a','🎤'],bieg:['#f8d0a8','#d08d58','#ea6555','#a8352c','🎯'],karty:['#bba2ea','#7a5ab6','#f4cd55','#bd8d24','🃏'],mowa:['#f4a6b8','#b95a78','#6fc3d8','#2f7f98','🗣️']};
 function budynek(q,x,y,t){
   const [sc,sc2,da,da2]=KOLORY[q.tryb];
   const c=zrob('b'+q.tryb,7.4,6.6,g=>{
@@ -643,7 +643,7 @@ function budynek(q,x,y,t){
   wstaw(c,x-T*3.7,y-T*6.2,true);
   for(let i=0;i<14;i++){const g=i<7,a=(g?i:13-i)*.66-1.98,mig=(Math.floor(t/350)+i)%3;ctx.fillStyle=mig?'#fff3b8':'#ff9d5c';ctx.beginPath();ctx.arc(x+a*T,y+(g?-3.56:-2.82)*T,T*.055,0,7);ctx.fill()}
   const h=y-T*5.5+Math.sin(t/420)*3,s={memory:'teleturniej',quiz:'mikrofon',bieg:'tarcza'}[q.tryb];
-  if(s)sq(s,x,h,T*1.55);else for(const [a,k,z] of [[-.28,'#e8604f','♥'],[.28,'#3c62c4','♠']]){ctx.save();ctx.translate(x,h);ctx.rotate(a);rr(ctx,-T*.45,-T*1.45,T*.9,T*1.25,T*.12,'#fff');rr(ctx,-T*.37,-T*1.37,T*.74,T*1.09,T*.08,k);ctx.fillStyle='#fff';ctx.font=`${T*.6}px sans-serif`;ctx.textAlign='center';ctx.fillText(z,0,-T*.6);ctx.restore()}
+  if(s)sq(s,x,h,T*1.55);else if(q.tryb==='mowa')naklejka('🗣️',x,h,T*1.3);else for(const [a,k,z] of [[-.28,'#e8604f','♥'],[.28,'#3c62c4','♠']]){ctx.save();ctx.translate(x,h);ctx.rotate(a);rr(ctx,-T*.45,-T*1.45,T*.9,T*1.25,T*.12,'#fff');rr(ctx,-T*.37,-T*1.37,T*.74,T*1.09,T*.08,k);ctx.fillStyle='#fff';ctx.font=`${T*.6}px sans-serif`;ctx.textAlign='center';ctx.fillText(z,0,-T*.6);ctx.restore()}
 }
 
 /* ---------- zwierzęta ---------- */
@@ -1054,13 +1054,13 @@ function poglaszcz(z){
 }
 
 /* ---------- gry w świecie ---------- */
-const OPISY={memory:'Znajdź pary na oczach publiczności.',quiz:'Fiszka, cztery odpowiedzi i zegar. Szybszy bierze więcej.',bieg:'Dobiegnij postacią do dobrego tłumaczenia.',karty:'Pojedynek na karty ze słów, które masz w albumie. Wybierasz, czy karta atakuje, strzela, czy się broni.'};
+const OPISY={memory:'Znajdź pary na oczach publiczności.',quiz:'Fiszka, cztery odpowiedzi i zegar. Szybszy bierze więcej.',bieg:'Dobiegnij postacią do dobrego tłumaczenia.',mowa:'Mówisz słowa do mikrofonu, po hiszpańsku albo po polsku. Kto pierwszy naciśnie „Wiem!”, ma głos.',karty:'Pojedynek na karty ze słów, które masz w albumie. Wybierasz, czy karta atakuje, strzela, czy się broni.'};
 const zapro=(t,z)=>{const d=obcy().length>0;zamknijOkno();api.zagraj(t,z);if(d)napis(ja.x,ja.y-1.6,'Zaproszenie wysłane')};
 function miejsce(m){
   okno(karta(el('h2','',api.tryby[m.tryb]),el('p','',OPISY[m.tryb]+(obcy().length>1?' Pozostałe osoby dostaną zaproszenie.':obcy().length?' Druga osoba dostanie zaproszenie.':'')+(m.tryb==='memory'?` Na Twoim poziomie plansza ma ${plansza().join(' × ')} kafelków, a z poziomem rośnie.`:'')+' Za grę dostaniesz doświadczenie, a potem wrócisz do świata.'),guzik(obcy().length?'Zaproś do gry':'Zagraj','glowny',()=>zapro(m.tryb)),guzik('Nie teraz','tekstowy ciemny',zamknijOkno)));
 }
 function wyzwanie(p=obcy()[0]){
-  const r=el('div','swWybor');['quiz','karty','bieg','memory'].forEach((t,i)=>r.append(guzik(api.tryby[t],i?'drugi ciemnyD':'glowny',()=>zapro(t,p.nr))));
+  const r=el('div','swWybor');['quiz','mowa','karty','bieg','memory'].forEach((t,i)=>r.append(guzik(api.tryby[t],i?'drugi ciemnyD':'glowny',()=>zapro(t,p.nr))));
   okno(karta(el('h2','',`Zmierz się: ${api.nick(p.nr)}`),el('p','',obcy().length>1?'W co gracie? Wszyscy muszą się zgodzić. Na karty walczycie we dwoje, reszta kibicuje.':'W co gracie? Druga osoba musi się zgodzić.'),r,guzik('Nie teraz','tekstowy ciemny',zamknijOkno)));
 }
 function pojedynek(n){

@@ -1,4 +1,4 @@
-/* Bieganie własną postacią po grach otwartych w świecie (Memory, quiz, karty, pojedynek z mieszkańcem).
+/* Bieganie własną postacią po grach otwartych w świecie (Memory, quiz, Powiedz słowo, karty, pojedynek z mieszkańcem).
    Strzałki albo WASD, spacja lub Enter wybiera to, na czym stoi postać; na telefonie postać biegnie tam, gdzie się dotknie.
    Pozycje są w procentach planszy, więc u innych osób postać stoi na tej samej karcie. „Bieg do słowa” ma własne bieganie. */
 window.stworzChodzik=function(api){
@@ -9,7 +9,7 @@ function pole(){
   const g=G();if(!g||$('gra').hidden)return null;
   if(g.tryb==='swiat'){const o=$('swOkno');return !o.hidden&&o.classList.contains('karty')?o:null}
   if(!g.zeSwiata||g.faza==='koniec'||!$('koniec').hidden)return null;
-  return g.tryb==='memory'?(g.nauka?null:$('plansza')):g.tryb==='quiz'?$('quiz'):g.tryb==='karty'?$('karty'):null;
+  return g.tryb==='memory'?(g.nauka?null:$('plansza')):g.tryb==='quiz'?$('quiz'):g.tryb==='mowa'?(g.faza==='start'?null:$('mowa')):g.tryb==='karty'?$('karty'):null;
 }
 const nowy=i=>({x:14+i*14,y:96,cx:null,cy:null,e:null,i});
 function postac(i){
