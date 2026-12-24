@@ -2,7 +2,7 @@
    osoby, a godzina jest wspólna, więc wszyscy przy wspólnej grze widzą to samo. Nikt się nie przenosi. */
 import * as X from './silnik.js';
 import * as W from './swiat.js';
-import {kaz,staj,krok,trasa} from './chodzenie.js';
+import {kaz,staj,krok,trasa,obok,rozsun} from './chodzenie.js';
 import {praca} from './zajecia.js';
 import {POWITANIE,oTejPorze} from './dane.js';
 const los=(...a)=>{let h=2166136261;for(const c of a.join('|'))h=Math.imul(h^c.charCodeAt(0),16777619);h^=h>>>15;h=Math.imul(h,2246822519);return((h^h>>>13)>>>0)/4294967296};
@@ -26,11 +26,11 @@ export function stworzZycie({npc,ja,LUDZIE,ZACZEPKI,czasGry,ludzie,zajety,mowi,w
     plan,wDomu,
     /* przy wejściu do gry każdy jest już tam, gdzie wypada mu być o tej godzinie */
     plan:(id,h,dz)=>plan(id,{h,dz}),
-    ustaw(){for(const id of id_){const q=npc[id],p=q&&id!=='rosa'&&(plan(id)||W.DRZWI[id]);if(!p||q.dom)continue;staj(q);Object.assign(q,{x:p.x,z:p.z,k:p.k,k0:p.k,zaj:p.zaj||null});q.mpr=p;q.y=podl0(p)+(p.y||0)}},
+    ustaw(){for(const id of id_){let q=npc[id],p=q&&id!=='rosa'&&(plan(id)||W.DRZWI[id]);if(!p||q.dom)continue;staj(q);if(!p.zaj)p=obok(q,p,npc);Object.assign(q,{x:p.x,z:p.z,k:p.k,k0:p.k,zaj:p.zaj||null});q.mpr=p;q.y=podl0(p)+(p.y||0)}},
     stop(q){staj(q);q.zaj=null},
     /* jeden krok; zwraca, jak żywo ktoś idzie */
     tyk(id,q,dt){
-      const o=Math.hypot(q.x-ja.x,q.z-ja.z),rozm=zajety(id),blisko=o<2.7&&Math.abs(q.y-ja.y)<1.8,patrzy=blisko&&Math.sin(ja.k)*(q.x-ja.x)+Math.cos(ja.k)*(q.z-ja.z)>o*.72;q.przepr=Math.max(0,(q.przepr||0)-dt);
+      const o=Math.hypot(q.x-ja.x,q.z-ja.z),rozm=q.rozm=zajety(id),blisko=o<2.7&&Math.abs(q.y-ja.y)<1.8,patrzy=blisko&&Math.sin(ja.k)*(q.x-ja.x)+Math.cos(ja.k)*(q.z-ja.z)>o*.72;q.przepr=Math.max(0,(q.przepr||0)-dt);
       const cq=cel(id);if(id==='rosa'){if(rosaPrzy(q)&&!cq){q.k=obr(q.k,q.k0,1-Math.exp(-dt*3));return 0}if(q.stol||q.wDomu&&!q.tr&&!cq){q.stol=false;const d=W.DRZWI.rosa,s=zDomu();kaz(q,d.x,d.z,d.k,{srodkiem:s})}q.wDomu=wDomu(q)}
       // ktoś chce porozmawiać: przystaje i patrzy na gracza, ale nie w nieskończoność
       q.stoi=patrzy?(q.stoi||0)+dt:Math.max(0,(q.stoi||0)-dt*2);
@@ -39,9 +39,10 @@ export function stworzZycie({npc,ja,LUDZIE,ZACZEPKI,czasGry,ludzie,zajety,mowi,w
       if(rozm||patrzy&&!cq?.za&&q.stoi<(cq?3:plac(id,czasGry())?.pilne?0:14)&&!(q.wDomu&&q.tr)){q.ide=X.mix(q.ide||0,0,1-Math.exp(-dt*9));q.k=obr(q.k,Math.atan2(ja.x-q.x,ja.z-q.z),1-Math.exp(-dt*5));return q.ide}
       // quest: idzie za graczem albo tam, gdzie zaczyna się scena
       if(cq?.za){if(!q.za){staj(q);q.za=cq.za}return krok(q,dt,ludzie(),npc,przepros)}else if(q.za)staj(q);
-      if(!q.wDomu&&(q.mysl=(q.mysl||0)-dt)<=0){q.mysl=cq?.8:1+los(id)*.8;const p=cq||plan(id);if(p?.zaj&&!q.tr&&Math.hypot(q.x-p.x,q.z-p.z)<.75){q.zaj=p.zaj;q.mpr=p;return 0}if(p&&!(q.dokad&&Math.hypot(q.dokad.x-p.x,q.dokad.z-p.z)<.3)&&Math.hypot(q.x-p.x,q.z-p.z)>.4){kaz(q,p.x,p.z,p.k,{v:p.v||(cq?2.4:0)});if(q.brak)q.mysl=20}else if(p)q.mk=p.k}
+      if(!q.wDomu&&(q.mysl=(q.mysl||0)-dt)<=0){q.mysl=cq?.8:1+los(id)*.8;let p=cq||plan(id);/* miejsce obok, gdy ktoś już tam jest; raz wybrane zostaje, dopóki plan się nie zmieni */if(p&&!p.zaj){const kl=p.x.toFixed(1)+','+p.z.toFixed(1),n=q.obok?.kl===kl&&obok(q,q.obok.p,npc)===q.obok.p?q.obok.p:obok(q,p,npc);q.obok={kl,p:n};p=n}if(p?.zaj&&!q.tr&&Math.hypot(q.x-p.x,q.z-p.z)<.75){q.zaj=p.zaj;q.mpr=p;return 0}if(p&&!(q.dokad&&Math.hypot(q.dokad.x-p.x,q.dokad.z-p.z)<.3)&&Math.hypot(q.x-p.x,q.z-p.z)>.4){kaz(q,p.x,p.z,p.k,{v:p.v||(cq?2.4:0)});if(q.brak)q.mysl=20}else if(p)q.mk=p.k}
       if(q.tr)return krok(q,dt,ludzie(),npc,przepros);
       q.ide=X.mix(q.ide||0,0,1-Math.exp(-dt*8));q.k=obr(q.k,o<4.5?Math.atan2(ja.x-q.x,ja.z-q.z):q.mk??W.DRZWI[id]?.k??q.k0,1-Math.exp(-dt*3));return q.ide},
+    rozsun:dt=>rozsun(npc,dt),
     /* mieszkaniec sam się odzywa, kiedy ktoś przechodzi obok */
     zaczepki(dt){zaj+=dt;for(const i in ost)ost[i].t=(ost[i].t??90)-dt;globalnie-=dt;if(globalnie>0||!wolno())return;globalnie=.6;
       for(const id of id_){const q=npc[id];if(!q||!q.jest||q.siad||q.cel||cel(id)||(ost[id]?.t??0)>0)continue;const d=Math.hypot(q.x-ja.x,q.z-ja.z);if(d>5||d<1||Math.abs(q.y-ja.y)>2||Math.sin(ja.k)*(q.x-ja.x)+Math.cos(ja.k)*(q.z-ja.z)<d*.5)continue;zagadnij(id,q);(ost[id]??={n:0}).t=95;globalnie=22;return}}

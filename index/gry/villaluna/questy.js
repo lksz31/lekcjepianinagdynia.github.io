@@ -2,6 +2,7 @@
    Stan questa (S.zad) jest wspólny dla osób grających razem i zmienia go tylko gospodarz; zakończenia zapisuje sobie
    każda osoba (P.zak), więc zna je także po powrocie do własnego świata.
    Format etapu opisuje początek pliku questy-dane.js. */
+import {brzmi,odl} from './rozumie.js';
 import * as X from './silnik.js';
 import * as W from './swiat.js';
 import {rekwizyt} from './rekwizyty.js';
@@ -70,7 +71,7 @@ export function stworzQuesty(G){
     const sprawdz=()=>{const inna=et.inna&&et.inna(l,cc);if(inna||l.every((x,i)=>x===i)){trwa=null;G.zamknij();DZ.slowo();koniec({w:inna||et.wyn||{}})}else{DZ.nie();const n=l.findIndex((x,i)=>x!==i);inf.textContent=et.zle?war(et.zle,l):n?`Hasta el número ${n} está bien. Después, algo no va.`:'El principio es otro. Prueba otra vez.';l=[];pok()}};
     d.append(el('h2','maly',h.t[0]),...(et.wst?[esT(et.wst[0])]:[]),inf,wyn,r);pok();arkusz(d)}
   /* ---------- polecenia: całe zdanie z części, na głos, z kartek albo z klawiatury ---------- */
-  const rdz=t=>G.slowaZ(t).filter(x=>!POM.test(x)),rowne=(a,b)=>a===b||a+'s'===b||a===b+'s';
+  const rdz=t=>G.slowaZ(t).filter(x=>!POM.test(x)),rowne=(a,b)=>a===b||a+'s'===b||a===b+'s'||a.length>3&&b.length>3&&odl(brzmi(a),brzmi(b),2)<=(Math.max(a.length,b.length)>7?2:1);
   /* części muszą paść po kolei; zwraca klucze albo null */
   function parsuj(t,czesci){const s=rdz(t),w=[];let od=0;for(const cz of czesci){let naj=null;for(const o of cz)for(const a of [o[1],...(o[3]||[])]){const q=rdz(a);if(!q.length)continue;for(let i=od;i<s.length;i++){let j=i,n=0;while(n<q.length&&j<s.length&&j<i+q.length+1){if(rowne(s[j],q[n]))n++;j++}if(n===q.length&&rowne(s[i],q[0])&&(!naj||q.length>naj.n||q.length===naj.n&&i<naj.i)){naj={o:o[0],n:q.length,i,k:j};break}}}if(!naj)return null;w.push(naj.o);od=naj.k}return w}
   /* o: kto, es, pl – co mówi na początku; czesci: [[klucz, es, pl, [inne wersje]]…]; zrob(klucze) → {es, pl, koniec, w}; wyjscie – można odejść */

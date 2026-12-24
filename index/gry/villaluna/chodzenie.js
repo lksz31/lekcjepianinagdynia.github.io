@@ -63,6 +63,21 @@ export function krok(q,dt,ludzie,npc,przepros){
   q.cisk=Math.max(0,(q.cisk||0)-dt);if(!kto&&!q.cisk)for(const i in npc){const o=npc[i];if(o===q||!o.jest)continue;const u=o.x-q.x,w=o.z-q.z,l=Math.hypot(u,w);if(l<.95&&(u*a+w*b)/(l*d+.001)>.5&&!(o.tr&&i<q.id)){kto=o;break}}
   if(kto){q.czeka=(q.czeka||0)+dt;v=0;if(q.czeka>.8){q.czeka=0;if(ludzie.includes(kto)&&przepros)przepros(q);/* w wąskim przejściu mieszkańcy po chwili przeciskają się obok siebie */else if(!ludzie.includes(kto)&&(q.proby=(q.proby||0)+1)>2){q.proby=0;q.cisk=2.2}for(const s of [1,-1,1.8,-1.8]){const x=q.x+Math.cos(n)*s*1.15+Math.sin(n)*.8,z=q.z-Math.sin(n)*s*1.15+Math.cos(n)*.8;if(wolne(ix(x,z))||q.wDomu){q.tr.unshift({x,z});if(q.tr.length>2&&Math.hypot(q.tr[1].x-q.x,q.tr[1].z-q.z)<2)q.tr.splice(1,1);break}}}}
   else{q.czeka=Math.max(0,(q.czeka||0)-dt);if(!q.czeka)q.proby=0}
-  q.k=obr(q.k,n,1-Math.exp(-dt*7));const zw=Math.max(.15,Math.cos(Math.atan2(Math.sin(n-q.k),Math.cos(n-q.k)))),s=Math.min(d,v*zw*dt);q.x+=a/d*s;q.z+=b/d*s;const y=W.grunt(q.x,q.z,Math.max(q.y,wDomu(q)?q.y:wysokosc(q.x,q.z)));q.y=X.mix(q.y,y,1-Math.exp(-dt*12));q.krok+=s*2.1*1.3/q.h;
+  q.k=obr(q.k,n,1-Math.exp(-dt*7));const zw=Math.max(.15,Math.cos(Math.atan2(Math.sin(n-q.k),Math.cos(n-q.k)))),s=Math.min(d,v*zw*dt);let mx=a/d*s,mz=b/d*s;
+  /* ciało o ciało: ruch w stronę kogoś, kto już jest blisko, zamienia się w obejście */if(!q.wDomu)for(const i in npc){const o=npc[i];if(o===q||!o.id||!tuStoi(o)||Math.abs(o.y-q.y)>1.5)continue;const u=q.x-o.x,w=q.z-o.z,l=Math.hypot(u,w)||.01,g=grub(q)+grub(o)+.03;if(l<g){const n=(mx*u+mz*w)/l;if(n<0){mx-=u/l*n;mz-=w/l*n}}}
+  q.x+=mx;q.z+=mz;const y=W.grunt(q.x,q.z,Math.max(q.y,wDomu(q)?q.y:wysokosc(q.x,q.z)));q.y=X.mix(q.y,y,1-Math.exp(-dt*12));q.krok+=s*2.1*1.3/q.h;
   q.ide=X.mix(q.ide||0,v?Math.min(1,.55+v*.12):0,1-Math.exp(-dt*8));return q.ide}
 const wDomu=q=>q.wDomu;
+/* Nikt w nikogo nie wchodzi. Każdy ma swoją grubość (z łapami i ogonem); kto idzie, ten się odsuwa na swoją prawą stronę,
+   kto stoi, robi najwyżej pół kroku, a kto pracuje albo siedzi, zostaje na miejscu. */
+const GRUB={rosa:.38,paco:.37,maria:.42,ines:.42,luis:.41,pedro:.39,mar:.34,duende:.37,luz:.37,ladron:.42,kram:.33},grub=q=>GRUB[q.id]||.4;
+export const odstep=(q,o)=>grub(q)+grub(o)+.1;
+const tuStoi=q=>q.jest&&!q.wDomu&&!q.stol,twardy=q=>q.zaj||q.siad||q.rozm,naKroku=q=>q.tr?.[0]?.s;
+const przesun=(q,x,z)=>{const a=ix(q.x,q.z),b=ix(q.x+x,q.z+z);if(b!==a&&!wolne(b)&&wolne(a))return false;if(b!==a&&Math.abs(wysokosc(srX(a),srZ(a))-wysokosc(srX(b),srZ(b)))>.7)return false;q.x+=x;q.z+=z;return true};
+export function rozsun(npc,dt){const l=[];for(const i in npc){const q=npc[i];if(q.id&&tuStoi(q))l.push(q)}
+  for(let i=0;i<l.length;i++)for(let j=i+1;j<l.length;j++){const q=l[i],o=l[j];let a=o.x-q.x,b=o.z-q.z;const g=odstep(q,o),d=Math.hypot(a,b);if(d>=g||Math.abs(q.y-o.y)>1.5||naKroku(q)&&naKroku(o))continue;if(d<.02){a=Math.sin(i*2.4);b=Math.cos(i*2.4)}else{a/=d;b/=d}
+    const w=s=>twardy(s)?0:s.tr?1:.35,wq=w(q),wo=w(o),s=wq+wo;if(!s)continue;/* futro już się styka: cofają się od razu, resztę odstępu robią powoli */const ile=Math.max(g-.09-d,Math.min(g-d,dt*4));let reszta=0;
+    for(const [p,k,zn] of [[q,wq/s,-1],[o,wo/s,1]]){if(!k)continue;let x=a*zn*(ile*k+reszta),z=b*zn*(ile*k+reszta);/* z naprzeciwka: obaj w swoją prawą, więc się mijają */if(p.tr&&p.tr[0]){const u=p.tr[0].x-p.x,v=p.tr[0].z-p.z,m=Math.hypot(u,v)||1;if(-(u*a+v*b)*zn/m>.3){x+=-v/m*ile*.7*k;z+=u/m*ile*.7*k}}if(!przesun(p,x,z)&&!przesun(p,x,0)&&!przesun(p,0,z))reszta=ile*k}}}
+/* miejsce dla kogoś, kto idzie tam, gdzie ktoś już stoi albo zaraz stanie: tuż obok, na wolnym gruncie */
+export function obok(q,p,npc){const zajete=[];for(const i in npc){const o=npc[i];if(o===q||!o.id||!o.jest)continue;const c=o.zaj?o.mpr||o:o.dokad||(o.wDomu?W.DRZWI[i]:o);if(Math.hypot(c.x-p.x,c.z-p.z)<4)zajete.push([c,odstep(q,o)+.12])}
+  const wolno=(x,z)=>zajete.every(([c,g])=>Math.hypot(c.x-x,c.z-z)>=g);if(wolno(p.x,p.z))return p;if(!kubly)przygotuj();const k0=p.k??0;for(const r of [1,1.35,1.8])for(const a of [1.57,-1.57,.8,-.8,2.4,-2.4,3.14,0]){const x=p.x+Math.sin(k0+a)*r,z=p.z+Math.cos(k0+a)*r;if(wolno(x,z)&&wolne(ix(x,z))&&czysto(p.x,p.z,x,z))return{...p,x,z}}return p}

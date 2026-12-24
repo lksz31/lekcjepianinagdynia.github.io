@@ -300,6 +300,7 @@ exacto|dokładny|łac. exactus „odmierzony”
 extraño|dziwny|łac. extraneus „obcy”; por. „ekstra”
 falso|fałszywy|łac. falsus
 famoso|sławny|łac. famosus, od fama „wieść, sława”
+favorito|ulubiony|wł. favorito, od łac. favor „życzliwość”
 feliz|szczęśliwy|łac. felix; stąd imię Feliks
 feo|brzydki|łac. foedus
 fino|cienki, delikatny|łac. finis „kres, szczyt”; por. „finezja”
@@ -717,6 +718,7 @@ la estalagmita|stalagmit (naciek rosnący z ziemi)|gr. stalagma „kropla”
 la etiqueta|metka, etykieta|fr. étiquette; por. „etykieta”
 la excusa|wymówka|od excusar, łac. excusare
 el extremo|koniec, skraj|łac. extremus „najdalszy”
+la fecha|data|łac. facta „dana, sporządzona” (o liście)
 la filtración|przesiąkanie, przeciek|od filtrar „przesączać”, a to od śrdw. łac. filtrum „filc”: przez filc cedzono płyny
 la flora|flora, roślinność|łac. Flora, bogini kwiatów
 el flotador|pływak, spławik|od flotar „unosić się na wodzie”
@@ -749,6 +751,7 @@ la manga|rękaw|łac. manica, od manus „ręka”
 la manilla|klamka|od la mano „ręka”
 el manillar|kierownica roweru|od la mano „ręka”
 la mantequera|maselnica|od la mantequilla „masło”
+el marido|mąż|łac. maritus „żonaty”
 el marzo|marzec|łac. Martius, od boga Marsa
 la matrícula|tablica rejestracyjna|łac. matricula „mały spis”
 el melocotón|brzoskwinia|łac. malum cotonium „pigwa”
@@ -766,6 +769,7 @@ el noray|pachołek do cumowania|słowo żeglarskie niejasnego pochodzenia
 la noticia|wiadomość|łac. notitia „znajomość rzeczy”; por. „notatka”
 la opinión|opinia, zdanie|łac. opinio
 el otoño|jesień|łac. autumnus
+el país|kraj|łac. pagensis „z wiejskiej okolicy”, ten sam rdzeń co „pagus”
 la pala|łopata|łac. pala
 el pantano|bagno, zalew|pochodzenie niepewne
 el arroyo|strumyk|przedrzymskie arrugia „chodnik kopalni złota”
@@ -1371,6 +1375,7 @@ acercar|przybliżać; acercarse: podchodzić|od cerca „blisko”
 acertar|trafić, zgadnąć|od cierto „pewny”|ie
 acompañar|towarzyszyć|łac. cum + panis „dzielić chleb”
 acordar|uzgadniać; acordarse: pamiętać|łac. cor „serce”|ue
+acostar|kłaść do łóżka; acostarse: kłaść się spać|od „costa” w dawnym znaczeniu „bok, żebro”: położyć się na boku|ue
 adivinar|zgadywać|łac. divinare „wróżyć”
 admirar|podziwiać|łac. admirari
 agarrar|łapać, chwytać; agarrarse: trzymać się|od garra „pazur, szpon”
@@ -1426,6 +1431,7 @@ colocar|układać, umieszczać|łac. collocare
 comer|jeść|łac. comedere
 compartir|dzielić się|łac. compartiri
 comprar|kupować|łac. comparare
+comprender|rozumieć|łac. comprehendere „objąć, uchwycić”
 comprobar|sprawdzać|łac. comprobare|ue
 conectar|łączyć|ang. connect
 confesar|wyznawać|łac. confessus|ie
@@ -1454,6 +1460,7 @@ dar|dawać|łac. dare||*=dar
 deber|musieć, powinno się; być winnym|łac. debere; por. „debet”
 decidir|decydować|łac. decidere „odcinać”
 decir|mówić, powiedzieć|łac. dicere||*=decir
+dedicar|poświęcać; dedicarse a: zajmować się czymś|łac. dedicare „poświęcić”
 dejar|zostawiać, pozwalać|łac. laxare „rozluźniać”
 depender|zależeć|łac. dependere „zwisać”
 derribar|przewracać, burzyć|od riba „brzeg, skarpa”
@@ -1578,6 +1585,7 @@ ofrecer|proponować, oferować|łac. offerre
 oír|słyszeć|łac. audire; por. „audycja”||*=oir
 oler|pachnieć, wąchać|łac. olere||*=oler
 olvidar|zapominać|łac. oblitare
+opinar|sądzić, mieć zdanie|łac. opinari „mniemać”
 ordenar|porządkować; rozkazywać|łac. ordinare
 oxidar|utleniać; oxidarse: rdzewieć|gr. oxys „kwaśny”
 pagar|płacić|łac. pacare „uspokajać”

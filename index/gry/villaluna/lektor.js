@@ -19,7 +19,7 @@ function nagrania(t,kto){
   const c=ma(t);if(c)return[[c[0],0,t.length,c[1]]];const w=[];
   for(const [z,od] of zdaniaZ(t)){if(!/[\p{L}\d]/u.test(z))continue;const u=ma(z);if(u){w.push([u[0],od,od+z.length,u[1]]);continue}
     const sl=[...z.matchAll(/[^\s]+/g)].map(m=>[m.index,m.index+m[0].length]);let i=0;
-    while(i<sl.length){let j=sl.length,a=null;for(;j>i;j--){const cz=z.slice(sl[i][0],sl[j-1][1]);a=ma(cz)||(o!=='nikt'&&/^[«¡¿]*«[^»]+»[.!?…,]*$/.test(cz)?ma(cz,'nikt'):null);if(a)break}if(!a)return null;w.push([a[0],od+sl[i][0],od+sl[j-1][1],a[1]]);i=j}}
+    while(i<sl.length){let j=sl.length,a=null;for(;j>i;j--){const cz=z.slice(sl[i][0],sl[j-1][1]);a=ma(cz)||(o!=='nikt'&&/^[«¡¿]*«[^»]+»[.!?…,]*$/.test(cz)?ma(cz,'nikt'):null);if(a)break}if(!a&&/^[¡¿]*«/.test(z.slice(sl[i][0]))){/* cudzego zdania w cudzysłowie nikt nie nagrał: czyta je głos urządzenia albo zostaje sam napis */j=i+1;while(j<sl.length&&!/»/.test(z.slice(sl[j-1][0],sl[j-1][1])))j++;w.push([null,od+sl[i][0],od+sl[j-1][1]]);i=j;continue}if(!a)return null;w.push([a[0],od+sl[i][0],od+sl[j-1][1],a[1]]);i=j}}
   return w.length?w:null}
 /* postać → [rodzaj głosu, wysokość, tempo] */
 const GLOS={rosa:['f',.86,.86],paco:['m',1.35,.98],maria:['f',1.0,.92],ines:['f',1.22,1.02],luis:['m',.95,.90],pedro:['m',.72,.90],mar:['f',.92,.96],duende:['m',1.75,1.02],luz:['f',.74,.82],ladron:['m',.86,1.0],kram:['f',1.45,1.06],ja:['f',1.08,.94],nikt:['f',1,.9]};
@@ -44,15 +44,18 @@ export function stworzLektora(P){
     const N=nagrania(t,kto);if(!N){braki.set(kto+'|'+t,1);if(!syn()||!glosDla(kto)){o.koniec&&o.koniec();return false}}
     if(o.koniec)po.push(o.koniec);trwa=true;pom=()=>{const l=po;po=[];stop();o.slowo&&o.slowo(-1,-1);for(const f of l)f()};
     N?zNagran(N,t,kto,o):zUrzadzenia(t,kto,o);return true}
-  function zNagran(N,t,kto,o){const n=nr;let i=0;for(const [u] of N.slice(1))fetch(NAGR+u).catch(()=>{});
+  function zNagran(N,t,kto,o){const n=nr;let i=0;for(const [u] of N.slice(1))if(u)fetch(NAGR+u).catch(()=>{});
     const dalej=()=>{if(n!==nr)return;clearTimeout(zeg);clearInterval(krok);if(i>=N.length){pom=null;o.slowo&&o.slowo(-1,-1);return koniec()}
-      const [u,od,ko,gr]=N[i++];let w=plan(t,od,ko),zGr=!gr?.length;let byl=false;const nast=()=>{if(byl||n!==nr)return;byl=true;dalej()};
+      const [u,od,ko,gr]=N[i++];if(!u)return cytat(t.slice(od,ko),od,kto,o,n,dalej);let w=plan(t,od,ko),zGr=!gr?.length;let byl=false;const nast=()=>{if(byl||n!==nr)return;byl=true;dalej()};
       /* nagranie nie doszło: resztę mówi głos urządzenia */
       const zle=()=>{if(byl||n!==nr)return;byl=true;if(syn()&&glosDla(kto))zUrzadzenia(t,kto,o,od);else{i=N.length;dalej()}};
       gra.src=NAGR+u;gra.volume=Math.max(0,Math.min(1,o.glosno??1));gra.playbackRate=gra.defaultPlaybackRate=o.wolniej?.76:1;gra.onended=nast;gra.onerror=zle;
       gra.onplaying=()=>{if(n!==nr)return;clearInterval(krok);let j=-1;krok=setInterval(()=>{if(n!==nr)return clearInterval(krok);const d=gra.duration;if(!d)return;if(!zGr){zGr=true;w=plan(t,od,ko,gr,d)}const f=gra.currentTime/d;let k=j;while(w[k+1]&&w[k+1][2]<=f)k++;if(k!==j){j=k;o.slowo&&o.slowo(w[k][0],w[k][1])}},40)};
       clearTimeout(zeg);zeg=setTimeout(zle,5000);gra.addEventListener('playing',()=>{if(n===nr)clearTimeout(zeg)},{once:true});gra.play().catch(zle)};
     dalej()}
+  /* zdanie w cudzysłowie: głos urządzenia, a gdy go nie ma, podświetlenie idzie po słowach w tempie mowy */
+  function cytat(z,od,kto,o,n,dalej){const sl=[...z.matchAll(/[\p{L}\d]+/gu)],g=syn()&&glosDla(kto);let byl=false,j=0,czas=0;const ms=(o.wolniej?90:66),nast=()=>{if(byl||n!==nr)return;byl=true;clearInterval(krok);setTimeout(()=>{if(n===nr)dalej()},160)},rusz=()=>{clearInterval(krok);krok=setInterval(()=>{if(n!==nr)return clearInterval(krok);if(czas<=0){if(j>=sl.length){if(!g)nast();return}o.slowo&&o.slowo(od+sl[j].index,od+sl[j].index+sl[j][0].length);czas=(sl[j][0].length+1.8)*ms;j++}czas-=40},40)};
+    if(!g)return rusz();const u=new SpeechSynthesisUtterance(z.replace(/[«»]/g,''));u.lang=g.v.lang||'es-ES';u.voice=g.v;u.rate=o.wolniej?.72:.92;u.onstart=rusz;u.onend=u.onerror=nast;zeg=setTimeout(()=>{if(n===nr&&!byl){SS.cancel();nast()}},2600+z.length*150);SS.speak(u)}
   function zUrzadzenia(t,kto,o,skad=0){
     const n=nr,[,wys,tem]=GLOS[kto]||GLOS.nikt,g=glosDla(kto),cz=zdaniaZ(t).filter(q=>q[1]>=skad);let i=0;
     const dalej=()=>{if(n!==nr)return;clearTimeout(zeg);clearInterval(krok);if(i>=cz.length){pom=null;o.slowo&&o.slowo(-1,-1);return koniec()}

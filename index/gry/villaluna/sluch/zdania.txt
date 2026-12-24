@@ -1,0 +1,9487 @@
+hola|5
+buenos días|17
+bueno día|2
+buenas tardes|16
+bueno tarde|2
+buenas noches|16
+bueno noche|2
+qué tal|16
+cómo andas|2
+cómo va|2
+qué tal estas|2
+cómo estás|5
+cómo tu estas|2
+cómo estas tu hoy|2
+qué tal estas hoy|2
+gracias|5
+muchas gracias|5
+gracias mucho|2
+muy gracias|2
+mucho gracias|2
+lo siento|5
+lo sentir|2
+yo siento|2
+hasta luego|16
+hasta pronto|2
+nos vemos|2
+me voy|2
+hasta mañana|5
+nos vemos mañana|2
+cómo te llamas|5
+cómo es tu nombre|2
+cuál es tu nombre|2
+qué es tu nombre|2
+qué nombre tienes|2
+cómo llamas|2
+tu nombre|2
+quién eres|5
+quién tu eres|2
+tu quién|2
+cuántos años tienes|5
+cuántos años eres|2
+qué edad tienes|2
+cuál es tu edad|2
+qué es tu edad|2
+cuánto años tienes|2
+de dónde eres|5
+dónde eres|2
+de dónde vienes|2
+de qué país eres|2
+dónde tu eres de|2
+dónde naciste|2
+dónde vives|5
+dónde es tu casa|2
+dónde esta tu casa|2
+dónde tu vivir|2
+en qué casa vives|2
+cuál es tu casa|2
+qué estás haciendo|5
+qué haces ahora|2
+qué tu haces ahora|2
+qué hacer ahora|2
+qué estas hacer|2
+en qué trabajas|5
+qué trabajo tienes|2
+cuál es tu trabajo|2
+qué es tu trabajo|2
+dónde trabajas|2
+qué trabajas|2
+a qué te dedicas|2
+tienes familia|5
+tienes hijos|2
+tienes hermanos|2
+cómo es tu familia|2
+dónde esta tu familia|2
+estas casado|2
+tienes mujer|2
+tienes marido|2
+qué comes|5
+qué te gusta comer|2
+qué es tu comida|2
+qué comida comes|2
+cuál es tu comida favorita|2
+qué tu comer|2
+a qué hora te acuestas|5
+cuándo duermes|2
+cuándo vas a dormir|2
+qué hora duermes|2
+cuándo te acuestas|2
+a qué hora te levantas|5
+cuándo te levantas|2
+cuándo te despiertas|2
+qué hora te despiertas|2
+de qué tienes miedo|5
+qué miedo tienes|2
+qué te da miedo|2
+a qué tienes miedo|2
+tienes miedo|2
+qué te gustaría hacer|5
+cuál es tu sueño|2
+qué es tu sueño|2
+qué quieres hacer en la vida|2
+qué sueñas|2
+estás triste|5
+por qué estas triste|2
+eres triste|3
+tu triste|2
+estás contento|5
+eres feliz|2
+eres contento|3
+estas feliz|2
+qué hora es|5
+qué es la hora|2
+qué horas son|2
+qué hora tenemos|2
+cuanta hora es|2
+qué hora esta|2
+tienes hora|2
+qué tiempo hace|5
+cómo es el tiempo|2
+cómo esta el tiempo|2
+qué tiempo es|2
+va a llover|2
+qué tiempo hoy|2
+dónde estamos|5
+dónde estoy|2
+qué lugar es este|2
+dónde soy|2
+cómo se llama este pueblo|5
+qué pueblo es este|2
+qué nombre tiene el pueblo|2
+cuál es el nombre del pueblo|2
+qué día es hoy|5
+qué día tenemos|2
+qué fecha es|2
+dónde está la bisagra|2
+dónde está la cascada|2
+dónde está la maestra|2
+dónde está la pestaña|2
+dónde está el nido|2
+dónde está el reflejo|2
+dónde está la abuela|2
+dónde está el marco|2
+dónde está el péndulo|2
+dónde está la nasa|2
+dónde está el búho|2
+dónde está el abanico|2
+dónde está la ventana|2
+dónde está la tormenta|2
+dónde está el cristal|3
+dónde está el lado|2
+dónde está el lápiz|2
+dónde está la sala|2
+dónde está la amapola|2
+dónde está el verso|2
+dónde está el pocito|2
+dónde está la vez|2
+dónde está el yeso|3
+dónde está el final|2
+dónde está la tarde|2
+dónde está la noticia|2
+dónde charco
+dónde la hija
+dónde la barandilla
+dónde cristal
+dónde la raya
+dónde la chimenea
+dónde es tragaluz
+dónde es el refresco
+dónde es el corcho
+dónde es espadaña
+dónde es la cereza
+dónde es la espadaña
+dónde hay la firma
+dónde hay la sirena
+dónde hay la rueda
+dónde hay la sardina
+dónde hay el cliente
+dónde hay el camino
+busco el dato
+busco el tampón
+busco el cañón
+busco el erizo
+busco el reparto
+busco la espalda
+dónde encontrar culpa
+dónde encontrar la respuesta
+dónde encontrar el dinero
+dónde encontrar escalera
+dónde encontrar la pinza
+dónde puedo encontrar la grieta
+dónde puedo encontrar la opinión
+dónde puedo encontrar el fondo
+dónde puedo encontrar el reflejo
+dónde puedo encontrar la niña
+dónde puedo encontrar la maestra
+yo buscar martillo
+yo buscar la avispa
+yo buscar la abeja
+yo buscar hijo
+yo buscar la mitad
+yo buscar el ritmo
+dónde se encuentra la electricidad
+dónde se encuentra el lomo
+dónde se encuentra el consejo
+dónde se encuentra la valla
+dónde se encuentra el baile
+dónde se encuentra el remitente
+cómo voy a el tronco
+cómo voy a el calcetín
+cómo voy a el mostrador
+cómo voy a la prima
+cómo voy a el respaldo
+cómo voy a la humedad
+cómo llegar a cárcel
+cómo llegar a la limpieza
+cómo llegar a la mosca
+cómo llegar a sirena
+cómo llegar a la paciencia
+cómo llegar a el parabrisas
+cómo ir a harina
+cómo ir a la lista
+cómo ir a el collar
+cómo ir a capítulo
+cómo ir a la alumna
+cómo ir a el gato
+cómo llego a la clase
+cómo llego a el girasol
+cómo llego a la promesa
+cómo llego a el minuto
+cómo llego a la zanahoria
+cómo llego a el erizo
+quiero ir a un cliente
+quiero ir a mesilla
+quiero ir a un higo
+quiero ir a cerradura
+quiero ir a una mirada
+quiero ir a conexión
+en qué lugar esta el mástil
+en qué lugar esta la vida
+en qué lugar esta el permiso
+en qué lugar esta la montaña
+en qué lugar esta el afluente
+dónde está tía rosa
+dónde está paco
+dónde está maría
+dónde está inés
+dónde está luis
+dónde está pedro
+dónde está marina
+dónde está duende
+dónde está maga luz
+dónde está zorro
+dónde está lola
+dónde tía rosa
+dónde paco
+dónde maría
+dónde inés
+dónde luis
+dónde pedro
+dónde marina
+dónde duende
+dónde maga luz
+dónde zorro
+dónde lola
+dónde es tía rosa
+dónde es paco
+dónde es maría
+dónde es inés
+dónde es luis
+dónde es pedro
+dónde es marina
+dónde es duende
+dónde es maga luz
+dónde es zorro
+dónde es lola
+busco a tía rosa
+busco a paco
+busco a maría
+busco a inés
+busco a luis
+busco a pedro
+busco a marina
+busco a duende
+busco a maga luz
+busco a zorro
+busco a lola
+dónde vive tía rosa
+dónde vive paco
+dónde vive maría
+dónde vive inés
+dónde vive luis
+dónde vive pedro
+dónde vive marina
+dónde vive duende
+dónde vive maga luz
+dónde vive zorro
+dónde vive lola
+has visto a tía rosa
+has visto a paco
+has visto a maría
+has visto a inés
+has visto a luis
+has visto a pedro
+has visto a marina
+has visto a duende
+has visto a maga luz
+has visto a zorro
+has visto a lola
+quiero hablar con tía rosa
+quiero hablar con paco
+quiero hablar con maría
+quiero hablar con inés
+quiero hablar con luis
+quiero hablar con pedro
+quiero hablar con marina
+quiero hablar con duende
+quiero hablar con maga luz
+quiero hablar con zorro
+quiero hablar con lola
+conoces a tía rosa
+conoces a paco
+conoces a maría
+conoces a inés
+conoces a luis
+conoces a pedro
+conoces a marina
+conoces a duende
+conoces a maga luz
+conoces a zorro
+conoces a lola
+conoces tía rosa
+conoces paco
+conoces maría
+conoces inés
+conoces luis
+conoces pedro
+conoces marina
+conoces duende
+conoces maga luz
+conoces zorro
+conoces lola
+sabes quién es tía rosa
+sabes quién es paco
+sabes quién es maría
+sabes quién es inés
+sabes quién es luis
+sabes quién es pedro
+sabes quién es marina
+sabes quién es duende
+sabes quién es maga luz
+sabes quién es zorro
+sabes quién es lola
+qué piensas de tía rosa
+qué piensas de paco
+qué piensas de maría
+qué piensas de inés
+qué piensas de luis
+qué piensas de pedro
+qué piensas de marina
+qué piensas de duende
+qué piensas de maga luz
+qué piensas de zorro
+qué piensas de lola
+quién es tía rosa
+quién es paco
+quién es maría
+quién es inés
+quién es luis
+quién es pedro
+quién es marina
+quién es duende
+quién es maga luz
+quién es zorro
+quién es lola
+cómo es tía rosa
+cómo es paco
+cómo es maría
+cómo es inés
+cómo es luis
+cómo es pedro
+cómo es marina
+cómo es duende
+cómo es maga luz
+cómo es zorro
+cómo es lola
+qué opinas de tía rosa
+qué opinas de paco
+qué opinas de maría
+qué opinas de inés
+qué opinas de luis
+qué opinas de pedro
+qué opinas de marina
+qué opinas de duende
+qué opinas de maga luz
+qué opinas de zorro
+qué opinas de lola
+te gusta tía rosa
+te gusta paco
+te gusta maría
+te gusta inés
+te gusta luis
+te gusta pedro
+te gusta marina
+te gusta duende
+te gusta maga luz
+te gusta zorro
+te gusta lola
+qué sabes de tía rosa
+qué sabes de paco
+qué sabes de maría
+qué sabes de inés
+qué sabes de luis
+qué sabes de pedro
+qué sabes de marina
+qué sabes de duende
+qué sabes de maga luz
+qué sabes de zorro
+qué sabes de lola
+hablame de tía rosa
+hablame de paco
+hablame de maría
+hablame de inés
+hablame de luis
+hablame de pedro
+hablame de marina
+hablame de duende
+hablame de maga luz
+hablame de zorro
+hablame de lola
+qué te gusta|5
+qué gustas|2
+qué cosas te gustan|2
+qué es tu favorito|2
+qué te gusta más|2
+qué te gusta hacer|2
+qué no te gusta|5
+qué odias|2
+qué cosas no te gustan|2
+te gusta la poza
+te gusta el pez
+te gusta el resfriado
+te gusta el azadón
+te gusta el humo
+te gusta el recuerdo
+te gusta el asiento
+te gusta el acertijo
+te gusta el sillín
+te gusta la bellota
+te gusta la tabla
+te gusta la edad
+te gusta el dibujo
+te gusta el maíz
+te gusta la línea
+te gusta la mañana
+te gusta la vida
+te gusta la cerca
+te gusta el pasado
+te gusta la linterna
+te gusta la historia
+te gusta el vado
+te gusta los rápidos
+te gusta la uña
+te gusta el martes
+te gusta el micrófono
+gustas laguna
+gustas el cristal
+gustas semilla
+gustas la fruta
+gustas el guisante
+tu gusta cristal
+tu gusta el ajo
+tu gusta el sobre
+tu gusta alumno
+tu gusta el huevo
+tu gusta la dorada
+te gustas toalla
+te gustas el centro
+te gustas el gorro
+te gustas diccionario
+te gustas la cuchara
+te gustas el atajo
+tu gustar espina
+tu gustar la conversación
+tu gustar el tiempo
+tu gustar camino
+tu gustar la ceniza
+tu gustar la flor
+amas parcela
+amas la jugadora
+amas el cuenco
+amas señor
+amas el poema
+amas la parcela
+me gusta el labio|2
+me gusta el regalo|2
+me gusta el reparto|2
+me gusta la aguja|3
+me gusta el oído|2
+me gusta el semáforo|2
+me gusta la mitad|2
+me gusta el ajo|2
+me gusta el escarabajo|2
+me gusta el pico|2
+me gusta la izquierda|2
+me gusta la flor|3
+me gusta la pizarra|2
+me gusta la varilla|2
+me gusta la rima|2
+me gusta la veta|2
+me gusta el asa|2
+me gusta la bota|2
+me gusta la tela|2
+me gusta el erizo|2
+me gusta la piedra|3
+me gusta el sueño|2
+me gusta la estación|2
+me gusta el limpiaparabrisas|2
+me gusta la luz|2
+yo gusto portada
+yo gusto la oveja
+yo gusto el yeso
+yo gusto clase
+yo gusto el maíz
+yo gusto la limpieza
+me gusto aguja
+me gusto la hoja
+me gusto el bosque
+me gusto florero
+me gusto la olla
+me gusto el acertijo
+a mi gusta niño
+a mi gusta el reloj
+a mi gusta el hielo
+a mi gusta botón
+a mi gusta la frase
+a mi gusta la mano
+yo me gusta costa
+yo me gusta el hueco
+yo me gusta el corazón
+yo me gusta fuente
+yo me gusta la uña
+yo me gusta el cariño
+amo la nube
+amo el aspa
+amo el cubo
+amo el faro
+amo la carta
+amo la banda
+yo gustar tomate|2
+yo gustar la cerradura
+yo gustar el hermano
+yo gustar el futuro
+yo gustar la taza
+me encanta el kilo
+me encanta el capó
+me encanta el recuerdo
+me encanta el testigo
+me encanta la tarea
+me encanta la bicicleta
+no me gusta la fuente
+no me gusta el panadero
+no me gusta el roble
+no me gusta el botones
+no me gusta la conexión
+no me gusta la leña
+no me gusta el daño
+no me gusta la encimera
+no me gusta el pastel
+no me gusta la abuela
+no me gusta la parcela
+no me gusta el caracol
+no me gusta la sombrilla
+no me gusta la grúa
+no me gusta la naranja
+no me gusta el pulpo
+no me gusta el motor
+no me gusta la aldaba
+no me gusta el mantel
+no me gusta el puesto
+no me gusta la oruga
+no me gusta la rosa
+no me gusta el panecillo
+no me gusta el enero
+no me gusta el borrador
+yo no gusto horno
+yo no gusto la antena
+yo no gusto la palanca
+yo no gusto error
+yo no gusto el vecino
+no gusto limpiaparabrisas
+no gusto el maíz
+no gusto el estante
+no gusto afluente
+no gusto la torre
+no gusto el renacuajo
+odio la estaca
+odio la cerca
+odio el color
+odio el rosal
+odio el sifón
+odio la puntilla
+tienes un altavoz
+tienes prismáticos
+tienes un pecado|2
+tienes cuello
+tienes una izquierda
+tienes un detalle|2
+tienes pez
+tienes estribillo|2
+tienes una fresa
+tienes zarza
+tienes una encimera
+tienes lago
+tienes un cuchillo
+tienes molino
+tienes una camisa
+tienes remitente
+tienes un cofre
+tienes retraso
+tienes un zócalo
+tienes regadera
+tienes un aviso
+tienes moneda
+tienes una etiqueta
+tienes linterna|2
+tu tener código
+tu tener el lobo
+tu tener la compañía
+tu tener maíz
+tu tener la ventana
+tu tener la parcela
+hay una linterna
+hay dedo
+hay una foto
+hay condena
+hay una tortura
+hay nudo
+tienes tu un retrovisor
+tienes tu objeto
+tienes tu un roble
+tienes tu saco
+tienes tu una banda
+tienes tu rencor
+puedo tener una plataforma
+puedo tener cena
+puedo tener un perro
+puedo tener rencor
+puedo tener un humo
+puedo tener tela
+vendes una cama
+vendes arroyo
+vendes un castigo
+vendes cuchara
+vendes una alfombra
+vendes filtración
+vendes una prueba
+vendes cascada
+vendes un oro
+vendes cuarzo
+vendes un rabillo
+vendes fruta
+vendes un asunto
+vendes navegador
+vendes una banda
+vendes roca
+vendes un remo
+vendes año
+vendes un regalo
+vendes baúl
+vendes una balanza
+vendes taller
+vendes una fecha
+vendes círculo
+vendes una mancha
+vendes decisión
+quiero comprar una seta
+quiero comprar silencio
+quiero comprar un pueblo
+quiero comprar tallo
+quiero comprar una salsa
+quiero comprar cumplido
+puedo comprar una comarca
+puedo comprar tarro
+puedo comprar una sobremesa
+puedo comprar letra
+puedo comprar una hierba
+puedo comprar día
+dónde compro la regadera
+dónde compro la paloma
+dónde compro la tormenta
+dónde compro la silla
+dónde compro la piel
+dónde compro el poema
+vender vecino
+vender el tesoro
+vender el hueco
+vender portada
+vender la clase
+vender el tenedor
+cuánto cuesta|5
+cuánto es|2
+qué precio tiene|2
+cuánto vale|2
+cuánto cuesta el corazón
+cuánto cuesta la fresa
+cuánto cuesta el verso
+cuánto cuesta la lata
+cuánto cuesta el pez
+cuánto cuesta el eje
+cuánto costar|2
+qué precio es|2
+para qué sirve la báscula
+para qué sirve la cara
+para qué sirve el detalle
+para qué sirve el aro|2
+para qué sirve la moto
+para qué sirve la sombrilla
+para qué sirve el jersey
+para qué sirve la cinta
+para qué sirve la sábana
+para qué sirve la pajarita
+para qué sirve el codo
+para qué sirve el altavoz
+para qué sirve el marinero
+para qué sirve el balón
+para qué sirve la calabaza
+para qué sirve la guindilla
+para qué sirve la culpa
+para qué sirve el tigre
+para qué sirve la alcaldesa
+para qué sirve la promesa
+para qué sirve el higo
+para qué sirve la grúa
+para qué sirve el capítulo
+para qué sirve la cuesta
+para qué sirve la izquierda
+qué significa el gorro
+qué significa el vaso
+qué significa el retrovisor
+qué significa la invitación
+qué significa la cuenta
+qué significa la verdura
+para qué es pulpo
+para qué es la abuela
+para qué es la letra
+para qué es hierro
+para qué es el tesoro
+para qué es el arco
+qué hace el trabajo
+qué hace el río
+qué hace la naranja
+qué hace el cubo
+qué hace la tormenta
+qué hace la fruta
+para qué desastre
+para qué el barril
+para qué la vida
+para qué aparejo
+para qué la fecha
+para qué el dedo
+qué es el misterio
+qué es el collar
+qué es el pulpo
+qué es la arena
+qué es la cola
+qué es el rayo
+qué se hace con la piedra
+qué se hace con el perro
+qué se hace con la pata
+qué se hace con el suelo
+qué se hace con el marido
+qué se hace con el ritmo
+puedes ayudarme|5
+ayuda|2
+ayudame|2
+necesito ayuda|2
+necesito tu ayuda|2
+me ayudas|2
+puedes ayudar me|2
+puedo ayudarte|8
+puedo ayudar|2
+quieres ayuda|2
+necesitas ayuda|2
+te ayudo|2
+en qué puedo ayudar|2
+qué puedo hacer para ti|2
+puedo hacer algo|2
+qué puedo hacer aquí|5
+qué hago aquí|2
+qué hay que hacer|2
+qué hacer aquí|2
+qué puedo hacer|2
+qué hay aquí|5
+qué hay en el pueblo|2
+qué cosas hay aquí|2
+qué puedo ver aquí|2
+por qué|5
+por qué es así|2
+por qué si|2
+por qué no|2
+y tú|16
+y a ti|13
+y usted|2
+tengo hambre|6
+soy hambre|2
+quiero comer|2
+estoy hambre|2
+yo hambre|2
+tengo sed|5
+soy sed|2
+quiero beber|2
+estoy sed|2
+quiero agua|2
+tengo frío|5
+soy frío|2
+estoy frío|2
+tengo sueño|5
+quiero dormir|2
+soy sueño|2
+estoy sueño|2
+estoy cansado|5
+soy cansado|2
+tengo cansado|2
+estoy bien|5
+yo bien|2
+soy bien|2
+muy bien|5
+estoy mal|5
+soy mal|2
+me siento mal|2
+no estoy bien|2
+estoy triste|5
+soy triste|2
+me siento triste|2
+no entiendo|5
+no comprendo|2
+yo no entender|2
+no te entiendo|2
+que dices|2
+puedes repetir|5
+repite|2
+otra vez por favor|2
+puedes decir otra vez|2
+cómo dices|2
+más despacio por favor|5
+habla despacio|2
+más lento|2
+puedes hablar más despacio|5
+hablo un poco de español|5
+estoy aprendiendo español|2
+hablo poco español|2
+mi español es malo|2
+aprendo español|2
+no hablo bien español|2
+soy de polonia|8
+vengo de polonia|2
+estoy de polonia|2
+yo polonia|2
+soy polaco|2
+soy polaca|2
+no lo sé|18
+no se|2
+no saber|2
+yo no se|2
+me gusta este pueblo|5
+me gusta aquí|2
+es bonito aquí|2
+el pueblo es bonito|2
+que bonito pueblo|2
+me cuentas algo|5
+cuenta una historia|2
+dime algo|2
+habla conmigo|2
+quieres hablar conmigo|5
+podemos hablar|2
+quiero hablar contigo|2
+tienes tiempo|2
+me gusta el abanico
+tienes un abanico
+dónde está la abeja
+me gusta la abeja
+veo la abeja
+dónde está el abedul
+me gusta el abedul
+tienes un abedul
+dónde está el abrigo
+me gusta el abrigo
+veo un abrigo
+me gusta la abuela
+veo la abuela
+dónde está el abuelo
+me gusta el abuelo
+qué es abuelo
+dónde está el acantilado
+me gusta el acantilado
+qué es el acantilado
+dónde está el accidente
+me gusta el accidente
+veo el accidente
+dónde está el acertijo
+me gusta el acertijo
+veo acertijo
+dónde está el acuerdo
+me gusta el acuerdo
+quiero acuerdo
+dónde está el adoquín
+me gusta el adoquín
+veo un adoquín
+dónde está el afluente
+me gusta el afluente
+quiero el afluente
+dónde está el agua
+me gusta el agua
+quiero un agua
+dónde está la aguja
+quiero aguja
+dónde está el aire
+me gusta el aire
+tienes aire
+dónde está el ajo
+tienes un ajo
+dónde está el ajuste
+me gusta el ajuste
+qué es ajuste
+dónde está el ala
+me gusta el ala
+qué es un ala
+dónde está el alcalde
+me gusta el alcalde
+veo un alcalde
+dónde está la alcaldesa
+me gusta la alcaldesa
+tienes una alcaldesa
+dónde está la aldaba
+me gusta la aldaba
+quiero aldaba
+dónde está la aleta
+me gusta la aleta
+qué es una aleta
+dónde está el alféizar
+me gusta el alféizar
+quiero un alféizar
+dónde está la alfombra
+me gusta la alfombra
+qué es alfombra
+dónde está la almohada
+me gusta la almohada
+veo una almohada
+dónde está el altavoz
+me gusta el altavoz
+quiero altavoz
+dónde está el alumno
+me gusta el alumno
+tienes un alumno
+dónde está la alumna
+me gusta la alumna
+veo una alumna
+dónde está el amanecer
+me gusta el amanecer
+tienes un amanecer
+me gusta la amapola
+tienes amapola
+dónde está la amatista
+me gusta la amatista
+tienes amatista
+dónde está el amigo
+me gusta el amigo
+quiero amigo
+dónde está la amiga
+me gusta la amiga
+quiero amiga
+dónde está el amor
+me gusta el amor
+veo un amor
+dónde está el ancla
+me gusta el ancla
+quiero un ancla
+dónde está la antena
+me gusta la antena
+qué es una antena
+dónde está el año
+me gusta el año
+qué es un año
+dónde está la araña
+me gusta la araña
+veo una araña
+dónde está el árbol
+me gusta el árbol
+qué es un árbol
+dónde está el arco
+me gusta el arco
+tienes un arco
+dónde está la arena
+me gusta la arena
+tienes una arena
+dónde está el armario
+me gusta el armario
+tienes un armario
+dónde está el aro
+me gusta el aro
+quiero aro
+dónde está el asa
+qué es un asa
+dónde está el asiento
+me gusta el asiento
+tienes un asiento
+dónde está el aspa
+me gusta el aspa
+tienes el aspa
+dónde está el asunto
+me gusta el asunto
+tienes asunto
+dónde está el atajo
+me gusta el atajo
+tienes un atajo
+dónde está el atardecer
+me gusta el atardecer
+quiero el atardecer
+dónde está el aviso
+me gusta el aviso
+tienes aviso
+dónde está la avispa
+me gusta la avispa
+qué es una avispa
+dónde está la ayuda
+me gusta la ayuda
+veo una ayuda
+dónde está el azadón
+me gusta el azadón
+quiero un azadón
+dónde está la azada
+me gusta la azada
+veo una azada
+dónde está el azulejo
+me gusta el azulejo
+qué es azulejo
+dónde está la babosa
+me gusta la babosa
+veo babosa
+dónde está el baile
+me gusta el baile
+veo el baile
+dónde está la balanza
+me gusta la balanza
+veo la balanza
+dónde está el balcón
+me gusta el balcón
+quiero el balcón
+dónde está el balón
+me gusta el balón
+veo un balón
+dónde está el banco
+me gusta el banco
+veo un banco
+dónde está la banda
+me gusta la banda
+veo banda
+dónde está la baqueta
+me gusta la baqueta
+qué es una baqueta
+dónde está la barandilla
+me gusta la barandilla
+qué es una barandilla
+dónde está el barco
+me gusta el barco
+qué es un barco
+dónde está la barca
+me gusta la barca|2
+tienes barca
+dónde está la barra
+me gusta la barra
+veo barra
+dónde está la barriga
+me gusta la barriga
+qué es la barriga
+dónde está el barril
+me gusta el barril
+quiero el barril
+dónde está el barro
+me gusta el barro
+tienes barro
+dónde está la báscula
+me gusta la báscula
+quiero una báscula
+dónde está el baúl
+me gusta el baúl
+qué es un baúl
+dónde está la bellota
+me gusta la bellota
+quiero una bellota
+dónde está la berenjena
+me gusta la berenjena
+qué es la berenjena
+dónde está el beso
+me gusta el beso
+veo un beso
+dónde está la biblioteca
+me gusta la biblioteca
+veo una biblioteca
+dónde está la bicicleta
+me gusta la bicicleta|2
+quiero la bicicleta
+dónde está el bigote
+me gusta el bigote
+tienes un bigote
+me gusta la bisagra
+quiero una bisagra
+dónde está el bocadillo
+me gusta el bocadillo
+qué es un bocadillo
+dónde está la boca
+me gusta la boca
+veo una boca
+dónde está la boda
+me gusta la boda
+tienes la boda
+dónde está el bollo
+me gusta el bollo
+tienes el bollo
+dónde está la bolsa
+me gusta la bolsa
+tienes la bolsa
+dónde está el bolsillo
+me gusta el bolsillo
+qué es el bolsillo
+dónde está el bolso
+me gusta el bolso
+tienes bolso
+dónde está la bombilla
+me gusta la bombilla
+quiero la bombilla
+dónde está la bombona
+me gusta la bombona
+tienes una bombona
+dónde está el borde
+me gusta el borde
+veo el borde
+dónde está el bosque
+me gusta el bosque
+qué es bosque
+dónde está la bota
+qué es una bota
+dónde está el botón
+me gusta el botón
+tienes un botón
+dónde está la bóveda
+me gusta la bóveda
+quiero la bóveda
+dónde está la boya
+me gusta la boya
+veo una boya
+dónde está la brasa
+me gusta la brasa
+veo una brasa
+dónde está el brazo
+me gusta el brazo
+qué es el brazo
+dónde está la brizna
+me gusta la brizna
+quiero la brizna
+dónde está el bronce
+me gusta el bronce
+qué es el bronce
+dónde está el brote
+me gusta el brote
+tienes un brote
+dónde está la bufanda
+me gusta la bufanda
+qué es una bufanda
+me gusta el búho
+qué es el búho
+dónde está el burro
+me gusta el burro
+tienes un burro
+dónde está el buzón
+me gusta el buzón
+tienes un buzón
+dónde está la cabeza
+me gusta la cabeza
+veo la cabeza
+dónde está la cabra
+me gusta la cabra
+veo una cabra
+dónde está el café
+me gusta el café|2
+quiero un café
+dónde está la caja
+me gusta la caja
+quiero una caja
+dónde está el cajón
+me gusta el cajón
+veo el cajón
+dónde está el calabacín
+me gusta el calabacín
+tienes un calabacín
+dónde está la calabaza|2
+me gusta la calabaza|2
+qué es una calabaza
+dónde está el calcetín
+me gusta el calcetín
+tienes calcetín
+dónde está el caldero
+me gusta el caldero
+veo un caldero
+dónde está la calle
+me gusta la calle
+veo una calle
+dónde está el calor
+me gusta el calor
+qué es un calor
+dónde está la cama
+me gusta la cama
+qué es la cama
+dónde está el camino
+me gusta el camino
+tienes el camino
+dónde está la camisa
+me gusta la camisa
+quiero camisa
+dónde está la camiseta
+me gusta la camiseta
+tienes la camiseta
+dónde está la campana
+me gusta la campana
+qué es una campana
+dónde está el campanario
+me gusta el campanario
+tienes un campanario
+dónde está el campo
+me gusta el campo
+quiero el campo
+dónde está la canción
+me gusta la canción|2
+tienes la canción
+dónde está el cangrejo
+me gusta el cangrejo
+veo un cangrejo
+dónde está el cansancio
+me gusta el cansancio
+qué es un cansancio
+dónde está la caña
+me gusta la caña
+veo una caña
+dónde está el cañón
+me gusta el cañón
+qué es un cañón
+dónde está el capítulo
+me gusta el capítulo
+quiero capítulo
+dónde está el capó
+me gusta el capó
+quiero un capó
+dónde está la cara
+me gusta la cara
+tienes una cara
+dónde está el caracol
+me gusta el caracol
+qué es un caracol
+dónde está la cárcel
+me gusta la cárcel
+veo cárcel
+dónde está el cariño
+me gusta el cariño
+tienes cariño
+dónde está la carne
+me gusta la carne
+veo una carne
+dónde está la carpintería
+me gusta la carpintería
+qué es una carpintería
+dónde está el carrizal
+me gusta el carrizal
+veo el carrizal
+dónde está el carro
+me gusta el carro
+veo el carro
+dónde está la carta
+me gusta la carta|2
+quiero una carta
+dónde está la cartera
+me gusta la cartera
+quiero cartera
+dónde está el cartero
+me gusta el cartero
+veo un cartero
+dónde está la casa
+me gusta la casa
+quiero la casa
+dónde está la casilla
+me gusta la casilla
+qué es una casilla
+dónde está el castigo
+me gusta el castigo
+tienes un castigo
+dónde está el catálogo
+me gusta el catálogo
+qué es el catálogo
+dónde está la causa
+me gusta la causa
+tienes la causa
+dónde está la caza
+me gusta la caza
+veo la caza
+dónde está la cebolla
+me gusta la cebolla
+veo una cebolla
+dónde está la cena
+me gusta la cena
+tienes una cena
+dónde está el cencerro
+me gusta el cencerro
+veo un cencerro
+dónde está la ceniza
+me gusta la ceniza
+quiero la ceniza
+dónde está el centro
+me gusta el centro
+tienes centro
+dónde está el aparejo
+me gusta el aparejo
+qué es el aparejo
+dónde está la cera
+me gusta la cera
+quiero una cera
+dónde está la cerca
+me gusta la cerca
+tienes una cerca
+dónde está la cereza
+me gusta la cereza
+qué es la cereza
+dónde está la cerilla
+me gusta la cerilla
+veo una cerilla
+dónde está la cerradura
+me gusta la cerradura
+qué es una cerradura
+dónde está el cervatillo
+me gusta el cervatillo
+qué es un cervatillo
+dónde está la cesta
+me gusta la cesta
+tienes cesta
+dónde está el chaleco
+me gusta el chaleco
+veo un chaleco
+dónde está el charco
+me gusta el charco
+tienes charco
+dónde está la chica
+me gusta la chica
+tienes la chica
+dónde está la chimenea
+me gusta la chimenea
+quiero la chimenea
+dónde está el chiste
+me gusta el chiste
+veo un chiste
+dónde está el chocolate
+me gusta el chocolate
+veo chocolate
+dónde está el chorro
+me gusta el chorro
+qué es un chorro
+dónde está el cielo
+me gusta el cielo
+quiero un cielo
+dónde está el ciempiés
+me gusta el ciempiés
+tienes un ciempiés
+dónde está la cierva
+me gusta la cierva
+tienes una cierva
+dónde está el ciervo
+me gusta el ciervo
+veo ciervo
+dónde está la cinta
+me gusta la cinta
+qué es una cinta
+dónde está el ciprés
+me gusta el ciprés
+quiero el ciprés
+dónde está el círculo
+me gusta el círculo
+quiero un círculo
+dónde está la ciudad
+me gusta la ciudad
+quiero una ciudad
+dónde está la clase
+me gusta la clase
+tienes clase
+dónde está el clavo
+me gusta el clavo
+veo clavo
+dónde está el cliente
+me gusta el cliente
+quiero cliente
+dónde está el cobre|2
+me gusta el cobre|2
+veo un cobre
+dónde está el coche
+me gusta el coche
+veo el coche
+dónde está la cocina
+me gusta la cocina
+quiero una cocina
+dónde está el código
+me gusta el código
+veo un código
+dónde está el codo
+me gusta el codo
+veo un codo
+dónde está el cofre
+me gusta el cofre
+veo cofre
+dónde está la cola
+me gusta la cola
+tienes una cola
+dónde está el colchón
+me gusta el colchón
+qué es el colchón
+dónde está el colegio
+me gusta el colegio
+tienes colegio
+dónde está la colina
+me gusta la colina
+qué es una colina
+dónde está el collar
+me gusta el collar
+quiero collar
+dónde está el color
+me gusta el color
+tienes un color
+dónde está la columna
+me gusta la columna
+tienes una columna
+dónde está la comarca
+me gusta la comarca
+veo comarca
+dónde está la comida
+me gusta la comida
+tienes una comida
+dónde está la compañía
+me gusta la compañía
+veo compañía
+dónde está el compañero
+me gusta el compañero
+veo el compañero
+dónde está la compañera
+me gusta la compañera
+veo la compañera
+dónde está la concha
+me gusta la concha
+veo una concha
+dónde está el concierto
+me gusta el concierto
+quiero un concierto
+dónde está la condena
+me gusta la condena
+quiero una condena
+dónde está la conexión
+me gusta la conexión
+qué es una conexión
+dónde está el consejo
+me gusta el consejo
+tienes el consejo
+dónde está la conversación
+me gusta la conversación
+veo la conversación
+dónde está la copa
+me gusta la copa
+tienes la copa
+dónde está la copia
+me gusta la copia
+qué es una copia
+dónde está el corazón
+me gusta el corazón
+tienes corazón
+dónde está el corcho
+me gusta el corcho
+tienes un corcho
+dónde está la cornamenta
+me gusta la cornamenta
+tienes cornamenta
+dónde está la corriente
+me gusta la corriente
+tienes corriente
+dónde está la cortesía
+me gusta la cortesía
+qué es una cortesía
+dónde está la corteza
+me gusta la corteza
+quiero una corteza
+dónde está los correos
+me gusta los correos
+veo unos correos
+dónde está la cortina
+me gusta la cortina
+qué es la cortina
+dónde está la cosa
+me gusta la cosa
+tienes cosa
+dónde está la cosecha
+me gusta la cosecha
+veo una cosecha
+dónde está la costa
+me gusta la costa
+tienes costa
+me gusta el cristal|2
+qué es un cristal
+dónde está la cruz
+me gusta la cruz
+quiero la cruz
+dónde está el cuaderno
+me gusta el cuaderno
+quiero el cuaderno
+dónde está el cuadro
+me gusta el cuadro
+veo el cuadro
+dónde está el cuarto
+me gusta el cuarto
+quiero cuarto
+dónde está el cubo
+me gusta el cubo
+tienes el cubo
+dónde está la cuchara
+me gusta la cuchara
+veo la cuchara
+dónde está el cuchillo
+me gusta el cuchillo
+qué es el cuchillo
+dónde está el cuello
+me gusta el cuello
+quiero un cuello
+dónde está el cuenco
+me gusta el cuenco
+qué es cuenco
+dónde está la cuenta
+me gusta la cuenta
+qué es una cuenta
+dónde está el cuento
+me gusta el cuento
+veo un cuento
+dónde está la cuerda
+me gusta la cuerda
+quiero una cuerda
+dónde está el cuerno
+me gusta el cuerno
+veo el cuerno
+dónde está el cuerpo
+me gusta el cuerpo
+tienes un cuerpo
+dónde está la cueva
+me gusta la cueva
+veo la cueva
+dónde está el cuidado
+me gusta el cuidado
+quiero cuidado
+dónde está la culpa
+me gusta la culpa
+qué es culpa
+dónde está el cumpleaños
+me gusta el cumpleaños
+quiero el cumpleaños
+dónde está la cámara
+me gusta la cámara
+quiero una cámara
+dónde está el daño
+me gusta el daño
+tienes un daño
+dónde está el dato
+me gusta el dato
+tienes el dato
+dónde está la decisión
+me gusta la decisión
+qué es una decisión
+dónde está el dedo
+me gusta el dedo
+tienes un dedo
+dónde está el delantal
+me gusta el delantal
+veo delantal
+dónde está la derecha
+me gusta la derecha
+qué es la derecha
+dónde está el desastre
+me gusta el desastre
+veo desastre
+dónde está la desembocadura
+me gusta la desembocadura
+qué es una desembocadura
+dónde está el despertador
+me gusta el despertador
+veo el despertador
+dónde está el detalle
+me gusta el detalle
+dónde está la deuda
+me gusta la deuda
+qué es la deuda
+dónde está el día
+me gusta el día
+quiero el día
+dónde está el dibujo
+me gusta el dibujo
+quiero un dibujo
+dónde está el diccionario
+me gusta el diccionario
+quiero un diccionario
+dónde está el diente
+me gusta el diente
+quiero diente
+dónde está el dinero
+me gusta el dinero
+quiero el dinero
+dónde está el dinosaurio
+me gusta el dinosaurio
+tienes el dinosaurio
+dónde está la dirección
+me gusta la dirección
+veo la dirección
+dónde está la directora
+me gusta la directora
+quiero directora
+dónde está el dispositivo
+me gusta el dispositivo
+tienes un dispositivo
+dónde está la docena
+me gusta la docena
+qué es la docena
+dónde está el domingo
+me gusta el domingo
+qué es un domingo
+dónde está el duende
+me gusta el duende
+tienes un duende
+dónde está el dueño
+me gusta el dueño
+tienes dueño
+dónde está el eco
+me gusta el eco
+qué es eco
+dónde está la edad
+me gusta la edad
+quiero una edad
+dónde está el eje
+me gusta el eje
+tienes el eje
+dónde está el ejemplo
+me gusta el ejemplo
+tienes un ejemplo
+dónde está la electricidad
+me gusta la electricidad
+qué es una electricidad
+dónde está la encimera
+me gusta la encimera
+veo la encimera
+dónde está el enero
+me gusta el enero
+qué es enero
+dónde está el enlace
+me gusta el enlace
+quiero enlace
+dónde está la enredadera
+me gusta la enredadera
+veo una enredadera
+dónde está el ensayo
+me gusta el ensayo
+tienes el ensayo
+dónde está la entrada
+me gusta la entrada
+qué es entrada
+dónde está la envidia
+me gusta la envidia
+veo envidia
+dónde está el erizo
+qué es un erizo
+dónde está el error
+me gusta el error
+tienes un error
+dónde está la escalera
+me gusta la escalera
+quiero una escalera
+me gusta la cascada
+tienes la cascada
+dónde está la escama
+me gusta la escama
+veo una escama
+dónde está la espina
+me gusta la espina
+quiero una espina
+dónde está la estación
+veo una estación
+dónde está la etiqueta
+me gusta la etiqueta
+qué es la etiqueta
+dónde está la excusa
+me gusta la excusa
+quiero una excusa
+dónde está el extremo
+me gusta el extremo
+qué es un extremo
+dónde está la fecha
+me gusta la fecha
+quiero una fecha
+dónde está la filtración
+me gusta la filtración
+veo filtración
+dónde está la flora
+me gusta la flora
+veo una flora
+dónde está el flotador
+me gusta el flotador
+quiero un flotador
+dónde está la galería
+me gusta la galería
+veo una galería
+dónde está la garantía
+me gusta la garantía
+qué es una garantía
+dónde está la garza
+me gusta la garza
+veo una garza
+dónde está la guindilla
+me gusta la guindilla
+quiero una guindilla
+dónde está el guisante
+me gusta el guisante
+quiero el guisante
+dónde está la hebra
+me gusta la hebra
+quiero hebra
+dónde está el herrero
+me gusta el herrero
+veo un herrero
+dónde está el hielo
+me gusta el hielo
+veo hielo
+dónde está el higo
+me gusta el higo
+quiero el higo
+dónde está el humedal
+me gusta el humedal
+veo humedal
+dónde está el impermeable
+me gusta el impermeable
+tienes impermeable
+dónde está la impresión
+me gusta la impresión
+qué es una impresión
+dónde está el jabón
+me gusta el jabón
+tienes un jabón
+dónde está el jardinero
+me gusta el jardinero
+tienes un jardinero
+dónde está el jefe
+me gusta el jefe
+qué es el jefe
+dónde está el jersey
+me gusta el jersey
+quiero un jersey
+dónde está la laguna
+me gusta la laguna
+veo una laguna
+dónde está la lata
+me gusta la lata
+qué es la lata
+dónde está la lechuga
+me gusta la lechuga
+qué es la lechuga
+dónde está la lenteja
+me gusta la lenteja
+qué es una lenteja
+dónde está el limpiaparabrisas
+tienes un limpiaparabrisas
+dónde está el lugar
+me gusta el lugar
+tienes un lugar
+dónde está la madrugada
+me gusta la madrugada
+quiero una madrugada
+dónde está el malentendido
+me gusta el malentendido
+quiero el malentendido
+dónde está la manga
+me gusta la manga
+quiero una manga
+dónde está la manilla
+me gusta la manilla
+veo manilla
+dónde está el manillar
+me gusta el manillar
+qué es manillar
+dónde está el marido
+me gusta el marido
+quiero un marido
+dónde está el marzo
+me gusta el marzo
+tienes un marzo
+dónde está la matrícula
+me gusta la matrícula
+tienes una matrícula
+dónde está el melocotón
+me gusta el melocotón
+qué es un melocotón
+dónde está el melón
+me gusta el melón
+veo melón
+dónde está el mensaje
+me gusta el mensaje
+veo mensaje
+dónde está el miércoles
+me gusta el miércoles
+qué es un miércoles
+dónde está la modista
+me gusta la modista
+tienes la modista
+dónde está el mostrador
+me gusta el mostrador
+qué es mostrador
+dónde está la moto
+me gusta la moto
+tienes una moto
+dónde está el motor
+me gusta el motor
+veo motor
+dónde está el murciélago
+me gusta el murciélago
+tienes el murciélago
+dónde está el lago
+me gusta el lago
+qué es lago
+me gusta la nasa
+veo una nasa
+me gusta la noticia
+tienes una noticia
+dónde está la opinión
+me gusta la opinión
+qué es opinión
+dónde está el otoño
+me gusta el otoño
+qué es el otoño
+dónde está el país
+me gusta el país
+tienes el país
+dónde está la pala
+me gusta la pala
+veo la pala
+dónde está el pantano
+me gusta el pantano
+quiero un pantano
+dónde está el arroyo
+me gusta el arroyo
+veo un arroyo
+dónde está el manantial
+me gusta el manantial
+veo un manantial
+dónde está la gruta
+me gusta la gruta
+tienes una gruta
+dónde está el parabrisas
+me gusta el parabrisas
+veo parabrisas
+dónde está el parachoques
+me gusta el parachoques
+quiero parachoques
+dónde está la pasarela
+me gusta la pasarela
+tienes una pasarela
+dónde está el pedal
+me gusta el pedal
+veo un pedal
+dónde está el peldaño
+me gusta el peldaño
+qué es el peldaño
+dónde está la pepita
+me gusta la pepita
+qué es una pepita
+dónde está el perfume
+me gusta el perfume
+quiero perfume
+dónde está la pescadería
+me gusta la pescadería
+qué es pescadería
+dónde está el pimiento
+me gusta el pimiento
+qué es un pimiento
+dónde está la pinza
+me gusta la pinza
+qué es una pinza
+dónde está la plataforma
+me gusta la plataforma
+quiero una plataforma
+dónde está la poza
+me gusta la poza
+veo la poza
+dónde está la primavera
+me gusta la primavera
+quiero una primavera
+dónde está los prismáticos
+me gusta los prismáticos
+veo unos prismáticos
+dónde está el propósito
+me gusta el propósito
+veo propósito
+dónde está la puntilla
+me gusta la puntilla
+quiero una puntilla
+dónde está el rabillo
+me gusta el rabillo
+qué es un rabillo
+dónde está la radio
+me gusta la radio
+tienes radio
+dónde está los rápidos
+me gusta los rápidos
+quiero unos rápidos
+dónde está el refresco
+me gusta el refresco
+quiero refresco
+dónde está la relojera
+me gusta la relojera
+quiero una relojera
+dónde está el remanso
+me gusta el remanso
+tienes el remanso
+dónde está el renacuajo
+me gusta el renacuajo
+qué es un renacuajo
+dónde está el rencor
+me gusta el rencor
+tienes el rencor
+dónde está el resfriado
+me gusta el resfriado
+quiero un resfriado
+dónde está el retraso
+me gusta el retraso
+quiero un retraso
+dónde está el retrovisor
+me gusta el retrovisor
+quiero retrovisor
+dónde está el rodillo
+me gusta el rodillo
+quiero un rodillo
+dónde está el rosal
+me gusta el rosal
+qué es un rosal
+dónde está el rumor
+me gusta el rumor
+quiero el rumor
+me gusta la sala
+quiero sala
+dónde está el precipicio
+me gusta el precipicio
+veo un precipicio
+dónde está el salvavidas
+me gusta el salvavidas
+qué es el salvavidas
+dónde está la sandía
+me gusta la sandía
+veo sandía
+dónde está la seda
+me gusta la seda
+qué es la seda
+dónde está el semáforo
+quiero el semáforo
+dónde está el serrín
+me gusta el serrín
+tienes un serrín
+dónde está el sifón
+me gusta el sifón
+veo sifón
+dónde está el sillín
+me gusta el sillín
+tienes sillín
+dónde está la sobremesa
+me gusta la sobremesa
+quiero la sobremesa
+dónde está el tablón
+me gusta el tablón
+veo un tablón
+dónde está el taburete
+me gusta el taburete
+tienes un taburete
+dónde está el tampón
+me gusta el tampón
+qué es un tampón
+dónde está la torreta
+me gusta la torreta
+qué es la torreta
+dónde está la tortura
+me gusta la tortura
+quiero una tortura
+dónde está el tragaluz
+me gusta el tragaluz
+qué es un tragaluz
+dónde está el tren
+me gusta el tren
+qué es un tren
+dónde está el trinquete
+me gusta el trinquete
+quiero un trinquete
+dónde está la trompeta
+me gusta la trompeta
+veo una trompeta
+dónde está la ubre
+me gusta la ubre
+quiero la ubre
+dónde está la uva
+me gusta la uva
+veo la uva
+dónde está la vara
+me gusta la vara
+quiero una vara
+dónde está la varilla
+tienes una varilla
+dónde está la vendedora
+me gusta la vendedora
+veo la vendedora
+dónde está la ventanilla
+me gusta la ventanilla
+veo la ventanilla
+dónde está el verano
+me gusta el verano
+tienes verano
+dónde está la veta
+qué es veta
+dónde está la plata|2
+me gusta la plata|2
+veo la plata
+dónde está el cuarzo|2
+me gusta el cuarzo|2
+veo un cuarzo
+dónde está la calcita|2
+me gusta la calcita|2
+quiero calcita|2
+dónde está el viernes
+me gusta el viernes
+quiero un viernes
+me gusta el yeso|2
+tienes el yeso
+dónde está el sumidero
+me gusta el sumidero
+tienes el sumidero
+dónde está la espadaña
+me gusta la espadaña
+qué es espadaña
+dónde está el junco
+me gusta el junco
+quiero el junco
+dónde está el helecho
+me gusta el helecho
+veo un helecho
+dónde está el vado
+me gusta el vado
+quiero un vado
+dónde está el patito
+me gusta el patito
+tienes un patito
+dónde está el mirador
+me gusta el mirador
+tienes el mirador
+dónde está la grúa
+me gusta la grúa
+quiero una grúa
+dónde está la polea
+me gusta la polea
+veo una polea
+dónde está el cabrestante
+me gusta el cabrestante
+qué es un cabrestante
+dónde está el gancho
+me gusta el gancho
+tienes un gancho
+dónde está el montacargas
+me gusta el montacargas
+quiero un montacargas
+dónde está el contrapeso
+me gusta el contrapeso
+quiero el contrapeso
+dónde está el escalón
+me gusta el escalón
+veo el escalón
+dónde está el escarabajo
+veo un escarabajo
+dónde está la escuela
+me gusta la escuela
+quiero una escuela
+dónde está el espacio
+me gusta el espacio
+tienes un espacio
+dónde está el espantapájaros
+me gusta el espantapájaros
+qué es espantapájaros
+dónde está la espalda
+me gusta la espalda
+qué es espalda
+dónde está el espejo
+me gusta el espejo
+veo un espejo
+dónde está la espuma
+me gusta la espuma
+veo espuma
+dónde está la esquina
+me gusta la esquina
+veo una esquina
+dónde está la esperanza
+me gusta la esperanza
+quiero una esperanza
+dónde está el estante
+me gusta el estante
+quiero el estante
+dónde está la estantería
+me gusta la estantería
+veo la estantería
+dónde está la estrella
+me gusta la estrella
+qué es una estrella
+dónde está la fachada
+me gusta la fachada
+veo la fachada
+dónde está la falta
+me gusta la falta
+veo una falta
+dónde está la familia
+me gusta la familia
+quiero familia
+dónde está el faro
+me gusta el faro
+tienes faro
+dónde está el farol
+me gusta el farol
+quiero el farol
+dónde está la farola
+me gusta la farola
+veo la farola
+dónde está el favor
+me gusta el favor
+quiero favor
+dónde está la ficha
+me gusta la ficha
+veo la ficha
+dónde está la fiesta
+me gusta la fiesta
+quiero fiesta
+dónde está la fila
+me gusta la fila
+quiero la fila
+me gusta el final
+tienes el final
+dónde está el fin
+me gusta el fin
+qué es un fin
+dónde está la firma
+me gusta la firma
+veo una firma
+dónde está la flor
+tienes una flor
+dónde está el florero
+me gusta el florero
+qué es un florero
+dónde está la foca
+me gusta la foca
+tienes la foca
+dónde está el fondo
+me gusta el fondo
+tienes fondo
+dónde está la foto
+me gusta la foto|2
+qué es una foto
+dónde está la frase
+me gusta la frase
+tienes frase
+dónde está la frente
+me gusta la frente
+veo la frente
+dónde está la fresa|2
+me gusta la fresa|2
+tienes fresa
+dónde está la fruta
+me gusta la fruta
+qué es una fruta
+dónde está el fuego
+me gusta el fuego
+tienes el fuego
+dónde está la fuente
+me gusta la fuente
+qué es la fuente
+dónde está las gafas
+me gusta las gafas
+quiero las gafas
+dónde está la gallina
+me gusta la gallina
+tienes una gallina
+dónde está el gallo
+me gusta el gallo
+quiero el gallo
+dónde está el gato
+me gusta el gato
+qué es gato
+dónde está la gaviota
+me gusta la gaviota
+qué es la gaviota
+dónde está la gente
+me gusta la gente
+veo una gente
+dónde está el geranio
+me gusta el geranio
+veo el geranio
+dónde está el girasol
+me gusta el girasol
+quiero el girasol
+dónde está el golpe
+me gusta el golpe
+tienes el golpe
+dónde está la gorra
+me gusta la gorra
+quiero la gorra
+dónde está el gorro
+me gusta el gorro
+qué es un gorro
+dónde está la gota
+me gusta la gota
+qué es una gota
+dónde está las gracias
+me gusta las gracias
+tienes gracias
+dónde está la grieta
+me gusta la grieta
+veo una grieta
+dónde está el grillo
+me gusta el grillo
+qué es el grillo
+dónde está el grito
+me gusta el grito
+tienes grito
+dónde está el guardián
+me gusta el guardián
+tienes el guardián
+dónde está el guante
+me gusta el guante
+qué es un guante
+dónde está el gusano
+me gusta el gusano
+tienes gusano
+dónde está el gusto
+me gusta el gusto
+veo un gusto
+dónde está la habitación
+me gusta la habitación
+veo una habitación
+dónde está el hacha
+me gusta el hacha
+tienes hacha
+dónde está el hambre
+me gusta el hambre
+quiero un hambre
+dónde está la harina
+me gusta la harina
+veo la harina
+dónde está el heno
+me gusta el heno
+quiero un heno
+dónde está la hermana
+me gusta la hermana
+quiero hermana
+dónde está el hermano
+me gusta el hermano
+quiero hermano
+dónde está la herramienta
+me gusta la herramienta
+quiero herramienta
+dónde está la hija
+me gusta la hija
+veo la hija
+dónde está el hijo
+me gusta el hijo
+quiero un hijo
+dónde está la hierba
+me gusta la hierba
+veo una hierba
+dónde está el hierro|2
+me gusta el hierro|2
+tienes hierro
+dónde está el hilo
+me gusta el hilo
+quiero el hilo
+dónde está la historia
+me gusta la historia
+veo historia
+dónde está la hoja
+me gusta la hoja
+quiero hoja
+dónde está el hombre
+me gusta el hombre
+qué es un hombre
+dónde está el hombro
+me gusta el hombro
+quiero un hombro
+dónde está la hora
+me gusta la hora
+qué es una hora
+dónde está el horizonte
+me gusta el horizonte
+quiero un horizonte
+dónde está la hormiga
+me gusta la hormiga
+tienes la hormiga
+dónde está el horno
+me gusta el horno
+qué es un horno
+dónde está el hueco
+me gusta el hueco
+veo un hueco
+dónde está la huella
+me gusta la huella
+qué es huella
+dónde está el hueso
+me gusta el hueso
+qué es el hueso
+dónde está el huevo
+me gusta el huevo
+qué es un huevo
+dónde está la humedad
+me gusta la humedad
+veo la humedad
+dónde está el humo
+me gusta el humo
+tienes un humo
+dónde está la idea
+me gusta la idea
+tienes una idea
+dónde está el invierno
+me gusta el invierno
+veo invierno
+dónde está la invitación
+me gusta la invitación
+veo la invitación
+dónde está la izquierda
+qué es una izquierda
+dónde está el jardín
+me gusta el jardín
+veo jardín
+dónde está la jarra
+me gusta la jarra
+qué es una jarra
+dónde está el jarrón
+me gusta el jarrón
+qué es un jarrón
+dónde está el jueves
+me gusta el jueves
+tienes un jueves
+dónde está el juego
+me gusta el juego
+veo un juego
+dónde está el juez
+me gusta el juez
+tienes juez
+dónde está el juicio
+me gusta el juicio
+quiero el juicio
+dónde está el kilo
+me gusta el kilo
+qué es kilo
+dónde está el labio
+veo labio
+me gusta el lado
+tienes un lado
+dónde está el ladrillo
+me gusta el ladrillo
+qué es un ladrillo
+dónde está el ladrón
+me gusta el ladrón
+tienes un ladrón
+dónde está la lagartija
+me gusta la lagartija
+quiero una lagartija
+dónde está la lana
+me gusta la lana
+qué es una lana
+dónde está el latín
+me gusta el latín
+veo latín
+dónde está la lavanda
+me gusta la lavanda
+qué es una lavanda
+dónde está el lazo
+me gusta el lazo
+veo un lazo
+dónde está la leche
+me gusta la leche|2
+quiero la leche
+dónde está la lechería
+me gusta la lechería
+veo lechería
+dónde está la lechera
+me gusta la lechera
+quiero lechera
+dónde está la lengua
+me gusta la lengua
+quiero la lengua
+dónde está la leña
+me gusta la leña
+tienes una leña
+dónde está la letra
+me gusta la letra
+tienes la letra
+dónde está el letrero
+me gusta el letrero
+tienes un letrero
+dónde está la levadura
+me gusta la levadura
+veo la levadura
+dónde está la libélula
+me gusta la libélula
+qué es libélula
+dónde está el libro
+me gusta el libro
+tienes libro
+dónde está la liebre
+me gusta la liebre
+veo liebre
+dónde está la lima
+me gusta la lima
+veo la lima
+dónde está el limón
+me gusta el limón
+quiero el limón
+dónde está la limpieza
+me gusta la limpieza
+qué es una limpieza
+dónde está la linterna
+me gusta la linterna
+dónde está la línea
+me gusta la línea
+tienes la línea
+dónde está la lista
+me gusta la lista
+quiero una lista
+dónde está la llama
+me gusta la llama
+veo llama
+dónde está la llave
+me gusta la llave
+veo la llave
+dónde está la lluvia
+me gusta la lluvia|2
+qué es una lluvia
+dónde está la lombriz
+me gusta la lombriz
+veo la lombriz
+dónde está el lomo
+me gusta el lomo
+tienes lomo
+dónde está la luna
+me gusta la luna|2
+tienes una luna
+dónde está el lunes
+me gusta el lunes
+quiero lunes
+dónde está la luz
+qué es la luz
+me gusta el lápiz
+veo un lápiz
+dónde está la lámpara
+me gusta la lámpara
+qué es lámpara
+dónde está la lágrima
+me gusta la lágrima
+veo una lágrima
+dónde está la maceta
+me gusta la maceta
+qué es la maceta
+dónde está la madera|2
+me gusta la madera|3
+qué es una madera|2
+dónde está la madre
+me gusta la madre
+veo la madre
+dónde está el maestro
+me gusta el maestro
+tienes el maestro
+me gusta la maestra
+tienes la maestra
+dónde está la maga
+me gusta la maga
+tienes una maga
+dónde está el maíz|2
+me gusta el maíz|2
+quiero el maíz
+dónde está la maleta
+me gusta la maleta
+tienes una maleta
+dónde está la mancha
+me gusta la mancha
+veo una mancha
+dónde está la manera
+me gusta la manera
+quiero manera
+dónde está la mano
+me gusta la mano
+veo mano
+dónde está la manta
+me gusta la manta
+quiero una manta
+dónde está el mantel
+me gusta el mantel
+tienes un mantel
+dónde está la manzana
+me gusta la manzana
+qué es una manzana
+dónde está la mañana
+me gusta la mañana|2
+quiero la mañana
+dónde está el mapa
+me gusta el mapa|2
+tienes un mapa
+dónde está el mar
+me gusta el mar|2
+veo un mar
+me gusta el marco
+quiero un marco
+dónde está la mariposa
+me gusta la mariposa
+quiero mariposa
+dónde está la mariquita
+me gusta la mariquita
+veo la mariquita
+dónde está el marinero
+me gusta el marinero
+qué es un marinero
+dónde está el martes
+me gusta el martes
+tienes martes
+dónde está el martillo
+me gusta el martillo
+veo un martillo
+dónde está la masa
+me gusta la masa
+quiero masa
+dónde está el mástil
+me gusta el mástil
+quiero mástil
+dónde está la mecha
+me gusta la mecha
+tienes la mecha
+dónde está la medianoche
+me gusta la medianoche
+veo medianoche
+dónde está el mediodía
+me gusta el mediodía
+tienes el mediodía
+dónde está la medicina
+me gusta la medicina
+tienes una medicina
+dónde está el médico
+me gusta el médico
+qué es el médico
+dónde está la memoria
+me gusta la memoria
+tienes una memoria
+dónde está la mentira
+me gusta la mentira
+tienes una mentira
+dónde está el mercado
+me gusta el mercado
+qué es un mercado
+dónde está el mes
+me gusta el mes
+quiero un mes
+dónde está la mesa
+me gusta la mesa
+tienes una mesa
+dónde está la mesilla
+me gusta la mesilla
+quiero una mesilla
+dónde está el metal
+me gusta el metal
+tienes metal
+dónde está el metro
+me gusta el metro
+qué es un metro
+dónde está el micrófono
+me gusta el micrófono
+tienes micrófono
+dónde está el miedo
+me gusta el miedo
+tienes el miedo
+dónde está la miel|2
+me gusta la miel|2
+qué es una miel|2
+dónde está la miga
+me gusta la miga
+quiero la miga
+dónde está el minuto
+me gusta el minuto
+quiero el minuto
+dónde está la mirada
+me gusta la mirada
+veo la mirada
+dónde está el misterio
+me gusta el misterio
+veo misterio
+dónde está la mitad
+tienes una mitad
+dónde está la mochila
+me gusta la mochila
+qué es la mochila
+dónde está el molino
+me gusta el molino
+veo un molino
+dónde está el momento
+me gusta el momento
+qué es un momento
+dónde está la moneda
+me gusta la moneda|2
+veo una moneda
+dónde está la montaña
+me gusta la montaña
+quiero una montaña
+dónde está la mosca
+me gusta la mosca
+qué es mosca
+dónde está el mueble
+me gusta el mueble
+veo un mueble
+dónde está el muelle
+me gusta el muelle
+tienes el muelle
+dónde está la mujer
+me gusta la mujer
+quiero una mujer
+dónde está el mundo
+me gusta el mundo
+quiero mundo
+dónde está el muro
+me gusta el muro
+tienes muro
+dónde está el musgo
+me gusta el musgo
+qué es un musgo
+dónde está la música
+me gusta la música
+veo música
+dónde está la naranja|2
+me gusta la naranja|3
+qué es naranja
+dónde está el naranjo
+me gusta el naranjo
+quiero un naranjo
+dónde está la nariz
+me gusta la nariz
+quiero una nariz
+dónde está el navegador
+me gusta el navegador
+quiero el navegador
+dónde está la nieve
+me gusta la nieve
+veo una nieve
+me gusta el nido
+veo el nido
+dónde está la niña
+me gusta la niña
+quiero niña
+dónde está el niño
+me gusta el niño
+qué es niño
+dónde está el nivel
+me gusta el nivel
+quiero el nivel
+dónde está la noche
+me gusta la noche|3
+qué es una noche
+dónde está el nombre
+me gusta el nombre
+qué es un nombre
+dónde está la nota
+me gusta la nota
+veo una nota
+dónde está la nube
+me gusta la nube
+tienes una nube
+dónde está el nudo
+me gusta el nudo
+qué es nudo
+dónde está el número
+me gusta el número
+quiero el número
+dónde está el objeto
+me gusta el objeto
+quiero objeto
+dónde está el oído
+veo oído
+dónde está el ojo
+me gusta el ojo
+qué es un ojo
+dónde está la ola
+me gusta la ola
+qué es ola
+dónde está el olivo
+me gusta el olivo
+veo un olivo
+dónde está la olla
+me gusta la olla
+quiero una olla
+dónde está el olor
+me gusta el olor
+tienes un olor
+dónde está la oreja
+me gusta la oreja
+quiero la oreja
+dónde está el orden
+me gusta el orden
+quiero un orden
+dónde está el origen
+me gusta el origen
+tienes un origen
+dónde está la orilla
+me gusta la orilla
+quiero una orilla
+dónde está el oro|2
+me gusta el oro|2
+tienes un oro|2
+dónde está la oruga
+me gusta la oruga
+veo la oruga
+dónde está la oscuridad
+me gusta la oscuridad
+veo la oscuridad
+dónde está la oveja
+me gusta la oveja
+quiero oveja
+dónde está el padre
+me gusta el padre
+qué es un padre
+dónde está la paciencia
+me gusta la paciencia
+quiero paciencia
+dónde está la pajarita
+me gusta la pajarita
+veo una pajarita
+dónde está el pájaro
+me gusta el pájaro
+quiero el pájaro
+dónde está la palabra
+me gusta la palabra
+veo palabra
+dónde está la palanca
+me gusta la palanca
+quiero la palanca
+dónde está el palo
+me gusta el palo
+qué es el palo
+dónde está la paloma
+me gusta la paloma
+quiero una paloma
+dónde está las palomitas
+me gusta las palomitas
+quiero unas palomitas
+dónde está el pan
+me gusta el pan|3
+veo un pan
+dónde está la panadería
+me gusta la panadería
+quiero la panadería
+dónde está el panadero
+me gusta el panadero
+quiero un panadero
+dónde está el panecillo
+me gusta el panecillo
+quiero un panecillo
+dónde está el paño
+me gusta el paño
+tienes paño
+dónde está el pañuelo
+me gusta el pañuelo
+veo un pañuelo
+dónde está el papel
+me gusta el papel
+quiero el papel
+dónde está el paquete
+me gusta el paquete
+tienes paquete
+dónde está el paraguas
+me gusta el paraguas
+veo paraguas
+dónde está la parcela
+me gusta la parcela
+qué es una parcela
+dónde está la estaca
+me gusta la estaca
+veo una estaca
+dónde está la cuesta
+me gusta la cuesta
+veo cuesta
+dónde está el terreno
+me gusta el terreno
+veo un terreno
+dónde está el olivar
+me gusta el olivar
+tienes un olivar
+dónde está la alegría
+me gusta la alegría
+quiero una alegría
+dónde está la pared
+me gusta la pared
+tienes la pared
+dónde está la parte
+me gusta la parte
+tienes parte
+dónde está la partida
+me gusta la partida
+tienes la partida
+dónde está el paso
+me gusta el paso
+qué es un paso
+dónde está el pasillo
+me gusta el pasillo
+veo un pasillo
+dónde está el pastel
+me gusta el pastel
+veo un pastel
+dónde está la pata
+me gusta la pata
+quiero la pata
+dónde está la patata
+me gusta la patata
+qué es una patata
+dónde está el pecho
+me gusta el pecho
+quiero pecho
+me gusta el péndulo
+qué es un péndulo
+dónde está la perla
+me gusta la perla
+veo una perla
+dónde está el permiso
+me gusta el permiso
+quiero un permiso
+dónde está el perro
+me gusta el perro
+qué es un perro
+dónde está la persona
+me gusta la persona
+qué es la persona
+dónde está la pesca
+me gusta la pesca
+quiero pesca
+dónde está el pescado
+me gusta el pescado
+veo el pescado
+dónde está el pescador
+me gusta el pescador
+tienes pescador
+dónde está el peso
+me gusta el peso
+tienes el peso
+me gusta la pestaña
+veo una pestaña
+dónde está el pétalo
+me gusta el pétalo
+quiero pétalo
+dónde está el pez
+me gusta el pez
+veo un pez
+dónde está la pezuña
+me gusta la pezuña
+veo la pezuña
+dónde está el pico
+qué es un pico
+dónde está el pie
+me gusta el pie
+qué es un pie
+dónde está la piedra|2
+quiero una piedra
+dónde está la piel
+me gusta la piel
+quiero una piel
+dónde está la pierna
+me gusta la pierna
+veo pierna
+dónde está el pincel
+me gusta el pincel
+veo el pincel
+dónde está el pino
+me gusta el pino
+veo un pino
+dónde está la pintura
+me gusta la pintura
+quiero la pintura
+dónde está la piña
+me gusta la piña
+qué es la piña
+dónde está la pista
+me gusta la pista
+tienes una pista
+dónde está la pizarra
+tienes pizarra
+dónde está la planta
+me gusta la planta
+qué es una planta
+dónde está el plato
+me gusta el plato
+veo un plato
+dónde está la playa
+me gusta la playa
+quiero la playa
+dónde está la plaza
+me gusta la plaza
+quiero la plaza
+dónde está la pluma
+me gusta la pluma
+qué es pluma
+me gusta el pocito
+tienes el pocito
+dónde está el poema
+me gusta el poema
+quiero el poema
+dónde está el polvo
+me gusta el polvo
+veo un polvo
+dónde está la portada
+me gusta la portada
+tienes una portada
+dónde está la postal
+me gusta la postal
+tienes postal
+dónde está el poste
+me gusta el poste
+veo el poste
+dónde está el postre
+me gusta el postre
+quiero un postre
+dónde está el pozo
+me gusta el pozo
+quiero un pozo
+dónde está el precio
+me gusta el precio
+veo un precio
+dónde está la pregunta
+me gusta la pregunta|2
+qué es una pregunta
+dónde está el prima
+me gusta el prima
+tienes el prima
+dónde está la prima
+me gusta la prima
+quiero prima
+dónde está el primo
+me gusta el primo
+quiero un primo
+dónde está el principio
+me gusta el principio
+tienes un principio
+dónde está la prisa
+me gusta la prisa
+qué es una prisa
+dónde está el profesor
+me gusta el profesor
+tienes el profesor
+dónde está la promesa
+me gusta la promesa
+quiero una promesa
+dónde está la prueba
+me gusta la prueba
+qué es la prueba
+dónde está el pueblo
+me gusta el pueblo
+qué es un pueblo
+dónde está el puente
+me gusta el puente
+tienes un puente
+dónde está la puerta
+me gusta la puerta
+veo una puerta
+dónde está el puerto
+me gusta el puerto
+quiero un puerto
+dónde está el puesto
+me gusta el puesto
+tienes puesto
+dónde está el pulpo|2
+me gusta el pulpo|2
+qué es pulpo
+dónde está la punta
+me gusta la punta
+qué es una punta
+dónde está el punto
+me gusta el punto
+veo el punto
+dónde está la púa
+me gusta la púa
+quiero la púa
+dónde está la página
+me gusta la página
+tienes la página
+dónde está el queso
+me gusta el queso|2
+tienes un queso
+dónde está la raíz
+me gusta la raíz
+tienes la raíz
+dónde está la rama
+me gusta la rama
+tienes rama
+dónde está la rana
+me gusta la rana
+veo la rana
+dónde está la ramita
+me gusta la ramita
+tienes una ramita
+dónde está el ratón
+me gusta el ratón
+veo un ratón
+dónde está el rato
+me gusta el rato
+quiero el rato
+dónde está la raya
+me gusta la raya
+tienes raya
+dónde está el rayo
+me gusta el rayo
+tienes el rayo
+dónde está la razón
+me gusta la razón
+tienes una razón
+dónde está la receta
+me gusta la receta
+qué es receta
+dónde está el recuerdo
+me gusta el recuerdo
+qué es el recuerdo
+me gusta el reflejo
+veo un reflejo
+dónde está la regadera
+me gusta la regadera
+qué es una regadera
+dónde está el regalo
+qué es un regalo
+dónde está la región
+me gusta la región
+veo la región
+dónde está el reloj
+me gusta el reloj
+qué es un reloj
+dónde está la repisa
+me gusta la repisa
+veo una repisa
+dónde está el reparto
+veo un reparto
+dónde está la respuesta
+me gusta la respuesta
+qué es la respuesta
+dónde está el respaldo
+me gusta el respaldo
+veo un respaldo
+dónde está el resto
+me gusta el resto
+quiero un resto
+dónde está el río
+me gusta el río
+qué es un río
+dónde está el robo
+me gusta el robo
+qué es robo
+dónde está el roble
+me gusta el roble
+tienes un roble
+dónde está la roca
+me gusta la roca
+veo roca
+dónde está la rodilla
+me gusta la rodilla
+quiero una rodilla
+dónde está la ropa
+me gusta la ropa
+veo ropa
+dónde está la rosa
+me gusta la rosa|2
+quiero la rosa
+dónde está la rueda
+me gusta la rueda
+tienes una rueda
+dónde está el ruido
+me gusta el ruido
+qué es el ruido
+dónde está el sábado
+me gusta el sábado
+quiero el sábado
+dónde está la sábana
+me gusta la sábana
+veo una sábana
+dónde está el saco
+me gusta el saco
+tienes el saco
+dónde está la sal
+me gusta la sal
+quiero sal
+dónde está el salero
+me gusta el salero
+veo salero
+dónde está la salida
+me gusta la salida
+tienes una salida
+dónde está la salsa
+me gusta la salsa
+quiero una salsa
+dónde está el saltamontes
+me gusta el saltamontes
+qué es un saltamontes
+dónde está la sardina|2
+me gusta la sardina|3
+quiero una sardina
+dónde está el secreto
+me gusta el secreto
+quiero un secreto
+dónde está la sed
+me gusta la sed
+veo la sed
+dónde está la semana
+me gusta la semana
+quiero semana
+dónde está la semilla
+me gusta la semilla
+quiero una semilla
+dónde está la señal
+me gusta la señal
+qué es la señal
+dónde está el señor
+me gusta el señor
+quiero un señor
+dónde está la señora
+me gusta la señora
+veo una señora
+dónde está la seta
+me gusta la seta
+qué es seta
+dónde está la siesta
+me gusta la siesta
+tienes la siesta
+dónde está el siglo
+me gusta el siglo
+qué es siglo
+dónde está el silencio
+me gusta el silencio
+qué es un silencio
+dónde está la silla
+me gusta la silla|2
+tienes silla
+dónde está el sitio
+me gusta el sitio
+veo un sitio
+dónde está el sobre
+me gusta el sobre
+qué es un sobre
+dónde está el sol
+me gusta el sol
+tienes un sol
+dónde está la sombra
+me gusta la sombra
+veo una sombra
+dónde está el sombrero
+me gusta el sombrero
+qué es un sombrero
+dónde está la sombrilla
+me gusta la sombrilla
+veo una sombrilla
+dónde está la sonrisa
+me gusta la sonrisa
+qué es una sonrisa
+dónde está la sopa|2
+me gusta la sopa|2
+veo la sopa
+dónde está la sorpresa
+me gusta la sorpresa
+tienes la sorpresa
+dónde está el sueño
+quiero un sueño
+dónde está el suelo
+me gusta el suelo
+qué es el suelo
+dónde está la suerte
+me gusta la suerte
+quiero una suerte
+dónde está el surco
+me gusta el surco
+veo un surco
+dónde está la tabla
+me gusta la tabla
+quiero una tabla
+dónde está el tablero
+me gusta el tablero
+veo un tablero
+dónde está el tacto
+me gusta el tacto
+tienes tacto
+dónde está el taller
+me gusta el taller
+quiero un taller
+dónde está el tallo
+me gusta el tallo
+quiero un tallo
+dónde está el tambor
+me gusta el tambor
+qué es un tambor
+dónde está la tapa
+me gusta la tapa
+qué es la tapa
+dónde está el tapón
+me gusta el tapón
+tienes el tapón
+me gusta la tarde
+qué es tarde
+dónde está la tarea
+me gusta la tarea
+tienes una tarea
+dónde está el tarro
+me gusta el tarro
+quiero un tarro
+dónde está la taza
+me gusta la taza
+tienes la taza
+dónde está el techo
+me gusta el techo
+tienes techo
+dónde está la teja
+me gusta la teja
+quiero teja
+dónde está el tejado
+me gusta el tejado
+quiero un tejado
+dónde está la telaraña
+me gusta la telaraña
+veo una telaraña
+dónde está la tela
+tienes tela
+dónde está el tema
+me gusta el tema
+tienes el tema
+dónde está el tenedor
+me gusta el tenedor
+quiero el tenedor
+dónde está la terraza
+me gusta la terraza
+tienes la terraza
+dónde está el tesoro|2
+me gusta el tesoro|2
+quiero un tesoro
+dónde está el testigo
+me gusta el testigo
+qué es un testigo
+dónde está el tiempo
+me gusta el tiempo
+tienes un tiempo
+dónde está la tienda
+me gusta la tienda
+veo una tienda
+dónde está la tierra
+me gusta la tierra|2
+tienes la tierra
+dónde está el tigre
+me gusta el tigre
+veo el tigre
+dónde está las tijeras
+me gusta las tijeras
+qué es unas tijeras
+dónde está el timbre
+me gusta el timbre
+qué es timbre
+dónde está la tinta
+me gusta la tinta
+qué es la tinta
+dónde está el tío
+me gusta el tío
+veo tío
+dónde está la tía
+me gusta la tía
+qué es una tía
+dónde está la toalla
+me gusta la toalla
+quiero una toalla
+dónde está el toldo
+me gusta el toldo
+tienes toldo
+dónde está el tomate|2
+me gusta el tomate|3
+veo tomate
+dónde está el tornillo
+me gusta el tornillo
+qué es un tornillo
+dónde está la torre
+me gusta la torre|2
+tienes una torre
+dónde está la tortilla
+me gusta la tortilla
+qué es una tortilla
+dónde está el trabajo
+me gusta el trabajo
+tienes trabajo
+dónde está el traje
+me gusta el traje
+qué es un traje
+dónde está el tronco
+me gusta el tronco
+tienes un tronco
+dónde está el trozo
+me gusta el trozo
+qué es el trozo
+dónde está la trucha|2
+me gusta la trucha|2
+veo trucha
+dónde está el truco
+me gusta el truco
+veo truco
+dónde está el turno
+me gusta el turno
+qué es el turno
+dónde está el umbral
+me gusta el umbral
+veo un umbral
+dónde está la uña
+me gusta la uña
+quiero una uña
+dónde está la vaca
+me gusta la vaca|2
+quiero una vaca
+dónde está el valor
+me gusta el valor
+tienes un valor
+dónde está la valla
+me gusta la valla
+qué es la valla
+dónde está el vaso
+me gusta el vaso
+quiero el vaso
+dónde está el vecino
+me gusta el vecino
+tienes un vecino
+dónde está la vecina
+me gusta la vecina
+quiero la vecina
+dónde está la vela
+me gusta la vela|2
+veo una vela
+dónde está el vendedor
+me gusta el vendedor
+qué es un vendedor
+me gusta la ventana|2
+tienes ventana
+dónde está la verdad
+me gusta la verdad
+tienes verdad
+dónde está la verdura
+me gusta la verdura
+qué es una verdura
+dónde está la vergüenza
+me gusta la vergüenza
+qué es una vergüenza
+me gusta la vez
+quiero vez
+dónde está el viaje
+me gusta el viaje
+tienes viaje
+dónde está la victoria
+me gusta la victoria
+quiero la victoria
+dónde está la vida
+me gusta la vida
+quiero vida
+dónde está el vidrio
+me gusta el vidrio
+veo un vidrio
+dónde está la viga
+me gusta la viga
+qué es una viga
+dónde está el viento
+me gusta el viento
+qué es viento
+dónde está el vino
+me gusta el vino
+qué es vino
+dónde está la visita
+me gusta la visita
+veo una visita
+dónde está la vista
+me gusta la vista
+qué es una vista
+dónde está la voz
+me gusta la voz
+tienes voz
+dónde está la vuelta
+me gusta la vuelta
+tienes una vuelta
+dónde está el zapato
+me gusta el zapato
+qué es un zapato
+dónde está la zanahoria|2
+me gusta la zanahoria|2
+tienes la zanahoria
+dónde está la zarza
+me gusta la zarza
+tienes una zarza
+dónde está el zorro
+me gusta el zorro
+veo el zorro
+dónde está el zumo
+me gusta el zumo
+qué es el zumo
+dónde está el zócalo
+me gusta el zócalo
+qué es un zócalo
+dónde está el botones
+me gusta el botones
+quiero el botones
+dónde está la caldera
+me gusta la caldera
+tienes una caldera
+dónde está la alcoba
+me gusta la alcoba
+tienes una alcoba
+dónde está la cuna
+me gusta la cuna
+qué es la cuna
+dónde está el pecado
+me gusta el pecado
+dónde está el remo
+me gusta el remo
+qué es el remo
+dónde está la red
+me gusta la red
+qué es la red
+dónde está el voleibol
+me gusta el voleibol
+qué es un voleibol
+me gusta la tormenta
+veo una tormenta
+dónde está la niebla
+me gusta la niebla
+qué es una niebla
+dónde está la sirena
+me gusta la sirena
+tienes una sirena
+dónde está el borrador
+me gusta el borrador
+quiero un borrador
+dónde está la tiza
+me gusta la tiza
+tienes una tiza
+dónde está la regla
+me gusta la regla
+qué es una regla
+dónde está la goma
+me gusta la goma
+qué es una goma
+dónde está el sello
+me gusta el sello
+veo el sello
+dónde está el remitente
+me gusta el remitente
+qué es el remitente
+dónde está el buzo
+me gusta el buzo
+tienes un buzo
+dónde está el alfabeto
+me gusta el alfabeto
+veo el alfabeto
+dónde está el verbo
+me gusta el verbo
+veo un verbo
+dónde está el pasado
+me gusta el pasado
+quiero un pasado
+dónde está el presente
+me gusta el presente
+qué es presente
+dónde está el futuro
+me gusta el futuro
+veo el futuro
+dónde está el favorito
+me gusta el favorito
+qué es el favorito
+dónde está el jugador
+me gusta el jugador
+quiero un jugador
+dónde está la jugadora
+me gusta la jugadora
+veo jugadora
+dónde está la vajilla
+me gusta la vajilla
+qué es una vajilla
+dónde está la servilleta
+me gusta la servilleta
+qué es una servilleta
+dónde está el cumplido
+me gusta el cumplido
+tienes el cumplido
+dónde está el pastor
+me gusta el pastor
+tienes pastor
+dónde está el lobo
+me gusta el lobo
+qué es lobo
+dónde está el conejo
+me gusta el conejo
+veo conejo
+dónde está el pato
+me gusta el pato
+qué es pato
+dónde está el oso
+me gusta el oso
+veo un oso
+dónde está el pelo
+me gusta el pelo
+tienes un pelo
+dónde está la vigilia
+me gusta la vigilia
+qué es una vigilia
+dónde está la rima
+veo una rima
+dónde está el ritmo
+me gusta el ritmo
+veo ritmo
+me gusta el verso
+tienes un verso
+dónde está el estribillo
+me gusta el estribillo
+dónde está la melodía
+me gusta la melodía
+veo una melodía
+dónde está la dorada|2
+me gusta la dorada|2
+tienes la dorada
+quiero la piedra
+quiero el cobre
+veo un hierro
+qué es cristal
+qué es tesoro
+quiero la plata
+tienes un cuarzo
+quiero yeso
+quiero un tomate
+qué es la zanahoria
+veo el maíz
+veo una calabaza
+quiero fresa
+tienes naranja
+quiero la sardina
+tienes dorada
+tienes una trucha
+quiero un pulpo
+abrazar
+tengo que abrazar
+abrazo
+abracé
+abrazas
+ella abraza
+abrazó
+nosotros abrazamos|2
+ellos abrazan
+abrazaron
+abrir
+tengo que abrir
+abro
+yo abrí
+abres
+abriste
+abre
+abrió
+abrimos
+nosotros abrimos
+ellos abren
+abrieron
+abrochar
+me gusta abrochar
+acabar
+voy a acabar
+acabo
+acabé
+acabas
+tú acabaste
+acaba
+acabó
+acabamos
+nosotros acabamos
+acaban
+ellos acabaron
+acercar
+quiero acercar
+acerco
+acerqué
+acercas
+ella acerca
+acercó
+acercamos
+nosotros acercamos
+acercan
+acercaron
+acertar
+puedo acertar
+acierto
+acerté
+aciertas
+acertaste
+ella acierta
+ella acertó
+acertamos|2
+aciertan
+ellos acertaron
+acompañar
+quiero acompañar
+acompaño
+acompañé
+acompañas
+ella acompaña
+acompañó
+acompañamos|2
+ellos acompañan
+ellos acompañaron
+acordar
+quiero acordar
+acuerdo
+acordé
+acuerdas
+tú acordaste
+ella acuerda
+acordó
+acordamos
+nosotros acordamos
+acuerdan
+acordaron
+acostar
+quiero acostar
+acuesto
+acosté
+tú acuestas
+tú acostaste
+acuesta
+ella acostó
+nosotros acostamos
+acostamos
+acuestan
+acostaron
+adivinar
+voy a adivinar
+yo adivino
+adiviné
+tú adivinas
+adivinaste
+ella adivina
+adivinó
+adivinamos
+nosotros adivinamos
+adivinan
+ellos adivinaron
+admirar
+quiero admirar
+admiro
+admiré
+tú admiras
+admira
+admiró
+nosotros admiramos
+admiramos
+admiran
+ellos admiraron
+agarrar
+puedo agarrar
+yo agarro
+agarré
+tú agarras
+agarraste
+agarra
+agarró
+nosotros agarramos|2
+agarran
+agarraron
+aguantar
+tengo que aguantar
+aguanto
+yo aguanté
+aguantas
+aguantaste
+aguanta
+ella aguantó
+nosotros aguantamos|2
+ellos aguantan
+aguantaron
+ahorrar
+voy a ahorrar
+ahorro
+ahorré
+ahorras
+ahorraste
+ahorra
+ahorró
+ahorramos|2
+ahorran
+ahorraron
+amanecer
+puedo amanecer
+amanecí
+amanece
+amaneció
+ellos amanecen
+amanecieron
+amar
+me gusta amar
+yo amo
+amé
+amas
+amaste
+ama
+ella amó
+nosotros amamos
+amamos
+aman
+ellos amaron
+amasar
+me gusta amasar
+amasó|2
+yo amase
+amasas
+ella amasa
+amasamos|2
+ellos amasan
+añadir
+me gusta añadir
+añado
+añadí
+tú añades
+ella añade
+añadió
+nosotros añadimos
+añadimos
+ellos añaden
+añadieron
+andar
+tengo que andar
+ando
+anduve
+andas
+anduviste
+ella anda
+anduvo
+andamos
+anduvimos
+andan
+ellos anduvieron
+apagar
+quiero apagar
+apago
+yo apagué
+apagas
+apaga
+ella apagó
+nosotros apagamos
+apagamos
+apagan
+apagaron
+aparecer
+quiero aparecer
+yo aparezco
+yo aparecí
+apareces
+apareciste
+aparece
+apareció
+aparecemos
+aparecen
+aparecieron
+aplaudir
+puedo aplaudir
+yo aplaudo
+yo aplaudí
+aplaude
+ella aplaudió
+aplaudimos|2
+ellos aplauden
+aplaudieron
+aprender
+me gusta aprender
+aprendo
+yo aprendí
+tú aprendes
+aprendiste
+ella aprende
+aprendió
+nosotros aprendemos
+aprendimos
+aprenden
+aprendieron
+apretar
+voy a apretar
+aprieto
+yo apreté
+aprietas
+aprieta
+apretó
+apretamos|2
+aprietan
+apretaron
+aprovechar
+tengo que aprovechar
+aprovecho
+aproveché
+tú aprovechas
+aprovecha
+aprovechó
+aprovechamos|2
+aprovechan
+aprovecharon
+apuntar
+voy a apuntar
+yo apunto
+yo apunté
+apuntas
+apunta
+apuntó
+apuntamos|2
+apuntan
+apuntaron
+arder
+tengo que arder
+ardo
+ella arde
+ardió
+ellos arden
+ardieron
+arrastrar
+tengo que arrastrar
+arrastro
+yo arrastré
+arrastras
+arrastra
+ella arrastró
+arrastramos|2
+arrastran
+arrastraron
+allanar
+puedo allanar
+allanó|2
+ella allana
+allanan
+allanaron
+arreglar
+me gusta arreglar
+yo arreglo
+yo arreglé
+tú arreglas
+arreglaste
+arregla
+arregló
+nosotros arreglamos|2
+ellos arreglan
+arreglaron
+asustar
+tengo que asustar
+asusto
+asusté
+asustas
+tú asustaste
+asusta
+asustó
+asustamos|2
+asustan
+asustaron
+atrever
+tengo que atrever
+atrevo
+yo atreví
+tú atreves
+atreve
+ella atrevió
+nosotros atrevemos
+atrevimos
+atreven
+atrevieron
+ayudar
+voy a ayudar
+yo ayudo
+ayudé
+ayudas
+tú ayudaste
+ella ayuda
+ella ayudó
+ayudamos|2
+ellos ayudan
+ayudaron
+bailar
+voy a bailar
+bailo
+yo bailé
+bailas
+bailaste
+ella baila
+ella bailó
+bailamos
+nosotros bailamos
+ellos bailan
+ellos bailaron
+bajar
+me gusta bajar
+bajo
+yo bajé
+bajas
+bajaste
+baja
+ella bajó
+bajamos|2
+bajan
+bajaron
+barrer
+tengo que barrer
+yo barro
+barres
+ella barre
+barrió
+barren
+batir
+me gusta batir
+yo bato
+tú bates
+tú batiste
+bate
+batió
+nosotros batimos
+batimos
+baten
+ellos batieron
+beber
+puedo beber
+bebo
+bebí
+tú bebes
+bebiste
+bebe
+ella bebió
+nosotros bebemos
+bebimos
+beben
+bebieron
+bloquear
+me gusta bloquear
+bloqueo
+yo bloqueé
+bloquea
+ella bloqueó
+ellos bloquean
+ellos bloquearon
+borrar
+quiero borrar
+yo borro
+borré
+borras
+borra
+ella borró
+borramos
+nosotros borramos
+borran
+ellos borraron
+brillar
+quiero brillar
+yo brillo
+yo brille
+tú brillas
+ella brilla
+brilló
+brillan
+ellos brillaron
+buscar
+quiero buscar
+busco
+busqué
+buscas
+buscaste
+busca
+buscó
+nosotros buscamos
+buscamos
+buscan
+buscaron
+caber
+voy a caber
+cabes
+cabe
+cupo
+nosotros cabemos
+caben
+ellos cupieron
+caer
+puedo caer
+caigo
+caí
+caes
+caíste
+ella cae
+ella cayó
+caemos
+caímos
+ellos caen
+cayeron
+calentar
+voy a calentar
+yo caliento
+calientas
+calienta
+calentó
+nosotros calentamos
+calentamos
+calientan
+calentaron
+callar
+tengo que callar
+callo
+callé
+tú callas
+ella calla
+ella calló
+callamos|2
+callan
+callaron
+cambiar
+voy a cambiar
+yo cambio
+cambié
+tú cambias
+tú cambiaste
+cambia
+ella cambió
+nosotros cambiamos
+cambiamos
+ellos cambian
+cambiaron
+caminar
+quiero caminar
+camino
+caminé
+caminas
+camina
+caminó
+caminamos|2
+caminan
+ellos caminaron
+cansar
+quiero cansar
+yo canso
+cansé
+tú cansas
+ella cansa
+ella cansó
+cansamos|2
+cansan
+cansaron
+cantar
+voy a cantar
+canto
+canté
+tú cantas
+cantaste
+ella canta
+cantó
+cantamos
+nosotros cantamos
+cantan
+cantaron
+cavar
+voy a cavar
+yo cavó
+yo cavé
+cavas
+ella cava
+cavó
+ellos cavan
+ellos cavaron
+cazar
+me gusta cazar
+yo cazo
+cace
+cazas
+caza
+ella cazó
+nosotros cazamos
+cazamos
+cazan
+cazaron
+celebrar
+voy a celebrar
+celebro
+celebré
+celebras
+ella celebra
+celebró
+nosotros celebramos|2
+celebran
+ellos celebraron
+cenar
+quiero cenar
+yo ceno
+yo cené
+tú cenas
+cena
+cenó
+cenamos|2
+cenan
+cenaron
+cerrar
+voy a cerrar
+yo cierro
+cerré
+cierras
+cerraste
+ella cierra
+ella cerró
+cerramos
+nosotros cerramos
+ellos cierran
+cerraron
+charlar
+quiero charlar
+charló
+charlas
+charla
+ella charló
+charlamos|2
+charlan
+charlaron
+clavar
+voy a clavar
+clavo
+yo clavé
+tú clavas
+clava
+ella clavó
+clavan
+clavaron
+coger
+me gusta coger
+cojo
+cogí
+tú coges
+cogiste
+ella coge
+ella cogió
+cogemos
+cogimos
+cogen
+cogieron
+cojear
+tengo que cojear
+cojea
+colgar
+puedo colgar
+cuelgo
+colgué
+cuelgas
+colgaste
+cuelga
+colgó
+nosotros colgamos|2
+cuelgan
+colgaron
+colocar
+tengo que colocar
+coloco
+yo coloqué
+colocas
+colocaste
+coloca
+ella colocó
+colocamos
+nosotros colocamos
+ellos colocan
+colocaron
+comer
+puedo comer
+yo como
+yo comí
+comes
+comiste
+come
+comió
+nosotros comemos
+comimos
+comen
+ellos comieron
+compartir
+quiero compartir
+comparto
+compartí
+tú compartes
+tú compartiste
+comparte
+compartió
+nosotros compartimos
+compartimos
+comparten
+compartieron
+comprar
+quiero comprar
+compro
+yo compré
+compras
+compraste
+ella compra
+compró
+compramos
+nosotros compramos
+compran
+compraron
+comprender
+quiero comprender
+comprendo
+comprendí
+comprendes
+comprendiste
+ella comprende
+comprendió
+comprendemos
+comprendimos
+comprenden
+ellos comprendieron
+comprobar
+quiero comprobar
+compruebo
+comprobé
+comprueba
+comprobó
+comprobamos|2
+comprueban
+comprobaron
+conectar
+puedo conectar
+conecto
+conecté
+conectas
+ella conecta
+conectó
+conectamos|2
+conectan
+conectaron
+confesar
+voy a confesar
+yo confieso
+yo confesé
+tú confiesas
+confiesa
+confesó
+confesamos|2
+ellos confiesan
+confesaron
+confiar
+quiero confiar
+confío
+confié
+confías
+confiaste
+ella confía
+confió
+confiamos
+nosotros confiamos
+ellos confían
+confiaron
+confirmar
+me gusta confirmar
+confirmo
+yo confirmé
+tú confirmas
+confirma
+confirmó
+confirmamos|2
+confirman
+ellos confirmaron
+conocer
+puedo conocer
+yo conozco
+conocí
+conoces
+conociste
+conoce
+conoció
+nosotros conocemos
+nosotros conocimos
+conocen
+ellos conocieron
+conseguir
+me gusta conseguir
+consigo
+yo conseguí
+tú consigues
+conseguiste
+consigue
+ella consiguió
+conseguimos|2
+consiguen
+consiguieron
+consolar
+quiero consolar
+yo consuelo
+yo consolé
+ella consuela
+consoló
+consuelan
+consolaron
+construir
+puedo construir
+construyo
+construí
+construyes
+construiste
+construye
+construyó
+construimos|2
+construyen
+construyeron
+contar
+puedo contar
+cuento
+yo conté
+tú cuentas
+contaste
+cuenta
+contó
+contamos|2
+cuentan
+ellos contaron
+contestar
+quiero contestar
+contesto
+yo contesté
+tú contestas
+contestaste
+contesta
+ella contestó
+nosotros contestamos
+contestamos
+contestan
+ellos contestaron
+copiar
+me gusta copiar
+copio
+copié
+copias
+ella copia
+copió
+nosotros copiamos
+copiamos
+ellos copian
+copiaron
+correr
+quiero correr
+corro
+yo corrí
+corres
+corriste
+ella corre
+corrió
+corremos
+corrimos
+ellos corren
+corrieron
+cortar
+me gusta cortar
+corto
+corté
+cortas
+cortaste
+corta
+cortó
+nosotros cortamos
+cortamos
+cortan
+ellos cortaron
+coser
+quiero coser
+coso
+cosí
+ella cose
+cosió
+cosen
+costar
+voy a costar
+cuestas
+cuesta
+costó
+cuestan
+costaron
+crear
+tengo que crear
+yo creo
+yo creé
+creas
+creaste
+crea
+creó
+creamos|2
+crean
+ellos crearon
+crecer
+tengo que crecer
+yo crezco
+yo crecí
+creces
+creciste
+ella crece
+ella creció
+nosotros crecemos
+crecimos
+crecen
+crecieron
+creer
+tengo que creer
+creo
+creí
+tú crees
+tú creíste
+cree
+creyó
+creemos
+creímos
+creen
+ellos creyeron
+crujir
+tengo que crujir
+ella cruje
+crujió
+crujen
+crujieron
+cruzar
+quiero cruzar
+cruzo
+crucé
+tú cruzas
+cruza
+cruzó
+nosotros cruzamos
+cruzamos
+cruzan
+ellos cruzaron
+cuidar
+quiero cuidar
+cuido
+cuidé
+cuidas
+cuidaste
+cuida
+cuidó
+cuidamos|2
+cuidan
+ellos cuidaron
+cumplir
+quiero cumplir
+cumplo
+yo cumplí
+cumples
+cumpliste
+cumple
+cumplió
+cumplimos|2
+cumplen
+cumplieron
+curar
+puedo curar
+curo
+yo curé
+curas
+ella cura
+curó
+curamos|2
+curan
+curaron
+dar
+tengo que dar
+doy
+di
+das
+diste
+da
+dio
+nosotros damos
+dimos
+dan
+dieron
+deber
+voy a deber
+yo debo
+debí
+debes
+debiste
+ella debe
+debió
+nosotros debemos
+debimos
+ellos deben
+debieron
+decidir
+voy a decidir
+yo decido
+yo decidí
+decides
+decidiste
+decide
+decidió
+decidimos|2
+ellos deciden
+decidieron
+decir
+voy a decir
+digo
+dije
+tú dices
+dijiste
+dice
+ella dijo
+decimos
+dijimos
+dicen
+dijeron
+dedicar
+voy a dedicar
+dedico
+dediqué
+dedicas
+ella dedica
+dedicó
+dedicamos|2
+dedican
+dedicaron
+dejar
+puedo dejar
+yo dejo
+dejé
+dejas
+tú dejaste
+deja
+dejó
+dejamos
+nosotros dejamos
+ellos dejan
+dejaron
+depender
+voy a depender
+dependo
+tú dependes
+depende
+dependió
+dependemos
+dependen
+derribar
+quiero derribar
+yo derribo
+derribé
+tú derribas
+tú derribaste
+derriba
+ella derribó
+derriban
+derribaron
+desafinar
+tengo que desafinar
+desafina
+desaparecer
+voy a desaparecer
+desaparezco
+desaparecí
+desapareces
+tú desapareciste
+ella desaparece
+desapareció
+desaparecen
+ellos desaparecieron
+desayunar
+quiero desayunar
+yo desayuno
+desayuné
+desayunas
+tú desayunaste
+desayuna
+desayuno
+desayunamos|2
+descansar
+tengo que descansar
+yo descanso
+descansé
+tú descansas
+ella descansa
+descansó
+nosotros descansamos
+descansamos
+ellos descansan
+descansaron
+descoser
+tengo que descoser
+descubrir
+quiero descubrir
+descubro
+descubrí
+descubres
+descubriste
+descubre
+descubrió
+nosotros descubrimos|2
+descubren
+ellos descubrieron
+desear
+puedo desear
+yo deseo
+deseé
+deseas
+tú deseaste
+ella desea
+deseó
+deseamos|2
+ellos desean
+desearon
+desenterrar
+voy a desenterrar
+desenterró
+desmayar
+tengo que desmayar
+yo desmayo
+yo desmayé
+desmaya
+desmayó
+desmayaron
+despedir
+me gusta despedir
+yo despido
+despedí
+tú despides
+ella despide
+despidió
+despedimos
+nosotros despedimos
+ellos despiden
+despidieron
+desperdiciar
+quiero desperdiciar
+desperdicio
+desperdicie
+desperdicia
+desperdició
+ellos desperdician
+despertar
+quiero despertar
+despierto
+desperté
+tú despiertas
+despertaste
+despierta
+ella despertó
+despertamos|2
+despiertan
+despertaron
+devolver
+me gusta devolver
+devuelvo
+devolví
+tú devuelves
+devuelve
+ella devolvió
+devolvemos
+devolvimos
+devuelven
+ellos devolvieron
+dibujar
+me gusta dibujar
+dibujo
+yo dibujé
+dibuja
+ella dibujó
+ellos dibujan
+disimular
+tengo que disimular
+yo disimulo
+disimulé
+ella disimula
+disimuló
+disimulan
+ellos disimularon
+doblar
+tengo que doblar
+yo doblo
+doblé
+doblas
+ella dobla
+dobló
+nosotros doblamos
+doblamos
+doblan
+doblaron
+doler
+quiero doler
+duelo
+duele
+ella dolió
+duelen
+dolieron
+dormir
+tengo que dormir
+duermo
+dormí
+duermes
+dormiste
+ella duerme
+ella durmió
+dormimos
+nosotros dormimos
+duermen
+ellos durmieron
+durar
+quiero durar
+duro
+duré
+duras
+tú duraste
+dura
+ella duró
+nosotros duramos
+duramos
+ellos duran
+ellos duraron
+echar
+me gusta echar
+echo
+yo eché
+tú echas
+echaste
+echa
+ella echó
+nosotros echamos
+echamos
+echan
+echaron
+elegir
+voy a elegir
+elijo
+yo elegí
+tú eliges
+elegiste
+elige
+eligió
+nosotros elegimos|2
+eligen
+eligieron
+empezar
+tengo que empezar
+yo empiezo
+empecé
+tú empiezas
+tú empezaste
+empieza
+empezó
+empezamos
+nosotros empezamos
+empiezan
+empezaron
+empujar
+quiero empujar
+empujo
+empujé
+empujas
+ella empuja
+ella empujó
+empujan
+empujaron
+encajar
+tengo que encajar
+encajo
+yo encaje
+tú encajas
+ella encaja
+encajó
+encajamos
+nosotros encajamos
+ellos encajan
+encajaron
+encantar
+me gusta encantar
+encanto
+encante
+tú encantas
+encanta
+encantó
+encantan
+ellos encantaron
+encender
+puedo encender
+enciendo
+encendí
+enciendes
+enciende
+encendió
+nosotros encendemos
+encendimos
+encienden
+encendieron
+encoger
+puedo encoger
+encogí
+encoge
+encogió
+encogen
+encontrar
+quiero encontrar
+encuentro
+encontré
+encuentras
+encontraste
+encuentra
+encontró
+nosotros encontramos|2
+encuentran
+ellos encontraron
+enfadar
+me gusta enfadar
+enfado
+enfade
+tú enfadas
+enfada
+ella enfadó
+ellos enfadan
+enfriar
+quiero enfriar
+enfrió
+enfríe
+enfría
+ella enfrió
+enfrían
+ellos enfriaron
+engordar
+tengo que engordar
+yo engordó
+yo engorde
+engordas
+engorda
+engordó
+engordan
+engordaron
+enseñar
+voy a enseñar
+enseño
+yo enseñé
+enseñas
+tú enseñaste
+ella enseña
+ella enseñó
+nosotros enseñamos|2
+ellos enseñan
+ellos enseñaron
+entender
+puedo entender
+entiendo
+entendí
+entiendes
+entendiste
+ella entiende
+entendió
+entendemos
+entendimos
+entienden
+entendieron
+entrar
+quiero entrar
+entro
+entré
+entras
+entraste
+entra
+entró
+nosotros entramos
+entramos
+entran
+entraron
+entregar
+puedo entregar
+yo entrego
+entregué
+entregas
+entregaste
+ella entrega
+entregó
+entregamos|2
+entregan
+entregaron
+enviar
+voy a enviar
+yo envío
+envié
+envías
+enviaste
+envía
+envió
+nosotros enviamos
+enviamos
+envían
+enviaron
+envolver
+tengo que envolver
+envolví
+envuelves
+envuelve
+envolvió
+nosotros envolvemos
+ellos envuelven
+envolvieron
+equivocar
+voy a equivocar
+equivoco
+yo equivoqué
+equivocas
+equivocaste
+equivoca
+ella equivocó
+equivocamos|2
+equivocan
+ellos equivocaron
+escapar
+tengo que escapar
+escapo
+escapé
+tú escapas
+escapaste
+ella escapa
+escapó
+nosotros escapamos|2
+escapan
+ellos escaparon
+esconder
+voy a esconder
+escondo
+escondí
+escondes
+tú escondiste
+esconde
+escondió
+escondemos
+ellos esconden
+escondieron
+escribir
+quiero escribir
+escribo
+yo escribí
+escribes
+escribiste
+escribe
+escribió
+escribimos|2
+ellos escriben
+escribieron
+escuchar
+quiero escuchar
+escucho
+yo escuché
+tú escuchas
+tú escuchaste
+escucha
+escuchó
+nosotros escuchamos|2
+escuchan
+escucharon
+esperar
+puedo esperar
+espero
+yo esperé
+tú esperas
+esperaste
+ella espera
+esperó
+esperamos|2
+esperan
+esperaron
+estar
+puedo estar
+yo estoy
+estuve
+estás
+estuviste
+está
+estuvo
+estamos
+nosotros estuvimos
+están
+estuvieron
+exagerar
+quiero exagerar
+yo exagero
+exageré
+exageras
+exagera
+exageró
+nosotros exageramos
+exageramos
+ellos exageran
+exigir
+quiero exigir
+exijo
+tú exiges
+exige
+exigió
+exigimos|2
+ellos exigen
+exigieron
+existir
+puedo existir
+existo
+tú existes
+ella existe
+ella existió
+existimos
+nosotros existimos
+ellos existen
+ellos existieron
+faltar
+puedo faltar
+yo falto
+falté
+faltas
+ella falta
+faltó
+faltan
+ellos faltaron
+fingir
+tengo que fingir
+yo finjo
+fingí
+finges
+finge
+fingió
+fingimos|2
+fingen
+fingieron
+firmar
+me gusta firmar
+firmo
+firmé
+tú firmas
+tú firmaste
+firma
+firmó
+firmamos|2
+firman
+firmaron
+florecer
+tengo que florecer
+florece
+floreció
+florecen
+ellos florecieron
+flotar
+quiero flotar
+floto
+yo flote
+flotas
+flota
+flotó
+ellos flotan
+forzar
+puedo forzar
+forcé
+fuerzas
+fuerza
+ella forzó
+fuerzan
+forzaron
+fotografiar
+tengo que fotografiar
+fotografió|2
+fotografia
+fregar
+tengo que fregar
+tú friegas
+friega
+ganar
+quiero ganar
+gano
+gané
+ganas
+ganaste
+gana
+ganó
+ganamos|2
+ganan
+ganaron
+gastar
+puedo gastar
+gasto
+gasté
+gastas
+gastaste
+ella gasta
+ella gastó
+gastamos|2
+gastan
+gastaron
+girar
+tengo que girar
+giro
+giré
+giras
+gira
+giró
+giramos|2
+giran
+giraron
+golpear
+me gusta golpear
+golpeo
+yo golpeé
+golpeas
+tú golpeaste
+golpea
+golpeó
+ellos golpean
+ellos golpearon
+gotear
+voy a gotear
+yo goteo
+ella gotea
+goteo
+grabar
+tengo que grabar
+yo grabo
+grabé
+grabas
+ella graba
+grabó
+nosotros grabamos
+grabamos
+graban
+grabaron
+gritar
+tengo que gritar
+grito
+grité
+gritas
+grita
+ella gritó
+gritamos
+nosotros gritamos
+gritan
+gritaron
+guardar
+puedo guardar
+guardo
+guardé
+guardas
+tú guardaste
+ella guarda
+guardó
+guardamos
+nosotros guardamos
+guardan
+guardaron
+guiar
+quiero guiar
+guío
+yo guié
+guías
+guía
+guió
+guiamos
+nosotros guiamos
+guían
+guiaron
+gustar
+quiero gustar
+yo gusto
+gusté
+gustas
+gustaste
+ella gusta
+gustó
+gustamos|2
+ellos gustan
+gustaron
+haber
+tengo que haber
+he
+hube
+tú has
+ha
+hubo
+hemos
+hubimos
+han
+hubieron
+hablar
+me gusta hablar
+yo hablo
+hablé
+tú hablas
+hablaste
+habla
+habló
+hablamos|2
+hablan
+hablaron
+hacer
+puedo hacer
+yo hago
+hice
+haces
+tú hiciste
+ella hace
+hizo
+hacemos
+hicimos
+ellos hacen
+hicieron
+hervir
+voy a hervir
+hierve
+hirvió
+hervimos
+nosotros hervimos
+ellos hierven
+huir
+tengo que huir
+huyo
+yo huí
+tú huyes
+huiste
+ella huye
+huyó
+nosotros huimos
+huimos
+huyen
+huyeron
+hundir
+puedo hundir
+hundo
+hundí
+hundes
+hunde
+hundió
+nosotros hundimos|2
+hunden
+hundieron
+imaginar
+me gusta imaginar
+imagino
+imaginé
+tú imaginas
+imaginaste
+imagina
+imaginó
+imaginamos
+nosotros imaginamos
+imaginan
+ellos imaginaron
+importar
+tengo que importar
+yo importo
+importe
+tú importas
+importa
+ella importó
+importamos
+nosotros importamos
+ellos importan
+ellos importaron
+inclinar
+puedo inclinar
+inclino
+yo incliné
+inclinas
+inclina
+ella inclinó
+nosotros inclinamos|2
+inclinan
+ellos inclinaron
+intentar
+tengo que intentar
+intento
+intenté
+intentas
+intentaste
+intenta
+intentó
+intentamos|2
+intentan
+intentaron
+inventar
+puedo inventar
+invento
+inventé
+tú inventas
+tú inventaste
+inventa
+inventó
+nosotros inventamos|2
+ellos inventan
+inventaron
+invitar
+me gusta invitar
+invito
+yo invité
+invitas
+invitaste
+invita
+invitó
+invitamos|2
+invitan
+invitaron
+ir
+puedo ir
+voy
+fui|2
+tú vas
+fuiste|2
+va
+fue|2
+vamos
+nosotros fuimos
+van
+ellos fueron|2
+jugar
+puedo jugar
+yo juego
+jugué
+juegas
+tú jugaste
+ella juega
+jugó
+nosotros jugamos
+jugamos
+juegan
+jugaron
+juntar
+voy a juntar
+yo junto
+yo junté
+juntas
+junta
+ella juntó
+juntamos|2
+juntan
+ellos juntaron
+jurar
+voy a jurar
+juro
+juré
+tú juras
+tú juraste
+jura
+juró
+juramos|2
+juran
+juraron
+lanzar
+puedo lanzar
+yo lanzo
+lancé
+tú lanzas
+ella lanza
+ella lanzó
+lanzamos|2
+ellos lanzan
+lanzaron
+lavar
+puedo lavar
+lavo
+yo lavé
+lavas
+lava
+ella lavó
+nosotros lavamos
+lavamos
+lavan
+lavaron
+leer
+tengo que leer
+yo leo
+yo leí
+tú lees
+leíste
+lee
+leyó
+leemos
+leímos
+leen
+ellos leyeron
+levantar
+voy a levantar
+yo levanto
+levanté
+tú levantas
+levantaste
+levanta
+levantó
+nosotros levantamos
+levantamos
+ellos levantan
+levantaron
+limpiar
+puedo limpiar
+limpio
+yo limpié
+limpias
+limpiaste
+limpia
+limpió
+limpiamos
+nosotros limpiamos
+limpian
+limpiaron
+llamar
+puedo llamar
+yo llamo
+llamé
+llamas
+llamaste
+ella llama
+llamó
+llamamos|2
+llaman
+llamaron
+llegar
+me gusta llegar
+yo llego
+yo llegué
+llegas
+tú llegaste
+ella llega
+llegó
+llegamos|2
+llegan
+llegaron
+llenar
+me gusta llenar
+yo lleno
+llené
+llenas
+llena
+llenó
+llenamos
+nosotros llenamos
+llenan
+llenaron
+llevar
+tengo que llevar
+llevo
+llevé
+tú llevas
+tú llevaste
+lleva
+ella llevó
+llevamos
+nosotros llevamos
+llevan
+llevaron
+llorar
+puedo llorar
+yo lloro
+lloré
+tú lloras
+lloraste
+ella llora
+lloró
+lloramos|2
+lloran
+lloraron
+llover
+me gusta llover
+llueve
+llovió
+llueven
+ellos llovieron
+lograr
+me gusta lograr
+logro
+logré
+logras
+tú lograste
+logra
+ella logró
+nosotros logramos
+logramos
+ellos logran
+lograron
+mandar
+voy a mandar
+mando
+mandé
+mandas
+mandaste
+manda
+mandó
+mandamos
+nosotros mandamos
+mandan
+ellos mandaron
+mantener
+me gusta mantener
+yo mantengo
+mantuve
+mantienes
+mantuviste
+mantiene
+mantuvo
+nosotros mantenemos
+mantuvimos
+ellos mantienen
+mantuvieron
+marcar
+quiero marcar
+marco
+marqué
+tú marcas
+marca
+marcó
+marcamos|2
+marcan
+marcaron
+matar
+me gusta matar
+yo mato
+maté
+tú matas
+mataste
+mata
+ella mató
+matamos|2
+ellos matan
+mataron
+medir
+me gusta medir
+mido
+yo medí
+mides
+ella mide
+midió
+medimos
+nosotros medimos
+miden
+midieron
+mentir
+quiero mentir
+yo miento
+mentí
+tú mientes
+mentiste
+miente
+mintió
+nosotros mentimos|2
+mienten
+ellos mintieron
+merecer
+tengo que merecer
+yo merezco
+yo merecí
+mereces
+merece
+ella mereció
+merecemos
+merecen
+merecieron
+meter
+puedo meter
+meto
+metí
+metes
+tú metiste
+mete
+metió
+metemos
+metimos
+meten
+ellos metieron
+mezclar
+puedo mezclar
+mezclo
+yo mezclé
+mezclas
+ella mezcla
+ella mezcló
+mezclamos|2
+mezclan
+ellos mezclaron
+mirar
+voy a mirar
+yo miro
+miré
+tú miras
+miraste
+mira
+miró
+miramos|2
+ellos miran
+miraron
+mojar
+me gusta mojar
+mojo
+mojé
+moja
+ella mojó
+mojamos|2
+mojan
+mojaron
+montar
+puedo montar
+monto
+monté
+tú montas
+monta
+ella montó
+montamos|2
+montan
+montaron
+morir
+quiero morir
+yo muero
+yo morí
+tú mueres
+moriste
+ella muere
+ella murió
+morimos|2
+ellos mueren
+ellos murieron
+mostrar
+tengo que mostrar
+muestro
+yo mostré
+muestras
+mostraste
+muestra
+ella mostró
+mostramos
+nosotros mostramos
+ellos muestran
+ellos mostraron
+mover
+me gusta mover
+muevo
+yo moví
+tú mueves
+tú moviste
+mueve
+ella movió
+nosotros movemos
+nosotros movimos
+mueven
+movieron
+nacer
+me gusta nacer
+nací
+tú naces
+naciste
+ella nace
+nació
+nacemos
+nacimos
+ellos nacen
+nacieron
+nadar
+voy a nadar
+yo nado
+yo nadé
+nadas
+nada
+ella nadó
+nadamos|2
+nadan
+nadaron
+navegar
+tengo que navegar
+navego
+navegue
+navegas
+navega
+navegó
+navegamos|2
+navegan
+navegaron
+necesitar
+quiero necesitar
+necesito
+necesité
+tú necesitas
+necesita
+ella necesitó
+nosotros necesitamos|2
+necesitan
+ellos necesitaron
+negar
+tengo que negar
+niego
+negué
+tú niegas
+negaste
+niega
+negó
+negamos|2
+niegan
+negaron
+nombrar
+me gusta nombrar
+nombro
+nombré
+tú nombras
+nombraste
+nombra
+nombró
+nombramos|2
+nombran
+nombraron
+ocupar
+quiero ocupar
+ocupo
+ocupé
+ocupas
+ocupa
+ocupó
+ocupamos|2
+ocupan
+ellos ocuparon
+ocurrir
+voy a ocurrir
+ella ocurre
+ocurrió
+ellos ocurren
+ocurrieron
+odiar
+puedo odiar
+odio
+odié
+tú odias
+odia
+ella odió
+odiamos
+nosotros odiamos
+odian
+ofrecer
+quiero ofrecer
+ofrezco
+ofrecí
+ofreces
+ofreciste
+ofrece
+ella ofreció
+ofrecemos
+ofrecimos
+ofrecen
+ofrecieron
+oír
+tengo que oír
+yo oigo
+oí
+oyes
+oíste
+oye
+oyó
+nosotros oímos
+oímos
+ellos oyen
+oyeron
+oler
+quiero oler
+yo huelo
+yo olí
+tú hueles
+ella huele
+ella olió
+olemos
+huelen
+olvidar
+tengo que olvidar
+olvido
+olvidé
+olvidas
+olvidaste
+olvida
+ella olvidó
+olvidamos|2
+olvidan
+ellos olvidaron
+opinar
+tengo que opinar
+opino
+opine
+opinas
+opina
+opinó
+opinamos|2
+ellos opinan
+opinaron
+ordenar
+quiero ordenar
+yo ordeno
+ordené
+ordenas
+ordenaste
+ordena
+ordenó
+nosotros ordenamos
+ordenamos
+ellos ordenan
+ordenaron
+oxidar
+puedo oxidar
+yo oxido
+yo oxide
+oxida
+ella oxido
+oxidan
+pagar
+tengo que pagar
+pago
+yo pagué
+pagas
+pagaste
+paga
+pagó
+pagamos|2
+pagan
+pagaron
+parar
+quiero parar
+paro
+paré
+tú paras
+paraste
+para
+ella paró
+paramos|2
+paran
+ellos pararon
+parecer
+puedo parecer
+yo parezco
+parecí
+pareces
+ella parece
+pareció
+nosotros parecemos
+ellos parecen
+parecieron
+parpadear
+quiero parpadear
+yo parpadeo
+parpadea
+parpadeó
+partir
+puedo partir
+yo parto
+partí
+tú partes
+ella parte
+partió
+nosotros partimos
+partimos
+ellos parten
+ellos partieron
+pasar
+me gusta pasar
+paso
+yo pasé
+pasas
+tú pasaste
+pasa
+pasó
+pasamos
+nosotros pasamos
+pasan
+pasaron
+pasear
+puedo pasear
+yo paseo
+paseé
+paseas
+ella pasea
+ella paseó
+paseamos|2
+pasean
+ellos pasearon
+pastar
+puedo pastar
+pasto|2
+paste
+tú pastas
+pasta
+pastan
+pedir
+tengo que pedir
+pido
+pedí
+pides
+pediste
+pide
+ella pidió
+pedimos|2
+piden
+pidieron
+pegar
+quiero pegar
+pego
+pegué
+pegas
+pegaste
+pega
+pegó
+nosotros pegamos
+pegamos
+pegan
+pegaron
+pelar
+voy a pelar
+pelo
+yo pelé
+pelas
+pela
+ella peló
+nosotros pelamos
+pelamos
+pelan
+pelear
+tengo que pelear
+peleo
+peleé
+tú peleas
+tú peleaste
+pelea
+peleó
+peleamos|2
+ellos pelean
+pelearon
+pensar
+voy a pensar
+pienso
+pensé
+tú piensas
+tú pensaste
+piensa
+ella pensó
+pensamos|2
+piensan
+pensaron
+perder
+voy a perder
+pierdo
+perdí
+tú pierdes
+perdiste
+ella pierde
+ella perdió
+nosotros perdemos
+perdimos
+ellos pierden
+perdieron
+perdonar
+voy a perdonar
+yo perdono
+perdoné
+tú perdonas
+tú perdonaste
+ella perdona
+perdonó
+perdonamos|2
+perdonan
+perdonaron
+permitir
+voy a permitir
+permito
+yo permití
+permites
+ella permite
+permitió
+permitimos|2
+ellos permiten
+permitieron
+pesar
+puedo pesar
+yo peso
+pese
+pesas
+ella pesa
+pesó
+ellos pesan
+pesaron
+pescar
+tengo que pescar
+pesco
+tú pescas
+pesca
+pescó
+nosotros pescamos|2
+ellos pescan
+ellos pescaron
+picar
+puedo picar
+pico
+piqué
+picas
+pica
+picó
+picamos|2
+ellos pican
+picaron
+pintar
+quiero pintar
+pinto
+yo pinté
+tú pintas
+ella pinta
+pintó
+pintamos|2
+pintan
+ellos pintaron
+pisar
+quiero pisar
+piso
+pisé
+pisas
+pisa
+pisó
+pisamos
+nosotros pisamos
+ellos pisan
+ellos pisaron
+pitar
+puedo pitar
+pito
+pitas
+pita
+ella pitó
+ellos pitan
+pitaron
+plantar
+puedo plantar
+planto
+planté
+plantas
+ella planta
+ella plantó
+plantamos
+nosotros plantamos
+plantan
+plantaron
+poder
+quiero poder
+puedo
+yo pude
+puedes
+tú pudiste
+ella puede
+ella pudo
+nosotros podemos
+pudimos
+ellos pueden
+ellos pudieron
+poner
+puedo poner
+yo pongo
+puse
+tú pones
+pusiste
+ella pone
+puso
+ponemos
+nosotros pusimos
+ponen
+pusieron
+practicar
+puedo practicar
+practico
+practiqué
+practicas
+tú practicaste
+ella practica
+practicó
+practicamos|2
+ellos practican
+practicaron
+preferir
+quiero preferir
+yo prefiero
+preferí
+tú prefieres
+prefiere
+prefirió
+preferimos|2
+prefieren
+ellos prefirieron
+preguntar
+quiero preguntar
+yo pregunto
+pregunté
+preguntas
+preguntaste
+pregunta
+preguntó
+nosotros preguntamos|2
+ellos preguntan
+preguntaron
+preocupar
+me gusta preocupar
+preocupo
+preocupé
+tú preocupas
+preocupa
+preocupó
+preocupamos
+nosotros preocupamos
+preocupan
+preocuparon
+preparar
+quiero preparar
+yo preparo
+preparé
+tú preparas
+preparaste
+ella prepara
+preparó
+preparamos|2
+ellos preparan
+ellos prepararon
+prestar
+voy a prestar
+presto
+yo presté
+prestas
+prestaste
+presta
+prestó
+prestamos
+nosotros prestamos
+prestan
+prestaron
+probar
+tengo que probar
+pruebo
+yo probé
+pruebas
+tú probaste
+prueba
+probó
+probamos
+nosotros probamos
+prueban
+ellos probaron
+prohibir
+me gusta prohibir
+prohibo
+prohibe
+prohibió
+prohiben
+prohibieron
+prometer
+voy a prometer
+prometo
+prometí
+prometes
+prometiste
+promete
+prometió
+nosotros prometemos
+prometimos
+ellos prometen
+prometieron
+proteger
+tengo que proteger
+protejo
+proteges
+protege
+ella protegió
+nosotros protegemos
+protegen
+protegieron
+protestar
+voy a protestar
+yo protesto
+yo protesté
+tú protestas
+ella protesta
+ella protestó
+protestan
+protestaron
+provocar
+me gusta provocar
+provoco
+yo provoqué
+provocas
+provoca
+ella provocó
+provocamos
+nosotros provocamos
+provocan
+provocaron
+pulsar
+tengo que pulsar
+pulso
+yo pulse
+pulsa
+pulsó
+nosotros pulsamos
+pulsamos
+quedar
+tengo que quedar
+yo quedo
+quedé
+quedas
+quedaste
+queda
+quedó
+quedamos|2
+quedan
+ellos quedaron
+quejar
+quiero quejar
+quejo
+quejé
+quejas
+queja
+ella quejó
+quejamos|2
+quejan
+quejaron
+quemar
+tengo que quemar
+yo quemo
+yo quemé
+quemas
+quema
+quemó
+quemamos|2
+ellos queman
+quemaron
+querer
+me gusta querer
+quiero
+quise
+tú quieres
+quisiste
+quiere
+quiso
+queremos
+nosotros quisimos
+quieren
+ellos quisieron
+quitar
+puedo quitar
+yo quito
+yo quité
+quitas
+quitaste
+ella quita
+ella quitó
+quitamos|2
+quitan
+ellos quitaron
+rebuscar
+voy a rebuscar
+rebusco
+rebusca
+ella rebusco
+recoger
+quiero recoger
+recojo
+recogí
+tú recoges
+recogiste
+recoge
+recogió
+recogemos
+recogimos
+ellos recogen
+recogieron
+reconocer
+quiero reconocer
+reconozco
+reconocí
+reconoces
+reconoce
+ella reconoció
+reconocemos
+reconocimos
+ellos reconocen
+reconocieron
+reconstruir
+voy a reconstruir
+reconstruyó
+ella reconstruye
+ella reconstruyó
+reconstruyen
+reconstruyeron
+recordar
+puedo recordar
+yo recuerdo
+recordé
+recuerdas
+recordaste
+recuerda
+recordó
+recordamos|2
+recuerdan
+recordaron
+recuperar
+quiero recuperar
+recupero
+yo recuperé
+recuperas
+recuperaste
+ella recupera
+recuperó
+recuperamos|2
+ellos recuperan
+recuperaron
+regalar
+tengo que regalar
+yo regalo
+yo regalé
+regalas
+regalaste
+regala
+regaló
+regalamos
+nosotros regalamos
+regalan
+regalaron
+regar
+me gusta regar
+riego
+riegas
+riega
+regó
+regamos|2
+riegan
+reír
+tengo que reír
+río
+yo reí
+tú ríes
+ríe
+rio
+nosotros reímos
+reímos
+ellos ríen
+rieron
+remendar
+voy a remendar
+remiendo
+remover
+quiero remover
+remueve
+removió
+nosotros removemos
+ellos remueven
+ellos removieron
+reparar
+me gusta reparar
+reparo
+yo reparé
+ella repara
+ella reparó
+reparamos|2
+ellos reparan
+repararon
+repartir
+puedo repartir
+reparto
+repartí
+ella reparte
+ella repartió
+repartimos
+nosotros repartimos
+reparten
+repartieron
+repasar
+quiero repasar
+yo repaso
+ella repasa
+ella repasó
+repasamos|2
+ellos repasaron
+repetir
+voy a repetir
+repito
+repetí
+repites
+ella repite
+repitió
+repetimos|2
+repiten
+repitieron
+respetar
+me gusta respetar
+respeto
+yo respeté
+tú respetas
+respeta
+ella respetó
+respetamos|2
+respetan
+ellos respetaron
+respirar
+me gusta respirar
+respiro
+respiré
+respiras
+ella respira
+respiró
+nosotros respiramos
+respiramos
+respiran
+ellos respiraron
+responder
+quiero responder
+respondo
+yo respondí
+respondes
+respondiste
+ella responde
+respondió
+nosotros respondemos
+nosotros respondimos
+responden
+ellos respondieron
+robar
+puedo robar
+robo
+yo robé
+robas
+robaste
+ella roba
+robó
+robamos|2
+roban
+robaron
+romper
+voy a romper
+yo rompo
+rompí
+rompes
+rompiste
+rompe
+ella rompió
+rompemos
+rompimos
+ellos rompen
+rompieron
+saber
+me gusta saber
+sé
+yo supe
+sabes
+tú supiste
+sabe
+ella supo
+nosotros sabemos
+supimos
+saben
+supieron
+sacar
+voy a sacar
+saco
+saqué
+sacas
+tú sacaste
+saca
+ella sacó
+sacamos|2
+sacan
+sacaron
+saldar
+puedo saldar
+saldo
+salda
+saldó
+salir
+voy a salir
+salgo
+salí
+sales
+saliste
+ella sale
+salió
+salimos|2
+ellos salen
+salieron
+saltar
+quiero saltar
+salto
+salté
+saltas
+salta
+saltó
+nosotros saltamos
+saltamos
+saltan
+saltaron
+saludar
+tengo que saludar
+saludo
+saludé
+saludas
+ella saluda
+saludó
+saludamos|2
+saludan
+saludaron
+salvar
+voy a salvar
+yo salvo
+salvé
+tú salvas
+tú salvaste
+salva
+ella salvó
+salvamos
+nosotros salvamos
+salvan
+salvaron
+secar
+voy a secar
+yo seco
+yo sequé
+secas
+seca
+ella secó
+secamos
+nosotros secamos
+ellos secan
+secaron
+secuestrar
+puedo secuestrar
+yo secuestro
+secuestra
+secuestró
+ellos secuestran
+ellos secuestraron
+seguir
+me gusta seguir
+sigo
+seguí
+sigues
+seguiste
+ella sigue
+siguió
+seguimos|2
+siguen
+siguieron
+sellar
+me gusta sellar
+sello
+selle
+ella sella
+selló
+nosotros sellamos|2
+sellan
+sellaron
+sembrar
+me gusta sembrar
+sembré
+siembras
+siembra
+sembró
+nosotros sembramos
+sembramos
+siembran
+sembraron
+señalar
+voy a señalar
+señalo
+señalé
+señalas
+señala
+señaló
+señalamos|2
+señalan
+ellos señalaron
+sentar
+voy a sentar
+siento|2
+senté
+sientas
+sentaste
+sienta
+ella sentó
+sentamos|2
+sientan
+ellos sentaron
+sentir
+quiero sentir
+sentí
+tú sientes
+tú sentiste
+siente
+sintió
+sentimos|2
+sienten
+ellos sintieron
+separar
+tengo que separar
+separo
+separé
+separas
+separa
+ella separó
+separamos
+nosotros separamos
+ellos separan
+separaron
+ser
+quiero ser
+yo soy
+eres
+ella es
+nosotros somos
+fuimos
+son
+serrar
+voy a serrar
+tú sierras
+sierra
+servir
+voy a servir
+yo sirvo
+serví
+tú sirves
+sirve
+sirvió
+nosotros servimos
+servimos
+sirven
+sirvieron
+significar
+puedo significar
+significo
+signifique
+tú significas
+significa
+ella significó
+significan
+significaron
+sobrar
+quiero sobrar
+sobro
+sobre
+sobras
+sobra
+sobró
+sobran
+sobraron
+soler
+voy a soler
+yo suelo
+sueles
+ella suele
+solemos
+ellos suelen
+soltar
+me gusta soltar
+suelto
+yo solté
+tú sueltas
+suelta
+ella soltó
+soltamos
+nosotros soltamos
+sueltan
+soltaron
+sonar
+tengo que sonar
+sueno
+suenas
+ella suena
+ella sonó
+sonamos|2
+suenan
+sonaron
+soñar
+puedo soñar
+sueño
+yo soñé
+tú sueñas
+soñaste
+sueña
+ella soñó
+nosotros soñamos
+soñamos
+sueñan
+soñaron
+sonreír
+me gusta sonreír
+yo sonrío
+sonreí
+sonríes
+sonríe
+sonrío
+ellos sonríen
+ellos sonrieron
+soplar
+voy a soplar
+soplo
+sople
+sopla
+sopló
+soplan
+ellos soplaron
+soportar
+tengo que soportar
+soporto
+soporte
+tú soportas
+ella soporta
+ella soportó
+nosotros soportamos|2
+ellos soportan
+soportaron
+subir
+puedo subir
+yo subo
+subí
+tú subes
+subiste
+sube
+ella subió
+subimos|2
+suben
+ellos subieron
+sufrir
+voy a sufrir
+yo sufro
+sufrí
+sufres
+sufriste
+ella sufre
+ella sufrió
+sufrimos|2
+sufren
+sufrieron
+sujetar
+quiero sujetar
+sujeto
+yo sujeté
+tú sujetas
+sujeta
+ella sujetó
+nosotros sujetamos|2
+sujetan
+sujetaron
+sumar
+tengo que sumar
+sumo
+yo sume
+sumas
+ella suma
+ella sumó
+sumamos|2
+suman
+sumaron
+tallar
+puedo tallar
+yo tallo
+yo talle
+tallas
+talla
+tallo
+tapar
+voy a tapar
+yo tapo
+yo tapé
+tapas
+tapa
+ella tapó
+nosotros tapamos|2
+ellos tapan
+taparon
+tararear
+me gusta tararear
+tardar
+quiero tardar
+yo tardo
+tardé
+tardas
+tardaste
+tarda
+tardó
+tardamos|2
+tardan
+tardaron
+tejer
+me gusta tejer
+tejo
+teje
+tejió
+tejemos
+ellos tejen
+tejieron
+temblar
+me gusta temblar
+yo tiemblo
+temblé
+tiemblas
+ella tiembla
+tembló
+temblamos|2
+tiemblan
+temblaron
+tender
+me gusta tender
+tiendo
+tendí
+tiendes
+tiende
+ella tendió
+tendemos
+tendimos
+tienden
+tendieron
+tener
+tengo que tener
+yo tengo|2
+yo tuve
+tienes
+tú tuviste
+ella tiene
+ella tuvo
+tenemos
+nosotros tuvimos
+tienen
+tuvieron
+terminar
+voy a terminar
+termino
+terminé
+terminas
+terminaste
+termina
+terminó
+nosotros terminamos|2
+terminan
+terminaron
+tirar
+tengo que tirar
+tiro
+yo tiré
+tú tiras
+tú tiraste
+tira
+ella tiró
+nosotros tiramos|2
+tiran
+ellos tiraron
+tocar
+quiero tocar
+toco
+yo toqué
+tú tocas
+tocaste
+toca
+tocó
+nosotros tocamos
+tocamos
+ellos tocan
+tocaron
+tomar
+voy a tomar
+tomo
+tomé
+tú tomas
+tomaste
+ella toma
+tomó
+tomamos|2
+ellos toman
+tomaron
+torcer
+tengo que torcer
+torcí
+tuerce
+torció
+tuercen
+torcieron
+toser
+quiero toser
+yo toso
+tú toses
+tose
+tosió
+tosen
+trabajar
+quiero trabajar
+yo trabajo
+trabajé
+trabajas
+trabajaste
+trabaja
+trabajó
+trabajamos
+nosotros trabajamos
+trabajan
+trabajaron
+traer
+quiero traer
+traigo
+yo traje
+tú traes
+tú trajiste
+trae
+trajo
+traemos
+trajimos
+traen
+trajeron
+tratar
+voy a tratar
+trato
+yo traté
+tú tratas
+trataste
+trata
+ella trató
+tratamos|2
+ellos tratan
+ellos trataron
+trenzar
+me gusta trenzar
+tú trenzas
+trenza
+ellos trenzan
+tropezar
+me gusta tropezar
+yo tropiezo
+yo tropecé
+tropieza
+ella tropezó
+tropezamos|2
+tropiezan
+tropezaron
+usar
+voy a usar
+uso
+yo usé
+usas
+tú usaste
+ella usa
+ella usó
+nosotros usamos|2
+usan
+ellos usaron
+vaciar
+quiero vaciar
+yo vacío
+vacié
+vacías
+ella vacía
+vació
+vacían
+vaciaron
+vacilar
+quiero vacilar
+vacilo
+yo vacilé
+vacila
+ella vaciló
+vacilan
+vacilaron
+valer
+voy a valer
+valgo
+yo valí
+tú vales
+vale|4
+valió
+valemos
+ellos valen
+valieron
+velar
+puedo velar
+velo
+vele
+tú velas
+vela
+veló
+velamos|2
+ellos velan
+velaron
+vender
+voy a vender
+vendo
+yo vendí
+vendes
+vendiste
+vende
+vendió
+vendemos
+vendimos
+venden
+vendieron
+venir
+quiero venir
+yo vengo
+yo vine
+vienes
+viniste
+ella viene
+vino
+nosotros venimos
+vinimos
+ellos vienen
+ellos vinieron
+ver
+voy a ver
+veo
+vi
+tú ves
+viste|2
+ella ve
+vio
+nosotros vemos
+nosotros vimos
+ellos ven
+vieron
+vestir
+tengo que vestir
+visto
+vestí
+vistes
+ella vistió
+nosotros vestimos|2
+visten
+vistieron
+viajar
+puedo viajar
+viajo
+viajé
+viajas
+viajaste
+viaja
+ella viajó
+viajamos
+nosotros viajamos
+viajan
+ellos viajaron
+vigilar
+puedo vigilar
+vigilo
+yo vigile
+vigila
+ella vigilo
+vigilan
+visitar
+voy a visitar
+yo visito
+yo visité
+visitas
+visitaste
+visita
+visitó
+visitamos|2
+visitan
+visitaron
+vivir
+puedo vivir
+vivo
+viví
+tú vives
+viviste
+vive
+vivió
+nosotros vivimos
+vivimos
+viven
+ellos vivieron
+volar
+quiero volar
+yo vuelo
+volé
+vuelas
+tú volaste
+vuela
+voló
+volamos|2
+ellos vuelan
+volaron
+volver
+voy a volver
+vuelvo
+volví
+vuelves
+volviste
+vuelve
+volvió
+volvemos
+volvimos
+ellos vuelven
+volvieron
+está abierto
+es abierta
+estoy aburrido
+estoy aburrida
+es agudo
+es aguda
+es alguno
+es muy alguna
+eres algún
+es muy alto
+estoy alta
+está amable
+estoy amarillo
+eres amarilla
+es anterior
+eres antiguo
+está antigua
+eres aquel
+está aquella
+es muy aquellos
+eres aquellas
+es muy atascado
+es muy atascada
+eres automático
+eres automática
+eres azul
+eres bajo
+está baja
+es barato
+es muy barata
+está bastante
+está blando
+es blanda
+eres blanco
+estoy blanca
+eres bonito
+eres bonita
+es bueno
+es buena
+es muy buen
+estoy cada
+eres caliente
+eres callado
+estoy callada
+es cansado
+está cansada
+eres casado
+está casada
+es muy cercano
+es muy cercana
+es muy cerrado
+está cerrada
+está ciego
+está ciega
+estoy cierto
+es cierta
+está claro
+eres clara
+estoy cojo
+estoy coja
+es completo
+es completa
+eres común
+es contenta
+eres corto
+es corta
+es muy creíble
+está culpable
+es muy delgado
+está delgada
+es muy desconocido
+está desconocida
+estoy desnudo
+es muy desnuda
+es muy desvelado
+eres desvelada
+está diferente
+estoy difícil
+estoy distinto
+está distinta
+eres distraído
+es muy distraída
+es muy doble
+eres dulce
+estoy duro
+estoy dura
+eres educado
+es educada
+es muy empinado
+es muy empinada
+eres enamorado
+es muy enamorada
+está enfadado
+está enfadada
+está enfermo
+es enferma
+estoy entero
+eres entera
+es muy entornada
+eres ese
+estoy esa
+es muy eso
+eres esa
+eres español
+eres estrecho
+eres estrecha
+está exacto
+está exacta
+estoy extraño
+eres extraña
+es muy falso
+eres falsa
+estoy famoso
+está famosa
+eres favorito
+es muy favorita
+es feliz
+es feo
+es fea
+está fino
+es muy fina
+está flojo
+estoy floja
+estoy fresco
+es fresca
+está frío
+es muy fría
+eres fuerte
+está gordo
+está gorda
+es gracioso
+es muy graciosa
+estoy grande
+está gran
+está gris
+estoy harto
+está harta
+eres hondo
+es honda
+está horrible
+está hueco
+es hueca
+eres húmedo
+es húmeda
+está impaciente
+está ofendido
+es ofendida
+es muy perezoso
+es perezosa
+es muy práctico
+está práctica
+estoy quisquilloso
+estoy quisquillosa
+estoy ronco
+está ronca
+es muy igual
+es muy importante
+es invisible
+estoy izquierdo
+es izquierda
+es muy derecho
+eres derecha
+está joven
+es muy junto
+es junta
+está justo
+está justa
+estoy largo
+está larga
+es muy lejano
+es lejana
+estoy lento
+es muy lenta
+eres libre
+es muy ligero
+eres ligera
+es limpio
+está limpia
+está listo
+es lista
+eres lleno
+estoy llena
+es llano
+estoy llana
+eres plano
+eres plana
+es loco
+es loca
+estoy malo
+es muy mala
+es muy mal
+estoy marrón
+eres mayor
+estoy medio
+es muy media
+es muy mejor
+es muy menor
+está mismo
+está misma
+eres mojado
+estoy mojada
+está mucho
+eres mucha
+eres mudo
+está muda
+está mío
+está mía
+está mínimo
+estoy mínima
+estoy negro
+es negra
+estoy nervioso
+es nerviosa
+eres ninguno
+está ninguna
+estoy ningún
+eres nuevo
+es muy nueva
+es muy oscuro
+eres oscura
+eres otro
+eres otra
+es muy peligroso
+eres peligrosa
+es peor
+estoy pequeño
+eres pequeña
+eres perdido
+estoy perdida
+es muy perfecto
+eres perfecta
+es muy pesado
+está pesada
+es muy pobre
+es muy poco
+eres poca
+estoy polaco
+es polaca
+eres posible
+estoy preocupado
+estoy preocupada
+está primero
+es primera
+es muy primer
+es próximo
+está próxima
+eres profundo
+estoy profunda
+es muy propio
+está propia
+es muy quieto
+es quieta
+es muy raro
+está rara
+estoy real
+eres recto
+es recta
+estoy redondo
+eres redonda
+estoy rico
+es muy rica
+está rojo
+estoy roja
+es muy roto
+es muy rota
+estoy rápido
+estoy rápida
+está salado
+está salada
+estoy seco
+es seca
+está segundo
+está segunda
+es seguro
+eres segura
+es muy siguiente
+es muy simpático
+es muy simpática
+está sincero
+estoy sincera
+estoy solo
+eres sola
+está sonámbulo
+está sonámbula
+estoy sordo
+eres sorda
+estoy suave
+está subterráneo
+es muy subterránea
+es muy sucio
+es muy sucia
+está suelto
+eres suelta
+estoy suyo
+es suya
+es muy tal
+es muy tanto
+eres tanta
+es tercero
+eres tercera
+eres terco
+eres terca
+estoy todo
+es muy toda
+eres torcido
+es torcida
+está tranquilo
+eres tranquila
+es muy tuyo
+está tuya
+estoy único
+está única
+está último
+está última
+está vacío
+es vacía
+es muy vago
+eres vaga
+estoy valiente
+está verdadero
+es verdadera
+estoy verde
+estoy viejo
+está vieja
+es vivo
+está viva
+estoy vario
+está varia
+está nuestro
+está nuestra
+es muy vuestro
+estoy vuestra
+está ocupado
+eres ocupada
+es quemado
+estoy quemada
+eres enorme
+está fácil
+está gratis
+está temporal
+hola cariño
+tienes hambre|12
+las rosas huelen mejor por la mañana
+ven siéntate un poco
+entra que refresca
+todavía despierta la casa
+la mía también
+hoy el pan está muy bueno
+es la receta de mi abuela
+a las seis
+el pan no espera
+no entiendo nada|11
+pan caliente recién hecho
+ya has desayunado
+pronto enciendo el horno
+hoy ya no queda pan
+qué bien huele verdad
+quieres trabajar en el campo
+entonces planta algo antes de la noche
+mañana será otro día
+las vacas te saludan
+hoy la tierra está seca
+las vacas ya duermen
+habla bajito|3
+quieres un vaso de leche
+el campo está vacío
+aquí tienes la azada y unas semillas
+las plantas tienen sed
+toma la regadera
+reparto cartas en blanco
+nadie sabe a quién escribir
+con una palabra debajo son postales
+qué bonito|4
+yo no recuerdo la última carta
+hoy tampoco hay cartas para ti
+cuidado tengo mucha prisa
+a esta hora solo reparten los búhos
+tienes una foto nueva
+en la escuela enseñamos con dibujos
+buena idea
+una foto una palabra
+trece rayas
+no preguntes
+hoy la clase es en la calle
+de noche pienso mejor
+cuántas palabras sabes ya
+despacio se aprende mejor
+una casa empieza con una palabra
+mesas sillas camas
+mira el catálogo
+esa puerta cruje
+mañana la arreglo
+la madera también habla sabes
+cómo va tu casa
+baja la voz
+la madera duerme
+sin herramientas no hay casa
+toma el hacha
+y para la cueva el pico
+el mar está tranquilo hoy
+demasiado tranquilo
+al final del muelle
+en el río hay truchas
+pero la luz se enciende sola
+huele a lluvia
+hoy el mar no dice nada
+buen día para pescar
+de noche el mar habla más
+sabes pescar
+toma la caña
+buenos días buenos días eso decía ella
+yo solo repito
+buenos días buenos días
+buenas tardes buenas tardes
+buenas noches buenas noches
+oyes a alguien cantar
+yo no he dicho nada
+buenas tardes buenas tardes eso decía ella
+buenas noches buenas noches eso decía ella
+una palabra olvidada no desaparece
+se esconde
+en una foto en una canción
+o en una campana
+por eso duermo mal
+te esperaba un poco antes
+esta noche habrá viento
+una vela encendida ve más que dos ojos
+tú también duermes mal
+todos dicen que robé las palabras
+tú también
+por fin alguien con cabeza
+porque la cuerda no está rota
+mírala bien
+yo no estoy aquí
+cuenta los pasos no las palabras
+todos miran mi cola
+de noche nadie me mira
+qué alivio
+fresco fresco
+compras o vendes
+naranjas dulces muy dulces
+hoy tengo buenos precios
+buscas algo
+el puesto está cerrado
+la boca no
+por fin estáis aquí
+sentaos la comida está lista
+soy la tía rosa|2
+una tía muy lejana sí pero tía|2
+y quién viene contigo
+por fin estás aquí
+la comida está lista
+siempre pongo un plato de más
+no sé por qué|5
+ay el viaje ha sido largo verdad
+para nadie
+las manos lo ponen solas
+come come
+espera que te pongo el nombre
+así cada cual sabe su sitio
+este bolígrafo
+siempre me pasa
+prueba tú anda
+qué letra tan bonita
+y mira
+se queda quieta
+toma este cuaderno
+yo tengo tres y están todos como nuevos
+y mi vieja cámara
+y sigue ahí
+guárdala bien
+y apunta todo lo que veas por favor
+construye planta pesca baja a la cueva
+era precioso
+bueno ya lo verás
+lo hago con harina y agua
+por la mañana está caliente
+aquella noche hice uno para alguien|2
+para quién|2
+hay una luna pequeña en la esquina
+el pan|3
+es blanca y viene de la vaca
+yo estaba enferma|2
+todos hablaban de una medicina|2
+la misma luna y la misma pintura azul
+la leche|2
+falta una página|2
+la carta|2
+tiene muchas páginas y lo lees
+la campana sonó doce veces|2
+en mi cuaderno hay trece rayas|2
+debajo de la pintura hay otra luna
+el libro
+es pequeña y de metal
+abre la puerta
+cerré el taller y corrí al puerto|2
+por qué corrí|2
+la a es igual que en correos
+la llave
+antes nadaba en el mar
+ahora está en el plato
+vi una luz en el agua|2
+después nada|2
+la luna está encima de unas olas
+el pescado
+huele bien y crece en el jardín
+cada noche pongo un plato de más|2
+detrás del letrero hay una huella azul
+la flor|2
+es de cristal|2
+la abres y entra el aire
+aquí vivía alguien|2
+cantaba mientras pintaba|2
+alguien escribió una letra en el cristal
+la ventana|2
+tiene una llama pequeña
+la enciendo por la noche
+encendimos muchas y esperamos hasta el alba|2
+la vela|2
+yo no robé las palabras|2
+solo guardé un letrero|2
+la campana
+qué hacéis aquí tan temprano
+y quién pintó los letreros
+tened cuidado
+a veces es mejor no recordar
+otra palabra|2
+y no se borra
+esa palabra la decía mi abuela
+si vuelve pan invito a todos
+pronto podré repartir cartas de verdad
+qué bien se lee desde aquí
+mañana lo enseño en clase
+despacio de una en una
+así se vuelve a leer
+qué alegría|2
+mañana pongo los precios por escrito
+esa palabra es gratis
+otra vez otra vez
+me gusta cómo suena
+buenos días palabra
+estábamos tan tranquilos
+no me gusta|2
+primero una palabra luego las preguntas
+vale vale
+pero yo no he escrito nada eh
+demasiado deprisa
+las palabras también queman
+esa podía esperar
+yo no he sido
+pero me gusta
+bonita sí
+ay cariño
+el tablón|2
+come algo primero
+estoy contento
+sin palabras todos los panes se llaman eso
+me encanta
+llevo demasiado tiempo repartiendo sobres vacíos
+me da alegría y un poco de miedo
+pero un maestro prefiere preguntar
+por fin|12
+sabes lo difícil que es vender sin carteles
+cada palabra hace un ruido distinto
+quiero más
+me pone nervioso
+ve con cuidado
+aquí muchos duermen bien porque no leen
+me gusta más de lo que digo
+mira cuántas|5
+las veo las veo|3
+ese es el problema|3
+ayer había menos|5
+y ayer se estaba mejor|3
+cuál te gusta más|5
+el sitio vacío de la esquina|3
+no muerden sabes|5
+todavía no|3
+esta ya la sé leer|5
+pues léela bajito|3
+antes había de todo|11
+fiestas precios un gato perdido|11
+ahora nadie consigue escribir nada|11
+casi nadie lo pregunta|3
+de todos sí|3
+y los disgustos también|3
+una por noche|3
+así duermo mejor|3
+pero tú puedes escribirla otra vez|3
+entonces sigue buscando|8
+aquí hay sitio de sobra|8
+tendrán sus razones|8
+a queso|8
+eso pregúntaselo a los ratones|8
+y todavía se lee
+frío sí
+pero bueno también
+no siempre
+por la tarde ya no
+cansado el pan
+el cansado soy yo
+vacía sí
+pero no siempre estuvo vacía
+ninguna casa es así
+las casas se quedan así
+pasen y miren
+no hija no
+está o no está
+ahora sí
+silencio por favor
+ahora no|2
+pero vuelvo enseguida
+qué palabra tan paciente
+y tú aún despierto como yo
+por ahora
+nadie es roto para siempre
+se está roto y se arregla
+y hoy además tranquila
+lo es siempre
+tía rosa está regando las rosas|2
+tía rosa está tendiendo la ropa|2
+tía rosa
+paco está amasando el pan|2
+paco está oliendo el pan recién hecho|2
+maría está batiendo la mantequilla|2
+maría está barriendo delante de la lechería|2
+luis está dibujando un pez en la pizarra|2
+luis está leyendo un libro sin letras|2
+pedro está clavando un clavo en la silla|2
+marina está pescando en el muelle|2
+marina está remendando la red|2
+duende está tocando el tambor|2
+duende está bailando solo|2
+maga luz está removiendo la cera|2
+maga luz está encendiendo las velas|2
+maga luz
+el zorro está buscando huellas en el suelo|2
+el zorro se está escondiendo detrás del barril|2
+el zorro
+lola está colocando la fruta|2
+lola está ofreciendo un tomate|2
+hoy por la mañana
+casi todos los días por la mañana
+hoy a mediodía
+casi todos los días a mediodía
+hoy por la tarde
+casi todos los días por la tarde
+hoy al final de la tarde
+has ganado|11
+todo el pueblo lo va a saber|11
+me has ganado con mis propias palabras|11
+esta vez gano yo|11
+casi casi|11
+la revancha cuando quieras|11
+una partida|11
+siempre tengo las letras en el bolsillo|11
+aquí no jugamos por dinero|11
+jugamos por palabras|11
+antes tres palabras de oro|11
+las palabras ya son tuyas|11
+estoy jugando|11
+te sientas con nosotros|11
+seguimos donde lo dejamos|11
+el hambre
+siempre hago la sopa los domingos
+en mi plato no queda nada
+quiero tener la casa llena de gente
+hoy ganas tú mañana gano yo
+come bien y duerme bien
+un año tiene doce meses y muchas sopas
+el año
+me gusta dar no vender
+a las seis voy a abrir la panadería
+el pan está en el horno
+nunca vendo pan de ayer
+cada mañana hago pan nuevo
+sé hacer pan con los ojos cerrados
+quiero dormir pero el horno no duerme
+el pan es rico
+yo no
+es tarde
+solo quedan dos panes
+hoy vendo todo antes de las diez
+el burro es lento pero siempre llega
+pedir ayuda no es malo
+las plantas quieren agua para crecer
+antes cantaba a las vacas
+la vaca es fuerte pero yo más
+las ovejas saben volver solas
+casi gano casi
+una oveja negra trae suerte
+la suerte
+no me gusta perder te aviso
+tía rosa o paco|9
+perdona la demora
+la cuesta era larga
+la demora
+un chisme corre más que yo
+el chisme
+cambié de rumbo por un perro
+el rumbo
+hay que cuidar las cartas como huevos
+con paso firme se llega a todas partes
+mi apodo en la escuela era relámpago
+el apodo
+no puedo omitir ninguna puerta
+es grato recibir una carta de verdad
+hagamos un trato
+tú juegas yo gano
+el trato
+maría o pedro|7
+marina o lola|5
+todo yerro enseña algo
+el yerro
+perdona soy prolijo
+es mi oficio
+todos lo dicen es una falacia
+la falacia
+de tus letras puedo colegir tu plan
+la lluvia no es óbice para la clase
+el óbice
+no cedo ni un ápice
+el ápice
+lo ves
+este juego es mi solaz
+el solaz
+una coma nunca es baladí
+inés o duende|3
+maga luz o el zorro
+primero pensar después cortar
+un error en la madera no se borra
+el error
+hacer una silla no es fácil
+dos árboles nunca dan el mismo banco
+puedo cambiar la mesa no el árbol
+los puentes me dan miedo
+el miedo
+voy a probar otra palabra
+un armario vacío suena distinto
+la idea llega cuando no la buscas
+la idea
+la calma del mar engaña
+la calma
+pescar es mitad paciencia y mitad azar
+el azar
+el pez grande sabe huir
+el olvido llega como la niebla
+el olvido
+es mejor evitar las rocas de noche
+jamás doy la espalda al mar
+las olas tienen su ritmo
+el ritmo
+sin riesgo no hay sardinas
+el riesgo
+el tedio es una casa sin voces
+el tedio
+el silencio es frágil
+lo dices y se rompe
+deja fluir la canción déjala fluir
+el pozo es hondo y repite todo
+yo no soy un enigma
+solo soy bajito
+el enigma
+un gesto pequeño vale una frase
+el gesto
+ánimo ánimo
+tienes buenas letras
+el ánimo
+tengo un recuerdo vago
+azul azul
+no es burla es eco
+la burla
+velar es amar con los ojos abiertos
+nada es tan efímero como una llama
+el fulgor
+he visto un atisbo de su cara
+el atisbo
+la luna sabe menguar sin quejarse
+cada silencio tiene su matiz
+el matiz
+la dicha no hace ruido
+la dicha
+el vínculo
+el viento va a amainar antes del alba
+un indicio no es una prueba
+el indicio
+me miran con recelo desde aquella noche
+el recelo
+dicen que me gusta acechar
+solo paseo
+el desdén duele más que un grito
+el desdén
+hay un pacto tácito
+nadie habla de la campana
+indagar es preguntar con paciencia
+ningún detalle es nimio
+ganarme sería una osadía
+la osadía
+vamos a zanjar esto con letras
+sin duda este tomate es el mejor
+la duda
+una sonrisa debería valer dinero
+mi cara no sabe mentir
+mis precios a veces
+una deuda pequeña pesa mucho
+la deuda
+aunque llueva abro el mercado
+sin ruido un mercado está enfermo
+el ruido
+escribe tu queja y come una naranja
+la queja
+un precio justo hace amigos
+puedes confiar en mí
+casi siempre
+nivel a|2
+las primeras letras
+la mano segura
+nivel b|2
+el buen oído
+la lengua viva
+nivel c|2
+la pluma de maestro
+el guardián de las palabras
+ven cariño
+hoy necesito otras manos en la cocina
+ay sí
+hoy cenamos en el jardín
+pero el sitio de más me pone nerviosa
+nunca las cambio y no sé por qué
+esa no
+esa es más baja
+tú ves lo que yo ya no veo
+las patas son cortas y un poco torcidas
+la hizo alguien que estaba aprendiendo
+está rota por un lado
+el borde está gastado
+alguien bebía aquí todos los días
+una sopa
+primero el agua|3
+después la cebolla|3
+luego las zanahorias|3
+y la sal al final|3
+nada de tomate
+a mí|12
+y qué llevo
+pan eso sí sé hacerlo
+a las siete estoy allí
+en casa de rosa
+hace años que no voy
+no sé por qué dejé de ir
+pero si una silla cojea la arreglo
+rosa sabe que me invitas a mí
+yo recuerdo cosas en las mesas
+pero no prometo quedarme callada
+la sopa está en su punto
+y con la sal al final
+paco corta el pan
+no va ahí
+el primer trozo siempre era para
+no sé|12
+mis manos sí lo saben
+siempre quería el primer trozo
+muy buen tiempo
+ya está|15
+dime una cosa|2
+entonces no es un plato de más
+es un plato para quien venga
+qué palabra más rara
+voy a sacar la silla al jardín
+que la usen las flores
+ayer puse los platos justos
+dormí toda la noche
+bien bien|12
+has sido muy amable
+tú lo crees
+eso es más amable que una mentira
+pero ella espera otra pregunta
+qué raro|12
+rosa no tiene primas
+el silencio también habla sabes
+pedro toca la silla baja
+es mi primera silla
+alguien se rio
+y se sentó en ella todos los domingos
+para que no estuvieras triste
+sí un poco más
+rosa deja de comer
+para quien cenaba aquí los domingos
+yo no digo el nombre
+nadie me lo ha preguntado bien todavía
+lo había olvidado
+lo había guardado
+hay postre
+siempre hay algo dulce cuando nadie quiere hablar
+la sopa es
+no te dije que sin tomate
+pues mira me gusta
+esta sopa tiene más sal que el mar
+bebed agua
+la sopa está rara pero está caliente
+con eso basta
+ahora no es el momento|11
+vuelve más tarde|11
+perdona qué has dicho|11
+eso suena muy bien pero no significa nada|11
+es un poema|11
+la flor debajo de la mesa
+la flor en la silla
+la flor ahí
+la taza debajo de la mesa
+la taza en la silla
+la taza ahí
+la cuchara debajo de la mesa
+la cuchara en la silla
+la cuchara ahí
+el pan debajo de la mesa
+el pan en la silla
+el pan ahí
+para el gato|2
+bueno tú mandas|2
+y dónde se sienta la gente
+eso está bien|2
+mis manos dicen que no|2
+exactamente así|2
+mis manos lo sabían y yo no|2
+no te he entendido|2
+a la izquierda nada de comida
+ahí dibujaba
+y la flor
+la taza y la cuchara al otro lado
+el pan que no tenía prisa
+para paco
+tu madre
+el libro de mi madre
+lo escondí en la harina y olvidé dónde
+la levadura
+la corteza
+nadie habló hasta la última miga
+la miga
+el carpintero paciente
+pedro aprendiz
+mi primer libro del oficio
+lo leía cuando nadie miraba
+una silla coja
+yo hice una
+una silla coja también cuenta una historia
+y nunca tiraba las astillas
+con ellas encendía el fuego
+la astilla
+remedios de la abuela
+rosa no lo pierdas otra vez
+debajo de la cama
+allí guardo lo que no quiero perder
+quédatelo cariño
+para la tos miel limón y silencio
+la tos
+para el mareo mira al horizonte y respira
+el mareo
+el jarabe
+la nostalgia
+cuaderno de mareas
+marina siete años
+en la nasa no entraba el sol
+ni nadie
+el mar respira dos veces al día
+eso es la marea
+la marea
+en la orilla el mar devuelve casi todo
+la orilla
+cartas sin prisa
+a quien lo encuentre
+detrás del buzón
+todas las cartas tardan
+esta por fin ha llegado
+es para ti
+una carta sin remite es una pregunta
+el remite
+el destinatario
+lecciones de un búho
+maestro luis primer curso
+detrás de la pizarra
+ningún alumno mira ahí
+tú sí
+qué error tan valioso perderlo
+el búho no repetía la lección
+la susurraba
+si alguien se equivocaba decía
+qué error tan valioso
+un día confesó que también él dudaba
+desde entonces la clase fue mucho más atenta
+sombras en la pared
+luz para las noches largas
+a oscuras se lee mejor verdad
+la luz se lo come todo
+incluso mi nombre
+el mago encendió la mecha y pidió silencio
+la mecha
+los niños gritaron pero el lobo era inofensivo
+echar de menos
+fábulas de un zorro honrado
+propiedad del zorro
+no tocar
+ponía no tocar
+bueno si ya lo has leído somos cómplices
+como nadie le creía nunca tuvo que mentir
+la fama corre más que el zorro
+la fama
+el tambor que escuchaba
+del duende para el duende
+pum pum
+ese libro suena
+lo has oído tú también
+el músico tocaba sin partitura de memoria
+la partitura
+primero siguió el latido de su propio corazón
+el latido
+quesos y estaciones
+receta de la casa
+la receta de mi casa
+la bodega
+el queso más apestoso siempre se acaba primero
+el arte de regatear
+copia única precio a convenir
+cuánto me das por él
+es broma
+bueno medio en broma
+primero di que es caro
+luego sonríe
+y recuerda
+lo barato sale caro
+guía de caminos
+para leer cuando se acaba la carretera
+todo atajo esconde una cuesta
+el atajo
+el mejor equipaje cabe en una mano
+el equipaje
+y cuando no haya carretera atrévete a andar
+los nombres del viento
+el molinero
+el del sur trae polvo y gente inquieta
+el del este empuja las puertas sin llamar
+qué bonitas
+tres monedas por cada una
+qué buena siesta
+la cuerda no está rota
+hoy ya es tarde
+vuelve mañana y te busco una frase
+las postales solo comen sellos
+a ver esa foto
+qué pasa aquí
+dímelo tú que yo lo escribo
+tenéis hambre
+venid a comer
+vivo en la última casa encima del cañón|2
+ven a comer
+traed hambre y muchas historias
+un beso tía rosa|2
+trae hambre y muchas historias
+agárrate que ya se ve el muelle
+será la humedad
+qué toca hoy
+huele y lo sabes
+página doce
+había una vez
+un barco|2
+esta huele a pan
+es de paco
+y esta
+a pescado
+y tú quién eres
+soy rosa tu tía
+muy lejana pero tía
+todavía es pronto|9
+y tú cómo estás|11
+con sueño pero bien|11
+no hay de qué|11
+de nada|14
+ni me acuerdo|11
+vuelve cuando quieras|11
+eso no ha sido muy amable|11
+mejor me voy a mis cosas|11
+se me van a poner rojas las orejas|11
+eso se lo dirás a todo el pueblo|11
+vamos despacio vale|11
+pero gracias|11
+setenta y uno
+las rodillas dicen que más
+de aquí|2
+mi madre plantó esas rosas
+y tú de dónde vienes|11
+hablo contigo|11
+es lo mejor del día|11
+descanso un momento|11
+luego sigo|11
+cuido el jardín y cocino para quien venga
+tengo sobrinos por todas partes
+y ahora te tengo a ti
+y tu familia|11
+sopa de calabaza con pan de paco
+me acuesto a las diez|2
+me levanto a las siete
+a las noches de mucho viento
+no se lo digas a nadie|11
+ver la mesa llena otra vez
+a ratos|11
+como todo el mundo|11
+qué nombre tan bonito|11
+lo voy a repetir para no olvidarlo|11
+ahora se está bien|11
+mar delante montaña detrás y todos en medio|11
+es verano|11
+con eso basta no|11
+un coche|11
+inés tiene bicicleta y marina barca|11
+con eso llegamos a todo|11
+el último coche se quedó antes del puente|11
+ahora viven gallinas dentro creo|11
+no hacen ruido y siempre contestan|2
+y a ti qué te gusta|11
+arregla casi todo|2
+no me gusta el silencio
+se hace largo por la noche|2
+no me gusta el viento|2
+me tira las macetas|2
+de precios sabe lola|10
+yo cambio cosas por otras cosas|10
+qué necesitas|11
+dímelo despacio|11
+qué detalle|11
+luego te digo siempre hay algo que hacer|11
+nunca me lo había preguntado|11
+la sopa|2
+eso tiene arreglo|2
+el agua de la fuente está fresca|11
+entra un rato donde haya fuego|11
+mañana el pueblo sigue aquí|11
+me alegro|11
+se te nota|11
+quédate un poco|11
+no hace falta hablar|11
+eso pensaba yo|11
+otra vez será|11
+pero dime qué|11
+suena bonito pero no lo entiendo|8
+más despacio que el viento se lo lleva|11
+no te he entendido bien|11
+me lo dices con otras palabras|11
+lo tengo en la punta de la lengua|11
+y se va|11
+iba a decir algo|11
+tienes frío|11
+yo tengo frío|11
+siempre ha estado así|11
+hoy va a hacer buen día verdad|11
+mejor hablamos de otra cosa|11
+está a tu izquierda un poco lejos|11
+qué buscas|11
+bien aquí tomando el aire|11
+muy bien gracias|14
+no me quejo|11
+para eso estamos|11
+no pasa nada|11
+las palabras también pesan sabes|11
+estaba aquí mirando pasar la tarde|11
+hace sol|14
+busca la sombra|11
+aquí no entran coches|11
+huelen mejor por la mañana|2
+porque sí|11
+en este pueblo las cosas son así|11
+la rosa|2
+me haces una pregunta más corta|11
+está bajando el sol|11
+es la mejor hora|11
+cansancio del bueno|11
+refresca por la noche|11
+ponte algo|11
+así me llamaron|11
+hoy todo va despacio|11
+eso me gusta|11
+porque duele aunque sea una palabra pequeña|11
+porque el tiempo no pregunta|11
+porque desde ahí lo oigo todo|11
+porque alguien tiene que hacerlo|11
+y se me da bien|11
+porque es fácil y está bueno|11
+porque el cuerpo manda|11
+porque el día es corto|11
+pasó algo y se me quedó dentro|11
+porque sin eso los días son todos iguales|11
+lo dice la torre|11
+me lo dicen las nubes|11
+el calendario de rosa solo tiene dibujos|11
+porque otro día me ayudarás tú|11
+no me sale|11
+porque siempre ha estado ahí|11
+aquí me tienes|11
+aquí hablando contigo
+sí me gusta mucho|11
+me recuerda a cuando era joven|11
+no no tengo|11
+pregunta a lola|10
+nunca me ha hecho falta|11
+mira en la plaza|11
+cuando lo ves lo reconoces|11
+haz una foto|11
+a mí también|14
+a mí sí|11
+hoy no lo he visto|11
+hace mucho que nadie me habla de eso|11
+ah sí|11
+cuéntame más|11
+me gusta|11
+por qué lo preguntas|11
+qué quieres saber|11
+es una cosa sencilla|11
+es difícil de explicar|11
+míralo de cerca|11
+cuando la ves la reconoces|11
+hoy no la he visto|11
+sí claro que tengo|11
+la uso cada día|10
+me lo regalaron hace tiempo|11
+sí claro que hay|11
+busca con calma|11
+mira mira|11
+mírala de cerca|11
+por la mañana sobre todo|11
+lo uso cada día|10
+sirve para leer|11
+porque sin eso todo es más difícil|11
+sirve para tener luz por la noche|11
+me pone de buen humor|11
+sirve para abrir y cerrar puertas|11
+no no me gusta demasiado|11
+cada uno es como es|11
+pues a mí no mucho|11
+a mí tampoco|11
+no es lo mío|11
+sirve para sentarse|11
+me cansa|11
+sirve para cortar|11
+sirve para comer sopa|11
+una vez me dio un disgusto|11
+sirve para comer|11
+sirve para beber|11
+sirve para comer y trabajar|11
+sirve para dormir|11
+sirve para pescar y viajar|11
+sirve para coger peces|11
+sirve para llamar a la gente|11
+sirve para cortar leña|11
+sirve para mover la tierra|11
+sirve para regar las plantas|11
+sirve para picar piedra|11
+sirve para hacer fotos|11
+sirve para apuntar cosas|11
+sirve para hacer pan|11
+sirve para no mojarse|11
+sirve para cruzar el río|11
+sirve para guiar los barcos|11
+sirve para ir deprisa sin gasolina|11
+sirve para cocinar|11
+sirve para coser|11
+sirve para clavar clavos|11
+sirve para verse la cara|11
+sirve para saber la hora|11
+sirve para subir y bajar|11
+son muchos años de vernos cada día|11
+fuerte como sus vacas
+buena gente|10
+cada cual con lo suyo|10
+le debo una silla
+o él a mí
+pregúntale tú|11
+no muerde|11
+éramos muy amigas
+todavía me saluda
+dicen muchas cosas de él
+yo le dejo sopa en la puerta
+es la una|11
+es la una y media|11
+son las dos|11
+son las dos y media|11
+son las tres|11
+son las tres y media|11
+son las cuatro|11
+son las cuatro y media|11
+son las cinco|11
+son las cinco y media|11
+son las seis|11
+son las seis y media|11
+son las siete|11
+son las siete y media|11
+son las ocho|11
+son las ocho y media|11
+son las nueve|11
+son las nueve y media|11
+son las diez|11
+son las diez y media|11
+son las once|11
+son las once y media|11
+son las doce|11
+son las doce y media|11
+de la noche más o menos|11
+de la mañana más o menos|11
+de la tarde más o menos|11
+está todo recto delante de ti|11
+está detrás de ti|11
+está delante un poco a la izquierda|11
+está a tu izquierda|11
+está delante un poco a la derecha|11
+está a tu derecha|11
+están todo recto delante de ti|11
+están detrás de ti|11
+están delante un poco a la izquierda|11
+están a tu izquierda|11
+están delante un poco a la derecha|11
+están a tu derecha|11
+aquí mismo|11
+un poco lejos|11
+a unos cinco pasos|11
+a unos diez pasos|11
+a unos quince pasos|11
+a unos veinte pasos|11
+a unos treinta pasos|11
+a unos cuarenta pasos|11
+a unos cincuenta pasos|11
+a unos sesenta pasos|11
+soy paco el panadero
+cuarenta y ocho
+doce mil barras más o menos
+nací en esta plaza detrás de esa puerta
+vivo encima del horno
+en invierno es una suerte
+hago pan
+amasó espero y vuelvo a amasar
+mi abuela me lo enseñó todo
+ya no está pero su horno sí
+pan con tomate y un poco de aceite
+me acuesto a las nueve|2
+me levanto a las cuatro y media
+a que se apague el horno
+encontrar la receta entera de mi abuela
+con pan caliente no hay nada mejor|2
+no me gusta la prisa|2
+el pan no la entiende|2
+la mañana
+todo el mundo duerme y yo no|2
+cruje cuando está contento|2
+no conozco esas palabras|4
+cómo sería en español|4
+perdona solo hablo español|6
+me lo dices despacio|6
+no me gusta el pescado
+huele más fuerte que mi horno|2
+el queso|2
+no sé explicarlo|11
+me compra dos barras y vive sola
+qué raro no
+sin su leche no hay bollos
+nos saludamos|10
+en un pueblo eso ya es mucho|10
+antes trabajaba conmigo
+no quiero hablar de eso
+vende hasta las piedras
+soy maría
+tengo vacas y poco tiempo
+treinta y nueve
+de un pueblo de la montaña
+vine por la hierba
+al lado del establo
+así las oigo
+queso miel y lo que dé el huerto
+me acuesto a las nueve y media
+me levanto a las cinco y media
+a ponerme mala otra vez
+un campo entero de fresas
+escuchan mejor que las personas|2
+siempre te devuelve algo|2
+no me gusta el médico
+no me gusta la ciudad
+no se oye nada de tanto ruido|2
+la vaca|2
+la tierra
+ve a ver a paco|9
+o a rosa|9
+nadie sale de ahí con hambre|9
+ya es tarde eh|9
+cuando estuve enferma me traía sopa
+sabe mucho y no sabe ordeñar
+me arregló la puerta del establo
+todavía cruje
+yo tengo tierra y ella agua
+nos entendemos
+soy inés la cartera
+treinta y tres
+de la costa del sur
+vivo encima de correos
+reparto cartas
+subo bajo y vuelvo a subir
+una hermana que vive lejos
+me manda sobres
+un bocadillo de pie
+me acuesto a las once
+me levanto a las seis y media
+a perder una carta importante
+pesan poco y llevan mucho|2
+no necesitan letras|2
+cuesta abajo es como volar|2
+no me gusta la escalera
+subo cien cada día|2
+no me gusta la lluvia|2
+moja los sobres|2
+la foto
+la bicicleta|2
+me guarda un bollo cada mañana
+me presta lápices y nunca pregunta para qué
+la mejor carta sería para ella seguro
+nunca recibe nada
+me da pena
+soy luis el maestro
+cincuenta y cinco
+de la capital
+vine para un curso y me quedé
+detrás de la escuela entre mapas
+enseño en la escuela con dibujos y paseos
+mis alumnos
+algunos ya tienen canas
+y manzana de postre
+me acuesto a la una casi siempre
+me levanto a las ocho
+a olvidar una cara
+es cuando mejor se piensa|2
+una buena vale más que diez respuestas|2
+nadie aprende corriendo|2
+no me gusta el ruido
+no me deja contar|2
+la pregunta
+la noche|2
+puedes viajar sin zapatos|2
+el mapa
+la persona más rápida del pueblo
+repite todo
+es un buen alumno
+sabe más de lo que dice
+lee las huellas mejor que yo los mapas
+soy pedro carpintero
+sesenta y dos
+mi padre hizo el muelle
+en el taller
+duermo entre tablas
+una hija en barcelona
+viene en verano a veces
+garbanzos con espinacas
+me acuesto a las diez y media
+me levanto a las seis|2
+a que el puente no aguante
+construir una barca con mis manos
+solo y muy caliente|2
+cada una huele distinta|2
+no me gusta la puerta
+siempre hay una que cruje|2
+la silla|2
+si está bien hecha no la notas|2
+el café
+no me gusta el plástico
+no envejece solo se rompe
+la madera|2
+hace años que no voy a su casa
+su puerta cruje
+mañana voy
+le hice los remos
+reman solos
+paga tarde pero paga
+soy marina pescadora
+del agua dice mi madre
+en la cabaña del puerto
+salgo con la barca antes que el sol
+mi padre pescaba
+ahora la barca es mía
+sardinas a la brasa
+me levanto a las cuatro
+conoce el camino sola|2
+a la brasa con limón|2
+no me gusta la niebla
+se come la costa|2
+no me gusta el zapato
+prefiero ir descalza|2
+la sardina
+el mar|2
+nunca es el mismo dos veces|2
+la barca|2
+sus remos son los mejores de la costa
+sus velas aguantan el viento
+me ayudó con las redes una vez
+no lo digas por ahí
+soy yo
+eso me dicen
+no me acuerdo|4
+de detrás de la pared
+en la casa vacía
+no está tan vacía
+y luego repito
+la maceta y yo
+y un poco de musgo
+me acuesto cuando canta el gallo
+me levanto cuando se va el sol
+volver a oír una canción entera
+por ahí entra el sol a las cinco|2
+se quedan dentro de las paredes|2
+no me gusta la escoba
+no pregunta antes de barrer
+no me gusta la luz
+me hace cosquillas|2
+la lluvia
+canta en el tejado|2
+la canción
+deja flores en mi puerta
+le quito migas
+no se lo digas
+me enseña palabras y yo se las devuelvo
+huele a cera
+huele bien
+soy luz
+vendo velas y duermo poco
+de muy lejos hace mucho
+en la tienda de las velas
+hago velas
+cera mecha y paciencia
+un gato que viene cuando quiere
+aceitunas y té
+me acuesto muy tarde
+me levanto a mediodía
+a apagar una vela antes de tiempo
+dormir una noche entera
+no cobra por la luz|2
+me gusta el té
+de menta sin azúcar|2
+apaga lo que uno enciende|2
+no me gusta la mentira
+gotea como la cera|2
+el té
+la luna
+la miro desde lejos
+cuenta rayas
+que siga contando
+compra tres velas cada mes
+es el único que sube a la torre
+soy un zorro con mala fama
+treinta y seis
+de la panadería en cierto modo
+debajo de la torre
+nadie me lo ha pedido
+no gracias
+lo que deja rosa en mi puerta
+me acuesto cuando se duermen los demás
+me levanto tarde
+entrar en la panadería por la puerta
+sé hacerlo sabes|3
+desde arriba se ve quién miente|2
+no me gusta el perro
+cosas de familia|2
+no me gusta la gente
+habla primero y mira después|2
+la torre|2
+nadie te mira la cola|2
+buena sopa
+buena persona
+pregúntale a él
+cuenta bien
+que cuente otra vez
+sabe que no fui yo
+soy lola
+la del mercado
+eso no se pregunta
+del valle
+vine con un carro de naranjas
+encima del puesto casi
+compro vendo y grito un poco
+seis hermanos
+todos venden algo
+ensalada de tomate siempre
+a una cosecha mala
+un puesto con toldo nuevo a rayas
+con sal y nada más|2
+suenan tan bien juntas|2
+los clientes se quedan en casa|2
+eso se habla en el puesto
+mira la lista y no llores
+el tomate|2
+la moneda|2
+pelada huele a fiesta|2
+no me gusta el lunes
+no compra nadie|2
+la naranja|2
+vuelve mañana
+le compro el pan de ayer
+su queso se vende solo
+tarda pero lo hace bien
+me trae pescado antes de las siete
+la red de voleibol
+la fuente
+el agua
+el banco
+el respaldo
+la tabla
+el tornillo
+la farola
+el poste
+el hierro
+el naranjo
+la hoja
+el tronco
+la rama
+la maceta
+el geranio
+el muro
+la puerta
+la aldaba
+el clavo
+el escalón
+el arco
+el farol
+la pared
+la esquina
+el zócalo
+la fachada
+la viga
+la teja
+el tejado
+la casa
+el cristal
+el alféizar
+el marco
+el balcón
+la barandilla
+la enredadera
+el pétalo
+las flores
+el buzón
+la cuerda
+el reloj
+el letrero
+el mercado
+el puesto
+el toldo
+el mostrador
+la lechuga
+el calabacín
+la berenjena
+el pimiento
+el melocotón
+la báscula
+la sandía
+media sandía
+el melón
+la calabaza
+la patata
+el saco
+el ajo
+la guindilla
+el huevo
+la cesta
+la cereza
+la uva
+el higo
+la bolsa de papel
+la etiqueta
+la caja
+la aguja de la báscula
+la pepita
+el rabillo
+el martillo
+la herramienta
+el hacha
+el ciprés
+la punta
+el barril
+el aro
+la tapa
+el pozo
+el cubo
+el puente
+el nudo
+el faro
+el molino
+el muelle
+el barco
+la vela del barco
+la sombrilla
+la toalla
+la concha
+el carro
+la cueva
+el suelo
+el umbral
+la bisagra
+el azulejo
+el techo
+el ladrillo
+la ceniza
+la leña
+la repisa
+la chimenea
+el fuego
+la lámpara
+el jardín
+la mesa
+el vaso
+la cuchara
+el tenedor
+la jarra
+la fruta
+la sal
+el plato vacío
+la cocina
+la olla
+la cama
+la almohada
+la manta
+la sábana
+el colchón
+la aguja
+el péndulo
+la hora
+la estantería
+el estante
+el lomo
+la alfombra
+el círculo
+el borde|2
+el baúl
+la cerradura
+el espejo
+el reflejo
+el cuadro
+la mesilla
+la terraza
+el sifón
+el abanico
+el refresco
+la harina
+el rodillo
+la barra de pan
+el cuenco
+el taburete
+la lechera
+la botella de leche
+la bombona
+el sobre
+el tampón
+el manillar
+el sillín
+el pedal
+el timbre
+la pizarra
+el dibujo
+la tiza
+el balón
+la cerilla
+el caldero
+la cera
+la brasa
+la radio
+la cinta
+el altavoz
+la antena
+el serrín
+la silla rota
+la moto
+el motor
+el retrovisor
+el tubo de escape
+la rueda
+la ropa
+la camiseta
+el vestido
+la pinza
+el rosal
+la espina
+el ancla
+la nasa
+la red
+el hielo
+la caja de aparejos
+el salvavidas
+el impermeable
+las botas de agua
+la boya
+el remo
+la gaviota
+el corcho
+la escama
+el pico
+el flotador
+el coche
+el parabrisas
+la ventanilla
+el capó
+el parachoques
+la matrícula
+el óxido
+el techo del coche
+la manilla
+el limpiaparabrisas
+la señal
+el cruce
+el mantel
+la manzana
+el limón
+el zumo
+la corteza del pan
+la tabla de cortar
+el asa
+la pata de la mesa
+el horno
+la encimera
+el tarro
+la salsa
+la llama
+el mar pintado
+la sombra
+el árbol
+el bosque
+el olivo
+la lavanda
+el girasol
+la semilla
+la piedra
+la grieta
+la amapola
+la valla
+el campo
+el heno
+el espantapájaros
+la abeja
+la plaza
+el adoquín
+el chorro
+la gota
+la cruz
+el barro
+el charco
+la lombriz
+el escarabajo
+el gusano
+la huella
+la babosa
+la hormiga
+la lagartija
+la rana
+el ratón
+la pluma
+el botón
+la mosca
+el caracol
+el grillo
+la mariquita
+la telaraña
+la araña
+la verdura
+la raya
+la piña
+la seta
+la oruga
+la hoja seca
+el ciempiés
+la bellota
+el nido
+la ramita
+el saltamontes
+la avispa
+la mariposa
+el cangrejo
+la estrella de mar
+la libélula
+el tablero
+la partida
+la ficha
+la montaña
+el cañón
+el río
+la playa
+la oveja
+la tierra no está plana
+con la pala se arregla
+esto es mi
+la casa caliente
+el sitio de la harina
+no no era así
+todos vienen a por lo mismo
+esto es la casa de
+de las vacas
+del queso que todavía no es queso
+sale blanca y caliente
+si la dejas al sol se pone mala
+yo trabajo en
+en la casa de los sellos
+en la casa de las noticias
+algo así
+y la gente todavía me pregunta
+hay algo para mí
+esta es la casa de las preguntas
+o era la casa de los niños sentados
+hay un armario lleno
+estás en un barco o en la luna
+ahora están todos en blanco
+este es mi|2
+mi lugar de hacer ruido
+la casa del polvo
+mi madre lo llamaba así
+es pequeña de metal y siempre la pierdo
+la busco en un bolsillo en el otro
+y está en la mesa
+aquella noche di cuatro
+esto es
+salgo de noche tiro la red y espero
+en casa lo hago con limón y sal
+las gaviotas me siguen hasta la puerta
+ellas no necesitan un letrero
+mi trozo de verano
+mi cuarto sin techo
+tenía un nombre más bonito
+hay rojas blancas y amarillas
+las demás siguen ahí por si vuelve alguien
+la casa de la esquina
+la casa de nadie
+cada uno la llama de una manera
+ábrela que hace calor
+ciérrala que hay viento
+eso decían aquí todo el día
+alguien ponía aquí los codos y cantaba
+ahora solo entra la luz
+una tienda de noches largas
+no así no la llamaba nadie
+es de cera
+encendimos muchas y esperamos toda la noche|2
+eso es el dedo del pueblo
+el palo grande
+el sitio donde se ve todo
+allí arriba cuelga una señora gorda de bronce
+de día la oigo siempre
+marina está trenzando una cuerda|2
+uno dos
+y cuatro
+el tercer golpe no era mío
+toma esto tampoco está terminado
+un libro
+todos creen que lo robé
+lo encontré en mi puerta
+llévatelo tú
+ya voy ya voy
+la tabla está vacía
+una tabla vacía
+nadie sabe de quién es
+la pintura de la esquina parece fresca
+una casa
+necesitas un permiso
+cuesta doscientas monedas
+poco a poco
+donde la tierra no sea de nadie
+agárrate que empiezo
+despacio como la marea
+venga a dar vueltas
+ya subo
+dame un momento
+son muchos escalones
+ocho vueltas
+siempre salen ocho
+no te olvides de nada
+una red llena pesa menos
+la primera vez no se paga
+son cinco monedas
+pero la barra es de todos
+no encuentro el camino
+toma tus monedas
+entre dos se va más rápido
+media valla
+si uno tosía el otro tosía más fuerte
+al mediodía se encontraron en el centro
+preguntó tomás
+ni idea reconoció julián
+nunca la pusieron
+el ensayo
+la banda del pueblo llevaba doce años ensayando
+nadie se atrevía a dar un concierto
+un día faltaba la trompeta
+otro día el valor
+un domingo empezó a llover muy fuerte
+solo quedó libre una silla al fondo
+otra vez desde el principio dijo
+la trompeta entró tarde
+al terminar todos aplaudieron
+la banda sigue sin dar conciertos
+el eco que contestaba al día siguiente
+en el cañón vivía un eco perezoso
+eso provocaba muchos malentendidos
+un pastor preguntó
+me quieres
+cuidado con el puente
+esa tarde cayeron dos tablas al río
+verá volvió corriendo y gritó
+cómo lo sabías
+me lo contó el puente
+a él tampoco lo escucha nadie
+la naranja prestada
+al día siguiente le llevó dos limones
+casilda le regaló un queso
+ella le tejió un jersey
+él le pintó la casa
+ella le enseñó a bailar
+la deuda no bajaba
+plantó un naranjo y esperó
+la primera naranja se la dio a ella
+casilda se puso roja
+tengo que decirte una cosa dijo
+aquella naranja te la había quitado yo
+de tu propia cesta
+el jardinero impaciente
+lo hizo todos los días durante un mes
+le gritaba al hueso
+yo a tu edad ya andaba
+fue una tortura
+llevaba tres semanas sin llover
+en la última una regadera todavía goteaba
+el rumor que no cabía por la puerta
+benita soltó uno el lunes sin querer
+dicen que el panadero canta de noche
+en la tercera un poco de envidia
+la gente exageraba solo para verlo engordar
+no cabía por la puerta
+el rumor empezó a encoger
+el panadero le dio pan
+y por la noche es verdad cantó
+la mujer que ahorraba minutos
+ni pan ni jabón ni minutos
+para qué los quieres
+le preguntaban
+elvira abrió el tarro de golpe
+el tren salió con once minutos de retraso
+el jefe de estación nunca encontró la causa
+un abrigo para el viento
+quería un abrigo
+fue el cliente más quisquilloso de su vida
+al final el viento pidió una cosa más
+muchos y muy hondos
+y qué vas a llevar en ellos
+el viento no contestó
+desde entonces no devuelve los sombreros
+lo lleva todo en los bolsillos a salvo
+pero algunas noches se le abre uno
+el faro que tenía miedo
+todos admiraban al faro por su valor
+el faro tenía miedo a la oscuridad
+por eso encendía la luz
+por eso daba vueltas toda la noche
+para mirar también a su espalda
+nicanor intentaba consolarlo
+el faro disimulaba pero le temblaban los cristales
+largo corto largo
+nicanor leyó el mensaje en voz alta
+yo también tengo miedo
+gracias por no dormir
+el faro sigue teniendo miedo
+mira si hay alguien
+el invitado número trece
+cada invierno la familia robledo cenaba junta
+eran doce|2
+el hombre era callado y amable
+en la sobremesa hubo canciones
+al invierno siguiente pusieron trece platos
+no vino
+el hombre se había equivocado de casa
+la vendedora de excusas
+los martes en el mercado dorotea vendía excusas
+no me ha sonado el despertador
+me ha secuestrado una cabra
+todas tenían garantía de un día
+el alcalde las compraba por docenas
+un niño preguntó
+tiene algo para cuando ya es tarde
+dorotea rebusco mucho rato debajo del mostrador
+y nadie volvió a por el cambio
+el martes siguiente el puesto amaneció vacío
+hoy no vengo
+no tengo excusa
+el sonámbulo
+evaristo era sonámbulo
+caminaba de puntillas y nunca tropezaba
+a la noche siguiente bajó una manta
+después una taza
+después una lámpara apagada
+nadie se lo dijo
+nadie le preguntó a quién esperaba
+y le enciende la lámpara
+el hombre que pesaba los silencios
+el silencio de una biblioteca pesaba poco
+el de dos amigos que pescan casi nada
+traían un solo silencio entre todos
+de qué es
+preguntó don anselmo
+nadie quiso confesarlo
+lo dejaron caer
+la balanza se hundió y las bombillas temblaron
+esto no es un silencio dijo él
+esto es una palabra atascada
+y cuánto nos da por ella
+palabras no compro
+y les abrió la puerta
+tardaron mucho en salir
+el mapa del abuelo distraído
+aquí aprendí a nadar
+aquí me caí
+aquí me caí otra vez
+aquí llegué tarde
+nora que esperaba un tesoro cogió una pala
+no había dónde cavar
+miró el mapa mucho rato
+cincuenta años dijo
+me pide perdón con un dibujo
+qué hombre tan poco práctico
+y se secó los ojos con el delantal
+dile que la condena ya está cumplida
+pero que venga él a oírlo
+y que no tome el atajo
+que llame a la puerta
+la hora que faltaba
+nadie se había quejado nunca
+la relojera nueva miró hacia arriba y preguntó
+y las cuatro
+todos miraron al suelo
+no dijo nada
+se abrió una ventana
+luego otra
+tú tampoco duermes|3
+preguntó alguien
+y nadie volvió a cerrar la suya
+yo no las he puesto
+una es demasiado baja
+como la primera que hice yo
+toco solo la mitad
+la otra mitad ya no viene
+las sillas
+son para el ensayo
+qué ensayo
+eso digo yo
+el eco me copia
+eso es trabajo mío
+ayer dijo
+ya es de día|2
+eso no lo he dicho yo
+esa naranja no se vende
+está prestada
+las rayas de las puertas
+nadie se acuerda de qué
+esta mañana la tierra estaba mojada
+yo no la he regado
+no preguntes quién
+si preguntas a lo mejor deja de venir
+hay orejas debajo de las puertas
+dicen que te gusta leer
+dicen que lees de noche a oscuras
+dicen que robas libros
+es verdad|4
+ahora ya sabes cómo empieza
+toma te he guardado un minuto
+no lo gastes en la cola del pan
+el tarro pesa más los días de viento
+ese abrigo
+lo tendí hace años
+nunca termina de secarse
+huele a mar
+y yo nunca bajo al muelle
+el faro ya no mira atrás
+busca a alguien
+nadie enciende esa luz
+y nadie se atreve a apagarla
+esa sopa
+es para el gato
+no no tengo gato
+come que se enfría
+aquella noche yo tenía el horno
+quieres pan
+se me rompió la
+se me hace tarde
+excusas ya no me quedan
+la silla ya estaba ahí
+no me mires así
+anoche alguien encendió la lámpara
+he dormido mejor
+y no tiene nada encima
+qué pesa tanto
+nadie ha querido mirar
+el mapa no es mío
+la cruz sí
+llegué tarde una vez
+a clase digo
+a clase
+faltaba una hora
+nadie preguntó cuál
+alguien dejó arder esta vela hasta el final
+han bajado los ciervos
+sirve para lavarse|11
+la varilla
+la línea
+la estaca
+el tragaluz
+el rayo de luz
+el lago subterráneo
+la bóveda
+la galería
+la amatista
+la filtración
+la columna
+la poza
+el murciélago
+la lámpara de aceite
+la gruta
+el sumidero
+el lago
+el humedal
+el arroyo
+la cascada
+el salto de agua
+el precipicio
+la espuma
+el manantial
+la espadaña
+el junco
+el helecho
+la roca caliza
+el vado
+el pato
+el patito
+el yeso
+la calcita
+el cobre
+la plata
+el cuarzo
+la veta
+el grillo de cueva
+el escarabajo ciego
+el ciempiés blanco
+el musgo
+la pasarela
+la garza
+la laguna
+el carrizal
+el remanso
+la desembocadura
+los rápidos
+la corriente
+el afluente
+el renacuajo
+la torreta
+el peldaño
+la taza
+la cornamenta
+los prismáticos
+la escalera
+el mirador
+la grúa
+la polea
+el cabrestante
+el gancho
+el trinquete
+el eje
+el montacargas
+el contrapeso
+la barra
+el cencerro
+la caja de lata
+la regadera
+el abrigo
+el bolsillo
+la manga
+el plato de sopa
+la baldosa
+el tubo
+las lentejas
+sí|3
+no|3
+sí eso|3
+no otra cosa|3
+claro que sí|3
+claro que no|3
+por favor|3
+hola soy|3
+me llamo|3
+quiero hablar de otra cosa|3
+quiero ir a casa|3
+quiero ir al puerto|3
+quiero comprar pan|3
+quiero vender tomates|3
+quiero trabajar contigo|3
+quiero saber más|3
+quiero ver el mar|3
+voy a casa|3
+voy a la playa|3
+voy al puerto|3
+vamos a la plaza|3
+estoy aquí de vacaciones|3
+estoy con mi tía|3
+vivo en polonia|3
+vengo de lejos|3
+tengo veinte años|3
+tengo treinta años|3
+tengo cuarenta años|3
+tengo un hermano|3
+tengo una hermana|3
+tengo dos hijos|3
+mi familia vive en polonia|3
+mi casa está lejos|3
+mi tía se llama rosa|3
+la casa es bonita|3
+el pueblo es muy bonito|3
+hace mucho calor|3
+hace mucho frío|3
+hace viento|3
+hoy es un buen día|3
+ayer fui a la playa|3
+ayer comí pescado|3
+mañana vuelvo|3
+no quiero|3
+no puedo|3
+no tengo dinero|3
+no tengo tiempo|3
+no he sido yo|3
+yo no lo sé|3
+lo siento mucho|3
+qué pasa|3
+qué pasó|3
+qué pasó aquella noche|3
+qué recuerdas|3
+quién apagó el faro|3
+quién vive aquí|3
+quién es ella|3
+qué es esto|3
+cómo se dice|3
+cómo se dice en español|3
+qué significa esta palabra|3
+puedes repetir por favor|3
+habla más despacio por favor|3
+dónde puedo dormir|3
+dónde puedo comer|3
+dónde está el baño|3
+dónde está todo el mundo|3
+a dónde vas|3
+adónde vas|3
+cuándo abre la tienda|3
+cuándo cierra|3
+cuándo vuelves|3
+a qué hora abre la panadería|3
+cuánto cuesta el pan|3
+cuánto cuestan los tomates|3
+qué me recomiendas|3
+qué hay para comer|3
+qué comes para desayunar|3
+te gusta vivir aquí|3
+te gusta tu trabajo|3
+sabes nadar|3
+sabes cocinar|3
+sabes dónde está|3
+estás ocupado|3
+estás ocupada|3
+estás bien|3
+estás enfadado|3
+estás enfadada|3
+eres muy simpático|3
+eres muy simpática|3
+eres muy amable|3
+cuál es tu color favorito|3
+puedo ver tu casa|3
+puedo entrar|3
+puedo sentarme|3
+puedo hacer una foto|3
+necesito agua|3
+necesito una herramienta|3
+un vaso de agua por favor|3
+buenos días qué tal|3
+hola buenos días|3
+hola buenas tardes|3
+hola cómo estás|3
+hola qué tal|3
+bien y tú|3
+yo también|3
+yo tampoco|3
+a mí no|3
+tienes razón|3
+no es verdad|3
+es mentira|3
+no lo creo|3
+qué rico|3
+qué bien|3
+qué pena|3
+qué miedo|3
+me gusta mucho|3
+no me gusta nada|3
