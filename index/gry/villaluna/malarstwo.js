@@ -1,12 +1,12 @@
 /* Malowany obraz: gotową klatkę zamalowują trzy warstwy pociągnięć pędzla, od szerokich do drobnych.
    Pociągnięcia układają się wzdłuż kształtów, a przy obracaniu głowy jadą razem ze światem, nie z ekranem. */
-import {THREE,rend,scena,kam,dotyk} from './silnik.js';
+import {THREE,rend,scena,kam,dotyk,ciala} from './silnik.js';
 const spokojnie=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const VS='varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}';
 const cel=o=>new THREE.WebGLRenderTarget(4,4,{depthBuffer:false,generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter,magFilter:THREE.LinearFilter,...o});
 const obraz=cel({}),kier=cel({type:THREE.HalfFloatType}),farba=cel({generateMipmaps:false,minFilter:THREE.LinearFilter});
 const mk=(f,u)=>new THREE.ShaderMaterial({vertexShader:VS,fragmentShader:f,uniforms:u,depthTest:false,depthWrite:false,toneMapped:false});
-const U={tO:{value:obraz.texture},tK:{value:kier.texture},tF:{value:farba.texture},uR:{value:new THREE.Vector2()},uPrz:{value:new THREE.Vector2()},uSk:{value:1},uNoc:{value:0},uDrobne:{value:1},uNieb:{value:1},uPole:{value:1},uOstrz:{value:1},uT:{value:0},uKx:{value:new THREE.Vector3()},uKy:{value:new THREE.Vector3()},uKz:{value:new THREE.Vector3()},uTw:{value:Array.from({length:6},()=>new THREE.Vector4())}};
+const U={tO:{value:obraz.texture},tK:{value:kier.texture},tF:{value:farba.texture},uR:{value:new THREE.Vector2()},uPrz:{value:new THREE.Vector2()},uSk:{value:1},uNoc:{value:0},uDrobne:{value:1},uNieb:{value:1},uPole:{value:1},uOstrz:{value:1},uT:{value:0},uKx:{value:new THREE.Vector3()},uKy:{value:new THREE.Vector3()},uKz:{value:new THREE.Vector3()},uSlo:ciala.slo,uKsi:ciala.ksi,uWid:ciala.wid,uTw:{value:Array.from({length:6},()=>new THREE.Vector4())}};
 /* kierunek kształtów (tensor struktury); wygładzają go mipmapy */
 const mKier=mk(`varying vec2 vUv;uniform sampler2D tO;uniform vec2 uR;uniform float uSk;
   vec3 s(float x,float y){return textureLod(tO,vUv+vec2(x,y)*uSk*1.6/uR,1.+log2(max(uSk,1.))).rgb;}
@@ -21,19 +21,43 @@ const mFarba=mk(`varying vec2 vUv;uniform sampler2D tO,tK;uniform vec2 uR,uPrz;u
   uniform float uNoc,uNieb,uPole,uT;uniform vec3 uKx,uKy,uKz;
   /* niebo jak u van Gogha: wiry przypięte do kierunku patrzenia, więc zostają na swoim miejscu.
      .xy = kierunek pędzla, .z = siła wiru, .w = kręgi */
+  /* słońce i księżyc: odległość kątowa od środka tarczy (gS, gM); pędzel obiega je dookoła */
+  uniform vec3 uSlo,uKsi,uWid;float gS=9.,gM=9.;vec2 naTarczy(vec3 w,vec3 s){vec3 a=normalize(vec3(-s.z,0.,s.x)),b=cross(a,s);return dot(w,s)>0.?vec2(dot(w,a),dot(w,b)):vec2(9.);}
   vec4 wiry(vec2 uv){vec2 e=uv*2.-1.;vec3 w=normalize(uKz+uKx*e.x+uKy*e.y);float N=13.,C=6.2831853/N,el=asin(clamp(w.y,-1.,1.));vec2 p=vec2(-atan(w.x,w.z),el),g=floor(p/C);
     vec2 k=vec2(1.,(sz(w.xz*3.1+vec2(el*4.,9.))-.5)*2.4);float m=0.,ph=0.;
     for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){vec2 id=g+vec2(float(i),float(j));vec4 r=h4(vec2(mod(id.x+N*8.,N),id.y+40.)+517.);vec2 d=p-(id+.5+(r.xy-.5)*.6)*C;d.x*=max(.3,cos(el));float R=C*(.19+r.z*r.z*.34)*(1.+.05*sin(uT*.55+r.x*6.28)),l=length(d),v=exp(-l*l/(R*R));
       k+=vec2(-d.y,d.x)/(l+.001)*(r.w<.5?-1.:1.)*v*4.5+d/(l+.001)*v*.7;if(v>m){m=v;ph=sin(l/(R*.125)+atan(d.y,d.x)*(r.w<.5?1.:-1.)-uT*.38);}}
+    vec2 ds=naTarczy(w,uSlo),dm=naTarczy(w,uKsi);gS=length(ds);gM=length(dm);float vs=exp(-gS*gS/.030)*uWid.x,vm=exp(-gM*gM/.060)*uWid.y,vv=max(vs,vm);m*=1.-smoothstep(.10,.55,vv);vec2 q=vs>vm?ds:dm;k=mix(normalize(k),vec2(q.y,-q.x)/(length(q)+.001)*(1.+.0*ph),smoothstep(.06,.4,vv));
     return vec4(normalize(k),m,ph);}
   vec3 kolorNieba(vec3 b,vec4 wr,vec4 r){float l=dot(b,vec3(.3,.59,.11)),cie=clamp((b.r-b.b)*3.+.15,0.,1.)*(1.-uNoc),pa=wr.w*.5+.5;
     vec3 ni=mix(mix(vec3(.12,.36,.78),vec3(.80,.88,.93),smoothstep(.45,.82,l)),mix(vec3(.06,.13,.38),vec3(.24,.42,.72),smoothstep(.05,.30,l)),uNoc);
     vec3 ja=mix(vec3(.74,.87,.95),vec3(.55,.74,.86),uNoc),ci=mix(vec3(.12,.34,.74),vec3(.04,.09,.30),uNoc);
     ni=mix(ni,b*1.06,cie*.75);ja=mix(ja,vec3(1.,.86,.62),cie);ci=mix(ci,vec3(.78,.52,.56),cie*.8);
     ni=mix(ni,mix(ci,ja,smoothstep(.30,.62,pa+(r.z-.5)*.4)),wr.z*mix(.50,.66,uNoc));
-    ni=mix(ni,mix(vec3(1.,.96,.82),vec3(.98,.79,.27),uNoc),mix(smoothstep(.70,.92,wr.z),smoothstep(.80,.88,wr.z+(r.x-.5)*.05),uNoc)*mix(.42,.97,uNoc));
+    ni=mix(ni,mix(vec3(.94,.97,.99),vec3(.98,.79,.27),uNoc),mix(smoothstep(.70,.92,wr.z),smoothstep(.80,.88,wr.z+(r.x-.5)*.05),uNoc)*mix(.42,.97,uNoc));
     ni=mix(ni,vec3(.86,.88,.62),smoothstep(.10,.03,abs(wr.z-.56+(r.x-.5)*.06))*.62*uNoc);   // nocą gwiazdy, w dzień jasne kłęby
-    return mix(ni,r.w<.5?ci:ja,step(.76,r.y)*mix(.26,.40,uNoc)*(1.-wr.z*.8))*(1.+(r.z-.5)*.10);}
+    ni=mix(ni,r.w<.5?ci:ja,step(.76,r.y)*mix(.26,.40,uNoc)*(1.-wr.z*.8));
+    // blask wokół tarczy: jaśniejsze i ciemniejsze kręgi
+    float ni0=smoothstep(.32,.02,uSlo.y),ks=.5+.5*sin(gS*74.+r.x*2.2),hs=exp(-gS*gS/.017)*uWid.x,km=.5+.5*sin(gM*56.+r.x*2.2),hm=exp(-gM*gM/.042)*uWid.y;
+    ni=mix(ni,mix(mix(vec3(1.,.82,.36),vec3(1.,.95,.70),ks),mix(vec3(1.,.50,.20),vec3(1.,.76,.40),ks),ni0),clamp(hs*1.15,0.,.94));ni=mix(ni,mix(vec3(.38,.56,.70),vec3(.93,.88,.58),km),clamp(hm*1.05,0.,.88));
+    return ni*(1.+(r.z-.5)*.10);}
+  /* tarcze słońca i księżyca są nałożone grubym pędzlem: trzy warstwy osobnych pociągnięć, kładzionych łukiem wokół środka.
+     Kolor zależy od tego, gdzie leży pociągnięcie, a nie piksel, więc brzeg i rożek są poszarpane jak na płótnie.
+     f: faza (tylko księżyc), ks: 1 księżyc, 0 słońce, ni0: jak nisko nad horyzontem */
+  void tarcza(inout vec4 c,vec2 d,float R,float ks,float f,float ni0,float si){float l=length(d);if(l>R*1.5||si<.01)return;vec4 o=vec4(0.);float kr=0.;
+    for(int n=0;n<3;n++){float w=float(n),C=R*(n==0?.66:n==1?.50:.42)*mix(1.,.82,ks);vec2 pz=vec2(.37,.61)*w+vec2(.5),g=floor(d/C+pz);
+      for(int j=-2;j<=2;j++)for(int i=-2;i<=2;i++){vec2 id=g+vec2(float(i),float(j));vec4 h=h4(id*1.7+w*37.+91.+ks*13.);if(n==2&&h.w<.38)continue;vec2 s=(id-pz+.5+(h.xy-.5)*.8)*C;float r=length(s);
+        float gr=R*(n==0?.92:.98);if(r>gr)continue;vec2 u=normalize(vec2(-s.y,s.x)+vec2(.0001,0.));float z0=(h.z-.5)*(r<R*.3?2.6:.55);u=vec2(u.x*cos(z0)-u.y*sin(z0),u.x*sin(z0)+u.y*cos(z0));vec2 v=vec2(-u.y,u.x),q=d-s;
+        float a=dot(q,u)/(C*(1.05+h.w*.45)),b=dot(q,v)/(C*(.36+h.y*.16));b+=a*a*C*(1.05+h.w*.45)*.5/max(r,R*.35)*-1.*sign(dot(s,v))*-.9;
+        float wl=sz(vec2(b*5.+h.x*40.,a*1.1+h.y*17.)),e=a*a+b*b*.9+abs(a)*(wl-.5)*.75,m=smoothstep(1.,.80,e);if(m<.01)continue;
+        vec3 k;if(ks>.5){float x=f<.5?s.x:-s.x,t=cos(6.2832*(f<.5?f:1.-f))*sqrt(max(0.,R*R-s.y*s.y)),q0=(x-t)/R;
+          // rożek: żółć, ochra i pomarańcz; reszta tarczy: blada poświata z zielenią i błękitem; na styku ciemniejszy kontur
+          k=q0>0.?(h.w<.24?vec3(1.,.95,.62):h.w<.62?vec3(1.,.82,.26):h.w<.88?vec3(1.,.70,.14):vec3(.97,.58,.12)):(h.w<.42?vec3(.84,.88,.64):h.w<.72?vec3(.93,.92,.68):h.w<.9?vec3(.66,.79,.70):vec3(.50,.68,.74));if(n==1&&abs(q0-.05)<.07&&abs(t)<R*.9)k=vec3(.92,.50,.13);}
+        else k=mix(r<R*.45?(h.w<.6?vec3(1.,.98,.82):vec3(1.,.92,.55)):h.w<.5?vec3(1.,.86,.36):h.w<.8?vec3(1.,.93,.60):vec3(.99,.72,.20),r<R*.45?(h.w<.6?vec3(1.,.90,.58):vec3(1.,.80,.40)):h.w<.5?vec3(.99,.60,.24):h.w<.8?vec3(1.,.74,.36):vec3(.94,.42,.18),ni0);
+        k*=.90+wl*.20;float gb=(.30+.60*wl)*(1.-b*b*.55)*(.8+.2*h.x);o=vec4(mix(o.rgb,k,m),mix(o.a,gb,m));kr=mix(kr,1.,m);}}
+    o.a=mix(c.a,o.a,smoothstep(R*1.02,R*.72,l));o.rgb/=max(kr,.001);c=mix(c,vec4(o.rgb,o.a),smoothstep(.1,.9,kr)*si);}
+  void tarcze(inout vec4 c,vec2 uv,float nieba){if(nieba<.02)return;vec2 e=uv*2.-1.;vec3 w=normalize(uKz+uKx*e.x+uKy*e.y);float ni0=smoothstep(.32,.02,uSlo.y);
+    tarcza(c,naTarczy(w,uSlo),.056+ni0*.010,0.,0.,ni0,nieba*uWid.x);tarcza(c,naTarczy(w,uKsi),.092,1.,uWid.z,0.,nieba*uWid.y);}
   /* rozmiar kratki, długość i szerokość pędzla, od jakiej ilości szczegółu warstwa się pojawia */
   /* jak dokładnie namalowane: 1 w dużym środku, potem stopniowo coraz luźniej, bez rozmywania */
   float ostre(vec2 uv){vec2 e=abs(uv-.5)*vec2(1.88,1.92);float r=pow(e.x*e.x*e.x+e.y*e.y*e.y,.3333);vec2 q=(uv*uR+uPrz)/uSk;r+=(sz(q/190.)-.5)*.17+(sz(q/60.+7.)-.5)*.06;return 1.-.70*smoothstep(.34,1.24,r*uPole);}
@@ -65,6 +89,7 @@ const mFarba=mk(`varying vec2 vUv;uniform sampler2D tO,tK;uniform vec2 uR,uPrz;u
     if(os>.12)warstwa(c,tw,14.*s,1.12,.56,.014,.042,71.,.28,.62);
     if(uDrobne>.5&&os>.45)warstwa(c,tw,6.4*s,1.12,.52,.035,.085,143.,.55,.85);
     if(os<.62)warstwa(c,tw,36.*s,1.16,.50,-1.,-.5,211.,.55,.20);   // przy brzegach same szerokie pociągnięcia
+    tarcze(c,vUv,uNieb*smoothstep(.75,.25,textureLod(tO,vUv,0.).a));
     // oczy, litery i cienkie linie zostają czytelne
     vec3 k=textureLod(tK,vUv,1.).rgb;float d=sqrt(k.x+k.z),oq=smoothstep(.35,1.,os);c.rgb=mix(c.rgb,o,max((smoothstep(.05,.17,d)*mix(.50,.80,gran)+.10)*oq*mix(1.,ob,uNieb),tw*oq*(.10+.78*smoothstep(.012,.07,d))));
     gl_FragColor=vec4(clamp(c.rgb,0.,1.),c.a);}`,U);

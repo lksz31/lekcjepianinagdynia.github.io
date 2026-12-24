@@ -1,6 +1,6 @@
 /* Słowa do znalezienia na zdjęciach: części domów, drzew i mebli, niebo, ziemia pod nogami oraz drobne stworzenia,
    które widać dopiero po przybliżeniu. Każdy wpis: hiszpański, polski, miejsce, promień. */
-import {THREE,V,rng,H,w,macierz,tu,daj,cele,klocek,walec,toczony,slowo,odDrogi,trawaTu,srodekKan,lustroRzeki,MORZE,PLAC,slonceU} from './silnik.js';
+import {THREE,V,rng,H,w,macierz,tu,daj,cele,klocek,walec,toczony,slowo,odDrogi,trawaTu,srodekKan,lustroRzeki,MORZE,PLAC,slonceU,ciala} from './silnik.js';
 import {ziemia,DRZEWA,CIOCIA} from './swiat.js';
 /* słowa w bieżącym układzie: [es, pl, x, y, z, r]; o – dodatkowe cechy (np. drobne: trzeba przybliżyć) */
 export const sl=(l,o)=>{for(const [es,pl,x,y,z,r] of l){slowo(es,pl,x,y,z,r);if(o)Object.assign(cele.at(-1),o)}};
@@ -130,7 +130,7 @@ export function biezace(kam,S,npc,poleXZ,wSrodku){const l=[],k=kam.position,h=S.
   // niebo: stałe kierunki, więc znaki nie jadą razem z widokiem
   const nb=(es,pl,az,el,r,o)=>{_d.set(Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el)).multiplyScalar(700);l.push({es,pl,p:V().copy(k).add(_d),r,niebo:1,...o})};
   for(let i=0;i<8;i++){const a=i*.785;nb(noc?'la noche':'el cielo',noc?'noc':'niebo',a,.62,60);if(noc)nb('la estrella','gwiazda',a+.35,.42,36);else nb('la nube','chmura',a+.35,.40,46);if(h>5&&h<8)nb('el amanecer','świt',a+.2,.2,40);if(h>18.5&&h<21)nb('el atardecer','zachód słońca',a+.2,.2,40)}
-  {const u=slonceU.value;nb(noc?'la luna':'el sol',noc?'księżyc':'słońce',Math.atan2(u.x,u.z),Math.asin(u.y),34)}l.push(PK('el horizonte','horyzont',k.x,MORZE+4,-900,40,{niebo:1}));
+  for(const [u,ile,es,pl] of [[ciala.slo.value,ciala.wid.value.x,'el sol','słońce'],[ciala.ksi.value,ciala.wid.value.y,'la luna','księżyc']])if(ile>.4&&u.y>.01)nb(es,pl,Math.atan2(u.x,u.z),Math.asin(u.y),32);l.push(PK('el horizonte','horyzont',k.x,MORZE+4,-900,40,{niebo:1}));
   // ziemia: punkty na stałej kratce wokół
   const g=5.5,i0=Math.round(k.x/g),j0=Math.round(k.z/g);for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++){const a=i0+i,b=j0+j,x=(a+.35*Math.sin(a*12.9+b*7.1))*g,z=(b+.35*Math.sin(a*3.7+b*11.3))*g,y=ziemia(x,z),d=Math.hypot(x,z),o=odDrogi(x,z);
     if(d<PLAC)continue;const st=Math.hypot(ziemia(x+1,z)-ziemia(x-1,z),ziemia(x,z+1)-ziemia(x,z-1))/2;
