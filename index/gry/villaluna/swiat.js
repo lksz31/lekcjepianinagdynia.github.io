@@ -68,7 +68,7 @@ export function zmienTeren(x0,z0,x1,z1,f){
 }
 const mT=new THREE.Matrix4();
 /* ---------- krajobraz ---------- */
-const vN=V();function normalneB(b,T,no,i0=0,i1=b.n,j0=0,j1=b.m){const {n,m}=b,S=n+1,dx=SW.w/NX/b.k,dz=SW.d/NZ/b.k;for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const q=j*S+i;if(!i||!j||i===n||j===m){const x=b.X(i),z=b.Z(j);vN.set((ziemia(x-1,z)-ziemia(x+1,z))/2,1,(ziemia(x,z-1)-ziemia(x,z+1))/2)}else vN.set((T[q-1]-T[q+1])/(2*dx),1,(T[q-S]-T[q+S])/(2*dz));vN.normalize();no[q*3]=vN.x;no[q*3+1]=vN.y;no[q*3+2]=vN.z}}
+const vN=V();function normalneB(b,T,no,i0=0,i1=b.n,j0=0,j1=b.m){const {n,m}=b,S=n+1,dx=SW.w/NX/b.k,dz=SW.d/NZ/b.k;for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const q=j*S+i;if(!i||!j||i===n||j===m){const x=b.X(i),z=b.Z(j);vN.set((ziemia(x-1,z)-ziemia(x+1,z))/2,1,(ziemia(x,z-1)-ziemia(x,z+1))/2)}else if(b.d){/* nad jaskinią są dwie warstwy: sąsiad to ta, która leży bliżej */const y=T[q],s=e=>Math.abs(b.d[e]-y)<Math.abs(b.h[e]-y)?b.d[e]:b.h[e];vN.set((s(q-1)-s(q+1))/(2*dx),1,(s(q-S)-s(q+S))/(2*dz))}else vN.set((T[q-1]-T[q+1])/(2*dx),1,(T[q-S]-T[q+S])/(2*dz));vN.normalize();no[q*3]=vN.x;no[q*3+1]=vN.y;no[q*3+2]=vN.z}}
 export function krajobraz(){
   const n=(NX+1)*(NZ+1),ps=new Float32Array(n*3),ks=new Float32Array(n*3),us=new Float32Array(n*2),k=new THREE.Color(),W=NX+1;
   const barwa=(x,z,y,wn)=>{const t=trawaTu(x,z),f=fbm(x/90+3,z/90+3,12,3,140),mokro=gl(-24.6,-26,y);

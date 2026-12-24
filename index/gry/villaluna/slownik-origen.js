@@ -398,6 +398,7 @@ solo|sam|łac. solus; por. „solo”
 sonámbulo|lunatykujący; lunatyk|łac. somnus „sen” + ambulare „chodzić”
 sordo|głuchy|łac. surdus
 suave|miękki, łagodny|łac. suavis
+subterráneo|podziemny|łac. subterraneus: sub „pod” + terra „ziemia”
 sucio|brudny|łac. sucidus „soczysty, tłusty”
 suelto|luźny|łac. solutus
 suyo|jego, jej, ich|łac. suus
@@ -461,6 +462,7 @@ el alumno|uczeń|łac. alumnus „wychowanek”
 la alumna|uczennica|łac. alumna „wychowanka”
 el amanecer|świt|od mañana „rano”
 la amapola|mak|z arabskiego, od łac. papaver
+la amatista|ametyst|łac. amethystus, z gr. améthystos „nieupijający się”: wierzono, że ten kamień chroni przed upiciem
 el amigo|przyjaciel|łac. amicus
 la amiga|przyjaciółka|łac. amica
 el amor|miłość|łac. amor
@@ -523,6 +525,7 @@ el borde|brzeg, krawędź|fr. bord
 el bosque|las|pochodzenie niepewne; por. ang. bush
 la bota|but|fr. botte
 el botón|guzik|fr. bouton, od „wypychać”
+la bóveda|sklepienie|łac. ludowa *volvita, od volvere „toczyć, zataczać łuk”
 la boya|boja|fr. dawne boie; por. „boja”
 la brasa|żar|może z germańskiego; por. fr. braise
 el brazo|ramię|łac. brachium
@@ -708,10 +711,13 @@ la estalagmita|stalagmit (naciek rosnący z ziemi)|gr. stalagma „kropla”
 la etiqueta|metka, etykieta|fr. étiquette; por. „etykieta”
 la excusa|wymówka|od excusar, łac. excusare
 el extremo|koniec, skraj|łac. extremus „najdalszy”
+la filtración|przesiąkanie, przeciek|od filtrar „przesączać”, a to od śrdw. łac. filtrum „filc”: przez filc cedzono płyny
 la flora|flora, roślinność|łac. Flora, bogini kwiatów
 el flotador|pływak, spławik|od flotar „unosić się na wodzie”
+la galería|korytarz (w kopalni, jaskini); galeria|wł. galleria, od śrdw. łac. galilaea „przedsionek kościoła”
 la garantía|gwarancja|fr. garantie
 la garza|czapla|pochodzenie niepewne, słowo starsze niż łacina
+la geoda|geoda, kamień z kryształami w środku|łac. geodes, z gr. geṓdēs „ziemisty”, od gê „ziemia”
 la guindilla|ostra papryczka|od la guinda „wiśnia” + -illa „mała”
 el guisante|groszek|od łac. pisum „groch”
 la hebra|nitka|łac. fibra „włókno”
@@ -805,6 +811,7 @@ el tablón|gruba deska|od la tabla „deska” + -ón „duża”
 el taburete|taboret|fr. tabouret; por. „taboret”
 el tampón|poduszka do pieczątek|fr. tampon; por. „tampon”
 la tortura|tortura|łac. tortura „skręcanie”
+el tragaluz|świetlik, okienko w dachu|tragar „połykać” + luz „światło”: „połykacz światła”
 el tren|pociąg|fr. train
 el trinquete|zapadka|pochodzenie niepewne
 la trompeta|trąbka|fr. trompette
