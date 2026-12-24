@@ -50,7 +50,7 @@ const zajecie=(id,co,i)=>ZAJ[id+co]??={
  leer:{v:['leer','czytać'],zd:[`${i} está leyendo el tablón.`,`${i} czyta tablicę na placu.`],k:[0,.72,.30],rz:{},r:t=>({n:-.10,obr:.16*sin(t*.55),l:-.06,p:-.75-.25*max(0,sin(t*.8)),skok:.015*max(0,sin(t*3.1))})},
  quejarse:{v:['quejarse','narzekać'],zd:[`${i} se está quejando del tablón.`,`${i} narzeka na tablicę.`],k:[0,.72,.30],rz:{},r:t=>({obr:.20*sin(t*3.6)*(sin(t*.7)>0?1:.15),l:-.55-.35*max(0,sin(t*2.3)),p:-.55-.35*max(0,sin(t*2.3+1)),poch:.05})},
  borrar:{v:['borrar','ścierać, wymazywać'],zd:[`${i} está borrando una palabra del tablón.`,`${i} ściera słowo z tablicy.`],k:[.12,1.0,.42],
-  rz:{szmata(){X.daj('kolor',new THREE.SphereGeometry(.085,12,8).scale(1.3,.8,.35),0,0,0,0,0,0,0xd8cdb4)}},r(t,u){const a=-2.0+.20*sin(t*5),d=u.dlon(2,a);u.szmata.position.set(d.x,d.y,d.z+.03);return{p:a,l:-.1,obr:.13*sin(t*5),poch:.04}}}}[co];
+  rz:{szmata(){X.daj('kolor',new THREE.SphereGeometry(.085,12,8).scale(1.3,.8,.35),0,0,0,0,0,0,0xd8cdb4)}},r(t,u){u.szmata.position.set(-.19*u.h+.09*sin(t*5),.72*u.h+.05*sin(t*1.3),.335*u.h);u.chwyt(2,0,0,-.05,u.szmata);return{p:-2,l:-.1,obr:.05*sin(t*5),poch:.04}}}}[co];
 export const SLOWA_TABLONU=()=>[['el tablón','tablica ogłoszeń'],['leer','czytać'],['quejarse','narzekać'],['borrar','ścierać, wymazywać'],['el clavo','gwóźdź']];
 
 export function stworzTablon({P,S,ja,npc,LUDZIE,el,esT,gzik,arkusz,zapytaj,mow,rzuca,lubGo,dostan,zapisz,zrob,rozglos,gosc,wolno,pl,DZ,$,glos,nr}){
@@ -58,7 +58,8 @@ export function stworzTablon({P,S,ja,npc,LUDZIE,el,esT,gzik,arkusz,zapytaj,mow,r
   const daleko=()=>hypot(ja.x-TABLON.x,ja.z-TABLON.z),blisko=()=>!ja.jask&&daleko()<13;
   /* ---------- deska i słowa ---------- */
   function postaw(){c=document.createElement('canvas');c.width=PW;c.height=PH;t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;const m=new THREE.MeshStandardMaterial({map:t,roughness:.92});
-    for(const q of [0,1]){const p=new THREE.Mesh(new THREE.PlaneGeometry(TABLON.sz,TABLON.wy),m);p.applyMatrix4(macierz(TABLON.x,W.ziemia(TABLON.x,TABLON.z)+TABLON.y,TABLON.z,TABLON.ry+q*Math.PI).multiply(macierz(0,0,.036)));p.receiveShadow=true;X.scena.add(p)}
+    // słowa są tylko z przodu; z tyłu zostają gołe deski
+    {const p=new THREE.Mesh(new THREE.PlaneGeometry(TABLON.sz,TABLON.wy),m);p.applyMatrix4(macierz(TABLON.x,W.ziemia(TABLON.x,TABLON.z)+TABLON.y,TABLON.z,TABLON.ry).multiply(macierz(0,0,.036)));p.receiveShadow=true;X.scena.add(p)}
     const f=document.fonts;f?.load?.('700 44px Caveat').then(()=>{brudne=true},()=>{})}
   function tlo(q){q.globalAlpha=1;for(let i=0;i<5;i++){q.fillStyle=['#e6dcc2','#eadfc6','#e2d6ba','#e9dec4','#e4d9be'][i];q.fillRect(0,i*PH/5,PW,PH/5+1);q.fillStyle='rgba(96,70,40,.30)';q.fillRect(0,i*PH/5,PW,3)}
     for(let i=0;i<150;i++){q.fillStyle=`rgba(120,88,48,${.03+los('s',i)*.07})`;q.fillRect(los('x',i)*PW,los('y',i)*PH,60+los('d',i)*260,1.5)}
@@ -117,7 +118,7 @@ export function stworzTablon({P,S,ja,npc,LUDZIE,el,esT,gzik,arkusz,zapytaj,mow,r
   return{
     ustaw(){if(!c)postaw();if(!gosc()&&!T()){const l=Object.keys(P.slowa||{}).slice(-24);S().tablon={l:[],n:0,d:0};for(const es of l)regula(0,{es})}for(const w of T()?.l||[])stan.set(w.es,{p:1,m:w.z?1:0});brudne=true},
     /* każde nowe słowo z notesu trafia na plac */
-    slowo(es){if(c&&S())zrob('tablon',{es})},
+    zajTest:(id,co)=>zajecie(id,co,LUDZIE[id].i),slowo(es){if(c&&S())zrob('tablon',{es})},
     regula,plan,opcje,wola,karta,przypomnij,stan,
-    oferty(daje,patrzy,of,wn){if(wn||daleko()>4.6)return;const y=W.ziemia(TABLON.x,TABLON.z),w=patrzy(TABLON.x,y+1.5,TABLON.z,4.6,.55,[.95,.7,.8]);const q=daleko()||1;patrzy.p=[TABLON.x+(ja.x-TABLON.x)/q*.4,y+.70,TABLON.z+(ja.z-TABLON.z)/q*.4];daje(w,()=>of('el tablón','tablica ogłoszeń','Lee',karta))},
+    oferty(daje,patrzy,of,wn){if(wn||daleko()>4.6||(ja.x-TABLON.x)*sin(TABLON.ry)+(ja.z-TABLON.z)*Math.cos(TABLON.ry)<.1)return;const y=W.ziemia(TABLON.x,TABLON.z),w=patrzy(TABLON.x,y+1.5,TABLON.z,4.6,.55,[.95,.7,.8]);const q=daleko()||1;patrzy.p=[TABLON.x+(ja.x-TABLON.x)/q*.4,y+.70,TABLON.z+(ja.z-TABLON.z)/q*.4];daje(w,()=>of('el tablón','tablica ogłoszeń','Lee',karta))},
     tyk(dt){if(!c)return;cisza-=dt;ruch(dt);rozmowa(dt);odliczanie-=dt;if(odliczanie<=0){odliczanie=1;if(!gosc())scieraj()}}}}

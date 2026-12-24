@@ -27,12 +27,12 @@ export function ubierz(zw,w,wyg,pole){
   const lk=wyg.lk??0x5a4030,naSk=(y,k,r)=>w.farba(pkt(y,k),pkt(y,k),r,lk,.12);
   if(wyg.la==='manchas')for(const [y,k,r] of [[.80,.75,.10],[.70,-2.5,.12],[.34,-1.15,.10],[.24,2.2,.12],[.42,2.9,.09],[.86,-.9,.07],[.18,.6,.07]])naSk(y*(zw==='H'?.74:1),k,r);
   else if(wyg.la==='rayas'){for(const y of [.17,.27,.37,.62,.72,.82])for(const s of [1,-1]){const Y=y*(zw==='H'?.74:1),p=[.72,1.5,2.3,3.05].map((k,i)=>pkt(Y+(i-1)*.012,k*s));for(let i=0;i<3;i++)w.farba(p[i],p[i+1],.014+i*.004,lk,.2)}}
-  else if(wyg.la==='calcetines'){w.farba([-.30,.02,.06],[.30,.02,.06],.105,lk,.06);for(const b of w.br)if(b.cz>1){const p=b.t?b.b:[b.c[0],b.c[1]-b.r[1]*.7,b.c[2]];w.farba(p,p,(b.t?b.r2:max(b.r[0],b.r[2]))*1.45,lk,.1)}}
+  else if(wyg.la==='calcetines'){w.farba([-.30,.02,.06],[.30,.02,.06],.105,lk,.06);for(const b of w.br)if(b.cz>1&&(b.ram===undefined||b.ram===2&&!b.t)){const p=b.t?b.b:[b.c[0],b.c[1]-b.r[1]*.7,b.c[2]];w.farba(p,p,(b.t?b.r2:max(b.r[0],b.r[2]))*1.45,lk,.1)}}
   else if(wyg.la==='antifaz')for(const o of w.oczy){const p=o.p,s=Math.sign(p[0]);w.farba(p,[p[0]+s*.07,p[1]-.012,p[2]-.06],o.r*(o.bialko?1.35:2.1),lk,.10)}
   /* --- ubranie --- */
   const uk=wyg.uk??0x2f6a9a,ja=new THREE.Color(uk),pasW=.33*q,karcz=S-.012,dol=wyg.ub==='vestido'?.24*q:.20*q;let pol=null;
   const tarcza=(y,k,r,g,kol,o=.012)=>{const p=pkt(y,k,o);w.geo(new THREE.CylinderGeometry(r,r,g,14).rotateX(PI/2).rotateY(k),kol,...p)};
-  if(['camiseta','marinera','vestido'].includes(wyg.ub)){pol=(p,b,t)=>b.cz>1?b.t?(.60-t)*.2:(p[1]-b.c[1]):b.cz>=0?p[1]-dol:kolec(zw,b)||(b.t?b.b[2]<-.2:b.c[2]<-.15&&b.r[0]<.12)?-.05:min(karcz-p[1],p[1]-dol);
+  if(['camiseta','marinera','vestido'].includes(wyg.ub)){pol=(p,b,t)=>b.cz>1?b.ram!==undefined?(.46-(b.t&&b.ram<2?(b.ram+t)/2:1))*.26:b.t?(.60-t)*.2:(p[1]-b.c[1]):b.cz>=0?p[1]-dol:kolec(zw,b)||(b.t?b.b[2]<-.2:b.c[2]<-.15&&b.r[0]<.12)?-.05:min(karcz-p[1],p[1]-dol);
     if(wyg.ub!=='vestido')pas(dol+.004,.0075,ja.clone().multiplyScalar(.8),.2);else{const N=40,P=[],X=[];for(const [y,m,o] of [[.30*q,1,.012],[.23*q,1.10,.02],[.13*q,1.26,.03],[.11*q,1.27,.03]])for(let i=0;i<=N;i++){const k=i/N*2*PI,r=(promien(max(y,.24*q),k)+o)*m*(1+.035*sin(k*9)*(m-1)*4);P.push(sin(k)*r,y,cos(k)*r)}
       for(let j=0;j<3;j++)for(let i=0;i<N;i++){const a=j*(N+1)+i,b=a+1,c=a+N+1,d=c+1;X.push(a,c,b,b,c,d)}const g=new THREE.BufferGeometry().setAttribute('position',new THREE.Float32BufferAttribute(P,3)).setAttribute('uv',new THREE.Float32BufferAttribute(new Array(P.length/3*2).fill(0),2));g.setIndex(X);g.computeVertexNormals();w.geo(g,uk);pas(.30*q,.011,ja.clone().multiplyScalar(.72),.6)}}
   else if(wyg.ub==='peto'){const sz=.115;pol=(p,b)=>b.cz>1?-.05:b.cz>=0?p[1]-.10:(b.t?b.b[2]<-.2:b.c[2]<-.15&&b.r[0]<.12)||kolec(zw,b)?-.05:max(pasW-p[1],p[2]>0?min(sz-abs(p[0]),karcz-.045-p[1]):-.05);
