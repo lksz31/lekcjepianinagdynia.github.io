@@ -76,7 +76,7 @@ export function stworzLitery(G){
   function ruch(m,id,dot){
     if(!stol)return;const p=palce.get(id);if(p){p.x=m.x;p.y=m.y}if(palce.size>=2){const [a,b]=[...palce.values()],d=hypot(a.x-b.x,a.y-b.y);stol.pochyl((d-szcz)/260);szcz=d;return}
     if(!chw||chw.id!==id){const c=coPod(m,dot);nad=c.t==='rzecz'?c.r:'';stol.nad(nad);if(!dot){G.lapa(c.t==='rzecz'?'palec':c.t?'lapa':'');stol.cel(wyb&&c.t==='pole'&&moja()&&wolne(c.i)?c.i:-1)}return}
-    const a=m.x-chw.x,b=m.y-chw.y;chw.x=m.x;chw.y=m.y;chw.d+=Math.abs(a)+Math.abs(b);if(chw.d<(dot?9:5))return;
+    const a=m.x-chw.x,b=m.y-chw.y;chw.x=m.x;chw.y=m.y;chw.d=Math.max(chw.d,Math.hypot(m.x-chw.x0,m.y-chw.y0));if(chw.d<(dot?9:5))return;
     if(chw.o){if(!chw.rusza){chw.rusza=true;chw.skad={pole:chw.o.pole,wor:chw.o.wor};chw.o.pole=-1;chw.o.wor=false;wyb=null;stol.wyglad(chw.o.k,'nowa');DZ.wez();pokazRzeczy()}nies(m)}
     else if(!stol.czyZwija())stol.patrz(a,b,dot?.0036:.0030)}
   const wolne=i=>i>=0&&!g().pl[i]&&!reka.some(o=>o.pole===i);
@@ -126,7 +126,7 @@ export function stworzLitery(G){
     pozniej(()=>{poloz(q,1,m);zapiszRuch(q);zgraj();m.uk.forEach((_,i)=>pozniej(()=>DZ.wez(),i*280+350));pozniej(()=>{zajete=false;nauka(m);const s=m.slowa[0].s,z=znaczy(s);if(npc[q.id])npc[q.id].mowi=2;const t=GADKI.ich[q.his.length%GADKI.ich.length];tekst=[`«${z[0]}». ${t[0]}`,`${m.slowa.map(x=>opis(x.s)).join('; ')}. +${m.pkt} puntos`,1];G.czytaj(z[0]);oglos();if(!koniec())pokaz()},m.uk.length*280+500)},900)}
   function koniec(){const q=g(),w=wynik(q);if(w<0)return false;const id=q.id,n=q.n,zl=q.zl.map(s=>znaczy(s).slice(0,2)),wyg=q.p[ja]>q.p[1]||w===ja,awans=wyg&&n===L.poz&&L.poz<6,moje=q.p[ja],jego=q.p[1],goscie=q.kto.length>2,pierwszy=w===ja;if(!wsp)L.zacz=wyg?id:'';if(wyg){L.wyg[id]=(L.wyg[id]||0)+1;if(awans)L.poz++}const m=wyg?15+n*10+q.uz.length*5+(goscie&&pierwszy?10:0):4,tab=goscie?` ${q.kto.map((_,i)=>`${imie(i)}: ${q.p[i]}`).join(', ')}.`:'',byl=!!wsp;zajete=true;tekst=[wyg?'¡Has ganado!':'Se acabó.',wyg?'¡Victoria!':'Fin de la partida.'];pokaz();
     pozniej(()=>{zajete=false;if(!byl)L.gra=null;odloz();G.dostan({monety:m},true);if(wyg)DZ.wielkie();const t=GADKI[wyg?'przegr':'wygr'][L.gier%2];
-      const dalej=()=>mow(id,`${t[0]} ${moje} a ${jego}.`,`${t[1]} Wynik: ${moje} do ${jego}.${tab}`,[{es:'Repasamos las palabras de oro.',pl:'Repasamos las palabras de oro (+2 monedas por cada una).',f:()=>kilka(zl,'Palabras de oro',()=>{G.dostan({monety:zl.length*2},true);mow(id,'Las palabras ya son tuyas.','Estas palabras ya son tuyas.')})},{es:'Otra partida.',pl:'Jeszcze jedna partia.',f:()=>zagraj(id)},{es:'Hasta luego.',pl:'Do zobaczenia.',f:()=>{}}]);
+      const dalej=()=>mow(id,`${t[0]}\n${moje} a ${jego}.`,`${t[1]} Wynik: ${moje} do ${jego}.${tab}`,[{es:'Repasamos las palabras de oro.',pl:'Repasamos las palabras de oro (+2 monedas por cada una).',f:()=>kilka(zl,'Palabras de oro',()=>{G.dostan({monety:zl.length*2},true);mow(id,'Las palabras ya son tuyas.','Estas palabras ya son tuyas.')})},{es:'Otra partida.',pl:'Jeszcze jedna partia.',f:()=>zagraj(id)},{es:'Hasta luego.',pl:'Do zobaczenia.',f:()=>{}}]);
       if(awans){const nast=poziomZ(L.poz).map(imieN);wizja(L.poz<6?`Nivel ${POZ[L.poz]}: ${NAZWA[L.poz]}\nAhora juegan contigo: ${nast.join(', ')}.`:'¡Guardián de las palabras!\nGanas en todos los niveles, de A1 a C2.','',6500);setTimeout(dalej,3200)}else dalej();G.zapisz()},2400);return true}
 
   /* ---------- co klatkę ---------- */

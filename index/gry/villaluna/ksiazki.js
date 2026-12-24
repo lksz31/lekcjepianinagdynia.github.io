@@ -105,7 +105,7 @@ export function stworzKsiazki({P,el,gzik,esT,arkusz,sluchaj,przestan,mikrofon,na
   function wybor(){const d=el('div','papier'),h=el('h2','','Los libros');h.lang='es';d.append(h);const u=el('ul');for(const id in P.ksiazki){const li=el('li');li.append(esT(KSIAZKI[id].t[0]),gzik('Leer',()=>otworz(id)));u.append(li)}d.append(u,gzik('Dejarlos aquí',()=>{$('arkusz').hidden=true}));arkusz(d)}
   const zamk=()=>{przestan();Lektor.stop();pis=null;$('arkusz').hidden=true;ustaw()};let pis=null;
   /* okładka z dedykacją */
-  function otworz(id){const K=KSIAZKI[id],d=el('div','papier tom'),h=el('h1','',K.t[0]);h.lang='es';const p=el('p','reka',K.d[0]);p.lang='es';const r=el('div','rzad');r.append(gzik('Abrir el libro',()=>strona(id,Math.min(P.ksiazki[id]||0,3)),'wazny'),gzik('Cerrar el libro',zamk));d.append(h,p,r);arkusz(d);Lektor.mow(K.t[0]+'. '+K.d[0],'ja')}
+  function otworz(id){const K=KSIAZKI[id],d=el('div','papier tom'),h=el('h1','',K.t[0]);h.lang='es';const p=el('p','reka',K.d[0]);p.lang='es';const r=el('div','rzad');r.append(gzik('Abrir el libro',()=>strona(id,Math.min(P.ksiazki[id]||0,3)),'wazny'),gzik('Cerrar el libro',zamk));d.append(h,p,r);arkusz(d);Lektor.mow(K.t[0]+'. '+K.d[0])}
   function strona(id,n){
     const K=KSIAZKI[id],[z,es,pl,def,zpl]=K.s[n],{luka,pelne,forma}=cz(z),d=el('div','papier tom'),h=el('h2','maly',K.t[0]);h.lang='es';let jest=(P.ksiazki[id]||0)>n;
     const t=el('p','druk',jest?pelne:luka);t.lang='es';const c=el('canvas');c.width=760;c.height=150;c.setAttribute('role','img');
@@ -113,14 +113,14 @@ export function stworzKsiazki({P,el,gzik,esT,arkusz,sluchaj,przestan,mikrofon,na
     const kon=el('div','rzad'),st=mikrofon(),f=el('form'),i=el('input');i.lang='es';i.autocomplete='off';i.autocapitalize='off';i.spellcheck=false;i.maxLength=40;i.setAttribute('aria-label','La palabra en español');i.placeholder='o escribe';const bs=gzik('Comprobar',()=>{},'wazny');bs.type='submit';f.append(i,bs);
     const co=el('p','',def);co.lang='es';co.hidden=true;const tl=el('p','tlum',pl);tl.lang='pl';tl.hidden=true;
     const pyt=gzik('¿Qué significa?',()=>{if(co.hidden)co.hidden=false;else{tl.hidden=false;pyt.remove()}}),dal=()=>gzik(n<3?'Pasar la página':'Cerrar el libro',()=>n<3?strona(id,n+1):koniec(id),'wazny');
-    const czyta=()=>{if(sluch)przestan();Lektor.mow(pelne,'ja',{wolniej:1});if(sluch)sluchaj(sluch)};
-    const ma=()=>{const z2=el('p','tlum',zpl);z2.lang='pl';t.textContent=pelne;kon.replaceChildren(gzik('Escuchar',()=>Lektor.mow(pelne,'ja')),dal(),...(n<3?[gzik('Cerrar el libro',zamk)]:[]));st.remove();f.remove();pyt.remove();co.hidden=false;tl.hidden=false;tl.textContent=pl;d.insertBefore(tl,co);d.insertBefore(z2,kon)};
+    const czyta=()=>{if(sluch)przestan();Lektor.mow(pelne,'nikt',{wolniej:1});if(sluch)sluchaj(sluch)};
+    const ma=()=>{const z2=el('p','tlum',zpl);z2.lang='pl';t.textContent=pelne;kon.replaceChildren(gzik('Escuchar',()=>Lektor.mow(pelne)),dal(),...(n<3?[gzik('Cerrar el libro',zamk)]:[]));st.remove();f.remove();pyt.remove();co.hidden=false;tl.hidden=false;tl.textContent=pl;d.insertBefore(tl,co);d.insertBefore(z2,kon)};
     let sluch=null;const traf=x=>Mowa.pasuje(x,es,'es')||Mowa.pasuje(x,forma,'es');
     const ocen=(l,kon2)=>{if(jest||!l.some(traf)){if(kon2&&!jest){napiszS(`«${l[0]}»? Todavía no.`);DZ.nie()}return false}jest=true;sluch=null;przestan();P.ksiazki[id]=Math.max(P.ksiazki[id]||0,n+1);(P.zd??={})[es]=[pelne,zpl];poznaj(es,pl,null,true);DZ.slowo();zapisz();pi.pisz(forma,{reka:1,kol:'#1c4f9c'});ma();return true};
     f.onsubmit=e=>{e.preventDefault();if(i.value.trim())ocen([i.value.trim()],true)};
     if(jest)pi.ustaw(forma,{reka:1,kol:'#1c4f9c'});else pi.ustaw(forma,{wolno:9});
     d.append(h,t,c);if(jest){d.append(co,tl,kon);ma()}else{d.append(st,f,co,tl,kon);kon.append(gzik('Escuchar',czyta),pyt,gzik('Cerrar el libro',zamk))}
-    arkusz(d);if(jest)return;sluch=(l,k)=>ocen(l,k);Lektor.mow(pelne,'ja',{wolniej:1});sluchaj(sluch);
+    arkusz(d);if(jest)return;sluch=(l,k)=>ocen(l,k);Lektor.mow(pelne,'nikt',{wolniej:1});sluchaj(sluch);
     // chwila na przeczytanie, potem druk zaczyna spływać
     setTimeout(()=>{if(pis===pi&&!jest&&!$('arkusz').hidden){DZ.plusk?.();pi.splyn()}},2600)}
   function koniec(id){zamk();if((P.ksiazki[id]||0)>=4)DZ.slowo()}

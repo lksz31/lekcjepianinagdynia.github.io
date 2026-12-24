@@ -30,14 +30,14 @@ export function stworzKolo(gr,{el,sekcja,lista,wez}){
   let l=[],wyb=-1,otw=0,wyj=0,R=.2,sr=[0,0],kl='',start=null;
   const jest=()=>!sekcja.hidden,ust=i=>{if(i!==wyb){wyb=i;kl=''}},nazwa=i=>l[i]?l[i][1]:'';
   function maluj(){const g=c.getContext('2d'),n=l.length,K=PI*2/n;g.clearRect(0,0,1024,1024);g.translate(512,512);
-    for(let i=0;i<n;i++){const a=i*K-PI/2-K/2,w=i===wyb;g.beginPath();g.arc(0,0,w?506:492,a+.012,a+K-.012);g.arc(0,0,196,a+K-.03,a+.03,true);g.closePath();g.fillStyle=w?'#f3c55aee':'#f7efdcd8';g.fill();g.lineWidth=w?7:4;g.strokeStyle=w?'#a43a22':'#b99a63';g.stroke()}
+    for(let i=0;i<n;i++){const a=i*K-PI/2-K/2,w=i===wyb;g.beginPath();if(n<2){g.arc(0,0,w?506:492,0,PI*2);g.moveTo(196,0);g.arc(0,0,196,PI*2,0,true)}else{g.arc(0,0,w?506:492,a+.012,a+K-.012);g.arc(0,0,196,a+K-.03,a+.03,true)}g.closePath();g.fillStyle=w?'#f3c55aee':'#f7efdcd8';g.fill();g.lineWidth=w?7:4;g.strokeStyle=w?'#a43a22':'#b99a63';g.stroke()}
     g.beginPath();g.arc(0,0,182,0,7);g.fillStyle='#f7efdcf0';g.fill();g.lineWidth=4;g.strokeStyle='#b99a63';g.stroke();g.textAlign='center';g.textBaseline='middle';const t=wyb>=0?nazwa(wyb).split(' '):['¿Qué','quieres','sacar?'],w=wyb>=0?[t[0],t.slice(1).join(' ')]:t;g.fillStyle=wyb>=0?'#1c4f9c':'#2b2a33';w.forEach((x,i)=>{let r=wyb>=0?i?86:58:60;g.font=`700 ${r}px Caveat,"Segoe Print",cursive`;const q=g.measureText(x).width;if(q>330)g.font=`700 ${r*330/q|0}px Caveat,"Segoe Print",cursive`;g.fillText(x,0,(i-(w.length-1)/2)*62)});g.setTransform(1,0,0,1,0,0);tx.needsUpdate=true}
   /* pole pod wskaźnikiem: kierunek liczy się od miejsca przytrzymania albo od środka koła */
   const zKata=(a,b)=>{const n=l.length,K=PI*2/n;return Math.floor(((Math.atan2(b,a)+PI/2+K/2)%(PI*2)+PI*2)%(PI*2)/K)%n};
   function zamknij(){sekcja.hidden=true;start=null}
   function bierz(i){const q=l[i];zamknij();if(q)wez(q[0])}
   return{jest,zamknij,bierz,
-    otworz(x,y,trzyma){l=lista();if(l.length<2)return false;wyb=-1;kl='';start=trzyma?{x,y}:null;sekcja.replaceChildren(...l.map(([,t],i)=>{const b=el('button','',t);b.type='button';b.onfocus=()=>ust(i);b.onclick=()=>bierz(i);return b}));sekcja.hidden=false;return true},
+    otworz(x,y,trzyma){l=lista();if(!l.length)return false;wyb=-1;kl='';start=trzyma?{x,y}:null;sekcja.replaceChildren(...l.map(([,t],i)=>{const b=el('button','',t);b.type='button';b.onfocus=()=>ust(i);b.onclick=()=>bierz(i);return b}));sekcja.hidden=false;return true},
     /* trzyma: palec albo przycisk wciąż wciśnięty */
     ruch(x,y){if(start){const a=x-start.x,b=y-start.y;ust(Math.hypot(a,b)>26?zKata(a,b):-1);return}const a=x-sr[0],b=y-sr[1],d=Math.hypot(a,b)/sr[2];ust(d>.34&&d<1.12?zKata(a,b):-1)},
     pusc(x,y){if(!start)return;this.ruch(x,y);const i=wyb;start=null;if(i>=0)bierz(i)},

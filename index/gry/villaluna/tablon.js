@@ -12,20 +12,20 @@ const los=(...a)=>{let h=2166136261;for(const c of a.join('|'))h=Math.imul(h^c.c
 /* pierwsze słowa trafiają na środek, następne coraz dalej, więc żadne nie zmienia miejsca */
 const POLA=[...Array(ILE).keys()].sort((a,b)=>{const o=i=>hypot((i%KOL-1.5)*1.5,floor(i/KOL)-3.2)+los('p',i)*2.2;return o(a)-o(b)});
 const ZA=['paco','ines','luis','kram','duende'],PRZECIW=['maria','pedro','luz'];
-/* okrzyki, gdy na tablicy pojawia się nowe słowo ({p}) */
-const GLOSY={
- paco:[['¡Mira! «{p}». ¡Y no se borra!','Patrz! „{p}”. I się nie ściera!'],['Esa palabra la decía mi abuela.','To słowo mówiła moja babcia.'],['Si vuelve «pan», invito a todos.','Jeśli wróci „pan”, stawiam wszystkim.']],
- ines:[['¡Otra palabra! Pronto podré repartir cartas de verdad.','Kolejne słowo! Niedługo będę roznosić prawdziwe listy.'],['«{p}». Qué bien se lee desde aquí.','„{p}”. Jak dobrze to stąd widać.']],
- luis:[['«{p}»… Mañana lo enseño en clase.','„{p}”… Jutro pokażę to na lekcji.'],['Despacio, de una en una. Así se vuelve a leer.','Powoli, po jednym. Tak się wraca do czytania.']],
- kram:[['¡Qué alegría! Mañana pongo los precios por escrito.','Co za radość! Jutro wypiszę ceny.'],['¡«{p}»! ¡Esa es gratis!','„{p}”! To akurat gratis!']],
- duende:[['«{p}», «{p}»… Me gusta cómo suena.','„{p}”, „{p}”… Podoba mi się, jak to brzmi.'],['Buenos días, palabra.','Dzień dobry, słowo.']],
+/* okrzyki, gdy na tablicy pojawia się nowe słowo */
+export const GLOSY={
+ paco:[['¡Mira! ¡Otra palabra! ¡Y no se borra!','Patrz! Kolejne słowo! I się nie ściera!'],['Esa palabra la decía mi abuela.','To słowo mówiła moja babcia.'],['Si vuelve «pan», invito a todos.','Jeśli wróci „pan”, stawiam wszystkim.']],
+ ines:[['¡Otra palabra! Pronto podré repartir cartas de verdad.','Kolejne słowo! Niedługo będę roznosić prawdziwe listy.'],['Qué bien se lee desde aquí.','Jak dobrze to stąd widać.']],
+ luis:[['Mañana lo enseño en clase.','Jutro pokażę to na lekcji.'],['Despacio, de una en una. Así se vuelve a leer.','Powoli, po jednym. Tak się wraca do czytania.']],
+ kram:[['¡Qué alegría! Mañana pongo los precios por escrito.','Co za radość! Jutro wypiszę ceny.'],['¡Esa palabra es gratis!','To słowo jest gratis!']],
+ duende:[['Otra vez, otra vez… Me gusta cómo suena.','Jeszcze raz, jeszcze raz… Podoba mi się, jak to brzmi.'],['Buenos días, palabra.','Dzień dobry, słowo.']],
  maria:[['¿Otra? Estábamos tan tranquilos…','Znowu? Było tak spokojnie…'],['No me gusta. Primero una palabra, luego las preguntas.','Nie podoba mi się to. Najpierw słowo, potem pytania.']],
  pedro:[['¡Ese tablón lo hice para avisos, no para líos!','Zrobiłem tę tablicę na ogłoszenia, nie na kłopoty!'],['Vale, vale… Pero yo no he escrito nada, ¿eh?','Dobra, dobra… Ale ja nic nie napisałem, jasne?']],
  luz:[['Demasiado deprisa. Las palabras también queman.','Za szybko. Słowa też parzą.'],['Mmm. Esa podía esperar.','Mhm. To mogło zaczekać.']],
  ladron:[['Yo no he sido. Pero me gusta.','To nie ja. Ale mi się podoba.']],
  mar:[['Bonita, sí. Pero en el mar, lo que vuelve trae algo detrás.','Ładne, owszem. Ale na morzu to, co wraca, coś za sobą ciągnie.']]};
 /* co kto o tym myśli i dlaczego */
-const ZDANIE={
+export const ZDANIE={
  rosa:['Ay, cariño… El tablón. Come algo primero.','Oj, kochanie… Tablica. Najpierw coś zjedz.'],
  paco:['Estoy contento. Sin palabras, todos los panes se llaman «eso».','Cieszę się. Bez słów każdy chleb nazywa się „to”.'],
  ines:['Me encanta. Llevo demasiado tiempo repartiendo sobres vacíos.','Uwielbiam ją. Za długo roznoszę puste koperty.'],
@@ -38,7 +38,7 @@ const ZDANIE={
  ladron:['Me gusta más de lo que digo. Pero si falta una palabra, me mirarán a mí.','Podoba mi się bardziej, niż przyznaję. Ale gdy zniknie jakieś słowo, wszyscy spojrzą na mnie.'],
  mar:['No lo sé. Unos días quiero leerlo todo, y otros miro al mar.','Nie wiem. Raz chcę przeczytać wszystko, a raz patrzę w morze.']};
 /* dwoje przy tablicy: ktoś zadowolony i ktoś, kto wolałby ciszę */
-const DWOJE=[
+export const DWOJE=[
  [['¡Mira cuántas!','Patrz, ile ich!'],['Las veo, las veo. Ese es el problema.','Widzę, widzę. W tym problem.']],
  [['Ayer había menos.','Wczoraj było mniej.'],['Y ayer se estaba mejor.','I wczoraj było lepiej.']],
  [['¿Cuál te gusta más?','Które podoba Ci się najbardziej?'],['El sitio vacío de la esquina.','Puste miejsce w rogu.']],
@@ -53,7 +53,7 @@ const zajecie=(id,co,i)=>ZAJ[id+co]??={
   rz:{szmata(){X.daj('kolor',new THREE.SphereGeometry(.085,12,8).scale(1.3,.8,.35),0,0,0,0,0,0,0xd8cdb4)}},r(t,u){const a=-2.0+.20*sin(t*5),d=u.dlon(2,a);u.szmata.position.set(d.x,d.y,d.z+.03);return{p:a,l:-.1,obr:.13*sin(t*5),poch:.04}}}}[co];
 export const SLOWA_TABLONU=()=>[['el tablón','tablica ogłoszeń'],['leer','czytać'],['quejarse','narzekać'],['borrar','ścierać, wymazywać'],['el clavo','gwóźdź']];
 
-export function stworzTablon({P,S,ja,npc,LUDZIE,el,esT,gzik,arkusz,zapytaj,mow,rzuca,lubGo,dostan,zapisz,zrob,rozglos,gosc,wolno,pl,DZ,$}){
+export function stworzTablon({P,S,ja,npc,LUDZIE,el,esT,gzik,arkusz,zapytaj,mow,rzuca,lubGo,dostan,zapisz,zrob,rozglos,gosc,wolno,pl,DZ,$,glos,nr}){
   const T=()=>S()?.tablon,zywe=()=>(T()?.l||[]).filter(q=>!q.z),stan=new Map();let c=null,t=null,brudne=true,cisza=6,dwa=20,odliczanie=0,kol=null,licz=0;
   const daleko=()=>hypot(ja.x-TABLON.x,ja.z-TABLON.z),blisko=()=>!ja.jask&&daleko()<13;
   /* ---------- deska i słowa ---------- */
@@ -76,7 +76,7 @@ export function stworzTablon({P,S,ja,npc,LUDZIE,el,esT,gzik,arkusz,zapytaj,mow,r
     t.needsUpdate=true}
   /* nowe słowa piszą się po kolei na oczach osoby, która stoi w pobliżu */
   function ruch(dt){const l=T()?.l||[],tu=blisko();let pisze=false,nowe=0;for(const w of l)if(!stan.has(w.es))nowe++;if(stan.size>l.length+5)for(const k of [...stan.keys()])if(!l.some(w=>w.es===k))stan.delete(k);
-    for(const w of l){let s=stan.get(w.es);if(!s){if(!tu||pisze)continue;s={p:nowe>7?1:0,m:w.z?1:0,k:w.s};stan.set(w.es,s);nowe--;brudne=true;if(s.p<1){pisze=true;DZ.slowo?.()}}
+    for(const w of l){let s=stan.get(w.es);if(!s){if(!tu||pisze)continue;s={p:nowe>7?1:0,m:w.z?1:0,k:w.s};stan.set(w.es,s);nowe--;brudne=true;if(s.p<1){pisze=true;DZ.slowo?.();if(!w.z&&w.k===nr()&&wolno()&&daleko()<9)glos(w.es)}}
       if(!w.z&&s.m>0&&s.p>=1){s.m=0;s.p=0}
       if(s.p<1){pisze=true;s.p=kl(s.p+dt/1.1);brudne=true;if(s.p>=1&&!w.z)okrzyk(w)}
       if(w.z&&s.m<1){s.m=tu?kl(s.m+dt/2.2):1;brudne=true}}
@@ -85,8 +85,7 @@ export function stworzTablon({P,S,ja,npc,LUDZIE,el,esT,gzik,arkusz,zapytaj,mow,r
   const przy=(id,r=9)=>{const q=npc[id];return q&&q.jest&&!q.wDomu&&hypot(q.x-TABLON.x,q.z-TABLON.z)<r&&hypot(q.x-ja.x,q.z-ja.z)<14};
   /* o chlebie Paco mówi tylko do chwili, gdy ten wróci */
   const glosy=id=>GLOSY[id].filter(l=>!l[0].startsWith('Si vuelve')||!T().l.some(q=>q.es==='el pan'));
-  const podst=(l,w)=>l.map(x=>x.replaceAll('{p}',w));
-  function okrzyk(w){if(cisza>0||!wolno())return;const kto=Object.keys(GLOSY).filter(id=>przy(id,12));if(!kto.length)return;const strona=licz%2?PRZECIW:ZA,id=kto.find(i=>strona.includes(i))||kto[licz%kto.length];const l=glosy(id);licz++;cisza=16;rzuca(id,...podst(l[floor(los(w.es,id)*l.length)],w.es))}
+  function okrzyk(w){if(cisza>0||!wolno())return;const kto=Object.keys(GLOSY).filter(id=>przy(id,12));if(!kto.length)return;const strona=licz%2?PRZECIW:ZA,id=kto.find(i=>strona.includes(i))||kto[licz%kto.length];const l=glosy(id);licz++;cisza=16;rzuca(id,...l[floor(los(w.es,id)*l.length)])}
   /* kto dziś przychodzi: rano i po południu jedna zadowolona osoba i jedna niechętna, wieczorem ktoś ze szmatką */
   const zly=dz=>PRZECIW[dz%PRZECIW.length];
   function plan(id,{h,dz}){const s=T();if(!s||!s.n)return null;const i=LUDZIE[id].i;if(id===zly(dz)&&h>=19.8&&h<20.75&&s.d!==dz&&zywe().length>=4)return{...MIEJSCE.tablon3,pilne:1,zaj:zajecie(id,'borrar',i)};
@@ -103,7 +102,7 @@ export function stworzTablon({P,S,ja,npc,LUDZIE,el,esT,gzik,arkusz,zapytaj,mow,r
       {es:'¿Y los que están en contra?',pl:'A co z tymi, którzy są przeciw?',f:lub(0,'Tendrán sus razones. Pregúntales con calma.','Pewnie mają powody. Zapytaj ich spokojnie.')},
       {es:'El tablón sabe a queso.',pl:'Tablica smakuje serem.',f:lub(0,'¿A queso? Eso pregúntaselo a los ratones.','Serem? O to zapytaj myszy.')}])}}]}
   /* zaczepka przechodnia, czasem o tablicy */
-  function wola(id){const q=npc[id],s=T();if(!s?.n||!GLOSY[id]||id==='rosa'||hypot(q.x-TABLON.x,q.z-TABLON.z)>15||los(id,s.n,floor(S().h))>.4)return null;const w=s.l.at(-1);const g=glosy(id);return w?podst(g[s.n%g.length],w.es):null}
+  function wola(id){const q=npc[id],s=T();if(!s?.n||!GLOSY[id]||id==='rosa'||hypot(q.x-TABLON.x,q.z-TABLON.z)>15||los(id,s.n,floor(S().h))>.4)return null;const w=s.l.at(-1);const g=glosy(id);return w?g[s.n%g.length]:null}
   /* ---------- kartka po podejściu ---------- */
   function karta(){const l=T()?.l||[],d=el('div','deska'),h=el('h2','maly','El tablón');h.lang='es';d.append(h);const st=l.filter(q=>q.z);
     if(!l.length)d.append(esT('No hay nada escrito. Solo clavos viejos y las marcas de los papeles.'));

@@ -1,6 +1,23 @@
-/* Lektor: mieszkańcy mówią na głos po hiszpańsku głosem z urządzenia. Każda postać ma swoją barwę i tempo, a napis na dole
-   podświetla słowo w chwili, gdy ono pada. Zdania idą po kolei, bo długie wypowiedzi bywają ucinane przez przeglądarkę. */
+/* Lektor: mieszkańcy mówią na głos po hiszpańsku, każda postać własnym nagranym głosem, a książki, opisy i słówka czyta
+   narrator. Napis na dole podświetla słowo w chwili, gdy ono pada. Czego nie da się nagrać wcześniej (np. odpowiedzi
+   modelu z przeglądarki), to czyta zapasowo głos urządzenia. Nagrania: glosy/<postać>/<klucz>.mp3, spis w glosy/spis.json. */
 const SS=window.speechSynthesis;
+/* z kwestii zostaje to, co słychać: bez cudzysłowów, kropek środkowych i podwójnych odstępów */
+export const czysto=t=>t.replace(/[«»„”"·]/g,' ').replace(/\s+([.,!?…:;])/g,'$1').replace(/\s+/g,' ').trim();
+/* klucz nagrania nie zależy od wielkości liter ani od końcowej kropki */
+export const klucz=t=>{const z=czysto(t).toLowerCase().replace(/[.,:;]+$/,'');let a=2166136261,b=5381;for(let i=0;i<z.length;i++){const c=z.charCodeAt(i);a=Math.imul(a^c,16777619);b=Math.imul(b,33)^c}return(a>>>0).toString(36)+(b>>>0).toString(36)};
+export const zdaniaZ=t=>[...t.matchAll(/[^.!?…]+[.!?…»”"]*\s*/g)].map(m=>[m[0],m.index]);
+let SPIS=null;const NAGR=new URL('./glosy/',import.meta.url).href;
+fetch(NAGR+'spis.json').then(r=>r.ok?r.json():null).then(j=>{SPIS=j}).catch(()=>{});
+const OSOBA=kto=>SPIS?.[kto]?kto:'nikt';
+/* kwestia → kolejne nagrania [adres, początek, koniec]; najpierw całość, potem zdania, na końcu najdłuższe znane kawałki */
+function nagrania(t,kto){
+  if(!SPIS)return null;const o=OSOBA(kto),ma=(z,k=o)=>{const q=klucz(z);return SPIS[k]?.[q]?`${k}/${q}.mp3?v=${SPIS[k][q]}`:null};
+  const c=ma(t);if(c)return[[c,0,t.length]];const w=[];
+  for(const [z,od] of zdaniaZ(t)){if(!/[\p{L}\d]/u.test(z))continue;const u=ma(z);if(u){w.push([u,od,od+z.length]);continue}
+    const sl=[...z.matchAll(/[^\s]+/g)].map(m=>[m.index,m.index+m[0].length]);let i=0;
+    while(i<sl.length){let j=sl.length,a=null;for(;j>i;j--){const cz=z.slice(sl[i][0],sl[j-1][1]);a=ma(cz)||(o!=='nikt'&&/^[«¡¿]*«[^»]+»[.!?…,]*$/.test(cz)?ma(cz,'nikt'):null);if(a)break}if(!a)return null;w.push([a,od+sl[i][0],od+sl[j-1][1]]);i=j}}
+  return w.length?w:null}
 /* postać → [rodzaj głosu, wysokość, tempo] */
 const GLOS={rosa:['f',.86,.86],paco:['m',1.35,.98],maria:['f',1.0,.92],ines:['f',1.22,1.02],luis:['m',.95,.90],pedro:['m',.72,.90],mar:['f',.92,.96],duende:['m',1.75,1.02],luz:['f',.74,.82],ladron:['m',.86,1.0],kram:['f',1.45,1.06],ja:['f',1.08,.94],nikt:['f',1,.9]};
 const ZEN=/m[oó]nica|marisol|elvira|helena|laura|paulina|conchita|luc[ií]a|lupe|isabela|sabina|dalia|ximena|abril|irene|triana|estrella|vera|google|female|mujer|soledad|ang[eé]lica|francisca|jimena/i,MES=/jorge|[aá]lvaro|pablo|diego|juan|enrique|carlos|ra[uú]l|dar[ií]o|elias|el[ií]as|arnau|sa[uú]l|tomas|male|hombre|eddy|rocko|reed|grandpa/i,LADNY=/natural|neural|premium|enhanced|mejorad|siri|google|online/i,BRZYDKI=/espeak|compact|eloquence|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley/i;
@@ -9,14 +26,29 @@ if(SS){SS.getVoices();SS.addEventListener?.('voiceschanged',()=>{glosy=null})}
 function glosDla(kto){const l=lista();if(!l.length)return null;const [r]=GLOS[kto]||GLOS.nikt,jest=l.filter(v=>r==='m'?MES.test(v.name)&&!/female/i.test(v.name):ZEN.test(v.name)||!MES.test(v.name)),z=jest.length?jest:l,naj=z.filter(v=>!BRZYDKI.test(v.name)).slice(0,3),k=Object.keys(GLOS).filter(i=>GLOS[i][0]===r).indexOf(kto);return{v:(naj.length?naj:z)[Math.max(0,k)%Math.max(1,(naj.length||z.length))],swoj:!!jest.length}}
 
 export function stworzLektora(P){
-  let nr=0,trwa=false,po=[],zeg=0,krok=0,pom=null;
-  const moze=()=>!!SS&&!P.bezLektora&&lista().length>0;
+  let nr=0,trwa=false,po=[],zeg=0,krok=0,pom=null;const braki=new Map(),gra=new Audio();gra.preload='auto';gra.preservesPitch=true;
+  const syn=()=>!!SS&&lista().length>0,moze=()=>!P.bezLektora&&(!!SPIS||syn());
   const koniec=()=>{trwa=false;clearTimeout(zeg);clearInterval(krok);const l=po;po=[];for(const f of l)f()};
-  function stop(){nr++;if(SS&&(SS.speaking||SS.pending))SS.cancel();clearTimeout(zeg);clearInterval(krok);pom=null;trwa=false;po=[]}
+  function stop(){nr++;if(SS&&(SS.speaking||SS.pending))SS.cancel();gra.onended=gra.onerror=gra.onplaying=null;if(!gra.paused)gra.pause();clearTimeout(zeg);clearInterval(krok);pom=null;trwa=false;po=[]}
+  /* które słowo pada: czas nagrania dzieli się według długości słów i przerw po znakach */
+  function plan(t,od,ko){const z=t.slice(od,ko),l=[...z.matchAll(/[\p{L}\d]+/gu)],w=[];let s=.6;l.forEach((m,i)=>{const e=m.index+m[0].length,p=z.slice(e,l[i+1]?.index??e);w.push([od+m.index,od+e,s]);s+=m[0].length+1.1+(/[.!?…]/.test(p)?7:/[,;:—]/.test(p)?3.6:0)});return w.map(q=>[q[0],q[1],q[2]/(s||1)])}
   /* o: slowo(początek, koniec) – co jest właśnie czytane; koniec(); glosno 0–1; wolniej */
   function mow(t,kto='nikt',o={}){
-    stop();if(!moze()||!t.trim()){o.koniec&&o.koniec();return false}
-    const n=nr,[,wys,tem]=GLOS[kto]||GLOS.nikt,g=glosDla(kto),cz=[...t.matchAll(/[^.!?…]+[.!?…»”"]*\s*/g)].map(m=>[m[0],m.index]);if(o.koniec)po.push(o.koniec);trwa=true;let i=0;
+    stop();/* szyld z lukami i same kropki czyta się oczami */if(!moze()||/_/.test(t)||!/[\p{L}\d]/u.test(t)){o.koniec&&o.koniec();return false}
+    const N=nagrania(t,kto);if(!N){braki.set(kto+'|'+t,1);if(!syn()){o.koniec&&o.koniec();return false}}
+    if(o.koniec)po.push(o.koniec);trwa=true;pom=()=>{const l=po;po=[];stop();o.slowo&&o.slowo(-1,-1);for(const f of l)f()};
+    N?zNagran(N,t,kto,o):zUrzadzenia(t,kto,o);return true}
+  function zNagran(N,t,kto,o){const n=nr;let i=0;for(const [u] of N.slice(1))fetch(NAGR+u).catch(()=>{});
+    const dalej=()=>{if(n!==nr)return;clearTimeout(zeg);clearInterval(krok);if(i>=N.length){pom=null;o.slowo&&o.slowo(-1,-1);return koniec()}
+      const [u,od,ko]=N[i++],w=plan(t,od,ko);let byl=false;const nast=()=>{if(byl||n!==nr)return;byl=true;dalej()};
+      /* nagranie nie doszło: resztę mówi głos urządzenia */
+      const zle=()=>{if(byl||n!==nr)return;byl=true;if(syn())zUrzadzenia(t,kto,o,od);else{i=N.length;dalej()}};
+      gra.src=NAGR+u;gra.volume=Math.max(0,Math.min(1,o.glosno??1));gra.playbackRate=gra.defaultPlaybackRate=o.wolniej?.76:1;gra.onended=nast;gra.onerror=zle;
+      gra.onplaying=()=>{if(n!==nr)return;clearInterval(krok);let j=-1;krok=setInterval(()=>{if(n!==nr)return clearInterval(krok);const d=gra.duration;if(!d)return;const f=gra.currentTime/d;let k=j;while(w[k+1]&&w[k+1][2]<=f)k++;if(k!==j){j=k;o.slowo&&o.slowo(w[k][0],w[k][1])}},40)};
+      clearTimeout(zeg);zeg=setTimeout(zle,5000);gra.addEventListener('playing',()=>{if(n===nr)clearTimeout(zeg)},{once:true});gra.play().catch(zle)};
+    dalej()}
+  function zUrzadzenia(t,kto,o,skad=0){
+    const n=nr,[,wys,tem]=GLOS[kto]||GLOS.nikt,g=glosDla(kto),cz=zdaniaZ(t).filter(q=>q[1]>=skad);let i=0;
     const dalej=()=>{if(n!==nr)return;clearTimeout(zeg);clearInterval(krok);if(i>=cz.length){pom=null;o.slowo&&o.slowo(-1,-1);return koniec()}
       const [z,od]=cz[i++],u=new SpeechSynthesisUtterance(z.replace(/[«»·]/g,' '));u.lang=g.v.lang||'es-ES';u.voice=g.v;u.pitch=Math.max(.1,Math.min(2,g.swoj?wys:wys*((GLOS[kto]||GLOS.nikt)[0]==='m'?.72:1)));u.rate=tem*(o.wolniej?.72:1);u.volume=o.glosno??1;
       const sl=[...z.matchAll(/[\p{L}\d]+/gu)],pok=m=>{if(n===nr&&o.slowo&&m)o.slowo(od+m.index,od+m.index+m[0].length)};let zd=false;
@@ -24,7 +56,7 @@ export function stworzLektora(P){
       u.onstart=()=>{if(n!==nr)return;let j=0,czas=0;const ms=62/u.rate;krok=setInterval(()=>{if(zd||n!==nr)return clearInterval(krok);if(czas<=0&&j<sl.length){pok(sl[j]);czas=(sl[j][0].length+1.6)*ms;j++}czas-=40},40)};
       u.onboundary=e=>{if(e.name&&e.name!=='word')return;zd=true;pok(sl.find(m=>e.charIndex<m.index+m[0].length))};
       let byl=false;const nast=()=>{if(byl)return;byl=true;dalej()};u.onend=nast;u.onerror=nast;zeg=setTimeout(()=>{if(n===nr&&!byl){SS.cancel();nast()}},2600+z.length*150/u.rate);SS.speak(u)};
-    pom=()=>{const l=po;po=[];stop();o.slowo&&o.slowo(-1,-1);for(const f of l)f()};dalej();return true}
+    dalej()}
   return{mow,stop,moze,trwa:()=>trwa,potem(f){trwa?po.push(f):f()},pomin(){if(!pom)return false;const f=pom;pom=null;f();return true},
     /* pierwszy dźwięk na telefonie musi wyjść z dotknięcia */
-    obudz(){if(!SS)return;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;SS.speak(u)}catch{}},glosy:lista}}
+    obudz(){if(!gra.src){gra.src='data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQIAAAAAAA==';gra.play().catch(()=>{})}if(!SS)return;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;SS.speak(u)}catch{}},glosy:lista,braki:()=>[...braki.keys()],nagrania,gotowe:()=>!!SPIS}}

@@ -48,6 +48,7 @@ function perkusja(c,w,t,g,f0){const s=c.createBufferSource(),f=c.createBiquadFil
    fala: o ile fraza rośnie i opada; ped: o ile przyspiesza, gdy czas się kończy */
 const DUR=[0,2,4,7,9],MOL=[9,0,2,4,7],FRYG=[4,5,8,9,11,0,2],DUR7=[0,2,4,5,7,9,11];
 const STYLE={
+  przystan:{bpm:54,miary:3,naAkord:1,akordy:[['Cadd9','Fmaj7','Dm7','G'],['Am7','Fmaj7','C','G'],['Fmaj7','Em','Dm7','C']],tlo:.026,ciemno:680,akompI:'gitara',akomp:[[0,-1,.066],[.5,1,.028],[1,2,.033],[1.5,3,.030],[2,2,.029],[2.5,1,.024]],melI:'flet',okt:72,skala:DUR,motywy:[[[0,2],[2,1]],[[0,1.5],[1.5,.5],[2,1]],[[.5,2.5]],[[0,1],[1,2]]],kontury:[[0,1,2],[2,1,0],[1,2,1]],glos:.030,ozdoby:['przednutka'],czesto:.18,rubato:.07,fala:.32},
   swiat:{bpm:66,miary:4,naAkord:2,akordy:[['C','Am','F','G'],['C','Em','F','G'],['Am','F','C','G']],tlo:.04,ciemno:700,akompI:'harfa',akomp:[[0,-1,.07]],melI:'harfa',okt:72,skala:DUR,rzadko:.5,glos:.032,ozdoby:[],rubato:.03,fala:.15},
   noc:{bpm:56,miary:4,naAkord:2,akordy:[['Am','F','Dm','E'],['Am7','Fmaj7','Am','E']],tlo:.04,ciemno:1100,akompI:'harfa',akomp:[[0,-1,.06],[1,2,.03],[2,1,.034],[3,3,.03]],melI:'flet',okt:72,skala:MOL,rzadko:.42,glos:.04,ozdoby:['przednutka'],czesto:.2,rubato:.06,fala:.25},
   nauka:{bpm:60,miary:3,naAkord:2,akordy:[['Cadd9','Fmaj7','Am7','G']],tlo:.036,ciemno:750,akompI:'harfa',akomp:[[0,-1,.055],[1,1,.026],[2,2,.026]],melI:'dzwonek',okt:72,skala:DUR,rzadko:.25,glos:.03,ozdoby:[],rubato:.05,fala:.15},
@@ -97,7 +98,7 @@ function takt(c,w,t,n,nazwa='swiat',nap=0){
 /* ---------- odtwarzanie: przy zmianie stylu stary cichnie, nowy wchodzi ---------- */
 let wl=trwale('muzyka')!==false,teraz=null; // teraz: {styl,wyj,nast,nr}
 /* głośność stylów wyrównana: niskie i rzadkie brzmienia potrzebują więcej, żeby było je słychać z telefonu */
-const GLOSNOSC={swiat:1.75,noc:1.85,nauka:1.95,memory:1.9,bieg:2.4,quiz:2.1,mowa:2.1,karty:1.75,sznurki:2,kopalnia:1.9};
+const GLOSNOSC={przystan:1.5,swiat:1.75,noc:1.85,nauka:1.95,memory:1.9,bieg:2.4,quiz:2.1,mowa:2.1,karty:1.75,sznurki:2,kopalnia:1.9};
 function tor(c){ // lekkie echo
   const g=c.createGain(),d=c.createDelay(1),s=c.createGain(),e=c.createGain();d.delayTime.value=.34;s.gain.value=.26;e.gain.value=.24;
   g.connect(c.destination);g.connect(d);d.connect(s).connect(d);d.connect(e).connect(c.destination);g.koniec=()=>{for(const x of [g,d,s,e])x.disconnect()};return g;
