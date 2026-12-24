@@ -81,7 +81,7 @@ function mewa(x,y,z,k){w(macierz(x,y,z,k),()=>{daj('kolor',kul(.10,.82,.78,1.5),
 export const PX=73,PY=MORZE+1.14;
 function pomost(){siatkaM();
   // boczny podest: tu się suszy, reperuje i sortuje
-  for(let i=0;i<16;i++)daj('drewno',klocek(3.3,.07,.38),PX+2.66,PY-.052,-79.3-i*.4,(r()-.5)*.03,0,0,new THREE.Color(0xb89a78).multiplyScalar(.75+r()*.4));for(const [a,b] of [[1.45,-79.4],[4.15,-79.4],[4.15,-82.3],[4.15,-85.2],[1.45,-85.2]])daj('drewno',walec(.11,.13,3.6,8),PX+a,PY-1.5,b,0,0,0,0x7a6450);
+  for(let i=0;i<32;i++)r();for(const [a,b] of [[1.45,-79.4],[4.15,-79.4],[4.15,-82.3],[4.15,-85.2],[1.45,-85.2]])daj('drewno',walec(.11,.13,3.6,8),PX+a,PY-1.5,b,0,0,0,0x7a6450);
   W.podlogi.push({x:PX+2.72,z:-82.3,a:1.6,b:3.25,c:1,s:0,y:PY});
   const pa=(x,z,k,f)=>w(macierz(PX+x,PY,z,k),f);
   // poler z liną, zwój, kotwica
@@ -174,7 +174,7 @@ function rosa_(){const C=W.CIOCIA;w(macierz(C.x,0,C.z,C.ry),()=>{const y=(x,z)=>
 function zaMostem(){const z=MOST.z;w(macierz(MOST.b+8.6,H(MOST.b+8.6,z+5.2),z+5.2,-.5),auto);w(macierz(MOST.b+3.4,H(MOST.b+3.4,z-3.2),z-3.2,PI/2),()=>{daj('metal',walec(.035,.04,2.4,10),0,1.2,0,0,0,.04,0x9aa0a6);const t=new THREE.Shape([[-.46,-.27],[.46,-.27],[0,.53]].map(([a,b])=>new THREE.Vector2(a,b))),g=(s,d,k,o)=>daj('kolor',new THREE.ExtrudeGeometry(t,{depth:d,bevelEnabled:true,bevelSize:.02,bevelThickness:.004,bevelSegments:2}).scale(s,s,1),-.05,2.12,o,0,0,.04,k);g(1,.015,0xb8301e,.04);g(.72,.012,0xf4f0e2,.056);daj('kolor',klocek(.16,.02,.006),-.06,1.97,.078,0,0,.3,0x8a8a92);daj('kolor',klocek(.03,.14,.006),-.05,1.93,.078,0,0,.05,0xb0b0b6);przeszkoda(0,0,.1);sl([['la señal','znak drogowy',-.05,2.15,.07,.42],['el cruce','skrzyżowanie',.6,.1,3,1.2]])})}
 /* książki przy dzwonnicy, przy młynie i pod łóżkiem u cioci */
 function dalej(){w(macierz(-13.5,0,-17.5,.7),()=>kryj('duende',-1.02,.12,2.12,.05,LEN));w(macierz(140,H(140,66),66,2.6),()=>{const p=V(1.02,0,3.12).applyMatrix4(tu());kryj('molino',1.02,W.ziemia(p.x,p.z)-H(140,66)+.12,3.12,.3,LEN)});
-  const C=W.CIOCIA;w(macierz(C.x,C.y+.22,C.z,C.ry),()=>{kryj('rosa',2.52,0,1.75,.35);w(macierz(4.27,1.55,2.45),()=>{daj('drewno',klocek(.24,.03,1.05,.9),-.02,0,0,0,0,0,0x9a7248);for(const q of [-1,1])daj('zelazo',klocek(.18,.10,.02),.02,-.06,q*.38)})})}
+  const C=W.CIOCIA;w(macierz(C.x,C.y+.22,C.z,C.ry),()=>{kryj('rosa',2.75,0,2.10,1.2);w(macierz(4.27,1.55,2.45),()=>{daj('drewno',klocek(.24,.03,1.05,.9),-.02,0,0,0,0,0,0x9a7248);for(const q of [-1,1])daj('zelazo',klocek(.18,.10,.02),.02,-.06,q*.38)})})}
 export function obejscia(){dalej();stol_();piekarnia();mleczarnia();poczta();szkola();luz_();warsztat();rosa_();pomost();zaMostem();
   przyDomu(-1.92,18.4,()=>{tutaj('duende1',1.3,4.5,0);tutaj('duende2',-1.2,6.1,.4)});tutaj('zorro1',5.2,-15.6,2.6);{const a=W.ziemia(-13.0,8.62);w(macierz(-13.0,a,8.62),()=>kryj('ladron',0,0,0,.9))}tutaj('zorro2',-13.32,8.77,Math.atan2(13.32,-8.77));
   for(const [kat,R,x,y,z] of [[.68,18.2,2.2,7.3,-.6],[1.92,18.4,-1.8,7.6,-.6],[-1.3,18.4,2.4,7.5,-.8],[-.68,18.2,-2.4,5.7,-.6]])przyDomu(kat,R,()=>antena(x,y,z,.4+kat));}

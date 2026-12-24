@@ -48,3 +48,8 @@ button,input{font:inherit;color:inherit}button{cursor:var(--palec,pointer);min-h
 #tytul{position:fixed;left:50%;top:9vh;width:min(86vw,900px);transform:translateX(-50%);pointer-events:none;z-index:6;filter:drop-shadow(0 3px 8px #0007)}#tytul[hidden]{display:none}
 #pominFilm{position:fixed;right:calc(18px + env(safe-area-inset-right));top:calc(16px + env(safe-area-inset-top));z-index:8;border:0;background:#17130f66;color:#fdf6e4;border-radius:6px;min-height:44px;padding:6px 16px;font:700 1.3rem/1 var(--reka);cursor:var(--palec,pointer)}#pominFilm[hidden]{display:none}
 #jakGrac summary{cursor:var(--palec,pointer);font-weight:700;min-height:44px;display:flex;align-items:center}#jakGrac summary::before{content:'▸ '}#jakGrac[open] summary::before{content:'▾ '}
+/* zasypianie: górna i dolna powieka schodzą się na środku, brzeg jest miękki jak przy zmrużonych oczach */
+#powieki{position:fixed;inset:0;pointer-events:none;overflow:hidden;--u:0}
+#powieki i{position:absolute;left:-30%;width:160%;height:75vh;background:#0a0c18}
+#powieki i:first-child{bottom:100%;border-radius:0 0 50% 50%/0 0 34% 34%;transform:translateY(calc(var(--u)*72vh));box-shadow:0 0 6vh 5vh #0a0c18}
+#powieki i:last-child{top:100%;border-radius:50% 50% 0 0/34% 34% 0 0;transform:translateY(calc(var(--u)*-72vh));box-shadow:0 0 6vh 5vh #0a0c18}
