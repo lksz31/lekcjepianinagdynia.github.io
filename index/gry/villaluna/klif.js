@@ -25,6 +25,9 @@ export const SKARPA=(()=>{const l=[],P=i=>KRAWEDZ[Math.max(0,Math.min(KRAWEDZ.le
   return o.map((p,i)=>{const a=o[Math.max(0,i-1)],b=o[Math.min(n,i+1)],u=b[0]-a[0],v=b[1]-a[1],d=Math.hypot(u,v);return[...p,v/d,-u/d,s.at(-1)*i/n]})})();
 export function doSkarpy(u,v){let n=1e9,z=1;for(let i=0;i<SKARPA.length-1;i++){const a=SKARPA[i],b=SKARPA[i+1],x=b[0]-a[0],y=b[1]-a[1],t=Math.max(0,Math.min(1,((u-a[0])*x+(v-a[1])*y)/(x*x+y*y))),p=u-a[0]-x*t,q=v-a[1]-y*t,d=p*p+q*q;if(d<n){n=d;z=p*y-q*x>0?1:-1}}return Math.sqrt(n)*z}
 export const DROGA_PORT=[[44,12,1.2],[48,-4,1.3],[51.5,-18,1.4],[55.5,-30,1.5],[57.9,-38.6,1.5],[57.7,-44.2,1.5]];
+/* boisko na plaży: wyrównany piasek */
+export const BOISKO={x:66.2,z:-62.5,dl:4.6,sz:2.3,y:-26+1.27};
+export const naBoisku=(x,z,h)=>{const d=Math.max(Math.abs(x-BOISKO.x)-BOISKO.dl-.8,Math.abs(z-BOISKO.z)-BOISKO.sz-.8);return d<2.4?lM(BOISKO.y,h,lG(0,2.4,d)):h};
 export function rzezbaPortu(x,z,h,odl){
   if(x<30||x>92||z<-72||z>16)return h;
   const [u,v]=doUV(x,z);
