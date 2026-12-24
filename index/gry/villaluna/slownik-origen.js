@@ -442,6 +442,7 @@ el accidente|wypadek|łac. accidens „to, co się przydarza”
 el acertijo|zagadka|od acertar „trafić, zgadnąć”
 el acuerdo|zgoda|łac. cor „serce”: „być w zgodzie serc”
 el adoquín|kostka brukowa|arab. „kamienna ława”
+el afluente|dopływ|łac. affluens, od affluere „napływać”
 el agua|woda|łac. aqua; por. „akwarium”
 la aguja|igła; wskazówka|łac. acus „igła”
 el aire|powietrze|gr. aēr przez łacinę
@@ -564,6 +565,7 @@ la cárcel|więzienie|łac. carcer
 el cariño|czułość; „kochanie”|od łac. carere „odczuwać brak”
 la carne|mięso|łac. caro, carnis
 la carpintería|stolarnia|łac. carpentarius „budujący wozy”
+el carrizal|trzcinowisko, szuwary|od carrizo „trzcina” (z łac. carex „turzyca”); -al: miejsce, gdzie czegoś jest dużo
 el carro|wóz|celt. carros; por. „kareta”
 la carta|list|gr. chartēs „papirus”; por. „karta”
 la cartera|listonoszka; portfel|od carta
@@ -630,6 +632,7 @@ la copa|kielich; korona drzewa|łac. cuppa
 la copia|kopia|łac. copia
 el corazón|serce|łac. cor
 el corcho|korek, spławik|łac. cortex „kora”
+la corriente|prąd (wody, powietrza, elektryczny)|od correr „biec, płynąć” (łac. currere)
 la cortesía|grzeczność|od cortés, a to od corte „dwór”
 la corteza|kora|łac. cortex; por. „kortyzol”
 los correos|poczta|od correr „biegać” (goniec)
@@ -664,6 +667,7 @@ el dedo|palec|łac. digitus; por. „digitalny”
 el delantal|fartuch|od delante „z przodu”
 la derecha|prawa strona|łac. directus „prosty”
 el desastre|katastrofa|des + astro „zła gwiazda”
+la desembocadura|ujście (rzeki, strumyka)|od desembocar „uchodzić, wpadać do”, a to od boca „usta”
 el despertador|budzik|od despertar „budzić”
 el detalle|szczegół|fr. détail
 la deuda|dług|łac. debita „to, co się należy”
@@ -707,18 +711,21 @@ el extremo|koniec, skraj|łac. extremus „najdalszy”
 la flora|flora, roślinność|łac. Flora, bogini kwiatów
 el flotador|pływak, spławik|od flotar „unosić się na wodzie”
 la garantía|gwarancja|fr. garantie
+la garza|czapla|pochodzenie niepewne, słowo starsze niż łacina
 la guindilla|ostra papryczka|od la guinda „wiśnia” + -illa „mała”
 el guisante|groszek|od łac. pisum „groch”
 la hebra|nitka|łac. fibra „włókno”
 el herrero|kowal|od hierro „żelazo”
 el hielo|lód|łac. gelum; por. „żel”
 el higo|figa|łac. ficus; por. „figa”
+el humedal|mokradło, rozlewisko|od húmedo „wilgotny” (łac. humidus)
 el impermeable|płaszcz przeciwdeszczowy|im- „nie” + permeable „przepuszczalny”
 la impresión|wrażenie|łac. impressio „odcisk”
 el jabón|mydło|łac. sapo
 el jardinero|ogrodnik|od jardín „ogród”
 el jefe|szef|fr. chef
 el jersey|sweter|ang. jersey, od wyspy Jersey
+la laguna|laguna, płytkie jezioro|łac. lacuna „dół, sadzawka”
 la lata|blaszana puszka|pochodzenie niepewne
 la lechuga|sałata|łac. lactuca, od lac „mleko”: łodyga puszcza biały sok
 la lenteja|soczewica|łac. lenticula
@@ -755,6 +762,7 @@ la gruta|grota|wł. grotta, z łac. crypta
 la dolina|lej krasowy, zagłębienie terenu|słoweń. dolina „dolina”, to samo słowo co po polsku
 el parabrisas|przednia szyba|para + brisas „zatrzymuje podmuchy”
 el parachoques|zderzak|para + choques „zatrzymuje zderzenia”
+la pasarela|kładka|z fr. passerelle, od passer „przechodzić”
 el pedal|pedał|łac. pedalis „od stopy”
 la pepita|pestka, ziarenko|może od dawnego pepa „pestka”
 el perfume|perfumy|łac. per + fumus „przez dym”
@@ -769,8 +777,11 @@ el propósito|zamiar|łac. propositum
 la puntilla|czubek; de puntillas: na palcach|od punta „czubek”
 el rabillo|ogonek (owocu)|od el rabo „ogon” + -illo „mały”
 la radio|radio|skrót od radiodifusión
+los rápidos|bystrze|od rápido „szybki” (łac. rapidus)
 el refresco|napój orzeźwiający|od refrescar „ochładzać”, fresco „świeży”
 la relojera|zegarmistrzyni|od reloj „zegar”
+el remanso|spokojna woda, zakole bez prądu|łac. remansum, od remanere „pozostać”
+el renacuajo|kijanka|od rana „żaba” (łac. rana)
 el rencor|uraza|łac. rancor „zadawniona uraza”
 el resfriado|przeziębienie|od frío „zimny”
 el retraso|spóźnienie|od atrás „z tyłu”

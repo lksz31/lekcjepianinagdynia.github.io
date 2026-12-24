@@ -5,14 +5,15 @@ import * as W from './swiat.js';
 import {SCHODY_PIESZO} from './port.js';
 import {SCH,naSchodach,doUV} from './klif.js';
 import {KRAS,jezD,bagD,strumyk} from './kras.js';
+import {gdzie,mokroD,naKladce} from './dorzecze.js';
 const X0=-196,Z0=-98,SZ=432,WY=334,N=SZ*WY,ix=(x,z)=>Math.round(x-X0)+Math.round(z-Z0)*SZ,srX=i=>X0+i%SZ,srZ=i=>Z0+(i/SZ|0);
 const stan=new Int8Array(N),wys=new Float32Array(N),kosz=new Float32Array(N),g=new Float32Array(N),skad=new Int32Array(N),czas=new Int32Array(N),zam=new Int32Array(N);let bieg=0,kubly=null;
 const naMoscie=(x,z)=>Math.abs(z-X.MOST.z)<=1&&x>X.MOST.a-1.4&&x<X.MOST.b+1.4,naPomoscie=(x,z)=>Math.abs(x-73)<1.05&&z<-61.5&&z>-85.3||x>73&&x<77.2&&z<-79.4&&z>-85.3;
-const wysokosc=(x,z)=>naMoscie(x,z)?W.grunt(x,z,X.MOST.y+1):naPomoscie(x,z)?W.grunt(x,z,X.MORZE+2):W.ziemia(x,z);
+const wysokosc=(x,z)=>naMoscie(x,z)?W.grunt(x,z,X.MOST.y+1):naPomoscie(x,z)?W.grunt(x,z,X.MORZE+2):naKladce(x,z)?W.grunt(x,z,W.ziemia(x,z)+1.5):W.ziemia(x,z);
 function przygotuj(){kubly=new Map();for(const p of X.przeszkody){if(p.zywy||!p.r)continue;const r=p.r+.34;for(let a=Math.floor((p.x-r)/8);a<=Math.floor((p.x+r)/8);a++)for(let b=Math.floor((p.z-r)/8);b<=Math.floor((p.z+r)/8);b++){const k=a+','+b;(kubly.get(k)||kubly.set(k,[]).get(k)).push([p.x,p.z,r])}}}
 function wolne(i){ // 1 – można stanąć, 2 – nie
   if(stan[i])return stan[i]===1;const x=srX(i),z=srZ(i),h=wys[i]=wysokosc(x,z),most=naMoscie(x,z)||naPomoscie(x,z);let ok=true;
-  if(!most){if(h<X.MORZE+.12&&z<-40)ok=false;else if(z>-66&&Math.abs(x-X.srodekKan(z))<10&&h<X.lustroRzeki(z)+.1)ok=false;else if(x>16&&x<92&&z>45&&z<92&&(jezD(x,z)<.3||bagD(x,z)<.2||x>46&&x<82&&Math.abs(z-strumyk(x))<(x>52.4&&x<58?3:1.2)&&Math.abs(x-KRAS.brod)>.8||h<-18&&h<X.lustroRzeki(z)+.2))ok=false;
+  if(!most){if(h<X.MORZE+.12&&z<-40)ok=false;else if(gdzie(x,z)>=0&&!naKladce(x,z)&&mokroD(x,z)<.25)ok=false;else if(z>-66&&Math.abs(x-X.srodekKan(z))<10&&h<X.lustroRzeki(z)+.1)ok=false;else if(x>10&&x<92&&z>45&&z<92&&(jezD(x,z)<.3||bagD(x,z)<.2||x>46&&x<82&&Math.abs(z-strumyk(x))<(x>52.4&&x<58?3:1.2)&&Math.abs(x-KRAS.brod)>.8||h<-18&&h<X.lustroRzeki(z)+.2))ok=false;
     // schody mają własną, stałą drogę (łącznik), więc pola pod nimi i przy krawędzi nie należą do siatki
     else if(x>50&&x<84&&z<-22&&z>-56){const [u,v]=doUV(x,z);if(u>-SCH.L-SCH.sp-.8&&u<SCH.L+SCH.sp+.8&&v>6.2&&v<SCH.v0+SCH.sz*SCH.n+1.2||u<-9&&u>-15.4&&v>4.4&&v<13.4)ok=false}}
   if(ok&&!naMoscie(x,z))for(const [a,b,r] of kubly.get(Math.floor(x/8)+','+Math.floor(z/8))||[])if((x-a)**2+(z-b)**2<r*r){ok=false;break}

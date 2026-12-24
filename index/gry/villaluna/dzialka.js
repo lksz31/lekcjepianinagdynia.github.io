@@ -5,6 +5,7 @@ import * as X from './silnik.js';
 import * as W from './swiat.js';
 import {MIEJSCE,SCHOWKI} from './obejscia.js';
 import {jezD,bagD,strumyk,nadJaskinia,lejD} from './kras.js';
+import {mokroD} from './dorzecze.js';
 const {THREE,V,kl,gl,mix,mat,daj,walec,klocek,grupa,w,macierz,scena,przeszkody,GS,gX,gZ}=X,{sin,cos,hypot,abs,round,floor,min,max,PI}=Math;
 /* prostokąt działki względem środka domu: przód (brama) po stronie +z */
 export const PR={x0:-7.5,x1:7.5,z0:-5,z1:13},KOL=5,RZ=6,PR_K=3,CIOSY=3,CENA=200;
@@ -36,7 +37,7 @@ export function ocen(d,S,nr){
   for(const [x,z,r,es,pl] of CUDZE){const [a,b]=lok(d,x,z);if(hypot(a-kl(a,PR.x0,PR.x1),b-kl(b,PR.z0,PR.z1))<r-2)return zle(es,pl)}
   for(let a=PR.x0;a<=PR.x1+.01;a+=1.5)for(let b=PR.z0;b<=PR.z1+.01;b+=1.5){const [x,z]=sw(d,a,b),h=W.ziemia(x,z);lo=min(lo,h);hi=max(hi,h);
     if(X.odDrogi(x,z)<2.3)return zle('Por aquí pasa el camino.','Tędy biegnie droga.');
-    if(z<96&&z>40&&(jezD(x,z)<2.4||bagD(x,z)<1.6||x>44&&x<64&&abs(z-strumyk(x))<3.4))return zle('Aquí la tierra está mojada.','Tu ziemia jest podmokła.');
+    if(mokroD(x,z)<3||z<96&&z>40&&(jezD(x,z)<2.4||bagD(x,z)<1.6||x>44&&x<64&&abs(z-strumyk(x))<3.4))return zle('Aquí la tierra está mojada.','Tu ziemia jest podmokła.');
     if(lejD(x,z)[0]<2.6||nadJaskinia(x,z,3)||x>gx0&&x<gx1&&z>gz0&&z<gz1)return zle('Debajo hay una cueva. Es peligroso.','Pod spodem jest jaskinia. To niebezpieczne.');
     if(h<LIM.dol||stromo(x,z)>LIM.st)return zle('Aquí hay mucha cuesta.','Tu jest za stromo.')}
   // krawędź urwiska: parę metrów za płotem ziemia nie może uciekać w dół
