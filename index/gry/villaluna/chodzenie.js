@@ -18,6 +18,8 @@ function wolne(i){ // 1 – można stanąć, 2 – nie
   if(ok&&!naMoscie(x,z))for(const [a,b,r] of kubly.get(Math.floor(x/8)+','+Math.floor(z/8))||[])if((x-a)**2+(z-b)**2<r*r){ok=false;break}
   if(ok&&!most)for(const s of W.sciany){const u=s.x2-s.x1,v=s.z2-s.z1,t=X.kl(((x-s.x1)*u+(z-s.z1)*v)/(u*u+v*v)),r=s.r+.52;if((x-s.x1-u*t)**2+(z-s.z1-v*t)**2<r*r){ok=false;break}}
   kosz[i]=most||Math.hypot(x,z)<X.PLAC+1?1:X.odDrogi(x,z)<2.2?1:1.75;stan[i]=ok?1:2;return ok}
+/* teren albo przeszkody się zmieniły (działka gracza): okolica liczy się od nowa */
+export function odswiezSiatke(x,z,r){kubly=null;for(let b=Math.floor(z-r);b<=z+r;b++)for(let a=Math.floor(x-r);a<=x+r;a++){const i=ix(a,b);if(i>=0&&i<N)stan[i]=0}kat.fill(0)}
 const NACH=1.0,przejscie=(a,b,d)=>wolne(b)&&Math.abs(wys[a]-wys[b])<=NACH*d;
 /* zakątek: kilka wolnych pól za stołem albo między płotem a ścianą, z których nie ma wyjścia; droga się tam nie zaczyna ani nie kończy */
 const kat=new Int8Array(N);
