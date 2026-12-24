@@ -12,12 +12,15 @@ export const CELE=[60,80,100,115,125,135],PODP=[8,7,6,5,4,3];
 export const tasuj=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 /* dobiera litery tak, żeby na stojaku były i samogłoski, i spółgłoski */
 export function dobierz(r,w){while(r.length<7&&w.length){const sam=r.filter(l=>'aeiou'.includes(l)).length,cz=r.length>=4&&sam<2?l=>'aeiou'.includes(l):r.length>=4&&r.length-sam<2?l=>!'aeiou'.includes(l):null,i=cz?w.findIndex(cz):-1;r.push(w.splice(i<0?w.length-1:i,1)[0])}return r}
-/* r – litery kolejnych osób przy stole, p – punkty, kto – kto siedzi: 0 zakłada partię, 1 to mieszkaniec, dalej osoby, które się dosiadły */
-export function nowa(id,zl,ja={nr:0,i:'Ty'}){const w=tasuj(Object.entries(ILE).flatMap(([l,n])=>Array(n).fill(l))),g={v:1,id,n:GRACZE_L[id],pl:Array(N*N).fill(''),w,r:[[],[]],kto:[ja,{npc:id}],p:[0,0],kolej:0,zl,uz:[],his:[],pas:0,pod:PODP[GRACZE_L[id]],ost:[]};zloteLitery(g,0,zl.reduce((a,b)=>b.length<a.length?b:a,zl[0]||''));for(const q of g.r)dobierz(q,w);return g}
+/* r – litery kolejnych osób przy stole, p – punkty, kto – kto siedzi: 0 zakłada partię, 1 to gospodarz stołu, dalej zaproszeni mieszkańcy i osoby, które się dosiadły */
+export function nowa(id,zl,ja={nr:0,i:'Ty'},obok=[]){const w=tasuj(Object.entries(ILE).flatMap(([l,n])=>Array(n).fill(l))),g={v:1,id,n:GRACZE_L[id],pl:Array(N*N).fill(''),w,r:[[],[],...obok.map(()=>[])],kto:[ja,{npc:id},...obok.map(npc=>({npc}))],p:[0,0,...obok.map(()=>0)],kolej:0,zl,uz:[],his:[],pas:0,pod:PODP[GRACZE_L[id]],ost:[]};zloteLitery(g,0,zl.reduce((a,b)=>b.length<a.length?b:a,zl[0]||''));for(const q of g.r)dobierz(q,w);return g}
 /* ktoś dosiada się w trakcie: zaczyna z tyloma punktami, ile ma osoba z najmniejszą liczbą */
 export const MIEJSC=4;
-export function dosiadz(g,nr,i){if(g.kto.length>=MIEJSC||g.kto.some(k=>k.nr===nr))return false;const r=[];dobierz(r,g.w);g.r.push(r);g.kto.push({nr,i});g.p.push(Math.min(...g.p));g.v++;return true}
-export function odsun(g,nr){const j=g.kto.findIndex((k,i)=>i>1&&k.nr===nr);if(j<0)return false;g.w.unshift(...g.r[j]);for(const a of [g.r,g.kto,g.p])a.splice(j,1);if(g.kolej>j)g.kolej--;g.kolej%=g.r.length;g.v++;return true}
+export function dosiadz(g,nr,i){if(g.kto.some(k=>k.nr===nr))return false;/* przy pełnym stole zaproszony mieszkaniec ustępuje miejsca */if(g.kto.length>=MIEJSC){let j=g.kto.length-1;while(j>1&&!g.kto[j].npc)j--;if(j<2)return false;wstal(g,j)}const r=[];dobierz(r,g.w);g.r.push(r);g.kto.push({nr,i});g.p.push(Math.min(...g.p));g.v++;return true}
+function wstal(g,j){g.w.unshift(...g.r[j]);for(const a of [g.r,g.kto,g.p])a.splice(j,1);if(g.kolej>j)g.kolej--;g.kolej%=g.r.length;g.v++;return true}
+export function odsun(g,nr){const j=g.kto.findIndex((k,i)=>i>1&&k.nr===nr);return j>1&&wstal(g,j)}
+export function odprosz(g,id){const j=g.kto.findIndex((k,i)=>i>1&&k.npc===id);return j>1&&wstal(g,j)}
+export const mieszkaniec=(g,i=g.kolej)=>g.kto[i]?.npc||''
 /* na stojak trafiają brakujące litery złotego słowa, żeby dało się je naprawdę ułożyć */
 function zloteLitery(g,kto,z){if(!z)return;const ja=g.r[kto],r=ja.slice(),br=[...z].filter(l=>{const j=r.indexOf(l);if(j<0)return true;r.splice(j,1)});const ile=Math.min(4,7-ja.length);for(const l of br.slice(0,ile)){const j=g.w.indexOf(l);if(j>=0)ja.push(g.w.splice(j,1)[0])}}
 /* słowa, które powstają po położeniu liter; null, gdy układ jest niedozwolony (powod mówi dlaczego) */
@@ -40,8 +43,8 @@ export function ruchy(pl,rek,lista,slownik,zl,uz){const o=[],na={};for(const l o
 const SILA=[.30,.42,.55,.65,.74,.84];
 /* najpierw takie, w których każde powstałe słowo ma polskie znaczenie */
 export const zeZnaczeniem=(l,dw)=>{const q=l.filter(m=>m.slowa.every(s=>dw.has(s.s)));return q.length?q:l};
-export function ruchMieszkanca(g,zasob,slownik,dw){const l=zeZnaczeniem(ruchy(g.pl,g.r[1],zasob,slownik,g.zl,g.uz).filter((m,_,a)=>a.length<2||!g.his.some(h=>h.s===m.slowa[0].s)),dw);if(!l.length)return null;const cel=l[0].pkt*SILA[g.n];l.sort((a,b)=>Math.abs(a.pkt-cel)-Math.abs(b.pkt-cel));return l[Math.random()*Math.min(3,l.length)|0]}
-export function poloz(g,kto,m){const r=g.r[kto];for(const u of m.uk){g.pl[u.i]=u.l;r.splice(r.indexOf(u.l),1)}g.ost=m.uk.map(u=>u.i);g.p[kto]+=m.pkt;for(const s of m.slowa)if(s.zl)g.uz.push(s.s);g.his.unshift({kto,s:m.slowa[0].s,pkt:m.pkt});g.his.length=Math.min(g.his.length,8);if(kto!==1&&Math.random()<.6)zloteLitery(g,kto,g.zl.find(z=>!g.uz.includes(z)));dobierz(r,g.w);g.pas=0;g.kolej=(kto+1)%g.r.length;g.v++}
+export function ruchMieszkanca(g,zasob,slownik,dw,kto=1){const l=zeZnaczeniem(ruchy(g.pl,g.r[kto],zasob,slownik,g.zl,g.uz).filter((m,_,a)=>a.length<2||!g.his.some(h=>h.s===m.slowa[0].s)),dw);if(!l.length)return null;const cel=l[0].pkt*SILA[g.n];l.sort((a,b)=>Math.abs(a.pkt-cel)-Math.abs(b.pkt-cel));return l[Math.random()*Math.min(3,l.length)|0]}
+export function poloz(g,kto,m){const r=g.r[kto];for(const u of m.uk){g.pl[u.i]=u.l;r.splice(r.indexOf(u.l),1)}g.ost=m.uk.map(u=>u.i);g.p[kto]+=m.pkt;for(const s of m.slowa)if(s.zl)g.uz.push(s.s);g.his.unshift({kto,s:m.slowa[0].s,pkt:m.pkt});g.his.length=Math.min(g.his.length,8);if(!g.kto[kto].npc&&Math.random()<.6)zloteLitery(g,kto,g.zl.find(z=>!g.uz.includes(z)));dobierz(r,g.w);g.pas=0;g.kolej=(kto+1)%g.r.length;g.v++}
 /* koniec partii: numer osoby z największą liczbą punktów; -1, gdy partia trwa */
 export function wynik(g){if(g.p.some(p=>p>=CELE[g.n])||g.pas>=g.r.length*2||!g.w.length&&g.r.some(r=>!r.length))return g.p.indexOf(Math.max(...g.p));return -1}
 /* wspólny słownik dwujęzyczny: bez akcentów → [hiszpańskie słowo, polskie znaczenie] */

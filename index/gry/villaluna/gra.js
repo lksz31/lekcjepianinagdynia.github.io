@@ -10,7 +10,7 @@ import {stworzSen,poraSnu} from './sen.js';
 import {stworzZdania,SLOWA_TABLICZEK} from './zdania.js';
 import {stworzTablon,SLOWA_TABLONU} from './tablon.js';
 import {Pismo,tykPisma,kapnij} from './pismo.js';
-import {RZECZY,PLONY,NARZEDZIA,RYBY,BUDOWA,LUDZIE,ZACZEPKI,DARY,POZWOLENIE,OBIAD,wPore} from './dane.js';import {stworzZycie} from './zycie.js';import * as Dz from './dzialka.js';import {odswiezSiatke} from './chodzenie.js';
+import {RZECZY,PLONY,NARZEDZIA,RYBY,BUDOWA,LUDZIE,ZACZEPKI,DARY,POZWOLENIE,OBIAD,wPore} from './dane.js';import {stworzZycie} from './zycie.js';import * as Dz from './dzialka.js';import {odswiezSiatke,trasa} from './chodzenie.js';import {GRACZE_L} from './litery-dane.js';
 import {stworzSiec,MAKS} from './siec.js';
 import {stworzRece,KOL as FUTRO} from './rece.js';
 import {stworzLektora} from './lektor.js';
@@ -531,7 +531,7 @@ function katalog(){const t=el('div','tablica'),h=el('h2','','Muebles de Pedro');
 const stoly=[];
 /* Kursor w całej grze to łapka: otwarta, wskazująca nad czymś do kliknięcia i zaciśnięta na literze. */
 const futro=()=>futroZ(P.zw,P.wyg,FUTRO[P.zw]||0xad9068),lapa=k=>{k||='lapa';const id=k+futro();if(lapa.k===id)return;lapa.k=id;const s=document.documentElement.style;s.setProperty('--lapa',lapkaCss(k,futro()));s.setProperty('--palec',lapkaCss('palec',futro()));const u=$('kursor'),[a,b]=lapkaCel(k);u.style.backgroundImage=lapkaUrl(k,futro());u.style.margin=`${-b}px 0 0 ${-a}px`};lapa();
-const lit=stworzUsadzanie(),litery=stworzLitery({P,$,el,gzik,esT,esB,mow,poznaj,zapytaj,kilka,kartka,wizja,DZ,LUDZIE,npc,dostan,zapisz,sluchaj,przestan,wybrane,mikrofon,czytaj,dotyk,lapa,imie,zrob,obecni,nr:()=>nr,S:()=>S,wspolnie:()=>!!Siec.rola(),pion:()=>innerWidth<innerHeight,zamknij,...lit,stworzStol:()=>stworzStol({scena,karty:scenaKart,kam}),inne:()=>[...X.cele.map(c=>[c.es,c.pl,0]),...Object.values(window.SLOWKA).flatMap((l,n)=>l.map(w=>[w[0],w[1],n]))]});
+const lit=stworzUsadzanie(),litery=stworzLitery({rzuca,P,$,el,gzik,esT,esB,mow,poznaj,zapytaj,kilka,kartka,wizja,DZ,LUDZIE,npc,dostan,zapisz,sluchaj,przestan,wybrane,mikrofon,czytaj,dotyk,lapa,imie,zrob,obecni,nr:()=>nr,S:()=>S,wspolnie:()=>!!Siec.rola(),pion:()=>innerWidth<innerHeight,zamknij,...lit,stworzStol:()=>stworzStol({scena,karty:scenaKart,kam}),inne:()=>[...X.cele.map(c=>[c.es,c.pl,0]),...Object.values(window.SLOWKA).flatMap((l,n)=>l.map(w=>[w[0],w[1],n]))]});
 const ksiazki=stworzKsiazki({P,el,gzik,esT,arkusz,sluchaj:(f,l)=>sluchaj(f,false,l),przestan:()=>przestan(),mikrofon,napiszS,Mowa,Lektor,poznaj,DZ,zapisz,$,karta:()=>karty.arkusz,wCioci,Yc:W.CIOCIA.y,Ry:W.CIOCIA.ry,mow,lubGo,inne:()=>historie.lista(),fraza:()=>historie.powiedz()});
 const sen=stworzSen({ja,P,S:()=>S,nr:()=>nr,imie,obecni,zrob,rozglos,powiedz,gosc,kartka,wizja,DZ,meb,osoby,wCioci,naRano:ranek,poSjescie,wewn,$,el});
 const tablon=stworzTablon({nr:()=>nr,glos:es=>{if(!Lektor.trwa())Lektor.mow(es)},P,S:()=>S,ja,npc,LUDZIE,el,esT,gzik,arkusz,zapytaj,mow,rzuca,lubGo,dostan,zapisz,zrob,rozglos,gosc,DZ,$,pl:es=>PLSL[es],wolno:()=>gram&&!otwarte()&&!ja.lezy&&!ja.jask&&!ja.ap&&P.intro>1});
@@ -550,16 +550,24 @@ function stworzUsadzanie(){
     miejsce(id){const q=npc[id],y=q.siad?q.podl:q.dom?W.grunt(q.x,q.z,q.y+.2):q.y,a0=Math.atan2(ja.x-q.x,ja.z-q.z);let naj=1e9,m=null;
       for(const od of [1.14,1.7,2.4,3.2,4.2,5.4])for(let i=0;i<24;i++){const a=a0+(i%2?1:-1)*Math.ceil(i/2)*PI2/24,x=q.x+Math.sin(a)*od,z=q.z+Math.cos(a)*od,g=W.grunt(x,z,y+.4),p=(k,d,r)=>brak(x+Math.sin(k)*d,z+Math.cos(k)*d,r,g,q);if(Math.abs(g-y)>.9)continue;let k=brak(x,z,.74,g,q)*9+p(a,1.14,.30)*7+p(a+Math.PI,1.14,od<1.2?-.2:.28)*6+p(a+Math.PI/2,1.14,.26)*3+p(a-Math.PI/2,1.14,.26)*3+od*.13+Math.ceil(i/2)*.035;for(let j=1;j<6&&od>1.2;j++){const t=j/6;k+=brak(mix(q.x,x-Math.sin(a)*1.14,t),mix(q.z,z-Math.cos(a)*1.14,t),.05,y,q)*4}if(k<naj){naj=k;m={x:+x.toFixed(3),y:+g.toFixed(3),z:+z.toFixed(3),k:+a.toFixed(4)}}}
       miejsceKoszt=naj;return m},
-    usadz(k,p,mnie){const q=k.npc?npc[k.npc]:mnie?null:osoby[k.nr],h=q?q.h:1.35;if(k.npc){zycie.stop(q);q.dom??={x:q.x,z:q.z,y:q.y,k:W.DRZWI[k.npc]?.k??q.k0};q.podl=p.y;q.siad=0;q.cel={x:p.x,z:p.z,k:p.k,y:p.y+podst(q)}}return{h:podst(q)+h*.19,y:p.y}},
+    /* kto mógłby dojść do stołu: jest w pobliżu, nie śpi, nic go nie zajmuje i po bokach stołu jest miejsce */
+    goscie(id,ile=2){const m=this.miejsce(id),h=S.h;if(!m||h<7.5||h>21.3||W.wnetrza.some(n=>{const p=V(m.x,0,m.z).applyMatrix4(n.m);return Math.abs(p.x)<n.a&&Math.abs(p.z)<n.b&&m.y>n.y0-.6&&m.y<n.y1}))return[];const wolny=k=>brak(m.x+Math.sin(k)*1.42,m.z+Math.cos(k)*1.42,.26,m.y,npc[id])<.08,boki=[m.k+Math.PI/2,m.k-Math.PI/2].filter(wolny).length;if(!boki||!wolny(m.k+Math.PI/2))return[];
+      return Object.keys(npc).filter(i=>GRACZE_L[i]!==undefined&&i!==id&&(q=>q.id&&!q.wDomu&&!q.stol&&!q.siad&&!q.cel&&!q.za&&!questy.cel(i)&&!(i==='mar'&&S.kor?.f)&&(P.lub?.[i]??0)>=0&&Math.hypot(q.x-m.x,q.z-m.z)<48&&Math.abs(q.y-m.y)<6)(npc[i])).map(i=>[i,trasa(npc[i].x,npc[i].z,m.x,m.z)]).filter(([,t])=>t&&t.length<30).map(([i])=>i).sort((a,b)=>Math.hypot(npc[a].x-m.x,npc[a].z-m.z)-Math.hypot(npc[b].x-m.x,npc[b].z-m.z)).slice(0,Math.min(ile,boki))},
+    wDrodze:id=>!!npc[id]?.cel?.tr?.length||!!npc[id]?.cel&&!npc[id].siad&&Math.hypot(npc[id].x-npc[id].cel.x,npc[id].z-npc[id].cel.z)>.5,
+    usadz(k,p,mnie){const q=k.npc?npc[k.npc]:mnie?null:osoby[k.nr],h=q?q.h:1.35;if(k.npc&&!(q.cel&&!q.wraca&&Math.hypot(q.cel.x-p.x,q.cel.z-p.z)<.02)){zycie.stop(q);q.wraca=0;q.dom??={x:q.x,z:q.z,y:q.y,k:W.DRZWI[k.npc]?.k??q.k0};q.podl=p.y;q.siad=0;const zd=Math.sin(p.k),cz=Math.cos(p.k),za={x:p.x-zd*.8,z:p.z-cz*.8},sr={x:p.x+zd*1.4,z:p.z+cz*1.4};let tr=null;
+      /* z daleka idzie drogą, wokół stołu, i siada od tyłu stołka */if(Math.hypot(q.x-p.x,q.z-p.z)>2.6){tr=trasa(q.x,q.z,za.x,za.z)||[za];const o=[];let a={x:q.x,z:q.z};for(const b of tr){const u=b.x-a.x,v=b.z-a.z,l=Math.hypot(u,v)||1,t=kl(((sr.x-a.x)*u+(sr.z-a.z)*v)/(l*l)),x=a.x+u*t-sr.x,z=a.z+v*t-sr.z,d=Math.hypot(x,z);if(d<1.9&&t>0&&t<1){const n=d<.05?[-v/l,u/l]:[x/d,z/d];o.push({x:sr.x+n[0]*2.3,z:sr.z+n[1]*2.3})}o.push(b);a=b}tr=o}
+      q.cel={x:p.x,z:p.z,k:p.k,y:p.y+podst(q),tr}}return{h:podst(q)+h*.19,y:p.y}},
     przedStolem(){$('mowa').hidden=true;przestan();aparat(false);ja.idzie=null;ja.patrzNa=null;palec=ciag=null;klaw.clear()},
     siadam(s,m,i){ja.stol=s;const p=s.miejsce(i);ja.stolP={x:p.x,z:p.z,k:p.k,y:p.y};X.przeszkody.push(ja.stolO={x:m.x,z:m.z,r:.7,zywy:1})},
     wstaje(kto){for(const k of kto)if(k.npc)doDomu(npc[k.npc]);if(ja.stolO){const i=X.przeszkody.indexOf(ja.stolO);if(i>=0)X.przeszkody.splice(i,1);ja.stolO=null}},
-    wolny(){if(ja.stol&&!ja.stol.zyje())ja.stol=null;const gra=new Set(litery.stoly().map(s=>(S.lit||{})[s.wl]?.g.id));if(ja.stol)gra.add(litery.gra()?.id);for(const id in npc)if((npc[id].siad||npc[id].cel)&&!npc[id].wraca&&!npc[id].siadQ&&!gra.has(id))doDomu(npc[id])},
+    wolny(){if(ja.stol&&!ja.stol.zyje())ja.stol=null;const gra=new Set();for(const g of [...litery.stoly().map(s=>(S.lit||{})[s.wl]?.g),ja.stol&&litery.gra()])for(const k of g?.kto||[])if(k.npc)gra.add(k.npc);for(const id in npc)if((npc[id].siad||npc[id].cel)&&!npc[id].wraca&&!npc[id].siadQ&&!gra.has(id))doDomu(npc[id])},
     siega(id,s){if(npc[id])npc[id].siega=s}};
 }
-let miejsceKoszt=0;const PI2=Math.PI*2,doDomu=q=>{if(!q||!q.dom)return;q.siad=0;q.wraca=1;q.cel={...q.dom}};
+let miejsceKoszt=0;const PI2=Math.PI*2,doDomu=q=>{if(!q||!q.dom)return;q.siad=0;q.wraca=1;/* kto przyszedł z daleka, wstaje od stołu i dalej idzie w swoją stronę */if(Math.hypot(q.dom.x-q.x,q.dom.z-q.z)>2.6){const x=q.x-Math.sin(q.k)*.8,z=q.z-Math.cos(q.k)*.8;q.cel={x,z,y:W.grunt(x,z,(q.podl??q.y)+.3),k:q.k};q.mysl=0}else q.cel={...q.dom}};
 /* krok mieszkańca do stołka albo z powrotem pod dom */
-function podejdz(q,dt){const c=q.cel,a=c.x-q.x,b=c.z-q.z,d=Math.hypot(a,b);if(q.siega>0)q.siega-=dt;if(!q.siad&&d>.04){const s=Math.min(d,1.5*dt);q.x+=a/d*s;q.z+=b/d*s;q.krok+=s*2.7/q.h;q.k=obrot(q.k,d>.3?Math.atan2(a,b):c.k,1-Math.exp(-dt*7));q.y=mix(q.y,W.grunt(q.x,q.z,q.y+.3),1-Math.exp(-dt*10));return Math.min(1,d*3)}
+function podejdz(q,dt){const c=q.cel;
+  if(c.tr?.length){let p=c.tr[0];while(c.tr.length&&Math.hypot(p.x-q.x,p.z-q.z)<.3){c.tr.shift();p=c.tr[0]||p}if(c.tr.length){const a=p.x-q.x,b=p.z-q.z,d=Math.hypot(a,b),s=Math.min(d,2.5*dt),k=Math.atan2(a,b);q.k=obrot(q.k,k,1-Math.exp(-dt*7));q.x+=a/d*s;q.z+=b/d*s;q.krok+=s*2.7/q.h;q.y=mix(q.y,W.grunt(q.x,q.z,q.y+.3),1-Math.exp(-dt*12));return 1}}
+  const a=c.x-q.x,b=c.z-q.z,d=Math.hypot(a,b);if(q.siega>0)q.siega-=dt;if(!q.siad&&d>.04){const s=Math.min(d,1.5*dt);q.x+=a/d*s;q.z+=b/d*s;q.krok+=s*2.7/q.h;q.k=obrot(q.k,d>.3?Math.atan2(a,b):c.k,1-Math.exp(-dt*7));q.y=mix(q.y,W.grunt(q.x,q.z,q.y+.3),1-Math.exp(-dt*10));return Math.min(1,d*3)}
   if(q.wraca){q.y=mix(q.y,c.y,1-Math.exp(-dt*8));q.k=obrot(q.k,c.k,1-Math.exp(-dt*5));if(Math.abs(q.y-c.y)<.02){Object.assign(q,{x:c.x,z:c.z,y:c.y,k0:c.k,wraca:0,cel:null,dom:null})}return 0}
   q.siad=1;q.y=mix(q.y,c.y,1-Math.exp(-dt*7));q.k=obrot(q.k,c.k,1-Math.exp(-dt*6));return 0}
 
