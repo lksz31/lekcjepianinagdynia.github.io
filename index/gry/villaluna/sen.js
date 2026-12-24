@@ -6,7 +6,7 @@ const {THREE,V,w,macierz,daj,klocek,walec,kl,mix}=X,{sin,cos,PI,abs,min,max}=Mat
 export const poraSnu=h=>h>=21||h<7?'noc':h>=14&&h<17?'sjesta':'';
 const GORA=.62,GORA_M=.24;
 /* kołdra uniesiona nad kimś, kto śpi: tors, a na końcu stopy */
-function koldra(k){return X.grupa(()=>{const g=new THREE.SphereGeometry(1,26,14,0,PI*2,0,PI/2),p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),st=Math.exp(-(((z-.72)/.16)**2))*.30*(1-x*x);p.setXYZ(i,Math.sign(x)*Math.pow(abs(x),.8)*.46,Math.pow(y,.62)*(.30-.05*z+st),z*.74)}g.computeVertexNormals();daj('kolor',g,0,0,.30,0,0,0,k);daj('kolor',klocek(.80,.05,.14),0,.265,-.36,0,-.35,0,0xf6efdf)})}
+export function koldra(k){return X.grupa(()=>{const g=new THREE.SphereGeometry(1,26,14,0,PI*2,0,PI/2),p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),st=Math.exp(-(((z-.72)/.16)**2))*.30*(1-x*x);p.setXYZ(i,Math.sign(x)*Math.pow(abs(x),.8)*.46,Math.pow(y,.62)*(.30-.05*z+st),z*.74)}g.computeVertexNormals();daj('kolor',g,0,0,.30,0,0,0,k);daj('kolor',klocek(.80,.05,.14),0,.265,-.36,0,-.35,0,0xf6efdf)})}
 
 export function stworzSen({ja,P,S,nr,imie,obecni,zrob,rozglos,powiedz,gosc,kartka,wizja,DZ,meb,osoby,wCioci,naRano,poSjescie,wewn,$,el,marzenie}){
   /* łóżko o danym kluczu: r0–r3 u cioci (r2 i r3 to materace dla trzeciej i czwartej osoby), m+numer – mebel w czyimś domu */
