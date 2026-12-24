@@ -68,5 +68,7 @@ export function stworzSlownik(pary=()=>[],imiona={}){
   function znajdz(t){if(!I)buduj();const s=t.toLowerCase().replace(/[^\p{L} ]+/gu,'').trim();if(!s)return[];if(s.includes(' ')){const g=s.replace(/^(el|la|los|las|un|una) /,''),h=g.includes(' ')?[]:jedno(g).filter(x=>x.r!=='c'||x.l===g),c=calosc.get(s);if(c){const j=h.find(x=>x.l.toLowerCase()===s);return[j||{...c,inf:'',o:c.o||h[0]?.o||''}]}if(h.length)return h;const o=s.split(' ').map(w=>jedno(w)[0]).filter(Boolean);return calosc.has(s)?[calosc.get(s)]:o.slice(-1)}return jedno(s)}
   /* z polskiego: do pytania «¿Cómo se dice…?» */
   function naHiszp(p){if(!I)buduj();p=p.toLowerCase().trim();let g=null;for(const [,h] of calosc)if(h.pl.toLowerCase().split(/[,;]| \(/).some(x=>x.trim()===p))return h.l;for(const l of I.values())for(const h of l)if(h.pl.toLowerCase().split(/[,;]| \(/).some(x=>x.trim()===p))g??=h.l;return g}
-  return{znajdz,naHiszp,pokrycie:l=>{if(!I)buduj();return l.filter(w=>!jedno(w.toLowerCase()).length)},bezOrigenu:l=>{if(!I)buduj();return l.filter(w=>{const h=jedno(w.toLowerCase());return h.length&&!h.some(x=>x.o)})}}
+  /* wszystkie formy (dla literówek) i odmiana: «vivir», «tú, presente» → «vives» */
+  const formy=new Map(),forma=(l,o)=>{if(!I)buduj();if(!formy.size)for(const [f,q] of I)for(const h of q)if(h.r==='c'&&h.inf)for(const x of h.inf.split(' · ')){const k=h.l+'|'+x;if(!formy.has(k))formy.set(k,f)}return formy.get(l+'|'+o)||null};
+  return{znajdz,naHiszp,forma,wszystkie:()=>{if(!I)buduj();return I},pokrycie:l=>{if(!I)buduj();return l.filter(w=>!jedno(w.toLowerCase()).length)},bezOrigenu:l=>{if(!I)buduj();return l.filter(w=>{const h=jedno(w.toLowerCase());return h.length&&!h.some(x=>x.o)})}}
 }
