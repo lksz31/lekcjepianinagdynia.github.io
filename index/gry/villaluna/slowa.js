@@ -30,7 +30,7 @@ export const CZ={
 export const CZ_MEBLI={
  mesa:[['la pata de la mesa','noga stołu',.66,.35,.33,.18],['la tabla','deska',.3,.79,0,.22]],
  silla:[['el respaldo','oparcie',0,.78,-.19,.18],['el asiento','siedzisko',0,.49,0,.16]],
- cama:[['la manta','koc',.2,.66,.45,.32],['la sábana','prześcieradło',.2,.62,-.32,.16],['el colchón','materac',.7,.48,.6,.16]],
+ cama:[['la manta','koc',.2,.66,.45,.32],['la sábana','prześcieradło',.2,.62,-.32,.16],['el colchón','materac',.44,.48,-.45,.12]],
  estanteria:[['el libro','książka',-.32,1.2,.05,.15],['el estante','półka',.3,.98,.1,.18],['el lomo','grzbiet książki',-.1,.76,.08,.06]],
  alfombra:[['el círculo','koło',0,.03,0,.28],['el borde','brzeg',1,.03,0,.15]],
  reloj:[['la aguja','wskazówka',.02,1.5,.17,.05],['el péndulo','wahadło',0,.78,.15,.1],['la hora','godzina',-.02,1.44,.15,.13]],
@@ -42,7 +42,7 @@ export const CZ_MEBLI={
 export function uCioci(){w(macierz(CIOCIA.x,CIOCIA.y+.22,CIOCIA.z,CIOCIA.ry),()=>{const o={wn:'rosa'};
   w(macierz(-.6,0,.1),()=>sl([['el mantel','obrus',.62,.815,0,.2],['la manzana','jabłko',-.95,.89,.09,.06],['la naranja','pomarańcza',-1.0,.89,-.03,.06],['el limón','cytryna',-.92,.92,-.09,.05],['el zumo','sok',-.42,.85,.30,.05],['la miga','okruch',.06,.83,.06,.03],['la corteza del pan','skórka chleba',-.2,.93,.03,.06],['la tabla de cortar','deska do krojenia',.12,.83,.05,.08],['el asa','ucho dzbanka',.47,.93,-.03,.05],['el borde','brzeg',.95,1.0,.18,.05],['la pata de la mesa','noga stołu',1.1,.4,.45,.18]],o));
   w(macierz(-3.95,0,-1.6,Math.PI/2),()=>sl([['el horno','piekarnik',-.6,.42,.37,.2],['la encimera','blat kuchenny',.3,.93,.1,.25],['el estante','półka',.3,1.92,-.1,.25],['el tarro','słoik',-.2,2.05,-.18,.1],['la salsa','sos',-.6,1.05,0,.1]],o));
-  sl([['la vela','świeca',3.6,.76,.72,.07],['la llama','płomień',3.6,.83,.72,.03],['la cera','wosk',3.6,.68,.72,.04],['el mar pintado','namalowane morze',-3.1,1.76,-3.26,.14],['la sombra','cień',1.4,.24,.9,.4]],o)})}
+  sl([['la vela','świeca',4.05,.76,1.62,.07],['la llama','płomień',4.05,.83,1.62,.03],['la cera','wosk',4.05,.68,1.62,.04],['el mar pintado','namalowane morze',-3.1,1.76,-3.26,.14],['la sombra','cień',1.4,.24,.9,.4]],o)})}
 /* pojedyncze rzeczy we wsi i w okolicy */
 export function drobiazgi(){
   sl([['la plaza','rynek',3,.1,5,3],['el adoquín','kostka brukowa',2.2,.06,6.2,.16],['el adoquín','kostka brukowa',-4.2,.06,3.4,.16],['el adoquín','kostka brukowa',4,.06,-6,.16],['el chorro','strumień wody',.75,1.35,.2,.25],['la gota','kropla',.9,1.0,.35,.05],['el reflejo','odbicie',1.3,.6,-.9,.25],['el borde','brzeg',2.1,.68,.4,.2],['el muro','murek',-3.95,.6,-22,.8],['la terraza','taras',0,.1,-28,1.6]]);
