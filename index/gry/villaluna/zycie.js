@@ -42,5 +42,5 @@ export function stworzZycie({npc,ja,LUDZIE,ZACZEPKI,czasGry,ludzie,zajety,mowi,w
       q.ide=X.mix(q.ide||0,0,1-Math.exp(-dt*8));q.k=obr(q.k,o<4.5?Math.atan2(ja.x-q.x,ja.z-q.z):q.mk??W.DRZWI[id]?.k??q.k0,1-Math.exp(-dt*3));return q.ide},
     /* mieszkaniec sam się odzywa, kiedy ktoś przechodzi obok */
     zaczepki(dt){zaj+=dt;for(const i in ost)ost[i].t=(ost[i].t??90)-dt;globalnie-=dt;if(globalnie>0||!wolno())return;globalnie=.6;
-      for(const id of id_){const q=npc[id];if(!q||!q.jest||q.siad||q.cel||cel(id)||(ost[id]?.t??0)>0)continue;const d=Math.hypot(q.x-ja.x,q.z-ja.z);if(d>5||d<1||Math.abs(q.y-ja.y)>2||Math.sin(ja.k)*(q.x-ja.x)+Math.cos(ja.k)*(q.z-ja.z)<d*.5)continue;zagadnij(id,q);ost[id].t=95;globalnie=22;return}}
+      for(const id of id_){const q=npc[id];if(!q||!q.jest||q.siad||q.cel||cel(id)||(ost[id]?.t??0)>0)continue;const d=Math.hypot(q.x-ja.x,q.z-ja.z);if(d>5||d<1||Math.abs(q.y-ja.y)>2||Math.sin(ja.k)*(q.x-ja.x)+Math.cos(ja.k)*(q.z-ja.z)<d*.5)continue;zagadnij(id,q);(ost[id]??={n:0}).t=95;globalnie=22;return}}
   }}
