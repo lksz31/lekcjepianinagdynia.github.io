@@ -14,8 +14,8 @@ export class Pismo{
   pisz(napis,s={},f){this.klucz=JSON.stringify(s);this.napis=napis;this.s=s;this.wzor(napis,s);this.stan='pisze';this.sciek=null;this.cz=0;this.dl=s.czas||.5+napis.length*.13;this.po=f;zywe.add(this)}
   splyn(f){if(!this.napis)return f&&f();this.sciek=null;this.stan='splywa';this.cz=0;this.dl=this.s?.wolno||4.2;this.po=f;this.kapie=0;zywe.add(this)}
   /* strużki zaczynają się tam, gdzie farba jest najniżej w swojej kolumnie */
-  strugi(){const W=this.z.width,H=this.z.height,d=this.z.getContext('2d').getImageData(0,0,W,H).data,r=rng(this.napis.length*31+7),l=[];for(let x=0;x<W;x+=2){let y=-1;for(let j=H-1;j>=0;j-=2)if(d[(j*W+x)*4+3]>130){y=j;break}if(y>0)l.push([x,y])}
-    const n=min(l.length,Math.round(8+l.length/9)),w=[];for(let i=0;i<n;i++){const [x,y]=l[r()*l.length|0];if(w.some(q=>Math.abs(q.x-x)<W*.008))continue;w.push({x:x+r()*2,y,od:r()*.30,v:.55+r()*.75,g:H*(.012+r()*.022)})}
+  strugi(){const W=this.z.width,H=this.z.height,d=this.z.getContext('2d').getImageData(0,0,W,H).data,r=rng(this.napis.length*31+7),l=[];const wiele=this.napis.includes('\n'),gr=this.o.gr||1;for(let x=0;x<W;x+=2){let pod=0;for(let j=H-1;j>=0;j-=2){const jest=d[(j*W+x)*4+3]>130;if(jest&&!pod){l.push([x,j]);if(!wiele)break}pod=jest}}
+    const n=min(l.length,Math.round((8+l.length/9)*(wiele?.8:1))),w=[];for(let i=0;i<n;i++){const [x,y]=l[r()*l.length|0];if(w.some(q=>Math.abs(q.x-x)<W*.008))continue;w.push({x:x+r()*2,y,od:r()*.30,v:.55+r()*.75,g:H*(.012+r()*.022)*gr})}
     this.kol=[];for(let x=0;x<W;x+=4)this.kol.push([.55+r()*.45,r()*6.28]);return w}
   maluj(){const g=this.c.getContext('2d'),W=this.c.width,H=this.c.height;g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;this.tlo(g,W,H);if(this.stan==='jest')g.drawImage(this.z,0,0);
     else if(this.stan==='pisze'){const p=kl(this.cz/this.dl),x=W*(.03+p*.95);g.save();g.beginPath();g.moveTo(0,0);g.lineTo(x+H*.10,0);g.lineTo(x-H*.10,H);g.lineTo(0,H);g.clip();g.drawImage(this.z,0,0);g.restore()}

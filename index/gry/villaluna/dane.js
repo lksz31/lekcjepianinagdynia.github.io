@@ -51,7 +51,15 @@ export const DARY={pedro:[['hacha',['Sin herramientas no hay casa. Toma el hacha
 export const OBIAD={
  razem:[['¡Por fin estáis aquí! Sentaos, la comida está lista.','Nareszcie jesteście! Siadajcie, obiad gotowy.'],['Soy la tía Rosa. Una tía muy lejana, sí, pero tía. ¿Y quién viene contigo?','Jestem ciocia Rosa. Bardzo daleka, ale ciocia. A kto przyjechał z Tobą?']],
  solo:[['¡Por fin estás aquí! La comida está lista.','Nareszcie jesteś! Obiad gotowy.'],['Soy la tía Rosa. Una tía muy lejana, sí, pero tía.','Jestem ciocia Rosa. Bardzo daleka, ale ciocia.']],
- dalej:[['Siempre pongo un plato de más. No sé por qué.','Zawsze stawiam o jeden talerz za dużo. Nie wiem dlaczego.'],['En Villaluna las palabras se fueron. Los letreros están vacíos y nadie recuerda nada.','Z Villaluny odeszły słowa. Szyldy są puste i nikt nic nie pamięta.'],['Toma mi vieja cámara. Haz una foto de la mesa: quizás la foto sí recuerda.','Weź mój stary aparat. Zrób zdjęcie stołu: może zdjęcie jeszcze pamięta.']],
- odp:[[['¡Qué hambre! Gracias, tía.','Umieram z głodu! Dziękuję, ciociu.'],1],[['¿Dónde están las palabras?','Gdzie są słowa?'],1],[['El tenedor vive en Portugal.','Widelec mieszka w Portugalii.'],0]],
+ talerz:['Siempre pongo un plato de más. No sé por qué.','Zawsze stawiam o jeden talerz za dużo. Nie wiem dlaczego.'],
+ odp:[[['¡Qué hambre! Gracias, tía.','Umieram z głodu! Dziękuję, ciociu.'],1],[['¿Para quién es el plato de más?','Dla kogo jest ten dodatkowy talerz?'],2],[['El tenedor vive en Portugal.','Widelec mieszka w Portugalii.'],0]],
  nie:['Ay, el viaje ha sido largo, ¿verdad?','Oj, długa była podróż, prawda?'],
- po:[['¡Las palabras! Hacía años que no las oía.','Słowa! Od lat ich nie słyszałam.'],['Este cuaderno es para ti. Guarda dentro todo lo que descubras.','Ten notes jest dla Ciebie. Chowaj w nim wszystko, co odkryjesz.'],['Tienes una parcela en el pueblo, y Pedro tiene herramientas. Construye, planta, pesca, baja a la cueva.','Masz działkę we wsi, a Pedro ma narzędzia. Buduj, sadź, łów ryby, zejdź do jaskini.'],['Y si quieres saber por qué se fueron las palabras… mira los letreros.','A jeśli chcesz wiedzieć, czemu słowa odeszły… patrz na szyldy.']]};
+ plato:['Para nadie. Las manos lo ponen solas. Come, come.','Dla nikogo. Ręce same go stawiają. Jedz, jedz.'],
+ /* pokazać, nie opowiadać: imię pisane ręką Rosy spływa, imię pisane przez osobę grającą zostaje */
+ sitio:['Espera, que te pongo el nombre. Así cada cual sabe su sitio.','Zaczekaj, podpiszę Ci miejsce. Wtedy każdy wie, gdzie siedzi.'],
+ boli:['Vaya. Este bolígrafo…','No tak. Ten długopis…'],
+ tu:['Siempre me pasa. Prueba tú, anda.','Zawsze tak mam. Spróbuj Ty, no.'],
+ queda:['…','…'],
+ letra:['Qué letra tan bonita. Y mira… se queda quieta.','Jakie ładne pismo. I patrz… nie rusza się.'],
+ dar:[['Toma este cuaderno. Yo tengo tres y están todos como nuevos.','Weź ten notes. Mam trzy i wszystkie jak nowe.'],['Y mi vieja cámara. Haz una foto de la mesa, así me acuerdo de este día.','I mój stary aparat. Zrób zdjęcie stołu, będę pamiętać ten dzień.']],
+ po:[['¿Eso lo has escrito tú, debajo de la foto? ¿Y sigue ahí?','To Twoje pismo, pod zdjęciem? I dalej tam jest?'],['Guárdala bien. Y apunta todo lo que veas, por favor. Todo.','Schowaj je dobrze. I zapisuj wszystko, co zobaczysz, proszę. Wszystko.'],['Tienes una parcela en el pueblo, y Pedro tiene herramientas. Construye, planta, pesca, baja a la cueva.','Masz działkę we wsi, a Pedro ma narzędzia. Buduj, sadź, łów ryby, zejdź do jaskini.'],['Si pasas por casa de Paco, mira su letrero. Era precioso. Era… Bueno, ya lo verás.','Jak będziesz u Paco, spójrz na jego szyld. Był śliczny. Był… No, sam widok wystarczy.']]};

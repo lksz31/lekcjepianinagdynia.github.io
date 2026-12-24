@@ -2,12 +2,15 @@
 import * as X from './silnik.js';
 import * as W from './swiat.js';
 import * as J from './jaskinia.js';
-import {Pismo,tykPisma} from './pismo.js';
+import {Pismo,tykPisma,kapnij} from './pismo.js';
 import {RZECZY,PLONY,NARZEDZIA,RYBY,BUDOWA,LUDZIE,ZACZEPKI,DARY,OBIAD} from './dane.js';import {stworzZycie} from './zycie.js';
 import {stworzSiec,MAKS} from './siec.js';
 import {stworzRece,KOL as FUTRO} from './rece.js';
 import {stworzLektora} from './lektor.js';
 import {stworzPytania} from './pytania.js';
+import {stworzKreator} from './kreator.js';
+import {czystyWyg,futroZ} from './wyglad.js';
+import {stworzFilm} from './film.js';
 import {lapkaUrl,lapkaCel,lapkaCss} from './lapka.js';
 import {Karta} from './papier.js';
 import {malarz,glebia} from './malarstwo.js';
@@ -30,7 +33,7 @@ const PLSL={};for(const l of Object.values(window.SLOWKA))for(const s of l)PLSL[
 /* ---------- stan ---------- */
 const P=Object.assign({v:1,imie:'',zw:'C',kto:String(Math.random()).slice(2)+Date.now(),slowa:{},monety:15,plecak:{},nasiona:{},narz:['mano'],meble:{},intro:0,gadane:{},woda:0,ile:0},trwale('p')||{});
 const foty=trwale('foty')||{};let zapisOd=0;const zapisz=()=>{clearTimeout(zapisOd);zapisOd=setTimeout(()=>{P.poz=ja.jask?null:[ja.x,ja.z,ja.k];trwale('p',P)},400)};
-const nowyS=()=>({v:1,dz:1,h:14,osoby:[{kto:P.kto,imie:P.imie,zw:P.zw}],domy:Array.from({length:MAKS},()=>({etap:0,meble:[]})),pole:{},ciete:{},jask:{p:1,wyb:[]},zebr:{},fab:{gotowe:[],mow:{},rozm:0,wn:0,odp:{},wybor:{},final:''}});
+const nowyS=()=>({v:1,dz:1,h:14,osoby:[{kto:P.kto,imie:P.imie,zw:P.zw,w:P.wyg||{}}],domy:Array.from({length:MAKS},()=>({etap:0,meble:[]})),pole:{},ciete:{},jask:{p:1,wyb:[]},zebr:{},fab:{gotowe:[],mow:{},rozm:0,wn:0,odp:{},wybor:{},final:''}});
 let S=Object.assign(trwale('s')||nowyS(),{lit:{}}),nr=0,gram=false,wspolny=trwale('pokoj')||'';
 const ja={x:0,z:0,y:0,k:0,g:-.05,vx:0,vz:0,krok:0,siedzi:false,jask:false,narz:'mano',nasiono:'',mebel:'',ap:false,zoom:0,oczy:1.45};
 const gosc=()=>Siec.rola()==='gosc',obecni=()=>gosc()?(S.tu||[0,nr]):[0,...Siec.online()].sort(),para=()=>{const o=obecni().slice(0,2);return o.length?o:[nr]};
@@ -77,7 +80,7 @@ function slowko(t,znow){
 /* ---------- arkusze ---------- */
 /* krótkie odpowiedzi: klucz jest tylko do wyszukiwania w kodzie, na ekranie widać hiszpański */
 const OES={'Dalej':'Sigue, por favor.','Dobrze':'Muy bien.','Zapisuję to w notesie':'Lo apunto.','Jeszcze się naradzimy':'Vamos a pensarlo.','Może później':'Quizás más tarde.','Znam to słowo!':'¡Sé la palabra!','Pójdę popatrzeć':'Voy a mirar.','Zajrzę na szyld':'Voy a mirar el letrero.','Opowiem to drugiej osobie':'Voy a contarlo.','Odejdź od szyldu':'Me voy.','Zostaw literę':'La dejo aquí.','Zetrzyj ją rękawem':'La borro.'};
-const otwarte=()=>!$('kolo').hidden||!$('arkusz').hidden||!$('notes').hidden||!$('polaroid').hidden||!$('mowa').hidden||!$('litery').hidden;
+const otwarte=()=>kreator.jest()||!$('kolo').hidden||!$('arkusz').hidden||!$('notes').hidden||!$('polaroid').hidden||!$('mowa').hidden||!$('litery').hidden;
 function zamknij(){Lektor.stop();schowajSlowo();litery.odloz();przestan();for(const i of ['kolo','arkusz','notes','polaroid','mowa'])$(i).hidden=true}
 function arkusz(e){schowajSlowo();klaw.clear();$('mowa').hidden=true;$('arkusz').replaceChildren(e);$('arkusz').hidden=false;const f=e.querySelector('input,.wazny,button');if(f&&!dotyk)f.focus({preventScroll:true});if(!e.querySelector('input'))sluchaj((t,k)=>wybrane(t,k,e))}
 const gzik=(t,f,k='',es=t)=>{const b=el('button','gzik '+k,t);b.dataset.es=es;b.type='button';b.onclick=f;return b};
@@ -151,13 +154,13 @@ const znaczenie=e=>{const b=gzik('¿Qué significa?',()=>{for(const p of e.query
 const seria=(kto,l,f)=>{const [a,...r]=l;mow(kto,a[0],a[1],[{pl:r.length?'Dalej':'Dobrze',f:()=>r.length?seria(kto,r,f):f&&f()}])};
 
 /* ---------- sieć ---------- */
-const Siec=stworzSiec({stan:t=>{$('stan').textContent=t;if(gram&&t)kartka(t)},wizytowka:()=>({kto:P.kto,imie:P.imie,zw:P.zw}),tyk:()=>Glos.tyk(),dzwonek:c=>Glos.dzwonek(c),
-  miejsce(d,jest){const kto=String(d.kto||'').slice(0,40);let i=S.osoby.findIndex((o,i)=>i&&o&&o.kto===kto);if(i<1){for(i=1;i<MAKS&&S.osoby[i];i++);if(i>=MAKS)i=S.osoby.findIndex((o,j)=>j&&!jest(j)&&!S.domy[j].etap)}if(i<1)return -1;S.osoby[i]={kto,imie:String(d.imie||'').slice(0,14)||'Visita',zw:GRACZE.includes(d.zw)?d.zw:'G'};return i},
+const Siec=stworzSiec({stan:t=>{$('stan').textContent=t;if(gram&&t)kartka(t)},wizytowka:()=>({kto:P.kto,imie:P.imie,zw:P.zw,w:P.wyg||{}}),tyk:()=>Glos.tyk(),dzwonek:c=>Glos.dzwonek(c),
+  miejsce(d,jest){const kto=String(d.kto||'').slice(0,40);let i=S.osoby.findIndex((o,i)=>i&&o&&o.kto===kto);if(i<1){for(i=1;i<MAKS&&S.osoby[i];i++);if(i>=MAKS)i=S.osoby.findIndex((o,j)=>j&&!jest(j)&&!S.domy[j].etap)}if(i<1)return -1;S.osoby[i]={kto,imie:String(d.imie||'').slice(0,14)||'Visita',zw:GRACZE.includes(d.zw)?d.zw:'G',w:czystyWyg(d.w)};return i},
   doszla(i){kartka(`${imie(i)} entra en el juego`);rozglos()},odeszla(i){usunOsobe(i);if(!gosc()){odszedl(S,i);questy.wyszla()}else kartka('Se ha cortado la conexión. Conectando otra vez…');glosPrzycisk()},
   odbierz(d,od){
     if(d.t==='poz')return ruchOsoby(od,d);
     if(!gosc()){if(d.t==='zrob')wykonaj(od,d.co,d.d||{});else if(d.t==='glos')Glos.przyjmij(od,d.id);return}
-    if(d.t==='stan'){S=d.S;nr=d.ja;if(!gram)wejdzDoGry();zastosuj()}else if(d.t==='czas'){S.h=d.h}else if(d.t==='dar')dostan(d.r);else if(d.t==='info')info(d);else if(d.t==='glosy')Glos.lista(d.l);
+    if(d.t==='stan'){S=d.S;nr=d.ja;if(!gram){if(!kreator.jest()&&!film.jest())P.wyg&&P.intro>0?wejdzDoGry():doKreatora();if(!gram)return}zastosuj()}else if(d.t==='czas'){S.h=d.h}else if(d.t==='dar')dostan(d.r);else if(d.t==='info')info(d);else if(d.t==='glosy')Glos.lista(d.l);
     else if(d.t==='pelny')$('stan').textContent='En esta casa ya no hay sitio.';else if(d.t==='przejete'){Siec.stop();kartka('El juego está abierto en otra pestaña.',null,9000)}else if(d.t==='koniec')kartka('La persona que abrió la casa se ha ido. Espero su vuelta…',null,8000);
   }});
 const Glos=window.stworzGlos({$,el,ja:()=>nr,host:()=>!gosc(),online:()=>!!Siec.rola()&&gram,peer:()=>Siec.peer(),jestGracz:i=>Siec.jest(i),wyslij:d=>Siec.wyslij(d),zmiana:()=>glosPrzycisk()});
@@ -174,6 +177,7 @@ function wykonaj(kto,co,d){
   if(co==='lit'){zasadyStolu(S,kto,d,imie,obecni())}
   else if(co==='slych'){const t=(x,n)=>String(x||'').slice(0,n),q={kto:LUDZIE[d.kto]?d.kto:null,es:t(d.es,260),pl:t(d.pl,260)};for(const i of obecni())if(i!==kto)powiedz(i,{slych:q,od:kto});return}
   else if(co==='q'||co==='qm'||co==='qgl'||co==='qpl'||co==='czekaj')return questy.regula(kto,co,d);
+  else if(co==='wyg'){S.osoby[kto]={...S.osoby[kto],imie:String(d.imie||'').slice(0,14)||'Visita',zw:GRACZE.includes(d.zw)?d.zw:'G',w:czystyWyg(d.w)}}
   else if(co==='tnij'){if(W.DRZEWA[d.id]&&!S.ciete[d.id]){S.ciete[d.id]=S.dz;dar(kto,{madera:2+losuj(3)})}}
   else if(co==='spulchnij'){if(d.i>=0&&d.i<POLA&&!p)S.pole[d.i]={r:'',et:0,w:0,t:0}}
   else if(co==='siej'){if(p&&!p.r&&PLONY[d.r]){p.r=d.r;p.et=0;p.t=0}else return dar(kto,{}),powiedz(kto,{k:'Aquí ya crece algo.'})}
@@ -233,7 +237,7 @@ function zastosuj(){
 
 /* ---------- postacie ---------- */
 const cienM=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),q=g.createRadialGradient(32,32,2,32,32,32);q.addColorStop(0,'#000b');q.addColorStop(.5,'#0005');q.addColorStop(1,'#0000');g.fillStyle=q;g.fillRect(0,0,64,64);return new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3})})();
-function figura(a,h){const b=postac3d(a,h,{slonceU,slonceK,real:true}),sl=new THREE.Mesh(new THREE.PlaneGeometry(h*.9,h*.8).rotateX(-Math.PI/2),cienM);scena.add(b.m,sl);return{b,sl,s:b.m.scale.x,h,f:Math.random()*6,k:0,krok:0,x:0,z:0,y:0,jest:true,mowi:0}}
+function figura(a,h,w){const b=postac3d(a,h*(w?.wz??1),{slonceU,slonceK,real:true},w?czystyWyg(w):null),sl=new THREE.Mesh(new THREE.PlaneGeometry(h*.9,h*.8).rotateX(-Math.PI/2),cienM);scena.add(b.m,sl);return{b,sl,s:b.m.scale.x,h,f:Math.random()*6,k:0,krok:0,x:0,z:0,y:0,jest:true,mowi:0}}
 function rusz(q,ide,t){const m=q.b.m,f=q.krok*2.2,b=Math.abs(Math.sin(f))*ide+(q.mowi>0?Math.abs(Math.sin(t*9))*.35:0),e=1+Math.sin(t*2+q.f)*.012-b*.03,n=Math.sin(f)*.62*ide,o=Math.sin(t*1.6+q.f)*.05+(q.mowi>0?Math.sin(t*8)*.5:0);m.visible=q.sl.visible=q.jest;if(!q.jest)return;m.position.set(q.x,q.y+b*.055+.01,q.z);m.rotation.set(0,q.k,Math.sin(f)*.045*ide,'YXZ');m.scale.set(q.s*(2-e),q.s*e,q.s*(2-e));if(q.siad&&!ide){const u=q.siega>0?-1.15+Math.sin(t*5)*.18:-.55;q.b.ruch.set(-1.4,-1.4,-.55+o*.5,u-o*.5)}else q.b.ruch.set(n,-n,-n*.75+o,n*.75-o);q.sl.position.set(q.x,q.y+.03,q.z);q.sl.rotation.y=q.k}
 const obrot=(k,c,t)=>k+Math.atan2(Math.sin(c-k),Math.cos(c-k))*t;
 function wCioci(x,z){const c=Math.cos(W.CIOCIA.ry),s=Math.sin(W.CIOCIA.ry);return[W.CIOCIA.x+x*c+z*s,W.CIOCIA.z-x*s+z*c]}
@@ -253,7 +257,8 @@ let slyszane=[];function podsluch(od,q){const o=osoby[od],n=$('napis');if(!o||!g
 function rzuca(id,es,pl){const n=$('napis'),t=esT(es);clearTimeout(rzuca.t);n.replaceChildren(el('p','kto',LUDZIE[id].i),t);if(!otwarte()&&npc[id]){t.dataset.czyta=1;const q=npc[id],d=Math.hypot(q.x-ja.x,q.z-ja.z);Lektor.mow(es,id,{glosno:kl(1.15-d/14,.25,1),slowo:(a,b)=>{karty.napis.czytane(a,b);if(a>=0)q.mowi=.6}})}n.hidden=false;rzuca.t=setTimeout(()=>n.hidden=true,3200+es.length*70)}
 const stworzZycieWsi=()=>stworzZycie({npc,ja,LUDZIE,ZACZEPKI,wCioci,rosaPrzy,ludzie:uCzego,mowi:rzuca,czasGry:()=>({dz:S.dz,h:S.h}),
   cel:id=>questy.cel(id),wola:id=>questy.wola(id),zajety:id=>!$('mowa').hidden&&ja.rozmowca===id||!!ja.idzie&&Math.hypot(ja.idzie.x-npc[id].x,ja.idzie.z-npc[id].z)<1.4,wolno:()=>gram&&!otwarte()&&!ja.siedzi&&!ja.jask&&!ja.ap&&P.intro>1&&!ja.stol});
-function ruchOsoby(i,d){if(i===nr||!S.osoby[i]||!gram)return;let q=osoby[i];const zw=S.osoby[i].zw;if(q&&q.zw!==zw){usunOsobe(i);q=null}if(!q){q=osoby[i]=Object.assign(figura(zw,1.35),{zw,x:d.x,z:d.z,y:d.y,k:d.k,cx:d.x,cz:d.z});q.et=el('b','gracz');q.et.dataset.g=i;$('nazwy').append(q.et)}q.et.textContent=imie(i)+(d.ap?' 📷':'');Object.assign(q,{cx:+d.x||0,cz:+d.z||0,cy:(+d.y||0)+(d.s?podst(q):0),ck:+d.k||0,wj:!!d.j,siad:!!d.s});if(Math.hypot(q.cx-q.x,q.cz-q.z)>12){q.x=q.cx;q.z=q.cz;q.y=q.cy}}
+function ruchOsoby(i,d){if(i===nr||!S.osoby[i]||!gram)return;let q=osoby[i];const wy=S.osoby[i].w||{},zw=S.osoby[i].zw+JSON.stringify(wy);if(q&&q.zw!==zw){const{x,z,y,k}=q;usunOsobe(i);q=null;d={...d,x,z,y,k,...d}}if(!q){q=osoby[i]=Object.assign(figura(S.osoby[i].zw,1.35,wy),{zw,x:d.x,z:d.z,y:d.y,k:d.k,cx:d.x,cz:d.z});q.et=el('b','gracz');q.et.dataset.g=i;$('nazwy').append(q.et)}q.et.textContent=imie(i)+(d.ap?' 📷':'');Object.assign(q,{cx:+d.x||0,cz:+d.z||0,cy:(+d.y||0)+(d.s?podst(q):0),ck:+d.k||0,wj:!!d.j,siad:!!d.s});if(Math.hypot(q.cx-q.x,q.cz-q.z)>12){q.x=q.cx;q.z=q.cz;q.y=q.cy}}
+const usunFigure=(q,cale)=>{scena.remove(q.b.m,q.sl);q.b.zwolnij(cale)};
 function usunOsobe(i){const q=osoby[i];if(!q)return;scena.remove(q.b.m,q.sl);q.b.zwolnij();q.et.remove();delete osoby[i]}
 let mojB=null,rece=null;
 
@@ -323,7 +328,7 @@ const patrzy=(x,y,z,zas,szer=.42,br=[0,0])=>{patrzy.p=[x,y,z];patrzy.c=[x,z,zas]
   if(wsk){const od=Math.hypot(x-ja.x,z-ja.z);if(od>ZASIEG)return 0;let naj=99,L=0;for(let i=0;i<5;i++){_w.set(x,y-br[0]+(br[0]+br[1])*i/4,z).sub(wsk.o);const l=_w.dot(wsk.d);if(l<.2)continue;const q=Math.sqrt(Math.max(0,_w.lengthSq()-l*l));if(q<naj){naj=q;L=l}}const R=Math.max(br[2]||szer*1.5,L*.035);return naj>R||od>4&&zasloniety(_w.set(x,y,z),{r:.6})?0:1-naj/R*.4-od*.006}
   const a=x-kam.position.x,b=y-kam.position.y,c=z-kam.position.z,l=Math.hypot(a,b,c);if(Math.hypot(x-ja.x,z-ja.z)>zas)return 0;const d=(a*Math.sin(ja.k)*Math.cos(ja.g)+b*Math.sin(ja.g)+c*Math.cos(ja.k)*Math.cos(ja.g))/l;return d>1-szer*szer?d+(.4-l*.04)*.2:0};
 function szukaj(){
-  if(!gram||otwarte()||ja.ap)return null;let naj=0,o=null;patrzy.p=null;const daje=(w,f)=>{if(w>naj){naj=w;o=f();if(o){o.p=patrzy.p;o.c=patrzy.c}}patrzy.p=patrzy.c=null},of=(es,pl,czyn,f,dalej)=>({es,pl,czyn,f,dalej});
+  if(!gram||otwarte()||ja.ap||ja.scenka)return null;let naj=0,o=null;patrzy.p=null;const daje=(w,f)=>{if(w>naj){naj=w;o=f();if(o){o.p=patrzy.p;o.c=patrzy.c}}patrzy.p=patrzy.c=null},of=(es,pl,czyn,f,dalej)=>({es,pl,czyn,f,dalej});
   if(ja.jask){const l=mapaJ;if(!l)return null;const blisko=(i,z)=>{const [x,y]=J.sr(i),a=x-ja.x,b=y-ja.z,d=Math.hypot(a,b);patrzy.c=[x,y,z];if(wsk){const q=Math.hypot(x-wsk.z.x,y-wsk.z.z);return q>1.1?0:2-q}return d>z?0:3-d+(d<.5?1:(a*Math.sin(ja.k)+b*Math.cos(ja.k))/d)};
     for(const i in l.skaly)if(!S.jask.wyb.includes(+i))daje(blisko(+i,2),()=>of(...RZECZY[l.skaly[i]].slice(0,2),P.narz.includes('pico')?'Golpea con el pico':'Pedro tiene el pico',()=>kop(+i),()=>P.narz.includes('pico')&&ja.jask&&!S.jask.wyb.includes(+i)));
     if(!S.jask.wyb.includes(l.skrzynia))daje(blisko(l.skrzynia,2.1)+.5,()=>of('el cofre','skrzynia','Ábrelo: la cerradura sabe una palabra',()=>{const zn=tasuj(X.cele.map(c=>[c.es,c.pl]).filter(c=>zna(c[0])))[0]||['el cofre','skrzynia'];zapytaj({es:zn[0],pl:zn[1],tytul:'El cofre se abre con una palabra'},()=>zrob('kop',{p:S.jask.p,i:l.skrzynia}))}));
@@ -332,6 +337,7 @@ function szukaj(){
   if(ja.mebel){const g=widmoGdzie();return g?of(W.MEBLE[ja.mebel][0],W.MEBLE[ja.mebel][1],'Ponlo aquí',()=>{const n=ja.mebel;P.meble[n]--;zrob('mebel',{nr:g.nr,n,x:g.x,z:g.z,k:g.k});odlozWidmo();DZ.buduj();poznaj(W.MEBLE[n][0],W.MEBLE[n][1],null,true)}):null}
   for(const id in LUDZIE){const q=npc[id];if(q){const s=patrzy(q.x,q.y+q.h*.6,q.z,3.4,.6,[q.h*.45,q.h*.35,.55]);patrzy.p=[q.x,q.y+q.h*.12,q.z];daje(s,()=>of(LUDZIE[id].i,LUDZIE[id].pl,'Hablar',()=>zagadaj(id)))}}
   const wn=wewn();questy.oferty(daje,patrzy,of,wn);
+  if(wn==='rosa'){const [x,z]=wCioci(-2.7,3.1);daje(patrzy(x,W.CIOCIA.y+1.15,z,3.2,.6,[.5,.8,.3])*.97,()=>of('el espejo','lustro','Cámbiate de ropa',doLustra))}
   if(!wn){
     HASLA.forEach((s,i)=>{const p=W.szyldy[s.id].p;const sw=patrzy(p.x,p.y,p.z,5,.42)*.98;patrzy.p=[p.x,p.y-.66,p.z];daje(sw,()=>of(S.fab.gotowe.includes(i)?s.es:'letrero','szyld: '+s.m[1].toLowerCase(),S.fab.gotowe.includes(i)?'Lee':'Mira',()=>szyldCzyn(i)))});
     {const p=W.szyldy.alba.p;daje(patrzy(p.x,p.y,p.z,4.5),()=>of('el letrero','szyld bez właściciela','Mira',albaCzyn))}
@@ -362,7 +368,7 @@ function poleCzyn(i,of){const p=S.pole[i];
 }
 function tnij(d){if(!P.narz.includes('hacha'))return kartka('Pedro tiene el hacha en su taller.');if(ja.narz!=='hacha')wybierz('hacha',true);ja.odloz=czas.value+6;if(ja.zajete>czas.value)return;ja.zajete=czas.value+.42;rece.zamach();setTimeout(()=>{DZ.rab();d.cios=(d.cios||0)+1;d.drzy=1;poznaj('el árbol','drzewo',null,true);if(d.cios>=5){d.cios=0;d.pada=.001;d.padK=ja.k;setTimeout(()=>{zrob('tnij',{id:d.id});szur(300,.5,.3)},1100)}},150)}
 function kop(i){if(!P.narz.includes('pico'))return kartka('Pedro tiene el pico en su taller.');if(ja.zajete>czas.value)return;ja.zajete=czas.value+.36;ja.cios=ja.cios||{};mojB.mowi=.25;DZ.kilof();const m=J.trzes(i);if(m){m.rotation.z=(Math.random()-.5)*.14}ja.cios[i]=(ja.cios[i]||0)+1;if(ja.cios[i]>=3){delete ja.cios[i];zrob('kop',{p:S.jask.p,i})}}
-function wejdzDoJaskini(){poznaj('la cueva','jaskinia',null,true);ja.powrot=[ja.x,ja.z,ja.k];ja.jask=true;ja.jaskK='';aparat(false);if(!mojB)mojB=figura(P.zw,1.35);mojB.jest=true;schowajWedke();if(P.narz.includes('pico'))wybierz('pico',true);zastosuj();rozmiar();kartka(P.narz.includes('pico')?'Pica las rocas. Busca el cofre y la escalera.':'Sin pico no puedes hacer mucho. Lo tiene Pedro.')}
+function wejdzDoJaskini(){poznaj('la cueva','jaskinia',null,true);ja.powrot=[ja.x,ja.z,ja.k];ja.jask=true;ja.jaskK='';aparat(false);if(!mojB)mojB=figura(P.zw,1.35,P.wyg||{});mojB.jest=true;schowajWedke();if(P.narz.includes('pico'))wybierz('pico',true);zastosuj();rozmiar();kartka(P.narz.includes('pico')?'Pica las rocas. Busca el cofre y la escalera.':'Sin pico no puedes hacer mucho. Lo tiene Pedro.')}
 function wyjdzZJaskini(){ja.jask=false;J.ukryj();mapaJ=null;const a=W.JAMA;ja.x=a.x+Math.sin(a.k)*2.2;ja.z=a.z+Math.cos(a.k)*2.2;ja.k=a.k;ja.g=0;ja.y=W.grunt(ja.x,ja.z);if(mojB)mojB.jest=false;wybierz('mano',true);rozmiar()}
 /* ---------- budowa domu ---------- */
 function koszt(k){return Object.entries(k).map(([a,n])=>a==='monety'?`${n} monedas`:`${RZECZY[a][0]} ×${n}`).join(', ')}
@@ -370,7 +376,19 @@ const stac=k=>Object.entries(k).every(([a,n])=>a==='monety'?P.monety>=n:ile(a)>=
 function buduj(n){const e=S.domy[n].etap;if(e>=8)return kartka('Esta casa está terminada. Pedro hace muebles.');const b=BUDOWA[e],ok=stac(b.koszt),d=el('div','deska');d.append(el('h2','',n===nr?'Tu casa':'La casa: '+imie(n)),el('p','',`Ahora falta: ${W.CZESCI[e][0]}. Necesitas: ${koszt(b.koszt)}.`),el('p','',ok?`Cada parte de la casa se construye con palabras. Hoy hacen falta ${b.sl.length}.`:'Tienes: '+koszt(Object.fromEntries(Object.keys(b.koszt).map(k=>[k,k==='monety'?P.monety:ile(k)])))+'.'));const r=el('div','rzad'),g=gzik('Construir',()=>{$('arkusz').hidden=true;kilka(b.sl,'Una palabra es un ladrillo',()=>{if(!stac(b.koszt))return;for(const [a,q] of Object.entries(b.koszt))a==='monety'?P.monety-=q:P.plecak[a]-=q;zapisz();DZ.buduj();zrob('etap',{nr:n,e})})},'wazny');g.disabled=!ok;r.append(g,gzik('Más tarde',()=>$('arkusz').hidden=true));d.append(r);arkusz(d)}
 
 /* ---------- rozmowy ---------- */
-function obiad(){const raz=obecni().length>1;seria('rosa',[...(raz?OBIAD.razem:OBIAD.solo),OBIAD.dalej[0]],()=>{const o=tasuj(OBIAD.odp.map(x=>({es:x[0][0],pl:x[0][1],f:()=>{const d=()=>seria('rosa',OBIAD.dalej.slice(1),()=>{P.intro=1;if(!P.narz.includes('camara'))P.narz.push('camara');zapisz();podpAp=czas.value+20;kartka(`${WEZ()} y elige la cámara. Mira la mesa y haz una foto.`,null,12000,1)});x[1]?d():seria('rosa',[OBIAD.nie],d)}})));mow('rosa',raz?'¿Tenéis hambre?':'¿Tienes hambre?',raz?'Jesteście głodni?':'Masz apetyt?',o)})}
+/* wizytówka przy talerzu: imię ręką Rosy spływa, własne pismo zostaje i stoi tam już zawsze */
+const wizyt={};function wizytowka(i){if(wizyt[i])return wizyt[i];const c=document.createElement('canvas');c.width=640;c.height=250;const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;
+  const [sx,sz]=SIEDZ[i%4],[x,z]=wCioci([-1.22,.02,-1.56,.36][i%4],.25),[ox,oz]=wCioci(sx,sz),y=W.CIOCIA.y+1.012,k=Math.atan2(ox-x,oz-z),g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=k;const m=new THREE.MeshStandardMaterial({map:t,roughness:.95,emissive:0xffffff,emissiveMap:t,emissiveIntensity:.42}),b=new THREE.MeshStandardMaterial({color:0xf3ead2,roughness:.95});
+  for(const [q,mat] of [[1,m],[-1,b]]){const p=new THREE.Mesh(new THREE.PlaneGeometry(.30,.117),mat);p.position.set(0,.052,q*.024);p.rotation.set(-.42*q,q<0?Math.PI:0,0,'YXZ');if(q<0)p.rotation.x=-.42;p.castShadow=p.receiveShadow=true;g.add(p)}scena.add(g);
+  const p=new Pismo(c,t,(g,w,h)=>{g.fillStyle='#f7efdb';g.fillRect(0,0,w,h);g.strokeStyle='#b5483a';g.lineWidth=7;g.strokeRect(12,12,w-24,h-24)},{px:150,mg:46,gr:.75,kap:u=>kapnij(V((u-.5)*.28,.012,.055).applyMatrix4(g.matrixWorld),y+.004)});g.updateMatrixWorld();return wizyt[i]={g,p}}
+function wizytowki(){if(P.intro>0)for(const i of [0,1,2,3]){const o=S.osoby[i];if(o&&o.imie)wizytowka(i).p.ustaw(i===nr?P.imie:o.imie,{reka:1,kol:'#a43a22'})}}
+/* na chwilę wszystkie oczy na jedną rzecz */
+const zerknij=(p,s,f=1)=>ja.zerka={p,f,do:czas.value+s},czekaj=s=>new Promise(r=>setTimeout(r,s*1000));
+async function podpiszMiejsce(){const w=wizytowka(nr),im=P.imie||'Visita',Z=OBIAD;zamknij();ja.scenka=1;const oczy=w.g.position.clone().add(V(0,.05,0));zerknij(oczy,60,.52);await czekaj(.7);
+  await new Promise(r=>w.p.pisz(im,{kol:'#24409a',reka:1,czas:.8+im.length*.14},r));await czekaj(.9);setTimeout(()=>rzuca('rosa',...Z.boli),1500);await new Promise(r=>w.p.splyn(r));await czekaj(1.1);
+  mow('rosa',...Z.tu,[{es:'Vale. Lo escribo yo.',pl:'Dobrze. Ja napiszę.',f:async()=>{zerknij(oczy,60,.52);await czekaj(.4);DZ.ptaszek?.();await new Promise(r=>w.p.pisz(im,{kol:'#a43a22',reka:1,czas:1+im.length*.2},r));await czekaj(2.6);
+    ja.scenka=0;ja.zerka=null;seria('rosa',[Z.letra,...Z.dar],()=>{P.intro=1;if(!P.narz.includes('camara'))P.narz.push('camara');zapisz();podpAp=czas.value+20;kartka(`${WEZ()} y elige la cámara. Mira la mesa y haz una foto.`,null,12000,1)})}}])}
+function obiad(){if(ja.scenka)return;const raz=obecni().length>1;seria('rosa',[...(raz?OBIAD.razem:OBIAD.solo),OBIAD.talerz],()=>{const o=tasuj(OBIAD.odp.map(x=>({es:x[0][0],pl:x[0][1],f:()=>seria('rosa',[...(x[1]===2?[OBIAD.plato]:x[1]?[]:[OBIAD.nie]),OBIAD.sitio],podpiszMiejsce)})));mow('rosa',raz?'¿Tenéis hambre?':'¿Tienes hambre?',raz?'Jesteście głodni?':'Masz apetyt?',o)})}
 function zagadaj(id){
   const l=LUDZIE[id],q=npc[id],o=[],i=HASLA.findIndex(s=>s.kto===id),f=S.fab,dz=(DARY[id]||[]).find(d=>!P.narz.includes(d[0]));q.k0=Math.atan2(ja.x-q.x,ja.z-q.z);
   if(id==='rosa'&&P.intro===0)return obiad();if(P.intro>1&&questy.plotka(id))return;o.push(...questy.opcje(id));
@@ -399,7 +417,7 @@ function katalog(){const t=el('div','tablica'),h=el('h2','','Muebles de Pedro');
 /* ---------- gra w litery ---------- */
 const stoly=[];
 /* Kursor w całej grze to łapka: otwarta, wskazująca nad czymś do kliknięcia i zaciśnięta na literze. */
-const futro=()=>FUTRO[P.zw]||0xad9068,lapa=k=>{k||='lapa';const id=k+P.zw;if(lapa.k===id)return;lapa.k=id;const s=document.documentElement.style;s.setProperty('--lapa',lapkaCss(k,futro()));s.setProperty('--palec',lapkaCss('palec',futro()));const u=$('kursor'),[a,b]=lapkaCel(k);u.style.backgroundImage=lapkaUrl(k,futro());u.style.margin=`${-b}px 0 0 ${-a}px`};lapa();
+const futro=()=>futroZ(P.zw,P.wyg,FUTRO[P.zw]||0xad9068),lapa=k=>{k||='lapa';const id=k+futro();if(lapa.k===id)return;lapa.k=id;const s=document.documentElement.style;s.setProperty('--lapa',lapkaCss(k,futro()));s.setProperty('--palec',lapkaCss('palec',futro()));const u=$('kursor'),[a,b]=lapkaCel(k);u.style.backgroundImage=lapkaUrl(k,futro());u.style.margin=`${-b}px 0 0 ${-a}px`};lapa();
 const lit=stworzUsadzanie(),litery=stworzLitery({P,$,el,gzik,esT,esB,mow,poznaj,zapytaj,kilka,kartka,wizja,DZ,LUDZIE,npc,dostan,zapisz,sluchaj,przestan,wybrane,mikrofon,czytaj,dotyk,lapa,imie,zrob,obecni,nr:()=>nr,S:()=>S,wspolnie:()=>!!Siec.rola(),pion:()=>innerWidth<innerHeight,zamknij,...lit,stworzStol:()=>stworzStol({scena,karty:scenaKart,kam}),inne:()=>[...X.cele.map(c=>[c.es,c.pl,0]),...Object.values(window.SLOWKA).flatMap((l,n)=>l.map(w=>[w[0],w[1],n]))]});
 const questy=stworzQuesty({ja,P,npc,osoby,LUDZIE,mow,panel,kartka,wizja,zapytaj,kilka,arkusz,el,gzik,esT,esB,tasuj,DZ,$,poznaj,dostan,zapisz,zamknij,otwarte,naGlos,zdanie,znaczenie,rozmowaGlosem:()=>Glos.wlaczony(),mikrofon,napiszS,wybrane,slowaZ,wCioci,rzuca,imie,zrob,rozglos,powiedz,obecni,sluchaj:f=>sluchaj(f),S:()=>S,nr:()=>nr,
   usiadz(id,m){const q=npc[id],y=m.y??W.grunt(m.x,m.z);zycie.stop(q);q.dom={x:q.x,z:q.z,y:q.y,k:q.k};q.podl=y;q.siad=0;q.siadQ={x:m.x,z:m.z};q.cel={x:m.x,z:m.z,k:m.k,y:y+podst(q)}},
@@ -511,7 +529,7 @@ function ulozKarty(t,dt){
   // metka na rzeczy, wizja w powietrzu
   const swiatowa=(k,x,y,z,mn,a=1,kw='srodek')=>{if(!k.odswiez())return;_v.set(x,y,z);const d=Math.max(.8,_v.distanceTo(kam.position)),w0=mn*d*f,h=w0*k.wys;k.m.scale.set(w0,h,1);k.m.quaternion.copy(kam.quaternion);k.m.position.copy(_v);if(kw==='dol')k.m.position.y+=h/2;k.m.material.opacity=a;k.m.material.color.setScalar(jas)};
   const o=oferta&&!$('metka').hidden&&($('napis').hidden||oferta.czyn!=='Hablar')?oferta.p||[ja.x+Math.sin(ja.k)*1.7,(ja.jask?1.6:ja.y+ja.oczy+Math.tan(kl(ja.g,-1,1))*1.7-.25),ja.z+Math.cos(ja.k)*1.7]:null;if(o){const e=ja.jask?0:.5;const d=1-Math.min(.5,.55/Math.max(.6,Math.hypot(o[0]-kam.position.x,o[2]-kam.position.z)));swiatowa(karty.metka,mix(kam.position.x,o[0],ja.jask?1:d),mix(kam.position.y,o[1],ja.jask?1:d)-(ja.jask?-1.2:.12),mix(kam.position.z,o[2],ja.jask?1:d),(pion?.34:.27)*(ja.jask?.8:1))}else karty.metka.m.visible=false;
-  if(!$('wizja').hidden){if(!wizP){const g=ja.jask?0:.12;wizP={t:0,p:ja.jask?[ja.x,2.4,ja.z-2.4]:[ja.x+Math.sin(ja.k)*5,ja.y+ja.oczy+.9,ja.z+Math.cos(ja.k)*5]}}wizP.t+=dt;swiatowa(karty.wizja,...wizP.p,pion?.46:.9,Math.min(1,wizP.t*1.2))}else{wizP=null;karty.wizja.m.visible=false}
+  if(!$('wizja').hidden){if(!wizP){const g=ja.jask?0:.12;wizP={t:0,p:ja.jask?[ja.x,2.4,ja.z-2.4]:[ja.x+Math.sin(ja.k)*5,ja.y+ja.oczy+.9,ja.z+Math.cos(ja.k)*5]}}wizP.t+=dt;swiatowa(karty.wizja,...wizP.p,pion?.46:.9,Math.min(1,wizP.t*1.2))}else{wizP=null;karty.wizja.m.visible=false}if(kreator.jest())karty.slip.m.visible=karty.metka.m.visible=false;
   scenaKart.updateMatrixWorld();
 }
 let wizP=null;
@@ -536,7 +554,7 @@ let ciag=null;
 const przyGrze=()=>litery.przyStole()&&$('arkusz').hidden&&$('notes').hidden,naKartce=m=>{promien.setFromCamera(new THREE.Vector2(m.x/innerWidth*2-1,1-m.y/innerHeight*2),kam);return karty.litery.traf(promien)};
 /* dwa palce w wizjerze przybliżają obraz */
 const palce=new Map();let szczyp=0;
-X.plotno.addEventListener('pointerdown',e=>{if(!gram)return;if(kolo.jest()){const m=gdzie(e);return kolo.klik(m.x,m.y)}if(e.pointerType!=='mouse'&&ja.ap){palce.set(e.pointerId,[e.clientX,e.clientY]);if(palce.size===2){clearTimeout(trzyma);palec=null;szczyp=0;return}}if(przyGrze()){const m=gdzie(e);if(!naKartce(m)){if(!zlapana())try{X.plotno.setPointerCapture(e.pointerId)}catch{}ciag=null;return litery.dol(m,e.pointerId,e.pointerType!=='mouse')}ciag={id:e.pointerId,y:m.y,d:0};if(e.button===2){ciag.dl=1;tknij(m.x,m.y,true)}else przytrzymaj(m);return}if(e.pointerType==='mouse'&&!zlapana())zlapMysz();const m=gdzie(e);if(otwarte()){ciag={id:e.pointerId,y:m.y,d:0};if(e.button===2){ciag.dl=1;tknij(m.x,m.y,true)}else przytrzymaj(m);return}przytrzymaj(m);if(e.pointerType==='mouse'){if(e.button===2)return naWolnej(m.x,m.y,true)?null:aparat(!ja.ap);palec={id:e.pointerId,x:m.x,y:m.y,d:0,my:1}}else if(!noga&&!ja.siedzi&&!ja.stol&&wStrefie(m.x,m.y))noga={id:e.pointerId,x:m.x,y:m.y,d:0};else if(!palec)palec={id:e.pointerId,x:e.clientX,y:e.clientY,d:0};if(!zlapana())try{X.plotno.setPointerCapture(e.pointerId)}catch{}});
+X.plotno.addEventListener('pointerdown',e=>{if(!gram){if(film.jest()){const m=gdzie(e);if(!naWolnej(m.x,m.y))schowajSlowo()}return}if(kolo.jest()){const m=gdzie(e);return kolo.klik(m.x,m.y)}if(e.pointerType!=='mouse'&&ja.ap){palce.set(e.pointerId,[e.clientX,e.clientY]);if(palce.size===2){clearTimeout(trzyma);palec=null;szczyp=0;return}}if(przyGrze()){const m=gdzie(e);if(!naKartce(m)){if(!zlapana())try{X.plotno.setPointerCapture(e.pointerId)}catch{}ciag=null;return litery.dol(m,e.pointerId,e.pointerType!=='mouse')}ciag={id:e.pointerId,y:m.y,d:0};if(e.button===2){ciag.dl=1;tknij(m.x,m.y,true)}else przytrzymaj(m);return}if(e.pointerType==='mouse'&&!zlapana())zlapMysz();const m=gdzie(e);if(otwarte()){ciag={id:e.pointerId,y:m.y,d:0};if(e.button===2){ciag.dl=1;tknij(m.x,m.y,true)}else przytrzymaj(m);return}przytrzymaj(m);if(e.pointerType==='mouse'){if(e.button===2)return naWolnej(m.x,m.y,true)?null:aparat(!ja.ap);palec={id:e.pointerId,x:m.x,y:m.y,d:0,my:1}}else if(!noga&&!ja.siedzi&&!ja.stol&&wStrefie(m.x,m.y))noga={id:e.pointerId,x:m.x,y:m.y,d:0};else if(!palec)palec={id:e.pointerId,x:e.clientX,y:e.clientY,d:0};if(!zlapana())try{X.plotno.setPointerCapture(e.pointerId)}catch{}});
 X.plotno.addEventListener('pointerleave',()=>{if(!zlapana())mysz=null});X.plotno.addEventListener('pointermove',e=>{if(zlapana()&&e.pointerType==='mouse'){const a=e.movementX||0,b=e.movementY||0;if(Math.abs(a)+Math.abs(b)>600)return;/* przeglądarka czasem zgłasza skok o pół ekranu */zlap.x=kl(zlap.x+a,2,innerWidth-2);zlap.y=kl(zlap.y+b,2,innerHeight-2);zlap.od=czas.value;const m={x:zlap.x,y:zlap.y};mysz=m;if(kolo.jest())return kolo.ruch(m.x,m.y);if(przyGrze()&&!ciag){const k=naKartce(m);if(k&&!litery.test().chw)return lapa(k.b?'palec':'');return litery.ruch(m,e.pointerId,false)}if(ciag){const d=ciag.y-m.y;ciag.d+=Math.abs(d);ciag.y=m.y;const k=gornaKarta();if(k&&ciag.d>8)k.przewin(d*2)}else if(!otwarte()&&!ja.jask)patrz(a,b,CZUL);else if(otwarte()){const t=nadKarta(m.x,m.y,gornaKarta());lapa(t&&(t.b||t.s)?'palec':'')}if(palec)palec.d+=Math.abs(a)+Math.abs(b);return}const m0=mysz;mysz=e.pointerType==='mouse'?{x:e.clientX,y:e.clientY}:null;if(kolo.jest())return kolo.ruch(e.clientX,e.clientY);if(noga&&noga.id===e.pointerId)return sterNogi(e.clientX,e.clientY);if(palce.has(e.pointerId)){palce.set(e.pointerId,[e.clientX,e.clientY]);if(palce.size>1){const [p,q]=[...palce.values()],d=Math.hypot(p[0]-q[0],p[1]-q[1]);if(szczyp&&ja.ap)ja.zoom=kl(ja.zoom+(d-szczyp)/(Math.min(innerWidth,innerHeight)*.55));szczyp=d;return}}if(ciag&&ciag.id===e.pointerId){const d=ciag.y-e.clientY;ciag.d+=Math.abs(d);ciag.y=e.clientY;const k=gornaKarta();if(k&&ciag.d>8)k.przewin(d*2);return}if(przyGrze()){const m={x:e.clientX,y:e.clientY},my=e.pointerType==='mouse',k=my&&!litery.test().chw?naKartce(m):null;if(k)return lapa(k.b?'palec':'');return litery.ruch(m,e.pointerId,!my)}if(otwarte()){if(e.pointerType==='mouse'){const t=nadKarta(e.clientX,e.clientY,gornaKarta());lapa(t&&(t.b||t.s)?'palec':'')}return}if(mysz&&m0&&!P.ciagMysz&&!zlap.moge&&!ja.jask)patrz(mysz.x-m0.x,mysz.y-m0.y,CZUL);if(!palec||palec.id!==e.pointerId)return;const a=e.clientX-palec.x,b=e.clientY-palec.y;palec.d+=Math.abs(a)+Math.abs(b);palec.x=e.clientX;palec.y=e.clientY;if(!ja.jask&&(palec.d>=9||palec.rusza)&&(!palec.my||P.ciagMysz)){palec.rusza=1;patrz(a,b,palec.my?5.4/Math.max(700,innerHeight):4.9/Math.max(500,innerHeight))}});
 X.plotno.addEventListener('pointerup',e=>{clearTimeout(trzyma);const m=gdzie(e),dwa=palce.size>1;palce.delete(e.pointerId);if(kolo.jest())return kolo.pusc(m.x,m.y);if(dwa)return palec=null;if(noga&&noga.id===e.pointerId){const n=noga;noga=null;puscDrazek();if(!n.rusza)klik(m.x,m.y,true);return}if(przyGrze()&&!ciag)return litery.gora(m,e.pointerId);if(zlapana()&&!ciag){const b=[$('schowajAp'),$('spust')].find(b=>{const r=b.getBoundingClientRect();return r.width&&m.x>=r.left&&m.x<=r.right&&m.y>=r.top&&m.y<=r.bottom});if(b){palec=null;return b.click()}}if(ciag&&ciag.id===e.pointerId){const d=ciag.d,dl=ciag.dl;ciag=null;if(d<=8&&!dl)tknij(m.x,m.y);return}if(!palec||palec.id!==e.pointerId)return;const p=palec;palec=null;X.plotno.style.cursor='';if(p.d<9)klik(m.x,m.y)});X.plotno.addEventListener('pointercancel',e=>{clearTimeout(trzyma);palce.delete(e.pointerId);if(noga&&noga.id===e.pointerId){noga=null;puscDrazek()}if(kolo.jest())kolo.zamknij();if(przyGrze())litery.gora(gdzie(e),e.pointerId,true);palec=ciag=null});X.plotno.addEventListener('contextmenu',e=>e.preventDefault());
 addEventListener('wheel',e=>{if(!gram)return;if(przyGrze())return litery.kolko(e.deltaY);if(otwarte()){const k=gornaKarta();if(k)k.przewin(Math.sign(e.deltaY)*110);return}if(ja.ap)ja.zoom=kl(ja.zoom-Math.sign(e.deltaY)*.12)},{passive:true});
@@ -577,7 +595,7 @@ function idz(dt){
 }
 function kamera(pr){
   if(ja.jask){kam.position.set(ja.x,12.5,ja.z+6.4);kam.lookAt(ja.x,0,ja.z-.2)}else{kam.position.set(ja.x,ja.y+ja.oczy+(ja.sk||0)+(spokojnie?0:(ja.sk?0:Math.sin(ja.krok*2)*.02*Math.min(1,pr/2))-Math.sin((ja.lad||0)*Math.PI)*.05),ja.z);kam.lookAt(kam.position.x+Math.sin(ja.k)*Math.cos(ja.g),kam.position.y+Math.sin(ja.g),kam.position.z+Math.cos(ja.k)*Math.cos(ja.g))}
-  const f=ja.jask?(innerWidth<innerHeight?58:42):(innerWidth<innerHeight?81:$('mowa').hidden?70:65)*(ja.ap?mix(.86,.3,ja.zoom):1);if(Math.abs(kam.fov-f)>.05){kam.fov=mix(kam.fov,f,.18);kam.updateProjectionMatrix()}kam.updateMatrixWorld();
+  const f=ja.jask?(innerWidth<innerHeight?58:42):(innerWidth<innerHeight?81:$('mowa').hidden?70:65)*(ja.zerka?ja.zerka.f||1:1)*(ja.ap?mix(.86,.3,ja.zoom):1);if(Math.abs(kam.fov-f)>.05){kam.fov=mix(kam.fov,f,.18);kam.updateProjectionMatrix()}kam.updateMatrixWorld();
 }
 
 /* ---------- światło według godziny ---------- */
@@ -616,8 +634,9 @@ function klatka(t){
   tykniecie(t,dt);ulozKarty(t,dt);rysuj(dt);
 }
 function tykniecie(t,dt){
+  if(!gram&&film.jest()){film.tyk(t,dt);swiatlo(t,dt);wspolne(t,dt);return}if(kreator.jest()){const f=innerWidth<innerHeight?66:60;if(kam.fov!==f){kam.fov=f;kam.updateProjectionMatrix()}kreator.tyk(t,dt);swiatlo(t,dt);wspolne(t,dt);return}
   if(!gram){ja.k=2.2+Math.sin(t/9000)*.25;kam.position.set(-30,13,46);kam.lookAt(-30+Math.sin(ja.k)*10,12.2,46+Math.cos(ja.k)*10);swiatlo(t,dt);wspolne(t,dt);return}
-  if(!gosc())zegar(dt);else{przewijaj(dt);S.h=(S.h+dt/50)%24}brzegiem(dt);const pr=idz(dt);if(!$('mowa').hidden&&ja.patrzNa&&!ja.jask){const q=ja.patrzNa,a=Math.atan2(q.x-ja.x,q.z-ja.z),d=Math.hypot(q.x-ja.x,q.z-ja.z);ja.k=obrot(ja.k,a,1-Math.exp(-dt*6));ja.g=mix(ja.g,Math.atan2(q.y+q.h*.79-ja.y-ja.oczy,d)-Math.atan(kl(karty.odp.m.visible?karty.odp.m.scale.y/.7211:.2,.16,.6)*Math.tan(kam.fov*Math.PI/360)*.95),1-Math.exp(-dt*5))}kamera(pr);litery.tyk(dt,t/1000);if(ja.stol){const r=ja.stol.kamera(kam,dt);ja.k=r.k;ja.g=r.g;if(!ja.stol.zyje())ja.stol=null}swiatlo(t,dt);wspolne(t,dt);
+  if(!gosc())zegar(dt);else{przewijaj(dt);S.h=(S.h+dt/50)%24}brzegiem(dt);const pr=idz(dt);if(!$('mowa').hidden&&ja.patrzNa&&!ja.jask){const q=ja.patrzNa,a=Math.atan2(q.x-ja.x,q.z-ja.z),d=Math.hypot(q.x-ja.x,q.z-ja.z);ja.k=obrot(ja.k,a,1-Math.exp(-dt*6));ja.g=mix(ja.g,Math.atan2(q.y+q.h*.79-ja.y-ja.oczy,d)-Math.atan(kl(karty.odp.m.visible?karty.odp.m.scale.y/.7211:.2,.16,.6)*Math.tan(kam.fov*Math.PI/360)*.95),1-Math.exp(-dt*5))}if(ja.zerka){const q=ja.zerka.p,e=1-Math.exp(-dt*3.2);if(czas.value>ja.zerka.do)ja.zerka=null;else{ja.k=obrot(ja.k,Math.atan2(q.x-ja.x,q.z-ja.z),e);ja.g=mix(ja.g,Math.atan2(q.y-ja.y-ja.oczy,Math.hypot(q.x-ja.x,q.z-ja.z))+($('mowa').hidden?.05:-.12),e)}}kamera(pr);litery.tyk(dt,t/1000);if(ja.stol){const r=ja.stol.kamera(kam,dt);ja.k=r.k;ja.g=r.g;if(!ja.stol.zyje())ja.stol=null}swiatlo(t,dt);wspolne(t,dt);
   for(const id in npc){const q=npc[id];q.mowi=Math.max(0,q.mowi-dt);const o=Math.hypot(q.x-ja.x,q.z-ja.z);q.jest=o<130&&!ja.jask;if(q.cel){const v=podejdz(q,dt);rusz(q,q.jest?v:0,t/1000);continue}let v=0;if(q.pasie)q.k=q.k0+Math.sin(t/7000+q.f)*.5;else if(!q.siad&&!window.BEZ_SPACERU)v=zycie.tyk(id,q,dt);else if(!(q.stol&&rosaPrzy(q)))q.k=obrot(q.k,o<6?Math.atan2(ja.x-q.x,ja.z-q.z):W.DRZWI[id]?.k??q.k0,1-Math.exp(-dt*3));rusz(q,v,t/1000)}zycie.zaczepki(dt);questy.tyk(dt);
   if(ja.siedzi&&npc.rosa&&P.intro<2)npc.rosa.jest=true;
   for(const i in osoby){const q=osoby[i],e=1-Math.exp(-dt*9),px=q.x,pz=q.z;q.x=mix(q.x,q.cx,e);q.z=mix(q.z,q.cz,e);q.y=mix(q.y,q.cy||0,e);q.k=obrot(q.k,q.ck||0,e);const v=Math.hypot(q.x-px,q.z-pz)/Math.max(dt,.001);q.krok+=v*dt*2.1;q.jest=q.wj===ja.jask;rusz(q,Math.min(1,v/2.5),t/1000);_v.set(q.x,q.y+q.h+.16,q.z);const d=_v.distanceTo(kam.position);_v.project(kam);const wid=q.jest&&_v.z<1&&d<14&&(_v.x*_v.x<.05&&!otwarte()||q.siad&&!!ja.stol)&&!ja.ap;q.et.hidden=!wid;if(wid){q.et.style.left=(_v.x*.5+.5)*innerWidth+'px';q.et.style.top=(.5-_v.y*.5)*innerHeight+'px'}}
@@ -641,19 +660,29 @@ function wspolne(t,dt){
 }
 
 /* ---------- start ---------- */
-function wejdzDoGry(){Lektor.obudz();
-  gram=true;if(document.activeElement)document.activeElement.blur();start=performance.now();P.zw=GRACZE.includes(P.zw)?P.zw:'C';rece=stworzRece(kam,P.zw);if(P.intro<2){ja.siedzi=true;const w0=wCioci(...SIEDZ[nr%4]),c=wCioci(.3,-.6);ja.k=Math.atan2(c[0]-w0[0],c[1]-w0[1]);ja.g=-.16}else if(P.poz&&P.poz.every(isFinite)){[ja.x,ja.z,ja.k]=P.poz}else [ja.x,ja.z]=wCioci(.2,2.4);
-  ja.y=ja.siedzi?W.CIOCIA.y+.22:W.grunt(ja.x,ja.z);if(!gosc())questy.scal();rosaTu();if(!window.BEZ_SPACERU)zycie.ustaw();wybierz('mano',true);if(!gosc()){S.osoby[0]={kto:P.kto,imie:P.imie,zw:P.zw};rozglos()}else zastosuj();zapisz();$('list').style.opacity=0;setTimeout(()=>$('list').hidden=true,800);pokazUi();rozmiar();
-  if(P.intro===0)setTimeout(()=>{if(gram&&P.intro===0&&!otwarte())obiad()},1800);else if(P.intro===1)podpAp=czas.value+1;
+const mojWyg=()=>({kto:P.kto,imie:P.imie||'Visita',zw:P.zw,w:P.wyg||{}});
+function ogloszWyg(){if(gosc())zrob('wyg',mojWyg());else{S.osoby[0]=mojWyg();if(Siec.rola())rozglos()}}
+const inneOsoby=()=>obecni().filter(i=>i!==nr&&S.osoby[i]).map(i=>S.osoby[i]);
+/* kreator stoi na pomoście; przy grze we dwoje widać obok drugą osobę */
+const kreator=stworzKreator({P,kam,el,$,figura,usunFigure,rusz,Lektor,inni:inneOsoby,miejsce:{x:73,z:-79.5,y:X.MORZE+1.15,k:Math.PI-.22},zmiana(){zapisz();lapa('');ogloszWyg()},gotowe(){zapisz();$('imie').value=P.imie;if(gram){kam.remove(rece.gr);const co=rece.co();rece=stworzRece(kam,futro(),P.wyg);rece.wez(co);if(mojB){usunFigure(mojB);mojB=null}pokazUi();rozmiar();return zlapMysz()}if(P.intro===0&&!window.BEZ_FILMU)film.start([mojWyg(),...inneOsoby()],wejdzDoGry);else wejdzDoGry()}});
+/* lustro w domu cioci: ten sam kreator, już w trakcie gry */
+function doLustra(){const [x,z]=wCioci(-2.7,2.25);klaw.clear();ja.idzie=null;rece.gr.visible=false;kreator.otworz({x,z,y:W.CIOCIA.y+.22,k:W.CIOCIA.ry+Math.PI,dom:1});pokazUi()}
+const film=stworzFilm({kam,scena,el,$,figura,usunFigure,rusz,npc,Lektor,esT,imie:id=>LUDZIE[id].i,wCioci,karty,ogladane:()=>!$('slowo').hidden});
+function doKreatora(){Lektor.obudz();$('list').style.opacity=0;setTimeout(()=>{if(kreator.jest()||gram||film.jest())$('list').hidden=true},700);kreator.otworz();kodWKreatorze()}
+function kodWKreatorze(){const k=$('kreator').querySelector('header');if(k&&Siec.rola()==='host'&&!k.querySelector('.litery')){const d=el('div','kodK');d.append(el('p','maly','Druga osoba otwiera ten link na swoim urządzeniu:'),kodPole());k.append(d)}}
+function wejdzDoGry(){Lektor.obudz();P.imie||='Visita';
+  gram=true;if(document.activeElement)document.activeElement.blur();start=performance.now();P.zw=GRACZE.includes(P.zw)?P.zw:'C';rece=stworzRece(kam,futro(),P.wyg);lapa('');if(P.intro<2){ja.siedzi=true;const w0=wCioci(...SIEDZ[nr%4]),c=wCioci(.3,-.6);ja.k=Math.atan2(c[0]-w0[0],c[1]-w0[1]);ja.g=-.16}else if(P.poz&&P.poz.every(isFinite)){[ja.x,ja.z,ja.k]=P.poz}else [ja.x,ja.z]=wCioci(.2,2.4);
+  ja.y=ja.siedzi?W.CIOCIA.y+.22:W.grunt(ja.x,ja.z);if(!gosc())questy.scal();rosaTu();if(!window.BEZ_SPACERU)zycie.ustaw();wybierz('mano',true);if(!gosc()){ogloszWyg();rozglos()}else{ogloszWyg();zastosuj()}zapisz();$('list').style.opacity=0;setTimeout(()=>$('list').hidden=true,800);pokazUi();rozmiar();
+  wizytowki();if(P.intro===0)setTimeout(()=>{if(gram&&P.intro===0&&!otwarte())obiad()},1800);else if(P.intro===1)podpAp=czas.value+1;
 }
-const dane=()=>{P.imie=$('imie').value.trim()||'Visita';zapisz()};
+const dane=()=>{P.imie=$('imie').value.trim()||P.imie||'';zapisz()};
 /* solo: bez pokoju w sieci; razem: pokój z kodem, a do gry można wejść od razu i poczekać już w środku */
-$('jade').onclick=()=>{dane();wejdzDoGry();zlapMysz()};
-$('zapros').onclick=()=>{dane();zaprosPokoj();$('zapros').hidden=true;$('jade').textContent='Wchodzę do gry';const k=el('div');k.append(el('p','','Wyślij drugiej osobie link albo kod. Możesz już wejść, ona dołączy w trakcie.'),kodPole());$('stan').replaceChildren(k)};
+const ruszaj=()=>{dane();if(P.wyg||P.intro>0||window.BEZ_FILMU)P.intro===0&&!window.BEZ_FILMU?doKreatora():wejdzDoGry();else doKreatora()};
+$('jade').onclick=()=>{ruszaj();if(gram)zlapMysz()};$('postacB').onclick=()=>{dane();doKreatora()};$('postacB').hidden=!P.wyg&&!P.intro;
+$('zapros').onclick=()=>{dane();zaprosPokoj();$('zapros').hidden=true;$('jade').textContent='Dalej';const k=el('div');k.append(el('p','','Wyślij drugiej osobie link albo kod. Możesz już przejść dalej, ona dołączy w trakcie.'),kodPole());$('stan').replaceChildren(k)};
 $('mamKod').onsubmit=e=>{e.preventDefault();const k=$('kod').value.trim().toUpperCase();if(!/^[A-Z2-9]{4}$/.test(k)){$('stan').textContent='Kod ma cztery znaki.';return}dane();$('stan').textContent='Łączę…';Siec.start('gosc',k)};
 const etap=async(t,f)=>{$('stan').textContent=t;await new Promise(r=>setTimeout(r,16));return f()};
-const NAZ={C:'Miś',G:'Panda',H:'Królik',F:'Kaczka',A:'Krokodyl',D:'Dinozaur',E:'Słoń'};
-$('zwierzaki').append(...GRACZE.map(z=>{const b=el('button','',NAZ[z]);b.type='button';b.setAttribute('aria-pressed',z===P.zw);b.onclick=()=>{P.zw=z;for(const x of $('zwierzaki').children)x.setAttribute('aria-pressed',x===b)};return b}));$('imie').value=P.imie;if(/^#[A-Za-z2-9]{4}$/.test(location.hash))$('kod').value=location.hash.slice(1).toUpperCase();
+$('imie').value=P.imie;if(/^#[A-Za-z2-9]{4}$/.test(location.hash))$('kod').value=location.hash.slice(1).toUpperCase();
 scena.fog=new THREE.FogExp2(0xffffff,.0005);scena.add(X.slonce,X.slonce.target,kam);for(let i=0;i<(dotyk?3:6);i++){const l=new THREE.PointLight(0xffb060,0,15,1.7);scena.add(l);swL.push(l)}
 await etap('Mieszam tynk i układam bruk…',()=>{for(const k in X.TK)X.te[k]=X.TK[k]();X.materialy()});
 await etap('Rzeźbię kanion i wybrzeże…',()=>{W.policzTeren()});
@@ -663,4 +692,4 @@ await etap('Sieję trawę…',()=>{trawaG=X.trawa(dotyk?9000:26000);ptaki=W.ptak
 await etap('Zapraszam mieszkańców…',mieszkancy);
 sklad=new EffectComposer(rend,new THREE.WebGLRenderTarget(4,4,{type:THREE.HalfFloatType,samples:dotyk?2:4}));for(const c of [sklad.renderTarget1,sklad.renderTarget2]){c.depthTexture=new THREE.DepthTexture(4,4,THREE.UnsignedIntType)}sklad.addPass(new RenderPass(scena,kam));sklad.addPass(new UnrealBloomPass(new THREE.Vector2(256,256),.20,.6,1.15));sklad.addPass(X.koniec);
 addEventListener('resize',rozmiar);rozmiar();for(let n=0;n<MAKS;n++)if(!S.domy[n])S.domy[n]={etap:0,meble:[]};zastosuj();$('stan').textContent='';$('zaproszenie').hidden=false;if(!window.RECZNIE)requestAnimationFrame(t=>{ost=t;klatka(t)});
-let rt=1000;window.VILLA={tknij,Pytania,swobodnie,questy,kolo,otworzKolo,slownik:Slownik,Lektor,ocenOdp,wybrane,zycie:()=>zycie,rosaTu,miejsceKoszt:()=>miejsceKoszt,lit,litery,idz,zlap,zlapana,wyjdzieStad,poraSnu,krok(n=1,dt=.05){for(let i=0;i<n;i++){rt+=dt*1000;czas.value+=dt;tykniecie(rt,dt);ulozKarty(rt,dt)}},rysuj:()=>rysuj(.016),karty,ja,P,X,W,J,npc,osoby,Siec,Glos,zrob,akcja,aparat,zdjecie,schowajZdj,wKadrze,kam,zagadaj,notes,wybierz,zamknij,wewn,tykniecie,rozmiar,targ,katalog,buduj,szukaj,wykonaj,HASLA,S:()=>S,nr:()=>nr,gram:()=>gram,oferta:()=>oferta,mapaJ:()=>mapaJ,klik,celuj,droga,scenaKart,wedka:()=>wedka,domy,meb,info:()=>({...rend.info.render,rozd})};
+let rt=1000;window.VILLA={tknij,kreator,film,Pytania,swobodnie,questy,kolo,otworzKolo,slownik:Slownik,Lektor,ocenOdp,wybrane,zycie:()=>zycie,rosaTu,miejsceKoszt:()=>miejsceKoszt,lit,litery,idz,zlap,zlapana,wyjdzieStad,poraSnu,krok(n=1,dt=.05){for(let i=0;i<n;i++){rt+=dt*1000;czas.value+=dt;tykniecie(rt,dt);ulozKarty(rt,dt)}},rysuj:()=>rysuj(.016),karty,ja,P,X,W,J,npc,osoby,Siec,Glos,zrob,akcja,aparat,zdjecie,schowajZdj,wKadrze,kam,zagadaj,notes,wybierz,zamknij,wewn,tykniecie,rozmiar,targ,katalog,buduj,szukaj,wykonaj,HASLA,S:()=>S,nr:()=>nr,gram:()=>gram,oferta:()=>oferta,mapaJ:()=>mapaJ,klik,celuj,droga,scenaKart,wedka:()=>wedka,domy,meb,info:()=>({...rend.info.render,rozd})};
