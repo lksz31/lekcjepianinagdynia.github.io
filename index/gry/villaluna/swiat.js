@@ -6,6 +6,7 @@ import {zbudujMost} from './most.js';
 import {bezTrawyKras,jezD,bagD,wKrasie,strumyk,osJaskini,szerJaskini,nadJaskinia,lejD} from './kras.js';
 import {naSchodach,doUV} from './klif.js';
 import {krasowe,dachK,barwaKrasu} from './krasowe.js';
+import {wieza} from './wieza.js';
 import {nurt,barwaBrzegu} from './nurt.js';
 import {port} from './port.js';
 import {Pismo,kapnij} from './pismo.js';
@@ -323,4 +324,4 @@ export function ptaki(){
   return t=>{for(const p of l){const u=p.userData,k=t*.22+u.f;p.position.set(u.x+Math.sin(k)*u.r,u.h+Math.sin(k*2.3)*1.2,u.z+Math.cos(k)*u.r);p.rotation.y=k+Math.PI/2;const q=Math.sin(t*5+u.f)*.35*(Math.sin(k*3)>0?1:.15);p.geometry.attributes.position.setY(2,q);p.geometry.attributes.position.setY(4,q);p.geometry.attributes.position.needsUpdate=true}};
 }
 for(const n in CZ_MEBLI)(MEBLE[n][5]??=[]).push(...CZ_MEBLI[n]);
-export function zbuduj(){Object.assign(CZE,CZ);plac();wies();okolica();domCioci();obejscia();uCioci();rosliny();drobiazgi();stworzenia();krasowe();nurt();port();zlej();dachy();cienie();zlejLiscie()}
+export function zbuduj(){Object.assign(CZE,CZ);plac();wies();okolica();domCioci();obejscia();uCioci();rosliny();drobiazgi();stworzenia();krasowe();nurt();wieza();port();zlej();dachy();cienie();zlejLiscie()}

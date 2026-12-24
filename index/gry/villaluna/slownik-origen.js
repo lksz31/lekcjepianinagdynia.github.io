@@ -578,6 +578,7 @@ la casilla|pole (na planszy)|zdrobnienie od casa
 el castigo|kara|od castigar, łac. castigare „karcić”
 el catálogo|katalog|gr. katalogos „spis”
 la causa|przyczyna|łac. causa
+la caza|polowanie|od cazar „polować”, łac. ludowa *captiare, od capere „chwytać”
 la cebolla|cebula|łac. cepulla
 la cena|kolacja|łac. cena
 el cencerro|dzwonek krowy|dźwiękonaśladowcze
@@ -589,6 +590,7 @@ la cerca|ogrodzenie, płot|łac. circare „otaczać”
 la cereza|czereśnia|łac. ceresia; stąd też „czereśnia”
 la cerilla|zapałka|od cera „wosk”
 la cerradura|zamek (w drzwiach)|od cerrar „zamykać”
+el cervatillo|jelonek, sarenka|od ciervo „jeleń” + -illo „mały”
 la cesta|kosz|łac. cista
 el chaleco|kamizelka|tur. jelek przez arabski
 el charco|kałuża|pochodzenie niepewne
@@ -599,6 +601,8 @@ el chocolate|czekolada|z języka nahuatl
 el chorro|strumień|dźwiękonaśladowcze
 el cielo|niebo|łac. caelum
 el ciempiés|stonoga|cien „sto” + pies „nóg”
+la cierva|łania|od ciervo, łac. cerva
+el ciervo|jeleń|łac. cervus „jeleń”
 la cinta|taśma, wstążka|łac. cincta „opasana”
 el ciprés|cyprys|łac. cypressus
 el círculo|koło|łac. circulus; por. „cyrkiel”
@@ -635,6 +639,7 @@ la copa|kielich; korona drzewa|łac. cuppa
 la copia|kopia|łac. copia
 el corazón|serce|łac. cor
 el corcho|korek, spławik|łac. cortex „kora”
+la cornamenta|poroże|od cuerno „róg” (łac. cornu)
 la corriente|prąd (wody, powietrza, elektryczny)|od correr „biec, płynąć” (łac. currere)
 la cortesía|grzeczność|od cortés, a to od corte „dwór”
 la corteza|kora|łac. cortex; por. „kortyzol”
@@ -703,6 +708,7 @@ el erizo|jeż|łac. ericius
 el error|błąd|łac. error „błądzenie”
 la escalera|schody, drabina|łac. scala
 la cascada|wodospad|wł. cascata, od cascare „spadać”
+la escalera de mano|drabina|escalera (łac. scala „schody”) + de mano „ręczna”: schody, które można przenieść w rękach
 la escama|łuska|łac. squama
 la espina|kolec, ość|łac. spina
 la estación|pora roku; stacja|łac. statio „postój”
@@ -770,6 +776,7 @@ el parabrisas|przednia szyba|para + brisas „zatrzymuje podmuchy”
 el parachoques|zderzak|para + choques „zatrzymuje zderzenia”
 la pasarela|kładka|z fr. passerelle, od passer „przechodzić”
 el pedal|pedał|łac. pedalis „od stopy”
+el peldaño|stopień, szczebel|dawniej pedaño, od łac. pes, pedis „stopa”
 la pepita|pestka, ziarenko|może od dawnego pepa „pestka”
 el perfume|perfumy|łac. per + fumus „przez dym”
 la pescadería|sklep rybny|od pescado „ryba (na talerz)”
@@ -779,6 +786,7 @@ la pinza|spinacz do bielizny|fr. pince; por. „pinceta”
 la plataforma|platforma|fr. plate-forme „płaski kształt”
 la poza|kałuża w skale, sadzawka|od pozo „studnia”, łac. puteus
 la primavera|wiosna|łac. primo vere „na początku wiosny”
+los prismáticos|lornetka|od prisma „pryzmat” (gr. prísma „rzecz odpiłowana”): w środku są szklane pryzmaty
 el propósito|zamiar|łac. propositum
 la puntilla|czubek; de puntillas: na palcach|od punta „czubek”
 el rabillo|ogonek (owocu)|od el rabo „ogon” + -illo „mały”
@@ -810,6 +818,7 @@ la sobremesa|siedzenie przy stole po jedzeniu|sobre „na” + mesa „stół”
 el tablón|gruba deska|od la tabla „deska” + -ón „duża”
 el taburete|taboret|fr. tabouret; por. „taboret”
 el tampón|poduszka do pieczątek|fr. tampon; por. „tampon”
+la torreta|wieżyczka, ambona myśliwska|od torre „wieża” (łac. turris) + -eta „mała”
 la tortura|tortura|łac. tortura „skręcanie”
 el tragaluz|świetlik, okienko w dachu|tragar „połykać” + luz „światło”: „połykacz światła”
 el tren|pociąg|fr. train
