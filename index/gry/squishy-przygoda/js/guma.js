@@ -36,7 +36,7 @@ const SqGuma = (() => {
   const DL_WIN = { long: [1.0, 1.75], short: [0.08, 0.5] }, DL_FULL = 2.0;
   const dlWin = q => DL_WIN[q.long ? 'long' : 'short'];
   /* zebrane balony mają fizykę: wypór niesie je do samej góry ekranu, odbijają się od siebie i od ścian;
-     można złapać balon palcem/myszką, przesuwać go i rzucać nim w inne balony. Zostają przy „Graj dalej”. */
+     można złapać balon palcem/myszką, przesuwać go i rzucać nim w inne balony. Zostają przy „Wróć do rozgrywki”. */
   let DL_KEEP = [], dlRaf = 0, dlDrag = null;
   const DL_HUE = { C: 150, D: 340, E: 210, F: 50, G: 0, A: 230, H: 300 };
   /* gdzie na obrazku „X-dmucha” jest buzia (x, y w ułamkach obrazka) i w którą stronę rośnie balonik (dx, dy) */
@@ -190,7 +190,7 @@ const SqGuma = (() => {
       circle.concat(play).forEach((n, i) => { const at = i < circle.length ? 'K' + i : G.slots[i - circle.length]; if (!at) return;
         const el = document.createElement('div'); el.className = 'dl-act'; el.innerHTML = '<i class="sh"></i><div class="bd"><img alt="' + n + '" draggable="false"></div><b style="background:' + color(n) + '">' + n + '</b>'; $('#dlW').appendChild(el);
         const o = G.act[n] = { n, el, body: el.querySelector('.bd'), img: el.querySelector('img'), sh: el.querySelector('.sh'), at, dir: 'R', ph: i * 1.3, since: i, hop: 0 }; dlPose(o, DL_ROLE[at][0], DL_ROLE[at][1]); });
-      if (!s.cont) DL_KEEP = [];                          // „Graj dalej” zostawia zebrane balony
+      if (!s.cont) DL_KEEP = [];                          // „Wróć do rozgrywki” zostawia zebrane balony
       dlLayout(G); dlTick(G, 0); dlPlaceKept(); dlPhysics(G); G.seq[0].n = circle[0]; dlShow(G); MG.tools.loop(dlStep);
     },
     press(n, src) {

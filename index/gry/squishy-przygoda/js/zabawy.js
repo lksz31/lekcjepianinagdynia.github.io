@@ -123,8 +123,9 @@
     stage.innerHTML = '<div class="mg-scene jump-scene"><div class="zb-world" id="zbW"><i class="jump-spot" id="jSpot"></i><canvas class="zb-rope" id="rBack"></canvas><canvas class="zb-rope" id="rFront"></canvas></div>' +
       '<div class="mg-score" id="jScore"></div><div class="jump-lives" id="jLives"></div></div>';
     ST.records = ST.records || {};
+    const from = (s.cont && s.cont.count) || 0;                                       // „Wróć do rozgrywki”: podskoki liczą się dalej
     const act = troop($('#zbW'), G.notes); act.forEach((o, i) => { o.at = ['J', 'L', 'R'][i] || 'Q' + (i - 3); });
-    Object.assign(G, { kind: 'jump', act, ev: [], cd: [], count: 0, lives: 3, period: [1.6, 1.45, 1.3][s.ch] || 1.5, spin: 1.45, phi: REST, w: 0, next: TAU, still: 9, amp: 0,
+    Object.assign(G, { kind: 'jump', act, ev: [], cd: [], count: from, from, lives: 3, period: [1.6, 1.45, 1.3][s.ch] || 1.5, spin: 1.45, phi: REST, w: 0, next: TAU, still: 9, amp: 0,
       mode: 'count', side: 'L', sinceSwap: 0, jumpAt: -9, landAt: -9, pauseUntil: 99, record: ST.records[s.id] || 0, L: null, hand: { L: { h: 1 }, R: { h: 1 } } });
     relayout(G, jumpLayout);
     countdown(G, 3, 0.9); jumpScore(G); jumpHello(G, 'Skaczę ja — ' + esc(ch(at(G, 'J').n).name) + '!');
@@ -142,9 +143,9 @@
     if (!SqInst.padOn()) SqInst.padChord('C');                                        // tło gra dalej — bez nowego, głośnego wejścia akordu
   }
   function jumpScore(g) {
-    $('#jScore').innerHTML = '🪢 <b>' + g.count + '</b>' + (g.record ? ' <small>rekord: ' + Math.max(g.record, g.count) + '</small>' : '');
+    $('#jScore').innerHTML = '🪢 <b>' + g.count + '</b>' + (g.record ? ' <small>rekord: ' + Math.max(g.record, g.count - g.from) + '</small>' : '');
     $('#jLives').innerHTML = [0, 1, 2].map(i => '<span class="' + (i < g.lives ? '' : 'off') + '">❤</span>').join('');
-    T.prog(Math.min(1, g.count / 45));
+    T.prog(Math.min(1, (g.count - g.from) / 45));
   }
   /* skakanka przestaje się kręcić i dobuja do końca, zamiast stanąć w miejscu */
   function settle(g) { g.still = 0; g.amp = Math.min(0.75, g.w / 7); g.w = 0; g.bottom = Math.round(g.phi / TAU) * TAU; }
@@ -203,7 +204,7 @@
     if (!airborne(g, g.t)) { trip(g); return; }
     g.count++; g.sinceSwap++; g.period = Math.max(0.72, g.period * 0.985);
     SqAudio.pop();
-    if (g.count === g.record + 1 && g.record > 0) kibicSay('Nowy rekord!');
+    if (g.count - g.from === g.record + 1 && g.record > 0) kibicSay('Nowy rekord!');
     else if (g.count % 10 === 0) { kibicSay(rnd(['Ale skacze!', 'Hop, hop, hop!', 'Brawo!'])); queue(g).forEach((o, i) => feel(o, 'skacze', 0.9, 2, i * 0.09)); }
     if (g.sinceSwap >= swapAfter(g)) swap(g); else [hc[3], hc[4], hc[5]].forEach((m, i) => SqInst.harp(m, per * (i + 1) / 4, 0.06));
     jumpScore(g);
@@ -296,10 +297,10 @@
     g.jumpAt = t;
   }
   function jumpFinish(g) {
-    const s = g.st, rec = ST.records[s.id] || 0, n = g.count;
+    const s = g.st, rec = ST.records[s.id] || 0, n = g.count - g.from;                 // rekord i gwiazdki: z jednej rundy
     if (n > rec) { ST.records[s.id] = n; save(); }
     const stars = n >= 40 ? 3 : n >= 22 ? 2 : n >= 8 ? 1 : 0;
-    finishStation(stars, 'Podskoki: <b>' + n + '</b> · rekord: ' + Math.max(rec, n) + (n > rec && rec > 0 ? ' 🎉 nowy rekord!' : '') +
+    finishStation(stars, 'Podskoki: <b>' + n + '</b>' + (g.from ? ' · razem: ' + g.count : '') + ' · rekord: ' + Math.max(rec, n) + (n > rec && rec > 0 ? ' 🎉 nowy rekord!' : '') +
       '<br><small>⭐ 8 · ⭐⭐ 22 · ⭐⭐⭐ 40 podskoków</small>');
   }
   MG.add('jump', 'skakanka', { start: jumpStart, press: jumpPress });
@@ -335,7 +336,8 @@
       '<div class="pong-shadow" id="pSh"></div><div class="pong-ball" id="pBall"></div><div class="pong-pad" id="pPad"><i></i></div><div class="pong-ring" id="pRing"></div><div class="mg-score" id="pScore"></div></div>';
     const first = pick(G.notes), act = troop($('#zbW'), [first].concat(G.notes.filter(n => n !== first)));
     act.forEach((o, i) => { o.at = i ? 'W' + (i - 1) : 'O'; o.side = 0.1; });
-    Object.assign(G, { kind: 'pong', act, ev: [], total: [15, 18, 20][s.ch] || 15, served: 0, hits: 0, miss: 0, perfect: 0, period: [2.7, 2.4, 2.1][s.ch] || 2.4, ball: null, wait: 1.4, L: null, hitX: 0 });
+    const c = Object.assign({ hits: 0, served: 0, perfect: 0, total: 0 }, s.cont);    // „Wróć do rozgrywki”: kolejne piłeczki do tego samego wyniku
+    Object.assign(G, { kind: 'pong', act, ev: [], total: c.total + ([15, 18, 20][s.ch] || 15), served: c.served, hits: c.hits, miss: 0, perfect: c.perfect, period: [2.7, 2.4, 2.1][s.ch] || 2.4, ball: null, wait: 1.4, L: null, hitX: 0 });
     G.hitX = T.geo().W / 2 + 0.1 * 0.7 * T.geo().H;
     relayout(G, pongLayout); aim(G, act[0]); put(act[0], G.spot(act[0])); act[0].el.classList.add('on');
     choose(G); pongScore(G);

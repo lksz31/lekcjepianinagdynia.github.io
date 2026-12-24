@@ -1,4 +1,5 @@
-/* Squishy Przygoda — logika gry: mapa przygody, gromadka, tryb „lot” i tryb „paski”. */
+/* Squishy Przygoda — logika gry: mapa przygody, tryb „lot” i tryb „paski” (ekran startowy i menu: js/menu.js).
+   © 2026 Łukasz Ganczarek, lekcjepianinagdynia.pl. Wszelkie prawa zastrzeżone. */
 'use strict';
 
 const $ = s => document.querySelector(s);
@@ -168,6 +169,8 @@ function renderMap(kc, cur) {
       }),
       extra: [],                                     // ping-pong, skakanka i guma są teraz zwykłymi poziomami na ścieżce; trening jest pod mapą
       onExtra: g => { SqAudio.pop(); openStation(practiceStation(g)); },
+      showHint: !ST.seen.mapDrag, onDrag: () => { ST.seen.mapDrag = true; save(); },   // podpowiedź znika na zawsze po pierwszym przeciągnięciu
+      onKibic: kibicTalk,
       onPick: (i, x, y) => {
         const a = document.createElement('div'); a.style.cssText = 'position:fixed;left:' + x + 'px;top:' + (y - 20) + 'px;width:1px;height:1px';
         document.body.appendChild(a); setTimeout(() => a.remove(), 50);
@@ -195,7 +198,7 @@ function renderMap(kc, cur) {
       const [x, y] = pts[ci][k], un = stUnlocked(s.idx), stars = ST.stars[s.id] || 0;
       const icon = s.game ? SQ_GAMES[s.game].icon : s.fly ? SQ_FLY_LEVELS[s.fly].icon : '<b>' + s.ex + '</b>';
       h += '<button class="mnode' + (s.fly ? ' fly' : '') + (s.game ? ' game' : '') + (un ? '' : ' locked') + (stars ? ' done' : '') + (s.idx === cur ? ' current' : '') + '" data-i="' + s.idx + '" style="left:' + x + '%;top:' + y + '%" title="' + esc(stTitle(s)) + '">' +
-        (s.idx === cur ? '<img class="here" src="' + kc.img + '" alt="">' : '') +
+        (s.idx === cur ? '<img class="here" src="' + kc.img + '" alt=""><em class="go">GRAJ!</em>' : '') +
         '<span class="mc">' + (un ? icon : '<img class="lk" src="ui/klodka.webp" alt="🔒">') + '</span>' +
         (un ? '<span class="ms">' + [1, 2, 3].map(n => '<i class="' + (n <= stars ? 'on' : '') + '">★</i>').join('') + '</span>' : '') + '</button>';
     });
@@ -207,7 +210,7 @@ function renderMap(kc, cur) {
     SqAudio.pop(); openStation(i);
   });
 }
-$('#mapToggle') && ($('#mapToggle').onclick = () => { const l = $('#chapters'); l.classList.toggle('hidden'); $('#mapToggle').textContent = l.classList.contains('hidden') ? '📋 Pokaż listę zadanek' : '📋 Ukryj listę zadanek'; });
+
 
 /* Trening (poza mapą): ping-pong, skakanka i guma balonowa z odkrytymi już zwierzątkami-nutami. */
 function practiceStation(game) {
@@ -261,7 +264,7 @@ function clearBubbles() { bubLayer.innerHTML = ''; }
 /* ══ Nakładka (okna dialogowe) ══ */
 const ov = $('#overlay');
 let ovOpen = false;
-function openOv(html) { ov.innerHTML = '<div class="card">' + html + '</div>'; ov.classList.remove('hidden'); ovOpen = true; return ov.firstChild; }
+function openOv(html) { if (!ovOpen) clearBubbles(); ov.innerHTML = '<div class="card">' + html + '</div>'; ov.classList.remove('hidden'); ovOpen = true; return ov.firstChild; }
 function closeOv() { ov.classList.add('hidden'); ov.innerHTML = ''; ovOpen = false; }
 
 /* Rozmowa: sekwencja [postać, tekst]; klik/„Dalej” przechodzi dalej. */
@@ -298,180 +301,18 @@ function confetti(card) {
   SqAudio.sparkle();
 }
 
-/* ══ EKRAN GŁÓWNY ══ */
-let ambientTimer = null;
-function renderHome() {
-  $('#starTotal').textContent = totalStars();
-  // gromadka
-  const box = $('#critters'); box.innerHTML = '';
-  const keys = SQ_ORDER.split('').concat(SQ_BONUS.filter(b => hasChar(b.key)).map(b => b.key));
-  keys.forEach(k => {
-    const c = ch(k), locked = !hasChar(k);
-    const el = document.createElement('button');
-    el.className = 'critter' + (locked ? ' locked' : '');
-    el.dataset.k = k;
-    el.innerHTML = '<div class="cr-body" style="animation-delay:' + (-Math.random() * 2.6).toFixed(2) + 's"><img src="' + c.img + '" alt="' + esc(c.name) + '"></div>' +
-      (locked ? '<span class="cr-q">?</span>' : (c.note ? '<span class="cr-note" style="background:' + c.color + '">' + c.note + '</span>' : '')) +
-      '<span class="cr-name">' + (locked ? '???' : esc(c.name)) + '</span>';
-    el.onclick = () => critterClick(el, k);
-    box.appendChild(el);
-  });
-  critterIdle();
-  // kibic
-  const kc = ch(ST.kibic) || ch('C');
-  $('#kibicRow').innerHTML = 'Twój kibic: <img src="' + kc.img + '" alt=""><b>' + esc(kc.name) + '</b> <button class="chip-btn" id="pickKibic">Zmień kibica</button>';
-  $('#pickKibic').onclick = pickKibic;
-  // trening: zawsze dostępne minigry z odkrytymi nutami
-  const known = SQ_ORDER.split('').filter(hasChar);
-  $('#practice').innerHTML = '<h3>🎮 Trening — zawsze dostępny</h3><div class="sub">Ćwicz z odkrytymi zwierzątkami: ' + known.join(' ') + '</div><div class="practice-list">' +
-    ['pong', 'skakanka', 'guma'].map(g => { const ps = practiceStation(g), rec = ST.records && ST.records[ps.id];
-      return '<button class="practice-item" data-g="' + g + '"><span class="pi-icon">' + btnIcon(g, SQ_GAMES[g].icon) + '</span><b>' + SQ_GAMES[g].title + '</b>' +
-        '<small>' + (rec ? 'rekord: ' + rec : 'zagraj!') + '</small></button>'; }).join('') + '</div>';
-  $('#practice').querySelectorAll('.practice-item').forEach(b => b.onclick = () => { SqAudio.pop(); openStation(practiceStation(b.dataset.g)); });
-  // rozdziały
-  const chap = $('#chapters'); chap.innerHTML = '';
-  const cur = currentStation();
-  SQ_CHAPTERS.forEach((c, ci) => {
-    const first = STATIONS.find(s => s.ch === ci);
-    const open = stUnlocked(first.idx);
-    const chs = STATIONS.filter(s => s.ch === ci);
-    const got = chs.reduce((a, s) => a + (ST.stars[s.id] || 0), 0);
-    const doneN = chs.filter(s => ST.stars[s.id] > 0).length;
-    const div = document.createElement('div');
-    div.className = 'chapter' + (open ? '' : ' locked');
-    div.style.background = open ? c.bg : '';
-    let h = '<div class="chapter-head"><span class="chapter-icon">' + c.icon + '</span><div><h2>Rozdział ' + (ci + 1) + ': ' + esc(c.name) + '</h2>' +
-      '<div class="sub">' + c.notes.length + ' zwierzątek: ' + c.notes.split('').join(' ') + ' · ukończone ' + doneN + '/' + c.stations.length + ' · ⭐ ' + got + '/' + (c.stations.length * 3) + '</div></div>' +
-      '<div class="chapter-chars">' + c.notes.split('').map(n => '<img src="zwierzatka/' + n + '.webp" alt="' + n + '" style="' + (hasChar(n) ? '' : 'filter:brightness(0) opacity(0.3)') + '">').join('') + '</div></div>';
-    if (!open) h += '<div class="lockmsg">🔒 Ukończ poprzedni rozdział, żeby tu wejść i znaleźć nowych przyjaciół.</div>';
-    h += '<div class="nodes">';
-    STATIONS.filter(s => s.ch === ci).forEach(s => {
-      const un = stUnlocked(s.idx), stars = ST.stars[s.id] || 0;
-      const icon = s.game ? SQ_GAMES[s.game].icon : s.fly ? SQ_FLY_LEVELS[s.fly].icon : '<img class="nt" src="ui/nutka.webp" alt="🎵"><small>' + s.ex + '</small>';
-      h += '<button class="node' + (s.fly ? ' fly' : '') + (s.game ? ' game' : '') + (un ? '' : ' locked') + (s.idx === cur ? ' current' : '') + '" data-i="' + s.idx + '">' +
-        (s.idx === cur ? '<img class="here" src="' + kc.img + '" alt="">' : '') +
-        '<span class="circle">' + (un ? icon : '<img class="lk" src="ui/klodka.webp" alt="🔒">') + '</span>' +
-        '<span class="stars">' + [1, 2, 3].map(n => '<span class="' + (n <= stars ? '' : 'off') + '">★</span>').join('') + '</span>' +
-        '<span class="lbl">' + esc(stTitle(s)) + '</span></button>';
-    });
-    h += '</div>';
-    div.innerHTML = h;
-    chap.appendChild(div);
-  });
-  renderMap(kc, cur);
-  chap.querySelectorAll('.node').forEach(n => n.onclick = () => {
-    const i = +n.dataset.i;
-    if (!stUnlocked(i)) { SqAudio.oops(); bubble(n, lockText(i), 1800, { tag: 'node' }); return; }
-    SqAudio.pop(); openStation(i);
-  });
-  // przyjaciele bonusowi
-  const tot = totalStars();
-  $('#bonus').innerHTML = '<h3><img class="ico" src="ui/prezent.webp" alt="🎁"> Przyjaciele za gwiazdki</h3><div class="bonus-list">' + SQ_BONUS.map(b => {
-    const un = hasChar(b.key);
-    return '<button class="bonus-item' + (un ? '' : ' locked') + '" data-k="' + b.key + '"><img src="zwierzatka/' + b.key + '.webp" alt="">' +
-      (un ? esc(b.name) : '⭐ ' + Math.min(tot, b.stars) + '/' + b.stars) + '</button>';
-  }).join('') + '</div>';
-  $('#bonus').querySelectorAll('.bonus-item').forEach(el => el.onclick = () => {
-    const b = SQ_BONUS.find(x => x.key === el.dataset.k);
-    if (hasChar(b.key)) critterTalk(el, b.key);
-    else bubble(el, 'Zbierz ' + b.stars + ' ⭐, a ktoś nowy dołączy do gromadki!', 2200, { tag: 'bonus' });
-  });
-  startAmbient();
-}
-function critterTalk(el, k) {
-  const c = ch(k);
-  const line = rnd(c.lines);
-  const ms = Math.max(3600, SqBabble.plan(line).ms + 2200);
-  const b = bubble(el, esc(line) + (ST.kibic !== k ? '<button class="bub-btn">⭐ Wybierz mnie na kibica</button>' : ''), ms, { tag: 'crit', replace: true });
-  const btn = b.querySelector('.bub-btn');
-  if (btn) btn.onclick = () => { ST.kibic = k; save(); SqAudio.sparkle(); renderHome(); };
+/* ══ EKRAN GŁÓWNY: sama mapa (reszta jest w menu pod zębatką — js/menu.js) ══ */
+const startOn = () => !$('#start').classList.contains('hidden');                // ekran startowy: prawa autorskie i wybór postaci
+function renderHome() { renderMap(ch(ST.kibic) || ch('C'), currentStation()); }
+/* dotknięta na mapie postać coś powie (na zmianę: o sobie i co trzeba zrobić) */
+let kibicTalkN = 0;
+function kibicTalk() {
+  const r = window.SqGora && SqGora.kibicScreen && SqGora.kibicScreen(); if (!r) return;
+  const c = ch(ST.kibic) || ch('C'), line = kibicTalkN++ % 2 ? rnd(c.lines) : 'Dotknij kafelka z napisem GRAJ!';
+  const a = document.createElement('div'); a.style.cssText = 'position:fixed;left:' + r.x + 'px;top:' + r.y + 'px;width:1px;height:1px';
+  document.body.appendChild(a);
+  const b = bubble(a, esc(line), Math.max(2600, SqBabble.plan(line).ms + 1200), { tag: 'crit' }); a.remove();
   sayWrite(b, line, c);
-  if (c.note) SqAudio.note(c.note, 0.8);
-}
-/* zwierzątka w gromadce żyją same: co chwilę któreś podskoczy, rozejrzy się, pokiwa, przejdzie kawałek albo mrugnie
-   (mruganie, gdy jest obrazek zwierzatka/X-mrug.webp) */
-let idleTimer = 0;
-const blinkOk = {};
-let blinkTimer = 0;
-function critterBlink() {                                      // każde zwierzątko mruga samo, co kilka sekund (czasem podwójnie)
-  clearInterval(blinkTimer);
-  blinkTimer = setInterval(() => {
-    const box = $('#critters'); if (!box || $('#home').classList.contains('hidden') || document.hidden) return;
-    box.querySelectorAll('.critter:not(.locked)').forEach(el => {
-      const k = el.dataset.k; if (!SQ_POSED.includes(k) || blinkOk[k] === false) return;
-      el._nb = el._nb || performance.now() + 800 + Math.random() * 3500;
-      if (performance.now() < el._nb) return;
-      el._nb = performance.now() + 2500 + Math.random() * 3500;
-      const img = el.querySelector('.cr-body img'); if (!img || el.classList.contains('hop')) return;
-      const src = 'zwierzatka/' + k + '-mrug.webp' + SQ_IMGV, twice = Math.random() < 0.25;
-      const go = () => { const old = img.src; img.src = src; setTimeout(() => { if (!img.isConnected) return; img.src = old;
-        if (twice) setTimeout(() => { if (!img.isConnected) return; img.src = src; setTimeout(() => { if (img.isConnected) img.src = old; }, 140); }, 160); }, 150); };
-      if (blinkOk[k]) go(); else { const t = new Image(); t.onload = () => { blinkOk[k] = true; go(); }; t.onerror = () => { blinkOk[k] = false; }; t.src = src; }
-    });
-  }, 250);
-}
-function critterIdle() {
-  critterBlink();
-  clearInterval(idleTimer);
-  idleTimer = setInterval(() => {
-    const box = $('#critters'); if (!box || $('#home').classList.contains('hidden') || document.hidden) return;
-    const all = [...box.querySelectorAll('.critter:not(.locked)')]; if (!all.length) return;
-    const el = all[Math.floor(Math.random() * all.length)], k = el.dataset.k, r = Math.random();
-    if (el.classList.contains('hop') || el.classList.contains('idle')) return;
-    const img = el.querySelector('.cr-body img');
-    if (false) {                                                    // mruganie ma własny zegar (critterBlink)
-      const src = 'zwierzatka/' + k + '-mrug.webp' + SQ_IMGV;
-      if (blinkOk[k] === false) return;
-      const go = () => { const old = img.src; img.src = src; setTimeout(() => { if (img.isConnected) img.src = old; }, 160); };
-      if (blinkOk[k]) go(); else { const t = new Image(); t.onload = () => { blinkOk[k] = true; go(); }; t.onerror = () => { blinkOk[k] = false; }; t.src = src; }
-      return;
-    }
-    const kind = r < 0.5 ? 'idle-look' : r < 0.68 ? 'idle-wiggle' : r < 0.84 ? 'idle-walk' : 'hop';
-    if (kind === 'idle-look') { el.classList.toggle('flip'); setTimeout(() => el.isConnected && el.classList.toggle('flip'), 1400 + Math.random() * 1200); return; }
-    if (kind === 'idle-walk') { const d = (Math.random() < 0.5 ? -1 : 1) * (8 + Math.random() * 14); el.style.setProperty('--wx', d + 'px'); }
-    el.classList.add(kind === 'hop' ? 'hop' : 'idle', kind);
-    setTimeout(() => el.classList.remove('hop', 'idle', kind), kind === 'idle-walk' ? 2600 : 900);
-  }, 1300);
-}
-function critterClick(el, k) {
-  if (!hasChar(k)) {
-    const ci = SQ_CHAPTERS.findIndex(c => c.notes.includes(k));
-    bubble(el, 'Ktoś tu się ukrywa… Znajdziesz go w rozdziale ' + (ci + 1) + '!', 2200, { tag: 'crit' });
-    return;
-  }
-  el.classList.remove('hop'); void el.offsetWidth; el.classList.add('hop');
-  setTimeout(() => el.classList.remove('hop'), 650);
-  setPose(el.querySelector('.cr-body img'), k, 'skacze', 900);
-  critterTalk(el, k);
-}
-function startAmbient() {
-  clearInterval(ambientTimer);
-  let n = 0;
-  ambientTimer = setInterval(() => {
-    if ($('#home').classList.contains('hidden') || ovOpen || document.hidden) return;
-    const els = [...document.querySelectorAll('.critter:not(.locked)')];
-    if (!els.length) return;
-    const el = rnd(els);
-    n++;
-    if (Math.random() < 0.5) { el.classList.toggle('flip'); }
-    else { el.classList.remove('hop'); void el.offsetWidth; el.classList.add('hop'); setTimeout(() => el.classList.remove('hop'), 650); }
-    if (n % 4 === 0 && !bubLayer.querySelector('.bub')) {
-      const c = ch(el.dataset.k);
-      bubble(el, esc(rnd(['Pograsz ze mną?', 'Hej! Tu jestem!', 'Lalala…', 'Ale ładna pogoda!', 'Kliknij mnie!', c.note ? 'Mieszkam na ' + c.note + '!' : 'Kibicuję ci!'])), 1800, { tag: 'amb' });
-    }
-  }, 1700);
-}
-function pickKibic() {
-  const keys = ST.chars;
-  const card = openOv('<div class="dlg"><h2>Wybierz kibica</h2><div class="say" style="font-size:0.95rem">Kibic siedzi w rogu ekranu podczas zadanek i dopinguje cię!</div>' +
-    '<div class="picker">' + keys.map(k => { const c = ch(k); return '<button data-k="' + k + '" class="' + (k === ST.kibic ? 'sel' : '') + '"><img src="' + c.img + '" alt="">' + esc(c.name) + '</button>'; }).join('') + '</div>' +
-    '<div class="btns"><button class="big-btn gray" id="pkClose">Zamknij</button></div></div>');
-  card.querySelectorAll('.picker button').forEach(b => b.onclick = () => {
-    ST.kibic = b.dataset.k; save(); SqAudio.pop();
-    const c = ch(ST.kibic); say(rnd(['Hura! Będę ci kibicować!', 'Super! Lecimy razem!']), c);
-    closeOv(); renderHome();
-  });
-  $('#pkClose').onclick = closeOv;
 }
 
 /* ══ Ustawienia ══ */
@@ -498,9 +339,9 @@ function openSettings() {
   $('#sResetMap').onclick = () => {
     if (!confirm('Zresetować cały postęp w grze? Gwiazdki, rekordy, fabuła i odblokowane postacie znikną.')) return;
     Object.assign(ST, { stars: {}, chars: ['C', 'D', 'E'], seen: { intro: true }, kibic: 'C', records: {} }); save();
-    closeOv(); renderHome();
+    closeOv(); renderHome(); SqMenu.choose();
   };
-  $('#sClose').onclick = () => { closeOv(); if (!$('#home').classList.contains('hidden')) renderHome(); };
+  $('#sClose').onclick = () => { renderHome(); SqMenu.open(); };
   // kod otwiera ukrytą wersję testową; w źródle jest tylko skrót (hash) kodu, a nazwa strony wynika z samego kodu
   const tryCode = async () => {
     const raw = $('#sCode').value.trim().toLowerCase().replace(/ł/g, 'l').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -538,7 +379,7 @@ function openStation(i) {
     // zawsze ta sama kolejność i to samo miejsce: z lewej pianino (mikrofon), z prawej tablet (klikanie)
     '<button class="big-btn go-btn" id="goMic">' + btnIcon('pianino', '🎹') + '<span>Gram na pianinie<small>mikrofon słucha</small></span></button>' +
     '<button class="big-btn blue go-btn" id="goTap">' + btnIcon('tablet', '👆') + '<span>Klikam na tablecie<small>klawisze na ekranie</small></span></button>' +
-    '</div><div class="btns"><button class="big-btn gray" id="goBack">← ' + (s.practice ? 'Wróć' : 'Mapa') + '</button></div></div>');
+    '</div><div class="btns"><button class="big-btn gray" id="goBack">← Wróć</button></div></div>');
   sayWrite($('#overlay .say'), text, c);
   $('#goTap').onclick = () => { stopTalk(); closeOv(); startPlay(i, false); };
   $('#goMic').onclick = () => { stopTalk(); closeOv(); startPlay(i, true); };
@@ -551,7 +392,7 @@ let rafId = 0;
 const stage = $('#stage');
 function startPlay(i, useMic) {
   const s = typeof i === 'object' ? i : STATIONS[i];
-  clearInterval(ambientTimer); clearBubbles();
+  clearBubbles();
   $('#home').classList.add('hidden'); $('#play').classList.remove('hidden', 'no-kbd', 'kbd-big');
   window.scrollTo(0, 0);
   const notes = s.notes ? s.notes : s.ex ? ({ 1: 'CDE', 2: 'CDEFG', 3: 'CDEFGAH' })[SQ_EX[s.ex - 1].level] : SQ_CHAPTERS[s.ch].notes;
@@ -605,6 +446,7 @@ let kbdNotes = [];
 function buildKbd(notes, o) {
   kbdNotes = notes;
   const box = $('#kbd');
+  box.oncontextmenu = e => e.preventDefault();                  // długie trzymanie klawisza nie otwiera menu przeglądarki
   const w = 100 / notes.length;
   let h = '<div class="kbd-keys" style="--kw:' + w + '%">';
   notes.forEach(n => {
@@ -641,7 +483,7 @@ document.addEventListener('keydown', e => {
 
 /* Wejście z dowolnego źródła: klik, klawiatura komputera, mikrofon. */
 function press(n, src, set) {
-  if (!G || G.done || G.paused) return;
+  if (!G || G.done || G.paused || ovOpen) return;
   if (src !== 'mic' && kbdNotes.includes(n)) { flashKey(n, 'down'); SqAudio.note(n, 1.6); }
   if (G.kind === 'fly') { if (n) flyPress(n, src); }
   else if (MG.kinds.includes(G.kind)) MG.press(n, src, set);
@@ -883,7 +725,7 @@ function stripHTML(li) {
     const c0 = ch(t.notes[0]);
     return '<div class="tok' + (t.long ? ' long' : '') + (t.notes.length > 1 ? ' chord' : '') + '" data-t="' + idx + '" style="--i:' + idx + '">' +
       '<div class="fing">' + (t.fing ? t.fing.map(f => '<span>' + f + '</span>').join('') : '') + '</div>' +
-      '<div class="pics">' + (t.long ? '<span class="tail" style="background:repeating-linear-gradient(90deg,' + c0.color + ' 0 8px,' + c0.color + '00 8px 14px)"></span>' : '') +
+      '<div class="pics"' + (t.long ? ' style="--c:' + c0.color + '"' : '') + '>' + (t.long ? '<span class="lane"><i class="fill"></i><em>trzymaj</em><u></u><b>★</b></span>' : '') +
       t.notes.map(n => { const c = ch(n); return '<div class="pic" data-n="' + n + '"><img src="' + c.img + '" alt="' + n + '"><span class="nl" style="background:' + c.color + '">' + n + '</span></div>'; }).join('') +
       '</div><div class="syl">' + esc(t.syl || '') + '</div></div>';
   }).join('') + '</div>').join('');
@@ -905,6 +747,7 @@ function renderStrips(first) {
     setTimeout(() => { if (!G || G.done || G.kind !== 'strip') return; const el = curTokEl(); if (el) bubble(el, esc(rnd(['Teraz ten pasek!', 'Następny pasek!', 'Hop, dalej!'])), 1100, { tag: 'strip' }); }, 300);
   }
 }
+const LANE_W = [2.6, 2.1];
 function fitStrips() {
   if (!G || G.kind !== 'strip') return;
   const box = $('#strips'); if (!box) return;
@@ -912,21 +755,23 @@ function fitStrips() {
   box.querySelectorAll('.strip').forEach((s, k) => {
     const li = G.li + k; if (!G.lines[li]) return;
     // szerokość fraz w jednostkach u, wysokość wiersza zależy od akordów
-    const phr = G.lines[li].map(ph => ph.reduce((a, t) => a + (t.long ? 1.6 : 1) + (t.notes.length > 1 ? 0.1 : 0), 0) + (ph.length - 1) * 0.12);
+    const phrFor = lw => G.lines[li].map(ph => ph.reduce((a, t) => a + (t.long ? lw : 1) + (t.notes.length > 1 ? 0.1 : 0), 0) + (ph.length - 1) * 0.12);
     const chord = G.lines[li].some(ph => ph.some(t => t.notes.length > 1));
     const rowH = chord ? 2.6 : 1.85;
-    let u;
+    let u, lw = LANE_W[0], phr = phrFor(lw);              // długa nuta to tor: zwykle szeroki, a gdy robi się ciasno — krótszy
+    if ((fitU(phr, rowH, W, H * 0.9) || 0) < 46) { lw = LANE_W[1]; phr = phrFor(lw); }
+    s.style.setProperty('--lw', lw); s.classList.toggle('sm', lw === LANE_W[1]);    // mały tor: same strzałki, bez napisu
     if (k === 0) {
       const withNext = G.li + 1 < G.lines.length ? fitU(phr, rowH, W, H * 0.6) : 0;
       const tight = !(withNext >= 52);
       box.classList.toggle('tight', tight);
-      u = tight ? (fitU(phr, rowH, W, H * 0.9) || 36) : withNext;
-    } else u = fitU(phr, rowH, W, H * 0.6) || 36;
+      u = tight ? (fitU(phr, rowH, W, H * 0.9) || 28) : withNext;
+    } else u = fitU(phr, rowH, W, H * 0.6) || 28;
     s.style.setProperty('--u', u + 'px');
   });
 }
 function fitU(phr, rowH, W, maxH) {
-    for (let u = 110; u >= 36; u -= 2) {
+    for (let u = 110; u >= 28; u -= 2) {
       const inner = W - 0.6 * u;
       if (Math.max.apply(null, phr) * u > inner) continue;
       let rows = 1, x = 0;
@@ -940,6 +785,10 @@ function curTokEl() { return $('#stripCur .tok[data-t="' + G.ti + '"]'); }
 function markNow() {
   document.querySelectorAll('#stripCur .tok.now').forEach(e => e.classList.remove('now'));
   const el = curTokEl(); if (el) el.classList.add('now');
+  const tok = flatTokens(G.li)[G.ti];
+  if (el && tok && tok.long && !ST.seen.longTip) {         // pierwsza długa nuta: zwierzątko samo mówi, co trzeba zrobić
+    const g = G; setTimeout(() => { if (G === g && !g.done && !HOLD && curTokEl() === el) bubble(el, tok.notes.length > 1 ? 'Przytrzymaj klawisze <b>' + tok.notes.join(' i ') + '</b>, aż dojedziemy do gwiazdki!' : 'Przytrzymaj klawisz <b>' + tok.notes[0] + '</b>, aż dojadę do gwiazdki!', 4200, { tag: 'strip' }); }, 250);
+  }
   // pierwszy akord brzmi od razu; kolejne dopiero wtedy, gdy zagrasz właściwy dźwięk (żeby nic nie zgrzytało)
   if (!G.chordOn && !G.useMic && !(G.wantMic && !G.micTried)) { G.chordOn = true; stripChord(); }
 }
@@ -974,22 +823,22 @@ function stripPress(n, src, set) {
   bubble(el, esc(heard) + '<br>Szukamy: ' + esc(c.name) + ' — <b>' + want + '</b>', 1700, { tag: 'strip' });
   if (G.wrongRun >= 2) hintKey(want);
 }
-/* ══ Długie nuty: falka na ogonku pokazuje, że dźwięk jest naprawdę trzymany ══
-   Falka rośnie, dopóki klawisz jest wciśnięty (mikrofon: dopóki dźwięk brzmi),
-   a gdy nuta trwała już wystarczająco długo — zatrzymuje się sama. */
+/* ══ Długie nuty: zwierzątko jedzie torem do gwiazdki ══
+   Dopóki klawisz jest wciśnięty (mikrofon: dopóki dźwięk brzmi), zwierzątko jedzie, a tor zapełnia się kolorem — tak samo klawisz.
+   Dojedzie do gwiazdki — nuta zaliczona. Puścisz za wcześnie — wraca na początek i próbujemy jeszcze raz. */
 const HOLD_MS = 1000;
 let HOLD = null;
 function startHold(el, n, src) {
   endHold(false);
-  const tail = el && el.querySelector('.tail'); if (!tail) return;
-  const w = document.createElement('span'); w.className = 'wave live';
-  tail.appendChild(w);
-  HOLD = { w, n, src, t0: performance.now(), quietSince: 0 };
-  const h = HOLD;
+  const lane = el && el.querySelector('.pics'); if (!lane) return;
+  const h = HOLD = { lane, n, src, key: src === 'mic' ? null : keyEl(n), t0: performance.now(), quietSince: 0 };
+  lane.classList.remove('back'); lane.classList.add('go');
+  bubLayer.querySelectorAll('.bub[data-for="strip"]').forEach(b => b.remove());      // podpowiedź już niepotrzebna — widać, jak jedzie
+  if (h.key) h.key.classList.add('holding');
   const step = () => {
     if (HOLD !== h) return;
     const p = Math.min(1, (performance.now() - h.t0) / HOLD_MS);
-    w.style.width = (p * 100) + '%';
+    lane.style.setProperty('--p', p.toFixed(3)); if (h.key) h.key.style.setProperty('--p', p.toFixed(3));
     if (p >= 1) { endHold(true); return; }
     h.raf = requestAnimationFrame(step);
   };
@@ -998,19 +847,26 @@ function startHold(el, n, src) {
 function endHold(full) {
   const h = HOLD; if (!h) return;
   HOLD = null; cancelAnimationFrame(h.raf);
-  h.w.classList.remove('live');
-  h.w.classList.add(full ? 'full' : 'short');
-  // długa nuta zaliczona dopiero, gdy falka dojdzie do końca
+  h.lane.classList.remove('go'); h.lane.classList.add(full ? 'done' : 'back');
+  if (h.key) { h.key.classList.remove('holding'); h.key.style.removeProperty('--p'); }
+  // długa nuta zaliczona dopiero, gdy zwierzątko dojedzie do gwiazdki
   const tok = G && G.kind === 'strip' && !G.done ? flatTokens(G.li)[G.ti] : null;
   if (!tok || !tok.long) return;
-  if (full) { tok.held = true; if (tok.notes.every(x => tok.hit.has(x)) && !G.transit) advance(); return; }
+  if (full) {
+    tok.held = true;
+    if (!ST.seen.longTip) { ST.seen.longTip = true; save(); }
+    if (!G.useMic) SqAudio.sparkle();
+    const left = tok.notes.filter(x => !tok.hit.has(x));
+    if (!left.length) { if (!G.transit) advance(); } else hintKey(left[0]);       // długi akord: brakuje jeszcze drugiego dźwięku
+    return;
+  }
   if (tok.held) return;
   tok.hit.clear();                                   // za krótko — gramy tę nutę jeszcze raz
+  h.lane.style.setProperty('--p', 0);                // zwierzątko zjeżdża z powrotem na początek toru
   const el = curTokEl();
   if (el) {
-    el.querySelectorAll('.pic.gone').forEach(p => { p.classList.remove('gone'); setPose(p.querySelector('img'), p.dataset.n, 'ups', 650); });
-    setTimeout(() => { if (h.w.parentNode) h.w.remove(); }, 700);
-    bubble(el, 'Trzymaj dłużej, aż falka dojdzie do końca!', 1700, { tag: 'strip' });
+    el.querySelectorAll('.pic').forEach(p => { p.classList.remove('held'); setPose(p.querySelector('img'), p.dataset.n, 'ups', 650); });
+    bubble(el, 'Za krótko! <b>Trzymaj</b> klawisz, aż dojadę do gwiazdki.', 2200, { tag: 'strip' });
   }
   hintKey(tok.notes[0]);
 }
@@ -1018,7 +874,7 @@ function releaseHold(n, src) { if (HOLD && HOLD.src === src && (!n || HOLD.n ===
 document.addEventListener('keyup', e => { let n = e.key.toUpperCase(); if (n === 'B') n = 'H'; releaseHold(n, 'key'); });
 ['pointerup', 'pointercancel'].forEach(ev => document.addEventListener(ev, () => releaseHold(null, 'tap')));
 window.addEventListener('blur', () => endHold(false));
-function holdLevel(rms) {                          // mikrofon: falka trwa, dopóki dźwięk brzmi
+function holdLevel(rms) {                          // mikrofon: zwierzątko jedzie, dopóki dźwięk brzmi
   if (typeof SqGuma !== 'undefined') SqGuma.level(rms);   // guma balonowa też słucha, jak długo brzmi nuta
   if (!HOLD || HOLD.src !== 'mic') return;
   const now = performance.now();
@@ -1027,7 +883,7 @@ function holdLevel(rms) {                          // mikrofon: falka trwa, dop�
   else if (now - HOLD.quietSince > 140) endHold(false);
 }
 
-// krótka nuta: od razu dalej; długa: dopiero po pełnej falce (advance wywoła endHold(true))
+// krótka nuta: od razu dalej; długa: dopiero, gdy zwierzątko dojedzie do gwiazdki (advance wywoła endHold(true))
 function readyTok(tok) { return !tok.long || tok.held || !HOLD; }
 function bossHit(final) {                               // fala muzyki uderza w Zator: rysy, wstrząs, pasek wytrzymałości
   const z = $('#bossZ'); if (!z || !G.boss) return;
@@ -1050,10 +906,11 @@ function tokHit(tok, n, src) {
   if (tok.long && (tok.notes.length === 1 || tok.hit.size === 1)) startHold(el, n, src);
   else if (HOLD && !tok.long) endHold(false);
   const pic = el && el.querySelector('.pic[data-n="' + n + '"]');
-  if (pic) { pic.classList.remove('shake'); setPose(pic.querySelector('img'), n, 'skacze'); pic.classList.add('gone'); }
+  if (pic) { pic.classList.remove('shake'); setPose(pic.querySelector('img'), n, tok.long ? 'leci' : 'skacze'); pic.classList.add(tok.long ? 'held' : 'gone'); }
   if (src !== 'mic') flashKey(n, 'good');
 }
 function advance() {
+  const was = curTokEl(); if (was && was.classList.contains('long')) was.querySelectorAll('.pic').forEach(p => { p.classList.remove('held'); setPose(p.querySelector('img'), p.dataset.n, 'skacze'); p.classList.add('gone'); });
   G.streak++; G.doneTok++;
   $('#progBar').style.width = (G.doneTok / G.total * 100) + '%';
   if (G.streak === 8) kibicSay(rnd(['Pięknie grasz!', 'Ale równo!', 'Super seria!']));
@@ -1079,7 +936,7 @@ function advance() {
     }, 380);
   });
 }
-/* koniec paska czeka, aż skończy się trzymana długa nuta (żeby było widać całą falkę) */
+/* koniec paska czeka, aż skończy się trzymana długa nuta (żeby było widać cały przejazd) */
 function afterHold(cb) {
   const t0 = performance.now();
   const tick = () => {
@@ -1117,13 +974,16 @@ function finishStation(stars, stats) {
     : stars === 2 ? rnd(['Bardzo dobrze! Spróbujesz zdobyć trzy gwiazdki?', 'Super! Jeszcze troszkę i będą trzy!'])
     : stars === 1 ? rnd(['Udało się! Poćwicz jeszcze, a będzie więcej gwiazdek.', 'Brawo! Następnym razem pójdzie jeszcze lepiej.'])
     : 'Ojej, tym razem się nie udało. Spróbujmy jeszcze raz — dasz radę!';
-  const next = s.practice ? null : STATIONS[s.idx + 1];
+  const next = s.practice ? null : STATIONS[s.idx + 1], toNext = stars && next;
+  // guma, ping-pong i skakanka nie mają końca: „Wróć do rozgrywki” gra dalej od tego miejsca (balony, odbicia i podskoki zostają)
+  const keep = stars && ['guma', 'pong', 'skakanka'].includes(s.game) ? { hits: G.hits, perfect: G.perfect, served: G.served, total: G.total, count: G.count } : null;
   const card = openOv('<div class="dlg"><div class="tag">' + (s.practice ? 'Trening' : stars ? 'Zadanko ukończone!' : 'Jeszcze raz?') + '</div><h2>' + esc(stTitle(s)) + '</h2>' +
     '<div class="result-stars">' + [1, 2, 3].map(() => '<span>★<i></i></span>').join('') + '</div>' +
     '<div class="result-stats">' + stats + '</div>' +
     '<div class="portrait talk"><img src="' + kc.img + '" alt=""></div><div class="say">' + esc(msg) + '</div>' +
-    '<div class="btns">' + (stars && next ? '<button class="big-btn" id="rNext">Dalej ▶</button>' : '') +
-    (s.practice && s.game === 'guma' ? '<button class="big-btn" id="rCont">▶ Graj dalej</button>' : '') + '<button class="big-btn ' + (stars ? 'blue' : '') + '" id="rAgain">↻ Jeszcze raz</button><button class="big-btn gray" id="rMap">Mapa</button></div></div>');
+    '<div class="btns col">' + (toNext ? '<button class="big-btn" id="rNext">Następne zadanie ▶</button>' : '') +
+    (keep ? '<button class="big-btn ' + (toNext ? 'blue' : '') + '" id="rCont">▶ Wróć do rozgrywki</button>' : '<button class="big-btn ' + (toNext ? 'blue' : '') + '" id="rAgain">↻ Zagraj jeszcze raz</button>') +
+    '<button class="big-btn gray" id="rMap">← Wróć do menu</button></div></div>');
   const sp = card.querySelectorAll('.result-stars span');
   // gwiazdki zapełniają się procentowo: zdobyte są pełne, a następna wypełnia się tyle, ile brakuje do niej w wyniku
   const pct = starPct(stars, stats), fill = Math.max(stars, Math.min(3, pct * 3));
@@ -1134,8 +994,8 @@ function finishStation(stars, stats) {
   const usedMic = G.useMic;
   const after = cb => { stopTalk(); closeOv(); runUnlocks(cb); };
   if ($('#rNext')) $('#rNext').onclick = () => after(() => { stopPlay(); showHomeQuiet(); openStation(next.idx); });
-  if ($('#rCont')) $('#rCont').onclick = () => after(() => { stopPlay(); startPlay(Object.assign(practiceStation(s.game), { cont: true }), usedMic); });   // guma: zebrane balony zostają
-  $('#rAgain').onclick = () => after(() => { stopPlay(); startPlay(s.practice ? practiceStation(s.game) : s.idx, usedMic); });
+  if ($('#rCont')) $('#rCont').onclick = () => after(() => { stopPlay(); startPlay(Object.assign(s.practice ? practiceStation(s.game) : Object.assign({}, s), { cont: keep }), usedMic); });
+  if ($('#rAgain')) $('#rAgain').onclick = () => after(() => { stopPlay(); startPlay(s.practice ? practiceStation(s.game) : s.idx, usedMic); });
   $('#rMap').onclick = () => after(() => goHome());
 }
 function showHomeQuiet() { $('#play').classList.add('hidden'); $('#home').classList.remove('hidden'); renderHome(); updateMusic(); }
@@ -1160,7 +1020,6 @@ function runUnlocks(done) {
     if (u.beat !== undefined) { dialog(u.seq, step, { tag: 'Rozdział ' + (u.beat + 1) + ' ukończony!', confetti: true, lastLabel: 'Idziemy wyżej! ▶' }); return; }
     if (u.finale && window.SqGora && SqGora.flowFinale) {      // najpierw woda spływa z gór — kamera płynie razem z nią, kwiaty rozkwitają
       stopPlay(); showHomeQuiet();                             // najpierw pokazujemy mapę: schowana się nie rysuje i woda nigdy by nie spłynęła
-      const gw = $('.gora-wrap'); if (gw) gw.scrollIntoView({ behavior: 'smooth', block: 'center' });
       let told = false; const tell = () => { if (told) return; told = true; dialog(u.seq, step, { tag: 'Tajemnica góry', confetti: true, lastLabel: 'Hura! ▶' }); };
       setTimeout(() => SqGora.flowFinale(tell), 900); setTimeout(() => { if (!G && !$('#home').classList.contains('hidden')) tell(); }, 30000);   // gdyby mapa nie mogła się narysować, opowieść i tak idzie dalej
       return;
@@ -1174,9 +1033,17 @@ function runUnlocks(done) {
 function startIntro() {
   dialog(SQ_STORY.intro, () => { ST.seen.intro = true; save(); renderHome(); }, { tag: 'Squishy Przygoda', lastLabel: 'Zaczynamy! ▶' });
 }
-$('#btnSettings').onclick = openSettings;
-$('#btnBack').onclick = () => { if (!G || G.done || confirm('Wrócić na mapę? To zadanko nie zostanie zapisane.')) goHome(); };
-$('#replayIntro').onclick = e => { e.preventDefault(); startIntro(); };
+/* „← Wróć” w trakcie gry: gra staje, a dziecko wybiera — gra dalej albo wraca do menu */
+$('#btnBack').onclick = () => {
+  if (!G || G.done) { goHome(); return; }
+  if (ovOpen) return;
+  endHold(false); clearBubbles(); stopTalk();
+  const kc = ch(ST.kibic) || ch('C');
+  openOv('<div class="dlg"><h2>Przerwa!</h2><div class="portrait"><img src="' + kc.img + '" alt=""></div><div class="say">Gramy dalej czy wracamy do menu?<br><small>To zadanie nie jest jeszcze skończone, więc nie zapiszą się za nie gwiazdki.</small></div>' +
+    '<div class="btns col"><button class="big-btn" id="lvStay">▶ Wróć do rozgrywki</button><button class="big-btn gray" id="lvHome">← Wróć do menu</button></div></div>');
+  $('#lvStay').onclick = () => { SqAudio.pop(); closeOv(); };
+  $('#lvHome').onclick = () => { SqAudio.pop(); closeOv(); goHome(); };
+};
 document.addEventListener('visibilitychange', () => { if (document.hidden) stopTalk(); updateMusic(); });
 // przeglądarka pozwala grać dopiero po pierwszym dotknięciu
 ['pointerdown', 'keydown'].forEach(ev => document.addEventListener(ev, () => updateMusic(), { once: true }));
@@ -1195,7 +1062,7 @@ function grumble(vol) {
 }
 let rumbleN = 0;
 setInterval(() => {
-  if (!window.SqGora || ovOpen || document.hidden || $('#home').classList.contains('hidden')) return;
+  if (!window.SqGora || ovOpen || startOn() || document.hidden || $('#home').classList.contains('hidden')) return;
   const p = storyProgress(); if (p >= 1 || Math.random() > 0.55 - p * 0.3) return;
   const s = 1 - p;
   SqGora.rumble(0.25 + 0.5 * s); grumble(0.05 + 0.07 * s);
@@ -1208,5 +1075,4 @@ setInterval(() => {
   }
 }, 16000);
 load();
-renderHome();
-if (!ST.seen.intro) setTimeout(startIntro, 400);
+renderHome();                                      // mapa wczytuje się już pod ekranem startowym (js/menu.js)

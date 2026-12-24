@@ -65,8 +65,12 @@ if (R) {
     const x = sky.getContext('2d'), g = x.createLinearGradient(0, 0, 0, 256);
     g.addColorStop(0, '#5fa8e6'); g.addColorStop(0.45, '#9fd0f2'); g.addColorStop(0.78, '#f7e3d2'); g.addColorStop(1, '#ffd9bf'); x.fillStyle = g; x.fillRect(0, 0, 4, 256);
     scene.background = new THREE.CanvasTexture(sky); }
-  const cam = new THREE.PerspectiveCamera(55, 1, 0.1, 400);
+  const FOV = 55, cam = new THREE.PerspectiveCamera(FOV, 1, 0.1, 400);
   const L = new THREE.TextureLoader();
+  // postęp wczytywania dla ekranu startowego (js/wczytaj.js): piętra góry, pozostałe obrazki i kilka narysowanych już klatek
+  const LOAD = { tiers: 0, of: 1, busy: false, quiet: 0, frames: 0 };
+  THREE.DefaultLoadingManager.onStart = THREE.DefaultLoadingManager.onProgress = () => { LOAD.busy = true; LOAD.quiet = 0; LOAD.frames = 0; };
+  THREE.DefaultLoadingManager.onLoad = () => { LOAD.busy = false; LOAD.quiet = performance.now(); };
   const M = new THREE.Group(); scene.add(M);
   const hemi = new THREE.HemisphereLight('#f4f7f8', '#8d9a80', 1.55); scene.add(hemi);
   const sun = new THREE.DirectionalLight('#fff6e8', 1.1); sun.position.set(-8, 14, 10); scene.add(sun);
@@ -305,7 +309,7 @@ if (R) {
       // mała kopia pikseli: po niej szukamy na obrazku ziemnych dróżek, na których staną kółka zadanek
       const src = t.image; T.src = src; const w = 1536, h = Math.round(src.height * w / src.width), c = document.createElement('canvas'); c.width = w; c.height = h;
       const x = c.getContext('2d'); x.drawImage(src, 0, 0, w, h); T.pix = { d: x.getImageData(0, 0, w, h).data, w, h, ov: i > 0 ? T.h * FADE / (1 - FADE) : 0 };
-    }).catch(() => {}).finally(() => { ++loaded; setLoad(loaded / TIERS.length); if (loaded === TIERS.length) { pixReady = true; buildTwin(); if (data) layout(); } }));
+    }).catch(() => {}).finally(() => { ++loaded; LOAD.tiers = loaded; LOAD.of = TIERS.length; setLoad(loaded / TIERS.length); if (loaded === TIERS.length) { pixReady = true; buildTwin(); if (data) layout(); } }));
     { // czapa szczytu
       const tex = L.load(A + 'pano/szczyt.webp'); tex.colorSpace = THREE.SRGBColorSpace; tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
       const H = TOP - CAP_Y0, NX = 300, NY = 104, g = new THREE.PlaneGeometry(W, H, NX, NY), p = g.attributes.position, uv = g.attributes.uv, col = [];
@@ -366,6 +370,7 @@ if (R) {
     const blobs = Array.from({ length: 9 }, () => [90 + rn() * 330, 150 - rn() * 60, 45 + rn() * 55]);
     blobs.forEach(([bx, by, br]) => { const g = x.createRadialGradient(bx, by + br * 0.35, br * 0.2, bx, by + br * 0.35, br * 1.1); g.addColorStop(0, 'rgba(190,205,218,0.55)'); g.addColorStop(1, 'rgba(190,205,218,0)'); x.fillStyle = g; x.fillRect(0, 0, 512, 256); });
     blobs.forEach(([bx, by, br]) => { const g = x.createRadialGradient(bx - br * 0.2, by - br * 0.25, br * 0.1, bx, by, br); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.7, 'rgba(250,252,255,0.95)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.beginPath(); x.arc(bx, by, br, 0, 7); x.fill(); });
+    { x.globalCompositeOperation = 'destination-in'; const g = x.createLinearGradient(0, 176, 0, 252); g.addColorStop(0, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, 512, 256); }   // dół chmury rozpływa się, zamiast kończyć się równą krawędzią
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
   }
   const clouds = Array.from({ length: 4 }, (_, i) => cloudTex(i * 7919 + 13));
@@ -1194,24 +1199,32 @@ if (R) {
   const loadIcon = k => iconImg[k] || (iconImg[k] = new Promise(ok => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => ok(null); im.src = 'ui/ikony/' + k + '.webp'; }));
   function markTex(st) {
     const key = st.state + '|' + st.label + '|' + st.stars + '|' + (st.icon || ''); if (texCache[key]) return texCache[key];
-    const c = document.createElement('canvas'); c.width = c.height = 160;
+    const c = document.createElement('canvas'); c.width = c.height = 256;
     const t = drawMark(c, st, null);
     if (st.icon && st.state !== 'lock') loadIcon(st.icon).then(im => { if (im) { drawMark(c, st, im); t.needsUpdate = true; } });
     return (texCache[key] = t);
   }
+  /* kafelek zadania: pełny, jasny krążek z grubą obwódką — widać go na każdym tle; bieżący ma różową obwódkę, blask i napis GRAJ! */
+  const MARK = { done: ['#ffe39a', '#ffcb45', '#a86a06', '#4f3004'], cur: ['#f7f1f4', '#f1e2ea', '#f0246f', '#6d0a2e'], open: ['#f4f8f4', '#e0eee4', '#2f8f63', '#144432'], lock: ['rgba(238,241,236,0.62)', 'rgba(214,220,212,0.62)', 'rgba(90,100,94,0.6)', 'rgba(70,80,75,0.75)'] };
   function drawMark(c, st, icon) {
-    const x = c.getContext('2d'); x.clearRect(0, 0, 160, 160);
-    const col = { done: ['rgba(255,226,140,0.42)', '#8a5d0c'], cur: ['rgba(255,255,255,0.55)', '#2f6b5a'], open: ['rgba(255,255,255,0.32)', '#2f6b5a'], lock: ['rgba(235,238,232,0.18)', 'rgba(70,80,75,0.55)'] }[st.state];
-    const g = x.createRadialGradient(80, 76, 12, 80, 76, 66); g.addColorStop(0, col[0]); g.addColorStop(0.78, col[0]); g.addColorStop(1, 'rgba(255,255,255,0)');
-    x.fillStyle = g; x.beginPath(); x.arc(80, 76, 66, 0, 7); x.fill();
-    x.lineWidth = 6; x.strokeStyle = col[1]; x.globalAlpha = st.state === 'lock' ? 0.5 : 0.9; x.beginPath(); x.arc(80, 76, 48, 0, 7); x.stroke(); x.globalAlpha = 1;
-    x.fillStyle = col[1]; x.textAlign = 'center'; x.textBaseline = 'middle';
-    x.font = (/^\d+$/.test(st.label) ? '700 52px' : '46px') + ' system-ui,"Segoe UI Emoji","Apple Color Emoji",sans-serif';
-    if (icon) x.drawImage(icon, 80 - 40, 76 - 40, 80, 80);
-    else x.fillText(st.state === 'lock' ? '🔒' : st.label, 80, 80);
-    if (st.stars) { x.font = '700 26px system-ui,sans-serif'; x.fillStyle = '#e9a400'; x.fillText('★'.repeat(st.stars), 80, 148); }
+    const x = c.getContext('2d'), P = MARK[st.state], cur = st.state === 'cur', X = 128, Y = 120, r = 84, FF = ' Nunito,system-ui,"Segoe UI Emoji","Apple Color Emoji",sans-serif';
+    x.clearRect(0, 0, 256, 256);
+    const disc = (rr, fill, dy = 0) => { x.fillStyle = fill; x.beginPath(); x.arc(X, Y + dy, rr, 0, 7); x.fill(); };
+    if (cur) { const h = x.createRadialGradient(X, Y, r * 0.9, X, Y, 124); h.addColorStop(0, 'rgba(255,226,120,0.95)'); h.addColorStop(1, 'rgba(255,226,120,0)'); disc(124, h); }
+    if (st.state !== 'lock') disc(r + 2, 'rgba(30,35,25,0.28)', 7);                       // cień pod krążkiem: kafelek odstaje od trawy
+    disc(r, P[2]);
+    const g = x.createLinearGradient(0, Y - r, 0, Y + r), sky = icon && st.state !== 'done'; g.addColorStop(0, sky ? '#8fcdf2' : P[0]); g.addColorStop(1, sky ? '#5fb0e4' : P[1]);
+    disc(r - (cur ? 13 : 9), g);
+    x.fillStyle = P[3]; x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.font = (/^\d+$/.test(st.label) ? '900 92px' : '78px') + FF;
+    const yy = cur ? Y - 8 : Y;
+    if (icon) { x.save(); x.shadowColor = 'rgba(20,30,50,0.55)'; x.shadowBlur = 8; x.shadowOffsetY = 3; x.drawImage(icon, X - 58, yy - 58, 116, 116); x.restore(); }
+    else x.fillText(st.state === 'lock' ? '🔒' : st.label, X, yy + 5);
+    const pill = (y, h, w, fill, line) => { x.beginPath(); x.roundRect ? x.roundRect(X - w / 2, y, w, h, h / 2) : x.rect(X - w / 2, y, w, h); x.fillStyle = fill; x.fill(); x.lineWidth = 6; x.strokeStyle = line; x.stroke(); };
+    if (cur) { pill(178, 56, 156, '#ff3d8b', '#ffffff'); x.fillStyle = '#ffffff'; x.font = '900 40px' + FF; x.fillText('GRAJ!', X, 208); }
+    else if (st.stars) { x.font = '900 46px' + FF; x.lineWidth = 10; x.lineJoin = 'round'; x.strokeStyle = '#5a3500'; const t = '★'.repeat(st.stars); x.strokeText(t, X, 216); x.fillStyle = '#ffc21f'; x.fillText(t, X, 216); }
     if (c._t) return c._t;
-    const t = c._t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+    const t = c._t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
   }
   const markGeo = new THREE.PlaneGeometry(1.7, 1.7), dotGeo = new THREE.CircleGeometry(0.09, 12);
   const dotMat = new THREE.MeshBasicMaterial({ color: '#f4efe2', transparent: true, opacity: 0.5, depthWrite: false, depthTest: false });
@@ -1228,17 +1241,8 @@ if (R) {
   let far = false, data = null, cur = 0, camU = 0, camX = 0, vel = 0, drag = false, moved = 0, lx = 0, autoPan = true, camY = 3, running = false, last = 0, box = null;
   const wrap = document.createElement('div'); wrap.className = 'gora-wrap';
   wrap.innerHTML = '<div class="gora-hint">Przeciągnij, by iść po ścieżce · kliknij kółko</div>' +
-    '<button class="gora-fs" type="button" aria-label="Pełny ekran" title="Pełny ekran">⛶</button>' +
     '<div class="gora-load"><div class="gl-t">Wczytywanie góry…</div><div class="gl-bar"><i></i></div></div>';
-  const fsBtn = wrap.querySelector('.gora-fs'), loadEl = wrap.querySelector('.gora-load'), loadBar = wrap.querySelector('.gl-bar i');
-  // pełny ekran obejmuje CAŁĄ stronę (a mapa wypełnia okno), więc rozmowy, dymki i zadanka są widoczne także w tym trybie
-  const fsOn = () => wrap.classList.contains('fs');
-  const fsSet = on => { wrap.classList.toggle('fs', on); fsBtn.textContent = on ? '✕' : '⛶'; setTimeout(kick, 60); };   // rozmiar płótna klatka i tak dopasowuje sama
-  fsBtn.onclick = () => {
-    if (fsOn()) { fsSet(false); if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); }
-    else { fsSet(true); const de = document.documentElement; if (de.requestFullscreen) de.requestFullscreen().catch(() => {}); }   // np. iPhone: tylko w obrębie strony
-  };
-  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && fsOn()) fsSet(false); });
+  const hintEl = wrap.querySelector('.gora-hint'), loadEl = wrap.querySelector('.gora-load'), loadBar = wrap.querySelector('.gl-bar i');
   const setLoad = f => { loadBar.style.width = Math.round(f * 100) + '%'; if (f >= 1) setTimeout(() => loadEl.classList.add('done'), 250); };
   wrap.prepend(cv);
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
@@ -1247,7 +1251,7 @@ if (R) {
   cv.addEventListener('pointerdown', e => { drag = true; moved = 0; lx = e.clientX; ly = e.clientY; try { cv.setPointerCapture(e.pointerId); } catch (_) {} });
   cv.addEventListener('pointermove', e => { if (!drag) return;
     const dx = e.clientX - lx, dy = e.clientY - ly, d = (-dx / Math.max(320, cv.clientWidth) + dy / Math.max(320, cv.clientHeight)) * 7;
-    moved += Math.abs(dx) + Math.abs(dy); camU = Math.max(0, Math.min(marks.length - 1, camU + d)); vel = d; lx = e.clientX; ly = e.clientY; if (moved > 6) autoPan = false; });
+    moved += Math.abs(dx) + Math.abs(dy); camU = Math.max(0, Math.min(marks.length - 1, camU + d)); vel = d; lx = e.clientX; ly = e.clientY; if (moved > 6) { autoPan = false; if (moved > 60 && data.onDrag) { data.onDrag(); data.onDrag = null; hintEl.classList.add('out'); } } });
   cv.addEventListener('wheel', e => { if (!marks.length) return; e.preventDefault(); autoPan = false; camU = Math.max(0, Math.min(marks.length - 1, camU + (e.deltaY + e.deltaX) / 120 * 0.8)); }, { passive: false });
   cv.addEventListener('pointerup', e => { drag = false; if (moved <= 6) pick(e); });
   cv.addEventListener('pointercancel', () => { drag = false; });
@@ -1264,6 +1268,10 @@ if (R) {
       const rad = Math.max(22, 0.62 * r.height / (2 * Math.tan(cam.fov * Math.PI / 360) * b.distanceTo(cam.position)));
       const d = Math.hypot(px - cx, py - cy); if (d < rad * 1.15 && d < best) { best = d; hit = { object: o }; }
     });
+    if (!hit && kib.visible && data.onKibic) {        // dotknięcie postaci: coś powie
+      const v = new THREE.Vector3().setFromMatrixPosition(kib.matrixWorld), rad = 0.6 * r.height / (2 * Math.tan(cam.fov * Math.PI / 360) * v.distanceTo(cam.position)); v.project(cam);
+      if (Math.hypot((v.x + 1) / 2 * r.width - cx, (1 - v.y) / 2 * r.height - cy) < Math.max(24, rad * 1.1)) { data.onKibic(); return; }
+    }
     if (hit) { if (hit.object.userData.extra) data.onExtra(hit.object.userData.extra); else data.onPick(hit.object.userData.idx, e.clientX, e.clientY); }
   }
   const follow = o => { o.matrix.elements[12] = wrapTo(o.userData.bx, camX); };
@@ -1337,6 +1345,20 @@ if (R) {
     });
   }
   const mkDot = q => { const d = new THREE.Mesh(dotGeo, dotMat.clone()); d.userData = { noBend: true, fx: q.x, fy: q.y, up: overBridge(q.x, q.y) }; return d; };
+  /* miejsce obok kafelka: po lewej albo po prawej, trochę wyżej lub niżej — to, z którego najdalej do sąsiednich zadań i ścieżki */
+  const STAND = [[-1.62, 0.1], [1.62, 0.1], [-1.35, 0.75], [1.35, 0.75], [-1.45, -0.75], [1.45, -0.75]];
+  function standAt(m) {
+    const u = m.userData; if (u.stand) return u.stand;
+    let best = null;
+    STAND.forEach(([ox, oy], k) => {
+      const px = u.fx + ox, py = u.fy + 0.8 + oy; let d = 1.9;                          // środek postaci
+      marks.forEach(o => { if (o !== m) d = Math.min(d, Math.hypot(wrapTo(o.userData.fx, px) - px, o.userData.fy - py)); });
+      let e = 1; dots.forEach(o => { e = Math.min(e, Math.hypot(wrapTo(o.userData.fx, px) - px, (o.userData.fy - py) * 0.8)); });
+      const v = d + e * 0.5 - k * 0.02 - (Math.abs(oy) > 0.5 ? 0.12 : 0);
+      if (!best || v > best.v) best = { x: ox, y: oy, v };
+    });
+    return (u.stand = best);
+  }
   function layout() {
     marks.forEach(m => M.remove(m)); dots.forEach(d => M.remove(d)); extras.forEach(m => M.remove(m)); marks = []; dots = []; extras = [];
     // treningi (ping-pong, skakanka, guma): zawsze otwarte kółka u podnóża, obok początku ścieżki
@@ -1367,7 +1389,7 @@ if (R) {
     });
     pos.forEach((p, i) => {
       const m = new THREE.Mesh(markGeo, new THREE.MeshBasicMaterial({ map: markTex(p.s), transparent: true, opacity: p.s.state === 'cur' ? 1 : p.s.state === 'lock' ? 0.7 : 0.92, depthWrite: false, depthTest: false }));
-      Object.assign(m.userData, { noBend: true, fx: p.x, fy: p.yy, st: p.s.state, idx: p.s.idx, x: p.x, yy: p.yy, ci: p.ci, sl: p.sl }); m.renderOrder = 30; M.add(m); marks.push(m);
+      Object.assign(m.userData, { noBend: true, fx: p.x, fy: p.yy, st: p.s.state, idx: p.s.idx, x: p.x, yy: p.yy, ci: p.ci, sl: p.sl }); m.renderOrder = p.s.state === 'cur' ? 47 : 30; M.add(m); marks.push(m);   // bieżący kafelek zawsze na wierzchu: nie zasłania go ani postać, ani motyle, ani płynąca chmurka
       const nx = pos[i + 1]; if (!nx) return;
       if (nx.ci !== p.ci) { m.userData.lift = true;            // przejście między rozdziałami: kolejka zamiast kropek, potem pieszo do kółka
         const R2 = routes[nx.ci], steps = Math.round(nx.sl / 0.6);
@@ -1385,13 +1407,14 @@ if (R) {
     const lock = data.stations.findIndex(s => s.state === 'lock');
     const li = lock < 0 ? -1 : marks.findIndex(m => m.userData.idx === data.stations[lock].idx);
     fogT = li < 0 ? TOP + 12 : Math.max(marks[li].userData.yy - 0.2, marks[ci].userData.yy + 2.0);   // bieżące zadanko i kibic zawsze widoczne
+    if (wrap.clientHeight > wrap.clientWidth * 1.5) fogT = Math.min(TOP + 12, fogT + 1.8);        // wysoki, wąski ekran: chmury odrobinę wyżej, żeby nie zajmowały pół mapy
     if (fogY === null) fogY = fogT;
     if (kibU < 0) { kibU = ci; camU = ci; camY = marks[ci].userData.yy; camX = marks[ci].userData.x; }
     if (data.kibicImg !== kibImg) { kibImg = data.kibicImg; L.load(kibImg, t => { t.colorSpace = THREE.SRGBColorSpace; kibMat.map = t; kibMat.needsUpdate = true; }); }
   }
   function size() {
     const w = Math.max(200, wrap.clientWidth), h = Math.max(200, wrap.clientHeight);
-    if (cv.width !== Math.round(w * R.getPixelRatio()) || cv.height !== Math.round(h * R.getPixelRatio())) { R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
+    if (cv.width !== Math.round(w * R.getPixelRatio()) || cv.height !== Math.round(h * R.getPixelRatio())) { R.setSize(w, h, false); cam.aspect = w / h; cam.fov = 360 / Math.PI * Math.atan(Math.tan(FOV * Math.PI / 360) * Math.max(1, Math.min(1.45, 0.66 / cam.aspect))); cam.updateProjectionMatrix(); }
   }
   const bendTop = y => { const r = radAt(y), q = domeP(camX, y); return { y: q.yb, z: zBase(y) - r + q.rr }; };
   let topK = 0;                                      // 1 = jesteśmy na czubku
@@ -1491,7 +1514,7 @@ if (R) {
         const rel = Math.atan2(cam.position.x - m.position.x, cam.position.z - m.position.z);   // obiekty patrzą do przodu (+z)
         u.t.offset.x = (((Math.round(rel / (Math.PI / 4)) % 8) + 8) % 8) / 8;
       });
-      marks.forEach(m => lay(m, m.userData.fx, m.userData.fy, 0.06, 0.45));
+      marks.forEach((m, i) => { const k = i === cur && m.userData.st === 'cur' ? 1.42 + 0.07 * Math.sin(now / 260) : 1; lay(m, m.userData.fx, m.userData.fy, 0.06, 0.45, k, k); });
       dots.forEach(d => lay(d, d.userData.fx, d.userData.fy, 0.05, 0.3, 1, 1, 0, d.userData.up));
       birdStep(now, pulse || pending); flockStep(now, dt); critterStep(now, dt); cloudStep(dt); nearCloudsStep(now, dt); stormStep(now); fliesStep(now); armsStep(now); riverStep(now, dt); hillsStep();
       lifts.forEach(L2 => {
@@ -1520,7 +1543,10 @@ if (R) {
       if (kp.lift) { const L2 = lifts.find(l => l.i === Math.floor(kibU)); if (L2 && L2.sa && L2.sb) { const q = liftPt(L2, kp.f); kx = q.x - (L2.sa.position.x - L2.sa.userData.bx); ky = q.y - 0.8; } }   // w kolejce kibic jedzie wagonikiem po linie
       extras.forEach((e, k) => { const [ox, oy] = [[-2.6, -1.25], [2.6, -1.25], [0, -2.3]][k] || [0, 0]; lay(e, kx, ky, 0.06, 0.45, 1, 1, ox, oy); });   // treningi zawsze obok nas
       const kb = kp.lift ? 0 : overBridge(kx, ky);
-      lay(kib, kx, ky, 0.14, 1.2, 1, 1, 0, 0.8 + kb); lay(kibSh, kx, ky, 0.1, 0, 1, 0.45, 0, 0.05 + kb); if (kp.lift || far) kibSh.visible = false;
+      // postać idzie środkiem ścieżki, ale przy zadaniu staje OBOK kafelka (tam, gdzie jest luźniej), żeby go nie zasłaniać
+      const near = kp.lift ? 0 : Math.pow(Math.abs(2 * f - 1), 3), at = marks[Math.round(kibU)], sd = at ? standAt(at) : { x: 0, y: 0 };
+      const ox = sd.x * near, oy = sd.y * near;
+      lay(kib, kx, ky, 0.14, 1.2, 1, 1, ox, 0.8 + kb + oy); lay(kibSh, kx, ky, 0.1, 0, 1, 0.45, ox, 0.05 + kb + oy); if (kp.lift || far) kibSh.visible = false;
       cover.forEach(s => { const u = s.userData; u.dx += u.sp * dt; if (u.dx > 32) u.dx -= 64; const yy = fogY + u.r * 2.6 + u.dy, show = yy < TOP + 6 && !far;
         s.visible = show; if (show) { const q = u.dx - camX, dx = q - 64 * Math.round(q / 64); s.position.set(camX + dx, yy, zBase(yy) + 0.5 + (u.r % 2) * 0.3); } });
       sky.forEach(s => { const u = s.userData; u.x += u.sp * dt; if (u.x > 110) u.x = -110; { const q = u.x - camX * 0.3, dx = q - 220 * Math.round(q / 220); s.position.set(camX + dx, camY + u.dy, u.z); } });
@@ -1531,7 +1557,7 @@ if (R) {
       const rT = W / (2 * Math.PI); capM.position.set(camX, TOP + 0.5 + 1.1, zBase(TOP + 0.5) - rT); capM.rotation.y = -camX / rT; capM.visible = true;
     }
     FXU.uTime.value = now / 1000;
-    fxRender();
+    fxRender(); LOAD.frames++;
     requestAnimationFrame(frame);
   }
   let FX = null;
@@ -1612,7 +1638,12 @@ if (R) {
       const lv = (d.life || []).slice(0, 3).filter(v => v >= 1).length;
       if (lv !== story) { story = lv; drawCracks(lv); if (lv > 0) shakeT = performance.now(), shakeA = 0.35; }
       finaleSeen = !!d.finaleSeen;
+      hintEl.classList.toggle('hidden', !d.showHint);
       layout(); kick();
+    },
+    progress() {                                        // 0 → 1; 1 = góra gotowa i narysowana (nic już się nie doczytuje)
+      const t = LOAD.tiers / LOAD.of; if (t < 1) return t * 0.9;
+      return !LOAD.busy && performance.now() - LOAD.quiet > 500 && LOAD.frames >= 3 ? 1 : 0.9;
     },
     birdSing() { bird.next = 0; }, birdMode: () => bird.mode,
     flowFinale(cb) { finaleSeen = true; river.fill = 0; autoPan = false; flow.on = true; flow.t = 0; flow.done = cb; kick(); },
