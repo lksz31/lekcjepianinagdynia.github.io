@@ -1,7 +1,7 @@
 /* Słowa do znalezienia na zdjęciach: części domów, drzew i mebli, niebo, ziemia pod nogami oraz drobne stworzenia,
    które widać dopiero po przybliżeniu. Każdy wpis: hiszpański, polski, miejsce, promień. */
-import {THREE,V,rng,H,w,macierz,tu,daj,cele,klocek,walec,toczony,slowo,odDrogi,trawaTu,srodekKan,lustroRzeki,MORZE,PLAC,slonceU} from './silnik.js';
-import {ziemia,DRZEWA,CIOCIA} from './swiat.js';
+import {THREE,V,rng,H,w,macierz,tu,daj,cele,klocek,walec,toczony,slowo,odDrogi,trawaTu,srodekKan,lustroRzeki,MORZE,PLAC,slonceU,ciala} from './silnik.js';
+import {ziemia,ziemiaS,DRZEWA,CIOCIA} from './swiat.js';
 /* słowa w bieżącym układzie: [es, pl, x, y, z, r]; o – dodatkowe cechy (np. drobne: trzeba przybliżyć) */
 export const sl=(l,o)=>{for(const [es,pl,x,y,z,r] of l){slowo(es,pl,x,y,z,r);if(o)Object.assign(cele.at(-1),o)}};
 
@@ -106,10 +106,10 @@ export function stworzenia(){
   w(macierz(-6.6,H(-6.6,9.6),9.6,2.5),()=>{postaw('telarana',1.08,2.02,-.62,.2);postaw('arana',1.03,1.98,-.60,.2,.9,1.4);sl([['la verdura','warzywa',-.1,.85,.7,.4],['la raya','pasek',-.4,2.46,.5,.14]])});
   // pajęczyna pod belką i ćma u cioci
   // drzewa w lesie i na łąkach: gniazda, grzyby, żołędzie, szyszki, robaki na korze
-  const przyDrodze=DRZEWA.filter(d=>odDrogi(d.x,d.z)<13).slice(0,70);przyDrodze.forEach((d,i)=>{const a=r()*6.283,q=.55*d.s+.22,X=d.x+Math.cos(a)*q,Z=d.z+Math.sin(a)*q,n=d.rodz===0?['pina','seta','ramita','hoja'][i%4]:['seta','bellota','hoja','ramita','oruga'][i%5];zie(n,X,Z,r()*6);const b=r()*6.283,rp=(d.rodz===1?.27:.19)*d.s,m=['escarabajo','oruga','arana','ciempies','hormiga'][i%5],y=.75+r()*.7;postaw(m,d.x+Math.sin(b)*rp,ziemia(d.x,d.z)+y,d.z+Math.cos(b)*rp,b,1,-1.45);
+  const przyDrodze=DRZEWA.filter(d=>odDrogi(d.x0,d.z0,1)<13).slice(0,70);przyDrodze.forEach((d,i)=>{const a=r()*6.283,q=.55*d.s+.22,X=d.x+Math.cos(a)*q,Z=d.z+Math.sin(a)*q,n=d.rodz===0?['pina','seta','ramita','hoja'][i%4]:['seta','bellota','hoja','ramita','oruga'][i%5];zie(n,X,Z,r()*6);const b=r()*6.283,rp=(d.rodz===1?.27:.19)*d.s,m=['escarabajo','oruga','arana','ciempies','hormiga'][i%5],y=.75+r()*.7;postaw(m,d.x+Math.sin(b)*rp,ziemia(d.x,d.z)+y,d.z+Math.cos(b)*rp,b,1,-1.45);
     if(i%6===0&&d.rodz===1)postaw('nido',d.x+Math.cos(a)*.42*d.s,ziemia(d.x,d.z)+2.25*d.s,d.z+Math.sin(a)*.42*d.s,r()*6)});
   // pobocza dróg
-  const L=['saltamontes','escarabajo','hormiga','mariquita','oruga','caracol','avispa','mariposa','grillo','ciempies','pluma','babosa','mosca','lombriz'];let j=0;for(let i=0;i<900&&j<64;i++){const x=-108+r()*150,z=-28+r()*150,o=odDrogi(x,z);if(Math.hypot(x,z)<PLAC+1||o>2.4||o<.8||trawaTu(x,z)>.35||Math.abs(ziemia(x+1,z)-ziemia(x-1,z))>.9)continue;zie(L[j%L.length],x,z,r()*6);j++}
+  const L=['saltamontes','escarabajo','hormiga','mariquita','oruga','caracol','avispa','mariposa','grillo','ciempies','pluma','babosa','mosca','lombriz'];let j=0;for(let i=0;i<900&&j<64;i++){const x=-108+r()*150,z=-28+r()*150,o=odDrogi(x,z,1);if(Math.hypot(x,z)<PLAC+1||o>2.4||o<.8||trawaTu(x,z,1)>.35||Math.abs(ziemiaS(x+1,z)-ziemiaS(x-1,z))>.9)continue;zie(L[j%L.length],x,z,r()*6);j++}
   // nad wodą
   for(const [n,x,z] of [['cangrejo',62.4,-65.2],['cangrejo',69,-66.6],['estrella',64.6,-66.4],['estrella',60.4,-66.8],['pluma',66.6,-63.8]])zie(n,x,z,r()*6);
   for(let i=0;i<7;i++){const z=-20+i*26,x=srodekKan(z)+(i%2?1:-1)*10.5;if(ziemia(x,z)>lustroRzeki(z)+.15)zie(['rana','libelula','caracol'][i%3],x,z,r()*6,1.1)}
@@ -130,7 +130,7 @@ export function biezace(kam,S,npc,poleXZ,wSrodku){const l=[],k=kam.position,h=S.
   // niebo: stałe kierunki, więc znaki nie jadą razem z widokiem
   const nb=(es,pl,az,el,r,o)=>{_d.set(Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el)).multiplyScalar(700);l.push({es,pl,p:V().copy(k).add(_d),r,niebo:1,...o})};
   for(let i=0;i<8;i++){const a=i*.785;nb(noc?'la noche':'el cielo',noc?'noc':'niebo',a,.62,60);if(noc)nb('la estrella','gwiazda',a+.35,.42,36);else nb('la nube','chmura',a+.35,.40,46);if(h>5&&h<8)nb('el amanecer','świt',a+.2,.2,40);if(h>18.5&&h<21)nb('el atardecer','zachód słońca',a+.2,.2,40)}
-  {const u=slonceU.value;nb(noc?'la luna':'el sol',noc?'księżyc':'słońce',Math.atan2(u.x,u.z),Math.asin(u.y),34)}l.push(PK('el horizonte','horyzont',k.x,MORZE+4,-900,40,{niebo:1}));
+  for(const [u,ile,es,pl] of [[ciala.slo.value,ciala.wid.value.x,'el sol','słońce'],[ciala.ksi.value,ciala.wid.value.y,'la luna','księżyc']])if(ile>.4&&u.y>.01)nb(es,pl,Math.atan2(u.x,u.z),Math.asin(u.y),32);l.push(PK('el horizonte','horyzont',k.x,MORZE+4,-900,40,{niebo:1}));
   // ziemia: punkty na stałej kratce wokół
   const g=5.5,i0=Math.round(k.x/g),j0=Math.round(k.z/g);for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++){const a=i0+i,b=j0+j,x=(a+.35*Math.sin(a*12.9+b*7.1))*g,z=(b+.35*Math.sin(a*3.7+b*11.3))*g,y=ziemia(x,z),d=Math.hypot(x,z),o=odDrogi(x,z);
     if(d<PLAC)continue;const st=Math.hypot(ziemia(x+1,z)-ziemia(x-1,z),ziemia(x,z+1)-ziemia(x,z-1))/2;

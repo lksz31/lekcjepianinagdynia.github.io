@@ -604,6 +604,32 @@ la entrada|wejście|od entrar „wchodzić”
 el erizo|jeż|łac. ericius
 el error|błąd|łac. error „błądzenie”
 la escalera|schody, drabina|łac. scala
+la cascada|wodospad|wł. cascata, od cascare „spadać”
+la estalactita|stalaktyt (naciek zwisający z sufitu)|gr. stalaktos „kapiący”
+la estalagmita|stalagmit (naciek rosnący z ziemi)|gr. stalagma „kropla”
+el murciélago|nietoperz|dawne mur ciego „ślepa mysz”, łac. mus + caecus
+el lago|jezioro|łac. lacus
+el pantano|bagno, zalew|pochodzenie niepewne
+el arroyo|strumyk|przedrzymskie arrugia „chodnik kopalni złota”
+el manantial|źródło|od manar „wypływać”, łac. manare
+la gruta|grota|wł. grotta, z łac. crypta
+el sumidero|ponor, odpływ (miejsce, gdzie woda znika)|od sumir „zatapiać”, łac. sumere
+la lámpara de aceite|lampa oliwna|lámpara: gr. lampas; aceite: arab. az-zayt „oliwa”
+la espadaña|pałka wodna|od espada „miecz”, przez kształt liści
+el junco|sitowie|łac. iuncus
+el helecho|paproć|łac. filictum „miejsce porośnięte paprociami”
+la roca caliza|skała wapienna|caliza od cal „wapno”, łac. calx
+el vado|bród (płytkie przejście)|łac. vadum
+el nenúfar|lilia wodna|arab. ninufar, z perskiego
+el patito|kaczuszka|pato + -ito
+el descansillo|podest (między biegami schodów)|od descansar „odpoczywać” + -illo
+el mirador|punkt widokowy|od mirar „patrzeć” + -dor
+la grúa|żuraw, dźwig|od nazwy ptaka: grulla, łac. grus „żuraw”
+la polea|bloczek, krążek|przez francuski z gr. polos „oś”
+el cabrestante|kołowrót (do liny)|pochodzenie niepewne
+el gancho|hak|pochodzenie niepewne
+el montacargas|winda towarowa|monta „podnosi” + cargas „ładunki”
+el contrapeso|przeciwwaga|contra + peso „ciężar”
 el escalón|stopień|łac. scala „schody”
 el escarabajo|chrząszcz, żuk|łac. scarabaeus; por. „skarabeusz”
 la escuela|szkoła|gr. scholē „czas wolny”
