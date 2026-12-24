@@ -86,7 +86,7 @@ const NX=dotyk?320:400,NZ=dotyk?253:316;
 const kol=x=>Math.round((x-SW.x)/SW.w*NX),wie=z=>Math.round((z-SW.z)/SW.d*NZ),blok=(x0,x1,z0,z1)=>{const b={k:3,i0:kol(x0),i1:kol(x1),j0:wie(z0),j1:wie(z1)};b.n=(b.i1-b.i0)*b.k;b.m=(b.j1-b.j0)*b.k;b.X=i=>SW.x+(b.i0+i/b.k)/NX*SW.w;b.Z=j=>SW.z+(b.j0+j/b.k)/NZ*SW.d;return b};
 const GS=blok(48.8,89.6,45.6,95),gX=GS.X,gZ=GS.Z;
 /* wszystkie gęste kawałki: jaskinia, jezioro, trzy strumyki i laguna; na telefonie strumyki mają oczko pół metra */
-const GSY=[GS,blok(17,48.8,48,93),blok(-12,17,72,117),blok(-81,-55,49.2,109),blok(-105,-65,4,49.2),blok(109,166,72,108)];
+const GSY=[GS,blok(17,48.8,48,93),blok(-12,17,72,117),blok(-81,-55,49.2,109),blok(-105,-65,4,49.2),blok(104.5,166,69,108)];
 /* gdzie zaczyna się i kończy łąka nad jaskinią: linie gęstej siatki */
 const KRAWEDZ=[64.3,82.6].map(x=>gX(Math.round(((x-SW.x)/SW.w*NX-GS.i0)*GS.k)));
 const PLAC=13.2;

@@ -26,7 +26,7 @@ import {winda,naPlatformie} from './port.js';import {stworzKorbe} from './korba.
 import {tykKrasu,szumKrasu,wJaskini,mrokJaskini} from './krasowe.js';
 import {ZYLY,zabrana,odswiezZyly,zylaTu,wszystkieZyly} from './zyly.js';
 import {KRAS,jezD,bagD,strumyk,JEZP,jezP} from './kras.js';
-import {stawTu,mokroD} from './dorzecze.js';import {tykNurtu,szumNurtu} from './nurt.js';
+import {stawTu,mokroD} from './dorzecze.js';import {tykNurtu,szumNurtu} from './nurt.js';import {tykKaskady} from './kaskada.js';
 import {malarz,glebia} from './malarstwo.js';
 import {stworzKolo} from './kieszen.js';import {stworzSlownik} from './slownik.js';
 import {biezace} from './slowa.js';
@@ -808,7 +808,7 @@ function rekami(dt){let p=null,k=ja.k;if(!ja.ap&&!otwarte())if(ja.drab){const c=
 function wspolne(t,dt){
   if(!ja.jask){const l=[];if(gram&&naMoscie(ja.x,ja.z)&&!(ja.sk>0))l.push({x:ja.x,z:ja.z,krok:ja.krok,v:Math.hypot(ja.vx,ja.vz)});for(const g of [npc,osoby])for(const i in g){const q=g[i];if(q.jest&&naMoscie(q.x,q.z))l.push({x:q.x,z:q.z,krok:q.krok,v:2.2})}tykMostu(dt,l,wiatr.moc)}
   {if(!windaRaz){windaRaz=1;korba.ustaw()}const v=korba.tyk(dt);wozy.tyk(dt);if(v>.02&&!ja.jask&&gram&&czas.value>skrzypOd){const d=Math.hypot(ja.x-winda.podl.x,ja.y-winda.y,ja.z-winda.podl.z);skrzypOd=czas.value+.30+Math.random()*.5;if(d<26)DZ.skrzyp(X.gl(26,2,d)*Math.min(1,.4+v))}}
-  if(!ja.jask&&gram)wieza.jelenie(tykJeleni(S.h,dt,uCzego(),czas.value));tykOdpryskow(dt);if(!ja.jask){tykNurtu(czas.value);tykKrasu(czas.value,poraTeraz?mix(1,.16,poraTeraz.noc):1,rend.domElement.height*.9)}
+  if(!ja.jask&&gram)wieza.jelenie(tykJeleni(S.h,dt,uCzego(),czas.value));tykOdpryskow(dt);if(!ja.jask){const j=poraTeraz?mix(1,.16,poraTeraz.noc):1,w=rend.domElement.height*.9;tykNurtu(czas.value);tykKrasu(czas.value,j,w);tykKaskady(j,w)}
   tykWiatru(czas.value,dt,{wn:!!wewn(),jask:ja.jask||gram&&wJaskini(ja.x,ja.z,ja.y),film:!gram,noc:poraTeraz?.noc||0});
   historie.tyk(dt,czas.value,{wn:wewn(),film:!gram});tykPisma(dt);ptaki(czas.value);W.SMIGLA.rotation.z=czas.value*.35;for(const g of W.lodzie){g.position.y=X.MORZE+Math.sin(czas.value*.8+g.userData.f)*.10;g.rotation.z=Math.sin(czas.value*.6+g.userData.f)*.045}X.niebo.position.copy(kam.position);X.srodekU.value.set(kam.position.x,kam.position.z);
   const z=ja.wn>.5?16:34,kr=z*2/X.sm*4,prz=ja.wn>.5?0:19,fx=Math.round((kam.position.x+Math.sin(kotwK)*prz)/kr)*kr,fz=Math.round((kam.position.z+Math.cos(kotwK)*prz)/kr)*kr,c=X.slonce.shadow.camera,y=gram?ja.y:6;X.slonce.target.position.set(fx,y,fz);X.slonce.position.set(fx,y,fz).addScaledVector(slonceU.value,130);if(c.right!==z){c.left=c.bottom=-z;c.right=c.top=z;c.near=10;c.far=260;c.updateProjectionMatrix()}X.slonce.castShadow=!ja.jask;
