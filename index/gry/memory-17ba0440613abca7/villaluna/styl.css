@@ -29,3 +29,5 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;min-height:44px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .papier .maly{font-size:.95rem;margin:.4em 0}.papier .gzik{border:0;border-radius:5px;padding:6px 14px;background:#d9c79f;font-weight:700}.litery{letter-spacing:.12em;font:700 1.6rem/1 var(--reka)}
 #dotykowe.schowane{visibility:hidden}
+#kursor.lapka{width:44px;height:44px;background-size:44px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
