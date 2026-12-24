@@ -64,3 +64,6 @@ html.bezKursora,html.bezKursora *{cursor:none!important}#celik{position:fixed;le
 #powieki i{position:absolute;left:-30%;width:160%;height:75vh;background:#0a0c18}
 #powieki i:first-child{bottom:100%;border-radius:0 0 50% 50%/0 0 34% 34%;transform:translateY(calc(var(--u)*72vh));box-shadow:0 0 6vh 5vh #0a0c18}
 #powieki i:last-child{top:100%;border-radius:50% 50% 0 0/34% 34% 0 0;transform:translateY(calc(var(--u)*-72vh));box-shadow:0 0 6vh 5vh #0a0c18}
+
+/* lornetka: dwa kręgi, reszta w cieniu; każde kliknięcie albo krok ją odkłada */
+#lornetka{position:fixed;inset:0;pointer-events:none;animation:dooka .18s ease-out backwards}#lornetka[hidden]{display:none}#lornetka svg{display:block}
