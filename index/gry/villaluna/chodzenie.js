@@ -4,7 +4,7 @@ import * as X from './silnik.js';
 import * as W from './swiat.js';
 const X0=-196,Z0=-98,SZ=432,WY=334,N=SZ*WY,ix=(x,z)=>Math.round(x-X0)+Math.round(z-Z0)*SZ,srX=i=>X0+i%SZ,srZ=i=>Z0+(i/SZ|0);
 const stan=new Int8Array(N),wys=new Float32Array(N),kosz=new Float32Array(N),g=new Float32Array(N),skad=new Int32Array(N),czas=new Int32Array(N),zam=new Int32Array(N);let bieg=0,kubly=null;
-const naMoscie=(x,z)=>Math.abs(z-X.MOST.z)<=1&&x>X.MOST.a-1.4&&x<X.MOST.b+1.4,naPomoscie=(x,z)=>Math.abs(x-73)<1.05&&z<-61.5&&z>-85;
+const naMoscie=(x,z)=>Math.abs(z-X.MOST.z)<=1&&x>X.MOST.a-1.4&&x<X.MOST.b+1.4,naPomoscie=(x,z)=>Math.abs(x-73)<1.05&&z<-61.5&&z>-85.3||x>73&&x<77.2&&z<-79.4&&z>-85.3;
 const wysokosc=(x,z)=>naMoscie(x,z)?W.grunt(x,z,X.MOST.y+1):naPomoscie(x,z)?W.grunt(x,z,X.MORZE+2):W.ziemia(x,z);
 function przygotuj(){kubly=new Map();for(const p of X.przeszkody){if(p.zywy||!p.r)continue;const r=p.r+.34;for(let a=Math.floor((p.x-r)/8);a<=Math.floor((p.x+r)/8);a++)for(let b=Math.floor((p.z-r)/8);b<=Math.floor((p.z+r)/8);b++){const k=a+','+b;(kubly.get(k)||kubly.set(k,[]).get(k)).push([p.x,p.z,r])}}}
 function wolne(i){ // 1 – można stanąć, 2 – nie
@@ -14,9 +14,17 @@ function wolne(i){ // 1 – można stanąć, 2 – nie
   if(ok&&!most)for(const s of W.sciany){const u=s.x2-s.x1,v=s.z2-s.z1,t=X.kl(((x-s.x1)*u+(z-s.z1)*v)/(u*u+v*v)),r=s.r+.52;if((x-s.x1-u*t)**2+(z-s.z1-v*t)**2<r*r){ok=false;break}}
   kosz[i]=most||Math.hypot(x,z)<X.PLAC+1?1:X.odDrogi(x,z)<2.2||X.odLinii(x,z,X.ZEJSCIE)[0]<2.4?1:1.75;stan[i]=ok?1:2;return ok}
 const NACH=1.0,przejscie=(a,b,d)=>wolne(b)&&Math.abs(wys[a]-wys[b])<=NACH*d;
-function najblizsze(x,z){const o=ix(x,z);if(o>=0&&o<N&&wolne(o))return o;for(let r=1;r<7;r++){let naj=99,k=-1;for(let a=-r;a<=r;a++)for(let b=-r;b<=r;b++){if(Math.max(Math.abs(a),Math.abs(b))!==r)continue;const i=o+a+b*SZ;if(i<0||i>=N||!wolne(i))continue;const d=Math.hypot(srX(i)-x,srZ(i)-z);if(d<naj){naj=d;k=i}}if(k>=0)return k}return -1}
+/* zakątek: kilka wolnych pól za stołem albo między płotem a ścianą, z których nie ma wyjścia; droga się tam nie zaczyna ani nie kończy */
+const kat=new Int8Array(N);
+function zakatek(o){if(kat[o])return kat[o]===2;const l=[o],b=new Set(l);for(let n=0;n<l.length&&l.length<90;n++){const a=l[n];for(const d of [1,-1,SZ,-SZ]){const i=a+d;if(i<0||i>=N||b.has(i)||!przejscie(a,i,1))continue;b.add(i);l.push(i)}}const w=l.length<90;if(w)for(const i of l)kat[i]=2;else kat[o]=1;return w}
+/* czy ostatnie dwa kroki do celu nie prowadzą przez stół, beczkę albo ścianę */
+const odc=(x,z,a,b,c,d)=>{const u=c-a,v=d-b,t=X.kl(((x-a)*u+(z-b)*v)/(u*u+v*v||1));return Math.hypot(x-a-u*t,z-b-v*t)};
+function czysto(a,b,x,z){for(const [p,q,r] of kubly.get(Math.floor(x/8)+','+Math.floor(z/8))||[])if(Math.hypot(p-x,q-z)>r-.28&&odc(p,q,a,b,x,z)<r-.24)return false;
+  for(const s of W.sciany){const f=(p,q)=>(s.x2-s.x1)*(q-s.z1)-(s.z2-s.z1)*(p-s.x1),h=(p,q)=>(x-a)*(q-b)-(z-b)*(p-a);if(f(a,b)*f(x,z)<0&&h(s.x1,s.z1)*h(s.x2,s.z2)<0)return false}return true}
+function najblizsze(x,z){const o=ix(x,z);if(o>=0&&o<N&&wolne(o)&&!zakatek(o))return o;let naj=99,k=-1;for(let r=1;r<7&&naj>r;r++)for(let a=-r;a<=r;a++)for(let b=-r;b<=r;b++){if(Math.max(Math.abs(a),Math.abs(b))!==r)continue;const i=o+a+b*SZ;if(i<0||i>=N||!wolne(i))continue;const d=Math.hypot(srX(i)-x,srZ(i)-z);if(d>=naj||zakatek(i))continue;const e=d+(czysto(srX(i),srZ(i),x,z)?0:3);if(e<naj){naj=e;k=i}}return k}
 /* po linii prostej: czy każdy metr jest wolny i niezbyt stromy */
 function prosto(x1,z1,x2,z2){const n=Math.ceil(Math.hypot(x2-x1,z2-z1)/.5);let p=ix(x1,z1);if(!wolne(p))return false;for(let i=1;i<=n;i++){const q=ix(x1+(x2-x1)*i/n,z1+(z2-z1)*i/n);if(q!==p&&!przejscie(p,q,1))return false;p=q}return true}
+export const drogaCzysta=(a,b,x,z)=>czysto(a,b,x,z);
 export function trasa(x1,z1,x2,z2){
   if(!kubly)przygotuj();const s=najblizsze(x1,z1),c=najblizsze(x2,z2);if(s<0||c<0)return null;if(prosto(x1,z1,x2,z2))return[{x:x2,z:z2}];
   bieg++;const kop=[s],f=new Map(),cx=c%SZ,cz=c/SZ|0,hh=i=>Math.hypot(i%SZ-cx,(i/SZ|0)-cz);g[s]=0;czas[s]=bieg;skad[s]=-1;f.set(s,hh(s));let n=0;
@@ -26,7 +34,7 @@ export function trasa(x1,z1,x2,z2){
   if(zam[c]!==bieg)return null;const l=[];for(let i=c;i>=0;i=skad[i])l.unshift({x:srX(i),z:srZ(i),d:kosz[i]===1});l[0]={x:x1,z:z1};
   /* zakręty prostują się, ale droga bita zostaje drogą: skróty najwyżej 12 m */
   const w=[];for(let i=0;i<l.length-1;){let j=Math.min(l.length-1,i+(l[i].d?7:14));while(j>i+1&&!prosto(l[i].x,l[i].z,l[j].x,l[j].z))j--;w.push(l[j]);i=j}/* cel bywa tuż przy ścianie (czyjś próg), więc ostatni krok jest zawsze prosty */
-  const o=w.at(-1),od=o?Math.hypot(o.x-x2,o.z-z2):0;if(o&&od<1.6){if(prosto(o.x,o.z,x2,z2))w[w.length-1]={x:x2,z:z2};else w.push({x:x2,z:z2})}return w}
+  const o=w.at(-1),od=o?Math.hypot(o.x-x2,o.z-z2):0;if(o&&od<3.2){if(prosto(o.x,o.z,x2,z2))w[w.length-1]={x:x2,z:z2};else w.push({x:x2,z:z2})}if(!w.length)w.push({x:x2,z:z2});return w}
 const obr=(k,c,t)=>k+Math.atan2(Math.sin(c-k),Math.cos(c-k))*t;
 /* każ postaci dokądś iść; k – w którą stronę ma potem patrzeć; srodkiem – gotowe punkty na początek trasy (np. drzwi domu) */
 export function kaz(q,x,z,k,o={}){if(q.dokad&&Math.hypot(q.dokad.x-x,q.dokad.z-z)<.3){q.dokad.k=k;return}q.za=null;if(Math.hypot(q.x-x,q.z-z)<.35){q.dokad=null;q.tr=null;q.k0=k;return}
@@ -41,9 +49,9 @@ export function krok(q,dt,ludzie,npc,przepros){
   const n=Math.atan2(a,b);let v=q.v;
   // ktoś stoi na drodze: najpierw przystanąć, potem obejść
   let kto=null;for(const o of ludzie){const u=o.x-q.x,w=o.z-q.z,l=Math.hypot(u,w);if(l<1.25&&Math.abs((o.y??q.y)-q.y)<1.6&&(u*a+w*b)/(l*d+.001)>.45)kto=o}
-  if(!kto)for(const i in npc){const o=npc[i];if(o===q||!o.jest)continue;const u=o.x-q.x,w=o.z-q.z,l=Math.hypot(u,w);if(l<.95&&(u*a+w*b)/(l*d+.001)>.5&&!(o.tr&&i<q.id)){kto=o;break}}
-  if(kto){q.czeka=(q.czeka||0)+dt;v=0;if(q.czeka>.8){q.czeka=0;if(ludzie.includes(kto)&&przepros)przepros(q);for(const s of [1,-1,1.8,-1.8]){const x=q.x+Math.cos(n)*s*1.15+Math.sin(n)*.8,z=q.z-Math.sin(n)*s*1.15+Math.cos(n)*.8;if(wolne(ix(x,z))||q.wDomu){q.tr.unshift({x,z});if(q.tr.length>2&&Math.hypot(q.tr[1].x-q.x,q.tr[1].z-q.z)<2)q.tr.splice(1,1);break}}}}
-  else q.czeka=Math.max(0,(q.czeka||0)-dt);
+  q.cisk=Math.max(0,(q.cisk||0)-dt);if(!kto&&!q.cisk)for(const i in npc){const o=npc[i];if(o===q||!o.jest)continue;const u=o.x-q.x,w=o.z-q.z,l=Math.hypot(u,w);if(l<.95&&(u*a+w*b)/(l*d+.001)>.5&&!(o.tr&&i<q.id)){kto=o;break}}
+  if(kto){q.czeka=(q.czeka||0)+dt;v=0;if(q.czeka>.8){q.czeka=0;if(ludzie.includes(kto)&&przepros)przepros(q);/* w wąskim przejściu mieszkańcy po chwili przeciskają się obok siebie */else if(!ludzie.includes(kto)&&(q.proby=(q.proby||0)+1)>2){q.proby=0;q.cisk=2.2}for(const s of [1,-1,1.8,-1.8]){const x=q.x+Math.cos(n)*s*1.15+Math.sin(n)*.8,z=q.z-Math.sin(n)*s*1.15+Math.cos(n)*.8;if(wolne(ix(x,z))||q.wDomu){q.tr.unshift({x,z});if(q.tr.length>2&&Math.hypot(q.tr[1].x-q.x,q.tr[1].z-q.z)<2)q.tr.splice(1,1);break}}}}
+  else{q.czeka=Math.max(0,(q.czeka||0)-dt);if(!q.czeka)q.proby=0}
   q.k=obr(q.k,n,1-Math.exp(-dt*7));const zw=Math.max(.15,Math.cos(Math.atan2(Math.sin(n-q.k),Math.cos(n-q.k)))),s=Math.min(d,v*zw*dt);q.x+=a/d*s;q.z+=b/d*s;const y=W.grunt(q.x,q.z,Math.max(q.y,wDomu(q)?q.y:wysokosc(q.x,q.z)));q.y=X.mix(q.y,y,1-Math.exp(-dt*12));q.krok+=s*2.1*1.3/q.h;
   q.ide=X.mix(q.ide||0,v?Math.min(1,.55+v*.12):0,1-Math.exp(-dt*8));return q.ide}
 const wDomu=q=>q.wDomu;
