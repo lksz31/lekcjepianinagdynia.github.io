@@ -31,6 +31,20 @@ export const LUDZIE={
  luz:{a:'luz',h:1.3,i:'Maga Luz',pl:'sprzedaje świece',mowi:['Una palabra olvidada no desaparece. Se esconde.','Zapomniane słowo nie znika. Chowa się.'],odp:[[['¿Dónde se esconde?','Gdzie się chowa?'],['En una foto, en una canción… o en una campana.','W zdjęciu, w piosence… albo w dzwonie.']],[['¿Recuerdas algo?','Pamiętasz coś?'],['Todo. Por eso duermo mal.','Wszystko. Dlatego źle sypiam.']],[['Dame tres kilos de martes.','Poproszę trzy kilo wtorku.'],null]]},
  ladron:{a:'zorro',h:1.35,i:'El Zorro',pl:'podejrzany o kradzież słów',mowi:['Todos dicen que robé las palabras. ¿Tú también?','Wszyscy mówią, że ukradłem słowa. Ty też?'],odp:[[['No. Necesito pruebas.','Nie. Potrzebuję dowodów.'],['Por fin alguien con cabeza.','Nareszcie ktoś z głową.']],[['¿Por qué estás siempre en la torre?','Czemu zawsze jesteś przy wieży?'],['Porque la cuerda no está rota. Mírala bien.','Bo lina nie jest zerwana. Przyjrzyj się.']],[['La luna me debe un calcetín.','Księżyc wisi mi skarpetkę.'],null]]},
  kram:{a:'krolik',h:1.05,i:'Lola',pl:'prowadzi targ',mowi:['¡Fresco, fresco! ¿Compras o vendes?','Świeże, świeże! Kupujesz czy sprzedajesz?']}};
+/* co mieszkańcy mówią sami z siebie, kiedy ktoś przechodzi obok */
+export const ZACZEPKI={
+ rosa:[['¡Hola, cariño! ¿Tienes hambre?','Cześć, kochanie! Masz apetyt?'],['Las rosas huelen mejor por la mañana.','Róże pachną najładniej rano.'],['Ven, siéntate un poco.','Chodź, usiądź na chwilę.']],
+ paco:[['¡Pan caliente, recién hecho!','Ciepły chleb, prosto z pieca!'],['¿Ya has desayunado?','Śniadanie już było?'],['Qué bien huele, ¿verdad?','Ładnie pachnie, prawda?']],
+ maria:[['Las vacas te saludan.','Krowy Cię pozdrawiają.'],['Hoy la tierra está seca.','Ziemia jest dziś sucha.'],['¿Quieres un vaso de leche?','Chcesz szklankę mleka?']],
+ ines:[['Hoy tampoco hay cartas para ti.','Dziś też nie ma listów do Ciebie.'],['¡Cuidado, tengo mucha prisa!','Uwaga, bardzo się spieszę!'],['¿Tienes una foto nueva?','Masz nowe zdjęcie?']],
+ luis:[['Hoy la clase es en la calle.','Dziś lekcja jest na ulicy.'],['¿Cuántas palabras sabes ya?','Ile słów już znasz?'],['Despacio se aprende mejor.','Powoli uczy się lepiej.']],
+ pedro:[['Esa puerta cruje. Mañana la arreglo.','Te drzwi skrzypią. Jutro je naprawię.'],['La madera también habla, ¿sabes?','Drewno też mówi, wiesz?'],['¿Cómo va tu casa?','Jak tam Twój dom?']],
+ mar:[['Huele a lluvia.','Pachnie deszczem.'],['Hoy el mar no dice nada.','Morze dziś nic nie mówi.'],['Buen día para pescar.','Dobry dzień na ryby.']],
+ duende:[['¡Buenos días, buenos días!','Dzień dobry, dzień dobry!'],['¿Oyes a alguien cantar?','Słyszysz, że ktoś śpiewa?'],['Yo no he dicho nada. Nada.','Nic nie mówiłem. Nic.']],
+ luz:[['Te esperaba un poco antes.','Myślałam, że zjawisz się trochę wcześniej.'],['Esta noche habrá viento.','Dziś w nocy będzie wiało.'],['¿Tú también duermes mal?','Też źle sypiasz?']],
+ ladron:[['Shh. Yo no estoy aquí.','Ćśś. Mnie tu nie ma.'],['Cuenta los pasos, no las palabras.','Licz kroki, nie słowa.'],['Todos miran mi cola.','Wszyscy patrzą na mój ogon.']],
+ kram:[['¡Naranjas dulces, muy dulces!','Słodkie pomarańcze, bardzo słodkie!'],['Hoy tengo buenos precios.','Dziś mam dobre ceny.'],['¿Buscas algo?','Szukasz czegoś?']],
+ przepraszam:[['Perdón.','Przepraszam.'],['Con permiso.','Przepraszam, przejdę obok.'],['Uy, perdona.','Oj, wybacz.']]};
 /* kto daje jakie narzędzie: trzeba powtórzyć jego nazwę */
 export const DARY={pedro:[['hacha',['Sin herramientas no hay casa. Toma el hacha.','Bez narzędzi nie ma domu. Weź siekierę.']],['pico',['Y para la cueva, el pico.','A do jaskini kilof.']]],maria:[['azada',['El campo está vacío. Aquí tienes la azada y unas semillas.','Pole stoi puste. Masz motykę i trochę nasion.']],['regadera',['Las plantas tienen sed. Toma la regadera.','Rośliny chcą pić. Weź konewkę.']]],mar:[['cana',['¿Sabes pescar? Toma la caña.','Umiesz łowić? Weź wędkę.']]]};
 /* obiad u cioci: wstęp; {i} – imię gospodarza, {j} – drugiej osoby */
