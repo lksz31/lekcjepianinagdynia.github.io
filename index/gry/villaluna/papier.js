@@ -13,7 +13,7 @@ const STYLE={
  film:{tlo:null,txt:'#ffffff',es:'#fff8e2',h:'#ffcf7a',guz:'#1c140eb0',waz:'#8a4a1ce0',kr:'#ffffff',srodek:1,film:1},
  foto:{tlo:'#fdfcf8',txt:'#2b2a33',es:'#1c4f9c',h:'#a43a22',guz:'#e6d6ae',waz:'#efb236',kr:'#ffffff',srodek:1}};
 export class Karta{
-  constructor(sekcja,styl,W,maxH,o={}){Object.assign(this,{s:sekcja,st:STYLE[styl],W,maxH,o,prz:0,pola:[],slowa:[],nadS:'',brudna:true,wys:0});this.c=document.createElement('canvas');this.c.width=W;this.c.height=64;this.g=this.c.getContext('2d');this.t=new THREE.CanvasTexture(this.c);this.t.colorSpace=THREE.SRGBColorSpace;
+  constructor(sekcja,styl,W,maxH,o={}){Object.assign(this,{s:sekcja,st:STYLE[styl],W,maxH,o,prz:0,pola:[],slowa:[],nadS:'',brudna:true,wys:0});this.c=document.createElement('canvas');this.c.width=W*(o.gest||1);this.c.height=64;this.g=this.c.getContext('2d');this.t=new THREE.CanvasTexture(this.c);this.t.colorSpace=THREE.SRGBColorSpace;
     this.m=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:this.t,transparent:true,depthTest:false,depthWrite:false,fog:false}));this.m.renderOrder=o.rzad||20;this.m.frustumCulled=false;this.m.visible=false;
     const br=()=>{this.brudna=true};new MutationObserver(l=>{if(l.some(x=>x.type==='childList'&&x.target===sekcja))this.prz=0;br()}).observe(sekcja,{childList:true,subtree:true,characterData:true,attributes:true});for(const z of ['input','focusin','focusout'])sekcja.addEventListener(z,br);if(document.fonts)document.fonts.ready.then(br)}
   /* rysuje się tylko po zmianie treści */
@@ -48,7 +48,7 @@ export class Karta{
     };
     for(const c of this.s.children)blok(c,mg,this.W-2*mg);
     const cal=y+mg*.8,H=Math.min(this.maxH,Math.max(this.o.minH||0,Math.ceil(cal))),og=0;this.cal=cal;this.prz=Math.max(0,Math.min(this.prz,cal-H));
-    if(this.c.height!==H+og){this.c.height=H+og;this.t.dispose()}g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,this.W,H+og);
+    const gs=this.o.gest||1;if(this.c.height!==Math.round((H+og)*gs)){this.c.height=Math.round((H+og)*gs);this.t.dispose()}g.setTransform(gs,0,0,gs,0,0);g.clearRect(0,0,this.W,H+og);
     if(S.tlo){g.fillStyle=S.rama?S.kr:S.tlo;g.beginPath();g.roundRect(0,0,this.W,H,S.okr||6);g.fill();if(S.okr){g.strokeStyle=S.kr;g.lineWidth=3;g.beginPath();g.roundRect(2,2,this.W-4,H-4,S.okr);g.stroke()}if(S.rama){g.fillStyle=S.tlo;g.fillRect(S.rama,S.rama,this.W-2*S.rama,H-2*S.rama)}if(S.linie){g.fillStyle='#8fb0d030';for(let i=70;i<H;i+=38)g.fillRect(0,i,this.W,2);g.fillStyle='#c8504030';g.fillRect(mg*.62,0,3,H)}}
     if(S.film){const q=g.createLinearGradient(0,0,0,H);q.addColorStop(0,'#120b0600');q.addColorStop(.22,'#120b0670');q.addColorStop(1,'#120b06a8');g.fillStyle=q;g.fillRect(0,0,this.W,H);g.globalCompositeOperation='destination-out';for(const [a,b] of [[0,this.W*.14],[this.W,this.W*.86]]){const p=g.createLinearGradient(a,0,b,0);p.addColorStop(0,'#000f');p.addColorStop(1,'#0000');g.fillStyle=p;g.fillRect(Math.min(a,b),0,this.W*.14,H)}g.globalCompositeOperation='source-over'}
     g.save();g.beginPath();const r=S.rama||0;g.rect(r,r,this.W-2*r,H-2*r);g.clip();g.translate(0,-this.prz);for(const [a,b,f] of kom)if(b>this.prz&&a<this.prz+H)f();g.restore();
@@ -56,7 +56,7 @@ export class Karta{
     this.pola=pola;this.slowa=slowa;this.H=H;this.wys=(H+og)/this.W;this.t.needsUpdate=true;
   }
   /* co leży pod promieniem: {b: przycisk, s: słowo, u, v}, a gdy promień mija kartkę, null */
-  traf(prom){if(!this.m.visible)return null;const r=prom.intersectObject(this.m,false)[0];if(!r)return null;const x=r.uv.x*this.W,y=(1-r.uv.y)*this.c.height+this.prz,w=(l,z=0)=>l.filter(p=>x>=p.x-z&&x<=p.x+p.w+z&&y>=p.y-z&&y<=p.y+p.h+z).sort((a,b)=>Math.hypot(x-a.x-a.w/2,y-a.y-a.h/2)-Math.hypot(x-b.x-b.w/2,y-b.y-b.h/2))[0]||null,b=w(this.pola);return{b:b?b.b:null,s:w(this.slowa)||(b?null:w(this.slowa,8))}}
+  traf(prom){if(!this.m.visible)return null;const r=prom.intersectObject(this.m,false)[0];if(!r)return null;const x=r.uv.x*this.W,y=(1-r.uv.y)*this.wys*this.W+this.prz,w=(l,z=0)=>l.filter(p=>x>=p.x-z&&x<=p.x+p.w+z&&y>=p.y-z&&y<=p.y+p.h+z).sort((a,b)=>Math.hypot(x-a.x-a.w/2,y-a.y-a.h/2)-Math.hypot(x-b.x-b.w/2,y-b.y-b.h/2))[0]||null,b=w(this.pola);return{b:b?b.b:null,s:w(this.slowa)||(b?null:w(this.slowa,8))}}
   /* podkreślenie słowa pod wskaźnikiem */
   nad(s){const k=s?s.x.toFixed()+'/'+s.y.toFixed():'';if(k!==this.nadS){this.nadS=k;this.brudna=true}}
   /* które słowo właśnie czyta lektor: [od, do] w znakach albo null */

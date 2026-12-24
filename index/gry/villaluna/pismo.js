@@ -2,31 +2,42 @@
    której tamtej nocy tu nie było, i tylko wtedy, gdy napis zgadza się z tym, co stoi przed oczami. Nikt o tym nie mówi: to widać. */
 import {THREE,V,rng,scena} from './silnik.js';
 export const REKA='Caveat,"Segoe Print","Bradley Hand",cursive',SZYLD='Georgia,"Times New Roman",serif';
-const zywe=new Set(),{min,max,sin}=Math,kl=(x,a=0,b=1)=>min(b,max(a,x));
-/* tlo(g,W,H) maluje pustą powierzchnię; kol – farba; reka – pismo osoby grającej */
+const zywe=new Set(),{min,max}=Math,kl=(x,a=0,b=1)=>min(b,max(a,x)),gl=(a,b,x)=>{x=kl((x-a)/(b-a));return x*x*(3-2*x)};
+/* litery/<kod>.webp: każda litera ma własną, wcześniej wygenerowaną animację tuszu na mokrym papierze – mięknie, jaśnieje,
+   puszcza strużki i wsiąka do zera. 24 klatki po 6 w rzędzie; komórka 1,5 × 2,15 wysokości pisma, linia pisma na 0,98. Częste litery mają dwie odmiany. */
+const DWIE='aeosrnildtcu',KL=24,KOL=6,SZ=1.5,WY=2.15,BAZA=.98,LIT=new Map(),plik=(z,b)=>z.codePointAt(0).toString(16)+(b?'b':'');
+const obraz=(z,b)=>{const a=LIT.get(plik(z,b));if(a?.ok)return a;const c=b&&LIT.get(plik(z));return c?.ok?c:null};
+export function wczytajLitery(napis){const l=[];for(const z of new Set(napis.replace(/\s/g,'')))for(const b of DWIE.includes(z)?[0,1]:[0]){const k=plik(z,b);let i=LIT.get(k);if(!i){i=new Image();LIT.set(k,i);i.src=new URL(`litery/${k}.webp`,import.meta.url);i.gotowe=i.decode().then(()=>{i.ok=true},()=>{})}l.push(i.gotowe)}return Promise.all(l)}
+/* tlo(g,W,H) maluje pustą powierzchnię; kol – farba; reka – pismo odręczne; trwaly – ten napis się nie rozpływa */
 export class Pismo{
   constructor(c,t,tlo,o={}){Object.assign(this,{c,t,tlo,o,napis:'',stan:'puste',cz:0,dl:0,czeka:null});this.z=document.createElement('canvas');this.z.width=c.width;this.z.height=c.height;this.maluj()}
-  /* litery na osobnym płótnie, żeby mogły się z niego osunąć */
-  wzor(napis,s){const g=this.z.getContext('2d'),W=this.z.width,H=this.z.height,w=napis.split('\n'),mg=this.o.mg??W*.06;g.clearRect(0,0,W,H);if(!napis)return;g.fillStyle=s.kol||this.o.kol||'#1c4f9c';g.textAlign='center';g.textBaseline='middle';const f=s.reka?q=>`700 ${q}px ${REKA}`:q=>`italic 700 ${q}px ${this.o.font||SZYLD}`;
-    let px=s.px||this.o.px||H/w.length*(s.reka?.80:.62);do{g.font=f(px);px*=.95}while(max(...w.map(x=>g.measureText(x).width))>W-2*mg&&px>9);const wys=px*(s.reka?1.0:1.2);w.forEach((x,i)=>g.fillText(x,W/2,H/2+(i-(w.length-1)/2)*wys+px*.05))}
-  ustaw(napis,s={}){if(this.stan==='jest'&&this.napis===napis&&this.klucz===JSON.stringify(s))return;this.klucz=JSON.stringify(s);this.napis=napis;this.s=s;this.wzor(napis,s);this.stan=napis?'jest':'puste';this.sciek=null;zywe.delete(this);this.maluj()}
-  /* litera po literze; potem f albo spłynięcie */
-  pisz(napis,s={},f){this.klucz=JSON.stringify(s);this.napis=napis;this.s=s;this.wzor(napis,s);this.stan='pisze';this.sciek=null;this.cz=0;this.dl=s.czas||.5+napis.length*.13;this.po=f;zywe.add(this)}
-  splyn(f){if(!this.napis)return f&&f();this.sciek=null;this.stan='splywa';this.cz=0;this.dl=this.s?.wolno||4.2;this.po=f;this.kapie=0;zywe.add(this)}
-  /* strużki zaczynają się tam, gdzie farba jest najniżej w swojej kolumnie */
-  strugi(){const W=this.z.width,H=this.z.height,d=this.z.getContext('2d').getImageData(0,0,W,H).data,r=rng(this.napis.length*31+7),l=[];const wiele=this.napis.includes('\n'),gr=this.o.gr||1;for(let x=0;x<W;x+=2){let pod=0;for(let j=H-1;j>=0;j-=2){const jest=d[(j*W+x)*4+3]>130;if(jest&&!pod){l.push([x,j]);if(!wiele)break}pod=jest}}
-    const n=min(l.length,Math.round((8+l.length/9)*(wiele?.8:1))),w=[];for(let i=0;i<n;i++){const [x,y]=l[r()*l.length|0];if(w.some(q=>Math.abs(q.x-x)<W*.008))continue;w.push({x:x+r()*2,y,od:r()*.30,v:.55+r()*.75,g:H*(.012+r()*.022)*gr})}
-    this.kol=[];for(let x=0;x<W;x+=4)this.kol.push([.55+r()*.45,r()*6.28]);return w}
+  /* układ: każda litera osobno, żeby każda mogła się potem rozpłynąć po swojemu */
+  uklad(napis,s){const g=this.z.getContext('2d'),W=this.z.width,H=this.z.height,w=napis.split('\n'),mg=this.o.mg??W*.06,l=this.lit=[];if(!napis)return l;
+    const f=this.kroj=s.reka?q=>`700 ${q}px ${REKA}`:q=>`italic 700 ${q}px ${this.o.font||SZYLD}`;let px=s.px||this.o.px||H/w.length*(s.reka?.80:.62);do{g.font=f(px);px*=.95}while(max(...w.map(x=>g.measureText(x).width))>W-2*mg&&px>9);g.font=f(px);
+    const wys=px*(s.reka?1.0:1.2);g.textBaseline='middle';const m=g.measureText('H').actualBoundingBoxAscent;g.textBaseline='alphabetic';const d=g.measureText('H').actualBoundingBoxAscent-m;this.px=px;
+    w.forEach((x,i)=>{const cala=g.measureText(x).width,y=H/2+(i-(w.length-1)/2)*wys+px*.05+d;let j=0;for(const z of x){j+=z.length;if(z===' ')continue;const a=g.measureText(z).width;l.push({z,x:W/2-cala/2+g.measureText(x.slice(0,j)).width-a/2,y})}});return l}
+  wzor(napis,s){const g=this.z.getContext('2d');g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.clearRect(0,0,this.z.width,this.z.height);if(!this.uklad(napis,s).length)return;g.font=this.kroj(this.px);g.textAlign='center';g.textBaseline='alphabetic';g.fillStyle=s.kol||this.o.kol||'#1c4f9c';for(const q of this.lit)g.fillText(q.z,q.x,q.y);if(s.reka&&!this.o.trwaly)wczytajLitery(napis)}
+  ustaw(napis,s={}){if(this.stan==='jest'&&this.napis===napis&&this.klucz===JSON.stringify(s))return;this.klucz=JSON.stringify(s);this.napis=napis;this.s=s;this.wzor(napis,s);this.stan=napis?'jest':'puste';zywe.delete(this);this.maluj()}
+  /* litera po literze; potem f albo rozpłynięcie */
+  pisz(napis,s={},f){this.klucz=JSON.stringify(s);this.napis=napis;this.s=s;this.wzor(napis,s);this.stan='pisze';this.cz=0;this.dl=s.czas||.5+napis.length*.13;this.po=f;zywe.add(this)}
+  splyn(f){if(!this.napis)return f&&f();wczytajLitery(this.napis);this.stan='splywa';this.cz=0;this.ost=-1;this.dl=this.s?.wolno||4.8;this.po=f;this.zmoknij();zywe.add(this)}
+  /* woda rozchodzi się po kartce od kilku miejsc: tam litery rozpływają się najpierw */
+  zmoknij(){const W=this.z.width,H=this.z.height,r=rng(this.napis.length*31+7),n=this.lit.length>30?4:2,pl=[];for(let i=0;i<n;i++)pl.push([r()*W,r()*H]);let mx=1;const b={};
+    for(const q of this.lit){q.d=min(...pl.map(([x,y])=>Math.hypot(q.x-x,q.y-y)));mx=max(mx,q.d);b[q.z]=(b[q.z]||0)+1;q.b=b[q.z]%2===0&&DWIE.includes(q.z)}
+    for(const q of this.lit){q.od=.34*q.d/mx+r()*.07;q.dl=min(1-q.od,.52+r()*.16);q.kap=r()<.45}}
+  rozplyw(p){const g=this.z.getContext('2d'),W=this.z.width,H=this.z.height,px=this.px,w=px*SZ,h=px*WY;g.globalCompositeOperation='source-over';g.clearRect(0,0,W,H);g.globalCompositeOperation='lighter';g.fillStyle='#fff';g.font=this.kroj(px);g.textAlign='center';g.textBaseline='alphabetic';
+    for(const q of this.lit){const f=kl((p-q.od)/q.dl),k=3+f*(KL-4);if(f>=1)continue;const im=this.s?.reka&&obraz(q.z,q.b),ostra=im?1-gl(3,5.6,k):(1-f)**1.5;
+      if(ostra>.004){g.globalAlpha=ostra;g.fillText(q.z,q.x,q.y)}
+      if(im&&ostra<1){const i=k|0,u=k-i,a=im.width/KOL,c=im.height/(KL/KOL),x=q.x-w/2,y=q.y-px*BAZA;for(const [j,v] of [[i,1-u],[min(i+1,KL-1),u]]){g.globalAlpha=v*(1-ostra);if(g.globalAlpha>.004)g.drawImage(im,(j%KOL)*a,(j/KOL|0)*c,a,c,x,y,w,h)}}
+      if(f>.5&&q.kap){q.kap=0;this.o.kap?.(q.x/W)}}
+    g.globalAlpha=1;g.globalCompositeOperation='source-in';g.fillStyle=this.s?.kol||this.o.kol||'#1c4f9c';g.fillRect(0,0,W,H);g.globalCompositeOperation='source-over'}
   maluj(){const g=this.c.getContext('2d'),W=this.c.width,H=this.c.height;g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;this.tlo(g,W,H);if(this.stan==='jest')g.drawImage(this.z,0,0);
     else if(this.stan==='pisze'){const p=kl(this.cz/this.dl),x=W*(.03+p*.95);g.save();g.beginPath();g.moveTo(0,0);g.lineTo(x+H*.10,0);g.lineTo(x-H*.10,H);g.lineTo(0,H);g.clip();g.drawImage(this.z,0,0);g.restore()}
-    else if(this.stan==='splywa'){this.sciek??=this.strugi();const p=kl(this.cz/this.dl),kol=this.s?.kol||this.o.kol||'#1c4f9c';
-      // litery najpierw mokną, potem osuwają się kolumnami i bledną od góry
-      const u=kl((p-.06)/.80),zn=u*u;for(let i=0;i<this.kol.length;i++){const [v,f]=this.kol[i],x=i*4,dy=H*.55*zn*v+sin(f+p*7)*H*.006*u;g.globalAlpha=kl(1-u*1.15*(.75+v*.4))**1.2;if(g.globalAlpha>.01)g.drawImage(this.z,x,0,4,H,x,dy,4,H*(1+zn*.55*v))}
-      for(const s of this.sciek){const q=kl((p-s.od)/(1-s.od));if(q<=0)continue;const dl=(H*1.15-s.y)*kl(q*s.v*1.5)**1.6,al=kl((1-q)*2.2)*.92;g.globalAlpha=al;g.strokeStyle=g.fillStyle=kol;g.lineCap='round';g.lineWidth=s.g*(1-q*.45);g.beginPath();g.moveTo(s.x,s.y);g.lineTo(s.x+sin(s.x+q*3)*s.g*.5,s.y+dl);g.stroke();g.beginPath();g.ellipse(s.x+sin(s.x+q*3)*s.g*.5,s.y+dl,s.g*.95,s.g*1.35,0,0,7);g.fill();if(s.y+dl>H&&!s.kap){s.kap=1;this.o.kap?.(s.x/W)}}
-      // mokry ślad, który też wysycha
-      g.globalAlpha=.09*kl((1-p)*3)*u;g.fillStyle=kol;for(const s of this.sciek)g.fillRect(s.x-s.g,s.y,s.g*2,H-s.y);g.globalAlpha=1}
+    else if(this.stan==='splywa'){this.rozplyw(kl(this.cz/this.dl));g.drawImage(this.z,0,0)}
     this.t.needsUpdate=true}
-  tyk(dt){this.cz+=dt;if(this.cz>=this.dl){const f=this.po;this.po=null;zywe.delete(this);if(this.stan==='pisze'){this.stan='jest';this.maluj()}else{this.stan='puste';this.napis='';this.sciek=null;this.maluj()}f&&f();return}this.maluj()}
+  tyk(dt){this.cz+=dt;if(this.cz>=this.dl){const f=this.po;this.po=null;zywe.delete(this);if(this.stan==='pisze'){this.stan='jest';this.maluj()}else{this.stan='puste';this.napis='';this.maluj()}f&&f();return}
+    // rozpływanie jest powolne: 25 obrazów na sekundę wystarcza i oszczędza telefon
+    if(this.stan==='splywa'&&this.cz-this.ost<.04)return;this.ost=this.cz;this.maluj()}
 }
 /* krople farby spadające z deski i plamki, które po chwili wysychają */
 const N=36,kr=[];let mK=null,mP=null;const O=new THREE.Object3D();

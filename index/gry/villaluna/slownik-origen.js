@@ -1060,6 +1060,7 @@ la cuna|kołyska|łac. cuna
 el pecado|grzech|łac. peccatum
 el remo|wiosło|łac. remus
 la red|sieć|łac. rete
+el voleibol|siatkówka|ang. volleyball: volley „odbicie w locie” + ball „piłka”
 la tormenta|burza|łac. tormenta „męki”
 la niebla|mgła|łac. nebula
 la sirena|syrena|gr. seirēn
