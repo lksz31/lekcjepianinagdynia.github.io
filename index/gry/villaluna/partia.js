@@ -76,7 +76,7 @@ export function stworzLitery(G){
   function ruch(m,id,dot){
     if(!stol)return;const p=palce.get(id);if(p){p.x=m.x;p.y=m.y}if(palce.size>=2){const [a,b]=[...palce.values()],d=hypot(a.x-b.x,a.y-b.y);stol.pochyl((d-szcz)/260);szcz=d;return}
     if(!chw||chw.id!==id){const c=coPod(m,dot);nad=c.t==='rzecz'?c.r:'';stol.nad(nad);if(!dot){G.lapa(c.t==='rzecz'?'palec':c.t?'lapa':'');stol.cel(wyb&&c.t==='pole'&&moja()&&wolne(c.i)?c.i:-1)}return}
-    const a=m.x-chw.x,b=m.y-chw.y;chw.x=m.x;chw.y=m.y;chw.d+=Math.abs(a)+Math.abs(b);if(chw.d<(dot?9:5))return;
+    const a=m.x-chw.x,b=m.y-chw.y;chw.x=m.x;chw.y=m.y;chw.d=Math.max(chw.d,Math.hypot(m.x-chw.x0,m.y-chw.y0));if(chw.d<(dot?9:5))return;
     if(chw.o){if(!chw.rusza){chw.rusza=true;chw.skad={pole:chw.o.pole,wor:chw.o.wor};chw.o.pole=-1;chw.o.wor=false;wyb=null;stol.wyglad(chw.o.k,'nowa');DZ.wez();pokazRzeczy()}nies(m)}
     else if(!stol.czyZwija())stol.patrz(a,b,dot?.0036:.0030)}
   const wolne=i=>i>=0&&!g().pl[i]&&!reka.some(o=>o.pole===i);
