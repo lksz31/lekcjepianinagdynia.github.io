@@ -1,4 +1,4 @@
-/* Zejście do portu: kamienne schody w sześciu biegach przy urwisku, taras widokowy i drewniany dźwig, który na linie wozi platformę
+/* Zejście do portu: prowizoryczne drewniane schody na balach, w sześciu biegach przy urwisku, i dźwig, który na linie wozi platformę
    z desek między krawędzią a plażą. Platformą rządzi gospodarz gry (S.winda: 1 – na górze, 0 – na dole), ruch liczy każdy u siebie. */
 import * as X from './silnik.js';
 import * as W from './swiat.js';
@@ -8,45 +8,58 @@ const {THREE,V,kl,mix,rng,w,macierz,daj,grupa,klocek,walec,decha,scena,cele,lamp
 const {kat,n:NB,st:ST,g:GO,L,sz:SZ,sp:SP,v0:V0,h:HB}=SCH,UK=macierz(63,0,-34,-kat),yB=i=>GO-HB*i,vB=i=>V0+SZ*i;
 /* w układzie urwiska: x = u, z = −v */
 const p3=(u,y,v)=>V(u,y,-v).applyMatrix4(UK);
-const mur=(pts,v,d,kol)=>{const s=new THREE.Shape(pts.map(p=>new THREE.Vector2(...p))),g=new THREE.ExtrudeGeometry(s,{depth:d,bevelEnabled:false}),u=g.attributes.uv,p=g.attributes.position,n=g.attributes.normal;for(let i=0;i<u.count;i++){const a=abs(n.getZ(i))>.5;u.setXY(i,(a?p.getX(i):p.getZ(i))*.5,(abs(n.getY(i))>.7?p.getX(i):p.getY(i))*.5)}daj('mur',g,0,0,-v-d,0,0,0,kol)};
 const sciana=(u1,v1,u2,v2,yy,yr)=>{const a=p3(u1,0,v1),b=p3(u2,0,v2);W.sciany.push({x1:a.x,z1:a.z,x2:b.x,z2:b.z,r:.1,yy,yr})};
 const podl=(u,y,v,a,b,nx=0)=>{const o=W.podloga(u,y,-v,a,b);if(nx)o.nx=nx;return o};
-const K=(r,a=0,s=.18)=>(a?new THREE.Color(a):new THREE.Color(1.75,1.55,1.25)).multiplyScalar(1-s/2+r()*s);
-/* murek z kamienną koroną: od (u1,v1,y1) do (u2,v2,y2) */
-function murek(r,u1,v1,y1,u2,v2,y2,h=.86){
-  const d=Math.hypot(u2-u1,v2-v1),k=Math.atan2(-(-(v2-v1)),u2-u1),s=(y2-y1);w(macierz(u1,0,-v1,Math.atan2(v2-v1,u2-u1)),()=>{
-    const G=(yd,yg,gr,mt,kol)=>{const sh=new THREE.Shape([[0,y1+yd],[d,y2+yd],[d,y2+yg],[0,y1+yg]].map(p=>new THREE.Vector2(...p))),g=new THREE.ExtrudeGeometry(sh,{depth:gr,bevelEnabled:false}),u=g.attributes.uv,p=g.attributes.position;for(let i=0;i<u.count;i++)u.setXY(i,p.getX(i)*.6+p.getZ(i)*.4,p.getY(i)*.6+p.getZ(i)*.3);daj(mt,g,0,0,-gr/2,0,0,0,kol)};
-    G(-.3,h,.24,'tynk',K(r,0xfff4e0,.06));G(h,h+.075,.34,'gladki',K(r,0xd99a6a,.10))});
-}
+/* deski i bale: spłowiałe, każdy kawałek trochę inny */
+const SPLOW=[[.82,.80,.76],[.70,.68,.66],[.92,.86,.76],[.76,.70,.62]],deska=(r,j=.78)=>new THREE.Color(...SPLOW[r()*4|0]).multiplyScalar(j+r()*.4);
+/* okrągły bal między dwoma punktami (układ urwiska), cieńszy ku końcowi */
+function bal(r,a,b,g,kol,mt='drewno',n=8){const A=V(a[0],a[1],-a[2]),B=V(b[0],b[1],-b[2]),d=B.clone().sub(A),l=d.length();if(l<.05)return;const G=new THREE.CylinderGeometry(g*(.82+r()*.08),g,l,n,1);G.rotateY(r()*6);G.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(V(0,1,0),d.normalize()));A.add(B).multiplyScalar(.5);daj(mt,G,A.x,A.y,A.z,0,0,0,kol||deska(r,.62))}
+/* lina owinięta kilka razy wokół węzła: tak trzymają się bale */
+const wiaz=(u,y,v,g)=>{for(let i=0;i<3;i++)daj('lina',new THREE.TorusGeometry(g+.012,.014,5,12).rotateX(PI/2),u,y-.03+i*.03,-v,0,(i-1)*.12,.08*(i-1),0xb99a68)};
+/* ---------- schody: prowizoryczne, z desek położonych na balach, bez podstopnic; widać przez nie skałę ---------- */
 function schody(r){
+  const TL=L+SP,ziem=(u,v)=>W.ziemia(...zUV(u,v)),wPion=(u,v,y,g=.10)=>{const d=ziem(u,v)-.35;bal(r,[u+(r()-.5)*.16,d,v+(r()-.5)*.16],[u,y,v],g*(1+min(.5,(y-d)*.04)));return d};
+  /* poręcz z żerdzi na słupkach i lina niżej */
+  const porecz=(u1,v1,y1,u2,v2,y2,n,ost=1)=>{const P=[];for(let i=0;i<=n;i++){if(i===n&&!ost)continue;const t=i/n,u=mix(u1,u2,t),v=mix(v1,v2,t),y=mix(y1,y2,t),h=.93+r()*.07,k=(r()-.5)*.05;bal(r,[u,y-.24,v],[u+k,y+h,v+k*.6],.036,null,'drewno',6);P.push([u+k,y+h-.05,v+k*.6])}
+    if(!ost)P.push([u2,y2+.92,v2]);for(let i=0;i<P.length-1;i+=2){const a=P[i],b=P[min(P.length-1,i+2)],e=.10,q=(s,t,f)=>s.map((x,j)=>x+(t[j]-x)*f);bal(r,q(a,b,-e*.5),q(a,b,1+e*.5),.032,null,'drewno',6)}
+    lina(P.flatMap((p,i)=>i<P.length-1?[V(p[0],p[1]-.44,-p[2]),V((p[0]+P[i+1][0])/2,(p[1]+P[i+1][1])/2-.52,-(p[2]+P[i+1][2])/2)]:[V(p[0],p[1]-.44,-p[2])]),.014,0xbfa071,5,.09)};
+  const deski=(u1,u2,v1,v2,y,szer=.19)=>{const n=Math.round((v2-v1)/szer),s=(v2-v1)/n;for(let i=0;i<n;i++)daj('drewno',decha(u2-u1+(r()-.5)*.13,.05,s-.018-r()*.02),(u1+u2)/2+(r()-.5)*.05,y-.025+(r()-.5)*.016,-(v1+s*(i+.5)),(r()-.5)*.022,(r()-.5)*.02,(r()-.5)*.006,deska(r))};
   w(UK,()=>{
-    // taras nad schodami i górny spocznik
-    const TV=4.7,TL=L+SP;daj('mur',klocek(2*TL,6.4,V0-TV,.5),0,GO-3.2,-(V0+TV)/2,0,0,0,K(r));podl(0,GO,(V0+TV)/2,2*TL,V0-TV);
-    for(let i=0;i<14;i++)for(let j=0;j<3;j++){const a=2*TL/14,b=(V0-TV)/3;daj('gladki',klocek(a-.025,.05,b-.025,.7),-TL+a*(i+.5),GO+.012+r()*.008,-(TV+b*(j+.5)),0,0,0,K(r,0xdccbaa,.24))}
-    // spoczniki: lewe (parzyste) i prawe (nieparzyste)
-    for(let k=0;k<=NB;k++){const lewo=k%2===0,u=(lewo?-1:1)*(L+SP/2),va=k===0?V0:vB(k-1),vb=k===NB?vB(k):vB(k+1),y=yB(k),d=k>=NB-1?-25.4:yB(k+2)-.5;
-      daj('mur',klocek(SP,y-d-.05,vb-va,.5),u,(y-.05+d)/2,-(va+vb)/2,0,0,0,K(r));podl(u,y,(va+vb)/2,SP,vb-va);
-      for(let i=0;i<3;i++)for(let j=0,m=Math.round((vb-va)/.63);j<m;j++)daj('gladki',klocek(SP/3-.02,.06,(vb-va)/m-.02,.7),u+(i-1)*SP/3,y-.02+r()*.008,-(va+(vb-va)*(j+.5)/m),0,0,0,K(r,0xdccbaa,.24));
-      if(k===NB)continue;const e=(lewo?-1:1)*(L+SP-.12);murek(r,e,va,y,e,vb,y);murek(r,lewo?-TL:L,vb-.12,y,lewo?-L:TL,vb-.12,y);sciana(e,va,e,vb,y,2);sciana(lewo?-TL:L,vb-.12,lewo?-L:TL,vb-.12,y,2)}
-    // biegi
-    for(let i=0;i<NB;i++){const s=i%2?-1:1,v=vB(i),ya=yB(i),yb=yB(i+1),dolA=i===NB-1?-25.4:ya-2*HB-.5,dolB=i===NB-1?-25.4:yb-.5;
-      mur(s>0?[[-L,ya-.2],[-L,dolA],[L,dolB],[L,yb-.2]]:[[L,ya-.2],[L,dolA],[-L,dolB],[-L,yb-.2]].reverse(),v,SZ,K(r));
-      const a=2*L/ST,b=HB/ST;for(let j=0;j<ST;j++){const y=ya-b*(j+.5)+.02,u=s*(-L+a*(j+.5));for(let q=0;q<2;q++){const c=.5+(r()-.5)*.3,W1=q?SZ*(1-c):SZ*c,zz=q?SZ*c+W1/2:W1/2;daj('gladki',klocek(a+.035,.30,W1-.012,.7),u,y-.15+(r()-.5)*.010,-(v+zz),0,0,(r()-.5)*.012,K(r,0xd6c6a6,.26))}}
+    // pomost widokowy nad krawędzią: deski na balach wpuszczonych w ziemię
+    const TV=4.7;deski(-TL,TL,TV,V0,GO,.21);podl(0,GO,(V0+TV)/2,2*TL,V0-TV);for(const v of [TV+.12,(TV+V0)/2,V0-.14])bal(r,[-TL-.2,GO-.17,v],[TL+.2,GO-.17,v],.11);
+    for(let i=0;i<5;i++){const u=-TL+.2+(2*TL-.4)*i/4;wPion(u,V0-.14,GO-.12,.12);if(i%2)wPion(u,TV+.12,GO-.12,.11)}
+    // podesty na skrętach: lewe (parzyste) i prawe (nieparzyste); każdy stoi na czterech balach
+    for(let k=0;k<=NB;k++){const lewo=k%2===0,z=lewo?-1:1,ui=z*L,ue=z*TL,va=k===0?V0:vB(k-1),vb=k===NB?vB(k):vB(k+1),y=yB(k),a=min(ui,ue),b=max(ui,ue);
+      deski(a-.04,b+.04,va,vb,y);podl((ui+ue)/2,y,(va+vb)/2,SP,vb-va);if(k===NB){for(const v of [va+.2,vb-.2])bal(r,[a-.1,y-.13,v],[b+.1,y-.13,v],.09);continue}
+      for(const v of [va+.14,vb-.14])bal(r,[a-.18,y-.14,v],[b+.18,y-.14,v],.095);bal(r,[ui+z*.12,y-.30,va-.1],[ui+z*.12,y-.30,vb+.14],.095);bal(r,[ue-z*.12,y-.30,va-.1],[ue-z*.12,y-.30,vb+.14],.095);
+      const N=[];for(const u of [ui+z*.12,ue-z*.12])for(const v of k?[va+.14,vb-.14]:[vb-.14]){const zewn=u===ue-z*.12;N.push([u,v,wPion(u,v,zewn?y+1.02:y-.22,.115)]);wiaz(u,y-.30,v,.11);if(zewn&&v!==va+.14)wiaz(u,y+.88,v,.10)}
+      // zastrzały na krzyż: na oko, z tego, co było pod ręką
+      const dl=y-max(...N.map(n=>n[2]));if(dl>1.4){const v=vb-.02,d0=max(ziem(ui,v),ziem(ue,v))+.25,g=max(d0,y-3.4);bal(r,[ui+z*.05,g,v],[ue-z*.05,y-.42,v],.06);bal(r,[ue-z*.05,g+.1,v+.05],[ui+z*.05,y-.5,v+.05],.055);if(k){const u=ue+z*.02,g2=max(ziem(u,va+.2),ziem(u,vb-.2),y-3.6)+.3;bal(r,[u,g2,va+.14],[u,y-.42,vb-.14],.055)}}
+      const e=z*(TL-.12);porecz(e,va+.1,y,e,vb-.12,y,k?3:2);porecz(e,vb-.12,y,ui+z*.04,vb-.12,y,2);sciana(e,va,e,vb,y,2);sciana(lewo?-TL:L,vb-.12,lewo?-L:TL,vb-.12,y,2)}
+    // biegi: dwa bale, na nich deski; żadnych podstopnic
+    for(let i=0;i<NB;i++){const s=i%2?-1:1,v=vB(i),ya=yB(i),yb=yB(i+1),a=2*L/ST,b=HB/ST,yF=u=>ya-HB*(s*u+L)/(2*L),nach=Math.atan2(HB,2*L);
+      for(const [q,g] of [[.24,.105],[SZ-.30,.115]]){const u1=-s*(L+.22),u2=s*(L+.10);bal(r,[u1,yF(u1)-.30,v+q],[u2,yF(u2)-.30,v+q],g,deska(r,.58),'drewno',9)}
+      for(let j=0;j<ST;j++){const y=ya-b*(j+.5)+.02,u=s*(-L+a*(j+.5)),nowa=(i*31+j*7)%23===4,pol=(i*17+j)%41===9,dl=SZ-.08+(r()-.5)*.14,k=nowa?new THREE.Color(1.25,1.08,.84):deska(r);
+        const f=PI/2+(r()-.5)*.035,rz=(r()-.5)*.03,z=v+SZ/2+(r()-.5)*.05;if(pol){const G=new THREE.CylinderGeometry(.13,.13,dl,10,1,false,0,PI);G.rotateX(PI/2);G.rotateZ(PI/2);daj('drewno',G,u,y-.02,-z,0,0,0,k)}else{daj('drewno',decha(dl,.05,.225+r()*.03),u,y-.025,-z,f,0,rz,k);if(j%3===1)for(const q of [-1,1])daj('zelazo',new THREE.SphereGeometry(.012,5,4),u,y+.002,-(z+q*(dl/2-.3)))}
+        // kliny: bal jest skośny, deska ma leżeć równo
+        for(const q of [.24,SZ-.30])daj('drewno',klocek(.17,.17,.10),u-s*.02,y-.13,-(v+q),0,0,-s*nach*.35,deska(r,.55))}
       podl(0,(ya+yb)/2,v+SZ/2,2*L,SZ,-s*HB/(2*L));
-      murek(r,-L,v+SZ-.12,s>0?ya:yb,L,v+SZ-.12,s>0?yb:ya);sciana(-L,v+SZ-.12,L,v+SZ-.12,(ya+yb)/2,3.6);
+      // podpory w środku biegu: para bali z poprzeczką, zewnętrzny pochylony
+      for(const u of i===NB-1?[-s*1.5]:[-s*1.75,s*1.15]){const y=yF(u)-.40;if(y-ziem(u,v+SZ-.3)<.5)continue;bal(r,[u,y+.0,v+.05],[u,y+.0,v+SZ-.06],.085);wPion(u,v+.24,y,.09);const d=ziem(u+.3*s,v+SZ+.25)-.3;bal(r,[u+.3*s,d,v+SZ+.12],[u,y+.06,v+SZ-.30],.11);wiaz(u,y-.02,v+SZ-.30,.115);if(y-d>2)bal(r,[u,max(d+.5,y-2.4),v+.24],[u,y-.15,v+SZ-.30],.05)}
+      porecz(-s*(L-.35),v+SZ-.12,yF(-s*(L-.35)),s*(L-.2),v+SZ-.12,yF(s*(L-.2)),5);sciana(-L,v+SZ-.12,L,v+SZ-.12,(ya+yb)/2,3.6);
       if(!i)sciana(-L,V0+.02,L,V0+.02,(ya+yb)/2-.6,2.4);else sciana(-L,v-.05,L,v-.05,(ya+yb)/2,3.0)}
-    // ślepe łuki w murze i kwiaty zwisające z murków
-    for(let i=1;i<NB-1;i++){const s=i%2?-1:1,v=vB(i)+SZ,u=-s*(L-1.45),g=yB(i+1)-1.05-HB*.62;w(macierz(u,g,-v),()=>{daj('szyba',new THREE.PlaneGeometry(1.3,1.5).rotateY(PI),0,.75,-.012);daj('szyba',new THREE.CircleGeometry(.65,16,0,PI).rotateY(PI),0,1.5,-.012);daj('mur',X.luk(.65,.24,.10),0,1.5,-.10,0,0,0,K(r,0,.1));for(const q of [-1,1])daj('mur',klocek(.24,1.5,.10,.8),q*.77,.75,-.05,0,0,0,K(r,0,.1))})}
-    for(const [i,f] of [[0,.62],[1,.2],[2,.75],[3,.35],[4,.6]]){const s=i%2?-1:1,u0=s*(-L+2*L*f),y0=yB(i)-HB*f+.9;for(let j=0;j<(X.dotyk?40:95);j++){const a=r()*r()*2.1,b=(r()-.5)*(1.5-a*.45);X.pek('kwiat',u0+b,y0-a-abs(b)*.25,-(vB(i)+SZ+.05+r()*.18),(r()-.5)*.7,.3,-1,.30+r()*.2,.6+r()*.5)}}
-    // balustrada tarasu: od schodów i od strony rzeki
-    murek(r,-L+.1,V0-.12,GO,TL,V0-.12,GO);murek(r,TL-.12,TV,GO,TL-.12,V0,GO);sciana(-L+.1,V0-.12,TL,V0-.12,GO,1.4);sciana(TL-.12,TV-.6,TL-.12,V0,GO,1.4);
-    // ławka na tarasie
-    for(let i=0;i<4;i++)daj('drewno',klocek(1.8,.045,.1),1.9,GO+.47,-(TV+.55+i*.125),0,0,0,0xb98a5c);for(const q of [-.7,.7])daj('mur',klocek(.18,.46,.44,.9),1.9+q,GO+.23,-(TV+.73),0,0,0,0xe2d6be);{const p=p3(1.9,0,TV+.73);for(const q of [-.55,0,.55]){const s=p3(1.9+q,0,TV+.73);przeszkody.push({x:s.x,z:s.z,r:.27})}cele.push({es:'el banco',pl:'ławka',p:V(p.x,GO+.45,p.z),r:.7,q:V(p.x,GO+.6,p.z),dal:16})}
-    // lampy na spocznikach
-    for(const k of [0,2,3,5]){const s=k%2?1:-1,u=s*(TL-.14),v=(k?vB(k):V0+.25)+.2,y=yB(k);daj('zelazo',walec(.028,.036,1.5,7),u,y+1.5,-v);daj('zelazo',klocek(.36,.03,.03),u-s*.16,y+2.22,-v);daj('lampa',walec(.10,.065,.24,6),u-s*.3,y+2.02,-v);daj('zelazo',new THREE.ConeGeometry(.15,.12,6),u-s*.3,y+2.2,-v);lampy.push(p3(u-s*.3,y+2.0,v))}
+    // barierka pomostu widokowego
+    porecz(-L+.12,V0-.12,GO,TL-.12,V0-.12,GO,7);porecz(TL-.12,TV+.1,GO,TL-.12,V0-.12,GO,2,0);sciana(-L+.1,V0-.12,TL,V0-.12,GO,1.4);sciana(TL-.12,TV-.6,TL-.12,V0,GO,1.4);
+    // ławka z połówki bala
+    {const G=new THREE.CylinderGeometry(.21,.21,1.9,14,1,false,PI/2,PI);G.rotateZ(PI/2);G.rotateX(PI);daj('drewno',G,1.9,GO+.46,-(TV+.73),.02,0,0,deska(r,.8));for(const q of [-.6,.62])bal(r,[1.9+q,GO,TV+.73],[1.9+q,GO+.36,TV+.73],.13,null,'kora',10);const p=p3(1.9,0,TV+.73);for(const q of [-.55,0,.55]){const s=p3(1.9+q,0,TV+.73);przeszkody.push({x:s.x,z:s.z,r:.27})}cele.push({es:'el banco',pl:'ławka',p:V(p.x,GO+.4,p.z),r:.7,q:V(p.x,GO+.5,p.z),dal:16})}
+    // latarnie na przedłużonych balach podestów
+    for(const k of [0,2,3,5]){const s=k%2?1:-1,u=s*(TL-.12),v=vB(k+1)-.14,y=yB(k);bal(r,[u,y+.7,v],[u+.03,y+2.25,v],.055);daj('drewno',klocek(.5,.05,.05),u-s*.2,y+2.12,-v,0,0,(r()-.5)*.08,deska(r));lina([V(u-s*.38,y+2.1,-v),V(u-s*.385,y+2.0,-v),V(u-s*.38,y+1.92,-v)],.009,0xb99a68,5,.06);daj('lampa',walec(.075,.06,.18,8),u-s*.38,y+1.78,-v);daj('zelazo',walec(.03,.095,.06,8),u-s*.38,y+1.90,-v);daj('zelazo',walec(.09,.09,.03,8),u-s*.38,y+1.68,-v);lampy.push(p3(u-s*.38,y+1.75,v))}
+    // zwój liny i wiadro na podeście w połowie drogi
+    {const k=3,y=yB(k),u=TL-.45,v=vB(k)+.35;for(let i=0;i<4;i++)daj('lina',new THREE.TorusGeometry(.17-i*.006,.022,6,20).rotateX(PI/2),u+(r()-.5)*.02,y+.025+i*.038,-v,0,0,0,0xb99a68);daj('drewno',walec(.14,.11,.26,12),u-.02,y+.13,-(v-.52),0,0,0,0x9a7c58);daj('zelazo',new THREE.TorusGeometry(.137,.01,5,18).rotateX(PI/2),u-.02,y+.2,-(v-.52))}
   });
   const c=(es,pl,u,y,v,R,dal=26)=>cele.push({es,pl,p:p3(u,y,v),r:R,q:p3(u,y+.2,v),dal});
   c('la escalera','schody',0,yB(.5),vB(.5),1.6,70);c('el escalón','stopień',-1.6,yB(.28),vB(.5),.3,9);c('el descansillo','spocznik (między biegami schodów)',L+SP/2,yB(1),vB(1),.8,20);c('el mirador','taras widokowy',.4,GO+.5,5.6,1.6,40);c('la barandilla','balustrada',3,GO+.9,V0-.12,.5,18);
+  c('la viga','belka',L+SP-.12,yB(1)-1.2,vB(2)-.14,.35,24);c('la tabla','deska',1.2,yB(1.66),vB(1.5),.3,9);c('el nudo','węzeł, supeł',L+SP-.12,yB(1)+.88,vB(2)-.14,.14,8);
 }
 /* ---------- dźwig ---------- */
 export const winda={p:1,v:0,y:GO,gr:null};let beben=null,kolo=null,linaG=null,przec=null,linaP=null,dzwignie=[];

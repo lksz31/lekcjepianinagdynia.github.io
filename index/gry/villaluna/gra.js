@@ -4,7 +4,7 @@ import {stworzSiatkowke,boisko} from './siatkowka.js';
 import * as X from './silnik.js';
 import * as W from './swiat.js';
 import * as J from './jaskinia.js';
-import {czasowniki,CZASOWNIKI,przyPracy} from './zajecia.js';
+import {czasowniki,CZASOWNIKI,przyPracy,odloz} from './zajecia.js';
 import {stworzKsiazki,SLOWA_KSIAZEK} from './ksiazki.js';
 import {stworzSen,poraSnu} from './sen.js';
 import {stworzZdania,SLOWA_TABLICZEK} from './zdania.js';
@@ -273,7 +273,7 @@ function zastosuj(){
 /* ---------- postacie ---------- */
 const cienM=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),q=g.createRadialGradient(32,32,2,32,32,32);q.addColorStop(0,'#000b');q.addColorStop(.5,'#0005');q.addColorStop(1,'#0000');g.fillStyle=q;g.fillRect(0,0,64,64);return new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3})})();
 function figura(a,h,w){const b=postac3d(a,h*(w?.wz??1),{slonceU,slonceK,real:true},w?czystyWyg(w):null),sl=new THREE.Mesh(new THREE.PlaneGeometry(h*.9,h*.8).rotateX(-Math.PI/2),cienM);scena.add(b.m,sl);return{b,sl,s:b.m.scale.x,h,f:Math.random()*6,k:0,krok:0,x:0,z:0,y:0,jest:true,mowi:0}}
-function rusz(q,ide,t,dt=.016){const pr=q.jest&&!q.siad&&(q.zaj||q.zajRz)?przyPracy(q,t,dt,q.przerwa>0?0:1):null;const m=q.b.m,f=q.krok*2.2,b=Math.abs(Math.sin(f))*ide+(q.mowi>0?Math.abs(Math.sin(t*9))*.35:0),e=1+Math.sin(t*2+q.f)*.012-b*.03,n=Math.sin(f)*.62*ide,o=Math.sin(t*1.6+q.f)*.05+(q.mowi>0?Math.sin(t*8)*.5:0);m.visible=q.sl.visible=q.jest;if(!q.jest)return;m.position.set(q.x,q.y+b*.055+.01,q.z);m.rotation.set(0,q.k,Math.sin(f)*.045*ide,'YXZ');m.scale.set(q.s*(2-e),q.s*e,q.s*(2-e));if(q.siad&&!ide){const u=q.siega>0?-1.15+Math.sin(t*5)*.18:-.55;q.b.ruch.set(-1.4,-1.4,-.55+o*.5,u-o*.5)}else q.b.ruch.set(n,-n,-n*.75+o,n*.75-o);q.obrW=0;if(pr){m.position.y+=pr.skok;m.rotation.set(pr.poch,q.k+pr.obr,pr.kol,'YXZ');q.obrW=pr.obr;if(pr.kuca)m.scale.y*=1-pr.kuca;const c=1-q.zajS;if(q.zaj&&q.b.ruch.z!==undefined)q.b.ruch.set(pr.n,-pr.n,pr.l+q.b.ruch.z*c,pr.p+q.b.ruch.w*c)}q.sl.position.set(q.x,q.y+.03,q.z);q.sl.rotation.y=q.k}
+function rusz(q,ide,t,dt=.016){const pr=q.jest&&!q.siad&&(q.zaj||q.zajRz)?przyPracy(q,t,dt,q.przerwa>0?0:1):null;if(!pr)odloz(q,dt);const m=q.b.m,f=q.krok*2.2,b=Math.abs(Math.sin(f))*ide+(q.mowi>0?Math.abs(Math.sin(t*9))*.35:0),e=1+Math.sin(t*2+q.f)*.012-b*.03,n=Math.sin(f)*.62*ide,o=Math.sin(t*1.6+q.f)*.05+(q.mowi>0?Math.sin(t*8)*.5:0);m.visible=q.sl.visible=q.jest;if(!q.jest)return;m.position.set(q.x,q.y+b*.055+.01,q.z);m.rotation.set(0,q.k,Math.sin(f)*.045*ide,'YXZ');m.scale.set(q.s*(2-e),q.s*e,q.s*(2-e));if(q.siad&&!ide){const u=q.siega>0?-1.15+Math.sin(t*5)*.18:-.55;q.b.ruch.set(-1.4,-1.4,-.55+o*.5,u-o*.5)}else q.b.ruch.set(n,-n,-n*.75+o,n*.75-o);q.obrW=0;if(pr){m.position.y+=pr.skok;m.rotation.set(pr.poch,q.k+pr.obr,pr.kol,'YXZ');q.obrW=pr.obr;if(pr.kuca)m.scale.y*=1-pr.kuca;const c=1-q.zajS;if(q.zaj&&q.b.ruch.z!==undefined)q.b.ruch.set(pr.n,-pr.n,pr.l+q.b.ruch.z*c,pr.p+q.b.ruch.w*c)}q.sl.position.set(q.x,q.y+.03,q.z);q.sl.rotation.y=q.k}
 /* dokąd patrzą oczy i głowa. cel: punkt w świecie albo [kąt w bok, kąt w górę] względem ciała; bez celu wzrok wraca na wprost */
 function wzrok(q,cel,dt){const g=q.b.galki;if(!g||!g.length||!q.jest)return;let y=0,x=0,w=0;if(Array.isArray(cel)){[y,x]=cel;w=1}else if(cel){q.okoY??=q.s*(g[0].parent.position.y+g[0].position.y);const a=cel.x-q.x,b=cel.z-q.z,k=Math.atan2(a,b)-q.k-(q.obrW||0),u=Math.atan2(Math.sin(k),Math.cos(k));if(Math.abs(u)<2){y=kl(u,-1.3,1.3);x=kl(Math.atan2(cel.y-q.y-q.okoY,Math.hypot(a,b)),-.7,.75);w=1}}
   if(!w&&!(q.gw>.004))return;const e=1-Math.exp(-dt*8);q.gy=mix(q.gy||0,y,e);q.gx=mix(q.gx||0,x,e);q.gw=mix(q.gw||0,w,e);if(!w&&q.gw<=.004)q.gy=q.gx=q.gw=0;q.b.spojrz(q.gy,q.gx,q.gw)}
@@ -298,6 +298,8 @@ let zycie=null;const uCzego=()=>{const o=[{x:ja.x,z:ja.z,y:ja.y}];for(const i in
 const naGlos=(kto,es,pl)=>{if(obecni().length>1)zrob('slych',{kto,es,pl})};
 let slyszane=[];function podsluch(od,q){const o=osoby[od],n=$('napis');if(!o||!gram||Math.hypot(o.x-ja.x,o.z-ja.z)>18||otwarte())return;const t=Date.now();slyszane=[...slyszane.filter(x=>t-x.t<9000),{t,q,od}].slice(-2);clearTimeout(rzuca.t);n.replaceChildren(...slyszane.flatMap(({q,od})=>[el('p','kto',q.kto?LUDZIE[q.kto].i:imie(od)),esT(q.es)]));n.hidden=false;rzuca.t=setTimeout(()=>{n.hidden=true;slyszane=[]},3800+q.es.length*70)}
 function rzuca(id,es,pl){[es,pl]=wPore(es,pl,S.h);const n=$('napis'),t=esT(es);clearTimeout(rzuca.t);n.replaceChildren(el('p','kto',LUDZIE[id].i),t);if(!otwarte()&&npc[id]){t.dataset.czyta=1;const q=npc[id],d=Math.hypot(q.x-ja.x,q.z-ja.z);Lektor.mow(es,id,{glosno:kl(1.15-d/14,.25,1),slowo:(a,b)=>{karty.napis.czytane(a,b);if(a>=0)q.mowi=.6}})}n.hidden=false;rzuca.t=setTimeout(()=>n.hidden=true,3200+es.length*70)}
+/* myśl gracza: napis na dole, bez głosu */
+function doSiebie(es){const n=$('napis');clearTimeout(rzuca.t);n.replaceChildren(el('p','kto',P.imie||'Yo'),esT(es));n.hidden=false;rzuca.t=setTimeout(()=>n.hidden=true,3600+es.length*70)}
 const stworzZycieWsi=()=>stworzZycie({npc,ja,LUDZIE,ZACZEPKI,wCioci,rosaPrzy,ludzie:uCzego,mowi:rzuca,czasGry:()=>({dz:S.dz,h:S.h}),
   cel:id=>questy.cel(id),wola:id=>questy.wola(id)||tablon.wola(id),plac:(id,C)=>tablon.plan(id,C),zajety:id=>!$('mowa').hidden&&ja.rozmowca===id||!!ja.idzie&&Math.hypot(ja.idzie.x-npc[id].x,ja.idzie.z-npc[id].z)<1.4,wolno:()=>gram&&!otwarte()&&!ja.lezy&&!ja.siedzi&&!ja.jask&&!ja.ap&&P.intro>1&&!ja.stol});
 function ruchOsoby(i,d){if(i===nr||!S.osoby[i]||!gram)return;let q=osoby[i];const wy=S.osoby[i].w||{},zw=S.osoby[i].zw+JSON.stringify(wy);if(q&&q.zw!==zw){const{x,z,y,k}=q;usunOsobe(i);q=null;d={...d,x,z,y,k,...d}}if(!q){q=osoby[i]=Object.assign(figura(S.osoby[i].zw,1.35,wy),{zw,x:d.x,z:d.z,y:d.y,k:d.k,cx:d.x,cz:d.z});q.et=el('b','gracz');q.et.dataset.g=i;$('nazwy').append(q.et)}q.et.textContent=imie(i)+(d.ap?' 📷':'');Object.assign(q,{cx:+d.x||0,cz:+d.z||0,cy:(+d.y||0)+(d.s?podst(q):0),ck:+d.k||0,wj:!!d.j,siad:!!d.s,lezy:typeof d.l==='string'?d.l:null});if(Math.hypot(q.cx-q.x,q.cz-q.z)>12){q.x=q.cx;q.z=q.cz;q.y=q.cy}}
@@ -653,6 +655,12 @@ function droga(X1,Z1,zas){
     const w0=[],prosto=(a,b)=>{const n=Math.ceil(Math.hypot(b.x-a.x,b.z-a.z)/.5);let c=a;for(let i=1;i<=n;i++){const x=a.x+(b.x-a.x)*i/n,z=a.z+(b.z-a.z)*i/n;if(!krokOk(c,x,z))return false;c={x,z,y:ja.jask?0:W.grunt(x,z,c.y)}}return true};
     for(let i=0;i<l.length-1;){let j=Math.min(l.length-1,i+14);while(j>i+1&&!prosto(l[i],l[j]))j--;w0.push(l[j]);i=j}return w0}finally{ja.y=y0}
 }
+/* Skraj świata: im dalej od wsi, tym wolniej się idzie; najpierw przychodzi myśl o powrocie, dopiero potem nogi stają. W drugą stronę idzie się zwyczajnie.
+   Zwraca część prędkości dla kroku w stronę (wx, wz). */
+const POWROT={lad:['Ya estoy muy lejos del pueblo. Quizá debería volver.','Mejor doy la vuelta. Por aquí ya no hay nadie.','Creo que me vuelvo. Rosa se va a preocupar.','Hum… ¿Y si vuelvo? Por hoy ya he andado bastante.','El camino se acaba aquí. Será mejor volver.'],morze:['El agua ya me llega a la cintura. Mejor vuelvo.','Más allá solo hay mar. Será mejor volver a la orilla.','Qué fría está el agua… Quizá debería volver.']};let skrajOd=-99,skrajNr=0;
+function hamuj(wx,wz){const w=Math.hypot(wx,wz);if(w<.3||ja.jask)return 1;let f=1,co='lad';for(const [d,ox,oz] of [[ja.x+196,-1,0],[236-ja.x,1,0],[ja.z+100,0,-1],[236-ja.z,0,1]]){const na=(wx*ox+wz*oz)/w;if(d<20&&na>.05)f=Math.min(f,1-na*(1-gl(.8,19,d)))}
+  if(ja.y<X.MORZE+.2){const g=X.MORZE-ja.y;if(g>.03&&W.grunt(ja.x+wx/w,ja.z+wz/w,ja.y)<ja.y+.02){const h=gl(.47,.03,g);if(h<f){f=h;co='morze'}}}
+  if(f<.66&&performance.now()/1000-skrajOd>50&&!otwarte()){skrajOd=performance.now()/1000;const l=POWROT[co];doSiebie(l[skrajNr++%l.length])}return f<.05?0:f}
 let krokD=0;
 function idz(dt){
   if(ja.vs||ja.sk>0){ja.sk=(ja.sk||0)+ja.vs*dt;ja.vs-=12*dt;if(ja.sk<=0){ja.sk=ja.vs=0;ja.lad=1;const m=naMoscie(ja.x,ja.z);if(m)tupnij(ja.x);DZ.krok(m?'most':wewn()?'wnetrze':'')}}ja.lad=Math.max(0,(ja.lad||0)-dt*5);
@@ -663,10 +671,10 @@ function idz(dt){
   if(ja.stol){ja.vx=ja.vz=0;return 0}
   if(ja.lezy){ja.vx=ja.vz=0;if(l>.3)sen.wstan();return 0}
   if(ja.siedzi){const [x,z]=wCioci(...SIEDZ[nr%4]);ja.x=x;ja.z=z;ja.y=W.CIOCIA.y+.22;ja.oczy=1.28;return 0}
-  const v=ja.jask?4.2:(klaw.has('b')||ja.idzie||dotyk&&l>.92?6.2:3.8)*(ja.ap?.4:1),t=1-Math.exp(-dt*10),kk=ja.jask?Math.PI:ja.k,s=Math.sin(kk),c=Math.cos(kk);ja.vx=mix(ja.vx,(s*b-c*a)*v,t);ja.vz=mix(ja.vz,(c*b+s*a)*v,t);let nx=ja.x+ja.vx*dt,nz=ja.z+ja.vz*dt;const x0=ja.x,z0=ja.z;
+  const v=ja.jask?4.2:(klaw.has('b')||ja.idzie||dotyk&&l>.92?6.2:3.8)*(ja.ap?.4:1),t=1-Math.exp(-dt*10),kk=ja.jask?Math.PI:ja.k,s=Math.sin(kk),c=Math.cos(kk),ha=hamuj((s*b-c*a)*v,(c*b+s*a)*v);ja.vx=mix(ja.vx,(s*b-c*a)*v*ha,t);ja.vz=mix(ja.vz,(c*b+s*a)*v*ha,t);let nx=ja.x+ja.vx*dt,nz=ja.z+ja.vz*dt;const x0=ja.x,z0=ja.z;
   if(ja.jask){const st=(x,z)=>J.stoi(mapaJ,S.jask.wyb,x,z);if(st(nx,nz)){ja.x=nx;ja.z=nz}else if(st(nx,ja.z))ja.x=nx;else if(st(ja.x,nz))ja.z=nz;ja.y=0;if(l>.1)ja.k=obrot(ja.k,Math.atan2(ja.vx,ja.vz),1-Math.exp(-dt*12))}
   else{[nx,nz]=odbij(nx,nz);if(wolno(x0,z0,nx,nz)){ja.x=nx;ja.z=nz}else if(wolno(x0,z0,nx,z0))ja.x=nx;else if(wolno(x0,z0,x0,nz))ja.z=nz;else if(!wolno(x0,z0,x0,z0)&&ja.dobre){[ja.x,ja.z,ja.y]=ja.dobre}ja.y=mix(ja.y,W.grunt(ja.x,ja.z,ja.y),1-Math.exp(-dt*14));if(l<.05)ja.dobre=[ja.x,ja.z,ja.y]}
-  const pr=Math.hypot(ja.x-x0,ja.z-z0)/Math.max(dt,.001);ja.krok+=pr*dt*2.1;krokD+=pr*dt;if(!ja.jask)ratunek(l,pr,dt);if(krokD>1.5){krokD=0;DZ.krok(wewn()?'wnetrze':naMoscie(ja.x,ja.z)?'most':'')}ja.oczy=mix(ja.oczy,1.45,1-Math.exp(-dt*6));return pr;
+  const pr=Math.hypot(ja.x-x0,ja.z-z0)/Math.max(dt,.001);ja.krok+=pr*dt*2.1;krokD+=pr*dt;if(!ja.jask)ratunek(ha<.4?0:l,pr,dt);if(krokD>1.5){krokD=0;DZ.krok(wewn()?'wnetrze':naMoscie(ja.x,ja.z)?'most':'')}ja.oczy=mix(ja.oczy,1.45,1-Math.exp(-dt*6));return pr;
 }
 function kamera(pr,dt){
   if(ja.jask){kam.position.set(ja.x,12.5,ja.z+6.4);kam.lookAt(ja.x,0,ja.z-.2)}else if(!sen.kamera(kam,dt)){kam.position.set(ja.x,ja.y+ja.oczy+(ja.sk||0)+(spokojnie?0:(ja.sk?0:Math.sin(ja.krok*2)*.02*Math.min(1,pr/2))-Math.sin((ja.lad||0)*Math.PI)*.05),ja.z);kam.lookAt(kam.position.x+Math.sin(ja.k)*Math.cos(ja.g),kam.position.y+Math.sin(ja.g),kam.position.z+Math.cos(ja.k)*Math.cos(ja.g));if(!ja.jask&&naMoscie(ja.x,ja.z)&&!sen.jest?.()){const r=ruchMostu(ja.x);kam.position.z+=r.z;kam.rotateZ((r.z*.10-r.p*.35)*Math.sin(ja.k))}}
