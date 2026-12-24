@@ -175,7 +175,12 @@ function zaMostem(){const z=MOST.z;w(macierz(MOST.b+8.6,H(MOST.b+8.6,z+5.2),z+5.
 /* książki przy dzwonnicy, przy młynie i pod łóżkiem u cioci */
 function dalej(){w(macierz(-13.5,0,-17.5,.7),()=>kryj('duende',-1.02,.12,2.12,.05,LEN));w(macierz(140,H(140,66),66,2.6),()=>{const p=V(1.02,0,3.12).applyMatrix4(tu());kryj('molino',1.02,W.ziemia(p.x,p.z)-H(140,66)+.12,3.12,.3,LEN)});
   const C=W.CIOCIA;w(macierz(C.x,C.y+.22,C.z,C.ry),()=>{kryj('rosa',2.75,0,2.10,1.2);w(macierz(4.27,1.55,2.45),()=>{daj('drewno',klocek(.24,.03,1.05,.9),-.02,0,0,0,0,0,0x9a7248);for(const q of [-1,1])daj('zelazo',klocek(.18,.10,.02),.02,-.06,q*.38)})})}
-export function obejscia(){dalej();stol_();piekarnia();mleczarnia();poczta();szkola();luz_();warsztat();rosa_();pomost();zaMostem();
+/* tablica ogłoszeń na środku placu, z daszkiem; napisy maluje tablon.js */
+function tablon_(){w(macierz(-2.9,H(-2.9,3.9),3.9,-.64),()=>{for(const q of [-1,1]){daj('drewno',klocek(.13,2.52,.13),q*1.36,1.26,0,0,0,0,0x7a5636);daj('mur',klocek(.34,.16,.34),q*1.36,.05,0,0,0,0,0xd8cdb8);przeszkoda(q*1.36,0,.16)}
+   daj('drewno',klocek(2.62,1.52,.06),0,1.58,0,0,0,0,0x8a6440);for(const y of [.83,2.33])daj('drewno',klocek(2.66,.08,.10),0,y,0,0,0,0,0x7a5636);for(const e of [0,PI])X.polac(0,2.80,0,3.1,.46,.52,e);daj('drewno',klocek(3.0,.07,.07),0,2.74,0,0,0,0,0x6a4a30);
+   sciana(-1.36,0,1.36,0,.14);tutaj('tablon1',-.62,1.15,PI);tutaj('tablon2',.62,1.20,PI);tutaj('tablon3',-.05,.86,PI);
+   sl([['el tablón','tablica ogłoszeń',0,1.58,.05,.8],['el clavo','gwóźdź',1.05,2.05,.05,.12]])})}
+export function obejscia(){tablon_();dalej();stol_();piekarnia();mleczarnia();poczta();szkola();luz_();warsztat();rosa_();pomost();zaMostem();
   przyDomu(-1.92,18.4,()=>{tutaj('duende1',1.3,4.5,0);tutaj('duende2',-1.2,6.1,.4)});tutaj('zorro1',5.2,-15.6,2.6);{const a=W.ziemia(-13.0,8.62);w(macierz(-13.0,a,8.62),()=>kryj('ladron',0,0,0,.9))}tutaj('zorro2',-13.32,8.77,Math.atan2(13.32,-8.77));
   for(const [kat,R,x,y,z] of [[.68,18.2,2.2,7.3,-.6],[1.92,18.4,-1.8,7.6,-.6],[-1.3,18.4,2.4,7.5,-.8],[-.68,18.2,-2.4,5.7,-.6]])przyDomu(kat,R,()=>antena(x,y,z,.4+kat));}
 /* stolik przy fontannie: syfon, szklanki, wachlarz */
