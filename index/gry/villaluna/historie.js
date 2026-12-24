@@ -142,4 +142,4 @@ export function stworzHistorie({P,S,ja,nr,npc,zrob,gzik,el,esT,zapisz,DZ,Lektor,
   const zegar=h=>{const g12=h%12;return g12>=4&&g12<5&&dni(15)<1?[5,0]:[g12,h%1]};
   /* okna gasną po pierwszej, a o czwartej zapalają się wszystkie naraz */
   let bilo=-1;function okna(h){const cz=dni(15)>=1,s=S();if(okna4>0)return gl(0,1.5,okna4);if(cz&&h>=4&&h<4.12&&bilo!==s.dz&&!ja.jask){bilo=s.dz;for(let i=0;i<4;i++)setTimeout(()=>DZ.dzyn(.5),i*1500)}if(h<1||h>=7.5)return 1;const gas=1-gl(1,1.25,h);return cz?max(gas,gl(4,4.05,h)):max(gas,gl(5.6,6.1,h)*.8)}
-  return{buduj,odswiez,znajdz,otworz,regula,oferty,opcje,wola,lina,lista,powiedz,tyk,latarnia,zegar,okna,cisza:()=>cichy>0,krzyz:()=>dni(14)>=1,K,g,dni,wolna,polka:()=>polka,HISTORIE}}
+  return{buduj,odswiez,znajdz,otworz,regula,oferty,opcje,wola,lina,lista,powiedz,tyk,latarnia,zegar,okna,/* o czwartej zapalają się same: ile z tego widać */czwarta:h=>okna4>0?gl(0,1.5,okna4):dni(15)>=1&&h>=4&&h<7.5?gl(4,4.05,h):0,cisza:()=>cichy>0,krzyz:()=>dni(14)>=1,K,g,dni,wolna,polka:()=>polka,HISTORIE}}

@@ -119,7 +119,7 @@ export const malarz={U,rozmiar(w,h){obraz.setSize(w,h);kier.setSize(Math.ceil(w/
   /* przesunięcie śladów pędzla razem z obrotem głowy */
   kotwica(x,y){U.uPrz.value.set(x,y)},
   /* izba, w której stoi osoba grająca: jej okna rozjaśniają to, co blisko */
-  izba(wn,ile,dzien){const m=mCien.uniforms;if(wn){m.uIz.value.copy(wn.m);m.uOkna.value.forEach((v,i)=>{const o=wn.okna[i];o?v.set(...o):v.set(0,99,0,0)})}m.uIzba.value.set(wn?wn.a:m.uIzba.value.x,wn?wn.b:m.uIzba.value.y,ile);m.uDz.value=dzien},
+  izba(wn,ile,dzien){const m=mCien.uniforms;if(wn){m.uYo.value=wn.yo||0;m.uIz.value.copy(wn.m);m.uOkna.value.forEach((v,i)=>{const o=wn.okna[i];o&&!o.zam?v.set(...o):v.set(0,99,0,0)})}m.uIzba.value.set(wn?wn.a:m.uIzba.value.x,wn?wn.b:m.uIzba.value.y,ile);m.uDz.value=dzien},
   /* kartki, aparat i notes mają własną scenę: rysują się po farbie, więc pismo jest ostre */
   maluj(sklad,dt,karty){U.uT.value+=spokojnie?0:dt;const e=kam.matrixWorld.elements,h=Math.tan(kam.fov*Math.PI/360);U.uKx.value.set(e[0],e[1],e[2]).multiplyScalar(h*kam.aspect);U.uKy.value.set(e[4],e[5],e[6]).multiplyScalar(h);U.uKz.value.set(-e[8],-e[9],-e[10]);
     const a=rend.autoClear,s=rend.shadowMap.autoUpdate;sklad.renderToScreen=false;sklad.render(dt);
@@ -134,7 +134,7 @@ export function glebia(sklad,czekaj){const w=256,h=Math.max(64,Math.round(256/ka
   const q={mac:new THREE.Matrix4().multiplyMatrices(kam.projectionMatrix,kam.matrixWorldInverse),oko:kam.position.clone(),przod:new THREE.Vector3(0,0,-1).applyQuaternion(kam.quaternion),d(u,v){if(u<0||v<0||u>=1||v>=1)return -1;const i=((v*h|0)*w+(u*w|0))*4;return(b[i]+b[i+1]/255+b[i+2]/65025)/255*256}};
   if(czekaj){const p=rend.readRenderTargetPixelsAsync(gleb,0,0,w,h,b).then(()=>q,()=>null),g=rend.getContext();g.bindBuffer(g.PIXEL_PACK_BUFFER,null);rend.setRenderTarget(c0);return p}rend.readRenderTargetPixels(gleb,0,0,w,h,b);rend.setRenderTarget(c0);return q}
 /* głębia → miękkie cienie w kątach i pod rzeczami (r) ile światła z okien dochodzi w głąb izby (g) i gdzie kończy się przedmiot (b) */
-const mCien=mk(`varying vec2 vUv;uniform sampler2D tG;uniform mat4 uOd,uSwi,uIz;uniform vec4 uOkna[6];uniform vec3 uIzba;uniform vec2 uPk;uniform float uOg,uDz;
+const mCien=mk(`varying vec2 vUv;uniform sampler2D tG;uniform mat4 uOd,uSwi,uIz;uniform vec4 uOkna[6];uniform vec3 uIzba;uniform vec2 uPk;uniform float uOg,uDz,uYo;
   float h1(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
   vec3 mj(vec2 u){vec4 p=uOd*vec4(vec3(u,textureLod(tG,u,0.).r)*2.-1.,1.);return p.xyz/p.w;}
   void main(){float g=textureLod(tG,vUv,0.).r;if(g>=.99999){gl_FragColor=vec4(1.,1.,0.,1.);return;}
@@ -143,10 +143,10 @@ const mCien=mk(`varying vec2 vUv;uniform sampler2D tG;uniform mat4 uOd,uSwi,uIz;
     float R=mix(.75,.62,uIzba.z),r=clamp(R*uOg/-P.z,.006,.16),f=h1(gl_FragCoord.xy)*6.283,s=0.;
     for(int i=0;i<12;i++){float t=(float(i)+.6)/12.,k=f+float(i)*2.4;vec3 v=mj(vUv+vec2(cos(k)*uPk.x/uPk.y,sin(k))*r*t)-P;float l=dot(v,v);s+=max(0.,dot(v,n)-.02-.004*-P.z)/(l+.02)*(1.-smoothstep(R*R*.5,R*R*1.6,l));}
     float ao=max(0.,1.-s/12.*mix(.50,.72,uIzba.z)*R*1.9),sw=1.;ao=mix(ao,1.,smoothstep(22.,60.,-P.z));
-    if(uIzba.z>.01){vec3 L=(uIz*(uSwi*vec4(P,1.))).xyz,N=mat3(uIz)*(mat3(uSwi)*n);
+    if(uIzba.z>.01){vec3 L=(uIz*(uSwi*vec4(P,1.))).xyz;L.y-=uYo;vec3 N=mat3(uIz)*(mat3(uSwi)*n);
       if(abs(L.x)<uIzba.x+.05&&abs(L.z)<uIzba.y+.05&&L.y>.1&&L.y<4.9){float e=0.;for(int i=0;i<6;i++){vec4 o=uOkna[i];vec3 q=vec3(o.x,1.8,o.y)-L;float l=dot(q,q);q/=sqrt(l);e+=(max(0.,dot(N,q))*.8+.2)*max(0.,-dot(q.xz,o.zw))*2.4/(l+1.3);}
         sw=mix(1.,mix(.90,.56+e*1.0,uDz),uIzba.z);}else sw=1.+.25*uDz*uIzba.z;}
-    gl_FragColor=vec4(ao,min(sw,1.25)*.8,gn,1.);}`,{tG:{value:null},uOd:{value:null},uSwi:{value:null},uIz:{value:new THREE.Matrix4()},uOkna:{value:Array.from({length:6},()=>new THREE.Vector4(0,99,0,0))},uIzba:{value:new THREE.Vector3(1,1,0)},uPk:{value:new THREE.Vector2()},uOg:{value:1},uDz:{value:1}});
+    gl_FragColor=vec4(ao,min(sw,1.25)*.8,gn,1.);}`,{tG:{value:null},uOd:{value:null},uSwi:{value:null},uIz:{value:new THREE.Matrix4()},uOkna:{value:Array.from({length:6},()=>new THREE.Vector4(0,99,0,0))},uIzba:{value:new THREE.Vector3(1,1,0)},uPk:{value:new THREE.Vector2()},uOg:{value:1},uDz:{value:1},uYo:{value:0}});
 const cien=cel({generateMipmaps:false,minFilter:THREE.LinearFilter});
 U.tC={value:cien.texture};
 const kopia=mk(`varying vec2 vUv;uniform sampler2D t,tC;uniform vec2 uPk;void main(){vec4 c=texture2D(t,vUv);vec2 q=(texture2D(tC,vUv+uPk*vec2(1.,.5)).rg+texture2D(tC,vUv+uPk*vec2(-.5,1.)).rg+texture2D(tC,vUv-uPk*vec2(1.,.5)).rg+texture2D(tC,vUv-uPk*vec2(-.5,1.)).rg)*.25;float l=dot(c.rgb,vec3(.3,.59,.11)),j=smoothstep(.80,1.,l)*.55,w=mix(q.y/.8,1.,q.y<.8?j:0.);

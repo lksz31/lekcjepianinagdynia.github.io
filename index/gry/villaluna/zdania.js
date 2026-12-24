@@ -28,7 +28,7 @@ export const TABLICZKI={
   ['El puente es ancho.','Most jest szeroki.',()=>0,['ancho','szeroki']],
   ['El puente está cerrado.','Most jest zamknięty.',()=>0,['cerrado','zamknięty']],
   ['El puente está estrecho.','Most jest (teraz) wąski.',()=>0]]},
- casa:{kto:'duende',g:()=>{const k=-1.3,R=18.4,c=Math.cos(k+Math.PI),s=Math.sin(k+Math.PI);return[Math.sin(k)*R+1.55*c+4.0*s,Math.cos(k)*R-1.55*s+4.0*c,obrot(k,.1)]},opt:[
+ casa:{kto:'duende',g:()=>{const k=-1.3,R=18.4,c=Math.cos(k+Math.PI),s=Math.sin(k+Math.PI);return[Math.sin(k)*R+1.55*c+4.95*s,Math.cos(k)*R-1.55*s+4.95*c,obrot(k,.1)]},opt:[
   ['La casa está vacía.','Dom jest pusty.',()=>1,['vacío','pusty'],['Vacía, sí. Pero no siempre estuvo vacía.','Pusty, tak. Ale nie zawsze taki był.']],
   ['La casa es vacía.','Dom jest pusty (z natury).',()=>0,null,['Ninguna casa es así. Las casas se quedan así.','Żaden dom taki nie jest. Domy takie się stają.']],
   ['La casa está llena.','Dom jest pełny.',()=>0,['lleno','pełny']],
@@ -38,7 +38,7 @@ export const TABLICZKI={
   ['El puesto está cerrado.','Stragan jest zamknięty.',s=>!robocze(s.npc,'kram'),['cerrado','zamknięty'],['Cerrado. Hasta las conejas descansan.','Zamknięty. Nawet zajęczyce odpoczywają.']],
   ['El puesto es abierto.','Stragan jest otwarty (z natury).',()=>0,null,['¿Es? No, hija, no. Está o no está.','Z natury? O nie. Albo jest teraz, albo nie.']],
   ['El puesto está en el mar.','Stragan jest na morzu.',()=>0]]},
- clase:{kto:'luis',g:()=>[...SZKOLA(-2.35,4.35),obrot(-.68,-.2)],opt:[
+ clase:{kto:'luis',g:()=>[...SZKOLA(-2.35,4.95),obrot(-.68,-.2)],opt:[
   ['Ahora hay clase.','Teraz jest lekcja.',s=>robocze(s.npc,'luis'),['ahora','teraz'],['Ahora, sí. Silencio, por favor.','Teraz, tak. Proszę o ciszę.']],
   ['Ahora no hay clase.','Teraz nie ma lekcji.',s=>!robocze(s.npc,'luis'),['ahora','teraz'],['Ahora no. Pero vuelvo enseguida.','Teraz nie. Ale zaraz wracam.']],
   ['Todavía es de día.','Jeszcze jest dzień.',s=>s.h>=7&&s.h<20.5,['todavía','jeszcze, wciąż'],['Todavía. Qué palabra tan paciente.','Jeszcze. Jakie cierpliwe słowo.']],

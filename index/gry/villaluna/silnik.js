@@ -175,7 +175,7 @@ function daj(k,geo,x=0,y=0,z=0,ry=0,rx=0,rz=0,kol=bialy,s=1){
 }
 function zlej(cel=scena){
   for(const kk in kosze){const l=kosze[kk],k=kk.split('|')[0],n=l.reduce((a,g)=>a+g.attributes.position.count,0),g=new THREE.BufferGeometry();for(const [a,i] of [['position',3],['normal',3],['uv',2],['color',3]]){const d=new Float32Array(n*i);let o=0;for(const q of l){if(q.attributes[a])d.set(q.attributes[a].array,o);o+=q.attributes.position.count*i}g.setAttribute(a,new THREE.BufferAttribute(d,i))}
-    l.forEach(q=>q.dispose());const m=new THREE.Mesh(g,mat[k]);m.castShadow=!['szyba','lampa','szklo','zar'].includes(k);m.receiveShadow=true;cel.add(m)}
+    l.forEach(q=>q.dispose());const m=new THREE.Mesh(g,mat[k]);m.castShadow=!/^szyba|^lampa|^(szklo|zar|knot)$/.test(k);m.receiveShadow=true;cel.add(m)}
 }
 /* osobna, ruchoma rzecz: to, co zbuduje f, trafia do własnej grupy zamiast do wspólnych siatek */
 function grupa(f){const s=[kosze,pekiGrup,dachowki];kosze={};pekiGrup={};dachowki=[];uklad.push(new THREE.Matrix4());const g=new THREE.Group();try{f();zlej(g);zlejLiscie(g);if(dachowki.length)dachy(g)}finally{uklad.pop();[kosze,pekiGrup,dachowki]=s}return g}
@@ -215,12 +215,13 @@ function cyprys(x,z,h=8){const y=H(x,z);w(macierz(x,y,z,R()*6),()=>{daj('kora',w
 function donica(x,z,s=1,rodz='pelargonia',y=0){w(macierz(x,y,z,R()*6,0,0,s),()=>{daj('gladki',toczony([[0,0],[.15,0],[.17,.03],[.23,.3],[.26,.31],[.26,.36],[.21,.36],[.2,.32],[0,.32]],18),0,0,0,0,0,0,0xb5613c);korona(rodz,0,.52,0,.24,.2,.24,16,.34);if(s>.8)cze('donica')})}
 
 function okno(x,y,z,o){const a=o.sz||.95,b=o.wy||1.35;w(macierz(x,y,z),()=>{
-  daj('szyba',new THREE.PlaneGeometry(a,b),0,0,.035);daj('gladki',klocek(a+.34,.16,.14),0,b/2+.09,.05,0,0,0,o.obr);daj('gladki',klocek(a+.44,.1,.30),0,-b/2-.05,.12,0,0,0,o.obr);for(const q of [-1,1])daj('gladki',klocek(.15,b,.12),q*(a/2+.08),0,.05,0,0,0,o.obr);
+  daj((y>3.3&&o.szyba2)||o.szyba||'szyba',new THREE.PlaneGeometry(a,b),0,0,.035);daj('gladki',klocek(a+.34,.16,.14),0,b/2+.09,.05,0,0,0,o.obr);daj('gladki',klocek(a+.44,.1,.30),0,-b/2-.05,.12,0,0,0,o.obr);for(const q of [-1,1])daj('gladki',klocek(.15,b,.12),q*(a/2+.08),0,.05,0,0,0,o.obr);
   for(const [X,W,Y,Hh] of [[0,.05,0,b],[-a/2+.03,.05,0,b],[a/2-.03,.05,0,b],[0,a,b*.17,.045],[0,a,-b/2+.03,.05],[0,a,b/2-.03,.05]])daj('drewno',klocek(W,Hh,.05),X,Y,.055,0,0,0,o.stol);
-  for(const q of [-1,1])w(macierz(q*(a/2+.17),0,.10,q*.12),()=>{daj('gladki',klocek(a/2+.04,b+.04,.045,1.4),q*(a/4),0,0,0,0,0,o.okien);for(let i=0;i<9;i++)daj('gladki',klocek(a/2-.07,.035,.03),q*(a/4),-b/2+.16+i*(b-.3)/8,.03,0,.5,0,o.okien)});
-  if(o.kwiaty)for(let i=0;i<3;i++)donica((i-1)*.3,.17,.52,'pelargonia',-b/2)})}
+  /* domy z wnętrzem mają okiennice na zawiasach, osobno: okiennice.js */if(o.izba)OKIENNICE.push({id:o.szyba.slice(6),m:tu().clone(),kol:o.okien});else for(const q of [-1,1])w(macierz(q*(a/2+.17),0,.10,q*.12),()=>{daj('gladki',klocek(a/2+.04,b+.04,.045,1.4),q*(a/4),0,0,0,0,0,o.okien);for(let i=0;i<9;i++)daj('gladki',klocek(a/2-.07,.035,.03),q*(a/4),-b/2+.16+i*(b-.3)/8,.03,0,.5,0,o.okien)});
+  /* gdzie okiennice zamyka się na noc, doniczki wiszą pod parapetem w żelaznych obręczach */
+  const n=o.nisko&&y<3?.52:0;if(o.kwiaty)for(let i=0;i<3;i++){const X=(i-1)*.31;donica(n?X:(i-1)*.3,n?.2:.17,.52,'pelargonia',-b/2-n);if(n){daj('zelazo',new THREE.TorusGeometry(.127,.009,6,22),X,-b/2-n+.135,.2,0,Math.PI/2);daj('zelazo',klocek(.018,.018,.10),X,-b/2-n+.135,.035);daj('zelazo',klocek(.03,.12,.012),X,-b/2-n+.12,.008)}}})}
 function latarnia(x,z,ry=0){w(macierz(x,H(x,z),z,ry),()=>{daj('zelazo',toczony([[.2,0],[.2,.1],[.12,.18],[.09,.6],[.055,.7],[.045,2.9],[.07,2.95],[.03,3.05]],14));daj('lampa',walec(.17,.10,.36,6),0,3.28,0);daj('zelazo',new THREE.ConeGeometry(.24,.2,6),0,3.56,0);for(let i=0;i<6;i++){const a=i*Math.PI/3;daj('zelazo',klocek(.018,.38,.018),Math.sin(a)*.145,3.28,Math.cos(a)*.145)}lampy.push(V(0,3.25,0).applyMatrix4(tu()));cze('latarnia')});przeszkoda(x,z,.3)}
-const lampy=[];
+const lampy=[],OKIENNICE=[];
 /* dachówka: połówka rury; układana rzędami, każda trochę inna */
 function polac(x,y,z,dl,sk,kat,ry){w(macierz(x,y,z,ry),()=>{const k=.235,r=.40,nx=Math.round(dl/k),nr=Math.ceil(sk/r);daj('gladki',klocek(dl,.08,sk),0,-Math.sin(kat)*sk/2-.03,Math.cos(kat)*sk/2,0,kat,0,0x7c4630);
   for(let j=0;j<nr;j++)for(let i=0;i<nx;i++)for(const s of [0,1]){const d=(j+.55)*r;dachowki.push([tu().clone().multiply(macierz(-dl/2+(i+.25+s*.5)*k*dl/(nx*k),-Math.sin(kat)*d+(s?.075:.028)+(R()-.5)*.012,Math.cos(kat)*d,(R()-.5)*.05,kat+(s?-.045:-.02),s?0:Math.PI)),.72+R()*.5,R()])}
@@ -228,19 +229,20 @@ function polac(x,y,z,dl,sk,kat,ry){w(macierz(x,y,z,ry),()=>{const k=.235,r=.40,n
 function dom(k,r,o){
   const x=o.X??Math.sin(k)*r,z=o.Z??Math.cos(k)*r,{sz,wy,gl:g}=o;w(macierz(x,o.Y||0,z,o.RY??k+Math.PI),()=>{
     const s=.42,sk=(g/2+.45)/Math.cos(s),top=wy+Math.tan(s)*(g/2);
-    daj('tynk',klocek(sz,wy,g),0,wy/2,0,0,0,0,o.kol);daj('tynk',klocek(sz+.06,.75,g+.06),0,.375,0,0,0,0,o.pas);
+    // dom, do którego można wejść, ma prawdziwe ściany z otworami (izby.js); pozostałe są pełną bryłą
+    if(o.izba)o.izba(o);else{daj('tynk',klocek(sz,wy,g),0,wy/2,0,0,0,0,o.kol);daj('tynk',klocek(sz+.06,.75,g+.06),0,.375,0,0,0,0,o.pas)}
     const sh=new THREE.Shape([new THREE.Vector2(-g/2,0),new THREE.Vector2(g/2,0),new THREE.Vector2(0,Math.tan(s)*g/2)]),t=new THREE.ExtrudeGeometry(sh,{depth:sz,bevelEnabled:false}),u=t.attributes.uv;for(let i=0;i<u.count;i++)u.setXY(i,u.getX(i)*skl,u.getY(i)*skl);daj('tynk',t,-sz/2,wy,0,Math.PI/2,0,0,o.kol);
     polac(0,top+.10,0,sz+.5,sk,s,0);polac(0,top+.10,0,sz+.5,sk,s,Math.PI);for(let i=0;i<(sz+.5)/.38;i++)dachowki.push([tu().clone().multiply(macierz(-sz/2-.1+i*.38,top+.13,0,Math.PI/2,0,0,V(1.25,1.25,1))),.7+R()*.4,R()]);
     daj('gladki',klocek(sz+.3,.14,.24),0,wy-.05,g/2+.1,0,0,0,o.obr);for(let i=0;i<sz/.6;i++)daj('drewno',klocek(.09,.12,.5),-sz/2+.3+i*.6,wy+.06,g/2+.22,0,0,0,0x8b6a4c);
     // drzwi w kamiennym łuku
-    const f=g/2,dx=o.dx||0;w(macierz(dx,0,f),()=>{for(const q of [-1,1])daj('mur',klocek(.26,2.05,.22,.9),q*.72,1.02,.06);daj('mur',luk(.59,.26,.17),0,2.05,0);daj('drewno',klocek(1.18,2.05,.07,.9),0,1.02,.03,0,0,0,o.drzwi);daj('drewno',new THREE.CircleGeometry(.59,20,0,Math.PI),0,2.05,.05,0,0,0,o.drzwi);
-      for(let i=0;i<4;i++)for(let j=0;j<4;j++)daj('zelazo',new THREE.SphereGeometry(.026,8,6),-.42+i*.28,.4+j*.48,.075);daj('zelazo',new THREE.TorusGeometry(.065,.013,6,16),.32,1.12,.10);daj('mur',klocek(1.7,.16,.55,.8),0,.08,.3);
+    const f=g/2,dx=o.dx||0;w(macierz(dx,0,f),()=>{for(const q of [-1,1])daj('mur',klocek(.26,2.05,.22,.9),q*.72,1.02,.06);daj('mur',luk(.59,.26,.17),0,2.05,0);if(!o.izba)daj('drewno',klocek(1.18,2.05,.07,.9),0,1.02,.03,0,0,0,o.drzwi);daj('drewno',new THREE.CircleGeometry(.59,20,0,Math.PI),0,2.05,.05,0,0,0,o.drzwi);
+      if(!o.izba){for(let i=0;i<4;i++)for(let j=0;j<4;j++)daj('zelazo',new THREE.SphereGeometry(.026,8,6),-.42+i*.28,.4+j*.48,.075);daj('zelazo',new THREE.TorusGeometry(.065,.013,6,16),.32,1.12,.10)}daj('mur',klocek(1.7,.16,.55,.8),0,.08,.3);
       w(macierz(1.25,2.35,.05),()=>{daj('zelazo',klocek(.03,.03,.32),0,.16,.16);daj('lampa',walec(.085,.06,.2,6),0,-.02,.3);daj('zelazo',new THREE.ConeGeometry(.12,.1,6),0,.13,.3)})});
     for(const [X,Y,q] of o.okna)okno(X,Y,f,{...o,sz:.95,wy:1.35,...(q||{})});
     w(macierz(0,0,0,Math.PI),()=>{for(let y=1.85;y<wy-.7;y+=2.85)for(const q of [-1,1])okno(q*sz*.25,y,f,{...o,sz:.95,wy:1.35,kwiaty:y<2&&q>0});if(sz>7)daj('drewno',klocek(1,2.05,.1),0,1.05,f+.02,0,0,0,o.drzwi)});
     if(o.balkon){const [X,Y,W]=o.balkon;w(macierz(X,Y,f),()=>{daj('gladki',klocek(W,.14,.95),0,0,.47,0,0,0,o.obr);for(const q of [-1,1])daj('zelazo',klocek(.05,.35,.6),q*(W/2-.2),-.22,.3,0,.6);const n=W/.12|0;for(let i=0;i<=n;i++)daj('zelazo',klocek(.016,.92,.016),-W/2+.03+i*(W-.06)/n,.53,.92);for(const q of [-1,1])for(let i=0;i<7;i++)daj('zelazo',klocek(.016,.92,.016),q*(W/2-.03),.53,.05+i*.14);daj('zelazo',klocek(W,.035,.045),0,1,.92);for(const q of [-1,1])daj('zelazo',klocek(.045,.035,.92),q*(W/2-.03),1,.47);for(let i=0;i<W/.6;i++)donica(-W/2+.35+i*.6,.72,.8,'pelargonia',.07)})}
-    if(o.pnacze){const [X,W,Hh]=o.pnacze;for(let i=0;i<W*Hh*26;i++){const a=R(),b=Math.pow(R(),.7),q=(R()-.5)*W*(.35+.65*b);pek(R()<.8?'kwiat':'pomarancza',X+q,.3+b*Hh,f+.08+R()*.28*b,(R()-.5)*.8,.35,1,.42+R()*.25,.65+R()*.5+a*.05)}daj('kora',walec(.04,.07,Hh*.8,7),X,Hh*.4,f+.09,0,0,.05,0x8f7d68)}
-    for(let a=-1;a<2;a++)przeszkody.push(...[-1,0,1].map(b=>{const p=V(a*(sz/2-g*.25),0,b*g*.28).applyMatrix4(tu());return{x:p.x,z:p.z,r:g*.36}}));
+    if(o.pnacze){const [X,W,Hh]=o.pnacze;for(let i=0;i<W*Hh*26;i++){const a=R(),b=Math.pow(R(),.7),q=(R()-.5)*W*(.35+.65*b);pek(R()<.8?'kwiat':'pomarancza',X+q,.3+b*Hh,f+(o.izba?.24:.08)+R()*.28*b,(R()-.5)*.8,.35,1,.42+R()*.25,.65+R()*.5+a*.05)}daj('kora',walec(.04,.07,Hh*.8,7),X,Hh*.4,f+.09,0,0,.05,0x8f7d68)}
+    if(!o.izba)for(let a=-1;a<2;a++)przeszkody.push(...[-1,0,1].map(b=>{const p=V(a*(sz/2-g*.25),0,b*g*.28).applyMatrix4(tu());return{x:p.x,z:p.z,r:g*.36}}));
     cze('dom',o);if(o.slowa)o.slowa();
     cienPod(0,0,sz,g);domy.push({x,z,r:Math.hypot(sz,g)*.44,h:top});
   });
@@ -276,7 +278,7 @@ function plac(){
 }
 /* trawa: jedna kępa powielona wokół gracza; położenie, wysokość i brak trawy na bruku czyta z tekstury terenu */
 /* wydeptane miejsca przy domach: [x, z, promień] */
-const WYDEPTANE=[],niski=(x,z)=>{let m=1;for(const [a,b,r] of WYDEPTANE){const d=Math.hypot(x-a,z-b);if(d<r)m=Math.min(m,gl(r*.62,r,d))}return m};
+const WYDEPTANE=[],WYCIETE=[],niski=(x,z)=>{let m=1;for(const q of WYCIETE){const e=q.m,a=Math.abs(e[0]*x+e[8]*z+e[12])-q.a,b=Math.abs(e[2]*x+e[10]*z+e[14])-q.b,d=Math.max(a,b);if(d<.7)m=Math.min(m,gl(.05,.7,d))}for(const [a,b,r] of WYDEPTANE){const d=Math.hypot(x-a,z-b);if(d<r)m=Math.min(m,gl(r*.62,r,d))}return m};
 function trawa(ile){
   const n=512,d=new Float32Array(n*n*4);for(let y=0;y<n;y++)for(let x=0;x<n;x++){const X=(x+.5)/n*SW.w+SW.x,Z=(y+.5)/n*SW.d+SW.z;d.set([H(X,Z,0,1),trawaTu(X,Z)*niski(X,Z),fbm(X/160+2,Z/160+2,24,3,200),1],(y*n+x)*4)}
   const t=new THREE.DataTexture(d,n,n,THREE.RGBAFormat,THREE.FloatType);t.minFilter=t.magFilter=rend.extensions.has('OES_texture_float_linear')?THREE.LinearFilter:THREE.NearestFilter;t.needsUpdate=true;TERU.value=t;
@@ -353,4 +355,4 @@ const koniec=new ShaderPass({uniforms:{tDiffuse:{value:null},uSl:{value:new THRE
     c*=uEks/.6;c=aces(c);float l=dot(c,vec3(.2126,.7152,.0722));c=mix(vec3(l),c,1.10);c=pow(c,vec3(1./2.2));vec2 v=vUv-.5;c*=1.-dot(v,v)*.10;c+=(h(gl_FragCoord.xy+fract(uC)*91.)-.5)*.014;gl_FragColor=vec4(c,texture2D(tDiffuse,vUv).a);}`});
 
 
-export {TERU,THREE,$,V,dotyk,spokojnie,rng,R,kl,gl,mix,plotno,rend,scena,kam,czas,slonceU,slonceK,wiatrU,srodekU,siec,szum,fbm,TK,te,MORZE,SW,NX,NZ,GS,GSY,gX,gZ,KRAWEDZ,srodekKan,MOST,PLASKIE,ZEJSCIE,DROGI,odLinii,odDrogi,dnoKan,lustroRzeki,H,trawaTu,WYDEPTANE,PLAC,wstrzyk,mat,materialy,uklad,CZE,cele,przeszkody,macierz,tu,w,daj,zlej,grupa,klocek,decha,toczony,walec,luk,slowo,przeszkoda,pek,korona,zlejLiscie,pien,drzewoP,oliwka,cyprys,donica,okno,latarnia,lampy,polac,dom,cienPod,dzwonnica,domy,plac,trawa,dachy,cienie,krople,nieboU,niebo,PORY,slonce,sm,swiatlaL,ciala,niebiosa,ustawPore,otoczenie,mieszaj,koniec,stanKr};
+export {TERU,THREE,$,V,dotyk,spokojnie,rng,R,kl,gl,mix,plotno,rend,scena,kam,czas,slonceU,slonceK,wiatrU,srodekU,siec,szum,fbm,TK,te,MORZE,SW,NX,NZ,GS,GSY,gX,gZ,KRAWEDZ,srodekKan,MOST,PLASKIE,ZEJSCIE,DROGI,odLinii,odDrogi,dnoKan,lustroRzeki,H,trawaTu,WYDEPTANE,WYCIETE,OKIENNICE,PLAC,wstrzyk,mat,materialy,uklad,CZE,cele,przeszkody,macierz,tu,w,daj,zlej,grupa,klocek,decha,toczony,walec,luk,slowo,przeszkoda,pek,korona,zlejLiscie,pien,drzewoP,oliwka,cyprys,donica,okno,latarnia,lampy,polac,dom,cienPod,dzwonnica,domy,plac,trawa,dachy,cienie,krople,nieboU,niebo,PORY,slonce,sm,swiatlaL,ciala,niebiosa,ustawPore,otoczenie,mieszaj,koniec,stanKr};
