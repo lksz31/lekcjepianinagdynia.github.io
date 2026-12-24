@@ -388,6 +388,7 @@ img{user-select:none;-webkit-user-drag:none;}
 .tok.long.now .lane u{animation:laneRun 0.6s linear infinite;}
 .tok.long .pics.go .lane{animation:none;box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 40%,transparent);}
 .tok.long .pics.go .lane em,.tok.long .pics.go .lane u{opacity:0;}
+.tok.long .pic img{scale:var(--fx,1) 1;}                    /* --fx: -1 = obrazek odbity, żeby postać patrzyła tam, dokąd jedzie */
 .tok.long .pics.go .pic img{animation:laneRide 0.28s ease-in-out infinite;}
 .tok.long .pics.back .pic{transition:transform 0.45s cubic-bezier(.4,0,.3,1);}
 .tok.long .pics.back .fill{transition:width 0.45s cubic-bezier(.4,0,.3,1);}
@@ -397,7 +398,7 @@ img{user-select:none;-webkit-user-drag:none;}
 .tok.chord.long .pics{background:none;border:none;padding:0;}
 @keyframes laneCall{0%,100%{box-shadow:0 0 0 3px rgba(255,179,0,0.35);}50%{box-shadow:0 0 0 8px rgba(255,179,0,0.6);}}
 @keyframes laneRun{to{-webkit-mask-position:calc(var(--u) * 0.26) 50%;mask-position:calc(var(--u) * 0.26) 50%;}}
-@keyframes laneRide{0%,100%{transform:translateY(0) rotate(4deg);}50%{transform:translateY(-6%) rotate(9deg);}}
+@keyframes laneRide{0%,100%{transform:translateY(0) rotate(calc(var(--fx,1) * 4deg));}50%{transform:translateY(-6%) rotate(calc(var(--fx,1) * 9deg));}}
 .tok .syl{font-weight:900;font-size:calc(var(--u) * 0.24);min-height:calc(var(--u) * 0.3);color:var(--navy);margin-top:2px;}
 .strip .tok .pic img{animation:idleBounce 1.8s ease-in-out infinite;animation-delay:calc(var(--i) * -0.18s);}
 .tok.now .pic img{animation:nowBounce 0.62s ease-in-out infinite;}
@@ -410,7 +411,7 @@ img{user-select:none;-webkit-user-drag:none;}
 .tok .pic.gone.shake img{animation:jumpOff 0.8s cubic-bezier(.3,.6,.5,1) forwards;}
 @keyframes idleBounce{0%,100%{transform:translateY(0) scale(1,1);}50%{transform:translateY(-4%) scale(0.98,1.03);}}
 @keyframes nowBounce{0%,100%{transform:translateY(0) scale(1.08,0.92);}50%{transform:translateY(-26%) scale(0.95,1.07);}}
-@keyframes jumpOff{0%{transform:translate(0,0) rotate(0);opacity:1;}35%{transform:translate(20%,-90%) rotate(-20deg);opacity:1;}100%{transform:translate(120%,170%) rotate(160deg) scale(0.6);opacity:0;}}
+@keyframes jumpOff{0%{transform:translate(0,0) rotate(0);opacity:1;}35%{transform:translate(calc(var(--fx,1) * 20%),-90%) rotate(calc(var(--fx,1) * -20deg));opacity:1;}100%{transform:translate(calc(var(--fx,1) * 120%),170%) rotate(calc(var(--fx,1) * 160deg)) scale(0.6);opacity:0;}}
 @keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
 
 /* ── nakładki ── */
@@ -716,7 +717,7 @@ img{user-select:none;-webkit-user-drag:none;}
 <script src="js/dane.js?v=202612241500"></script>
 <script src="js/dzwiek.js?v=202612211500"></script>
 <script src="js/harmonia.js?v=202612172200"></script>
-<script src="js/gra.js?v=202612242100"></script>
+<script src="js/gra.js?v=202612242200"></script>
 <script src="js/minigry.js?v=202612241400"></script>
 <script src="js/final.js?v=202612241400"></script>
 <script src="js/shadery.js?v=202612240900"></script>
@@ -726,6 +727,6 @@ img{user-select:none;-webkit-user-drag:none;}
 <script src="js/burza.js?v=202612240900"></script>
 <script src="js/wczytaj.js?v=202612242100"></script>
 <script src="js/menu.js?v=202612242100"></script>
-<script type="module" src="js/gora.js?v=202612242100"></script>
+<script type="module" src="js/gora.js?v=202612242200"></script>
 </body>
 </html>

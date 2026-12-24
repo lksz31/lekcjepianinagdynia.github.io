@@ -1235,7 +1235,7 @@ if (R) {
   const kib = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 1.6), kibMat);
   const kibSh = new THREE.Mesh(new THREE.CircleGeometry(0.55, 24), new THREE.MeshBasicMaterial({ color: '#2a3328', transparent: true, opacity: 0.22, depthWrite: false, depthTest: false }));
   kibSh.renderOrder = 31; kib.renderOrder = 32; M.add(kibSh); M.add(kib);
-  let kibImg = '', kibU = -1;
+  let kibImg = '', kibU = -1, kibDir = 1, kibTurn = 1, kibPx = null;   // kibDir: dokąd postać jest zwrócona (1 = w prawo), kibTurn: płynny obrót
 
   /* stan i sterowanie: przeciąganie przesuwa w bok bez końca */
   let far = false, data = null, cur = 0, camU = 0, camX = 0, vel = 0, drag = false, moved = 0, lx = 0, autoPan = true, camY = 3, running = false, last = 0, box = null;
@@ -1546,7 +1546,12 @@ if (R) {
       // postać idzie środkiem ścieżki, ale przy zadaniu staje OBOK kafelka (tam, gdzie jest luźniej), żeby go nie zasłaniać
       const near = kp.lift ? 0 : Math.pow(Math.abs(2 * f - 1), 3), at = marks[Math.round(kibU)], sd = at ? standAt(at) : { x: 0, y: 0 };
       const ox = sd.x * near, oy = sd.y * near;
-      lay(kib, kx, ky, 0.14, 1.2, 1, 1, ox, 0.8 + kb + oy); lay(kibSh, kx, ky, 0.1, 0, 1, 0.45, ox, 0.05 + kb + oy); if (kp.lift || far) kibSh.visible = false;
+      // idzie przodem w stronę marszu, a gdy stoi przy zadaniu, patrzy na jego kafelek
+      const mv = kibPx === null ? 0 : wrapTo(kx, kibPx) - kibPx; kibPx = kx;
+      if (Math.abs(goalU - kibU) < 0.04) { if (sd.x) kibDir = sd.x < 0 ? 1 : -1; } else if (Math.abs(mv) > 1e-4) kibDir = mv > 0 ? 1 : -1;
+      kibTurn += (kibDir - kibTurn) * Math.min(1, dt * 12);
+      const ks = (Math.abs(kibTurn) < 0.12 ? 0.12 * kibDir : kibTurn) * (data.kibicFace || 1);
+      lay(kib, kx, ky, 0.14, 1.2, ks, 1, ox, 0.8 + kb + oy); lay(kibSh, kx, ky, 0.1, 0, 1, 0.45, ox, 0.05 + kb + oy); if (kp.lift || far) kibSh.visible = false;
       cover.forEach(s => { const u = s.userData; u.dx += u.sp * dt; if (u.dx > 32) u.dx -= 64; const yy = fogY + u.r * 2.6 + u.dy, show = yy < TOP + 6 && !far;
         s.visible = show; if (show) { const q = u.dx - camX, dx = q - 64 * Math.round(q / 64); s.position.set(camX + dx, yy, zBase(yy) + 0.5 + (u.r % 2) * 0.3); } });
       sky.forEach(s => { const u = s.userData; u.x += u.sp * dt; if (u.x > 110) u.x = -110; { const q = u.x - camX * 0.3, dx = q - 220 * Math.round(q / 220); s.position.set(camX + dx, camY + u.dy, u.z); } });

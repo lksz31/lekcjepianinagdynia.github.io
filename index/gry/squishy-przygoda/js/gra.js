@@ -47,11 +47,16 @@ const SQ_POSED = 'CDEFGAH';
 function poseImg(k, pose) {
   return SQ_POSED.includes(k) && pose !== 'stoi' ? 'zwierzatka/' + k + '-' + pose + '.webp' + SQ_IMGV : (ch(k) || {}).img;
 }
-function setPose(img, k, pose, backMs) {
+/* w którą stronę postać patrzy na obrazku: L = w lewo, R = w prawo; gdy idzie w drugą stronę, obrazek trzeba odbić */
+const SQ_LOOKS_R = { E: 1, jurek: 1, bablo: 1, smyk: 1, 'F-ups': 1, 'H-ups': 1 };
+const lookFx = (k, pose, dir) => ((SQ_LOOKS_R[k + '-' + pose] || SQ_LOOKS_R[k] ? 'R' : 'L') === dir ? 1 : -1);
+/* img.dataset.dir (tor długiej nuty): postać ma być zwrócona w tę stronę w każdej pozie; dir = strona tylko na czas tej pozy */
+function setPose(img, k, pose, backMs, dir) {
   if (!img || !SQ_POSED.includes(k)) return;
   clearTimeout(img._pt);
-  img.src = poseImg(k, pose);
-  if (backMs) { img._pt = setTimeout(() => { if (img.isConnected) img.src = poseImg(k, img.dataset.base || 'stoi'); }, backMs); }
+  const put = (p, d) => { img.src = poseImg(k, p); if (img.dataset.dir) img.style.setProperty('--fx', lookFx(k, p, d || img.dataset.dir)); };
+  put(pose, dir);
+  if (backMs) { img._pt = setTimeout(() => { if (img.isConnected) put(img.dataset.base || 'stoi'); }, backMs); }
 }
 SQ_POSED.split('').forEach(k => ['skacze', 'leci', 'ups'].forEach(p => { const im = new Image(); im.src = 'zwierzatka/' + k + '-' + p + '.webp' + SQ_IMGV; }));
 
@@ -154,7 +159,7 @@ function renderMap(kc, cur) {
   // Śpiąca Góra (pseudo-3D, js/gora.js); dopóki się nie wczyta albo gdy brak WebGL — płaska mapa
   if (window.SqGora) {
     window.SqGora.show(box, {
-      cur: cur < 0 ? STATIONS.length - 1 : cur, kibicImg: kc.img,   // wszystko ukończone: kibic zostaje przy basenie
+      cur: cur < 0 ? STATIONS.length - 1 : cur, kibicImg: kc.img, kibicFace: lookFx(ST.kibic, 'stoi', 'R'),   // wszystko ukończone: kibic zostaje przy basenie
       // żyzność góry: ile zadanek każdego rozdziału już przegrano (ostatnia wartość = cała przygoda)
       life: (() => { const f = SQ_CHAPTERS.map((_, ci) => { const c = STATIONS.filter(s => s.ch === ci && !s.game); return c.filter(s => (ST.stars[s.id] || 0) > 0).length / c.length; });
         return f.concat([f.every(v => v >= 1) ? 1 : 0]); })(),
@@ -198,7 +203,7 @@ function renderMap(kc, cur) {
       const [x, y] = pts[ci][k], un = stUnlocked(s.idx), stars = ST.stars[s.id] || 0;
       const icon = s.game ? SQ_GAMES[s.game].icon : s.fly ? SQ_FLY_LEVELS[s.fly].icon : '<b>' + s.ex + '</b>';
       h += '<button class="mnode' + (s.fly ? ' fly' : '') + (s.game ? ' game' : '') + (un ? '' : ' locked') + (stars ? ' done' : '') + (s.idx === cur ? ' current' : '') + '" data-i="' + s.idx + '" style="left:' + x + '%;top:' + y + '%" title="' + esc(stTitle(s)) + '">' +
-        (s.idx === cur ? '<img class="here" src="' + kc.img + '" alt=""><em class="go">GRAJ!</em>' : '') +
+        (s.idx === cur ? '<img class="here" src="' + kc.img + '" style="scale:' + lookFx(ST.kibic, 'stoi', 'R') + ' 1" alt=""><em class="go">GRAJ!</em>' : '') +
         '<span class="mc">' + (un ? icon : '<img class="lk" src="ui/klodka.webp" alt="🔒">') + '</span>' +
         (un ? '<span class="ms">' + [1, 2, 3].map(n => '<i class="' + (n <= stars ? 'on' : '') + '">★</i>').join('') + '</span>' : '') + '</button>';
     });
@@ -726,7 +731,7 @@ function stripHTML(li) {
     return '<div class="tok' + (t.long ? ' long' : '') + (t.notes.length > 1 ? ' chord' : '') + '" data-t="' + idx + '" style="--i:' + idx + '">' +
       '<div class="fing">' + (t.fing ? t.fing.map(f => '<span>' + f + '</span>').join('') : '') + '</div>' +
       '<div class="pics"' + (t.long ? ' style="--c:' + c0.color + '"' : '') + '>' + (t.long ? '<span class="lane"><i class="fill"></i><em>trzymaj</em><u></u><b>★</b></span>' : '') +
-      t.notes.map(n => { const c = ch(n); return '<div class="pic" data-n="' + n + '"><img src="' + c.img + '" alt="' + n + '"><span class="nl" style="background:' + c.color + '">' + n + '</span></div>'; }).join('') +
+      t.notes.map(n => { const c = ch(n); return '<div class="pic" data-n="' + n + '"><img src="' + c.img + '" alt="' + n + '"' + (t.long ? ' data-dir="R" style="--fx:' + lookFx(n, 'stoi', 'R') + '"' : '') + '><span class="nl" style="background:' + c.color + '">' + n + '</span></div>'; }).join('') +
       '</div><div class="syl">' + esc(t.syl || '') + '</div></div>';
   }).join('') + '</div>').join('');
   return h;
@@ -865,7 +870,7 @@ function endHold(full) {
   h.lane.style.setProperty('--p', 0);                // zwierzątko zjeżdża z powrotem na początek toru
   const el = curTokEl();
   if (el) {
-    el.querySelectorAll('.pic').forEach(p => { p.classList.remove('held'); setPose(p.querySelector('img'), p.dataset.n, 'ups', 650); });
+    el.querySelectorAll('.pic').forEach(p => { p.classList.remove('held'); setPose(p.querySelector('img'), p.dataset.n, 'ups', 650, 'L'); });   // wraca, więc odwraca się w lewo
     bubble(el, 'Za krótko! <b>Trzymaj</b> klawisz, aż dojadę do gwiazdki.', 2200, { tag: 'strip' });
   }
   hintKey(tok.notes[0]);
