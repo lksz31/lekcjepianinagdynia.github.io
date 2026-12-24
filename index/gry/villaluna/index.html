@@ -9,10 +9,18 @@
 <title>Villaluna: miasto bez słów</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styl.css?v=12">
+<link rel="preload" as="image" href="start/szkic.webp" media="(orientation:landscape)"><link rel="preload" as="image" href="start/szkic-p.webp" media="(orientation:portrait)">
+<link rel="stylesheet" href="styl.css?v=13">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 </head>
 <body>
+<div id="start" aria-hidden="true">
+  <picture class="szkic"><source media="(orientation:portrait)" srcset="start/szkic-p.webp"><img src="start/szkic.webp" alt=""></picture>
+  <div class="farba"><picture><source media="(orientation:portrait)" srcset="start/plac-p.webp"><img src="start/plac.webp" alt=""></picture></div>
+  <canvas></canvas>
+</div>
+<p id="postep" role="status">Rozkładam płótno…</p>
+<script src="start.js?v=1"></script>
 <canvas id="plotno" aria-label="Hiszpańska wieś w 3D"></canvas>
 <div id="metka" class="ukryte" hidden></div>
 <div id="celownik" hidden aria-hidden="true"><i></i><i></i><i></i><i></i><div id="kropki"></div><span id="zblizenie"></span></div>
@@ -32,31 +40,31 @@
 <section id="slowo" class="ukryte" hidden role="dialog" aria-label="Palabra"></section>
 <section id="polaroid" class="ukryte" hidden role="dialog" aria-modal="true" lang="es" aria-label="La foto"></section>
 <section id="kreator" hidden aria-label="Karta pasażera"></section>
-<canvas id="tytul" hidden aria-hidden="true"></canvas><div id="czern" aria-hidden="true"></div><button id="pominFilm" type="button" hidden lang="es">Saltar</button>
-<main id="list"><div class="papier">
-  <p class="stempel" lang="es">Villaluna</p>
-  <h1>Miasto bez słów</h1>
-  <div id="zaproszenie" hidden>
-  <p class="reka"><span lang="es">Queridos:</span><br>przyjedźcie na obiad. Mieszkam nad kanionem, w ostatnim domu przed łąką. Weźcie apetyt i dużo do opowiadania.<br><span lang="es">Un beso,</span> tía Rosa</p>
-  <input id="imie" type="hidden">
-  <div class="guziki"><button id="jade" class="duzy">Gram solo</button><button id="zapros" class="duzy">Gramy razem</button><button type="button" id="postacB" class="gzik">Zmień postać</button></div>
-  <form id="mamKod"><label>Mam kod od drugiej osoby <input id="kod" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false"></label><button>Dołącz</button></form>
-  <details id="jakGrac"><summary>Jak się gra</summary>
-  <p class="maly">Mieszkańcom odpowiadasz na głos, po hiszpańsku, więc przyda się mikrofon. Mowę rozpoznaje usługa Twojej przeglądarki. Bez mikrofonu też się da: odpowiedzi można wybierać ręką.</p>
-  <p class="maly">Można grać w pojedynkę albo z drugą osobą na jej własnym urządzeniu, przez internet. Drugą osobę zaprosisz też później, z notesu. Każda osoba tworzy swoją postać.</p>
-  <p class="maly">W grze wszystko jest po hiszpańsku. Dotknij słowa, a zobaczysz tłumaczenie i skąd pochodzi. Dotknij go drugi raz, a trafi do trudnych słów w notesie. Słowo na przycisku sprawdzisz, przytrzymując je dłużej.</p>
-  <p class="maly">Klikaj osoby i rzeczy, żeby coś z nimi zrobić. Przytrzymaj palec na ekranie albo przycisk myszy, a otworzy się koło z aparatem, notesem i narzędziami.</p>
-  <p class="maly dotykiem">Chodzisz, przesuwając kciukiem w lewym dolnym rogu, a stuknięcie w tym miejscu to skok.</p>
-  <p class="maly mysza">Chodzisz strzałkami albo klawiszami WSAD, spacja to skok. Mysz zostaje w grze, a klawisz Esc ją uwalnia.</p>
-  </details></div>
-  <p id="stan" role="status">Rozkładam mapę…</p>
-</div></main>
+<div id="czern" aria-hidden="true"></div><button id="pominFilm" type="button" hidden lang="es">Saltar</button>
+<main id="list" hidden>
+  <form id="kImie" class="krok"><label for="imie">Jak masz na imię?</label><input id="imie" maxlength="14" autocomplete="given-name" autocapitalize="words" spellcheck="false" enterkeyhint="next"><button>dalej</button></form>
+  <div id="kIlu" class="krok" hidden><p><span id="hej"></span>Grasz w pojedynkę czy z kimś?</p><div class="wybor"><button id="jade" type="button">w pojedynkę</button><button id="zKims" type="button">z kimś</button></div><div class="wybor male"><button id="postacB" type="button">zmień postać</button><button id="noweImie" type="button">zmień imię</button></div></div>
+  <div id="kKto" class="krok" hidden><p>Kto zaprasza?</p><div class="wybor"><button id="zapros" type="button">ja zapraszam</button><button id="mamK" type="button">mam kod</button></div><div class="wybor male"><button class="wroc" type="button">wróć</button></div></div>
+  <form id="mamKod" class="krok" hidden><label for="kod">Wpisz kod od drugiej osoby</label><input id="kod" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false"><button>dołącz</button><div class="wybor male"><button class="wroc" type="button">wróć</button></div></form>
+  <div id="kKod" class="krok" hidden><p>Wyślij drugiej osobie ten link albo kod:</p><div id="kodTu"></div><p class="cicho">Możesz ruszać od razu, ona dołączy w trakcie.</p><div class="wybor"><button id="dalejK" type="button">dalej</button></div></div>
+  <p id="stan" role="status"></p>
+  <button id="jakB" type="button" aria-expanded="false" aria-controls="jakGrac">jak się gra</button>
+  <div id="jakGrac" class="papier" hidden>
+  <h2>Jak się gra</h2>
+  <p>Mieszkańcom odpowiadasz na głos, po hiszpańsku, więc przyda się mikrofon. Mowę rozpoznaje usługa Twojej przeglądarki. Bez mikrofonu też się da: odpowiedzi można wybierać ręką.</p>
+  <p>Można grać w pojedynkę albo z drugą osobą na jej własnym urządzeniu, przez internet. Drugą osobę zaprosisz też później, z notesu. Każda osoba tworzy swoją postać.</p>
+  <p>W grze wszystko jest po hiszpańsku. Dotknij słowa, a zobaczysz tłumaczenie i skąd pochodzi. Dotknij go drugi raz, a trafi do trudnych słów w notesie. Słowo na przycisku sprawdzisz, przytrzymując je dłużej.</p>
+  <p>Klikaj osoby i rzeczy, żeby coś z nimi zrobić. Przytrzymaj palec na ekranie albo przycisk myszy, a otworzy się koło z aparatem, notesem i narzędziami.</p>
+  <p class="dotykiem">Chodzisz, przesuwając kciukiem w lewym dolnym rogu, a stuknięcie w tym miejscu to skok.</p>
+  <p class="mysza">Chodzisz strzałkami albo klawiszami WSAD, spacja to skok. Mysz zostaje w grze, a klawisz Esc ją uwalnia.</p>
+  <button type="button" id="jakZ">zamknij</button></div>
+</main>
 <script src="vendor/peerjs.min.js"></script>
 <script src="wspolne/slowka.js"></script>
 <script src="wspolne/fabula-dane.js"></script>
-<script src="wspolne/muzyka.js"></script>
+<script src="wspolne/muzyka.js?v=2"></script>
 <script src="wspolne/mowa.js"></script>
 <script src="wspolne/glos.js"></script>
-<script type="module" src="gra.js?v=21"></script>
+<script type="module" src="gra.js?v=22"></script>
 </body>
 </html>
