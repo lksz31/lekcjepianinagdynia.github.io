@@ -84,7 +84,7 @@ export const KSIAZKI={
   ['El del este *empuja* las puertas sin llamar.','empujar','pchać','Mover algo con fuerza hacia delante.','Ten ze wschodu pcha drzwi bez pukania.'],
   ['Y al del oeste nadie lo *nombra*, pero todos lo esperan.','nombrar','wymieniać z imienia','Decir el nombre de alguien o de algo.','A tego z zachodu nikt nie nazywa, ale wszyscy na niego czekają.']]}};
 /* zdanie bez słowa, ze słowem i sama jego forma w zdaniu */
-const cz=z=>{const [a,b,c]=z.split('*');return{luka:a+'………'+c,pelne:a+b+c,forma:b}};
+const cz=z=>{const [a,b,c]=z.split('*');return{luka:a+'\u2003\u2003\u2003'+c,pelne:a+b+c,forma:b}};
 export const SLOWA_KSIAZEK=()=>Object.values(KSIAZKI).flatMap(k=>k.s.map(s=>[s[1],s[2]]));
 
 /* ---------- książka jako rzecz: okładka, grzbiet i kartki ---------- */

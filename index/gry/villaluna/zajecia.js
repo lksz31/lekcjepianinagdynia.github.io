@@ -60,7 +60,10 @@ export const ZAJECIA={
    r(t,u){const s=sin(t*.9),z=max(0,sin(t*.37)-.93)*9;u.wedka.position.set(-.02,.60+.05*z,.34);u.wedka.rotation.set(-.05*s-.22*z,.03*sin(t*.5),0);u.chwyt(2,-.01,-.025,-.055,u.wedka);u.chwyt(1,.01,.075,.06,u.wedka);return{l:-1.25,p:-1.15,poch:-.03-.05*z}}},
   {m:'mar2',v:['remendar','naprawiać, łatać'],zd:['Marina está remendando la red.','Marina naprawia sieć.'],k:[0,.40,.52],y:.36,
    rz:{siec(){const g=new THREE.PlaneGeometry(.75,.70,12,12),p=g.attributes.position,u=g.attributes.uv;for(let i=0;i<p.count;i++){const a=p.getX(i),b=p.getY(i)+.35;p.setXYZ(i,a,.02-max(0,b-.28)*max(0,b-.28)*2.2+cos(a*9)*.018,.05+min(b,.36)+max(0,b-.36)*.25);u.setXY(i,u.getX(i)*3,u.getY(i)*3)}g.computeVertexNormals();daj('siatka',g,0,0,0,0,0,0,0x3f7a74)},igla(){daj('kolor',klocek(.018,.008,.13),0,0,0,0,0,0,0xe8b020);kij(0,0,-.06,.03,-.05,-.10,.002,0x3f7a74,'kolor')}},
-   r(t,u){const s=sin(t*2.6);u.siec.position.set(0,.34,.22);u.igla.position.set(-.07+.09*s,.44+.04*cos(t*2.6),.38);u.igla.rotation.y=1.2+.5*s;u.chwyt(2,0,.01,-.04,u.igla);u.chwyt(1,.19,.42,.35);return{l:-1.05,p:-1.20,poch:.08,siedzi:1}}}],
+   r(t,u){const s=sin(t*2.6);u.siec.position.set(0,.34,.22);u.igla.position.set(-.07+.09*s,.44+.04*cos(t*2.6),.38);u.igla.rotation.y=1.2+.5*s;u.chwyt(2,0,.01,-.04,u.igla);u.chwyt(1,.19,.42,.35);return{l:-1.05,p:-1.20,poch:.08,siedzi:1}}},
+  {m:'mar3',v:['trenzar','splatać'],zd:['Marina está trenzando una cuerda.','Marina splata linę.'],k:[0,.52,.42],y:.40,
+   rz:{lina(){for(let i=0;i<9;i++)for(const q of [0,1]){const a=i*1.3+q*PI;daj('lina',kul(.021,1,1,1.7,7),cos(a)*.013,-i*.042,sin(a)*.013,a,1.3,0,q?0xc9ab78:0xb99a68)}},pasmoL(){kij(0,0,0,.17,.05,.03,.012,0xc9ab78,'lina')},pasmoP(){kij(0,0,0,-.17,.05,.03,.012,0xb99a68,'lina')}},
+   r(t,u){const s=sin(t*2.9),c=cos(t*2.9);u.lina.position.set(0,.52,.36);u.lina.rotation.y=t*.9;for(const [q,z] of [[u.pasmoL,1],[u.pasmoP,-1]]){q.position.set(0,.52,.36);q.rotation.set(.25*c*z,0,.30*s*z)}u.chwyt(1,.165,.05,.03,u.pasmoL);u.chwyt(2,-.165,.05,.03,u.pasmoP);return{l:-1.15,p:-1.15,poch:.07,siedzi:1}}}],
  duende:[
   {m:'duende1',v:['tocar','grać (na instrumencie)'],zd:['Duende está tocando el tambor.','Duende gra na bębenku.'],k:[0,.46,.44],rz:{},r(t){const a=max(0,sin(t*8)),b=max(0,sin(t*8+PI));return{l:-.45*a,p:-.45*b,skok:.02*abs(sin(t*8)),obr:.12*sin(t*2)}}},
   {m:'duende2',v:['bailar','tańczyć'],zd:['Duende está bailando solo.','Duende tańczy w pojedynkę.'],k:[.22,.55,.18],rz:{},r(t){return{l:-.9-.5*sin(t*4),p:-.9+.5*sin(t*4),n:.5*sin(t*4),skok:.09*abs(sin(t*4)),obr:1.1*sin(t*1.0),kol:.10*sin(t*4)}}}],
@@ -87,6 +90,7 @@ export const ZAJECIA={
 const kr=new THREE.SphereGeometry(.011,6,5);let mKr=null;
 function zbuduj(z){const g=new THREE.Group(),u={g};for(const n in z.rz){const f=z.rz[n];let q;if(f)q=grupa(f);else{q=new THREE.Group();mKr??=new THREE.MeshStandardMaterial({color:0x8fd0f0,roughness:.15,emissive:0x2a6a90,emissiveIntensity:.5});for(let i=0;i<18;i++)q.add(new THREE.Mesh(kr,mKr))}g.add(q);u[n]=q}return u}
 /* miejsce pracy danej osoby w tej części dnia */
+ZAJECIA.mar.push(ZAJECIA.mar[2],ZAJECIA.mar[2]); // przy dźwigu bywa najczęściej
 export const praca=(id,los)=>{const l=ZAJECIA[id];if(!l)return null;const z=l[Math.floor(los*l.length)%l.length],m=MIEJSCE[z.m];return m?{x:m.x,z:m.z,k:m.k,y:m.y+(z.y||0),zaj:z}:null};
 const POZA={l:0,p:0,n:0,poch:0,skok:0,obr:0,kol:0,kuca:0};
 /* układa postać przy pracy: zwraca false, gdy nic teraz nie robi. sila: 0 przerwa (rozmowa), 1 praca */
