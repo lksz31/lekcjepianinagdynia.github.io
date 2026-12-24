@@ -99,6 +99,7 @@ const SQ_STORY = {
     ['E', 'Twoja muzyka ją uspokoiła — słyszysz? Góra już nie zgrzyta, tylko cichutko szumi strumykami.', 'gora/sceny/gora-spokojna.webp'],
     ['D', 'A echo, które uczyło się melodii… to góra nuciła razem z tobą!', 'gora/sceny/gora-spokojna.webp'],
     ['F', 'Znaleźliśmy wszystkich przyjaciół, a dolina znów jest kolorowa. Jesteś Mistrzem Squishy!', 'gora/sceny/mistrz.webp'],
+    ['A', 'A jeziorko na czubku jest pełne ciepłej wody… To basen! Kto pierwszy na pomoście?', 'gora/sceny/final-mgla.webp'],
     ['C', 'A prawdziwy szczyt… jest jeszcze wyżej, w chmurach. Ale to już następna przygoda!', 'gora/sceny/final-chmury.webp'],
   ],
   unlock: {
@@ -125,8 +126,8 @@ const SQ_FLY_LEVELS = {
        desc: 'Klawisze nie mają już podpisów — jak na prawdziwym pianinie! Patrz na czarne klawisze. I lecimy szybciej!' },
 };
 
-/* Minigry rytmiczne: paletka to dodatkowy przystanek na mapie (nie blokuje drogi),
-   ping-pong, skakanka i guma balonowa są zawsze dostępne w „Treningu” — z nutami, które już odkryto. */
+/* Minigry rytmiczne: dodatkowe przystanki na ścieżce (nie blokują drogi). Ping-pong, skakanka i guma balonowa
+   są poza tym zawsze dostępne w „Treningu” — z nutami, które już odkryto. */
 const SQ_GAMES = {
   pong:     { title: 'Ping-pong', icon: '🏓',
               desc: 'Gramy w ping-ponga! Zwierzątko odbija piłeczkę w twoją stronę — piłeczka ma jego kolor i literkę. <b>Naciśnij jego klawisz dokładnie wtedy, gdy piłeczka doleci do twojej paletki</b> (kiedy kółko się zamknie).' },
@@ -136,6 +137,8 @@ const SQ_GAMES = {
               desc: 'Burzowa chmurka zagradza ścieżkę i zrzuca krople z nutkami. <b>Zagraj nutkę każdej kropli, zanim spadnie</b> — kropla zamieni się w iskierkę, a chmurka z każdą złapaną kroplą będzie spokojniejsza. Na końcu się rozpogodzi i wyjdzie tęcza!' },
   guma:     { title: 'Guma balonowa', icon: '🫧',
               desc: 'Zwierzątka po kolei dmuchają balony z gumy, a reszta się bawi — potem się zamieniają. Zagraj nutkę tego, kto dmucha. <b>Duży balon</b>: trzymaj klawisz, aż balon trafi w zieloną strefę, i puść. <b>Mały balonik</b>: krótko naciśnij. Za duży balon pęka i oblepia buzię!' },
+  staw:     { title: 'Basen na szczycie', icon: '🏊',
+              desc: 'Woda wróciła, więc jeziorko na czubku góry to teraz ciepły basen! Zwierzątka skaczą z pomostu do wody. <b>Zagraj nutę zwierzątka dokładnie wtedy, gdy dotknie wody</b> — kiedy kółko na wodzie się zamknie. Z każdym skokiem jest trochę szybciej!' },
   paletka:  { title: 'Paletka', icon: '🏸',
               desc: 'Odbijaj piłeczkę paletką! Po drugiej stronie kręci się <b>kołowrotek ze zwierzątkami</b> i zatrzymuje się na tym, kto odbije piłeczkę. Gdy odbije Ela (E), ty też odbijasz klawiszem <b>E</b> — dokładnie wtedy, gdy piłeczka doleci do paletki. Graj w rytm melodii, inaczej piłeczka spadnie!' },
   linie:    { title: 'Podróż kolejką', icon: '🎼', names: ['', 'zwierzątka z literkami', 'zwierzątka bez literek', 'kolorowe nutki'],
@@ -148,16 +151,16 @@ const SQ_GAMES = {
 const SQ_CHAPTERS = [
   { name: 'Polanka Czesia', notes: 'CDE', icon: '🌼', host: 'C', unlocks: ['F', 'G'], img: 'tla/tlo-polanka.webp',
     bg: 'linear-gradient(180deg,#dff3ff 0%,#eafbe2 55%,#c8eec0 100%)',
-    stations: [{ fly: 1 }, { ex: 1 }, { ex: 2 }, { ex: 3 }, { fly: 2 }, { ex: 4 }, { ex: 5 }, { ex: 6 }, { game: 'burza', notes: 'CDE' }, { game: 'paletka', ex: 1 },
-               { ex: 7 }, { ex: 8 }, { ex: 9 }, { ex: 10 }, { fly: 3 }, { game: 'krzeselka', notes: 'CDEFG', ride: 1 }] },
+    stations: [{ fly: 1 }, { ex: 1 }, { ex: 2 }, { game: 'guma' }, { ex: 3 }, { fly: 2 }, { ex: 4 }, { ex: 5 }, { ex: 6 }, { game: 'burza', notes: 'CDE' }, { game: 'paletka', ex: 1 },
+               { ex: 7 }, { ex: 8 }, { game: 'skakanka' }, { ex: 9 }, { ex: 10 }, { game: 'pong' }, { fly: 3 }, { game: 'krzeselka', notes: 'CDEFG', ride: 1 }] },
   { name: 'Staw Feli', notes: 'CDEFG', icon: '🪷', host: 'F', unlocks: ['A', 'H'], img: 'tla/tlo-staw.webp',
     bg: 'linear-gradient(180deg,#e0f2fe 0%,#d7f0f7 55%,#bfe3ef 100%)',
-    stations: [{ fly: 1 }, { ex: 11 }, { ex: 12 }, { ex: 13 }, { ex: 14 }, { fly: 2 }, { ex: 15 }, { ex: 16 }, { game: 'paletka', ex: 12 },
-               { ex: 17 }, { ex: 18 }, { ex: 19 }, { ex: 20 }, { fly: 3 }, { game: 'krzeselka', notes: 'CDEFGAH', ride: 2 }] },
+    stations: [{ fly: 1 }, { ex: 11 }, { ex: 12 }, { game: 'pong' }, { ex: 13 }, { ex: 14 }, { fly: 2 }, { ex: 15 }, { game: 'guma' }, { ex: 16 }, { game: 'paletka', ex: 12 },
+               { ex: 17 }, { ex: 18 }, { game: 'skakanka' }, { ex: 19 }, { ex: 20 }, { fly: 3 }, { game: 'krzeselka', notes: 'CDEFGAH', ride: 2 }] },
   { name: 'Las Hani', notes: 'CDEFGAH', icon: '🌲', host: 'H', unlocks: [], img: 'tla/tlo-las.webp',
     bg: 'linear-gradient(180deg,#ecfdf5 0%,#d9f5e4 55%,#b9e6c9 100%)',
-    stations: [{ fly: 1 }, { ex: 21 }, { ex: 22 }, { ex: 23 }, { ex: 24 }, { fly: 2 }, { ex: 25 }, { ex: 26 }, { game: 'paletka', ex: 22 },
-               { ex: 27 }, { ex: 28 }, { ex: 29 }, { ex: 30 }, { fly: 3 }, { game: 'krzeselka', ride: 3 }, { ex: 31, boss: true }] },
+    stations: [{ fly: 1 }, { ex: 21 }, { ex: 22 }, { game: 'skakanka' }, { ex: 23 }, { ex: 24 }, { fly: 2 }, { ex: 25 }, { game: 'pong' }, { ex: 26 }, { game: 'paletka', ex: 22 },
+               { ex: 27 }, { ex: 28 }, { game: 'guma' }, { ex: 29 }, { ex: 30 }, { fly: 3 }, { game: 'krzeselka', ride: 3 }, { ex: 31, boss: true }, { game: 'staw' }] },   // po rozbiciu zatoru: basen w jeziorku na czubku
 ];
 
 const SQ_EX=[{"level":1,"title":"Schodki","instr":"Poznaj zwierzątka: <b>Czesio (C)</b>, <b>Dino (D)</b> i <b>Ela (E)</b>! Naciskaj je <b>po kolei, od lewej do prawej</b> — najpierw schodki w górę, potem w dół.","lines":["C D E- | E D C-","C D E D C-"]},

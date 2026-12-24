@@ -153,7 +153,7 @@ function renderMap(kc, cur) {
   // Śpiąca Góra (pseudo-3D, js/gora.js); dopóki się nie wczyta albo gdy brak WebGL — płaska mapa
   if (window.SqGora) {
     window.SqGora.show(box, {
-      cur, kibicImg: kc.img,
+      cur: cur < 0 ? STATIONS.length - 1 : cur, kibicImg: kc.img,   // wszystko ukończone: kibic zostaje przy basenie
       // żyzność góry: ile zadanek każdego rozdziału już przegrano (ostatnia wartość = cała przygoda)
       life: (() => { const f = SQ_CHAPTERS.map((_, ci) => { const c = STATIONS.filter(s => s.ch === ci && !s.game); return c.filter(s => (ST.stars[s.id] || 0) > 0).length / c.length; });
         return f.concat([f.every(v => v >= 1) ? 1 : 0]); })(),
@@ -166,7 +166,7 @@ function renderMap(kc, cur) {
           label: s.game ? SQ_GAMES[s.game].icon : s.fly ? SQ_FLY_LEVELS[s.fly].icon : String(s.ex),
           icon: s.game ? s.game : s.fly ? 'lot' + s.fly : null };   // własna ikonka ui/ikony/<icon>.webp (jeśli jest)
       }),
-      extra: ['pong', 'skakanka', 'guma'].map(g => ({ key: g, label: SQ_GAMES[g].icon, icon: g, title: SQ_GAMES[g].title + ' — trening' })),
+      extra: [],                                     // ping-pong, skakanka i guma są teraz zwykłymi poziomami na ścieżce; trening jest pod mapą
       onExtra: g => { SqAudio.pop(); openStation(practiceStation(g)); },
       onPick: (i, x, y) => {
         const a = document.createElement('div'); a.style.cssText = 'position:fixed;left:' + x + 'px;top:' + (y - 20) + 'px;width:1px;height:1px';
@@ -229,7 +229,12 @@ function stormCleared() { return STORM < 0 || (ST.stars[STATIONS[STORM].id] || 0
 /* bieżące zadanko: pierwsze nieukończone; przed chmurką zatrzymujemy się na rozmowę z nią */
 function currentStation() {
   const core = STATIONS.findIndex((s, i) => !s.game && stUnlocked(i) && !(ST.stars[s.id] > 0));
-  return !stormCleared() && stUnlocked(STORM) && (core < 0 || core > STORM) ? STORM : core;
+  if (!stormCleared() && stUnlocked(STORM) && (core < 0 || core > STORM)) return STORM;
+  const end = STATIONS.length - 1;                 // po finale kibic idzie do basenu na czubku góry
+  if (core < 0) return STATIONS[end].game && stUnlocked(end) && !(ST.stars[STATIONS[end].id] > 0) ? end : core;
+  let at = core;                                   // gry na ścieżce (balony, skakanka, ping-pong…) to zwykłe poziomy: kibic staje też przy nich, choć można je ominąć
+  for (let k = core - 1; k >= 0 && STATIONS[k].game; k--) if (!(ST.stars[STATIONS[k].id] > 0)) at = k;
+  return at;
 }
 function totalStars() { return Object.values(ST.stars).reduce((a, b) => a + b, 0); }
 function chapterDone(ci) { const core = STATIONS.filter(s => s.ch === ci && !s.game); return (ST.stars[core[core.length - 1].id] || 0) > 0; }
@@ -1118,7 +1123,7 @@ function finishStation(stars, stats) {
     '<div class="result-stats">' + stats + '</div>' +
     '<div class="portrait talk"><img src="' + kc.img + '" alt=""></div><div class="say">' + esc(msg) + '</div>' +
     '<div class="btns">' + (stars && next ? '<button class="big-btn" id="rNext">Dalej ▶</button>' : '') +
-    (s.game === 'guma' ? '<button class="big-btn" id="rCont">▶ Graj dalej</button>' : '') + '<button class="big-btn ' + (stars ? 'blue' : '') + '" id="rAgain">↻ Jeszcze raz</button><button class="big-btn gray" id="rMap">Mapa</button></div></div>');
+    (s.practice && s.game === 'guma' ? '<button class="big-btn" id="rCont">▶ Graj dalej</button>' : '') + '<button class="big-btn ' + (stars ? 'blue' : '') + '" id="rAgain">↻ Jeszcze raz</button><button class="big-btn gray" id="rMap">Mapa</button></div></div>');
   const sp = card.querySelectorAll('.result-stars span');
   // gwiazdki zapełniają się procentowo: zdobyte są pełne, a następna wypełnia się tyle, ile brakuje do niej w wyniku
   const pct = starPct(stars, stats), fill = Math.max(stars, Math.min(3, pct * 3));
