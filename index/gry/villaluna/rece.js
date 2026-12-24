@@ -9,7 +9,9 @@ const B={
  azada(){daj('drewno',walec(.015,.018,.8,9),0,.05,0,0,0,0,D);daj('metal',klocek(.17,.012,.13),0,.43,-.07,0,.5,0,M)},
  regadera(){daj('metal',toczony([[0,0],[.10,0],[.105,.19],[.09,.2],[.09,.02]],22),0,-.08,0,0,0,0,0x5a9a8a);daj('metal',walec(.014,.02,.27,9),0,.06,-.19,0,-1,0,0x5a9a8a);daj('metal',walec(.045,.02,.04,14),0,.13,-.31,0,-1,0,0xd0a040);daj('metal',new THREE.TorusGeometry(.09,.011,7,20,3.3).rotateY(Math.PI/2),0,.10,.03,0,0,0,0xd0a040)},
  cana(){daj('drewno',walec(.004,.015,1.7,7),0,.55,-.45,0,-.65,0,D);daj('metal',walec(.03,.03,.03,16).rotateZ(Math.PI/2),0,-.02,-.02,0,0,0,0xb8382c)}};
-const KOL={C:0xad9068,G:0x2a2a30,H:0xf0ece6,F:0xecca5a,A:0x678a66,D:0xa66f5f,E:0x90939a};
+/* ta sama bryła do koła ekwipunku */
+export const rzecz=n=>grupa(B[n]);
+export const KOL={C:0xad9068,G:0x2a2a30,H:0xf0ece6,F:0xecca5a,A:0x678a66,D:0xa66f5f,E:0x90939a};
 export function stworzRece(kam,zw){
   const gr=new THREE.Group(),m={};kam.add(gr);const lapa=grupa(()=>{daj('kolor',new THREE.SphereGeometry(.062,18,12).scale(1,.9,1.25),0,-.09,.03,0,0,0,KOL[zw]||0xb98a5a);daj('kolor',walec(.052,.07,.34,14).rotateX(Math.PI/2),0,-.13,.2,0,-.25,0,KOL[zw]||0xb98a5a)});gr.add(lapa);
   let co='mano',zam=0,kroki=0;

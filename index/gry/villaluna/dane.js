@@ -6,7 +6,7 @@ export const RZECZY={ // id → [hiszpański, polski, znaczek, cena w monetach]
  sardina:['la sardina','sardynka','🐟',9],dorada:['la dorada','dorada','🐠',18],trucha:['la trucha','pstrąg','🎣',15],pulpo:['el pulpo','ośmiornica','🐙',36],bota:['la bota vieja','stary but','🥾',1]};
 export const PLONY={tomate:4,zanahoria:3,maiz:5,calabaza:9,fresa:6}; // cena nasion
 export const NARZEDZIA={ // id → [hiszpański, polski, znaczek, co robi]
- mano:['la mano','ręka','✋','rozmawiaj, zbieraj, otwieraj'],camara:['la cámara','aparat','📷','fotografuj i poznawaj słowa'],hacha:['el hacha','siekiera','🪓','ścinaj drzewa'],pico:['el pico','kilof','⛏️','kop w jaskini'],azada:['la azada','motyka','🌱','spulchniaj ziemię i siej'],regadera:['la regadera','konewka','💧','podlewaj'],cana:['la caña de pescar','wędka','🎣','łów ryby']};
+ mano:['la mano','ręka','✋','Habla, coge cosas y abre puertas.'],camara:['la cámara','aparat','📷','Haz fotos y aprende palabras.'],hacha:['el hacha','siekiera','🪓','Corta árboles.'],pico:['el pico','kilof','⛏️','Pica en la cueva.'],azada:['la azada','motyka','🌱','Remueve la tierra y siembra.'],regadera:['la regadera','konewka','💧','Riega las plantas.'],cana:['la caña de pescar','wędka','🎣','Pesca.']};
 export const RYBY={morze:[['sardina',5],['dorada',3],['pulpo',1],['bota',1]],rzeka:[['trucha',6],['bota',1]]};
 /* etapy domu: słowa do przetłumaczenia i materiały; ostatnie słowo nazywa część domu */
 export const BUDOWA=[

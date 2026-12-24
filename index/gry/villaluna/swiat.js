@@ -1,6 +1,7 @@
 /* Villaluna: teren, kanion, morze, latarnia, wieś i domy. Tu powstaje to, co się nie zmienia, oraz domy budowane etapami. */
 import {CZ,CZ_MEBLI,uCioci,drobiazgi,stworzenia} from './slowa.js';
 import {THREE,V,dotyk,rng,R,kl,gl,mix,scena,czas,slonceU,srodekU,fbm,MORZE,SW,srodekKan,MOST,ZEJSCIE,DROGI,odLinii,odDrogi,dnoKan,lustroRzeki,H,trawaTu,PLAC,mat,CZE,cele,przeszkody,macierz,tu,w,daj,zlej,grupa,klocek,toczony,walec,luk,slowo,przeszkoda,pek,korona,zlejLiscie,pien,drzewoP,oliwka,cyprys,donica,okno,lampy,polac,dom,dzwonnica,plac,trawa,dachy,cienie,krople,stanKr} from './silnik.js';
+import {Pismo,kapnij} from './pismo.js';
 
 /* ---------- siatka terenu: raz policzona, potem czytana przez obraz, trawę i chodzenie ---------- */
 const NX=dotyk?320:400,NZ=dotyk?253:316,HT=new Float32Array((NX+1)*(NZ+1));
@@ -47,18 +48,19 @@ export function krajobraz(){
 
 /* ---------- szyldy: puste deski, na które wracają litery ---------- */
 export const szyldy={};
+const deska=id=>(g,W,Hh)=>{g.fillStyle='#efe4c9';g.fillRect(0,0,W,Hh);const r=rng(id.length*91+7);for(let i=0;i<60;i++){g.fillStyle=`rgba(120,84,40,${r()*.10})`;g.fillRect(0,r()*Hh,W,1+r()*2)}g.strokeStyle='#b99a63';g.lineWidth=6;g.strokeRect(5,5,W-10,Hh-10)};
 export function szyld(id,x,y,z,sz=1.9,ry=0){
   const c=document.createElement('canvas');c.width=512;c.height=Math.round(512*.27);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;
   w(macierz(x,y,z,ry),()=>{daj('drewno',klocek(sz+.12,sz*.27+.12,.06),0,0,0,0,0,0,0x8a6440);daj('zelazo',klocek(.03,.16,.03),-sz*.36,sz*.17+.06,0);daj('zelazo',klocek(.03,.16,.03),sz*.36,sz*.17+.06,0);
-    const m=new THREE.Mesh(new THREE.PlaneGeometry(sz,sz*.27),new THREE.MeshStandardMaterial({map:t,roughness:.8}));m.applyMatrix4(tu().clone().multiply(macierz(0,0,.035)));m.receiveShadow=true;scena.add(m);const p=V(0,0,.1).applyMatrix4(tu());szyldy[id]={c,t,p,napis:null}});
+    const m=new THREE.Mesh(new THREE.PlaneGeometry(sz,sz*.27),new THREE.MeshStandardMaterial({map:t,roughness:.8}));m.applyMatrix4(tu().clone().multiply(macierz(0,0,.035)));m.receiveShadow=true;scena.add(m);const p=V(0,0,.1).applyMatrix4(tu()),mac=m.matrix.clone();
+    szyldy[id]={c,t,p,napis:null,pismo:new Pismo(c,t,deska(id),{px:86,kap:u=>{const q=V((u-.5)*sz,-sz*.135-.03,.05).applyMatrix4(mac);kapnij(q,ziemia(q.x,q.z)+.01)}})}});
   piszSzyld(id,'');
 }
+/* caly: napis zostaje i jest pismem osoby grającej; same resztki liter są wypłowiałe */
 export function piszSzyld(id,napis,caly){
-  const s=szyldy[id];if(!s||s.napis===napis+caly)return;s.napis=napis+caly;const g=s.c.getContext('2d'),W=s.c.width,Hh=s.c.height;g.fillStyle='#efe4c9';g.fillRect(0,0,W,Hh);
-  const r=rng(id.length*91+7);for(let i=0;i<60;i++){g.fillStyle=`rgba(120,84,40,${r()*.10})`;g.fillRect(0,r()*Hh,W,1+r()*2)}g.strokeStyle='#b99a63';g.lineWidth=6;g.strokeRect(5,5,W-10,Hh-10);
-  if(napis){g.fillStyle='#1c4f9c';let px=86;g.textAlign='center';g.textBaseline='middle';do{g.font=`italic 700 ${px}px Georgia,"Times New Roman",serif`;px-=4}while(g.measureText(napis).width>W-60);g.shadowColor=caly?'#1c4f9c88':'transparent';g.shadowBlur=10;g.fillText(napis,W/2,Hh/2+4);g.shadowBlur=0}
-  s.t.needsUpdate=true;
-}
+  const s=szyldy[id];if(!s||s.napis===napis+caly)return;const byl=s.napis,p=s.pismo;s.napis=napis+caly;
+  if(caly&&napis&&byl!==null&&!/true$/.test(byl))return p.pisz(napis,{reka:1,czas:.9+napis.length*.16});
+  p.ustaw(napis,caly?{reka:1}:{kol:'#1c4f9c5e'})}
 
 /* ---------- drobiazgi z okolicy ---------- */
 const KOL={bialy:0xf6f0e2,krem:0xe9d9b8,drewno:0xa98058,ciemne:0x7a5a3c,glina:0xb5613c,nieb:0x2f6a9a};

@@ -100,6 +100,14 @@ export const malarz={U,rozmiar(w,h){obraz.setSize(w,h);kier.setSize(Math.ceil(w/
     const a=rend.autoClear,s=rend.shadowMap.autoUpdate;sklad.renderToScreen=false;sklad.render(dt);
     kopia.uniforms.t.value=sklad.readBuffer.texture;rend.autoClear=false;const m=mCien.uniforms;m.tG.value=sklad.writeBuffer.depthTexture;m.uOd.value=kam.projectionMatrixInverse;m.uSwi.value=kam.matrixWorld;m.uOg.value=.5/Math.tan(kam.fov*Math.PI/360);przejscie(mCien,cien);przejscie(kopia,obraz);przejscie(mKier,kier);przejscie(mFarba,farba);przejscie(mKon,null);
     rend.shadowMap.autoUpdate=false;rend.clearDepth();if(karty)rend.render(karty,kam);rend.autoClear=a;rend.shadowMap.autoUpdate=s}};
+/* odległość od oka w punktach ostatniej klatki: po niej poznaje się, czy rzecz naprawdę widać na zdjęciu */
+const mGl=mk(`varying vec2 vUv;uniform sampler2D tG;uniform mat4 uOd;void main(){float g=textureLod(tG,vUv,0.).r;vec4 p=uOd*vec4(vec3(vUv,g)*2.-1.,1.);float v=(g>=.99999?255.:min(254.,-p.z/p.w))/256.;vec3 e=fract(v*vec3(1.,255.,65025.));e-=e.yzz*vec3(1./255.,1./255.,0.);gl_FragColor=vec4(e,1.);}`,{tG:{value:null},uOd:{value:null}});
+let gleb=null;
+export function glebia(sklad,czekaj){const w=256,h=Math.max(64,Math.round(256/kam.aspect));if(!gleb||gleb.height!==h){gleb?.dispose();gleb=new THREE.WebGLRenderTarget(w,h,{minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter,depthBuffer:false})}
+  const c0=rend.getRenderTarget();mGl.uniforms.tG.value=sklad.writeBuffer.depthTexture;mGl.uniforms.uOd.value=kam.projectionMatrixInverse;przejscie(mGl,gleb);const b=new Uint8Array(w*h*4);
+  /* u, v: od lewego dolnego rogu ekranu; niebo ma 255 m */
+  const q={mac:new THREE.Matrix4().multiplyMatrices(kam.projectionMatrix,kam.matrixWorldInverse),oko:kam.position.clone(),przod:new THREE.Vector3(0,0,-1).applyQuaternion(kam.quaternion),d(u,v){if(u<0||v<0||u>=1||v>=1)return -1;const i=((v*h|0)*w+(u*w|0))*4;return(b[i]+b[i+1]/255+b[i+2]/65025)/255*256}};
+  if(czekaj){const p=rend.readRenderTargetPixelsAsync(gleb,0,0,w,h,b).then(()=>q,()=>null),g=rend.getContext();g.bindBuffer(g.PIXEL_PACK_BUFFER,null);rend.setRenderTarget(c0);return p}rend.readRenderTargetPixels(gleb,0,0,w,h,b);rend.setRenderTarget(c0);return q}
 /* głębia → miękkie cienie w kątach i pod rzeczami (r) ile światła z okien dochodzi w głąb izby (g) i gdzie kończy się przedmiot (b) */
 const mCien=mk(`varying vec2 vUv;uniform sampler2D tG;uniform mat4 uOd,uSwi,uIz;uniform vec4 uOkna[6];uniform vec3 uIzba;uniform vec2 uPk;uniform float uOg,uDz;
   float h1(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}

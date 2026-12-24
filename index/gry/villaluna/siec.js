@@ -6,10 +6,10 @@ export function stworzSiec(api){
   const jest=nr=>{const l=lacza.get(nr);return!!(l&&l.c.open)};
   function stworz(){
     if(peer){const p=peer;peer=null;p.destroy()}otwarty=false;zatrzask=Date.now();const p=peer=rola==='host'?new window.Peer(PREFIKS+kod,{debug:0}):new window.Peer({debug:0});
-    p.on('open',()=>{if(p!==peer)return;otwarty=true;proba=0;if(rola==='gosc')polacz();else api.stan('Pokój otwarty. Kod: '+kod)});
+    p.on('open',()=>{if(p!==peer)return;otwarty=true;proba=0;if(rola==='gosc')polacz();else api.stan('La casa está abierta. Código: '+kod)});
     p.on('connection',c=>{if(p!==peer||rola!=='host')return c.close();sluchaj(c,d=>{if(d.t==='czesc'&&c.nr===undefined)posadz(c,d);else if(c.nr!==undefined&&(lacza.get(c.nr)||{}).c===c)odbierz(d,c.nr)})});
     p.on('call',c=>{if(p===peer)api.dzwonek(c)});p.on('disconnected',()=>{if(p===peer)otwarty=false});
-    p.on('error',e=>{if(p!==peer)return;if(e.type==='peer-unavailable'){proba=0;api.stan('Nie widzę pokoju '+kod+'. Sprawdź kod i czy gra jest otwarta na pierwszym urządzeniu. Próbuję dalej…')}else if(e.type!=='unavailable-id')api.stan('Nie udało się połączyć. Sprawdź internet. Próbuję dalej…')});
+    p.on('error',e=>{if(p!==peer)return;if(e.type==='peer-unavailable'){proba=0;api.stan('No encuentro la casa '+kod+'. Comprueba el código y mira si el juego está abierto en el otro dispositivo. Sigo probando…')}else if(e.type!=='unavailable-id')api.stan('No hay conexión. Comprueba tu internet. Sigo probando…')});
   }
   function polacz(){
     if(!peer||!otwarty||jest(0)||Date.now()-proba<12000)return;proba=Date.now();if(czeka){const c=czeka;czeka=null;c.close()}

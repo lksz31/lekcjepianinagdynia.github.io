@@ -9,10 +9,10 @@ const wez=()=>navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,
 const idMoje=()=>{const p=api.peer();return wl&&p&&p.open?p.id:null};
 async function przelacz(){
   if(trwa)return;if(wl)return wylacz();
-  if(!moze()){blad='Ta przeglądarka nie udostępnia mikrofonu.';return api.zmiana()}
+  if(!moze()){blad='Este navegador no tiene micrófono.';return api.zmiana()}
   trwa=true;blad='';api.zmiana();
   try{strum=await wez();if(api.online()){wl=true;oglos()}else puscMikrofon()}
-  catch(e){blad=e.name==='NotFoundError'?'Nie widzę mikrofonu.':'Mikrofon jest zablokowany. Zezwól na niego w ustawieniach strony.'}
+  catch(e){blad=e.name==='NotFoundError'?'No encuentro el micrófono.':'El micrófono está bloqueado. Permítelo en los ajustes de la página.'}
   trwa=false;uzgodnij();api.zmiana();
 }
 function puscMikrofon(){if(strum)for(const t of strum.getTracks())t.stop();strum=null}
@@ -43,7 +43,7 @@ function oddaj(){for(const r of rozm.values())r.audio.volume=.12;if(telefon&&str
 async function odzyskaj(){
   for(const r of rozm.values())r.audio.volume=1;if(!oddany)return;oddany=false;if(!wl)return;
   try{const s=await wez();if(!wl||oddany){for(const t of s.getTracks())t.stop();return}strum=s;for(const r of rozm.values())for(const x of r.c.peerConnection?r.c.peerConnection.getSenders():[])if(!x.track||x.track.kind==='audio')x.replaceTrack(s.getAudioTracks()[0]).catch(()=>{})}
-  catch(e){wylacz();blad='Rozmowa się wyłączyła, bo mikrofon jest zajęty. Włącz ją jeszcze raz.';api.zmiana()}
+  catch(e){wylacz();blad='La llamada se ha cortado porque el micrófono está ocupado. Llama otra vez.';api.zmiana()}
 }
 /* kto teraz mówi: obwódka wokół osoby na górze ekranu */
 const probki=new Uint8Array(256);

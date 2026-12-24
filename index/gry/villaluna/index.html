@@ -9,26 +9,28 @@
 <title>Villaluna: miasto bez słów</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styl.css?v=7">
+<link rel="stylesheet" href="styl.css?v=8">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 </head>
 <body>
 <canvas id="plotno" aria-label="Hiszpańska wieś w 3D"></canvas>
 <div id="metka" class="ukryte" hidden></div>
-<div id="celownik" hidden aria-hidden="true"><i></i><i></i><i></i><i></i><div id="iksy"></div><span id="zblizenie"></span></div>
+<div id="celownik" hidden aria-hidden="true"><i></i><i></i><i></i><i></i><div id="kropki"></div><span id="zblizenie"></span></div>
 <div id="blysk" aria-hidden="true"></div>
 <div id="kursor" hidden aria-hidden="true"></div>
 <div id="wizja" class="ukryte" hidden role="status"></div>
 <div id="karteczki" class="ukryte" aria-live="polite"></div>
 <div id="napis" class="ukryte" aria-live="polite" hidden></div>
 <div id="nazwy" aria-hidden="true"></div>
-<div id="dotykowe"><div id="drazek" aria-hidden="true"><i></i></div><button id="bSkok" aria-label="Skok">hop</button><button id="bAparat" aria-label="Wyciągnij aparat" hidden></button><button id="bNotes" aria-label="Otwórz notes" hidden></button></div>
-<div id="wizjer" hidden><button id="schowajAp">Schowaj aparat</button><button id="spust" aria-label="Zrób zdjęcie"></button></div>
-<section id="mowa" class="ukryte" hidden role="dialog" aria-labelledby="mKto"></section>
+<div id="drazek" aria-hidden="true" hidden><i></i></div>
+<div id="wizjer" hidden><button id="schowajAp" lang="es">Guardar la cámara</button><button id="spust" lang="es" aria-label="Haz la foto"></button></div>
+<section id="mowa" class="ukryte" hidden lang="es" role="dialog" aria-labelledby="mKto"></section>
+<section id="kolo" class="ukryte" hidden role="dialog" aria-modal="true" lang="es" aria-label="¿Qué quieres sacar?"></section>
 <section id="arkusz" class="ukryte" hidden role="dialog" aria-modal="true"></section>
-<section id="notes" class="ukryte" hidden role="dialog" aria-modal="true" aria-label="Notes"></section>
-<section id="litery" class="ukryte" hidden role="dialog" aria-label="Gra w litery"></section>
-<section id="polaroid" class="ukryte" hidden role="dialog" aria-modal="true" aria-label="Zdjęcie"></section>
+<section id="notes" class="ukryte" hidden role="dialog" aria-modal="true" lang="es" aria-label="Cuaderno"></section>
+<section id="litery" class="ukryte" hidden role="dialog" lang="es" aria-label="El juego de las letras"></section>
+<section id="slowo" class="ukryte" hidden role="dialog" aria-label="Palabra"></section>
+<section id="polaroid" class="ukryte" hidden role="dialog" aria-modal="true" lang="es" aria-label="La foto"></section>
 <main id="list"><div class="papier">
   <p class="stempel" lang="es">Villaluna</p>
   <h1>Miasto bez słów</h1>
@@ -38,7 +40,10 @@
   <label>Imię <input id="imie" maxlength="14" autocomplete="off"></label>
   <p class="maly">Mieszkańcom odpowiadasz na głos, po hiszpańsku, więc przyda się mikrofon. Mowę rozpoznaje usługa Twojej przeglądarki. Bez mikrofonu też się da: odpowiedzi można wybierać ręką.</p>
   <p class="maly">Można grać w pojedynkę albo z drugą osobą na jej własnym urządzeniu, przez internet. Drugą osobę zaprosisz też później, z notesu.</p>
-  <p class="maly">Klikaj osoby i rzeczy, żeby coś z nimi zrobić. Aparat i notes czekają w rogu. Mysz zostaje w grze, a klawisz Esc ją uwalnia.</p>
+  <p class="maly">W grze wszystko jest po hiszpańsku. Dotknij słowa, a zobaczysz tłumaczenie i skąd pochodzi. Dotknij go drugi raz, a trafi do trudnych słów w notesie. Słowo na przycisku sprawdzisz, przytrzymując je dłużej.</p>
+  <p class="maly">Klikaj osoby i rzeczy, żeby coś z nimi zrobić. Przytrzymaj palec na ekranie albo przycisk myszy, a otworzy się koło z aparatem, notesem i narzędziami.</p>
+  <p class="maly dotykiem">Chodzisz, przesuwając kciukiem w lewym dolnym rogu, a stuknięcie w tym miejscu to skok.</p>
+  <p class="maly mysza">Chodzisz strzałkami albo klawiszami WSAD, spacja to skok. Mysz zostaje w grze, a klawisz Esc ją uwalnia.</p>
   <div class="guziki"><button id="jade" class="duzy">Gram solo</button><button id="zapros" class="duzy">Gramy razem</button></div>
   <form id="mamKod"><label>Mam kod od drugiej osoby <input id="kod" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false"></label><button>Dołącz</button></form>
   </div>
@@ -50,6 +55,6 @@
 <script src="wspolne/muzyka.js"></script>
 <script src="wspolne/mowa.js"></script>
 <script src="wspolne/glos.js"></script>
-<script type="module" src="gra.js?v=11"></script>
+<script type="module" src="gra.js?v=13"></script>
 </body>
 </html>
