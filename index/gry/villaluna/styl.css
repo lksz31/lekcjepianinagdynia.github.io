@@ -1,7 +1,7 @@
 /* Interfejs jak rzeczy z tego świata: papier, drewno, skóra, tablica i zdjęcia. */
 *{box-sizing:border-box}
 :root{--papier:#f7efdc;--atrament:#2b2a33;--niebieski:#1c4f9c;--ceglany:#a43a22;--reka:Caveat,"Segoe Print","Bradley Hand",cursive}
-html{cursor:var(--lapa,auto)}html,body{margin:0;height:100%;overflow:hidden;background:#1b2740;color:var(--atrament);font:500 17px/1.4 "Alegreya Sans",system-ui,sans-serif;-webkit-user-select:none;user-select:none}
+html{cursor:var(--lapa,auto)}html,body{margin:0;height:100%;overflow:hidden;background:#1b2740;color:var(--atrament);font:500 17px/1.4 "Alegreya Sans",system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 [hidden]{display:none!important}
 button,input{font:inherit;color:inherit}button{cursor:var(--palec,pointer);min-height:44px}
 :focus-visible{outline:3px solid #e9a21c;outline-offset:2px}
