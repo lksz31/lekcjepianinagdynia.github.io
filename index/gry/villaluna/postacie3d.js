@@ -143,7 +143,7 @@ normal=normalize(normal+(vec3(nn(vPo*vec3(80.,30.,80.)),nn(vPo*vec3(80.,30.,80.)
   const c=new THREE.Mesh(g.geo,m);c.castShadow=c.receiveShadow=true;gr.add(c);const o=new THREE.Mesh(g.oczy,g.matOczu);gr.add(o);
   let futro=null,m2=null;if(g.futro){m2=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.85});m2.onBeforeCompile=przepis(1);m2.customProgramCacheKey=()=>klucz+'f';futro=new THREE.Mesh(g.futro,m2);futro.receiveShadow=true;gr.add(futro)}
   gr.scale.setScalar(wys);
-  return{m:gr,futro,ruch:ruch.value,zwolnij(cale){m.dispose();m2&&m2.dispose();if(cale&&wyg){gotowe.delete(kl0);g.geo.dispose();g.oczy.dispose();g.far.dispose();g.futro?.dispose()}}};
+  return{m:gr,futro,ruch:ruch.value,osie:g.osie,konce:g.konce,zwolnij(cale){m.dispose();m2&&m2.dispose();if(cale&&wyg){gotowe.delete(kl0);g.geo.dispose();g.oczy.dispose();g.far.dispose();g.futro?.dispose()}}};
 }
 let matOczu;
 function wyrzezb(nazwa,wyg){
@@ -159,6 +159,8 @@ function wyrzezb(nazwa,wyg){
   let futro=null;if(cia){geo.setAttribute('aPo',new THREE.Float32BufferAttribute(orig,3));geo.setAttribute('aFut',new THREE.Float32BufferAttribute(fut,1));geo.setAttribute('aUb',new THREE.Float32BufferAttribute(uf,1));if(SIERSC[nazwa]){futro=new THREE.InstancedBufferGeometry();for(const a in geo.attributes)futro.setAttribute(a,geo.attributes[a]);const fx=[];for(let i=0;i<X.length;i+=3)if(max(fut[X[i]],fut[X[i+1]],fut[X[i+2]])>.002)fx.push(X[i],X[i+1],X[i+2]);futro.setIndex(fx);futro.instanceCount=WARSTW}}
   // ruchome części obracają się wokół swojego najwyższego punktu
   const osie=[0,1,2,3].map(i=>{let y=-9,o=new THREE.Vector3();for(const b of w.br)if(b.cz===i){const c=b.t?b.a:b.c;if(c[1]>y){y=c[1];o.set(...c)}}return cia&&y>-9?o.set(...wygnij(cia,...o.toArray())):o});
+  // końce ruchomych części: tu trzyma się rzeczy
+  const konce=osie.map((o,i)=>{let D=-1,k=[0,0,0];for(let j=0;j<n;j++)if(cz[j*4+i]>.8){const p=[ps[j*3],ps[j*3+1],ps[j*3+2]],d=hypot(p[0]-o.x,p[1]-o.y,p[2]-o.z);if(d>D){D=d;k=p}}return new THREE.Vector3(...k)});
   // oczy: czarna kulka z białym błyskiem, opcjonalnie na dużym białku
   const op=[],on=[],ok=[],kula=(x,y,z,r,k,sp=1,nn=null)=>{const g=new THREE.SphereGeometry(1,16,12).toNonIndexed(),v=new THREE.Vector3(),q=new THREE.Quaternion();if(nn)q.setFromUnitVectors(new THREE.Vector3(0,0,1),new THREE.Vector3(...nn));const a=g.attributes.position;for(let i=0;i<a.count;i++){v.fromBufferAttribute(a,i);const e=v.clone();v.z*=sp;v.applyQuaternion(q);e.applyQuaternion(q);op.push(x+v.x*r,y+v.y*r,z+v.z*r);on.push(e.x,e.y,e.z);ok.push(k.r,k.g,k.b)}};
   // oko z tęczówką: pierścienie wokół kierunku patrzenia
@@ -167,5 +169,5 @@ function wyrzezb(nazwa,wyg){
   if(cia)for(let i=0;i<op.length;i+=3)op.splice(i,3,...wygnij(cia,op[i],op[i+1],op[i+2]));
   const oczy=new THREE.BufferGeometry();for(const [a,d] of [['position',op],['normal',on],['color',ok]])oczy.setAttribute(a,new THREE.Float32BufferAttribute(d,3));matOczu??=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.12,emissive:0xffffff,emissiveIntensity:.0});
   const f=w.far,ile=f.length,d=new Float32Array(max(1,ile)*12);f.forEach((q,i)=>d.set([...q.a,q.r,...q.b,q.m,q.kol.r,q.kol.g,q.kol.b,1],i*12));const far=new THREE.DataTexture(d,3,max(1,ile),THREE.RGBAFormat,THREE.FloatType);far.needsUpdate=true;
-  return{geo,oczy,matOczu,osie,far,ile,futro,ub};
+  return{geo,oczy,matOczu,osie,konce,far,ile,futro,ub};
 }

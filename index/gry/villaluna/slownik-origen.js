@@ -515,6 +515,7 @@ la cena|kolacja|łac. cena
 el cencerro|dzwonek krowy|dźwiękonaśladowcze
 la ceniza|popiół|łac. cinis; por. ang. cinder
 el centro|środek|gr. kentron „ostrze cyrkla”
+el aparejo|osprzęt, sprzęt wędkarski|od aparejar „przygotowywać”
 la cera|wosk|łac. cera
 la cerca|ogrodzenie, płot|łac. circare „otaczać”
 la cerilla|zapałka|od cera „wosk”
@@ -1106,11 +1107,11 @@ acompañar|towarzyszyć|łac. cum + panis „dzielić chleb”
 acordar|uzgadniać; acordarse: pamiętać|łac. cor „serce”|ue
 adivinar|zgadywać|łac. divinare „wróżyć”
 aguantar|wytrzymywać|wł. agguantare „chwycić rękawicą”
-amar|kochać|łac. amare
 amanecer|świtać|od mañana
+amar|kochać|łac. amare
 amasar|ugniatać (ciasto)|od masa „ciasto”
-andar|iść, chodzić|łac. ambulare|
 añadir|dodawać|łac. addere
+andar|iść, chodzić|łac. ambulare|
 apagar|gasić|gockie „uspokajać”
 aparecer|pojawiać się|łac. parere
 aprender|uczyć się|łac. apprehendere „chwycić”
@@ -1120,12 +1121,14 @@ arder|płonąć|łac. ardere
 arrastrar|przeciągać|od rastro „ślad”
 arreglar|naprawiać, porządkować|od regla „reguła”
 asustar|straszyć|od susto „strach”
-ayudar|pomagać|łac. adiutare
 atrever|atreverse: odważyć się|łac. attribuere sibi „przypisać sobie”
-bloquear|blokować|fr. bloquer
+ayudar|pomagać|łac. adiutare
 bailar|tańczyć|łac. ballare; por. „bal”
 bajar|schodzić, opuszczać|od bajo „niski”
+barrer|zamiatać|łac. verrere
+batir|ubijać, trzepać|łac. battuere „uderzać”
 beber|pić|łac. bibere
+bloquear|blokować|fr. bloquer
 borrar|wymazywać|od borra „wełna” (do wycierania)
 brillar|błyszczeć|wł. brillare
 buscar|szukać|pochodzenie niepewne
@@ -1141,9 +1144,12 @@ cazar|polować|łac. captiare „chwytać”
 celebrar|świętować|łac. celebrare
 cenar|jeść kolację|łac. cenare
 cerrar|zamykać|łac. serare, od sera „zasuwa”|ie
+charlar|gawędzić|wł. ciarlare
+clavar|wbijać (gwóźdź)|od clavo „gwóźdź”
 coger|brać, łapać|łac. colligere
 cojear|kuleć; kiwać się (o meblu)|od cojo „kulawy”
 colgar|wieszać; rozłączać się|łac. collocare „umieszczać”|ue
+colocar|układać, umieszczać|łac. collocare
 comer|jeść|łac. comedere
 compartir|dzielić się|łac. compartiri
 comprar|kupować|łac. comparare
@@ -1211,7 +1217,9 @@ existir|istnieć|łac. existere; por. „egzystencja”
 faltar|brakować|łac. fallere „zawodzić”
 fingir|udawać|łac. fingere „kształtować”; por. „fikcja”
 firmar|podpisywać|łac. firmare „umacniać”
+flotar|unosić się na wodzie|franc. flotter
 forzar|zmuszać, wyważać|łac. fortis „silny”|ue
+fotografiar|fotografować|gr. phos „światło” + grapho „piszę”
 ganar|wygrywać, zarabiać|z gockiego
 gastar|wydawać, zużywać|łac. vastare „pustoszyć”
 girar|obracać, skręcać|gr. gyros „krąg”; por. „żyroskop”
@@ -1224,6 +1232,7 @@ gustar|podobać się|łac. gustare „kosztować”; por. „gust”
 haber|być, istnieć; czasownik posiłkowy|łac. habere „mieć”||*=haber
 hablar|mówić, rozmawiać|łac. fabulari „opowiadać”; por. „fabuła”
 hacer|robić|łac. facere; por. „faktura”||*=hacer
+hervir|wrzeć, gotować się|łac. fervere „kipieć”|iei
 huir|uciekać|łac. fugere|uy
 imaginar|wyobrażać sobie|łac. imago „obraz”
 importar|mieć znaczenie, obchodzić|łac. importare „przynosić”
@@ -1274,12 +1283,14 @@ oír|słyszeć|łac. audire; por. „audycja”||*=oir
 oler|pachnieć, wąchać|łac. olere||*=oler
 olvidar|zapominać|łac. oblitare
 ordenar|porządkować; rozkazywać|łac. ordinare
+oxidar|utleniać; oxidarse: rdzewieć|gr. oxys „kwaśny”
 pagar|płacić|łac. pacare „uspokajać”
 parar|zatrzymywać|łac. parare „przygotować”
 parecer|wydawać się|łac. parere
 partir|dzielić; wyruszać|łac. partiri
 pasar|przechodzić; zdarzać się; podawać|łac. passus „krok”
 pasear|spacerować|od paso „krok”
+pastar|paść się|od pasto „trawa”
 pedir|prosić|łac. petere; por. „petycja”|i
 pegar|kleić; uderzać|łac. picare „smołować”
 pelar|obierać|od pelo „włos”
@@ -1316,6 +1327,7 @@ recuperar|odzyskiwać|łac. recuperare
 regalar|dawać w prezencie|z francuskiego
 regar|podlewać|łac. rigare; por. „irygacja”|ie
 reír|śmiać się|łac. ridere||*=reir
+remendar|łatać, naprawiać|łac. emendare „poprawiać”|ie
 remover|mieszać, ruszać|łac. removere|ue
 reparar|naprawiać|łac. reparare
 repartir|roznosić, rozdzielać|od partir
@@ -1332,19 +1344,22 @@ salir|wychodzić|łac. salire „skakać”||1=salgo;f=saldr;t=sal
 saltar|skakać|łac. saltare; por. „salto”
 saludar|pozdrawiać, witać|łac. salutare; por. „salutować”
 salvar|ratować|łac. salvare
+secar|suszyć; secarse: schnąć|łac. siccare
 seguir|iść za, kontynuować|łac. sequi|i
+sellar|stemplować|od sello „znaczek, pieczęć”
 sembrar|siać|łac. seminare; por. „seminarium”|ie
+señalar|wskazywać|od señal „znak”
 sentar|sadzać; sentarse: siadać|łac. sedere|ie
 sentir|czuć|łac. sentire; por. „sentyment”|iei
-señalar|wskazywać|od señal „znak”
 ser|być (kimś, jakimś)|łac. esse i sedere||*=ser
+serrar|piłować|łac. serra „piła”|ie
 servir|służyć, podawać|łac. servire; por. „serwis”|i
 significar|znaczyć|łac. significare
 soler|mieć zwyczaj|łac. solere|ue
 soltar|puszczać|od suelto „luźny”|ue
 sonar|brzmieć, dzwonić|łac. sonare|ue
-sonreír|uśmiechać się|łac. subridere||*=reir
 soñar|śnić, marzyć|łac. somniare|ue
+sonreír|uśmiechać się|łac. subridere||*=reir
 soplar|dmuchać|łac. sufflare
 soportar|znosić, wytrzymywać|łac. supportare
 subir|wchodzić (na górę), podnosić|łac. subire
@@ -1355,7 +1370,9 @@ tallar|rzeźbić (w drewnie)|łac. talea „gałązka”
 tapar|zakrywać|od tapa „pokrywka”
 tararear|nucić|dźwiękonaśladowcze
 tardar|zwlekać, trwać długo|łac. tardare
+tejer|tkać, robić na drutach|łac. texere; por. „tekst”
 temblar|drżeć|łac. tremulare; por. „tremolo”|ie
+tender|rozwieszać (pranie)|łac. tendere „rozciągać”|ie
 tener|mieć|łac. tenere „trzymać”||*=tener
 terminar|kończyć|łac. terminare; por. „termin”
 tirar|rzucać, ciągnąć|pochodzenie niepewne
@@ -1378,4 +1395,5 @@ vigilar|pilnować|łac. vigilare
 visitar|odwiedzać|łac. visitare; por. „wizyta”
 vivir|żyć, mieszkać|łac. vivere
 volar|latać|łac. volare|ue
-volver|wracać; volver a: znowu coś robić|łac. volvere „toczyć”|ue|p=vuelto`;
+volver|wracać; volver a: znowu coś robić|łac. volvere „toczyć”|ue|p=vuelto
+`;

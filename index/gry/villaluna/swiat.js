@@ -2,6 +2,7 @@
 import {CZ,CZ_MEBLI,uCioci,drobiazgi,stworzenia} from './slowa.js';
 import {THREE,V,dotyk,rng,R,kl,gl,mix,scena,czas,slonceU,srodekU,fbm,MORZE,SW,srodekKan,MOST,ZEJSCIE,DROGI,odLinii,odDrogi,dnoKan,lustroRzeki,H,trawaTu,PLAC,mat,CZE,cele,przeszkody,macierz,tu,w,daj,zlej,grupa,klocek,toczony,walec,luk,slowo,przeszkoda,pek,korona,zlejLiscie,pien,drzewoP,oliwka,cyprys,donica,okno,lampy,polac,dom,dzwonnica,plac,trawa,dachy,cienie,krople,stanKr} from './silnik.js';
 import {Pismo,kapnij} from './pismo.js';
+import {obejscia,stragan} from './obejscia.js';
 
 /* ---------- siatka terenu: raz policzona, potem czytana przez obraz, trawę i chodzenie ---------- */
 const NX=dotyk?320:400,NZ=dotyk?253:316,HT=new Float32Array((NX+1)*(NZ+1));
@@ -173,16 +174,16 @@ export function wies(){
     daj('kolor',walec(.6,.6,.03,36).rotateX(Math.PI/2),0,8.3,2.03,0,0,0,0xfbf4e2);for(let i=0;i<12;i++){const a=i*Math.PI/6;daj('zelazo',klocek(.035,.12,.02),Math.sin(a)*.5,8.3+Math.cos(a)*.5,2.05,0,0,-a)}const p=V(0,8.3,2.07).applyMatrix4(tu());for(const [n,l] of [['godz',.3],['min',.46]]){const m=new THREE.Mesh(klocek(.045,l,.015).translate(0,l/2-.05,0),mat.zelazo);m.position.copy(p);m.rotation.set(0,.7,0,'YXZ');scena.add(m);ZEGAR[n]=m}slowo('el reloj','zegar',0,8.3,2,.8,9.1)});
   // tablica Alby na rynku: ostatni, niczyj szyld
   w(macierz(3.4,0,-9.6,-.35),()=>{for(const q of [-1,1])daj('drewno',walec(.06,.07,2.3,8),q*1.1,1.15,0,0,0,0,KOL.ciemne);daj('drewno',klocek(2.4,.08,.3),0,2.32,0,0,0,0,KOL.ciemne);szyld('alba',0,1.65,.06,2);przeszkoda(-1.1,0,.2);przeszkoda(1.1,0,.2);sciana(-1.1,0,1.1,0,.1);slowo('el letrero','szyld',0,1.65,.1,.6,2.4)});
-  kram({x:-6.6,z:9.6,k:2.5,kol:0xc8402e,f(){skrzynka(-.9,.9,.2,0,kula(.055),[0xc8281e,0xd84020]);skrzynka(-.2,.9,.2,0,()=>new THREE.ConeGeometry(.03,.22,8).rotateZ(1.5),0xe8781e);skrzynka(.5,.9,.2,0,kula(.05,1.15),0xe8d030);for(let i=0;i<4;i++)daj('kolor',kula(.12,.75)(),1.05+(i%2)*.18,.99,.0+(i/2|0)*.25,0,0,0,0xe0822a);slowo('el mercado','targ',0,1.9,.3,1,2.7);slowo('la zanahoria','marchewka',-.2,1.1,.2,.22);slowo('el limón','cytryna',.5,1.1,.2,.22);slowo('la calabaza','dynia',1.1,1.05,.1,.25);drzwi('kram',0,1.2)}});
+  kram({x:-6.6,z:9.6,k:2.5,kol:0xc8402e,f:stragan});
   // warsztat Pedra
   dom(0,0,{...B,X:31,Z:24,Y:.8,RY:-2.35,sz:7,wy:3.6,gl:5.4,dx:-1.4,okna:[[1.5,1.8,{kwiaty:0}]],kol:0xf4e2c4,pas:0x7a5a3c,drzwi:0x5a6a50,okien:0x5a6a50,slowa(){szyld('llave',1.4,3.0,2.84,1.7);drzwi('pedro',-1.4);w(macierz(1.4,0,3.9),()=>{stol(1.7,.7,.82);daj('metal',klocek(.05,.03,.4),-.4,.87,0,.4,0,0,0xaab4bc);daj('drewno',walec(.02,.02,.32,8).rotateZ(Math.PI/2),.2,.87,.1,.3,0,0,0xb98a5a);daj('metal',klocek(.09,.07,.16),.36,.88,.05,.3,0,0,0x6a7076);sciana(-.8,0,.8,0,.35);slowo('el martillo','młotek',.28,.9,.08,.22);slowo('la herramienta','narzędzie',-.4,.9,0,.25)});for(let i=0;i<10;i++)daj('kora',walec(.13,.14,1.7,9).rotateX(Math.PI/2),3.0+(i%4)*.27-(i>7?0:i>3?.0:0),.15+(i/4|0)*.24,3.1,0,0,0,0xb09a80);slowo('la madera','drewno',3.4,.4,3.4,.6,1);sciana(2.8,3.1,3.9,3.1,.7);w(macierz(-3.1,0,3.5),()=>{daj('kora',walec(.3,.34,.55,12),0,.27,0,0,0,0,0xa89478);daj('drewno',walec(.02,.025,.7,7),.1,.85,0,0,0,-.5,0xb98a5a);daj('metal',klocek(.05,.14,.22),-.03,.6,0,0,0,-.5,0x9aa4ac);przeszkoda(0,0,.4);slowo('el hacha','siekiera',.1,.8,0,.4,1.3)})}});
   // zieleń w miasteczku
   for(const [x,z,h] of [[8.2,-19,8.5],[-7.4,-24.5,9],[9.5,-25,7.5],[-8,-31,8],[10,24.5,9],[-10,25,8.5],[-26,-4,8],[27,-5,9],[-27,24,8.5],[-37,3,9],[-60,4,9.5],[-63,28,8.5],[-36,30,8]])cyprys(x,z,h);w(macierz(8.2,0,-19),()=>slowo('el ciprés','cyprys',0,4,0,1.3,2.4));
-  beczka(-8.8,13,1);beczka(13.2,7.2,.9);beczka(35,17.5,1);w(macierz(-8.8,0,13),()=>slowo('el barril','beczka',0,.5,0,.4,1.1));
+  beczka(-12.6,8.3,1);beczka(13.2,7.2,.9);beczka(35,17.5,1);w(macierz(-12.6,0,8.3),()=>slowo('el barril','beczka',0,.5,0,.4,1.1));
   // studnia przy drodze na pole
   w(macierz(-10,H(-10,66),66),()=>{daj('mur',toczony([[1,0],[1.05,.8],[1.1,.85],[.8,.88],[.78,0]],18,1),0,-.1,0);for(const q of [-1,1])daj('drewno',walec(.06,.07,2.2,8),q*.95,1.2,0,0,0,0,KOL.ciemne);daj('drewno',walec(.07,.07,1.9,10).rotateZ(Math.PI/2),0,1.9,0,0,0,0,KOL.drewno);polac(0,2.75,0,2.4,.9,.6,0);polac(0,2.75,0,2.4,.9,.6,Math.PI);daj('szyba',new THREE.CircleGeometry(.78,24).rotateX(-Math.PI/2),0,.35,0);daj('drewno',toczony([[0,0],[.12,0],[.15,.26],[.13,.26],[.11,.03]],14),.55,.88,.6,0,0,0,0xa97a4a);przeszkoda(0,0,1.1);slowo('el pozo','studnia',0,.9,0,1,2.1);slowo('el cubo','wiadro',.55,1,.6,.2)});
 }
-const drzwi=(id,dx,dz=2)=>{const p=V(dx,0,3+dz).applyMatrix4(tu()),q=V(dx,0,3+dz+2).applyMatrix4(tu());DRZWI[id]={x:p.x,z:p.z,k:Math.atan2(q.x-p.x,q.z-p.z)}};
+export const drzwi=(id,dx,dz=2)=>{const p=V(dx,0,3+dz).applyMatrix4(tu()),q=V(dx,0,3+dz+2).applyMatrix4(tu());DRZWI[id]={x:p.x,z:p.z,k:Math.atan2(q.x-p.x,q.z-p.z)}};
 export const ZEGAR={};
 
 /* ---------- kanion, most, latarnia, przystań, młyn ---------- */
@@ -202,7 +203,7 @@ export function okolica(){
     const p=V(0,7.4,2.9).applyMatrix4(tu()),g=grupa(()=>{daj('drewno',walec(.18,.18,1,12).rotateX(Math.PI/2),0,0,-.3,0,0,0,KOL.ciemne);for(let i=0;i<4;i++)w(macierz(0,0,.1,0,0,i*Math.PI/2+.4),()=>{daj('drewno',klocek(.12,6,.1),0,3,0,0,0,0,KOL.ciemne);for(let j=0;j<11;j++)daj('drewno',klocek(1.2,.05,.05),.5,1+j*.48,0,0,0,0,KOL.ciemne);daj('kolor',klocek(1.05,4.9,.015),.58,3.45,-.04,0,0,0,0xf0e4cc)})});SMIGLA.add(g);SMIGLA.position.copy(p);SMIGLA.rotation.set(0,2.6,0,'YXZ');scena.add(SMIGLA)});
   // przystań: pomost, chata rybacka, łodzie
   const PX=73,py=MORZE+1.1;for(let i=0;i<58;i++)daj('drewno',klocek(2.4,.07,.36),PX,py,-62-i*.4,(R()-.5)*.03,0,0,new THREE.Color(0xb89a78).multiplyScalar(.75+R()*.4));for(let i=0;i<9;i++)for(const q of [-1,1])daj('drewno',walec(.11,.13,i%2?5:3.4,8),PX+q*1.25,py-(i%2?1.6:1.4),-62.5-i*2.75,0,0,0,0x7a6450);podlogi.push({x:PX,z:-73.6,a:1.25,b:11.9,c:1,s:0,y:py+.04});slowo('el muelle','pomost',PX,py,-72,1.8,py+.8);
-  for(const q of [-1,1])sciana(PX+q*1.3,-71,PX+q*1.3,-85.4,.05);sciana(PX-1.3,-85.4,PX+1.3,-85.4,.05);
+  sciana(PX-1.3,-71,PX-1.3,-85.4,.05);sciana(PX-1.3,-85.4,PX+4.3,-85.4,.05);sciana(PX+1.3,-71,PX+1.3,-79.1,.05);sciana(PX+1.3,-79.1,PX+4.3,-79.1,.05);sciana(PX+4.3,-79.1,PX+4.3,-85.4,.05);
   w(macierz(62,H(62,-57),-57,2.5),()=>{daj('drewno',klocek(4.6,2.6,3.6,.6),0,1.2,0,0,0,0,0x7fa8b8);polac(0,3.35,0,5.2,2.3,.42,0);polac(0,3.35,0,5.2,2.3,.42,Math.PI);daj('drewno',klocek(1,2,.08),-1,1,1.84,0,0,0,0xf0e6d0);okno(1,1.4,1.8,{...B,kwiaty:0,sz:.9,wy:.9,okien:0xf0e6d0});szyld('pescado',.9,2.5,1.95,1.6);bryly.push({x:62,z:-57,r:2.2,h:-20});for(const [a,b] of [[-1.3,0],[0,0],[1.3,0]])przeszkoda(a,b,1.7);drzwi('mar',-1,.6);w(macierz(1.4,0,2.6),()=>{skrzynka(0,0,0,.1,()=>new THREE.SphereGeometry(.05,10,7).scale(2.6,.8,.7),[0x9ab4c4,0xc4d0d8]);slowo('el pescado','ryba (do jedzenia)',0,.2,0,.34,.6)})});
   const lodkaM=(x,z,k,kol,zagiel)=>{const g=lodka(kol,zagiel);g.position.set(x,MORZE,z);g.rotation.y=k;g.userData.f=x;scena.add(g);lodzie.push(g)};
   lodkaM(PX+2.6,-76,.1,0x2f6a9a);lodkaM(PX-2.7,-81,-.1,0xb8382c);lodkaM(20,-190,1.2,0xf0e6d0,1);lodkaM(-60,-260,.6,0x2f6a9a,1);lodkaM(110,-240,2,0xb8382c,1);cele.push({es:'el barco',pl:'łódź',p:V(PX+2.6,MORZE+.5,-76),r:1.6,q:V(PX+2.6,MORZE+1.5,-76),dal:60},{es:'la vela del barco',pl:'żagiel',p:V(20,-22,-190),r:5,q:V(20,-20,-190),duzy:1});
@@ -262,4 +263,4 @@ export function ptaki(){
   return t=>{for(const p of l){const u=p.userData,k=t*.22+u.f;p.position.set(u.x+Math.sin(k)*u.r,u.h+Math.sin(k*2.3)*1.2,u.z+Math.cos(k)*u.r);p.rotation.y=k+Math.PI/2;const q=Math.sin(t*5+u.f)*.35*(Math.sin(k*3)>0?1:.15);p.geometry.attributes.position.setY(2,q);p.geometry.attributes.position.setY(4,q);p.geometry.attributes.position.needsUpdate=true}};
 }
 for(const n in CZ_MEBLI)(MEBLE[n][5]??=[]).push(...CZ_MEBLI[n]);
-export function zbuduj(){Object.assign(CZE,CZ);plac();wies();okolica();domCioci();uCioci();rosliny();drobiazgi();stworzenia();zlej();dachy();cienie();zlejLiscie()}
+export function zbuduj(){Object.assign(CZE,CZ);plac();wies();okolica();domCioci();obejscia();uCioci();rosliny();drobiazgi();stworzenia();zlej();dachy();cienie();zlejLiscie()}
