@@ -81,7 +81,7 @@ function mewa(x,y,z,k){w(macierz(x,y,z,k),()=>{daj('kolor',kul(.10,.82,.78,1.5),
 export const PX=73,PY=MORZE+1.14;
 function pomost(){siatkaM();
   // boczny podest: tu się suszy, reperuje i sortuje
-  for(let i=0;i<16;i++)daj('drewno',klocek(3.3,.07,.38),PX+2.66,PY-.052,-79.3-i*.4,(r()-.5)*.03,0,0,new THREE.Color(0xb89a78).multiplyScalar(.75+r()*.4));for(const [a,b] of [[1.45,-79.4],[4.15,-79.4],[4.15,-82.3],[4.15,-85.2],[1.45,-85.2]])daj('drewno',walec(.11,.13,3.6,8),PX+a,PY-1.5,b,0,0,0,0x7a6450);
+  for(let i=0;i<32;i++)r();for(const [a,b] of [[1.45,-79.4],[4.15,-79.4],[4.15,-82.3],[4.15,-85.2],[1.45,-85.2]])daj('drewno',walec(.11,.13,3.6,8),PX+a,PY-1.5,b,0,0,0,0x7a6450);
   W.podlogi.push({x:PX+2.72,z:-82.3,a:1.6,b:3.25,c:1,s:0,y:PY});
   const pa=(x,z,k,f)=>w(macierz(PX+x,PY,z,k),f);
   // poler z liną, zwój, kotwica
