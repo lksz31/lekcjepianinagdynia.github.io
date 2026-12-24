@@ -1159,8 +1159,10 @@ function runUnlocks(done) {
     save();
     if (u.beat !== undefined) { dialog(u.seq, step, { tag: 'Rozdział ' + (u.beat + 1) + ' ukończony!', confetti: true, lastLabel: 'Idziemy wyżej! ▶' }); return; }
     if (u.finale && window.SqGora && SqGora.flowFinale) {      // najpierw woda spływa z gór — kamera płynie razem z nią, kwiaty rozkwitają
-      renderHome(); const gw = $('.gora-wrap'); if (gw) gw.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      setTimeout(() => SqGora.flowFinale(() => dialog(u.seq, step, { tag: 'Tajemnica góry', confetti: true, lastLabel: 'Hura! ▶' })), 900);
+      stopPlay(); showHomeQuiet();                             // najpierw pokazujemy mapę: schowana się nie rysuje i woda nigdy by nie spłynęła
+      const gw = $('.gora-wrap'); if (gw) gw.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      let told = false; const tell = () => { if (told) return; told = true; dialog(u.seq, step, { tag: 'Tajemnica góry', confetti: true, lastLabel: 'Hura! ▶' }); };
+      setTimeout(() => SqGora.flowFinale(tell), 900); setTimeout(() => { if (!G && !$('#home').classList.contains('hidden')) tell(); }, 30000);   // gdyby mapa nie mogła się narysować, opowieść i tak idzie dalej
       return;
     }
     dialog(u.seq, step, { tag: u.finale ? 'Tajemnica góry' : 'Nowa postać odblokowana!', reveal: !u.finale, confetti: true, lastLabel: 'Hura! ▶' });

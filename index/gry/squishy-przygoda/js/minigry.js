@@ -37,7 +37,7 @@ const MG = (() => {
   api.start = s => {
     G.t = 0; G.last = 0;
     if (s.game && EXT[s.game]) EXT[s.game].start(s, api.tools);
-    else if (s.boss) startFinale(s);
+    else if (s.boss) EXT.finale.start(s, api.tools);              // js/final.js
     else if (s.game === 'linie') startLines(s);
     else if (s.game === 'krzeselka') startChairs(s);
     else startPad(s);
@@ -47,7 +47,6 @@ const MG = (() => {
     if (EXT_KIND[G.kind]) EXT_KIND[G.kind].press(n, src, set);
     else if (G.kind === 'lines') linesPress(n);
     else if (G.kind === 'chairs') chairsPress(n);
-    else if (G.kind === 'finale') finalePress(n);
     else padPress(n, src, set);
   };
 
@@ -880,167 +879,5 @@ const MG = (() => {
     finishStation(stars, 'Wsiadło po kolei: <b>' + G.seated + '</b> z ' + G.total + ' · pomyłki: ' + G.err);
   }
 
-  /* ───────── WIELKI FINAŁ: filmik ze spritów + wspólne śpiewanie ─────────
-     Zwierzątka zbierają się przy zatorze, nie wiedzą, jak ruszyć głazy. Jedno nuci — kamyczki drżą (nikt nie zauważa).
-     Wszyscy smutni… wspólne „UGH!” kruszy kamyczki. Śpiewają chaotycznie — nic. Rozumieją: tylko razem, w harmonii!
-     Minigra: 6 linijek do zaśpiewania po kolei (klik w zwierzątko albo klawisz), zator kruszy się co linijkę,
-     na końcu wybucha, tryska fontanna i woda zalewa koryto. Potem mapa pokazuje wodę płynącą w dół góry. */
-  const FIN_LINES = [['C', 'D', 'E', 'F', 'G'], ['G', 'F', 'E', 'D', 'C'], ['C+E', 'D+F', 'E+G'], ['F+A', 'G+H', 'E+G', 'C+E'], ['C', 'E', 'G', 'C+E'], ['E', 'G', 'C+E+G']];
-  const FIN_POSE = { spiewa: 'skacze', smutny: 'ups', zdziwiony: 'skacze', stoi: 'stoi', skacze: 'skacze', ups: 'ups' };
-  // poza z własnego obrazka (zwierzatka/X-spiewa.webp itd.), a gdy go nie ma — najbliższa istniejąca
-  const finPose = (im, k, pose) => { if (!im) return; const alt = poseImg(k, FIN_POSE[pose] || 'stoi');
-    if (FIN_POSE[pose] === pose || pose === 'stoi') { im.src = alt; return; }
-    im.onerror = () => { im.onerror = null; im.src = alt; }; im.src = 'zwierzatka/' + k + '-' + pose + '.webp' + SQ_IMGV; };
-  function startFinale(s) {
-    const notes = G.notes.slice();
-    stage.innerHTML = '<div class="mg-scene fin-scene" id="finS"><div class="fin-cam" id="finCam"><div class="fin-bg"></div>' +
-      '<div class="fin-bed"></div><div class="fin-water" id="finWater"></div>' +
-      '<div class="fin-jam" id="finJam"><img src="gora/spr/zator-glazy.webp?v=3" alt=""><canvas id="finCr" width="380" height="245"></canvas></div>' +
-      '<div class="fin-fount" id="finFount"><i></i><i></i><i></i></div>' +
-      '<div class="fin-anis" id="finA">' + notes.map((n, i) => '<div class="fin-ani" data-n="' + n + '" style="--x:' + (7 + i * (86 / Math.max(1, notes.length - 1))) + '%;--d:' + (i * 0.18) + 's;--off:' + (i < notes.length / 2 ? '-70vw' : '70vw') + '"><img src="' + poseImg(n, 'stoi') + '" alt=""><b style="background:' + ch(n).color + '">' + n + '</b></div>').join('') + '</div>' +
-      '<div class="fin-fx" id="finFx"></div></div>' +
-      '<div class="fin-seq" id="finSeq" hidden></div><div class="fin-cap" id="finCap"></div><div class="fin-big" id="finBig"></div>' +
-      '<button class="fin-skip" id="finSkip">Pomiń ▶▶</button><div class="mg-score" id="finScore" hidden></div></div>';
-    Object.assign(G, { kind: 'finale', notes, line: 0, tok: 0, got: new Set(), err: 0, crack: 0, playing: false, skip: false });
-    { const t = new Image(); t.onload = () => { const b = $('#finS .fin-bg'); if (b) { b.style.backgroundImage = 'url(' + t.src + ')'; $('#finS').classList.add('has-bg'); } }; t.src = 'ui/final/tlo-szczyt.webp'; }
-    { const t = new Image(); t.onload = () => { const S = $('#finS'); if (S) S.classList.add('has-fount'); }; t.src = 'ui/final/fontanna.webp'; }
-    [1, 2, 3].forEach(i => { const t = new Image(); t.src = 'ui/final/zator-' + i + '.webp'; });   // wczytane z góry — podmiana bez mrugnięcia
-    qa('#finA .fin-ani').forEach(a => a.addEventListener('pointerdown', e => { e.preventDefault(); if (G.playing) finalePress(a.dataset.n, 'tap'); }));
-    $('#finSkip').onclick = () => { G.skip = true; $('#finSkip').hidden = true; qa('#bubbles .bub[data-for="fin"]').forEach(b => b.remove()); };
-    loop(() => {});
-    finStory();
-  }
-  // czekanie w filmiku: przerywa się (wyjątek), gdy finał został zamknięty — stara scenka nie może ruszać nowego zadanka
-  const fWait = ms => { const me = G; return new Promise((r, x) => { const t0 = performance.now(), f = () => { if (!G || G !== me || G.done || G.kind !== 'finale') return x('stop'); if (G.skip || performance.now() - t0 >= ms) return r(); setTimeout(f, ovOpen || document.hidden ? 200 : 60); }; f(); }); };
-  const finAni = n => $('#finA .fin-ani[data-n="' + n + '"]');
-  const finSay = (n, text, ms = 2600) => { const a = finAni(n); if (!a || G.skip) return; bubble(a, '<span class="ch-say"><i class="cl" style="background:' + ch(n).color + '">' + n + '</i> ' + text + '</span>', ms, { tag: 'fin', replace: false }); };
-  const finCap = text => { const c = $('#finCap'); if (!c) return; c.classList.remove('on'); void c.offsetWidth; c.innerHTML = text; if (text) c.classList.add('on'); };
-  function finZoom(n, k) {                                  // kamera: przybliżenie na jedno zwierzątko (albo powrót)
-    const cam = $('#finCam'); if (!cam) return;
-    if (!n) { cam.style.transform = ''; return; }
-    const a = finAni(n), S = $('#finS'); if (!a || !S) return;
-    const r = a.getBoundingClientRect(), R = S.getBoundingClientRect(), cx = r.left + r.width / 2 - R.left, cy = r.top + r.height * 0.4 - R.top;
-    const K = k || 1.9, W = R.width, H = R.height, cl = (v, lo) => Math.max(lo, Math.min(0, v));   // przybliżenie nie odsłania pustki poza sceną
-    cam.style.transformOrigin = '0 0'; cam.style.transform = 'translate(' + cl(W / 2 - K * cx, W - K * W) + 'px,' + cl(H * 0.45 - K * cy, H - K * H) + 'px) scale(' + K + ')';
-  }
-  function finCracks(level) {                                // rysy na zatorze: coraz więcej z każdą linijką
-    const c = $('#finCr'); if (!c) return; const x = c.getContext('2d'); x.clearRect(0, 0, c.width, c.height);
-    let r = 11; const rn = () => (r = (r * 9301 + 49297) % 233280) / 233280;
-    for (let i = 0; i < level * 3; i++) {
-      let px = 80 + rn() * 220, py = 60 + rn() * 130; x.beginPath(); x.moveTo(px, py);
-      for (let k = 0; k < 5; k++) { px += (rn() - 0.5) * 50; py += (rn() - 0.4) * 34; x.lineTo(px, py); }
-      x.shadowColor = '#ffd36b'; x.shadowBlur = 10 + level * 2; x.strokeStyle = 'rgba(255,232,150,' + (0.55 + level * 0.07) + ')'; x.lineWidth = 2 + level * 0.6; x.stroke();
-    }
-  }
-  function finBurst(n, big) {                                // odłamki i pył z zatora
-    const fx = $('#finFx'), j = $('#finJam'); if (!fx || !j) return;
-    const S = $('#finCam').getBoundingClientRect(), r = j.getBoundingClientRect(), cx = r.left - S.left + r.width / 2, cy = r.top - S.top + r.height * 0.55;
-    for (let i = 0; i < n; i++) {
-      const d = document.createElement('i'); d.className = 'fin-rock' + (Math.random() < 0.3 ? ' dust' : '');
-      const a = -Math.PI * (0.1 + Math.random() * 0.8), v = (big ? 160 : 60) + Math.random() * (big ? 260 : 90), sz = (big ? 10 : 6) + Math.random() * (big ? 22 : 10);
-      d.style.cssText = 'left:' + cx + 'px;top:' + cy + 'px;width:' + sz + 'px;height:' + sz * 0.8 + 'px;--dx:' + Math.cos(a) * v + 'px;--dy:' + Math.sin(a) * v + 'px;--rt:' + (Math.random() * 540 - 270) + 'deg;animation-duration:' + (0.8 + Math.random() * 0.7) + 's';
-      fx.appendChild(d); setTimeout(() => d.remove(), 1600);
-    }
-  }
-  function finShake(k) { const c = $('#finS'); if (!c) return; c.style.setProperty('--sh', (k || 1) * 6 + 'px'); c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake'); }
-  function finNote(n) {                                       // nutka leci od zwierzątka do zatora
-    const a = finAni(n), j = $('#finJam'), fx = $('#finFx'); if (!a || !j || !fx) return;
-    const S = $('#finCam').getBoundingClientRect(), r1 = a.getBoundingClientRect(), r2 = j.getBoundingClientRect(), d = document.createElement('i');
-    d.className = 'fin-note'; d.textContent = '♪'; d.style.color = ch(n).color;
-    d.style.cssText += ';left:' + (r1.left - S.left + r1.width / 2) + 'px;top:' + (r1.top - S.top) + 'px;--tx:' + (r2.left - r1.left + r2.width * (0.3 + Math.random() * 0.4) - r1.width / 2) + 'px;--ty:' + (r2.top - r1.top + r2.height * 0.4) + 'px';
-    fx.appendChild(d); setTimeout(() => d.remove(), 900);
-  }
-  function finSing(n, pose = 'spiewa', ms = 700) {
-    const a = finAni(n); if (!a) return; const im = a.querySelector('img');
-    finPose(im, n, pose); a.classList.remove('hop'); void a.offsetWidth; a.classList.add('hop');
-    clearTimeout(a._t); a._t = setTimeout(() => finPose(im, n, 'stoi'), ms);
-  }
-  const allPose = pose => G.notes.forEach(n => finPose(finAni(n) && finAni(n).querySelector('img'), n, pose));
-  function finStory() { finStory2().catch(() => {}); }
-  async function finStory2() {
-    const N = G.notes, S = $('#finS');
-    // 1. zbiórka pod zatorem
-    finCap('Szczyt góry. Przed nami wielki zator z głazów…'); S.classList.add('gather');
-    N.forEach((n, i) => setTimeout(() => finSing(n, 'skacze', 900), 200 + i * 180));
-    await fWait(3400);
-    // 2. przybliżenie: Czesio patrzy na głazy
-    finZoom('C', 1.9); finCap(''); await fWait(900);
-    finSay('C', 'Ojej… Jak my ruszymy te głazy? Są ogromne!', 2600); finPose(finAni('C').querySelector('img'), 'C', 'zdziwiony'); await fWait(2800);
-    finZoom(null); await fWait(700);
-    finSay('D', 'Pchamy? Ciągniemy? Nic nie drgnie!', 2300); finSing('D', 'ups', 1600); await fWait(2500);
-    // 3. Hania nuci — kamyczki drżą, nikt nie zauważa
-    finSay('H', 'Mmm-mmm-mmm…', 2000); [0, 450, 900].forEach(t => setTimeout(() => { if (G && !G.done && !G.skip) SqAudio.note('H', 0.5, 0, 0.18); }, t));
-    finSing('H', 'spiewa', 1500);
-    setTimeout(() => { const j = $('#finJam'); if (j) { j.classList.remove('tremble'); void j.offsetWidth; j.classList.add('tremble'); } }, 700);
-    finCap('<i>Kamyczki zadrżały… ale nikt tego nie zauważył.</i>'); await fWait(3000);
-    // 4. smutek
-    allPose('smutny'); finCap('');
-    finSay('E', 'Nie uratujemy krainy…', 2400); await fWait(1200); finSay('G', 'Bez wody kwiatki całkiem zwiędną…', 2400); await fWait(2600);
-    // 5. wspólne „UGH!” — kamyczki się kruszą
-    finCap('Wtedy wszyscy naraz westchnęli:'); await fWait(900);
-    const big = $('#finBig'); if (big) { big.textContent = 'UGH!'; big.classList.remove('on'); void big.offsetWidth; big.classList.add('on'); }
-    N.forEach(n => { SqAudio.note(n, 0.7, 0, 0.16); finSing(n, 'ups', 900); });
-    setTimeout(() => { if (!G || G.done) return; G.crack = 1; finCracks(1); finBurst(10, false); finShake(1); }, 250);
-    await fWait(2000);
-    // 6. zdziwienie i chaotyczne śpiewanie
-    allPose('zdziwiony'); finCap('');
-    finSay('F', 'Kwa! Zator pękł! Reaguje na nasze głosy!', 2400); await fWait(1400); finSay('A', 'Na harmonię! Śpiewajmy!', 2200); await fWait(2000);
-    finCap('Każdy śpiewa po swojemu… i nic się nie dzieje.');
-    for (let k = 0; k < 16 && !G.skip; k++) { const n = rnd(N); SqAudio.note(n, 0.4, 0, 0.12); finSing(n, 'spiewa', 300); await fWait(130); }
-    await fWait(800); allPose('stoi');
-    // 7. zrozumienie
-    finSay('C', 'Stop! Tylko RAZEM — po kolei, tak jak pokazują nutki!', 2800); await fWait(2200);
-    finSay('E', 'Pomożesz nam? Zaśpiewaj z nami!', 2400); await fWait(2200);
-    if (!G || G.done) return;
-    G.skip = false; $('#finSkip').hidden = true; finZoom(null);
-    finCap('Klikaj zwierzątka w kolejności z góry albo naciskaj klawisze. 6 linijek!');
-    await fWait(2800); finCap(''); finPlay();
-  }
-  function finTok() { return FIN_LINES[G.line][G.tok].split('+'); }
-  function finSeqDraw() {
-    const q = $('#finSeq'); if (!q) return;
-    if (G.line >= FIN_LINES.length) { q.hidden = true; prog(1); return; }
-    q.hidden = false;
-    q.innerHTML = '<span class="fs-l">' + (G.line + 1) + '/6</span>' + FIN_LINES[G.line].map((t, i) => '<span class="fs-t' + (i < G.tok ? ' done' : i === G.tok ? ' now' : '') + '">' +
-      t.split('+').map(n => '<i style="background:' + ch(n).color + '" class="' + (i === G.tok && G.got.has(n) ? 'got' : '') + '"><img src="' + ch(n).img + '" alt="">' + n + '</i>').join('') + '</span>').join('');
-    const sc = $('#finScore'); sc.hidden = false; sc.innerHTML = '💥 <b>' + G.line + '</b> / 6';
-    prog(G.line / 6);
-  }
-  function finPlay() { G.playing = true; G.line = 0; G.tok = 0; G.got = new Set(); finSeqDraw(); hintKey && finTok().forEach(n => hintKey(n)); }
-  function finalePress(n, src) {
-    if (!G.playing || !G.notes.includes(n)) return;
-    flashKey && flashKey(n, 'down');
-    const need = finTok();
-    if (!need.includes(n) || G.got.has(n)) {                // pomyłka: zwierzątko się myli, kamyczki nic
-      G.err++; SqAudio.oops(); finSing(n, 'ups', 700); finSay(n, 'Ups! Teraz ' + need.join(' i ') + '!', 1400); return;
-    }
-    G.got.add(n); SqAudio.note(n, 0.8, 0, 0.3); finSing(n, 'spiewa', 650); finNote(n);
-    const j = $('#finJam'); if (j) { j.classList.remove('tremble'); void j.offsetWidth; j.classList.add('tremble'); }
-    if (need.every(k => G.got.has(k))) {
-      G.got = new Set(); G.tok++;
-      if (G.tok >= FIN_LINES[G.line].length) {                // linijka zaśpiewana: zator kruszy się mocniej
-        G.line++; G.tok = 0; G.crack = 1 + G.line; finCracks(G.crack); finBurst(8 + G.line * 5, G.line > 3); finShake(0.6 + G.line * 0.25);
-        { const stg = [0, 0, 1, 1, 2, 2, 3][G.line], im = $('#finJam img');      // własne obrazki coraz bardziej rozkruszonego zatora (ui/final/zator-1…3.webp)
-          if (stg && im) { const t = new Image(); t.onload = () => { if (im.isConnected) { im.src = t.src; const cr = $('#finCr'); if (cr) cr.style.opacity = 0.35; } }; t.src = 'ui/final/zator-' + stg + '.webp'; } }
-        popText(geo().W / 2, geo().H * 0.3, G.line < 6 ? 'Linijka ' + G.line + ' z 6!' : 'Teraz!', 'good');
-        if (G.line >= 6) { G.playing = false; finSeqDraw(); $('#finSeq').hidden = true; finBoom(); return; }
-      }
-    }
-    finSeqDraw();
-    if (G.playing && hintKey) finTok().filter(k => !G.got.has(k)).forEach(k => hintKey(k));
-  }
-  function finBoom() { finBoom2().catch(() => {}); }
-  async function finBoom2() {                                   // wybuch, fontanna, woda zalewa koryto
-    finCap(''); const S = $('#finS');
-    await fWait(500); G.notes.forEach((n, i) => SqAudio.note(n, 0.9, i * 0.05, 0.3));
-    S.classList.add('flash'); finShake(3); finBurst(60, true); $('#finJam').classList.add('gone');
-    await fWait(700);
-    S.classList.add('fountain'); allPose('skacze');
-    finCap('Źródło znów tryska! Woda wypełnia koryto…');
-    G.notes.forEach((n, i) => setTimeout(() => finSing(n, 'skacze', 900), 300 + i * 150));
-    await fWait(3600);
-    const e = G.err, stars = e <= 2 ? 3 : e <= 6 ? 2 : 1;
-    finishStation(stars, 'Wspólne śpiewanie: <b>6</b> z 6 linijek · pomyłki: ' + e + '<br><small>Zator rozbity! Zobacz, jak woda spływa po całej górze.</small>');
-  }
   return api;
 })();

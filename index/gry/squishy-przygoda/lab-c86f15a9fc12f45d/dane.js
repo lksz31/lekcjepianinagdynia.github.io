@@ -93,13 +93,13 @@ const SQ_STORY = {
      ['E', 'Zaśpiewajmy wszyscy razem! Dźwięki, które się lubią, rozbiją te głazy!', 'gora/sceny/wszyscy-razem.webp']],
   ],
   finale: [
-    ['C', 'Udało się! Wszystkie nuty zagrały razem i Zator rozsypał się w błyszczący piasek. Źródło znów tryska!', 'gora/sceny/final-zator.webp'],
+    ['C', 'Udało się! Wszystkie nuty zagrały razem i Zator pękł na pół. Źródło znów tryska!', 'gora/sceny/zator-rozbity.webp'],
     ['H', 'Patrzcie… mgła się rozstępuje! Widać całą dolinę!', 'gora/sceny/final-mgla.webp'],
     ['G', 'To góra tak niespokojnie spała! Zgrzytała przez sen, bo zatkane źródło nie dawało jej spokoju.', 'gora/sceny/strumyk-wraca.webp'],
     ['E', 'Twoja muzyka ją uspokoiła — słyszysz? Góra już nie zgrzyta, tylko cichutko szumi strumykami.', 'gora/sceny/gora-spokojna.webp'],
     ['D', 'A echo, które uczyło się melodii… to góra nuciła razem z tobą!', 'gora/sceny/gora-spokojna.webp'],
     ['F', 'Znaleźliśmy wszystkich przyjaciół, a dolina znów jest kolorowa. Jesteś Mistrzem Squishy!', 'gora/sceny/mistrz.webp'],
-    ['C', 'A prawdziwy szczyt… jest jeszcze wyżej, w chmurach. Ale to już następna przygoda!', 'gora/sceny/final-chmury.webp'],
+    ['C', 'A prawdziwy szczyt… jest jeszcze wyżej, w chmurach. Ale to już następna przygoda!', 'tla/tlo-jeziorko.webp'],
   ],
   unlock: {
     F: [['F', 'Kwa, kwa! Hura, znalazłam się! Jestem Fela, kaczuszka z klawisza F.', 'gora/sceny/spotkanie-fela.webp'],

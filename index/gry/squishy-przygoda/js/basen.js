@@ -114,10 +114,10 @@
   });
   // pomost z lewej; zwierzątka stoją na nim przodem do wody, skaczą do basenu i w nim zostają.
   // Gdy na pomoście robi się pusto, najdłużej pływające zwierzątko powolutku podpływa do drabinki, wychodzi i wraca na koniec kolejki.
-  // Tło (1600×900) leży jak w CSS: cover, 66% 100% — stąd wiadomo, gdzie na ekranie jest woda (wx0–wx1, wy0–wy1), przy każdych proporcjach okna.
-  const stG = () => { const W = stage.clientWidth, H = stage.clientHeight, k = Math.max(W / 1600, H / 900), ox = (W - 1600 * k) * 0.66, oy = H - 900 * k, s = Math.min(Math.min(W, H) * 0.19, W * 0.15);
-    const by = Math.max(H * 0.42, Math.min(H * 0.62, oy + 645 * k)), wy0 = Math.max(by + s * 0.35, oy + 650 * k), wx0 = Math.max(W * 0.38, ox + 770 * k), wx1 = Math.min(W - s * 0.95, ox + 1370 * k);
-    return { W, H, bx: W * 0.25, by, s, wx0, wx1, wy0, wy1: Math.max(wy0 + 6, oy + 768 * k) }; };
+  // Tło (1600×900) leży jak w CSS: cover, 62% 100% — stąd wiadomo, gdzie na ekranie jest woda (wx0–wx1, wy0–wy1), przy każdych proporcjach okna.
+  const stG = () => { const W = stage.clientWidth, H = stage.clientHeight, k = Math.max(W / 1600, H / 900), ox = (W - 1600 * k) * 0.62, oy = H - 900 * k, s = Math.min(Math.min(W, H) * 0.19, W * 0.15);
+    const by = Math.max(H * 0.42, Math.min(H * 0.68, oy + 628 * k)), wy0 = Math.max(by + s * 0.35, oy + 690 * k), wx0 = Math.max(W * 0.38, ox + 480 * k), wx1 = Math.min(W - s * 0.6, ox + 1190 * k);
+    return { W, H, bx: W * 0.25, by, s, wx0, wx1, wy0, wy1: Math.max(wy0 + 6, oy + 800 * k) }; };
   function stawScore() { score('💦 <b>' + G.hits + '</b> / ' + G.total); prog(G.n / G.total); }
   function stawActor(n) {
     const e = document.createElement('div'); e.className = 'st-actor'; e.innerHTML = '<span class="sf">' + animal(n, 'stoi') + '</span>'; $('#stA').appendChild(e);
