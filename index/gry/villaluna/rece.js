@@ -12,8 +12,9 @@ const B={
 /* ta sama bryła do koła ekwipunku */
 export const rzecz=n=>grupa(B[n]);
 export const KOL={C:0xad9068,G:0x2a2a30,H:0xf0ece6,F:0xecca5a,A:0x678a66,D:0xa66f5f,E:0x90939a};
-export function stworzRece(kam,zw){
-  const gr=new THREE.Group(),m={};kam.add(gr);const lapa=grupa(()=>{daj('kolor',new THREE.SphereGeometry(.062,18,12).scale(1,.9,1.25),0,-.09,.03,0,0,0,KOL[zw]||0xb98a5a);daj('kolor',walec(.052,.07,.34,14).rotateX(Math.PI/2),0,-.13,.2,0,-.25,0,KOL[zw]||0xb98a5a)});gr.add(lapa);
+export function stworzRece(kam,futro,w={}){
+  const rek=w.ub&&w.ub!=='peto'?w.uk??0x2f6a9a:futro;
+  const gr=new THREE.Group(),m={};kam.add(gr);const lapa=grupa(()=>{daj('kolor',new THREE.SphereGeometry(.062,18,12).scale(1,.9,1.25),0,-.09,.03,0,0,0,futro);daj('kolor',walec(.052,.07,.34,14).rotateX(Math.PI/2),0,-.13,.2,0,-.25,0,rek)});gr.add(lapa);
   let co='mano',zam=0,kroki=0;
   return{gr,wez(n){co=n;for(const k in m)m[k].visible=false;if(!m[n]){m[n]=grupa(B[n]);m[n].traverse(x=>{x.castShadow=false;x.frustumCulled=false});gr.add(m[n])}m[n].visible=true},zamach(){zam=1},co:()=>co,
    tyk(dt,krok,ped,widac,t){gr.visible=widac;zam=Math.max(0,zam-dt*2.6);const s=Math.sin(zam*Math.PI),a=co==='mano';const wys=innerWidth<innerHeight?.12:.27;gr.position.set(wys+Math.sin(krok)*.012*ped,-.25+Math.abs(Math.cos(krok))*.014*ped+Math.sin(t*1.4)*.004+(a?-.06:0)+s*.07,-.52-s*.16);gr.rotation.set(['hacha','pico','azada'].includes(co)?-.35-s*1.15:co==='regadera'?-s*.8:co==='camara'?.08:-s*.35,co==='camara'?.25:.1,['hacha','pico','azada'].includes(co)?.12:0)}};
