@@ -54,7 +54,7 @@ export function szyld(id,x,y,z,sz=1.9,ry=0){
   const c=document.createElement('canvas');c.width=512;c.height=Math.round(512*.27);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;
   w(macierz(x,y,z,ry),()=>{daj('drewno',klocek(sz+.12,sz*.27+.12,.06),0,0,0,0,0,0,0x8a6440);daj('zelazo',klocek(.03,.16,.03),-sz*.36,sz*.17+.06,0);daj('zelazo',klocek(.03,.16,.03),sz*.36,sz*.17+.06,0);
     const m=new THREE.Mesh(new THREE.PlaneGeometry(sz,sz*.27),new THREE.MeshStandardMaterial({map:t,roughness:.8}));m.applyMatrix4(tu().clone().multiply(macierz(0,0,.035)));m.receiveShadow=true;scena.add(m);const p=V(0,0,.1).applyMatrix4(tu()),mac=m.matrix.clone();
-    szyldy[id]={c,t,p,napis:null,pismo:new Pismo(c,t,deska(id),{px:86,kap:u=>{const q=V((u-.5)*sz,-sz*.135-.03,.05).applyMatrix4(mac);kapnij(q,ziemia(q.x,q.z)+.01)}})}});
+    szyldy[id]={c,t,p,napis:null,pismo:new Pismo(c,t,deska(id),{px:86,trwaly:1,kap:u=>{const q=V((u-.5)*sz,-sz*.135-.03,.05).applyMatrix4(mac);kapnij(q,ziemia(q.x,q.z)+.01)}})}});
   piszSzyld(id,'');
 }
 /* caly: napis zostaje i jest pismem osoby grającej; same resztki liter są wypłowiałe */
