@@ -10,13 +10,16 @@ export const zdaniaZ=t=>[...t.matchAll(/[^.!?…]+[.!?…»”"]*\s*/g)].map(m=>
 let SPIS=null;const NAGR=new URL('./glosy/',import.meta.url).href;
 fetch(NAGR+'spis.json').then(r=>r.ok?r.json():null).then(j=>{SPIS=j}).catch(()=>{});
 const OSOBA=kto=>SPIS?.[kto]?kto:'nikt';
+/* spis: klucz → suma pliku albo [sumy kolejnych wariantów, …początki dalszych zdań w setnych sekundy dla każdego wariantu];
+   częste okrzyki mają kilka nagrań i dwa razy pod rząd nie leci to samo */
+const bylo=new Map(),wariant=(k,q,v)=>{if(typeof v==='number')return[`${k}/${q}.mp3?v=${v}`];const n=v.length;let i=0;if(n>1){const o=bylo.get(k+q);do i=Math.random()*n|0;while(i===o);bylo.set(k+q,i)}const w=v[i],[c,...g]=Array.isArray(w)?w:[w];return[`${k}/${q}${i?'_'+(i+1):''}.mp3?v=${c}`,g.map(x=>x/100)]};
 /* kwestia → kolejne nagrania [adres, początek, koniec]; najpierw całość, potem zdania, na końcu najdłuższe znane kawałki */
 function nagrania(t,kto){
-  if(!SPIS)return null;const o=OSOBA(kto),ma=(z,k=o)=>{const q=klucz(z);return SPIS[k]?.[q]?`${k}/${q}.mp3?v=${SPIS[k][q]}`:null};
-  const c=ma(t);if(c)return[[c,0,t.length]];const w=[];
-  for(const [z,od] of zdaniaZ(t)){if(!/[\p{L}\d]/u.test(z))continue;const u=ma(z);if(u){w.push([u,od,od+z.length]);continue}
+  if(!SPIS)return null;const o=OSOBA(kto),ma=(z,k=o)=>{const q=klucz(z);const v=SPIS[k]?.[q];return v!==undefined?wariant(k,q,v):null};
+  const c=ma(t);if(c)return[[c[0],0,t.length,c[1]]];const w=[];
+  for(const [z,od] of zdaniaZ(t)){if(!/[\p{L}\d]/u.test(z))continue;const u=ma(z);if(u){w.push([u[0],od,od+z.length,u[1]]);continue}
     const sl=[...z.matchAll(/[^\s]+/g)].map(m=>[m.index,m.index+m[0].length]);let i=0;
-    while(i<sl.length){let j=sl.length,a=null;for(;j>i;j--){const cz=z.slice(sl[i][0],sl[j-1][1]);a=ma(cz)||(o!=='nikt'&&/^[«¡¿]*«[^»]+»[.!?…,]*$/.test(cz)?ma(cz,'nikt'):null);if(a)break}if(!a)return null;w.push([a,od+sl[i][0],od+sl[j-1][1]]);i=j}}
+    while(i<sl.length){let j=sl.length,a=null;for(;j>i;j--){const cz=z.slice(sl[i][0],sl[j-1][1]);a=ma(cz)||(o!=='nikt'&&/^[«¡¿]*«[^»]+»[.!?…,]*$/.test(cz)?ma(cz,'nikt'):null);if(a)break}if(!a)return null;w.push([a[0],od+sl[i][0],od+sl[j-1][1],a[1]]);i=j}}
   return w.length?w:null}
 /* postać → [rodzaj głosu, wysokość, tempo] */
 const GLOS={rosa:['f',.86,.86],paco:['m',1.35,.98],maria:['f',1.0,.92],ines:['f',1.22,1.02],luis:['m',.95,.90],pedro:['m',.72,.90],mar:['f',.92,.96],duende:['m',1.75,1.02],luz:['f',.74,.82],ladron:['m',.86,1.0],kram:['f',1.45,1.06],ja:['f',1.08,.94],nikt:['f',1,.9]};
@@ -32,7 +35,9 @@ export function stworzLektora(P){
   const koniec=()=>{trwa=false;clearTimeout(zeg);clearInterval(krok);const l=po;po=[];for(const f of l)f()};
   function stop(){nr++;if(SS&&(SS.speaking||SS.pending))SS.cancel();gra.onended=gra.onerror=gra.onplaying=null;if(!gra.paused)gra.pause();clearTimeout(zeg);clearInterval(krok);pom=null;trwa=false;po=[]}
   /* które słowo pada: czas nagrania dzieli się według długości słów i przerw po znakach */
-  function plan(t,od,ko){const z=t.slice(od,ko),l=[...z.matchAll(/[\p{L}\d]+/gu)],w=[];let s=.6;l.forEach((m,i)=>{const e=m.index+m[0].length,p=z.slice(e,l[i+1]?.index??e);w.push([od+m.index,od+e,s]);s+=m[0].length+1.1+(/[.!?…]/.test(p)?7:/[,;:—]/.test(p)?3.6:0)});return w.map(q=>[q[0],q[1],q[2]/(s||1)])}
+  function plan(t,od,ko,gr,dl){/* gdy wiadomo, w której sekundzie zaczyna się każde zdanie, słowa liczy się w obrębie zdania */
+    if(gr?.length&&dl){const zz=zdaniaZ(t.slice(od,ko)).filter(q=>/[\p{L}\d]/u.test(q[0]));if(zz.length===gr.length+1){const g=[0,...gr,dl];return zz.flatMap(([z,o],i)=>plan(t,od+o,od+o+z.length).map(q=>[q[0],q[1],(g[i]+q[2]*(g[i+1]-g[i]))/dl]))}}
+    const z=t.slice(od,ko),l=[...z.matchAll(/[\p{L}\d]+/gu)],w=[];let s=.6;l.forEach((m,i)=>{const e=m.index+m[0].length,p=z.slice(e,l[i+1]?.index??e);w.push([od+m.index,od+e,s]);s+=m[0].length+1.1+(/[.!?…]/.test(p)?7:/[,;:—]/.test(p)?3.6:0)});return w.map(q=>[q[0],q[1],q[2]/(s||1)])}
   /* o: slowo(początek, koniec) – co jest właśnie czytane; koniec(); glosno 0–1; wolniej */
   function mow(t,kto='nikt',o={}){
     stop();/* szyld z lukami i same kropki czyta się oczami */if(!moze()||/_/.test(t)||!/[\p{L}\d]/u.test(t)){o.koniec&&o.koniec();return false}
@@ -41,11 +46,11 @@ export function stworzLektora(P){
     N?zNagran(N,t,kto,o):zUrzadzenia(t,kto,o);return true}
   function zNagran(N,t,kto,o){const n=nr;let i=0;for(const [u] of N.slice(1))fetch(NAGR+u).catch(()=>{});
     const dalej=()=>{if(n!==nr)return;clearTimeout(zeg);clearInterval(krok);if(i>=N.length){pom=null;o.slowo&&o.slowo(-1,-1);return koniec()}
-      const [u,od,ko]=N[i++],w=plan(t,od,ko);let byl=false;const nast=()=>{if(byl||n!==nr)return;byl=true;dalej()};
+      const [u,od,ko,gr]=N[i++];let w=plan(t,od,ko),zGr=!gr?.length;let byl=false;const nast=()=>{if(byl||n!==nr)return;byl=true;dalej()};
       /* nagranie nie doszło: resztę mówi głos urządzenia */
       const zle=()=>{if(byl||n!==nr)return;byl=true;if(syn()&&glosDla(kto))zUrzadzenia(t,kto,o,od);else{i=N.length;dalej()}};
       gra.src=NAGR+u;gra.volume=Math.max(0,Math.min(1,o.glosno??1));gra.playbackRate=gra.defaultPlaybackRate=o.wolniej?.76:1;gra.onended=nast;gra.onerror=zle;
-      gra.onplaying=()=>{if(n!==nr)return;clearInterval(krok);let j=-1;krok=setInterval(()=>{if(n!==nr)return clearInterval(krok);const d=gra.duration;if(!d)return;const f=gra.currentTime/d;let k=j;while(w[k+1]&&w[k+1][2]<=f)k++;if(k!==j){j=k;o.slowo&&o.slowo(w[k][0],w[k][1])}},40)};
+      gra.onplaying=()=>{if(n!==nr)return;clearInterval(krok);let j=-1;krok=setInterval(()=>{if(n!==nr)return clearInterval(krok);const d=gra.duration;if(!d)return;if(!zGr){zGr=true;w=plan(t,od,ko,gr,d)}const f=gra.currentTime/d;let k=j;while(w[k+1]&&w[k+1][2]<=f)k++;if(k!==j){j=k;o.slowo&&o.slowo(w[k][0],w[k][1])}},40)};
       clearTimeout(zeg);zeg=setTimeout(zle,5000);gra.addEventListener('playing',()=>{if(n===nr)clearTimeout(zeg)},{once:true});gra.play().catch(zle)};
     dalej()}
   function zUrzadzenia(t,kto,o,skad=0){

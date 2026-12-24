@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import {ShaderPass} from './vendor/postprocessing/ShaderPass.js';
 import {stokLeja,rzezbaKrasu,bezTrawyKras,KRAS,SCIEZKA} from './kras.js';
-import {rzezbaPortu,DROGA_PORT} from './klif.js';
+import {rzezbaPortu,naBoisku,DROGA_PORT} from './klif.js';
 
 const $=id=>document.getElementById(id),V=(x,y,z)=>new THREE.Vector3(x,y,z),dotyk=matchMedia('(pointer:coarse)').matches,spokojnie=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const rng=z=>()=>{z=z+0x6D2B79F5|0;let t=Math.imul(z^z>>>15,1|z);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
@@ -77,7 +77,7 @@ function H(x,z,stary=0,dach=0){
   // przyczółki mostu: wcięcie w krawędzi, żeby zbocze nie przykryło desek
   const b=Math.abs(z-MOST.z);if(b<9&&e>19)h=mix(h,Math.min(h,2+gl(32,37,e)*1.1),gl(9,2.6,b)*gl(19,25,e)*gl(58,44,e));
   if(stary){const [s,y]=odLinii(x,z,ZEJSCIE);return s<8?mix(h,y,gl(7,2.1,s)):h}
-  return rzezbaKrasu(x,z,rzezbaPortu(x,z,h,odLinii),dnoKan(z),lustroRzeki(z),srodekKan(z),dach);
+  return rzezbaKrasu(x,z,naBoisku(x,z,rzezbaPortu(x,z,h,odLinii)),dnoKan(z),lustroRzeki(z),srodekKan(z),dach);
 }
 /* siatka terenu */
 const NX=dotyk?320:400,NZ=dotyk?253:316;
