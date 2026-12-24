@@ -12,7 +12,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:b
 .gora{position:fixed;top:max(10px,env(safe-area-inset-top));left:12px;right:12px;display:flex;gap:8px;align-items:flex-start;justify-content:space-between;pointer-events:none}
 .gora>*{pointer-events:auto}.pory{display:flex;gap:6px;border:0;margin:0;padding:0}
 button,.licznik,.wroc{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #ffffff40;background:#101b33c7;color:#fff;font:inherit;font-weight:700;display:inline-flex;align-items:center;text-decoration:none}
-button{cursor:pointer}button[aria-pressed=true]{background:#f6b830;color:#14233f;border-color:#f6b830}:focus-visible{outline:3px solid #ffd76a;outline-offset:2px}
+button{cursor:pointer}[hidden]{display:none!important}button[aria-pressed=true]{background:#f6b830;color:#14233f;border-color:#f6b830}:focus-visible{outline:3px solid #ffd76a;outline-offset:2px}
 .slowo{position:fixed;left:50%;bottom:max(26px,env(safe-area-inset-bottom));transform:translateX(-50%);background:#fffdf6;color:#14233f;padding:12px 22px;border-radius:14px;text-align:center;box-shadow:0 10px 40px #0008;max-width:min(92vw,460px)}
 .slowo b{display:block;font-size:1.7rem;line-height:1.15;color:#9c2f1e}.slowo[hidden]{display:none}
 .rada{position:fixed;left:50%;top:72px;transform:translateX(-50%);background:#101b33c7;padding:8px 16px;border-radius:10px;text-align:center;width:max-content;max-width:92vw;transition:opacity .6s}
@@ -25,11 +25,13 @@ button{cursor:pointer}button[aria-pressed=true]{background:#f6b830;color:#14233f
 </head>
 <body>
 <canvas id="plotno" aria-label="Hiszpańskie miasteczko w 3D: chodź strzałkami, rozglądaj się, przeciągając, dotykaj rzeczy, żeby poznać słowa"></canvas>
-<div class="gora"><a class="wroc" href="../?swiat">← Gra</a><div class="pory" role="group" aria-label="Pora dnia"><button data-p="dzien">Dzień</button><button data-p="zachod">Zachód</button><button data-p="noc">Noc</button></div><span class="licznik" id="licznik"></span></div>
+<div class="gora"><a class="wroc" href="../?swiat">← Gra</a><div class="pory" role="group" aria-label="Pora dnia"><button data-p="dzien">Dzień</button><button data-p="zachod">Zachód</button><button data-p="noc">Noc</button></div><div class="pory"><button id="widok">🗺️ Z góry</button><button id="styl">🎨 2D</button><button id="postac" aria-label="Zmień postać">🐻 Postać</button></div><span class="licznik" id="licznik"></span></div>
 <p class="rada" id="rada"></p>
 <div class="slowo" id="slowo" role="status" hidden></div>
 <div class="drazek" id="drazek" aria-hidden="true"><i></i></div>
 <div id="start"><p id="stan">Buduję miasteczko…</p></div>
-<script type="module" src="swiat3d.js?v=1"></script>
+<script src="../squishy/atlas.js?v=21"></script>
+<script src="../swiat-dane.js?v=21"></script>
+<script type="module" src="swiat3d.js?v=5"></script>
 </body>
 </html>

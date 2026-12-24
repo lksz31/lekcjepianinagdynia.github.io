@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- gra 3D „Miasto bez słów”; wejście z karty na stronie głównej -->
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Villaluna: miasto bez słów</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styl.css?v=7">
+<script type="importmap">{"imports":{"three":"../probka3d/vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<canvas id="plotno" aria-label="Hiszpańska wieś w 3D"></canvas>
+<div id="metka" class="ukryte" hidden></div>
+<div id="celownik" hidden aria-hidden="true"><i></i><i></i><i></i><i></i><div id="iksy"></div><span id="zblizenie"></span></div>
+<div id="blysk" aria-hidden="true"></div>
+<div id="kursor" hidden aria-hidden="true"></div>
+<div id="wizja" class="ukryte" hidden role="status"></div>
+<div id="karteczki" class="ukryte" aria-live="polite"></div>
+<div id="napis" class="ukryte" aria-live="polite" hidden></div>
+<div id="nazwy" aria-hidden="true"></div>
+<div id="dotykowe"><div id="drazek" aria-hidden="true"><i></i></div><button id="bSkok" aria-label="Skok">hop</button><button id="bAparat" aria-label="Wyciągnij aparat" hidden></button><button id="bNotes" aria-label="Otwórz notes" hidden></button></div>
+<div id="wizjer" hidden><button id="schowajAp">Schowaj aparat</button><button id="spust" aria-label="Zrób zdjęcie"></button></div>
+<section id="mowa" class="ukryte" hidden role="dialog" aria-labelledby="mKto"></section>
+<section id="arkusz" class="ukryte" hidden role="dialog" aria-modal="true"></section>
+<section id="notes" class="ukryte" hidden role="dialog" aria-modal="true" aria-label="Notes"></section>
+<section id="litery" class="ukryte" hidden role="dialog" aria-label="Gra w litery"></section>
+<section id="polaroid" class="ukryte" hidden role="dialog" aria-modal="true" aria-label="Zdjęcie"></section>
+<main id="list"><div class="papier">
+  <p class="stempel" lang="es">Villaluna</p>
+  <h1>Miasto bez słów</h1>
+  <div id="zaproszenie" hidden>
+  <p class="reka"><span lang="es">Queridos:</span><br>przyjedźcie na obiad. Mieszkam nad kanionem, w ostatnim domu przed łąką. Weźcie apetyt i trochę słów, bo u nas ich brakuje.<br><span lang="es">Un beso,</span> tía Rosa</p>
+  <fieldset><legend>Kto jedzie?</legend><div id="zwierzaki"></div></fieldset>
+  <label>Imię <input id="imie" maxlength="14" autocomplete="off"></label>
+  <p class="maly">Mieszkańcom odpowiadasz na głos, po hiszpańsku, więc przyda się mikrofon. Mowę rozpoznaje usługa Twojej przeglądarki. Bez mikrofonu też się da: odpowiedzi można wybierać ręką.</p>
+  <p class="maly">Klikaj osoby i rzeczy, żeby coś z nimi zrobić. Aparat i notes czekają w rogu. Mysz zostaje w grze, a klawisz Esc ją uwalnia.</p>
+  <div class="guziki"><button id="jade" class="duzy">Jadę na obiad</button><button id="zapros">Zaproś drugą osobę</button></div>
+  <form id="mamKod"><label>Mam kod od drugiej osoby <input id="kod" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false"></label><button>Dołącz</button></form>
+  </div>
+  <p id="stan" role="status">Rozkładam mapę…</p>
+</div></main>
+<script src="../vendor/peerjs.min.js"></script>
+<script src="../slowka.js?v=22"></script>
+<script src="../fabula-dane.js?v=22"></script>
+<script src="../muzyka.js?v=22"></script>
+<script src="../mowa.js?v=22"></script>
+<script src="../glos.js?v=22"></script>
+<script type="module" src="gra.js?v=10"></script>
+</body>
+</html>
