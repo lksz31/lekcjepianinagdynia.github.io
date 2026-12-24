@@ -22,14 +22,14 @@ export function odsun(g,nr){const j=g.kto.findIndex((k,i)=>i>1&&k.nr===nr);if(j<
 function zloteLitery(g,kto,z){if(!z)return;const ja=g.r[kto],r=ja.slice(),br=[...z].filter(l=>{const j=r.indexOf(l);if(j<0)return true;r.splice(j,1)});const ile=Math.min(4,7-ja.length);for(const l of br.slice(0,ile)){const j=g.w.indexOf(l);if(j>=0)ja.push(g.w.splice(j,1)[0])}}
 /* słowa, które powstają po położeniu liter; null, gdy układ jest niedozwolony (powod mówi dlaczego) */
 export function ocen(pl,uk,slownik,zl=[],uz=[]){
-  if(!uk.length)return{powod:'Połóż na planszy choć jedną literę.'};const q=pl.slice(),nowe=new Set();for(const {i,l} of uk){if(q[i])return{powod:'To pole jest zajęte.'};q[i]=l;nowe.add(i)}
-  const xs=uk.map(u=>u.i%N),ys=uk.map(u=>u.i/N|0),poz=ys.every(y=>y===ys[0]),pio=xs.every(x=>x===xs[0]);if(!poz&&!pio)return{powod:'Litery muszą leżeć w jednej linii.'};
-  const pierw=pl.every(l=>!l);if(pierw&&!nowe.has(SR))return{powod:'Pierwsze słowo musi przechodzić przez środek planszy.'};
+  if(!uk.length)return{powod:'Pon al menos una letra en el tablero.'};const q=pl.slice(),nowe=new Set();for(const {i,l} of uk){if(q[i])return{powod:'Esa casilla está ocupada.'};q[i]=l;nowe.add(i)}
+  const xs=uk.map(u=>u.i%N),ys=uk.map(u=>u.i/N|0),poz=ys.every(y=>y===ys[0]),pio=xs.every(x=>x===xs[0]);if(!poz&&!pio)return{powod:'Las letras van en una sola línea.'};
+  const pierw=pl.every(l=>!l);if(pierw&&!nowe.has(SR))return{powod:'La primera palabra pasa por el centro del tablero.'};
   const ciag=(i,k)=>{const l=[],x=i%N,y=i/N|0;let a=k?y:x;const idx=t=>k?t*N+x:y*N+t;while(a>0&&q[idx(a-1)])a--;for(;a<N&&q[idx(a)];a++)l.push(idx(a));return l};
-  const gl=poz&&!(uk.length===1&&ciag(uk[0].i,0).length<2)?0:1,glowne=ciag(uk[0].i,gl);if(uk.some(u=>!glowne.includes(u.i)))return{powod:'Między literami jest przerwa.'};
-  const sl=[glowne,...uk.map(u=>ciag(u.i,1-gl))].filter(l=>l.length>1);if(!sl.length)return{powod:'Słowo ma co najmniej dwie litery.'};
-  if(!pierw&&!sl.some(l=>l.some(i=>!nowe.has(i))))return{powod:'Nowe słowo musi się stykać z tymi, które już leżą.'};
-  let pkt=0;const slowa=[];for(const l of sl){const s=l.map(i=>q[i]).join('');if(slownik&&!slownik.has(s))return{powod:`Nie ma słowa „${s}”.`,zle:s};let a=0,m=1;for(const i of l){const p=nowe.has(i)?PREMIE[i]:'';a+=PKT[q[i]]*(p==='L2'?2:p==='L3'?3:1);if(p==='S2')m*=2;if(p==='S3')m*=3}const z=zl.includes(s)&&!uz.includes(s);a*=m*(z?2:1);pkt+=a;slowa.push({s,pkt:a,zl:z})}
+  const gl=poz&&!(uk.length===1&&ciag(uk[0].i,0).length<2)?0:1,glowne=ciag(uk[0].i,gl);if(uk.some(u=>!glowne.includes(u.i)))return{powod:'Hay un hueco entre las letras.'};
+  const sl=[glowne,...uk.map(u=>ciag(u.i,1-gl))].filter(l=>l.length>1);if(!sl.length)return{powod:'Una palabra tiene al menos dos letras.'};
+  if(!pierw&&!sl.some(l=>l.some(i=>!nowe.has(i))))return{powod:'La palabra nueva tiene que tocar las otras.'};
+  let pkt=0;const slowa=[];for(const l of sl){const s=l.map(i=>q[i]).join('');if(slownik&&!slownik.has(s))return{powod:`La palabra «${s}» no existe.`,zle:s};let a=0,m=1;for(const i of l){const p=nowe.has(i)?PREMIE[i]:'';a+=PKT[q[i]]*(p==='L2'?2:p==='L3'?3:1);if(p==='S2')m*=2;if(p==='S3')m*=3}const z=zl.includes(s)&&!uz.includes(s);a*=m*(z?2:1);pkt+=a;slowa.push({s,pkt:a,zl:z})}
   if(uk.length===7)pkt+=15;return{pkt,slowa,uk,wszystkie:uk.length===7}}
 /* wszystkie miejsca, w których da się położyć dane słowo z liter ze stojaka */
 export function miejsca(pl,rek,s,slownik,zl,uz){const o=[],L=s.length;if(L<2||L>N)return o;const pusta=pl.every(l=>!l);
@@ -49,7 +49,7 @@ export function dwujezyczny(inne=[]){const m=new Map();SLOWA.forEach((l,n)=>{for
   for(const [es,pl,n] of inne){const b=es.replace(/^(el|la|los|las|un|una) /,'');if(/ /.test(b)||b.length>N)continue;const k=norm(b);if(!m.has(k))m.set(k,[es,pl,n||0])}return m}
 
 /* ---------- rysowanie planszy i stojaka ---------- */
-const DRUK='"Alegreya Sans",system-ui,sans-serif',KAFEL={S3:['#b8432c','#f3c7a4','×3','słowo'],S2:['#e0a02c','#fbe6ad','×2','słowo','#8a5806'],L3:['#1f5f96','#bcdcf0','×3','litera'],L2:['#5f9ec0','#dff0f5','×2','litera','#2a688f']};
+const DRUK='"Alegreya Sans",system-ui,sans-serif',KAFEL={S3:['#b8432c','#f3c7a4','×3','palabra'],S2:['#e0a02c','#fbe6ad','×2','palabra','#8a5806'],L3:['#1f5f96','#bcdcf0','×3','letra'],L2:['#5f9ec0','#dff0f5','×2','letra','#2a688f']};
 const r01=i=>{const x=Math.sin(i*127.1+3.7)*43758.5;return x-Math.floor(x)};
 export function plytka(g,x,y,a,l,o={}){const m=a*.045,w=a-2*m;g.save();g.shadowColor='#3a200c88';g.shadowBlur=a*.09;g.shadowOffsetY=a*.035;g.fillStyle='#b98a4e';g.beginPath();g.roundRect(x+m,y+m+a*.03,w,w,a*.10);g.fill();g.restore();
   g.fillStyle=o.zloto?'#ffd768':o.nowa?'#fff6d8':o.ost?'#ffe9ae':'#f3e2bb';g.beginPath();g.roundRect(x+m,y+m,w,w*.965,a*.10);g.fill();g.strokeStyle=o.wyb?'#e9761c':o.nowa?'#1c4f9c':'#d3b681';g.lineWidth=o.wyb||o.nowa?a*.05:a*.02;g.stroke();

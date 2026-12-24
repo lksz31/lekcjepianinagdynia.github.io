@@ -31,14 +31,14 @@ rozmowa:[
 nie:['¿Cómo? No entiendo nada.','Co? Nic nie rozumiem.'],
 poRozmowie:['Tened cuidado. A veces es mejor no recordar.','Uważajcie. Czasem lepiej nie pamiętać.'],
 wnioski:[
-{q:'Co łączy wszystkie szyldy?',odp:['Powstały jednej nocy','Malowała je jedna osoba','Każdy malował swój'],dobra:1},
-{q:'Co robili mieszkańcy tamtej nocy?',odp:['Czekali na kogoś','Świętowali urodziny','Uciekali przed ogniem'],dobra:0}
+{q:'¿Qué tienen en común todos los letreros?',odp:['Son todos de la misma noche','Los pintó una sola persona','Cada uno pintó el suyo'],dobra:1},
+{q:'¿Qué hacían los vecinos aquella noche?',odp:['Esperaban a alguien','Celebraban un cumpleaños','Huían del fuego'],dobra:0}
 ],
 /* sekretny wybór na koniec: 0 zostawić, 1 zetrzeć */
 finaly:{
- zostaw:{t:'Oboje zostawiacie literę',p:['Rano obok „A” jest już druga litera: „l”. Farba znów jest mokra.','Paco przystaje przed tablicą, zdejmuje czapkę i nie wie dlaczego.']},
- zetrzyj:{t:'Oboje ścieracie literę',p:['Tablica jest czysta. Rosa oddycha z ulgą i stawia na stole o jeden talerz mniej.','O północy dzwon uderza raz. Rano „A” jest z powrotem, dwa razy większe.']},
- roznie:{t:'Każde z Was widzi co innego',
-  moje:[['Dla Ciebie litera „A” wciąż jest na tablicy, a farba lśni.','Paco też ją widzi. Szepcze: «Yo la conocía» (Znałem ją).'],['Dla Ciebie tablica jest pusta. Na Twoich palcach nie ma nawet śladu farby.','Rosa stoi obok i mówi: «Aquí nunca hubo nada» (Tu nigdy nic nie było).']],
-  p:['Opowiedzcie sobie, co widzicie. Miasteczko właśnie podzieliło się na dwie połowy.']}
+ zostaw:{t:'Las dos personas dejan la letra',p:['Por la mañana hay otra letra al lado de la «A»: una «l». La pintura está mojada otra vez.','Paco se para delante de la tabla, se quita el gorro y no sabe por qué.']},
+ zetrzyj:{t:'Las dos personas borran la letra',p:['La tabla está limpia. Rosa respira tranquila y pone un plato menos en la mesa.','A medianoche la campana suena una vez. Por la mañana la «A» ha vuelto, el doble de grande.']},
+ roznie:{t:'Cada persona ve una cosa distinta',
+  moje:[['Para ti la letra «A» sigue en la tabla, y la pintura brilla.','Paco también la ve. Dice en voz baja: «Yo la conocía».'],['Para ti la tabla está vacía. En tus dedos no queda pintura.','Rosa está a tu lado y dice: «Aquí nunca hubo nada».']],
+  p:['Contaos lo que veis. El pueblo acaba de partirse en dos.']}
 }};
