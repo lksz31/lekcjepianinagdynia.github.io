@@ -9,7 +9,7 @@ import {zyly} from './zyly.js';
 const {THREE,V,kl,gl,mix,rng,fbm,w,tu,macierz,daj,grupa,klocek,walec,slowo,scena,mat,cele,czas,wiatrU,wstrzyk,dotyk,lampy,przeszkody,srodekKan,lustroRzeki,spokojnie}=X,{sin,cos,PI,abs,hypot,min,max}=Math;
 const [X0,X1]=X.KRAWEDZ,szum=(x,y,z)=>fbm(x/60+3+z/140,y/60+z/60+5,14,3,71)-.5;
 /* ---------- jaskinia: sklepienie nad korytarzem, a nad nim zwykła łąka ---------- */
-const polW=x=>szerJaskini(x)+.9,wysJ=x=>3.1+3.2*Math.exp(-Math.pow((x-73)/4.6,2))+.35*sin(x*.9)+.5*gl(66,64,x);
+export const polW=x=>szerJaskini(x)+.9,wysJ=x=>3.1+3.2*Math.exp(-Math.pow((x-73)/4.6,2))+.35*sin(x*.9)+.5*gl(66,64,x);
 /* wysokość łąki nad jaskinią; null poza nią */
 export function dachK(x,z){return x<X0-.05||x>X1+.05||!nadJaskinia(x,z)?null:ziemiaD(x,z)}
 const glab=x=>gl(64,69.5,x)*gl(82,77.5,x); // 0 przy wyjściach, 1 w środku

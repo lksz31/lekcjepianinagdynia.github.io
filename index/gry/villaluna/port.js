@@ -9,7 +9,7 @@ import {MIEJSCE} from './obejscia.js';
 const {THREE,V,kl,mix,rng,w,macierz,daj,grupa,klocek,walec,decha,scena,cele,lampy,przeszkody}=X,{sin,cos,PI,abs,min,max}=Math;
 const {kat,n:NB,st:ST,g:GO,L,sz:SZ,sp:SP,v0:V0,h:HB}=SCH,UK=macierz(63,0,-34,-kat),yB=i=>GO-HB*i,vB=i=>V0+SZ*i;
 /* w układzie urwiska: x = u, z = −v */
-const p3=(u,y,v)=>V(u,y,-v).applyMatrix4(UK);
+export const p3=(u,y,v)=>V(u,y,-v).applyMatrix4(UK);
 const sciana=(u1,v1,u2,v2,yy,yr)=>{const a=p3(u1,0,v1),b=p3(u2,0,v2);W.sciany.push({x1:a.x,z1:a.z,x2:b.x,z2:b.z,r:.1,yy,yr})};
 const podl=(u,y,v,a,b,nx=0)=>{const o=W.podloga(u,y,-v,a,b);if(nx)o.nx=nx;return o};
 /* miejsce, w którym ktoś pracuje, w układzie, który akurat jest ustawiony */
@@ -70,6 +70,7 @@ function schody(r){
    Lina biegnie z haka górą po wysięgniku, skręca w bok i nawija się na wysoki bęben kołowrotu. Kołowrót obraca się tylko wtedy,
    gdy ktoś chodzi dookoła i pcha drążek. Osiem obrotów to cała droga między plażą a krawędzią. */
 export const winda={p:1,v:0,e:0,y:GO,gr:null};let kab=null,kolo=null,linaG=null,linaB=null,przec=null,linaP=null,zapadka=null,zwoje=[];
+export const DZWIG_U=DZW.u;
 const {u:DU,v:DV,a:DA,b:DB,dol:DD}=DZW,{u:KU,v:KV,dl:KL}=KOLOWROT,SZCZ=GO+4.35,OBR=.24,PN=2.0,V1=5.3,V2=7.8,VS=7.15,VB=6.2,DROGA=GO-DD,OBROT=KOLOWROT.ob*2*PI,RB=DROGA/OBROT,YB=GO+2.42,SKOK=.068,HAK=2.86;
 const KO=p3(KU,0,KV);
 export const OS={x:KO.x,z:KO.z,y:0,r:KOLOWROT.r};

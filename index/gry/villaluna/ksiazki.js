@@ -92,7 +92,7 @@ const kartki=new THREE.MeshStandardMaterial({color:0xf0e4c4,roughness:.9});
 export function tom(k,m=1){const g=new THREE.Group(),o=new THREE.MeshStandardMaterial({color:k,roughness:.7}),b=(a,h,c,mt,x,y,z)=>{const q=new THREE.Mesh(new THREE.BoxGeometry(a,h,c),mt);q.position.set(x,y,z);q.castShadow=q.receiveShadow=true;g.add(q)};
   b(.17,.008,.24,o,0,.004,0);b(.17,.008,.24,o,0,.042,0);b(.010,.046,.24,o,-.085,.023,0);b(.155,.031,.226,kartki,.002,.023,0);b(.03,.0015,.03,new THREE.MeshStandardMaterial({color:0xd8b45a,roughness:.4,metalness:.5}),0,.0468,-.03);g.scale.setScalar(m);return g}
 
-export function stworzKsiazki({P,el,gzik,esT,arkusz,sluchaj,przestan,mikrofon,napiszS,Mowa,Lektor,poznaj,DZ,zapisz,$,karta,wCioci,Yc,Ry,mow,lubGo}){
+export function stworzKsiazki({P,el,gzik,esT,arkusz,sluchaj,przestan,mikrofon,napiszS,Mowa,Lektor,poznaj,DZ,zapisz,$,karta,wCioci,Yc,Ry,mow,lubGo,inne=()=>[],fraza=()=>null}){
   P.ksiazki??={};const g={},polka=new THREE.Group();
   /* stoją schowane, dopóki ta osoba ich nie znajdzie; znalezione trafiają na półkę przy łóżku u cioci */
   function ustaw(){for(const id in KSIAZKI){const s=SCHOWKI[id];if(!s)continue;if(!g[id]){g[id]=tom(KSIAZKI[id].k,s.m||1);s.mac.decompose(g[id].position,g[id].quaternion,new THREE.Vector3());X.scena.add(g[id])}g[id].visible=!(id in P.ksiazki)}
@@ -100,9 +100,9 @@ export function stworzKsiazki({P,el,gzik,esT,arkusz,sluchaj,przestan,mikrofon,na
     polka.clear();Object.keys(P.ksiazki).forEach((id,i)=>{if(!KSIAZKI[id])return;const t=tom(KSIAZKI[id].k);t.rotation.set(0,Math.PI/2,Math.PI/2);t.rotation.order='YXZ';t.position.set(-.42+i*.062,.12,.02);t.scale.y=.9+(i*7%5)*.06;polka.add(t)})}
   const gdzie=id=>g[id]&&g[id].visible?g[id].position:null;
   function oferty(daje,patrzy,of,wn){for(const id in KSIAZKI){const p=gdzie(id);if(!p||(id==='rosa')!==(wn==='rosa'))continue;if(wn&&wn!=='rosa')continue;const [es,pl,czyn]=KSIAZKI[id].co;const w=patrzy(p.x,p.y+.06,p.z,2.9,.34,[.15,.25,.42]);patrzy.p=[p.x,p.y+.42,p.z];daje(w*1.02,()=>of(es,pl,czyn,()=>znajdz(id)))}
-    if(wn==='rosa'&&Object.keys(P.ksiazki).length){const p=polka.position,w=patrzy(p.x,p.y+.12,p.z,2.9,.4,[.1,.25,.5]);patrzy.p=[p.x,p.y+.46,p.z];daje(w,()=>of('los libros','książki','Lee otra vez',wybor))}}
+    if(wn==='rosa'&&(Object.keys(P.ksiazki).length||inne().length)){const p=polka.position,w=patrzy(p.x,p.y+.12,p.z,2.9,.4,[.1,.25,.5]);patrzy.p=[p.x,p.y+.46,p.z];daje(w,()=>of('los libros','książki','Lee otra vez',wybor))}}
   function znajdz(id){P.ksiazki[id]=0;zapisz();DZ.wez();ustaw();otworz(id)}
-  function wybor(){const d=el('div','papier'),h=el('h2','','Los libros');h.lang='es';d.append(h);const u=el('ul');for(const id in P.ksiazki){const li=el('li');li.append(esT(KSIAZKI[id].t[0]),gzik('Leer',()=>otworz(id)));u.append(li)}d.append(u,gzik('Dejarlos aquí',()=>{$('arkusz').hidden=true}));arkusz(d)}
+  function wybor(){const d=el('div','papier'),h=el('h2','','Los libros');h.lang='es';d.append(h);const u=el('ul');for(const id in P.ksiazki){const li=el('li');li.append(esT(KSIAZKI[id].t[0]),gzik('Leer',()=>otworz(id)));u.append(li)}for(const q of inne()){const li=el('li');li.append(esT(q.es),gzik('Leer',()=>{$('arkusz').hidden=true;q.f()}));u.append(li)}const fr=fraza();if(fr)d.append(gzik('Di lo que dicen las letras',fr,'wazny'));d.append(u,gzik('Dejarlos aquí',()=>{$('arkusz').hidden=true}));arkusz(d)}
   const zamk=()=>{przestan();Lektor.stop();pis=null;$('arkusz').hidden=true;ustaw()};let pis=null;
   /* okładka z dedykacją */
   function otworz(id){const K=KSIAZKI[id],d=el('div','papier tom'),h=el('h1','',K.t[0]);h.lang='es';const p=el('p','reka',K.d[0]);p.lang='es';const r=el('div','rzad');r.append(gzik('Abrir el libro',()=>strona(id,Math.min(P.ksiazki[id]||0,3)),'wazny'),gzik('Cerrar el libro',zamk));d.append(h,p,r);arkusz(d);Lektor.mow(K.t[0]+'. '+K.d[0])}
