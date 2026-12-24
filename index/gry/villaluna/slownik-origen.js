@@ -613,6 +613,20 @@ el pantano|bagno, zalew|pochodzenie niepewne
 el arroyo|strumyk|przedrzymskie arrugia „chodnik kopalni złota”
 el manantial|źródło|od manar „wypływać”, łac. manare
 la gruta|grota|wł. grotta, z łac. crypta
+la dolina|lej krasowy, zagłębienie terenu|słoweń. dolina „dolina”, to samo słowo co po polsku
+la poza|kałuża w skale, sadzawka|od pozo „studnia”, łac. puteus
+el salto de agua|próg z wodospadem|łac. saltus „skok” + aqua „woda”
+el precipicio|urwisko, przepaść|łac. praecipitium, od praeceps „głową w dół”
+la veta|żyła (minerału)|łac. vitta „wstążka”
+la plata|srebro|łac. *plattus „płaski”: blaszka srebra
+el cuarzo|kwarc|niem. Quarz
+la calcita|kalcyt|łac. calx, calcis „wapno”
+el yeso|gips|łac. gypsum, z gr. gypsos
+el grillo de cueva|świerszcz jaskiniowy|łac. grillus + cova „wydrążona”
+el escarabajo ciego|chrząszcz jaskiniowy bez oczu|łac. scarabaeus + caecus „ślepy”
+el opilión|kosarz|łac. opilio „pasterz owiec”: pasterze na szczudłach też mieli długie nogi
+el pseudoescorpión|zaleszczotek|gr. pseudo- „fałszywy” + łac. scorpio
+el ciempiés blanco|biały wij jaskiniowy|cien „sto” + pies „stopy” + blanco „biały”
 el sumidero|ponor, odpływ (miejsce, gdzie woda znika)|od sumir „zatapiać”, łac. sumere
 la lámpara de aceite|lampa oliwna|lámpara: gr. lampas; aceite: arab. az-zayt „oliwa”
 la espadaña|pałka wodna|od espada „miecz”, przez kształt liści

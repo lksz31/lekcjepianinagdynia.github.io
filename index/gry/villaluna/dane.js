@@ -1,12 +1,13 @@
 /* Treść gry: rzeczy, plony, ryby, mieszkańcy, ich prośby i rozmowy. Napisy: [po hiszpańsku, po polsku]. */
 export const RZECZY={ // id → [hiszpański, polski, znaczek, cena w monetach]
  madera:['la madera','drewno','🪵',5],piedra:['la piedra','kamień','🪨',3],cobre:['el cobre','miedź','🟠',10],hierro:['el hierro','żelazo','⚙️',14],oro:['el oro','złoto','✨',34],cristal:['el cristal','kryształ','💎',28],reliquia:['el tesoro','skarb','🏺',70],
+ plata:['la plata','srebro','🥈',24],cuarzo:['el cuarzo','kwarc','🔷',16],calcita:['la calcita','kalcyt','🔶',9],yeso:['el yeso','gips','⬜',6],
  tomate:['el tomate','pomidor','🍅',11],zanahoria:['la zanahoria','marchewka','🥕',9],maiz:['el maíz','kukurydza','🌽',14],calabaza:['la calabaza','dynia','🎃',22],fresa:['la fresa','truskawka','🍓',16],
  naranja:['la naranja','pomarańcza','🍊',6],miel:['la miel','miód','🍯',18],
  sardina:['la sardina','sardynka','🐟',9],dorada:['la dorada','dorada','🐠',18],trucha:['la trucha','pstrąg','🎣',15],pulpo:['el pulpo','ośmiornica','🐙',36],bota:['la bota vieja','stary but','🥾',1]};
 export const PLONY={tomate:4,zanahoria:3,maiz:5,calabaza:9,fresa:6}; // cena nasion
 export const NARZEDZIA={ // id → [hiszpański, polski, znaczek, co robi]
- mano:['la mano','ręka','✋','Habla, coge cosas y abre puertas.'],camara:['la cámara','aparat','📷','Haz fotos y aprende palabras.'],hacha:['el hacha','siekiera','🪓','Corta árboles.'],pico:['el pico','kilof','⛏️','Pica en la cueva.'],azada:['la azada','motyka','🌱','Remueve la tierra y siembra.'],regadera:['la regadera','konewka','💧','Riega las plantas.'],cana:['la caña de pescar','wędka','🎣','Pesca.']};
+ mano:['la mano','ręka','✋','Habla, coge cosas y abre puertas.'],camara:['la cámara','aparat','📷','Haz fotos y aprende palabras.'],hacha:['el hacha','siekiera','🪓','Corta árboles.'],pico:['el pico','kilof','⛏️','Pica en las cuevas.'],azada:['la azada','motyka','🌱','Remueve la tierra y siembra.'],regadera:['la regadera','konewka','💧','Riega las plantas.'],cana:['la caña de pescar','wędka','🎣','Pesca.']};
 export const RYBY={morze:[['sardina',5],['dorada',3],['pulpo',1],['bota',1]],rzeka:[['trucha',6],['bota',1]],lago:[['trucha',5],['bota',2]]};
 /* etapy domu: słowa do przetłumaczenia i materiały; ostatnie słowo nazywa część domu */
 export const BUDOWA=[

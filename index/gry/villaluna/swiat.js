@@ -1,8 +1,8 @@
 /* Villaluna: teren, kanion, morze, latarnia, wieś i domy. Tu powstaje to, co się nie zmienia, oraz domy budowane etapami. */
 import {CZ,CZ_MEBLI,uCioci,drobiazgi,stworzenia} from './slowa.js';
-import {THREE,V,dotyk,rng,R,kl,gl,mix,scena,czas,slonceU,srodekU,fbm,MORZE,SW,srodekKan,MOST,ZEJSCIE,DROGI,odLinii,odDrogi,dnoKan,lustroRzeki,H,trawaTu,PLAC,mat,CZE,cele,przeszkody,macierz,tu,w,daj,zlej,grupa,klocek,decha,toczony,walec,luk,slowo,przeszkoda,pek,korona,zlejLiscie,pien,drzewoP,oliwka,cyprys,donica,okno,lampy,polac,dom,dzwonnica,plac,trawa,dachy,cienie,krople,stanKr} from './silnik.js';
+import {THREE,V,dotyk,rng,R,kl,gl,mix,scena,czas,slonceU,srodekU,fbm,MORZE,SW,srodekKan,MOST,ZEJSCIE,DROGI,odLinii,odDrogi,dnoKan,lustroRzeki,H,trawaTu,PLAC,mat,CZE,cele,przeszkody,macierz,tu,w,daj,zlej,grupa,klocek,decha,toczony,walec,luk,slowo,przeszkoda,pek,korona,zlejLiscie,pien,drzewoP,oliwka,cyprys,donica,okno,lampy,polac,dom,dzwonnica,plac,trawa,dachy,cienie,krople,stanKr,NX,NZ,GS,gX,gZ,KRAWEDZ} from './silnik.js';
 import {zbudujMost} from './most.js';
-import {bezTrawyKras,jezD,bagD,wKrasie,strumyk,osJaskini,szerJaskini} from './kras.js';
+import {bezTrawyKras,jezD,bagD,wKrasie,strumyk,osJaskini,szerJaskini,nadJaskinia,lejD} from './kras.js';
 import {naSchodach,doUV} from './klif.js';
 import {krasowe,dachK,barwaKrasu} from './krasowe.js';
 import {port} from './port.js';
@@ -10,10 +10,15 @@ import {Pismo,kapnij} from './pismo.js';
 import {obejscia,stragan} from './obejscia.js';
 
 /* ---------- siatka terenu: raz policzona, potem czytana przez obraz, trawę i chodzenie ---------- */
-const NX=dotyk?320:400,NZ=dotyk?253:316,HT=new Float32Array((NX+1)*(NZ+1));
-export function policzTeren(){for(let j=0;j<=NZ;j++)for(let i=0;i<=NX;i++)HT[j*(NX+1)+i]=H(SW.x+i/NX*SW.w,SW.z+j/NZ*SW.d)}
+const HT=new Float32Array((NX+1)*(NZ+1));
+export function policzTeren(){for(let j=0;j<=NZ;j++)for(let i=0;i<=NX;i++)HT[j*(NX+1)+i]=H(SW.x+i/NX*SW.w,SW.z+j/NZ*SW.d);
+  const {k,n,m}=GS,h=GS.h=new Float32Array((n+1)*(m+1)),d=GS.d=new Float32Array((n+1)*(m+1)),g=(i,j)=>HT[(GS.j0+j)*(NX+1)+GS.i0+i];
+  for(let j=0;j<=m;j++)for(let i=0;i<=n;i++){const q=j*(n+1)+i,x=gX(i),z=gZ(j);if(!i||!j||i===n||j===m){const a=i/k|0,b=j/k|0,f=i/k-a,e=j/k-b;h[q]=d[q]=f?mix(g(a,b),g(a+1,b),f):e?mix(g(a,b),g(a,b+1),e):g(a,b)}else{h[q]=H(x,z);d[q]=nadJaskinia(x,z,2)?Math.max(h[q],H(x,z,0,1)):h[q]}}}
+const zGestej=(T,u,v)=>{const {k,n,m}=GS;u=kl((u-GS.i0)*k,0,n-.001);v=kl((v-GS.j0)*k,0,m-.001);const i=u|0,j=v|0,f=u-i,g=v-j,q=j*(n+1)+i,a=T[q],b=T[q+1],c=T[q+n+1],d=T[q+n+2];return f+g<1?a+(b-a)*f+(c-a)*g:d+(c-d)*(1-f)+(b-d)*(1-g)};
+/* łąka nad jaskinią; poza nią to samo co ziemia */
+export function ziemiaD(x,z){const u=(x-SW.x)/SW.w*NX,v=(z-SW.z)/SW.d*NZ;return u>=GS.i0&&u<GS.i1&&v>=GS.j0&&v<GS.j1?zGestej(GS.d,u,v):ziemia(x,z)}
 export function ziemia(x,z){ // ten sam podział na trójkąty co w siatce
-  const u=kl((x-SW.x)/SW.w*NX,0,NX-.001),v=kl((z-SW.z)/SW.d*NZ,0,NZ-.001),i=u|0,j=v|0,f=u-i,g=v-j,q=j*(NX+1)+i,a=HT[q],b=HT[q+1],c=HT[q+NX+1],d=HT[q+NX+2];return f+g<1?a+(b-a)*f+(c-a)*g:d+(c-d)*(1-f)+(b-d)*(1-g);
+  const u=kl((x-SW.x)/SW.w*NX,0,NX-.001),v=kl((z-SW.z)/SW.d*NZ,0,NZ-.001);if(u>=GS.i0&&u<GS.i1&&v>=GS.j0&&v<GS.j1)return zGestej(GS.h,u,v);const i=u|0,j=v|0,f=u-i,g=v-j,q=j*(NX+1)+i,a=HT[q],b=HT[q+1],c=HT[q+NX+1],d=HT[q+NX+2];return f+g<1?a+(b-a)*f+(c-a)*g:d+(c-d)*(1-f)+(b-d)*(1-g);
 }
 /* ta sama siatka, ale sprzed schodów, jeziorka i jaskini: czytają ją tylko losowania roślin, żeby nic innego nie zmieniło miejsca */
 const nowe=(x,z)=>x>14&&x<110&&z>43&&z<94||x>34&&x<96&&z>-64&&z<18;
@@ -37,15 +42,22 @@ export function sciana(x1,z1,x2,z2,r=.12){const a=V(x1,0,z1).applyMatrix4(tu()),
 /* ---------- krajobraz ---------- */
 export function krajobraz(){
   const n=(NX+1)*(NZ+1),ps=new Float32Array(n*3),ks=new Float32Array(n*3),us=new Float32Array(n*2),k=new THREE.Color(),W=NX+1;
-  for(let j=0;j<=NZ;j++)for(let i=0;i<=NX;i++){const q=j*W+i,x=SW.x+i/NX*SW.w,z=SW.z+j/NZ*SW.d,y=HT[q],t=trawaTu(x,z),f=fbm(x/90+3,z/90+3,12,3,140),mokro=gl(-24.6,-26,y);ps.set([x,y,z],q*3);us.set([x*.22,z*.22],q*2);
+  const barwa=(x,z,y,wn)=>{const t=trawaTu(x,z),f=fbm(x/90+3,z/90+3,12,3,140),mokro=gl(-24.6,-26,y);
     k.setRGB(mix(1.12,mix(.42,.80,f),t),mix(1,mix(.88,1.02,f),t),mix(.86,.34,t));
     const pl=gl(-19,-23.2,y);k.lerp(new THREE.Color(1.55,1.36,1.02),pl);k.multiplyScalar(1-mokro*.35);
-    const po=Math.max(Math.abs(x+42)-10.5,Math.abs(z-64)-8.5);if(po<0)k.lerp(new THREE.Color(.62,.45,.34),gl(0,-1.2,po));if(wKrasie(x,z))barwaKrasu(x,z,y,k);ks.set([k.r,k.g,k.b],q*3)}
+    const po=Math.max(Math.abs(x+42)-10.5,Math.abs(z-64)-8.5);if(po<0)k.lerp(new THREE.Color(.62,.45,.34),gl(0,-1.2,po));if(wKrasie(x,z))barwaKrasu(x,z,y,k,wn);return k};
+  for(let j=0;j<=NZ;j++)for(let i=0;i<=NX;i++){const q=j*W+i,x=SW.x+i/NX*SW.w,z=SW.z+j/NZ*SW.d,y=HT[q];ps.set([x,y,z],q*3);us.set([x*.22,z*.22],q*2);barwa(x,z,y,0);ks.set([k.r,k.g,k.b],q*3)}
   const aP=new THREE.BufferAttribute(ps,3),aK=new THREE.BufferAttribute(ks,3),aU=new THREE.BufferAttribute(us,2),ns=new Float32Array(n*3),dx=SW.w/NX,dz=SW.d/NZ,v=V();
   for(let j=0;j<=NZ;j++)for(let i=0;i<=NX;i++){const h=(a,b)=>HT[kl(b,0,NZ)*W+kl(a,0,NX)];v.set((h(i-1,j)-h(i+1,j))/(2*dx),1,(h(i,j-1)-h(i,j+1))/(2*dz)).normalize();ns.set([v.x,v.y,v.z],(j*W+i)*3)}
   const aN=new THREE.BufferAttribute(ns,3),KX=8,KZ=6;
-  for(let b=0;b<KZ;b++)for(let a=0;a<KX;a++){const ix=[],i0=a*NX/KX|0,i1=(a+1)*NX/KX|0,j0=b*NZ/KZ|0,j1=(b+1)*NZ/KZ|0,bb=new THREE.Box3();for(let j=j0;j<j1;j++)for(let i=i0;i<i1;i++){const q=j*W+i;ix.push(q,q+W,q+1,q+W,q+W+1,q+1);bb.expandByPoint(v.set(ps[q*3],ps[q*3+1],ps[q*3+2]))}
+  for(let b=0;b<KZ;b++)for(let a=0;a<KX;a++){const ix=[],i0=a*NX/KX|0,i1=(a+1)*NX/KX|0,j0=b*NZ/KZ|0,j1=(b+1)*NZ/KZ|0,bb=new THREE.Box3();for(let j=j0;j<j1;j++)for(let i=i0;i<i1;i++){if(i>=GS.i0&&i<GS.i1&&j>=GS.j0&&j<GS.j1)continue;const q=j*W+i;ix.push(q,q+W,q+1,q+W,q+W+1,q+1);bb.expandByPoint(v.set(ps[q*3],ps[q*3+1],ps[q*3+2]))}
     const g=new THREE.BufferGeometry();g.setAttribute('position',aP);g.setAttribute('normal',aN);g.setAttribute('color',aK);g.setAttribute('uv',aU);g.setIndex(ix);g.boundingBox=bb;g.boundingSphere=bb.getBoundingSphere(new THREE.Sphere());g.boundingSphere.radius+=2;const m=new THREE.Mesh(g,mat.teren);m.receiveShadow=true;m.castShadow=true;scena.add(m)}
+  // gęstsza siatka w okolicy leja: ziemia, a nad jaskinią druga warstwa – łąka
+  {const {n,m}=GS,S=n+1,dx=SW.w/NX/GS.k,dz=SW.d/NZ/GS.k,D=GS.d,G=GS.h;for(const T of [G,D]){const p=new Float32Array(S*(m+1)*3),c=new Float32Array(p.length),no=new Float32Array(p.length),uv=new Float32Array(S*(m+1)*2),ix=[],h=(i,j)=>T[kl(j,0,m)*S+kl(i,0,n)];
+    for(let j=0;j<=m;j++)for(let i=0;i<=n;i++){const q=j*S+i,x=gX(i),z=gZ(j);p.set([x,T[q],z],q*3);uv.set([x*.22,z*.22],q*2);barwa(x,z,T[q],T===G&&D[q]-G[q]>1.2?1:0);c.set([k.r,k.g,k.b],q*3);
+      if(!i||!j||i===n||j===m){const hh=ziemia,e=1;v.set((hh(x-e,z)-hh(x+e,z))/(2*e),1,(hh(x,z-e)-hh(x,z+e))/(2*e))}else v.set((h(i-1,j)-h(i+1,j))/(2*dx),1,(h(i,j-1)-h(i,j+1))/(2*dz));v.normalize();no.set([v.x,v.y,v.z],q*3)}
+    for(let j=0;j<m;j++)for(let i=0;i<n;i++){const q=j*S+i,l=[q,q+1,q+S,q+S+1];if(T===D&&(gX(i)<KRAWEDZ[0]-.01||gX(i+1)>KRAWEDZ[1]+.01||!l.some(e=>D[e]-G[e]>.02)))continue;ix.push(q,q+S,q+1,q+S,q+S+1,q+1)}
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('normal',new THREE.BufferAttribute(no,3));g.setAttribute('color',new THREE.BufferAttribute(c,3));g.setAttribute('uv',new THREE.BufferAttribute(uv,2));g.setIndex(ix);const o=new THREE.Mesh(g,mat.teren);o.receiveShadow=true;o.castShadow=true;scena.add(o)}}
   // dal: dalszy ciąg wybrzeża i góry
   const N=360,M=56,q=new THREE.BufferGeometry(),p2=[],k2=[],ix=[];for(let j=0;j<=M;j++)for(let i=0;i<=N;i++){const a=i/N*6.2832,r=150+Math.pow(j/M,2)*2600,x=20+Math.sin(a)*r,z=70+Math.cos(a)*r,wsr=x>SW.x+2&&x<SW.x+SW.w-2&&z>SW.z+2&&z<SW.z+SW.d-2,X=x/2600+9,Z=z/2600+9,gr=1-Math.abs(fbm(X,Z,7,6,160)*2-1),da=gl(-40,320,z+Math.abs(x-20)*.12),g0=da*gl(230,1500,r)*Math.pow(gr,1.7)*360*(.45+.8*fbm(X,Z,4,2,170));
     let h=wsr?-60:H(x,z)*gl(1200,300,r)+g0;if(z<-60)h=mix(h,-40,gl(-60,-130,z));p2.push(x,h,z);const s=fbm(X,Z,60,4,180),vv=gl(30,190,h);k2.push(mix(.32,.47,vv)*(.7+s*.6),mix(.34,.43,vv)*(.7+s*.6),mix(.15,.36,vv)*(.7+s*.6))}
@@ -243,7 +255,7 @@ const wzory=()=>wzoryD||=[
  ].map(f=>grupa(f));
 export function drzewo(rodz,x,z,s,k){const g=wzory()[rodz].clone();g.position.set(x,ziemia(x,z)-.05,z);g.rotation.y=k;g.scale.setScalar(s);scena.add(g);return g}
 /* drzewo, które stało tam, gdzie teraz jest woda, ścieżka albo skała, rośnie w najbliższym wolnym miejscu obok */
-const zajeteT=(x,z)=>nowe(x,z)&&(bezTrawyKras(x,z)<1||odDrogi(x,z)<2.6||stromo(x,z)>.75||ziemia(x,z)<-1||bagD(x,z)<1.5||jezD(x,z)<2||naSchodach(...doUV(x,z))!==null);
+const zajeteT=(x,z)=>nowe(x,z)&&(nadJaskinia(x,z,2)||lejD(x,z)[0]<1.7||bezTrawyKras(x,z)<1||odDrogi(x,z)<2.6||stromo(x,z)>.75||ziemia(x,z)<-1||bagD(x,z)<1.5||jezD(x,z)<2||naSchodach(...doUV(x,z))!==null);
 function naSuchym(x,z){if(!zajeteT(x,z))return[x,z];for(let r=1;r<26;r+=.75)for(let i=0;i<14;i++){const a=i*.449+r,X=x+Math.cos(a)*r,Z=z+Math.sin(a)*r;if(!zajeteT(X,Z)&&!DRZEWA.some(d=>Math.hypot(d.x-X,d.z-Z)<3.2))return[X,Z]}return[x,z]}
 const wolne=(x,z,m=2.6)=>odDrogi(x,z,1)>m&&stromoS(x,z)<.6&&Math.hypot(x,z)>32&&Math.max(Math.abs(x+42)-13,Math.abs(z-64)-11)>1.5&&[[-50,16,15],[15,42,9],[-15,38,9],[-15,55,9],[16,60,9],[31,24,9],[152,-34,11],[140,66,9],[-10,66,4],[JAMA.x,JAMA.z,9]].every(([a,b,r])=>Math.hypot(x-a,z-b)>r);
 export function rosliny(){
@@ -262,7 +274,7 @@ export function rosliny(){
   // kwiaty na łąkach: kępami, najgęściej przy drogach
   {const K=[[0xe0240f,0xff5a3a],[0xf6c21c,0xffe27a],[0xf8f4ee,0xffffff],[0x7a4fd0,0xb08cf0],[0xe85a9a,0xff9cc8]],pl=[];for(let i=0;i<5;i++){const a=i*1.2566,b=a+1.05,m=a+.52;pl.push(0,0,0,Math.cos(a)*.07,.035,Math.sin(a)*.07,Math.cos(m)*.105,.045,Math.sin(m)*.105,0,0,0,Math.cos(m)*.105,.045,Math.sin(m)*.105,Math.cos(b)*.07,.035,Math.sin(b)*.07)}
    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pl,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(pl.map((_,i)=>i%3===1?1:0),3));const M=new THREE.MeshStandardMaterial({roughness:.7,side:THREE.DoubleSide}),kom={},o=new THREE.Object3D(),k=new THREE.Color(),k2=new THREE.Color();let mak=null;
-   for(let c=0;c<(dotyk?130:300);c++){const cx=-95+r()*165,cz=16+r()*110,t=r()*5|0,n=8+r()*16;for(let i=0;i<n;i++){const x=cx+(r()+r()-1)*4.5,z=cz+(r()+r()-1)*4.5;if(trawaTu(x,z,1)<.6||DRZEWA.some(d=>Math.abs(d.x0-x)<.5&&Math.abs(d.z0-z)<.5))continue;o.position.set(x,(nowe(x,z)&&trawaTu(x,z)<.5?-90:ziemia(x,z))+.32+r()*.28,z);o.rotation.set((r()-.5)*.9,r()*6,(r()-.5)*.9);o.scale.setScalar(.8+r()*.7);o.updateMatrix();if(!t&&(!mak||Math.hypot(x,z-30)<Math.hypot(mak[0],mak[2]-30)))mak=[x,o.position.y,z];(kom[Math.round(x/45)+','+Math.round(z/45)]??=[]).push([o.matrix.clone(),k.set(K[t][0]).lerp(k2.set(K[t][1]),r()).clone()])}}
+   for(let c=0;c<(dotyk?130:300);c++){const cx=-95+r()*165,cz=16+r()*110,t=r()*5|0,n=8+r()*16;for(let i=0;i<n;i++){const x=cx+(r()+r()-1)*4.5,z=cz+(r()+r()-1)*4.5;if(trawaTu(x,z,1)<.6||DRZEWA.some(d=>Math.abs(d.x0-x)<.5&&Math.abs(d.z0-z)<.5))continue;o.position.set(x,(nowe(x,z)&&trawaTu(x,z)<.5?-90:ziemiaD(x,z))+.32+r()*.28,z);o.rotation.set((r()-.5)*.9,r()*6,(r()-.5)*.9);o.scale.setScalar(.8+r()*.7);o.updateMatrix();if(!t&&(!mak||Math.hypot(x,z-30)<Math.hypot(mak[0],mak[2]-30)))mak=[x,o.position.y,z];(kom[Math.round(x/45)+','+Math.round(z/45)]??=[]).push([o.matrix.clone(),k.set(K[t][0]).lerp(k2.set(K[t][1]),r()).clone()])}}
    for(const q in kom){const l=kom[q],m=new THREE.InstancedMesh(g,M,l.length);l.forEach(([a,b],i)=>{m.setMatrixAt(i,a);m.setColorAt(i,b)});m.receiveShadow=true;scena.add(m)}if(mak)slowoC('la amapola','mak',mak[0],mak[1],mak[2],.5)}
   // płoty: ogród cioci, pole, zagroda
   plot([[-31.5,55.5],[-52.5,55.5],[-52.5,73.5],[-31.5,73.5],[-31.5,65.5]]);plot([[-31.5,60.5],[-31.5,55.5]]);slowoC('la valla','płot',-42,H(-42,55.5)+.7,55.5,.7);slowoC('el campo','pole',-42,H(-42,66)+.1,66,3);
@@ -278,7 +290,7 @@ export const MOSTX={x:0};
 export function ptaki(){
   const g=new THREE.BufferGeometry().setAttribute('position',new THREE.Float32BufferAttribute([0,0,.25,0,0,-.2,1,.1,-.05,0,0,.25,-1,.1,-.05,0,0,-.2],3)),m=new THREE.MeshBasicMaterial({color:0xf4f4f0,side:THREE.DoubleSide}),l=[];for(let i=0;i<9;i++){const p=new THREE.Mesh(g.clone(),m);p.userData={f:i*1.7,r:14+i*3,x:i<5?60:130,z:i<5?-60:-50,h:i<5?-6+i*1.6:18+i};scena.add(p);l.push(p)}
   cele.push({es:'la gaviota',pl:'mewa',p:l[0].position,r:1.3,q:l[0].position,dal:90});
-  const n=70,bg=new THREE.BufferGeometry(),a=new Float32Array(n*4),po=new Float32Array(n*3);for(let i=0;i<n;i++){let x,z;do{x=-70+R()*110;z=-5+R()*110}while(trawaTu(x,z,1)<.7);po.set([x,ziemia(x,z)+.7,z],i*3);a.set([R(),R(),R(),R()],i*4)}bg.setAttribute('position',new THREE.BufferAttribute(po,3));bg.setAttribute('aO',new THREE.BufferAttribute(a,4));
+  const n=70,bg=new THREE.BufferGeometry(),a=new Float32Array(n*4),po=new Float32Array(n*3);for(let i=0;i<n;i++){let x,z;do{x=-70+R()*110;z=-5+R()*110}while(trawaTu(x,z,1)<.7);po.set([x,ziemiaD(x,z)+.7,z],i*3);a.set([R(),R(),R(),R()],i*4)}bg.setAttribute('position',new THREE.BufferAttribute(po,3));bg.setAttribute('aO',new THREE.BufferAttribute(a,4));
   const bm=new THREE.ShaderMaterial({transparent:true,uniforms:{uC:czas,uP:{value:900}},vertexShader:'attribute vec4 aO;uniform float uC,uP;varying float vF;varying vec3 vK;void main(){float t=uC*(.5+aO.x*.4)+aO.y*40.;vec3 p=position+vec3(sin(t)*2.4+sin(t*2.3)*.6,sin(t*3.1)*.35+sin(t*1.3)*.25,cos(t*.8)*2.4);vF=abs(sin(uC*13.+aO.z*20.));vK=aO.w<.4?vec3(1.,.85,.35):aO.w<.7?vec3(.98,.98,.95):vec3(.45,.65,1.);vec4 q=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*q;gl_PointSize=min(40.,uP*.11/-q.z);}',fragmentShader:'varying float vF;varying vec3 vK;void main(){vec2 p=gl_PointCoord*2.-1.;p.x/=.25+.75*vF;p.x=abs(p.x);float a=min(length((p-vec2(.42,-.25))/vec2(.42,.5)),length((p-vec2(.32,.35))/vec2(.30,.35)));if(a>1.)discard;gl_FragColor=vec4(vK*(.55+.45*(1.-a)),1.);}'});const pt=new THREE.Points(bg,bm);pt.frustumCulled=false;scena.add(pt);
   return t=>{for(const p of l){const u=p.userData,k=t*.22+u.f;p.position.set(u.x+Math.sin(k)*u.r,u.h+Math.sin(k*2.3)*1.2,u.z+Math.cos(k)*u.r);p.rotation.y=k+Math.PI/2;const q=Math.sin(t*5+u.f)*.35*(Math.sin(k*3)>0?1:.15);p.geometry.attributes.position.setY(2,q);p.geometry.attributes.position.setY(4,q);p.geometry.attributes.position.needsUpdate=true}};
 }

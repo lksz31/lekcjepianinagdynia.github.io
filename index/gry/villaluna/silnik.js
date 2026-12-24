@@ -1,7 +1,7 @@
 /* Silnik wsi 3D: tekstury, budynki, rośliny, woda, niebo i obraz końcowy, wszystko liczone w kodzie. Wyrósł z próbki probka3d/swiat3d.js. */
 import * as THREE from 'three';
 import {ShaderPass} from './vendor/postprocessing/ShaderPass.js';
-import {rzezbaKrasu,bezTrawyKras,KRAS,SCIEZKA} from './kras.js';
+import {stokLeja,rzezbaKrasu,bezTrawyKras,KRAS,SCIEZKA} from './kras.js';
 import {rzezbaPortu,DROGA_PORT} from './klif.js';
 
 const $=id=>document.getElementById(id),V=(x,y,z)=>new THREE.Vector3(x,y,z),dotyk=matchMedia('(pointer:coarse)').matches,spokojnie=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -66,7 +66,7 @@ const odDrogi=(x,z,stary=0)=>{let d=1e9;for(let i=0,n=stary?STARYCH:DROGI.length
 const dnoKan=z=>mix(-24.6,-13,gl(-40,220,z))-gl(-60,-112,z)*17;
 const lustroRzeki=z=>Math.max(MORZE,dnoKan(z)-.35);
 /* stary: teren sprzed schodów i jeziorka; pytają o niego tylko losowania roślin, żeby reszta świata się nie poprzestawiała */
-function H(x,z,stary=0){
+function H(x,z,stary=0,dach=0){
   const d=Math.min(Math.hypot(x,z)-25,Math.max(Math.abs(x)-8,Math.abs(z+22)-14)),k=gl(0,26,d),r=Math.hypot(x,z);
   let h=k*Math.max((fbm(x/160+5,z/160+5,8,4,101)-.38)*17+fbm(x/160+5,z/160+5,40,3,120)*.8,-.4)+gl(24,90,z)*4*k+gl(80,230,r)*fbm(x/300+3,z/300+3,7,3,77)*26;
   for(const [a,b,c,y] of PLASKIE){const e=Math.hypot(x-a,z-b);if(e<c+11)h=mix(h,y,gl(c+11,c,e))}
@@ -77,13 +77,20 @@ function H(x,z,stary=0){
   // przyczółki mostu: wcięcie w krawędzi, żeby zbocze nie przykryło desek
   const b=Math.abs(z-MOST.z);if(b<9&&e>19)h=mix(h,Math.min(h,2+gl(32,37,e)*1.1),gl(9,2.6,b)*gl(19,25,e)*gl(58,44,e));
   if(stary){const [s,y]=odLinii(x,z,ZEJSCIE);return s<8?mix(h,y,gl(7,2.1,s)):h}
-  return rzezbaKrasu(x,z,rzezbaPortu(x,z,h,odLinii),dnoKan(z),lustroRzeki(z),srodekKan(z));
+  return rzezbaKrasu(x,z,rzezbaPortu(x,z,h,odLinii),dnoKan(z),lustroRzeki(z),srodekKan(z),dach);
 }
+/* siatka terenu */
+const NX=dotyk?320:400,NZ=dotyk?253:316;
+/* okolica leja krasowego ma siatkę trzy razy gęstszą; h – ziemia, d – łąka nad jaskinią */
+const GS={k:3,i0:(49-SW.x)/SW.w*NX|0,i1:Math.ceil((89-SW.x)/SW.w*NX),j0:(46-SW.z)/SW.d*NZ|0,j1:Math.ceil((78-SW.z)/SW.d*NZ)};GS.n=(GS.i1-GS.i0)*GS.k;GS.m=(GS.j1-GS.j0)*GS.k;
+const gX=i=>SW.x+(GS.i0+i/GS.k)/NX*SW.w,gZ=j=>SW.z+(GS.j0+j/GS.k)/NZ*SW.d;
+/* gdzie zaczyna się i kończy łąka nad jaskinią: linie gęstej siatki */
+const KRAWEDZ=[64.3,82.6].map(x=>gX(Math.round(((x-SW.x)/SW.w*NX-GS.i0)*GS.k)));
 const PLAC=13.2;
 /* ile trawy: 0 na bruku, drogach, skałach i plaży */
 function trawaTu(x,z,stary=0){
-  const d=Math.min(Math.hypot(x,z)-PLAC-.2,Math.max(Math.abs(x)-3.6,Math.abs(z+21)-11)),st=Math.abs(H(x+1,z,stary)-H(x-1,z,stary))+Math.abs(H(x,z+1,stary)-H(x,z-1,stary));
-  let t=gl(.05,1.6,d)*gl(1.5,2.6,odDrogi(x,z,stary))*gl(2.2,1.2,st)*(stary?gl(1.9,3,odLinii(x,z,ZEJSCIE)[0]):bezTrawyKras(x,z))*(H(x,z,stary)>-23.5||Math.abs(x-srodekKan(z))>30?1:0);
+  const d=Math.min(Math.hypot(x,z)-PLAC-.2,Math.max(Math.abs(x)-3.6,Math.abs(z+21)-11)),st=Math.abs(H(x+1,z,stary,1)-H(x-1,z,stary,1))+Math.abs(H(x,z+1,stary,1)-H(x,z-1,stary,1));
+  let t=gl(.05,1.6,d)*gl(1.5,2.6,odDrogi(x,z,stary))*gl(2.2,1.2,stary?st:st*(1-.5*stokLeja(x,z)))*(stary?gl(1.9,3,odLinii(x,z,ZEJSCIE)[0]):bezTrawyKras(x,z))*(H(x,z,stary,1)>-23.5||Math.abs(x-srodekKan(z))>30?1:0);
   for(const [a,b,c] of [[15,42,6.4],[-15,38,5.5],[-15,55,5.5],[16,60,5.5],[31,24,5.5],[-50,16,7]])t*=gl(c-1,c+.6,Math.hypot(x-a,z-b));
   if(Math.abs(x+42)<13&&Math.abs(z-64)<11)t*=.0;return t;
 }
@@ -107,7 +114,12 @@ function materialy(){
     s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vSw,vNs;').replace('#include <map_fragment>',`vec4 z1=texture2D(map,vMapUv),z2=texture2D(map,vMapUv*.137+.3);vec3 zi=mix(z1.rgb,z2.rgb,.45)*1.25;
       // strome miejsca to skała: rude i kremowe warstwy, tekstura nakładana z boku
       vec3 an=abs(normalize(vNs));float st=smoothstep(.80,.62,an.y);vec4 b1=mix(texture2D(map,vSw.xy*vec2(.10,.16)),texture2D(map,vSw.zy*vec2(.10,.16)),step(an.z,an.x)),b2=mix(texture2D(map,vSw.xy*.021),texture2D(map,vSw.zy*.021),step(an.z,an.x));
-      float w=vSw.y*.62+b2.r*3.2;vec3 sk=mix(vec3(1.02,.50,.27),vec3(1.10,.80,.52),smoothstep(.25,.75,.5+.5*sin(w*1.7)));sk=mix(sk,vec3(.72,.30,.18),smoothstep(.72,1.,sin(w*4.1+1.))*.7);diffuseColor.rgb*=mix(zi,(b1.rgb*.75+b2.rgb*.55)*sk*1.45,st);`)});
+      float w=vSw.y*.62+b2.r*3.2;vec3 sk=mix(vec3(1.02,.50,.27),vec3(1.10,.80,.52),smoothstep(.25,.75,.5+.5*sin(w*1.7)));sk=mix(sk,vec3(.72,.30,.18),smoothstep(.72,1.,sin(w*4.1+1.))*.7);
+      vec3 ro=(b1.rgb*.75+b2.rgb*.55)*sk*1.45;
+      // w okolicy leja: jasnoszary wapień w ławicach, z ciemnymi zaciekami i mchem na półkach
+      float wa=smoothstep(82.5,77.,vSw.x)*smoothstep(40.,48.,vSw.x)*smoothstep(86.,78.,vSw.z)*smoothstep(42.,47.,vSw.z);if(wa>0.){float za=smoothstep(.50,.72,dot(texture2D(map,vec2((vSw.x+vSw.z)*.16,vSw.y*.018)).rgb,vec3(.4))),l1=dot(b1.rgb*.8+b2.rgb*.6,vec3(.40)),fu=smoothstep(.80,.98,sin(vSw.y*3.1+b2.r*7.+(vSw.x-vSw.z)*.12));
+        vec3 wk=mix(vec3(1.02,.99,.90),vec3(.76,.74,.70),smoothstep(.25,.75,.5+.5*sin(vSw.y*1.35+b2.r*4.)));wk*=1.-.42*fu;wk=mix(wk,vec3(.42,.43,.40),za*.6);wk=mix(wk,vec3(.40,.54,.22),smoothstep(.60,.78,an.y)*.8);ro=mix(ro,wk*(.20+l1*1.30),wa);st=mix(st,max(smoothstep(.86,.72,an.y),smoothstep(.90,.97,vColor.b)*.92),wa);}
+      diffuseColor.rgb*=mix(zi,ro,st);`)});
   // morze i fontanna: fale z dwóch warstw, połysk słońca, jaśniejsza woda przy brzegu
   const woda=(o,kod)=>wstrzyk(new THREE.MeshStandardMaterial(o),s=>{s.uniforms.uC=czas;s.uniforms.uW={value:te.woda.normalMap};s.vertexShader=s.vertexShader.replace('#include <common>',SWIAT_V).replace('#include <project_vertex>',PO_V);
     s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vSw;uniform float uC;uniform sampler2D uW;').replace('#include <normal_fragment_maps>',kod)});
@@ -254,7 +266,7 @@ function plac(){
 /* wydeptane miejsca przy domach: [x, z, promień] */
 const WYDEPTANE=[],niski=(x,z)=>{let m=1;for(const [a,b,r] of WYDEPTANE){const d=Math.hypot(x-a,z-b);if(d<r)m=Math.min(m,gl(r*.62,r,d))}return m};
 function trawa(ile){
-  const n=512,d=new Float32Array(n*n*4);for(let y=0;y<n;y++)for(let x=0;x<n;x++){const X=(x+.5)/n*SW.w+SW.x,Z=(y+.5)/n*SW.d+SW.z;d.set([H(X,Z),trawaTu(X,Z)*niski(X,Z),fbm(X/160+2,Z/160+2,24,3,200),1],(y*n+x)*4)}
+  const n=512,d=new Float32Array(n*n*4);for(let y=0;y<n;y++)for(let x=0;x<n;x++){const X=(x+.5)/n*SW.w+SW.x,Z=(y+.5)/n*SW.d+SW.z;d.set([H(X,Z,0,1),trawaTu(X,Z)*niski(X,Z),fbm(X/160+2,Z/160+2,24,3,200),1],(y*n+x)*4)}
   const t=new THREE.DataTexture(d,n,n,THREE.RGBAFormat,THREE.FloatType);t.minFilter=t.magFilter=rend.extensions.has('OES_texture_float_linear')?THREE.LinearFilter:THREE.NearestFilter;t.needsUpdate=true;TERU.value=t;
   const g=new THREE.InstancedBufferGeometry(),ps=[],ns=[],us=[];for(let b=0;b<5;b++){const a=b*1.31,r=.05+b*.022,x=Math.cos(a*2.1)*r,z=Math.sin(a*2.1)*r,c=Math.cos(a),s=Math.sin(a),h=.7+((b*37)%10)/22,q=[0,.35,.7,1];for(let i=0;i<3;i++){const v=(k,e)=>{const W=.011*(1-q[k]*q[k]*.96)*e,o=q[k]*q[k]*.16;return[x+c*W+s*o,q[k]*h,z+s*W-c*o,q[k]]};for(const [k,e] of [[i,-1],[i,1],[i+1,-1],[i+1,-1],[i,1],[i+1,1]]){const f=v(k,e);ps.push(f[0],f[1],f[2]);us.push(f[3],b/5);ns.push(s*.5,1,-c*.5)}}}
   g.setAttribute('position',new THREE.Float32BufferAttribute(ps,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(ns,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(us,2));const o=new Float32Array(ile*4);for(let i=0;i<ile;i++)o.set([R(),R(),R(),R()],i*4);g.setAttribute('aO',new THREE.InstancedBufferAttribute(o,4));g.instanceCount=ile;
@@ -329,4 +341,4 @@ const koniec=new ShaderPass({uniforms:{tDiffuse:{value:null},uSl:{value:new THRE
     c*=uEks/.6;c=aces(c);float l=dot(c,vec3(.2126,.7152,.0722));c=mix(vec3(l),c,1.10);c=pow(c,vec3(1./2.2));vec2 v=vUv-.5;c*=1.-dot(v,v)*.10;c+=(h(gl_FragCoord.xy+fract(uC)*91.)-.5)*.014;gl_FragColor=vec4(c,texture2D(tDiffuse,vUv).a);}`});
 
 
-export {THREE,$,V,dotyk,spokojnie,rng,R,kl,gl,mix,plotno,rend,scena,kam,czas,slonceU,slonceK,wiatrU,srodekU,siec,szum,fbm,TK,te,MORZE,SW,srodekKan,MOST,PLASKIE,ZEJSCIE,DROGI,odLinii,odDrogi,dnoKan,lustroRzeki,H,trawaTu,WYDEPTANE,PLAC,wstrzyk,mat,materialy,uklad,CZE,cele,przeszkody,macierz,tu,w,daj,zlej,grupa,klocek,decha,toczony,walec,luk,slowo,przeszkoda,pek,korona,zlejLiscie,pien,drzewoP,oliwka,cyprys,donica,okno,latarnia,lampy,polac,dom,cienPod,dzwonnica,domy,plac,trawa,dachy,cienie,krople,nieboU,niebo,PORY,slonce,sm,swiatlaL,ciala,niebiosa,ustawPore,otoczenie,mieszaj,koniec,stanKr};
+export {THREE,$,V,dotyk,spokojnie,rng,R,kl,gl,mix,plotno,rend,scena,kam,czas,slonceU,slonceK,wiatrU,srodekU,siec,szum,fbm,TK,te,MORZE,SW,NX,NZ,GS,gX,gZ,KRAWEDZ,srodekKan,MOST,PLASKIE,ZEJSCIE,DROGI,odLinii,odDrogi,dnoKan,lustroRzeki,H,trawaTu,WYDEPTANE,PLAC,wstrzyk,mat,materialy,uklad,CZE,cele,przeszkody,macierz,tu,w,daj,zlej,grupa,klocek,decha,toczony,walec,luk,slowo,przeszkoda,pek,korona,zlejLiscie,pien,drzewoP,oliwka,cyprys,donica,okno,latarnia,lampy,polac,dom,cienPod,dzwonnica,domy,plac,trawa,dachy,cienie,krople,nieboU,niebo,PORY,slonce,sm,swiatlaL,ciala,niebiosa,ustawPore,otoczenie,mieszaj,koniec,stanKr};
