@@ -89,8 +89,8 @@ const SQ_STORY = {
      ['C', 'Staw jednak napełnił się tylko deszczówką. Suche koryto biegnie jeszcze wyżej — aż pod sam szczyt.'],
      ['G', 'A ziemia czasem drży, jakby góra przewracała się przez sen… Chodźmy do Lasu!', 'gora/sceny/droga-do-lasu.webp']],
     [['H', 'Hop! Las ożył, grzybki świecą… A tam, pod samym szczytem — patrzcie!', 'gora/sceny/rozdzial-3.webp'],
-     ['C', 'To dlatego! Wielki zator z głazów zatkał koryto i źródło. Woda nie może spłynąć, a góra zgrzyta przez sen.', 'gora/sceny/zator-caly.webp'],
-     ['E', 'Zaśpiewajmy wszyscy razem! Dźwięki, które się lubią, rozbiją te głazy!', 'gora/sceny/wszyscy-razem.webp']],
+     ['C', 'To dlatego! Wielki zator z głazów zatkał koryto i źródło. Woda nie może spłynąć, a góra zgrzyta przez sen.', 'gora/sceny/zator-glazy.webp'],
+     ['E', 'Zaśpiewajmy wszyscy razem! Dźwięki, które się lubią, rozbiją te głazy!', 'gora/sceny/spiewamy-razem.webp']],
   ],
   finale: [
     ['C', 'Udało się! Wszystkie nuty zagrały razem i Zator pękł na pół. Źródło znów tryska!', 'gora/sceny/zator-rozbity.webp'],
