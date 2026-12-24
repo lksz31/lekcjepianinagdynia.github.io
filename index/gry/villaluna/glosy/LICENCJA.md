@@ -1,6 +1,7 @@
 # Nagrania głosów
 
-Kwestie postaci i narratora wygenerowano modelem mowy **Supertonic 2** (Supertone Inc.), udostępnionym na licencji OpenRAIL-M,
+Kwestie postaci i narratora wygenerowano modelem mowy **Supertonic 3** (Supertone Inc., licencja OpenRAIL-M,
+https://huggingface.co/Supertone/supertonic-3) z emocją, tempem i pauzami dobranymi do każdego zdania
 i wyrównano pod względem głośności.
 
 Wyjątek: kwestie Magi Luz (`luz/`) wygenerowano modelem **Qwen3-TTS-12Hz-1.7B** (Alibaba Cloud, licencja Apache 2.0,
