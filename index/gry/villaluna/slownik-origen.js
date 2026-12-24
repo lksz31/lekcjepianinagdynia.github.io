@@ -204,6 +204,7 @@ setenta|siedemdziesiąt|łac. septuaginta
 ochenta|osiemdziesiąt|łac. octoginta
 noventa|dziewięćdziesiąt|łac. nonaginta
 cien|sto|łac. centum; por. „procent”
+doscientos|dwieście|łac. ducenti
 mil|tysiąc|łac. mille
 shh|ćśś|
 tilín|dzyń|dźwiękonaśladowcze
@@ -314,6 +315,7 @@ limpio|czysty|łac. limpidus „przejrzysty”
 listo|gotowy; bystry|pochodzenie niepewne
 lleno|pełny|łac. plenus; por. „plenum”
 llano|płaski|łac. planus; por. „plan”
+plano|płaski|łac. planus; por. „plan”
 loco|szalony|pochodzenie niepewne
 malo|zły|łac. malus
 mal|zły|łac. malus
@@ -887,6 +889,11 @@ el papel|papier|gr. papyros
 el paquete|paczka|fr. paquet; por. „pakiet”
 el paraguas|parasol (na deszcz)|para + aguas „zatrzymuje wodę”
 la parcela|działka|fr. parcelle
+la estaca|palik|germ. *staka; por. ang. stake
+la cuesta|stromizna, zbocze|łac. costa „bok, żebro”
+el terreno|teren, grunt|łac. terrenum; por. „teren”
+el olivar|gaj oliwny|od el olivo „drzewo oliwne”
+la alegría|radość|od alegre „wesoły”
 la pared|ściana|łac. paries
 la parte|część|łac. pars; por. „partia”
 la partida|partia (gry); wyjazd|od partir „dzielić”
@@ -1160,6 +1167,7 @@ aprovechar|korzystać; ¡que aproveche!: smacznego|od provecho „pożytek”
 apuntar|zapisywać; celować|od punto „punkt”
 arder|płonąć|łac. ardere
 arrastrar|przeciągać|od rastro „ślad”
+allanar|wyrównywać|od llano „płaski”
 arreglar|naprawiać, porządkować|od regla „reguła”
 asustar|straszyć|od susto „strach”
 atrever|atreverse: odważyć się|łac. attribuere sibi „przypisać sobie”

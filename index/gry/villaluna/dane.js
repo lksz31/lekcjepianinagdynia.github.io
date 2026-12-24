@@ -7,7 +7,7 @@ export const RZECZY={ // id → [hiszpański, polski, znaczek, cena w monetach]
  sardina:['la sardina','sardynka','🐟',9],dorada:['la dorada','dorada','🐠',18],trucha:['la trucha','pstrąg','🎣',15],pulpo:['el pulpo','ośmiornica','🐙',36],bota:['la bota vieja','stary but','🥾',1]};
 export const PLONY={tomate:4,zanahoria:3,maiz:5,calabaza:9,fresa:6}; // cena nasion
 export const NARZEDZIA={ // id → [hiszpański, polski, znaczek, co robi]
- mano:['la mano','ręka','✋','Habla, coge cosas y abre puertas.'],camara:['la cámara','aparat','📷','Haz fotos y aprende palabras.'],hacha:['el hacha','siekiera','🪓','Corta árboles.'],pico:['el pico','kilof','⛏️','Pica en las cuevas.'],azada:['la azada','motyka','🌱','Remueve la tierra y siembra.'],regadera:['la regadera','konewka','💧','Riega las plantas.'],cana:['la caña de pescar','wędka','🎣','Pesca.']};
+ mano:['la mano','ręka','✋','Habla, coge cosas y abre puertas.'],camara:['la cámara','aparat','📷','Haz fotos y aprende palabras.'],hacha:['el hacha','siekiera','🪓','Corta árboles.'],pico:['el pico','kilof','⛏️','Pica en las cuevas.'],azada:['la azada','motyka','🌱','Remueve la tierra y siembra.'],regadera:['la regadera','konewka','💧','Riega las plantas.'],cana:['la caña de pescar','wędka','🎣','Pesca.'],pala:['la pala','łopata','⛏','Allana la tierra en tu parcela.'],permiso:['el permiso','pozwolenie','📜','Busca un sitio y mira al suelo.']};
 export const RYBY={morze:[['sardina',5],['dorada',3],['pulpo',1],['bota',1]],rzeka:[['trucha',6],['bota',1]],lago:[['trucha',5],['bota',2]]};
 /* etapy domu: słowa do przetłumaczenia i materiały; ostatnie słowo nazywa część domu */
 export const BUDOWA=[
@@ -52,7 +52,13 @@ export const ZACZEPKI={
  kram:[['¡Naranjas dulces, muy dulces!','Słodkie pomarańcze, bardzo słodkie!',DZIEN],['Hoy tengo buenos precios.','Dziś mam dobre ceny.',DZIEN],['¿Buscas algo?','Szukasz czegoś?'],['El puesto está cerrado. La boca, no.','Stragan zamknięty. Buzia nie.',NOC]],
  przepraszam:[['Perdón.','Przepraszam.'],['Con permiso.','Przepraszam, przejdę obok.'],['Uy, perdona.','Oj, wybacz.']]};
 /* kto daje jakie narzędzie: trzeba powtórzyć jego nazwę */
-export const DARY={pedro:[['hacha',['Sin herramientas no hay casa. Toma el hacha.','Bez narzędzi nie ma domu. Weź siekierę.']],['pico',['Y para la cueva, el pico.','A do jaskini kilof.']]],maria:[['azada',['El campo está vacío. Aquí tienes la azada y unas semillas.','Pole stoi puste. Masz motykę i trochę nasion.']],['regadera',['Las plantas tienen sed. Toma la regadera.','Rośliny chcą pić. Weź konewkę.']]],mar:[['cana',['¿Sabes pescar? Toma la caña.','Umiesz łowić? Weź wędkę.']]]};
+/* pozwolenie na budowę: papiery wsi trzyma Luis */
+export const POZWOLENIE={
+ cena:['¿Una casa? ¡Qué alegría! Necesitas un permiso. Cuesta doscientas monedas. Con ese dinero arreglamos los caminos y el puente.','Dom? Co za radość! Potrzebne jest pozwolenie. Kosztuje dwieście monet. Za te pieniądze naprawiamy drogi i most.'],
+ jak:['Siembra, pesca, pica en la cueva y véndeselo todo a Lola. Poco a poco.','Siej, łów ryby, kop w jaskini i sprzedawaj wszystko Loli. Pomału.'],
+ daje:['Las letras de este papel se fueron, pero el sello todavía vale. Busca un sitio que no sea de nadie y que no tenga mucha cuesta.','Litery z tego papieru odeszły, ale pieczęć wciąż jest ważna. Znajdź miejsce, które do nikogo nie należy i nie jest strome.'],
+ gdzie:['Donde la tierra no sea de nadie. Ni en el camino, ni al borde del cañón, ni donde hay agua. Lleva el permiso en la mano y mira el suelo.','Tam, gdzie ziemia jest niczyja. Nie na drodze, nie na skraju kanionu i nie tam, gdzie jest woda. Trzymaj pozwolenie w ręku i patrz na ziemię.']};
+export const DARY={pedro:[['hacha',['Sin herramientas no hay casa. Toma el hacha.','Bez narzędzi nie ma domu. Weź siekierę.']],['pico',['Y para la cueva, el pico.','A do jaskini kilof.']],['pala',['¿La tierra no está plana? Con la pala se arregla.','Ziemia nie jest równa? Łopatą da się to naprawić.']]],maria:[['azada',['El campo está vacío. Aquí tienes la azada y unas semillas.','Pole stoi puste. Masz motykę i trochę nasion.']],['regadera',['Las plantas tienen sed. Toma la regadera.','Rośliny chcą pić. Weź konewkę.']]],mar:[['cana',['¿Sabes pescar? Toma la caña.','Umiesz łowić? Weź wędkę.']]]};
 /* obiad u cioci: wstęp; {i} – imię gospodarza, {j} – drugiej osoby */
 export const OBIAD={
  razem:[['¡Por fin estáis aquí! Sentaos, la comida está lista.','Nareszcie jesteście! Siadajcie, obiad gotowy.'],['Soy la tía Rosa. Una tía muy lejana, sí, pero tía. ¿Y quién viene contigo?','Jestem ciocia Rosa. Bardzo daleka, ale ciocia. A kto przyjechał z Tobą?']],

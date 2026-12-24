@@ -1,6 +1,6 @@
 /* Villaluna: teren, kanion, morze, latarnia, wieś i domy. Tu powstaje to, co się nie zmienia, oraz domy budowane etapami. */
 import {CZ,CZ_MEBLI,uCioci,drobiazgi,stworzenia} from './slowa.js';
-import {THREE,V,dotyk,rng,R,kl,gl,mix,scena,czas,slonceU,srodekU,fbm,MORZE,SW,srodekKan,MOST,ZEJSCIE,DROGI,odLinii,odDrogi,dnoKan,lustroRzeki,H,trawaTu,PLAC,mat,CZE,cele,przeszkody,macierz,tu,w,daj,zlej,grupa,klocek,decha,toczony,walec,luk,slowo,przeszkoda,pek,korona,zlejLiscie,pien,drzewoP,oliwka,cyprys,donica,okno,lampy,polac,dom,dzwonnica,plac,trawa,dachy,cienie,krople,stanKr,NX,NZ,GS,gX,gZ,KRAWEDZ} from './silnik.js';
+import {TERU,THREE,V,dotyk,rng,R,kl,gl,mix,scena,czas,slonceU,srodekU,fbm,MORZE,SW,srodekKan,MOST,ZEJSCIE,DROGI,odLinii,odDrogi,dnoKan,lustroRzeki,H,trawaTu,PLAC,mat,CZE,cele,przeszkody,macierz,tu,w,daj,zlej,grupa,klocek,decha,toczony,walec,luk,slowo,przeszkoda,pek,korona,zlejLiscie,pien,drzewoP,oliwka,cyprys,donica,okno,lampy,polac,dom,dzwonnica,plac,trawa,dachy,cienie,krople,stanKr,NX,NZ,GS,gX,gZ,KRAWEDZ} from './silnik.js';
 import {zbudujMost} from './most.js';
 import {bezTrawyKras,jezD,bagD,wKrasie,strumyk,osJaskini,szerJaskini,nadJaskinia,lejD} from './kras.js';
 import {naSchodach,doUV} from './klif.js';
@@ -39,6 +39,23 @@ export function podloga(x,y,z,a,b,ry=0){const p=V(x,y,z).applyMatrix4(tu()),e=tu
 /* ściana: odcinek, przez który się nie przejdzie */
 export function sciana(x1,z1,x2,z2,r=.12){const a=V(x1,0,z1).applyMatrix4(tu()),b=V(x2,0,z2).applyMatrix4(tu()),o={x1:a.x,z1:a.z,x2:b.x,z2:b.z,r,y:a.y};sciany.push(o);return o}
 
+/* zmiana kawałka terenu w trakcie gry (działki): f(x,z,wysokość naturalna) → [wysokość, goła ziemia 0–1, trawa 0–1].
+   Zawsze liczona od stanu naturalnego, więc można ją powtarzać. Gęsta siatka przy leju zostaje nietknięta. */
+let siatkaT=null,HT0=null,KS0=null,TR0=null,czekaT=0;
+export const KWIATY=[];
+const glina=new THREE.Color(.92,.66,.46),kT=new THREE.Color();
+export function zmienTeren(x0,z0,x1,z1,f){
+  if(!siatkaT)return;const {ps,ks,ns,aP,aK,aN}=siatkaT,W=NX+1,dx=SW.w/NX,dz=SW.d/NZ;HT0??=HT.slice();KS0??=ks.slice();
+  const i0=kl(Math.floor((x0-SW.x)/dx),1,NX-1),i1=kl(Math.ceil((x1-SW.x)/dx),1,NX-1),j0=kl(Math.floor((z0-SW.z)/dz),1,NZ-1),j1=kl(Math.ceil((z1-SW.z)/dz),1,NZ-1);
+  for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){if(i>=GS.i0&&i<=GS.i1&&j>=GS.j0&&j<=GS.j1)continue;const q=j*W+i,[h,g]=f(SW.x+i*dx,SW.z+j*dz,HT0[q]);HT[q]=h;ps[q*3+1]=h;kT.setRGB(KS0[q*3],KS0[q*3+1],KS0[q*3+2]).lerp(glina,g*.92);ks[q*3]=kT.r;ks[q*3+1]=kT.g;ks[q*3+2]=kT.b}
+  const v=V();for(let j=j0-1;j<=j1+1;j++)for(let i=i0-1;i<=i1+1;i++){if(i<1||j<1||i>=NX||j>=NZ)continue;const q=j*W+i;v.set((HT[q-1]-HT[q+1])/(2*dx),1,(HT[q-W]-HT[q+W])/(2*dz)).normalize();ns[q*3]=v.x;ns[q*3+1]=v.y;ns[q*3+2]=v.z}
+  for(const a of [aP,aK,aN]){for(let j=j0-1;j<=j1+1;j++)a.addUpdateRange((j*W+i0-1)*3,(i1-i0+3)*3);a.needsUpdate=true}
+  // trawa i kwiaty czytają to samo
+  const t=TERU.value;if(t){const d=t.image.data,n=t.image.width;TR0??=d.slice();const a0=kl(Math.floor((x0-SW.x)/SW.w*n-.5),0,n-1),a1=kl(Math.ceil((x1-SW.x)/SW.w*n),0,n-1),b0=kl(Math.floor((z0-SW.z)/SW.d*n-.5),0,n-1),b1=kl(Math.ceil((z1-SW.z)/SW.d*n),0,n-1);
+    for(let b=b0;b<=b1;b++)for(let a=a0;a<=a1;a++){const q=(b*n+a)*4,x=(a+.5)/n*SW.w+SW.x,z=(b+.5)/n*SW.d+SW.z,o=f(x,z,TR0[q]);d[q]=o[0];d[q+1]=TR0[q+1]*o[2]}clearTimeout(czekaT);czekaT=setTimeout(()=>{t.needsUpdate=true},60)}
+  const zm=new Set();for(const k of KWIATY){if(k.x<x0||k.x>x1||k.z<z0||k.z>z1)continue;const [h,g]=f(k.x,k.z,k.h);k.m.getMatrixAt(k.i,mT);mT.elements[13]=g>.3?-90:k.y+h-k.h;k.m.setMatrixAt(k.i,mT);zm.add(k.m)}for(const m of zm)m.instanceMatrix.needsUpdate=true;
+}
+const mT=new THREE.Matrix4();
 /* ---------- krajobraz ---------- */
 export function krajobraz(){
   const n=(NX+1)*(NZ+1),ps=new Float32Array(n*3),ks=new Float32Array(n*3),us=new Float32Array(n*2),k=new THREE.Color(),W=NX+1;
@@ -49,7 +66,7 @@ export function krajobraz(){
   for(let j=0;j<=NZ;j++)for(let i=0;i<=NX;i++){const q=j*W+i,x=SW.x+i/NX*SW.w,z=SW.z+j/NZ*SW.d,y=HT[q];ps.set([x,y,z],q*3);us.set([x*.22,z*.22],q*2);barwa(x,z,y,0);ks.set([k.r,k.g,k.b],q*3)}
   const aP=new THREE.BufferAttribute(ps,3),aK=new THREE.BufferAttribute(ks,3),aU=new THREE.BufferAttribute(us,2),ns=new Float32Array(n*3),dx=SW.w/NX,dz=SW.d/NZ,v=V();
   for(let j=0;j<=NZ;j++)for(let i=0;i<=NX;i++){const h=(a,b)=>HT[kl(b,0,NZ)*W+kl(a,0,NX)];v.set((h(i-1,j)-h(i+1,j))/(2*dx),1,(h(i,j-1)-h(i,j+1))/(2*dz)).normalize();ns.set([v.x,v.y,v.z],(j*W+i)*3)}
-  const aN=new THREE.BufferAttribute(ns,3),KX=8,KZ=6;
+  const aN=new THREE.BufferAttribute(ns,3),KX=8,KZ=6;siatkaT={ps,ks,ns,aP,aK,aN};
   for(let b=0;b<KZ;b++)for(let a=0;a<KX;a++){const ix=[],i0=a*NX/KX|0,i1=(a+1)*NX/KX|0,j0=b*NZ/KZ|0,j1=(b+1)*NZ/KZ|0,bb=new THREE.Box3();for(let j=j0;j<j1;j++)for(let i=i0;i<i1;i++){if(i>=GS.i0&&i<GS.i1&&j>=GS.j0&&j<GS.j1)continue;const q=j*W+i;ix.push(q,q+W,q+1,q+W,q+W+1,q+1);bb.expandByPoint(v.set(ps[q*3],ps[q*3+1],ps[q*3+2]))}
     const g=new THREE.BufferGeometry();g.setAttribute('position',aP);g.setAttribute('normal',aN);g.setAttribute('color',aK);g.setAttribute('uv',aU);g.setIndex(ix);g.boundingBox=bb;g.boundingSphere=bb.getBoundingSphere(new THREE.Sphere());g.boundingSphere.radius+=2;const m=new THREE.Mesh(g,mat.teren);m.receiveShadow=true;m.castShadow=true;scena.add(m)}
   // gęstsza siatka w okolicy leja: ziemia, a nad jaskinią druga warstwa – łąka
@@ -74,10 +91,10 @@ export const szyldy={};
 const deska=id=>(g,W,Hh)=>{g.fillStyle='#efe4c9';g.fillRect(0,0,W,Hh);const r=rng(id.length*91+7);for(let i=0;i<60;i++){g.fillStyle=`rgba(120,84,40,${r()*.10})`;g.fillRect(0,r()*Hh,W,1+r()*2)}g.strokeStyle='#b99a63';g.lineWidth=6;g.strokeRect(5,5,W-10,Hh-10)};
 export function szyld(id,x,y,z,sz=1.9,ry=0){
   const c=document.createElement('canvas');c.width=512;c.height=Math.round(512*.27);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;
-  w(macierz(x,y,z,ry),()=>{daj('drewno',klocek(sz+.12,sz*.27+.12,.06),0,0,0,0,0,0,0x8a6440);daj('zelazo',klocek(.03,.16,.03),-sz*.36,sz*.17+.06,0);daj('zelazo',klocek(.03,.16,.03),sz*.36,sz*.17+.06,0);
-    const m=new THREE.Mesh(new THREE.PlaneGeometry(sz,sz*.27),new THREE.MeshStandardMaterial({map:t,roughness:.8}));m.applyMatrix4(tu().clone().multiply(macierz(0,0,.035)));m.receiveShadow=true;scena.add(m);const p=V(0,0,.1).applyMatrix4(tu()),mac=m.matrix.clone();
+  let m0=null;w(macierz(x,y,z,ry),()=>{daj('drewno',klocek(sz+.12,sz*.27+.12,.06),0,0,0,0,0,0,0x8a6440);daj('zelazo',klocek(.03,.16,.03),-sz*.36,sz*.17+.06,0);daj('zelazo',klocek(.03,.16,.03),sz*.36,sz*.17+.06,0);
+    const m=new THREE.Mesh(new THREE.PlaneGeometry(sz,sz*.27),new THREE.MeshStandardMaterial({map:t,roughness:.8}));m.applyMatrix4(tu().clone().multiply(macierz(0,0,.035)));m.receiveShadow=true;scena.add(m);m0=m;const p=V(0,0,.1).applyMatrix4(tu()),mac=m.matrix.clone();
     szyldy[id]={c,t,p,napis:null,pismo:new Pismo(c,t,deska(id),{px:86,trwaly:1,kap:u=>{const q=V((u-.5)*sz,-sz*.135-.03,.05).applyMatrix4(mac);kapnij(q,ziemia(q.x,q.z)+.01)}})}});
-  piszSzyld(id,'');
+  piszSzyld(id,'');return m0;
 }
 /* caly: napis zostaje i jest pismem osoby grającej; same resztki liter są wypłowiałe */
 export function piszSzyld(id,napis,caly){
@@ -275,7 +292,7 @@ export function rosliny(){
   {const K=[[0xe0240f,0xff5a3a],[0xf6c21c,0xffe27a],[0xf8f4ee,0xffffff],[0x7a4fd0,0xb08cf0],[0xe85a9a,0xff9cc8]],pl=[];for(let i=0;i<5;i++){const a=i*1.2566,b=a+1.05,m=a+.52;pl.push(0,0,0,Math.cos(a)*.07,.035,Math.sin(a)*.07,Math.cos(m)*.105,.045,Math.sin(m)*.105,0,0,0,Math.cos(m)*.105,.045,Math.sin(m)*.105,Math.cos(b)*.07,.035,Math.sin(b)*.07)}
    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pl,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(pl.map((_,i)=>i%3===1?1:0),3));const M=new THREE.MeshStandardMaterial({roughness:.7,side:THREE.DoubleSide}),kom={},o=new THREE.Object3D(),k=new THREE.Color(),k2=new THREE.Color();let mak=null;
    for(let c=0;c<(dotyk?130:300);c++){const cx=-95+r()*165,cz=16+r()*110,t=r()*5|0,n=8+r()*16;for(let i=0;i<n;i++){const x=cx+(r()+r()-1)*4.5,z=cz+(r()+r()-1)*4.5;if(trawaTu(x,z,1)<.6||DRZEWA.some(d=>Math.abs(d.x0-x)<.5&&Math.abs(d.z0-z)<.5))continue;o.position.set(x,(nowe(x,z)&&trawaTu(x,z)<.5?-90:ziemiaD(x,z))+.32+r()*.28,z);o.rotation.set((r()-.5)*.9,r()*6,(r()-.5)*.9);o.scale.setScalar(.8+r()*.7);o.updateMatrix();if(!t&&(!mak||Math.hypot(x,z-30)<Math.hypot(mak[0],mak[2]-30)))mak=[x,o.position.y,z];(kom[Math.round(x/45)+','+Math.round(z/45)]??=[]).push([o.matrix.clone(),k.set(K[t][0]).lerp(k2.set(K[t][1]),r()).clone()])}}
-   for(const q in kom){const l=kom[q],m=new THREE.InstancedMesh(g,M,l.length);l.forEach(([a,b],i)=>{m.setMatrixAt(i,a);m.setColorAt(i,b)});m.receiveShadow=true;scena.add(m)}if(mak)slowoC('la amapola','mak',mak[0],mak[1],mak[2],.5)}
+   for(const q in kom){const l=kom[q],m=new THREE.InstancedMesh(g,M,l.length);l.forEach(([a,b],i)=>{m.setMatrixAt(i,a);m.setColorAt(i,b);const e=a.elements;if(e[13]>-80)KWIATY.push({m,i,x:e[12],y:e[13],z:e[14],h:ziemia(e[12],e[14])})});m.receiveShadow=true;scena.add(m)}if(mak)slowoC('la amapola','mak',mak[0],mak[1],mak[2],.5)}
   // płoty: ogród cioci, pole, zagroda
   plot([[-31.5,55.5],[-52.5,55.5],[-52.5,73.5],[-31.5,73.5],[-31.5,65.5]]);plot([[-31.5,60.5],[-31.5,55.5]]);slowoC('la valla','płot',-42,H(-42,55.5)+.7,55.5,.7);slowoC('el campo','pole',-42,H(-42,66)+.1,66,3);
   // kopy siana i strach na wróble
