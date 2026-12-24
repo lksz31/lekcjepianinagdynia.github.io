@@ -10,7 +10,7 @@ button,input{font:inherit;color:inherit}button{cursor:var(--palec,pointer);min-h
 .ukryte{position:fixed!important;left:0;top:0;width:640px;height:400px;overflow:hidden;opacity:0;pointer-events:none;z-index:-1}
 #celownik{position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 0 max(3vh,14px) #0b0b0d,inset 0 0 90px 40px #000b}
 #celownik>i{position:absolute;width:34px;height:34px;border:2px solid #fffc}#celownik>i:nth-child(1){left:24%;top:22%;border-right:0;border-bottom:0}#celownik>i:nth-child(2){right:24%;top:22%;border-left:0;border-bottom:0}#celownik>i:nth-child(3){left:24%;bottom:22%;border-right:0;border-top:0}#celownik>i:nth-child(4){right:24%;bottom:22%;border-left:0;border-top:0}
-#kursor{position:fixed;left:0;top:0;width:54px;height:54px;z-index:60;pointer-events:none;background:no-repeat}
+html.bezKursora,html.bezKursora *{cursor:none!important}#celik{position:fixed;left:50%;top:50%;width:9px;height:9px;margin:-5px 0 0 -5px;z-index:5;pointer-events:none;border-radius:48% 52% 55% 45%;background:#fdf6e4;box-shadow:0 0 0 1.5px #2b2a3399}#celik[hidden]{display:none}#kursor{position:fixed;left:0;top:0;width:54px;height:54px;z-index:60;pointer-events:none;background:no-repeat}
 /* kropki w wizjerze: jasna – nowe słowo, mała – znane, z obrączką – jest tam więcej rzeczy, więc trzeba podejść bliżej */
 #kropki b{position:absolute;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:#fff4cf;box-shadow:0 0 0 1.5px #0006,0 0 5px #000a}#kropki b.zna{width:5px;height:5px;margin:-2.5px;background:#fff;opacity:.6}#kropki b.tlok{outline:1.5px solid #fff4cfb0;outline-offset:4px}
 #zblizenie{position:absolute;right:max(5vh,26px);bottom:max(5vh,24px);color:#fff;font-variant-numeric:tabular-nums}
