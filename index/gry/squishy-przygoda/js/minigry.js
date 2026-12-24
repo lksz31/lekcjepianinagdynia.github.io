@@ -624,9 +624,9 @@ const MG = (() => {
   function chairsScore() { $('#chScore').innerHTML = '🚡 <b>' + G.seated + '</b> / ' + G.total; prog(G.seated / G.total * 0.5); }
   /* zwierzątka mówią po kolei i najprościej, jak się da: „Ja chcę być pierwszy!”, „A ja drugi!”, „A ja trzeci!”… „A ja na końcu, piąty!” */
   const chip = n => '<i class="cl" style="background:' + ch(n).color + '">' + n + '</i>';
-  const ORDINAL = ['pierwszy', 'drugi', 'trzeci', 'czwarty', 'piąty', 'szósty', 'siódmy'];
+  const ORDINAL = ['pierwszy', 'drugi', 'trzeci', 'czwarty', 'piąty', 'szósty', 'siódmy'], ORDINAL_F = ['pierwsza', 'druga', 'trzecia', 'czwarta', 'piąta', 'szósta', 'siódma'];   // Ela, Fela i Hania mówią o sobie „pierwsza”
   function clueText(n) {
-    const seq = G.rounds[G.round], i = seq.indexOf(n), o = '<b>' + ORDINAL[i] + '</b>';
+    const seq = G.rounds[G.round], i = seq.indexOf(n), o = '<b>' + ('EFH'.includes(n) ? ORDINAL_F : ORDINAL)[i] + '</b>';
     return i === 0 ? 'Ja chcę być ' + o + '!' : i === seq.length - 1 ? 'A ja na końcu, ' + o + '!' : 'A ja ' + o + '!';
   }
   function chSay(n, el, ms) {                                 // zwierzątko mówi, gdzie chce siedzieć

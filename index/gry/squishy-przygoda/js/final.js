@@ -1,4 +1,4 @@
-/* ══ Wielki finał „Wielki akord: rozbij Zator!” ══
+/* ══ Wielki finał „Ruszamy głazy!” ══
    Wspólny plik dla gry i wersji testowej; rejestruje się w minigry.js przez MG.add (przystanek z s.boss). */
 (() => {
   const { loop, popText, geo, prog, qa } = MG.tools;
@@ -136,15 +136,15 @@
       finCap('<i>' + poseCap + '</i>'); finSing(n, 'smutny', 1400); await fWait(1700); finCap('');
     };
     // 1. zbiórka pod zatorem
-    finCap('Szczyt góry. Przed nami wielki zator z głazów…'); S.classList.add('gather');
+    finCap('Jesteśmy pod samym szczytem. Przed nami wielki zator z głazów…'); S.classList.add('gather');
     N.forEach((n, i) => setTimeout(() => finSing(n, 'skacze', 900), 200 + i * 180));
     await fWait(3400);
     // 1b. góra jęczy: kamienie przesuwają się pod naporem wody — dźwięki się kłócą (dysonans)
     const grind = () => { const j = $('#finJam'); if (j) { j.classList.remove('grind'); void j.offsetWidth; j.classList.add('grind'); } FSX.groan(); finSmoke(3); };
     finCap('<i>Nagle… góra zajęczała.</i>'); grind(); allPose('zdziwiony'); await fWait(2600); finCap('');
-    await T('G', 'To kamienie! Przesuwają się… pod nimi jest woda i chce się wydostać!'); grind();
+    await T('G', 'To głazy się przesuwają! Woda chce się wydostać!'); grind();
     await T('E', 'Słyszycie? Te dźwięki się kłócą — aż zgrzyta w uszach!');
-    finCap('<i>Woda naciska, głazy zgrzytają — a każdy zgrzyt to dysonans.</i>'); grind(); await fWait(2800); allPose('stoi'); finCap('');
+    finCap('<i>Woda pcha, głazy zgrzytają. Zatkajcie uszy!</i>'); grind(); await fWait(2800); allPose('stoi'); finCap('');
     // 2. jak ruszyć głazy?
     finZoom('C', 1.9); await fWait(900); finPose(finAni('C').querySelector('img'), 'C', 'zdziwiony');
     await T('C', 'Ojej… Jak my ruszymy te głazy? Są ogromne!');
@@ -152,7 +152,7 @@
     await T('D', 'Pchamy? Ciągniemy? Nic nie drgnie!');
     // 3. smutek
     allPose('smutny');
-    await T('E', 'Nie uratujemy krainy…');
+    await T('E', 'Nie uratujemy doliny…');
     await T('G', 'Bez wody kwiatki całkiem zwiędną…');
     // 4. długie, wspólne westchnienie — i w trakcie nagle pęka stosik
     finCap('Wtedy wszyscy naraz ciężko westchnęli…'); await fWait(1100);
@@ -178,7 +178,7 @@
     await T('E', 'Pomożesz nam? Zaśpiewaj z nami — po kolei, tak jak pokazują nutki!');
     if (!G || G.done) return;
     G.skip = false; G.waitKey = null; $('#finSkip').hidden = true; finZoom(null); allPose('stoi');
-    finCap('Klikaj zwierzątka w kolejności z góry albo naciskaj klawisze. 6 linijek!');
+    finCap('Patrz na nutki u góry i naciskaj zwierzątka po kolei. Zaśpiewamy sześć linijek!');
     await fWait(2800); finCap(''); finPlay();
   }
   function finTok() { return FIN_LINES[G.line][G.tok].split('+'); }
@@ -402,12 +402,12 @@
     await fWait(450);
     S.classList.add('fountain'); allPose('skacze'); FSX.gush(6.5); finFlow(1300, 4200);             // zwierzątka odskakują na bok, a gdy opadnie dym, rynną rusza falka
     finCap('Źródło znów tryska!');
-    await fWait(1300); FSX.wave(4.2); FSX.brook(); finCap('Patrzcie — woda płynie rynną!');
+    await fWait(1300); FSX.wave(4.2); FSX.brook(); finCap('Patrzcie — woda płynie w dół!');
     G.notes.forEach((n, i) => setTimeout(() => finSing(n, 'skacze', 900), 300 + i * 420));
     await fWait(4500);
     // radość na koniec: zwierzątka skaczą falą, wołają z radości i śpiewają razem — dopiero potem wynik
     const N = G.notes, wave = (pose, ms) => N.forEach((n, i) => setTimeout(() => { if (G && !G.done) finSing(n, pose, ms); }, i * 110));
-    finCap('Hurra! Kraina znów ożyła!'); SqAudio.fanfare(); wave('skacze', 800); await fWait(1100);
+    finCap('Hurra! Dolina znów ożyje!'); SqAudio.fanfare(); wave('skacze', 800); await fWait(1100);
     wave('skacze', 800); await fWait(600);
     finSay('D', 'Hura! Woda wróciła!', 2000); await fWait(300);
     finSay('G', 'Patrzcie, kwiatki znów kwitną!', 2200); wave('skacze', 700); await fWait(300);
@@ -417,9 +417,9 @@
     await fWait(N.length * 160 + 900);
     wave('skacze', 900); SqAudio.note('C', 1.2, 0, 0.26); SqAudio.note('E', 1.2, 0, 0.22); SqAudio.note('G', 1.2, 0, 0.22);
     await fWait(2000); allPose('stoi');
-    // na koniec: wszyscy biegną w głąb, do stawu — a następne zadanie to skakanie do wody
-    finSay('E', 'A teraz… wszyscy do stawu! Kto pierwszy wskoczy?', 2400); await fWait(400);
-    finCap('Zwierzątka biegną do stawu…');
+    // na koniec: wszyscy biegną za wodą, w dół ekranu — zaraz potem mapa pokazuje, jak woda spływa do doliny
+    finSay('E', 'Biegnijmy za wodą! Zobaczymy, co dzieje się w dolinie!', 2400); await fWait(400);
+    finCap('Zwierzątka biegną za wodą…');
     N.forEach((n, i) => setTimeout(() => { const a = finAni(n); if (!a || !G || G.done) return; finSing(n, 'skacze', 2600); a.classList.add('walk-off'); }, 300 + i * 170));
     await fWait(3400);
     const e = G.err, stars = e <= 2 ? 3 : e <= 6 ? 2 : 1;

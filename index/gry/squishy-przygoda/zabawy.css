@@ -140,7 +140,7 @@ canvas.zb-rope{position:absolute;pointer-events:none;}
 .fin-ani{position:absolute;left:var(--x);bottom:4%;width:min(19%,190px,calc(var(--fh,700px)*.24));aspect-ratio:1;transform:translate(calc(-50% + var(--off)),0);transition:transform 1.6s cubic-bezier(.3,.8,.4,1) var(--d);pointer-events:auto;cursor:pointer;}
 .fin-scene.gather .fin-ani{transform:translate(-50%,0);}
 .fin-scene.flowing .fin-ani{left:var(--x2);bottom:var(--b2);width:min(14%,150px,calc(var(--fh,700px)*.2));transition:transform 1.6s cubic-bezier(.3,.8,.4,1) var(--d),left .8s cubic-bezier(.3,.9,.4,1),bottom .8s cubic-bezier(.3,.9,.4,1),width .8s ease-out;}   /* odskok w prawy dolny róg — rynna zostaje odsłonięta */
-.fin-ani.walk-off,.fin-scene.flowing .fin-ani.walk-off{translate:38vw -16vh;scale:.42;opacity:0;transition:translate 2.8s ease-in,scale 2.8s ease-in,opacity .9s ease-in 2s;}
+.fin-ani.walk-off,.fin-scene.flowing .fin-ani.walk-off{translate:-14vw calc(var(--fh,700px)*.75);scale:1.3;transition:translate 2.6s ease-in,scale 2.6s ease-in;}   /* biegną za wodą: w dół, aż za krawędź ekranu */
 .fin-ani.say-wait img{animation:finSayWait 1.1s ease-in-out infinite;}
 @keyframes finSayWait{0%,100%{filter:drop-shadow(0 6px 6px rgba(0,0,0,.18));}50%{filter:drop-shadow(0 0 10px rgba(255,215,90,.95)) drop-shadow(0 6px 6px rgba(0,0,0,.18));transform:translateY(-3px);}}
 .fin-big.long{animation-duration:3.2s!important;}

@@ -214,7 +214,7 @@
     stage.classList.remove('shake'); void stage.offsetWidth; stage.classList.add('shake');
     if (!g.useMic) SqAudio.bump();
     jumpScore(g); queue(g).forEach((o, i) => feel(o, 'zdziwiony', 1, 0, i * 0.06));
-    bubble(at(g, 'J').el, g.lives > 0 ? rnd(['Ups! Zaplątałem się!', 'Ojej! Jeszcze raz!']) : 'Koniec skakania!', 1300, { tag: 'jump' });
+    bubble(at(g, 'J').el, g.lives > 0 ? rnd(['Ups! Skakanka się zaplątała!', 'Ojej! Jeszcze raz!']) : 'Koniec skakania!', 1300, { tag: 'jump' });
     later(g, 1.3, () => {
       if (g.lives <= 0) { jumpFinish(g); return; }
       g.period = Math.min(g.period * 1.08, [1.6, 1.45, 1.3][g.st.ch] || 1.5);          // po potknięciu odrobinę wolniej
@@ -457,7 +457,7 @@
   function pongMiss(g, why, n) {
     const b = g.ball, c = ch(b.n);
     g.miss++; g.wrong++; b.state = 'drop'; b.t0 = g.t; $('#pRing').style.opacity = 0;
-    T.popText(g.L.cx, g.L.H * 0.6, why === 'late' ? 'Za późno!' : 'To był ' + c.name + ' — ' + b.n, 'bad');
+    T.popText(g.L.cx, g.L.H * 0.6, why === 'late' ? 'Za późno!' : c.name + ' to klawisz ' + b.n, 'bad');
     if (why === 'wrong' && n) flashKey(n, 'bad');
     hintKey(b.n); if (!g.useMic) SqAudio.bump();
     feel(at(g, 'O'), 'skacze', 0.55, 1); g.act.forEach(o => { if (o.at !== 'O' && o !== g.nextUp) feel(o, 'zdziwiony', 0.8, 0, Math.random() * 0.1); });

@@ -56,16 +56,16 @@ const SQ_BONUS = [
   { voice: 'G', key: 'tymek',  name: 'Tymek',  kind: 'tygrysek',   stars: 6,  pitch: 1.0,
     lines: ['Grrr… tylko żartuję! Jestem Tymek i kibicuję ci z całych sił!', 'Tygryski lubią szybkie melodie!', 'Pokaż mi, jak grasz — ja zamruczę do rytmu.'] },
   { voice: 'E', key: 'jurek',  name: 'Jurek',  kind: 'jeżyk',      stars: 18, pitch: 1.3,
-    lines: ['Jestem Jurek. Mam kolce, ale jestem bardzo miły!', 'Jeżyki chodzą tup-tup-tup — zupełnie jak marsz zabawek.', 'Brawo, że ćwiczysz codziennie!'] },
+    lines: ['Jestem Jurek. Mam kolce, ale jestem bardzo miły!', 'Jeżyki chodzą tup-tup-tup — zupełnie jak marsz zabawek.', 'Brawo, że ćwiczysz!'] },
   { voice: 'D', key: 'bablo',  name: 'Bąbel',  kind: 'foczka',     stars: 36, pitch: 1.2,
     lines: ['Bul, bul! Jestem Bąbel, mała foczka. Macham płetwą do rytmu!', 'Foczki klaszczą płetwami — klap, klap, brawo!', 'Bul! To był dźwięk bąbelka.'] },
   { voice: 'C', key: 'smyk',   name: 'Smyk',   kind: 'stegozaurek', stars: 70, pitch: 0.85,
-    lines: ['Jestem Smyk, mały stegozaurek! Mam płytki na grzbiecie jak klawisze!', 'Tup, tup — dinozaurowa melodia!', 'Mistrz Squishy w akcji — jestem z ciebie dumny!'] },
+    lines: ['Jestem Smyk, mały stegozaurek! Mam płytki na grzbiecie jak klawisze!', 'Tup, tup — dinozaurowa melodia!', 'Grasz po mistrzowsku — jestem z ciebie dumny!'] },
 ];
 
 const SQ_HIT_LINES = ['Juhu!', 'Hop!', 'Wiiii!', 'Udało się!', 'Brawo!', 'Super!', 'Hura!', 'Dziękuję!'];
 const SQ_WRONG_LINES = ['Ojej, to nie ja!', 'Hmm, poszukaj mnie!', 'Spróbuj jeszcze raz!'];
-const SQ_MISS_LINES = ['Bum! Za późno…', 'Ups! Złap mnie następnym razem!', 'Oj, przeleciałem!'];
+const SQ_MISS_LINES = ['Bum! Za późno…', 'Ups! Złap mnie następnym razem!', 'Oj, lecę dalej!'];
 
 /* Opowieść: wstęp i odblokowania. [postać, tekst] */
 const SQ_STORY = {
@@ -73,44 +73,53 @@ const SQ_STORY = {
   intro: [
     ['C', 'Cześć! Jestem Czesio, chomik z klawisza C.', 'gora/sceny/wstep-czesio.webp'],
     ['D', 'A ja jestem Dino, z klawisza D. Ciii… słyszysz to zgrzytanie?', 'gora/sceny/wstep-zgrzyt.webp'],
-    ['E', 'Jestem Ela, z klawisza E. Coś zgrzyta w głębi tej wielkiej góry… Nikt nie wie, co to jest.', 'gora/sceny/wstep-zgrzyt.webp'],
-    ['C', 'Strumyk wysechł, łąka zrobiła się szara, a nasi przyjaciele rozbiegli się po górze. Dlaczego? Tego nie wie nikt!', 'gora/sceny/wstep-dolina.webp'],
-    ['D', 'Suche koryto strumyka prowadzi w górę. Pójdźmy jego śladem — może na górze znajdziemy odpowiedź.'],
-    ['E', 'Kiedy gramy piękną muzykę, zgrzytanie cichnie, a trawa się zieleni. Graj zadanka!', 'gora/sceny/wstep-muzyka.webp'],
+    ['E', 'Jestem Ela, z klawisza E. Coś zgrzyta w środku tej wielkiej góry. Nikt nie wie, co to jest!', 'gora/sceny/wstep-zgrzyt.webp'],
+    ['C', 'Strumyk wysechł i łąka zrobiła się szara. A nasi przyjaciele przestraszyli się zgrzytania i pochowali się po całej górze.', 'gora/sceny/wstep-dolina.webp'],
+    ['D', 'Strumyk płynął z samej góry. Chodźmy jego śladem! Może tam znajdziemy odpowiedź.'],
+    ['E', 'Kiedy gramy, zgrzytanie cichnie, a trawa się zieleni. Zagrasz z nami?', 'gora/sceny/wstep-muzyka.webp'],
     ['C', 'Za każde zadanko dostaniesz gwiazdki. Do dzieła!', 'gora/sceny/wstep-wyprawa.webp'],
   ],
-  // Po każdym ukończonym rozdziale (scenka na mapie). Przyczyna suszy to tajemnica aż do końca 3. rozdziału:
-  // dopiero tam wszyscy docierają do koryta zatkanego głazami — i zaczynają śpiewać, żeby je rozbić.
+  // Scenka na mapie po ostatnim zwykłym zadanku rozdziału, tuż przed kolejką. Przyczyna suszy to tajemnica aż do trzeciej scenki:
+  // dopiero tam widać głazy. Nie zdradzamy tu, że pomoże wspólny śpiew — zwierzątka odkrywają to same w finale (js/final.js).
   chapter: [
     [['C', 'Słyszysz? Zgrzytanie trochę ucichło! Polanka znów jest zielona, a dzwonki podnoszą główki.', 'gora/sceny/rozdzial-1.webp'],
-     ['E', 'Ale strumyk wciąż jest suchy… Jego koryto ciągnie się dalej w górę.'],
-     ['D', 'Idziemy jego śladem, do Stawu!']],
-    [['F', 'Kwa! Na tarasach znów robi się zielono, a echo w górach powtarza nasze melodie coraz ładniej…', 'gora/sceny/rozdzial-2.webp'],
-     ['C', 'Staw jednak napełnił się tylko deszczówką. Suche koryto biegnie jeszcze wyżej — aż pod sam szczyt.'],
-     ['G', 'A ziemia czasem drży, jakby góra przewracała się przez sen… Chodźmy do Lasu!', 'gora/sceny/droga-do-lasu.webp']],
+     ['E', 'Ale strumyk wciąż jest suchy… Jego ślad prowadzi dalej w górę.'],
+     ['D', 'Rrrr! To wsiadamy do kolejki i jedziemy nad staw!']],
+    [['F', 'Kwa! Nad stawem znów jest zielono, a echo powtarza nasze melodie coraz ładniej…', 'gora/sceny/rozdzial-2.webp'],
+     ['C', 'Ale w stawie jest tylko deszczówka. A strumyk? Suchy aż po sam szczyt!'],
+     ['G', 'A ziemia czasem drży, jakby góra wierciła się przez sen… Jedziemy kolejką do lasu!', 'gora/sceny/droga-do-lasu.webp']],
     [['H', 'Hop! Las ożył, grzybki świecą… A tam, pod samym szczytem — patrzcie!', 'gora/sceny/rozdzial-3.webp'],
-     ['C', 'To dlatego! Wielki zator z głazów zatkał koryto i źródło. Woda nie może spłynąć, a góra zgrzyta przez sen.', 'gora/sceny/zator-glazy.webp'],
-     ['E', 'Zaśpiewajmy wszyscy razem! Dźwięki, które się lubią, rozbiją te głazy!', 'gora/sceny/spiewamy-razem.webp']],
+     ['C', 'To dlatego! Wielkie głazy zatkały źródło strumyka. Zrobił się zator i woda nie może płynąć!', 'gora/sceny/zator-glazy.webp'],
+     ['E', 'Biedny strumyk! Wsiadamy do kolejki i jedziemy na ratunek!', 'gora/sceny/rozdzial-3.webp']],
+  ],
+  // Krótkie scenki w połowie rozdziałów (po melodii nr `ex`), żeby opowieść nie znikała na kilkanaście zadanek
+  mid: [
+    { ch: 1, ex: 15, seq: [['F', 'Ciii! Przyłóż ucho do ziemi.'], ['G', 'Ktoś tam chrapie… Słowo daję, to nie ja!'], ['C', 'Grajmy dalej. Może przyśni mu się coś miłego.']] },
+    { ch: 2, ex: 25, seq: [['A', 'Kłap! Znalazłem strumyk! Ma całą jedną kroplę.'], ['H', 'Jedną? A gdzie reszta?'], ['D', 'Pewnie wyżej. Ciekawe, co ją trzyma!']] },
   ],
   finale: [
-    ['C', 'Udało się! Wszystkie nuty zagrały razem i Zator pękł na pół. Źródło znów tryska!', 'gora/sceny/zator-rozbity.webp'],
-    ['H', 'Patrzcie… mgła się rozstępuje! Widać całą dolinę!', 'gora/sceny/final-mgla.webp'],
-    ['G', 'To góra tak niespokojnie spała! Zgrzytała przez sen, bo zatkane źródło nie dawało jej spokoju.', 'gora/sceny/strumyk-wraca.webp'],
+    ['H', 'Patrzcie! Łąka już nie jest szara. Cała dolina znów jest kolorowa!', 'gora/sceny/gora-spokojna.webp'],
+    ['G', 'Już wiem, czemu ziemia drżała! Głazy uwierały górę jak kamyk w bucie. Wierciła się przez sen!', 'gora/sceny/strumyk-wraca.webp'],
     ['E', 'Twoja muzyka ją uspokoiła — słyszysz? Góra już nie zgrzyta, tylko cichutko szumi strumykami.', 'gora/sceny/gora-spokojna.webp'],
     ['D', 'A echo, które uczyło się melodii… to góra nuciła razem z tobą!', 'gora/sceny/gora-spokojna.webp'],
-    ['F', 'Znaleźliśmy wszystkich przyjaciół, a dolina znów jest kolorowa. Jesteś Mistrzem Squishy!', 'gora/sceny/mistrz.webp'],
-    ['A', 'A jeziorko na czubku jest pełne ciepłej wody… To basen! Kto pierwszy na pomoście?', 'tla/tlo-jeziorko.webp'],
-    ['C', 'A prawdziwy szczyt… jest jeszcze wyżej, w chmurach. Ale to już następna przygoda!', 'tla/tlo-jeziorko.webp'],
+    ['C', 'A chmurka gra razem z nami. Nikt jej już nie przegania!', 'tla/tlo-burza-po.webp'],
+    ['F', 'Kwa! Cała gromadka znów jest razem. To dzięki tobie! Grasz po mistrzowsku!', 'gora/sceny/mistrz.webp'],
+    ['A', 'A teraz kolejką na górę! Jeziorko pod szczytem jest pełne ciepłej wody… To basen! Kto pierwszy na pomoście?', 'tla/tlo-jeziorko.webp'],
+  ],
+  // Pożegnanie po basenie, czyli po ostatnim zadanku
+  bye: [
+    ['G', 'Ziew… To był najlepszy dzień.', 'tla/tlo-jeziorko.webp'],
+    ['C', 'Popatrz w górę. Sam szczyt chowa się w chmurach… Ale to już następna przygoda!', 'gora/sceny/final-mgla.webp'],
   ],
   unlock: {
     F: [['F', 'Kwa, kwa! Hura, znalazłam się! Jestem Fela, kaczuszka z klawisza F.', 'gora/sceny/spotkanie-fela.webp'],
-        ['F', 'Mieszkam tuż przed trzema czarnymi klawiszami. Teraz gramy w pięcioro!']],
-    G: [['G', 'Ziew… Ojej, już ktoś przyszedł? Jestem Gucio, panda z klawisza G.', 'gora/sceny/spotkanie-gucio.webp'],
-        ['G', 'Dołączam do gromadki! Na stawie czekają nowe zadanka.']],
-    A: [['A', 'Kłap! Cześć! Jestem Adaś, aligator z klawisza A.', 'gora/sceny/spotkanie-adas.webp'],
+        ['F', 'Mieszkam tuż przed trzema czarnymi klawiszami. Teraz jest nas czworo!']],
+    G: [['G', 'Ziew… Schowałem się przed zgrzytaniem i zasnąłem. Jestem Gucio, panda z klawisza G.', 'gora/sceny/spotkanie-gucio.webp'],
+        ['G', 'Teraz jest nas pięcioro! Nad stawem czekają nowe zadanka.']],
+    A: [['A', 'Kłap! Nareszcie jesteście! Jestem Adaś, aligator z klawisza A.', 'gora/sceny/spotkanie-adas.webp'],
         ['A', 'Nie bój się, ja tylko się uśmiecham!']],
-    H: [['H', 'Hop, hop! A ja jestem Hania, króliczek z klawisza H.', 'gora/sceny/spotkanie-hania.webp'],
-        ['H', 'Teraz jest nas siedmioro — cała gromadka! W lesie czekają ostatnie zadanka.']],
+    H: [['H', 'Hop, hop! Jestem Hania, króliczek z klawisza H. Skaczę najwyżej! Raz prawie wskoczyłam na chmurę.', 'gora/sceny/spotkanie-hania.webp'],
+        ['H', 'Teraz jest nas siedmioro! Chodźcie do lasu, pokażę wam grzybki, które świecą.']],
   },
   // Szepty na mapie, gdy góra wierci się przez sen (im dalej w przygodzie, tym spokojniej)
   rumble: ['Słyszysz? Coś zgrzyta w głębi góry…', 'Wiatr szepcze: ciii… ktoś tu śpi.', 'Ziemia lekko zadrżała!', 'Brrr… to zgrzytanie dochodzi ze środka góry.', 'Echo powtarza nasze melodie… coraz ładniej.'],
@@ -120,10 +129,14 @@ const SQ_STORY = {
 const SQ_FLY_LEVELS = {
   1: { title: 'Lecące zwierzątka', icon: '🪽', count: 10, travel: 7.5, gap: 2.7, letters: true,  keyIcons: true,  keyLetters: true,
        desc: 'Zwierzątka lecą w twoją stronę! Naciśnij klawisz zwierzątka, a zeskoczy na bok. Na klawiszach są obrazki — to podpowiedź.' },
-  2: { title: 'Bez literek!', icon: '🎯', count: 12, travel: 6.5, gap: 2.3, letters: false, keyIcons: false, keyLetters: true,
-       desc: 'Teraz zwierzątka i klawisze nie mają obrazków-podpowiedzi. Pamiętasz, kto mieszka na którym klawiszu?' },
+  2: { title: 'Bez obrazków!', icon: '🎯', count: 12, travel: 6.5, gap: 2.3, letters: false, keyIcons: false, keyLetters: true,
+       desc: 'Obrazki na klawiszach zniknęły, zostały literki. Pamiętasz, kto gdzie mieszka?' },
   3: { title: 'Wielki lot', icon: '🚀', count: 14, travel: 5.4, gap: 1.9, letters: false, keyIcons: false, keyLetters: false,
-       desc: 'Klawisze nie mają już podpisów — jak na prawdziwym pianinie! Patrz na czarne klawisze. I lecimy szybciej!' },
+       desc: 'Klawisze bez podpisów, jak w prawdziwym pianinie!',
+       // podpowiedź osobna dla każdego rozdziału: gdzie szukać zwierzątek przy czarnych klawiszach
+       descs: [' Znajdź <b>dwa czarne klawisze</b>. Czesio jest przed nimi, Dino między nimi, Ela za nimi.',
+               ' Czesio, Dino i Ela mieszkają przy <b>dwóch czarnych klawiszach</b>. Zaraz za Elą jest Fela, a potem Gucio.',
+               ' Znajdź <b>trzy czarne klawisze</b>. Fela jest tuż przed nimi, Gucio i Adaś między nimi, a Hania zaraz za nimi.'] },
 };
 
 /* Minigry rytmiczne: dodatkowe przystanki na ścieżce (nie blokują drogi). Ping-pong, skakanka i guma balonowa
@@ -136,16 +149,16 @@ const SQ_GAMES = {
   burza:    { title: 'Rozgniewana chmurka', icon: '⛈️',
               desc: 'Burzowa chmurka zagradza ścieżkę i zrzuca krople z nutkami. <b>Zagraj nutkę każdej kropli, zanim spadnie</b> — kropla zamieni się w iskierkę, a chmurka z każdą złapaną kroplą będzie spokojniejsza. Na końcu się rozpogodzi i wyjdzie tęcza!' },
   guma:     { title: 'Guma balonowa', icon: '🫧',
-              desc: 'Zwierzątka po kolei dmuchają balony z gumy, a reszta się bawi — potem się zamieniają. Zagraj nutkę tego, kto dmucha. <b>Duży balon</b>: trzymaj klawisz, aż balon trafi w zieloną strefę, i puść. <b>Mały balonik</b>: krótko naciśnij. Za duży balon pęka i oblepia buzię!' },
-  staw:     { title: 'Basen na szczycie', icon: '🏊',
-              desc: 'Woda wróciła, więc jeziorko na czubku góry to teraz ciepły basen! Zwierzątka skaczą z pomostu do wody. <b>Zagraj nutę zwierzątka dokładnie wtedy, gdy dotknie wody</b> — kiedy kółko na wodzie się zamknie. Z każdym skokiem jest trochę szybciej!' },
+              desc: 'Zagraj nutkę tego, kto dmucha. <b>Duży balon</b>: trzymaj klawisz i puść, gdy balon dotknie zielonego pola. <b>Mały balonik</b>: naciśnij krótko. Za duży balon pęka i oblepia buzię!' },
+  staw:     { title: 'Basen pod szczytem', icon: '🏊',
+              desc: 'Woda wróciła, więc jeziorko pod szczytem to teraz ciepły basen! Zwierzątka skaczą z pomostu do wody. <b>Zagraj nutę zwierzątka dokładnie wtedy, gdy dotknie wody</b> — kiedy kółko na wodzie się zamknie. Z każdym skokiem jest trochę szybciej!' },
   paletka:  { title: 'Paletka', icon: '🏸',
-              desc: 'Odbijaj piłeczkę paletką! Po drugiej stronie kręci się <b>kołowrotek ze zwierzątkami</b> i zatrzymuje się na tym, kto odbije piłeczkę. Gdy odbije Ela (E), ty też odbijasz klawiszem <b>E</b> — dokładnie wtedy, gdy piłeczka doleci do paletki. Graj w rytm melodii, inaczej piłeczka spadnie!' },
+              desc: 'Koło się kręci i wybiera zwierzątko. Jeśli to Ela, naciśnij <b>E</b>, <b>gdy piłeczka doleci do paletki</b>!' },
   linie:    { title: 'Podróż kolejką', icon: '🎼', names: ['', 'zwierzątka z literkami', 'zwierzątka bez literek', 'kolorowe nutki'],
               desc: 'Jedziemy kolejką! Liny są jak pięciolinia, a każde zwierzątko ma na niej swoje miejsce: <b>C</b> na dodanej linii pod spodem, <b>D</b> pod 1. linią, <b>E</b> na 1. linii, <b>F</b> między 1. a 2., <b>G</b> na 2. linii, <b>A</b> między 2. a 3., <b>H</b> na 3. linii. Wszędzie indziej drogę zagradzają sople i choinki. <b>Przerzuć krzesełko</b> z pasażerem na jego miejsce: przeciągnij je palcem lub myszką w górę albo w dół, stuknij nad nim lub pod nim albo użyj strzałek.',
               lv: ['', ' Na słupie wiszą tabliczki z literkami — podpowiedź, kto gdzie mieszka.', ' Teraz bez tabliczek i bez literek — pamiętasz, kto gdzie mieszka?', ' Zamiast zwierzątek jadą <b>kolorowe nutki</b>! Każda ma to samo miejsce co jej zwierzątko.'] },
   krzeselka: { title: 'Kolejka', icon: '🚡',
-              desc: 'Wsiadamy do kolejki! <b>Przeciągnij</b> zwierzątka z klawiszy na krzesełka. Posłuchaj, co mówią — każde powie, gdzie chce siedzieć! Potem zwierzątka zechcą usiąść <b>od końca</b>. Na koniec pociągnij <b>wajchę</b> i jedziemy: liny są jak pięciolinia, a każdy pasażer musi przejechać przez <b>swoje miejsce</b> (C na dodanej linii, E na 1. linii, G na 2., H na 3.) — wszędzie indziej drogę zagradzają sople i choinki! Krzesełkiem sterujesz palcem albo myszką.' },
+              desc: 'Wsiadamy! Każde zwierzątko powie, gdzie chce siedzieć. <b>Przeciągnij je na krzesełko</b>. Potem przekręć <b>wajchę</b> i jedziemy! Steruj palcem albo myszką i uważaj na sople i choinki.' },
 };
 
 const SQ_CHAPTERS = [
@@ -165,9 +178,9 @@ const SQ_CHAPTERS = [
 
 const SQ_EX=[{"level":1,"title":"Schodki","instr":"Poznaj zwierzątka: <b>Czesio (C)</b>, <b>Dino (D)</b> i <b>Ela (E)</b>! Naciskaj je <b>po kolei, od lewej do prawej</b> — najpierw schodki w górę, potem w dół.","lines":["C D E- | E D C-","C D E D C-"]},
 {"level":1,"title":"Echo","instr":"Każdy squishy naciśnij <b>dwa razy</b> — jak echo w górach! Drugie naciśnięcie zrób trochę ciszej.","lines":["C C D D E E-","E E D D C C-"]},
-{"level":1,"title":"Gorące bułeczki","instr":"Zaśpiewaj słowa i naciskaj squishy razem z każdą sylabą. <b>Szerokie</b> squishy przytrzymaj dłużej.","lines":["E D C- | E D C-","C C C C D D D D","E D C-"],"src":"melodia ludowa (ang. „Hot Cross Buns”)","syl":["Go","rą","ce","bu","łecz","ki","raz","i","dwa","i","trzy","i","czte","ry","smacz","ne","są"]},
+{"level":1,"title":"Gorące bułeczki","instr":"Zaśpiewaj słowa i naciskaj squishy razem z każdą sylabą. <b>Długie</b> nutki trzymaj aż do gwiazdki.","lines":["E D C- | E D C-","C C C C D D D D","E D C-"],"src":"melodia ludowa (ang. „Hot Cross Buns”)","syl":["Go","rą","ce","bu","łecz","ki","raz","i","dwa","i","trzy","i","czte","ry","smacz","ne","są"]},
 {"level":1,"title":"Krople deszczu","instr":"Graj lekko i równo, jak spadające krople: kap, kap, kap…","lines":["E E D C | D D E-","E E D C | D D C-"],"syl":["kap","kap","ka","pie","deszcz","pa","da","kap","kap","ka","pie","tę","czy","czas"]},
-{"level":1,"title":"Kołysanka misia","instr":"Graj <b>cicho i wolno</b> — misio zasypia. Przytrzymaj szerokie squishy.","lines":["C D E- | E D C-","C E D C | D D C-"],"syl":["Śpij","mi","siu","zmruż","o","czy","księ","życ","świe","ci","do","bra","noc"]},
+{"level":1,"title":"Kołysanka misia","instr":"Graj <b>cicho i wolno</b> — misio zasypia. Długie nutki trzymaj aż do gwiazdki.","lines":["C D E- | E D C-","C E D C | D D C-"],"syl":["Śpij","mi","siu","zmruż","o","czy","księ","życ","świe","ci","do","bra","noc"]},
 {"level":1,"title":"Marsz zabawek","instr":"Maszerujemy równo jak żołnierzyki: <b>raz, dwa, raz, dwa!</b> Możesz tupać nogą do rytmu.","lines":["C C E E | D D C-","E E D D | C D C-"]},
 {"level":1,"title":"Paluszki na start","instr":"Teraz ważne jest, <b>którym palcem</b> naciskasz! Połóż prawą rękę na squishy: <b>kciuk (1)</b> na C, <b>wskazujący (2)</b> na D, <b>środkowy (3)</b> na E. Cyfra nad squishy mówi, którego palca użyć.","lines":["C D E D C-","C C D D E-","E D C-"],"fingers":{"C":1,"D":2,"E":3}},
 {"level":1,"title":"Skaczący kciuk","instr":"Kciuk (1) i środkowy palec (3) skaczą na zmianę. Patrz na cyfry nad squishy i nie zmieniaj ułożenia ręki.","lines":["C E C E D- | C E D C-","E C E C D- | E D C-"],"fingers":{"C":1,"D":2,"E":3}},
@@ -176,26 +189,26 @@ const SQ_EX=[{"level":1,"title":"Schodki","instr":"Poznaj zwierzątka: <b>Czesio
 {"level":2,"title":"Pięć schodków","instr":"Do zabawy dołączają <b>Fela (F)</b> i <b>Gucio (G)</b> — mamy już <b>pięć zwierzątek</b>! Wejdź po schodkach na samą górę i zejdź na dół. Na końcu skok co drugi schodek.","lines":["C D E F G- | G F E D C-","C E G- | G E C-"]},
 {"level":2,"title":"Wlazł kotek na płotek","instr":"Śpiewaj i graj! Każda sylaba to jeden squishy.","lines":["G E E | F D D | C E G-","G E E | F D D | C E C-"],"src":"polska piosenka ludowa","syl":["Wlazł","ko","tek","na","pło","tek","i","mru","ga","Ład","na","to","pio","sen","ka","nie","dłu","ga"]},
 {"level":2,"title":"Oda do radości","instr":"Jedna z najsłynniejszych melodii świata — dziś hymn Unii Europejskiej. Graj spokojnie i dostojnie.","lines":["E E F G | G F E D","C C D E | E D D-","E E F G | G F E D","C C D E | D C C-"],"src":"Ludwig van Beethoven, IX Symfonia"},
-{"level":2,"title":"Mała owieczka","instr":"Wesoła piosenka o owieczce, która chodziła wszędzie za dziewczynką. Szerokie squishy przytrzymaj, wąskie graj krótko.","lines":["E D C D | E E E-","D D D- | E G G-","E D C D | E E E E","D D E D | C-"],"src":"melodia ludowa (ang. „Mary Had a Little Lamb”)"},
+{"level":2,"title":"Mała owieczka","instr":"Wesoła piosenka o owieczce, która chodziła wszędzie za dziewczynką. Długie nutki trzymaj aż do gwiazdki, a krótkie tylko naciśnij.","lines":["E D C D | E E E-","D D D- | E G G-","E D C D | E E E E","D D E D | C-"],"src":"melodia ludowa (ang. „Mary Had a Little Lamb”)"},
 {"level":2,"title":"Spacer po parku","instr":"Wesoły spacer: raz idziemy schodkami, raz skaczemy. Graj w równym tempie, jak kroki.","lines":["C E G E | F D D-","E G F D | C-","G F E D | E F G-","G E F D | C-"]},
-{"level":2,"title":"Jaś mały","instr":"Znana piosenka dla dzieci. Szerokie squishy przytrzymaj, wąskie graj krótko.","lines":["G E E- | F D D- | C D E F | G G G-","G E E- | F D D- | C E G G | C-"],"src":"niemiecka piosenka ludowa „Hänschen klein”"},
+{"level":2,"title":"Jaś mały","instr":"Znana piosenka dla dzieci. Długie nutki trzymaj aż do gwiazdki, a krótkie tylko naciśnij.","lines":["G E E- | F D D- | C D E F | G G G-","G E E- | F D D- | C E G G | C-"],"src":"niemiecka piosenka ludowa „Hänschen klein”"},
 {"level":2,"title":"Pięć paluszków","instr":"Każdy palec ma swój squishy: <b>kciuk 1 na C</b>, potem 2, 3, 4 i <b>mały palec 5 na G</b>. Graj, patrząc na cyfry — ręka się nie przesuwa!","lines":["C D E F G- | G F E D C-","C E G- | G E C-"],"fingers":{"C":1,"D":2,"E":3,"F":4,"G":5}},
 {"level":2,"title":"Oda do radości — palcami","instr":"Ta sama „Oda do radości”, ale teraz pilnuj <b>palców</b>. Środkowy (3) zaczyna melodię!","lines":["E E F G | G F E D","C C D E | E D D-","E E F G | G F E D","C C D E | D C C-"],"src":"Ludwig van Beethoven","fingers":{"C":1,"D":2,"E":3,"F":4,"G":5}},
-{"level":2,"title":"Tercjowe schodki","instr":"Teraz <b>dwa squishy naraz</b> w każdym kroku! Palce 1+3, potem 2+4, potem 3+5 — cała ręka przesuwa się razem jak schodki.","lines":["C+E D+F E+G- | E+G D+F C+E-","C+E E+G C+E- | C+E-"],"fingers":{"C":1,"D":2,"E":3,"F":4,"G":5}},
+{"level":2,"title":"Podwójne schodki","instr":"<b>Dwa klawisze naraz!</b> Palce 1 i 3, potem 2 i 4, potem 3 i 5. Ręka leży spokojnie, pracują tylko palce.","lines":["C+E D+F E+G- | E+G D+F C+E-","C+E E+G C+E- | C+E-"],"fingers":{"C":1,"D":2,"E":3,"F":4,"G":5}},
 {"level":2,"title":"Kotek z dzwoneczkiem","instr":"Znana melodia, ale na końcu każdej linijki kotek dzwoni dzwoneczkiem — <b>dwa squishy razem</b>!","lines":["G E E | F D D | C E E+G-","G E E | F D D | C E C+E-"],"src":"na melodię „Wlazł kotek na płotek”","syl":["Wlazł","ko","tek","na","pło","tek","i","mru","ga","Ład","na","to","pio","sen","ka","nie","dłu","ga"],"fingers":{"C":1,"D":2,"E":3,"F":4,"G":5}},
 {"level":3,"title":"Cała gromadka","instr":"Witamy <b>Adasia (A)</b> i <b>Hanię (H)</b> — to już <b>wszystkie siedem zwierzątek</b>! Przejdź po całej gromadce w górę i z powrotem.","lines":["C D E F G A H- | H A G F E D C-","C E G H- | H G E C-"]},
-{"level":3,"title":"Mrugaj, gwiazdko","instr":"Spokojna melodia o gwiazdce. Szerokie squishy przytrzymaj — jakby gwiazdka mrugała.","lines":["C C G G | A A G- | F F E E | D D C-","G G F F | E E D- | G G F F | E E D-","C C G G | A A G- | F F E E | D D C-"],"src":"„Twinkle, Twinkle, Little Star” — melodia ludowa","syl":["Twin","kle","twin","kle","lit","tle","star","how","I","won","der","what","you","are","up","a","bove","the","world","so","high","like","a","dia","mond","in","the","sky","twin","kle","twin","kle","lit","tle","star","how","I","won","der","what","you","are"]},
+{"level":3,"title":"Mrugaj, gwiazdko","instr":"Spokojna melodia o gwiazdce. Długie nutki trzymaj do samego końca.","lines":["C C G G | A A G- | F F E E | D D C-","G G F F | E E D- | G G F F | E E D-","C C G G | A A G- | F F E E | D D C-"],"src":"„Twinkle, Twinkle, Little Star” — melodia ludowa","syl":["Mru","gaj","gwiazd","ko","mru","gaj","mi","niech","się","mi","siom","do","brze","śni","Świe","cisz","ja","sno","ca","łą","noc","gdy","pod","cią","gam","cie","pły","koc","Mru","gaj","gwiazd","ko","mru","gaj","mi","niech","się","mi","siom","do","brze","śni"]},
 {"level":3,"title":"Wesoła huśtawka","instr":"Huśtawka w górę i w dół: <b>raz-dwa-trzy, raz-dwa-trzy</b>. Pierwszy squishy w każdej grupie naciśnij trochę mocniej.","lines":["C E G | A G E | F A G | E D C-","E G H | A G F | E D E | C-"]},
-{"level":3,"title":"Kołysanka gwiazd","instr":"Graj bardzo <b>delikatnie</b>, jakbyś usypiał gwiazdy na niebie.","lines":["E G A G | E D C- | D E G E | D-","E G A H | A G E D | C D E D | C-"]},
-{"level":3,"title":"Pociąg","instr":"Pociąg rusza: <b>czuch, czuch, czuch</b>! Powtarzane squishy graj równo i coraz szybciej.","lines":["C C C E | G G G E","A A G E | D D C-","C C C E | G G G E","A A H A | G G C-"]},
+{"level":3,"title":"Kołysanka gwiazd","instr":"Graj <b>cichutko</b>. Gwiazdy już zasypiają…","lines":["E G A G | E D C- | D E G E | D-","E G A H | A G E D | C D E D | C-"]},
+{"level":3,"title":"Pociąg","instr":"Pociąg rusza: <b>czuch, czuch, czuch</b>! Graj równo, tak jak stukają koła.","lines":["C C C E | G G G E","A A G E | D D C-","C C C E | G G G E","A A H A | G G C-"]},
 {"level":3,"title":"Kciuk na E","instr":"Przesuwamy rękę! Teraz <b>kciuk (1) kładziemy na E</b>, a mały palec (5) sięga do H. Cyfry pokazują nowe ułożenie.","lines":["E F G A H- | H A G F E-","E G H G | E-"],"fingers":{"E":1,"F":2,"G":3,"A":4,"H":5}},
 {"level":3,"title":"Przeprowadzka ręki","instr":"W pierwszej linijce kciuk jest na <b>C</b>, w drugiej — <b>przesuń rękę: kciuk na E</b>. W trzeciej wracasz na C.","lines":["C D E F G- | G E C-","E F G A H- | H G E-","C E G- | E D C-"],"fmaps":[{"C":1,"D":2,"E":3,"F":4,"G":5},
 {"E":1,"F":2,"G":3,"A":4,"H":5},
 {"C":1,"D":2,"E":3,"F":4,"G":5}],"line_notes":["kciuk na C","kciuk na E","kciuk na C"]},
-{"level":3,"title":"Tęczowe tercje","instr":"Dwa squishy naraz, zawsze <b>kciukiem i środkowym palcem (1+3)</b> — cała ręka wędruje w górę po tęczy i wraca.","lines":["C+E D+F E+G F+A G+H-","G+H F+A E+G D+F C+E-"],"pairfing":true},
+{"level":3,"title":"Podwójna tęcza","instr":"<b>Dwa klawisze naraz</b>, zawsze palcami 1 i 3. Ręka wędruje po tęczy w górę i z powrotem.","lines":["C+E D+F E+G F+A G+H-","G+H F+A E+G D+F C+E-"],"pairfing":true},
 {"level":3,"title":"Dzwony","instr":"Wielkie dzwony to <b>dwa squishy razem</b> (C+G, D+A) — przytrzymaj je długo. Między nimi gra mała melodia.","lines":["C+G- E D | C+G- E D","D+A- F E | C+G-"]},
-{"level":3,"title":"Wielki finał: Mrugaj, gwiazdko z dzwoneczkami","instr":"Wszystko, czego się nauczyliśmy! Melodia „Mrugaj, gwiazdko”, a w złotych ramkach — <b>dwa squishy naraz</b>. Najpierw zagraj powoli, potem coraz płynniej. <b>Brawo!</b>","lines":["C+E C G+E G | A+F A G+E- | F+D F E+C E | D+H D C+E-","G+E G F+D F | E+C E D+H- | G+E G F+D F | E+C E D+H-","C+E C G+E G | A+F A G+E- | F+D F E+C E | D+H D C+E-"],"src":"„Twinkle, Twinkle, Little Star”"},
-{"level": 3, "title": "Wielki akord: rozbij Zator!", "instr": "Finał! Wszystkie nutki grają razem. Wreszcie wiemy, co zatkało źródło! Graj <b>dźwięki, które się lubią</b> — każda linijka to fala muzyki, która robi rysę w zatorze z głazów. Na końcu wielki akord rozbije go na kawałki!", "lines": ["C D E F | G A H C+E-", "C+E D+F E+G C+G-", "F+A G+H E+G C+E-", "G F E D | C+E+G-"]}];
+{"level":3,"title":"Mrugaj, gwiazdko z dzwoneczkami","instr":"Wszystko, czego się nauczyliśmy! Melodia „Mrugaj, gwiazdko”, a w złotych ramkach — <b>dwa squishy naraz</b>. Najpierw zagraj powoli, potem coraz płynniej.","lines":["C+E C G+E G | A+F A G+E- | F+D F E+C E | D+H D C+E-","G+E G F+D F | E+C E D+H- | G+E G F+D F | E+C E D+H-","C+E C G+E G | A+F A G+E- | F+D F E+C E | D+H D C+E-"],"src":"„Twinkle, Twinkle, Little Star”"},
+{"level": 3, "title": "Ruszamy głazy!", "instr": "Woda jest tuż za głazami! Jak je ruszyć? Chodź, spróbujemy!", "lines": ["C D E F | G A H C+E-", "C+E D+F E+G C+G-", "F+A G+H E+G C+E-", "G F E D | C+E+G-"]}];
 
 /* Mapa przygody (tla/mapa-przygody.webp): środki kamieni na ścieżce, od dołu (polanka) do góry (las),
    w procentach szerokości i wysokości obrazka. Zadanka rozkładane są równo wzdłuż tej linii. */

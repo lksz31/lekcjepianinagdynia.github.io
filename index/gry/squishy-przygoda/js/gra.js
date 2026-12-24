@@ -375,7 +375,7 @@ function openStation(i) {
   const s = typeof i === 'object' ? i : STATIONS[i], c = ch(hostOf(s));
   const isEx = !!s.ex && !s.game, ex = s.ex ? SQ_EX[s.ex - 1] : null, L = s.fly ? SQ_FLY_LEVELS[s.fly] : null;
   const rec = ST.records && ST.records[s.id];
-  const text = s.game ? SQ_GAMES[s.game].desc + (s.lvl && SQ_GAMES[s.game].lv ? SQ_GAMES[s.game].lv[s.lvl] : '') + (s.practice ? ' Grasz zwierzątkami: <b>' + s.notes.split('').join(' ') + '</b>.' : '') + (rec ? ' Twój rekord: <b>' + rec + '</b>.' : '') : isEx ? ex.instr : L.desc;
+  const text = s.game ? SQ_GAMES[s.game].desc + (s.lvl && SQ_GAMES[s.game].lv ? SQ_GAMES[s.game].lv[s.lvl] : '') + (s.practice ? ' Grasz zwierzątkami: <b>' + s.notes.split('').join(' ') + '</b>.' : '') + (rec ? ' Twój rekord: <b>' + rec + '</b>.' : '') : isEx ? ex.instr : L.desc + (L.descs ? L.descs[s.ch] || '' : '');
   const tag = s.practice ? 'Trening · zawsze dostępny' : 'Rozdział ' + (s.ch + 1) + ' · ' + (s.game ? 'minigra' + (s.game === 'paletka' ? ' · melodia z kart nr ' + s.ex : '') : s.boss ? 'wielki finał' : isEx ? 'melodia z kart nr ' + s.ex : 'lecące zwierzątka');
   openOv('<div class="dlg dlg-st"><div class="tag">' + tag + '</div><h2>' + esc(stTitle(s)) + '</h2>' + (isEx && ex.src ? '<div class="src">' + esc(ex.src) + '</div>' : '') +
     '<div class="portrait talk"><img src="' + c.img + '" alt=""></div>' +
@@ -675,7 +675,7 @@ function flyMiss(f) {
   const tmp = document.createElement('div');
   tmp.style.cssText = 'position:absolute;left:' + (f.x - 10) + 'px;top:' + (stage.clientHeight * 0.45) + 'px;width:20px;height:20px;';
   stage.appendChild(tmp);
-  bubble(tmp, esc(rnd(SQ_MISS_LINES)) + '<br>To był ' + esc(c.name) + ' — <b>' + f.n + '</b>', 1700, { tag: 'fly' });
+  bubble(tmp, esc(rnd(SQ_MISS_LINES)) + '<br>' + esc(c.name) + ' mieszka na klawiszu <b>' + f.n + '</b>', 1700, { tag: 'fly' });
   setTimeout(() => tmp.remove(), 50);
   hintKey(f.n);
   if (G.miss === 2) kibicSay('Nic nie szkodzi! Próbuj dalej!');
@@ -1005,14 +1005,18 @@ function finishStation(stars, stats) {
 }
 function showHomeQuiet() { $('#play').classList.add('hidden'); $('#home').classList.remove('hidden'); renderHome(); updateMusic(); }
 function pendingUnlocks() {
-  const out = [];
+  const out = [], did = f => { const s = STATIONS.find(f); return !!s && (ST.stars[s.id] || 0) > 0; };
   SQ_CHAPTERS.forEach((c, ci) => {
-    if (chapterDone(ci) && ci < SQ_CHAPTERS.length - 1 && !ST.seen['gora' + ci]) out.push({ beat: ci, seq: SQ_STORY.chapter[ci] });   // scenka fabuły
+    const core = STATIONS.filter(s => s.ch === ci && !s.game && !s.boss), way = did(s => s === core[core.length - 1]), boss = did(s => s.ch === ci && s.boss);   // way: koniec zwykłych zadanek, przed kolejką
+    SQ_STORY.mid.forEach((m, i) => { if (m.ch === ci && !way && did(s => s.ex === m.ex && !s.game) && !ST.seen['pol' + i]) out.push({ mark: 'pol' + i, seq: m.seq, opts: { tag: c.name, lastLabel: 'Gramy dalej! ▶' } }); });   // krótka scenka w połowie rozdziału
+    if (way && !boss && !ST.seen['gora' + ci]) out.push({ mark: 'gora' + ci, seq: SQ_STORY.chapter[ci],                                  // scenka fabuły; w ostatnim rozdziale: odkrycie głazów przed finałem
+      opts: ci < SQ_CHAPTERS.length - 1 ? { tag: 'Rozdział ' + (ci + 1) + ' ukończony!', confetti: true, lastLabel: 'Jedziemy wyżej! ▶' } : { tag: 'Co to takiego?', lastLabel: 'Na ratunek! ▶' } });
     if (chapterDone(ci)) c.unlocks.forEach(k => { if (!hasChar(k)) out.push({ k, seq: SQ_STORY.unlock[k] }); });
   });
   const tot = totalStars();
-  SQ_BONUS.forEach(b => { if (tot >= b.stars && !hasChar(b.key)) out.push({ k: b.key, seq: [[b.key, 'Nowy przyjaciel! ' + b.lines[0]], [b.key, 'Masz już ' + b.stars + ' ⭐, więc dołączam do gromadki!']] }); });
+  SQ_BONUS.forEach(b => { if (tot >= b.stars && !hasChar(b.key)) out.push({ k: b.key, seq: [[b.key, 'Nowy przyjaciel! ' + b.lines[0]], [b.key, 'Masz już ' + b.stars + ' ⭐, więc zostaję z tobą!']] }); });
   if (chapterDone(SQ_CHAPTERS.length - 1) && !ST.seen.finale) out.push({ finale: true, seq: SQ_STORY.finale });
+  if (ST.seen.finale && did(s => s.game === 'staw') && !ST.seen.koniec) out.push({ mark: 'koniec', seq: SQ_STORY.bye, opts: { tag: 'Koniec przygody', confetti: true, lastLabel: 'Do zobaczenia! ▶' } });   // pożegnanie po basenie
   return out;
 }
 function runUnlocks(done) {
@@ -1020,9 +1024,9 @@ function runUnlocks(done) {
   const step = () => {
     const u = q.shift();
     if (!u) { done(); return; }
-    if (u.finale) ST.seen.finale = true; else if (u.beat !== undefined) ST.seen['gora' + u.beat] = true; else ST.chars.push(u.k);
+    if (u.finale) ST.seen.finale = true; else if (u.mark) ST.seen[u.mark] = true; else ST.chars.push(u.k);
     save();
-    if (u.beat !== undefined) { dialog(u.seq, step, { tag: 'Rozdział ' + (u.beat + 1) + ' ukończony!', confetti: true, lastLabel: 'Idziemy wyżej! ▶' }); return; }
+    if (u.mark) { dialog(u.seq, step, u.opts); return; }
     if (u.finale && window.SqGora && SqGora.flowFinale) {      // najpierw woda spływa z gór — kamera płynie razem z nią, kwiaty rozkwitają
       stopPlay(); showHomeQuiet();                             // najpierw pokazujemy mapę: schowana się nie rysuje i woda nigdy by nie spłynęła
       let told = false; const tell = () => { if (told) return; told = true; dialog(u.seq, step, { tag: 'Tajemnica góry', confetti: true, lastLabel: 'Hura! ▶' }); };

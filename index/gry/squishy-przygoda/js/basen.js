@@ -1,4 +1,4 @@
-/* ══ Squishy Przygoda — „Basen na szczycie” ══
+/* ══ Squishy Przygoda — „Basen pod szczytem” ══
    Ostatni poziom: jeziorko na czubku góry, do którego po rozbiciu zatoru wróciła ciepła woda. Zwierzątka skaczą z pomostu,
    a w tle gra jazz — po każdym plusku prowadzi inny instrument. Wspólny plik dla gry i wersji testowej; rejestruje się przez MG.add. */
 'use strict';
