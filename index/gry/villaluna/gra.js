@@ -12,10 +12,10 @@ import {biezace} from './slowa.js';
 import {stolik,POZ} from './litery.js';
 import {stworzLitery,zasadyStolu,odszedl} from './partia.js';
 import {stworzStol} from './stol.js';
-import {postac3d,GRACZE} from '../probka3d/postacie3d.js?v=3';
-import {EffectComposer} from '../probka3d/vendor/postprocessing/EffectComposer.js';
-import {RenderPass} from '../probka3d/vendor/postprocessing/RenderPass.js';
-import {UnrealBloomPass} from '../probka3d/vendor/postprocessing/UnrealBloomPass.js';
+import {postac3d,GRACZE} from './postacie3d.js';
+import {EffectComposer} from './vendor/postprocessing/EffectComposer.js';
+import {RenderPass} from './vendor/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from './vendor/postprocessing/UnrealBloomPass.js';
 const {THREE,V,dotyk,spokojnie,kl,gl,mix,scena,kam,rend,czas,slonceU,slonceK,mat,macierz,w,daj,grupa}=X;
 const $=id=>document.getElementById(id),el=(t,k,x)=>{const e=document.createElement(t);if(k)e.className=k;if(x!=null)e.textContent=x;return e},losuj=n=>Math.random()*n|0,tasuj=a=>{for(let i=a.length-1;i>0;i--){const j=losuj(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 const esT=(t,k='es')=>{const e=el('p',k,t);e.lang='es';return e},F=window.FABULA,esB=t=>{const e=el('b','',t);e.lang='es';return e};
@@ -368,7 +368,7 @@ function notes(s=strona){
      if(f.gotowe.length>=5&&f.rozm<F.rozmowa.length)c.append(el('p','','Maga Luz wie więcej, niż mówi. Porozmawiajcie z nią o tamtej nocy.'));
      if(f.gotowe.length>=10&&f.rozm>=F.rozmowa.length&&f.wn<F.wnioski.length){const q=F.wnioski[f.wn];c.append(el('h3','',q.q));const r=el('div','rzad');q.odp.forEach((t,o)=>{const b=gzik(t,()=>zrob('wniosek',{o}),f.odp[nr]===o?'wazny':'');r.append(b)});c.append(r);if(f.odp[nr]!==undefined)c.append(el('p','','Czekamy na odpowiedź drugiej osoby.'))}
      if(f.wn>=F.wnioski.length)c.append(el('p','',f.final?'Rozdział 1 jest skończony.':'Idźcie na rynek, do pustej tablicy za fontanną.'))},
-   pokoj(){c.append(el('h2','','Pokój i ustawienia'));const o=obecni();c.append(el('p','','W domu cioci: '+o.map(imie).join(', ')));if(!gosc()){if(!Siec.rola())c.append(gzik('Zaproś drugą osobę',()=>{zaprosPokoj();notes('pokoj')},'wazny'));else c.append(kodPole())}else c.append(el('p','','Kod pokoju: '+Siec.kod()));const r=el('div','rzad');r.append(gzik(Muzyka.wlaczona()?'Wyłącz muzykę':'Włącz muzykę',()=>{Muzyka.przelacz();notes('pokoj')}),gzik(SR&&!P.bezGlosu?'Odpowiadam ręką':'Odpowiadam głosem',()=>{P.bezGlosu=SR&&!P.bezGlosu?1:0;zapisz();notes('pokoj')}),...(Siec.rola()&&Glos.moze()?[gzik(Glos.wlaczony()?'Zakończ rozmowę głosową':'Rozmawiaj głosowo (V)',()=>{Glos.przelacz();setTimeout(()=>notes('pokoj'),600)},'wazny')]:[]),...(dotyk?[]:[gzik(P.ciagMysz?'Rozglądaj się samym ruchem myszy':'Rozglądaj się z wciśniętym przyciskiem',()=>{P.ciagMysz=P.ciagMysz?0:1;zapisz();notes('pokoj')})]),gzik('Wróć do domu cioci',()=>{zamknij();if(ja.jask)wyjdzZJaskini();[ja.x,ja.z]=wCioci(.2,2.2);ja.y=W.grunt(ja.x,ja.z)}));c.append(r,el('p','',(dotyk?'Drążek: chodzenie. Przesuwanie palcem: rozglądanie. ':'WASD: chodzenie, Shift: bieg, spacja: skok. Ruch myszy: rozglądanie. ')+'Kliknij osobę albo rzecz, żeby coś z nią zrobić. Jeśli stoi dalej, sama postać do niej podejdzie. Narzędzia wchodzą do ręki same. Aparat i notes są w rogu.'+(dotyk?'':' Skróty: C aparat, N notes, M mapa, Esc zamknij.')),(()=>{const a=el('a','','Wróć do pozostałych gier');a.href='../';return a})())}})[s]();
+   pokoj(){c.append(el('h2','','Pokój i ustawienia'));const o=obecni();c.append(el('p','','W domu cioci: '+o.map(imie).join(', ')));if(!gosc()){if(!Siec.rola())c.append(gzik('Zaproś drugą osobę',()=>{zaprosPokoj();notes('pokoj')},'wazny'));else c.append(kodPole())}else c.append(el('p','','Kod pokoju: '+Siec.kod()));const r=el('div','rzad');r.append(gzik(Muzyka.wlaczona()?'Wyłącz muzykę':'Włącz muzykę',()=>{Muzyka.przelacz();notes('pokoj')}),gzik(SR&&!P.bezGlosu?'Odpowiadam ręką':'Odpowiadam głosem',()=>{P.bezGlosu=SR&&!P.bezGlosu?1:0;zapisz();notes('pokoj')}),...(Siec.rola()&&Glos.moze()?[gzik(Glos.wlaczony()?'Zakończ rozmowę głosową':'Rozmawiaj głosowo (V)',()=>{Glos.przelacz();setTimeout(()=>notes('pokoj'),600)},'wazny')]:[]),...(dotyk?[]:[gzik(P.ciagMysz?'Rozglądaj się samym ruchem myszy':'Rozglądaj się z wciśniętym przyciskiem',()=>{P.ciagMysz=P.ciagMysz?0:1;zapisz();notes('pokoj')})]),gzik('Wróć do domu cioci',()=>{zamknij();if(ja.jask)wyjdzZJaskini();[ja.x,ja.z]=wCioci(.2,2.2);ja.y=W.grunt(ja.x,ja.z)}));c.append(r,el('p','',(dotyk?'Drążek: chodzenie. Przesuwanie palcem: rozglądanie. ':'WASD: chodzenie, Shift: bieg, spacja: skok. Ruch myszy: rozglądanie. ')+'Kliknij osobę albo rzecz, żeby coś z nią zrobić. Jeśli stoi dalej, sama postać do niej podejdzie. Narzędzia wchodzą do ręki same. Aparat i notes są w rogu.'+(dotyk?'':' Skróty: C aparat, N notes, M mapa, Esc zamknij.')),(()=>{const a=el('a','','Wróć do pozostałych gier');a.href='/';return a})())}})[s]();
   c.prepend(z);k.append(c);const pw=strona===notesByl?karty.notes.prz:0;notesByl=strona;$('notes').replaceChildren(k);$('notes').hidden=false;if(pw)setTimeout(()=>{karty.notes.prz=pw;karty.notes.brudna=true});
 }
 const link=()=>location.href.split(/[?#]/)[0]+'#'+Siec.kod();
@@ -555,8 +555,9 @@ function wejdzDoGry(){
   if(P.intro===0)setTimeout(()=>{if(gram&&P.intro===0&&!otwarte())obiad()},1800);else if(P.intro===1)kartka('Kliknij aparat w rogu i zrób zdjęcie stołu.','la cámara',6000);
 }
 const dane=()=>{P.imie=$('imie').value.trim()||'Gość';zapisz()};
-$('jade').onclick=()=>{dane();wejdzDoGry();zlapMysz();if(wspolny&&S.osoby.length>1)zaprosPokoj()};
-$('zapros').onclick=()=>{dane();zaprosPokoj();const k=el('div');k.append(el('p','','Wyślij drugiej osobie link albo kod. Możesz już jechać, a ona dołączy przy stole.'),kodPole());$('stan').replaceChildren(k)};
+/* solo: bez pokoju w sieci; razem: pokój z kodem, a do gry można wejść od razu i poczekać już w środku */
+$('jade').onclick=()=>{dane();wejdzDoGry();zlapMysz()};
+$('zapros').onclick=()=>{dane();zaprosPokoj();$('zapros').hidden=true;$('jade').textContent='Wchodzę do gry';const k=el('div');k.append(el('p','','Wyślij drugiej osobie link albo kod. Możesz już wejść, ona dołączy w trakcie.'),kodPole());$('stan').replaceChildren(k)};
 $('mamKod').onsubmit=e=>{e.preventDefault();const k=$('kod').value.trim().toUpperCase();if(!/^[A-Z2-9]{4}$/.test(k)){$('stan').textContent='Kod ma cztery znaki.';return}dane();$('stan').textContent='Łączę…';Siec.start('gosc',k)};
 const etap=async(t,f)=>{$('stan').textContent=t;await new Promise(r=>setTimeout(r,16));return f()};
 const NAZ={C:'Miś',G:'Panda',H:'Królik',F:'Kaczka',A:'Krokodyl',D:'Dinozaur',E:'Słoń'};

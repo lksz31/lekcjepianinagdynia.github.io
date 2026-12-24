@@ -1,6 +1,6 @@
 /* Silnik wsi 3D: tekstury, budynki, rośliny, woda, niebo i obraz końcowy, wszystko liczone w kodzie. Wyrósł z próbki probka3d/swiat3d.js. */
 import * as THREE from 'three';
-import {ShaderPass} from '../probka3d/vendor/postprocessing/ShaderPass.js';
+import {ShaderPass} from './vendor/postprocessing/ShaderPass.js';
 
 const $=id=>document.getElementById(id),V=(x,y,z)=>new THREE.Vector3(x,y,z),dotyk=matchMedia('(pointer:coarse)').matches,spokojnie=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const rng=z=>()=>{z=z+0x6D2B79F5|0;let t=Math.imul(z^z>>>15,1|z);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
