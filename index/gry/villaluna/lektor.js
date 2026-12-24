@@ -23,7 +23,8 @@ const GLOS={rosa:['f',.86,.86],paco:['m',1.35,.98],maria:['f',1.0,.92],ines:['f'
 const ZEN=/m[oó]nica|marisol|elvira|helena|laura|paulina|conchita|luc[ií]a|lupe|isabela|sabina|dalia|ximena|abril|irene|triana|estrella|vera|google|female|mujer|soledad|ang[eé]lica|francisca|jimena/i,MES=/jorge|[aá]lvaro|pablo|diego|juan|enrique|carlos|ra[uú]l|dar[ií]o|elias|el[ií]as|arnau|sa[uú]l|tomas|male|hombre|eddy|rocko|reed|grandpa/i,LADNY=/natural|neural|premium|enhanced|mejorad|siri|google|online/i,BRZYDKI=/espeak|compact|eloquence|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley/i;
 let glosy=null;const lista=()=>{if(glosy?.length)return glosy;const l=SS?SS.getVoices().filter(v=>/^es/i.test(v.lang)):[];const oc=v=>(/^es.ES/i.test(v.lang)?3:0)+(LADNY.test(v.name)?4:0)-(BRZYDKI.test(v.name)?5:0);return glosy=l.sort((a,b)=>oc(b)-oc(a))};
 if(SS){SS.getVoices();SS.addEventListener?.('voiceschanged',()=>{glosy=null})}
-function glosDla(kto){const l=lista();if(!l.length)return null;const [r]=GLOS[kto]||GLOS.nikt,jest=l.filter(v=>r==='m'?MES.test(v.name)&&!/female/i.test(v.name):ZEN.test(v.name)||!MES.test(v.name)),z=jest.length?jest:l,naj=z.filter(v=>!BRZYDKI.test(v.name)).slice(0,3),k=Object.keys(GLOS).filter(i=>GLOS[i][0]===r).indexOf(kto);return{v:(naj.length?naj:z)[Math.max(0,k)%Math.max(1,(naj.length||z.length))],swoj:!!jest.length}}
+/* kobieta nigdy nie mówi męskim głosem ani mężczyzna kobiecym: gdy urządzenie nie ma pasującego głosu, zostaje sam napis */
+function glosDla(kto){const l=lista(),[r]=GLOS[kto]||GLOS.nikt,m=v=>MES.test(v.name)&&!/female/i.test(v.name),f=v=>ZEN.test(v.name)&&!/\bmale/i.test(v.name),sw=l.filter(r==='m'?m:f),z=sw.length?sw:l.filter(v=>r==='m'?!f(v):!m(v));if(!z.length)return null;const naj=z.filter(v=>!BRZYDKI.test(v.name)).slice(0,3),w=naj.length?naj:z,k=Object.keys(GLOS).filter(i=>GLOS[i][0]===r).indexOf(kto);return{v:w[Math.max(0,k)%w.length],swoj:!!sw.length}}
 
 export function stworzLektora(P){
   let nr=0,trwa=false,po=[],zeg=0,krok=0,pom=null;const braki=new Map(),gra=new Audio();gra.preload='auto';gra.preservesPitch=true;
@@ -35,14 +36,14 @@ export function stworzLektora(P){
   /* o: slowo(początek, koniec) – co jest właśnie czytane; koniec(); glosno 0–1; wolniej */
   function mow(t,kto='nikt',o={}){
     stop();/* szyld z lukami i same kropki czyta się oczami */if(!moze()||/_/.test(t)||!/[\p{L}\d]/u.test(t)){o.koniec&&o.koniec();return false}
-    const N=nagrania(t,kto);if(!N){braki.set(kto+'|'+t,1);if(!syn()){o.koniec&&o.koniec();return false}}
+    const N=nagrania(t,kto);if(!N){braki.set(kto+'|'+t,1);if(!syn()||!glosDla(kto)){o.koniec&&o.koniec();return false}}
     if(o.koniec)po.push(o.koniec);trwa=true;pom=()=>{const l=po;po=[];stop();o.slowo&&o.slowo(-1,-1);for(const f of l)f()};
     N?zNagran(N,t,kto,o):zUrzadzenia(t,kto,o);return true}
   function zNagran(N,t,kto,o){const n=nr;let i=0;for(const [u] of N.slice(1))fetch(NAGR+u).catch(()=>{});
     const dalej=()=>{if(n!==nr)return;clearTimeout(zeg);clearInterval(krok);if(i>=N.length){pom=null;o.slowo&&o.slowo(-1,-1);return koniec()}
       const [u,od,ko]=N[i++],w=plan(t,od,ko);let byl=false;const nast=()=>{if(byl||n!==nr)return;byl=true;dalej()};
       /* nagranie nie doszło: resztę mówi głos urządzenia */
-      const zle=()=>{if(byl||n!==nr)return;byl=true;if(syn())zUrzadzenia(t,kto,o,od);else{i=N.length;dalej()}};
+      const zle=()=>{if(byl||n!==nr)return;byl=true;if(syn()&&glosDla(kto))zUrzadzenia(t,kto,o,od);else{i=N.length;dalej()}};
       gra.src=NAGR+u;gra.volume=Math.max(0,Math.min(1,o.glosno??1));gra.playbackRate=gra.defaultPlaybackRate=o.wolniej?.76:1;gra.onended=nast;gra.onerror=zle;
       gra.onplaying=()=>{if(n!==nr)return;clearInterval(krok);let j=-1;krok=setInterval(()=>{if(n!==nr)return clearInterval(krok);const d=gra.duration;if(!d)return;const f=gra.currentTime/d;let k=j;while(w[k+1]&&w[k+1][2]<=f)k++;if(k!==j){j=k;o.slowo&&o.slowo(w[k][0],w[k][1])}},40)};
       clearTimeout(zeg);zeg=setTimeout(zle,5000);gra.addEventListener('playing',()=>{if(n===nr)clearTimeout(zeg)},{once:true});gra.play().catch(zle)};

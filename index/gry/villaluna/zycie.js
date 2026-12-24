@@ -4,12 +4,13 @@ import * as X from './silnik.js';
 import * as W from './swiat.js';
 import {kaz,staj,krok,trasa} from './chodzenie.js';
 import {praca} from './zajecia.js';
+import {POWITANIE,oTejPorze} from './dane.js';
 const los=(...a)=>{let h=2166136261;for(const c of a.join('|'))h=Math.imul(h^c.charCodeAt(0),16777619);h^=h>>>15;h=Math.imul(h,2246822519);return((h^h>>>13)>>>0)/4294967296};
 const obr=(k,c,t)=>k+Math.atan2(Math.sin(c-k),Math.cos(c-k))*t,CO=1.5;
 /* na rynku stoi się parami, twarzą w twarz, albo przy fontannie */
 const NA_RYNKU=[[5.6,3.0,0],[5.6,4.3,1],[-4.6,-5.2,2],[-3.4,-5.6,3],[4.9,-3.6,4],[-5.7,1.2,4],[3.2,6.4,4],[-1.6,-7.6,5],[-.4,-7.4,6],[7.4,-6.0,4]],PARA={0:1,1:0,2:3,3:2,7:8,8:7};
 export function stworzZycie({npc,ja,LUDZIE,ZACZEPKI,czasGry,ludzie,zajety,mowi,wolno,rosaPrzy,wCioci,cel=()=>null,wola=()=>null,plac=()=>null}){
-  const id_=Object.keys(LUDZIE),naRynek=id_.filter(i=>i!=='rosa'&&W.DRZWI[i]&&Math.hypot(W.DRZWI[i].x,W.DRZWI[i].z)<30),wlasne={},ost={};let globalnie=6,zaj=-1;
+  const id_=Object.keys(LUDZIE),naRynek=id_.filter(i=>i!=='rosa'&&W.DRZWI[i]&&Math.hypot(W.DRZWI[i].x,W.DRZWI[i].z)<30),wlasne={},ost={},witani={};let globalnie=6,zaj=-1;
   /* krótki spacer koło własnego domu, dla tych, którzy mieszkają daleko od rynku */
   function kolo(id,z){const d=W.DRZWI[id],k=id+z;if(k in wlasne)return wlasne[k];for(let i=0;i<7;i++){const a=los(id,z,i)*6.283,r=5+los(i,id,z)*8,x=d.x+Math.sin(a)*r,y=d.z+Math.cos(a)*r;if(Math.abs(W.ziemia(x,y)-W.ziemia(d.x,d.z))>2)continue;const t=trasa(d.x,d.z,x,y);if(t&&t.length<9&&Math.hypot(t.at(-1).x-x,t.at(-1).z-y)<1)return wlasne[k]={x,z:y,k:a}}return wlasne[k]=null}
   function plan(id,C=czasGry()){const {dz,h}=C,d=W.DRZWI[id],dom={x:d.x,z:d.z,k:d.k};if(h<7.5||h>20.8)return dom;const tb=plac(id,C);if(tb)return tb;const z=dz+':'+Math.floor(h/CO),n=naRynek.indexOf(id),swoje=()=>praca(id,los(id,z,'p'))||dom;
@@ -18,7 +19,7 @@ export function stworzZycie({npc,ja,LUDZIE,ZACZEPKI,czasGry,ludzie,zajety,mowi,w
     const i=(n+Math.floor(los(z)*NA_RYNKU.length))%NA_RYNKU.length,m=NA_RYNKU[i],p=NA_RYNKU[PARA[i]];return{x:m[0],z:m[1],k:p?Math.atan2(p[0]-m[0],p[1]-m[1]):Math.atan2(-m[0],-m[1])}}
   /* wyjście z domu cioci: dookoła stołu, przez drzwi, do ogrodu */
   const zDomu=()=>[[1.55,-1.05],[1.75,.6],[1.2,1.9],[0,2.6],[0,4.3]].map(([a,b])=>{const [x,z]=wCioci(a,b);return{x,z}}),wDomu=q=>{const a=q.x-W.CIOCIA.x,b=q.z-W.CIOCIA.z,c=Math.cos(W.CIOCIA.ry),s=Math.sin(W.CIOCIA.ry);return Math.abs(a*c-b*s)<W.IZBA.sz/2-.05&&Math.abs(a*s+b*c)<W.IZBA.gl/2-.05};
-  function zagadnij(id,q,co){const l=co||wola(id)||(()=>{const w=ZACZEPKI[id]||[],{dz}=czasGry(),i=(ost[id]?.n??Math.floor(los(id,dz)*w.length));ost[id]={n:(i+1)%w.length};return w[i%w.length]})();if(!l)return;q.mowi=1.7;zaj=co?zaj:0;mowi(id,l[0],l[1])}
+  function zagadnij(id,q,co){const l=co||wola(id)||(()=>{const {dz,h}=czasGry(),po=dz+POWITANIE(h);/* pierwsze spotkanie o danej porze zaczyna się od powitania */if(witani[id]!==po&&id!=='duende'){witani[id]=po;if(los(id,po)<.62)return[POWITANIE(h)+'.',h<5.5||h>=20.5?'Dobry wieczór.':'Dzień dobry.']}const w=(ZACZEPKI[id]||[]).filter(l=>oTejPorze(l[2],h)),i=(ost[id]?.n??Math.floor(los(id,dz)*w.length));ost[id]={n:(i+1)%w.length};return w[i%w.length]})();if(!l)return;q.mowi=1.7;zaj=co?zaj:0;if(l)mowi(id,l[0],l[1])}
   const podl0=m=>m.podl??=W.grunt(m.x,m.z,m.z<-60&&m.x>50?X.MORZE+2:undefined);
   const przepros=q=>{if((q.przepr||0)>0||!wolno())return;q.przepr=9;zagadnij(q.id,q,ZACZEPKI.przepraszam[Math.floor(Math.random()*ZACZEPKI.przepraszam.length)])};
   return{

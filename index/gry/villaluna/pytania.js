@@ -1,6 +1,7 @@
 /* Swobodna rozmowa. Osoba grająca pyta własnymi słowami, a odpowiedź powstaje z rozpoznanego pytania, tematu i wiedzy mieszkańca.
    Wszystko liczy się na urządzeniu. Mieszkańcy rozumieją i mówią wyłącznie po hiszpańsku, a o brak liter nikt nie umie odpowiedzieć:
    urywają albo zmieniają temat, bo sami tego nie pamiętają. */
+import {POWITANIE} from './dane.js';
 const bez=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300\u0301\u0302\u0308]/g,'').normalize('NFC');
 const los=(...a)=>{let h=2166136261;for(const c of a.join('|'))h=Math.imul(h^c.charCodeAt(0),16777619);h^=h>>>15;h=Math.imul(h,2246822519);return((h^h>>>13)>>>0)/4294967296},z=(l,...a)=>l[Math.floor(los(...a)*l.length)%l.length];
 /* soy, trab: czym się zajmuje; casa: gdzie mieszka; edad; fam; de: skąd; si/no: co lubi i czego nie, z powodem; come; cama, sol: kiedy śpi i wstaje; miedo; sueno: marzenie; am: co myśli o innych */
@@ -57,7 +58,7 @@ export function stworzPytania(G){
     if(ma('que tal','como estas','como te va','todo bien','como andas'))return O(z(lubie<-3?['Aquí.','Igual que ayer.']:h<10?['Con sueño, pero bien.','Bien. Todavía es pronto.']:h>20?['Cansancio del bueno.','Bien. Ya es tarde, ¿eh?']:['Muy bien, gracias.','Bien, aquí, tomando el aire.','No me quejo.'],id,rozm)+wraca('¿Y tú, cómo estás?',.7),{pyt:'estado',bo:'Hoy todo va despacio. Eso me gusta'});
     if(ma('gracias'))return O(z(['De nada.','No hay de qué.','Para eso estamos.'],id,rozm),{lub:.2});
     if(ma('perdon','perdona','lo siento'))return O(z(['No pasa nada.','Ya está. Ni me acuerdo.'],id,rozm),{lub:.3});
-    if(ma('adios','hasta luego','hasta manana','hasta pronto'))return O(h>19?'Buenas noches. Descansa.':'Hasta luego. Vuelve cuando quieras.');
+    if(ma('adios','hasta luego','hasta manana','hasta pronto'))return O(h>19||h<5?'Buenas noches. Descansa.':'Hasta luego. Vuelve cuando quieras.');
     if(ma(/ (tont[oa]|fe[oa]|idiota|estupid[oa]|mentiros[oa]|ladron|callate|odio) /)&&!pyta&&ma(/ (eres|callate|te odio|tu) /))return O(z(['Eso no ha sido muy amable.','Vaya. Mejor me voy a mis cosas.','Las palabras también pesan, ¿sabes?'],id,rozm),{lub:-1,bo:'Porque duele, aunque sea una palabra pequeña'});
     if(ma(/ (guap[oa]|simpatic[oa]|amable|bonit[oa]|genial|list[oa]) /)&&ma('eres','que'))if(!n)return O(z(['¡Anda! Gracias.','Eso se lo dirás a todo el pueblo.','Se me van a poner rojas las orejas.'],id,rozm),{lub:.6});
     if(ma('te quiero','me caes bien','somos amigos','amigo','amiga')&&!os)return O(lubie>2?'Y tú a mí. Ven cuando quieras.':'Vamos despacio, ¿vale? Pero gracias.',{lub:.3});
@@ -100,7 +101,7 @@ export function stworzPytania(G){
     if(ma('tengo hambre'))return O(id==='paco'||id==='rosa'?'Eso tiene arreglo. Siéntate.':'Ve a ver a Paco. O a Rosa. Nadie sale de ahí con hambre.');
     if(ma('tengo sed'))return O('El agua de la fuente está fresca. Bebe.');if(ma('tengo frio'))return O('Entra un rato donde haya fuego.');if(ma('tengo sueno','estoy cansado','estoy cansada'))return O('Descansa. Mañana el pueblo sigue aquí.');
     if(ma('estoy bien','muy bien','estoy content'))return O('Me alegro. Se te nota.',{lub:.2});if(ma('estoy mal','estoy triste'))return O('Vaya. Quédate un poco. No hace falta hablar.',{lub:.4});
-    if(ma(/ (hola|buenos dias|buenas tardes|buenas noches|buenas) /))return O((h<13?'Buenos días':h<20.5?'Buenas tardes':'Buenas noches')+'.'+wraca('¿Qué tal?',.6),{pyt:'estado'});
+    if(ma(/ (hola|buenos dias|buenas tardes|buenas noches|buenas) /))return O(POWITANIE(h)+'.'+wraca('¿Qué tal?',.6),{pyt:'estado'});
     if(w.length<3&&ma('si'))return O(z(['Eso pensaba yo.','Bien, bien.'],id,rozm));if(w.length<3&&ma('no'))return O('Bueno. Otra vez será.');
     // jest temat, ale pytania nie ma: podejmij go i oddaj głos
     if(n){const [s,p]=lubi(id,n.l),r=rz(n.l),d=DO[n.l];return O(z([`${s?(r.mn?'Me gustan':'Me gusta'):'No es lo mío'}. ${zd(p)}`,d?`Sirve para ${d}.`:'Hace mucho que nadie me habla de eso.','¿Ah, sí? Cuéntame más.'],id,n.l,rozm)+wraca(z(['¿Qué quieres saber?','¿Por qué lo preguntas?'],id,rozm),.6),{temat:n.l,bo:zd(p).slice(0,-1),gl:0})}

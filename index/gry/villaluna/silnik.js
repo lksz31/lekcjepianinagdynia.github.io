@@ -287,8 +287,17 @@ const PORY={
 const slonce=new THREE.DirectionalLight(0xffffff,1);slonce.castShadow=true;const sm=dotyk?1536:3072;slonce.shadow.mapSize.set(sm,sm);slonce.shadow.bias=-.00025;slonce.shadow.normalBias=.035;slonce.shadow.radius=2.2;
 const pmrem=new THREE.PMREMGenerator(rend),scNieba=new THREE.Scene();let env=null;
 const swiatlaL=[];
+/* słońce wschodzi nad lądem i zachodzi za morzem, księżyc idzie tą samą drogą nocą; światło i cienie zawsze idą od tego, co widać na niebie.
+   slo, ksi – prawdziwe kierunki; wid: x słońce, y księżyc (ile go widać), z faza księżyca */
+const ciala={slo:{value:V(0,1,0)},ksi:{value:V(0,-1,0)},wid:{value:V(1,0,.4)},przy:1};
+const kieruj=(v,el,az)=>v.set(Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el));
+function niebiosa(h,dz=1){
+  const S=Math.PI/180,u=(h-6.4)/14.2,sEl=(u>0&&u<1?56*Math.sin(u*Math.PI):-70*Math.sin(((u<0?u+24/14.2:u)-1)/(24/14.2-1)*Math.PI))*S,sAz=(-22-158*u)*S,k=h<13?h+24:h,q=(k-19.6)/12.2,mEl=(q>0&&q<1?44*Math.sin(q*Math.PI):-30)*S,mAz=(-48-150*q)*S;
+  kieruj(ciala.slo.value,sEl,sAz);kieruj(ciala.ksi.value,mEl,mAz);const dz0=h>5.95&&h<20.75;ciala.wid.value.set(gl(-3*S,1*S,sEl),gl(20.0,21,k)*gl(31.2,30,k),.14+.72*((dz*.125+.92)%1));
+  // zmiana warty o świcie i o zmierzchu: przez chwilę świeci tylko niebo
+  ciala.przy=Math.min(1,Math.abs(h-20.75)/.42,Math.abs(h-5.95)/.42);dz0?kieruj(slonceU.value,Math.max(sEl,12*S),sAz):kieruj(slonceU.value,Math.max(mEl,16*S),mAz)}
 function ustawPore(p){
-  const el=p.el*Math.PI/180,az=p.az*Math.PI/180;slonceU.value.set(Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el));slonce.color.copy(p.sl);slonce.intensity=p.mo;slonceK.value.copy(p.sl).multiplyScalar(p.mo);
+  slonce.color.copy(p.sl);slonce.intensity=p.mo;slonceK.value.copy(p.sl).multiplyScalar(p.mo);
   nieboU.uZen.value.copy(p.zen);nieboU.uHor.value.copy(p.hor);nieboU.uBl.value.copy(p.bl);nieboU.uCh.value.copy(p.ch);nieboU.uNoc.value=p.noc;scena.fog.color.copy(p.hor).lerp(p.zen,.22);scena.fog.density=p.mg;scena.environmentIntensity=p.env;
   koniec.uniforms.uEks.value=p.eks;koniec.uniforms.uProm.value=p.ray;mat.szyba.emissiveIntensity=p.poz*1.1;mat.lampa.emissiveIntensity=p.poz*7+.05;for(const l of swiatlaL)l.userData.moc=p.poz*17;stanKr.kr&&stanKr.kr.uK.value.copy(p.hor).multiplyScalar(.75).add(p.sl.clone().multiplyScalar(p.mo*.09));
 }
@@ -308,4 +317,4 @@ const koniec=new ShaderPass({uniforms:{tDiffuse:{value:null},uSl:{value:new THRE
     c*=uEks/.6;c=aces(c);float l=dot(c,vec3(.2126,.7152,.0722));c=mix(vec3(l),c,1.10);c=pow(c,vec3(1./2.2));vec2 v=vUv-.5;c*=1.-dot(v,v)*.10;c+=(h(gl_FragCoord.xy+fract(uC)*91.)-.5)*.014;gl_FragColor=vec4(c,texture2D(tDiffuse,vUv).a);}`});
 
 
-export {THREE,$,V,dotyk,spokojnie,rng,R,kl,gl,mix,plotno,rend,scena,kam,czas,slonceU,slonceK,srodekU,siec,szum,fbm,TK,te,MORZE,SW,srodekKan,MOST,PLASKIE,ZEJSCIE,DROGI,odLinii,odDrogi,dnoKan,lustroRzeki,H,trawaTu,WYDEPTANE,PLAC,wstrzyk,mat,materialy,uklad,CZE,cele,przeszkody,macierz,tu,w,daj,zlej,grupa,klocek,decha,toczony,walec,luk,slowo,przeszkoda,pek,korona,zlejLiscie,pien,drzewoP,oliwka,cyprys,donica,okno,latarnia,lampy,polac,dom,cienPod,dzwonnica,domy,plac,trawa,dachy,cienie,krople,nieboU,niebo,PORY,slonce,sm,swiatlaL,ustawPore,otoczenie,mieszaj,koniec,stanKr};
+export {THREE,$,V,dotyk,spokojnie,rng,R,kl,gl,mix,plotno,rend,scena,kam,czas,slonceU,slonceK,wiatrU,srodekU,siec,szum,fbm,TK,te,MORZE,SW,srodekKan,MOST,PLASKIE,ZEJSCIE,DROGI,odLinii,odDrogi,dnoKan,lustroRzeki,H,trawaTu,WYDEPTANE,PLAC,wstrzyk,mat,materialy,uklad,CZE,cele,przeszkody,macierz,tu,w,daj,zlej,grupa,klocek,decha,toczony,walec,luk,slowo,przeszkoda,pek,korona,zlejLiscie,pien,drzewoP,oliwka,cyprys,donica,okno,latarnia,lampy,polac,dom,cienPod,dzwonnica,domy,plac,trawa,dachy,cienie,krople,nieboU,niebo,PORY,slonce,sm,swiatlaL,ciala,niebiosa,ustawPore,otoczenie,mieszaj,koniec,stanKr};
