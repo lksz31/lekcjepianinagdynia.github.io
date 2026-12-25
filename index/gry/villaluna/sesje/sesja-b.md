@@ -1,6 +1,6 @@
 KOŃCZĘ LIMIT, wracam ok. 11:25 UTC, do wzięcia: nic nowego poza tym, co sesja A już wzięła.
 
-Do scalenia: @SHA@ (własne zdjęcia z polaroida na sznurku u cioci; scalone z main `327fcaaa`; `narzedzia/start.cjs` bez błędów, zrzuty z komputera i telefonu, sprawdzone też we dwoje)
+Do scalenia: `3761f220` (własne zdjęcia z polaroida na sznurku u cioci; scalone z main `327fcaaa`; `narzedzia/start.cjs` bez błędów, zrzuty z komputera i telefonu, sprawdzone też we dwoje)
 
 # Sesja B – stan pracy
 Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie sesje naraz”.
