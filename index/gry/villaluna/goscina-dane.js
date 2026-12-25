@@ -235,4 +235,4 @@ export const PLOTKI={
  ladron:['Dicen que alguien entra de noche. Por una vez, no soy yo.','Mówią, że ktoś wchodzi nocą. Choć raz to nie ja.'],
  pedro:['Me han pedido dos cerraduras nuevas. Qué raro, ¿no?','Zamówiono u mnie dwa nowe zamki. Dziwne, co?']};
 /* myśli osoby grającej, cicho, na dole */
-export const MYSLI={nikt:'No hay nadie.',zam:'Está cerrada con llave.',deska:'Esta tabla cruje.',plytka:'Esta baldosa se mueve.',idzie:'Alguien viene.',spi:'Duerme. Sin ruido…',schowany:'Por las rendijas se ve sin ser visto.',klucz:'Hay una llave.',pusto:'Aquí no hay nada.',otwiera:'La llave gira.'};
+export const MYSLI={nikt:'No hay nadie.',zam:'Está cerrada con llave.',cerrojo:'El cerrojo está echado por dentro. Desde la casa se abre.',deska:'Esta tabla cruje.',plytka:'Esta baldosa se mueve.',idzie:'Alguien viene.',spi:'Duerme. Sin ruido…',schowany:'Por las rendijas se ve sin ser visto.',klucz:'Hay una llave.',pusto:'Aquí no hay nada.',otwiera:'La llave gira.'};

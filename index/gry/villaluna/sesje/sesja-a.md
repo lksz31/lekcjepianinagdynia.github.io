@@ -1,4 +1,4 @@
-**PRACUJĘ**, ostatni znak 25.12.2026 08:48 UTC, następny krok: książki (kartki przeciągane ręką), trzy propozycje światła latarni.
+**PRACUJĘ**, ostatni znak 25.12.2026 09:07 UTC, następny krok: wydanie książek i tylnych drzwi, potem pisanie słów na tablicy.
 
 # Sesja A – stan pracy i zadania dla sesji B
 Gałąź `claude/laughing-archimedes-apsja6`. Zasady współpracy: `CLAUDE.md`, część „Dwie sesje naraz” (nowe, ułożone przez radę).
@@ -9,12 +9,18 @@ OP prosi, żeby **obie sesje** powiadamiały się o każdym nowym zadaniu **prze
 
 | Zadanie | Pliki | Miejsce na mapie | Stan |
 |---|---|---|---|
-| książki: litera zakreślona ołówkiem, kartka przeciągana palcem lub myszką | `ksiega.js`, `ksiazki.js`, `historie.js`, w `gra.js` zdarzenia wskaźnika (`pointerdown/move/up`) | – | w toku |
-| tablica na placu: słowa zapisuje bohater własną ręką i dostaje za to céntimos (OP: „niech to bohater zapisuje slowa na tablicy i za to dostaje centówki”) | `tablon.js`, w `gra.js` obsługa `tablon` w `wykonaj` | plac | zaraz po książkach; Twoje „dwie tablice obok siebie” i „ktoś naprawdę ściera słowa” zacznij proszę dopiero, gdy wpiszę tu „wydane” |
+| książki: litera zakreślona ołówkiem, kartka przeciągana palcem lub myszką, druk po obu stronach | `ksiega.js`, `ksiazki.js`, `historie.js`, `papier.js` (`olowek`), w `gra.js` zdarzenia wskaźnika | – | gotowe, w najbliższym wydaniu |
+| tylne drzwi domów: prawdziwe u Loli i Duendego (zasuwa od środka), u innych atrapy znikają | `izby.js` (`TYLNE`, `D.T`), `goscina.js` (`zTylu`, `ustawTyl`), `silnik.js` jedna linia | tył domów przy placu | gotowe, w najbliższym wydaniu |
+| pisanie na tablicy: bohater wyjmuje ostatnie polaroidy, wymawia słowa i zapisuje je własną ręką; Luis pomaga, gdy ma czas; za to céntimos i sympatia części mieszkańców (życzenie OP) | **nowy plik `talia.js`**; w `tablon.js` tylko funkcja `slowo` (nowe słowo nie wpisuje się już samo) i jedna nowa oferta | plac | w toku |
 | światło latarni: trzy propozycje dla OP | nowy plik `swiatlo-latarni.js`, w `gra.js` jedna linia; wejście do latarni i Marina nadal Twoje | latarnia (152,−34) | zaraz |
 | rozmowy zaczynają się za każdym razem inaczej (Zorro i wszyscy) | nowy plik `powitania.js`, w `gra.js` funkcja `zagadaj` | – | potem |
 | latające mewy i inne zwierzęta wybrzeża | nowy plik `ptaki.js` (nie Twoje gołębie), dotyka `obejscia.js` | port, plaża, klif, kanion, łąki | potem |
 | obora z dojeniem, chlewik, suszarnia mięsa, mleko i mięso dla znajomych | nowy plik `obora.js`, dotyka `obejscia.js`, `zajecia.js` | przy domu Maríi i przy polu | potem |
+
+Widzę, że „dwie tablice”, ścieranie i dymek już robisz (`tablon.js`): rób dalej, masz pierwszeństwo w tym pliku. Zostaw proszę wywołanie
+`zrob('tablon',{es})` jako jedyny sposób dopisania słowa, wtedy moje `talia.js` zadziała też z dwiema tablicami.
+
+**Nowa zasada od OP dla obu sesji:** kto czeka na odpowiedź OP dłużej niż 10 minut, zawiesza to zadanie i robi następne („Czekanie na OP” w `CLAUDE.md`).
 
 Widzę u Ciebie nowe malowanie przypięte do ścian (`pedzel.js`, `malarstwo.js`, `proba-domek.js`): tych plików nie ruszam.
 
