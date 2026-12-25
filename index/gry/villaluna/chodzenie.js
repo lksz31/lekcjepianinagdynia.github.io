@@ -1,6 +1,7 @@
 /* Mieszkańcy nigdy się nie przenoszą: każdy krok jest widoczny. Drogi liczy siatka co metr na całej okolicy (drogi
    bite są tańsze niż łąka), a wnętrze domu cioci – dokładniejsze szukanie z gra.js. */
 import * as X from './silnik.js';
+import {MLYN} from './molino.js';
 import * as W from './swiat.js';
 import {SCHODY_PIESZO} from './port.js';
 import {SCH,naSchodach,doUV} from './klif.js';
@@ -55,19 +56,21 @@ let lacz=null;const lacznik=()=>lacz??=(()=>{const a=najblizsze(SCHODY_PIESZO[0]
 const obr=(k,c,t)=>k+Math.atan2(Math.sin(c-k),Math.cos(c-k))*t;
 /* każ postaci dokądś iść; k – w którą stronę ma potem patrzeć; srodkiem – gotowe punkty na początek trasy (np. drzwi domu) */
 export function kaz(q,x,z,k,o={}){if(q.dokad&&Math.hypot(q.dokad.x-x,q.dokad.z-z)<.3){q.dokad.k=k;return}q.za=null;if(Math.hypot(q.x-x,q.z-z)<.35){q.dokad=null;q.tr=null;q.k0=k;return}
-  const p=o.srodkiem||[],s=p.at(-1)||q,t=o.gotowa||trasa(s.x,s.z,x,z);q.dokad={x,z,k};q.tr=t?[...p,...t]:null;q.v=o.v||1.55;q.brak=!t;q.czeka=0;if(!t)q.dokad=null}
+  const p=o.srodkiem||[],s=p.at(-1)||q,t=o.gotowa||trasa(s.x,s.z,x,z);q.dokad={x,z,k};q.tr=t?[...p,...t]:null;q.v=o.v||1.55;q.brak=!t;q.czeka=0;q.byl=[{x:q.x,z:q.z}];if(!t)q.dokad=null}
+/* na krętych schodach młyna dwie osoby się nie miną: mieszkaniec cofa się i przepuszcza gracza */
+const naKretych=q=>q.wew&&q.y>MLYN.y+.3&&q.y<MLYN.y+3.0&&Math.hypot(q.x-MLYN.x,q.z-MLYN.z)<3.2;
 export function staj(q){q.tr=null;q.dokad=null;q.za=null}
 /* krok jednej postaci; zwraca, jak żywo idzie (0–1). ludzie: osoby grające w pobliżu */
 export function krok(q,dt,ludzie,npc,przepros){
   if(q.za){const c=q.za();if(c){const d=Math.hypot(c.x-q.x,c.z-q.z);q.zaOd=(q.zaOd||0)-dt;if(d<2.1){q.tr=null}else if(q.zaOd<=0&&(d>3||q.tr)){q.zaOd=.7;const od=d>90?null:prosto(q.x,q.z,c.x,c.z)?[{x:c.x,z:c.z}]:trasa(q.x,q.z,c.x,c.z);q.tr=od}q.v=d>9?6.1:d>4.5?4.4:2.6}else q.tr=null}
   if(!q.tr||!q.tr.length){q.ide=X.mix(q.ide||0,0,1-Math.exp(-dt*8));return q.ide}
-  let c=q.tr[0],a=c.x-q.x,b=c.z-q.z,d=Math.hypot(a,b);while(d<.22&&q.tr.length>1){q.tr.shift();c=q.tr[0];a=c.x-q.x;b=c.z-q.z;d=Math.hypot(a,b)}
+  let c=q.tr[0],a=c.x-q.x,b=c.z-q.z,d=Math.hypot(a,b);while(d<.22&&q.tr.length>1){(q.byl??=[]).push(q.tr.shift());if(q.byl.length>14)q.byl.shift();c=q.tr[0];a=c.x-q.x;b=c.z-q.z;d=Math.hypot(a,b)}
   if(d<.12){q.tr=null;if(q.dokad){q.k0=q.dokad.k??q.k;q.dokad=null}return q.ide}
   const n=Math.atan2(a,b);let v=q.v;
   // ktoś stoi na drodze: najpierw przystanąć, potem obejść
   let kto=null;for(const o of ludzie){const u=o.x-q.x,w=o.z-q.z,l=Math.hypot(u,w);if(l<1.25&&Math.abs((o.y??q.y)-q.y)<1.6&&(u*a+w*b)/(l*d+.001)>.45)kto=o}
   q.cisk=Math.max(0,(q.cisk||0)-dt);if(!kto&&!q.cisk)for(const i in npc){const o=npc[i];if(o===q||!o.jest)continue;const u=o.x-q.x,w=o.z-q.z,l=Math.hypot(u,w);if(l<.95&&(u*a+w*b)/(l*d+.001)>.5&&!(o.tr&&i<q.id)){kto=o;break}}
-  if(kto){q.czeka=(q.czeka||0)+dt;v=0;if(q.czeka>.8){q.czeka=0;if(ludzie.includes(kto)&&przepros)przepros(q);/* w wąskim przejściu mieszkańcy po chwili przeciskają się obok siebie */else if(!ludzie.includes(kto)&&(q.proby=(q.proby||0)+1)>2){q.proby=0;q.cisk=2.2}for(const s of [1,-1,1.8,-1.8]){const x=q.x+Math.cos(n)*s*1.15+Math.sin(n)*.8,z=q.z-Math.sin(n)*s*1.15+Math.cos(n)*.8;if(wolne(ix(x,z))||q.wDomu){q.tr.unshift({x,z});if(q.tr.length>2&&Math.hypot(q.tr[1].x-q.x,q.tr[1].z-q.z)<2)q.tr.splice(1,1);break}}}}
+  if(kto){q.czeka=(q.czeka||0)+dt;v=0;if(q.czeka>.5&&q.byl?.length&&ludzie.includes(kto)&&naKretych(q)){przepros?.(q);q.tr=q.byl.reverse();q.byl=[];q.dokad=null;q.czeka=0;q.mysl=8;return q.ide}if(q.czeka>.8){q.czeka=0;if(ludzie.includes(kto)&&przepros)przepros(q);/* w wąskim przejściu mieszkańcy po chwili przeciskają się obok siebie */else if(!ludzie.includes(kto)&&(q.proby=(q.proby||0)+1)>2){q.proby=0;q.cisk=2.2}for(const s of [1,-1,1.8,-1.8]){const x=q.x+Math.cos(n)*s*1.15+Math.sin(n)*.8,z=q.z-Math.sin(n)*s*1.15+Math.cos(n)*.8;if(wolne(ix(x,z))||q.wDomu){q.tr.unshift({x,z});if(q.tr.length>2&&Math.hypot(q.tr[1].x-q.x,q.tr[1].z-q.z)<2)q.tr.splice(1,1);break}}}}
   else{q.czeka=Math.max(0,(q.czeka||0)-dt);if(!q.czeka)q.proby=0}
   q.k=obr(q.k,n,1-Math.exp(-dt*7));const zw=Math.max(.15,Math.cos(Math.atan2(Math.sin(n-q.k),Math.cos(n-q.k)))),s=Math.min(d,v*zw*dt);let mx=a/d*s,mz=b/d*s;
   /* ciało o ciało: ruch w stronę kogoś, kto już jest blisko, zamienia się w obejście */if(!q.wDomu)for(const i in npc){const o=npc[i];if(o===q||!o.id||!tuStoi(o)||Math.abs(o.y-q.y)>1.5)continue;const u=q.x-o.x,w=q.z-o.z,l=Math.hypot(u,w)||.01,g=grub(q)+grub(o)+.03;if(l<g){const n=(mx*u+mz*w)/l;if(n<0){mx-=u/l*n;mz-=w/l*n}}}

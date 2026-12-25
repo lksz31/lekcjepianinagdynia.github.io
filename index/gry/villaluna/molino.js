@@ -58,7 +58,7 @@ export function mlyn(){
   const lo=(x,z)=>{const p=sw(x,0,z);return{x:p.x,z:p.z}},d=lo(.22,1.28),g=lo(1.9,-.12);MIEJSCE.mol_dol={...d,k:MLYN.k+atan2(.68,-.38),y:0,podl:MLYN.y+H1,wej:[...MLYN.wej,d]};MIEJSCE.mol_gora={...g,k:MLYN.k-PI/2,y:0,podl:MLYN.y+H2,wej:[...MLYN.wej,...MLYN.gora,g]};
   barierka()}
 /* lina na słupkach przed śmigłami, żeby nikt pod nie nie wszedł */
-function barierka(){const u=[.857,.515],c=[MLYN.x+4.35*sin(MLYN.k),MLYN.z+4.35*cos(MLYN.k)],P=[-5.4,-3.1,-.8,1.5,3.8,6.0].map(t=>[c[0]+u[0]*t+.35*sin(MLYN.k),c[1]+u[1]*t+.35*cos(MLYN.k)]);{const e=sw(...bieg(3.75,DZ_+.42));P.push([(e.x+P[5][0])/2+.2,(e.z+P[5][1])/2+.1],[e.x,e.z])}
+function barierka(){const u=[.857,.515],c=[MLYN.x+4.35*sin(MLYN.k),MLYN.z+4.35*cos(MLYN.k)],P=[-5.4,-3.1,-.8,1.5,3.8].map(t=>[c[0]+u[0]*t+.35*sin(MLYN.k),c[1]+u[1]*t+.35*cos(MLYN.k)]);{const e=sw(...bieg(3.72,DZ_-.47));P.push([e.x,e.z])}
   const y=P.map(([a,b])=>W.ziemia(a,b));P.forEach(([a,b],i)=>{daj('kora',walec(.045,.058,1.05,8),a,y[i]+.48,b,i,0,(r()-.5)*.08,0x8a6844);daj('kolor',walec(.050,.050,.10,8),a,y[i]+.93,b,0,0,0,0xc8402e);X.przeszkody.push({x:a,z:b,r:.10});if(!i)return;const [p,q]=P[i-1],m=V((a+p)/2,(y[i]+y[i-1])/2+.62,(b+q)/2),kr=new THREE.QuadraticBezierCurve3(V(p,y[i-1]+.86,q),m,V(a,y[i]+.86,b));daj('lina',new THREE.TubeGeometry(kr,14,.015,6),0,0,0,0,0,0,0xd8c090);W.sciany.push({x1:p,z1:q,x2:a,z2:b,r:.08})});
   const [a,b]=P[3];X.slowo('la cuerda','lina',a-.9,y[3]+.70,b-.5,.35);X.slowo('la estaca','słupek, palik',a,y[3]+.6,b,.25)}
 const pkt=(q,a)=>{const p=sw(...bieg(q,a));return{x:p.x,z:p.z}};
