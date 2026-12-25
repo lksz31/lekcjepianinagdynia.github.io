@@ -259,6 +259,7 @@ oeste|zachód (kierunek)|ang. west
 `;
 /* przymiotniki i zaimki: końcówki -o, -a, -os, -as albo -e, -es */
 export const PRZYM=`
+callejero|bezpański, uliczny|od calle, łac. callis „ścieżka”
 empapado|przemoczony|od papa „papka”
 presumido|wystrojony, próżny|od presumir „chwalić się”
 tostado|przypieczony|od tostar „przypiekać”
@@ -498,6 +499,12 @@ temporal|chwilowy|łac. temporalis
 `;
 /* rzeczowniki z rodzajnikiem */
 export const RZECZOWN=`
+el gatito|kotek|od gato, późna łac. cattus
+la gata|kotka|późna łac. catta
+la rata|szczur|germ. ratt-
+la garra|pazur, szpon|od garfa, arab. gárfa „garść”
+el hollín|sadza|łac. fuligo
+la presa|zdobycz|łac. prehensa „schwytana”
 el alquiler|czynsz, najem|arab. al-kirá
 el redil|zagroda dla owiec|łac. reditus „powrót”: tam owce wracały na noc
 la tapia|mur (dookoła ogrodu, podwórza)|starohiszp. tapia, słowo naśladuje ubijanie gliny
@@ -1815,6 +1822,13 @@ la hojarasca|suche, opadłe liście|od hoja „liść”
 `;
 /* czasowniki; czwarte pole: zmiana w rdzeniu (ie, ue, i), y – z „y” w środku, albo własne formy */
 export const CZASOWN=`
+maullar|miauczeć|dźwiękonaśladowcze
+acariciar|głaskać|od caricia, łac. carus „drogi, kochany”
+lamer|lizać|łac. lambere
+estirar|naciągać; estirarse: przeciągać się|od tirar „ciągnąć”
+arañar|drapać|łac. arare „orać”
+acechar|czaić się|łac. assectari „chodzić za kimś”
+bostezar|ziewać|łac. oscitare
 incubar|wysiadywać (jajka)|łac. incubare „leżeć na czymś”
 ensuciar|brudzić|od sucio, łac. sucidus „tłusty, wilgotny”
 discutir|spierać się|łac. discutere „roztrząsać”

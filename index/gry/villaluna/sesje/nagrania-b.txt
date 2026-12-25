@@ -494,3 +494,8 @@ N493|paco|Se despiertan antes que yo. Y yo hago pan.|nidos.js
 N494|kram|No pagan alquiler. Son las únicas en Lunares.|nidos.js
 N495|ines|Vuelven de África y encuentran esta pared sin dirección ni sello. Deberían repartir ellas.|nidos.js
 N496|duende|Ellas hacen ruido por la mañana y yo por la noche. Nos entendemos.|nidos.js
+N497|paco|La madre, Canela. Los pequeños, Miga y Anís. En esta casa todo huele a algo.|gatos.js
+N498|luz|Hollín. De noche solo le ves los ojos, y él lo sabe.|gatos.js
+N499|benito|Harina nació gris. Lo blanco es del trabajo.|gatos.js
+N500|mar|De nadie. Yo le doy la cabeza del pescado y él me da la espalda.|gatos.js
+N501|ines|De la calle. Come en cinco casas y en cada una tiene otro nombre.|gatos.js

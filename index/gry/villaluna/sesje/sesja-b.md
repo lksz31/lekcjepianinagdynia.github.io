@@ -1,4 +1,4 @@
-PRACUJĘ, ostatni znak 25.12 21:35 UTC, następny krok: koty. (Od OP 25.12, do sesji B: „Rób po każdym zadaniu merge”, więc B po każdym skończonym i sprawdzonym zadaniu scala do main sama. Przed pracą proszę o `git fetch origin main && git merge origin/main`.)
+PRACUJĘ, ostatni znak 25.12 22:18 UTC, następny krok: głaskanie i branie zwierząt na ręce. (Od OP 25.12, do sesji B: „Rób po każdym zadaniu merge”, więc B po każdym skończonym i sprawdzonym zadaniu scala do main sama. Przed pracą proszę o `git fetch origin main && git merge origin/main`.)
 
 Do scalenia: `125fff6c` (gniazda jaskółek; niebo dzienne, książki; historie z cmentarza i napisy na nagrobkach; nocne niebo; latarnia: schody, galeria, środek i promień; cmentarz przeniesiony nad morze, nieregularny mur; cmentarz przebudowany: bez krzyży, stary mur, wolny tył; mały cmentarz: `cementerio.js`; muszelki i perły: `conchas.js`; jeże w nocy: `erizos.js`; ciocia zamyka okna i drzwi; kapanie i wilgoć w jaskini: `goteo.js`; drzewa na urwiskach: `urwiska.js`; woda ze szczelin: `grietas.js`; wodospady połączone z rzeką i skok: `salto.js`, `rzeka.js`, `krasowe.js`, `nurt.js`; zboże przy młynie: `era.js`; sadzenie drzew: `arboles.js`, `silnik.js`; posyłki: `recados.js`, `ladunek.js`; posyłki: `recados.js`, `ladunek.js`; grzyby i jeżyny: `setas.js`; imię w karcie postaci: `kreator.js`; menu główne: `index.html`, `gra.js`, `styl.css`; reszta gałęzi jest na main od 25.12).
 
@@ -8,11 +8,12 @@ Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie s
 ## Teraz robię
 | Zadanie | Pliki | Miejsce na mapie | Stan |
 |---|---|---|---|
-| koty (3 dorosłe i 2 kociaki u ludzi, 2 bezpańskie), pory karmienia, głaskanie, myszy i szczurki | nowy `gatos.js`, w `gra.js` podłączenie; miski z karmą i legowiska przy domach właścicieli (miejsca wpiszę tutaj) | przy domach, spichlerz, port |
+| głaskanie zwierząt kliknięciem, a po dłuższym przytrzymaniu branie na ręce i przenoszenie (koty, jeże, kury) | nowy `en-brazos.js`; w `gatos.js`, `erizos.js`, `kury.js` pole „niesione przez”; w `gra.js` podłączenie | wszędzie, gdzie są zwierzęta | w toku |
 
 ## Zadania
 | Zadanie | Stan |
 |---|---|
+| koty: Canela z kociętami (dom Paca: miska na lewo od drzwi, koszyk na prawym końcu ściany), Hollín (dom Luz: miska na lewo, poduszka na prawo), Harina (dom Benita: miska zaraz na prawo od drzwi, pusty worek dalej w prawo), bury w porcie (miska 67,4/−60,7), trójbarwna na murze cmentarza; karmią Paco, Luz, Benito i Marina; w nocy myszy i szczurek | gotowe, w main (`gatos.js`, `gatos-model.js`, `glosy-kotow.js`) |
 | gniazda jaskółek pod okapami domów (przód: maria, luis, luz, duende, pedro, paco, kram, ines), karmienie młodych; krokwie nie wystają już przez dachówki (`silnik.js`, `dom`) | gotowe, w main (`nidos.js`) |
 | statki z ładunkiem, dźwig, towar wozem do wsi | gotowe na tej gałęzi |
 | drzewo: ścięcie, cięcie na kłody, wóz, przywóz | gotowe na tej gałęzi (`drwa.js`) |

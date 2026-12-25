@@ -43,6 +43,11 @@ Traigo pescado y marisco.|el marisco|owoce morza|vender pescado almejas ostras m
 ¿Por qué hay tanta hierba vacía?|la hierba|trawa|sitio vacio cementerio
 ¿Vas mucho al cementerio?|el cementerio|cmentarz|teresa tumba flores visitar
 ¿Quién hizo el muelle?|el muelle|pomost|hacer construir padre
+¿Cómo se llaman tus gatos?|el gato|kot|llaman gatos gatitos nombre
+¿Cómo se llama tu gato?|el gato|kot|llama gato negro nombre
+¿Tu gata es blanca o gris?|la gata|kotka|gata blanca gris color
+¿De quién es el gato del puerto?|el gato|kot|gato puerto quién
+¿De quién es la gata de tres colores?|la gata|kotka|gata tres colores quién
 Hay un nido de golondrinas en tu casa.|el nido|gniazdo|golondrinas golondrina pájaros nido
 ¿Está torcido el muelle?|el muelle|pomost|torcido recto
 ¿Quién plantó el ciprés pequeño?|el ciprés pequeño|mały cyprys|plantar arbol madera
