@@ -7,16 +7,25 @@ import {mokroD} from './dorzecze.js';import {jezD,bagD} from './kras.js';
 const {sin,cos,PI,hypot,min,max,abs,atan2,floor}=Math;
 let WZORY=null,klatka=1;const LISTA=[],PULA={},OSOBY=new Map();
 export const wzory=o=>{WZORY=o};
-/* kto jak się rusza: v – tempo, r – jak daleko odchodzi, s – sposób */
-const RUCH={escarabajo:{v:.030,r:.30,s:'idzie'},mariquita:{v:.014,r:.12,s:'idzie'},hormiga:{v:.035,r:0,s:'sznur'},lombriz:{v:.006,r:.05,s:'pelza'},gusano:{v:.005,r:.04,s:'pelza'},oruga:{v:.010,r:.12,s:'pelza'},caracol:{v:.004,r:.10,s:'sunie'},babosa:{v:.004,r:.10,s:'sunie'},
-  arana:{v:.05,r:.18,s:'idzie'},ciempies:{v:.05,r:.30,s:'idzie'},saltamontes:{v:0,r:0,s:'skacze'},grillo:{v:0,r:0,s:'skacze'},mosca:{v:.03,r:.05,s:'idzie'},avispa:{v:.02,r:.05,s:'idzie'},mariposa:{v:0,r:0,s:'macha'},libelula:{v:0,r:0,s:'wisi'},rana:{v:0,r:0,s:'oddycha'},lagartija:{v:0,r:0,s:'oddycha'},raton:{v:0,r:0,s:'oddycha'},
-  grilloCueva:{v:0,r:0,s:'oddycha'},escarabajoCiego:{v:.02,r:.20,s:'idzie'},opilion:{v:.02,r:.14,s:'idzie'},pseudoescorpion:{v:.008,r:.06,s:'idzie'},ciempiesBlanco:{v:.03,r:.16,s:'idzie'},cangrejo:{v:.05,r:.22,s:'bokiem'}};
+/* kto jak się rusza: v – tempo (m/s), r – jak daleko odchodzi, s – sposób, plochy – ucieka, gdy ktoś się nachyli */
+const RUCH={escarabajo:{v:.050,r:.42,s:'idzie',plochy:1},mariquita:{v:.022,r:.20,s:'idzie'},hormiga:{v:.035,r:0,s:'sznur'},lombriz:{v:.006,r:.05,s:'pelza'},gusano:{v:.005,r:.04,s:'pelza'},oruga:{v:.012,r:.18,s:'pelza'},caracol:{v:.004,r:.10,s:'sunie'},babosa:{v:.004,r:.10,s:'sunie'},
+  arana:{v:.09,r:.28,s:'idzie',plochy:1},ciempies:{v:.09,r:.42,s:'idzie',plochy:1},saltamontes:{v:0,r:0,s:'skacze'},grillo:{v:0,r:0,s:'skacze'},mosca:{v:.06,r:.09,s:'idzie'},avispa:{v:.03,r:.08,s:'idzie'},mariposa:{v:0,r:0,s:'macha'},libelula:{v:0,r:0,s:'wisi'},rana:{v:0,r:0,s:'oddycha'},lagartija:{v:0,r:0,s:'oddycha'},raton:{v:0,r:0,s:'oddycha'},
+  grilloCueva:{v:0,r:0,s:'oddycha'},escarabajoCiego:{v:.02,r:.20,s:'idzie'},opilion:{v:.02,r:.14,s:'idzie'},pseudoescorpion:{v:.008,r:.06,s:'idzie'},ciempiesBlanco:{v:.03,r:.16,s:'idzie'},cangrejo:{v:.12,r:.40,s:'bokiem',plochy:1}};
 export const rusza=n=>n in RUCH;
-const CHODZI=/idzie|bokiem|pelza|sunie|sznur|skacze/;
+/* nogi: [gdzie wychodzą z tułowia, długość, odstęp]. Wymach zależy od przebytej drogi: stopa na ziemi stoi w miejscu, a gdy owad przystanie, nogi też stoją.
+   Sąsiednie nogi i obie strony idą na przemian, jak u prawdziwych owadów. Mrówki idą rzędem po wspólnej, wijącej się ścieżce. */
+const NOGI={escarabajo:[.026,.050,.028],mariquita:[.016,.022,.013],oruga:[.010,.018,.036],arana:[.012,.062,.022],mosca:[.006,.018,.007],avispa:[.007,.026,.008],ciempies:[.018,.022,.050],escarabajoCiego:[.016,.062,.018],opilion:[.020,.150,.060],pseudoescorpion:[.012,.040,.012],ciempiesBlanco:[.020,.036,.050],cangrejo:[.056,.055,.020],hormiga:[.0045,.018,.006]};
+function ozywNogi(m,n){const N=NOGI[n];if(!N)return m;const k=m.clone(),byl=m.onBeforeCompile,[x,l,o]=N.map(q=>+q),A=l*(n==='hormiga'?.30:.24),f=q=>q.toFixed(5),bok=n==='cangrejo';
+  k.onBeforeCompile=(s,r)=>{s.vertexShader='attribute float aDr;\n'+s.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
+    {float b=smoothstep(${f(x)},${f(x+l*.55)},abs(position.x)),f=aDr/${f(A)}+position.z*${f(PI/o)}+step(0.,position.x)*3.14159;
+     ${bok?`transformed.x+=sin(f)*${f(A)}*b*step(position.y,.045);`:`transformed.z+=sin(f)*${f(A)}*b;`}transformed.y+=max(0.,cos(f))*${f(A*.55)}*b;
+     ${n==='hormiga'?`float zz=mod(position.z+aDr+.42,.84)-.42,kr=1.-smoothstep(.34,.42,abs(zz));transformed.z+=zz-position.z;transformed.x+=.05*sin(zz*7.)+.02*sin(zz*17.);transformed.y=mix(-.03,transformed.y,kr);`:''}
+     ${n==='oruga'?'transformed.y+=.012*max(0.,sin((position.z-aDr*2.)*52.))-.004;':''}}`);byl?.call(k,s,r)};
+  k.customProgramCacheKey=()=>'nogi-'+n+(byl||'');return k}
 /* zapisuje stworzenie w bieżącym układzie; c – jego wpis ze słowem (kropka idzie razem z nim) */
 export function mieszka(n,m,c,lezy){const M=tu().clone().multiply(m),p=new THREE.Vector3().setFromMatrixPosition(M);const q={n,M,x:p.x,y:p.y,z:p.z,c,lezy,f:abs(p.x*7.3+p.z*3.1)%6.283,widac:0};c.p=c.p.clone();c.gdy=()=>q.widac===klatka;LISTA.push(q)}
 const ILE=dotyk?18:32,NAGAT=dotyk?5:7,ZASIEG=dotyk?10:15;
-function pula(n){if(PULA[n])return PULA[n];const g=grupa(WZORY[n][3]),l=[];for(const m of g.children){const i=new THREE.InstancedMesh(m.geometry,m.material,NAGAT);i.frustumCulled=false;i.castShadow=false;i.receiveShadow=true;i.count=0;i.visible=false;scena.add(i);l.push(i)}return PULA[n]={l,ile:0}}
+function pula(n){if(PULA[n])return PULA[n];const g=grupa(WZORY[n][3]),l=[];const aD=new THREE.InstancedBufferAttribute(new Float32Array(NAGAT),1);aD.setUsage(THREE.DynamicDrawUsage);for(const m of g.children){m.geometry.setAttribute('aDr',aD);const i=new THREE.InstancedMesh(m.geometry,ozywNogi(m.material,n),NAGAT);i.frustumCulled=false;i.castShadow=false;i.receiveShadow=true;i.count=0;i.visible=false;scena.add(i);l.push(i)}return PULA[n]={l,ile:0,aD}}
 const h3=(a,b,c)=>{const s=sin(a*127.1+b*311.7+c*74.7)*43758.5453;return s-floor(s)};
 /* kto może wyjść w tym miejscu: rodzaj podłoża i pora dnia */
 const GAT={
@@ -38,23 +47,31 @@ export function stworzRobaczki({ja,wewn=()=>null}){
       const n=g.g[floor(h3(a,b,dz*1.3+9)*g.g.length)],[es,pl,r]=WZORY[n];OSOBY.set(k,{n,x,z,y:(g.na?g.na(x,z):y)+.004,k0:h3(a,b,4)*6.283,s:.85+h3(a,b,6)*.35,f:h3(a,b,7)*6.283,es,pl,r,nowy:0,M:null})}
     for(const [k] of OSOBY)if(!zos.has(k))OSOBY.delete(k)}
   function wybierz(){const l=[];for(const q of LISTA){const a=q.x-ja.x,b=q.z-ja.z;if(abs(a)>ZASIEG||abs(b)>ZASIEG||abs(q.y-ja.y)>7)continue;q.d=hypot(a,b);if(q.d<ZASIEG)l.push(q)}for(const q of OSOBY.values())if(q){q.d=hypot(q.x+(q.hx||0)-ja.x,q.z+(q.hz||0)-ja.z);l.push(q)}l.sort((a,b)=>a.d-b.d);const il={};bliskie=[];for(const q of l){if(bliskie.length>=ILE)break;if((il[q.n]=(il[q.n]||0)+1)>NAGAT)continue;bliskie.push(q)}}
+  /* marsz: wybiera kierunek, idzie, przystaje, skręca łukiem i wraca, gdy oddali się od swojego miejsca. Kto mieszka na pniu, murze albo meblu, chodzi tylko tam i z powrotem po wąskim pasku */
+  const zawin=a=>atan2(sin(a),cos(a));
+  function marsz(q,R,t,dt){const waski=q.c&&!q.lezy,zas=waski?min(R.r,.06):R.r;if(q.kr===undefined){q.wx=q.wz=0;q.kr=q.c?0:q.k0;q.nk=q.kr;q.v=0;q.dr=q.f*.1;q.st=0;q.idz=1}
+    const strach=R.plochy&&!q.c&&q.d<.75&&!q.boi;if(strach){q.boi=2.2;q.idz=1;q.st=1.4;q.nk=atan2(q.x+q.wx-ja.x,q.z+q.wz-ja.z)+(Math.random()-.5)*1.2}q.boi=max(0,(q.boi||0)-dt);
+    if((q.st-=dt)<=0){q.idz=q.idz&&Math.random()<.55?0:1;q.st=q.idz?1.2+Math.random()*4:.5+Math.random()*2.6;if(q.idz)q.nk=waski?(q.wz>0?PI:0):q.kr+(Math.random()-.5)*2.4}
+    const od=hypot(q.wx,q.wz);if(waski?abs(q.wz)>zas:od>zas&&!q.boi){q.nk=waski?(q.wz>0?PI:0):atan2(-q.wx,-q.wz)}
+    const cel=q.idz?R.v*(q.boi?2.4:1):0,sk=zawin(q.nk-q.kr),ob=R.v>.03?4:1.6;q.v+=(cel-q.v)*min(1,dt*6);if(q.idz)q.kr+=max(-ob*dt,min(ob*dt,sk));
+    const d=q.v*dt*(abs(sk)>1.4?.35:1);q.wx+=sin(q.kr)*d*(waski?.0:1);q.wz+=cos(q.kr)*d;q.dr+=d;return[q.wx,q.wz,q.kr+(R.s==='bokiem'?PI/2:0),0,1,0]}
   /* położenie w tej chwili: [bok, przód, obrót, w górę, rozciągnięcie, rozchylenie] */
-  function krok(q,t){const R=RUCH[q.n];if(!R||q.c&&!q.lezy&&CHODZI.test(R.s))return null;const f=q.f;switch(R.s){
-    case'idzie':case'bokiem':{const u=t*R.v/max(R.r,.05)+f+sin(t*.31+f)*.8+sin(t*.13+f*2)*1.1,x=sin(u)*R.r,z=sin(u*2)*R.r*.5,dx=cos(u),dz=cos(u*2),st=.31*cos(t*.31+f)*.8+.13*cos(t*.13+f*2)*1.1+R.v/max(R.r,.05);return[x,z,atan2(dx*(st<0?-1:1),dz*(st<0?-1:1))+(R.s==='bokiem'?PI/2:0),0,1,0]}
-    case'pelza':{const u=t*.9+f;return[sin(f)*R.r*sin(t*.05+f),cos(f)*R.r*sin(t*.05+f),q.k0??0,0,1+.13*sin(u),0]}
-    case'sunie':{const d=R.r*sin(t*R.v/R.r+f);return[sin(q.k0??0)*d,cos(q.k0??0)*d,q.k0??0,0,1+.05*sin(t*.7+f),0]}
-    case'sznur':{const d=(t*R.v+f)%.12;return[sin(q.k0??0)*d,cos(q.k0??0)*d,q.k0??0,0,1,0]}
+  function krok(q,t,dt){const R=RUCH[q.n];if(!R)return null;const f=q.f;switch(R.s){
+    case'idzie':case'bokiem':return marsz(q,R,t,dt);
+    case'pelza':case'sunie':{const r=marsz(q,R,t,dt);r[4]=1+(R.s==='pelza'?.13:.05)*sin(q.dr*(R.s==='pelza'?170:220)+t*.6);return r}
+    case'sznur':q.dr=(t*R.v+f)%.84;return[0,0,q.c?0:q.k0,0,1,0];
     case'skacze':{q.hx??=0;q.hz??=0;q.hk??=q.k0??0;if(!q.sk&&q.d<.95&&!q.c&&t>(q.odp||0)){const k=atan2(q.x+q.hx-ja.x,q.z+q.hz-ja.z)+sin(f*9+t)*.7;q.sk={t0:t,x:q.hx,z:q.hz,k,d:.7+.5*abs(sin(t*3+f))};q.hk=k}if(q.sk){const u=(t-q.sk.t0)/.42;if(u>=1){q.hx=q.sk.x+sin(q.sk.k)*q.sk.d;q.hz=q.sk.z+cos(q.sk.k)*q.sk.d;q.sk=null;q.odp=t+.8}else return[q.sk.x+sin(q.sk.k)*q.sk.d*u,q.sk.z+cos(q.sk.k)*q.sk.d*u,q.hk,.34*4*u*(1-u),1,0]}return[q.hx,q.hz,q.hk,0,1+.02*sin(t*5+f),0]}
-    case'macha':return[0,0,q.k0??0,0,1,abs(sin(t*1.3+f))*.55];
+    /* motyl co jakiś czas podrywa się, robi pętlę i siada w tym samym miejscu */
+    case'macha':{q.lo??=t+2+f;const u=(t-q.lo)/5;if(u>1)q.lo=t+7+Math.random()*12;if(u>0&&u<1){const w=sin(PI*u),a=u*2*PI;return[sin(a)*.42*w,(1-cos(a))*.30*w,(q.k0??0)+a,.34*w+sin(t*9)*.03*w,1,abs(sin(t*17))*.85]}return[0,0,q.k0??0,0,1,abs(sin(t*1.3+f))*.55]}
     case'wisi':return[sin(t*1.7+f)*.05,cos(t*1.1+f)*.05,(q.k0??0)+sin(t*.4+f)*.8,sin(t*2.3+f)*.03,1,0];
     default:return[0,0,q.k0??0,0,1+.03*sin(t*2.1+f),0]}}
   return{
     tyk(dt,t,dz,noc){nast-=dt;if(nast<=0){nast=.3;const k=dz+'|'+(noc?1:0);if(k!==bylo){bylo=k;OSOBY.clear()}zaludnij(dz,noc);wybierz()}klatka++;for(const n in PULA)PULA[n].ile=0;
-      for(const q of bliskie){const u=pula(q.n),r=krok(q,t);if(u.ile>=NAGAT)continue;q.widac=klatka;
+      for(const q of bliskie){const u=pula(q.n),r=krok(q,t,dt);if(u.ile>=NAGAT)continue;q.widac=klatka;u.aD.setX(u.ile,q.dr||0);
         if(q.c){if(r){_l.makeRotationFromEuler(_e.set(r[5]*0,r[2]-(q.k0??0),0,'YXZ')).setPosition(r[0],r[3],r[1]);_l.scale(_s.set(1-r[5]*.75,1,r[4]));_m.multiplyMatrices(q.M,_l);if(q.lezy&&(r[0]||r[1])){const x=_m.elements[12],z=_m.elements[14];_m.elements[13]=q.y+(ziemia(x,z)-ziemia(q.x,q.z))}q.c.p.set(_m.elements[12],_m.elements[13]+q.c.r*.4,_m.elements[14])}else _m.copy(q.M)}
         else{q.nowy=min(1,q.nowy+dt*2.5);const x=q.x+r[0],z=q.z+r[1],y=q.y+ziemia(x,z)-ziemia(q.x,q.z)+r[3],e=.16,nx=(ziemia(x+e,z)-ziemia(x-e,z))/(2*e),nz=(ziemia(x,z+e)-ziemia(x,z-e))/(2*e),c=cos(r[2]),s=sin(r[2]);_q.setFromEuler(_e.set(-(nz*c+nx*s),r[2],nx*c-nz*s,'YXZ'));q.px=x;q.py=y;q.pz=z;_m.compose(_p.set(x,y,z),_q,_s.set(q.s*q.nowy*(1-r[5]*.75),q.s*q.nowy,q.s*q.nowy*r[4]))}
         for(const m of u.l)m.setMatrixAt(u.ile,_m);u.ile++}
-      for(const n in PULA){const u=PULA[n];for(const m of u.l){m.count=u.ile;m.visible=u.ile>0;if(u.ile)m.instanceMatrix.needsUpdate=true}}},
+      for(const n in PULA){const u=PULA[n];for(const m of u.l){m.count=u.ile;m.visible=u.ile>0;if(u.ile)m.instanceMatrix.needsUpdate=true}if(u.ile)u.aD.needsUpdate=true}},
     /* do zdjęć: goście z trawy (stali mieszkańcy mają własne kropki) */
     kadr(PK){return bliskie.filter(q=>!q.c&&q.px!==undefined).map(q=>PK(q.es,q.pl,q.px,q.py+q.r*.4,q.pz,q.r,{drobne:1,dal:9}))},
     stan:()=>({stali:LISTA.length,goscie:[...OSOBY.values()].filter(Boolean).map(q=>q.n),widac:bliskie.length,wzorow:Object.keys(PULA).length})}}

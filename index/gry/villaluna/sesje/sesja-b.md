@@ -1,4 +1,4 @@
-PRACUJĘ, ostatni znak 11:23 UTC, następny krok: owady (nazwy na zdjęciach, chodzenie), potem podpowiedzi o narzędziach i niebo.
+PRACUJĘ, ostatni znak 11:35 UTC, następny krok: mówienie do ludzi bez klikania (`uszy.js`), potem podpowiedzi o narzędziach i niebo.
 
 Do scalenia: `ab994e75` (zatwierdzanie i powtarzanie zdania: `zdanko.js`; postacie bez emoji, mówią tylko o tym, co widziały, i pamiętają, co o sobie dopowiedziały: `pytania.js`; podwórko Zorra: `retrete.js`; zawiera `84d4fdbc` z main; `narzedzia/start.cjs` bez błędów. Nie sprawdzono: prawdziwy mikrofon, `retrete.js` na telefonie, nowe rzeczy we dwoje)
 
@@ -8,11 +8,10 @@ Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie s
 ## Teraz robię
 | Zadanie | Pliki | Miejsce na mapie | Stan |
 |---|---|---|---|
-| owady: nazwa na zdjęciu także bez przybliżenia, chodzą naprawdę | `robaczki.js`, `slowa.js` (`postaw`), w `gra.js` tylko `wKadrze` | – | robię |
 | narzędzia bez napisu, kto je ma; można o to zapytać mieszkańców | w `gra.js` oferty przy drzewie, skale, polu; `drwa.js`, `pytania.js`, `tematy.js` | – | zaraz potem |
 | niebo: faktura przypięta do nieba, nie do ekranu | `malarstwo.js`, `pedzel.js` | – | zaraz potem |
 | Zorro korzysta z wygódki i gotuje na prymusie (wygódka i poranne mycie już są) | `torre.js`, `retrete.js` | dzwonnica (−13,5; −17,5) i trawa za nią | potem |
-| postacie słuchają cały czas, głośność i krzyk | nowy plik `uszy.js`; w `gra.js` podłączenie (nie `zagadaj`: tam teraz sesja A) | – | potem |
+| postacie słuchają cały czas, głośność i krzyk | nowy plik `uszy.js`; w `gra.js` podłączenie (nie `zagadaj`: tam teraz sesja A) | – | robię (OP prosi o to teraz) |
 
 
 ## Zadania
@@ -74,6 +73,13 @@ Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie s
 | mieszkańcy czasem rano kąpią się w jeziorze | czeka |
 | głazy narzutowe w dolinie rzeki | gotowe na tej gałęzi (`eratyki.js`) |
 | ptaki latają i śpiewają o swoich porach | czeka; `ptaki.js` jest Twój, patrz P-B2 |
+| owady chodzą (nogi, przystanki, skręty) i mają nazwy na zwykłym zdjęciu | gotowe na tej gałęzi (`robaczki.js`: `marsz`, `ozywNogi`; `gra.js`: `wKadrze`) |
+| daleki krajobraz bardzo uproszczony | najpierw podgląd do zgody OP, bez tego nic nie włączam |
+| młyn: widać mieloną mąkę | czeka; `molino.js` jest Twój, zmienię tylko mechanizm i dam znać |
+| dłuższa doba i noc | czeka (`zegar` w `gra.js`, `GODZ` w `statki.js`) |
+| wieża Zorra: wejście po drabinie na górę, lampa z prawdziwym źródłem światła | czeka |
+| mieszkańcy myją naczynia | później |
+| woda ze szczelin w ścianach kanionu | czeka |
 | mały cmentarz przy wsi (nowy plik `cementerio.js`) | czeka |
 | jaskinia: kapie ze stalaktytów, mokro, kałuże | czeka, razem z jeziorem i jaskinią |
 | wodospad połączony z rzeką; skok z niego do jeziorka bez uderzenia o cokolwiek | czeka |

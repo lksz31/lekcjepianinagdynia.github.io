@@ -412,7 +412,7 @@ function widoczny(c,G,x,y,o,skY,wn){
 function wKadrze(G){
   const wn=wewn(),k=G?G.oko:kam.position,po=powiekszenie(),l=[],poz=[],byly=new Set(),sk=Math.min(innerWidth/ODBITKA[0],innerHeight/ODBITKA[1]),skY=.5/Math.tan(kam.fov*Math.PI/360),odst=innerWidth<innerHeight?58:40,fw=G?G.przod:kam.getWorldDirection(_fw);
   const rzecz=c=>{if(c.wn?c.wn!==wn:wn&&!c.duzy&&!c.zyje&&!c.niebo)return;const p0=c.p,dx=p0.x-k.x,dy=p0.y-k.y,dz=p0.z-k.z,prz=dx*fw.x+dy*fw.y+dz*fw.z;if(prz<-c.r)return;const o=Math.sqrt(dx*dx+dy*dy+dz*dz);if(!c.duzy&&!c.niebo&&o>(c.dal||90))return;
-    const roz=c.r/o*po;if(roz<(c.drobne?.040:.026)||c.drobne&&po<1.5||roz>1.9&&!c.duzy&&!c.niebo||c.gdy&&!c.gdy())return;
+    const roz=c.r/o*po;if(roz<(c.drobne?.030:.026)||roz>1.9&&!c.duzy&&!c.niebo||c.gdy&&!c.gdy())return;
     // czynność ma zapasowe miejsca na postaci, gdy łapy z rzeczą akurat coś zasłania
     let px,py,jest=0;for(const p of c.alt?[p0,...c.alt]:[p0]){_v.copy(p);G?_v.applyMatrix4(G.mac):_v.project(kam);if(_v.z>1||Math.abs(_v.y)>1.2||Math.abs(_v.x)>1.2)continue;px=_v.x;py=_v.y;
      if(G){const q=widoczny(p===p0?c:{...c,p},G,px,py,o,skY,wn);if(!q)continue;px=q[0]*2-1;py=q[1]*2-1}else if(!c.duzy&&!c.niebo&&zasloniety(p,c))continue;jest=1;break}if(!jest)return;
