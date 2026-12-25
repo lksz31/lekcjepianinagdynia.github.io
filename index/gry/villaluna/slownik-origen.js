@@ -1452,6 +1452,7 @@ la costumbre|zwyczaj, przyzwyczajenie|łac. consuetudo; ang. „custom”
 la jefa|szefowa|od jefe „szef”, z franc. chef
 la pescadora|rybaczka|od pescar „łowić ryby”, łac. piscari
 el tomillo|tymianek|łac. thymum
+el hilo de agua|strużka wody|dosłownie „nitka wody”; hilo z łac. filum
 el arbolito|drzewko|zdrobnienie od árbol „drzewo”, łac. arbor
 el hoyo|dół, dołek|łac. fovea „dół”
 enterar|powiadamiać; enterarse: dowiadywać się|od entero „cały”
