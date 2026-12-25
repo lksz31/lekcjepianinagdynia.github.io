@@ -14,6 +14,16 @@ Do osoby prowadzącej pisz po polsku, w formach neutralnych. Krótko mów, co ro
 - Przy wydaniu podnieś numer `gra.js?v=…` w `index.html`. Przy konflikcie weź większy numer i dodaj jeden.
 - Czy wolno Ci scalać bez pytania, ustal z osobą prowadzącą. Zgoda dana jednej sesji nie przechodzi na drugą.
 - Nagrania w `glosy/` robi tylko sesja A. Sesja B zostawia nowe kwestie bez nagrań i wypisuje je w opisie zmian.
+- **Przekazywanie zadań.** Każda sesja prowadzi na własnej gałęzi plik ze stanem pracy: `sesje/sesja-a.md` albo `sesje/sesja-b.md`.
+  Cudzy tylko się czyta: `git fetch`, potem `git show origin/<gałąź>:index/gry/villaluna/sesje/sesja-a.md`.
+  - Osoba prowadząca rozmawia głównie z sesją A, więc to sesja A wpisuje u siebie zadania dla sesji B („Zadania dla sesji B”).
+  - Zanim skończy się limit, sesja zapisuje i wypycha, co ma (także niedokończone), wpisuje w stanie „limit się kończy”, godzinę
+    powrotu i zadania do przejęcia, i mówi o tym osobie prowadzącej.
+  - **Najpierw własne zadania.** Cudze bierze się dopiero po skończeniu swoich i tylko, jeśli limit na to pozwala. Także wtedy,
+    gdy druga sesja ma limit, ale skończyły jej się zadania, można oddać jej część swoich.
+  - Kto bierze zadanie, najpierw wpisuje je u siebie jako wzięte i wypycha, dopiero potem zaczyna. Po powrocie druga sesja sprawdza
+    tę listę, żeby nikt nie robił tego samego dwa razy.
+  - Nowych zadań szuka się po skończeniu swoich, nie co jakiś czas. Pliki są publiczne: nic o fabule.
 
 | Sesja A (dotychczasowa) | Sesja B (nowa) |
 |---|---|
