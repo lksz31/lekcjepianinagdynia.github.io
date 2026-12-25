@@ -3,7 +3,7 @@
    Tutaj siatka leży na samej powierzchni: na ścianie, dachu albo ziemi. Głębia obrazu mówi, jaki punkt świata jest pod pikselem,
    a pochylenie wybiera płaszczyznę. Rozmiar pociągnięć na ekranie zostaje podobny: siatki różnią się dwukrotnie i przenikają się
    płynnie, gdy ktoś podchodzi bliżej. Pociągnięcie nigdy nie wychodzi poza swoją powierzchnię, więc krawędzie stoją. */
-const KOD=`uniform sampler2D tG;uniform mat4 uOd,uSwi,uPr;uniform vec3 uOko;uniform float uFoc;
+const KOD=`uniform sampler2D tG;uniform mat4 uOd,uSwi,uPr;uniform vec3 uOko;uniform float uFoc,uNbR;uniform sampler2D tNb;
   vec3 widok(vec2 u){vec4 p=uOd*vec4(vec3(u,textureLod(tG,u,0.).r)*2.-1.,1.);return p.xyz/p.w;}
   float gleb(vec2 u){vec4 p=uOd*vec4(vec3(u,textureLod(tG,u,0.).r)*2.-1.,1.);return -p.z/p.w;}
   vec2 naEkran(vec3 P){vec4 q=uPr*vec4(P,1.);return q.xy/q.w*.5+.5;}
@@ -46,16 +46,16 @@ const KOD=`uniform sampler2D tG;uniform mat4 uOd,uSwi,uPr;uniform vec3 uOko;unif
   /* Niebo: pociągnięcia leżą na kuli, każde ma swoje miejsce na niebie i zostaje tam, gdy ktoś się rozgląda albo idzie.
      Siatka to pasy wysokości podzielone na kratki tej samej wielkości, więc nigdzie się nie ściska i nie ma szwu.
      C: wielkość kratki w radianach, wi: ile z tej warstwy widać, od: jaka część pociągnięć w niej wypada */
-  void naNiebie(inout vec4 c,vec3 w,float C,float z,float wi,float od){if(wi<.02)return;float el=asin(clamp(w.y,-1.,1.)),az=atan(w.x,w.z),b0=floor(el/C),lod=log2(max(1.,C*uFoc*.30));
+  void naNiebie(inout vec4 c,vec3 w,float C,float z,float wi,float od){if(wi<.02)return;float el=asin(clamp(w.y,-1.,1.)),az=atan(w.x,w.z),b0=floor(el/C),lodN=log2(max(1.,C*uNbR/3.1415927*.5));
     for(int j=-1;j<=1;j++){float b=b0+float(j),ce=(b+.5)*C;if(abs(ce)>1.5707)continue;float n=max(3.,floor(6.2831853*cos(ce)/C+.5)),cw=6.2831853/n,a0=floor(az/cw);int M=n<9.?4:1;
       for(int i=-M;i<=M;i++){float ia=a0+float(i);if(M>1&&abs(float(i))>n*.5)continue;vec4 r=h4(vec2(mod(ia+n*2.,n),b)+z),n4=h4(vec2(b,mod(ia+n*2.,n))+z*1.7+9.);if(r.w<od)continue;
         float wg=smoothstep(0.,.35,wi*1.35-r.y*.999);if(wg<.02)continue;
         float A=(ia+.5+(r.x-.5)*.5)*cw,E=ce+(n4.x-.5)*.5*C,sA=sin(A),cA=cos(A),sE=sin(E),cE=cos(E);vec3 S=vec3(sA*cE,sE,cA*cE),D=w-S;vec2 d=vec2(dot(D,vec3(-cA,0.,sA)),dot(D,vec3(-sA*sE,cE,-cA*sE)))/C;if(dot(d,d)>1.36||dot(S,w)<0.)continue;
         vec4 wr=wiryK(S);float th=atan(wr.y,wr.x)+(r.w-.5)*.20;vec2 t=vec2(cos(th),sin(th));float u=dot(d,t)/1.16,v=dot(d,vec2(-t.y,t.x))/(.43+r.y*.13);if(abs(u)>1.||abs(v)>1.)continue;
         float pl=sz(vec2(v*1.6+r.x*91.,u*1.3+r.y*37.)),a=smoothstep(1.,.79,length(vec2(u*.98,v))+(pl-.5)*.26)*wg*(od>0.?.92:1.);if(a<.01)continue;
-        /* kolor bierze się ze środka pociągnięcia; gdy zasłania go dach albo drzewo – z miejsca, w którym je widać */
-        vec2 uv=naEkran(uOko+S*900.);vec4 k=textureLod(tO,clamp(uv,0.,1.),lod);if(k.a>.04||abs(uv.x-.5)>.5||abs(uv.y-.5)>.5)k=textureLod(tO,vUv,1.);if(k.a>.04)k=textureLod(tO,vUv,0.);
-        vec3 b3=kolorNieba(k.rgb,wr,vec4(r.x,n4.yzw))+(vec3(r.x,r.y,r.w)-.5)*.010;c=vec4(mix(c.rgb,b3,a),mix(c.a,.42+r.w*.16+pl*.10,a));}}}
+        /* kolor bierze się z mapy całego nieba, ze środka pociągnięcia */
+        vec3 k=textureLod(tNb,vec2(atan(S.x,S.z)/6.2831853+.5,E/3.1415927+.5),lodN).rgb;
+        vec3 b3=kolorNieba(k,wr,vec4(r.x,n4.yzw))+(vec3(r.x,r.y,r.w)-.5)*.010;c=vec4(mix(c.rgb,b3,a),mix(c.a,.42+r.w*.16+pl*.10,a));}}}
   /* przy zbliżeniu aparatu i lunety duże pociągnięcia przechodzą w dwa razy mniejsze */
   void niebo(inout vec4 c){vec2 e=vUv*2.-1.;vec3 w=normalize(uKz+uKx*e.x+uKy*e.y);float F=uR.y*.5/.70021,C=30.*uSk/F,t=log2(uFoc/F),l=floor(t),f=smoothstep(.25,.75,t-l);
     if(f<.99){float q=C*exp2(-l);naNiebie(c,w,q,3.+l*17.,1.,0.);naNiebie(c,w,q*.47,71.+l*17.,1.,.36);}
