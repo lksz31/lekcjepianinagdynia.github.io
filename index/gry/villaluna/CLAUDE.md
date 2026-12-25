@@ -7,34 +7,41 @@ Szczegóły zagadki i zakończenia **nie** są tu opisane: dostaniesz je od osob
 Do osoby prowadzącej pisz po polsku, w formach neutralnych. Krótko mów, co robisz; mów wprost, czego nie sprawdzasz.
 
 ## Dwie sesje naraz
-- Każda sesja ma **własną gałąź** (`claude/<temat>`) i **własne zadania** (tabela niżej). Nie wypychaj nic na cudzą gałąź.
-- Przed pracą i przed prośbą o scalenie: `git fetch origin main && git merge origin/main`. Małe zmiany, częste scalanie.
-- Nowe rzeczy pisz w **nowym pliku** (`statki.js`, `drwa.js` …), a w `gra.js` dodaj tylko import, utworzenie i wywołanie.
-  `gra.js` ma bardzo długie wiersze, więc dwie osoby zmieniające ten sam wiersz zawsze mają konflikt.
-- Przy wydaniu podnieś numer `gra.js?v=…` w `index.html`. Przy konflikcie weź większy numer i dodaj jeden.
-- Czy wolno Ci scalać bez pytania, ustal z osobą prowadzącą. Zgoda dana jednej sesji nie przechodzi na drugą.
-- Nagrania w `glosy/` robi tylko sesja A. Sesja B zostawia nowe kwestie bez nagrań i wypisuje je w opisie zmian.
-- **Przekazywanie zadań.** Każda sesja prowadzi na własnej gałęzi plik ze stanem pracy: `sesje/sesja-a.md` albo `sesje/sesja-b.md`.
-  Cudzy tylko się czyta: `git fetch`, potem `git show origin/<gałąź>:index/gry/villaluna/sesje/sesja-a.md`.
-  - Osoba prowadząca rozmawia głównie z sesją A, więc to sesja A wpisuje u siebie zadania dla sesji B („Zadania dla sesji B”).
-  - Zanim skończy się limit, sesja zapisuje i wypycha, co ma (także niedokończone), wpisuje w stanie „limit się kończy”, godzinę
-    powrotu i zadania do przejęcia, i mówi o tym osobie prowadzącej.
-  - Tak samo mówi osobie prowadzącej i wpisuje w stanie „zadania skończone, limit jest”, gdy skończy swoje, a może jeszcze pracować.
-  - **Najpierw własne zadania.** Cudze bierze się dopiero po skończeniu swoich i tylko, jeśli limit na to pozwala. Także wtedy,
-    gdy druga sesja ma limit, ale skończyły jej się zadania, można oddać jej część swoich.
-  - Kto bierze zadanie, najpierw wpisuje je u siebie jako wzięte i wypycha, dopiero potem zaczyna. Po powrocie druga sesja sprawdza
-    tę listę, żeby nikt nie robił tego samego dwa razy.
-  - Nowych zadań szuka się po skończeniu swoich, nie co jakiś czas. Pliki są publiczne: nic o fabule.
+Zasady ułożyła rada modeli na prośbę osoby prowadzącej (OP). Sesje nie widzą swoich rozmów, łączy je tylko repozytorium.
 
-| Sesja A (dotychczasowa) | Sesja B (nowa) |
-|---|---|
-| rozmowy bez gotowych odpowiedzi, dymki z tematami | statki przypływają z ładunkiem, towar jedzie wozem do wsi |
-| rzeka z łachami, łóżka u cioci, rodzina z młyna | drzewo: ścięcie, pocięcie na kawałki, załadunek na wóz, przywóz |
-| głosy wszystkich postaci, szept | wejście do latarni i na jej górę (najpierw propozycja, czy pasuje do fabuły) |
-| questy (także te z podglądaniem) | wyrażenia z kilku słów: tłumaczenie całości i każdego słowa osobno |
-| film na początku i menu główne (na sam koniec) | więcej słów na zdjęciach; sny z powtórką słów |
+**Pliki.** Każda sesja ma własną gałąź i własny plik stanu: `sesje/sesja-a.md`, `sesje/sesja-b.md`. Cudzy plik tylko się czyta:
+`git fetch origin <gałąź>`, potem `git show FETCH_HEAD:index/gry/villaluna/sesje/sesja-a.md`. Kiedy: na początku pracy, po streszczeniu
+rozmowy, po skończonym zadaniu i przed scaleniem. Nie trzeba zaglądać co jakiś czas. Pliki są publiczne: nic o fabule ani o osobach.
 
-Kto kończy swoje, pyta osobę prowadzącą, co dalej. Ilustracje do książek są wstrzymane.
+**Zadania**
+- OP rozmawia głównie z sesją A, więc to A wpisuje zadania dla B (numer `Z-A1`, wzór na końcu `sesje/sesja-a.md`).
+  Życzenie, które OP powie sesji B, B od razu zapisuje u siebie w „Od OP”.
+- Zadanie ma jedną sesję. Kto bierze cudze, najpierw wpisuje u siebie „wzięte” i wypycha, dopiero potem zaczyna. Przy dwóch wpisach
+  liczy się wcześniejszy commit. Nie bierze się zadań „w trakcie”.
+- **Najpierw własne zadania**, cudze dopiero po nich i tylko, gdy limit pozwala.
+- Pytanie do drugiej sesji: `P-B1: … | do czasu odpowiedzi robię: …`; odpowiedź w pliku drugiej: `O-B1: …`. Pytanie nie zatrzymuje pracy,
+  chyba że chodzi o fabułę, zgodę OP albo coś trudnego do cofnięcia.
+
+**Limit.** Pierwsza linia pliku stanu i jedno zdanie do OP:
+- `KOŃCZĘ LIMIT, wracam ok. GG:MM UTC, do wzięcia: …` – przedtem wypchnij wszystko, także niedokończone, z opisem, czego brakuje;
+- `MAM LIMIT, BRAK ZADAŃ` – proś drugą sesję o zadania, a druga oddaje część swoich czekających;
+- `PRACUJĘ, ostatni znak GG:MM UTC, następny krok: …` – wypychaj po każdym sensownym kroku, bo limit może skończyć się nagle. Jeśli druga
+  sesja milczy ponad 2 godziny, wolno wziąć tylko jej zadania „czeka”. Po powrocie najpierw czyta się listę „wzięte”.
+
+**Scalanie**
+- Do `main` scala tylko sesja A. Sesja B po każdej skończonej i sprawdzonej rzeczy wpisuje na górze swojego pliku `Do scalenia: <SHA>`.
+  A bierze wskazany commit, a nie czubek gałęzi, uruchamia test startowy i dopiero wtedy wydaje.
+- Niedokończona rzecz nie może być widoczna w grze: nie podpinaj jej w `gra.js` albo trzymaj w commicie po tym do scalenia.
+- Po wydaniu druga sesja przed następną zmianą robi `git fetch origin main && git merge FETCH_HEAD`.
+- Nowa logika idzie do **nowego pliku**, w `gra.js` tylko import, utworzenie i wywołanie, bez porządkowania cudzych wierszy.
+  Zanim ruszysz cudzy moduł, wpisz u siebie „ruszam X.js: po co”. Zmieniasz eksport albo parametry: popraw wszystkie użycia (`grep`).
+- W `tematy.js` i `slownik-origen.js` przy konflikcie zachowaj obie strony. Numer `gra.js?v=` podnosi tylko A przy wydaniu.
+- Przed `Do scalenia` i przed wydaniem: `node index/gry/villaluna/narzedzia/start.cjs` bez błędów, a przy zmianie wyglądu zrzut
+  z komputera i z telefonu.
+
+**Nagrania** w `glosy/` robi tylko A. B dopisuje nowe kwestie do `sesje/nagrania-b.txt` (`N001|postać|zdanie dokładnie jak w kodzie|plik`),
+a A odpisuje u siebie, które są nagrane. Kolejność głosów w `lektor.js`: nagranie całości albo zdań → głos na żywo → zapas pojedynczych
+słów → głos urządzenia → sam napis.
 
 ## Zasady gry (decyzje osoby prowadzącej)
 - W grze wszystko jest **po hiszpańsku**; polski jest tylko na ekranie startowym i w tłumaczeniach. Każde słowo można kliknąć:
