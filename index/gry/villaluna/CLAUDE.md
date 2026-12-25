@@ -22,6 +22,14 @@ rozmowy, po skończonym zadaniu i przed scaleniem. Nie trzeba zaglądać co jaki
 - Pytanie do drugiej sesji: `P-B1: … | do czasu odpowiedzi robię: …`; odpowiedź w pliku drugiej: `O-B1: …`. Pytanie nie zatrzymuje pracy,
   chyba że chodzi o fabułę, zgodę OP albo coś trudnego do cofnięcia.
 
+**Powiadomienia (życzenie OP).** Zanim zaczniesz nowe zadanie: pobierz plik drugiej sesji i przeczytaj jej „Teraz robię”, dopisz swoje
+zadanie do własnej tabelki „Teraz robię” (zadanie | pliki | miejsce na mapie | stan) i wypchnij. Dopiero potem zaczynaj. Gdy pliki albo
+miejsce się pokrywają, pierwszeństwo ma wcześniejszy wpis, a druga sesja bierze coś innego albo pyta (`P-A1`, `P-B1`).
+
+**Czekanie na OP (życzenie OP, obie sesje).** Gdy zadanie stoi, bo czeka na odpowiedź OP, i mija 10 minut, zawieś je i zacznij następne.
+W „Teraz robię” wpisz przy nim `zawieszone, czeka na OP: <pytanie>`. Wróć do niego, gdy odpowiedź przyjdzie. Pytania zadawaj tak, żeby
+nie zatrzymywały pracy: w zwykłej wiadomości, z propozycją, na którą wystarczy krótka odpowiedź.
+
 **Limit.** Pierwsza linia pliku stanu i jedno zdanie do OP:
 - `KOŃCZĘ LIMIT, wracam ok. GG:MM UTC, do wzięcia: …` – przedtem wypchnij wszystko, także niedokończone, z opisem, czego brakuje;
 - `MAM LIMIT, BRAK ZADAŃ` – proś drugą sesję o zadania, a druga oddaje część swoich czekających;

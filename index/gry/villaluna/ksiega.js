@@ -1,8 +1,10 @@
-/* Książka w łapach: okładka, rozkładówka i kartka, która naprawdę się wygina przy przekładaniu. Na szerokim ekranie po lewej jest
-   ilustracja, a po prawej druk; na telefonie jedna strona naraz, z ilustracją u góry. Tekst jest zwykłą sekcją HTML (czytniki ekranu,
-   klawiatura), a na papier przenosi go Karta, więc każde słowo można sprawdzić. */
-import {THREE,rng} from './silnik.js';
-import {Karta,STYLE} from './papier.js';
+/* Książka w łapach: okładka, rozkładówka i kartka, która naprawdę się wygina przy przekładaniu. Na szerokim ekranie druk jest
+   po obu stronach, a pierwsza rozkładówka ma po lewej pusto i po prawej sam tytuł; książka z rycinami ma je po lewej. Na telefonie
+   jedna strona naraz. Tekst jest zwykłą sekcją HTML (czytniki ekranu,
+   klawiatura), a na papier przenosi go Karta, więc każde słowo można sprawdzić.
+   Kartkę trzyma się palcem albo myszką: idzie za ręką, a puszczona po lewej stronie książki przewraca się na lewo, po prawej wraca. */
+import {THREE,V,rng} from './silnik.js';
+import {Karta,STYLE,olowek} from './papier.js';
 import {Pismo} from './pismo.js';
 const {PI,sin,cos,min,max,abs,round}=Math,kl=(x,a=0,b=1)=>min(b,max(a,x)),gl=(a,b,x)=>{x=kl((x-a)/(b-a));return x*x*(3-2*x)};
 export const DRUK_KS='Alegreya,Georgia,"Noto Serif",serif';
@@ -31,89 +33,120 @@ const RZECZ={
  11(g){g.save();g.rotate(.2);g.fillStyle='#e9dfc6';g.beginPath();for(const [x,y] of [[-92,-58],[-20,-82],[70,-70],[96,-10],[74,62],[-14,80],[-88,52]])g.lineTo(x,y);g.fill();g.strokeStyle='rgba(120,90,50,.4)';g.lineWidth=2;for(const [a,b,c,d] of [[-80,-46,-22,-14],[66,-60,22,-18],[70,52,20,22],[-76,44,-24,18]]){g.beginPath();g.moveTo(a,b);g.lineTo(c,d);g.stroke()}g.restore();const o=g.createRadialGradient(-10,-12,3,0,0,42);o.addColorStop(0,'#f0dc9a');o.addColorStop(.7,'#c49a4a');o.addColorStop(1,'#8a6a2a');g.fillStyle=o;g.beginPath();g.arc(0,0,40,0,7);g.fill();g.strokeStyle='#7a5a22';g.lineWidth=2.5;g.beginPath();g.arc(0,0,33,0,7);g.stroke();g.beginPath();g.moveTo(-12,10);g.quadraticCurveTo(-14,-18,8,-16);g.quadraticCurveTo(14,-2,2,2);g.stroke()},
  14(g){g.rotate(-.06);g.fillStyle='#e6d8b0';g.beginPath();g.moveTo(-104,-70);g.lineTo(98,-78);for(const [x,y] of [[84,-30],[92,-4],[62,16],[70,44],[26,52],[8,74],[-36,64],[-58,80],[-104,70]])g.lineTo(x,y);g.fill();g.strokeStyle='#6f98ae';g.lineWidth=3;for(let j=0;j<4;j++){g.beginPath();for(let i=0;i<=24;i++){const x=-92+i*6.4,y=-46+j*24+Math.sin(i*.9+j*1.4)*4;i?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()}g.strokeStyle='#b8301c';g.lineWidth=8;g.lineCap='round';g.beginPath();g.moveTo(-26,-22);g.lineTo(6,12);g.moveTo(8,-24);g.lineTo(-28,14);g.stroke()}};
 
-export function stworzKsiege({gUI,$,el,gzik,DZ,Lektor,slowko,pionowo,spokojnie,poznaj,przeklad,obrazek}){
-  const pion=pionowo,PW=pion?760:900,PH=pion?1390:1240,sek=$('ksiega'),G=new THREE.Group(),K=new Karta(sek,'ksiazka',PW,PH,{minH:PH,mg:pion?62:92,ks:pion?46:52,sk:pion?1.12:1.22});gUI.add(G);G.visible=false;
+export function stworzKsiege({gUI,$,el,gzik,DZ,Lektor,slowko,pionowo,spokojnie,poznaj,przeklad,obrazek,zRycinami}){
+  const pion=pionowo,PW=pion?760:900,PH=pion?1390:1240,sek=$('ksiega'),G=new THREE.Group(),stro=()=>{const d=el('div');sek.append(d);return new Karta(d,'ksiazka',PW,PH,{minH:PH,mg:pion?62:92,ks:pion?46:52,sk:pion?1.12:1.22})},KL=stro(),K=stro();gUI.add(G);G.visible=false;/* KL – strona lewa, K – prawa */
   const tx=c=>{const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.generateMipmaps=false;t.minFilter=THREE.LinearFilter;return t},mt=(map,o={})=>new THREE.MeshBasicMaterial({map,transparent:true,depthTest:false,depthWrite:false,fog:false,...o});
   const plaska=(map,rz)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(1,1).translate(.5,0,0),mt(map));m.renderOrder=rz;m.frustumCulled=false;G.add(m);return m};
-  // deski oprawy, lewa strona, prawa strona (Karta) i kartka w ruchu
-  const cL=canv(PW,PH),cF=canv(PW,PH),cB=canv(PW,PH),tL=tx(cL),tF=tx(cF),tB=tx(cB),cP=canv(PW,PH),tP=tx(cP),deP=plaska(null,20),deL=plaska(null,20),lewa=plaska(tL,21),pod=plaska(tP,23);pod.visible=false;K.m.geometry=new THREE.PlaneGeometry(1,1).translate(.5,0,0);K.m.renderOrder=22;G.add(K.m);
-  const N=26,lis=(map,strona,rz)=>{const g=new THREE.PlaneGeometry(1,1,N,1);g.setAttribute('color',new THREE.BufferAttribute(new Float32Array((N+1)*2*3).fill(1),3));if(strona===THREE.BackSide){const u=g.attributes.uv;for(let i=0;i<u.count;i++)u.setX(i,1-u.getX(i))}const m=new THREE.Mesh(g,mt(map,{side:strona,vertexColors:true}));m.renderOrder=rz;m.frustumCulled=false;m.visible=false;G.add(m);return m},lF=lis(tF,THREE.FrontSide,24),lB=lis(tB,THREE.BackSide,25);
+  // deski oprawy, lewa strona, którą kartka dopiero przykrywa, prawa strona spod kartki wracającej i kartka w ruchu
+  const cL=canv(PW,PH),cF=canv(PW,PH),cB=canv(PW,PH),tL=tx(cL),tF=tx(cF),tB=tx(cB),cP=canv(PW,PH),tP=tx(cP),deP=plaska(null,20),deL=plaska(null,20),lewa=plaska(tL,21),pod=plaska(tP,23);pod.visible=false;for(const [q,rz] of [[KL,21],[K,22]]){q.m.geometry=new THREE.PlaneGeometry(1,1).translate(.5,0,0);q.m.renderOrder=rz;G.add(q.m)}
+  const N=26,WI=8,lis=(map,strona,rz)=>{const g=new THREE.PlaneGeometry(1,1,N,WI);g.setAttribute('color',new THREE.BufferAttribute(new Float32Array((N+1)*(WI+1)*3).fill(1),3));if(strona===THREE.BackSide){const u=g.attributes.uv;for(let i=0;i<u.count;i++)u.setX(i,1-u.getX(i))}const m=new THREE.Mesh(g,mt(map,{side:strona,vertexColors:true}));m.renderOrder=rz;m.frustumCulled=false;m.visible=false;G.add(m);return m},lF=lis(tF,THREE.FrontSide,24),lB=lis(tB,THREE.BackSide,25);
   const cien=plaska(tx((()=>{const c=canv(64,4),g=c.getContext('2d'),a=g.createLinearGradient(0,0,64,0);a.addColorStop(0,'rgba(20,10,0,.55)');a.addColorStop(1,'rgba(20,10,0,0)');g.fillStyle=a;g.fillRect(0,0,64,4);return c})()),23);cien.visible=false;
-  let S=null,papP=null,papL=null,opr=null,ruch=null,kolej=[],od=0,otwarta=0,dop=null,spl=null,szer=1,wys=1,cienX=1;const oprK=new Map();
-  /* kartka wygięta: brzeg wyprzedza to, co przy grzbiecie; p od 0 (leży po prawej) do 1 (leży po lewej) */
-  function wygnij(p){const x=[0],z=[0],a=[];const n=.55;for(let i=0;i<N;i++){const s=(i+.5)/N,u=kl(p*(1+n)-n*(1-s)),k=PI*(u*u*(3-2*u));a.push(k);x.push(x[i]+cos(k)/N);z.push(z[i]+sin(k)/N)}
-    for(const m of [lF,lB]){const P=m.geometry.attributes.position,C=m.geometry.attributes.color;for(let i=0;i<=N;i++){const k=a[min(i,N-1)],j=.70+.30*abs(cos(k)),w=m===lB?j*(.93+.07*p):j;for(const r of [0,1]){const q=r*(N+1)+i;P.setXYZ(q,x[i],.5-r,z[i]*.42);C.setXYZ(q,w,w,w)}}P.needsUpdate=C.needsUpdate=true}
-    cien.visible=p>.02&&p<.98;const kon=x[N];cienX=(kon<0?-1:1)*(.10+.34*sin(p*PI));cien.position.x=max(-1,min(1,kon))*szer;cien.material.opacity=.75*sin(p*PI);cien.material.side=THREE.DoubleSide}
+  let S=null,papP=null,papL=null,opr=null,ruch=null,reka=null,od=0,otwarta=0,dop=null,szer=1,wys=1,cienX=1;const oprK=new Map();
+  /* kartka wygięta: brzeg wyprzedza to, co przy grzbiecie; p od 0 (leży po prawej) do 1 (leży po lewej). sk: skręt – róg, za który
+     ktoś trzyma, idzie pierwszy (−1 dolny, 1 górny) */
+  const _x=new Float32Array(N+1),_z=new Float32Array(N+1),_a=new Float32Array(N+1),luk=p=>{const n=.55;_x[0]=_z[0]=0;for(let i=0;i<N;i++){const s=(i+.5)/N,u=kl(p*(1+n)-n*(1-s)),k=PI*(u*u*(3-2*u));_a[i]=k;_x[i+1]=_x[i]+cos(k)/N;_z[i+1]=_z[i]+sin(k)/N}_a[N]=_a[N-1];return _x[N]};
+  function wygnij(p,sk=0){let kon=0;for(let r=0;r<=WI;r++){const y=1-2*r/WI,q=kl(p+.13*sk*y*sin(p*PI)),e=luk(q);if(r===WI>>1)kon=e;for(const m of [lF,lB]){const P=m.geometry.attributes.position,C=m.geometry.attributes.color;for(let i=0;i<=N;i++){const j=.70+.30*abs(cos(_a[i])),w=m===lB?j*(.93+.07*q):j,o=r*(N+1)+i;P.setXYZ(o,_x[i],y/2,_z[i]*.42);C.setXYZ(o,w,w,w)}}}
+    for(const m of [lF,lB])m.geometry.attributes.position.needsUpdate=m.geometry.attributes.color.needsUpdate=true;
+    /* cień pada tylko na leżące strony, nigdy poza książkę */const cs=min(.10+.34*sin(p*PI),1-abs(kon));cien.visible=p>.02&&p<.98&&cs>.01&&(kon>=0||!!ruch&&!!S.u[ruch.kier>0?ruch.z:ruch.na].l);cienX=(kon<0?-1:1)*cs;cien.position.x=kon*szer;cien.material.opacity=.75*sin(p*PI);cien.material.side=THREE.DoubleSide}
+  /* jak bardzo przełożona jest kartka, której brzeg jest w danym miejscu (1 – prawy brzeg, 0 – grzbiet, −1 – lewy brzeg) */
+  const BRZEG=Array.from({length:81},(_,i)=>luk(i/80)),zBrzegu=e=>{for(let i=1;i<=80;i++)if(BRZEG[i]<=e){const a=BRZEG[i-1],b=BRZEG[i];return(i-1+kl((a-e)/(a-b||1)))/80}return 1};
   const kopia=(z,d,t)=>{const g=d.getContext('2d');g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.clearRect(0,0,PW,PH);if(z)g.drawImage(z,0,0,PW,PH);t.needsUpdate=true};
-  /* lewa strona: ilustracja z nierównym, malowanym brzegiem */
-  function rysujLewa(c,t,s){const g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.drawImage(papL,0,0);if(s>0){const o=obrazek(S.nr,s,()=>{/* obrazek doszedł później: rysuje się na kartce w ruchu albo na leżącej stronie */if(S&&S.s===s){if(ruch)rysujLewa(c,t,s);else rysujLewa(cL,tL,s)}});if(o){const w=PW*.80,h=w*o.height/o.width,x=(PW-w)/2-PW*.012,y=min(PH*.12,(PH-h)*.36);g.globalCompositeOperation='multiply';g.drawImage(o,x,y,w,h);g.globalCompositeOperation='source-over'}else ozdoba(g,s);g.fillStyle='#8a7550';g.font=`500 30px ${DRUK_KS}`;g.textAlign='center';g.fillText(String(s*2),PW/2,PH-58)}t.needsUpdate=true}
-  /* dopóki nie ma ilustracji: zwykła winieta drukarska */
-  function ozdoba(g,s){g.save();g.translate(PW/2,PH*.44);g.strokeStyle=g.fillStyle='#9a7a48';g.globalAlpha=.8;g.lineWidth=4;g.lineCap='round';for(const q of [-1,1]){g.beginPath();g.moveTo(q*24,0);g.bezierCurveTo(q*90,-70,q*170,-40,q*150,10);g.bezierCurveTo(q*140,44,q*96,34,q*108,6);g.stroke();g.beginPath();g.moveTo(q*40,18);g.bezierCurveTo(q*90,52,q*180,60,q*236,8);g.stroke();for(let i=0;i<4;i++){g.beginPath();g.ellipse(q*(70+i*42),(i%2?34:-26)-i*2,15,6,q*(i%2?.5:-.6),0,7);g.fill()}}g.beginPath();for(let i=0;i<10;i++){const a=i*PI/5-PI/2,r=i%2?9:22;g.lineTo(cos(a)*r,sin(a)*r)}g.fill();g.restore()}
-  /* tło strony z drukiem albo okładki */
-  K.o.tlo=(g,W,H)=>{g.drawImage(S&&S.s===0?opr:papP,0,0,W,H)};
-  /* na wierzchu: podkreślona litera, dopisek, rzecz między kartkami i spływający druk */
-  K.o.po=g=>{if(!S||S.s===0)return;const D=S.d,lt=S.co.litera&&D.l[0]===S.s?litera(g,D.l[1],D.l[2]):null;S.gdzieL=lt;
-    if(lt&&!spl){g.strokeStyle='#6a6a70';g.lineCap='round';g.lineWidth=3.2;g.globalAlpha=.78;g.beginPath();g.moveTo(lt.x-2,lt.y+8);g.quadraticCurveTo(lt.x+lt.w*.5,lt.y+12.5,lt.x+lt.w+4,lt.y+7);g.stroke();g.globalAlpha=1}
-    if(D.r&&S.co.znak&&D.r[0]===S.s){const x=PW*.72,y=PH-(pion?300:330);g.save();g.translate(x+7,y+9);g.globalAlpha=.20;g.filter='brightness(0) blur(5px)';RZECZ[S.nr]?.(g);g.restore();g.save();g.translate(x,y);RZECZ[S.nr]?.(g);g.restore();const b=sek.querySelector('.przedmiot');if(b)K.pola.push({b,x:x-120,y:y-95,w:240,h:190})}
-    if(dop&&dop.s===S.s){const [,k0,q]=dop.r;g.save();g.translate(PW/2,PH-(pion?285:315));g.rotate(k0);g.drawImage(dop.p.c,-PW*.42,-85);g.restore()}
-    g.fillStyle='#8a7550';g.font=`500 30px ${DRUK_KS}`;g.textAlign='center';g.textBaseline='alphabetic';g.fillText(String(S.s*2+1),PW/2,PH-(pion?40:58));
-    if(spl)splyn(g)};
+  /* strony po kolei: o – okładka, tyt – tytuł, t – druk (numer kawałka), il – rycina, kon – ostatnia; {} – pusta */
+  function uklad(D){const n=D.s.length,l=[{p:{o:1}}];if(pion){l.push({p:{tyt:1}});for(let i=1;i<=n;i++)l.push({p:{t:i}});return l}
+    l.push({l:{},p:{tyt:1}});if(zRycinami?.(S.nr))for(let i=1;i<=n;i++)l.push({l:{il:i},p:{t:i}});else for(let i=1;i<=n;i+=2)l.push({l:{t:i},p:i<n?{t:i+1}:{kon:1}});return l}
+  const strony=()=>pion?[K]:[KL,K],teksty=()=>strony().filter(q=>q.pg?.t),naKtorej=t=>strony().find(q=>q.pg?.t===t),ostatnia=()=>S.s===S.u.length-1;
+  /* zwykła winieta drukarska */
+  function ozdoba(g,gdzie){g.save();g.translate(PW/2,PH*gdzie);g.strokeStyle=g.fillStyle='#9a7a48';g.globalAlpha=.8;g.lineWidth=4;g.lineCap='round';for(const q of [-1,1]){g.beginPath();g.moveTo(q*24,0);g.bezierCurveTo(q*90,-70,q*170,-40,q*150,10);g.bezierCurveTo(q*140,44,q*96,34,q*108,6);g.stroke();g.beginPath();g.moveTo(q*40,18);g.bezierCurveTo(q*90,52,q*180,60,q*236,8);g.stroke();for(let i=0;i<4;i++){g.beginPath();g.ellipse(q*(70+i*42),(i%2?34:-26)-i*2,15,6,q*(i%2?.5:-.6),0,7);g.fill()}}g.beginPath();for(let i=0;i<10;i++){const a=i*PI/5-PI/2,r=i%2?9:22;g.lineTo(cos(a)*r,sin(a)*r)}g.fill();g.restore()}
+  for(const Q of [KL,K]){
+    Q.o.tlo=(g,W,H)=>{g.drawImage(Q.pg?.o?opr:Q===KL?papL:papP,0,0,W,H)};
+    /* na wierzchu: litera zakreślona ołówkiem, dopisek i rzecz między kartkami */
+    Q.o.po=g=>{const p=Q.pg;if(!S||!p||p.o)return;const D=S.d;
+      if(p.il){const o=obrazek(S.nr,p.il,()=>{Q.brudna=true});if(o){const w=PW*.80,h=w*o.height/o.width;g.globalCompositeOperation='multiply';g.drawImage(o,(PW-w)/2-PW*.012,min(PH*.12,(PH-h)*.36),w,h);g.globalCompositeOperation='source-over'}else ozdoba(g,.44)}
+      if(p.tyt)ozdoba(g,pion?.50:.52);if(p.kon)ozdoba(g,.46);if(!p.t)return;
+      const lt=S.co.litera&&D.l[0]===p.t?litera(Q,g,D.l[1],D.l[2]):null;if(lt){S.gdzieL=lt;olowek(g,lt.x+lt.w/2,lt.y-lt.h*.36,lt.w*.5+13,lt.h*.62,S.nr)}
+      if(D.r&&S.co.znak&&D.r[0]===p.t){const x=PW*.72,y=PH-(pion?300:330);g.save();g.translate(x+7,y+9);g.globalAlpha=.20;g.filter='brightness(0) blur(5px)';RZECZ[S.nr]?.(g);g.restore();g.save();g.translate(x,y);RZECZ[S.nr]?.(g);g.restore();const b=Q.s.querySelector('.przedmiot');if(b)Q.pola.push({b,x:x-120,y:y-95,w:240,h:190})}
+      if(dop&&dop.q===Q){const [,k0]=dop.r;g.save();g.translate(PW/2,PH-(pion?285:315));g.rotate(k0);g.drawImage(dop.p.c,-PW*.42,-85);g.restore()}
+      g.fillStyle='#8a7550';g.font=`500 30px ${DRUK_KS}`;g.textAlign='center';g.textBaseline='alphabetic';g.fillText(String(p.t+1),PW/2,PH-(pion?40:58))}}
   /* gdzie na stronie stoi ta litera */
-  function litera(g,sl,zn){const p=K.slowa.find(q=>q.t.toLowerCase()===sl.toLowerCase());if(!p)return null;const i=p.t.toLowerCase().indexOf(zn.toLowerCase()),f=`500 ${K.o.ks*K.o.sk|0}px ${DRUK_KS}`;g.font=f;const prz=p.pocz||0;return{x:p.x+g.measureText((p.cale||p.t).slice(0,prz+i)).width,w:g.measureText(p.t[i]).width,y:p.y+p.h*.74,z:p.t[i],f}}
-  /* druk rozmięka i ścieka; zostaje jedna litera */
-  function splyn(g){const p=spl.p,W=PW,H=PH;g.drawImage(papP,0,0);g.globalCompositeOperation='darken';const sz=3;
-    // woda płynie językami: sąsiednie słupki przesuwają się podobnie, więc litery ciągną się i miękną zamiast się rwać
-    for(let x=0;x<W;x+=sz){const f=spl.fala[x/sz|0],od=f[0]*.38,u=kl((p-od)/(1-.38)),d=u*u*(26+f[1]*210),bl=u<.02?0:u<.18?1:u<.45?2:3,v=(1-gl(.45,.98,u));if(v<.01)continue;
-      g.globalAlpha=v;g.drawImage(spl.w[bl],x,0,sz,H,x,d*.30,sz,H);if(u>.04){g.globalAlpha=v*.62;g.drawImage(spl.w[min(3,bl+1)],x,0,sz,H,x,d*.62,sz,H);g.globalAlpha=v*.40;g.drawImage(spl.w[3],x,0,sz,H,x,d,sz,H)}}g.globalCompositeOperation='source-over';g.globalAlpha=1;
-    const l=spl.l;if(l){g.save();const m=1+.9*gl(.72,1.2,spl.t2);g.translate(l.x+l.w/2,l.y);g.scale(m,m);g.fillStyle='#2c251d';g.font=l.f;g.textAlign='center';g.textBaseline='alphabetic';g.globalAlpha=1-gl(2.3,2.9,spl.t2);g.fillText(l.z,0,0);g.restore()}}
+  function litera(Q,g,sl,zn){const p=Q.slowa.find(q=>q.t.toLowerCase()===sl.toLowerCase());if(!p)return null;const i=p.t.toLowerCase().indexOf(zn.toLowerCase()),f=`500 ${Q.o.ks*Q.o.sk|0}px ${DRUK_KS}`;g.font=f;const prz=p.pocz||0;return{x:p.x+g.measureText((p.cale||p.t).slice(0,prz+i)).width,w:g.measureText(p.t[i]).width,y:p.y+p.h*.74,h:Q.o.ks*Q.o.sk}}
   const mia=canv(8,8).getContext('2d'),wiersze=(t,f,w)=>{mia.font=f;let n=1,q=0;for(const s of t.split(/(?<= )/)){const d=mia.measureText(s).width;if(q+d>w&&q){n++;q=0}q+=d}return n};
   /* ilustracja na okładce: karton naklejony na płótno, lekko starty na brzegach */
   function naklejka(im,w,h){const c=canv(w,round(h)),g=c.getContext('2d'),r=rng(S.nr*31),m=7;g.shadowColor='rgba(0,0,0,.45)';g.shadowBlur=9;g.shadowOffsetY=3;g.beginPath();const n=26,k=[];for(let i=0;i<n;i++)k.push([m+i/n*(w-2*m),m+r()*2.2]);for(let i=0;i<n;i++)k.push([w-m-r()*2.2,m+i/n*(h-2*m)]);for(let i=0;i<n;i++)k.push([w-m-i/n*(w-2*m),h-m-r()*2.2]);for(let i=0;i<n;i++)k.push([m+r()*2.2,h-m-i/n*(h-2*m)]);for(const [x,y] of k)g.lineTo(x,y);g.closePath();g.fillStyle='#f4ead2';g.fill();g.shadowColor='transparent';g.save();g.clip();g.globalCompositeOperation='multiply';const z=max(w/im.width,h/im.height),a=im.width*z,b=im.height*z;g.drawImage(im,(w-a)/2,(h-b)*.4,a,b);g.restore();return c}
-  /* co jest na stronie: 0 okładka, 1–5 druk */
-  function tresc(s){const D=S.d,l=[];K.st=STYLE[s?'ksiazka':'oprawa'];K.o.mg=s?pion?62:92:pion?120:140;
-    if(!s){const im=obrazek(S.nr,0,()=>{if(S&&S.s===0&&!ruch)tresc(0)}),o=el('div','odstep');const h=el('h1','',D.t[0]);h.lang='es';h.className='tytul';let o2=el('div','odstep');o2.dataset.h=PH*.20|0;o.dataset.h=im?0:PH*.17|0;/* obrazek naklejony na płótno; tyle miejsca, ile zostawia tytuł */if(im){K.o.mg=pion?108:132;const wt=74*K.o.sk|0,w=PW-2*K.o.mg,ht=wiersze(D.t[0],`700 ${wt}px Caveat,cursive`,w)*wt*1.05+K.o.mg*.8+20,hh=min(w*im.height/im.width,PH*.93-ht-112);o2=naklejka(im,w,hh);o.dataset.h=max(0,(PH*.93-ht-112-hh)*.42)|0}const r=el('div','rzad');r.append(gzik('Abrir el libro',()=>dalej(),'wazny'),gzik('Cerrar el libro',()=>zamknij()));l.push(o,h,o2,r)}
-    else{const x=el('button','zamknij','✕');x.type='button';x.setAttribute('aria-label','Cerrar el libro');x.onclick=()=>zamknij();l.push(x);const o=el('div','odstep');o.dataset.h=pion?8:70;l.push(o);
-      if(pion){const im=obrazek(S.nr,s,()=>{if(S&&S.s===s&&!ruch)tresc(s)});if(im){/* tyle, ile zostaje nad tekstem, dopiskiem i przyciskami */const w=PW-124,f=K.o.ks*K.o.sk,n=S.d.s[s-1][0].replace(/\*/g,'').split('\n').reduce((a,q)=>a+wiersze(q,`500 ${f|0}px ${DRUK_KS}`,w),0),co=S.co.znak&&(D.n?.[0]===s||D.r?.[0]===s),h=min(w*im.height/im.width,PH-168-(co?215:0)-n*f*1.36-104);if(h>200){const c=canv(w,round(h)),g=c.getContext('2d'),wi=h*im.width/im.height;g.drawImage(papP,62,58,w,c.height,0,0,w,c.height);g.globalCompositeOperation='multiply';g.drawImage(im,(w-wi)/2,0,wi,h);l.push(c)}}else{const o3=el('div','odstep');o3.dataset.h=60;l.push(o3)}}
-      let nT=D.s.slice(0,s-1).join('').split('*').length-1>>1;const p=el('p','druk ks');p.lang='es';p.dataset.czyta=1;S.d.s[s-1][0].split('\n').forEach((w,i,a)=>{w.split('*').forEach((t,j,b)=>{const z=j===b.length-1&&i<a.length-1?' ':'';if(!(t+z))return;if(j%2){const n=nT++,st=S.co.brak?.[n]||0;if(st===1){const q=el('button','brak',t);q.type='button';q.setAttribute('aria-label','Palabra borrada: '+D.w[n][2]);q.onclick=()=>S.co.odzyskaj(n,()=>{S.co.brak[n]=2;tresc(S.s)});p.append(q)}else p.append(el(st===2?'span':'i',st===2?'es':'tr',t))}else p.append(document.createTextNode(t+z))});if(i<a.length-1)p.append(el('br'))});l.push(p);
-      if(D.r&&S.co.znak&&D.r[0]===s){const b=el('button','przedmiot sr',D.r[1]);b.type='button';b.onclick=()=>{poznaj(D.r[1],D.r[2].split(':')[0].split(',')[0]);S.co.rzecz?.()};l.push(b)}
-      const o4=el('div','odstep');o4.dataset.h=14;const r=el('div','rzad');r.dataset.dol=pion?168:176;r.append(gzik('Escuchar',()=>czytaj()),gzik('¿Qué significa?',()=>przeklad(D.s[s-1][1])),gzik(s<5?'Pasar la página':'Cerrar el libro',()=>dalej(),'wazny'));l.push(o4,r)}
-    sek.replaceChildren(...l);sek.setAttribute('aria-label',D.t[0]);K.brudna=true}
-  const tekst=s=>S.d.s[s-1][0].replace(/\*/g,'').replace(/\n/g,' ');
-  function czytaj(){if(!S?.s)return;Lektor.mow(tekst(S.s),'nikt',{slowo:(a,b)=>K.czytane(a,b)})}
-  /* dopisek: ktoś z miasteczka napisał to na marginesie; na oczach spływa, a następnym razem zostaje po nim odpis ręką czytającej osoby */
-  function dopisek(s){dop=null;const D=S.d;if(!D.n||!S.co.znak||D.n[0]!==s)return;const moj=S.co.odpis,r=moj?['#1c4f9c',-.015,46]:REKI[D.n[3]]||REKI['?'],c=canv(PW*.84|0,170),dlugi=D.n[1].length>30,t=dlugi?D.n[1].replace(new RegExp(`^(.{${D.n[1].length*.42|0},}?)\\s`),'$1\n'):D.n[1];
-    const p=new Pismo(c,{set needsUpdate(v){K.brudna=true}},(g,W,H)=>g.clearRect(0,0,W,H),{kol:r[0]});dop={s,p,r,t:0,moj};p.ustaw(t,{reka:1,kol:r[0],px:r[2]*(pion?1.02:1.28),wolno:6.5})}
-  function ustaw(s){S.s=s;tresc(s);dopisek(s);K.czytane(-1);if(s){if(!pion)rysujLewa(cL,tL,s);S.pocz=0}}
+  const odst=h=>{const o=el('div','odstep');o.dataset.h=h|0;return o};
+  function okladka(Q){const D=S.d,im=obrazek(S.nr,0,()=>{if(S&&S.s===0&&!ruch)postaw(0)}),h=el('h1','tytul',D.t[0]);h.lang='es';let o=odst(im?0:PH*.17),o2=odst(PH*.20);
+    /* obrazek naklejony na płótno; tyle miejsca, ile zostawia tytuł */if(im){Q.o.mg=pion?108:132;const wt=74*Q.o.sk|0,w=PW-2*Q.o.mg,ht=wiersze(D.t[0],`700 ${wt}px Caveat,cursive`,w)*wt*1.05+Q.o.mg*.8+20,hh=min(w*im.height/im.width,PH*.93-ht-112);o2=naklejka(im,w,hh);o=odst(max(0,(PH*.93-ht-112-hh)*.42))}
+    const r=el('div','rzad');r.append(gzik('Abrir el libro',()=>dalej(),'wazny'),gzik('Cerrar el libro',()=>zamknij()));return[o,h,o2,r]}
+  function rycinaWTekscie(t){const im=obrazek(S.nr,t,()=>{if(S&&!ruch&&naKtorej(t))postaw(S.s)});if(!im)return null;const D=S.d,w=PW-124,f=K.o.ks*K.o.sk,n=D.s[t-1][0].replace(/\*/g,'').split('\n').reduce((a,q)=>a+wiersze(q,`500 ${f|0}px ${DRUK_KS}`,w),0),co=S.co.znak&&(D.n?.[0]===t||D.r?.[0]===t),h=min(w*im.height/im.width,PH-168-(co?215:0)-n*f*1.36-104);if(h<=200)return null;
+    const c=canv(w,round(h)),g=c.getContext('2d'),wi=h*im.width/im.height;g.drawImage(papP,62,58,w,c.height,0,0,w,c.height);g.globalCompositeOperation='multiply';g.drawImage(im,(w-wi)/2,0,wi,h);return c}
+  /* co jest na jednej stronie */
+  function zapelnij(Q,p){const D=S.d,l=[];Q.pg=p;Q.st=STYLE[p.o?'oprawa':'ksiazka'];Q.o.mg=p.o?pion?120:140:pion?62:92;
+    if(p.o)l.push(...okladka(Q));
+    else{if(Q===K){const x=el('button','zamknij','✕');x.type='button';x.setAttribute('aria-label','Cerrar el libro');x.onclick=()=>zamknij();l.push(x)}
+      l.push(odst(p.tyt?PH*.20:p.kon?PH*.30:pion?8:70));
+      if(p.tyt){const h=el('h1','tytul srodkiem',D.t[0]);h.lang='es';l.push(h)}if(p.kon){const h=el('h2','srodkiem','Fin');h.lang='es';l.push(h)}
+      if(p.t){if(pion)l.push(rycinaWTekscie(p.t)||odst(60));const q=el('p','druk ks');q.lang='es';q.dataset.czyta=1;D.s[p.t-1][0].split('\n').forEach((w,i,a)=>{w.split('*').forEach((t,j,b)=>{const z=j===b.length-1&&i<a.length-1?' ':'';if(!(t+z))return;if(j%2)q.append(el('i','tr',t));else q.append(document.createTextNode(t+z))});if(i<a.length-1)q.append(el('br'))});l.push(q);
+        if(D.r&&S.co.znak&&D.r[0]===p.t){const b=el('button','przedmiot sr',D.r[1]);b.type='button';b.onclick=()=>{poznaj(D.r[1],D.r[2].split(':')[0].split(',')[0]);S.co.rzecz?.()};l.push(b)}}
+      if(Q===K){const r=el('div','rzad'),tu=()=>teksty().map(q=>q.pg.t);r.dataset.dol=pion?168:176;if(!p.tyt)r.append(gzik('Escuchar',()=>czytaj()),gzik('¿Qué significa?',()=>przeklad(tu().map(t=>D.s[t-1][1]).join(' '))));r.append(gzik(ostatnia()?'Cerrar el libro':'Pasar la página',()=>dalej(),'wazny'));l.push(odst(14),r)}}
+    Q.s.replaceChildren(...l);Q.brudna=true}
+  const tekst=t=>S.d.s[t-1][0].replace(/\*/g,'').replace(/\n/g,' ');
+  /* czyta najpierw lewą stronę, potem prawą */
+  function czytaj(){if(!S)return;const l=teksty(),nr=++S.czyt,cz=i=>{if(!S||S.czyt!==nr||i>=l.length)return;const q=l[i];if(!Lektor.mow(tekst(q.pg.t),'nikt',{slowo:(a,b)=>q.czytane(a,b)}))return;Lektor.potem(()=>{q.czytane(-1);setTimeout(()=>cz(i+1),380)})};for(const q of strony())q.czytane(-1);cz(0)}
+  /* dopisek: ktoś z miasteczka napisał to kiedyś na marginesie */
+  function dopisek(){dop=null;const D=S.d,q=D.n&&S.co.znak&&naKtorej(D.n[0]);if(!q)return;const r=REKI[D.n[3]]||REKI['?'],c=canv(PW*.84|0,170),dlugi=D.n[1].length>30,t=dlugi?D.n[1].replace(new RegExp(`^(.{${D.n[1].length*.42|0},}?)\\s`),'$1\n'):D.n[1];
+    const p=new Pismo(c,{set needsUpdate(v){q.brudna=true}},(g,W,H)=>g.clearRect(0,0,W,H),{kol:r[0]});dop={q,p,r,t:0};p.ustaw(t,{reka:1,kol:r[0],px:r[2]*(pion?1.02:1.28)})}
+  const maluj=()=>{for(const q of strony())q.odswiez()},lewaTu=s=>!!S.u[s].l;
+  function postaw(s){S.s=s;S.gdzieL=null;zapelnij(K,S.u[s].p);if(!pion)zapelnij(KL,S.u[s].l||{});dopisek();for(const q of strony())q.czytane(-1);maluj()}
   /* kier 1: dalej, -1: wstecz; f po wylądowaniu */
-  function przeloz(kier,szyb=1,f){const z=S.s,na=z+kier;if(ruch||na<0||na>5)return;slowko.schowaj();Lektor.stop();if(K.brudna)K.odswiez();DZ.kartkuj?.(szyb);
-    if(kier>0){kopia(K.c,cF,tF);if(na>0&&!pion)rysujLewa(cB,tB,na);else pusta(cB,tB);S.s=na;tresc(na);dopisek(na);ruch={p:0,kier,szyb,z,na,f}}
+  function przeloz(kier,szyb=1,f){const z=S.s,na=z+kier;if(ruch||na<0||na>=S.u.length)return false;slowko.schowaj();S.czyt++;Lektor.stop();maluj();if(!reka)DZ.kartkuj?.(szyb);
+    const grzbiet=s=>lewaTu(s)?kopia(KL.c,cB,tB):pusta(cB,tB);
+    if(kier>0){kopia(K.c,cF,tF);if(lewaTu(z))kopia(KL.c,cL,tL);postaw(na);grzbiet(na)}
     else{// wstecz: kartka leży po lewej i wraca na prawo
-      kopia(null,cF,tF);if(z>0&&!pion)kopia(cL,cB,tB);else pusta(cB,tB);kopia(K.c,cP,tP);pod.visible=true;S.s=na;tresc(na);dopisek(na);K.odswiez();kopia(K.c,cF,tF);ruch={p:1,kier,szyb,z,na,f};if(na>0&&!pion)rysujLewa(cL,tL,na)}
-    lF.visible=lB.visible=true;wygnij(ruch.p)}
+      grzbiet(z);kopia(K.c,cP,tP);postaw(na);kopia(K.c,cF,tF)}
+    ruch={p:kier>0?0:1,g:kier>0?0:1,v:0,kier,szyb,z,na,f};lF.visible=lB.visible=true;wygnij(ruch.p);return true}
+  /* kartka doszła na miejsce: została przełożona albo wróciła tam, skąd ją podniesiono */
+  function polozona(){const r=ruch,tam=r.kier>0?r.g>.5:r.g<.5;ruch=null;if(!tam)postaw(r.z);lF.visible=lB.visible=cien.visible=false;if(tam)r.f?.()}
+  /* ---------- kartka w ręce ---------- */
+  const _pl=new THREE.Plane(),_pn=V(),_pp=V();
+  /* gdzie na książce jest palec: u – ułamek szerokości strony od grzbietu (w prawo dodatni), y – od −1 (dół) do 1 (góra) */
+  function naKsiazce(prom){G.updateWorldMatrix(true,false);_pn.set(0,0,1).transformDirection(G.matrixWorld);_pl.setFromNormalAndCoplanarPoint(_pn,_pp.setFromMatrixPosition(G.matrixWorld));if(!prom.ray.intersectPlane(_pl,_pp))return null;G.worldToLocal(_pp);const u=_pp.x/szer;return{e:kl(u,-1.2,1.2),y:kl(_pp.y/wys*2,-1,1)}}
+  /* palec dotknął książki; dopiero ruch w bok podnosi kartkę */
+  function zlap(prom){reka=null;if(!S||ruch)return false;const q=naKsiazce(prom);if(!q)return false;reka={e0:q.e,y:q.y,e:q.e,kier:0};return true}
+  function ciagnij(prom){const h=reka;if(!h||!S)return;const q=naKsiazce(prom);if(!q)return;h.e=q.e;h.y=q.y;
+    if(!h.kier){const d=q.e-h.e0;if(abs(d)<.03)return;const k=d<0?1:-1;/* trzyma się kartkę z tej strony, po której leży */if(!pion&&(k>0?h.e0<-.03:h.e0>.03))return;if(k>0&&ostatnia())h.kier=2;/* za ostatnią kartką jest już tylko oprawa: książka się zamknie */else if(k<0&&S.s<1)return;else{if(!przeloz(k,1,k>0?doszla:czytaj))return;h.kier=k;ruch.reka=true}}
+    if(h.kier===2||!ruch)return;
+    // brzeg kartki idzie za palcem; im dalej, tym dokładniej jest pod nim
+    const od_=h.kier>0?1:-1,e=kl(q.e,-1,1),r=(od_-h.e0)*(h.kier>0?kl((e+1)/(h.e0+1.001)):kl((1-e)/(1.001-h.e0)));ruch.cel=zBrzegu(kl(e+r,-1,1));ruch.skT=h.y;return true}
+  /* puszczona po lewej stronie książki leci na lewo, po prawej wraca na prawo; na telefonie widać jedną stronę i dzieli je jej środek */
+  function pusc(){const h=reka;reka=null;if(!h||!h.kier)return false;const lewo=h.e<(pion?.5:0);if(h.kier===2){if(lewo)koniec();return true}if(ruch?.reka){ruch.reka=false;ruch.wolna=1;ruch.cel=lewo?1:0;DZ.kartkuj?.(1)}return true}
   const pusta=(c,t)=>{const g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.drawImage(papL,0,0);t.needsUpdate=true};
-  function dalej(){if(!S||ruch||spl)return;if(S.s<5)return przeloz(1,1,()=>{S.co.strona?.(S.s);if(!S.cicho)czytaj()});koniec()}
-  function wstecz(){if(!S||ruch||spl||S.s<1)return;przeloz(-1,1,()=>{if(S.s)czytaj()})}
-  /* ostatnia strona przeczytana: kartki wracają do litery, druk spływa i zostaje ona jedna */
-  function koniec(){const co=S.co,pierwszy=!co.byla;co.koniec?.();if(!pierwszy)return zamknij();Lektor.stop();const cel=co.litera?S.d.l[0]:5,wroc=()=>S&&(S.s>cel?przeloz(-1,2.6,wroc):zaczNij());wroc()}
-  function zaczNij(){dop=null;for(const e of sek.querySelectorAll('.rzad,.zamknij,.przedmiot'))e.remove();K.brudna=true;K.odswiez();const c=canv(PW,PH);c.getContext('2d').drawImage(K.c,0,0);const w=[c,...[1.4,3.4,7].map(q=>{const e=canv(PW,PH),g=e.getContext('2d');g.filter=`blur(${q}px)`;g.drawImage(c,0,0);return e})],los=rng(41+S.nr),siat=k=>Array.from({length:k+2},()=>los()),a1=siat(PW/70|0),a2=siat(PW/17|0),wart=(l,x,k)=>{const q=x/k,i=min(l.length-2,q|0),f=q-i,m=f*f*(3-2*f);return l[i]*(1-m)+l[i+1]*m},fala=[];for(let x=0;x<PW;x+=3)fala.push([.65*wart(a1,x,70)+.35*wart(a2,x,17),wart(a2,x,17)**1.6]);spl={p:0,t:0,t2:0,c,w,fala,l:S.gdzieL};DZ.plusk?.()}
-  function otworz(nr,d,co){S={nr,d,co,s:0,pocz:0};papP??=papier(PW,PH,false,1);papL??=papier(PW,PH,true,2);if(!oprK.has(nr))oprK.set(nr,oprawa(PW,PH,d.k));opr=oprK.get(nr);const k=new THREE.Color(d.k).multiplyScalar(.62);deP.material.color.copy(k);deL.material.color.copy(k);ruch=null;spl=null;dop=null;od=0;otwarta=0;lF.visible=lB.visible=cien.visible=pod.visible=false;sek.hidden=false;for(let i=0;i<6;i++)obrazek(nr,i);ustaw(co.od||0);if(co.od)otwarta=1;Lektor.mow(d.t[0],'nikt')}
-  function zamknij(){if(!S)return;const c=S.co;Lektor.stop();slowko.schowaj();S=null;ruch=spl=dop=null;sek.hidden=true;sek.replaceChildren();G.visible=false;K.m.visible=false;c.zamknij?.()}
+  const doszla=()=>{const t=teksty().at(-1)?.pg.t;if(t)S.co.strona?.(t);if(!S.cicho)czytaj()};
+  function dalej(){if(!S||ruch)return;ostatnia()?koniec():przeloz(1,1,doszla)}
+  function wstecz(){if(!S||ruch||S.s<1)return;przeloz(-1,1,czytaj)}
+  /* ostatnia strona przeczytana; zakreślona litera idzie z czytającą osobą */
+  function koniec(){const co=S.co,pierwszy=!co.byla;Lektor.stop();co.koniec?.();if(pierwszy)co.spelnione?.();zamknij()}
+  function otworz(nr,d,co){S={nr,d,co,s:0,czyt:0};S.u=uklad(d);papP??=papier(PW,PH,false,1);papL??=papier(PW,PH,true,2);if(!oprK.has(nr))oprK.set(nr,oprawa(PW,PH,d.k));opr=oprK.get(nr);const k=new THREE.Color(d.k).multiplyScalar(.62);deP.material.color.copy(k);deL.material.color.copy(k);ruch=reka=null;dop=null;od=0;otwarta=0;lF.visible=lB.visible=cien.visible=false;sek.hidden=false;sek.setAttribute('aria-label',d.t[0]);if(zRycinami?.(nr))for(let i=0;i<6;i++)obrazek(nr,i);postaw(0);Lektor.mow(d.t[0],'nikt')}
+  function zamknij(){if(!S)return;const c=S.co;Lektor.stop();slowko.schowaj();S=null;ruch=reka=dop=null;sek.hidden=true;for(const q of [KL,K]){q.s.replaceChildren();q.m.visible=false}G.visible=false;c.zamknij?.()}
   function uloz(vw,vh,dt,jas){if(!S){G.visible=false;return}G.visible=true;od=min(1,od+dt*2.4);const e=1-(1-od)**3;
-    if(ruch){const v=dt*(spokojnie?3.2:1.18)*ruch.szyb*ruch.kier;ruch.p=kl(ruch.p+v);const u=ruch.p;wygnij(u*u*(3-2*u));if(ruch.kier>0?ruch.p>=1:ruch.p<=0){const r=ruch;ruch=null;lF.visible=lB.visible=cien.visible=pod.visible=false;if(r.kier>0&&!pion&&r.na>0)kopia(cB,cL,tL);r.f?.()}}
-    if(dop&&!dop.moj&&!ruch&&!spl){dop.t+=dt;if(dop.t>6&&!dop.sp){dop.sp=1;dop.p.splyn(()=>{dop=null;K.brudna=true});S.co.widzial?.()}}
-    if(spl){spl.t+=dt;spl.p=kl(spl.t/5);if(spl.p>=.86)spl.t2+=dt;K.brudna=true;if(spl.t2>(spl.l?3.1:.9)){S.co.spelnione?.();return zamknij()}}
-    const cel=S.s>0?1:0;otwarta+=(cel-otwarta)*(1-Math.exp(-dt*(spokojnie?12:4.2)));
-    K.odswiez();const asp=PW/PH;if(pion){szer=min(vw*.94,vh*.93*asp);wys=szer/asp}else{wys=min(vh*.93,vw*.94/asp/2);szer=wys*asp}
+    if(ruch){const r=ruch;
+      if(r.reka||r.wolna){// w ręce brzeg dogania palec, a puszczona kartka opada jak na sprężynie: powoli rusza i miękko siada
+        const c=r.cel??r.g;if(r.reka){const g0=r.g;r.g+=(c-r.g)*(1-Math.exp(-dt*(spokojnie?40:16)));r.v=(r.g-g0)/max(dt,.001)}else{const n=max(1,Math.ceil(dt/.016)),h=dt/n;for(let i=0;i<n;i++){r.v+=((c-r.g)*(spokojnie?160:46)-r.v*(spokojnie?26:11))*h;r.g=kl(r.g+r.v*h)}}
+        r.sk=(r.sk||0)+((r.reka?r.skT||0:0)-(r.sk||0))*(1-Math.exp(-dt*7));wygnij(r.g,r.sk);if(r.wolna&&abs(c-r.g)<.006&&abs(r.v)<.12){r.g=c;polozona()}}
+      else{r.p=kl(r.p+dt*(spokojnie?3.2:1.18)*r.szyb*r.kier);r.g=r.p*r.p*(3-2*r.p);wygnij(r.g);if(r.kier>0?r.p>=1:r.p<=0)polozona()}}
+    if(dop&&!ruch&&!dop.sp){dop.t+=dt;if(dop.t>1.5){dop.sp=1;S.co.widzial?.()}}
+    const cel=ruch&&(ruch.reka||ruch.wolna)&&!(ruch.z&&ruch.na)?ruch.g:S.s>0?1:0;otwarta+=(cel-otwarta)*(1-Math.exp(-dt*(spokojnie?12:ruch?.reka?14:4.2)));
+    maluj();const asp=PW/PH;if(pion){szer=min(vw*.94,vh*.93*asp);wys=szer/asp}else{wys=min(vh*.93,vw*.94/asp/2);szer=wys*asp}
     const x0=pion?-szer/2:-szer/2*(1-otwarta);G.position.set(x0,-(1-e)*.6,-.6);G.rotation.set(-.05,0,0);
-    K.m.position.set(0,0,0);K.m.scale.set(szer,wys,1);K.m.material.color.setScalar(jas);
-    const lezy=!pion&&(ruch?ruch.kier>0?ruch.z>0:ruch.na>0:S.s>0);lewa.visible=lezy;lewa.position.set(-szer,0,0);lewa.scale.set(szer,wys,1);lewa.material.color.setScalar(jas);
-    const d=szer*.018;deP.visible=S.s>0||!!ruch;deP.position.set(0,0,0);deP.scale.set(szer+d,wys+d*2,1);deL.visible=lezy;deL.position.set(-szer-d,0,0);deL.scale.set(szer+d,wys+d*2,1);
-    for(const m of [lF,lB]){m.scale.set(szer,wys,szer);m.position.set(0,0,0);m.material.color.setScalar(jas)}cien.scale.set(cienX*szer,wys,1);pod.scale.set(szer,wys,1);pod.material.color.setScalar(jas)}
-  /* wstecz widać stronę, od której się odchodzi, dopóki kartka jej nie przykryje */
-  const pole=(prom)=>{const r=prom.intersectObjects([K.m,...(lewa.visible?[lewa]:[])],false)[0];return r?{l:r.object===lewa,u:r.uv.x}:null};
-  function tknij(prom,dl){if(!S||ruch||spl)return true;const r=K.traf(prom);if(r&&r.s&&(dl||!r.s.dl)&&S.s){slowko(r.s.t,wyrazenie(r.s),K,r.s);return true}if(dl)return true;slowko.schowaj();if(r&&r.b){r.b.click();return true}const p=pole(prom);if(!p)return true;if(p.l||S.s&&pion&&p.u<.10)wstecz();else if(!S.s||p.u>(pion?.86:.80))dalej();return true}
+    /* w przód stara lewa strona leży, dopóki kartka jej nie przykryje; wstecz spod kartki wychodzi strona prawa, od której się odchodzi */
+    const r=ruch,st=!!r&&r.kier>0&&lewaTu(r.z),nl=!(r&&r.kier>0)&&lewaTu(S.s),lezy=st||nl,d=szer*.018;lewa.visible=st;KL.m.visible=nl;pod.visible=!!r&&r.kier<0;
+    for(const [m,x] of [[K.m,0],[KL.m,-szer],[lewa,-szer],[pod,0]]){m.position.set(x,0,0);m.scale.set(szer,wys,1);m.material.color.setScalar(jas)}
+    deP.visible=S.s>0||!!r;deP.position.set(0,0,0);deP.scale.set(szer+d,wys+d*2,1);deL.visible=lezy;deL.position.set(-szer-d,0,0);deL.scale.set(szer+d,wys+d*2,1);
+    for(const m of [lF,lB]){m.scale.set(szer,wys,szer);m.position.set(0,0,0);m.material.color.setScalar(jas)}cien.scale.set(cienX*szer,wys,1)}
+  /* co jest pod palcem: strona i słowo albo przycisk */
+  let nadQ=null;const trafS=prom=>{for(const q of [KL,K]){const r=q.m.visible&&q.traf(prom);if(r){nadQ=q;return{...r,q}}}return nadQ=null};
+  const pole=(prom)=>{const r=prom.intersectObjects([K.m,...(KL.m.visible?[KL.m]:[])],false)[0];return r?{l:r.object===KL.m,u:r.uv.x}:null};
+  function tknij(prom,dl){if(!S||ruch)return true;const r=trafS(prom);if(r&&r.s&&(dl||!r.s.dl)&&S.s){slowko(r.s.t,wyrazenie(r.s,r.q),r.q,r.s);const i=trud().findIndex(q=>goleW(q[0]).split(' ').includes(r.s.t.toLowerCase()));if(i>=0)S.co.trudne?.(i);return true}if(dl)return true;slowko.schowaj();if(r&&r.b){r.b.click();return true}const p=pole(prom);if(!p)return true;if(p.l||S.s&&pion&&p.u<.10)wstecz();else if(!S.s||p.u>(pion?.86:.80))dalej();return true}
   /* słowo należące do wyrażenia: karta pokazuje najpierw całe wyrażenie */
-  function wyrazenie(s){const n=K.slowa.filter(q=>!q.dl),i=n.indexOf(s);if(i<0)return null;for(const q of S.d.w)if(goleW(q[0])===goleW(s.t))return[q[0],q[1],q[2],1];for(const x of [...trud(),...S.d.x]){const w=x[0].toLowerCase().match(/[\p{L}]+/gu)||[];for(let k=0;k<w.length;k++){if(w[k]!==s.t.toLowerCase())continue;if(w.every((q,j)=>n[i-k+j]?.t.toLowerCase()===q))return x.q?[x.q[0],x.q[1],x.q[2],1]:x}}return null}
+  function wyrazenie(s,Q){const n=Q.slowa.filter(q=>!q.dl),i=n.indexOf(s);if(i<0)return null;for(const q of S.d.w)if(goleW(q[0])===goleW(s.t))return[q[0],q[1],q[2],1];for(const x of [...trud(),...S.d.x]){const w=x[0].toLowerCase().match(/[\p{L}]+/gu)||[];for(let k=0;k<w.length;k++){if(w[k]!==s.t.toLowerCase())continue;if(w.every((q,j)=>n[i-k+j]?.t.toLowerCase()===q))return x.q?[x.q[0],x.q[1],x.q[2],1]:x}}return null}
   const goleW=t=>t.toLowerCase().replace(/^(el|la) /,'');/* trudniejsze słowo w formie ze strony → hasło, tłumaczenie i objaśnienie po hiszpańsku */
   const trud=()=>{const l=[];S.d.s.forEach(q=>q[0].split('*').forEach((t,j)=>{if(j%2)l.push(t)}));return l.map((t,i)=>Object.assign([t],{q:S.d.w[i]}))};
-  return{m:{visible:true},K,G,otworz,zamknij,dalej,wstecz,tknij,uloz,czytaj,jest:()=>!!S,traf:prom=>ruch||spl?null:K.traf(prom),nad:s=>K.nad(s),stan:()=>S&&{nr:S.nr,s:S.s,ruch:!!ruch,spl:spl&&spl.p,dop:!!dop,l:S.gdzieL},przewin(){},machnij(k){k<0?dalej():wstecz()}}}
+  return{m:{visible:true},K,KL,G,otworz,zamknij,dalej,wstecz,tknij,zlap,ciagnij,pusc,uloz,czytaj,jest:()=>!!S,traf:prom=>ruch?null:trafS(prom),nad(s){for(const q of [KL,K])q.nad(q===nadQ?s:null)},stan:()=>S&&{nr:S.nr,s:S.s,n:S.u.length,t:teksty().map(q=>q.pg.t),ruch:!!ruch,g:ruch?.g,dop:!!dop,l:S.gdzieL},przewin(){},machnij(k){k<0?dalej():wstecz()}}}

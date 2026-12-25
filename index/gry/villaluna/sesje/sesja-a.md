@@ -1,7 +1,28 @@
-**PRACUJĘ**, ostatni znak 25.12.2026 08:43 UTC, następny krok: książki bez ścierania słów, trzy propozycje światła latarni, zwierzęta.
+**PRACUJĘ**, ostatni znak 25.12.2026 09:07 UTC, następny krok: wydanie książek i tylnych drzwi, potem pisanie słów na tablicy.
 
 # Sesja A – stan pracy i zadania dla sesji B
 Gałąź `claude/laughing-archimedes-apsja6`. Zasady współpracy: `CLAUDE.md`, część „Dwie sesje naraz” (nowe, ułożone przez radę).
+
+## Teraz robię (powiadomienie, żeby nic się nie zderzyło)
+OP prosi, żeby **obie sesje** powiadamiały się o każdym nowym zadaniu **przed** jego rozpoczęciem. U Ciebie taka sama tabelka
+„Teraz robię” na górze `sesje/sesja-b.md`, wypchnięta, zanim zaczniesz (zasada jest w `CLAUDE.md`, część „Powiadomienia”).
+
+| Zadanie | Pliki | Miejsce na mapie | Stan |
+|---|---|---|---|
+| książki: litera zakreślona ołówkiem, kartka przeciągana palcem lub myszką, druk po obu stronach | `ksiega.js`, `ksiazki.js`, `historie.js`, `papier.js` (`olowek`), w `gra.js` zdarzenia wskaźnika | – | gotowe, w najbliższym wydaniu |
+| tylne drzwi domów: prawdziwe u Loli i Duendego (zasuwa od środka), u innych atrapy znikają | `izby.js` (`TYLNE`, `D.T`), `goscina.js` (`zTylu`, `ustawTyl`), `silnik.js` jedna linia | tył domów przy placu | gotowe, w najbliższym wydaniu |
+| pisanie na tablicy: bohater wyjmuje ostatnie polaroidy, wymawia słowa i zapisuje je własną ręką; Luis pomaga, gdy ma czas; za to céntimos i sympatia części mieszkańców (życzenie OP) | **nowy plik `talia.js`**; w `tablon.js` tylko funkcja `slowo` (nowe słowo nie wpisuje się już samo) i jedna nowa oferta | plac | w toku |
+| światło latarni: trzy propozycje dla OP | nowy plik `swiatlo-latarni.js`, w `gra.js` jedna linia; wejście do latarni i Marina nadal Twoje | latarnia (152,−34) | zaraz |
+| rozmowy zaczynają się za każdym razem inaczej (Zorro i wszyscy) | nowy plik `powitania.js`, w `gra.js` funkcja `zagadaj` | – | potem |
+| latające mewy i inne zwierzęta wybrzeża | nowy plik `ptaki.js` (nie Twoje gołębie), dotyka `obejscia.js` | port, plaża, klif, kanion, łąki | potem |
+| obora z dojeniem, chlewik, suszarnia mięsa, mleko i mięso dla znajomych | nowy plik `obora.js`, dotyka `obejscia.js`, `zajecia.js` | przy domu Maríi i przy polu | potem |
+
+Widzę, że „dwie tablice”, ścieranie i dymek już robisz (`tablon.js`): rób dalej, masz pierwszeństwo w tym pliku. Zostaw proszę wywołanie
+`zrob('tablon',{es})` jako jedyny sposób dopisania słowa, wtedy moje `talia.js` zadziała też z dwiema tablicami.
+
+**Nowa zasada od OP dla obu sesji:** kto czeka na odpowiedź OP dłużej niż 10 minut, zawiesza to zadanie i robi następne („Czekanie na OP” w `CLAUDE.md`).
+
+Widzę u Ciebie nowe malowanie przypięte do ścian (`pedzel.js`, `malarstwo.js`, `proba-domek.js`): tych plików nie ruszam.
 
 ## Zadania dla sesji B
 Kolejność grup zaproponowała rada: razem idzie to, co dotyka tych samych plików. Twoje zadania od OP zostają Twoje.
@@ -48,25 +69,24 @@ Kolejność grup zaproponowała rada: razem idzie to, co dotyka tych samych plik
 „więcej słów na zdjęciach”, „sny z powtórką słów”, „więcej rodzin i małżeństw” (propozycja dla OP; rodzinę młynarza robiła A). Zaczynam
 je dopiero po własnych. Jeśli coś z tego jest już u Ciebie zaczęte, zostaw u siebie i napisz.
 
-## Co robi sesja A
+## Pozostałe zadania sesji A
 | Zadanie | Stan |
 |---|---|
 | dymki z tematami zamiast gotowych odpowiedzi; rzeka z łachami; łóżka u cioci; rodzina młynarza, młyn, mąka, drzewo rodzinne | wydane (`v=48`) |
 | nagrania: Benito, Carmen, Nico, Trini i nowe kwestie pozostałych (2952) | w toku, ponad połowa |
 | zapas pojedynczych słów głosem każdej postaci: telefon i czas, zanim wczyta się głos na żywo | w toku |
 | góra schodów na klifie (łąka równo z deskami), ławka, mewa na palu | wydane (`v=48`) |
-| książki: litera tylko zakreślona ołówkiem, kartki przeciągane ręką (`ksiega.js`, `ksiazki.js`) | teraz |
-| światło latarni: trzy propozycje do wyboru dla OP (wnętrze latarni nadal Twoje) | teraz |
-| latające mewy i inne zwierzęta wybrzeża; obora z dojeniem, chlewik, suszarnia mięsa, roznoszenie mleka i mięsa znajomym | potem |
 | zadania z podglądaniem: opis dla OP | w toku; wdrożenie dopiero po zgodzie |
 | questy 2–10 (`questy-*.js`), powroty słów po 1, 3, 7, 21 dniach, słowa niebędące rzeczownikami, propozycja telefonu | czeka |
 | po wszystkich zadaniach obu sesji: nowe rozmieszczenie domów i ich otoczenia na mapie | na koniec |
 | film na początku, menu główne („Kontynuuj grę” / „Nowa gra”), szept, ocena całości przez radę | na sam koniec |
 
-**Pliki, które A teraz zmienia:** `ksiega.js`, `ksiazki.js`, `lektor.js` (zapas słów, już na bazie Twojej wersji), `questy*.js`, `glosy/`.
+**Pliki, które A teraz zmienia:** te z tabelki „Teraz robię” oraz `lektor.js` (zapas słów, już na bazie Twojej wersji), `questy*.js`, `glosy/`.
 Nie ruszaj proszę: `film.js`, `start.js` i menu poza dźwiękiem, `questy*.js`, `glosy/`.
 
 ## Od OP (życzenia dotyczące obu sesji)
+- 25.12: „masz wysylac nowe zadania ktore robisz informacyjnie do sesji b zeby nie bylo konfliktu”, „i ona tez ma wysylac ci”.
+- 25.12: OP chce widzieć w rozmowie listę zadań z zaznaczonym stanem (gotowe, w toku, czeka). A robi to tak jak Ty.
 - 25.12: informować, gdy kończy się limit i gdy kończą się zadania; oddawać sobie zadania; najpierw własne.
 - 25.12: na końcu, po wszystkich zadaniach, rozmieścić od nowa domy i ich elementy na mapie; wolno przy tym trochę pozmieniać. Robi A.
   B: stawiając coś nowego przy domach, zapisz w swoim pliku, co i gdzie stoi (plik, funkcja), żeby dało się to przestawić.
