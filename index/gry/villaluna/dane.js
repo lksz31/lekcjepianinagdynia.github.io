@@ -6,6 +6,7 @@ export const RZECZY={ // id → [hiszpański, polski, znaczek, cena w monetach]
  trigo:['el trigo','pszenica','🌾',7],harina:['la harina','mąka','🥣',17],
  niscalo:['el níscalo','rydz','🍄',7],boleto:['el boleto','borowik','🍄',9],mora:['la mora','jeżyna','🫐',2],limon:['el limón','cytryna','🍋',4],almendra:['la almendra','migdał','🌰',3],granada:['la granada','granat (owoc)','🔴',6],
  lechuga:['la lechuga','sałata','🥬',4],calabacin:['el calabacín','cukinia','🥒',3],berenjena:['la berenjena','bakłażan','🍆',4],pimiento:['el pimiento','papryka','🫑',3],melocoton:['el melocotón','brzoskwinia','🍑',3],cereza:['la cereza','czereśnia','🍒',2],uva:['la uva','winogrona','🍇',4],higo:['el higo','figa','🟣',2],
+ concha:['la concha','muszla','🐚',3],caracola:['la caracola','muszla zwinięta w spiralę','🐌',5],almeja:['la almeja','małż','🦪',4],mejillon:['el mejillón','omułek','⚫',2],ostra:['la ostra','ostryga','🦪',7],perla:['la perla','perła','⚪',40],cangrejo:['el cangrejo','krab','🦀',6],
  naranja:['la naranja','pomarańcza','🍊',6],miel:['la miel','miód','🍯',18],huevo:['el huevo','jajko','🥚',4],
  sardina:['la sardina','sardynka','🐟',9],dorada:['la dorada','dorada','🐠',18],trucha:['la trucha','pstrąg','🎣',15],pulpo:['el pulpo','ośmiornica','🐙',36],bota:['la bota vieja','stary but','🥾',1]};
 export const PLONY={trigo:2,tomate:4,zanahoria:3,maiz:5,calabaza:9,fresa:6}; // cena nasion

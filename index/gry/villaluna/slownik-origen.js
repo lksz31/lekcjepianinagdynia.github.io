@@ -3,6 +3,8 @@
 /* krótkie słowa, zwroty i liczebniki: bez odmiany */
 export const DROBNE=`
 dar cuerda|nakręcać|dosłownie „dać liny”: dawne zegary napędzał ciężar na linie
+por delante|od przodu|
+por detrás|od tyłu|
 hacerse una bola|zwinąć się w kulkę|dosłownie „zrobić się kulką”
 chist|cii, cicho|naśladuje uciszanie
 jo|ojej, no nie|skrócony potoczny okrzyk
@@ -1481,6 +1483,12 @@ la oreja|ucho|łac. auricula
 el orden|kolejność, porządek|łac. ordo
 el origen|pochodzenie|łac. origo; por. „oryginał”
 la orilla|brzeg|łac. ora
+el alga|wodorost, glon|łac. alga
+el marisco|owoce morza|od mar „morze”
+el mejillón|omułek|z portugalskiego, od łac. mus „mysz”
+la ostra|ostryga|z portugalskiego, od łac. ostrea
+la caracola|muszla zwinięta w spiralę|od caracol „ślimak”
+la almeja|małż (jadalny)|niepewne; może z arabskiego
 el oro|złoto|łac. aurum
 la oruga|gąsienica|łac. eruca
 la oscuridad|ciemność|łac. obscurus
@@ -1803,6 +1811,9 @@ picotear|dziobać|od pico „dziób”
 olfatear|węszyć|od olfato „węch”
 rascar|drapać|od tego rascarse „drapać się”; łac. ludowa rasicare
 escarbar|grzebać (w ziemi)|niepewne; może z późnołac. scarifare „drapać”
+escupir|pluć|łac. ludowa exconspuere
+pellizcar|szczypać|niepewne; może od łac. vellicare „skubać”
+atrapar|łapać, chwytać|franc. attraper, od trappe „pułapka”
 revolotear|trzepotać, fruwać|od volar „latać”
 avanzar|posuwać się naprzód|z późnołac. abante „przed”
 trepar|wspinać się|od dźwięku tupania „trep”

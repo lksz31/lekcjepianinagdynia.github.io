@@ -18,6 +18,7 @@ export const ZAKUPY={
 export const MOWI={
  kram:[['Para ti, este es el precio.','Dla ciebie taka jest cena.'],['Todo fresco. Mira sin prisa.','Wszystko świeże. Oglądaj spokojnie.'],['Para ti, más barato. No lo digas.','Dla ciebie taniej. Nie mów nikomu.']],
  pedro:[['La madera está cara. Para ti, más.','Drewno jest drogie. Dla ciebie droższe.'],['Mira, toca. No muerden.','Oglądaj, dotykaj. Nie gryzą.'],['A ti te hago un buen precio.','Tobie zrobię dobrą cenę.']],
- paco:[['Si no hay otra cosa…','Jeśli nie ma nic innego…'],['A ver qué traes.','Zobaczmy, co przynosisz.'],['Lo tuyo siempre lo compro bien.','Od ciebie zawsze dobrze kupuję.']]
+ paco:[['Si no hay otra cosa…','Jeśli nie ma nic innego…'],['A ver qué traes.','Zobaczmy, co przynosisz.'],['Lo tuyo siempre lo compro bien.','Od ciebie zawsze dobrze kupuję.']],
+ mar:[['El mar me lo da gratis. Tú no.','Morze daje mi to za darmo. Ty nie.'],['Huele a fresco. A ver.','Pachnie świeżo. Zobaczmy.'],['El mar te quiere. Yo también, un poco.','Morze cię lubi. Ja też, trochę.']]
 };
 export const PUSTO=['Hoy no me queda dinero. Primero tengo que vender.','Nie mam dziś więcej pieniędzy. Najpierw muszę coś sprzedać.'];

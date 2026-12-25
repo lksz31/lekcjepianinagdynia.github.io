@@ -445,3 +445,5 @@ N444|każda postać|He visto tu almendro. ¡Qué bien crece!|arboles.js
 N445|każda postać|¿Ese almendro es tuyo? ¡Qué bonito está el camino!|arboles.js
 N446|każda postać|He visto tu granado. ¡Qué bien crece!|arboles.js
 N447|każda postać|¿Ese granado es tuyo? ¡Qué bonito está el camino!|arboles.js
+N448|mar|En las ostras de las rocas. Pero casi todas están vacías.|conchas.js
+N449|mar|Por detrás. Si vas por delante, él te coge a ti.|conchas.js

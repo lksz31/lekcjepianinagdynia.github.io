@@ -7,9 +7,9 @@ import {RZECZY,PLONY} from './dane.js';
 import {MOWI,PUSTO} from './handel-dane.js';
 import {stworzKoszyk} from './cesta.js';
 const {THREE,daj,grupa,walec,klocek,macierz,w,scena}=X,{max,min,round,floor,sin,cos}=Math;
-const START={kram:90,paco:45,pedro:60,ines:30};
-/* Lola bierze wszystko, a piekarz i stolarz to, czego potrzebują do pracy: i płacą za to trochę lepiej */
-const BIERZE={paco:['harina','trigo','huevo','miel'],pedro:['madera','hierro','cobre']},LEPIEJ=1.15;
+const START={kram:90,paco:45,pedro:60,ines:30,mar:50};
+/* Lola bierze wszystko, a piekarz, stolarz i rybaczka to, czego potrzebują do pracy: i płacą za to trochę lepiej */
+const BIERZE={paco:['harina','trigo','huevo','miel'],pedro:['madera','hierro','cobre'],mar:['ostra','almeja','mejillon','cangrejo','sardina','dorada','trucha','pulpo']},LEPIEJ=1.15;
 const DROZEJ=[1.4,1.2,1,.9,.8],SKUP=[.65,.82,1,1.1,1.2];
 /* s: sympatia −2…2; kupujemy: ile zapłacimy, sprzedajemy: ile dostaniemy */
 export const cenaDla=(c,s)=>s<0?max(c-s,round(c*DROZEJ[s+2])):s>0?max(1,min(c-(c>1?1:0),round(c*DROZEJ[s+2]))):c;
@@ -30,7 +30,7 @@ export function stworzHandel(G){
     for(const i in PLONY){const [es,pl,e]=RZECZY[i],c=cenaDla(PLONY[i],s);n.append(wiersz(e,es,P.nasiona[i]?` (tienes ${P.nasiona[i]})`:'',c,'Comprar',()=>{if(P.monety<c)return;place('kram',c);P.nasiona[i]=(P.nasiona[i]||0)+1;G.nasiono(i);poznaj(es,pl,null,true);DZ.wez();zapisz();odswiez()},P.monety>=c))}t.append(n);pokaz(t,'kram',targ)}
   function katalog(){const t=tablica('pedro','Muebles de Pedro'),s=st('pedro');t.append(el('p','','Los muebles se ponen en una casa con paredes.'));const u=el('ul');
     for(const n in W.MEBLE){const [es,pl,b]=W.MEBLE[n],c=cenaDla(b,s);u.append(wiersz('🪑',es,P.meble[n]>0?` (tienes ${P.meble[n]})`:'',c,'Comprar',()=>{if(P.monety<c)return;place('pedro',c);P.meble[n]=(P.meble[n]||0)+1;poznaj(es,pl,null,true);DZ.wez();zapisz();otw=null;G.wezMebel(n)},P.monety>=c))}t.append(u);pokaz(t,'pedro',katalog)}
-  const skup=id=>{const t=tablica(id,id==='paco'?'La panadería':'El taller');sprzedaz(t,id);pokaz(t,id,()=>skup(id))};
+  const skup=id=>{const t=tablica(id,{paco:'La panadería',pedro:'El taller',mar:'Pescado y marisco'}[id]);sprzedaz(t,id);pokaz(t,id,()=>skup(id))};
   function odswiez(){if(!otw)return;if(G.$('arkusz').hidden||!G.$('arkusz').querySelector('.tablica')){otw=null;return}otw.co()}
   /* rzeczy odkupione od nas trafiają na stragan i stamtąd do sąsiadów */
   const zUtargu=(id,m)=>{const k=kasa(),T=S().towar??=[];k[id]=ma(id)+m;if(id==='kram')for(const i of T.splice(0,2))k[id]+=round(RZECZY[i][3]*1.25)};
@@ -41,7 +41,7 @@ export function stworzHandel(G){
   const kosz=stworzKoszyk({...G,S,place});
   return{targ,katalog,ma,kosz,
     opcje(id){const o=[];if(id==='kram'&&kosz.mam())o.push({es:'Quiero pagar.',pl:'Chcę zapłacić.',f:kosz.plac});if(id==='kram')o.push({es:'Quiero comprar y vender.',pl:'Chcę kupić i sprzedać.',f:targ});if(id==='pedro')o.push({es:'¿Puedo ver los muebles?',pl:'Mogę zobaczyć meble?',f:katalog});
-      if(BIERZE[id]&&Object.keys(P.plecak).some(chce(id)))o.push(id==='paco'?{es:'¿Necesitas algo para el horno?',pl:'Potrzebujesz czegoś do pieca?',f:()=>skup(id)}:{es:'¿Necesitas material para el taller?',pl:'Potrzebujesz materiału do warsztatu?',f:()=>skup(id)});
+      if(BIERZE[id]&&Object.keys(P.plecak).some(chce(id)))o.push(id==='paco'?{es:'¿Necesitas algo para el horno?',pl:'Potrzebujesz czegoś do pieca?',f:()=>skup(id)}:id==='mar'?{es:'Traigo pescado y marisco.',pl:'Mam ryby i owoce morza.',f:()=>skup(id)}:{es:'¿Necesitas material para el taller?',pl:'Potrzebujesz materiału do warsztatu?',f:()=>skup(id)});
       if(id==='ines'&&P.pocz)o.push({es:'Tengo fotos nuevas.',pl:`Mam nowe zdjęcia na pocztówki (${P.pocz}).`,f(){const c=skupDla(3,st(id)),n=min(P.pocz,floor(ma(id)/c));if(!n)return G.mow(id,...PUSTO);P.pocz-=n;zapisz();zrob('handel',{s:id,f:n});G.mow(id,...(c>3?['¡Qué bonitas! Cuatro monedas por cada una.','Jakie ładne! Cztery monety za każde.']:c<3?['Dos monedas por cada una. No están mal.','Dwie monety za każde. Nie są złe.']:['¡Qué bonitas! Tres monedas por cada una.','Jakie ładne! Trzy monety za każde.']))}});return o},
     /* liczy gospodarz */
     regula(kto,d){const id=d.s,k=kasa();if(!Object.hasOwn(START,id))return;const s=corro.poziom(id,kto),nie=()=>powiedz(kto,{han:{i:d.i,c:0}});
@@ -51,5 +51,5 @@ export function stworzHandel(G){
     odswiez,
     tyk(){const n=min(48,Math.ceil(ma('kram')/3));if(!kupka)skrzynka();if(n!==widac){widac=n;kupka.count=n}},
     /* sąsiad zapłacił: raz dziennie za każde spotkanie; nadwyżkę sprzedawca odkłada nocą w domu */
-    host(charla){const s=S();if(s.kasaD!==s.dz){s.kasaD=s.dz;s.utarg=[];const k=kasa();for(const id in START)if(ma(id)>START[id]*2)k[id]=round((ma(id)+START[id]*2)/2)}
+    host(charla){const s=S();if(s.kasaD!==s.dz){s.kasaD=s.dz;s.utarg=[];const k=kasa();for(const id in START)if(ma(id)>START[id]*2)k[id]=round((ma(id)+START[id]*2)/2);/* połów odpływa rano na targ w mieście */k.mar=max(ma('mar'),START.mar)}
       for(const e of charla.zakupy()){if(s.utarg.includes(e.n))continue;s.utarg.push(e.n);zUtargu(e.sp,e.m);G.rozglos()}}}}

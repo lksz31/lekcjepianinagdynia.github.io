@@ -30,6 +30,9 @@ Quiero construir la mía.|construir|budować|casa mia propia
 ¿Haces muebles?|la carpintería|stolarstwo|haces muebles carpintero trabajo
 El martillo está enamorado del jueves.
 ¿Dónde hay peces?|los peces|ryby|pez pescar pescado
+¿Dónde hay perlas?|la perla|perła|perlas ostra ostras buscar
+¿Cómo se coge un cangrejo?|el cangrejo|krab|cangrejos atrapar pinzas coger
+Traigo pescado y marisco.|el marisco|owoce morza|vender pescado almejas ostras mejillones cangrejos
 ¿Quién vive en el faro?|el faro|latarnia morska|vive
 La ola lleva gafas de pan.
 ¿Quién decía eso?|ella|ona|quien decia eso
