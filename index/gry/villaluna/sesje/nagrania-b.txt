@@ -70,3 +70,4 @@ N069|ladron|¿Y me llamas a mí? … Ya voy.|wolanie.js
 N070|kram|¡Que ya voy, que ya voy!|wolanie.js
 N071|benito|¡Voy! ¡Sigue gritando, que te oigo!|wolanie.js
 N072|carmen|¡Ya voy! ¡No te me pongas a llorar!|wolanie.js
+N073|ladron|¡Ocupado!|retrete.js

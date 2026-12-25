@@ -1,14 +1,15 @@
-/* Wieża z dzwonem: na dole mieszka Zorro. Izba jest wąska, za to wysoka na dwa piętra, bo to zwykły szyb wieży: drabina idzie do klapy pod dzwonem,
+/* Wieża z dzwonem: na dole mieszka Zorro. Izba jest wąska, za to wysoka na dwa piętra, bo to zwykły szyb wieży: drabina idzie do klapy, wyżej są komora zegara i dzwon (campanario.js),
    z góry zwisa lina i kamienne ciężary zegara. Rzeczy są jego: muszki na sznurku, pasjans, kreski węglem przy stole. */
 import * as X from './silnik.js';
-import {izba,U,PRACA,NARZ} from './izby.js';
+import {izba,U,PRACA,KUCHNIE,NARZ} from './izby.js';
 import {kij,obrecz} from './obejscia.js';
-const {THREE,V,w,tu,macierz,daj,klocek,decha,walec,luk,toczony,rng}=X,{sin,cos,PI,abs}=Math;
-const {mu,bl,na,odc,polka,lampaW,swieca,lozko,krz,stolik,buty,kubek,dywan,kul,D_}=NARZ,S=(...a)=>NARZ.S(...a),r=rng(1717);
+import {komora,quinque} from './campanario.js';
+const {THREE,V,w,tu,macierz,daj,grupa,klocek,decha,walec,luk,toczony,rng}=X,{sin,cos,PI,abs,min,max}=Math,A_=1.74,B_=1.74;
+const {mu,bl,na,odc,polka,swieca,lozko,krz,stolik,buty,kubek,dywan,kul,D_}=NARZ,S=(...a)=>NARZ.S(...a),r=rng(1717);
 const H1=5.6,TYL=[[0,.66,1.40,2.40]],GORA=[0,.46,4.45,5.25];
 export const LINA_W=[.66,1.55,-1.36];                                                        // lina w środku (układ wieży)
 /* mury dolnej części wieży; dzwonnica() z silnik.js woła to zamiast pełnej bryły */
-export const mury=izba('ladron',{h1:H1,tyl:TYL,przod:[GORA],pietra:[[0,3],[3,H1]],podl:[0xc8b8a0,1],pas:0xb8765a,klapa:[1.14,-1.02],bezDolu:1,moc:3});
+export const mury=izba('ladron',{h1:H1,tyl:TYL,przod:[GORA],pietra:[[0,3],[3,H1]],podl:[0xc8b8a0,1],pas:0xb8765a,bezDolu:1,szyb:[[0,1.05,7.775,8.825]],wycz:[4,-1.38,-.66],moc:3});
 export function wiezaDol(){const KOL=0xe8c88f,DRZ=0x5a4030;mury({sz:4,wy:10,gl:4,dx:0,okna:[],kol:0xfff6e6,pas:0xd8c4a4,drzwi:DRZ,okien:DRZ,izba:1});
   // kamienny cokół z przerwą na drzwi
   daj('mur',klocek(4.2,1.1,.14,.5),0,.55,-2.03);for(const e of [-1,1]){daj('mur',klocek(.14,1.1,4.2,.5),e*2.03,.55,0);daj('mur',klocek(1.25,1.1,.14,.5),e*1.475,.55,2.03)}
@@ -22,8 +23,8 @@ const muszka=(k,k2)=>{for(const e of [-1,1]){const g=new THREE.SphereGeometry(.0
 U.ladron=D=>{const {A,B,h1}=D,su=h1-.16,LEW=-A;
   // łóżko pod oknem, w nogach złożony koc
   na(-A+1.02,0,-B+.56,PI/2,()=>lozko(0x7a4632,0xe0b070));D.loz={x:-A+1.02,z:-B+.56,k:PI/2,g:.62,bok:[.36,-.34]};na(.02,0,-.12,.1,()=>dywan(1.05,.66,0x8a4a34,[0xe0b070,0x4a5a4a]));
-  // drabina do klapy pod dzwonem
-  {const x0=.98,x1=1.42,z=-1.02;for(const e of [-1,1])kij(x0,0,z+e*.21,x1,su-.02,z+e*.19,.030,D_.zl);for(let i=0;i<17;i++){const t=(i+.7)/17.4,x=x0+(x1-x0)*t;kij(x,su*t,z-.21,x,su*t,z+.21,.017,D_.so)}mu(1.04,z,.17);S('la escalera de mano','drabina',1.08,1.4,z,.32);S('el peldaño','szczebel; stopień',1.02,.75,z,.14)}
+  // drabina do klapy: samą drabinę stawia campanario.js, tu tylko jej słowa
+  {const z=-1.02;mu(1.04,z,.17);S('la escalera de mano','drabina',1.08,1.4,z,.32);S('el peldaño','szczebel; stopień',1.02,.75,z,.14)}
   // oliwiarka przy drabinie: co wieczór smaruje oś dzwonu
   na(1.50,0,-.62,.7,()=>{daj('metal',toczony([[0,0],[.060,0],[.064,.012],[.060,.050],[.030,.095],[.014,.115],[.012,.125],[0,.125]],22),0,0,0,0,0,0,0x5a7a8a);kij(0,.12,0,.10,.20,0,.006,0xb0a070,'metal',.0035);daj('metal',obrecz(.032,.006,14,PI),-.062,.055,0,0,0,PI/2,0x4a6a7a);S('la aceitera','oliwiarka',.02,.10,0,.11)});
   // lina dzwonu: przechodzi przez dziurę w suficie, na końcu węzły, a nadmiar leży zwinięty
@@ -40,8 +41,17 @@ U.ladron=D=>{const {A,B,h1}=D,su=h1-.16,LEW=-A;
     // kufer z okuciami
     daj('drewno',klocek(.86,.36,.42),0,.20,.22,0,0,0,0x7a5236);daj('drewno',new THREE.CylinderGeometry(.215,.215,.86,20,1,false,0,PI).rotateZ(PI/2).scale(1,.55,1),0,.385,.22,0,0,0,0x86603e);for(const e of [-1,1]){daj('zelazo',klocek(.045,.37,.435),e*.28,.20,.22);daj('zelazo',new THREE.CylinderGeometry(.220,.220,.045,20,1,false,0,PI).rotateZ(PI/2).scale(1,.57,1),e*.28,.387,.22);daj('zelazo',obrecz(.05,.009,14,PI),e*.44,.24,.22,PI/2,0,PI)}daj('metal',klocek(.07,.09,.012),0,.36,.436,0,0,0,D_.oc);bl(-.32,.22,.32,.22,.23);S('el baúl','kufer',0,.30,.40,.30)});
   // przy drzwiach: skrzynka z prymusem, buty i parasol
-  na(A-.28,0,B-.30,0,()=>{for(let i=0;i<4;i++)for(const e of [-1,1]){daj('drewno',decha(.42,.016,.088),0,.06+i*.105,e*.19,0,PI/2,0,odc(0xb08a5a));daj('drewno',decha(.38,.016,.088),e*.20,.06+i*.105,0,PI/2,PI/2,0,odc(0xb08a5a))}daj('drewno',klocek(.44,.018,.42),0,.445,0,0,0,0,0xb99468);daj('metal',toczony([[0,0],[.085,0],[.095,.02],[.090,.065],[.02,.085],[.018,.12],[.05,.128],[.05,.14],[0,.14]],24),0,.455,0,0,0,0,0xc89a3a);for(let i=0;i<3;i++){const a=i*2.094;kij(sin(a)*.085,.50,cos(a)*.085,sin(a)*.085,.62,cos(a)*.085,.004,0x5a5a58,'zelazo')}daj('zelazo',obrecz(.085,.005,22).rotateX(PI/2),0,.62,0);daj('metal',toczony([[0,0],[.078,0],[.086,.10],[.090,.105],[.082,.105],[.074,.010],[0,.010]],24),0,.625,0,0,0,0,0x9aa4a8);kij(.08,.70,0,.24,.73,.02,.009,0x2a2624,'gladki');mu(0,0,.24);S('el hornillo','kuchenka turystyczna, prymus',0,.52,0,.13);S('el cazo','rondelek',0,.68,0,.10)});
+  na(A-.28,0,B-.30,-PI/2,()=>{for(let i=0;i<4;i++)for(const e of [-1,1]){daj('drewno',decha(.42,.016,.088),0,.06+i*.105,e*.19,0,PI/2,0,odc(0xb08a5a));daj('drewno',decha(.38,.016,.088),e*.20,.06+i*.105,0,PI/2,PI/2,0,odc(0xb08a5a))}daj('drewno',klocek(.44,.018,.42),0,.445,0,0,0,0,0xb99468);daj('metal',toczony([[0,0],[.085,0],[.095,.02],[.090,.065],[.02,.085],[.018,.12],[.05,.128],[.05,.14],[0,.14]],24),0,.455,0,0,0,0,0xc89a3a);for(let i=0;i<3;i++){const a=i*2.094;kij(sin(a)*.085,.50,cos(a)*.085,sin(a)*.085,.62,cos(a)*.085,.004,0x5a5a58,'zelazo')}daj('zelazo',obrecz(.085,.005,22).rotateX(PI/2),0,.62,0);daj('metal',toczony([[0,0],[.078,0],[.086,.10],[.090,.105],[.082,.105],[.074,.010],[0,.010]],24),0,.625,0,0,0,0,0x9aa4a8);kij(.08,.70,0,.24,.73,.02,.009,0x2a2624,'gladki');mu(0,0,.24);
+    // płomień pod rondelkiem: widać go tylko wtedy, gdy ktoś gotuje
+    {const g=grupa(()=>{X.mat.plomien??=new THREE.MeshBasicMaterial({color:0x7ab4ff,transparent:true,opacity:.75,depthWrite:false,blending:THREE.AdditiveBlending});X.mat.plomien2??=new THREE.MeshBasicMaterial({color:0xffb050,transparent:true,opacity:.8,depthWrite:false,blending:THREE.AdditiveBlending});for(let i=0;i<10;i++){const a=i*PI/5;daj('plomien',walec(.002,.011,.045,8),sin(a)*.040,.618-.022,cos(a)*.040);daj('plomien2',walec(.001,.005,.020,6),sin(a)*.040,.618-.030,cos(a)*.040)}});g.applyMatrix4(tu());g.visible=false;(D.ruch??=[]).push(g);D.plomien=g}S('el hornillo','kuchenka turystyczna, prymus',0,.52,0,.13);S('el cazo','rondelek',0,.68,0,.10)});
+  // bańka z naftą przy drzwiach: idzie i do prymusa, i do lampy; na skrzynce zapałki
+  na(-A+.66,0,B-.17,2.9,()=>{daj('metal',toczony([[0,0],[.108,0],[.112,.012],[.112,.235],[.100,.262],[.036,.292],[.034,.322],[0,.322]],30),0,0,0,0,0,0,0x7f8f86);for(const y of [.05,.20])daj('metal',obrecz(.1125,.004,34).rotateX(PI/2),0,y,0,0,0,0,0x6a7a72);daj('zelazo',walec(.024,.024,.030,16),0,.336,0);daj('metal',obrecz(.062,.0065,18,PI),0,.272,0,0,0,0,0x5a5a58);kij(-.028,.300,0,-.095,.330,.055,.010,0x7f8f86,'metal',.007);daj('kolor',klocek(.115,.085,.002),0,.130,.1125,0,0,0,0xe9dcc0);daj('kolor',klocek(.095,.012,.002),0,.150,.1138,0,0,0,0xa8483a);mu(0,0,.10);S('el queroseno','nafta',0,.17,.02,.14)});
+  na(A-.41,.454,B-.44,.5,()=>{daj('kolor',klocek(.056,.016,.036),0,.008,0,0,0,0,0xb23a2c);daj('kolor',klocek(.057,.010,.004),0,.008,.018,0,0,0,0x5a3a2a);for(const [x,z,k] of [[.052,.01,.3],[.060,.018,.9]]){kij(x,.003,z,x+cos(k)*.042,.003,z-sin(k)*.042,.0014,0xe2c898);daj('kolor',kul(.0026,1.4,1,1,8),x+cos(k)*.042,.0035,z-sin(k)*.042,0,0,0,0xa03228)}S('la cerilla','zapałka',.03,.012,.004,.05)});
   buty(-A+.24,B-.22,PI-.2,0x3a2a22);
   {const x=-A+.10,z=B-.10;kij(x+.10,.02,z-.05,x+.02,.80,z,.030,0x2f3a4a,'kolor',.012);kij(x+.02,.80,z,x+.01,.92,z,.008,0x7a5236);daj('drewno',obrecz(.034,.008,14,PI),x+.044,.92,z,0,0,0,0x7a5236);S('el paraguas','parasol',x+.05,.55,z,.16)}
-  S('la torre','wieża',-.4,3.6,-B+.1,.7);D.lam=lampaW(.12,su,.30,0x9a4a34,3.05)};
+  S('la torre','wieża',-.4,3.6,-B+.1,.7);D.lam=quinque(.12,su,.30,3.05,S,'lampa_ladron');w(macierz(0,-.16,0),()=>komora(D))};
 PRACA.ladron={x:-.86,z:.36,k:-PI/2};
+/* śniadanie po wstaniu i późna kolacja: miesza w rondelku na prymusie */
+const COCINAR={v:['cocinar','gotować'],zd:['El Zorro está cocinando en el hornillo.','Zorro gotuje na prymusie.'],k:[0,.74,.55],rz:{cuchara(){kij(0,.01,0,0,.36,0,.0065,0xc89a62);daj('drewno',kul(.021,1,1.25,.5,12),0,0,0,0,0,0,0xc89a62)}},
+  r(t,u){const a=t*2.3,x=sin(a)*.030,z=cos(a)*.026,g=max(0,sin(t*.42)-.9)*7,q=min(1,g);/* figura jest pochylona, więc punkty liczą się z tym pochyleniem */u.cuchara.position.set(x-.01,.755+.19*q,.466+z-.10*q);u.cuchara.rotation.set(-.30+.4*q,0,-.26);u.chwyt(1,0,.31,0,u.cuchara);u.chwyt(2,-.195,.830,.455);return{l:-1.1,p:-.9,poch:.16-.05*q,obr:.03*sin(t*.6)}}};
+KUCHNIE.ladron={x:A_-.86,z:B_-.32,k:PI/2,zaj:COCINAR,pory:[[9.65,10.12],[23.2,.35]]};

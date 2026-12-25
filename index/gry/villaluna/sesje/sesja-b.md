@@ -1,4 +1,4 @@
-PRACUJĘ, ostatni znak 25.12 12:26 UTC, następny krok: wieża La Campana i Zorro. (Od OP: sesja A nie pracuje do soboty 26.12, godz. 8:00; do tego czasu nic nie trafia na main, a B zbiera gotowe commity w `Do scalenia`.)
+PRACUJĘ, ostatni znak 25.12 13:20 UTC, następny krok: dłuższa doba i noc. (Od OP: sesja A nie pracuje do soboty 26.12, godz. 8:00; do tego czasu nic nie trafia na main, a B zbiera gotowe commity w `Do scalenia`.)
 
 Do scalenia: `3499cedd` (zawiera wszystko z `ab994e75` i `84d4fdbc` z main, a do tego: owady chodzą i mają nazwy: `robaczki.js`; do mieszkańców mówi się bez klikania: `uszy.js`, `sluch.js`; bez napisów, kto ma siekierę, można o to zapytać: `pytania.js`, `tematy.js`; wizjer aparatu bez kropek; wołanie o pomoc, fałszywy alarm i lina: `wolanie.js`, `chodzenie.js`: `brzeg`; głosy na żywo według O-B2: `glos-zywy.js`; niebo przypięte do kuli: `pedzel.js`. `narzedzia/start.cjs` bez błędów. Nie sprawdzono: prawdziwe mikrofony i telefony, nowe rzeczy we dwoje)
 
@@ -8,8 +8,7 @@ Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie s
 ## Teraz robię
 | Zadanie | Pliki | Miejsce na mapie | Stan |
 |---|---|---|---|
-| wieża La Campana: wejście po drabinie pod dzwon, lampa zapalana ręcznie | `torre.js`, nowy `campanario.js`, `gra.js` podłączenie | dzwonnica (−13,5; −17,5) | robię |
-| Zorro chodzi do wygódki i gotuje na prymusie (wygódka i poranne mycie już są) | `torre.js`, `retrete.js` | dzwonnica (−13,5; −17,5) i trawa za nią | robię |
+| dłuższa doba i noc: jedna liczba dla całej gry | `gra.js` (`zegar`), nowy `czas.js`, wszystkie miejsca z „50 s na godzinę” | nigdzie | robię |
 
 ## Zadania
 | Zadanie | Stan |
@@ -69,7 +68,8 @@ Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie s
 | latarnia na skalnym ostańcu przy skarpie, chwiejny, wpół zniszczony mostek | czeka |
 | jaskółki i ich gniazda pod okapami | czeka |
 | Zorro: wygódka i poranne mycie za wieżą | gotowe na tej gałęzi (`retrete.js`) |
-| Zorro: chodzi do wygódki, gotuje na prymusie | czeka, zaraz po słuchaniu |
+| Zorro: chodzi do wygódki (drzwi się otwierają, zajęte = „¡Ocupado!”), myje łapy, rano i późnym wieczorem gotuje na prymusie | gotowe na tej gałęzi (`retrete.js`: `aseo`, `stworzWygodke`; `torre.js`: `KUCHNIE`; `goscina.js`: `miejsceP`) |
+| wieża La Campana: drabiną do komory zegara, drugą pod dzwon; dzwon się kołysze; lampa naftowa „el quinqué” zapalana ręcznie | gotowe na tej gałęzi (`campanario.js`) |
 | mieszkańcy czasem rano kąpią się w jeziorze | czeka |
 | głazy narzutowe w dolinie rzeki | gotowe na tej gałęzi (`eratyki.js`) |
 | ptaki latają i śpiewają o swoich porach | czeka; `ptaki.js` jest Twój, patrz P-B2 |

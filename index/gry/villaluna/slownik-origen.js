@@ -1502,6 +1502,11 @@ enrollar|zwijać|od rollo „rolka”, łac. rotulus
 la fotografía|zdjęcie|gr. phōs, phōtós „światło” + gráphein „pisać, rysować”; skrót: la foto
 el agua de lluvia|deszczówka|dosłownie „woda z deszczu”
 la pesa|odważnik; ciężarek|od pesar „ważyć”
+la cadena|łańcuch|łac. catena „łańcuch”
+la grasa|smar; tłuszcz|od graso „tłusty”, łac. crassus „gruby”
+el badajo|serce dzwonu|łac. battuaculum, od battuere „bić”
+el queroseno|nafta|z gr. kerós „wosk”
+la esfera|tarcza zegara; kula|gr. sphaira „kula”
 la pesca|połów|od pescar
 el pescado|ryba (na talerzu)|łac. piscis
 el pescador|rybak|łac. piscator

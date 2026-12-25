@@ -18,7 +18,7 @@ import {port} from './port.js';
 import {Pismo,kapnij} from './pismo.js';
 import {obejscia,stragan} from './obejscia.js';
 import {markiza} from './markiza.js';
-import {wiezaDol} from './torre.js';
+import {wiezaDol} from './torre.js';import {gora} from './campanario.js';
 
 /* ---------- siatka terenu: raz policzona, potem czytana przez obraz, trawę i chodzenie ---------- */
 const HT=new Float32Array((NX+1)*(NZ+1));
@@ -249,7 +249,7 @@ export function wies(){
   dom(-.68,18.2,{...B,nisko:1,izba:izba('luis',{podl:[0x8f6a44],pas:0x6a86a8}),sz:8.4,wy:4.6,gl:6,dx:1.7,okna:[[-2.4,1.85],[-.2,1.85]],okien:0x4a6fa0,pas:0x4a6fa0,slowa(){szyld('libro',1.7,3.5,3.14,1.8);slowo('la ventana','okno',-2.4,1.85,3,.95,2.75);slowo('el tejado','dach',.6,5.3,1.7,1.5,5.6);drzwi('luis',1.7)}});
   dom(-1.3,18.4,{...B,nisko:1,izba:izba('kram',{p2:3.8,balk:[-.2,4.95,1.1,2.1],sch:1,podl:[0xc88a60,1],pas:0xe8a878}),sz:9,wy:6.4,gl:6.2,dx:-.4,kol:0xffd9b0,pas:0x9c4a33,okna:[[-3,1.8],[2.7,1.8],[-3,4.6],[2.9,4.6]],balkon:[-.2,3.75,2.8],slowa(){okno(-.2,4.95,3.1,{...B,sz:1.1,wy:2.1,kwiaty:0});slowo('la casa','dom',2.7,3.2,3.1,1.4,3.2)}});
   dom(-1.92,18.4,{...B,izba:izba('duende',{podl:[0x9a9080]}),sz:8,wy:4.4,gl:6,dx:1.8,kol:0xe8e2d4,okna:[[-1.9,1.8,{kwiaty:0}]],okien:0x7a8a7a,drzwi:0x8a7a68,pnacze:[.3,1.5,3],pas:0x8f9a88,slowa(){szyld('ventana',1.8,3.45,3.14,1.8);drzwi('duende',1.8)}});
-  dzwonnica(-13.5,-17.5,wiezaDol);w(macierz(-13.5,0,-17.5,.7),()=>{szyld('campana',0,3.3,2.06,1.9);daj('kolor',walec(.022,.022,5.6,7),1.35,4,2.2,0,0,0,0xd8c090);daj('kolor',new THREE.SphereGeometry(.06,10,8),1.35,1.2,2.2,0,0,0,0xd8c090);slowo('la cuerda','lina',1.35,1.9,2.2,.45,2.2);drzwi('ladron',.2,2.3);
+  dzwonnica(-13.5,-17.5,wiezaDol,gora);w(macierz(-13.5,0,-17.5,.7),()=>{szyld('campana',0,3.3,2.06,1.9);daj('kolor',walec(.022,.022,5.6,7),1.35,4,2.2,0,0,0,0xd8c090);daj('kolor',new THREE.SphereGeometry(.06,10,8),1.35,1.2,2.2,0,0,0,0xd8c090);slowo('la cuerda','lina',1.35,1.9,2.2,.45,2.2);drzwi('ladron',.2,2.3);
     // zegar na wieży: tarcza, a wskazówki rusza gra
     daj('kolor',walec(.6,.6,.03,36).rotateX(Math.PI/2),0,8.3,2.03,0,0,0,0xfbf4e2);for(let i=0;i<12;i++){const a=i*Math.PI/6;daj('zelazo',klocek(.035,.12,.02),Math.sin(a)*.5,8.3+Math.cos(a)*.5,2.05,0,0,-a)}const p=V(0,8.3,2.07).applyMatrix4(tu());for(const [n,l] of [['godz',.3],['min',.46]]){const m=new THREE.Mesh(klocek(.045,l,.015).translate(0,l/2-.05,0),mat.zelazo);m.position.copy(p);m.rotation.set(0,.7,0,'YXZ');scena.add(m);ZEGAR[n]=m}slowo('el reloj','zegar',0,8.3,2,.8,9.1)});
   // tablica Alby na rynku: ostatni, niczyj szyld
