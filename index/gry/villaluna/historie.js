@@ -14,8 +14,8 @@ const goly=t=>t.toLowerCase().match(/[\p{L}]+/gu)||[],los=(...a)=>{let h=2166136
 export const TRUDNE=HISTORIE.map(h=>h.s.flatMap((s,i)=>[...s[0].matchAll(/\*([^*]+)\*/g)].map(m=>[m[1],i+1])));
 export const SLOWA_HISTORII=()=>HISTORIE.flatMap(h=>[...h.w.map(q=>[q[0],q[1]]),...h.x.map(q=>[q[0],q[1]]),...(h.r?[[h.r[1],h.r[2]]]:[])]);
 export const IMIONA_HISTORII=Object.fromEntries('Anselmo Benita Casilda Dorotea Elvira Evaristo Fermín Julián Nicanor Nora Ramón Robledo Tomás Vera'.split(' ').map(i=>[i.toLowerCase(),[i,'imię',''] ]));
-/* próba światła latarni: adres gry z dopiskiem ?latarnia=a, b albo c */
-const LAT=' abc'.indexOf(new URLSearchParams(location.search).get('latarnia')||' ');
+/* światło latarni: wybrana jest cienka linia z małą aureolą (4); dawne próby: adres gry z dopiskiem ?latarnia=a, b albo c */
+const LAT=Math.max(0,' abc'.indexOf(new URLSearchParams(location.search).get('latarnia')||' '))||4;
 const FRAZA='todos oímos su voz',PROG=nr=>nr<6?0:nr<11?4:8;
 /* jak się je znajduje: nazwa, tłumaczenie, co zrobić */
 const CO={1:['el serrín','trociny','Remueve el serrín'],3:['la caja de lata','blaszane pudełko','Mira debajo de la lámpara'],4:['la caja de naranjas','skrzynka pomarańczy','Busca debajo de las naranjas'],5:['el espantapájaros','strach na wróble','Mira detrás del espantapájaros'],7:['la bicicleta','rower','Mira en la cesta'],8:['el abrigo','płaszcz','Mira en el bolsillo'],9:['la piedra suelta','luźny kamień','Levanta la piedra suelta'],10:['los platos','talerze','Mira detrás de los platos'],11:['el mostrador','lada','Mira debajo del mostrador'],12:['la barca','łódka','Mira debajo de la barca'],13:['la baldosa rota','pęknięta płytka','Levanta la baldosa rota'],14:['el tubo del mapa','tuba na mapę','Mira dentro del tubo'],15:['el libro caído','książka, która spadła','Recógelo']};
@@ -140,7 +140,7 @@ export function stworzHistorie({P,S,ja,nr,npc,zrob,gzik,el,esT,zapisz,DZ,Lektor,
   /* latarnia mruga: długo, krótko, długo; a potem raz w nocy zatrzymuje się na chwilę na osobie stojącej nad wodą */
   function latarnia(dt,t,ciemno){const b=W.BLASK,s=S(),p=(t%11),bl=p<2.2?1:p<2.7?0:p<3.3?1:p<3.8?0:p<6?1:p<6.5?0:1,m=spokojnie?.75+.25*gl(0,1,bl):bl?1:.12;
     if(snopT>0)snopT-=dt;else{const kr=dt*.5;if(ciemno>.5&&dni(9)>=1&&P.snop!==s.dz&&ja.y<X.MORZE+7&&ja.z<-52){const c=Math.atan2(ja.x-b.position.x,ja.z-b.position.z),r=((c-snop)%PI+PI)%PI;if(r<kr+.004){snop+=r;snopT=3;P.snop=s.dz;zapisz()}else snop+=kr}else snop+=kr}
-    b.rotation.y=snop;b.userData.m.opacity=ciemno*.16*(snopT>0?1.5:m);const tr=LAT||window.LATARNIA|0;b.visible=ciemno>.02&&!ja.jask&&!tr;const by=snopT>0?1.25:m;swiec.b=swiec.b===undefined?by:swiec.b+(by-swiec.b)*(1-Math.exp(-dt*7));swiec(tr,dt,b.position,snop,ciemno,swiec.b,X.kam.position,!ja.jask,W.grunt,!!wewn?.())}
+    b.rotation.y=snop;b.userData.m.opacity=ciemno*.16*(snopT>0?1.5:m);const tr=window.LATARNIA||LAT;b.visible=ciemno>.02&&!ja.jask&&!tr;const by=snopT>0?1.25:m;swiec.b=swiec.b===undefined?by:swiec.b+(by-swiec.b)*(1-Math.exp(-dt*7));swiec(tr,dt,b.position,snop,ciemno,swiec.b,X.kam.position,!ja.jask,W.grunt,!!wewn?.())}
   /* zegar na wieży przeskakuje z trzeciej na piątą, dopóki ktoś nie przeczyta, dlaczego */
   const zegar=h=>{const g12=h%12;return g12>=4&&g12<5&&dni(15)<1?[5,0]:[g12,h%1]};
   /* okna gasną po pierwszej, a o czwartej zapalają się wszystkie naraz */

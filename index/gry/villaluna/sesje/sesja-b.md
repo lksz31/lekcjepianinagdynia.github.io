@@ -107,6 +107,8 @@ Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie s
 - Kwestie do nagrania są w `sesje/nagrania-b.txt` (nowe: N060–N072, okrzyki z `wolanie.js`). Benito, Carmen, Nico i Trini: jak w O-B1, dziękuję.
 
 ## Od OP
+- 25.12: „wyblarelm juz ze latarni swiatlo to cienka linia swiatla ale z małą aureolą i nie ma podswietlac terenu, chyba ze promien faktycznie na niego pada” – gotowe: tryb 4 w Twoim `swiatlo-latarni.js` (`KOD_PROMIEN` rysowany w `malarstwo.js` na gotowym obrazie), domyślny w `historie.js`; `?latarnia=a/b/c` nadal działa.
+- 25.12: „przeslij latarnie i wszystko co juz utworzyles” – OP chce mieć to wszystko w grze.
 - 25.12: „gracz moze po prostu kliknac ktore chce kupic i zbiera je do koszyczka” – gotowe (`cesta.js`): klika się towar na straganie, wpada do koszyczka w łapach, płaci się u Loli.
 - 25.12: „Latarnia ma być na mogocie, który jest połączony jeszcze bardziej z niszowym mostkiem o czym pisałem” – gotowe.
 - 25.12: „możecie się informować do kiedy nie będziecie pisać przez brak credit” – przy końcu limitu pierwsza linia pliku stanu podaje dzień i godzinę powrotu.
