@@ -25,19 +25,25 @@ function pudlo(r){const K=(a=.72)=>new THREE.Color(1,.90,.76).multiplyScalar(a+r
 const kUV=(u1,v1,u2,v2)=>{const [a,b]=zUV(u1,v1),[c,d]=zUV(u2,v2);return atan2(c-a,d-b)};
 export const POCZATEK=()=>[{u:[DZW.u+4.0,1.2],k:kUV(0,1,-1,1.35)},{x:38.2,z:27.6,k:2.4}].map(q=>{const [x,z]=q.u?zUV(...q.u):[q.x,q.z];return{x:+x.toFixed(2),z:+z.toFixed(2),k:+q.k.toFixed(3),kto:null,lad:[]}});
 const wzor=()=>{const r=rng(911);return{p:grupa(()=>pudlo(r)),k:grupa(()=>kolo(r))}};
+const przod=(q,z=DL)=>({x:q.x+sin(q.k)*z,z:q.z+cos(q.k)*z});
+let W0=null;
+/* nowy wóz na scenie: skrzynia z dyszlami i dwa koła */
+export function wozek(){W0??=wzor();const g=new THREE.Group(),p=new THREE.Group(),a=W0.p.clone(),K=[-1,1].map(q=>{const k=W0.k.clone();k.position.set(q*OSI,KOLO,0);if(q<0)k.rotation.y=PI;p.add(k);return k});p.add(a);g.add(p);g.rotation.order='YXZ';p.rotation.order='YXZ';scena.add(g);return{g,p,K,x:0,z:0,k:0,y:undefined,pch:.39,prz:0,ob:0,kto:null,tip:V(),sr:V(),kl:V()}}
+/* ustawia wóz na ziemi: wysokość osi, przechył na boki i pochylenie wzdłuż dyszli */
+export function poloz(o,trzymany,dt,start){
+  const s=sin(o.k),c=cos(o.k),y0=(o.y??W.grunt(o.x,o.z))+.35,yl=W.grunt(o.x+c*OSI,o.z-s*OSI,y0),yp=W.grunt(o.x-c*OSI,o.z+s*OSI,y0),y=(yl+yp)/2,e=start?1:1-Math.exp(-dt*14);o.y=o.y===undefined||start||abs(y-o.y)>1.5?y:mix(o.y,y,e);
+  const f=przod(o,trzymany?DL:2.45),yf=W.grunt(f.x,f.z,o.y+.55),wz=atan2(yf-o.y,trzymany?DL:2.45),cel=trzymany?-wz:asin(kl((.90-.035-(yf-o.y))/2.66,-.3,.6));o.pch=start?cel:mix(o.pch,cel,1-Math.exp(-dt*(trzymany?9:7)));o.prz=start?atan2(yl-yp,2*OSI):mix(o.prz,atan2(yl-yp,2*OSI),e);
+  o.g.position.set(o.x,o.y,o.z);o.g.rotation.y=o.k;/* obrót wokół osi kół, nie wokół ziemi */o.p.rotation.set(o.pch,0,o.prz);o.p.position.set(0,KOLO-KOLO*cos(o.pch),-KOLO*sin(o.pch));for(const [j,k] of o.K.entries())k.rotation.x=(j?1:-1)*0+(k.rotation.y?-o.ob:o.ob)-0;
+  o.p.updateMatrix();o.g.updateMatrix();o.tip.set(.37,.80,2.35).applyMatrix4(o.p.matrix).applyMatrix4(o.g.matrix);o.sr.set(0,.70,-.1).applyMatrix4(o.p.matrix).applyMatrix4(o.g.matrix);o.kl.set(OSI+.02,KOLO+.02,0).applyMatrix4(o.p.matrix).applyMatrix4(o.g.matrix)}
+/* dłonie postaci na dyszlach wozu o */
+const _d=V();
+export function dloniePrzyWozie(q,o){const C=q.b.chw;if(!o||!C)return;const [y,x]=naDyszlu(1.86);for(const i of [0,1]){_d.set((i?-1:1)*x,y,1.86).applyMatrix4(o.p.matrix).applyMatrix4(o.g.matrix);_d.x-=q.x;_d.z-=q.z;_d.y-=q.y;const s=sin(-q.k),c=cos(-q.k);C[i].p.set((_d.x*c+_d.z*s)/q.s,_d.y/q.s,(-_d.x*s+_d.z*c)/q.s);C[i].w=1}q.b.m.rotation.x=.07}
 export function stworzWozy({ja,S,nr,osoby,gosc,zrob,odbij,wolno,wewn,kartka,poznaj,DZ,naMoscie}){
-  let mam=null,W0=null;const l=[];
-  const przod=(q,z=DL)=>({x:q.x+sin(q.k)*z,z:q.z+cos(q.k)*z}),lista=()=>S()?.wozy||[];
-  function widok(i){if(l[i])return l[i];W0??=wzor();const g=new THREE.Group(),p=new THREE.Group(),a=W0.p.clone(),K=[-1,1].map(q=>{const k=W0.k.clone();k.position.set(q*OSI,KOLO,0);if(q<0)k.rotation.y=PI;p.add(k);return k});p.add(a);g.add(p);g.rotation.order='YXZ';p.rotation.order='YXZ';scena.add(g);
-    const o={g,p,K,x:0,z:0,k:0,y:undefined,pch:.39,prz:0,ob:0,kto:null,tip:V(),sr:V(),kl:V()};
+  let mam=null;const l=[];
+  const lista=()=>S()?.wozy||[];
+  function widok(i){if(l[i])return l[i];const o=wozek();
     przeszkody.push({get x(){return o.x},get z(){return o.z},get y(){return o.y},get r(){return mam&&mam.i===i?0:.52}});
     cele.push({es:'el carro',pl:'wóz',p:o.sr,r:.7,q:o.sr,dal:40},{es:'la vara',pl:'dyszel (drążek do ciągnięcia wozu)',p:o.tip,r:.22,q:o.tip,dal:12},{es:'la rueda',pl:'koło',p:o.kl,r:.34,q:o.kl,dal:14});return l[i]=o}
-  /* ustawia wóz na ziemi: wysokość osi, przechył na boki i pochylenie wzdłuż dyszli */
-  function poloz(o,trzymany,dt,start){
-    const s=sin(o.k),c=cos(o.k),y0=(o.y??W.grunt(o.x,o.z))+.35,yl=W.grunt(o.x+c*OSI,o.z-s*OSI,y0),yp=W.grunt(o.x-c*OSI,o.z+s*OSI,y0),y=(yl+yp)/2,e=start?1:1-Math.exp(-dt*14);o.y=o.y===undefined||start||abs(y-o.y)>1.5?y:mix(o.y,y,e);
-    const f=przod(o,trzymany?DL:2.45),yf=W.grunt(f.x,f.z,o.y+.55),wz=atan2(yf-o.y,trzymany?DL:2.45),cel=trzymany?-wz:asin(kl((.90-.035-(yf-o.y))/2.66,-.3,.6));o.pch=start?cel:mix(o.pch,cel,1-Math.exp(-dt*(trzymany?9:7)));o.prz=start?atan2(yl-yp,2*OSI):mix(o.prz,atan2(yl-yp,2*OSI),e);
-    o.g.position.set(o.x,o.y,o.z);o.g.rotation.y=o.k;/* obrót wokół osi kół, nie wokół ziemi */o.p.rotation.set(o.pch,0,o.prz);o.p.position.set(0,KOLO-KOLO*cos(o.pch),-KOLO*sin(o.pch));for(const [j,k] of o.K.entries())k.rotation.x=(j?1:-1)*0+(k.rotation.y?-o.ob:o.ob)-0;
-    o.p.updateMatrix();o.g.updateMatrix();o.tip.set(.37,.80,2.35).applyMatrix4(o.p.matrix).applyMatrix4(o.g.matrix);o.sr.set(0,.70,-.1).applyMatrix4(o.p.matrix).applyMatrix4(o.g.matrix);o.kl.set(OSI+.02,KOLO+.02,0).applyMatrix4(o.p.matrix).applyMatrix4(o.g.matrix)}
   function chwyc(i){const q=lista()[i];if(mam||!q||q.kto!=null)return;const o=l[i],f=przod(o);
     mam={i,t:0,x:ja.x,z:ja.z,k0:ja.k,v:0};ja.woz=mam;ja.idzie=null;poznaj('la vara','dyszel',null,true);DZ.stuk();zrob('woz',{i,co:'wez'})}
   function pusc(){if(!mam)return;const o=l[mam.i],i=mam.i;mam=null;ja.woz=null;ja.vx=ja.vz=0;DZ.stuk();zrob('woz',{i,co:'pusc',x:+o.x.toFixed(3),z:+o.z.toFixed(3),k:+o.k.toFixed(4)})}
@@ -80,7 +86,7 @@ export function stworzWozy({ja,S,nr,osoby,gosc,zrob,odbij,wolno,wewn,kartka,pozn
     naProgu(){for(const [i,q] of lista().entries()){const o=l[i];if(!o)continue;const f=przod(o,mam&&mam.i===i||q.kto!=null?DL:2.3),a=naPlatformie(o.x,o.z,-.14),b=naPlatformie(f.x,f.z,.1);if(a!==b&&abs(o.y-winda.y)<1.2)return i+1}return 0},
     /* figura osoby, która ciągnie: stoi między dyszlami, dłonie na drewnie */
     postac(i,q){const d=q.woz;if(!d||!l[d[0]])return null;const o=l[d[0]],f=przod(o),x0=q.x,z0=q.z;q.x=f.x;q.z=f.z;q.k=o.k;q.y=W.grunt(f.x,f.z,(q.cy||0)+.4);return hypot(q.x-x0,q.z-z0)},
-    lapy(q){const d=q.woz,o=d&&l[d[0]],C=q.b.chw;if(!o||!C)return;const [y,x]=naDyszlu(1.86);for(const i of [0,1]){_l.set((i?-1:1)*x,y,1.86).applyMatrix4(o.p.matrix).applyMatrix4(o.g.matrix);_l.x-=q.x;_l.z-=q.z;_l.y-=q.y;const s=sin(-q.k),c=cos(-q.k);C[i].p.set((_l.x*c+_l.z*s)/q.s,_l.y/q.s,(-_l.x*s+_l.z*c)/q.s);C[i].w=1}q.b.m.rotation.x=.07},
+    lapy(q){const d=q.woz;dloniePrzyWozie(q,d&&l[d[0]])},
     ustaw(){const s=S();if(!gosc()){if(!Array.isArray(s.wozy))s.wozy=POCZATEK();for(const q of s.wozy)q.kto=null}},
     tyk(dt){if(mam&&mam.t>2.5&&lista()[mam.i]?.kto!==nr()){mam=null;ja.woz=null}for(const [i,q] of lista().entries()){const nowy=!l[i],o=widok(i),moj=mam&&mam.i===i;let ruch=0;
       if(!moj){const r=q.kto!=null&&q.kto!==nr()?osoby[q.kto]?.woz:null,[cx,cz,ck]=r&&r[0]===i?[r[1],r[2],r[3]]:[q.x,q.z,q.k],d=hypot(cx-o.x,cz-o.z);if(nowy||d>12){o.x=cx;o.z=cz;o.k=ck}else{const e=1-Math.exp(-dt*9),x0=o.x,z0=o.z;o.x=mix(o.x,cx,e);o.z=mix(o.z,cz,e);o.k=obr(o.k,ck,e);ruch=(o.x-x0)*sin(o.k)+(o.z-z0)*cos(o.k);o.ob+=ruch/KOLO}}

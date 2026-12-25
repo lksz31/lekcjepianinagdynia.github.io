@@ -2,6 +2,7 @@
    sfotografować. Kropka na odbitce zapisuje wtedy czasownik i zdanie o tym, co ta osoba właśnie robi. */
 import * as X from './silnik.js';
 import {MIEJSCE} from './obejscia.js';
+import {worekG} from './izby.js';
 const {THREE,V,w,macierz,daj,grupa,klocek,walec,toczony,cele,MORZE}=X,PI=Math.PI,sin=Math.sin,cos=Math.cos,abs=Math.abs,max=Math.max,min=Math.min;
 const kul=(q,a=1,b=1,c=1,n=12)=>new THREE.SphereGeometry(q,n,max(6,n*.7|0)).scale(a,b,c),pier=(R,g,n=22,l=PI*2)=>new THREE.TorusGeometry(R,g,6,n,l);
 const kij=(x1,y1,z1,x2,y2,z2,g,k,m='drewno',g2=g)=>{const a=V(x1,y1,z1),b=V(x2,y2,z2),d=b.clone().sub(a),l=walec(g2,g,d.length(),7);l.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(V(0,1,0),d.normalize()));daj(m,l,(x1+x2)/2,(y1+y2)/2,(z1+z2)/2,0,0,0,k)};
@@ -106,11 +107,66 @@ export const ZAJECIA={
    rz:{pomidor(){daj('gladki',kul(.055,1.1,.88,1.06),0,0,0,0,0,0,0xd8301c);for(let i=0;i<5;i++)daj('kolor',new THREE.ConeGeometry(.008,.036,4),sin(i*1.257)*.016,.046,cos(i*1.257)*.016,i*1.257,1.35,0,0x4f8a34)}},
    r(t,u){const s=abs(sin(t*2.4)),a=-1.95;u.pomidor.position.set(0,.66+.03*s,.33);u.chwyt(1,.055,-.03,-.01,u.pomidor);u.chwyt(2,-.055,-.03,-.01,u.pomidor);return{l:a,p:a,skok:.05*s,poch:-.06}}}]
 };
+/* ---------- rodzina z młyna ---------- */
+Object.assign(ZAJECIA,{
+ benito:[
+  {m:'ml_era',v:['aventar','wiać zboże (oddzielać ziarno od plew)'],zd:['Benito está aventando el trigo en la era.','Benito wieje pszenicę na klepisku.'],k:[-.30,.95,.55],
+   rz:{horca(){kij(0,0,0,0,1.12,0,.015,0xc9a26a,'drewno',.013);kij(-.10,-.02,0,.10,-.02,0,.012,0xb98a5a);for(const x of [-.10,-.033,.033,.10]){kij(x,-.02,0,x*1.15,-.15,.012,.0085,0xc9a26a);kij(x*1.15,-.15,.012,x*1.2,-.29,.055,.0075,0xc9a26a,'drewno',.004)}},ziarna:null},
+   r(t,u){const c=t/2.7%1,s=c<.34?0:c<.50?(c-.34)/.16:c<.62?1:1-(c-.62)/.38,h=s*s*(3-2*s),b=c<.34?sin(c/.34*PI):0;drag(u.horca,[-.46-.04*h,.27+.34*h-.05*b,.60+.05*h+.05*b],[.36,.60+.03*h,.30]);u.chwyt(1,0,.88,.0,u.horca);u.chwyt(2,0,.44,0,u.horca);
+     u.ziarna.children.forEach((q,i)=>{const f=(c-.46-i%5*.012)/.44;q.visible=f>0&&f<1;if(q.visible){const g=i%3===0;q.scale.set(g?.8:1,g?.8:1,g?2.2:1.5);q.position.set(-.50-(g?1.25:.36)*f-(i%7)*.02,.66+(.72+.05*(i%4))*f-(g?1.02:1.36)*f*f,.66+(i%6-2.5)*.05+f*.10)}});return{l:-1.2,p:-1.25,poch:.18-.20*h,obr:.10-.16*h}}},
+  {m:'mol_dol',v:['atar','wiązać'],zd:['Benito está atando un saco de harina.','Benito zawiązuje worek mąki.'],k:[0,.62,.52],
+   rz:{worek(){daj('kolor',worekG(),0,0,0,0,0,0,0xf0ead8);daj('kolor',kul(.10,1,.8,1),0,.565,0,0,0,0,0xf0ead8);daj('kolor',pier(.105,.014,18).rotateX(PI/2),0,.535,0,0,0,0,0x4f7fa8)},petla(){for(const q of [-1,1])kij(0,0,0,q*.13,.03,-.02,.006,0x4f7fa8,'kolor')}},
+   r(t,u){const s=.5+.5*sin(t*2.2);u.worek.position.set(0,0,.50);u.worek.rotation.y=.3;u.petla.position.set(0,.55,.41);u.petla.scale.set(.7+.5*s,1,1);u.chwyt(1,.09+.075*s,.575+.02*s,.375);u.chwyt(2,-.09-.075*s,.575+.02*s,.375);return{l:-1.1,p:-1.1,poch:.20-.04*s}}},
+  {m:'mol_dol',v:['tocar','dotykać'],zd:['Benito está tocando la harina para ver si es fina.','Benito dotyka mąki i sprawdza, czy jest drobna.'],k:[0,.60,.48],
+   rz:{worek(){daj('kolor',worekG(),0,0,0,0,0,0,0xf0ead8);daj('kolor',kul(.175,1.05,.34,.95,16),0,.47,0,0,0,0,0xfbf8ee)},pyl(){for(let i=0;i<9;i++)daj('kolor',kul(.006+.003*(i%3),1,1,1,6),sin(i*2.4)*.03,-.012*i,cos(i*2.4)*.02,0,0,0,0xfbf8ee)}},
+   r(t,u){const c=t/3.4%1,h=c<.25?1-c/.25:c<.4?0:c<.6?(c-.4)/.2:1,s=.006*sin(t*13)*(h>.9?1:0);u.worek.position.set(-.03,0,.50);u.worek.rotation.y=.4;u.pyl.visible=h>.9;u.pyl.position.set(-.05,.66-.05*(t*2%1),.40);u.chwyt(2,-.05+s,.55+.15*h,.44-.03*h);u.chwyt(1,.17,.53,.44);return{l:-1.1,p:-1.2,poch:.24-.10*h}}},
+  {m:'mol_gora',v:['medir','mierzyć'],zd:['Benito está midiendo el trigo antes de molerlo.','Benito odmierza pszenicę przed mieleniem.'],k:[0,.60,.42],
+   rz:{miara(){daj('drewno',walec(.155,.145,.19,18),0,0,0,0,0,0,0xb98a5a);for(const y of [-.07,.07])daj('zelazo',pier(.155+y*.05,.006,24).rotateX(PI/2),0,y,0);daj('kolor',walec(.140,.140,.01,18),0,.094,0,0,0,0,0xd8a848);for(let i=0;i<70;i++){const a=i*2.4,q=.135*Math.sqrt((i+.5)/70);daj('kolor',kul(.012,1,.8,1.6,6),sin(a)*q,.101,cos(a)*q,a,0,0,i%3?0xe0b04c:0xc89438)}},listwa(){daj('drewno',klocek(.36,.030,.016),0,0,0,0,0,0,0xd8b888)}},
+   r(t,u){const c=t/2.8%1,s=c<.6?c/.6:1-(c-.6)/.4,w=c<.6?0:sin((c-.6)/.4*PI);u.miara.position.set(.02,.50,.42);u.listwa.position.set(-.02,.625+.07*w,.33+.18*s);u.listwa.rotation.y=.12*sin(t);u.chwyt(1,.165,-.03,0,u.miara);u.chwyt(2,-.13,.01,-.01,u.listwa);return{l:-1.1,p:-1.2,poch:.12+.03*s}}},
+  {m:'paco_woz',v:['descargar','rozładowywać'],zd:['Benito está descargando la harina en casa de Paco.','Benito rozładowuje mąkę u Paca.'],k:[0,.45,.60],
+   rz:{worek(){daj('kolor',worekG().scale(.86,.86,.86),0,0,0,0,0,0,0xf0ead8);daj('kolor',kul(.090,1,.7,1),0,.485,0,0,0,0,0xf0ead8);daj('kolor',pier(.092,.013,18).rotateX(PI/2),0,.455,0,0,0,0,0x4f7fa8)}},
+   r(t,u){const s=sin(t*1.9);u.worek.position.set(0,.19+.010*abs(s),.43);u.worek.rotation.set(-.06,.35,.03*s);u.chwyt(1,.21,.25,.44);u.chwyt(2,-.21,.31,.44);return{l:-1.1,p:-1.1,poch:-.07,kol:.035*s,skok:.010*abs(s)}}},
+  {m:'ml_woz',v:['cargar','nosić, ładować'],zd:['Benito está cargando con un saco de trigo.','Benito dźwiga worek pszenicy.'],k:[0,.45,.60],
+   rz:{worek(){daj('kolor',worekG().scale(.86,.86,.86),0,0,0,0,0,0,0xd8c08c);daj('kolor',kul(.090,1,.7,1),0,.485,0,0,0,0,0xd8c08c);daj('kolor',pier(.092,.013,18).rotateX(PI/2),0,.455,0,0,0,0,0x9a6a3a)}},
+   r(t,u){const s=sin(t*1.9);u.worek.position.set(0,.19+.010*abs(s),.43);u.worek.rotation.set(-.06,.35,.03*s);u.chwyt(1,.21,.25,.44);u.chwyt(2,-.21,.31,.44);return{l:-1.1,p:-1.1,poch:-.07,kol:.035*s,skok:.010*abs(s)}}}],
+ carmen:[
+  {...ZAJECIA.rosa[1],m:'ml_sznur',zd:['Carmen está tendiendo la ropa de toda la familia.','Carmen rozwiesza pranie całej rodziny.'],k:[0,.84,.49]},
+  {m:'ml_criba',v:['cribar','przesiewać'],zd:['Carmen está cribando el trigo.','Carmen przesiewa pszenicę.'],k:[0,.72,.46],
+   rz:{criba(){daj('drewno',new THREE.CylinderGeometry(.215,.215,.075,30,1,true),0,.03,0,0,0,0,0xc9a26a);daj('drewno',new THREE.CylinderGeometry(.205,.205,.075,30,1,true).scale(-1,1,1),0,.03,0,0,0,0,0xa67c4e);for(const y of [-.007,.067])daj('drewno',pier(.21,.008,30).rotateX(PI/2),0,y,0,0,0,0,0xb98a5a);for(let i=-5;i<6;i++){const l=2*Math.sqrt(.205**2-(i*.036)**2);daj('lina',klocek(.004,.004,l),i*.036,0,0,0,0,0,0xd8c8a0);daj('lina',klocek(l,.004,.004),0,.002,i*.036,0,0,0,0xd8c8a0)}for(let i=0;i<60;i++){const a=i*2.4,q=.17*Math.sqrt((i+.5)/60);daj('kolor',kul(.012,1,.8,1.6,6),sin(a)*q,.012+.008*(i%3),cos(a)*q,a,0,0,0xe0b04c)}},ziarna:null},
+   r(t,u){const s=sin(t*7.5),c=cos(t*7.5);u.criba.position.set(.022*s,.70+.008*c,.43+.016*c);u.criba.rotation.set(.05*c,0,.06*s);u.chwyt(1,.222,.02,-.03,u.criba);u.chwyt(2,-.222,.02,-.03,u.criba);u.ziarna.children.forEach((q,i)=>{const f=(t*1.5+i*.618)%1;q.position.set(sin(i*2.4)*.13+.02*s,.67-.62*f*f,.43+cos(i*2.4)*.13);q.scale.setScalar(.7)});return{l:-1.2,p:-1.2,poch:.07,obr:.05*s}}},
+  {...ZAJECIA.maria[1],m:'ml_prog',zd:['Carmen está barriendo la harina de la puerta.','Carmen wymiata mąkę spod drzwi.'],
+   r(t,u){const s=sin(t*2.4);drag(u.miotla,[-.04+.26*s,.13,.60-.05*abs(s)],[.17-.05*s,.67,.38]);u.chwyt(1,0,.50,0,u.miotla);u.chwyt(2,0,.27,0,u.miotla);return{l:-1.0,p:-1.2,obr:.20*s,kol:-.02*s,poch:.05}}}],
+ nico:[
+  {m:'ml_kulki',v:['jugar','bawić się, grać'],zd:['Nico está jugando a las canicas.','Nico gra w kulki.'],k:[-.02,.09,.56],
+   rz:{kulka(){daj('szklo',kul(.022,1,1,1,14),0,0,0,0,0,0,0x4fb86a);daj('kolor',kul(.013,1,1,.4,8),0,0,0,.5,0,0,0x2f7a3a)},reszta(){for(const [x,z,k] of [[.05,.98,0xd8583a],[-.07,1.05,0x4f9ac8],[.01,1.12,0xe8b838],[.12,1.09,0x9a6ac0]])daj('szklo',kul(.021,1,1,1,12),x,.024,z,0,0,0,k);daj('kolor',pier(.24,.004,34).rotateX(PI/2),.02,.012,1.05,0,0,0,0xf0e4c8)}},
+   r(t,u){const c=t/4%1,f=c<.45?0:c<.72?(c-.45)/.27:1,z=.52+.42*(1-(1-f)**2);u.reszta.position.set(0,0,0);u.kulka.visible=c<.93;u.kulka.position.set(-.05+.05*f,.024,z);u.kulka.rotation.x=z*40;const s=c<.45?.03*sin(c*44):0;u.chwyt(2,-.06,.07+.02*max(0,c-.45),.46+(c>.45&&c<.5?.05:0)+s*.3);u.chwyt(1,.17,.20,.33);return{l:-1.2,p:-1.4,poch:.42,kuca:.24}}},
+  {m:'ml_lat',v:['volar','puszczać (latawiec); latać'],zd:['Nico está volando la cometa.','Nico puszcza latawiec.'],k:[-.02,.72,.36],
+   rz:{lat(){for(const [p,k] of [[[[0,.52,0],[-.36,.08,-.02],[0,.08,.02]],0xc8402e],[[[0,.52,0],[0,.08,.02],[.36,.08,-.02]],0xf2c85a],[[[0,-.58,0],[0,.08,.02],[-.36,.08,-.02]],0x3f7f9c],[[[0,-.58,0],[.36,.08,-.02],[0,.08,.02]],0xf4efe2]])for(const e of [0,1]){const l=e?[p[0],p[2],p[1]]:p,g=new THREE.BufferGeometry().setFromPoints(l.map(a=>V(...a)));g.setAttribute('uv',new THREE.Float32BufferAttribute([0,0,1,0,0,1],2));g.computeVertexNormals();daj('kolor',g,0,0,0,0,0,0,k)}kij(0,.52,-.01,0,-.58,-.01,.007,0xb98a5a);kij(-.36,.08,-.02,.36,.08,-.02,.007,0xb98a5a)},ogon(){for(let i=0;i<7;i++){kij(.05*sin(i*1.5),-.16*i,0,.05*sin(i*1.5+1.5),-.16*i-.16,0,.004,0xe8dcc0,'kolor');daj('kolor',klocek(.12,.045,.008),.05*sin(i*1.5+1.5),-.16*i-.16,0,0,0,i,[0xc8402e,0x3f7f9c,0xf2c85a][i%3])}},sznur(){daj('kolor',walec(.0035,.0035,1,4).translate(0,.5,0),0,0,0,0,0,0,0xf0e8d8)},szpula(){daj('drewno',walec(.022,.022,.14,10).rotateZ(PI/2),0,0,0,0,0,0,0xa67c4e);daj('kolor',walec(.034,.034,.07,12).rotateZ(PI/2),0,0,0,0,0,0,0xf0e8d8)}},
+   r(t,u){const x=1.2*sin(t*.55)+.3*sin(t*1.3),y=5.7+.5*sin(t*.8),z=4.6+.4*cos(t*.5);u.lat.position.set(x,y,z);u.lat.rotation.set(-.55,PI+.0,.25*sin(t*.55+1.1));u.ogon.position.set(x+.10*sin(t*.55),y-.52,z+.30);u.ogon.rotation.set(-.50+.1*sin(t*2.1),0,.30*sin(t*1.7));const h=[-.0,.60+.03*sin(t*1.3),.33];u.szpula.position.set(...h);drag(u.sznur,h,[x,y,z]);u.sznur.scale.set(1,Math.hypot(x-h[0],y-h[1],z-h[2]),1);u.chwyt(1,.062,0,-.01,u.szpula);u.chwyt(2,-.062,.0,-.01,u.szpula);return{l:-1.5,p:-1.5,poch:-.16,obr:.12*sin(t*.55)}}},
+  {m:'escuela1',v:['aprender','uczyć się'],zd:['Nico está aprendiendo a dibujar un pez.','Nico uczy się rysować rybę.'],k:[0,.50,.34],
+   rz:{tab(){daj('kolor',klocek(.27,.20,.010),0,0,0,0,0,0,0x2f3a38);for(const q of [-1,1]){daj('drewno',klocek(.30,.022,.018),0,q*.10,0,0,0,0,0xb98a5a);daj('drewno',klocek(.022,.22,.018),q*.139,0,0,0,0,0,0xb98a5a)}daj('kolor',pier(.045,.0035,18).scale(1.45,.8,1),-.01,0,.007,0,0,0,0xf4f4f0);daj('kolor',pier(.022,.0035,12).scale(1,.9,1),.072,0,.007,0,0,0,0xf4f4f0);daj('kolor',kul(.005),-.045,.010,.007,0,0,0,0xf4f4f0)},kreda(){daj('kolor',walec(.008,.008,.055,8),0,0,0,0,0,0,0xfafafa)}},
+   r(t,u){const s=sin(t*2.3),c=cos(t*1.7),p=t%6>4.6;u.tab.position.set(.03,.50,.31);u.tab.rotation.set(-.95+PI/2-.0,0,0);u.tab.rotation.x=.75+PI/2*0;u.tab.rotation.set(-.80,0,0);u.kreda.position.set(.0+.05*s,.54+.018*c,p?.25:.335);u.chwyt(1,.13,-.07,-.02,u.tab);u.chwyt(2,.0,.03,-.01,u.kreda);return{l:-1.2,p:-1.4,poch:p?-.06:.14,kuca:.16}}}],
+ trini:[
+  {m:'ml_skak',v:['saltar','skakać'],zd:['Trini está saltando a la comba.','Trini skacze przez skakankę.'],k:[0,.52,.20],
+   rz:{lina(){const c=new THREE.CatmullRomCurve3(Array.from({length:13},(_,i)=>{const a=i/12*PI;return V(-.27*cos(a)*(1+.12*sin(a)),-.62*sin(a),0)}));daj('lina',new THREE.TubeGeometry(c,30,.010,6),0,0,0,0,0,0,0xe08a2c)},raczki(){for(const q of [-1,1])daj('drewno',walec(.016,.016,.10,8).rotateZ(PI/2),q*.255,0,0,0,0,0,0xc8402e)}},
+   r(t,u){const a=t*6.6,s=max(0,cos(a));u.lina.position.set(0,.46,.03);u.lina.rotation.x=a;u.raczki.position.set(0,.46,.03);u.chwyt(1,.25,.46,.03);u.chwyt(2,-.25,.46,.03);return{l:-.5,p:-.5,skok:.15*s,poch:.03}}},
+  {m:'ml_rys',v:['dibujar','rysować'],zd:['Trini está dibujando en la tierra con un palo.','Trini rysuje patykiem po ziemi.'],k:[-.04,.10,.50],
+   rz:{patyk(){kij(0,0,0,.02,.46,0,.007,0x8a6844,'kora',.010)},slad(){daj('kolor',pier(.11,.007,26).rotateX(PI/2),0,.012,.58,0,0,0,0x8a6a44);for(let i=0;i<8;i++){const a=i*PI/4;daj('kolor',klocek(.010,.006,.07),sin(a)*.165,.012,.58+cos(a)*.165,a,0,0,0x8a6a44)}}},
+   r(t,u){const a=t*1.5;u.slad.position.set(0,0,0);drag(u.patyk,[sin(a)*.11,.014,.58+cos(a)*.11],[-.05,.46,.30]);u.chwyt(2,.012,.36,0,u.patyk);u.chwyt(1,.13,.17,.27);return{l:-1,p:-1.2,poch:.34,kuca:.16}}},
+  {m:'ml_lalka',v:['peinar','czesać'],zd:['Trini está peinando a su muñeca.','Trini czesze swoją lalkę.'],k:[0,.48,.32],
+   rz:{lalka(){daj('kolor',kul(.055),0,.19,0,0,0,0,0xf0d8b8);daj('kolor',new THREE.ConeGeometry(.085,.17,14),0,.08,0,0,0,0,0xb5483a);for(const e of [-1,1]){daj('kolor',kul(.018,1,2.4,1),e*.07,.11,0,0,0,e*.7,0xf0d8b8);daj('kolor',kul(.006),e*.018,.20,.052,0,0,0,0x2a2420);daj('kolor',kul(.022,1,1.8,1),e*.056,.19,-.005,0,0,e*.15,0x6a4526)}daj('kolor',kul(.058,1,.6,1),0,.215,-.008,0,0,0,0x6a4526)},grzebien(){daj('drewno',klocek(.012,.10,.018),0,0,0,0,0,0,0xe8b838);for(let i=0;i<7;i++)daj('drewno',klocek(.006,.005,.035),0,-.04+i*.0135,-.022,0,0,0,0xe8b838)}},
+   r(t,u){const c=t*.75%1,s=c<.6?c/.6:1-(c-.6)/.4;u.lalka.position.set(.02,.34,.29);u.lalka.rotation.set(0,.9,0);u.grzebien.position.set(-.055,.57-.09*s,.30+(c<.6?0:.03));u.grzebien.rotation.set(0,-1.2,.1);u.chwyt(1,.07,.41,.27);u.chwyt(2,-.02,-.02,.02,u.grzebien);return{l:-1.2,p:-1.4,poch:.10,obr:.05*sin(t*.4)}}},
+  {m:'escuela2',v:['contar','liczyć'],zd:['Trini está contando con los dedos.','Trini liczy na palcach.'],k:[0,.52,.30],rz:{},
+   r(t,u){const f=t*.9%1,s=f<.3?sin(f/.3*PI):0;u.chwyt(1,.08,.47,.27);u.chwyt(2,-.05+.07*s,.50+.03*s,.29);return{l:-1.3,p:-1.4,poch:.04+.05*s,kol:.05*sin(t*.9)}}}]
+});
 const kr=new THREE.SphereGeometry(.011,6,5);let mKr=null,mZi=null;
 function zbuduj(z){const g=new THREE.Group(),u={g};for(const n in z.rz){const f=z.rz[n];let q;if(f)q=grupa(f);else if(n==='ziarna'){q=new THREE.Group();mZi??=new THREE.MeshStandardMaterial({color:0xe8b440,roughness:.8});for(let i=0;i<18;i++)q.add(new THREE.Mesh(kr,mZi))}else{q=new THREE.Group();mKr??=new THREE.MeshStandardMaterial({color:0x8fd0f0,roughness:.15,emissive:0x2a6a90,emissiveIntensity:.5});for(let i=0;i<18;i++)q.add(new THREE.Mesh(kr,mKr))}g.add(q);u[n]=q}return u}
 /* miejsce pracy danej osoby w tej części dnia */
 ZAJECIA.mar.push(ZAJECIA.mar[2],ZAJECIA.mar[2]); // przy dźwigu bywa najczęściej
-export const praca=(id,los)=>{const l=ZAJECIA[id];if(!l)return null;const z=l[Math.floor(los*l.length)%l.length],m=MIEJSCE[z.m];return m?{x:m.x,z:m.z,k:m.k,y:m.y+(z.y||0),zaj:z}:null};
+/* tylko o swojej porze (lekcja, wóz): plan rodziny, nie losowanie */
+const O_PORZE=new Set(['escuela1','escuela2','paco_woz','ml_woz']);
+export const praca=(id,los)=>{const l=ZAJECIA[id]?.filter(z=>!O_PORZE.has(z.m));if(!l?.length)return null;const z=l[Math.floor(los*l.length)%l.length],m=MIEJSCE[z.m];return m?{x:m.x,z:m.z,k:m.k,y:m.y+(z.y||0),zaj:z,...(m.wej?{wej:m.wej,podl:m.podl}:{})}:null};
+export const przyMiejscu=(z,n=z.m)=>{const m=MIEJSCE[n];return m?{x:m.x,z:m.z,k:m.k,y:m.y+(z.y||0),zaj:z,...(m.wej?{wej:m.wej,podl:m.podl}:{})}:null};
 const POZA={l:0,p:0,n:0,poch:0,skok:0,obr:0,kol:0,kuca:0};
 /* układa postać przy pracy: zwraca false, gdy nic teraz nie robi. sila: 0 przerwa (rozmowa), 1 praca */
 export function przyPracy(q,t,dt,sila){

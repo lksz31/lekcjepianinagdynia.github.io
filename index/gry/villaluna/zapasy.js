@@ -200,7 +200,7 @@ function pralnia(){const {x,z,ry}=PRAL,y=W.ziemia(x,z);for(let i=0;i<7;i++)X.WYD
 
 /* ---------- drzwi od strychu i kratki piwnic przy innych domach ---------- */
 /* stryszek pod dachem: drzwiczki w szczycie, nad nimi belka z bloczkiem, którym wciąga się worki; w środku klapa w suficie */
-const SZCZYT={paco:1,maria:1,ines:-1,luis:1,pedro:1,kram:-1};
+const SZCZYT={benito:-1,paco:1,maria:1,ines:-1,luis:1,pedro:1,kram:-1};
 function domyWsi(){for(const id in SZCZYT){const D=DOMY[id],e=SZCZYT[id],{wy,sz}=D;w(D.m,()=>w(macierz(e*sz/2,wy,0,e*PI/2),()=>{const k=D.o.drzwi;for(const q of [-1,1])daj('drewno',klocek(.08,.98,.07),q*.44,.52,.02,0,0,0,CI);daj('drewno',klocek(.96,.08,.07),0,1.0,.02,0,0,0,CI);daj('drewno',klocek(1.0,.07,.14),0,.03,.05,0,0,0,CI);
     for(let i=0;i<4;i++)daj('drewno',decha(.90,.03,.195),-.30+i*.20,.52,.025,PI/2,0,PI/2,odc(k));for(const h of [.24,.80])daj('drewno',klocek(.74,.07,.03),0,h,.05,0,0,0,k);for(const h of [.24,.80])daj('zelazo',klocek(.26,.03,.01),-.24,h,.07);daj('zelazo',obrecz(.035,.007,12),.28,.52,.06);
     // belka z bloczkiem i lina
@@ -221,6 +221,7 @@ export function zapasy(){w(DOM(),()=>{piwnica();strych();umywalka()});
 
 /* co mówi gospodarz, kiedy ktoś zagląda do jego zapasów */
 export const ZAPAS={
+  benito:['Eso es para sembrar. Lo de comer está en el saco de la izquierda.','To jest na siew. Do jedzenia jest worek po lewej.'],
   paco:['¡Cierra, cierra! Que los ratones también comen harina.','Zamykaj, zamykaj! Myszy też jedzą mąkę.'],
   maria:['Ese queso tiene dos años. No lo despiertes.','Ten ser ma dwa lata. Nie budź go.'],
   ines:['Es membrillo de mi hermana. Hay para un año entero.','To galaretka z pigwy od mojej siostry. Starczy na cały rok.'],

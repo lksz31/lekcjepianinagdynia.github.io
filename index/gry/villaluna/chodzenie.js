@@ -10,7 +10,7 @@ const X0=-196,Z0=-98,SZ=432,WY=334,N=SZ*WY,ix=(x,z)=>Math.round(x-X0)+Math.round
 const stan=new Int8Array(N),wys=new Float32Array(N),kosz=new Float32Array(N),g=new Float32Array(N),skad=new Int32Array(N),czas=new Int32Array(N),zam=new Int32Array(N);let bieg=0,kubly=null;
 const naMoscie=(x,z)=>Math.abs(z-X.MOST.z)<=1&&x>X.MOST.a-1.4&&x<X.MOST.b+1.4,naPomoscie=(x,z)=>Math.abs(x-73)<1.05&&z<-61.5&&z>-85.3||x>73&&x<77.2&&z<-79.4&&z>-85.3;
 const wysokosc=(x,z)=>naMoscie(x,z)?W.grunt(x,z,X.MOST.y+1):naPomoscie(x,z)?W.grunt(x,z,X.MORZE+2):naKladce(x,z)?W.grunt(x,z,W.ziemia(x,z)+1.5):W.ziemia(x,z);
-function przygotuj(){kubly=new Map();for(const p of X.przeszkody){if(p.zywy||!p.r||p.poz)continue;const r=p.r+.34;for(let a=Math.floor((p.x-r)/8);a<=Math.floor((p.x+r)/8);a++)for(let b=Math.floor((p.z-r)/8);b<=Math.floor((p.z+r)/8);b++){const k=a+','+b;(kubly.get(k)||kubly.set(k,[]).get(k)).push([p.x,p.z,r])}}}
+function przygotuj(){kubly=new Map();for(const p of [...X.przeszkody,...OMIJAJ.map(([x,z,r])=>({x,z,r}))]){if(p.zywy||!p.r||p.poz)continue;const r=p.r+.34;for(let a=Math.floor((p.x-r)/8);a<=Math.floor((p.x+r)/8);a++)for(let b=Math.floor((p.z-r)/8);b<=Math.floor((p.z+r)/8);b++){const k=a+','+b;(kubly.get(k)||kubly.set(k,[]).get(k)).push([p.x,p.z,r])}}}
 function wolne(i){ // 1 – można stanąć, 2 – nie
   if(stan[i])return stan[i]===1;const x=srX(i),z=srZ(i),h=wys[i]=wysokosc(x,z),most=naMoscie(x,z)||naPomoscie(x,z);let ok=true;
   if(!most){if(h<X.MORZE+.12&&z<-40)ok=false;else if(gdzie(x,z)>=0&&!naKladce(x,z)&&mokroD(x,z)<.25)ok=false;else if(z>-66&&Math.abs(x-X.srodekKan(z))<10&&h<X.lustroRzeki(z)+.1)ok=false;else if(x>10&&x<92&&z>45&&z<92&&(jezD(x,z)<.3||bagD(x,z)<.2||x>46&&x<82&&Math.abs(z-strumyk(x))<(x>52.4&&x<58?3:1.2)&&Math.abs(x-KRAS.brod)>.8||h<-18&&h<X.lustroRzeki(z)+.2))ok=false;
@@ -33,7 +33,13 @@ function najblizsze(x,z){const o=ix(x,z);if(o>=0&&o<N&&wolne(o)&&!zakatek(o))ret
 /* po linii prostej: czy każdy metr jest wolny i niezbyt stromy */
 function prosto(x1,z1,x2,z2){const n=Math.ceil(Math.hypot(x2-x1,z2-z1)/.5);let p=ix(x1,z1);if(!wolne(p))return false;for(let i=1;i<=n;i++){const q=ix(x1+(x2-x1)*i/n,z1+(z2-z1)*i/n);if(q!==p&&!przejscie(p,q,1))return false;p=q}return true}
 export const drogaCzysta=(a,b,x,z)=>czysto(a,b,x,z);
-export function trasa(x1,z1,x2,z2){
+/* na moście wszyscy idą środkiem desek, a przy jego końcach najpierw stają na wprost wejścia */
+const PAS=z=>X.MOST.z+X.kl((z-X.MOST.z)*.35,-.35,.35);
+function przezMost(w,x1,z1){const o=[],K=[X.MOST.a-1,X.MOST.b+1];let p={x:x1,z:z1};for(const c of w){const E=K.filter(e=>(p.x-e)*(c.x-e)<0).sort((a,b)=>(a-b)*Math.sign(c.x-p.x));for(const e of E){const z=p.z+(c.z-p.z)*(e-p.x)/(c.x-p.x);if(Math.abs(z-X.MOST.z)<2.4)o.push({x:e,z:PAS(z)})}o.push(c.x>K[0]&&c.x<K[1]&&Math.abs(c.z-X.MOST.z)<1.7?{...c,z:PAS(c.z)}:c);p=c}return o}
+/* miejsca, które mieszkańcy omijają, choć nic tam na stałe nie stoi (na przykład postój wozu): [x,z,promień] */
+export const OMIJAJ=[];
+export function trasa(x1,z1,x2,z2){const t=trasa0(x1,z1,x2,z2);return t&&przezMost(t,x1,z1)}
+function trasa0(x1,z1,x2,z2){
   if(!kubly)przygotuj();const s=najblizsze(x1,z1),c=najblizsze(x2,z2);if(s<0||c<0)return null;if(prosto(x1,z1,x2,z2))return[{x:x2,z:z2}];
   bieg++;const kop=[s],f=new Map(),cx=c%SZ,cz=c/SZ|0,hh=i=>Math.hypot(i%SZ-cx,(i/SZ|0)-cz);g[s]=0;czas[s]=bieg;skad[s]=-1;f.set(s,hh(s));let n=0;
   const wgl=i=>f.get(i),do_=k=>{let i=kop.length;kop.push(k);while(i){const o=i-1>>1;if(wgl(kop[o])<=wgl(k))break;kop[i]=kop[o];i=o}kop[i]=k},zd=()=>{const w=kop[0],k=kop.pop();if(kop.length){let i=0;for(;;){let d=2*i+1;if(d>=kop.length)break;if(d+1<kop.length&&wgl(kop[d+1])<wgl(kop[d]))d++;if(wgl(kop[d])>=wgl(k))break;kop[i]=kop[d];i=d}kop[i]=k}return w};
@@ -70,10 +76,10 @@ export function krok(q,dt,ludzie,npc,przepros){
 const wDomu=q=>q.wDomu;
 /* Nikt w nikogo nie wchodzi. Każdy ma swoją grubość (z łapami i ogonem); kto idzie, ten się odsuwa na swoją prawą stronę,
    kto stoi, robi najwyżej pół kroku, a kto pracuje albo siedzi, zostaje na miejscu. */
-const GRUB={rosa:.38,paco:.37,maria:.42,ines:.42,luis:.41,pedro:.39,mar:.34,duende:.37,luz:.37,ladron:.42,kram:.33},grub=q=>GRUB[q.id]||.4;
+const GRUB={benito:.40,carmen:.38,nico:.30,trini:.27,rosa:.38,paco:.37,maria:.42,ines:.42,luis:.41,pedro:.39,mar:.34,duende:.37,luz:.37,ladron:.42,kram:.33},grub=q=>GRUB[q.id]||.4;
 export const odstep=(q,o)=>grub(q)+grub(o)+.1;
 const tuStoi=q=>q.jest&&!q.wDomu&&!q.stol,twardy=q=>q.zaj||q.siad||q.rozm,naKroku=q=>q.tr?.[0]?.s;
-const przesun=(q,x,z)=>{const a=ix(q.x,q.z),b=ix(q.x+x,q.z+z);if(b!==a&&!wolne(b)&&wolne(a))return false;if(b!==a&&Math.abs(wysokosc(srX(a),srZ(a))-wysokosc(srX(b),srZ(b)))>.7)return false;q.x+=x;q.z+=z;return true};
+const przesun=(q,x,z)=>{if(q.x>X.MOST.a&&q.x<X.MOST.b&&Math.abs(q.z-X.MOST.z)<1.2&&Math.abs(q.z+z-X.MOST.z)>.85)return false;const a=ix(q.x,q.z),b=ix(q.x+x,q.z+z);if(b!==a&&!wolne(b)&&wolne(a))return false;if(b!==a&&Math.abs(wysokosc(srX(a),srZ(a))-wysokosc(srX(b),srZ(b)))>.7)return false;q.x+=x;q.z+=z;return true};
 export function rozsun(npc,dt){const l=[];for(const i in npc){const q=npc[i];if(q.id&&tuStoi(q))l.push(q)}
   for(let i=0;i<l.length;i++)for(let j=i+1;j<l.length;j++){const q=l[i],o=l[j];let a=o.x-q.x,b=o.z-q.z;const g=odstep(q,o),d=Math.hypot(a,b);if(d>=g||Math.abs(q.y-o.y)>1.5||naKroku(q)&&naKroku(o))continue;if(d<.02){a=Math.sin(i*2.4);b=Math.cos(i*2.4)}else{a/=d;b/=d}
     const w=s=>twardy(s)?0:s.tr?1:.35,wq=w(q),wo=w(o),s=wq+wo;if(!s)continue;/* futro już się styka: cofają się od razu, resztę odstępu robią powoli */const ile=Math.max(g-.09-d,Math.min(g-d,dt*4));let reszta=0;

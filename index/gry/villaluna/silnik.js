@@ -56,11 +56,13 @@ const srodekKan=z=>92+15*Math.sin(z*.019+.6);
 const MOST={z:34,y:3.2};MOST.a=srodekKan(34)-37;MOST.b=srodekKan(34)+37;
 /* wyrównane miejsca: x, z, promień, wysokość */
 const PLASKIE=[[15,42,9,.8],[-15,38,8,.6],[-15,55,8,1],[16,60,8,1.2],[31,24,8,.8],[-42,64,17,1.6],[-50,16,16,1],[MOST.a-3,34,8,3.1],[MOST.b+4,34,9,3.1],[152,-34,13,7],[140,66,9,8],[44,12,5,1.2]];
+/* wyrównane później: dom młynarza i klepisko; losowania roślin o nich nie wiedzą, więc reszta świata zostaje, jak była. Czwarta liczba to wysokość, piąta – jak szybko teren wraca do siebie */
+const PLASKIE2=[[149.6,74.6,6.2,8,6],[142.2,77.2,4.3,8,3.4],[136.4,63.4,2.4,8,2.6]];
 /* droga zboczem kanionu na plażę; wysokości w metrach */
 const ZEJSCIE=[[44,12,1.2],[58,2,-2.5],[65,-12,-8],[68,-27,-14],[76,-42,-19.5],[88,-54,-24.2]];
 const DROGI=[[[0,13],[2,30],[0,50],[-4,75],[-22,108]],[[-3,62],[-28,63]],[[2,34],[MOST.a,34]],[[MOST.b+3,34],[149,8],[151,-24]],[[MOST.b+3,34],[139,58]],[[1.5,21.5],[14,21.5],[23,14.5],[34,11.5],[44,12]],[[1.5,21.5],[-14,21.5],[-23,16],[-38,15]],[[-4,75],[-42,77],[-70,84],[-104,96]]];
 /* pierwsze osiem dróg znają losowania roślin; późniejsze dochodzą na końcu */
-const STARYCH=DROGI.length;DROGI.push(DROGA_PORT,SCIEZKA);
+const STARYCH=DROGI.length;/* ostatni kawałek drogi do młyna: dookoła wieży, bo od frontu kręcą się śmigła */const DROGA_MLYN=[[139,58],[136.7,60.8],[135.5,65.2],[136.6,69.4],[140.3,71.7],[144.2,71.4]];DROGI.push(DROGA_PORT,SCIEZKA,DROGA_MLYN);
 function odcinek(x,z,a,b){const u=b[0]-a[0],v=b[1]-a[1],t=kl(((x-a[0])*u+(z-a[1])*v)/(u*u+v*v));return[Math.hypot(x-a[0]-u*t,z-a[1]-v*t),t]}
 const odLinii=(x,z,l)=>{let d=1e9,y=0;for(let i=0;i<l.length-1;i++){const [e,t]=odcinek(x,z,l[i],l[i+1]);if(e<d){d=e;y=mix(l[i][2]||0,l[i+1][2]||0,t)}}return[d,y]};
 const odDrogi=(x,z,stary=0)=>{let d=1e9;for(let i=0,n=stary?STARYCH:DROGI.length;i<n;i++)d=Math.min(d,odLinii(x,z,DROGI[i])[0]);return d+(fbm(x/40+5,z/40+5,16,2,33)-.5)*1.2};
@@ -78,6 +80,7 @@ function H(x,z,stary=0,dach=0){
   // przyczółki mostu: wcięcie w krawędzi, żeby zbocze nie przykryło desek
   const b=Math.abs(z-MOST.z);if(b<9&&e>19)h=mix(h,Math.min(h,2+gl(32,37,e)*1.1),gl(9,2.6,b)*gl(19,25,e)*gl(58,44,e));
   if(stary){const [s,y]=odLinii(x,z,ZEJSCIE);return s<8?mix(h,y,gl(7,2.1,s)):h}
+  for(const [a,b,c,y,s] of PLASKIE2){const e=Math.hypot(x-a,z-b);if(e<c+s)h=mix(h,y,gl(c+s,c,e))}
   return rzezbaDorzecza(x,z,rzezbaKrasu(x,z,naBoisku(x,z,rzezbaPortu(x,z,h,odLinii)),dnoKan(z),lustroRzeki(z),srodekKan(z),dach));
 }
 /* siatka terenu */

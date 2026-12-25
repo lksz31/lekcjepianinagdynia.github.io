@@ -6,7 +6,7 @@ import {kaz,staj,krok,trasa,obok,rozsun} from './chodzenie.js';
 import {praca} from './zajecia.js';
 import {POWITANIE,oTejPorze} from './dane.js';
 const los=(...a)=>{let h=2166136261;for(const c of a.join('|'))h=Math.imul(h^c.charCodeAt(0),16777619);h^=h>>>15;h=Math.imul(h,2246822519);return((h^h>>>13)>>>0)/4294967296};
-const obr=(k,c,t)=>k+Math.atan2(Math.sin(c-k),Math.cos(c-k))*t,CO=1.5;
+const max0=i=>i<0?0:i;const obr=(k,c,t)=>k+Math.atan2(Math.sin(c-k),Math.cos(c-k))*t,CO=1.5;
 /* na rynku stoi się parami, twarzą w twarz, albo przy fontannie */
 const NA_RYNKU=[[5.6,3.0,0],[5.6,4.3,1],[-4.6,-5.2,2],[-3.4,-5.6,3],[4.9,-3.6,4],[-5.7,1.2,4],[3.2,6.4,4],[-1.6,-7.6,5],[-.4,-7.4,6],[7.4,-6.0,4]],PARA={0:1,1:0,2:3,3:2,7:8,8:7};
 export function stworzZycie({npc,ja,LUDZIE,ZACZEPKI,czasGry,ludzie,zajety,mowi,wolno,rosaPrzy,wCioci,cel=()=>null,wola=()=>null,plac=()=>null,wraca=()=>undefined,prog=()=>null,slychac=()=>true}){
@@ -22,11 +22,16 @@ export function stworzZycie({npc,ja,LUDZIE,ZACZEPKI,czasGry,ludzie,zajety,mowi,w
   function zagadnij(id,q,co){const l=co||wola(id)||(()=>{const {dz,h}=czasGry(),po=dz+POWITANIE(h);/* pierwsze spotkanie o danej porze zaczyna się od powitania */if(witani[id]!==po&&id!=='duende'){witani[id]=po;if(los(id,po)<.62)return[POWITANIE(h)+'.',h<5.5||h>=20.5?'Dobry wieczór.':'Dzień dobry.']}const w=(ZACZEPKI[id]||[]).filter(l=>oTejPorze(l[2],h)),i=(ost[id]?.n??Math.floor(los(id,dz)*w.length));ost[id]={n:(i+1)%w.length};return w[i%w.length]})();if(!l)return;q.mowi=1.7;zaj=co?zaj:0;if(l)mowi(id,l[0],l[1])}
   const podl0=m=>m.podl??=W.grunt(m.x,m.z,m.z<-60&&m.x>50?X.MORZE+2:undefined);
   const przepros=q=>{if((q.przepr||0)>0||!wolno())return;q.przepr=9;zagadnij(q.id,q,ZACZEPKI.przepraszam[Math.floor(Math.random()*ZACZEPKI.przepraszam.length)])};
+  /* miejsca pod dachem młyna mają stałą drogę od progu (wej); kto tam wszedł, tą samą drogą wychodzi */
+  function idzDo(id,q,p,v){const c=p.wej,naj=(l,m=1.5)=>{let j=-1,d=m;l.forEach((a,i)=>{const e=Math.hypot(a.x-q.x,a.z-q.z);if(e<d){d=e;j=i}});return j};let i=q.wew?naj(q.wew):-1;if(q.wew&&i<0)q.wew=null;
+    if(q.wew&&q.wew!==c){let n=0;while(c&&n<c.length&&c[n]===q.wew[n])n++;if(n){const s=i>=n-1?[...q.wew.slice(n-1,i+1).reverse(),...c.slice(n)]:c.slice(i);q.wew=c;return kaz(q,p.x,p.z,p.k,{v,gotowa:s})}const s=q.wew.slice(0,i+1).reverse();return kaz(q,p.x,p.z,p.k,{v,srodkiem:s})}
+    /* wóz potrzebuje miejsca: wyjazd s i dojazd e prowadzą po wyznaczonych punktach */if(p.przez){const {s,e}=p.przez,ko=naj(e,2.6),od=ko>=0?-1:naj(s,2.2),A=od>=0?s.slice(od):[],a=A.at(-1)||q;return kaz(q,p.x,p.z,p.k,{v,gotowa:[...A,...(ko>=0?[]:trasa(a.x,a.z,e[0].x,e[0].z)||[]),...e.slice(max0(ko)),{x:p.x,z:p.z}]})}
+    if(!c)return kaz(q,p.x,p.z,p.k,{v});if(q.wew)return kaz(q,p.x,p.z,p.k,{v,gotowa:c.slice(i)});q.wew=c;kaz(q,p.x,p.z,p.k,{v,gotowa:[...(trasa(q.x,q.z,c[0].x,c[0].z)||[]),...c]})}
   return{
-    plan,wDomu,
+    wDomu,
     /* przy wejściu do gry każdy jest już tam, gdzie wypada mu być o tej godzinie */
     plan:(id,h,dz)=>plan(id,{h,dz,proba:1}),
-    ustaw(){for(const id of id_){let q=npc[id],p=q&&id!=='rosa'&&(plan(id)||W.DRZWI[id]);if(!p||q.dom)continue;staj(q);if(!p.zaj)p=obok(q,p,npc);Object.assign(q,{x:p.x,z:p.z,k:p.k,k0:p.k,zaj:p.zaj||null});q.mpr=p;q.y=podl0(p)+(p.y||0)}},
+    ustaw(){for(const id of id_){let q=npc[id],p=q&&id!=='rosa'&&(plan(id)||W.DRZWI[id]);if(!p||q.dom)continue;staj(q);if(!p.zaj)p=obok(q,p,npc);Object.assign(q,{x:p.x,z:p.z,k:p.k,k0:p.k,zaj:p.zaj||null,wew:p.wej||null});q.mpr=p;q.y=podl0(p)+(p.y||0)}},
     stop(q){staj(q);q.zaj=null},
     /* jeden krok; zwraca, jak żywo ktoś idzie */
     tyk(id,q,dt){
@@ -39,7 +44,7 @@ export function stworzZycie({npc,ja,LUDZIE,ZACZEPKI,czasGry,ludzie,zajety,mowi,w
       if(rozm||patrzy&&!cq?.za&&q.stoi<(cq?3:plac(id,czasGry())?.pilne?0:14)&&!(q.wDomu&&q.tr)){q.ide=X.mix(q.ide||0,0,1-Math.exp(-dt*9));q.k=obr(q.k,Math.atan2(ja.x-q.x,ja.z-q.z),1-Math.exp(-dt*5));return q.ide}
       // quest: idzie za graczem albo tam, gdzie zaczyna się scena
       if(cq?.za){if(!q.za){staj(q);q.za=cq.za}return krok(q,dt,ludzie(),npc,przepros)}else if(q.za)staj(q);
-      if(!q.wDomu&&(q.mysl=(q.mysl||0)-dt)<=0){q.mysl=cq?.8:1+los(id)*.8;let p=cq||plan(id);/* miejsce obok, gdy ktoś już tam jest; raz wybrane zostaje, dopóki plan się nie zmieni */if(p&&!p.zaj){const kl=p.x.toFixed(1)+','+p.z.toFixed(1),n=q.obok?.kl===kl&&obok(q,q.obok.p,npc)===q.obok.p?q.obok.p:obok(q,p,npc);q.obok={kl,p:n};p=n}if(p?.zaj&&!q.tr&&Math.hypot(q.x-p.x,q.z-p.z)<.75){q.zaj=p.zaj;q.mpr=p;return 0}if(p&&!(q.dokad&&Math.hypot(q.dokad.x-p.x,q.dokad.z-p.z)<.3)&&Math.hypot(q.x-p.x,q.z-p.z)>.4){kaz(q,p.x,p.z,p.k,{v:p.v||(cq?2.4:0)});if(q.brak)q.mysl=20}else if(p)q.mk=p.k}
+      if(!q.wDomu&&(q.mysl=(q.mysl||0)-dt)<=0){q.mysl=cq?.8:1+los(id)*.8;let p=cq||plan(id);/* miejsce obok, gdy ktoś już tam jest; raz wybrane zostaje, dopóki plan się nie zmieni */if(p&&!p.zaj){const kl=p.x.toFixed(1)+','+p.z.toFixed(1),n=q.obok?.kl===kl&&obok(q,q.obok.p,npc)===q.obok.p?q.obok.p:obok(q,p,npc);q.obok={kl,p:n};p=n}if(p?.zaj&&!q.tr&&Math.hypot(q.x-p.x,q.z-p.z)<.75){q.zaj=p.zaj;q.mpr=p;return 0}if(p&&!(q.dokad&&Math.hypot(q.dokad.x-p.x,q.dokad.z-p.z)<.3)&&Math.hypot(q.x-p.x,q.z-p.z)>.4){idzDo(id,q,p,p.v||(cq?2.4:0));if(q.brak)q.mysl=20}else if(p)q.mk=p.k}
       if(q.tr)return krok(q,dt,ludzie(),npc,przepros);
       q.ide=X.mix(q.ide||0,0,1-Math.exp(-dt*8));q.k=obr(q.k,o<4.5?Math.atan2(ja.x-q.x,ja.z-q.z):q.mk??W.DRZWI[id]?.k??q.k0,1-Math.exp(-dt*3));return q.ide},
     rozsun:dt=>rozsun(npc,dt),

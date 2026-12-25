@@ -66,7 +66,7 @@ const dywan=(a,b,k,p)=>{(wnT.dyw??=[]).push({m:tu().clone(),a,b});daj('kolor',kl
 const chleb={barra(){daj('kolor',kul(.05,3.6,.8,1,16),0,.038,0,0,0,0,odc(0xc88a42,.10));for(let i=-2;i<3;i++)daj('kolor',kul(.03,.22,.3,1.2,7),i*.062,.072,0,.5,0,0,0xeecb90)},bochen(){daj('kolor',kul(.13,1,.62,1,18),0,.07,0,0,0,0,odc(0xb87a3a,.10));for(const e of [-.4,.4])daj('kolor',kul(.05,.2,.3,2.0,8),sin(e)*.05,.145,0,e*2,0,0,0xeecb90)},bollo(){daj('kolor',kul(.055,1,.72,1,12),0,.036,0,0,0,0,odc(0xd89a4a,.10))}};
 
 /* ---------- co stoi u kogo; x: wzdłuż ściany z drzwiami, +z: strona drzwi ---------- */
-const U={
+export const U={
  paco(D){const {A,B,h1}=D;
   // piec chlebowy: podmurówka, kopuła i czarna paszcza z żarem
   na(-A,0,-1.62,PI/2,()=>{daj('mur',klocek(2.0,.86,1.36,.8),0,.43,.68);daj('gladki',klocek(2.08,.07,1.44),0,.89,.70,0,0,0,0xd8b894);daj('tynk',kul(.94,1,.86,.70,26),0,.92,.66,0,0,0,0xfff4e4);daj('mur',klocek(.86,.62,.14,.9),0,1.20,1.27);daj('szyba',klocek(.52,.36,.03),0,1.12,1.335);daj('mur',X.luk(.26,.10,.06),0,1.24,1.31);daj('tynk',klocek(.46,h1-1.5,.46),0,1.5+(h1-1.5)/2,.30,0,0,0,0xfff4e4);for(let i=0;i<8;i++)daj('zar',new THREE.IcosahedronGeometry(.03+R()*.02,0),(R()-.5)*.36,.97,1.33+R()*.02,0,0,0,0xff8a3a);
@@ -197,7 +197,7 @@ function pietro(D){const {A,B,p2,q}=D,e=q.sch,L=2.95,z0=B-.55,z1=z0-L,sx=e*(A-.5
 export function bezKwiatow(tam){const mT=new THREE.Matrix4(),zm=new Set();for(let i=W.KWIATY.length-1;i>=0;i--){const k=W.KWIATY[i];if(tam(k)){k.m.getMatrixAt(k.i,mT);mT.elements[13]=-90;k.m.setMatrixAt(k.i,mT);zm.add(k.m);W.KWIATY.splice(i,1)}}for(const m of zm)m.instanceMatrix.needsUpdate=true}
 const sprzatnij=()=>bezKwiatow(k=>Object.values(DOMY).some(({m,sz,f})=>{const p=V(k.x,0,k.z).applyMatrix4(m.clone().invert());return abs(p.x)<sz/2+.15&&abs(p.z)<f+.15}));
 /* gdzie gospodarz staje przy swojej robocie: x, z, kierunek */
-const PRACA={paco:{x:-.1,z:-1.66,k:PI},maria:{x:2.55,z:-.55,k:PI/2+.25},ines:{x:.15,z:-.10,k:0},luis:{x:1.0,z:-2.05,k:0},luz:{x:1.75,z:-.35,k:PI/2},duende:{x:.7,z:1.5,k:2.2},kram:{x:-1.0,z:-.45,k:0},pedro:{x:2.0,z:-.10,k:PI/2}};
+export const PRACA={paco:{x:-.1,z:-1.66,k:PI},maria:{x:2.55,z:-.55,k:PI/2+.25},ines:{x:.15,z:-.10,k:0},luis:{x:1.0,z:-2.05,k:0},luz:{x:1.75,z:-.35,k:PI/2},duende:{x:.7,z:1.5,k:2.2},kram:{x:-1.0,z:-.45,k:0},pedro:{x:2.0,z:-.10,k:PI/2}};
 /* trzy domy zamyka się na klucz, a klucz leży tam, gdzie zawsze: pod doniczką, pod wycieraczką, pod kamieniem */
 const KLUCZE={luis:['la maceta','doniczka',.98,.34],ines:['el felpudo','wycieraczka',0,.36],kram:['la piedra','kamień',-1.0,.36]};
 function schowek(D,id){const [es,pl,dx,dz]=KLUCZE[id],x=D.dx+dx,z=D.f+dz,q=D.na(x,z),y=id==='ines'?D.y+PR+.004:W.ziemia(q.x,q.z);
@@ -208,6 +208,8 @@ function schowek(D,id){const [es,pl,dx,dz]=KLUCZE[id],x=D.dx+dx,z=D.f+dz,q=D.na(
   const o=new THREE.Group(),k0=D.ry;o.position.set(q.x,y,q.z);o.rotation.y=k0;o.add(g,gk);gk.position.set(0,.012,.18);gk.rotation.y=.7;gk.visible=false;scena.add(o);
   D.klucz={es,pl,czyn:'Mira debajo',p:V(q.x,y+(id==='ines'?.02:.16),q.z),g,gk,kat:0,t:0,ruch:id==='ines'?a=>{const t=a*2.2;g.rotation.z=t;g.position.set(-.34+.34*cos(t),.34*sin(t),0)}:id==='luis'?a=>{g.rotation.x=-a*.55;g.position.y=0}:a=>{g.rotation.x=-a*1.0;g.position.y=a*.05}};
   const p=D.klucz.p;w(macierz(p.x,p.y,p.z),()=>X.slowo(es,pl,0,0,0,id==='ines'?.28:.2))}
+/* te same klocki dla domów opisanych w innych plikach; S zmienia się razem z urządzanym domem */
+export const NARZ={get S(){return S},mu,bl,na,odc,deski,polka,obraz,lampaW,swieca,szafa,lozko,krz,stolik,worek,buty,kubek,ksiazkaG,donica,kuchnia,dywan,chleb,kul,D_};
 /* wnętrza stoją we własnych grupach: widać je dopiero, gdy ktoś jest blisko drzwi albo w środku */
 export function umebluj(){sprzatnij();for(const id in DOMY){const D=DOMY[id],{A,B,f,h1,p2,q,o}=D;
   const slowoW=wn=>(es,pl,x,y,z,r)=>{X.slowo(es,pl,x,y,z,r);cele.at(-1).wn=wn};

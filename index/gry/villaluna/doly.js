@@ -18,7 +18,7 @@ export function podlogaZ(D,k,plyty,odc){const {A,B}=D,q=D.dol;if(plyty){for(cons
   else{const n=Math.round(2*B/.21),s=2*B/n;for(let i=0;i<n;i++){const z=-B+(i+.5)*s,c=odc(k,.08);for(const [a,b] of q&&abs(z-q.z)<POL-.02?[[-A,q.x-POL],[q.x+POL,A]]:[[-A,A]])daj('drewno',decha(b-a,.04,s-.006),(a+b)/2,PR-.02,z,0,0,0,c)}}}
 /* co kto chowa na zimę; układ: zawias z tyłu (−z), patrzy się od przodu (+z), y od podłogi izby */
 const Y=-GLEB,PO=-.93,MIOD=0xd88a20;
-const CO={
+export const CO={
  paco(S,r){for(const [x,z,s] of [[-.36,-.12,.92],[.10,-.20,1],[-.10,.30,.88]])na(x,Y,z,r()*3,()=>{daj('kolor',worekG(),0,0,0,0,0,0,0xdccfae);daj('kolor',kul(.17,1.08,.34,.92),0,.445,0,0,0,0,0xfbf8ee)},s);S('el saco de harina','worek mąki',.10,Y+.46,-.2,.2);
   na(.44,Y,.16,0,()=>{daj('kolor',toczony([[0,0],[.09,0],[.19,.18],[.21,.34],[.15,.50],[.12,.54],[.14,.57],[.12,.57],[.10,.53],[0,.50]],24),0,0,0,0,0,0,0xb8643c);daj('drewno',walec(.13,.13,.02,20),0,.58,0,0,0,0,0xc09a68);daj('drewno',kul(.02),0,.60,0,0,0,0,0x8a6240)});S('la tinaja','wielki gliniany dzban',.44,Y+.36,.16,.22);S('el aceite','oliwa, olej',.44,Y+.56,.16,.12);
   for(const [x,k] of [[-.36,0xf4eee0],[-.14,0xf4eee0],[.10,0x9a5a3a]])na(x,PO,-.56,0,()=>{daj('gladki',toczony([[0,0],[.07,0],[.08,.03],[.078,.12],[.065,.135],[0,.135]],20),0,0,0,0,0,0,k);daj('kolor',toczony([[0,.142],[.066,.140],[.080,.118],[.077,.116]],18),0,0,0,0,0,0,0xe8ddc4)});S('la manteca','smalec',-.25,PO+.10,-.54,.16);na(.36,PO,-.56,.3,()=>{for(let i=0;i<3;i++)daj('kolor',klocek(.16,.045,.10),0,.024+i*.047,0,i*.15,0,0,0xe0c890)});S('la levadura','drożdże',.36,PO+.08,-.54,.12)},

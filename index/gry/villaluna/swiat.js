@@ -1,5 +1,6 @@
 /* Villaluna: teren, kanion, morze, latarnia, wieś i domy. Tu powstaje to, co się nie zmienia, oraz domy budowane etapami. */
-import {CZ,CZ_MEBLI,uCioci,drobiazgi,stworzenia} from './slowa.js';import {zlejGlebe} from './gleba.js';import {kury} from './kury.js';import {ogrodki} from './ogrodki.js';
+import {rodowod} from './drzewo.js';
+import {CZ,CZ_MEBLI,uCioci,drobiazgi,stworzenia} from './slowa.js';import {zlejGlebe} from './gleba.js';import {kury} from './kury.js';import {domMlynarza} from './familia.js';import {podworko} from './era.js';import {mlyn,podlogaMlyna} from './molino.js';import {ogrodki} from './ogrodki.js';
 import {TERU,THREE,V,dotyk,rng,R,kl,gl,mix,scena,czas,slonceU,srodekU,fbm,MORZE,SW,srodekKan,MOST,ZEJSCIE,DROGI,odLinii,odDrogi,dnoKan,lustroRzeki,H,trawaTu,PLAC,mat,CZE,cele,przeszkody,macierz,tu,w,daj,zlej,grupa,klocek,decha,toczony,walec,luk,slowo,przeszkoda,pek,korona,zlejLiscie,pien,drzewoP,oliwka,cyprys,donica,okno,lampy,polac,dom,dzwonnica,plac,trawa,dachy,cienie,krople,stanKr,NX,NZ,GS,GSY,gX,gZ,KRAWEDZ} from './silnik.js';
 import {gdzie,mokroD} from './dorzecze.js';
 import {zbudujMost} from './most.js';
@@ -50,7 +51,7 @@ export function poziom(x,z,y){if(Math.abs(x-CIOCIA.x)>6||Math.abs(z-CIOCIA.z)>6)
 export function grunt(x,z,y=1e9){
   if(Math.abs(x-JASK.x)<90)return 0;if(poziom(x,z,y)<0)return CIOCIA.y+.22+PIW.y;
   let h=ziemia(x,z);MOSTX.x=x;for(const p of podlogi){const a=x-p.x,b=z-p.z,X=a*p.c-b*p.s,Z=a*p.s+b*p.c;if(Math.abs(X)>p.a||Math.abs(Z)>p.b)continue;const q=p.nx?p.y+p.nx*X:p.y;if(q>h&&q<y+.7)h=q}
-  const s=dachK(x,z);if(s!==null&&s>h&&s<y+.7)h=s;return h;
+  const s=dachK(x,z);if(s!==null&&s>h&&s<y+.7)h=s;const m=podlogaMlyna(x,z,y);if(m!==null&&m>h)h=m;return h;
 }
 export function podloga(x,y,z,a,b,ry=0){const p=V(x,y,z).applyMatrix4(tu()),e=tu().elements,k=Math.atan2(e[8],e[0])+ry;const o={x:p.x,z:p.z,a:a/2,b:b/2,c:Math.cos(k),s:Math.sin(k),y:p.y};podlogi.push(o);return o}
 /* ściana: odcinek, przez który się nie przejdzie */
@@ -268,9 +269,6 @@ export function okolica(){
   // latarnia morska
   w(macierz(152,H(152,-34),-34),()=>{daj('mur',walec(4.6,5,1.2,28),0,.4,0);const p=[];for(let i=0;i<=20;i++)p.push([3.1-1.25*Math.pow(i/20,.8),1+i*.95]);for(let i=0;i<5;i++)daj('gladki',toczony(p.slice(i*4,i*4+5),36,1),0,0,0,0,0,0,i%2?0xb8382c:0xf6f0e4);daj('gladki',walec(2.5,2.1,.35,32),0,20.1,0,0,0,0,0xf0e6d0);for(let i=0;i<22;i++){const a=i/22*6.283;daj('zelazo',klocek(.03,.9,.03),Math.sin(a)*2.35,20.7,Math.cos(a)*2.35)}const t=new THREE.TorusGeometry(2.35,.03,6,40);t.rotateX(Math.PI/2);daj('zelazo',t,0,21.15,0);daj('szklo',new THREE.CylinderGeometry(1.25,1.25,2,12,1,true),0,21.3,0);for(let i=0;i<12;i++){const a=i/12*6.283;daj('zelazo',klocek(.05,2,.05),Math.sin(a)*1.25,21.3,Math.cos(a)*1.25)}daj('kolor',toczony([[1.55,0],[1.4,.2],[.6,.95],[.1,1.2],[0,1.5]],28),0,22.3,0,0,0,0,0xb8382c);daj('lampa',new THREE.SphereGeometry(.42,18,12),0,21.3,0);daj('drewno',klocek(1.1,2.1,.12),0,1.9,3.02,0,-.03,0,0x2f6a9a);przeszkoda(0,0,4.9);slowo('el faro','latarnia morska',0,11,0,5,12);cele.at(-1).dal=400;drzwi('faro',0,3.4);
     const p0=V(0,21.3,0).applyMatrix4(tu());BLASK.position.copy(p0);const sm=new THREE.MeshBasicMaterial({color:0xfff0c0,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,fog:false});BLASK.userData.m=sm;for(const q of [0,Math.PI]){const g=new THREE.CylinderGeometry(.5,9,110,20,1,true);g.rotateX(-Math.PI/2);g.translate(0,0,55);g.rotateY(q);const u=g.attributes.position,al=new Float32Array(u.count*3);for(let i=0;i<u.count;i++){const v=Math.pow(1-Math.min(1,Math.abs(u.getZ(i))/110),2);al.set([v,v,v],i*3)}g.setAttribute('color',new THREE.BufferAttribute(al,3));BLASK.add(new THREE.Mesh(g,sm))}sm.vertexColors=true;scena.add(BLASK)});
-  // wiatrak po drugiej stronie kanionu
-  w(macierz(140,H(140,66),66,2.6),()=>{daj('tynk',toczony([[3.1,0],[2.5,6.6]],32,2),0,0,0,0,0,0,0xffffff);daj('gladki',toczony([[2.85,0],[1.6,1.6],[0,2.5]],28),0,6.6,0,0,0,0,0x5a4a3c);daj('drewno',klocek(1.2,2.1,.14),0,1.1,3.0,0,-.09,0,0x2f6a9a);daj('szyba',klocek(.6,.7,.1),0,4.6,2.66,0,-.09);przeszkoda(0,0,3.2);slowo('el molino','młyn',0,4.5,0,3.6,6);cele.at(-1).dal=300;
-    const p=V(0,7.4,2.9).applyMatrix4(tu()),g=grupa(()=>{daj('drewno',walec(.18,.18,1,12).rotateX(Math.PI/2),0,0,-.3,0,0,0,KOL.ciemne);for(let i=0;i<4;i++)w(macierz(0,0,.1,0,0,i*Math.PI/2+.4),()=>{daj('drewno',klocek(.12,6,.1),0,3,0,0,0,0,KOL.ciemne);for(let j=0;j<11;j++)daj('drewno',klocek(1.2,.05,.05),.5,1+j*.48,0,0,0,0,KOL.ciemne);daj('kolor',klocek(1.05,4.9,.015),.58,3.45,-.04,0,0,0,0xf0e4cc)})});SMIGLA.add(g);SMIGLA.position.copy(p);SMIGLA.rotation.set(0,2.6,0,'YXZ');scena.add(SMIGLA)});
   // przystań: pomost, chata rybacka, łodzie
   const PX=73,py=MORZE+1.1;for(let i=0;i<116;i++)R();
   // deski na całą szerokość, przybite do dwóch długich belek; na końcu sięgają aż do krawędzi bocznego podestu
@@ -340,4 +338,4 @@ export function ptaki(){
   return t=>{for(const p of l){const u=p.userData,k=t*.22+u.f;p.position.set(u.x+Math.sin(k)*u.r,u.h+Math.sin(k*2.3)*1.2,u.z+Math.cos(k)*u.r);p.rotation.y=k+Math.PI/2;const q=Math.sin(t*5+u.f)*.35*(Math.sin(k*3)>0?1:.15);p.geometry.attributes.position.setY(2,q);p.geometry.attributes.position.setY(4,q);p.geometry.attributes.position.needsUpdate=true}};
 }
 for(const n in CZ_MEBLI)(MEBLE[n][5]??=[]).push(...CZ_MEBLI[n]);
-export function zbuduj(){Object.assign(CZE,CZ);plac();wies();okolica();domCioci();obejscia();uCioci();rosliny();drobiazgi();stworzenia();krasowe();nurt();wieza();port();umebluj();okiennice();zapasy();kury();ogrodki();zlej();zlejGlebe(scena);dachy();cienie();zlejLiscie()}
+export function zbuduj(){Object.assign(CZE,CZ);plac();wies();okolica();domCioci();obejscia();uCioci();rodowod();rosliny();drobiazgi();stworzenia();krasowe();nurt();wieza();port();mlyn();domMlynarza();podworko();umebluj();okiennice();zapasy();kury();ogrodki();zlej();zlejGlebe(scena);dachy();cienie();zlejLiscie()}
