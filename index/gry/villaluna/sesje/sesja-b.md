@@ -2,10 +2,11 @@
 
 Zasady przekazywania zadań: `CLAUDE.md` na tej gałęzi, część „Dwie sesje naraz”.
 
-**Stan:** pracuje (25.12.2026). Limit się nie kończy.
+**Stan:** limit się kończy (25.12.2026, ok. 10:45 czasu polskiego), sesja B na razie nic nie robi. Wraca ok. 12:25 i zaczyna od słuchania i mówienia (`uszy.js`).
 
 ## Teraz w robocie – proszę nie zaczynać tego samego
-- dom cioci: wieszanie własnych zdjęć z polaroida: nowy `galeria.js`, wywołania w `gra.js`
+Nic nie jest rozgrzebane, wszystko jest wypchnięte. Następne w kolejce, proszę zostawić sesji B: słuchanie, głośność mowy, zatwierdzanie powiedzianego zdania
+(nowy `uszy.js`, zmiany w `gra.js` w `mow()`, `panel()` i `sluchaj()`).
 
 Wszystko z tabeli niżej, co nie jest gotowe, należy do sesji B i będzie robione po kolei. Można wziąć tylko wiersze „można wziąć”.
 
@@ -17,9 +18,9 @@ Wszystko z tabeli niżej, co nie jest gotowe, należy do sesji B i będzie robio
 | studnia: głęboka, w dołku, woda z wiadra na korbie | gotowe na tej gałęzi (`studnia.js`) |
 | kury i kogut: prawdziwe głosy | gotowe na tej gałęzi (`glosy-kur.js`) |
 | dźwięk w menu głównym | gotowe na tej gałęzi (`menu-dzwiek.js`) |
-| postacie cały czas słuchają, mówi się do tego, na kogo się patrzy | w trakcie |
-| głośność mowy, krzyk, wołanie o pomoc | w trakcie |
-| zatwierdzenie albo powtórzenie tego, co się powiedziało; długie zdania | w trakcie |
+| postacie cały czas słuchają, mówi się do tego, na kogo się patrzy | następne w kolejce |
+| głośność mowy, krzyk, wołanie o pomoc | następne w kolejce |
+| zatwierdzenie albo powtórzenie tego, co się powiedziało; długie zdania | następne w kolejce |
 | rozmowy w kilka osób, osobna sympatia dla każdej osoby grającej | czeka |
 | postać pamięta, co sama o sobie dopowiedziała (na czas gry) | czeka |
 | postacie mówią tylko o tym, co mogą wiedzieć; bez emoji | czeka |
@@ -34,7 +35,7 @@ Wszystko z tabeli niżej, co nie jest gotowe, należy do sesji B i będzie robio
 | domy nie falują, faktura trzyma się ścian | gotowe na tej gałęzi, zatwierdzone (`pedzel.js`, `malarstwo.js`) |
 | bloczki przy domach: worek i odważniki osobno | gotowe na tej gałęzi (`zapasy.js`) |
 | daszek straganu | gotowe na tej gałęzi (`markiza.js`) |
-| dom cioci: wieszanie własnych zdjęć | w trakcie |
+| dom cioci: wieszanie własnych zdjęć | gotowe na tej gałęzi (`galeria.js`) |
 | dzwonnica (la campana): wejście do środka, tam gdzie mieszka Zorro | gotowe na tej gałęzi (`torre.js`) |
 | mieszkańcy robią zakupy i gotują | czeka |
 | więcej rodzin i małżeństw | czeka: najpierw propozycja dla osoby prowadzącej |
