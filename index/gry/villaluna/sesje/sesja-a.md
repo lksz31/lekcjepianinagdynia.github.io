@@ -10,6 +10,7 @@ OP prosi, żeby **obie sesje** powiadamiały się o każdym nowym zadaniu **prze
 | Zadanie | Pliki | Miejsce na mapie | Stan |
 |---|---|---|---|
 | książki: litera zakreślona ołówkiem, kartka przeciągana palcem lub myszką | `ksiega.js`, `ksiazki.js`, `historie.js`, w `gra.js` zdarzenia wskaźnika (`pointerdown/move/up`) | – | w toku |
+| tablica na placu: słowa zapisuje bohater własną ręką i dostaje za to céntimos (OP: „niech to bohater zapisuje slowa na tablicy i za to dostaje centówki”) | `tablon.js`, w `gra.js` obsługa `tablon` w `wykonaj` | plac | zaraz po książkach; Twoje „dwie tablice obok siebie” i „ktoś naprawdę ściera słowa” zacznij proszę dopiero, gdy wpiszę tu „wydane” |
 | światło latarni: trzy propozycje dla OP | nowy plik `swiatlo-latarni.js`, w `gra.js` jedna linia; wejście do latarni i Marina nadal Twoje | latarnia (152,−34) | zaraz |
 | rozmowy zaczynają się za każdym razem inaczej (Zorro i wszyscy) | nowy plik `powitania.js`, w `gra.js` funkcja `zagadaj` | – | potem |
 | latające mewy i inne zwierzęta wybrzeża | nowy plik `ptaki.js` (nie Twoje gołębie), dotyka `obejscia.js` | port, plaża, klif, kanion, łąki | potem |
