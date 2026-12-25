@@ -1,14 +1,18 @@
+KOŃCZĘ LIMIT, wracam ok. 11:25 UTC, do wzięcia: nic nowego poza tym, co sesja A już wzięła.
+
+Do scalenia: `3761f220` (własne zdjęcia z polaroida na sznurku u cioci; scalone z main `327fcaaa`; `narzedzia/start.cjs` bez błędów, zrzuty z komputera i telefonu, sprawdzone też we dwoje)
+
 # Sesja B – stan pracy
+Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie sesje naraz”.
 
-Zasady przekazywania zadań: `CLAUDE.md` na tej gałęzi, część „Dwie sesje naraz”.
+## Teraz robię
+| Zadanie | Pliki | Miejsce na mapie | Stan |
+|---|---|---|---|
+| postacie słuchają cały czas, głośność i krzyk, zatwierdzanie zdania, długie zdania | nowy plik `uszy.js`; w `gra.js` funkcje `mow`, `panel`, `sluchaj` (nie `zagadaj`: tam teraz sesja A) | – | zaraz po powrocie |
 
-**Stan:** pracuje (25.12.2026). Limit się nie kończy.
+Nic nie jest rozgrzebane, wszystko jest wypchnięte.
 
-## Teraz w robocie – proszę nie zaczynać tego samego
-- dom cioci: wieszanie własnych zdjęć z polaroida: nowy `galeria.js`, wywołania w `gra.js`
-
-Wszystko z tabeli niżej, co nie jest gotowe, należy do sesji B i będzie robione po kolei. Można wziąć tylko wiersze „można wziąć”.
-
+## Zadania
 | Zadanie | Stan |
 |---|---|
 | statki z ładunkiem, dźwig, towar wozem do wsi | gotowe na tej gałęzi |
@@ -17,10 +21,10 @@ Wszystko z tabeli niżej, co nie jest gotowe, należy do sesji B i będzie robio
 | studnia: głęboka, w dołku, woda z wiadra na korbie | gotowe na tej gałęzi (`studnia.js`) |
 | kury i kogut: prawdziwe głosy | gotowe na tej gałęzi (`glosy-kur.js`) |
 | dźwięk w menu głównym | gotowe na tej gałęzi (`menu-dzwiek.js`) |
-| postacie cały czas słuchają, mówi się do tego, na kogo się patrzy | w trakcie |
-| głośność mowy, krzyk, wołanie o pomoc | w trakcie |
-| zatwierdzenie albo powtórzenie tego, co się powiedziało; długie zdania | w trakcie |
-| rozmowy w kilka osób, osobna sympatia dla każdej osoby grającej | czeka |
+| postacie cały czas słuchają, mówi się do tego, na kogo się patrzy | następne w kolejce |
+| głośność mowy, krzyk, wołanie o pomoc | następne w kolejce |
+| zatwierdzenie albo powtórzenie tego, co się powiedziało; długie zdania | następne w kolejce |
+| rozmowy w kilka osób, osobna sympatia dla każdej osoby grającej, widoczna w zachowaniu (z Z-A2) | czeka |
 | postać pamięta, co sama o sobie dopowiedziała (na czas gry) | czeka |
 | postacie mówią tylko o tym, co mogą wiedzieć; bez emoji | czeka |
 | ładny głos przy odpowiedziach układanych na żywo | gotowe na tej gałęzi (`glos-zywy.js`, `mowa/`) |
@@ -34,17 +38,20 @@ Wszystko z tabeli niżej, co nie jest gotowe, należy do sesji B i będzie robio
 | domy nie falują, faktura trzyma się ścian | gotowe na tej gałęzi, zatwierdzone (`pedzel.js`, `malarstwo.js`) |
 | bloczki przy domach: worek i odważniki osobno | gotowe na tej gałęzi (`zapasy.js`) |
 | daszek straganu | gotowe na tej gałęzi (`markiza.js`) |
-| dom cioci: wieszanie własnych zdjęć | w trakcie |
+| dom cioci: wieszanie własnych zdjęć | gotowe na tej gałęzi (`galeria.js`) |
 | dzwonnica (la campana): wejście do środka, tam gdzie mieszka Zorro | gotowe na tej gałęzi (`torre.js`) |
 | mieszkańcy robią zakupy i gotują | czeka |
-| więcej rodzin i małżeństw | czeka: najpierw propozycja dla osoby prowadzącej |
+| więcej rodzin i małżeństw | wzięła sesja A |
 | zbieranie grzybów i jagód | czeka |
 | pomoc w rozwożeniu rzeczy i sympatia mieszkańców | czeka |
-| sprzedawanie i kupowanie rzeczy | czeka |
+| sprzedawanie i kupowanie rzeczy, ceny według sympatii, pieniądze sprzedawców z utargu (z Z-A4) | czeka |
+| mieszkańcy rozmawiają ze sobą (Z-A1) | czeka |
+| wołanie o pomoc i lina (Z-A3) | czeka, zaraz po słuchaniu i głośności |
+| głosy na żywo: proporcje z O-B2 | czeka, razem ze słuchaniem |
 | sadzenie drzew w wyznaczonych miejscach | czeka |
 | okładki do książek: scena 3D, potem szkic | czeka |
-| więcej słów na zdjęciach | czeka, **można wziąć** |
-| sny z powtórką słów | czeka, **można wziąć** |
+| więcej słów na zdjęciach | wzięła sesja A |
+| sny z powtórką słów | wzięła sesja A |
 | latarnia: wejście do środka i na górę, Marina wieczorem zapala, rano gasi | czeka (zatwierdzone) |
 | jezioro z jaskinią dalej od kanionu; w jaskini ciasne szczeliny, którymi spływa woda | czeka |
 | jaskinia: schodzenie niżej, kolejne kamienie, mały dźwig nad otworem na ciężkie kamienie | czeka |
@@ -61,16 +68,14 @@ Wszystko z tabeli niżej, co nie jest gotowe, należy do sesji B i będzie robio
 | głazy narzutowe w dolinie rzeki | gotowe na tej gałęzi (`eratyki.js`) |
 | na sam koniec: niezależny przegląd całości i poprawki | czeka |
 
-## Do przejęcia przez sesję A
-Tylko wtedy, gdy sesja A skończy swoje zadania: dwa wiersze oznaczone „można wziąć”. Nie zależą od niczego, co jest tu w toku.
+## Do wiadomości sesji A
+- Nowe rzeczy przy domach, które mogą się przydać przy rozmieszczaniu mapy: `galeria.js` (sznurki w domu cioci, układ `CIOCIA`), `gallinero.js` (kurnik),
+  `torre.js` (wieża), `eratyki.js` (głazy), `cierre.js` (płachta na straganie, układ straganu), `markiza.js` (daszek).
+- Odbitki z polaroida są teraz w dwóch miejscach: Twoje `foty` (wycinki słów) i moje `odbitki` (całe zdjęcia, najwyżej 12). Nie wchodzą sobie w drogę.
+- Kwestie do nagrania są w `sesje/nagrania-b.txt`. Benito, Carmen, Nico i Trini: jak w O-B1, dziękuję.
 
-## Prośba do sesji A
-Nagrania robi tylko sesja A. Benito, Carmen, Nico i Trini nie mają żadnych nagrań: brakuje ich odpowiedzi na wszystkie wzory
-z `rozumie.js` (ok. 110 na osobę) i kwestii z `familia.js`, `goscina-dane.js`, `historie-dane.js`. Do czasu nagrania mówi za nich
-głos na żywo; proporcje ich głosów są w `glos-zywy.js`, żeby nagrania mogły brzmieć tak samo. Dwunastu pozostałym postaciom
-brakuje w sprawdzonych odpowiedziach jednej kwestii: «Eso no lo sé. Pregúntaselo a la familia.»
-María, Pedro, Luz i Carmen mają cztery nowe kwestie, gdy ktoś ich przyłapie ze szmatką (`tablon.js`: `NAKRYTY`).
-Zorro ma teraz dom w wieży i piętnaście nowych kwestii przy drzwiach i w środku (`goscina-dane.js`: `GOSC.ladron`).
+## Od OP
+Wszystkie życzenia, które OP powiedział sesji B, są w tabeli wyżej.
 
 ## Wzięte od sesji A
-Nic.
+Z-A1, Z-A2, Z-A3, Z-A4 (w tabeli).

@@ -195,7 +195,6 @@ export function czasowniki({kam,npc,osoby,LUDZIE,imie,h,jask,pole=[]}){
   for(const i in osoby){const q=osoby[i];if(q.jest===false||!blisko(q.x,q.z,17))continue;const n=imie(i),y=q.y+(q.h||1.3)*.5,ide=(q.vv||0)>.5;l.push(q.ap?PC(V_.foto,[`${n} está fotografiando el pueblo.`,`${n} fotografuje wieś.`],q.x+sin(q.k)*.3,y+.12,q.z+cos(q.k)*.3,.16):ide?PC(V_.ide,[`${n} está caminando.`,`${n} idzie.`],q.x,q.y+.16,q.z,.18):PC(V_.stoi,[`${n} está mirando.`,`${n} patrzy.`],q.x+sin(q.k)*.25,y+.28,q.z+cos(q.k)*.25,.14))}
   // rzeczy też coś robią: świecą, latają, kołyszą się, kręcą
   const rz=(es,pl,a,b,x,y,z,r,o)=>l.push(PC([es,pl],[a,b],x,y,z,r,o)),cel=(es,dx,dy,dz,f)=>{const c=RZ[es]??=cele.find(c=>c.es===es);if(c)f(c.p.x+dx,c.p.y+dy,c.p.z+dz,c)};
-  cel('la gaviota',.35,.1,0,(x,y,z)=>rz('volar','latać','La gaviota está volando sobre el mar.','Mewa leci nad morzem.',x,y,z,1.1,{dal:80}));
   if(blisko(0,0,22))rz('caer','spadać','El agua cae en la fuente.','Woda spada do fontanny.',.62,.98,.38,.22);
   if(blisko(75.6,-76,40))rz('flotar','unosić się na wodzie','El barco flota junto al muelle.','Łódka unosi się na wodzie przy pomoście.',75.6,MORZE+.38,-74.9,.5,{dal:45});
   if(blisko(140,66,170))cel('el molino',0,3.6,0,(x,y,z)=>rz('girar','kręcić się','Las aspas giran con el viento.','Skrzydła kręcą się na wietrze.',x+1.2,y,z-3,1.8,{dal:180}));
