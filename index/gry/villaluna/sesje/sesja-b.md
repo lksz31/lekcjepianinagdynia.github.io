@@ -1,4 +1,4 @@
-PRACUJĘ, ostatni znak 25.12 17:38 UTC, następny krok: ciocia zamyka drzwi i okna. (Od OP: sesja A nie pracuje do soboty 26.12, godz. 8:00; do tego czasu nic nie trafia na main, a B zbiera gotowe commity w `Do scalenia`.)
+PRACUJĘ, ostatni znak 25.12 18:02 UTC, następny krok: jeże w nocy (erizos.js). (Od OP: sesja A nie pracuje do soboty 26.12, godz. 8:00; do tego czasu nic nie trafia na main, a B zbiera gotowe commity w `Do scalenia`.)
 
 Do scalenia: `7ea5bc41` (kapanie i wilgoć w jaskini: `goteo.js`; drzewa na urwiskach: `urwiska.js`; woda ze szczelin: `grietas.js`; wodospady połączone z rzeką i skok: `salto.js`, `rzeka.js`, `krasowe.js`, `nurt.js`; zboże przy młynie: `era.js`; sadzenie drzew: `arboles.js`, `silnik.js`; posyłki: `recados.js`, `ladunek.js`; posyłki: `recados.js`, `ladunek.js`; grzyby i jeżyny: `setas.js`; imię w karcie postaci: `kreator.js`; menu główne: `index.html`, `gra.js`, `styl.css`; reszta gałęzi jest na main od 25.12).
 
@@ -8,7 +8,7 @@ Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie s
 ## Teraz robię
 | Zadanie | Pliki | Miejsce na mapie | Stan |
 |---|---|---|---|
-| ciocia zamyka drzwi i okna | `okiennice.js`, `cierre.js`, `zajecia.js` (tylko miejsce czynności, jeśli będzie trzeba) | dom cioci | w toku od 25.12 17:38 UTC |
+| jeże w nocy | nowy `erizos.js`, w `gra.js` tylko podłączenie | ogrody i łąki, nic na stałe |
 
 ## Zadania
 | Zadanie | Stan |
@@ -64,6 +64,7 @@ Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie s
 | Zorro: wygódka i poranne mycie za wieżą | gotowe na tej gałęzi (`retrete.js`) |
 | Zorro: chodzi do wygódki (drzwi się otwierają, zajęte = „¡Ocupado!”), myje łapy, rano i późnym wieczorem gotuje na prymusie | gotowe na tej gałęzi (`retrete.js`: `aseo`, `stworzWygodke`; `torre.js`: `KUCHNIE`; `goscina.js`: `miejsceP`) |
 | wieża La Campana: drabiną do komory zegara, drugą pod dzwon; dzwon się kołysze; lampa naftowa „el quinqué” zapalana ręcznie | gotowe na tej gałęzi (`campanario.js`) |
+| ciocia zamyka na noc okiennice i drzwi, rano otwiera; drzwi może otworzyć i zamknąć każdy | nowy `casa.js`; `okiennice.js`, `alcoba.js`, `swiat.js` (chata z opcją `ruchome`), `gra.js` | dom cioci: donice przestawione na stopień przy drzwiach i pod boczne ściany |
 | z 46 nacieków w jaskini kapie woda: kręgi, bryzgi i dźwięk w tej samej chwili; mokra skała, kałuże | gotowe na tej gałęzi (`goteo.js`, `krasowe.js`) |
 | 66 powyginanych sosen i krzewy na ścianach kanionu i klifu | gotowe na tej gałęzi (`urwiska.js`) |
 | oba wodospady wpadają do rzeki; z progu jaskini można skoczyć do jeziorka i w nim pływać; siedem szczelin w ścianach kanionu, z których cieknie woda; głaz przy jeziorku przesunięty na (101, 65) | gotowe na tej gałęzi (`salto.js`, `grietas.js`, `rzeka.js`, `kras.js`, `krasowe.js`, `dorzecze.js`, `nurt.js`, `eratyki.js`) |

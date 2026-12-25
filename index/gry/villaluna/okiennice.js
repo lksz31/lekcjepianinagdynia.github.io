@@ -2,13 +2,13 @@
 import * as X from './silnik.js';
 import {DOMY} from './izby.js';
 const {THREE,V,macierz,daj,grupa,klocek,walec,scena,kl}=X,{sin,cos,PI,min,max,abs,hypot,atan2}=Math;
-const A=.95,B=1.35,ZX=.60,ZZ=.118,SZ=.592,H=B+.04;let siatki=null;const _m=new THREE.Matrix4(),okna={};
+const A=.95,B=1.35,ZX=.60,ZZ=.118,SZ=.592,H=B+.04;let siatki=null;const _m=new THREE.Matrix4(),okna={},/* dom cioci nie należy do izby.js, więc niesie swój opis ze sobą */dom=o=>o.D||DOMY[o.id];
 const skrzydlo=e=>{const g=grupa(()=>{daj('gladki',klocek(SZ,H,.036,1.4),e*SZ/2,0,0,0,0,0,0xf4f4f4);for(const s of [-1,1]){for(let i=0;i<9;i++)daj('gladki',klocek(SZ-.11,.034,.022),e*SZ/2,-B/2+.16+i*(B-.3)/8,s*.022,0,s*.5,0,0xdcdcdc);for(const x of [.026,SZ-.026])daj('gladki',klocek(.05,H,.012),e*x,0,s*.022,0,0,0,0xffffff);for(const y of [-1,1])daj('gladki',klocek(SZ,.06,.012),e*SZ/2,y*(H/2-.03),s*.022,0,0,0,0xffffff)}});return g.children[0]};
 export function buduj(){const l=X.OKIENNICE;if(!l.length)return;siatki=[1,-1].map(e=>{const s=skrzydlo(e),m=new THREE.InstancedMesh(s.geometry,s.material,l.length);m.castShadow=m.receiveShadow=true;m.frustumCulled=false;scena.add(m);return m});
-  l.forEach((o,i)=>{const D=DOMY[o.id],p=V(0,0,0).applyMatrix4(o.m).applyMatrix4(D.m.clone().invert()),q=Object.assign(o,{i,x:p.x,y:p.y,przod:p.z>0,dol:p.y<3,kat:[0,0],luz:i%2?.045:-.035});(okna[o.id]??=[]).push(q);const k=new THREE.Color(o.kol);for(const m of siatki)m.setColorAt(i,k);for(const j of [0,1])poloz(q,j)});for(const m of siatki)m.instanceMatrix.needsUpdate=true}
+  l.forEach((o,i)=>{const D=dom(o),p=V(0,0,0).applyMatrix4(o.m).applyMatrix4(D.m.clone().invert()),q=Object.assign(o,{i,x:p.x,y:p.y,z:p.z,przod:p.z>0,dol:p.y<3,kat:[0,0],luz:i%2?.045:-.035});(okna[o.id]??=[]).push(q);const k=new THREE.Color(o.kol);for(const m of siatki)m.setColorAt(i,k);for(const j of [0,1])poloz(q,j)});for(const m of siatki)m.instanceMatrix.needsUpdate=true}
 /* kąt 0: skrzydło przy ścianie, 1: zamknięte. j=0 prawe, 1 lewe (patrząc z domu na zewnątrz) */
 const alfa=(o,j)=>o.luz+(PI-.012*(j?1:-1)-o.luz)*o.kat[j];
-function poloz(o,j){const e=j?-1:1;_m.copy(o.m).multiply(macierz(e*ZX,0,ZZ,-e*alfa(o,j)));siatki[j].setMatrixAt(o.i,_m);siatki[j].instanceMatrix.needsUpdate=true;const w=DOMY[o.id].wn?.okna.find(q=>(q[3]<0)===o.przod&&abs(q[0]-o.x)<.2);if(w&&o.dol)w.zam=o.kat[0]+o.kat[1]>1.6}
+export function poloz(o,j,kat){if(kat!==undefined)o.kat[j]=kat;const e=j?-1:1;_m.copy(o.m).multiply(macierz(e*ZX,0,ZZ,-e*alfa(o,j)));siatki[j].setMatrixAt(o.i,_m);siatki[j].instanceMatrix.needsUpdate=true;const w=dom(o).wn?.okna.find(q=>o.D?abs(q[0]-o.x)<.3&&abs(q[1]-o.z)<.3:(q[3]<0)===o.przod&&abs(q[0]-o.x)<.2);if(w&&o.dol)w.zam=o.kat[0]+o.kat[1]>1.6}
 /* skrzydła, do których gospodarz sięga z dworu: od najbliższego drzwiom */
 const moje=id=>(okna[id]||[]).filter(o=>o.przod&&o.dol);
 export const trzeba=(id,cel)=>moje(id).some(o=>o.kat[0]!==cel||o.kat[1]!==cel);

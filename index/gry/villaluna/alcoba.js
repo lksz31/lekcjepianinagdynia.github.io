@@ -7,7 +7,8 @@ const {THREE,V,w,tu,macierz,daj,grupa,klocek,walec,toczony,scena,cele}=X,{sin,co
 const miek=t=>t*t*(3-2*t),obr=(k,c,t)=>k+atan2(sin(c-k),cos(c-k))*t;
 /* współrzędne wnętrza: środek łóżka, bok, z którego się wstaje, i belka strychu, na której wisi zasłona */
 export const LOZE={x:-3.44,z:1.02,k:PI/2,s:.90,g:.56,bok:[-3.02,1.84]},ZASLONA={x:-2.36,a:.42,b:1.70,y:2.10};
-const DROGA=[[0,4.3],[0,2.75],[-1.35,2.42],[-2.55,2.24],LOZE.bok];
+/* od progu za otwarte skrzydło drzwi; od zamkniętych drzwi do łóżka */
+const DOM=[[0,4.3],[0,2.0],[-.95,1.98]],LOZKO=[[-.55,2.3],[-1.35,2.12],[-2.55,2.24],LOZE.bok];
 export const Z={zas:null,u:.26,zloz:[]};
 const S=(es,pl,x,y,z,q,o)=>{X.slowo(es,pl,x,y,z,q);Object.assign(cele.at(-1),{wn:'rosa'},o)};
 
@@ -38,7 +39,7 @@ export function alkowa(){
     for(const [x,z,r] of [[1.60,-3.30,.1],[1.76,-3.30,-.25]]){const g=grupa(zlozone),q=V(x,0,z).applyMatrix4(tu());g.position.copy(q);g.rotation.set(-.07,C.ry+r,0,'YXZ');scena.add(g);Z.zloz.push(g)}
     S('el catre','łóżko polowe',1.68,.55,-3.22,.26,{gdy:()=>Z.zloz[0].visible})})}
 
-export function stworzAlkowe({npc,ja,S,P,wCioci,rozm,cel,DZ,goscina,obecni,kartka}){
+export function stworzAlkowe({casa,npc,ja,S,P,wCioci,rozm,cel,DZ,goscina,obecni,kartka}){
   const q=()=>npc.rosa,pora=(h=S().h)=>h>=22||h<7,D={kolK:0x8a4a66,L:null};let st='',tr=[],t=0;
   const L=()=>D.L??=(()=>{const [x,z]=wCioci(LOZE.x,LOZE.z),[a,b]=wCioci(...LOZE.bok);return{x,z,y:W.CIOCIA.y+.22,k:LOZE.k+W.CIOCIA.ry,g:LOZE.g,gl:.86,sk:LOZE.s,bok:{x:a,z:b}}})();
   const pkt=l=>l.map(([a,b])=>{const [x,z]=wCioci(a,b);return{x,z}}),wolna=r=>!r.cel&&!r.siad&&!r.za&&!r.dom&&!r.stol&&!cel('rosa');
@@ -51,16 +52,22 @@ export function stworzAlkowe({npc,ja,S,P,wCioci,rozm,cel,DZ,goscina,obecni,kartk
   function dlonie(r,sila){const C=r.b.chw;if(!C)return;const [x,z]=wCioci(ZASLONA.x,ZASLONA.a+(ZASLONA.b-ZASLONA.a)*Z.u);let a=x-r.x,b=z-r.z;const d=hypot(a,b),m=min(1,.60/(d||1));a*=m;b*=m;const c=cos(r.k),s=sin(r.k),h=r.s;for(const i of [0,1]){C[i].p.set((a*c-b*s)/h+(i?-.03:.03),(r.h*.80+(i?-.05:.07))/h,(a*s+b*c)/h);C[i].w=sila}}
   const stoi=(r,k,dt)=>{r.k=obr(r.k,k,1-Math.exp(-dt*5));return r.ide=X.mix(r.ide||0,0,1-Math.exp(-dt*9))};
   function leg(r,dt){goscina.lezy(r,Object.assign(D,{L:L()}),dt)}
-  function doLozka(r){st='idzie';t=0;r.zaj=null;r.tr=null;r.dokad=null;r.mpr=null;r.wDomu=true;const l=pkt(DROGA);let n=0,m=99;l.forEach((p,i)=>{const d=hypot(p.x-r.x,p.z-r.z);if(d<m){m=d;n=i}});tr=l.slice(n)}
-  function wyjdz(){st='wychodzi';t=0;tr=[...pkt(DROGA).reverse(),{x:W.DRZWI.rosa.x,z:W.DRZWI.rosa.z}]}
+  /* najpierw za skrzydło drzwi, żeby je zamknąć, a potem do łóżka */
+  function doLozka(r){t=0;r.zaj=null;r.tr=null;r.dokad=null;r.mpr=null;r.wDomu=true;if(casa().zamkniete()&&r.wDomuR){st='idzie';tr=pkt(LOZKO);return}st='wchodzi';const p=casa().przy(0);const l=[...pkt(DOM),{x:p.x,z:p.z}];let n=0,m=99;l.forEach((p,i)=>{const d=hypot(p.x-r.x,p.z-r.z);if(d<m){m=d;n=i}});tr=l.slice(n)}
+  const naDwor=()=>[...pkt(DOM).reverse(),{x:W.DRZWI.rosa.x,z:W.DRZWI.rosa.z}];
+  function wyjdz(r){t=0;if(casa().zamkniete()){const p=casa().przy(1);st='doDrzwi';tr=[...pkt(LOZKO.slice(0,-1)).reverse(),{x:p.x,z:p.z}]}else{st='wychodzi';tr=[...pkt([[-2.55,2.24],[-1.35,1.98]]),...naDwor()]}}
   /* zwraca {v} – jak żywo idzie, {lezy:1}, gdy leży, albo nic, gdy Rosa zajmuje się czym innym */
   function tyk(r,dt){
-    if(!st){if(!chce()||!wolna(r)||rozm())return;const d=W.DRZWI.rosa,wd=r.wDomu&&!r.tr;if(!wd&&hypot(r.x-d.x,r.z-d.z)>1.3)return;doLozka(r)}
+    if(!st){if(!chce()||!wolna(r)||rozm())return;const d=W.DRZWI.rosa,wd=r.wDomu&&!r.tr;r.wDomuR=wd;if(!wd&&hypot(r.x-d.x,r.z-d.z)>1.3)return;doLozka(r)}
     const zostaje=chce()&&!cel('rosa');
-    if(st==='idzie'){if(rozm())return{v:stoi(r,atan2(ja.x-r.x,ja.z-r.z),dt)};if(!zostaje){wyjdz();return{v:0}}const v=idz(r,dt,.95);if(tr.length)return{v};const s=ZASLONA,[zx,zz]=wCioci(s.x,s.b);st='zaslania';t=0;r.k0z=atan2(zx-r.x,zz-r.z);return{v}}
+    if(st==='wchodzi'){if(rozm())return{v:stoi(r,atan2(ja.x-r.x,ja.z-r.z),dt)};if(!casa().otwarte()){casa().otworz();return{v:stoi(r,r.k,dt)}}const v=idz(r,dt,.95);if(!tr.length)st='zamyka';return{v}}
+    if(st==='zamyka'){const g=casa().pchaj(r,dt,1);if(g)return g;st='idzie';t=0;tr=pkt(LOZKO);return{v:0}}
+    if(st==='doDrzwi'){const v=idz(r,dt,1);if(!tr.length)st='otwiera';return{v}}
+    if(st==='otwiera'){const g=casa().zamkniete()||t?casa().pchaj(r,dt,0):null;t=g?1:0;if(g)return g;st='wychodzi';t=0;tr=naDwor();return{v:0}}
+    if(st==='idzie'){if(rozm())return{v:stoi(r,atan2(ja.x-r.x,ja.z-r.z),dt)};if(!zostaje){wyjdz(r);return{v:0}}const v=idz(r,dt,.95);if(tr.length)return{v};const s=ZASLONA,[zx,zz]=wCioci(s.x,s.b);st='zaslania';t=0;r.k0z=atan2(zx-r.x,zz-r.z);return{v}}
     if(st==='zaslania'){t+=dt;if(t>.3&&!Z.ruch){Z.ruch=1;if(hypot(ja.x-r.x,ja.z-r.z)<9)DZ.kartkuj?.(.5)}const v=stoi(r,r.k0z,dt);if(t>1.5){st='spi';r.iz={s:'spi'};r.lt=0}return{v,po:()=>dlonie(r,min(1,t/.3)*(t>1.2?max(0,1-(t-1.2)/.3):1))}}
     if(st==='spi'){if(!zostaje){st='wstaje';r.iz=null}else{r.lt=min(1,(r.lt||0)+dt/1.6);leg(r,dt);return{lezy:1}}}
-    if(st==='wstaje'){r.lt=max(0,(r.lt||0)-dt/1.6);leg(r,dt);if(!r.lt){r.b.spi?.(false);goscina.koldraPrecz('rosa');r.x=L().bok.x;r.z=L().bok.z;r.y=L().y;r.sl.visible=r.jest;Z.ruch=0;wyjdz()}return{lezy:1}}
+    if(st==='wstaje'){r.lt=max(0,(r.lt||0)-dt/1.6);leg(r,dt);if(!r.lt){r.b.spi?.(false);goscina.koldraPrecz('rosa');r.x=L().bok.x;r.z=L().bok.z;r.y=L().y;r.sl.visible=r.jest;Z.ruch=0;wyjdz(r)}return{lezy:1}}
     if(st==='wychodzi'){if(rozm())return{v:stoi(r,atan2(ja.x-r.x,ja.z-r.z),dt)};const v=idz(r,dt,1);if(!tr.length){st='';r.wDomu=false;r.k0=W.DRZWI.rosa.k;r.mysl=0}return{v}}}
   /* zasłona i złożone łóżka polowe */
   function rzeczy(dt,ile){const c=Z.ruch||st==='spi'?1:.26;Z.u+=(c-Z.u)*(1-Math.exp(-dt*3.2));if(Z.zas){const n=(ZASLONA.b-ZASLONA.a)*Z.u;Z.zas.scale.set(1+(1-Z.u)*1.5,1,n)}Z.zloz.forEach((g,i)=>{g.visible=ile<=2+i})}
