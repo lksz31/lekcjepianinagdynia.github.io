@@ -7,7 +7,7 @@ import {zbudujMost} from './most.js';
 import {izba,umebluj} from './izby.js';
 import {buduj as okiennice} from './okiennice.js';
 import {zapasy} from './zapasy.js';
-import {bezTrawyKras,jezD,bagD,wKrasie,strumyk,osJaskini,szerJaskini,nadJaskinia,lejD} from './kras.js';
+import {SX,SZ,murStudni} from './studnia.js';import {bezTrawyKras,jezD,bagD,wKrasie,strumyk,osJaskini,szerJaskini,nadJaskinia,lejD} from './kras.js';
 import {naSchodach,doUV} from './klif.js';
 import {krasowe,dachK,barwaKrasu} from './krasowe.js';
 import {alkowa} from './alcoba.js';import {wieza} from './wieza.js';
@@ -45,7 +45,7 @@ export {JASK};
 /* ---------- dom cioci ma trzy poziomy: piwnicę pod klapą, izbę i strych nad kuchnią (układ domu, y od podłogi izby) ---------- */
 export const PIW={x0:-3.7,x1:2.1,z0:-3.05,z1:1.15,y:-3.0,su:-.80},KL={x0:-2.95,x1:-1.85,z0:-2.75,z1:-1.90},LUC={x:.62,y:-1.17,a:.74,b:.40},STR={x0:-4.36,x1:-2.32,z:3.36,y:2.35},OTW={x0:-3.22,x1:-2.42,z0:-.95,z1:.22},OKO={y:3.86,r:.24},GORA=z=>2.98+Math.tan(.4)*(3.5-Math.abs(z));
 /* otwory w ziemi pod klapami w podłogach: m – z świata do układu klapy, c – środek */
-export const DZIURY=[];
+export const DZIURY=[{r:.88,c:{x:SX,z:SZ}}];/* r: okrągły otwór studni */
 const lokC=(x,z)=>{const c=Math.cos(CIOCIA.ry),s=Math.sin(CIOCIA.ry),a=x-CIOCIA.x,b=z-CIOCIA.z;return[a*c-b*s,a*s+b*c]};
 /* −1 w piwnicy, 1 na strychu, 0 wszędzie indziej */
 export function poziom(x,z,y){if(Math.abs(x-CIOCIA.x)>6||Math.abs(z-CIOCIA.z)>6)return 0;const Y=y-CIOCIA.y-.22;if(Y>-.95&&Y<STR.y-.5)return 0;const [a,b]=lokC(x,z);return Y<0?a>PIW.x0-.1&&a<PIW.x1+.1&&b>PIW.z0-.1&&b<PIW.z1+.1?-1:0:Y<STR.y+2&&a>STR.x0&&a<STR.x1+.2&&Math.abs(b)<STR.z?1:0}
@@ -95,7 +95,7 @@ export function krajobraz(){
   for(let j=0;j<=NZ;j++)for(let i=0;i<=NX;i++){const h=(a,b)=>HT[kl(b,0,NZ)*W+kl(a,0,NX)];v.set((h(i-1,j)-h(i+1,j))/(2*dx),1,(h(i,j-1)-h(i,j+1))/(2*dz)).normalize();ns.set([v.x,v.y,v.z],(j*W+i)*3)}
   const aN=new THREE.BufferAttribute(ns,3),KX=8,KZ=6;siatkaT={ps,ks,ns,aP,aK,aN};
   // pod klapami do piwnic ziemia ma otwory: kilka oczek siatki dzieli się na drobne, a te pod klapą znikają
-  const lata=[],dziura=(i,j)=>{const x=SW.x+(i+.5)*dx,z=SW.z+(j+.5)*dz;return DZIURY.some(q=>Math.hypot(x-q.c.x,z-q.c.z)<.75+Math.hypot(dx,dz)/2)},wDziurze=(x,z)=>DZIURY.some(q=>{if(Math.abs(x-q.c.x)>1||Math.abs(z-q.c.z)>1)return false;const p=V(x,0,z).applyMatrix4(q.m);return p.x>q.x0-.03&&p.x<q.x1+.03&&p.z>q.z0-.03&&p.z<q.z1+.03});
+  const lata=[],dziura=(i,j)=>{const x=SW.x+(i+.5)*dx,z=SW.z+(j+.5)*dz;return DZIURY.some(q=>Math.hypot(x-q.c.x,z-q.c.z)<.75+Math.hypot(dx,dz)/2)},wDziurze=(x,z)=>DZIURY.some(q=>{if(Math.abs(x-q.c.x)>1||Math.abs(z-q.c.z)>1)return false;if(q.r)return Math.hypot(x-q.c.x,z-q.c.z)<q.r;const p=V(x,0,z).applyMatrix4(q.m);return p.x>q.x0-.03&&p.x<q.x1+.03&&p.z>q.z0-.03&&p.z<q.z1+.03});
   for(let b=0;b<KZ;b++)for(let a=0;a<KX;a++){const ix=[],i0=a*NX/KX|0,i1=(a+1)*NX/KX|0,j0=b*NZ/KZ|0,j1=(b+1)*NZ/KZ|0,bb=new THREE.Box3();for(let j=j0;j<j1;j++)for(let i=i0;i<i1;i++){if(KTORY[j*NX+i])continue;const q=j*W+i;if(dziura(i,j)){lata.push([i,j]);continue}ix.push(q,q+W,q+1,q+W,q+W+1,q+1);bb.expandByPoint(v.set(ps[q*3],ps[q*3+1],ps[q*3+2]))}
     const g=new THREE.BufferGeometry();g.setAttribute('position',aP);g.setAttribute('normal',aN);g.setAttribute('color',aK);g.setAttribute('uv',aU);g.setIndex(ix);g.boundingBox=bb;g.boundingSphere=bb.getBoundingSphere(new THREE.Sphere());g.boundingSphere.radius+=2;const m=new THREE.Mesh(g,mat.teren);m.receiveShadow=true;m.castShadow=true;scena.add(m)}
   {const N=12,p=[],c=[],u=[],ix=[];for(const [i,j] of lata)for(let b=0;b<N;b++)for(let a=0;a<N;a++){const o=[[0,0],[1,0],[0,1],[1,1]].map(([e,f])=>[SW.x+(i+(a+e)/N)*dx,SW.z+(j+(b+f)/N)*dz]);if(o.some(q=>wDziurze(...q)))continue;const n=p.length/3;for(const [x,z] of o){const y=ziemia(x,z);p.push(x,y,z);u.push(x*.22,z*.22);barwa(x,z,y,0);c.push(k.r,k.g,k.b)}ix.push(n,n+2,n+1,n+2,n+3,n+1)}
@@ -258,7 +258,7 @@ export function wies(){
   for(const [x,z,h] of [[8.2,-19,8.5],[-7.4,-24.5,9],[9.5,-25,7.5],[-8,-31,8],[10,24.5,9],[-10,25,8.5],[-26,-4,8],[27,-5,9],[-27,24,8.5],[-37,3,9],[-60,4,9.5],[-63,28,8.5],[-36,30,8]])cyprys(x,z,h);w(macierz(8.2,0,-19),()=>slowo('el ciprés','cyprys',0,4,0,1.3,2.4));
   beczka(-12.6,8.3,1);beczka(13.21,8.86,.9);beczka(35,17.5,1);w(macierz(-12.6,0,8.3),()=>slowo('el barril','beczka',0,.5,0,.4,1.1));
   // studnia przy drodze na pole
-  w(macierz(-10,H(-10,66),66),()=>{daj('mur',toczony([[1,0],[1.05,.8],[1.1,.85],[.8,.88],[.78,0]],18,1),0,-.1,0);for(const q of [-1,1])daj('drewno',walec(.06,.07,2.2,8),q*.95,1.2,0,0,0,0,KOL.ciemne);daj('drewno',walec(.07,.07,1.9,10).rotateZ(Math.PI/2),0,1.9,0,0,0,0,KOL.drewno);polac(0,2.75,0,2.4,.9,.6,0);polac(0,2.75,0,2.4,.9,.6,Math.PI);daj('szyba',new THREE.CircleGeometry(.78,24).rotateX(-Math.PI/2),0,.35,0);daj('drewno',toczony([[0,0],[.12,0],[.15,.26],[.13,.26],[.11,.03]],14),.55,.88,.6,0,0,0,0xa97a4a);przeszkoda(0,0,1.1);slowo('el pozo','studnia',0,.9,0,1,2.1);slowo('el cubo','wiadro',.55,1,.6,.2)});
+  w(macierz(SX,H(SX,SZ),SZ),murStudni);
 }
 export const drzwi=(id,dx,dz=2)=>{const p=V(dx,0,3+dz).applyMatrix4(tu()),q=V(dx,0,3+dz+2).applyMatrix4(tu());DRZWI[id]={x:p.x,z:p.z,k:Math.atan2(q.x-p.x,q.z-p.z)}};
 export const ZEGAR={};
@@ -320,7 +320,7 @@ export function rosliny(){
   // kwiaty na łąkach: kępami, najgęściej przy drogach
   {const K=[[0xe0240f,0xff5a3a],[0xf6c21c,0xffe27a],[0xf8f4ee,0xffffff],[0x7a4fd0,0xb08cf0],[0xe85a9a,0xff9cc8]],pl=[];for(let i=0;i<5;i++){const a=i*1.2566,b=a+1.05,m=a+.52;pl.push(0,0,0,Math.cos(a)*.07,.035,Math.sin(a)*.07,Math.cos(m)*.105,.045,Math.sin(m)*.105,0,0,0,Math.cos(m)*.105,.045,Math.sin(m)*.105,Math.cos(b)*.07,.035,Math.sin(b)*.07)}
    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pl,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(pl.map((_,i)=>i%3===1?1:0),3));const M=new THREE.MeshStandardMaterial({roughness:.7,side:THREE.DoubleSide}),kom={},o=new THREE.Object3D(),k=new THREE.Color(),k2=new THREE.Color();let mak=null;
-   for(let c=0;c<(dotyk?130:300);c++){const cx=-95+r()*165,cz=16+r()*110,t=r()*5|0,n=8+r()*16;for(let i=0;i<n;i++){const x=cx+(r()+r()-1)*4.5,z=cz+(r()+r()-1)*4.5;if(trawaTu(x,z,1)<.6||DRZEWA.some(d=>Math.abs(d.x0-x)<.5&&Math.abs(d.z0-z)<.5))continue;o.position.set(x,(nowe(x,z)&&trawaTu(x,z)<.5?-90:ziemiaD(x,z))+.32+r()*.28,z);o.rotation.set((r()-.5)*.9,r()*6,(r()-.5)*.9);o.scale.setScalar(.8+r()*.7);o.updateMatrix();if(!t&&(!mak||Math.hypot(x,z-30)<Math.hypot(mak[0],mak[2]-30)))mak=[x,o.position.y,z];(kom[Math.round(x/45)+','+Math.round(z/45)]??=[]).push([o.matrix.clone(),k.set(K[t][0]).lerp(k2.set(K[t][1]),r()).clone()])}}
+   for(let c=0;c<(dotyk?130:300);c++){const cx=-95+r()*165,cz=16+r()*110,t=r()*5|0,n=8+r()*16;for(let i=0;i<n;i++){const x=cx+(r()+r()-1)*4.5,z=cz+(r()+r()-1)*4.5;if(trawaTu(x,z,1)<.6||DRZEWA.some(d=>Math.abs(d.x0-x)<.5&&Math.abs(d.z0-z)<.5))continue;o.position.set(x,(nowe(x,z)&&trawaTu(x,z)<.5||Math.hypot(x-SX,z-SZ)<1.3?-90:ziemiaD(x,z))+.32+r()*.28,z);o.rotation.set((r()-.5)*.9,r()*6,(r()-.5)*.9);o.scale.setScalar(.8+r()*.7);o.updateMatrix();if(!t&&(!mak||Math.hypot(x,z-30)<Math.hypot(mak[0],mak[2]-30)))mak=[x,o.position.y,z];(kom[Math.round(x/45)+','+Math.round(z/45)]??=[]).push([o.matrix.clone(),k.set(K[t][0]).lerp(k2.set(K[t][1]),r()).clone()])}}
    for(const q in kom){const l=kom[q],m=new THREE.InstancedMesh(g,M,l.length);l.forEach(([a,b],i)=>{m.setMatrixAt(i,a);m.setColorAt(i,b);const e=a.elements;if(e[13]>-80)KWIATY.push({m,i,x:e[12],y:e[13],z:e[14],h:ziemia(e[12],e[14])})});m.receiveShadow=true;scena.add(m)}if(mak)slowoC('la amapola','mak',mak[0],mak[1],mak[2],.5)}
   // płoty: ogród cioci, pole, zagroda
   plot([[-31.5,55.5],[-52.5,55.5],[-52.5,73.5],[-31.5,73.5],[-31.5,65.5]]);plot([[-31.5,60.5],[-31.5,55.5]]);slowoC('la valla','płot',-42,H(-42,55.5)+.7,55.5,.7);slowoC('el campo','pole',-42,H(-42,66)+.1,66,3);

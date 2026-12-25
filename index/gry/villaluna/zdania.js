@@ -18,7 +18,7 @@ export const TABLICZKI={
   ['El pan está frío.','Chleb jest (teraz) zimny.',s=>s.h>=12.5||s.h<7.5,['frío','zimny'],['Frío, sí. Pero bueno también.','Zimny, owszem. Ale też dobry.']],
   ['El pan es caliente.','Chleb jest gorący (z natury).',()=>0,null,['No siempre. Por la tarde ya no.','Nie zawsze. Po południu już nie.']],
   ['El pan está cansado.','Chleb jest zmęczony.',()=>0,null,['¿Cansado, el pan? El cansado soy yo.','Zmęczony chleb? To ja jestem zmęczony.']]]},
- pozo:{kto:null,g:()=>[-8.75,66.9,Math.atan2(1,.35)],opt:[
+ pozo:{kto:null,g:()=>[-24.25,68.5,Math.atan2(1,.35)],opt:[
   ['El pozo es profundo.','Studnia jest głęboka.',()=>1,['profundo','głęboki']],
   ['El pozo está profundo.','Studnia jest (teraz) głęboka.',()=>0],
   ['El pozo está seco.','Studnia jest wyschnięta.',()=>0,['seco','suchy']],

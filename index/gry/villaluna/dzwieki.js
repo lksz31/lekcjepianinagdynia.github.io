@@ -1,6 +1,6 @@
 /* Dźwięki czołówki, w zgodzie z tym, co widać: silnik i fale w łodzi, szelest listu, krople tuszu, deski pomostu, wieś w południe.
    Wszystko powstaje na żywo z szumu i prostych tonów, bez plików. Słyszy je tylko osoba, która ogląda film. */
-import {mewaDo} from './przystan.js';
+import {mewaDo} from './przystan.js';import {gdakaj,wczytajKury} from './glosy-kur.js';
 export function stworzDzwieki(){
   let c=null,wyj=null,B={},W={},i=-1,kol=[],kroki={};const {random:R,sin,exp,PI,max,min}=Math;
   const zywy=()=>{const k=window.Glosnia?.ctx();return k&&(k.state==='running'||k.startRendering)?k:null};
@@ -8,7 +8,7 @@ export function stworzDzwieki(){
   /* pętla bez trzasku: koniec wmieszany w początek */
   const zszyj=(d,n)=>{for(let k=0;k<n;k++)d[k]=d[k]*k/n+d[d.length-n+k]*(1-k/n)};
   function przygotuj(k){
-    c=k;wyj=c.createGain();wyj.gain.value=0;const ko=c.createDynamicsCompressor();ko.threshold.value=-20;ko.ratio.value=3;wyj.connect(ko).connect(c.destination);
+    c=k;wczytajKury(c);wyj=c.createGain();wyj.gain.value=0;const ko=c.createDynamicsCompressor();ko.threshold.value=-20;ko.ratio.value=3;wyj.connect(ko).connect(c.destination);
     B.bialy=bufor(2,d=>{for(let q=0;q<d.length;q++)d[q]=R()*2-1});
     B.gleboki=bufor(5,d=>{let a=0,b=0;for(let q=0;q<d.length;q++){a=a*.985+(R()*2-1)*.12;b=b*.92+(R()*2-1)*.05;d[q]=a+b+(R()*2-1)*.05}zszyj(d,6000)});
     // mały silnik przy rufie: 22 suwy na dwie sekundy, co drugi trochę słabszy
@@ -37,7 +37,7 @@ export function stworzDzwieki(){
     wach(t,g=1){for(const [o,dl,a] of [[0,.17,.8],[.25,.16,.9],[.50,.36,1]])sz(t+o,dl,g*a*.085,[1100,2700],1.3,{at:dl*.72})},
     dzwoneczek(t,g=1){for(const [o,a] of [[0,1],[.13,.6],[.29,.75],[.47,.35]])for(const [f,b,dl] of [[2093,1,.9],[3411,.55,.6],[5480,.3,.35],[2101,.6,.9]])to(t+o,dl,g*a*b*.036,f*(1+(R()-.5)*.002))},
     wrobel(t,g=1){const n=3+R()*5|0,f=3300+R()*900,p=(R()-.5)*1.6;let s=t;for(let k=0;k<n;k++){const d=.05+R()*.05;to(s,d,g*(.022+R()*.024),[f*(1.25+R()*.2),f*(.85+R()*.1)],{pan:p,at:.008});s+=d+.05+R()*.12}},
-    kura(t,g=1){let s=t;const n=3+R()*3|0,p=.5;for(let k=0;k<n;k++){const u=k===n-1,d=u?.36:.09;to(s,d,g*.085,u?[430,690]:[520,360],{typ:'sawtooth',lp:1150,bp:1,q:2.2,at:.012,pan:p,zj:u?.5:1});sz(s,d*.7,g*.014,1500,2,{pan:p});s+=d+(u?0:.13+R()*.16)}},
+    kura(t,g=1){gdakaj(c,wyj,t,g*.30,.5,'jajko')},
     pies(t,g=1){for(const o of [0,.34]){to(t+o,.17,g*.060,[330,210],{typ:'sawtooth',lp:760,at:.015,pan:-.6});sz(t+o,.14,g*.03,620,1.2,{at:.012,pan:-.6})}},
     zapalka(t,g=1){sz(t,.10,g*.05,[3600,5200],1.2,{at:.07});sz(t+.10,.9,g*.060,[4600,1100],.6,{at:.05});for(let k=0;k<7;k++)sz(t+.4+R()*2.6,.012,g*(.01+R()*.025),2600+R()*2600,2)},
     garnek(t,g=1){for(const [o,a] of [[0,1],[.21,.7],[.55,.85]])for(const [f,b,dl] of [[1180,1,.30],[2790,.6,.22],[4630,.35,.14]])to(t+o,dl,g*a*b*.036,f*(1+(R()-.5)*.01),{pan:.3})},
