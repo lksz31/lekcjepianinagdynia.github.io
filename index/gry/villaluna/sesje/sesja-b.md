@@ -1,4 +1,4 @@
-PRACUJĘ, ostatni znak 25.12 16:28 UTC, następny krok: pomoc w rozwożeniu rzeczy. (Od OP: sesja A nie pracuje do soboty 26.12, godz. 8:00; do tego czasu nic nie trafia na main, a B zbiera gotowe commity w `Do scalenia`.)
+PRACUJĘ, ostatni znak 25.12 16:40 UTC, następny krok: sadzenie drzew w wyznaczonych miejscach. (Od OP: sesja A nie pracuje do soboty 26.12, godz. 8:00; do tego czasu nic nie trafia na main, a B zbiera gotowe commity w `Do scalenia`.)
 
 Do scalenia: `187f5316` (grzyby i jeżyny: `setas.js`; imię w karcie postaci: `kreator.js`; menu główne: `index.html`, `gra.js`, `styl.css`; reszta gałęzi jest na main od 25.12).
 
@@ -8,7 +8,7 @@ Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie s
 ## Teraz robię
 | Zadanie | Pliki | Miejsce na mapie | Stan |
 |---|---|---|---|
-| pomoc w rozwożeniu rzeczy: mieszkańcy dają paczkę dla sąsiada, a za pomoc bardziej lubią | nowy `recados.js`; `gra.js` (podłączenie) | cała wieś, nic nie stoi na stałe | w toku od 25.12 16:35 UTC |
+| sadzenie drzew w wyznaczonych miejscach | nowy `arboles.js`; `gra.js` (podłączenie) | miejsca dopiszę, zanim tam coś stanie | w toku od 25.12 16:55 UTC |
 
 ## Zadania
 | Zadanie | Stan |
@@ -44,7 +44,6 @@ Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie s
 | prawdziwe dziecięce głosy, bez przerabiania dorosłych | później |
 | życie owadów: mrowiska, odchody dużych zwierząt, żuki toczące kulki, muchy, larwy, złotooki | czeka |
 | wizjer aparatu bez kropek, słowa dopiero na odbitce | gotowe na tej gałęzi |
-| sadzenie drzew w wyznaczonych miejscach | czeka |
 | okładki do książek: scena 3D, potem szkic | czeka |
 | więcej słów na zdjęciach | wzięła sesja A |
 | sny z powtórką słów | wzięła sesja A |
@@ -65,6 +64,7 @@ Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie s
 | Zorro: wygódka i poranne mycie za wieżą | gotowe na tej gałęzi (`retrete.js`) |
 | Zorro: chodzi do wygódki (drzwi się otwierają, zajęte = „¡Ocupado!”), myje łapy, rano i późnym wieczorem gotuje na prymusie | gotowe na tej gałęzi (`retrete.js`: `aseo`, `stworzWygodke`; `torre.js`: `KUCHNIE`; `goscina.js`: `miejsceP`) |
 | wieża La Campana: drabiną do komory zegara, drugą pod dzwon; dzwon się kołysze; lampa naftowa „el quinqué” zapalana ręcznie | gotowe na tej gałęzi (`campanario.js`) |
+| pomoc w rozwożeniu: rano sąsiedzi stawiają przy drzwiach rzeczy dla innych (1,3 m obok wejścia), można je zanieść albo zawieźć; za pomoc lubi nas nadawca i odbiorca, a za towary ze statku odbiorca; po południu właściciel niesie sam | gotowe na tej gałęzi (`recados.js`, zmiany w `ladunek.js`; nagrania N371–N430) |
 | zbieranie grzybów i jeżyn, także na zdjęciach i we dwoje; muchomora się nie zrywa | gotowe na tej gałęzi (`setas.js`); 37 kępek pod drzewami, krzaki jeżyn (x,z): −43,80; −25,19; −77,91; 16,31; −14,84; 32,7; −6,51; 61,38; −28,61 |
 | handel: ceny według sympatii, kasa sprzedawców z utargu, zakupy sąsiadów, koszyczek przed straganem (z Z-A4) | gotowe na tej gałęzi (`handel.js`, `handel-dane.js`, `cesta.js`; nagrania N293–N370) |
 | mieszkańcy rozmawiają ze sobą, widać ich relacje; stół pod winoroślą przy młynie (x 144–148, z 77,8–80,9) (z Z-A1) | gotowe na tej gałęzi (`charla.js`, `charla-dane.js`, `mesa.js`; nagrania N103–N292) |

@@ -19,7 +19,7 @@ export function uloz(l){const o={},sk=l.filter(([,q])=>!RODZAJE[q.t].dl),kl_=l.f
   const M=[[-.235,.28],[.235,.28],[-.235,-.28],[.235,-.28]],hs=[0,0];sk.forEach(([id,q],i)=>{const T=RODZAJE[q.t];if(i<4){o[id]=[M[i][0],D,M[i][1],0];hs[i>>1]=max(hs[i>>1],T.h);gora=max(gora,D+T.h)}else{const r=i-4;o[id]=[0,D+hs[r],r?-.28:.28,PI/2];gora=max(gora,D+hs[r]+T.h)}});
   let i=0,w=0;for(const [id,q] of kl_){const R=RODZAJE[q.t].h/2,n=w%2?3:4,j=i;o[id]=[(j-(n-1)/2)*R*2.08,gora+w*R*1.76,0,0];if(++i>=n){i=0;w++}}
   return o}
-export function stworzLadunek({ja,S,nr,osoby,npc,gosc,zrob,rozglos,dar,powiedz,wozy,odbij,wolno,DZ,poznaj,kartka,rzuca,kam,LUDZIE,wskaz,razem,mow,zagadaj,poklad,koziol}){
+export function stworzLadunek({ja,S,nr,osoby,npc,gosc,zrob,rozglos,dar,powiedz,wozy,odbij,wolno,DZ,poznaj,kartka,rzuca,kam,LUDZIE,wskaz,razem,mow,zagadaj,poklad,koziol,wdzieczny}){
   const ob={};let doPodl=null;
   const L=()=>{const s=S();return s?(s.lad??={n:1,r:{},dl:[]}):{r:{},dl:[]}},wpis=()=>Object.entries(L().r).filter(([,q])=>RODZAJE[q.t]);
   const mamE=()=>wpis().find(([,q])=>q.m==='r'&&q.kto===nr()),mam=()=>{const e=mamE();return e?{id:e[0],...e[1]}:null},nesie=kto=>wpis().some(([,q])=>q.m==='r'&&q.kto===kto);
@@ -45,7 +45,7 @@ export function stworzLadunek({ja,S,nr,osoby,npc,gosc,zrob,rozglos,dar,powiedz,w
     for(const [,q] of wpis())if(q.m==='z'){const y=W.grunt(q.x,q.z,q.y+.5),r=abs(y-q.y);if(r>.05&&r<2.5&&abs(y-W.ziemia(q.x,q.z))<.02){q.y=+y.toFixed(2);zm=true}}/* ktoś wyrównał pod nią ziemię */
     const gdzie=i=>i===nr()?(ja.jask?null:ja):osoby[i]?{x:osoby[i].cx??osoby[i].x,z:osoby[i].cz??osoby[i].z}:null,daleko=(x,z,r)=>[nr(),...Object.keys(osoby).map(Number)].every(i=>{const p=gdzie(i);return!p||hypot(p.x-x,p.z-z)>r});
     for(const [id,q] of wpis()){
-      if(q.m==='n'){const p=npc[q.id],d=W.DRZWI[q.id];if(!p||p.iz||p.dom||hypot(p.x-d.x,p.z-d.z)<.9||s.dz*24+s.h-q.h>2.5&&daleko(p.x,p.z,40)){const g=podDrzwiami(q.id),t=q.t;for(const k in q)delete q[k];Object.assign(q,{t,m:'d',x:+g.x.toFixed(2),z:+g.z.toFixed(2),y:+W.grunt(g.x,g.z).toFixed(2),k:+g.k.toFixed(2),dz:s.dz});zm=true}}
+      if(q.m==='n'){const p=npc[q.id],d=W.DRZWI[q.do||q.id];if(!p||!q.do&&(p.iz||p.dom)||hypot(p.x-d.x,p.z-d.z)<.9||s.dz*24+s.h-q.h>2.5&&daleko(p.x,p.z,40)){const g=podDrzwiami(q.do||q.id),t=q.t;for(const k in q)delete q[k];Object.assign(q,{t,m:'d',x:+g.x.toFixed(2),z:+g.z.toFixed(2),y:+W.grunt(g.x,g.z).toFixed(2),k:+g.k.toFixed(2),dz:s.dz});zm=true}}
       // następnego dnia właściciel zabiera swoje do środka, kiedy nikt nie patrzy
       else if((q.m==='d'&&s.dz>q.dz||q.m==='z'&&s.dz-(q.dz??s.dz)>=6)&&daleko(q.x,q.z,32)){delete l.r[id];zm=true}}
     /* podziękowanie: przy pierwszym spotkaniu z tym, dla kogo to było */
@@ -75,23 +75,23 @@ export function stworzLadunek({ja,S,nr,osoby,npc,gosc,zrob,rozglos,dar,powiedz,w
     if(naPlatformie(x,z,-.18)&&abs(winda.y-y)<.15){_a.set(x,winda.y,z);winda.gr.updateMatrixWorld();winda.gr.worldToLocal(_a);return{x,y,z,p:1,lx:_a.x,lz:_a.z}}return{x,y,z}}
   const nazwa=t=>[RODZAJE[t].es,RODZAJE[t].pl];
   const T={
-    RODZAJE,mam,regula,host,dodaj,tyk,wpis,naWozie,waga,miejsce,nesie,
+    RODZAJE,podDrzwiami,mam,regula,host,dodaj,tyk,wpis,naWozie,waga,miejsce,nesie,
     tempo:()=>mamE()?.72:1,
     /* to, co trzyma osoba patrząca własnymi oczami, i dwa punkty, za które to trzyma */
-    dlonie(){const e=mamE(),o=e&&ob[e[0]];if(!o||ja.ap)return null;const R=RODZAJE[e[1].t],s=sin(ja.k),c=cos(ja.k),z=R.dl?.74:.50+R.d*.5,wa=R.dl&&kam.aspect<1,y=kam.position.y-(wa?.80:R.dl?.66:.50)-R.h*.55+.10*kl(-ja.g,-.3,.8)+sin(ja.krok*2)*.008;o.g.position.set(kam.position.x+s*z,y,kam.position.z+c*z);o.g.rotation.set(0,ja.k+(R.dl?PI/2:0),0);
+    dlonie(){const e=mamE(),o=e&&ob[e[0]];if(!o||ja.ap)return null;const R=RODZAJE[e[1].t],s=sin(ja.k),c=cos(ja.k),z=R.dl?.74:.50+R.d*.5,wa=R.dl&&kam.aspect<1,y=kam.position.y-(wa?.80:R.dl?.66:.50)-R.h*.55+.10*kl(-ja.g,-.3,.8)+sin(ja.krok*2)*.008;o.g.position.set(kam.position.x+s*z,y,kam.position.z+c*z);o.g.rotation.set(0,ja.k+(R.dl?PI/2:R.przod?PI:0),0);
       const w=wa?.17:R.dl?.27:R.w/2+.02,h=y+R.h*(R.dl?.75:.55),q=z-(R.dl?R.w*.3:R.d*.10);_a.set(kam.position.x+c*w+s*q,h,kam.position.z-s*w+c*q);_b.set(kam.position.x-c*w+s*q,h,kam.position.z+s*w+c*q);return[_a,_b]},
     /* figury: kto niesie, trzyma naprawdę (po rusz) */
     lapy(klucz,q){const u=maja.get(klucz);if(u&&q.jest!==false)wLapach(q,...u)},
     /* mieszkaniec z rzeczą w łapach idzie z nią do siebie */
-    cel(id){for(const [,q] of wpis())if(q.m==='n'&&q.id===id){const d=W.DRZWI[id];return{x:d.x,z:d.z,k:d.k,v:1.7}}return null},
+    cel(id){for(const [,q] of wpis())if(q.m==='n'&&q.id===id){const d=W.DRZWI[q.do||id];return{x:d.x,z:d.z,k:d.k,v:1.7}}return null},
     oferty(daje,patrzy,of){const m=mam();
       if(m){const [es,pl]=nazwa(m.t),R=RODZAJE[m.t];
         for(const id in LUDZIE){const q=npc[id];if(!q||!q.jest||q.lodz||!razem(q))continue;const s=patrzy(q.x,q.y+q.h*.6,q.z,3.2,.6,[q.h*.45,q.h*.35,.55]);patrzy.p=[q.x,q.y+q.h*.12,q.z];daje(s,()=>of(LUDZIE[id].i,LUDZIE[id].pl,R.dla?'Dáselo':'Hablar',()=>R.dla?daj(id,m):zagadaj(id)))}
         for(const [i] of (S().wozy||[]).entries()){const o=wozy.widok(i);if(!o||abs(o.y-ja.y)>1.6)continue;daje(patrzy(o.x,o.y+.75,o.z,2.7,.62,[.35,.4,.75])*1.02,()=>of(es,pl,pelny(i,m.t)?'En el carro no cabe nada más':'Ponlo en el carro',()=>{if(pelny(i,m.t))return kartka('En el carro no cabe nada más.');DZ.stuk();zrob('lad',{co:'woz',id:m.id,i})}))}
         const p=miejsce();if(p){/* tuż pod nogami kartka wypadłaby poza ekran */patrzy.p=hypot(p.x-ja.x,p.z-ja.z)>1.3?[p.x,p.y+.12,p.z]:null;daje(.3,()=>of(es,pl,'Ponlo aquí',()=>{const p=miejsce();if(!p)return;DZ.stuk();zrob('lad',{co:'poloz',id:m.id,x:p.p?p.lx:p.x,y:p.y,z:p.p?p.lz:p.z,k:p.p?ja.k-winda.gr.rotation.y+(R.dl?PI/2:0):ja.k+(R.dl?PI/2:0),...(p.p?{p:1}:{})})}))}return}
       for(const [id,q] of wpis()){const o=ob[id];if(!o||!o.g.visible||!'zwpb'.includes(q.m))continue;if(abs(o.s.x-ja.x)>4||abs(o.s.z-ja.z)>4||abs(o.s.y-ja.y-.6)>1.7)continue;const R=RODZAJE[q.t];
-        daje(patrzy(o.s.x,o.s.y,o.s.z,q.m==='b'?3.3:2.7,.5,[R.h*.5,R.h*.5,R.dl?.42:max(.26,R.w*.7)])*(q.m==='w'?1.05:1.01),()=>of(...nazwa(q.t),q.m==='b'?'Descárgalo':'Cógelo',()=>{DZ.stuk();poznaj(...nazwa(q.t),null,true);zrob('lad',{co:'wez',id});R.wziete?.(q)}))}},
-    wiesc(t){const R=RODZAJE[t];if(!R)return;const [es,pl]=R.dzieki;setTimeout(()=>rzuca(R.dla,es,pl),350)},
+        daje(patrzy(o.s.x,o.s.y,o.s.z,q.m==='b'?3.3:2.7,.5,[R.h*.5,R.h*.5,R.dl?.42:max(.26,R.w*.7)])*(q.m==='w'?1.05:1.01),()=>of(...nazwa(q.t),q.m==='b'?'Descárgalo':'Cógelo',()=>{if(R.stop?.(q))return;DZ.stuk();poznaj(...nazwa(q.t),null,true);zrob('lad',{co:'wez',id});R.wziete?.(q)}))}},
+    wiesc(t){const R=RODZAJE[t];if(!R)return;wdzieczny?.(t);const [es,pl]=R.dzieki;setTimeout(()=>rzuca(R.dla,es,pl),350)},
     /* „dla kogo to jest?”: o rzecz, którą się trzyma albo ma tuż obok */
     opcje(id){const m=mam(),bl=m?[m.t]:[...new Set(wpis().filter(([i,q])=>'zwp'.includes(q.m)&&ob[i]&&hypot(ob[i].s.x-ja.x,ob[i].s.z-ja.z)<9).map(([,q])=>q.t))];return bl.filter(t=>RODZAJE[t].dla).slice(0,2).map(t=>{const R=RODZAJE[t];return{es:R.pyt[0],pl:R.pyt[1],f:()=>mow(id,...(R.dla===id?R.moje:R.komu))}})},
     /* ktoś wyszedł: to, co trzymał, zostaje tam, gdzie stał */

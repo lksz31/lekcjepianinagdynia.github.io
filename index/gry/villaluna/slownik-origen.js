@@ -1450,6 +1450,8 @@ la noche|noc|łac. nox
 el nombre|imię, nazwa|łac. nomen
 la costumbre|zwyczaj, przyzwyczajenie|łac. consuetudo; ang. „custom”
 la jefa|szefowa|od jefe „szef”, z franc. chef
+la pescadora|rybaczka|od pescar „łowić ryby”, łac. piscari
+el tomillo|tymianek|łac. thymum
 enterar|powiadamiać; enterarse: dowiadywać się|od entero „cały”
 el candelero|świecznik|od candela „świeca”
 la fábrica|fabryka|łac. fabrica „warsztat”

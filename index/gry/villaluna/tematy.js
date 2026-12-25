@@ -148,6 +148,9 @@ No lo sé.|no sé|nie wiem|se idea
 ¿De quién es ese pincel?|el pincel|pędzel|pintura
 ¿Para quién son las siete velas iguales?|las velas|świece|vela siete
 ¿Quién es el hermano de la foto doblada?|el hermano|brat|foto doblada
+¿Te ayudo a llevar algo?|llevar algo|zanieść coś|ayudo ayudar ayuda llevar paquete cesta recado
+Claro, yo lo llevo.|yo lo llevo|ja to zaniosę|claro llevo si vale
+Hoy no puedo.|no puedo|nie mogę|no puedo hoy tarde
 ¿Te ayudo con la cena?|la cena|kolacja|ayudo ayudar ayuda cenar
 ¿Qué tiene ese sitio?|ese sitio|to miejsce|sitio lugar silla plato tiene nerviosa
 Una silla es una silla.|la silla|krzesło|igual

@@ -368,3 +368,63 @@ N367|kram|Gracias. ¡Que aproveche!|cesta.js
 N368|kram|Gracias, cielo. ¡Vuelve mañana!|cesta.js
 N369|kram|En esa cesta no cabe nada más.|cesta.js
 N370|kram|¡Eh! La cesta se queda aquí.|cesta.js
+N371|paco|Esta cesta de pan es para Rosa. Todavía está caliente.|recados.js
+N372|każda postać|El pan es para Rosa, tu tía.|recados.js
+N373|rosa|Es para mí. Lo huelo desde la cocina.|recados.js
+N374|rosa|¡Pan caliente! Hoy comemos sopa con pan.|recados.js
+N375|paco|Rosa me ha contado lo del pan. ¡Muchas gracias!|recados.js
+N376|benito|Este saco es para Paco. Pesa mucho: mejor con el carro.|recados.js
+N377|każda postać|La harina es para Paco, el panadero.|recados.js
+N378|paco|¡Es mía! La necesito para mañana.|recados.js
+N379|paco|¡Harina del molino! Qué blanca. Mil gracias.|recados.js
+N380|benito|Paco ya tiene su harina. Eres muy amable.|recados.js
+N381|pedro|Esta silla es para Luis. Ya no baila.|recados.js
+N382|każda postać|La silla es para Luis, el maestro.|recados.js
+N383|luis|¡Mi silla! La esperaba desde el lunes.|recados.js
+N384|luis|¡Mi silla! A ver… No se mueve. ¡Perfecto!|recados.js
+N385|pedro|Luis dice que la silla está perfecta. ¡Gracias!|recados.js
+N386|maria|Es leche de esta mañana, para Lola. ¡No corras!|recados.js
+N387|każda postać|La leche es para Lola, la del mercado.|recados.js
+N388|kram|¡Es para mí! La gente ya pregunta.|recados.js
+N389|kram|¡Qué fresca! Ponla a la sombra, por favor.|recados.js
+N390|maria|Lola ya vende mi leche. ¡Gracias por llevarla!|recados.js
+N391|rosa|Es una manta para Marina. En el muelle hace viento.|recados.js
+N392|każda postać|La manta es para Marina, la pescadora.|recados.js
+N393|mar|¡Es mía! Por la noche hace mucho viento.|recados.js
+N394|mar|¡Qué suave! Esta noche no paso frío.|recados.js
+N395|rosa|Marina ya tiene su manta. Gracias, cariño.|recados.js
+N396|ines|He pintado esto para Luz. Cuidado, no está seco.|recados.js
+N397|każda postać|El cuadro es para Luz.|recados.js
+N398|luz|Es para mi pared. El mar no duerme nunca.|recados.js
+N399|luz|Es el mar de verdad. Gracias por traerlo.|recados.js
+N400|ines|A Luz le ha gustado el cuadro. ¡Qué alegría!|recados.js
+N401|carmen|El queso es para Lola. Huele fuerte, pero es muy bueno.|recados.js
+N402|każda postać|El queso es para Lola, la del mercado.|recados.js
+N403|kram|¡Para mí! El de Carmen es el mejor.|recados.js
+N404|kram|¡El queso de Carmen! Voy a probar un poquito…|recados.js
+N405|carmen|Lola ya tiene mis quesos. ¡Qué bien, gracias!|recados.js
+N406|mar|He pescado esto al amanecer. Es para Rosa.|recados.js
+N407|każda postać|El pescado es para Rosa. Hoy hace sopa.|recados.js
+N408|rosa|Es para la sopa. ¿Vienes a comer?|recados.js
+N409|rosa|¡Qué pescado tan bonito! Hoy hay sopa.|recados.js
+N410|mar|Rosa ha hecho sopa con mi pescado. ¡Gracias!|recados.js
+N411|luis|Son libros para los niños del molino.|recados.js
+N412|każda postać|Los libros son para la familia del molino.|recados.js
+N413|benito|Son para Nico y Trini. Leen mucho.|recados.js
+N414|benito|¡Libros! Nico va a leer toda la noche.|recados.js
+N415|luis|Nico y Trini ya están leyendo. ¡Muy bien!|recados.js
+N416|luz|Son velas para Duende. En su casa no hay luz.|recados.js
+N417|każda postać|Las velas son para Duende, el de la casa vacía.|recados.js
+N418|duende|¿Velas? ¡Velas, velas! Son mías.|recados.js
+N419|duende|¡Velas! Una, dos, tres… ¡Muchas!|recados.js
+N420|luz|Duende ya tiene luz por la noche. Gracias.|recados.js
+N421|rosa|Son hierbas para Carmen, mi sobrina. Curan la tos.|recados.js
+N422|każda postać|Las hierbas son para Carmen, la del molino.|recados.js
+N423|carmen|Son para mí. Hago un té muy bueno.|recados.js
+N424|carmen|¡Tomillo, menta y romero! Huele a la casa de mi tía.|recados.js
+N425|rosa|Carmen ya no tose. Gracias, cariño.|recados.js
+N426|każda postać|No, gracias. Ya lo llevo yo.|recados.js
+N427|każda postać|Bueno… Pero con mucho cuidado.|recados.js
+N428|każda postać|Está al lado de mi puerta.|recados.js
+N429|każda postać|¡Muchas gracias!|recados.js
+N430|każda postać|No pasa nada.|recados.js
