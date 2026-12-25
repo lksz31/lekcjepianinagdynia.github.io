@@ -24,7 +24,7 @@ import {lapkaUrl,lapkaCel,lapkaCss} from './lapka.js';
 import {Karta} from './papier.js';
 import {wiatr,tykWiatru,slowaWiatru,probaWiatru} from './wiatr.js';
 import {tykMostu,ruchMostu,tupnij,naMoscie} from './most.js';
-import {winda,naPlatformie} from './port.js';import {stworzKorbe} from './korba.js';import {stworzWozy} from './woz.js';import {stworzLadunek} from './ladunek.js';import {stworzStatki} from './statki.js';import {stworzDrwa} from './drwa.js';import {stworzDrabiny} from './drabina.js';import {stworzWieze,WIEZA} from './wieza.js';import {tykJeleni,stan as jelenie} from './jelenie.js';
+import {winda,naPlatformie} from './port.js';import {stworzKorbe} from './korba.js';import {stworzWozy} from './woz.js';import {stworzLadunek} from './ladunek.js';import {stworzStatki} from './statki.js';import {stworzDrwa} from './drwa.js';import {stworzWyrazenia,WYRAZENIA} from './wyrazenia.js';import {stworzDrabiny} from './drabina.js';import {stworzWieze,WIEZA} from './wieza.js';import {tykJeleni,stan as jelenie} from './jelenie.js';
 import {tykKrasu,szumKrasu,wJaskini,mrokJaskini} from './krasowe.js';
 import {ZYLY,zabrana,odswiezZyly,zylaTu,wszystkieZyly} from './zyly.js';
 import {KRAS,jezD,bagD,strumyk,JEZP,jezP} from './kras.js';
@@ -88,24 +88,30 @@ const zdjecia=new Set(P.zdj||[]); // ostatnio sfotografowane
 
 /* ---------- słowo pod palcem ---------- */
 /* do słownika dochodzą nazwy z całej gry, żeby każde słowo miało chociaż tłumaczenie */
-const Slownik=stworzSlownik(()=>[...X.cele.map(c=>[c.es,c.pl]),...CZASOWNIKI(),...SLOWA_KSIAZEK(),...SLOWA_HISTORII(),...SLOWA_TABLICZEK(),...SLOWA_TABLONU(),...Object.values(RZECZY),...Object.values(NARZEDZIA),...Object.values(PLONY).filter(Array.isArray),...F.slowa.map(h=>[h.es,PLSL[h.es]||h.pl]),...Object.entries(PLSL)].filter(q=>typeof q[0]==='string'&&typeof q[1]==='string'),
+const Slownik=stworzSlownik(()=>[...X.cele.map(c=>[c.es,c.pl]),...CZASOWNIKI(),...SLOWA_KSIAZEK(),...SLOWA_HISTORII(),...SLOWA_TABLICZEK(),...SLOWA_TABLONU(),...WYRAZENIA().filter(q=>q[0].includes(' ')),...Object.values(RZECZY),...Object.values(NARZEDZIA),...Object.values(PLONY).filter(Array.isArray),...F.slowa.map(h=>[h.es,PLSL[h.es]||h.pl]),...Object.entries(PLSL)].filter(q=>typeof q[0]==='string'&&typeof q[1]==='string'),
  {...IMIONA_HISTORII,...Object.fromEntries(Object.values(LUDZIE).flatMap(l=>l.i.split(' ').map(x=>[x.toLowerCase(),l]).filter(([x])=>!['la','el','tía'].includes(x))).map(([x,l])=>[x,[l.i,'imię: '+l.pl]]))});let podpAp=1e9;
+const Wyr=stworzWyrazenia({znajdz:Slownik.znajdz,nazwy:Slownik.nazwy});
+/* wyrażenie, w którym stoi dotknięte słowo kartki: [tak jak w zdaniu, po polsku, , , {baza, sl: słowo po słowie}] */
+const wyrZ=(karta,s)=>{const w=s&&Wyr.szukaj(...karta.zdanie(s));return w?[w.es,w.pl,'',0,w]:undefined};
 /* pierwsze dotknięcie słowa pokazuje tłumaczenie i pochodzenie, drugie odkłada je do trudnych słów w notesie */
 let slowoT='',slowoP={x:0,y:0},slowoG={x:innerWidth/2,y:innerHeight/2};
 function schowajSlowo(){$('slowo').hidden=true;slowoT='';slowko.tem=null}
 function trudne(h,wl){P.trudne??={};if(wl===undefined)wl=!P.trudne[h.l];const bylo=!!P.trudne[h.l];if(wl)P.trudne[h.l]={pl:h.pl,n:S.dz};else delete P.trudne[h.l];zapisz();if(wl&&!bylo)DZ.slowo();return bylo}
 /* wyr: wyrażenie, do którego słowo należy [całość, po polsku, słowo po słowie] – najpierw znaczenie razem, pod nim samo słowo */
 function slowko(t,znow,wyr){if(!znow&&slowko.tem&&slowko.tem.t!==t)slowko.tem=null;if(wyr)slowko.w=[t,wyr];else if(znow&&slowko.w?.[0]===t)wyr=slowko.w[1];
-  const l=Slownik.znajdz(t),k=l.length?l[0].l:t.toLowerCase(),drugi=!$('slowo').hidden&&slowoT===k&&!znow;if(slowoT!==k||$('slowo').hidden)slowoP={...slowoG};slowoT=k;const juz=drugi&&l.length&&trudne(l[0],true),r=el('div','rzad'),d=[];if(wyr){const p=el('p','tlum',wyr[1]);p.lang='pl';d.push(esT(wyr[0]),p);if(wyr[2]){const q=el('p',wyr[3]?'':'origen',wyr[2]);q.lang=wyr[3]?'es':'pl';d.push(q)}if(goleSl(wyr[0])!==goleSl(l[0]?.l||t))d.push(el('h3','','Palabra por palabra:'));else l.length=0}
+  const l=Slownik.znajdz(t),k=l.length?l[0].l:t.toLowerCase(),drugi=!$('slowo').hidden&&slowoT===k&&!znow;if(slowoT!==k||$('slowo').hidden)slowoP={...slowoG};slowoT=k;const juz=drugi&&l.length&&trudne(l[0],true),W=wyr?.[4],r=el('div','rzad'),d=[];if(wyr){const p=el('p','tlum',wyr[1]);p.lang='pl';d.push(esT(wyr[0]),p);if(wyr[2]){const q=el('p',wyr[3]?'':'origen',wyr[2]);q.lang=wyr[3]?'es':'pl';d.push(q)}if(W){if(!W.nazwa&&W.baza!==W.es)d.push(esT(W.baza,'baza'));/* czasownik z wyrażenia, a nie inne słowo o takiej samej formie */const h=l.find(h=>W.sl.some(q=>q[0].endsWith(`(${h.l})`)))||l[0];l.splice(0,9,...(h?[h]:[]));poSlowie(d,W.sl,t.toLowerCase(),h)}else if(goleSl(wyr[0])!==goleSl(l[0]?.l||t))d.push(el('h3','','Palabra por palabra:'));else{l.length=0;const sl=!wyr[2]&&Wyr.rozbij(wyr[0]);if(sl)poSlowie(d,sl)}}
   if(!l.length&&!d.length)d.push(esT(t),el('p','','Esta palabra no está en el diccionario.'));
-  l.slice(0,3).forEach((h,i)=>{const p=el('p','tlum',h.pl);p.lang='pl';if(i)d.push(el('h3','','También:'));d.push(esT(h.l),...(h.inf?[el('p','',h.inf)]:[]),p);if(h.o){const o=el('p','origen','Origen: '+h.o);o.lang='pl';d.push(o)}});
+  if(!W)l.slice(0,3).forEach((h,i)=>{const p=el('p','tlum',h.pl);p.lang='pl';if(i)d.push(el('h3','','También:'));d.push(esT(h.l),...(h.inf?[el('p','',h.inf)]:[]),p);if(h.o){const o=el('p','origen','Origen: '+h.o);o.lang='pl';d.push(o)}});if(!wyr&&l[0]?.l.includes(' ')){const sl=Wyr.rozbij(l[0].l);if(sl)poSlowie(d,sl)}
   const zd=P.zd?.[t]||P.zd?.[k];if(zd){const p=el('p','tlum',zd[1]);p.lang='pl';d.push(esT(zd[0]),p)}
   if(drugi&&l.length)d.push(el('p','',juz?'Ya está en tus palabras difíciles.':'¡Guardada en tus palabras difíciles!'));
-  if('speechSynthesis' in window)r.append(gzik('Escuchar',()=>czytaj(l.length?l[0].l:t)));if(l.length)r.append(gzik(P.trudne?.[l[0].l]?'★ Quitar de difíciles':'☆ Palabra difícil',()=>{trudne(l[0]);slowko(t,1)},P.trudne?.[l[0].l]?'wazny':''));
+  if('speechSynthesis' in window)r.append(gzik('Escuchar',()=>czytaj(W?W.es:l.length?l[0].l:t)));if(l.length)r.append(gzik(P.trudne?.[l[0].l]?'★ Quitar de difíciles':'☆ Palabra difícil',()=>{trudne(l[0]);slowko(t,1)},P.trudne?.[l[0].l]?'wazny':''));
+  if(W&&!W.nazwa){const h={l:W.baza,pl:W.pl},j=P.trudne?.[h.l];r.append(gzik(j?'★ Quitar la expresión':'☆ Toda la expresión',()=>{trudne(h);slowko(t,1)},j?'wazny':''))}
   /* słowo z dymka: ratunek dla kogoś, kto nie wie, jak zacząć, i dla tych, którzy wolą nie mówić */
   const tm=slowko.tem;if(tm&&tm.b.isConnected){const jak=gzik('¿Cómo lo digo?',()=>{jak.replaceWith(esT(tm.b.dataset.es))});if(tm.b.dataset.es!==tm.t)d.push(jak);if(!tm.b.dataset.sam)r.prepend(gzik('Hablar de esto',()=>tm.b.click(),'wazny'))}
   $('slowo').replaceChildren(...d,r);$('slowo').hidden=false}
 
+/* każde słowo wyrażenia osobno: po hiszpańsku i co znaczy; pod dotkniętym (t, hasło h) jego forma i pochodzenie */
+function poSlowie(d,sl,t,h){d.push(el('h3','','Palabra por palabra:'));for(const [es,pl] of sl){const p=el('p',''),b=el(es.split(' ')[0]===t?'em':'span','',es),q=el('span','',' – '+pl);b.lang='es';q.lang='pl';p.append(b,q);d.push(p);if(es.split(' ')[0]===t&&h&&(h.inf||h.o)){const o=el('p','origen',[h.inf,h.o&&'Origen: '+h.o].filter(Boolean).join('. '));o.lang='pl';d.push(o)}}}
 const goleSl=t=>t.toLowerCase().replace(/^(el|la|los|las) /,'');
 /* cały akapit po polsku, na karteczce przy stronie */
 function przeklad(pl){slowoT='#';slowoP={x:innerWidth/2,y:innerHeight*.55};const p=el('p','',pl);p.lang='pl';$('slowo').replaceChildren(p);$('slowo').hidden=false}
@@ -707,7 +713,7 @@ function otworzKolo(x,y,trzyma){if(!gram||otwarte()||ja.ap||ja.mebel||ja.stol||!
  gUI.add(k('notes',$('notes'),'notes',pion?820:1340,pion?1360:960,{zam:1,minH:pion?1360:960}).m,k('arkusz',$('arkusz'),'papier',pion?760:860,pion?1180:960,{rzad:32}).m,k('polaroid',$('polaroid'),'foto',pion?760:980,1100,{mg:34,gest:1.5}).m,k('slip',$('karteczki'),'papier',620,460,{mg:26,rzad:24,sk:1.2}).m);
  const od=el('div');karty.odp=new Karta(od,'film',pion?760:1500,pion?1100:860,{mg:pion?28:64,rzad:22,sk:pion?1.16:1.0,kol:!pion,es:pion?56:60});karty.slowo=new Karta($('slowo'),'slowo',640,620,{mg:30,rzad:60,sk:1.06,es:62});gUI.add(karty.odp.m,karty.slowo.m);karty.litery=new Karta($('litery'),'papier',pion?900:820,pion?620:760,{mg:26,sk:pion?1.12:1});gUI.add(karty.litery.m);karty.metka=new Karta($('metka'),'metka',430,300,{mg:20,rzad:18,es:60,sk:1.25});gUI.add((karty.napis=new Karta($('napis'),'film',900,300,{mg:40,rzad:20,sk:1.1,es:56})).m);karty.wizja=new Karta($('wizja'),'wizja',1100,620,{es:84,rzad:19,sk:1.45});scenaKart.add(karty.metka.m,karty.wizja.m)}
 const dymki=stworzDymki(gUI);
-const ksiega=stworzKsiege({gUI,$,el,gzik,DZ,Lektor,slowko:Object.assign((t,w)=>slowko(t,0,w),{schowaj:schowajSlowo}),przeklad,pionowo:innerWidth<innerHeight,spokojnie,poznaj:(es,pl)=>{poznaj(es,pl,null,true);DZ.slowo();slowko(es,0,[es,pl])},obrazek:(nr,s,f)=>rycina(nr,s,f)});
+const ksiega=stworzKsiege({gUI,$,el,gzik,DZ,Lektor,slowko:Object.assign((t,w,K,s)=>slowko(t,0,w||K&&wyrZ(K,s)),{schowaj:schowajSlowo}),przeklad,pionowo:innerWidth<innerHeight,spokojnie,poznaj:(es,pl)=>{poznaj(es,pl,null,true);DZ.slowo();slowko(es,0,[es,pl])},obrazek:(nr,s,f)=>rycina(nr,s,f)});
 /* ryciny do historyjek dochodzą dopiero przy otwartej książce; której nie ma, ta strona ma zwykłą winietę */
 const ryciny=new Map(),rycina=(nr,s,f)=>{const k=nr+'-'+s;let o=ryciny.get(k);if(!o){ryciny.set(k,o={im:new Image(),ok:0,f:new Set()});o.im.onload=()=>{o.ok=1;for(const g of o.f)g();o.f.clear()};if(!RYCINY||RYCINY.includes(nr))o.im.src=new URL(`ksiazki/${k}.webp`,import.meta.url)}if(!o.ok&&f)o.f.add(f);return o.ok?o.im:null},RYCINY=[];
 const historie=stworzHistorie({P,S:()=>S,ja,nr:()=>nr,npc,zrob,gzik,el,esT,zapisz,DZ,Lektor,poznaj,mow,szeptem,wizja,kartka,zapytaj,wspolnie:()=>obecni().length>1,ksiega,wCioci,wiatr,questStol:()=>questy.aktywne().some(h=>h.id==='plato')});
@@ -740,10 +746,10 @@ function tknij(x,y,dl){celuje(x,y);slowoG={x,y};
   if(!$('slowo').hidden){const r=karty.slowo.traf(promien);if(r){if(r.b)r.b.click();return}}
   const k=gornaKarta();if(!k)return schowajSlowo();if(k===karty.odp){const d=dymki.traf(promien);if(d)return naDymku(d.o,dl)}if(k===ksiega)return void ksiega.tknij(promien,dl);const r=k.traf(promien);
   if(!r||k===karty.odp&&!r.b&&!r.s){if(!$('slowo').hidden)return schowajSlowo();if(k===karty.odp){if(Lektor.trwa())return void Lektor.pomin();/* jedyna odpowiedź to „mów dalej”: wystarczy dotknąć obrazu */return void $('mowa').querySelector('.dalej')?.click()}if(k===karty.notes)$('notes').hidden=true;return}
-  if(r.s&&(dl||!r.s.dl))return slowko(r.s.t);if(dl)return;schowajSlowo();if(r.b){if(r.b.tagName==='INPUT')r.b.focus();else r.b.click()}}
+  if(r.s&&(dl||!r.s.dl))return slowko(r.s.t,0,wyrZ(k,r.s));if(dl)return;schowajSlowo();if(r.b){if(r.b.tagName==='INPUT')r.b.focus();else r.b.click()}}
 /* słowa na karteczkach, napisach i metkach w trakcie chodzenia */
 const wolne=()=>[karty.slowo,karty.napis,karty.slip,karty.wizja].filter(k=>k.m.visible);
-function naWolnej(x,y,dl){celuje(x,y);for(const k of dl?[...wolne(),karty.metka]:wolne()){const r=k.traf(promien);if(!r||k===karty.wizja&&!r.s)continue;slowoG={x,y};if(k===karty.slowo){if(r.b)r.b.click()}else if(r.s)slowko(r.s.t);return true}if(!$('slowo').hidden){schowajSlowo();return true}return false}
+function naWolnej(x,y,dl){celuje(x,y);for(const k of dl?[...wolne(),karty.metka]:wolne()){const r=k.traf(promien);if(!r||k===karty.wizja&&!r.s)continue;slowoG={x,y};if(k===karty.slowo){if(r.b)r.b.click()}else if(r.s)slowko(r.s.t,0,wyrZ(k,r.s));return true}if(!$('slowo').hidden){schowajSlowo();return true}return false}
 /* podkreśla słowo pod wskaźnikiem i mówi, czy jest tam coś do kliknięcia */
 function nadKarta(x,y,karta){celuje(x,y);let w=null;if(karta===karty.odp){const d=karty.slowo.m.visible&&karty.slowo.traf(promien)?null:dymki.traf(promien);dymki.nad(d?d.i:-1);if(d)return{b:d.o.b||1}}for(const k of [karty.slowo,...(karta?[karta]:wolne())]){const r=!w&&k.m.visible?k.traf(promien):null;if(r)w=r;k.nad(r&&(!r.s||!r.s.dl)?r.s:null)}return w}
 /* chodzenie na ekranie dotykowym: lewy dolny róg. Drążek pokazuje się dopiero pod sunącym kciukiem, a na komputerze nie ma go wcale */

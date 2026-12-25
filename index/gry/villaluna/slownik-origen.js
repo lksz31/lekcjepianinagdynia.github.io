@@ -277,6 +277,7 @@ cada|każdy|gr. kata „po”
 caído|powalony, upadły|od caer „upaść”, z łacińskiego cadere; stąd też polska kadencja
 calentito|cieplutki|zdrobnienie od „caliente”
 caliente|gorący, ciepły|łac. calens
+caliza|wapienny|od cal „wapno”, z łacińskiego calx
 callado|milczący|od callar „milczeć”
 cansado|zmęczony|od cansar „męczyć”
 casado|żonaty; zamężna|od casa „dom”
@@ -357,6 +358,7 @@ perezoso|leniwy|od pereza „lenistwo”
 práctico|praktyczny|gr. praktikós
 precioso|śliczny; drogocenny|łac. pretiosus, od pretium „cena”
 quisquilloso|wybredny, czepialski|od quisquilla „drobiazg”
+rodado|otoczony, zaokrąglony|od rodar „toczyć się”: kamień wygładzony przez wodę
 ronco|zachrypnięty|gr. rhonchos „chrapanie”
 igual|taki sam, równy|łac. aequalis
 importante|ważny|łac. importans „przynoszący (skutki)”
@@ -457,6 +459,7 @@ urgente|pilny|łac. urgens „naglący”
 vacío|pusty|łac. vacivus; por. „wakacje” (vacare)
 vago|leniwy|łac. vagus „błąkający się”
 valiente|odważny|łac. valens „silny”
+varado|osiadły na brzegu|od varar „wyciągnąć łódź na brzeg”; pochodzenie niepewne
 verdadero|prawdziwy|od verdad „prawda”
 verde|zielony|łac. viridis
 viejo|stary|łac. vetulus
@@ -547,6 +550,7 @@ la ayuda|pomoc|łac. adiutare „pomagać”
 el año nuevo|nowy rok|łac. annus novus
 el azadón|motyka|od azada
 la azada|motyka|łac. ascia „topór, kielnia”
+el azar|przypadek, los|z arabskiego az-zahr „kość do gry”; stąd też polski hazard
 el azúcar|cukier|arab. as-sukkar
 el azulejo|kafelek|arab. az-zulayǧ „glazurowana płytka”, nie od azul
 la babosa|ślimak bez skorupy|od baba „ślina”
@@ -603,6 +607,7 @@ la boya|boja|fr. dawne boie; por. „boja”
 la brasa|żar|może z germańskiego; por. fr. braise
 el brazo|ramię|łac. brachium
 la brizna|źdźbło|pochodzenie niepewne
+la broma|żart|pierwotnie nazwa świdraka, który dziurawi statki: z greckiego broma „żer”; potem ciężar, nuda, a w końcu żart
 el bronce|brąz|wł. bronzo
 el brote|pąk, kiełek|z gockiego „kiełkować”
 la bufanda|szalik|dawne fr. bouffante
@@ -649,6 +654,7 @@ la caña|trzcina; wędka|łac. canna
 la caña de pescar|wędka|łac. canna „trzcina”
 el caño|rura, z której leci woda|od caña „trzcina”
 el cañón|kanion|od caño „rura”; stąd „kanion”
+el canto|kamyk; śpiew|kamyk: pochodzenie niepewne; śpiew: z łacińskiego cantus
 la capital|stolica|od łac. caput „głowa”
 el capítulo|rozdział|łac. capitulum „główka”
 el capó|maska samochodu|fr. capot „kaptur”
@@ -677,11 +683,13 @@ el castigo|kara|od castigar, łac. castigare „karcić”
 el catálogo|katalog|gr. katalogos „spis”
 la colcha|narzuta na łóżko|st. franc. colche „posłanie”, łac. collocare „układać”; por. el colchón
 la cubierta|pokład; okładka|od cubrir „przykrywać” (łac. cooperire)
+el escape|wydech, spaliny; ucieczka|od escapar „uciec”
 el fleco|frędzel|łac. floccus „kosmyk wełny”
 la banqueta|stołek, taboret|od banco „ławka”, z języków germańskich
 el pliegue|fałda|od plegar „składać”, łac. plicare
 la popa|rufa (tył statku)|łac. puppis
 la proa|dziób (przód statku)|gr. prōira, łac. prora
+el salto|skok; wodospad|z łacińskiego saltus; stąd też polskie salto
 la sierra|piła; pasmo gór|z łacińskiego serra „piła”; góry na horyzoncie mają zęby jak piła
 el timón|ster|łac. temo „dyszel”
 el tocón|pniak|pochodzenie niepewne; to, co zostaje w ziemi po ściętym drzewie
