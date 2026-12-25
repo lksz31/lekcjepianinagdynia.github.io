@@ -3,6 +3,7 @@
 /* krótkie słowa, zwroty i liczebniki: bez odmiany */
 export const DROBNE=`
 dar cuerda|nakręcać|dosłownie „dać liny”: dawne zegary napędzał ciężar na linie
+hacerse una bola|zwinąć się w kulkę|dosłownie „zrobić się kulką”
 chist|cii, cicho|naśladuje uciszanie
 jo|ojej, no nie|skrócony potoczny okrzyk
 tam|bum (odgłos bębna)|naśladuje dźwięk
@@ -1461,6 +1462,7 @@ la fábrica|fabryka|łac. fabrica „warsztat”
 romántico|romantyczny|franc. romantique
 el material|materiał|łac. materialis
 enterarse|dowiadywać się|od entero „cały”: poznać całość
+rascarse|drapać się|od rascar „drapać”
 la parra|winorośl prowadzona na podporach|może z gockiego parra „krata”
 el cucharón|chochla|od cuchara „łyżka”
 el racimo|kiść, grono|łac. racemus
@@ -1492,6 +1494,7 @@ la palanca|dźwignia|gr. phalanx „kłoda”
 el palo|kij|łac. palus „pal”
 la paloma|gołąb|łac. palumba
 las palomitas|popcorn|„gołąbki”, od paloma
+las púas|kolce|od la púa „kolec”
 el pan|chleb|łac. panis
 la panadería|piekarnia|od pan
 el panadero|piekarz|od pan
@@ -1780,12 +1783,15 @@ el oso|niedźwiedź|łac. ursus
 el pelo|włosy, sierść|łac. pilus
 la vigilia|czuwanie|łac. vigilia; por. „Wigilia”
 la cosecha buena|dobre zbiory|
+la cría|młode (zwierzęcia)|od criar „hodować, wychowywać”
 la rima|rym|z prowansalskiego
 el ritmo|rytm|gr. rhythmos
 el verso|wers|łac. versus „zwrot”
 el estribillo|refren|od estribo „strzemię, oparcie”
+el hocico|pyszczek, ryjek|od hozar „ryć ziemię”
 la melodía|melodia|gr. melōdia
 la dorada|dorada (ryba)|od dorar „złocić”
+la hojarasca|suche, opadłe liście|od hoja „liść”
 `;
 /* czasowniki; czwarte pole: zmiana w rdzeniu (ie, ue, i), y – z „y” w środku, albo własne formy */
 export const CZASOWN=`
@@ -1794,6 +1800,8 @@ anidar|gnieździć się|od nido „gniazdo”
 vadear|brodzić, przechodzić w bród|od vado „bród”, łac. vadum
 planear|szybować; planować|od plano „płaski”
 picotear|dziobać|od pico „dziób”
+olfatear|węszyć|od olfato „węch”
+rascar|drapać|od tego rascarse „drapać się”; łac. ludowa rasicare
 escarbar|grzebać (w ziemi)|niepewne; może z późnołac. scarifare „drapać”
 revolotear|trzepotać, fruwać|od volar „latać”
 avanzar|posuwać się naprzód|z późnołac. abante „przed”
