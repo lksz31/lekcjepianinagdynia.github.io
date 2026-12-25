@@ -1,6 +1,6 @@
-PRACUJĘ, ostatni znak 25.12 16:22 UTC, następny krok: nazwy grzybów na zdjęciach, potem pomoc w rozwożeniu rzeczy. (Od OP: sesja A nie pracuje do soboty 26.12, godz. 8:00; do tego czasu nic nie trafia na main, a B zbiera gotowe commity w `Do scalenia`.)
+PRACUJĘ, ostatni znak 25.12 16:28 UTC, następny krok: pomoc w rozwożeniu rzeczy. (Od OP: sesja A nie pracuje do soboty 26.12, godz. 8:00; do tego czasu nic nie trafia na main, a B zbiera gotowe commity w `Do scalenia`.)
 
-Do scalenia: nic (wszystko jest już na main od 25.12).
+Do scalenia: `38040964` (menu główne: `index.html`, `gra.js`, `styl.css`; reszta gałęzi jest na main od 25.12).
 
 # Sesja B – stan pracy
 Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie sesje naraz”.
@@ -8,7 +8,7 @@ Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie s
 ## Teraz robię
 | Zadanie | Pliki | Miejsce na mapie | Stan |
 |---|---|---|---|
-| zbieranie grzybów i jagód | nowy `setas.js`; `gra.js` (podłączenie), `dane.js`, `slowa.js` (tylko grzyby) | 37 kępek grzybów pod drzewami; krzaki jeżyn (x,z): −43,80; −25,19; −77,91; 16,31; −14,84; 32,7; −6,51; 61,38; −28,61 | zbieranie działa; w toku nazwy na zdjęciach i próba we dwoje |
+| pomoc w rozwożeniu rzeczy: mieszkańcy dają paczkę dla sąsiada, a za pomoc bardziej lubią | nowy `recados.js`; `gra.js` (podłączenie) | cała wieś, nic nie stoi na stałe | w toku od 25.12 16:35 UTC |
 
 ## Zadania
 | Zadanie | Stan |
@@ -39,7 +39,6 @@ Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie s
 | dzwonnica (la campana): wejście do środka, tam gdzie mieszka Zorro | gotowe na tej gałęzi (`torre.js`) |
 | mieszkańcy robią zakupy i gotują | czeka |
 | więcej rodzin i małżeństw | wzięła sesja A |
-| pomoc w rozwożeniu rzeczy i sympatia mieszkańców | czeka |
 | wołanie o pomoc i lina (Z-A3) | gotowe na tej gałęzi (`wolanie.js`); klawisz G otwiera pole do wpisania wołania |
 | głosy na żywo: proporcje z O-B2 | gotowe na tej gałęzi (`glos-zywy.js`) |
 | prawdziwe dziecięce głosy, bez przerabiania dorosłych | później |
@@ -66,6 +65,7 @@ Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie s
 | Zorro: wygódka i poranne mycie za wieżą | gotowe na tej gałęzi (`retrete.js`) |
 | Zorro: chodzi do wygódki (drzwi się otwierają, zajęte = „¡Ocupado!”), myje łapy, rano i późnym wieczorem gotuje na prymusie | gotowe na tej gałęzi (`retrete.js`: `aseo`, `stworzWygodke`; `torre.js`: `KUCHNIE`; `goscina.js`: `miejsceP`) |
 | wieża La Campana: drabiną do komory zegara, drugą pod dzwon; dzwon się kołysze; lampa naftowa „el quinqué” zapalana ręcznie | gotowe na tej gałęzi (`campanario.js`) |
+| zbieranie grzybów i jeżyn, także na zdjęciach i we dwoje; muchomora się nie zrywa | gotowe na tej gałęzi (`setas.js`); 37 kępek pod drzewami, krzaki jeżyn (x,z): −43,80; −25,19; −77,91; 16,31; −14,84; 32,7; −6,51; 61,38; −28,61 |
 | handel: ceny według sympatii, kasa sprzedawców z utargu, zakupy sąsiadów, koszyczek przed straganem (z Z-A4) | gotowe na tej gałęzi (`handel.js`, `handel-dane.js`, `cesta.js`; nagrania N293–N370) |
 | mieszkańcy rozmawiają ze sobą, widać ich relacje; stół pod winoroślą przy młynie (x 144–148, z 77,8–80,9) (z Z-A1) | gotowe na tej gałęzi (`charla.js`, `charla-dane.js`, `mesa.js`; nagrania N103–N292) |
 | rozmowy w kilka osób i sympatia widoczna w zachowaniu (Z-A2): druga osoba słyszy rozmowę, może się włączyć (kliknięciem albo głosem), obie mają na kartce to samo; sąsiad stojący obok wtrąca zdanie i można go zapytać po imieniu; kto lubi, macha i podchodzi, kto nie lubi, staje bokiem z założonymi rękami i kończy rozmowę szybciej (`corro.js`) | gotowe, sprawdzone na dwóch przeglądarkach naraz; stopień sympatii każdej osoby jest w `S.lb`. Nowe kwestie N076–N102 (każda postać) |

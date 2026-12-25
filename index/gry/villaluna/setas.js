@@ -32,6 +32,9 @@ export function stworzSetas({ja,S,zrob,dar,rozglos,poznaj,DZ,RZECZY}){
     oferty(daje,patrzy,of){const byl=new Set();for(const q of m){if(hypot(q.x-ja.x,q.z-ja.z)>28||!q.g?.visible||!jest(q.id))continue;const [es,pl]=NAZWY[q.co]||RZECZY[q.co];
       if(q.co==='mora'){if(byl.has(q.i))continue;byl.add(q.i);daje(patrzy(q.x,q.y+.55,q.z,2.7,.5,[.35,.35,.6]),()=>of(es,pl,'Coge unas pocas',()=>zrob('seta',{i:q.id})));continue}
       daje(patrzy(q.x,q.y+.06,q.z,2.5,.32,[.06,.12,.24])*1.02,()=>of(es,pl,q.co==='matamoscas'?'¡No la toques!':'Coge',()=>{if(q.co==='matamoscas')return poznaj(es,pl);DZ.wez();zrob('seta',{i:q.id})}))}},
+    /* nazwy na zdjęciach: tylko to, co jeszcze rośnie */
+    cele(){if(ja.jask)return[];const l=[],byl=new Set();for(const q of m){const d=hypot(q.x-ja.x,q.z-ja.z);if(!q.g?.visible||!jest(q.id)||d>(q.co==='mora'?20:9))continue;const [es,pl]=NAZWY[q.co]||RZECZY[q.co];if(q.co==='mora'){if(byl.has(q.i))continue;byl.add(q.i);const o=ped((q.kk+3)%PEDY,.60);l.push({es,pl,p:V(q.x+o.x,q.y-.03+o.y,q.z+o.z),r:.12,zyje:1,dal:9})}else l.push({es,pl,p:V(q.x,q.y+.07,q.z),r:.11,zyje:1,dal:9})}
+      for(const q of kr){if(q.g?.visible&&hypot(q.x-ja.x,q.z-ja.z)<20)l.push({es:'la zarza',pl:'krzak jeżyn',p:V(q.x,q.y+.45,q.z),r:.45,zyje:1,dal:20})}return l},
     /* z daleka nic się nie rysuje, a model powstaje dopiero, gdy ktoś podejdzie */
     tyk(dt){if((t+=dt)<.3)return;t=0;if(!m.length&&GRZYBY.length)zasiej();for(const q of m){const bl=!ja.jask&&hypot(q.x-ja.x,q.z-ja.z)<(q.co==='mora'?55:34)&&jest(q.id);if(bl&&!q.g){q.g=grupa(()=>q.co==='mora'?owoce(q.i,q.kk):kepa(q.co,q.i));q.g.position.set(q.x,q.y,q.z);q.g.rotation.y=q.k||0;scena.add(q.g)}if(q.g)q.g.visible=bl}
       for(const q of kr){const bl=!ja.jask&&hypot(q.x-ja.x,q.z-ja.z)<90;if(bl&&!q.g){q.g=grupa(()=>krzak(q.i));q.g.position.set(q.x,q.y-.03,q.z);scena.add(q.g)}if(q.g)q.g.visible=bl}}}}
