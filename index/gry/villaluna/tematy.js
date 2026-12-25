@@ -195,6 +195,16 @@ El martes es muy alto.
 Mide un metro y medio.
 A las ocho y media.
 Me duele la mesa.
+¿Para quién es la sal?|la sal|sól|quien para paco pan
+¿Para quién son los clavos?|los clavos|gwoździe|quien para pedro clavo
+¿Para quién es el aceite?|el aceite|oliwa|quien para lola barril
+¿Para quién es el papel?|el papel|papier|quien para ines cartas
+¿Para quién es la cera?|la cera|wosk|quien para luz velas
+¿Para quién son las semillas?|las semillas|nasiona|quien para maria semilla sembrar
+¿Para quién es el café?|el café|kawa|quien para rosa
+¿Para quién son las tizas?|las tizas|kreda|quien para luis tiza escuela
+¿Qué llevas en el barco?|la carga|ładunek|llevas traes barco cubierta cosas
+¿Cuándo sales al mar?|salir al mar|wypływać w morze|cuando sales vas mar barco hora dia
 `;
 const M=new Map();for(const w of T.trim().split('\n')){const [z,t,pl,kl]=w.split('|');M.set(z.trim(),{t:(t||'').trim(),pl:(pl||'').trim(),kl:(kl||'').trim()})}
 /* zdanie spoza listy: najdłuższe słowo, które coś znaczy */

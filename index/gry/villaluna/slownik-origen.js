@@ -656,6 +656,7 @@ el caracol|ślimak|pochodzenie niepewne
 el carácter|charakter|gr. kharakter „znamię”
 el carbón|węgiel|łac. carbo; por. „karbon”
 la cárcel|więzienie|łac. carcer
+la carga|ładunek|od cargar „ładować” (łac. carricare, od carrus „wóz”)
 el cariño|czułość; „kochanie”|od łac. carere „odczuwać brak”
 la carne|mięso|łac. caro, carnis
 la carpintería|stolarnia|łac. carpentarius „budujący wozy”
@@ -674,9 +675,13 @@ el casillero|szafka z przegródkami|od „casilla” (domek, przegródka), zdrob
 el castigo|kara|od castigar, łac. castigare „karcić”
 el catálogo|katalog|gr. katalogos „spis”
 la colcha|narzuta na łóżko|st. franc. colche „posłanie”, łac. collocare „układać”; por. el colchón
+la cubierta|pokład; okładka|od cubrir „przykrywać” (łac. cooperire)
 el fleco|frędzel|łac. floccus „kosmyk wełny”
 la banqueta|stołek, taboret|od banco „ławka”, z języków germańskich
 el pliegue|fałda|od plegar „składać”, łac. plicare
+la popa|rufa (tył statku)|łac. puppis
+la proa|dziób (przód statku)|gr. prōira, łac. prora
+el timón|ster|łac. temo „dyszel”
 las zapatillas|kapcie|zdrobnienie od zapato „but”
 el catre|łóżko polowe, prycza|portug. catre, z języków południowych Indii
 la causa|przyczyna|łac. causa
@@ -1792,6 +1797,7 @@ doblar|składać, zginać; skręcać|łac. duplare „podwajać”
 doler|boleć|łac. dolere|ue
 dormir|spać|łac. dormire|ueu
 duchar|kąpać pod prysznicem; ducharse: brać prysznic|od ducha
+dudar|wątpić, wahać się|łac. dubitare
 durar|trwać|łac. durare
 echar|rzucać, wrzucać, nalewać|łac. iactare
 elegir|wybierać|łac. eligere; por. „elekcja”|i
