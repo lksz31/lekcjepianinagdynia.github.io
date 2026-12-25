@@ -8,7 +8,7 @@ Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie s
 ## Teraz robię
 | Zadanie | Pliki | Miejsce na mapie | Stan |
 |---|---|---|---|
-| zatwierdzanie i powtarzanie zdania, długie zdania | nowy plik `zdanko.js`; `sluch.js`; w `gra.js` funkcje `mow`, `panel`, `sluchaj` | – | robię |
+| postacie mówią tylko o tym, co mogą wiedzieć; bez emoji | `pytania.js` | – | robię |
 | postacie słuchają cały czas, głośność i krzyk | nowy plik `uszy.js`; w `gra.js` podłączenie (nie `zagadaj`: tam teraz sesja A) | – | potem |
 
 
@@ -23,10 +23,10 @@ Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie s
 | dźwięk w menu głównym | gotowe na tej gałęzi (`menu-dzwiek.js`) |
 | postacie cały czas słuchają, mówi się do tego, na kogo się patrzy | następne w kolejce |
 | głośność mowy, krzyk, wołanie o pomoc | następne w kolejce |
-| zatwierdzenie albo powtórzenie tego, co się powiedziało; długie zdania | następne w kolejce |
+| zatwierdzenie albo powtórzenie tego, co się powiedziało; długie zdania | gotowe na tej gałęzi (`zdanko.js`) |
 | rozmowy w kilka osób, osobna sympatia dla każdej osoby grającej, widoczna w zachowaniu (z Z-A2) | czeka |
 | postać pamięta, co sama o sobie dopowiedziała (na czas gry) | czeka |
-| postacie mówią tylko o tym, co mogą wiedzieć; bez emoji | czeka |
+| postacie mówią tylko o tym, co mogą wiedzieć; bez emoji | w trakcie |
 | ładny głos przy odpowiedziach układanych na żywo | gotowe na tej gałęzi (`glos-zywy.js`, `mowa/`) |
 | wypowiedzi rozpływają się, a nie znikają nagle | gotowe na tej gałęzi (`rozplyw.js`) |
 | domy z piętrem: za wąskie wejście na schody | gotowe na tej gałęzi (`izby.js`) |
@@ -65,6 +65,7 @@ Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie s
 | mieszkańcy grają ze sobą w układanie słów, czasem jeżdżą z wózkiem | czeka |
 | wóz zawsze czeka przy molo, więcej wozów, własny wóz za surowce | czeka |
 | latarnia na skalnym ostańcu przy skarpie, chwiejny, wpół zniszczony mostek | czeka |
+| jaskółki i ich gniazda pod okapami | czeka |
 | głazy narzutowe w dolinie rzeki | gotowe na tej gałęzi (`eratyki.js`) |
 | na sam koniec: niezależny przegląd całości i poprawki | czeka |
 
@@ -76,6 +77,7 @@ Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie s
 
 ## Od OP
 Wszystkie życzenia, które OP powiedział sesji B, są w tabeli wyżej.
+- 25.12: „Trzeba jeszcze będzie dodać Jaskółki pod dachami jeżeli są w hiszpanii” – robi B (oknówki z gniazdami z błota pod okapami), nowy plik `jaskolki.js`; `ptaki.js` sesji A nie ruszam.
 
 ## Wzięte od sesji A
 Z-A1, Z-A2, Z-A3, Z-A4 (w tabeli).
