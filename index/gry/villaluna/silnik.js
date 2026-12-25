@@ -243,7 +243,7 @@ function dom(k,r,o){
     if(o.izba)o.izba(o);else{daj('tynk',klocek(sz,wy,g),0,wy/2,0,0,0,0,o.kol);daj('tynk',klocek(sz+.06,.75,g+.06),0,.375,0,0,0,0,o.pas)}
     const sh=new THREE.Shape([new THREE.Vector2(-g/2,0),new THREE.Vector2(g/2,0),new THREE.Vector2(0,Math.tan(s)*g/2)]),t=new THREE.ExtrudeGeometry(sh,{depth:sz,bevelEnabled:false}),u=t.attributes.uv;for(let i=0;i<u.count;i++)u.setXY(i,u.getX(i)*skl,u.getY(i)*skl);daj('tynk',t,-sz/2,wy,0,Math.PI/2,0,0,o.kol);
     polac(0,top+.10,0,sz+.5,sk,s,0);polac(0,top+.10,0,sz+.5,sk,s,Math.PI);for(let i=0;i<(sz+.5)/.38;i++)dachowki.push([tu().clone().multiply(macierz(-sz/2-.1+i*.38,top+.13,0,Math.PI/2,0,0,V(1.25,1.25,1))),.7+R()*.4,R()]);
-    daj('gladki',klocek(sz+.3,.14,.24),0,wy-.05,g/2+.1,0,0,0,o.obr);for(let i=0;i<sz/.6;i++)daj('drewno',klocek(.09,.12,.5),-sz/2+.3+i*.6,wy+.06,g/2+.22,0,0,0,0x8b6a4c);
+    daj('gladki',klocek(sz+.3,.14,.24),0,wy-.05,g/2+.1,0,0,0,o.obr);/* końce krokwi idą pod dachem, równolegle do niego, i kończą się tuż przed okapem */for(let i=0;i<Math.floor(sz/.6+.01);i++)daj('drewno',klocek(.085,.085,.30),-sz/2+.3+i*.6,wy-.165,g/2+.315,0,s,0,0x8b6a4c);
     // drzwi w kamiennym łuku
     const f=g/2,dx=o.dx||0;w(macierz(dx,0,f),()=>{for(const q of [-1,1])daj('mur',klocek(.26,2.05,.22,.9),q*.72,1.02,.06);daj('mur',luk(.59,.26,.17),0,2.05,0);if(!o.izba)daj('drewno',klocek(1.18,2.05,.07,.9),0,1.02,.03,0,0,0,o.drzwi);daj('drewno',new THREE.CircleGeometry(.59,20,0,Math.PI),0,2.05,.05,0,0,0,o.drzwi);
       if(!o.izba){for(let i=0;i<4;i++)for(let j=0;j<4;j++)daj('zelazo',new THREE.SphereGeometry(.026,8,6),-.42+i*.28,.4+j*.48,.075);daj('zelazo',new THREE.TorusGeometry(.065,.013,6,16),.32,1.12,.10)}daj('mur',klocek(1.7,.16,.55,.8),0,.08,.3);

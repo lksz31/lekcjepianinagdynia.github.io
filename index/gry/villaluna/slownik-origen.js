@@ -498,6 +498,7 @@ temporal|chwilowy|łac. temporalis
 `;
 /* rzeczowniki z rodzajnikiem */
 export const RZECZOWN=`
+el alquiler|czynsz, najem|arab. al-kirá
 el redil|zagroda dla owiec|łac. reditus „powrót”: tam owce wracały na noc
 la tapia|mur (dookoła ogrodu, podwórza)|starohiszp. tapia, słowo naśladuje ubijanie gliny
 el lunar|pieprzyk; kropka na materiale|od luna: dawniej myślano, że pieprzyki daje księżyc
@@ -1814,6 +1815,10 @@ la hojarasca|suche, opadłe liście|od hoja „liść”
 `;
 /* czasowniki; czwarte pole: zmiana w rdzeniu (ie, ue, i), y – z „y” w środku, albo własne formy */
 export const CZASOWN=`
+incubar|wysiadywać (jajka)|łac. incubare „leżeć na czymś”
+ensuciar|brudzić|od sucio, łac. sucidus „tłusty, wilgotny”
+discutir|spierać się|łac. discutere „roztrząsać”
+turnar|zmieniać kolejno|franc. tourner „obracać”
 posar|kłaść lekko; posarse: siadać, przysiadać (o ptaku)|łac. pausare „odpoczywać”
 anidar|gnieździć się|od nido „gniazdo”
 vadear|brodzić, przechodzić w bród|od vado „bród”, łac. vadum

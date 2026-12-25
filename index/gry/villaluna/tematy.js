@@ -43,6 +43,7 @@ Traigo pescado y marisco.|el marisco|owoce morza|vender pescado almejas ostras m
 ¿Por qué hay tanta hierba vacía?|la hierba|trawa|sitio vacio cementerio
 ¿Vas mucho al cementerio?|el cementerio|cmentarz|teresa tumba flores visitar
 ¿Quién hizo el muelle?|el muelle|pomost|hacer construir padre
+Hay un nido de golondrinas en tu casa.|el nido|gniazdo|golondrinas golondrina pájaros nido
 ¿Está torcido el muelle?|el muelle|pomost|torcido recto
 ¿Quién plantó el ciprés pequeño?|el ciprés pequeño|mały cyprys|plantar arbol madera
 ¿Queda sitio en el cementerio?|el cementerio|cmentarz|sitio quedar

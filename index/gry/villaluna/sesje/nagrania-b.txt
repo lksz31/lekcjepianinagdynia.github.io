@@ -486,3 +486,11 @@ N485|carmen|Mi abuelo decía que sí.|charla-dane.js
 N486|benito|Y mi padre decía que no, cincuenta años seguidos.|charla-dane.js
 N487|carmen|Los dos últimos, empapado.|charla-dane.js
 N488|benito|Dame el paraguas, pero es por el sol.|charla-dane.js
+N489|maria|Llegan en marzo, antes que el calor. Dicen que traen suerte, y yo no lo discuto.|nidos.js
+N490|luis|Un día los conté: cuatrocientos viajes para dar de comer a cuatro hijos. Y nadie les pone nota.|nidos.js
+N491|luz|Ensucian la pared, sí. La pared se limpia. Un verano sin golondrinas, no.|nidos.js
+N492|pedro|La tabla la puse yo, debajo. El nido es suyo, pero la puerta es mía.|nidos.js
+N493|paco|Se despiertan antes que yo. Y yo hago pan.|nidos.js
+N494|kram|No pagan alquiler. Son las únicas en Lunares.|nidos.js
+N495|ines|Vuelven de África y encuentran esta pared sin dirección ni sello. Deberían repartir ellas.|nidos.js
+N496|duende|Ellas hacen ruido por la mañana y yo por la noche. Nos entendemos.|nidos.js

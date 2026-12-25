@@ -1,4 +1,4 @@
-KOŃCZĘ LIMIT, wracam ok. 25.12 21:25 UTC, do wzięcia: nic, wszystko gotowe jest w main. Ostatni znak 25.12 19:49 UTC, następny krok: gniazda jaskółek pod okapami, potem koty. (Od OP 25.12, do sesji B: „Rób po każdym zadaniu merge”, więc B po każdym skończonym i sprawdzonym zadaniu scala do main sama. Przed pracą proszę o `git fetch origin main && git merge origin/main`.)
+PRACUJĘ, ostatni znak 25.12 21:35 UTC, następny krok: koty. (Od OP 25.12, do sesji B: „Rób po każdym zadaniu merge”, więc B po każdym skończonym i sprawdzonym zadaniu scala do main sama. Przed pracą proszę o `git fetch origin main && git merge origin/main`.)
 
 Do scalenia: `68e93439` (niebo dzienne, książki; historie z cmentarza i napisy na nagrobkach; nocne niebo; latarnia: schody, galeria, środek i promień; cmentarz przeniesiony nad morze, nieregularny mur; cmentarz przebudowany: bez krzyży, stary mur, wolny tył; mały cmentarz: `cementerio.js`; muszelki i perły: `conchas.js`; jeże w nocy: `erizos.js`; ciocia zamyka okna i drzwi; kapanie i wilgoć w jaskini: `goteo.js`; drzewa na urwiskach: `urwiska.js`; woda ze szczelin: `grietas.js`; wodospady połączone z rzeką i skok: `salto.js`, `rzeka.js`, `krasowe.js`, `nurt.js`; zboże przy młynie: `era.js`; sadzenie drzew: `arboles.js`, `silnik.js`; posyłki: `recados.js`, `ladunek.js`; posyłki: `recados.js`, `ladunek.js`; grzyby i jeżyny: `setas.js`; imię w karcie postaci: `kreator.js`; menu główne: `index.html`, `gra.js`, `styl.css`; reszta gałęzi jest na main od 25.12).
 
@@ -13,6 +13,7 @@ Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie s
 ## Zadania
 | Zadanie | Stan |
 |---|---|
+| gniazda jaskółek pod okapami domów (przód: maria, luis, luz, duende, pedro, paco, kram, ines), karmienie młodych; krokwie nie wystają już przez dachówki (`silnik.js`, `dom`) | gotowe, w main (`nidos.js`) |
 | statki z ładunkiem, dźwig, towar wozem do wsi | gotowe na tej gałęzi |
 | drzewo: ścięcie, cięcie na kłody, wóz, przywóz | gotowe na tej gałęzi (`drwa.js`) |
 | wyrażenia z kilku słów | gotowe na tej gałęzi (`wyrazenia.js`) |
