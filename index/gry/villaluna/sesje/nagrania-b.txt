@@ -100,3 +100,193 @@ N099|każda postać|Pues mira.|pytania.js
 N100|każda postać|Bueno, ya está. Adiós.|gra.js
 N101|każda postać|No tengo más que decir.|gra.js
 N102|każda postać|Otro día, quizá.|gra.js
+N103|maria|¿Otro bollo, Inés?|charla.js
+N104|ines|Paco me lo guarda cada mañana.|charla.js
+N105|maria|A mí me guarda la cuenta.|charla.js
+N106|ines|Es solo un bollo, María.|charla.js
+N107|maria|Claro. Y mis vacas son solo vacas.|charla.js
+N108|maria|¿Tú también crees que es solo un bollo?|charla.js
+N109|ines|¿Has dormido algo?|charla.js
+N110|maria|Poco. Las terneras han llorado toda la noche.|charla.js
+N111|ines|¿Y qué has hecho?|charla.js
+N112|maria|Cantar. Se han dormido para no oírme.|charla.js
+N113|ines|Pues ven conmigo. Con esa voz no necesito timbre.|charla.js
+N114|ines|¿Y tú cantas bien?|charla.js
+N115|kram|Tu queso se vende solo, María.|charla.js
+N116|maria|Entonces, ¿por qué te quedas la mitad?|charla.js
+N117|kram|Porque solo no sabe contar.|charla.js
+N118|maria|Y dos limones.|charla.js
+N119|kram|Uno. Y porque eres tú.|charla.js
+N120|kram|¿Uno o dos limones? Di tú.|charla.js
+N121|maria|Estos tomates, ¿de cuándo son?|charla.js
+N122|kram|De hoy. Casi.|charla.js
+N123|maria|¿Casi?|charla.js
+N124|kram|Hoy es un día muy largo, María.|charla.js
+N125|maria|Dame dos. De la parte de la mañana.|charla.js
+N126|maria|¿Tú los ves frescos?|charla.js
+N127|mar|Nunca bajas a la playa.|charla.js
+N128|maria|Porque después hay que subir.|charla.js
+N129|mar|El agua está muy buena.|charla.js
+N130|maria|Mis vacas dicen lo mismo del barro.|charla.js
+N131|mar|Te cambio un pescado por un queso.|charla.js
+N132|maria|Eso ya es hablar.|charla.js
+N133|mar|¿Y a ti qué te gusta más, el mar o el campo?|charla.js
+N134|maria|Las vacas están tumbadas. Va a llover.|charla.js
+N135|mar|Las gaviotas dicen que no.|charla.js
+N136|maria|¿Y a quién creemos?|charla.js
+N137|mar|Al que mañana esté seco.|charla.js
+N138|maria|Yo tiendo la ropa dentro, por si acaso.|charla.js
+N139|mar|¿Tú qué crees? ¿Llueve o no?|charla.js
+N140|paco|Toma, el tuyo. Todavía quema.|charla.js
+N141|ines|Me acostumbras mal, Paco.|charla.js
+N142|paco|Es que sobra uno.|charla.js
+N143|ines|Sobra uno todos los días.|charla.js
+N144|paco|Por la mañana cuento mal…|charla.js
+N145|ines|Buenos días, Zorro.|charla.js
+N146|ladron|Buenos días.|charla.js
+N147|ines|Ha dicho buenos días, Paco.|charla.js
+N148|paco|Se me quema el pan.|charla.js
+N149|ines|El horno está apagado.|charla.js
+N150|paco|¿Hay carta para mí?|charla.js
+N151|ines|Hoy no.|charla.js
+N152|paco|¿Y mañana?|charla.js
+N153|ines|Lo de mañana te lo digo mañana.|charla.js
+N154|paco|Anda, toma tu bollo…|charla.js
+N155|ines|Buenos días, Zorro. Hoy tampoco hay nada.|charla.js
+N156|ladron|Ya. Gracias.|charla.js
+N157|ines|Nunca recibe nada. Me da pena.|charla.js
+N158|paco|Tengo trabajo, Inés.|charla.js
+N159|paco|La harina de la semana pasada era más fina.|charla.js
+N160|benito|La semana pasada dijiste lo mismo.|charla.js
+N161|paco|¿Y la otra?|charla.js
+N162|benito|Lo mismo. Pero con sueño.|charla.js
+N163|paco|Entonces es verdad.|charla.js
+N164|paco|Mira esta harina. ¿Es fina o no?|charla.js
+N165|paco|¿Cuándo vuelves con más sacos?|charla.js
+N166|benito|Cuando quiera el viento.|charla.js
+N167|paco|¿Y cuándo quiere?|charla.js
+N168|benito|Esta noche se lo pregunto.|charla.js
+N169|paco|Dile que mi horno ya está caliente.|charla.js
+N170|benito|¿Tú oyes el viento por la noche?|charla.js
+N171|trini|Hoy bailamos despacio.|charla.js
+N172|duende|Despacio. Despacio. Despacio.|charla.js
+N173|trini|No, tan despacio no.|charla.js
+N174|duende|¿Así?|charla.js
+N175|trini|Pepa dice que le has pisado un pie.|charla.js
+N176|duende|Pepa no tiene pies.|charla.js
+N177|trini|Ahora ya no.|charla.js
+N178|trini|¿Tú bailas con nosotros?|charla.js
+N179|duende|Dame una palabra.|charla.js
+N180|trini|Mariposa.|charla.js
+N181|duende|Mariposa. Esa vuela.|charla.js
+N182|trini|Ahora tú.|charla.js
+N183|duende|Pared.|charla.js
+N184|trini|Esa no vuela nada.|charla.js
+N185|trini|Dinos una palabra que vuela.|charla.js
+N186|nico|¿Qué hay hoy, Paco?|charla.js
+N187|paco|Para ti, preguntas.|charla.js
+N188|nico|¿Y con chocolate?|charla.js
+N189|paco|Eso cuesta una respuesta. ¿Siete por ocho?|charla.js
+N190|nico|Cincuenta y… ¿seis?|charla.js
+N191|paco|Toma. Y guarda la mitad para tu hermana.|charla.js
+N192|nico|Ella ya la ha visto. Lo ve todo.|charla.js
+N193|nico|¿Tú sabes cuánto es siete por ocho?|charla.js
+N194|nico|¿Por qué el pan tiene agujeros?|charla.js
+N195|paco|Por ahí respira.|charla.js
+N196|nico|¿Y cuando me lo como?|charla.js
+N197|paco|Entonces respiras tú.|charla.js
+N198|nico|Pues dame otro. Tengo que respirar.|charla.js
+N199|nico|¿Tú también quieres respirar?|charla.js
+N200|nico|¿Por qué ya no vamos los domingos a casa de la tía?|charla.js
+N201|carmen|Come, Nico.|charla.js
+N202|benito|Está buena la sopa.|charla.js
+N203|nico|La de la tía es mejor.|charla.js
+N204|carmen|Sí. Es mejor.|charla.js
+N205|carmen|¿Quién se ha comido mi pan?|charla.js
+N206|nico|Ha sido Trini.|charla.js
+N207|trini|Ha sido Pepa.|charla.js
+N208|benito|Pepa come mucho estos días.|charla.js
+N209|carmen|Pues hoy Pepa friega los platos.|charla.js
+N210|trini|Pepa dice que ha sido Nico.|charla.js
+N211|carmen|¿Tú sabes dónde está mi pan?|charla.js
+N212|benito|Mañana cambia el viento.|charla.js
+N213|carmen|¿Te lo ha dicho él?|charla.js
+N214|benito|Esta mañana, muy bajito.|charla.js
+N215|carmen|¿Y ha dicho quién recoge la ropa?|charla.js
+N216|benito|Eso no lo he oído.|charla.js
+N217|trini|Yo sí. Ha dicho «papá».|charla.js
+N218|benito|¿Tú oyes algo?|charla.js
+N219|carmen|¿Qué habéis aprendido hoy?|charla.js
+N220|nico|A contar los minutos.|charla.js
+N221|trini|Yo he dibujado nuestra casa.|charla.js
+N222|benito|¿Y cabemos todos?|charla.js
+N223|trini|Tú no. Llevas mucha harina.|charla.js
+N224|carmen|Come, que se enfría.|charla.js
+N225|trini|¿Y en tu casa cabéis todos?|charla.js
+N226|mar|El remo izquierdo se va solo.|charla.js
+N227|pedro|Querrá volver a casa.|charla.js
+N228|mar|Yo también. Pero sin dar vueltas.|charla.js
+N229|pedro|Tráelo mañana y hablo con él.|charla.js
+N230|mar|Hablas más con la madera que conmigo.|charla.js
+N231|pedro|La madera no tiene prisa.|charla.js
+N232|mar|¿Tú sabes remar?|charla.js
+N233|pedro|¿Cómo está la barca?|charla.js
+N234|mar|Vieja. Como tú.|charla.js
+N235|pedro|Entonces aguanta.|charla.js
+N236|mar|Y cruje.|charla.js
+N237|pedro|Eso es que está contenta.|charla.js
+N238|pedro|¿A ti te gusta el olor de la madera?|charla.js
+N239|maria|Mi puerta todavía cruje, Pedro.|charla.js
+N240|pedro|Es una puerta que habla mucho.|charla.js
+N241|maria|Habla a las cinco de la mañana.|charla.js
+N242|pedro|Mañana voy.|charla.js
+N243|maria|Eso dijiste el martes.|charla.js
+N244|pedro|Y todavía es verdad.|charla.js
+N245|maria|¿Tú crees que viene mañana?|charla.js
+N246|maria|¿Y esa silla? ¿Para quién es?|charla.js
+N247|pedro|Esa no la vendo.|charla.js
+N248|maria|Perdona.|charla.js
+N249|pedro|Un día te sientas. A Teresa le gustaría.|charla.js
+N250|maria|Un día. Y traigo queso.|charla.js
+N251|ines|Te devuelvo el lápiz. Está más corto.|charla.js
+N252|luis|Eso es que ha vivido.|charla.js
+N253|ines|Nunca me preguntas para qué lo quiero.|charla.js
+N254|luis|Soy maestro. Ya pregunto todo el día.|charla.js
+N255|ines|¿Tienes otro?|charla.js
+N256|luis|¿Tú dibujas o escribes?|charla.js
+N257|luis|Hoy has tardado cuatro minutos menos.|charla.js
+N258|ines|¿Me cuentas los minutos?|charla.js
+N259|luis|Los cuento todos. Es una costumbre.|charla.js
+N260|ines|El viento me empujaba.|charla.js
+N261|luis|Entonces se los apunto al viento.|charla.js
+N262|ines|¿Tú también caminas rápido?|charla.js
+N263|paco|Mañana necesito dos cubos de leche.|charla.js
+N264|maria|Mañana las vacas descansan.|charla.js
+N265|paco|¿Las vacas descansan?|charla.js
+N266|maria|No. Pero me gusta esa cara.|charla.js
+N267|paco|Sin leche no hay bollos, María.|charla.js
+N268|maria|Y sin bollos no hay María.|charla.js
+N269|maria|¿Has visto su cara?|charla.js
+N270|maria|Qué bien se está aquí.|charla.js
+N271|paco|Cinco minutos y me voy.|charla.js
+N272|maria|Eso has dicho hace media hora.|charla.js
+N273|paco|El pan se levanta a las cuatro.|charla.js
+N274|maria|Y yo a las cinco. Tú tienes sueño y yo tengo una hora más.|charla.js
+N275|paco|¿Tú a qué hora te levantas?|charla.js
+N276|luis|Buenas tardes, Luz. ¿Qué cuenta la noche?|charla.js
+N277|luz|Poco. Y muy bajito.|charla.js
+N278|luis|Ayer vi una vela en su ventana, a las tres.|charla.js
+N279|luz|Y yo, otra en la suya.|charla.js
+N280|luis|Entonces dormimos igual de mal.|charla.js
+N281|luz|Buenas noches, Luis.|charla.js
+N282|rosa|Buenas tardes, Luz.|charla.js
+N283|luz|Buenas tardes, Rosa.|charla.js
+N284|rosa|Hace buen tiempo.|charla.js
+N285|luz|Sí. Todavía.|charla.js
+N286|każda postać|Luego te lo cuento.|charla.js
+N287|każda postać|Hablamos después.|charla.js
+N288|każda postać|Bueno. Qué buen tiempo, ¿no?|charla.js
+N289|każda postać|¿Por dónde íbamos?|charla.js
+N290|każda postać|Ya se ha ido. Sigue.|charla.js
+N291|każda postać|¡Ven, ven! Esto te interesa.|charla.js
+N292|każda postać|Acércate, que hay sitio.|charla.js

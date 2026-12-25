@@ -1,4 +1,4 @@
-PRACUJĘ, ostatni znak 25.12 13:46 UTC, następny krok: mieszkańcy rozmawiają ze sobą, widać ich relacje (Z-A1). (Od OP: sesja A nie pracuje do soboty 26.12, godz. 8:00; do tego czasu nic nie trafia na main, a B zbiera gotowe commity w `Do scalenia`.)
+PRACUJĘ, ostatni znak 25.12 14:16 UTC, następny krok: handel: ceny zależne od sympatii, sprzedawcy mają pieniądze z utargu (Z-A4). (Od OP: sesja A nie pracuje do soboty 26.12, godz. 8:00; do tego czasu nic nie trafia na main, a B zbiera gotowe commity w `Do scalenia`.)
 
 Do scalenia: `08ae923f` (rozmowy w kilka osób i sympatia: `corro.js`; latarnia na mogocie: `mogot.js`, `mogot-skala.js`, `mostek.js`, `faro.js`; mielenie w młynie: `harina.js`; dłuższa doba: `czas.js`; wieża La Campana do samej góry: `campanario.js`, wygódka i gotowanie Zorra: `retrete.js`, `torre.js`; zawiera wszystko z `ab994e75` i `84d4fdbc` z main, a do tego: owady chodzą i mają nazwy: `robaczki.js`; do mieszkańców mówi się bez klikania: `uszy.js`, `sluch.js`; bez napisów, kto ma siekierę, można o to zapytać: `pytania.js`, `tematy.js`; wizjer aparatu bez kropek; wołanie o pomoc, fałszywy alarm i lina: `wolanie.js`, `chodzenie.js`: `brzeg`; głosy na żywo według O-B2: `glos-zywy.js`; niebo przypięte do kuli: `pedzel.js`. `narzedzia/start.cjs` bez błędów. Nie sprawdzono: prawdziwe mikrofony i telefony, nowe rzeczy we dwoje)
 
@@ -8,7 +8,7 @@ Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie s
 ## Teraz robię
 | Zadanie | Pliki | Miejsce na mapie | Stan |
 |---|---|---|---|
-| mieszkańcy rozmawiają ze sobą, widać ich relacje (Z-A1) | nowy `charla.js`; `corro.js`, `zycie.js`, `gra.js` (podłączenie) | – | w toku od 25.12 14:35 UTC |
+| handel: ceny zależą od sympatii, sprzedawca ma tyle, ile utargował (Z-A4) | nowy `handel.js`; `gra.js` (podłączenie), `kieszen.js` | – | w toku od 25.12 14:25 UTC |
 
 ## Zadania
 | Zadanie | Stan |
@@ -42,7 +42,6 @@ Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie s
 | zbieranie grzybów i jagód | czeka |
 | pomoc w rozwożeniu rzeczy i sympatia mieszkańców | czeka |
 | sprzedawanie i kupowanie rzeczy, ceny według sympatii, pieniądze sprzedawców z utargu (z Z-A4) | czeka |
-| mieszkańcy rozmawiają ze sobą (Z-A1) | czeka |
 | wołanie o pomoc i lina (Z-A3) | gotowe na tej gałęzi (`wolanie.js`); klawisz G otwiera pole do wpisania wołania |
 | głosy na żywo: proporcje z O-B2 | gotowe na tej gałęzi (`glos-zywy.js`) |
 | prawdziwe dziecięce głosy, bez przerabiania dorosłych | później |
@@ -69,6 +68,7 @@ Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie s
 | Zorro: wygódka i poranne mycie za wieżą | gotowe na tej gałęzi (`retrete.js`) |
 | Zorro: chodzi do wygódki (drzwi się otwierają, zajęte = „¡Ocupado!”), myje łapy, rano i późnym wieczorem gotuje na prymusie | gotowe na tej gałęzi (`retrete.js`: `aseo`, `stworzWygodke`; `torre.js`: `KUCHNIE`; `goscina.js`: `miejsceP`) |
 | wieża La Campana: drabiną do komory zegara, drugą pod dzwon; dzwon się kołysze; lampa naftowa „el quinqué” zapalana ręcznie | gotowe na tej gałęzi (`campanario.js`) |
+| mieszkańcy rozmawiają ze sobą, widać ich relacje; stół pod winoroślą przy młynie (x 144–148, z 77,8–80,9) (z Z-A1) | gotowe na tej gałęzi (`charla.js`, `charla-dane.js`, `mesa.js`; nagrania N103–N292) |
 | rozmowy w kilka osób i sympatia widoczna w zachowaniu (Z-A2): druga osoba słyszy rozmowę, może się włączyć (kliknięciem albo głosem), obie mają na kartce to samo; sąsiad stojący obok wtrąca zdanie i można go zapytać po imieniu; kto lubi, macha i podchodzi, kto nie lubi, staje bokiem z założonymi rękami i kończy rozmowę szybciej (`corro.js`) | gotowe, sprawdzone na dwóch przeglądarkach naraz; stopień sympatii każdej osoby jest w `S.lb`. Nowe kwestie N076–N102 (każda postać) |
 | latarnia na mogocie: stroma skała krasowa w morzu, bardzo zniszczony i bujający się mostek, prawdziwa wieża ze schodami, soczewką i galerią; Marina wieczorem zapala, w nocy nakręca mechanizm, rano gasi, w niektóre noce światło pali się samo (`mogot.js`, `mogot-skala.js`, `mostek.js`, `faro.js`, `zajecia.js`) | gotowe; Twój `swiatlo-latarni.js` bez zmian, `historie.latarnia` dostaje `ciemno` razy to, czy lampa się pali. Do Ciebie: jedna grupa mew w `ptaki.js` krąży jeszcze nad starym miejscem `[150,24,-40,19]`, można ją przenieść nad (151, −85). Nowe kwestie N074, N075 |
 -

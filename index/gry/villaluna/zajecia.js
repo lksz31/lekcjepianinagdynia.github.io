@@ -203,6 +203,7 @@ export function czasowniki({kam,npc,osoby,LUDZIE,imie,h,jask,pole=[]}){
     if(q.zaj&&q.zajS>.5){l.push(PC(q.zaj.v,q.zaj.zd,...w_(...q.zaj.k),.16,{alt:[[0,q.h*.45,.27],[0,q.h*.45,-.24],[.26,q.h*.45,0],[-.26,q.h*.45,0],[0,q.h*.80,.1]].map(a=>V(...w_(...a)))}));continue}
     if(q.iz?.s==='okna'&&q.iz.e){const z=q.iz.cel;l.push(PC(z?V_.zam:V_.otw,z?[`${n} está cerrando las contraventanas.`,`${n} zamyka okiennice.`]:[`${n} está abriendo las contraventanas.`,`${n} otwiera okiennice.`],...w_(0,q.h*.72,.34),.16,{alt:[[0,q.h*.45,-.24],[.26,q.h*.45,0],[-.26,q.h*.45,0]].map(a=>V(...w_(...a)))}));continue}
     if(q.iz?.s==='spi'){if((q.lt||0)>=1)l.push(PC(V_.spi,[`${n} está durmiendo.`,`${n} śpi.`],q.x,q.y+.75,q.z,.3));continue}
+    if(q.robi){l.push(PC(q.robi.v,q.robi.zd,...w_(0,q.h*.55,.32),.15));continue}
     if(q.siad){l.push(q.siega>0?PC(V_.gra,[`${n} está jugando a las letras.`,`${n} gra w litery.`],...w_(0,q.h*.45,.25),.15):PC(V_.mysli,[`${n} está pensando.`,`${n} myśli.`],...w_(0,q.h*.93,.05),.13));continue}
     if((q.ide||0)>.35){l.push(PC(V_.ide,[`${n} está caminando por el pueblo.`,`${n} idzie przez wieś.`],...w_(0,.16,.1),.18));continue}
     let kto=null;for(const j in npc)if(j!==id&&LUDZIE[j]&&!npc[j].zaj&&(npc[j].ide||0)<.2&&Math.hypot(npc[j].x-q.x,npc[j].z-q.z)<1.9)kto=j;

@@ -297,6 +297,7 @@ caliente|gorący, ciepły|łac. calens
 caliza|wapienny|od cal „wapno”, z łacińskiego calx
 callado|milczący|od callar „milczeć”
 cansado|zmęczony|od cansar „męczyć”
+tumbado|leżący, rozciągnięty|od tumbar „przewrócić”
 casado|żonaty; zamężna|od casa „dom”
 celoso|zazdrosny|od celos „zazdrość”, gr. zelos
 cercano|bliski|łac. circa „dookoła”
@@ -1447,6 +1448,10 @@ el niño|chłopiec, dziecko|słowo dziecięce
 el nivel|poziom|łac. libella „poziomica”
 la noche|noc|łac. nox
 el nombre|imię, nazwa|łac. nomen
+la costumbre|zwyczaj, przyzwyczajenie|łac. consuetudo; ang. „custom”
+la parra|winorośl prowadzona na podporach|może z gockiego parra „krata”
+el cucharón|chochla|od cuchara „łyżka”
+el racimo|kiść, grono|łac. racemus
 la nota|notatka, nuta|łac. nota „znak”
 la nube|chmura|łac. nubes
 el nudo|węzeł|łac. nodus
@@ -1831,6 +1836,8 @@ aventar|wiać zboże|od viento „wiatr”|ie
 avisar|uprzedzać, dawać znać|fr. aviser
 ayudar|pomagać|łac. adiutare
 bailar|tańczyć|łac. ballare; por. „bal”
+acostumbrar|przyzwyczajać|od costumbre „zwyczaj”
+interesar|interesować|łac. interest „jest ważne”
 bajar|schodzić, opuszczać|od bajo „niski”
 bañar|kąpać|łac. balneare, od balneum „łaźnia”
 barrer|zamiatać|łac. verrere

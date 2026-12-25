@@ -11,7 +11,7 @@ export const stopien=l=>l>=7?2:l>=3?1:l<=-6?-2:l<=-2?-1:0;
 const DOLACZ={1:['¡Ven, ven! Hay sitio para todos.','Acércate. Hablamos de cosas sencillas.'],0:['Hola. Estábamos hablando un poco.','Acércate, si quieres.'],'-1':['Estábamos hablando nosotros. Pero bueno.','Ah. Tú también. Bueno.']},
   DALEJ=['¿Y tú qué dices?','¿Y tú qué piensas?','¿Tú también lo crees?'];
 /* „hablábamos del pan”: el → del */
-const oCzyms=l=>('de '+l).replace(/^de el /,'del ');
+export const oCzyms=l=>('de '+l).replace(/^de el /,'del ');
 export function stworzCorro(G){
   const {npc,ja,P,osoby,LUDZIE,$,el}=G,uw={},krag={},mach={},teraz=()=>performance.now()/1000;let ost={t:'',c:0},kol=[],wyslane='',zeg=2,wtr=-99,nap=[],byla=null;
   const moja=()=>!$('mowa').hidden&&LUDZIE[ja.rozmowca]?ja.rozmowca:null,wolna=()=>$('mowa').hidden?null:$('mowa').dataset.wolna||null;
@@ -76,7 +76,7 @@ export function stworzCorro(G){
   function doKogo(t,id){const z=G.uszy().zImienia(t);if(!z||z.id===id||!z.t.trim())return null;if(!obok(id).includes(z.id)&&!(krag[z.id]?.do>teraz()))return null;/* „Paco es simpático” to zdanie o nim, a nie do niego */if(/^(es|esta|está|tiene|vive|hace|trabaja|dice|era|no es|no está)\b/i.test(z.t.trim()))return null;return z}
   function przejdz(id){krag[ja.rozmowca]={do:teraz()+22,przy:id};delete krag[id]}
 
-  return{pole(){const id=moja();return id?{r:id}:{}},uczestnicy,poziom,stopien:id=>poziom(id),wRozmowie,uwaga,bokiem,podejdz,oczy,lapy,osobaPrzy,powiedziane,slyszy,dolacz,podaj,wtraca,dopowiedz,doKogo,przejdz,inni,obok,
+  return{/* kto stoi obok rozmówcy i słucha */przyKims(id,przy){krag[id]={do:teraz()+1.2,przy}},osobaNr:j=>{const p=gdzie(j);return p&&{x:p.x,z:p.z,y:p.y||0,j}},pole(){const id=moja();return id?{r:id}:{}},uczestnicy,poziom,stopien:id=>poziom(id),wRozmowie,uwaga,bokiem,podejdz,oczy,lapy,osobaPrzy,powiedziane,slyszy,dolacz,podaj,wtraca,dopowiedz,doKogo,przejdz,inni,obok,
     pozegnaj(id){if(npc[id]&&poziom(id)>0&&!npc[id].zaj){npc[id].mach=1.9;mach[id+G.nr()]=teraz()+170}},
     /* reguła u gospodarza: stopnie sympatii danej osoby */
     regula(kto,d){const o={};for(const i in d.l||{})if(LUDZIE[i])o[i]=max(-2,min(2,d.l[i]|0));(G.S().lb??={})[kto]=o},

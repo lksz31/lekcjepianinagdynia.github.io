@@ -9,7 +9,7 @@ const los=(...a)=>{let h=2166136261;for(const c of a.join('|'))h=Math.imul(h^c.c
 const max0=i=>i<0?0:i;const obr=(k,c,t)=>k+Math.atan2(Math.sin(c-k),Math.cos(c-k))*t,CO=1.5;
 /* na rynku stoi się parami, twarzą w twarz, albo przy fontannie */
 const NA_RYNKU=[[5.6,3.0,0],[5.6,4.3,1],[-4.6,-5.2,2],[-3.4,-5.6,3],[4.9,-3.6,4],[-5.7,1.2,4],[3.2,6.4,4],[-1.6,-7.6,5],[-.4,-7.4,6],[7.4,-6.0,4]],PARA={0:1,1:0,2:3,3:2,7:8,8:7};
-export function stworzZycie({npc,ja,LUDZIE,ZACZEPKI,czasGry,ludzie,zajety,mowi,wolno,rosaPrzy,wCioci,cel=()=>null,wola=()=>null,plac=()=>null,wraca=()=>undefined,straz=()=>null,prog=()=>null,slychac=()=>true,corro=null}){
+export function stworzZycie({npc,ja,LUDZIE,ZACZEPKI,czasGry,ludzie,zajety,mowi,wolno,rosaPrzy,wCioci,cel=()=>null,wola=()=>null,plac=()=>null,wraca=()=>undefined,straz=()=>null,prog=()=>null,slychac=()=>true,corro=null,charla=null}){
   const id_=Object.keys(LUDZIE),naRynek=id_.filter(i=>i!=='rosa'&&W.DRZWI[i]&&Math.hypot(W.DRZWI[i].x,W.DRZWI[i].z)<30),wlasne={},ost={},witani={};let globalnie=6,zaj=-1;
   /* krótki spacer koło własnego domu, dla tych, którzy mieszkają daleko od rynku */
   function kolo(id,z){const d=W.DRZWI[id],k=id+z;if(k in wlasne)return wlasne[k];for(let i=0;i<7;i++){const a=los(id,z,i)*6.283,r=5+los(i,id,z)*8,x=d.x+Math.sin(a)*r,y=d.z+Math.cos(a)*r;if(Math.abs(W.ziemia(x,y)-W.ziemia(d.x,d.z))>2)continue;const t=trasa(d.x,d.z,x,y);if(t&&t.length<9&&Math.hypot(t.at(-1).x-x,t.at(-1).z-y)<1)return wlasne[k]={x,z:y,k:a}}return wlasne[k]=null}
@@ -31,7 +31,7 @@ export function stworzZycie({npc,ja,LUDZIE,ZACZEPKI,czasGry,ludzie,zajety,mowi,w
     wDomu,
     /* przy wejściu do gry każdy jest już tam, gdzie wypada mu być o tej godzinie */
     plan:(id,h,dz)=>plan(id,{h,dz,proba:1}),
-    ustaw(){for(const id of id_){let q=npc[id],p=q&&id!=='rosa'&&(plan(id)||W.DRZWI[id]);if(!p||q.dom)continue;staj(q);if(!p.zaj)p=obok(q,p,npc);Object.assign(q,{x:p.x,z:p.z,k:p.k,k0:p.k,zaj:p.zaj||null,wew:p.wej||null});q.mpr=p;q.y=podl0(p)+(p.y||0)}},
+    ustaw(){for(const id of id_){let q=npc[id],p=q&&id!=='rosa'&&(plan(id)||W.DRZWI[id]);if(!p||q.dom)continue;staj(q);if(!p.zaj&&!p.dokl)p=obok(q,p,npc);Object.assign(q,{x:p.x,z:p.z,k:p.k,k0:p.k,zaj:p.zaj||null,wew:p.wej||null});q.mpr=p;q.y=podl0(p)+(p.y||0)}},
     stop(q){staj(q);q.zaj=null},
     /* jeden krok; zwraca, jak żywo ktoś idzie */
     tyk(id,q,dt){
@@ -41,11 +41,12 @@ export function stworzZycie({npc,ja,LUDZIE,ZACZEPKI,czasGry,ludzie,zajety,mowi,w
       // ktoś chce porozmawiać: przystaje i patrzy na gracza, ale nie w nieskończoność
       q.stoi=patrzy?(q.stoi||0)+dt:Math.max(0,(q.stoi||0)-dt*2);
       // przy pracy nie przerywa się dlatego, że ktoś patrzy; dopiero rozmowa odrywa od roboty
-      if(q.zaj){const p=cq?null:plan(id);if(cq||p&&p.zaj!==q.zaj)q.zaj=null;else{q.tr=null;q.dokad=null;q.mysl=.5;const m=p||q.mpr;q.mpr=m;q.przerwa=rozm?1:Math.max(0,(q.przerwa||0)-dt);const e=1-Math.exp(-dt*6);if(m){q.x=X.mix(q.x,m.x,e);q.z=X.mix(q.z,m.z,e);q.y=X.mix(q.y,podl0(m)+(m.y||0),e)}q.ide=X.mix(q.ide||0,0,1-Math.exp(-dt*9));q.k=obr(q.k,rozm?doKogo():m?m.k:q.k,1-Math.exp(-dt*5));return q.ide}}
+      if(q.zaj){const p=cq?null:plan(id);if(cq||p&&p.zaj!==q.zaj)q.zaj=null;else{q.tr=null;q.dokad=null;q.mysl=.5;const m=p||q.mpr;q.mpr=m;/* w pogawędce z sąsiadem też odrywa się od roboty */const ch=rozm?null:charla?.patrz(id);q.przerwa=rozm||ch?1:Math.max(0,(q.przerwa||0)-dt);const e=1-Math.exp(-dt*6);if(m){q.x=X.mix(q.x,m.x,e);q.z=X.mix(q.z,m.z,e);q.y=X.mix(q.y,podl0(m)+(m.y||0),e)}q.ide=X.mix(q.ide||0,0,1-Math.exp(-dt*9));q.k=obr(q.k,rozm?doKogo():ch?Math.atan2(ch.x-q.x,ch.z-q.z)+(ch.bok||0):m?m.k:q.k,1-Math.exp(-dt*5));return q.ide}}
+      /* rozmawia z sąsiadem: stoi przodem do niego i nie zważa na to, kto patrzy */const ch=rozm||cq||q.tr||q.wDomu?null:charla?.patrz(id);if(ch){q.stoi=0;q.mk=null;q.ide=X.mix(q.ide||0,0,1-Math.exp(-dt*9));q.k=obr(q.k,Math.atan2(ch.x-q.x,ch.z-q.z)+(ch.bok||0),1-Math.exp(-dt*(ch.bok?2.6:4.5)));if((q.mysl=(q.mysl||0)-dt)<=0)q.mysl=.5;return q.ide}
       if(rozm||patrzy&&!cq?.za&&q.stoi<(cq?3:plac(id,czasGry())?.pilne?0:lubi<0?lubi<-1?0:2.5:lubi>0?24:14)&&!(q.wDomu&&q.tr)){const kr=rozm&&corro?corro.podejdz(id,q,uw,dt):0;q.ide=X.mix(q.ide||0,kr,1-Math.exp(-dt*9));q.k=obr(q.k,doKogo(),1-Math.exp(-dt*5));return q.ide}
       // quest: idzie za graczem albo tam, gdzie zaczyna się scena
       if(cq?.za){if(!q.za){staj(q);q.za=cq.za}return krok(q,dt,ludzie(),npc,przepros)}else if(q.za)staj(q);
-      if(!q.wDomu&&(q.mysl=(q.mysl||0)-dt)<=0){q.mysl=cq?.8:1+los(id)*.8;let p=cq||plan(id);/* miejsce obok, gdy ktoś już tam jest; raz wybrane zostaje, dopóki plan się nie zmieni */if(p&&!p.zaj){const kl=p.x.toFixed(1)+','+p.z.toFixed(1),n=q.obok?.kl===kl&&obok(q,q.obok.p,npc)===q.obok.p?q.obok.p:obok(q,p,npc);q.obok={kl,p:n};p=n}if(p?.zaj&&!q.tr&&Math.hypot(q.x-p.x,q.z-p.z)<.75){q.zaj=p.zaj;q.mpr=p;return 0}if(p&&!(q.dokad&&Math.hypot(q.dokad.x-p.x,q.dokad.z-p.z)<.3)&&Math.hypot(q.x-p.x,q.z-p.z)>.4){idzDo(id,q,p,p.v||(cq?2.4:0));if(q.brak)q.mysl=20}else if(p)q.mk=p.k}
+      if(!q.wDomu&&(q.mysl=(q.mysl||0)-dt)<=0){q.mysl=cq?.8:1+los(id)*.8;let p=cq||plan(id);/* miejsce obok, gdy ktoś już tam jest; raz wybrane zostaje, dopóki plan się nie zmieni */if(p&&!p.zaj&&!p.dokl){const kl=p.x.toFixed(1)+','+p.z.toFixed(1),n=q.obok?.kl===kl&&obok(q,q.obok.p,npc)===q.obok.p?q.obok.p:obok(q,p,npc);q.obok={kl,p:n};p=n}if(p?.zaj&&!q.tr&&Math.hypot(q.x-p.x,q.z-p.z)<.75){q.zaj=p.zaj;q.mpr=p;return 0}if(p&&!(q.dokad&&Math.hypot(q.dokad.x-p.x,q.dokad.z-p.z)<.3)&&Math.hypot(q.x-p.x,q.z-p.z)>.4){idzDo(id,q,p,p.v||(cq?2.4:0));if(q.brak)q.mysl=20}else if(p)q.mk=p.k}
       if(q.tr)return krok(q,dt,ludzie(),npc,przepros);
       q.ide=X.mix(q.ide||0,0,1-Math.exp(-dt*8));const bl=corro?.osobaPrzy(q,8),ps=bl?corro.poziom(id,bl.j):0,doN=corro?bl&&ps>=0&&bl.d<(ps>0?8:4.5):o<4.5;q.k=obr(q.k,doN?Math.atan2((bl?.p||ja).x-q.x,(bl?.p||ja).z-q.z):q.mk??W.DRZWI[id]?.k??q.k0,1-Math.exp(-dt*3));return q.ide},
     rozsun:dt=>rozsun(npc,dt),
