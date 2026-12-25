@@ -673,6 +673,11 @@ la casilla|pole (na planszy)|zdrobnienie od casa
 el casillero|szafka z przegródkami|od „casilla” (domek, przegródka), zdrobnienia słowa „casa”
 el castigo|kara|od castigar, łac. castigare „karcić”
 el catálogo|katalog|gr. katalogos „spis”
+la colcha|narzuta na łóżko|st. franc. colche „posłanie”, łac. collocare „układać”; por. el colchón
+el fleco|frędzel|łac. floccus „kosmyk wełny”
+la banqueta|stołek, taboret|od banco „ławka”, z języków germańskich
+el pliegue|fałda|od plegar „składać”, łac. plicare
+las zapatillas|kapcie|zdrobnienie od zapato „but”
 el catre|łóżko polowe, prycza|portug. catre, z języków południowych Indii
 la causa|przyczyna|łac. causa
 la caza|polowanie|od cazar „polować”, łac. ludowa *captiare, od capere „chwytać”

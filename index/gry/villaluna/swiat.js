@@ -10,7 +10,7 @@ import {zapasy} from './zapasy.js';
 import {bezTrawyKras,jezD,bagD,wKrasie,strumyk,osJaskini,szerJaskini,nadJaskinia,lejD} from './kras.js';
 import {naSchodach,doUV} from './klif.js';
 import {krasowe,dachK,barwaKrasu} from './krasowe.js';
-import {wieza} from './wieza.js';
+import {alkowa} from './alcoba.js';import {wieza} from './wieza.js';
 import {nurt,barwaBrzegu} from './nurt.js';
 import {lachy} from './lachy.js';
 import {port} from './port.js';
@@ -188,8 +188,8 @@ export const ognie=[];
 /* łóżko dla jednej osoby: wezgłowie przy -z */
 export function lozko1(k=0x2f6a9a,pas=0xf0c860){for(const q of [-1,1])for(const e of [-.98,.98])daj('drewno',klocek(.09,e<0?1.08:.62,.09),q*.48,e<0?.54:.31,e,0,0,0,KOL.ciemne);daj('drewno',klocek(1.0,.20,1.96),0,.30,0,0,0,0,KOL.drewno);daj('drewno',klocek(.90,.50,.05,.9),0,.78,-1.0,0,0,0,KOL.drewno);daj('drewno',klocek(.90,.22,.05,.9),0,.46,1.0,0,0,0,KOL.drewno);
   daj('kolor',klocek(.93,.18,1.92),0,.48,0,0,0,0,0xf4ecdd);daj('kolor',klocek(.985,.09,1.30),0,.572,.31,0,0,0,k);daj('kolor',klocek(.99,.094,.15),0,.573,-.26,0,0,0,pas);for(const e of [.12,.62])daj('kolor',klocek(.988,.092,.04),0,.5725,e,0,0,0,pas);daj('kolor',new THREE.SphereGeometry(.3,18,11).scale(1.22,.36,.66),0,.64,-.70,0,0,0,0xffffff)}
-/* łóżka u cioci: dwa osobne, a materace rozkłada się dopiero dla trzeciej i czwartej osoby (współrzędne wnętrza) */
-export const LOZKA=[{x:3.30,z:2.62,k:-Math.PI/2,kol:0x2f6a9a,pas:0xf0c860},{x:3.30,z:.62,k:-Math.PI/2,kol:0xb5533a,pas:0xf4e6c4},{x:3.20,z:-1.55,k:-Math.PI/2,kol:0x5a7a4a,m:1},{x:-3.25,z:.95,k:Math.PI/2,kol:0x7a5a8a,m:1}];
+/* łóżka u cioci: dwa stałe, a dla trzeciej i czwartej osoby rozkłada się łóżka polowe (współrzędne wnętrza); łóżko Rosy jest w alcoba.js */
+export const LOZKA=[{x:3.30,z:2.62,k:-Math.PI/2,kol:0x2f6a9a,pas:0xf0c860},{x:3.30,z:.62,k:-Math.PI/2,kol:0xb5533a,pas:0xf4e6c4},{x:2.78,z:-1.52,k:0,kol:0x5a7a4a,m:1},{x:1.66,z:-1.58,k:0,kol:0x7a5a8a,m:1}];
 
 /* ---------- meble i sprzęty: [hiszpański, polski, cena, promień, budowa] ---------- */
 export const MEBLE={
@@ -341,4 +341,4 @@ export function ptaki(){
   return t=>{for(const p of l){const u=p.userData,k=t*.22+u.f;p.position.set(u.x+Math.sin(k)*u.r,u.h+Math.sin(k*2.3)*1.2,u.z+Math.cos(k)*u.r);p.rotation.y=k+Math.PI/2;const q=Math.sin(t*5+u.f)*.35*(Math.sin(k*3)>0?1:.15);p.geometry.attributes.position.setY(2,q);p.geometry.attributes.position.setY(4,q);p.geometry.attributes.position.needsUpdate=true}};
 }
 for(const n in CZ_MEBLI)(MEBLE[n][5]??=[]).push(...CZ_MEBLI[n]);
-export function zbuduj(){Object.assign(CZE,CZ);plac();wies();okolica();domCioci();obejscia();uCioci();rodowod();rosliny();drobiazgi();stworzenia();krasowe();nurt();lachy();wieza();port();mlyn();domMlynarza();podworko();umebluj();okiennice();zapasy();kury();ogrodki();zlej();zlejGlebe(scena);dachy();cienie();zlejLiscie()}
+export function zbuduj(){Object.assign(CZE,CZ);plac();wies();okolica();domCioci();obejscia();uCioci();alkowa();rodowod();rosliny();drobiazgi();stworzenia();krasowe();nurt();lachy();wieza();port();mlyn();domMlynarza();podworko();umebluj();okiennice();zapasy();kury();ogrodki();zlej();zlejGlebe(scena);dachy();cienie();zlejLiscie()}

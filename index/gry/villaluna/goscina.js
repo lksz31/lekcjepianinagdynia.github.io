@@ -11,7 +11,7 @@ import {staj} from './chodzenie.js';
 import {RODZINA,DOMOWNICY} from './familia.js';
 const {V,mix,kl}=X,{sin,cos,PI,abs,min,max,hypot,atan2}=Math,obr=(k,c,t)=>k+atan2(sin(c-k),cos(c-k))*t,miek=t=>t*t*(3-2*t);
 /* wr: wraca, s: zasypia, w: wstaje, wy: wychodzi */
-export const RYTM={benito:{wr:20.2,s:22,w:6,wy:7.1},carmen:{wr:19.6,s:22.5,w:6.4,wy:8.1},nico:{wr:19.3,s:21,w:7,wy:7.8},trini:{wr:19.3,s:20.9,w:7.1,wy:7.8},paco:{wr:20.8,s:21.3,w:4.5,wy:7.4},maria:{wr:20.6,s:21.7,w:5.5,wy:7.2},ines:{wr:21,s:23,w:6.5,wy:7.6},luis:{wr:21.2,s:1,w:8,wy:8.6},pedro:{wr:20.9,s:22.5,w:6,wy:7.3},duende:{wr:20.4,s:5.6,w:8.6,wy:9},luz:{wr:21.3,s:3.2,w:9.4,wy:9.8},kram:{wr:20.7,s:22,w:6,wy:7}};
+export const RYTM={benito:{wr:20.2,s:22,w:6,wy:7.1},carmen:{wr:21.1,s:22.5,w:6.4,wy:8.1},nico:{wr:19.3,s:21,w:7,wy:7.8},trini:{wr:19.3,s:20.9,w:7.1,wy:7.8},paco:{wr:20.8,s:21.3,w:4.5,wy:7.4},maria:{wr:20.6,s:21.7,w:5.5,wy:7.2},ines:{wr:21,s:23,w:6.5,wy:7.6},luis:{wr:21.2,s:1,w:8,wy:8.6},pedro:{wr:20.9,s:22.5,w:6,wy:7.3},duende:{wr:20.4,s:5.6,w:8.6,wy:9},luz:{wr:21.3,s:3.2,w:9.4,wy:9.8},kram:{wr:20.7,s:22,w:6,wy:7}};
 /* kto zamyka na klucz i gdzie ten klucz leży; czujnosc: ile hałasu trzeba, żeby kogoś obudzić */
 /* kto zamyka na noc okiennice: María boi się chłodu, Luis spojrzeń, Pedro i Lola po prostu tak robią */
 const OKIEN={benito:1,maria:1,luis:1,pedro:1,kram:1},KLUCZ={luis:1,ines:1,kram:1},CZUJ={benito:1.35,carmen:.7,nico:1.2,trini:1.4,paco:1.25,maria:.9,ines:1,luis:1,pedro:1.5,duende:.8,luz:.6,kram:.95},MOC={luz:.42,luis:.55};
@@ -149,7 +149,7 @@ export function stworzGoscine(G){
   function tykHost(){for(const id in wroc)if(X.czas.value>wroc[id]){delete wroc[id];const D=DOMY[id],w=ludzie().some(o=>hypot(o.x-D.wn.x,o.z-D.wn.z)<6);if(w&&!npc[id]?.iz)powiedz('*',{dom:{wr:id}})}}
   /* wezwany, który nie może dojść, w końcu rezygnuje */
   function tykG(dt,gosc){tykDrzwi(dt);tykJa(dt);if(!gosc)tykHost();for(const id in wezw){const w=wezw[id];w.od=(w.od||0)+dt;if(!npc[id]?.iz&&w.od>70)delete wezw[id]}}
-  return{RYTM,chce,tyk,tykG,ustaw,oferty,opcje,wola,razem,host,odebrane,swiatla,wSkrytce,skrada,stan,dozw,zlap,obudz,pukaj,naciskaj,schowaj,wezw,
+  return{RYTM,chce,lezy,koldraPrecz:id=>{if(kol[id])kol[id].visible=false},tyk,tykG,ustaw,oferty,opcje,wola,razem,host,odebrane,swiatla,wSkrytce,skrada,stan,dozw,zlap,obudz,pukaj,naciskaj,schowaj,wezw,
     /* plan dnia: czy ktoś wraca teraz do domu; 2 – w pośpiechu */
     wraca:(id,C)=>RYTM[id]?(c=>c==='poza'?0:c==='wraca'?2:1)(chce(id,C)):undefined,
     tempo:()=>{const d=tuJa();return!d?1:skrada()?(ja.idzie?.3:.5):.84},oczy:()=>skrada()?1.34:1.45,halas:()=>halas,cichcem:()=>!!ja.kryj,ustawHalas:v=>halas=v}}

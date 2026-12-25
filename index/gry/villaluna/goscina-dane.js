@@ -31,7 +31,7 @@ export const GOSC={
   fuera:['Venga, al aire. Y cierra, que se escapa el calor.','No, na dwór. I zamknij, bo ciepło ucieka.'],
   quien2:['¿Carmen? ¿Has oído eso?','Carmen? Słyszysz to?'],
   viento:['Nada. El viento, que quería entrar.','Nic. To wiatr chciał wejść.'],
-  cama:['Yo me acuesto. El último que apague la luz.','Ja się kładę. Kto ostatni, ten gasi światło.']},
+  cama:['Yo me acuesto. El último, que apague la luz.','Ja się kładę. Kto ostatni, ten gasi światło.']},
  carmen:{
   quien:['¿Quién es? ¡Nico, baja de la silla! ¿Quién es?','Kto tam? Nico, zejdź z krzesła! Kto tam?'],
   pasa:['Pasa, pasa. No mires el desorden.','Wchodź, wchodź. Nie patrz na bałagan.'],

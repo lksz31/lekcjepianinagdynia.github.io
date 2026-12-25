@@ -173,6 +173,14 @@ Qué vela tan bonita. ¿Hay postre?|el postre|deser|dulce bonita
 ¿Cómo estás, tía?|¿cómo estás?|jak się czujesz?|estas tal
 Sigue. Una silla vacía también es una invitación.|seguir|robić dalej|sigue poner plato invitacion si
 Para. Ya puedes descansar.|descansar|odpoczywać|para parar descansa basta
+Vale.|vale|dobrze, zgoda|bien acuerdo si claro
+Gracias.|gracias|dziękuję|muchas vale
+Vale. Otro día.|otro día|innym razem|vale luego manana
+Vale. Lo escribo yo.|escribir|pisać|escribo vale yo
+Vale. No diré nada.|callar|nic nie mówić|callo secreto nada dire vale prometo
+Volveré.|volver|wrócić|vuelvo luego otro dia
+Perdón. Otra vez.|otra vez|jeszcze raz|perdon repetir repito
+¡Perfecto!|¡perfecto!|świetnie!|bien muy genial
 El plato quiere ser alcalde.
 No. Cambié de tema para no hacerle daño.|la verdad|prawda|no cambie tema daño
 Sí, claro. Una prima.|una prima|kuzynka|si claro creo
