@@ -1,0 +1,59 @@
+N001|paco|¡Para mí! El pan sin sal es muy triste.|statki.js
+N002|paco|¡Por fin, la sal! Mañana el pan va a saber a pan.|statki.js
+N003|pedro|Son míos. Tengo tres sillas esperando.|statki.js
+N004|pedro|¡Mis clavos! Ya puedo terminar esa silla.|statki.js
+N005|kram|¡Mío! Bueno, mío hasta que lo venda.|statki.js
+N006|kram|¡Qué bien, el aceite! Se vende solo.|statki.js
+N007|ines|Es para mí. La gente sigue mandando cartas, aunque lleguen vacías.|statki.js
+N008|ines|¡Papel nuevo! Huele a viaje.|statki.js
+N009|luz|Para mí. De aquí salen muchas noches con luz.|statki.js
+N010|luz|Gracias. Esta noche habrá una vela más.|statki.js
+N011|maria|Son para mí. La tierra ya está esperando.|statki.js
+N012|maria|¡Las semillas! Dentro de un mes, mira el campo.|statki.js
+N013|rosa|Es mío, cariño. Sin café no hay mañana.|statki.js
+N014|rosa|¡Mi café! Toma un poco de miel, cariño.|statki.js
+N015|luis|Son para la escuela. Aquí dibujamos mucho.|statki.js
+N016|luis|¡Tizas de colores! Mañana dibujamos un pez azul.|statki.js
+N017|każda postać poza: paco|La sal es para Paco. Sin sal no hay pan.|statki.js
+N018|każda postać poza: pedro|Los clavos son para Pedro, el carpintero.|statki.js
+N019|każda postać poza: kram|El aceite es para Lola, la del mercado.|statki.js
+N020|każda postać poza: ines|El papel es para Inés, para sus cartas.|statki.js
+N021|każda postać poza: luz|La cera es para Luz. Hace velas con ella.|statki.js
+N022|każda postać poza: maria|Las semillas son para María. Ella las siembra.|statki.js
+N023|każda postać poza: rosa|El café es para Rosa. Si no, no se levanta.|statki.js
+N024|każda postać poza: luis|Las tizas son para Luis, el maestro.|statki.js
+N025|mar|Lo que han pedido en el pueblo. Cada cosa tiene su dueño: si dudas, pregunta.|statki.js
+N026|mar|Un día sí y otro no, por la mañana. Pero con la cubierta llena no salgo.|statki.js
+N027|pedro|Con el carro. En brazos cabe uno; en el carro caben diez.|drwa.js
+N028|pedro|Fuera, en el caballete. De un tronco salen dos maderas: una recta y una con carácter.|drwa.js
+N029|maria|Nada, nada. Solo miraba las estrellas.|tablon.js
+N030|maria|¿Yo? Estaba quitando el polvo.|tablon.js
+N031|maria|Qué noche tan tranquila, ¿verdad?|tablon.js
+N032|maria|Este trapo no es mío.|tablon.js
+N033|pedro|Nada, nada. Solo miraba las estrellas.|tablon.js
+N034|pedro|¿Yo? Estaba quitando el polvo.|tablon.js
+N035|pedro|Qué noche tan tranquila, ¿verdad?|tablon.js
+N036|pedro|Este trapo no es mío.|tablon.js
+N037|luz|Nada, nada. Solo miraba las estrellas.|tablon.js
+N038|luz|¿Yo? Estaba quitando el polvo.|tablon.js
+N039|luz|Qué noche tan tranquila, ¿verdad?|tablon.js
+N040|luz|Este trapo no es mío.|tablon.js
+N041|carmen|Nada, nada. Solo miraba las estrellas.|tablon.js
+N042|carmen|¿Yo? Estaba quitando el polvo.|tablon.js
+N043|carmen|Qué noche tan tranquila, ¿verdad?|tablon.js
+N044|carmen|Este trapo no es mío.|tablon.js
+N045|ladron|¿Quién es? Si vienes a acusarme, hoy no recibo.|goscina-dane.js
+N046|ladron|Pasa. Dentro soy una persona como las demás.|goscina-dane.js
+N047|ladron|Ahora no. Estoy muy ocupado sin hacer nada.|goscina-dane.js
+N048|ladron|Contigo no hablo. Tú también me miras la cola.|goscina-dane.js
+N049|ladron|¿Sabes qué hora es? Yo sí: vivo debajo del reloj.|goscina-dane.js
+N050|ladron|¡Vaya! Y luego el ladrón soy yo.|goscina-dane.js
+N051|ladron|¿Entras de noche en casa de un ladrón? Tienes valor.|goscina-dane.js
+N052|ladron|La verdad. Casi nadie me la trae a casa.|goscina-dane.js
+N053|ladron|Abierta, sí. Así nadie dirá que escondo algo.|goscina-dane.js
+N054|ladron|¿Rosa? Rosa llama siempre dos veces.|goscina-dane.js
+N055|ladron|¿Una cuchara? Qué mala excusa. Te enseñaré una mejor.|goscina-dane.js
+N056|ladron|La puerta está donde la dejaste.|goscina-dane.js
+N057|ladron|He oído un paso. Falta el segundo.|goscina-dane.js
+N058|ladron|Nada. Es la cuerda, que se aburre.|goscina-dane.js
+N059|ladron|Me acuesto. Que vigile el reloj.|goscina-dane.js
