@@ -1,6 +1,6 @@
-PRACUJĘ, ostatni znak 12:08 UTC, następny krok: niebo (faktura), potem Zorro i La Campana.
+PRACUJĘ, ostatni znak 12:18 UTC, następny krok: wieża La Campana i Zorro.
 
-Do scalenia: `885ed838` (zawiera wszystko z `ab994e75` i `84d4fdbc` z main, a do tego: owady chodzą i mają nazwy: `robaczki.js`; do mieszkańców mówi się bez klikania: `uszy.js`, `sluch.js`; bez napisów, kto ma siekierę, można o to zapytać: `pytania.js`, `tematy.js`; wizjer aparatu bez kropek; wołanie o pomoc, fałszywy alarm i lina: `wolanie.js`, `chodzenie.js`: `brzeg`; głosy na żywo według O-B2: `glos-zywy.js`. `narzedzia/start.cjs` bez błędów. Nie sprawdzono: prawdziwe mikrofony i telefony, nowe rzeczy we dwoje)
+Do scalenia: `3499cedd` (zawiera wszystko z `ab994e75` i `84d4fdbc` z main, a do tego: owady chodzą i mają nazwy: `robaczki.js`; do mieszkańców mówi się bez klikania: `uszy.js`, `sluch.js`; bez napisów, kto ma siekierę, można o to zapytać: `pytania.js`, `tematy.js`; wizjer aparatu bez kropek; wołanie o pomoc, fałszywy alarm i lina: `wolanie.js`, `chodzenie.js`: `brzeg`; głosy na żywo według O-B2: `glos-zywy.js`; niebo przypięte do kuli: `pedzel.js`. `narzedzia/start.cjs` bez błędów. Nie sprawdzono: prawdziwe mikrofony i telefony, nowe rzeczy we dwoje)
 
 # Sesja B – stan pracy
 Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie sesje naraz”.
@@ -8,8 +8,8 @@ Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie s
 ## Teraz robię
 | Zadanie | Pliki | Miejsce na mapie | Stan |
 |---|---|---|---|
-| niebo: faktura przypięta do nieba, nie do ekranu | `malarstwo.js`, `pedzel.js` | – | robię |
-| Zorro chodzi do wygódki i gotuje na prymusie (wygódka i poranne mycie już są) | `torre.js`, `retrete.js` | dzwonnica (−13,5; −17,5) i trawa za nią | potem |
+| wieża La Campana: wejście po drabinie pod dzwon, lampa zapalana ręcznie | `torre.js`, nowy `campanario.js`, `gra.js` podłączenie | dzwonnica (−13,5; −17,5) | robię |
+| Zorro chodzi do wygódki i gotuje na prymusie (wygódka i poranne mycie już są) | `torre.js`, `retrete.js` | dzwonnica (−13,5; −17,5) i trawa za nią | robię |
 
 ## Zadania
 | Zadanie | Stan |
@@ -73,6 +73,7 @@ Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie s
 | mieszkańcy czasem rano kąpią się w jeziorze | czeka |
 | głazy narzutowe w dolinie rzeki | gotowe na tej gałęzi (`eratyki.js`) |
 | ptaki latają i śpiewają o swoich porach | czeka; `ptaki.js` jest Twój, patrz P-B2 |
+| niebo: pociągnięcia farby stoją w miejscu | gotowe na tej gałęzi (`pedzel.js`: `naNiebie`) |
 | owady chodzą (nogi, przystanki, skręty) i mają nazwy na zwykłym zdjęciu | gotowe na tej gałęzi (`robaczki.js`: `marsz`, `ozywNogi`; `gra.js`: `wKadrze`) |
 | daleki krajobraz bardzo uproszczony | najpierw podgląd do zgody OP, bez tego nic nie włączam |
 | młyn: widać mieloną mąkę | czeka; `molino.js` jest Twój, zmienię tylko mechanizm i dam znać |
