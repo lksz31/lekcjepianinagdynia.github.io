@@ -1,6 +1,6 @@
 /* Koty wsi: Canela z dwoma kociętami u Paca, Hollín u Luz, Harina przy młynie u Benita i dwa niczyje: bury w porcie i trójbarwna, która
    mieszka na murze cmentarza. Każdy ma swój dzień: miskę o stałej porze, drzemki, mycie, a w nocy myszy. Ludzie nauczyli się ich rozkładu,
-   nie odwrotnie. Koty liczy u siebie każda osoba, z godziny gry; głaskanie idzie przez gospodarza, żeby widzieli je wszyscy. */
+   nie odwrotnie. Koty liczy u siebie każda osoba, z godziny gry; głaskanie i noszenie na rękach (en-brazos.js) idzie przez gospodarza, żeby widzieli je wszyscy. */
 import * as X from './silnik.js';
 import * as W from './swiat.js';
 import {DOMY} from './izby.js';
@@ -30,7 +30,7 @@ const DAJE=id=>({cicho:1,m:'miska_'+id,v:['dar de comer','karmić'],zd:ZD[id],k:
 const MYSZ=k=>siatka(d=>{const c=new THREE.Color(k),b=c.clone().lerp(new THREE.Color(0xf0e6da),.55),r=new THREE.Color(0xd9a090);d(kula(.021,.92,.86,1.5),(x,y)=>y>.014?c:b,macierz(0,.021,-.004));d(kula(.0135,.9,.9,1.45),(x,y)=>y>.022?c:b,macierz(0,.026,.031));d(kula(.003,1,1,1,6),r,macierz(0,.025,.0505));for(const e of [-1,1]){d(kula(.0085,1,1,.25,8),r,macierz(e*.0105,.040,.022,e*.5));d(kula(.0024,1,1,1,6),new THREE.Color(0x0c0a0a),macierz(e*.0095,.030,.038));for(const z of [-.018,.018])d(kula(.0045,.8,.6,1.6,6),r,macierz(e*.012,.003,z))}
   const o=new THREE.CatmullRomCurve3([V(0,.018,-.032),V(.006,.008,-.055),V(-.006,.005,-.080),V(.004,.004,-.104)]);d(new THREE.TubeGeometry(o,10,.0019,5),r)});
 
-export function stworzGatos({ja,S,P,npc,zapisz,zrob,rozeslij,poznaj,mow,doSiebie,DZ,ludzie,gosc,cicho=()=>false}){
+export function stworzGatos({ja,S,P,npc,pogladz:glaszcz_,zapisz,poznaj,mow,doSiebie,DZ,ludzie,gosc,cicho=()=>false}){
   let K=null,MY=null,M=null,T=0,tw=0;const MISY={},dajeZ={};
   const lok=(id,x,d)=>{const D=DOMY[id],p=D.na(x,D.f+d,0),q=D.na(x,D.f+d+1,0);return{x:p.x,z:p.z,k:atan2(q.x-p.x,q.z-p.z)}},grunt=(x,z,y)=>W.grunt(x,z,y===undefined?1e9:y+.7);
   /* ---------- miejsca ---------- */
@@ -108,7 +108,10 @@ export function stworzGatos({ja,S,P,npc,zapisz,zrob,rozeslij,poznaj,mow,doSiebie
       if(o&&!q.nies&&!ufa(q,o)){const v0=q.onr===o.nr?hypot(o.x-q.ox,o.z-q.oz)/dt:0,vo=v0>15?0:v0;q.onr=o.nr;q.ox=o.x;q.oz=o.z;q.sp=d<6.5&&vo<.25?(q.sp||0)+dt:d<6.5&&vo<1.2?(q.sp||0):0;if(q.od?.t!=='ucieka'&&(d<4.2&&vo>2.6||d<1.75&&q.od?.t!=='idzieDo'&&(q.sp||0)<4))ucieka(q,o);
         else if(q.sp>5.5&&!q.od&&!q.wsk&&p.p!=='czai'){const a=atan2(q.x-o.x,q.z-o.z);droga(q,{x:o.x+sin(a)*.75,z:o.z+cos(a)*.75});q.od={t:'idzieDo',do:T+26};q.m=null}}
       if(od&&T>od.do&&!q.wsk){q.od=null;q.m=null;q.sp=0}
-      if(q.nies){q.kr=[];co=null}
+      if(q.nies){/* na rękach (en-brazos.js) */const m=q.nies;q.x=m.x;q.y=m.y;q.z=m.z;q.k=m.k;q.kr=[];q.v=0;q.wsk=0;q.na=null;q.od=null;co='rece';if(q.cisza<0&&m.t>.8){glos(q,'pur',.8);q.cisza=5.2}}
+      else if(q.dm){/* postawiony w domu: siedzi, dopóki ktoś jest blisko, a potem sam wraca do siebie */const f=floor(T/8+q.i);co=h1(f)<.35?'myje':h1(f)<.6?'lezy':'siedzi';if(q.wol){co='siedzi'}if((!o||d>9)&&hypot(p.m.x-pk.x,p.m.z-pk.z)>12){q.dm=0;q.nowy=1}}
+      else if(q.od?.t==='czeka'){q.v=mix(q.v,0,lag(9,dt));if(o)q.k+=kat(atan2(o.x-q.x,o.z-q.z)-q.k)*lag(3,dt);co='stoi'}
+      else if(q.od?.t==='post'){/* postawiony na ziemi: przeciąga się, doprowadza do porządku i rusza w swoją stronę */q.v=0;co=T-q.od.od<1.9?'ciagnie':'myje'}
       else if(q.od){if(q.od.t==='glask'){idz(q,0,0);q.v=0;q.k+=kat(q.od.k-q.k)*lag(4,dt);co=q.od.poza}else{const st=idz(q,dt,q.od.t==='ucieka'?3.3:.6);if(st){if(q.od.t==='idzieDo'){q.k+=kat(atan2(o.x-q.x,o.z-q.z)-q.k)*lag(4,dt);co=d<1.15?(floor(T/3+q.i)%2?'mizia':'siedzi'):'siedzi';if(d>2.6)q.od.do=min(q.od.do,T+1)}else{co='siedzi';q.k+=kat(atan2(o.x-q.x,o.z-q.z)-q.k)*lag(3,dt)}}}}
       else if(p.p==='zabawa'){q.m='zabawa';co=zabawa(q,dt,p.m)}
       else{q.zb=null;if(q.m!==p.m.n){if(q.low&&q.low.st!=='niesie'&&q.low.st!=='je')q.low=null;if(!q.low){q.m=p.m.n;droga(q,p.m);q.przyszedl=0}}
@@ -117,33 +120,42 @@ export function stworzGatos({ja,S,P,npc,zapisz,zrob,rozeslij,poznaj,mow,doSiebie
             if(p.p==='je'){const b=MISY[p.misa];if(b.l>(p.misa==='misa_p'&&q.id!=='tres'?.15:.03)){co='je';q.je=p.misa}else{co=b.cz||h1(f)<.7?'siedzi':'myje';/* czeka i przypomina o sobie */if(dk<14&&q.cisza<0&&!q.przyjadl){glos(q,'miau',.9);q.cisza=5+L()*7}}if(b.l>.03)q.przyjadl=1}else q.przyjadl=0}}}
       rys(q,co,dt,h,dk,o,d,N)}
     myszy(dt,h)}
-  const PZ={skrada:{...POZY.czai},celuje:{...POZY.czai}};
-  function rys(q,co,dt,h,dk,o,d,N){const g=q.kot.g;g.visible=dk<(q.mlody?38:60)&&!q.nies;if(!g.visible){q.poza=co||'stoi';return}let c;
-    if(q.nies)return;
+  const W0=.02;/* na rękach brzuch leży na dłoniach */
+  function rys(q,co,dt,h,dk,o,d,N){const g=q.kot.g;g.visible=dk<(q.mlody?38:60)&&!q.nies?.chowa;if(!g.visible){q.poza=co||'stoi';return}let c;
     if(q.wsk)c=POZY.skok;else if(q.v>.06&&co!=='skrada'){c=chod(q.kot,q.v,dt,q.low?.st==='niesie'?{n:-.30,g:.05}:undefined)}
     else if(co==='skrada'){const f=chod(q.kot,max(.05,q.v),dt);c={...POZY.czai,L:POZY.czai.L.map((l,j)=>l.map((v,i)=>v*.6+f.L[j][i]*.8))}}
-    else if(co==='celuje'){c={...POZY.czai,ry:.10*sin(T*13),hy:.50}}else c={...(POZY[co]||POZY.siedzi)};
+    else if(co==='rece'){c={...POZY.rece};if(q.gp>T){c.oko=.05;c.g=(c.g||0)-.18;c.gz=.22}else if((T/5+q.i)%1<.45){c.gy=.50;c.ny=.50;c.oko=.9}}else if(co==='celuje'){c={...POZY.czai,ry:.10*sin(T*13),hy:.50}}else c={...(POZY[co]||POZY.siedzi)};
     q.poza=q.wsk?'skok':q.v>.06?'idzie':co||'stoi';
     /* głowa: do człowieka, do myszy, do matki; oczy mrugają, w nocy źrenice są szerokie */
     if(q.v<.06&&!q.wsk&&(co==='siedzi'||co==='stoi'||co==='chleb')){const m=q.low&&MY.find(m=>m.kot===q.id&&m.st!=='nora'),c0=m||(o&&d<7&&(h1(floor(T/4)+q.i)<.75)?o:null);let a=0;if(c0)a=kl(kat(atan2(c0.x-q.x,c0.z-q.z)-q.k),-1.25,1.25);else a=(h1(floor(T/3.3)+q.i*3)-.5)*1.5;q.pat=mix(q.pat,a,lag(4,dt));c.ny=(c.ny||0)+q.pat*.45;c.gy=(c.gy||0)+q.pat*.45;if(c0&&d<2.5&&!m)c.g=(c.g||0)-.34*gl(2.5,.8,d)}
     if(co==='je'){c.n=(c.n||0)+.03*sin(T*7+q.i);c.zu=.10+.10*sin(T*11+q.i);if(q.low)c.g+=.1}if(co==='myje'){const s=sin(T*5.2+q.i);c.L=c.L.map((l,j)=>j?l:[l[0],l[1]+.012*s,l[2]+.012*s,l[3]]);c.g=(c.g||0)+.10*s}if(co==='lapa'){const s=sin(T*6+q.i);c.L=c.L.map((l,j)=>j?l:[l[0],l[1]+.02*s,l[2]+.025*s,l[3]])}
     if(T%5.3<.14||(T+q.i*1.7)%7.1<.12)c.oko=.06;c.zre=min(.92,(c.zre??.45)+(N?.40:0));const p=q.kot.dojdz(c,dt,q.wsk?16:q.v>.06?14:co==='je'?4:5);
-    const bx=sin(q.k)*.14,bz=cos(q.k)*.14,sk=q.na||q.wsk?0:q.nach=mix(q.nach||0,atan2(grunt(q.x-bx,q.z-bz,q.y)-grunt(q.x+bx,q.z+bz,q.y),.28),lag(7,dt));g.position.set(q.x,q.y,q.z);g.rotation.set(kl(sk,-.5,.5),q.k,0,'YXZ');q.kot.ustaw(p,T,dt,{v:q.v})}
+    const bx=sin(q.k)*.14,bz=cos(q.k)*.14,sk=q.na||q.wsk||q.nies?0:q.nach=mix(q.nach||0,atan2(grunt(q.x-bx,q.z-bz,q.y)-grunt(q.x+bx,q.z+bz,q.y),.28),lag(7,dt));g.position.set(q.x,q.y-(q.nies?W0*g.scale.x:0),q.z);g.rotation.set(kl(sk,-.5,.5),q.k,0,'YXZ');q.kot.ustaw(p,T,dt,{v:q.v})}
   /* ---------- głaskanie ---------- */
   const IM={canela:['Canela','ruda kotka Paca'],miga:['Miga','kociak'],anis:['Anís','kociak'],hollin:['Hollín','czarny kot Luz'],harina:['Harina','kotka z młyna'],bura:['',''],tres:['','']};
   const PG={canela:['Canela levanta la cola como un signo de interrogación.','Canela podnosi ogon jak znak zapytania.'],miga:['Miga cabe en una mano y ya quiere la otra.','Miga mieści się w jednej dłoni i już chce drugą.'],anis:['Anís muerde sin ganas. Es su manera de saludar.','Anís gryzie bez przekonania. Tak się wita.'],hollin:['Hollín cierra los ojos. De él ya no queda nada.','Hollín zamyka oczy. I już wcale go nie widać.'],harina:['Te deja la mano blanca.','Zostawia Ci białą rękę.'],bura:['No es de nadie. Hoy, un poco tuyo.','Jest niczyj. Dziś trochę Twój.'],tres:['Tres colores y ninguna prisa.','Trzy kolory i ani trochę pośpiechu.']};
   const WIDZE={spi:['dormir','spać'],myje:['lamerse','lizać się, myć się (o kocie)'],je:['comer','jeść'],czai:['acechar','czaić się'],lezy:['tomar el sol','opalać się, wygrzewać się'],ciagnie:['estirarse','przeciągać się'],skrada:['acechar','czaić się'],celuje:['acechar','czaić się'],mizia:['ronronear','mruczeć (o kocie)'],siad_mizia:['ronronear','mruczeć (o kocie)'],idzie:['andar','iść, chodzić'],skok:['saltar','skakać']};
   const zw=q=>q.mlody?['el gatito','kotek']:q.on?['el gato','kot']:['la gata','kotka'];
-  function glaszcz(q,o){if(!q||q.nies)return;const k=atan2(o.x-q.x,o.z-q.z),lez=q.poza==='spi'||q.poza==='chleb'||q.poza==='lezy'||q.na;q.kr=q.wsk?q.kr:[];if(q.wsk)return;q.od={t:'glask',do:T+5.4,k:lez?q.k:k+(q.i%2?1:-1)*1.1,poza:lez?(q.poza==='spi'?'spi':'chleb'):q.i%2||q.poza==='siedzi'?'siad_mizia':'mizia'};q.low=null;q.m=null;glos(q,'pur',1);if(!lez&&L()<.6)glos(q,'mrr',.7)}
+  function glaszcz(q,o){if(!q)return;if(q.nies){q.gp=T+3;glos(q,'pur',1);q.cisza=5;return}if(q.dm)return glos(q,'pur',1);const k=atan2(o.x-q.x,o.z-q.z),lez=q.poza==='spi'||q.poza==='chleb'||q.poza==='lezy'||q.na;q.kr=q.wsk?q.kr:[];if(q.wsk)return;q.od={t:'glask',do:T+5.4,k:lez?q.k:k+(q.i%2?1:-1)*1.1,poza:lez?(q.poza==='spi'?'spi':'chleb'):q.i%2||q.poza==='siedzi'?'siad_mizia':'mizia'};q.low=null;q.m=null;glos(q,'pur',1);if(!lez&&L()<.6)glos(q,'mrr',.7)}
+  /* głaskanie z bliska i noszenie na rękach: en-brazos.js */
+  const NR={canela:['Canela pesa más de lo que parece.','Canela waży więcej, niż się wydaje.'],miga:['Miga se me duerme en brazos.','Miga zasypia mi na rękach.'],anis:['Anís quiere subir más: hasta el hombro.','Anís chce wyżej, aż na ramię.'],hollin:['Hollín está caliente como una piedra al sol.','Hollín jest ciepły jak kamień w słońcu.'],harina:['Harina me deja las mangas blancas.','Harina zostawia mi białe rękawy.'],bura:['No es de nadie, pero se deja llevar.','Jest niczyj, ale daje się nieść.'],tres:['La llevo en brazos. Quién lleva a quién, no está claro.','Niosę ją na rękach. Kto kogo niesie, nie wiadomo.']};
+  const MW={paco:{canela:['Canela se deja llevar si el paseo es corto. Después avisa con las uñas.','Canela daje się nieść, jeśli spacer jest krótki. Potem ostrzega pazurami.'],miga:['Si lo sueltas lejos, vuelve solo. Pero llega con hambre.','Jeśli puścisz go daleko, sam wróci. Ale głodny.']},luz:{hollin:['Hollín no deja que lo coja nadie. Le has caído bien.','Hollín nikomu nie daje się brać na ręce. Widać Cię polubił.']},benito:{harina:['Ahora tú también pareces del molino.','Teraz Ty też wyglądasz jak ktoś z młyna.']},mar:{bura:['¿En brazos? A mí me bufa.','Na rękach? Na mnie prycha.']},ines:{tres:['Yo la llamo Retal, por los colores. A ella le da igual.','Ja mówię na nią Retal, czyli skrawek, od tych kolorów. Jej wszystko jedno.']}};MW.paco.anis=MW.paco.miga;
+  const nosz={jest:i=>!!K?.[i],poz:i=>K[i],styl:i=>K[i].mlody?'m':'g',grz:i=>{const q=K[i];return(q.poza==='spi'||q.poza==='lezy'?.15:q.poza==='chleb'?.17:.27)*(q.mlody?.55:1.05)},imie:i=>[...zw(K[i]),!(K[i].mlody||K[i].on)],
+    nies(i,m){const q=K[i];if(!q.nies){const y=MY.find(y=>y.kot===q.id&&y.st==='trzymana');if(y)y.st='ucieka';q.low=null;q.dm=0;q.cisza=1}q.nies=m},
+    pusc(i,p){const q=K[i],c=plan(q,hO??12).m,b=c.baza||c;q.nies=null;q.x=p.x;q.y=p.y;q.z=p.z;q.k=p.k;q.na=null;q.low=null;q.kr=[];q.m=null;q.sp=0;q.zb=null;if(p.dm||!trasa(q.x,q.z,b.x,b.z)){q.dm=1;q.od=null}else q.od=p.u?null:{t:'post',od:T,do:T+6}},
+    /* niczyj kot daje się podnieść dopiero, gdy ufa, i nie na długo: im lepiej się znacie, tym dłużej */
+    niechce:i=>{const q=K[i];return q.wsk?()=>{}:ufa(q)?null:()=>poznaj('fiarse','ufać, zaufać',['Todavía no se fía de mí.','Jeszcze mi nie ufa.'],true)},ucieka:(i,t)=>K[i].dziki&&t>18+12*(G().z[K[i].id]||1),
+    czekaj(i){const q=K[i];if(!ufa(q)||q.wsk||q.na||q.low||q.od?.t==='ucieka')return;if(q.v>.05||q.od?.t==='czeka'){q.kr=[];q.m=null;q.od={t:'czeka',do:T+4}}},
+    glask:(i,od)=>{(K[i].zna??={})[od]=1;glaszcz(K[i],ludzie().find(o=>o.nr===od)||ja)},zdanie:i=>NR[K[i].id],mowi:(i,id)=>MW[id]?.[K[i].id],
+    poglaskane(i){const q=K[i],g=G();g.v[q.id]=1;g.z[q.id]=max(1,min(5,(g.z[q.id]||0)+(g.d[q.id]===S().dz?0:1)));g.d[q.id]=S().dz;zapisz();poznaj(q.i%2?'ronronear':'acariciar',q.i%2?'mruczeć (o kocie)':'głaskać',PG[q.id],true)}};
   return{tyk,DAJE:dajeZ,
     plan(id,C){if(!M||C.lluvia)return null;for(const [k,h,n,ile=ILE] of KARMI)if(k===id&&C.h>=h&&C.h<h+ile){const s=MISY[n].os;return{x:s.x,z:s.z,k:s.k,pilne:1,zaj:dajeZ[id],wej:[{x:s.x,z:s.z}]}}return null},
-    regula(kto,d){const q=KOTY[d.i|0];if(q)rozeslij({i:d.i|0,od:kto})},
-    wiesc(d){if(!K)return;const q=K[d.i],o=ludzie().find(o=>o.nr===d.od)||ja;(q.zna??={})[d.od]=1;glaszcz(q,o)},
-    oferty(daje,patrzy,of){if(!K)return;for(const q of K){if(q.nies||!q.kot.g.visible)continue;const hh=q.mlody?.10:.20,d=hypot(q.x-ja.x,q.z-ja.z);if(d>4.5)continue;const s=patrzy(q.x,q.y+hh,q.z,ufa(q)?2.5:4.4,.30,[.14,.16,q.mlody?.16:.24]);patrzy.p=[q.x,q.y+hh+(dotyk?.70:.42),q.z];const [es,pl]=zw(q);
-        if(!ufa(q)&&q.od?.t!=='idzieDo'){daje(s,()=>of(es,pl,'Quédate quieto y espera',()=>{G().v[q.id]=1;zapisz();poznaj('callejero','bezpański, uliczny',q.on?['Es un gato callejero. Si no te mueves, a lo mejor viene.','To kot bezpański. Jeśli się nie poruszysz, może podejdzie.']:['Es una gata callejera. Si no te mueves, a lo mejor viene.','To kotka bezpańska. Jeśli się nie poruszysz, może podejdzie.'],true)}));continue}
-        if(d<2.4&&q.od?.t!=='glask')daje(s*1.02,()=>of(es,pl,q.mlody||q.on?'Acarícialo':'Acaríciala',()=>{const g=G();g.v[q.id]=1;g.z[q.id]=min(5,(g.z[q.id]||0)+(g.d[q.id]===S().dz?0:1));g.z[q.id]=max(1,g.z[q.id]);g.d[q.id]=S().dz;zapisz();zrob('gat',{i:q.i});poznaj(q.i%2?'ronronear':'acariciar',q.i%2?'mruczeć (o kocie)':'głaskać',PG[q.id],true)}))}},
+    oferty(daje,patrzy,of,wn){if(!K)return;for(const q of K){if(q.nies||wn&&!q.dm||abs(q.y-ja.y)>1.7||!q.kot.g.visible)continue;const hh=q.mlody?.10:.20,d=hypot(q.x-ja.x,q.z-ja.z);if(d>4.5)continue;const s=patrzy(q.x,q.y+hh,q.z,ufa(q)?2.5:4.4,.30,[.14,.16,q.mlody?.16:.24]);patrzy.p=[q.x,q.y+hh+(dotyk?.70:.42),q.z];const [es,pl]=zw(q);
+        if(!ufa(q)&&q.od?.t!=='idzieDo'){daje(s,()=>Object.assign(of(es,pl,'Quédate quieto y espera',()=>{G().v[q.id]=1;zapisz();poznaj('callejero','bezpański, uliczny',q.on?['Es un gato callejero. Si no te mueves, a lo mejor viene.','To kot bezpański. Jeśli się nie poruszysz, może podejdzie.']:['Es una gata callejera. Si no te mueves, a lo mejor viene.','To kotka bezpańska. Jeśli się nie poruszysz, może podejdzie.'],true)}),{brz:'g'+q.i}));continue}
+        daje(s*1.02,()=>Object.assign(of(es,pl,q.mlody||q.on?'Acarícialo':'Acaríciala',()=>glaszcz_('g'+q.i)),{brz:'g'+q.i}))}},
+    nosz,
     opcje(id){const g=P.gat;if(!g)return[];const l=OPC[id];if(!l)return[];const [k,es,pl,a,b]=l;if(!k.some(i=>g.v[i])||g.o[id])return[];return[{es,pl,f:()=>{g.o[id]=1;zapisz();mow(id,a,b)}}]},
-    cele(){if(!K)return[];const l=[];for(const q of K){const g=q.kot.g,d=hypot(q.x-ja.x,q.z-ja.z);if(!g.visible||q.nies||d>20)continue;const s=g.scale.x,P3=(x,y,z)=>V(q.x+(x*cos(q.k)+z*sin(q.k))*s,q.y+y*s,q.z+(z*cos(q.k)-x*sin(q.k))*s),[es,pl]=zw(q);const glo=q.kot.k[4].getWorldPosition(V()),og=q.kot.k[22].getWorldPosition(V());l.push({es,pl,p:P3(0,q.poza==='spi'||q.poza==='lezy'?.09:.18,0),r:.17*s,dal:20,zyje:1});if(d<7){l.push({es:'los bigotes',pl:'wąsy (kota)',p:glo.clone().add(V(sin(q.k)*.05,-.01,cos(q.k)*.05)),r:.04,dal:5,zyje:1,drobne:1});l.push({es:'la cola',pl:'ogon',p:og,r:.05,dal:7,zyje:1,drobne:1})}
+    cele(){if(!K)return[];const l=[];for(const q of K){const g=q.kot.g,d=hypot(q.x-ja.x,q.z-ja.z);if(!g.visible||d>20)continue;const s=g.scale.x,P3=(x,y,z)=>V(q.x+(x*cos(q.k)+z*sin(q.k))*s,q.y+y*s,q.z+(z*cos(q.k)-x*sin(q.k))*s),[es,pl]=zw(q);const glo=q.kot.k[4].getWorldPosition(V()),og=q.kot.k[22].getWorldPosition(V());l.push({es,pl,p:P3(0,q.poza==='spi'||q.poza==='lezy'?.09:.18,0),r:.17*s,dal:20,zyje:1});if(d<7){l.push({es:'los bigotes',pl:'wąsy (kota)',p:glo.clone().add(V(sin(q.k)*.05,-.01,cos(q.k)*.05)),r:.04,dal:5,zyje:1,drobne:1});l.push({es:'la cola',pl:'ogon',p:og,r:.05,dal:7,zyje:1,drobne:1})}
         const c=WIDZE[q.poza];if(c&&d<13)l.push({es:c[0],pl:c[1],zd:[`${IM[q.id][0]||(q.on?'El gato':'La gata')} ${GER[q.poza]||'está aquí'}.`,`${IM[q.id][0]||(q.on?'Kot':'Kotka')} ${GERP[q.poza]||'tu jest'}.`],p:P3(0,.16,.08),r:.13,zyje:1,czyn:1})}
       for(const m of MY)if(m.g.visible)l.push(m.szczur?{es:'la rata',pl:'szczur',p:V(m.x,m.y+.05,m.z),r:.08,dal:12,zyje:1}:{es:'el ratón',pl:'mysz',p:V(m.x,m.y+.03,m.z),r:.05,dal:10,zyje:1});
       for(const n in MISY)if(hypot(MISY[n].x-ja.x,MISY[n].z-ja.z)<8&&n!=='misa_r')l.push({es:'el cuenco',pl:'miseczka',p:V(MISY[n].x,MISY[n].y+.03,MISY[n].z),r:.09,dal:8});return l},

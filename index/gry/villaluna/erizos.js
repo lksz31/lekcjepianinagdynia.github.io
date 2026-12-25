@@ -2,7 +2,7 @@
    Drogę liczy się z godziny, więc wszyscy widzą to samo. Kto podbiegnie, zobaczy tylko kolczastą kulkę; kto stoi spokojnie, doczeka się, aż jeż się rozwinie i pójdzie dalej. */
 import {THREE,V,kl,mix,gl,rng,w,macierz,daj,grupa,walec,scena,przeszkody,WYDEPTANE,dotyk} from './silnik.js';
 import {GODZ} from './czas.js';
-import {ziemia,CIOCIA} from './swiat.js';
+import {ziemia,grunt,CIOCIA} from './swiat.js';import {trasa} from './chodzenie.js';
 const {sin,cos,PI,atan2,hypot,min,max,abs,floor,sqrt}=Math;
 const OD=22,DO=5.6,NOC=(DO+24-OD)*GODZ;
 const dc=(x,z)=>{const c=cos(CIOCIA.ry),s=sin(CIOCIA.ry);return[CIOCIA.x+x*c+z*s,CIOCIA.z-x*s+z*c]};
@@ -57,30 +57,34 @@ function przygotuj(R,nr){const P=[R.gn,...R.l],c=new THREE.CatmullRomCurve3(P.ma
 function gdzie(q,t,dz){const W=q.dr;t-=W.od;if(t<=0||t>=W.T*W.ile)return null;const n=floor(t/W.T),u=t-n*W.T,e=W.pl.find(p=>u<p.do)||W.pl.at(-1);return{d:e.a===e.b?e.a:mix(e.a,e.b,(u-e.t)/(e.do-e.t)),co:e.i?CO[floor(h3(dz+n,e.i,q.nr)*CO.length)]:'anda',u:e.i?(u-e.t)/(e.do-e.t):0}}
 const pun=(q,d)=>{const p=q.dr.c.getPointAt(kl(d/q.dr.D,0,1));return[p.x,p.z]};
 function buduj(){L=[];RODY.forEach((R,nr)=>{const gn=gniazdo(R.gn,nr,R.l[0]),dr=przygotuj(R,nr);for(let i=0;i<=(R.mlode||0);i++){const q={nr,i,R,dr,gn,...jez(i?.62-.04*(i%2):1.18),x:0,z:0,y:0,k:0,krok:0,u:0,cel:0,op:0,spok:0,nowe:1,poza:'',f:h3(nr,i,9)*6.28,nast:0};L.push(q);
-    przeszkody.push({zywy:1,get x(){return q.x},get z(){return q.z},get y(){return q.y},get r(){return q.g.visible?.10*q.s:0}})}})}
+    przeszkody.push({zywy:1,get x(){return q.x},get z(){return q.z},get y(){return q.y},get r(){return q.g.visible&&!q.nie?.10*q.s:0}})}})}
 
+/* gdzie jest jeż, który zszedł ze swojej ścieżki: na rękach, w domu, w który go wniesiono, albo w drodze do miejsca, gdzie ścieżka na niego czeka */
+function pozaDroga(q,dt,X,Z,K,lu){if(q.nie)return[q.nie.x,q.nie.z,q.nie.k];const naj=lu.reduce((a,o)=>min(a,hypot(o.x-q.x,o.z-q.z)),99);
+  if(q.dm){if(naj>9){q.dm=0;q.nowe=1}return[q.x,q.z,q.k]}if(!q.wr)return[q.x,q.z,q.k];if(naj>34){q.wr=null;q.nowe=1;return[X,Z,K]}if(q.u>.05||q.gp>TERAZ)return[q.x,q.z,q.k];
+  const w=q.wr;if(!w.k){const t=trasa(q.x,q.z,X,Z);if(!t){q.dm=1;q.wr=null;return[q.x,q.z,q.k]}w.k=[...t.map(p=>[p.x,p.z]),[X,Z]]}const p=w.k[0]||[X,Z],dx=p[0]-q.x,dz=p[1]-q.z,d=hypot(dx,dz);if(d<.04){if(w.k.length)w.k.shift();else q.wr=null;return[q.x,q.z,q.k]}const s=min(d,.42*dt);return[q.x+dx/d*s,q.z+dz/d*s,atan2(dx,dz)]}
 export function tykJezy(dt,{h,dz,ludzie,mieszkancy=[],czas,widac=true}){
-  if(!L)buduj();const t=((h-OD+24)%24)*GODZ;
+  if(!L)buduj();TERAZ=czas;const t=((h-OD+24)%24)*GODZ;
   /* jak szybko kto się rusza: przed biegiem jeż się chowa, przed stojącym nie */
   const lu=[...ludzie,...mieszkancy].map((o,i)=>{const kl_=o.id||'g'+i,b=LU.get(kl_)||{x:o.x,z:o.z,v:0};const v=min(9,hypot(o.x-b.x,o.z-b.z)/max(dt,.001));b.v+=(v-b.v)*(1-Math.exp(-dt*5));b.x=o.x;b.z=o.z;LU.set(kl_,b);return{x:o.x,y:o.y,z:o.z,v:b.v}});
   for(const q of L)if(!q.i)q.gn.g.visible=widac&&ludzie.some(o=>hypot(o.x-q.gn.p.x,o.z-q.gn.p.z)<48);
   for(const q of L){const m=L[L.indexOf(q)-q.i],lag=q.i*.27+(q.i?.10:0);
     if(!widac){q.g.visible=false;q.nowe=1;continue}
     // młode idą po śladzie matki
-    const G=gdzie(q,t-(q.i?m.op:q.op),dz);if(!G){q.g.visible=false;q.nowe=1;q.op=0;q.u=q.cel=0;continue}
-    const d=max(0,G.d-lag*(G.co==='anda'?1:.8)),[x,z]=pun(q,d),bok=q.i?sin(d*2.1+q.f)*.05:sin(d*1.3+q.f)*.10,[x2,z2]=pun(q,d+.12),K=atan2(x2-x,z2-z);let X=x+cos(K)*bok,Z=z-sin(K)*bok;const wGn=d<.15||d>q.dr.D-.15;
-    if(q.nowe||hypot(X-q.x,Z-q.z)>1.5){q.nowe=0;q.x=X;q.z=Z;q.k=K}
-    let v=hypot(X-q.x,Z-q.z)/max(dt,.001);q.x=X;q.z=Z;q.y=ziemia(X,Z);const idzie=G.co==='anda'&&v>.03;v=min(v,1.2);
-    q.k+=atan2(sin(K-q.k),cos(K-q.k))*(1-Math.exp(-dt*4));q.krok+=v*dt*46/q.s;
+    let G=gdzie(q,t-(q.i?m.op:q.op),dz);const wol=q.nie||q.dm||q.wr||q.gp>czas;/* na rękach, postawiony gdzieś i w drodze powrotnej: jego ścieżka czeka */if(wol&&!q.i)q.op+=dt;if(!G&&wol)G={d:0,co:'huele'};if(!G){q.g.visible=false;q.nowe=1;q.op=0;q.u=q.cel=0;continue}
+    const d=max(0,G.d-lag*(G.co==='anda'?1:.8)),[x,z]=pun(q,d),bok=q.i?sin(d*2.1+q.f)*.05:sin(d*1.3+q.f)*.10,[x2,z2]=pun(q,d+.12),K=atan2(x2-x,z2-z);let X=x+cos(K)*bok,Z=z-sin(K)*bok,kc=K;const wGn=!wol&&(d<.15||d>q.dr.D-.15);if(wol)[X,Z,kc]=pozaDroga(q,dt,X,Z,K,ludzie);
+    if(!wol&&(q.nowe||hypot(X-q.x,Z-q.z)>1.5)){q.nowe=0;q.x=X;q.z=Z;q.k=K}
+    let v=hypot(X-q.x,Z-q.z)/max(dt,.001);q.x=X;q.z=Z;q.y=q.nie?q.nie.y-.075*q.s:q.dm?q.y:ziemia(X,Z);const idzie=(G.co==='anda'||q.wr)&&!q.nie&&v>.03;v=min(v,1.2);
+    q.k+=atan2(sin(kc-q.k),cos(kc-q.k))*(1-Math.exp(-dt*(q.nie?30:4)));q.krok+=v*dt*46/q.s;
     // strach
     let bl=0,nied=0,naj=99;for(const o of lu){const e=hypot(o.x-X,o.z-Z);if(abs(o.y-q.y)>2)continue;naj=min(naj,e);if(e<.55+min(2.1,o.v*.62)&&o.v>.25)bl=1;if(e<1.5+min(2.4,o.v*.7)&&o.v>.25)nied=1}
-    if(bl&&!q.cel){q.cel=1;q.spok=0;if(naj<7)szmer('fuka',naj)}if(q.cel){q.spok=nied?0:q.spok+dt;if(q.spok>4.2+q.f*.35)q.cel=0}
+    if(q.nie){bl=nied=0;q.spok=0;q.cel=q.nie.t<6&&!(q.gp>czas)?1:0}else if(q.gp>czas)bl=nied=0;if(bl&&!q.cel){q.cel=1;q.spok=0;if(naj<7)szmer('fuka',naj)}if(q.cel&&!q.nie){q.spok=nied?0:q.spok+dt;if(q.spok>4.2+q.f*.35)q.cel=0}
     if(q.i&&m.cel&&!q.cel&&m.u>.3){q.cel=1;q.spok=0}if(!q.i&&L.some(o=>o.nr===q.nr&&o.i&&o.cel)&&!q.cel&&nied)q.cel=1;
     q.u+=(q.cel-q.u)*(1-Math.exp(-dt*(q.cel?7:1.6)));if(q.cel&&q.u>.995)q.u=1;if(!q.cel&&q.u<.004)q.u=0;
-    if(!q.i){const stoi=q.u>.02||nied||L.some(o=>o.nr===q.nr&&o.i&&o.u>.05);if(stoi)q.op+=dt;else if(q.op>0)q.op=max(0,q.op-dt*.35)}
-    q.nied=(q.nied||0)+((nied&&!q.cel?1:0)-(q.nied||0))*(1-Math.exp(-dt*6));q.poza=q.u>.5?'bola':nied?'escucha':G.co;
+    if(!q.i&&!wol){const stoi=q.u>.02||nied||L.some(o=>o.nr===q.nr&&o.i&&o.u>.05);if(stoi)q.op+=dt;else if(q.op>0)q.op=max(0,q.op-dt*.35)}
+    q.nied=(q.nied||0)+((nied&&!q.cel?1:0)-(q.nied||0))*(1-Math.exp(-dt*6));q.poza=q.u>.5?'bola':nied||q.nie||q.gp>czas?'escucha':q.wr?'anda':q.dm?'huele':G.co;
     // rysowanie
-    const g=q.g,s=q.s,u=q.u,e=u*u*(3-2*u),W=wGn?gl(0,.15,min(d,q.dr.D-d)):1;g.visible=naj<34&&W>.02;if(!g.visible)continue;const p1=ziemia(X+sin(q.k)*.10*s,Z+cos(q.k)*.10*s),p0=ziemia(X-sin(q.k)*.10*s,Z-cos(q.k)*.10*s),cz=czas+q.f;
+    const g=q.g,s=q.s,u=q.u,e=u*u*(3-2*u),W=wGn?gl(0,.15,min(d,q.dr.D-d)):1;g.visible=naj<34&&W>.02&&!q.nie?.chowa;if(!g.visible)continue;const plask=q.nie||q.dm,p1=plask?q.y:ziemia(X+sin(q.k)*.10*s,Z+cos(q.k)*.10*s),p0=plask?q.y:ziemia(X-sin(q.k)*.10*s,Z-cos(q.k)*.10*s),cz=czas+q.f;
     g.position.set(X,(p0+p1)/2+.002+(idzie?abs(sin(q.krok))*.004*s:0),Z);g.rotation.set(-atan2(p1-p0,.20*s)*(1-e),q.k,idzie?sin(q.krok)*.05:0,'YXZ');
     const cava=q.poza==='cava',huele=q.poza==='huele'||q.poza==='anda',come=q.poza==='come',rasca=q.poza==='rasca';
     q.tul.visible=u<.93;q.tul.scale.set(1+.10*e,(1+.32*e)*(1+sin(cz*2.4)*.012),1-.20*e);q.tul.position.y=-.004*e;q.tul.rotation.x=.12*q.nied;
@@ -96,6 +100,12 @@ export function celeJezy(p){const l=[];if(!L)return l;for(const q of L){const o=
     l.push(q.i?{es:'la cría',pl:'młode (zwierzęcia)',p:P(0,.07,0),r:.08,zyje:1,dal:12}:{es:'el erizo',pl:'jeż',p:P(0,.08,-.02),r:.13,zyje:1,dal:18});if(q.i)continue;l.push({es:'las púas',pl:'kolce',p:P(.03,.13,-.05),r:.05,zyje:1,drobne:1,dal:6});if(q.u<.4)l.push({es:'el hocico',pl:'pyszczek, ryjek',p:P(0,.055,.17),r:.04,zyje:1,drobne:1,dal:6});
     const c=CZYNY[q.poza];if(c&&o<12)l.push({es:c[0][0],pl:c[0][1],zd:c[1],p:P(0,.05,.10),r:.10,zyje:1,czyn:1})}return l}
 const WIE=[['Por la noche busca caracoles y escarabajos.','W nocy szuka ślimaków i chrząszczy.'],['Si te quedas quieto, sigue su camino.','Jeśli stoisz spokojnie, pójdzie dalej.'],['No hay que darle leche: le sienta mal.','Nie wolno dawać mu mleka, bo mu szkodzi.'],['Tiene unas cinco mil púas.','Ma około pięciu tysięcy kolców.']];let wie=0;
-export function ofertyJezy(daje,patrzy,of,poznaj){if(L)for(const q of L)if(q.g.visible&&!q.i){const s=patrzy(q.x,q.y+.08,q.z,2.8,.30,[.10,.14,.18]);patrzy.p=[q.x,q.y+(dotyk?.80:.50),q.z];daje(s,()=>q.u>.5?of('el erizo','jeż','Espera sin moverte',()=>poznaj('la bola','kulka, piłka',['El erizo se ha hecho una bola.','Jeż zwinął się w kulkę.'],true)):of('el erizo','jeż','Míralo',()=>poznaj('el erizo','jeż',WIE[wie++%WIE.length],true)))}}
+export function ofertyJezy(daje,patrzy,of,poznaj,pogladz,wn){if(L)for(const q of L)if(q.g.visible&&!q.i){if(q.nie||wn&&!q.dm)continue;const s=patrzy(q.x,q.y+.08,q.z,2.8,.30,[.10,.14,.18]);patrzy.p=[q.x,q.y+(dotyk?.80:.50),q.z];daje(s,()=>Object.assign(q.u>.5?of('el erizo','jeż','Espera sin moverte',()=>poznaj('la bola','kulka, piłka',['El erizo se ha hecho una bola.','Jeż zwinął się w kulkę.'],true)):of('el erizo','jeż','Acarícialo con cuidado',()=>pogladz('e'+L.indexOf(q))),{brz:'e'+L.indexOf(q)}))}}
+/* głaskanie i noszenie: en-brazos.js */
+let TERAZ=0;
+export const noszJeze=poznaj=>({jest:i=>!!L?.[i],poz:i=>L[i],bl:()=>1.15,grz:i=>.15*L[i].s,imie:()=>['el erizo','jeż'],nies(i,m){Object.assign(L[i],{nie:m,dm:0,wr:null,nowe:0});L[i].g.visible=true},
+  pusc(i,p){const q=L[i];Object.assign(q,{nie:null,x:p.x,y:p.y,z:p.z,k:p.k,dm:p.dm?1:0,wr:p.dm?null:{k:null},spok:0,cel:1,nowe:0})},glask(i){L[i].gp=TERAZ+4},
+  zdanie:()=>['Pincha un poco. Mejor con las dos manos.','Trochę kłuje. Lepiej obiema rękami.'],poglaskane(i){L[i].u>.5?poznaj('pinchar','kłuć',['Con cuidado: las púas pinchan.','Ostrożnie, kolce kłują.'],true):poznaj('el erizo','jeż',WIE[wie++%WIE.length],true)},
+  mowi:(i,id)=>id==='luz'?['Déjalo donde lo has encontrado. Tiene su camino.','Zostaw go tam, skąd go masz. On ma swoją drogę.']:null});
 export const stanJezy=()=>L?.map(q=>({nr:q.nr,i:q.i,x:q.x,z:q.z,u:q.u,poza:q.poza,widac:q.g.visible,op:q.op}));
 export const TRASY=()=>{if(!L)buduj();return L.filter(q=>!q.i).map(q=>({nr:q.nr,D:q.dr.D,T:q.dr.T,ile:q.dr.ile,p:Array.from({length:Math.ceil(q.dr.D/.4)},(_,i)=>pun(q,i*.4))}))};

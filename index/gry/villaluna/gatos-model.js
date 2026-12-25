@@ -97,7 +97,8 @@ export const POZY={
   grzbiet:poza({hy:1.10,px:.30,s1:.42,s2:-.62,n:-.10,g:.38,o:1.15,oc:.05,mach:.06,tem:7,zre:1,ut:1,zu:.35},[[0,0,-.030,0],[0,0,-.030,0],[0,0,.035,0],[0,0,.035,0]]),
   skok:poza({hy:1.04,px:-.10,s1:-.06,s2:0,n:-.10,g:.10,o:.10,oc:.03,mach:.03,zre:.9},[[0,.060,.110,-.5],[0,.050,.095,-.5],[0,.020,-.115,1.0],[0,.030,-.100,1.0]]),
   lapa:poza({hy:.42,hz:.012,px:-.62,s1:0,s2:.20,n:.10,g:.42,o:.42,oy:-.30,oy0:-.35,mach:.16,tem:3,zre:.95,us:-.2},[[-.006,.095,.020,-.2],[.004,0,-.050,0],[.012,-.001,.125,-.70],[-.012,-.001,.125,-.70]]),
-  rece:poza({hy:.80,px:-.95,s1:.12,s2:.10,n:.30,g:.50,o:.10,oc:-.10,mach:.10,oko:.5},[[0,.075,-.060,1.1],[0,.075,-.060,1.1],[.01,.110,.090,-.2],[-.01,.110,.090,-.2]])};
+  /* na rękach: zwinięty na dłoniach, ogon zwisa */
+  rece:poza({hy:.40,px:.04,s1:-.06,s2:.04,n:-.30,g:.34,o:-1.15,oc:-.09,oy:.10,mach:.12,tem:.9,oko:.6,zre:.35},[[-.012,.004,-.045,1.5],[.012,.004,-.045,1.5],[.012,-.012,.072,-.72],[-.012,-.012,.072,-.72]])};
 /* chód: cztery łapy po kolei, bieg: pary łap i pracujący grzbiet; zwraca pozę do narysowania */
 export function chod(kot,v,dt,c={}){const K=kot.K,bieg=v>1.5,dl=bieg?.30+.06*min(5,v):.17+.05*v;kot.krok=(kot.krok+dt*v/(dl*2*(kot.g.scale.x||1)*(K.no)))%1;const f=kot.krok,D=bieg?.40:.62,F=bieg?[.52,.62,.05,.16]:[.25,.75,0,.5],L=F.map((q,j)=>{const u=(f+q)%1,s=dl*K.no*(bieg?1:.62);if(u<D)return[0,0,s*(.5-u/D),j>1?0:0];const w=(u-D)/(1-D),e=w*w*(3-2*w);return[0,sin(PI*w)*(bieg?.052:.034)*K.no,s*(e-.5),sin(PI*w)*(j>1?.75:.95)]});
   const b=sin(f*2*PI),b2=sin(f*4*PI);return{...S0,...(bieg?{hy:.95,px:.10*b,s1:.14*b,s2:-.16*b,n:-.05-.08*b,g:.12,o:-.05,oc:.05,po:.018*max(0,sin(f*2*PI+.9)),mach:.05}:{hy:.985+.010*b2,ry:.035*b,s1y:-.03*b,s2y:-.035*b,n:-.05,g:.10+.012*b2,o:-.25,oc:.085,mach:.09,tem:1.7}),...c,L}}

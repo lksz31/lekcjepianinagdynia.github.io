@@ -499,6 +499,10 @@ temporal|chwilowy|łac. temporalis
 `;
 /* rzeczowniki z rodzajnikiem */
 export const RZECZOWN=`
+pluma|pióro|łac. pluma; stąd też pluma do pisania
+retal|skrawek materiału|kat. retall, od retallar „przycinać”
+puñado|garść|od puño „pięść” (łac. pugnus)
+uña|paznokieć, pazur|łac. ungula
 el gatito|kotek|od gato, późna łac. cattus
 la gata|kotka|późna łac. catta
 la rata|szczur|germ. ratt-
@@ -1822,6 +1826,10 @@ la hojarasca|suche, opadłe liście|od hoja „liść”
 `;
 /* czasowniki; czwarte pole: zmiana w rdzeniu (ie, ue, i), y – z „y” w środku, albo własne formy */
 export const CZASOWN=`
+masticar|żuć|łac. masticare, z gr. mastichan „zgrzytać zębami”
+pinchar|kłuć|prawdopodobnie z punchar × picar
+fiar|ufać, dawać na kredyt|łac. fidere „ufać”
+bufar|prychać, parskać|dźwiękonaśladowcze
 maullar|miauczeć|dźwiękonaśladowcze
 acariciar|głaskać|od caricia, łac. carus „drogi, kochany”
 lamer|lizać|łac. lambere

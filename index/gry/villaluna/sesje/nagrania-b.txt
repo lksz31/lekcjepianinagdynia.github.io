@@ -499,3 +499,13 @@ N498|luz|Hollín. De noche solo le ves los ojos, y él lo sabe.|gatos.js
 N499|benito|Harina nació gris. Lo blanco es del trabajo.|gatos.js
 N500|mar|De nadie. Yo le doy la cabeza del pescado y él me da la espalda.|gatos.js
 N501|ines|De la calle. Come en cinco casas y en cada una tiene otro nombre.|gatos.js
+N502|paco|Canela se deja llevar si el paseo es corto. Después avisa con las uñas.|gatos.js
+N503|paco|Si lo sueltas lejos, vuelve solo. Pero llega con hambre.|gatos.js
+N504|luz|Hollín no deja que lo coja nadie. Le has caído bien.|gatos.js
+N505|benito|Ahora tú también pareces del molino.|gatos.js
+N506|mar|¿En brazos? A mí me bufa.|gatos.js
+N507|ines|Yo la llamo Retal, por los colores. A ella le da igual.|gatos.js
+N508|rosa|¡Suéltala en el corral, cielo, que luego no pone!|kury.js
+N509|maria|Esa pica. Cógela por debajo.|kury.js
+N510|pedro|Esa gallina ha visto más mundo que yo.|kury.js
+N511|luz|Déjalo donde lo has encontrado. Tiene su camino.|erizos.js

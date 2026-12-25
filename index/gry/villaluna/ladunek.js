@@ -70,7 +70,7 @@ export function stworzLadunek({ja,S,nr,osoby,npc,gosc,zrob,rozglos,dar,powiedz,w
       else if(q.m==='n'){maja.set(q.id,[o,T]);if(!npc[q.id]?.jest)o.g.visible=false}
       if(!o.g.visible||q.m==='r'&&q.kto===nr())continue;o.g.updateWorldMatrix(true,false);o.s.set(0,T.h*.55,0).applyMatrix4(o.g.matrixWorld);const d=o.s.distanceTo(kam.position);if(!(d>=nd[q.t])){nd[q.t]=d;T.cel.copy(o.s)}}}
   /* miejsce, na które można odłożyć to, co się trzyma */
-  function miejsce(){const w=wskaz();let x=ja.x+sin(ja.k)*1.02,z=ja.z+cos(ja.k)*1.02;if(w){const d=hypot(w.x-ja.x,w.z-ja.z);if(d>2.6)return null;if(d>.7){x=w.x;z=w.z}}
+  function miejsce(w=wskaz()){let x=ja.x+sin(ja.k)*1.02,z=ja.z+cos(ja.k)*1.02;if(w){const d=hypot(w.x-ja.x,w.z-ja.z);if(d>2.6)return null;if(d>.7){x=w.x;z=w.z}}
     const y=W.grunt(x,z,ja.y+.35);if(abs(y-ja.y)>.5||!wolno(ja.x,ja.z,x,z))return null;const [u,v]=odbij(x,z,undefined,.22,y),mx=(ja.x+x)/2,mz=(ja.z+z)/2,[a,b]=odbij(mx,mz,undefined,.05);if(hypot(u-x,v-z)>.02||hypot(a-mx,b-mz)>.02)return null;
     if(naPlatformie(x,z,-.18)&&abs(winda.y-y)<.15){_a.set(x,winda.y,z);winda.gr.updateMatrixWorld();winda.gr.worldToLocal(_a);return{x,y,z,p:1,lx:_a.x,lz:_a.z}}return{x,y,z}}
   const nazwa=t=>[RODZAJE[t].es,RODZAJE[t].pl];
