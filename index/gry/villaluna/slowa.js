@@ -104,7 +104,7 @@ const zie=(n,x,z,ry,s)=>postaw(n,x,ziemia(x,z)+.012,z,ry,s);
 /* błotko: płat z własną rzeźbą i kałużą (gleba.js), a w nim dżdżownice i ślady */
 const bloto=(x,z,r,n)=>{const q=plat({x,z,a:r*1.18,b:r*.98,ry:n*1.3,rodz:'bloto',nr:n+1,oczko:.34+.05*(n%3),ox:n%2?.18:-.14,oz:n%3?.12:-.16});
   ['lombriz','escarabajo','gusano','huella','babosa'].forEach((g,i)=>{const [X,Z]=q.pkt(.62+.16*(i%2));postaw(g,X,q.na(X,Z)+.004,Z,q.r()*6.283)});return q};
-export const BLOTA=[];
+export const BLOTA=[],GRZYBY=[];
 export function stworzenia(){
   const r=rng(4142);
   // błotka przy studni, bramie pola, na polnych drogach i nad rzeką
@@ -115,7 +115,7 @@ export function stworzenia(){
   w(macierz(-6.6,H(-6.6,9.6),9.6,2.5),()=>{postaw('telarana',1.08,2.02,-.62,.2);postaw('arana',1.03,1.98,-.60,.2,.9,1.4);sl([['la verdura','warzywa',-.1,.85,.7,.4],['la raya','pasek',-.4,2.46,.5,.14]])});
   // pajęczyna pod belką i ćma u cioci
   // drzewa w lesie i na łąkach: gniazda, grzyby, żołędzie, szyszki, robaki na korze
-  const przyDrodze=DRZEWA.filter(d=>odDrogi(d.x0,d.z0,1)<13).slice(0,70);przyDrodze.forEach((d,i)=>{const a=r()*6.283,q=.55*d.s+.22,X=d.x+Math.cos(a)*q,Z=d.z+Math.sin(a)*q,n=d.rodz===0?['pina','seta','ramita','hoja'][i%4]:['seta','bellota','hoja','ramita','oruga'][i%5];zie(n,X,Z,r()*6);const b=r()*6.283,rp=(d.rodz===1?.27:.19)*d.s,m=['escarabajo','oruga','arana','ciempies','hormiga'][i%5],y=.75+r()*.7;postaw(m,d.x+Math.sin(b)*rp,ziemia(d.x,d.z)+y,d.z+Math.cos(b)*rp,b,1,-1.45);
+  const przyDrodze=DRZEWA.filter(d=>odDrogi(d.x0,d.z0,1)<13).slice(0,70);przyDrodze.forEach((d,i)=>{const a=r()*6.283,q=.55*d.s+.22,X=d.x+Math.cos(a)*q,Z=d.z+Math.sin(a)*q,n=d.rodz===0?['pina','seta','ramita','hoja'][i%4]:['seta','bellota','hoja','ramita','oruga'][i%5],ob=r()*6;/* grzyby da się zbierać: stawia je setas.js */if(n==='seta')GRZYBY.push([X,Z,ob]);else zie(n,X,Z,ob);const b=r()*6.283,rp=(d.rodz===1?.27:.19)*d.s,m=['escarabajo','oruga','arana','ciempies','hormiga'][i%5],y=.75+r()*.7;postaw(m,d.x+Math.sin(b)*rp,ziemia(d.x,d.z)+y,d.z+Math.cos(b)*rp,b,1,-1.45);
     if(i%6===0&&d.rodz===1)postaw('nido',d.x+Math.cos(a)*.42*d.s,ziemia(d.x,d.z)+2.25*d.s,d.z+Math.sin(a)*.42*d.s,r()*6)});
   // pobocza dróg
   const L=['saltamontes','escarabajo','hormiga','mariquita','oruga','caracol','avispa','mariposa','grillo','ciempies','pluma','babosa','mosca','lombriz'];let j=0;for(let i=0;i<900&&j<64;i++){const x=-108+r()*150,z=-28+r()*150,o=odDrogi(x,z,1);if(Math.hypot(x,z)<PLAC+1||o>2.4||o<.8||trawaTu(x,z,1)>.35||Math.abs(ziemiaS(x+1,z)-ziemiaS(x-1,z))>.9)continue;zie(L[j%L.length],x,z,r()*6);j++}

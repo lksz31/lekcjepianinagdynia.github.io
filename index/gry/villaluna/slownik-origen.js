@@ -1639,6 +1639,10 @@ la señal|znak|łac. signalis; por. „sygnał”
 el señor|pan|łac. senior „starszy”
 la señora|pani|łac. senior „starszy”
 la seta|grzyb|pochodzenie niepewne
+la mora|jeżyna, morwa|łac. morum
+el níscalo|rydz|pochodzenie niepewne
+el boleto|borowik|łac. boletus
+la matamoscas|muchomor czerwony|matar „zabijać” + moscas „muchy”
 la siesta|sjesta|łac. (hora) sexta „szósta godzina”, czyli południe
 el siglo|wiek (100 lat)|łac. saeculum
 el silencio|cisza|łac. silentium

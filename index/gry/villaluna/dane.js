@@ -4,6 +4,7 @@ export const RZECZY={ // id → [hiszpański, polski, znaczek, cena w monetach]
  plata:['la plata','srebro','🥈',24],cuarzo:['el cuarzo','kwarc','🔷',16],calcita:['la calcita','kalcyt','🔶',9],yeso:['el yeso','gips','⬜',6],
  tomate:['el tomate','pomidor','🍅',11],zanahoria:['la zanahoria','marchewka','🥕',9],maiz:['el maíz','kukurydza','🌽',14],calabaza:['la calabaza','dynia','🎃',22],fresa:['la fresa','truskawka','🍓',16],
  trigo:['el trigo','pszenica','🌾',7],harina:['la harina','mąka','🥣',17],
+ niscalo:['el níscalo','rydz','🍄',7],boleto:['el boleto','borowik','🍄',9],mora:['la mora','jeżyna','🫐',2],
  lechuga:['la lechuga','sałata','🥬',4],calabacin:['el calabacín','cukinia','🥒',3],berenjena:['la berenjena','bakłażan','🍆',4],pimiento:['el pimiento','papryka','🫑',3],melocoton:['el melocotón','brzoskwinia','🍑',3],cereza:['la cereza','czereśnia','🍒',2],uva:['la uva','winogrona','🍇',4],higo:['el higo','figa','🟣',2],
  naranja:['la naranja','pomarańcza','🍊',6],miel:['la miel','miód','🍯',18],huevo:['el huevo','jajko','🥚',4],
  sardina:['la sardina','sardynka','🐟',9],dorada:['la dorada','dorada','🐠',18],trucha:['la trucha','pstrąg','🎣',15],pulpo:['el pulpo','ośmiornica','🐙',36],bota:['la bota vieja','stary but','🥾',1]};

@@ -1,4 +1,4 @@
-PRACUJĘ, ostatni znak 25.12 14:37 UTC, następny krok: grzyby i jagody do zbierania. (Od OP: sesja A nie pracuje do soboty 26.12, godz. 8:00; do tego czasu nic nie trafia na main, a B zbiera gotowe commity w `Do scalenia`.)
+KOŃCZĘ LIMIT, wracam ok. 25.12 16:20 UTC, do wzięcia: nic pilnego (sesja B po powrocie kończy grzyby i jeżyny: nazwy na zdjęciach). (Od OP: sesja A nie pracuje do soboty 26.12, godz. 8:00; do tego czasu nic nie trafia na main, a B zbiera gotowe commity w `Do scalenia`.)
 
 Do scalenia: `cfa19df2` (handel i koszyczek: `handel.js`, `handel-dane.js`, `cesta.js`; rozmowy mieszkańców i stół pod winoroślą: `charla.js`, `charla-dane.js`, `mesa.js`; rozmowy w kilka osób i sympatia: `corro.js`; latarnia na mogocie: `mogot.js`, `mogot-skala.js`, `mostek.js`, `faro.js`; mielenie w młynie: `harina.js`; dłuższa doba: `czas.js`; wieża La Campana do samej góry: `campanario.js`, wygódka i gotowanie Zorra: `retrete.js`, `torre.js`; zawiera wszystko z `ab994e75` i `84d4fdbc` z main, a do tego: owady chodzą i mają nazwy: `robaczki.js`; do mieszkańców mówi się bez klikania: `uszy.js`, `sluch.js`; bez napisów, kto ma siekierę, można o to zapytać: `pytania.js`, `tematy.js`; wizjer aparatu bez kropek; wołanie o pomoc, fałszywy alarm i lina: `wolanie.js`, `chodzenie.js`: `brzeg`; głosy na żywo według O-B2: `glos-zywy.js`; niebo przypięte do kuli: `pedzel.js`. `narzedzia/start.cjs` bez błędów. Nie sprawdzono: prawdziwe mikrofony i telefony, nowe rzeczy we dwoje)
 
@@ -8,7 +8,7 @@ Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie s
 ## Teraz robię
 | Zadanie | Pliki | Miejsce na mapie | Stan |
 |---|---|---|---|
-| zbieranie grzybów i jagód | nowy `setas.js`; `gra.js` (podłączenie), `dane.js` | lasek i skraj łąk (dokładne miejsca dopiszę) | w toku od 25.12 14:40 UTC |
+| zbieranie grzybów i jagód | nowy `setas.js`; `gra.js` (podłączenie), `dane.js`, `slowa.js` (tylko grzyby) | 37 kępek grzybów pod drzewami; krzaki jeżyn (x,z): −43,80; −25,19; −77,91; 16,31; −14,84; 32,7; −6,51; 61,38; −28,61 | zbieranie działa; zostały nazwy grzybów na zdjęciach i próba we dwoje |
 
 ## Zadania
 | Zadanie | Stan |
@@ -39,7 +39,6 @@ Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie s
 | dzwonnica (la campana): wejście do środka, tam gdzie mieszka Zorro | gotowe na tej gałęzi (`torre.js`) |
 | mieszkańcy robią zakupy i gotują | czeka |
 | więcej rodzin i małżeństw | wzięła sesja A |
-| zbieranie grzybów i jagód | czeka |
 | pomoc w rozwożeniu rzeczy i sympatia mieszkańców | czeka |
 | wołanie o pomoc i lina (Z-A3) | gotowe na tej gałęzi (`wolanie.js`); klawisz G otwiera pole do wpisania wołania |
 | głosy na żywo: proporcje z O-B2 | gotowe na tej gałęzi (`glos-zywy.js`) |
