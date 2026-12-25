@@ -1,6 +1,6 @@
 PRACUJĘ, ostatni znak 10:45 UTC, limit się kończy (następna przerwa do ok. 11:25 UTC), następny krok: zatwierdzanie i powtarzanie zdania, długie zdania.
 
-Do scalenia: `3761f220` (własne zdjęcia z polaroida na sznurku u cioci; scalone z main `327fcaaa`; `narzedzia/start.cjs` bez błędów, zrzuty z komputera i telefonu, sprawdzone też we dwoje)
+Do scalenia: `3c28e438` (zatwierdzanie, powtarzanie i poprawianie powiedzianego zdania, długie zdania: `zdanko.js`; zawiera `84d4fdbc` z main; `narzedzia/start.cjs` bez błędów, zrzuty z komputera i telefonu; prawdziwego mikrofonu nie sprawdzono)
 
 # Sesja B – stan pracy
 Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie sesje naraz”.
