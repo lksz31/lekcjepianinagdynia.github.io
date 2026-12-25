@@ -1,4 +1,4 @@
-PRACUJĘ, ostatni znak 25.12 12:47 UTC, następny krok: młyn: widać mielenie i mąkę. (Od OP: sesja A nie pracuje do soboty 26.12, godz. 8:00; do tego czasu nic nie trafia na main, a B zbiera gotowe commity w `Do scalenia`.)
+PRACUJĘ, ostatni znak 25.12 12:54 UTC, następny krok: latarnia: Marina zapala lampę. (Od OP: sesja A nie pracuje do soboty 26.12, godz. 8:00; do tego czasu nic nie trafia na main, a B zbiera gotowe commity w `Do scalenia`.)
 
 Do scalenia: `1de88f3f` (dłuższa doba: `czas.js`; wieża La Campana do samej góry: `campanario.js`, wygódka i gotowanie Zorra: `retrete.js`, `torre.js`; zawiera wszystko z `ab994e75` i `84d4fdbc` z main, a do tego: owady chodzą i mają nazwy: `robaczki.js`; do mieszkańców mówi się bez klikania: `uszy.js`, `sluch.js`; bez napisów, kto ma siekierę, można o to zapytać: `pytania.js`, `tematy.js`; wizjer aparatu bez kropek; wołanie o pomoc, fałszywy alarm i lina: `wolanie.js`, `chodzenie.js`: `brzeg`; głosy na żywo według O-B2: `glos-zywy.js`; niebo przypięte do kuli: `pedzel.js`. `narzedzia/start.cjs` bez błędów. Nie sprawdzono: prawdziwe mikrofony i telefony, nowe rzeczy we dwoje)
 
@@ -8,7 +8,7 @@ Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie s
 ## Teraz robię
 | Zadanie | Pliki | Miejsce na mapie | Stan |
 |---|---|---|---|
-| młyn: ziarno sypie się pod kamień, mąka leci rynną do worka i worek rośnie | `molino.js` (plik A, tylko podłączenie), nowy `harina.js` | młyn (140; 66) | robię |
+| latarnia: Marina wchodzi na górę, wieczorem zapala, rano gasi; w niektóre noce światło pali się samo | `latarnia*.js` albo nowy plik, `goscina.js` (miejsca pracy Mariny), `gra.js` podłączenie; bez `swiatlo-latarni.js` | latarnia | robię |
 
 ## Zadania
 | Zadanie | Stan |
@@ -70,6 +70,7 @@ Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie s
 | Zorro: wygódka i poranne mycie za wieżą | gotowe na tej gałęzi (`retrete.js`) |
 | Zorro: chodzi do wygódki (drzwi się otwierają, zajęte = „¡Ocupado!”), myje łapy, rano i późnym wieczorem gotuje na prymusie | gotowe na tej gałęzi (`retrete.js`: `aseo`, `stworzWygodke`; `torre.js`: `KUCHNIE`; `goscina.js`: `miejsceP`) |
 | wieża La Campana: drabiną do komory zegara, drugą pod dzwon; dzwon się kołysze; lampa naftowa „el quinqué” zapalana ręcznie | gotowe na tej gałęzi (`campanario.js`) |
+| młyn: ziarno wpada w oko kamienia, mąka sypie się spod kamieni i leci rynną do worka, worek rośnie przez dzień | gotowe na tej gałęzi (nowy `harina.js`, w `molino.js` podłączenie i nowa rynna: stara była pochylona w złą stronę) |
 | doba trwa 32 minuty zamiast 20, noc prawie 11; długość godziny to jedna liczba | gotowe na tej gałęzi (`czas.js`: `GODZ`; w `ptaki.js` zmieniona tylko ta liczba) |
 | mieszkańcy czasem rano kąpią się w jeziorze | czeka |
 | głazy narzutowe w dolinie rzeki | gotowe na tej gałęzi (`eratyki.js`) |
