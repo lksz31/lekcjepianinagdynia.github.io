@@ -447,8 +447,42 @@ N446|każda postać|He visto tu granado. ¡Qué bien crece!|arboles.js
 N447|każda postać|¿Ese granado es tuyo? ¡Qué bonito está el camino!|arboles.js
 N448|mar|En las ostras de las rocas. Pero casi todas están vacías.|conchas.js
 N449|mar|Por detrás. Si vas por delante, él te coge a ti.|conchas.js
-N450|pedro|Cuando termino una silla, vengo y se lo cuento. Teresa siempre encontraba la pata coja.|cementerio.js
-N451|rosa|De la oveja que más se perdía. Mi padre la quería más que a las otras.|cementerio.js
-N452|benito|Es para mi padre. Decía que el mármol no ha trabajado nunca.|cementerio.js
-N453|mar|Yo. A mi padre las flores no le decían nada.|cementerio.js
 N454|mar|Hay una concha nueva en la tumba de mi padre. No es mía.|cementerio.js
+N450|rosa|Era un redil de ovejas. Es redondo porque las ovejas se asustan en las esquinas.|difuntos.js
+N451|rosa|De la oveja que más se perdía. Mi padre la quería más que a las otras.|difuntos.js
+N452|rosa|Se fueron con las letras. Yo los digo cuando barro: Eulalia, Aurelio, Consuelo. Y ya está.|difuntos.js
+N453|rosa|Más que la oveja. A ella no le pusimos cencerro.|difuntos.js
+N455|rosa|Nadie. Vienen solas.|difuntos.js
+N456|rosa|Mi madre quiso enseñarle a coser. No aprendió, pero se reían mucho.|difuntos.js
+N457|rosa|Mi abuela Eulalia. Llegó a los ciento uno.|difuntos.js
+N458|rosa|Es sitio para luego. Mientras, que crezca la hierba.|difuntos.js
+N459|pedro|Cuando termino una silla, voy y se lo cuento. Teresa siempre encontraba la pata coja.|difuntos.js
+N460|pedro|Mi padre, Mateo. Tardó siete años, y Teresa encontró la tabla suelta en una tarde.|difuntos.js
+N461|pedro|Torcida está la barca de Elías. El muelle, no.|difuntos.js
+N462|pedro|Yo, para tener madera. Ahora me da pena cortarlo.|difuntos.js
+N463|pedro|Sitio hay. Prisa, ninguna.|difuntos.js
+N464|pedro|Noventa y siete. Los otros cuatro se los inventó ella.|difuntos.js
+N465|mar|Yo. A mi padre las flores no le decían nada.|difuntos.js
+N466|mar|Elías. Salió mil veces al mar y se murió en su cama, quejándose de la sopa.|difuntos.js
+N467|mar|Torcidísimo. Lo decía mi padre cada mañana.|difuntos.js
+N468|benito|Es para mi padre. Decía que el mármol no ha trabajado nunca.|difuntos.js
+N469|benito|Mi madre, Vicenta, con la rodilla. Cuando ella faltó, mi padre se mojó dos inviernos.|difuntos.js
+N470|benito|Cincuenta. Lo decía siempre.|difuntos.js
+N471|benito|¿Cuarenta y siete? Los otros tres los pasó buscando el sombrero.|difuntos.js
+N472|carmen|Fermín, el padre de Benito. Mi abuelo no me habló en una semana.|difuntos.js
+N473|carmen|Discutieron treinta años por el viento. Si uno callaba, el otro se preocupaba.|difuntos.js
+N474|carmen|Eso dice Benito. Cuenta las rayas de la puerta y no se lo digas.|difuntos.js
+N475|luz|Alguien de antes de la tapia. No hace falta más para tener flores.|difuntos.js
+N476|luz|Las trae el viento desde el trigo.|difuntos.js
+N477|luis|De media, setenta y seis, y pienso subirla. Hace ochenta años eran treinta y cinco.|difuntos.js
+N478|luis|Ni veinte. En el año cincuenta eran ciento cuarenta.|difuntos.js
+N479|luis|Ciento doce, los dos. El pequeño no se esfuerza.|difuntos.js
+N480|luis|Por las rocas negras. Desde un barco parecen lunares.|difuntos.js
+N481|nico|De un pirata. Lo sé porque lo he inventado yo.|difuntos.js
+N482|trini|La Siesta Larga. Allí no se grita.|difuntos.js
+N483|paco|Me traía la harina y se quedaba a oler el pan. Decía que era para comprobar el peso.|difuntos.js
+N484|benito|Viento del oeste. Hoy no llueve.|charla-dane.js
+N485|carmen|Mi abuelo decía que sí.|charla-dane.js
+N486|benito|Y mi padre decía que no, cincuenta años seguidos.|charla-dane.js
+N487|carmen|Los dos últimos, empapado.|charla-dane.js
+N488|benito|Dame el paraguas, pero es por el sol.|charla-dane.js

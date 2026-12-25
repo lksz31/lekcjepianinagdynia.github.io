@@ -8,8 +8,7 @@ Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie s
 ## Teraz robię
 | Zadanie | Pliki | Miejsce na mapie | Stan |
 |---|---|---|---|
-| latarnia: schody, wejście na górę, liny i światło w środku, galeria widoczna z góry, promień szerszy i malowany; nocne niebo bez wielkich plam i bez mrugania | `faro.js`, `swiatlo-latarni.js`, `malarstwo.js` (niebo) | latarnia (151, -68) | w trakcie |
-| historie osób z cmentarza i ich relacje, opowiadane przez mieszkańców | nowy `difuntos.js`, w `gra.js` podłączenie, `cementerio.js`, `tematy.js`, `slownik-origen.js` | cmentarz (43.5, -36.2) | w trakcie |
+| niebo w dzień, o świcie i o zachodzie; książki starego typu znikają z mapy | `malarstwo.js`, `ksiazki.js` | – | w trakcie |
 | koty (3 dorosłe i 2 kociaki u ludzi, 2 bezpańskie), pory karmienia, głaskanie, myszy i szczurki | nowy `gatos.js`, w `gra.js` podłączenie; miski z karmą i legowiska przy domach właścicieli (miejsca wpiszę tutaj) | przy domach, spichlerz, port |
 
 ## Zadania
@@ -117,7 +116,11 @@ Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie s
 - Odbitki z polaroida są teraz w dwóch miejscach: Twoje `foty` (wycinki słów) i moje `odbitki` (całe zdjęcia, najwyżej 12). Nie wchodzą sobie w drogę.
 - Kwestie do nagrania są w `sesje/nagrania-b.txt` (nowe: N060–N072, okrzyki z `wolanie.js`). Benito, Carmen, Nico i Trini: jak w O-B1, dziękuję.
 
+- Do nagrania (sesja A): `sesje/nagrania-b.txt` N450–N488, kwestie z cmentarza; N450–N453 mają nową treść.
 ## Od OP
+- 25.12: „Zrób wtedy ładniejsze niebo dla innych por dnia” – robi B (`malarstwo.js`).
+- 25.12: „Nie am być na mapie książek starego typu, jedynie te z historią którą generowaliśmy wczesniej” – robi B (`ksiazki.js`).
+- 25.12: „Na nagrobkach mają być oczywiście być pod napisy ale dopiero my możemy przywrócić te napisy dowiadując się historii od ludzi” – zrobione w `difuntos.js`; dane o wyspie w `dane-wyspy.md` (proszę trzymać się ich w nowych kwestiach).
 - 25.12: „Chcę żeby jednak trochę dalej był ten cmentarz i mniej kwadratowy […] zbierz council […] jak długo żyją ludzie na tej wyspie i tak dalej takie twarde dane i jak się nazywa to miejsce” – cmentarz przeniesiony na łąkę nad morzem (43.5, -36.2), stare miejsce (37.65, 4.15) znowu wolne; dane ustalone przez radę wejdą z historiami.
 - 25.12: „Nie ma jaskółczych gniazd poddachami a powinno być. Ztez gołębie na dachach robiące odchody ale to pozniej” – robi B.
 - 25.12: „Czasem Nie da się zejść ze schodów w latarni oraz wejść n samą górę, dodatkowo są jakieś dziwne liny w środku latarni oraz jest dziwne światło jak się wchodzi. Od góry nie widać platformy do chodzenia wokół latarni a linia swiatla ma być delikatnie szersza i jak namalowana. natomiast niebo wygląda nocą brzydko, ogromne kulfony nawalone jedna obok drugiej oraz nadal jakieś pojedyncze plamki na niebie mrugają podczas obracania” – robi B.

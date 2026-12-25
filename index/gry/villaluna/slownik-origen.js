@@ -259,6 +259,7 @@ oeste|zachód (kierunek)|ang. west
 `;
 /* przymiotniki i zaimki: końcówki -o, -a, -os, -as albo -e, -es */
 export const PRZYM=`
+empapado|przemoczony|od papa „papka”
 presumido|wystrojony, próżny|od presumir „chwalić się”
 tostado|przypieczony|od tostar „przypiekać”
 afinado|nastrojony (o instrumencie)|od fino „delikatny, dokładny”
@@ -497,6 +498,11 @@ temporal|chwilowy|łac. temporalis
 `;
 /* rzeczowniki z rodzajnikiem */
 export const RZECZOWN=`
+el redil|zagroda dla owiec|łac. reditus „powrót”: tam owce wracały na noc
+la tapia|mur (dookoła ogrodu, podwórza)|starohiszp. tapia, słowo naśladuje ubijanie gliny
+el lunar|pieprzyk; kropka na materiale|od luna: dawniej myślano, że pieprzyki daje księżyc
+el pirata|pirat|gr. peirates
+la media|średnia|łac. medius „środkowy”
 la cigüeña|bocian|łac. ciconia
 el buitre|sęp|łac. vultur
 el gorrión|wróbel|pochodzenie niepewne

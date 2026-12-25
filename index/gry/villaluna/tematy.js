@@ -33,10 +33,37 @@ El martillo está enamorado del jueves.
 ¿Dónde hay perlas?|la perla|perła|perlas ostra ostras buscar
 ¿Cómo se coge un cangrejo?|el cangrejo|krab|cangrejos atrapar pinzas coger
 Traigo pescado y marisco.|el marisco|owoce morza|vender pescado almejas ostras mejillones cangrejos
-¿Vienes mucho al cementerio?|el cementerio|cmentarz|teresa tumba flores visitar
+¿Por qué se llama el Redil?|el Redil|cmentarz, dawna zagroda|redil ovejas esquinas redondo
 ¿De quién es el cencerro del cementerio?|el cencerro|dzwonek owcy|oveja tumba padres
-¿Por qué hay una muela en el cementerio?|la muela|kamień młyński|piedra molino tumba padre
+¿Por qué no hay nombres en las piedras?|las piedras|kamienie|nombres letras tumba
+¿Tu hermana también se perdía?|tu hermana|twoja siostra|amparo perderse
+¿Quién planta las amapolas?|las amapolas|maki|plantar flores tumba
+¿Conociste a Teresa?|Teresa|Teresa|coser pedro mujer
+¿Quién ha vivido más años aquí?|los años|lata|vivir abuela eulalia edad
+¿Por qué hay tanta hierba vacía?|la hierba|trawa|sitio vacio cementerio
+¿Vas mucho al cementerio?|el cementerio|cmentarz|teresa tumba flores visitar
+¿Quién hizo el muelle?|el muelle|pomost|hacer construir padre
+¿Está torcido el muelle?|el muelle|pomost|torcido recto
+¿Quién plantó el ciprés pequeño?|el ciprés pequeño|mały cyprys|plantar arbol madera
+¿Queda sitio en el cementerio?|el cementerio|cmentarz|sitio quedar
+¿Llegó Eulalia a los ciento uno?|Eulalia|Eulalia|ciento uno años edad
 ¿Quién lleva conchas al cementerio?|las conchas|muszle|tumba padre concha remo
+¿Cómo se llamaba tu padre?|tu padre|twój tata|nombre llamar elias
+¿Por qué hay una muela en el cementerio?|la muela|kamień młyński|piedra molino tumba padre
+¿Quién sabía si iba a llover?|la lluvia|deszcz|llover saber rodilla
+¿Cuántos años llevó tu padre el molino?|el molino|młyn|padre años cincuenta
+Hay cuarenta y siete rayas en la puerta.|las rayas|kreski|puerta cuarenta siete
+¿Quién te enseñó a escuchar el viento?|el viento|wiatr|escuchar enseñar fermin
+¿Eran amigos Fermín y tu abuelo?|Fermín|Fermín|abuelo amigos discutir
+¿Llevó Fermín el molino cincuenta años?|Fermín|Fermín|molino cincuenta años
+¿Quién está debajo de las amapolas?|las amapolas|maki|debajo tumba quien
+¿Aquí la gente vive muchos años?|los años|lata|vivir gente mucho edad
+¿Cuánta gente vive en Villaluna?|Villaluna|Villaluna|gente cuanta vivir
+¿Cuántos años tienen los cipreses?|los cipreses|cyprysy|años viejo arbol
+¿Por qué se llama Lunares?|Lunares|Lunares|isla nombre llamar
+¿De quién es la tumba de las amapolas?|las amapolas|maki|tumba pirata quien
+¿Cómo se llama ese sitio?|ese sitio|to miejsce|cementerio nombre llamar siesta
+¿Conociste a Fermín?|Fermín|Fermín|harina pan conocer
 ¿Quién vive en el faro?|el faro|latarnia morska|vive
 La ola lleva gafas de pan.
 ¿Quién decía eso?|ella|ona|quien decia eso

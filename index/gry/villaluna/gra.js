@@ -401,7 +401,7 @@ const naGlos=(kto,es,pl)=>corro.powiedziane(kto,es,pl);
 function szeptem(es){const n=$('napis'),t=esT(es);clearTimeout(rzuca.t);t.dataset.czyta=1;n.replaceChildren(t);Lektor.mow(es,'nikt',{glosno:.25,wolniej:1,slowo:(a,b)=>karty.napis.czytane(a,b)});n.hidden=false;rzuca.t=setTimeout(()=>n.hidden=true,4200)}
 function rzuca(id,es,pl,zawsze){[es,pl]=wPore(es,pl,S.h);const n=$('napis'),t=esT(es);clearTimeout(rzuca.t);n.replaceChildren(el('p','kto',LUDZIE[id].i),t);if((zawsze||!otwarte())&&npc[id]){t.dataset.czyta=1;const q=npc[id],d=Math.hypot(q.x-ja.x,q.z-ja.z);Lektor.mow(es,id,{glosno:kl(1.15-d/14,.25,1),slowo:(a,b)=>{karty.napis.czytane(a,b);if(a>=0)q.mowi=.6}})}n.hidden=false;rzuca.t=setTimeout(()=>n.hidden=true,3200+es.length*70)}
 /* myśl gracza: napis na dole, bez głosu */
-function doSiebie(es){const n=$('napis');clearTimeout(rzuca.t);n.replaceChildren(el('p','kto',P.imie||'Yo'),esT(es));n.hidden=false;rzuca.t=setTimeout(()=>n.hidden=true,3600+es.length*70)}
+function doSiebie(es){if(Array.isArray(es))es=es[0];const n=$('napis');clearTimeout(rzuca.t);n.replaceChildren(el('p','kto',P.imie||'Yo'),esT(es));n.hidden=false;rzuca.t=setTimeout(()=>n.hidden=true,3600+es.length*70)}
 const celPracy=id=>questy.cel(id)||ladunek.cel(id)||posylki.cel(id)||(id==='mar'?korba.cel()||statki.cel():null),celOsoby=id=>celPracy(id)||wolanie.cel(id);
 const corro=stworzCorro({npc,ja,P,osoby,LUDZIE,$,el,esT,imie,nr:()=>nr,S:()=>S,gram:()=>gram,obecni,zrob,otwarte,Lektor:()=>Lektor,Sluch:()=>Sluch,Pytania:()=>Pytania,uszy:()=>uszy,razem:q=>goscina.razem(q),zajety:id=>!!celPracy(id),zaSciana:q=>zaSciana(q),grunt:(x,z,y)=>W.grunt(x,z,y),przeszkody:()=>X.przeszkody,wPolZdania:()=>!!zdanko.stan()?.widac,czytaKartke:(a,b)=>karty.odp.czytane(a,b),czytaNapis:(a,b)=>karty.napis.czytane(a,b),
   pokazNapis(l,ms,po){const n=$('napis');clearTimeout(rzuca.t);n.replaceChildren(...l);n.hidden=false;rzuca.t=setTimeout(()=>{n.hidden=true;po()},ms)}});
@@ -636,7 +636,7 @@ const LICZ=['cero','uno','dos','tres','cuatro','cinco','seis','siete','ocho','nu
 const wiersz=(e,es,pl,cena,t,f,ok=true)=>{const li=el('li'),d=el('div');d.append(esB(es),' ',el('span','',pl||''));const c=el('span','cena',`${liczba(cena)} · ${cena}`);const b=gzik(t,f);b.disabled=!ok;li.append(el('span','',e),d,c,b);return li};
 const skok=stworzSkok({ja,DZ,szur,doSiebie,wolneRece:()=>!ladunek.mam()&&!ja.woz&&!ja.korba,osoby});
 const setas=stworzSetas({ja,S:()=>S,zrob,dar,poznaj,DZ,RZECZY});const conchas=stworzConchas({ja,S:()=>S,P,zrob,dar,rozglos,poznaj,DZ,RZECZY,doSiebie,mow:(id,es,pl)=>mow(id,es,pl,oCzym(id),{wolna:id}),zapisz:()=>zapisz(),kraby:()=>robaczki.kraby()});
-const cementerio=stworzCementerio({ja,S:()=>S,P,osoby,npc,zrob,rozglos,poznaj,DZ,mow:(id,es,pl)=>mow(id,es,pl,oCzym(id),{wolna:id}),zapisz:()=>zapisz(),gosc});
+const cementerio=stworzCementerio({arkusz:t=>arkusz(t),el,gzik,$,doSiebie,ja,S:()=>S,P,osoby,npc,zrob,rozglos,poznaj,DZ,mow:(id,es,pl)=>mow(id,es,pl,oCzym(id),{wolna:id}),zapisz:()=>zapisz(),gosc});
 const handel=stworzHandel({ja,npc,kam,rzuca,liczba,P,S:()=>S,el,esT,esB,gzik,wiersz,arkusz:t=>arkusz(t),$,DZ,poznaj,zapisz,corro,LUDZIE,zrob,powiedz,kartka,mow,rozglos,wezMebel,nasiono:i=>{ja.nasiono=i},gdzieKasa:[-.125,.895,-.13,Math.PI/2]});
 
 /* ---------- gra w litery ---------- */
