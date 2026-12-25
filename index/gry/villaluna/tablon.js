@@ -12,7 +12,7 @@ const KOL=4,RZ=8,ILE=KOL*RZ,STRON=2,PW=1180,PH=660,FARBY=['#1c4f9c','#a63a22','#
 const los=(...a)=>{let h=2166136261;for(const c of a.join('|'))h=Math.imul(h^c.charCodeAt(0),16777619);h^=h>>>15;h=Math.imul(h,2246822519);return((h^h>>>13)>>>0)/4294967296};
 /* pierwsze słowa trafiają na środek, następne coraz dalej, więc żadne nie zmienia miejsca */
 const POLA=[...Array(ILE).keys()].sort((a,b)=>{const o=i=>hypot((i%KOL-1.5)*1.5,floor(i/KOL)-3.2)+los('p',i)*2.2;return o(a)-o(b)});
-const ZA=['paco','ines','luis','kram','duende'],PRZECIW=['maria','pedro','luz'];
+const ZA=['paco','ines','luis','kram','duende','nico'],PRZECIW=['maria','pedro','luz','carmen'];
 /* gdzie na desce leży słowo: strona i środek pola w pikselach */
 const gdzieS=w=>{const st=floor(w.s/ILE)%STRON,i=POLA[w.s%ILE],sz=PW/KOL,wy=(PH-24)/RZ;return{st,sz,wy,x:(i%KOL+.5)*sz+(los(w.es)-.5)*14,y:12+(floor(i/KOL)+.5)*wy}};
 /* jedno wieczorne ścieranie: kilka pociągnięć szmatą tam i z powrotem po kawałku tablicy, bez patrzenia, co tam jest */
@@ -27,6 +27,10 @@ export const GLOSY={
  luis:[['Mañana lo enseño en clase.','Jutro pokażę to na lekcji.'],['Despacio, de una en una. Así se vuelve a leer.','Powoli, po jednym. Tak się wraca do czytania.']],
  kram:[['¡Qué alegría! Mañana pongo los precios por escrito.','Co za radość! Jutro wypiszę ceny.'],['¡Esa palabra es gratis!','To słowo jest gratis!']],
  duende:[['Otra vez, otra vez… Me gusta cómo suena.','Jeszcze raz, jeszcze raz… Podoba mi się, jak to brzmi.'],['Buenos días, palabra.','Dzień dobry, słowo.']],
+ nico:[['¡Se queda! ¡Mira, no se mueve!','Zostaje! Patrz, nie rusza się!'],['¿Eso es una palabra? Las recordaba más grandes.','To jest słowo? Pamiętałem je większe.']],
+ trini:[['Parece un caminito de hormigas.','Wygląda jak dróżka mrówek.'],['¿Y esa cómo suena?','A jak ono brzmi?']],
+ benito:[['Pesa menos que la harina y arma más ruido.','Waży mniej niż mąka, a robi więcej hałasu.']],
+ carmen:[['Otra más. ¿Y quién les va a contestar a mis hijos?','Kolejne. A kto odpowie moim dzieciom?']],
  maria:[['¿Otra? Estábamos tan tranquilos…','Znowu? Było tak spokojnie…'],['No me gusta. Primero una palabra, luego las preguntas.','Nie podoba mi się to. Najpierw słowo, potem pytania.']],
  pedro:[['¡Ese tablón lo hice para avisos, no para líos!','Zrobiłem tę tablicę na ogłoszenia, nie na kłopoty!'],['Vale, vale… Pero yo no he escrito nada, ¿eh?','Dobra, dobra… Ale ja nic nie napisałem, jasne?']],
  luz:[['Demasiado deprisa. Las palabras también queman.','Za szybko. Słowa też parzą.'],['Mmm. Esa podía esperar.','Mhm. To mogło zaczekać.']],
@@ -40,6 +44,10 @@ export const ZDANIE={
  luis:['Me da alegría y un poco de miedo. Pero un maestro prefiere preguntar.','Cieszy mnie i trochę straszy. Ale nauczyciel woli pytać.'],
  kram:['¡Por fin! ¿Sabes lo difícil que es vender sin carteles?','Nareszcie! Wiesz, jak trudno sprzedawać bez napisów?'],
  duende:['Cada palabra hace un ruido distinto. ¡Quiero más!','Każde słowo brzmi inaczej. Chcę więcej!'],
+ nico:['¡Es lo mejor del pueblo! Y los mayores ponen cara de examen.','To najlepsza rzecz we wsi! A dorośli mają miny jak na egzaminie.'],
+ trini:['Cada palabra es un dibujo que habla. Pepa quiere una.','Każde słowo to rysunek, który mówi. Pepa chce jedno.'],
+ benito:['Si vuelven los nombres de los vientos, yo mismo cuido el tablón todas las mañanas.','Jeśli wrócą imiona wiatrów, sam będę co rano pilnował tablicy.'],
+ carmen:['Mis hijos preguntan más desde que está. Y yo cocino más deprisa para no contestar.','Odkąd jest, moje dzieci więcej pytają. A ja gotuję szybciej, żeby nie odpowiadać.'],
  maria:['No me gusta. Si vuelven todas, también vuelve una que no quiero leer.','Nie podoba mi się. Jeśli wrócą wszystkie, wróci też jedno, którego nie chcę czytać.'],
  pedro:['Me pone nervioso. Lo escrito se queda, y entonces hay que arreglar lo que está mal.','Denerwuje mnie. Co napisane, zostaje, i wtedy trzeba naprawić to, co złe.'],
  luz:['Ve con cuidado. Aquí muchos duermen bien porque no leen.','Ostrożnie. Wielu tu dobrze śpi, bo nie czyta.'],

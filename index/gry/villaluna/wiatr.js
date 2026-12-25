@@ -54,5 +54,8 @@ export function tykWiatru(t,dt,o){
     const s=l.s*min(1,l.t*3)*min(1,(l.dl-l.t)*1.5);O.position.set(l.x,l.y,l.z);l.lezy?O.rotation.set(PI/2,l.b,0):O.rotation.set(l.a,l.b,l.c);O.scale.setScalar(max(.0001,s));O.updateMatrix();siatkaL.setMatrixAt(i,O.matrix)});if(zm)siatkaL.instanceMatrix.needsUpdate=true}
 const abs=Math.abs;
 /* do zdjęć: wiatr da się sfotografować tylko wtedy, gdy go widać */
-export const slowaWiatru=()=>{if(!siatkaS?.visible)return[];const l=[];for(const s of smugi)if(s.t>.15&&s.t<.85&&s.kr>.5)l.push({es:'el viento',pl:'wiatr',p:V(s.x,s.y+s.r,s.z),r:.8,q:V(s.x,s.y+s.r,s.z),dal:30,duzy:1});for(const q of liscie)if(q.t<q.dl&&q.t>.4)l.push({es:q.lezy?'la hoja seca':'la hoja',pl:q.lezy?'suchy liść':'liść',p:V(q.x,q.y,q.z),r:.10,q:V(q.x,q.y,q.z),dal:16});return l};
+export const slowaWiatru=()=>{if(!siatkaS?.visible)return[];const l=[];for(const s of smugi){if(s.t>=1||s.kr<.5)continue;/* punkt leży na samej smudze, tam gdzie jest najwyraźniejsza; droga() jak w shaderze */
+    const u=s.t*(1+s.dl)-s.dl*.42;if(u<.12||u>.88)continue;const pe=2*PI*s.r,p0=s.zp*s.L;let x=u*s.L,h=0,o=0;if(s.r>.01){const a=2*PI*kl((x-p0)/pe,0,1);o=s.r*sin(a);h=s.r*(1-cos(a));x=min(x,p0)+max(0,x-p0-pe)+o}
+    h+=s.h*sin(u*7+s.f)+s.h*.4*sin(u*17+s.f*2);const b=s.h*1.2*sin(u*5+s.f*1.7);x-=s.L*.5;const p=V(s.x+sin(s.k)*x+cos(s.k)*b,s.y+h,s.z+cos(s.k)*x-sin(s.k)*b);l.push({es:'el viento',pl:'wiatr',p,r:.8,q:p,dal:30,duch:1})}
+  for(const q of liscie)if(q.t<q.dl&&q.t>.4)l.push({es:q.lezy?'la hoja seca':'la hoja',pl:q.lezy?'suchy liść':'liść',p:V(q.x,q.y,q.z),r:.10,q:V(q.x,q.y,q.z),dal:16});return l};
 export const probaWiatru={smuga:()=>nowaSmuga(.8),garsc:()=>garsc(1),smugi,liscie};

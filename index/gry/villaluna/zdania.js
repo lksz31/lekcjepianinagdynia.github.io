@@ -18,7 +18,7 @@ export const TABLICZKI={
   ['El pan está frío.','Chleb jest (teraz) zimny.',s=>s.h>=12.5||s.h<7.5,['frío','zimny'],['Frío, sí. Pero bueno también.','Zimny, owszem. Ale też dobry.']],
   ['El pan es caliente.','Chleb jest gorący (z natury).',()=>0,null,['No siempre. Por la tarde ya no.','Nie zawsze. Po południu już nie.']],
   ['El pan está cansado.','Chleb jest zmęczony.',()=>0,null,['¿Cansado, el pan? El cansado soy yo.','Zmęczony chleb? To ja jestem zmęczony.']]]},
- pozo:{kto:null,g:()=>[-8.75,66.9,Math.atan2(1,.35)],opt:[
+ pozo:{kto:null,g:()=>[-24.25,68.5,Math.atan2(1,.35)],opt:[
   ['El pozo es profundo.','Studnia jest głęboka.',()=>1,['profundo','głęboki']],
   ['El pozo está profundo.','Studnia jest (teraz) głęboka.',()=>0],
   ['El pozo está seco.','Studnia jest wyschnięta.',()=>0,['seco','suchy']],
@@ -60,7 +60,7 @@ export const TABLICZKI={
   ['El coche todavía funciona.','Samochód jeszcze działa.',()=>0]]}};
 export const SLOWA_TABLICZEK=()=>Object.values(TABLICZKI).flatMap(t=>t.opt.map(o=>o[3]).filter(Boolean));
 
-export function stworzZdania({P,S,ja,npc,LUDZIE,zycie,el,esT,gzik,arkusz,mikrofon,mow,rzuca,lubGo,dostan,poznaj,zapisz,zrob,rozglos,gosc,DZ,$,tasuj}){
+export function stworzZdania({przestan,P,S,ja,npc,LUDZIE,zycie,el,esT,gzik,arkusz,mikrofon,mow,rzuca,lubGo,dostan,poznaj,zapisz,zrob,rozglos,gosc,DZ,$,tasuj}){
   /* ---------- prawdziwy napis ---------- */
   const T={},swiat=()=>({h:S().h,dz:S().dz,npc});let zegar=0;
   function postaw(){for(const id in TABLICZKI){const [x,z,k,y0]=TABLICZKI[id].g(),y=y0??W.ziemia(x,z),c=document.createElement('canvas');c.width=512;c.height=300;const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;
@@ -89,8 +89,9 @@ export function stworzZdania({P,S,ja,npc,LUDZIE,zycie,el,esT,gzik,arkusz,mikrofo
   /* kadr pasuje, gdy widać na nim dokładnie tę czynność */
   function zdjecie(l,c){const e=P.enc;if(!e||e.f||!l.some(q=>q.c.zd&&q.c.zd[0]===e.zd[0]))return false;const m=document.createElement('canvas');m.width=300;m.height=216;m.getContext('2d').drawImage(c,0,0,300,216);e.f=m.toDataURL('image/jpeg',.72);zapisz();return true}
   function oddaj(){const e=P.enc,imie=LUDZIE[e.id].i,inni=Object.keys(ZAJECIA).filter(i=>i!==e.id&&i!=='ines'),kto=LUDZIE[inni[(e.h*7|0)%inni.length]].i,dobre=e.zd[0],osoba=dobre.replace(imie,kto),ser=dobre.replace(/ está /,' es ');
-    const zle=(es,pl)=>()=>mow('ines',es,pl,odp()),odp=()=>tasuj([{es:dobre,pl:e.zd[1],f:gotowe},{es:osoba,pl:e.zd[1].replace(LUDZIE[e.id].i,kto),f:zle(`¿${kto}? No lo veo en la foto. Mira otra vez.`,`${kto}? Nie widzę tu tej osoby. Spójrz jeszcze raz.`)},...(ser!==dobre?[{es:ser,pl:'(tak się nie mówi: tu potrzebne jest «está»)',f:zle('¿«Es»? ¿O «está»? Lo hace ahora mismo.','„Es” czy „está”? Przecież to się dzieje właśnie teraz.')}]:[])]);
-    mow('ines','A ver esa foto… ¿Qué pasa aquí? Dímelo tú, que yo lo escribo.','Pokaż no to zdjęcie… Co się tu dzieje? Powiedz, a ja zapiszę.',odp())}
+    const goly=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),pien=goly(e.v[0]).split(' ')[0].replace(/(ar|er|ir)(se)?$/,'').slice(0,5),imiona=Object.values(LUDZIE).map(l=>l.i).filter(x=>x!==imie);
+    /* własne zdanie też jest dobre, byle mówiło, kto i co robi */const pom={quiz:1,podp:[[imie,imie],[e.v[0],e.v[1]]],probuj:(t,k)=>{if(!k)return false;for(const x of t){const s=' '+goly(x).replace(/[^a-z ]/g,'')+' ';if(!s.includes(' '+pien)||/ es /.test(s))continue;const inny=imiona.find(i=>s.includes(' '+goly(i)+' '));przestan?.();if(inny)zle(`¿${inny}? No lo veo en la foto. Mira otra vez.`,`${inny}? Nie widzę tu tej osoby. Spójrz jeszcze raz.`)();else gotowe();return true}return false}},zle=(es,pl)=>()=>mow('ines',es,pl,odp(),pom),odp=()=>tasuj([{es:dobre,tem:[imie+' está',imie+' właśnie…',''],pl:e.zd[1],f:gotowe},{es:osoba,tem:[kto+' está',kto+' właśnie…',''],pl:e.zd[1].replace(LUDZIE[e.id].i,kto),f:zle(`¿${kto}? No lo veo en la foto. Mira otra vez.`,`${kto}? Nie widzę tu tej osoby. Spójrz jeszcze raz.`)},...(ser!==dobre?[{es:ser,tem:[imie+' es',imie+' jest (jaki, jaka)',''],pl:'(tak się nie mówi: tu potrzebne jest «está»)',f:zle('¿«Es»? ¿O «está»? Lo hace ahora mismo.','„Es” czy „está”? Przecież to się dzieje właśnie teraz.')}]:[])]);
+    mow('ines','A ver esa foto… ¿Qué pasa aquí? Dímelo tú, que yo lo escribo.','Pokaż no to zdjęcie… Co się tu dzieje? Powiedz, a ja zapiszę.',odp(),pom)}
   function gotowe(){const e=P.enc;P.enc=null;P.poczt=[...(P.poczt||[]),{f:e.f,zd:e.zd,v:e.v}].slice(-6);poznaj(e.v[0],e.v[1],null,true);(P.zd??={})[e.v[0]]=e.zd;zapisz();lubGo('ines',1);dostan({monety:8});wieszaj();mow('ines','¡Exacto! La cuelgo en el tablón, que la vea todo el pueblo.','Właśnie tak! Wieszam na tablicy, niech cała wieś zobaczy.')}
   function opcje(id){if(id!=='ines')return[];const e=P.enc;return e?e.f?[{es:'Tengo tu foto.',pl:'Mam Twoje zdjęcie.',f:oddaj}]:[{es:'¿Cómo era la frase?',pl:'Jak brzmiało to zdanie?',f:()=>mow('ines',`«${cudz(e.zd[0])}». Con esas palabras.`,`„${cudz(e.zd[1])}”. Dokładnie tymi słowami.`,[{es:'¿Cuándo puedo verlo?',pl:'Kiedy mogę to zobaczyć?',f:kiedy},{es:'Ya me acuerdo.',pl:'Już pamiętam.',f:()=>{}}])}]:[{es:'¿Necesitas alguna foto?',pl:'Potrzebujesz jakiegoś zdjęcia?',f:zlec}]}
   /* tablica korkowa przy poczcie: ostatnie pocztówki tej osoby */

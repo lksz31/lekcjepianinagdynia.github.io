@@ -1,0 +1,215 @@
+/* Tematy rozmów. Zdań, które można powiedzieć, nie widać: przy głowie rozmówcy wiszą tylko dymki z jednym tematem.
+   Wiersz: zdanie | temat w dymku | znaczenie | inne słowa, po których widać, że mowa o tym samym.
+   Bez tematu: zdanie od czapy. Mieszkaniec je zrozumie, jeśli ktoś naprawdę tak powie, ale nic do niego nie zachęca. */
+const T=`
+Huele muy bien.|el olor|zapach|huele pan rico
+¿A qué hora abres?|la hora|godzina|abres abre horario cuando
+Mi zapato es un lunes.
+Todavía no, pero voy a sembrar.|sembrar|siać|siembro plantar trigo semillas
+¿Cómo sabes de dónde sopla?|el viento|wiatr|sopla aire
+Traigo una caja de viento.
+Sí, gracias. ¿Entonces somos primos?|los primos|kuzynostwo|primo prima familia parientes
+Rosa me ha dado sopa.|la sopa|zupa|comido comida comer
+He comido una escalera.
+Sí. En las calles, en los libros, en la ropa.|las calles|ulice|calle libros ropa carteles
+Muchas. A veces, demasiadas.|demasiadas|za dużo|muchas muchisimas
+Las letras son peces.
+Hola, Pepa. Mucho gusto.|saludar|przywitać się|hola gusto encantado encantada llamo
+¿Y qué dice Pepa?|Pepa|Pepa (lalka)|muñeca dice
+Soy un zapato.
+Sí, me gusta la tierra.|la tierra|ziemia|campo trabajar ayudar
+Hoy tengo sueño.|el sueño|sen, senność|cansado cansada dormir
+Tengo dos vacas en el bolsillo.
+¿Compras fotos?|las fotos|zdjęcia|foto compras postales
+Yo escribo a mi familia.|la familia|rodzina|escribo madre padre
+El sobre come sopa de noche.
+Yo aprendo con la cámara.|la cámara|aparat|aprendo fotos
+¿Qué hay en tu cuaderno?|el cuaderno|zeszyt|libreta apuntes
+La pizarra nada muy rápido.
+Quiero construir la mía.|construir|budować|casa mia propia
+¿Haces muebles?|la carpintería|stolarstwo|haces muebles carpintero trabajo
+El martillo está enamorado del jueves.
+¿Dónde hay peces?|los peces|ryby|pez pescar pescado
+¿Quién vive en el faro?|el faro|latarnia morska|vive
+La ola lleva gafas de pan.
+¿Quién decía eso?|ella|ona|quien decia eso
+Buenos días, Duende.|saludar|przywitać się|hola buenos buenas dias tardes noches
+Soy una ventana con patas.
+¿Dónde se esconde?|el escondite|kryjówka|esconde escondida
+¿Recuerdas algo?|los recuerdos|wspomnienia|recuerdas memoria
+Dame tres kilos de martes.
+No. Necesito pruebas.|las pruebas|dowody|prueba inocente culpable creo
+¿Por qué estás siempre en la torre?|la torre|wieża|campana siempre
+La luna me debe un calcetín.
+¿Para mí?|para mí|dla mnie|mi mia mio yo
+Hoy no, gracias.|hoy no|dziś nie|otro dia mañana
+Quería ver cómo vives. Perdona.|la curiosidad|ciekawość|vives perdona perdon curioso curiosa
+La puerta estaba abierta.|la puerta|drzwi|abierta
+Me manda Rosa.|Rosa|Rosa|manda tia
+Busco una cuchara.|una cuchara|łyżka|busco
+Perdona. Buenas noches.|perdona|przepraszam|perdon siento noches
+Es urgente.|urgente|pilne|prisa importante
+La luna ha llamado, no yo.
+Soy yo. ¿Puedo pasar?|soy yo|to ja|pasar entrar puedo
+Nadie.|nadie|nikt|ninguno
+Perdona, ya me voy.|ya me voy|już idę|perdona voy adios
+¿Puedo ver tu casa?|tu casa|twój dom|ver casa visitar
+A ninguna parte.|a ninguna parte|donikąd|nada ningun paseo
+A la luna, por la escalera.
+¿Me lo cuentas?|cuéntame|opowiedz mi|cuentas contar historia
+Entré en tu casa sin llamar. Perdona.|la verdad|prawda|entre casa llamar perdona
+Me lo ha dicho alguien.|alguien|ktoś|dicho
+Nada, nada. Es una pregunta tonta.|nada|nic|tonta tonto olvidalo
+Sí, eso.|sí|tak|eso exacto claro
+No, otra cosa.|no|nie|otra cosa
+Quiero hablar de otra cosa.|otra cosa|coś innego|cambiar tema
+Hasta luego.|adiós|do widzenia|luego chao pronto mañana voy
+¿Cómo se llama este sitio?|este sitio|to miejsce|lugar sitio llama letrero cartel tienda
+¿Qué recuerdas de aquella noche?|aquella noche|tamta noc|recuerdas
+Queremos hablar contigo.|una conversación|rozmowa|hablar conversar
+Necesito una herramienta.|una herramienta|narzędzie|herramientas necesito
+¡Gracias!|gracias|dziękuję|si
+Quizás más tarde.|más tarde|później|luego despues quizas
+¿Jugamos a las letras?|las letras|litery|jugamos jugar juego partida
+Quiero comprar y vender.|el mercado|targ|comprar vender compro vendo precio
+¿Puedo ver los muebles?|los muebles|meble|mueble silla mesa cama catalogo
+¿Dónde puedo construir?|el terreno|teren, działka|donde construir sitio
+Quiero construir una casa.|una casa|dom|construir permiso
+Tengo fotos nuevas.|mis fotos|moje zdjęcia|foto fotos nuevas postales
+Más tarde.|más tarde|później|luego despues ahora
+Aquí tienes las monedas.|las monedas|monety|dinero pago toma
+¿Cómo gano doscientas monedas?|ganar dinero|zarabiać|dinero monedas gano trabajo
+¡Sé la palabra!|la palabra|słowo|se
+Tengo que pensarlo.|pensar|myśleć|pensarlo luego
+Voy a contarlo.|contarlo|opowiedzieć o tym|contar amigo
+Vamos a pensarlo.|pensar|myśleć|pensarlo luego
+Me voy.|adiós|do widzenia|voy
+La dejo aquí.|dejar|zostawić|dejo dejarla quedarse
+La borro.|borrar|zmazać|borro borrarla limpiar
+¿Qué ritmo es ese?|el ritmo|rytm|musica golpe
+¿Qué escondes ahí?|el secreto|tajemnica|escondes esconder escondido
+He encontrado un libro. ¿Es tuyo?|el libro|książka|encontrado tuyo
+He recogido los huevos.|los huevos|jajka|huevo gallinas recogido
+He encontrado un huevo en la hierba.|el huevo|jajko|hierba gallina
+Sí, me siento.|sentarse|usiąść|siento si jugar
+Solo miro.|mirar|patrzeć|miro solo
+Sí, seguimos.|seguir|grać dalej, kontynuować|seguimos si
+No, una partida nueva.|una partida nueva|nowa gra|nueva empezar otra
+Ahora no.|ahora no|nie teraz|luego tarde
+¡Vamos!|vamos|chodźmy|si empezamos claro
+Tú y yo.|tú y yo|ty i ja|dos solos nosotros
+Repasamos las palabras de oro.|repasar|powtarzać|repasamos oro palabras
+Otra partida.|otra partida|jeszcze jedna gra|jugar otra revancha
+Vale, espero aquí.|esperar|czekać|espero aqui
+Muy bien.|vale|dobrze|bien
+Prefiero no decir nada.|el silencio|milczenie|callar nada prefiero
+Estoy de acuerdo.|de acuerdo|zgoda|si vale acuerdo
+Espera, vamos a hablarlo.|espera|poczekaj|hablarlo hablar no
+¿Por qué está vacío el tablón de la plaza?|el tablón|tablica|vacio plaza
+¿Qué piensas del tablón?|el tablón|tablica|piensas opinas plaza
+Entiendo que te moleste.|entender|rozumieć|entiendo comprendo molesta razon
+Las palabras son de todos.|todos|wszyscy|palabras
+¿Por qué borras el tablón?|borrar|ścierać|borras trapo
+Mi abuela es un tablón.
+¡A mí también me gusta!|me gusta|podoba mi się|gusta bonito tambien
+¿Y los que están en contra?|en contra|przeciw|contra enfadados
+El tablón sabe a queso.
+¿Cuándo puedo verlo?|¿cuándo?|kiedy?|cuando hora verlo
+Voy a buscarla.|buscar|szukać|voy buscarla
+La postal tiene hambre.
+Tengo tu foto.|tu foto|twoje zdjęcie|foto tengo
+¿Cómo era la frase?|la frase|zdanie|era
+Ya me acuerdo.|ya me acuerdo|już pamiętam|acuerdo recuerdo gracias
+¿Necesitas alguna foto?|las postales|pocztówki|necesitas postal foto encargo
+¿Para quién son los higos del sótano?|los higos|figi|higo sotano tarro
+En el tarro pone «para cuando vuelvas».|el tarro|słoik|pone escrito vuelvas leido
+Entonces, ¿me los puedo comer?|comer|jeść|comerlos puedo
+Perdona. No pregunto más.|perdona|przepraszam|perdon pregunto
+Me pierdo en tu familia. ¿Quién es quién?|tu familia|twoja rodzina|familia quien parientes
+Primos lejanos.|primos|kuzyni|lejanos primo prima
+Familia.|familia|rodzina|
+No lo sé.|no sé|nie wiem|se idea
+¿Quién es la señora del retrato?|el retrato|portret|señora abuela
+¿Cómo se llaman esos vientos?|la rosa de los vientos|róża wiatrów|vientos llaman nombres
+¿Para quién es el jarabe?|el jarabe|syrop|medicina
+¿A quién escribes por la noche?|la hoja en blanco|czysta kartka|escribes carta hoja noche
+¿Por qué guardas papeles vacíos?|los papeles|papiery|papel vacios guardas
+¿Cómo vas a sacar la barca de casa?|la barca|łódka|barco sacar
+¿De quién es ese pincel?|el pincel|pędzel|pintura
+¿Para quién son las siete velas iguales?|las velas|świece|vela siete
+¿Quién es el hermano de la foto doblada?|el hermano|brat|foto doblada
+¿Te ayudo con la cena?|la cena|kolacja|ayudo ayudar ayuda cenar
+¿Qué tiene ese sitio?|ese sitio|to miejsce|sitio lugar silla plato tiene nerviosa
+Una silla es una silla.|la silla|krzesło|igual
+La cena vive en Madrid.
+Voy a mirar.|mirar|popatrzeć|voy ver miro
+Ahora no puedo.|ahora no|nie teraz|puedo luego
+Una silla con paciencia.|la paciencia|cierpliwość|paciente
+Aquí se sentaba alguien.|alguien|ktoś|sentaba persona
+Tiene pintura azul en el asa.|la pintura azul|niebieska farba|azul asa color
+Es una taza vieja, nada más.|la taza|kubek|vieja nada
+¿Qué hay para cenar?|la cena|kolacja|cenar hay sopa comida
+Vale, lo tengo.|entendido|zrozumiano|vale tengo claro entiendo
+¿Puedes repetirlo?|repetir|powtórzyć|repetirlo otra vez repite
+La sopa está debajo del gato.
+¿Cómo era la receta?|la receta|przepis|sopa era
+¿Ponemos la mesa?|la mesa|stół|poner ponemos platos
+Rosa te invita a cenar esta noche.|una invitación|zaproszenie|invita invitar cena cenar rosa
+Pan, claro. Y hambre.|el pan|chleb|hambre
+Un paraguas para la sopa.
+Déjalo, lo pienso otra vez.|pensar|myśleć|dejalo pienso
+Entonces ven. Ella también tiene preguntas.|las preguntas|pytania|ven venir pregunta
+Trae tu martillo enamorado.
+Por eso te invito.|invitar|zapraszać|eso invito si
+Cenamos velas con patatas.
+¿Por qué lo pones ahí, Paco?|el pan|chleb|pones ahi trozo flor
+¿Preferís no hablar de eso?|el silencio|milczenie|callar preferis hablar
+Si preferís que no hablemos de eso, lo entiendo.|el silencio|milczenie|callar preferis hablar entiendo
+¡Qué buen tiempo hace!|el tiempo|pogoda|buen sol calor
+¿Conoces esa silla?|la silla|krzesło|conoces
+¿Quién quiere más sopa?|la sopa|zupa|quiere mas
+¿Para quién es esa vela, Luz?|la vela|świeca|quien
+Qué vela tan bonita. ¿Hay postre?|el postre|deser|dulce bonita
+¿Cómo estás, tía?|¿cómo estás?|jak się czujesz?|estas tal
+Sigue. Una silla vacía también es una invitación.|seguir|robić dalej|sigue poner plato invitacion si
+Para. Ya puedes descansar.|descansar|odpoczywać|para parar descansa basta
+Vale.|vale|dobrze, zgoda|bien acuerdo si claro
+Gracias.|gracias|dziękuję|muchas vale
+Vale. Otro día.|otro día|innym razem|vale luego manana
+Vale. Lo escribo yo.|escribir|pisać|escribo vale yo
+Vale. No diré nada.|callar|nic nie mówić|callo secreto nada dire vale prometo
+Volveré.|volver|wrócić|vuelvo luego otro dia
+Perdón. Otra vez.|otra vez|jeszcze raz|perdon repetir repito
+¡Perfecto!|¡perfecto!|świetnie!|bien muy genial
+El plato quiere ser alcalde.
+No. Cambié de tema para no hacerle daño.|la verdad|prawda|no cambie tema daño
+Sí, claro. Una prima.|una prima|kuzynka|si claro creo
+¡Qué hambre! Gracias, tía.|el hambre|głód|gracias comer rico
+¿Para quién es el plato de más?|el plato de más|dodatkowy talerz|plato quien mas
+El tenedor vive en Portugal.
+Buscamos las palabras perdidas.|las palabras|słowa|buscamos palabra perdidas
+Todavía no lo sabemos.|no sabemos|nie wiemy|todavia sabemos se
+Tengo doce años de pan.
+Sí, con patatas, por favor.
+El martes es muy alto.
+Mide un metro y medio.
+A las ocho y media.
+Me duele la mesa.
+¿Para quién es la sal?|la sal|sól|quien para paco pan
+¿Para quién son los clavos?|los clavos|gwoździe|quien para pedro clavo
+¿Para quién es el aceite?|el aceite|oliwa|quien para lola barril
+¿Para quién es el papel?|el papel|papier|quien para ines cartas
+¿Para quién es la cera?|la cera|wosk|quien para luz velas
+¿Para quién son las semillas?|las semillas|nasiona|quien para maria semilla sembrar
+¿Para quién es el café?|el café|kawa|quien para rosa
+¿Para quién son las tizas?|las tizas|kreda|quien para luis tiza escuela
+¿Qué llevas en el barco?|la carga|ładunek|llevas traes barco cubierta cosas
+¿Cuándo sales al mar?|salir al mar|wypływać w morze|cuando sales vas mar barco hora dia
+¿Cómo traigo los troncos?|traer los troncos|przywieźć kłody|como traigo llevar tronco troncos madera carro bosque
+¿Dónde puedo serrar un tronco?|serrar|piłować|donde puedo sierra tronco madera cortar caballete
+`;
+const M=new Map();for(const w of T.trim().split('\n')){const [z,t,pl,kl]=w.split('|');M.set(z.trim(),{t:(t||'').trim(),pl:(pl||'').trim(),kl:(kl||'').trim()})}
+/* zdanie spoza listy: najdłuższe słowo, które coś znaczy */
+const PUSTE=new Set('el la los las un una unos unas de del al a en y o que por para con me te se le lo mi tu su es son está esta este ese esa eso muy ya aquí ahí pues no sí hay más cómo qué quién dónde cuándo cuál también puedo puedes quiero tengo tienes'.split(' '));
+export function temat(es){const m=M.get(es);if(m)return m;const l=es.replace(/[^\p{L} ]+/gu,'').split(/\s+/).filter(x=>x&&!PUSTE.has(x.toLowerCase())).sort((a,b)=>b.length-a.length);return{t:(l[0]||es.replace(/[^\p{L} ]+/gu,'')).toLowerCase(),pl:'',kl:'',brak:1}}
+export const TEMATY=()=>[...M].map(([es,m])=>({es,...m}));

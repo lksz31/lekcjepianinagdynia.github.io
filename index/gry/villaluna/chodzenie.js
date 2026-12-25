@@ -1,6 +1,7 @@
 /* Mieszkańcy nigdy się nie przenoszą: każdy krok jest widoczny. Drogi liczy siatka co metr na całej okolicy (drogi
    bite są tańsze niż łąka), a wnętrze domu cioci – dokładniejsze szukanie z gra.js. */
 import * as X from './silnik.js';
+import {MLYN} from './molino.js';
 import * as W from './swiat.js';
 import {SCHODY_PIESZO} from './port.js';
 import {SCH,naSchodach,doUV} from './klif.js';
@@ -10,10 +11,10 @@ const X0=-196,Z0=-98,SZ=432,WY=334,N=SZ*WY,ix=(x,z)=>Math.round(x-X0)+Math.round
 const stan=new Int8Array(N),wys=new Float32Array(N),kosz=new Float32Array(N),g=new Float32Array(N),skad=new Int32Array(N),czas=new Int32Array(N),zam=new Int32Array(N);let bieg=0,kubly=null;
 const naMoscie=(x,z)=>Math.abs(z-X.MOST.z)<=1&&x>X.MOST.a-1.4&&x<X.MOST.b+1.4,naPomoscie=(x,z)=>Math.abs(x-73)<1.05&&z<-61.5&&z>-85.3||x>73&&x<77.2&&z<-79.4&&z>-85.3;
 const wysokosc=(x,z)=>naMoscie(x,z)?W.grunt(x,z,X.MOST.y+1):naPomoscie(x,z)?W.grunt(x,z,X.MORZE+2):naKladce(x,z)?W.grunt(x,z,W.ziemia(x,z)+1.5):W.ziemia(x,z);
-function przygotuj(){kubly=new Map();for(const p of X.przeszkody){if(p.zywy||!p.r||p.poz)continue;const r=p.r+.34;for(let a=Math.floor((p.x-r)/8);a<=Math.floor((p.x+r)/8);a++)for(let b=Math.floor((p.z-r)/8);b<=Math.floor((p.z+r)/8);b++){const k=a+','+b;(kubly.get(k)||kubly.set(k,[]).get(k)).push([p.x,p.z,r])}}}
+function przygotuj(){kubly=new Map();for(const p of [...X.przeszkody,...OMIJAJ.map(([x,z,r])=>({x,z,r}))]){if(p.zywy||!p.r||p.poz)continue;const r=p.r+.34;for(let a=Math.floor((p.x-r)/8);a<=Math.floor((p.x+r)/8);a++)for(let b=Math.floor((p.z-r)/8);b<=Math.floor((p.z+r)/8);b++){const k=a+','+b;(kubly.get(k)||kubly.set(k,[]).get(k)).push([p.x,p.z,r])}}}
 function wolne(i){ // 1 – można stanąć, 2 – nie
   if(stan[i])return stan[i]===1;const x=srX(i),z=srZ(i),h=wys[i]=wysokosc(x,z),most=naMoscie(x,z)||naPomoscie(x,z);let ok=true;
-  if(!most){if(h<X.MORZE+.12&&z<-40)ok=false;else if(gdzie(x,z)>=0&&!naKladce(x,z)&&mokroD(x,z)<.25)ok=false;else if(z>-66&&Math.abs(x-X.srodekKan(z))<10&&h<X.lustroRzeki(z)+.1)ok=false;else if(x>10&&x<92&&z>45&&z<92&&(jezD(x,z)<.3||bagD(x,z)<.2||x>46&&x<82&&Math.abs(z-strumyk(x))<(x>52.4&&x<58?3:1.2)&&Math.abs(x-KRAS.brod)>.8||h<-18&&h<X.lustroRzeki(z)+.2))ok=false;
+  if(!most){if(h<X.MORZE+.12&&z<-40)ok=false;else if(gdzie(x,z)>=0&&!naKladce(x,z)&&mokroD(x,z)<.25)ok=false;else if(z>-66&&Math.abs(x-X.srodekRzeki(z))<10&&h<X.lustroRzeki(z)+.1)ok=false;else if(x>10&&x<92&&z>45&&z<92&&(jezD(x,z)<.3||bagD(x,z)<.2||x>46&&x<82&&Math.abs(z-strumyk(x))<(x>52.4&&x<58?3:1.2)&&Math.abs(x-KRAS.brod)>.8||h<-18&&h<X.lustroRzeki(z)+.2))ok=false;
     // schody mają własną, stałą drogę (łącznik), więc pola pod nimi i przy krawędzi nie należą do siatki
     else if(x>50&&x<84&&z<-22&&z>-56){const [u,v]=doUV(x,z);if(u>-SCH.L-SCH.sp-.8&&u<SCH.L+SCH.sp+.8&&v>6.2&&v<SCH.v0+SCH.sz*SCH.n+1.2||u<-9&&u>-15.4&&v>4.4&&v<13.4)ok=false}}
   if(ok&&!naMoscie(x,z))for(const [a,b,r] of kubly.get(Math.floor(x/8)+','+Math.floor(z/8))||[])if((x-a)**2+(z-b)**2<r*r){ok=false;break}
@@ -33,7 +34,13 @@ function najblizsze(x,z){const o=ix(x,z);if(o>=0&&o<N&&wolne(o)&&!zakatek(o))ret
 /* po linii prostej: czy każdy metr jest wolny i niezbyt stromy */
 function prosto(x1,z1,x2,z2){const n=Math.ceil(Math.hypot(x2-x1,z2-z1)/.5);let p=ix(x1,z1);if(!wolne(p))return false;for(let i=1;i<=n;i++){const q=ix(x1+(x2-x1)*i/n,z1+(z2-z1)*i/n);if(q!==p&&!przejscie(p,q,1))return false;p=q}return true}
 export const drogaCzysta=(a,b,x,z)=>czysto(a,b,x,z);
-export function trasa(x1,z1,x2,z2){
+/* na moście wszyscy idą środkiem desek, a przy jego końcach najpierw stają na wprost wejścia */
+const PAS=z=>X.MOST.z+X.kl((z-X.MOST.z)*.35,-.35,.35);
+function przezMost(w,x1,z1){const o=[],K=[X.MOST.a-1,X.MOST.b+1];let p={x:x1,z:z1};for(const c of w){const E=K.filter(e=>(p.x-e)*(c.x-e)<0).sort((a,b)=>(a-b)*Math.sign(c.x-p.x));for(const e of E){const z=p.z+(c.z-p.z)*(e-p.x)/(c.x-p.x);if(Math.abs(z-X.MOST.z)<2.4)o.push({x:e,z:PAS(z)})}o.push(c.x>K[0]&&c.x<K[1]&&Math.abs(c.z-X.MOST.z)<1.7?{...c,z:PAS(c.z)}:c);p=c}return o}
+/* miejsca, które mieszkańcy omijają, choć nic tam na stałe nie stoi (na przykład postój wozu): [x,z,promień] */
+export const OMIJAJ=[];
+export function trasa(x1,z1,x2,z2){const t=trasa0(x1,z1,x2,z2);return t&&przezMost(t,x1,z1)}
+function trasa0(x1,z1,x2,z2){
   if(!kubly)przygotuj();const s=najblizsze(x1,z1),c=najblizsze(x2,z2);if(s<0||c<0)return null;if(prosto(x1,z1,x2,z2))return[{x:x2,z:z2}];
   bieg++;const kop=[s],f=new Map(),cx=c%SZ,cz=c/SZ|0,hh=i=>Math.hypot(i%SZ-cx,(i/SZ|0)-cz);g[s]=0;czas[s]=bieg;skad[s]=-1;f.set(s,hh(s));let n=0;
   const wgl=i=>f.get(i),do_=k=>{let i=kop.length;kop.push(k);while(i){const o=i-1>>1;if(wgl(kop[o])<=wgl(k))break;kop[i]=kop[o];i=o}kop[i]=k},zd=()=>{const w=kop[0],k=kop.pop();if(kop.length){let i=0;for(;;){let d=2*i+1;if(d>=kop.length)break;if(d+1<kop.length&&wgl(kop[d+1])<wgl(kop[d]))d++;if(wgl(kop[d])>=wgl(k))break;kop[i]=kop[d];i=d}kop[i]=k}return w};
@@ -49,31 +56,38 @@ let lacz=null;const lacznik=()=>lacz??=(()=>{const a=najblizsze(SCHODY_PIESZO[0]
 const obr=(k,c,t)=>k+Math.atan2(Math.sin(c-k),Math.cos(c-k))*t;
 /* każ postaci dokądś iść; k – w którą stronę ma potem patrzeć; srodkiem – gotowe punkty na początek trasy (np. drzwi domu) */
 export function kaz(q,x,z,k,o={}){if(q.dokad&&Math.hypot(q.dokad.x-x,q.dokad.z-z)<.3){q.dokad.k=k;return}q.za=null;if(Math.hypot(q.x-x,q.z-z)<.35){q.dokad=null;q.tr=null;q.k0=k;return}
-  const p=o.srodkiem||[],s=p.at(-1)||q,t=o.gotowa||trasa(s.x,s.z,x,z);q.dokad={x,z,k};q.tr=t?[...p,...t]:null;q.v=o.v||1.55;q.brak=!t;q.czeka=0;if(!t)q.dokad=null}
+  const p=o.srodkiem||[],s=p.at(-1)||q,t=o.gotowa||trasa(s.x,s.z,x,z);q.dokad={x,z,k};q.tr=t?[...p,...t]:null;q.v=o.v||1.55;q.brak=!t;q.czeka=0;q.byl=[{x:q.x,z:q.z}];if(!t)q.dokad=null}
+/* na krętych schodach młyna dwie osoby się nie miną: mieszkaniec cofa się i przepuszcza gracza */
+const naKretych=q=>q.wew&&q.y>MLYN.y+.3&&q.y<MLYN.y+3.0&&Math.hypot(q.x-MLYN.x,q.z-MLYN.z)<3.2;
 export function staj(q){q.tr=null;q.dokad=null;q.za=null}
+/* rzeczy, które ktoś położył na ziemi: {x,z,y,r}; mieszkańcy je obchodzą */
+export const LEZA=new Set();
 /* krok jednej postaci; zwraca, jak żywo idzie (0–1). ludzie: osoby grające w pobliżu */
 export function krok(q,dt,ludzie,npc,przepros){
   if(q.za){const c=q.za();if(c){const d=Math.hypot(c.x-q.x,c.z-q.z);q.zaOd=(q.zaOd||0)-dt;if(d<2.1){q.tr=null}else if(q.zaOd<=0&&(d>3||q.tr)){q.zaOd=.7;const od=d>90?null:prosto(q.x,q.z,c.x,c.z)?[{x:c.x,z:c.z}]:trasa(q.x,q.z,c.x,c.z);q.tr=od}q.v=d>9?6.1:d>4.5?4.4:2.6}else q.tr=null}
   if(!q.tr||!q.tr.length){q.ide=X.mix(q.ide||0,0,1-Math.exp(-dt*8));return q.ide}
-  let c=q.tr[0],a=c.x-q.x,b=c.z-q.z,d=Math.hypot(a,b);while(d<.22&&q.tr.length>1){q.tr.shift();c=q.tr[0];a=c.x-q.x;b=c.z-q.z;d=Math.hypot(a,b)}
+  let c=q.tr[0],a=c.x-q.x,b=c.z-q.z,d=Math.hypot(a,b);while(d<.22&&q.tr.length>1){(q.byl??=[]).push(q.tr.shift());if(q.byl.length>14)q.byl.shift();c=q.tr[0];a=c.x-q.x;b=c.z-q.z;d=Math.hypot(a,b)}
   if(d<.12){q.tr=null;if(q.dokad){q.k0=q.dokad.k??q.k;q.dokad=null}return q.ide}
   const n=Math.atan2(a,b);let v=q.v;
   // ktoś stoi na drodze: najpierw przystanąć, potem obejść
   let kto=null;for(const o of ludzie){const u=o.x-q.x,w=o.z-q.z,l=Math.hypot(u,w);if(l<1.25&&Math.abs((o.y??q.y)-q.y)<1.6&&(u*a+w*b)/(l*d+.001)>.45)kto=o}
   q.cisk=Math.max(0,(q.cisk||0)-dt);if(!kto&&!q.cisk)for(const i in npc){const o=npc[i];if(o===q||!o.jest)continue;const u=o.x-q.x,w=o.z-q.z,l=Math.hypot(u,w);if(l<.95&&(u*a+w*b)/(l*d+.001)>.5&&!(o.tr&&i<q.id)){kto=o;break}}
-  if(kto){q.czeka=(q.czeka||0)+dt;v=0;if(q.czeka>.8){q.czeka=0;if(ludzie.includes(kto)&&przepros)przepros(q);/* w wąskim przejściu mieszkańcy po chwili przeciskają się obok siebie */else if(!ludzie.includes(kto)&&(q.proby=(q.proby||0)+1)>2){q.proby=0;q.cisk=2.2}for(const s of [1,-1,1.8,-1.8]){const x=q.x+Math.cos(n)*s*1.15+Math.sin(n)*.8,z=q.z-Math.sin(n)*s*1.15+Math.cos(n)*.8;if(wolne(ix(x,z))||q.wDomu){q.tr.unshift({x,z});if(q.tr.length>2&&Math.hypot(q.tr[1].x-q.x,q.tr[1].z-q.z)<2)q.tr.splice(1,1);break}}}}
+  if(kto){q.czeka=(q.czeka||0)+dt;v=0;if(q.czeka>.5&&q.byl?.length&&ludzie.includes(kto)&&naKretych(q)){przepros?.(q);q.tr=q.byl.reverse();q.byl=[];q.dokad=null;q.czeka=0;q.mysl=8;return q.ide}if(q.czeka>.8){q.czeka=0;if(ludzie.includes(kto)&&przepros)przepros(q);/* w wąskim przejściu mieszkańcy po chwili przeciskają się obok siebie */else if(!ludzie.includes(kto)&&(q.proby=(q.proby||0)+1)>2){q.proby=0;q.cisk=2.2}for(const s of [1,-1,1.8,-1.8]){const x=q.x+Math.cos(n)*s*1.15+Math.sin(n)*.8,z=q.z-Math.sin(n)*s*1.15+Math.cos(n)*.8;if(wolne(ix(x,z))||q.wDomu){q.tr.unshift({x,z});if(q.tr.length>2&&Math.hypot(q.tr[1].x-q.x,q.tr[1].z-q.z)<2)q.tr.splice(1,1);break}}}}
   else{q.czeka=Math.max(0,(q.czeka||0)-dt);if(!q.czeka)q.proby=0}
   q.k=obr(q.k,n,1-Math.exp(-dt*7));const zw=Math.max(.15,Math.cos(Math.atan2(Math.sin(n-q.k),Math.cos(n-q.k)))),s=Math.min(d,v*zw*dt);let mx=a/d*s,mz=b/d*s;
   /* ciało o ciało: ruch w stronę kogoś, kto już jest blisko, zamienia się w obejście */if(!q.wDomu)for(const i in npc){const o=npc[i];if(o===q||!o.id||!tuStoi(o)||Math.abs(o.y-q.y)>1.5)continue;const u=q.x-o.x,w=q.z-o.z,l=Math.hypot(u,w)||.01,g=grub(q)+grub(o)+.03;if(l<g){const n=(mx*u+mz*w)/l;if(n<0){mx-=u/l*n;mz-=w/l*n}}}
+  /* skrzynka albo kłoda na drodze: obejść z tej strony, z której bliżej; jeśli leży tam, dokąd się szło, wystarczy stanąć obok */
+  if(LEZA.size&&!q.wDomu){q.omT=Math.max(0,(q.omT||0)-dt);for(const o of LEZA){if(!o.r||Math.abs(o.y-q.y)>1.2)continue;const u=q.x-o.x,w=q.z-o.z,l=Math.hypot(u,w)||.01,g=grub(q)*.8+o.r;if(l>g+.05)continue;if(Math.hypot(c.x-o.x,c.z-o.z)<g){if(q.tr.length>1){q.tr.shift();return q.ide}if(l<g+.04){q.tr=null;if(q.dokad){q.k0=q.dokad.k??q.k;q.dokad=null}return q.ide}}
+    const n=(mx*u+mz*w)/l;if(n>=0)continue;if(!q.omT)q.omB=w*mx-u*mz>=0?1:-1;q.omT=1.2;const wy=Math.max(0,g-l)*dt*6;mx=q.omB*w/l*s+u/l*wy;mz=-q.omB*u/l*s+w/l*wy}}
   q.x+=mx;q.z+=mz;const y=W.grunt(q.x,q.z,Math.max(q.y,wDomu(q)?q.y:wysokosc(q.x,q.z)));q.y=X.mix(q.y,y,1-Math.exp(-dt*12));q.krok+=s*2.1*1.3/q.h;
   q.ide=X.mix(q.ide||0,v?Math.min(1,.55+v*.12):0,1-Math.exp(-dt*8));return q.ide}
 const wDomu=q=>q.wDomu;
 /* Nikt w nikogo nie wchodzi. Każdy ma swoją grubość (z łapami i ogonem); kto idzie, ten się odsuwa na swoją prawą stronę,
    kto stoi, robi najwyżej pół kroku, a kto pracuje albo siedzi, zostaje na miejscu. */
-const GRUB={rosa:.38,paco:.37,maria:.42,ines:.42,luis:.41,pedro:.39,mar:.34,duende:.37,luz:.37,ladron:.42,kram:.33},grub=q=>GRUB[q.id]||.4;
+const GRUB={benito:.40,carmen:.38,nico:.30,trini:.27,rosa:.38,paco:.37,maria:.42,ines:.42,luis:.41,pedro:.39,mar:.34,duende:.37,luz:.37,ladron:.42,kram:.33},grub=q=>GRUB[q.id]||.4;
 export const odstep=(q,o)=>grub(q)+grub(o)+.1;
 const tuStoi=q=>q.jest&&!q.wDomu&&!q.stol,twardy=q=>q.zaj||q.siad||q.rozm,naKroku=q=>q.tr?.[0]?.s;
-const przesun=(q,x,z)=>{const a=ix(q.x,q.z),b=ix(q.x+x,q.z+z);if(b!==a&&!wolne(b)&&wolne(a))return false;if(b!==a&&Math.abs(wysokosc(srX(a),srZ(a))-wysokosc(srX(b),srZ(b)))>.7)return false;q.x+=x;q.z+=z;return true};
+const przesun=(q,x,z)=>{if(q.x>X.MOST.a&&q.x<X.MOST.b&&Math.abs(q.z-X.MOST.z)<1.2&&Math.abs(q.z+z-X.MOST.z)>.85)return false;const a=ix(q.x,q.z),b=ix(q.x+x,q.z+z);if(b!==a&&!wolne(b)&&wolne(a))return false;if(b!==a&&Math.abs(wysokosc(srX(a),srZ(a))-wysokosc(srX(b),srZ(b)))>.7)return false;q.x+=x;q.z+=z;return true};
 export function rozsun(npc,dt){const l=[];for(const i in npc){const q=npc[i];if(q.id&&tuStoi(q))l.push(q)}
   for(let i=0;i<l.length;i++)for(let j=i+1;j<l.length;j++){const q=l[i],o=l[j];let a=o.x-q.x,b=o.z-q.z;const g=odstep(q,o),d=Math.hypot(a,b);if(d>=g||Math.abs(q.y-o.y)>1.5||naKroku(q)&&naKroku(o))continue;if(d<.02){a=Math.sin(i*2.4);b=Math.cos(i*2.4)}else{a/=d;b/=d}
     const w=s=>twardy(s)?0:s.tr?1:.35,wq=w(q),wo=w(o),s=wq+wo;if(!s)continue;/* futro już się styka: cofają się od razu, resztę odstępu robią powoli */const ile=Math.max(g-.09-d,Math.min(g-d,dt*4));let reszta=0;

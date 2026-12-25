@@ -25,9 +25,13 @@ export const SKARPA=(()=>{const l=[],P=i=>KRAWEDZ[Math.max(0,Math.min(KRAWEDZ.le
   return o.map((p,i)=>{const a=o[Math.max(0,i-1)],b=o[Math.min(n,i+1)],u=b[0]-a[0],v=b[1]-a[1],d=Math.hypot(u,v);return[...p,v/d,-u/d,s.at(-1)*i/n]})})();
 export function doSkarpy(u,v){let n=1e9,z=1;for(let i=0;i<SKARPA.length-1;i++){const a=SKARPA[i],b=SKARPA[i+1],x=b[0]-a[0],y=b[1]-a[1],t=Math.max(0,Math.min(1,((u-a[0])*x+(v-a[1])*y)/(x*x+y*y))),p=u-a[0]-x*t,q=v-a[1]-y*t,d=p*p+q*q;if(d<n){n=d;z=p*y-q*x>0?1:-1}}return Math.sqrt(n)*z}
 export const DROGA_PORT=[[44,12,1.2],[48,-4,1.3],[51.5,-18,1.4],[55.5,-30,1.5],[57.9,-38.6,1.5],[57.7,-44.2,1.5]];
+/* odnoga drogi do tarasu na górze schodów */
+export const DROGA_SCHODY=[[57.9,-38.6],[60.3,-38.5],[63.1,-38.3],[66.3,-38.2]];
 /* boisko na plaży: wyrównany piasek */
 export const BOISKO={x:66.2,z:-62.5,dl:4.6,sz:2.3,y:-26+1.27};
 export const naBoisku=(x,z,h)=>{const d=Math.max(Math.abs(x-BOISKO.x)-BOISKO.dl-.8,Math.abs(z-BOISKO.z)-BOISKO.sz-.8);return d<2.4?lM(BOISKO.y,h,lG(0,2.4,d)):h};
+/* wysokość łąki przy deskach na górze schodów: próg ma kilka centymetrów */
+export const TARAS=1.45;
 export function rzezbaPortu(x,z,h,odl){
   if(x<30||x>92||z<-72||z>16)return h;
   const [u,v]=doUV(x,z);
@@ -41,6 +45,8 @@ export function rzezbaPortu(x,z,h,odl){
   if(a<6&&(v<7.6||u<-6.5))h=lM(1.42,h,lG(.2,5.5,a+q*.5));
   // urwisko: od krawędzi cypla w dół; u stóp, z obu stron szybu dźwigu, leży osypisko
   if(d>-2.2){const p=-24.55+Math.max(0,-17-u)+Math.max(0,-20.5-u)*1.2+Math.max(0,4.5-v)*6+Math.max(0,u+6.3)*1.5+q*lG(0,3,-17-u);h=Math.min(h,lM(h,p,lG(-2.2,-.9,d)))}
-  // skała schodzi pod stopnie: najniższy bieg w pobliżu, z zapasem na oczko siatki
-  let m=1e9;for(const p of [-1.9,-.95,0,.95,1.9])for(const r of [-1.7,0,1.7]){const s=naSchodach(u+p,v+r);if(s!==null)m=Math.min(m,s)}if(m<1e8)h=Math.min(h,Math.max(m-.4,-24.72));
+  // łąka dochodzi równo do desek tarasu, na całej jego szerokości, i kryje się pod nimi; dopiero potem zaczyna się urwisko
+  {const b=Math.max(u-6.3,-6.3-u,v-6.6,1.7-v);if(b<2.4)h=lM(TARAS,h,lG(0,2.4,b))}
+  // skała schodzi pod stopnie: najniższy bieg w pobliżu, z zapasem na oczko siatki (tu jest trzy razy gęstsza)
+  let m=1e9;for(const p of [-.8,0,.8])for(const r of [-.8,0,.8]){const s=naSchodach(u+p,v+r);if(s!==null)m=Math.min(m,s)}if(m<1e8)h=Math.min(h,Math.max(m-.4,-24.72));
   return h}

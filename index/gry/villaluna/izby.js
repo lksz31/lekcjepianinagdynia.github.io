@@ -66,7 +66,7 @@ const dywan=(a,b,k,p)=>{(wnT.dyw??=[]).push({m:tu().clone(),a,b});daj('kolor',kl
 const chleb={barra(){daj('kolor',kul(.05,3.6,.8,1,16),0,.038,0,0,0,0,odc(0xc88a42,.10));for(let i=-2;i<3;i++)daj('kolor',kul(.03,.22,.3,1.2,7),i*.062,.072,0,.5,0,0,0xeecb90)},bochen(){daj('kolor',kul(.13,1,.62,1,18),0,.07,0,0,0,0,odc(0xb87a3a,.10));for(const e of [-.4,.4])daj('kolor',kul(.05,.2,.3,2.0,8),sin(e)*.05,.145,0,e*2,0,0,0xeecb90)},bollo(){daj('kolor',kul(.055,1,.72,1,12),0,.036,0,0,0,0,odc(0xd89a4a,.10))}};
 
 /* ---------- co stoi u kogo; x: wzdłuż ściany z drzwiami, +z: strona drzwi ---------- */
-const U={
+export const U={
  paco(D){const {A,B,h1}=D;
   // piec chlebowy: podmurówka, kopuła i czarna paszcza z żarem
   na(-A,0,-1.62,PI/2,()=>{daj('mur',klocek(2.0,.86,1.36,.8),0,.43,.68);daj('gladki',klocek(2.08,.07,1.44),0,.89,.70,0,0,0,0xd8b894);daj('tynk',kul(.94,1,.86,.70,26),0,.92,.66,0,0,0,0xfff4e4);daj('mur',klocek(.86,.62,.14,.9),0,1.20,1.27);daj('szyba',klocek(.52,.36,.03),0,1.12,1.335);daj('mur',X.luk(.26,.10,.06),0,1.24,1.31);daj('tynk',klocek(.46,h1-1.5,.46),0,1.5+(h1-1.5)/2,.30,0,0,0,0xfff4e4);for(let i=0;i<8;i++)daj('zar',new THREE.IcosahedronGeometry(.03+R()*.02,0),(R()-.5)*.36,.97,1.33+R()*.02,0,0,0,0xff8a3a);
@@ -177,16 +177,16 @@ const U={
   D.lam=lampaW(.6,h1,-.2,0x5a6a50,.45);D.stol={x:-.30,z:B-.75,k:2.2,s:.20}}};
 
 /* piętro: strop z otworem na schody, stopnie, poręcz i skrytka pod schodami */
-function pietro(D){const {A,B,p2,q}=D,e=q.sch,L=2.95,z0=B-.55,z1=z0-L,sx=e*(A-.50),ws=1.0,wz=p2-PR,zo=z0-.95,x0=e*(A-ws);D.sch={sx,z0,z1,zo};
+function pietro(D){const {A,B,p2,q}=D,e=q.sch,L=2.95,z0=B-.78,z1=z0-L,ws=1.14,sx=e*(A-ws/2),wz=p2-PR,zo=z0-.95,x0=e*(A-ws);D.sch={sx,z0,z1,zo};
   // strop: trzy kawałki dookoła otworu; od spodu belki, od góry deski
   const pl=(xa,xb,za,zb)=>{if(xb-xa<.02||zb-za<.02)return;daj('tynk',klocek(xb-xa+.02,.09,zb-za+.02),(xa+xb)/2,p2-.10,(za+zb)/2,0,0,0,0xffffff);const n=Math.max(1,Math.round((zb-za)/.21)),s=(zb-za)/n;for(let i=0;i<n;i++)daj('drewno',decha(xb-xa+.02,.045,s-.006),(xa+xb)/2,p2-.022,za+(i+.5)*s,0,0,0,odc(q.podl2||0xa8804f,.08));W.podloga((xa+xb)/2,p2,(za+zb)/2,xb-xa,zb-za)};
   pl(e>0?-A:x0,e>0?x0:A,-B,B);const [a,b]=e>0?[x0,A]:[-A,x0];pl(a,b,-B,z1);pl(a,b,zo,B);for(let i=0;i<5;i++)daj('drewno',klocek(.13,.15,2*B),-A+.5+i*(2*A-1)/4*(.98),p2-.21,0,0,0,0,0x7a5a3c);
   // stopnie
   const n=17;for(let i=0;i<n;i++){const y=PR+(i+1)*wz/n,z=z0-(i+.5)*L/n;daj('drewno',decha(ws-.06,.04,L/n+.05),sx,y-.02,z,0,0,0,odc(D_.zl,.08));daj('drewno',klocek(ws-.08,wz/n,.015),sx,y-wz/n/2,z+L/n/2,0,0,0,0x7a5a3c)}for(const k of [-1,1])daj('drewno',klocek(.045,.26,Math.hypot(L,wz)),sx+k*(ws/2-.02),PR+wz/2-.10,(z0+z1)/2,0,Math.atan2(wz,L),0,D_.ja);
   const po=W.podloga(sx,PR+wz/2,(z0+z1)/2,L+.02,ws,PI/2);po.nx=wz/L;
-  // poręcz przy schodach i wokół otworu
-  const kr=x0-e*.0;for(let i=0;i<=6;i++){const u=i/6;kij(kr,PR+wz*u,z0-L*u,kr,PR+wz*u+.85,z0-L*u,.014,D_.ja)}kij(kr,PR+.85,z0,kr,PR+wz+.85,z1,.024,D_.zl);for(let i=0;i<=5;i++)kij(kr,p2,zo-(zo-z1-.0)*i/5,kr,p2+.86,zo-(zo-z1)*i/5,.014,D_.ja);kij(kr,p2+.86,zo,kr,p2+.86,z1,.024,D_.zl);for(let i=1;i<5;i++)kij(kr+e*ws*i/5,p2,zo,kr+e*ws*i/5,p2+.86,zo,.014,D_.ja);kij(kr,p2+.86,zo,kr+e*ws,p2+.86,zo,.024,D_.zl);
-  Object.assign(W.sciana(kr,z0-.05,kr,z1+.05,.03),{yy:D.y+p2/2+.6,yr:p2/2+2});Object.assign(W.sciana(kr,zo+.05,kr+e*ws,zo+.05,.03),{yy:D.y+p2+.6,yr:.75});
+  // poręcz przy schodach i wokół otworu; na trzy pierwsze stopnie wchodzi się także z boku, bo przy samej ścianie jest ciasno
+  const kr=x0-e*.0,uP=.62/L;for(let i=0;i<=5;i++){const u=uP+(1-uP)*i/5;kij(kr,PR+wz*u,z0-L*u,kr,PR+wz*u+.85,z0-L*u,.014,D_.ja)}kij(kr,PR+wz*uP+.85,z0-L*uP,kr,PR+wz+.85,z1,.024,D_.zl);kij(kr,PR,z0-L*uP,kr,PR+wz*uP+.93,z0-L*uP,.034,D_.ja);for(let i=0;i<=5;i++)kij(kr,p2,zo-(zo-z1-.0)*i/5,kr,p2+.86,zo-(zo-z1)*i/5,.014,D_.ja);kij(kr,p2+.86,zo,kr,p2+.86,z1,.024,D_.zl);for(let i=1;i<5;i++)kij(kr+e*ws*i/5,p2,zo,kr+e*ws*i/5,p2+.86,zo,.014,D_.ja);kij(kr,p2+.86,zo,kr+e*ws,p2+.86,zo,.024,D_.zl);
+  Object.assign(W.sciana(kr,z0-.62,kr,z1+.05,.03),{yy:D.y+p2/2+.6,yr:p2/2+2});Object.assign(W.sciana(kr,zo+.05,kr+e*ws,zo+.05,.03),{yy:D.y+p2+.6,yr:.75});
   // skrytka pod schodami: drzwiczki z listewek
   yT=D.y+PR;const zk=z1+.62;wnT=D;let drzS=null;na(sx,0,zk,PI,()=>{drzS=skrzydlo((ws-.08)/2,0,1,()=>{w(macierz(-(ws-.08)/2,0,0),()=>listwy(ws-.08,2.0,PR,0,D_.ja));daj('metal',kul(.018),-(ws-.16),1.1,.03,0,0,0,D_.oc)});daj('drewno',klocek(ws,.5,.03),0,PR+2.25,0,0,0,0,D_.ja)});for(let i=0,n=Math.round((L-.62)/.19),s=(L-.62)/n;i<n;i++){const zz=z0-(i+.5)*s,h=max(.02,wz*(z0-zz)/L-.20);if(h>.06)daj('drewno',klocek(.03,h,s-.006),kr+e*.03,PR+h/2,zz,0,0,0,odc(D_.zl,.08))}
   const T3=D.na;Object.assign(W.sciana(kr,zk,kr+e*ws,zk,.05),{yy:D.y+PR+.3,yr:.9});
@@ -197,7 +197,7 @@ function pietro(D){const {A,B,p2,q}=D,e=q.sch,L=2.95,z0=B-.55,z1=z0-L,sx=e*(A-.5
 export function bezKwiatow(tam){const mT=new THREE.Matrix4(),zm=new Set();for(let i=W.KWIATY.length-1;i>=0;i--){const k=W.KWIATY[i];if(tam(k)){k.m.getMatrixAt(k.i,mT);mT.elements[13]=-90;k.m.setMatrixAt(k.i,mT);zm.add(k.m);W.KWIATY.splice(i,1)}}for(const m of zm)m.instanceMatrix.needsUpdate=true}
 const sprzatnij=()=>bezKwiatow(k=>Object.values(DOMY).some(({m,sz,f})=>{const p=V(k.x,0,k.z).applyMatrix4(m.clone().invert());return abs(p.x)<sz/2+.15&&abs(p.z)<f+.15}));
 /* gdzie gospodarz staje przy swojej robocie: x, z, kierunek */
-const PRACA={paco:{x:-.1,z:-1.66,k:PI},maria:{x:2.55,z:-.55,k:PI/2+.25},ines:{x:.15,z:-.10,k:0},luis:{x:1.0,z:-2.05,k:0},luz:{x:1.75,z:-.35,k:PI/2},duende:{x:.7,z:1.5,k:2.2},kram:{x:-1.0,z:-.45,k:0},pedro:{x:2.0,z:-.10,k:PI/2}};
+export const PRACA={paco:{x:-.1,z:-1.66,k:PI},maria:{x:2.55,z:-.55,k:PI/2+.25},ines:{x:.15,z:-.10,k:0},luis:{x:1.0,z:-2.05,k:0},luz:{x:1.75,z:-.35,k:PI/2},duende:{x:.7,z:1.5,k:2.2},kram:{x:-1.0,z:-.45,k:0},pedro:{x:2.0,z:-.10,k:PI/2}};
 /* trzy domy zamyka się na klucz, a klucz leży tam, gdzie zawsze: pod doniczką, pod wycieraczką, pod kamieniem */
 const KLUCZE={luis:['la maceta','doniczka',.98,.34],ines:['el felpudo','wycieraczka',0,.36],kram:['la piedra','kamień',-1.0,.36]};
 function schowek(D,id){const [es,pl,dx,dz]=KLUCZE[id],x=D.dx+dx,z=D.f+dz,q=D.na(x,z),y=id==='ines'?D.y+PR+.004:W.ziemia(q.x,q.z);
@@ -208,6 +208,8 @@ function schowek(D,id){const [es,pl,dx,dz]=KLUCZE[id],x=D.dx+dx,z=D.f+dz,q=D.na(
   const o=new THREE.Group(),k0=D.ry;o.position.set(q.x,y,q.z);o.rotation.y=k0;o.add(g,gk);gk.position.set(0,.012,.18);gk.rotation.y=.7;gk.visible=false;scena.add(o);
   D.klucz={es,pl,czyn:'Mira debajo',p:V(q.x,y+(id==='ines'?.02:.16),q.z),g,gk,kat:0,t:0,ruch:id==='ines'?a=>{const t=a*2.2;g.rotation.z=t;g.position.set(-.34+.34*cos(t),.34*sin(t),0)}:id==='luis'?a=>{g.rotation.x=-a*.55;g.position.y=0}:a=>{g.rotation.x=-a*1.0;g.position.y=a*.05}};
   const p=D.klucz.p;w(macierz(p.x,p.y,p.z),()=>X.slowo(es,pl,0,0,0,id==='ines'?.28:.2))}
+/* te same klocki dla domów opisanych w innych plikach; S zmienia się razem z urządzanym domem */
+export const NARZ={get S(){return S},mu,bl,na,odc,deski,polka,obraz,lampaW,swieca,szafa,lozko,krz,stolik,worek,buty,kubek,ksiazkaG,donica,kuchnia,dywan,chleb,kul,D_};
 /* wnętrza stoją we własnych grupach: widać je dopiero, gdy ktoś jest blisko drzwi albo w środku */
 export function umebluj(){sprzatnij();for(const id in DOMY){const D=DOMY[id],{A,B,f,h1,p2,q,o}=D;
   const slowoW=wn=>(es,pl,x,y,z,r)=>{X.slowo(es,pl,x,y,z,r);cele.at(-1).wn=wn};
@@ -238,7 +240,7 @@ const K=.25,siatki={};
 function siatka(D,p){const k=D.id+p;if(siatki[k])return siatki[k];const nx=Math.round(2*D.A/K),nz=Math.round(2*D.B/K),w=new Uint8Array((nx+1)*(nz+1)),yL=D.y+(p?D.p2:PR),R0=.25,m=D.m.clone().invert(),lok=(x,z)=>{const q=V(x,0,z).applyMatrix4(m);return[q.x,q.z]};
   const prz=X.przeszkody.filter(q=>q.y!==undefined&&abs(q.y-yL)<1&&Math.hypot(q.x-D.wn.x,q.z-D.wn.z)<7).map(q=>[...lok(q.x,q.z),q.r]),sc=W.sciany.filter(s=>s.yy!==undefined&&s!==D.zam&&abs(yL+.9-s.yy)<s.yr&&Math.hypot(s.x1-D.wn.x,s.z1-D.wn.z)<8).map(s=>[...lok(s.x1,s.z1),...lok(s.x2,s.z2),s.r]),S_=D.sch;
   for(let j=0;j<=nz;j++)for(let i=0;i<=nx;i++){const x=-D.A+i*K,z=-D.B+j*K;let o=abs(x)<D.A-R0&&abs(z)<D.B-R0;if(o)for(const [a,b,r] of prz)if((x-a)**2+(z-b)**2<(r+R0)**2){o=false;break}if(o)for(const [a,b,c,d,r] of sc){const u=c-a,v=d-b,t=max(0,min(1,((x-a)*u+(z-b)*v)/(u*u+v*v||1)));if((x-a-u*t)**2+(z-b-v*t)**2<(r+R0-.02)**2){o=false;break}}
-    if(o&&S_&&abs(x-S_.sx)<.62&&(p?z>S_.z1-.1&&z<S_.zo+.2:z>S_.z1-.1&&z<S_.z0+.05))o=false;w[j*(nx+1)+i]=o?1:0}
+    if(o&&S_&&abs(x-S_.sx)<.68&&(p?z>S_.z1-.1&&z<S_.zo+.2:z>S_.z1-.1&&z<S_.z0+.05))o=false;w[j*(nx+1)+i]=o?1:0}
   return siatki[k]={nx,nz,w,lok}}
 const NAJ=(g,D,x,z)=>{let n=-1,d=1e9;for(let j=0;j<=g.nz;j++)for(let i=0;i<=g.nx;i++){if(!g.w[j*(g.nx+1)+i])continue;const a=(-D.A+i*K-x)**2+(-D.B+j*K-z)**2;if(a<d){d=a;n=j*(g.nx+1)+i}}return n};
 function szukajDrogi(D,p,a,b){const g=siatka(D,p),N=g.nx+1,s=NAJ(g,D,...a),c=NAJ(g,D,...b);if(s<0||c<0)return[b];const od=new Int32Array(g.w.length).fill(-1),ko=new Float32Array(g.w.length).fill(1e9),q=[[0,s]];ko[s]=0;od[s]=s;

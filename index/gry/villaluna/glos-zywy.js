@@ -1,0 +1,28 @@
+/* Głos na żywo: zdania, których nikt wcześniej nie nagrał (poprawione zdanie osoby grającej, odpowiedź ułożona przed chwilą), mówi
+   ten sam model i ten sam głos postaci, co w nagraniach. Liczy to mowa/robotnik.js, na urządzeniu. Pobranie jest duże (ok. 160 MB),
+   więc na komputerze zaczyna się samo chwilę po wejściu do gry, a na telefonie dopiero po włączeniu w notesie. Zanim model będzie
+   gotowy, i na urządzeniu, które nie nadąża, mówi zwykły głos z przeglądarki. */
+/* głosy modelu: 0–4 kobiece, 5–9 męskie. w: z czego zmieszany jest głos, p: wysokość, tempo: szybkość */
+const G=(...w)=>w;
+export const GLOSY={maria:{w:G([0,1])},mar:{w:G([1,1]),p:.97},nikt:{w:G([2,1])},ines:{w:G([3,1]),p:.98},ja:{w:G([2,1])},
+  paco:{w:G([5,1]),p:1.03},luis:{w:G([6,1]),p:.97},ladron:{w:G([7,1]),p:.97},duende:{w:G([8,1]),p:1.03},pedro:{w:G([9,1])},
+  /* te trzy głosy są w nagraniach zmieszane; proporcje dobrane tak, żeby brzmiały możliwie tak samo */
+  rosa:{w:G([0,.2],[1,.38],[2,.24],[9,.18]),p:1.08},kram:{w:G([0,-.15],[1,.77],[2,.18],[3,-.15],[7,.45],[9,-.1]),p:1},luz:{w:G([2,-.2],[4,1.05],[6,-.2],[7,.45],[9,-.1]),p:1.08,tempo:.93},
+  /* rodzina młynarza nie ma jeszcze nagrań: dwoje dorosłych i dwoje dzieci, każde z własnym głosem */
+  benito:{w:G([9,.5],[6,.5]),p:.95,tempo:.95},carmen:{w:G([0,.5],[3,.5]),p:.97},nico:{w:G([3,.6],[5,.4]),p:1.20},trini:{w:G([1,.35],[3,.65]),p:1.17,tempo:.95}};
+export function stworzGlosZywy({P,dotyk,zapisz}){
+  let r=null,wcz=null,stan='brak',postep=0,rtf=0,nr=0;const czeka=new Map(),mam=new Map();
+  /* P.glosZ: 1 – chcę, 0 – nie chcę, brak – komputer tak, telefon nie */
+  const chce=()=>P.glosZ===undefined?!dotyk&&!navigator.connection?.saveData:!!P.glosZ;
+  const moze=()=>!!(window.Worker&&window.WebAssembly&&window.isSecureContext&&crypto.subtle);
+  function wczytaj(){if(wcz||!moze())return wcz;stan='pobieram';return wcz=new Promise(ok=>{try{r=new Worker(new URL('./mowa/robotnik.js',import.meta.url),{type:'module'})}catch{stan='blad';return ok(false)}
+    r.onerror=e=>{stan='blad';console.warn('głos na żywo:',e.message||e);for(const f of czeka.values())f(null);czeka.clear();ok(false)};
+    r.onmessage=({data:d})=>{if(d.t==='postep')postep=d.p;else if(d.t==='gotowe'){rtf=d.rtf;/* wolniej niż mowa: czekałoby się dłużej, niż to warte */stan=rtf<1.15?'gotowy':'wolny';if(stan==='wolny'){r.terminate();r=null}ok(stan==='gotowy')}
+      else if(d.t==='blad'){stan='blad';wcz=null;r?.terminate();r=null;console.warn('głos na żywo:',d.b);ok(false)}else if(d.t==='mowa'){const f=czeka.get(d.nr);czeka.delete(d.nr);f?.(d.a)}};r.postMessage({t:'wczytaj'})})}
+  /* zdanie → adres dźwięku; to samo zdanie liczy się raz */
+  function zdanie(t,kto){if(stan!=='gotowy')return Promise.resolve(null);const g=GLOSY[kto]||GLOSY.nikt,k=(GLOSY[kto]?kto:'nikt')+'|'+t;if(mam.has(k))return mam.get(k);const n=++nr,p=new Promise(ok=>{czeka.set(n,a=>{if(!a)mam.delete(k);ok(a?URL.createObjectURL(new Blob([a],{type:'audio/wav'})):null)});r.postMessage({t:'mow',nr:n,tekst:t,g})});
+    mam.set(k,p);if(mam.size>80){const [k0,p0]=mam.entries().next().value;mam.delete(k0);p0.then(u=>u&&URL.revokeObjectURL(u))}return p}
+  return{chce,moze,wczytaj,zdanie,gotowy:()=>stan==='gotowy',stan:()=>({stan,postep,rtf}),
+    /* w tle, gdy gra już się toczy */
+    przygotuj(){if(chce()&&moze()&&!wcz)setTimeout(()=>{if(chce())wczytaj()},25000)},
+    wlacz(v){P.glosZ=v?1:0;zapisz();if(v)wczytaj()}}}

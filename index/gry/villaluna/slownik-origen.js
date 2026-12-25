@@ -6,6 +6,7 @@ a|do, na, o (godzinie)|łac. ad
 acaso|może, przypadkiem|od caso „przypadek”
 adelante|naprzód; proszę wejść|a + delante, od łac. inante „przed”
 adónde|dokąd|a + dónde
+adrede|umyślnie|łac. ad directum „wprost”
 al|do (a + el)|
 abajo|na dole|a + bajo, łac. bassus „niski”
 adiós|żegnaj|skrót od „a Dios” („z Bogiem”)
@@ -20,6 +21,7 @@ allí|tam|łac. ad illic
 allá|tam, hen|łac. ad illac
 anoche|wczoraj wieczorem, zeszłej nocy|łac. ad noctem
 antes|przedtem, wcześniej|łac. ante „przed”
+apenas|ledwie|a + penas „z trudem”
 aquello|tamto|łac. eccum illud
 aquí|tutaj|łac. eccum hic „oto tu”
 arriba|na górze|łac. ad ripam „do brzegu”
@@ -36,6 +38,7 @@ bu|bu! (straszenie)|okrzyk
 buenas|dobry (w powitaniach: „buenas noches”)|łac. bonus „dobry”
 casi|prawie|łac. quasi „jak gdyby”
 cerca|blisko|łac. circa „dookoła”
+ciento|sto (w liczbach 101–199)|łac. centum
 clac|klak (dźwięk)|
 claro|jasne, oczywiście|łac. clarus „jasny”; por. „klarowny”
 como|jak|łac. quomodo „w jaki sposób”
@@ -46,10 +49,12 @@ contra|przeciw|łac. contra; por. „kontra”
 cual|który, jaki|łac. qualis
 cuáles|które, jakie|łac. qualis
 cuál|który, jaki|łac. qualis
+cualquiera|ktokolwiek, byle kto|cual „który” + quiera „zechce”
 cuando|kiedy, gdy|łac. quando
 cuándo|kiedy?|łac. quando
 cuánto|ile?|łac. quantus; por. „kwant”
 cuántas|ile?|łac. quantus; por. „kwant”
+cuanto|ile, tyle ile|łac. quantus
 cuántos|ile?|łac. quantus; por. „kwant”
 de|z, od|łac. de
 del|z, od (de + el)|
@@ -58,6 +63,7 @@ delante|przed, z przodu|łac. de + in ante
 demás|pozostali, reszta|łac. de + magis „więcej”
 demasiado|za bardzo, za dużo|od más „więcej”
 dentro|w środku|łac. deintro „od wewnątrz”
+deprisa|szybko|de + prisa „pośpiech”
 desde|od (jakiegoś miejsca, czasu)|łac. de ex de: trzy przyimki naraz
 despacio|powoli|de + espacio „z przestrzenią”
 después|potem|łac. de ex post
@@ -66,6 +72,7 @@ detrás|z tyłu, za|łac. de + trans
 don|pan (przed imieniem)|łac. dominus „pan”
 donde|gdzie|łac. de unde „skąd”
 dónde|gdzie?|łac. de unde „skąd”
+doscientas|dwieście|dos „dwa” + cientas „setki”
 durante|podczas|łac. durans „trwający”
 e|i (przed słowem na „i”)|łac. et
 eh|ej, eee|
@@ -117,9 +124,12 @@ nos|nas, nam|łac. nos
 nosotros|my|łac. nos + alteros „my inni”
 nunca|nigdy|łac. numquam
 o|albo|łac. aut
+ojalá|oby|ar. „jeśli Bóg zechce”
 os|was, wam|łac. vos
+papá|tata|z mowy małych dzieci
 para|dla, żeby|łac. pro + ad
 pero|ale|łac. per hoc „przez to”
+puaj|fuj|okrzyk naśladujący plucie
 pues|więc, no|łac. post „po”
 por|przez, za|łac. pro
 porque|bo, ponieważ|por + que
@@ -130,6 +140,7 @@ quién|kto?|łac. quem
 recién|dopiero co, świeżo|łac. recens „świeży”
 perdón|przepraszam|od perdonar, łac. perdonare „darować”
 repente|de repente: nagle|łac. repente „nagle”
+según|według, zależnie od|łac. secundum „idąc za”
 shhh|ciii|okrzyk
 unos|jacyś, kilka|łac. unus
 unas|jakieś, kilka|łac. unus
@@ -263,11 +274,14 @@ bonito|ładny|od bueno „dobry”
 bueno|dobry|łac. bonus; por. „bonus”
 buen|dobry|łac. bonus; por. „bonus”
 cada|każdy|gr. kata „po”
+caído|powalony, upadły|od caer „upaść”, z łacińskiego cadere; stąd też polska kadencja
 calentito|cieplutki|zdrobnienie od „caliente”
 caliente|gorący, ciepły|łac. calens
+caliza|wapienny|od cal „wapno”, z łacińskiego calx
 callado|milczący|od callar „milczeć”
 cansado|zmęczony|od cansar „męczyć”
 casado|żonaty; zamężna|od casa „dom”
+celoso|zazdrosny|od celos „zazdrość”, gr. zelos
 cercano|bliski|łac. circa „dookoła”
 cerrado|zamknięty|od cerrar „zamykać”
 ciego|ślepy|łac. caecus
@@ -279,9 +293,11 @@ común|wspólny|łac. communis; por. „komuna”
 contento|zadowolony|łac. contentus
 corto|krótki|łac. curtus; por. „kurta”
 creíble|wiarygodny|od creer „wierzyć”
+cuarto|czwarty|łac. quartus
 culpable|winny|od culpa „wina”
 curioso|ciekawy, osobliwy|łac. curiosus „dbały, dociekliwy”
 delgado|cienki, szczupły|łac. delicatus; por. „delikatny”
+dentado|zębaty|łac. dentatus, od dens „ząb”
 desconocido|nieznany; nieznajomy|des- „nie” + conocido „znany”
 desnudo|nagi|łac. nudus; por. „nudyzm”
 desvelado|niemogący zasnąć|des- + velar „czuwać”
@@ -290,6 +306,7 @@ difícil|trudny|łac. difficilis
 distinto|inny|łac. distinctus „oddzielony”
 distraído|roztargniony|od distraer „rozpraszać”
 doble|podwójny|łac. duplus
+dorado|złocisty, zrumieniony|od dorar „złocić”, od oro „złoto”
 dulce|słodki|łac. dulcis
 duro|twardy|łac. durus
 educado|grzeczny|łac. educare „wychowywać”; por. „edukacja”
@@ -299,6 +316,7 @@ enfadado|zły, rozgniewany|od enfadar „złościć”
 enfermo|chory|łac. infirmus „niemocny”
 entero|cały|łac. integer „nietknięty”
 entornado|uchylony, niedomknięty|od tornar „obracać”
+escaso|skąpy, rzadki|łac. excarpsus „wybrany, przerzedzony”
 ese|ten (przy Tobie)|łac. ipse „sam”
 esa|ta (przy Tobie)|łac. ipsa
 eso|to (o czym mówisz)|łac. ipsum
@@ -316,6 +334,7 @@ flojo|słaby, luźny|łac. fluxus „płynący”
 fresco|świeży|germ. frisk; por. „fresk” na świeżym tynku
 frío|zimny|łac. frigidus
 fuerte|silny|łac. fortis; por. „forteca”
+genealógico|genealogiczny|gr. genea „ród” + logos „nauka”
 gordo|gruby|łac. gurdus „tępy”
 gracioso|zabawny|łac. gratia „wdzięk”
 grande|duży|łac. grandis
@@ -327,14 +346,19 @@ horrible|okropny|łac. horribilis
 hueco|pusty w środku|pochodzenie niepewne
 húmedo|wilgotny|łac. humidus
 impaciente|niecierpliwy|łac. impatiens
+injusto|niesprawiedliwy|łac. iniustus
 interesante|ciekawy|od „interesar”, łac. interesse „być pomiędzy, mieć znaczenie”
 maduro|dojrzały|łac. maturus
+mimado|rozpieszczony|od mimar „rozpieszczać”
+normal|normalny|łac. normalis „według miary”
 ofendido|urażony|od ofender „obrażać”
+paciente|cierpliwy|łac. patiens „znoszący”
 pelirrojo|rudy, rudowłosy|pelo „włos” + rojo „czerwony”
 perezoso|leniwy|od pereza „lenistwo”
 práctico|praktyczny|gr. praktikós
 precioso|śliczny; drogocenny|łac. pretiosus, od pretium „cena”
 quisquilloso|wybredny, czepialski|od quisquilla „drobiazg”
+rodado|otoczony, zaokrąglony|od rodar „toczyć się”: kamień wygładzony przez wodę
 ronco|zachrypnięty|gr. rhonchos „chrapanie”
 igual|taki sam, równy|łac. aequalis
 importante|ważny|łac. importans „przynoszący (skutki)”
@@ -405,6 +429,7 @@ seco|suchy|łac. siccus
 segundo|drugi|łac. secundus „następny”; por. „sekunda”
 seguro|pewny, bezpieczny|łac. securus „bez troski”
 sencillo|prosty|od łac. singulus „pojedynczy”
+serio|poważny|łac. serius
 siguiente|następny|od seguir „iść za”
 simpático|sympatyczny|gr. sympatheia „współodczuwanie”
 sincero|szczery|łac. sincerus
@@ -434,6 +459,7 @@ urgente|pilny|łac. urgens „naglący”
 vacío|pusty|łac. vacivus; por. „wakacje” (vacare)
 vago|leniwy|łac. vagus „błąkający się”
 valiente|odważny|łac. valens „silny”
+varado|osiadły na brzegu|od varar „wyciągnąć łódź na brzeg”; pochodzenie niepewne
 verdadero|prawdziwy|od verdad „prawda”
 verde|zielony|łac. viridis
 viejo|stary|łac. vetulus
@@ -453,6 +479,7 @@ export const RZECZOWN=`
 el abanico|wachlarz|od port. abano „wiatraczek do ognia”
 la abeja|pszczoła|łac. apicula „pszczółka”
 el abedul|brzoza|łac. betula
+el abrazo|uścisk, objęcie|od abrazar: a + brazo „ramię”
 el abrelatas|otwieracz do puszek|abre + latas „otwiera puszki”
 el abrigo|płaszcz|od abrigar, łac. apricari „grzać się na słońcu”
 la abuela|babcia|łac. aviola „babunia”
@@ -469,10 +496,12 @@ el agua|woda|łac. aqua; por. „akwarium”
 el aguamanil|dzbanek do mycia rąk|łac. aqua „woda” + manus „ręka”
 el águila|orzeł|łac. aquila
 la aguja|igła; wskazówka|łac. acus „igła”
+el agujero|dziura|od aguja „igła”
 el aire|powietrze|gr. aēr przez łacinę
 el ajo|czosnek|łac. allium
 el ajuste|ustawienie|od justo „w sam raz”
 el ala|skrzydło|łac. ala
+la alacena|szafka na naczynia i zapasy|ar. al-chizana „szafa”
 la alambrada|ogrodzenie z drutu|od alambre „drut”
 el alcalde|burmistrz|arab. al-qāḍī „sędzia”; por. „kadi”
 la alcaldesa|burmistrzyni|arab. al-qāḍī „sędzia”
@@ -482,6 +511,7 @@ el alféizar|parapet|z arabskiego
 la alfombra|dywan|z arabskiego
 el alivio|ulga|od aliviar „ulżyć”, łac. alleviare
 el alma|dusza|łac. anima
+el almiar|stóg|łac. medialis „środkowy”: słoma układana wokół słupa
 el almíbar|syrop z cukru|arab., z perskiego „syrop z pigwy”
 la almohada|poduszka|arab. al-muẖadda, od „policzek”
 el altavoz|głośnik|alta + voz „głośny głos”
@@ -500,6 +530,7 @@ el año|rok|łac. annus; por. „annały”
 la araña|pająk|łac. aranea
 el árbol|drzewo|łac. arbor
 el arco|łuk|łac. arcus; por. „arkada”
+el arcón|duża skrzynia|od arca „skrzynia”, łac. arca
 la arena|piasek|łac. arena (areny wysypywano piaskiem)
 la argolla|metalowe kółko, uchwyt|arab. al-ghulla „obręcz”
 el armario|szafa|łac. armarium „miejsce na broń i narzędzia”
@@ -512,12 +543,14 @@ el aspa|skrzydło (wiatraka)|z germańskiego
 el asunto|sprawa|łac. assumptus „podjęty”
 el atajo|skrót (drogi)|od atajar „przeciąć drogę”
 el atardecer|zmierzch|od tarde „późno”
+el autobús|autobus|fr. autobus: auto + omnibus „dla wszystkich”
 el aviso|ostrzeżenie|fr. avis
 la avispa|osa|łac. vespa
 la ayuda|pomoc|łac. adiutare „pomagać”
 el año nuevo|nowy rok|łac. annus novus
 el azadón|motyka|od azada
 la azada|motyka|łac. ascia „topór, kielnia”
+el azar|przypadek, los|z arabskiego az-zahr „kość do gry”; stąd też polski hazard
 el azúcar|cukier|arab. as-sukkar
 el azulejo|kafelek|arab. az-zulayǧ „glazurowana płytka”, nie od azul
 la babosa|ślimak bez skorupy|od baba „ślina”
@@ -531,6 +564,7 @@ la banda|zespół, orkiestra|gockie bandwa „znak, sztandar”
 la bañera|wanna|od baño „kąpiel”
 la baqueta|pałeczka perkusyjna|wł. bacchetta „kijek”
 la barandilla|balustrada|pochodzenie niepewne
+la barba|broda|łac. barba
 el barco|statek, łódź|łac. barca; por. „barka”
 la barca|łódka|łac. barca; por. „barka”
 la barra|drążek, pręt|pochodzenie niepewne, może przedrzymskie
@@ -566,12 +600,14 @@ el bosque|las|pochodzenie niepewne; por. ang. bush
 la bota|but|fr. botte
 el bote|puszka, słoik|z katalońskiego pot „garnek”
 la botella|butelka|franc. bouteille, od łac. butticula „mała beczułka”
+la botita|bucik|od bota „but”; -ita: mały
 el botón|guzik|fr. bouton, od „wypychać”
 la bóveda|sklepienie|łac. ludowa *volvita, od volvere „toczyć, zataczać łuk”
 la boya|boja|fr. dawne boie; por. „boja”
 la brasa|żar|może z germańskiego; por. fr. braise
 el brazo|ramię|łac. brachium
 la brizna|źdźbło|pochodzenie niepewne
+la broma|żart|pierwotnie nazwa świdraka, który dziurawi statki: z greckiego broma „żer”; potem ciężar, nuda, a w końcu żart
 el bronce|brąz|wł. bronzo
 el brote|pąk, kiełek|z gockiego „kiełkować”
 la bufanda|szalik|dawne fr. bouffante
@@ -584,6 +620,7 @@ la cabaña|chata|łac. capanna
 la cabeza|głowa|łac. caput; por. „kapitan”
 el cabo|koniec; ogarek; przylądek|łac. caput „głowa”
 la cabra|koza|łac. capra
+el cabrito|koźlątko|od cabra „koza”
 el cactus|kaktus|grec. kaktos „oset”
 la cadenita|łańcuszek|cadena „łańcuch” + -ita
 el café|kawa; kawiarnia|z arabskiego qahwa przez turecki i włoski; por. „kawa”
@@ -595,6 +632,7 @@ el calabacín|cukinia|od la calabaza „dynia” + -ín „mała”
 la calabaza|dynia|słowo sprzed łaciny
 el calcetín|skarpetka|łac. calceus „but”
 el caldero|kocioł|łac. caldarium, od calidus „gorący”
+el caldo|rosół, bulion|łac. caldus „gorący”
 el calendario|kalendarz|łac. calendarium
 la calle|ulica|łac. callis „ścieżka”
 la calma|spokój|gr. kauma „upał”: w upale wszystko cichnie
@@ -606,14 +644,17 @@ la camiseta|koszulka|od la camisa „koszula” + -eta „mała”
 la campana|dzwon|od Kampanii we Włoszech, znanej z brązu
 el campanario|dzwonnica|od campana „dzwon”
 el campo|pole|łac. campus; por. „kampus”
+el canal|kanał, rynna|łac. canalis
 la cancela|furtka, krata przy wejściu|od łac. cancelli „krata”
 la canción|piosenka|łac. cantio, od canere „śpiewać”
 el cangrejo|krab, rak|łac. cancer
+la canica|szklana kulka do gry|niderl. knikker, przez francuski
 el cansancio|zmęczenie|od cansar „męczyć”
 la caña|trzcina; wędka|łac. canna
 la caña de pescar|wędka|łac. canna „trzcina”
 el caño|rura, z której leci woda|od caña „trzcina”
 el cañón|kanion|od caño „rura”; stąd „kanion”
+el canto|kamyk; śpiew|kamyk: pochodzenie niepewne; śpiew: z łacińskiego cantus
 la capital|stolica|od łac. caput „głowa”
 el capítulo|rozdział|łac. capitulum „główka”
 el capó|maska samochodu|fr. capot „kaptur”
@@ -622,13 +663,16 @@ el caracol|ślimak|pochodzenie niepewne
 el carácter|charakter|gr. kharakter „znamię”
 el carbón|węgiel|łac. carbo; por. „karbon”
 la cárcel|więzienie|łac. carcer
+la carga|ładunek|od cargar „ładować” (łac. carricare, od carrus „wóz”)
 el cariño|czułość; „kochanie”|od łac. carere „odczuwać brak”
 la carne|mięso|łac. caro, carnis
 la carpintería|stolarnia|łac. carpentarius „budujący wozy”
 el carpintero|stolarz, cieśla|łac. carpentarius „ten, kto robi wozy”
+la carretera|szosa, droga|od carreta „wóz”
 el carrizal|trzcinowisko, szuwary|od carrizo „trzcina” (z łac. carex „turzyca”); -al: miejsce, gdzie czegoś jest dużo
 el carro|wóz|celt. carros; por. „kareta”
 la carta|list|gr. chartēs „papirus”; por. „karta”
+el cartel|plakat; napis nad sklepem|wł. cartello
 la cartera|listonoszka; portfel|od carta
 el cartero|listonosz|od carta
 la casa|dom|łac. casa „chata”
@@ -637,10 +681,24 @@ la casilla|pole (na planszy)|zdrobnienie od casa
 el casillero|szafka z przegródkami|od „casilla” (domek, przegródka), zdrobnienia słowa „casa”
 el castigo|kara|od castigar, łac. castigare „karcić”
 el catálogo|katalog|gr. katalogos „spis”
+la colcha|narzuta na łóżko|st. franc. colche „posłanie”, łac. collocare „układać”; por. el colchón
+la cubierta|pokład; okładka|od cubrir „przykrywać” (łac. cooperire)
+el escape|wydech, spaliny; ucieczka|od escapar „uciec”
+el fleco|frędzel|łac. floccus „kosmyk wełny”
+la banqueta|stołek, taboret|od banco „ławka”, z języków germańskich
+el pliegue|fałda|od plegar „składać”, łac. plicare
+la popa|rufa (tył statku)|łac. puppis
+la proa|dziób (przód statku)|gr. prōira, łac. prora
+el salto|skok; wodospad|z łacińskiego saltus; stąd też polskie salto
+la sierra|piła; pasmo gór|z łacińskiego serra „piła”; góry na horyzoncie mają zęby jak piła
+el timón|ster|łac. temo „dyszel”
+el tocón|pniak|pochodzenie niepewne; to, co zostaje w ziemi po ściętym drzewie
+las zapatillas|kapcie|zdrobnienie od zapato „but”
 el catre|łóżko polowe, prycza|portug. catre, z języków południowych Indii
 la causa|przyczyna|łac. causa
 la caza|polowanie|od cazar „polować”, łac. ludowa *captiare, od capere „chwytać”
 la cebolla|cebula|łac. cepulla
+el cedazo|sito|łac. saetaceum „z włosia”
 la cena|kolacja|łac. cena
 el cencerro|dzwonek krowy|dźwiękonaśladowcze
 la ceniza|popiół|łac. cinis; por. ang. cinder
@@ -690,8 +748,11 @@ la colina|wzgórze|wł. collina
 el collar|naszyjnik|łac. collum „szyja”
 el color|kolor|łac. color
 la columna|kolumna|łac. columna
+el columpio|huśtawka|od columpiar „huśtać”, gr. kolymban „nurkować”
 la comarca|okolica, kraina|od marca „pogranicze”
+la comba|skakanka|od combar „wyginać”
 el comedero|karmnik, koryto|od comer „jeść” + -dero (miejsce)
+la cometa|latawiec|gr. kometes „długowłosy”; por. „kometa”
 la comida|jedzenie, obiad|od comer „jeść”
 la compañía|towarzystwo|łac. cum + panis: „z kim dzielisz chleb”
 el compañero|towarzysz|łac. cum + panis: „z kim dzielisz chleb”
@@ -708,6 +769,7 @@ la copa|kielich; korona drzewa|łac. cuppa
 la copia|kopia|łac. copia
 el corazón|serce|łac. cor
 el corcho|korek, spławik|łac. cortex „kora”
+el cordero|jagnię|łac. cordus „urodzony późno”
 la cornamenta|poroże|od cuerno „róg” (łac. cornu)
 el corral|zagroda, podwórko dla zwierząt|pochodzenie niepewne; stąd ang. corral
 la corriente|prąd (wody, powietrza, elektryczny)|od correr „biec, płynąć” (łac. currere)
@@ -741,6 +803,7 @@ el cuidado|ostrożność, troska|łac. cogitare „myśleć”
 la culpa|wina|łac. culpa
 el cumpleaños|urodziny|cumplir + años „dopełnić lat”
 la cámara|aparat, kamera|gr. kamara „sklepienie”; por. „komora”
+el cuñado|szwagier|łac. cognatus „krewny”
 la curiosidad|ciekawość|łac. curiositas, od cura „troska”
 el curso|kurs|łac. cursus „bieg”
 el daño|szkoda, ból|łac. damnum
@@ -751,7 +814,13 @@ el dedo|palec|łac. digitus; por. „digitalny”
 el delantal|fartuch|od delante „z przodu”
 la derecha|prawa strona|łac. directus „prosty”
 el desastre|katastrofa|des + astro „zła gwiazda”
+el banco de arena|łacha piasku, ławica|banco „ława” (germ. bank) + de + arena „piasek” (łac. arena)
+el meandro|zakole rzeki, meander|łac. Maeander, z gr. Maíandros: kręta rzeka w Azji Mniejszej
+el talud|skarpa|fr. talus
+el canto rodado|otoczak|canto „kamyk” + rodado „toczony”, od rodar (łac. rotare)
+el tronco varado|pień wyrzucony na brzeg|tronco „pień” + varado, od varar „osiąść na mieliźnie”
 la desembocadura|ujście (rzeki, strumyka)|od desembocar „uchodzić, wpadać do”, a to od boca „usta”
+la desgracia|nieszczęście|des- „bez” + gracia „łaska”
 el desorden|bałagan, nieład|des- + „orden” (porządek)
 la despensa|spiżarnia|od łac. dispendere „rozdzielać”
 el despertador|budzik|od despertar „budzić”
@@ -783,6 +852,7 @@ el empujón|pchnięcie|od „empujar” (pchać), łac. impulsare
 el encaje|koronka|od encajar „wpasować”
 la encimera|blat kuchenny|od encima „na wierzchu”
 el enero|styczeń|łac. Ianuarius, od boga Janusa
+el engranaje|przekładnia zębata|fr. engrenage
 el enlace|odnośnik, link|od lazo „pętla”
 la enredadera|pnącze|od red „sieć”
 la ensalada|sałatka|en- + sal „sól”: „posolona”
@@ -796,7 +866,9 @@ la cascada|wodospad|wł. cascata, od cascare „spadać”
 la escalera de mano|drabina|escalera (łac. scala „schody”) + de mano „ręczna”: schody, które można przenieść w rękach
 la escama|łuska|łac. squama
 la escoba|miotła|łac. scopa
+el escondite|zabawa w chowanego; kryjówka|od esconder „chować”
 el escritorio|biurko|łac. scriptorium „miejsce do pisania”
+la espiga|kłos|łac. spica
 la espina|kolec, ość|łac. spina
 la espinaca|szpinak|arab., z perskiego
 el establo|obora, stajnia|łac. stabulum
@@ -804,16 +876,20 @@ la estación|pora roku; stacja|łac. statio „postój”
 la estalactita|stalaktyt (naciek zwisający z sufitu)|gr. stalaktos „kapiący”
 la estalagmita|stalagmit (naciek rosnący z ziemi)|gr. stalagma „kropla”
 la etiqueta|metka, etykieta|fr. étiquette; por. „etykieta”
+el examen|egzamin|łac. examen „języczek u wagi”
 la excusa|wymówka|od excusar, łac. excusare
 el extremo|koniec, skraj|łac. extremus „najdalszy”
 la fama|sława, opinia|łac. fama
+el fantasma|duch, zjawa|gr. phantasma „zjawa”
 la fecha|data|łac. facta „dana, sporządzona” (o liście)
 el felpudo|wycieraczka|od „felpa” (plusz)
 la filtración|przesiąkanie, przeciek|od filtrar „przesączać”, a to od śrdw. łac. filtrum „filc”: przez filc cedzono płyny
+la flecha|strzałka|fr. flèche
 el flexo|lampka na biurko|od nazwy firmowej, z łac. flexus „zgięty”
 la flora|flora, roślinność|łac. Flora, bogini kwiatów
 el flotador|pływak, spławik|od flotar „unosić się na wodzie”
 el formón|dłuto stolarskie|od „forma” + powiększające -ón
+el freno|hamulec|łac. frenum „wędzidło”
 la frontera|granica|od dawnego „fronte” (czoło), łac. frons: ziemia, która stoi czołem do sąsiada
 la galería|korytarz (w kopalni, jaskini); galeria|wł. galleria, od śrdw. łac. galilaea „przedsionek kościoła”
 la galleta|herbatnik|fr. galette
@@ -824,9 +900,12 @@ el garbanzo|ciecierzyca|pochodzenie niepewne
 la garrafa|gąsior, duża butla|pochodzenie niepewne, może arabskie
 la garza|czapla|pochodzenie niepewne, słowo starsze niż łacina
 la gaseosa|oranżada, napój gazowany|od gas „gaz”
+la gavilla|snop|pochodzenie niepewne
 la geoda|geoda, kamień z kryształami w środku|łac. geodes, z gr. geṓdēs „ziemisty”, od gê „ziemia”
 el globo|balon; el globo terráqueo: globus|łac. globus „kula”
+el gobierno|rząd; sterowanie|od gobernar, łac. gubernare „sterować statkiem”
 la golondrina|jaskółka|łac. hirundo
+la gotera|przeciek w dachu|od gota „kropla”
 el grano|ziarno|łac. granum; por. „granulat”
 el grifo|kran|od grifo „gryf”: dawne krany miały kształt jego głowy
 la guindilla|ostra papryczka|od la guinda „wiśnia” + -illa „mała”
@@ -846,16 +925,22 @@ el jabón|mydło|łac. sapo
 el jamón|szynka|fr. jambon, od jambe „noga”
 el jarabe|syrop|arab. sharab „napój”
 el jardinero|ogrodnik|od jardín „ogród”
+el jarro|dzbanek|ar. dżarra „dzban”
 el jefe|szef|fr. chef
 el jersey|sweter|ang. jersey, od wyspy Jersey
 la judía|fasolka|pochodzenie niepewne
+el juguete|zabawka|od juego „gra, zabawa”
 la laguna|laguna, płytkie jezioro|łac. lacuna „dół, sadzawka”
 la lata|blaszana puszka|pochodzenie niepewne
+el laurel|wawrzyn, laur|łac. laurus
 el lavadero|pralnia pod dachem|od lavar
 la lección|lekcja|łac. lectio „czytanie”
 la lechuga|sałata|łac. lactuca, od lac „mleko”: łodyga puszcza biały sok
+la legumbre|roślina strączkowa|łac. legumen
 la lenteja|soczewica|łac. lenticula
+la leyenda|legenda|łac. legenda „to, co trzeba przeczytać”
 el limpiaparabrisas|wycieraczka|limpia + parabrisas „czyści przednią szybę”
+el lío|kłopot, zamieszanie|od liar „wiązać”, łac. ligare
 el lugar|miejsce|łac. localis „miejscowy”
 la madrugada|noc tuż przed świtem|od madrugar „wstawać bardzo wcześnie”
 el malentendido|nieporozumienie|mal „źle” + entendido „zrozumiany”
@@ -866,9 +951,11 @@ la manteca|smalec|pochodzenie niepewne
 la mantequera|maselnica|od la mantequilla „masło”
 la mantequilla|masło|zdrobnienie od „manteca” (smalec, tłuszcz)
 la manzanilla|rumianek|„jabłuszko”: pachnie trochę jak jabłko
+la maravilla|cud, wspaniałość|łac. mirabilia „rzeczy godne podziwu”; de maravilla: wspaniale
 el marido|mąż|łac. maritus „żonaty”
 el marzo|marzec|łac. Martius, od boga Marsa
 la matrícula|tablica rejestracyjna|łac. matricula „mały spis”
+el matrimonio|małżeństwo|łac. matrimonium, od mater „matka”
 el mayo|maj|łac. Maius (miesiąc)
 la mazorca|kolba (kukurydzy)|pochodzenie niepewne
 el melocotón|brzoskwinia|łac. malum cotonium „pigwa”
@@ -876,24 +963,36 @@ el melón|melon|łac. melo; por. „melon”
 el membrillo|pigwa; galaretka z pigwy|łac. melimelum, z gr. „miodowe jabłko”
 el mensaje|wiadomość|od łac. missus „wysłany”
 la menta|mięta|łac. menta, z grec. minthe
+la mercería|pasmanteria|łac. merx „towar”
+la merienda|podwieczorek|łac. merenda
 la mermelada|dżem|port. marmelada, od marmelo „pigwa”
 el miércoles|środa|łac. Mercurii dies „dzień Merkurego”
 el mimbre|wiklina|łac. vimen
 la modista|krawcowa|od moda
 el modo|sposób|łac. modus
 el molde|forma (do odlewania)|łac. modulus „mała miara”
+el molinero|młynarz|łac. molinarius, od molinum „młyn”
+el monstruo|potwór|łac. monstrum „dziw”
 el montón|stos, sterta|od „monte” (góra) + powiększające -ón
 el mosto|moszcz, sok z winogron|łac. mustum; por. „moszcz”
 el mostrador|lada|od mostrar „pokazywać”
 la moto|motor, motocykl|skrót od la motocicleta
 el motor|silnik|łac. motor „ten, kto porusza”
+la muela|kamień młyński; ząb trzonowy|łac. mola
+la muñeca|lalka; nadgarstek|słowo starsze niż łacina w Hiszpanii
 el murciélago|nietoperz|dawne mur ciego „ślepa mysz”, łac. mus + caecus
 el lago|jezioro|łac. lacus
 el nabo|rzepa|łac. napus
 la naftalina|naftalina|od nafta, z greki
 la nasa|więcierz, pułapka na ryby|łac. nassa
+el negocio|interes, firma|łac. negotium: nec + otium „brak wolnego czasu”
+la nieta|wnuczka|łac. neptis „wnuczka”
+el nieto|wnuk|łac. nepos „wnuk”
 el noray|pachołek do cumowania|słowo żeglarskie niejasnego pochodzenia
 la noticia|wiadomość|łac. notitia „znajomość rzeczy”; por. „notatka”
+la novia|dziewczyna, narzeczona|łac. novus „nowy”
+el novio|chłopak, narzeczony|łac. novus „nowy”
+la nuera|synowa|łac. nurus
 la nuez|orzech|łac. nux
 la opinión|opinia, zdanie|łac. opinio
 el otoño|jesień|łac. autumnus
@@ -910,12 +1009,16 @@ la gruta|grota|wł. grotta, z łac. crypta
 la dolina|lej krasowy, zagłębienie terenu|słoweń. dolina „dolina”, to samo słowo co po polsku
 el parabrisas|przednia szyba|para + brisas „zatrzymuje podmuchy”
 el parachoques|zderzak|para + choques „zatrzymuje zderzenia”
+la pareja|para; partner, partnerka|od parejo „równy”, łac. par
 la pasarela|kładka|z fr. passerelle, od passer „przechodzić”
 el pedal|pedał|łac. pedalis „od stopy”
 la pegatina|naklejka|od pegar „kleić”
 el peine|grzebień|łac. pecten, pectinis
 el peldaño|stopień, szczebel|dawniej pedaño, od łac. pes, pedis „stopa”
 la pena|żal, smutek|łac. poena „kara”
+el pendiente|kolczyk|od pender „wisieć”
+la peonza|bąk (zabawka)|od peón „bąk; piechur”
+el pepino|ogórek|łac. pepo „melon”
 la pepita|pestka, ziarenko|może od dawnego pepa „pestka”
 la percha|grzęda; wieszak|przez fr. perche z łac. pertica „tyczka”
 el perchero|wieszak|od „percha” (drążek, żerdź), łac. pertica
@@ -928,6 +1031,8 @@ la piedrecita|kamyczek|od piedra „kamień”
 la pila|kamienny basen; stos; bateria|łac. pila „moździerz; filar”
 el pimiento|papryka|łac. pigmentum „barwnik”; por. „pigment”
 la pinza|spinacz do bielizny|fr. pince; por. „pinceta”
+la piqueta|kilof, oskard|od pico „szpic, dziób”
+la placa|tabliczka, płytka|fr. plaque
 el plástico|plastik|gr. plastikos „dający się lepić”
 la plataforma|platforma|fr. plate-forme „płaski kształt”
 el pollito|pisklę, kurczątko|od pollo „kurczak” (łac. pullus) + -ito (mały)
@@ -936,11 +1041,13 @@ la poza|kałuża w skale, sadzawka|od pozo „studnia”, łac. puteus
 el prado|łąka|łac. pratum
 la primavera|wiosna|łac. primo vere „na początku wiosny”
 los prismáticos|lornetka|od prisma „pryzmat” (gr. prísma „rzecz odpiłowana”): w środku są szklane pryzmaty
+el problema|problem|gr. problema
 el propósito|zamiar|łac. propositum
 la puntilla|czubek; de puntillas: na palcach|od punta „czubek”
 el puñado|garść|od puño „pięść” + -ado
 el pupitre|pulpit, ławka szkolna|franc. pupitre, od łac. pulpitum „podwyższenie”
 la quilla|stępka|franc. quille, ze staronordyckiego kilir
+el quinqué|lampa naftowa|od nazwiska wytwórcy, Quinqueta
 el rabillo|ogonek (owocu)|od el rabo „ogon” + -illo „mały”
 la radio|radio|skrót od radiodifusión
 la rampa|pochylnia, rampa|fr. rampe, od ramper „piąć się, pełzać”
@@ -958,6 +1065,7 @@ el retraso|spóźnienie|od atrás „z tyłu”
 el retrato|portret|wł. ritratto, od łac. retrahere „wydobyć na nowo”
 el retrete|ubikacja|dawne prowans. retret „ustronne miejsce”
 el retrovisor|lusterko wsteczne|retro „do tyłu” + visor „do patrzenia”
+el revés|odwrotna strona; al revés: na odwrót|łac. reversus „odwrócony”
 el rincón|kąt|arab. rukn „róg”
 la ristra|warkocz czosnku lub cebuli|łac. restis „sznur”
 el rodillo|wałek|łac. rotella „kółko”
@@ -982,9 +1090,13 @@ el sifón|syfon|gr. siphon „rurka”; por. „syfon”
 el sillín|siodełko|od la silla „krzesło” + -ín „małe”
 el sillón|fotel|od „silla” + powiększające -ón: duże krzesło
 la sobremesa|siedzenie przy stole po jedzeniu|sobre „na” + mesa „stół”
+la sobrina|siostrzenica, bratanica|łac. sobrina „kuzynka”
 el sobrino|siostrzeniec, bratanek|łac. sobrinus
+la solera|dolny kamień młyński|łac. solum „podłoże”
 la sombrerera|pudło na kapelusze|od sombrero
 el sótano|piwnica|od łac. subtus „pod spodem”
+la suegra|teściowa|łac. socrus
+el suegro|teść|łac. socer
 el susto|przestrach|prawdopodobnie słowo dźwiękonaśladowcze
 el tablón|gruba deska|od la tabla „deska” + -ón „duża”
 el taburete|taboret|fr. tabouret; por. „taboret”
@@ -992,20 +1104,27 @@ el tampón|poduszka do pieczątek|fr. tampon; por. „tampon”
 la tarima|podest|arabskie tarima
 el teléfono|telefon|gr. tele „daleko” + phone „głos”
 el tendedero|sznur do suszenia prania|od tender „rozwieszać”
+la ternera|cielę, jałówka|od tierno „delikatny”
 la tetera|imbryk, czajniczek|od „té” (herbata)
 la tinaja|wielki gliniany dzban|od tina „kadź”, łac. tina
 el tocador|toaletka|od „tocar” w dawnym znaczeniu „układać włosy”
+la tolva|kosz zasypowy na ziarno|łac. tubula „rurka”
 la tomatera|krzak pomidora|od tomate „pomidor” + -era
 el tonel|duża beczka|starofr. tonel; por. „tona”
 la torreta|wieżyczka, ambona myśliwska|od torre „wieża” (łac. turris) + -eta „mała”
 la tortura|tortura|łac. tortura „skręcanie”
 el tragaluz|świetlik, okienko w dachu|tragar „połykać” + luz „światło”: „połykacz światła”
+la trampa|pułapka; oszustwo|słowo naśladuje trzask
 la trampilla|klapa w podłodze lub suficie|trampa „pułapka, klapa” + -illa
+el trapo|szmatka, ścierka|łac. drappus „sukno”
 el tren|pociąg|fr. train
+el trigo|pszenica|łac. triticum
+el trillo|deska do młócenia zboża|łac. tribulum
 el trinquete|zapadka|pochodzenie niepewne
 la trompeta|trąbka|fr. trompette
 el tubo|rura|łac. tubus „rura”
 el tubo de escape|rura wydechowa|tubo „rura” + escape „ucieczka”
+el túnel|tunel|ang. tunnel
 la ubre|wymię|łac. uber
 la uva|winogrono|łac. uva
 el valle|dolina|łac. vallis
@@ -1022,6 +1141,7 @@ el cuarzo|kwarc|niem. Quarz
 la calcita|kalcyt|łac. calx, calcis „wapno”
 el viernes|piątek|łac. Veneris dies „dzień Wenus”
 la viruta|wiór|pochodzenie niepewne
+el yerno|zięć|łac. gener
 el yeso|gips|łac. gypsum, z gr. gypsos
 el grillo de cueva|świerszcz jaskiniowy|łac. grillus + cova „wydrążona”
 el escarabajo ciego|chrząszcz jaskiniowy bez oczu|łac. scarabaeus + caecus „ślepy”
@@ -1578,16 +1698,22 @@ apretar|ściskać|łac. appectorare „przyciskać do piersi”|ie
 aprovechar|korzystać; ¡que aproveche!: smacznego|od provecho „pożytek”
 apuntar|zapisywać; celować|od punto „punkt”
 arder|płonąć|łac. ardere
+armar|składać, zbroić; robić (hałas)|łac. armare „zbroić”
 arrancar|wyrywać; ruszać (o silniku)|pochodzenie niepewne
 arrastrar|przeciągać|od rastro „ślad”
 allanar|wyrównywać|od llano „płaski”
 arreglar|naprawiać, porządkować|od regla „reguła”
 asustar|straszyć|od susto „strach”
+atar|wiązać|łac. aptare „dopasować”
+atraer|przyciągać|łac. attrahere „ciągnąć ku sobie”||*=traer
 atravesar|przechodzić na wskroś|łac. ludowa transversare „iść w poprzek”|ie
 atrever|atreverse: odważyć się|łac. attribuere sibi „przypisać sobie”
+aventar|wiać zboże|od viento „wiatr”|ie
+avisar|uprzedzać, dawać znać|fr. aviser
 ayudar|pomagać|łac. adiutare
 bailar|tańczyć|łac. ballare; por. „bal”
 bajar|schodzić, opuszczać|od bajo „niski”
+bañar|kąpać|łac. balneare, od balneum „łaźnia”
 barrer|zamiatać|łac. verrere
 bastar|wystarczać|z greki, przez łacinę
 batir|ubijać, trzepać|łac. battuere „uderzać”
@@ -1604,6 +1730,8 @@ cambiar|zmieniać|łac. cambiare
 caminar|iść, chodzić|od camino „droga”
 cansar|męczyć|łac. campsare „zbaczać z drogi”
 cantar|śpiewać|łac. cantare; por. „kantata”
+cargar|ładować, dźwigać|łac. carricare, od carrus „wóz”
+casar|dawać ślub; casarse: brać ślub|od casa „dom”
 cavar|kopać (ziemię)|łac. cavare „drążyć”
 cazar|polować|łac. captiare „chwytać”
 celebrar|świętować|łac. celebrare
@@ -1622,6 +1750,7 @@ compartir|dzielić się|łac. compartiri
 comprar|kupować|łac. comparare
 comprender|rozumieć|łac. comprehendere „objąć, uchwycić”
 comprobar|sprawdzać|łac. comprobare|ue
+conducir|prowadzić (samochód)|łac. conducere „prowadzić razem”
 conectar|łączyć|ang. connect
 confesar|wyznawać|łac. confessus|ie
 confiar|ufać|łac. confidere||a=í
@@ -1641,9 +1770,12 @@ costar|kosztować|łac. constare|ue
 crear|tworzyć|łac. creare; por. „kreacja”
 crecer|rosnąć|łac. crescere
 creer|wierzyć, sądzić|łac. credere; por. „kredyt”|y|p=creído
+criar|wychowywać, hodować|łac. creare „tworzyć”
+cribar|przesiewać|łac. cribrare, od cribrum „sito”
 crujir|skrzypieć, chrupać|pochodzenie niepewne
 cruzar|przechodzić przez|od cruz „krzyż”
 cuidar|opiekować się, uważać|łac. cogitare „myśleć”
+cultivar|uprawiać|łac. cultus „uprawa”
 cumplir|spełniać, dotrzymywać|łac. complere
 curar|leczyć|łac. curare; por. „kuracja”
 dar|dawać|łac. dare||*=dar
@@ -1658,6 +1790,7 @@ desafinar|fałszować (w muzyce)|des- + afinar „stroić”
 desaparecer|znikać|des + aparecer
 desayunar|jeść śniadanie|des + ayuno „przerwać post”
 descansar|odpoczywać|des + cansar
+descargar|rozładowywać|des- + cargar „ładować”
 descoser|rozpruwać|des- + coser „szyć”
 describir|opisywać|łac. describere||p=descrito
 descubrir|odkrywać|łac. discooperire||p=descubierto
@@ -1665,6 +1798,7 @@ desear|życzyć, pragnąć|łac. desidium
 desenterrar|odkopywać|des- + enterrar „zakopać”|ie
 desmayar|desmayarse: zemdleć|starofr. esmaiier
 despedir|żegnać|łac. expetere|i
+despeinar|rozczochrać|des- + peinar „czesać”
 desperdiciar|marnować|od desperdicio „strata”
 despertar|budzić|łac. expergitus „obudzony”|ie
 devolver|oddawać, zwracać|łac. devolvere|ue|p=devuelto
@@ -1674,6 +1808,7 @@ doblar|składać, zginać; skręcać|łac. duplare „podwajać”
 doler|boleć|łac. dolere|ue
 dormir|spać|łac. dormire|ueu
 duchar|kąpać pod prysznicem; ducharse: brać prysznic|od ducha
+dudar|wątpić, wahać się|łac. dubitare
 durar|trwać|łac. durare
 echar|rzucać, wrzucać, nalewać|łac. iactare
 elegir|wybierać|łac. eligere; por. „elekcja”|i
@@ -1687,6 +1822,7 @@ encontrar|znajdować, spotykać|łac. in contra „naprzeciw”|ue
 enfadar|złościć|pochodzenie niepewne
 enfriar|studzić; enfriarse: stygnąć|od frío „zimny”||a=í
 enganchar|zahaczać; wciągać|en- + gancho „hak”
+engañar|oszukiwać|łac. ingannare „drwić”
 engordar|tyć|od gordo „gruby”
 engrasar|smarować, oliwić|en- + grasa „tłuszcz”
 enseñar|uczyć (kogoś), pokazywać|łac. insignare „oznaczać”
@@ -1718,6 +1854,7 @@ forzar|zmuszać, wyważać|łac. fortis „silny”|ue
 fotografiar|fotografować|gr. phos „światło” + grapho „piszę”
 fregar|zmywać, szorować|łac. fricare „trzeć”|ie
 frotar|trzeć, szorować|fr. frotter
+funcionar|działać|łac. functio „wykonanie”
 ganar|wygrywać, zarabiać|z gockiego
 gastar|wydawać, zużywać|łac. vastare „pustoszyć”
 girar|obracać, skręcać|gr. gyros „krąg”; por. „żyroskop”
@@ -1731,6 +1868,7 @@ gustar|podobać się|łac. gustare „kosztować”; por. „gust”
 haber|być, istnieć; czasownik posiłkowy|łac. habere „mieć”||*=haber
 hablar|mówić, rozmawiać|łac. fabulari „opowiadać”; por. „fabuła”
 hacer|robić|łac. facere; por. „faktura”||*=hacer
+heredar|dziedziczyć|łac. hereditare
 hervir|wrzeć, gotować się|łac. fervere „kipieć”|iei
 huir|uciekać|łac. fugere|uy
 hundir|zatapiać; hundirse: zapadać się|łac. fundere
@@ -1760,14 +1898,18 @@ madrugar|wstawać bardzo wcześnie|łac. ludowa maturicare, od maturare „przys
 mandar|kazać, rządzić; wysyłać|łac. mandare; por. „mandat”
 mantener|trzymać, utrzymywać|łac. manu tenere „trzymać ręką”||*=tener
 marcar|zaznaczać|z germańskiego
+marchar|maszerować; marcharse: odchodzić|fr. marcher
 matar|zabijać|pochodzenie niepewne
 medir|mierzyć|łac. metiri|i
 mentir|kłamać|łac. mentiri|iei
 merecer|zasługiwać|łac. merere
+merendar|jeść podwieczorek|od merienda „podwieczorek”|ie
 meter|wkładać|łac. mittere „posyłać”
 mezclar|mieszać|łac. miscere
 mirar|patrzeć|łac. mirari „podziwiać”
 mojar|moczyć|łac. mollire „zmiękczać”
+moler|mielić|łac. molere|ue
+molestar|przeszkadzać|łac. molestare
 montar|montować; jeździć|łac. mons „góra”
 morder|gryźć|łac. mordere|ue
 morir|umierać|łac. mori|ueu|p=muerto
@@ -1779,6 +1921,7 @@ navegar|żeglować|łac. navigare
 necesitar|potrzebować|łac. necesse „konieczne”
 negar|zaprzeczać|łac. negare; por. „negacja”|ie
 nombrar|wymieniać, nazywać|łac. nominare
+notar|zauważać|łac. notare „zaznaczać”
 ocupar|zajmować|łac. occupare
 ocurrir|zdarzać się|łac. occurrere „wybiegać naprzeciw”
 odiar|nienawidzić|łac. odium
@@ -1800,6 +1943,7 @@ pasear|spacerować|od paso „krok”
 pastar|paść się|od pasto „trawa”
 pedir|prosić|łac. petere; por. „petycja”|i
 pegar|kleić; uderzać|łac. picare „smołować”
+peinar|czesać|łac. pectinare, od pecten „grzebień”
 pelar|obierać|od pelo „włos”
 pelear|walczyć; pelearse: kłócić się, bić się|od pelo „włos”: łapać się za włosy
 pensar|myśleć|łac. pensare „ważyć”|ie
@@ -1810,6 +1954,7 @@ perseguir|gonić, ścigać; prześladować|łac. persequi|i
 pesar|ważyć|łac. pensare
 pescar|łowić ryby|łac. piscari
 picar|kopać kilofem; dziobać, brać (o rybie)|pochodzenie niepewne
+pillar|łapać|wł. pigliare „brać”
 pintar|malować|łac. pingere
 pisar|deptać|łac. pinsare
 pitar|gwizdać, trąbić|od pito „gwizdek”
@@ -1844,10 +1989,12 @@ recuperar|odzyskiwać|łac. recuperare
 refrescar|ochładzać się|re- + fresco „chłodny”
 regalar|dawać w prezencie|z francuskiego
 regar|podlewać|łac. rigare; por. „irygacja”|ie
+regatear|targować się|pochodzenie niepewne
 reír|śmiać się|łac. ridere||*=reir
 remar|wiosłować|od remo „wiosło”
 remendar|łatać, naprawiać|łac. emendare „poprawiać”|ie
 remover|mieszać, ruszać|łac. removere|ue
+rendir|dawać plon; poddawać|łac. reddere „oddawać”|i
 reparar|naprawiać|łac. reparare
 repartir|roznosić, rozdzielać|od partir
 repasar|powtarzać (materiał)|od pasar
@@ -1860,6 +2007,7 @@ rodar|toczyć się|łac. rotare, od rota „koło”|ue
 romper|łamać, tłuc|łac. rumpere||p=roto
 saber|wiedzieć, umieć|łac. sapere „mieć smak, rozum”||*=saber
 sacar|wyjmować; robić (zdjęcie)|pochodzenie niepewne
+sacudir|trząść, otrzepywać|łac. succutere
 saldar|spłacić, wyrównać|wł. saldare
 salir|wychodzić|łac. salire „skakać”||1=salgo;f=saldr;t=sal
 saltar|skakać|łac. saltare; por. „salto”

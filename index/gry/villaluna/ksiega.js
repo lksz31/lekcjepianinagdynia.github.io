@@ -7,7 +7,7 @@ import {Pismo} from './pismo.js';
 const {PI,sin,cos,min,max,abs,round}=Math,kl=(x,a=0,b=1)=>min(b,max(a,x)),gl=(a,b,x)=>{x=kl((x-a)/(b-a));return x*x*(3-2*x)};
 export const DRUK_KS='Alegreya,Georgia,"Noto Serif",serif';
 /* czyje pismo na marginesie: kolor, pochylenie i wielkość; „?” – ta sama ręka co na dawnych szyldach */
-const REKI={pedro:['#4a4038',-.02,46],maria:['#5a5a66',.05,44],kram:['#7a3a2a',.02,46],paco:['#3a3026',-.05,48],duende:['#4a6a3a',.10,46],ines:['#24409a',.03,42],rosa:['#8a3a5a',.0,46],luis:['#2a3a4a',-.01,40],mar:['#2a5a6a',.06,46],ladron:['#6a4a2a',-.07,42],luz:['#5a5a5e',.02,44],'?':['#1f5fa8',-.10,52]};
+const REKI={benito:['#6a5a4a',.04,46],carmen:['#7a3a4a',.03,44],nico:['#b5601c',-.08,52],trini:['#c08a10',.12,56],pedro:['#4a4038',-.02,46],maria:['#5a5a66',.05,44],kram:['#7a3a2a',.02,46],paco:['#3a3026',-.05,48],duende:['#4a6a3a',.10,46],ines:['#24409a',.03,42],rosa:['#8a3a5a',.0,46],luis:['#2a3a4a',-.01,40],mar:['#2a5a6a',.06,46],ladron:['#6a4a2a',-.07,42],luz:['#5a5a5e',.02,44],'?':['#1f5fa8',-.10,52]};
 const canv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c},hex=k=>'#'+k.toString(16).padStart(6,'0'),ciem=(k,m)=>{const c=new THREE.Color(k).multiplyScalar(m);return'#'+c.getHexString()};
 /* stary papier: włókna, plamki, cień przy grzbiecie i brzegi kartek leżących pod spodem */
 function papier(W,H,lewa,nr){const c=canv(W,H),g=c.getContext('2d'),r=rng(77+nr*13+(lewa?5:0));g.fillStyle='#f3e9d0';g.fillRect(0,0,W,H);
@@ -111,7 +111,7 @@ export function stworzKsiege({gUI,$,el,gzik,DZ,Lektor,slowko,pionowo,spokojnie,p
     for(const m of [lF,lB]){m.scale.set(szer,wys,szer);m.position.set(0,0,0);m.material.color.setScalar(jas)}cien.scale.set(cienX*szer,wys,1);pod.scale.set(szer,wys,1);pod.material.color.setScalar(jas)}
   /* wstecz widać stronę, od której się odchodzi, dopóki kartka jej nie przykryje */
   const pole=(prom)=>{const r=prom.intersectObjects([K.m,...(lewa.visible?[lewa]:[])],false)[0];return r?{l:r.object===lewa,u:r.uv.x}:null};
-  function tknij(prom,dl){if(!S||ruch||spl)return true;const r=K.traf(prom);if(r&&r.s&&(dl||!r.s.dl)&&S.s){slowko(r.s.t,wyrazenie(r.s));return true}if(dl)return true;slowko.schowaj();if(r&&r.b){r.b.click();return true}const p=pole(prom);if(!p)return true;if(p.l||S.s&&pion&&p.u<.10)wstecz();else if(!S.s||p.u>(pion?.86:.80))dalej();return true}
+  function tknij(prom,dl){if(!S||ruch||spl)return true;const r=K.traf(prom);if(r&&r.s&&(dl||!r.s.dl)&&S.s){slowko(r.s.t,wyrazenie(r.s),K,r.s);return true}if(dl)return true;slowko.schowaj();if(r&&r.b){r.b.click();return true}const p=pole(prom);if(!p)return true;if(p.l||S.s&&pion&&p.u<.10)wstecz();else if(!S.s||p.u>(pion?.86:.80))dalej();return true}
   /* słowo należące do wyrażenia: karta pokazuje najpierw całe wyrażenie */
   function wyrazenie(s){const n=K.slowa.filter(q=>!q.dl),i=n.indexOf(s);if(i<0)return null;for(const q of S.d.w)if(goleW(q[0])===goleW(s.t))return[q[0],q[1],q[2],1];for(const x of [...trud(),...S.d.x]){const w=x[0].toLowerCase().match(/[\p{L}]+/gu)||[];for(let k=0;k<w.length;k++){if(w[k]!==s.t.toLowerCase())continue;if(w.every((q,j)=>n[i-k+j]?.t.toLowerCase()===q))return x.q?[x.q[0],x.q[1],x.q[2],1]:x}}return null}
   const goleW=t=>t.toLowerCase().replace(/^(el|la) /,'');/* trudniejsze słowo w formie ze strony → hasło, tłumaczenie i objaśnienie po hiszpańsku */

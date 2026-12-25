@@ -137,7 +137,25 @@ const WZORY={
 /* szum koloru: kamień, sierść, wełna */
 const CETKI={bebniak:.20,krolik:.26,krowa:.08,owca:.05};
 export const GRACZE=['C','G','H','F','A','D','E'];
-export const MIESZKANCY=['rosa','maria','luis','pedro','marina','luz','zorro'];
+/* rodzina z młyna: ojciec i syn to kozy, matka i córka to owce; ciemne pyszczki mają po rodzinie Rosy */
+const rogi=(w,h,k=0x7a6a56)=>w.para(s=>w.kij([s*.080,.88,.02],[s*.115,.90+.17*h,-.03],.034*h+.012,.030*h+.007,k,{k:.012}).kij([s*.115,.90+.17*h,-.03],[s*.165,.91+.25*h,-.05-.12*h],.030*h+.007,.021*h+.005,k,{k:.012}).kij([s*.165,.91+.25*h,-.05-.12*h],[s*.225,.89+.22*h,-.07-.22*h],.021*h+.005,.007,k,{k:.012}));
+const koziaGlowa=(w,k,b,o={})=>{w.jajo([0,.632,.255],[.088,.080,.125],o.pysk||b,{k:.05}).para(s=>w.farba([s*.034,.668,.372],[s*.034,.668,.372],.013,0x4a3a34,.3).jajo([s*.335,.735,-.01],[.165,.034,.062],k,{k:.02,rz:-s*.42}).farba([s*.30,.745,.045],[s*.43,.69,.045],.026,0xd9a99a,.4).oko(s*.138,.752,.030)).jajo([0,.672,.372],[.030,.016,.012],o.nos||0x6a4c44,{k:.006});usmiech(w,.598,.040,.006,0x5a4038)};
+WZORY.benito=w=>{const k=0xcdbb9c,b=0xefe7d6,c=0x5e4c3c;dwunog(w,k,{lapy:c,rek:k,brzuch:0xd8c9ac});koziaGlowa(w,k,b);rogi(w,1);w.para(s=>w.farba([s*.10,.93,.10],[s*.075,.76,.24],.026,c,.3)).kij([0,.570,.300],[0,.375,.345],.046,.012,0xfaf5ea,{k:.02}).kij([.022,.570,.290],[.034,.420,.325],.034,.010,0xefe6d4,{k:.015}).kij([-.024,.570,.290],[-.040,.410,.320],.034,.010,0xf4ecdc,{k:.015}).kij([0,.24,-.23],[0,.33,-.30],.045,.020,k,{k:.03});
+  // fartuch młynarza, cały w mące
+  w.farba([-.11,.30,.24],[.11,.30,.24],.13,0x6f8fa0,.05).farba([-.09,.39,.24],[.09,.39,.24],.085,0x6f8fa0,.05).farba([-.06,.25,.26],[.08,.33,.26],.07,0xf6f2ea,.9)};
+WZORY.carmen=w=>{const k=0xa87c54,c=0x4a3c36;dwunog(w,k,{glowa:c,lapy:c});w.para(s=>w.jajo([s*.27,.725,0],[.105,.040,.055],c,{k:.02,rz:-s*.35}).oko(s*.118,.715,.031).geo(new THREE.TorusGeometry(.022,.005,6,16),0xe0b040,s*.335,.655,.03,.3)).jajo([0,.64,.25],[.085,.06,.06],0x5d504a,{k:.05}).jajo([0,.668,.305],[.026,.017,.015],czern,{k:.004});usmiech(w,.610,.040,.006,0x241c1a);
+  const wel=()=>K(k).multiplyScalar(.86+R()*.22);kulki(w,[0,.33,-.01],[.285,.235,.245],210,.050,wel,n=>!(n[2]>.55&&Math.abs(n[0])<.5));kulki(w,[0,.80,-.05],[.265,.17,.225],120,.046,wel,n=>n[1]<-.45&&n[2]<.2);
+  // chustka na głowie, zawiązana z tyłu, i fartuch
+  {const N=0x3f7f9c,q=[0,.772,-.062],R_=[.283,.228,.240];w.jajo(q,R_,N,{k:.010}).jajo([0,.655,-.285],[.045,.040,.038],N,{k:.02}).kij([.01,.65,-.29],[.085,.53,-.335],.030,.040,N,{k:.012}).kij([-.01,.65,-.29],[-.080,.545,-.33],.030,.038,N,{k:.012});for(const [a,b] of [[-.55,.98],[.10,1.02],[.72,.92],[-1.15,.62],[1.2,.60],[-1.75,.30],[1.8,.32],[-2.3,.75],[2.4,.70],[3.1,.98],[-2.75,.12],[2.85,.10],[0,1.45]]){const p=[Math.sin(a)*Math.cos(b)*R_[0],q[1]+Math.sin(b)*R_[1],q[2]+Math.cos(a)*Math.cos(b)*R_[2]];w.farba(p,p,.022,0xf4ead2,.25)}}
+  w.farba([0,.42,.24],[0,.25,.25],.13,0xf0e4c4,.05)};
+WZORY.nico=w=>{const k=0x9a6a44,b=0xf3ead9;dwunog(w,k,{lapy:b,rek:b,brzuch:b});koziaGlowa(w,k,b,{nos:0xc48a80});rogi(w,.40,0xb8a88c);w.farba([0,.93,.12],[0,.72,.30],.040,b,.2).farba([.24,.36,-.02],[.20,.26,.08],.085,b,.2).farba([-.20,.52,-.12],[-.22,.42,-.10],.070,b,.2).kij([0,.565,.300],[0,.490,.335],.026,.008,b,{k:.015}).kij([0,.24,-.23],[0,.34,-.29],.045,.022,b,{k:.03});for(let i=0;i<4;i++)w.jajo([(i-1.5)*.032,.945+.01*(i%2),.06-.02*i],[.026,.042,.03],0x6a452c,{k:.015});chusta(w,0xe08a2c)};
+WZORY.trini=w=>{const k=0xf6f0e4,c=0x4a403c;dwunog(w,k,{glowa:c,lapy:c});w.para(s=>w.jajo([s*.285,.745,0],[.115,.042,.055],c,{k:.02,rz:-s*.42}).oko(s*.122,.712,.036)).jajo([0,.638,.245],[.080,.056,.055],0x5d504a,{k:.05}).jajo([0,.664,.297],[.022,.015,.013],0xc98a8a,{k:.004});usmiech(w,.612,.034,.006,0x241c1a);
+  const wel=()=>K(k).multiplyScalar(.93+R()*.14);kulki(w,[0,.33,-.01],[.285,.235,.245],210,.050,wel,n=>!(n[2]>.55&&Math.abs(n[0])<.5));kulki(w,[0,.82,-.05],[.275,.17,.23],140,.052,wel,n=>n[1]>.02&&n[2]<.80);
+  // czerwona kokarda między uszami
+  w.para(s=>w.jajo([.10+s*.062,1.015,.085],[.062,.040,.026],0xd0402e,{k:.008,rz:s*.35})).jajo([.10,1.015,.095],[.024,.024,.022],0xb03224,{k:.006});w.farba([0,.42,.24],[0,.27,.25],.12,0xf2c85a,.05)};
+Object.assign(CIALO,{benito:{pysk:[.632,.12,.155]},carmen:{pysk:[.65,.13,.09]},nico:{gl:.94,tu:1.06,sm:.90,pysk:[.632,.12,.13]},trini:{gl:.98,tu:1.0,sm:.92,pysk:[.65,.12,.07]}});
+Object.assign(SIERSC,{benito:.014,carmen:.010,nico:.012,trini:.010});Object.assign(TECZA,{benito:0xc8a23c,nico:0xb98a34,carmen:0x8a5f30,trini:0x6a4526});
+export const MIESZKANCY=['benito','carmen','nico','trini','rosa','maria','luis','pedro','marina','luz','zorro'];
 const gotowe=new Map(),siatki=new Map();
 const _mr=new THREE.Matrix4(),_ms=new THREE.Matrix4(),_mt=new THREE.Matrix4(),_q=new THREE.Quaternion(),[_P,_u,_v,_w,_E,_d]=[...Array(6)].map(()=>new THREE.Vector3());
 export function postac3d(nazwa,wys,swiat,wyg=null){

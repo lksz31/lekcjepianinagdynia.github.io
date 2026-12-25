@@ -51,7 +51,7 @@ const zeskr=t=>{const l=[];const m=t.match(/^(.*?)([oa]s?)$/);if(m){const b=m[1]
 /* pary: słowa z samej gry [es, pl]; imiona: nazwy własne */
 export function stworzSlownik(pary=()=>[],imiona={}){
   let I=null,laczne=null,calosc=null;
-  const linie=t=>t.trim().split('\n').map(x=>x.split('|'));
+  const gola=t=>t.toLowerCase().replace(/[^\p{L} ]+/gu,'').replace(/ +/g,' ').trim(),linie=t=>t.trim().split('\n').map(x=>x.split('|'));
   function buduj(){I=new Map();laczne=new Map();calosc=new Map();const dod=(f,h,inf)=>{f=f.toLowerCase();const l=I.get(f)||I.set(f,[]).get(f);const j=l.find(x=>x.l===h.l);if(j){if(inf&&!j.inf.includes(inf)&&j.inf)j.inf+=' · '+inf}else l.push({...h,inf})};
     for(const [l,pl,o] of linie(DROBNE))dod(l,{l,pl,o,r:'d'},'');
     for(const k in imiona)dod(k,{l:imiona[k][0],pl:imiona[k][1],o:imiona[k][2]||'',r:'n'},'');
@@ -59,16 +59,16 @@ export function stworzSlownik(pary=()=>[],imiona={}){
     for(const [l,pl,o] of linie(PRZYM)){const h={l,pl,o,r:'p'};dod(l,h,'');if(/o$/.test(l)){const b=l.slice(0,-1);dod(b+'a',h,'femenino');dod(b+'os',h,'plural');dod(b+'as',h,'femenino, plural')}else{dod(mnoga(l),h,'plural');if(/ol$|or$/.test(l)&&l!=='mejor'&&l!=='peor'&&l!=='mayor'&&l!=='menor'){dod(l+'a',h,'femenino');dod(l+'as',h,'femenino, plural')}}for(const z of zeskr(l))dod(z,h,'diminutivo')}
     for(const [l,pl,o,z,op] of linie(CZASOWN)){const h={l,pl,o,r:'c'},{F,laczne:q}=odmien(l,z,op);for(const [f,inf] of F)dod(f,h,inf);const x=WLASNE[l]?.x;if(x)for(const f in x){const j=I.get(f)?.find(y=>y.l===l);if(j){j.pl=x[f];j.inf='de haber'}else dod(f,{...h,pl:x[f]},'de haber')}for(const b of q)if(b)(laczne.get(b)||laczne.set(b,[]).get(b)).push(h)}
     // reszta słów z gry: samo tłumaczenie
-    for(const [es,pl] of pary()){if(!es||!pl)continue;const l=es.toLowerCase();if(!calosc.has(l))calosc.set(l,{l:es,pl,o:''});const s=l.replace(/^(el|la|los|las|un|una) /,'');if(!s.includes(' ')&&!I.has(s)&&/^[\p{L}]+$/u.test(s)){dod(s,{l:es,pl,o:'',r:'z'},'');dod(mnoga(s),{l:es,pl,o:'',r:'z'},'plural')}}}
+    for(const [es,pl] of pary()){if(!es||!pl)continue;const l=es.toLowerCase();const k=gola(l);if(!calosc.has(k))calosc.set(k,{l:es,pl,o:''});const s=l.replace(/^(el|la|los|las|un|una) /,'');if(!s.includes(' ')&&!I.has(s)&&/^[\p{L}]+$/u.test(s)){dod(s,{l:es,pl,o:'',r:'z'},'');dod(mnoga(s),{l:es,pl,o:'',r:'z'},'plural')}}}
   const PRZ=[/(lo|la|los|las|me|te|le|les|nos|os|se)$/,/(me|te|se|nos|os)(lo|la|los|las)$/,/(se)(me|te|le|nos)$/];
   function jedno(s){const l=I.get(s);if(l)return l.slice();for(const w of PRZ){const m=s.match(w);if(!m)continue;const b=bezA(s.slice(0,m.index));for(const q of [b,b+'d',b+'s']){const h=laczne.get(q);if(h)return[...new Map(h.map(x=>[x.l,x])).values()].map(x=>({...x,inf:'con «'+m.slice(1).join('» y «')+'»'}))}}
     if(/mente$/.test(s)){const h=I.get(s.slice(0,-5))||I.get(s.slice(0,-6)+'o');if(h)return h.map(x=>({...x,inf:'de «'+x.l+'» + «-mente»: '}))}
     const s2=bezA(s);if(s2!==s&&I.has(s2))return I.get(s2).slice();return[]}
   /* wszystkie znaczenia: najpierw całe wyrażenie, potem słowo, potem formy */
-  function znajdz(t){if(!I)buduj();const s=t.toLowerCase().replace(/[^\p{L} ]+/gu,'').trim();if(!s)return[];if(s.includes(' ')){const g=s.replace(/^(el|la|los|las|un|una) /,''),h=g.includes(' ')?[]:jedno(g).filter(x=>x.r!=='c'||x.l===g),c=calosc.get(s);if(c){const j=h.find(x=>x.l.toLowerCase()===s);return[j||{...c,inf:'',o:c.o||h[0]?.o||''}]}if(h.length)return h;const o=s.split(' ').map(w=>jedno(w)[0]).filter(Boolean);return calosc.has(s)?[calosc.get(s)]:o.slice(-1)}return jedno(s)}
+  function znajdz(t){if(!I)buduj();const s=gola(t);if(!s)return[];if(s.includes(' ')){const g=s.replace(/^(el|la|los|las|un|una) /,''),h=g.includes(' ')?[]:jedno(g).filter(x=>x.r!=='c'||x.l===g),c=calosc.get(s);if(c){const j=h.find(x=>x.l.toLowerCase()===s);return[j||{...c,inf:'',o:c.o||h[0]?.o||''}]}if(h.length)return h;const o=s.split(' ').map(w=>jedno(w)[0]).filter(Boolean);return calosc.has(s)?[calosc.get(s)]:o.slice(-1)}return jedno(s)}
   /* z polskiego: do pytania «¿Cómo se dice…?» */
   function naHiszp(p){if(!I)buduj();p=p.toLowerCase().trim();let g=null;for(const [,h] of calosc)if(h.pl.toLowerCase().split(/[,;]| \(/).some(x=>x.trim()===p))return h.l;for(const l of I.values())for(const h of l)if(h.pl.toLowerCase().split(/[,;]| \(/).some(x=>x.trim()===p))g??=h.l;return g}
   /* wszystkie formy (dla literówek) i odmiana: «vivir», «tú, presente» → «vives» */
   const formy=new Map(),forma=(l,o)=>{if(!I)buduj();if(!formy.size)for(const [f,q] of I)for(const h of q)if(h.r==='c'&&h.inf)for(const x of h.inf.split(' · ')){const k=h.l+'|'+x;if(!formy.has(k))formy.set(k,f)}return formy.get(l+'|'+o)||null};
-  return{znajdz,naHiszp,forma,wszystkie:()=>{if(!I)buduj();return I},pokrycie:l=>{if(!I)buduj();return l.filter(w=>!jedno(w.toLowerCase()).length)},bezOrigenu:l=>{if(!I)buduj();return l.filter(w=>{const h=jedno(w.toLowerCase());return h.length&&!h.some(x=>x.o)})}}
+  return{/* nazwy rzeczy z kilku słów: „el tubo de escape” */nazwy:()=>{if(!I)buduj();return[...calosc.values()].filter(h=>/^(el|la|los|las) [^ ]+ [^¿?¡!.,]+$/.test(h.l)).map(h=>[h.l,h.pl])},znajdz,naHiszp,forma,wszystkie:()=>{if(!I)buduj();return I},pokrycie:l=>{if(!I)buduj();return l.filter(w=>!jedno(w.toLowerCase()).length)},bezOrigenu:l=>{if(!I)buduj();return l.filter(w=>{const h=jedno(w.toLowerCase());return h.length&&!h.some(x=>x.o)})}}
 }

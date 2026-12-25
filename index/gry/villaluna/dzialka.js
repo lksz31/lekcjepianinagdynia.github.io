@@ -16,10 +16,12 @@ export const sw=(d,a,b)=>[d[0]+a*cos(d[2])+b*sin(d[2]),d[1]-a*sin(d[2])+b*cos(d[
 export const lok=(d,x,z)=>{const a=x-d[0],b=z-d[1],c=cos(d[2]),s=sin(d[2]);return[a*c-b*s,a*s+b*c]};
 const wPr=(a,b,m=0)=>a>PR.x0-m&&a<PR.x1+m&&b>PR.z0-m&&b<PR.z1+m;
 /* grządki we własnym ogrodzie: sześć z przodu, po lewej od ścieżki */
+/* kozioł do piłowania drewna stoi w głębi podwórza, przy boku domu */
+export const KOZIOL=[5.95,7.4];
 export const grzadkaXZ=(d,i)=>sw(d,[-6,-3.9][i%2],[6.4,8.7,11][i/2|0]);
 /* czyja to ziemia: [x, z, promień albo prostokąt, zdanie] */
 const CUDZE=[[-52,14,15,'Aquí vive tía Rosa.','Tu mieszka ciocia Rosa.'],[-63,3,13,'Este olivar es de tía Rosa.','Ten gaj oliwny należy do cioci Rosy.'],[-42,31,6,'Estos naranjos son de tía Rosa.','Te drzewka pomarańczowe są cioci Rosy.'],[-62.5,24.5,5,'Aquí viven las abejas.','Tu mieszkają pszczoły.'],[-42,64,13,'Este campo es de María.','To pole należy do Maríi.'],[-29,79,4,'El heno es de María.','Siano należy do Maríi.'],[-57,62,5,'El heno es de María.','Siano należy do Maríi.'],[-63,41,8,'Aquí pastan las vacas.','Tu pasą się krowy.'],
- [33,23,11.5,'Este taller es de Pedro.','To warsztat Pedra.'],[152,-34,15,'Esto es del faro.','To teren latarni.'],[140,66,12,'Esto es del molino.','To teren młyna.'],[62,-57,12,'Aquí trabaja Marina.','Tu pracuje Marina.'],[45,-9,11.5,'La lavanda es de todos.','Lawenda jest wspólna.'],[-10,66,5,'El pozo es de todos.','Studnia jest wspólna.'],[-79.5,57,8,'Aquí está la torreta. Este sitio es de todos.','Tu stoi ambona. To miejsce jest wspólne.'],[-107,98,11,'Delante de la cueva no se puede.','Przed jaskinią nie można.'],[0,0,26,'La plaza es de todos.','Plac jest wspólny.'],[0,-24,14,'La calle es de todos.','Ulica jest wspólna.']];
+ [33,23,11.5,'Este taller es de Pedro.','To warsztat Pedra.'],[152,-34,15,'Esto es del faro.','To teren latarni.'],[140,66,12,'Esto es del molino.','To teren młyna.'],[151,76,10,'Aquí vive la familia del molino.','Tu mieszka rodzina z młyna.'],[151.3,64.6,5.5,'Este trigo es de Benito.','Ta pszenica jest Benita.'],[62,-57,12,'Aquí trabaja Marina.','Tu pracuje Marina.'],[45,-9,11.5,'La lavanda es de todos.','Lawenda jest wspólna.'],[-25.5,67.6,5,'El pozo es de todos.','Studnia jest wspólna.'],[-79.5,57,8,'Aquí está la torreta. Este sitio es de todos.','Tu stoi ambona. To miejsce jest wspólne.'],[-107,98,11,'Delante de la cueva no se puede.','Przed jaskinią nie można.'],[0,0,26,'La plaza es de todos.','Plac jest wspólny.'],[0,-24,14,'La calle es de todos.','Ulica jest wspólna.']];
 /* jak stromo jeszcze wolno: najniższy grunt, nachylenie w punkcie, spadek za płotem i różnica wysokości na działce */
 export const LIM={dol:-3,st:.9,br:.9,roz:6};
 const stromo=(x,z)=>hypot(W.ziemia(x+1,z)-W.ziemia(x-1,z),W.ziemia(x,z+1)-W.ziemia(x,z-1))/2;
@@ -76,7 +78,7 @@ export function teren(S){
 function naDzialkach(S,x,z,h){let zi=0,tr=1;for(const m of S.domy){const d=m&&m.dz;if(!d||hypot(x-d[0],z-d[1])>20)continue;const [a,b]=lok(d,x,z);if(!wPr(a,b,3))continue;const t=ileRowno(m,a,b);h=mix(h,d[3],t);const swieze=S.dz-(m.nd||0)<2;let g=min(1,t*1.5);if(!swieze)g*=.18;
     if(m.etap>0){const o=max(abs(a)-4.9,abs(b)-3.9);g=max(g,gl(.7,-.1,o))}
     // ścieżka od bramy do drzwi i ziemia przy grządkach
-    if(m.etap>=3&&b>3.4&&b<PR.z1)g=max(g,gl(1.15,.65,abs(a+.1*sin(b*1.7)))*.95);if(m.etap>0&&a<-2.7&&a>-7.2&&b>5.1&&b<12.3)g=max(g,.85);zi=max(zi,g);tr=min(tr,1-g)}
+    if(m.etap>=3&&b>3.4&&b<PR.z1)g=max(g,gl(1.15,.65,abs(a+.1*sin(b*1.7)))*.95);if(m.etap>0&&a<-2.7&&a>-7.2&&b>5.1&&b<12.3)g=max(g,.85);g=max(g,gl(1.7,.8,hypot(a-KOZIOL[0],b-KOZIOL[1]))*.8);zi=max(zi,g);tr=min(tr,1-g)}
   return[h,zi,tr]}
 
 /* ---------- co widać na działce: paliki ze sznurkiem, a przy gotowym domu płot ---------- */

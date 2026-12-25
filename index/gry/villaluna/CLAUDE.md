@@ -1,0 +1,87 @@
+# Villaluna („Miasto bez słów”) – notatki dla osób i agentów pracujących nad grą
+
+Gra 3D w przeglądarce do nauki hiszpańskiego: malowana wieś, widok z pierwszej osoby, mieszkańcy, z którymi rozmawia się
+na głos po hiszpańsku. Adres: `/index/gry/villaluna/`. Strona jest publiczna (GitHub Pages), więc ten plik też.
+Szczegóły zagadki i zakończenia **nie** są tu opisane: dostaniesz je od osoby prowadzącej projekt. Nie dopisuj ich do repozytorium.
+
+Do osoby prowadzącej pisz po polsku, w formach neutralnych. Krótko mów, co robisz; mów wprost, czego nie sprawdzasz.
+
+## Dwie sesje naraz
+Zasady ułożyła rada modeli na prośbę osoby prowadzącej (OP). Sesje nie widzą swoich rozmów, łączy je tylko repozytorium.
+
+**Pliki.** Każda sesja ma własną gałąź i własny plik stanu: `sesje/sesja-a.md`, `sesje/sesja-b.md`. Cudzy plik tylko się czyta:
+`git fetch origin <gałąź>`, potem `git show FETCH_HEAD:index/gry/villaluna/sesje/sesja-a.md`. Kiedy: na początku pracy, po streszczeniu
+rozmowy, po skończonym zadaniu i przed scaleniem. Nie trzeba zaglądać co jakiś czas. Pliki są publiczne: nic o fabule ani o osobach.
+
+**Zadania**
+- OP rozmawia głównie z sesją A, więc to A wpisuje zadania dla B (numer `Z-A1`, wzór na końcu `sesje/sesja-a.md`).
+  Życzenie, które OP powie sesji B, B od razu zapisuje u siebie w „Od OP”.
+- Zadanie ma jedną sesję. Kto bierze cudze, najpierw wpisuje u siebie „wzięte” i wypycha, dopiero potem zaczyna. Przy dwóch wpisach
+  liczy się wcześniejszy commit. Nie bierze się zadań „w trakcie”.
+- **Najpierw własne zadania**, cudze dopiero po nich i tylko, gdy limit pozwala.
+- Pytanie do drugiej sesji: `P-B1: … | do czasu odpowiedzi robię: …`; odpowiedź w pliku drugiej: `O-B1: …`. Pytanie nie zatrzymuje pracy,
+  chyba że chodzi o fabułę, zgodę OP albo coś trudnego do cofnięcia.
+
+**Limit.** Pierwsza linia pliku stanu i jedno zdanie do OP:
+- `KOŃCZĘ LIMIT, wracam ok. GG:MM UTC, do wzięcia: …` – przedtem wypchnij wszystko, także niedokończone, z opisem, czego brakuje;
+- `MAM LIMIT, BRAK ZADAŃ` – proś drugą sesję o zadania, a druga oddaje część swoich czekających;
+- `PRACUJĘ, ostatni znak GG:MM UTC, następny krok: …` – wypychaj po każdym sensownym kroku, bo limit może skończyć się nagle. Jeśli druga
+  sesja milczy ponad 2 godziny, wolno wziąć tylko jej zadania „czeka”. Po powrocie najpierw czyta się listę „wzięte”.
+
+**Scalanie**
+- Do `main` scala tylko sesja A. Sesja B po każdej skończonej i sprawdzonej rzeczy wpisuje na górze swojego pliku `Do scalenia: <SHA>`.
+  A bierze wskazany commit, a nie czubek gałęzi, uruchamia test startowy i dopiero wtedy wydaje.
+- Niedokończona rzecz nie może być widoczna w grze: nie podpinaj jej w `gra.js` albo trzymaj w commicie po tym do scalenia.
+- Po wydaniu druga sesja przed następną zmianą robi `git fetch origin main && git merge FETCH_HEAD`.
+- Nowa logika idzie do **nowego pliku**, w `gra.js` tylko import, utworzenie i wywołanie, bez porządkowania cudzych wierszy.
+  Zanim ruszysz cudzy moduł, wpisz u siebie „ruszam X.js: po co”. Zmieniasz eksport albo parametry: popraw wszystkie użycia (`grep`).
+- W `tematy.js` i `slownik-origen.js` przy konflikcie zachowaj obie strony. Numer `gra.js?v=` podnosi tylko A przy wydaniu.
+- Przed `Do scalenia` i przed wydaniem: `node index/gry/villaluna/narzedzia/start.cjs` bez błędów, a przy zmianie wyglądu zrzut
+  z komputera i z telefonu.
+
+**Nagrania** w `glosy/` robi tylko A. B dopisuje nowe kwestie do `sesje/nagrania-b.txt` (`N001|postać|zdanie dokładnie jak w kodzie|plik`),
+a A odpisuje u siebie, które są nagrane. Kolejność głosów w `lektor.js`: nagranie całości albo zdań → głos na żywo → zapas pojedynczych
+słów → głos urządzenia → sam napis.
+
+## Zasady gry (decyzje osoby prowadzącej)
+- W grze wszystko jest **po hiszpańsku**; polski jest tylko na ekranie startowym i w tłumaczeniach. Każde słowo można kliknąć:
+  tłumaczenie i pochodzenie; drugie kliknięcie zapisuje je w trudnych słowach.
+- **Brak gotowych odpowiedzi do wyboru.** Przy głowie rozmówcy są dymki z tematami, odpowiada się głosem albo pismem.
+  Mieszkańcy rozumieją tylko hiszpański, wybaczają błędy, poprawiają je i dopytują, gdy coś jest niejasne.
+- **Głos został, pismo odeszło.** Szyldy i kartki są po prostu puste: żadnych kresek ani luk na litery.
+- Pokazuj, nie opowiadaj. Żadnych zadań „przynieś 3 sztuki”. Prawda i kłamstwo mają widoczne skutki.
+- Żadnych potworów. Nic nie jest porozrzucane sztucznie: rzecz stoi tam, gdzie by naprawdę stała. Teren zgodny z naturą
+  (rzeka, jeziora, skały). Lato około 1983 roku; samochody zostają za mostem.
+- Nikt się nie teleportuje, przez nikogo nie da się przejść, mieszkańcy nie wchodzą w siebie. Ruch rąk naprawdę trzyma rzeczy.
+- Na ekranie **nic na stałe**. Interfejs jest rzeczą w świecie. Klika się to, na co się patrzy; w marszu nie ma kursora.
+- Styl malowany, ale wyraźny; brzegi mniej dokładnie namalowane, bez rozmycia.
+- Mikrofon włącza się sam tylko w rozmowie, nie przy klikaniu przedmiotów. Odpowiedzi osób grających nie są czytane na głos.
+- Gra działa dla jednej osoby i dla dwóch na osobnych urządzeniach. Słowa i postępy każda osoba ma własne, dźwięki słyszy ta,
+  która coś robi. Powitania pasują do pory dnia. Da się grać bez śledzenia fabuły.
+
+## Jak to działa
+- Bez budowania: czysty JS (moduły), three.js w `vendor/`, wszystko proceduralne. Nie dodawaj frameworków ani kluczy API.
+- `S` to wspólny stan (liczy go gospodarz pokoju), `P` to stan osoby (localStorage). Zmiana wspólna: `zrob(co, d)` →
+  `wykonaj(kto, co, d)` u gospodarza → `rozglos()`. Godzina gry trwa 50 s (`S.h`, `S.dz`).
+- `gra.js` spina wszystko. `silnik.js`: teren, woda, materiały. `swiat.js`: wieś. `rzeka.js`, `lachy.js`, `krasowe.js`: rzeka i skały.
+  `zycie.js`, `zajecia.js`, `chodzenie.js`: rytm dnia i chodzenie. `goscina.js`, `izby.js`: domy. `familia.js`, `krewni.js`,
+  `drzewo.js`: rodziny. `molino.js`: młyn i wożenie mąki. `woz.js`, `korba.js`, `klif.js`, `port.js`: wóz, dźwig, port. `ladunek.js`: rzeczy do noszenia i wożenia; `statki.js`: rejsy z towarem;
+  `drwa.js`: ścięte drzewa, kłody, kozły do piłowania. `studnia.js`: studnia, z której wyciąga się wodę.
+  `glosy-kur.js`: prawdziwe głosy kur i koguta z `dzwieki/kury.mp3` (jedyny wyjątek od dźwięków robionych w kodzie, na życzenie
+  osoby prowadzącej; źródła i licencje w `dzwieki/LICENCJA.md`). `menu-dzwiek.js`: dźwięk ekranu startowego.
+  `glos-zywy.js`, `mowa/`: głos na żywo dla zdań bez nagrania, ten sam model co w `glosy/` (w `glos-zywy.js` jest przepis na głos
+  każdej postaci). Model pobiera się z jsDelivr i jest sprawdzany sumą kontrolną. `rozplyw.js`: napisy rozpływają się przy znikaniu. `wyrazenia.js`: wyrażenia z kilku słów
+  (nowe dopisuj tam, jeden wiersz na wyrażenie).
+  `papier.js`: kartki rysowane na płótnie. `dymki.js`, `tematy.js`: tematy przy głowie. `rozumie.js`, `pytania.js`, `sluch.js`: rozumienie i słuch.
+- Rozmowa: `mow(kto, es, pl, [{es, pl, f}], opcje)`. **Każde nowe zdanie do powiedzenia dostaje wiersz w `tematy.js`**
+  (zdanie | temat | znaczenie | słowa pokrewne). Zdanie bez tematu to zdanie od czapy i nie ma dymka.
+- Nowe słowa: tłumaczenie razem z miejscem użycia, pochodzenie w `slownik-origen.js`.
+- Współrzędne: plac około (0, 0), ciocia Rosa (-50, 16), pomost x=73 i z od -62 do -85, latarnia (152, -34), młyn (140, 66),
+  most z=34, dźwig i schody przy klifie nad portem.
+
+## Sprawdzanie
+- Uruchom w folderze repozytorium `python3 -m http.server 8124` i otwórz `/index/gry/villaluna/`.
+- W Playwright ustaw przed startem `RECZNIE=1`, `BEZ_FILMU=1`, a potem steruj przez `window.VILLA`: `krok(n, dt)` liczy czas,
+  `rysuj()` maluje klatkę, `S()`, `P`, `ja`, `npc`, `zagadaj(id)`, `dymki.stan()`.
+- Każdą zmianę obejrzyj na zrzucie ekranu: komputer **i** telefon (Pixel 7, pionowo), a wspólne rzeczy na dwóch stronach naraz.
+- Brak prawdziwych telefonów i odsłuchu nagrań zawsze zgłaszaj jako niesprawdzone.

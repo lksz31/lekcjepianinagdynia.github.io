@@ -128,10 +128,13 @@ export const malarz={U,rozmiar(w,h){obraz.setSize(w,h);kier.setSize(Math.ceil(w/
 /* odległość od oka w punktach ostatniej klatki: po niej poznaje się, czy rzecz naprawdę widać na zdjęciu */
 const mGl=mk(`varying vec2 vUv;uniform sampler2D tG;uniform mat4 uOd;void main(){float g=textureLod(tG,vUv,0.).r;vec4 p=uOd*vec4(vec3(vUv,g)*2.-1.,1.);float v=(g>=.99999?255.:min(254.,-p.z/p.w))/256.;vec3 e=fract(v*vec3(1.,255.,65025.));e-=e.yzz*vec3(1./255.,1./255.,0.);gl_FragColor=vec4(e,1.);}`,{tG:{value:null},uOd:{value:null}});
 let gleb=null;
-export function glebia(sklad,czekaj){const w=256,h=Math.max(64,Math.round(256/kam.aspect));if(!gleb||gleb.height!==h){gleb?.dispose();gleb=new THREE.WebGLRenderTarget(w,h,{minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter,depthBuffer:false})}
+export function glebia(sklad,czekaj){const w=czekaj?320:640,h=Math.max(64,Math.round(w/kam.aspect));if(!gleb||gleb.height!==h||gleb.width!==w){gleb?.dispose();gleb=new THREE.WebGLRenderTarget(w,h,{minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter,depthBuffer:false})}
   const c0=rend.getRenderTarget();mGl.uniforms.tG.value=sklad.writeBuffer.depthTexture;mGl.uniforms.uOd.value=kam.projectionMatrixInverse;przejscie(mGl,gleb);const b=new Uint8Array(w*h*4);
   /* u, v: od lewego dolnego rogu ekranu; niebo ma 255 m */
-  const q={mac:new THREE.Matrix4().multiplyMatrices(kam.projectionMatrix,kam.matrixWorldInverse),oko:kam.position.clone(),przod:new THREE.Vector3(0,0,-1).applyQuaternion(kam.quaternion),d(u,v){if(u<0||v<0||u>=1||v>=1)return -1;const i=((v*h|0)*w+(u*w|0))*4;return(b[i]+b[i+1]/255+b[i+2]/65025)/255*256}};
+  const e=[...kam.matrixWorld.elements],ty=Math.tan(kam.fov*Math.PI/360),tx=ty*kam.aspect;
+  const q={mac:new THREE.Matrix4().multiplyMatrices(kam.projectionMatrix,kam.matrixWorldInverse),oko:kam.position.clone(),przod:new THREE.Vector3(0,0,-1).applyQuaternion(kam.quaternion),d(u,v){if(u<0||v<0||u>=1||v>=1)return -1;const i=((v*h|0)*w+(u*w|0))*4;return(b[i]+b[i+1]/255+b[i+2]/65025)/255*256},
+    /* punkt świata, który widać w tym miejscu klatki; mówi, jak daleko od oka (255 – niebo) */
+    pkt(u,v,o){const x=u*w|0,y=v*h|0,g=q.d((x+.5)/w,(y+.5)/h);if(g>0){const a=((x+.5)/w*2-1)*tx*g,c=((y+.5)/h*2-1)*ty*g;o.set(e[12]+e[0]*a+e[4]*c-e[8]*g,e[13]+e[1]*a+e[5]*c-e[9]*g,e[14]+e[2]*a+e[6]*c-e[10]*g)}return g}};
   if(czekaj){const p=rend.readRenderTargetPixelsAsync(gleb,0,0,w,h,b).then(()=>q,()=>null),g=rend.getContext();g.bindBuffer(g.PIXEL_PACK_BUFFER,null);rend.setRenderTarget(c0);return p}rend.readRenderTargetPixels(gleb,0,0,w,h,b);rend.setRenderTarget(c0);return q}
 /* głębia → miękkie cienie w kątach i pod rzeczami (r) ile światła z okien dochodzi w głąb izby (g) i gdzie kończy się przedmiot (b) */
 const mCien=mk(`varying vec2 vUv;uniform sampler2D tG;uniform mat4 uOd,uSwi,uIz;uniform vec4 uOkna[6];uniform vec3 uIzba;uniform vec2 uPk;uniform float uOg,uDz,uYo;

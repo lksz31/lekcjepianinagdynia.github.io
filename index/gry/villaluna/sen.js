@@ -2,18 +2,19 @@
    kto wstanie, ten zatrzymuje sen całego domu. Leżącą osobę widać: na plecach, pod kołdrą, z zamkniętymi oczami. */
 import * as X from './silnik.js';
 import * as W from './swiat.js';
+import {catre} from './alcoba.js';
 const {THREE,V,w,macierz,daj,klocek,walec,kl,mix}=X,{sin,cos,PI,abs,min,max}=Math;
 export const poraSnu=h=>h>=21||h<7?'noc':h>=14&&h<17?'sjesta':'';
-const GORA=.62,GORA_M=.24;
+const GORA=.62,GORA_M=.53;
 /* kołdra uniesiona nad kimś, kto śpi: tors, a na końcu stopy */
 export function koldra(k){return X.grupa(()=>{const g=new THREE.SphereGeometry(1,26,14,0,PI*2,0,PI/2),p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),st=Math.exp(-(((z-.72)/.16)**2))*.30*(1-x*x);p.setXYZ(i,Math.sign(x)*Math.pow(abs(x),.8)*.46,Math.pow(y,.62)*(.30-.05*z+st),z*.74)}g.computeVertexNormals();daj('kolor',g,0,0,.30,0,0,0,k);daj('kolor',klocek(.80,.05,.14),0,.265,-.36,0,-.35,0,0xf6efdf)})}
 
 export function stworzSen({ja,P,S,nr,imie,obecni,zrob,rozglos,powiedz,gosc,kartka,wizja,DZ,meb,osoby,wCioci,naRano,poSjescie,wewn,$,el,marzenie}){
-  /* łóżko o danym kluczu: r0–r3 u cioci (r2 i r3 to materace dla trzeciej i czwartej osoby), m+numer – mebel w czyimś domu */
+  /* łóżko o danym kluczu: r0–r3 u cioci (r2 i r3 to łóżka polowe dla trzeciej i czwartej osoby), m+numer – mebel w czyimś domu */
   function gdzie(l){if(!l)return null;if(l[0]==='r'){const q=W.LOZKA[l[1]];if(!q)return null;const [x,z]=wCioci(q.x,q.z);return{l,x,z,y:W.CIOCIA.y+.22,k:q.k+W.CIOCIA.ry,g:q.m?GORA_M:GORA,kol:q.kol}}
     const m=meb[l.slice(1)];return m?{l,x:m.q.x,z:m.q.z,y:W.grunt(m.q.x,m.q.z,m.y??undefined),k:m.q.k,g:GORA,kol:0x2f6a9a}:null}
-  /* materace rozkładają się dopiero, gdy w domu jest więcej niż dwoje */
-  const mat=[];function materace(){W.LOZKA.forEach((q,i)=>{if(!q.m)return;const jest=obecni().length>i;if(!mat[i]&&jest){const b=gdzie('r'+i),g=mat[i]=X.grupa(()=>{daj('kolor',klocek(.92,.20,1.96),0,.10,0,0,0,0,0xf0e6cf);for(const e of [-.3,0,.3])daj('kolor',klocek(.925,.202,.03),0,.10,e*2.2,0,0,0,0x9ab0c0);daj('kolor',klocek(.96,.07,1.30),0,.215,.32,0,0,0,q.kol);daj('kolor',new THREE.SphereGeometry(.3,16,10).scale(1.1,.30,.62),0,.25,-.70,0,0,0,0xffffff)});g.position.set(b.x,b.y,b.z);g.rotation.y=b.k;X.scena.add(g)}if(mat[i])mat[i].visible=jest})}
+  /* łóżka polowe rozkłada się dopiero, gdy w domu jest więcej niż dwoje; rozłożone zajmują miejsce */
+  const mat=[];function materace(){W.LOZKA.forEach((q,i)=>{if(!q.m)return;const jest=obecni().length>i;if(!mat[i]&&jest){const b=gdzie('r'+i),g=mat[i]=X.grupa(()=>catre(q.kol));g.position.set(b.x,b.y,b.z);g.rotation.y=b.k;X.scena.add(g);g.p=[-.62,0,.62].map(e=>({x:b.x+sin(b.k)*e,z:b.z+cos(b.k)*e,r:.36}));g.visible=false}const g=mat[i];if(g&&g.visible!==jest){g.visible=jest;for(const p of g.p){const n=X.przeszkody.indexOf(p);jest?n<0&&X.przeszkody.push(p):n>=0&&X.przeszkody.splice(n,1)}}})}
   const lozka=()=>[...W.LOZKA.map((q,i)=>!q.m||obecni().length>i?'r'+i:null).filter(Boolean),...Object.keys(meb).filter(i=>meb[i].q.n==='cama').map(i=>'m'+i)];
   const kto=l=>{const s=S().leza||{};for(const i in s)if(s[i]===l&&+i!==nr())return +i;for(const i in osoby)if(osoby[i].lezy===l)return +i;return -1};
 

@@ -6,7 +6,7 @@ import * as W from './swiat.js';
 import {KRAS,PROGI,strumyk,lustroS,osJaskini,szerJaskini,dnoJaskini,jezD,bagD,zrodloD,lejD,nadJaskinia,extJ,JEZP,jezP,GAL,galD,KOM,wnJ} from './kras.js';
 import {sl,postaw} from './slowa.js';
 import {zyly} from './zyly.js';
-const {THREE,V,kl,gl,mix,rng,fbm,w,tu,macierz,daj,grupa,klocek,walec,slowo,scena,mat,cele,czas,wiatrU,wstrzyk,dotyk,lampy,przeszkody,srodekKan,lustroRzeki,spokojnie}=X,{sin,cos,PI,abs,hypot,min,max}=Math;
+const {THREE,V,kl,gl,mix,rng,fbm,w,tu,macierz,daj,grupa,klocek,walec,slowo,scena,mat,cele,czas,wiatrU,wstrzyk,dotyk,lampy,przeszkody,srodekRzeki,lustroRzeki,spokojnie}=X,{sin,cos,PI,abs,hypot,min,max}=Math;
 const [X0,X1]=X.KRAWEDZ,szum=(x,y,z)=>fbm(x/60+3+z/140,y/60+z/60+5,14,3,71)-.5;
 /* ---------- jaskinia: sklepienie nad korytarzem, a nad nim zwykła łąka ---------- */
 export const polW=x=>szerJaskini(x)+.9,polP=x=>polW(x)+extJ(x),wysJ=x=>3.1+3.2*Math.exp(-Math.pow((x-73)/4.6,2))+.35*sin(x*.9)+.5*gl(66,64,x)+.24*extJ(x);
@@ -148,7 +148,7 @@ function wody(){
     PROGI.forEach(([p,a,b],i)=>opad(p-.02,a-.02,b+.02,strumyk(p),.95+.12*i,i<2?.72:.85,dotyk?12:18))}
   {const l=[],Z=KRAS.zrodlo;for(let i=0;i<Z.length-1;i++)for(let t=0;t<1;t+=.2){const a=Z[i],b=Z[i+1];l.push([mix(a[0],b[0],t),mix(a[2],b[2],t)+.03,mix(a[1],b[1],t),.95])}tasma(l,mat.strumyk)}
   // jeziorko pod wodospadem i odpływ
-  tafla((x,z)=>hypot(x-LEJ.x,z-LEJ.z)<KRAS.lej[1]+1.6&&x>82.4||x>87&&x<srodekKan(z)-8.4&&abs(z-LEJ.z+(x-LEJ.x)*.22)<3,LEJ.y+.02,82,102,52,74,.7,mat.rzeka);
+  tafla((x,z)=>hypot(x-LEJ.x,z-LEJ.z)<KRAS.lej[1]+1.6&&x>82.4||x>87&&x<srodekRzeki(z)-8.4&&abs(z-LEJ.z+(x-LEJ.x)*.22)<3,LEJ.y+.02,82,102,52,74,.7,mat.rzeka);
   opad(82.45,lustroS(81.8)-.06,LEJ.y-.1,LEJ.z,1,1,26);
   // piana i mgła na dole
   {const n=dotyk?26:46,po=new Float32Array(n*3),a=new Float32Array(n*4),r=rng(818);for(let i=0;i<n;i++)a.set([r(),r(),r(),r()],i*4);const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.BufferAttribute(po,3));G.setAttribute('aO',new THREE.BufferAttribute(a,4));
