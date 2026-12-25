@@ -274,6 +274,7 @@ bonito|ładny|od bueno „dobry”
 bueno|dobry|łac. bonus; por. „bonus”
 buen|dobry|łac. bonus; por. „bonus”
 cada|każdy|gr. kata „po”
+caído|powalony, upadły|od caer „upaść”, z łacińskiego cadere; stąd też polska kadencja
 calentito|cieplutki|zdrobnienie od „caliente”
 caliente|gorący, ciepły|łac. calens
 callado|milczący|od callar „milczeć”
@@ -681,7 +682,9 @@ la banqueta|stołek, taboret|od banco „ławka”, z języków germańskich
 el pliegue|fałda|od plegar „składać”, łac. plicare
 la popa|rufa (tył statku)|łac. puppis
 la proa|dziób (przód statku)|gr. prōira, łac. prora
+la sierra|piła; pasmo gór|z łacińskiego serra „piła”; góry na horyzoncie mają zęby jak piła
 el timón|ster|łac. temo „dyszel”
+el tocón|pniak|pochodzenie niepewne; to, co zostaje w ziemi po ściętym drzewie
 las zapatillas|kapcie|zdrobnienie od zapato „but”
 el catre|łóżko polowe, prycza|portug. catre, z języków południowych Indii
 la causa|przyczyna|łac. causa

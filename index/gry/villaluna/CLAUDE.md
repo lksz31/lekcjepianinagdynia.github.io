@@ -58,7 +58,8 @@ Kto kończy swoje, pyta osobę prowadzącą, co dalej. Ilustracje do książek s
   `wykonaj(kto, co, d)` u gospodarza → `rozglos()`. Godzina gry trwa 50 s (`S.h`, `S.dz`).
 - `gra.js` spina wszystko. `silnik.js`: teren, woda, materiały. `swiat.js`: wieś. `rzeka.js`, `lachy.js`, `krasowe.js`: rzeka i skały.
   `zycie.js`, `zajecia.js`, `chodzenie.js`: rytm dnia i chodzenie. `goscina.js`, `izby.js`: domy. `familia.js`, `krewni.js`,
-  `drzewo.js`: rodziny. `molino.js`: młyn i wożenie mąki. `woz.js`, `korba.js`, `klif.js`, `port.js`: wóz, dźwig, port.
+  `drzewo.js`: rodziny. `molino.js`: młyn i wożenie mąki. `woz.js`, `korba.js`, `klif.js`, `port.js`: wóz, dźwig, port. `ladunek.js`: rzeczy do noszenia i wożenia; `statki.js`: rejsy z towarem;
+  `drwa.js`: ścięte drzewa, kłody, kozły do piłowania.
   `papier.js`: kartki rysowane na płótnie. `dymki.js`, `tematy.js`: tematy przy głowie. `rozumie.js`, `pytania.js`, `sluch.js`: rozumienie i słuch.
 - Rozmowa: `mow(kto, es, pl, [{es, pl, f}], opcje)`. **Każde nowe zdanie do powiedzenia dostaje wiersz w `tematy.js`**
   (zdanie | temat | znaczenie | słowa pokrewne). Zdanie bez tematu to zdanie od czapy i nie ma dymka.

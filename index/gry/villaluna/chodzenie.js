@@ -60,6 +60,8 @@ export function kaz(q,x,z,k,o={}){if(q.dokad&&Math.hypot(q.dokad.x-x,q.dokad.z-z
 /* na krętych schodach młyna dwie osoby się nie miną: mieszkaniec cofa się i przepuszcza gracza */
 const naKretych=q=>q.wew&&q.y>MLYN.y+.3&&q.y<MLYN.y+3.0&&Math.hypot(q.x-MLYN.x,q.z-MLYN.z)<3.2;
 export function staj(q){q.tr=null;q.dokad=null;q.za=null}
+/* rzeczy, które ktoś położył na ziemi: {x,z,y,r}; mieszkańcy je obchodzą */
+export const LEZA=new Set();
 /* krok jednej postaci; zwraca, jak żywo idzie (0–1). ludzie: osoby grające w pobliżu */
 export function krok(q,dt,ludzie,npc,przepros){
   if(q.za){const c=q.za();if(c){const d=Math.hypot(c.x-q.x,c.z-q.z);q.zaOd=(q.zaOd||0)-dt;if(d<2.1){q.tr=null}else if(q.zaOd<=0&&(d>3||q.tr)){q.zaOd=.7;const od=d>90?null:prosto(q.x,q.z,c.x,c.z)?[{x:c.x,z:c.z}]:trasa(q.x,q.z,c.x,c.z);q.tr=od}q.v=d>9?6.1:d>4.5?4.4:2.6}else q.tr=null}
@@ -74,6 +76,9 @@ export function krok(q,dt,ludzie,npc,przepros){
   else{q.czeka=Math.max(0,(q.czeka||0)-dt);if(!q.czeka)q.proby=0}
   q.k=obr(q.k,n,1-Math.exp(-dt*7));const zw=Math.max(.15,Math.cos(Math.atan2(Math.sin(n-q.k),Math.cos(n-q.k)))),s=Math.min(d,v*zw*dt);let mx=a/d*s,mz=b/d*s;
   /* ciało o ciało: ruch w stronę kogoś, kto już jest blisko, zamienia się w obejście */if(!q.wDomu)for(const i in npc){const o=npc[i];if(o===q||!o.id||!tuStoi(o)||Math.abs(o.y-q.y)>1.5)continue;const u=q.x-o.x,w=q.z-o.z,l=Math.hypot(u,w)||.01,g=grub(q)+grub(o)+.03;if(l<g){const n=(mx*u+mz*w)/l;if(n<0){mx-=u/l*n;mz-=w/l*n}}}
+  /* skrzynka albo kłoda na drodze: obejść z tej strony, z której bliżej; jeśli leży tam, dokąd się szło, wystarczy stanąć obok */
+  if(LEZA.size&&!q.wDomu){q.omT=Math.max(0,(q.omT||0)-dt);for(const o of LEZA){if(!o.r||Math.abs(o.y-q.y)>1.2)continue;const u=q.x-o.x,w=q.z-o.z,l=Math.hypot(u,w)||.01,g=grub(q)*.8+o.r;if(l>g+.05)continue;if(Math.hypot(c.x-o.x,c.z-o.z)<g){if(q.tr.length>1){q.tr.shift();return q.ide}if(l<g+.04){q.tr=null;if(q.dokad){q.k0=q.dokad.k??q.k;q.dokad=null}return q.ide}}
+    const n=(mx*u+mz*w)/l;if(n>=0)continue;if(!q.omT)q.omB=w*mx-u*mz>=0?1:-1;q.omT=1.2;const wy=Math.max(0,g-l)*dt*6;mx=q.omB*w/l*s+u/l*wy;mz=-q.omB*u/l*s+w/l*wy}}
   q.x+=mx;q.z+=mz;const y=W.grunt(q.x,q.z,Math.max(q.y,wDomu(q)?q.y:wysokosc(q.x,q.z)));q.y=X.mix(q.y,y,1-Math.exp(-dt*12));q.krok+=s*2.1*1.3/q.h;
   q.ide=X.mix(q.ide||0,v?Math.min(1,.55+v*.12):0,1-Math.exp(-dt*8));return q.ide}
 const wDomu=q=>q.wDomu;
