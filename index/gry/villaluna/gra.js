@@ -40,6 +40,7 @@ import {postac3d,GRACZE} from './postacie3d.js';
 import {EffectComposer} from './vendor/postprocessing/EffectComposer.js';
 import {RenderPass} from './vendor/postprocessing/RenderPass.js';
 import {UnrealBloomPass} from './vendor/postprocessing/UnrealBloomPass.js';
+import {LINA_W} from './torre.js';
 const {THREE,V,dotyk,spokojnie,kl,gl,mix,scena,kam,rend,czas,slonceU,slonceK,mat,macierz,w,daj,grupa}=X;
 const $=id=>document.getElementById(id),el=(t,k,x)=>{const e=document.createElement(t);if(k)e.className=k;if(x!=null)e.textContent=x;return e},losuj=n=>Math.random()*n|0,tasuj=a=>{for(let i=a.length-1;i>0;i--){const j=losuj(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 const esT=(t,k='es')=>{const e=el('p',k,t);e.lang='es';return e},F=window.FABULA,esB=t=>{const e=el('b','',t);e.lang='es';return e};
@@ -478,6 +479,7 @@ function szukaj(){
   const wn=wewn();if(zapasy.osobno()){drabiny.oferty(daje,patrzy,of);zapasy.oferty(daje,patrzy,of,wn);return o}
   questy.oferty(daje,patrzy,of,wn);ksiazki.oferty(daje,patrzy,of,wn);historie.oferty(daje,patrzy,of,wn);zdania.oferty(daje,patrzy,of,wn);tablon.oferty(daje,patrzy,of,wn);goscina.oferty(daje,patrzy,of,wn);zapasy.oferty(daje,patrzy,of,wn);kury.oferty(daje,patrzy,of,wn);rodowod.oferty(daje,patrzy,of,wn);molino.oferty(daje,patrzy,of,wn);ogrodki.oferty(daje,patrzy,of,wn);if(wn==='rosa')drabiny.oferty(daje,patrzy,of);
   if(wn==='rosa'){const [x,z]=wCioci(-2.7,3.1);daje(patrzy(x,W.CIOCIA.y+1.15,z,3.2,.6,[.5,.8,.3])*.97,()=>of('el espejo','lustro','Cámbiate de ropa',doLustra))}
+  if(!wn||wn==='ladron'){const p=V(...(wn?LINA_W:[1.35,2,2.2])).applyMatrix4(macierz(-13.5,0,-17.5,.7));daje(patrzy(p.x,p.y-.2,p.z,2.8,.4),()=>of('la cuerda','lina','Tira',()=>{if(historie.lina())return poznaj('la cuerda','lina',null,true);DZ.dzwon();poznaj('la cuerda','lina',null,true);wizja('La cuerda no está rota.\nEntonces, ¿por qué nadie tocó la campana aquella noche?','',5200)}))}
   if(!wn){
     HASLA.forEach((s,i)=>{const p=W.szyldy[s.id].p;const sw=patrzy(p.x,p.y,p.z,5,.42)*.98;patrzy.p=[p.x,p.y-.66,p.z];daje(sw,()=>of(S.fab.gotowe.includes(i)?napis(i):'letrero','szyld: '+s.m[1].toLowerCase(),S.fab.gotowe.includes(i)?'Lee':'Mira',()=>szyldCzyn(i)))});
     {const p=W.szyldy.alba.p;daje(patrzy(p.x,p.y,p.z,4.5),()=>of('el letrero','szyld bez właściciela','Mira',albaCzyn))}
@@ -487,7 +489,6 @@ function szukaj(){
     for(const [i,[x,z]] of [[-41,24],[-43.5,30],[-38.5,29]].entries())daje(patrzy(x,W.ziemia(x,z)+1.7,z,3.4,.6)*.95,()=>of('la naranja','pomarańcza','Coge',()=>zrob('zryw',{co:'naranja',n:i})));
     for(let i=0;i<3;i++){const x=-64+i*1.5,z=24+i*.5;daje(patrzy(x,W.ziemia(x,z)+.6,z,2.8,.5),()=>of('la miel','miód','Coge un poco',()=>zrob('zryw',{co:'miel',n:i})))}
     studnia.oferty(daje,patrzy,of);
-    {const p=V(1.35,2,2.2).applyMatrix4(macierz(-13.5,0,-17.5,.7));daje(patrzy(p.x,p.y-.2,p.z,2.8,.4),()=>of('la cuerda','lina','Tira',()=>{if(historie.lina())return poznaj('la cuerda','lina',null,true);DZ.dzwon();poznaj('la cuerda','lina',null,true);wizja('La cuerda no está rota.\nEntonces, ¿por qué nadie tocó la campana aquella noche?','',5200)}))}
     for(const t of stoly)daje(patrzy(t.x,t.y,t.z,3.6,.6,[.6,.4,.6]),()=>of('el tablero','plansza','Mira quién juega a las letras',()=>notes('litery')));for(const t of litery.stoly())daje(patrzy(t.x,t.y+.85,t.z,4.2,.6,[.6,.4,.7]),()=>of('la partida','partia (gry)',`Siéntate: juega ${imie(t.wl)}`,()=>litery.dolacz(t.wl)));
     if(ja.y<-3&&wJaskini(ja.x,ja.z,ja.y))wszystkieZyly().forEach((q,i)=>{if(!zabrana(S,i))daje(patrzy(q.x,q.y,q.z,2.9,.45,[.8,.9,.8]),()=>of(...RZECZY[q.co].slice(0,2),P.narz.includes('pico')?'Golpea con el pico':'Pedro tiene el pico',()=>rozbij(i),()=>P.narz.includes('pico')&&!zabrana(S,i)&&wJaskini(ja.x,ja.z,ja.y)))});
     {const a=W.JAMA;daje(patrzy(a.x+Math.sin(a.k)*.5,ja.y+1.2,a.z+Math.cos(a.k)*.5,3.6,.7,[.8,.9,1.3]),()=>of('la cueva','jaskinia','Entra',wejdzDoJaskini))}

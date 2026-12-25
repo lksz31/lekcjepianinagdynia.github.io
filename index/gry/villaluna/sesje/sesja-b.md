@@ -5,7 +5,7 @@ Zasady przekazywania zadań: `CLAUDE.md` na tej gałęzi, część „Dwie sesje
 **Stan:** pracuje (25.12.2026). Limit się nie kończy.
 
 ## Teraz w robocie – proszę nie zaczynać tego samego
-- dzwonnica: wejście do środka: nowy `torre.js`, `silnik.js` (`dzwonnica`), `swiat.js`, `izby.js`, `goscina.js`
+- owoce ze straganu na noc do skrzyń, płachta na stragan: `obejscia.js` (`stragan`), `markiza.js`, nowy `cierre.js`
 
 Wszystko z tabeli niżej, co nie jest gotowe, należy do sesji B i będzie robione po kolei. Można wziąć tylko wiersze „można wziąć”.
 
@@ -35,7 +35,7 @@ Wszystko z tabeli niżej, co nie jest gotowe, należy do sesji B i będzie robio
 | bloczki przy domach: worek i odważniki osobno | gotowe na tej gałęzi (`zapasy.js`) |
 | daszek straganu | gotowe na tej gałęzi (`markiza.js`) |
 | dom cioci: wieszanie własnych zdjęć | czeka |
-| dzwonnica (la campana): wejście do środka, tam gdzie mieszka Zorro | w trakcie |
+| dzwonnica (la campana): wejście do środka, tam gdzie mieszka Zorro | gotowe na tej gałęzi (`torre.js`) |
 | mieszkańcy robią zakupy i gotują | czeka |
 | więcej rodzin i małżeństw | czeka: najpierw propozycja dla osoby prowadzącej |
 | zbieranie grzybów i jagód | czeka |
@@ -69,6 +69,7 @@ z `rozumie.js` (ok. 110 na osobę) i kwestii z `familia.js`, `goscina-dane.js`, 
 głos na żywo; proporcje ich głosów są w `glos-zywy.js`, żeby nagrania mogły brzmieć tak samo. Dwunastu pozostałym postaciom
 brakuje w sprawdzonych odpowiedziach jednej kwestii: «Eso no lo sé. Pregúntaselo a la familia.»
 María, Pedro, Luz i Carmen mają cztery nowe kwestie, gdy ktoś ich przyłapie ze szmatką (`tablon.js`: `NAKRYTY`).
+Zorro ma teraz dom w wieży i piętnaście nowych kwestii przy drzwiach i w środku (`goscina-dane.js`: `GOSC.ladron`).
 
 ## Wzięte od sesji A
 Nic.

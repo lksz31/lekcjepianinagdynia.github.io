@@ -255,15 +255,15 @@ function dom(k,r,o){
   });
 }
 const domy=[{x:-13.5,z:-17.5,r:2.6,h:15}],plamy=[];function cienPod(x,z,a,b){plamy.push([tu().clone().multiply(macierz(x,.035,z)),a,b])}
-function dzwonnica(x,z){w(macierz(x,0,z,.7),()=>{
-  daj('tynk',klocek(4,10,4),0,5,0,0,0,0,0xfff6e6);daj('mur',klocek(4.2,1.1,4.2,.5),0,.55,0);for(const y of [6.6,10])daj('gladki',klocek(4.4,.22,4.4),0,y,0,0,0,0,0xe8c88f);
+function dzwonnica(x,z,dol){w(macierz(x,0,z,.7),()=>{
+  /* dół wieży ma prawdziwe ściany i izbę: torre.js */if(dol)dol();for(const y of [6.6,10])daj('gladki',klocek(4.4,.22,4.4),0,y,0,0,0,0,0xe8c88f);
   for(const a of [-1,1])for(const b of [-1,1])daj('tynk',klocek(.95,2.9,.95),a*1.52,11.5,b*1.52,0,0,0,0xfff6e6);for(let i=0;i<4;i++)w(macierz(0,0,0,i*Math.PI/2),()=>{daj('gladki',luk(1.05,.22,.25),0,11.9,1.8,0,0,0,0xe8c88f)});daj('tynk',klocek(4,.5,4),0,13.15,0,0,0,0,0xfff6e6);daj('gladki',klocek(4.5,.22,4.5),0,13.45,0,0,0,0,0xe8c88f);
   for(let i=0;i<4;i++)w(macierz(0,15.6,0,i*Math.PI/2),()=>{const kat=.79,sk=3;daj('gladki',new THREE.BufferGeometry().setAttribute('position',new THREE.Float32BufferAttribute([0,-.03,0,-2.15,-2.13,2.15,2.15,-2.13,2.15],3)).setAttribute('normal',new THREE.Float32BufferAttribute([0,.7,.7,0,.7,.7,0,.7,.7],3)).setAttribute('uv',new THREE.Float32BufferAttribute([0,0,0,1,1,1],2)),0,0,0,0,0,0,0x7c4630);
     for(let j=0;j<8;j++){const d=(j+.55)*.38,W=d*Math.cos(kat)*2,n=Math.max(1,W/.235|0);for(let q=0;q<n;q++)dachowki.push([tu().clone().multiply(macierz(-W/2+(q+.5)*W/n,-Math.sin(kat)*d+.05,Math.cos(kat)*d,0,kat,0)),.7+R()*.5,R()])}});
   daj('zelazo',klocek(.05,1.1,.05),0,16.2,0);daj('zelazo',klocek(.5,.05,.05),0,16.4,0);
   mat.braz??=new THREE.MeshStandardMaterial({vertexColors:true,metalness:.85,roughness:.38});daj('braz',toczony([[0,.95],[.2,.93],[.33,.8],[.38,.45],[.5,.12],[.62,0],[.55,.02]],28),0,11.25,0,0,0,0,0xb98a3e);daj('drewno',klocek(3,.16,.16),0,12.25,0,0,0,0,0x7a5a3c);
   daj('szyba',new THREE.CircleGeometry(.62,28),0,8.3,2.02);daj('gladki',new THREE.TorusGeometry(.68,.10,8,32),0,8.3,2.02,0,0,0,0xe8c88f);
-  slowo('la campana','dzwon',0,11.7,0,1.5);slowo('la torre','wieża',0,5,0,3.2,4.6);przeszkoda(0,0,3);cienPod(0,0,4,4)})}
+  slowo('la campana','dzwon',0,11.7,0,1.5);slowo('la torre','wieża',0,5,0,3.2,4.6);if(!dol)przeszkoda(0,0,3);cienPod(0,0,4,4)})}
 
 function plac(){
   // bruk: okrągły rynek i ulica na taras nad morzem

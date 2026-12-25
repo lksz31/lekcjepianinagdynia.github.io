@@ -1436,6 +1436,10 @@ el bloque errático|głaz narzutowy, eratyk|bloque z fr. bloc; errático od łac
 la veta de cuarzo|żyła kwarcu|veta od łac. vitta „wstążka”; cuarzo z niem. Quarz
 el liquen|porost|łac. lichen z greckiego
 el granito|granit|z wł. granito „ziarnisty”, od grano „ziarno”
+la baraja|talia kart|od barajar „tasować”
+el hornillo|kuchenka, prymus|od horno „piec”
+el cazo|rondelek|zapewne z łac. cattia „chochla”
+la trampilla del techo|klapa w suficie|trampilla od trampa „pułapka”
 la pesa|odważnik; ciężarek|od pesar „ważyć”
 la pesca|połów|od pescar
 el pescado|ryba (na talerzu)|łac. piscis
