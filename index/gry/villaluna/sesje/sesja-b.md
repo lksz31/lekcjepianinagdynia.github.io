@@ -8,6 +8,7 @@ Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie s
 ## Teraz robię
 | Zadanie | Pliki | Miejsce na mapie | Stan |
 |---|---|---|---|
+| rozmowy w kilka osób przy jednej postaci, osobna sympatia widoczna w zachowaniu (Z-A2) | nowy `corro.js`; `gra.js` (rozmowa, `lubGo`), `pytania.js`, `zycie.js`, `goscina.js` | – | w toku od 25.12 13:35 UTC |
 
 ## Zadania
 | Zadanie | Stan |
