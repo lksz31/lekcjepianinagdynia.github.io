@@ -12,7 +12,7 @@ import {naSchodach,doUV} from './klif.js';
 import {krasowe,dachK,barwaKrasu} from './krasowe.js';
 import {alkowa} from './alcoba.js';import {wieza} from './wieza.js';
 import {nurt,barwaBrzegu} from './nurt.js';
-import {eratyki} from './eratyki.js';
+import {eratyki} from './eratyki.js';import {retrete} from './retrete.js';
 import {lachy} from './lachy.js';
 import {port} from './port.js';
 import {Pismo,kapnij} from './pismo.js';
@@ -341,4 +341,4 @@ export function motyle(){
   const bm=new THREE.ShaderMaterial({transparent:true,uniforms:{uC:czas,uP:{value:900}},vertexShader:'attribute vec4 aO;uniform float uC,uP;varying float vF;varying vec3 vK;void main(){float t=uC*(.5+aO.x*.4)+aO.y*40.;vec3 p=position+vec3(sin(t)*2.4+sin(t*2.3)*.6,sin(t*3.1)*.35+sin(t*1.3)*.25,cos(t*.8)*2.4);vF=abs(sin(uC*13.+aO.z*20.));vK=aO.w<.4?vec3(1.,.85,.35):aO.w<.7?vec3(.98,.98,.95):vec3(.45,.65,1.);vec4 q=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*q;gl_PointSize=min(40.,uP*.11/-q.z);}',fragmentShader:'varying float vF;varying vec3 vK;void main(){vec2 p=gl_PointCoord*2.-1.;p.x/=.25+.75*vF;p.x=abs(p.x);float a=min(length((p-vec2(.42,-.25))/vec2(.42,.5)),length((p-vec2(.32,.35))/vec2(.30,.35)));if(a>1.)discard;gl_FragColor=vec4(vK*(.55+.45*(1.-a)),1.);}'});const pt=new THREE.Points(bg,bm);pt.frustumCulled=false;scena.add(pt);
 }
 for(const n in CZ_MEBLI)(MEBLE[n][5]??=[]).push(...CZ_MEBLI[n]);
-export function zbuduj(){Object.assign(CZE,CZ);plac();wies();okolica();domCioci();obejscia();uCioci();alkowa();rodowod();rosliny();drobiazgi();stworzenia();krasowe();nurt();lachy();eratyki();wieza();port();mlyn();domMlynarza();podworko();umebluj();okiennice();zapasy();kury();ogrodki();zlej();zlejGlebe(scena);dachy();cienie();zlejLiscie()}
+export function zbuduj(){Object.assign(CZE,CZ);plac();wies();okolica();domCioci();obejscia();uCioci();alkowa();rodowod();rosliny();drobiazgi();stworzenia();krasowe();nurt();lachy();eratyki();retrete({ziemia});wieza();port();mlyn();domMlynarza();podworko();umebluj();okiennice();zapasy();kury();ogrodki();zlej();zlejGlebe(scena);dachy();cienie();zlejLiscie()}
