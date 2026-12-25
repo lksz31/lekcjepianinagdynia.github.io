@@ -16,7 +16,7 @@ const skrzydloD=(k,tyl)=>grupa(()=>{for(let i=0;i<5;i++)daj('drewno',decha(1.88,
     /* zasuwa od środka: skobel, rygiel i gałka */else{for(const x of [.80,.98])daj('zelazo',klocek(.035,.075,.030),x,1.28,-.072);daj('zelazo',walec(.012,.012,.34,10).rotateZ(PI/2),.95,1.28,-.080);daj('zelazo',kul(.021),.80,1.28,-.108);daj('zelazo',walec(.007,.007,.030,8).rotateX(PI/2),.80,1.28,-.092)}
     for(const e of [-1,1]){daj('metal',klocek(.05,.17,.014),1.05,1.02,e*.034,0,0,0,0x7a6a4a);daj('metal',walec(.009,.009,.05,8).rotateX(PI/2),1.05,1.06,e*.056,0,0,0,0x7a6a4a);daj('metal',walec(.010,.008,.12,8).rotateZ(PI/2),1.0,1.06,e*.078,0,0,0,0x7a6a4a)}for(const h of [.38,1.82])daj('zelazo',klocek(.34,.05,.012),.17,h,.032)});
 /* tylne drzwi mają te domy, w których za ścianą jest na nie miejsce: x na tylnej ścianie */
-const TYLNE={kram:.42,duende:.30};
+const TYLNE={kram:.42,duende:.24};
 /* mury domu; wywołuje je dom() z silnik.js w swoim układzie. p2: wysokość podłogi na piętrze, balk: [x, y, szer., wys.] okna balkonowego */
 export const izba=(id,q={})=>o=>{
   const {sz,wy,gl:g}=o,f=g/2,A=sz/2-T,B=f-T,dx=o.dx||0,p2=q.p2||0,h1=p2||min(2.95,wy-.1),y=o.Y||0,D=DOMY[id]={id,m:tu().clone(),sw:0,sw2:0,y,A,B,f,dx,sz,g,wy,h1,p2,o,q,kat:0,cel:0,otw:0};
@@ -33,7 +33,7 @@ export const izba=(id,q={})=>o=>{
   if(tx===undefined)s(-e,-c,e,-c);else{s(-e,-c,tx-.79,-c);s(tx+.79,-c,e,-c)}s(-e,-c,-e,c);s(e,-c,e,c);s(-e,c,dx-.79,c);s(dx+.79,c,e,c);D.zam=Object.assign(s(dx-.79,c,dx+.79,c,.16),{yy:y+.8,yr:1.4});if(p2)Object.assign(s(dx-.79,c,dx+.79,c),{yy:y+p2+1,yr:1.4});
   // tylne wyjście: dębowa rama, próg z kamienia i skrzydło, które zamyka się na zasuwę od środka
   if(tx!==undefined){const zam=Object.assign(s(tx-.79,-c,tx+.79,-c,.16),{yy:y+.8,yr:1.4});if(p2)Object.assign(s(tx-.79,-c,tx+.79,-c),{yy:y+p2+1,yr:1.4});W.podloga(tx,PR,-f-.11,1.5,.94);
-    w(macierz(tx,0,-f,PI),()=>{for(const e of [-1,1])daj('drewno',klocek(.13,2.12,.10),e*.655,1.06,.03,0,0,0,0x6b4a30);daj('drewno',klocek(1.62,.17,.13),0,2.13,.04,0,0,0,0x6b4a30);daj('mur',klocek(1.5,.16,.55,.8),0,.08,.3);daj('tynk',klocek(DRZ,.05,T+.02),0,PR-.03,-T/2,0,0,0,0xd8c8a8)});
+    w(macierz(tx,0,-f,PI),()=>{for(const e of [-1,1])daj('drewno',klocek(.13,2.12,.10),e*.655,1.06,.03,0,0,0,0x6b4a30);daj('drewno',klocek(1.52,.17,.13),0,2.13,.04,0,0,0,0x6b4a30);daj('mur',klocek(1.5,.16,.55,.8),0,.08,.3);daj('tynk',klocek(DRZ,.05,T+.02),0,PR-.03,-T/2,0,0,0,0xd8c8a8)});
     const g=skrzydloD(o.drzwi,1),p=D.na(tx+.583,-f+.05);g.position.copy(p);g.rotation.y=D.ry+PI;scena.add(g);const za=D.na(tx,-f-1.1);X.WYDEPTANE.push([za.x,za.z,1.15]);D.T={x:tx,skrz:g,zam,kat:0,cel:0,pust:0,ry:D.ry+PI}}
   // skrzydło drzwi: osobna rzecz na zawiasach, otwiera się do środka
   D.skrz=skrzydloD(o.drzwi);
