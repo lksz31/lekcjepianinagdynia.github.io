@@ -44,6 +44,8 @@ export function stworzSluch({P,dotyk,zapisz,Glos,Lektor,el,brak}){
   const uslysz=t=>napiszS(sluchacz?.zdanko?'🎤 Te escucho…':`🎤 „${t}”`);
   const samMik=()=>P.mik===undefined?!Glos().wlaczony():!!P.mik,samRusza=()=>wRozmowie&&samMik(),NA_ZNAK=()=>dotyk?'🎤 Toca y habla':wRozmowie?'🎤 Mantén T y habla':'🎤 Haz clic y habla',DOTKNIJ=()=>dotyk?'🎤 Toca aquí y habla':'🎤 Haz clic aquí y habla',BLOK='El micrófono está bloqueado. Dale permiso y toca aquí.',PISZ='No tengo micrófono. Escribe, o toca un tema.';
   function przestan(){sluchacz=null;lista=null;wylaczMik()}
+  /* w trakcie słuchania odezwał się ktoś z gry: mikrofon milknie na ten czas, żeby go nie zapisać, i wraca */
+  function poGlosie(){const f=sluchacz;if(!f||!rozp)return;wylaczMik();Lektor().potem(()=>{if(sluchacz===f)wlaczMik()})}
   function wylaczMik(){const r=rozp;rozp=null;if(r==='ucho'){ucho.stop();Glos().odzyskaj()}else if(r){r.onresult=r.onerror=r.onend=null;clearTimeout(r.zeg);try{r.abort()}catch{}Glos().odzyskaj()}}
   /* słucha, dopóki kartka jest w łapach; f(teksty, koniec zdania) → true, gdy odpowiedź padła; slowa: odpowiedzi do wyboru.
      Sam mikrofon włącza się tylko w rozmowie, kiedy przychodzi nasza kolej. Przy rzeczach, zdjęciach i słówkach czeka na dotknięcie. */
@@ -77,7 +79,7 @@ export function stworzSluch({P,dotyk,zapisz,Glos,Lektor,el,brak}){
     if(wlasny())ucho.wczytaj().then(()=>{if(rozp===r&&!ost){wylaczMik();wlaczUcho()}}).catch(()=>{})}
 
   const mikrofon=rozmowa=>{const b=el('button','slysze',P.reka?'Toca un tema o escribe':!slyszy()?PISZ:rozmowa&&samMik()?'🎤 Dilo en voz alta':NA_ZNAK());b.type='button';b.setAttribute('role','status');b.onclick=()=>{if(P.reka){P.reka=0;zapisz()}if(!slyszy())return;Lektor().trwa()&&Lektor().pomin();cisza=0;wylaczMik();wlaczMik()};return b};
-  return{set naZajecie(f){naZajecie=f},/* mikrofon już raz ruszył, więc jest na niego zgoda */mialMik:()=>mialSR||!!ucho?.mial,sluchaj,przestan,mikrofon,konczy(f){if(sluchacz===f)przestan()},ktoSlucha:()=>sluchacz,znowu(f){if(sluchacz!==f)return;cisza=0;wylaczMik();wlaczMik()},/* to samo słuchanie jeszcze raz, np. po powtórzeniu kwestii wolniej */ponow(){const f=sluchacz,r=wRozmowie,l=lista;return f?()=>sluchaj(f,r,l):null},napiszS,samMik,slyszy,glosem:()=>slyszy()&&!P.reka&&!niema,ucho,
+  return{set naZajecie(f){naZajecie=f},/* mikrofon już raz ruszył, więc jest na niego zgoda */mialMik:()=>mialSR||!!ucho?.mial,sluchaj,przestan,poGlosie,mikrofon,konczy(f){if(sluchacz===f)przestan()},ktoSlucha:()=>sluchacz,znowu(f){if(sluchacz!==f)return;cisza=0;wylaczMik();wlaczMik()},/* to samo słuchanie jeszcze raz, np. po powtórzeniu kwestii wolniej */ponow(){const f=sluchacz,r=wRozmowie,l=lista;return f?()=>sluchaj(f,r,l):null},napiszS,samMik,slyszy,glosem:()=>slyszy()&&!P.reka&&!niema,ucho,
     /* przycisk T na klawiaturze: mówi się, dopóki jest wciśnięty */
     naT(){if(!sluchacz||samRusza())return false;cisza=0;wylaczMik();wlaczMik();return true},puscT(){if(!rozp||samRusza())return;if(rozp==='ucho')ucho.pusc();else try{rozp.stop()}catch{}},
     /* w telefonie model ściąga się w tle, zanim będzie potrzebny; przy oszczędzaniu danych dopiero przy pierwszej rozmowie */

@@ -73,3 +73,30 @@ N072|carmen|¡Ya voy! ¡No te me pongas a llorar!|wolanie.js
 N073|ladron|¡Ocupado!|retrete.js
 N074|mar|Nadie. Yo subo por la tarde y enciendo la lámpara. Pero algunas noches se enciende sola.|dane.js
 N075|mar|De día pesco y de noche cuido el faro.|pytania.js
+N076|każda postać|¡Ven, ven! Hay sitio para todos.|corro.js
+N077|każda postać|Acércate. Hablamos de cosas sencillas.|corro.js
+N078|każda postać|Hola. Estábamos hablando un poco.|corro.js
+N079|każda postać|Acércate, si quieres.|corro.js
+N080|każda postać|Estábamos hablando nosotros. Pero bueno.|corro.js
+N081|każda postać|Ah. Tú también. Bueno.|corro.js
+N082|każda postać|¿Y tú qué dices?|corro.js
+N083|każda postać|¿Y tú qué piensas?|corro.js
+N084|każda postać|¿Tú también lo crees?|corro.js
+N085|każda postać|Bueno. Ya se me pasará.|pytania.js
+N086|każda postać|Vale. Gracias por decirlo.|pytania.js
+N087|każda postać|Está bien. Pero acuérdate.|pytania.js
+N088|każda postać|Que estoy aquí, ¿eh? Te oigo.|pytania.js
+N089|każda postać|¿Hablabais de mí? Seguid, seguid.|pytania.js
+N090|każda postać|Eso me lo puedes preguntar a mí.|pytania.js
+N091|każda postać|Yo también lo digo.|pytania.js
+N092|każda postać|Perdona que me meta.|pytania.js
+N093|każda postać|Yo tengo mi opinión.|pytania.js
+N094|każda postać|A mí también.|pytania.js
+N095|każda postać|A mí tampoco.|pytania.js
+N096|każda postać|Pues a mí sí.|pytania.js
+N097|każda postać|Pues a mí no.|pytania.js
+N098|każda postać|Yo te digo una cosa.|pytania.js
+N099|każda postać|Pues mira.|pytania.js
+N100|każda postać|Bueno, ya está. Adiós.|gra.js
+N101|każda postać|No tengo más que decir.|gra.js
+N102|każda postać|Otro día, quizá.|gra.js

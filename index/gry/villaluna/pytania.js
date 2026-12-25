@@ -89,7 +89,7 @@ export function stworzPytania(G){
     if(ma('gusta vivir aqui','te gusta aqui','te gusta este pueblo','te gusta el pueblo'))return O('Aquí tengo casi todo lo que necesito.',{bo:'Porque lo que falta no sé cómo se llama'});
     if(ma('me gusta aqui','es bonito aqui','bonito pueblo',/ (me gusta|me encanta) (este|el|tu|vuestro) pueblo /,'pueblo es bonito','pueblo es muy bonito'))return O('Y tú le gustas al pueblo. Se nota.',{lub:.3});
     if(ma('gracias'))return O(z(['De nada.','No hay de qué.','Para eso estamos.'],id,rozm),{lub:.2});
-    if(ma('perdon','perdona','lo siento'))return O(z(['No pasa nada.','Ya está. Ni me acuerdo.'],id,rozm),{lub:.3});
+    if(ma('perdon','perdona','lo siento')&&lubie<=-2)return O(z(['Bueno. Ya se me pasará.','Vale. Gracias por decirlo.','Está bien. Pero acuérdate.'],id,rozm),{lub:1.5});if(ma('perdon','perdona','lo siento'))return O(z(['No pasa nada.','Ya está. Ni me acuerdo.'],id,rozm),{lub:.3});
     if(ma('adios','hasta luego','hasta manana','hasta pronto'))return O(h>19||h<5?'Buenas noches. Descansa.':'Hasta luego. Vuelve cuando quieras.');
     if(ma(/ (tont[oa]|fe[oa]|idiota|estupid[oa]|mentiros[oa]|ladron|callate|odio) /)&&!pyta&&ma(/ (eres|callate|te odio|tu) /))return O(z(['Eso no ha sido muy amable.','Vaya. Mejor me voy a mis cosas.','Las palabras también pesan, ¿sabes?'],id,rozm),{lub:-1,bo:'Porque duele, aunque sea una palabra pequeña'});
     if(ma(/ (guap[oa]|simpatic[oa]|amable|bonit[oa]|genial|list[oa]) /)&&ma('eres','que'))if(!n)return O(z(['¡Anda! Gracias.','Eso se lo dirás a todo el pueblo.','Se me van a poner rojas las orejas.'],id,rozm),{lub:.6});
@@ -173,4 +173,10 @@ export function stworzPytania(G){
     if(!c||c.length>200||pozniejsze(c)||obcy(c)||/\balba\b|inteligencia artificial|modelo de lenguaje/i.test(c)||l.filter(x=>G.Slownik.znajdz(x).length).length<l.length*.55)return null;ost={id,temat:ost.temat};return c}catch{jest=false;return null}}
   /* na próbę: czy mieszkaniec wie, o co chodzi; niczego nie zapamiętuje */
   const pewne=(id,t)=>{const o0=ost,r0=rozm,o=odpowiedz(id,t),temat=tematy(t).some(q=>q.r!=='n');ost=o0;rozm=r0;return{gl:o.gl,temat}};
-  return{widza,obcy,pamieta,oSobie,odpowiedz,/* od czego zaczęła się rozmowa, jeśli było to pytanie: [odpowiedź na „tak”, na „nie”] */zapytane(id,es,tn){ost={id,es,tn}},pewne,niewiem,nieRozumiem,modelem,tematy,osoba,kierunek}}
+  /* o czym mowa, żeby druga osoba przy rozmowie mogła pytać dalej: bez k czyta, z k ustawia */
+  const kontekst=(id,k)=>{if(k){ost={id,temat:k.t||undefined,bo:k.b||undefined,pyt:k.p||undefined,es:k.e||''};return}return ost.id===id?{t:ost.temat||'',b:ost.bo||'',p:ost.pyt||'',e:ost.es||''}:null};
+  /* ktoś stoi obok cudzej rozmowy i dorzuca swoje: o sobie, o sąsiedzie albo o rzeczy. temat, os – o czym mowa; id – kto odpowiadał */
+  function wtraca(kto,{temat:l,os,id,gust}){const W=WIEDZA[kto];if(!W)return null;rozm++;if(os===kto)return{es:z(['Que estoy aquí, ¿eh? Te oigo.','¿Hablabais de mí? Seguid, seguid.','Eso me lo puedes preguntar a mí.'],kto,rozm),k:null};
+    if(os)return os!==id&&W.am?.[os]?{es:`${z(['Yo también lo digo.','Perdona que me meta.','Yo tengo mi opinión.'],kto,rozm)} ${zd(W.am[os])}`,k:null}:null;
+    if(!l||/letra|letrero|palabra|cartel|tabl[oó]n|pizarra/.test(l)||!/^(el|la|los|las) /.test(l))return null;const [s,p]=lubi(kto,l),r=rz(l),g=lubi(id,l)[0],es=gust?(s===g?(s?'A mí también.':'A mí tampoco.'):s?'Pues a mí sí.':'Pues a mí no.'):`${z(['Perdona que me meta.','Yo te digo una cosa.','Pues mira.'],kto,rozm)} A mí ${s?'':'no '}me gusta${r.mn?'n':''} ${l}.`;return{es:`${es} ${zd(p)}`,k:{t:l,b:zd(p).slice(0,-1),p:'',e:''}}}
+  return{widza,kontekst,wtraca,gust:t=>/ (gusta|gustan|encanta|encantan|prefieres) /.test(' '+rdz(t).join(' ')+' '),obcy,pamieta,oSobie,odpowiedz,/* od czego zaczęła się rozmowa, jeśli było to pytanie: [odpowiedź na „tak”, na „nie”] */zapytane(id,es,tn){ost={id,es,tn}},pewne,niewiem,nieRozumiem,modelem,tematy,osoba,kierunek}}

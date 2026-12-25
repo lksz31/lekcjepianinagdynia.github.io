@@ -18,7 +18,7 @@ export function stworzUszy({P,zapisz,Sluch,Lektor,ja,npc,LUDZIE,wolno,slyszy,zaR
   if(ucho&&navigator.permissions?.query)navigator.permissions.query({name:'microphone'}).then(p=>{const u=()=>{zgoda=p.state==='granted'};u();p.onchange=u}).catch(()=>{});
   const imiona=()=>Object.keys(LUDZIE).flatMap(id=>npc[id]?[[id,brzmi(LUDZIE[id].i.replace(/^(El|La|Tía|Tío|Don|Doña) /i,'')).split(' ')[0]]]:[]);
   /* imię na początku albo na końcu zdania; zwraca osobę i zdanie bez imienia */
-  function zImienia(t){const w=t.trim().split(/\s+/),b=w.map(x=>brzmi(x));for(const [id,i] of imiona()){if(!i||i.length<3)continue;
+  function zImienia(t){const w=t.trim().split(/\s+/),b=w.map(x=>brzmi(x.replace(/[^\p{L}]+/gu,'')));for(const [id,i] of imiona()){if(!i||i.length<3)continue;
       const p=b.findIndex((x,k)=>x===i&&k<2&&(k===0||/^(ola|oye|oiga|perdona|tia|tio|señor|señora|el|la|don|doña)$/.test(b[0])));if(p>=0&&!(p===1&&w.length===2&&/^(el|la)$/.test(b[0])&&0))return{id,t:w.filter((_,k)=>k!==p&&!(p===1&&k===0&&/^(tia|tio|el|la|don|doña)$/.test(b[0]))).join(' ')||'hola'};
       if(b.at(-1)===i&&PRZED_IMIENIEM.test(b.slice(0,-1).join(' ')))return{id,t:w.slice(0,-1).join(' ')}}return null}
   /* kąt między spojrzeniem a osobą; im bliżej stoi, tym więcej miejsca zajmuje */

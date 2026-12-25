@@ -59,7 +59,7 @@ export function stworzGoscine(G){
     // ktoś stoi na drodze: gospodarz czeka, aż się odsunie, a po chwili przeciska się bokiem
     if(ludzie().some(o=>{const u=o.x-q.x,w=o.z-q.z,l=hypot(u,w);return l<.85&&abs((o.y??q.y)-q.y)<1.3&&(u*a+w*b)/(l*d+.001)>.4})&&(iz.czeka=(iz.czeka||0)+dt)<2.6)return q.ide=mix(q.ide||0,0,1-Math.exp(-dt*9));
     q.k=obr(q.k,atan2(a,b),1-Math.exp(-dt*8));const s=min(d,v*max(.2,cos(atan2(a,b)-q.k))*dt);q.x+=a/d*s;q.z+=b/d*s;q.y=mix(q.y,W.grunt(q.x,q.z,q.y+.1),1-Math.exp(-dt*12));q.krok+=s*2.73/q.h;if(iz.czeka)iz.czeka=max(0,iz.czeka-dt*.3);return q.ide=mix(q.ide||0,min(1,.5+v*.14),1-Math.exp(-dt*8))}
-  const stoi=(q,k,dt)=>{q.k=obr(q.k,k,1-Math.exp(-dt*5));q.y=mix(q.y,W.grunt(q.x,q.z,q.y+.1),1-Math.exp(-dt*12));return q.ide=mix(q.ide||0,0,1-Math.exp(-dt*9))},doMnie=q=>atan2(ja.x-q.x,ja.z-q.z);
+  const stoi=(q,k,dt)=>{q.k=obr(q.k,k,1-Math.exp(-dt*5));q.y=mix(q.y,W.grunt(q.x,q.z,q.y+.1),1-Math.exp(-dt*12));return q.ide=mix(q.ide||0,0,1-Math.exp(-dt*9))},doMnie=q=>atan2(ja.x-q.x,ja.z-q.z),/* do tej osoby grającej, która z nim rozmawia */doRozm=q=>{const u=G.uwaga?.(q.id)||ja;return atan2(u.x-q.x,u.z-q.z)};
   /* leżenie: głowa na poduszce, kołdra po szyję, spokojny oddech */
   function lezy(q,D,dt){const b=D.L,e=miek(q.lt),m=q.b.m,gx=b.x-sin(b.k)*(b.gl||.98),gz=b.z-cos(b.k)*(b.gl||.98),cx=gx+sin(b.k)*q.h,cz=gz+cos(b.k)*q.h,cy=b.y+b.g+.20*q.h,s=b.bok;q.x=mix(s.x,cx,e);q.z=mix(s.z,cz,e);q.y=b.y;q.k=obr(atan2(b.x-s.x,b.z-s.z),b.k,e);m.visible=q.jest;q.sl.visible=q.jest&&e<.4;m.position.set(q.x,mix(q.y,cy,e),q.z);m.rotation.set(-PI/2*e,q.k,0,'YXZ');m.scale.set(q.s,q.s,q.s*(1+sin(X.czas.value*1.3+q.f)*.012));q.b.ruch.set(0,0,-.10,-.10);q.b.spi?.(e>.9&&q.iz?.s==='spi');
     if(!kol[q.id]){kol[q.id]=koldra(new X.THREE.Color(D.kolK||0x8a6a7a));X.scena.add(kol[q.id])}const g=kol[q.id];g.visible=q.jest&&e>.5;g.position.set(b.x,b.y+b.g-.02,b.z);g.rotation.y=b.k;g.scale.set(b.sk||1,max(.02,kl((e-.5)*2)*(1+sin(X.czas.value*1.3+q.f)*.025))*(b.sk||1),b.sk||1)}
@@ -69,7 +69,7 @@ export function stworzGoscine(G){
   const widzi=q=>{if(naDworze(q)||q.iz.s==='spi'||(q.lt||0)>.5||ja.kryj&&!ja.kryj.widz||tuJa()!==dom(q.id)||abs(q.y-(q.siad?.4:0)-ja.y)>.6)return 0;const d=hypot(q.x-ja.x,q.z-ja.z),f=cos(doMnie(q)-q.k);return d<1.3||f>.2&&d<7.5?(d<3?3:1.5):0};
   function tyk(id,q,dt){const D=uSiebie(id);if(!D||window.BEZ_SPACERU&&!window.Z_DOMEM)return;let iz=q.iz;
     if(!iz){if(q.cel||q.siadQ||q.za||q.siad||q.pasie||q.stol)return;const c=chce(id);if(c==='poza'||G.rozm(id))return;const d=hypot(q.x-D.prog.x,q.z-D.prog.z);if(!(d<.6||!q.tr&&d<2.4))return;if(OKIEN[id]&&c!=='wraca'&&Okn.trzeba(id,1))obchod(id,q,1);else wejdz(id,q);iz=q.iz}
-    if(iz.s==='okna'){const c=chce(id);iz.t+=dt;if(G.rozm(id)&&iz.e!==2)return{v:stoi(q,doMnie(q),dt)};if(iz.l.length)return przyOknie(q,D,dt);if(iz.cel&&c!=='poza')wejdz(id,q);else{q.iz=null;q.wDomu=false;q.mysl=0;return}iz=q.iz}
+    if(iz.s==='okna'){const c=chce(id);iz.t+=dt;if(G.rozm(id)&&iz.e!==2)return{v:stoi(q,doRozm(q),dt)};if(iz.l.length)return przyOknie(q,D,dt);if(iz.cel&&c!=='poza')wejdz(id,q);else{q.iz=null;q.wDomu=false;q.mysl=0;return}iz=q.iz}
     q.jest=q.jest&&(D.gr.visible||iz.drzwi>0);iz.t+=dt;if(D.plomien)D.plomien.visible=false;const c=chce(id),rozm=G.rozm(id),e6=1-Math.exp(-dt*6);
     // wstawanie z łóżka
     if((q.lt||0)>0&&iz.s!=='spi'){q.lt=max(0,q.lt-dt/1.3);lezy(q,D,dt);if(!q.lt){q.b.spi?.(false);if(kol[id])kol[id].visible=false;q.x=D.L.bok.x;q.z=D.L.bok.z}return{lezy:1}}
@@ -81,11 +81,11 @@ export function stworzGoscine(G){
     const kto=iz.kogo==null?ja:G.osoby[iz.kogo]||ja,jest=iz.kogo==null?tuJa()===D.id:wDomuO(D,kto),naK=()=>atan2(kto.x-q.x,kto.z-q.z);
     if(iz.s==='stoi'){/* rozmowa po przyłapaniu */if(!rozm&&iz.t>1){iz.s='pilnuje';iz.t=0;iz.up=0}const d=hypot(q.x-kto.x,q.z-kto.z);if(d>1.7&&jest){iz.odl=(iz.odl||0)-dt;if(iz.odl<=0||!iz.tr.length){iz.odl=.6;iz.tr=drogaWDomu(D,q,{x:kto.x,z:kto.z,y:kto.y})}return{v:idz(q,dt,1.9)}}return{v:stoi(q,naK(),dt)}}
     if(iz.s==='pilnuje'){if(!jest){if(wezw[id])wezw[id].dosc=1;iz.kogo=null;iz.s='idzie';iz.do=null;iz.tr=[];return{v:0}}if(iz.t>14&&kto===ja){iz.t=0;if(++iz.up>1)lubGo(id,-1);rzuca(id,...WSPOLNE.salir)}const d=hypot(q.x-kto.x,q.z-kto.z);if(d>3&&(iz.odl=(iz.odl||0)-dt)<=0){iz.odl=.8;iz.tr=drogaWDomu(D,q,{x:kto.x,z:kto.z,y:kto.y})}return{v:d>2.2&&iz.tr.length?idz(q,dt,1.5):stoi(q,naK(),dt)}}
-    if(iz.s==='szuka'){if(iz.tr.length){return{v:rozm?stoi(q,doMnie(q),dt):idz(q,dt,1.35)}}iz.roz=(iz.roz||0)+dt;const v=stoi(q,iz.k0??=q.k,dt);q.k=iz.k0+sin(iz.roz*1.5)*1.25;if(iz.roz>3.6){iz.roz=0;iz.k0=null;const n=iz.gdzie.shift();if(n)iz.tr=drogaWDomu(D,q,n);else{if(ja.kryj||tuJa()!==D.id){if(hypot(ja.x-q.x,ja.z-q.z)<14)rzuca(id,...GOSC[id].viento)}iz.s='idzie';iz.do=null;iz.tr=[];iz.spok=S().h}}return{v}}
-    if(iz.tr.length){return{v:rozm&&!iz.drzwi?stoi(q,doMnie(q),dt):idz(q,dt,c==='wraca'||c==='poza'&&G.cel(id)?2.2:1.25)}}
+    if(iz.s==='szuka'){if(iz.tr.length){return{v:rozm?stoi(q,doRozm(q),dt):idz(q,dt,1.35)}}iz.roz=(iz.roz||0)+dt;const v=stoi(q,iz.k0??=q.k,dt);q.k=iz.k0+sin(iz.roz*1.5)*1.25;if(iz.roz>3.6){iz.roz=0;iz.k0=null;const n=iz.gdzie.shift();if(n)iz.tr=drogaWDomu(D,q,n);else{if(ja.kryj||tuJa()!==D.id){if(hypot(ja.x-q.x,ja.z-q.z)<14)rzuca(id,...GOSC[id].viento)}iz.s='idzie';iz.do=null;iz.tr=[];iz.spok=S().h}}return{v}}
+    if(iz.tr.length){return{v:rozm&&!iz.drzwi?stoi(q,doRozm(q),dt):idz(q,dt,c==='wraca'||c==='poza'&&G.cel(id)?2.2:1.25)}}
     // droga skończona
     if(iz.s==='wychodzi'){q.iz=null;q.wDomu=false;q.y=W.grunt(q.x,q.z);if(OKIEN[id]&&!wezw[id]&&!G.cel(id)&&Okn.trzeba(id,0)){obchod(id,q,0);return{v:0}}q.k0=D.prog.k;q.zaj=null;q.mysl=0;if(wezw[id])delete wezw[id];return}
-    iz.drzwi=0;if(rozm)return{v:stoi(q,doMnie(q),dt)};
+    iz.drzwi=0;if(rozm)return{v:stoi(q,doRozm(q),dt)};
     if(c==='wraca'){/* po coś się wróciło: chwila przy robocie, rozejrzenie się i z powrotem */const w=wezw[id];if(w.dosc){wychodz(q,D);return{v:0}}if(iz.do!=='wraca'){ruszaj(q,D,'wraca',{...D.PRA});return{v:0}}w.t=(w.t||0)+dt;if(w.t>7)w.dosc=1;const v=stoi(q,D.PRA.k,dt);q.k=D.PRA.k+sin(w.t*1.1)*1.5;return{v}}
     if(c==='poza'){q.zaj=null;wychodz(q,D);return{v:0}}
     if(iz.do!==c){q.zaj=null;ruszaj(q,D,c);return{v:0}}

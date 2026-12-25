@@ -9,7 +9,7 @@ const los=(...a)=>{let h=2166136261;for(const c of a.join('|'))h=Math.imul(h^c.c
 const max0=i=>i<0?0:i;const obr=(k,c,t)=>k+Math.atan2(Math.sin(c-k),Math.cos(c-k))*t,CO=1.5;
 /* na rynku stoi się parami, twarzą w twarz, albo przy fontannie */
 const NA_RYNKU=[[5.6,3.0,0],[5.6,4.3,1],[-4.6,-5.2,2],[-3.4,-5.6,3],[4.9,-3.6,4],[-5.7,1.2,4],[3.2,6.4,4],[-1.6,-7.6,5],[-.4,-7.4,6],[7.4,-6.0,4]],PARA={0:1,1:0,2:3,3:2,7:8,8:7};
-export function stworzZycie({npc,ja,LUDZIE,ZACZEPKI,czasGry,ludzie,zajety,mowi,wolno,rosaPrzy,wCioci,cel=()=>null,wola=()=>null,plac=()=>null,wraca=()=>undefined,straz=()=>null,prog=()=>null,slychac=()=>true}){
+export function stworzZycie({npc,ja,LUDZIE,ZACZEPKI,czasGry,ludzie,zajety,mowi,wolno,rosaPrzy,wCioci,cel=()=>null,wola=()=>null,plac=()=>null,wraca=()=>undefined,straz=()=>null,prog=()=>null,slychac=()=>true,corro=null}){
   const id_=Object.keys(LUDZIE),naRynek=id_.filter(i=>i!=='rosa'&&W.DRZWI[i]&&Math.hypot(W.DRZWI[i].x,W.DRZWI[i].z)<30),wlasne={},ost={},witani={};let globalnie=6,zaj=-1;
   /* krótki spacer koło własnego domu, dla tych, którzy mieszkają daleko od rynku */
   function kolo(id,z){const d=W.DRZWI[id],k=id+z;if(k in wlasne)return wlasne[k];for(let i=0;i<7;i++){const a=los(id,z,i)*6.283,r=5+los(i,id,z)*8,x=d.x+Math.sin(a)*r,y=d.z+Math.cos(a)*r;if(Math.abs(W.ziemia(x,y)-W.ziemia(d.x,d.z))>2)continue;const t=trasa(d.x,d.z,x,y);if(t&&t.length<9&&Math.hypot(t.at(-1).x-x,t.at(-1).z-y)<1)return wlasne[k]={x,z:y,k:a}}return wlasne[k]=null}
@@ -35,20 +35,21 @@ export function stworzZycie({npc,ja,LUDZIE,ZACZEPKI,czasGry,ludzie,zajety,mowi,w
     stop(q){staj(q);q.zaj=null},
     /* jeden krok; zwraca, jak żywo ktoś idzie */
     tyk(id,q,dt){
-      const o=Math.hypot(q.x-ja.x,q.z-ja.z),rozm=q.rozm=zajety(id),blisko=o<2.7&&Math.abs(q.y-ja.y)<1.8,patrzy=blisko&&Math.sin(ja.k)*(q.x-ja.x)+Math.cos(ja.k)*(q.z-ja.z)>o*.72;q.przepr=Math.max(0,(q.przepr||0)-dt);
+      const o=Math.hypot(q.x-ja.x,q.z-ja.z),rozm=q.rozm=zajety(id),/* kto przystanął i patrzy: ta osoba albo inna grająca */kto=ludzie().find(p=>{const d=Math.hypot(q.x-p.x,q.z-p.z);return d<2.7&&Math.abs(q.y-p.y)<1.8&&Math.sin(p.k)*(q.x-p.x)+Math.cos(p.k)*(q.z-p.z)>d*.72}),patrzy=!!kto,uw=rozm&&corro?.uwaga(id)||null,nr_=kto?.nr??null,lubi=patrzy&&corro?corro.poziom(id,nr_??undefined):0,
+        /* w którą stronę stoi ciało: do rozmówcy, a kogo nie lubi, do tego bokiem */doKogo=()=>{/* na sąsiada, który się wtrącił, zerka się samą głową */const p=uw&&!uw.bok?uw:uw?.do||kto||ja;return Math.atan2(p.x-q.x,p.z-q.z)+(corro?corro.bokiem(id,uw?(uw.bok?uw.do?.j:uw.j)??null:nr_):0)};q.przepr=Math.max(0,(q.przepr||0)-dt);
       const cq=cel(id);if(id==='rosa'){if(rosaPrzy(q)&&!cq){q.k=obr(q.k,q.k0,1-Math.exp(-dt*3));return 0}if(q.stol||q.wDomu&&!q.tr&&!cq){q.stol=false;const d=W.DRZWI.rosa,s=zDomu();kaz(q,d.x,d.z,d.k,{srodkiem:s})}q.wDomu=wDomu(q)}
       // ktoś chce porozmawiać: przystaje i patrzy na gracza, ale nie w nieskończoność
       q.stoi=patrzy?(q.stoi||0)+dt:Math.max(0,(q.stoi||0)-dt*2);
       // przy pracy nie przerywa się dlatego, że ktoś patrzy; dopiero rozmowa odrywa od roboty
-      if(q.zaj){const p=cq?null:plan(id);if(cq||p&&p.zaj!==q.zaj)q.zaj=null;else{q.tr=null;q.dokad=null;q.mysl=.5;const m=p||q.mpr;q.mpr=m;q.przerwa=rozm?1:Math.max(0,(q.przerwa||0)-dt);const e=1-Math.exp(-dt*6);if(m){q.x=X.mix(q.x,m.x,e);q.z=X.mix(q.z,m.z,e);q.y=X.mix(q.y,podl0(m)+(m.y||0),e)}q.ide=X.mix(q.ide||0,0,1-Math.exp(-dt*9));q.k=obr(q.k,rozm?Math.atan2(ja.x-q.x,ja.z-q.z):m?m.k:q.k,1-Math.exp(-dt*5));return q.ide}}
-      if(rozm||patrzy&&!cq?.za&&q.stoi<(cq?3:plac(id,czasGry())?.pilne?0:14)&&!(q.wDomu&&q.tr)){q.ide=X.mix(q.ide||0,0,1-Math.exp(-dt*9));q.k=obr(q.k,Math.atan2(ja.x-q.x,ja.z-q.z),1-Math.exp(-dt*5));return q.ide}
+      if(q.zaj){const p=cq?null:plan(id);if(cq||p&&p.zaj!==q.zaj)q.zaj=null;else{q.tr=null;q.dokad=null;q.mysl=.5;const m=p||q.mpr;q.mpr=m;q.przerwa=rozm?1:Math.max(0,(q.przerwa||0)-dt);const e=1-Math.exp(-dt*6);if(m){q.x=X.mix(q.x,m.x,e);q.z=X.mix(q.z,m.z,e);q.y=X.mix(q.y,podl0(m)+(m.y||0),e)}q.ide=X.mix(q.ide||0,0,1-Math.exp(-dt*9));q.k=obr(q.k,rozm?doKogo():m?m.k:q.k,1-Math.exp(-dt*5));return q.ide}}
+      if(rozm||patrzy&&!cq?.za&&q.stoi<(cq?3:plac(id,czasGry())?.pilne?0:lubi<0?lubi<-1?0:2.5:lubi>0?24:14)&&!(q.wDomu&&q.tr)){const kr=rozm&&corro?corro.podejdz(id,q,uw,dt):0;q.ide=X.mix(q.ide||0,kr,1-Math.exp(-dt*9));q.k=obr(q.k,doKogo(),1-Math.exp(-dt*5));return q.ide}
       // quest: idzie za graczem albo tam, gdzie zaczyna się scena
       if(cq?.za){if(!q.za){staj(q);q.za=cq.za}return krok(q,dt,ludzie(),npc,przepros)}else if(q.za)staj(q);
       if(!q.wDomu&&(q.mysl=(q.mysl||0)-dt)<=0){q.mysl=cq?.8:1+los(id)*.8;let p=cq||plan(id);/* miejsce obok, gdy ktoś już tam jest; raz wybrane zostaje, dopóki plan się nie zmieni */if(p&&!p.zaj){const kl=p.x.toFixed(1)+','+p.z.toFixed(1),n=q.obok?.kl===kl&&obok(q,q.obok.p,npc)===q.obok.p?q.obok.p:obok(q,p,npc);q.obok={kl,p:n};p=n}if(p?.zaj&&!q.tr&&Math.hypot(q.x-p.x,q.z-p.z)<.75){q.zaj=p.zaj;q.mpr=p;return 0}if(p&&!(q.dokad&&Math.hypot(q.dokad.x-p.x,q.dokad.z-p.z)<.3)&&Math.hypot(q.x-p.x,q.z-p.z)>.4){idzDo(id,q,p,p.v||(cq?2.4:0));if(q.brak)q.mysl=20}else if(p)q.mk=p.k}
       if(q.tr)return krok(q,dt,ludzie(),npc,przepros);
-      q.ide=X.mix(q.ide||0,0,1-Math.exp(-dt*8));q.k=obr(q.k,o<4.5?Math.atan2(ja.x-q.x,ja.z-q.z):q.mk??W.DRZWI[id]?.k??q.k0,1-Math.exp(-dt*3));return q.ide},
+      q.ide=X.mix(q.ide||0,0,1-Math.exp(-dt*8));const bl=corro?.osobaPrzy(q,8),ps=bl?corro.poziom(id,bl.j):0,doN=corro?bl&&ps>=0&&bl.d<(ps>0?8:4.5):o<4.5;q.k=obr(q.k,doN?Math.atan2((bl?.p||ja).x-q.x,(bl?.p||ja).z-q.z):q.mk??W.DRZWI[id]?.k??q.k0,1-Math.exp(-dt*3));return q.ide},
     rozsun:dt=>rozsun(npc,dt),
     /* mieszkaniec sam się odzywa, kiedy ktoś przechodzi obok */
     zaczepki(dt){zaj+=dt;for(const i in ost)ost[i].t=(ost[i].t??90)-dt;globalnie-=dt;if(globalnie>0||!wolno())return;globalnie=.6;
-      for(const id of id_){const q=npc[id];if(!q||!q.jest||q.siad||q.drzem||q.cel||cel(id)||!slychac(q)||(ost[id]?.t??0)>0)continue;const d=Math.hypot(q.x-ja.x,q.z-ja.z);if(d>5||d<1||Math.abs(q.y-ja.y)>2||Math.sin(ja.k)*(q.x-ja.x)+Math.cos(ja.k)*(q.z-ja.z)<d*.5)continue;zagadnij(id,q);(ost[id]??={n:0}).t=95;globalnie=22;return}}
+      for(const id of id_){const q=npc[id];if(!q||!q.jest||q.siad||q.drzem||q.cel||cel(id)||!slychac(q)||(ost[id]?.t??0)>0)continue;/* kogo nie lubi, tego nie zaczepia; kogo lubi, do tego woła z daleka */const ps=corro?corro.poziom(id):0;if(ps<0||corro?.wRozmowie(id))continue;const d=Math.hypot(q.x-ja.x,q.z-ja.z);if(d>(ps>0?8:5)||d<1||Math.abs(q.y-ja.y)>2||Math.sin(ja.k)*(q.x-ja.x)+Math.cos(ja.k)*(q.z-ja.z)<d*.5)continue;zagadnij(id,q);(ost[id]??={n:0}).t=95;globalnie=22;return}}
   }}
