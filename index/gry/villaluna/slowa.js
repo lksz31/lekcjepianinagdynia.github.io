@@ -1,7 +1,8 @@
 /* Słowa do znalezienia na zdjęciach: części domów, drzew i mebli, niebo, ziemia pod nogami oraz drobne stworzenia,
    które widać dopiero po przybliżeniu. Każdy wpis: hiszpański, polski, miejsce, promień. */
-import {THREE,V,rng,H,w,macierz,tu,daj,cele,klocek,walec,toczony,slowo,odDrogi,trawaTu,srodekKan,lustroRzeki,MORZE,PLAC,slonceU,ciala} from './silnik.js';
+import {THREE,V,rng,H,w,macierz,tu,daj,cele,klocek,walec,toczony,slowo,odDrogi,trawaTu,srodekKan,lustroRzeki,MORZE,PLAC,slonceU,ciala,uklad} from './silnik.js';
 import {ziemia,ziemiaS,DRZEWA,CIOCIA} from './swiat.js';
+import {plat} from './gleba.js';import {mieszka,rusza,wzory,blotka} from './robaczki.js';
 /* słowa w bieżącym układzie: [es, pl, x, y, z, r]; o – dodatkowe cechy (np. drobne: trzeba przybliżyć) */
 export const sl=(l,o)=>{for(const [es,pl,x,y,z,r] of l){slowo(es,pl,x,y,z,r);if(o)Object.assign(cele.at(-1),o)}};
 
@@ -97,17 +98,17 @@ export const STWOR={
 const PI2=Math.PI/2;
 const DROBNE={drobne:1,dal:9};
 /* postaw stworzenie: x, y, z, obrót, wielkość; po – pochylenie (np. na ścianie albo pniu) */
-export function postaw(n,x,y,z,ry=0,s=1,po=0){const [es,pl,r,f]=STWOR[n];w(macierz(x,y,z,ry,po,0,s),()=>{f();sl([[es,pl,0,r*.4,0,r]],DROBNE)})}
+export function postaw(n,x,y,z,ry=0,s=1,po=0){const [es,pl,r,f]=STWOR[n],zywe=rusza(n);w(macierz(x,y,z,ry,po,0,s),()=>{if(!zywe)f();sl([[es,pl,0,r*.4,0,r]],DROBNE)});if(zywe)mieszka(n,macierz(x,y,z,ry,po,0,s),cele.at(-1),!po&&uklad.length===1&&Math.abs(y-ziemia(x,z))<.09)}
+wzory(STWOR);
 const zie=(n,x,z,ry,s)=>postaw(n,x,ziemia(x,z)+.012,z,ry,s);
-/* plama błota: wierzchołki leżą dokładnie na terenie */
-function bloto(x,z,r,rnd){const plat=(R,h,kol,mat)=>{const g=new THREE.RingGeometry(.001,R,26,4);g.rotateX(-Math.PI/2);const p=g.attributes.position;for(let i=0;i<p.count;i++){const a=p.getX(i),b=p.getZ(i),k=Math.atan2(b,a),f=1+.16*Math.sin(k*3+x)+.09*Math.sin(k*5+z);p.setXYZ(i,a*f,ziemia(x+a*f,z+b*f)+h*(1.05-Math.hypot(a,b)/R*.75),b*f)}g.computeVertexNormals();daj(mat,g,x,0,z,0,0,0,kol)};
-  plat(r,.034,0x5e432b,'gladki');plat(r*.62,.046,0x4c3522,'gladki');plat(r*.34,.056,0x3a3a38,'szyba');slowo('el barro','błoto',x+r*.7,ziemia(x,z)+.05,z,.35);slowo('el charco','kałuża',x,ziemia(x,z)+.06,z,r*.36);
-  const l=['lombriz','escarabajo','gusano','huella','babosa'];l.forEach((n,i)=>{const a=i/l.length*6.283+rnd(),q=r*(.58+rnd()*.24),X=x+Math.cos(a)*q,Z=z+Math.sin(a)*q;postaw(n,X,ziemia(X,Z)+.030,Z,rnd()*6)});for(let i=0;i<7;i++){const a=rnd()*6.283,q=r*(.75+rnd()*.35),X=x+Math.cos(a)*q,Z=z+Math.sin(a)*q;kk(.03+rnd()*.03,1,.6,1,X,ziemia(X,Z)+.02,Z,0x6a4c32)}}
+/* błotko: płat z własną rzeźbą i kałużą (gleba.js), a w nim dżdżownice i ślady */
+const bloto=(x,z,r,n)=>{const q=plat({x,z,a:r*1.18,b:r*.98,ry:n*1.3,rodz:'bloto',nr:n+1,oczko:.34+.05*(n%3),ox:n%2?.18:-.14,oz:n%3?.12:-.16});
+  ['lombriz','escarabajo','gusano','huella','babosa'].forEach((g,i)=>{const [X,Z]=q.pkt(.62+.16*(i%2));postaw(g,X,q.na(X,Z)+.004,Z,q.r()*6.283)});return q};
 export const BLOTA=[];
 export function stworzenia(){
   const r=rng(4142);
   // błotka przy studni, bramie pola, na polnych drogach i nad rzeką
-  for(const [x,z,R] of [[-12.4,64.4,.95],[-30.2,58.2,1],[-6.6,33.5,.8],[-38,33.5,.85],[7.6,33,.8],[-70,70,.95]]){BLOTA.push([x,z,R]);bloto(x,z,R,r)}
+  for(const [x,z,R] of [[-12.4,64.4,.95],[-30.2,58.2,1],[-6.6,33.5,.8],[-38,33.5,.85],[7.6,33,.8],[-67.5,77.5,.95]]){for(let i=0;i<36;i++)r();BLOTA.push([x,z,R,bloto(x,z,R,BLOTA.length).na])}blotka(BLOTA);
   // rynek: mrówki pod ławką, jaszczurka na murku, żaba na fontannie, pająk na targu, mysz za beczką
   postaw('hormiga',5.6,.045,5.6,.8);postaw('hormiga',-6.2,.045,-4.6,2.2);postaw('lagartija',-3.95,.985,-19.4,.3);postaw('lagartija',3.95,.985,-26.3,2.8);postaw('rana',1.42,.725,1.52,.9,.95);postaw('raton',-8.2,ziemia(-8.2,12.4)+.02,12.4,2.4);postaw('raton',13.8,ziemia(13.8,7.9)+.02,7.9,4);
   postaw('pluma',2.9,.045,8.4,1);postaw('moneda',-1.9,.05,4.4);postaw('boton',5.1,.05,-1.8,1);postaw('mosca',-5.2,.05,7.2,2);postaw('caracol',-4.1,.72,-15.4,1.6,1,0);postaw('grillo',9.2,.045,-3.4,2);postaw('mariquita',-3.95,1.0,-24.1,1);

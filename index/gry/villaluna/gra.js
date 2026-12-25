@@ -10,7 +10,7 @@ import {stworzKsiazki,SLOWA_KSIAZEK} from './ksiazki.js';import {stworzKsiege} f
 import {stworzSen,poraSnu} from './sen.js';
 import {stworzZdania,SLOWA_TABLICZEK} from './zdania.js';
 import {stworzTablon,SLOWA_TABLONU} from './tablon.js';
-import {stworzGoscine} from './goscina.js';import {stworzZapasy} from './zapasy.js';
+import {stworzGoscine} from './goscina.js';import {stworzZapasy} from './zapasy.js';import {stworzKury} from './kury.js';import {stworzOgrodki} from './ogrodki.js';
 import {Pismo,tykPisma,kapnij} from './pismo.js';
 import {RZECZY,PLONY,NARZEDZIA,RYBY,BUDOWA,LUDZIE,ZACZEPKI,DARY,POZWOLENIE,OBIAD,wPore} from './dane.js';import {stworzZycie} from './zycie.js';import * as Dz from './dzialka.js';import {odswiezSiatke,trasa} from './chodzenie.js';import {GRACZE_L} from './litery-dane.js';
 import {stworzSiec,MAKS} from './siec.js';
@@ -31,7 +31,7 @@ import {KRAS,jezD,bagD,strumyk,JEZP,jezP} from './kras.js';
 import {stawTu,mokroD} from './dorzecze.js';import {tykNurtu,szumNurtu} from './nurt.js';import {tykKaskady} from './kaskada.js';
 import {malarz,glebia} from './malarstwo.js';
 import {stworzKolo} from './kieszen.js';import {stworzSluch} from './sluch.js';import {stworzRozumienie,brzmi,odl} from './rozumie.js';import {stworzSlownik} from './slownik.js';
-import {biezace} from './slowa.js';
+import {biezace} from './slowa.js';import {stworzRobaczki} from './robaczki.js';
 import {stolik,POZ} from './litery.js';
 import {stworzLitery,zasadyStolu,odszedl} from './partia.js';
 import {stworzStol} from './stol.js';
@@ -245,6 +245,7 @@ function wykonaj(kto,co,d){
   else if(co==='dom')return goscina.host(kto,d);
   else if(co==='korba'||co==='ayuda'){korba.regula(kto,co,d)}
   else if(co==='woz'){if(!wozy.regula(kto,d))return}
+  else if(co==='kury'){if(!kury.regula(kto,d))return}
   else if(co==='piw'){if(d.puk)return powiedz('*',{puk:String(d.puk).slice(0,12)});if(!zapasy.regula(kto,d))return}
   else if(co==='pietro'){S.jask={p:kl(d.p|0,1,9),wyb:[]}}
   else if(co==='dzialka'){const r=Dz.zajmij(S,kto,d);if(r)return powiedz(kto,{k:r[0]});powiedz('*',{k:`${imie(kto)}: ya tengo mi parcela.`})}
@@ -317,7 +318,7 @@ const obrot=(k,c,t)=>k+Math.atan2(Math.sin(c-k),Math.cos(c-k))*t;
 function wCioci(x,z){const c=Math.cos(W.CIOCIA.ry),s=Math.sin(W.CIOCIA.ry);return[W.CIOCIA.x+x*c+z*s,W.CIOCIA.z-x*s+z*c]}
 const SIEDZ=[[-1.5,1.06],[.3,1.06],[-1.22,1.45],[.02,1.45]],ROSA_STOL=[.02,-.86];
 async function mieszkancy(){zycie=stworzZycieWsi();for(const id in LUDZIE){const l=LUDZIE[id],q=figura(l.a,l.h),d=W.DRZWI[id];Object.assign(q,{x:d.x,z:d.z,k:d.k,k0:d.k,id});q.y=W.grunt(q.x,q.z);npc[id]=q;const kol={get x(){return q.x},get z(){return q.z},get y(){return q.iz?q.y:undefined},r:.34};X.przeszkody.push(kol);if(id==='rosa')rosaTu();await new Promise(r=>setTimeout(r,8))}
-  for(const [a,x,z,h] of [['krowa',-66,44,1.7],['owca',-60,36,1.1],['owca',-62.5,38.5,1.0]]){const q=figura(a,h);Object.assign(q,{x,z,y:W.ziemia(x,z),k:Math.random()*6,k0:0,pasie:1,x0:x,z0:z});q.k0=q.k;npc[a+x]=q;X.przeszkody.push({x,z,r:.5});X.cele.push({es:a==='krowa'?'la vaca':'la oveja',pl:a==='krowa'?'krowa':'owca',p:V(x,q.y+h*.55,z),r:h*.6,q:V(x,q.y+h,z)})}}
+  for(const [a,x,z,h] of [['krowa',-66,44,1.7],['krowa',-61.6,43.4,1.62],['owca',-60,36,1.1],['owca',-62.5,38.5,1.0]]){const q=figura(a,h);Object.assign(q,{x,z,y:W.ziemia(x,z),k:Math.random()*6,k0:0,pasie:1,x0:x,z0:z});q.k0=q.k;npc[a+x]=q;X.przeszkody.push({x,z,r:.5});X.cele.push({es:a==='krowa'?'la vaca':'la oveja',pl:a==='krowa'?'krowa':'owca',p:V(x,q.y+h*.55,z),r:h*.6,q:V(x,q.y+h,z)})}}
 /* na jakiej wysokości postać siedzi, żeby oczy wszystkich były nad stołem na równi */
 const podst=q=>{if(q&&!q.oko){const g=q.b.m.children[1].geometry;g.computeBoundingBox();q.oko=(g.boundingBox.min.y+g.boundingBox.max.y)/2}return Math.max(.02,1.15-(q?q.oko*q.h:1.05))};
 /* Rosa siedzi przy stole do końca obiadu i dopóki ktoś jest w domu; potem sama wychodzi do ogrodu */
@@ -354,7 +355,7 @@ function widoczny(c,G,x,y,o,skY){
   return n>=(c.cienkie?2:5)?naj:null}
 function wKadrze(G){
   const wn=wewn(),k=G?G.oko:kam.position,po=powiekszenie(),l=[],poz=[],byly=new Set(),sk=Math.min(innerWidth/ODBITKA[0],innerHeight/ODBITKA[1]),skY=.5/Math.tan(kam.fov*Math.PI/360),odst=innerWidth<innerHeight?58:40;
-  for(const c of [...X.cele.filter(c=>!c.gdy||c.gdy()),...biezace(kam,S,npc,srPola,wn),...Dz.cele(S,ja),...czasowniki({kam,npc,osoby,LUDZIE,imie,h:S.h,jask:ja.jask,pole:polaRosna()}),...ksiazki.cele(PK_,wn),...slowaWiatru()]){if(c.wn?c.wn!==wn:wn&&!c.duzy&&!c.zyje&&!c.niebo)continue;const o=c.p.distanceTo(k);if(!c.duzy&&!c.niebo&&o>(c.dal||90))continue;
+  for(const c of [...X.cele.filter(c=>!c.gdy||c.gdy()),...biezace(kam,S,npc,srPola,wn),...[robaczki,kury].flatMap(q=>q.kadr((es,pl,x,y,z,r,o)=>({es,pl,p:V(x,y,z),r,...o}))),...Dz.cele(S,ja),...czasowniki({kam,npc,osoby,LUDZIE,imie,h:S.h,jask:ja.jask,pole:polaRosna()}),...ksiazki.cele(PK_,wn),...slowaWiatru()]){if(c.wn?c.wn!==wn:wn&&!c.duzy&&!c.zyje&&!c.niebo)continue;const o=c.p.distanceTo(k);if(!c.duzy&&!c.niebo&&o>(c.dal||90))continue;
     const roz=c.r/o*po;if(roz<(c.drobne?.040:.026)||c.drobne&&po<1.5||roz>1.9&&!c.duzy&&!c.niebo)continue;
     // czynność ma zapasowe miejsca na postaci, gdy łapy z rzeczą akurat coś zasłania
     let px,py,jest=0;for(const p of c.alt?[c.p,...c.alt]:[c.p]){_v.copy(p);G?_v.applyMatrix4(G.mac):_v.project(kam);if(_v.z>1||Math.abs(_v.y)>1.2||Math.abs(_v.x)>1.2)continue;px=_v.x;py=_v.y;
@@ -424,7 +425,7 @@ function szukaj(){
   for(const id in LUDZIE){const q=npc[id];if(q&&goscina.razem(q)&&(!zapasy.osobno()||Math.abs(q.y-ja.y)<1.5)){const s=patrzy(q.x,q.y+q.h*.6,q.z,3.4,.6,[q.h*.45,q.h*.35,.55]);patrzy.p=[q.x,q.y+q.h*.12,q.z];daje(s,()=>of(LUDZIE[id].i,LUDZIE[id].pl,'Hablar',()=>zagadaj(id)))}}
   if(wieza.naGorze()){/* z wieży sięga się tylko do tego, co jest na wieży */drabiny.oferty(daje,patrzy,of);wieza.oferty(daje,patrzy,of);return o}
   const wn=wewn();if(zapasy.osobno()){drabiny.oferty(daje,patrzy,of);zapasy.oferty(daje,patrzy,of,wn);return o}
-  questy.oferty(daje,patrzy,of,wn);ksiazki.oferty(daje,patrzy,of,wn);historie.oferty(daje,patrzy,of,wn);zdania.oferty(daje,patrzy,of,wn);tablon.oferty(daje,patrzy,of,wn);goscina.oferty(daje,patrzy,of,wn);zapasy.oferty(daje,patrzy,of,wn);if(wn==='rosa')drabiny.oferty(daje,patrzy,of);
+  questy.oferty(daje,patrzy,of,wn);ksiazki.oferty(daje,patrzy,of,wn);historie.oferty(daje,patrzy,of,wn);zdania.oferty(daje,patrzy,of,wn);tablon.oferty(daje,patrzy,of,wn);goscina.oferty(daje,patrzy,of,wn);zapasy.oferty(daje,patrzy,of,wn);kury.oferty(daje,patrzy,of,wn);ogrodki.oferty(daje,patrzy,of,wn);if(wn==='rosa')drabiny.oferty(daje,patrzy,of);
   if(wn==='rosa'){const [x,z]=wCioci(-2.7,3.1);daje(patrzy(x,W.CIOCIA.y+1.15,z,3.2,.6,[.5,.8,.3])*.97,()=>of('el espejo','lustro','Cámbiate de ropa',doLustra))}
   if(!wn){
     HASLA.forEach((s,i)=>{const p=W.szyldy[s.id].p;const sw=patrzy(p.x,p.y,p.z,5,.42)*.98;patrzy.p=[p.x,p.y-.66,p.z];daje(sw,()=>of(S.fab.gotowe.includes(i)?napis(i):'letrero','szyld: '+s.m[1].toLowerCase(),S.fab.gotowe.includes(i)?'Lee':'Mira',()=>szyldCzyn(i)))});
@@ -506,7 +507,7 @@ function zagadaj(id){
   else if(i>=0)o.push({es:'¿Qué recuerdas de aquella noche?',pl:'Co pamiętasz z tamtej nocy?',f:()=>mow(id,HASLA[i].wsp[0],HASLA[i].wsp[1],[{pl:'Zapisuję to w notesie',f:()=>{}}])});
   if(id==='luz'&&f.gotowe.length>=5&&f.rozm<F.rozmowa.length){const r=F.rozmowa[f.rozm],pa=para(),mo=pa.length<2?[0,1]:[pa.indexOf(nr)].filter(x=>x>=0);o.push({es:'Queremos hablar contigo.',pl:'Chcemy porozmawiać o tamtej nocy.',f:()=>mow('luz',r.q[0],r.q[1],mo.flatMap(a=>r.odp[a].map((t,n)=>({es:t[0],pl:t[1],f:()=>zrob('rozm',{o:a,n})}))).concat({pl:'Jeszcze się naradzimy',f:()=>{}}))})}
   if(dz)o.push({es:'Necesito una herramienta.',pl:'Potrzebuję narzędzia.',f:()=>mow(id,dz[1][0],dz[1][1],[{es:'¡Gracias!',pl:'Biorę i powtarzam nazwę',f:()=>zapytaj({es:NARZEDZIA[dz[0]][0],pl:NARZEDZIA[dz[0]][1],tytul:'Repite el nombre'},()=>{P.narz=Object.keys(NARZEDZIA).filter(n=>P.narz.includes(n)||n===dz[0]);if(dz[0]==='azada'){P.nasiona.tomate=(P.nasiona.tomate||0)+4;P.nasiona.zanahoria=(P.nasiona.zanahoria||0)+4}wybierz(dz[0]);zapisz()})},{pl:'Może później',f:()=>{}}])});
-  o.push(...ksiazki.opcje(id),...historie.opcje(id),...zdania.opcje(id),...tablon.opcje(id),...zapasy.opcje(id),...goscina.opcje(id));
+  o.push(...ksiazki.opcje(id),...historie.opcje(id),...zdania.opcje(id),...tablon.opcje(id),...zapasy.opcje(id),...kury.opcje(id),...goscina.opcje(id));
   if(!q.siadQ)o.push({es:'¿Jugamos a las letras?',pl:'Zagramy w litery?',f:()=>litery.zagraj(id)});
   if(id==='kram')o.push({es:'Quiero comprar y vender.',pl:'Chcę kupić i sprzedać.',f:targ});if(id==='pedro')o.push({es:'¿Puedo ver los muebles?',pl:'Mogę zobaczyć meble?',f:katalog});
   if(id==='luis'&&!S.domy[nr]?.dz)o.push(P.narz.includes('permiso')?{es:'¿Dónde puedo construir?',pl:'Gdzie mogę budować?',f:()=>mow('luis',...POZWOLENIE.gdzie)}:{es:'Quiero construir una casa.',pl:'Chcę zbudować dom.',f:prosPozwolenie});
@@ -541,6 +542,8 @@ const ksiazki=stworzKsiazki({P,el,gzik,esT,arkusz,sluchaj:(f,l)=>sluchaj(f,false
 const sen=stworzSen({ja,P,S:()=>S,nr:()=>nr,imie,obecni,zrob,rozglos,powiedz,gosc,kartka,wizja,DZ,meb,osoby,wCioci,naRano:ranek,poSjescie,wewn,$,el});
 /* odwiedziny w domach: drzwi, gospodarze u siebie, skradanie się i kryjówki */
 const goscina=stworzGoscine({npc,ja,P,nr:()=>nr,S:()=>S,osoby,mow,rzuca,doSiebie,poznaj,zrob,powiedz,lubGo,zapisz,DZ,wewn,zagadaj,podst,podejdz,otwarte,kartkuj:()=>DZ.kartkuj(.7),cel:id=>questy.cel(id),rozm:id=>!$('mowa').hidden&&ja.rozmowca===id});
+const robaczki=stworzRobaczki({ja,wewn});
+const kury=stworzKury({ja,P,S:()=>S,DZ,poznaj,doSiebie,kartka,zapisz,zrob,powiedz,dar,npc,rzuca,ludzie:uCzego,mow,lubGo,jask:()=>ja.jask}),ogrodki=stworzOgrodki({ja,P,S:()=>S,DZ,poznaj,zapisz,dostan});
 const zapasy=stworzZapasy({npc,ja,P,nr:()=>nr,S:()=>S,osoby,mow,doSiebie,poznaj,kartka,zrob,powiedz,lubGo,zapisz,DZ,wewn,rzuca,dozw:id=>goscina.dozw(id)});
 const tablon=stworzTablon({nr:()=>nr,glos:es=>{if(!Lektor.trwa())Lektor.mow(es)},P,S:()=>S,ja,npc,LUDZIE,el,esT,gzik,arkusz,zapytaj,mow,rzuca,lubGo,dostan,zapisz,zrob,rozglos,gosc,DZ,$,pl:es=>PLSL[es],wolno:()=>gram&&!otwarte()&&!ja.lezy&&!ja.jask&&!ja.ap&&P.intro>1});
 const zdania=stworzZdania({P,S:()=>S,ja,npc,LUDZIE,zycie:()=>zycie,el,esT,gzik,arkusz,mikrofon,mow,rzuca,lubGo,dostan,poznaj,zapisz,zrob,rozglos,gosc,DZ,$,tasuj});
@@ -833,7 +836,7 @@ function wspolne(t,dt){
   {if(!windaRaz){windaRaz=1;korba.ustaw()}const v=korba.tyk(dt);wozy.tyk(dt);if(v>.02&&!ja.jask&&gram&&czas.value>skrzypOd){const d=Math.hypot(ja.x-winda.podl.x,ja.y-winda.y,ja.z-winda.podl.z);skrzypOd=czas.value+.30+Math.random()*.5;if(d<26)DZ.skrzyp(X.gl(26,2,d)*Math.min(1,.4+v))}}
   if(!ja.jask&&gram)wieza.jelenie(tykJeleni(S.h,dt,uCzego(),czas.value));tykOdpryskow(dt);if(!ja.jask){const j=poraTeraz?mix(1,.16,poraTeraz.noc):1,w=rend.domElement.height*.9;tykNurtu(czas.value);tykKrasu(czas.value,j,w);tykKaskady(j,w)}
   tykWiatru(czas.value,dt,{wn:!!wewn(),jask:ja.jask||gram&&wJaskini(ja.x,ja.z,ja.y),film:!gram,noc:poraTeraz?.noc||0});
-  zapasy.tyk(dt,gosc()||!gram,poraTeraz?.noc||0);historie.tyk(dt,czas.value,{wn:wewn(),film:!gram});tykPisma(dt);ptaki(czas.value);W.SMIGLA.rotation.z=czas.value*.35;for(const g of W.lodzie){g.position.y=X.MORZE+Math.sin(czas.value*.8+g.userData.f)*.10;g.rotation.z=Math.sin(czas.value*.6+g.userData.f)*.045}X.niebo.position.copy(kam.position);X.srodekU.value.set(kam.position.x,kam.position.z);
+  robaczki.tyk(dt,czas.value,S.dz,(poraTeraz?.noc||0)>.5);kury.tyk(dt,czas.value,poraTeraz?.noc||0,!gram);zapasy.tyk(dt,gosc()||!gram,poraTeraz?.noc||0);historie.tyk(dt,czas.value,{wn:wewn(),film:!gram});tykPisma(dt);ptaki(czas.value);W.SMIGLA.rotation.z=czas.value*.35;for(const g of W.lodzie){g.position.y=X.MORZE+Math.sin(czas.value*.8+g.userData.f)*.10;g.rotation.z=Math.sin(czas.value*.6+g.userData.f)*.045}X.niebo.position.copy(kam.position);X.srodekU.value.set(kam.position.x,kam.position.z);
   const z=ja.wn>.5?16:34,kr=z*2/X.sm*4,prz=ja.wn>.5?0:19,fx=Math.round((kam.position.x+Math.sin(kotwK)*prz)/kr)*kr,fz=Math.round((kam.position.z+Math.cos(kotwK)*prz)/kr)*kr,c=X.slonce.shadow.camera,y=gram?ja.y:6;X.slonce.target.position.set(fx,y,fz);X.slonce.position.set(fx,y,fz).addScaledVector(slonceU.value,130);if(c.right!==z){c.left=c.bottom=-z;c.right=c.top=z;c.near=10;c.far=260;c.updateProjectionMatrix()}X.slonce.castShadow=!ja.jask;
   const p=_v.copy(kam.position).addScaledVector(slonceU.value,1000).project(kam),q=slonceU.value.dot(kam.getWorldDirection(V()));X.koniec.uniforms.uSl.value.set(p.x*.5+.5,p.y*.5+.5,ja.jask||ja.wn>.5?0:gl(.15,.6,q));
 }
@@ -883,6 +886,6 @@ await etap('Sieję trawę…',.70,900,()=>{trawaG=X.trawa(dotyk?9000:26000);ptak
 await etap('Zapraszam mieszkańców…',.88,1800,mieszkancy);
 sklad=new EffectComposer(rend,new THREE.WebGLRenderTarget(4,4,{type:THREE.HalfFloatType,samples:dotyk?2:4}));for(const c of [sklad.renderTarget1,sklad.renderTarget2]){c.depthTexture=new THREE.DepthTexture(4,4,THREE.UnsignedIntType)}sklad.addPass(new RenderPass(scena,kam));sklad.addPass(new UnrealBloomPass(new THREE.Vector2(256,256),.20,.6,1.15));sklad.addPass(X.koniec);
 addEventListener('resize',rozmiar);rozmiar();for(let n=0;n<MAKS;n++)if(!S.domy[n])S.domy[n]={etap:0,meble:[]};zastosuj();if(!window.RECZNIE)requestAnimationFrame(t=>{ost=t;klatka(t)});
-let rt=1000;window.VILLA={zapasy,goscina,izby,Okiennice,RYCINY,mow,zamknij,WIEZA,jelenie,drabiny,wieza,ksiega,historie,malarz,probaWiatru,wiatr,siatkowka,zapytaj,tablon,poznaj,zdania,sen,ksiazki,tknij,kreator,film,Pytania,Rozum,Sluch,inaczej,swobodnie,questy,kolo,otworzKolo,slownik:Slownik,Lektor,ocenOdp,wybrane,zycie:()=>zycie,rosaTu,miejsceKoszt:()=>miejsceKoszt,lit,litery,idz,zlap,zlapana,wyjdzieStad,poraSnu,krok(n=1,dt=.05){for(let i=0;i<n;i++){rt+=dt*1000;czas.value+=dt;tykniecie(rt,dt);kursorTyk();ulozKarty(rt,dt)}},rysuj:()=>rysuj(.016),karty,ja,P,X,W,J,npc,osoby,Siec,Glos,zrob,akcja,aparat,zdjecie,schowajZdj,wKadrze,kam,zagadaj,notes,wybierz,zamknij,wewn,tykniecie,rozmiar,targ,katalog,buduj,szukaj,wykonaj,HASLA,S:()=>S,nr:()=>nr,gram:()=>gram,korba,wozy,winda,oferta:()=>oferta,mapaJ:()=>mapaJ,klik,celuj,droga,scenaKart,wedka:()=>wedka,domy,meb,info:()=>({...rend.info.render,rozd})};
+let rt=1000;window.VILLA={robaczki,kury,zapasy,goscina,izby,Okiennice,RYCINY,mow,zamknij,WIEZA,jelenie,drabiny,wieza,ksiega,historie,malarz,probaWiatru,wiatr,siatkowka,zapytaj,tablon,poznaj,zdania,sen,ksiazki,tknij,kreator,film,Pytania,Rozum,Sluch,inaczej,swobodnie,questy,kolo,otworzKolo,slownik:Slownik,Lektor,ocenOdp,wybrane,zycie:()=>zycie,rosaTu,miejsceKoszt:()=>miejsceKoszt,lit,litery,idz,zlap,zlapana,wyjdzieStad,poraSnu,krok(n=1,dt=.05){for(let i=0;i<n;i++){rt+=dt*1000;czas.value+=dt;tykniecie(rt,dt);kursorTyk();ulozKarty(rt,dt)}},rysuj:()=>rysuj(.016),karty,ja,P,X,W,J,npc,osoby,Siec,Glos,zrob,akcja,aparat,zdjecie,schowajZdj,wKadrze,kam,zagadaj,notes,wybierz,zamknij,wewn,tykniecie,rozmiar,targ,katalog,buduj,szukaj,wykonaj,HASLA,S:()=>S,nr:()=>nr,gram:()=>gram,korba,wozy,winda,oferta:()=>oferta,mapaJ:()=>mapaJ,klik,celuj,droga,scenaKart,wedka:()=>wedka,domy,meb,info:()=>({...rend.info.render,rozd})};
 /* pierwsze klatki gry powstają jeszcze za obrazem, potem domalowany obraz, tytuł i dopiero zaproszenie */
 {const L=$('list'),pokaz=()=>{if(!gram&&!film.jest()&&!kreator.jest()&&START.jest()){L.hidden=false;if(P.imie)poImieniu();else krok('kImie')}};if(window.RECZNIE){START.precz();$('postep').textContent='';L.hidden=false;if(P.imie)poImieniu();else krok('kImie')}else{START.do(.96,2600,'Zapalam latarnie…');for(let i=0;i<40&&podObrazem<3;i++)await START.klatka();await START.pelny();await START.tytul('Villaluna');await START.tytulZnika();pokaz()}}
