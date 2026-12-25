@@ -17,7 +17,7 @@ export function stworzDrabiny({ja,DZ,poznaj,stop=()=>{}}){
   function start(d,kier){if(mam)return;stop();const s=kier>0?0:d.L[3];mam=ja.drab={d,s,kier,t:0,x:ja.x,y:ja.y,z:ja.z,k0:ja.k,g0:ja.g,szcz:-1};ja.idzie=null;ja.vx=ja.vz=0;poznaj(d.es,d.pl,null,true)}
   const koniec=()=>{const m=mam;mam=null;ja.drab=null;ja.dobre=[ja.x,ja.z,ja.y];return m};
   return{start,jest:()=>!!mam,
-    oferty(daje,patrzy,of){if(mam)return;for(const d of DRABINY){if(abs(d.st.x-ja.x)>12||abs(d.st.z-ja.z)>12)continue;const g=ja.y>d.podl-.9;
+    oferty(daje,patrzy,of){if(mam)return;for(const d of DRABINY){if(abs(d.st.x-ja.x)>12||abs(d.st.z-ja.z)>12)continue;if(d.zam?.())continue;const g=ja.y>d.podl-.9;if(ja.y>d.podl+1.6)continue;
       if(g){const p=d.na(d.podl+.45);daje(patrzy(p.x,p.y-.2,p.z,2.3,.45,[.7,.6,.42]),()=>of(d.es,d.pl,'Baja',()=>start(d,-1)))}
       else if(abs(ja.y-d.P[0].y)<1.6){const p=d.na(ja.y+1.15),w=patrzy(p.x,p.y,p.z,2.7,.55,[1.1,2.1,.5]);patrzy.c=[d.P[0].x,d.P[0].z,1.15];daje(w,()=>of(d.es,d.pl,'Sube',()=>start(d,1)))}}},
     idz(dt,b,zajete){const m=mam,d=m.d;m.t+=dt;const y0=ja.y,e=gl(0,.55,m.t);
