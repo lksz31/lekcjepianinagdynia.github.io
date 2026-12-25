@@ -70,7 +70,7 @@ słów → głos urządzenia → sam napis.
 ## Jak to działa
 - Bez budowania: czysty JS (moduły), three.js w `vendor/`, wszystko proceduralne. Nie dodawaj frameworków ani kluczy API.
 - `S` to wspólny stan (liczy go gospodarz pokoju), `P` to stan osoby (localStorage). Zmiana wspólna: `zrob(co, d)` →
-  `wykonaj(kto, co, d)` u gospodarza → `rozglos()`. Godzina gry trwa 50 s (`S.h`, `S.dz`).
+  `wykonaj(kto, co, d)` u gospodarza → `rozglos()`. Godzina gry trwa 80 s (`S.h`, `S.dz`), liczba stoi w `czas.js` (`GODZ`) i stamtąd biorą ją wszyscy.
 - `gra.js` spina wszystko. `silnik.js`: teren, woda, materiały. `swiat.js`: wieś. `rzeka.js`, `lachy.js`, `krasowe.js`: rzeka i skały.
   `zycie.js`, `zajecia.js`, `chodzenie.js`: rytm dnia i chodzenie. `goscina.js`, `izby.js`: domy. `familia.js`, `krewni.js`,
   `drzewo.js`: rodziny. `molino.js`: młyn i wożenie mąki. `woz.js`, `korba.js`, `klif.js`, `port.js`: wóz, dźwig, port. `ladunek.js`: rzeczy do noszenia i wożenia; `statki.js`: rejsy z towarem;

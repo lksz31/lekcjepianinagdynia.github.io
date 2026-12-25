@@ -3,6 +3,7 @@
    Póki na pokładzie coś leży, barka nie wypływa. S.barco = {e: 0 stoi, 1 Marina idzie na pokład, 2 w rejsie; t – od kiedy (dz·24+h); dz – dzień
    ostatniego rejsu; zal – towar już wzięty; nr – który to rejs}. Gdzie jest barka, liczy każde urządzenie z tego samego zegara. */
 import * as X from './silnik.js';
+import {GODZ} from './czas.js';
 import * as W from './swiat.js';
 import {lina} from './most.js';
 import {worekG} from './izby.js';
@@ -37,7 +38,7 @@ export const NA_BRZEGU={x:BRZEG.x,z:BRZEG.z,k:-PI/2};
 const krzywa=l=>{const c=new THREE.CatmullRomCurve3(l.map(([x,z])=>V(x,0,z)),false,'centripetal');c.arcLengthDivisions=400;return c};
 const TAM=krzywa([[70.15,-83.9],[69.9,-92],[71.6,-106],[82,-138],[108,-200],[140,-290],[176,-420]]),ZPOW=krzywa([[112,-420],[94,-290],[78,-200],[63,-140],[55,-106],[53.4,-92],[53.7,-81.5],[56.05,-75.85],[61.7,-73.5],[67.35,-75.85],[69.65,-81.0],[70.15,-83.9]]);
 /* sekundy rejsu: wejście, odpływanie, za horyzontem, powrót, zejście */
-const T1=5,T2=66,T3=44,T4=84,T5=5,RAZEM=T1+T2+T3+T4+T5,GODZ=50,RUSZA=[7.5,9.2];
+const T1=5,T2=66,T3=44,T4=84,T5=5,RAZEM=T1+T2+T3+T4+T5,RUSZA=[7.5,9.2];
 const _p=V(),_q=V();
 /* położenie barki w sekundzie s; ruch: rusza powoli, a przy pomoście zwalnia */
 export function tor(s){

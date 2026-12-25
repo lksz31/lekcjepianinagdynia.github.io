@@ -2,6 +2,7 @@
    Co która robi, wynika ze wspólnego zegara, więc dwie osoby widzą to samo; tylko ucieczka spod nóg liczy się na miejscu.
    Wieczorem wchodzą po rampie do kurnika i siadają na grzędzie, rano pieje kogut, a przed południem w gnieździe leżą jajka. */
 import {gallinero,L,D,DRZWI,SCIEZKA,GRZEDA,OPISY} from './gallinero.js';
+import {GODZ} from './czas.js';
 import * as X from './silnik.js';
 import * as W from './swiat.js';
 import {W_,kij,obrecz,MIEJSCE} from './obejscia.js';
@@ -158,14 +159,14 @@ export function stworzKury({przestan,ja,P,S,DZ,poznaj,doSiebie,kartka,zapisz,zro
   const PJ={dz:-1,g:null,p:null};function wTrawie(h){const Z=ZAGRODY.pedro,dz=S().dz;if(PJ.dz!==dz){PJ.dz=dz;if(!PJ.g){PJ.g=grupa(()=>{for(let i=0;i<40;i++){const a=i*2.4,q=.075+.03*h3(i,2);daj('kolor',walec(.0024,.003,.11,4),sin(a)*q,.012+.02*h3(i,3),cos(a)*q,a+PI/2+(h3(i,4)-.5)*.6,PI/2-.12,0,i%3?0xd8b860:0x9a9a4a)}w(macierz(0,.012,0,1),W_.huevo)});scena.add(PJ.g)}
       for(let n=0;n<40;n++){const k=h3(dz,n,11)*6.283,d=2.4+2.6*h3(dz,n,12),[x,z]=poza(Z,sin(k)*d,cos(k)*d);if(X.przeszkody.some(o=>o.r&&!o.zywy&&hypot(o.x-x,o.z-z)<o.r+.35)||W.sciany.some(s=>{const u=s.x2-s.x1,v=s.z2-s.z1,t=kl(((x-s.x1)*u+(z-s.z1)*v)/(u*u+v*v||1));return hypot(x-s.x1-u*t,z-s.z1-v*t)<s.r+.3}))continue;PJ.p=V(x,W.ziemia(x,z)+.01,z);PJ.g.position.copy(PJ.p);break}}PJ.g.visible=!!PJ.p&&h>=8&&!wziete('pedro',0);return PJ.g.visible}
   function regula(kto,d){const s=st();if('f'in d&&ZAGRODY[d.f]){(s.f??={})[d.f]=d.v?1:0;return true}if('l'in d&&ZAGRODY[d.l]){(s.l??={})[d.l]=d.v?1:0;return true}
-    if(d.g&&ZAGRODY[d.g]){(s.g??={})[d.g]=[(S().dz*24+S().h)*50,+d.x||0,+d.z||0];return true}
+    if(d.g&&ZAGRODY[d.g]){(s.g??={})[d.g]=[(S().dz*24+S().h)*GODZ,+d.x||0,+d.z||0];return true}
     if(d.j&&ZAGRODY[d.j]){const i=d.i|0;if(!s.j||s.j.d!==S().dz)s.j={d:S().dz,m:{}};if(s.j.m[d.j]>>i&1)return false;s.j.m[d.j]=(s.j.m[d.j]||0)|1<<i;dar(kto,{huevo:1});return true}return false}
   /* garść ziarna leci łukiem */
   function rozsyp(Z,a,b){if(!pyl){const g=grupa(()=>daj('kolor',kul(.009,1,.8,1.2,5),0,0,0,0,0,0,0xecbc48)).children[0];pyl={m:new THREE.InstancedMesh(g.geometry,g.material,GR*7),t:-1,l:[]};pyl.m.frustumCulled=false;scena.add(pyl.m)}const p=Z.ziarno,[x,z]=poza(Z,a,b),y=wys(Z,x,z);pyl.t=0;pyl.l=Array.from({length:GR*7},(_,i)=>{const k=h3(i,1)*6.283,d=.70*Math.sqrt(h3(i,2));return[p.x,p.y+.35,p.z,x+sin(k)*d,y+.008,z+cos(k)*d,h3(i,3)*.18,.45+h3(i,4)*.35]})}
   let zas=0;const lok=()=>Object.values(ZAGRODY).filter(Z=>hypot(Z.x-ja.x,Z.z-ja.z)<60);
   return{regula,ZAGRODY,
     stan:()=>PT?.map(q=>({z:q.Z.id,st:q.st,akt:q.akt,kog:!!q.kog,pis:!!q.pis,x:+q.x.toFixed(2),y:+q.y.toFixed(2),z_:+q.z.toFixed(2)})),jajka:()=>Object.fromEntries(['rosa','maria'].map(k=>[k,ZAGRODY[k].kury.map((_,i)=>jest(k,i,S().h)?1:0).join('')])),trawa:()=>PJ,
-    tyk(dt,t,noc,film){const h=S().h,T=(S().dz*24+h)*50;if(tz<0||abs(tz-T)>2.5){if(PT&&abs(tz-T)>60)for(const q of PT)q.st=null;tz=T}else tz+=dt+(T-tz)*min(1,dt*1.5);
+    tyk(dt,t,noc,film){const h=S().h,T=(S().dz*24+h)*GODZ;if(tz<0||abs(tz-T)>2.5){if(PT&&abs(tz-T)>60)for(const q of PT)q.st=null;tz=T}else tz+=dt+(T-tz)*min(1,dt*1.5);
       const bl=film||jask()?[]:lok();if(!bl.length){if(PT&&IM.tul.some(u=>u.visible)){rysuj([]);for(const q of PT)q.st=null}}else{if(!PT)start();const lu=ludzie(),l=[];let naj=99;for(const Z of bl){const d=hypot(Z.x-ja.x,Z.z-ja.z);Z.wid=d<10||cos(atan2(Z.x-ja.x,Z.z-ja.z)-ja.k)>.30;if(Z.wid)naj=min(naj,d)}blisko(naj);for(const q of PT){if(hypot(q.Z.x-ja.x,q.Z.z-ja.z)>60){q.st=null;continue}zyj(q,dt,h,lu);if(q.pis&&q.st==='spi')continue;if(q.st==='spi'&&q.Z.wolne)continue;if(!q.Z.wid)continue;ustaw(q,dt,t);l.push(q)}rysuj(l,naj>24)}
       // kogut: o świcie i co jakiś czas w dzień; słychać go też z placu
       const K=ZAGRODY.maria,dK=hypot(K.x-ja.x,K.z-ja.z);if(pial>0)pial-=dt;{const n=floor(tz/37);if(n!==zas){const pr=zas;zas=n;const sw=h>6.05&&h<7.2;if(pr&&(sw||h>7&&h<19.6&&h3(n,8)<.20)){pial=1.9;if(!film)piej(gl(95,4,dK)**1.6,strona(K))}}}

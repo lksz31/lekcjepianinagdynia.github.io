@@ -1,9 +1,10 @@
 /* Jelenie: o świcie i o zmierzchu schodzą z lasu nad strumyk (jeleń, łania i jelonek). Drogę liczy się z godziny, więc wszyscy widzą to samo.
    Kto siedzi na wieży, nie przeszkadza; kto podejdzie dołem, spłoszy je do następnego razu. */
 import {THREE,V,kl,gl,mix,w,macierz,daj,grupa,walec,scena,cele,spokojnie} from './silnik.js';
+import {GODZ} from './czas.js';
 import {ziemia} from './swiat.js';
 const {sin,cos,PI,atan2,hypot,min,max,abs,floor}=Math;
-export const PORY=[[6.1,8.3],[18.5,20.7]],NA_GODZINE=46;/* metrów marszu na godzinę gry (50 s) */
+export const PORY=[[6.1,8.3],[18.5,20.7]],NA_GODZINE=.92*GODZ;/* metrów marszu na godzinę gry */
 const SZLAK=[[-79.5,75],[-76.6,67.5],[-72.8,61.5],[-72.5,56.6],[-69.6,54.2],[-66.4,53]],STADO=[{es:'el ciervo',pl:'jeleń',s:1,rogi:1,k:0x7a5a40,od:.10,cel:[-67.5,51.4],pic:.55},{es:'la cierva',pl:'łania',s:.88,k:0x8c6a4c,od:0,cel:[-63.9,51.7],pic:.12},{es:'el cervatillo',pl:'jelonek, sarenka',s:.58,k:0x9a7450,cetki:1,od:.035,cel:[-64.8,49.7],pic:.2}];
 const h1=n=>{const s=sin(n*127.1)*43758.5453;return s-floor(s)};
 function zbudujZwierze(o){const kol=new THREE.Color(o.k),jas=kol.clone().lerp(new THREE.Color(0xe8d4b4),.62),ciem=kol.clone().multiplyScalar(.62),J=(a,b,c,X,Y,Z,rx=0,k=kol,ry=0,rz=0)=>daj('gladki',new THREE.SphereGeometry(1,18,13).scale(a,b,c),X,Y,Z,ry,rx,rz,k);
