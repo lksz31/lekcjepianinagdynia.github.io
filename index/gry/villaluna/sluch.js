@@ -26,14 +26,15 @@ function stworzUcho(){
   U.drugi=slowa=>new Promise(ok=>{czekaDrugi?.({tekst:'',pew:0});czekaDrugi=ok;robot.postMessage({t:'drugi',nr,slowa});setTimeout(()=>{if(czekaDrugi===ok){czekaDrugi=null;ok({tekst:'',pew:0})}},2500)});
   document.addEventListener('visibilitychange',()=>{if(document.hidden){U.stop(0)}});return U}
 
-export function stworzSluch({P,dotyk,zapisz,Glos,Lektor,el}){
+export function stworzSluch({P,dotyk,zapisz,Glos,Lektor,el,brak}){
+  /* mikrofonu nie ma albo jest zablokowany: dopóki nie ruszy, tematy wybiera się ręką, a pole do pisania otwiera się samo */let niema=false;const nieMa=()=>{niema=true;brak?.()};
   const ucho=MOZE?stworzUcho():null;let odmowa=!SR,rozp=null,sluchacz=null,lista=null,cisza=0,wRozmowie=false,gest=0,zablok=false;
   addEventListener('pointerup',()=>{gest=Date.now()},{capture:true,passive:true});
   const wlasny=()=>!!ucho&&!ucho.blad&&(dotyk||odmowa||P.ucho===1),slyszy=()=>wlasny()||!!SR&&!odmowa;
   /* dopóki własny słuch się pobiera, pomaga przeglądarka, o ile umie */
   const terazWlasny=()=>wlasny()&&(ucho.gotowe||!SR||odmowa);
   const napiszS=t=>{const p=document.querySelector('section:not([hidden]) .slysze');if(p&&p.textContent!==t)p.textContent=t};
-  const samMik=()=>P.mik===undefined?!Glos().wlaczony():!!P.mik,samRusza=()=>wRozmowie&&samMik(),NA_ZNAK=()=>dotyk?'🎤 Toca y habla':wRozmowie?'🎤 Mantén T y habla':'🎤 Haz clic y habla',DOTKNIJ=()=>dotyk?'🎤 Toca aquí y habla':'🎤 Haz clic aquí y habla',BLOK='El micrófono está bloqueado. Dale permiso y toca aquí.',PISZ='No tengo micrófono. Escribe tu respuesta o elígela con la mano.';
+  const samMik=()=>P.mik===undefined?!Glos().wlaczony():!!P.mik,samRusza=()=>wRozmowie&&samMik(),NA_ZNAK=()=>dotyk?'🎤 Toca y habla':wRozmowie?'🎤 Mantén T y habla':'🎤 Haz clic y habla',DOTKNIJ=()=>dotyk?'🎤 Toca aquí y habla':'🎤 Haz clic aquí y habla',BLOK='El micrófono está bloqueado. Dale permiso y toca aquí.',PISZ='No tengo micrófono. Escribe, o toca un tema.';
   function przestan(){sluchacz=null;lista=null;wylaczMik()}
   function wylaczMik(){const r=rozp;rozp=null;if(r==='ucho'){ucho.stop();Glos().odzyskaj()}else if(r){r.onresult=r.onerror=r.onend=null;clearTimeout(r.zeg);try{r.abort()}catch{}Glos().odzyskaj()}}
   /* słucha, dopóki kartka jest w łapach; f(teksty, koniec zdania) → true, gdy odpowiedź padła; slowa: odpowiedzi do wyboru.
@@ -49,25 +50,25 @@ export function stworzSluch({P,dotyk,zapisz,Glos,Lektor,el}){
       if(daj([tekst],false))return;const L=(typeof lista==='function'?lista():lista||[]).map(CZYSC).filter(Boolean);let l=[tekst];
       /* drugie przejście: czy to nie jest któraś z odpowiedzi, które widać */
       if(L.length){praca=1;const d=await ucho.drugi(L);praca=0;if(!nasz())return;const a=brzmi(d.tekst).replace(/ /g,''),b=brzmi(tekst).replace(/ /g,'');if(d.tekst&&d.pew>.55&&odl(a,b)<=Math.max(a.length,b.length)*.55)l=[d.tekst,tekst]}
-      napiszS(`🎤 „${l[0]}”`);daj(l,true)}).then(ok=>{if(ok&&nasz()){zablok=false;napiszS('🎤 Te escucho…')}}).catch(e=>{if(!nasz())return;rozp=null;Glos().odzyskaj();
-        if(ucho.blad){if(SR&&!odmowa){napiszS(DOTKNIJ());return}return napiszS(PISZ)}
-        const n=e&&e.name;zablok=n==='NotAllowedError'||n==='SecurityError';napiszS(zablok?BLOK:n==='NotFoundError'?PISZ:DOTKNIJ())})}
+      napiszS(`🎤 „${l[0]}”`);daj(l,true)}).then(ok=>{if(ok&&nasz()){zablok=niema=false;napiszS('🎤 Te escucho…')}}).catch(e=>{if(!nasz())return;rozp=null;Glos().odzyskaj();
+        if(ucho.blad){if(SR&&!odmowa){napiszS(DOTKNIJ());return}nieMa();return napiszS(PISZ)}
+        const n=e&&e.name;zablok=n==='NotAllowedError'||n==='SecurityError';if(zablok||n==='NotFoundError')nieMa();napiszS(zablok?BLOK:n==='NotFoundError'?PISZ:DOTKNIJ())})}
 
   /* ---------- rozpoznawanie mowy przeglądarki ---------- */
   function wlaczSR(){let ost=null;const sw=Date.now()-gest<1500;Glos().oddaj();const r=rozp=new SR(),f=sluchacz;r.lang='es-ES';r.interimResults=true;r.maxAlternatives=5;/* w telefonie jedna długa sesja zamiast wielu krótkich, czyli jeden sygnał */r.continuous=ZDALNY;napiszS('🎤 Te escucho…');
     const koniecZd=()=>{const t=ost;ost=null;if(t&&rozp===r&&sluchacz===f&&f(t,true)&&sluchacz===f)przestan()};
-    r.onresult=e=>{if(rozp!==r)return;cisza=0;const w=e.results[e.results.length-1],t=[...w].map(x=>x.transcript.trim()).filter(Boolean);if(!t.length)return;napiszS(`🎤 „${t[0]}”`);
+    r.onresult=e=>{if(rozp!==r)return;cisza=0;niema=false;const w=e.results[e.results.length-1],t=[...w].map(x=>x.transcript.trim()).filter(Boolean);if(!t.length)return;napiszS(`🎤 „${t[0]}”`);
       /* Android oznacza jako skończone także to, co jeszcze poprawia; Safari często w ogóle nie mówi, że zdanie się skończyło. Wtedy rozstrzyga chwila ciszy. */
       const kon=w.isFinal&&!(ZDALNY&&!w[0].confidence);ost=kon?null:t;clearTimeout(r.zeg);if(f(t,kon)){if(sluchacz===f)przestan();return}if(!kon)r.zeg=setTimeout(koniecZd,dotyk?1500:2600)};
-    r.onerror=e=>{if(rozp!==r)return;const b=e.error;if(b==='service-not-allowed'||b==='language-not-supported'||b==='not-allowed'||b==='audio-capture'){wylaczMik();if(b!=='audio-capture'&&(sw||b[0]!=='n'))odmowa=true;/* bez dotknięcia przeglądarka odmawia z zasady; to nie jest zakaz */if(terazWlasny()&&sluchacz===f)return wlaczUcho();zablok=b==='not-allowed'&&sw;napiszS(zablok?BLOK:DOTKNIJ())}};
+    r.onerror=e=>{if(rozp!==r)return;const b=e.error;if(b==='service-not-allowed'||b==='language-not-supported'||b==='not-allowed'||b==='audio-capture'){wylaczMik();if(b!=='audio-capture'&&(sw||b[0]!=='n'))odmowa=true;/* bez dotknięcia przeglądarka odmawia z zasady; to nie jest zakaz */if(terazWlasny()&&sluchacz===f)return wlaczUcho();zablok=b==='not-allowed'&&sw;if(zablok)nieMa();napiszS(zablok?BLOK:DOTKNIJ())}};
     r.onend=()=>{if(rozp!==r)return;clearTimeout(r.zeg);rozp=null;Glos().odzyskaj();if(!sluchacz||sluchacz!==f)return;/* sesja skończyła się w środku zdania: liczy się to, co już padło */if(ost&&f(ost,true)){if(sluchacz===f)przestan();return}if(sluchacz!==f)return;if(!samRusza())return napiszS(NA_ZNAK());cisza++;
       if(terazWlasny())wlaczUcho();else if(cisza<(dotyk?2:40))setTimeout(()=>{if(sluchacz===f&&!rozp)wlaczMik()},250);else napiszS(DOTKNIJ())};
     try{r.start()}catch{rozp=null;napiszS(DOTKNIJ())}
     /* gdy własny słuch zdąży się wczytać w trakcie słuchania, przejmuje je po cichu */
     if(wlasny())ucho.wczytaj().then(()=>{if(rozp===r&&!ost){wylaczMik();wlaczUcho()}}).catch(()=>{})}
 
-  const mikrofon=rozmowa=>{const b=el('button','slysze',P.reka?'Elige con la mano':!slyszy()?PISZ:rozmowa&&samMik()?'🎤 Dilo en voz alta':NA_ZNAK());b.type='button';b.setAttribute('role','status');b.onclick=()=>{if(P.reka){P.reka=0;zapisz()}if(!slyszy())return;Lektor().trwa()&&Lektor().pomin();cisza=0;wylaczMik();wlaczMik()};return b};
-  return{sluchaj,przestan,mikrofon,/* to samo słuchanie jeszcze raz, np. po powtórzeniu kwestii wolniej */ponow(){const f=sluchacz,r=wRozmowie,l=lista;return f?()=>sluchaj(f,r,l):null},napiszS,samMik,slyszy,glosem:()=>slyszy()&&!P.reka,ucho,
+  const mikrofon=rozmowa=>{const b=el('button','slysze',P.reka?'Toca un tema o escribe':!slyszy()?PISZ:rozmowa&&samMik()?'🎤 Dilo en voz alta':NA_ZNAK());b.type='button';b.setAttribute('role','status');b.onclick=()=>{if(P.reka){P.reka=0;zapisz()}if(!slyszy())return;Lektor().trwa()&&Lektor().pomin();cisza=0;wylaczMik();wlaczMik()};return b};
+  return{sluchaj,przestan,mikrofon,/* to samo słuchanie jeszcze raz, np. po powtórzeniu kwestii wolniej */ponow(){const f=sluchacz,r=wRozmowie,l=lista;return f?()=>sluchaj(f,r,l):null},napiszS,samMik,slyszy,glosem:()=>slyszy()&&!P.reka&&!niema,ucho,
     /* przycisk T na klawiaturze: mówi się, dopóki jest wciśnięty */
     naT(){if(!sluchacz||samRusza())return false;cisza=0;wylaczMik();wlaczMik();return true},puscT(){if(!rozp||samRusza())return;if(rozp==='ucho')ucho.pusc();else try{rozp.stop()}catch{}},
     /* w telefonie model ściąga się w tle, zanim będzie potrzebny; przy oszczędzaniu danych dopiero przy pierwszej rozmowie */

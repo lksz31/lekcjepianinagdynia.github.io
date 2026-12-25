@@ -58,7 +58,7 @@ const PRZEMALUJ=`varying vec2 vUv;uniform sampler2D uO;uniform vec3 uTlo;uniform
  void main(){vec4 A=plama(vUv,26.,.0),B=plama(vUv,54.,11.);vec3 ost=z(vUv),c=mix(z(A.xy),z(B.xy),.62);c*=.92+.16*A.z;c=mix(c,ost,.40);float l=dot(c,vec3(.3,.59,.11));c=mix(c,l*vec3(1.16,.93,.66)+vec3(.012,.006,0.),uSt*.66);
  vec2 e=min(vUv,1.-vUv)*vec2(uWsk,1.);float br=smoothstep(.0,.035,min(e.x,e.y)+(A.z-.5)*.03);vec3 pl=vec3(.80,.72,.55)*(.94+.08*h1(floor(vUv*vec2(200.*uWsk,200.))));float juz=smoothstep(A.z*.8+(1.-vUv.y)*.35,A.z*.8+(1.-vUv.y)*.35+.05,uT*1.25);gl_FragColor=vec4(mix(pl,c,br*juz),1.);}`;
 
-export function stworzDrzewo({ja,P,S:stan,nr,npc,wn,obecni,DZ,poznaj,doSiebie,zapisz,mow,rzuca,lubGo,wCioci,oglos,slonceU,slonceK}){
+export function stworzDrzewo({przestan,ja,P,S:stan,nr,npc,wn,obecni,DZ,poznaj,doSiebie,zapisz,mow,rzuca,lubGo,wCioci,oglos,slonceU,slonceK}){
   let atlas=null,T1=null,sc=null,km=null,kw=null,mk=null,kol=[],gotowe=false,robi=false,anim=null,zegar=0;const mam={};
   const szukaj=(u,sc)=>wCioci(SCI[sc]-.04,u),blisko=()=>Math.hypot(W.CIOCIA.x-ja.x,W.CIOCIA.z-ja.z);
   function warsztat(){if(sc)return;atlas=new THREE.WebGLRenderTarget(AW,AH,{depthBuffer:false,generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter,colorSpace:THREE.SRGBColorSpace,anisotropy:4});T1=new THREE.WebGLRenderTarget(PX*4,PY*2,{colorSpace:THREE.SRGBColorSpace});
@@ -85,7 +85,11 @@ export function stworzDrzewo({ja,P,S:stan,nr,npc,wn,obecni,DZ,poznaj,doSiebie,za
   function powies(){if(!rosa())return doSiebie(['Un marco vacío. ¿Para quién será?','Pusta ramka. Dla kogo?']);if(P.marco){const w=obecni().length>1;return mow('rosa',...(w?RAMKA.kogos:RAMKA.pelna))}
     mow('rosa',...RAMKA.pusta,[{es:'¿Para mí?',pl:'Dla mnie?',f:()=>{P.marco=1;zapisz();oglos();DZ.ptaszek?.();mam[nr()]=klucz(nr());warsztat();gosc_(nr(),1);setTimeout(()=>rosa()&&rzuca('rosa',...RAMKA.pelna),4200);poznaj('el marco','ramka',null,true)}},{es:'Hoy no, gracias.',pl:'Dziś nie, dziękuję.',f:()=>{}}])}
   const tas=l=>{l=[...l];for(let i=l.length;i>1;){const j=Math.random()*i--|0;[l[i],l[j]]=[l[j],l[i]]}return l};
-  function zagadka(n,wst){const q=ZAGADKI.l[n];if(!q)return koniec(wst);mow('rosa',...(wst||q.q),tas(q.o.map(([es,pl],i)=>({es,pl,f:()=>{if(i===q.ok){DZ.slowo?.();poznaj(...q.w,null,true);lubGo('rosa',.2);mow('rosa',...q.tak,[{pl:'Dalej',f:()=>zagadka(n+1)}])}else{DZ.nie?.();zagadka(n,q.nie)}}}))))}
+  /* zagadka bez odpowiedzi do wyboru: trzeba samemu nazwać pokrewieństwo; każde inne słowo z rodziny to pomyłka, a nie „nie rozumiem” */
+  const KREWNI=/\b(madre|padre|t[ií][ao]|prim[ao]|herman[ao]|abuel[ao]|hij[ao]|niet[ao]|sobrin[ao]|suegr[ao]|nuera|yerno|cuñad[ao]|mujer|esposa|marido|amig[ao]|vecin[ao])s?\b/i;
+  function zagadka(n,wst){const q=ZAGADKI.l[n];if(!q)return koniec(wst);const zle=()=>{DZ.nie?.();zagadka(n,q.nie)},gole=q.o[q.ok][0].replace(/^su |\.$/gi,'');
+    mow('rosa',...(wst||q.q),tas(q.o.map(([es,pl],i)=>({es,pl,tem:[es.replace(/^Su |\.$/g,'').replace(/^/,'la '),pl.replace(/^(Jej|Jego|Ich) |\.$/g,''),''],f:()=>{if(i===q.ok){DZ.slowo?.();poznaj(...q.w,null,true);lubGo('rosa',.2);mow('rosa',...q.tak,[{pl:'Dalej',f:()=>zagadka(n+1)}])}else zle()}}))),
+      {quiz:1,podp:[['la familia','rodzina']],probuj:(t,k)=>{if(!k)return false;const s=t.map(x=>(x.match(new RegExp(KREWNI,'gi'))||[]).at(-1)).find(Boolean);if(!s)return false;const goly=z=>z.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');if(goly(s)===goly(gole))return false;przestan?.();zle();return true}})}
   function koniec(){const K=ZAGADKI.koniec;mow('rosa',...K.q,tas(K.o.map(([o,r,l])=>({es:o[0],pl:o[1],f:()=>{lubGo('rosa',l);P.rodzZ=stan().dz||1;poznaj(...K.w,null,true);zapisz();mow('rosa',...r,[{pl:'Dalej',f:()=>mow('rosa',...K.po)}])}}))))}
   return{
     oferty(daje,patrzy,of,izba){if(izba!=='rosa')return;const Y=YP(),na=(u,y,sc,a,b,f)=>{const [x,z]=szukaj(u,sc);const ile=patrzy(x,Y+y,z,3.4,.3,[b,b,a]);/* karteczka pod ramką, żeby nie zasłaniała twarzy */patrzy.p[1]-=b+.12;daje(ile,f)};

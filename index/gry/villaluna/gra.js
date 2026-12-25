@@ -14,7 +14,7 @@ import {stworzGoscine,dom as domKogo} from './goscina.js';import {stworzZapasy} 
 import {Pismo,tykPisma,kapnij} from './pismo.js';
 import {RZECZY,PLONY,NARZEDZIA,RYBY,BUDOWA,LUDZIE,ZACZEPKI,DARY,POZWOLENIE,OBIAD,wPore} from './dane.js';import {stworzZycie} from './zycie.js';import * as Dz from './dzialka.js';import {odswiezSiatke,trasa} from './chodzenie.js';import {GRACZE_L} from './litery-dane.js';
 import {stworzSiec,MAKS} from './siec.js';
-import {stworzRece,KOL as FUTRO} from './rece.js';
+import {stworzRece,KOL as FUTRO} from './rece.js';import {temat} from './tematy.js';import {stworzDymki} from './dymki.js';
 import {stworzLektora} from './lektor.js';
 import {stworzPytania} from './pytania.js';
 import {stworzKreator} from './kreator.js';
@@ -92,16 +92,18 @@ const Slownik=stworzSlownik(()=>[...X.cele.map(c=>[c.es,c.pl]),...CZASOWNIKI(),.
  {...IMIONA_HISTORII,...Object.fromEntries(Object.values(LUDZIE).flatMap(l=>l.i.split(' ').map(x=>[x.toLowerCase(),l]).filter(([x])=>!['la','el','tía'].includes(x))).map(([x,l])=>[x,[l.i,'imię: '+l.pl]]))});let podpAp=1e9;
 /* pierwsze dotknięcie słowa pokazuje tłumaczenie i pochodzenie, drugie odkłada je do trudnych słów w notesie */
 let slowoT='',slowoP={x:0,y:0},slowoG={x:innerWidth/2,y:innerHeight/2};
-function schowajSlowo(){$('slowo').hidden=true;slowoT=''}
+function schowajSlowo(){$('slowo').hidden=true;slowoT='';slowko.tem=null}
 function trudne(h,wl){P.trudne??={};if(wl===undefined)wl=!P.trudne[h.l];const bylo=!!P.trudne[h.l];if(wl)P.trudne[h.l]={pl:h.pl,n:S.dz};else delete P.trudne[h.l];zapisz();if(wl&&!bylo)DZ.slowo();return bylo}
 /* wyr: wyrażenie, do którego słowo należy [całość, po polsku, słowo po słowie] – najpierw znaczenie razem, pod nim samo słowo */
-function slowko(t,znow,wyr){if(wyr)slowko.w=[t,wyr];else if(znow&&slowko.w?.[0]===t)wyr=slowko.w[1];
+function slowko(t,znow,wyr){if(!znow&&slowko.tem&&slowko.tem.t!==t)slowko.tem=null;if(wyr)slowko.w=[t,wyr];else if(znow&&slowko.w?.[0]===t)wyr=slowko.w[1];
   const l=Slownik.znajdz(t),k=l.length?l[0].l:t.toLowerCase(),drugi=!$('slowo').hidden&&slowoT===k&&!znow;if(slowoT!==k||$('slowo').hidden)slowoP={...slowoG};slowoT=k;const juz=drugi&&l.length&&trudne(l[0],true),r=el('div','rzad'),d=[];if(wyr){const p=el('p','tlum',wyr[1]);p.lang='pl';d.push(esT(wyr[0]),p);if(wyr[2]){const q=el('p',wyr[3]?'':'origen',wyr[2]);q.lang=wyr[3]?'es':'pl';d.push(q)}if(goleSl(wyr[0])!==goleSl(l[0]?.l||t))d.push(el('h3','','Palabra por palabra:'));else l.length=0}
   if(!l.length&&!d.length)d.push(esT(t),el('p','','Esta palabra no está en el diccionario.'));
   l.slice(0,3).forEach((h,i)=>{const p=el('p','tlum',h.pl);p.lang='pl';if(i)d.push(el('h3','','También:'));d.push(esT(h.l),...(h.inf?[el('p','',h.inf)]:[]),p);if(h.o){const o=el('p','origen','Origen: '+h.o);o.lang='pl';d.push(o)}});
   const zd=P.zd?.[t]||P.zd?.[k];if(zd){const p=el('p','tlum',zd[1]);p.lang='pl';d.push(esT(zd[0]),p)}
   if(drugi&&l.length)d.push(el('p','',juz?'Ya está en tus palabras difíciles.':'¡Guardada en tus palabras difíciles!'));
   if('speechSynthesis' in window)r.append(gzik('Escuchar',()=>czytaj(l.length?l[0].l:t)));if(l.length)r.append(gzik(P.trudne?.[l[0].l]?'★ Quitar de difíciles':'☆ Palabra difícil',()=>{trudne(l[0]);slowko(t,1)},P.trudne?.[l[0].l]?'wazny':''));
+  /* słowo z dymka: ratunek dla kogoś, kto nie wie, jak zacząć, i dla tych, którzy wolą nie mówić */
+  const tm=slowko.tem;if(tm&&tm.b.isConnected){const jak=gzik('¿Cómo lo digo?',()=>{jak.replaceWith(esT(tm.b.dataset.es))});if(tm.b.dataset.es!==tm.t)d.push(jak);if(!tm.b.dataset.sam)r.prepend(gzik('Hablar de esto',()=>tm.b.click(),'wazny'))}
   $('slowo').replaceChildren(...d,r);$('slowo').hidden=false}
 
 const goleSl=t=>t.toLowerCase().replace(/^(el|la|los|las) /,'');
@@ -120,9 +122,9 @@ const Mowa=window.stworzMowe({$,el,losuj,tasuj,stan:()=>null,ja:()=>0});
 /* rozpoznawanie mowy lubi zapisywać liczby cyframi */
 const CYFRY='cero uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciseis diecisiete dieciocho diecinueve veinte'.split(' ');
 const slowaZ=t=>t.toLowerCase().replace(/\b\d{1,2}\b/g,n=>CYFRY[+n]||n).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9ñ ]+/g,' ').trim().split(/\s+/).filter(Boolean);
-const Lektor=stworzLektora(P),Sluch=stworzSluch({P,dotyk,zapisz:()=>zapisz(),Glos:()=>Glos,Lektor:()=>Lektor,el}),{sluchaj,przestan,mikrofon,napiszS,samMik}=Sluch;
+const Lektor=stworzLektora(P),Sluch=stworzSluch({P,dotyk,zapisz:()=>zapisz(),Glos:()=>Glos,Lektor:()=>Lektor,el,brak(){const f=$('mowa').hidden?null:$('mowa').querySelector('form');if(f)f.hidden=false}}),{sluchaj,przestan,mikrofon,napiszS,samMik}=Sluch;
 /* odpowiedzi widoczne na kartce, żeby słuch wiedział, czego się spodziewać */
-const doWyboru=e=>()=>[...e.querySelectorAll('[data-es]')].filter(b=>!b.disabled).map(b=>b.dataset.es);
+const doWyboru=e=>()=>[...e.querySelectorAll('[data-es]')].filter(b=>!b.disabled&&!b.dataset.od).flatMap(b=>b.dataset.tem?[b.dataset.es,b.dataset.tem]:[b.dataset.es]);
 /* która z kartkowych odpowiedzi została wypowiedziana */
 /* wspólny ciąg słów w tej samej kolejności: odróżnia „fue él” od „no fue él” i „A przed B” od „B przed A” */
 const wKolejnosci=(a,b)=>{let p=new Array(b.length+1).fill(0);for(const x of a){const n=[0];for(let j=0;j<b.length;j++)n.push(x===b[j]?p[j]+1:Math.max(p[j+1],n[j]));p=n}return p[b.length]/Math.max(a.length,b.length,1)};
@@ -131,7 +133,10 @@ function ocenOdp(t,odp){return odp.map((es,i)=>{const w0=slowaZ(es),wg=w0.map(a=
 /* „sí”, „no”, „vale” wystarczą, gdy tylko jedna odpowiedź tak się zaczyna, a przy jednej odpowiedzi dowolna zgoda */
 const ZGODA=/^(si|vale|claro|bueno|bien|muy bien|de acuerdo|sigue|continua|gracias|perfecto|entiendo|ah|aja|y que mas|y luego)( si| claro| gracias| por favor| eso| senor| senora)?$/;
 function krotko(t,b){for(const x of t){const s=slowaZ(x).join(' ');if(/^(si|no|vale)( (si|no|claro|gracias|eso|senor|senora))?$/.test(s)){const p=s.split(' ')[0],l=b.filter(q=>slowaZ(q.dataset.es)[0]===p);if(l.length===1)return l[0]}if(b.length===1&&ZGODA.test(s))return b[0]}return null}
-function wybrane(t,koniec,el0){const b=[...el0.querySelectorAll('[data-es]')].filter(b=>!b.disabled),kr=koniec&&krotko(t,b);if(kr){delete kr.dataset.zakr;kr.dataset.glos=1;kr.click();return true}const [n,d]=ocenOdp(t,b.map(x=>x.dataset.es));if(!n||!(n.q>=.99||koniec&&n.q>=.6))return false;
+/* mówi się o temacie z dymka: krótkie zdanie, w którym pada jego słowo albo słowo pokrewne */
+const PYT_ES=new Set('que quien quienes cual cuales como cuando cuanto donde porque hay es son esta estan ese esa eso este quiero puedo puedes hablar hablame dime sobre cuentame algo tu tus mi mis'.split(' '));
+const mowaO=(t,b)=>{const w=slowaZ(b.dataset.tem),kl=slowaZ(b.dataset.tem+' '+(b.dataset.kl||'')).filter(x=>!DROBNE_ES.has(x)||w.length<3&&w.includes(x));return t.some(x=>{const s=slowaZ(x),tr=s.filter(a=>!DROBNE_ES.has(a)&&!PYT_ES.has(a));if(slowaZ(b.dataset.tem).join(' ')===s.join(' '))return true;return tr.length<=3&&s.some(a=>kl.some(k=>k.length>1&&bliskie(a,k)&&(!PYT_ES.has(k)||s.length<3)))})};
+function wybrane(t,koniec,el0,pewne=null){const b=[...el0.querySelectorAll('[data-es]')].filter(b=>!b.disabled),kr=koniec&&krotko(t,b);if(kr){delete kr.dataset.zakr;kr.dataset.glos=1;kr.click();return true}const [n,d]=ocenOdp(t,b.map(x=>x.dataset.es));if(!n||!(n.q>=.99||koniec&&n.q>=.6)){if(!koniec)return false;const l=b.filter(x=>x.dataset.tem&&!x.dataset.od),do1=l.filter(x=>slowaZ(x.dataset.tem).join(' ')===slowaZ(t[0]).join(' ')),m=do1.length?do1:l.filter(x=>mowaO(t,x));if(m.length!==1||m[0].dataset.wazne&&!do1.length||!do1.length&&pewne?.(t[0]))return false;m[0].dataset.glos=1;m[0].click();return true}
   // druga odpowiedź jest prawie tak samo dobra: poczekaj do końca zdania, a przy prawdziwym remisie nie zgaduj
   if(d&&d.q>=.6&&!koniec)return false;if(d&&d.q===n.q&&n.r-d.r<.02)return false;delete b[n.i].dataset.zakr;b[n.i].dataset.glos=1;b[n.i].click();return true}
 /* powiedz albo napisz słowo */
@@ -150,27 +155,47 @@ function zapytaj({es,pl,tytul,bez,obraz,tez=[]},gotowe){
 const kilka=(l,tytul,f)=>{const [a,...r]=l;zapytaj({es:a[0],pl:a[1],tytul:tytul+(r.length?` (quedan ${r.length})`:'')},()=>r.length?kilka(r,tytul,f):f())};
 /* rozmowa: na ekranie jest tylko hiszpański. Dotknięte słowo pokazuje tłumaczenie i pochodzenie, całe zdanie tłumaczy
    dopiero «¿Qué significa?». Odpowiedź mówi się na głos albo przyciskiem «Decir», bo same słowa służą do sprawdzania. */
-/* odpowiedzi w questach mają trzy stopnie: całe zdanie, sam początek albo jedno słowo (P.zdania: 0, 1, 2) */
-const zaczete=(e,poz)=>{const w=e.split(' ');return poz<2?w.slice(0,Math.max(1,Math.ceil(w.length/3))).join(' ').replace(/[.,!?]+$/,'')+' …':'… '+w.map(x=>x.replace(/[^\p{L}]/gu,'')).sort((a,b)=>b.length-a.length)[0]+' …'};
-function mow(kto,es,pl,odp,o={}){[es,pl]=wPore(es,pl,S.h);odp=odp?.map(x=>x?.es?(([a,b])=>({...x,es:a,pl:b}))(wPore(x.es,x.pl,S.h)):x);
-  const ul=el('ul','odp'),poz=P.zdania|0;(odp||[{pl:'Dalej',f:()=>{}}]).forEach(o=>{const b=gzik('Decir',null,'decir',o.es||OES[o.pl]||'Vale.'),e=b.dataset.es,t=esT(e),li=el('li');b.dataset.pl=o.pl||'';b.setAttribute('aria-label',e);if(o.hist&&poz){b.dataset.zakr=1;t.textContent=zaczete(e,poz)}b.onclick=()=>{if(b.dataset.zakr){delete b.dataset.zakr;t.textContent=e;return}if(ul.dataset.juz)return;ul.dataset.juz=1;przestan();schowajSlowo();Lektor.stop();DZ.wez();$('mowa').hidden=true;o.f&&o.f()};li.append(t,b);ul.append(li)});
-  const r=el('div','rzad');r.append(mikrofon(true));panel(kto,es,pl,o.wolna?[ul,wolnePytanie(o.wolna),r]:[ul,r],o,r);if(!dotyk)Lektor.potem(()=>{if(ul.isConnected&&!$('mowa').hidden)ul.querySelector('button')?.focus({preventScroll:true})});sluchaj((t,k)=>wybrane(t,k,$('mowa'))||!!k&&t[0].trim().length>1&&inaczej(kto,t,odp,o),true,doWyboru(ul));
+/* Nie ma gotowych odpowiedzi do wyboru: zdania zna tylko gra, żeby je rozpoznać w tym, co ktoś mówi. Przy głowie rozmówcy
+   wiszą dymki z tematami (tematy.js). Pole odpowiedzi: es, pl, f; tem: [temat, znaczenie, inne słowa]; wazne: przed taką
+   decyzją mieszkaniec dopytuje; sam: dymek jest tylko podpowiedzią, bez wyboru ręką. o.podp: dodatkowe słowa do pomocy,
+   o.probuj(teksty, koniec): własne rozpoznanie, zanim zacznie się zwykłe; o.quiz: odpowiedzi nie widać nawet jako tematu */
+const reka=()=>!Sluch.glosem();let ostMoje=null;
+function mow(kto,es,pl,odp,o={}){[es,pl]=wPore(es,pl,S.h);odp=odp?.map(x=>x?.es?(([a,b])=>({...x,es0:x.es0||x.es,es:a,pl:b}))(wPore(x.es,x.pl,S.h)):x);
+  const l=odp?.length?odp:[{pl:'Dalej',f:()=>{}}],jedna=l.length===1&&!l[0].tem,ul=el('ul','odp sr'),byly=new Set();
+  const dodaj=(e,t,tpl,kl,pl,f)=>{const b=gzik(t,f,'temat',e),li=el('li');b.dataset.tem=t;b.dataset.tpl=tpl||'';b.dataset.kl=kl||'';b.dataset.pl=pl||'';b.lang='es';li.append(b);ul.append(li);return b};
+  l.forEach(x=>{const e=x.es||OES[x.pl]||'Vale.',T=Array.isArray(x.tem)?{t:x.tem[0],pl:x.tem[1],kl:x.tem[2]}:temat(x.es0||x.es||e),nic=!T.t||o.quiz&&!reka();let t=T.t||e;/* dwa takie same dymki: drugi bierze najważniejsze słowo swojego zdania */if(!nic&&byly.has(t))t=slowaGl(e,byly)||t;byly.add(t);
+    const b=dodaj(e,t,T.pl,T.kl,x.pl,()=>{if(ul.dataset.juz)return;ul.dataset.juz=1;przestan();schowajSlowo();Lektor.stop();DZ.wez();$('mowa').hidden=true;ostMoje=x.es&&!x.nieMow?{es:e,t:performance.now()}:null;x.f&&x.f();ostMoje=null});if(nic)b.hidden=true;if(!T.t)b.dataset.od=1;if(x.wazne)b.dataset.wazne=1;if(/^(adiós|otra cosa|ahora no|más tarde|pensar)$/.test(t))b.dataset.maly=1});
+  for(const [t,tpl] of o.podp||[]){const b=dodaj(t,t,tpl,'','',()=>{slowoG={x:innerWidth/2,y:innerHeight*.45};slowko(t,0,[t,tpl])});b.dataset.sam=1;delete b.dataset.es}
+  const r=el('div','rzad'),slysz=(t,k)=>!!o.probuj?.(t,k)||wybrane(t,k,ul,o.wolna?z=>{const p=Pytania.pewne(o.wolna,z);return p.gl&&!p.temat&&/[¿?]/.test(z)}:null)||!!k&&t[0].trim().length>1&&inaczej(kto,t,odp,o);
+  const pisz=pisanie(t=>{if(!slysz([t],true)){DZ.nie();napiszS(`«${t}»?`)}},LUDZIE[kto]?.i);
+  if(jedna){const d=gzik('›',()=>ul.querySelector('button').click(),'dalej','');delete d.dataset.es;d.setAttribute('aria-label','Sigue');r.append(d)}
+  r.append(mikrofon(true));if(!jedna||o.wolna){if(!Sluch.glosem())pisz.hidden=false;else{const pi=gzik('✎',()=>{pisz.hidden=!pisz.hidden;if(!pisz.hidden)pisz.querySelector('input').focus({preventScroll:true})},'','');delete pi.dataset.es;pi.setAttribute('aria-label','Escribir');r.append(pi)}}
+  if(!o.przed&&ostMoje&&performance.now()-ostMoje.t<900){o={...o,przed:el('p','moje',ostMoje.es)};o.przed.lang='es'}ostMoje=null;
+  if(jedna)ul.dataset.jedna=1;panel(kto,es,pl,[ul,...(jedna&&!o.wolna?[]:[pisz]),r],{...o,ukryj:[ul,r]},r);dymki.ustaw(jedna?null:ul);
+  if(!dotyk)Lektor.potem(()=>{if(ul.isConnected&&!$('mowa').hidden){if(jedna)r.querySelector('.dalej')?.focus({preventScroll:true});else if(!pisz.hidden)pisz.querySelector('input').focus({preventScroll:true})}});
+  sluchaj(slysz,true,()=>[...(o.slowa||[]),...doWyboru(ul)()]);
 }
+/* najdłuższe ważne słowo zdania, którego jeszcze nie ma w dymkach */
+const slowaGl=(e,byly)=>e.replace(/[^\p{L} ]+/gu,'').split(/\s+/).filter(x=>x.length>3&&!byly.has(x.toLowerCase())).sort((a,b)=>b.length-a.length)[0]?.toLowerCase();
+/* pole do pisania: od razu tam, gdzie nie ma mikrofonu, a poza tym pod ołówkiem */
+function pisanie(f,im){const e=el('form'),i=el('input');e.hidden=true;i.lang='es';i.autocomplete='off';i.autocapitalize='off';i.spellcheck=false;i.maxLength=120;i.setAttribute('aria-label','Escribe en español');i.placeholder=im?`Escribe a ${im}`:'Escribe aquí';const b=gzik('Decir',()=>{},'','');delete b.dataset.es;b.type='submit';e.append(i,b);e.onsubmit=q=>{q.preventDefault();const t=i.value.trim();if(t){i.value='';f(t)}};return e}
 /* wypowiedź, która nie jest żadną z odpowiedzi: mieszkaniec dopytuje, odpowiada na pytanie obok tematu albo mówi, że nie rozumie.
    Odpowiedzi, które były na kartce, czekają dalej. baza: rozmowa, do której się wraca po dopytaniu */
-function inaczej(kto,t,odp,o){const B=o.baza||{kto,odp,o},l=(B.odp||[]).filter(x=>x?.es&&x.f),wroc=(es,x={})=>mow(B.kto,es,'',B.odp,{...B.o,cicho:0,...x,baza:undefined}),wybierz1=x=>{G1(x);x.f()},G1=x=>{if(!x.hist)naGlos(null,x.es,x.pl||'')};
+function inaczej(kto,t,odp,o){const B=o.baza||{kto,odp,o},l=(B.odp||[]).filter(x=>x?.es&&x.f),wroc=(es,x={})=>mow(B.kto,es,'',B.odp,{...B.o,cicho:0,...x,baza:undefined}),wybierz1=x=>{G1(x);ostMoje=x.nieMow?null:{es:x.es,t:performance.now()};x.f();ostMoje=null},G1=x=>{if(!x.hist)naGlos(null,x.es,x.pl||'')};
   if(o.baza){const [n,d]=ocenOdp(t,l.map(x=>x.es));if(n&&n.q>=.6&&!(d&&d.q===n.q&&n.r-d.r<.02)){przestan();wybierz1(l[n.i]);return true}}
-  const kogo=B.o.wolna||(LUDZIE[B.kto]?B.kto:null);if(!kogo)return false;const [n,d]=ocenOdp(t,l.map(x=>x.es)),r=Rozum.rozum(t[0],x=>Pytania.pewne(kogo,x));
+  const kogo=B.o.wolna||(LUDZIE[B.kto]?B.kto:null),[n,d]=ocenOdp(t,l.map(x=>x.es));/* sami ze sobą: nikt nie dopyta, więc wystarczy zbliżone zdanie */if(!kogo){if(n&&n.q>=.4&&!(d&&n.q-d.q<.05)){przestan();$('mowa').hidden=true;wybierz1(l[n.i]);return true}return false}const r=Rozum.rozum(t[0],x=>Pytania.pewne(kogo,x));
   /* prawie jedna z odpowiedzi: brzmi podobnie albo wszystkie ważne słowa są właśnie z niej */
   const moje=slowaZ(r.zd||t[0]).filter(a=>!DROBNE_ES.has(a)),tam=n?slowaZ(l[n.i].es):[],same=moje.length>0&&moje.every(a=>tam.some(b=>bliskie(a,b)));
   if(n&&(!d||n.q-d.q>.08)&&(n.q>=.36&&r.typ!=='odp'||same&&n.q>=.14)){przestan();dopytaj(kogo,l[n.i].es,()=>wybierz1(l[n.i]),()=>wroc('¿Entonces?'),B);return true}
+  /* padło słowo z dymka, ale sprawa jest ważna albo pasuje kilka tematów naraz */
+  const tm=l.filter(x=>{const q=Array.isArray(x.tem)?{t:x.tem[0],kl:x.tem[2]}:temat(x.es0||x.es);return q.t&&mowaO(t,{dataset:{tem:q.t,kl:q.kl||''}})});if(tm.length&&tm.length<4&&!B.o.quiz&&!(B.o.wolna&&Pytania.pewne(kogo,t[0]).gl)){const x=l[ocenOdp(t,l.map(x=>x.es)).find(q=>tm.includes(l[q.i])).i];przestan();dopytaj(kogo,x.es,()=>wybierz1(x),()=>wroc('¿Entonces?'),B);return true}
   if(B.o.wolna){swobodnie(B.o.wolna,t[0],{baza:B});return true}
   przestan();if(r.typ==='pyta'){dopytaj(kogo,r.zd,()=>{const a=Pytania.odpowiedz(kogo,r.zd);lubGo(kogo,a.lub);wroc(a.es)},()=>wroc('¿Entonces?'),B);return true}
   if(r.typ==='odp'&&Pytania.pewne(kogo,r.zd).gl){const a=Pytania.odpowiedz(kogo,r.zd);lubGo(kogo,a.lub);wroc(poprawka(kogo,r)+a.es,{przed:mojeZdanie(t[0],r),wolno:a.wolno});return true}
   wroc(Pytania.nieRozumiem(kogo,t[0],r.obcy),{przed:mojeZdanie(t[0])});return true}
 /* «¿Quieres decir…?»: sens jest prawdopodobny, ale nie pewny */
 const bezZn=z=>{z=z.replace(/^[¿¡]+|[?!.…]+$/g,'');return /^(Paco|Inés|Luis|Pedro|Marina|Luz|Lola|María|Rosa|Zorro|Duende)\b/.test(z)?z:z[0].toLowerCase()+z.slice(1)};
-function dopytaj(kto,zd,tak,nie,baza){mow(kto,`¿Quieres decir «${bezZn(zd)}»?`,'',[{es:'Sí, eso.',pl:'Tak, właśnie to.',f:tak},{es:'No, otra cosa.',pl:'Nie, coś innego.',f:nie}],{baza})}
+function dopytaj(kto,zd,tak,nie,baza){mow(kto,`¿Quieres decir «${bezZn(zd)}»?`,'',[{es:'Sí, eso.',pl:'Tak, właśnie to.',nieMow:1,f:tak},{es:'No, otra cosa.',pl:'Nie, coś innego.',nieMow:1,f:nie}],{baza})}
 /* mieszkaniec powtarza zdanie poprawnie, zanim odpowie; o samych akcentach i znakach nie mówi */
 const JAK=['Se dice:','Casi. Se dice:','Mejor así:','Ah, quieres decir:'];let jakN=0;
 const poprawka=(id,r)=>r.popr?`${JAK[(id.length+jakN++)%JAK.length]} «${r.popr}» `:'';
@@ -180,8 +205,7 @@ function mojeZdanie(t,r){const p=el('p','moje');p.lang='es';if(r?.popr&&r.slowa)
 const lubGo=(id,n)=>{if(n)(P.lub??={})[id]=kl((P.lub[id]||0)+n,-10,10)};
 const Rozum=stworzRozumienie({Slownik,LUDZIE});
 const Pytania=stworzPytania({Slownik,LUDZIE,get npc(){return npc},ja,cele:()=>X.cele,h:()=>S.h,lubi:id=>P.lub?.[id]||0,naHiszp:s=>Slownik.naHiszp(s),drzwi:id=>W.DRZWI[id]});
-function wolnePytanie(id){const f=el('form'),i=el('input');i.lang='es';i.autocomplete='off';i.autocapitalize='off';i.spellcheck=false;i.maxLength=120;i.setAttribute('aria-label','Tu pregunta en español');i.placeholder=Sluch.glosem()?'Di o escribe lo que quieras':'Escribe lo que quieras';const b=gzik('Decir',()=>{});b.type='submit';f.append(i,b);f.onsubmit=e=>{e.preventDefault();if(i.value.trim())swobodnie(id,i.value.trim())};return f}
-async function swobodnie(id,t,x={}){przestan();t=t.trim();if(!t)return;t=t[0].toUpperCase()+t.slice(1);const pyt=[{es:'Quiero hablar de otra cosa.',pl:'Chcę porozmawiać o czymś innym.',f:()=>zagadaj(id)},{es:'Hasta luego.',pl:'Do zobaczenia.',f:()=>{}}];
+async function swobodnie(id,t,x={}){przestan();t=t.trim();if(!t)return;t=t[0].toUpperCase()+t.slice(1);const pyt=oCzym(id);
   const r=x.pewne?{typ:'odp',zd:t}:Rozum.rozum(t,z=>Pytania.pewne(id,z)),powiedz1=(es,q={})=>{naGlos(id,es,'');mow(id,es,'',pyt,{wolna:id,przed:mojeZdanie(t,r),...q})};naGlos(null,r.popr||r.zd||t,'');
   if(r.typ==='pyta')return dopytaj(id,r.zd,()=>swobodnie(id,r.zd,{pewne:1}),()=>mow(id,'Dímelo con otras palabras.','',pyt,{wolna:id}),{kto:id,odp:pyt,o:{wolna:id}});
   // zdania z błędami są zrozumiałe: najpierw poprawna wersja, potem odpowiedź
@@ -197,7 +221,7 @@ function panel(kto,es,pl,dzieci,o={},r=dzieci.at(-1)){
   if(pl){const co=gzik('¿Qué significa?',()=>{p.hidden=false;co.remove()}),wo=gzik('Más despacio, por favor.',()=>{przestan();if(!Lektor.mow(g,kto||'nikt',{slowo:czytane,wolniej:1}))e.textContent=g.replace(/([.,:;?!…])\s+/g,'$1  ·  ');const f=wo.f0;if(f)f()});wo.f0=null;setTimeout(()=>{wo.f0=Sluch.ponow()},0);r.append(wo,co)}
   const od=el('div','odpowiedzi');od.append(k,...dzieci);$('mowa').replaceChildren(od);$('mowa').hidden=false;ja.patrzNa=npc[kto]||null;ja.rozmowca=kto;if(npc[kto])npc[kto].mowi=2;if(o.patrz)ja.patrzNa=o.patrz;
   // najpierw głos, a kiedy wybrzmi, pojawiają się odpowiedzi
-  if(o.cicho)return Lektor.stop();e.dataset.czyta=1;if(Lektor.moze())for(const x of dzieci)x.hidden=true;Lektor.mow(g,kto||'nikt',{wolniej:o.wolno,slowo(a,b){czytane(a,b);if(npc[kto]&&a>=0)npc[kto].mowi=.6},koniec(){for(const x of dzieci)x.hidden=false}});
+  if(o.cicho)return Lektor.stop();e.dataset.czyta=1;const po=o.ukryj||dzieci;if(Lektor.moze())for(const x of po)x.hidden=true;Lektor.mow(g,kto||'nikt',{wolniej:o.wolno,slowo(a,b){czytane(a,b);if(npc[kto]&&a>=0)npc[kto].mowi=.6},koniec(){for(const x of po)x.hidden=false}});
 }
 const czytane=(a,b)=>{karty.odp.czytane(a,b)};
 /* zdanie do przeczytania; polskie znaczenie czeka, aż ktoś o nie poprosi */
@@ -502,9 +526,9 @@ async function podpiszMiejsce(){const w=wizytowka(nr),im=P.imie||'Visita',Z=OBIA
   mow('rosa',...Z.tu,[{es:'Vale. Lo escribo yo.',pl:'Dobrze. Ja napiszę.',f:async()=>{zerknij(oczy,60,.52);await czekaj(.4);DZ.ptaszek?.();await new Promise(r=>w.p.pisz(im,{kol:'#a43a22',reka:1,czas:1+im.length*.2},r));await czekaj(2.6);
     ja.scenka=0;ja.zerka=null;seria('rosa',[Z.letra,...Z.dar],()=>{P.intro=1;if(!P.narz.includes('camara'))P.narz.push('camara');zapisz();podpAp=czas.value+20;kartka(`${WEZ()} y elige la cámara. Mira la mesa y haz una foto.`,null,12000,1)})}}])}
 function obiad(){if(ja.scenka)return;const raz=obecni().length>1;seria('rosa',[...(raz?OBIAD.razem:OBIAD.solo),OBIAD.talerz],()=>{const o=tasuj(OBIAD.odp.map(x=>({es:x[0][0],pl:x[0][1],f:()=>seria('rosa',[...(x[1]===2?[OBIAD.plato]:x[1]?[]:[OBIAD.nie]),OBIAD.sitio],podpiszMiejsce)})));mow('rosa',raz?'¿Tenéis hambre?':'¿Tienes hambre?',raz?'Jesteście głodni?':'Masz apetyt?',o)})}
-function zagadaj(id){
-  const l=LUDZIE[id],q=npc[id],o=[],i=HASLA.findIndex(s=>s.kto===id),f=S.fab,dz=(DARY[id]||[]).find(d=>!P.narz.includes(d[0]));q.k0=Math.atan2(ja.x-q.x,ja.z-q.z);
-  if(id==='rosa'&&P.intro===0)return obiad();if(P.intro>1&&questy.plotka(id))return;o.push(...questy.opcje(id));
+/* tematy, na które można teraz porozmawiać z tą osobą */
+function oCzym(id){
+  const l=LUDZIE[id],q=npc[id],o=[],i=HASLA.findIndex(s=>s.kto===id),f=S.fab,dz=(DARY[id]||[]).find(d=>!P.narz.includes(d[0]));o.push(...questy.opcje(id));
   if(i>=0&&!f.gotowe.includes(i))o.push({es:'¿Cómo se llama este sitio?',pl:'Jak się nazywa to miejsce?',f:()=>opisz(i)});
   else if(i>=0)o.push({es:'¿Qué recuerdas de aquella noche?',pl:'Co pamiętasz z tamtej nocy?',f:()=>mow(id,HASLA[i].wsp[0],HASLA[i].wsp[1],[{pl:'Zapisuję to w notesie',f:()=>{}}])});
   if(id==='luz'&&f.gotowe.length>=5&&f.rozm<F.rozmowa.length){const r=F.rozmowa[f.rozm],pa=para(),mo=pa.length<2?[0,1]:[pa.indexOf(nr)].filter(x=>x>=0);o.push({es:'Queremos hablar contigo.',pl:'Chcemy porozmawiać o tamtej nocy.',f:()=>mow('luz',r.q[0],r.q[1],mo.flatMap(a=>r.odp[a].map((t,n)=>({es:t[0],pl:t[1],f:()=>zrob('rozm',{o:a,n})}))).concat({pl:'Jeszcze się naradzimy',f:()=>{}}))})}
@@ -514,18 +538,21 @@ function zagadaj(id){
   if(id==='kram')o.push({es:'Quiero comprar y vender.',pl:'Chcę kupić i sprzedać.',f:targ});if(id==='pedro')o.push({es:'¿Puedo ver los muebles?',pl:'Mogę zobaczyć meble?',f:katalog});
   if(id==='luis'&&!S.domy[nr]?.dz)o.push(P.narz.includes('permiso')?{es:'¿Dónde puedo construir?',pl:'Gdzie mogę budować?',f:()=>mow('luis',...POZWOLENIE.gdzie)}:{es:'Quiero construir una casa.',pl:'Chcę zbudować dom.',f:prosPozwolenie});
   if(id==='ines'&&P.pocz)o.push({es:'Tengo fotos nuevas.',pl:`Mam nowe zdjęcia na pocztówki (${P.pocz}).`,f:()=>{const n=P.pocz;P.pocz=0;dostan({monety:n*3});mow('ines','¡Qué bonitas! Tres monedas por cada una.','Jakie ładne! Trzy monety za każdą.')}});
-  if(l.odp&&P.gadane[id]!==S.dz)for(const [a,b] of tasuj([...l.odp]))o.push({es:a[0],pl:a[1],f:()=>{P.gadane[id]=S.dz;zapisz();b?mow(id,b[0],b[1]):mow(id,F.nie[0],F.nie[1])}});
-  o.push({es:'Hasta luego.',pl:'Do zobaczenia.',f:()=>{}});const m=questy.potem(id)||l.mowi||['Mi jardín echa de menos una palabra.','Mojemu ogrodowi brakuje jednego słowa.'];mow(id,m[0],m[1],o,{wolna:id});
-}
+  /* pogawędka: każdy temat raz dziennie, a po odpowiedzi rozmowa trwa dalej */
+  const g=P.gadane[id]?.d===S.dz?P.gadane[id].l:[];if(l.odp)l.odp.forEach(([a,b],i)=>{if(!g.includes(i))o.push({es:a[0],pl:a[1],f:()=>{P.gadane[id]={d:S.dz,l:[...g,i]};zapisz();const n=b||F.nie;mow(id,n[0],n[1],oCzym(id),{wolna:id})}})});
+  o.push({es:'Hasta luego.',pl:'Do zobaczenia.',nieMow:1,f:()=>{}});return o}
+function zagadaj(id){const q=npc[id],l=LUDZIE[id];q.k0=Math.atan2(ja.x-q.x,ja.z-q.z);if(id==='rosa'&&P.intro===0)return obiad();if(P.intro>1&&questy.plotka(id))return;const m=questy.potem(id)||l.mowi||['Mi jardín echa de menos una palabra.','Mojemu ogrodowi brakuje jednego słowa.'];mow(id,m[0],m[1],oCzym(id),{wolna:id})}
 function prosPozwolenie(){const pozniej={es:'Más tarde.',pl:'Później.',f:()=>{}};mow('luis',...POZWOLENIE.cena,P.monety>=Dz.CENA?[{es:'Aquí tienes las monedas.',pl:'Proszę, oto monety.',f:()=>zapytaj({es:'el permiso',pl:'pozwolenie',tytul:'Un papel para construir'},()=>{if(P.monety<Dz.CENA||P.narz.includes('permiso'))return;P.monety-=Dz.CENA;P.narz=Object.keys(NARZEDZIA).filter(n=>P.narz.includes(n)||n==='permiso');DZ.moneta();wybierz('permiso');zapisz();mow('luis',...POZWOLENIE.daje)})},pozniej]:[{es:'¿Cómo gano doscientas monedas?',pl:'Jak zarobię dwieście monet?',f:()=>mow('luis',...POZWOLENIE.jak)},pozniej])}
 /* gospodarz opowiada o swoim miejscu i nie wymawia słowa; we dwoje każda osoba dostaje inną połowę opowieści */
 /* na szyldzie zostaje to, co ktoś powiedział: rzecz albo nazwa miejsca */
 const napis=i=>S.fab.nap?.[i]||HASLA[i].es;
 const slyszal=i=>{const s=HASLA[i],pa=para(),n=pa.indexOf(nr);return pa.length<2||n<0?s.opow:[s.opow[0],s.opow[1+(n+i)%2]]};
 function opisz(i){const s=HASLA[i],pa=para(),l=slyszal(i),dalej=k=>{const o=l[k];if(k<l.length-1)return mow(s.kto,o[0],o[1],[{pl:'Dalej',f:()=>dalej(k+1)}]);
-  mow(s.kto,o[0],o[1],[{pl:'Znam to słowo!',f:()=>powiedzSlowo(i)},pa.length<2?{es:'Tengo que pensarlo.',pl:'Muszę się zastanowić.',f:()=>{}}:{pl:'Opowiem to drugiej osobie',f:()=>{}}])};dalej(0)}
+  mow(s.kto,o[0],o[1],[{pl:'Znam to słowo!',f:()=>powiedzSlowo(i)},pa.length<2?{es:'Tengo que pensarlo.',pl:'Muszę się zastanowić.',f:()=>{}}:{pl:'Opowiem to drugiej osobie',f:()=>{}}],{probuj:trafSlowo(i),slowa:[s.es]})};dalej(0)}
+/* nazwę miejsca można po prostu powiedzieć w trakcie rozmowy o nim */
+const trafSlowo=i=>t=>{const s=HASLA[i],q=[[s.es,s.pl],...(s.tez||[])].find(q=>t.some(x=>slowaZ(x).length<6&&Mowa.pasuje(x,q[0],'es')));if(!q||(S.fab.mow[i]||[]).includes(nr)||S.fab.gotowe.includes(i))return false;przestan();$('mowa').hidden=true;poznaj(q[0],q[1],null,true);DZ.slowo();kartka(q[0]);zrob('slowo',{i,t:q[0]});return true};
 function powiedzSlowo(i){const s=HASLA[i];if((S.fab.mow[i]||[]).includes(nr))return kartka('Ya has dicho la palabra. Falta la otra persona.');zapytaj({es:s.es,pl:'…',tytul:'¿Qué decía este letrero?',bez:slyszal(i).map(o=>o[0]),tez:s.tez},t=>zrob('slowo',{i,t}))}
-function szyldCzyn(i){const s=HASLA[i],g=S.fab.gotowe.includes(i);if(g)return wizja(s.slad[0],s.slad[1],5000);mow(null,'La tabla está vacía. Quizás alguien de aquí sepa cómo se llamaba este sitio.','Deska jest pusta. Może ktoś stąd wie, jak nazywało się to miejsce.',[{pl:'Znam to słowo!',f:()=>powiedzSlowo(i)},{pl:'Odejdź od szyldu',f:()=>{}}])}
+function szyldCzyn(i){const s=HASLA[i],g=S.fab.gotowe.includes(i);if(g)return wizja(s.slad[0],s.slad[1],5000);mow(null,'La tabla está vacía. Quizás alguien de aquí sepa cómo se llamaba este sitio.','Deska jest pusta. Może ktoś stąd wie, jak nazywało się to miejsce.',[{pl:'Znam to słowo!',f:()=>powiedzSlowo(i)},{pl:'Odejdź od szyldu',f:()=>{}}],{probuj:trafSlowo(i),slowa:[s.es]})}
 function albaCzyn(){const f=S.fab;if(f.final)return finalKarta();if(f.wn<F.wnioski.length)return mow(null,'Una tabla vacía. Nadie sabe de quién es. La pintura de la esquina parece fresca.','');if(f.wybor[nr]!==undefined)return kartka('Ya has elegido. Falta la otra persona.');mow(null,'A\nEn la tabla vacía hay una sola letra. La pintura está mojada. Nadie mira.','',[{pl:'Zostaw literę',f:()=>zrob('wybor',{o:0})},{pl:'Zetrzyj ją rękawem',f:()=>zrob('wybor',{o:1})}])}
 function finalKarta(){const f=S.fab,k=F.finaly[f.final];if(!k)return;const d=el('div','papier');d.append(el('h1','',para().length<2?(f.final==='zetrzyj'?'La letra desaparece.':'La letra se queda.'):k.t));for(const p of [...(f.final==='roznie'?k.moje[f.wybor[nr]||0]:[]),...k.p])d.append(el('p','reka',p));d.append(el('p','','Fin del capítulo 1. Podéis quedaros en el pueblo todo el tiempo que queráis.'),gzik('Volver al pueblo',()=>$('arkusz').hidden=true,'wazny'));arkusz(d)}
 
@@ -549,12 +576,12 @@ const molino=stworzMlyn({ja,P,S:()=>S,DZ,poznaj,doSiebie,zapisz,zrob,dar,rzuca,r
 let hamT=0;const rodzina=stworzRodzine({npc,ja,DZ,czasGry:()=>({dz:S.dz,h:S.h}),zajety:id=>!$('mowa').hidden&&ja.rozmowca===id});
 /* drzwi młyna otwierają się same przed młynarzem, a gdy jest w środku, kamień miele cały czas */
 Mlyn.ktos=()=>{const q=npc.benito;return!!(q?.jest&&q.tr&&q.wew&&MLYN.wej.some(p=>Math.hypot(p.x-q.x,p.z-q.z)<1.35))};Mlyn.wSrodku=()=>{const q=npc.benito;return!!(q?.jest&&Math.hypot(q.x-MLYN.x,q.z-MLYN.z)<2.9)};
-const rodowod=stworzDrzewo({ja,P,S:()=>S,nr:()=>nr,npc,obecni,DZ,poznaj,doSiebie,zapisz,mow,rzuca,lubGo,wCioci,oglos:()=>ogloszWyg(),slonceU,slonceK});
-const kury=stworzKury({ja,P,S:()=>S,DZ,poznaj,doSiebie,kartka,zapisz,zrob,powiedz,dar,npc,rzuca,ludzie:uCzego,mow,lubGo,jask:()=>ja.jask}),ogrodki=stworzOgrodki({ja,P,S:()=>S,DZ,poznaj,zapisz,dostan});
+const rodowod=stworzDrzewo({przestan,ja,P,S:()=>S,nr:()=>nr,npc,obecni,DZ,poznaj,doSiebie,zapisz,mow,rzuca,lubGo,wCioci,oglos:()=>ogloszWyg(),slonceU,slonceK});
+const kury=stworzKury({przestan,ja,P,S:()=>S,DZ,poznaj,doSiebie,kartka,zapisz,zrob,powiedz,dar,npc,rzuca,ludzie:uCzego,mow,lubGo,jask:()=>ja.jask}),ogrodki=stworzOgrodki({ja,P,S:()=>S,DZ,poznaj,zapisz,dostan});
 const zapasy=stworzZapasy({npc,ja,P,nr:()=>nr,S:()=>S,osoby,mow,doSiebie,poznaj,kartka,zrob,powiedz,lubGo,zapisz,DZ,wewn,rzuca,dozw:id=>goscina.dozw(id)});
 const tablon=stworzTablon({nr:()=>nr,glos:es=>{if(!Lektor.trwa())Lektor.mow(es)},P,S:()=>S,ja,npc,LUDZIE,el,esT,gzik,arkusz,zapytaj,mow,rzuca,lubGo,dostan,zapisz,zrob,rozglos,gosc,DZ,$,pl:es=>PLSL[es],wolno:()=>gram&&!otwarte()&&!ja.lezy&&!ja.jask&&!ja.ap&&P.intro>1});
-const zdania=stworzZdania({P,S:()=>S,ja,npc,LUDZIE,zycie:()=>zycie,el,esT,gzik,arkusz,mikrofon,mow,rzuca,lubGo,dostan,poznaj,zapisz,zrob,rozglos,gosc,DZ,$,tasuj});
-const questy=stworzQuesty({ja,P,npc,osoby,LUDZIE,mow,panel,kartka,wizja,zapytaj,kilka,arkusz,el,gzik,esT,esB,tasuj,DZ,$,poznaj,dostan,zapisz,zamknij,otwarte,naGlos,zdanie,znaczenie,rozmowaGlosem:()=>Glos.wlaczony(),mikrofon:()=>mikrofon(true),napiszS,wybrane,slowaZ,wCioci,rzuca,imie,zrob,rozglos,powiedz,obecni,sluchaj:(f,l)=>sluchaj(f,true,l),S:()=>S,nr:()=>nr,
+const zdania=stworzZdania({przestan,P,S:()=>S,ja,npc,LUDZIE,zycie:()=>zycie,el,esT,gzik,arkusz,mikrofon,mow,rzuca,lubGo,dostan,poznaj,zapisz,zrob,rozglos,gosc,DZ,$,tasuj});
+const questy=stworzQuesty({przestan,ja,P,npc,osoby,LUDZIE,mow,panel,kartka,wizja,zapytaj,kilka,arkusz,el,gzik,esT,esB,tasuj,DZ,$,poznaj,dostan,zapisz,zamknij,otwarte,naGlos,zdanie,znaczenie,rozmowaGlosem:()=>Glos.wlaczony(),mikrofon:()=>mikrofon(true),napiszS,wybrane,slowaZ,wCioci,rzuca,imie,zrob,rozglos,powiedz,obecni,sluchaj:(f,l)=>sluchaj(f,true,l),S:()=>S,nr:()=>nr,
   usiadz(id,m){const q=npc[id],y=m.y??W.grunt(m.x,m.z);zycie.stop(q);q.dom={x:q.x,z:q.z,y:q.y,k:q.k};q.podl=y;q.siad=0;q.siadQ={x:m.x,z:m.z};q.cel={x:m.x,z:m.z,k:m.k,y:y+podst(q)}},
   wstan(id){const q=npc[id];q.siadQ=null;q.mysl=1;doDomu(q)}});
 const korba=stworzKorbe({ja,P,S:()=>S,nr:()=>nr,npc,gosc,zrob,rozglos,powiedz,poznaj,kartka,rzuca,DZ,zapisz,gram:()=>gram,wyslij:p=>Siec.wyslij({t:'winda',p:+p.toFixed(5)}),blokada:s=>(winda.p<=.004||winda.p>=.996)&&Object.keys(s.kor||{}).length>0&&progu()});let proguOd=0;
@@ -604,7 +631,7 @@ function notes(s=strona){
      if(f.gotowe.length>=5&&f.rozm<F.rozmowa.length)c.append(el('p','','Luz sabe más de lo que dice. Hablad con ella sobre aquella noche.'));
      if(f.gotowe.length>=10&&f.rozm>=F.rozmowa.length&&f.wn<F.wnioski.length){const q=F.wnioski[f.wn];c.append(el('h3','',q.q));const r=el('div','rzad');q.odp.forEach((t,o)=>{const b=gzik(t,()=>zrob('wniosek',{o}),f.odp[nr]===o?'wazny':'');r.append(b)});c.append(r);if(f.odp[nr]!==undefined)c.append(el('p','','Falta la respuesta de la otra persona.'))}
      if(f.wn>=F.wnioski.length)c.append(el('p','',f.final?'El capítulo 1 ha terminado.':'Id a la plaza, a la tabla vacía detrás de la fuente.'))},
-   pokoj(){c.append(el('h2','','La casa y los ajustes'));const o=obecni();c.append(el('p','','En casa de la tía: '+o.map(imie).join(', ')));if(!gosc()){if(!Siec.rola())c.append(gzik('Invitar a otra persona',()=>{zaprosPokoj();notes('pokoj')},'wazny'));else c.append(kodPole())}else c.append(el('p','','El código de la casa: '+Siec.kod()));const r=el('div','rzad');r.append(gzik(Muzyka.wlaczona()?'Quitar la música':'Poner la música',()=>{Muzyka.przelacz();notes('pokoj')}),...('speechSynthesis' in window?[gzik(P.bezLektora?'Voces: apagadas':'Voces: encendidas',()=>{P.bezLektora=P.bezLektora?0:1;Lektor.stop();zapisz();notes('pokoj')})]:[]),gzik(['Respuestas: frases enteras','Respuestas: solo el principio','Respuestas: solo una palabra'][P.zdania|0],()=>{P.zdania=((P.zdania|0)+1)%3;zapisz();notes('pokoj')}),...(Sluch.glosem()?[gzik(samMik()?'Micrófono: automático':'Micrófono: con botón',()=>{P.mik=samMik()?0:1;zapisz();notes('pokoj')})]:[]),gzik(Sluch.glosem()?'Responder con la mano':'Responder con la voz',()=>{P.reka=P.reka?0:1;zapisz();notes('pokoj')}),...(Siec.rola()&&Glos.moze()?[gzik(Glos.wlaczony()?'Colgar':'Hablar entre nosotros (V)',()=>{Glos.przelacz();setTimeout(()=>notes('pokoj'),600)},'wazny')]:[]),...(dotyk?[]:[gzik(P.ciagMysz?'Mirar moviendo el ratón':'Mirar con el botón pulsado',()=>{P.ciagMysz=P.ciagMysz?0:1;zapisz();notes('pokoj')})]),gzik('Volver a casa de la tía',()=>{zamknij();if(ja.jask)wyjdzZJaskini();[ja.x,ja.z]=wCioci(.2,2.2);ja.y=W.grunt(ja.x,ja.z)}));c.append(r,el('p','',(dotyk?'Palanca: andar. Mueve el dedo: mirar. ':'WASD: andar. Shift: correr. Espacio: saltar. Ratón: mirar. ')+'Toca a una persona o una cosa para usarla. Toca una palabra para entenderla. Tócala dos veces para guardarla en las palabras difíciles.'+(dotyk?'':' C: cámara. N: cuaderno. M: mapa. Esc: cerrar.')),(()=>{const a=el('a','','Volver a los otros juegos');a.href='/';return a})())}})[s]();
+   pokoj(){c.append(el('h2','','La casa y los ajustes'));const o=obecni();c.append(el('p','','En casa de la tía: '+o.map(imie).join(', ')));if(!gosc()){if(!Siec.rola())c.append(gzik('Invitar a otra persona',()=>{zaprosPokoj();notes('pokoj')},'wazny'));else c.append(kodPole())}else c.append(el('p','','El código de la casa: '+Siec.kod()));const r=el('div','rzad');r.append(gzik(Muzyka.wlaczona()?'Quitar la música':'Poner la música',()=>{Muzyka.przelacz();notes('pokoj')}),...('speechSynthesis' in window?[gzik(P.bezLektora?'Voces: apagadas':'Voces: encendidas',()=>{P.bezLektora=P.bezLektora?0:1;Lektor.stop();zapisz();notes('pokoj')})]:[]),gzik((P.zdania|0)>1?'Frases: más difíciles':'Frases: sencillas',()=>{P.zdania=(P.zdania|0)>1?0:2;zapisz();notes('pokoj')}),...(Sluch.glosem()?[gzik(samMik()?'Micrófono: automático':'Micrófono: con botón',()=>{P.mik=samMik()?0:1;zapisz();notes('pokoj')})]:[]),gzik(Sluch.glosem()?'Responder con la mano':'Responder con la voz',()=>{P.reka=P.reka?0:1;zapisz();notes('pokoj')}),...(Siec.rola()&&Glos.moze()?[gzik(Glos.wlaczony()?'Colgar':'Hablar entre nosotros (V)',()=>{Glos.przelacz();setTimeout(()=>notes('pokoj'),600)},'wazny')]:[]),...(dotyk?[]:[gzik(P.ciagMysz?'Mirar moviendo el ratón':'Mirar con el botón pulsado',()=>{P.ciagMysz=P.ciagMysz?0:1;zapisz();notes('pokoj')})]),gzik('Volver a casa de la tía',()=>{zamknij();if(ja.jask)wyjdzZJaskini();[ja.x,ja.z]=wCioci(.2,2.2);ja.y=W.grunt(ja.x,ja.z)}));c.append(r,el('p','',(dotyk?'Palanca: andar. Mueve el dedo: mirar. ':'WASD: andar. Shift: correr. Espacio: saltar. Ratón: mirar. ')+'Toca a una persona o una cosa para usarla. Toca una palabra para entenderla. Tócala dos veces para guardarla en las palabras difíciles.'+(dotyk?'':' C: cámara. N: cuaderno. M: mapa. Esc: cerrar.')),(()=>{const a=el('a','','Volver a los otros juegos');a.href='/';return a})())}})[s]();
   c.prepend(z);k.append(c);const pw=strona===notesByl?karty.notes.prz:0;notesByl=strona;$('notes').replaceChildren(k);$('notes').hidden=false;if(pw)setTimeout(()=>{karty.notes.prz=pw;karty.notes.brudna=true});
 }
 const link=()=>location.href.split(/[?#]/)[0]+'#'+Siec.kod();
@@ -622,7 +649,7 @@ const klaw=new Set(),dr={x:0,y:0},KL={ArrowUp:'w',ArrowDown:'s',ArrowLeft:'a',Ar
 addEventListener('keydown',e=>{if(gram&&ksiega.jest()&&$('arkusz').hidden&&$('slowo').hidden&&!/^(INPUT|TEXTAREA)$/.test(e.target.tagName)){if(e.code==='ArrowRight'||e.code==='KeyD'||e.code==='Space'){e.preventDefault();if(!e.repeat)ksiega.dalej();return}if(e.code==='ArrowLeft'||e.code==='KeyA'){e.preventDefault();if(!e.repeat)ksiega.wstecz();return}}if(gram&&e.key==='Escape'&&ksiega.jest()&&!$('arkusz').hidden&&$('slowo').hidden){przestan();$('arkusz').hidden=true;return}
   if(!gram||/^(INPUT|TEXTAREA)$/.test(e.target.tagName)&&e.key!=='Escape')return;if(kolo.jest())return kolo.klawisz(e);if(e.key==='Escape'){if(!$('slowo').hidden)return schowajSlowo();if(!$('polaroid').hidden)schowajZdj();zamknij();if(ja.ap)aparat(false);if(ja.mebel)odlozWidmo();return}
   if(e.code==='KeyT'&&otwarte()&&(e.repeat||Sluch.naT())){e.preventDefault();return}
-  if(otwarte()){if(!$('mowa').hidden&&(e.code==='Space'||e.key==='Enter')&&Lektor.trwa()){e.preventDefault();return void Lektor.pomin()}if(!$('mowa').hidden&&/^[1-9]$/.test(e.key)){const b=$('mowa').querySelectorAll('.odp button')[e.key-1];if(b)b.click()}if(e.code==='KeyN'&&!$('notes').hidden)$('notes').hidden=true;return}
+  if(otwarte()){if(!$('mowa').hidden&&(e.code==='Space'||e.key==='Enter')&&Lektor.trwa()){e.preventDefault();return void Lektor.pomin()}if(!$('mowa').hidden&&/^[1-9]$/.test(e.key)){if(!/^(INPUT|TEXTAREA)$/.test(e.target.tagName)){const b=[...$('mowa').querySelectorAll('.odp button')].filter(b=>!b.hidden)[e.key-1];if(b)b.click()}}if(!$('mowa').hidden&&(e.code==='Space'||e.key==='Enter')&&!/^(INPUT|TEXTAREA|BUTTON)$/.test(e.target.tagName)){const b=$('mowa').querySelector('.dalej');if(b){e.preventDefault();return void b.click()}}if(e.code==='KeyN'&&!$('notes').hidden)$('notes').hidden=true;return}
   if(e.ctrlKey||e.metaKey||e.altKey)return;const k=KL[e.code];if(k){e.preventDefault();klaw.add(k)}if(e.repeat)return;
   if(e.code==='Space'){e.preventDefault();if(document.activeElement&&document.activeElement!==document.body)document.activeElement.blur();return skacz()}
   if(e.code==='KeyE'||e.key==='Enter'&&e.target===document.body)akcja();else if(e.code==='KeyQ')otworzKolo(innerWidth/2,innerHeight/2,false);else if(e.code==='KeyC'||e.code==='KeyF')aparat(!ja.ap);else if(e.code==='KeyN'||e.key==='Tab'){e.preventDefault();notes()}else if(e.code==='KeyM')notes('mapa');else if(e.code==='KeyV'&&Siec.rola())Glos.przelacz();else if(/^[1-7]$/.test(e.key)){const n=doReki()[e.key-1];if(n)wybierz(n)}});
@@ -672,6 +699,7 @@ function otworzKolo(x,y,trzyma){if(!gram||otwarte()||ja.ap||ja.mebel||ja.stol||!
 {const k=(n,s,st,W0,H0,o)=>{const q=karty[n]=new Karta(s,st,W0,H0,o);return q},pion=innerWidth<innerHeight;
  gUI.add(k('notes',$('notes'),'notes',pion?820:1340,pion?1360:960,{zam:1,minH:pion?1360:960}).m,k('arkusz',$('arkusz'),'papier',pion?760:860,pion?1180:960,{rzad:32}).m,k('polaroid',$('polaroid'),'foto',pion?760:980,1100,{mg:34,gest:1.5}).m,k('slip',$('karteczki'),'papier',620,460,{mg:26,rzad:24,sk:1.2}).m);
  const od=el('div');karty.odp=new Karta(od,'film',pion?760:1500,pion?1100:860,{mg:pion?28:64,rzad:22,sk:pion?1.16:1.0,kol:!pion,es:pion?56:60});karty.slowo=new Karta($('slowo'),'slowo',640,620,{mg:30,rzad:60,sk:1.06,es:62});gUI.add(karty.odp.m,karty.slowo.m);karty.litery=new Karta($('litery'),'papier',pion?900:820,pion?620:760,{mg:26,sk:pion?1.12:1});gUI.add(karty.litery.m);karty.metka=new Karta($('metka'),'metka',430,300,{mg:20,rzad:18,es:60,sk:1.25});gUI.add((karty.napis=new Karta($('napis'),'film',900,300,{mg:40,rzad:20,sk:1.1,es:56})).m);karty.wizja=new Karta($('wizja'),'wizja',1100,620,{es:84,rzad:19,sk:1.45});scenaKart.add(karty.metka.m,karty.wizja.m)}
+const dymki=stworzDymki(gUI);
 const ksiega=stworzKsiege({gUI,$,el,gzik,DZ,Lektor,slowko:Object.assign((t,w)=>slowko(t,0,w),{schowaj:schowajSlowo}),przeklad,pionowo:innerWidth<innerHeight,spokojnie,poznaj:(es,pl)=>{poznaj(es,pl,null,true);DZ.slowo();slowko(es,0,[es,pl])},obrazek:(nr,s,f)=>rycina(nr,s,f)});
 /* ryciny do historyjek dochodzą dopiero przy otwartej książce; której nie ma, ta strona ma zwykłą winietę */
 const ryciny=new Map(),rycina=(nr,s,f)=>{const k=nr+'-'+s;let o=ryciny.get(k);if(!o){ryciny.set(k,o={im:new Image(),ok:0,f:new Set()});o.im.onload=()=>{o.ok=1;for(const g of o.f)g();o.f.clear()};if(!RYCINY||RYCINY.includes(nr))o.im.src=new URL(`ksiazki/${k}.webp`,import.meta.url)}if(!o.ok&&f)o.f.add(f);return o.ok?o.im:null},RYCINY=[];
@@ -686,6 +714,7 @@ function ulozKarty(t,dt){
   const zm=(k,s)=>Math.min(s,vh*.94/Math.max(.1,k.wys));
   ksiega.uloz(vw,vh,dt,jas);st(karty.notes,zm(karty.notes,vw*(pion?.95:.74)),0,0,-.05,0);st(karty.arkusz,zm(karty.arkusz,pion?vw*.92:.52),0,0,-.05,.008);st(karty.polaroid,zm(karty.polaroid,pion?vw*.92:.62),0,0,-.04,-.02);
   if(!$('mowa').hidden)st(karty.odp,Math.min(vw*(pion?.95:.76),vh*(pion?.56:.5)/Math.max(.1,karty.odp.wys)),0,-vh/2+.004,0,0,'dol');
+  /* głowa rozmówcy, a gdy nikogo nie ma, dymki wiszą nad napisem */{const q=ja.patrzNa;if($('mowa').hidden)dymki.schowaj();else{kam.updateMatrixWorld();dymki.tyk(kam,q?{x:q.x,y:(q.y||0)+(q.h?q.h*.79:.1),z:q.z,r:q.h?q.h*.27:.16}:null,f,vw,vh,-vh/2+(karty.odp.m.visible?karty.odp.m.scale.y:.1)+.008,dt,t/1000,jas)}}
   if(!$('slowo').hidden){const w0=Math.min(vw*.9,pion?.40:.36),h0=w0*karty.slowo.wys,x=kl((slowoP.x/innerWidth-.5)*vw,-(vw-w0)/2+.01,(vw-w0)/2-.01),y=(.5-slowoP.y/innerHeight)*vh,nad=y+.03+h0<vh/2-.01;st(karty.slowo,w0,x,nad?y+.03:Math.max(y-.03,-vh/2+h0+.01),0,0,nad?'dol':'gora')}else karty.slowo.odswiez();
   if(!$('litery').hidden)pion?st(karty.litery,Math.min(vw*.97,vh*.245/Math.max(.1,karty.litery.wys)),0,-vh/2+.006,-.03,0,'dol'):st(karty.litery,Math.min(vw*.31,vh*.42/Math.max(.1,karty.litery.wys)),-vw/2+Math.min(vw*.31,vh*.42/Math.max(.1,karty.litery.wys))/2+.014,vh/2-.014,-.04,.006,'gora');else karty.litery.odswiez();
   const dol=!$('notes').hidden&&!pion;kolo.uloz(vw,vh,dt,t/1000,{ap:ja.ap,jasno:mix(1,.62,ja.jask?1:poraTeraz.noc)});st(karty.slip,dol?.30:pion?vw*.62:.30,(!pion&&litery.przyStole()?1:-1)*(vw/2-(pion?vw*.33:.165)),dol?-vh/2+.03:vh/2-.02,0,.02,dol?'dol':'gora');st(karty.napis,pion?vw*.94:.56,0,-vh/2+(pion?.12:.012),0,0,'dol');
@@ -697,17 +726,19 @@ function ulozKarty(t,dt){
 }
 let wizP=null;
 const celuje=(x,y)=>promien.setFromCamera(new THREE.Vector2(x/innerWidth*2-1,1-y/innerHeight*2),kam);
+/* dymek: dotknięcie tłumaczy słowo i dopiero stamtąd można zagadać bez mówienia; bez mikrofonu dotknięcie od razu wybiera temat */
+function naDymku(o,dl){if(o.dalej){schowajSlowo();DZ.wez();return dymki.dalej()}const b=o.b;if(reka()&&!dl&&!b.dataset.sam)return b.click();slowko.tem={b,t:o.t};slowko(o.t,0,o.pl?[o.t,o.pl]:undefined)}
 /* dl: dłuższe przytrzymanie albo prawy przycisk; wtedy tłumaczy się także słowo na przycisku */
 function tknij(x,y,dl){celuje(x,y);slowoG={x,y};
   if(!$('slowo').hidden){const r=karty.slowo.traf(promien);if(r){if(r.b)r.b.click();return}}
-  const k=gornaKarta();if(!k)return schowajSlowo();if(k===ksiega)return void ksiega.tknij(promien,dl);const r=k.traf(promien);
-  if(!r||k===karty.odp&&!r.b&&!r.s){if(!$('slowo').hidden)return schowajSlowo();if(k===karty.odp)return void Lektor.pomin();if(k===karty.notes)$('notes').hidden=true;return}
+  const k=gornaKarta();if(!k)return schowajSlowo();if(k===karty.odp){const d=dymki.traf(promien);if(d)return naDymku(d.o,dl)}if(k===ksiega)return void ksiega.tknij(promien,dl);const r=k.traf(promien);
+  if(!r||k===karty.odp&&!r.b&&!r.s){if(!$('slowo').hidden)return schowajSlowo();if(k===karty.odp){if(Lektor.trwa())return void Lektor.pomin();/* jedyna odpowiedź to „mów dalej”: wystarczy dotknąć obrazu */return void $('mowa').querySelector('.dalej')?.click()}if(k===karty.notes)$('notes').hidden=true;return}
   if(r.s&&(dl||!r.s.dl))return slowko(r.s.t);if(dl)return;schowajSlowo();if(r.b){if(r.b.tagName==='INPUT')r.b.focus();else r.b.click()}}
 /* słowa na karteczkach, napisach i metkach w trakcie chodzenia */
 const wolne=()=>[karty.slowo,karty.napis,karty.slip,karty.wizja].filter(k=>k.m.visible);
 function naWolnej(x,y,dl){celuje(x,y);for(const k of dl?[...wolne(),karty.metka]:wolne()){const r=k.traf(promien);if(!r||k===karty.wizja&&!r.s)continue;slowoG={x,y};if(k===karty.slowo){if(r.b)r.b.click()}else if(r.s)slowko(r.s.t);return true}if(!$('slowo').hidden){schowajSlowo();return true}return false}
 /* podkreśla słowo pod wskaźnikiem i mówi, czy jest tam coś do kliknięcia */
-function nadKarta(x,y,karta){celuje(x,y);let w=null;for(const k of [karty.slowo,...(karta?[karta]:wolne())]){const r=!w&&k.m.visible?k.traf(promien):null;if(r)w=r;k.nad(r&&(!r.s||!r.s.dl)?r.s:null)}return w}
+function nadKarta(x,y,karta){celuje(x,y);let w=null;if(karta===karty.odp){const d=karty.slowo.m.visible&&karty.slowo.traf(promien)?null:dymki.traf(promien);dymki.nad(d?d.i:-1);if(d)return{b:d.o.b||1}}for(const k of [karty.slowo,...(karta?[karta]:wolne())]){const r=!w&&k.m.visible?k.traf(promien):null;if(r)w=r;k.nad(r&&(!r.s||!r.s.dl)?r.s:null)}return w}
 /* chodzenie na ekranie dotykowym: lewy dolny róg. Drążek pokazuje się dopiero pod sunącym kciukiem, a na komputerze nie ma go wcale */
 let noga=null;const wStrefie=(x,y)=>{const p=innerWidth<innerHeight;return x<innerWidth*(p?.5:.4)&&y>innerHeight*(p?.62:.45)},puscDrazek=()=>{dr.x=dr.y=0;$('drazek').hidden=true};
 function sterNogi(x,y){const n=noga;n.d=Math.max(n.d,Math.hypot(x-n.x,y-n.y));if(!n.rusza){if(n.d<LUZ)return;n.rusza=1;clearTimeout(trzyma);const z=$('drazek');z.hidden=false;z.style.left=n.x+'px';z.style.top=n.y+'px'}let a=(x-n.x)/44,b=(y-n.y)/44;const l=Math.hypot(a,b);if(l>1){a/=l;b/=l}dr.x=a;dr.y=b;$('drazek').firstElementChild.style.transform=`translate(${a*36}px,${b*36}px)`}
@@ -893,6 +924,6 @@ await etap('Sieję trawę…',.70,900,()=>{trawaG=X.trawa(dotyk?9000:26000);ptak
 await etap('Zapraszam mieszkańców…',.88,1800,mieszkancy);
 sklad=new EffectComposer(rend,new THREE.WebGLRenderTarget(4,4,{type:THREE.HalfFloatType,samples:dotyk?2:4}));for(const c of [sklad.renderTarget1,sklad.renderTarget2]){c.depthTexture=new THREE.DepthTexture(4,4,THREE.UnsignedIntType)}sklad.addPass(new RenderPass(scena,kam));sklad.addPass(new UnrealBloomPass(new THREE.Vector2(256,256),.20,.6,1.15));sklad.addPass(X.koniec);
 addEventListener('resize',rozmiar);rozmiar();for(let n=0;n<MAKS;n++)if(!S.domy[n])S.domy[n]={etap:0,meble:[]};zastosuj();if(!window.RECZNIE)requestAnimationFrame(t=>{ost=t;klatka(t)});
-let rt=1000;window.VILLA={rodowod,rodzina,Mlyn,robaczki,kury,molino,figura,rusz,zapasy,goscina,izby,Okiennice,RYCINY,mow,zamknij,WIEZA,jelenie,drabiny,wieza,ksiega,historie,malarz,probaWiatru,wiatr,siatkowka,zapytaj,tablon,poznaj,zdania,sen,ksiazki,tknij,kreator,film,Pytania,Rozum,Sluch,inaczej,swobodnie,questy,kolo,otworzKolo,slownik:Slownik,Lektor,ocenOdp,wybrane,zycie:()=>zycie,rosaTu,miejsceKoszt:()=>miejsceKoszt,lit,litery,idz,zlap,zlapana,wyjdzieStad,poraSnu,krok(n=1,dt=.05){for(let i=0;i<n;i++){rt+=dt*1000;czas.value+=dt;tykniecie(rt,dt);kursorTyk();ulozKarty(rt,dt)}},rysuj:()=>rysuj(.016),karty,ja,P,X,W,J,npc,osoby,Siec,Glos,zrob,akcja,aparat,zdjecie,schowajZdj,wKadrze,kam,zagadaj,notes,wybierz,zamknij,wewn,tykniecie,rozmiar,targ,katalog,buduj,szukaj,wykonaj,HASLA,S:()=>S,nr:()=>nr,gram:()=>gram,korba,wozy,winda,oferta:()=>oferta,mapaJ:()=>mapaJ,klik,celuj,droga,scenaKart,wedka:()=>wedka,domy,meb,info:()=>({...rend.info.render,rozd})};
+let rt=1000;window.VILLA={dymki,rodowod,rodzina,Mlyn,robaczki,kury,molino,figura,rusz,zapasy,goscina,izby,Okiennice,RYCINY,mow,zamknij,WIEZA,jelenie,drabiny,wieza,ksiega,historie,malarz,probaWiatru,wiatr,siatkowka,zapytaj,tablon,poznaj,zdania,sen,ksiazki,tknij,kreator,film,Pytania,Rozum,Sluch,inaczej,swobodnie,questy,kolo,otworzKolo,slownik:Slownik,Lektor,ocenOdp,wybrane,zycie:()=>zycie,rosaTu,miejsceKoszt:()=>miejsceKoszt,lit,litery,idz,zlap,zlapana,wyjdzieStad,poraSnu,krok(n=1,dt=.05){for(let i=0;i<n;i++){rt+=dt*1000;czas.value+=dt;tykniecie(rt,dt);kursorTyk();ulozKarty(rt,dt)}},rysuj:()=>rysuj(.016),karty,ja,P,X,W,J,npc,osoby,Siec,Glos,zrob,akcja,aparat,zdjecie,schowajZdj,wKadrze,kam,zagadaj,notes,wybierz,zamknij,wewn,tykniecie,rozmiar,targ,katalog,buduj,szukaj,wykonaj,HASLA,S:()=>S,nr:()=>nr,gram:()=>gram,korba,wozy,winda,oferta:()=>oferta,mapaJ:()=>mapaJ,klik,celuj,droga,scenaKart,wedka:()=>wedka,domy,meb,info:()=>({...rend.info.render,rozd})};
 /* pierwsze klatki gry powstają jeszcze za obrazem, potem domalowany obraz, tytuł i dopiero zaproszenie */
 {const L=$('list'),pokaz=()=>{if(!gram&&!film.jest()&&!kreator.jest()&&START.jest()){L.hidden=false;if(P.imie)poImieniu();else krok('kImie')}};if(window.RECZNIE){START.precz();$('postep').textContent='';L.hidden=false;if(P.imie)poImieniu();else krok('kImie')}else{START.do(.96,2600,'Zapalam latarnie…');for(let i=0;i<40&&podObrazem<3;i++)await START.klatka();await START.pelny();await START.tytul('Villaluna');await START.tytulZnika();pokaz()}}
