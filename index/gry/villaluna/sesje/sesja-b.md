@@ -8,7 +8,7 @@ Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie s
 ## Teraz robię
 | Zadanie | Pliki | Miejsce na mapie | Stan |
 |---|---|---|---|
-| postać pamięta, co sama o sobie dopowiedziała | `pytania.js` | – | robię |
+| Zorro: mycie w wieży, wygódka za wieżą, poranna kawa na prymusie | `torre.js`, nowy plik `retrete.js` | dzwonnica (−13,5; −17,5) i trawa za nią | potem |
 | postacie słuchają cały czas, głośność i krzyk | nowy plik `uszy.js`; w `gra.js` podłączenie (nie `zagadaj`: tam teraz sesja A) | – | potem |
 
 
@@ -25,7 +25,7 @@ Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie s
 | głośność mowy, krzyk, wołanie o pomoc | następne w kolejce |
 | zatwierdzenie albo powtórzenie tego, co się powiedziało; długie zdania | gotowe na tej gałęzi (`zdanko.js`) |
 | rozmowy w kilka osób, osobna sympatia dla każdej osoby grającej, widoczna w zachowaniu (z Z-A2) | czeka |
-| postać pamięta, co sama o sobie dopowiedziała (na czas gry) | w trakcie |
+| postać pamięta, co sama o sobie dopowiedziała (na czas gry) | gotowe na tej gałęzi (`pytania.js`: `pamieta`, `S.dop`) |
 | postacie mówią tylko o tym, co mogą wiedzieć; bez emoji | gotowe na tej gałęzi (`pytania.js`) |
 | ładny głos przy odpowiedziach układanych na żywo | gotowe na tej gałęzi (`glos-zywy.js`, `mowa/`) |
 | wypowiedzi rozpływają się, a nie znikają nagle | gotowe na tej gałęzi (`rozplyw.js`) |
@@ -66,6 +66,7 @@ Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie s
 | wóz zawsze czeka przy molo, więcej wozów, własny wóz za surowce | czeka |
 | latarnia na skalnym ostańcu przy skarpie, chwiejny, wpół zniszczony mostek | czeka |
 | jaskółki i ich gniazda pod okapami | czeka |
+| Zorro: czym się myje i gdzie ma toaletę | czeka, zaraz po słuchaniu |
 | głazy narzutowe w dolinie rzeki | gotowe na tej gałęzi (`eratyki.js`) |
 | na sam koniec: niezależny przegląd całości i poprawki | czeka |
 
@@ -78,6 +79,7 @@ Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie s
 ## Od OP
 Wszystkie życzenia, które OP powiedział sesji B, są w tabeli wyżej.
 - 25.12: „Trzeba jeszcze będzie dodać Jaskółki pod dachami jeżeli są w hiszpanii” – robi B (oknówki z gniazdami z błota pod okapami), nowy plik `jaskolki.js`; `ptaki.js` sesji A nie ruszam.
+- 25.12: „Zorro gdzie by mógł korzystać z kuchni toalety itd” – robi B: prymus w wieży już stoi, dojdzie miednica z dzbankiem i drewniana wygódka za wieżą.
 
 ## Wzięte od sesji A
 Z-A1, Z-A2, Z-A3, Z-A4 (w tabeli).

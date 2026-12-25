@@ -219,14 +219,14 @@ function mojeZdanie(t,r){const p=el('p','moje');p.lang='es';if(r?.popr&&r.slowa)
 /* pytanie własnymi słowami: na głos albo z klawiatury; mieszkaniec układa odpowiedź sam */
 const lubGo=(id,n)=>{if(n)(P.lub??={})[id]=kl((P.lub[id]||0)+n,-10,10)};
 const Rozum=stworzRozumienie({Slownik,LUDZIE});
-const Pytania=stworzPytania({Slownik,LUDZIE,get npc(){return npc},ja,cele:()=>X.cele,h:()=>S.h,lubi:id=>P.lub?.[id]||0,naHiszp:s=>Slownik.naHiszp(s),drzwi:id=>W.DRZWI[id],domRosy:()=>W.CIOCIA});
+const Pytania=stworzPytania({Slownik,LUDZIE,get npc(){return npc},ja,cele:()=>X.cele,h:()=>S.h,lubi:id=>P.lub?.[id]||0,naHiszp:s=>Slownik.naHiszp(s),drzwi:id=>W.DRZWI[id],domRosy:()=>W.CIOCIA,dop:id=>S.dop?.[id]||[]});
 async function swobodnie(id,t,x={}){przestan();t=t.trim();if(!t)return;t=t[0].toUpperCase()+t.slice(1);const pyt=oCzym(id);
   const r=x.pewne?{typ:'odp',zd:t}:Rozum.rozum(t,z=>Pytania.pewne(id,z)),powiedz1=(es,q={})=>{naGlos(id,es,'');mow(id,es,'',pyt,{wolna:id,przed:mojeZdanie(t,r),...q})};naGlos(null,r.popr||r.zd||t,'');
   if(r.typ==='pyta')return dopytaj(id,r.zd,()=>swobodnie(id,r.zd,{pewne:1}),()=>mow(id,'Dímelo con otras palabras.','',pyt,{wolna:id}),{kto:id,odp:pyt,o:{wolna:id}});
   // zdania z błędami są zrozumiałe: najpierw poprawna wersja, potem odpowiedź
   let o=r.typ==='odp'?Pytania.odpowiedz(id,r.zd):{es:'',gl:0,lub:0};
   // gdy pytanie jest spoza tego, co mieszkaniec umie, może pomóc model wbudowany w przeglądarkę
-  if(!o.gl&&r.typ!=='nic'){const k=el('div','kwestia'),w=$('mowa').querySelector('.odpowiedzi');k.append(mojeZdanie(t,r));if(w)w.replaceChildren(k);const m=await Pytania.modelem(id,r.zd||t);if(m)o={...o,es:m};if($('mowa').hidden||ja.rozmowca!==id)return}
+  if(!o.gl&&r.typ!=='nic'){const k=el('div','kwestia'),w=$('mowa').querySelector('.odpowiedzi');k.append(mojeZdanie(t,r));if(w)w.replaceChildren(k);const pam=Pytania.pamieta(id,r.zd||t),m=pam||await Pytania.modelem(id,r.zd||t);if(m)o={...o,es:m};if($('mowa').hidden||ja.rozmowca!==id)return;if(m&&!pam&&Pytania.oSobie(m))zrob('dop',{id,p:r.zd||t,r:m})}
   if(!o.es)o.es=r.typ==='nic'?Pytania.nieRozumiem(id,t,r.obcy):Pytania.niewiem(id,r.zd||t);
   lubGo(id,o.lub);zapisz();powiedz1(poprawka(id,r)+o.es,{wolno:o.wolno})}
 /* kartka rozmowy na dole ekranu: kto mówi, co mówi i co można odpowiedzieć; po znaku nowego wiersza idzie dopisek */
@@ -299,6 +299,7 @@ function wykonaj(kto,co,d){
   else if(co==='napis')zdania.regula(kto,d);
   else if(co==='tablon')tablon.regula(kto,d);else if(co==='tablonP')talia.regula(kto,d);
   else if(co==='galeria')return galeria.regula(kto,d);
+  else if(co==='dop'){if(!LUDZIE[d.id]||typeof d.p!=='string'||typeof d.r!=='string')return;const l=(S.dop??={})[d.id]??=[];if(l.some(q=>q.r===d.r))return;l.push({p:d.p.slice(0,160),r:d.r.slice(0,200)});if(l.length>12)l.shift()}
   else if(co==='spij'||co==='wstan'||co==='wyspany')return sen.regula(kto,co,d||{});
   else if(co==='slowo'){const s=HASLA[d.i];if(!s||f.gotowe.includes(d.i))return;const m=f.mow[d.i]=[...new Set([...(f.mow[d.i]||[]),kto])];if(para().every(i=>m.includes(i))){f.gotowe.push(d.i);delete f.mow[d.i];if((s.tez||[]).some(q=>q[0]===d.t))(f.nap??={})[d.i]=d.t;powiedz('*',{wiz:d.i})}else powiedz('*',{k:kto===0||kto===1?`${imie(kto)} ya sabe la palabra. Ahora la otra persona tiene que decirla delante del letrero o al vecino.`:''})}
   else if(co==='rozm'){const q=F.rozmowa[f.rozm];if(!q||f.gotowe.length<5)return;if(q.dobra[0]===d.o&&q.dobra[1]===d.n){f.rozm++;powiedz('*',f.rozm>=F.rozmowa.length?{mow:'luz',es:F.poRozmowie[0],pl:F.poRozmowie[1]}:{k:'Luz dice que sí con la cabeza. Seguid hablando con ella.'})}else powiedz(kto,{mow:'luz',es:F.nie[0],pl:F.nie[1]})}
