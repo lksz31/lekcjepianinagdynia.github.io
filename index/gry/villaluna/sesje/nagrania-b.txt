@@ -57,3 +57,16 @@ N056|ladron|La puerta está donde la dejaste.|goscina-dane.js
 N057|ladron|He oído un paso. Falta el segundo.|goscina-dane.js
 N058|ladron|Nada. Es la cuerda, que se aburre.|goscina-dane.js
 N059|ladron|Me acuesto. Que vigile el reloj.|goscina-dane.js
+N060|rosa|¡Ay! ¡Aguanta, que ya voy!|wolanie.js
+N061|paco|¡Voy! ¡El pan puede esperar!|wolanie.js
+N062|maria|¡Voy corriendo! ¡No te muevas!|wolanie.js
+N063|ines|¡Voy! ¡Más rápido que una carta!|wolanie.js
+N064|luis|¡Ya voy! ¡Respira y cuenta hasta diez!|wolanie.js
+N065|pedro|¡Traigo una cuerda! ¡Aguanta!|wolanie.js
+N066|mar|¡Ya voy! ¡De cuerdas sé un rato!|wolanie.js
+N067|duende|¿Quién me llama? ¡Voy!|wolanie.js
+N068|luz|Te oigo. Ya voy.|wolanie.js
+N069|ladron|¿Y me llamas a mí? … Ya voy.|wolanie.js
+N070|kram|¡Que ya voy, que ya voy!|wolanie.js
+N071|benito|¡Voy! ¡Sigue gritando, que te oigo!|wolanie.js
+N072|carmen|¡Ya voy! ¡No te me pongas a llorar!|wolanie.js

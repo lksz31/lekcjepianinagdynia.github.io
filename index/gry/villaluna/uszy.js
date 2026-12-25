@@ -28,7 +28,7 @@ export function stworzUszy({P,zapisz,Sluch,Lektor,ja,npc,LUDZIE,wolno,slyszy,zaR
     const s=l.filter(q=>q.d<=zas&&q.a<q.s&&!q.rog).sort((a,b)=>a.a/a.s-b.a/b.s+(a.d-b.d)*.15)[0];if(s)return{id:s.id,t,d:s.d,jak:'wzrok'};
     const b=l.filter(q=>q.d<min(3.5,zas)&&q.a<1.35&&!q.rog).sort((a,b)=>a.d-b.d)[0];return b?{id:b.id,t,d:b.d,jak:'blisko'}:null}
   /* obce – jaka część słów nie jest po hiszpańsku: rozmowa z kimś w pokoju po polsku nie zaczepia mieszkańców */
-  function uslysz(t,{glos='zwykle',obce=0}={}){t=(t||'').trim();if(!t||!wolno())return null;const w=t.split(/\s+/).length;if(wolanie?.(t,glos))return ost={t,glos,wolanie:1};
+  function uslysz(t,{glos='zwykle',obce=0}={}){t=(t||'').trim();if(!t||!wolno())return null;const w=t.split(/\s+/).length;if(wolanie?.(t,glos,()=>!!kto(t,min(ZASIEG[glos],5))))return ost={t,glos,wolanie:1};
     if(obce>.34||w===1&&obce>0||/^(si|no|e|a|i|o|u|y|el|la|de|ke|un|es)$/.test(brzmi(t)))return ost={t,glos,obce,nic:1};
     const k=kto(t,ZASIEG[glos]);if(!k)return ost={t,glos,nikt:1};ost={...k,glos};const z=k.t[0].toUpperCase()+k.t.slice(1);mow(k.id,z,{powitanie:POWIT.test(brzmi(k.t).trim()),glos,d:k.d});return ost}
   const mozna=()=>!!ucho&&!ucho.blad&&P.tlo!==0&&!P.reka&&Sluch.samMik()&&(zgoda||Sluch.mialMik())&&(ucho.gotowe||!navigator.connection?.saveData)&&!document.hidden&&!Sluch.ktoSlucha()&&wolno();

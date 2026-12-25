@@ -79,7 +79,7 @@ export function stworzGoscine(G){
     if(iz.s==='stoi'){/* rozmowa po przyłapaniu */if(!rozm&&iz.t>1){iz.s='pilnuje';iz.t=0;iz.up=0}const d=hypot(q.x-kto.x,q.z-kto.z);if(d>1.7&&jest){iz.odl=(iz.odl||0)-dt;if(iz.odl<=0||!iz.tr.length){iz.odl=.6;iz.tr=drogaWDomu(D,q,{x:kto.x,z:kto.z,y:kto.y})}return{v:idz(q,dt,1.9)}}return{v:stoi(q,naK(),dt)}}
     if(iz.s==='pilnuje'){if(!jest){if(wezw[id])wezw[id].dosc=1;iz.kogo=null;iz.s='idzie';iz.do=null;iz.tr=[];return{v:0}}if(iz.t>14&&kto===ja){iz.t=0;if(++iz.up>1)lubGo(id,-1);rzuca(id,...WSPOLNE.salir)}const d=hypot(q.x-kto.x,q.z-kto.z);if(d>3&&(iz.odl=(iz.odl||0)-dt)<=0){iz.odl=.8;iz.tr=drogaWDomu(D,q,{x:kto.x,z:kto.z,y:kto.y})}return{v:d>2.2&&iz.tr.length?idz(q,dt,1.5):stoi(q,naK(),dt)}}
     if(iz.s==='szuka'){if(iz.tr.length){return{v:rozm?stoi(q,doMnie(q),dt):idz(q,dt,1.35)}}iz.roz=(iz.roz||0)+dt;const v=stoi(q,iz.k0??=q.k,dt);q.k=iz.k0+sin(iz.roz*1.5)*1.25;if(iz.roz>3.6){iz.roz=0;iz.k0=null;const n=iz.gdzie.shift();if(n)iz.tr=drogaWDomu(D,q,n);else{if(ja.kryj||tuJa()!==D.id){if(hypot(ja.x-q.x,ja.z-q.z)<14)rzuca(id,...GOSC[id].viento)}iz.s='idzie';iz.do=null;iz.tr=[];iz.spok=S().h}}return{v}}
-    if(iz.tr.length){return{v:rozm&&!iz.drzwi?stoi(q,doMnie(q),dt):idz(q,dt,c==='wraca'?2:1.25)}}
+    if(iz.tr.length){return{v:rozm&&!iz.drzwi?stoi(q,doMnie(q),dt):idz(q,dt,c==='wraca'||c==='poza'&&G.cel(id)?2.2:1.25)}}
     // droga skończona
     if(iz.s==='wychodzi'){q.iz=null;q.wDomu=false;q.y=W.grunt(q.x,q.z);if(OKIEN[id]&&!wezw[id]&&!G.cel(id)&&Okn.trzeba(id,0)){obchod(id,q,0);return{v:0}}q.k0=D.prog.k;q.zaj=null;q.mysl=0;if(wezw[id])delete wezw[id];return}
     iz.drzwi=0;if(rozm)return{v:stoi(q,doMnie(q),dt)};
