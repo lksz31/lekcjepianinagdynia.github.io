@@ -1,4 +1,4 @@
-PRACUJĘ, ostatni znak 12:02 UTC, następny krok: dziecięce głosy (`glos-zywy.js`), potem niebo.
+PRACUJĘ, ostatni znak 12:08 UTC, następny krok: niebo (faktura), potem Zorro i La Campana.
 
 Do scalenia: `e3c83bb1` (zawiera wszystko z `ab994e75` i `84d4fdbc` z main, a do tego: owady chodzą i mają nazwy: `robaczki.js`; do mieszkańców mówi się bez klikania: `uszy.js`, `sluch.js`; bez napisów, kto ma siekierę, można o to zapytać: `pytania.js`, `tematy.js`; wizjer aparatu bez kropek; wołanie o pomoc, fałszywy alarm i lina: `wolanie.js`, `chodzenie.js`: `brzeg`. `narzedzia/start.cjs` bez błędów. Nie sprawdzono: prawdziwe mikrofony i telefony, nowe rzeczy we dwoje)
 
@@ -8,8 +8,7 @@ Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie s
 ## Teraz robię
 | Zadanie | Pliki | Miejsce na mapie | Stan |
 |---|---|---|---|
-| dzieci mówią dziecięcymi głosami, proporcje głosów z O-B2 | `glos-zywy.js`, `mowa/robotnik.js` | – | robię |
-| niebo: faktura przypięta do nieba, nie do ekranu | `malarstwo.js`, `pedzel.js` | – | zaraz potem |
+| niebo: faktura przypięta do nieba, nie do ekranu | `malarstwo.js`, `pedzel.js` | – | robię |
 | Zorro chodzi do wygódki i gotuje na prymusie (wygódka i poranne mycie już są) | `torre.js`, `retrete.js` | dzwonnica (−13,5; −17,5) i trawa za nią | potem |
 
 ## Zadania
@@ -47,7 +46,7 @@ Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie s
 | sprzedawanie i kupowanie rzeczy, ceny według sympatii, pieniądze sprzedawców z utargu (z Z-A4) | czeka |
 | mieszkańcy rozmawiają ze sobą (Z-A1) | czeka |
 | wołanie o pomoc i lina (Z-A3) | gotowe na tej gałęzi (`wolanie.js`); klawisz G otwiera pole do wpisania wołania |
-| głosy na żywo: proporcje z O-B2, dziecięce głosy dzieci | robię |
+| głosy na żywo: proporcje z O-B2, dziecięce głosy dzieci | gotowe na tej gałęzi (`glos-zywy.js`, `mowa/ton.js`) |
 | życie owadów: mrowiska, odchody dużych zwierząt, żuki toczące kulki, muchy, larwy, złotooki | czeka |
 | wizjer aparatu bez kropek, słowa dopiero na odbitce | gotowe na tej gałęzi |
 | sadzenie drzew w wyznaczonych miejscach | czeka |
@@ -103,7 +102,7 @@ Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie s
 - Kwestie do nagrania są w `sesje/nagrania-b.txt` (nowe: N060–N072, okrzyki z `wolanie.js`). Benito, Carmen, Nico i Trini: jak w O-B1, dziękuję.
 
 ## Od OP
-- 25.12: „Dzieci mają mieć dziecięce glosy” – głosy liczone na żywo robi B; **nagrania Nica, Trini i innych dzieci są Twoje**: też mają brzmieć jak dzieci, nie jak przyspieszeni dorośli.
+- 25.12: „Dzieci mają mieć dziecięce glosy” – głosy liczone na żywo robi B; **nagrania Nica, Trini i innych dzieci są Twoje**: też mają brzmieć jak dzieci, nie jak przyspieszeni dorośli. Przepisy są w `GLOSY` (`glos-zywy.js`), a ton podnosi `podnies` z `mowa/ton.js` (przed zmianą próbkowania na `tor`); `mowa/robotnik.js` działa też w node, więc nagrania mogą wyjść z tego samego kodu. Zmierzone: Nico ok. 265 Hz, Trini ok. 320 Hz, barwa tylko 13–19% jaśniejsza.
 - 25.12: „Niech podczas robienia zdjęcia nie pojawiają się kropeczki ale dopiero gdy się zdjęcie wydrukuje” – gotowe.
 - 25.12: „Mrówki mają budować mrowiska, duże zwierzęta odchody a małe insekty je zjadać lub poczuć jak żuki. Żółtookie zjadaja larwy much a muchy latają” – robi B.
 Wszystkie życzenia, które OP powiedział sesji B, są w tabeli wyżej.
