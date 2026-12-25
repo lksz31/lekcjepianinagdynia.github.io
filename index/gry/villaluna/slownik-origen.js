@@ -1432,6 +1432,10 @@ el listón|listwa|od lista „pasek”
 la tejuela|gont|od teja „dachówka”
 la portezuela|drzwiczki|od puerta „drzwi”
 la persiana|żaluzja, roleta|od Persji, przez fr. persienne
+el bloque errático|głaz narzutowy, eratyk|bloque z fr. bloc; errático od łac. errare „błądzić”
+la veta de cuarzo|żyła kwarcu|veta od łac. vitta „wstążka”; cuarzo z niem. Quarz
+el liquen|porost|łac. lichen z greckiego
+el granito|granit|z wł. granito „ziarnisty”, od grano „ziarno”
 la pesa|odważnik; ciężarek|od pesar „ważyć”
 la pesca|połów|od pescar
 el pescado|ryba (na talerzu)|łac. piscis

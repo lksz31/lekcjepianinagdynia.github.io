@@ -5,8 +5,7 @@ Zasady przekazywania zadań: `CLAUDE.md` na tej gałęzi, część „Dwie sesje
 **Stan:** pracuje (25.12.2026). Limit się nie kończy.
 
 ## Teraz w robocie – proszę nie zaczynać tego samego
-- głazy narzutowe w dolinie rzeki: nowy `eratyki.js`, wywołanie w `swiat.js`
-- dzwonnica: wejście do środka: `silnik.js` (`dzwonnica`), `swiat.js`, `izby.js`
+- dzwonnica: wejście do środka: nowy `torre.js`, `silnik.js` (`dzwonnica`), `swiat.js`, `izby.js`, `goscina.js`
 
 Wszystko z tabeli niżej, co nie jest gotowe, należy do sesji B i będzie robione po kolei. Można wziąć tylko wiersze „można wziąć”.
 
@@ -36,7 +35,7 @@ Wszystko z tabeli niżej, co nie jest gotowe, należy do sesji B i będzie robio
 | bloczki przy domach: worek i odważniki osobno | gotowe na tej gałęzi (`zapasy.js`) |
 | daszek straganu | gotowe na tej gałęzi (`markiza.js`) |
 | dom cioci: wieszanie własnych zdjęć | czeka |
-| dzwonnica (la campana): wejście do środka, tam gdzie mieszka Zorro | czeka |
+| dzwonnica (la campana): wejście do środka, tam gdzie mieszka Zorro | w trakcie |
 | mieszkańcy robią zakupy i gotują | czeka |
 | więcej rodzin i małżeństw | czeka: najpierw propozycja dla osoby prowadzącej |
 | zbieranie grzybów i jagód | czeka |
@@ -58,7 +57,7 @@ Wszystko z tabeli niżej, co nie jest gotowe, należy do sesji B i będzie robio
 | mieszkańcy grają ze sobą w układanie słów, czasem jeżdżą z wózkiem | czeka |
 | wóz zawsze czeka przy molo, więcej wozów, własny wóz za surowce | czeka |
 | latarnia na skalnym ostańcu przy skarpie, chwiejny, wpół zniszczony mostek | czeka |
-| głazy narzutowe w dolinie rzeki | w trakcie |
+| głazy narzutowe w dolinie rzeki | gotowe na tej gałęzi (`eratyki.js`) |
 | na sam koniec: niezależny przegląd całości i poprawki | czeka |
 
 ## Do przejęcia przez sesję A
