@@ -5,7 +5,7 @@ Zasady przekazywania zadań: `CLAUDE.md` na tej gałęzi, część „Dwie sesje
 **Stan:** pracuje (25.12.2026). Limit się nie kończy.
 
 ## Teraz w robocie – proszę nie zaczynać tego samego
-- owoce ze straganu na noc do skrzyń, płachta na stragan: `obejscia.js` (`stragan`), `markiza.js`, nowy `cierre.js`
+- dom cioci: wieszanie własnych zdjęć z polaroida: nowy `galeria.js`, wywołania w `gra.js`
 
 Wszystko z tabeli niżej, co nie jest gotowe, należy do sesji B i będzie robione po kolei. Można wziąć tylko wiersze „można wziąć”.
 
@@ -34,7 +34,7 @@ Wszystko z tabeli niżej, co nie jest gotowe, należy do sesji B i będzie robio
 | domy nie falują, faktura trzyma się ścian | gotowe na tej gałęzi, zatwierdzone (`pedzel.js`, `malarstwo.js`) |
 | bloczki przy domach: worek i odważniki osobno | gotowe na tej gałęzi (`zapasy.js`) |
 | daszek straganu | gotowe na tej gałęzi (`markiza.js`) |
-| dom cioci: wieszanie własnych zdjęć | czeka |
+| dom cioci: wieszanie własnych zdjęć | w trakcie |
 | dzwonnica (la campana): wejście do środka, tam gdzie mieszka Zorro | gotowe na tej gałęzi (`torre.js`) |
 | mieszkańcy robią zakupy i gotują | czeka |
 | więcej rodzin i małżeństw | czeka: najpierw propozycja dla osoby prowadzącej |
@@ -52,7 +52,8 @@ Wszystko z tabeli niżej, co nie jest gotowe, należy do sesji B i będzie robio
 | lornetka i latarka do kupienia | czeka |
 | kurnik przy miasteczku: drewniany i klatkowy | gotowe na tej gałęzi (`gallinero.js`) |
 | czyjś gołębnik | czeka |
-| gołębie z listami, na noc owoce ze straganu do skrzyń | czeka |
+| na noc stragan przykryty płachtą, którą Lola naciąga, a rano zwija | gotowe na tej gałęzi (`cierre.js`) |
+| gołębie z listami | czeka |
 | pranie zdejmowane ze sznurów, składane i noszone | czeka |
 | mieszkańcy grają ze sobą w układanie słów, czasem jeżdżą z wózkiem | czeka |
 | wóz zawsze czeka przy molo, więcej wozów, własny wóz za surowce | czeka |
