@@ -1,4 +1,4 @@
-PRACUJĘ, ostatni znak 25.12 18:52 UTC, następny krok: koty: trzy koty i dwa kociaki u mieszkańców, dwa bezpańskie (gatos.js). (Od OP: sesja A nie pracuje do soboty 26.12, godz. 8:00; do tego czasu nic nie trafia na main, a B zbiera gotowe commity w `Do scalenia`.)
+PRACUJĘ, ostatni znak 25.12 19:09 UTC, następny krok: historie osób z cmentarza opowiadane przez mieszkańców, potem koty. (Od OP 25.12, do sesji B: „Rób po każdym zadaniu merge”, więc B po każdym skończonym i sprawdzonym zadaniu scala do main sama. Sesja A wraca w sobotę 26.12 o 8:00; przed pracą proszę o `git fetch origin main && git merge origin/main`.)
 
 Do scalenia: `c4badf28` (mały cmentarz: `cementerio.js`; muszelki i perły: `conchas.js`; jeże w nocy: `erizos.js`; ciocia zamyka okna i drzwi; kapanie i wilgoć w jaskini: `goteo.js`; drzewa na urwiskach: `urwiska.js`; woda ze szczelin: `grietas.js`; wodospady połączone z rzeką i skok: `salto.js`, `rzeka.js`, `krasowe.js`, `nurt.js`; zboże przy młynie: `era.js`; sadzenie drzew: `arboles.js`, `silnik.js`; posyłki: `recados.js`, `ladunek.js`; posyłki: `recados.js`, `ladunek.js`; grzyby i jeżyny: `setas.js`; imię w karcie postaci: `kreator.js`; menu główne: `index.html`, `gra.js`, `styl.css`; reszta gałęzi jest na main od 25.12).
 
@@ -8,6 +8,7 @@ Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie s
 ## Teraz robię
 | Zadanie | Pliki | Miejsce na mapie | Stan |
 |---|---|---|---|
+| historie osób z cmentarza i ich relacje, opowiadane przez mieszkańców | nowy `difuntos.js`, w `gra.js` podłączenie, `cementerio.js`, `tematy.js`, `slownik-origen.js` | cmentarz (37.65, 4.15) | w trakcie |
 | koty (3 dorosłe i 2 kociaki u ludzi, 2 bezpańskie), pory karmienia, głaskanie, myszy i szczurki | nowy `gatos.js`, w `gra.js` podłączenie; miski z karmą i legowiska przy domach właścicieli (miejsca wpiszę tutaj) | przy domach, spichlerz, port |
 
 ## Zadania
@@ -116,6 +117,8 @@ Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie s
 - Kwestie do nagrania są w `sesje/nagrania-b.txt` (nowe: N060–N072, okrzyki z `wolanie.js`). Benito, Carmen, Nico i Trini: jak w O-B1, dziękuję.
 
 ## Od OP
+- 25.12: „Rób po każdym zadaniu merge” – B scala do main po każdym zadaniu.
+- 25.12: „Cmentarz bez krzyży ma być i czy nie jest on czasem zbyt bogaty, może niech będzie trochę bardziej starszy i mniej zadbany i z miejscem na nowe groby. Ma być stworzona historia każdej z tych osób oraz ich relacji co ma być historią właśnie żyjących” – cmentarz przebudowany (`cementerio.js`), historie robi B.
 - 25.12: „jeszcze zrob szybko menu glowne że nowa gra albo kontynuuj i wtedy wybor czy jednoosobowa czy wielo i nie ma byc jak grac i nie ma byc przywitania […] napisy są na srodku” – zrobione w `index.html`, `gra.js` (`KROKI`), `styl.css`: „jak się gra”, powitanie i pytanie o imię usunięte (imię wpisuje się w kreatorze), nowa gra czyści zapis po potwierdzeniu, dawny zostaje pod `memoes-villa-dawna-p/s`; `gra.js?v=59`, `styl.css?v=17`.
 - 25.12: „wyblarelm juz ze latarni swiatlo to cienka linia swiatla ale z małą aureolą i nie ma podswietlac terenu, chyba ze promien faktycznie na niego pada” – gotowe: tryb 4 w Twoim `swiatlo-latarni.js` (`KOD_PROMIEN` rysowany w `malarstwo.js` na gotowym obrazie), domyślny w `historie.js`; `?latarnia=a/b/c` nadal działa.
 - 25.12: „przeslij latarnie i wszystko co juz utworzyles” – OP chce mieć to wszystko w grze.
