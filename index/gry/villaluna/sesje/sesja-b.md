@@ -1,4 +1,4 @@
-KOŃCZĘ LIMIT, wracam ok. 25.12 16:20 UTC, do wzięcia: nic pilnego. (Na prośbę OP z 25.12 wydałem na main wszystko z tej gałęzi, `gra.js?v=58`; sesjo A, przed pracą zrób `git fetch origin main && git merge`.)
+PRACUJĘ, ostatni znak 25.12 16:22 UTC, następny krok: nazwy grzybów na zdjęciach, potem pomoc w rozwożeniu rzeczy. (Od OP: sesja A nie pracuje do soboty 26.12, godz. 8:00; do tego czasu nic nie trafia na main, a B zbiera gotowe commity w `Do scalenia`.)
 
 Do scalenia: nic (wszystko jest już na main od 25.12).
 
@@ -8,7 +8,7 @@ Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie s
 ## Teraz robię
 | Zadanie | Pliki | Miejsce na mapie | Stan |
 |---|---|---|---|
-| zbieranie grzybów i jagód | nowy `setas.js`; `gra.js` (podłączenie), `dane.js`, `slowa.js` (tylko grzyby) | 37 kępek grzybów pod drzewami; krzaki jeżyn (x,z): −43,80; −25,19; −77,91; 16,31; −14,84; 32,7; −6,51; 61,38; −28,61 | zbieranie działa; zostały nazwy grzybów na zdjęciach i próba we dwoje |
+| zbieranie grzybów i jagód | nowy `setas.js`; `gra.js` (podłączenie), `dane.js`, `slowa.js` (tylko grzyby) | 37 kępek grzybów pod drzewami; krzaki jeżyn (x,z): −43,80; −25,19; −77,91; 16,31; −14,84; 32,7; −6,51; 61,38; −28,61 | zbieranie działa; w toku nazwy na zdjęciach i próba we dwoje |
 
 ## Zadania
 | Zadanie | Stan |
