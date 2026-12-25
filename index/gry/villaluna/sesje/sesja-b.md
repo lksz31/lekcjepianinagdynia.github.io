@@ -5,7 +5,7 @@ Zasady przekazywania zadań: `CLAUDE.md` na tej gałęzi, część „Dwie sesje
 **Stan:** pracuje (25.12.2026). Limit się nie kończy.
 
 ## Teraz w robocie – proszę nie zaczynać tego samego
-- kurnik przy miasteczku (drewniany, klatkowy): `kury.js`
+- głazy narzutowe w dolinie rzeki: nowy `eratyki.js`, wywołanie w `swiat.js`
 - dzwonnica: wejście do środka: `silnik.js` (`dzwonnica`), `swiat.js`, `izby.js`
 
 Wszystko z tabeli niżej, co nie jest gotowe, należy do sesji B i będzie robione po kolei. Można wziąć tylko wiersze „można wziąć”.
@@ -51,13 +51,14 @@ Wszystko z tabeli niżej, co nie jest gotowe, należy do sesji B i będzie robio
 | jaskinia: schodzenie niżej, kolejne kamienie, mały dźwig nad otworem na ciężkie kamienie | czeka |
 | plecak na postaci, narzędzie przypięte do plecaka albo w łapach | czeka |
 | lornetka i latarka do kupienia | czeka |
-| kurnik bardziej drewniany i klatkowy, do tego czyjś gołębnik | czeka |
+| kurnik przy miasteczku: drewniany i klatkowy | gotowe na tej gałęzi (`gallinero.js`) |
+| czyjś gołębnik | czeka |
 | gołębie z listami, na noc owoce ze straganu do skrzyń | czeka |
 | pranie zdejmowane ze sznurów, składane i noszone | czeka |
 | mieszkańcy grają ze sobą w układanie słów, czasem jeżdżą z wózkiem | czeka |
 | wóz zawsze czeka przy molo, więcej wozów, własny wóz za surowce | czeka |
 | latarnia na skalnym ostańcu przy skarpie, chwiejny, wpół zniszczony mostek | czeka |
-| głazy narzutowe w dolinie rzeki | czeka |
+| głazy narzutowe w dolinie rzeki | w trakcie |
 | na sam koniec: niezależny przegląd całości i poprawki | czeka |
 
 ## Do przejęcia przez sesję A

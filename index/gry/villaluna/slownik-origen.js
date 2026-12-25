@@ -1427,6 +1427,11 @@ la perla|perła|łac. perna „udziec” (od kształtu muszli)
 el permiso|pozwolenie|łac. permissum
 el perro|pies|pochodzenie nieznane: jedna z zagadek hiszpańskiego
 la persona|osoba|łac. persona „maska aktora”
+la jaula|klatka|łac. caveola „mała klatka”
+el listón|listwa|od lista „pasek”
+la tejuela|gont|od teja „dachówka”
+la portezuela|drzwiczki|od puerta „drzwi”
+la persiana|żaluzja, roleta|od Persji, przez fr. persienne
 la pesa|odważnik; ciężarek|od pesar „ważyć”
 la pesca|połów|od pescar
 el pescado|ryba (na talerzu)|łac. piscis
