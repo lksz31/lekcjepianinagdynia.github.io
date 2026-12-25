@@ -1,4 +1,4 @@
-KOŃCZĘ LIMIT, wracam ok. 11:25 UTC, do wzięcia: nic nowego poza tym, co sesja A już wzięła.
+PRACUJĘ, ostatni znak 10:45 UTC, limit się kończy (następna przerwa do ok. 11:25 UTC), następny krok: zatwierdzanie i powtarzanie zdania, długie zdania.
 
 Do scalenia: `3761f220` (własne zdjęcia z polaroida na sznurku u cioci; scalone z main `327fcaaa`; `narzedzia/start.cjs` bez błędów, zrzuty z komputera i telefonu, sprawdzone też we dwoje)
 
@@ -8,9 +8,9 @@ Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie s
 ## Teraz robię
 | Zadanie | Pliki | Miejsce na mapie | Stan |
 |---|---|---|---|
-| postacie słuchają cały czas, głośność i krzyk, zatwierdzanie zdania, długie zdania | nowy plik `uszy.js`; w `gra.js` funkcje `mow`, `panel`, `sluchaj` (nie `zagadaj`: tam teraz sesja A) | – | zaraz po powrocie |
+| zatwierdzanie i powtarzanie zdania, długie zdania | nowy plik `zdanko.js`; `sluch.js`; w `gra.js` funkcje `mow`, `panel`, `sluchaj` | – | robię |
+| postacie słuchają cały czas, głośność i krzyk | nowy plik `uszy.js`; w `gra.js` podłączenie (nie `zagadaj`: tam teraz sesja A) | – | potem |
 
-Nic nie jest rozgrzebane, wszystko jest wypchnięte.
 
 ## Zadania
 | Zadanie | Stan |
