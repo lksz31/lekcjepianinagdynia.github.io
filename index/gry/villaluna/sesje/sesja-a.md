@@ -9,8 +9,8 @@ OP prosi, żeby **obie sesje** powiadamiały się o każdym nowym zadaniu **prze
 
 | Zadanie | Pliki | Miejsce na mapie | Stan |
 |---|---|---|---|
-| światło latarni: trzy propozycje dla OP | nowy plik `swiatlo-latarni.js`, w `gra.js` jedna linia; wejście do latarni i Marina nadal Twoje | latarnia (152,−34) | zaraz |
-| rozmowy zaczynają się za każdym razem inaczej (Zorro i wszyscy) | nowy plik `powitania.js`, w `gra.js` funkcja `zagadaj` | – | potem |
+| światło latarni: trzy warianty do wyboru przez OP (na próbę: adres gry z `?latarnia=a`, `b` albo `c`; bez dopisku nic się nie zmienia) | nowy plik `swiatlo-latarni.js`, wywołanie w `historie.js`, małe wejście `faro` w `malarstwo.js`; wejście do latarni i Marina nadal Twoje | latarnia (152,−34) | czeka na wybór OP |
+| rozmowy zaczynają się za każdym razem inaczej (Zorro i wszyscy) | nowy plik `powitania.js`, w `gra.js` funkcja `zagadaj` | – | **teraz** |
 | latające mewy i inne zwierzęta wybrzeża | nowy plik `ptaki.js` (nie Twoje gołębie), dotyka `obejscia.js` | port, plaża, klif, kanion, łąki | potem |
 | obora z dojeniem, chlewik, suszarnia mięsa, mleko i mięso dla znajomych | nowy plik `obora.js`, dotyka `obejscia.js`, `zajecia.js` | przy domu Maríi i przy polu | potem |
 
