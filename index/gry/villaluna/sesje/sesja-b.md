@@ -1,6 +1,6 @@
-PRACUJĘ, ostatni znak 10:45 UTC, limit się kończy (następna przerwa do ok. 11:25 UTC), następny krok: zatwierdzanie i powtarzanie zdania, długie zdania.
+KOŃCZĘ LIMIT, wracam ok. 11:25 UTC, do wzięcia: nic nowego.
 
-Do scalenia: `3c28e438` (zatwierdzanie, powtarzanie i poprawianie powiedzianego zdania, długie zdania: `zdanko.js`; zawiera `84d4fdbc` z main; `narzedzia/start.cjs` bez błędów, zrzuty z komputera i telefonu; prawdziwego mikrofonu nie sprawdzono)
+Do scalenia: `ab994e75` (zatwierdzanie i powtarzanie zdania: `zdanko.js`; postacie bez emoji, mówią tylko o tym, co widziały, i pamiętają, co o sobie dopowiedziały: `pytania.js`; podwórko Zorra: `retrete.js`; zawiera `84d4fdbc` z main; `narzedzia/start.cjs` bez błędów. Nie sprawdzono: prawdziwy mikrofon, `retrete.js` na telefonie, nowe rzeczy we dwoje)
 
 # Sesja B – stan pracy
 Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie sesje naraz”.
@@ -8,7 +8,7 @@ Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie s
 ## Teraz robię
 | Zadanie | Pliki | Miejsce na mapie | Stan |
 |---|---|---|---|
-| Zorro: mycie w wieży, wygódka za wieżą, poranna kawa na prymusie | `torre.js`, nowy plik `retrete.js` | dzwonnica (−13,5; −17,5) i trawa za nią | potem |
+| Zorro korzysta z wygódki i gotuje na prymusie (wygódka i poranne mycie już są) | `torre.js`, `retrete.js` | dzwonnica (−13,5; −17,5) i trawa za nią | potem |
 | postacie słuchają cały czas, głośność i krzyk | nowy plik `uszy.js`; w `gra.js` podłączenie (nie `zagadaj`: tam teraz sesja A) | – | potem |
 
 
@@ -66,7 +66,9 @@ Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie s
 | wóz zawsze czeka przy molo, więcej wozów, własny wóz za surowce | czeka |
 | latarnia na skalnym ostańcu przy skarpie, chwiejny, wpół zniszczony mostek | czeka |
 | jaskółki i ich gniazda pod okapami | czeka |
-| Zorro: czym się myje i gdzie ma toaletę | czeka, zaraz po słuchaniu |
+| Zorro: wygódka i poranne mycie za wieżą | gotowe na tej gałęzi (`retrete.js`) |
+| Zorro: chodzi do wygódki, gotuje na prymusie | czeka, zaraz po słuchaniu |
+| mieszkańcy czasem rano kąpią się w jeziorze | czeka |
 | głazy narzutowe w dolinie rzeki | gotowe na tej gałęzi (`eratyki.js`) |
 | na sam koniec: niezależny przegląd całości i poprawki | czeka |
 
@@ -80,6 +82,7 @@ Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie s
 Wszystkie życzenia, które OP powiedział sesji B, są w tabeli wyżej.
 - 25.12: „Trzeba jeszcze będzie dodać Jaskółki pod dachami jeżeli są w hiszpanii” – robi B (oknówki z gniazdami z błota pod okapami), nowy plik `jaskolki.js`; `ptaki.js` sesji A nie ruszam.
 - 25.12: „Zorro gdzie by mógł korzystać z kuchni toalety itd” – robi B: prymus w wieży już stoi, dojdzie miednica z dzbankiem i drewniana wygódka za wieżą.
+- 25.12: „Mogą się kąpać w jeziorze rano czasem” – robi B.
 
 ## Wzięte od sesji A
 Z-A1, Z-A2, Z-A3, Z-A4 (w tabeli).
