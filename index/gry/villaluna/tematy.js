@@ -75,6 +75,12 @@ Necesito una herramienta.|una herramienta|narzędzie|herramientas necesito
 ¡Gracias!|gracias|dziękuję|si
 Quizás más tarde.|más tarde|później|luego despues quizas
 ¿Jugamos a las letras?|las letras|litery|jugamos jugar juego partida
+¿Necesitas algo para el horno?|el horno|piec|necesitas harina trigo huevos miel vender
+¿Necesitas material para el taller?|el material|materiał|necesitas madera hierro cobre vender taller
+Quiero pagar.|pagar|płacić|quiero cuenta cuanto es dinero
+Aquí tienes.|el dinero|pieniądze|toma aqui tienes monedas pago
+Dejo la última cosa.|la última cosa|ostatnia rzecz|dejo quito ultima
+Hoy no compro nada.|no comprar nada|nic nie kupić|hoy nada compro
 Quiero comprar y vender.|el mercado|targ|comprar vender compro vendo precio
 ¿Puedo ver los muebles?|los muebles|meble|mueble silla mesa cama catalogo
 ¿Dónde puedo construir?|el terreno|teren, działka|donde construir sitio

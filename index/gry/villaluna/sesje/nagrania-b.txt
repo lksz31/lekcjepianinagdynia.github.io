@@ -290,3 +290,81 @@ N289|każda postać|¿Por dónde íbamos?|charla.js
 N290|każda postać|Ya se ha ido. Sigue.|charla.js
 N291|każda postać|¡Ven, ven! Esto te interesa.|charla.js
 N292|każda postać|Acércate, que hay sitio.|charla.js
+N293|pedro|Dame algo que no se estropee.|handel.js
+N294|kram|¿Como tú?|handel.js
+N295|pedro|Como una silla.|handel.js
+N296|kram|Naranjas, entonces. Cinco monedas.|handel.js
+N297|pedro|Toma.|handel.js
+N298|kram|Y tráeme la silla cuando quieras.|handel.js
+N299|duende|¿Tienes algo que haga ruido?|handel.js
+N300|kram|Una zanahoria. Cruje.|handel.js
+N301|duende|¡Cruje, cruje, cruje! ¿Cuánto cuesta?|handel.js
+N302|duende|Dos monedas. Lo sé, lo sé, lo sé.|handel.js
+N303|kram|Cómetela lejos de la siesta.|handel.js
+N304|luis|Medio kilo de tomates, por favor.|handel.js
+N305|kram|¿Medio? Los maestros coméis poco.|handel.js
+N306|luis|Los maestros cobramos poco.|handel.js
+N307|kram|Anda. Seis monedas, y te pongo uno más.|handel.js
+N308|luis|Gracias, Lola.|handel.js
+N309|kram|Que no se enteren los demás.|handel.js
+N310|rosa|¿Estas naranjas son de hoy?|handel.js
+N311|kram|De esta mañana, Rosa.|handel.js
+N312|rosa|Huelen a ayer.|handel.js
+N313|kram|Contigo siempre pierdo. Cuatro monedas.|handel.js
+N314|rosa|Así me gusta.|handel.js
+N315|kram|Hasta mañana, jefa.|handel.js
+N316|ines|Dos naranjas para el camino.|handel.js
+N317|kram|¿Muchas cartas hoy?|handel.js
+N318|ines|Muchas cartas y pocas respuestas.|handel.js
+N319|kram|Siete monedas. La sonrisa es gratis.|handel.js
+N320|ines|Entonces me llevo dos sonrisas.|handel.js
+N321|kram|Toma. Y no corras.|handel.js
+N322|maria|¿Cuánto cuestan las zanahorias?|handel.js
+N323|kram|Para ti, tres monedas.|handel.js
+N324|maria|¿Y mi queso? Ayer costaba el doble.|handel.js
+N325|kram|Es que tu queso es famoso.|handel.js
+N326|maria|Toma tres. Y baja el queso.|handel.js
+N327|kram|Lo bajo… mañana.|handel.js
+N328|pedro|Lo de siempre, Paco.|handel.js
+N329|paco|Lo de siempre: el más tostado.|handel.js
+N330|pedro|¿Cuánto es?|handel.js
+N331|paco|Tres monedas. Desde hace diez años.|handel.js
+N332|pedro|Pues no subas el precio.|handel.js
+N333|paco|Pues no subas tú las sillas.|handel.js
+N334|ines|¡Buenos días, Paco! ¿Queda pan?|handel.js
+N335|paco|Para ti, siempre.|handel.js
+N336|ines|¿Y para los demás?|handel.js
+N337|paco|Para los demás, hasta las diez.|handel.js
+N338|ines|Tres monedas. Cuéntalas bien.|handel.js
+N339|paco|Tú cuentas mejor que yo.|handel.js
+N340|luis|La silla de la escuela cojea.|handel.js
+N341|pedro|¿La silla o el niño?|handel.js
+N342|luis|Los dos. Empieza por la silla.|handel.js
+N343|pedro|Ocho monedas. Mañana no cojea.|handel.js
+N344|luis|Aquí tienes.|handel.js
+N345|luz|Se me ha roto un candelero.|handel.js
+N346|pedro|¿Otra vez?|handel.js
+N347|luz|Las velas pesan más de noche.|handel.js
+N348|pedro|Eso no es verdad.|handel.js
+N349|luz|Pero suena bien. ¿Diez monedas?|handel.js
+N350|pedro|Un sello, por favor.|handel.js
+N351|ines|¡Pedro escribe! ¿A quién?|handel.js
+N352|pedro|A la fábrica de tornillos.|handel.js
+N353|ines|Qué romántico. Dos monedas.|handel.js
+N354|pedro|Toma. Y no lo cuentes.|handel.js
+N355|ines|Soy cartera, no una radio.|handel.js
+N356|luz|Quiero un sello bonito.|handel.js
+N357|ines|Me queda uno con un barco.|handel.js
+N358|luz|Ese.|handel.js
+N359|ines|¿Y la carta? ¿Para quién es?|handel.js
+N360|luz|Es para mi pared. Dos monedas, ¿no?|handel.js
+N361|ines|A tu pared le va a gustar.|handel.js
+N362|ines|Hoy no me queda dinero. Primero tengo que vender.|handel.js
+N363|ines|¡Qué bonitas! Cuatro monedas por cada una.|handel.js
+N364|ines|Dos monedas por cada una. No están mal.|handel.js
+N365|ines|¡Qué bonitas! Tres monedas por cada una.|handel.js
+N366|kram|Bien.|cesta.js
+N367|kram|Gracias. ¡Que aproveche!|cesta.js
+N368|kram|Gracias, cielo. ¡Vuelve mañana!|cesta.js
+N369|kram|En esa cesta no cabe nada más.|cesta.js
+N370|kram|¡Eh! La cesta se queda aquí.|cesta.js

@@ -1449,6 +1449,13 @@ el nivel|poziom|łac. libella „poziomica”
 la noche|noc|łac. nox
 el nombre|imię, nazwa|łac. nomen
 la costumbre|zwyczaj, przyzwyczajenie|łac. consuetudo; ang. „custom”
+la jefa|szefowa|od jefe „szef”, z franc. chef
+enterar|powiadamiać; enterarse: dowiadywać się|od entero „cały”
+el candelero|świecznik|od candela „świeca”
+la fábrica|fabryka|łac. fabrica „warsztat”
+romántico|romantyczny|franc. romantique
+el material|materiał|łac. materialis
+enterarse|dowiadywać się|od entero „cały”: poznać całość
 la parra|winorośl prowadzona na podporach|może z gockiego parra „krata”
 el cucharón|chochla|od cuchara „łyżka”
 el racimo|kiść, grono|łac. racemus
