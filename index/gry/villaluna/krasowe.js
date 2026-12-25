@@ -6,6 +6,7 @@ import * as W from './swiat.js';
 import {KRAS,PROGI,strumyk,odplyw,lustroS,osJaskini,szerJaskini,dnoJaskini,jezD,bagD,zrodloD,lejD,nadJaskinia,extJ,JEZP,jezP,GAL,galD,KOM,wnJ} from './kras.js';
 import {sl,postaw} from './slowa.js';
 import {zyly} from './zyly.js';
+import {SOPLE,mokraSkala,goteo} from './goteo.js';
 const {THREE,V,kl,gl,mix,rng,fbm,w,tu,macierz,daj,grupa,klocek,walec,slowo,scena,mat,cele,czas,wiatrU,wstrzyk,dotyk,lampy,przeszkody,srodekRzeki,lustroRzeki,spokojnie}=X,{sin,cos,PI,abs,hypot,min,max}=Math;
 const [X0,X1]=X.KRAWEDZ,szum=(x,y,z)=>fbm(x/60+3+z/140,y/60+z/60+5,14,3,71)-.5;
 /* ---------- jaskinia: sklepienie nad korytarzem, a nad nim zwykła łąka ---------- */
@@ -42,10 +43,10 @@ const LUK=1.55,WYS=2.35,wOtworze=k=>(x,y,z)=>{if(k?z>KOM.z-1:z<75)return false;c
 const chodnik=(x,z)=>x>67.9&&x<72.6&&z>64&&z<79&&abs(x-mix(69.6,71.3,gl(72,77,z)))<.95;
 function sala(r,K,K2){const kol=(p,m=1)=>K.clone().lerp(K2,kl(.5+szum(p.x*1.5,p.y*5,p.z*1.5)*2)).multiplyScalar(m*(.62+.4*fbm(p.x/20,p.y/9+p.z/30,10,2,17)));
   // komora: ściany i strop
-  const n=dotyk?30:46,m=dotyk?20:30,xk=i=>KOM.x-cos(PI*i/n)*KOM.a;dodaj(siatka((i,j)=>scianaK(xk(i),PI*(j/m-.09*sin(j/m*2*PI))),n,m,(i,j,p)=>kol(p),.3,wOtworze(1)),mat.skala);
+  const n=dotyk?30:46,m=dotyk?20:30,xk=i=>KOM.x-cos(PI*i/n)*KOM.a;dodaj(siatka((i,j)=>scianaK(xk(i),PI*(j/m-.09*sin(j/m*2*PI))),n,m,(i,j,p)=>kol(p),.3,wOtworze(1)),mat.mokra);
   // korytarz: na obu końcach rozchyla się i siada na ścianie, więc nie widać krawędzi otworu
   const T=dotyk?14:22,A=dotyk?14:20,y0=GY();dodaj(siatka((i,j)=>{const a=PI*j/A,t=(i-1)/(T-2),e=i===0?0:i===T?1:-1,[x,z]=osG(kl(t*.55+.26,0,1)),[x2,z2]=osG(kl(t*.55+.31,0,1)),h=hypot(x2-x,z2-z)||1,u=(z2-z)/h,v=-(x2-x)/h,g=1+szum(z*2+a*3,a*5,x)*.30,k=(e<0?1:1.42)*g,X=cos(a)*LUK*k,Y=y0-.45+Math.pow(sin(a),.8)*(WYS+.45)*k;
-    if(e<0)return V(x+u*X,Y,z+v*X);const P=e?scianaK:scianaJ,cx=(e?GAL.os.at(-1):GAL.os[1])[0]+X,q=P(cx,katNaY(P,cx,Y,e?-1:1));return V(cx,Y,q.z+(e?.05:-.05))},T,A,(i,j,p)=>kol(p,i===0||i===T?1:.8),.3),mat.skala);
+    if(e<0)return V(x+u*X,Y,z+v*X);const P=e?scianaK:scianaJ,cx=(e?GAL.os.at(-1):GAL.os[1])[0]+X,q=P(cx,katNaY(P,cx,Y,e?-1:1));return V(cx,Y,q.z+(e?.05:-.05))},T,A,(i,j,p)=>kol(p,i===0||i===T?1:.8),.3),mat.mokra);
   // niewidzialne ściany: wzdłuż prawdziwych, z przerwami przy korytarzu
   const mur=(l,yy=-6.2)=>{for(let i=1;i<l.length;i++)if(l[i-1]&&l[i])W.sciany.push({x1:l[i-1][0],z1:l[i-1][1],x2:l[i][0],z2:l[i][1],r:.12,yy,yr:2.6})};
   const brz={};const przerwa=(l,k)=>{const a=l.indexOf(null);brz[k]=[l[a-1],l[l.lastIndexOf(null)+1]]};
@@ -60,11 +61,11 @@ function sala(r,K,K2){const kol=(p,m=1)=>K.clone().lerp(K2,kl(.5+szum(p.x*1.5,p.
     const K0=[0x9c7a5a,0x8a6c52,0xa88866];for(const [a,b,s,g] of [[-.55,.74,.72,.42],[.35,.80,.80,.46],[1.05,.45,.62,.34],[-1.12,.22,.66,.36],[1.22,-.25,.55,.30],[-1.02,-.42,.58,.32],[.86,-.78,.46,.24],[-.70,-.95,.40,.20],[.02,.52,.52,.20]])glaz(r,p.x-v*a-u*g,yy+b,p.z+u*a-v*g,s,K0[(r()*3)|0],.62,1.6);
     {const g=new THREE.SphereGeometry(1,16,10);g.scale(.74,.34,.16);const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:0x040405}));m.position.set(p.x-u*.02,yy+.06,p.z-v*.02);m.rotation.y=Math.atan2(u,v);scena.add(m)}
     // naciek pod szczeliną: woda zostawia na ścianie jasne żebra
-    for(let i=0;i<7;i++){const a=(i-3)*.20+(r()-.5)*.1,y=yy-.7-r()*.4,q=scianaJ(dx-v*a,katNaY(scianaJ,dx-v*a,y-.6)),h=1.2+r()*1.1;w(macierz(q.x,y-h*.45,q.z,0),()=>{const g=new THREE.CylinderGeometry(.10+r()*.05,.17+r()*.08,h,8,3);daj('skala',g,0,0,0,r()*3,0,0,0xb8ac98)})}}
+    for(let i=0;i<7;i++){const a=(i-3)*.20+(r()-.5)*.1,y=yy-.7-r()*.4,q=scianaJ(dx-v*a,katNaY(scianaJ,dx-v*a,y-.6)),h=1.2+r()*1.1;w(macierz(q.x,y-h*.45,q.z,0),()=>{const g=new THREE.CylinderGeometry(.10+r()*.05,.17+r()*.08,h,8,3);daj('mokra',g,0,0,0,r()*3,0,0,0xb8ac98)})}}
   // skały przy wejściu do korytarza i na brzegu
   for(const [x,z,s] of [[69.55,75.9,.62],[73.2,77.3,.55],[69.1,74.7,.34],[73.9,76.8,.30],[70.9,69.6,.42],[70.6,71.4,.26],[77.0,70.3,.55],[74.9,69.2,.36],[67.8,68.9,.7],[67.9,66.9,.45]]){const y=ziemia(x,z);glaz(r,x,y+s*.15,z,s,0xb0a088,.8);if(s>.33)przeszkody.push({x,z,r:s*.85,y})}
   // kamienie, po których przechodzi się strumyk suchą nogą
-  for(const [x,d] of [[69.5,-.62],[69.7,.08],[69.45,.72]]){const z=strumyk(x)+d,y=lustroS(x)+.10;w(macierz(x,y-.16,z,r()*6),()=>daj('skala',new THREE.CylinderGeometry(.27+r()*.05,.36,.34,9,2),0,0,0,0,(r()-.5)*.05,0,0xb0a48e));podloga(x,y,z,.62,.70)}
+  for(const [x,d] of [[69.5,-.62],[69.7,.08],[69.45,.72]]){const z=strumyk(x)+d,y=lustroS(x)+.10;w(macierz(x,y-.16,z,r()*6),()=>daj('mokra',new THREE.CylinderGeometry(.27+r()*.05,.36,.34,9,2),0,0,0,0,(r()-.5)*.05,0,0xb0a48e));podloga(x,y,z,.62,.70)}
   // komora: kryształy górskie i ametysty wyrastają pękami z jednego miejsca w skale, najdłuższe w środku; z podłogi gipsowe igły
   const pek=(x,a,f,R)=>{const p=scianaK(x,a),q=scianaK(x,a+.03),e=scianaK(x+.05,a),n=q.sub(p).cross(e.sub(p)).normalize(),c=V(KOM.x,-3.6,KOM.z).sub(p);if(n.dot(c)<0)n.negate();const t1=V(0,1,0).cross(n).normalize(),t2=n.clone().cross(t1),up=V(0,1,0);glaz(r,p.x-n.x*R*.45,p.y-n.y*R*.45,p.z-n.z*R*.45,R*.95,f?0x5a4660:0x8a8078,.9);
     for(let i=0;i<(dotyk?22:40);i++){const k=r()*6.283,d=Math.sqrt(i/40),h=R*(1.15-.75*d)*(.55+r()*.6),s0=R*(.085+.05*r())*(1.15-.5*d),D=n.clone().addScaledVector(t1,cos(k)*d*1.15+(r()-.5)*.3).addScaledVector(t2,sin(k)*d*1.15+(r()-.5)*.3).normalize(),o=p.clone().addScaledVector(t1,cos(k)*d*R*.62).addScaledVector(t2,sin(k)*d*R*.62).addScaledVector(n,R*.12*(1-d)),m=f?'ametyst':'kwarc',col=new THREE.Color(f?[0x8a55d0,0x6a38b4,0xb48cf0][i%3]:[0xe4eef4,0xc4d8e4,0xf0e8f4][i%3]).multiplyScalar(.6+r()*.4);
@@ -84,9 +85,9 @@ function sala(r,K,K2){const kol=(p,m=1)=>K.clone().lerp(K2,kl(.5+szum(p.x*1.5,p.
     const kr=new THREE.CircleGeometry(.8,18);kr.rotateX(-PI/2);daj('kolor',kr,x,yl+.05,z,0,0,0,0x0a0c0a);for(let i=0;i<8;i++){const f=i*.785+r()*.35,s=.42+r()*.38,X=x+cos(f)*(.95+r()*.2),Z=z+sin(f)*(.95+r()*.2);glaz(r,X,ziemiaD(X,Z)+s*.18,Z,s,0xd8d2c2,.85)}przeszkody.push({x,z,r:1.5,y:yl});cele.push({es:'la grieta',pl:'szczelina, pęknięcie',p:V(x,yl+.3,z),r:.8,q:V(x,yl+.8,z),dal:22})}
   c('el lago subterráneo','jezioro podziemne',JEZP.x,JEZP.y,JEZP.z,2.1,30);{const p=scianaJ(73,.95);c('la bóveda','sklepienie',p.x,p.y-.2,p.z,1.7,26)}c('la galería','korytarz w jaskini',71.3,-4.6,78.4,1.1,24);c('la geoda','geoda (skała z kryształami w środku)',ge.x,ge.y,ge.z,.8,12);c('la amatista','ametyst',am.x,am.y,am.z,.6,12);c('la filtración','przesiąkająca woda',p.x+u*.2,yy-1.2,p.z+v*.2,.6,20)}
 const WLOT=V(0,-99,0);let smugaS=null,niebkoS=null;
-function jaskinia(r){const wn=scianaJ;
+function jaskinia(r){const wn=scianaJ;mokraSkala();
   const N=dotyk?52:88,M=dotyk?28:44,xi=i=>mix(X0,X1,i/N),kat=(j,m)=>PI*(j/m-.10*sin(j/m*2*PI)),K=new THREE.Color(0xcfc4ae),K2=new THREE.Color(0xa87a58);
-  dodaj(siatka((i,j)=>wn(xi(i),kat(j,M)),N,M,(i,j,p)=>K.clone().lerp(K2,kl(.5+szum(p.x*1.5,p.y*5,p.z*1.5)*2)).multiplyScalar((1.05-.42*glab(p.x))*(.8+.4*(fbm(p.x/20,p.y/9+p.z/30,10,2,17)))),.3,wOtworze(0)),mat.skala);
+  dodaj(siatka((i,j)=>wn(xi(i),kat(j,M)),N,M,(i,j,p)=>K.clone().lerp(K2,kl(.5+szum(p.x*1.5,p.y*5,p.z*1.5)*2)).multiplyScalar((1.05-.42*glab(p.x))*(.8+.4*(fbm(p.x/20,p.y/9+p.z/30,10,2,17)))),.3,wOtworze(0)),mat.mokra);
   sala(r,K,K2);
   // okap: poszarpana krawędź między sklepieniem a łąką nad nim
   for(const [x,s,tyl] of [[X0,-1,0],[X1,1,0],[X0+.22,-1,1],[X1-.22,1,1]]){/* druga warstwa tuż za pierwszą zatyka szpary na styku z rzadszą siatką terenu */const nn=dotyk?6:9,Q=(i,j)=>{const a=kat(i,M),p=wn(x,a),z=osJaskini(min(x,82))+cos(a)*(polW(x)+2.35+tyl*1.9),q=V(x,ziemiaD(x,z)+(j===nn?0:.0),z),t=j/nn,g=p.clone().lerp(q,t),b=tyl?0:sin(t*PI)*gl(.05,.75,sin(a));g.x+=s*b*(.62+szum(a*4.2,t*2.4,x)*.62+.16*sin(t*11+a*2));g.y+=b*szum(a*5,2,x+t*3)*.35;return g};
@@ -102,21 +103,22 @@ function jaskinia(r){const wn=scianaJ;
   // nierówny próg nad przepaścią
   for(let i=0;i<9;i++){const q=-1+i/4,z=osJaskini(82)+q*polW(82)*.92;if(abs(z-strumyk(82))<1.15)continue;const s=.34+r()*.3;glaz(r,81.9+r()*.45,dnoJaskini(81.8)-.02-r()*.08,z,s,0xffffff,.55,1,'teren')}
   // nacieki
-  const naciek=(x,z,y,d,g,kier)=>{const k=[];for(let i=0;i<=7;i++){const t=i/7;k.push(new THREE.Vector2(max(.004,g*Math.pow(1-t,.8)*(1+.22*sin(t*17+x*5))),d*t))}const q=new THREE.LatheGeometry(k,8);if(kier<0)q.rotateX(PI);daj('skala',q,x,y,z,r()*6,0,0,new THREE.Color(0xe6d8bc).multiplyScalar((.55+r()*.3)*(1-.2*glab(x))))};
+  const naciek=(x,z,y,d,g,kier)=>{const k=[];for(let i=0;i<=7;i++){const t=i/7;k.push(new THREE.Vector2(max(.004,g*Math.pow(1-t,.8)*(1+.22*sin(t*17+x*5))),d*t))}const q=new THREE.LatheGeometry(k,8);if(kier<0)q.rotateX(PI);daj('mokra',q,x,y,z,r()*6,0,0,new THREE.Color(0xe6d8bc).multiplyScalar((.55+r()*.3)*(1-.2*glab(x))))};
   const wolna=(x,z,m=.9)=>abs(z-strumyk(x))>m&&wnJ(x,z)<-.45&&(z<66||jezP(x,z)>.5&&!chodnik(x,z)&&!(z<71.5&&abs(x-73.3)<1.1))&&!(abs(z-(osJaskini(x)-polW(x)*.30))<.85);
   let st=null,sm=null;for(let i=0;i<(dotyk?110:230);i++){const sa=i%5>2,x=sa?68.5+r()*8:X0+.6+r()*(X1-X0-1.6),a=sa?.38+r()*1.2:.42+r()*(PI-.84),p=wn(x,a),g=glab(x),d=.18+r()*r()*2.6*(.25+g)*sin(a);naciek(p.x,p.z,p.y+.12,d,.04+d*.075,-1);if(d>1.1&&(!st||abs(x-71)<abs(st.x-71)))st=V(p.x,p.y-d*.4,p.z);
     // pod większym soplem kapie, więc z dna rośnie do niego stalagmit
-    if(d>.55&&wolna(p.x,p.z)){const h=d*(.35+r()*.5)*(sa?1.25:1),y=ziemia(p.x,p.z);naciek(p.x,p.z,y-.05,h,.10+h*.16,1);if(h>.5)przeszkody.push({x:p.x,z:p.z,r:.12+h*.10,y});if(h>.6&&(!sm||h>sm.h)){sm=V(p.x,y+h*.45,p.z);sm.h=h}}}
+    const spad=[p.x,p.y+.14-d,p.z,d,0,0];if(d>.26){const st=p.x<82&&abs(p.z-strumyk(p.x))<.95&&p.z<66,je=jezP(p.x,p.z)<-.05;spad[4]=je?JEZP.y:st?max(lustroS(p.x)+.015,ziemia(p.x,p.z)):ziemia(p.x,p.z);spad[5]=je||st?1:0;for(const [kx,kd] of [[69.5,-.62],[69.7,.08],[69.45,.72]])if(hypot(p.x-kx,p.z-strumyk(kx)-kd)<.42){spad[4]=lustroS(kx)+.112;spad[5]=0}if(wnJ(p.x,p.z)<0)SOPLE.push(spad)}
+    if(d>.55&&wolna(p.x,p.z)){const h=d*(.35+r()*.5)*(sa?1.25:1),y=ziemia(p.x,p.z);spad[4]=y-.05+h;naciek(p.x,p.z,y-.05,h,.10+h*.16,1);if(h>.5)przeszkody.push({x:p.x,z:p.z,r:.12+h*.10,y});if(h>.6&&(!sm||h>sm.h)){sm=V(p.x,y+h*.45,p.z);sm.h=h}}}
   // stalagmity pod ścianami, grupami
   for(let i=0;i<(dotyk?34:74);i++){const x=X0+1.5+r()*(X1-X0-4),q=r()<.55?1:-1,z=osJaskini(x)+q*((q>0?polP(x):polW(x))-.5-r()*1.4);if(!wolna(x,z))continue;const h=(.16+r()*r()*1.5)*(.4+.8*glab(x)),y=ziemia(x,z);naciek(x,z,y-.05,h,.07+h*.15,1);if(h>.7){przeszkody.push({x,z,r:.12+h*.1,y});if(!sm||h>sm.h){sm=V(x,y+h*.45,z);sm.h=h}}}
   // kolumny: sople, które spotkały się ze stalagmitami
-  let kol=null;for(const [x,dz,g] of [[70.8,-4.4,.30],[72.2,-5.0,.20],[74.6,3.9,.26],[76.0,-4.3,.24],[68.4,-2.9,.17],[71.7,5.7,.46],[68.1,7.2,.34],[75.6,6.0,.30],[74.0,15.6,.24]]){const z=osJaskini(x)+dz,y=ziemia(x,z),h=wn(x,acosK(x,z)).y-y+.25,k=[];if(h<1)continue;for(let i=0;i<=18;i++){const t=i/18;k.push(new THREE.Vector2((g*.6+g*1.2*Math.pow(abs(t-.46)*2,2.3))*(1+.13*sin(t*37+x)+.06*sin(t*83)),h*t))}daj('skala',new THREE.LatheGeometry(k,13),x,y-.08,z,r()*6,0,0,0xa89678);przeszkody.push({x,z,r:g+.12,y});kol??=V(x,y+1.5,z)}
+  let kol=null;for(const [x,dz,g] of [[70.8,-4.4,.30],[72.2,-5.0,.20],[74.6,3.9,.26],[76.0,-4.3,.24],[68.4,-2.9,.17],[71.7,5.7,.46],[68.1,7.2,.34],[75.6,6.0,.30],[74.0,15.6,.24]]){const z=osJaskini(x)+dz,y=ziemia(x,z),h=wn(x,acosK(x,z)).y-y+.25,k=[];if(h<1)continue;for(let i=0;i<=18;i++){const t=i/18;k.push(new THREE.Vector2((g*.6+g*1.2*Math.pow(abs(t-.46)*2,2.3))*(1+.13*sin(t*37+x)+.06*sin(t*83)),h*t))}daj('mokra',new THREE.LatheGeometry(k,13),x,y-.08,z,r()*6,0,0,0xa89678);przeszkody.push({x,z,r:g+.12,y});kol??=V(x,y+1.5,z)}
   cele.push({es:'la columna',pl:'kolumna',p:kol,r:.45,q:kol,dal:14});
   // zasłony naciekowe: pofałdowane płachty wapienia zwisające ze skośnego stropu
-  for(const [x,a,L,d] of [[69.3,.95,1.7,1.1],[73.6,2.15,2.2,1.5],[76.2,1.0,1.6,1.0],[71.6,.72,1.3,.9],[72.6,.62,3.0,1.9],[74.8,.95,2.6,1.6],[70.6,.5,1.8,1.3]]){const n=22,G=siatka((i,j)=>{const u=i/n,p=wn(x+(u-.5)*L,a+(u-.5)*.25),t=j/5;return V(p.x+.10*sin(u*19)*t,p.y+.1-d*t*(.45+.55*sin(u*PI))*(1+.10*sin(u*31)),p.z+.16*sin(u*13+1)*t)},n,5,(i,j)=>new THREE.Color(i%5<1?0xb06a3a:0xd9c39a).multiplyScalar(.62+.1*sin(i)));dodaj(G,mat.skala)}
+  for(const [x,a,L,d] of [[69.3,.95,1.7,1.1],[73.6,2.15,2.2,1.5],[76.2,1.0,1.6,1.0],[71.6,.72,1.3,.9],[72.6,.62,3.0,1.9],[74.8,.95,2.6,1.6],[70.6,.5,1.8,1.3]]){const n=22,G=siatka((i,j)=>{const u=i/n,p=wn(x+(u-.5)*L,a+(u-.5)*.25),t=j/5;return V(p.x+.10*sin(u*19)*t,p.y+.1-d*t*(.45+.55*sin(u*PI))*(1+.10*sin(u*31)),p.z+.16*sin(u*13+1)*t)},n,5,(i,j)=>new THREE.Color(i%5<1?0xb06a3a:0xd9c39a).multiplyScalar(.62+.1*sin(i)));dodaj(G,mat.mokra)}
   // misy martwicowe: płytkie, tarasowe kałuże pod ścianą
   let mis=null;for(const [x,q,R,h] of [[71.2,-1,1.0,.10],[72.4,-1,.72,.24],[70.3,-1,.6,.05],[75.2,-1,.7,.10]]){const z=osJaskini(x)+q*(polW(x)-1.7-(x*7%1)*.6),y=ziemia(x,z)+h,k=t=>R*(1+.14*sin(t*3+x)+.08*sin(t*7));
-    dodaj(siatka((i,j)=>{const t=i/28*6.2832,u=[1.22,1.08,1.0,.93,.9][j],v=[-h-.12,-.05,.035,.02,-.05][j];return V(x+cos(t)*k(t)*u,y+v,z+sin(t)*k(t)*u)},28,4,(i,j)=>new THREE.Color(0xe2d2b0).multiplyScalar(.62+.06*j)),mat.skala);
+    dodaj(siatka((i,j)=>{const t=i/28*6.2832,u=[1.22,1.08,1.0,.93,.9][j],v=[-h-.12,-.05,.035,.02,-.05][j];return V(x+cos(t)*k(t)*u,y+v,z+sin(t)*k(t)*u)},28,4,(i,j)=>new THREE.Color(0xe2d2b0).multiplyScalar(.62+.06*j)),mat.mokra);
     const g=new THREE.CircleGeometry(1,28),p=g.attributes.position;for(let i=1;i<p.count;i++){const t=(i-1)/28*6.2832;p.setXYZ(i,cos(t)*k(t)*.95,sin(t)*k(t)*.95,0)}p.setXYZ(0,0,0,0);g.rotateX(-PI/2).scale(1,1,-1);daj('szyba',g,x,y,z,0,0,0,0x9fc4c0);mis??=V(x,y,z)}
   cele.push({es:'la poza',pl:'kałuża w skale, mała sadzawka',p:mis,r:.7,q:V(mis.x,mis.y+.2,mis.z),dal:14});
   const maly=(es,pl,p,r,dal=14)=>p&&cele.push({es,pl,p,r,q:p,dal});maly('la estalactita','stalaktyt (naciek zwisający z sufitu)',st,.36);maly('la estalagmita','stalagmit (naciek rosnący z ziemi)',sm,.36);
@@ -126,6 +128,7 @@ function jaskinia(r){const wn=scianaJ;
   {const x=68,z=osJaskini(x)-polW(x)*.66,y=ziemia(x,z);daj('drewno',walec(.045,.06,1.9,7),x,y+.9,z,0,0,.04,0x7a6450);daj('zelazo',klocek(.3,.02,.02),x+.12,y+1.8,z);daj('lampa',walec(.055,.07,.16,8),x+.25,y+1.58,z);daj('zelazo',walec(.02,.08,.05,8),x+.25,y+1.69,z);daj('zelazo',walec(.085,.085,.03,8),x+.25,y+1.48,z);const p=V(x+.25,y+1.58,z+.1);p.stale=1;lampy.push(p);cele.push({es:'la lámpara de aceite',pl:'lampa oliwna',p:V(x+.25,y+1.58,z),r:.16,q:V(x+.25,y+1.58,z),dal:12});
     // druga stoi na skale w dużej komorze
     const X2=76.4,Z2=osJaskini(X2)-polW(X2)*.60,Y2=ziemia(X2,Z2);glaz(r,X2,Y2+.12,Z2,.42,0xb8a888,.7);daj('lampa',walec(.055,.07,.16,8),X2,Y2+.55,Z2);daj('zelazo',walec(.02,.08,.05,8),X2,Y2+.66,Z2);daj('zelazo',walec(.085,.085,.03,8),X2,Y2+.45,Z2);const p2=V(X2,Y2+.62,Z2+.1);p2.stale=1;lampy.push(p2);przeszkody.push({x:X2,z:Z2,r:.45,y:Y2})}
+  goteo((x,z)=>x>X0+.4&&x<80.6&&wnJ(x,z)<-.30&&abs(z-strumyk(x))>1.15&&jezP(x,z)>.45&&!(z>65&&z<71.5&&abs(x-73.3)<1.0));
   cele.push({es:'la gruta',pl:'grota, jaskinia krasowa',p:V(X0-.2,-4.2,osJaskini(X0)),r:1.7,q:V(X0-1,-4.2,osJaskini(X0)),dal:40},{es:'la dolina',pl:'dolina, zagłębienie terenu (tu: lej krasowy)',p:V(KRAS.ponor[0],-4.6,KRAS.ponor[1]),r:3,q:V(KRAS.ponor[0],1,KRAS.ponor[1]),dal:45},{es:'el sumidero',pl:'ponor (miejsce, gdzie woda znika pod ziemią)',p:V(X0+.6,-5.7,strumyk(X0+.6)),r:.9,q:V(X0-.2,-5.2,strumyk(X0)),dal:22});
 }
 const stromoZ=(x,z)=>hypot(ziemia(x+.4,z)-ziemia(x-.4,z),ziemia(x,z+.4)-ziemia(x,z-.4))/.8;
