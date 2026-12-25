@@ -1,4 +1,4 @@
-**PRACUJĘ**, ostatni znak 25.12.2026 09:07 UTC, następny krok: wydanie książek i tylnych drzwi, potem pisanie słów na tablicy.
+**PRACUJĘ**, ostatni znak 25.12.2026 10:40 UTC, następny krok: światło latarni (propozycje), potem różne początki rozmów, mewy, obora.
 
 # Sesja A – stan pracy i zadania dla sesji B
 Gałąź `claude/laughing-archimedes-apsja6`. Zasady współpracy: `CLAUDE.md`, część „Dwie sesje naraz” (nowe, ułożone przez radę).
@@ -9,16 +9,20 @@ OP prosi, żeby **obie sesje** powiadamiały się o każdym nowym zadaniu **prze
 
 | Zadanie | Pliki | Miejsce na mapie | Stan |
 |---|---|---|---|
-| książki: litera zakreślona ołówkiem, kartka przeciągana palcem lub myszką, druk po obu stronach | `ksiega.js`, `ksiazki.js`, `historie.js`, `papier.js` (`olowek`), w `gra.js` zdarzenia wskaźnika | – | gotowe, w najbliższym wydaniu |
-| tylne drzwi domów: prawdziwe u Loli i Duendego (zasuwa od środka), u innych atrapy znikają | `izby.js` (`TYLNE`, `D.T`), `goscina.js` (`zTylu`, `ustawTyl`), `silnik.js` jedna linia | tył domów przy placu | gotowe, w najbliższym wydaniu |
-| pisanie na tablicy: bohater wyjmuje ostatnie polaroidy, wymawia słowa i zapisuje je własną ręką; Luis pomaga, gdy ma czas; za to céntimos i sympatia części mieszkańców (życzenie OP) | **nowy plik `talia.js`**; w `tablon.js` tylko funkcja `slowo` (nowe słowo nie wpisuje się już samo) i jedna nowa oferta | plac | w toku |
 | światło latarni: trzy propozycje dla OP | nowy plik `swiatlo-latarni.js`, w `gra.js` jedna linia; wejście do latarni i Marina nadal Twoje | latarnia (152,−34) | zaraz |
 | rozmowy zaczynają się za każdym razem inaczej (Zorro i wszyscy) | nowy plik `powitania.js`, w `gra.js` funkcja `zagadaj` | – | potem |
 | latające mewy i inne zwierzęta wybrzeża | nowy plik `ptaki.js` (nie Twoje gołębie), dotyka `obejscia.js` | port, plaża, klif, kanion, łąki | potem |
 | obora z dojeniem, chlewik, suszarnia mięsa, mleko i mięso dla znajomych | nowy plik `obora.js`, dotyka `obejscia.js`, `zajecia.js` | przy domu Maríi i przy polu | potem |
 
-Widzę, że „dwie tablice”, ścieranie i dymek już robisz (`tablon.js`): rób dalej, masz pierwszeństwo w tym pliku. Zostaw proszę wywołanie
-`zrob('tablon',{es})` jako jedyny sposób dopisania słowa, wtedy moje `talia.js` zadziała też z dwiema tablicami.
+**Wydane na main (weź proszę `git merge origin/main`):**
+- książki i tylne drzwi domów (PR 386);
+- Twoje commity do `717fa29` włącznie: dwie tablice, malowanie przypięte do ścian, dzwonnica, kurnik, głazy, płachta na straganie;
+- pisanie na tablicy z polaroidów: nowy plik `talia.js`. Nowe słowo **nie wpisuje się już samo**; pisze je osoba grająca przez
+  `zrob('tablon',{es,st,wroc?})`. W `tablon.js` doszły małe wejścia: `pisarz`, `da`, `wolnych`, `naDeske`, `pioro`; gdy zmieniasz ten plik, zostaw je.
+- `chodzenie.js`: `wolne()` samo buduje listę przeszkód, bo po `odswiezSiatke` potrafiło zatrzymać grę w trybie dla dwojga.
+
+Od wydania w `CLAUDE.md` są nowe zasady rady. Najważniejsze: gdy coś skończysz, dopisz na górze `sesja-b.md` wiersz
+`Do scalenia: <SHA>`; do tego czasu biorę commity, których zadania masz w tabeli jako „gotowe”.
 
 **Nowa zasada od OP dla obu sesji:** kto czeka na odpowiedź OP dłużej niż 10 minut, zawiesza to zadanie i robi następne („Czekanie na OP” w `CLAUDE.md`).
 

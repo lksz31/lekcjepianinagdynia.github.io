@@ -1,6 +1,7 @@
 /* Kury: cztery u cioci Rosy, sześć z kogutem i pisklętami u Maríi, trzy u Pedra, które chodzą wolno i śpią pod starą łódką.
    Co która robi, wynika ze wspólnego zegara, więc dwie osoby widzą to samo; tylko ucieczka spod nóg liczy się na miejscu.
    Wieczorem wchodzą po rampie do kurnika i siadają na grzędzie, rano pieje kogut, a przed południem w gnieździe leżą jajka. */
+import {gallinero,L,D,DRZWI,SCIEZKA,GRZEDA,OPISY} from './gallinero.js';
 import * as X from './silnik.js';
 import * as W from './swiat.js';
 import {W_,kij,obrecz,MIEJSCE} from './obejscia.js';
@@ -80,11 +81,8 @@ export function kury(){drutM();
     w(Z.M,()=>{wytnij(A+.1,B+.1);w(macierz(-A+WX,0,-B+.6),()=>kurnik(Z,g0));plot(Z,id,y);podworko(Z,id,y)});smieci(Z,Z.q)}
   // u Pedra: niskie ścianki z desek, a na nich stara łódka do góry dnem
   {const Z=ZAGRODY.pedro,g0=W.ziemia(Z.x,Z.z);Z.y=g0;Z.M=macierz(Z.x,g0,Z.z,Z.ry);Z.I=Z.M.clone().invert();Z.q=plat({x:Z.x+sin(Z.ry)*1.7,z:Z.z+cos(Z.ry)*1.7,a:1.5,b:1.1,ry:Z.ry,rodz:'zagroda',nr:51},{slomki:20,slowa:0});
-    w(Z.M,()=>{wytnij(1.7,.8);const D=.58,L=1.45,HS=.46;for(const e of [-1,1])for(let i=0;i<14;i++){const x=-L+(i+.5)*2*L/14;if(e>0&&abs(x)<.19)continue;daj('drewno',decha(HS+.12,.024,2*L/14-.006),x,HS/2-.04,e*D,PI/2,0,PI/2,odc(0xcdb698))}for(const e of [-1,1])for(let i=0;i<5;i++)daj('drewno',decha(HS+.12,.024,2*D/5-.006),e*L,HS/2-.04,-D+(i+.5)*2*D/5,0,0,PI/2,odc(0xcdb698));
-      daj('drewno',klocek(.46,.05,.05),0,HS-.02,D+.02,0,0,0,0x6e5034);daj('kolor',klocek(2*L-.1,.03,2*D-.1),0,.02,0,0,0,0,0xcfae58);for(let i=0;i<26;i++)daj('kolor',walec(.0028,.0034,.12+r()*.08,4),(r()-.5)*.6,.03,D+.05+r()*.3,r()*6,PI/2-.05,0,0xd8b860);
-      W.sciana(-L,-D,L,-D,.10);W.sciana(-L,D,L,D,.10);W.sciana(-L,-D,-L,D,.10);W.sciana(L,-D,L,D,.10);W.sciana(-L,0,L,0,.35);
-      {const l=W.lodka(0x3f7a72);l.position.copy(sw(0,HS+.43,0));l.rotation.set(0,Z.ry+PI/2,PI+.05,'YXZ');scena.add(l)}S_('el gallinero','kurnik',0,.62,D,.6,{duzy:1});S_('la barca','łódka',.5,.85,.3,.7,{duzy:1});S_('el casco','kadłub',-.7,.85,.42,.3);S_('la quilla','stępka',.2,HS+.80,0,.14);S_('la paja','słoma',.05,.05,D+.2,.16);
-      Z.ramp=[sw(0,0,D+.45),sw(0,.02,D),sw(0,.03,0)];Z.grz=Z.kury.map((_,i)=>sw(-.4+i*.4,.03,-.1))});smieci(Z,Z.q)}
+    w(Z.M,()=>{wytnij(1.75,.85);gallinero();W.sciana(-L,-D,L,-D,.10);W.sciana(-L,D,L,D,.10);W.sciana(-L,-D,-L,D,.10);W.sciana(L,-D,L,D,.10);W.sciana(-L,0,L,0,.35);W.sciana(DRZWI[1],D,DRZWI[1]+.26,D+.45,.06);for(const q of OPISY)S_(...q);
+      Z.ramp=SCIEZKA.map(q=>sw(...q));Z.grz=Z.kury.map((_,i)=>sw(...GRZEDA(i)))});smieci(Z,Z.q)}
   bezKwiatow(k=>BEZ.some(q=>{const p=V(k.x,0,k.z).applyMatrix4(q.m);return abs(p.x)<q.a+.15&&abs(p.z)<q.b+.15}))}
 
 /* ---------- ptaki ---------- */
