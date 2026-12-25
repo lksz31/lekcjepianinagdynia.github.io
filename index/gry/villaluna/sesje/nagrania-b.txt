@@ -447,3 +447,8 @@ N446|każda postać|He visto tu granado. ¡Qué bien crece!|arboles.js
 N447|każda postać|¿Ese granado es tuyo? ¡Qué bonito está el camino!|arboles.js
 N448|mar|En las ostras de las rocas. Pero casi todas están vacías.|conchas.js
 N449|mar|Por detrás. Si vas por delante, él te coge a ti.|conchas.js
+N450|pedro|Cuando termino una silla, vengo y se lo cuento. Teresa siempre encontraba la pata coja.|cementerio.js
+N451|rosa|De la oveja que más se perdía. Mi padre la quería más que a las otras.|cementerio.js
+N452|benito|Es para mi padre. Decía que el mármol no ha trabajado nunca.|cementerio.js
+N453|mar|Yo. A mi padre las flores no le decían nada.|cementerio.js
+N454|mar|Hay una concha nueva en la tumba de mi padre. No es mía.|cementerio.js

@@ -83,7 +83,8 @@ function H(x,z,stary=0,dach=0){
   const b=Math.abs(z-MOST.z);if(b<9&&e>19)h=mix(h,Math.min(h,2+gl(32,37,e)*1.1),gl(9,2.6,b)*gl(19,25,e)*gl(58,44,e));
   if(stary){const [s,y]=odLinii(x,z,ZEJSCIE);return s<8?mix(h,y,gl(7,2.1,s)):h}
   for(const [a,b,c,y,s] of PLASKIE2){const e=Math.hypot(x-a,z-b);if(e<c+s)h=mix(h,y,gl(c+s,c,e))}
-  return rzezbaDorzecza(x,z,rzezbaKrasu(x,z,naBoisku(x,z,rzezbaPortu(x,z,rzezbaMogotu(x,z,h),odLinii)),dnoKan(z),lustroRzeki(z),srodekRzeki(z),dach));
+  const o=rzezbaDorzecza(x,z,rzezbaKrasu(x,z,naBoisku(x,z,rzezbaPortu(x,z,rzezbaMogotu(x,z,h),odLinii)),dnoKan(z),lustroRzeki(z),srodekRzeki(z),dach)),cm=Math.max(Math.abs(x-37.65)-5.45,Math.abs(z-4.15)-4.95);
+  /* cmentarz (cementerio.js) stoi na równym; droga obok zostaje, jak była */return cm>3.6?o:mix(o,.95,gl(3.6,0,cm)*(cm>0?gl(1.2,2.6,Math.min(odLinii(x,z,DROGA_PORT)[0],odLinii(x,z,DROGI[4])[0])):1));
 }
 /* siatka terenu */
 const NX=dotyk?320:400,NZ=dotyk?253:316;

@@ -16,13 +16,13 @@ function razem(l){const p=[],n=[],c=[];for(const [g,m] of l){const q=g.toNonInde
 const M4=(x,y,z,ry=0,rx=0,rz=0,s=1)=>X.macierz(x,y,z,ry,rx,rz,s);
 /* muszla z żeberkami: zawias w środku układu, brzeg w stronę +z, wypukła do góry */
 const FARBY=[[0xd8745a,0xf6d9c4,0xb8503e],[0xe8a45c,0xfbe9cf,0xc07434],[0xf0e6d6,0xfffaf0,0xc9b49a],[0xb87a94,0xf3dde2,0x8e4f6e],[0xe08c7c,0xfff0e6,0xf4c4a8]];
-function wachlarz(r,o,farba,zeber=17,wyp=.30){const [a,b,d]=FARBY[farba].map(K),f0=r()*6,skos=(r()-.5)*.10;
+export function wachlarz(r,o,farba,zeber=17,wyp=.30){const [a,b,d]=FARBY[farba].map(K),f0=r()*6,skos=(r()-.5)*.10;
   const wierzch=plat(26,zeber*6,(u,v)=>{const q=v*2-1,k=q*1.28+skos*u,z=cos(q*zeber*PI),R=o*pow(cos(q*1.12),.46)*(1+.022*u*z),t=u*R;return[sin(k)*t,o*wyp*sin(PI*pow(u,.62)*.94)*(1-.42*q*q)+o*.020*z*gl(.05,.6,u)*(1-gl(.96,1,u)*.4),cos(k)*t]},
     (u,v)=>{const q=v*2-1,z=cos(q*zeber*PI)*.5+.5,pas=.5+.5*sin(u*15+f0+sin(u*31)*.7);return mie(mie(a,b,z*.55+.25*(1-u)),d,pas*.55*gl(.12,.5,u)*(1-z*.35))});
   const ucho=e=>plat(3,5,(u,v)=>[e*(o*.03+u*o*.30),o*.035+o*.02*sin(v*PI),o*(.02+v*(.20-.10*u))],(u,v)=>mie(a,b,.35+.4*v));
   return razem([[wierzch],[ucho(1)],[ucho(-1)]])}
 /* spirala: rurka zwija się wokół osi i rośnie; wysoka i wąska albo krótka i pękata */
-function spirala(r,o,{zw=5.2,wzr=1.85,A=.46,B=1.35,c=.60,kol=[0xe9cfa8,0xb0683a,0xf6e6d0]}){const T=zw*2*PI,k=log(wzr)/(2*PI),[a,b,d]=kol.map(K),f=r()*6,H=(B+c)*o;
+export function spirala(r,o,{zw=5.2,wzr=1.85,A=.46,B=1.35,c=.60,kol=[0xe9cfa8,0xb0683a,0xf6e6d0]}){const T=zw*2*PI,k=log(wzr)/(2*PI),[a,b,d]=kol.map(K),f=r()*6,H=(B+c)*o;
   const srod=t=>{const e=exp(k*(t-T));return[e,e*A*cos(t),-e*B,e*A*sin(t)]};
   const rura=plat(floor(zw*26),22,(u,v)=>{const t=u*T,[e,x,y,z]=srod(t),q=v*2*PI,R=e*c*(1+.035*sin(t*9)*gl(.35,.9,u)),w=cos(q)*R;return[(x+w*cos(t))*o,(y+sin(q)*R*1.10)*o+H*.62,(z+w*sin(t))*o]},
     (u,v)=>{const q=v*2*PI,pas=gl(.25,.7,sin(q*3+f)*.5+.5)*.55+gl(.6,.95,sin(u*T*2.6+sin(q)*1.4)*.5+.5)*.45;return mie(mie(a,b,pas),d,.35*gl(.2,.0,u))});

@@ -1,4 +1,4 @@
-PRACUJĘ, ostatni znak 25.12 18:33 UTC, następny krok: mały cmentarz przy wsi (cementerio.js). (Od OP: sesja A nie pracuje do soboty 26.12, godz. 8:00; do tego czasu nic nie trafia na main, a B zbiera gotowe commity w `Do scalenia`.)
+PRACUJĘ, ostatni znak 25.12 18:52 UTC, następny krok: koty: trzy koty i dwa kociaki u mieszkańców, dwa bezpańskie (gatos.js). (Od OP: sesja A nie pracuje do soboty 26.12, godz. 8:00; do tego czasu nic nie trafia na main, a B zbiera gotowe commity w `Do scalenia`.)
 
 Do scalenia: `f159c8d3` (muszelki i perły: `conchas.js`; jeże w nocy: `erizos.js`; ciocia zamyka okna i drzwi; kapanie i wilgoć w jaskini: `goteo.js`; drzewa na urwiskach: `urwiska.js`; woda ze szczelin: `grietas.js`; wodospady połączone z rzeką i skok: `salto.js`, `rzeka.js`, `krasowe.js`, `nurt.js`; zboże przy młynie: `era.js`; sadzenie drzew: `arboles.js`, `silnik.js`; posyłki: `recados.js`, `ladunek.js`; posyłki: `recados.js`, `ladunek.js`; grzyby i jeżyny: `setas.js`; imię w karcie postaci: `kreator.js`; menu główne: `index.html`, `gra.js`, `styl.css`; reszta gałęzi jest na main od 25.12).
 
@@ -8,7 +8,7 @@ Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie s
 ## Teraz robię
 | Zadanie | Pliki | Miejsce na mapie | Stan |
 |---|---|---|---|
-| mały cmentarz przy wsi, tablice bez napisów | nowy `cementerio.js`, w `gra.js`/`swiat.js` podłączenie | miejsce wpiszę po sprawdzeniu mapy |
+| koty (3 dorosłe i 2 kociaki u ludzi, 2 bezpańskie), pory karmienia, głaskanie, myszy i szczurki | nowy `gatos.js`, w `gra.js` podłączenie; miski z karmą i legowiska przy domach właścicieli (miejsca wpiszę tutaj) | przy domach, spichlerz, port |
 
 ## Zadania
 | Zadanie | Stan |
@@ -64,6 +64,7 @@ Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie s
 | Zorro: wygódka i poranne mycie za wieżą | gotowe na tej gałęzi (`retrete.js`) |
 | Zorro: chodzi do wygódki (drzwi się otwierają, zajęte = „¡Ocupado!”), myje łapy, rano i późnym wieczorem gotuje na prymusie | gotowe na tej gałęzi (`retrete.js`: `aseo`, `stworzWygodke`; `torre.js`: `KUCHNIE`; `goscina.js`: `miejsceP`) |
 | wieża La Campana: drabiną do komory zegara, drugą pod dzwon; dzwon się kołysze; lampa naftowa „el quinqué” zapalana ręcznie | gotowe na tej gałęzi (`campanario.js`) |
+| mały cmentarz: mur, brama z furtką, wnęki, pięć grobów bez napisów; Pedro i ciocia Rosa go odwiedzają; można zostawić muszlę | nowy `cementerio.js`; `silnik.js` (równy teren w `H`), `swiat.js`, `dzialka.js` (cudza ziemia), `gra.js`, `conchas.js` (eksport muszli), `tematy.js`, `slownik-origen.js` | x 32–43, z −1…9, między kurnikiem Maríi a lawendą, brama na drogę do portu |
 | muszle, małże, ostrygi z perłami, omułki, łapanie krabów; Marina skupuje ryby i owoce morza | nowy `conchas.js`; `robaczki.js` (kraby), `swiat.js` (stare muszle usunięte), `dane.js`, `handel.js`, `handel-dane.js`, `tematy.js`, `slownik-origen.js`, `gra.js` | plaża x 58–78, z −67…−70; skały (55–60, −63…−70) |
 | jeże w nocy: cztery rodziny, jedna z młodymi; zwijają się w kulkę, w dzień śpią w gniazdach z liści | nowy `erizos.js`, `slownik-origen.js`, `gra.js` | gniazda: przy domu cioci (przód, po lewej), (−56, 54), (4,9; 17,4), (15,4; 18,4) |
 | ciocia zamyka na noc okiennice i drzwi, rano otwiera; drzwi może otworzyć i zamknąć każdy | nowy `casa.js`; `okiennice.js`, `alcoba.js`, `swiat.js` (chata z opcją `ruchome`), `gra.js` | dom cioci: donice przestawione na stopień przy drzwiach i pod boczne ściany |

@@ -33,6 +33,10 @@ El martillo está enamorado del jueves.
 ¿Dónde hay perlas?|la perla|perła|perlas ostra ostras buscar
 ¿Cómo se coge un cangrejo?|el cangrejo|krab|cangrejos atrapar pinzas coger
 Traigo pescado y marisco.|el marisco|owoce morza|vender pescado almejas ostras mejillones cangrejos
+¿Vienes mucho al cementerio?|el cementerio|cmentarz|teresa tumba flores visitar
+¿De quién es el cencerro del cementerio?|el cencerro|dzwonek owcy|oveja tumba padres
+¿Por qué hay una muela en el cementerio?|la muela|kamień młyński|piedra molino tumba padre
+¿Quién lleva conchas al cementerio?|las conchas|muszle|tumba padre concha remo
 ¿Quién vive en el faro?|el faro|latarnia morska|vive
 La ola lleva gafas de pan.
 ¿Quién decía eso?|ella|ona|quien decia eso

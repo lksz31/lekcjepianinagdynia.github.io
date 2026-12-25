@@ -1488,6 +1488,11 @@ el marisco|owoce morza|od mar „morze”
 el mejillón|omułek|z portugalskiego, od łac. mus „mysz”
 la ostra|ostryga|z portugalskiego, od łac. ostrea
 la caracola|muszla zwinięta w spiralę|od caracol „ślimak”
+el cementerio|cmentarz|gr. koimeterion „miejsce snu”
+la tumba|grób|łac. tumba, z gr. tymbos
+la lápida|płyta nagrobna|łac. lapis „kamień”
+el nicho|nisza, wnęka; nisza grobowa|wł. nicchio
+el mármol|marmur|łac. marmor
 la almeja|małż (jadalny)|niepewne; może z arabskiego
 el oro|złoto|łac. aurum
 la oruga|gąsienica|łac. eruca
