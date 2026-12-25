@@ -492,6 +492,16 @@ temporal|chwilowy|łac. temporalis
 `;
 /* rzeczowniki z rodzajnikiem */
 export const RZECZOWN=`
+la cigüeña|bocian|łac. ciconia
+el buitre|sęp|łac. vultur
+el gorrión|wróbel|pochodzenie niepewne
+la abubilla|dudek|łac. upupa, od jego wołania „up-up-up”
+el cormorán|kormoran|łac. corvus marinus „kruk morski”
+el delfín|delfin|grec. delphis
+la tortuga|żółw|późnołac. tartaruchus „z podziemia”
+el caparazón|skorupa, pancerz|może od capa „płaszcz”
+la cabra montés|koziorożec, dzika koza|łac. capra „koza” + monte „góra”
+el mosquito|komar|od mosca „mucha”: „muszka”
 la canela|cynamon|od caña „trzcina”, bo kora zwija się w rurkę
 la hornada|wypiek, jeden wsad do pieca|od horno „piec”
 el bicho|robal, żyjątko|łac. bestius „zwierzęcy”, ta sama rodzina co bestia
@@ -1732,6 +1742,15 @@ la dorada|dorada (ryba)|od dorar „złocić”
 `;
 /* czasowniki; czwarte pole: zmiana w rdzeniu (ie, ue, i), y – z „y” w środku, albo własne formy */
 export const CZASOWN=`
+posar|kłaść lekko; posarse: siadać, przysiadać (o ptaku)|łac. pausare „odpoczywać”
+anidar|gnieździć się|od nido „gniazdo”
+vadear|brodzić, przechodzić w bród|od vado „bród”, łac. vadum
+planear|szybować; planować|od plano „płaski”
+picotear|dziobać|od pico „dziób”
+escarbar|grzebać (w ziemi)|niepewne; może z późnołac. scarifare „drapać”
+revolotear|trzepotać, fruwać|od volar „latać”
+avanzar|posuwać się naprzód|z późnołac. abante „przed”
+trepar|wspinać się|od dźwięku tupania „trep”
 ronronear|mruczeć (o kocie)|naśladuje dźwięk
 regañar|besztać, zrzędzić|niepewne; kiedyś „warczeć, szczerzyć zęby”
 silbar|gwizdać|łac. sibilare
