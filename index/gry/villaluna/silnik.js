@@ -3,7 +3,7 @@ import {srodekKan,srodekRzeki,szerDna,dnoDoliny,lacha,skarpa,wPoprzek,RZEKA} fro
 import * as THREE from 'three';
 import {ShaderPass} from './vendor/postprocessing/ShaderPass.js';
 import {stokLeja,rzezbaKrasu,bezTrawyKras,KRAS,SCIEZKA} from './kras.js';
-import {rzezbaPortu,naBoisku,DROGA_PORT} from './klif.js';
+import {rzezbaPortu,naBoisku,DROGA_PORT,DROGA_SCHODY} from './klif.js';
 import {rzezbaDorzecza,mokroD,gdzie} from './dorzecze.js';
 
 const $=id=>document.getElementById(id),V=(x,y,z)=>new THREE.Vector3(x,y,z),dotyk=matchMedia('(pointer:coarse)').matches,spokojnie=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -62,7 +62,7 @@ const PLASKIE2=[/* dołek na studnię: studnia.js */[-25.5,67.6,2,1.12,3.7],[149
 const ZEJSCIE=[[44,12,1.2],[58,2,-2.5],[65,-12,-8],[68,-27,-14],[76,-42,-19.5],[88,-54,-24.2]];
 const DROGI=[[[0,13],[2,30],[0,50],[-4,75],[-22,108]],[[-3,62],[-28,63]],[[2,34],[MOST.a,34]],[[MOST.b+3,34],[149,8],[151,-24]],[[MOST.b+3,34],[139,58]],[[1.5,21.5],[14,21.5],[23,14.5],[34,11.5],[44,12]],[[1.5,21.5],[-14,21.5],[-23,16],[-38,15]],[[-4,75],[-42,77],[-70,84],[-104,96]]];
 /* pierwsze osiem dróg znają losowania roślin; późniejsze dochodzą na końcu */
-const STARYCH=DROGI.length;/* ostatni kawałek drogi do młyna: dookoła wieży, bo od frontu kręcą się śmigła */const DROGA_MLYN=[[139,58],[136.7,60.8],[135.5,65.2],[136.6,69.4],[140.3,71.7],[144.2,71.4]];DROGI.push(DROGA_PORT,SCIEZKA,DROGA_MLYN);
+const STARYCH=DROGI.length;/* ostatni kawałek drogi do młyna: dookoła wieży, bo od frontu kręcą się śmigła */const DROGA_MLYN=[[139,58],[136.7,60.8],[135.5,65.2],[136.6,69.4],[140.3,71.7],[144.2,71.4]];DROGI.push(DROGA_PORT,SCIEZKA,DROGA_MLYN,DROGA_SCHODY);
 function odcinek(x,z,a,b){const u=b[0]-a[0],v=b[1]-a[1],t=kl(((x-a[0])*u+(z-a[1])*v)/(u*u+v*v));return[Math.hypot(x-a[0]-u*t,z-a[1]-v*t),t]}
 const odLinii=(x,z,l)=>{let d=1e9,y=0;for(let i=0;i<l.length-1;i++){const [e,t]=odcinek(x,z,l[i],l[i+1]);if(e<d){d=e;y=mix(l[i][2]||0,l[i+1][2]||0,t)}}return[d,y]};
 const odDrogi=(x,z,stary=0)=>{let d=1e9;for(let i=0,n=stary?STARYCH:DROGI.length;i<n;i++)d=Math.min(d,odLinii(x,z,DROGI[i])[0]);return d+(fbm(x/40+5,z/40+5,16,2,33)-.5)*1.2};
@@ -88,8 +88,8 @@ const NX=dotyk?320:400,NZ=dotyk?253:316;
 /* okolica leja krasowego ma siatkę trzy razy gęstszą; h – ziemia, d – łąka nad jaskinią */
 const kol=x=>Math.round((x-SW.x)/SW.w*NX),wie=z=>Math.round((z-SW.z)/SW.d*NZ),blok=(x0,x1,z0,z1)=>{const b={k:3,i0:kol(x0),i1:kol(x1),j0:wie(z0),j1:wie(z1)};b.n=(b.i1-b.i0)*b.k;b.m=(b.j1-b.j0)*b.k;b.X=i=>SW.x+(b.i0+i/b.k)/NX*SW.w;b.Z=j=>SW.z+(b.j0+j/b.k)/NZ*SW.d;return b};
 const GS=blok(48.8,89.6,45.6,95),gX=GS.X,gZ=GS.Z;
-/* wszystkie gęste kawałki: jaskinia, jezioro, trzy strumyki i laguna; na telefonie strumyki mają oczko pół metra */
-const GSY=[GS,blok(17,48.8,48,93),blok(-12,17,72,117),blok(-81,-55,49.2,109),blok(-105,-65,4,49.2),blok(104.5,166,69,108)];
+/* wszystkie gęste kawałki: jaskinia, jezioro, trzy strumyki, laguna i urwisko ze schodami do portu; na telefonie strumyki mają oczko pół metra */
+const GSY=[GS,blok(17,48.8,48,93),blok(-12,17,72,117),blok(-81,-55,49.2,109),blok(-105,-65,4,49.2),blok(104.5,166,69,108),blok(56.4,81.6,-53,-27.6)];
 /* gdzie zaczyna się i kończy łąka nad jaskinią: linie gęstej siatki */
 const KRAWEDZ=[64.3,82.6].map(x=>gX(Math.round(((x-SW.x)/SW.w*NX-GS.i0)*GS.k)));
 const PLAC=13.2;
@@ -246,7 +246,7 @@ function dom(k,r,o){
       if(!o.izba){for(let i=0;i<4;i++)for(let j=0;j<4;j++)daj('zelazo',new THREE.SphereGeometry(.026,8,6),-.42+i*.28,.4+j*.48,.075);daj('zelazo',new THREE.TorusGeometry(.065,.013,6,16),.32,1.12,.10)}daj('mur',klocek(1.7,.16,.55,.8),0,.08,.3);
       w(macierz(1.25,2.35,.05),()=>{daj('zelazo',klocek(.03,.03,.32),0,.16,.16);daj('lampa',walec(.085,.06,.2,6),0,-.02,.3);daj('zelazo',new THREE.ConeGeometry(.12,.1,6),0,.13,.3)})});
     for(const [X,Y,q] of o.okna)okno(X,Y,f,{...o,sz:.95,wy:1.35,...(q||{})});
-    w(macierz(0,0,0,Math.PI),()=>{for(let y=1.85;y<wy-.7;y+=2.85)for(const q of [-1,1])okno(q*sz*.25,y,f,{...o,sz:.95,wy:1.35,kwiaty:y<2&&q>0});if(sz>7)daj('drewno',klocek(1,2.05,.1),0,1.05,f+.02,0,0,0,o.drzwi)});
+    w(macierz(0,0,0,Math.PI),()=>{for(let y=1.85;y<wy-.7;y+=2.85)for(const q of [-1,1])okno(q*sz*.25,y,f,{...o,sz:.95,wy:1.35,kwiaty:y<2&&q>0});/* tylne drzwi ma tylko dom, w którym dokądś prowadzą (izby.js) */if(sz>7&&!o.izba)daj('drewno',klocek(1,2.05,.1),0,1.05,f+.02,0,0,0,o.drzwi)});
     if(o.balkon){const [X,Y,W]=o.balkon;w(macierz(X,Y,f),()=>{daj('gladki',klocek(W,.14,.95),0,0,.47,0,0,0,o.obr);for(const q of [-1,1])daj('zelazo',klocek(.05,.35,.6),q*(W/2-.2),-.22,.3,0,.6);const n=W/.12|0;for(let i=0;i<=n;i++)daj('zelazo',klocek(.016,.92,.016),-W/2+.03+i*(W-.06)/n,.53,.92);for(const q of [-1,1])for(let i=0;i<7;i++)daj('zelazo',klocek(.016,.92,.016),q*(W/2-.03),.53,.05+i*.14);daj('zelazo',klocek(W,.035,.045),0,1,.92);for(const q of [-1,1])daj('zelazo',klocek(.045,.035,.92),q*(W/2-.03),1,.47);for(let i=0;i<W/.6;i++)donica(-W/2+.35+i*.6,.72,.8,'pelargonia',.07)})}
     if(o.pnacze){const [X,W,Hh]=o.pnacze;for(let i=0;i<W*Hh*26;i++){const a=R(),b=Math.pow(R(),.7),q=(R()-.5)*W*(.35+.65*b);pek(R()<.8?'kwiat':'pomarancza',X+q,.3+b*Hh,f+(o.izba?.24:.08)+R()*.28*b,(R()-.5)*.8,.35,1,.42+R()*.25,.65+R()*.5+a*.05)}daj('kora',walec(.04,.07,Hh*.8,7),X,Hh*.4,f+.09,0,0,.05,0x8f7d68)}
     if(!o.izba)for(let a=-1;a<2;a++)przeszkody.push(...[-1,0,1].map(b=>{const p=V(a*(sz/2-g*.25),0,b*g*.28).applyMatrix4(tu());return{x:p.x,z:p.z,r:g*.36}}));

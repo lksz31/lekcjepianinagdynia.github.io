@@ -1,5 +1,6 @@
 /* Dwie tablice ogłoszeń na środku placu, obok siebie. Kiedyś było tu wszystko: ceny, święta, zaginiony kot. Zostały gwoździe i jasne ślady
-   po kartkach, bo nikt nie umie już niczego zapisać. Każde słowo odkryte przez osobę grającą pojawia się tu samo i zostaje.
+   po kartkach, bo nikt nie umie już niczego zapisać. Osoba grająca wypisuje tu słowa ze swoich zdjęć własną ręką
+   (talia.js) i one zostają.
    Gdy obie są pełne z przodu, następne słowa piszą się z tyłu. Jedni się cieszą, inni wolą spokój, a wieczorem przychodzą ze szmatkami:
    ścierają naprawdę, pociągnięcie po pociągnięciu, i tylko wtedy, gdy nikt spoza ich grona nie patrzy. Przyłapani udają, że oglądają gwiazdy.
    Niektóre słowa da się potem jeszcze odczytać; wracają, gdy ktoś sobie je przypomni. */
@@ -78,7 +79,7 @@ const zajecie=(id,co,i)=>ZAJ[id+co]??={
 export const SLOWA_TABLONU=()=>[['disimular','udawać, że nic się nie dzieje'],['el tablón','tablica ogłoszeń'],['leer','czytać'],['quejarse','narzekać'],['borrar','ścierać, wymazywać'],['el clavo','gwóźdź']];
 
 export function stworzTablon({P,S,ja,npc,LUDZIE,el,esT,gzik,arkusz,zapytaj,mow,rzuca,lubGo,dostan,zapisz,zrob,rozglos,gosc,wolno,pl,DZ,$,glos,nr,gracze,promien,scenaKart}){
-  const T=()=>S()?.tablon,zywe=()=>(T()?.l||[]).filter(q=>!q.z),stan=new Map(),szm=new Map(),str=[];let c=null,brudne=[1,1,1,1],cisza=6,dwa=20,odliczanie=0,licz=0,nocna=null,spokoj=9,dymek=null;
+  const T=()=>S()?.tablon,zywe=()=>(T()?.l||[]).filter(q=>!q.z),stan=new Map(),szm=new Map(),str=[];let c=null,pisarz=null,brudne=[1,1,1,1],cisza=6,dwa=20,odliczanie=0,licz=0,nocna=null,spokoj=9,dymek=null;
   const daleko=()=>hypot(ja.x-TABLON.x,ja.z-TABLON.z),blisko=()=>!ja.jask&&daleko()<13;
   /* ---------- deska i słowa ---------- */
   function postaw(){dymek=stworzDymekSlowa(scenaKart());for(let i=0;i<STRON;i++){const k=document.createElement('canvas');k.width=PW;k.height=PH;const t=new THREE.CanvasTexture(k);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;const p=new THREE.Mesh(new THREE.PlaneGeometry(TABLON.sz,TABLON.wy),new THREE.MeshStandardMaterial({map:t,roughness:.92}));
@@ -103,8 +104,8 @@ export function stworzTablon({P,S,ja,npc,LUDZIE,el,esT,gzik,arkusz,zapytaj,mow,r
   function ruch(dt){const l=T()?.l||[],tu=blisko();let pisze=false,nowe=0;for(const w of l)if(!stan.has(w.es))nowe++;if(stan.size>l.length+5)for(const k of [...stan.keys()])if(!l.some(w=>w.es===k))stan.delete(k);
     const zmien=w=>{brudne[gdzieS(w).st]=1};
     for(const w of l){let s=stan.get(w.es);if(s&&s.od!==(w.od||0)){/* ktoś napisał je jeszcze raz w tym samym miejscu */if(s.od!==undefined)s.p=0;s.od=w.od||0;zmien(w)}
-      if(!s){if(!tu||pisze)continue;s={p:nowe>7?1:0,od:w.od||0};stan.set(w.es,s);nowe--;zmien(w);if(s.p<1){pisze=true;DZ.slowo?.();if(!w.z&&w.k===nr()&&wolno()&&daleko()<9)glos(w.es)}}
-      if(s.p<1){pisze=true;s.p=kl(s.p+dt/1.1);zmien(w);if(s.p>=1&&!w.z)okrzyk(w)}}
+      if(!s){if(!tu||pisze)continue;s={p:nowe>7?1:0,od:w.od||0};stan.set(w.es,s);nowe--;zmien(w);if(s.p<1&&pisarz?.(w.es)===undefined){pisze=true;DZ.slowo?.();if(!w.z&&w.k===nr()&&wolno()&&daleko()<9)glos(w.es)}}
+      if(s.p<1){/* własne słowo prowadzi łapa z pędzlem, cudze pisze się samo */const r=pisarz?.(w.es);if(r!==undefined){if(r!==s.p){s.p=kl(r);zmien(w)}if(s.p>=1&&!w.z)okrzyk(w);continue}pisze=true;s.p=kl(s.p+dt/1.1);zmien(w);if(s.p>=1&&!w.z)okrzyk(w)}}
     for(const r of T()?.r||[]){const K=ruchy(r).length,do_=min(1,(r.k??K)/K),p=szm.get(r.n)??0;if(!szm.has(r.n)||p<do_){szm.set(r.n,tu?min(do_,p+dt/(K*.95)):do_);brudne[r.st]=1}}
     if(daleko()<40)for(let i=0;i<STRON;i++)if(brudne[i]){brudne[i]=0;maluj(i)}}
   /* ---------- mieszkańcy ---------- */
@@ -138,16 +139,19 @@ export function stworzTablon({P,S,ja,npc,LUDZIE,el,esT,gzik,arkusz,zapytaj,mow,r
   function wola(id){const q=npc[id],s=T();if(!s?.n||!GLOSY[id]||id==='rosa'||hypot(q.x-TABLON.x,q.z-TABLON.z)>15||los(id,s.n,floor(S().h))>.4)return null;const w=s.l.at(-1);const g=glosy(id);return w?g[s.n%g.length]:null}
   /* ---------- kliknięte słowo ---------- */
   /* na które słowo pada wzrok albo palec: promień przebija deskę, a na desce każde słowo ma swoje pole */
-  function podPromieniem(){const {o,d}=promien();let naj=null;for(let n=0;n<TABLICE.length;n++){const D=TABLICE[n],nx=sin(D.ry),nz=Math.cos(D.ry),m=d.x*nx+d.z*nz,od=(o.x-D.x)*nx+(o.z-D.z)*nz;if(Math.abs(m)<.05)continue;const t=-(od-Math.sign(od)*.036)/m;if(t<.2||naj&&t>naj.t)continue;const x=o.x+d.x*t-D.x,z=o.z+d.z*t-D.z,y=o.y+d.y*t-(W.ziemia(D.x,D.z)+TABLON.y),a=x*nz-z*nx;if(Math.abs(a)>TABLON.sz/2+.1||Math.abs(y)>TABLON.wy/2+.1)continue;const st=n+(od<0?2:0);naj={t,st,D,strona:Math.sign(od),px:((od<0?-a:a)/TABLON.sz+.5)*PW,py:(.5-y/TABLON.wy)*PH}}
-    if(!naj)return null;let w=null,q0=1e9;for(const q of T()?.l||[]){const g=gdzieS(q);if(g.st!==naj.st||!stan.has(q.es))continue;const dx=max(0,Math.abs(naj.px-g.x)-min(g.sz-18,q.es.length*31)/2),dy=max(0,Math.abs(naj.py-g.y)-g.wy*.34),r=hypot(dx,dy);if(r<26&&r<q0){q0=r;w=q}}return w?{...naj,w}:null}
+  function naDeske(){const {o,d}=promien();let naj=null;for(let n=0;n<TABLICE.length;n++){const D=TABLICE[n],nx=sin(D.ry),nz=Math.cos(D.ry),m=d.x*nx+d.z*nz,od=(o.x-D.x)*nx+(o.z-D.z)*nz;if(Math.abs(m)<.05)continue;const t=-(od-Math.sign(od)*.036)/m;if(t<.2||naj&&t>naj.t)continue;const x=o.x+d.x*t-D.x,z=o.z+d.z*t-D.z,y=o.y+d.y*t-(W.ziemia(D.x,D.z)+TABLON.y),a=x*nz-z*nx;if(Math.abs(a)>TABLON.sz/2+.1||Math.abs(y)>TABLON.wy/2+.1)continue;const st=n+(od<0?2:0);naj={t,st,D,strona:Math.sign(od),px:((od<0?-a:a)/TABLON.sz+.5)*PW,py:(.5-y/TABLON.wy)*PH}}
+    return naj}
+  function podPromieniem(){const naj=naDeske();if(!naj)return null;let w=null,q0=1e9;for(const q of T()?.l||[]){const g=gdzieS(q);if(g.st!==naj.st||!stan.has(q.es))continue;const dx=max(0,Math.abs(naj.px-g.x)-min(g.sz-18,q.es.length*31)/2),dy=max(0,Math.abs(naj.py-g.y)-g.wy*.34),r=hypot(dx,dy);if(r<26&&r<q0){q0=r;w=q}}return w?{...naj,w}:null}
   const naDesce=(st,x,y,od=.05)=>{const D=deska(st),a=(x/PW-.5)*TABLON.sz*(tyl(st)?-1:1),b=tyl(st)?-od:od;return new THREE.Vector3(D.x+a*Math.cos(D.ry)+b*sin(D.ry),W.ziemia(D.x,D.z)+TABLON.y+(.5-y/PH)*TABLON.wy,D.z-a*sin(D.ry)+b*Math.cos(D.ry))};
+  function pioro(w,p){const g=gdzieS(w),q=str[g.st].c.getContext('2d'),k=kroje.get(w.es)||44;q.save();q.font=`700 ${k}px ${REKA}`;const d=q.measureText(w.es).width/2+2;q.restore();const a=(los(w.es,2)-.5)*.07,u=(p*2-1)*d,v=sin(p*w.es.length*5.2)*k*.20+sin(p*w.es.length*2.1)*k*.07+k*.06;return naDesce(g.st,g.x+u*Math.cos(a)-v*sin(a),g.y+u*sin(a)+v*Math.cos(a),.05)}
   function przetlumacz(w){const g=gdzieS(w),p=naDesce(g.st,g.x,g.y-g.wy*.36,.09);dymek.pokaz(w.es,P.slowa[w.es]||pl(w.es)||'…',p,deska(g.st).ry+(tyl(g.st)?Math.PI:0),hypot(p.x-ja.x,p.z-ja.z),ja);if(wolno())glos(w.es)}
   /* kawałek deski z tym, co zostało ze słowa */
   function wycinek(w){const g=gdzieS(w),k=document.createElement('canvas');maluj(g.st);k.width=g.sz*2|0;k.height=g.wy*2|0;const q=k.getContext('2d'),kx=kl(g.x-g.sz/2,0,PW-g.sz),ky=kl(g.y-g.wy/2,0,PH-g.wy);q.drawImage(str[g.st].c,kx,ky,g.sz,g.wy,0,0,k.width,k.height);return k}
   function przypomnij(w){zapytaj({es:w.es,pl:P.slowa[w.es]||pl(w.es)||'…',tytul:'¿Qué ponía aquí?',obraz:wycinek(w)},()=>{zrob('tablon',{es:w.es,wroc:1});dostan({monety:3},true);cisza=0})}
   /* ---------- reguły gospodarza ---------- */
-  function regula(kto,d){const es=String(d.es||'').trim();if(!es||es.length>34||!/^[\p{L}\d ,.'¡!¿?()-]+$/u.test(es))return;const s=S(),b=s.tablon??={l:[],n:0,d:0},f=b.l.find(q=>q.es===es);if(f){if(f.z&&d.wroc){f.z=0;f.k=kto;f.od=(b.rn||0)+1}return}if(d.wroc)return;
-    const zaj=new Set(b.l.map(q=>q.s));let pole=0;while(zaj.has(pole))pole++;if(pole>=ILE*STRON)pole=b.l.shift().s;b.n++;b.l.push({es,k:kto,s:pole,z:0,od:(b.rn||0)+1})}
+  const DA=es=>!!es&&es.length<=34&&/^[\p{L}\d ,.'¡!¿?()-]+$/u.test(es),wolnych=st=>st>=0&&st<STRON?ILE-(T()?.l||[]).filter(w=>floor(w.s/ILE)===st).length:0;
+  function regula(kto,d){const es=String(d.es||'').trim();if(!DA(es))return;const s=S(),b=s.tablon??={l:[],n:0,d:0},f=b.l.find(q=>q.es===es);if(f){if(f.z&&d.wroc){f.z=0;f.k=kto;f.od=(b.rn||0)+1}return}if(d.wroc)return;
+    const zaj=new Set(b.l.map(q=>q.s));let pole=0;/* st: strona deski, przy której ktoś stoi z pędzlem */if(Number.isInteger(d.st)&&wolnych(d.st))pole=d.st*ILE;while(zaj.has(pole))pole++;if(pole>=ILE*STRON)pole=b.l.shift().s;b.n++;b.l.push({es,k:kto,s:pole,z:0,od:(b.rn||0)+1})}
   const zatrzyj=r=>{for(const w of T().l)if(!w.z&&(w.od||0)<=r.n&&starte(w,r)>.5)w.z=r.n};
   const nowaSzmata=(g,dz,k)=>{const b=T(),r={...g,d:dz,n:b.rn=(b.rn||0)+1,k};b.r=[...(b.r||[]),r];/* najstarsze smugi giną razem z tym, czego nikt sobie nie przypomniał */while(b.r.length>18){const st=b.r.shift();b.l=b.l.filter(w=>w.z!==st.n)}return r};
   /* przyłapana osoba coś mówi do tego, kto właśnie nadszedł; raz na wieczór */
@@ -160,9 +164,10 @@ export function stworzTablon({P,S,ja,npc,LUDZIE,el,esT,gzik,arkusz,zapytaj,mow,r
     for(const j of nocna.kto){if(j.koniec)continue;if(j.gotowe){if((j.gotowe+=dt)>2.2){j.koniec=1;const q=b.noc?.kto.find(q=>q.id===j.id);if(q){q.x=1;rozglos()}}continue}if(spokoj<2.4||npc[j.id]?.zaj!==ZAJ[j.id+'borrar'])continue;j.t+=dt;if(j.t<.95)continue;j.t=0;
       j.r??=nowaSzmata(j.gdzie,s.dz,0);j.r.k++;b.d=s.dz;b.b=j.id;zatrzyj(j.r);if(j.r.k>=ruchy(j.r).length)j.gotowe=.01;rozglos()}}
   return{
-    ustaw(){if(!c)postaw();if(!gosc()&&!T()){const l=Object.keys(P.slowa||{}).slice(-24);S().tablon={l:[],n:0,d:0};for(const es of l)regula(0,{es})}const b=T();if(b&&!gosc()&&!b.r){b.r=[];b.rn=0;for(const w of b.l)w.z=0}for(const w of b?.l||[])stan.set(w.es,{p:1,od:w.od||0});for(const r of b?.r||[])szm.set(r.n,1);brudne=[1,1,1,1]},
-    /* każde nowe słowo z notesu trafia na plac */
-    zajTest:(id,co)=>zajecie(id,co,LUDZIE[id].i),slowo(es){if(c&&S())zrob('tablon',{es})},
+    ustaw(){if(!c)postaw();if(!gosc()&&!T()){S().tablon={l:[],n:0,d:0}}const b=T();if(b&&!gosc()&&!b.r){b.r=[];b.rn=0;for(const w of b.l)w.z=0}for(const w of b?.l||[])stan.set(w.es,{p:1,od:w.od||0});for(const r of b?.r||[])szm.set(r.n,1);brudne=[1,1,1,1]},
+    zajTest:(id,co)=>zajecie(id,co,LUDZIE[id].i),
+    /* dla łapy z pędzlem (talia.js): da(es) – czy takie słowo się tu pisze, pioro – gdzie jest włosie, gdy napisana jest część p słowa */
+    da:es=>DA(es),wolnych,naDeske,pioro,pisarz(f){pisarz=f},
     regula,plan,opcje,wola,przypomnij,przetlumacz,podPromieniem,naDesce,gdzieS,stan,szm,starte,ekipa,patrza,maluj,dymek:()=>dymek?.stan(),nocna:()=>nocna&&{...nocna,spokoj},
     /* klika się w samo słowo: dymek z tłumaczeniem, a przy startym – zgadywanie, co tu było */
     oferty(daje,patrzy,of,wn){if(wn||daleko()>22)return;const r=podPromieniem();if(!r)return;const g=gdzieS(r.w),p=naDesce(r.st,g.x,g.y,.05),w=patrzy(p.x,p.y,p.z,4.8,.30,[.06,.06,.25]);patrzy.p=[p.x,p.y-.16,p.z];patrzy.c=[r.D.x+(p.x-r.D.x)+sin(r.D.ry)*r.strona*.5,p.z+Math.cos(r.D.ry)*r.strona*.5,3];

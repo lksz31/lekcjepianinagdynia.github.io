@@ -96,9 +96,9 @@ export function stworzHistorie({P,S,ja,nr,npc,zrob,gzik,el,esT,zapisz,DZ,Lektor,
   function znajdz(n){if(moje(n))return otworz(n);P.hist[n]={s:0,w:[]};zapisz();DZ.wez();zrob('ksiazka',{nr:n});if(CO[n])poznaj(CO[n][0],CO[n][1],null,true);odswiez();otworz(n)}
   /* we dwoje jedna osoba widzi podkreśloną literę, a druga to, co ktoś dopisał albo zostawił między kartkami */
   function otworz(n){const h=moje(n)||(P.hist[n]={s:0,w:[]}),razemGra=wspolnie(),a=(n+nr())%2===0,lit=!razemGra||a,zn=!razemGra||!a,byla=!!h.k;
-    ksiega.otworz(n,N(n),{byla,litera:lit||h.l,znak:zn||h.d,odpis:!!h.d,brak:byla?TRUDNE[n-1].map((q,i)=>h.w.includes(i)?2:1):null,
+    ksiega.otworz(n,N(n),{byla,litera:lit||h.l,znak:zn||h.d,
       strona(s){if(s>h.s){h.s=s;zapisz()}},widzial(){if(!h.d){h.d=1;zapisz()}},rzecz(){if(!h.d){h.d=1;zapisz()}},
-      odzyskaj(i,gotowe){const [f]=TRUDNE[n-1][i],[es,pl,def]=N(n).w[i];zapytaj({es:f,pl,tytul:def,bez:[es],tez:[[es,pl]]},()=>{if(!h.w.includes(i))h.w.push(i);poznaj(es,pl,null,true);zapisz();gotowe()})},
+/* trudniejsze słowo sprawdzone w tekście jest już poznane */trudne(i){if(h.w.includes(i))return;const [es,pl]=N(n).w[i];h.w.push(i);poznaj(es,pl,null,true);zapisz()},
       koniec(){if(!h.k){h.k=1;h.s=5;if(lit)h.l=1;zapisz();zrob('ksiazka',{nr:n,r:1})}},spelnione(){odswiez();if(lit)DZ.slowo();kartka('El libro ya está en la estantería de la tía Rosa.')},zamknij(){odswiez()}})}
   /* wspólna reguła: kto prowadzi grę, zapisuje dzień znalezienia i dzień przeczytania */
   function regula(d){const n=d.nr|0,s=S();if(d.fraza){s.fraza=s.dz;return}if(d.lampa){s.lampa=s.h<12?s.dz-1:s.dz;return}if(n<1||n>ILE)return;(s.kz??={})[n]??=s.dz;if(d.r)(s.ks??={})[n]??=s.dz}

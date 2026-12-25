@@ -2089,4 +2089,7 @@ visitar|odwiedzać|łac. visitare; por. „wizyta”
 vivir|żyć, mieszkać|łac. vivere
 volar|latać|łac. volare|ue
 volver|wracać; volver a: znowu coś robić|łac. volvere „toczyć”|ue|p=vuelto
+cerrojo|zasuwa, rygiel|dawniej „berrojo”, z łac. veruculum „mały rożen, pręt”; c- wzięło od cerrar „zamykać”
+trasero|tylny|od tras „za” (łac. trans) i końcówki -ero
+descorrer|odsuwać (zasuwę, zasłonę)|des- „od-” i correr „biec, przesuwać”
 `;

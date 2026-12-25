@@ -1,9 +1,9 @@
 /* Schowane książki. Tamtej nocy pismo spłynęło wszędzie, gdzie ktoś na nie patrzył; zostało tylko to, co było schowane przed
-   wzrokiem. Kto szpera, znajduje książkę z trudniejszymi słowami. Otwarte na świetle litery zaczynają spływać, a zostaje słowo
-   wypowiedziane na głos: od tej chwili jest zapisane pismem osoby, która je powiedziała. Nikt tego nie tłumaczy, to widać. */
+   wzrokiem. Kto szpera, znajduje książkę z trudniejszymi słowami. Druk zostaje na stronie, a słowo do zapamiętania ktoś kiedyś zakreślił
+   ołówkiem: powiedziane na głos jest już poznane. */
 import * as X from './silnik.js';
 import {SCHOWKI} from './obejscia.js';
-import {Pismo} from './pismo.js';
+
 const {THREE,V}=X;
 /* s – strony: [zdanie z *słowem*, słowo, po polsku, objaśnienie po hiszpańsku, zdanie po polsku] */
 export const KSIAZKI={
@@ -84,7 +84,7 @@ export const KSIAZKI={
   ['El del este *empuja* las puertas sin llamar.','empujar','pchać','Mover algo con fuerza hacia delante.','Ten ze wschodu pcha drzwi bez pukania.'],
   ['Y al del oeste nadie lo *nombra*, pero todos lo esperan.','nombrar','wymieniać z imienia','Decir el nombre de alguien o de algo.','A tego z zachodu nikt nie nazywa, ale wszyscy na niego czekają.']]}};
 /* zdanie bez słowa, ze słowem i sama jego forma w zdaniu */
-const cz=z=>{const [a,b,c]=z.split('*');return{luka:a+'\u2003\u2003\u2003'+c,pelne:a+b+c,forma:b}};
+const cz=z=>{const [a,b,c]=z.split('*');return{pelne:a+b+c,forma:b,a,c}};
 export const SLOWA_KSIAZEK=()=>Object.values(KSIAZKI).flatMap(k=>k.s.map(s=>[s[1],s[2]]));
 
 /* ---------- książka jako rzecz: okładka, grzbiet i kartki ---------- */
@@ -103,26 +103,23 @@ export function stworzKsiazki({P,el,gzik,esT,arkusz,sluchaj,przestan,mikrofon,na
     if(wn==='rosa'&&(Object.keys(P.ksiazki).length||inne().length)){const p=polka.position,w=patrzy(p.x,p.y+.12,p.z,2.9,.4,[.1,.25,.5]);patrzy.p=[p.x,p.y+.46,p.z];daje(w,()=>of('los libros','książki','Lee otra vez',wybor))}}
   function znajdz(id){P.ksiazki[id]=0;zapisz();DZ.wez();ustaw();otworz(id)}
   function wybor(){const d=el('div','papier'),h=el('h2','','Los libros');h.lang='es';d.append(h);const u=el('ul');for(const id in P.ksiazki){const li=el('li');li.append(esT(KSIAZKI[id].t[0]),gzik('Leer',()=>otworz(id)));u.append(li)}for(const q of inne()){const li=el('li');li.append(esT(q.es),gzik('Leer',()=>{$('arkusz').hidden=true;q.f()}));u.append(li)}const fr=fraza();if(fr)d.append(gzik('Di lo que dicen las letras',fr,'wazny'));d.append(u,gzik('Dejarlos aquí',()=>{$('arkusz').hidden=true}));arkusz(d)}
-  const zamk=()=>{przestan();Lektor.stop();pis=null;$('arkusz').hidden=true;ustaw()};let pis=null;
+  const zamk=()=>{przestan();Lektor.stop();$('arkusz').hidden=true;ustaw()};
   /* okładka z dedykacją */
   function otworz(id){const K=KSIAZKI[id],d=el('div','papier tom'),h=el('h1','',K.t[0]);h.lang='es';const p=el('p','reka',K.d[0]);p.lang='es';const r=el('div','rzad');r.append(gzik('Abrir el libro',()=>strona(id,Math.min(P.ksiazki[id]||0,3)),'wazny'),gzik('Cerrar el libro',zamk));d.append(h,p,r);arkusz(d);Lektor.mow(K.t[0]+'. '+K.d[0])}
   function strona(id,n){
-    const K=KSIAZKI[id],[z,es,pl,def,zpl]=K.s[n],{luka,pelne,forma}=cz(z),d=el('div','papier tom'),h=el('h2','maly',K.t[0]);h.lang='es';let jest=(P.ksiazki[id]||0)>n;
-    const t=el('p','druk',jest?pelne:luka);t.lang='es';const c=el('canvas');c.width=760;c.height=150;c.setAttribute('role','img');
-    const pi=pis=new Pismo(c,{set needsUpdate(v){karta().brudna=true}},(g2,W,H)=>g2.clearRect(0,0,W,H),{kol:'#2b2a33'});
+    const K=KSIAZKI[id],[z,es,pl,def,zpl]=K.s[n],{pelne,forma,a,c}=cz(z),d=el('div','papier tom'),h=el('h2','maly',K.t[0]);h.lang='es';let jest=(P.ksiazki[id]||0)>n;
+    /* całe zdanie zostaje na stronie, a słowo do zapamiętania jest zakreślone ołówkiem */
+    const t=el('p','druk');t.lang='es';t.append(a,el('i','olow',forma),c);
     const kon=el('div','rzad'),st=mikrofon(),f=el('form'),i=el('input');i.lang='es';i.autocomplete='off';i.autocapitalize='off';i.spellcheck=false;i.maxLength=40;i.setAttribute('aria-label','La palabra en español');i.placeholder='o escribe';const bs=gzik('Comprobar',()=>{},'wazny');bs.type='submit';f.append(i,bs);
     const co=el('p','',def);co.lang='es';co.hidden=true;const tl=el('p','tlum',pl);tl.lang='pl';tl.hidden=true;
     const pyt=gzik('¿Qué significa?',()=>{if(co.hidden)co.hidden=false;else{tl.hidden=false;pyt.remove()}}),dal=()=>gzik(n<3?'Pasar la página':'Cerrar el libro',()=>n<3?strona(id,n+1):koniec(id),'wazny');
     const czyta=()=>{if(sluch)przestan();Lektor.mow(pelne,'nikt',{wolniej:1});if(sluch)sluchaj(sluch)};
-    const ma=()=>{const z2=el('p','tlum',zpl);z2.lang='pl';t.textContent=pelne;kon.replaceChildren(gzik('Escuchar',()=>Lektor.mow(pelne)),dal(),...(n<3?[gzik('Cerrar el libro',zamk)]:[]));st.remove();f.remove();pyt.remove();co.hidden=false;tl.hidden=false;tl.textContent=pl;d.insertBefore(tl,co);d.insertBefore(z2,kon)};
+    const ma=()=>{const z2=el('p','tlum',zpl);z2.lang='pl';kon.replaceChildren(gzik('Escuchar',()=>Lektor.mow(pelne)),dal(),...(n<3?[gzik('Cerrar el libro',zamk)]:[]));st.remove();f.remove();pyt.remove();co.hidden=false;tl.hidden=false;tl.textContent=pl;d.insertBefore(tl,co);d.insertBefore(z2,kon)};
     let sluch=null;const traf=x=>Mowa.pasuje(x,es,'es')||Mowa.pasuje(x,forma,'es');
-    const ocen=(l,kon2)=>{if(jest||!l.some(traf)){if(kon2&&!jest){napiszS(`«${l[0]}»? Todavía no.`);DZ.nie()}return false}jest=true;sluch=null;przestan();P.ksiazki[id]=Math.max(P.ksiazki[id]||0,n+1);(P.zd??={})[es]=[pelne,zpl];poznaj(es,pl,null,true);DZ.slowo();zapisz();pi.pisz(forma,{reka:1,kol:'#1c4f9c'});ma();return true};
+    const ocen=(l,kon2)=>{if(jest||!l.some(traf)){if(kon2&&!jest){napiszS(`«${l[0]}»? Todavía no.`);DZ.nie()}return false}jest=true;sluch=null;przestan();P.ksiazki[id]=Math.max(P.ksiazki[id]||0,n+1);(P.zd??={})[es]=[pelne,zpl];poznaj(es,pl,null,true);DZ.slowo();zapisz();ma();return true};
     f.onsubmit=e=>{e.preventDefault();if(i.value.trim())ocen([i.value.trim()],true)};
-    if(jest)pi.ustaw(forma,{reka:1,kol:'#1c4f9c'});else pi.ustaw(forma,{wolno:9});
-    d.append(h,t,c);if(jest){d.append(co,tl,kon);ma()}else{d.append(st,f,co,tl,kon);kon.append(gzik('Escuchar',czyta),pyt,gzik('Cerrar el libro',zamk))}
-    arkusz(d);if(jest)return;sluch=(l,k)=>ocen(l,k);Lektor.mow(pelne,'nikt',{wolniej:1});sluchaj(sluch);
-    // chwila na przeczytanie, potem druk zaczyna spływać
-    setTimeout(()=>{if(pis===pi&&!jest&&!$('arkusz').hidden){DZ.plusk?.();pi.splyn()}},2600)}
+    d.append(h,t);if(jest){d.append(co,tl,kon);ma()}else{d.append(st,f,co,tl,kon);kon.append(gzik('Escuchar',czyta),pyt,gzik('Cerrar el libro',zamk))}
+    arkusz(d);if(jest)return;sluch=(l,k)=>ocen(l,k);Lektor.mow(pelne,'nikt',{wolniej:1});sluchaj(sluch)}
   function koniec(id){zamk();if((P.ksiazki[id]||0)>=4)DZ.slowo()}
   /* właścicielka albo właściciel poznaje swoją książkę */
   function opcje(id){const K=KSIAZKI[id];if(!K?.o||(P.ksiazki[id]||0)<4||P.oddane?.[id])return[];return[{es:'He encontrado un libro. ¿Es tuyo?',pl:'Ta książka była schowana. Czy to Twoja?',f:()=>{(P.oddane??={})[id]=1;lubGo(id,2);zapisz();mow(id,K.o[0],K.o[1])}}]}

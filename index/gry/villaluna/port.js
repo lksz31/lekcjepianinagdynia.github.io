@@ -14,10 +14,14 @@ const sciana=(u1,v1,u2,v2,yy,yr)=>{const a=p3(u1,0,v1),b=p3(u2,0,v2);W.sciany.pu
 const podl=(u,y,v,a,b,nx=0)=>{const o=W.podloga(u,y,-v,a,b);if(nx)o.nx=nx;return o};
 /* miejsce, w którym ktoś pracuje, w układzie, który akurat jest ustawiony */
 const tutaj=(n,x,z,k)=>{const e=X.tu(),p=V(x,0,z).applyMatrix4(e),q=V(x+sin(k),0,z+cos(k)).applyMatrix4(e);MIEJSCE[n]={x:p.x,z:p.z,k:Math.atan2(q.x-p.x,q.z-p.z),y:0};X.WYDEPTANE.push([p.x,p.z,1.9])};
+/* ławka na tarasie nad urwiskiem: gdzie się siada, w którą stronę patrzy i gdzie się staje, wstając */
+export const LAWKA={x:0,y:0,z:0,k:0,wyj:null};
 /* deski i bale: spłowiałe, każdy kawałek trochę inny */
 const SPLOW=[[.82,.80,.76],[.70,.68,.66],[.92,.86,.76],[.76,.70,.62]],deska=(r,j=.78)=>new THREE.Color(...SPLOW[r()*4|0]).multiplyScalar(j+r()*.4);
 /* okrągły bal między dwoma punktami (układ urwiska), cieńszy ku końcowi */
 function bal(r,a,b,g,kol,mt='drewno',n=8){const A=V(a[0],a[1],-a[2]),B=V(b[0],b[1],-b[2]),d=B.clone().sub(A),l=d.length();if(l<.05)return;const G=new THREE.CylinderGeometry(g*(.82+r()*.08),g,l,n,1);G.rotateY(r()*6);G.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(V(0,1,0),d.normalize()));A.add(B).multiplyScalar(.5);daj(mt,G,A.x,A.y,A.z,0,0,0,kol||deska(r,.62))}
+/* połówka bala wzdłuż osi x, płaskim do góry (gora=1) albo do dołu; ma też płaską stronę, więc nie widać przez nią na wylot */
+function polbal(r,g,l,x,y,z,gora,kol,ry=0){const a=new THREE.CylinderGeometry(g,g,l,14,1,false,PI/2,PI);a.rotateX(-PI/2);a.rotateY(PI/2);const b=new THREE.PlaneGeometry(l,2*g);b.rotateX(-PI/2);for(const q of [a,b]){if(!gora)q.rotateX(PI);daj('drewno',q,x,y,z,ry,0,0,kol)}}
 /* lina owinięta kilka razy wokół węzła: tak trzymają się bale */
 const wiaz=(u,y,v,g)=>{for(let i=0;i<3;i++)daj('lina',new THREE.TorusGeometry(g+.012,.014,5,12).rotateX(PI/2),u,y-.03+i*.03,-v,0,(i-1)*.12,.08*(i-1),0xb99a68)};
 /* ---------- schody: prowizoryczne, z desek położonych na balach, bez podstopnic; widać przez nie skałę ---------- */
@@ -32,6 +36,9 @@ function schody(r){
     // pomost widokowy nad krawędzią: deski na balach wpuszczonych w ziemię
     const TV=4.7;deski(-TL,TL,TV,V0,GO,.21);podl(0,GO,(V0+TV)/2,2*TL,V0-TV);for(const v of [TV+.12,(TV+V0)/2,V0-.14])bal(r,[-TL-.2,GO-.17,v],[TL+.2,GO-.17,v],.11);
     for(let i=0;i<5;i++){const u=-TL+.2+(2*TL-.4)*i/4;wPion(u,V0-.14,GO-.12,.12);if(i%2)wPion(u,TV+.12,GO-.12,.11)}
+    // próg: długi bal wkopany do połowy wzdłuż desek; łąka dochodzi do niego równo
+    for(let i=0;i<3;i++){const a=mix(-TL-.15,TL+.15,i/3),b=mix(-TL-.15,TL+.15,(i+1)/3);bal(r,[a,GO-.10+r()*.02,TV-.07],[b+.1,GO-.10+r()*.02,TV-.07+r()*.03],.085,deska(r,.7),'drewno',9)}
+    X.WYCIETE.push({m:macierz(0,GO,-(TV+V0)/2).premultiply(X.tu()).invert().elements,a:TL+.35,b:(V0-TV)/2+.75});// trawa nie przerasta desek
     // podesty na skrętach: lewe (parzyste) i prawe (nieparzyste); każdy stoi na czterech balach
     for(let k=0;k<=NB;k++){const lewo=k%2===0,z=lewo?-1:1,ui=z*L,ue=z*TL,va=k===0?V0:vB(k-1),vb=k===NB?vB(k):vB(k+1),y=yB(k),a=min(ui,ue),b=max(ui,ue);
       deski(a-.04,b+.04,va,vb,y);podl((ui+ue)/2,y,(va+vb)/2,SP,vb-va);if(k===NB){for(const v of [va+.2,vb-.2])bal(r,[a-.1,y-.13,v],[b+.1,y-.13,v],.09);continue}
@@ -44,7 +51,7 @@ function schody(r){
     for(let i=0;i<NB;i++){const s=i%2?-1:1,v=vB(i),ya=yB(i),yb=yB(i+1),a=2*L/ST,b=HB/ST,yF=u=>ya-HB*(s*u+L)/(2*L),nach=Math.atan2(HB,2*L);
       for(const [q,g] of [[.24,.105],[SZ-.30,.115]]){const u1=-s*(L+.22),u2=s*(L+.10);bal(r,[u1,yF(u1)-.30,v+q],[u2,yF(u2)-.30,v+q],g,deska(r,.58),'drewno',9)}
       for(let j=0;j<ST;j++){const y=ya-b*(j+.5)+.02,u=s*(-L+a*(j+.5)),nowa=(i*31+j*7)%23===4,pol=(i*17+j)%41===9,dl=SZ-.08+(r()-.5)*.14,k=nowa?new THREE.Color(1.25,1.08,.84):deska(r);
-        const f=PI/2+(r()-.5)*.035,rz=(r()-.5)*.03,z=v+SZ/2+(r()-.5)*.05;if(pol){const G=new THREE.CylinderGeometry(.13,.13,dl,10,1,false,0,PI);G.rotateX(PI/2);G.rotateZ(PI/2);daj('drewno',G,u,y-.02,-z,0,0,0,k)}else{daj('drewno',decha(dl,.05,.225+r()*.03),u,y-.025,-z,f,0,rz,k);if(j%3===1)for(const q of [-1,1])daj('zelazo',new THREE.SphereGeometry(.012,5,4),u,y+.002,-(z+q*(dl/2-.3)))}
+        const f=PI/2+(r()-.5)*.035,rz=(r()-.5)*.03,z=v+SZ/2+(r()-.5)*.05;if(pol)polbal(r,.13,dl,u,y-.02,-z,0,k,PI/2);else{daj('drewno',decha(dl,.05,.225+r()*.03),u,y-.025,-z,f,0,rz,k);if(j%3===1)for(const q of [-1,1])daj('zelazo',new THREE.SphereGeometry(.012,5,4),u,y+.002,-(z+q*(dl/2-.3)))}
         // kliny: bal jest skośny, deska ma leżeć równo
         for(const q of [.24,SZ-.30])daj('drewno',klocek(.17,.17,.10),u-s*.02,y-.13,-(v+q),0,0,-s*nach*.35,deska(r,.55))}
       podl(0,(ya+yb)/2,v+SZ/2,2*L,SZ,-s*HB/(2*L));
@@ -55,7 +62,7 @@ function schody(r){
     // barierka pomostu widokowego
     porecz(-L+.12,V0-.12,GO,TL-.12,V0-.12,GO,7);porecz(TL-.12,TV+.1,GO,TL-.12,V0-.12,GO,2,0);sciana(-L+.1,V0-.12,TL,V0-.12,GO,1.4);sciana(TL-.12,TV-.6,TL-.12,V0,GO,1.4);
     // ławka z połówki bala
-    {const G=new THREE.CylinderGeometry(.21,.21,1.9,14,1,false,PI/2,PI);G.rotateZ(PI/2);G.rotateX(PI);daj('drewno',G,1.9,GO+.46,-(TV+.73),.02,0,0,deska(r,.8));for(const q of [-.6,.62])bal(r,[1.9+q,GO,TV+.73],[1.9+q,GO+.36,TV+.73],.13,null,'kora',10);const p=p3(1.9,0,TV+.73);for(const q of [-.55,0,.55]){const s=p3(1.9+q,0,TV+.73);przeszkody.push({x:s.x,z:s.z,r:.27})}cele.push({es:'el banco',pl:'ławka',p:V(p.x,GO+.4,p.z),r:.7,q:V(p.x,GO+.5,p.z),dal:16})}
+    {polbal(r,.21,1.9,1.9,GO+.47,-(TV+.73),1,deska(r,.8));for(const q of [-.6,.62])bal(r,[1.9+q,GO,TV+.73],[1.9+q,GO+.34,TV+.73],.13,null,'kora',10);{const a=p3(1.9,GO,TV+.71),b=p3(1.9,GO,TV+1.5);LAWKA.x=a.x;LAWKA.z=a.z;LAWKA.y=GO;LAWKA.k=Math.atan2(b.x-a.x,b.z-a.z);LAWKA.wyj=b}const p=p3(1.9,0,TV+.73);for(const q of [-.55,0,.55]){const s=p3(1.9+q,0,TV+.73);przeszkody.push({x:s.x,z:s.z,r:.27})}cele.push({es:'el banco',pl:'ławka',p:V(p.x,GO+.4,p.z),r:.7,q:V(p.x,GO+.5,p.z),dal:16})}
     // latarnie na przedłużonych balach podestów
     for(const k of [0,2,3,5]){const s=k%2?1:-1,u=s*(TL-.12),v=vB(k+1)-.14,y=yB(k);bal(r,[u,y+.7,v],[u+.03,y+2.25,v],.055);daj('drewno',klocek(.5,.05,.05),u-s*.2,y+2.12,-v,0,0,(r()-.5)*.08,deska(r));lina([V(u-s*.38,y+2.1,-v),V(u-s*.385,y+2.0,-v),V(u-s*.38,y+1.92,-v)],.009,0xb99a68,5,.06);daj('lampa',walec(.075,.06,.18,8),u-s*.38,y+1.78,-v);daj('zelazo',walec(.03,.095,.06,8),u-s*.38,y+1.90,-v);daj('zelazo',walec(.09,.09,.03,8),u-s*.38,y+1.68,-v);lampy.push(p3(u-s*.38,y+1.75,v))}
     // zwój liny i wiadro na podeście w połowie drogi
