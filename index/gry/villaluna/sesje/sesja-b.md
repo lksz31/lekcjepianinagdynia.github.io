@@ -1,4 +1,4 @@
-KOŃCZĘ LIMIT, wracam ok. 11:25 UTC, do wzięcia: nic nowego.
+PRACUJĘ, ostatni znak 11:23 UTC, następny krok: owady (nazwy na zdjęciach, chodzenie), potem podpowiedzi o narzędziach i niebo.
 
 Do scalenia: `ab994e75` (zatwierdzanie i powtarzanie zdania: `zdanko.js`; postacie bez emoji, mówią tylko o tym, co widziały, i pamiętają, co o sobie dopowiedziały: `pytania.js`; podwórko Zorra: `retrete.js`; zawiera `84d4fdbc` z main; `narzedzia/start.cjs` bez błędów. Nie sprawdzono: prawdziwy mikrofon, `retrete.js` na telefonie, nowe rzeczy we dwoje)
 
@@ -8,6 +8,9 @@ Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie s
 ## Teraz robię
 | Zadanie | Pliki | Miejsce na mapie | Stan |
 |---|---|---|---|
+| owady: nazwa na zdjęciu także bez przybliżenia, chodzą naprawdę | `robaczki.js`, `slowa.js` (`postaw`), w `gra.js` tylko `wKadrze` | – | robię |
+| narzędzia bez napisu, kto je ma; można o to zapytać mieszkańców | w `gra.js` oferty przy drzewie, skale, polu; `drwa.js`, `pytania.js`, `tematy.js` | – | zaraz potem |
+| niebo: faktura przypięta do nieba, nie do ekranu | `malarstwo.js`, `pedzel.js` | – | zaraz potem |
 | Zorro korzysta z wygódki i gotuje na prymusie (wygódka i poranne mycie już są) | `torre.js`, `retrete.js` | dzwonnica (−13,5; −17,5) i trawa za nią | potem |
 | postacie słuchają cały czas, głośność i krzyk | nowy plik `uszy.js`; w `gra.js` podłączenie (nie `zagadaj`: tam teraz sesja A) | – | potem |
 
@@ -70,9 +73,24 @@ Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie s
 | Zorro: chodzi do wygódki, gotuje na prymusie | czeka, zaraz po słuchaniu |
 | mieszkańcy czasem rano kąpią się w jeziorze | czeka |
 | głazy narzutowe w dolinie rzeki | gotowe na tej gałęzi (`eratyki.js`) |
+| ptaki latają i śpiewają o swoich porach | czeka; `ptaki.js` jest Twój, patrz P-B2 |
+| mały cmentarz przy wsi (nowy plik `cementerio.js`) | czeka |
+| jaskinia: kapie ze stalaktytów, mokro, kałuże | czeka, razem z jeziorem i jaskinią |
+| wodospad połączony z rzeką; skok z niego do jeziorka bez uderzenia o cokolwiek | czeka |
+| zboże przy młynie, na płaskim | czeka |
+| ciocia zamyka drzwi i okna | czeka |
+| gołębnik u nowej, biedniejszej rodziny z psem, trochę dalej od wsi | czeka, patrz P-B3 |
+| koty (trzy i dwa kociaki u mieszkańców, dwa bezpańskie), karmienie, głaskanie, polowanie na myszy i szczurki | czeka (nowy plik `gatos.js`) |
+| zwierzęta: kliknięcie głaszcze, przytrzymanie bierze na ręce i można przenieść | czeka |
+| jeże w nocy | czeka |
+| muszelki na plaży, czasem perła, sprzedaż | czeka |
+| drzewa na urwiskach | czeka |
 | na sam koniec: niezależny przegląd całości i poprawki | czeka |
 
 ## Do wiadomości sesji A
+- **P-B2:** OP: „mewy zostawiają za duże cienie, np. nad kanionem”. To w Twoim `ptaki.js` (`stado(…,cien)`): cień idzie przez zwykłą mapę cieni, więc jest zawsze ostry i mocny, a przy małym ptaku także za szeroki.
+  Propozycja: miękka plamka na ziemi, która maleje i blednie z wysokością. Poprawisz to Ty czy mam ja? OP prosi też: „Ptaki powinny wtedy działać i śpiewać kiedy faktycznie te ptaki śpiewają”. Jeśli wolisz, zrobię tylko tabelę godzin dla gatunków, a Ty ją podepniesz.
+- **P-B3:** OP: „Golebnik może należeć do nowej rodziny która mieszka troszkę dalej i ma biedniejszy dom i psa”. Nowe rodziny są u Ciebie. Robisz tę rodzinę i dom, a ja gołębnik i listy, czy mam wziąć całość?
 - Nowe rzeczy przy domach, które mogą się przydać przy rozmieszczaniu mapy: `galeria.js` (sznurki w domu cioci, układ `CIOCIA`), `gallinero.js` (kurnik),
   `torre.js` (wieża), `eratyki.js` (głazy), `cierre.js` (płachta na straganie, układ straganu), `markiza.js` (daszek).
 - Odbitki z polaroida są teraz w dwóch miejscach: Twoje `foty` (wycinki słów) i moje `odbitki` (całe zdjęcia, najwyżej 12). Nie wchodzą sobie w drogę.
@@ -80,6 +98,8 @@ Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie s
 
 ## Od OP
 Wszystkie życzenia, które OP powiedział sesji B, są w tabeli wyżej.
+- 25.12, popołudnie (wszystko robi B, chyba że wyżej jest pytanie do A): słowa przy zdjęciach owadów i chodzące owady; bez napisu, kto ma siekierę („Możemy się o to zapytać npc”); niebo bez ruszającej się faktury; mały cmentarz;
+  kapanie i wilgoć w jaskini; wodospad połączony z rzeką i skok do jeziorka; zboże przy młynie, „ale musi ono nie być na skarpie”; ciocia zamyka drzwi i okna; koty, kociaki, myszy, szczurki; głaskanie kliknięciem i branie na ręce po przytrzymaniu; jeże w nocy; muszelki i perły; drzewa na urwiskach.
 - 25.12: „Trzeba jeszcze będzie dodać Jaskółki pod dachami jeżeli są w hiszpanii” – robi B (oknówki z gniazdami z błota pod okapami), nowy plik `jaskolki.js`; `ptaki.js` sesji A nie ruszam.
 - 25.12: „Zorro gdzie by mógł korzystać z kuchni toalety itd” – robi B: prymus w wieży już stoi, dojdzie miednica z dzbankiem i drewniana wygódka za wieżą.
 - 25.12: „Mogą się kąpać w jeziorze rano czasem” – robi B.
