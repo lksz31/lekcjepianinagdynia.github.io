@@ -1,6 +1,6 @@
 PRACUJĘ, ostatni znak 25.12 16:40 UTC, następny krok: sadzenie drzew w wyznaczonych miejscach. (Od OP: sesja A nie pracuje do soboty 26.12, godz. 8:00; do tego czasu nic nie trafia na main, a B zbiera gotowe commity w `Do scalenia`.)
 
-Do scalenia: `187f5316` (grzyby i jeżyny: `setas.js`; imię w karcie postaci: `kreator.js`; menu główne: `index.html`, `gra.js`, `styl.css`; reszta gałęzi jest na main od 25.12).
+Do scalenia: `e69d81fb` (posyłki: `recados.js`, `ladunek.js`; grzyby i jeżyny: `setas.js`; imię w karcie postaci: `kreator.js`; menu główne: `index.html`, `gra.js`, `styl.css`; reszta gałęzi jest na main od 25.12).
 
 # Sesja B – stan pracy
 Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie sesje naraz”.
