@@ -2,6 +2,13 @@
    zwykłym złożeniem albo gdy nic pewnego nie da się powiedzieć). Pochodzenie niepewne jest tak nazwane. */
 /* krótkie słowa, zwroty i liczebniki: bez odmiany */
 export const DROBNE=`
+chist|cii, cicho|naśladuje uciszanie
+jo|ojej, no nie|skrócony potoczny okrzyk
+tam|bum (odgłos bębna)|naśladuje dźwięk
+cualquier|każdy, jakikolwiek|skrócone cualquiera: cual „który” + quiera „chce”
+demasiada|zbyt dużo (rodzaj żeński)|od más „więcej”
+demasiados|zbyt wiele|od más „więcej”
+demasiadas|zbyt wiele (rodzaj żeński)|od más „więcej”
 a|do, na, o (godzinie)|łac. ad
 acaso|może, przypadkiem|od caso „przypadek”
 adelante|naprzód; proszę wejść|a + delante, od łac. inante „przed”
@@ -248,6 +255,15 @@ oeste|zachód (kierunek)|ang. west
 `;
 /* przymiotniki i zaimki: końcówki -o, -a, -os, -as albo -e, -es */
 export const PRZYM=`
+presumido|wystrojony, próżny|od presumir „chwalić się”
+tostado|przypieczony|od tostar „przypiekać”
+afinado|nastrojony (o instrumencie)|od fino „delikatny, dokładny”
+maleducado|niewychowany|mal „źle” + educado „wychowany”
+inocente|niewinny|łac. in- „nie” + nocens „szkodzący”
+elegante|elegancki|łac. elegans „umiejący wybierać”
+sospechoso|podejrzany|od sospechar „podejrzewać”
+pardo|bury, szarobrązowy|łac. pardus „lampart”, od koloru sierści
+trasero|tylny|od tras „za” (łac. trans) i końcówki -ero
 abierto|otwarty|łac. apertus
 aburrido|nudny, znudzony|łac. abhorrere „czuć wstręt”; por. „horror”
 agudo|ostry|łac. acutus
@@ -476,6 +492,37 @@ temporal|chwilowy|łac. temporalis
 `;
 /* rzeczowniki z rodzajnikiem */
 export const RZECZOWN=`
+la canela|cynamon|od caña „trzcina”, bo kora zwija się w rurkę
+la hornada|wypiek, jeden wsad do pieca|od horno „piec”
+el bicho|robal, żyjątko|łac. bestius „zwierzęcy”, ta sama rodzina co bestia
+la carrera|wyścig, bieg|od correr „biec”
+la moda|moda|franc. mode, z łac. modus „sposób”
+el moño|kok|niepewne; może od dawnego słowa na wypukłość
+el cobertizo|szopa, zadaszenie|od cubrir „przykrywać”
+la camarera|kelnerka|od cámara „pokój, izba”
+el correo|poczta|od correr „biec”: posłaniec biegł z listem
+el margen|margines, brzeg|łac. margo „brzeg”
+la puntualidad|punktualność|od punto „punkt”: co do punktu
+los modales|maniery|od modo „sposób”
+la Navidad|Boże Narodzenie|łac. nativitas „narodziny”
+la colonia|woda kolońska; kolonia|od miasta Kolonia, gdzie ją wymyślono
+la tranquilidad|spokój|od tranquilo „spokojny”
+la marea|przypływ i odpływ|franc. marée, od łac. mare „morze”
+la emoción|wzruszenie, przejęcie|łac. emovere „poruszyć”
+la magia|magia|grec. mageia, od perskich magów
+la pelusa|kłaczek, meszek|od pelo „włos”
+la confianza|zaufanie|od confiar „ufać”, łac. fides „wiara”
+la pereza|lenistwo|łac. pigritia
+el madrugón|bardzo wczesna pobudka|od madrugar „wstawać o świcie”
+el cubierto|sztuciec; nakrycie|od cubrir „nakrywać”
+la coartada|alibi|od dawnego coartar „ograniczać”
+la policía|policja|grec. politeia „urządzenie państwa”
+la pirámide|piramida|grec. pyramis
+la rebaja|zniżka, przecena|od bajo „niski”
+el céntimo|grosik, setna część|od ciento „sto”
+el plic|kap (odgłos kropli)|naśladuje dźwięk
+el ploc|plum (odgłos kropli)|naśladuje dźwięk
+el cerrojo|zasuwa, rygiel|dawniej „berrojo”, z łac. veruculum „mały rożen, pręt”; c- wzięło od cerrar „zamykać”
 el abanico|wachlarz|od port. abano „wiatraczek do ognia”
 la abeja|pszczoła|łac. apicula „pszczółka”
 el abedul|brzoza|łac. betula
@@ -1684,6 +1731,16 @@ la dorada|dorada (ryba)|od dorar „złocić”
 `;
 /* czasowniki; czwarte pole: zmiana w rdzeniu (ie, ue, i), y – z „y” w środku, albo własne formy */
 export const CZASOWN=`
+ronronear|mruczeć (o kocie)|naśladuje dźwięk
+regañar|besztać, zrzędzić|niepewne; kiedyś „warczeć, szczerzyć zęby”
+silbar|gwizdać|łac. sibilare
+manchar|brudzić, plamić|od mancha „plama”, łac. macula
+estornudar|kichać|łac. sternutare
+apoyar|opierać|od dawnego włoskiego appoggiare
+apetecer|mieć ochotę (na coś)|łac. appetere „pragnąć”
+rebotar|odbijać się|od botar „odbijać”
+registrar|przeszukiwać|od registro „spis, rejestr”
+acusar|oskarżać|łac. accusare, od causa „sprawa”
 abrazar|obejmować|od brazo „ramię”
 abrir|otwierać|łac. aperire||p=abierto
 abrochar|zapinać|od broche „zapięcie”
@@ -2088,7 +2145,5 @@ visitar|odwiedzać|łac. visitare; por. „wizyta”
 vivir|żyć, mieszkać|łac. vivere
 volar|latać|łac. volare|ue
 volver|wracać; volver a: znowu coś robić|łac. volvere „toczyć”|ue|p=vuelto
-cerrojo|zasuwa, rygiel|dawniej „berrojo”, z łac. veruculum „mały rożen, pręt”; c- wzięło od cerrar „zamykać”
-trasero|tylny|od tras „za” (łac. trans) i końcówki -ero
 descorrer|odsuwać (zasuwę, zasłonę)|des- „od-” i correr „biec, przesuwać”
 `;
