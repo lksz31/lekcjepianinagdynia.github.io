@@ -1,6 +1,6 @@
 PRACUJĘ, ostatni znak 25.12 17:38 UTC, następny krok: ciocia zamyka drzwi i okna. (Od OP: sesja A nie pracuje do soboty 26.12, godz. 8:00; do tego czasu nic nie trafia na main, a B zbiera gotowe commity w `Do scalenia`.)
 
-Do scalenia: `1d6d694b` (drzewa na urwiskach: `urwiska.js`; woda ze szczelin: `grietas.js`; wodospady połączone z rzeką i skok: `salto.js`, `rzeka.js`, `krasowe.js`, `nurt.js`; zboże przy młynie: `era.js`; sadzenie drzew: `arboles.js`, `silnik.js`; posyłki: `recados.js`, `ladunek.js`; posyłki: `recados.js`, `ladunek.js`; grzyby i jeżyny: `setas.js`; imię w karcie postaci: `kreator.js`; menu główne: `index.html`, `gra.js`, `styl.css`; reszta gałęzi jest na main od 25.12).
+Do scalenia: `7ea5bc41` (kapanie i wilgoć w jaskini: `goteo.js`; drzewa na urwiskach: `urwiska.js`; woda ze szczelin: `grietas.js`; wodospady połączone z rzeką i skok: `salto.js`, `rzeka.js`, `krasowe.js`, `nurt.js`; zboże przy młynie: `era.js`; sadzenie drzew: `arboles.js`, `silnik.js`; posyłki: `recados.js`, `ladunek.js`; posyłki: `recados.js`, `ladunek.js`; grzyby i jeżyny: `setas.js`; imię w karcie postaci: `kreator.js`; menu główne: `index.html`, `gra.js`, `styl.css`; reszta gałęzi jest na main od 25.12).
 
 # Sesja B – stan pracy
 Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie sesje naraz”.
