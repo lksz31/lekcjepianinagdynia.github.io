@@ -8,7 +8,7 @@ Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie s
 ## Teraz robię
 | Zadanie | Pliki | Miejsce na mapie | Stan |
 |---|---|---|---|
-| postacie mówią tylko o tym, co mogą wiedzieć; bez emoji | `pytania.js` | – | robię |
+| postać pamięta, co sama o sobie dopowiedziała | `pytania.js` | – | robię |
 | postacie słuchają cały czas, głośność i krzyk | nowy plik `uszy.js`; w `gra.js` podłączenie (nie `zagadaj`: tam teraz sesja A) | – | potem |
 
 
@@ -25,8 +25,8 @@ Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie s
 | głośność mowy, krzyk, wołanie o pomoc | następne w kolejce |
 | zatwierdzenie albo powtórzenie tego, co się powiedziało; długie zdania | gotowe na tej gałęzi (`zdanko.js`) |
 | rozmowy w kilka osób, osobna sympatia dla każdej osoby grającej, widoczna w zachowaniu (z Z-A2) | czeka |
-| postać pamięta, co sama o sobie dopowiedziała (na czas gry) | czeka |
-| postacie mówią tylko o tym, co mogą wiedzieć; bez emoji | w trakcie |
+| postać pamięta, co sama o sobie dopowiedziała (na czas gry) | w trakcie |
+| postacie mówią tylko o tym, co mogą wiedzieć; bez emoji | gotowe na tej gałęzi (`pytania.js`) |
 | ładny głos przy odpowiedziach układanych na żywo | gotowe na tej gałęzi (`glos-zywy.js`, `mowa/`) |
 | wypowiedzi rozpływają się, a nie znikają nagle | gotowe na tej gałęzi (`rozplyw.js`) |
 | domy z piętrem: za wąskie wejście na schody | gotowe na tej gałęzi (`izby.js`) |
