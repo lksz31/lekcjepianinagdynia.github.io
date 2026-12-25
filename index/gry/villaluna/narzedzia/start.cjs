@@ -12,7 +12,7 @@ const serwer=http.createServer((q,r)=>{let p=path.join(KORZEN,decodeURIComponent
   try{await p.goto(adres);await p.waitForFunction(()=>window.VILLA,null,{timeout:150000,polling:300});mow('gra wczytana');
     const w=await p.evaluate(()=>{const V=VILLA;Object.assign(V.P,{intro:2,narz:['mano','camara'],wyg:{},imie:'Ola'});document.getElementById('jade').click();V.krok(5);V.ja.siedzi=false;const o=[];
       /* dzień i noc po kawałku, z chodzącymi mieszkańcami */for(const h of [8,13,18.5,22.5,3]){V.S().h=h;V.krok(40,.1);o.push(`${h}:00 ${Object.values(V.npc).filter(n=>isFinite(n.x)&&isFinite(n.z)).length} osób`)}
-      V.S().h=11;V.krok(10);V.zagadaj('paco');V.krok(4);const roz=!document.getElementById('mowa').hidden;V.zamknij();V.rysuj();return{o,roz,npc:Object.keys(V.npc).length}});
-    mow(w.o.join(', '));if(!w.roz)zle.push('rozmowa z Paco się nie otwiera');if(w.o.some(x=>!x.endsWith(` ${w.npc} osób`)))zle.push('ktoś ma złe położenie');
+      V.S().h=11;V.krok(10);V.zagadaj('paco');V.krok(4);const roz=!document.getElementById('mowa').hidden;V.zamknij();/* kliknięte słowo dostaje tłumaczenie: słownik buduje się dopiero przy pierwszym kliknięciu */const slowa=['pan','cerrojo','trasera','voy','casas'].filter(t=>!V.Slownik.znajdz(t).length);V.rysuj();return{o,roz,slowa,npc:Object.keys(V.npc).length}});
+    mow(w.o.join(', '));if(w.slowa.length)zle.push('słownik nie zna: '+w.slowa);if(!w.roz)zle.push('rozmowa z Paco się nie otwiera');if(w.o.some(x=>!x.endsWith(` ${w.npc} osób`)))zle.push('ktoś ma złe położenie');
   }catch(e){zle.push('gra nie wstała: '+String(e.message).slice(0,400))}
   await b.close();serwer.close();for(const z of new Set(zle))console.log('BŁĄD',z);mow(zle.length?'są błędy':'wszystko w porządku');process.exit(zle.length?1:0)})();

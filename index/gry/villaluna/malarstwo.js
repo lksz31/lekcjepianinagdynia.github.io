@@ -1,12 +1,12 @@
 /* Malowany obraz: gotową klatkę zamalowują trzy warstwy pociągnięć pędzla, od szerokich do drobnych.
    Pociągnięcia układają się wzdłuż kształtów, a przy obracaniu głowy jadą razem ze światem, nie z ekranem. */
-import {THREE,rend,scena,kam,dotyk,ciala} from './silnik.js';import {pedzelSwiata} from './pedzel.js';
+import {THREE,rend,scena,kam,dotyk,ciala} from './silnik.js';import {pedzelSwiata} from './pedzel.js';import {FARO,KOD_FARO} from './swiatlo-latarni.js';
 const spokojnie=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const VS='varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}';
 const cel=o=>new THREE.WebGLRenderTarget(4,4,{depthBuffer:false,generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter,magFilter:THREE.LinearFilter,...o});
 const obraz=cel({}),kier=cel({type:THREE.HalfFloatType}),farba=cel({generateMipmaps:false,minFilter:THREE.LinearFilter});
 const mk=(f,u)=>new THREE.ShaderMaterial({vertexShader:VS,fragmentShader:f,uniforms:u,depthTest:false,depthWrite:false,toneMapped:false});
-const U={tO:{value:obraz.texture},tK:{value:kier.texture},tF:{value:farba.texture},uR:{value:new THREE.Vector2()},uPrz:{value:new THREE.Vector2()},uSk:{value:1},uNoc:{value:0},uDrobne:{value:1},uNieb:{value:1},uPole:{value:1},uOstrz:{value:1},uT:{value:0},uPlo:{value:.028},uKx:{value:new THREE.Vector3()},uKy:{value:new THREE.Vector3()},uKz:{value:new THREE.Vector3()},uSlo:ciala.slo,uKsi:ciala.ksi,uWid:ciala.wid,uTw:{value:Array.from({length:6},()=>new THREE.Vector4())}};
+const U={tO:{value:obraz.texture},tK:{value:kier.texture},tF:{value:farba.texture},uR:{value:new THREE.Vector2()},uPrz:{value:new THREE.Vector2()},uSk:{value:1},uNoc:{value:0},uDrobne:{value:1},uNieb:{value:1},uPole:{value:1},uOstrz:{value:1},uT:{value:0},uPlo:{value:.028},uKx:{value:new THREE.Vector3()},uKy:{value:new THREE.Vector3()},uKz:{value:new THREE.Vector3()},uSlo:ciala.slo,uKsi:ciala.ksi,uWid:ciala.wid,uFar:FARO.uFar,uTw:{value:Array.from({length:6},()=>new THREE.Vector4())}};
 /* kierunek kształtów (tensor struktury); wygładzają go mipmapy */
 const mKier=mk(`varying vec2 vUv;uniform sampler2D tO;uniform vec2 uR;uniform float uSk;
   vec3 s(float x,float y){return textureLod(tO,vUv+vec2(x,y)*uSk*1.6/uR,1.+log2(max(uSk,1.))).rgb;}
@@ -22,12 +22,14 @@ const mFarba=mk(`varying vec2 vUv;uniform sampler2D tO,tK;uniform vec2 uR,uPrz;u
   /* niebo jak u van Gogha: wiry przypięte do kierunku patrzenia, więc zostają na swoim miejscu.
      .xy = kierunek pędzla, .z = siła wiru, .w = kręgi */
   /* słońce i księżyc: odległość kątowa od środka tarczy (gS, gM); pędzel obiega je dookoła */
-  uniform vec3 uSlo,uKsi,uWid;float gS=9.,gM=9.;vec2 naTarczy(vec3 w,vec3 s){vec3 a=normalize(vec3(-s.z,0.,s.x)),b=cross(a,s);return dot(w,s)>0.?vec2(dot(w,a),dot(w,b)):vec2(9.);}
+  uniform vec3 uSlo,uKsi,uWid;uniform vec4 uFar;float gS=9.,gM=9.;vec2 naTarczy(vec3 w,vec3 s){vec3 a=normalize(vec3(-s.z,0.,s.x)),b=cross(a,s);return dot(w,s)>0.?vec2(dot(w,a),dot(w,b)):vec2(9.);}
   vec4 wiry(vec2 uv){vec2 e=uv*2.-1.;vec3 w=normalize(uKz+uKx*e.x+uKy*e.y);float N=13.,C=6.2831853/N,el=asin(clamp(w.y,-1.,1.));vec2 p=vec2(-atan(w.x,w.z),el),g=floor(p/C);
     vec2 k=vec2(1.,(sz(w.xz*3.1+vec2(el*4.,9.))-.5)*2.4);float m=0.,ph=0.;
     for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){vec2 id=g+vec2(float(i),float(j));vec4 r=h4(vec2(mod(id.x+N*8.,N),id.y+40.)+517.);vec2 d=p-(id+.5+(r.xy-.5)*.6)*C;d.x*=max(.3,cos(el));float R=C*(.19+r.z*r.z*.34)*(1.+.05*sin(uT*.55+r.x*6.28)),l=length(d),v=exp(-l*l/(R*R));
       k+=vec2(-d.y,d.x)/(l+.001)*(r.w<.5?-1.:1.)*v*4.5+d/(l+.001)*v*.7;if(v>m){m=v;ph=sin(l/(R*.125)+atan(d.y,d.x)*(r.w<.5?1.:-1.)-uT*.38);}}
     vec2 ds=naTarczy(w,uSlo),dm=naTarczy(w,uKsi);gS=length(ds);gM=length(dm);float vs=exp(-gS*gS/.030)*uWid.x,vm=exp(-gM*gM/.060)*uWid.y,vv=max(vs,vm);m*=1.-smoothstep(.10,.55,vv);vec2 q=vs>vm?ds:dm;k=mix(normalize(k),vec2(q.y,-q.x)/(length(q)+.001)*(1.+.0*ph),smoothstep(.06,.4,vv));
+    /* przy latarni nie ma gwiezdnych wirów, a pociągnięcia obiegają lampę */
+    if(uFar.w>.002){vec2 dl=naTarczy(w,uFar.xyz);float gl=length(dl)/uFar.w;m*=smoothstep(.9,1.9,gl);k=mix(k,vec2(dl.y,-dl.x)/(length(dl)+.001),smoothstep(1.5,.7,gl)*.9);}
     return vec4(normalize(k),m,ph);}
   vec3 kolorNieba(vec3 b,vec4 wr,vec4 r){float l=dot(b,vec3(.3,.59,.11)),cie=clamp((b.r-b.b)*3.+.15,0.,1.)*(1.-uNoc),pa=wr.w*.5+.5;
     vec3 ni=mix(mix(vec3(.12,.36,.78),vec3(.80,.88,.93),smoothstep(.45,.82,l)),mix(vec3(.06,.13,.38),vec3(.24,.42,.72),smoothstep(.05,.30,l)),uNoc);
@@ -40,6 +42,8 @@ const mFarba=mk(`varying vec2 vUv;uniform sampler2D tO,tK;uniform vec2 uR,uPrz;u
     // blask wokół tarczy: jaśniejsze i ciemniejsze kręgi
     float ni0=smoothstep(.32,.02,uSlo.y),ks=.5+.5*sin(gS*74.+r.x*2.2),hs=exp(-gS*gS/.017)*uWid.x,km=.5+.5*sin(gM*56.+r.x*2.2),hm=exp(-gM*gM/.042)*uWid.y;
     ni=mix(ni,mix(mix(vec3(1.,.82,.36),vec3(1.,.95,.70),ks),mix(vec3(1.,.50,.20),vec3(1.,.76,.40),ks),ni0),clamp(hs*1.15,0.,.94));ni=mix(ni,mix(vec3(.38,.56,.70),vec3(.93,.88,.58),km),clamp(hm*1.05,0.,.88));
+    /* światło latarni na nocnym niebie: ciepłe pociągnięcia tam, gdzie w obrazie jest ciepło */
+    float fa=smoothstep(.05,.34,b.r-b.b)*uNoc*step(.002,uFar.w);ni=mix(ni,(r.z<.30?vec3(1.,.95,.66):r.z<.72?vec3(1.,.83,.36):vec3(.98,.70,.20))*(.80+.20*smoothstep(.4,.95,l)),fa*(.72+.28*step(r.y,.8)));
     return ni*(1.+(r.z-.5)*.10);}
   /* tarcze słońca i księżyca są nałożone grubym pędzlem: trzy warstwy osobnych pociągnięć, kładzionych łukiem wokół środka.
      Kolor zależy od tego, gdzie leży pociągnięcie, a nie piksel, więc brzeg i rożek są poszarpane jak na płótnie.
@@ -126,7 +130,7 @@ export const malarz={U,swiat:1,rozmiar(w,h){obraz.setSize(w,h);kier.setSize(Math
   /* kartki, aparat i notes mają własną scenę: rysują się po farbie, więc pismo jest ostre */
   maluj(sklad,dt,karty){U.uT.value+=spokojnie?0:dt;const e=kam.matrixWorld.elements,h=Math.tan(kam.fov*Math.PI/360);U.uKx.value.set(e[0],e[1],e[2]).multiplyScalar(h*kam.aspect);U.uKy.value.set(e[4],e[5],e[6]).multiplyScalar(h);U.uKz.value.set(-e[8],-e[9],-e[10]);
     const a=rend.autoClear,s=rend.shadowMap.autoUpdate;sklad.renderToScreen=false;sklad.render(dt);
-    kopia.uniforms.t.value=sklad.readBuffer.texture;rend.autoClear=false;const m=mCien.uniforms;m.tG.value=sklad.writeBuffer.depthTexture;m.uOd.value=kam.projectionMatrixInverse;m.uSwi.value=kam.matrixWorld;m.uOg.value=.5/Math.tan(kam.fov*Math.PI/360);przejscie(mCien,cien);przejscie(kopia,obraz);przejscie(mKier,kier);przejscie(farbaTeraz(sklad),farba);przejscie(mKon,null);
+    kopia.uniforms.t.value=sklad.readBuffer.texture;rend.autoClear=false;const m=mCien.uniforms;m.tG.value=sklad.writeBuffer.depthTexture;m.uOd.value=kam.projectionMatrixInverse;m.uSwi.value=kam.matrixWorld;m.uOg.value=.5/Math.tan(kam.fov*Math.PI/360);przejscie(mCien,cien);{const u=kopia.uniforms;u.uFg.value=m.tG.value;u.uFod.value=m.uOd.value;u.uFsw.value=m.uSwi.value}przejscie(kopia,obraz);przejscie(mKier,kier);przejscie(farbaTeraz(sklad),farba);przejscie(mKon,null);
     rend.shadowMap.autoUpdate=false;rend.clearDepth();if(karty)rend.render(karty,kam);rend.autoClear=a;rend.shadowMap.autoUpdate=s}};
 /* odległość od oka w punktach ostatniej klatki: po niej poznaje się, czy rzecz naprawdę widać na zdjęciu */
 const mGl=mk(`varying vec2 vUv;uniform sampler2D tG;uniform mat4 uOd;void main(){float g=textureLod(tG,vUv,0.).r;vec4 p=uOd*vec4(vec3(vUv,g)*2.-1.,1.);float v=(g>=.99999?255.:min(254.,-p.z/p.w))/256.;vec3 e=fract(v*vec3(1.,255.,65025.));e-=e.yzz*vec3(1./255.,1./255.,0.);gl_FragColor=vec4(e,1.);}`,{tG:{value:null},uOd:{value:null}});
@@ -156,5 +160,6 @@ const mCien=mk(`varying vec2 vUv;uniform sampler2D tG;uniform mat4 uOd,uSwi,uIz;
     gl_FragColor=vec4(ao,min(sw,1.25)*.8,gn,1.);}`,{tG:{value:null},uOd:{value:null},uSwi:{value:null},uIz:{value:new THREE.Matrix4()},uOkna:{value:Array.from({length:6},()=>new THREE.Vector4(0,99,0,0))},uIzba:{value:new THREE.Vector3(1,1,0)},uPk:{value:new THREE.Vector2()},uOg:{value:1},uDz:{value:1},uYo:{value:0}});
 const cien=cel({generateMipmaps:false,minFilter:THREE.LinearFilter});
 U.tC={value:cien.texture};
-const kopia=mk(`varying vec2 vUv;uniform sampler2D t,tC;uniform vec2 uPk;void main(){vec4 c=texture2D(t,vUv);vec2 q=(texture2D(tC,vUv+uPk*vec2(1.,.5)).rg+texture2D(tC,vUv+uPk*vec2(-.5,1.)).rg+texture2D(tC,vUv-uPk*vec2(1.,.5)).rg+texture2D(tC,vUv-uPk*vec2(-.5,1.)).rg)*.25;float l=dot(c.rgb,vec3(.3,.59,.11)),j=smoothstep(.80,1.,l)*.55,w=mix(q.y/.8,1.,q.y<.8?j:0.);
-  c.rgb*=mix(vec3(.26,.22,.33),vec3(1.),mix(q.x,1.,j*.6))*mix(vec3(1.02,.97,.98),vec3(1.),smoothstep(.4,1.,w))*w;gl_FragColor=vec4(c.rgb,step(.95,c.a));}`,{t:{value:null},tC:{value:cien.texture},uPk:mCien.uniforms.uPk});
+const kopia=mk(`varying vec2 vUv;uniform sampler2D t,tC;uniform vec2 uPk;${KOD_FARO}
+  void main(){vec4 c=texture2D(t,vUv);vec2 q=(texture2D(tC,vUv+uPk*vec2(1.,.5)).rg+texture2D(tC,vUv+uPk*vec2(-.5,1.)).rg+texture2D(tC,vUv-uPk*vec2(1.,.5)).rg+texture2D(tC,vUv-uPk*vec2(-.5,1.)).rg)*.25;float l=dot(c.rgb,vec3(.3,.59,.11)),j=smoothstep(.80,1.,l)*.55,w=mix(q.y/.8,1.,q.y<.8?j:0.);
+  c.rgb*=mix(vec3(.26,.22,.33),vec3(1.),mix(q.x,1.,j*.6))*mix(vec3(1.02,.97,.98),vec3(1.),smoothstep(.4,1.,w))*w;faro(c,vUv);gl_FragColor=vec4(c.rgb,step(.95,c.a));}`,{t:{value:null},tC:{value:cien.texture},uPk:mCien.uniforms.uPk,uFl:FARO.uFl,uFo:FARO.uFo,uFd:FARO.uFd,uFm:FARO.uFm,uFod:{value:null},uFsw:{value:null},uFoko:{value:kam.position},uFg:{value:null}});

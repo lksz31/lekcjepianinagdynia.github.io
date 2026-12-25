@@ -63,6 +63,8 @@ export function stworzPytania(G){
     if(ma('que tal','como estas','como te va','todo bien','como andas'))return O(z(lubie<-3?['Aquí.','Igual que ayer.']:h<10?['Con sueño, pero bien.','Bien. Todavía es pronto.']:h>20?['Cansancio del bueno.','Bien. Ya es tarde, ¿eh?']:['Muy bien, gracias.','Bien, aquí, tomando el aire.','No me quejo.'],id,rozm)+wraca('¿Y tú, cómo estás?',.7),{pyt:'estado',bo:'Hoy todo va despacio. Eso me gusta'});
     // kiedy ktoś czegoś nie zrozumiał, mieszkaniec powtarza; na prośbę wolniej
     const zn=ost.id===id&&ost.es;
+    /* mieszkaniec sam o coś zapytał: krótkie „sí” albo „no” dostaje odpowiedź na temat */
+    if(ost.id===id&&ost.tn&&w.length&&w.length<5){const [T,N]=ost.tn,q=w[0],r=/^(si|claro|vale|bueno|venga|exacto)$/.test(q)?T:/^(no|nada|nunca|todavia|tampoco|ahora)$/.test(q)&&!/[?¿]/.test(tekst)?N:null;if(r)return O(r)}
     if(ma('mas despacio','habla despacio','mas lento','despacio por favor'))return O(zn?`Claro. ${zn}`:'Claro. Hablo más despacio.',{temat:ost.temat,bo:ost.bo,pyt:ost.pyt,wolno:1});
     if(ma('no entiendo','no te entiendo','no comprendo','no he entendido','puedes repetir','repite','otra vez','como dices','que dices','que has dicho'))return O(zn?`Claro. ${zn}`:'No pasa nada. Pregúntame otra cosa.',{temat:ost.temat,bo:ost.bo,pyt:ost.pyt,wolno:1});
     if(ma('un poco de espanol','poco espanol','aprendiendo espanol','aprendo espanol','mi espanol','bien espanol'))return O('Te entiendo muy bien. Poco a poco.',{lub:.2});
@@ -146,4 +148,4 @@ export function stworzPytania(G){
     if(!c||c.length>200||/\balba\b|inteligencia artificial|modelo de lenguaje/i.test(c)||l.filter(x=>G.Slownik.znajdz(x).length).length<l.length*.55)return null;ost={id,temat:ost.temat};return c}catch{jest=false;return null}}
   /* na próbę: czy mieszkaniec wie, o co chodzi; niczego nie zapamiętuje */
   const pewne=(id,t)=>{const o0=ost,r0=rozm,o=odpowiedz(id,t),temat=tematy(t).some(q=>q.r!=='n');ost=o0;rozm=r0;return{gl:o.gl,temat}};
-  return{odpowiedz,pewne,niewiem,nieRozumiem,modelem,tematy,osoba,kierunek}}
+  return{odpowiedz,/* od czego zaczęła się rozmowa, jeśli było to pytanie: [odpowiedź na „tak”, na „nie”] */zapytane(id,es,tn){ost={id,es,tn}},pewne,niewiem,nieRozumiem,modelem,tematy,osoba,kierunek}}

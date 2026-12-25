@@ -81,7 +81,7 @@ export function stworzTalia({P,S,ja,npc,LUDZIE,foty,el,gzik,$,gUI,kam,tablon,slu
   function regula(kto,d){const b=T();if(!b)return;b.pi??={};const st=d.st|0;/* b: pan Luis podejdzie z tej strony, z której ma bliżej, więc nie przeciska się obok piszącej osoby */if(st>=0&&st<4){const o=b.pi[kto],L=npc.luis;b.pi[kto]={st,t:+czas().toFixed(3),b:o?.st===st?o.b:L&&naBoku(st,L.x,L.z)[0]<0?-1:1}}else delete b.pi[kto]}
   /* ---------- nagroda ---------- */
   function nagroda(q){A.n++;licz++;const s=S(),dz=s.dz,rdz=q.es.replace(/^(el|la|los|las|un|una) /,'').length;dostan({monety:q.z||rdz<8?1:2},true);szur(2600,.05,.10,9);
-    const L=P.tabL??={};for(const id of ZA)if(L[id]!==dz&&obok(id,15)){L[id]=dz;lubGo(id,1)}for(const id of ZA)if(obok(id,15))A.mili.add(id);
+    P.tabW=dz;const L=P.tabL??={};for(const id of ZA)if(L[id]!==dz&&obok(id,15)){L[id]=dz;lubGo(id,1)}for(const id of ZA)if(obok(id,15))A.mili.add(id);
     /* wieść o tablicy rozchodzi się po wsi: kto jej nie widział, usłyszy wieczorem */const N=P.tabN?.dz===dz?P.tabN:P.tabN={dz,n:0};if(++N.n===4)for(const id of ZA)if(L[id]!==dz){L[id]=dz;lubGo(id,.5)}zapisz()}
   /* ---------- ruch ---------- */
   /* nikogo się nie potrąca: gdy ktoś stoi za blisko, staje się krok obok, a łapa sięga dalej */

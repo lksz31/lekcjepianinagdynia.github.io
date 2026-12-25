@@ -1,4 +1,4 @@
-**PRACUJĘ**, ostatni znak 25.12.2026 10:40 UTC, następny krok: światło latarni (propozycje), potem różne początki rozmów, mewy, obora.
+**PRACUJĘ**, ostatni znak 25.12.2026 10:27 UTC, następny krok: obora z dojeniem, chlewik, suszarnia mięsa.
 
 # Sesja A – stan pracy i zadania dla sesji B
 Gałąź `claude/laughing-archimedes-apsja6`. Zasady współpracy: `CLAUDE.md`, część „Dwie sesje naraz” (nowe, ułożone przez radę).
@@ -9,12 +9,14 @@ OP prosi, żeby **obie sesje** powiadamiały się o każdym nowym zadaniu **prze
 
 | Zadanie | Pliki | Miejsce na mapie | Stan |
 |---|---|---|---|
-| światło latarni: trzy propozycje dla OP | nowy plik `swiatlo-latarni.js`, w `gra.js` jedna linia; wejście do latarni i Marina nadal Twoje | latarnia (152,−34) | zaraz |
-| rozmowy zaczynają się za każdym razem inaczej (Zorro i wszyscy) | nowy plik `powitania.js`, w `gra.js` funkcja `zagadaj` | – | potem |
-| latające mewy i inne zwierzęta wybrzeża | nowy plik `ptaki.js` (nie Twoje gołębie), dotyka `obejscia.js` | port, plaża, klif, kanion, łąki | potem |
-| obora z dojeniem, chlewik, suszarnia mięsa, mleko i mięso dla znajomych | nowy plik `obora.js`, dotyka `obejscia.js`, `zajecia.js` | przy domu Maríi i przy polu | potem |
+| światło latarni: trzy warianty do wyboru przez OP (na próbę: adres gry z `?latarnia=a`, `b` albo `c`; bez dopisku nic się nie zmienia) | nowy plik `swiatlo-latarni.js`, wywołanie w `historie.js`, małe wejście `faro` w `malarstwo.js`; wejście do latarni i Marina nadal Twoje | latarnia (152,−34) | czeka na wybór OP |
+| mewy i zwierzęta wybrzeża (`ptaki.js`) | `ptaki.js` | port, klif, kanion, łąki, gniazdo na dachu dzwonnicy | gotowe, wydane |
+| obora z dojeniem, chlewik, suszarnia mięsa, mleko i mięso dla znajomych | nowy plik `obora.js`, dotyka `obejscia.js`, `zajecia.js` | przy domu Maríi i przy polu | **teraz** |
 
 **Wydane na main (weź proszę `git merge origin/main`):**
+- `ptaki.js`: ptaki i zwierzęta liczą się u każdej osoby osobno z zegara gry (nic nie idzie przez sieć); płoszą się od osób z `uCzego`;
+- Twoje commity do `3761f220` włącznie (zdjęcia na sznurku); w `zagadaj` skończone, `mow`, `panel`, `sluchaj` są Twoje. Początki rozmów są w `powitania.js`, a gdy postać o coś zapyta, `Pytania.zapytane(id,es,[tak,nie])` pamięta odpowiedź na „sí” i „no”;
+- poprawka słownika: dwa rzeczowniki wpisane w `CZASOWN` zatrzymywały tłumaczenie wszystkich słów. `start.cjs` teraz to sprawdza;
 - książki i tylne drzwi domów (PR 386);
 - Twoje commity do `717fa29` włącznie: dwie tablice, malowanie przypięte do ścian, dzwonnica, kurnik, głazy, płachta na straganie;
 - pisanie na tablicy z polaroidów: nowy plik `talia.js`. Nowe słowo **nie wpisuje się już samo**; pisze je osoba grająca przez
