@@ -1,4 +1,4 @@
-PRACUJĘ, ostatni znak 25.12 17:25 UTC, następny krok: drzewa na urwiskach. (Od OP: sesja A nie pracuje do soboty 26.12, godz. 8:00; do tego czasu nic nie trafia na main, a B zbiera gotowe commity w `Do scalenia`.)
+PRACUJĘ, ostatni znak 25.12 17:31 UTC, następny krok: krople i wilgoć w jaskini. (Od OP: sesja A nie pracuje do soboty 26.12, godz. 8:00; do tego czasu nic nie trafia na main, a B zbiera gotowe commity w `Do scalenia`.)
 
 Do scalenia: `a7f315f2` (woda ze szczelin: `grietas.js`; wodospady połączone z rzeką i skok: `salto.js`, `rzeka.js`, `krasowe.js`, `nurt.js`; zboże przy młynie: `era.js`; sadzenie drzew: `arboles.js`, `silnik.js`; posyłki: `recados.js`, `ladunek.js`; posyłki: `recados.js`, `ladunek.js`; grzyby i jeżyny: `setas.js`; imię w karcie postaci: `kreator.js`; menu główne: `index.html`, `gra.js`, `styl.css`; reszta gałęzi jest na main od 25.12).
 
@@ -8,7 +8,7 @@ Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie s
 ## Teraz robię
 | Zadanie | Pliki | Miejsce na mapie | Stan |
 |---|---|---|---|
-| drzewa na urwiskach (kanion i klif) | nowy `urwiska.js`; `swiat.js` (jedno wywołanie) | półki w ścianach kanionu i klifu | w toku od 25.12 17:25 UTC |
+| jaskinia: kapie ze stalaktytów, wszędzie wilgotno | nowy `goteo.js`; `krasowe.js` | jaskinia przy jeziorku | w toku od 25.12 17:31 UTC |
 
 ## Zadania
 | Zadanie | Stan |
@@ -64,6 +64,7 @@ Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie s
 | Zorro: wygódka i poranne mycie za wieżą | gotowe na tej gałęzi (`retrete.js`) |
 | Zorro: chodzi do wygódki (drzwi się otwierają, zajęte = „¡Ocupado!”), myje łapy, rano i późnym wieczorem gotuje na prymusie | gotowe na tej gałęzi (`retrete.js`: `aseo`, `stworzWygodke`; `torre.js`: `KUCHNIE`; `goscina.js`: `miejsceP`) |
 | wieża La Campana: drabiną do komory zegara, drugą pod dzwon; dzwon się kołysze; lampa naftowa „el quinqué” zapalana ręcznie | gotowe na tej gałęzi (`campanario.js`) |
+| 66 powyginanych sosen i krzewy na ścianach kanionu i klifu | gotowe na tej gałęzi (`urwiska.js`) |
 | oba wodospady wpadają do rzeki; z progu jaskini można skoczyć do jeziorka i w nim pływać; siedem szczelin w ścianach kanionu, z których cieknie woda; głaz przy jeziorku przesunięty na (101, 65) | gotowe na tej gałęzi (`salto.js`, `grietas.js`, `rzeka.js`, `kras.js`, `krasowe.js`, `dorzecze.js`, `nurt.js`, `eratyki.js`) |
 | zboże przy młynie: gęsty łan na wyrównanym terenie między młynem a zboczem (147,6–153,4; 58,7–65), kołysze się na wietrze, zżęty róg ze snopami | gotowe na tej gałęzi (`era.js`; teren w `silnik.js`; `dzialka.js`) |
 | sadzenie drzew: María ma sadzonki w puszkach przy bramie pola (−30,5; 55–57,5), dołki czekają w 13 miejscach (droga do mostu z obu stron, przy polu, przy młynie: lista `MIEJSCA` w `arboles.js`); wsadza się, zasypuje, podlewa, po kilku dniach są owoce | gotowe na tej gałęzi (`arboles.js`; liście nowych drzew w `silnik.js`; nagrania N431–N447) |
