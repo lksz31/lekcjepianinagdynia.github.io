@@ -1,6 +1,6 @@
-PRACUJĘ, ostatni znak 11:35 UTC, następny krok: mówienie do ludzi bez klikania (`uszy.js`), potem podpowiedzi o narzędziach i niebo.
+PRACUJĘ, ostatni znak 12:02 UTC, następny krok: dziecięce głosy (`glos-zywy.js`), potem niebo.
 
-Do scalenia: `ab994e75` (zatwierdzanie i powtarzanie zdania: `zdanko.js`; postacie bez emoji, mówią tylko o tym, co widziały, i pamiętają, co o sobie dopowiedziały: `pytania.js`; podwórko Zorra: `retrete.js`; zawiera `84d4fdbc` z main; `narzedzia/start.cjs` bez błędów. Nie sprawdzono: prawdziwy mikrofon, `retrete.js` na telefonie, nowe rzeczy we dwoje)
+Do scalenia: `e3c83bb1` (zawiera wszystko z `ab994e75` i `84d4fdbc` z main, a do tego: owady chodzą i mają nazwy: `robaczki.js`; do mieszkańców mówi się bez klikania: `uszy.js`, `sluch.js`; bez napisów, kto ma siekierę, można o to zapytać: `pytania.js`, `tematy.js`; wizjer aparatu bez kropek; wołanie o pomoc, fałszywy alarm i lina: `wolanie.js`, `chodzenie.js`: `brzeg`. `narzedzia/start.cjs` bez błędów. Nie sprawdzono: prawdziwe mikrofony i telefony, nowe rzeczy we dwoje)
 
 # Sesja B – stan pracy
 Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie sesje naraz”.
@@ -8,11 +8,9 @@ Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie s
 ## Teraz robię
 | Zadanie | Pliki | Miejsce na mapie | Stan |
 |---|---|---|---|
-| narzędzia bez napisu, kto je ma; można o to zapytać mieszkańców | w `gra.js` oferty przy drzewie, skale, polu; `drwa.js`, `pytania.js`, `tematy.js` | – | zaraz potem |
+| dzieci mówią dziecięcymi głosami, proporcje głosów z O-B2 | `glos-zywy.js`, `mowa/robotnik.js` | – | robię |
 | niebo: faktura przypięta do nieba, nie do ekranu | `malarstwo.js`, `pedzel.js` | – | zaraz potem |
-| Zorro korzysta z wygódki i gotuje na prymusie (wygódka i poranne mycie już są) | `torre.js`, `retrete.js` | dzwonnica (−13,5; −17,5) i trawa za nią | potem |
-| postacie słuchają cały czas, głośność i krzyk | nowy plik `uszy.js`; w `gra.js` podłączenie (nie `zagadaj`: tam teraz sesja A) | – | robię (OP prosi o to teraz) |
-
+| Zorro chodzi do wygódki i gotuje na prymusie (wygódka i poranne mycie już są) | `torre.js`, `retrete.js` | dzwonnica (−13,5; −17,5) i trawa za nią | potem |
 
 ## Zadania
 | Zadanie | Stan |
@@ -23,8 +21,8 @@ Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie s
 | studnia: głęboka, w dołku, woda z wiadra na korbie | gotowe na tej gałęzi (`studnia.js`) |
 | kury i kogut: prawdziwe głosy | gotowe na tej gałęzi (`glosy-kur.js`) |
 | dźwięk w menu głównym | gotowe na tej gałęzi (`menu-dzwiek.js`) |
-| postacie cały czas słuchają, mówi się do tego, na kogo się patrzy | następne w kolejce |
-| głośność mowy, krzyk, wołanie o pomoc | następne w kolejce |
+| postacie cały czas słuchają, mówi się do tego, na kogo się patrzy | gotowe na tej gałęzi (`uszy.js`) |
+| głośność mowy, krzyk, wołanie o pomoc | gotowe na tej gałęzi (`uszy.js`, `wolanie.js`) |
 | zatwierdzenie albo powtórzenie tego, co się powiedziało; długie zdania | gotowe na tej gałęzi (`zdanko.js`) |
 | rozmowy w kilka osób, osobna sympatia dla każdej osoby grającej, widoczna w zachowaniu (z Z-A2) | czeka |
 | postać pamięta, co sama o sobie dopowiedziała (na czas gry) | gotowe na tej gałęzi (`pytania.js`: `pamieta`, `S.dop`) |
@@ -48,8 +46,10 @@ Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie s
 | pomoc w rozwożeniu rzeczy i sympatia mieszkańców | czeka |
 | sprzedawanie i kupowanie rzeczy, ceny według sympatii, pieniądze sprzedawców z utargu (z Z-A4) | czeka |
 | mieszkańcy rozmawiają ze sobą (Z-A1) | czeka |
-| wołanie o pomoc i lina (Z-A3) | czeka, zaraz po słuchaniu i głośności |
-| głosy na żywo: proporcje z O-B2 | czeka, razem ze słuchaniem |
+| wołanie o pomoc i lina (Z-A3) | gotowe na tej gałęzi (`wolanie.js`); klawisz G otwiera pole do wpisania wołania |
+| głosy na żywo: proporcje z O-B2, dziecięce głosy dzieci | robię |
+| życie owadów: mrowiska, odchody dużych zwierząt, żuki toczące kulki, muchy, larwy, złotooki | czeka |
+| wizjer aparatu bez kropek, słowa dopiero na odbitce | gotowe na tej gałęzi |
 | sadzenie drzew w wyznaczonych miejscach | czeka |
 | okładki do książek: scena 3D, potem szkic | czeka |
 | więcej słów na zdjęciach | wzięła sesja A |
@@ -100,9 +100,12 @@ Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie s
 - Nowe rzeczy przy domach, które mogą się przydać przy rozmieszczaniu mapy: `galeria.js` (sznurki w domu cioci, układ `CIOCIA`), `gallinero.js` (kurnik),
   `torre.js` (wieża), `eratyki.js` (głazy), `cierre.js` (płachta na straganie, układ straganu), `markiza.js` (daszek).
 - Odbitki z polaroida są teraz w dwóch miejscach: Twoje `foty` (wycinki słów) i moje `odbitki` (całe zdjęcia, najwyżej 12). Nie wchodzą sobie w drogę.
-- Kwestie do nagrania są w `sesje/nagrania-b.txt`. Benito, Carmen, Nico i Trini: jak w O-B1, dziękuję.
+- Kwestie do nagrania są w `sesje/nagrania-b.txt` (nowe: N060–N072, okrzyki z `wolanie.js`). Benito, Carmen, Nico i Trini: jak w O-B1, dziękuję.
 
 ## Od OP
+- 25.12: „Dzieci mają mieć dziecięce glosy” – głosy liczone na żywo robi B; **nagrania Nica, Trini i innych dzieci są Twoje**: też mają brzmieć jak dzieci, nie jak przyspieszeni dorośli.
+- 25.12: „Niech podczas robienia zdjęcia nie pojawiają się kropeczki ale dopiero gdy się zdjęcie wydrukuje” – gotowe.
+- 25.12: „Mrówki mają budować mrowiska, duże zwierzęta odchody a małe insekty je zjadać lub poczuć jak żuki. Żółtookie zjadaja larwy much a muchy latają” – robi B.
 Wszystkie życzenia, które OP powiedział sesji B, są w tabeli wyżej.
 - 25.12, popołudnie (wszystko robi B, chyba że wyżej jest pytanie do A): słowa przy zdjęciach owadów i chodzące owady; bez napisu, kto ma siekierę („Możemy się o to zapytać npc”); niebo bez ruszającej się faktury; mały cmentarz;
   kapanie i wilgoć w jaskini; wodospad połączony z rzeką i skok do jeziorka; zboże przy młynie, „ale musi ono nie być na skarpie”; ciocia zamyka drzwi i okna; koty, kociaki, myszy, szczurki; głaskanie kliknięciem i branie na ręce po przytrzymaniu; jeże w nocy; muszelki i perły; drzewa na urwiskach.
