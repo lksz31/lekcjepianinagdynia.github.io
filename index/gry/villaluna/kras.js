@@ -23,6 +23,8 @@ const zSkala=x=>osJaskini(x)+Math.min(szerJaskini(x)-1.5,3.4);
 export const strumyk=x=>x>=63?zSkala(x):kM(61,zSkala(63),kG(52,63,x))+.9*Math.sin((x-47)*.6)*kG(47,49.5,x)*kG(63,57,x);
 export const PROGI=[[53.2,1.15,.05],[54.9,-.02,-2.15],[56.6,-2.22,-5.75]];
 export const lustroS=x=>{if(x>=57.6)return Math.min(-5.78-.12*kK((x-57.6)/4),dnoJaskini(x)-.25);let y=kM(1.6,1.18,kG(47.5,52.6,x));for(const [p,a,b] of PROGI)if(x>p)y=kM(a,b,kG(p,p+.42,x));return y};
+/* odpływ z jeziorka pod wodospadem: z(x) osi aż do nurtu rzeki; omija od północy wielki głaz i przecina łachę */
+export const zWodosp=strumyk(81.8),odplyw=x=>zWodosp-(x-KRAS.lej[0])*.22+.75*Math.sin((x-91)*.42)*kG(90,94,x);
 /* gładka suma dwóch owali */
 export const zlane=(a,b,k)=>{const t=Math.max(0,k-Math.abs(a-b))/k;return Math.min(a,b)-t*t*k*.25};
 export const jezD=(x,z)=>zlane((Math.hypot((x-38)/10.5,(z-60.5)/7.5)-1)*8.6,(Math.hypot((x-33.5)/14,(z-72.5)/11.5)-1)*12,5)+kFala(x,z)*.9,bagD=(x,z)=>(Math.hypot((x-21.6)/6.8,(z-80.6)/5)-1)*5.6+kFala(x,z)*1.1;
@@ -38,7 +40,7 @@ export const stokLeja=(x,z)=>{if(Math.abs(x-59)>16||Math.abs(z-60)>17)return 0;c
 export const nadJaskinia=(x,z,m=0)=>x>KRAS.x0+.3-m&&x<82.9+m&&(Math.abs(z-osJaskini(Math.min(x,82)))<szerJaskini(x)+2.6+m||z>62&&z<98&&wnJ(x,z)<1.7+m+zapasJ(x,z));
 /* gdzie w okolicy jeziorka nie rośnie trawa: woda, błoto, urwiska i dno leja (1 – rośnie) */
 export function bezTrawyKras(x,z){if(!wKrasie(x,z))return 1;const d=Math.min(jezD(x,z),bagD(x,z)+.6,x>46&&x<64?Math.abs(z-strumyk(x))-(x>52?2.6:1.7):99,zrodloD(x,z)[0]-1.2);let t=kG(.2,1.4,d);const [q,po]=lejD(x,z);if(q<1.4)t*=Math.max(kG(1.02,1.3,q),po*kG(.12,.3,q));if(x>79.6&&x<84&&Math.abs(z-osJaskini(82))<7.5)t*=kG(81.4,80,x);return t}
-export const wKrasie=(x,z)=>x>1&&x<108&&z>42&&z<99;
+export const wKrasie=(x,z)=>x>1&&x<114&&z>42&&z<99;
 /* dach=1: teren razem z łąką nad jaskinią; bez tego korytarz jest otwarty od góry */
 export function rzezbaKrasu(x,z,h,dno,lus,srodek,dach=0){
   if(!wKrasie(x,z))return h;const n=kFala(x,z),j=jezD(x,z),b=bagD(x,z),dS=x>46&&x<64?Math.abs(z-strumyk(x)):99,dN=x<57?dS:99,d=Math.min(j,b,dN-1.8),zS=dN-1.8<Math.min(j,b);
@@ -58,7 +60,7 @@ export function rzezbaKrasu(x,z,h,dno,lus,srodek,dach=0){
     if(q<1){const f=dnoJaskini(61)+.10*n+.5*kG(2.4,3.6,Math.hypot(x-57.6,z-65.4)<3?3.6-Math.hypot(x-57.6,z-65.4):0),t=kK(q),pol=(Math.floor(t*4)+kG(.25,.95,t*4%1))/4,p=kM(kM(t,pol,.72),t*t*(3-2*t)*.55+t*.45,po);h=kM(f,h,p)}}
   // strumyk: koryto, a od progu coraz głębszy żleb
   if(dS<9){const l=lustroS(x),g=kG(52.4,54,x);h=Math.min(h,l-.45+.8*kG(.7,1.9,dS)+Math.max(0,dS-1.6)*kM(.5,2.1,g)+(g<.01&&dS>2.2?99:0))}
-  if(x>58&&x<104){const o=osJaskini(Math.min(x,82)),q=Math.abs(z-o);
+  if(x>58&&x<114){const o=osJaskini(Math.min(x,82)),q=Math.abs(z-o);
     if(!dach&&x<84){const w=szerJaskini(x)+.9,z1=z-o,za=kK((extJ(Math.min(x,81.8))+(z>79?9:0))/4),f=dnoJaskini(Math.min(x,81.8))+.06*n+(z1>0?.30*za*kG(4.6,7,z1):0),k=kG(KRAS.x0-2.8,KRAS.x0-1.6,x),d=z>62?wnJ(x,z):q-w,r=zapasJ(x,z);let t=kM(f,h,kG(r,r+1.5,d));
       // misa podziemnego jeziora i rynna, którą jego woda spływa do strumyka
       if(z>66&&x>68&&x<80){const e=jezP(x,z);if(d<r)t=Math.min(t,kM(JEZP.y-1.35,t,kG(-2.1,.45,e)));const c=Math.abs(x-73.3-.35*Math.sin(z*1.3));if(z<71.5&&c<1.6)t=Math.min(t,kM(kM(-6.98,-6.82,kK((z-66)/5)),t,kG(.35,1.5,c)))}
@@ -66,5 +68,5 @@ export function rzezbaKrasu(x,z,h,dno,lus,srodek,dach=0){
     // urwisko pod wodospadem, jeziorko u jego stóp i odpływ do rzeki
     const zW=strumyk(81.8),r=z-zW+.8+n*1.1;if(x>80.5&&Math.abs(r)<14){const xf=82.5+.085*r*r+(Math.abs(r)>2?n*.9:0);h=Math.min(h,kM(h,dno+.35+n*.4,kG(xf,xf+2+Math.abs(r)*.12,x)));
       const [px,pr]=KRAS.lej,p=Math.hypot(x-px,(z-zW)*.92)-pr+n*.5;if(p<1.4&&x>83.4)h=Math.min(h,kM(lus-1.6,lus+.7,kG(-2.6,1.2,p)));
-      if(x>87&&x<srodek)h=Math.min(h,kM(lus-.8,h,kG(1.1,2.9,Math.abs(z-zW+(x-px)*.22))))}}
+      if(x>87&&x<srodek)h=Math.min(h,kM(lus-.8,h,kG(1.1,2.9+.9*kG(101,106,x),Math.abs(z-odplyw(x))+n*.22)))}}
   return h}

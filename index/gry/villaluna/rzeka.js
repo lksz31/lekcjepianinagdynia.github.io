@@ -23,4 +23,8 @@ export function dnoDoliny(x,z,dno,n){const [a,q]=wPoprzek(x,z),lus=dno-.35,t=gl(
 export function lacha(x,z){const [a,q]=wPoprzek(x,z);return q>=0?0:gl(.10,.5,-q)*gl(12.5,8.2,a+1.1*sin(z*.7)+.6*sin(z*1.9+x))}
 /* ile tu gołej skarpy: zewnętrzny brzeg */
 export function skarpa(x,z){const [a,q]=wPoprzek(x,z);return q<=0?0:gl(.15,.55,q)*gl(POL-.9,POL,a)*gl(POL+2.3,POL+1.3,a)}
-export const RZEKA={pol:POL,z0:-22,z1:238,zakret,skos};
+/* siatka lustra: 120 pasów; przy ujściu kaskady (z 72–84) prawy brzeg siatki jest węższy, bo dalej leży już woda strumyka.
+   krawRz(z,s): gdzie dokładnie kończy się siatka po stronie s, żeby woda strumyków stykała się z nią na styk */
+export const rzadRz=i=>{const z=259-329.5*i/120;return[z,srodekRzeki(z)-9,srodekRzeki(z)+9-3.7*gl(71,74.5,z)*gl(85,81.5,z)]};
+export const krawRz=(z,s)=>{const t=max(0,min(119.99,(259-z)/329.5*120)),i=Math.floor(t),k=s<0?1:2;return mix(rzadRz(i)[k],rzadRz(i+1)[k],t-i)};
+export const RZEKA={pol:POL,z0:-22,z1:238,zakret,skos,rzadRz,krawRz};

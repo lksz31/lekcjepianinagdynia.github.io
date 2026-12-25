@@ -3,7 +3,7 @@
 import * as X from './silnik.js';
 import {ziemia,ziemiaD,podloga} from './swiat.js';
 import * as W from './swiat.js';
-import {KRAS,PROGI,strumyk,lustroS,osJaskini,szerJaskini,dnoJaskini,jezD,bagD,zrodloD,lejD,nadJaskinia,extJ,JEZP,jezP,GAL,galD,KOM,wnJ} from './kras.js';
+import {KRAS,PROGI,strumyk,odplyw,lustroS,osJaskini,szerJaskini,dnoJaskini,jezD,bagD,zrodloD,lejD,nadJaskinia,extJ,JEZP,jezP,GAL,galD,KOM,wnJ} from './kras.js';
 import {sl,postaw} from './slowa.js';
 import {zyly} from './zyly.js';
 const {THREE,V,kl,gl,mix,rng,fbm,w,tu,macierz,daj,grupa,klocek,walec,slowo,scena,mat,cele,czas,wiatrU,wstrzyk,dotyk,lampy,przeszkody,srodekRzeki,lustroRzeki,spokojnie}=X,{sin,cos,PI,abs,hypot,min,max}=Math;
@@ -131,7 +131,8 @@ function jaskinia(r){const wn=scianaJ;
 const stromoZ=(x,z)=>hypot(ziemia(x+.4,z)-ziemia(x-.4,z),ziemia(x,z+.4)-ziemia(x,z-.4))/.8;
 const acosK=(x,z)=>{const s=z-osJaskini(x);return Math.acos(kl(s/(s>0?polP(x):polW(x)),-1,1))};
 /* ---------- woda ---------- */
-export function tafla(warunek,y,x0,x1,z0,z1,k,m){const p=[],ix=[],id=new Map(),pt=(i,j)=>{const q=i+j*999;if(!id.has(q)){id.set(q,p.length/3);p.push(x0+i*k,y,z0+j*k)}return id.get(q)};for(let j=0;j<(z1-z0)/k;j++)for(let i=0;i<(x1-x0)/k;i++){const x=x0+i*k,z=z0+j*k;if(!warunek(x+k/2,z+k/2)||min(ziemia(x,z),ziemia(x+k,z),ziemia(x,z+k),ziemia(x+k,z+k),ziemia(x+k/2,z+k/2))>y+.03)continue;const a=pt(i,j),b=pt(i+1,j),c=pt(i,j+1),d=pt(i+1,j+1);ix.push(a,c,b,b,c,d)}
+/* y – wysokość albo funkcja miejsca; dosun – przesuwa x punktu, żeby brzeg tafli stykał się z rzeką */
+export function tafla(warunek,y,x0,x1,z0,z1,k,m,dosun=x=>x){const p=[],ix=[],id=new Map(),pt=(i,j)=>{const q=i+j*999;if(!id.has(q)){id.set(q,p.length/3);p.push(dosun(x0+i*k,z0+j*k),Y(x0+i*k,z0+j*k),z0+j*k)}return id.get(q)},Y=typeof y==='function'?y:()=>y;for(let j=0;j<(z1-z0)/k;j++)for(let i=0;i<(x1-x0)/k;i++){const x=x0+i*k,z=z0+j*k;if(!warunek(x+k/2,z+k/2)||min(ziemia(x,z),ziemia(x+k,z),ziemia(x,z+k),ziemia(x+k,z+k),ziemia(x+k/2,z+k/2))>Y(x,z)+.03)continue;const a=pt(i,j),b=pt(i+1,j),c=pt(i,j+1),d=pt(i+1,j+1);ix.push(a,c,b,b,c,d)}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(p.map((_,i)=>i%3===1?1:0),3));g.setIndex(ix);return dodaj(g,m,0)}
 /* taśma wody wzdłuż punktów [x,y,z,pół szerokości] */
 export function tasma(l,m,sz=4){const p=[],a=[],ix=[],n=[];let d=0;l.forEach((q,i)=>{const o=l[max(0,i-1)],e=l[min(l.length-1,i+1)],u=e[0]-o[0],v=e[2]-o[2],h=hypot(u,v)||1;if(i)d+=hypot(q[0]-o[0],q[1]-o[1],q[2]-o[2]);for(let j=0;j<=sz;j++){const t=j/sz*2-1;p.push(q[0]-v/h*q[3]*t,q[1],q[2]+u/h*q[3]*t);n.push(0,1,0);a.push(t*q[3],d);if(i&&j){const c=i*(sz+1)+j,b=c-sz-1;ix.push(b-1,b,c-1,b,c,c-1)}}});
@@ -148,7 +149,7 @@ function wody(){
     PROGI.forEach(([p,a,b],i)=>opad(p-.02,a-.02,b+.02,strumyk(p),.95+.12*i,i<2?.72:.85,dotyk?12:18))}
   {const l=[],Z=KRAS.zrodlo;for(let i=0;i<Z.length-1;i++)for(let t=0;t<1;t+=.2){const a=Z[i],b=Z[i+1];l.push([mix(a[0],b[0],t),mix(a[2],b[2],t)+.03,mix(a[1],b[1],t),.95])}tasma(l,mat.strumyk)}
   // jeziorko pod wodospadem i odpływ
-  tafla((x,z)=>hypot(x-LEJ.x,z-LEJ.z)<KRAS.lej[1]+1.6&&x>82.4||x>87&&x<srodekRzeki(z)-8.4&&abs(z-LEJ.z+(x-LEJ.x)*.22)<3,LEJ.y+.02,82,102,52,74,.7,mat.rzeka);
+  tafla((x,z)=>hypot(x-LEJ.x,z-LEJ.z)<KRAS.lej[1]+1.6&&x>82.4||x>87&&x<X.RZEKA.krawRz(z,-1)+.4&&abs(z-odplyw(x))<4.2,(x,z)=>mix(LEJ.y+.02,lustroRzeki(z),gl(91,101,x)),82,109,52,74,.6,mat.rzeka,(x,z)=>min(x,X.RZEKA.krawRz(z,-1)));
   opad(82.45,lustroS(81.8)-.06,LEJ.y-.1,LEJ.z,1,1,26);
   // piana i mgła na dole
   {const n=dotyk?26:46,po=new Float32Array(n*3),a=new Float32Array(n*4),r=rng(818);for(let i=0;i<n;i++)a.set([r(),r(),r(),r()],i*4);const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.BufferAttribute(po,3));G.setAttribute('aO',new THREE.BufferAttribute(a,4));

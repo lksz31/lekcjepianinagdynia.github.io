@@ -17,10 +17,12 @@ function potok(l){const sz=6,p=[],a=[],n=[],ix=[];l.forEach((q,i)=>{const o=l[ma
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(n,3));g.setAttribute('aP',new THREE.Float32BufferAttribute(a,3));g.setIndex(ix);const m=new THREE.Mesh(g,mat.potok);m.receiveShadow=true;m.renderOrder=1;scena.add(m)}
 function wody(r){
   for(const [i,R] of RZEKI.entries()){let l=[];const kon=()=>{if(l.length>2)potok(l);l=[]};
-    R.os.forEach((p,j)=>{const w0=STAWY.some(q=>q.ob===i&&stawD(q,p[0],p[1])<-1.1),n=R.os[j+1];if(w0||i===2&&p[0]<131&&p[0]>113){kon();return}l.push([p[0],p[2]+.012,p[1],p[3]+.42,p[4]]);if(n&&p[2]-n[2]>1.2)kon()});kon();
+    R.os.forEach((p,j)=>{const w0=STAWY.some(q=>q.ob===i&&stawD(q,p[0],p[1])<-1.1),n=R.os[j+1];if(w0||i===2&&p[0]<131){kon();return}l.push([p[0],p[2]+.012,p[1],p[3]+.42,p[4]]);if(n&&p[2]-n[2]>1.2)kon()});kon();
     // kamienie w nurcie: woda się na nich łamie; w bystrzu gęściej
     for(let j=2;j<R.os.length-2;j++){const a=R.os[j],b=R.os[j+1],sp=(a[2]-b[2])/(b[4]-a[4]);if(i===2&&a[0]<131.4&&a[0]>112||sp>1.5||r()>.14+kl(sp*1.6,0,.7))continue;const u=(b[0]-a[0])/(b[4]-a[4]),v=(b[1]-a[1])/(b[4]-a[4]),q=(r()<.6?(r()<.5?-1:1)*(a[3]+.15+r()*.5):(r()-.5)*a[3]*1.2),x=a[0]-v*q,z=a[1]+u*q;if(X.odDrogi(x,z)<1.2)continue;const s=.10+r()*r()*.34;glaz(r,x,ziemia(x,z)+s*.25,z,s,0xc8bfae,.7)}}
-  for(const q of STAWY)tafla((x,z)=>stawD(q,x,z)<1.5,q.y,q.x-q.a*1.35-1,q.x+q.a*1.35+1,q.z-q.b*1.35-1,q.z+q.b*1.35+1,.5,q.id==='e2'?mat.rzeka:mat.jezioro);
+  // kipiel pod kaskadą i jej odpływ to jedna tafla, która schodzi do poziomu rzeki
+  {const q=STAWY.find(q=>q.id==='e2'),K=z=>X.RZEKA.krawRz(z,1);tafla((x,z)=>{if(x<K(z)-.35)return false;const [d,,w]=ciek(2,x,z);return stawD(q,x,z)<1.5||x<114&&d<w+1.6},(x,z)=>mix(X.lustroRzeki(z),q.y,gl(K(z),K(z)+2.7,x)),105,119.5,71,84.5,.5,mat.rzeka,(x,z)=>max(x,K(z)))}
+  for(const q of STAWY)if(q.id!=='e2')tafla((x,z)=>stawD(q,x,z)<1.5,q.y,q.x-q.a*1.35-1,q.x+q.a*1.35+1,q.z-q.b*1.35-1,q.z+q.b*1.35+1,.5,mat.jezioro);
   for(const q of BAGNA)tafla((x,z)=>bagnoD(q,x,z)<1.4&&!STAWY.some(s=>s.ob===q.ob&&s.y===q.y&&stawD(s,x,z)<1.5),q.y,q.x-q.a*1.4,q.x+q.a*1.4,q.z-q.b*1.4,q.z+q.b*1.4,.5,mat.jezioro);
 }
 function rosliny(r){
