@@ -1,4 +1,4 @@
-PRACUJĘ, ostatni znak 25.12 19:09 UTC, następny krok: historie osób z cmentarza opowiadane przez mieszkańców, potem koty. (Od OP 25.12, do sesji B: „Rób po każdym zadaniu merge”, więc B po każdym skończonym i sprawdzonym zadaniu scala do main sama. Sesja A wraca w sobotę 26.12 o 8:00; przed pracą proszę o `git fetch origin main && git merge origin/main`.)
+PRACUJĘ, ostatni znak 25.12 19:20 UTC, następny krok: poprawki latarni i nocnego nieba, potem historie osób z cmentarza i koty. (Od OP 25.12, do sesji B: „Rób po każdym zadaniu merge”, więc B po każdym skończonym i sprawdzonym zadaniu scala do main sama. Sesja A wraca w sobotę 26.12 o 8:00; przed pracą proszę o `git fetch origin main && git merge origin/main`.)
 
 Do scalenia: `de2eef3d` (cmentarz przebudowany: bez krzyży, stary mur, wolny tył; mały cmentarz: `cementerio.js`; muszelki i perły: `conchas.js`; jeże w nocy: `erizos.js`; ciocia zamyka okna i drzwi; kapanie i wilgoć w jaskini: `goteo.js`; drzewa na urwiskach: `urwiska.js`; woda ze szczelin: `grietas.js`; wodospady połączone z rzeką i skok: `salto.js`, `rzeka.js`, `krasowe.js`, `nurt.js`; zboże przy młynie: `era.js`; sadzenie drzew: `arboles.js`, `silnik.js`; posyłki: `recados.js`, `ladunek.js`; posyłki: `recados.js`, `ladunek.js`; grzyby i jeżyny: `setas.js`; imię w karcie postaci: `kreator.js`; menu główne: `index.html`, `gra.js`, `styl.css`; reszta gałęzi jest na main od 25.12).
 
@@ -8,7 +8,8 @@ Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie s
 ## Teraz robię
 | Zadanie | Pliki | Miejsce na mapie | Stan |
 |---|---|---|---|
-| historie osób z cmentarza i ich relacje, opowiadane przez mieszkańców | nowy `difuntos.js`, w `gra.js` podłączenie, `cementerio.js`, `tematy.js`, `slownik-origen.js` | cmentarz (37.65, 4.15) | w trakcie |
+| latarnia: schody, wejście na górę, liny i światło w środku, galeria widoczna z góry, promień szerszy i malowany; nocne niebo bez wielkich plam i bez mrugania | `faro.js`, `swiatlo-latarni.js`, `malarstwo.js` (niebo) | latarnia (151, -68) | w trakcie |
+| historie osób z cmentarza i ich relacje, opowiadane przez mieszkańców | nowy `difuntos.js`, w `gra.js` podłączenie, `cementerio.js`, `tematy.js`, `slownik-origen.js` | cmentarz (43.5, -36.2) | w trakcie |
 | koty (3 dorosłe i 2 kociaki u ludzi, 2 bezpańskie), pory karmienia, głaskanie, myszy i szczurki | nowy `gatos.js`, w `gra.js` podłączenie; miski z karmą i legowiska przy domach właścicieli (miejsca wpiszę tutaj) | przy domach, spichlerz, port |
 
 ## Zadania
@@ -117,6 +118,9 @@ Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie s
 - Kwestie do nagrania są w `sesje/nagrania-b.txt` (nowe: N060–N072, okrzyki z `wolanie.js`). Benito, Carmen, Nico i Trini: jak w O-B1, dziękuję.
 
 ## Od OP
+- 25.12: „Chcę żeby jednak trochę dalej był ten cmentarz i mniej kwadratowy […] zbierz council […] jak długo żyją ludzie na tej wyspie i tak dalej takie twarde dane i jak się nazywa to miejsce” – cmentarz przeniesiony na łąkę nad morzem (43.5, -36.2), stare miejsce (37.65, 4.15) znowu wolne; dane ustalone przez radę wejdą z historiami.
+- 25.12: „Nie ma jaskółczych gniazd poddachami a powinno być. Ztez gołębie na dachach robiące odchody ale to pozniej” – robi B.
+- 25.12: „Czasem Nie da się zejść ze schodów w latarni oraz wejść n samą górę, dodatkowo są jakieś dziwne liny w środku latarni oraz jest dziwne światło jak się wchodzi. Od góry nie widać platformy do chodzenia wokół latarni a linia swiatla ma być delikatnie szersza i jak namalowana. natomiast niebo wygląda nocą brzydko, ogromne kulfony nawalone jedna obok drugiej oraz nadal jakieś pojedyncze plamki na niebie mrugają podczas obracania” – robi B.
 - 25.12: „Rób po każdym zadaniu merge” – B scala do main po każdym zadaniu.
 - 25.12: „Cmentarz bez krzyży ma być i czy nie jest on czasem zbyt bogaty, może niech będzie trochę bardziej starszy i mniej zadbany i z miejscem na nowe groby. Ma być stworzona historia każdej z tych osób oraz ich relacji co ma być historią właśnie żyjących” – cmentarz przebudowany (`cementerio.js`), historie robi B.
 - 25.12: „jeszcze zrob szybko menu glowne że nowa gra albo kontynuuj i wtedy wybor czy jednoosobowa czy wielo i nie ma byc jak grac i nie ma byc przywitania […] napisy są na srodku” – zrobione w `index.html`, `gra.js` (`KROKI`), `styl.css`: „jak się gra”, powitanie i pytanie o imię usunięte (imię wpisuje się w kreatorze), nowa gra czyści zapis po potwierdzeniu, dawny zostaje pod `memoes-villa-dawna-p/s`; `gra.js?v=59`, `styl.css?v=17`.

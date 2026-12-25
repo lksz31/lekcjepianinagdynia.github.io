@@ -1,4 +1,4 @@
-/* Mały, stary cmentarz między wsią a lawendą, przy drodze do portu: niski kamienny mur, z którego odpada tynk, drewniana furtka, dwa cyprysy i trawa, której nikt nie kosi.
+/* Mały, stary cmentarz na łące nad morzem, za lawendą, przy drodze do portu. To dawna zagroda dla owiec, dlatego mur biegnie dookoła bez rogów: niski kamienny mur, z którego odpada tynk, drewniana furtka, dwa cyprysy i trawa, której nikt nie kosi.
    Na kamieniach nic nie ma; kto gdzie leży, mówią rzeczy, które ktoś przy grobie zostawił, i ludzie we wsi (difuntos.js). Tył cmentarza stoi pusty, tam jest miejsce na nowe groby.
    Furtkę pcha się po prostu, idąc: skrzydła odchylają się od tego, kto przechodzi, i same wracają. Pedro przychodzi co drugi dzień pod wieczór, ciocia Rosa co trzeci przed południem. */
 import * as X from './silnik.js';
@@ -8,9 +8,15 @@ import {ZAJECIA} from './zajecia.js';
 import {sciana} from './swiat.js';
 const {THREE,V,rng,gl,kl,mix,w,macierz,tu,daj,grupa,klocek,decha,walec,toczony,polac,pek,cele,przeszkody,scena,dotyk,WYDEPTANE}=X,{sin,cos,PI,abs,min,max,hypot,sqrt,pow,exp,atan2,floor,round,sign}=Math;
 /* środek, wysokość gruntu (ta sama w silnik.js, H) i połowa boków; brama jest po stronie +z, przy drodze */
-export const CEM={x:37.65,z:4.15,y:.95,a:5.25,b:4.75};
-const {x:CX,z:CZ,y:CY,a:A,b:B}=CEM,r=rng(1931),odc=(k,s=.16)=>new THREE.Color(k).multiplyScalar(1-s/2+r()*s),sw=(x,z)=>({x:CX+x,z:CZ+z});
-for(const a of [-3.7,-1.25,1.25,3.7])for(const b of [-3.3,-1.1,1.1,3.3])WYDEPTANE.push([CX+a,CZ+b,1.75]);WYDEPTANE.push([CX,CZ+B+1.0,1.7],[CX,CZ+B+2.2,1.7]);X.WYCIETE.push({m:macierz(CX,0,CZ,0).invert().elements,a:A+.05,b:B+.05});
+export const CEM={x:43.5,z:-36.2,y:1.5,b:4.75};
+const {x:CX,z:CZ,y:CY,b:B}=CEM,r=rng(1931),odc=(k,s=.16)=>new THREE.Color(k).multiplyScalar(1-s/2+r()*s),sw=(x,z)=>({x:CX+x,z:CZ+z});
+/* obrys muru od prawego słupka furtki dookoła do lewego: układano go z tego, co było pod ręką, i omijano skały, więc nie ma w nim ani jednego kąta prostego; trzecia liczba to wysokość od tego miejsca */
+const MUR=[[1.05,4.75,.84],[2.95,4.62,.78],[4.65,3.72,.84],[5.45,2.05,.80],[5.62,-.05,.74],[5.98,-2.35,.80],[5.25,-4.55,.72],[3.35,-6.05,.78],[1.05,-6.55,.70],[-1.55,-6.95,.76],[-3.85,-6.10,.82],[-5.20,-4.30,.74],[-5.62,-2.05,.80],[-5.15,.30,.84],[-5.32,2.35,.76],[-4.25,4.00,.82],[-2.55,4.70,.80],[-1.05,4.75,.84]];
+/* jak daleko do środka muru; poza murem liczba ujemna */
+export const wMurze=(x,z)=>{let d=99,w_=false;for(let i=0,n=MUR.length;i<n;i++){const [a,b]=MUR[i],[c,e]=MUR[(i+1)%n],u=c-a,v=e-b,t=max(0,min(1,((x-a)*u+(z-b)*v)/(u*u+v*v)));d=min(d,hypot(x-a-u*t,z-b-v*t));if((b>z)!==(e>z)&&x<u*(z-b)/v+a)w_=!w_}return w_?d:-d};
+/* losowe miejsce w murze, najwyżej tyle od niego */
+const tuz=(od=.3,do_=99)=>{for(let i=0;i<60;i++){const x=(r()*2-1)*6,z=-7+r()*11.8,d=wMurze(x,z);if(d>od&&d<do_)return[x,z,d]}return[0,-5,1]};
+for(const [a,b,c] of [[0,-.6,3.7],[-3.1,1.4,2.6],[3.1,1.4,2.6],[-3.2,-2.8,2.9],[3.2,-2.8,2.9],[0,-4.6,2.8]])WYDEPTANE.push([CX+a,CZ+b,c]);WYDEPTANE.push([CX,CZ+B+1.0,1.7],[CX+.3,CZ+B+2.2,1.6]);for(const [a,b,c,d] of [[0,-.9,5.1,3.3],[0,-.9,3.0,5.4]])X.WYCIETE.push({m:macierz(CX+a,0,CZ+b,0).invert().elements,a:c,b:d});
 const WEJ=.66;
 const obr=(k,c,t)=>k+atan2(sin(c-k),cos(c-k))*t;
 
@@ -41,7 +47,7 @@ const kopczyk=(a,h,b,k=0x94794f)=>daj('gleba',new THREE.SphereGeometry(1,26,12).
 /* ---------- mur, furtka, ścieżka ---------- */
 const gladko=(s,q)=>{const n=q.length,m=i=>{const a=q[(i+n)%n],b=q[(i+1+n)%n];return[(a[0]+b[0])/2,(a[1]+b[1])/2]};s.moveTo(...m(-1));for(let i=0;i<n;i++)s.quadraticCurveTo(...q[i],...m(i));s.closePath()};
 /* suchy kamień, z którego tynk dawno odpada; u: kawałek, gdzie mur się osypał [od, do] w metrach */
-function murek(x1,z1,x2,z2,u){const L=hypot(x2-x1,z2-z1);w(macierz((x1+x2)/2,0,(z1+z2)/2,atan2(-(z2-z1),x2-x1)),()=>{const cz=u?[[-L/2,u[0]-L/2,.80],[u[0]-L/2,u[1]-L/2,.26],[u[1]-L/2,L/2,.80]]:[[-L/2,L/2,.80]];
+function murek(x1,z1,x2,z2,u,wy=.80){const L=hypot(x2-x1,z2-z1);w(macierz((x1+x2)/2,0,(z1+z2)/2,atan2(-(z2-z1),x2-x1)),()=>{const cz=u?[[-L/2,u[0]-L/2,wy],[u[0]-L/2,u[1]-L/2,.24],[u[1]-L/2,L/2,wy]]:[[-L/2,L/2,wy]];
     for(const [a,b,h] of cz){daj('mur',klocek(b-a,h+.3,.30),(a+b)/2,h/2-.15,0,0,0,0,0xe6dac2);for(let x=a+.10;x<b-.06;){const s=.11+r()*.10;daj('skala',new THREE.IcosahedronGeometry(1,2).scale(s*1.05,.060+r()*.045,.165+r()*.03),x+s*.8,h+.022+r()*.02,(r()-.5)*.03,(r()-.5)*.3,0,(r()-.5)*.12,odc(0xe2d6c0,.28));x+=s*1.75}
       /* resztki tynku */if(h>.5)for(const e of [-1,1])for(let x=a+.25+r()*.6;x<b-.3;){const W=.55+r()*1.15,H=.34+r()*.30,y=r()<.6?.10+r()*.16:.36+r()*.08,X0=min(x+W/2,b-W/2-.04),s=new THREE.Shape(),n=26,q=[];for(let i=0;i<n;i++){const t=i/n*2*PI,m=.86+r()*.22,c=cos(t),d=sin(t);q.push([sign(c)*pow(abs(c),.55)*W/2*m,sign(d)*pow(abs(d),.55)*H/2*m])}gladko(s,q);if(X0-W/2>a+.02&&y+H*.6<h)daj('tynk',uvM(new THREE.ExtrudeGeometry(s,{depth:.016,bevelEnabled:false})),X0,y,e>0?.140:-.156,0,0,0,odc([0xcfc0a0,0xc4b594,0xd8caae][r()*3|0],.12));x+=W+.25+r()*.9}
       /* mchy i trawa u dołu */for(let x=a+.2;x<b;x+=.55+r()*.7)for(const e of [-1,1])if(r()<.62)kepa(x,e*(.20+r()*.05),5+r()*4|0,.20+r()*.22,.09)}
@@ -59,9 +65,9 @@ function brama(){w(macierz(0,0,B),()=>{for(const e of [-1,1]){w(macierz(e*(WEJ+.
 function sciezka(){const z0=-2.0,z1=B+1.2,s=new THREE.PlaneGeometry(1,z1-z0,6,46).rotateX(-PI/2),p=s.attributes.position,u=s.attributes.uv;for(let i=0;i<p.count;i++){const t=p.getX(i)*2,z=p.getZ(i)+(z0+z1)/2,sz=(.34+.07*sin(z*2.3)+.05*sin(z*5.1+1))*gl(z0-.1,z0+.9,z)*(1-.6*gl(B+.5,z1,z)),x=t*sz+.07*sin(z*.9),W=z>B?X.H(CX+x,CZ+z)-CY:0;p.setXYZ(i,x,W+.016-.030*pow(abs(t),3),p.getZ(i));u.setXY(i,x*.6,z*.6)}s.computeVertexNormals();daj('gleba',s,0,0,(z0+z1)/2,0,0,0,0x8a7650);
   for(let z=z0+.7,i=0;z<B+.6;z+=.40+r()*.24,i++){const q=.13+r()*.09;daj('skala',new THREE.CylinderGeometry(q,q*1.08,.05,7+(i%3),1).scale(1.15,1,.9),(i%2?.12:-.10)+.07*sin(z*.9)+(r()-.5)*.10,.004+(z>B?X.H(CX,CZ+z)-CY:0),z,r()*6,(r()-.5)*.10,(r()-.5)*.10,odc(0xe0d4be,.22))}}
 /* stare korytko z deszczówką i pogięta konewka */
-function woda(){w(macierz(-3.55,0,-B+.62,.10,0,.02),()=>{const s=new THREE.Shape();s.moveTo(-.34,-.21);s.lineTo(.33,-.20);s.lineTo(.34,.20);s.lineTo(-.33,.21);s.closePath();const o=new THREE.Path();o.moveTo(-.26,-.13);o.lineTo(-.26,.13);o.lineTo(.26,.13);o.lineTo(.26,-.13);o.closePath();s.holes.push(o);daj('skala',uvM(new THREE.ExtrudeGeometry(s,{depth:.30,bevelEnabled:true,bevelSize:.012,bevelThickness:.012,bevelSegments:2}),1).rotateX(-PI/2),0,-.03,0,0,0,0,0xd6cab4);daj('gladki',klocek(.53,.004,.27),0,.165,0,0,0,0,0x5a6e52);for(const [x,z] of [[-.12,.04],[.14,-.05],[.05,.08]])daj('kolor',new THREE.SphereGeometry(1,7,4).scale(.022,.002,.040),x,.169,z,r()*6,0,0,0xa8803c);
+function woda(){w(macierz(-4.62,0,2.95,PI/2+.42,0,.02),()=>{const s=new THREE.Shape();s.moveTo(-.34,-.21);s.lineTo(.33,-.20);s.lineTo(.34,.20);s.lineTo(-.33,.21);s.closePath();const o=new THREE.Path();o.moveTo(-.26,-.13);o.lineTo(-.26,.13);o.lineTo(.26,.13);o.lineTo(.26,-.13);o.closePath();s.holes.push(o);daj('skala',uvM(new THREE.ExtrudeGeometry(s,{depth:.30,bevelEnabled:true,bevelSize:.012,bevelThickness:.012,bevelSegments:2}),1).rotateX(-PI/2),0,-.03,0,0,0,0,0xd6cab4);daj('gladki',klocek(.53,.004,.27),0,.165,0,0,0,0,0x5a6e52);for(const [x,z] of [[-.12,.04],[.14,-.05],[.05,.08]])daj('kolor',new THREE.SphereGeometry(1,7,4).scale(.022,.002,.040),x,.169,z,r()*6,0,0,0xa8803c);
     w(macierz(0,0,.225),()=>porost(8,.5,.16,0,.13));X.slowo('la pila','kamienne korytko',0,.20,.1,.22);X.przeszkoda(-.15,0,.26);X.przeszkoda(.15,0,.26)});
-  w(macierz(-2.86,.075,-B+.70,.5,0,PI/2-.10,1),()=>{const c=0x9a9c92;daj('metal',toczony([[0,0],[.100,0],[.104,.010],[.096,.20],[.088,.205],[.086,.012],[0,.012]],24).scale(1,1,.86),0,0,0,0,0,0,c);daj('metal',obrecz(.092,.0075,22,PI).scale(1,1.25,1),0,.195,0,PI/2,0,0,c);kij(0,.055,.090,0,.225,.235,.013,c,'metal',.010);daj('metal',new THREE.ConeGeometry(.036,.045,16).rotateX(-2.2),0,.240,.250,0,0,0,0x8a5a3a);X.slowo('la regadera','konewka',0,.13,.05,.17)})}
+  w(macierz(-4.10,.075,3.42,1.3,0,PI/2-.10,1),()=>{const c=0x9a9c92;daj('metal',toczony([[0,0],[.100,0],[.104,.010],[.096,.20],[.088,.205],[.086,.012],[0,.012]],24).scale(1,1,.86),0,0,0,0,0,0,c);daj('metal',obrecz(.092,.0075,22,PI).scale(1,1.25,1),0,.195,0,PI/2,0,0,c);kij(0,.055,.090,0,.225,.235,.013,c,'metal',.010);daj('metal',new THREE.ConeGeometry(.036,.045,16).rotateX(-2.2),0,.240,.250,0,0,0,0x8a5a3a);X.slowo('la regadera','konewka',0,.13,.05,.17)})}
 
 /* ---------- groby: głowa po stronie −z, stopy w stronę ścieżki ---------- */
 const prz=(sz,dl)=>{for(const a of sz>1?[-sz/4,sz/4]:[0])for(let z=-dl/2+.3;z<=dl/2-.2;z+=.42)X.przeszkoda(a,z,sz>1?.40:.44)};
@@ -94,6 +100,10 @@ function teresa(){for(const e of [-1,1]){daj('drewno',decha(1.82,.15,.045),e*.41
   wazon(0,.075,.62,0x3f6f9f,0xf2ece0,1.12);const M=tu().clone(),gr=f=>{const g=grupa(()=>w(M,f));scena.add(g);return g};SWIEZE=gr(()=>bukiet(0,.250,.62,11,[0xf6f2ea,0xe05a70,0xf6f2ea,0xf2b8c4],0,.20));ZWIEDLE=gr(()=>bukiet(0,.250,.62,9,[0xd8cdb8,0xb87a70],1,.19));ZWIEDLE.visible=false;latarenka(.23,.080,-.48,.2);
   const p=V(0,.40,.62).applyMatrix4(tu());cele.push({es:'las flores',pl:'kwiaty',p,r:.13,q:p,dal:12});X.slowo('la madera','drewno',0,.42,-.76,.24);X.slowo('la lavanda','lawenda',.27,.22,-.05,.18);prz(.86,1.82)}
 function lawka(){const k=()=>odc(0xa8998a,.16);for(const e of [-1,1]){for(const z of [-.13,.13])daj('drewno',klocek(.055,.40,.055),e*.44,.17,z,0,0,0,k());daj('drewno',decha(.30,.045,.045),e*.44,.12,0,PI/2,0,0,k())}for(let i=0;i<3;i++)daj('drewno',decha(1.04,.030,.108),0,.385,-.115+i*.116,0,0,i===1?.012:0,k());X.slowo('el banco','ławka',0,.40,0,.32);for(const x of [-.34,0,.34])X.przeszkoda(x,0,.18)}
+/* ten, kto zbudował pomost: jego deska, pachołek i lina z jednym węzłem; deska jest z tych, które kiedyś trzeba było wymienić */
+function mostownik(){kopczyk(.44,.10,.84);obwodka(1.02,1.74,.22,0xd0c4ae);w(macierz(0,0,-.78,.05,-.05,.03),()=>{for(const [x,h,o] of [[-.175,.70,.02],[.0,.86,-.01],[.17,.62,.015]]){const s=new THREE.Shape(),q=.080;s.moveTo(-q,-.25);s.lineTo(q,-.25);s.lineTo(q,h-.02);s.lineTo(q*.4,h);s.lineTo(q*.1,h-.035);s.lineTo(-q*.5,h-.005);s.lineTo(-q,h-.03);s.closePath();daj('drewno',uvM(new THREE.ExtrudeGeometry(s,{depth:.050,bevelEnabled:true,bevelSize:.004,bevelThickness:.004,bevelSegments:1}),1.3),x,0,-.025+o,0,0,o,odc(0xa89a84,.14));for(const y of [.20,.46])daj('zelazo',new THREE.SphereGeometry(.011,8,6).scale(1,1,.5),x,y,.032+o,0,0,0,0x5a3a28)}daj('drewno',klocek(.50,.075,.030),0,.46,-.045,0,0,.03,0x9a8c76)});
+  w(macierz(.26,0,.42,.4,.05,-.06),()=>{daj('drewno',toczony([[0,.40],[.055,.395],[.072,.375],[.070,.35],[.062,.33],[.066,-.10],[0,-.10]],20),0,0,0,0,0,0,0x9c8c74);for(let i=0;i<4;i++)daj('lina',new THREE.TorusGeometry(.073,.0125,8,26).rotateX(PI/2),0,.20+i*.024,0,i,.04*(i%2?1:-1),0,0xc4b088);const c=new THREE.CatmullRomCurve3([[.073,.20,0],[.12,.10,.03],[.16,.055,.10],[.10,.060,.20],[-.04,.065,.22],[-.12,.070,.13],[-.10,.075,.02],[-.18,.085,-.10]].map(q=>V(...q)));daj('lina',new THREE.TubeGeometry(c,50,.0125,8),0,0,0,0,0,0,0xc4b088);daj('lina',new THREE.SphereGeometry(.028,10,8).scale(1.2,.8,1),-.18,.090,-.10,0,0,0,0xb8a47c)});
+  for(let i=0;i<8;i++)kepa((r()-.5)*.9,(r()-.5)*1.5,5,.14+r()*.15);X.slowo('la tabla','deska',0,.55,-.78,.26);X.slowo('la cuerda','lina',.26,.26,.42,.18);X.slowo('la tumba','grób',-.2,.10,.35,.28);prz(1.02,1.74)}
 /* rybak: morskie kamyki, płaski łupek i wiosło; na łupku muszle, kto chce, dokłada swoją */
 const MUSZLE=[],LUPEK=.092;
 function rybak(){const g=new THREE.PlaneGeometry(.84,1.74,8,14).rotateX(-PI/2);daj('gleba',g,0,.018,0,0,0,0,0xd6c096);obwodka(.92,1.80,.05,0xe8e6e0,.062);for(let i=0;i<46;i++){const x=(r()-.5)*.78,z=(r()-.5)*1.62;if(abs(x)<.32&&abs(z-.10)<.66)continue;kamyk(x,.022,z,.022+r()*.020,odc([0xdedbd2,0xb8bcbc,0xe6d6c0,0x9aa2a6][i%4],.2))}
@@ -104,36 +114,38 @@ function rybak(){const g=new THREE.PlaneGeometry(.84,1.74,8,14).rotateX(-PI/2);d
   /* miejsca na muszle: dookoła po brzegu, potem środkiem; pierwsze są Mariny */for(let i=0;i<10;i++)for(const e of [-1,1])MUSZLE.push([e*(.235+.02*sin(i*5)),.62-i*.118+(e>0?.05:0)]);for(let i=0;i<24;i++)MUSZLE.push([(i%3-1)*.115+.015*sin(i*7),.60-(i/3|0)*.140]);RYB=tu().clone()}
 let RYB=null;
 /* najstarsze kamienie, prawie całkiem w ziemi */
-function stare(){for(const [x,z,k,s,p,q] of [[-4.45,-2.75,1.45,.42,-.22,.12],[-4.52,-3.42,1.62,.34,.10,-.20],[4.42,-3.02,-1.50,.38,-.28,.06]]){w(macierz(x,0,z,k,p,q),()=>{daj('skala',plyta(s,s*.92,.10,.02),0,-.06,-.05,0,0,0,0xcfc3ac);w(macierz(0,s*.40,0),()=>porost(15,s*.8,s*.7,.064));X.przeszkoda(0,0,.24)});for(let i=0;i<4;i++)kepa(x+(r()-.5)*.5,z+(r()-.5)*.5,7,.22+r()*.16)}}
+function stare(){for(const [x,z,k,s,p,q] of [[-4.55,-4.10,.95,.42,-.22,.12],[-3.95,-4.95,.70,.34,.10,-.20],[4.72,-4.35,-.80,.38,-.28,.06]]){w(macierz(x,0,z,k,p,q),()=>{daj('skala',plyta(s,s*.92,.10,.02),0,-.06,-.05,0,0,0,0xcfc3ac);w(macierz(0,s*.40,0),()=>porost(15,s*.8,s*.7,.064));X.przeszkoda(0,0,.24)});for(let i=0;i<4;i++)kepa(x+(r()-.5)*.5,z+(r()-.5)*.5,7,.22+r()*.16)}}
 function cyprys(x,z,h,ch=1){w(macierz(x,-.05,z,r()*6,0,ch<1?.045:0),()=>{daj('kora',walec(.07,.19,h*.9,9),0,h*.42,0,0,0,0,0x8f7d68);const n=h*(dotyk?46:70)*ch|0;for(let i=0;i<n;i++){const t=pow(r(),.85),a=r()*6.283,R=(.13+.56*pow(sin(PI*pow(t*.93+.05,.62)),.9))*(.75+r()*.3)*h/8;pek('cyprys',cos(a)*R,.42+t*h*.97,sin(a)*R,cos(a),.35,sin(a),.56+r()*.36,.7+r()*.5)}
     if(ch<1)for(let i=0;i<7;i++){const a=i*2.4,y=.9+i*.33;kij(0,y,0,sin(a)*.34,y+.30,cos(a)*.34,.013,0x9a8a74,'kora',.005)}});X.przeszkoda(x,z,.34);const p=V(x,h*.5,z).applyMatrix4(tu());cele.push({es:'el ciprés',pl:'cyprys',p,r:.9,q:p,dal:70})}
 
-export const GR={mlynarz:[-3.38,2.20,PI/2],pasterz:[-3.36,-.55,PI/2],nieznany:[3.42,2.78,-PI/2],teresa:[3.45,.86,-PI/2],rybak:[3.40,-1.22,-PI/2]},LAWKA=[1.32,.86,PI/2];
+export const GR={mlynarz:[-3.02,1.55,PI/2-.16],pasterz:[-3.50,-1.05,PI/2+.10],mostownik:[-3.30,-3.35,PI/2+.42],nieznany:[2.95,2.95,-PI/2+.34],teresa:[3.52,.72,-PI/2+.05],rybak:[3.86,-1.62,-PI/2-.20]},LAWKA=[1.42,.66,PI/2+.05];
 const naGr=(n,x,z)=>{const [a,b,k]=GR[n];return[a+x*cos(k)+z*sin(k),b-x*sin(k)+z*cos(k)]};
-export function cementerio(){w(macierz(CX,CY,CZ),()=>{for(const [a,b,c,d,u] of [[-A,B,-1.05,B],[1.05,B,A,B],[A,B,A,-B,[6.7,8.1]],[A,-B,-A,-B],[-A,-B,-A,B]])murek(a,b,c,d,u);brama();sciezka();woda();stare();
-    for(const [n,f] of [['mlynarz',mlynarz],['pasterz',pasterz],['nieznany',nieznany],['teresa',teresa],['rybak',rybak]]){const [x,z,k]=GR[n];w(macierz(x,0,z,k),f)}w(macierz(LAWKA[0],0,LAWKA[1],LAWKA[2],0,.015),lawka);
-    cyprys(-4.50,4.0,7.6);cyprys(4.35,-4.0,6.4,.72);
-    /* trawa między grobami; cały tył, za ławką, czeka pusty */for(let i=0;i<(dotyk?210:460);i++){const x=(r()*2-1)*(A-.3),z=(r()*2-1)*(B-.3),b=max(abs(x)/(A-.3),abs(z)/(B-.3));if(abs(x)<.55&&z>-2.2)continue;if(['mlynarz','pasterz','nieznany','teresa','rybak'].some(n=>hypot((x-GR[n][0])/1.15,(z-GR[n][1])/.72)<1)&&r()<.93)continue;if(hypot(x-LAWKA[0],z-LAWKA[1])<.7)continue;kepa(x,z,6+r()*4|0,.12+r()*.12+.17*gl(.62,.98,b)+(z<-2?.07:0),.17)}
-    for(let i=0;i<(dotyk?20:44);i++){/* oset i dziki koper */const a=r(),x=a<.5?(r()<.5?-1:1)*(A-.45-r()*.35):(r()*2-1)*4.6,z=a<.5?(r()*2-1)*4.2:-B+.45+r()*1.1,h=.38+r()*.34;kij(x,0,z,x+(r()-.5)*.10,h,z+(r()-.5)*.10,.0042,odc(0x8f8a56),'kolor',.0024);for(let q=0;q<4;q++){const t=.35+q*.17,b=q*2.4+a*6;kij(x,h*t,z,x+sin(b)*.09,h*(t+.16),z+cos(b)*.09,.0026,odc(0x8f8a56),'kolor',.0014);daj('kolor',new THREE.SphereGeometry(1,8,6).scale(.013,.016,.013),x+sin(b)*.09,h*(t+.17),z+cos(b)*.09,0,0,0,i%3?odc(0xb49a5a,.2):0x9a78b4)}}
-    for(let i=0;i<16;i++){const x=(r()*2-1)*4.6,z=-B+.5+r()*2.3;mak(x,z,.20+r()*.14)}
-    for(let i=0;i<(dotyk?12:26);i++)pek('lawenda',4.86-r()*.16,.17,-1.9+r()*2.0,-.3,1,(r()-.5)*.4,.34+r()*.18,.70+r()*.4)});
+export function cementerio(){w(macierz(CX,CY,CZ),()=>{for(let i=0;i<MUR.length-1;i++){const [a,b,h]=MUR[i],[c,d]=MUR[i+1];murek(a,b,c,d,i===5?[.55,1.80]:i===11?[1.35,2.15]:null,h);if(i){const [x,z]=MUR[i],H=max(h,MUR[i-1][2]);daj('mur',walec(.150,.158,H+.3,12),x,H/2-.15,z,r()*6,0,0,0xe6dac2);daj('skala',new THREE.IcosahedronGeometry(1,2).scale(.20,.085,.19),x,H+.03,z,r()*3,0,0,odc(0xe2d6c0,.28))}}
+    brama();sciezka();woda();stare();
+    for(const [n,f] of [['mlynarz',mlynarz],['pasterz',pasterz],['nieznany',nieznany],['teresa',teresa],['rybak',rybak],['mostownik',mostownik]]){const [x,z,k]=GR[n];w(macierz(x,0,z,k),f)}w(macierz(LAWKA[0],0,LAWKA[1],LAWKA[2],0,.015),lawka);
+    cyprys(1.95,-5.45,7.8);/* duży z 1871 roku; mały, przy furtce, posadził Pedro w 1958 */cyprys(-6.35,3.35,4.3,.72);
+    /* trawa między grobami; cały tył, za ławką, czeka pusty */for(let i=0;i<(dotyk?240:560);i++){const [x,z,d]=tuz(.22);if(abs(x)<.55&&z>-2.2)continue;if(Object.values(GR).some(q=>{const u=(x-q[0])*cos(q[2])-(z-q[1])*sin(q[2]),v=(x-q[0])*sin(q[2])+(z-q[1])*cos(q[2]);return hypot(u/.72,v/1.12)<1})&&r()<.93)continue;if(hypot(x-LAWKA[0],z-LAWKA[1])<.7)continue;kepa(x,z,6+r()*4|0,.12+r()*.12+.19*gl(1.5,.25,d)+(z<-2.6?.06:0),.17)}
+    for(let i=0;i<(dotyk?22:50);i++){/* oset i dziki koper */const [x,z]=tuz(.25,r()<.7?.95:3),h=.38+r()*.34;if(abs(x)<.9&&z>-2)continue;kij(x,0,z,x+(r()-.5)*.10,h,z+(r()-.5)*.10,.0042,odc(0x8f8a56),'kolor',.0024);for(let q=0;q<4;q++){const t=.35+q*.17,b=q*2.4+i*6;kij(x,h*t,z,x+sin(b)*.09,h*(t+.16),z+cos(b)*.09,.0026,odc(0x8f8a56),'kolor',.0014);daj('kolor',new THREE.SphereGeometry(1,8,6).scale(.013,.016,.013),x+sin(b)*.09,h*(t+.17),z+cos(b)*.09,0,0,0,i%3?odc(0xb49a5a,.2):0x9a78b4)}}
+    for(let i=0;i<20;i++){const [x,z]=tuz(.5);if(z<-2.4)mak(x,z,.20+r()*.14)}
+    for(let i=0;i<(dotyk?12:26);i++){const z=-.4+r()*2.6,x=5.62-.20-r()*.16-.10*max(0,z)*.6;pek('lawenda',x,.17,z,-.3,1,(r()-.5)*.4,.34+r()*.18,.70+r()*.4)}
+  });
 }
 
 /* ---------- zajęcia ---------- */
 const PO=(()=>{const [x,z]=naGr('teresa',0,1.42),[a,b]=naGr('teresa',0,.62);return{x,z,k:atan2(a-x,b-z)}})(),PR=(()=>{const [x,z]=naGr('pasterz',.05,1.62),[a,b]=naGr('pasterz',.05,0);return{x,z,k:atan2(a-x,b-z)}})();
-const DROGA_P=[[0,B+1.5],[0,B],[0,3.1],[.05,1.95],[1.78,1.80],[PO.x,PO.z]].map(q=>sw(...q)),DROGA_R=[[0,B+1.5],[0,B],[0,3.1],[-.1,.4],[-.75,-.70],[PR.x,PR.z]].map(q=>sw(...q));
+const DROGA_P=[[0,B+1.5],[0,B],[0,3.1],[.05,1.95],[PO.x-.35,1.75],[PO.x,PO.z]].map(q=>sw(...q)),DROGA_R=[[0,B+1.5],[0,B],[0,3.1],[-.1,.2],[PR.x+.35,-.75],[PR.x,PR.z]].map(q=>sw(...q));
 /* cicho: przy grobie nikt sam nie zagaduje */
 /* Pedro poprawia kwiaty, prostuje się i stoi chwilę ze złożonymi rękami */
 const FLORES={cicho:1,m:'pedro_flores',v:['arreglar','układać, porządkować'],zd:['Pedro está arreglando las flores de Teresa.','Pedro układa kwiaty Teresy.'],k:[0,.52,.44],rz:{},r(t,u){const c=t%30,d=gl(0,1.6,c)*gl(13.5,11.6,c),s=sin(t*2.1),q=sin(t*1.3+1);if(d>.02)for(const i of [0,1]){const e=i?-1:1;u.chwyt(i+1,mix(e*.045,e*(.062+.018*s),d),mix(.44,.385+.030*(i?s:q),d),mix(.20,.655+.020*q*e,d))}else for(const i of [0,1])u.chwyt(i+1,(i?-1:1)*.030,.44,.20);return{l:-1,p:-1,poch:.10+.30*d,kuca:.17*d,obr:.03*sin(t*.4)}}};
 let BAR=null;const BARRER=()=>BAR??=(()=>{const z=ZAJECIA.maria.find(q=>q.v[0]==='barrer');return{...z,cicho:1,m:'rosa_tumba',zd:['La tía Rosa está barriendo la tumba de sus padres.','Ciocia Rosa zamiata grób swoich rodziców.']}})();
-const pedroJest=({dz,h})=>dz%2===1&&h>=17.0&&h<18.3,rosaJest=({dz,h})=>dz%3===1&&h>=10.5&&h<12.1;
+const pedroJest=({dz,h})=>dz%2===1&&h>=17.0&&h<18.6,rosaJest=({dz,h})=>dz%3===1&&h>=10.1&&h<12.5;
 
 const ROZM={pedro:['cem_p','¿Vienes mucho al cementerio?','Często przychodzisz na cmentarz?','Cuando termino una silla, vengo y se lo cuento. Teresa siempre encontraba la pata coja.','Kiedy skończę krzesło, przychodzę i jej opowiadam. Teresa zawsze znajdowała nogę, która się kiwa.'],
   rosa:['cem_r','¿De quién es el cencerro del cementerio?','Czyj jest ten owczy dzwonek na cmentarzu?','De la oveja que más se perdía. Mi padre la quería más que a las otras.','Owcy, która najczęściej się gubiła. Tata kochał ją bardziej niż inne.'],
   benito:['cem_b','¿Por qué hay una muela en el cementerio?','Dlaczego na cmentarzu stoi kamień młyński?','Es para mi padre. Decía que el mármol no ha trabajado nunca.','To dla mojego taty. Mówił, że marmur nigdy w życiu nie pracował.'],
   mar:['cem_m','¿Quién lleva conchas al cementerio?','Kto nosi muszle na cmentarz?','Yo. A mi padre las flores no le decían nada.','Ja. Mojemu tacie kwiaty nic nie mówiły.']};
 export function stworzCementerio({ja,S,P,osoby,npc,zrob,rozglos,poznaj,DZ,mow,zapisz,gosc}){
-  const bl=()=>hypot(ja.x-CX,ja.z-CZ),wSr=q=>abs(q.x-CX)<A-.1&&abs(q.z-CZ)<B-.1,st=()=>S().cem?.l||'';
+  const bl=()=>hypot(ja.x-CX,ja.z-CZ),wSr=q=>wMurze(q.x-CX,q.z-CZ)>.1,st=()=>S().cem?.l||'';
   let T=0,dz0=-9,ms=null,ile=-1,zeg=0;
   /* muszle leżące na grobie rybaka: dziewięć Mariny i te, które ktoś doniósł */
   function muszle(){const l='010010100'+st(),n=min(l.length,MUSZLE.length);if(n===ile||!RYB)return;ile=n;if(ms){scena.remove(ms);ms.traverse(o=>o.geometry?.dispose())}ms=new THREE.Group();const M=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.5,side:THREE.DoubleSide});for(let i=0;i<n;i++){const q=rng(900+i*13),s=l[i]==='1',m=new THREE.Mesh(s?spirala(q,.0155+q()*.004,{}):wachlarz(q,.048+q()*.018,q()*5|0),M);m.position.set(MUSZLE[i][0],LUPEK+.004,MUSZLE[i][1]);m.rotation.y=q()*6.28;m.castShadow=m.receiveShadow=true;ms.add(m)}ms.applyMatrix4(RYB);scena.add(ms)}
@@ -146,7 +158,7 @@ export function stworzCementerio({ja,S,P,osoby,npc,zrob,rozglos,poznaj,DZ,mow,za
   return{
     regula(kto,d){if(gosc()||!['0','1'].includes(d.v))return;const s=S(),l=st();if(l.length>=MUSZLE.length-9)s.cem={l:l.slice(1)+d.v};else s.cem={l:l+d.v};ile=-1;rozglos()},
     tyk(dt){T+=dt;if(!SKR.length||bl()>75)return;const {h,dz}=S();furtka(dt);const nc=h>19.2||h<6.6;for(const g of SWIATLA)if(g.visible!==nc)g.visible=nc;if(nc&&bl()<14)SWIATLA.forEach((g,i)=>g.scale.y=1+.14*sin(T*9+i*2)+.08*sin(T*23+i));
-      const sw_=dz%2===1?h>=17.35:h<21;if(SWIEZE&&SWIEZE.visible!==sw_){SWIEZE.visible=sw_;ZWIEDLE.visible=!sw_}
+      const sw_=dz%2===1?h>=17.8:h<21;if(SWIEZE&&SWIEZE.visible!==sw_){SWIEZE.visible=sw_;ZWIEDLE.visible=!sw_}
       if(DZWON){const a=.10*sin(T*1.7)*(.5+.5*sin(T*.23))+.03*sin(T*3.1);DZWON.g.rotation.z=a;DZWON.g.rotation.x=.05*sin(T*1.1);if(hypot(ja.x-DZWON.p.x,ja.z-DZWON.p.z)<9&&sin(T*.23)>.93&&T-zeg>7){zeg=T;DZ.cencerro?.(.22*(1-hypot(ja.x-DZWON.p.x,ja.z-DZWON.p.z)/10))}}
       if((ile<0||ile!==min(9+st().length,MUSZLE.length))&&bl()<60)muszle();if(!P.cem&&wSr(ja)){P.cem=1;zapisz()}},
     plan(id,C){if(id==='pedro'&&pedroJest(C))return{...sw(PO.x,PO.z),k:PO.k,zaj:FLORES,pilne:1,wej:DROGA_P};if(id==='rosa'&&rosaJest(C))return{...sw(PR.x,PR.z),k:PR.k,zaj:BARRER(),pilne:1,wej:DROGA_R};return null},

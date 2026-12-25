@@ -64,10 +64,10 @@ const PLASKIE2=[/* dołek na studnię: studnia.js */[-25.5,67.6,2,1.12,3.7],[149
 const ZEJSCIE=[[44,12,1.2],[58,2,-2.5],[65,-12,-8],[68,-27,-14],[76,-42,-19.5],[88,-54,-24.2]];
 const DROGI=[[[0,13],[2,30],[0,50],[-4,75],[-22,108]],[[-3,62],[-28,63]],[[2,34],[MOST.a,34]],[[MOST.b+3,34],[149,8],[151,-24]],[[MOST.b+3,34],[139,58]],[[1.5,21.5],[14,21.5],[23,14.5],[34,11.5],[44,12]],[[1.5,21.5],[-14,21.5],[-23,16],[-38,15]],[[-4,75],[-42,77],[-70,84],[-104,96]]];
 /* pierwsze osiem dróg znają losowania roślin; późniejsze dochodzą na końcu */
-const STARYCH=DROGI.length;/* ostatni kawałek drogi do młyna: dookoła wieży, bo od frontu kręcą się śmigła */const DROGA_MLYN=[[139,58],[136.7,60.8],[135.5,65.2],[136.6,69.4],[140.3,71.7],[144.2,71.4]];DROGI.push(DROGA_PORT,SCIEZKA,DROGA_MLYN,DROGA_SCHODY,DROGA_MOSTKU);
+const STARYCH=DROGI.length;/* ostatni kawałek drogi do młyna: dookoła wieży, bo od frontu kręcą się śmigła */const DROGA_MLYN=[[139,58],[136.7,60.8],[135.5,65.2],[136.6,69.4],[140.3,71.7],[144.2,71.4]];DROGI.push(DROGA_PORT,SCIEZKA,DROGA_MLYN,DROGA_SCHODY,DROGA_MOSTKU);/* ścieżka na cmentarz odchodzi od drogi do portu; jest wąska, więc trawa podchodzi bliżej */const DROGA_CEM=[[52.4,-21],[49.6,-24.4],[46.0,-27.0],[44.2,-29.0],[43.5,-31.2]];
 function odcinek(x,z,a,b){const u=b[0]-a[0],v=b[1]-a[1],t=kl(((x-a[0])*u+(z-a[1])*v)/(u*u+v*v));return[Math.hypot(x-a[0]-u*t,z-a[1]-v*t),t]}
 const odLinii=(x,z,l)=>{let d=1e9,y=0;for(let i=0;i<l.length-1;i++){const [e,t]=odcinek(x,z,l[i],l[i+1]);if(e<d){d=e;y=mix(l[i][2]||0,l[i+1][2]||0,t)}}return[d,y]};
-const odDrogi=(x,z,stary=0)=>{let d=1e9;for(let i=0,n=stary?STARYCH:DROGI.length;i<n;i++)d=Math.min(d,odLinii(x,z,DROGI[i])[0]);return d+(fbm(x/40+5,z/40+5,16,2,33)-.5)*1.2};
+const odDrogi=(x,z,stary=0)=>{let d=1e9;for(let i=0,n=stary?STARYCH:DROGI.length;i<n;i++)d=Math.min(d,odLinii(x,z,DROGI[i])[0]);if(!stary&&x>38&&x<56&&z>-34&&z<-18)d=Math.min(d,odLinii(x,z,DROGA_CEM)[0]+.95);return d+(fbm(x/40+5,z/40+5,16,2,33)-.5)*1.2};
 const dnoKan=z=>mix(-24.6,-13,gl(-40,220,z))-gl(-60,-112,z)*17;
 const lustroRzeki=z=>Math.max(MORZE,dnoKan(z)-.35);
 /* stary: teren sprzed schodów i jeziorka; pytają o niego tylko losowania roślin, żeby reszta świata się nie poprzestawiała */
@@ -83,8 +83,8 @@ function H(x,z,stary=0,dach=0){
   const b=Math.abs(z-MOST.z);if(b<9&&e>19)h=mix(h,Math.min(h,2+gl(32,37,e)*1.1),gl(9,2.6,b)*gl(19,25,e)*gl(58,44,e));
   if(stary){const [s,y]=odLinii(x,z,ZEJSCIE);return s<8?mix(h,y,gl(7,2.1,s)):h}
   for(const [a,b,c,y,s] of PLASKIE2){const e=Math.hypot(x-a,z-b);if(e<c+s)h=mix(h,y,gl(c+s,c,e))}
-  const o=rzezbaDorzecza(x,z,rzezbaKrasu(x,z,naBoisku(x,z,rzezbaPortu(x,z,rzezbaMogotu(x,z,h),odLinii)),dnoKan(z),lustroRzeki(z),srodekRzeki(z),dach)),cm=Math.max(Math.abs(x-37.65)-5.45,Math.abs(z-4.15)-4.95);
-  /* cmentarz (cementerio.js) stoi na równym; droga obok zostaje, jak była */return cm>3.6?o:mix(o,.95,gl(3.6,0,cm)*(cm>0?gl(1.2,2.6,Math.min(odLinii(x,z,DROGA_PORT)[0],odLinii(x,z,DROGI[4])[0])):1));
+  const o=rzezbaDorzecza(x,z,rzezbaKrasu(x,z,naBoisku(x,z,rzezbaPortu(x,z,rzezbaMogotu(x,z,h),odLinii)),dnoKan(z),lustroRzeki(z),srodekRzeki(z),dach)),cm=Math.hypot(x-43.5,(z+37.2)/1.02)-7.1;
+  /* cmentarz (cementerio.js) stoi na równym */return cm>4.2?o:mix(o,1.5,gl(4.2,0,cm));
 }
 /* siatka terenu */
 const NX=dotyk?320:400,NZ=dotyk?253:316;
