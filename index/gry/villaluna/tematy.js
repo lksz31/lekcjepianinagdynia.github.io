@@ -148,6 +148,7 @@ No lo sé.|no sé|nie wiem|se idea
 ¿De quién es ese pincel?|el pincel|pędzel|pintura
 ¿Para quién son las siete velas iguales?|las velas|świece|vela siete
 ¿Quién es el hermano de la foto doblada?|el hermano|brat|foto doblada
+¿Puedo plantar un árbol?|plantar un árbol|sadzić drzewo|puedo plantar plantamos sembrar árbol arbolito hoyo fruta
 ¿Te ayudo a llevar algo?|llevar algo|zanieść coś|ayudo ayudar ayuda llevar paquete cesta recado
 Claro, yo lo llevo.|yo lo llevo|ja to zaniosę|claro llevo si vale
 Hoy no puedo.|no puedo|nie mogę|no puedo hoy tarde

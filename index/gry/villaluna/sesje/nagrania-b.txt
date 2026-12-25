@@ -428,3 +428,20 @@ N427|każda postać|Bueno… Pero con mucho cuidado.|recados.js
 N428|każda postać|Está al lado de mi puerta.|recados.js
 N429|każda postać|¡Muchas gracias!|recados.js
 N430|każda postać|No pasa nada.|recados.js
+N431|maria|Ese no, por favor. Es para otra persona.|arboles.js
+N432|maria|¡Claro que sí! Los arbolitos están al lado de la valla. Los hoyos ya están hechos: en el camino del puente, aquí y en el molino.|arboles.js
+N433|pedro|Los hoyos los hice yo. Los arbolitos los tiene María, al lado del campo.|arboles.js
+N434|każda postać|Pregunta a María. Ella tiene arbolitos.|arboles.js
+N435|każda postać|Un árbol más. El pueblo te da las gracias.|arboles.js
+N436|każda postać|He visto tu naranjo. ¡Qué bien crece!|arboles.js
+N437|każda postać|¿Ese naranjo es tuyo? ¡Qué bonito está el camino!|arboles.js
+N438|każda postać|He visto tu limonero. ¡Qué bien crece!|arboles.js
+N439|każda postać|¿Ese limonero es tuyo? ¡Qué bonito está el camino!|arboles.js
+N440|każda postać|He visto tu cerezo. ¡Qué bien crece!|arboles.js
+N441|każda postać|¿Ese cerezo es tuyo? ¡Qué bonito está el camino!|arboles.js
+N442|każda postać|He visto tu higuera. ¡Qué bien crece!|arboles.js
+N443|każda postać|¿Esa higuera es tuya? ¡Qué bonito está el camino!|arboles.js
+N444|każda postać|He visto tu almendro. ¡Qué bien crece!|arboles.js
+N445|każda postać|¿Ese almendro es tuyo? ¡Qué bonito está el camino!|arboles.js
+N446|każda postać|He visto tu granado. ¡Qué bien crece!|arboles.js
+N447|każda postać|¿Ese granado es tuyo? ¡Qué bonito está el camino!|arboles.js
