@@ -19,6 +19,7 @@ Do osoby prowadzącej pisz po polsku, w formach neutralnych. Krótko mów, co ro
   - Osoba prowadząca rozmawia głównie z sesją A, więc to sesja A wpisuje u siebie zadania dla sesji B („Zadania dla sesji B”).
   - Zanim skończy się limit, sesja zapisuje i wypycha, co ma (także niedokończone), wpisuje w stanie „limit się kończy”, godzinę
     powrotu i zadania do przejęcia, i mówi o tym osobie prowadzącej.
+  - Tak samo mówi osobie prowadzącej i wpisuje w stanie „zadania skończone, limit jest”, gdy skończy swoje, a może jeszcze pracować.
   - **Najpierw własne zadania.** Cudze bierze się dopiero po skończeniu swoich i tylko, jeśli limit na to pozwala. Także wtedy,
     gdy druga sesja ma limit, ale skończyły jej się zadania, można oddać jej część swoich.
   - Kto bierze zadanie, najpierw wpisuje je u siebie jako wzięte i wypycha, dopiero potem zaczyna. Po powrocie druga sesja sprawdza
