@@ -115,6 +115,8 @@ function materialy(){
   mat.gladki=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.72,normalMap:te.tynk.normalMap,normalScale:new THREE.Vector2(.3,.3)});mat.zelazo=new THREE.MeshStandardMaterial({color:0x24262a,roughness:.5,metalness:.75});
   mat.szyba=new THREE.MeshStandardMaterial({color:0x10161c,roughness:.06,metalness:.2,envMapIntensity:1.5,emissive:0xffa648,emissiveIntensity:0});
   mat.lampa=new THREE.MeshStandardMaterial({color:0xfff1d0,roughness:.4,emissive:0xffb45c,emissiveIntensity:0});
+  /* szyby auta i reflektor motoroweru: nikt nimi nie jeździ, więc nocą nie świecą */
+  mat.szybaAuta=new THREE.MeshStandardMaterial({color:0x10161c,roughness:.06,metalness:.2,envMapIntensity:1.5});mat.reflektor=new THREE.MeshStandardMaterial({color:0xc4c8c2,roughness:.12,metalness:.35});
   mat.dach=new THREE.MeshStandardMaterial({...te.dach,side:THREE.DoubleSide});
   // rozkopana ziemia (barwa z wierzchołków, faktura drobna) i woda stojąca w kałuży
   mat.gleba=wstrzyk(new THREE.MeshStandardMaterial({normalMap:te.ziemia.normalMap,normalScale:new THREE.Vector2(.5,.5),roughness:1,vertexColors:true}),s=>{s.fragmentShader=s.fragmentShader.replace('#include <roughnessmap_fragment>','float roughnessFactor=mix(.58,.96,smoothstep(.045,.17,dot(diffuseColor.rgb,vec3(.333))));')});mat.kaluza=new THREE.MeshStandardMaterial({color:0x3a2f24,roughness:.05,metalness:.05,envMapIntensity:1.35,transparent:true,opacity:.80,vertexColors:true});
@@ -269,10 +271,11 @@ function plac(){
   for(const g of [kolo,ul]){const p=g.attributes.position,u=g.attributes.uv;for(let i=0;i<p.count;i++)u.setXY(i,p.getX(i)*.5,p.getZ(i)*.5);daj('bruk',g,0,.03,0,0,0,0,0xe9dcc6)}
   const n=118;for(let i=0;i<n;i++){const a=i/n*6.283,x=Math.sin(a)*PLAC,z=Math.cos(a)*PLAC;if(z<-10&&Math.abs(x)<3.6||z>10&&Math.abs(x)<2.2)continue;daj('mur',klocek(.68,.2,.28,.7),x,.05,z,a,(R()-.5)*.05,0,new THREE.Color().setScalar(.85+R()*.3))}
   // fontanna
+  const sin6=i=>Math.sin(i*1.0472),cos6=i=>Math.cos(i*1.0472);
   const os=toczony([[2.25,0],[2.3,.08],[2.2,.14],[2.12,.5],[2.26,.56],[2.28,.68],[1.95,.7],[1.9,.62],[1.88,.2],[0,.18]],8,1.2);daj('mur',os.toNonIndexed(),0,.02,0,Math.PI/8,0,0,0xf5ead8);
   daj('mur',toczony([[.42,.1],[.42,.5],[.3,.6],[.2,.8],[.17,1.2],[.28,1.38],[.75,1.55],[.98,1.72],[1,1.78],[.9,1.78],[.6,1.66],[.16,1.62],[.13,1.95],[.2,2.05],[.42,2.2],[.44,2.25],[.36,2.25],[.09,2.18],[.07,2.4],[.12,2.48],[0,2.56]],36,.8),0,0,0,0,0,0,0xf5ead8);
   const v=(r,y)=>{const m=new THREE.Mesh(new THREE.CircleGeometry(r,48).rotateX(-Math.PI/2),mat.fontanna);m.position.y=y;m.receiveShadow=true;scena.add(m)};v(1.93,.58);v(.9,1.75);v(.37,2.235);przeszkoda(0,0,2.55);
-  slowo('la fuente','fontanna',0,1.2,0,2,2.95);slowo('el agua','woda',0,.6,1.45,.55,.8);
+  slowo('la fuente','fontanna',0,1.2,0,2,2.95);slowo('el agua','woda',0,.6,1.35,.42,.8);/* z której strony by nie patrzeć, taflę widać nad brzegiem po drugiej stronie */cele.at(-1).alt=[1,2,3,4,5].map(i=>V(sin6(i)*1.35,.6,cos6(i)*1.35).applyMatrix4(tu()));
   // ławki, latarnie, donice
   for(const [a,r] of [[.95,8.2],[-.95,8.2],[2.25,8.6],[-2.25,8.6]])w(macierz(Math.sin(a)*r,0,Math.cos(a)*r,a+Math.PI),()=>{for(let i=0;i<4;i++)daj('drewno',klocek(1.9,.045,.1),0,.46,-.17+i*.125,0,0,0,0xb98a5c);for(let i=0;i<3;i++)daj('drewno',klocek(1.9,.1,.04),0,.62+i*.14,-.27-i*.035,0,-.22,0,0xb98a5c);for(const q of [-.78,.78]){daj('zelazo',klocek(.05,.46,.05),q,.23,.2);daj('zelazo',klocek(.05,1,.05),q,.48,-.26,0,-.16);daj('zelazo',klocek(.05,.05,.5),q,.43,-.02);daj('zelazo',klocek(.045,.045,.46),q,.68,0)}for(const q of [-.6,0,.6])przeszkoda(q,0,.35);cze('lawka')});
   for(const a of [.52,-.24,1.75,-1.75])latarnia(Math.sin(a)*10.9,Math.cos(a)*10.9);latarnia(3.3,-24);latarnia(-3.3,-24);w(macierz(Math.sin(-.24)*10.9,0,Math.cos(.24)*10.9),()=>slowo('la farola','latarnia uliczna',0,2.4,0,.7,2.4));

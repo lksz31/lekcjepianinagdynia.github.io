@@ -134,13 +134,18 @@ const KTO={ // część ciała albo ubrania: [es, pl, bok, wysokość, przód, p
  krowa:[['el cencerro','dzwonek krowi',0,.55,.45,.06],['el cuerno','róg (zwierzęcia)',.1,.95,.5,.06],['la ubre','wymię',0,.38,-.28,.07],['la pezuña','kopyto',.12,.05,.2,.05]],owca:[['la lana','wełna',0,.6,-.05,.2],['la pezuña','kopyto',.1,.05,.2,.05]]};
 const TWARZ=[['el ojo','oko',.115,.72,.24,.04],['la nariz','nos',0,.67,.33,.035],['la oreja','ucho',.24,.86,0,.07],['la pata','łapa',.16,.05,.12,.08],['la barriga','brzuch',0,.33,.24,.12]];
 let pole0=null;
+/* środki wirów namalowanych na niebie (te same liczby co wiry() w malarstwo.js): azymut, wysokość, promień */
+const WIRY=(()=>{const f=x=>x-Math.floor(x),N=13,C=Math.PI*2/N,l=[];for(let i=0;i<N;i++)for(let j=0;j<3;j++){const a=i+517,b=j+40+517,q=[f(a*.1031),f(b*.1030),f(a*.0973),f(b*.1099)],d=q[0]*(q[3]+33.33)+q[1]*(q[2]+33.33)+q[2]*(q[0]+33.33)+q[3]*(q[1]+33.33),[x,y,z,w]=q.map(v=>v+d),r=[f((x+y)*z),f((x+z)*y),f((y+z)*w)];
+  l.push([-(i+.5+(r[0]-.5)*.6)*C,(j+.5+(r[1]-.5)*.6)*C,C*(.19+r[2]*r[2]*.34)])}return l.filter(q=>q[2]>.15&&q[1]>.12&&q[1]<1.2)})();
 export function biezace(kam,S,npc,poleXZ,wSrodku){const l=[],k=kam.position,h=S.h,noc=h>=21||h<6;
   for(const id in npc){const q=npc[id];if(!q.jest||Math.hypot(q.x-k.x,q.z-k.z)>9)continue;const s=Math.sin(q.k),c=Math.cos(q.k),rod=id.split('-')[0];for(const [es,pl,a,b,f,r] of [...(KTO[rod]||[]),...(q.pasie?[]:TWARZ)])l.push(PK(es,pl,q.x+(a*c+f*s)*q.h,q.y+b*q.h,q.z+(-a*s+f*c)*q.h,r*q.h,{zyje:1}))}
   if(wSrodku)return l;
   // niebo: stałe kierunki, więc znaki nie jadą razem z widokiem
   const nb=(es,pl,az,el,r,o)=>{_d.set(Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el)).multiplyScalar(700);l.push({es,pl,p:V().copy(k).add(_d),r,niebo:1,...o})};
-  for(let i=0;i<8;i++){const a=i*.785;nb(noc?'la noche':'el cielo',noc?'noc':'niebo',a,.62,60);if(noc)nb('la estrella','gwiazda',a+.35,.42,36);else nb('la nube','chmura',a+.35,.40,46);if(h>5&&h<8)nb('el amanecer','świt',a+.2,.2,40);if(h>18.5&&h<21)nb('el atardecer','zachód słońca',a+.2,.2,40)}
-  for(const [u,ile,es,pl] of [[ciala.slo.value,ciala.wid.value.x,'el sol','słońce'],[ciala.ksi.value,ciala.wid.value.y,'la luna','księżyc']])if(ile>.4&&u.y>.01)nb(es,pl,Math.atan2(u.x,u.z),Math.asin(u.y),32);l.push(PK('el horizonte','horyzont',k.x,MORZE+4,-900,40,{niebo:1}));
+  for(let i=0;i<8;i++)nb(noc?'la noche':'el cielo',noc?'noc':'niebo',i*.785,.62,60);
+  // jasne kłęby i gwiazdy są na malowanym niebie w środkach wirów, a świt i zachód tam, gdzie słońce
+  for(const [a,e,R] of WIRY)if(noc)nb('la estrella','gwiazda',a,e,R*400);else nb('la nube','chmura',a,e,R*400);const sl=ciala.slo.value,as=Math.atan2(sl.x,sl.z);if(h>5&&h<8)nb('el amanecer','świt',as,.10,40);if(h>18.5&&h<21)nb('el atardecer','zachód słońca',as,.10,40);
+  for(const [u,ile,es,pl] of [[ciala.slo.value,ciala.wid.value.x,'el sol','słońce'],[ciala.ksi.value,ciala.wid.value.y,'la luna','księżyc']])if(ile>.4&&u.y>.01)nb(es,pl,Math.atan2(u.x,u.z),Math.asin(u.y),32);l.push(PK('el horizonte','horyzont',k.x,MORZE+4,-900,40,{niebo:1,hor:1}));
   // ziemia: punkty na stałej kratce wokół
   const g=5.5,i0=Math.round(k.x/g),j0=Math.round(k.z/g);for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++){const a=i0+i,b=j0+j,x=(a+.35*Math.sin(a*12.9+b*7.1))*g,z=(b+.35*Math.sin(a*3.7+b*11.3))*g,y=ziemia(x,z),d=Math.hypot(x,z),o=odDrogi(x,z);
     if(d<PLAC)continue;const st=Math.hypot(ziemia(x+1,z)-ziemia(x-1,z),ziemia(x,z+1)-ziemia(x,z-1))/2;

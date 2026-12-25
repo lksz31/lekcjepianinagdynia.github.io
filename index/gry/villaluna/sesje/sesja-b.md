@@ -24,7 +24,9 @@ Zasady przekazywania zadań: `CLAUDE.md` na tej gałęzi, część „Dwie sesje
 | dwie tablice na słowa obok siebie | czeka |
 | ktoś naprawdę ściera słowa z tablic, gdy nikt nie patrzy | czeka |
 | kliknięte słowo na tablicy tłumaczy się w dymku przy nim | czeka |
-| zdjęcia: kropki tylko przy rzeczach, które widać | czeka |
+| zdjęcia: kropki tylko przy rzeczach, które widać | gotowe na tej gałęzi (`gra.js`: `widoczny`, `malarstwo.js`: `glebia().pkt`) |
+| stojące auto i motorower: światła zgaszone | gotowe na tej gałęzi |
+| próbka: domy nie falują, faktura trzyma się ścian | w toku; do gry dopiero po zgodzie |
 | dom cioci: wieszanie własnych zdjęć | czeka |
 | dzwonnica (la campana): wejście do środka, tam gdzie mieszka Zorro | czeka |
 | mieszkańcy robią zakupy i gotują | czeka |
@@ -42,6 +44,12 @@ Zasady przekazywania zadań: `CLAUDE.md` na tej gałęzi, część „Dwie sesje
 | plecak na postaci, narzędzie przypięte do plecaka albo w łapach | czeka |
 | lornetka i latarka do kupienia | czeka |
 | kurnik bardziej drewniany i klatkowy, do tego czyjś gołębnik | czeka |
+| gołębie z listami, na noc owoce ze straganu do skrzyń, daszek straganu | czeka |
+| pranie zdejmowane ze sznurów, składane i noszone | czeka |
+| mieszkańcy grają ze sobą w układanie słów, czasem jeżdżą z wózkiem | czeka |
+| wóz zawsze czeka przy molo, więcej wozów, własny wóz za surowce | czeka |
+| latarnia na skalnym ostańcu przy skarpie, chwiejny, wpół zniszczony mostek | czeka |
+| głazy narzutowe w dolinie rzeki | czeka |
 | na sam koniec: niezależny przegląd całości i poprawki | czeka |
 
 ## Do przejęcia przez sesję A

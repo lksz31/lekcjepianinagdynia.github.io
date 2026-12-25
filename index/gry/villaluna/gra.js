@@ -384,23 +384,36 @@ const _v=V();function zasloniety(p,c){if(zapasy.wPiwnicy())return false;const k=
 /* Co widać na zdjęciu. Kropkę dostaje tylko rzecz, której powierzchnię widać w tej klatce i która jest na odbitce dość duża,
    żeby ją rozpoznać. Kropka leży na widocznym kawałku rzeczy. W tłoku zostaje ta wyraźniejsza, a obrączka znaczy: podejdź bliżej. */
 const ODBITKA=[880,634],BAZA=Math.tan(35*Math.PI/180),powiekszenie=()=>BAZA/Math.tan(kam.fov*Math.PI/360)*(innerWidth<innerHeight?1.3:1);
-const PROBY=[[0,0]];for(let i=0;i<6;i++)PROBY.push([Math.cos(i*1.047)*.36,Math.sin(i*1.047)*.36]);for(let i=0;i<8;i++)PROBY.push([Math.cos(i*.785+.4)*.72,Math.sin(i*.785+.4)*.72]);
-/* punkt ekranu (0–1), w którym widać rzecz, albo null */
-function widoczny(c,G,x,y,o,skY){
-  const z=_v.copy(c.p).sub(G.oko).dot(G.przod),R=Math.min(.3,c.r/o*skY),tol=c.gl||c.r*1.05+.10+z*.012;let n=0,naj=null,nd=9;
-  for(const [a,b] of PROBY){const u=(x+1)/2+a*R/kam.aspect,v=(y+1)/2+b*R,d=G.d(u,v);if(d<0)continue;if(c.niebo?d>200:c.duzy?d>z*.72-c.r:Math.abs(d-z)<tol){n++;const q=Math.hypot(a,b);if(q<nd){nd=q;naj=[u,v]}}}
-  return n>=(c.cienkie?2:5)?naj:null}
+/* próby na kole: gęsto, żeby trafić też w linę albo gałązkę */
+const PROBY=[[0,0]];for(let q=1;q<=4;q++)for(let i=0;i<q*6;i++){const a=i/(q*6)*6.2832+q*.5;PROBY.push([Math.cos(a)*q*.2,Math.sin(a)*q*.2])}
+const _q=V(),NIEBO=254.6;
+/* Punkt ekranu (0–1), w którym widać rzecz, albo null. Z głębi obrazu wiadomo, jaki punkt świata jest w każdej próbie: liczy się tylko to,
+   co leży na rzeczy, a nie na ziemi pod nią ani na czymś za nią. Gdy większość prób zatrzymuje się na czymś bliższym, rzecz jest zasłonięta. */
+function widoczny(c,G,x,y,o,skY,wn){
+  const z=_v.copy(c.p).sub(G.oko).dot(G.przod),R=Math.min(.3,c.r/o*skY),rr=c.duzy?c.r*1.8+.4:c.r*1.15+(c.zyje?.05:.03),nad=!wn&&!c.duzy&&c.p.y-(c.zi??=c.zyje?undefined:W.ziemia(c.p.x,c.p.z))>Math.max(.10,c.r*.5);
+  let n=0,przed=0,ile=0,naj=null,nd=9;
+  for(const [a,b] of PROBY){const u=(x+1)/2+a*R/kam.aspect,v=(y+1)/2+b*R,d=G.pkt(u,v,_q);if(d<0)continue;ile++;const w=Math.hypot(a,b);let q;
+    if(c.niebo){if(d<(c.hor?200:NIEBO)){przed++;continue}q=w}
+    else if(c.duch){if(d<z-.2){przed++;continue}q=w}
+    else if(z>250){if(d<200){przed++;continue}if(d>NIEBO)continue;q=w}
+    else{q=_q.distanceTo(c.p);if(q>rr){if(d<z-c.r*.5)przed++;continue}if(nad&&_q.y-W.ziemia(_q.x,_q.z)<.06)continue;q=q/rr+w*.5}
+    n++;if(q<nd){nd=q;naj=[u,v]}}
+  return naj&&przed<=ile*(c.hor?.1:.55)&&n>=(c.cienkie?2:3)?naj:null}
+/* każda rzecz przechodzi najpierw przez najtańsze sprawdzenia: miejsce, odległość, kierunek; dopiero reszta jest porównywana z obrazem */
 function wKadrze(G){
-  const wn=wewn(),k=G?G.oko:kam.position,po=powiekszenie(),l=[],poz=[],byly=new Set(),sk=Math.min(innerWidth/ODBITKA[0],innerHeight/ODBITKA[1]),skY=.5/Math.tan(kam.fov*Math.PI/360),odst=innerWidth<innerHeight?58:40;
-  for(const c of [...X.cele.filter(c=>!c.gdy||c.gdy()),...biezace(kam,S,npc,srPola,wn),...[robaczki,kury].flatMap(q=>q.kadr((es,pl,x,y,z,r,o)=>({es,pl,p:V(x,y,z),r,...o}))),...Dz.cele(S,ja),...drwa.cele(),...studnia.cele(),...czasowniki({kam,npc,osoby,LUDZIE,imie,h:S.h,jask:ja.jask,pole:polaRosna()}),...ksiazki.cele(PK_,wn),...slowaWiatru()]){if(c.wn?c.wn!==wn:wn&&!c.duzy&&!c.zyje&&!c.niebo)continue;const o=c.p.distanceTo(k);if(!c.duzy&&!c.niebo&&o>(c.dal||90))continue;
-    const roz=c.r/o*po;if(roz<(c.drobne?.040:.026)||c.drobne&&po<1.5||roz>1.9&&!c.duzy&&!c.niebo)continue;
+  const wn=wewn(),k=G?G.oko:kam.position,po=powiekszenie(),l=[],poz=[],byly=new Set(),sk=Math.min(innerWidth/ODBITKA[0],innerHeight/ODBITKA[1]),skY=.5/Math.tan(kam.fov*Math.PI/360),odst=innerWidth<innerHeight?58:40,fw=G?G.przod:kam.getWorldDirection(_fw);
+  const rzecz=c=>{if(c.wn?c.wn!==wn:wn&&!c.duzy&&!c.zyje&&!c.niebo)return;const p0=c.p,dx=p0.x-k.x,dy=p0.y-k.y,dz=p0.z-k.z,prz=dx*fw.x+dy*fw.y+dz*fw.z;if(prz<-c.r)return;const o=Math.sqrt(dx*dx+dy*dy+dz*dz);if(!c.duzy&&!c.niebo&&o>(c.dal||90))return;
+    const roz=c.r/o*po;if(roz<(c.drobne?.040:.026)||c.drobne&&po<1.5||roz>1.9&&!c.duzy&&!c.niebo||c.gdy&&!c.gdy())return;
     // czynność ma zapasowe miejsca na postaci, gdy łapy z rzeczą akurat coś zasłania
-    let px,py,jest=0;for(const p of c.alt?[c.p,...c.alt]:[c.p]){_v.copy(p);G?_v.applyMatrix4(G.mac):_v.project(kam);if(_v.z>1||Math.abs(_v.y)>1.2||Math.abs(_v.x)>1.2)continue;px=_v.x;py=_v.y;
-     if(G){const q=widoczny(p===c.p?c:{...c,p},G,px,py,o,skY);if(!q)continue;px=q[0]*2-1;py=q[1]*2-1}else if(!c.duzy&&!c.niebo&&zasloniety(p,c))continue;jest=1;break}if(!jest)continue;
-    const x=px*innerWidth/2/sk,y=-py*innerHeight/2/sk;if(Math.abs(x)>418||Math.abs(y)>296)continue;
-    l.push({c,x:px,y:py,u:x/880+.5,v:y/634+.5,X:x,Y:y,roz,zna:zna(c.es),tlok:0,w:Math.min(roz,.16)+.10*(1-Math.hypot(x/400,y/285))+(c.drobne?.12:0)+(c.czyn?.24:0)-(c.niebo||c.duzy?.06:0)})}
+    let px,py,jest=0;for(const p of c.alt?[p0,...c.alt]:[p0]){_v.copy(p);G?_v.applyMatrix4(G.mac):_v.project(kam);if(_v.z>1||Math.abs(_v.y)>1.2||Math.abs(_v.x)>1.2)continue;px=_v.x;py=_v.y;
+     if(G){const q=widoczny(p===p0?c:{...c,p},G,px,py,o,skY,wn);if(!q)continue;px=q[0]*2-1;py=q[1]*2-1}else if(!c.duzy&&!c.niebo&&zasloniety(p,c))continue;jest=1;break}if(!jest)return;
+    const x=px*innerWidth/2/sk,y=-py*innerHeight/2/sk;if(Math.abs(x)>418||Math.abs(y)>296)return;
+    l.push({c,x:px,y:py,u:x/880+.5,v:y/634+.5,X:x,Y:y,roz,zna:zna(c.es),tlok:0,w:Math.min(roz,.16)+.10*(1-Math.hypot(x/400,y/285))+(c.drobne?.12:0)+(c.czyn?.24:0)-(c.niebo||c.duzy?.06:0)})};
+  for(const q of [X.cele,biezace(kam,S,npc,srPola,wn),...[robaczki,kury].map(q=>q.kadr((es,pl,x,y,z,r,o)=>({es,pl,p:V(x,y,z),r,...o}))),Dz.cele(S,ja),drwa.cele(),studnia.cele(),czasowniki({kam,npc,osoby,LUDZIE,imie,h:S.h,jask:ja.jask,pole:polaRosna()}),ksiazki.cele(PK_,wn),slowaWiatru()])for(const c of q)rzecz(c);
   l.sort((a,b)=>a.zna-b.zna||b.w-a.w);for(const q of l){if(byly.has(q.c.es))continue;const p=poz.find(p=>Math.hypot(p.X-q.X,p.Y-q.Y)<odst);if(p){if(!q.zna)p.tlok++;continue}byly.add(q.c.es);poz.push(q);if(poz.length>=60)break}
   for(const p of poz)p.tlok=p.tlok&&l.some(q=>!q.zna&&!byly.has(q.c.es)&&Math.hypot(p.X-q.X,p.Y-q.Y)<odst)?1:0;return poz}
+/* kropki w celowniku: te same znaczniki przesuwają się, zamiast powstawać od nowa */
+const _fw=V();function kropki(l){const k=$('kropki');while(k.children.length<l.length)k.append(el('b'));[...k.children].forEach((b,i)=>{const q=l[i];b.hidden=!q;if(!q)return;b.className=(q.zna?'zna':'')+(q.tlok?' tlok':'');b.style.left=(q.x*.5+.5)*100+'%';b.style.top=(.5-q.y*.5)*100+'%'})}
 function aparat(wl){if(wl)wieza.odloz();if(wl&&(ja.lezy||ja.drab||!P.narz.includes('camara')||ja.jask))return;ja.ap=wl;ja.zoom=0;ja.idzie=ja.praca=null;$('celownik').hidden=$('wizjer').hidden=!wl;if(wl){DZ.wez();wybierz('camara',true)}else if(ja.narz==='camara')wybierz('mano',true);rozmiar()}
 /* kto z mieszkańców zmieścił się w kadrze */
 const osobyWKadrze=()=>Object.keys(LUDZIE).filter(id=>{const q=npc[id];if(!q||!q.jest)return false;_v.set(q.x,q.y+q.h*.7,q.z);if(_v.distanceTo(kam.position)>24||zasloniety(_v.clone(),{r:.6}))return false;_v.project(kam);return _v.z<1&&Math.abs(_v.x)<.92&&Math.abs(_v.y)<.92});
@@ -409,7 +422,7 @@ const zdZdj=z=>{const p=esT(z[0]);p.classList.add('czyn');return p},PK_=(es,pl,x
 function zdjecie(){
   /* sama klatka zdjęcia powstaje w większej rozdzielczości i drobniejszym pędzlem niż obraz w grze, więc jest ostrzejsza */
   const R0=rozd,D0=malarz.U.uDrobne.value,kadrW=Math.min(innerWidth,innerHeight/.72),duzo=Math.sqrt((dotyk?2.6e6:4.4e6)/(innerWidth*innerHeight));rozd=Math.max(R0,Math.min(1500/kadrW,duzo));if(rozd!==R0)rozmiar();malarz.pedzel=Math.max(.55,malarz.pedzel*.76);malarz.U.uOstrz.value=1.5;malarz.U.uDrobne.value=1;malarz.U.uPole.value=.58;
-  rece.gr.visible=false;scenaKart.visible=false;malarz.U.uPole.value=.5;rysuj(0);scenaKart.visible=true;const l=wKadrze(glebia(sklad));questy.foto(es=>l.some(q=>q.c.es===es),osobyWKadrze());const c=el('canvas'),W0=Math.round(kl(Math.min(X.plotno.width,X.plotno.height/.72),880,1400)),Hh=Math.round(W0*.72),r=c.getContext('2d'),pw=X.plotno.width,ph=X.plotno.height,sk=Math.min(pw/W0,ph/Hh),sw=W0*sk,sh=Hh*sk;c.width=W0;c.height=Hh;r.drawImage(X.plotno,(pw-sw)/2,(ph-sh)/2,sw,sh,0,0,W0,Hh);
+  rece.gr.visible=false;scenaKart.visible=false;malarz.U.uPole.value=.5;rysuj(0);scenaKart.visible=true;const l=window.VILLA.__kadr=wKadrze(glebia(sklad));questy.foto(es=>l.some(q=>q.c.es===es),osobyWKadrze());const c=el('canvas'),W0=Math.round(kl(Math.min(X.plotno.width,X.plotno.height/.72),880,1400)),Hh=Math.round(W0*.72),r=c.getContext('2d'),pw=X.plotno.width,ph=X.plotno.height,sk=Math.min(pw/W0,ph/Hh),sw=W0*sk,sh=Hh*sk;c.width=W0;c.height=Hh;r.drawImage(X.plotno,(pw-sw)/2,(ph-sh)/2,sw,sh,0,0,W0,Hh);
   malarz.U.uOstrz.value=1;malarz.U.uDrobne.value=D0;malarz.U.uPole.value=.78;rozd=R0;rozmiar();
   const zlec=zdania.zdjecie(l,c);
   DZ.migawka();$('blysk').classList.remove('jest');void $('blysk').offsetWidth;$('blysk').classList.add('jest');aparat(false);klaw.clear();
@@ -880,7 +893,7 @@ function tykniecie(t,dt){
   if(ja.narz!=='mano'&&!ja.ap&&!ja.jask&&!ja.praca&&!(wedka&&wedka.jest)&&czas.value>(ja.odloz||0))wybierz('mano',true);
   if(P.intro===1&&!ja.ap&&!otwarte()&&czas.value>podpAp){podpAp=czas.value+24;kartka(`${WEZ()} y elige la cámara. Mira la mesa y haz una foto.`,null,12000,1)}
   if(t-oferOd>90){oferOd=t;odswiezMetke()}
-  if(ja.ap&&t-kropOd>300&&!glebOd){kropOd=t;glebOd=1;glebia(sklad,true).then(G=>{glebOd=0;if(ja.ap&&G)$('kropki').replaceChildren(...wKadrze(G).map(q=>{const b=el('b',(q.zna?'zna':'')+(q.tlok?' tlok':''));b.style.left=(q.x*.5+.5)*100+'%';b.style.top=(.5-q.y*.5)*100+'%';return b}))})}
+  if(ja.ap&&t-kropOd>300&&!glebOd){kropOd=t;glebOd=1;glebia(sklad,true).then(G=>{glebOd=0;if(ja.ap&&G)kropki(wKadrze(G))})}
   if(ja.ap)$('zblizenie').textContent=(1+ja.zoom*2.4).toFixed(1).replace('.',',')+'×'
   if(Siec.rola()&&t-pozOd>110){pozOd=t;ja.stol&&litery.przyStole()?Siec.wyslij({t:'poz',x:+ja.stolP.x.toFixed(2),z:+ja.stolP.z.toFixed(2),y:+ja.stolP.y.toFixed(2),k:+ja.stolP.k.toFixed(2),j:0,ap:0,s:1}):Siec.wyslij({t:'poz',x:+ja.x.toFixed(2),z:+ja.z.toFixed(2),y:+(ja.siedzi?ja.y+.28:ja.y+(ja.sk||0)).toFixed(2),k:+ja.k.toFixed(2),j:ja.jask?1:0,ap:ja.ap?1:0,...wozy.paczka(),...drabiny.pole(),...(ja.lezy&&!ja.lezy.wst?{l:ja.lezy.l}:{})})}
 }
