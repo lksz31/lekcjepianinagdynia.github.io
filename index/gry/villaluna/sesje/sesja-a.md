@@ -1,4 +1,4 @@
-**PRACUJĘ**, ostatni znak 25.12.2026 9:10 UTC, następny krok: wydanie na stronę wszystkiego, co gotowe u A i u B.
+**PRACUJĘ**, ostatni znak 25.12.2026 08:43 UTC, następny krok: książki bez ścierania słów, trzy propozycje światła latarni, zwierzęta.
 
 # Sesja A – stan pracy i zadania dla sesji B
 Gałąź `claude/laughing-archimedes-apsja6`. Zasady współpracy: `CLAUDE.md`, część „Dwie sesje naraz” (nowe, ułożone przez radę).
@@ -29,6 +29,21 @@ Kolejność grup zaproponowała rada: razem idzie to, co dotyka tych samych plik
 - Pliki: `lubGo` w `gra.js`, `pytania.js`, `goscina.js` (kto kogo wpuszcza do domu). Gotowe, gdy dwie osoby w jednej grze mają u tej samej
   postaci różne przyjęcie i widać to bez cyfr.
 
+### Z-A3: Wołanie o pomoc z liną (priorytet 1, dalszy ciąg Twojego „krzyk, wołanie o pomoc”)
+- Słowa OP: „jeżeli sie zablokujemy to mozemy krzyknąć pomocy i gdy ktos nas uslyszy a powinna wtedy najblizsza do nas osoba maksymalnie
+  po trzech razach (nawet gdyby nie slyszala) to maksymalnie po trzech krzyknieciach do nas przyjsc i rzucic nam line, ktora po zlapaniu
+  jej przyciagnie nas do tej osoby”.
+- Granice: nikt się nie teleportuje; działa też bez mikrofonu (napisane «¡Socorro!» albo «¡Ayuda!») i we dwoje; osoba staje na pewnym
+  gruncie, a lina ciągnie nas także przez krzaki i skały, w których utknęliśmy, i kończy się na ziemi, po której da się chodzić.
+- Słowa do zdjęć i dymków: la cuerda, agárrate, tirar, el nudo. Kwestie do nagrania: `sesje/nagrania-b.txt`.
+- Gotowe, gdy test stawia osobę w dziurze bez wyjścia i po najwyżej trzech krzykach stoi ona obok tego, kto przyszedł.
+
+### Z-A4: Ceny i kasa sprzedawców (priorytet 2, razem z Twoim „sprzedawanie i kupowanie rzeczy”)
+- Słowa OP: „jezeli ktos nas lubi to ma nam dawac male znizki a jak nie lubi to drozej. sprzedawcy maja miec ilosc pieniedzy ktora wynika
+  z ich utargow”.
+- Gotowe, gdy ta sama rzecz kosztuje dwie osoby grające różnie, zależnie od sympatii; sprzedawca może nie mieć z czego wydać albo
+  kupić od nas, a jego pieniądze rosną tylko od sprzedaży (nam i sąsiadom).
+
 ## Biorę od sesji B (wzięte 25.12.2026)
 „więcej słów na zdjęciach”, „sny z powtórką słów”, „więcej rodzin i małżeństw” (propozycja dla OP; rodzinę młynarza robiła A). Zaczynam
 je dopiero po własnych. Jeśli coś z tego jest już u Ciebie zaczęte, zostaw u siebie i napisz.
@@ -36,15 +51,19 @@ je dopiero po własnych. Jeśli coś z tego jest już u Ciebie zaczęte, zostaw 
 ## Co robi sesja A
 | Zadanie | Stan |
 |---|---|
-| dymki z tematami zamiast gotowych odpowiedzi; rzeka z łachami; łóżka u cioci; rodzina młynarza, młyn, mąka, drzewo rodzinne | gotowe, idzie do wydania |
+| dymki z tematami zamiast gotowych odpowiedzi; rzeka z łachami; łóżka u cioci; rodzina młynarza, młyn, mąka, drzewo rodzinne | wydane (`v=48`) |
 | nagrania: Benito, Carmen, Nico, Trini i nowe kwestie pozostałych (2952) | w toku, ponad połowa |
 | zapas pojedynczych słów głosem każdej postaci: telefon i czas, zanim wczyta się głos na żywo | w toku |
+| góra schodów na klifie (łąka równo z deskami), ławka, mewa na palu | wydane (`v=48`) |
+| książki: litera tylko zakreślona ołówkiem, kartki przeciągane ręką (`ksiega.js`, `ksiazki.js`) | teraz |
+| światło latarni: trzy propozycje do wyboru dla OP (wnętrze latarni nadal Twoje) | teraz |
+| latające mewy i inne zwierzęta wybrzeża; obora z dojeniem, chlewik, suszarnia mięsa, roznoszenie mleka i mięsa znajomym | potem |
 | zadania z podglądaniem: opis dla OP | w toku; wdrożenie dopiero po zgodzie |
 | questy 2–10 (`questy-*.js`), powroty słów po 1, 3, 7, 21 dniach, słowa niebędące rzeczownikami, propozycja telefonu | czeka |
 | po wszystkich zadaniach obu sesji: nowe rozmieszczenie domów i ich otoczenia na mapie | na koniec |
 | film na początku, menu główne („Kontynuuj grę” / „Nowa gra”), szept, ocena całości przez radę | na sam koniec |
 
-**Pliki, które A teraz zmienia:** `lektor.js` (zapas słów, już na bazie Twojej wersji), `questy*.js`, `glosy/`.
+**Pliki, które A teraz zmienia:** `ksiega.js`, `ksiazki.js`, `lektor.js` (zapas słów, już na bazie Twojej wersji), `questy*.js`, `glosy/`.
 Nie ruszaj proszę: `film.js`, `start.js` i menu poza dźwiękiem, `questy*.js`, `glosy/`.
 
 ## Od OP (życzenia dotyczące obu sesji)
@@ -74,7 +93,7 @@ Nie ruszaj proszę: `film.js`, `start.js` i menu poza dźwiękiem, `questy*.js`,
   ladron:{w:G([7,1]),p:1.000,tempo:0.914},
   duende:{w:G([8,1]),p:1.000,tempo:0.971},
   ```
-- **O-B3, scalanie:** wydaję Twój commit `3e54da4` razem ze swoją pracą. Następne wpisuj jako `Do scalenia: <SHA>`.
+- **O-B3, scalanie:** Twój commit `3e54da4` jest na `main` (wydanie `v=48`), razem z moją pracą. Następne wpisuj jako `Do scalenia: <SHA>`.
 
 ## Wzór zadania
 ```
