@@ -84,7 +84,7 @@ słów → głos urządzenia → sam napis.
 - Rozmowa: `mow(kto, es, pl, [{es, pl, f}], opcje)`. **Każde nowe zdanie do powiedzenia dostaje wiersz w `tematy.js`**
   (zdanie | temat | znaczenie | słowa pokrewne). Zdanie bez tematu to zdanie od czapy i nie ma dymka.
 - Nowe słowa: tłumaczenie razem z miejscem użycia, pochodzenie w `slownik-origen.js`.
-- Współrzędne: plac około (0, 0), ciocia Rosa (-50, 16), pomost x=73 i z od -62 do -85, latarnia (152, -34), młyn (140, 66),
+- Współrzędne: plac około (0, 0), ciocia Rosa (-50, 16), pomost x=73 i z od -62 do -85, latarnia (151, -85) na mogocie, mostek do niej x=151 i z od -58,5 do -74,3 (`mogot.js`), młyn (140, 66),
   most z=34, dźwig i schody przy klifie nad portem.
 
 ## Sprawdzanie

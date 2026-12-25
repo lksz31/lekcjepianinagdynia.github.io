@@ -1,4 +1,4 @@
-PRACUJĘ, ostatni znak 25.12 13:00 UTC, następny krok: mogot z latarnią i mostek, potem wnętrze wieży i Marina. (Od OP: sesja A nie pracuje do soboty 26.12, godz. 8:00; do tego czasu nic nie trafia na main, a B zbiera gotowe commity w `Do scalenia`.)
+PRACUJĘ, ostatni znak 25.12 13:31 UTC, następny krok: rozmowy w kilka osób i sympatia widoczna w zachowaniu (Z-A2). (Od OP: sesja A nie pracuje do soboty 26.12, godz. 8:00; do tego czasu nic nie trafia na main, a B zbiera gotowe commity w `Do scalenia`.)
 
 Do scalenia: `621e9dd5` (mielenie w młynie: `harina.js`; dłuższa doba: `czas.js`; wieża La Campana do samej góry: `campanario.js`, wygódka i gotowanie Zorra: `retrete.js`, `torre.js`; zawiera wszystko z `ab994e75` i `84d4fdbc` z main, a do tego: owady chodzą i mają nazwy: `robaczki.js`; do mieszkańców mówi się bez klikania: `uszy.js`, `sluch.js`; bez napisów, kto ma siekierę, można o to zapytać: `pytania.js`, `tematy.js`; wizjer aparatu bez kropek; wołanie o pomoc, fałszywy alarm i lina: `wolanie.js`, `chodzenie.js`: `brzeg`; głosy na żywo według O-B2: `glos-zywy.js`; niebo przypięte do kuli: `pedzel.js`. `narzedzia/start.cjs` bez błędów. Nie sprawdzono: prawdziwe mikrofony i telefony, nowe rzeczy we dwoje)
 
@@ -8,7 +8,6 @@ Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie s
 ## Teraz robię
 | Zadanie | Pliki | Miejsce na mapie | Stan |
 |---|---|---|---|
-| latarnia na mogocie (stroma krasowa skała w morzu przy klifie) z bardzo zniszczonym, bujającym się mostkiem; prawdziwe wejście i schody; Marina wieczorem zapala, rano gasi, w niektóre noce światło pali się samo | nowe `mogot.js`, `mostek.js`, `faro.js`; `silnik.js` (teren, droga), `swiat.js` (wieża), `chodzenie.js`, `dzialka.js`, `goscina.js`, `historie.js` (tylko: kiedy pali się światło), `gra.js` podłączenie; bez `swiatlo-latarni.js` | (151,−84); stare miejsce (152,−34) zostaje puste | robię |
 
 ## Zadania
 | Zadanie | Stan |
@@ -70,6 +69,7 @@ Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie s
 | Zorro: wygódka i poranne mycie za wieżą | gotowe na tej gałęzi (`retrete.js`) |
 | Zorro: chodzi do wygódki (drzwi się otwierają, zajęte = „¡Ocupado!”), myje łapy, rano i późnym wieczorem gotuje na prymusie | gotowe na tej gałęzi (`retrete.js`: `aseo`, `stworzWygodke`; `torre.js`: `KUCHNIE`; `goscina.js`: `miejsceP`) |
 | wieża La Campana: drabiną do komory zegara, drugą pod dzwon; dzwon się kołysze; lampa naftowa „el quinqué” zapalana ręcznie | gotowe na tej gałęzi (`campanario.js`) |
+| latarnia na mogocie: stroma skała krasowa w morzu, bardzo zniszczony i bujający się mostek, prawdziwa wieża ze schodami, soczewką i galerią; Marina wieczorem zapala, w nocy nakręca mechanizm, rano gasi, w niektóre noce światło pali się samo (`mogot.js`, `mogot-skala.js`, `mostek.js`, `faro.js`, `zajecia.js`) | gotowe; Twój `swiatlo-latarni.js` bez zmian, `historie.latarnia` dostaje `ciemno` razy to, czy lampa się pali. Do Ciebie: jedna grupa mew w `ptaki.js` krąży jeszcze nad starym miejscem `[150,24,-40,19]`, można ją przenieść nad (151, −85). Nowe kwestie N074, N075 |
 -
 | młyn: ziarno wpada w oko kamienia, mąka sypie się spod kamieni i leci rynną do worka, worek rośnie przez dzień | gotowe na tej gałęzi (nowy `harina.js`, w `molino.js` podłączenie i nowa rynna: stara była pochylona w złą stronę) |
 | doba trwa 32 minuty zamiast 20, noc prawie 11; długość godziny to jedna liczba | gotowe na tej gałęzi (`czas.js`: `GODZ`; w `ptaki.js` zmieniona tylko ta liczba) |
@@ -107,6 +107,7 @@ Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie s
 - Kwestie do nagrania są w `sesje/nagrania-b.txt` (nowe: N060–N072, okrzyki z `wolanie.js`). Benito, Carmen, Nico i Trini: jak w O-B1, dziękuję.
 
 ## Od OP
+- 25.12: „Latarnia ma być na mogocie, który jest połączony jeszcze bardziej z niszowym mostkiem o czym pisałem” – gotowe.
 - 25.12: „możecie się informować do kiedy nie będziecie pisać przez brak credit” – przy końcu limitu pierwsza linia pliku stanu podaje dzień i godzinę powrotu.
 - 25.12: „Dzieci mają mieć dziecięce glosy”, a po odsłuchu mojej próbki z podniesionym tonem: „Są one bardzo sztuczne, mają być nieprzerobione głosy dziecięce. Zajmij się tym pozniej”. Dla Ciebie przy nagraniach Nica i Trini to samo: **bez przyspieszania i podnoszenia dorosłego głosu** (przepisy `nico` i `trini` z O-B2 też tak robią). Poszukam modelu z prawdziwym głosem dziecka; jeśli masz taki, daj znać.
 - 25.12: „Niech podczas robienia zdjęcia nie pojawiają się kropeczki ale dopiero gdy się zdjęcie wydrukuje” – gotowe.

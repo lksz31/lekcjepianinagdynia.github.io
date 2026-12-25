@@ -3,6 +3,7 @@
    W dzień pomaga Marina, która mieszka przy molo: na dzwonek przychodzi i pcha za pięć monet (S.wind: dokąd ma dojechać platforma). */
 import {winda,OS,katKolowrotu,tykWindy,poprawWinde,naPlatformie,zadzwon} from './port.js';
 import {DZW} from './klif.js';
+import {strazMariny} from './faro.js';
 const {sin,cos,asin,atan2,hypot,PI,abs,max,min,sign}=Math,PRZED=.50,CENA=5,OD=5,DO=20.6;
 /* gdzie stoi ktoś, kto pcha drążek b ze strony s: za drążkiem, twarzą w kierunku marszu */
 export const przyDrazku=(b,s,p=winda.p)=>{const f=katKolowrotu(p)+b*PI/2-s*asin(PRZED/OS.r);return{x:OS.x+sin(f)*OS.r,z:OS.z+cos(f)*OS.r,k:f+s*(PI/2+.10),f}};
@@ -17,7 +18,7 @@ export const KRECI={
  razem:[['¡Eso! Entre dos se va más rápido.','O to chodzi! We dwoje idzie szybciej.']]};
 const jedno=l=>l[Math.random()*l.length|0];
 export function stworzKorbe({ja,P,S,nr,npc,gosc,zrob,rozglos,powiedz,poznaj,kartka,rzuca,DZ,zapisz,gram,wyslij,blokada,wMorzu=()=>false}){
-  let mam=null,wyslane='',klik0=0,ruszal=0,ost=0;const godz=()=>S().h,czuwa=()=>godz()>=OD&&godz()<DO&&!wMorzu();
+  let mam=null,wyslane='',klik0=0,ruszal=0,ost=0;const godz=()=>S().h,wLatarni=()=>!!strazMariny(S().h,S().dz),czuwa=()=>godz()>=OD&&godz()<DO&&!wMorzu()&&!wLatarni();
   const pchaja=()=>S().kor||(S().kor={}),wolny=b=>!Object.values(pchaja()).some(q=>q.b===b);
   const kierunek=()=>mam?mam.dk:0;
   /* suma sił: własny ruch liczy się od razu, cudzy ze wspólnego stanu */
@@ -41,7 +42,7 @@ export function stworzKorbe({ja,P,S,nr,npc,gosc,zrob,rozglos,powiedz,poznaj,kart
   function dlonie(q,w){const C=q.b.chw;if(!C||!q.przyDr)return;const h=q.s,y=(2.42-q.y)/h,z=PRZED/h-.02;for(const i of [0,1]){C[i].p.set((i?-1:1)*.155,y,z);C[i].w=1}q.b.m.rotation.x=.11}
   function zadzwonPo(q){
     poznaj('el cencerro','dzwonek pasterski (jak u krów)',null,true);zadzwon(q);DZ.cencerro();const F=npc.mar;if(!F)return;
-    if(!czuwa())return setTimeout(()=>kartka(wMorzu()?'Marina está en el mar. Puedes empujar la barra o usar la escalera.':'Marina duerme a estas horas. Puedes empujar la barra o usar la escalera.'),900);
+    if(!czuwa())return setTimeout(()=>kartka(wMorzu()?'Marina está en el mar. Puedes empujar la barra o usar la escalera.':wLatarni()?'Marina está en el faro. Puedes empujar la barra o usar la escalera.':'Marina duerme a estas horas. Puedes empujar la barra o usar la escalera.'),900);
     if(S().wind)return setTimeout(()=>rzuca('mar','Ya voy, ya voy.','Idę już, idę.'),500);
     const c=winda.p>.5?0:1;if(P.winda1&&P.monety<CENA)return setTimeout(()=>rzuca('mar',...KRECI.pobre[0]),600);
     const l=P.winda1?jedno(abs(F.y-1.45)>4||hypot(F.x-OS.x,F.z-OS.z)>25?KRECI.sube:KRECI.jedzie):KRECI.gratis[0];if(P.winda1){P.monety-=CENA;setTimeout(()=>{DZ.moneta();kartka(`−${CENA} monedas`)},500)}P.winda1=(P.winda1||0)+1;zapisz();setTimeout(()=>rzuca('mar',...l),900);zrob('ayuda',{c})}

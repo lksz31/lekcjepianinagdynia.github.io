@@ -71,3 +71,5 @@ N070|kram|¡Que ya voy, que ya voy!|wolanie.js
 N071|benito|¡Voy! ¡Sigue gritando, que te oigo!|wolanie.js
 N072|carmen|¡Ya voy! ¡No te me pongas a llorar!|wolanie.js
 N073|ladron|¡Ocupado!|retrete.js
+N074|mar|Nadie. Yo subo por la tarde y enciendo la lámpara. Pero algunas noches se enciende sola.|dane.js
+N075|mar|De día pesco y de noche cuido el faro.|pytania.js

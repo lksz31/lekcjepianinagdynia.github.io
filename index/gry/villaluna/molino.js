@@ -23,6 +23,7 @@ function mury(){const ka=[],hs=new Set([0,.75,3,5.6,HW]);for(let i=0;i<=72;i++)k
   daj('tynk',siatkaQ(zew),0,0,0,0,0,0,0xffffff);daj('tynk',siatkaQ(wew),0,0,0,0,0,0,0xf4ecdc)}
 /* klin schodów: od promienia a do b, od kąta c do d, od y0 do y1 */
 const klin=(a,b,c,d,y0,y1)=>{const P=(q,k,y)=>bieg0(q,k,y),u=(x,y)=>[[0,y0*K],[x*K,y0*K],[x*K,y1*K],[0,y1*K]],n=c,m=(c+d)/2;return[[P(a,d,y0),P(a,c,y0),P(a,c,y1),P(a,d,y1),[-sin(m),0,-cos(m)],u(a*(d-c))],[P(a,c,y0),P(b,c,y0),P(b,c,y1),P(a,c,y1),[-cos(n),0,sin(n)],u(b-a)],[P(b,d,y0),P(a,d,y0),P(a,d,y1),P(b,d,y1),[cos(d),0,-sin(d)],u(b-a)]]};
+export {siatkaQ,klin,bieg0,bieg};/* z tych samych klocków jest latarnia: faro.js */
 const wOtw=a=>{const q=((a%(2*PI))+2*PI)%(2*PI);return q>OT&&q<SCH1};
 export const CZ={};let ruch=null,m0=null,mI=null;
 const sw=(a,y,b)=>V(a,y,b).applyMatrix4(m0);

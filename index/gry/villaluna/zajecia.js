@@ -2,7 +2,7 @@
    sfotografować. Kropka na odbitce zapisuje wtedy czasownik i zdanie o tym, co ta osoba właśnie robi. */
 import * as X from './silnik.js';
 import {MIEJSCE} from './obejscia.js';
-import {worekG} from './izby.js';
+import {worekG} from './izby.js';import {uchwytKorby,KORBA} from './faro.js';
 const {THREE,V,w,macierz,daj,grupa,klocek,walec,toczony,cele,MORZE}=X,PI=Math.PI,sin=Math.sin,cos=Math.cos,abs=Math.abs,max=Math.max,min=Math.min;
 const kul=(q,a=1,b=1,c=1,n=12)=>new THREE.SphereGeometry(q,n,max(6,n*.7|0)).scale(a,b,c),pier=(R,g,n=22,l=PI*2)=>new THREE.TorusGeometry(R,g,6,n,l);
 const kij=(x1,y1,z1,x2,y2,z2,g,k,m='drewno',g2=g)=>{const a=V(x1,y1,z1),b=V(x2,y2,z2),d=b.clone().sub(a),l=walec(g2,g,d.length(),7);l.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(V(0,1,0),d.normalize()));daj(m,l,(x1+x2)/2,(y1+y2)/2,(z1+z2)/2,0,0,0,k)};
@@ -83,7 +83,23 @@ export const ZAJECIA={
    r(t,u){const s=sin(t*2.6);u.siec.position.set(0,.34,.22);u.igla.position.set(-.07+.09*s,.44+.04*cos(t*2.6),.38);u.igla.rotation.y=1.2+.5*s;u.chwyt(2,0,.01,-.04,u.igla);u.chwyt(1,.19,.42,.35);return{l:-1.05,p:-1.20,poch:.08,siedzi:1}}},
   {m:'mar3',v:['trenzar','splatać'],zd:['Marina está trenzando una cuerda.','Marina splata linę.'],k:[0,.52,.42],y:.40,
    rz:{lina(){for(let i=0;i<9;i++)for(const q of [0,1]){const a=i*1.3+q*PI;daj('lina',kul(.021,1,1,1.7,7),cos(a)*.013,-i*.042,sin(a)*.013,a,1.3,0,q?0xc9ab78:0xb99a68)}},pasmoL(){kij(0,0,0,.17,.05,.03,.012,0xc9ab78,'lina')},pasmoP(){kij(0,0,0,-.17,.05,.03,.012,0xb99a68,'lina')}},
-   r(t,u){const s=sin(t*2.9),c=cos(t*2.9);u.lina.position.set(0,.52,.36);u.lina.rotation.y=t*.9;for(const [q,z] of [[u.pasmoL,1],[u.pasmoP,-1]]){q.position.set(0,.52,.36);q.rotation.set(.25*c*z,0,.30*s*z)}u.chwyt(1,.165,.05,.03,u.pasmoL);u.chwyt(2,-.165,.05,.03,u.pasmoP);return{l:-1.15,p:-1.15,poch:.07,siedzi:1}}}],
+   r(t,u){const s=sin(t*2.9),c=cos(t*2.9);u.lina.position.set(0,.52,.36);u.lina.rotation.y=t*.9;for(const [q,z] of [[u.pasmoL,1],[u.pasmoP,-1]]){q.position.set(0,.52,.36);q.rotation.set(.25*c*z,0,.30*s*z)}u.chwyt(1,.165,.05,.03,u.pasmoL);u.chwyt(2,-.165,.05,.03,u.pasmoP);return{l:-1.15,p:-1.15,poch:.07,siedzi:1}}},
+  /* noc w latarni; f – co robi o której godzinie (faro.js: strazMariny) */
+  {m:'faro_gora',f:'lente',v:['limpiar','czyścić'],zd:['Marina está limpiando la lente del faro.','Marina czyści soczewkę latarni.'],k:[0,.95,.44],
+   rz:{szmatka(){daj('kolor',kul(.075,1.2,1,.34,14),0,0,0,0,0,0,0xf0e4c8);daj('kolor',kul(.04,1.5,.8,.4,10),.05,-.06,.01,0,0,.5,0xe4d4b0)}},
+   r(t,u){const a=t*2.2,o=max(0,sin(t*.31)-.8)*3;u.szmatka.position.set(.10*sin(a)+.10*sin(t*.23),.93+.06*cos(a)-.12*o,.45-.12*o);u.szmatka.rotation.z=.3*sin(a);u.chwyt(2,-.01,-.01,-.03,u.szmatka);u.chwyt(1,.17,.80,.36);return{l:-1.6,p:-1.8,poch:.03,obr:.05*sin(a)}}},
+  {m:'faro_gora',f:'encender',v:['encender','zapalać'],zd:['Marina está encendiendo la lámpara del faro.','Marina zapala lampę w latarni.'],k:[-.04,.98,.46],
+   rz:{zapalka(){kij(0,0,0,0,.10,.03,.004,0xe0c08a,'kolor');daj('lampa_faro2',toczony([[0,0],[.011,.012],[.012,.026],[0,.055]],10),0,.10,.03)},pudelko(){daj('kolor',klocek(.07,.025,.05),0,0,0,0,0,0,0xc8402e)}},
+   r(t,u){const s=.5+.5*sin(t*.8);u.zapalka.position.set(-.05,.86+.08*s,.38+.07*s);u.pudelko.position.set(.12,.68,.30);u.chwyt(2,0,-.01,-.01,u.zapalka);u.chwyt(1,0,-.01,0,u.pudelko);return{l:-1.2,p:-1.7,poch:.04+.05*s}}},
+  {m:'faro_gora',f:'cuerda',v:['dar cuerda','nakręcać'],zd:['Marina está dando cuerda al mecanismo del faro.','Marina nakręca mechanizm latarni.'],k:[0,.55,.50],rz:{},
+   r(t,u){KORBA.f=-t*4.4;const [x,y,z]=uchwytKorby(KORBA.f);u.chwyt(2,x-.02,y,z-.03);u.chwyt(1,x+.05,y+.01,z-.03);return{l:-1.2,p:-1.2,poch:.16-.05*cos(KORBA.f),kol:.03*sin(KORBA.f)}}},
+  {m:'faro_gora',f:'apagar',v:['apagar','gasić'],zd:['Marina está apagando la lámpara del faro.','Marina gasi lampę w latarni.'],k:[-.03,.92,.46],rz:{},
+   r(t,u){const s=.5+.5*sin(t*1.7);u.chwyt(2,-.03+.02*s,.93,.45);u.chwyt(1,.15,.80,.36);return{l:-1.5,p:-1.7,poch:.07}}},
+  {m:'faro_dol',f:'escribir',v:['escribir','pisać'],zd:['Marina está escribiendo en el diario del faro.','Marina pisze w dzienniku latarni.'],k:[-.06,.42,.46],y:.40,
+   rz:{pioro(){kij(0,0,0,.03,.15,-.05,.005,0x2a2c30,'gladki');kij(0,-.012,.004,0,.004,0,.0025,0xc8a040,'metal')}},
+   r(t,u){const w=t*.35%1,x=-.13+.13*w+.006*sin(t*9);u.pioro.position.set(x,.400+.004*sin(t*11),.43);u.chwyt(2,.012,.045,-.02,u.pioro);u.chwyt(1,.13,.395,.38);return{l:-1.1,p:-1.15,poch:.12+.02*sin(t*.5),siedzi:1}}},
+  {m:'faro_dol',f:'dormitar',v:['dormitar','drzemać'],zd:['Marina está dormitando en la silla.','Marina drzemie na krześle.'],k:[0,.62,.18],y:.40,rz:{},
+   r(t,u){const c=t*.13%1,n=c<.72?c/.72:c<.78?1-(c-.72)/.06:0;u.chwyt(1,.11,.375,.40);u.chwyt(2,-.11,.375,.40);return{l:-1,p:-1,poch:.05+.17*n+.012*sin(t*1.3),siedzi:1}}}],
  duende:[
   {m:'duende1',v:['tocar','grać (na instrumencie)'],zd:['Duende está tocando el tambor.','Duende gra na bębenku.'],k:[0,.46,.44],rz:{},r(t){const a=max(0,sin(t*8)),b=max(0,sin(t*8+PI));return{l:-.45*a,p:-.45*b,skok:.02*abs(sin(t*8)),obr:.12*sin(t*2)}}},
   {m:'duende2',v:['bailar','tańczyć'],zd:['Duende está bailando solo.','Duende tańczy w pojedynkę.'],k:[.22,.55,.18],rz:{},r(t){return{l:-.9-.5*sin(t*4),p:-.9+.5*sin(t*4),n:.5*sin(t*4),skok:.09*abs(sin(t*4)),obr:1.1*sin(t*1.0),kol:.10*sin(t*4)}}}],
@@ -164,7 +180,7 @@ function zbuduj(z){const g=new THREE.Group(),u={g};for(const n in z.rz){const f=
 /* miejsce pracy danej osoby w tej części dnia */
 ZAJECIA.mar.push(ZAJECIA.mar[2],ZAJECIA.mar[2]); // przy dźwigu bywa najczęściej
 /* tylko o swojej porze (lekcja, wóz): plan rodziny, nie losowanie */
-const O_PORZE=new Set(['escuela1','escuela2','paco_woz','ml_woz']);
+const O_PORZE=new Set(['escuela1','escuela2','paco_woz','ml_woz','faro_dol','faro_gora']);
 export const praca=(id,los)=>{const l=ZAJECIA[id]?.filter(z=>!O_PORZE.has(z.m));if(!l?.length)return null;const z=l[Math.floor(los*l.length)%l.length],m=MIEJSCE[z.m];return m?{x:m.x,z:m.z,k:m.k,y:m.y+(z.y||0),zaj:z,...(m.wej?{wej:m.wej,podl:m.podl}:{})}:null};
 export const przyMiejscu=(z,n=z.m)=>{const m=MIEJSCE[n];return m?{x:m.x,z:m.z,k:m.k,y:m.y+(z.y||0),zaj:z,...(m.wej?{wej:m.wej,podl:m.podl}:{})}:null};
 const POZA={l:0,p:0,n:0,poch:0,skok:0,obr:0,kol:0,kuca:0};

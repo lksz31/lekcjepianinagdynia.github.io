@@ -9,7 +9,7 @@ import {buduj as okiennice} from './okiennice.js';
 import {zapasy} from './zapasy.js';
 import {SX,SZ,murStudni} from './studnia.js';import {bezTrawyKras,jezD,bagD,wKrasie,strumyk,osJaskini,szerJaskini,nadJaskinia,lejD} from './kras.js';
 import {naSchodach,doUV} from './klif.js';
-import {krasowe,dachK,barwaKrasu} from './krasowe.js';
+import {krasowe,dachK,barwaKrasu} from './krasowe.js';import {mogot} from './mogot-skala.js';import {faro,podlogaFaro} from './faro.js';import {mostek} from './mostek.js';
 import {alkowa} from './alcoba.js';import {wieza} from './wieza.js';
 import {nurt,barwaBrzegu} from './nurt.js';
 import {eratyki} from './eratyki.js';import {retrete} from './retrete.js';
@@ -36,7 +36,7 @@ export function ziemia(x,z){ // ten sam podział na trójkąty co w siatce
   const u=kl((x-SW.x)/SW.w*NX,0,NX-.001),v=kl((z-SW.z)/SW.d*NZ,0,NZ-.001);const i=u|0,j=v|0,w=KTORY[j*NX+i];if(w)return zGestej(GSY[w-1],GSY[w-1].h,u,v);const f=u-i,g=v-j,q=j*(NX+1)+i,a=HT[q],b=HT[q+1],c=HT[q+NX+1],d=HT[q+NX+2];return f+g<1?a+(b-a)*f+(c-a)*g:d+(c-d)*(1-f)+(b-d)*(1-g);
 }
 /* ta sama siatka, ale sprzed schodów, jeziorka i jaskini: czytają ją tylko losowania roślin, żeby nic innego nie zmieniło miejsca */
-const nowe=(x,z)=>x>14&&x<110&&z>43&&z<94||x>1&&x<60&&z>60&&z<100||x>34&&x<96&&z>-64&&z<18||gdzie(x,z)>=0;
+const nowe=(x,z)=>x>14&&x<110&&z>43&&z<94||x>1&&x<60&&z>60&&z<100||x>34&&x<96&&z>-64&&z<18||gdzie(x,z)>=0||x>130&&z<-24;
 export function ziemiaS(x,z){if(!nowe(x,z))return ziemia(x,z);const u=kl((x-SW.x)/SW.w*NX,0,NX-.001),v=kl((z-SW.z)/SW.d*NZ,0,NZ-.001),i=u|0,j=v|0,f=u-i,g=v-j,h=(a,b)=>Math.fround(H(SW.x+(i+a)/NX*SW.w,SW.z+(j+b)/NZ*SW.d,1)),b=h(1,0),c=h(0,1);if(f+g<1){const a=h(0,0);return a+(b-a)*f+(c-a)*g}const d=h(1,1);return d+(c-d)*(1-f)+(b-d)*(1-g)}
 const stromoS=(x,z)=>Math.hypot(ziemiaS(x+1,z)-ziemiaS(x-1,z),ziemiaS(x,z+1)-ziemiaS(x,z-1))/2;
 const stromo=(x,z)=>Math.hypot(ziemia(x+1,z)-ziemia(x-1,z),ziemia(x,z+1)-ziemia(x,z-1))/2;
@@ -54,8 +54,8 @@ const lokC=(x,z)=>{const c=Math.cos(CIOCIA.ry),s=Math.sin(CIOCIA.ry),a=x-CIOCIA.
 export function poziom(x,z,y){if(Math.abs(x-CIOCIA.x)>6||Math.abs(z-CIOCIA.z)>6)return 0;const Y=y-CIOCIA.y-.22;if(Y>-.95&&Y<STR.y-.5)return 0;const [a,b]=lokC(x,z);return Y<0?a>PIW.x0-.1&&a<PIW.x1+.1&&b>PIW.z0-.1&&b<PIW.z1+.1?-1:0:Y<STR.y+2&&a>STR.x0&&a<STR.x1+.2&&Math.abs(b)<STR.z?1:0}
 export function grunt(x,z,y=1e9){
   if(Math.abs(x-JASK.x)<90)return 0;if(poziom(x,z,y)<0)return CIOCIA.y+.22+PIW.y;
-  let h=ziemia(x,z);MOSTX.x=x;for(const p of podlogi){const a=x-p.x,b=z-p.z,X=a*p.c-b*p.s,Z=a*p.s+b*p.c;if(Math.abs(X)>p.a||Math.abs(Z)>p.b)continue;const q=p.nx?p.y+p.nx*X:p.y;if(q>h&&q<y+.7)h=q}
-  const s=dachK(x,z);if(s!==null&&s>h&&s<y+.7)h=s;const m=podlogaMlyna(x,z,y);if(m!==null&&m>h)h=m;return h;
+  let h=ziemia(x,z);MOSTX.x=x;MOSTX.z=z;for(const p of podlogi){const a=x-p.x,b=z-p.z,X=a*p.c-b*p.s,Z=a*p.s+b*p.c;if(Math.abs(X)>p.a||Math.abs(Z)>p.b)continue;const q=p.nx?p.y+p.nx*X:p.y;if(q>h&&q<y+.7)h=q}
+  const s=dachK(x,z);if(s!==null&&s>h&&s<y+.7)h=s;const m=x<147?podlogaMlyna(x,z,y):podlogaFaro(x,z,y);if(m!==null&&m>h)h=m;return h;
 }
 export function podloga(x,y,z,a,b,ry=0){const p=V(x,y,z).applyMatrix4(tu()),e=tu().elements,k=Math.atan2(e[8],e[0])+ry;const o={x:p.x,z:p.z,a:a/2,b:b/2,c:Math.cos(k),s:Math.sin(k),y:p.y};podlogi.push(o);return o}
 /* ściana: odcinek, przez który się nie przejdzie */
@@ -272,9 +272,8 @@ export const lodka=(kol,zagiel)=>grupa(()=>{const h=new THREE.SphereGeometry(1,2
 export const SMIGLA=new THREE.Group(),BLASK=new THREE.Group(),lodzie=[];
 export function okolica(){
   zbudujMost();
-  // latarnia morska
-  w(macierz(152,H(152,-34),-34),()=>{daj('mur',walec(4.6,5,1.2,28),0,.4,0);const p=[];for(let i=0;i<=20;i++)p.push([3.1-1.25*Math.pow(i/20,.8),1+i*.95]);for(let i=0;i<5;i++)daj('gladki',toczony(p.slice(i*4,i*4+5),36,1),0,0,0,0,0,0,i%2?0xb8382c:0xf6f0e4);daj('gladki',walec(2.5,2.1,.35,32),0,20.1,0,0,0,0,0xf0e6d0);for(let i=0;i<22;i++){const a=i/22*6.283;daj('zelazo',klocek(.03,.9,.03),Math.sin(a)*2.35,20.7,Math.cos(a)*2.35)}const t=new THREE.TorusGeometry(2.35,.03,6,40);t.rotateX(Math.PI/2);daj('zelazo',t,0,21.15,0);daj('szklo',new THREE.CylinderGeometry(1.25,1.25,2,12,1,true),0,21.3,0);for(let i=0;i<12;i++){const a=i/12*6.283;daj('zelazo',klocek(.05,2,.05),Math.sin(a)*1.25,21.3,Math.cos(a)*1.25)}daj('kolor',toczony([[1.55,0],[1.4,.2],[.6,.95],[.1,1.2],[0,1.5]],28),0,22.3,0,0,0,0,0xb8382c);daj('lampa',new THREE.SphereGeometry(.42,18,12),0,21.3,0);daj('drewno',klocek(1.1,2.1,.12),0,1.9,3.02,0,-.03,0,0x2f6a9a);przeszkoda(0,0,4.9);slowo('el faro','latarnia morska',0,11,0,5,12);cele.at(-1).dal=400;drzwi('faro',0,3.4);
-    const p0=V(0,21.3,0).applyMatrix4(tu());BLASK.position.copy(p0);const sm=new THREE.MeshBasicMaterial({color:0xfff0c0,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,fog:false});BLASK.userData.m=sm;for(const q of [0,Math.PI]){const g=new THREE.CylinderGeometry(.5,9,110,20,1,true);g.rotateX(-Math.PI/2);g.translate(0,0,55);g.rotateY(q);const u=g.attributes.position,al=new Float32Array(u.count*3);for(let i=0;i<u.count;i++){const v=Math.pow(1-Math.min(1,Math.abs(u.getZ(i))/110),2);al.set([v,v,v],i*3)}g.setAttribute('color',new THREE.BufferAttribute(al,3));BLASK.add(new THREE.Mesh(g,sm))}sm.vertexColors=true;scena.add(BLASK)});
+  // snop światła latarni; sama latarnia stoi na mogocie: faro.js ustawia tu położenie lampy
+  {const sm=new THREE.MeshBasicMaterial({color:0xfff0c0,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,fog:false});BLASK.userData.m=sm;for(const q of [0,Math.PI]){const g=new THREE.CylinderGeometry(.5,9,110,20,1,true);g.rotateX(-Math.PI/2);g.translate(0,0,55);g.rotateY(q);const u=g.attributes.position,al=new Float32Array(u.count*3);for(let i=0;i<u.count;i++){const v=Math.pow(1-Math.min(1,Math.abs(u.getZ(i))/110),2);al.set([v,v,v],i*3)}g.setAttribute('color',new THREE.BufferAttribute(al,3));BLASK.add(new THREE.Mesh(g,sm))}sm.vertexColors=true;scena.add(BLASK)}
   // przystań: pomost, chata rybacka, łodzie
   const PX=73,py=MORZE+1.1;for(let i=0;i<116;i++)R();
   // deski na całą szerokość, przybite do dwóch długich belek; na końcu sięgają aż do krawędzi bocznego podestu
@@ -334,11 +333,11 @@ export function rosliny(){
   for(let i=0;i<3;i++){const x=-64+i*1.5,z=24+i*.5;w(macierz(x,H(x,z),z,.6),()=>{daj('drewno',klocek(.7,.08,.6),0,.35,0);for(const a of [-1,1])daj('drewno',klocek(.06,.35,.5),a*.28,.17,0);for(let j=0;j<5;j++){const t=new THREE.TorusGeometry(.30-j*.045,.065,8,22);t.rotateX(Math.PI/2);daj('kolor',t,0,.46+j*.1,0,0,0,0,0xd8a848)}daj('kolor',kula(.12)(),0,.95,0,0,0,0,0xd8a848);przeszkoda(0,0,.4)})}slowoC('la abeja','pszczoła',-62.5,H(-62.5,24.5)+1,24.5,.6);
 }
 const slowoC=(es,pl,x,y,z,r)=>cele.push({es,pl,p:V(x,y,z),r,q:V(x,y+r,z)});
-export const MOSTX={x:0};
+export const MOSTX={x:0,z:0};
 /* motyle nad łąką; ptaki i inne zwierzęta: ptaki.js */
 export function motyle(){
   const n=70,bg=new THREE.BufferGeometry(),a=new Float32Array(n*4),po=new Float32Array(n*3);for(let i=0;i<n;i++){let x,z;do{x=-70+R()*110;z=-5+R()*110}while(trawaTu(x,z,1)<.7);po.set([x,ziemiaD(x,z)+.7,z],i*3);a.set([R(),R(),R(),R()],i*4)}bg.setAttribute('position',new THREE.BufferAttribute(po,3));bg.setAttribute('aO',new THREE.BufferAttribute(a,4));
   const bm=new THREE.ShaderMaterial({transparent:true,uniforms:{uC:czas,uP:{value:900}},vertexShader:'attribute vec4 aO;uniform float uC,uP;varying float vF;varying vec3 vK;void main(){float t=uC*(.5+aO.x*.4)+aO.y*40.;vec3 p=position+vec3(sin(t)*2.4+sin(t*2.3)*.6,sin(t*3.1)*.35+sin(t*1.3)*.25,cos(t*.8)*2.4);vF=abs(sin(uC*13.+aO.z*20.));vK=aO.w<.4?vec3(1.,.85,.35):aO.w<.7?vec3(.98,.98,.95):vec3(.45,.65,1.);vec4 q=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*q;gl_PointSize=min(40.,uP*.11/-q.z);}',fragmentShader:'varying float vF;varying vec3 vK;void main(){vec2 p=gl_PointCoord*2.-1.;p.x/=.25+.75*vF;p.x=abs(p.x);float a=min(length((p-vec2(.42,-.25))/vec2(.42,.5)),length((p-vec2(.32,.35))/vec2(.30,.35)));if(a>1.)discard;gl_FragColor=vec4(vK*(.55+.45*(1.-a)),1.);}'});const pt=new THREE.Points(bg,bm);pt.frustumCulled=false;scena.add(pt);
 }
 for(const n in CZ_MEBLI)(MEBLE[n][5]??=[]).push(...CZ_MEBLI[n]);
-export function zbuduj(){Object.assign(CZE,CZ);plac();wies();okolica();domCioci();obejscia();uCioci();alkowa();rodowod();rosliny();drobiazgi();stworzenia();krasowe();nurt();lachy();eratyki();retrete({ziemia});wieza();port();mlyn();domMlynarza();podworko();umebluj();okiennice();zapasy();kury();ogrodki();zlej();zlejGlebe(scena);dachy();cienie();zlejLiscie()}
+export function zbuduj(){Object.assign(CZE,CZ);plac();wies();okolica();domCioci();obejscia();uCioci();alkowa();rodowod();rosliny();drobiazgi();stworzenia();krasowe();nurt();lachy();eratyki();mogot();faro();mostek();retrete({ziemia});wieza();port();mlyn();domMlynarza();podworko();umebluj();okiennice();zapasy();kury();ogrodki();zlej();zlejGlebe(scena);dachy();cienie();zlejLiscie()}

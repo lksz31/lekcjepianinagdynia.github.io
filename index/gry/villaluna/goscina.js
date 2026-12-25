@@ -1,5 +1,6 @@
 /* W odwiedzinach: gospodarze wracają na noc do domu, siadają przy stole, gaszą światło i śpią. Kto zapuka, bywa zaproszony;
    kto się zakradnie, musi iść cicho, bo śpiącego można obudzić, a nieobecny może wrócić. Nikt się nie przenosi: każdy idzie sam. */
+import {GODZ} from './czas.js';
 import * as X from './silnik.js';
 import * as W from './swiat.js';
 import {DOMY,drogaWDomu} from './izby.js';
@@ -28,7 +29,7 @@ export function stworzGoscine(G){
   const wcz={};
   /* pora na gotowanie: wtedy zamiast zwykłej roboty stoi przy kuchence */
   const gotuje=(D,h=S().h)=>!!D?.KU&&D.KU.pory.some(([a,b])=>miedzy(h,a,b)),miejsceP=D=>gotuje(D)?D.KU:D.PRA;
-  function chce(id,C){const r=RYTM[id];if(!r)return'poza';const {h,dz}=C||S();if(!C||!C.proba){if(G.cel(id))return'poza';if(wezw[id])return'wraca'}const j=(los(id,dz,'r')-.5)*.3;if(miedzy(h,r.wy+j,wcz[id]?.dz===dz?min(wcz[id].h,r.wr+j):r.wr+j)){const q=npc[id],D=uSiebie(id);if(!C?.proba&&q&&D?.prog&&h>r.wr-4&&wcz[id]?.dz!==dz){const d=hypot(q.x-D.prog.x,q.z-D.prog.z);if(d>60&&h+d/75+.15>r.wr+j){wcz[id]={dz,h};return'siedzi'}}return'poza'};if(miedzy(h,r.s,r.w))return'spi';return miedzy(h,r.w,r.wy+j)||gotuje(uSiebie(id),h)?'praca':'siedzi'}
+  function chce(id,C){const r=RYTM[id];if(!r)return'poza';const {h,dz}=C||S();if(!C||!C.proba){if(G.cel(id))return'poza';if(wezw[id])return'wraca'}const j=(los(id,dz,'r')-.5)*.3;if(miedzy(h,r.wy+j,wcz[id]?.dz===dz?min(wcz[id].h,r.wr+j):r.wr+j)){const q=npc[id],D=uSiebie(id);if(!C?.proba&&q&&D?.prog&&h>r.wr-4&&wcz[id]?.dz!==dz){const d=hypot(q.x-D.prog.x,q.z-D.prog.z);if(d>60&&h+d/(1.5*GODZ)+.15>r.wr+j){wcz[id]={dz,h};return'siedzi'}}return'poza'};if(miedzy(h,r.s,r.w))return'spi';return miedzy(h,r.w,r.wy+j)||gotuje(uSiebie(id),h)?'praca':'siedzi'}
   /* ---------- drzwi ---------- */
   const srodek=D=>D.na(D.dx,D.f-.1),klamka=(D,wsr)=>D.cel?D.skrz.localToWorld(V(1.0,1.05,wsr?-.08:.08)):D.na(D.dx+.44,D.f+(wsr?-.30:.04),1.05);
   function ustawDrzwi(D,v,kto){if(!!D.cel===!!v)return;D.cel=v?1:0;D.pust=0;const c=srodek(D),d=hypot(ja.x-c.x,ja.z-c.z);if(d<9)DZ.drzwi(v,max(.15,1-d/10))}

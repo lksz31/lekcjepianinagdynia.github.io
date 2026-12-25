@@ -5,6 +5,7 @@ import {ShaderPass} from './vendor/postprocessing/ShaderPass.js';
 import {stokLeja,rzezbaKrasu,bezTrawyKras,KRAS,SCIEZKA} from './kras.js';
 import {rzezbaPortu,naBoisku,DROGA_PORT,DROGA_SCHODY} from './klif.js';
 import {rzezbaDorzecza,mokroD,gdzie} from './dorzecze.js';
+import {rzezbaMogotu,trawaMogotu,DROGA_MOSTKU} from './mogot.js';
 
 const $=id=>document.getElementById(id),V=(x,y,z)=>new THREE.Vector3(x,y,z),dotyk=matchMedia('(pointer:coarse)').matches,spokojnie=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const rng=z=>()=>{z=z+0x6D2B79F5|0;let t=Math.imul(z^z>>>15,1|z);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
@@ -62,7 +63,7 @@ const PLASKIE2=[/* dołek na studnię: studnia.js */[-25.5,67.6,2,1.12,3.7],[149
 const ZEJSCIE=[[44,12,1.2],[58,2,-2.5],[65,-12,-8],[68,-27,-14],[76,-42,-19.5],[88,-54,-24.2]];
 const DROGI=[[[0,13],[2,30],[0,50],[-4,75],[-22,108]],[[-3,62],[-28,63]],[[2,34],[MOST.a,34]],[[MOST.b+3,34],[149,8],[151,-24]],[[MOST.b+3,34],[139,58]],[[1.5,21.5],[14,21.5],[23,14.5],[34,11.5],[44,12]],[[1.5,21.5],[-14,21.5],[-23,16],[-38,15]],[[-4,75],[-42,77],[-70,84],[-104,96]]];
 /* pierwsze osiem dróg znają losowania roślin; późniejsze dochodzą na końcu */
-const STARYCH=DROGI.length;/* ostatni kawałek drogi do młyna: dookoła wieży, bo od frontu kręcą się śmigła */const DROGA_MLYN=[[139,58],[136.7,60.8],[135.5,65.2],[136.6,69.4],[140.3,71.7],[144.2,71.4]];DROGI.push(DROGA_PORT,SCIEZKA,DROGA_MLYN,DROGA_SCHODY);
+const STARYCH=DROGI.length;/* ostatni kawałek drogi do młyna: dookoła wieży, bo od frontu kręcą się śmigła */const DROGA_MLYN=[[139,58],[136.7,60.8],[135.5,65.2],[136.6,69.4],[140.3,71.7],[144.2,71.4]];DROGI.push(DROGA_PORT,SCIEZKA,DROGA_MLYN,DROGA_SCHODY,DROGA_MOSTKU);
 function odcinek(x,z,a,b){const u=b[0]-a[0],v=b[1]-a[1],t=kl(((x-a[0])*u+(z-a[1])*v)/(u*u+v*v));return[Math.hypot(x-a[0]-u*t,z-a[1]-v*t),t]}
 const odLinii=(x,z,l)=>{let d=1e9,y=0;for(let i=0;i<l.length-1;i++){const [e,t]=odcinek(x,z,l[i],l[i+1]);if(e<d){d=e;y=mix(l[i][2]||0,l[i+1][2]||0,t)}}return[d,y]};
 const odDrogi=(x,z,stary=0)=>{let d=1e9;for(let i=0,n=stary?STARYCH:DROGI.length;i<n;i++)d=Math.min(d,odLinii(x,z,DROGI[i])[0]);return d+(fbm(x/40+5,z/40+5,16,2,33)-.5)*1.2};
@@ -81,15 +82,15 @@ function H(x,z,stary=0,dach=0){
   const b=Math.abs(z-MOST.z);if(b<9&&e>19)h=mix(h,Math.min(h,2+gl(32,37,e)*1.1),gl(9,2.6,b)*gl(19,25,e)*gl(58,44,e));
   if(stary){const [s,y]=odLinii(x,z,ZEJSCIE);return s<8?mix(h,y,gl(7,2.1,s)):h}
   for(const [a,b,c,y,s] of PLASKIE2){const e=Math.hypot(x-a,z-b);if(e<c+s)h=mix(h,y,gl(c+s,c,e))}
-  return rzezbaDorzecza(x,z,rzezbaKrasu(x,z,naBoisku(x,z,rzezbaPortu(x,z,h,odLinii)),dnoKan(z),lustroRzeki(z),srodekRzeki(z),dach));
+  return rzezbaDorzecza(x,z,rzezbaKrasu(x,z,naBoisku(x,z,rzezbaPortu(x,z,rzezbaMogotu(x,z,h),odLinii)),dnoKan(z),lustroRzeki(z),srodekRzeki(z),dach));
 }
 /* siatka terenu */
 const NX=dotyk?320:400,NZ=dotyk?253:316;
 /* okolica leja krasowego ma siatkę trzy razy gęstszą; h – ziemia, d – łąka nad jaskinią */
 const kol=x=>Math.round((x-SW.x)/SW.w*NX),wie=z=>Math.round((z-SW.z)/SW.d*NZ),blok=(x0,x1,z0,z1)=>{const b={k:3,i0:kol(x0),i1:kol(x1),j0:wie(z0),j1:wie(z1)};b.n=(b.i1-b.i0)*b.k;b.m=(b.j1-b.j0)*b.k;b.X=i=>SW.x+(b.i0+i/b.k)/NX*SW.w;b.Z=j=>SW.z+(b.j0+j/b.k)/NZ*SW.d;return b};
 const GS=blok(48.8,89.6,45.6,95),gX=GS.X,gZ=GS.Z;
-/* wszystkie gęste kawałki: jaskinia, jezioro, trzy strumyki, laguna i urwisko ze schodami do portu; na telefonie strumyki mają oczko pół metra */
-const GSY=[GS,blok(17,48.8,48,93),blok(-12,17,72,117),blok(-81,-55,49.2,109),blok(-105,-65,4,49.2),blok(104.5,166,69,108),blok(56.4,81.6,-53,-27.6)];
+/* wszystkie gęste kawałki: jaskinia, jezioro, trzy strumyki, laguna, urwisko ze schodami do portu i mogot z latarnią; na telefonie strumyki mają oczko pół metra */
+const GSY=[GS,blok(17,48.8,48,93),blok(-12,17,72,117),blok(-81,-55,49.2,109),blok(-105,-65,4,49.2),blok(104.5,166,69,108),blok(56.4,81.6,-53,-27.6),blok(133,169,-105,-51)];
 /* gdzie zaczyna się i kończy łąka nad jaskinią: linie gęstej siatki */
 const KRAWEDZ=[64.3,82.6].map(x=>gX(Math.round(((x-SW.x)/SW.w*NX-GS.i0)*GS.k)));
 const PLAC=13.2;
@@ -98,7 +99,7 @@ function trawaTu(x,z,stary=0){
   const d=Math.min(Math.hypot(x,z)-PLAC-.2,Math.max(Math.abs(x)-3.6,Math.abs(z+21)-11)),st=Math.abs(H(x+1,z,stary,1)-H(x-1,z,stary,1))+Math.abs(H(x,z+1,stary,1)-H(x,z-1,stary,1));
   let t=gl(.05,1.6,d)*gl(1.5,2.6,odDrogi(x,z,stary))*gl(2.2,1.2,stary?st:st*(1-.5*stokLeja(x,z)))*(stary?gl(1.9,3,odLinii(x,z,ZEJSCIE)[0]):bezTrawyKras(x,z))*(H(x,z,stary,1)>-23.5||Math.abs(x-srodekKan(z))>30?1:0)*(stary||gdzie(x,z)<0?1:gl(-.1,.9,mokroD(x,z)))*(stary||z<-45||Math.abs(x-srodekKan(z))>22?1:(1-lacha(x,z))*(1-skarpa(x,z))*gl(.12,.5,H(x,z)-lustroRzeki(z)));
   for(const [a,b,c] of (stary?[[15,42,6.4],[-15,38,5.5],[-15,55,5.5],[16,60,5.5],[31,24,5.5],[-50,16,7]]:[[31,24,5.5],[-50,16,7]]))t*=gl(c-1,c+.6,Math.hypot(x-a,z-b));
-  if(Math.abs(x+42)<13&&Math.abs(z-64)<11)t*=.0;return t;
+  if(Math.abs(x+42)<13&&Math.abs(z-64)<11)t*=.0;return stary?t:t*trawaMogotu(x,z);
 }
 
 const TERU={value:null},stanKr={kr:null};
@@ -126,8 +127,8 @@ function materialy(){
       vec3 an=abs(normalize(vNs));float st=smoothstep(.80,.62,an.y);vec4 b1=mix(texture2D(map,vSw.xy*vec2(.10,.16)),texture2D(map,vSw.zy*vec2(.10,.16)),step(an.z,an.x)),b2=mix(texture2D(map,vSw.xy*.021),texture2D(map,vSw.zy*.021),step(an.z,an.x));
       float w=vSw.y*.62+b2.r*3.2;vec3 sk=mix(vec3(1.02,.50,.27),vec3(1.10,.80,.52),smoothstep(.25,.75,.5+.5*sin(w*1.7)));sk=mix(sk,vec3(.72,.30,.18),smoothstep(.72,1.,sin(w*4.1+1.))*.7);
       vec3 ro=(b1.rgb*.75+b2.rgb*.55)*sk*1.45;
-      // w okolicy leja: jasnoszary wapień w ławicach, z ciemnymi zaciekami i mchem na półkach
-      float wa=smoothstep(82.5,77.,vSw.x)*smoothstep(40.,48.,vSw.x)*smoothstep(86.,78.,vSw.z)*smoothstep(42.,47.,vSw.z);if(wa>0.){float za=smoothstep(.50,.72,dot(texture2D(map,vec2((vSw.x+vSw.z)*.16,vSw.y*.018)).rgb,vec3(.4))),l1=dot(b1.rgb*.8+b2.rgb*.6,vec3(.40)),fu=smoothstep(.80,.98,sin(vSw.y*3.1+b2.r*7.+(vSw.x-vSw.z)*.12));
+      // w okolicy leja i na mogocie z latarnią: jasnoszary wapień w ławicach, z ciemnymi zaciekami i mchem na półkach
+      float wa=max(smoothstep(82.5,77.,vSw.x)*smoothstep(40.,48.,vSw.x)*smoothstep(86.,78.,vSw.z)*smoothstep(42.,47.,vSw.z),step(length(vSw.xz-vec2(151.,-85.)),13.5));if(wa>0.){float za=smoothstep(.50,.72,dot(texture2D(map,vec2((vSw.x+vSw.z)*.16,vSw.y*.018)).rgb,vec3(.4))),l1=dot(b1.rgb*.8+b2.rgb*.6,vec3(.40)),fu=smoothstep(.80,.98,sin(vSw.y*3.1+b2.r*7.+(vSw.x-vSw.z)*.12));
         vec3 wk=mix(vec3(1.02,.99,.90),vec3(.76,.74,.70),smoothstep(.25,.75,.5+.5*sin(vSw.y*1.35+b2.r*4.)));wk*=1.-.42*fu;wk=mix(wk,vec3(.42,.43,.40),za*.6);wk=mix(wk,vec3(.40,.54,.22),smoothstep(.60,.78,an.y)*.8);ro=mix(ro,wk*(.20+l1*1.30),wa);st=mix(st,max(smoothstep(.86,.72,an.y),smoothstep(.90,.97,vColor.b)*.92),wa);}
       diffuseColor.rgb*=mix(zi,ro,st);`)});
   // morze i fontanna: fale z dwóch warstw, połysk słońca, jaśniejsza woda przy brzegu

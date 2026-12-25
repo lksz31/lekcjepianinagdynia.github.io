@@ -2,6 +2,7 @@
    zwykłym złożeniem albo gdy nic pewnego nie da się powiedzieć). Pochodzenie niepewne jest tak nazwane. */
 /* krótkie słowa, zwroty i liczebniki: bez odmiany */
 export const DROBNE=`
+dar cuerda|nakręcać|dosłownie „dać liny”: dawne zegary napędzał ciężar na linie
 chist|cii, cicho|naśladuje uciszanie
 jo|ojej, no nie|skrócony potoczny okrzyk
 tam|bum (odgłos bębna)|naśladuje dźwięk
@@ -542,6 +543,25 @@ el abrigo|płaszcz|od abrigar, łac. apricari „grzać się na słońcu”
 la abuela|babcia|łac. aviola „babunia”
 el abuelo|dziadek|łac. aviolus „dziadunio”
 el acantilado|klif|pochodzenie niepewne
+la veleta|chorągiewka na dachu, która pokazuje wiatr|pochodzenie niepewne
+la cúpula|kopuła|wł. cupola, od łac. cupula „mała kadź”
+la lente|soczewka|łac. lens „soczewica”, od kształtu ziarna
+la manivela|korba|fr. manivelle
+el depósito|zbiornik|łac. depositum „rzecz złożona”
+la escalera de caracol|kręte schody|dosłownie „schody ślimaka”
+el pasamanos|poręcz|pasar „przesuwać” + mano „ręka”
+el diario|dziennik|łac. diarium, od dies „dzień”
+el tintero|kałamarz|od tinta „atrament”
+el petróleo|nafta, ropa|łac. petroleum: petra „skała” + oleum „olej”
+el tubo de cristal|szklany klosz lampy|
+el chubasquero|płaszcz przeciwdeszczowy|od chubasco „nagła ulewa”
+las botas|kalosze, wysokie buty|fr. botte
+el puente colgante|most wiszący|colgante: od colgar „wisieć”
+la tabla rota|złamana deska|roto: od romper „łamać”
+la cuerda rota|zerwana lina|roto: od romper „łamać, zrywać”
+el abismo|przepaść|gr. ábyssos „bez dna”
+el mogote|mogot: stroma, samotna skała wapienna|pochodzenie niepewne, może baskijskie
+el mecanismo|mechanizm|od gr. mēchanḗ „maszyna”
 el accidente|wypadek|łac. accidens „to, co się przydarza”
 el aceite|oliwa, olej|arab. az-zayt
 la aceituna|oliwka|arab. az-zaytuna
@@ -1906,6 +1926,7 @@ disimular|ukrywać, udawać|łac. dissimulare
 doblar|składać, zginać; skręcać|łac. duplare „podwajać”
 doler|boleć|łac. dolere|ue
 dormir|spać|łac. dormire|ueu
+dormitar|drzemać|łac. dormitare, od dormire „spać”
 duchar|kąpać pod prysznicem; ducharse: brać prysznic|od ducha
 dudar|wątpić, wahać się|łac. dubitare
 durar|trwać|łac. durare
