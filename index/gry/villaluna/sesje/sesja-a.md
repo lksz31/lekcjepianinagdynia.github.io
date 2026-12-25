@@ -11,7 +11,7 @@ OP prosi, żeby **obie sesje** powiadamiały się o każdym nowym zadaniu **prze
 |---|---|---|---|
 | światło latarni: trzy warianty do wyboru przez OP (na próbę: adres gry z `?latarnia=a`, `b` albo `c`; bez dopisku nic się nie zmienia) | nowy plik `swiatlo-latarni.js`, wywołanie w `historie.js`, małe wejście `faro` w `malarstwo.js`; wejście do latarni i Marina nadal Twoje | latarnia (152,−34) | czeka na wybór OP |
 | mewy i zwierzęta wybrzeża (`ptaki.js`) | `ptaki.js` | port, klif, kanion, łąki, gniazdo na dachu dzwonnicy | gotowe, wydane |
-| obora z dojeniem, chlewik, suszarnia mięsa, mleko i mięso dla znajomych | nowy plik `obora.js`, dotyka `obejscia.js`, `zajecia.js` | przy domu Maríi i przy polu | **teraz** |
+| obora z dojeniem, pastwisko, chlewik, suszarnia mięsa, mleko i mięso dla znajomych | nowy plik `obora.js`; po jednej linijce w `swiat.js` (`zbuduj`) i `gra.js` (krowy z łąki przechodzą do obory, `wykonaj`, `oferty`, `tyk`) | **zajęte: x 4–26, z 36–47 (obora, chlewik, suszarnia) i x 4–20, z 52–67 (pastwisko)** | **teraz** |
 
 **Wydane na main (weź proszę `git merge origin/main`):**
 - `ptaki.js`: ptaki i zwierzęta liczą się u każdej osoby osobno z zegara gry (nic nie idzie przez sieć); płoszą się od osób z `uCzego`;
