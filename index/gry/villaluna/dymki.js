@@ -3,9 +3,9 @@
    na dole i brzegi ekranu. Kliknięty dymek tłumaczy słowo; rozmowę prowadzi się głosem albo pismem. */
 import {THREE} from './silnik.js';
 const REKA='Caveat,"Segoe Print","Bradley Hand",cursive',WYS=150,WMAX=640,TAU=Math.PI*2;
-const los=n=>{const s=Math.sin(n*127.1+31.7)*43758.5453;return s-Math.floor(s)};
+export const losD=n=>los(n);const los=n=>{const s=Math.sin(n*127.1+31.7)*43758.5453;return s-Math.floor(s)};
 /* nierówny owal jak od mokrego pędzla */
-function obwod(g,x,y,a,b,z,dr){g.beginPath();for(let i=0;i<=44;i++){const t=i/44*TAU,c=Math.cos(t),s=Math.sin(t),k=Math.pow(Math.pow(Math.abs(c),2.7)+Math.pow(Math.abs(s),2.7),-1/2.7),r=k*(1+dr*(Math.sin(t*3+z*6)*.6+Math.sin(t*5+z*11)*.4));g[i?'lineTo':'moveTo'](x+c*a*r,y+s*b*r)}g.closePath()}
+export function obwod(g,x,y,a,b,z,dr){g.beginPath();for(let i=0;i<=44;i++){const t=i/44*TAU,c=Math.cos(t),s=Math.sin(t),k=Math.pow(Math.pow(Math.abs(c),2.7)+Math.pow(Math.abs(s),2.7),-1/2.7),r=k*(1+dr*(Math.sin(t*3+z*6)*.6+Math.sin(t*5+z*11)*.4));g[i?'lineTo':'moveTo'](x+c*a*r,y+s*b*r)}g.closePath()}
 export function stworzDymki(grupa){
   const pula=[];let lista=[],ul=null,klucz='',strona=0,czas0=0,gl={x:0,y:0,rx:.05,ry:.06,jest:false},ulozony='';
   const kropka=(()=>{const c=document.createElement('canvas');c.width=c.height=48;const g=c.getContext('2d');obwod(g,24,24,17,16,.3,.05);g.fillStyle='#fffaf0';g.fill();g.lineWidth=3;g.strokeStyle='#6b5240b0';g.stroke();const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t})();

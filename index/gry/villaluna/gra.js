@@ -605,7 +605,9 @@ Mlyn.ktos=()=>{const q=npc.benito;return!!(q?.jest&&q.tr&&q.wew&&MLYN.wej.some(p
 const rodowod=stworzDrzewo({przestan,ja,P,S:()=>S,nr:()=>nr,npc,obecni,DZ,poznaj,doSiebie,zapisz,mow,rzuca,lubGo,wCioci,oglos:()=>ogloszWyg(),slonceU,slonceK});
 const kury=stworzKury({przestan,ja,P,S:()=>S,DZ,poznaj,doSiebie,kartka,zapisz,zrob,powiedz,dar,npc,rzuca,ludzie:uCzego,mow,lubGo,jask:()=>ja.jask}),ogrodki=stworzOgrodki({ja,P,S:()=>S,DZ,poznaj,zapisz,dostan});
 const zapasy=stworzZapasy({npc,ja,P,nr:()=>nr,S:()=>S,osoby,mow,doSiebie,poznaj,kartka,zrob,powiedz,lubGo,zapisz,DZ,wewn,rzuca,dozw:id=>goscina.dozw(id)});
-const tablon=stworzTablon({nr:()=>nr,glos:es=>{if(!Lektor.trwa())Lektor.mow(es)},P,S:()=>S,ja,npc,LUDZIE,el,esT,gzik,arkusz,zapytaj,mow,rzuca,lubGo,dostan,zapisz,zrob,rozglos,gosc,DZ,$,pl:es=>PLSL[es],wolno:()=>gram&&!otwarte()&&!ja.lezy&&!ja.jask&&!ja.ap&&P.intro>1});
+const tablon=stworzTablon({nr:()=>nr,glos:es=>{if(!Lektor.trwa())Lektor.mow(es)},P,S:()=>S,ja,npc,LUDZIE,el,esT,gzik,arkusz,zapytaj,mow,rzuca,lubGo,dostan,zapisz,zrob,rozglos,gosc,DZ,$,pl:es=>PLSL[es],wolno:()=>gram&&!otwarte()&&!ja.lezy&&!ja.jask&&!ja.ap&&P.intro>1,scenaKart:()=>scenaKart,
+  gracze:()=>[{x:ja.x,z:ja.z,k:ja.k,jask:ja.jask,lezy:ja.lezy,wn:!!wewn()},...Object.values(osoby).filter(q=>q.jest!==false).map(q=>({x:q.x,z:q.z,k:q.k,jask:q.jask}))],
+  promien:()=>wsk?{o:wsk.o,d:wsk.d}:{o:kam.position,d:kam.getWorldDirection(_w2)}});const _w2=V();
 const zdania=stworzZdania({przestan,P,S:()=>S,ja,npc,LUDZIE,zycie:()=>zycie,el,esT,gzik,arkusz,mikrofon,mow,rzuca,lubGo,dostan,poznaj,zapisz,zrob,rozglos,gosc,DZ,$,tasuj});
 const questy=stworzQuesty({przestan,ja,P,npc,osoby,LUDZIE,mow,panel,kartka,wizja,zapytaj,kilka,arkusz,el,gzik,esT,esB,tasuj,DZ,$,poznaj,dostan,zapisz,zamknij,otwarte,naGlos,zdanie,znaczenie,rozmowaGlosem:()=>Glos.wlaczony(),mikrofon:()=>mikrofon(true),napiszS,wybrane,slowaZ,wCioci,rzuca,imie,zrob,rozglos,powiedz,obecni,sluchaj:(f,l)=>sluchaj(f,true,l),S:()=>S,nr:()=>nr,
   usiadz(id,m){const q=npc[id],y=m.y??W.grunt(m.x,m.z);zycie.stop(q);q.dom={x:q.x,z:q.z,y:q.y,k:q.k};q.podl=y;q.siad=0;q.siadQ={x:m.x,z:m.z};q.cel={x:m.x,z:m.z,k:m.k,y:y+podst(q)}},

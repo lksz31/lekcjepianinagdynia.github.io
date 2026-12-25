@@ -1,17 +1,21 @@
-/* Tablica ogłoszeń na środku placu. Kiedyś było tu wszystko: ceny, święta, zaginiony kot. Zostały gwoździe i jasne ślady
+/* Dwie tablice ogłoszeń na środku placu, obok siebie. Kiedyś było tu wszystko: ceny, święta, zaginiony kot. Zostały gwoździe i jasne ślady
    po kartkach, bo nikt nie umie już niczego zapisać. Każde słowo odkryte przez osobę grającą pojawia się tu samo i zostaje.
-   Gdy przód jest pełny, następne słowa piszą się z tyłu. Jedni się cieszą, inni wolą spokój, a wieczorem ktoś z nich przejeżdża
-   szmatą po kawałku tablicy. Niektóre słowa da się wtedy jeszcze odczytać; wracają, gdy ktoś sobie je przypomni. */
+   Gdy obie są pełne z przodu, następne słowa piszą się z tyłu. Jedni się cieszą, inni wolą spokój, a wieczorem przychodzą ze szmatkami:
+   ścierają naprawdę, pociągnięcie po pociągnięciu, i tylko wtedy, gdy nikt spoza ich grona nie patrzy. Przyłapani udają, że oglądają gwiazdy.
+   Niektóre słowa da się potem jeszcze odczytać; wracają, gdy ktoś sobie je przypomni. */
 import * as X from './silnik.js';
 import * as W from './swiat.js';
-import {MIEJSCE} from './obejscia.js';
+import {MIEJSCE,TABLICE} from './obejscia.js';
+import {stworzDymekSlowa} from './dymek-slowa.js';
 import {REKA} from './pismo.js';
 const {THREE,macierz}=X,{min,max,floor,sin,hypot}=Math,kl=(x,a=0,b=1)=>min(b,max(a,x));
-export const TABLON={x:-2.9,z:3.9,ry:-.64,y:1.58,sz:2.5,wy:1.40};
-const KOL=4,RZ=8,ILE=KOL*RZ,STRON=2,PW=1180,PH=660,FARBY=['#1c4f9c','#a63a22','#2c6b3c','#74367a'];
+export const TABLON={...TABLICE[0],y:1.58,sz:2.5,wy:1.40};
+/* strony: 0 i 1 to przód pierwszej i drugiej tablicy, 2 i 3 ich tył */
+const KOL=4,RZ=8,ILE=KOL*RZ,STRON=4,deska=st=>TABLICE[st&1],tyl=st=>st>1,PW=1180,PH=660,FARBY=['#1c4f9c','#a63a22','#2c6b3c','#74367a'];
 const los=(...a)=>{let h=2166136261;for(const c of a.join('|'))h=Math.imul(h^c.charCodeAt(0),16777619);h^=h>>>15;h=Math.imul(h,2246822519);return((h^h>>>13)>>>0)/4294967296};
 /* pierwsze słowa trafiają na środek, następne coraz dalej, więc żadne nie zmienia miejsca */
 const POLA=[...Array(ILE).keys()].sort((a,b)=>{const o=i=>hypot((i%KOL-1.5)*1.5,floor(i/KOL)-3.2)+los('p',i)*2.2;return o(a)-o(b)});
+const PATRZA_OK=['maria','pedro','luz','carmen'];/* przy nich można ścierać */
 const ZA=['paco','ines','luis','kram','duende','nico'],PRZECIW=['maria','pedro','luz','carmen'];
 /* gdzie na desce leży słowo: strona i środek pola w pikselach */
 const gdzieS=w=>{const st=floor(w.s/ILE)%STRON,i=POLA[w.s%ILE],sz=PW/KOL,wy=(PH-24)/RZ;return{st,sz,wy,x:(i%KOL+.5)*sz+(los(w.es)-.5)*14,y:12+(floor(i/KOL)+.5)*wy}};
@@ -19,7 +23,7 @@ const gdzieS=w=>{const st=floor(w.s/ILE)%STRON,i=POLA[w.s%ILE],sz=PW/KOL,wy=(PH-
 const RUCHY=new Map(),ruchy=r=>{const kl=[r.n,r.st,r.u,r.v].join();if(RUCHY.has(kl))return RUCHY.get(kl);const q=j=>los('szmata',r.n,r.d,j),K=3+floor(q(0)*2.6),l=[];for(let j=0;j<K;j++){const h=165+q(j+10)*125,y=r.v*PH+(j-(K-1)/2)*64+(q(j+20)-.5)*30,x=r.u*PW+(q(j+30)-.5)*90,s=(q(j+40)-.5)*70,k=j%2?-1:1;l.push([x-h*k,y-s*k+14,x,y-26-q(j+50)*30,x+h*k,y+s*k+14])}RUCHY.set(kl,l);return l};
 const naLuku=(p,t)=>[(1-t)*(1-t)*p[0]+2*t*(1-t)*p[2]+t*t*p[4],(1-t)*(1-t)*p[1]+2*t*(1-t)*p[3]+t*t*p[5]];
 /* jaka część słowa zniknęła pod szmatą (0–1) */
-function starte(w,r){const g=gdzieS(w);if(g.st!==r.st)return 0;const d=min(g.sz-18,w.es.length*31)/2;let n=0,ile=0;for(let i=0;i<9;i++)for(const v of [-15,0,15]){const x=g.x+(i/4-1)*d*.94,y=g.y+v;ile++;if(ruchy(r).some(p=>{for(let t=0;t<=12;t++){const [a,b]=naLuku(p,t/12);if(hypot(a-x,b-y)<34)return true}return false}))n++}return n/ile}
+function starte(w,r){const g=gdzieS(w);if(g.st!==r.st)return 0;const d=min(g.sz-18,w.es.length*31)/2;let n=0,ile=0;for(let i=0;i<9;i++)for(const v of [-15,0,15]){const x=g.x+(i/4-1)*d*.94,y=g.y+v;ile++;if(ruchy(r).slice(0,r.k??99).some(p=>{for(let t=0;t<=12;t++){const [a,b]=naLuku(p,t/12);if(hypot(a-x,b-y)<34)return true}return false}))n++}return n/ile}
 /* okrzyki, gdy na tablicy pojawia się nowe słowo */
 export const GLOSY={
  paco:[['¡Mira! ¡Otra palabra! ¡Y no se borra!','Patrz! Kolejne słowo! I się nie ściera!'],['Esa palabra la decía mi abuela.','To słowo mówiła moja babcia.'],['Si vuelve «pan», invito a todos.','Jeśli wróci „pan”, stawiam wszystkim.']],
@@ -60,22 +64,26 @@ export const DWOJE=[
  [['¿Cuál te gusta más?','Które podoba Ci się najbardziej?'],['El sitio vacío de la esquina.','Puste miejsce w rogu.']],
  [['No muerden, ¿sabes?','Nie gryzą, wiesz?'],['Todavía no.','Jeszcze nie.']],
  [['Esta ya la sé leer.','To już umiem przeczytać.'],['Pues léela bajito.','To czytaj po cichu.']]];
+/* co mówi ktoś przyłapany ze szmatką */
+export const NAKRYTY=[['Nada, nada. Solo miraba las estrellas.','Nic, nic. Tylko patrzę na gwiazdy.'],['¿Yo? Estaba quitando el polvo.','Ja? Ścieram tylko kurz.'],['Qué noche tan tranquila, ¿verdad?','Jaka spokojna noc, prawda?'],['Este trapo no es mío.','Ta szmatka nie jest moja.']];
 /* zajęcia przy tablicy: czytanie, narzekanie i ścieranie; każde da się sfotografować */
 const ZAJ={};
 const zajecie=(id,co,i)=>ZAJ[id+co]??={
  leer:{v:['leer','czytać'],zd:[`${i} está leyendo el tablón.`,`${i} czyta tablicę na placu.`],k:[0,.72,.30],rz:{},r:t=>({n:-.10,obr:.16*sin(t*.55),l:-.06,p:-.75-.25*max(0,sin(t*.8)),skok:.015*max(0,sin(t*3.1))})},
  quejarse:{v:['quejarse','narzekać'],zd:[`${i} se está quejando del tablón.`,`${i} narzeka na tablicę.`],k:[0,.72,.30],rz:{},r:t=>({obr:.20*sin(t*3.6)*(sin(t*.7)>0?1:.15),l:-.55-.35*max(0,sin(t*2.3)),p:-.55-.35*max(0,sin(t*2.3+1)),poch:.05})},
+ disimular:{v:['disimular','udawać, że nic się nie dzieje'],zd:[`${i} está disimulando.`,`${i} udaje, że nic się nie dzieje.`],k:[0,.72,.30],
+  rz:{szmata(){X.daj('kolor',new THREE.SphereGeometry(.085,12,8).scale(1.2,.9,.35),0,0,0,0,0,0,0xd8cdb4)}},r(t,u){u.szmata.position.set(.02*u.h,.42*u.h,-.27*u.h);return{n:-.34-.05*sin(t*.7),obr:.30*sin(t*.45),l:.55,p:.55,poch:-.03,skok:.01*max(0,sin(t*2.6))}}},
  borrar:{v:['borrar','ścierać, wymazywać'],zd:[`${i} está pasando un trapo por el tablón.`,`${i} przeciera tablicę szmatą.`],k:[.12,1.0,.42],
   rz:{szmata(){X.daj('kolor',new THREE.SphereGeometry(.085,12,8).scale(1.3,.8,.35),0,0,0,0,0,0,0xd8cdb4)}},r(t,u){u.szmata.position.set(-.13*u.h+.20*sin(t*3.4),.86*u.h+.07*sin(t*.85),.335*u.h);u.chwyt(2,0,0,-.05,u.szmata);return{p:-2,l:-.1,obr:.10*sin(t*3.4),poch:.04}}}}[co];
-export const SLOWA_TABLONU=()=>[['el tablón','tablica ogłoszeń'],['leer','czytać'],['quejarse','narzekać'],['borrar','ścierać, wymazywać'],['el clavo','gwóźdź']];
+export const SLOWA_TABLONU=()=>[['disimular','udawać, że nic się nie dzieje'],['el tablón','tablica ogłoszeń'],['leer','czytać'],['quejarse','narzekać'],['borrar','ścierać, wymazywać'],['el clavo','gwóźdź']];
 
-export function stworzTablon({P,S,ja,npc,LUDZIE,el,esT,gzik,arkusz,zapytaj,mow,rzuca,lubGo,dostan,zapisz,zrob,rozglos,gosc,wolno,pl,DZ,$,glos,nr}){
-  const T=()=>S()?.tablon,zywe=()=>(T()?.l||[]).filter(q=>!q.z),stan=new Map(),szm=new Map(),str=[];let c=null,brudne=[1,1],cisza=6,dwa=20,odliczanie=0,kol=null,licz=0;
+export function stworzTablon({P,S,ja,npc,LUDZIE,el,esT,gzik,arkusz,zapytaj,mow,rzuca,lubGo,dostan,zapisz,zrob,rozglos,gosc,wolno,pl,DZ,$,glos,nr,gracze,promien,scenaKart}){
+  const T=()=>S()?.tablon,zywe=()=>(T()?.l||[]).filter(q=>!q.z),stan=new Map(),szm=new Map(),str=[];let c=null,brudne=[1,1,1,1],cisza=6,dwa=20,odliczanie=0,licz=0,nocna=null,spokoj=9,dymek=null;
   const daleko=()=>hypot(ja.x-TABLON.x,ja.z-TABLON.z),blisko=()=>!ja.jask&&daleko()<13;
   /* ---------- deska i słowa ---------- */
-  function postaw(){for(let i=0;i<STRON;i++){const k=document.createElement('canvas');k.width=PW;k.height=PH;const t=new THREE.CanvasTexture(k);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;const p=new THREE.Mesh(new THREE.PlaneGeometry(TABLON.sz,TABLON.wy),new THREE.MeshStandardMaterial({map:t,roughness:.92}));
-      p.applyMatrix4(macierz(TABLON.x,W.ziemia(TABLON.x,TABLON.z)+TABLON.y,TABLON.z,TABLON.ry).multiply(macierz(0,0,i?-.036:.036,i?Math.PI:0)));p.receiveShadow=true;X.scena.add(p);str.push({c:k,t})}c=str[0].c;
-    const f=document.fonts;f?.load?.('700 44px Caveat').then(()=>{brudne=[1,1]},()=>{})}
+  function postaw(){dymek=stworzDymekSlowa(scenaKart());for(let i=0;i<STRON;i++){const k=document.createElement('canvas');k.width=PW;k.height=PH;const t=new THREE.CanvasTexture(k);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;const p=new THREE.Mesh(new THREE.PlaneGeometry(TABLON.sz,TABLON.wy),new THREE.MeshStandardMaterial({map:t,roughness:.92}));
+      const D=deska(i);p.applyMatrix4(macierz(D.x,W.ziemia(D.x,D.z)+TABLON.y,D.z,D.ry).multiply(macierz(0,0,tyl(i)?-.036:.036,tyl(i)?Math.PI:0)));p.receiveShadow=true;X.scena.add(p);str.push({c:k,t})}c=str[0].c;
+    const f=document.fonts;f?.load?.('700 44px Caveat').then(()=>{brudne=[1,1,1,1]},()=>{})}
   function tlo(q){q.globalAlpha=1;for(let i=0;i<5;i++){q.fillStyle=['#e6dcc2','#eadfc6','#e2d6ba','#e9dec4','#e4d9be'][i];q.fillRect(0,i*PH/5,PW,PH/5+1);q.fillStyle='rgba(96,70,40,.30)';q.fillRect(0,i*PH/5,PW,3)}
     for(let i=0;i<150;i++){q.fillStyle=`rgba(120,88,48,${.03+los('s',i)*.07})`;q.fillRect(los('x',i)*PW,los('y',i)*PH,60+los('d',i)*260,1.5)}
     // jaśniejsze ślady po kartkach i gwoździe, na których wisiały
@@ -97,21 +105,24 @@ export function stworzTablon({P,S,ja,npc,LUDZIE,el,esT,gzik,arkusz,zapytaj,mow,r
     for(const w of l){let s=stan.get(w.es);if(s&&s.od!==(w.od||0)){/* ktoś napisał je jeszcze raz w tym samym miejscu */if(s.od!==undefined)s.p=0;s.od=w.od||0;zmien(w)}
       if(!s){if(!tu||pisze)continue;s={p:nowe>7?1:0,od:w.od||0};stan.set(w.es,s);nowe--;zmien(w);if(s.p<1){pisze=true;DZ.slowo?.();if(!w.z&&w.k===nr()&&wolno()&&daleko()<9)glos(w.es)}}
       if(s.p<1){pisze=true;s.p=kl(s.p+dt/1.1);zmien(w);if(s.p>=1&&!w.z)okrzyk(w)}}
-    for(const r of T()?.r||[]){const p=szm.get(r.n)??0;if(!szm.has(r.n)||p<1){szm.set(r.n,tu?kl(p+dt/(ruchy(r).length*.95)):1);brudne[r.st]=1}}
+    for(const r of T()?.r||[]){const K=ruchy(r).length,do_=min(1,(r.k??K)/K),p=szm.get(r.n)??0;if(!szm.has(r.n)||p<do_){szm.set(r.n,tu?min(do_,p+dt/(K*.95)):do_);brudne[r.st]=1}}
     if(daleko()<40)for(let i=0;i<STRON;i++)if(brudne[i]){brudne[i]=0;maluj(i)}}
   /* ---------- mieszkańcy ---------- */
   const przy=(id,r=9)=>{const q=npc[id];return q&&q.jest&&!q.wDomu&&hypot(q.x-TABLON.x,q.z-TABLON.z)<r&&hypot(q.x-ja.x,q.z-ja.z)<14};
   /* o chlebie Paco mówi tylko do chwili, gdy ten wróci */
   const glosy=id=>GLOSY[id].filter(l=>!l[0].startsWith('Si vuelve')||!T().l.some(q=>q.es==='el pan'));
   function okrzyk(w){if(cisza>0||!wolno())return;const kto=Object.keys(GLOSY).filter(id=>przy(id,12));if(!kto.length)return;const strona=licz%2?PRZECIW:ZA,id=kto.find(i=>strona.includes(i))||kto[licz%kto.length];const l=glosy(id);licz++;cisza=16;rzuca(id,...l[floor(los(w.es,id)*l.length)])}
-  /* kto dziś przychodzi: rano i po południu jedna zadowolona osoba i jedna niechętna, wieczorem ktoś ze szmatką */
-  const zly=dz=>PRZECIW[dz%PRZECIW.length];
-  /* gdzie dziś pójdzie szmata: tam, dokąd sięga łapa, a gdy słów jest mało, bliżej środka */
-  const wTrakcie=()=>(T()?.r||[]).some(r=>(szm.get(r.n)??0)<1);
-  function szmata(dz){const s=T(),wz=s.d===dz&&s.r?.at(-1);if(wz)return wz;const ile=[0,1].map(st=>zywe().filter(w=>gdzieS(w).st===st).length),st=ile[1]>=8&&los('strona',dz)<.45?1:0,roz=min(1,.25+floor(ile[st]/6)*.2);return{st,u:+(.5+(los('u',dz)-.5)*.62*roz).toFixed(3),v:+(.62+(los('v',dz)-.5)*.30*roz).toFixed(3)}}
-  const przyDesce=({st,u})=>{const a=(u-.5)*TABLON.sz*(st?-1:1),b=st?-.66:.66,s=sin(TABLON.ry),c=Math.cos(TABLON.ry);return{x:TABLON.x+a*c+b*s,z:TABLON.z-a*s+b*c,k:TABLON.ry+(st?0:Math.PI)}};
-  function plan(id,{h,dz}){const s=T();if(!s||!s.n)return null;const i=LUDZIE[id].i;if(id===zly(dz)&&h>=19.8&&h<20.75&&(s.d!==dz||h<20.75&&wTrakcie())&&(zywe().length>=4||wTrakcie()))return{...przyDesce(szmata(dz)),pilne:1,zaj:zajecie(id,'borrar',i)};
-    if(h<8.6||h>19.4)return null;const z=floor(h/1.5);if(los('tab',dz,z)>.62)return null;if(id===ZA[floor(los('za',dz,z)*ZA.length)])return{...MIEJSCE.tablon1,zaj:zajecie(id,'leer',i)};if(id===PRZECIW[floor(los('pr',dz,z)*PRZECIW.length)])return{...MIEJSCE.tablon2,zaj:zajecie(id,'quejarse',i)};return null}
+  /* wieczorem przychodzi od jednej do trzech osób, każda do swojego kawałka tablicy */
+  function ekipa(dz){const s=T(),str4=[0,1,2,3].filter(st=>zywe().filter(w=>gdzieS(w).st===st).length>=3).sort((a,b)=>los('st',dz,a)-los('st',dz,b));if(!str4.length)return[];
+    const ile=min(1+floor(los('ilu',dz)*2.99),str4.length*2),l=[];for(let i=0;i<PRZECIW.length&&l.length<ile;i++){const id=PRZECIW[(dz+i)%PRZECIW.length];if(!npc[id]?.jest)continue;const n=l.length,st=str4[n%str4.length],pol=n>=str4.length?1:0,sam=ile<=str4.length;
+      l.push({id,t:0,gdzie:{st,u:+((sam?.5+(los('u',dz,n)-.5)*.5:pol?.74:.26)+(los('du',dz,n)-.5)*.06).toFixed(3),v:+(.60+(los('v',dz,n)-.5)*.24).toFixed(3)}})}return l}
+  const przyDesce=({st,u})=>{const D=deska(st),a=(u-.5)*TABLON.sz*(tyl(st)?-1:1),b=tyl(st)?-.66:.66,s=sin(D.ry),c=Math.cos(D.ry);return{x:D.x+a*c+b*s,z:D.z-a*s+b*c,k:D.ry+(tyl(st)?0:Math.PI)}};
+  /* czy ktoś spoza ich grona patrzy: z bliska wystarczy być obok, z daleka trzeba mieć tablicę przed oczami */
+  const widzi=(o,blisko,dal)=>{const a=(TABLICE[0].x+TABLICE[1].x)/2-o.x,b=(TABLICE[0].z+TABLICE[1].z)/2-o.z,d=hypot(a,b);return d<blisko||d<dal&&(sin(o.k||0)*a+Math.cos(o.k||0)*b)/d>.45};
+  const patrza=()=>gracze().some(o=>!o.wn&&!o.jask&&!o.lezy&&widzi(o,6,24))||Object.keys(npc).some(id=>{const q=npc[id];return q&&q.jest&&!q.wDomu&&!q.iz&&LUDZIE[id]&&!PATRZA_OK.includes(id)&&widzi(q,4,13)});
+  function plan(id,{h,dz}){const s=T();if(!s||!s.n)return null;const i=LUDZIE[id].i,N=s.noc,j=N?.dz===dz&&N.kto.find(q=>q.id===id&&!q.x);/* s.noc liczy gospodarz, więc u wszystkich osób w grze dzieje się to samo */
+    if(j){const m=przyDesce(j.g);return N.ok?{...m,pilne:1,zaj:zajecie(id,'borrar',i)}:{...m,k:m.k+Math.PI,pilne:1,zaj:zajecie(id,'disimular',i)}}
+    if(h<8.6||h>19.4)return null;const z=floor(h/1.5),B=los('ktora',dz,z)<.5?'B':'';if(los('tab',dz,z)>.62)return null;if(id===ZA[floor(los('za',dz,z)*ZA.length)])return{...MIEJSCE['tablon1'+B],zaj:zajecie(id,'leer',i)};if(id===PRZECIW[floor(los('pr',dz,z)*PRZECIW.length)])return{...MIEJSCE['tablon2'+B],zaj:zajecie(id,'quejarse',i)};return null}
   function rozmowa(dt){dwa-=dt;if(dwa>0||!wolno()||daleko()>10)return;const a=ZA.find(i=>npc[i]?.zaj&&npc[i].zaj===ZAJ[i+'leer']),b=PRZECIW.find(i=>npc[i]?.zaj&&npc[i].zaj===ZAJ[i+'quejarse']);if(!a||!b){dwa=3;return}dwa=70;cisza=max(cisza,12);const p=DWOJE[licz++%DWOJE.length];rzuca(a,...p[0]);setTimeout(()=>{if(wolno()&&daleko()<14)rzuca(b,...p[1])},4300)}
   function opcje(id){const s=T();if(P.intro<2)return[];if(!s||!s.n)return id==='rosa'||P.tabP===S().dz?[]:[{es:'¿Por qué está vacío el tablón de la plaza?',pl:'Dlaczego tablica na placu jest pusta?',f:()=>{P.tabP=S().dz;zapisz();mow(id,'Antes había de todo: fiestas, precios, un gato perdido… Ahora nadie consigue escribir nada.','Kiedyś było tam wszystko: święta, ceny, zaginiony kot… Teraz nikomu nie udaje się niczego napisać.')}}];
     if((P.tabQ??={})[id]===S().dz)return[];const nie=PRZECIW.includes(id),lub=(n,es,po)=>()=>{lubGo(id,n);zapisz();mow(id,es,po)};
@@ -125,25 +136,35 @@ export function stworzTablon({P,S,ja,npc,LUDZIE,el,esT,gzik,arkusz,zapytaj,mow,r
       {es:'El tablón sabe a queso.',pl:'Tablica smakuje serem.',f:lub(0,'¿A queso? Eso pregúntaselo a los ratones.','Serem? O to zapytaj myszy.')}])}}]}
   /* zaczepka przechodnia, czasem o tablicy */
   function wola(id){const q=npc[id],s=T();if(!s?.n||!GLOSY[id]||id==='rosa'||hypot(q.x-TABLON.x,q.z-TABLON.z)>15||los(id,s.n,floor(S().h))>.4)return null;const w=s.l.at(-1);const g=glosy(id);return w?g[s.n%g.length]:null}
-  /* ---------- kartka po podejściu ---------- */
-  const przodem=()=>(ja.x-TABLON.x)*sin(TABLON.ry)+(ja.z-TABLON.z)*Math.cos(TABLON.ry)>=0?0:1;
-  function karta(){const st=przodem(),w0=T()?.l||[],l=w0.filter(q=>gdzieS(q).st===st),d=el('div','deska'),h=el('h2','maly','El tablón');h.lang='es';d.append(h);const zt=l.filter(q=>q.z);
-    if(!l.length)d.append(esT(st?'Por este lado todavía no hay nada escrito.':'No hay nada escrito. Solo clavos viejos y las marcas de los papeles.'));
-    if(zt.length){d.append(esT('Alguien ha pasado un trapo por el tablón. ¿Qué ponía aquí?'));const r=el('div','rzad');r.append(gzik('¡Lo sé!',()=>{$('arkusz').hidden=true;przypomnij(zt[0])},'wazny'));d.append(wycinek(zt[0]),r)}
-    const czyt=[...l].reverse().filter(w=>!w.z);if(czyt.length)d.append(esT(czyt.map(w=>w.es).join(' · ')));if(w0.length)d.append(el('p','',`Palabras que han vuelto: ${T().n}.`+(w0.some(q=>gdzieS(q).st!==st)?' Al otro lado del tablón hay más.':'')));
-    d.append(gzik('Cerrar',()=>{$('arkusz').hidden=true}));arkusz(d)}
+  /* ---------- kliknięte słowo ---------- */
+  /* na które słowo pada wzrok albo palec: promień przebija deskę, a na desce każde słowo ma swoje pole */
+  function podPromieniem(){const {o,d}=promien();let naj=null;for(let n=0;n<TABLICE.length;n++){const D=TABLICE[n],nx=sin(D.ry),nz=Math.cos(D.ry),m=d.x*nx+d.z*nz,od=(o.x-D.x)*nx+(o.z-D.z)*nz;if(Math.abs(m)<.05)continue;const t=-(od-Math.sign(od)*.036)/m;if(t<.2||naj&&t>naj.t)continue;const x=o.x+d.x*t-D.x,z=o.z+d.z*t-D.z,y=o.y+d.y*t-(W.ziemia(D.x,D.z)+TABLON.y),a=x*nz-z*nx;if(Math.abs(a)>TABLON.sz/2+.1||Math.abs(y)>TABLON.wy/2+.1)continue;const st=n+(od<0?2:0);naj={t,st,D,strona:Math.sign(od),px:((od<0?-a:a)/TABLON.sz+.5)*PW,py:(.5-y/TABLON.wy)*PH}}
+    if(!naj)return null;let w=null,q0=1e9;for(const q of T()?.l||[]){const g=gdzieS(q);if(g.st!==naj.st||!stan.has(q.es))continue;const dx=max(0,Math.abs(naj.px-g.x)-min(g.sz-18,q.es.length*31)/2),dy=max(0,Math.abs(naj.py-g.y)-g.wy*.34),r=hypot(dx,dy);if(r<26&&r<q0){q0=r;w=q}}return w?{...naj,w}:null}
+  const naDesce=(st,x,y,od=.05)=>{const D=deska(st),a=(x/PW-.5)*TABLON.sz*(tyl(st)?-1:1),b=tyl(st)?-od:od;return new THREE.Vector3(D.x+a*Math.cos(D.ry)+b*sin(D.ry),W.ziemia(D.x,D.z)+TABLON.y+(.5-y/PH)*TABLON.wy,D.z-a*sin(D.ry)+b*Math.cos(D.ry))};
+  function przetlumacz(w){const g=gdzieS(w),p=naDesce(g.st,g.x,g.y-g.wy*.36,.09);dymek.pokaz(w.es,P.slowa[w.es]||pl(w.es)||'…',p,deska(g.st).ry+(tyl(g.st)?Math.PI:0),hypot(p.x-ja.x,p.z-ja.z),ja);if(wolno())glos(w.es)}
   /* kawałek deski z tym, co zostało ze słowa */
   function wycinek(w){const g=gdzieS(w),k=document.createElement('canvas');maluj(g.st);k.width=g.sz*2|0;k.height=g.wy*2|0;const q=k.getContext('2d'),kx=kl(g.x-g.sz/2,0,PW-g.sz),ky=kl(g.y-g.wy/2,0,PH-g.wy);q.drawImage(str[g.st].c,kx,ky,g.sz,g.wy,0,0,k.width,k.height);return k}
   function przypomnij(w){zapytaj({es:w.es,pl:P.slowa[w.es]||pl(w.es)||'…',tytul:'¿Qué ponía aquí?',obraz:wycinek(w)},()=>{zrob('tablon',{es:w.es,wroc:1});dostan({monety:3},true);cisza=0})}
   /* ---------- reguły gospodarza ---------- */
   function regula(kto,d){const es=String(d.es||'').trim();if(!es||es.length>34||!/^[\p{L}\d ,.'¡!¿?()-]+$/u.test(es))return;const s=S(),b=s.tablon??={l:[],n:0,d:0},f=b.l.find(q=>q.es===es);if(f){if(f.z&&d.wroc){f.z=0;f.k=kto;f.od=(b.rn||0)+1}return}if(d.wroc)return;
     const zaj=new Set(b.l.map(q=>q.s));let pole=0;while(zaj.has(pole))pole++;if(pole>=ILE*STRON)pole=b.l.shift().s;b.n++;b.l.push({es,k:kto,s:pole,z:0,od:(b.rn||0)+1})}
-  function scieraj(){const s=S(),b=T();if(!b||s.h<19.9||s.h>21||b.d===s.dz)return;const l=zywe();if(l.length<4)return;const id=zly(s.dz),q=npc[id],r=q?.zaj&&q.zaj===ZAJ[id+'borrar'];kol=r?(kol||0)+1:0;if(kol<3&&s.h<20.7)return;const r1={...szmata(s.dz),d:s.dz,n:b.rn=(b.rn||0)+1};b.r=[...(b.r||[]),r1];b.d=s.dz;b.b=id;kol=0;
-    for(const w of b.l)if(!w.z&&(w.od||0)<=r1.n&&starte(w,r1)>.5)w.z=r1.n;/* najstarsze smugi giną razem z tym, czego nikt sobie nie przypomniał */while(b.r.length>12){const st=b.r.shift();b.l=b.l.filter(w=>w.z!==st.n)}rozglos()}
+  const zatrzyj=r=>{for(const w of T().l)if(!w.z&&(w.od||0)<=r.n&&starte(w,r)>.5)w.z=r.n};
+  const nowaSzmata=(g,dz,k)=>{const b=T(),r={...g,d:dz,n:b.rn=(b.rn||0)+1,k};b.r=[...(b.r||[]),r];/* najstarsze smugi giną razem z tym, czego nikt sobie nie przypomniał */while(b.r.length>18){const st=b.r.shift();b.l=b.l.filter(w=>w.z!==st.n)}return r};
+  /* przyłapana osoba coś mówi do tego, kto właśnie nadszedł; raz na wieczór */
+  let okB=0,mowil=0;function nakryty(){const N=T()?.noc,ok=N?.ok||0;if(okB&&!ok&&N&&mowil!==N.dz&&wolno()){const j=N.kto.find(q=>!q.x&&npc[q.id]?.jest&&hypot(npc[q.id].x-ja.x,npc[q.id].z-ja.z)<15);if(j){mowil=N.dz;cisza=max(cisza,9);setTimeout(()=>{if(wolno())rzuca(j.id,...NAKRYTY[floor(los('nakryty',N.dz)*NAKRYTY.length)])},700)}}okB=ok}
+  function noc(dt){const s=S(),b=T();if(!b)return;
+    if(b.sp!==s.dz){/* przespany wieczór: nikt nie patrzył, więc kawałek tablicy jest rano starty */if(b.sp&&b.d<b.sp&&s.dz>b.sp&&zywe().length>=4){for(const j of ekipa(b.sp).slice(0,2)){const r=nowaSzmata(j.gdzie,b.sp);r.k=ruchy(r).length;zatrzyj(r);b.b=j.id}b.d=b.sp;rozglos()}b.sp=s.dz;nocna=null}
+    if(s.h<19.8||s.h>22.4){nocna=null;spokoj=9;if(b.noc){b.noc=null;rozglos()}return}
+    if(!nocna){if(b.d===s.dz||zywe().length<4)return;nocna={dz:s.dz,kto:ekipa(s.dz)};b.noc={dz:s.dz,ok:0,kto:nocna.kto.map(j=>({id:j.id,g:j.gdzie,x:0}))};rozglos()}
+    spokoj=patrza()?0:spokoj+dt;const ok=spokoj>=1.5?1:0;if(b.noc&&b.noc.ok!==ok){b.noc.ok=ok;rozglos()}
+    for(const j of nocna.kto){if(j.koniec)continue;if(j.gotowe){if((j.gotowe+=dt)>2.2){j.koniec=1;const q=b.noc?.kto.find(q=>q.id===j.id);if(q){q.x=1;rozglos()}}continue}if(spokoj<2.4||npc[j.id]?.zaj!==ZAJ[j.id+'borrar'])continue;j.t+=dt;if(j.t<.95)continue;j.t=0;
+      j.r??=nowaSzmata(j.gdzie,s.dz,0);j.r.k++;b.d=s.dz;b.b=j.id;zatrzyj(j.r);if(j.r.k>=ruchy(j.r).length)j.gotowe=.01;rozglos()}}
   return{
-    ustaw(){if(!c)postaw();if(!gosc()&&!T()){const l=Object.keys(P.slowa||{}).slice(-24);S().tablon={l:[],n:0,d:0};for(const es of l)regula(0,{es})}const b=T();if(b&&!gosc()&&!b.r){b.r=[];b.rn=0;for(const w of b.l)w.z=0}for(const w of b?.l||[])stan.set(w.es,{p:1,od:w.od||0});for(const r of b?.r||[])szm.set(r.n,1);brudne=[1,1]},
+    ustaw(){if(!c)postaw();if(!gosc()&&!T()){const l=Object.keys(P.slowa||{}).slice(-24);S().tablon={l:[],n:0,d:0};for(const es of l)regula(0,{es})}const b=T();if(b&&!gosc()&&!b.r){b.r=[];b.rn=0;for(const w of b.l)w.z=0}for(const w of b?.l||[])stan.set(w.es,{p:1,od:w.od||0});for(const r of b?.r||[])szm.set(r.n,1);brudne=[1,1,1,1]},
     /* każde nowe słowo z notesu trafia na plac */
     zajTest:(id,co)=>zajecie(id,co,LUDZIE[id].i),slowo(es){if(c&&S())zrob('tablon',{es})},
-    regula,plan,opcje,wola,karta,przypomnij,stan,szm,starte,szmata,maluj,
-    oferty(daje,patrzy,of,wn){if(wn||daleko()>4.6||Math.abs((ja.x-TABLON.x)*sin(TABLON.ry)+(ja.z-TABLON.z)*Math.cos(TABLON.ry))<.1)return;const y=W.ziemia(TABLON.x,TABLON.z),w=patrzy(TABLON.x,y+1.5,TABLON.z,4.6,.55,[.95,.7,.8]);const q=daleko()||1;patrzy.p=[TABLON.x+(ja.x-TABLON.x)/q*.4,y+.70,TABLON.z+(ja.z-TABLON.z)/q*.4];daje(w,()=>of('el tablón','tablica ogłoszeń','Lee',karta))},
-    tyk(dt){if(!c)return;cisza-=dt;ruch(dt);rozmowa(dt);odliczanie-=dt;if(odliczanie<=0){odliczanie=1;if(!gosc())scieraj()}}}}
+    regula,plan,opcje,wola,przypomnij,przetlumacz,podPromieniem,naDesce,gdzieS,stan,szm,starte,ekipa,patrza,maluj,dymek:()=>dymek?.stan(),nocna:()=>nocna&&{...nocna,spokoj},
+    /* klika się w samo słowo: dymek z tłumaczeniem, a przy startym – zgadywanie, co tu było */
+    oferty(daje,patrzy,of,wn){if(wn||daleko()>22)return;const r=podPromieniem();if(!r)return;const g=gdzieS(r.w),p=naDesce(r.st,g.x,g.y,.05),w=patrzy(p.x,p.y,p.z,4.8,.30,[.06,.06,.25]);patrzy.p=[p.x,p.y-.16,p.z];patrzy.c=[r.D.x+(p.x-r.D.x)+sin(r.D.ry)*r.strona*.5,p.z+Math.cos(r.D.ry)*r.strona*.5,3];
+      daje(w&&w+.12,()=>r.w.z?of('el tablón','tablica ogłoszeń','¿Qué ponía aquí?',()=>przypomnij(r.w)):of(r.w.es,P.slowa[r.w.es]||pl(r.w.es)||'',dymek.stan()?.es===r.w.es&&!dymek.stan().gasnie?'Cerrar':'Lee',()=>przetlumacz(r.w)))},
+    tyk(dt,jas=1){if(!c)return;dymek.tyk(dt,ja,jas);cisza-=dt;ruch(dt);rozmowa(dt);odliczanie+=dt;if(odliczanie>=.3){if(!gosc())noc(odliczanie);nakryty();odliczanie=0}}}}
