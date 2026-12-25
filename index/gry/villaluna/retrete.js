@@ -37,3 +37,10 @@ export function retrete({ziemia}){const [wx,wz,wr,x0,z0,k]=GDZIE,p=V(x0,0,z0).ap
     {const g=new THREE.PlaneGeometry(.34,.62,14,12),q=g.attributes.position;for(let i=0;i<q.count;i++){const v=.5-q.getY(i)/.62,x=q.getX(i)*(.10+.90*Math.min(1,v*1.9));q.setX(i,x);q.setZ(i,.020+sin(q.getX(i)*46)*.013*(.4+v))}g.computeVertexNormals();daj('kolor',g,SZ+.052,1.16,.42,PI/2,0,0,0xe8dcc0);const h=g.clone().rotateY(PI);h.computeVertexNormals();daj('zelazo',walec(.005,.005,.07,6),SZ+.07,1.475,.42,0,0,PI/2);S('la toalla','ręcznik',SZ+.07,1.14,.42,.22)}
     S('el retrete','wygódka, ubikacja',0,1.3,GL,.75,{duzy:1});S('el cubo','wiadro',.36,.26,.12,.12);S('el gancho','gwóźdź, haczyk',SZ+.07,1.47,.42,.05);
     const mur=(a,b,c,d,q)=>{const n=Math.ceil(Math.hypot(c-a,d-b)/.22);for(let i=0;i<=n;i++){const m=V(a+(c-a)*i/n,0,b+(d-b)*i/n).applyMatrix4(tu());X.przeszkody.push({x:m.x,z:m.z,r:q})}};mur(-SZ,-GL,SZ,-GL,.10);mur(-SZ,-GL,-SZ,GL,.10);mur(SZ,-GL,SZ,GL,.10);mur(-SZ+.05,GL,SZ-.05,GL,.10);mur(SZ+.42,-.28,SZ+.42,-.28,.27);mur(SZ+.36,.15,SZ+.36,.68,.16)})}
+/* poranne mycie: łapy do miednicy, potem do pyska. Miejsce liczy się z GDZIE, więc idzie za podwórkiem */
+const LAVARSE={v:['lavarse','myć się'],zd:['El Zorro se está lavando la cara.','Zorro myje sobie pysk.'],k:[0,.72,.42],rz:{},
+  r(t,u){const c=(t%4.2)/4.2,g=c<.34?0:c<.46?(c-.34)/.12:c<.80?1:c<.92?1-(c-.80)/.12:0,q=g*g*(3-2*g),tr=sin(t*13)*.022;for(const i of [0,1]){const e=i?-1:1;u.chwyt(i+1,e*(.075+.012*(1-q))+tr*(1-q),.73+.27*q+tr*q*e,.42-.18*q)}return{l:-1.1,p:-1.1,poch:.34-.20*q}}};
+let tuStoi=null;
+export function aseo(id,C){if(id!=='ladron'||C.h<10.2||C.h>=10.75)return null;
+  tuStoi??=(()=>{const [wx,wz,wr,x0,z0,k]=GDZIE,p=V(x0,0,z0).applyMatrix4(macierz(wx,0,wz,wr)),m=macierz(p.x,0,p.z,wr+k),a=V(SZ+.36+.60,0,.32).applyMatrix4(m),b=V(SZ+.36,0,.32).applyMatrix4(m);return{x:a.x,z:a.z,k:Math.atan2(b.x-a.x,b.z-a.z)}})();
+  return{...tuStoi,pilne:1,zaj:LAVARSE}}

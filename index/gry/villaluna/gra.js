@@ -42,7 +42,7 @@ import {RenderPass} from './vendor/postprocessing/RenderPass.js';
 import {UnrealBloomPass} from './vendor/postprocessing/UnrealBloomPass.js';
 import {LINA_W} from './torre.js';
 import {stworzCierre} from './cierre.js';
-import {stworzGalerie} from './galeria.js';import {stworzZdanko} from './zdanko.js';
+import {stworzGalerie} from './galeria.js';import {stworzZdanko} from './zdanko.js';import {aseo} from './retrete.js';
 const {THREE,V,dotyk,spokojnie,kl,gl,mix,scena,kam,rend,czas,slonceU,slonceK,mat,macierz,w,daj,grupa}=X;
 const $=id=>document.getElementById(id),el=(t,k,x)=>{const e=document.createElement(t);if(k)e.className=k;if(x!=null)e.textContent=x;return e},losuj=n=>Math.random()*n|0,tasuj=a=>{for(let i=a.length-1;i>0;i--){const j=losuj(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 const esT=(t,k='es')=>{const e=el('p',k,t);e.lang='es';return e},F=window.FABULA,esB=t=>{const e=el('b','',t);e.lang='es';return e};
@@ -381,7 +381,7 @@ function rzuca(id,es,pl,zawsze){[es,pl]=wPore(es,pl,S.h);const n=$('napis'),t=es
 /* myśl gracza: napis na dole, bez głosu */
 function doSiebie(es){const n=$('napis');clearTimeout(rzuca.t);n.replaceChildren(el('p','kto',P.imie||'Yo'),esT(es));n.hidden=false;rzuca.t=setTimeout(()=>n.hidden=true,3600+es.length*70)}
 const stworzZycieWsi=()=>stworzZycie({npc,ja,LUDZIE,ZACZEPKI,wCioci,rosaPrzy,ludzie:uCzego,mowi:rzuca,czasGry:()=>({dz:S.dz,h:S.h}),
-  cel:id=>questy.cel(id)||ladunek.cel(id)||(id==='mar'?korba.cel()||statki.cel():null),wola:id=>questy.wola(id)||tablon.wola(id)||historie.wola(id)||goscina.wola(id),wraca:(id,C)=>goscina.wraca(id,C),prog:id=>izby.DOMY[domKogo(id)]?.prog,slychac:q=>goscina.razem(q)&&!ja.kryj&&!(q.iz&&goscina.skrada()),plac:(id,C)=>talia.plan(id,C)||tablon.plan(id,C)||cierre.plan(id,C)||rodzina.plan(id,C),zajety:id=>!$('mowa').hidden&&ja.rozmowca===id||!!ja.idzie&&Math.hypot(ja.idzie.x-npc[id].x,ja.idzie.z-npc[id].z)<1.4,wolno:()=>gram&&!otwarte()&&!ja.lezy&&!ja.siedzi&&!ja.jask&&!ja.ap&&P.intro>1&&!ja.stol});
+  cel:id=>questy.cel(id)||ladunek.cel(id)||(id==='mar'?korba.cel()||statki.cel():null),wola:id=>questy.wola(id)||tablon.wola(id)||historie.wola(id)||goscina.wola(id),wraca:(id,C)=>goscina.wraca(id,C),prog:id=>izby.DOMY[domKogo(id)]?.prog,slychac:q=>goscina.razem(q)&&!ja.kryj&&!(q.iz&&goscina.skrada()),plac:(id,C)=>talia.plan(id,C)||tablon.plan(id,C)||cierre.plan(id,C)||aseo(id,C)||rodzina.plan(id,C),zajety:id=>!$('mowa').hidden&&ja.rozmowca===id||!!ja.idzie&&Math.hypot(ja.idzie.x-npc[id].x,ja.idzie.z-npc[id].z)<1.4,wolno:()=>gram&&!otwarte()&&!ja.lezy&&!ja.siedzi&&!ja.jask&&!ja.ap&&P.intro>1&&!ja.stol});
 function ruchOsoby(i,d){if(i===nr||!S.osoby[i]||!gram)return;let q=osoby[i];const wy=S.osoby[i].w||{},zw=S.osoby[i].zw+JSON.stringify(wy);if(q&&q.zw!==zw){const{x,z,y,k}=q;usunOsobe(i);q=null;d={...d,x,z,y,k,...d}}if(!q){q=osoby[i]=Object.assign(figura(S.osoby[i].zw,1.35,wy),{zw,x:d.x,z:d.z,y:d.y,k:d.k,cx:d.x,cz:d.z});q.et=el('b','gracz');q.et.dataset.g=i;$('nazwy').append(q.et)}q.et.textContent=imie(i)+(d.ap?' 📷':'');Object.assign(q,{cx:+d.x||0,cz:+d.z||0,cy:(+d.y||0)+(d.s?podst(q):0),ck:+d.k||0,wj:!!d.j,siad:!!d.s,lezy:typeof d.l==='string'?d.l:null,dr:Number.isInteger(d.dr)?d.dr:null});if(Math.hypot(q.cx-q.x,q.cz-q.z)>12){q.x=q.cx;q.z=q.cz;q.y=q.cy}}
 const usunFigure=(q,cale)=>{scena.remove(q.b.m,q.sl);q.b.zwolnij(cale)};
 function usunOsobe(i){const q=osoby[i];if(!q)return;scena.remove(q.b.m,q.sl);q.b.zwolnij();q.et.remove();delete osoby[i]}
