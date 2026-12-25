@@ -509,3 +509,7 @@ N508|rosa|¡Suéltala en el corral, cielo, que luego no pone!|kury.js
 N509|maria|Esa pica. Cógela por debajo.|kury.js
 N510|pedro|Esa gallina ha visto más mundo que yo.|kury.js
 N511|luz|Déjalo donde lo has encontrado. Tiene su camino.|erizos.js
+N512|maria|Limpian el prado mejor que yo. Y no piden queso.|insectos.js
+N513|benito|Un grano cada una. Yo las llamo socias.|insectos.js
+N514|nico|¿Más grande que él? ¡Yo quiero verlo!|insectos.js
+N515|luis|La crisopa. De lejos parece un hada. De cerca, para una larva, es un león.|insectos.js

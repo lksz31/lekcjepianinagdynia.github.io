@@ -499,6 +499,20 @@ temporal|chwilowy|łac. temporalis
 `;
 /* rzeczowniki z rodzajnikiem */
 export const RZECZOWN=`
+boñiga|krowi placek|pochodzenie niepewne, prawdopodobnie przedrzymskie
+escarabajo|żuk|łac. ludowa scarabaius, od scarabaeus
+hormiga|mrówka|łac. formica
+hormiguero|mrowisko|od hormiga „mrówka”
+larva|larwa|łac. larva „maska, zjawa”: owad chowa się w niej przed światem
+pupa|poczwarka|łac. pupa „lalka”
+crisopa|złotook|gr. chrysos „złoto” + ops „oko”
+miga|okruch, miękisz chleba|łac. mica „okruszek”
+pelotero|ten, kto toczy kulkę|od pelota „piłka”
+pelota|piłka|dawne franc. pelote, od łac. pila „kula”
+prado|łąka, pastwisko|łac. pratum
+socio|wspólnik|łac. socius „towarzysz”
+hada|wróżka|łac. fata „boginie losu”
+insecto|owad|łac. insectum „ponacinany”
 pluma|pióro|łac. pluma; stąd też pluma do pisania
 retal|skrawek materiału|kat. retall, od retallar „przycinać”
 puñado|garść|od puño „pięść” (łac. pugnus)
@@ -1826,6 +1840,8 @@ la hojarasca|suche, opadłe liście|od hoja „liść”
 `;
 /* czasowniki; czwarte pole: zmiana w rdzeniu (ie, ue, i), y – z „y” w środku, albo własne formy */
 export const CZASOWN=`
+enterrar|zakopywać, grzebać|od tierra „ziemia”
+chocar|zderzać się|prawdopodobnie dźwiękonaśladowcze
 masticar|żuć|łac. masticare, z gr. mastichan „zgrzytać zębami”
 pinchar|kłuć|prawdopodobnie z punchar × picar
 fiar|ufać, dawać na kredyt|łac. fidere „ufać”

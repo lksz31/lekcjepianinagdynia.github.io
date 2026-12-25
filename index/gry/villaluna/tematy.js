@@ -48,6 +48,10 @@ Traigo pescado y marisco.|el marisco|owoce morza|vender pescado almejas ostras m
 ¿Tu gata es blanca o gris?|la gata|kotka|gata blanca gris color
 ¿De quién es el gato del puerto?|el gato|kot|gato puerto quién
 ¿De quién es la gata de tres colores?|la gata|kotka|gata tres colores quién
+¿Qué hacen los escarabajos con la bola?|el escarabajo|żuk|hacen escarabajos bola pelotero
+Las hormigas se llevan tu trigo.|la hormiga|mrówka|hormigas llevan trigo grano
+He visto un escarabajo con una bola.|el escarabajo|żuk|visto escarabajo bola
+¿Qué insecto tiene los ojos de oro?|el insecto|owad|insecto ojos oro crisopa
 Mira a quién traigo.|en brazos|na rękach|mira traigo animal brazos
 Hay un nido de golondrinas en tu casa.|el nido|gniazdo|golondrinas golondrina pájaros nido
 ¿Está torcido el muelle?|el muelle|pomost|torcido recto

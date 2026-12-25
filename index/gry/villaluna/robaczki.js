@@ -15,7 +15,7 @@ export const rusza=n=>n in RUCH;
 /* nogi: [gdzie wychodzą z tułowia, długość, odstęp]. Wymach zależy od przebytej drogi: stopa na ziemi stoi w miejscu, a gdy owad przystanie, nogi też stoją.
    Sąsiednie nogi i obie strony idą na przemian, jak u prawdziwych owadów. Mrówki idą rzędem po wspólnej, wijącej się ścieżce. */
 const NOGI={escarabajo:[.026,.050,.028],mariquita:[.016,.022,.013],oruga:[.010,.018,.036],arana:[.012,.062,.022],mosca:[.006,.018,.007],avispa:[.007,.026,.008],ciempies:[.018,.022,.050],escarabajoCiego:[.016,.062,.018],opilion:[.020,.150,.060],pseudoescorpion:[.012,.040,.012],ciempiesBlanco:[.020,.036,.050],cangrejo:[.056,.055,.020],hormiga:[.0045,.018,.006]};
-function ozywNogi(m,n){const N=NOGI[n];if(!N)return m;const k=m.clone(),byl=m.onBeforeCompile,[x,l,o]=N.map(q=>+q),A=l*(n==='hormiga'?.30:.24),f=q=>q.toFixed(5),bok=n==='cangrejo';
+export function ozywNogi(m,n,N=NOGI[n]){if(!N)return m;const k=m.clone(),byl=m.onBeforeCompile,[x,l,o]=N.map(q=>+q),A=l*(n==='hormiga'?.30:.24),f=q=>q.toFixed(5),bok=n==='cangrejo';
   k.onBeforeCompile=(s,r)=>{s.vertexShader='attribute float aDr;\n'+s.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
     {float b=smoothstep(${f(x)},${f(x+l*.55)},abs(position.x)),f=aDr/${f(A)}+position.z*${f(PI/o)}+step(0.,position.x)*3.14159;
      ${bok?`transformed.x+=sin(f)*${f(A)}*b*step(position.y,.045);`:`transformed.z+=sin(f)*${f(A)}*b;`}transformed.y+=max(0.,cos(f))*${f(A*.55)}*b;
