@@ -1,7 +1,7 @@
 /* Villaluna: teren, kanion, morze, latarnia, wieś i domy. Tu powstaje to, co się nie zmienia, oraz domy budowane etapami. */
 import {rodowod} from './drzewo.js';
 import {CZ,CZ_MEBLI,uCioci,drobiazgi,stworzenia} from './slowa.js';import {zlejGlebe} from './gleba.js';import {kury} from './kury.js';import {domMlynarza} from './familia.js';import {podworko} from './era.js';import {mlyn,podlogaMlyna} from './molino.js';import {ogrodki} from './ogrodki.js';
-import {TERU,THREE,V,dotyk,rng,R,kl,gl,mix,scena,czas,slonceU,srodekU,fbm,MORZE,SW,srodekKan,MOST,ZEJSCIE,DROGI,odLinii,odDrogi,dnoKan,lustroRzeki,H,trawaTu,PLAC,mat,CZE,cele,przeszkody,macierz,tu,w,daj,zlej,grupa,klocek,decha,toczony,walec,luk,slowo,przeszkoda,pek,korona,zlejLiscie,pien,drzewoP,oliwka,cyprys,donica,okno,lampy,polac,dom,dzwonnica,plac,trawa,dachy,cienie,krople,stanKr,NX,NZ,GS,GSY,gX,gZ,KRAWEDZ} from './silnik.js';
+import {TERU,THREE,V,dotyk,rng,R,kl,gl,mix,scena,czas,slonceU,srodekU,fbm,MORZE,SW,srodekKan,srodekRzeki,lacha,skarpa,MOST,ZEJSCIE,DROGI,odLinii,odDrogi,dnoKan,lustroRzeki,H,trawaTu,PLAC,mat,CZE,cele,przeszkody,macierz,tu,w,daj,zlej,grupa,klocek,decha,toczony,walec,luk,slowo,przeszkoda,pek,korona,zlejLiscie,pien,drzewoP,oliwka,cyprys,donica,okno,lampy,polac,dom,dzwonnica,plac,trawa,dachy,cienie,krople,stanKr,NX,NZ,GS,GSY,gX,gZ,KRAWEDZ} from './silnik.js';
 import {gdzie,mokroD} from './dorzecze.js';
 import {zbudujMost} from './most.js';
 import {izba,umebluj} from './izby.js';
@@ -12,6 +12,7 @@ import {naSchodach,doUV} from './klif.js';
 import {krasowe,dachK,barwaKrasu} from './krasowe.js';
 import {wieza} from './wieza.js';
 import {nurt,barwaBrzegu} from './nurt.js';
+import {lachy} from './lachy.js';
 import {port} from './port.js';
 import {Pismo,kapnij} from './pismo.js';
 import {obejscia,stragan} from './obejscia.js';
@@ -85,7 +86,9 @@ export function krajobraz(){
   const n=(NX+1)*(NZ+1),ps=new Float32Array(n*3),ks=new Float32Array(n*3),us=new Float32Array(n*2),k=new THREE.Color(),W=NX+1;
   const barwa=(x,z,y,wn)=>{const t=trawaTu(x,z),f=fbm(x/90+3,z/90+3,12,3,140),mokro=gl(-24.6,-26,y);
     k.setRGB(mix(1.12,mix(.42,.80,f),t),mix(1,mix(.88,1.02,f),t),mix(.86,.34,t));
-    const pl=gl(-19,-23.2,y);k.lerp(new THREE.Color(1.55,1.36,1.02),pl);k.multiplyScalar(1-mokro*.35);
+    const pl=gl(-19,-23.2,y),dol=Math.abs(x-srodekKan(z))<22&&z>-50;k.lerp(new THREE.Color(1.55,1.36,1.02),pl);
+    /* łachy: jasny, a tuż nad wodą mokry piasek; podcięty brzeg: ciemniejsza, świeżo odsłonięta ziemia */
+    if(dol){const nad=y-lustroRzeki(z),la=lacha(x,z),sk=skarpa(x,z),fi=.93+.14*fbm(x/9+z/31,z/9,8,2,19);if(la>0)k.lerp(new THREE.Color(1.60*fi,1.38*fi,1.0*fi),la*gl(-1.2,-.2,nad));if(sk>0)k.lerp(new THREE.Color(1.12*fi,.84*fi,.56*fi),sk*gl(-.9,-.1,nad)*.9);if(nad<.34)k.multiplyScalar(1-.34*gl(.34,.06,nad)*Math.max(la,sk))}k.multiplyScalar(1-mokro*.35);
     const po=Math.max(Math.abs(x+42)-10.5,Math.abs(z-64)-8.5);if(po<0)k.lerp(new THREE.Color(.62,.45,.34),gl(0,-1.2,po));if(wKrasie(x,z))barwaKrasu(x,z,y,k,wn);if(gdzie(x,z)>=0)barwaBrzegu(x,z,y,k);return k};
   for(let j=0;j<=NZ;j++)for(let i=0;i<=NX;i++){const q=j*W+i,x=SW.x+i/NX*SW.w,z=SW.z+j/NZ*SW.d,y=HT[q];ps.set([x,y,z],q*3);us.set([x*.22,z*.22],q*2);barwa(x,z,y,0);ks.set([k.r,k.g,k.b],q*3)}
   const aP=new THREE.BufferAttribute(ps,3),aK=new THREE.BufferAttribute(ks,3),aU=new THREE.BufferAttribute(us,2),ns=new Float32Array(n*3),dx=SW.w/NX,dz=SW.d/NZ,v=V();
@@ -108,9 +111,9 @@ export function krajobraz(){
   for(let j=0;j<M;j++)for(let i=0;i<N;i++){const a=j*(N+1)+i,b=a+N+1;ix.push(a,b,a+1,b,b+1,a+1)}q.setAttribute('position',new THREE.Float32BufferAttribute(p2,3));q.setAttribute('color',new THREE.Float32BufferAttribute(k2,3));q.setIndex(ix);q.computeVertexNormals();scena.add(new THREE.Mesh(q,new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,side:THREE.DoubleSide})));
   const mo=new THREE.Mesh(new THREE.PlaneGeometry(9000,9000).rotateX(-Math.PI/2),mat.morze);mo.position.set(0,MORZE,-4400);scena.add(mo);
   // rzeka na dnie kanionu
-  const rp=[],ru=[],ri=[];for(let i=0;i<=120;i++){const z=mix(259,-70.5,i/120),x=srodekKan(z),y=lustroRzeki(z);for(const s of [-1,1]){rp.push(x+s*9,y,z);ru.push(s,z*.1)}if(i<120){const a=i*2;ri.push(a,a+1,a+2,a+1,a+3,a+2)}}
+  const rp=[],ru=[],ri=[];for(let i=0;i<=120;i++){const z=mix(259,-70.5,i/120),x=srodekRzeki(z),y=lustroRzeki(z);for(const s of [-1,1]){rp.push(x+s*9,y,z);ru.push(s,z*.1)}if(i<120){const a=i*2;ri.push(a,a+1,a+2,a+1,a+3,a+2)}}
   const rz=new THREE.BufferGeometry();rz.setAttribute('position',new THREE.Float32BufferAttribute(rp,3));rz.setAttribute('uv',new THREE.Float32BufferAttribute(ru,2));rz.setIndex(ri);rz.computeVertexNormals();const rm=new THREE.Mesh(rz,mat.rzeka);rm.receiveShadow=true;scena.add(rm);
-  cele.push({es:'el mar',pl:'morze',p:V(-20,-20,-130),r:26,q:V(-20,-14,-120),duzy:1},{es:'la montaña',pl:'góra',p:V(-560,70,420),r:170,q:V(-420,95,330),duzy:1},{es:'el cañón',pl:'kanion',p:V(srodekKan(60),-6,60),r:16,q:V(srodekKan(60),-2,60),dal:120},{es:'el río',pl:'rzeka',p:V(srodekKan(20),lustroRzeki(20),20),r:7,q:V(srodekKan(20),lustroRzeki(20)+1,20),dal:110},{es:'la playa',pl:'plaża',p:V(70,-24,-62),r:7,q:V(70,-23,-62),dal:90});
+  cele.push({es:'el mar',pl:'morze',p:V(-20,-20,-130),r:26,q:V(-20,-14,-120),duzy:1},{es:'la montaña',pl:'góra',p:V(-560,70,420),r:170,q:V(-420,95,330),duzy:1},{es:'el cañón',pl:'kanion',p:V(srodekKan(60),-6,60),r:16,q:V(srodekKan(60),-2,60),dal:120},{es:'el río',pl:'rzeka',p:V(srodekRzeki(20),lustroRzeki(20),20),r:7,q:V(srodekRzeki(20),lustroRzeki(20)+1,20),dal:110},{es:'la playa',pl:'plaża',p:V(70,-24,-62),r:7,q:V(70,-23,-62),dal:90});
 }
 
 /* ---------- szyldy: puste deski, na które wracają litery ---------- */
@@ -338,4 +341,4 @@ export function ptaki(){
   return t=>{for(const p of l){const u=p.userData,k=t*.22+u.f;p.position.set(u.x+Math.sin(k)*u.r,u.h+Math.sin(k*2.3)*1.2,u.z+Math.cos(k)*u.r);p.rotation.y=k+Math.PI/2;const q=Math.sin(t*5+u.f)*.35*(Math.sin(k*3)>0?1:.15);p.geometry.attributes.position.setY(2,q);p.geometry.attributes.position.setY(4,q);p.geometry.attributes.position.needsUpdate=true}};
 }
 for(const n in CZ_MEBLI)(MEBLE[n][5]??=[]).push(...CZ_MEBLI[n]);
-export function zbuduj(){Object.assign(CZE,CZ);plac();wies();okolica();domCioci();obejscia();uCioci();rodowod();rosliny();drobiazgi();stworzenia();krasowe();nurt();wieza();port();mlyn();domMlynarza();podworko();umebluj();okiennice();zapasy();kury();ogrodki();zlej();zlejGlebe(scena);dachy();cienie();zlejLiscie()}
+export function zbuduj(){Object.assign(CZE,CZ);plac();wies();okolica();domCioci();obejscia();uCioci();rodowod();rosliny();drobiazgi();stworzenia();krasowe();nurt();lachy();wieza();port();mlyn();domMlynarza();podworko();umebluj();okiennice();zapasy();kury();ogrodki();zlej();zlejGlebe(scena);dachy();cienie();zlejLiscie()}

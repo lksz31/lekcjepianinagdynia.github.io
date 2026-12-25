@@ -1,7 +1,7 @@
 /* Drobne stworzenia. W pamięci jest po jednym wzorze każdego gatunku, a rysowane są tylko te, które są parę kroków od gracza:
    jedne mieszkają na stałe w swoich miejscach (LISTA), inne wychodzą z trawy, błota i spod drzew tam, gdzie akurat się idzie.
    Kto gdzie mieszka danego dnia, wynika z numeru dnia i miejsca, więc dwie osoby obok siebie widzą to samo. */
-import {THREE,V,scena,grupa,tu,macierz,kl,mix,gl,dotyk,trawaTu,srodekKan,lustroRzeki,PLAC,MORZE} from './silnik.js';
+import {THREE,V,scena,grupa,tu,macierz,kl,mix,gl,dotyk,trawaTu,srodekRzeki,lustroRzeki,PLAC,MORZE} from './silnik.js';
 import {ziemia,grunt} from './swiat.js';
 import {mokroD} from './dorzecze.js';import {jezD,bagD} from './kras.js';
 const {sin,cos,PI,hypot,min,max,abs,atan2,floor}=Math;
@@ -29,7 +29,7 @@ function podloze(x,z,noc){const m=mokroD(x,z);if(m<.15)return null;if(m<.8)retur
   const y=ziemia(x,z);if(hypot(x,z)<PLAC)return{g:GAT.bruk,s:.07};if(y<MORZE+.25)return null;if(y<MORZE+2.2&&z<-50)return{g:GAT.piasek,s:.12};
   const t=trawaTu(x,z);if(t>.4)return{g:noc?GAT.trawaNoc:GAT.trawa,s:.30};return{g:noc?GAT.ziemiaNoc:GAT.ziemia,s:.22}}
 const KR=1.15;
-const woda=(x,z,y)=>y<MORZE+.1||z>-66&&abs(x-srodekKan(z))<10&&y<lustroRzeki(z)+.1||x>10&&x<92&&z>45&&z<92&&(jezD(x,z)<.2||bagD(x,z)<.1);
+const woda=(x,z,y)=>y<MORZE+.1||z>-66&&abs(x-srodekRzeki(z))<10&&y<lustroRzeki(z)+.1||x>10&&x<92&&z>45&&z<92&&(jezD(x,z)<.2||bagD(x,z)<.1);
 export function stworzRobaczki({ja,wewn=()=>null}){
   let nast=0,bliskie=[],bylo='';const _m=new THREE.Matrix4(),_q=new THREE.Quaternion(),_e=new THREE.Euler(),_s=V(1,1,1),_p=V(),_l=new THREE.Matrix4();
   /* goście z trawy: komórki siatki wokół gracza; ta sama komórka tego samego dnia ma tego samego lokatora */

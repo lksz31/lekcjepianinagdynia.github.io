@@ -793,6 +793,11 @@ el dedo|palec|łac. digitus; por. „digitalny”
 el delantal|fartuch|od delante „z przodu”
 la derecha|prawa strona|łac. directus „prosty”
 el desastre|katastrofa|des + astro „zła gwiazda”
+el banco de arena|łacha piasku, ławica|banco „ława” (germ. bank) + de + arena „piasek” (łac. arena)
+el meandro|zakole rzeki, meander|łac. Maeander, z gr. Maíandros: kręta rzeka w Azji Mniejszej
+el talud|skarpa|fr. talus
+el canto rodado|otoczak|canto „kamyk” + rodado „toczony”, od rodar (łac. rotare)
+el tronco varado|pień wyrzucony na brzeg|tronco „pień” + varado, od varar „osiąść na mieliźnie”
 la desembocadura|ujście (rzeki, strumyka)|od desembocar „uchodzić, wpadać do”, a to od boca „usta”
 la desgracia|nieszczęście|des- „bez” + gracia „łaska”
 el desorden|bałagan, nieład|des- + „orden” (porządek)
