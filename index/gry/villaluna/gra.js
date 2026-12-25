@@ -9,7 +9,7 @@ import {czasowniki,CZASOWNIKI,przyPracy,odloz} from './zajecia.js';
 import {stworzKsiazki,SLOWA_KSIAZEK} from './ksiazki.js';import {stworzKsiege} from './ksiega.js';import {stworzHistorie,SLOWA_HISTORII,IMIONA_HISTORII} from './historie.js';
 import {stworzSen,poraSnu} from './sen.js';import {stworzAlkowe} from './alcoba.js';
 import {stworzZdania,SLOWA_TABLICZEK} from './zdania.js';
-import {stworzTablon,SLOWA_TABLONU} from './tablon.js';import {stworzTalia,SLOWA_TALII} from './talia.js';
+import {stworzTablon,SLOWA_TABLONU} from './tablon.js';import {stworzTalia,SLOWA_TALII} from './talia.js';import {poczatek} from './powitania.js';
 import {stworzGoscine,dom as domKogo} from './goscina.js';import {stworzZapasy} from './zapasy.js';import {stworzKury} from './kury.js';import {stworzMlyn,MLYN,CZ as Mlyn} from './molino.js';import {stworzRodzine} from './era.js';import {stworzDrzewo} from './drzewo.js';import {stworzOgrodki} from './ogrodki.js';
 import {Pismo,tykPisma,kapnij} from './pismo.js';
 import {RZECZY,PLONY,NARZEDZIA,RYBY,BUDOWA,LUDZIE,ZACZEPKI,DARY,POZWOLENIE,OBIAD,wPore} from './dane.js';import {stworzZycie} from './zycie.js';import * as Dz from './dzialka.js';import {odswiezSiatke,trasa} from './chodzenie.js';import {GRACZE_L} from './litery-dane.js';
@@ -570,7 +570,7 @@ function oCzym(id){
   /* pogawędka: każdy temat raz dziennie, a po odpowiedzi rozmowa trwa dalej */
   const g=P.gadane[id]?.d===S.dz?P.gadane[id].l:[];if(l.odp)l.odp.forEach(([a,b],i)=>{if(!g.includes(i))o.push({es:a[0],pl:a[1],f:()=>{P.gadane[id]={d:S.dz,l:[...g,i]};zapisz();const n=b||F.nie;mow(id,n[0],n[1],oCzym(id),{wolna:id})}})});
   o.push({es:'Hasta luego.',pl:'Do zobaczenia.',nieMow:1,f:()=>{}});return o}
-function zagadaj(id){const q=npc[id],l=LUDZIE[id];q.k0=Math.atan2(ja.x-q.x,ja.z-q.z);if(id==='rosa'&&P.intro===0)return obiad();if(P.intro>1&&questy.plotka(id))return;const m=questy.potem(id)||l.mowi||['Mi jardín echa de menos una palabra.','Mojemu ogrodowi brakuje jednego słowa.'];mow(id,m[0],m[1],oCzym(id),{wolna:id})}
+function zagadaj(id){const q=npc[id],l=LUDZIE[id];q.k0=Math.atan2(ja.x-q.x,ja.z-q.z);if(id==='rosa'&&P.intro===0)return obiad();if(P.intro>1&&questy.plotka(id))return;/* co zostało po queście, mówi się raz dziennie; poza tym każda rozmowa zaczyna się inaczej */const po=questy.potem(id),D=P.potD??={};let m=null;if(po&&D[id]!==S.dz){D[id]=S.dz;m=po}else{m=poczatek(id,l,{P,npc,h:S.h,dz:S.dz,los:Math.random,lub:i=>P.lub?.[i]||0,tablica:P.tabW===S.dz});if(m[3])Pytania.zapytane(id,m[0],m[3])}zapisz();mow(id,m[0],m[1],oCzym(id),{wolna:id})}
 function prosPozwolenie(){const pozniej={es:'Más tarde.',pl:'Później.',f:()=>{}};mow('luis',...POZWOLENIE.cena,P.monety>=Dz.CENA?[{es:'Aquí tienes las monedas.',pl:'Proszę, oto monety.',f:()=>zapytaj({es:'el permiso',pl:'pozwolenie',tytul:'Un papel para construir'},()=>{if(P.monety<Dz.CENA||P.narz.includes('permiso'))return;P.monety-=Dz.CENA;P.narz=Object.keys(NARZEDZIA).filter(n=>P.narz.includes(n)||n==='permiso');DZ.moneta();wybierz('permiso');zapisz();mow('luis',...POZWOLENIE.daje)})},pozniej]:[{es:'¿Cómo gano doscientas monedas?',pl:'Jak zarobię dwieście monet?',f:()=>mow('luis',...POZWOLENIE.jak)},pozniej])}
 /* gospodarz opowiada o swoim miejscu i nie wymawia słowa; we dwoje każda osoba dostaje inną połowę opowieści */
 /* na szyldzie zostaje to, co ktoś powiedział: rzecz albo nazwa miejsca */
