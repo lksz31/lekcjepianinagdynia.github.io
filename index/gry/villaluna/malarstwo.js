@@ -26,7 +26,7 @@ const mFarba=mk(`varying vec2 vUv;uniform sampler2D tO,tK;uniform vec2 uR,uPrz;u
   vec3 gW=vec3(0.,1.,0.);
   vec4 wiryK(vec3 w){gW=w;float N=13.,C=6.2831853/N,el=asin(clamp(w.y,-1.,1.));vec2 p=vec2(-atan(w.x,w.z),el),g=floor(p/C);
     vec2 k=vec2(1.,(sz(w.xz*3.1+vec2(el*4.,9.))-.5)*2.4);float m=0.,ph=0.;
-    for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){vec2 id=g+vec2(float(i),float(j));vec4 r=h4(vec2(mod(id.x+N*8.,N),id.y+40.)+517.);vec2 d=p-(id+.5+(r.xy-.5)*.6)*C;d.x*=max(.3,cos(el));float R=C*(.19+r.z*r.z*.34),l=length(d),v=exp(-l*l/(R*R))*(1.-uNoc*step(fract(r.x*7.31),.74));/* nocą zostaje co czwarty wir, i to bez żółtej tarczy w środku */
+    for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){vec2 id=g+vec2(float(i),float(j));vec4 r=h4(vec2(mod(id.x+N*8.,N),id.y+40.)+517.);vec2 d=p-(id+.5+(r.xy-.5)*.6)*C;d.x*=max(.3,cos(el));float R=C*(.19+r.z*r.z*.34),l=length(d),v=exp(-l*l/(R*R))*(1.-step(fract(r.x*7.31),mix(.66,.74,uNoc)));/* zostaje co trzeci, czwarty wir, i to bez tarczy w środku */
       k+=vec2(-d.y,d.x)/(l+.001)*(r.w<.5?-1.:1.)*v*4.5+d/(l+.001)*v*.7;if(v>m){m=v;ph=sin(l/(R*.125)+atan(d.y,d.x)*(r.w<.5?1.:-1.)-uT*.02);}}
     vec2 ds=naTarczy(w,uSlo),dm=naTarczy(w,uKsi);gS=length(ds);gM=length(dm);float vs=exp(-gS*gS/.030)*uWid.x,vm=exp(-gM*gM/.060)*uWid.y,vv=max(vs,vm);m*=1.-smoothstep(.10,.55,vv);vec2 q=vs>vm?ds:dm;k=mix(normalize(k),vec2(q.y,-q.x)/(length(q)+.001)*(1.+.0*ph),smoothstep(.06,.4,vv));
     /* przy latarni nie ma gwiezdnych wirów, a pociągnięcia obiegają lampę */
@@ -39,13 +39,21 @@ const mFarba=mk(`varying vec2 vUv;uniform sampler2D tO,tK;uniform vec2 uR,uPrz;u
   vec3 noca(float l,vec4 wr,vec4 r){float y=max(gW.y,0.),ch=sz(gW.xz/(.30+y)*1.7+4.),pa=wr.w*.5+.5;vec3 n=mix(vec3(.135,.265,.490),vec3(.030,.070,.225),smoothstep(-.04,.58,y+(ch-.5)*.22));
     n=mix(n,mix(vec3(.050,.105,.300),vec3(.175,.300,.540),smoothstep(.25,.75,pa)),wr.z*.55);n+=vec3(.105,.120,.165)*mleczna(gW)*smoothstep(.02,.25,y);n=mix(n,vec3(.165,.245,.400),smoothstep(.13,.36,l)*.40);
     n*=.84+.32*r.z;return mix(n,n*1.22+vec3(.012,.024,.045),step(.80,r.y)*.75);}
+  /* niebo w dzień: głębszy błękit w górze, mleczny nad horyzontem, obłoki z jasnym brzegiem i liliowym cieniem. Gdy słońce jest nisko:
+     złoto i morela po jego stronie, róż wyżej, a naprzeciwko chłodny fiolet */
+  vec3 dzienna(vec3 b,float l,vec4 wr,vec4 r){float y=max(gW.y,0.),ni=smoothstep(.34,.03,uSlo.y),fal=(sz(gW.xz/(.22+y)*vec2(2.2,3.4)+7.)-.5)*.20,h=clamp(y+fal*(.4+y),0.,1.),st=.5+.5*dot(normalize(gW.xz+1e-5),normalize(uSlo.xz+1e-5));
+    vec3 d=mix(mix(vec3(.80,.90,.95),vec3(.42,.67,.92),smoothstep(0.,.26,h)),vec3(.13,.36,.78),smoothstep(.18,.85,h));
+    vec3 z=mix(mix(vec3(.98,.70,.34),vec3(.96,.55,.46),smoothstep(.02,.16,h)),mix(vec3(.72,.50,.66),vec3(.24,.32,.62),smoothstep(.30,.75,h)),smoothstep(.12,.38,h)),p=mix(mix(vec3(.88,.66,.66),vec3(.60,.56,.76),smoothstep(.02,.22,h)),vec3(.22,.32,.62),smoothstep(.18,.70,h));z=mix(p,z,smoothstep(.15,.85,st));d=mix(d,z,ni);
+    /* obłoki: tam, gdzie prawdziwe niebo jest jaśniejsze i mniej niebieskie */float ob=smoothstep(.56,.84,l+(r.z-.5)*.10)*smoothstep(.34,.10,b.b-b.r)*smoothstep(.02,.14,y),ce=smoothstep(.30,.75,sz(gW.xz/(.22+y)*3.1+2.)+(r.x-.5)*.3);
+    vec3 o=mix(mix(vec3(.985,.985,.965),vec3(.80,.85,.93),ce*.75),mix(vec3(1.,.84,.62),vec3(.78,.56,.66),ce),ni);d=mix(d,o,ob*.88);
+    d=mix(d,d*mix(.90,1.08,smoothstep(.3,.7,wr.w*.5+.5)),wr.z*.8);return d*(.955+.09*r.x);}
   vec3 kolorNieba(vec3 b,vec4 wr,vec4 r){float l=dot(b,vec3(.3,.59,.11)),cie=clamp((b.r-b.b)*3.+.15,0.,1.)*(1.-uNoc),pa=wr.w*.5+.5;
     vec3 ni=mix(mix(vec3(.12,.36,.78),vec3(.80,.88,.93),smoothstep(.45,.82,l)),mix(vec3(.06,.13,.38),vec3(.24,.42,.72),smoothstep(.05,.30,l)),uNoc);
     vec3 ja=mix(vec3(.74,.87,.95),vec3(.55,.74,.86),uNoc),ci=mix(vec3(.12,.34,.74),vec3(.04,.09,.30),uNoc);
     vec3 nD=ni;ni=mix(ni,b*1.06,cie*.75);ja=mix(ja,vec3(1.,.86,.62),cie);ci=mix(ci,vec3(.78,.52,.56),cie*.8);
-    ni=mix(ni,mix(ci,ja,smoothstep(.30,.62,pa+(r.z-.5)*.4)),wr.z*mix(.50,.66,uNoc));
-    ni=mix(ni,mix(vec3(.94,.97,.99),vec3(.98,.79,.27),uNoc),smoothstep(.70,.92,wr.z)*.42*(1.-uNoc));
-    ni=mix(ni,r.w<.5?ci:ja,step(.76,r.y)*mix(.26,.0,uNoc)*(1.-wr.z*.8));if(uNoc>.01)ni=mix(ni,noca(l,wr,r),uNoc);
+    ni=mix(ni,mix(ci,ja,smoothstep(.30,.62,pa+(r.z-.5)*.4)),wr.z*mix(.26,.66,uNoc));
+    ni=mix(ni,mix(vec3(.94,.97,.99),vec3(.98,.79,.27),uNoc),0.);
+    ni=mix(ni,r.w<.5?ci:ja,step(.80,r.y)*mix(.12,.0,uNoc)*(1.-wr.z*.8));if(uNoc<.99)ni=mix(dzienna(b,l,wr,r),ni,.22);if(uNoc>.01)ni=mix(ni,noca(l,wr,r),uNoc);
     // blask wokół tarczy: jaśniejsze i ciemniejsze kręgi
     float ni0=smoothstep(.32,.02,uSlo.y),ks=.5+.5*sin(gS*74.+r.x*2.2),hs=exp(-gS*gS/.017)*uWid.x,km=.5+.5*sin(gM*56.+r.x*2.2),hm=exp(-gM*gM/.024)*uWid.y;
     ni=mix(ni,mix(mix(vec3(1.,.82,.36),vec3(1.,.95,.70),ks),mix(vec3(1.,.50,.20),vec3(1.,.76,.40),ks),ni0),clamp(hs*1.15,0.,.94));ni=mix(ni,mix(vec3(.38,.56,.70),vec3(.93,.88,.58),km),clamp(hm*.90,0.,.74));
