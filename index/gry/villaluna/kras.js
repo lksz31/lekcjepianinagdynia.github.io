@@ -67,6 +67,6 @@ export function rzezbaKrasu(x,z,h,dno,lus,srodek,dach=0){
       t=Math.min(t,lustroS(Math.min(x,81.8))-.45+.8*kG(.6,1.7,Math.abs(z-strumyk(Math.min(x,82)))));if((q<w+1.5||d<r+1.5)&&t<h)h=kM(h,t,k)}
     // urwisko pod wodospadem, jeziorko u jego stóp i odpływ do rzeki
     const zW=strumyk(81.8),r=z-zW+.8+n*1.1;if(x>80.5&&Math.abs(r)<14){const xf=82.5+.085*r*r+(Math.abs(r)>2?n*.9:0);h=Math.min(h,kM(h,dno+.35+n*.4,kG(xf,xf+2+Math.abs(r)*.12,x)));
-      const [px,pr]=KRAS.lej,p=Math.hypot(x-px,(z-zW)*.92)-pr+n*.5;if(p<1.4&&x>83.4)h=Math.min(h,kM(lus-1.6,lus+.7,kG(-2.6,1.2,p)));
+      const [px,pr]=KRAS.lej,p=Math.hypot(x-px,(z-zW)*.92)-pr+n*.5;if(p<1.4&&x>83.4)h=Math.min(h,kM(lus-3.3,lus+.7,kG(-3.1,1.2,p)));
       if(x>87&&x<srodek)h=Math.min(h,kM(lus-.8,h,kG(1.1,2.9+.9*kG(101,106,x),Math.abs(z-odplyw(x))+n*.22)))}}
   return h}
