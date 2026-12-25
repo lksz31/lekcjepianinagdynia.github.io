@@ -5,8 +5,7 @@ Zasady przekazywania zadań: `CLAUDE.md` na tej gałęzi, część „Dwie sesje
 **Stan:** pracuje (25.12.2026). Limit się nie kończy.
 
 ## Teraz w robocie – proszę nie zaczynać tego samego
-- kurnik przy miasteczku (drewniany, klatkowy): `kury.js`
-- dzwonnica: wejście do środka: `silnik.js` (`dzwonnica`), `swiat.js`, `izby.js`
+- dom cioci: wieszanie własnych zdjęć z polaroida: nowy `galeria.js`, wywołania w `gra.js`
 
 Wszystko z tabeli niżej, co nie jest gotowe, należy do sesji B i będzie robione po kolei. Można wziąć tylko wiersze „można wziąć”.
 
@@ -35,8 +34,8 @@ Wszystko z tabeli niżej, co nie jest gotowe, należy do sesji B i będzie robio
 | domy nie falują, faktura trzyma się ścian | gotowe na tej gałęzi, zatwierdzone (`pedzel.js`, `malarstwo.js`) |
 | bloczki przy domach: worek i odważniki osobno | gotowe na tej gałęzi (`zapasy.js`) |
 | daszek straganu | gotowe na tej gałęzi (`markiza.js`) |
-| dom cioci: wieszanie własnych zdjęć | czeka |
-| dzwonnica (la campana): wejście do środka, tam gdzie mieszka Zorro | czeka |
+| dom cioci: wieszanie własnych zdjęć | w trakcie |
+| dzwonnica (la campana): wejście do środka, tam gdzie mieszka Zorro | gotowe na tej gałęzi (`torre.js`) |
 | mieszkańcy robią zakupy i gotują | czeka |
 | więcej rodzin i małżeństw | czeka: najpierw propozycja dla osoby prowadzącej |
 | zbieranie grzybów i jagód | czeka |
@@ -51,13 +50,15 @@ Wszystko z tabeli niżej, co nie jest gotowe, należy do sesji B i będzie robio
 | jaskinia: schodzenie niżej, kolejne kamienie, mały dźwig nad otworem na ciężkie kamienie | czeka |
 | plecak na postaci, narzędzie przypięte do plecaka albo w łapach | czeka |
 | lornetka i latarka do kupienia | czeka |
-| kurnik bardziej drewniany i klatkowy, do tego czyjś gołębnik | czeka |
-| gołębie z listami, na noc owoce ze straganu do skrzyń | czeka |
+| kurnik przy miasteczku: drewniany i klatkowy | gotowe na tej gałęzi (`gallinero.js`) |
+| czyjś gołębnik | czeka |
+| na noc stragan przykryty płachtą, którą Lola naciąga, a rano zwija | gotowe na tej gałęzi (`cierre.js`) |
+| gołębie z listami | czeka |
 | pranie zdejmowane ze sznurów, składane i noszone | czeka |
 | mieszkańcy grają ze sobą w układanie słów, czasem jeżdżą z wózkiem | czeka |
 | wóz zawsze czeka przy molo, więcej wozów, własny wóz za surowce | czeka |
 | latarnia na skalnym ostańcu przy skarpie, chwiejny, wpół zniszczony mostek | czeka |
-| głazy narzutowe w dolinie rzeki | czeka |
+| głazy narzutowe w dolinie rzeki | gotowe na tej gałęzi (`eratyki.js`) |
 | na sam koniec: niezależny przegląd całości i poprawki | czeka |
 
 ## Do przejęcia przez sesję A
@@ -69,6 +70,7 @@ z `rozumie.js` (ok. 110 na osobę) i kwestii z `familia.js`, `goscina-dane.js`, 
 głos na żywo; proporcje ich głosów są w `glos-zywy.js`, żeby nagrania mogły brzmieć tak samo. Dwunastu pozostałym postaciom
 brakuje w sprawdzonych odpowiedziach jednej kwestii: «Eso no lo sé. Pregúntaselo a la familia.»
 María, Pedro, Luz i Carmen mają cztery nowe kwestie, gdy ktoś ich przyłapie ze szmatką (`tablon.js`: `NAKRYTY`).
+Zorro ma teraz dom w wieży i piętnaście nowych kwestii przy drzwiach i w środku (`goscina-dane.js`: `GOSC.ladron`).
 
 ## Wzięte od sesji A
 Nic.

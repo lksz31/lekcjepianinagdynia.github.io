@@ -11,10 +11,10 @@ import {staj} from './chodzenie.js';
 import {RODZINA,DOMOWNICY} from './familia.js';
 const {V,mix,kl}=X,{sin,cos,PI,abs,min,max,hypot,atan2}=Math,obr=(k,c,t)=>k+atan2(sin(c-k),cos(c-k))*t,miek=t=>t*t*(3-2*t);
 /* wr: wraca, s: zasypia, w: wstaje, wy: wychodzi */
-export const RYTM={benito:{wr:20.2,s:22,w:6,wy:7.1},carmen:{wr:21.1,s:22.5,w:6.4,wy:8.1},nico:{wr:19.3,s:21,w:7,wy:7.8},trini:{wr:19.3,s:20.9,w:7.1,wy:7.8},paco:{wr:20.8,s:21.3,w:4.5,wy:7.4},maria:{wr:20.6,s:21.7,w:5.5,wy:7.2},ines:{wr:21,s:23,w:6.5,wy:7.6},luis:{wr:21.2,s:1,w:8,wy:8.6},pedro:{wr:20.9,s:22.5,w:6,wy:7.3},duende:{wr:20.4,s:5.6,w:8.6,wy:9},luz:{wr:21.3,s:3.2,w:9.4,wy:9.8},kram:{wr:20.7,s:22,w:6,wy:7}};
+export const RYTM={benito:{wr:20.2,s:22,w:6,wy:7.1},carmen:{wr:21.1,s:22.5,w:6.4,wy:8.1},nico:{wr:19.3,s:21,w:7,wy:7.8},trini:{wr:19.3,s:20.9,w:7.1,wy:7.8},paco:{wr:20.8,s:21.3,w:4.5,wy:7.4},maria:{wr:20.6,s:21.7,w:5.5,wy:7.2},ines:{wr:21,s:23,w:6.5,wy:7.6},luis:{wr:21.2,s:1,w:8,wy:8.6},pedro:{wr:20.9,s:22.5,w:6,wy:7.3},duende:{wr:20.4,s:5.6,w:8.6,wy:9},ladron:{wr:23.4,s:2.6,w:9.6,wy:10.2},luz:{wr:21.3,s:3.2,w:9.4,wy:9.8},kram:{wr:20.7,s:22,w:6,wy:7}};
 /* kto zamyka na klucz i gdzie ten klucz leży; czujnosc: ile hałasu trzeba, żeby kogoś obudzić */
 /* kto zamyka na noc okiennice: María boi się chłodu, Luis spojrzeń, Pedro i Lola po prostu tak robią */
-const OKIEN={benito:1,maria:1,luis:1,pedro:1,kram:1},KLUCZ={luis:1,ines:1,kram:1},CZUJ={benito:1.35,carmen:.7,nico:1.2,trini:1.4,paco:1.25,maria:.9,ines:1,luis:1,pedro:1.5,duende:.8,luz:.6,kram:.95},MOC={luz:.42,luis:.55};
+const OKIEN={benito:1,maria:1,luis:1,pedro:1,kram:1},KLUCZ={luis:1,ines:1,kram:1},CZUJ={benito:1.35,carmen:.7,nico:1.2,trini:1.4,paco:1.25,maria:.9,ines:1,luis:1,pedro:1.5,duende:.8,ladron:.7,luz:.6,kram:.95},MOC={luz:.42,luis:.55};
 const miedzy=(h,a,b)=>a<b?h>=a&&h<b:h>=a||h<b,los=(...a)=>{let h=2166136261;for(const c of a.join('|'))h=Math.imul(h^c.charCodeAt(0),16777619);h^=h>>>15;h=Math.imul(h,2246822519);return((h^h>>>13)>>>0)/4294967296};
 const DOBRZE={es:'Ya me voy.',pl:'Już idę.'},CO={carmen:['remover'],paco:['amasar'],maria:['remover'],luis:['leer'],luz:['remover'],duende:['bailar']};
 /* w jednym domu może mieszkać kilka osób: dom ma swoją nazwę, a każdy domownik własne łóżko, krzesło i zajęcie */

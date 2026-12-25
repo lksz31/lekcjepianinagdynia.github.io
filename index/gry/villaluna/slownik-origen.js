@@ -1427,6 +1427,21 @@ la perla|perła|łac. perna „udziec” (od kształtu muszli)
 el permiso|pozwolenie|łac. permissum
 el perro|pies|pochodzenie nieznane: jedna z zagadek hiszpańskiego
 la persona|osoba|łac. persona „maska aktora”
+la jaula|klatka|łac. caveola „mała klatka”
+el listón|listwa|od lista „pasek”
+la tejuela|gont|od teja „dachówka”
+la portezuela|drzwiczki|od puerta „drzwi”
+la persiana|żaluzja, roleta|od Persji, przez fr. persienne
+el bloque errático|głaz narzutowy, eratyk|bloque z fr. bloc; errático od łac. errare „błądzić”
+la veta de cuarzo|żyła kwarcu|veta od łac. vitta „wstążka”; cuarzo z niem. Quarz
+el liquen|porost|łac. lichen z greckiego
+el granito|granit|z wł. granito „ziarnisty”, od grano „ziarno”
+la baraja|talia kart|od barajar „tasować”
+el hornillo|kuchenka, prymus|od horno „piec”
+el cazo|rondelek|zapewne z łac. cattia „chochla”
+la trampilla del techo|klapa w suficie|trampilla od trampa „pułapka”
+la lona|płachta, plandeka|od miasta Olonne we Francji, gdzie tkano płótno
+enrollar|zwijać|od rollo „rolka”, łac. rotulus
 la pesa|odważnik; ciężarek|od pesar „ważyć”
 la pesca|połów|od pescar
 el pescado|ryba (na talerzu)|łac. piscis
