@@ -5,6 +5,7 @@ import * as W from './swiat.js';
 import {HISTORIE} from './historie-dane.js';
 import {tom} from './ksiazki.js';
 import {osJaskini} from './kras.js';
+import {swiec} from './swiatlo-latarni.js';
 import {polW,wJaskini} from './krasowe.js';
 import {p3,DZWIG_U as DUS} from './port.js';
 const {THREE,V,w,macierz,daj,grupa,klocek,walec,toczony,scena,cele,rng,mat,spokojnie}=X,{sin,cos,PI,hypot,min,max,abs,floor}=Math,ILE=HISTORIE.length,kl=(x,a=0,b=1)=>min(b,max(a,x)),gl=(a,b,x)=>{x=kl((x-a)/(b-a));return x*x*(3-2*x)};
@@ -13,6 +14,8 @@ const goly=t=>t.toLowerCase().match(/[\p{L}]+/gu)||[],los=(...a)=>{let h=2166136
 export const TRUDNE=HISTORIE.map(h=>h.s.flatMap((s,i)=>[...s[0].matchAll(/\*([^*]+)\*/g)].map(m=>[m[1],i+1])));
 export const SLOWA_HISTORII=()=>HISTORIE.flatMap(h=>[...h.w.map(q=>[q[0],q[1]]),...h.x.map(q=>[q[0],q[1]]),...(h.r?[[h.r[1],h.r[2]]]:[])]);
 export const IMIONA_HISTORII=Object.fromEntries('Anselmo Benita Casilda Dorotea Elvira Evaristo Fermín Julián Nicanor Nora Ramón Robledo Tomás Vera'.split(' ').map(i=>[i.toLowerCase(),[i,'imię',''] ]));
+/* próba światła latarni: adres gry z dopiskiem ?latarnia=a, b albo c */
+const LAT=' abc'.indexOf(new URLSearchParams(location.search).get('latarnia')||' ');
 const FRAZA='todos oímos su voz',PROG=nr=>nr<6?0:nr<11?4:8;
 /* jak się je znajduje: nazwa, tłumaczenie, co zrobić */
 const CO={1:['el serrín','trociny','Remueve el serrín'],3:['la caja de lata','blaszane pudełko','Mira debajo de la lámpara'],4:['la caja de naranjas','skrzynka pomarańczy','Busca debajo de las naranjas'],5:['el espantapájaros','strach na wróble','Mira detrás del espantapájaros'],7:['la bicicleta','rower','Mira en la cesta'],8:['el abrigo','płaszcz','Mira en el bolsillo'],9:['la piedra suelta','luźny kamień','Levanta la piedra suelta'],10:['los platos','talerze','Mira detrás de los platos'],11:['el mostrador','lada','Mira debajo del mostrador'],12:['la barca','łódka','Mira debajo de la barca'],13:['la baldosa rota','pęknięta płytka','Levanta la baldosa rota'],14:['el tubo del mapa','tuba na mapę','Mira dentro del tubo'],15:['el libro caído','książka, która spadła','Recógelo']};
@@ -34,7 +37,7 @@ const KWESTIE=[
  [14,'luis',1,'El mapa no es mío. La cruz, sí.','Mapa nie jest moja. Krzyżyk tak.'],[14,'luis',2,'Llegué tarde una vez. A clase, digo. A clase.','Raz się spóźniłem. Na lekcję, znaczy. Na lekcję.'],
  [15,'paco',1,'¿Tú tampoco duermes?','Ty też nie śpisz?','swit'],[15,'ines',1,'¿Tú tampoco duermes?','Ty też nie śpisz?','swit'],[15,'luis',2,'Faltaba una hora. Nadie preguntó cuál.','Brakowało jednej godziny. Nikt nie spytał której.']];
 
-export function stworzHistorie({P,S,ja,nr,npc,zrob,gzik,el,esT,zapisz,DZ,Lektor,poznaj,mow,szeptem,wizja,kartka,zapytaj,wspolnie,ksiega,wCioci,wiatr,questStol}){
+export function stworzHistorie({P,S,ja,nr,npc,zrob,gzik,el,esT,zapisz,DZ,Lektor,poznaj,mow,szeptem,wizja,kartka,zapytaj,wspolnie,ksiega,wCioci,wiatr,questStol,wewn}){
   P.hist??={};P.kwH??={};const N=n=>HISTORIE[n-1],moje=n=>P.hist[n],dni=n=>S()?.ks?.[n]?S().dz-S().ks[n]:-1,mam=()=>new Set([...Object.keys(P.hist),...Object.keys(S()?.kz||{})]),wolna=n=>{const m=mam();m.delete(String(n));return m.size>=PROG(n)},noc=h=>h>=21||h<6.5;
   const K={},g={},CR=W.CIOCIA,H=X.H;let zbud=false,polka=null,czas=0,stoi=0,tykl=0,wJask=0,szmer=0,snop=0,snopT=0,cichy=0,okna4=0,pada=null,lampaP=null,bylaG=-1;
   const DOM=(k,R)=>{const x=sin(k)*R,z=cos(k)*R;return macierz(x,H(x,z),z,k+PI)},M={paco:DOM(.68,18.2),ines:DOM(1.92,18.4),luis:DOM(-.68,18.2),pusty:DOM(-1.92,18.4),wieza:macierz(-13.5,0,-17.5,.7),pedro:macierz(31,H(31,24),24,-2.35),kram:macierz(-6.6,H(-6.6,9.6),9.6,2.5),rosa:macierz(CR.x,CR.y+.22,CR.z,CR.ry),ogrod:macierz(CR.x,0,CR.z,CR.ry),strach:macierz(-51,H(-51,57),57,.7),latarnia:macierz(152,H(152,-34),-34)};
@@ -137,7 +140,7 @@ export function stworzHistorie({P,S,ja,nr,npc,zrob,gzik,el,esT,zapisz,DZ,Lektor,
   /* latarnia mruga: długo, krótko, długo; a potem raz w nocy zatrzymuje się na chwilę na osobie stojącej nad wodą */
   function latarnia(dt,t,ciemno){const b=W.BLASK,s=S(),p=(t%11),bl=p<2.2?1:p<2.7?0:p<3.3?1:p<3.8?0:p<6?1:p<6.5?0:1,m=spokojnie?.75+.25*gl(0,1,bl):bl?1:.12;
     if(snopT>0)snopT-=dt;else{const kr=dt*.5;if(ciemno>.5&&dni(9)>=1&&P.snop!==s.dz&&ja.y<X.MORZE+7&&ja.z<-52){const c=Math.atan2(ja.x-b.position.x,ja.z-b.position.z),r=((c-snop)%PI+PI)%PI;if(r<kr+.004){snop+=r;snopT=3;P.snop=s.dz;zapisz()}else snop+=kr}else snop+=kr}
-    b.rotation.y=snop;b.userData.m.opacity=ciemno*.16*(snopT>0?1.5:m);b.visible=ciemno>.02&&!ja.jask}
+    b.rotation.y=snop;b.userData.m.opacity=ciemno*.16*(snopT>0?1.5:m);const tr=LAT||window.LATARNIA|0;b.visible=ciemno>.02&&!ja.jask&&!tr;const by=snopT>0?1.25:m;swiec.b=swiec.b===undefined?by:swiec.b+(by-swiec.b)*(1-Math.exp(-dt*7));swiec(tr,dt,b.position,snop,ciemno,swiec.b,X.kam.position,!ja.jask,W.grunt,!!wewn?.())}
   /* zegar na wieży przeskakuje z trzeciej na piątą, dopóki ktoś nie przeczyta, dlaczego */
   const zegar=h=>{const g12=h%12;return g12>=4&&g12<5&&dni(15)<1?[5,0]:[g12,h%1]};
   /* okna gasną po pierwszej, a o czwartej zapalają się wszystkie naraz */
