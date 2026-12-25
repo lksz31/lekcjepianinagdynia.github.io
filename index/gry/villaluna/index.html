@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Alegreya+Sans:wght@400;500;700;800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="start/szkic.webp" media="(orientation:landscape)"><link rel="preload" as="image" href="start/szkic-p.webp" media="(orientation:portrait)">
-<link rel="stylesheet" href="styl.css?v=16">
+<link rel="stylesheet" href="styl.css?v=17">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 </head>
 <body>
@@ -45,22 +45,14 @@
 <section id="kreator" hidden aria-label="Karta pasażera"></section>
 <div id="czern" aria-hidden="true"></div><button id="pominFilm" type="button" hidden lang="es">Saltar</button>
 <main id="list" hidden>
-  <form id="kImie" class="krok"><label for="imie">Jak masz na imię?</label><input id="imie" maxlength="14" autocomplete="given-name" autocapitalize="words" spellcheck="false" enterkeyhint="next"><button>dalej</button></form>
-  <div id="kIlu" class="krok" hidden><p><span id="hej"></span>Grasz w pojedynkę czy z kimś?</p><div class="wybor"><button id="jade" type="button">w pojedynkę</button><button id="zKims" type="button">z kimś</button></div><div class="wybor male"><button id="postacB" type="button">zmień postać</button><button id="noweImie" type="button">zmień imię</button></div></div>
+  <input id="imie" type="hidden">
+  <div id="kMenu" class="krok"><div class="wybor pion"><button id="nowaGra" type="button">nowa gra</button><button id="dalejGra" type="button">kontynuuj</button></div></div>
+  <div id="kNowa" class="krok" hidden><p>Dotychczasowa gra i zdjęcia znikną.</p><div class="wybor pion"><button id="odNowa" type="button">zacznij od nowa</button><button class="wroc" type="button">wróć</button></div></div>
+  <div id="kIlu" class="krok" hidden><div class="wybor pion"><button id="jade" type="button">jednoosobowa</button><button id="zKims" type="button">wieloosobowa</button></div><div class="wybor male"><button id="postacB" type="button">zmień postać</button><button class="wroc" type="button">wróć</button></div></div>
   <div id="kKto" class="krok" hidden><p>Kto zaprasza?</p><div class="wybor"><button id="zapros" type="button">ja zapraszam</button><button id="mamK" type="button">mam kod</button></div><div class="wybor male"><button class="wroc" type="button">wróć</button></div></div>
   <form id="mamKod" class="krok" hidden><label for="kod">Wpisz kod od drugiej osoby</label><input id="kod" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false"><button>dołącz</button><div class="wybor male"><button class="wroc" type="button">wróć</button></div></form>
   <div id="kKod" class="krok" hidden><p>Wyślij drugiej osobie ten link albo kod:</p><div id="kodTu"></div><p class="cicho">Możesz ruszać od razu, ona dołączy w trakcie.</p><div class="wybor"><button id="dalejK" type="button">dalej</button></div></div>
   <p id="stan" role="status"></p>
-  <button id="jakB" type="button" aria-expanded="false" aria-controls="jakGrac">jak się gra</button>
-  <div id="jakGrac" class="papier" hidden>
-  <h2>Jak się gra</h2>
-  <p>Mieszkańcom odpowiadasz na głos, po hiszpańsku, więc przyda się mikrofon. Mowę rozpoznaje usługa Twojej przeglądarki. Bez mikrofonu też się da: odpowiedzi można wybierać ręką.</p>
-  <p>Można grać w pojedynkę albo z drugą osobą na jej własnym urządzeniu, przez internet. Drugą osobę zaprosisz też później, z notesu. Każda osoba tworzy swoją postać.</p>
-  <p>W grze wszystko jest po hiszpańsku. Dotknij słowa, a zobaczysz tłumaczenie i skąd pochodzi. Dotknij go drugi raz, a trafi do trudnych słów w notesie. Słowo na przycisku sprawdzisz, przytrzymując je dłużej.</p>
-  <p>Klikaj osoby i rzeczy, żeby coś z nimi zrobić. Przytrzymaj palec na ekranie albo przycisk myszy, a otworzy się koło z aparatem, notesem i narzędziami.</p>
-  <p class="dotykiem">Chodzisz, przesuwając kciukiem w lewym dolnym rogu, a stuknięcie w tym miejscu to skok.</p>
-  <p class="mysza">Chodzisz strzałkami albo klawiszami WSAD, spacja to skok, a mysz obraca widok. Zwróć środek ekranu ku osobie albo rzeczy i kliknij. Łapka pojawia się tylko wtedy, gdy jest coś do wyboru; żeby dotknąć słowa na karteczce, przytrzymaj R. Prawy przycisk wyjmuje i chowa aparat, a Esc uwalnia mysz.</p>
-  <button type="button" id="jakZ">zamknij</button></div>
 </main>
 <script src="vendor/peerjs.min.js"></script>
 <script src="wspolne/slowka.js"></script>
@@ -68,6 +60,6 @@
 <script src="wspolne/muzyka.js?v=2"></script>
 <script src="wspolne/mowa.js"></script>
 <script src="wspolne/glos.js"></script>
-<script type="module" src="gra.js?v=58"></script>
+<script type="module" src="gra.js?v=59"></script>
 </body>
 </html>

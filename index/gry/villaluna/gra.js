@@ -49,6 +49,8 @@ const {THREE,V,dotyk,spokojnie,kl,gl,mix,scena,kam,rend,czas,slonceU,slonceK,mat
 const $=id=>document.getElementById(id),el=(t,k,x)=>{const e=document.createElement(t);if(k)e.className=k;if(x!=null)e.textContent=x;return e},losuj=n=>Math.random()*n|0,tasuj=a=>{for(let i=a.length-1;i>0;i--){const j=losuj(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 const esT=(t,k='es')=>{const e=el('p',k,t);e.lang='es';return e},F=window.FABULA,esB=t=>{const e=el('b','',t);e.lang='es';return e};
 const trwale=(k,v)=>{if(window.PROBA)return;const n='memoes-villa-'+k;try{if(v===undefined)return JSON.parse(localStorage.getItem(n))??undefined;localStorage.setItem(n,JSON.stringify(v))}catch{}};
+/* „nowa gra” z menu: strona wczytuje się od nowa, a zapis znika tutaj, zanim ktokolwiek go przeczyta; ostatnia dawna gra zostaje pod „dawna-” */
+let swieza=false;try{if(sessionStorage.getItem('villa-nowa')){sessionStorage.removeItem('villa-nowa');swieza=true;const n='memoes-villa-';for(const k of ['p','s'])try{const v=localStorage.getItem(n+k);if(v)localStorage.setItem(n+'dawna-'+k,v)}catch{}for(const k of ['p','s','pokoj','foty','galeria','odbitki'])localStorage.removeItem(n+k)}}catch{}
 const PLSL={};for(const l of Object.values(window.SLOWKA))for(const s of l)PLSL[s[0]]=s[1];const HASLA=F.slowa.map(s=>({...s,pl:s.pl||PLSL[s.es]||s.es,id:s.es.split(' ').at(-1)}));
 
 /* ---------- stan ---------- */
@@ -988,16 +990,16 @@ function wejdzDoGry(){siatkowka.schowaj();Lektor.obudz();delete P.bezGlosu;Sluch
 const dane=()=>{P.imie=$('imie').value.trim()||P.imie||'';zapisz()};
 /* solo: bez pokoju w sieci; razem: pokój z kodem, a do gry można wejść od razu i poczekać już w środku */
 const ruszaj=()=>{dane();if(P.intro>0||window.BEZ_FILMU&&P.wyg)wejdzDoGry();else odPoczatku()};
-/* pytania na obrazie: najpierw imię, potem czy w pojedynkę; na raz widać jedno */
-const KROKI=['kImie','kIlu','kKto','mamKod','kKod'];
-function krok(id){for(const k of KROKI)$(k).hidden=k!==id;$('stan').textContent='';$('hej').textContent=P.imie?`Hej, ${P.imie}! `:'';const p=$(id).querySelector('input');if(p&&!dotyk)setTimeout(()=>p.focus({preventScroll:true}),60)}
-const poImieniu=()=>krok($('kod').value?'mamKod':'kIlu');
-$('kImie').onsubmit=e=>{e.preventDefault();if(!$('imie').value.trim()){const i=$('imie');i.classList.remove('trzesie');void i.offsetWidth;i.classList.add('trzesie');i.focus();return}window.Glosnia?.ctx();dane();poImieniu()};
-$('jade').onclick=$('dalejK').onclick=()=>{ruszaj();if(gram)zlapMysz()};$('postacB').onclick=()=>{dane();doKreatora()};$('postacB').hidden=!P.intro;$('noweImie').onclick=()=>krok('kImie');
-$('zKims').onclick=()=>krok('kKto');$('mamK').onclick=()=>krok('mamKod');for(const b of document.querySelectorAll('.wroc'))b.onclick=()=>{if($(KROKI[3]).hidden)krok('kIlu');else{$('kod').value='';krok('kKto')}};
+/* menu: nowa gra albo kontynuuj, potem jednoosobowa albo wieloosobowa; na raz widać jedno. Imię wpisuje się w kreatorze postaci */
+const KROKI=['kMenu','kNowa','kIlu','kKto','mamKod','kKod'];
+function krok(id){for(const k of KROKI)$(k).hidden=k!==id;$('stan').textContent='';$('dalejGra').hidden=!P.intro&&!P.wyg;$('postacB').hidden=!P.intro;const p=$(id).querySelector('input');if(p&&!dotyk)setTimeout(()=>p.focus({preventScroll:true}),60)}
+const doMenu=()=>krok($('kod').value?'mamKod':swieza?'kIlu':'kMenu');
+$('nowaGra').onclick=()=>{window.Glosnia?.ctx();krok($('dalejGra').hidden?'kIlu':'kNowa')};$('dalejGra').onclick=()=>{window.Glosnia?.ctx();krok('kIlu')};
+$('odNowa').onclick=()=>{try{sessionStorage.setItem('villa-nowa','1')}catch{}location.reload()};
+$('jade').onclick=$('dalejK').onclick=()=>{ruszaj();if(gram)zlapMysz()};$('postacB').onclick=()=>{dane();doKreatora()};
+$('zKims').onclick=()=>krok('kKto');$('mamK').onclick=()=>krok('mamKod');for(const b of document.querySelectorAll('.wroc'))b.onclick=()=>{if(!$('mamKod').hidden){$('kod').value='';krok('kKto')}else krok($('kKto').hidden?'kMenu':'kIlu')};
 $('zapros').onclick=()=>{dane();zaprosPokoj();$('kodTu').replaceChildren(kodPole(1));krok('kKod')};
 $('mamKod').onsubmit=e=>{e.preventDefault();const k=$('kod').value.trim().toUpperCase();if(!/^[A-Z2-9]{4}$/.test(k)){$('stan').textContent='Kod ma cztery znaki.';return}dane();$('stan').textContent='Łączę…';Siec.start('gosc',k)};
-$('jakB').onclick=$('jakZ').onclick=()=>{const j=$('jakGrac');j.hidden=!j.hidden;$('jakB').setAttribute('aria-expanded',!j.hidden);$(j.hidden?'jakB':'jakZ').focus()};
 /* do: jak daleko ma dojść zamalowywanie w trakcie etapu, ms: ile etap zwykle trwa */
 const CZASY=window.CZASY=[];const etap=async(t,cel,ms,f)=>{START.do(cel,ms,t);await START.klatka();const o=performance.now(),w=await f();CZASY.push([t,Math.round(performance.now()-o)]);return w};
 $('imie').value=P.imie;if(/^#[A-Za-z2-9]{4}$/.test(location.hash))$('kod').value=location.hash.slice(1).toUpperCase();
@@ -1012,4 +1014,4 @@ sklad=new EffectComposer(rend,new THREE.WebGLRenderTarget(4,4,{type:THREE.HalfFl
 addEventListener('resize',rozmiar);rozmiar();for(let n=0;n<MAKS;n++)if(!S.domy[n])S.domy[n]={etap:0,meble:[]};zastosuj();if(!window.RECZNIE)requestAnimationFrame(t=>{ost=t;klatka(t)});
 let rt=1000;window.VILLA={corro,charla,handel,setas,zdanko,uszy,wolanie,krzycz,campanario,wygodka,__f:()=>Sluch.ktoSlucha(),galeria,ptaki:()=>ptaki,Slownik,blysk:()=>swiec.b,talia,foty,Zywy,ladunek,statki,drwa,studnia,alkowa,dymki,rodowod,rodzina,Mlyn,robaczki,kury,molino,figura,rusz,zapasy,goscina,izby,Okiennice,RYCINY,mow,zamknij,WIEZA,jelenie,drabiny,wieza,ksiega,historie,malarz,probaWiatru,wiatr,siatkowka,zapytaj,tablon,poznaj,zdania,sen,ksiazki,tknij,kreator,film,Pytania,Rozum,Sluch,inaczej,swobodnie,questy,kolo,otworzKolo,slownik:Slownik,Lektor,ocenOdp,wybrane,zycie:()=>zycie,rosaTu,miejsceKoszt:()=>miejsceKoszt,lit,litery,idz,zlap,zlapana,wyjdzieStad,poraSnu,krok(n=1,dt=.05){for(let i=0;i<n;i++){rt+=dt*1000;czas.value+=dt;tykniecie(rt,dt);kursorTyk();ulozKarty(rt,dt)}},rysuj:()=>rysuj(.016),karty,ja,P,X,W,J,npc,osoby,Siec,Glos,zrob,akcja,aparat,zdjecie,schowajZdj,wKadrze,kam,zagadaj,notes,wybierz,zamknij,wewn,tykniecie,rozmiar,targ:handel.targ,katalog:handel.katalog,buduj,szukaj,wykonaj,HASLA,S:()=>S,nr:()=>nr,gram:()=>gram,korba,wozy,winda,oferta:()=>oferta,mapaJ:()=>mapaJ,klik,celuj,droga,scenaKart,wedka:()=>wedka,domy,meb,info:()=>({...rend.info.render,rozd})};
 /* pierwsze klatki gry powstają jeszcze za obrazem, potem domalowany obraz, tytuł i dopiero zaproszenie */
-{const L=$('list'),pokaz=()=>{if(!gram&&!film.jest()&&!kreator.jest()&&START.jest()){if(window.PROBA)return window.PROBA();L.hidden=false;if(P.imie)poImieniu();else krok('kImie')}};if(window.RECZNIE){START.precz();$('postep').textContent='';L.hidden=false;if(P.imie)poImieniu();else krok('kImie')}else{START.do(.96,2600,'Zapalam latarnie…');for(let i=0;i<40&&podObrazem<3;i++)await START.klatka();await START.pelny();await START.tytul('Villaluna');await START.tytulZnika();pokaz()}}
+{const L=$('list'),pokaz=()=>{if(!gram&&!film.jest()&&!kreator.jest()&&START.jest()){if(window.PROBA)return window.PROBA();L.hidden=false;doMenu()}};if(window.RECZNIE){START.precz();$('postep').textContent='';L.hidden=false;doMenu()}else{START.do(.96,2600,'Zapalam latarnie…');for(let i=0;i<40&&podObrazem<3;i++)await START.klatka();await START.pelny();await START.tytul('Villaluna');await START.tytulZnika();pokaz()}}

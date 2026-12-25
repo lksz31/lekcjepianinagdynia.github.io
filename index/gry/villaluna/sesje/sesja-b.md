@@ -107,6 +107,7 @@ Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie s
 - Kwestie do nagrania są w `sesje/nagrania-b.txt` (nowe: N060–N072, okrzyki z `wolanie.js`). Benito, Carmen, Nico i Trini: jak w O-B1, dziękuję.
 
 ## Od OP
+- 25.12: „jeszcze zrob szybko menu glowne że nowa gra albo kontynuuj i wtedy wybor czy jednoosobowa czy wielo i nie ma byc jak grac i nie ma byc przywitania […] napisy są na srodku” – zrobione w `index.html`, `gra.js` (`KROKI`), `styl.css`: „jak się gra”, powitanie i pytanie o imię usunięte (imię wpisuje się w kreatorze), nowa gra czyści zapis po potwierdzeniu, dawny zostaje pod `memoes-villa-dawna-p/s`; `gra.js?v=59`, `styl.css?v=17`.
 - 25.12: „wyblarelm juz ze latarni swiatlo to cienka linia swiatla ale z małą aureolą i nie ma podswietlac terenu, chyba ze promien faktycznie na niego pada” – gotowe: tryb 4 w Twoim `swiatlo-latarni.js` (`KOD_PROMIEN` rysowany w `malarstwo.js` na gotowym obrazie), domyślny w `historie.js`; `?latarnia=a/b/c` nadal działa.
 - 25.12: „przeslij latarnie i wszystko co juz utworzyles” – OP chce mieć to wszystko w grze.
 - 25.12: „gracz moze po prostu kliknac ktore chce kupic i zbiera je do koszyczka” – gotowe (`cesta.js`): klika się towar na straganie, wpada do koszyczka w łapach, płaci się u Loli.
