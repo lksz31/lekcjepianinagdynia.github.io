@@ -1,12 +1,12 @@
 /* Malowany obraz: gotową klatkę zamalowują trzy warstwy pociągnięć pędzla, od szerokich do drobnych.
    Pociągnięcia układają się wzdłuż kształtów, a przy obracaniu głowy jadą razem ze światem, nie z ekranem. */
-import {THREE,rend,scena,kam,dotyk,ciala} from './silnik.js';
+import {THREE,rend,scena,kam,dotyk,ciala} from './silnik.js';import {pedzelSwiata} from './pedzel.js';
 const spokojnie=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const VS='varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}';
 const cel=o=>new THREE.WebGLRenderTarget(4,4,{depthBuffer:false,generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter,magFilter:THREE.LinearFilter,...o});
 const obraz=cel({}),kier=cel({type:THREE.HalfFloatType}),farba=cel({generateMipmaps:false,minFilter:THREE.LinearFilter});
 const mk=(f,u)=>new THREE.ShaderMaterial({vertexShader:VS,fragmentShader:f,uniforms:u,depthTest:false,depthWrite:false,toneMapped:false});
-const U={tO:{value:obraz.texture},tK:{value:kier.texture},tF:{value:farba.texture},uR:{value:new THREE.Vector2()},uPrz:{value:new THREE.Vector2()},uSk:{value:1},uNoc:{value:0},uDrobne:{value:1},uNieb:{value:1},uPole:{value:1},uOstrz:{value:1},uT:{value:0},uKx:{value:new THREE.Vector3()},uKy:{value:new THREE.Vector3()},uKz:{value:new THREE.Vector3()},uSlo:ciala.slo,uKsi:ciala.ksi,uWid:ciala.wid,uTw:{value:Array.from({length:6},()=>new THREE.Vector4())}};
+const U={tO:{value:obraz.texture},tK:{value:kier.texture},tF:{value:farba.texture},uR:{value:new THREE.Vector2()},uPrz:{value:new THREE.Vector2()},uSk:{value:1},uNoc:{value:0},uDrobne:{value:1},uNieb:{value:1},uPole:{value:1},uOstrz:{value:1},uT:{value:0},uPlo:{value:.028},uKx:{value:new THREE.Vector3()},uKy:{value:new THREE.Vector3()},uKz:{value:new THREE.Vector3()},uSlo:ciala.slo,uKsi:ciala.ksi,uWid:ciala.wid,uTw:{value:Array.from({length:6},()=>new THREE.Vector4())}};
 /* kierunek kształtów (tensor struktury); wygładzają go mipmapy */
 const mKier=mk(`varying vec2 vUv;uniform sampler2D tO;uniform vec2 uR;uniform float uSk;
   vec3 s(float x,float y){return textureLod(tO,vUv+vec2(x,y)*uSk*1.6/uR,1.+log2(max(uSk,1.))).rgb;}
@@ -93,7 +93,8 @@ const mFarba=mk(`varying vec2 vUv;uniform sampler2D tO,tK;uniform vec2 uR,uPrz;u
     // oczy, litery i cienkie linie zostają czytelne
     vec3 k=textureLod(tK,vUv,1.).rgb;float d=sqrt(k.x+k.z),oq=smoothstep(.35,1.,os);c.rgb=mix(c.rgb,o,max((smoothstep(.05,.17,d)*mix(.50,.80,gran)+.10)*oq*mix(1.,ob,uNieb),tw*oq*(.10+.78*smoothstep(.012,.07,d))));
     gl_FragColor=vec4(clamp(c.rgb,0.,1.),c.a);}`,U);
-const mKon=mk(`varying vec2 vUv;uniform sampler2D tF;uniform vec2 uR,uPrz;uniform float uSk,uNoc,uNieb,uPole,uOstrz;
+let mSwiat=null;/* pociągnięcia przypięte do ścian zamiast do ekranu; włącza je malarz.swiat */
+const mKon=mk(`varying vec2 vUv;uniform sampler2D tF;uniform vec2 uR,uPrz;uniform float uSk,uNoc,uNieb,uPole,uOstrz,uPlo;
   float h1(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
   float sz(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1.,0.)),f.x),mix(h1(i+vec2(0.,1.)),h1(i+1.),f.x),f.y);}
   /* jak dokładnie namalowane: 1 w dużym środku, potem stopniowo coraz luźniej, bez rozmywania */
@@ -111,11 +112,13 @@ const mKon=mk(`varying vec2 vUv;uniform sampler2D tF;uniform vec2 uR,uPrz;unifor
     c=mix(c,vec3(1.,.975,.92),smoothstep(.86,1.06,l)*.16*br);
     c*=1.+sw*mix(.34,.26,os);
     // płótno pod farbą
-    vec2 p=(vUv*uR+uPrz)/uSk;float pl=(sin(p.x*2.1+sz(p*.25)*2.)*sin(p.y*2.1+sz(p*.25+9.)*2.))*.5+(sz(p*.8)-.5)*.8;c*=1.+pl*.028*(1.4-l);
+    vec2 p=(vUv*uR+uPrz)/uSk;float pl=(sin(p.x*2.1+sz(p*.25)*2.)*sin(p.y*2.1+sz(p*.25+9.)*2.))*.5+(sz(p*.8)-.5)*.8;c*=1.+pl*uPlo*(1.4-l);
     gl_FragColor=vec4(c,1.);}`,U);
 const sc=new THREE.Scene(),km=new THREE.OrthographicCamera(-1,1,1,-1,0,1),tr=new THREE.Mesh(new THREE.BufferGeometry().setAttribute('position',new THREE.Float32BufferAttribute([-1,-1,0,3,-1,0,-1,3,0],3)).setAttribute('uv',new THREE.Float32BufferAttribute([0,0,2,0,0,2],2)));tr.frustumCulled=false;sc.add(tr);
 const przejscie=(m,c)=>{tr.material=m;rend.setRenderTarget(c);rend.render(sc,km)};
-export const malarz={U,rozmiar(w,h){obraz.setSize(w,h);kier.setSize(Math.ceil(w/2),Math.ceil(h/2));farba.setSize(w,h);cien.setSize(Math.ceil(w/2),Math.ceil(h/2));mCien.uniforms.uPk.value.set(2/w,2/h);U.uR.value.set(w,h);malarz.pedzel=U.uSk.value=Math.max(.55,Math.min(w,h*1.25)/1120)},
+function farbaTeraz(sklad){U.uPlo.value=malarz.swiat?0:.028;if(!malarz.swiat)return mFarba;mSwiat??=mk(pedzelSwiata(mFarba.fragmentShader),{...U,tG:{value:null},uOd:{value:null},uSwi:{value:null},uPr:{value:new THREE.Matrix4()},uOko:{value:kam.position},uFoc:{value:1}});
+  const u=mSwiat.uniforms;u.tG.value=sklad.writeBuffer.depthTexture;u.uOd.value=kam.projectionMatrixInverse;u.uSwi.value=kam.matrixWorld;u.uPr.value.multiplyMatrices(kam.projectionMatrix,kam.matrixWorldInverse);u.uFoc.value=U.uR.value.y*.5/Math.tan(kam.fov*Math.PI/360);return mSwiat}
+export const malarz={U,swiat:0,rozmiar(w,h){obraz.setSize(w,h);kier.setSize(Math.ceil(w/2),Math.ceil(h/2));farba.setSize(w,h);cien.setSize(Math.ceil(w/2),Math.ceil(h/2));mCien.uniforms.uPk.value.set(2/w,2/h);U.uR.value.set(w,h);malarz.pedzel=U.uSk.value=Math.max(.55,Math.min(w,h*1.25)/1120)},
   /* przesunięcie śladów pędzla razem z obrotem głowy */
   kotwica(x,y){U.uPrz.value.set(x,y)},
   /* izba, w której stoi osoba grająca: jej okna rozjaśniają to, co blisko */
@@ -123,7 +126,7 @@ export const malarz={U,rozmiar(w,h){obraz.setSize(w,h);kier.setSize(Math.ceil(w/
   /* kartki, aparat i notes mają własną scenę: rysują się po farbie, więc pismo jest ostre */
   maluj(sklad,dt,karty){U.uT.value+=spokojnie?0:dt;const e=kam.matrixWorld.elements,h=Math.tan(kam.fov*Math.PI/360);U.uKx.value.set(e[0],e[1],e[2]).multiplyScalar(h*kam.aspect);U.uKy.value.set(e[4],e[5],e[6]).multiplyScalar(h);U.uKz.value.set(-e[8],-e[9],-e[10]);
     const a=rend.autoClear,s=rend.shadowMap.autoUpdate;sklad.renderToScreen=false;sklad.render(dt);
-    kopia.uniforms.t.value=sklad.readBuffer.texture;rend.autoClear=false;const m=mCien.uniforms;m.tG.value=sklad.writeBuffer.depthTexture;m.uOd.value=kam.projectionMatrixInverse;m.uSwi.value=kam.matrixWorld;m.uOg.value=.5/Math.tan(kam.fov*Math.PI/360);przejscie(mCien,cien);przejscie(kopia,obraz);przejscie(mKier,kier);przejscie(mFarba,farba);przejscie(mKon,null);
+    kopia.uniforms.t.value=sklad.readBuffer.texture;rend.autoClear=false;const m=mCien.uniforms;m.tG.value=sklad.writeBuffer.depthTexture;m.uOd.value=kam.projectionMatrixInverse;m.uSwi.value=kam.matrixWorld;m.uOg.value=.5/Math.tan(kam.fov*Math.PI/360);przejscie(mCien,cien);przejscie(kopia,obraz);przejscie(mKier,kier);przejscie(farbaTeraz(sklad),farba);przejscie(mKon,null);
     rend.shadowMap.autoUpdate=false;rend.clearDepth();if(karty)rend.render(karty,kam);rend.autoClear=a;rend.shadowMap.autoUpdate=s}};
 /* odległość od oka w punktach ostatniej klatki: po niej poznaje się, czy rzecz naprawdę widać na zdjęciu */
 const mGl=mk(`varying vec2 vUv;uniform sampler2D tG;uniform mat4 uOd;void main(){float g=textureLod(tG,vUv,0.).r;vec4 p=uOd*vec4(vec3(vUv,g)*2.-1.,1.);float v=(g>=.99999?255.:min(254.,-p.z/p.w))/256.;vec3 e=fract(v*vec3(1.,255.,65025.));e-=e.yzz*vec3(1./255.,1./255.,0.);gl_FragColor=vec4(e,1.);}`,{tG:{value:null},uOd:{value:null}});
