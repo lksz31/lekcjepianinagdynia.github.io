@@ -897,7 +897,7 @@ function tykniecie(t,dt){
   if(ja.ap)$('zblizenie').textContent=(1+ja.zoom*2.4).toFixed(1).replace('.',',')+'×'
   if(Siec.rola()&&t-pozOd>110){pozOd=t;ja.stol&&litery.przyStole()?Siec.wyslij({t:'poz',x:+ja.stolP.x.toFixed(2),z:+ja.stolP.z.toFixed(2),y:+ja.stolP.y.toFixed(2),k:+ja.stolP.k.toFixed(2),j:0,ap:0,s:1}):Siec.wyslij({t:'poz',x:+ja.x.toFixed(2),z:+ja.z.toFixed(2),y:+(ja.siedzi?ja.y+.28:ja.y+(ja.sk||0)).toFixed(2),k:+ja.k.toFixed(2),j:ja.jask?1:0,ap:ja.ap?1:0,...wozy.paczka(),...drabiny.pole(),...(ja.lezy&&!ja.lezy.wst?{l:ja.lezy.l}:{})})}
 }
-let windaRaz=0,skrzypOd=0;const _u1=V(),_u2=V();
+let windaRaz=0,skrzypOd=0;const _u1=V(),_u2=V();const cieP=V(),cieB=V(),cieG=V();
 /* obie łapy na drążku albo na dyszlach, widziane własnymi oczami */
 function rekami(dt){let p=null,k=ja.k;if(!ja.ap&&!otwarte())if(ja.drab){const c=drabiny.dlonie();if(c){p=c.p;k=c.k}}else if(zapasy.mycie()){const c=zapasy.dlonie();p=c.p;k=c.k}else if(ladunek.mam())p=ladunek.dlonie();else if(p=drwa.dlonie()||studnia.dlonie());else if(ja.woz){p=wozy.dlonie();k=wozy.widok(ja.woz.i)?.k??k}else if(ja.korba){const c=korba.drazek();if(c){p=[_u1.set(...c.l),_u2.set(...c.p)];k=c.k}}rece.trzymaj(p,k,dt)}
 function wspolne(t,dt){
@@ -906,7 +906,7 @@ function wspolne(t,dt){
   if(!ja.jask&&gram)wieza.jelenie(tykJeleni(S.h,dt,uCzego(),czas.value));tykOdpryskow(dt);if(!ja.jask){const j=poraTeraz?mix(1,.16,poraTeraz.noc):1,w=rend.domElement.height*.9;tykNurtu(czas.value);tykKrasu(czas.value,j,w);tykKaskady(j,w)}
   tykWiatru(czas.value,dt,{wn:!!wewn(),jask:ja.jask||gram&&wJaskini(ja.x,ja.z,ja.y),film:!gram,noc:poraTeraz?.noc||0});
   robaczki.tyk(dt,czas.value,S.dz,(poraTeraz?.noc||0)>.5);kury.tyk(dt,czas.value,poraTeraz?.noc||0,!gram);zapasy.tyk(dt,gosc()||!gram,poraTeraz?.noc||0);rodowod.tyk(dt,gram);historie.tyk(dt,czas.value,{wn:wewn(),film:!gram});tykPisma(dt);ptaki(czas.value);molino.tyk(dt,czas.value,S.h>19||S.h<7);if(gram&&!gosc())molino.host(dt);for(const g of W.lodzie){g.position.y=X.MORZE+Math.sin(czas.value*.8+g.userData.f)*.10;g.rotation.z=Math.sin(czas.value*.6+g.userData.f)*.045}X.niebo.position.copy(kam.position);X.srodekU.value.set(kam.position.x,kam.position.z);
-  const z=ja.wn>.5?16:34,kr=z*2/X.sm*4,prz=ja.wn>.5?0:19,fx=Math.round((kam.position.x+Math.sin(kotwK)*prz)/kr)*kr,fz=Math.round((kam.position.z+Math.cos(kotwK)*prz)/kr)*kr,c=X.slonce.shadow.camera,y=gram?ja.y:6;X.slonce.target.position.set(fx,y,fz);X.slonce.position.set(fx,y,fz).addScaledVector(slonceU.value,130);if(c.right!==z){c.left=c.bottom=-z;c.right=c.top=z;c.near=10;c.far=260;c.updateProjectionMatrix()}X.slonce.castShadow=!ja.jask;
+  const z=ja.wn>.5?16:34,kr=z*2/X.sm,prz=ja.wn>.5?0:19,c=X.slonce.shadow.camera,y=gram?ja.y:6;/* mapa cienia przesuwa się o całe piksele liczone od strony słońca, więc cienie na ścianach nie drżą w marszu */{const d=slonceU.value,p=cieP.set(kam.position.x+Math.sin(kotwK)*prz,y,kam.position.z+Math.cos(kotwK)*prz),b=cieB.set(0,1,0).cross(d).normalize(),g=cieG.copy(d).cross(b),u=p.dot(b),v=p.dot(g);p.addScaledVector(b,Math.round(u/kr)*kr-u).addScaledVector(g,Math.round(v/kr)*kr-v);X.slonce.target.position.copy(p);X.slonce.position.copy(p).addScaledVector(d,130)}if(c.right!==z){c.left=c.bottom=-z;c.right=c.top=z;c.near=10;c.far=260;c.updateProjectionMatrix()}X.slonce.castShadow=!ja.jask;
   const p=_v.copy(kam.position).addScaledVector(slonceU.value,1000).project(kam),q=slonceU.value.dot(kam.getWorldDirection(V()));X.koniec.uniforms.uSl.value.set(p.x*.5+.5,p.y*.5+.5,ja.jask||ja.wn>.5?0:gl(.15,.6,q));
 }
 

@@ -118,7 +118,7 @@ const sc=new THREE.Scene(),km=new THREE.OrthographicCamera(-1,1,1,-1,0,1),tr=new
 const przejscie=(m,c)=>{tr.material=m;rend.setRenderTarget(c);rend.render(sc,km)};
 function farbaTeraz(sklad){U.uPlo.value=malarz.swiat?0:.028;if(!malarz.swiat)return mFarba;mSwiat??=mk(pedzelSwiata(mFarba.fragmentShader),{...U,tG:{value:null},uOd:{value:null},uSwi:{value:null},uPr:{value:new THREE.Matrix4()},uOko:{value:kam.position},uFoc:{value:1}});
   const u=mSwiat.uniforms;u.tG.value=sklad.writeBuffer.depthTexture;u.uOd.value=kam.projectionMatrixInverse;u.uSwi.value=kam.matrixWorld;u.uPr.value.multiplyMatrices(kam.projectionMatrix,kam.matrixWorldInverse);u.uFoc.value=U.uR.value.y*.5/Math.tan(kam.fov*Math.PI/360);return mSwiat}
-export const malarz={U,swiat:0,rozmiar(w,h){obraz.setSize(w,h);kier.setSize(Math.ceil(w/2),Math.ceil(h/2));farba.setSize(w,h);cien.setSize(Math.ceil(w/2),Math.ceil(h/2));mCien.uniforms.uPk.value.set(2/w,2/h);U.uR.value.set(w,h);malarz.pedzel=U.uSk.value=Math.max(.55,Math.min(w,h*1.25)/1120)},
+export const malarz={U,swiat:1,rozmiar(w,h){obraz.setSize(w,h);kier.setSize(Math.ceil(w/2),Math.ceil(h/2));farba.setSize(w,h);cien.setSize(Math.ceil(w/2),Math.ceil(h/2));mCien.uniforms.uPk.value.set(2/w,2/h);U.uR.value.set(w,h);malarz.pedzel=U.uSk.value=Math.max(.55,Math.min(w,h*1.25)/1120)},
   /* przesunięcie śladów pędzla razem z obrotem głowy */
   kotwica(x,y){U.uPrz.value.set(x,y)},
   /* izba, w której stoi osoba grająca: jej okna rozjaśniają to, co blisko */
@@ -142,9 +142,10 @@ export function glebia(sklad,czekaj){const w=czekaj?320:640,h=Math.max(64,Math.r
 /* głębia → miękkie cienie w kątach i pod rzeczami (r) ile światła z okien dochodzi w głąb izby (g) i gdzie kończy się przedmiot (b) */
 const mCien=mk(`varying vec2 vUv;uniform sampler2D tG;uniform mat4 uOd,uSwi,uIz;uniform vec4 uOkna[6];uniform vec3 uIzba;uniform vec2 uPk;uniform float uOg,uDz,uYo;
   float h1(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
-  vec3 mj(vec2 u){vec4 p=uOd*vec4(vec3(u,textureLod(tG,u,0.).r)*2.-1.,1.);return p.xyz/p.w;}
+  /* zawsze środek piksela głębi: ten obraz jest o połowę mniejszy, więc bez tego punkt i jego głębia rozjeżdżały się i ściany pod ostrym kątem dostawały pionowe smugi */
+  vec3 mj(vec2 u){vec2 R=vec2(textureSize(tG,0));u=(clamp(floor(u*R),vec2(0.),R-1.)+.5)/R;vec4 p=uOd*vec4(vec3(u,textureLod(tG,u,0.).r)*2.-1.,1.);return p.xyz/p.w;}
   void main(){float g=textureLod(tG,vUv,0.).r;if(g>=.99999){gl_FragColor=vec4(1.,1.,0.,1.);return;}
-    vec3 P=mj(vUv),a=mj(vUv+vec2(uPk.x,0.))-P,b=P-mj(vUv-vec2(uPk.x,0.)),c=mj(vUv+vec2(0.,uPk.y))-P,d=P-mj(vUv-vec2(0.,uPk.y));vec3 n=normalize(cross(abs(a.z)<abs(b.z)?a:b,abs(c.z)<abs(d.z)?c:d));
+    vec3 P=mj(vUv),a=mj(vUv+vec2(uPk.x,0.))-P,b=P-mj(vUv-vec2(uPk.x,0.)),c=mj(vUv+vec2(0.,uPk.y))-P,d=P-mj(vUv-vec2(0.,uPk.y));if(vUv.x<uPk.x)b=a;if(vUv.x>1.-uPk.x)a=b;if(vUv.y<uPk.y)d=c;if(vUv.y>1.-uPk.y)c=d;vec3 n=normalize(cross(abs(a.z)<abs(b.z)?a:b,abs(c.z)<abs(d.z)?c:d));
     float gn=smoothstep(.006,.030,max(abs(a.z-b.z),abs(c.z-d.z))/-P.z);
     float R=mix(.75,.62,uIzba.z),r=clamp(R*uOg/-P.z,.006,.16),f=h1(gl_FragCoord.xy)*6.283,s=0.;
     for(int i=0;i<12;i++){float t=(float(i)+.6)/12.,k=f+float(i)*2.4;vec3 v=mj(vUv+vec2(cos(k)*uPk.x/uPk.y,sin(k))*r*t)-P;float l=dot(v,v);s+=max(0.,dot(v,n)-.02-.004*-P.z)/(l+.02)*(1.-smoothstep(R*R*.5,R*R*1.6,l));}

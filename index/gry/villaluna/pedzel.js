@@ -1,4 +1,4 @@
-/* Pociągnięcia pędzla przypięte do świata (próba, do gry po zgodzie osoby prowadzącej).
+/* Pociągnięcia pędzla przypięte do świata.
    W zwykłym malowaniu ślady pędzla leżą na siatce ekranu, więc gdy się idzie, ściany prześlizgują się pod nimi i krawędzie falują.
    Tutaj siatka leży na samej powierzchni: na ścianie, dachu albo ziemi. Głębia obrazu mówi, jaki punkt świata jest pod pikselem,
    a pochylenie wybiera płaszczyznę. Rozmiar pociągnięć na ekranie zostaje podobny: siatki różnią się dwukrotnie i przenikają się

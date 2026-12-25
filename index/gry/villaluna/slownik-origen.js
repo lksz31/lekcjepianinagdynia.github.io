@@ -1427,6 +1427,7 @@ la perla|perła|łac. perna „udziec” (od kształtu muszli)
 el permiso|pozwolenie|łac. permissum
 el perro|pies|pochodzenie nieznane: jedna z zagadek hiszpańskiego
 la persona|osoba|łac. persona „maska aktora”
+la pesa|odważnik; ciężarek|od pesar „ważyć”
 la pesca|połów|od pescar
 el pescado|ryba (na talerzu)|łac. piscis
 el pescador|rybak|łac. piscator

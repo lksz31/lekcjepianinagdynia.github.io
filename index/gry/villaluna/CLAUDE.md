@@ -22,6 +22,8 @@ Do osoby prowadzącej pisz po polsku, w formach neutralnych. Krótko mów, co ro
   - Tak samo mówi osobie prowadzącej i wpisuje w stanie „zadania skończone, limit jest”, gdy skończy swoje, a może jeszcze pracować.
   - **Najpierw własne zadania.** Cudze bierze się dopiero po skończeniu swoich i tylko, jeśli limit na to pozwala. Także wtedy,
     gdy druga sesja ma limit, ale skończyły jej się zadania, można oddać jej część swoich.
+  - **Zanim sesja zacznie nowe zadanie** (także takie, które osoba prowadząca podała dopiero co), wpisuje je u siebie w części „Teraz w robocie”
+    razem z plikami, które będzie zmieniać, i od razu wypycha sam ten wpis. Druga sesja czyta go przed wyborem swojego zadania i tych plików nie rusza.
   - Kto bierze zadanie, najpierw wpisuje je u siebie jako wzięte i wypycha, dopiero potem zaczyna. Po powrocie druga sesja sprawdza
     tę listę, żeby nikt nie robił tego samego dwa razy.
   - Nowych zadań szuka się po skończeniu swoich, nie co jakiś czas. Pliki są publiczne: nic o fabule.
@@ -63,7 +65,7 @@ Kto kończy swoje, pyta osobę prowadzącą, co dalej. Ilustracje do książek s
   `glosy-kur.js`: prawdziwe głosy kur i koguta z `dzwieki/kury.mp3` (jedyny wyjątek od dźwięków robionych w kodzie, na życzenie
   osoby prowadzącej; źródła i licencje w `dzwieki/LICENCJA.md`). `menu-dzwiek.js`: dźwięk ekranu startowego.
   `glos-zywy.js`, `mowa/`: głos na żywo dla zdań bez nagrania, ten sam model co w `glosy/` (w `glos-zywy.js` jest przepis na głos
-  każdej postaci). Model pobiera się z jsDelivr i jest sprawdzany sumą kontrolną. `rozplyw.js`: napisy rozpływają się przy znikaniu. `wyrazenia.js`: wyrażenia z kilku słów
+  każdej postaci). Model pobiera się z jsDelivr i jest sprawdzany sumą kontrolną. `rozplyw.js`: napisy rozpływają się przy znikaniu. `pedzel.js`: pociągnięcia pędzla leżą na ścianach, ziemi i dachach (nie na siatce ekranu), więc w marszu domy nie falują; niebo maluje po staremu `malarstwo.js`; `malarz.swiat=0` wraca do dawnego sposobu. Głębię czytać zawsze w środku piksela, inaczej na ścianach wychodzą smugi. `markiza.js`: płócienny daszek straganu. `proba-domek.js`: spacer próbny wokół jednego domu (nie jest częścią gry). `wyrazenia.js`: wyrażenia z kilku słów
   (nowe dopisuj tam, jeden wiersz na wyrażenie).
   `papier.js`: kartki rysowane na płótnie. `dymki.js`, `tematy.js`: tematy przy głowie. `rozumie.js`, `pytania.js`, `sluch.js`: rozumienie i słuch.
 - Rozmowa: `mow(kto, es, pl, [{es, pl, f}], opcje)`. **Każde nowe zdanie do powiedzenia dostaje wiersz w `tematy.js`**

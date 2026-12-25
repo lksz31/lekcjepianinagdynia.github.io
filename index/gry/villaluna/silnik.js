@@ -330,7 +330,7 @@ const PORY={
   dzien:{el:50,az:-140,sl:kS(1,.95,.86),mo:4.0,zen:kS(.10,.27,.66),hor:kS(.58,.74,.92),bl:kS(1,.93,.8),ch:kS(1.15,1.15,1.15),mg:.00028,eks:.80,noc:0,env:.85,poz:0,ray:.12},
   zachod:{el:13,az:-166,sl:kS(1,.60,.30),mo:4.6,zen:kS(.13,.23,.50),hor:kS(.98,.60,.36),bl:kS(1.25,.62,.24),ch:kS(1.12,.70,.50),mg:.00046,eks:.95,noc:0,env:.95,poz:.25,ray:.42},
   noc:{el:34,az:-152,sl:kS(.50,.64,1),mo:.55,zen:kS(.006,.011,.032),hor:kS(.028,.046,.095),bl:kS(.10,.13,.20),ch:kS(.035,.048,.085),mg:.00055,eks:1.55,noc:1,env:1.15,poz:1,ray:.05}};
-const slonce=new THREE.DirectionalLight(0xffffff,1);slonce.castShadow=true;const sm=dotyk?1536:3072;slonce.shadow.mapSize.set(sm,sm);slonce.shadow.bias=-.00025;slonce.shadow.normalBias=.035;slonce.shadow.radius=2.2;
+const slonce=new THREE.DirectionalLight(0xffffff,1);slonce.castShadow=true;const sm=dotyk?1536:3072;slonce.shadow.mapSize.set(sm,sm);slonce.shadow.bias=-.00025;slonce.shadow.normalBias=dotyk?.085:.055;slonce.shadow.radius=2.2;
 const pmrem=new THREE.PMREMGenerator(rend),scNieba=new THREE.Scene();let env=null;
 const swiatlaL=[];
 /* słońce wschodzi nad lądem i zachodzi za morzem, księżyc idzie tą samą drogą nocą; światło i cienie zawsze idą od tego, co widać na niebie.
