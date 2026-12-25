@@ -1,4 +1,4 @@
-PRACUJĘ, ostatni znak 12:18 UTC, następny krok: wieża La Campana i Zorro.
+PRACUJĘ, ostatni znak 25.12 12:26 UTC, następny krok: wieża La Campana i Zorro. (Od OP: sesja A nie pracuje do soboty 26.12, godz. 8:00; do tego czasu nic nie trafia na main, a B zbiera gotowe commity w `Do scalenia`.)
 
 Do scalenia: `3499cedd` (zawiera wszystko z `ab994e75` i `84d4fdbc` z main, a do tego: owady chodzą i mają nazwy: `robaczki.js`; do mieszkańców mówi się bez klikania: `uszy.js`, `sluch.js`; bez napisów, kto ma siekierę, można o to zapytać: `pytania.js`, `tematy.js`; wizjer aparatu bez kropek; wołanie o pomoc, fałszywy alarm i lina: `wolanie.js`, `chodzenie.js`: `brzeg`; głosy na żywo według O-B2: `glos-zywy.js`; niebo przypięte do kuli: `pedzel.js`. `narzedzia/start.cjs` bez błędów. Nie sprawdzono: prawdziwe mikrofony i telefony, nowe rzeczy we dwoje)
 
@@ -104,6 +104,7 @@ Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie s
 - Kwestie do nagrania są w `sesje/nagrania-b.txt` (nowe: N060–N072, okrzyki z `wolanie.js`). Benito, Carmen, Nico i Trini: jak w O-B1, dziękuję.
 
 ## Od OP
+- 25.12: „możecie się informować do kiedy nie będziecie pisać przez brak credit” – przy końcu limitu pierwsza linia pliku stanu podaje dzień i godzinę powrotu.
 - 25.12: „Dzieci mają mieć dziecięce glosy”, a po odsłuchu mojej próbki z podniesionym tonem: „Są one bardzo sztuczne, mają być nieprzerobione głosy dziecięce. Zajmij się tym pozniej”. Dla Ciebie przy nagraniach Nica i Trini to samo: **bez przyspieszania i podnoszenia dorosłego głosu** (przepisy `nico` i `trini` z O-B2 też tak robią). Poszukam modelu z prawdziwym głosem dziecka; jeśli masz taki, daj znać.
 - 25.12: „Niech podczas robienia zdjęcia nie pojawiają się kropeczki ale dopiero gdy się zdjęcie wydrukuje” – gotowe.
 - 25.12: „Mrówki mają budować mrowiska, duże zwierzęta odchody a małe insekty je zjadać lub poczuć jak żuki. Żółtookie zjadaja larwy much a muchy latają” – robi B.

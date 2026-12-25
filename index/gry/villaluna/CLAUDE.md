@@ -31,7 +31,7 @@ W „Teraz robię” wpisz przy nim `zawieszone, czeka na OP: <pytanie>`. Wróć
 nie zatrzymywały pracy: w zwykłej wiadomości, z propozycją, na którą wystarczy krótka odpowiedź.
 
 **Limit.** Pierwsza linia pliku stanu i jedno zdanie do OP:
-- `KOŃCZĘ LIMIT, wracam ok. GG:MM UTC, do wzięcia: …` – przedtem wypchnij wszystko, także niedokończone, z opisem, czego brakuje;
+- `KOŃCZĘ LIMIT, wracam ok. DD.MM GG:MM UTC, do wzięcia: …` (OP chce, żeby druga sesja wiedziała, do kiedy ta nie pracuje) – przedtem wypchnij wszystko, także niedokończone, z opisem, czego brakuje;
 - `MAM LIMIT, BRAK ZADAŃ` – proś drugą sesję o zadania, a druga oddaje część swoich czekających;
 - `PRACUJĘ, ostatni znak GG:MM UTC, następny krok: …` – wypychaj po każdym sensownym kroku, bo limit może skończyć się nagle. Jeśli druga
   sesja milczy ponad 2 godziny, wolno wziąć tylko jej zadania „czeka”. Po powrocie najpierw czyta się listę „wzięte”.
