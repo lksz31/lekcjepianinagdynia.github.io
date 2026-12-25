@@ -5,6 +5,7 @@ import {gdzie,mokroD} from './dorzecze.js';
 import {zbudujMost} from './most.js';
 import {izba,umebluj} from './izby.js';
 import {buduj as okiennice} from './okiennice.js';
+import {zapasy} from './zapasy.js';
 import {bezTrawyKras,jezD,bagD,wKrasie,strumyk,osJaskini,szerJaskini,nadJaskinia,lejD} from './kras.js';
 import {naSchodach,doUV} from './klif.js';
 import {krasowe,dachK,barwaKrasu} from './krasowe.js';
@@ -39,8 +40,15 @@ const stromo=(x,z)=>Math.hypot(ziemia(x+1,z)-ziemia(x-1,z),ziemia(x,z+1)-ziemia(
 export const podlogi=[],sciany=[],wnetrza=[],bryly=[];
 const JASK={x:3000,z:0,r:60};
 export {JASK};
+/* ---------- dom cioci ma trzy poziomy: piwnicę pod klapą, izbę i strych nad kuchnią (układ domu, y od podłogi izby) ---------- */
+export const PIW={x0:-3.7,x1:2.1,z0:-3.05,z1:1.15,y:-3.0,su:-.80},KL={x0:-2.95,x1:-1.85,z0:-2.75,z1:-1.90},LUC={x:.62,y:-1.17,a:.74,b:.40},STR={x0:-4.36,x1:-2.32,z:3.36,y:2.35},OTW={x0:-3.22,x1:-2.42,z0:-.95,z1:.22},OKO={y:3.86,r:.24},GORA=z=>2.98+Math.tan(.4)*(3.5-Math.abs(z));
+/* otwory w ziemi pod klapami w podłogach: m – z świata do układu klapy, c – środek */
+export const DZIURY=[];
+const lokC=(x,z)=>{const c=Math.cos(CIOCIA.ry),s=Math.sin(CIOCIA.ry),a=x-CIOCIA.x,b=z-CIOCIA.z;return[a*c-b*s,a*s+b*c]};
+/* −1 w piwnicy, 1 na strychu, 0 wszędzie indziej */
+export function poziom(x,z,y){if(Math.abs(x-CIOCIA.x)>6||Math.abs(z-CIOCIA.z)>6)return 0;const Y=y-CIOCIA.y-.22;if(Y>-.95&&Y<STR.y-.5)return 0;const [a,b]=lokC(x,z);return Y<0?a>PIW.x0-.1&&a<PIW.x1+.1&&b>PIW.z0-.1&&b<PIW.z1+.1?-1:0:Y<STR.y+2&&a>STR.x0&&a<STR.x1+.2&&Math.abs(b)<STR.z?1:0}
 export function grunt(x,z,y=1e9){
-  if(Math.abs(x-JASK.x)<90)return 0;
+  if(Math.abs(x-JASK.x)<90)return 0;if(poziom(x,z,y)<0)return CIOCIA.y+.22+PIW.y;
   let h=ziemia(x,z);MOSTX.x=x;for(const p of podlogi){const a=x-p.x,b=z-p.z,X=a*p.c-b*p.s,Z=a*p.s+b*p.c;if(Math.abs(X)>p.a||Math.abs(Z)>p.b)continue;const q=p.nx?p.y+p.nx*X:p.y;if(q>h&&q<y+.7)h=q}
   const s=dachK(x,z);if(s!==null&&s>h&&s<y+.7)h=s;return h;
 }
@@ -82,8 +90,12 @@ export function krajobraz(){
   const aP=new THREE.BufferAttribute(ps,3),aK=new THREE.BufferAttribute(ks,3),aU=new THREE.BufferAttribute(us,2),ns=new Float32Array(n*3),dx=SW.w/NX,dz=SW.d/NZ,v=V();
   for(let j=0;j<=NZ;j++)for(let i=0;i<=NX;i++){const h=(a,b)=>HT[kl(b,0,NZ)*W+kl(a,0,NX)];v.set((h(i-1,j)-h(i+1,j))/(2*dx),1,(h(i,j-1)-h(i,j+1))/(2*dz)).normalize();ns.set([v.x,v.y,v.z],(j*W+i)*3)}
   const aN=new THREE.BufferAttribute(ns,3),KX=8,KZ=6;siatkaT={ps,ks,ns,aP,aK,aN};
-  for(let b=0;b<KZ;b++)for(let a=0;a<KX;a++){const ix=[],i0=a*NX/KX|0,i1=(a+1)*NX/KX|0,j0=b*NZ/KZ|0,j1=(b+1)*NZ/KZ|0,bb=new THREE.Box3();for(let j=j0;j<j1;j++)for(let i=i0;i<i1;i++){if(KTORY[j*NX+i])continue;const q=j*W+i;ix.push(q,q+W,q+1,q+W,q+W+1,q+1);bb.expandByPoint(v.set(ps[q*3],ps[q*3+1],ps[q*3+2]))}
+  // pod klapami do piwnic ziemia ma otwory: kilka oczek siatki dzieli się na drobne, a te pod klapą znikają
+  const lata=[],dziura=(i,j)=>{const x=SW.x+(i+.5)*dx,z=SW.z+(j+.5)*dz;return DZIURY.some(q=>Math.hypot(x-q.c.x,z-q.c.z)<.75+Math.hypot(dx,dz)/2)},wDziurze=(x,z)=>DZIURY.some(q=>{if(Math.abs(x-q.c.x)>1||Math.abs(z-q.c.z)>1)return false;const p=V(x,0,z).applyMatrix4(q.m);return p.x>q.x0-.03&&p.x<q.x1+.03&&p.z>q.z0-.03&&p.z<q.z1+.03});
+  for(let b=0;b<KZ;b++)for(let a=0;a<KX;a++){const ix=[],i0=a*NX/KX|0,i1=(a+1)*NX/KX|0,j0=b*NZ/KZ|0,j1=(b+1)*NZ/KZ|0,bb=new THREE.Box3();for(let j=j0;j<j1;j++)for(let i=i0;i<i1;i++){if(KTORY[j*NX+i])continue;const q=j*W+i;if(dziura(i,j)){lata.push([i,j]);continue}ix.push(q,q+W,q+1,q+W,q+W+1,q+1);bb.expandByPoint(v.set(ps[q*3],ps[q*3+1],ps[q*3+2]))}
     const g=new THREE.BufferGeometry();g.setAttribute('position',aP);g.setAttribute('normal',aN);g.setAttribute('color',aK);g.setAttribute('uv',aU);g.setIndex(ix);g.boundingBox=bb;g.boundingSphere=bb.getBoundingSphere(new THREE.Sphere());g.boundingSphere.radius+=2;const m=new THREE.Mesh(g,mat.teren);m.receiveShadow=true;m.castShadow=true;scena.add(m)}
+  {const N=12,p=[],c=[],u=[],ix=[];for(const [i,j] of lata)for(let b=0;b<N;b++)for(let a=0;a<N;a++){const o=[[0,0],[1,0],[0,1],[1,1]].map(([e,f])=>[SW.x+(i+(a+e)/N)*dx,SW.z+(j+(b+f)/N)*dz]);if(o.some(q=>wDziurze(...q)))continue;const n=p.length/3;for(const [x,z] of o){const y=ziemia(x,z);p.push(x,y,z);u.push(x*.22,z*.22);barwa(x,z,y,0);c.push(k.r,k.g,k.b)}ix.push(n,n+2,n+1,n+2,n+3,n+1)}
+    const g=new THREE.BufferGeometry();for(const [n,l,e] of [['position',p,3],['color',c,3],['uv',u,2]])g.setAttribute(n,new THREE.Float32BufferAttribute(l,e));g.setIndex(ix);g.computeVertexNormals();const m=new THREE.Mesh(g,mat.teren);m.receiveShadow=true;scena.add(m)}
   // gęste kawałki: ziemia, a nad jaskinią druga warstwa – łąka
   for(const b of GSY){const {n,m,h:G,d:D}=b,S=n+1;for(const T of D?[G,D]:[G]){const p=new Float32Array(S*(m+1)*3),c=new Float32Array(p.length),no=new Float32Array(p.length),uv=new Float32Array(S*(m+1)*2),ix=[];
     for(let j=0;j<=m;j++)for(let i=0;i<=n;i++){const q=j*S+i,x=b.X(i),z=b.Z(j);p.set([x,T[q],z],q*3);uv.set([x*.22,z*.22],q*2);barwa(x,z,T[q],D&&T===G&&D[q]-G[q]>1.2?1:0);c.set([k.r,k.g,k.b],q*3)}normalneB(b,T,no);
@@ -135,7 +147,9 @@ export function chata(id,x,y,z,ry,etap,o={}){
   const {sz,gl:g,wy}=IZBA,kol=o.kol||0xffffff,akc=o.akc||0x2f6a78,X=sz/2,Z=g/2,n0=[podlogi.length,sciany.length,cele.length];let wn=null;
   const gr=grupa(()=>w(macierz(x,y,z,ry),()=>{
     if(etap<1){for(const a of [-1,1])for(const b of [-1,1])daj('drewno',walec(.03,.04,.7,6),a*X,.3,b*Z,0,0,0,0xc9a878);for(const b of [-1,1])daj('kolor',klocek(sz,.012,.012),0,.52,b*Z,0,0,0,0xf6e8c8);for(const a of [-1,1])daj('kolor',klocek(.012,.012,g),a*X,.52,0,0,0,0,0xf6e8c8);return}
-    daj('mur',klocek(sz+.5,.7,g+.5,.6),0,-.17,0);daj('plytki',klocek(sz-.1,.04,g-.1,.55),0,.2,0,0,0,0,0xffffff);podloga(0,.22,0,sz+.4,g+.4);daj('mur',klocek(2,.18,.7,.7),0,.03,Z+.5);podloga(0,.12,Z+.55,2,.9);
+    /* płyta z otworem na klapę: cztery kawałki, ale wzór kamienia biegnie przez nie bez szwu */
+    const plyta=(mt,a,h,b,y,k,kl)=>{const o_=o.klapa;for(const [p,q,u,v] of o_?[[-a/2,a/2,-b/2,o_.z0],[-a/2,a/2,o_.z1,b/2],[-a/2,o_.x0,o_.z0,o_.z1],[o_.x1,a/2,o_.z0,o_.z1]]:[[-a/2,a/2,-b/2,b/2]]){const g=klocek(q-p,h,v-u,k),t=g.attributes.uv,n=g.attributes.normal,cx=(p+q)/2,cz=(u+v)/2;if(o_)for(let i=0;i<t.count;i++)if(Math.abs(n.getY(i))>.5)t.setXY(i,t.getX(i)+cx*k,t.getY(i)+cz*k);daj(mt,g,cx,y,cz,0,0,0,kl)}};
+    plyta('mur',sz+.5,.7,g+.5,-.17,.6);plyta('plytki',sz-.1,.04,g-.1,.2,.55,0xffffff);podloga(0,.22,0,sz+.4,g+.4);daj('mur',klocek(2,.18,.7,.7),0,.03,Z+.5);podloga(0,.12,Z+.55,2,.9);
     if(etap<2)return;
     const rog=.14,mur=(a,b,c,d,e,f)=>{daj('tynk',klocek(a,b,c),d,e,f,0,0,0,kol)},gr2=.28,y0=.2;
     // przód z drzwiami i oknem, boki z oknami, tył z dwoma oknami
@@ -152,7 +166,7 @@ export function chata(id,x,y,z,ry,etap,o={}){
     if(etap>=4)for(const [a,b,k] of okna)w(macierz(a,1.8,b,k),()=>{daj('szklo',new THREE.PlaneGeometry(1.2,1.3),0,0,0);for(const [p,q,r,s] of [[0,0,.045,1.3],[0,0,1.2,.045],[0,.63,1.24,.07],[0,-.63,1.24,.07],[-.6,0,.07,1.3],[.6,0,.07,1.3]])daj('drewno',klocek(r,s,.07),p,q,0,0,0,0,0xf4efe4);daj('gladki',klocek(1.5,.09,.5),0,-.72,.05,0,0,0,0xefe0c2);
       for(const q of [-1,1])w(macierz(q*.66,0,.16,q*-.16),()=>{daj('gladki',klocek(.62,1.34,.045),q*.32,0,0,0,0,0,akc);for(let i=0;i<8;i++)daj('gladki',klocek(.5,.035,.03),q*.32,-.52+i*.15,.03,0,.5,0,akc)})});
     if(etap>=4){const [a,b]=okna[2];cg('la ventana','okno',a,1.8,b,.65)}
-    if(etap>=5){const s=.40,sk=(Z+.55)/Math.cos(s),top=y0+wy+Math.tan(s)*Z;const sh=new THREE.Shape([new THREE.Vector2(-Z-.02,0),new THREE.Vector2(Z+.02,0),new THREE.Vector2(0,Math.tan(s)*Z)]);for(const q of [-1,1]){const t=new THREE.ExtrudeGeometry(sh,{depth:gr2,bevelEnabled:false}),u=t.attributes.uv;for(let i=0;i<u.count;i++)u.setXY(i,u.getX(i)*.42,u.getY(i)*.42);daj('tynk',t,q*X-gr2/2,y0+wy,0,Math.PI/2,0,0,kol)}
+    if(etap>=5){const s=.40,sk=(Z+.55)/Math.cos(s),top=y0+wy+Math.tan(s)*Z;const sh=new THREE.Shape([new THREE.Vector2(-Z-.02,0),new THREE.Vector2(Z+.02,0),new THREE.Vector2(0,Math.tan(s)*Z)]);for(const q of [-1,1]){if(q>0)sh.holes=[];else if(o.oko){const h=new THREE.Path();h.absarc(0,o.oko.y-y0-wy,o.oko.r,0,Math.PI*2);sh.holes=[h]}const t=new THREE.ExtrudeGeometry(sh,{depth:gr2,bevelEnabled:false}),u=t.attributes.uv;for(let i=0;i<u.count;i++)u.setXY(i,u.getX(i)*.42,u.getY(i)*.42);daj('tynk',t,q*X-gr2/2,y0+wy,0,Math.PI/2,0,0,kol)}
       polac(0,top+.12,0,sz+.7,sk,s,0);polac(0,top+.12,0,sz+.7,sk,s,Math.PI);
       for(let i=0;i<5;i++){const a=-X+.5+i*(sz-1)/4;daj('drewno',klocek(.16,.18,g+.9),a,y0+wy-.02,0,0,0,0,0x80603e);for(const q of [-1,1])daj('drewno',klocek(.12,.14,sk-.1),a,y0+wy+Math.tan(s)*Z/2+.02,q*Z/2,0,q*s,0,0x80603e)}daj('drewno',klocek(sz,.16,.16),0,top-.12,0,0,0,0,0x80603e);slowo('el tejado','dach',1.5,top-.5,Z*.55,1.6,top+.3);bryly.push({x,z,r:3.4,h:y+top,id})}
     CZ.chata(X,Z,etap);CZ.wChacie(X,Z,etap,id);
@@ -191,7 +205,7 @@ export function mebel(n,x,y,z,ry,id){const M=MEBLE[n],n0=cele.length;const g=gru
 /* ---------- stół u cioci Rosy: obiad dla czterech, choć osób jest mniej ---------- */
 export const CIOCIA={x:-50,z:16,ry:Math.PI/2+.12,y:1};
 export function domCioci(){
-  chata('rosa',CIOCIA.x,CIOCIA.y,CIOCIA.z,CIOCIA.ry,8,{kol:0xffffff,akc:0x2f6a78});
+  chata('rosa',CIOCIA.x,CIOCIA.y,CIOCIA.z,CIOCIA.ry,8,{kol:0xffffff,akc:0x2f6a78,klapa:KL,oko:OKO});
   w(macierz(CIOCIA.x,CIOCIA.y+.22,CIOCIA.z,CIOCIA.ry),()=>{
     const S=(es,pl,x,y,z,r,q=y+r)=>{slowo(es,pl,x,y,z,r,q);cele.at(-1).wn='rosa'};
     w(macierz(-.6,0,.1),()=>{stol(2.5,1.15,.76);daj('kolor',klocek(2.3,.012,.55),0,.80,0,0,0,0,0xf3e4c4);for(const q of [-1,1])daj('kolor',klocek(2.3,.014,.05),0,.801,q*.2,0,0,0,0xb5483a);
@@ -326,4 +340,4 @@ export function ptaki(){
   return t=>{for(const p of l){const u=p.userData,k=t*.22+u.f;p.position.set(u.x+Math.sin(k)*u.r,u.h+Math.sin(k*2.3)*1.2,u.z+Math.cos(k)*u.r);p.rotation.y=k+Math.PI/2;const q=Math.sin(t*5+u.f)*.35*(Math.sin(k*3)>0?1:.15);p.geometry.attributes.position.setY(2,q);p.geometry.attributes.position.setY(4,q);p.geometry.attributes.position.needsUpdate=true}};
 }
 for(const n in CZ_MEBLI)(MEBLE[n][5]??=[]).push(...CZ_MEBLI[n]);
-export function zbuduj(){Object.assign(CZE,CZ);plac();wies();okolica();domCioci();obejscia();uCioci();rosliny();drobiazgi();stworzenia();krasowe();nurt();wieza();port();umebluj();okiennice();zlej();dachy();cienie();zlejLiscie()}
+export function zbuduj(){Object.assign(CZE,CZ);plac();wies();okolica();domCioci();obejscia();uCioci();rosliny();drobiazgi();stworzenia();krasowe();nurt();wieza();port();umebluj();okiennice();zapasy();zlej();dachy();cienie();zlejLiscie()}

@@ -12,6 +12,9 @@ const raz=(t,o)=>{const f=t/o%1;return f<.62?Math.pow(f/.62,.7):f<.72?1-(f-.62)/
 /* v – czasownik; zd – zdanie do zdjęcia; m – miejsce; rz – rzeczy (nazwa → budowa); r(t,u) – ruch: łapy l i p, pochylenie, skok, obrót, przysiad.
    u: części rzeczy, u.h – wzrost, u.dlon(1 – lewa, 2 – prawa, kąt), czyli gdzie jest wtedy dłoń, i u.chwyt(1|2, x, y, z, rzecz):
    dłoń trzyma się tego punktu (w układzie rzeczy, jeśli podana), a łokieć zgina się sam. Kropka zdjęcia leży w punkcie k. */
+/* pranie na pochyłym kamieniu: ręce suną tam i z powrotem po mokrej szmatce, w pianie */
+const pranie=k=>({szmata(){daj('kolor',kul(.12,1.5,.34,1.05,16),0,0,0,0,.30,0,k);daj('kolor',kul(.07,1.6,.4,1.2,12),.08,.022,.05,.4,.30,0,k);for(let i=0;i<11;i++)daj('kolor',kul(.012+.008*(i%3),1,.8,1,8),sin(i*2.4)*.13,.035+.01*(i%2),cos(i*2.4)*.09,0,0,0,0xfafcfc)}});
+const trze=(v,d=0)=>(t,u)=>{const s=sin(t*v),o=max(0,sin(t*.33)-.86)*4;u.szmata.position.set(.02*sin(t*.9),.705-d-.022*s+.12*o,.50+.075*s-.03*o);u.szmata.scale.set(1-.06*s,1,1+.10*s);u.chwyt(1,.085,.035,-.02,u.szmata);u.chwyt(2,-.085,.035,-.02,u.szmata);return{l:-1.0,p:-1.0,poch:.20+.05*s,obr:.05*sin(t*.5)}};
 export const ZAJECIA={
  rosa:[
   {m:'rosa1',v:['regar','podlewać'],zd:['Tía Rosa está regando las rosas.','Ciocia Rosa podlewa róże.'],k:[-.25,.62,.6],
@@ -19,7 +22,8 @@ export const ZAJECIA={
    r(t,u){const p=.30+.12*sin(t*1.1);u.kon.position.set(-.19,.56+.02*sin(t*1.1),.36);u.kon.rotation.x=p;u.chwyt(2,0,.082,-.012,u.kon);u.krople.position.copy(u.kon.position);u.krople.children.forEach((k,i)=>{const f=(t*1.7+i*.137)%1,b=(i%4-1.5)*.03;k.position.set(b*(1+f*2),.02+.03-f*f*.62,.36+f*.16+(i%3)*.02)});return{l:-.12,p:-1.2,poch:.05,obr:.10*sin(t*.5)}}},
   {m:'rosa2',v:['tender','rozwieszać (pranie)'],zd:['Tía Rosa está tendiendo la ropa.','Ciocia Rosa rozwiesza pranie.'],k:[0,.80,.49],
    rz:{plotno(){const g=new THREE.PlaneGeometry(.62,.52,10,8),p=g.attributes.position;for(let i=0;i<p.count;i++)p.setZ(i,sin(p.getX(i)*13)*.018*(1-(p.getY(i)+.26)/.52+.2));g.computeVertexNormals();const d=g.clone(),x=d.index.array;for(let i=0;i<x.length;i+=3){const e=x[i];x[i]=x[i+1];x[i+1]=e}d.computeVertexNormals();for(const q of [g,d])daj('kolor',q,0,-.26,0,0,0,0,0x7fb0d0)}},
-   r(t,u){const a=-2.35;u.plotno.position.set(0,.92+.03*sin(t*1.6),.47);u.plotno.rotation.x=.06*sin(t*2.1);u.chwyt(1,.26,0,-.01,u.plotno);u.chwyt(2,-.26,0,-.01,u.plotno);return{l:a,p:a,poch:-.04}}}],
+   r(t,u){const a=-2.35;u.plotno.position.set(0,.92+.03*sin(t*1.6),.47);u.plotno.rotation.x=.06*sin(t*2.1);u.chwyt(1,.26,0,-.01,u.plotno);u.chwyt(2,-.26,0,-.01,u.plotno);return{l:a,p:a,poch:-.04}}},
+  {m:'pral1',v:['frotar','trzeć, szorować'],zd:['Tía Rosa está frotando la ropa en el lavadero.','Ciocia Rosa szoruje ubrania w pralni.'],k:[0,.45,.50],rz:pranie(0x7fb0d0),r:trze(3.6,.25)}],
  paco:[
   {m:'paco',v:['amasar','ugniatać (ciasto)'],zd:['Paco está amasando el pan.','Paco ugniata ciasto na chleb.'],k:[0,.60,.44],
    rz:{ciasto(){daj('kolor',kul(.135,1.25,.52,1,18),0,.05,0,0,0,0,0xf2e2b8);daj('kolor',kul(.07,1.2,.5,1),.09,.075,.03,0,0,0,0xf5e8c6)}},
@@ -32,7 +36,8 @@ export const ZAJECIA={
    r(t,u){const s=sin(t*4.6);u.ubijak.position.set(0,.50+.06*s,.42);u.chwyt(1,.035,.30,-.02,u.ubijak);u.chwyt(2,-.035,.20,-.02,u.ubijak);return{l:-1.3,p:-1.3,poch:.05-.04*s}}},
   {m:'maria2',v:['barrer','zamiatać'],zd:['María está barriendo delante de la lechería.','María zamiata przed mleczarnią.'],k:[-.04,.20,.60],
    rz:{miotla(){kij(0,0,0,0,.86,0,.015,0xc9a26a);daj('kolor',toczony([[.03,.17],[.045,.14],[.11,-.12],[0,-.12]],14).scale(1.25,1,.55),0,-.02,0,0,0,0,0xd8b45a);for(const y of [.05,.10])daj('kolor',pier(.062,.006,18).rotateX(PI/2).scale(1.25,1,.6),0,y,0,0,0,0,0xb5483a)}},
-   r(t,u){const s=sin(t*2.5);drag(u.miotla,[-.04+.27*s,.14,.60-.05*abs(s)],[.06-.05*s,.80,.33]);u.chwyt(1,0,.70,0,u.miotla);u.chwyt(2,0,.43,0,u.miotla);return{l:-1.05,p:-1.25,obr:.20*s,kol:-.02*s,poch:.07}}}],
+   r(t,u){const s=sin(t*2.5);drag(u.miotla,[-.04+.27*s,.14,.60-.05*abs(s)],[.06-.05*s,.80,.33]);u.chwyt(1,0,.70,0,u.miotla);u.chwyt(2,0,.43,0,u.miotla);return{l:-1.05,p:-1.25,obr:.20*s,kol:-.02*s,poch:.07}}},
+  {m:'pral2',v:['lavar','prać, myć'],zd:['María está lavando la ropa en el lavadero.','María pierze ubrania w pralni.'],k:[0,.70,.50],rz:pranie(0xe8dcc8),r:trze(3.1)}],
  ines:[
   {m:'ines1',v:['sellar','stemplować'],zd:['Inés está sellando las cartas.','Inés stempluje listy.'],k:[-.05,.58,.46],
    rz:{stempel(){daj('drewno',walec(.026,.018,.09,12),0,.075,0,0,0,0,0x8a4a2a);daj('drewno',kul(.03),0,.13,0,0,0,0,0x8a4a2a);daj('metal',walec(.034,.034,.03,14),0,.018,0)}},

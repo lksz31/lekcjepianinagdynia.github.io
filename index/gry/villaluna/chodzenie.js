@@ -10,14 +10,14 @@ const X0=-196,Z0=-98,SZ=432,WY=334,N=SZ*WY,ix=(x,z)=>Math.round(x-X0)+Math.round
 const stan=new Int8Array(N),wys=new Float32Array(N),kosz=new Float32Array(N),g=new Float32Array(N),skad=new Int32Array(N),czas=new Int32Array(N),zam=new Int32Array(N);let bieg=0,kubly=null;
 const naMoscie=(x,z)=>Math.abs(z-X.MOST.z)<=1&&x>X.MOST.a-1.4&&x<X.MOST.b+1.4,naPomoscie=(x,z)=>Math.abs(x-73)<1.05&&z<-61.5&&z>-85.3||x>73&&x<77.2&&z<-79.4&&z>-85.3;
 const wysokosc=(x,z)=>naMoscie(x,z)?W.grunt(x,z,X.MOST.y+1):naPomoscie(x,z)?W.grunt(x,z,X.MORZE+2):naKladce(x,z)?W.grunt(x,z,W.ziemia(x,z)+1.5):W.ziemia(x,z);
-function przygotuj(){kubly=new Map();for(const p of X.przeszkody){if(p.zywy||!p.r)continue;const r=p.r+.34;for(let a=Math.floor((p.x-r)/8);a<=Math.floor((p.x+r)/8);a++)for(let b=Math.floor((p.z-r)/8);b<=Math.floor((p.z+r)/8);b++){const k=a+','+b;(kubly.get(k)||kubly.set(k,[]).get(k)).push([p.x,p.z,r])}}}
+function przygotuj(){kubly=new Map();for(const p of X.przeszkody){if(p.zywy||!p.r||p.poz)continue;const r=p.r+.34;for(let a=Math.floor((p.x-r)/8);a<=Math.floor((p.x+r)/8);a++)for(let b=Math.floor((p.z-r)/8);b<=Math.floor((p.z+r)/8);b++){const k=a+','+b;(kubly.get(k)||kubly.set(k,[]).get(k)).push([p.x,p.z,r])}}}
 function wolne(i){ // 1 – można stanąć, 2 – nie
   if(stan[i])return stan[i]===1;const x=srX(i),z=srZ(i),h=wys[i]=wysokosc(x,z),most=naMoscie(x,z)||naPomoscie(x,z);let ok=true;
   if(!most){if(h<X.MORZE+.12&&z<-40)ok=false;else if(gdzie(x,z)>=0&&!naKladce(x,z)&&mokroD(x,z)<.25)ok=false;else if(z>-66&&Math.abs(x-X.srodekKan(z))<10&&h<X.lustroRzeki(z)+.1)ok=false;else if(x>10&&x<92&&z>45&&z<92&&(jezD(x,z)<.3||bagD(x,z)<.2||x>46&&x<82&&Math.abs(z-strumyk(x))<(x>52.4&&x<58?3:1.2)&&Math.abs(x-KRAS.brod)>.8||h<-18&&h<X.lustroRzeki(z)+.2))ok=false;
     // schody mają własną, stałą drogę (łącznik), więc pola pod nimi i przy krawędzi nie należą do siatki
     else if(x>50&&x<84&&z<-22&&z>-56){const [u,v]=doUV(x,z);if(u>-SCH.L-SCH.sp-.8&&u<SCH.L+SCH.sp+.8&&v>6.2&&v<SCH.v0+SCH.sz*SCH.n+1.2||u<-9&&u>-15.4&&v>4.4&&v<13.4)ok=false}}
   if(ok&&!naMoscie(x,z))for(const [a,b,r] of kubly.get(Math.floor(x/8)+','+Math.floor(z/8))||[])if((x-a)**2+(z-b)**2<r*r){ok=false;break}
-  if(ok&&!most)for(const s of W.sciany){const u=s.x2-s.x1,v=s.z2-s.z1,t=X.kl(((x-s.x1)*u+(z-s.z1)*v)/(u*u+v*v)),r=s.r+.52;if((x-s.x1-u*t)**2+(z-s.z1-v*t)**2<r*r){ok=false;break}}
+  if(ok&&!most)for(const s of W.sciany){if(s.poz)continue;const u=s.x2-s.x1,v=s.z2-s.z1,t=X.kl(((x-s.x1)*u+(z-s.z1)*v)/(u*u+v*v)),r=s.r+.52;if((x-s.x1-u*t)**2+(z-s.z1-v*t)**2<r*r){ok=false;break}}
   kosz[i]=most||Math.hypot(x,z)<X.PLAC+1?1:X.odDrogi(x,z)<2.2?1:1.75;stan[i]=ok?1:2;return ok}
 /* teren albo przeszkody się zmieniły (działka gracza): okolica liczy się od nowa */
 export function odswiezSiatke(x,z,r){kubly=null;for(let b=Math.floor(z-r);b<=z+r;b++)for(let a=Math.floor(x-r);a<=x+r;a++){const i=ix(a,b);if(i>=0&&i<N)stan[i]=0}kat.fill(0)}
@@ -28,7 +28,7 @@ function zakatek(o){if(kat[o])return kat[o]===2;const l=[o],b=new Set(l);for(let
 /* czy ostatnie dwa kroki do celu nie prowadzą przez stół, beczkę albo ścianę */
 const odc=(x,z,a,b,c,d)=>{const u=c-a,v=d-b,t=X.kl(((x-a)*u+(z-b)*v)/(u*u+v*v||1));return Math.hypot(x-a-u*t,z-b-v*t)};
 function czysto(a,b,x,z){for(const [p,q,r] of kubly.get(Math.floor(x/8)+','+Math.floor(z/8))||[])if(Math.hypot(p-x,q-z)>r-.28&&odc(p,q,a,b,x,z)<r-.24)return false;
-  for(const s of W.sciany){const f=(p,q)=>(s.x2-s.x1)*(q-s.z1)-(s.z2-s.z1)*(p-s.x1),h=(p,q)=>(x-a)*(q-b)-(z-b)*(p-a);if(f(a,b)*f(x,z)<0&&h(s.x1,s.z1)*h(s.x2,s.z2)<0)return false}return true}
+  for(const s of W.sciany){if(s.poz)continue;const f=(p,q)=>(s.x2-s.x1)*(q-s.z1)-(s.z2-s.z1)*(p-s.x1),h=(p,q)=>(x-a)*(q-b)-(z-b)*(p-a);if(f(a,b)*f(x,z)<0&&h(s.x1,s.z1)*h(s.x2,s.z2)<0)return false}return true}
 function najblizsze(x,z){const o=ix(x,z);if(o>=0&&o<N&&wolne(o)&&!zakatek(o))return o;let naj=99,k=-1;for(let r=1;r<7&&naj>r;r++)for(let a=-r;a<=r;a++)for(let b=-r;b<=r;b++){if(Math.max(Math.abs(a),Math.abs(b))!==r)continue;const i=o+a+b*SZ;if(i<0||i>=N||!wolne(i))continue;const d=Math.hypot(srX(i)-x,srZ(i)-z);if(d>=naj||zakatek(i))continue;const e=d+(czysto(srX(i),srZ(i),x,z)?0:3);if(e<naj){naj=e;k=i}}return k}
 /* po linii prostej: czy każdy metr jest wolny i niezbyt stromy */
 function prosto(x1,z1,x2,z2){const n=Math.ceil(Math.hypot(x2-x1,z2-z1)/.5);let p=ix(x1,z1);if(!wolne(p))return false;for(let i=1;i<=n;i++){const q=ix(x1+(x2-x1)*i/n,z1+(z2-z1)*i/n);if(q!==p&&!przejscie(p,q,1))return false;p=q}return true}
