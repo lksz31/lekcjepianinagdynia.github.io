@@ -16,6 +16,7 @@ import {lachy} from './lachy.js';
 import {port} from './port.js';
 import {Pismo,kapnij} from './pismo.js';
 import {obejscia,stragan} from './obejscia.js';
+import {markiza} from './markiza.js';
 
 /* ---------- siatka terenu: raz policzona, potem czytana przez obraz, trawę i chodzenie ---------- */
 const HT=new Float32Array((NX+1)*(NZ+1));
@@ -237,7 +238,7 @@ export function domCioci(){
 /* ---------- wieś ---------- */
 export const DRZWI={}; // przy kim stanąć: id → {x,z,k}
 const B={obr:0xefe0c2,stol:0xf4efe4,okien:0x2f6a78,pas:0xd8a24a,kol:0xffffff,drzwi:0x7d5231,kwiaty:1};
-const kram=(co)=>w(macierz(co.x,H(co.x,co.z),co.z,co.k),()=>{for(const a of [-1,1])for(const b of [-1,1])daj('drewno',walec(.045,.05,b<0?2.6:2.25,8),a*1.3,(b<0?1.3:1.12),b*.65,0,0,0,KOL.drewno);for(let i=0;i<9;i++)daj('kolor',klocek(.32,.03,1.75),-1.28+i*.32,2.46,0,0,.22,0,i%2?co.kol:0xf8f2e4);for(let i=0;i<9;i++)daj('kolor',walec(.16,.16,.03,14).rotateX(Math.PI/2),-1.28+i*.32,2.24,.86,0,0,0,i%2?co.kol:0xf8f2e4);daj('drewno',klocek(2.7,.07,.95),0,.86,.15,0,0,0,KOL.drewno);daj('kolor',klocek(2.72,.7,.03),0,.5,.62,0,0,0,co.kol);co.f();sciana(-1.35,.2,1.35,.2,.5)});
+const kram=(co)=>w(macierz(co.x,H(co.x,co.z),co.z,co.k),()=>{markiza(co.kol,KOL.drewno);daj('drewno',klocek(2.7,.07,.95),0,.86,.15,0,0,0,KOL.drewno);daj('kolor',klocek(2.72,.7,.03),0,.5,.62,0,0,0,co.kol);co.f();sciana(-1.35,.2,1.35,.2,.5)});
 export function wies(){
   dom(.68,18.2,{...B,izba:izba('paco',{p2:3.5,balk:[.5,4.65,1.1,2.1],sch:1,podl:[0xd8b490,1],pas:0xe0b070}),sz:8.4,wy:6.2,gl:6,dx:-1.9,okna:[[1.6,1.75],[-2.6,4.7],[2.6,4.5,{kwiaty:0}]],balkon:[0.5,3.45,2.6],okien:0x3f6f4a,slowa(){okno(.5,4.65,3,{...B,sz:1.1,wy:2.1,kwiaty:0,okien:0x3f6f4a});slowo('el balcón','balkon',.5,3.9,3.6,1.1,4.6);szyld('pan',-2.3,3.45,3.14,1.7);drzwi('paco',-1.9)}});
   dom(1.3,18.4,{...B,nisko:1,izba:izba('maria',{podl:[0xe8dcc8,1],pas:0x9cc0d8}),sz:9,wy:4.3,gl:6.2,dx:.6,pas:0x5f8fb5,okna:[[-2.6,1.8],[3.1,1.8]],pnacze:[-1.35,1.9,3.6],drzwi:0x2d6f8f,slowa(){szyld('leche',.75,3.45,3.24,1.8);slowo('la puerta','drzwi',.6,1.3,3.1,.9,1.6);slowo('las flores','kwiaty',-1.35,2.7,3.2,1.1,3.1);drzwi('maria',.6)}});
