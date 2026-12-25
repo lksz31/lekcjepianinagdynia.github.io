@@ -1,5 +1,5 @@
 /* Villaluna: teren, kanion, morze, latarnia, wieś i domy. Tu powstaje to, co się nie zmienia, oraz domy budowane etapami. */
-import {CZ,CZ_MEBLI,uCioci,drobiazgi,stworzenia} from './slowa.js';
+import {CZ,CZ_MEBLI,uCioci,drobiazgi,stworzenia} from './slowa.js';import {zlejGlebe} from './gleba.js';import {kury} from './kury.js';import {ogrodki} from './ogrodki.js';
 import {TERU,THREE,V,dotyk,rng,R,kl,gl,mix,scena,czas,slonceU,srodekU,fbm,MORZE,SW,srodekKan,MOST,ZEJSCIE,DROGI,odLinii,odDrogi,dnoKan,lustroRzeki,H,trawaTu,PLAC,mat,CZE,cele,przeszkody,macierz,tu,w,daj,zlej,grupa,klocek,decha,toczony,walec,luk,slowo,przeszkoda,pek,korona,zlejLiscie,pien,drzewoP,oliwka,cyprys,donica,okno,lampy,polac,dom,dzwonnica,plac,trawa,dachy,cienie,krople,stanKr,NX,NZ,GS,GSY,gX,gZ,KRAWEDZ} from './silnik.js';
 import {gdzie,mokroD} from './dorzecze.js';
 import {zbudujMost} from './most.js';
@@ -340,4 +340,4 @@ export function ptaki(){
   return t=>{for(const p of l){const u=p.userData,k=t*.22+u.f;p.position.set(u.x+Math.sin(k)*u.r,u.h+Math.sin(k*2.3)*1.2,u.z+Math.cos(k)*u.r);p.rotation.y=k+Math.PI/2;const q=Math.sin(t*5+u.f)*.35*(Math.sin(k*3)>0?1:.15);p.geometry.attributes.position.setY(2,q);p.geometry.attributes.position.setY(4,q);p.geometry.attributes.position.needsUpdate=true}};
 }
 for(const n in CZ_MEBLI)(MEBLE[n][5]??=[]).push(...CZ_MEBLI[n]);
-export function zbuduj(){Object.assign(CZE,CZ);plac();wies();okolica();domCioci();obejscia();uCioci();rosliny();drobiazgi();stworzenia();krasowe();nurt();wieza();port();umebluj();okiennice();zapasy();zlej();dachy();cienie();zlejLiscie()}
+export function zbuduj(){Object.assign(CZE,CZ);plac();wies();okolica();domCioci();obejscia();uCioci();rosliny();drobiazgi();stworzenia();krasowe();nurt();wieza();port();umebluj();okiennice();zapasy();kury();ogrodki();zlej();zlejGlebe(scena);dachy();cienie();zlejLiscie()}

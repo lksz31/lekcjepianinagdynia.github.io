@@ -15,6 +15,15 @@ const raz=(t,o)=>{const f=t/o%1;return f<.62?Math.pow(f/.62,.7):f<.72?1-(f-.62)/
 /* pranie na pochyłym kamieniu: ręce suną tam i z powrotem po mokrej szmatce, w pianie */
 const pranie=k=>({szmata(){daj('kolor',kul(.12,1.5,.34,1.05,16),0,0,0,0,.30,0,k);daj('kolor',kul(.07,1.6,.4,1.2,12),.08,.022,.05,.4,.30,0,k);for(let i=0;i<11;i++)daj('kolor',kul(.012+.008*(i%3),1,.8,1,8),sin(i*2.4)*.13,.035+.01*(i%2),cos(i*2.4)*.09,0,0,0,0xfafcfc)}});
 const trze=(v,d=0)=>(t,u)=>{const s=sin(t*v),o=max(0,sin(t*.33)-.86)*4;u.szmata.position.set(.02*sin(t*.9),.705-d-.022*s+.12*o,.50+.075*s-.03*o);u.szmata.scale.set(1-.06*s,1,1+.10*s);u.chwyt(1,.085,.035,-.02,u.szmata);u.chwyt(2,-.085,.035,-.02,u.szmata);return{l:-1.0,p:-1.0,poch:.20+.05*s,obr:.05*sin(t*.5)}};
+/* plewienie: przysiad, chwyt przy samej ziemi, szarpnięcie i chwast ląduje z boku */
+const chwast=()=>({ziele(){for(let i=0;i<7;i++)kij(0,0,0,sin(i*.9)*.05,.10+.03*(i%3),cos(i*.9)*.05,.0045,i%2?0x6f9a3a:0x86a84a,'kolor',.002);for(let i=0;i<5;i++)kij(0,0,0,sin(i*1.3)*.025,-.06-.01*(i%2),cos(i*1.3)*.025,.0022,0xc8b48a,'kolor',.001);daj('kolor',kul(.018,1.1,.8,1,7),0,-.012,0,0,0,0,0x5a3c26)}});
+const plewi=(t,u)=>{const c=t/3.1%1,a=c<.35?0:c<.46?(c-.35)/.11:1,b=c<.52?0:c<.72?(c-.52)/.20:1,d=c<.80?0:(c-.80)/.20,sz=.012*sin(t*21)*(c<.35?1:0),x=.03-.34*b*(1-d),y=.13+.30*a*(1-d)*(1-.55*b),z=.55-.07*a*(1-d)-.10*b*(1-d);u.ziele.position.set(x+sz,y-(c>.72?(c-.72)*1.2:0),z);u.ziele.visible=c<.84;u.ziele.rotation.z=.9*b;u.chwyt(2,x+sz,y+.045,z-.03);u.chwyt(1,.17,.24,.40);return{l:-1.2,p:-1.3,poch:.30-.10*a*(1-d),kuca:.20,obr:-.14*b*(1-d)}};
+const motyka=()=>({azada(){kij(0,0,0,0,.98,0,.015,0xb98a5a);daj('zelazo',klocek(.13,.010,.14),0,.005,.06,0,.35,0)}});
+const kopie=(t,u)=>{const f=t/1.5%1,h=f<.55?Math.sin(f/.55*1.57):f<.68?1-Math.pow((f-.55)/.13,2):0;drag(u.azada,[0,.03+.42*h,.62+.02*h-(f>.68?(f-.68)*.18:0)],[.05,.80+.24*h,.16]);u.chwyt(1,0,.50,0,u.azada);u.chwyt(2,0,.80,0,u.azada);return{l:-1.2,p:-1.2,poch:.20-.18*h}};
+/* karmienie kur: miska pod lewym łokciem, prawa dłoń bierze garść i sypie łukiem przed siebie */
+const karmi=k=>({miska(){daj('gladki',toczony([[0,0],[.075,0],[.135,.085],[.142,.085],[.140,.094],[.125,.088],[.070,.012],[0,.012]],22),0,0,0,0,0,0,k);daj('kolor',kul(.118,1,.22,1,14),0,.070,0,0,0,0,0xe4b444)},ziarna:null});
+const sypie=(t,u)=>{const c=t/2.6%1,z=c<.40?c/.40:1,r=c<.40?0:c<.58?(c-.40)/.18:1-(c-.58)/.42,s=r*r*(3-2*r);u.miska.position.set(.13,.60,.34);u.miska.rotation.z=.08;u.chwyt(1,.02,-.012,.03,u.miska);u.chwyt(2,.10-.36*s,.70+.10*s+(c<.40?.03*sin(z*9):0),.36+.24*s);
+  u.ziarna.children.forEach((q,i)=>{const f=(c-.47-i%6*.012)/.40;q.visible=f>0&&f<1;if(q.visible){const a=(i*7%18/18-.5)*1.1,n=sin(i*5.1);q.position.set(-.24+.02*n+sin(a)*f*.9,.80+.03*sin(i*3.7)+(.35+.16*n)*f-1.15*f*f,.62+.03*sin(i*2.3)+cos(a)*f*(.6+.4*(i%5)/5))}});return{l:-1.1,p:-1.2-.3*s,poch:.05+.06*s,obr:.22-.40*s}};
 export const ZAJECIA={
  rosa:[
   {m:'rosa1',v:['regar','podlewać'],zd:['Tía Rosa está regando las rosas.','Ciocia Rosa podlewa róże.'],k:[-.25,.62,.6],
@@ -23,13 +32,16 @@ export const ZAJECIA={
   {m:'rosa2',v:['tender','rozwieszać (pranie)'],zd:['Tía Rosa está tendiendo la ropa.','Ciocia Rosa rozwiesza pranie.'],k:[0,.80,.49],
    rz:{plotno(){const g=new THREE.PlaneGeometry(.62,.52,10,8),p=g.attributes.position;for(let i=0;i<p.count;i++)p.setZ(i,sin(p.getX(i)*13)*.018*(1-(p.getY(i)+.26)/.52+.2));g.computeVertexNormals();const d=g.clone(),x=d.index.array;for(let i=0;i<x.length;i+=3){const e=x[i];x[i]=x[i+1];x[i+1]=e}d.computeVertexNormals();for(const q of [g,d])daj('kolor',q,0,-.26,0,0,0,0,0x7fb0d0)}},
    r(t,u){const a=-2.35;u.plotno.position.set(0,.92+.03*sin(t*1.6),.47);u.plotno.rotation.x=.06*sin(t*2.1);u.chwyt(1,.26,0,-.01,u.plotno);u.chwyt(2,-.26,0,-.01,u.plotno);return{l:a,p:a,poch:-.04}}},
-  {m:'pral1',v:['frotar','trzeć, szorować'],zd:['Tía Rosa está frotando la ropa en el lavadero.','Ciocia Rosa szoruje ubrania w pralni.'],k:[0,.45,.50],rz:pranie(0x7fb0d0),r:trze(3.6,.25)}],
+  {m:'pral1',v:['frotar','trzeć, szorować'],zd:['Tía Rosa está frotando la ropa en el lavadero.','Ciocia Rosa szoruje ubrania w pralni.'],k:[0,.45,.50],rz:pranie(0x7fb0d0),r:trze(3.6,.25)},
+  {m:'huerto_rosa',v:['arrancar','wyrywać'],zd:['Tía Rosa está arrancando las malas hierbas.','Ciocia Rosa wyrywa chwasty.'],k:[.04,.20,.52],rz:chwast(),r:plewi},
+  {m:'kur_rosa',v:['alimentar','karmić'],zd:['Tía Rosa está alimentando a las gallinas.','Ciocia Rosa karmi kury.'],k:[.10,.66,.40],rz:karmi(0xf4f0e6),r:sypie}],
  paco:[
   {m:'paco',v:['amasar','ugniatać (ciasto)'],zd:['Paco está amasando el pan.','Paco ugniata ciasto na chleb.'],k:[0,.60,.44],
    rz:{ciasto(){daj('kolor',kul(.135,1.25,.52,1,18),0,.05,0,0,0,0,0xf2e2b8);daj('kolor',kul(.07,1.2,.5,1),.09,.075,.03,0,0,0,0xf5e8c6)}},
    r(t,u){const s=sin(t*3.4),q=sin(t*3.4+.6);u.ciasto.position.set(0,.545,.44+.02*s);u.ciasto.scale.set(1+.10*s,1-.20*s,1+.13*s);u.chwyt(1,.075,.655-.025*s,.42+.045*s);u.chwyt(2,-.075,.655-.025*q,.42+.045*q);return{l:-1,p:-1,poch:.05+.07*s}}},
   {m:'paco',v:['oler','wąchać'],zd:['Paco está oliendo el pan recién hecho.','Paco wącha świeżo upieczony chleb.'],k:[0,.62,.46],rz:{bulka(){daj('kolor',kul(.10,1.55,.72,.95),0,0,0,0,0,0,0xc98a3e);for(let i=-1;i<2;i++)daj('kolor',kul(.030,.25,.3,1.8,8),i*.062,.062,0,0,.35,0,0xf0d09a)}},
-   r(t,u){const s=.5+.5*sin(t*1.1);u.bulka.position.set(0,.50+.13*s,.42-.02*s);u.bulka.rotation.x=-.35*s;u.chwyt(1,.145,-.02,0,u.bulka);u.chwyt(2,-.145,-.02,0,u.bulka);return{l:-1,p:-1,poch:.02+.12*s}}}],
+   r(t,u){const s=.5+.5*sin(t*1.1);u.bulka.position.set(0,.50+.13*s,.42-.02*s);u.bulka.rotation.x=-.35*s;u.chwyt(1,.145,-.02,0,u.bulka);u.chwyt(2,-.145,-.02,0,u.bulka);return{l:-1,p:-1,poch:.02+.12*s}}},
+  {m:'huerto_paco',v:['arrancar','wyrywać'],zd:['Paco está arrancando cebollas en su huerto.','Paco wyrywa cebule w swoim ogródku.'],k:[.04,.20,.52],rz:chwast(),r:plewi}],
  maria:[
   {m:'maria1',v:['batir','ubijać'],zd:['María está batiendo la mantequilla.','María ubija masło.'],k:[0,.80,.44],
    rz:{ubijak(){daj('drewno',walec(.017,.017,.72,9),0,0,0,0,0,0,0xc9a26a);daj('drewno',kul(.030),0,.37,0,0,0,0,0xb98a5a)}},
@@ -37,7 +49,9 @@ export const ZAJECIA={
   {m:'maria2',v:['barrer','zamiatać'],zd:['María está barriendo delante de la lechería.','María zamiata przed mleczarnią.'],k:[-.04,.20,.60],
    rz:{miotla(){kij(0,0,0,0,.86,0,.015,0xc9a26a);daj('kolor',toczony([[.03,.17],[.045,.14],[.11,-.12],[0,-.12]],14).scale(1.25,1,.55),0,-.02,0,0,0,0,0xd8b45a);for(const y of [.05,.10])daj('kolor',pier(.062,.006,18).rotateX(PI/2).scale(1.25,1,.6),0,y,0,0,0,0,0xb5483a)}},
    r(t,u){const s=sin(t*2.5);drag(u.miotla,[-.04+.27*s,.14,.60-.05*abs(s)],[.06-.05*s,.80,.33]);u.chwyt(1,0,.70,0,u.miotla);u.chwyt(2,0,.43,0,u.miotla);return{l:-1.05,p:-1.25,obr:.20*s,kol:-.02*s,poch:.07}}},
-  {m:'pral2',v:['lavar','prać, myć'],zd:['María está lavando la ropa en el lavadero.','María pierze ubrania w pralni.'],k:[0,.70,.50],rz:pranie(0xe8dcc8),r:trze(3.1)}],
+  {m:'pral2',v:['lavar','prać, myć'],zd:['María está lavando la ropa en el lavadero.','María pierze ubrania w pralni.'],k:[0,.70,.50],rz:pranie(0xe8dcc8),r:trze(3.1)},
+  {m:'huerto_maria',v:['cavar','kopać, spulchniać ziemię'],zd:['María está cavando el huerto con la azada.','María spulchnia ogród motyką.'],k:[0,.45,.60],rz:motyka(),r:kopie},
+  {m:'kur_maria',v:['alimentar','karmić'],zd:['María está alimentando a las gallinas.','María karmi kury.'],k:[.10,.66,.40],rz:karmi(0x5a86a8),r:sypie}],
  ines:[
   {m:'ines1',v:['sellar','stemplować'],zd:['Inés está sellando las cartas.','Inés stempluje listy.'],k:[-.05,.58,.46],
    rz:{stempel(){daj('drewno',walec(.026,.018,.09,12),0,.075,0,0,0,0,0x8a4a2a);daj('drewno',kul(.03),0,.13,0,0,0,0,0x8a4a2a);daj('metal',walec(.034,.034,.03,14),0,.018,0)}},
@@ -92,8 +106,8 @@ export const ZAJECIA={
    rz:{pomidor(){daj('gladki',kul(.055,1.1,.88,1.06),0,0,0,0,0,0,0xd8301c);for(let i=0;i<5;i++)daj('kolor',new THREE.ConeGeometry(.008,.036,4),sin(i*1.257)*.016,.046,cos(i*1.257)*.016,i*1.257,1.35,0,0x4f8a34)}},
    r(t,u){const s=abs(sin(t*2.4)),a=-1.95;u.pomidor.position.set(0,.66+.03*s,.33);u.chwyt(1,.055,-.03,-.01,u.pomidor);u.chwyt(2,-.055,-.03,-.01,u.pomidor);return{l:a,p:a,skok:.05*s,poch:-.06}}}]
 };
-const kr=new THREE.SphereGeometry(.011,6,5);let mKr=null;
-function zbuduj(z){const g=new THREE.Group(),u={g};for(const n in z.rz){const f=z.rz[n];let q;if(f)q=grupa(f);else{q=new THREE.Group();mKr??=new THREE.MeshStandardMaterial({color:0x8fd0f0,roughness:.15,emissive:0x2a6a90,emissiveIntensity:.5});for(let i=0;i<18;i++)q.add(new THREE.Mesh(kr,mKr))}g.add(q);u[n]=q}return u}
+const kr=new THREE.SphereGeometry(.011,6,5);let mKr=null,mZi=null;
+function zbuduj(z){const g=new THREE.Group(),u={g};for(const n in z.rz){const f=z.rz[n];let q;if(f)q=grupa(f);else if(n==='ziarna'){q=new THREE.Group();mZi??=new THREE.MeshStandardMaterial({color:0xe8b440,roughness:.8});for(let i=0;i<18;i++)q.add(new THREE.Mesh(kr,mZi))}else{q=new THREE.Group();mKr??=new THREE.MeshStandardMaterial({color:0x8fd0f0,roughness:.15,emissive:0x2a6a90,emissiveIntensity:.5});for(let i=0;i<18;i++)q.add(new THREE.Mesh(kr,mKr))}g.add(q);u[n]=q}return u}
 /* miejsce pracy danej osoby w tej części dnia */
 ZAJECIA.mar.push(ZAJECIA.mar[2],ZAJECIA.mar[2]); // przy dźwigu bywa najczęściej
 export const praca=(id,los)=>{const l=ZAJECIA[id];if(!l)return null;const z=l[Math.floor(los*l.length)%l.length],m=MIEJSCE[z.m];return m?{x:m.x,z:m.z,k:m.k,y:m.y+(z.y||0),zaj:z}:null};

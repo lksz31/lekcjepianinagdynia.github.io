@@ -3,7 +3,7 @@ export const RZECZY={ // id → [hiszpański, polski, znaczek, cena w monetach]
  madera:['la madera','drewno','🪵',5],piedra:['la piedra','kamień','🪨',3],cobre:['el cobre','miedź','🟠',10],hierro:['el hierro','żelazo','⚙️',14],oro:['el oro','złoto','✨',34],cristal:['el cristal','kryształ','💎',28],reliquia:['el tesoro','skarb','🏺',70],
  plata:['la plata','srebro','🥈',24],cuarzo:['el cuarzo','kwarc','🔷',16],calcita:['la calcita','kalcyt','🔶',9],yeso:['el yeso','gips','⬜',6],
  tomate:['el tomate','pomidor','🍅',11],zanahoria:['la zanahoria','marchewka','🥕',9],maiz:['el maíz','kukurydza','🌽',14],calabaza:['la calabaza','dynia','🎃',22],fresa:['la fresa','truskawka','🍓',16],
- naranja:['la naranja','pomarańcza','🍊',6],miel:['la miel','miód','🍯',18],
+ naranja:['la naranja','pomarańcza','🍊',6],miel:['la miel','miód','🍯',18],huevo:['el huevo','jajko','🥚',4],
  sardina:['la sardina','sardynka','🐟',9],dorada:['la dorada','dorada','🐠',18],trucha:['la trucha','pstrąg','🎣',15],pulpo:['el pulpo','ośmiornica','🐙',36],bota:['la bota vieja','stary but','🥾',1]};
 export const PLONY={tomate:4,zanahoria:3,maiz:5,calabaza:9,fresa:6}; // cena nasion
 export const NARZEDZIA={ // id → [hiszpański, polski, znaczek, co robi]

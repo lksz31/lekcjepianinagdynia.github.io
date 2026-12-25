@@ -113,6 +113,8 @@ function materialy(){
   mat.szyba=new THREE.MeshStandardMaterial({color:0x10161c,roughness:.06,metalness:.2,envMapIntensity:1.5,emissive:0xffa648,emissiveIntensity:0});
   mat.lampa=new THREE.MeshStandardMaterial({color:0xfff1d0,roughness:.4,emissive:0xffb45c,emissiveIntensity:0});
   mat.dach=new THREE.MeshStandardMaterial({...te.dach,side:THREE.DoubleSide});
+  // rozkopana ziemia (barwa z wierzchołków, faktura drobna) i woda stojąca w kałuży
+  mat.gleba=wstrzyk(new THREE.MeshStandardMaterial({normalMap:te.ziemia.normalMap,normalScale:new THREE.Vector2(.5,.5),roughness:1,vertexColors:true}),s=>{s.fragmentShader=s.fragmentShader.replace('#include <roughnessmap_fragment>','float roughnessFactor=mix(.58,.96,smoothstep(.045,.17,dot(diffuseColor.rgb,vec3(.333))));')});mat.kaluza=new THREE.MeshStandardMaterial({color:0x3a2f24,roughness:.05,metalness:.05,envMapIntensity:1.35,transparent:true,opacity:.80,vertexColors:true});
   mat.teren=wstrzyk(new THREE.MeshStandardMaterial({...te.ziemia,vertexColors:true,normalScale:new THREE.Vector2(.9,.9)}),s=>{s.vertexShader=s.vertexShader.replace('#include <common>',SWIAT_V+'varying vec3 vNs;').replace('#include <project_vertex>',PO_V+'\nvNs=normal;');
     s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vSw,vNs;').replace('#include <map_fragment>',`vec4 z1=texture2D(map,vMapUv),z2=texture2D(map,vMapUv*.137+.3);vec3 zi=mix(z1.rgb,z2.rgb,.45)*1.25;
       // strome miejsca to skała: rude i kremowe warstwy, tekstura nakładana z boku
@@ -175,7 +177,7 @@ function daj(k,geo,x=0,y=0,z=0,ry=0,rx=0,rz=0,kol=bialy,s=1){
 }
 function zlej(cel=scena){
   for(const kk in kosze){const l=kosze[kk],k=kk.split('|')[0],n=l.reduce((a,g)=>a+g.attributes.position.count,0),g=new THREE.BufferGeometry();for(const [a,i] of [['position',3],['normal',3],['uv',2],['color',3]]){const d=new Float32Array(n*i);let o=0;for(const q of l){if(q.attributes[a])d.set(q.attributes[a].array,o);o+=q.attributes.position.count*i}g.setAttribute(a,new THREE.BufferAttribute(d,i))}
-    l.forEach(q=>q.dispose());const m=new THREE.Mesh(g,mat[k]);m.castShadow=!/^szyba|^lampa|^(szklo|zar|knot)$/.test(k);m.receiveShadow=true;cel.add(m)}
+    l.forEach(q=>q.dispose());const m=new THREE.Mesh(g,mat[k]);m.castShadow=!/^szyba|^lampa|^(szklo|zar|knot|kaluza)$/.test(k);m.receiveShadow=true;cel.add(m)}
 }
 /* osobna, ruchoma rzecz: to, co zbuduje f, trafia do własnej grupy zamiast do wspólnych siatek */
 function grupa(f){const s=[kosze,pekiGrup,dachowki];kosze={};pekiGrup={};dachowki=[];uklad.push(new THREE.Matrix4());const g=new THREE.Group();try{f();zlej(g);zlejLiscie(g);if(dachowki.length)dachy(g)}finally{uklad.pop();[kosze,pekiGrup,dachowki]=s}return g}
