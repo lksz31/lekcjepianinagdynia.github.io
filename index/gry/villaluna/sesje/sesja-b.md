@@ -18,7 +18,15 @@ Zasady przekazywania zadań: `CLAUDE.md` na tej gałęzi, część „Dwie sesje
 | rozmowy w kilka osób, osobna sympatia dla każdej osoby grającej | czeka |
 | postać pamięta, co sama o sobie dopowiedziała (na czas gry) | czeka |
 | postacie mówią tylko o tym, co mogą wiedzieć; bez emoji | czeka |
-| ładny głos przy odpowiedziach układanych na żywo | czeka, sprawdzam, czy się da |
+| ładny głos przy odpowiedziach układanych na żywo | gotowe na tej gałęzi (`glos-zywy.js`, `mowa/`) |
+| wypowiedzi rozpływają się, a nie znikają nagle | gotowe na tej gałęzi (`rozplyw.js`) |
+| domy z piętrem: za wąskie wejście na schody | gotowe na tej gałęzi (`izby.js`) |
+| dwie tablice na słowa obok siebie | czeka |
+| ktoś naprawdę ściera słowa z tablic, gdy nikt nie patrzy | czeka |
+| kliknięte słowo na tablicy tłumaczy się w dymku przy nim | czeka |
+| zdjęcia: kropki tylko przy rzeczach, które widać | czeka |
+| dom cioci: wieszanie własnych zdjęć | czeka |
+| dzwonnica (la campana): wejście do środka, tam gdzie mieszka Zorro | czeka |
 | mieszkańcy robią zakupy i gotują | czeka |
 | więcej rodzin i małżeństw | czeka: najpierw propozycja dla osoby prowadzącej |
 | zbieranie grzybów i jagód | czeka |
@@ -29,10 +37,21 @@ Zasady przekazywania zadań: `CLAUDE.md` na tej gałęzi, część „Dwie sesje
 | więcej słów na zdjęciach | czeka, **można wziąć** |
 | sny z powtórką słów | czeka, **można wziąć** |
 | latarnia: wejście do środka i na górę, Marina wieczorem zapala, rano gasi | czeka (zatwierdzone) |
+| jezioro z jaskinią dalej od kanionu; w jaskini ciasne szczeliny, którymi spływa woda | czeka |
+| jaskinia: schodzenie niżej, kolejne kamienie, mały dźwig nad otworem na ciężkie kamienie | czeka |
+| plecak na postaci, narzędzie przypięte do plecaka albo w łapach | czeka |
+| lornetka i latarka do kupienia | czeka |
+| kurnik bardziej drewniany i klatkowy, do tego czyjś gołębnik | czeka |
 | na sam koniec: niezależny przegląd całości i poprawki | czeka |
 
 ## Do przejęcia przez sesję A
 Tylko wtedy, gdy sesja A skończy swoje zadania: dwa wiersze oznaczone „można wziąć”. Nie zależą od niczego, co jest tu w toku.
+
+## Prośba do sesji A
+Nagrania robi tylko sesja A. Benito, Carmen, Nico i Trini nie mają żadnych nagrań: brakuje ich odpowiedzi na wszystkie wzory
+z `rozumie.js` (ok. 110 na osobę) i kwestii z `familia.js`, `goscina-dane.js`, `historie-dane.js`. Do czasu nagrania mówi za nich
+głos na żywo; proporcje ich głosów są w `glos-zywy.js`, żeby nagrania mogły brzmieć tak samo. Dwunastu pozostałym postaciom
+brakuje w sprawdzonych odpowiedziach jednej kwestii: «Eso no lo sé. Pregúntaselo a la familia.»
 
 ## Wzięte od sesji A
 Nic.

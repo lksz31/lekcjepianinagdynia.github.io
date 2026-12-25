@@ -61,7 +61,9 @@ Kto kończy swoje, pyta osobę prowadzącą, co dalej. Ilustracje do książek s
   `drzewo.js`: rodziny. `molino.js`: młyn i wożenie mąki. `woz.js`, `korba.js`, `klif.js`, `port.js`: wóz, dźwig, port. `ladunek.js`: rzeczy do noszenia i wożenia; `statki.js`: rejsy z towarem;
   `drwa.js`: ścięte drzewa, kłody, kozły do piłowania. `studnia.js`: studnia, z której wyciąga się wodę.
   `glosy-kur.js`: prawdziwe głosy kur i koguta z `dzwieki/kury.mp3` (jedyny wyjątek od dźwięków robionych w kodzie, na życzenie
-  osoby prowadzącej; źródła i licencje w `dzwieki/LICENCJA.md`). `menu-dzwiek.js`: dźwięk ekranu startowego. `wyrazenia.js`: wyrażenia z kilku słów
+  osoby prowadzącej; źródła i licencje w `dzwieki/LICENCJA.md`). `menu-dzwiek.js`: dźwięk ekranu startowego.
+  `glos-zywy.js`, `mowa/`: głos na żywo dla zdań bez nagrania, ten sam model co w `glosy/` (w `glos-zywy.js` jest przepis na głos
+  każdej postaci). Model pobiera się z jsDelivr i jest sprawdzany sumą kontrolną. `rozplyw.js`: napisy rozpływają się przy znikaniu. `wyrazenia.js`: wyrażenia z kilku słów
   (nowe dopisuj tam, jeden wiersz na wyrażenie).
   `papier.js`: kartki rysowane na płótnie. `dymki.js`, `tematy.js`: tematy przy głowie. `rozumie.js`, `pytania.js`, `sluch.js`: rozumienie i słuch.
 - Rozmowa: `mow(kto, es, pl, [{es, pl, f}], opcje)`. **Każde nowe zdanie do powiedzenia dostaje wiersz w `tematy.js`**
