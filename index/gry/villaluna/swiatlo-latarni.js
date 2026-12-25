@@ -20,7 +20,7 @@ export const KOD_FARO=`
     sn*=uFo.x*uFd.y;
     /* aureola: kręgi wokół lampy */
     float kr=0.,R=dl/max(uFo.y,.01),pr=0.;if(uFz.x<=0.&&uFo.y>.01&&widac>.5){vec3 X=uFoko+D*tl-L,bo=normalize(vec3(-w.z,0.,w.x));float ka2=atan(X.y,dot(X,bo));pr=pow(.5+.5*cos(ka2*12.+uFl.w*.0),3.);kr=R<.17?1.:max((.5+.5*cos((R-.17)*24.))*smoothstep(.80,.50,R),pr*smoothstep(1.,.45,R)*step(.17,R))*(.35+.65*uFd.y);}
-    float gw=smoothstep(uFd.w>.05?3.2:2.4,.4,dl)*widac*(.45+.55*uFd.y);
+    /* z bliska (galeria, izba lampy) blask zostaje przy samej lampie i nie zalewa widoku */float gw=smoothstep(min(uFd.w>.05?3.2:2.4,length(w)*.40),.1,dl)*widac*(.45+.55*uFd.y);
     float s=clamp(max(sn,max(kr,gw)),0.,1.);
     if(nie){s=pow(s,.65);c.rgb=mix(c.rgb,mix(cie*vec3(1.,.80,.45),vec3(1.,.93,.66),max(gw,max(smoothstep(.30,.0,R)*step(.01,kr),sn*.6))),s);return;}
     c.rgb+=cie*(max(sn*.38,gw)+kr*.22*step(tl,T));
@@ -35,12 +35,15 @@ export const KOD_FARO=`
 /* cienki promień i mała aureola: rysowane na gotowym obrazie, bo linia cieńsza niż pociągnięcie pędzla ginęłaby w malowanym niebie */
 export const KOD_PROMIEN=`uniform vec4 uFl,uFo,uFd;uniform vec2 uFz;uniform mat4 uFod,uFsw;uniform vec3 uFoko;uniform sampler2D uFg;
   void promien(inout vec3 c,vec2 uv){if(uFz.x<=0.||uFl.w<.01)return;float g=textureLod(uFg,uv,0.).r;vec4 q=uFod*vec4(vec3(uv,min(g,.99999))*2.-1.,1.);vec3 P=(uFsw*vec4(q.xyz/q.w,1.)).xyz,D=normalize(P-uFoko);float T=g>=.99999?900.:distance(P,uFoko);
-    vec3 w=uFoko-uFl.xyz,A=normalize(vec3(uFd.x,0.,uFd.z));float b=dot(D,A),e=dot(A,w),d0=dot(D,w),m=max(.0004,1.-b*b),t=clamp((b*e-d0)/m,0.,T),s=dot(w+D*t,A),j=abs(s),d=distance(w+D*t,A*s),r=max(.09+j*uFd.w,t*.0019);
-    float l=smoothstep(1.,.2,d/r)*pow(max(0.,1.-j/210.),.6)*step(j,s>0.?uFz.x:uFz.y)*(.86+.14*sin(j*1.3+sin(j*.37)*3.))*uFo.x*(.55+.45*uFd.y);
-    float tl=max(0.,-d0),dl=length(w+D*tl),R=max(uFo.y,tl*.050),a=max(0.,1.-dl/R)*step(tl,T+2.);a=pow(a,1.7)*(.45+.55*uFd.y)*uFl.w;
-    c=mix(c,vec3(1.,.80,.42),a*.95);c=mix(c,vec3(1.,.95,.74),max(l*.92,smoothstep(.50,.85,a)));}`;
+    vec3 w=uFoko-uFl.xyz,A=normalize(vec3(uFd.x,0.,uFd.z));float b=dot(D,A),e=dot(A,w),d0=dot(D,w),m=max(.0004,1.-b*b),t=clamp((b*e-d0)/m,0.,T),s=dot(w+D*t,A),j=abs(s),d=distance(w+D*t,A*s),r=max(.16+j*uFd.w,t*.0048);
+    /* linia z długich pociągnięć pędzla: dwie warstwy zachodzą na siebie, każde pociągnięcie ma swoją szerokość, odcień i postrzępiony brzeg */
+    float bok=dot(w+D*t-A*s,normalize(cross(A,D)+vec3(1e-5)))/r,l=0.,od=0.,po=step(0.,s)*37.,zz=pow(max(0.,1.-j/210.),.6)*step(j,s>0.?uFz.x:uFz.y)*uFo.x*(.55+.45*uFd.y);
+    if(d<r*1.6)for(int i=0;i<2;i++){float u=log2(1.+j*.16)*2.1+float(i)*.5,k=floor(u),f=u-k,a1=h1(vec2(k+po,3.+float(i)*7.)),a2=h1(vec2(k+po,11.+float(i)*5.)),y=bok-(a1-.5)*.55,sr=.50+.42*a2,wl=sz(vec2(f*5.+k*9.,y*6.+a1*31.)),ko=smoothstep(0.,.10,f)*smoothstep(1.,.80,f+(wl-.5)*.16),m1=smoothstep(sr,sr*.62,abs(y)+(wl-.5)*.42)*ko*(.72+.28*smoothstep(.25,.6,wl));od=mix(od,a2*.75+wl*.35,m1);l=max(l,m1);}
+    l*=zz;
+    float tl=max(0.,-d0),dl=length(w+D*tl),lw=length(w),R=max(min(uFo.y,lw*.42),tl*.050),a=max(0.,1.-dl/R)*step(tl,T+1.4);{/* aureola z krótkich pociągnięć dookoła lampy */vec3 X=w+D*tl;float ka2=atan(X.y,dot(X,normalize(vec3(-w.z,1e-4,w.x))));a*=.80+.34*sz(vec2(dl/R*7.,ka2*3.+floor(dl/R*7.)*4.7));}a=clamp(pow(a,1.7),0.,1.)*(.45+.55*uFd.y)*uFl.w;
+    c=mix(c,vec3(1.,.80,.42),a*.95);c=mix(c,mix(vec3(1.,.74,.34),vec3(1.,.96,.76),clamp(od,0.,1.)),l*.92);c=mix(c,vec3(1.,.95,.74),smoothstep(.50,.85,a));}`;
 /* zmiana malowanego nieba: przy lampie nie ma gwiezdnych wirów, a pociągnięcia obiegają ją dookoła */
-export const TRYBY={0:null,1:{snop:1,kr:0,lad:0,woda:.7,sz:.10,ile:1,pr:13},2:{snop:0,kr:21,lad:0,woda:1,sz:.03,ile:1,pr:19},3:{snop:.8,kr:0,lad:1,woda:1,sz:.036,ile:1,pr:10},4:{snop:1,kr:9,lad:0,woda:0,sz:.004,ile:1,pr:6,cienki:1}};
+export const TRYBY={0:null,1:{snop:1,kr:0,lad:0,woda:.7,sz:.10,ile:1,pr:13},2:{snop:0,kr:21,lad:0,woda:1,sz:.03,ile:1,pr:19},3:{snop:.8,kr:0,lad:1,woda:1,sz:.036,ile:1,pr:10},4:{snop:1,kr:9,lad:0,woda:0,sz:.0066,ile:1,pr:6,cienki:1}};
 const _k=V(0,0,0);let widac=0,licz=0;
 /* dokąd dolatuje promień w danym kierunku: do pierwszego stoku wyższego niż lampa (liczone raz dla każdego z 240 kierunków) */
 const ZAS=[],zasieg=(p,kat,grunt)=>{const i=((Math.round(kat/(2*Math.PI)*240)%240)+240)%240;if(ZAS[i]===undefined){const a=i/240*2*Math.PI;let s=9;for(;s<210;s+=1.5)if(grunt(p.x+Math.sin(a)*s,p.z+Math.cos(a)*s)>p.y-.2)break;ZAS[i]=s+.8}return ZAS[i]};

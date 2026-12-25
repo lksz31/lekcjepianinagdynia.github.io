@@ -40,7 +40,7 @@ export function stworzCase({npc,ja,S,P,gosc,zrob,rozglos,rozm,cel,DZ,obecni,wCio
     if(!st){if(zajeta()||r.cel||r.siad||r.za||r.dom||r.stol||r.wDomu||cel('rosa')||rozm()||!okna().length||!trzeba(chce()))return;const d=W.DRZWI.rosa;if(hypot(r.x-d.x,r.z-d.z)>1.3)return;zacznij(r)}
     if(cel('rosa')&&st.e===0)return puszcza(r);if(rozm()&&st.e!==2)return{v:stoi(r,atan2(ja.x-r.x,ja.z-r.z),dt)};
     while(st.l.length&&!st.l[0].z.length){st.tr=[];st.szedl=0;const d=st.l.shift().d;if(st.l.length)st.l[0].d=[...d,...st.l[0].d]}
-    r.iz.e=st.e;if(st.l.length)return przyOknie(r,st.l[0].z[0],dt);
+    if(!r.iz)return puszcza(r);r.iz.e=st.e;if(st.l.length)return przyOknie(r,st.l[0].z[0],dt);
     if(!st.koniec){st.koniec=1;const D=W.DRZWI.rosa,[lx,lz]=(()=>{const p=V(r.x,0,r.z).applyMatrix4(M.clone().invert());return[p.x,p.z]})();st.tr=[...(lz>3.6&&lx<0?KONIEC:[]).map(pkt),{x:D.x,z:D.z}]}
     if(st.tr.length)return{v:idz(r,dt,st.tr,1.3)};puszcza(r);return{v:0}}
   /* ---------- drzwi od środka: ciocia chwyta klamkę i idzie razem ze skrzydłem ---------- */
