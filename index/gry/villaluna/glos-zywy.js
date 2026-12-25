@@ -3,8 +3,7 @@
    więc na komputerze zaczyna się samo chwilę po wejściu do gry, a na telefonie dopiero po włączeniu w notesie. Zanim model będzie
    gotowy, i na urządzeniu, które nie nadąża, mówi zwykły głos z przeglądarki. */
 /* głosy modelu: 0–4 kobiece, 5–9 męskie. w: z czego zmieszany jest głos, p: wysokość, tempo: szybkość – te same przepisy, co w nagraniach.
-   tor: barwa podana osobno od wysokości, zyw: żywsza melodia (mowa/ton.js). Mają je dzieci: dziecko mówi dużo wyżej niż dorosły,
-   ale gardło ma krótsze tylko trochę, więc samo przyspieszenie dorosłego głosu brzmi jak kreskówka, a nie jak dziecko */
+   Dzieci mają tu tylko głos zastępczy: docelowo mają mówić prawdziwymi dziecięcymi głosami, nieprzerobionymi z dorosłych */
 const G=(...w)=>w;
 export const GLOSY={maria:{w:G([0,1]),tempo:.924},mar:{w:G([1,1]),p:.944,tempo:.876},nikt:{w:G([2,1]),tempo:.905},ines:{w:G([3,1]),tempo:.99},ja:{w:G([2,1]),tempo:.905},
   paco:{w:G([5,1]),tempo:.933},luis:{w:G([6,1]),tempo:.876},ladron:{w:G([7,1]),tempo:.914},duende:{w:G([8,1]),tempo:.971},pedro:{w:G([9,1]),tempo:.886},
@@ -12,7 +11,7 @@ export const GLOSY={maria:{w:G([0,1]),tempo:.924},mar:{w:G([1,1]),p:.944,tempo:.
   /* Luz ma nagrania z innego modelu; proporcje dobrane tak, żeby brzmiała możliwie tak samo */
   luz:{w:G([2,-.2],[4,1.05],[6,-.2],[7,.45],[9,-.1]),p:1.08,tempo:.93},
   benito:{w:G([6,1.35],[5,-.35]),p:.944,tempo:.914},carmen:{w:G([4,.6],[5,.4]),tempo:.981},
-  nico:{w:G([3,.7],[6,.3]),p:1.40,tor:1.13,tempo:1.02,zyw:1.1},trini:{w:G([1,.5],[3,.5]),p:1.46,tor:1.19,tempo:.94,zyw:1.12}};
+  nico:{w:G([3,.6],[5,.4]),p:1.20},trini:{w:G([1,.35],[3,.65]),p:1.17,tempo:.95}};
 export function stworzGlosZywy({P,dotyk,zapisz}){
   let r=null,wcz=null,stan='brak',postep=0,rtf=0,nr=0;const czeka=new Map(),mam=new Map();
   /* P.glosZ: 1 – chcę, 0 – nie chcę, brak – komputer tak, telefon nie */
