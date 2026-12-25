@@ -135,7 +135,7 @@ export const malarz={U,swiat:1,rozmiar(w,h){obraz.setSize(w,h);kier.setSize(Math
 /* odległość od oka w punktach ostatniej klatki: po niej poznaje się, czy rzecz naprawdę widać na zdjęciu */
 const mGl=mk(`varying vec2 vUv;uniform sampler2D tG;uniform mat4 uOd;void main(){float g=textureLod(tG,vUv,0.).r;vec4 p=uOd*vec4(vec3(vUv,g)*2.-1.,1.);float v=(g>=.99999?255.:min(254.,-p.z/p.w))/256.;vec3 e=fract(v*vec3(1.,255.,65025.));e-=e.yzz*vec3(1./255.,1./255.,0.);gl_FragColor=vec4(e,1.);}`,{tG:{value:null},uOd:{value:null}});
 let gleb=null;
-export function glebia(sklad,czekaj){const w=czekaj?320:640,h=Math.max(64,Math.round(w/kam.aspect));if(!gleb||gleb.height!==h||gleb.width!==w){gleb?.dispose();gleb=new THREE.WebGLRenderTarget(w,h,{minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter,depthBuffer:false})}
+export function glebia(sklad,czekaj){const w=czekaj?320:1024,h=Math.max(64,Math.round(w/kam.aspect));if(!gleb||gleb.height!==h||gleb.width!==w){gleb?.dispose();gleb=new THREE.WebGLRenderTarget(w,h,{minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter,depthBuffer:false})}
   const c0=rend.getRenderTarget();mGl.uniforms.tG.value=sklad.writeBuffer.depthTexture;mGl.uniforms.uOd.value=kam.projectionMatrixInverse;przejscie(mGl,gleb);const b=new Uint8Array(w*h*4);
   /* u, v: od lewego dolnego rogu ekranu; niebo ma 255 m */
   const e=[...kam.matrixWorld.elements],ty=Math.tan(kam.fov*Math.PI/360),tx=ty*kam.aspect;

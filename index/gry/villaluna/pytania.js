@@ -35,6 +35,13 @@ export const godzina=h=>{let g=Math.floor(h)%24,m=Math.round((h%1)*2)*30;if(m===
 export const bezBuziek=t=>t.replace(/[\p{Extended_Pictographic}\p{Emoji_Modifier}\u{1F1E6}-\u{1F1FF}\uFE0F\u200D\u20E3]/gu,'').replace(/(^|\s)(?:[:;=8xX]-?[)(DPpOo3\]|\/]+|<3|\^_*\^)(?=\s|[.,!?]|$)/g,'$1').replace(/\s+([.,!?…])/g,'$1').replace(/\s+/g,' ').trim();
 const POZNIEJ=/\b(internet|wi-?fi|m[oó]vil(es)?|celular(es)?|smartphones?|tablets?|ordenador(es)?|port[aá]til(es)?|correo electr[oó]nico|e-?mails?|whats ?app|instagram|facebook|tik ?tok|youtube|google|netflix|chat ?gpt|p[aá]ginas? web|sitios? web|apps?|aplicaci[oó]n(es)?|selfies?|redes sociales|videollamadas?|drones?|gps|euros?|pel[ií]culas? en streaming|(19[89][4-9]|199\d|20[0-4]\d))\b/i;
 export const pozniejsze=t=>POZNIEJ.test(t);
+/* narzędzie → [słowo, rodzajnik, zaimek, właściciel, co mówią inni, co mówi właściciel] */
+const NARZ={hacha:['hacha','una','la','pedro',['Pedro tiene una. Con algo hará esas mesas.','Pregunta a Pedro, en el taller. La cuida como a una hija.','Oigo una por las mañanas. Viene del taller de Pedro.'],'¿El hacha? Está en el taller. Ven.'],
+pico:['pico','uno','lo','pedro',['Pedro tiene uno. Era de su padre.','En el taller de Pedro hay uno, detrás de la puerta.'],'¿El pico? Pesa, ya verás.'],
+pala:['pala','una','la','pedro',['Pedro tiene una pala. No la usa mucho.','Pregunta en la carpintería. Pedro guarda de todo.'],'¿La pala? Claro que sí.'],
+azada:['azada','una','la','maria',['María. Sin azada no hay huerto.','María tiene una, al lado del establo.'],'¿La azada? Toma.'],
+regadera:['regadera','una','la','maria',['María riega todas las tardes. Pregúntale a ella.','María tiene una. La deja junto a las tomateras.'],'¿La regadera? Llévatela.'],
+cana:['cana','una','la','mar',['Marina tiene más de una. Vive en el puerto.','Pregunta a Marina. De pescar sabe ella.'],'¿La caña? Tengo dos.']};
 export function stworzPytania(G){
   let ost={},rozm=0;
   const rz=l=>{const [,a,s]=l.match(/^(el|la|los|las) (.*)$/)||[,'',l],zen=/^la/.test(a)||['el agua','el hacha','el águila','el alma','el hambre'].includes(l);return{l,s,mn:/s$/.test(a),un:(/^las/.test(a)?'unas ':/^los/.test(a)?'unos ':zen&&a!=='el'?'una ':'un ')+s,zen,lo:zen?/s$/.test(a)?'las':'la':/s$/.test(a)?'los':'lo'}};
@@ -114,6 +121,9 @@ export function stworzPytania(G){
     if(ma('donde estamos','como se llama este pueblo','que pueblo','que lugar'))return O('En Villaluna. Mar delante, montaña detrás y todos en medio.');
     if(ma('que ano','en que ano','que dia es','que fecha'))return O('Es verano. Con eso basta, ¿no?',{bo:'El calendario de Rosa solo tiene dibujos'});
     if(ma(/ (coche|coches|autobus|tren|carretera|gasolina) /))return O(z(['Aquí no entran coches. El puente es estrecho y nosotros no tenemos prisa.','El último coche se quedó antes del puente. Ahora viven gallinas dentro, creo.','¿Un coche? Inés tiene bicicleta y Marina, barca. Con eso llegamos a todo.'],id,rozm),{bo:'Porque el puente es de madera y tiene su carácter'});
+    /* narzędzia: cała wieś wie, kto czym pracuje; właściciel pożycza je od razu */
+    {const nz=Object.keys(NARZ).find(x=>ma(NARZ[x][0]));if(nz&&(ma(/ (quien|donde|tienes|tiene|dejas|deja|prestas|presta|prestarme|dejarme|necesito|busco|hay|encontrar|encuentro|dame|quiero|quisiera) /))&&!ma('para que')){const [,u,l,wl,es,on]=NARZ[nz],moje=G.mam?.(nz);
+      if(id===wl)return moje?O(`Ya ${l} tienes tú. Cuídame${l} bien.`,{temat:null}):{...O(on,{temat:null}),daj:nz};return O(moje?`¿No ${l} llevas tú encima?`:z(es,id,nz),{temat:null,bo:'Porque cada uno tiene lo de su oficio'})}}
     if(ma('donde','busco','como voy a','como llego a','como se va a','quiero ir a',/ has visto (a|el|la) /)||os&&os!==id&&ma('quiero hablar con')){const l=os?null:n;const g=gdzie(id,l?.l,os);if(g)return O(g,{bo:'Porque siempre ha estado ahí'});const k=w.find(x=>LUGAR[x]);if(k){const D=G.drzwi(LUGAR[k]);if(D)return O(`Está ${kierunek(D.x,D.z)}.`)}return O(l?`Hoy no ${rz(l.l).lo} he visto.`:'¿Dónde? Depende. ¿Qué buscas?')}
     if(os&&os!==id&&ma('conoces','que piensas','que opinas','como es','quien es','amigo','amiga','te cae','hablame','que sabes','que tal',G.LUDZIE[os].i.toLowerCase())){const a=W.am[os];return O(a?`${a}.`:z(['Buena gente. Cada cual con lo suyo.','Nos saludamos. En un pueblo eso ya es mucho.','Pregúntale tú. No muerde. Creo.'],id,os),{temat:null,bo:'Son muchos años de vernos cada día'})}
     if(os===id&&!ma(/ (hola|buenos dias|buenas tardes|buenas noches|buenas) /))return O('¿Yo? Aquí me tienes.');

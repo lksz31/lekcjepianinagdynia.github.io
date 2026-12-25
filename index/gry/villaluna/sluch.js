@@ -9,23 +9,29 @@ const ZDALNY=/Android/i.test(navigator.userAgent);
 const WORKLET="registerProcessor('villaluna-ucho',class extends AudioWorkletProcessor{constructor(){super();this.b=new Float32Array(4096);this.n=0}process(i){const a=i[0]&&i[0][0];if(a)for(let k=0;k<a.length;k++){this.b[this.n++]=a[k];if(this.n===4096){this.port.postMessage(this.b);this.b=new Float32Array(4096);this.n=0}}return true}})";
 
 function stworzUcho(){
-  let robot=null,wcz=null,p=0,nr=0,cb=null,akt=0,strum=null,wezly=null,zegZw=0,cisza0=0,otw=null,czekaDrugi=null;const U={blad:null,gotowe:false,ram:0,get postep(){return p},get slucha(){return !!akt&&!!strum}};
+  let robot=null,wcz=null,p=0,nr=0,cb=null,akt=0,tlo=null,mowi=0,ogon=0,przed=[],poz=[],szczyt=0,strum=null,wezly=null,zegZw=0,cisza0=0,otw=null,czekaDrugi=null;const U={blad:null,gotowe:false,ram:0,get postep(){return p},get slucha(){return !!akt&&!!strum}};
   U.wczytaj=naPostep=>{U.naPostep=naPostep||U.naPostep;return wcz??=new Promise((ok,zle)=>{try{robot=new Worker(new URL('./sluch/robotnik.js',import.meta.url))}catch(e){U.blad='robot';return zle(e)}
-    robot.onerror=e=>{U.blad='robot';zle(e)};robot.onmessage=({data:d})=>{if(d.t==='postep'){p=d.p;U.naPostep?.(p)}else if(d.t==='gotowe'){U.gotowe=true;U.ram=d.ram;ok()}else if(d.t==='blad'){console.warn('słuch:',d.b);if(!U.gotowe){U.blad=d.b;zle(Error(d.b))}}else if(d.t==='drugi'){czekaDrugi?.(d);czekaDrugi=null}else if(d.nr===akt&&cb)cb(d.t,d.tekst)};robot.postMessage({t:'wczytaj'})})};
+    robot.onerror=e=>{U.blad='robot';zle(e)};robot.onmessage=({data:d})=>{if(d.t==='postep'){p=d.p;U.naPostep?.(p)}else if(d.t==='gotowe'){U.gotowe=true;U.ram=d.ram;ok()}else if(d.t==='blad'){console.warn('słuch:',d.b);if(!U.gotowe){U.blad=d.b;zle(Error(d.b))}}else if(d.t==='drugi'){czekaDrugi?.(d);czekaDrugi=null}else if(d.nr===akt&&cb){if(d.t==='kon'&&tlo&&tlo.nag)Object.assign(d,tlo.nag);cb(d.t,d.tekst,d)}};robot.postMessage({t:'wczytaj'})})};
+  /* słuchanie w tle: do rozpoznawania idzie tylko głos, który wystaje ponad szum pokoju; głośność wypowiedzi to średnia z jej najgłośniejszych kawałków */
+  function wTle(a,sr,m){const dl=a.length/sr;let s=0;for(let i=0;i<a.length;i+=4)s+=a[i]*a[i];const db=20*Math.log10(Math.sqrt(s*4/a.length)+1e-6);U.db=db;if(tlo.gluche?.()){U.cisza=.45;if(mowi){mowi=0;robot.postMessage({t:'stop'});robot.postMessage({t:'start',nr:akt,sr})}przed=[];return}if((U.cisza=(U.cisza||0)-dl)>0)return;
+    U.szum=U.szum===undefined?Math.min(db,-45):U.szum+(db<U.szum?(db-U.szum)*.3:Math.min(.05,(db-U.szum)*.02));const g=tlo.wzmoc?.()||1;if(g>1)for(let i=0;i<a.length;i++)a[i]=Math.tanh(a[i]*g);
+    if(db>U.szum+9){if(!mowi){mowi=1;poz=[];szczyt=0;for(const b of przed)robot.postMessage({t:'dzw',a:b},[b.buffer]);przed=[]}ogon=0}
+    if(!mowi){przed.push(a);if(przed.length>5)przed.shift();return}poz.push(db);szczyt=Math.max(szczyt,m);robot.postMessage({t:'dzw',a},[a.buffer]);if(db<=U.szum+7&&(ogon+=dl)>.7||poz.length*dl>12){mowi=0;const l=poz.sort((x,y)=>y-x),n=Math.max(1,Math.ceil(l.length*.4));tlo.nag={db:l.slice(0,n).reduce((x,y)=>x+y,0)/n,szum:U.szum,szczyt};robot.postMessage({t:'pusc'})}}
   function zamknijMik(){clearTimeout(zegZw);const w=wezly,s=strum;wezly=strum=null;try{w?.zr.disconnect();w?.u.disconnect();w?.g.disconnect();if(w?.u.port)w.u.port.onmessage=null}catch{}for(const t of s?.getTracks()||[])t.stop()}
-  async function otworzMik(){clearTimeout(zegZw);if(strum?.getAudioTracks()[0]?.readyState==='live')return;if(otw)return otw;return otw=(async()=>{zamknijMik();const k=window.Glosnia.obudz();if(!k)throw Error('ctx');
-    const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:true,autoGainControl:true}});if(k.state!=='running')await Promise.race([k.resume().catch(()=>{}),new Promise(r=>setTimeout(r,800))]);
-    const zr=k.createMediaStreamSource(s),g=k.createGain();g.gain.value=0;let u;const wez=a=>{if(!akt)return;let m=0;for(let i=0;i<a.length;i+=8)m=Math.max(m,Math.abs(a[i]));/* mikrofon, który oddaje samo zero, trzeba otworzyć od nowa */cisza0=m?0:cisza0+a.length/k.sampleRate;U.glosnosc=m;if(cisza0>3){cisza0=-6;zamknijMik();otworzMik().catch(()=>{});return}robot.postMessage({t:'dzw',a},[a.buffer])};
+  async function otworzMik(){clearTimeout(zegZw);if(otw)await otw.catch(()=>{});const cichy=!!tlo;if(strum?.getAudioTracks()[0]?.readyState==='live'&&strum.cichy===cichy)return;return otw=(async()=>{zamknijMik();const k=window.Glosnia.obudz();if(!k)throw Error('ctx');
+    const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:true,autoGainControl:!cichy}});s.cichy=cichy;if(k.state!=='running')await Promise.race([k.resume().catch(()=>{}),new Promise(r=>setTimeout(r,800))]);
+    const zr=k.createMediaStreamSource(s),g=k.createGain();g.gain.value=0;let u;const wez=a=>{if(!akt)return;let m=0;for(let i=0;i<a.length;i+=8)m=Math.max(m,Math.abs(a[i]));if(tlo)return wTle(a,k.sampleRate,m);/* mikrofon, który oddaje samo zero, trzeba otworzyć od nowa */cisza0=m?0:cisza0+a.length/k.sampleRate;U.glosnosc=m;if(cisza0>3){cisza0=-6;zamknijMik();otworzMik().catch(()=>{});return}robot.postMessage({t:'dzw',a},[a.buffer])};
     if(k.audioWorklet){if(!k.villaUcho){const url=URL.createObjectURL(new Blob([WORKLET],{type:'text/javascript'}));await k.audioWorklet.addModule(url);URL.revokeObjectURL(url);k.villaUcho=1}u=new AudioWorkletNode(k,'villaluna-ucho',{numberOfInputs:1,numberOfOutputs:1,channelCount:1,channelCountMode:'explicit'});u.port.onmessage=e=>wez(e.data)}
     else{u=k.createScriptProcessor(4096,1,1);u.onaudioprocess=e=>wez(e.inputBuffer.getChannelData(0).slice())}
     zr.connect(u);u.connect(g);g.connect(k.destination);strum=s;wezly={zr,u,g};if(!cb){clearTimeout(zegZw);zegZw=setTimeout(zamknijMik,3000)}})().finally(()=>{otw=null})}
-  U.start=async f=>{const n=++nr;cb=f;akt=0;clearTimeout(zegZw);await Promise.all([U.wczytaj(),otworzMik()]);if(n!==nr)return false;cisza0=0;akt=n;robot.postMessage({t:'start',nr:n,sr:window.Glosnia.ctx().sampleRate});return true};
+  U.start=async(f,o)=>{const n=++nr;cb=f;akt=0;tlo=o?.tlo?o:null;mowi=ogon=0;przed=[];clearTimeout(zegZw);await Promise.all([U.wczytaj(),otworzMik()]);if(n!==nr)return false;cisza0=0;akt=n;U.mial=true;robot.postMessage({t:'start',nr:n,sr:window.Glosnia.ctx().sampleRate});return true};
   /* po rozmowie mikrofon gaśnie sam, ale między kwestiami zostaje otwarty */
   U.stop=(od=6000)=>{nr++;cb=null;if(akt)robot?.postMessage({t:'stop'});akt=0;clearTimeout(zegZw);if(strum||otw)zegZw=setTimeout(zamknijMik,od)};
   U.pusc=()=>{if(akt)robot.postMessage({t:'pusc'})};
   U.drugi=slowa=>new Promise(ok=>{czekaDrugi?.({tekst:'',pew:0});czekaDrugi=ok;robot.postMessage({t:'drugi',nr,slowa});setTimeout(()=>{if(czekaDrugi===ok){czekaDrugi=null;ok({tekst:'',pew:0})}},2500)});
   document.addEventListener('visibilitychange',()=>{if(document.hidden){U.stop(0)}});return U}
 
+let naZajecie=null;
 export function stworzSluch({P,dotyk,zapisz,Glos,Lektor,el,brak}){
   /* mikrofonu nie ma albo jest zablokowany: dopóki nie ruszy, tematy wybiera się ręką, a pole do pisania otwiera się samo */let niema=false;const nieMa=()=>{niema=true;brak?.()};
   const ucho=MOZE?stworzUcho():null;let odmowa=!SR,rozp=null,sluchacz=null,lista=null,cisza=0,wRozmowie=false,gest=0,zablok=false;
@@ -41,7 +47,7 @@ export function stworzSluch({P,dotyk,zapisz,Glos,Lektor,el,brak}){
   function wylaczMik(){const r=rozp;rozp=null;if(r==='ucho'){ucho.stop();Glos().odzyskaj()}else if(r){r.onresult=r.onerror=r.onend=null;clearTimeout(r.zeg);try{r.abort()}catch{}Glos().odzyskaj()}}
   /* słucha, dopóki kartka jest w łapach; f(teksty, koniec zdania) → true, gdy odpowiedź padła; slowa: odpowiedzi do wyboru.
      Sam mikrofon włącza się tylko w rozmowie, kiedy przychodzi nasza kolej. Przy rzeczach, zdjęciach i słówkach czeka na dotknięcie. */
-  function sluchaj(f,rozmowa=false,slowa=null){przestan();sluchacz=f;lista=slowa;cisza=0;wRozmowie=!!rozmowa;if(!slyszy()||P.reka)return;/* mikrofon czeka, aż lektor skończy, żeby nie słyszał jego głosu */if(samRusza())Lektor().potem(()=>{if(sluchacz===f)wlaczMik()});else napiszS(NA_ZNAK())}
+  function sluchaj(f,rozmowa=false,slowa=null){naZajecie?.();przestan();sluchacz=f;lista=slowa;cisza=0;wRozmowie=!!rozmowa;if(!slyszy()||P.reka)return;/* mikrofon czeka, aż lektor skończy, żeby nie słyszał jego głosu */if(samRusza())Lektor().potem(()=>{if(sluchacz===f)wlaczMik()});else napiszS(NA_ZNAK())}
   function wlaczMik(){if(!slyszy()||P.reka||!sluchacz||rozp)return;terazWlasny()?wlaczUcho():wlaczSR()}
 
   /* ---------- własny słuch ---------- */
@@ -57,7 +63,7 @@ export function stworzSluch({P,dotyk,zapisz,Glos,Lektor,el,brak}){
         const n=e&&e.name;zablok=n==='NotAllowedError'||n==='SecurityError';if(zablok||n==='NotFoundError')nieMa();napiszS(zablok?BLOK:n==='NotFoundError'?PISZ:DOTKNIJ())})}
 
   /* ---------- rozpoznawanie mowy przeglądarki ---------- */
-  function wlaczSR(){let ost=null;const sw=Date.now()-gest<1500;Glos().oddaj();const r=rozp=new SR(),f=sluchacz;r.lang='es-ES';r.interimResults=true;r.maxAlternatives=5;/* w telefonie jedna długa sesja zamiast wielu krótkich, czyli jeden sygnał */r.continuous=ZDALNY||!!f?.zdanko;napiszS('🎤 Te escucho…');
+  let mialSR=false;function wlaczSR(){let ost=null;const sw=Date.now()-gest<1500;Glos().oddaj();const r=rozp=new SR(),f=sluchacz;r.lang='es-ES';r.interimResults=true;r.maxAlternatives=5;/* w telefonie jedna długa sesja zamiast wielu krótkich, czyli jeden sygnał */r.continuous=ZDALNY||!!f?.zdanko;r.onaudiostart=()=>{mialSR=true};napiszS('🎤 Te escucho…');
     const koniecZd=()=>{const t=ost;ost=null;if(t&&rozp===r&&sluchacz===f&&f(t,true)&&sluchacz===f)przestan()};
     r.onresult=e=>{if(rozp!==r)return;cisza=0;niema=false;const w=e.results[e.results.length-1],t=[...w].map(x=>x.transcript.trim()).filter(Boolean);if(f.zdanko&&!ZDALNY)for(let i=e.resultIndex;i<e.results.length-1;i++)if(e.results[i].isFinal)f([...e.results[i]].map(x=>x.transcript.trim()),true);
       if(!t.length)return;uslysz(t[0]);
@@ -71,7 +77,7 @@ export function stworzSluch({P,dotyk,zapisz,Glos,Lektor,el,brak}){
     if(wlasny())ucho.wczytaj().then(()=>{if(rozp===r&&!ost){wylaczMik();wlaczUcho()}}).catch(()=>{})}
 
   const mikrofon=rozmowa=>{const b=el('button','slysze',P.reka?'Toca un tema o escribe':!slyszy()?PISZ:rozmowa&&samMik()?'🎤 Dilo en voz alta':NA_ZNAK());b.type='button';b.setAttribute('role','status');b.onclick=()=>{if(P.reka){P.reka=0;zapisz()}if(!slyszy())return;Lektor().trwa()&&Lektor().pomin();cisza=0;wylaczMik();wlaczMik()};return b};
-  return{sluchaj,przestan,mikrofon,konczy(f){if(sluchacz===f)przestan()},ktoSlucha:()=>sluchacz,znowu(f){if(sluchacz!==f)return;cisza=0;wylaczMik();wlaczMik()},/* to samo słuchanie jeszcze raz, np. po powtórzeniu kwestii wolniej */ponow(){const f=sluchacz,r=wRozmowie,l=lista;return f?()=>sluchaj(f,r,l):null},napiszS,samMik,slyszy,glosem:()=>slyszy()&&!P.reka&&!niema,ucho,
+  return{set naZajecie(f){naZajecie=f},/* mikrofon już raz ruszył, więc jest na niego zgoda */mialMik:()=>mialSR||!!ucho?.mial,sluchaj,przestan,mikrofon,konczy(f){if(sluchacz===f)przestan()},ktoSlucha:()=>sluchacz,znowu(f){if(sluchacz!==f)return;cisza=0;wylaczMik();wlaczMik()},/* to samo słuchanie jeszcze raz, np. po powtórzeniu kwestii wolniej */ponow(){const f=sluchacz,r=wRozmowie,l=lista;return f?()=>sluchaj(f,r,l):null},napiszS,samMik,slyszy,glosem:()=>slyszy()&&!P.reka&&!niema,ucho,
     /* przycisk T na klawiaturze: mówi się, dopóki jest wciśnięty */
     naT(){if(!sluchacz||samRusza())return false;cisza=0;wylaczMik();wlaczMik();return true},puscT(){if(!rozp||samRusza())return;if(rozp==='ucho')ucho.pusc();else try{rozp.stop()}catch{}},
     /* w telefonie model ściąga się w tle, zanim będzie potrzebny; przy oszczędzaniu danych dopiero przy pierwszej rozmowie */

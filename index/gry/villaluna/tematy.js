@@ -68,6 +68,10 @@ Hasta luego.|adiós|do widzenia|luego chao pronto mañana voy
 ¿Qué recuerdas de aquella noche?|aquella noche|tamta noc|recuerdas
 Queremos hablar contigo.|una conversación|rozmowa|hablar conversar
 Necesito una herramienta.|una herramienta|narzędzie|herramientas necesito
+¿Quién tiene un hacha?|el hacha|siekiera|hacha cortar árbol leña
+¿Dónde hay un pico?|el pico|kilof|pico romper piedra cueva
+¿Me prestas la pala?|la pala|łopata|pala prestar dejar
+¿Quién tiene una regadera?|la regadera|konewka|regadera regar agua azada
 ¡Gracias!|gracias|dziękuję|si
 Quizás más tarde.|más tarde|później|luego despues quizas
 ¿Jugamos a las letras?|las letras|litery|jugamos jugar juego partida

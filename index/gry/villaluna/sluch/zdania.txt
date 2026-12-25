@@ -9485,3 +9485,281 @@ qué pena|3
 qué miedo|3
 me gusta mucho|3
 no me gusta nada|3
+hola paco|4
+buenos días paco|2
+oye paco
+perdona paco
+buenas tardes paco
+buenas noches paco
+adiós paco
+gracias paco
+hasta luego paco
+ven aquí paco
+paco|2
+hola rosa|4
+buenos días rosa|2
+oye rosa
+perdona rosa
+buenas tardes rosa
+buenas noches rosa
+adiós rosa
+gracias rosa
+hasta luego rosa
+ven aquí rosa
+rosa|2
+hola tía rosa|4
+buenos días tía rosa|2
+oye tía rosa
+perdona tía rosa
+buenas tardes tía rosa
+buenas noches tía rosa
+adiós tía rosa
+gracias tía rosa
+hasta luego tía rosa
+ven aquí tía rosa
+hola maría|4
+buenos días maría|2
+oye maría
+perdona maría
+buenas tardes maría
+buenas noches maría
+adiós maría
+gracias maría
+hasta luego maría
+ven aquí maría
+maría|2
+hola inés|4
+buenos días inés|2
+oye inés
+perdona inés
+buenas tardes inés
+buenas noches inés
+adiós inés
+gracias inés
+hasta luego inés
+ven aquí inés
+inés|2
+hola luis|4
+buenos días luis|2
+oye luis
+perdona luis
+buenas tardes luis
+buenas noches luis
+adiós luis
+gracias luis
+hasta luego luis
+ven aquí luis
+luis|2
+hola pedro|4
+buenos días pedro|2
+oye pedro
+perdona pedro
+buenas tardes pedro
+buenas noches pedro
+adiós pedro
+gracias pedro
+hasta luego pedro
+ven aquí pedro
+pedro|2
+hola marina|4
+buenos días marina|2
+oye marina
+perdona marina
+buenas tardes marina
+buenas noches marina
+adiós marina
+gracias marina
+hasta luego marina
+ven aquí marina
+marina|2
+hola luz|4
+buenos días luz|2
+oye luz
+perdona luz
+buenas tardes luz
+buenas noches luz
+adiós luz
+gracias luz
+hasta luego luz
+ven aquí luz
+luz|2
+hola lola|4
+buenos días lola|2
+oye lola
+perdona lola
+buenas tardes lola
+buenas noches lola
+adiós lola
+gracias lola
+hasta luego lola
+ven aquí lola
+lola|2
+hola zorro|4
+buenos días zorro|2
+oye zorro
+perdona zorro
+buenas tardes zorro
+buenas noches zorro
+adiós zorro
+gracias zorro
+hasta luego zorro
+ven aquí zorro
+zorro|2
+hola duende|4
+buenos días duende|2
+oye duende
+perdona duende
+buenas tardes duende
+buenas noches duende
+adiós duende
+gracias duende
+hasta luego duende
+ven aquí duende
+duende|2
+hola carmen|4
+buenos días carmen|2
+oye carmen
+perdona carmen
+buenas tardes carmen
+buenas noches carmen
+adiós carmen
+gracias carmen
+hasta luego carmen
+ven aquí carmen
+carmen|2
+hola benito|4
+buenos días benito|2
+oye benito
+perdona benito
+buenas tardes benito
+buenas noches benito
+adiós benito
+gracias benito
+hasta luego benito
+ven aquí benito
+benito|2
+hola nico|4
+buenos días nico|2
+oye nico
+perdona nico
+buenas tardes nico
+buenas noches nico
+adiós nico
+gracias nico
+hasta luego nico
+ven aquí nico
+nico|2
+hola trini|4
+buenos días trini|2
+oye trini
+perdona trini
+buenas tardes trini
+buenas noches trini
+adiós trini
+gracias trini
+hasta luego trini
+ven aquí trini
+trini|2
+oiga|2
+perdona|2
+socorro|6
+auxilio|4
+ayuda por favor|2
+ayúdame|4
+ayúdenme|2
+que alguien me ayude|3
+hay alguien|4
+hay alguien ahí|3
+hay alguien aquí|2
+me oye alguien|2
+me oís|2
+al ladrón|4
+un ladrón|2
+fuego|5
+hay fuego|3
+un incendio|2
+cuidado|4
+estoy aquí|3
+estoy aquí abajo|3
+no puedo salir|3
+me he caído|3
+tira la cuerda|2
+una cuerda|2
+quién tiene un hacha
+quién tiene el hacha
+dónde hay un hacha
+dónde puedo encontrar un hacha
+tienes un hacha
+me dejas el hacha
+me prestas el hacha
+me prestas un hacha
+necesito un hacha
+sabes quién tiene un hacha
+quién me presta un hacha
+quién tiene un pico
+quién tiene el pico
+dónde hay un pico
+dónde puedo encontrar un pico
+tienes un pico
+me dejas el pico
+me prestas el pico
+me prestas un pico
+necesito un pico
+sabes quién tiene un pico
+quién me presta un pico
+quién tiene una pala
+quién tiene la pala
+dónde hay una pala
+dónde puedo encontrar una pala
+tienes una pala
+me dejas la pala
+me prestas la pala
+me prestas una pala
+necesito una pala
+sabes quién tiene una pala
+quién me presta una pala
+quién tiene una azada
+quién tiene la azada
+dónde hay una azada
+dónde puedo encontrar una azada
+tienes una azada
+me dejas la azada
+me prestas la azada
+me prestas una azada
+necesito una azada
+sabes quién tiene una azada
+quién me presta una azada
+quién tiene una regadera
+quién tiene la regadera
+dónde hay una regadera
+dónde puedo encontrar una regadera
+tienes una regadera
+me dejas la regadera
+me prestas la regadera
+me prestas una regadera
+necesito una regadera
+sabes quién tiene una regadera
+quién me presta una regadera
+quién tiene una caña
+quién tiene la caña
+dónde hay una caña
+dónde puedo encontrar una caña
+tienes una caña
+me dejas la caña
+me prestas la caña
+me prestas una caña
+necesito una caña
+sabes quién tiene una caña
+quién me presta una caña
+quién tiene una caña de pescar
+quién tiene la caña de pescar
+dónde hay una caña de pescar
+dónde está la caña de pescar
+dónde puedo encontrar una caña de pescar
+tienes una caña de pescar
+me dejas la caña de pescar
+me prestas la caña de pescar
+me prestas una caña de pescar
+necesito una caña de pescar
+sabes quién tiene una caña de pescar
+quién me presta una caña de pescar
