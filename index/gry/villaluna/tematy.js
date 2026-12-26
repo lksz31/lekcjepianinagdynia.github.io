@@ -2,6 +2,21 @@
    Wiersz: zdanie | temat w dymku | znaczenie | inne słowa, po których widać, że mowa o tym samym.
    Bez tematu: zdanie od czapy. Mieszkaniec je zrozumie, jeśli ktoś naprawdę tak powie, ale nic do niego nie zachęca. */
 const T=`
+¿Quién vivía en la casa rota del puente?|la casa rota|zniszczony dom|vivir puente familia quién
+¿De quién era el refugio de piedra?|el refugio|schronienie|refugio piedra pastor padre
+¿Por qué se cayó el tejado de la casa del puente?|el tejado|dach|caer tejado casa puente teja
+¿Se puede arreglar esa casa?|arreglar|naprawić|arreglar casa puente
+¿De quién es la higuera de la casa rota?|la higuera|figowiec|higos higuera casa rota
+¿Adónde se fueron los de la casa del puente?|marcharse|wyjechać|adónde fueron casa puente
+¿Qué son las muescas de la puerta?|las muescas|nacięcia|muescas puerta marcas
+¿Por qué se fue tanta gente?|marcharse|wyjechać|fue gente ciudad
+¿Juegas en la casa rota?|jugar|bawić się|juegas jugar casa rota
+¿Para qué es el cencerro del refugio?|el cencerro|dzwonek owcy|cencerro refugio ovejas
+¿Cómo se hace una casa sin cemento?|la piedra|kamień|casa cemento piedra hacer
+¿Por qué está roto el refugio del pastor?|el refugio|schronienie|refugio roto pastor
+¿Quién vivía en la casa del bosque?|la casa del bosque|dom w lesie|vivía bosque casa
+¿Por qué es negra la tierra del bosque?|la tierra negra|czarna ziemia|tierra negra bosque carbón
+¿Hay alguien en la casa del bosque?|la casa del bosque|dom w lesie|alguien bosque casa
 ¿Está lista mi silla?|mi silla|moje krzesło|silla lista arreglar pata reparar terminado
 Toma, aquí tienes el dinero.|pagar|płacić|toma dinero monedas pago aquí cuatro
 ¿Puedo pagar otro día?|otro día|innym razem|pagar mañana luego después nudo

@@ -1632,6 +1632,19 @@ el capitán|kapitan|łac. caput „głowa”
 la capitana|pani kapitan|od capitán, łac. caput „głowa”
 el estómago|żołądek|łac. stomachus z greki
 la bocina|klakson; róg|łac. bucina „trąba”
+la higuera|figowiec|od „higo”, figa (łac. ficus)
+la hiedra|bluszcz|z łac. hedera
+la ortiga|pokrzywa|z łac. urtica, od urere: parzyć
+la muesca|nacięcie, karb|spokrewnione z łac. morsus: ugryzienie; jakby ktoś ugryzł drewno
+el escombro|gruz|od „escombrar”: usuwać to, co zagradza drogę
+el hogar|palenisko; dom rodzinny|z łac. focus: ognisko; dom jest tam, gdzie ogień
+el pedazo|kawałek|z łac. pittacium: skrawek materiału
+la ruina|ruina|z łac. ruina, od ruere: walić się
+el cayado|kij pasterza|z łac. caia: kij
+el refugio|schronienie|z łac. refugium, od fugere: uciekać
+la losa|płyta kamienna|słowo starsze niż Rzymianie: lausa, płaski kamień
+el cemento|cement|z łac. caementum: kamień łamany, od caedere: ciąć
+el carbonero|węglarz|od „carbón”: węgiel
 el nudo|węzeł|łac. nodus
 la verja|furtka, krata|łac. virga „pręt”
 el cerdo|świnia|od cerda „szczecina”
@@ -2461,4 +2474,5 @@ adoptar|przygarnąć, adoptować|łac. adoptare „wybrać dla siebie”
 chirriar|skrzypieć|naśladuje dźwięk
 conformar|zadowalać; conformarse: zadowolić się|łac. conformare „nadać kształt”
 asomar|wystawać; asomarse: wyjrzeć, zajrzeć|od somo „szczyt”, łac. summus
+alcanzar|dogonić, dosięgnąć|z łac. calx: pięta; deptać komuś po piętach
 `;

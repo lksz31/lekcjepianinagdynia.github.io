@@ -36,11 +36,12 @@ function galezie(g,e,nr){const G=GAT[g],r=rng(nr*977+g.length*31+5),H=mie(WYS,e)
     kije.push([x1*(.8+.2*u),y0,z1*(.8+.2*u),mx,my,mz,gr*.62,gr*.46],[mx,my,mz,kx,ky,kz,gr*.46,gr*.24]);
     const m=e<2?1:2;for(let j=0;j<m;j++){const c=a+(j?1:-1)*(.6+r()*.5),l=L*(.42+.2*r()),px=mx+sin(c)*l*.8*G.sz,pz=mz+cos(c)*l*.8*G.sz,py=my+l*(.35+.4*r())*G.gora;kije.push([mx,my,mz,px,py,pz,gr*.34,gr*.17]);kon.push([px,py,pz])}kon.push([kx,ky,kz])}
   {/* czubek nie wystaje ponad gałęzie */const Y=min(H*.86,max(...kon.map(q=>q[1]))+H*.05);kije.push([x1,hp,z1,x1*1.1,Y,z1*1.1,gr*.62,gr*.20]);for(const [a,b] of[[0,0],[.10,.12],[-.11,.06],[.03,-.13]])kon.push([x1+a*H,Y-(a||b?.06*H:0),z1+b*H])}return{H,kon,kije,r}}
-function drzewko(g,e,nr){const G=GAT[g],{H,kon,kije,r}=galezie(g,e,nr);for(const [a,b,c,d,f,h,q,p] of kije)kij(a,b,c,d,f,h,q,G.kora,'kora',p);
+export function drzewko(g,e,nr){const G=GAT[g],{H,kon,kije,r}=galezie(g,e,nr);for(const [a,b,c,d,f,h,q,p] of kije)kij(a,b,c,d,f,h,q,G.kora,'kora',p);
   const n=mie([5,7,10,14,18,21],e),R=H*mie([.13,.15,.165,.175,.18,.185],e),s=mie([.19,.24,.29,.34,.38,.41],e)*(g==='higuera'?1.2:1);
   for(const [x,y,z] of kon)for(let i=0;i<n;i++){const a=r()*6.283,u=r()*2-1,q=sqrt(1-u*u),o=.45+.60*Math.cbrt(r()),nx=q*sin(a),nz=q*cos(a),Y=y+u*R*.82*o;if(Y<H*.24)continue;pek(G.l,x+nx*R*1.15*o,Y,z+nz*R*1.15*o,nx+x*.6/H,u+.30,nz+z*.6/H,s*(.75+r()*.5),(.62+.38*gl(-.9,.6,u))*(.66+.34*gl(H*.35,H*.9,Y))*(1.02+r()*.28))}}
 /* owoce wiszą u dołu i z boków korony; zielone, póki drzewo młode */
-function owoceD(g,nr,zielone){const G=GAT[g],{H,kon,r}=galezie(g,zielone?3.5:5,nr),R=H*.185;for(let i=0;i<G.ile;i++){const [x,y,z]=kon[floor(r()*kon.length)],a=Math.atan2(x,z)+(r()-.5)*2.2,q=R*(1.02+r()*.22),Y=max(H*.30,y-R*(.10+r()*.62));w(macierz(x+sin(a)*q,Y,z+cos(a)*q,r()*6,0,0,(g==='cereza'?1.3:1.25)*(zielone?.62:1)),()=>{
+/* e: wiek drzewa, gdy inny niż dorosły; cz: [która część, z ilu], gdy owoce zrywa się po trochu */
+export function owoceD(g,nr,zielone,e=zielone?3.5:5,cz){const G=GAT[g],{H,kon,r}=galezie(g,e,nr),R=H*.185;for(let i=0;i<G.ile;i++){const [x,y,z]=kon[floor(r()*kon.length)],a=Math.atan2(x,z)+(r()-.5)*2.2,q=R*(1.02+r()*.22),Y=max(H*.30,y-R*(.10+r()*.62)),kr=r()*6;if(!cz||i%cz[1]===cz[0])w(macierz(x+sin(a)*q,Y,z+cos(a)*q,kr,0,0,(g==='cereza'?1.3:1.25)*(zielone?.62:1)),()=>{
     kij(0,.075,0,0,.13,0,.0022,0x5f7a38,'kolor');if(zielone||g==='almendro')daj('kolor',new THREE.SphereGeometry(.026,10,7).scale(.85,1.3,.7),0,.05,0,0,0,0,g==='almendro'?0x9aae72:0x7f9a3e);else if(g==='limonero')w(macierz(0,.045,0,0,-1.45),W_.limon);else if(g==='granado')w(macierz(0,.10,0,0,PI),W_.granada);else W_[G.o]()})}}
 /* ---------- puszka z sadzonką: tak się ją niesie ---------- */
 const PUSZKA=[0xc8b04a,0x4a7a9a,0xb8482e,0x5a8a5a,0xd0c8b4,0xb87a3a];
