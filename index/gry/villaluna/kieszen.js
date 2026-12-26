@@ -3,7 +3,7 @@
 import {THREE} from './silnik.js';
 import {rzecz} from './rece.js';
 const m=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.55,...o}),{PI,sin,min,max}=Math,mix=(a,b,t)=>a+(b-a)*t;
-function bryla(a,b,c,r,mat){const x=a/2-r,y=b/2-r,f=min(.03,r*.6),s=new THREE.Shape();s.moveTo(-x,-b/2);s.lineTo(x,-b/2);s.absarc(x,-y,r,-PI/2,0);s.lineTo(a/2,y);s.absarc(x,y,r,0,PI/2);s.lineTo(-x,b/2);s.absarc(-x,y,r,PI/2,PI);s.lineTo(-a/2,-y);s.absarc(-x,-y,r,PI,PI*1.5);
+export function bryla(a,b,c,r,mat){const x=a/2-r,y=b/2-r,f=min(.03,r*.6),s=new THREE.Shape();s.moveTo(-x,-b/2);s.lineTo(x,-b/2);s.absarc(x,-y,r,-PI/2,0);s.lineTo(a/2,y);s.absarc(x,y,r,0,PI/2);s.lineTo(-x,b/2);s.absarc(-x,y,r,PI/2,PI);s.lineTo(-a/2,-y);s.absarc(-x,-y,r,PI,PI*1.5);
   const g=new THREE.ExtrudeGeometry(s,{depth:c-2*f,bevelSize:f*.9,bevelThickness:f,bevelSegments:3,curveSegments:8});g.translate(0,0,-(c-2*f)/2);return new THREE.Mesh(g,mat)}
 const daj=(gr,q,x=0,y=0,z=0,rx=0,ry=0,rz=0)=>{q.position.set(x,y,z);q.rotation.set(rx,ry,rz);gr.add(q);return q},walec=(a,b,h,mat)=>new THREE.Mesh(new THREE.CylinderGeometry(a,b,h,30).rotateX(PI/2),mat);
 function aparat(){
@@ -14,10 +14,12 @@ function aparat(){
   [0xe0483a,0xf0962e,0xf4cf46,0x5aa861,0x3f7fc4].forEach((c,i)=>daj(g,bryla(.036,.30,.012,.004,m(c)),-.075+i*.0375,-.21,.302));
   const pa=new THREE.CatmullRomCurve3([[-.48,.30,-.05],[-.60,.62,-.10],[-.25,.92,-.14],[.25,.92,-.14],[.60,.62,-.10],[.48,.30,-.05]].map(p=>new THREE.Vector3(...p)));daj(g,new THREE.Mesh(new THREE.TubeGeometry(pa,40,.022,8),m(0x8a5230,{roughness:.8})));return g;
 }
+/* notes w kole i notes w łapie (libreta.js) to jedna i ta sama rzecz: czerwona okładka, naklejka, czarna gumka, żółty ołówek */
+export const CUADERNO={okl:0xb5483a,guma:0x2b2a33,naklejka:0xf7efdc,tusz:0x2d5fae};
 function notes(){
-  const g=new THREE.Group(),ok=m(0xb5483a,{roughness:.75});daj(g,bryla(.80,1.06,.05,.05,ok),0,0,.075);daj(g,bryla(.80,1.06,.05,.05,ok),0,0,-.075);daj(g,bryla(.76,1.0,.11,.02,m(0xfbf5e4)),.025,0,0);daj(g,bryla(.07,1.06,.19,.03,ok),-.385,0,0);
-  daj(g,bryla(.46,.28,.012,.02,m(0xf7efdc)),.02,.20,.108);for(const y of [.26,.20,.14])daj(g,bryla(y<.15?.2:.34,.018,.006,.002,m(0x2d5fae)),y<.15?-.05:.02,y,.117);daj(g,bryla(.045,1.08,.22,.01,m(0x2b2a33)),.27,0,0);
-  const o=new THREE.Group();daj(o,new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,.86,6),m(0xf0b030)),0,0);daj(o,new THREE.Mesh(new THREE.ConeGeometry(.035,.10,6),m(0xf1d9b0)),0,.48);daj(o,new THREE.Mesh(new THREE.ConeGeometry(.012,.035,6),m(0x222228)),0,.515);daj(o,new THREE.Mesh(new THREE.CylinderGeometry(.036,.036,.07,10),m(0xe58a94)),0,-.46);daj(g,o,.47,.02,.04,0,0,-.05);return g;
+  const g=new THREE.Group(),ok=m(0xb5483a,{roughness:.75});/* zwykły zeszyt A5 (148 × 210) */daj(g,bryla(.78,1.107,.05,.05,ok),0,0,.075);daj(g,bryla(.78,1.107,.05,.05,ok),0,0,-.075);daj(g,bryla(.74,1.05,.11,.02,m(0xfbf5e4)),.025,0,0);daj(g,bryla(.07,1.107,.19,.03,ok),-.375,0,0);
+  daj(g,bryla(.46,.28,.012,.02,m(0xf7efdc)),.02,.20,.108);for(const y of [.26,.20,.14])daj(g,bryla(y<.15?.2:.34,.018,.006,.002,m(0x2d5fae)),y<.15?-.05:.02,y,.117);daj(g,bryla(.045,1.127,.22,.01,m(0x2b2a33)),.265,0,0);
+  const o=new THREE.Group();daj(o,new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,.86,6),m(0xf0b030)),0,0);daj(o,new THREE.Mesh(new THREE.ConeGeometry(.035,.10,6),m(0xf1d9b0)),0,.48);daj(o,new THREE.Mesh(new THREE.ConeGeometry(.012,.035,6),m(0x222228)),0,.515);daj(o,new THREE.Mesh(new THREE.CylinderGeometry(.036,.036,.07,10),m(0xe58a94)),0,-.46);daj(g,o,.46,.02,.04,0,0,-.05);return g;
 }
 const NOWA=()=>{const c=document.createElement('canvas');c.width=c.height=1024;const x=new THREE.CanvasTexture(c);x.colorSpace=THREE.SRGBColorSpace;return[c,x]};
 /* rzeczy trzymane w ręce mają różne wielkości, a w kole zajmują tyle samo miejsca */

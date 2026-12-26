@@ -1,0 +1,106 @@
+/* Dziennik w łapie (życzenie OP): ten sam notes, który nosi się w ekwipunku (kieszen.js), a jego strona „Palabras” to lista zapisanych słów.
+   Dotknięte słowo otwiera go, kartki się przerzucają, jakby się go szukało, a potem na prawej stronie widać całe wyrażenie, jego
+   znaczenie i samo słowo. Każde sprawdzone słowo zostaje w dzienniku; na lewej stronie są wcześniejsze. Notes (zwykłe A5) trzyma
+   prawa łapa po prawej stronie widoku, a kamera w rozmowie skręca w prawo, więc rozmówca stoi po lewej i nic go nie zasłania (cel).
+   W rozmowie jest otwarty do końca rozmowy, w marszu zamyka się, gdy się odejdzie.
+   Dotknięte hasło mówi głos, wcześniejsze słowo otwiera się znowu, a dotknięty pusty papier zamyka dziennik. */
+import {THREE,rng} from './silnik.js';import {Karta,STYLE} from './papier.js';import {stworzDlonie,NADG} from './dlonie.js';import {bryla,CUADERNO} from './kieszen.js';
+const {PI,sin,cos,min,max,exp,hypot}=Math,kl=(x,a=0,b=1)=>min(b,max(a,x)),gl=x=>{x=kl(x);return x*x*(3-2*x)},mix=(a,b,t)=>a+(b-a)*t;
+const REKA='Caveat,"Segoe Print","Bradley Hand",cursive',PX=600,N=12;
+STYLE.libreta={tlo:null,txt:'#33313a',es:'#1c4f9c',h:'#a43a22',guz:'#0000',waz:'#0000',gt:'#a43a22',kr:'#b99a63',kroj:REKA,podkr:1};
+const goleSl=t=>t.toLowerCase().replace(/^(el|la|los|las) /,'');
+export function stworzLibrete({gUI,P,el,esT,DZ,Slownik,Wyr,mow,zapisz,dzien,wyglad,pion,spokojnie,drobne}){
+  /* W, H: strona; UCH: o ile strony odchylają się ku patrzącemu; ILE: ile wcześniejszych słów widać */
+  const W=pion?.212:.250,H=W*210/148,UCH=.13,ILE=pion?3:9,PH=Math.round(PX*H/W),G=new THREE.Group(),PR=new THREE.Group(),LE=new THREE.Group();G.add(PR,LE);PR.rotation.y=-UCH;
+  const sek=el('section','sr'),sekL=el('section','sr');sek.hidden=sekL.hidden=true;sek.setAttribute('aria-label','El cuaderno');sek.setAttribute('aria-live','polite');sekL.setAttribute('aria-label','Palabras de antes');document.body.append(sek,sekL);G.visible=false;gUI.add(G);
+  const op={mg:46,minH:PH,rzad:3,sk:pion?1.62:1.70,es:pion?92:94},K=new Karta(sek,'libreta',PX,PH,op),KL=new Karta(sekL,'libreta',PX,PH,{...op,sk:1.62});PR.add(K.m);LE.add(KL.m);
+  /* pismo pojawia się tak, jak się pisze: od góry, wiersz za wierszem */
+  const od={value:1},odL={value:1};for(const [k,u] of [[K,od],[KL,odL]]){const M=k.m.material;M.depthTest=true;M.polygonOffset=true;M.polygonOffsetFactor=M.polygonOffsetUnits=-2;M.onBeforeCompile=s=>{s.uniforms.uOd=u;s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform float uOd;').replace('#include <map_fragment>','#include <map_fragment>\nfloat wi=(1.-vMapUv.y)*9.+vMapUv.x*1.1;diffuseColor.a*=smoothstep(0.,.35,uOd*10.6-wi);')};M.customProgramCacheKey=()=>'libreta';k.m.scale.set(W,H,1)}
+  K.m.position.set(W/2,0,.0070);KL.m.position.set(-W/2,0,.0070);
+  let zbud=null,lapy=null,klucz='',okl=null;
+  const canv=()=>{const c=document.createElement('canvas');c.width=PX;c.height=PH;return c},tx=c=>{const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t};
+  /* papier w linie z czerwonym marginesem, taki sam jak na dużych stronach notesu; brzegi zużyte od noszenia, przy grzbiecie cień. lewa: strona po lewej */
+  function papier(c,nr,lewa){const g=c.getContext('2d'),r=rng(611+nr*7);g.fillStyle='#f7efdc';g.fillRect(0,0,PX,PH);g.fillStyle='#8fb0d040';for(let y=84;y<PH;y+=38)g.fillRect(0,y,PX,2);g.fillStyle='#c8504038';g.fillRect(lewa?PX-30:28,0,3,PH);
+    for(let i=0;i<460;i++){g.fillStyle=`rgba(${r()<.5?'120,90,50':'255,250,235'},${r()*.08})`;g.fillRect(r()*PX,r()*PH,1+r()*8,1+r()*1.6)}
+    for(const [x,y,q] of [[lewa?0:PX,PH,250],[lewa?0:PX,0,150],[lewa?0:PX,PH*.4,110]]){const o=g.createRadialGradient(x,y,4,x,y,q);o.addColorStop(0,'rgba(150,108,56,.22)');o.addColorStop(1,'rgba(150,108,56,0)');g.fillStyle=o;g.fillRect(0,0,PX,PH)}
+    const s=lewa?PX:0,o=g.createLinearGradient(s,0,s+(lewa?-1:1)*PX*.15,0);o.addColorStop(0,'rgba(70,45,20,.40)');o.addColorStop(.35,'rgba(90,60,30,.12)');o.addColorStop(1,'rgba(90,60,30,0)');g.fillStyle=o;g.fillRect(0,0,PX,PH);return g}
+  /* strona, którą się przerzuca: wcześniej zapisane słowa */
+  function dawna(c,nr,lewa){const g=papier(c,nr,lewa),l=[...new Set([...Object.keys(P.trudne||{}),...Object.keys(P.slowa||{})])].filter(t=>t.length<20),r=rng(90+nr*31+l.length);g.textBaseline='alphabetic';for(let y=120;y<PH-50&&l.length;y+=76){if(r()<.16)continue;const [t]=l.splice(r()*l.length|0,1);g.save();g.translate((lewa?40:48)+r()*14,y);g.rotate((r()-.5)*.02);g.font=`700 ${54+r()*6|0}px ${REKA}`;g.fillStyle=r()<.72?'#1c4f9c':'#33313a';g.fillText(t,0,0,PX-100);g.restore()}}
+  /* kartka przy grzbiecie: N odcinków; g 0 – leży po prawej, 1 – po lewej. Z tyłu druk nie jest odbity */
+  function kartka(map){const g=new THREE.PlaneGeometry(1,H-.004,N,1),q=new THREE.BufferAttribute(new Float32Array(g.attributes.position.count*3).fill(1),3);g.setAttribute('color',q);const M=new THREE.MeshBasicMaterial({map,side:THREE.DoubleSide,forceSinglePass:true,vertexColors:true,fog:false});M.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <map_fragment>','diffuseColor*=texture2D(map,gl_FrontFacing?vMapUv:vec2(1.-vMapUv.x,vMapUv.y));')};M.customProgramCacheKey=()=>'libretaK';const m=new THREE.Mesh(g,M);m.frustumCulled=false;m.visible=false;G.add(m);return m}
+  function zegnij(m,g,z0){const p=m.geometry.attributes.position,c=m.geometry.attributes.color,L=(W-.003)/N,LAG=.55,Y=(H-.004)/2;let x=0,z=z0;for(let j=0;j<=N;j++){const u=j/N,f=mix(UCH,PI-UCH,gl(g*(1+LAG)-u*LAG));if(j){x+=cos(f)*L;z+=sin(f)*L*(.45+.55*Math.abs(cos(f)))}const s=.66+.34*Math.abs(cos(f));for(const i of [0,1]){const k=i*(N+1)+j;p.setXYZ(k,x,i?-Y:Y,z);c.setXYZ(k,s,s,s*.985)}}p.needsUpdate=c.needsUpdate=true}
+  /* okładka: ta sama bryła co w kole, w tych samych proporcjach */
+  function zbuduj(){if(zbud)return zbud;const st=(k,o={})=>new THREE.MeshStandardMaterial({color:k,roughness:.75,...o}),S=H/1.0,ok=st(CUADERNO.okl),d=(gr,q,x,y,z)=>{q.position.set(x,y,z);q.traverse(e=>{e.frustumCulled=false});gr.add(q);return q},deska=()=>{const q=bryla(W/S+.030,1.045,.05,.05,ok);q.scale.setScalar(S);return q};
+    d(PR,deska(),W/2+.003,0,-.0125);d(LE,deska(),-W/2-.003,0,-.0125);/* grzbiet */const gz=bryla(.085,1.045,.05,.024,ok);gz.scale.setScalar(S);d(G,gz,0,0,-.0165);
+    /* blok kartek: po prawej grubszy, po lewej to, co już zapisane */const kar=st(0xf2e6cb,{roughness:.95});d(PR,new THREE.Mesh(new THREE.BoxGeometry(W-.002,H,.0120),kar),W/2,0,.0002);d(LE,new THREE.Mesh(new THREE.BoxGeometry(W-.002,H,.0100),kar),-W/2,0,.0012);
+    const c0=canv(),c1=canv();papier(c0,0);/* na telefonie z lewej strony widać tylko brzeg */if(pion)dawna(c1,1,true);else papier(c1,1,true);const strona=(c,x,gr)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(W,H),new THREE.MeshBasicMaterial({map:tx(c),fog:false}));return d(gr,m,x,0,.0066)},gora=strona(c0,W/2,PR),lewa=strona(c1,-W/2,LE);
+    /* na okładce: naklejka i gumka; widać je, zanim notes się otworzy */const nk=bryla(.46,.28,.012,.02,st(CUADERNO.naklejka)),na=new THREE.Group();na.add(nk);for(const [y,w,x] of [[.06,.34,0],[0,.34,0],[-.06,.20,-.07]]){const k=bryla(w,.018,.006,.002,st(CUADERNO.tusz));k.position.set(x,y,.009);na.add(k)}na.scale.setScalar(S);na.rotation.y=PI;d(LE,na,-W/2,H*.20,-.0215);const gu=bryla(.045,1.06,.062,.01,st(CUADERNO.guma));gu.scale.setScalar(S);d(LE,gu,-W*.82,0,-.0125);
+    /* żółty ołówek w szlufce przy brzegu */const o=new THREE.Group(),wa=(a,b,h,k,y)=>{const q=new THREE.Mesh(new THREE.CylinderGeometry(a,b,h,k===0xf0b030?6:10),st(k,{roughness:.6}));q.position.y=y;o.add(q)};wa(.024,.024,.80,0xf0b030,0);wa(.007,.024,.09,0xf1d9b0,.445);wa(.001,.0075,.028,0x222228,.503);wa(.025,.025,.06,0xe58a94,-.43);o.scale.setScalar(S);o.rotation.z=-.02;d(PR,o,W+.0165,-.004,-.004);
+    const cs=[0,1,2].map(canv),ts=cs.map(tx),str=[0,1,2,3].map(i=>kartka(ts[min(2,i)]));
+    /* cień kciuka na papierze */const cc=document.createElement('canvas');cc.width=cc.height=128;const q=cc.getContext('2d'),r=q.createRadialGradient(64,64,6,64,64,62);r.addColorStop(0,'rgba(52,34,20,.42)');r.addColorStop(.5,'rgba(52,34,20,.18)');r.addColorStop(1,'rgba(52,34,20,0)');q.fillStyle=r;q.fillRect(0,0,128,128);const cien=new THREE.Mesh(new THREE.PlaneGeometry(.070,.105),new THREE.MeshBasicMaterial({map:tx(cc),transparent:true,depthWrite:false,fog:false}));cien.renderOrder=2;d(PR,cien,KCIUK+.020,-H/2+.018,.0072);
+    return zbud={gora,lewa,cl:c1,cs,ts,str}}
+  /* ---------- łapa ---------- */
+  const KCIUK=.056,X=new THREE.Vector3(),Y=new THREE.Vector3(),Z=new THREE.Vector3(),V=new THREE.Vector3(),B=new THREE.Matrix4(),GORA=new THREE.Vector3(0,1,0);
+  /* s: 1 – lewa, −1 – prawa; P0: gdzie kciuk leży na papierze; E: łokieć */
+  function lapa(D,gr,s,P0,E,pochyl=.25){const d=D.dlon(s,'kartka'),r=D.ramie();Z.set(s*pochyl,1,0).normalize();Y.set(0,0,-1);X.crossVectors(Y,Z);d.quaternion.setFromRotationMatrix(B.makeBasis(X,Y,Z));d.position.set(...P0).addScaledVector(Y,-.030).addScaledVector(Z,-.035);
+    r.position.set(...NADG).applyQuaternion(d.quaternion).add(d.position);V.set(...E).sub(r.position);const l=V.length();r.quaternion.setFromUnitVectors(GORA,V.multiplyScalar(1/l));r.rozciagnij(l);gr.add(d,r);return[d,r]}
+  function ubierz(){const w=wyglad(),k=JSON.stringify([w.zw,w.kol,w.wyg]);if(lapy&&k===klucz)return;const byly=lapy;klucz=k;const D=stworzDlonie({zw:w.zw,kol:w.kol,wyg:w.wyg||{}});lapy={D,l:lapa(D,G,-1,[KCIUK,-H/2+.028,-.0125],[.20,-H/2-.42,.15],.16)};if(byly){G.remove(...byly.l);byly.D.zwolnij()}}
+  /* ---------- hasło ---------- */
+  /* t: dotknięte słowo; wyr: [całość, po polsku, słowo po słowie, , {baza, sl, nazwa}] */
+  function haslo(t,wyr){const l=Slownik.znajdz(t),w=wyr?.[4],k=t.toLowerCase(),q={t,es:'',pl:'',sl:[],inne:[]};
+    if(w){/* czasownik z wyrażenia, a nie inne słowo o takiej samej formie */const h=l.find(h=>w.sl.some(z=>z[0].endsWith(`(${h.l})`)))||l[0];Object.assign(q,{es:w.es,pl:w.pl,baza:!w.nazwa&&w.baza!==w.es?w.baza:'',id:w.baza,h,sl:w.sl.filter(z=>z[0].split(' ')[0]!==k),swoje:w.sl.find(z=>z[0].split(' ')[0]===k)?.[1]})}
+    else if(wyr){const inne=goleSl(wyr[0])!==goleSl(l[0]?.l||t);Object.assign(q,{es:wyr[0],pl:wyr[1],uwaga:wyr[2]||'',id:wyr[0]});if(inne)q.h=l[0];else{q.h0=l[0];if(!wyr[2])q.sl=Wyr.rozbij(wyr[0])||[]}}
+    else if(l.length){Object.assign(q,{es:l[0].l,pl:l[0].pl,h0:l[0],id:l[0].l,inne:l.slice(1,3)});if(l[0].l.includes(' '))q.sl=Wyr.rozbij(goleSl(l[0].l))||[]}
+    else Object.assign(q,{es:t,brak:1});q.zd=P.zd?.[t]||P.zd?.[q.id];return q}
+  /* zapis: wyrażenie zamiast samego słowa; drobne słowa (el, de, y) i imiona nie zaśmiecają listy */
+  function zapamietaj(q){if(q.brak||!q.id||/^imię: /.test(q.pl)||q.id===q.h0?.l&&drobne.has(q.t.toLowerCase()))return;P.trudne??={};delete P.trudne[q.id];P.trudne[q.id]={pl:q.pl,n:dzien()};const k=Object.keys(P.trudne);if(k.length>400)delete P.trudne[k[0]];zapisz()}
+  let q=null,tem=null,cel=null,hist=[],otw=false,wid=0,fl=null,pisze=0,start=[0,0],byla=0,po=0,czas=0;
+  const pol=(e,t,k='')=>{const p=el(e,k,t);p.lang='pl';return p},hisz=(e,t,k='')=>{const p=el(e,k,t);p.lang='es';return p},odst=h=>{const o=el('div','odstep');o.dataset.h=h;return o};
+  function tresc(){const d=[esT(q.es)];if(q.brak)d.push(hisz('p','Esta palabra no está en el diccionario.'));else{const p=pol('p','','tlum');/* wyrażenie tak, jak stoi w słowniku */if(q.baza)p.append(hisz('em',q.baza),' – ');p.append(q.pl);d.push(p)}if(q.uwaga)d.push(pol('p',q.uwaga));
+    const opis=(h,u)=>{const o=[h.inf,h.o].filter(Boolean).join(' · ');if(o){const p=pol('small',o);p.dataset.waga=u;d.push(p)}};if(q.h0)opis(q.h0,2);
+    if(q.h){d.push(odst(14));const p=el('p',''),b=hisz('em',q.h.l);p.append(b,pol('span',' – '+(q.swoje&&!q.h.pl.includes(q.swoje)&&q.swoje!=='się'?q.swoje+'; ':'')+q.h.pl));d.push(p);opis(q.h,2)}
+    q.sl.forEach(([es,pl],i)=>{const p=el('p','');p.append(hisz('span',es),pol('span',' – '+pl));p.dataset.waga=i>2?4:3;d.push(p)});
+    q.inne.forEach(h=>{const p=el('p','');p.append(hisz('em',h.l),pol('span',' – '+h.pl));p.dataset.waga=4;d.push(p)});if(q.zd){const a=esT(q.zd[0]),b=pol('p',q.zd[1]);a.dataset.waga=b.dataset.waga=3;d.push(a,b)}
+    /* słowo z dymka: ratunek dla kogoś, kto nie wie, jak zacząć, i dla tych, którzy wolą nie mówić */
+    if(tem?.b.isConnected){const r=el('div','rzad'),g=(t,f)=>{const b=el('button','',t);b.type='button';b.onclick=f;r.append(b)};r.dataset.tem=1;if(!tem.b.dataset.sam)g('Hablar de esto',()=>tem.b.click());if(tem.b.dataset.es&&tem.b.dataset.es!==tem.t)g('¿Cómo lo digo?',()=>r.replaceWith(esT(tem.b.dataset.es)));if(r.childElementCount)d.push(r)}
+    const stare=(x,k)=>{const p=el(k,'');p.dataset.id=x.id;p.append(hisz('em',x.es),pol('span',' – '+x.pl));return p},h=dawne();
+    if(pion&&h.length){const o=odst(16);o.dataset.waga=5;d.push(o);h.slice(0,ILE).forEach((x,i)=>{const p=stare(x,'small');p.dataset.waga=6+i;d.push(p)})}
+    if(!pion){sekL.replaceChildren(...h.map((x,i)=>{const p=stare(x,'p');p.dataset.waga=i;return p}));sekL.hidden=false;zmiesc(KL,sekL,40)}
+    sek.replaceChildren(...d);sek.hidden=false;
+    zmiesc(K,sek,PH*.15)}
+  /* strona nie przewija się: co najmniej ważne, to się nie mieści; zostaw: ile miejsca ma być na dole */
+  function zmiesc(K,sek,zostaw){K.nowa=false;K.brudna=false;K.prz=0;K.rysuj();for(let i=0;i<14&&K.cal>K.H-zostaw;i++){const u=[...sek.querySelectorAll('[data-waga]')];if(!u.length)break;const m=max(...u.map(e=>+e.dataset.waga));u.filter(e=>+e.dataset.waga===m).at(-1).remove();K.rysuj()}}
+  /* wcześniejsze słowa: najpierw z tej rozmowy, potem zapisane dawniej */
+  function dawne(){const l=[...hist].reverse(),b=new Set([q.id,...l.map(x=>x.id)]);for(const id of Object.keys(P.trudne||{}).reverse()){if(l.length>=ILE)break;const t=P.trudne[id];if(!b.has(id)&&t.pl){b.add(id);l.push({id,es:id,pl:t.pl})}}return l.filter(x=>x.id!==q.id).slice(0,ILE)}
+  let kier=1,cover=0;
+  function przerzuc(ile,nowy,wstecz){const z=zbuduj();for(const m of z.str)m.visible=false;kier=wstecz?-1:1;if(spokojnie){fl=null;pisze=.6;return}
+    fl={t:0,ile,nowy};/* pierwsza kartka zabiera ze sobą to, co było napisane */if(!nowy&&!wstecz&&q){const g=papier(z.cs[0],3);g.drawImage(K.c,0,0)}else dawna(z.cs[0],3);dawna(z.cs[1],4+hist.length);dawna(z.cs[2],9+hist.length);for(const t of z.ts)t.needsUpdate=true;pisze=0;DZ.kartkuj(.8);setTimeout(()=>otw&&DZ.kartkuj(1.1),nowy?330:190)}
+  function pokaz(n,te,wstecz){tem=te||null;const nowa=!otw;if(q&&q.id!==n.id){hist=hist.filter(x=>x.id!==q.id&&x.id!==n.id).slice(-11);if(!q.brak)hist.push({id:q.id,es:q.baza||q.es,pl:q.pl,q})}przerzuc(nowa?4:3,nowa,wstecz);q=n;tresc();if(nowa){otw=true;czas=0;cover=0}}
+  const L={otwarta:()=>otw,widac:()=>G.visible,
+    /* te: dymek, z którego jest słowo */
+    szukaj(t,wyr,te,x=0,z=0){zbuduj();ubierz();const n=haslo(t,wyr);start=[x,z];po=0;if(otw&&q&&q.id===n.id&&q.t.toLowerCase()===t.toLowerCase()&&!te)return L.powiedz();zapamietaj(n);pokaz(n,te)},
+    powiedz(t){if(q)mow(t||q.es)},
+    zamknij(){if(!otw)return;otw=false;byla=0;po=0;tem=null;DZ.kartkuj(.5)},
+    /* rozm: trwa rozmowa; wolno: nic większego nie zasłania notesu; dol: górna krawędź napisu na dole */
+    uloz(vw,vh,dt,jas,{rozm,wolno,dol,x,z}){if(otw){czas+=dt;if(!wolno)L.zamknij();else if(rozm){byla=1;po=0}else{po+=dt;if(byla){byla=0;po=0;start=[x,z]}if(hypot(x-start[0],z-start[1])>1.4||po>9&&czas>9)L.zamknij()}}
+      if(tem&&!tem.b.isConnected){tem=null;sek.querySelector('[data-tem]')?.remove()}
+      wid+=((otw?1:0)-wid)*(1-exp(-dt*(otw?9:6)));/* okładka: otwiera się, gdy notes jest już w górze, a zamyka, zanim zniknie */cover=kl(cover+(otw?(wid>.55?dt*2.7:0):-dt*3.4));if(!otw&&wid<.02){wid=0;G.visible=false;for(const s of [sek,sekL])if(!s.hidden)s.hidden=true;K.m.visible=KL.m.visible=false;fl=null;return}
+      G.visible=true;czasR+=dt;const maxH=vh/2-dol-.02,sk=min(pion?1:kl((vw/2-.105)/(2*W+.02),.76,1.06),maxH/(H+.02)),e=1-Math.pow(1-wid,2),w=W*sk,yy=max(dol+(pion?.006:.010),-vh/2+(pion?.10:.13));
+      /* grzbiet: na szerokim ekranie mieszczą się obie strony, na wąskim lewa wychodzi poza brzeg */const gx=vw/2-w-(pion?.042:.066);
+      /* gdzie ma być głowa rozmówcy: na szerokim ekranie w środku wolnego miejsca po lewej, na wąskim nad notesem */cel=otw&&rozm?pion?{x:-vw*.07,y:(yy+H*sk+vh/2)/2-.004}:{x:(gx-w-.015-vw/2)/2}:null;
+      G.scale.setScalar(sk);G.position.set(gx,yy+H*sk/2+sin(czasR*1.1)*.0011-(1-e)*.55,-.6);G.rotation.set(-.13+(1-e)*.5,.05,.020+sin(czasR*.8)*.004);
+      const c=gl(cover);LE.rotation.y=mix(PI-UCH-.02,UCH,c);LE.position.z=mix(.024,0,c);const S=zbud;for(const m of [S.gora,S.lewa,...S.str])m.material.color.setScalar(jas);
+      if(fl){if(cover>.5||!fl.nowy)fl.t+=dt;const T=.42;let trwa=false;S.str.forEach((m,i)=>{const p=i<fl.ile?kl((fl.t-i*.095)/T):1;m.visible=p<1&&(cover>.5||!fl.nowy);if(p<1){trwa=true;if(m.visible)kier>0?zegnij(m,p,.0098-i*.0008):zegnij(m,1-p,.0074+i*.0008)}});if(fl.t>(fl.ile-1)*.095+T*.55)pisze=min(1.01,pisze+dt*1.5);if(!trwa)fl=null}else if(cover>.6)pisze=min(1.01,pisze+dt*1.5);
+      od.value=pisze;odL.value=hist.length?max(pisze,.0):pisze;for(const k of [K,KL])if(k.odswiez())k.m.material.color.setScalar(jas);if(cover<.05)K.m.visible=KL.m.visible=false},
+    /* duże strony notesu (karta k) leżą w tej samej czerwonej okładce */
+    oprawa(k,jas){if(!k.m.visible){if(okl)okl.visible=false;return}if(!okl){const c=document.createElement('canvas'),q=k.wys;c.width=q>1?720:1024;c.height=Math.round(c.width*q);const g=c.getContext('2d'),w=c.width,h=c.height,r=rng(17);g.fillStyle='#b5483a';g.beginPath();g.roundRect(2,2,w-4,h-4,w*.022);g.fill();g.globalCompositeOperation='source-atop';for(let i=0;i<2600;i++){g.fillStyle=`rgba(${r()<.55?'40,8,4':'255,214,190'},${r()*.10})`;g.fillRect(r()*w,r()*h,1+r()*7,1+r()*2)}g.lineWidth=w*.007;g.strokeStyle='rgba(70,16,10,.45)';g.beginPath();g.roundRect(2,2,w-4,h-4,w*.022);g.stroke();
+      okl=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:tx(c),transparent:true,depthTest:false,depthWrite:false,fog:false}));okl.renderOrder=19;okl.frustumCulled=false;gUI.add(okl)}
+      okl.visible=true;okl.position.copy(k.m.position);okl.rotation.copy(k.m.rotation);okl.scale.set(k.m.scale.x+.026,k.m.scale.y+.026,1);okl.material.color.setScalar(jas)},
+    /* {s: słowo, b: przycisk} albo {pusto}; null: obok notesu */
+    traf(prom){if(!otw||!G.visible)return null;const r=K.traf(prom),a=!r&&!pion?KL.traf(prom):null;if(r||a){const t=r||a;return t.s||t.b?t:{pusto:1}}return prom.intersectObjects([zbud.lewa],false).length?{pusto:1}:null},
+    nad(s){K.nad(s&&!s.dl&&K.slowa.includes(s)?s:null);KL.nad(s&&KL.slowa.includes(s)?s:null)},
+    tknij(r){if(r.b)return r.b.click();if(!r.s)return L.zamknij();/* wcześniejsze słowo otwiera się znowu */const e=r.s.a?.e,id=e?.dataset?.id;if(id){const h=hist.find(x=>x.id===id);return pokaz(h?h.q:haslo(id,[id,P.trudne[id]?.pl||'']),null,true)}
+      /* hasło mówi się całe, a z reszty strony to słowo, którego się dotknęło */L.powiedz(!e||e===sek.firstElementChild?q.es:e.classList.contains('tlum')&&q.baza?q.baza.replace(/ \+ .*/,''):e.classList.contains('es')?e.textContent:r.s.t)},
+    /* miejsce zajęte na ekranie, dla dymków */
+    cel:()=>otw?cel:null,ramka:()=>otw?{x:G.position.x+.012,y:G.position.y,w:2*W*G.scale.x+.062,h:H*G.scale.y+.03}:null,
+    kroki:[()=>{zbuduj()},()=>{ubierz()}],stan:()=>({otw,q:q&&{es:q.es,pl:q.pl,id:q.id,h:q.h?.l,sl:q.sl},hist:hist.map(x=>x.id),t:sek.innerText,tl:sekL.innerText,cal:K.cal,calL:KL.cal,cover:+cover.toFixed(2),H:K.H,pisze,wid:+wid.toFixed(2),fl:!!fl,p:G.position.toArray(),sk:G.scale.x,slowa:K.slowa.map(s=>[s.t,s.x,s.y,s.w,s.h]),slowaL:KL.slowa.map(s=>[s.t,s.x,s.y,s.w,s.h]),ekr(l,i){const k=l?KL:K,s=typeof i==='number'?k.slowa.at(i):{x:PX*.8,y:PH-50,w:4,h:4},v=new THREE.Vector3((s.x+s.w/2)/PX-.5,.5-(s.y+s.h/2)/PH,0);k.m.updateWorldMatrix(true,false);return v.applyMatrix4(k.m.matrixWorld).toArray()},W,Hn:H,PX})};let czasR=0;return L}

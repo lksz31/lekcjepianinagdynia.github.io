@@ -373,7 +373,67 @@ fin de semana|weekend||fin=koniec, de=od, semana=tydzień
 de carne y hueso|z krwi i kości||de=z, carne=mięso, y=i, hueso=kość
 a fuego lento|na wolnym ogniu||a=na, fuego=ogień, lento=powolny
 punto de vista|punkt widzenia||punto=punkt, de=od, vista=widok
-pan comido|bułka z masłem (łatwe)||pan=chleb, comido=zjedzony`;
+pan comido|bułka z masłem (łatwe)||pan=chleb, comido=zjedzony
+lo sé|wiem (o tym)||lo=to, sé=wiem
+de quién|czyj, czyja; od kogo||de=od, quién=kto
+a quién|kogo, komu||a=do, quién=kto
+si no|jeśli nie; w przeciwnym razie||si=jeśli, no=nie
+ya voy|już idę||ya=już, voy=idę
+no hace falta|nie trzeba, nie ma potrzeby|no hacer falta|hacer=robić, falta=brak
+es que|chodzi o to, że; bo widzisz…|es que|es=jest, que=że
+está bien|w porządku, dobrze|está bien $|está=jest, bien=dobrze
+ni un|ani jeden||ni=ani, un=jeden
+ni una|ani jedna||ni=ani, una=jedna
+sin prisa|bez pośpiechu||sin=bez, prisa=pośpiech
+como siempre|jak zawsze||como=jak, siempre=zawsze
+casi siempre|prawie zawsze||casi=prawie, siempre=zawsze
+si acaso|co najwyżej; na wszelki wypadek||si=jeśli, acaso=być może
+ni idea|nie mam pojęcia||ni=ani, idea=pomysł, pojęcie
+alegrarse de|cieszyć się z czegoś|alegrarse de
+alegrarse|cieszyć się
+con cuidado|ostrożnie||con=z, cuidado=ostrożność
+se nota|widać to, da się zauważyć|se notar|se=się, notar=zauważać
+por qué no|czemu nie; dlaczego nie||por=przez, qué=co, no=nie
+pero bueno|no ale cóż; no ale||pero=ale, bueno=dobry; no cóż
+dar pena|budzić żal; szkoda||dar=dawać, pena=żal
+ya verás|zobaczysz||ya=już, verás=zobaczysz
+se me olvida|zapominam (dosłownie: „zapomina mi się”)|se me/te/le/nos/os/les olvidar|se=się, me=mi, olvidar=zapominać
+cuánto cuesta|ile kosztuje|cuánto costar|cuánto=ile, costar=kosztować
+cada cual|każdy (z osobna)||cada=każdy, cual=który
+buena idea|dobry pomysł||buena=dobra, idea=pomysł
+nos vemos|do zobaczenia|^ nos vemos|nos=się, vemos=widzimy
+en su sitio|na swoim miejscu||en=na, su=swój, sitio=miejsce
+desde luego|oczywiście, jasne||desde=od, luego=potem
+cuesta abajo|z górki, w dół|=cuesta abajo|cuesta=zbocze, abajo=w dół
+cuesta arriba|pod górę|=cuesta arriba|cuesta=zbocze, arriba=w górę
+con permiso|przepraszam, za pozwoleniem (gdy chce się przejść)||con=z, permiso=pozwolenie
+con mucho gusto|z wielką przyjemnością||con=z, mucho=dużo, gusto=przyjemność
+ya veo|rozumiem, właśnie widzę||ya=już, veo=widzę
+un montón|mnóstwo||un=jeden, montón=stos
+todo recto|cały czas prosto||todo=cały, recto=prosto
+te quiero|kocham cię||te=cię, quiero=kocham
+tan pronto|tak wcześnie, tak szybko||tan=tak, pronto=szybko, wkrótce
+sin duda|bez wątpienia||sin=bez, duda=wątpliwość
+pues nada|no to nic, no dobrze||pues=więc, nada=nic
+por una vez|choć raz, tym razem||por=przez, una=jeden, vez=raz
+hacer fotos|robić zdjęcia||hacer=robić, fotos=zdjęcia
+hacer mucho frío|jest bardzo zimno (o pogodzie)||hacer=robić, mucho=dużo, frío=zimno
+hacer mucho calor|jest bardzo gorąco (o pogodzie)||hacer=robić, mucho=dużo, calor=gorąco
+en común|wspólnie, razem||en=w, común=wspólny
+de momento|na razie||de=od, momento=chwila
+cuánto tiempo|ile czasu, jak długo; kopę lat!||cuánto=ile, tiempo=czas
+con razón|słusznie; nic dziwnego||con=z, razón=racja
+tener buena mano|mieć dryg, mieć dobrą rękę do czegoś||buena=dobra, mano=ręka
+aunque sea|choćby, chociażby||aunque=chociaż, sea=jest
+aun así|mimo to, a jednak||aun=nawet, así=tak
+a la sombra|w cieniu||a=na, la=ta, sombra=cień
+al sol|na słońcu|^ al sol|al=na, sol=słońce
+se hace tarde|robi się późno|se hacer tarde|se=się, hacer=robić, tarde=późno
+hacerse el sordo|udawać, że się nie słyszy
+hacer la vista gorda|przymykać oko||hacer=robić, vista=wzrok, gorda=gruba
+echar a perder|zepsuć||echar=rzucać, perder=tracić
+quién sabe|kto wie||quién=kto, sabe=wie
+nos vemos mañana|do jutra, zobaczymy się jutro||nos=się, vemos=widzimy, mañana=jutro`;
 const W=T.split('\n').map(x=>{const [es,pl,wz,sl]=x.split('|');return{es,pl,wz:(wz||es).split(' '),sl:sl?Object.fromEntries(sl.split(/, (?=[^ ]+=)/).map(q=>q.split('='))):{}}});
 export const WYRAZENIA=()=>W.map(q=>[q.es,q.pl]);
 const CEL={me:'mi',te:'Ci',le:'mu, jej',nos:'nam',os:'Wam',les:'im'},MALE={a:'do, na',al:'do, na',de:'z, od',del:'z, od',en:'w, na',por:'przez, za',con:'z',el:'ten',la:'ta',lo:'to',los:'te',las:'te',qué:'co, jaki'};
