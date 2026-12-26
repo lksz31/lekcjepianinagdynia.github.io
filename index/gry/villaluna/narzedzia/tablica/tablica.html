@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><title>Rysunki na tablicę</title><body style="margin:0;background:#2b4238"><!-- kot jest z gry, a jej silnik szuka tych dwóch elementów --><canvas id="plotno" width="8" height="8" hidden></canvas><p id="stan" hidden></p><script type="importmap">{"imports":{"three":"../../vendor/three.module.min.js"}}</script><script type="module">
+import * as THREE from 'three';import {MODELE} from './modele.js';import {kreda} from './kreda.js';
+const ren=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFShadowMap;const FARBY={b:0xe8dfcf,c:0xc4694a,z:0x7c9a5a};
+const zrob=(n,W,H)=>{const m=MODELE[n],s=new THREE.Scene(),[o,c,k]=m.kam,kam=new THREE.PerspectiveCamera(k,W/H,.05,60);kam.position.set(...o);kam.lookAt(...c);const l=new THREE.DirectionalLight(0xffffff,2.6);l.position.set(...m.slonce).multiplyScalar(2);l.castShadow=true;l.shadow.mapSize.set(2048,2048);Object.assign(l.shadow.camera,{left:-2.4,right:2.4,top:2.4,bottom:-2.4,near:.1,far:20});l.shadow.bias=-.0008;l.shadow.normalBias=.012;s.add(l,new THREE.AmbientLight(0xffffff,.55));m.buduj(s);return{scena:s,kam}};
+/* model: tak wygląda rzecz w 3D; rysunek: to samo kredą, na przezroczystym tle */
+window.model=(n,W=520,H=460)=>{const q=zrob(n,W,H);ren.outputColorSpace=THREE.SRGBColorSpace;ren.setSize(W,H);q.scena.background=new THREE.Color(0xf3ecdd);q.scena.traverse(o=>{if(o.isMesh)o.material=new THREE.MeshStandardMaterial({color:o.userData.pelne?0x2b2622:FARBY[o.userData.kr||'b'],roughness:.85,side:THREE.DoubleSide})});ren.render(q.scena,q.kam);return ren.domElement.toDataURL('image/webp',.9)};
+window.rysunek=(n,W=520,H=460)=>{const q=zrob(n,W,H);ren.outputColorSpace=THREE.LinearSRGBColorSpace;return kreda({...q,ren,W,H,ziarno:Object.keys(MODELE).indexOf(n)+1}).toDataURL('image/webp',.8)};
+window.nazwy=Object.keys(MODELE);window.gotowe=1;
+</script>
