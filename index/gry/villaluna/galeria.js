@@ -17,7 +17,7 @@ export function stworzGalerie({P,ja,trwale,gosc,powiedz,zrob,el,gzik,esT,esB,$,k
   const obraz=async f=>{const o=new Image();o.src=f.img;await o.decode();const c=document.createElement('canvas');c.width=o.naturalWidth;c.height=o.naturalHeight;c.getContext('2d').drawImage(o,0,0);return c};
   async function namaluj(i){const q=kartki[i],f=G[i];if(!f){q.m.visible=false;return}try{const o=await obraz(f);if(G[i]!==f)return;const g=q.c.getContext('2d'),m=22,a=TW-2*m;g.fillStyle='#f6f1e4';g.fillRect(0,0,TW,TH);g.drawImage(o,m,m,a,a*.72);g.strokeStyle='rgba(60,45,30,.22)';g.lineWidth=2;g.strokeRect(m,m,a,a*.72);q.t.needsUpdate=true;q.m.visible=true}catch{q.m.visible=false}}
   for(let i=0;i<ILE;i++)namaluj(i);
-  const dobre=f=>f&&typeof f.img==='string'&&f.img.startsWith('data:image/jpeg;base64,')&&f.img.length<90000&&Array.isArray(f.es)?{id:String(f.id).slice(0,20),img:f.img,dz:+f.dz||0,es:f.es.slice(0,4).map(q=>[String(q[0]).slice(0,60),String(q[1]).slice(0,80)])}:null;
+  const dobre=f=>f&&typeof f.img==='string'&&f.img.startsWith('data:image/jpeg;base64,')&&f.img.length<90000&&Array.isArray(f.es)?{id:String(f.id).slice(0,20),img:f.img,dz:+f.dz||0,es:f.es.slice(0,5).map(q=>[String(q[0]).slice(0,60),String(q[1]).slice(0,80)])}:null;
   const wloz=f=>{moje=[f,...moje.filter(q=>q.id!==f.id)].slice(0,KIESZEN);trwale('odbitki',moje)},wyjmij=id=>{const n=moje.length;moje=moje.filter(q=>q.id!==id);if(moje.length!==n)trwale('odbitki',moje)};
   /* odbitka w dłoni: duży obraz, słowa, które na niej są, i przyciski */
   async function pokaz(f,tekst,guziki){let c;try{c=await obraz(f)}catch{return}const b=el('div','foto'),k=el('div','kadr'),p=el('div','podpis'),r=el('div','rzad');k.append(c);if(tekst)p.append(el('p','',tekst));const l=el('p','es');f.es.forEach(([es],i)=>{if(i)l.append(' · ');l.append(esB(es))});if(f.es.length)p.append(l);for(const [t,fn,wa] of guziki)r.append(gzik(t,fn,wa?'wazny':''));b.append(k,p,r);$('polaroid').replaceChildren(b);$('polaroid').hidden=false;karta().od=0}
@@ -28,8 +28,9 @@ export function stworzGalerie({P,ja,trwale,gosc,powiedz,zrob,el,gzik,esT,esB,$,k
   return{
     /* świeże zdjęcie z aparatu: zostaje do schowania */
     nowe(c,l){const m=document.createElement('canvas');m.width=440;m.height=317;m.getContext('2d').drawImage(c,0,0,440,317);ost={m,l}},
-    /* „Guardar la foto”: odbitka trafia do kieszeni */
-    schowajNowe(dz){if(!ost)return;const {m,l}=ost;ost=null;wloz({id:Date.now().toString(36),img:m.toDataURL('image/jpeg',.74),dz,es:l.filter(q=>P.slowa[q.c.es]).slice(0,4).map(q=>[q.c.es,q.c.pl])});if(!P.galT){P.galT=1;setTimeout(()=>kartka('En casa de Rosa, junto al reloj, hay una cuerda con pinzas para tus fotos.',null,7000),900)}},
+    /* odbitka trafia do notesu, pod spinacz */
+    /* nowe: słowa dotknięte na tym zdjęciu, one są pod nim pierwsze */schowajNowe(dz,nowe=[]){if(!ost)return[];const {m,l}=ost,nr=q=>{const i=nowe.indexOf(q.c.es);return i<0?99:i},f={id:Date.now().toString(36),img:m.toDataURL('image/jpeg',.74),dz,es:l.filter(q=>P.slowa[q.c.es]).sort((a,b)=>nr(a)-nr(b)).slice(0,5).map(q=>[q.c.es,q.c.pl])};ost=null;wloz(f);if(!P.galT){P.galT=1;setTimeout(()=>kartka('En casa de Rosa, junto al reloj, hay una cuerda con pinzas para tus fotos.',null,7000),900)}return f.es},
+    /* odbitki w notesie, od najnowszej */moje:()=>moje,
     /* gospodarz */
     regula(kto,d){if(d.daj){for(const i in G)powiedz(kto,{gal:{i:+i,f:G[i]}});return}const i=d.i|0;if(i<0||i>=ILE)return;
       if(d.z){const f=G[i];if(!f)return;delete G[i];trwale('galeria',G);powiedz(kto,{gal:{wez:f}});return powiedz('*',{gal:{i,f:null}})}

@@ -62,3 +62,7 @@ export function stworzDlonie({zw='C',kol=0xad9068,wyg={},W=7}){const o=RODZ[zw]|
     /* każde przedramię ma własny materiał, bo każde bywa inaczej długie; rozciagnij(l) ustawia długość */
     ramie(){const R=materialy(o,kol,W,1),g=siatkaZ(przedramie(),R,W);zw2.push(R.a,R.b);if(rek!==null){const t=new THREE.MeshStandardMaterial({color:rek,roughness:.9,side:THREE.DoubleSide}),m=new THREE.Mesh(rekaw(),t);m.frustumCulled=false;g.add(m);zw2.push(t,m.geometry)}g.rozciagnij=l=>{g.scale.set(1,l,1);R.u.uL.value=l};return g},
     zwolnij(){for(const q of [M.a,M.b,...zw2])q?.dispose()}}}
+/* łapa trzyma kartkę, notes albo zdjęcie: kciuk z przodu, palce z tyłu. s: 1 – lewa, −1 – prawa; P0: gdzie kciuk leży na papierze; E: łokieć; dodaje dłoń i ramię do gr */
+const _GORA=new THREE.Vector3(0,1,0);
+export function chwytKartki(D,gr,s,P0,E,pochyl=.25){const X=new THREE.Vector3(),Y=new THREE.Vector3(0,0,-1),Z=new THREE.Vector3(s*pochyl,1,0).normalize(),V=new THREE.Vector3(),d=D.dlon(s,'kartka'),r=D.ramie();X.crossVectors(Y,Z);d.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(X,Y,Z));d.position.set(...P0).addScaledVector(Y,-.030).addScaledVector(Z,-.035);
+  r.position.set(...NADG).applyQuaternion(d.quaternion).add(d.position);V.set(...E).sub(r.position);const l=V.length();r.quaternion.setFromUnitVectors(_GORA,V.multiplyScalar(1/l));r.rozciagnij(l);gr.add(d,r);return[d,r]}
