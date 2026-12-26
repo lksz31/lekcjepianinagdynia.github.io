@@ -68,7 +68,7 @@ export function stworzVelas({npc,ja,P,S,zapisz,poznaj,mow,zrob,powiedz,rozglos,d
     opcje(id){if(id!=='luz')return[];const o=[],d=P.velD??={};if(d.dz!==S().dz){d.dz=S().dz;d.p=[]}if(ile()>0&&P.monety>0)o.push({es:'¿Me vendes una vela?',pl:'Sprzedasz mi świecę?',f:kup});for(const q of PYTANIA_V)if(!d.p.includes(q.id)){o.push({es:q.es,pl:q.pl,f:()=>{d.p.push(q.id);zapisz();mow('luz',...q.odp)}});break}return o},
     oferty(daje,patrzy,of){if(!g||ile()<1||hypot(ja.x-c0.x,ja.z-c0.z)>6)return;const p=V(-.85,.48,.35).applyMatrix4(WOSK.m),a=patrzy(p.x,p.y,p.z,2.9,.32,[.16,.05,.11]);patrzy.p=[p.x,p.y+.16,p.z];daje(a*1.03,()=>of('la vela','świeca',`Compra una vela (${cena()})`,kup))},
     /* światło zapalonej świecy w łapie: zwykły punkt z puli lamp */
-    punkty(noc){return wLapie().map(([x,y,z])=>[V(x,y,z),mix(.5,5.2,noc)*(1+.05*sin(teraz*11)+.04*sin(teraz*17)),0xffb45a,8])},
+    punkty(noc){return wLapie().map(([x,y,z])=>[V(x,y,z),mix(.4,3.7,noc)*(1+.05*sin(teraz*11)+.04*sin(teraz*17)),0xffb45a,8])},
     tyk(dt,t){teraz=t;if(!g){postaw();if(!g)return}const D=hypot(ja.x-c0.x,ja.z-c0.z);swieczniki();g.visible=D<70&&!ja.jask;if(!g.visible){pok=grubosc(S().h);return}
       const cel=grubosc(S().h),q=npc.luz,pracuje=q?.zaj===Z&&q.zajS>.5&&q.jest!==false;w=pracuje&&P0.chw>.5?1:0;if(pok<0||D>17)pok=cel;
       /* gdy przerwie w pół drogi, kij wraca na stojak */if(!pracuje&&(P0.o>0||P0.d>0)){const e=exp(-dt*4);P0={...P0,o:P0.o*e<.004?0:P0.o*e,d:0,x:mix(STOJ.x,P0.x,e),y:mix(STOJ.y,P0.y,e),z:mix(STOJ.z,P0.z,e)};if(!P0.o)P0=poza(0)}
