@@ -1,5 +1,6 @@
 /* Bryły wszystkiego, co mieści się w plecaku (mochila.js): każda rzecz z RZECZY ma tu swój kształt w prawdziwej wielkości.
    Warzywa i owoce są te same, co na straganach (obejscia.js), muszle i grzyby te same, co na plaży i pod drzewami. */
+import {bryla} from './perlas.js';
 import * as X from './silnik.js';
 import {W_,kij} from './obejscia.js';
 import {kap} from './setas.js';
@@ -70,8 +71,8 @@ const M={concha:r=>[barwna(wachlarz(r,.055+r()*.016,floor(r()*5)),0,.001,0,r()*6
 const ZLOZ={};
 const jedna=(id,i,n)=>{const k=id+'|'+i+(id==='$'?'|'+min(9,n):'');return(ZLOZ[k]??=(()=>{const r=rng(31+i*97+id.length*13+id.charCodeAt(0));let g;if(M[id]){g=new THREE.Group();g.add(...M[id](r))}else g=grupa(()=>B[id]?B[id](r,n):W_[id]());g.traverse(m=>{if(m.isMesh)m.castShadow=m.receiveShadow=true});return g})()).clone()};
 /* kupka: tyle sztuk, ile się ma, ale nie więcej, niż mieści się w jednym miejscu na kocu */
-export function bulto(i,n){const id=i[0]==='~'?'~':i,G=new THREE.Group(),[,naj=1,,od=.08]=ROZM[id]||[];const ile=max(1,min(naj,n)),r=rng(7+id.charCodeAt(0)+n);
-  if(id==='perla'){const [a,b]=ostryga(1.3,.036,false);G.add(barwna(a,0,.009,-.03),barwna(b,0,.009,-.03));for(let j=0;j<ile;j++)G.add((()=>{const q=grupa(()=>daj('gladki',kul(.0070,1,1,1,16),0,0,0,0,0,0,0xf6f0ea));q.position.set((j-(ile-1)/2)*.017,.0145,.002+(j%2)*.012);return q})());return G}
+export function bulto(i,n,perly){const id=i[0]==='~'?'~':i,G=new THREE.Group(),[,naj=1,,od=.08]=ROZM[id]||[];const ile=max(1,min(naj,n)),r=rng(7+id.charCodeAt(0)+n);
+  if(id==='perla'){const [a,b]=ostryga(1.3,.036,false);G.add(barwna(a,0,.009,-.03),barwna(b,0,.009,-.03));if(perly)perly.slice(-ile).forEach((p,j)=>{const q=bryla(p);q.scale.setScalar(p[2]*.0019);q.position.set((j-(ile-1)/2)*.020,.0145,.002+(j%2)*.014);G.add(q)});else for(let j=0;j<ile;j++)G.add((()=>{const q=grupa(()=>daj('gladki',kul(.0070,1,1,1,16),0,0,0,0,0,0,0xf6f0ea));q.position.set((j-(ile-1)/2)*.017,.0145,.002+(j%2)*.012);return q})());return G}
   const dlugie=['zanahoria','sardina','trucha','dorada','madera','maiz','calabacin','trigo'].includes(id);
   for(let j=0;j<ile;j++){const q=jedna(id,id==='$'?0:j%4,n);if(dlugie){/* obok siebie, a czwarta na wierzchu */{const d=(j-(ile-1)/2)*od,e=(r()-.5)*.02,wz=id==='zanahoria'||id==='calabacin';/* te leżą wzdłuż z */q.position.set(wz?d:e,0,wz?e:d)}q.rotation.y=(r()-.5)*.22;if(id==='madera'&&j===2){q.position.set(0,.046,0)}else if(id==='madera')q.position.z=(j-(min(2,ile)-1)/2)*od}
     else if(ile>1){const a=j*2.4+r()*.5,d=ile===2?od/2:od*.60*sqrt(j+.35);q.position.set(ile===2?(j?1:-1)*d:sin(a)*d,0,ile===2?(r()-.5)*.02:cos(a)*d);q.rotation.y=r()*6}G.add(q)}

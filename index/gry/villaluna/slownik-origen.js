@@ -294,6 +294,16 @@ bajo|niski|łac. bassus; por. „bas”
 barato|tani|od baratar „handlować”
 bastante|dość, sporo|od bastar „wystarczać”
 blando|miękki|łac. blandus „łagodny”
+jugoso|soczysty|od jugo „sok”, łac. sucus
+ácido|kwaśny|łac. acidus; por. „acetyl”
+amargo|gorzki|od łac. amarus
+crudo|surowy|łac. crudus
+irregular|nieregularny|łac. irregularis, od regula „miara, zasada”
+achatado|spłaszczony|od chato „płaski”
+diminuto|maleńki|łac. deminutus „zmniejszony”
+rosado|różowy|od rosa „róża”
+plateado|srebrzysty|od plata „srebro”
+mediano|średni|łac. medianus „środkowy”
 blanco|biały|germ. blank „lśniący”
 bonito|ładny|od bueno „dobry”
 bueno|dobry|łac. bonus; por. „bonus”
@@ -509,6 +519,11 @@ el compás|cyrkiel; takt w muzyce|od compasar „odmierzać krokami”: paso „
 la brújula|kompas|wł. bussola „puszeczka”: igła pływała w małym pudełku
 la brisa|bryza, lekki wiatr od morza|to samo słowo co polska „bryza”
 la navaja|scyzoryk, składany nóż|łac. novacula „brzytwa”
+el nácar|masa perłowa|arab. naqqāra „bębenek”, bo muszla rozbrzmiewa
+la barbilla|podbródek|zdrobnienie od barba „broda”
+el bocado|kęs|od boca „usta”
+la forma|kształt|łac. forma
+en forma de|w kształcie|
 la granada|granat (owoc)|łac. granum „ziarno”: owoc pełen ziaren; stąd też miasto Granada z owocem w herbie
 la vocal|samogłoska|łac. vocalis, „dźwięczna”, od vox „głos”; por. „wokal”
 la eñe|litera „ñ”|od nazwy litery n; falka nad nią to dawne drugie n
@@ -1908,7 +1923,8 @@ la dorada|dorada (ryba)|od dorar „złocić”
 la hojarasca|suche, opadłe liście|od hoja „liść”
 `;
 /* czasowniki; czwarte pole: zmiana w rdzeniu (ie, ue, i), y – z „y” w środku, albo własne formy */
-export const CZASOWN=`aburrir|nudzić; aburrirse: nudzić się|łac. abhorrere „mieć wstręt”
+export const CZASOWN=`chorrear|ściekać, lać się|od chorro „strumień”
+aburrir|nudzić; aburrirse: nudzić się|łac. abhorrere „mieć wstręt”
 salpicar|chlapać, pryskać|od sal „sól” i picar „kłuć”: najpierw posypywać solą
 convencer|przekonać, namówić|łac. convincere, od vincere „zwyciężać”; por. ang. convince
 cubrir|zakrywać; o wodzie: sięgać powyżej głowy|łac. cooperire; por. ang. cover
