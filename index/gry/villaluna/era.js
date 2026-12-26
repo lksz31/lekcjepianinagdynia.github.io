@@ -8,6 +8,7 @@ import {MLYN} from './molino.js';
 import {wozek,poloz,dloniePrzyWozie,DL,KOLO} from './woz.js';
 import {ZAJECIA,przyMiejscu} from './zajecia.js';
 import {OMIJAJ} from './chodzenie.js';
+import {SZNURY} from './colada-dane.js';
 const {THREE,V,w,tu,macierz,daj,klocek,decha,walec,toczony,grupa,rng,przeszkoda,przeszkody,cele,scena}=X,{sin,cos,PI,abs,min,max,hypot,atan2}=Math;
 const r=rng(2261),kul=(q,a=1,b=1,c=1,n=12)=>new THREE.SphereGeometry(q,n,max(5,n*.7|0)).scale(a,b,c),odc=(k,o=.1)=>new THREE.Color(k).multiplyScalar(1-o+r()*o*2);
 const SL=(l,dal)=>{for(const [es,pl,x,y,z,q] of l){const p=V(x,y,z).applyMatrix4(tu());cele.push({es,pl,p,q:p,r:q,...(dal?{dal,drobne:1}:{})})}};
@@ -39,12 +40,9 @@ function klepisko(){const {x,z}=ERA;w(macierz(x,W.ziemia(x,z),z),()=>{
 /* stóg słomy wokół żerdzi */
 function stog(x,z){const y=W.ziemia(x,z);w(macierz(x,y,z),()=>{daj('kolor',toczony([[0,0],[1.02,0],[1.16,.35],[1.12,.85],[.86,1.38],[.46,1.80],[.10,2.06],[0,2.08]],26),0,-.12,0,0,0,0,0xd3ae5e);const prof=h=>h<.35?1.02+.4*h:h<.85?1.16-.08*(h-.35):h<1.38?1.12-.49*(h-.85):h<1.8?.86-.95*(h-1.38):.46-1.38*(h-1.8);
   for(let i=0;i<520;i++){const h=.02+r()*1.95,a=r()*6.283,q=max(.06,prof(h))+.006;daj('kolor',klocek(.010,.26+r()*.22,.006),sin(a)*q,h-.10,cos(a)*q,a,-.25-(h>.85?.55:0)+(r()-.5)*.2,(r()-.5)*.6,odc(i%3?0xe3c273:0xc79f4c,.12))}kij(0,1.8,0,.03,2.42,0,.032,0x8a6844);przeszkoda(0,0,1.12);SL([['el almiar','stóg (słomy lub siana)',0,1.0,.75,.9]])})}
-/* sznur z praniem: rzeczy w czterech rozmiarach */
-function pranie(){const x1=148.4,x2=152.6,z=69.0,a=W.ziemia(x1,z),b=W.ziemia(x2,z),li=t=>a+(b-a)*t+1.60-sin(t*PI)*.08,px=t=>x1+(x2-x1)*t;for(const [x,y] of [[x1,a],[x2,b]]){kij(x,y,z,x,y+1.68,z,.040,0x94714c);przeszkody.push({x,z,r:.12})}for(let i=0;i<14;i++)kij(px(i/14),li(i/14),z,px((i+1)/14),li((i+1)/14),z,.004,0xe8e4d8,'kolor');
-  const szm=(t,sz,h,k,f)=>{const q=new THREE.PlaneGeometry(sz,h,8,10),p=q.attributes.position;for(let i=0;i<p.count;i++){const u=p.getX(i),v=(h/2-p.getY(i))/h;p.setXYZ(i,u*(f?f(v):1),p.getY(i)-h/2,sin(u*9+v*2)*.03*v-v*.05)}q.computeVertexNormals();const d=q.clone(),ix=d.index.array;for(let i=0;i<ix.length;i+=3){const e=ix[i];ix[i]=ix[i+1];ix[i+1]=e}d.computeVertexNormals();for(const m of [q,d])daj('kolor',m,px(t),li(t),z,0,0,0,k);for(const s of [-1,1])daj('drewno',klocek(.016,.07,.022),px(t)+s*sz*.38,li(t)+.012,z,0,0,0,0xd8b47c)},kosz=v=>v<.25?1.35:.85,suk=v=>1+v*.7;
-  szm(.09,.52,.60,0xf2ede0,kosz);szm(.235,.40,.72,0x3f7f9c,suk);szm(.365,.36,.42,0xe08a2c,kosz);szm(.475,.28,.44,0xf2c85a,suk);szm(.86,.92,.86,0xf6f2e8);
-  for(const [i,t] of [.665,.71].entries())szm(t,.10,.20,i?0xc8402e:0xc8402e);
-  const s=(es,pl,t,d,q)=>{const p=V(px(t),li(t)-d,z);cele.push({es,pl,p,q:p,r:q})};s('el tendedero','sznur na pranie, suszarka',.58,.02,.22);s('la camisa','koszula',.09,.30,.24);s('el vestido','sukienka',.235,.38,.24);s('la camiseta','koszulka',.365,.22,.18);s('la sábana','prześcieradło',.86,.45,.4);s('los calcetines','skarpetki',.688,.12,.12)}
+/* sznur na pranie: na wysokości, do której sięgają łapy; co na nim wisi, liczy colada.js */
+function pranie(){const x1=148.4,x2=152.6,z=69.0,a=W.ziemia(x1,z)+1.19,b=W.ziemia(x2,z)+1.19,li=t=>a+(b-a)*t-sin(t*PI)*.045,px=t=>x1+(x2-x1)*t;for(const [x,y] of [[x1,a],[x2,b]]){kij(x,y-1.24,z,x,y+.11,z,.040,0x94714c);przeszkody.push({x,z,r:.12})}for(let i=0;i<14;i++)kij(px(i/14),li(i/14),z,px((i+1)/14),li((i+1)/14),z,.004,0xe8e4d8,'kolor');W.sciany.push({x1,z1:z,x2,z2:z,r:.08,y:a-1.19});SZNURY.mlyn={a:V(x1,a,z),b:V(x2,b,z),zw:.045};
+  X.WYDEPTANE.push([px(.3),z+.7,1.1],[px(.7),z+.7,1.1]);const p=V(px(.985),li(1)+.04,z);cele.push({es:'el tendedero',pl:'sznur na pranie, suszarka',p,q:p,r:.22})}
 /* huśtawka: buja się od wiatru */
 let hus=null;function hustawka(){const x=150.4,z=80.5,y=W.ziemia(x,z);w(macierz(x,y,z,.06),()=>{for(const e of [-1,1]){for(const q of [-1,1])kij(e*1.18,-.05,q*.62,e*1.02,2.16,0,.048,0x8a6844);kij(e*1.12,.72,-.42,e*1.12,.72,.42,.030,0x7d5c3a);przeszkoda(e*1.1,0,.5)}kij(-1.22,2.17,0,1.22,2.17,0,.055,0x94714c);for(const e of [-1,1])daj('lina',obrecz(.062,.016,14),e*.27,2.17,0,PI/2)});
   X.WYDEPTANE.push([x,z,1.3]);hus=grupa(()=>{for(const e of [-1,1])kij(e*.27,-.02,0,e*.25,-1.66,0,.013,0xb99a68,'lina');daj('drewno',decha(.66,.24,.04),0,-1.68,0,0,0,0,0xb5483a);for(const e of [-1,1])daj('lina',kul(.030),e*.25,-1.72,0,0,0,0,0xb99a68)});hus.position.set(x,y+2.17,z);hus.rotation.y=.06;scena.add(hus);const p=V(x,y+.50,z);cele.push({es:'el columpio',pl:'huśtawka',p,q:p,r:.36})}

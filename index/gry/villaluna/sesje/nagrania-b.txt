@@ -578,3 +578,9 @@ N577|luis|Con mucho gusto. Yo friego, tú friegas: buen verbo para hoy.|cocina.j
 N578|luis|Un diez. En secar platos no hay nota más alta.|cocina.js
 N579|luz|Hay un hechizo para esto. Se llama agua caliente.|cocina.js
 N580|luz|Qué bien brilla. Eso no lo hace la magia.|cocina.js
+N581|carmen|Ahora está mojada. Por la tarde, si quieres.|colada-dane.js
+N582|carmen|Sí. Descuélgala, dóblala y a la cesta.|colada-dane.js
+N583|carmen|¿La has recogido tú? Mis hijos no saben ni dónde está la cuerda.|colada-dane.js
+N584|maria|No, que gotea. Vuelve esta tarde.|colada-dane.js
+N585|maria|Vale. Todo a la cesta. La sábana es la más pesada.|colada-dane.js
+N586|maria|Qué bien. Hoy las vacas cenan antes.|colada-dane.js

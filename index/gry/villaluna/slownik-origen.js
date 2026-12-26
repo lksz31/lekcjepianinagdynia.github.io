@@ -499,6 +499,9 @@ temporal|chwilowy|łac. temporalis
 `;
 /* rzeczowniki z rodzajnikiem */
 export const RZECZOWN=`
+la colada|pranie (rzeczy do prania)|od colar „cedzić”: dawniej pranie polewano gorącą wodą cedzoną przez popiół
+el vestido|sukienka, ubranie|łac. vestītus, od vestīre „ubierać”
+la funda|poszewka, pokrowiec|łac. późna funda „torba, sakiewka”
 el estropajo|zmywak|pochodzenie niepewne, może od łac. stuppa „pakuły”
 el paño de cocina|ścierka kuchenna|
 el hechizo|zaklęcie|łac. facticius „zrobiony”
@@ -1866,6 +1869,7 @@ la hojarasca|suche, opadłe liście|od hoja „liść”
 `;
 /* czasowniki; czwarte pole: zmiana w rdzeniu (ie, ue, i), y – z „y” w środku, albo własne formy */
 export const CZASOWN=`
+descolgar|zdejmować (coś, co wisi)|des- „odwrócenie czynności” + colgar „wieszać”|ue
 enterrar|zakopywać, grzebać|od tierra „ziemia”
 chocar|zderzać się|prawdopodobnie dźwiękonaśladowcze
 masticar|żuć|łac. masticare, z gr. mastichan „zgrzytać zębami”
