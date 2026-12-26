@@ -1,0 +1,63 @@
+/* Lekcja w parku jako oś czasu: kto kiedy co mówi, co wtedy powstaje na której tablicy i kiedy litery się osypują.
+   Same liczby, bez sceny: każde urządzenie liczy to z tej samej godziny gry, więc wszyscy widzą to samo, a kto przyjdzie w połowie,
+   zastaje na tablicach dokładnie to, co powinno tam być. Rysuje to escuela-tablica.js, a prowadzi escuela.js. */
+import {DNI,POCZATEK,KONIEC,BRAWO} from './escuela-dane.js';
+import {GODZ} from './czas.js';
+const {max,min}=Math;
+export const dlugosc=es=>max(2.1,1+es.length*.072);
+/* „ten*go*” → [[kolor, litery]…]; b biała, c koralowa, z zielona */
+export const kawalki=s=>{const o=[];let k='b',t='';for(const c of s){if(c==='*'||c==='_'){if(t)o.push([k,t]);t='';k=k==='b'?(c==='*'?'c':'z'):'b'}else t+=c}if(t)o.push([k,t]);return o};
+export const gole=s=>s.replace(/[*_]/g,'');
+/* godziny: w dni nieparzyste jedna lekcja (potem przypływa barka), w parzyste dwie z przerwą */
+export const H1=9.3,H2=10.95,OSYP=2.8,DO_DOMU=12.4;
+const BLOKI=DNI.flatMap((d,i)=>[[d[0],d[1]],[d[2],d[3]]]);
+/* które dwa ćwiczenia: lekcje idą po kolei, więc nic się nie powtarza, dopóki nie przejdzie się wszystkich */
+const ktore=(dz,b)=>{const n=max(0,dz-1);return((n>>1)*3+(n%2?1+b:0))%BLOKI.length};
+/* ile trwa napisanie czegoś na tablicy (w sekundach) */
+const PISZE={T:it=>.5+gole(it.a.v).length*.10,p:it=>it.a.r?2.2:.9,a:(it,i)=>{const r=it.a.r?.[i]??(it.a.c?it.a.c[i].join(' '):it.a.n[i].join('  '));return max(.8,gole(r).length*.095)},c:it=>.9+(it.b.os?1.5:0),b:(it,i)=>max(1.4,it.b.zd[i].length*.085),r:()=>2.7,w:()=>.9};
+/* z której tablicy (0 lewa, 1 prawa) */
+const GDZIE={T:0,p:0,a:0,c:1,b:1,r:1,w:1};
+function zadania(it,linie){const l=[];let ostA=0,c=0,j=0;const dod=(co,i,t)=>l.push({co,i,t,j});
+  it.l.forEach((q,j)=>{if(/a\d/.test(q[5]||''))ostA=j});
+  linie.forEach((q,nr)=>{j=nr;const mk=(q[5]||'').split(' ').filter(Boolean);if(mk[0]==='T'){dod('T',0,q.t0);if(it.a.r)dod('p',0,q.t0);mk.shift();if(!it.b.zd){c=1;dod('c',0,q.t0)}}
+    /* nazwa czasu i oś czasu: przy pierwszym zdaniu po odmianie, na którym nic innego nie powstaje */if(!c&&(j>ostA&&!mk.length||mk.some(m=>m[0]==='b'))){c=1;dod('c',0,q.t0)}
+    for(const m of mk){const [,co,a,b]=m.match(/^([abr])(\d)(?:-(\d))?$/);for(let i=+a;i<=+(b??a);i++){if(co==='r'&&i===2)dod('w',0,q.t0);dod(co,i,q.t0)}}});
+  /* jedno po drugim; przejście do drugiej tablicy zajmuje chwilę */
+  let t=0,g=0;for(const z of l){const n=GDZIE[z.co];z.t0=max(z.t,t+(n!==g?.9:.12));z.t1=z.t0+PISZE[z.co](it,z.i);z.n=n;t=z.t1;g=n}return l}
+const pamiec=new Map();
+/* lekcje danego dnia jako spotkania dla charla.js; M: miejsca {luis, nico, trini}; pauza(e): sekundy stracone na pytania */
+export function lekcje(dz,M,pauza=()=>0){const kl=dz+(M?'m':'');if(pamiec.has(kl))return pamiec.get(kl);
+  const l=(dz%2?[H1]:[H1,H2]).map((h0,b)=>{const e={n:'clase'+(b+1),clase:1,b,dz,h0,m:M||{},kto:['luis','nico','trini'],zd:[],cw:[],get h1(){return h0+(this.dl+pauza(this))/GODZ}},nr=ktore(dz,b);let t=1.2;
+    const mow=(q,D,x={})=>{const s=q[1]?dlugosc(q[1]):0,o={kto:q[0],es:q[1],pl:q[2],g:q[3],t,s,D,...x};e.zd.push(o);t+=s+(q[4]??.55);return o},wstep=POCZATEK[b?2:1],kon=KONIEC[b||dz%2===0&&b?2:1];
+    BLOKI[nr].forEach((it,k)=>{const D={t:it.t,l:[]};if(!k){e.zd.push({t:0,s:0,D,pocz:1});for(const q of wstep[nr%wstep.length])mow(q,D);t+=.6}
+      const c={k,it,t0:t},lin=[];/* następne zdanie czeka, aż będzie widać to, o czym mowa: najpierw rysunek, potem „un gato” */for(const q of it.l){lin.push(Object.assign([...q],{t0:mow(q,D,{cw:k}).t}));c.z=zadania(it,lin);for(const z of c.z)if(z.j===lin.length-1)t=max(t,z.t1-(z.co==='r'?.3:.9))}t=max(t,c.z.at(-1).t1+.7);c.tq=t+.2;e.zd.push({t:c.tq,s:0,D,pyt:k});c.te=c.tq+.6;t=c.te+(k?.1:OSYP+.4);e.cw.push(c)});
+    const D={t:BLOKI[nr][1].t,l:[]};for(const q of kon[nr%kon.length])mow(q,D,{cw:9});e.dl=t+.4;e.zd.push({t:e.dl-.1,s:0,D,kon:1});return e});
+  if(pamiec.size>9)pamiec.clear();pamiec.set(kl,l);return l}
+/* która lekcja trwa, a gdy żadna, to która była ostatnia */
+export function przy(dz,h,M,pauza){const l=lekcje(dz,M,pauza),e=l.filter(e=>h>=e.h0).at(-1);return e?{e,trwa:h<e.h1}:null}
+/* co jest na tablicach w sekundzie t lekcji: ćwiczenie, zadania z postępem p (0–1), które formy właśnie padają, i jak daleko zaszło osypywanie (u) */
+export function stan(e,t){const c=e.cw.filter(c=>t>=c.t0).at(-1);if(!c)return null;const el=[];for(const z of c.z)if(t>=z.t0)el.push({co:z.co,i:z.i,n:z.n,p:min(1,(t-z.t0)/(z.t1-z.t0))});
+  const u=t>=c.te?min(1,(t-c.te)/OSYP):0,teraz=c.z.find(z=>t>=z.t0-.15&&t<z.t1)||null,nast=c.z.find(z=>z.t0>t)||null;return{c,it:c.it,el,u,teraz,nast,do:nast?nast.t0-t:1e9}}
+/* po lekcji: litery już opadły, a rysunki zostają, póki ich ktoś nie zetrze */
+export const rysunki=e=>{const c=e.cw.at(-1),r=c.it.b.rys?c.z.filter(z=>z.co==='r').slice(-2):[];return r.length?{c,it:c.it,el:r.map(z=>({co:'r',i:z.i,n:1,p:1,goly:1})),u:0}:null};
+export const brawo=(e,k)=>BRAWO[(e.dz+k+e.b)%BRAWO.length];
+/* ile trwa odpowiedź Luisa po tym, co powie osoba na krześle */
+export const poOdp=(e,k,ok)=>{const q=e.cw[k].it.q;return dlugosc((ok?q.bien:q.fin)[0])+.5+(ok?2.3:.4)};
+/* ---------- tłumaczenia form z tablicy ---------- */
+export const OSOBY=['yo','tú','él, ella','nosotros','vosotros','ellos, ellas'],OSOBY_PL=['ja','ty','on, ona','my','wy','oni, one'];
+const F={presente:{tener:'mam|masz|ma|mamy|macie|mają',cenar:'jem kolację|jesz kolację|je kolację|jemy kolację|jecie kolację|jedzą kolację',llamar:'wołam|wołasz|woła|wołamy|wołacie|wołają',comer:'jem|jesz|je|jemy|jecie|jedzą',ser:'jestem (kimś)|jesteś (kimś)|jest (kimś)|jesteśmy (kimś)|jesteście (kimś)|są (kimś)',estar:'jestem (gdzieś, jakoś)|jesteś (gdzieś, jakoś)|jest (gdzieś, jakoś)|jesteśmy (gdzieś, jakoś)|jesteście (gdzieś, jakoś)|są (gdzieś, jakoś)',ir:'idę|idziesz|idzie|idziemy|idziecie|idą',querer:'chcę|chcesz|chce|chcemy|chcecie|chcą'},
+  futuro:{'ir a cenar':'zjem kolację|zjesz kolację|zje kolację|zjemy kolację|zjecie kolację|zjedzą kolację',cenar:'zjem kolację|zjesz kolację|zje kolację|zjemy kolację|zjecie kolację|zjedzą kolację',llamar:'zawołam|zawołasz|zawoła|zawołamy|zawołacie|zawołają',tener:'będę mieć|będziesz mieć|będzie mieć|będziemy mieć|będziecie mieć|będą mieć',hacer:'zrobię|zrobisz|zrobi|zrobimy|zrobicie|zrobią'}};
+const RAZ={cenar:'zjeść kolację',llamar:'zawołać',tener:'mieć',comer:'zjeść'},WIELE={cenar:'jadać kolację',llamar:'wołać',tener:'mieć',comer:'jadać'};
+export const CZASY={presente:'czas teraźniejszy','pretérito indefinido':'czas przeszły: raz, wczoraj','pretérito imperfecto':'czas przeszły: dawniej, wiele razy','pretérito perfecto':'czas przeszły: dziś, już','futuro próximo':'najbliższa przyszłość: zamiar',futuro:'czas przyszły','ayer · antes':'wczoraj · dawniej','todos los tiempos':'wszystkie czasy','uno · muchos':'jeden · wiele','grande · pequeño':'duży · mały',plural:'liczba mnoga',diminutivo:'zdrobnienie','plural · diminutivo':'liczba mnoga · zdrobnienie','¿una vez o muchas?':'raz czy wiele razy?'};
+const BEZOK={tener:'mieć',cenar:'jeść kolację',llamar:'wołać; pukać; dzwonić',comer:'jeść',ser:'być (kimś)',estar:'być (gdzieś, jakoś)',ir:'iść, jechać','ir a cenar':'zamierzać zjeść kolację',querer:'chcieć',hacer:'robić'};
+const KIEDY={ayer:'wczoraj',antes:'dawniej, przedtem',hoy:'dziś','hoy, ya':'dziś, już','mañana':'jutro'};
+export const poPolsku={tytul:v=>BEZOK[v]||CZASY[v]||'',kiedy:k=>KIEDY[k]||'',czas:c=>CZASY[c]||'',osoba:i=>OSOBY_PL[i],
+  forma(cz,v,i){const k=/^futuro/.test(cz)?'futuro':cz;if(F[k]?.[v])return F[k][v].split('|')[i];const m=/imperfecto/.test(cz)?[WIELE,'dawniej, wiele razy']:/perfecto/.test(cz)?[RAZ,'dziś, już']:[RAZ,'wczoraj, raz'];return`${OSOBY_PL[i]}: ${m[0][v]||BEZOK[v]||v} (${m[1]})`},
+  /* „ayer · cené”: czas wynika z przysłówka, a czasownik z początku słowa */
+  para(k,f){const s=gole(f),v=/cen/.test(s)?'cenar':/llam/.test(s)?'llamar':'tener',cz={ayer:'pretérito indefinido',antes:'pretérito imperfecto',hoy:'presente','hoy, ya':'pretérito perfecto','mañana':'futuro'}[k];return poPolsku.forma(cz,v,0)}};
+
+/* to samo jeszcze raz i prościej, z przykładami, które stoją na tablicy */
+export function prosciej(it){const A=it.a,g=x=>gole(x);
+  if(A.r){const [a,b,c]=A.r.map(g),cale=A.r.every(x=>/^_[^_]+_$/.test(x)),dwa=a.includes(' ');return cale?[`Yo ${a}, tú ${b}, él ${c}. Aquí no hay regla: se aprende de oído.`,`«Yo ${a}», «tú ${b}», «él ${c}». Tu nie ma reguły, uczy się tego ze słuchu.`]:dwa?[`Yo ${a}, tú ${b}, él ${c}. Solo cambia la primera palabra.`,`«Yo ${a}», «tú ${b}», «él ${c}». Zmienia się tylko pierwsze słowo.`]:[`Yo ${a}, tú ${b}, él ${c}. El final dice quién es.`,`«Yo ${a}», «tú ${b}», «él ${c}». Końcówka mówi, o kogo chodzi.`]}
+  if(A.c)return A.c.length>5?['Ayer, una vez: cené. Antes, muchas veces: cenaba.','Wczoraj, jeden raz: «cené». Dawniej, wiele razy: «cenaba».']:['Ayer cené. Hoy ceno. Mañana cenaré. El final dice cuándo.','«Ayer cené». «Hoy ceno». «Mañana cenaré». Końcówka mówi, kiedy to było.'];
+  const [a,b]=A.n[0].map(g),[c,d]=A.n[1].map(g),mn=/^plural/.test(A.v);return mn?[`Uno: ${a}. Muchos: ${b}. Uno: ${c}. Muchos: ${d}.`,`Jeden: «${a}». Wiele: «${b}». Jeden: «${c}». Wiele: «${d}».`]:[`Grande: ${a}. Pequeño: ${b}. Grande: ${c}. Pequeño: ${d}.`,`Duży: «${a}». Mały: «${b}». Duży: «${c}». Mały: «${d}».`]}
