@@ -2,6 +2,7 @@
    a kosz jedzie na linie przez otwór w stropie aż na łąkę. Kręci się korbą na górze albo ciągnie za sznur na dole; dwie osoby robią to szybciej.
    S.gru = {p: 0 na dnie – 1 na łące, k: {numer osoby: [kierunek, 'g' przy korbie | 'd' przy sznurze]}}, S.blq = {numer bryły: dzień wydobycia}.
    Miejsca i to, co się nie rusza: pozo.js. Dźwig zbudował Pedro. */
+import {graj} from './nagrania.js';
 import * as X from './silnik.js';
 import {rodzaj,RODZAJE} from './ladunek.js';
 import {DX,DZ,SIMA,KOSZ,BOCA,dno,podziemie} from './pozo-uklad.js';
@@ -23,7 +24,7 @@ rodzaj('geoda',{es:'la geoda',pl:'geoda, kamień z kryształami w środku',w:.36
 /* ---------- to, co się rusza ---------- */
 const MIEJSCA=[[-.15,.05,.07,.4],[.16,.05,-.08,-.9],[.0,.30,.0,1.2]],V0=.72;
 function koszG(){/* espuerta: kosz pleciony ze splotów espartu, dwa ucha */const K=[0xc8a86a,0xb89658];for(let i=0;i<9;i++){const u=i/8,r=mix(.31,.42,Math.pow(u,.8));daj('lina',new THREE.TorusGeometry(r,.026,6,30).rotateX(PI/2),0,.03+u*.30,0,i*.4,0,0,K[i%2])}daj('lina',new THREE.CircleGeometry(.32,24).rotateX(-PI/2),0,.035,0,0,0,0,0xa88a50);daj('lina',new THREE.CircleGeometry(.32,24).rotateX(PI/2),0,.012,0,0,0,0,0x8a7040);for(let i=0;i<4;i++){const a=i*PI/2+PI/4;for(let j=0;j<1;j++){const p=V(sin(a)*.41,.34,cos(a)*.41),q=V(0,1.02,0),d=q.clone().sub(p),l=walec(.009,.009,d.length(),6);l.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(V(0,1,0),d.normalize()));const m=p.clone().add(q).multiplyScalar(.5);daj('lina',l,m.x,m.y,m.z,0,0,0,0xd8c49a)}}for(const e of [0,1])daj('lina',new THREE.TorusGeometry(.10,.016,6,16,PI),e?.41:-.41,.33,0,PI/2,0,0,0xa88a50);daj('zelazo',new THREE.TorusGeometry(.045,.010,6,16),0,1.05,0)}
-export function stworzPozo({ja,P,S,nr,osoby,gosc,zrob,rozglos,DZ:dzw,szur,poznaj,kartka,doSiebie,ladunek,kuj,mow}){
+export function stworzPozo({ja,P,S,nr,osoby,gosc,zrob,rozglos,DZ:dzw,poznaj,kartka,doSiebie,ladunek,kuj,mow}){
   let YL=0,sciana=null,g=null,kosz,lina,wal,kolo,kolo2,sznur,wezly,pl=1,v=0,mam=null,wys='',stuk=0,co=0,ruszal=0,rad=0,mowil=0;const CX=BOCA.x+DX,CZ=BOCA.z+DZ,_a=V(),_b=V(),_v=V();
   const gru=()=>{const s=S();return s.gru??={p:1,k:{}}},GORA=()=>YL+.52,DOL=dno(0,KOSZ.x,KOSZ.z)+.03,yK=(p=pl)=>mix(DOL,GORA(),p),TRASA=()=>GORA()-DOL;
   const wKoszu=()=>ladunek.wpis().filter(([,q])=>q.m==='b'&&typeof q.s==='string'),wolne=()=>{const l=wKoszu().map(([,q])=>q.s);return[0,1,2].map(i=>'gr'+i).find(s=>!l.includes(s))||null};
@@ -64,7 +65,7 @@ export function stworzPozo({ja,P,S,nr,osoby,gosc,zrob,rozglos,DZ:dzw,szur,poznaj
     const LL=wezly.userData.L,kr=LL/14;for(let i=0;i<28;i++){const e=i<14?1:-1,u=(((i%14)*kr+e*l)%LL+LL)%LL;_m.makeTranslation(e*.085,KRAZ-u,SZN);wezly.setMatrixAt(i,_m)}wezly.instanceMatrix.needsUpdate=true;
     if(!P.poz1&&podziemie(ja.x,ja.z,ja.y))P.poz1=1;
     /* zapadka przy korbie i skrzypienie liny słyszy ten, kto jest blisko */
-    stuk+=abs(pl-p0)*TRASA();if(stuk>.24){stuk=0;const dg=hypot(d,ja.y-YL-1),dk=hypot(d,ja.y-yK());if(dg<16)dzw.trinquete(.8*(1-dg/17));if(dk<9&&Math.random()<.35)szur(300+Math.random()*120,.06,.05*(1-dk/9),7)}
+    stuk+=abs(pl-p0)*TRASA();if(stuk>.24){stuk=0;const dg=hypot(d,ja.y-YL-1),dk=hypot(d,ja.y-yK());if(dg<16)dzw.trinquete(.8*(1-dg/17));if(dk<9&&Math.random()<.35)graj('skrzyp',.06*(1-dk/9),{v:.9})}
     if(pl===0&&p0>0||pl===1&&p0<1){const dk=hypot(d,ja.y-yK());if(dk<14)dzw.stuk()}
     /* z bryłą w łapach nie da się wejść po drabinie */
     if(ladunek.mam()&&czas.value>mowil&&podziemie(ja.x,ja.z,ja.y)===1&&hypot(ja.x-(SIMA[0].x-SIMA[0].r+.8+DX),ja.z-(SIMA[0].z+DZ))<1.1){mowil=czas.value+40;doSiebie(pl<.05?'Por la escalera no puedo subir con esto. ¡La cesta!':'Por la escalera no puedo subir con esto. Primero, la cesta.')}}

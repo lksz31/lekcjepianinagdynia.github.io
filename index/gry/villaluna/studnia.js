@@ -1,5 +1,6 @@
 /* Studnia w zagłębieniu przy polu Maríi: prawdziwy, głęboki szyb, woda na dnie i wiadro na kołowrocie. Wodę trzeba wyciągnąć: ktoś kręci korbą,
    wiadro zjeżdża, nabiera i wraca pełne. S.poz = {n – ile razy opuszczono wiadro, p – 1, gdy na górze czeka pełne, kto – kto kręci}. */
+import {graj} from './nagrania.js';
 import * as X from './silnik.js';
 const {THREE,V,w,macierz,daj,grupa,klocek,walec,toczony,polac,scena,slowo,przeszkoda,rng,gl,kl,mix}=X,{sin,cos,PI,hypot,min,max,floor}=Math;
 export const SX=-25.5,SZ=67.6,R=.80;const LUSTRO=-3.7,WAL=1.58,GORA=.97,KORBA=-1.26,STAN=[KORBA-.10,.72];/* gdzie stoi ten, kto kręci */
@@ -23,7 +24,7 @@ export function murStudni(){
 /* wiadro: klepki, dwie obręcze, kabłąk; dno na y=0 */
 function wiadroG(){daj('drewno',toczony([[0,.03],[.125,.03],[.125,0],[.135,0],[.165,.27],[.150,.27],[.118,.045],[0,.045]],18),0,0,0,0,0,0,0xa97a4a);for(const [y,q] of [[.055,.143],[.215,.161]])daj('zelazo',new THREE.TorusGeometry(q,.007,5,24).rotateX(PI/2).scale(1,2.4,1),0,y,0);
   daj('zelazo',new THREE.TorusGeometry(.150,.008,5,20,PI),0,.245,0);for(const q of [-1,1])daj('zelazo',new THREE.SphereGeometry(.016,8,6),q*.158,.24,0)}
-export function stworzStudnie({ja,P,S,nr,osoby,gosc,zrob,szur,DZ,czas,poznaj,kartka,zapisz}){
+export function stworzStudnie({ja,P,S,nr,osoby,gosc,zrob,DZ,czas,poznaj,kartka,zapisz}){
   let g=null,os,wi,wo,li,lu,kr,zw,by=GORA,n=-1,t=99,kat=0,skrz=0,chl=0,fala=9,pch=0;const _a=V(),_b=V();
   const y0=()=>X.H(SX,SZ),swiat=(x,y,z,o=V())=>o.set(SX+x,y0()+y,SZ+z);
   function stan(){const s=S();return s?.poz||{n:0,p:0}}
@@ -44,7 +45,7 @@ export function stworzStudnie({ja,P,S,nr,osoby,gosc,zrob,szur,DZ,czas,poznaj,kar
   function tyk(dt){if(!S())return;const d=hypot(ja.x-SX,ja.z-SZ);if(!g){if(d>140)return;buduj()}g.visible=!ja.jask&&d<140;const q=stan();
     if(n<0){n=q.n;t=99}else if(q.n!==n){n=q.n;t=0}
     const moje=q.kto===nr(),kreci=t<RAZEM&&blisko();if(kreci){const p=t;t+=dt;if(p<DOL&&t>=DOL){fala=0;if(moje)DZ.plusk()}if(p<DOL+NAB+.2&&t>=DOL+NAB+.2&&moje)DZ.plusk();
-      if(moje&&(skrz-=dt)<0){skrz=.34+Math.random()*.1;szur(420+Math.random()*160,.045,.11,9)}}
+      if(moje&&(skrz-=dt)<0){skrz=.34+Math.random()*.1;graj('skrzyp',.07,{v:1.05})}}
     pch=kreci?min(1,pch+dt*4):max(0,pch-dt*3);
     const y=t<RAZEM?wys(t):GORA,pelne=q.p&&t>=DOL+NAB*.6;if(kreci)kat+=(by-y)/.30;by=y;os.rotation.x=kat;
     const bujaj=kreci||t>=RAZEM?sin(czas.value*1.7)*.018*(kreci?2.2:1):0,L=WAL-.09-y-.40;wi.position.set(sin(bujaj)*L*.5,y,0);wi.rotation.set(0,.5,t>DOL&&t<DOL+NAB?sin((t-DOL)/NAB*PI)*.7:bujaj);wo.visible=pelne;

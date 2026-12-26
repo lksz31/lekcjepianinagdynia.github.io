@@ -1,5 +1,6 @@
 /* Młyn od środka. Śmigła obracają wał, wał koło zębate, koło wrzeciono, a wrzeciono górny kamień: wszystko kręci się razem.
    Ziarno sypie się na górze do kosza, a mąka zsypuje się rynną do worka na dole. Na piętro prowadzą kręte schody przy murze. */
+import {petla} from './nagrania.js';
 import * as X from './silnik.js';
 import * as W from './swiat.js';
 import {worekG} from './izby.js';
@@ -150,7 +151,7 @@ function mechanizm(M){const A=ruch={},A0=2.55,JK=0xffe6bc,SK=0xfff4dc;
   const c=(es,pl,x,y,z,q,wn='molino2')=>{const p=V(x,y,z).applyMatrix4(M);cele.push({es,pl,p,q:p,r:q,wn});return p};c('la muela','kamień młyński',.45,H2+.80,.62,.26);c('el eje','wał, oś',0,HUB,-.9,.3);c('la rueda dentada','koło zębate',.75,HUB-.75,.40,.4);c('el diente','ząb (koła)',-.32,HUB-1.03,.28,.12);c('el engranaje','przekładnia, tryby',0,HUB-1.08,.30,.22);CZ.lp=c('el freno','hamulec',1.55,H2+1.25,.46,.18);CZ.tol=V(-.30,H2+1.9,-.30).applyMatrix4(M);CZ.sac=V(.90,.75,.90).applyMatrix4(M);
   mu(0,0,.98,1);mu(1.273,-PI/4,.36);c('la harina','mąka',sin(1.8)*.86,H2+.50,cos(1.8)*.86,.13)}
 /* ---------- stan i ruch ---------- */
-export function stworzMlyn(G){const {ja,DZ,poznaj,zrob,rzuca,doSiebie}=G,S=()=>G.S(),st=()=>S().mol||{};let v=.42,kat=0,szum=0,ladD=0,byl=null,t0=0,hp=0,wys=0,pierw=0;
+export function stworzMlyn(G){const {ja,DZ,poznaj,zrob,rzuca,doSiebie}=G,S=()=>G.S(),st=()=>S().mol||{};let v=.42,kat=0;const turkot=petla('mlyn'),wiatrak=petla('mlyn',{lp:420});let ladD=0,byl=null,t0=0,hp=0,wys=0,pierw=0;
   const wn=()=>{const p=G.wewn();return p==='molino'||p==='molino2'?p:null},praca=()=>!st().fr;
   /* godzina na jedno ziarno; liczy tylko gospodarz */
   function regula(kto,d){const s=S().mol??={};if('d'in d){s.d=d.d?1:0;return true}if('f'in d){s.fr=d.f?1:0;return true}if(d.g>0){(s.g??={})[kto]=min(40,(s.g?.[kto]||0)+min(20,d.g|0));return true}if(d.h&&(s.m?.[kto]||0)>0){const n=s.m[kto];delete s.m[kto];G.dar(kto,{harina:n});return true}return false}
@@ -166,8 +167,8 @@ export function stworzMlyn(G){const {ja,DZ,poznaj,zrob,rzuca,doSiebie}=G,S=()=>G
       // drzwi: gdy ktoś z mieszkańców wchodzi albo wychodzi, uchylają się same
       const npc=CZ.ktos?.(),cel=s.d||npc?1:0;if(cel!==CZ.cel){if(CZ.cel!==undefined&&o<11)DZ.drzwi(cel,max(.15,1-o/12));CZ.cel=cel}CZ.kat=CZ.kat===undefined?cel:CZ.kat+Math.sign(cel-CZ.kat)*min(abs(cel-CZ.kat),dt*2.1);CZ.skrz.rotation.y=CZ.k0+1.62*(1-(1-CZ.kat)**2);CZ.zam.r=CZ.kat>.55?-9:.10;CZ.zam.poz=CZ.kat>.55?9:0;
       const wid=!!w0||CZ.kat>.01&&o<30;CZ.gr.visible=CZ.mech.visible=wid;CZ.pali=ciemno&&!!CZ.wSrodku?.();CZ.szyby.visible=CZ.pali&&!w0;mat.szyba_molino.emissiveIntensity=CZ.pali?.9:0;mat.lampa_molino.emissiveIntensity=CZ.pali?6:.05;
+      /* turkot drewnianych kół i kamienia: w środku pełny, na dworze przytłumiony; im szybciej kręcą się śmigła, tym szybciej stukają zęby */const gl_=v>.03&&!G.cicho()&&!document.hidden&&!ja.jask;turkot.ust(gl_&&w0?(w0==='molino2'?.34:.16)*min(1,.35+v):0,.4,{v:.55+.6*min(1.4,v)});wiatrak.ust(gl_&&!w0&&o<22?.10*(1-o/22)*min(1,.35+v):0,.5,{v:.55+.6*min(1.4,v)});
       if(!wid)return;const A=ruch,L=G.nr(),suma=q=>Object.values(q||{}).reduce((a,b)=>a+b,0),g=suma(s.g),m=suma(s.m);A.wal.rotation.z=kat;A.wrz.rotation.y=A.kam.rotation.y=-kat*4;hp=mix(hp,s.fr?1:0,1-Math.exp(-dt*5));A.ham.position.y=-.075*hp;A.lina.position.y=-.16*hp;
       // Benito miele też swoje ziarno, więc rynna nie jest pusta, dopóki kamień się kręci
       const miele=v>.12&&(CZ.wSrodku?.()||g>0);A.ryn.rotation.y=v>.03?.045*sin(kat*12):0;/* worek Benita rośnie przez cały dzień roboczy; opróżnia go, gdy nikt nie patrzy */const h=S().h,cw=min(1,.10+m*.04+.50*kl((h-7)/12,0,1));if(cw>wys||w0!=='molino')wys=cw>wys?min(cw,wys+dt*.02+(pierw?0:9)):cw;pierw=1;const wm=H1+.14+wys*.80;A.maka.position.y=wm;A.har.tyk(dt,{miele,v,zg:ZG-kat*4,wys:wm,gora:w0==='molino2',dol:w0!=='molino2'});A.ziarno.visible=g>0||miele;A.ziarno.position.y=-.22+min(.20,g*.012+(miele?.05:0));A.ziarno.scale.setScalar(min(1,.55+g*.03+(miele?.12:0)));
-      // turkot: słychać go tylko w środku, im szybciej, tym gęściej
-      if(w0&&v>.03&&!G.cicho()&&(szum-=dt*v*2.4)<=0){szum=.42;DZ.mlyn(w0==='molino2'?1:.45,v)}}}}
+      }}}

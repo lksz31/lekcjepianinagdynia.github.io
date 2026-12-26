@@ -3,6 +3,7 @@
    Inés do dźwigu po paczki; każde w swoje dni. Rzeczy przekłada się po jednej, w łapach.
    Wszystko liczy się z S.dz i S.h, bez nowych pól we wspólnym stanie; ruch każde urządzenie liczy samo.
    Gdzie stoją: dom i cel w WOZKI – (x, z) to miejsce wózka, k dokąd jest zwrócony; stos leży po prawej stronie, tam, gdzie staje się przy przekładaniu. */
+import {graj} from './nagrania.js';
 import * as X from './silnik.js';
 import * as W from './swiat.js';
 import {LEZA} from './chodzenie.js';
@@ -40,7 +41,7 @@ const RZ={lena:{h:.12,d:.15,es:'la leña',pl:'drewno na opał',g(r){const L=[];f
   paczka:{h:.14,d:.165,es:'el paquete',pl:'paczka',g(r){const a=.28+r()*.05,b=.19+r()*.09,c=.24+r()*.05,k=new THREE.Color(0xc89a62).multiplyScalar(.9+r()*.2);daj('gladki',klocek(a,b,c,.96),0,b/2,0,0,0,0,k);daj('lina',klocek(a+.012,.012,.012),0,b+.002,0,0,0,0,0xe8dcc0);daj('lina',klocek(.012,.012,c+.012),0,b+.002,0,0,0,0,0xe8dcc0);for(const q of [-1,1]){daj('lina',klocek(.012,b,.012),q*(a/2+.002),b/2,0,0,0,0,0xe8dcc0);daj('lina',klocek(.012,b,.012),0,b/2,q*(c/2+.002),0,0,0,0xe8dcc0)}daj('lina',new THREE.TorusGeometry(.026,.007,6,12),.025,b+.012,0,0,PI/2,0,0xe8dcc0)}}};
 const NAW=[[.13,.22],[-.13,.21],[.13,-.21],[-.13,-.22]],NAZ=[[.15,.24],[.13,-.20],[-.17,.22],[-.16,-.21]];/* miejsca na wózku i w stosie */
 
-export function stworzCarretillas({ja,npc,S,czasGry,zajety,szur,DZ,mow}){
+export function stworzCarretillas({ja,npc,S,czasGry,zajety,DZ,mow}){
   const st={},_i=new THREE.Matrix4(),_v=V(),_q=V();let T=0,cz=0,dzien=null;const odl=o=>hypot(o.x-ja.x,o.z-ja.z);
   const r=rng(4417);
   function buduj(id){const D=WOZKI[id],o=st[id]={id,D,et:0,ma:0,x:D.dom.x,z:D.dom.z,k:D.dom.k,y:0,pod:0,ob:0,jz:0,n:0,wz:0,dm:0,t:0,rz:[],kola:[],szum:0,fz:0};
@@ -71,7 +72,7 @@ export function stworzCarretillas({ja,npc,S,czasGry,zajety,szur,DZ,mow}){
         o.jz+=(ch-o.jz)*(1-Math.exp(-dt*(ch?6:8)));
         const c=raczka(o.et===1?D.cel:D.dom);if(!q.tr&&hypot(q.x-c.x,q.z-c.z)<.55&&abs(kat(q.k,c.k))<.12&&abs(kat(o.k,c.k))<.14){o.ma=0;o.jz=0;o.et=o.et===1?2:4;o.t=0;o.n=0;q.mysl=.3}}
       else o.jz=0;
-      if((o.et===2||o.et===4)&&q.zaj===PRACA[id][o.et===2?0:1]&&!(q.przerwa>0)){const p=o.t;o.t+=dt;if(p<2.75&&o.t>=2.75&&odl(q)<13)szur(o.D.co==='mleko'?900:260,.12,.14*(1-odl(q)/13),o.D.co==='mleko'?5:1);if(o.t>=TAKT-.4){o.t=0;o.n++;if(o.et===2)o.wz++;else{o.wz--;o.dm++}if(o.n>=ILE){o.et=o.et===2?3:5;o.n=0;q.zaj=null;q.mysl=.2}}}
+      if((o.et===2||o.et===4)&&q.zaj===PRACA[id][o.et===2?0:1]&&!(q.przerwa>0)){const p=o.t;o.t+=dt;if(p<2.75&&o.t>=2.75&&odl(q)<13)graj(o.D.co==='mleko'?'naczynie':'stuk',.12*(1-odl(q)/13),{v:o.D.co==='mleko'?.55:.9});if(o.t>=TAKT-.4){o.t=0;o.n++;if(o.et===2)o.wz++;else{o.wz--;o.dm++}if(o.n>=ILE){o.et=o.et===2?3:5;o.n=0;q.zaj=null;q.mysl=.2}}}
       rysuj(o,q)}
     if((cz+=dt)>.3){cz=0;for(const id in st)for(const [p,f] of st[id].cele){const a=st[id].g.visible&&f();a?p.set(...a):p.set(0,-999,0)}}}
   function rysuj(o,q){const wid=odl(o)<95&&!ja.jask;o.g.visible=wid;const s=sin(o.k),c=cos(o.k),a=W.grunt(o.x+s*.3,o.z+c*.3,o.y+.4),b=W.grunt(o.x-s*.3,o.z-c*.3,o.y+.4);o.y=(a+b)/2;o.pod=atan2(b-a,.6);o.g.position.set(o.x,o.y,o.z);o.g.rotation.set(o.pod,o.k,o.wych||0);if(wid)o.g.updateMatrix();

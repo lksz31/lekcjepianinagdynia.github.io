@@ -6,7 +6,7 @@ import {GODZ} from './czas.js';
 import {ziemia} from './swiat.js';
 import {PX,PY} from './obejscia.js';
 import {KRAS,jezD} from './kras.js';
-import {mewaDo} from './przystan.js';
+import {graj,petla,mewaDo} from './nagrania.js';
 const {sin,cos,PI,hypot,min,max,abs,atan2,floor,sqrt}=Math,pow=(a,b)=>Math.pow(max(0,a),b),R=Math.random,K=h=>new THREE.Color(h);
 const kat=a=>atan2(sin(a),cos(a)),lag=(t,dt)=>1-Math.exp(-dt*t);
 /* ---------- budowanie siatki: położenie, barwa i znacznik (skrzydło, noga, szyja) ---------- */
@@ -167,15 +167,14 @@ export function stworzPtaki({ja,npc,ludzie,kam}){
       const s=q.s,skok=q.st?abs(sin(q.ph)):0,yp=ziemia(q.x+sin(q.k)*.3*s,q.z+cos(q.k)*.3*s),yt=ziemia(q.x-sin(q.k)*.3*s,q.z-cos(q.k)*.3*s);q.cy=(yp+yt)/2;q.yg=q.yg===undefined?q.cy:kl(q.cy,q.yg-7*dt,q.yg+5*dt);q.y=q.yg+skok*.42*s;q.cy=q.y+(q.cy-q.yg);q.nach=mix(q.nach??0,-atan2(yp-yt,.6*s)*.75,lag(8,dt));q.g.position.set(q.x,q.y-.02,q.z);q.g.rotation.set(q.nach,q.k,0,'YXZ');const je=!q.st&&h1(floor(T/8)+q.i*5)>.45;q.sk1=mix(q.sk1||0,q.st?-.1:je?1.55:0,lag(2,dt));q.sz.rotation.x=q.sk1+(je?.06*sin(T*3+q.i):0);q.sz.rotation.y=je||q.st?0:.7*sin(T*.4+q.i*2);q.nogi.forEach((n,i)=>{n.rotation.x=q.st?(i<2?1:-1)*(.65*cos(q.ph)):mix(n.rotation.x,0,lag(8,dt))})}}
 
   /* ---------- głosy: tylko to, co jest blisko osoby grającej ---------- */
-  let nast=3,cw=2,jas=4,cyk=null,klS=0;
-  const ton=(c,f,t,d,g,cel,typ='sine',f2)=>{const o=c.createOscillator(),v=c.createGain();o.type=typ;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(g,t+d*.25);v.gain.exponentialRampToValueAtTime(.0002,t+d);o.connect(v).connect(cel);o.start(t);o.stop(t+d+.02)};
-  function glosy(dt,T,h,cicho){const c=window.Glosnia?.ctx?.();if(!c||c.state!=='running')return;const t=c.currentTime,k=kam.position,od=q=>hypot(q.x-k.x,q.y-k.y,q.z-k.z),blisko=(l,m)=>{let b=m;for(const q of l)b=min(b,od(q));return b};
-    if(!cyk){const n=c.sampleRate*2,b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(R()*2-1)*(.35+.65*pow(.5+.5*sin(i/c.sampleRate*6.283*46),3));const s=c.createBufferSource(),f=c.createBiquadFilter(),v=c.createGain();s.buffer=b;s.loop=true;f.type='bandpass';f.frequency.value=5200;f.Q.value=4;v.gain.value=0;s.connect(f).connect(v).connect(c.destination);s.start();cyk=v}
-    /* cykady grają w upał, falami */const upal=cicho?0:gl(11.5,13.5,h)*gl(19.2,17.6,h)*gl(-8,0,k.y)*gl(-48,-26,k.z);cyk.gain.setTargetAtTime(upal*.010*(.45+.55*gl(-.4,.5,sin(T*.21)+.4*sin(T*.083))),t,.9);if(cicho)return;
-    if((nast-=dt)<0){const b=blisko(MEWY.filter(q=>!q.nowa),95);nast=3.5+R()*7;if(b<95&&h>5.8&&h<20.8)mewaDo(c,c.destination,t+.05,{dal:kl(b/95,.05,1),g:.05*(1-b/95)*(1-b/95)+.004})}
-    if((cw-=dt)<0){cw=.5+R()*1.7;const b=blisko(NAZIEMNE.filter(q=>q.rodz==='gorrion'&&q.st!=='drzewo'),20);if(b<20){const g=.020*pow(1-b/20,1.6),f=3300+R()*900,n=1+floor(R()*3);for(let i=0;i<n;i++)ton(c,f*(1+.05*R()),t+.02+i*.13,.075,g,c.destination,'triangle',f*.72)}}
-    if((jas-=dt)<0){jas=2+R()*4;const b=blisko(JASK.filter(q=>!q.nowa),24);if(b<24&&h>6&&h<20.6){const g=.012*pow(1-b/24,1.4);for(let i=0;i<7+R()*7;i++)ton(c,3800+R()*2600,t+.02+i*.052,.045,g*(.5+R()*.5),c.destination,'sine',3400+R()*2800)}}
-    /* bocian klekocze: suche uderzenia dzioba, coraz szybsze */if(klek>0){klS-=dt;if(klS<0){klS=.24;const b=od(B1),g=.075*pow(max(0,1-b/70),1.5);if(g>.0005)for(let i=0;i<4;i++){const q=t+.01+i*.06+R()*.008;ton(c,980+R()*260,q,.022,g,c.destination,'square',620);ton(c,2300,q,.012,g*.4,c.destination,'triangle',1500)}}}}
+  let nast=3,cw=2,jas=4,klS=0,koz=20;const cyk=petla('cykady'),str=q=>{const e=kam.matrixWorld.elements,dx=q.x-kam.position.x,dz=q.z-kam.position.z;return(dx*e[0]+dz*e[2])/max(3,hypot(dx,dz))*.8};
+  function glosy(dt,T,h,cicho){const k=kam.position,od=q=>hypot(q.x-k.x,q.y-k.y,q.z-k.z),blisko=(l,m)=>{let b=m,q0=null;for(const q of l){const d=od(q);if(d<b){b=d;q0=q}}return[b,q0]};
+    /* cykady grają w upał, falami */const upal=cicho?0:gl(11.5,13.5,h)*gl(19.2,17.6,h)*gl(-8,0,k.y)*gl(-48,-26,k.z);cyk.ust(upal*.06*(.35+.65*gl(-.4,.5,sin(T*.21)+.4*sin(T*.083))),.9);if(cicho)return;const c=window.Glosnia?.ctx?.();if(!c||c.state!=='running')return;
+    if((nast-=dt)<0){const [b]=blisko(MEWY.filter(q=>!q.nowa),95);nast=5+R()*9;if(b<95&&h>5.8&&h<20.8)mewaDo(c,c.destination,c.currentTime+.05,{dal:kl(b/95,.05,1),g:.11*(1-b/95)*(1-b/95)+.008})}
+    if((cw-=dt)<0){cw=.8+R()*2.2;const [b,q]=blisko(NAZIEMNE.filter(q=>q.rodz==='gorrion'&&q.st!=='drzewo'),20);if(q)graj('wrobel',.07*pow(1-b/20,1.6),{pan:str(q)})}
+    if((jas-=dt)<0){jas=3+R()*5;const [b,q]=blisko(JASK.filter(q=>!q.nowa),26);if(q&&h>6&&h<20.6)graj('jaskolka',.06*pow(1-b/26,1.4),{pan:str(q)})}
+    if((koz-=dt)<0){koz=18+R()*40;const [b,q]=blisko(KOZ,80);if(q&&h>6&&h<20.6)graj('koza',.09*pow(1-b/80,1.5),{pan:str(q),lp:9000-b*80,v:.9})}
+    /* bocian klekocze: suche uderzenia dzioba, coraz szybsze */if(klek>0){klS-=dt;if(klS<0)klS=graj('bocian',.14*pow(max(0,1-od(B1)/75),1.4),{pan:str(B1),dl:min(5.6,max(1,klek))})||1}else klS=0}
 
   let ostT=0;
   oczy=kam.position;
