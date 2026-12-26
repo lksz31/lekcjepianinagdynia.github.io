@@ -8,18 +8,17 @@ const {sin,cos,PI,hypot,min,max,abs,atan2,floor}=Math;
 let WZORY=null,klatka=1;const LISTA=[],PULA={},OSOBY=new Map();
 export const wzory=o=>{WZORY=o};
 /* kto jak się rusza: v – tempo (m/s), r – jak daleko odchodzi, s – sposób, plochy – ucieka, gdy ktoś się nachyli */
-const RUCH={escarabajo:{v:.050,r:.42,s:'idzie',plochy:1},mariquita:{v:.022,r:.20,s:'idzie'},hormiga:{v:.035,r:0,s:'sznur'},lombriz:{v:.006,r:.05,s:'pelza'},gusano:{v:.005,r:.04,s:'pelza'},oruga:{v:.012,r:.18,s:'pelza'},caracol:{v:.004,r:.10,s:'sunie'},babosa:{v:.004,r:.10,s:'sunie'},
+const RUCH={escarabajo:{v:.050,r:.42,s:'idzie',plochy:1},mariquita:{v:.022,r:.20,s:'idzie'},lombriz:{v:.006,r:.05,s:'pelza'},gusano:{v:.005,r:.04,s:'pelza'},oruga:{v:.012,r:.18,s:'pelza'},caracol:{v:.004,r:.10,s:'sunie'},babosa:{v:.004,r:.10,s:'sunie'},
   arana:{v:.09,r:.28,s:'idzie',plochy:1},ciempies:{v:.09,r:.42,s:'idzie',plochy:1},saltamontes:{v:0,r:0,s:'skacze'},grillo:{v:0,r:0,s:'skacze'},mosca:{v:.06,r:.09,s:'idzie'},avispa:{v:.03,r:.08,s:'idzie'},mariposa:{v:0,r:0,s:'macha'},libelula:{v:0,r:0,s:'wisi'},rana:{v:0,r:0,s:'oddycha'},lagartija:{v:0,r:0,s:'oddycha'},raton:{v:0,r:0,s:'oddycha'},
   grilloCueva:{v:0,r:0,s:'oddycha'},escarabajoCiego:{v:.02,r:.20,s:'idzie'},opilion:{v:.02,r:.14,s:'idzie'},pseudoescorpion:{v:.008,r:.06,s:'idzie'},ciempiesBlanco:{v:.03,r:.16,s:'idzie'},cangrejo:{v:.12,r:.40,s:'bokiem',plochy:1}};
 export const rusza=n=>n in RUCH;
 /* nogi: [gdzie wychodzą z tułowia, długość, odstęp]. Wymach zależy od przebytej drogi: stopa na ziemi stoi w miejscu, a gdy owad przystanie, nogi też stoją.
-   Sąsiednie nogi i obie strony idą na przemian, jak u prawdziwych owadów. Mrówki idą rzędem po wspólnej, wijącej się ścieżce. */
-const NOGI={escarabajo:[.026,.050,.028],mariquita:[.016,.022,.013],oruga:[.010,.018,.036],arana:[.012,.062,.022],mosca:[.006,.018,.007],avispa:[.007,.026,.008],ciempies:[.018,.022,.050],escarabajoCiego:[.016,.062,.018],opilion:[.020,.150,.060],pseudoescorpion:[.012,.040,.012],ciempiesBlanco:[.020,.036,.050],cangrejo:[.056,.055,.020],hormiga:[.0045,.018,.006]};
-export function ozywNogi(m,n,N=NOGI[n]){if(!N)return m;const k=m.clone(),byl=m.onBeforeCompile,[x,l,o]=N.map(q=>+q),A=l*(n==='hormiga'?.30:.24),f=q=>q.toFixed(5),bok=n==='cangrejo';
+   Sąsiednie nogi i obie strony idą na przemian, jak u prawdziwych owadów. */
+const NOGI={escarabajo:[.026,.050,.028],mariquita:[.016,.022,.013],oruga:[.010,.018,.036],arana:[.012,.062,.022],mosca:[.006,.018,.007],avispa:[.007,.026,.008],ciempies:[.018,.022,.050],escarabajoCiego:[.016,.062,.018],opilion:[.020,.150,.060],pseudoescorpion:[.012,.040,.012],ciempiesBlanco:[.020,.036,.050],cangrejo:[.056,.055,.020]};
+export function ozywNogi(m,n,N=NOGI[n]){if(!N)return m;const k=m.clone(),byl=m.onBeforeCompile,[x,l,o]=N.map(q=>+q),A=l*.24,f=q=>q.toFixed(5),bok=n==='cangrejo';
   k.onBeforeCompile=(s,r)=>{s.vertexShader='attribute float aDr;\n'+s.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
     {float b=smoothstep(${f(x)},${f(x+l*.55)},abs(position.x)),f=aDr/${f(A)}+position.z*${f(PI/o)}+step(0.,position.x)*3.14159;
      ${bok?`transformed.x+=sin(f)*${f(A)}*b*step(position.y,.045);`:`transformed.z+=sin(f)*${f(A)}*b;`}transformed.y+=max(0.,cos(f))*${f(A*.55)}*b;
-     ${n==='hormiga'?`float zz=mod(position.z+aDr+.42,.84)-.42,kr=1.-smoothstep(.34,.42,abs(zz));transformed.z+=zz-position.z;transformed.x+=.05*sin(zz*7.)+.02*sin(zz*17.);transformed.y=mix(-.03,transformed.y,kr);`:''}
      ${n==='oruga'?'transformed.y+=.012*max(0.,sin((position.z-aDr*2.)*52.))-.004;':''}}`);byl?.call(k,s,r)};
   k.customProgramCacheKey=()=>'nogi-'+n+(byl||'');return k}
 /* zapisuje stworzenie w bieżącym układzie; c – jego wpis ze słowem (kropka idzie razem z nim) */
@@ -27,15 +26,15 @@ export function mieszka(n,m,c,lezy){const M=tu().clone().multiply(m),p=new THREE
 const ILE=dotyk?18:32,NAGAT=dotyk?5:7,ZASIEG=dotyk?10:15;
 function pula(n){if(PULA[n])return PULA[n];const g=grupa(WZORY[n][3]),l=[];const aD=new THREE.InstancedBufferAttribute(new Float32Array(NAGAT),1);aD.setUsage(THREE.DynamicDrawUsage);for(const m of g.children){m.geometry.setAttribute('aDr',aD);const i=new THREE.InstancedMesh(m.geometry,ozywNogi(m.material,n),NAGAT);i.frustumCulled=false;i.castShadow=false;i.receiveShadow=true;i.count=0;i.visible=false;scena.add(i);l.push(i)}return PULA[n]={l,ile:0,aD}}
 const h3=(a,b,c)=>{const s=sin(a*127.1+b*311.7+c*74.7)*43758.5453;return s-floor(s)};
-/* kto może wyjść w tym miejscu: rodzaj podłoża i pora dnia */
+/* kto może wyjść w tym miejscu: rodzaj podłoża i pora dnia (mrówek tu nie ma: chodzą tylko przy mrowiskach, insectos.js) */
 const GAT={
-  trawa:['hormiga','mariquita','saltamontes','oruga','caracol','arana','grillo','mariposa','escarabajo','babosa'],trawaNoc:['grillo','babosa','caracol','arana','escarabajo','grillo','lombriz'],
-  ziemia:['hormiga','escarabajo','lombriz','gusano','hormiga','ciempies','arana','escarabajo'],ziemiaNoc:['lombriz','ciempies','babosa','escarabajo','grillo','lombriz'],
-  bloto:['lombriz','gusano','babosa','lombriz','escarabajo','mosca','lombriz'],bruk:['hormiga','hormiga','mosca','arana'],piasek:['cangrejo','mosca','hormiga','cangrejo']};
+  trawa:['mariquita','saltamontes','oruga','caracol','arana','grillo','mariposa','escarabajo','babosa'],trawaNoc:['grillo','babosa','caracol','arana','escarabajo','grillo','lombriz'],
+  ziemia:['escarabajo','lombriz','gusano','ciempies','arana','escarabajo'],ziemiaNoc:['lombriz','ciempies','babosa','escarabajo','grillo','lombriz'],
+  bloto:['lombriz','gusano','babosa','lombriz','escarabajo','mosca','lombriz'],bruk:['mosca','arana'],piasek:['cangrejo','mosca','cangrejo']};
 let BL=[];
 export const blotka=l=>{BL=l};
 function podloze(x,z,noc){const m=mokroD(x,z);if(m<.15)return null;if(m<.8)return{g:GAT.bloto,s:.55};for(const [a,b,r,na] of BL)if(hypot(x-a,z-b)<r*.9)return{g:GAT.bloto,s:.85,na};
-  const y=ziemia(x,z);if(hypot(x,z)<PLAC)return{g:GAT.bruk,s:.07};if(y<MORZE+.25)return null;if(y<MORZE+2.2&&z<-50)return{g:GAT.piasek,s:.12};
+  const y=ziemia(x,z);if(hypot(x,z)<PLAC)return{g:GAT.bruk,s:.035};if(y<MORZE+.25)return null;if(y<MORZE+2.2&&z<-50)return{g:GAT.piasek,s:.12};
   const t=trawaTu(x,z);if(t>.4)return{g:noc?GAT.trawaNoc:GAT.trawa,s:.30};return{g:noc?GAT.ziemiaNoc:GAT.ziemia,s:.22}}
 const KR=1.15;
 const woda=(x,z,y)=>y<MORZE+.1||z>-66&&abs(x-srodekRzeki(z))<10&&y<lustroRzeki(z)+.1||x>10&&x<92&&z>45&&z<92&&(jezD(x,z)<.2||bagD(x,z)<.1);
@@ -59,7 +58,6 @@ export function stworzRobaczki({ja,wewn=()=>null,zlapany=()=>false}){
   function krok(q,t,dt){const R=RUCH[q.n];if(!R)return null;const f=q.f;switch(R.s){
     case'idzie':case'bokiem':return marsz(q,R,t,dt);
     case'pelza':case'sunie':{const r=marsz(q,R,t,dt);r[4]=1+(R.s==='pelza'?.13:.05)*sin(q.dr*(R.s==='pelza'?170:220)+t*.6);return r}
-    case'sznur':q.dr=(t*R.v+f)%.84;return[0,0,q.c?0:q.k0,0,1,0];
     case'skacze':{q.hx??=0;q.hz??=0;q.hk??=q.k0??0;if(!q.sk&&q.d<.95&&!q.c&&t>(q.odp||0)){const k=atan2(q.x+q.hx-ja.x,q.z+q.hz-ja.z)+sin(f*9+t)*.7;q.sk={t0:t,x:q.hx,z:q.hz,k,d:.7+.5*abs(sin(t*3+f))};q.hk=k}if(q.sk){const u=(t-q.sk.t0)/.42;if(u>=1){q.hx=q.sk.x+sin(q.sk.k)*q.sk.d;q.hz=q.sk.z+cos(q.sk.k)*q.sk.d;q.sk=null;q.odp=t+.8}else return[q.sk.x+sin(q.sk.k)*q.sk.d*u,q.sk.z+cos(q.sk.k)*q.sk.d*u,q.hk,.34*4*u*(1-u),1,0]}return[q.hx,q.hz,q.hk,0,1+.02*sin(t*5+f),0]}
     /* motyl co jakiś czas podrywa się, robi pętlę i siada w tym samym miejscu */
     case'macha':{q.lo??=t+2+f;const u=(t-q.lo)/5;if(u>1)q.lo=t+7+Math.random()*12;if(u>0&&u<1){const w=sin(PI*u),a=u*2*PI;return[sin(a)*.42*w,(1-cos(a))*.30*w,(q.k0??0)+a,.34*w+sin(t*9)*.03*w,1,abs(sin(t*17))*.85]}return[0,0,q.k0??0,0,1,abs(sin(t*1.3+f))*.55]}

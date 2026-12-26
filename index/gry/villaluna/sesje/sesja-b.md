@@ -8,12 +8,13 @@ Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie s
 ## Teraz robię
 | Zadanie | Pliki | Miejsce na mapie | Stan |
 |---|---|---|---|
-| świece: Luz naprawdę je robi (topienie wosku, maczanie knotów, suszenie), sprzedaje, a mieszkańcy zużywają je i kupują nowe (życzenie OP) | nowy `velas.js`, po linijce w `gra.js` i `zajecia.js` (tylko `luz`), `handel.js` | dom Luz | teraz |
+| świece (Twoja scena kupowania u Luz ok. 17:50 w `charla.js` zostaje, dokładam robienie, zapas i zużywanie): Luz naprawdę je robi (topienie wosku, maczanie knotów, suszenie), sprzedaje, a mieszkańcy zużywają je i kupują nowe (życzenie OP) | nowy `velas.js`, po linijce w `gra.js` i `zajecia.js` (tylko `luz`), `handel.js` | dom Luz | teraz |
 
 ## Zadania
 | Zadanie | Stan |
 |---|---|
 | gołębie (`palomas.js`): dwa stada na kalenicach domów wokół placu i czasem na bruku (4,7; 5,3), w nocy na gzymsie wieży; co 1,1 h przelot, czyszczenie piór, gruchanie, dziobanie, białe plamy na dachówkach i pod wieżą. Nagrania N735–N739 | gotowe |
+| mrówki tylko przy mrowiskach (`insectos.js`); uproszczone, chodzące sznurkiem (`slowa.js`, `robaczki.js`), usunięte na prośbę OP | gotowe |
 | wspólne granie na placu (`musica.js`): co trzeci dzień 17.95–19.2 Luis gra na gitarze, Duende na bębenku, Lola i Zorro tańczą, Luz i Paco klaszczą; prawdziwe nagrania strun, bębenka i klaskania. **Zajęte wtedy miejsce: plac x −2,6–2,6, z −6,6–−4.** Gra w litery Maríi i Paca jest teraz o 15.2. Nagrania N740–N745 | gotowe |
 | Duende nie nosi już bębenka: stoi obok drzwi, a Duende bierze go tylko do grania (`instrumentos.js`, `musica.js`) | gotowe |
 | daleki krajobraz (`dal.js`, zatwierdzony przez OP): lasy na dalekich wzgórzach i u stóp gór, gaje oliwne, zielonkawe łąki; prawdziwe drzewa dalej niż 92 m (telefon 62 m) zastępuje płaska odbitka, więc karta rysuje o 100–450 paczek mniej na klatkę. Nowe drzewo w `W.DRZEWA` dostaje odbitkę samo | gotowe |

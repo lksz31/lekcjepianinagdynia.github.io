@@ -1,6 +1,7 @@
 /* Świece Luz (W TOKU, jeszcze niepodpięte w gra.js). Knoty wiszą na kiju na stojaku obok kotła; Luz bierze kij oburącz, zanurza knoty w wosku,
    podnosi, czeka, aż skapie, i odwiesza. Z każdym zanurzeniem świece są grubsze, wieczorem schną, a rano trafiają na stół do sprzedaży.
    Grubość wynika z godziny, więc każda osoba widzi to samo.
+   Zakupy świec u Luz ok. 17:50 są już w grze (sesja A: charla.js, handel.js, gdy dz%3!==2) i mają zostać.
    ZOSTAŁO: zdjąć siedem stałych świec ze stojaka w obejscia.js (luz_), dopisać zajęcie „luz3” do ZAJECIA.luz i miejsce tutaj('luz3',.45,0,…),
    zapas S.velas (robi gospodarz: +6 rano, dom zużywa jedną na wieczór), zakupy sąsiadów u Luz ('luz+paco', 'luz+ines', 'luz+rosa', 'luz+pedro'
    w handel-dane.js i charla.js), RZECZY.vela i sprzedaż dla gracza (handel.js: START.luz, MOWI.luz), nagrania od N746, tematy, pochodzenie słów. */

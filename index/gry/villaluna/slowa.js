@@ -62,7 +62,6 @@ export const STWOR={
  lombriz:['la lombriz','dżdżownica',.10,()=>wezyk(0xb9685c,.011,16,8,.22,0xd08a78)],
  gusano:['el gusano','robak',.07,()=>wezyk(0xe6d3a6,.012,9,4,.10,0xc9b080)],
  oruga:['la oruga','gąsienica',.08,()=>{for(let i=0;i<8;i++)kk(.016,1,1,1,Math.sin(i*.8)*.012,.017+Math.max(0,Math.sin(i*1.05))*.014,-.055+i*.017,i%2?0x7ab33a:0x5c9428);kk(.017,1,1,1,Math.sin(6.4)*.012,.022,.088,0xc8602a);czulki(.095,.030,0x2b2018,.018);nog(6,.010,-.04,.018,.018,0x3a2a18)}],
- hormiga:['la hormiga','mrówka',.06,()=>{for(let i=0;i<7;i++)w(macierz(0,0,-.36+i*.12),()=>{kk(.0085,1,.9,1.4,0,.013,-.018,0x2a1712);kk(.006,1,.9,1.2,0,.013,0,0x2a1712);kk(.0075,1,.9,1,0,.014,.014,0x2a1712);nog(3,.004,-.006,.006,.018,0x2a1712)})}],
  caracol:['el caracol','ślimak',.08,()=>{kk(.020,.8,.55,3,0,.012,.01,0xb9a184);const t=new THREE.TorusGeometry(.020,.015,8,18);daj('kolor',t,0,.045,-.012,Math.PI/2,0,0,0x9c6a3a);kk(.030,.55,1,1,0,.045,-.012,0xc08a50);for(const q of [-1,1]){daj('kolor',walec(.002,.0026,.03,5),q*.008,.034,.062,0,.3,q*.2,0xb9a184);kk(.0035,1,1,1,q*.011,.050,.066,0x2b2018)}}],
  babosa:['la babosa','ślimak bez skorupy',.07,()=>{kk(.017,1,.75,3.2,0,.013,0,0x7a5a3c);for(const q of [-1,1])daj('kolor',walec(.0018,.0024,.024,5),q*.007,.030,.046,0,.3,q*.2,0x7a5a3c)}],
  arana:['la araña','pająk',.06,()=>{kk(.020,1,.85,1.2,0,.026,-.018,0x2b2220);kk(.012,1,.8,1,0,.022,.012,0x3a2c28);nog(4,.010,-.014,.011,.062,0x2b2220,1.25)}],
@@ -109,16 +108,16 @@ export function stworzenia(){
   const r=rng(4142);
   // błotka przy studni, bramie pola, na polnych drogach i nad rzeką
   for(const [x,z,R] of [[-12.4,64.4,.95],[-30.2,58.2,1],[-6.6,33.5,.8],[-38,33.5,.85],[7.6,33,.8],[-67.5,77.5,.95]]){for(let i=0;i<36;i++)r();BLOTA.push([x,z,R,bloto(x,z,R,BLOTA.length).na])}blotka(BLOTA);
-  // rynek: mrówki pod ławką, jaszczurka na murku, żaba na fontannie, pająk na targu, mysz za beczką
-  postaw('hormiga',5.6,.045,5.6,.8);postaw('hormiga',-6.2,.045,-4.6,2.2);postaw('lagartija',-3.95,.985,-19.4,.3);postaw('lagartija',3.95,.985,-26.3,2.8);postaw('rana',1.42,.725,1.52,.9,.95);postaw('raton',-8.2,ziemia(-8.2,12.4)+.02,12.4,2.4);postaw('raton',13.8,ziemia(13.8,7.9)+.02,7.9,4);
+  // mrówki żyją tylko przy mrowiskach (insectos.js); rynek: jaszczurka na murku, żaba na fontannie, pająk na targu, mysz za beczką
+  postaw('lagartija',-3.95,.985,-19.4,.3);postaw('lagartija',3.95,.985,-26.3,2.8);postaw('rana',1.42,.725,1.52,.9,.95);postaw('raton',-8.2,ziemia(-8.2,12.4)+.02,12.4,2.4);postaw('raton',13.8,ziemia(13.8,7.9)+.02,7.9,4);
   postaw('pluma',2.9,.045,8.4,1);postaw('moneda',-1.9,.05,4.4);postaw('boton',5.1,.05,-1.8,1);postaw('mosca',-5.2,.05,7.2,2);postaw('caracol',-3.96,.985,-16.15,.2,1,0);postaw('grillo',9.2,.045,-3.4,2);postaw('mariquita',-3.95,1.0,-24.1,1);
   w(macierz(-6.6,H(-6.6,9.6),9.6,2.5),()=>{postaw('telarana',1.08,2.02,-.62,.2);postaw('arana',1.03,1.98,-.60,.2,.9,1.4);sl([['la verdura','warzywa',-.1,.85,.7,.4],['la raya','pasek',-.4,2.46,.5,.14]])});
   // pajęczyna pod belką i ćma u cioci
   // drzewa w lesie i na łąkach: gniazda, grzyby, żołędzie, szyszki, robaki na korze
-  const przyDrodze=DRZEWA.filter(d=>odDrogi(d.x0,d.z0,1)<13).slice(0,70);przyDrodze.forEach((d,i)=>{const a=r()*6.283,q=.55*d.s+.22,X=d.x+Math.cos(a)*q,Z=d.z+Math.sin(a)*q,n=d.rodz===0?['pina','seta','ramita','hoja'][i%4]:['seta','bellota','hoja','ramita','oruga'][i%5],ob=r()*6;/* grzyby da się zbierać: stawia je setas.js */if(n==='seta')GRZYBY.push([X,Z,ob]);else zie(n,X,Z,ob);const b=r()*6.283,rp=(d.rodz===1?.27:.19)*d.s,m=['escarabajo','oruga','arana','ciempies','hormiga'][i%5],y=.75+r()*.7;postaw(m,d.x+Math.sin(b)*rp,ziemia(d.x,d.z)+y,d.z+Math.cos(b)*rp,b,1,-1.45);
+  const przyDrodze=DRZEWA.filter(d=>odDrogi(d.x0,d.z0,1)<13).slice(0,70);przyDrodze.forEach((d,i)=>{const a=r()*6.283,q=.55*d.s+.22,X=d.x+Math.cos(a)*q,Z=d.z+Math.sin(a)*q,n=d.rodz===0?['pina','seta','ramita','hoja'][i%4]:['seta','bellota','hoja','ramita','oruga'][i%5],ob=r()*6;/* grzyby da się zbierać: stawia je setas.js */if(n==='seta')GRZYBY.push([X,Z,ob]);else zie(n,X,Z,ob);const b=r()*6.283,rp=(d.rodz===1?.27:.19)*d.s,m=['escarabajo','oruga','arana','ciempies','mariquita'][i%5],y=.75+r()*.7;postaw(m,d.x+Math.sin(b)*rp,ziemia(d.x,d.z)+y,d.z+Math.cos(b)*rp,b,1,-1.45);
     if(i%6===0&&d.rodz===1)postaw('nido',d.x+Math.cos(a)*.42*d.s,ziemia(d.x,d.z)+2.25*d.s,d.z+Math.sin(a)*.42*d.s,r()*6)});
   // pobocza dróg
-  const L=['saltamontes','escarabajo','hormiga','mariquita','oruga','caracol','avispa','mariposa','grillo','ciempies','pluma','babosa','mosca','lombriz'];let j=0;for(let i=0;i<900&&j<64;i++){const x=-108+r()*150,z=-28+r()*150,o=odDrogi(x,z,1);if(Math.hypot(x,z)<PLAC+1||o>2.4||o<.8||trawaTu(x,z,1)>.35||Math.abs(ziemiaS(x+1,z)-ziemiaS(x-1,z))>.9)continue;zie(L[j%L.length],x,z,r()*6);j++}
+  const L=['saltamontes','escarabajo','mariquita','oruga','caracol','avispa','mariposa','grillo','ciempies','pluma','babosa','mosca','lombriz'];let j=0;for(let i=0;i<900&&j<64;i++){const x=-108+r()*150,z=-28+r()*150,o=odDrogi(x,z,1);if(Math.hypot(x,z)<PLAC+1||o>2.4||o<.8||trawaTu(x,z,1)>.35||Math.abs(ziemiaS(x+1,z)-ziemiaS(x-1,z))>.9)continue;zie(L[j%L.length],x,z,r()*6);j++}
   // nad wodą
   for(const [n,x,z] of [['cangrejo',62.4,-65.2],['cangrejo',69,-66.6],['estrella',64.6,-66.4],['estrella',60.4,-66.8],['pluma',66.6,-63.8]])zie(n,x,z,r()*6);
   for(let i=0;i<7;i++){const z=-20+i*26,x=srodekKan(z)+(i%2?1:-1)*10.5;if(ziemia(x,z)>lustroRzeki(z)+.15)zie(['rana','libelula','caracol'][i%3],x,z,r()*6,1.1)}
