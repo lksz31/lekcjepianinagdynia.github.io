@@ -216,6 +216,8 @@ export function mebel(n,x,y,z,ry,id){const M=MEBLE[n],n0=cele.length;const g=gru
 
 /* ---------- stół u cioci Rosy: obiad dla czterech, choć osób jest mniej ---------- */
 export const CIOCIA={x:-50,z:16,ry:Math.PI/2+.12,y:1};
+/* obie deski na książki u cioci: między drzwiami a oknem, bo pod nimi musi się zmieścić stołek (escabel.js); ry obraca deskę przodem do pokoju */
+export const POLKA={x:1.36,z:3.24,ry:-Math.PI/2};
 export function domCioci(){
   chata('rosa',CIOCIA.x,CIOCIA.y,CIOCIA.z,CIOCIA.ry,8,{kol:0xffffff,akc:0x2f6a78,klapa:KL,oko:OKO,ruchome:1});
   w(macierz(CIOCIA.x,CIOCIA.y+.22,CIOCIA.z,CIOCIA.ry),()=>{

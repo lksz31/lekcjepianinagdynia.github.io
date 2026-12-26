@@ -121,7 +121,7 @@ export function stworzGatos({ja,S,P,npc,pogladz:glaszcz_,zapisz,poznaj,mow,doSie
             if(p.p==='je'){const b=MISY[p.misa];if(b.l>(p.misa==='misa_p'&&q.id!=='tres'?.15:.03)){co='je';q.je=p.misa}else{co=b.cz||h1(f)<.7?'siedzi':'myje';/* czeka i przypomina o sobie */if(dk<14&&q.cisza<0&&!q.przyjadl){glos(q,'miau',.9);q.cisza=5+L()*7}}if(b.l>.03)q.przyjadl=1}else q.przyjadl=0}}}
       rys(q,co,dt,h,dk,o,d,N)}
     myszy(dt,h)}
-  const W0=.02;/* na rękach brzuch leży na dłoniach */
+  const _w0=V(),W0=.02;/* na rękach brzuch leży na dłoniach */
   function rys(q,co,dt,h,dk,o,d,N){const g=q.kot.g;g.visible=dk<(q.mlody?38:60)&&!q.nies?.chowa;if(!g.visible){q.poza=co||'stoi';return}let c;
     if(q.wsk)c=POZY.skok;else if(q.v>.06&&co!=='skrada'){c=chod(q.kot,q.v,dt,q.low?.st==='niesie'?{n:-.30,g:.05}:undefined)}
     else if(co==='skrada'){const f=chod(q.kot,max(.05,q.v),dt);c={...POZY.czai,L:POZY.czai.L.map((l,j)=>l.map((v,i)=>v*.6+f.L[j][i]*.8))}}
@@ -131,7 +131,7 @@ export function stworzGatos({ja,S,P,npc,pogladz:glaszcz_,zapisz,poznaj,mow,doSie
     if(q.v<.06&&!q.wsk&&(co==='siedzi'||co==='stoi'||co==='chleb')){const m=q.low&&MY.find(m=>m.kot===q.id&&m.st!=='nora'),c0=m||(o&&d<7&&(h1(floor(T/4)+q.i)<.75)?o:null);let a=0;if(c0)a=kl(kat(atan2(c0.x-q.x,c0.z-q.z)-q.k),-1.25,1.25);else a=(h1(floor(T/3.3)+q.i*3)-.5)*1.5;q.pat=mix(q.pat,a,lag(4,dt));c.ny=(c.ny||0)+q.pat*.45;c.gy=(c.gy||0)+q.pat*.45;if(c0&&d<2.5&&!m)c.g=(c.g||0)-.34*gl(2.5,.8,d)}
     if(co==='je'){c.n=(c.n||0)+.03*sin(T*7+q.i);c.zu=.10+.10*sin(T*11+q.i);if(q.low)c.g+=.1}if(co==='myje'){const s=sin(T*5.2+q.i);c.L=c.L.map((l,j)=>j?l:[l[0],l[1]+.012*s,l[2]+.012*s,l[3]]);c.g=(c.g||0)+.10*s}if(co==='lapa'){const s=sin(T*6+q.i);c.L=c.L.map((l,j)=>j?l:[l[0],l[1]+.02*s,l[2]+.025*s,l[3]])}
     if(T%5.3<.14||(T+q.i*1.7)%7.1<.12)c.oko=.06;c.zre=min(.92,(c.zre??.45)+(N?.40:0));const p=q.kot.dojdz(c,dt,q.wsk?16:q.v>.06?14:co==='je'?4:5);
-    const bx=sin(q.k)*.14,bz=cos(q.k)*.14,sk=q.na||q.wsk||q.nies?0:q.nach=mix(q.nach||0,atan2(grunt(q.x-bx,q.z-bz,q.y)-grunt(q.x+bx,q.z+bz,q.y),.28),lag(7,dt));g.position.set(q.x,q.y-(q.nies?W0*g.scale.x:0),q.z);g.rotation.set(kl(sk,-.5,.5),q.k,0,'YXZ');q.kot.ustaw(p,T,dt,{v:q.v})}
+    const bx=sin(q.k)*.14,bz=cos(q.k)*.14,sk=q.na||q.wsk||q.nies?0:q.nach=mix(q.nach||0,atan2(grunt(q.x-bx,q.z-bz,q.y)-grunt(q.x+bx,q.z+bz,q.y),.28),lag(7,dt));g.position.set(q.x,q.y,q.z);if(q.nies){g.rotation.set(q.nies.rx||0,q.k,q.nies.rz||0,'YXZ');g.position.sub(_w0.set(0,W0*g.scale.x,0).applyEuler(g.rotation))}else g.rotation.set(kl(sk,-.5,.5),q.k,0,'YXZ');q.kot.ustaw(p,T,dt,{v:q.v})}
   /* ---------- głaskanie ---------- */
   const IM={canela:['Canela','ruda kotka Paca'],miga:['Miga','kociak'],anis:['Anís','kociak'],hollin:['Hollín','czarny kot Luz'],harina:['Harina','kotka z młyna'],bura:['',''],tres:['','']};
   const PG={canela:['Canela levanta la cola como un signo de interrogación.','Canela podnosi ogon jak znak zapytania.'],miga:['Miga cabe en una mano y ya quiere la otra.','Miga mieści się w jednej dłoni i już chce drugą.'],anis:['Anís muerde sin ganas. Es su manera de saludar.','Anís gryzie bez przekonania. Tak się wita.'],hollin:['Hollín cierra los ojos. De él ya no queda nada.','Hollín zamyka oczy. I już wcale go nie widać.'],harina:['Te deja la mano blanca.','Zostawia Ci białą rękę.'],bura:['No es de nadie. Hoy, un poco tuyo.','Jest niczyj. Dziś trochę Twój.'],tres:['Tres colores y ninguna prisa.','Trzy kolory i ani trochę pośpiechu.']};

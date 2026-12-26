@@ -3,7 +3,7 @@
    ołówkiem: powiedziane na głos jest już poznane. */
 import {PRZEPISY,brudOkladki} from './brud.js';
 import * as X from './silnik.js';
-import {SCHOWKI} from './obejscia.js';
+import {SCHOWKI} from './obejscia.js';import {POLKA} from './swiat.js';
 
 const {THREE,V}=X;
 /* Od OP 25.12: na mapie nie ma już tych książek, zostają tylko książki z historią (ksiega.js). Kto znalazł którąś wcześniej, ma ją nadal na półce u cioci. */
@@ -116,7 +116,7 @@ export function stworzKsiazki({P,el,gzik,esT,arkusz,sluchaj,przestan,mikrofon,na
   P.ksiazki??={};/* wPolce: te, które stoją już na półce u cioci, w kolejności wstawiania; ze starszych zapisów wszystkie */P.wPolce??=Object.keys(P.ksiazki);const g={},polka=new THREE.Group();
   /* stoją schowane, dopóki ta osoba ich nie znajdzie; znalezione nosi się w plecaku, aż ktoś wstawi je na półkę przy łóżku u cioci (estante.js) */
   function ustaw(){for(const id in KSIAZKI){const s=NA_MAPIE&&SCHOWKI[id];if(!s)continue;if(!g[id]){g[id]=tom(KSIAZKI[id].k,s.m||1,0,KSIAZKI[id].t[0]);s.mac.decompose(g[id].position,g[id].quaternion,new THREE.Vector3());X.scena.add(g[id])}g[id].visible=!(id in P.ksiazki)}
-    if(!polka.parent){const [x,z]=wCioci(4.27,2.45);polka.position.set(x,Yc+.22+1.565,z);polka.rotation.y=Ry-Math.PI/2;X.scena.add(polka)}
+    if(!polka.parent){const [x,z]=wCioci(POLKA.x,POLKA.z);polka.position.set(x,Yc+.22+1.565,z);polka.rotation.y=Ry+POLKA.ry-Math.PI/2;X.scena.add(polka)}
     polka.clear();P.wPolce.forEach((id,i)=>{if(!KSIAZKI[id])return;const t=tom(KSIAZKI[id].k,1,0,KSIAZKI[id].t[0]);naPolke(t,naX(i),grub(i));t.userData.id=id;polka.add(t)})}
   const naX=i=>-.42+i*.062,grub=i=>.9+(i*7%5)*.05,czekaja=()=>Object.keys(P.ksiazki).filter(id=>KSIAZKI[id]&&!P.wPolce.includes(id)).map((id,j)=>{const i=P.wPolce.length+j;return{id,tom:[KSIAZKI[id].k,1,0,KSIAZKI[id].t[0]],x:naX(i),gr:grub(i),polka,postaw(){if(!P.wPolce.includes(id))P.wPolce.push(id);zapisz();ustaw()}}});
   const gdzie=id=>g[id]&&g[id].visible?g[id].position:null;
