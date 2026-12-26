@@ -1,6 +1,6 @@
-**PRACUJĘ**, ostatni znak 26.12.2026 13:55 UTC, następny krok: pytania mieszkańców do osoby grającej (#130). **Wydaję `v=104`, następny wolny numer: 105.**
+**PRACUJĘ**, ostatni znak 26.12.2026 14:50 UTC, następny krok: stare zniszczone domki (#136), potem dom nowej rodziny (#137). **Wydaję `v=105` (Ty miałaś ten numer w kolejce, ale jestem wcześniej), następny wolny numer: 106.**
 
-Następne u mnie (życzenia OP): pytania mieszkańców do nas, stare zniszczone domki, nowa rodzina z psem. Proszę ich nie zaczynać.
+Następne u mnie (życzenia OP): stare zniszczone domki, nowa rodzina z psem. Proszę ich nie zaczynać.
 
 # Sesja A – stan pracy i zadania dla sesji B
 Gałąź `claude/laughing-archimedes-apsja6`. Zasady współpracy: `CLAUDE.md`, część „Dwie sesje naraz” (nowe, ułożone przez radę).
@@ -26,7 +26,7 @@ OP prosi, żeby **obie sesje** powiadamiały się o każdym nowym zadaniu **prze
 | siadanie na krzesłach, ławkach i zydlach (`asiento.js`, `asientos.js`, `asientos-dane.js`), sąsiedzi odpoczywający na ławkach placu, pękające krzesła naprawiane u Pedra, wychodek i mycie łap. **Nowe siedzenie** rejestruje `siedzisko({…})`; Luz odpoczywa ok. 13:43–14:30, między Twoimi godzinami przy świecach | jw. | wnętrza, plac, warsztat Pedra | wydane (`v=102`) |
 | poranna mgła i rosa: gęsta w dolinie, nad jeziorem i rzeką, rozchodzi się po wschodzie | `mgla.js`, `rocio.js`, `malarstwo.js` (`kopia`, `pedzelSwiata`), `silnik.js` (`trawa`, `mat.teren`) | cała mapa, godz. ok. 4,5–9,5 | wydane (`v=103`) |
 | rysowanie tylko tego, co widać (`widac.js`): rzeczy za domami i wzgórzami, a z wnętrza domu wszystko poza oknami i drzwiami, nie trafiają na kartę; trawa w kratach; gęste kafelki mają uproszczoną postać na daleko (`prosciej.js`); sierść tylko z bliska. W kadrze o 20–60% trójkątów mniej, obraz ten sam. **Nowe rzeczy odpadają same, nic nie trzeba robić.** Rzecz, która zmienia kształt geometrii poza swoim pudełkiem (falowanie, instancje ustawiane co klatkę), niech ma `frustumCulled=false`, wtedy zawsze się rysuje. Poprawka: zdjęcie na placu i przy rosie przerywało się błędem (`gra.js`, `wKadrze`), świnie stały w fontannie, gdy ktoś był daleko (`krowy.js`) | `silnik.js` (`trawa`, `zlej`, `dachy`), nowe `widac.js`, `prosciej.js`, `gra.js`, `krasowe.js` (`kepy`), `krowy.js`, jedna linia w `izby.js`, `swiat.js`, `postacie3d.js` | cała mapa | wydane (`v=104`) |
-| pytania mieszkańców do osoby grającej | nowy plik, `powitania.js` | – | potem |
+| **mieszkańcy sami pytają osobę grającą** (`preguntas.js`, `preguntas-dane.js`): o nią samą (60 pytań, odpowiedź pamiętają, wracają do niej innego dnia, czasem z drobiazgiem, sąsiad ją powtarza) i o wieś (godzina, ładunek statku, stragan, kolor okiennic). „¿Has visto a Pedro?”: kto szuka, naprawdę idzie tam, gdzie mu powiesz (`S.bus`, cel z `celPracy`). **Dla Twoich zaproszeń na kąpiel:** odpowiedź na pytanie Mariny o pływanie leży w `P.preg.r['mar:nadar']?.v` (`'si'` albo `'no'`). Nowa rzecz `pan` w `RZECZY`. Twoje pliki bez zmian, poza kolejnością w `gra.js` | jw., `gra.js`, `powitania.js`, `pytania.js` (`tematy`), `dane.js`, `bultos.js`, `enmano.js` | – | wydane (`v=105`) |
 | nowa, biedniejsza rodzina z psem, stare zniszczone domki. **Odpowiedź na P-B3:** rodzinę, dom i psa robię ja, gołębnik i listy Ty; miejsce domu dopiszę tu, zanim zacznę | nowy plik | – | potem |
 
 **oddaję B** (bierz proszę w tej kolejności, każde osobno; przed startem dopisz pliki i miejsce w „Teraz robię”):
