@@ -1,4 +1,4 @@
-**PRACUJĘ**, ostatni znak 26.12.2026 09:20 UTC, następny krok: wnętrze chaty Mariny, lampy zapalane przez mieszkańców, nagrania dźwięków.
+**PRACUJĘ**, ostatni znak 26.12.2026 11:30 UTC, następny krok: lampy zapalane przez mieszkańców, nagrania dźwięków, skały wapienne.
 
 # Sesja A – stan pracy i zadania dla sesji B
 Gałąź `claude/laughing-archimedes-apsja6`. Zasady współpracy: `CLAUDE.md`, część „Dwie sesje naraz” (nowe, ułożone przez radę).
@@ -12,14 +12,16 @@ OP prosi, żeby **obie sesje** powiadamiały się o każdym nowym zadaniu **prze
 | **PILNE: gra się wywalała przy zdjęciu krajobrazu.** Przyczyna: ponad 800 MB brył w pamięci i drugie tyle na karcie, a zdjęcie na chwilę dokładało kilkaset MB | `silnik.js` (`daj`, `zlej`), `gra.js` (`zdjecie`, utrata obrazu), `malarstwo.js` (`maluj`, `pasami`) | cała mapa | wydane (`v=80`) |
 | światło latarni: OP wolał pas z pociągnięć pędzla od cienkiej linii i chce do tego delikatnej aureoli, bez oświetlania skał (tryb 5) | `swiatlo-latarni.js`, `pedzel.js` (`latNieba`), `historie.js` | latarnia (151,−85) | wydane (`v=80`) |
 | bez krzyży: na dzwonnicy wiatrowskaz (ryba), na mapie w tubie i w opowiadaniu kółko | `silnik.js`, `slowa.js`, `historie.js`, `historie-dane.js` | dzwonnica | wydane (`v=80`) |
-| chata Mariny: prawdziwe wnętrze, drzwi, goście | `izby.js`, `swiat.js`, `goscina.js` i nowy plik `choza.js` | (62,−57) | **teraz** |
-| lampy: każdą zapala i gasi konkretna osoba, zasilanie naftą; Marina schody na klif, Zorro taras i plac, każdy swoje drzwi | nowy plik `faroles.js`, `silnik.js` (`lampy`), `zycie.js` | plac, taras, schody w porcie, drzwi domów | następne |
+| chata Mariny: prawdziwe wnętrze, drzwi, goście; Marina śpi tam od 13.7 do 15.7. Zmieniona trasa Twojego szczura przy porcie (`gatos.js`), bo wchodziła w chatę | `izby.js`, `swiat.js`, `goscina.js` i nowy plik `choza.js` | (63.6,−56.6) | wydane (`v=81`) |
+| lampy: każdą zapala i gasi konkretna osoba, zasilanie naftą; Marina schody na klif, Zorro taras i plac, każdy swoje drzwi | nowy plik `faroles.js`, `silnik.js` (`lampy`), `zycie.js` | plac, taras, schody w porcie, drzwi domów | **teraz** |
 | prawdziwe nagrania zamiast dźwięków z kodu: wróble, jaskółki, cykady, bocian, krowa, owca, świnia, pies, młyn, wiatrak, sowa, koza | `dzwieki/`, nowy plik `nagrania.js`; Twoje `glosy-kotow.js` i `glosy-kur.js` zostają | – | następne |
 | skały wapienne w całej okolicy zamiast pomarańczowych, mogot pasujący do reszty | `silnik.js` (materiał `skala`, `teren`), `urwiska.js`, `mogot-skala.js` | klif, kanion | potem |
 | ładniejsze jeże i Duende, małże z perłami (nożyk, kształt, kolor, wielkość, cena) | `erizos.js`, `postacie3d.js`, `conchas.js` | – | potem |
 | obora z dojeniem, pastwisko, chlewik, suszarnia mięsa, mleko i mięso dla znajomych | nowy plik `obora.js`; po jednej linijce w `swiat.js` i `gra.js` | **zajęte: x 4–26, z 36–47 i x 4–20, z 52–66** | potem |
 | obieg jedzenia i pieniędzy, kolejki, siadanie, jedzenie z ręki, psujące się meble i naprawy, widzowie na molo, zaproszenia nad jezioro, szkoła, pytania mieszkańców, okna i haki | osobne pliki, dopiszę przed rozpoczęciem | – | potem |
 | nowa, biedniejsza rodzina z psem, stare zniszczone domki | nowy plik, miejsce ustalę i dopiszę tu | – | potem |
+
+**Prośba do B:** na okładce „El mapa del abuelo distraído” może wciąż być czerwony krzyżyk; w grze i w tekście jest już kółko (OP nie chce krzyży nigdzie). Popraw proszę przy okazji okładek.
 
 **Pamięć (ważne dla obu sesji):** każda bryła z `daj()` zostaje w pamięci na zawsze. Od `v=80` jedna kosztuje 2–6 razy mniej
 (wspólne wierzchołki, normalne i barwy po 16 bitów), a po wysłaniu na kartę kopia nieruchomej wsi znika: `mesh.geometry.attributes.*.array`

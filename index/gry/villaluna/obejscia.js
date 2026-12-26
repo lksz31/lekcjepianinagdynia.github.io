@@ -78,7 +78,7 @@ export function stragan(){
 
 /* ---------- pomost ---------- */
 const lina=(R,n,k=0xd2bb8a)=>{for(let i=0;i<n;i++)for(let j=0;j<3;j++){const t=obrecz(R-j*.034+(i%2)*.006,.017,24);t.rotateX(PI/2);daj('kolor',t,(i%2)*.008,.018+i*.031,0,0,0,0,k)}};
-function siatkaM(){if(mat.siatka)return;const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');g.strokeStyle='#fff';g.lineWidth=5;for(let i=-4;i<9;i++){g.beginPath();g.moveTo(i*32,0);g.lineTo(i*32+128,128);g.moveTo(i*32+128,0);g.lineTo(i*32,128);g.stroke()}const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;mat.siatka=new THREE.MeshStandardMaterial({alphaMap:t,alphaTest:.35,side:THREE.DoubleSide,roughness:.9,vertexColors:true})}
+export function siatkaM(){if(mat.siatka)return;const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');g.strokeStyle='#fff';g.lineWidth=5;for(let i=-4;i<9;i++){g.beginPath();g.moveTo(i*32,0);g.lineTo(i*32+128,128);g.moveTo(i*32+128,0);g.lineTo(i*32,128);g.stroke()}const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;mat.siatka=new THREE.MeshStandardMaterial({alphaMap:t,alphaTest:.35,side:THREE.DoubleSide,roughness:.9,vertexColors:true})}
 const siatka=(a,b,n,m,f,k)=>{const g=new THREE.PlaneGeometry(a,b,n,m),p=g.attributes.position,u=g.attributes.uv;for(let i=0;i<p.count;i++){const v=f(p.getX(i),p.getY(i));p.setXYZ(i,...v);u.setXY(i,u.getX(i)*a*4,u.getY(i)*b*4)}g.computeVertexNormals();daj('siatka',g,0,0,0,0,0,0,k)};
 export const PX=73,PY=MORZE+1.14;
 function pomost(){siatkaM();
