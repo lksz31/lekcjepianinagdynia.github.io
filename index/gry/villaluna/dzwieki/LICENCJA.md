@@ -137,3 +137,10 @@ Zmiany: wycięte krótkie fragmenty, odszumione, wyrównana głośność.
 - wodospad: „Close Waterfall 1” – Yoyodaman234, https://freesound.org/people/Yoyodaman234/sounds/348818/
 - wycie wiatru: „Wind_Heulen_Wind howling_2.mp3” – Jeffreys2, https://freesound.org/people/Jeffreys2/sounds/327771/
 - mruczenie kota: „poppykitten_purring.aiff” – soundatADM, https://freesound.org/people/soundatADM/sounds/223743/
+
+# Instrumenty
+
+`musica.mp3`: pojedyncze dźwięki, z których gra układa melodię (`musica-dane.js`; melodia jest własna).
+
+- struny gitary: „Fluid R3 GM” (Frank Wen), instrument acoustic guitar (nylon), nuty z projektu midi-js-soundfonts, licencja **CC BY 3.0**, https://github.com/gleitz/midi-js-soundfonts; przycięte i wyrównane
+- bębenek i klaskanie: „Versilian Community Sample Library” (Versilian Studios), grupy Darbuka i Claps, licencja **CC0**, https://github.com/sgossner/VCSL; przycięte i wyrównane

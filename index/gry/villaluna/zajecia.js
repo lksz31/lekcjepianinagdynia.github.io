@@ -3,6 +3,7 @@
 import * as X from './silnik.js';
 import {chleb} from './pan.js';
 import {bebenek,pasek,BEB} from './instrumentos.js';
+export const zagrane={f:0};                                // gdzie w takcie jest dłoń Duende: musica.js dokłada do niej dźwięk
 import {MIEJSCE} from './obejscia.js';
 import {worekG} from './izby.js';import {uchwytKorby,KORBA} from './faro.js';
 const {THREE,V,w,macierz,daj,grupa,klocek,walec,toczony,cele,MORZE}=X,PI=Math.PI,sin=Math.sin,cos=Math.cos,abs=Math.abs,max=Math.max,min=Math.min;
@@ -104,7 +105,7 @@ export const ZAJECIA={
    r(t,u){const c=t*.13%1,n=c<.72?c/.72:c<.78?1-(c-.72)/.06:0;u.chwyt(1,.11,.375,.40);u.chwyt(2,-.11,.375,.40);return{l:-1,p:-1,poch:.05+.17*n+.012*sin(t*1.3),siedzi:1}}}],
  duende:[
   {m:'duende1',v:['tocar','grać (na instrumencie)'],zd:['Duende está tocando el tambor.','Duende gra na bębenku.'],k:[0,.50,.40],rz:{tambor(){bebenek();pasek()}},
-   /* rytm: mocne uderzenie jedną dłonią, dwa lżejsze drugą; dłoń odbija się od skóry */r(t,u){const f=t*1.7%1,ud=(o,w)=>{const d=(f-o+1)%1;return w*(d<.10?1-d/.10:d>.82?(d-.82)/.18:0)},a=ud(.06,1),b=max(ud(.44,.7),ud(.69,.7)),k=BEB.h;u.tambor.position.set(0,.30+.006*sin(t*3.4),.37);u.tambor.rotation.set(.22,0,.04*sin(t*1.7));u.chwyt(1,.062,k+.135-.105*a,-.015,u.tambor);u.chwyt(2,-.062,k+.135-.105*b,-.015,u.tambor);return{l:-1.1,p:-1.1,n:.10*sin(t*3.4),kol:.05*sin(t*5.34),skok:.014*abs(sin(t*5.34)),obr:.10*sin(t*1.1)}}},
+   /* rytm: mocne uderzenie jedną dłonią, dwa lżejsze drugą; dłoń odbija się od skóry */r(t,u){const f=t*1.7%1;zagrane.f=f;const ud=(o,w)=>{const d=(f-o+1)%1;return w*(d<.10?1-d/.10:d>.82?(d-.82)/.18:0)},a=ud(.06,1),b=max(ud(.44,.7),ud(.69,.7)),k=BEB.h;u.tambor.position.set(0,.30+.006*sin(t*3.4),.37);u.tambor.rotation.set(.22,0,.04*sin(t*1.7));u.chwyt(1,.062,k+.135-.105*a,-.015,u.tambor);u.chwyt(2,-.062,k+.135-.105*b,-.015,u.tambor);return{l:-1.1,p:-1.1,n:.10*sin(t*3.4),kol:.05*sin(t*5.34),skok:.014*abs(sin(t*5.34)),obr:.10*sin(t*1.1)}}},
   {m:'duende2',v:['bailar','tańczyć'],zd:['Duende está bailando solo.','Duende tańczy w pojedynkę.'],k:[.22,.55,.18],rz:{},r(t){return{l:-.9-.5*sin(t*4),p:-.9+.5*sin(t*4),n:.5*sin(t*4),skok:.09*abs(sin(t*4)),obr:1.1*sin(t*1.0),kol:.10*sin(t*4)}}}],
  luz:[
   {m:'luz1',v:['remover','mieszać'],zd:['Maga Luz está removiendo la cera.','Maga Luz miesza wosk.'],k:[.03,.74,.44],
