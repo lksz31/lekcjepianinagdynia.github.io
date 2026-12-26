@@ -126,14 +126,22 @@ function materialy(){
   mat.gleba=wstrzyk(new THREE.MeshStandardMaterial({normalMap:te.ziemia.normalMap,normalScale:new THREE.Vector2(.5,.5),roughness:1,vertexColors:true}),s=>{s.fragmentShader=s.fragmentShader.replace('#include <roughnessmap_fragment>','float roughnessFactor=mix(.58,.96,smoothstep(.045,.17,dot(diffuseColor.rgb,vec3(.333))));')});mat.kaluza=new THREE.MeshStandardMaterial({color:0x3a2f24,roughness:.05,metalness:.05,envMapIntensity:1.35,transparent:true,opacity:.80,vertexColors:true});
   mat.teren=wstrzyk(new THREE.MeshStandardMaterial({...te.ziemia,vertexColors:true,normalScale:new THREE.Vector2(.9,.9)}),s=>{s.vertexShader=s.vertexShader.replace('#include <common>',SWIAT_V+'varying vec3 vNs;').replace('#include <project_vertex>',PO_V+'\nvNs=normal;');
     s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vSw,vNs;').replace('#include <map_fragment>',`vec4 z1=texture2D(map,vMapUv),z2=texture2D(map,vMapUv*.137+.3);vec3 zi=mix(z1.rgb,z2.rgb,.45)*1.25;
-      // strome miejsca to skała: rude i kremowe warstwy, tekstura nakładana z boku
-      vec3 an=abs(normalize(vNs));float st=smoothstep(.80,.62,an.y);vec4 b1=mix(texture2D(map,vSw.xy*vec2(.10,.16)),texture2D(map,vSw.zy*vec2(.10,.16)),step(an.z,an.x)),b2=mix(texture2D(map,vSw.xy*.021),texture2D(map,vSw.zy*.021),step(an.z,an.x));
-      float w=vSw.y*.62+b2.r*3.2;vec3 sk=mix(vec3(1.02,.50,.27),vec3(1.10,.80,.52),smoothstep(.25,.75,.5+.5*sin(w*1.7)));sk=mix(sk,vec3(.72,.30,.18),smoothstep(.72,1.,sin(w*4.1+1.))*.7);
-      vec3 ro=(b1.rgb*.75+b2.rgb*.55)*sk*1.45;
-      // w okolicy leja i na mogocie z latarnią: jasnoszary wapień w ławicach, z ciemnymi zaciekami i mchem na półkach
-      float wa=max(smoothstep(82.5,77.,vSw.x)*smoothstep(40.,48.,vSw.x)*smoothstep(86.,78.,vSw.z)*smoothstep(42.,47.,vSw.z),step(length(vSw.xz-vec2(151.,-85.)),13.5));if(wa>0.){float za=smoothstep(.50,.72,dot(texture2D(map,vec2((vSw.x+vSw.z)*.16,vSw.y*.018)).rgb,vec3(.4))),l1=dot(b1.rgb*.8+b2.rgb*.6,vec3(.40)),fu=smoothstep(.80,.98,sin(vSw.y*3.1+b2.r*7.+(vSw.x-vSw.z)*.12));
-        vec3 wk=mix(vec3(1.02,.99,.90),vec3(.76,.74,.70),smoothstep(.25,.75,.5+.5*sin(vSw.y*1.35+b2.r*4.)));wk*=1.-.42*fu;wk=mix(wk,vec3(.42,.43,.40),za*.6);wk=mix(wk,vec3(.40,.54,.22),smoothstep(.60,.78,an.y)*.8);ro=mix(ro,wk*(.20+l1*1.30),wa);st=mix(st,max(smoothstep(.86,.72,an.y),smoothstep(.90,.97,vColor.b)*.92),wa);}
-      diffuseColor.rgb*=mix(zi,ro,st);`)});
+      // strome miejsca to wapień: jasna, kremowoszara skała w grubych ławicach, z pionowymi żłobkami i zaciekami po wodzie, rdzawymi plamami i mchem na półkach
+      vec3 an=abs(normalize(vNs));float bz=smoothstep(-.12,.12,an.x-an.z),st=max(smoothstep(.80,.62,an.y),smoothstep(.60,.42,abs(normalize(cross(dFdx(vSw),dFdy(vSw))).y))*step(vSw.y,-.5));vec4 b1=mix(texture2D(map,vSw.xy*vec2(.10,.16)),texture2D(map,vSw.zy*vec2(.10,.16)),bz),b2=mix(texture2D(map,vSw.xy*.021),texture2D(map,vSw.zy*.021),bz);
+      
+      #define SZ_(q) clamp((dot(texture2D(map,q).rgb,vec3(.33))-.172)*9.+.5,0.,1.)
+      float wb=mix(vSw.x-vSw.z*.35,vSw.z-vSw.x*.35,bz),n1=clamp((dot(b1.rgb,vec3(.33))-.172)*9.+.5,0.,1.),n2=clamp((dot(b2.rgb,vec3(.33))-.172)*9.+.5,0.,1.),pl_=SZ_(vec2(wb*.013+.37,vSw.y*.026)),zf=wb*.085+n2*.05,zl=SZ_(vec2(zf,vSw.y*.0085)),zm=SZ_(vec2(zf+.024,vSw.y*.0085)),zg=SZ_(vec2(wb*.026+.7,vSw.y*.004+.2));
+      // ławice są grube i nierówne: faluje je szum, a szczeliny między nimi miejscami znikają
+      float ly=vSw.y*.93+n2*2.6+sin(wb*.047+pl_*2.)*1.7,ma=smoothstep(.34,.60,pl_*.75+n1*.25),sz=smoothstep(.76,1.,sin(ly))*ma,sz2=smoothstep(.84,1.,sin(ly*2.3+n1*1.6+2.))*(1.-ma)*.5,za=smoothstep(.52,.80,zl*.55+zg*.45+(n1-.5)*.22);
+      vec3 wk=mix(vec3(1.14,1.04,.87),vec3(.88,.82,.71),smoothstep(.25,.75,n2*.6+zl*.4));wk=mix(wk,vec3(1.16,.80,.50),smoothstep(.50,.78,pl_*.7+zg*.3)*.68);wk=mix(wk,vec3(.44,.43,.41),za*.78);wk*=1.-.52*max(sz,sz2);wk=mix(wk,vec3(.42,.52,.20),smoothstep(.55,.76,an.y+(n1-.5)*.16)*.75);
+      vec3 ro=wk*(.32+n1*.32);
+      // przy leju skała wychodzi też na płaskim: jasny kolor wierzchołków zaznacza żebra
+      float wa=smoothstep(82.5,77.,vSw.x)*smoothstep(40.,48.,vSw.x)*smoothstep(86.,78.,vSw.z)*smoothstep(42.,47.,vSw.z);st=mix(st,max(smoothstep(.86,.72,an.y),smoothstep(.90,.97,vColor.b)*.92),wa);
+      // kolor ziemi z wierzchołków (piasek, trawa) nie barwi ścian
+      ro/=mix(vec3(1.),clamp(vColor.rgb,vec3(.35),vec3(2.)),.80*(1.-wa));
+      diffuseColor.rgb*=mix(zi,ro,st);`).replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
+      // żłobki i ławice łapią światło: normalna odchyla się w bok przy żłobkach, a w górę i w dół na brzuchach ławic
+      if(st>.02){vec3 gr=normalize((viewMatrix*vec4(0.,1.,0.,0.)).xyz),bo=normalize(cross(gr,normal)+vec3(1e-4));float od=smoothstep(190.,25.,length(vViewPosition));normal=normalize(normal+st*(gr*(-cos(ly)*.34*ma-cos(ly*2.3+n1*1.6+2.)*.14*(1.-ma))+bo*sign(dot(bo,(viewMatrix*vec4(mix(vec3(1.,0.,-.35),vec3(-.35,0.,1.),bz),0.)).xyz))*clamp((zl-zm)*2.6,-.7,.7)*od));}`)});
   // morze i fontanna: fale z dwóch warstw, połysk słońca, jaśniejsza woda przy brzegu
   /* pod ziemią woda nie odbija nieba: w jaskini gaśnie */
   const CIEN='float cJ=smoothstep(65.,68.5,vSw.x)*smoothstep(82.,78.5,vSw.x)*smoothstep(-2.,-4.5,vSw.y)*smoothstep(54.,56.,vSw.z)*smoothstep(96.,93.,vSw.z);outgoingLight*=mix(1.,.34,cJ);\n#include <opaque_fragment>';

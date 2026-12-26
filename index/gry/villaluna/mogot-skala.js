@@ -18,7 +18,7 @@ function promien(a,t,y,m=1){
     nisza=gl(.855,.925,t)*gl(1.05,.965,t)*1.5;
   return max(MOGOT.r+.42+.35*gl(0,.05,t)+.35*gl(.5,.95,t),MOGOT.r+.62+brzuch+bul+ws-szcz-zl-nisza+(T(a,y,26,.8,2,49)-.5)*.35)*m}
 const barwy=(k,a,y,t,ny,wn)=>{const n=T(a,y,9,.5,3,61),s=gl(.50,.64,T(a,y,11,.035,3,62)),rd=gl(.52,.68,T(a,y,4.5,.10,3,63));
-  k.setRGB(1.34,1.27,1.12).multiplyScalar(.74+.46*n);k.lerp(_k.setRGB(1.22,.80,.46),rd*.62);k.lerp(_k.setRGB(.40,.41,.42),s*.66*gl(.0,.10,t));         // rdzawe plamy i ciemne smugi po wodzie
+  k.setRGB(1.34,1.27,1.12).multiplyScalar(.74+.46*n);k.lerp(_k.setRGB(1.22,.80,.46),rd*.62);k.lerp(_k.setRGB(.40,.41,.42),s*.54*gl(.0,.10,t));         // rdzawe plamy i ciemne smugi po wodzie
   k.lerp(_k.setRGB(.46,.62,.24),gl(.34,.70,ny)*.85*gl(.9,.6,t));k.multiplyScalar(1-.30*wn);
   k.lerp(_k.setRGB(.30,.30,.22),gl(MORZE+2.3,MORZE+.5,y+n*1.4)*.85);k.lerp(_k.setRGB(.20,.27,.17),gl(MORZE+.7,MORZE-.1,y)*.8)},_k=new THREE.Color();
 /* skała jako siatka: G(a) – wysokość brzegu u góry */
