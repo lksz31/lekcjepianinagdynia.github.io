@@ -1,18 +1,18 @@
 /* Mieszkańcy słyszą osobę grającą bez otwierania rozmowy: wystarczy na kogoś spojrzeć i się odezwać. Rozpoznawanie działa na urządzeniu
    (sluch/robotnik.js), nic nie jest wysyłane, a włącza się dopiero wtedy, gdy przeglądarka ma już zgodę na mikrofon.
    Do kogo się mówi: do osoby wymienionej z imienia, do tej, na którą się patrzy, a jeśli do nikogo takiego, to do najbliższej przed nami.
-   Głośność liczy się względem zwykłego głosu tej osoby w tym mikrofonie, bo każdy mikrofon zbiera inaczej: szept słychać na 3 m, krzyk w całej wsi. */
+   Głośność liczy się względem zwykłego głosu tej osoby w tym mikrofonie, bo każdy mikrofon zbiera inaczej: szept słychać na 4 m, krzyk w całej wsi. */
 import {brzmi} from './rozumie.js';
-const {hypot,atan2,sin,cos,abs,min,max,PI}=Math,kl=(x,a,b)=>min(b,max(a,x));
-export const ZASIEG={szept:3,zwykle:7,glosno:16,krzyk:45};
+const {hypot,atan2,sin,cos,abs,min,max,PI}=Math;
+export const ZASIEG={szept:4,zwykle:9,glosno:16,krzyk:45};
 const POWIT=/^(oye |oiga |perdon[ae]? |disculp[ea] )?(ola|buenos dias|buenas tardes|buenas noches|buenas|ei|oye|oiga|perdona|perdone|disculpa|disculpe)( ola| buenos dias| buenas| ke tal| komo estas?)*$/;
 /* przy nich imię na końcu zdania jest zawołaniem, a nie tym, o co się pyta */
 const PRZED_IMIENIEM=/^(ola|buen[oa]s|grasias|adios|asta|oye|oiga|perdon|disculp|abla|ke tal|komo estas?|si|no|bale|mira|benga|ben|espera|por fabor)/;
 /* miara głosu: t – zwykły głos w decybelach, n – z ilu wypowiedzi */
 export function stworzMiare(P,zapisz){
-  return{ocen(db,szum,szczyt=0){const g=P.glosn;/* dopóki gra nie zna zwykłego głosu, za krzyk uznaje dopiero to, co prawie przesterowuje mikrofon */if(!g||g.n<3)return szczyt>.95||db>-13?'krzyk':db>-19?'glosno':'zwykle';const d=db-g.t;return d>12?'krzyk':d>6?'glosno':d<-8?'szept':'zwykle'},
+  return{ocen(db,szum,szczyt=0){const g=P.glosn;/* dopóki gra nie zna zwykłego głosu, za krzyk uznaje dopiero to, co prawie przesterowuje mikrofon */if(!g||g.n<3)return szczyt>.95||db>-13?'krzyk':db>-19?'glosno':'zwykle';const d=db-g.t;return d>12?'krzyk':d>6?'glosno':d<-10?'szept':'zwykle'},
     ucz(db){const g=P.glosn??={t:db,n:0};g.n=min(g.n+1,40);/* jeden krzyk nie zmienia miary, stała różnica po zmianie mikrofonu tak */g.t+=(db-g.t)*(abs(db-g.t)>12&&g.n>3?.04:max(.08,1/g.n));g.t=Math.round(g.t*10)/10;zapisz()},
-    wzmoc(){const g=P.glosn;return g?kl(10**((-20-g.t)/20),1,12):3}}}
+    /* zwykła głośność tej osoby, gdy gra już ją zna */zwykle(){const g=P.glosn;return g?.n>2?g.t:undefined}}}
 export function stworzUszy({P,zapisz,Sluch,Lektor,ja,npc,LUDZIE,wolno,slyszy,zaRogiem=()=>false,mow,wolanie}){
   const ucho=Sluch.ucho,miara=stworzMiare(P,zapisz);/* db – głośność wypowiedzi, szum – tło, szczyt – najwyższa próbka */let akt=false,zgoda=false,zeg=0,ost=null;
   if(ucho&&navigator.permissions?.query)navigator.permissions.query({name:'microphone'}).then(p=>{const u=()=>{zgoda=p.state==='granted'};u();p.onchange=u}).catch(()=>{});
@@ -34,5 +34,5 @@ export function stworzUszy({P,zapisz,Sluch,Lektor,ja,npc,LUDZIE,wolno,slyszy,zaR
   const mozna=()=>!!ucho&&!ucho.blad&&P.tlo!==0&&!P.reka&&Sluch.samMik()&&(zgoda||Sluch.mialMik())&&(ucho.gotowe||!navigator.connection?.saveData)&&!document.hidden&&!Sluch.ktoSlucha()&&wolno();
   function stop(od=4000){if(!akt)return;akt=false;ucho.stop(od)}
   Sluch.naZajecie=()=>stop(0);
-  function start(){akt=true;ucho.start((t,tekst,d)=>{if(!akt||t!=='kon')return;const g=d.db===undefined?'zwykle':miara.ocen(d.db,d.szum,d.szczyt);if(d.db!==undefined&&!(d.obce>.5))miara.ucz(d.db);uslysz(tekst,{glos:g,obce:d.obce||0})},{tlo:1,wzmoc:miara.wzmoc,gluche:()=>Lektor().trwa()}).then(ok=>{if(!ok)akt=false}).catch(()=>{akt=false;zeg=20})}
+  function start(){akt=true;ucho.start((t,tekst,d)=>{if(!akt||t!=='kon')return;const g=d.db===undefined?'zwykle':miara.ocen(d.db,d.szum,d.szczyt);if(d.db!==undefined&&!(d.obce>.5))miara.ucz(d.db);uslysz(tekst,{glos:g,obce:d.obce||0})},{tlo:1,zwykle:miara.zwykle,gluche:()=>Lektor().trwa()}).then(ok=>{if(!ok)akt=false}).catch(()=>{akt=false;zeg=20})}
   return{tyk(dt){zeg-=dt;if(zeg>0)return;zeg=.35;const m=mozna();if(m&&!akt)start();else if(!m&&akt)stop()},uslysz,kto,zImienia,miara,stan:()=>({akt,zgoda,mozna:mozna(),ost,glosn:P.glosn,db:ucho?.db,szum:ucho?.szum})}}
