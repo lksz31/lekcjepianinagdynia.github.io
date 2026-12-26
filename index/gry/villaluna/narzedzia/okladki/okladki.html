@@ -1,5 +1,8 @@
-<!doctype html><meta charset="utf-8"><title>Okładki</title><body style="margin:0;background:#777"><script type="importmap">{"imports":{"three":"../../vendor/three.module.min.js"}}</script><script type="module">
-import * as THREE from '../../vendor/three.module.min.js';import {szkic} from './szkic.js';import {zrob,K} from './sceny.js';
+<!doctype html><meta charset="utf-8"><title>Okładki i ryciny</title><body style="margin:0;background:#777"><script type="importmap">{"imports":{"three":"../../vendor/three.module.min.js"}}</script><script type="module">
+import * as THREE from '../../vendor/three.module.min.js';import {szkic} from './szkic.js';import {zrob,rycina,K} from './sceny.js';import {W} from './ryciny.js';
 const ren=new THREE.WebGLRenderer({antialias:false});ren.outputColorSpace=THREE.LinearSRGBColorSpace;ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFShadowMap;
-window.okladka=nr=>{const o=zrob(nr),c=szkic({...o,ren,ziarno:nr,W:800,H:1390});document.body.replaceChildren(c);return c.toDataURL('image/webp',.74)};window.numery=Object.keys(K).map(Number);window.gotowe=1;
+window.okladka=nr=>{const o=zrob(nr),c=szkic({...o,ren,ziarno:nr,W:800,H:1390});document.body.replaceChildren(c);return c.toDataURL('image/webp',.74)};
+/* rycina: biały papier, bo na stronie książki obrazek się mnoży z jej papierem */
+window.rycina=(nr,s)=>{const o=rycina(W[nr][s],800,660),c=szkic({...o,ren,kolor:K[nr].kolor,ziarno:nr*10+s,W:800,H:660,papier:'#ffffff',brzeg:1});document.body.replaceChildren(c);return c.toDataURL('image/webp',.72)};
+window.numery=Object.keys(K).map(Number);window.ryciny=Object.keys(W).flatMap(n=>Object.keys(W[n]).map(s=>n+'-'+s));window.gotowe=1;
 </script>
