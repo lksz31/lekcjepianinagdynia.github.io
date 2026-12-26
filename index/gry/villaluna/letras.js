@@ -2,6 +2,7 @@
    więc można do stolika podejść, popatrzeć i kliknąć każde z nich. Całą partię da się policzyć z dnia i stolika, dlatego przez sieć idzie tylko numer ruchu (S.let) i wszyscy widzą to samo.
    Nic nie układa się samo: łapa bierze płytkę z podstawki, niesie ją na pole, a potem sięga do woreczka. Do pól po drugiej stronie nikt nie sięga: grający obraca planszę do siebie.
    Stoi tu: plansza, dwie podstawki i woreczek na każdym z dwóch stolików z litery.js. Kto i kiedy gra: letras-dane.js. */
+import {graj} from './nagrania.js';
 import * as X from './silnik.js';
 import * as W from './swiat.js';
 import {N,PKT,CELE,norm,ocen,ruchy,dobierz,dwujezyczny,rysujPlansze,rama,pole} from './litery.js';
@@ -36,7 +37,7 @@ const ruchN=(g,n)=>{while(g.ru.length<=n)policz(g);return g.ru[n]};
 function obrot(m,s,byl){let naj=9,o=byl;for(let r=0;r<4;r++){const c=[1,0,-1,0][r],d=[0,1,0,-1][r];let w=0;for(const u of m.uk){const [x,z]=srP(u.i),a=x*c+z*d,b=-x*d+z*c;w=max(w,hypot(a*.7,KRZ-(s?-b:b)))}w+=(r===(s?2:0)?0:r===(s?0:2)?.09:.05)+(r===byl?0:.03);if(w<naj-1e-6){naj=w;o=r}}return o}
 
 export function stworzLetras(G){
-  const {npc,ja,LUDZIE,corro,mow,poznaj,szur,DZ}=G,S=()=>G.S(),st=[];let zeg=0,co=0;const siadl={};
+  const {npc,ja,LUDZIE,corro,mow,poznaj,DZ}=G,S=()=>G.S(),st=[];let zeg=0,co=0;const siadl={};
   const klucz=e=>e?e.d+'|'+e.a+'|'+e.b:'';
   /* ---------- co leży na stoliku ---------- */
   function zbuduj(){const T=G.stoly();if(!T.length)return;const A=wspolne(),plt=document.createElement('canvas');plt.width=plt.height=1100;const pt=new THREE.CanvasTexture(plt);pt.colorSpace=THREE.SRGBColorSpace;pt.anisotropy=8;const ry=()=>{rysujPlansze(plt,Array(N*N).fill(''));pt.needsUpdate=true};ry();document.fonts?.ready.then(ry);
@@ -95,14 +96,14 @@ export function stworzLetras(G){
       if(q&&T.k===klucz(e)&&!T.ak&&T.kon!==T.k&&h>=q.h1-.16&&razem(q)&&e.n>1&&T.po>1.4&&!wRozm(q)){T.kon=T.k;koncz(T,e,partia(e,T.n))}
       if(!T.ak&&T.rek_)T.rek_=null}}
   const slyszy=T=>max(0,1-hypot(T.t.x-ja.x,T.t.z-ja.z)/9);
-  const stuk=(T,f,d,g)=>{const s=slyszy(T);if(s>.05&&!ja.jask)szur(f,d,g*s,1.6)};
+  const stuk=(T,co,g,o)=>{const s=slyszy(T);if(s>.05&&!ja.jask)graj(co,g*s,o)};
   function dalej(T,e,dt){const A=T.ak,c=A.l[A.i];if(!c){T.ak=null;T.po=0;T.reka.visible=false;if(!A.start){T.ile++;if(A.m)reakcja(T,e,A.m)}return}A.t+=dt;const u=kl(A.t/c.d,0,1);
-    if(!c.byl){c.byl=1;if(c.f==='mowi'&&A.m)poRuchu(T,e,A.m);if(c.f==='worek')stuk(T,1900,.16,.10);if(c.f==='obraca')stuk(T,420,.5,.06);if(c.f==='zgarnia')stuk(T,1500,1.6,.07)}
+    if(!c.byl){c.byl=1;if(c.f==='mowi'&&A.m)poRuchu(T,e,A.m);if(c.f==='worek')stuk(T,'szelest',.08);if(c.f==='obraca')stuk(T,'krokZ',.05,{v:.7});if(c.f==='zgarnia')stuk(T,'szelest',.09)}
     if(c.f==='obraca')T.kat=c.od+c.o*gl(0,1,u);
     if(c.f==='bierze'&&u>=1){T.rek[c.s][c.j]='';rysujPod(T);T.reka.visible=true;siatka(T.reka,[{l:c.u.l,x:0,y:0,z:0}])}
-    if(c.f==='kladzie'&&u>=1){T.lit[c.u.i]=c.u.l;rysuj(T);T.reka.visible=false;stuk(T,2600,.035,.22);stuk(T,900,.03,.12)}
+    if(c.f==='kladzie'&&u>=1){T.lit[c.u.i]=c.u.l;rysuj(T);T.reka.visible=false;stuk(T,'stuk',.12,{v:1.7,dl:.12})}
     if(c.f==='zgarnia'){/* łapa zsuwa wszystko do woreczka: płytki jadą przed nią */const f=mix(1.05,0,gl(.10,.92,u)),l=[];for(const p of T.stare){const dx=p.x-WOR[0],dz=p.z-WOR[1],r=hypot(dx,dz),n=min(r,f);if(n<.055)continue;l.push({...p,x:WOR[0]+dx/r*n,z:WOR[1]+dz/r*n,y:.0186+HP/2+(n<r?.4*HP:0)})}T.pl.rotation.y=T.kat=T.rot=0;siatka(T.kaf,l);if(u>=1){T.lit=Array(N*N).fill('');rysuj(T)}}
-    if(c.f==='dobiera'){const R=T.rek[c.s];c.bylo??=c.od?Array(7).fill(''):[...R];c.nowe??=(()=>{const z=[...c.po];for(const x of c.bylo)if(x){const j=z.indexOf(x);if(j>=0)z.splice(j,1)}return z})();const wol=c.bylo.map((x,j)=>x?-1:j).filter(j=>j>=0),n=min(wol.length,c.nowe.length),k=round(gl(.18,.95,u)*n);if(c.k!==k){c.k=k;const r=[...c.bylo];for(let i=0;i<k;i++)r[wol[i]]=c.nowe[i];T.rek[c.s]=r;rysujPod(T);if(k)stuk(T,2300,.03,.10)}c.wol=wol}
+    if(c.f==='dobiera'){const R=T.rek[c.s];c.bylo??=c.od?Array(7).fill(''):[...R];c.nowe??=(()=>{const z=[...c.po];for(const x of c.bylo)if(x){const j=z.indexOf(x);if(j>=0)z.splice(j,1)}return z})();const wol=c.bylo.map((x,j)=>x?-1:j).filter(j=>j>=0),n=min(wol.length,c.nowe.length),k=round(gl(.18,.95,u)*n);if(c.k!==k){c.k=k;const r=[...c.bylo];for(let i=0;i<k;i++)r[wol[i]]=c.nowe[i];T.rek[c.s]=r;rysujPod(T);if(k)stuk(T,'stuk',.07,{v:1.9,dl:.10})}c.wol=wol}
     if(u>=1){A.i++;A.t=0;if(c.f==='obraca'){T.rot=c.r;T.kat=c.r*PI/2}}}
 
   /* ---------- łapy, pochylenie, wzrok ---------- */

@@ -1,5 +1,6 @@
 /* Jaskinia, w której kapie: na końcu większych nacieków zbiera się kropla, robi się ciężka, spada i pluska tam, gdzie naprawdę doleci – w strumyk,
    w kałużę, na czubek stalagmitu albo na skałę. Kręgi, bryzgi i dźwięk biorą się z tej samej chwili. Skała jest mokra: spływa po niej cienka błona wody. */
+import {graj} from './nagrania.js';
 import * as X from './silnik.js';
 import {DX,DZ,ziemia,scena} from './kras-plac.js';
 const {THREE,V,gl,mix,kl,rng,fbm,mat,czas,wstrzyk,dotyk,daj,cele}=X,{sin,cos,PI,abs,min,max,hypot,sqrt,floor}=Math;
@@ -52,8 +53,7 @@ vec4 q=viewMatrix*vec4(c,1.);q.xy+=vQ*.0085*(.6+hK(aT.w+1.3))*zy;gl_Position=zy>
     `varying vec2 vQ;varying float vT,vW;void main(){float r=length(vQ);if(r>1.)discard;float a;if(vW>.5){float f=vT*.72;a=0.;for(int i=0;i<3;i++){float R=f-float(i)*.17;if(R>0.)a+=exp(-pow((r-R)*mix(26.,13.,clamp(R,0.,1.)),2.))*(1.-float(i)*.26);}a*=smoothstep(1.,.55,r)*exp(-vT*1.7)*.62;}else a=smoothstep(1.,.2,r)*exp(-vT*5.)*.55;gl_FragColor=vec4(vec3(.80,.90,.94)*uJ,a);}`,{polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3}),1,4);
   const c=(es,pl,x,y,z,R,dal)=>cele.push({es,pl,p:V(x,y,z),r:R,q:V(x,y+.15,z),dal});const k=kal[0],s=L.find(q=>!q.w)||L[0];if(k)c('el charco','kałuża',k[0],k[1],k[2],k[3]*.8,12);if(s)c('la gota','kropla',s.x,s.y,s.z,.16,9);return kal}
 /* plusk kropli: krótki, coraz wyższy ton (w wodzie niższy i pełniejszy), a za nim dwa odbicia od ścian */
-function kap(sila,woda,pan){const c=window.Glosnia?.ctx?.();if(!c||c.state!=='running')return;const t=c.currentTime+.01,f=woda?620+Math.random()*620:1700+Math.random()*1300,wy=c.createStereoPanner?c.createStereoPanner():c.createGain();if(wy.pan)wy.pan.value=kl(pan,-.9,.9);wy.connect(c.destination);
-  for(const [d,g] of [[0,1],[.13+Math.random()*.05,.30],[.31+Math.random()*.08,.13]]){const o=c.createOscillator(),v=c.createGain(),T=woda?.085:.030;o.type='sine';o.frequency.setValueAtTime(f,t+d);o.frequency.exponentialRampToValueAtTime(f*(woda?2.3:1.25),t+d+T*.8);v.gain.setValueAtTime(0,t+d);v.gain.linearRampToValueAtTime(sila*g*(woda?.060:.032),t+d+.004);v.gain.exponentialRampToValueAtTime(.0004,t+d+T);o.connect(v).connect(wy);o.start(t+d);o.stop(t+d+T+.02)}setTimeout(()=>wy.disconnect(),900)}
+function kap(sila,woda,pan){graj('kropla',sila*(woda?.16:.07),{v:woda?.8+Math.random()*.4:1.5+Math.random()*.5,pan:kl(pan,-.9,.9)})}
 /* co klatkę; jasno – ile światła jest w jaskini, slychac – czy osoba grająca jest w środku */
 export function tykGoteo(kam,jasno,slychac){if(!kr)return;const p=kam.position,d=hypot(p.x-73-DX,p.z-64-DZ),wid=d<26&&p.y<2;kr.visible=wid;br.visible=wid;kg.visible=wid;if(!wid)return;for(const q of [kr,br,kg])q.material.uniforms.uJ.value=mix(.42,.86,jasno);
   const t=czas.value;if(!slychac||t<ostatnie||t-ostatnie>1){ostatnie=t;for(const q of L)q.n=floor((t+q.f-q.T+CZEKA-sqrt(2*(q.y-q.d)/G))/q.T);return}ostatnie=t;

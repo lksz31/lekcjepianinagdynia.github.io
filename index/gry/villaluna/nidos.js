@@ -1,6 +1,7 @@
 /* Gniazda jaskółek pod okapami domów. Czarka z grudek błota przylepiona do ściany tuż pod gzymsem; para jaskółek poprawia ją, wysiaduje,
    a potem przez cały dzień nosi owady: młode wystawiają głowy i otwierają dzioby, gdy któreś z rodziców nadlatuje. W nocy śpią wszystkie.
    Etap gniazda wynika z numeru dnia, więc każda osoba widzi to samo. Jaskółki nad placem latają osobno w ptaki.js. */
+import {graj} from './nagrania.js';
 import * as X from './silnik.js';
 import {DOMY} from './izby.js';
 const {THREE,V,rng,scena,macierz,daj,grupa,w,klocek,decha,kl,gl,mix,dotyk}=X,{sin,cos,PI,abs,hypot,min,max,floor,atan2,pow,random:L}=Math;
@@ -61,7 +62,7 @@ export function stworzNidos({P,zapisz,poznaj,mow,cicho=()=>false}){
     if(D<.4){/* noc: jedna śpi w gnieździe (jeśli nie ma w nim dużych młodych), druga na brzegu */if(!wsr&&!siedzi&&et!=='crias'&&q.t>1)q.st='wsrodku';return}
     if(wsr){/* zmiana: wylatuje dopiero, gdy druga wróci */if(!wys?q.t>1+q.i:q.t>14&&drugi.st==='brzeg'){q.st='lot';q.t=0;plan(q)}return}
     if(q.t<(q.ile||2))return;if(wys&&!siedzi){q.st='wsrodku';q.t=0;return}if(wys&&siedzi&&q.t<(q.ile||2)+1.2)return;if(D<.75&&q.t<30&&q.i)return;q.st='lot';q.t=0;plan(q)}
-  function pisk(d){const c=window.Glosnia?.ctx?.();if(!c||c.state!=='running'||cicho())return;const t=c.currentTime,v0=.010*pow(1-d/11,1.5);for(let i=0;i<9;i++){const o=c.createOscillator(),v=c.createGain(),u=t+.02+i*.085+L()*.03,f=4700+L()*900;o.frequency.setValueAtTime(f,u);o.frequency.exponentialRampToValueAtTime(f*.86,u+.05);v.gain.setValueAtTime(.0001,u);v.gain.exponentialRampToValueAtTime(v0*(.5+L()*.5),u+.012);v.gain.exponentialRampToValueAtTime(.0002,u+.055);o.connect(v).connect(c.destination);o.start(u);o.stop(u+.07)}}
+  /* pisklęta: te same głosy oknówek, tylko wyższe i cichsze */function pisk(d){if(!cicho())graj('jaskolka',.05*pow(1-d/11,1.5),{nr:2+(L()*2|0),v:1.35,dl:.8})}
   const mac=(x,y,z,rx,ry,rz,sc)=>m1.compose(p.set(x,y,z),q4.setFromEuler(eu.set(rx,ry,rz,'YXZ')),s.setScalar(sc));
   function tyk(dt,h,dz){if(!G){if(!DOMY.maria)return;buduj()}T+=dt;const D=gl(5.9,6.6,h)*gl(20.9,20.2,h);let nc=0,ns=0,nz=0,ng=0,nd=0;const od=g=>hypot(g.x-X.kam.position.x,g.z-X.kam.position.z);
     for(const g of G){const [et,r]=etap(g,dz),d=od(g);g.et=et;g.d=d;g.g.visible=d<75;const lad=g.et0!==undefined&&(abs(dz-g.dz)>0||abs(h-g.h)>1);g.dz=dz;g.h=h;if(lad||g.et0===undefined)for(const q of g.par){/* po śnie albo przy wejściu do gry każda jest tam, gdzie o tej porze powinna */q.st=D>.4&&!(et==='huevos'&&!q.i)?'lot':et!=='crias'&&!q.i?'wsrodku':'brzeg';q.nowa=q.st==='lot'?1:0;q.t=D>.4?0:9}g.et0=et;

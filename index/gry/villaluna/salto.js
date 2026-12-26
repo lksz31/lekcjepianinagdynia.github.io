@@ -1,6 +1,7 @@
 /* Skok z wodospadu: woda ze strumyka wypada ze szczeliny w ścianie kanionu, kilkanaście metrów nad jeziorkiem. Z półki obok da się skoczyć (spacja albo klik w wodę w dole):
    tor lotu jest policzony z góry i kończy się zawsze tam, gdzie najgłębiej, więc nie ma w co uderzyć. Potem chwila pod wodą, wypłynięcie
    i pływanie aż do miejsca, gdzie znowu sięga się dna. Do jeziorka można też wejść z brzegu, a tak samo pływa się w jeziorze przy jaskini. Lot widać u obu osób, bo leci zwykłe położenie. */
+import {graj} from './nagrania.js';
 import * as X from './silnik.js';
 import {ziemia} from './swiat.js';
 import {zWodosp,KRAS,odplyw,jezD} from './kras.js';
@@ -13,7 +14,7 @@ export const wJeziorku=(x,z)=>x>82.6&&x<101&&z>54&&z<70&&(hypot(x-KRAS.lej[0],z-
 const LAGO={y:KRAS.woda},wLago=(x,z)=>x>2&&x<40&&z>66&&z<106&&jezD(x,z)<.6;
 /* woda, w której się pływa: {y} – lustro */
 export const strefa=(x,z)=>wJeziorku(x,z)?JEZ:wLago(x,z)?LAGO:null;
-export function stworzSkok({ja,DZ,szur,doSiebie,wolneRece,osoby}){
+export function stworzSkok({ja,DZ,doSiebie,wolneRece,osoby}){
   /* ---------- plusk: krople, kręgi i bąble ---------- */
   const N=X.dotyk?40:90,r=rng(5511),kropla=new THREE.MeshStandardMaterial({color:0xe6f4f4,roughness:.15,transparent:true,opacity:.85}),M=new THREE.InstancedMesh(new THREE.SphereGeometry(1,7,5),kropla,N),lec=[],o=new THREE.Object3D(),NIC=new THREE.Matrix4().makeScale(0,0,0);
   for(let i=0;i<N;i++){lec.push(null);M.setMatrixAt(i,NIC)}M.frustumCulled=false;M.visible=false;M.renderOrder=5;scena.add(M);
@@ -28,25 +29,25 @@ export function stworzSkok({ja,DZ,szur,doSiebie,wolneRece,osoby}){
   const przyProgu=()=>!ja.jask&&!ja.lot&&!ja.plyn&&ja.x>PROG.x0&&ja.x<PROG.x1&&ja.z>PROG.z0&&ja.z<PROG.z1&&ja.y<-5.5&&ja.y>-9;
   const naZewnatrz=()=>sin(ja.k)>.62;
   function skocz(){if(!przyProgu())return false;if(!wolneRece()){doSiebie('Con las manos ocupadas, no.');return true}
-    const y0=ja.y,H=y0+1.0-JEZ.y,T=(V0+sqrt(V0*V0+2*G*H))/G;ja.lot={f:'lot',t:0,T,x0:ja.x,z0:ja.z,y0,x1:JEZ.x,z1:JEZ.z+(r()-.5)*.8};ja.idzie=ja.praca=null;ja.vx=ja.vz=0;ja.vs=ja.sk=0;DZ.krok('');szur(520,1.6,.05,.5);return true}
+    const y0=ja.y,H=y0+1.0-JEZ.y,T=(V0+sqrt(V0*V0+2*G*H))/G;ja.lot={f:'lot',t:0,T,x0:ja.x,z0:ja.z,y0,x1:JEZ.x,z1:JEZ.z+(r()-.5)*.8};ja.idzie=ja.praca=null;ja.vx=ja.vz=0;ja.vs=ja.sk=0;DZ.krok('');return true}
   /* zwraca true, dopóki lot albo woda same prowadzą */
   function lec_(dt){const q=ja.lot;q.t+=dt;
     if(q.f==='lot'){const k=min(1,q.t/q.T),bok=1-Math.pow(1-min(1,k*1.9),3);ja.x=mix(q.x0,q.x1,k);ja.z=mix(q.z0,q.z1,bok);ja.y=q.y0+V0*q.t-G/2*q.t*q.t;ja.oczy=mix(ja.oczy,1.36,1-exp(-dt*6));ja.g=mix(ja.g,k<.25?-.25:-.62,1-exp(-dt*2.4));
-      if(k>=1){q.f='pod';q.t=0;q.v=-V0*0-sqrt(2*G*max(1,q.y0-JEZ.y));q.y=ja.y;DZ.plusk();szur(380,.9,.34,.6);setTimeout(()=>szur(1500,1.1,.12,.5),130);chlup(ja.x,ja.z,1)}}
+      if(k>=1){q.f='pod';q.t=0;q.v=-V0*0-sqrt(2*G*max(1,q.y0-JEZ.y));q.y=ja.y;DZ.plusk();graj('plusk',.34,{nr:0,v:.72});graj('plusk',.16,{nr:0,v:1.05,za:.13});chlup(ja.x,ja.z,1)}}
     else{/* woda hamuje, potem wypycha do góry */const dno=ziemia(ja.x,ja.z)+.35-ja.oczy*.35,cel=JEZ.y+.20-ja.oczy;q.v+=((cel-ja.y)*7.5+1.2-q.v*3.4*(1+abs(q.v)*.16))*dt;ja.y=max(dno,ja.y+q.v*dt);if(ja.y===dno)q.v=max(0,q.v);ja.x+=.45*dt;ja.g=mix(ja.g,.12,1-exp(-dt*1.6));
-      if(q.t>.9&&ja.y>cel-.10){ja.lot=null;ja.plyn=1;lus=JEZ.y;brod=0;szur(1300,.5,.12,.6);chlup(ja.x,ja.z,.35);if(!mok++)doSiebie('¡Qué fría está el agua! ¡Otra vez!')}}
+      if(q.t>.9&&ja.y>cel-.10){ja.lot=null;ja.plyn=1;lus=JEZ.y;brod=0;graj('chlup',.16);chlup(ja.x,ja.z,.35);if(!mok++)doSiebie('¡Qué fría está el agua! ¡Otra vez!')}}
     return true}
   /* pływanie: a – w bok, b – do przodu */
   function plyn(dt,a,b,odbij){const l=hypot(a,b),t=1-exp(-dt*3.2),s=sin(ja.k),c=cos(ja.k),v=l>1?1.9/l:1.9,cel=lus+.17+.035*sin(czas.value*1.9)+.02*sin(czas.value*3.1+1)-ja.oczy;
     ja.vx=mix(ja.vx,(s*b-c*a)*v,t);ja.vz=mix(ja.vz,(c*b+s*a)*v,t);const x0=ja.x,z0=ja.z,ok=(x,z)=>strefa(x,z)?.y===lus&&ziemia(x,z)<lus+.12;let [nx,nz]=odbij(ja.x+ja.vx*dt,ja.z+ja.vz*dt);
     if(ok(nx,nz)){ja.x=nx;ja.z=nz}else if(ok(nx,z0)){ja.x=nx;ja.vz*=.5}else if(ok(x0,nz)){ja.z=nz;ja.vx*=.5}else ja.vx=ja.vz=0;
-    ja.y=mix(ja.y,cel,1-exp(-dt*5));ja.oczy=mix(ja.oczy,1.36,1-exp(-dt*6));const pr=hypot(ja.x-x0,ja.z-z0)/max(dt,.001);if((brod+=pr*dt)>1.35){brod=0;szur(800+r()*300,.34,.055,.6)}
+    ja.y=mix(ja.y,cel,1-exp(-dt*5));ja.oczy=mix(ja.oczy,1.36,1-exp(-dt*6));const pr=hypot(ja.x-x0,ja.z-z0)/max(dt,.001);if((brod+=pr*dt)>1.35){brod=0;graj('chlup',.10)}
     if(ziemia(ja.x,ja.z)>lus-.74){ja.plyn=0;ja.dobre=[ja.x,ja.z,ja.y]}return pr*.25}
   const byli={};
   return{przyProgu,skocz,wolno:()=>wolneRece(),
     /* spacja: na progu, twarzą do wody */
     spacja:()=>przyProgu()&&naZewnatrz()?skocz():false,
-    idz(dt,a,b,odbij){if(ja.lot){lec_(dt);return 0}const s=!ja.plyn&&!ja.jask?strefa(ja.x,ja.z):null;if(s&&ja.y<s.y-.3&&ziemia(ja.x,ja.z)<s.y-.86){lus=s.y;ja.plyn=1;brod=0;ja.idzie=null;if(s===LAGO){szur(900,.4,.08,.6);for(const k of kregi){k.t=-k.i*.28;k.s=.3;k.m.position.set(ja.x,lus+.035+k.i*.004,ja.z)}if(!grunt++)doSiebie('Aquí ya no toco el fondo.')}}return ja.plyn?plyn(dt,a,b,odbij):null},
+    idz(dt,a,b,odbij){if(ja.lot){lec_(dt);return 0}const s=!ja.plyn&&!ja.jask?strefa(ja.x,ja.z):null;if(s&&ja.y<s.y-.3&&ziemia(ja.x,ja.z)<s.y-.86){lus=s.y;ja.plyn=1;brod=0;ja.idzie=null;if(s===LAGO){graj('chlup',.14);for(const k of kregi){k.t=-k.i*.28;k.s=.3;k.m.position.set(ja.x,lus+.035+k.i*.004,ja.z)}if(!grunt++)doSiebie('Aquí ya no toco el fondo.')}}return ja.plyn?plyn(dt,a,b,odbij):null},
     oferty(daje,patrzy,of){if(przyProgu()&&naZewnatrz()&&wolneRece())daje(max(patrzy(85.4,-10.2,JEZ.z,7,2.4),patrzy(JEZ.x,JEZ.y,JEZ.z,17,5)*.9),()=>of('la cascada','wodospad','Salta al agua',skocz))},
     tyk(dt,kam){tykWody(dt);woda(ja.jask?0:(ja.lot?.f==='pod'||ja.plyn)&&kam.position.y<(ja.plyn?lus:JEZ.y)-.02?min(1,((ja.plyn?lus:JEZ.y)-kam.position.y)/1.6)+.001:0);
       /* druga osoba skacze: plusk widać także u nas */for(const i in osoby){const q=osoby[i],b=byli[i];if(q.jest&&b!==undefined&&b>JEZ.y+.9&&q.y<=JEZ.y+.9&&hypot(q.x-JEZ.x,q.z-JEZ.z)<2.4)chlup(q.x,q.z,1);byli[i]=q.jest?q.y:undefined}}}}

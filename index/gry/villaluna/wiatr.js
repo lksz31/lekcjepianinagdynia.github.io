@@ -1,5 +1,6 @@
 /* Wiatr: porywy, które słychać, widać po trawie i moście, a czasem też po malowanych smugach i unoszonych liściach.
    Dźwięk powstaje na żywo z szumu; każda osoba słyszy wiatr tam, gdzie sama stoi. */
+import {petla} from './nagrania.js';
 import * as X from './silnik.js';
 import {ziemia,DRZEWA} from './swiat.js';
 const {THREE,V,MOST,MORZE,scena,kam,mix,kl,gl,rng,wiatrU,spokojnie,dotyk}=X,{sin,cos,PI,random,floor,max,min,hypot}=Math;
@@ -34,12 +35,10 @@ function garsc(moc){const n=1+floor(random()*(1+moc*4));let x,z,y,d=null,naj=22;
   if(d){x=d.x;z=d.z;y=ziemia(x,z)+2.4}else{const a=wiatr.k+PI+(random()-.5)*1.3,o=8+random()*5;x=kam.position.x+sin(a)*o;z=kam.position.z+cos(a)*o;y=max(ziemia(x,z)+.4,kam.position.y-1.2)+random()*2}
   for(let i=0;i<n;i++){const l=liscie.find(q=>q.t>=q.dl);if(!l)return;Object.assign(l,{t:0,dl:5+random()*4,x:x+(random()-.5)*2.4,y:y+(random()-.5)*1.4,z:z+(random()-.5)*2.4,vx:0,vy:.6,vz:0,a:random()*6,b:random()*6,c:random()*6,s:.10+random()*.07,f:random()*9,lezy:0})}}
 /* ---------- dźwięk ---------- */
-let D=null;function dzwiek(o,moc){const c=window.Glosnia?.ctx();if(!c||c.state!=='running'&&!c.startRendering)return;
-  if(!D){const n=c.sampleRate*6|0,b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);let a=0,e=0;for(let i=0;i<n;i++){const w=random()*2-1;a=a*.97+w*.16;e=e*.80+w*.12;d[i]=a*.55+e*.5}for(let i=0;i<9000;i++){const u=i/9000;d[i]=d[i]*u+d[n-9000+i]*(1-u)}
-    const tor=(typ,f,q,g0)=>{const s=c.createBufferSource(),fi=c.createBiquadFilter(),v=c.createGain();s.buffer=b;s.loop=true;s.loopEnd=(n-9000)/c.sampleRate;fi.type=typ;fi.frequency.value=f;fi.Q.value=q;v.gain.value=0;s.connect(fi).connect(v);let w=v;if(c.createStereoPanner){const p=c.createStereoPanner();v.connect(p);p.connect(c.destination);w=p}else v.connect(c.destination);s.start(0,random()*4);return{f:fi.frequency,g:v.gain,p:w.pan,g0}};
-    D={dol:tor('lowpass',330,.5,.34),sr:tor('bandpass',620,.8,.30),gwizd:tor('bandpass',930,9,.20),lisc:tor('highpass',3000,.4,.085)}}
-  const t=c.currentTime,u=(p,v,s=.5)=>p&&p.setTargetAtTime(v,t,s),m=o.cicho?0:moc;
-  u(D.dol.g,D.dol.g0*(.16+m)*o.otw*(o.cicho?0:1));u(D.dol.f,240+260*m);u(D.sr.g,D.sr.g0*m*m*o.otw);u(D.sr.f,430+520*m,.8);u(D.gwizd.g,D.gwizd.g0*max(0,m-.45)*o.wys);u(D.gwizd.f,760+520*m+60*sin(t*2.3),.4);u(D.lisc.g,D.lisc.g0*(.10+m)*o.liscie*(o.cicho?0:1));u(D.sr.p,.5*sin(t*.23));u(D.lisc.p,.6*sin(t*.31+2));u(D.gwizd.p,.7*sin(t*.17+1))}
+/* cztery ścieżki z nagrań wiatru: szum przy ziemi, podmuch, wycie na wysokości i liście, gdy blisko są drzewa */
+const D={dol:petla('wiatr',{lp:900}),sr:petla('wiatr',{bp:700,q:.6}),gwizd:petla('wycie'),lisc:petla('wiatr',{hp:2400})};
+function dzwiek(o,moc){const c=window.Glosnia?.ctx();if(!c)return;const t=c.currentTime,m=o.cicho?0:moc,z=o.cicho?0:1;
+  D.dol.ust(.20*(.16+m)*o.otw*z,.5,{f:600+900*m});D.sr.ust(.18*m*m*o.otw,.5,{f:500+600*m,pan:.5*sin(t*.23)});D.gwizd.ust(.13*max(0,m-.45)*o.wys*z,.6,{v:.9+.2*m,pan:.7*sin(t*.17+1)});D.lisc.ust(.26*(.10+m)*o.liscie*z,.5,{pan:.6*sin(t*.31+2)})}
 /* o: {wn: w domu, jask: pod ziemią, film: czołówka ma własne dźwięki, widok: czy pokazywać smugi} */
 let nast=0;
 export function tykWiatru(t,dt,o){

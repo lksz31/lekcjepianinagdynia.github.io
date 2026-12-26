@@ -1,5 +1,6 @@
 /* Jeże: w dzień śpią w gniazdach z suchych liści, po zmroku wychodzą i do świtu obchodzą swoje ścieżki – węszą, grzebią nosem w ziemi, chrupią chrząszcze.
    Drogę liczy się z godziny, więc wszyscy widzą to samo. Kto podbiegnie, zobaczy tylko kolczastą kulkę; kto stoi spokojnie, doczeka się, aż jeż się rozwinie i pójdzie dalej. */
+import {graj} from './nagrania.js';
 import {THREE,V,kl,mix,gl,rng,w,macierz,daj,grupa,walec,scena,przeszkody,WYDEPTANE,dotyk} from './silnik.js';
 import {GODZ} from './czas.js';
 import {ziemia,grunt,CIOCIA} from './swiat.js';import {trasa} from './chodzenie.js';
@@ -39,13 +40,7 @@ function gniazdo([x,z],nr,ku){const r=rng(300+nr),y=ziemia(x,z),k=atan2(ku[0]-x,
   g.position.set(x,y,z);g.rotation.y=k;g.traverse(m=>{if(m.isMesh){m.castShadow=false;m.receiveShadow=true}});scena.add(g);return{g,k,p:V(x,y+.12,z)}}
 
 /* ---------- dźwięk: węszenie, chrupanie i szelest, tylko z bliska ---------- */
-let szumB=null;
-function szmer(co,o){const c=window.Glosnia?.ctx?.();if(!c||c.state!=='running'||document.hidden)return;szumB??=(()=>{const b=c.createBuffer(1,c.sampleRate,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b})();
-  const S=gl(7,1,o),puf=(t,dl,g,f,q)=>{const s=c.createBufferSource(),b=c.createBiquadFilter(),v=c.createGain();s.buffer=szumB;b.type='bandpass';b.Q.value=q;b.frequency.setValueAtTime(f,t);b.frequency.exponentialRampToValueAtTime(f*.72,t+dl);v.gain.setValueAtTime(.0001,t);v.gain.linearRampToValueAtTime(g*S,t+dl*.35);v.gain.exponentialRampToValueAtTime(.0001,t+dl);s.connect(b).connect(v).connect(c.destination);s.start(t,Math.random()*.6,dl+.02)};
-  let t=c.currentTime+.02;if(co==='wesz')for(let i=0;i<4+Math.random()*4;i++){puf(t,.07,.030,1150+Math.random()*500,2.2);t+=.10+Math.random()*.06}
-  else if(co==='chrup')for(let i=0;i<5;i++){puf(t,.035,.050,2600+Math.random()*1500,1.4);t+=.13+Math.random()*.09}
-  else if(co==='fuka')for(let i=0;i<3;i++){puf(t,.16,.050,820,1.1);t+=.24}
-  else for(let i=0;i<7;i++){puf(t,.05,.022,3200+Math.random()*2400,.8);t+=.05+Math.random()*.08}}
+function szmer(co,o){if(document.hidden)return;const S=gl(7,1,o);if(co==='wesz')graj('wesz',.10*S,{v:1.35});else if(co==='chrup')for(let i=0;i<4;i++)graj('gryz',.07*S,{v:1.4,za:i*.2+Math.random()*.06});else if(co==='fuka')for(let i=0;i<3;i++)graj('dmuch',.12*S,{v:1.3,za:i*.26});else graj('szelest',.07*S,{v:1.15,dl:.6})}
 
 /* ---------- droga: czas od zmroku → miejsce i zajęcie ---------- */
 let L=null,LU=new Map();

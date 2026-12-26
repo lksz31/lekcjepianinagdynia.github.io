@@ -3,6 +3,7 @@
    kłody jest drewno do budowy. S.pnie = {numer drzewa: {k – w którą stronę padło, n – ile kłód, g – 0–3 ile gałęzi obciętych,
    c – maska cięć, w – maska kłód już osobno, dz – dzień}}, S.kob = {kozioł: {c – ruchy piły, kto, n – ile kłód już przepiłowano}}.
    Same kłody to rzeczy z ladunek.js (rodzaj 'tronco'). */
+import {graj} from './nagrania.js';
 import * as X from './silnik.js';
 import * as W from './swiat.js';
 import {rodzaj} from './ladunek.js';
@@ -21,7 +22,7 @@ function koziolG(){const kij=(a,b,g,k)=>{const d=b.clone().sub(a),l=walec(g*.92,
   for(const z of [-.30,.30])for(const q of [-1,1])kij(V(q*.34,0,z+q*.022),V(-q*.20,.80,z+q*.022),.032,q>0?0xb98f60:0xa98050);for(const [x,y] of [[.17,.25],[-.17,.25],[0,.49]])kij(V(x,y,-.40),V(x,y,.40),.024,0x94714c);for(const z of [-.30,.30])daj('zelazo',new THREE.SphereGeometry(.020,8,6),0,.49,z+.05)}
 /* piła ramowa: brzeszczot wzdłuż x, rączki na końcach, u góry skręcony sznur */
 function pilaG(){daj('metal',klocek(.70,.042,.004),0,.021,0,0,0,0,0xc8d0d6);for(let i=0;i<34;i++)daj('metal',new THREE.ConeGeometry(.009,.014,4),-.335+i*.0203,-.005,0,0,PI,0,0xaab4bc);for(const q of [-1,1]){daj('drewno',walec(.013,.018,.34,8),q*.345,.13,0,0,0,q*.05,0xa9794a);daj('drewno',new THREE.SphereGeometry(.019,10,8),q*.352,-.035,0,0,0,0,0x8a5f38)}daj('drewno',walec(.011,.011,.68,8).rotateZ(PI/2),0,.14,0,0,0,0,0xb98a5a);daj('lina',walec(.007,.007,.70,6).rotateZ(PI/2),0,.285,0,0,0,0,0xd8c49a);daj('drewno',klocek(.016,.15,.010),.02,.22,.004,0,0,0,0x8a5f38)}
-export function stworzDrwa({ja,P,S,nr,osoby,npc,gosc,zrob,rozglos,dar,ladunek,odbij,wybierz,zamach,odpryski,szur,DZ,czas,poznaj,kartka,mow}){
+export function stworzDrwa({ja,P,S,nr,osoby,npc,gosc,zrob,rozglos,dar,ladunek,odbij,wybierz,zamach,odpryski,DZ,czas,poznaj,kartka,mow}){
   const ob={},koz={};let pierwszy=true,moje=null,piluje=null;
   const pnie=()=>S()?.pnie||{},ma=(m,i)=>!!(m&(1<<i));
   const _q=new THREE.Quaternion(),_y=new THREE.Quaternion(),_o=V(),_p=V(),_r=V(),GORA=V(0,1,0);
@@ -56,7 +57,7 @@ export function stworzDrwa({ja,P,S,nr,osoby,npc,gosc,zrob,rozglos,dar,ladunek,od
   function kladz(m,d,p,j){const u=poz(d,p.k,j),l=linia(d,p),f=grub(j)/R0;m.position.set(u.x,naLinii(d,p,j+.5),u.z);m.rotation.set(-atan2(l[1]-l[0],l[2]),p.k,0,'YXZ');m.scale.set(f,f,1.012)}
   function tykPnia(id,p,dt){const d=W.DRZEWA[id];if(!d)return;const o=ob[id]||postaw(id,p,d);
     if(p.g<3){/* pada: powoli rusza, potem coraz szybciej, i lekko odbija od ziemi */
-      o.t+=dt;const y0=W.ziemia(d.x,d.z),L=3.2*d.s,sk=atan2(W.ziemia(d.x+sin(p.k)*L,d.z+cos(p.k)*L)-y0,L),A=PI/2-sk-.06;let a=min(A,o.t*o.t*.62+o.t*.05);if(a>=A){o.tl??=o.t;const u=o.t-o.tl;a=A-.06*abs(sin(u*7))*Math.exp(-u*3.4);if(!o.huk&&o.t<8){o.huk=1;if(moje===+id){moje=null;szur(300,.5,.3);DZ.stuk()}}}
+      o.t+=dt;const y0=W.ziemia(d.x,d.z),L=3.2*d.s,sk=atan2(W.ziemia(d.x+sin(p.k)*L,d.z+cos(p.k)*L)-y0,L),A=PI/2-sk-.06;let a=min(A,o.t*o.t*.62+o.t*.05);if(a>=A){o.tl??=o.t;const u=o.t-o.tl;a=A-.06*abs(sin(u*7))*Math.exp(-u*3.4);if(!o.huk&&o.t<8){o.huk=1;if(moje===+id){moje=null;graj('trzask',.26,{v:.62});graj('szelest',.10,{za:.1})}}}
       const e=a/A;_q.setFromAxisAngle(_o.set(cos(p.k),0,-sin(p.k)),a);_y.setFromAxisAngle(GORA,d.k);d.g.quaternion.copy(_q).multiply(_y);d.g.position.set(d.x+sin(p.k)*.30*d.s*e,y0-.05+e*(.20*d.s+.05),d.z+cos(p.k)*.30*d.s*e);d.g.visible=true}
     else if(d.g.visible)d.g.visible=false;
     linia(d,p);if(o.lk!==d.linK){o.lk=d.linK;o.k='';for(const l of [o.kl,o.kr])l.forEach((m,i)=>{m&&o.gr.remove(m);l[i]=null});for(const g of o.ga)g.position.y=W.ziemia(g.position.x,g.position.z);o.prz.forEach((q,j)=>q.y=poz(d,p.k,j).y)}
@@ -78,7 +79,7 @@ export function stworzDrwa({ja,P,S,nr,osoby,npc,gosc,zrob,rozglos,dar,ladunek,od
       if(c!==o.c){if(!pierwszy&&(c>o.c||b?.n!==o.n)&&b.kto!==nr()){o.ruch=0;const kt=osoby[b.kto];if(kt)o.str=bok(o,kt)}o.c=c}o.n=b?.n;o.kto=b?.kto;o.ruch+=dt;o.tr.visible=!!b?.n||c>0;o.tr.scale.setScalar(min(1,.35+(b?.n||0)*.12));
       const m=kl(o.ruch/.5,0,1),sz=jest?(m<1?sin(m*PI*2)*.15:0):0;if(jest)o.pi.position.set(o.str*.16+sz,WYS+.236-(c/RUCHY)*.215,0),o.pi.rotation.set(0,0,0);else o.pi.position.set(.05,.47,.39),o.pi.rotation.set(.12,0,.06)}}
   const bok=(o,q)=>((q.x-o.x)*cos(o.kk)-(q.z-o.z)*sin(o.kk))>=0?1:-1;
-  function pilij(j){const o=koz[j];if(!o||!o.jest||ja.zajete>czas.value)return;ja.zajete=czas.value+.52;o.str=bok(o,ja);o.ruch=0;piluje={o,t:czas.value};szur(2300,.24,.15,3);setTimeout(()=>szur(1700,.20,.12,3),250);poznaj('la sierra','piła',null,true);odpryski({p:V(o.x,o.y+WYS+.02,o.z),n:V(0,.1,0),x:o.x,y:o.y+WYS+.02,z:o.z},0xe6c890);zrob('drwa',{co:'pila',j})}
+  function pilij(j){const o=koz[j];if(!o||!o.jest||ja.zajete>czas.value)return;ja.zajete=czas.value+.52;o.str=bok(o,ja);o.ruch=0;piluje={o,t:czas.value};graj('pila',.20);poznaj('la sierra','piła',null,true);odpryski({p:V(o.x,o.y+WYS+.02,o.z),n:V(0,.1,0),x:o.x,y:o.y+WYS+.02,z:o.z},0xe6c890);zrob('drwa',{co:'pila',j})}
   /* dwa punkty dla łap przy piłowaniu: jedna na rączce piły, druga przytrzymuje kłodę */
   function punkty(o){o.pi.updateWorldMatrix(true,false);_p.set(o.str*.350,.10,0).applyMatrix4(o.pi.matrixWorld);_r.set(o.str*.05,WYS+.236,o.str*.27).applyMatrix4(o.g.matrixWorld);return[_r,_p]}
   const T={

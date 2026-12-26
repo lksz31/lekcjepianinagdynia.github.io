@@ -2,6 +2,7 @@
    Po południu zdejmuje, składa na pół i jeszcze raz na pół, układa w koszu i zanosi do domu. Co jest czyimś ubraniem, trafia na niego:
    fartuch wkłada się od razu przy sznurze, koszulkę i sukienkę dzieci mają na sobie od następnego ranka do kolejnego prania.
    Klamerki zostają na sznurze. Stoi tu: słupy i sznur przy młynie (era.js: pranie), za dachem pralni (zapasy.js: pralnia), kosz pod sznurem albo obok drzwi. */
+import {graj} from './nagrania.js';
 import * as X from './silnik.js';
 import * as W from './swiat.js';
 import {kij,obrecz} from './obejscia.js';
@@ -27,9 +28,9 @@ function tkanina(it){const g=new THREE.BufferGeometry(),n=(NU+1)*(NV+1),kol=new 
 const KOSZ=()=>grupa(()=>{for(let i=0;i<8;i++)daj('kolor',obrecz(.185+i*.006,.013,26).rotateX(PI/2),0,.014+i*.026,0,0,0,0,i%2?0xc09a5c:0xa87a44);daj('kolor',obrecz(.236,.015,28).rotateX(PI/2),0,.215,0,0,0,0,0xb98a52);for(let i=0;i<22;i++){const a=i/22*2*PI;kij(sin(a)*.183,0,cos(a)*.183,sin(a)*.232,.215,cos(a)*.232,.0055,0xc8a468,'kolor')}daj('kolor',walec(.182,.180,.012,24),0,.007,0,0,0,0,0x9a7040);for(const e of [-1,1])daj('kolor',obrecz(.050,.010,12,PI),e*.238,.215,0,PI/2,0,0,0xa87a44)});
 
 export function stworzColada(G){
-  const {npc,ja,P,LUDZIE,zapisz,mow,doSiebie,lubGo,poznaj,szur,zrob}=G,S=()=>G.S(),L_={},_i=new THREE.Matrix4();let T=0;
+  const {npc,ja,P,LUDZIE,zapisz,mow,doSiebie,lubGo,poznaj,zrob}=G,S=()=>G.S(),L_={},_i=new THREE.Matrix4();let T=0;
   /* szelest tkaniny (i trzask klamerki), słychać go tylko z bliska */
-  const szel=(o,klam)=>{const g=1-hypot(o.x-ja.x,o.z-ja.z)/10;if(g<=0||!szur)return;szur(1500+500*Math.random(),.26,.05*g,.7);if(klam)szur(2700,.035,.10*g,3)};
+  const szel=(o,klam)=>{const g=1-hypot(o.x-ja.x,o.z-ja.z)/10;if(g<=0)return;graj('szelest',.05*g,{v:.8,dl:.5});if(klam)graj('noz',.08*g,{v:1.3})};
   const dzien=()=>S().dz-(S().h<5?1:0),pierze=(L,dz)=>dz>0&&(dz+L.o.od)%2===0,HD=L=>{const h=S().h;return h<5?h+24:h};
   function zbuduj(id){const s=SZNURY[id],o=PRANIE[id];if(!s||!o||!npc[o.kto])return null;const d=V().subVectors(s.b,s.a),dl=hypot(d.x,d.z);d.set(d.x/dl,0,d.z/dl);
     const L={id,o,a:s.a,b:s.b,dl,d,n:V(-d.z,0,d.x),ry:atan2(-d.z,d.x),st:'',i:0,t:0,sch:0,it:[],y:t=>mix(s.a.y,s.b.y,t)-sin(PI*kl(t,0,1))*s.zw,kosz:KOSZ(),kp:V(),kk:0};scena.add(L.kosz);
