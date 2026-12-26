@@ -1603,6 +1603,7 @@ el abasto|zaopatrzenie; dar abasto: nadążać|od abastar „wystarczać”, jak
 tacaño|skąpy|pochodzenie niepewne, może od hebrajskiego słowa „układ, plan”
 alrededor|dookoła|dawniej al derredor, z łac. retro „do tyłu”
 la almendra|migdał|łac. amygdala, z greki
+el rocío|rosa (krople na trawie o świcie)|łac. roscidus „zroszony”; por. rociar „spryskiwać”
 el nudo|węzeł|łac. nodus
 la verja|furtka, krata|łac. virga „pręt”
 el cerdo|świnia|od cerda „szczecina”
