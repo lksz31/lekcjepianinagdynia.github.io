@@ -499,6 +499,29 @@ temporal|chwilowy|łac. temporalis
 `;
 /* rzeczowniki z rodzajnikiem */
 export const RZECZOWN=`
+la tabla de cortar|deska do krojenia|
+la cuchara de palo|drewniana łyżka|
+el plato hondo|głęboki talerz|
+el vapor|para (wodna)|łac. vapor
+la bolsa de red|siatka na zakupy|
+la compra|zakupy|od comprar „kupować”
+la rodaja|plasterek|od rueda „koło”
+las lentejas|soczewica|łac. lenticula
+el potaje|gęsta zupa|franc. potage, od pot „garnek”
+el potaje de garbanzos|gęsta zupa z ciecierzycy|
+el pisto|duszone warzywa|łac. pistus „utłuczony”
+la crema|krem|franc. crème
+la crema de calabacín|krem z cukinii|
+la crema de calabaza|krem z dyni|
+el arroz|ryż|arab. ar-ruzz, z greki
+el arroz con tomate|ryż z pomidorami|
+el arroz con verduras|ryż z warzywami|
+la sopa de zanahoria|zupa marchewkowa|
+la sopa de ajo|zupa czosnkowa|
+la sopa de cebolla|zupa cebulowa|
+las patatas con queso|ziemniaki z serem|
+las patatas viudas|ziemniaki bez mięsa (dosł. wdowy)|
+la viuda|wdowa|łac. vidua
 boñiga|krowi placek|pochodzenie niepewne, prawdopodobnie przedrzymskie
 escarabajo|żuk|łac. ludowa scarabaius, od scarabaeus
 hormiga|mrówka|łac. formica

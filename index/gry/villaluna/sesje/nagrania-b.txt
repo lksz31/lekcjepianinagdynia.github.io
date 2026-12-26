@@ -513,3 +513,54 @@ N512|maria|Limpian el prado mejor que yo. Y no piden queso.|insectos.js
 N513|benito|Un grano cada una. Yo las llamo socias.|insectos.js
 N514|nico|¿Más grande que él? ¡Yo quiero verlo!|insectos.js
 N515|luis|La crisopa. De lejos parece un hada. De cerca, para una larva, es un león.|insectos.js
+N516|maria|Patatas con queso. El queso no lo vendo todo, me lo como yo.|cocina.js
+N517|maria|Sopa de zanahoria. Las vacas también la quieren, pero hoy no.|cocina.js
+N518|carmen|Lentejas. Si quieres, las comes, y si no, las dejas. Eso decía mi madre.|cocina.js
+N519|carmen|Potaje de garbanzos. Con cuatro bocas en casa, la olla nunca es grande.|cocina.js
+N520|kram|Pisto. Lo que no se vende, se cena.|cocina.js
+N521|kram|Crema de calabacín. Hoy nadie quería calabacines. Mejor para mí.|cocina.js
+N522|pedro|Lentejas. Ayer también. Y mañana.|cocina.js
+N523|ines|Arroz con verduras. Ando todo el día y tengo un hambre de lobo.|cocina.js
+N524|ines|Sopa de ajo. Con el pan de ayer sale más rica.|cocina.js
+N525|luis|Arroz con tomate. Mis alumnos se equivocan mucho. Yo, cocinando, más.|cocina.js
+N526|luis|Patatas viudas. Se llaman así porque van sin carne.|cocina.js
+N527|luz|Sopa de cebolla. Lloras un poco y luego cenas bien.|cocina.js
+N528|luz|Crema de calabaza. No es magia: es paciencia.|cocina.js
+N529|trini|Pepa no quiere cebolla.|cocina.js
+N530|carmen|Pepa no tiene boca.|cocina.js
+N531|trini|Por eso no la quiere.|cocina.js
+N532|benito|Tiene razón la niña.|cocina.js
+N533|carmen|Come la tuya y la de Pepa.|cocina.js
+N534|trini|¿Tú te comes la cebolla?|cocina.js
+N535|nico|Papá, haces ruido con la cuchara.|cocina.js
+N536|benito|No soy yo. Es el molino, que me ha enseñado.|cocina.js
+N537|carmen|Pues enséñale tú a estar callado.|cocina.js
+N538|nico|Clac, clac, clac.|cocina.js
+N539|carmen|Dos molinos en la mesa. Qué suerte.|cocina.js
+N540|carmen|¿Quién apaga hoy la luz?|cocina.js
+N541|trini|Yo no. Está muy alta.|cocina.js
+N542|nico|Yo tampoco. Ya estoy dormido.|cocina.js
+N543|benito|Entonces la apaga el sueño.|cocina.js
+N544|carmen|El sueño se llama Carmen, como siempre.|cocina.js
+N545|carmen|¿Y en tu casa quién apaga la luz?|cocina.js
+N546|maria|Prueba. Sopla un poco.|cocina.js
+N547|maria|Pues mañana, más.|cocina.js
+N548|maria|La sal está en el estante. Yo no la toco: una vez me pasé.|cocina.js
+N549|carmen|Prueba. Sopla un poco.|cocina.js
+N550|carmen|Pues mañana, más.|cocina.js
+N551|carmen|La sal está en el estante. Yo no la toco: una vez me pasé.|cocina.js
+N552|kram|Prueba. Sopla un poco.|cocina.js
+N553|kram|Pues mañana, más.|cocina.js
+N554|kram|La sal está en el estante. Yo no la toco: una vez me pasé.|cocina.js
+N555|pedro|Prueba. Sopla un poco.|cocina.js
+N556|pedro|Pues mañana, más.|cocina.js
+N557|pedro|La sal está en el estante. Yo no la toco: una vez me pasé.|cocina.js
+N558|ines|Prueba. Sopla un poco.|cocina.js
+N559|ines|Pues mañana, más.|cocina.js
+N560|ines|La sal está en el estante. Yo no la toco: una vez me pasé.|cocina.js
+N561|luis|Prueba. Sopla un poco.|cocina.js
+N562|luis|Pues mañana, más.|cocina.js
+N563|luis|La sal está en el estante. Yo no la toco: una vez me pasé.|cocina.js
+N564|luz|Prueba. Sopla un poco.|cocina.js
+N565|luz|Pues mañana, más.|cocina.js
+N566|luz|La sal está en el estante. Yo no la toco: una vez me pasé.|cocina.js

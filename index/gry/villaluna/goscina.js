@@ -12,24 +12,24 @@ import {staj} from './chodzenie.js';
 import {RODZINA,DOMOWNICY} from './familia.js';
 const {V,mix,kl}=X,{sin,cos,PI,abs,min,max,hypot,atan2}=Math,obr=(k,c,t)=>k+atan2(sin(c-k),cos(c-k))*t,miek=t=>t*t*(3-2*t);
 /* wr: wraca, s: zasypia, w: wstaje, wy: wychodzi */
-export const RYTM={benito:{wr:20.2,s:22,w:6,wy:7.1},carmen:{wr:21.1,s:22.5,w:6.4,wy:8.1},nico:{wr:19.3,s:21,w:7,wy:7.8},trini:{wr:19.3,s:20.9,w:7.1,wy:7.8},paco:{wr:20.8,s:21.3,w:4.5,wy:7.4},maria:{wr:20.6,s:21.7,w:5.5,wy:7.2},ines:{wr:21,s:23,w:6.5,wy:7.6},luis:{wr:21.2,s:1,w:8,wy:8.6},pedro:{wr:20.9,s:22.5,w:6,wy:7.3},duende:{wr:20.4,s:5.6,w:8.6,wy:9},ladron:{wr:23.4,s:2.6,w:9.6,wy:10.2},luz:{wr:21.3,s:3.2,w:9.4,wy:9.8},kram:{wr:20.7,s:22,w:6,wy:7}};
+export const RYTM={benito:{wr:20.2,s:22,w:6,wy:7.1},carmen:{wr:19.75,s:22.5,w:6.4,wy:8.1},nico:{wr:19.3,s:21.5,w:7,wy:7.8},trini:{wr:19.3,s:21.4,w:7.1,wy:7.8},paco:{wr:20.8,s:21.3,w:4.5,wy:7.4},maria:{wr:20.3,s:21.9,w:5.5,wy:7.2},ines:{wr:21,s:23,w:6.5,wy:7.6},luis:{wr:21.2,s:1,w:8,wy:8.6},pedro:{wr:20.9,s:22.5,w:6,wy:7.3},duende:{wr:20.4,s:5.6,w:8.6,wy:9},ladron:{wr:23.4,s:2.6,w:9.6,wy:10.2},luz:{wr:21.3,s:3.2,w:9.4,wy:9.8},kram:{wr:20.7,s:22.3,w:6,wy:7}};
 /* kto zamyka na klucz i gdzie ten klucz leży; czujnosc: ile hałasu trzeba, żeby kogoś obudzić */
 /* kto zamyka na noc okiennice: María boi się chłodu, Luis spojrzeń, Pedro i Lola po prostu tak robią */
 const OKIEN={benito:1,maria:1,luis:1,pedro:1,kram:1},KLUCZ={luis:1,ines:1,kram:1},CZUJ={benito:1.35,carmen:.7,nico:1.2,trini:1.4,paco:1.25,maria:.9,ines:1,luis:1,pedro:1.5,duende:.8,ladron:.7,luz:.6,kram:.95},MOC={luz:.42,luis:.55};
 const miedzy=(h,a,b)=>a<b?h>=a&&h<b:h>=a||h<b,los=(...a)=>{let h=2166136261;for(const c of a.join('|'))h=Math.imul(h^c.charCodeAt(0),16777619);h^=h>>>15;h=Math.imul(h,2246822519);return((h^h>>>13)>>>0)/4294967296};
-const DOBRZE={es:'Ya me voy.',pl:'Już idę.'},CO={carmen:['remover'],paco:['amasar'],maria:['remover'],luis:['leer'],luz:['remover'],duende:['bailar']};
+const DOBRZE={es:'Ya me voy.',pl:'Już idę.'},CO={paco:['amasar'],luis:['leer'],luz:['remover'],duende:['bailar']};
 /* w jednym domu może mieszkać kilka osób: dom ma swoją nazwę, a każdy domownik własne łóżko, krzesło i zajęcie */
 export const dom=id=>RODZINA[id]||id,mieszk=d=>[d,...Object.keys(RODZINA).filter(i=>RODZINA[i]===d)];
-const wlasny={},uSiebie=id=>{const d=DOMY[dom(id)];if(!d||d.id===id||!d.L)return d;return wlasny[id]??=(()=>{const o=DOMOWNICY[id],sw=(p,y)=>{const u=d.na(p.x,p.z);return{x:u.x,z:u.z,y:d.y+y,k:p.k+d.ry,g:p.g,gl:p.gl,sk:p.sk,s:p.s}},L=sw(o.loz,d.p2||.16),b=d.na(...o.loz.bok);L.bok={x:b.x,z:b.z};const moje={L,ST:sw(o.stol,.16),PRA:sw(o.pra,.16),kolK:o.kol};return new Proxy(d,{get:(t,k)=>k in moje?moje[k]:t[k],set:(t,k,v)=>(t[k]=v,true)})})()};
+const wlasny={},uSiebie=id=>{const d=DOMY[dom(id)];if(!d||d.id===id||!d.L)return d;return wlasny[id]??=(()=>{const o=DOMOWNICY[id],sw=(p,y)=>{const u=d.na(p.x,p.z);return{x:u.x,z:u.z,y:d.y+y,k:p.k+d.ry,g:p.g,gl:p.gl,sk:p.sk,s:p.s}},L=sw(o.loz,d.p2||.16),b=d.na(...o.loz.bok);L.bok={x:b.x,z:b.z};const moje={L,ST:sw(o.stol,.16),PRA:sw(o.pra,.16),kolK:o.kol,KU:d.KUkto===id?d.KUc:undefined,MES:d.KUkto===id?d.MES:undefined};return new Proxy(d,{get:(t,k)=>k in moje?moje[k]:t[k],set:(t,k,v)=>(t[k]=v,true)})})()};
 export function stworzGoscine(G){
   const {npc,ja,P,mow,rzuca,doSiebie,poznaj,zrob,powiedz,lubGo,zapisz,DZ}=G,S=()=>G.S(),wezw={},wroc={},kol={},stuk={};let halas=0,wDomu=null,bylaDeska=null,chrap=0,ladB=0,powiedziane={},ostrz=0;
   const lub=id=>P.lub?.[id]||0,dozw=id=>P.wst?.[dom(id)]===S().dz,zla=id=>(P.zly?.[dom(id)]||0)>=S().dz,domId=wn=>wn?wn.replace(/2$/,''):null,tuJa=()=>{const d=domId(G.wewn());return DOMY[d]?d:null};
   const zajBy=v=>Object.values(ZAJECIA).flat().find(z=>z.v[0]===v);
   /* kto jest daleko, rusza wcześniej, żeby zdążyć przed swoją porą powrotu */
   const wcz={};
-  /* pora na gotowanie: wtedy zamiast zwykłej roboty stoi przy kuchence */
-  const gotuje=(D,h=S().h)=>!!D?.KU&&D.KU.pory.some(([a,b])=>miedzy(h,a,b)),miejsceP=D=>gotuje(D)?D.KU:D.PRA;
-  function chce(id,C){const r=RYTM[id];if(!r)return'poza';const {h,dz}=C||S();if(!C||!C.proba){if(G.cel(id))return'poza';if(wezw[id])return'wraca'}const j=(los(id,dz,'r')-.5)*.3;if(miedzy(h,r.wy+j,wcz[id]?.dz===dz?min(wcz[id].h,r.wr+j):r.wr+j)){const q=npc[id],D=uSiebie(id);if(!C?.proba&&q&&D?.prog&&h>r.wr-4&&wcz[id]?.dz!==dz){const d=hypot(q.x-D.prog.x,q.z-D.prog.z);if(d>60&&h+d/(1.5*GODZ)+.15>r.wr+j){wcz[id]={dz,h};return'siedzi'}}return'poza'};if(miedzy(h,r.s,r.w))return'spi';return miedzy(h,r.w,r.wy+j)||gotuje(uSiebie(id),h)?'praca':'siedzi'}
+  /* pora na gotowanie: wtedy zamiast zwykłej roboty stoi przy kuchence, a kto gotuje dla rodziny, potem podaje przy stole (MES) */
+  const przyK=(m,h,C)=>!!m&&(m.trwa?m.trwa(h,C):m.pory.some(([a,b])=>miedzy(h,a,b))),podaje=(D,h,C)=>!!D?.KU&&przyK(D.MES,h,C),gotuje=(D,h=S().h,C)=>!!D?.KU&&przyK(D.KU,h,C)||podaje(D,h,C),miejsceP=D=>{const h=S().h;return podaje(D,h)?D.MES:gotuje(D,h)?D.KU:D.PRA};
+  function chce(id,C){const r=RYTM[id];if(!r)return'poza';const {h,dz}=C||S();if(!C||!C.proba){if(G.cel(id))return'poza';if(wezw[id])return'wraca'}const j=(los(id,dz,'r')-.5)*.3;if(miedzy(h,r.wy+j,wcz[id]?.dz===dz?min(wcz[id].h,r.wr+j):r.wr+j)){const q=npc[id],D=uSiebie(id);if(!C?.proba&&q&&D?.prog&&h>r.wr-4&&wcz[id]?.dz!==dz){const d=hypot(q.x-D.prog.x,q.z-D.prog.z);if(d>60&&h+d/(1.5*GODZ)+.15>r.wr+j){wcz[id]={dz,h};return'siedzi'}}return'poza'};if(miedzy(h,r.s,r.w))return'spi';return miedzy(h,r.w,r.wy+j)||gotuje(uSiebie(id),h,C)?'praca':'siedzi'}
   /* ---------- drzwi ---------- */
   const srodek=D=>D.na(D.dx,D.f-.1),klamka=(D,wsr)=>D.cel?D.skrz.localToWorld(V(1.0,1.05,wsr?-.08:.08)):D.na(D.dx+.44,D.f+(wsr?-.30:.04),1.05);
   function ustawDrzwi(D,v,kto){if(!!D.cel===!!v)return;D.cel=v?1:0;D.pust=0;const c=srodek(D),d=hypot(ja.x-c.x,ja.z-c.z);if(d<9)DZ.drzwi(v,max(.15,1-d/10))}
@@ -82,18 +82,18 @@ export function stworzGoscine(G){
     if(iz.s==='stoi'){/* rozmowa po przyłapaniu */if(!rozm&&iz.t>1){iz.s='pilnuje';iz.t=0;iz.up=0}const d=hypot(q.x-kto.x,q.z-kto.z);if(d>1.7&&jest){iz.odl=(iz.odl||0)-dt;if(iz.odl<=0||!iz.tr.length){iz.odl=.6;iz.tr=drogaWDomu(D,q,{x:kto.x,z:kto.z,y:kto.y})}return{v:idz(q,dt,1.9)}}return{v:stoi(q,naK(),dt)}}
     if(iz.s==='pilnuje'){if(!jest){if(wezw[id])wezw[id].dosc=1;iz.kogo=null;iz.s='idzie';iz.do=null;iz.tr=[];return{v:0}}if(iz.t>14&&kto===ja){iz.t=0;if(++iz.up>1)lubGo(id,-1);rzuca(id,...WSPOLNE.salir)}const d=hypot(q.x-kto.x,q.z-kto.z);if(d>3&&(iz.odl=(iz.odl||0)-dt)<=0){iz.odl=.8;iz.tr=drogaWDomu(D,q,{x:kto.x,z:kto.z,y:kto.y})}return{v:d>2.2&&iz.tr.length?idz(q,dt,1.5):stoi(q,naK(),dt)}}
     if(iz.s==='szuka'){if(iz.tr.length){return{v:rozm?stoi(q,doRozm(q),dt):idz(q,dt,1.35)}}iz.roz=(iz.roz||0)+dt;const v=stoi(q,iz.k0??=q.k,dt);q.k=iz.k0+sin(iz.roz*1.5)*1.25;if(iz.roz>3.6){iz.roz=0;iz.k0=null;const n=iz.gdzie.shift();if(n)iz.tr=drogaWDomu(D,q,n);else{if(ja.kryj||tuJa()!==D.id){if(hypot(ja.x-q.x,ja.z-q.z)<14)rzuca(id,...GOSC[id].viento)}iz.s='idzie';iz.do=null;iz.tr=[];iz.spok=S().h}}return{v}}
-    if(iz.tr.length){return{v:rozm&&!iz.drzwi?stoi(q,doRozm(q),dt):idz(q,dt,c==='wraca'||c==='poza'&&G.cel(id)?2.2:1.25)}}
+    if(iz.tr.length){return{v:rozm&&!iz.drzwi?stoi(q,doRozm(q),dt):idz(q,dt,c==='wraca'&&!wezw[id].zak||c==='poza'&&G.cel(id)?2.2:1.25)}}
     // droga skończona
     if(iz.s==='wychodzi'){q.iz=null;q.wDomu=false;q.y=W.grunt(q.x,q.z);if(OKIEN[id]&&!wezw[id]&&!G.cel(id)&&Okn.trzeba(id,0)){obchod(id,q,0);return{v:0}}q.k0=D.prog.k;q.zaj=null;q.mysl=0;if(wezw[id])delete wezw[id];return}
     iz.drzwi=0;if(rozm)return{v:stoi(q,doRozm(q),dt)};
-    if(c==='wraca'){/* po coś się wróciło: chwila przy robocie, rozejrzenie się i z powrotem */const w=wezw[id];if(w.dosc){wychodz(q,D);return{v:0}}if(iz.do!=='wraca'){ruszaj(q,D,'wraca',{...D.PRA});return{v:0}}w.t=(w.t||0)+dt;if(w.t>7)w.dosc=1;const v=stoi(q,D.PRA.k,dt);q.k=D.PRA.k+sin(w.t*1.1)*1.5;return{v}}
+    if(c==='wraca'){/* po coś się wróciło: chwila przy robocie, rozejrzenie się i z powrotem */const w=wezw[id];if(w.dosc){wychodz(q,D);return{v:0}}/* z zakupami: prosto do kuchni, bez rozglądania się (cocina.js) */if(w.zak&&D.KU){if(iz.do!=='wraca'){ruszaj(q,D,'wraca',{x:D.KU.x,z:D.KU.z,y:D.KU.y});return{v:0}}w.t=(w.t||0)+dt;if(w.t>14)w.dosc=1;q.x=mix(q.x,D.KU.x,e6);q.z=mix(q.z,D.KU.z,e6);return{v:stoi(q,D.KU.k,dt)}}if(iz.do!=='wraca'){ruszaj(q,D,'wraca',{...D.PRA});return{v:0}}w.t=(w.t||0)+dt;if(w.t>7)w.dosc=1;const v=stoi(q,D.PRA.k,dt);q.k=D.PRA.k+sin(w.t*1.1)*1.5;return{v}}
     if(c==='poza'){q.zaj=null;wychodz(q,D);return{v:0}}
     if(iz.do!==c){q.zaj=null;ruszaj(q,D,c);return{v:0}}
     if(c==='spi'){if(iz.t<.2)iz.t=.2;iz.s='spi';if(tuJa()===D.id&&dozw(id)&&!mieszk(D.id).some(i=>i!==id&&npc[i]?.iz&&npc[i].iz.s!=='spi')){rzuca(id,...GOSC[id].cama);P.wst[D.id]=0;zapisz()}return{v:0}}
     if(c==='siedzi'){usiadz(q,D);return{v:0}}
     // robota przed wyjściem
     const m=miejsceP(D);if(hypot(q.x-m.x,q.z-m.z)>.6){q.zaj=null;iz.tr=drogaWDomu(D,q,m);if(iz.tr.length)return{v:0}}if(m===D.KU&&D.plomien)D.plomien.visible=true;
-    q.zaj=m===D.KU?m.zaj:CO[id]?zajBy(CO[id][0]):null;q.przerwa=0;q.x=mix(q.x,m.x,e6);q.z=mix(q.z,m.z,e6);return{v:stoi(q,m.k,dt)}}
+    q.zaj=m===D.KU||m===D.MES?m.zaj:CO[id]?zajBy(CO[id][0]):null;q.przerwa=0;q.x=mix(q.x,m.x,e6);q.z=mix(q.z,m.z,e6);return{v:stoi(q,m.k,dt)}}
   /* przy wejściu do gry w nocy każdy jest już u siebie */
   function ustaw(){if(window.BEZ_SPACERU&&!window.Z_DOMEM)return;for(const id of Object.keys(DOMY).flatMap(mieszk)){const q=npc[id],D=uSiebie(id),c=chce(id);if(OKIEN[id])Okn.ustaw(id,c==='poza'||c==='wraca'?0:1);if(!q||c==='poza'||c==='wraca'||q.cel)continue;staj(q);q.zaj=null;q.wDomu=id;q.iz={s:'idzie',tr:[],do:c,t:0,drzwi:0};const m=dokad(D,c);Object.assign(q,{x:m.x,z:m.z,y:m.y,k:D.PRA.k});if(c==='spi'){q.iz.s='spi';q.lt=1}else if(c==='siedzi'){usiadz(q,D);q.x=q.cel.x;q.z=q.cel.z;q.k=q.cel.k}}}
   /* ---------- budzenie i szukanie ---------- */
@@ -162,5 +162,5 @@ export function stworzGoscine(G){
   function tykG(dt,gosc){tykDrzwi(dt);tykTylu(dt);tykJa(dt);if(!gosc)tykHost();for(const id in wezw){const w=wezw[id];w.od=(w.od||0)+dt;if(!npc[id]?.iz&&w.od>70)delete wezw[id]}}
   return{RYTM,chce,lezy,koldraPrecz:id=>{if(kol[id])kol[id].visible=false},tyk,tykG,ustaw,oferty,opcje,wola,razem,host,odebrane,swiatla,wSkrytce,skrada,stan,dozw,zlap,obudz,pukaj,naciskaj,zTylu,schowaj,wezw,
     /* plan dnia: czy ktoś wraca teraz do domu; 2 – w pośpiechu */
-    wraca:(id,C)=>RYTM[id]?(c=>c==='poza'?0:c==='wraca'?2:1)(chce(id,C)):undefined,
+    wraca:(id,C)=>RYTM[id]?(c=>c==='poza'?0:c==='wraca'&&!wezw[id]?.zak?2:1)(chce(id,C)):undefined,
     tempo:()=>{const d=tuJa();return!d?1:skrada()?(ja.idzie?.3:.5):.84},oczy:()=>skrada()?1.34:1.45,halas:()=>halas,cichcem:()=>!!ja.kryj,ustawHalas:v=>halas=v}}
