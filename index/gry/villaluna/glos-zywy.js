@@ -21,8 +21,8 @@ export function stworzGlosZywy({P,dotyk,zapisz}){
     r.onerror=e=>{stan='blad';console.warn('głos na żywo:',e.message||e);for(const f of czeka.values())f(null);czeka.clear();ok(false)};
     r.onmessage=({data:d})=>{if(d.t==='postep')postep=d.p;else if(d.t==='gotowe'){rtf=d.rtf;/* wolniej niż mowa: czekałoby się dłużej, niż to warte */stan=rtf<1.15?'gotowy':'wolny';if(stan==='wolny'){r.terminate();r=null}ok(stan==='gotowy')}
       else if(d.t==='blad'){stan='blad';wcz=null;r?.terminate();r=null;console.warn('głos na żywo:',d.b);ok(false)}else if(d.t==='mowa'){const f=czeka.get(d.nr);czeka.delete(d.nr);f?.(d.a)}};r.postMessage({t:'wczytaj'})})}
-  /* zdanie → adres dźwięku; to samo zdanie liczy się raz */
-  function zdanie(t,kto){if(stan!=='gotowy')return Promise.resolve(null);const g=GLOSY[kto]||GLOSY.nikt,k=(GLOSY[kto]?kto:'nikt')+'|'+t;if(mam.has(k))return mam.get(k);const n=++nr,p=new Promise(ok=>{czeka.set(n,a=>{if(!a)mam.delete(k);ok(a?URL.createObjectURL(new Blob([a],{type:'audio/wav'})):null)});r.postMessage({t:'mow',nr:n,tekst:t,g})});
+  /* zdanie → adres dźwięku; to samo zdanie liczy się raz. j: wymowa, 'es' albo 'pl' (polskie imiona) */
+  function zdanie(t,kto,j='es'){if(stan!=='gotowy')return Promise.resolve(null);const g=GLOSY[kto]||GLOSY.nikt,k=(GLOSY[kto]?kto:'nikt')+'|'+j+'|'+t;if(mam.has(k))return mam.get(k);const n=++nr,p=new Promise(ok=>{czeka.set(n,a=>{if(!a)mam.delete(k);ok(a?URL.createObjectURL(new Blob([a],{type:'audio/wav'})):null)});r.postMessage({t:'mow',nr:n,tekst:t,g,j})});
     mam.set(k,p);if(mam.size>80){const [k0,p0]=mam.entries().next().value;mam.delete(k0);p0.then(u=>u&&URL.revokeObjectURL(u))}return p}
   return{chce,moze,wczytaj,zdanie,gotowy:()=>stan==='gotowy',stan:()=>({stan,postep,rtf}),
     /* w tle, gdy gra już się toczy */

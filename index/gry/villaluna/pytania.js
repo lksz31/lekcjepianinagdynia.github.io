@@ -67,18 +67,22 @@ export function stworzPytania(G){
   const lubi=(id,l)=>{const w=WIEDZA[id];if(w.si[l])return[1,w.si[l]];if(w.no[l])return[0,w.no[l]];const x=los(id,l,'g');return[x>.32?1:0,x>.32?z(['me recuerda a cuando era joven','me pone de buen humor','es una cosa sencilla','por la mañana, sobre todo'],id,l):z(['no sé explicarlo','cada uno es como es','me cansa','una vez me dio un disgusto'],id,l)]};
   const zd=t=>{t=t.trim();return t[0].toUpperCase()+t.slice(1)+(/[.!?…]$/.test(t)?'':'.')};
 
+  const soy=W=>/^[¿¡]/.test(W.soy)?W.soy+'.':`Soy ${W.soy}.`;
   /* → {es, bo, temat, lub, gl}; gl: rozpoznanie pewne, bez pomocy modelu */
   function odpowiedz(id,tekst){
     rozm++;const W=WIEDZA[id]||WIEDZA.rosa,w=rdz(tekst),t=' '+w.join(' ')+' ',ma=(...r)=>r.some(x=>x instanceof RegExp?x.test(t):t.includes(' '+x+' ')),h=G.h(),tem=tematy(tekst),n=tem.find(q=>q.r!=='n'),os=osoba(tekst),O=(es,o={})=>{es=es.replace(/\s+/g,' ').replace(/([?!…])\./g,'$1').replace(/ de el /g,' del ').replace(/ a el /g,' al ');ost={id,bo:o.bo,temat:o.temat||n?.l||ost.temat,pyt:o.pyt,es:o.wolno?ost.es:es};return{es,lub:o.lub||0,gl:o.gl!==0,wolno:o.wolno}};
     const lubie=G.lubi(id),wraca=(q,p=.5)=>lubie>-3&&los(id,tekst,rozm)<p?' '+q:'',pyta=/[?¿]/.test(tekst)||ma(/ (que|quien|quienes|donde|adonde|cuando|como|cual|cuales|cuanto|cuanta|cuantos|cuantas) /,'por que');
     if(!w.length)return O('¿Sí? Dime.');
+    /* «me llamo Łukasz»: imię bywa polskie, więc sprawdza się je, zanim ktoś powie, że nie zna tych słów */
+    {const i=tekst.match(/(?:me llamo|mi nombre es)\s+(\p{L}+)/iu)||(m=>m&&!G.Slownik.znajdz(m[1].toLowerCase()).length?m:null)(tekst.match(/^(?:hola,?\s+)?(?:yo\s+)?soy\s+(\p{L}+)[.!]?$/iu)||(ost.id===id&&ost.pyt==='nombre'?tekst.match(/^(?:yo,?\s+)?(\p{L}{2,14})[.!]?$/iu):null)),aTy=/[\s¿]y (tú|tu|usted)(?!\p{L})/iu.test(tekst);if(i&&(aTy||!/[?¿]/.test(tekst))){const w=G.nazywa?.(id,i[1])||'';return O(aTy?w+soy(W):`${w}Qué nombre tan bonito. Lo voy a repetir para no olvidarlo.`,{lub:.2,temat:null})}
+     /* «soy Zosia y vengo de Polonia»: imię się zapamiętuje, a rozmowa idzie dalej o Polsce */const k=tekst.match(/^(?:hola[,.!]?\s+)?(?:yo\s+)?soy\s+(\p{Lu}\p{L}+)[ ,]/u);if(k&&!G.Slownik.znajdz(k[1].toLowerCase()).length)G.nazywa?.(id,k[1],1)}
     const nieznane=tekst.toLowerCase().replace(/[^\p{L} ]+/gu,' ').split(/\s+/).filter(x=>x.length>2&&!G.Slownik.znajdz(x).length);
     if(/[ąćęłńśźż]/i.test(tekst)&&!ma('como se dice','como se llama')||w.length>1&&nieznane.length/w.length>.6)return O(z(['Perdona, solo hablo español. ¿Me lo dices despacio?','No conozco esas palabras. ¿Cómo sería en español?','Suena bonito, pero no lo entiendo.'],id,tekst));
     // o tym nikt nie umie mówić
     if(ma(/ alba /,'aquella noche',/ (letrero|letreros|letras?|escrito|escribir|escribis|leer) /)&&(pyta||ma(/ alba /))&&ma(/ (por que|quien|que|donde|alba|pinto|vaci[oa]s?|falta|faltan|borr\w+|desaparec\w+|noche) /))return O(z(CISZA,id,tekst,rozm),{temat:null,bo:'… No me sale. Perdona'});
     // proste grzeczności
     if(ma('como se dice','como se llama esto','como se dice en espanol')){const s=tekst.replace(/.*?(dice|llama)( en español)?/i,'').replace(/[«»"„”?¿.!]/g,'').replace(/en español/i,'').trim(),e=s&&G.naHiszp(s);return O(e?`Creo que buscas «${e}».`:'Descríbemelo. ¿Cómo es? ¿Para qué sirve?')}
-    if(ma('como te llamas','quien eres','cual es tu nombre','tu nombre'))return O(`Soy ${W.soy}.`+wraca('¿Y tú?'),{pyt:'nombre',bo:'Así me llamaron'});
+    if(ma('como te llamas','quien eres','cual es tu nombre','tu nombre'))return O(soy(W)+wraca('¿Y tú?'),{pyt:'nombre',bo:'Así me llamaron'});
     if(ma('que tal','como estas','como te va','todo bien','como andas'))return O(z(lubie<-3?['Aquí.','Igual que ayer.']:h<10?['Con sueño, pero bien.','Bien. Todavía es pronto.']:h>20?['Cansancio del bueno.','Bien. Ya es tarde, ¿eh?']:['Muy bien, gracias.','Bien, aquí, tomando el aire.','No me quejo.'],id,rozm)+wraca('¿Y tú, cómo estás?',.7),{pyt:'estado',bo:'Hoy todo va despacio. Eso me gusta'});
     // kiedy ktoś czegoś nie zrozumiał, mieszkaniec powtarza; na prośbę wolniej
     const zn=ost.id===id&&ost.es;
@@ -119,7 +123,6 @@ export function stworzPytania(G){
     if(ma('de que tienes miedo','a que tienes miedo','tienes miedo','te da miedo'))return O(`${W.miedo}. No se lo digas a nadie.`,{lub:.2,bo:'No lo sé. Pasó algo y se me quedó dentro'});
     if(ma('tu sueno','que suenas','que quieres hacer','que te gustaria','tu deseo','que deseas'))return O(`${W.sueno}.`,{lub:.3,bo:'Porque sin eso los días son todos iguales'});
     if(ma('estas triste','estas enfadado','estas enfadada','estas contento','estas contenta','eres feliz'))return O(lubie<-3?'Contigo, un poco.':'A ratos. Como todo el mundo.',{bo:'No lo sé. A veces falta algo y no sé qué es'});
-    if(ma('me llamo','mi nombre es')){const i=tekst.match(/(?:me llamo|nombre es)\s+(\p{L}+)/iu);if(i)return O('Qué nombre tan bonito. Lo voy a repetir para no olvidarlo.',{lub:.2,temat:null})}
     // świat dookoła
     if(ma('que hora es','tienes hora','la hora'))return O(`${godzina(h)}, más o menos.`,{bo:'Lo dice la torre'});
     if(ma('que tiempo','va a llover','hace frio','hace calor','hace sol','el tiempo'))return O(h<7||h>20?'Refresca por la noche. Ponte algo.':h<11?'Ahora se está bien. Luego apretará el sol.':h<18?'Hace sol. Busca la sombra.':'Está bajando el sol. Es la mejor hora.',{bo:'Me lo dicen las nubes'});
@@ -146,7 +149,7 @@ export function stworzPytania(G){
     if(ma('y tu','y a ti','y usted')){const p=ost.id===id&&ost.pyt;if(p==='gusto'||ma('a ti')){const l=z(Object.keys(W.si),id,rozm);return O(`¿A mí? ${zd(l)} ${zd(W.si[l])}`,{temat:l})}return O(`¿Yo? ${W.trab}.`)}
     // osoba grająca opowiada
     if(ma('me gusta','me gustan','me encanta')&&n){const nie=ma('no me gusta','no me gustan'),[s,p]=lubi(id,n.l);return O(nie?(s?`¿No? A mí sí. ${zd(p)}`:`A mí tampoco. ${zd(p)}`):(s?`A mí también. ${zd(p)}`:`Pues a mí no mucho. ${zd(p)}`),{temat:n.l,lub:s===!nie|0?.3:0,bo:zd(p).slice(0,-1)})}
-    if(ma('me llamo','mi nombre es','soy')&&!n){const i=tekst.match(/(?:me llamo|nombre es|soy)\s+(\p{L}+)/iu);return O(i?'Qué nombre tan bonito. Lo voy a repetir para no olvidarlo.':'Qué bien. Cuéntame más.',{lub:.2})}
+    if(ma('me llamo','mi nombre es','soy')&&!n)return O('Qué bien. Cuéntame más.',{lub:.2});
     if(ma('tengo hambre'))return O(id==='paco'||id==='rosa'?'Eso tiene arreglo. Siéntate.':'Ve a ver a Paco. O a Rosa. Nadie sale de ahí con hambre.');
     if(ma('tengo sed'))return O('El agua de la fuente está fresca. Bebe.');if(ma('tengo frio'))return O('Entra un rato donde haya fuego.');if(ma('tengo sueno','estoy cansado','estoy cansada'))return O('Descansa. Mañana el pueblo sigue aquí.');
     if(ma('estoy bien','muy bien','estoy content'))return O('Me alegro. Se te nota.',{lub:.2});if(ma('estoy mal','estoy triste'))return O('Vaya. Quédate un poco. No hace falta hablar.',{lub:.4});

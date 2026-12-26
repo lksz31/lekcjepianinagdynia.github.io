@@ -915,3 +915,4 @@ N914|ladron|Doce toques: es mediodía. Yo ya tengo hambre.|campanero.js
 N915|mar|Un toque: empieza la clase.|campanero.js
 N916|mar|Tres toques: ha llegado el barco.|campanero.js
 N917|mar|Doce toques: es mediodía. Yo ya tengo hambre.|campanero.js
+N918|duende|¿Yo? Duende. Eso me dicen.|pytania.js
