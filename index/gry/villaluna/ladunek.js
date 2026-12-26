@@ -51,7 +51,7 @@ export function stworzLadunek({ja,S,nr,osoby,npc,gosc,zrob,rozglos,dar,powiedz,w
       // następnego dnia właściciel zabiera swoje do środka, kiedy nikt nie patrzy
       else if((q.m==='d'&&s.dz>q.dz||q.m==='z'&&s.dz-(q.dz??s.dz)>=6)&&daleko(q.x,q.z,32)){delete l.r[id];zm=true}}
     /* podziękowanie: przy pierwszym spotkaniu z tym, dla kogo to było */
-    for(let i=l.dl.length;i--;){const {kto,t}=l.dl[i],T=RODZAJE[t],p=gdzie(kto),n=npc[T?.dla];if(!T){l.dl.splice(i,1);continue}if(!p||!n||!n.jest&&kto===nr()||hypot(p.x-n.x,p.z-n.z)>4.5)continue;l.dl.splice(i,1);dar(kto,{monety:T.monety,...(T.reszta||{})});powiedz(kto,{lad:t});zm=true}
+    for(let i=l.dl.length;i--;){const {kto,t}=l.dl[i],T=RODZAJE[t],p=gdzie(kto),n=npc[T?.dla];if(!T){l.dl.splice(i,1);continue}if(!p||!n||!n.jest&&kto===nr()||hypot(p.x-n.x,p.z-n.z)>4.5)continue;l.dl.splice(i,1);if(T.monety||T.reszta)dar(kto,{monety:T.monety,...(T.reszta||{})});powiedz(kto,{lad:t});zm=true}
     if(zm)rozglos()}
   /* ---------- to, co widać ---------- */
   const usun=id=>{const o=ob[id];if(!o)return;o.g.parent?.remove(o.g);przeszkody.splice(przeszkody.indexOf(o.p),1);LEZA.delete(o.p);delete ob[id]};

@@ -1,11 +1,11 @@
 /* Wszystko, na czym można usiąść: krzesła w domach, ławki, zydle. Kto stawia taką rzecz, woła siedzisko() w jej układzie (przodem do +z);
    kto na niej siada, co się psuje i kto to naprawia: asientos.js. Krzesła domowe są osobnymi bryłami, bo bywają u stolarza. */
 import * as X from './silnik.js';
-const {THREE,V,daj,grupa,klocek,w,macierz}=X,{atan2,PI}=Math;
+const {THREE,V,daj,grupa,klocek,decha,w,macierz}=X,{atan2,PI}=Math;
 export const SIEDZENIA=[];
 const JASNA=0xe6c48e,_o=new THREE.Vector3(1,0,-1).normalize(),PRZECHYL=.19;
 /* nowa: przednia prawa noga jest już od stolarza i widać to po jaśniejszym drewnie; bez: tej nogi nie ma (rysuje ją zepsute) */
-export function krzeslo(k=0xa98058,nowa,bez){for(const p of [-1,1])for(const q of [-1,1]){const ta=p>0&&q>0;if(ta&&bez)continue;daj('drewno',klocek(.045,q<0?.95:.45,.045),p*.19,q<0?.475:.225,q*.19,0,0,0,ta&&nowa?JASNA:k)}daj('drewno',klocek(.44,.045,.44),0,.46,0,0,0,0,0xd8b878);for(let i=0;i<3;i++)daj('drewno',klocek(.38,.07,.025),0,.62+i*.14,-.19,0,0,0,k)}
+export function krzeslo(k=0xa98058,nowa,bez){for(const p of [-1,1])for(const q of [-1,1]){const ta=p>0&&q>0;if(ta&&bez)continue;/* deska bez ciemnych rowków, żeby nowe drewno było widać z daleka, i klin pod siedziskiem */if(ta&&nowa){daj('drewno',decha(.45,.05,.05),p*.19,.225,q*.19,0,0,PI/2,JASNA);daj('drewno',decha(.13,.05,.03),p*.19-.07,.40,q*.19,0,0,-.75,JASNA);continue}daj('drewno',klocek(.045,q<0?.95:.45,.045),p*.19,q<0?.475:.225,q*.19,0,0,0,k)}daj('drewno',klocek(.44,.045,.44),0,.46,0,0,0,0,0xd8b878);for(let i=0;i<3;i++)daj('drewno',klocek(.38,.07,.025),0,.62+i*.14,-.19,0,0,0,k)}
 /* pęknięta noga ucieka w bok, a krzesło klęka na ten róg */
 function zepsute(k){w(new THREE.Matrix4().makeRotationAxis(_o,PRZECHYL),()=>krzeslo(k,0,1));
   const g=V(.19,.45,.19).applyAxisAngle(_o,PRZECHYL),d=Math.sqrt(.45*.45-(g.y-.02)**2)/Math.SQRT2,s=V(g.x+d,.02,g.z+d),q=new THREE.Quaternion().setFromUnitVectors(V(0,1,0),g.clone().sub(s).normalize());

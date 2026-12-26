@@ -60,7 +60,7 @@ export function stworzAsientos({ja,P,S,nr,osoby,npc,LUDZIE,DZ,Z,poznaj,doSiebie,
   function niesRota(q){const s=BY?.[q.sil],o=s&&wl(s),r=st().r[q.sil];if(!s||!r||r.kto!==undefined||q.po&&!blisko(o))return false;if(!blisko(o))return false;if(corro.poziom(o)<-1){rzuca(o,...STOI.sam,1);return true}rzuca(o,...STOI.prosi,1);return false}
   const cena=()=>cenaDla(CENA,corro.poziom('pedro'));
   function nieZaplacone(q){const r=st().r[q.sil];if(!r||r.pl||r.kto===undefined)return false;if(blisko('pedro'))rachunek(q.sil);else doSiebie(['Primero tengo que pagar a Pedro.','Najpierw muszę zapłacić Pedrowi.']);return true}
-  function rachunek(k){const c=cena(),wezel=()=>{if(P.nudo||corro.poziom('pedro')<0)return mow('pedro',...PEDRO.nie);P.nudo={c,dz:S().dz};zapisz();graj('lina',.10);zrob('sil',{co:'plac',k,c:0});mow('pedro',...PEDRO.wezel)};
+  function rachunek(k){const c=cena(),wezel=()=>{if(P.nudo||corro.poziom('pedro')<0)return mow('pedro',...PEDRO.nie);P.nudo={c,dz:S().dz};zapisz();graj('szelest',.10);zrob('sil',{co:'plac',k,c:0});mow('pedro',...PEDRO.wezel)};
     mow('pedro',...PEDRO.cena(LICZBY[c]),[{es:'Toma, aquí tienes el dinero.',pl:'Proszę, oto pieniądze.',f(){if(P.monety<c)return P.nudo?mow('pedro',...PEDRO.malo):wezel();P.monety-=c;zapisz();DZ.moneta();zrob('sil',{co:'plac',k,c});mow('pedro',...PEDRO.dzieki)}},{es:'¿Puedo pagar otro día?',pl:'Mogę zapłacić innym razem?',f:wezel}])}
   function opcje(id){const o=[];if(id!=='pedro')return o;const moje=Object.entries(st().r).filter(([,r])=>r.kto!==undefined);
     const l=moje.find(([,r])=>r.f==='lista'&&!r.pl),w=moje.find(([,r])=>r.f==='pedro');if(l||w)o.push({es:'¿Está lista mi silla?',pl:'Czy moje krzesło jest gotowe?',f:()=>l?rachunek(l[0]):mow('pedro',...PEDRO.jeszcze)});
@@ -100,8 +100,8 @@ export function stworzAsientos({ja,P,S,nr,osoby,npc,LUDZIE,DZ,Z,poznaj,doSiebie,
   function sadzaj(dt){const C={h:S().h,dz:S().dz};for(const e of dzis(C.dz)){const q=npc[e.id];if(!q||siadl[e.id]||slot(e.id,C)!==e||byl[e.id]===C.dz||window.BEZ_SPACERU)continue;if(cel(e.id)||q.cel||q.siad||q.siadQ||q.iz||q.tr||q.zaj||rozm(e.id))continue;const p=przed(e);if(hypot(q.x-p.x,q.z-p.z)>.4||zajete(e.m.x,e.m.z,e.s.y))continue;siadl[e.id]=e;byl[e.id]=C.dz;usiadz(e.id,{x:e.m.x,z:e.m.z,k:e.s.k})}
     for(const id in siadl){const e=siadl[id],q=npc[id];if(C.dz!==byl[id]||C.h>e.h0+TRWA&&!rozm(id)||cel(id)){delete siadl[id];wstan(id);continue}
       if(!q.siad||rozm(id)||ja.jask)continue;const d=hypot(q.x-ja.x,q.z-ja.z),zn=S().dz+id;
-      if(ja.law&&d<1.1){przy+=dt;if(przy>4&&P.cercaZ!==zn&&CERCA[id]){P.cercaZ=zn;lubGo(id,.3);zapisz();rzuca(id,...CERCA[id])}}
-      else if(d<4.2&&corro.poziom(id)>=0&&P.sitioZ!==S().dz&&!otwarte()&&!ja.law){const m=miejsca(e.s).find(m=>hypot(m.x-e.m.x,m.z-e.m.z)>.3);if(m&&!zajete(m.x,m.z,e.s.y)){P.sitioZ=S().dz;zapisz();rzuca(id,...HAY_SITIO)}}}
+      if(ja.law&&d<1.1){przy+=dt;if(przy>4&&P.cercaZ!==zn&&CERCA[id]){P.cercaZ=zn;lubGo(id,.3);zapisz();rzuca(id,...CERCA[id],1)}}
+      else if(d<4.2&&corro.poziom(id)>=0&&P.sitioZ!==S().dz&&!otwarte()&&!ja.law){const m=miejsca(e.s).find(m=>hypot(m.x-e.m.x,m.z-e.m.z)>.3);if(m&&!zajete(m.x,m.z,e.s.y)){P.sitioZ=S().dz;zapisz();rzuca(id,...HAY_SITIO,1)}}}
     if(!ja.law)przy=0}
   /* ---------- co klatkę ---------- */
   function widok(){const R=st().r,N=st().n;for(const k in BY){const s=BY[k],brak=R[k]?1:0,w=brak?2:N[k]?1:0,d=s.dom!=='rosa'||hypot(s.x-ja.x,s.z-ja.z)<45;if(s.w!==w){s.w=w;s.g.clear();if(!brak)s.g.add(brylaKrzesla(s.kol,w?'nowa':''));else if(s.npc)s.g.add(brylaSkrzynki());if(s.prz)s.prz.r=brak&&!s.npc?-9:s.r0}if(s.dom==='rosa')s.g.visible=d}}
