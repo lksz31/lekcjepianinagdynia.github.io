@@ -219,6 +219,10 @@ No lo sé.|no sé|nie wiem|se idea
 ¿Por qué guardas papeles vacíos?|los papeles|papiery|papel vacios guardas
 ¿Cómo vas a sacar la barca de casa?|la barca|łódka|barco sacar
 ¿De quién es ese pincel?|el pincel|pędzel|pintura
+¿Enciendes tú las farolas de la plaza?|las farolas|latarnie|encender farola plaza noche luz
+¿Quién enciende las lámparas de la escalera?|las lámparas|lampy|encender lámpara escalera noche luz
+¿Hay luz eléctrica en el pueblo?|la luz|światło|eléctrica electricidad lámpara
+¿De dónde viene el queroseno?|el queroseno|nafta|donde viene comprar lámpara
 ¿De quién es el impermeable grande?|el impermeable|płaszcz przeciwdeszczowy|impermeable
 ¿Para quién son las siete velas iguales?|las velas|świece|vela siete
 ¿Quién es el hermano de la foto doblada?|el hermano|brat|foto doblada
