@@ -1,5 +1,6 @@
 /* To, co postać trzyma: każda rzecz jest bryłą przed oczami, nie obrazkiem na ekranie. */
 import {THREE,macierz,w,daj,grupa,klocek,toczony,walec} from './silnik.js';
+import {MODELE} from './linterna.js';
 const D=0xa9794a,M=0xc4ccd4;
 const B={
  mano(){},
@@ -14,7 +15,10 @@ const B={
  cana(){daj('drewno',walec(.004,.015,1.7,7),0,.55,-.45,0,-.65,0,D);daj('metal',walec(.03,.03,.03,16).rotateZ(Math.PI/2),0,-.02,-.02,0,0,0,0xb8382c)}};
 
 /* ta sama bryła do koła ekwipunku */
-export const rzecz=n=>grupa(B[n]);
+B.linterna=()=>MODELE.linterna(1);B.prismaticos=()=>MODELE.prismaticos();
+/* w kole latarka stoi soczewką do patrzącego, a lornetkę widać trochę z góry */
+const KOLEM={linterna:[-.12,Math.PI+.35,0],prismaticos:[1.02,.42,.10]};
+export const rzecz=n=>{const k=KOLEM[n];if(!k)return grupa(B[n]);const g=grupa(MODELE[n]),o=new THREE.Group();g.rotation.set(...k);o.add(g);return o};
 export const KOL={C:0xad9068,G:0x2a2a30,H:0xf0ece6,F:0xecca5a,A:0x678a66,D:0xa66f5f,E:0x90939a};
 export function stworzRece(kam,futro,w={}){
   const rek=w.ub&&w.ub!=='peto'?w.uk??0x2f6a9a:futro;

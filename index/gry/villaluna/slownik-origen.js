@@ -1887,7 +1887,7 @@ la dorada|dorada (ryba)|od dorar „złocić”
 la hojarasca|suche, opadłe liście|od hoja „liść”
 `;
 /* czasowniki; czwarte pole: zmiana w rdzeniu (ie, ue, i), y – z „y” w środku, albo własne formy */
-export const CZASOWN=`
+export const CZASOWN=`iluminar|oświetlać|łac. illuminare, od lumen „światło”
 coleccionar|zbierać, kolekcjonować|od colección, łac. collectiō „zbieranie”
 descolgar|zdejmować (coś, co wisi)|des- „odwrócenie czynności” + colgar „wieszać”|ue
 enterrar|zakopywać, grzebać|od tierra „ziemia”

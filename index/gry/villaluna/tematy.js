@@ -2,6 +2,9 @@
    Wiersz: zdanie | temat w dymku | znaczenie | inne słowa, po których widać, że mowa o tym samym.
    Bez tematu: zdanie od czapy. Mieszkaniec je zrozumie, jeśli ktoś naprawdę tak powie, ale nic do niego nie zachęca. */
 const T=`
+¿Qué hay en la maleta?|la maleta|walizka|dentro vendes tienes puesto
+¿Tienes una linterna?|la linterna|latarka|donde vende comprar luz oscuro cueva
+¿Quién vende unos prismáticos?|los prismáticos|lornetka|donde comprar tienes mirar lejos
 ¿Quién hizo la grúa de la cueva?|la grúa|dźwig|quien hizo construyo cueva pedro
 ¿Cómo saco una piedra grande de la cueva?|la piedra grande|duży kamień|sacar subir cesta cueva cuerda
 ¿Qué hay debajo de la cueva?|debajo de la cueva|pod jaskinią|abajo rio fondo profundo sima

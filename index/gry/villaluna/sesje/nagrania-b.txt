@@ -599,3 +599,14 @@ N598|każda postać poza: luz|Eso le gusta a Luz. Pone una vela detrás y la pie
 N599|każda postać poza: pedro|Pedro hace bisagras y clavos con eso. Llévaselo a él.|torno.js
 N600|każda postać poza: paco|Paco quiere una mesa de mármol. La masa no se pega.|torno.js
 N601|każda postać poza: luis|Llévala a la escuela. Luis colecciona piedras raras.|torno.js
+N602|kram|Una linterna y unos prismáticos. Son de mi hermano, que ya lo ha visto todo.|linterna.js
+N603|kram|Una linterna. Con ella, la cueva se vuelve amable.|linterna.js
+N604|kram|Unos prismáticos. Desde aquí le cuento los pelos a una cabra.|linterna.js
+N605|kram|Está en la maleta, al lado del puesto. Cógela y me la pagas.|pytania.js
+N606|kram|La tuya ya la tienes. ¿Funciona bien?|pytania.js
+N607|kram|Están en la maleta, al lado del puesto. Cógelos y me los pagas.|pytania.js
+N608|kram|Los tuyos ya los tienes. ¿Se ve bien la montaña?|pytania.js
+N609|każda postać poza: kram|Lola vende una. La tiene en una maleta, al lado del puesto.|pytania.js
+N610|każda postać poza: kram|Pregunta a Lola. En su maleta hay de todo.|pytania.js
+N611|każda postać poza: kram|Lola vende unos. Los tiene en una maleta, al lado del puesto.|pytania.js
+N612|każda postać poza: kram|En la torre del bosque hay unos viejos. Los nuevos los vende Lola.|pytania.js
