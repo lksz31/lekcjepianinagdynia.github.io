@@ -24,11 +24,11 @@ export const izba=(id,q={})=>o=>{
   D.ry=Math.atan2(D.m.elements[8],D.m.elements[0]);D.na=(x,z,y=0)=>V(x,y,z).applyMatrix4(D.m);
   for(const n of ['szyba_'+id,'szyba2_'+id])mat[n]??=mat.szyba.clone();for(const n of ['lampa_'+id,'lampa2_'+id])mat[n]??=mat.lampa.clone();X.WYCIETE.push({m:D.m.clone().invert().elements,a:sz/2,b:f});o.szyba='szyba_'+id;o.szyba2='szyba2_'+id;
   const przod=[[dx,DRZ,0,HD],...o.okna.map(([x,Y])=>[x,.95,Y-.675,Y+.675]),...(q.balk?[[q.balk[0],q.balk[2],q.balk[1]-q.balk[3]/2,q.balk[1]+q.balk[3]/2]]:[]),...(q.przod||[])],tyl=[...(q.tyl||[])];if(!q.tyl)for(let Y=1.85;Y<wy-.7;Y+=2.85)for(const e of [-1,1])tyl.push([e*sz*.25,.95,Y-.675,Y+.675]);const tx=TYLNE[id];if(tx!==undefined)tyl.push([tx,DRZ,0,HD]);
-  const mur=(a,b,c,x,y0,z)=>daj('tynk',klocek(a,b,c),x,y0+b/2,z,0,0,0,o.kol),pietra=q.pietra||(p2?[[0,p2],[p2,wy]]:[[0,h1]]);
+  const mur=q.mur||((a,b,c,x,y0,z)=>daj('tynk',klocek(a,b,c),x,y0+b/2,z,0,0,0,o.kol)),pietra=q.pietra||(p2?[[0,p2],[p2,wy]]:[[0,h1]]);
   for(const [a,b] of pietra){przebij(sz,a,b,przod,(s,L,d,h)=>mur(L,h-d,T,s,d,f-T/2));przebij(sz,a,b,tyl,(s,L,d,h)=>mur(L,h-d,T,s,d,-f+T/2));for(const e of [-1,1])mur(T,b-a,g-2*T,e*(sz/2-T/2),a,0)}
   /* szyb: nad izbą pusto, tylko mury (wieża) */if(q.szyb){przebij(sz,h1,wy,q.szyb,(s,L,d,h)=>mur(L,h-d,T,s,d,f-T/2));mur(sz,wy-h1,T,0,h1,-f+T/2);for(const e of [-1,1])mur(T,wy-h1,g-2*T,e*(sz/2-T/2),h1,0)}else if(!p2)mur(sz,wy-h1,g,0,h1,0);else daj('tynk',klocek(sz-.1,.08,g-.1),0,wy-.05,0,0,0,0,0xffffff);
-  // cokół dookoła, z przerwą na drzwi
-  for(const [a,b] of tx===undefined?[[-sz/2-.03,sz/2+.03]]:[[-sz/2-.03,tx-.6],[tx+.6,sz/2+.03]])daj('tynk',klocek(b-a,.75,.06),(a+b)/2,.375,-f,0,0,0,o.pas);for(const e of [-1,1])daj('tynk',klocek(.06,.75,g+.06),e*sz/2,.375,0,0,0,0,o.pas);for(const [a,b] of [[-sz/2-.03,dx-.6],[dx+.6,sz/2+.03]])daj('tynk',klocek(b-a,.75,.06),(a+b)/2,.375,f,0,0,0,o.pas);
+  // cokół dookoła, z przerwą na drzwi; ściany z desek (q.mur) go nie mają
+  if(!q.mur)for(const [a,b] of tx===undefined?[[-sz/2-.03,sz/2+.03]]:[[-sz/2-.03,tx-.6],[tx+.6,sz/2+.03]])daj('tynk',klocek(b-a,.75,.06),(a+b)/2,.375,-f,0,0,0,o.pas);if(!q.mur)for(const e of [-1,1])daj('tynk',klocek(.06,.75,g+.06),e*sz/2,.375,0,0,0,0,o.pas);if(!q.mur)for(const [a,b] of [[-sz/2-.03,dx-.6],[dx+.6,sz/2+.03]])daj('tynk',klocek(b-a,.75,.06),(a+b)/2,.375,f,0,0,0,o.pas);
   // po czym się chodzi i przez co się nie przejdzie
   W.podloga(0,PR,0,2*A+.2,2*B+.2);W.podloga(dx,PR,f+.11,1.5,.94);const s=(a,b,c,d,r=.26)=>W.sciana(a,b,c,d,r),c=f-T/2,e=sz/2-T/2;
   if(tx===undefined)s(-e,-c,e,-c);else{s(-e,-c,tx-.79,-c);s(tx+.79,-c,e,-c)}s(-e,-c,-e,c);s(e,-c,e,c);s(-e,c,dx-.79,c);s(dx+.79,c,e,c);D.zam=Object.assign(s(dx-.79,c,dx+.79,c,.16),{yy:y+.8,yr:1.4});if(p2)Object.assign(s(dx-.79,c,dx+.79,c),{yy:y+p2+1,yr:1.4});

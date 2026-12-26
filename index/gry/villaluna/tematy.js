@@ -219,6 +219,7 @@ No lo sé.|no sé|nie wiem|se idea
 ¿Por qué guardas papeles vacíos?|los papeles|papiery|papel vacios guardas
 ¿Cómo vas a sacar la barca de casa?|la barca|łódka|barco sacar
 ¿De quién es ese pincel?|el pincel|pędzel|pintura
+¿De quién es el impermeable grande?|el impermeable|płaszcz przeciwdeszczowy|impermeable
 ¿Para quién son las siete velas iguales?|las velas|świece|vela siete
 ¿Quién es el hermano de la foto doblada?|el hermano|brat|foto doblada
 ¿Qué cocinas?|cocinar|gotować|cocinas cocina olla cena comida haces

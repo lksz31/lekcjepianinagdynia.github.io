@@ -207,7 +207,23 @@ export const GOSC={
   fuera:['Venga, a tu casa, que cierro.','No już, do siebie, bo zamykam.'],
   quien2:['¿Quién hay ahí? ¡Tengo una sartén!','Kto tam jest? Mam patelnię!'],
   viento:['Nada. Una naranja que ha rodado.','Nic. To pomarańcza się potoczyła.'],
-  cama:['Yo a dormir, que a las seis estoy en pie.','Idę spać, o szóstej jestem na nogach.']}};
+  cama:['Yo a dormir, que a las seis estoy en pie.','Idę spać, o szóstej jestem na nogach.']},
+ mar:{
+  quien:['¿Quién llama? Si eres una gaviota, no hay sardinas.','Kto puka? Jeśli to mewa, sardynek nie ma.'],
+  pasa:['Pasa, pero sacúdete la arena.','Wejdź, tylko strzepnij piasek.'],
+  ahora:['Ahora no. He pasado la noche en vela.','Nie teraz. Całą noc nie spałam.'],
+  contigo:['Contigo no. Vuelve cuando cambie el viento.','Z tobą nie. Wróć, kiedy zmieni się wiatr.'],
+  hora:['Duermo de día para que otros duerman de noche. ¿Qué quieres?','Śpię w dzień, żeby inni mogli spać w nocy. Czego chcesz?'],
+  dia:['¡Eh! Esto es una casa, no una playa.','Ej! To jest dom, a nie plaża.'],
+  noche:['¿Quién anda ahí? Tengo un remo en la mano.','Kto tam chodzi? Mam w ręku wiosło.'],
+  verdad:['Pues vivo así: con poco, y todo huele a pescado. La próxima vez, llama.','No więc tak: mam niewiele i wszystko pachnie rybą. Następnym razem zapukaj.'],
+  excusa:['La dejo abierta para que entre la brisa. Tú no eres la brisa.','Zostawiam otwarte, żeby wpadała bryza. A ty nie jesteś bryzą.'],
+  rosa:['¿Rosa? Rosa no baja al puerto desde hace mucho.','Rosa? Rosa od dawna nie schodzi do portu.'],
+  raro:['¿Una cuchara? Aquí como con los dedos y con navaja.','Łyżki? Ja tu jem palcami i scyzorykiem.'],
+  fuera:['Anda, a tierra firme.','No już, na stały ląd.'],
+  quien2:['¿Padre? No… ¿Quién es?','Tato? Nie… Kto tam?'],
+  viento:['Nada. La marea, que sube.','Nic. To przypływ.'],
+  cama:['Me acuesto. Esta noche me toca faro.','Kładę się. Dziś w nocy mam latarnię.']}};
 /* rzecz, na którą trafia się w czyimś domu. mysl: co myśli osoba grająca; pyt: pytanie do gospodarza; odp: co odpowiada */
 export const SEKRET={
  paco:{co:'el retrato',mysl:'Una abuela con las manos blancas de harina. Detrás del marco hay sitio para un papel. Está vacío.',pyt:['¿Quién es la señora del retrato?','Kim jest pani z portretu?'],
@@ -226,6 +242,8 @@ export const SEKRET={
   odp:['De quien vuelva a buscarlo. Yo lo mojo todas las noches para que no se muera.','Tego, kto po niego wróci. Co noc go moczę, żeby nie umarł.'],jak:['Shhh. Eso no se dice en la calle. ¿Tú también atraviesas paredes?','Ciii. O tym się nie mówi na ulicy. Ty też przechodzisz przez ściany?']},
  luz:{co:'el molde',mysl:'Siete velas iguales, sin empezar. Al lado, una sola gastada hasta el final.',pyt:['¿Para quién son las siete velas iguales?','Dla kogo jest tych siedem jednakowych świec?'],
   odp:['Para siete casas. Un día me las pedirán otra vez.','Dla siedmiu domów. Pewnego dnia znowu mnie o nie poproszą.'],jak:['Esas velas no las enseño. Las has visto tú.','Tych świec nikomu nie pokazuję. A jednak o nich wiesz.']},
+ mar:{co:'el impermeable',mysl:'Dos impermeables. El pequeño está mojado. El grande tiene polvo en los hombros.',pyt:['¿De quién es el impermeable grande?','Czyj jest ten duży płaszcz przeciwdeszczowy?'],
+  odp:['De mi padre. Me lo probé una vez y parecía una vela sin viento. Ahí está bien.','Mojego taty. Raz go przymierzyłam i wyglądałam jak żagiel bez wiatru. Niech tam wisi.'],jak:['Ese impermeable está dentro de mi casa. ¿Y tú cuándo has entrado?','Ten płaszcz wisi w moim domu. A kiedy ty tam wchodzisz?']},
  kram:{co:'la foto de familia',mysl:'Siete hermanos en fila. Uno está doblado hacia atrás, para que no se vea.',pyt:['¿Quién es el hermano de la foto doblada?','Kim jest brat z zagiętego zdjęcia?'],
   odp:['El mayor. Vende relojes en la ciudad y no me escribe. Bueno… ¿quién escribe?','Najstarszy. Sprzedaje zegarki w mieście i nie pisze. No cóż… a kto pisze?'],jak:['¡Oye! Esa foto está en mi dormitorio.','Ej! To zdjęcie wisi w mojej sypialni.']}};
 export const WSPOLNE={
@@ -249,6 +267,7 @@ export const PLOTKI={
  paco:['Esta noche cierro con llave. Por si acaso.','Dziś zamykam na klucz. Na wszelki wypadek.'],
  kram:['¿Sabes la última? Hay visitas que no llaman a la puerta.','Słyszysz najnowsze? Są goście, którzy nie pukają do drzwi.'],
  ladron:['Dicen que alguien entra de noche. Por una vez, no soy yo.','Mówią, że ktoś wchodzi nocą. Choć raz to nie ja.'],
- pedro:['Me han pedido dos cerraduras nuevas. Qué raro, ¿no?','Zamówiono u mnie dwa nowe zamki. Dziwne, co?']};
+ pedro:['Me han pedido dos cerraduras nuevas. Qué raro, ¿no?','Zamówiono u mnie dwa nowe zamki. Dziwne, co?'],
+ mar:['He visto arena en una casa de arriba. Yo no he sido: a mí se me cae en la mía.','Widziałam piasek w jednym domu na górze. To nie ja: ze mnie sypie się tylko u siebie.']};
 /* myśli osoby grającej, cicho, na dole */
 export const MYSLI={nikt:'No hay nadie.',zam:'Está cerrada con llave.',cerrojo:'El cerrojo está echado por dentro. Desde la casa se abre.',deska:'Esta tabla cruje.',plytka:'Esta baldosa se mueve.',idzie:'Alguien viene.',spi:'Duerme. Sin ruido…',schowany:'Por las rendijas se ve sin ser visto.',klucz:'Hay una llave.',pusto:'Aquí no hay nada.',otwiera:'La llave gira.'};

@@ -47,7 +47,7 @@ export function uCioci(){w(macierz(CIOCIA.x,CIOCIA.y+.22,CIOCIA.z,CIOCIA.ry),()=
 /* pojedyncze rzeczy we wsi i w okolicy */
 export function drobiazgi(){
   sl([['la plaza','rynek',3,.1,5,3],['el adoquín','kostka brukowa',2.2,.06,6.2,.16],['el adoquín','kostka brukowa',-4.2,.06,3.4,.16],['el adoquín','kostka brukowa',4,.06,-6,.16],['el chorro','strumień wody',.75,1.35,.2,.25],['la gota','kropla',.9,1.0,.35,.05],['el reflejo','odbicie',1.3,.6,-.9,.25],['el borde','brzeg',2.1,.68,.4,.2],['el muro','murek',-3.95,.6,-22,.8],['la terraza','taras',0,.1,-28,1.6]]);
-  w(macierz(-13.5,0,-17.5,.7),()=>sl([['la torre','wieża',0,5,2,2.6],['la cruz','krzyż',0,16.2,0,.5],['el nudo','węzeł',1.35,1.22,2.2,.08],['la hora','godzina',0,8.3,2.05,.45],['el ladrillo','cegła',-1.2,.6,2.1,.25],['el arco','łuk',0,12.3,1.8,.6]]));
+  w(macierz(-13.5,0,-17.5,.7),()=>sl([['la torre','wieża',0,5,2,2.6],['la veleta','wiatrowskaz',0,17,0,.5],['el nudo','węzeł',1.35,1.22,2.2,.08],['la hora','godzina',0,8.3,2.05,.45],['el ladrillo','cegła',-1.2,.6,2.1,.25],['el arco','łuk',0,12.3,1.8,.6]]));
 }
 /* ---------- drobne stworzenia i znaleziska ---------- */
 const kk=(r,a,b,c,x,y,z,k,m='kolor')=>daj(m,new THREE.SphereGeometry(r,10,7).scale(a,b,c),x,y,z,0,0,0,k);

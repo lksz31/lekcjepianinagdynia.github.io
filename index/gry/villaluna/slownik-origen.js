@@ -500,7 +500,15 @@ gratis|za darmo|łac. gratis
 temporal|chwilowy|łac. temporalis
 `;
 /* rzeczowniki z rodzajnikiem */
-export const RZECZOWN=`la granada|granat (owoc)|łac. granum „ziarno”: owoc pełen ziaren; stąd też miasto Granada z owocem w herbie
+export const RZECZOWN=`la herradura|podkowa|od hierro „żelazo”; wiesza się ją nad drzwiami na szczęście
+la estufa|piecyk|od estufar „ogrzewać parą”; krewna niem. Stube „izba z piecem”
+la litera|koja, łóżko jedno nad drugim|od łac. lectus „łóżko”; nie mylić z la letra „litera”
+la carta marina|mapa morska|carta „karta, list” i marino „morski”
+el compás|cyrkiel; takt w muzyce|od compasar „odmierzać krokami”: paso „krok”
+la brújula|kompas|wł. bussola „puszeczka”: igła pływała w małym pudełku
+la brisa|bryza, lekki wiatr od morza|to samo słowo co polska „bryza”
+la navaja|scyzoryk, składany nóż|łac. novacula „brzytwa”
+la granada|granat (owoc)|łac. granum „ziarno”: owoc pełen ziaren; stąd też miasto Granada z owocem w herbie
 la vocal|samogłoska|łac. vocalis, „dźwięczna”, od vox „głos”; por. „wokal”
 la eñe|litera „ñ”|od nazwy litery n; falka nad nią to dawne drugie n
 la revancha|rewanż|franc. revanche; por. „rewanż”
@@ -1896,7 +1904,8 @@ la dorada|dorada (ryba)|od dorar „złocić”
 la hojarasca|suche, opadłe liście|od hoja „liść”
 `;
 /* czasowniki; czwarte pole: zmiana w rdzeniu (ie, ue, i), y – z „y” w środku, albo własne formy */
-export const CZASOWN=`salpicar|chlapać, pryskać|od sal „sól” i picar „kłuć”: najpierw posypywać solą
+export const CZASOWN=`aburrir|nudzić; aburrirse: nudzić się|łac. abhorrere „mieć wstręt”
+salpicar|chlapać, pryskać|od sal „sól” i picar „kłuć”: najpierw posypywać solą
 convencer|przekonać, namówić|łac. convincere, od vincere „zwyciężać”; por. ang. convince
 cubrir|zakrywać; o wodzie: sięgać powyżej głowy|łac. cooperire; por. ang. cover
 iluminar|oświetlać|łac. illuminare, od lumen „światło”

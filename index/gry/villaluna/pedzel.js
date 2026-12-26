@@ -43,6 +43,13 @@ const KOD=`uniform sampler2D tG;uniform mat4 uOd,uSwi,uPr;uniform vec3 uOko;unif
         float sp=mix(.55,1.,smoothstep(.006,.05,det)),ww=((r.z-.5)*(.05+.08*wo+mi*.07)+(wl-.5)*.07*wo)*mix(sp,1.,mi);bb*=1.+ww;bb+=(vec3(r.x,r.y,r.w)-.5)*(.014+.016*wo+mi*.012);
         c=vec4(mix(c.rgb,bb,al),mix(c.a,mix(.46+r.w*.05-abs(v)*.05,.34+wl*.36+wl2*.16-abs(v)*.16+r.w*.10,wo),al));
       }}}
+  /* Latarnia morska na nocnym niebie: pociągnięcie, którego środek leży w snopie albo w aureoli, dostaje ciepłą farbę.
+     x: ile światła, y: jak blisko środka snopa albo lampy */
+  uniform vec4 uFl,uFo,uFd;uniform vec2 uFz;
+  vec2 latNieba(vec3 D){if(uFl.w<.02||uFz.x>0.)return vec2(0.);vec3 w=uOko-uFl.xyz,A=normalize(vec3(uFd.x,0.,uFd.z));float d0=dot(D,w),tl=max(0.,-d0),dl=length(w+D*tl),b=dot(D,A),e=dot(A,w),t0=clamp((b*e-d0)/max(.0004,1.-b*b),0.,900.);vec2 o=vec2(0.);
+    for(int i=0;i<2;i++){float zn=i==0?1.:-1.;vec3 X=w+D*t0;float s=dot(X,A)*zn;if(s<0.){X=w+D*tl;s=max(0.,dot(X,A)*zn);}float q=distance(X,A*zn*s)/(.55+s*uFd.w),a=smoothstep(1.,.62,q)*pow(max(0.,1.-s/230.),.7)*smoothstep(0.,1.,s+.4)*uFo.x*(.40+.60*uFd.y);if(a>o.x)o=vec2(a,1.-q*.8);}
+    float R=dl/max(uFo.y,.01);if(uFo.y>.01&&R<1.){float k=(R<.20?1.:smoothstep(-.35,.45,cos((R-.20)*20.))*smoothstep(1.,.55,R))*(uFz.y>0.?uFz.y:1.)*(.55+.45*uFd.y)*uFl.w;if(k>o.x)o=vec2(k,1.-R);}
+    return o;}
   /* Niebo: pociągnięcia leżą na kuli, każde ma swoje miejsce na niebie i zostaje tam, gdy ktoś się rozgląda albo idzie.
      Siatka to pasy wysokości podzielone na kratki tej samej wielkości, więc nigdzie się nie ściska i nie ma szwu.
      C: wielkość kratki w radianach, wi: ile z tej warstwy widać, od: jaka część pociągnięć w niej wypada */
@@ -55,7 +62,8 @@ const KOD=`uniform sampler2D tG;uniform mat4 uOd,uSwi,uPr;uniform vec3 uOko;unif
         float pl=sz(vec2(v*1.6+r.x*91.,u*1.3+r.y*37.)),a=smoothstep(1.,.79,length(vec2(u*.98,v))+(pl-.5)*.26)*wg*(od>0.?.92:1.);if(a<.01)continue;
         /* kolor bierze się z mapy całego nieba, ze środka pociągnięcia */
         vec3 k=textureLod(tNb,vec2(atan(S.x,S.z)/6.2831853+.5,E/3.1415927+.5),lodN).rgb;
-        vec3 b3=kolorNieba(k,wr,vec4(r.x,n4.yzw))+(vec3(r.x,r.y,r.w)-.5)*.010;c=vec4(mix(c.rgb,b3,a),mix(c.a,.42+r.w*.16+pl*.10,a));}}}
+        vec3 b3=kolorNieba(k,wr,vec4(r.x,n4.yzw))+(vec3(r.x,r.y,r.w)-.5)*.010;
+        if(uFl.w>.02){vec2 la=latNieba(S);if(la.x>.02)b3=mix(b3,(n4.z<.30+.35*la.y?vec3(1.,.93,.62):n4.z<.78?vec3(1.,.82,.36):vec3(.97,.69,.22))*(.93+.14*n4.w)*mix(vec3(.74,.60,.50),vec3(1.),smoothstep(.15,.75,la.x)),/* całe pociągnięcie jest ciepłe albo zostaje niebem: pół na pół dawałoby szarość */smoothstep(n4.y*.62,n4.y*.62+.16,la.x)*.96);}c=vec4(mix(c.rgb,b3,a),mix(c.a,.42+r.w*.16+pl*.10,a));}}}
   /* przy zbliżeniu aparatu i lunety duże pociągnięcia przechodzą w dwa razy mniejsze */
   void niebo(inout vec4 c){vec2 e=vUv*2.-1.;vec3 w=normalize(uKz+uKx*e.x+uKy*e.y);float F=uR.y*.5/.70021,C=30.*uSk/F,t=log2(uFoc/F),l=floor(t),f=smoothstep(.25,.75,t-l);
     if(f<.99){float q=C*exp2(-l);naNiebie(c,w,q,3.+l*17.,1.,0.);naNiebie(c,w,q*.47,71.+l*17.,1.,.36);}
