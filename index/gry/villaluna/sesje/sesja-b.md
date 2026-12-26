@@ -8,12 +8,12 @@ Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie s
 ## Teraz robię
 | Zadanie | Pliki | Miejsce na mapie | Stan |
 |---|---|---|---|
-| daleki krajobraz (podgląd gotowy: `?dal=1`, w zwykłej grze nic się nie zmienia) | `dal.js`, po linijce w `gra.js` i `swiat.js` | dalekie zbocza | zawieszone, czeka na OP: czy włączyć na stałe |
 | gołębie na dachach, które zostawiają odchody (z listy OP); gołębnik i listy później, u nowej rodziny | nowy `palomas.js`, po linijce w `gra.js` | dachy domów wokół placu, gzyms wieży, kawałek placu | teraz |
 
 ## Zadania
 | Zadanie | Stan |
 |---|---|
+| daleki krajobraz (`dal.js`, zatwierdzony przez OP): lasy na dalekich wzgórzach i u stóp gór, gaje oliwne, zielonkawe łąki; prawdziwe drzewa dalej niż 92 m (telefon 62 m) zastępuje płaska odbitka, więc karta rysuje o 100–450 paczek mniej na klatkę. Nowe drzewo w `W.DRZEWA` dostaje odbitkę samo | gotowe |
 | pranie u cioci Rosy (P-B4): dni nieparzyste, 9:45 wiesza, 16:12 zdejmuje i składa; sznur w ogrodzie ma 4,15 m i wysokość 1,19 m (`obejscia.js`: `rosa_`, `SZNURY.rosa`), kosz stoi przy drzwiach od strony szyldu, płaszcz z opowieści 8 wisi na końcu sznura (`historie.js`). Nagrania N732–N734 | gotowe |
 | śpiew ptaków w tle zależy od pory (`gra.js`, `tlo`): najwięcej o świcie i przed zachodem, w upale prawie cisza; `ptaki.js` bez zmian | gotowe |
 | rysunek do każdego z 75 fragmentów książek (`narzedzia/okladki/ryciny.js`, `ksiazki/<nr>-<s>.webp`); przy okazji: na skrawku mapy w książce 14 kółko zamiast krzyżyka, a kropka i przecinek nie zaczynają już wiersza (`papier.js`) | gotowe |
