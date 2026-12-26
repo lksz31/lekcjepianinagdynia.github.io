@@ -4,6 +4,8 @@
    3 – światło na okolicy: przesuwający się blask na morzu, skałach i domach, a nad nim cienki snop.
    4 – wybrane przez osobę prowadzącą (25.12): cienka linia światła z małą aureolą; ląd jaśnieje tylko w miejscu,
        w które promień naprawdę trafia (np. stok wyżej niż lampa), i tam promień się kończy.
+   5 – wybrane ostatecznie (26.12: „Twoje światło latarni było lepsze”): cienki snop z malowanych pociągnięć jak w 3, do tego delikatna,
+       mniejsza aureola z 2; ziemi i skał nic nie rozjaśnia, zostaje tylko odbicie lampy w wodzie.
    Wartości trafiają do malarstwo.js (uniformy FARO); kto i kiedy kręci lampą, wie historie.js. */
 import {THREE,V,MORZE,kl,gl,mix} from './silnik.js';
 export const FARO={uFar:{value:new THREE.Vector4(0,1,0,0)},uFl:{value:new THREE.Vector4(0,0,0,0)},uFo:{value:new THREE.Vector4(0,0,0,0)},uFm:{value:MORZE},uFd:{value:new THREE.Vector4(0,0,1,0)},uFz:{value:new THREE.Vector2(0,0)}};
@@ -19,7 +21,7 @@ export const KOD_FARO=`
     for(int i=0;i<2;i++){float zn=i==0?1.:-1.,t=t0;vec3 X=uFoko+D*t;float s=dot(X-L,A)*zn;if(s<0.){t=clamp(tl,0.,T);X=uFoko+D*t;s=max(0.,dot(X-L,A)*zn);}float d=distance(X,L+A*zn*s);if(uFz.x>0.)continue;float r=.55+s*uFd.w;sn=max(sn,smoothstep(1.,.62,d/r)*pow(max(0.,1.-s/210.),.8)*smoothstep(0.,1.,s+.4));}
     sn*=uFo.x*uFd.y;
     /* aureola: kręgi wokół lampy */
-    float kr=0.,R=dl/max(uFo.y,.01),pr=0.;if(uFz.x<=0.&&uFo.y>.01&&widac>.5){vec3 X=uFoko+D*tl-L,bo=normalize(vec3(-w.z,0.,w.x));float ka2=atan(X.y,dot(X,bo));pr=pow(.5+.5*cos(ka2*12.+uFl.w*.0),3.);kr=R<.17?1.:max((.5+.5*cos((R-.17)*24.))*smoothstep(.80,.50,R),pr*smoothstep(1.,.45,R)*step(.17,R))*(.35+.65*uFd.y);}
+    float kr=0.,R=dl/max(uFo.y,.01),pr=0.;if(uFz.x<=0.&&uFo.y>.01&&widac>.5){vec3 X=uFoko+D*tl-L,bo=normalize(vec3(-w.z,0.,w.x));float ka2=atan(X.y,dot(X,bo));pr=pow(.5+.5*cos(ka2*12.+uFl.w*.0),3.);kr=(uFz.y>0.?uFz.y:1.)*(R<.17?1.:max((.5+.5*cos((R-.17)*24.))*smoothstep(.80,.50,R),pr*smoothstep(1.,.45,R)*step(.17,R))*(.35+.65*uFd.y));}
     /* z bliska (galeria, izba lampy) blask zostaje przy samej lampie i nie zalewa widoku */float gw=smoothstep(min(uFd.w>.05?3.2:2.4,length(w)*.40),.1,dl)*widac*(.45+.55*uFd.y);
     float s=clamp(max(sn,max(kr,gw)),0.,1.);
     if(nie){s=pow(s,.65);c.rgb=mix(c.rgb,mix(cie*vec3(1.,.80,.45),vec3(1.,.93,.66),max(gw,max(smoothstep(.30,.0,R)*step(.01,kr),sn*.6))),s);return;}
@@ -43,7 +45,7 @@ export const KOD_PROMIEN=`uniform vec4 uFl,uFo,uFd;uniform vec2 uFz;uniform mat4
     float tl=max(0.,-d0),dl=length(w+D*tl),lw=length(w),R=max(min(uFo.y,lw*.42),tl*.050),a=max(0.,1.-dl/R)*step(tl,T+1.4);{/* aureola z krótkich pociągnięć dookoła lampy */vec3 X=w+D*tl;float ka2=atan(X.y,dot(X,normalize(vec3(-w.z,1e-4,w.x))));a*=.80+.34*sz(vec2(dl/R*7.,ka2*3.+floor(dl/R*7.)*4.7));}a=clamp(pow(a,1.7),0.,1.)*(.45+.55*uFd.y)*uFl.w;
     c=mix(c,vec3(1.,.80,.42),a*.95);c=mix(c,mix(vec3(1.,.74,.34),vec3(1.,.96,.76),clamp(od,0.,1.)),l*.92);c=mix(c,vec3(1.,.95,.74),smoothstep(.50,.85,a));}`;
 /* zmiana malowanego nieba: przy lampie nie ma gwiezdnych wirów, a pociągnięcia obiegają ją dookoła */
-export const TRYBY={0:null,1:{snop:1,kr:0,lad:0,woda:.7,sz:.10,ile:1,pr:13},2:{snop:0,kr:21,lad:0,woda:1,sz:.03,ile:1,pr:19},3:{snop:.8,kr:0,lad:1,woda:1,sz:.036,ile:1,pr:10},4:{snop:1,kr:9,lad:0,woda:0,sz:.0066,ile:1,pr:6,cienki:1}};
+export const TRYBY={0:null,1:{snop:1,kr:0,lad:0,woda:.7,sz:.10,ile:1,pr:13},2:{snop:0,kr:21,lad:0,woda:1,sz:.03,ile:1,pr:19},3:{snop:.8,kr:0,lad:1,woda:1,sz:.036,ile:1,pr:10},4:{snop:1,kr:9,lad:0,woda:0,sz:.0066,ile:1,pr:6,cienki:1},5:{snop:.85,kr:12,lad:0,woda:.8,sz:.030,ile:1,pr:11,ak:.62}};
 const _k=V(0,0,0);let widac=0,licz=0;
 /* dokąd dolatuje promień w danym kierunku: do pierwszego stoku wyższego niż lampa (liczone raz dla każdego z 240 kierunków) */
 const ZAS=[],zasieg=(p,kat,grunt)=>{const i=((Math.round(kat/(2*Math.PI)*240)%240)+240)%240;if(ZAS[i]===undefined){const a=i/240*2*Math.PI;let s=9;for(;s<210;s+=1.5)if(grunt(p.x+Math.sin(a)*s,p.z+Math.cos(a)*s)>p.y-.2)break;ZAS[i]=s+.8}return ZAS[i]};
@@ -53,5 +55,5 @@ export function swiec(tryb,dt,p,kat,ciemno,blysk,oko,dwor,grunt,wIzbie){const q=
   licz-=dt;if(licz<0){licz=.4;let z=1;for(let i=1;i<30;i++){const t=i/30;if(grunt(mix(oko.x,p.x,t),mix(oko.z,p.z,t))>mix(oko.y,p.y,t)+.5){z=0;break}}swiec.cel=z}
   widac=mix(widac,swiec.cel||0,1-Math.exp(-dt*4));
   F.uFl.value.set(p.x,p.y,p.z,ciemno);F.uFo.value.set(q.snop*ciemno,q.kr?q.kr*(.72+.28*blysk):0,wIzbie?0:q.lad*ciemno,q.woda*ciemno*widac);F.uFd.value.set(Math.sin(kat),blysk,Math.cos(kat),q.sz);
-  F.uFz.value.set(q.cienki?zasieg(p,kat,grunt):0,q.cienki?zasieg(p,kat+Math.PI,grunt):0);
+  F.uFz.value.set(q.cienki?zasieg(p,kat,grunt):0,q.cienki?zasieg(p,kat+Math.PI,grunt):q.ak||0);
   _k.copy(p).sub(oko);const d=_k.length();_k.divideScalar(d||1);F.uFar.value.set(_k.x,_k.y,_k.z,0);swiec.promien=q.pr/Math.max(d,24);F.uFar.value.w=Math.min(.8,swiec.promien)*ciemno*Math.max(widac,.001)*q.ile}
