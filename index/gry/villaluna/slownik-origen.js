@@ -1635,6 +1635,8 @@ la palabra|słowo|gr. parabolē; por. „parabola”
 la palanca|dźwignia|gr. phalanx „kłoda”
 el palo|kij|łac. palus „pal”
 la paloma|gołąb|łac. palumba
+arrullar|gruchać, usypiać śpiewem|naśladuje głos gołębia: „rru”
+la caca|kupa|z mowy dzieci, od łac. cacare
 las palomitas|popcorn|„gołąbki”, od paloma
 las púas|kolce|od la púa „kolec”
 el pan|chleb|łac. panis
