@@ -4,12 +4,13 @@
    i pytają o zdanie. Paco odwraca się od Zorra, a Luz i Rosa patrzą na siebie z daleka. */
 import * as X from './silnik.js';
 import * as W from './swiat.js';
-import {GODZ} from './czas.js';
+import {GODZ,idzie} from './czas.js';
 import {MIEJSCE} from './obejscia.js';
 import {ZAJECIA,przyMiejscu} from './zajecia.js';
 import {ROZMOWY,URYWA,WRACA,WOLA} from './charla-dane.js';
 import {ZAKUPY} from './handel-dane.js';
 import {KOLEJKA} from './cola-dane.js';
+import {KLIENCI_LUZ} from './velas-dane.js';
 import {CENA} from './cocina-dane.js';
 import {MESA,KRZESLA,stworzMese,nakrycie} from './mesa.js';
 const {THREE,V,daj,grupa,scena,mix}=X,{sin,cos,PI,abs,min,max,hypot,atan2,exp,floor}=Math;
@@ -36,14 +37,14 @@ export function spotkania(dz){if(pamiec.has(dz))return pamiec.get(dz);const l=[]
   /* obiad pod winoroślą */
   {const o={};for(const id in KRZESLA){const c=KRZESLA[id];o[id]={x:MESA.x+c.bok,z:MESA.z+c.z,k:c.k,siad:{x:MESA.x+c.x,z:MESA.z+c.z,k:c.k,s:c.s}}}E('obiad',obiadOd(dz)+.06,o,{je:1,ile:2})}
   /* po południu: u stolarza, a co trzeci dzień Luz przystaje przed ogrodem Rosy */
-  if(d3===2){const r=przyMiejscu(ZAJECIA.rosa[0]),d=W.DRZWI.rosa,k=kat(r,{x:0,z:0}),c={x:r.x+sin(k)*8.5,z:r.z+cos(k)*8.5};E('rosa+luz',18,{rosa:{...r,stoi:1},luz:{...c,k:kat(c,r)}},{daleko:1})}else E(d3?'pedro+maria':'pedro+mar',17.3,uDrzwi('pedro',d3?'maria':'mar',1.35,.4));
+  if(d3===2){const r=przyMiejscu(ZAJECIA.rosa[0]),d=W.DRZWI.rosa,k=kat(r,{x:0,z:0}),c={x:r.x+sin(k)*8.5,z:r.z+cos(k)*8.5};E('rosa+luz',18,{rosa:{...r,stoi:1},luz:{...c,k:kat(c,r)}},{daleko:1})}else if(d3)E('pedro+maria',d2?16.45:17.3,uDrzwi('pedro','maria',1.35,.4),{ile:d2?1:2});/* w dni nieparzyste Pedro idzie o 17 na cmentarz *//* Marina wstępuje po drodze do Loli; po zakupach niesie siatkę do domu, a o 17.4 idzie już do latarni; w dni nieparzyste María gra wtedy z Paco w litery */else if(!d2)E('pedro+mar',10.2,uDrzwi('pedro','mar',1.35,.4));
   /* wieczorem na ławce */
   E(d2?'luis+ines':'maria+paco',19.25,naLawce(d2?['luis','ines']:['maria','paco'],d2?-.95:.95,8.2));
   if(d3===2)E('luis+luz',20.15,uDrzwi('luz','luis',1.7,-.3));
   /* zakupy: kto przychodzi do sprzedawcy, naprawdę płaci (handel.js) */
   {const U=(sp,kto,h,m)=>E('zakupy:'+sp+'+'+kto,h,m,{w:ZAKUPY[sp+'+'+kto]||KOLEJKA[sp+'+'+kto],sp}),L=ZAJECIA.kram[0],p=przyMiejscu(L),k={x:-5.75,z:7.55},uLoli=(kto,h)=>{if(p)U('kram',kto,h,{kram:{...p,stoi:1},[kto]:{...k,k:kat(k,p)}})},pod=(sp,kto,h)=>U(sp,kto,h,uDrzwi(sp,kto,1.35,-.3));
     pod('paco',d2?'pedro':'ines',8.1);uLoli(d2?'pedro':'duende',10);uLoli(d2?'luis':'rosa',13.35);pod('pedro',d2?'luis':'luz',15.9);uLoli(d2?'ines':'maria',16.3);pod('ines',d2&&d3!==2?'luz':'pedro',18.5);
-    /* świece od Luz */if(d3!==2)U('luz',d3?'duende':d2?'luis':'mar',17.8,uDrzwi('luz',d3?'duende':d2?'luis':'mar',1.35,.3))}
+    /* świece od Luz: co dnia ktoś inny (velas-dane.js), zawsze poza wspólnym graniem */const kl=KLIENCI_LUZ[dz%6];if(kl)U('luz',kl[0],kl[1],uDrzwi('luz',kl[0],1.35,.3))}
   /* kolacja w domu młynarzy: każdy siedzi na swoim krześle, nikogo tam nie trzeba prowadzić */
   E('cena',20.80,Object.fromEntries(['nico','trini','benito','carmen'].map(i=>[i,{x:0,z:0,k:0,siad:1}])),{w:CENA,wDomu:1,ile:1});
   for(const e of l)rozpisz(e,dz);
@@ -55,7 +56,7 @@ export function stworzCharle(G){
   /* ---------- kto dokąd idzie ---------- */
   const obok_=(q,m,d=.95)=>hypot(q.x-m.x,q.z-m.z)<d;
   /* każdy wychodzi tak, żeby zdążyć; raz podjęta decyzja zostaje */
-  function pora(id,klucz,h0,m,C){const k=C.dz+klucz+id;if(ruszyl[id]===k)return true;const q=npc[id],d=hypot(q.x-m.x,q.z-m.z);if(C.proba?C.h>=h0-.12:C.h>=h0-(klucz==='mija'?.03:.1)-d*(klucz==='mija'?1.12:d>45?1.6:1.3)/(1.45*GODZ)){if(!C.proba)ruszyl[id]=k;return true}return false}
+  function pora(id,klucz,h0,m,C){const k=C.dz+klucz+id;if(ruszyl[id]===k)return true;const q=npc[id],d=hypot(q.x-m.x,q.z-m.z);if(C.proba?C.h>=h0-.12:C.h>=h0-(klucz==='mija'?.03:.1)-idzie(q,m,klucz==='mija'?1.12:d>45?1.6:1.3)){if(!C.proba)ruszyl[id]=k;return true}return false}
   /* Carmen nakrywa do stołu, a po obiedzie zbiera miski */
   const POLUD={x:MESA.x,z:MESA.z+.93,k:PI},POLN={x:MESA.x,z:MESA.z-.93,k:0},strona=z=>z===PONER[1]||z===RECOGER[1]?1:0,sprzata=(C,od=obiadOd(C.dz))=>{const e=spotkania(C.dz).find(e=>e.n==='obiad');return C.h>=od-.44&&C.h<od-.03?PONER[nak>=2?1:0]:C.h>=e.h1+.02&&C.h<e.h1+.42&&nak>0?RECOGER[nak>2?1:0]:null};
   const RECE=(t,u)=>{const p=mesa?.wDrodze(nak),q=npc.carmen,x=u.h;if(p){const wx=MESA.x+p.x-q.x,wz=MESA.z+p.z-q.z,s=sin(q.k),c=cos(q.k),X_=wx*c-wz*s,Z_=wx*s+wz*c;u.chwyt(1,X_+.10,(MESA.y||0)+p.y-q.y+.02,Z_-.02);u.chwyt(2,X_-.10,(MESA.y||0)+p.y-q.y+.02,Z_-.02);return{l:-1.2,p:-1.2,poch:.10+.16*max(0,min(1,Z_-.45)),obr:.12*sin(t*.7)}}u.chwyt(1,.16,MESA.b+.05,.42);u.chwyt(2,-.16,MESA.b+.05,.42);return{l:-1,p:-1,poch:.08}};

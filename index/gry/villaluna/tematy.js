@@ -8,6 +8,9 @@ Toma, aquí tienes el dinero.|pagar|płacić|toma dinero monedas pago aquí cuat
 Quiero pagar la silla.|la silla|krzesło|pagar nudo cuerda deber dinero
 Sí, claro, con mucho jabón.|jabón|mydło|sí claro lavado manos
 Uy, se me ha olvidado.|olvidar|zapomnieć|no olvidado verdad perdón
+¿Me vendes una vela?|la vela|świeca|vender comprar vela velas cuánto cuesta moneda
+¿Cómo haces las velas?|la cera|wosk|hacer velas mojar hilo mecha palo cómo
+¿Quién te compra velas?|vender|sprzedać|comprar compra velas quién vende cliente vecinos
 ¿Te falta algo?|la despensa|spiżarnia; zapasy|faltar necesitar quedar comida despensa
 Yo tengo. Toma, para ti.|un regalo|prezent|dar regalar regalo gratis toma traer
 Yo tengo. ¿Cuánto me das?|vender|sprzedać|vendo precio monedas cuánto pagar comprar

@@ -24,7 +24,7 @@ export const skupDla=(c,s)=>s<0?max(1,min(c-1,round(c*SKUP[s+2]))):s>0?max(c+1,r
 export function stworzHandel(G){
   const {P,el,esT,esB,gzik,wiersz,arkusz,DZ,poznaj,zapisz,corro,LUDZIE,zrob,powiedz}=G,S=()=>G.S();let otw=null,widac=-1,kupka=null;
   const kasa=()=>S().kasa??={...START},ma=id=>kasa()[id]??START[id]??KIESZEN[id]??0,st=id=>corro.poziom(id);
-  const wartosc=(id,i,s)=>skupDla(round(RZECZY[i][3]*(BIERZE[id]?LEPIEJ:1)),s),chce=id=>i=>P.plecak[i]>0&&(!BIERZE[id]||BIERZE[id].includes(i));
+  const wartosc=(id,i,s)=>skupDla(round(RZECZY[i][3]*(BIERZE[id]?LEPIEJ:1)),s),chce=id=>i=>P.plecak[i]>0&&i!=='vela'&&(!BIERZE[id]||BIERZE[id].includes(i));
   const zamknij=()=>{otw=null;G.$('arkusz').hidden=true};
   function tablica(id,tytul){const t=el('div','tablica'),h=el('h2','',tytul),s=st(id),m=MOWI[id][s<0?0:s>0?2:1],p=el('p');h.lang='es';p.append(esB(m[0]));t.append(h,p,el('p','',`Tienes ${P.monety} monedas. ${LUDZIE[id].i} tiene ${ma(id)}.`));return t}
   function pokaz(t,id,co){const r=el('div','rzad');r.append(gzik('Adiós',zamknij,'wazny'));t.append(r);const y=otw?.id===id&&G.$('arkusz').querySelector('.tablica');otw={id,co};arkusz(t);if(y)t.scrollTop=y.scrollTop}

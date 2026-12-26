@@ -743,3 +743,24 @@ N742|ladron|¡Baila tú también! Nadie mira los pies. Bueno, yo sí.|musica.js
 N743|kram|Me duelen los pies desde la segunda canción. Que toquen otra.|musica.js
 N744|luz|Yo llevo el ritmo. Si paro, se caen todos.|musica.js
 N745|paco|Llevo toda la noche amasando y aquí sigo, dando palmas.|musica.js
+N746|luz|Toma. Arde igual para todos.|velas-dane.js
+N747|luz|Toma. No la dejes al viento.|velas-dane.js
+N748|luz|Esta me ha salido recta. Es para ti.|velas-dane.js
+N749|luz|No me queda ninguna. Las de hoy todavía están en el palo.|velas-dane.js
+N750|luz|Sin moneda no hay vela. Pero la luna es gratis.|velas-dane.js
+N751|luz|Mojo el hilo en la cera, espero y lo mojo otra vez. La prisa hace velas feas.|velas-dane.js
+N752|luz|Quien lee, quien baila y quien madruga.|velas-dane.js
+N753|ines|Vengo por velas. Anoche leí a oscuras.|handel-dane.js
+N754|luz|¿Y qué decía el libro?|handel-dane.js
+N755|ines|No lo sé. Por eso vengo.|handel-dane.js
+N756|ines|Toma, cuatro monedas.|handel-dane.js
+N757|luz|Estas ya están secas. Las mojé ayer.|handel-dane.js
+N758|paco|Me levanto a las cuatro. Necesito velas.|handel-dane.js
+N759|luz|A esa hora me acuesto yo.|handel-dane.js
+N760|paco|Entonces nos cruzamos sin vernos.|handel-dane.js
+N761|paco|Toma, tres monedas.|handel-dane.js
+N762|luz|Y tú, mañana, el pan caliente.|handel-dane.js
+N763|ines|Se me ha acabado la vela a mitad de una carta.|despensa-dane.js
+N764|ines|Acabé la carta con tu vela. La letra baila un poco, como la llama.|despensa-dane.js
+N765|paco|No me queda ni un cabo de vela. Y a las cuatro el horno está muy oscuro.|despensa-dane.js
+N766|paco|Con tu vela encontré la sal a la primera. El pan lo notó.|despensa-dane.js

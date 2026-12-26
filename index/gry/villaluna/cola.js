@@ -4,7 +4,7 @@
    {l: ogonek, byli, z: od kiedy trwa obsługa pierwszej osoby, d: brakuje jej monet}). Osoba grająca staje na końcu tak samo jak inni.
    Sama rozmowa przy ladzie to zwykłe spotkanie z charla.js, więc monety, siatka i niesienie zakupów do domu działają jak zawsze. */
 import * as W from './swiat.js';
-import {GODZ} from './czas.js';
+import {GODZ,idzie} from './czas.js';
 import {ZAJECIA,przyMiejscu} from './zajecia.js';
 import {rozpisz} from './charla.js';
 import {partidas} from './letras-dane.js';
@@ -39,7 +39,7 @@ export function stworzCole(G){
       if(id===sp){if(h<od-.14||h>od+2)continue;if(c?!(c.l.length||Z.some(z=>!c.byli.includes(z.id)&&h<z.h+SPOZN)):h>od+.9)continue;const p=gdzieSp(sp);return{x:p.x,z:p.z,k:kat(p,slot(sp,0)),pilne:1,dokl:1}}
       const z=Z.find(z=>z.id===id);if(!z||c?.byli.includes(id))continue;const i=c?c.l.indexOf(id):-1;
       if(i>=0){const m=slot(sp,i);return i?{...m,pilne:1,dokl:1,zaj:czeka(id,i),v:1.0}:{...m,pilne:1,dokl:1,v:1.0}}
-      const m=slot(sp,c?.l.length||0),q=npc[id];if(h>=z.h+SPOZN||C.proba&&h>z.h+.35)continue;const kl=dz+sp+id;/* wychodzi tak, żeby zdążyć; kto już ruszył, ten dojdzie */if(C.proba?h>=z.h-.1:ruszyl[id]===kl||h>=z.h-.03-(q?hypot(q.x-m.x,q.z-m.z)*1.6/(1.45*GODZ):0)){if(!C.proba)ruszyl[id]=kl;return{...m,pilne:1,dokl:1,v:q?min(2.1,max(1.45,hypot(q.x-m.x,q.z-m.z)*1.3/max(4,(z.h-h)*GODZ))):1.45}}}
+      const m=slot(sp,c?.l.length||0),q=npc[id];if(h>=z.h+SPOZN||C.proba&&h>z.h+.35)continue;const kl=dz+sp+id;/* wychodzi tak, żeby zdążyć; kto już ruszył, ten dojdzie */if(C.proba?h>=z.h-.1:ruszyl[id]===kl||h>=z.h-.03-(q?idzie(q,m,1.6):0)){if(!C.proba)ruszyl[id]=kl;return{...m,pilne:1,dokl:1,v:q?min(2.1,max(1.45,hypot(q.x-m.x,q.z-m.z)*1.3/max(4,(z.h-h)*GODZ))):1.45}}}
     return null}
   const blisko=(q,m,d)=>!!q&&hypot(q.x-m.x,q.z-m.z)<d,miejsceNr=j=>corro.osobaNr(j);
   /* ogonek prowadzi gospodarz */
