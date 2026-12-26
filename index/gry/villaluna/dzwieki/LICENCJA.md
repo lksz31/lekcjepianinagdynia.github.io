@@ -11,7 +11,7 @@ odszumione i wyrównane. Pochodzą z tych nagrań:
 
 Fragmenty wzięto ze zbioru ESC-50 (K. J. Piczak), który podaje licencję każdego nagrania osobno; użyto tylko tych oznaczonych CC0.
 
-`koty.mp3`: pojedyncze miauknięcia i prychnięcia, wycięte i odszumione tak samo, też wyłącznie z nagrań **CC0** (ze zbioru ESC-50). Mruczenie nie jest nagraniem, liczy je gra.
+`koty.mp3`: pojedyncze miauknięcia i prychnięcia, wycięte i odszumione tak samo, też wyłącznie z nagrań **CC0** (ze zbioru ESC-50). Mruczenie jest w `petle.mp3` (niżej).
 
 - „Cat meowing x5” – peridactyloptrix, https://freesound.org/people/peridactyloptrix/sounds/214759/
 - „Cat wants something” – Jeanine2012, https://freesound.org/people/Jeanine2012/sounds/149940/
@@ -136,3 +136,4 @@ Zmiany: wycięte krótkie fragmenty, odszumione, wyrównana głośność.
 - wiatr: „Wind on grass” – Joaofmms, https://freesound.org/people/Joaofmms/sounds/424740/
 - wodospad: „Close Waterfall 1” – Yoyodaman234, https://freesound.org/people/Yoyodaman234/sounds/348818/
 - wycie wiatru: „Wind_Heulen_Wind howling_2.mp3” – Jeffreys2, https://freesound.org/people/Jeffreys2/sounds/327771/
+- mruczenie kota: „poppykitten_purring.aiff” – soundatADM, https://freesound.org/people/soundatADM/sounds/223743/

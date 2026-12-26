@@ -24,6 +24,8 @@ export function petla(n,{do_,lp,hp,bp,q=.7}={}){let s=null,w,f,p,cisza=0;return{
     if(lp||hp||bp){f=c.createBiquadFilter();f.type=lp?'lowpass':hp?'highpass':'bandpass';f.frequency.value=lp||hp||bp;f.Q.value=q;x.connect(f);x=f}x.connect(w);if(c.createStereoPanner){p=c.createStereoPanner();w.connect(p);p.connect(do_||c.destination)}else w.connect(do_||c.destination);s.start(0,a0+R()*d)}
   w.gain.setTargetAtTime(g,t,tau);if(o.v)s.playbackRate.setTargetAtTime(o.v,t,tau);if(o.f&&f)f.frequency.setTargetAtTime(o.f,t,tau);if(o.pan!==undefined&&p)p.pan.setTargetAtTime(o.pan,t,tau);
   if(g>0)cisza=0;else if(!cisza)cisza=t;else if(t-cisza>6+tau*4){s.stop();for(const z of [s,w,f,p])z?.disconnect();s=null;cisza=0}},gra:()=>!!s}}
+/* kawałek dźwięku ciągłego: przez „ile” sekund, z łagodnym wejściem i wyjściem */
+export function pograj(n,g,{ile=4,v=1,pan=0}={}){const l=petla(n);l.ust(g,.15,{v,pan});setTimeout(()=>l.ust(0,.3),Math.max(300,ile*1000-700));setTimeout(()=>l.ust(0,.3),ile*1000+9000)}
 /* mewa: czasem całe długie zawołanie, częściej kilka pojedynczych; dal 0–1 – jak daleko leci */
 export function mewaDo(c,wyj,t,{dal=R(),g=.10*(1-dal*.72)}={}){const o={pan:(R()-.5)*1.5,lp:9000-dal*6200,do_:wyj,v:.95+R()*.12};if(R()<.28)return graj('mewaL',g,{...o,t});
   let s=t;const n=R()<.35?1:2+(R()*3|0);for(let i=0;i<n;i++){const d=graj('mewa',g*(1-i*.12),{...o,t:s});if(!d)return;s+=d+.06+R()*.3}}

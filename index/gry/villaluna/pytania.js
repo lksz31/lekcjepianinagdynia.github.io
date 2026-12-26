@@ -4,6 +4,8 @@
 import {POWITANIE} from './dane.js';
 const bez=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300\u0301\u0302\u0308]/g,'').normalize('NFC');
 import {oKrewnych} from './krewni.js';
+/* do którego wychodka kto chodzi (nazwy budek z zapasy.js; godziny w aseos.js) */
+export const RETRETE={rosa:'rosa',luis:'pral',kram:'pral',pedro:'taller',paco:'taller',maria:'taller',ines:'norte',luz:'norte',duende:'norte',benito:'molino',carmen:'molino',nico:'molino',trini:'molino',mar:'puerto',ladron:'torre'};
 const los=(...a)=>{let h=2166136261;for(const c of a.join('|'))h=Math.imul(h^c.charCodeAt(0),16777619);h^=h>>>15;h=Math.imul(h,2246822519);return((h^h>>>13)>>>0)/4294967296},z=(l,...a)=>l[Math.floor(los(...a)*l.length)%l.length];
 /* soy, trab: czym się zajmuje; casa: gdzie mieszka; edad; fam; de: skąd; si/no: co lubi i czego nie, z powodem; come; cama, sol: kiedy śpi i wstaje; miedo; sueno: marzenie; am: co myśli o innych */
 export const WIEDZA={
@@ -102,7 +104,7 @@ export function stworzPytania(G){
     if(ma('cuantos anos tienes','que edad','tu edad'))return O(`${W.edad}.`+wraca('¿Y tú?'),{bo:'Porque el tiempo no pregunta'});
     if(ma('de donde eres','de donde vienes','naciste','donde naciste'))return O(`${W.de}.`+wraca('¿Y tú, de dónde vienes?'),{pyt:'origen'});
     if(ma('guardas la comida','guardais la comida','comida para el invierno','comes en invierno','para el invierno','tienes sotano','tienes bodega','tienes despensa','tu sotano','tu despensa','tu bodega','debajo del suelo',/ (guardas|escondes) (la |tu |el )?(comida|harina|queso|fruta) /))return O(`${W.inv}.`,{bo:'Porque el invierno siempre llega antes de lo que uno cree'});
-    if(ma('el bano','un bano','cuarto de bano','el retrete','un retrete','el servicio','el aseo','el vater'))return O(id==='rosa'?'El retrete está fuera, en mi jardín. La puerta tiene un corazón.':'El retrete está fuera. Hay uno en el jardín de Rosa y otro cerca del lavadero.',{bo:'Porque dentro de casa olería mal'});
+    if(ma('el bano','un bano','cuarto de bano','el retrete','un retrete','el servicio','el aseo','el vater'))return O({rosa:'El retrete está fuera, en mi jardín. La puerta tiene un corazón.',taller:'El retrete está fuera, al lado del taller de Pedro. La puerta tiene un corazón.',pral:'El retrete está fuera. Hay uno cerca del lavadero.',norte:'El retrete está fuera, detrás de la casa de Inés, entre la hierba.',molino:'El retrete está fuera, entre la casa y el trigo.',puerto:'Hay uno aquí abajo, al lado de la escalera.',torre:'El retrete está fuera, detrás de la torre. La puerta tiene una luna.'}[RETRETE[id]||'pral'],{bo:'Porque dentro de casa olería mal'});
     if(ma('lavas la ropa','lavais la ropa','lavar la ropa','lava la ropa','el lavadero'))return O('En el lavadero, entre la plaza y el pozo. Allí se lava y se habla.',{bo:'Porque lavar en compañía cansa menos'});
     if(ma('te lavas','os lavais','te banas','lavarte','te duchas','tienes ducha','banera','tienes agua','lavas la cara'))return O(`${W.agua}.`,{bo:'Porque aquí el agua se trae del pozo'});
     if(ma('tienes huerto','tienes un huerto','tu huerto','cultivas algo','que cultivas','que plantas','tienes plantas','tienes un jardin'))return O(`${W.hue}.`,{bo:/rosa|maria|paco/.test(id)?'Porque lo que uno planta sabe mejor':'Porque un huerto hay que quererlo todos los días'});
