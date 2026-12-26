@@ -11,7 +11,7 @@ import {kij} from './obejscia.js';
 import {bulto,ILE,ROZM as ROZMI} from './bultos.js';
 import {tom,KSIAZKI} from './ksiazki.js';import {HISTORIE} from './historie-dane.js';
 /* książki, których nikt jeszcze nie wstawił na półkę: „@3” to trzecia historyjka, „@rosa” zeszyt Rosy */
-const ksiazka=i=>i[0]!=='@'?null:+i.slice(1)?HISTORIE[+i.slice(1)-1]:KSIAZKI[i.slice(1)],ROZM=new Proxy(ROZMI,{get:(o,i)=>typeof i==='string'&&i[0]==='@'?[.13,1,1.2,0]:o[i]}),bryla=(i,n,p)=>{const k=ksiazka(i);if(!k)return bulto(i,n,p);const g=new THREE.Group();g.add(tom(k.k,.80,+i.slice(1)||undefined));return g};
+const ksiazka=i=>i[0]!=='@'?null:+i.slice(1)?HISTORIE[+i.slice(1)-1]:KSIAZKI[i.slice(1)],ROZM=new Proxy(ROZMI,{get:(o,i)=>typeof i==='string'&&i[0]==='@'?[.13,1,1.2,0]:o[i]}),bryla=(i,n,p)=>{const k=ksiazka(i);if(!k)return bulto(i,n,p);const g=new THREE.Group();g.add(tom(k.k,.80,+i.slice(1)||0,k.t[0],+i.slice(1)>0));return g};
 const {THREE,V,daj,grupa,klocek,walec,macierz,w,scena,cele,mix,kl,gl}=X,{sin,cos,PI,abs,min,max,hypot,sign,pow,floor,ceil,sqrt,atan2}=Math;
 const SKORA=0x6e4526,SKORA2=0x54331c,MOSIADZ=0xc09a4e,PLOTNO=0x74774f,PASY=[0xe9dfc6,0xa63c2c,0xe9dfc6,0x2f5f84,0xd39c38,0xe9dfc6,0x4d7448,0xa63c2c,0xe9dfc6,0x2f5f84,0xe9dfc6];
 const WATEK=[0xcdb68c,0x9c3a2a,0xb9a076,0x2c5674,0xc08a34,0xd6c49c,0x4a6844,0x7a4438,0xa89066,0x6a7f8c,0xbf6a3a];
