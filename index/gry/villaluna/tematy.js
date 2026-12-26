@@ -2,6 +2,9 @@
    Wiersz: zdanie | temat w dymku | znaczenie | inne słowa, po których widać, że mowa o tym samym.
    Bez tematu: zdanie od czapy. Mieszkaniec je zrozumie, jeśli ktoś naprawdę tak powie, ale nic do niego nie zachęca. */
 const T=`
+¿Está fría el agua?|el agua|woda|fria lago nadar baño
+¿Te bañas en el lago?|el lago|jezioro|bañar nadar mañana agua
+¿Quién se baña en el lago?|el lago|jezioro|bañar nadar quien mañana
 ¿Qué hay en la maleta?|la maleta|walizka|dentro vendes tienes puesto
 ¿Tienes una linterna?|la linterna|latarka|donde vende comprar luz oscuro cueva
 ¿Quién vende unos prismáticos?|los prismáticos|lornetka|donde comprar tienes mirar lejos

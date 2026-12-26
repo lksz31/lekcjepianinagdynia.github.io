@@ -259,6 +259,7 @@ oeste|zachód (kierunek)|ang. west
 `;
 /* przymiotniki i zaimki: końcówki -o, -a, -os, -as albo -e, -es */
 export const PRZYM=`
+buenísimo|świetny, przepyszny|bueno z końcówką -ísimo „bardzo, bardzo”
 liso|gładki|pochodzenie niepewne
 callejero|bezpański, uliczny|od calle, łac. callis „ścieżka”
 empapado|przemoczony|od papa „papka”
@@ -1889,7 +1890,10 @@ la dorada|dorada (ryba)|od dorar „złocić”
 la hojarasca|suche, opadłe liście|od hoja „liść”
 `;
 /* czasowniki; czwarte pole: zmiana w rdzeniu (ie, ue, i), y – z „y” w środku, albo własne formy */
-export const CZASOWN=`iluminar|oświetlać|łac. illuminare, od lumen „światło”
+export const CZASOWN=`salpicar|chlapać, pryskać|od sal „sól” i picar „kłuć”: najpierw posypywać solą
+convencer|przekonać, namówić|łac. convincere, od vincere „zwyciężać”; por. ang. convince
+cubrir|zakrywać; o wodzie: sięgać powyżej głowy|łac. cooperire; por. ang. cover
+iluminar|oświetlać|łac. illuminare, od lumen „światło”
 coleccionar|zbierać, kolekcjonować|od colección, łac. collectiō „zbieranie”
 descolgar|zdejmować (coś, co wisi)|des- „odwrócenie czynności” + colgar „wieszać”|ue
 enterrar|zakopywać, grzebać|od tierra „ziemia”

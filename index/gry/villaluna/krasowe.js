@@ -162,8 +162,9 @@ function polka(r){const P=[];for(let i=2;i<POLKA.length;i++)for(const t of i===P
 function wyplyw(r){const z=LEJ.z,y=WYP.y;{const g=new THREE.SphereGeometry(1,18,12);g.scale(.55,.34,1.25);const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:0x050607}));m.position.set(82.75,y+.18,z);scena.add(m)}
   for(const [u,b,a,s] of [[-.75,1.02,-.55,1.35],[.75,1.08,-.50,1.40],[-1.95,.55,-.45,1.15],[1.90,.35,-.40,1.0],[-.70,-.92,-.45,1.10],[.62,-.95,-.42,1.10],[-1.75,-.55,-.50,1.0]])glaz(r,82.75+a,y+b,z+u,s,0xffffff,.62,1.2,'teren')}
 function wody(){
-  tafla((x,z)=>jezD(x,z)<2.2||bagD(x,z)<1.6||x>44&&x<48.5&&abs(z-strumyk(x))<3,KRAS.woda,11,51,49,90,.7,mat.jezioro);
-  {const l=[];for(let x=47.4;x<=KONIEC;x+=x>80.4||x>53&&x<57.4?.11:.5)l.push([x,lustroS(x)+(x>64?0:.015)-.5*Math.pow(max(0,x-80.95),2),strumyk(x),1.75-.75*gl(52,53.4,x)+.45*gl(57,59.5,x)-.75*gl(78.6,81,x)]);tasma(l,mat.strumyk);
+  /* tafla jeziora opada razem ze strumykiem i schodzi pod niego, a strumyk wyłania się spod niej: nie widać, gdzie jedno się kończy */
+  tafla((x,z)=>jezD(x,z)<2.2&&x<49||bagD(x,z)<1.6||x>44&&x<51&&abs(z-strumyk(x))<2.8,(x,z)=>x>47.5&&z>56?lustroS(x)-.012-.55*gl(49.2,50.9,x):KRAS.woda,11,52,49,90,.7,mat.jezioro);
+  {const l=[];for(let x=47.4;x<=KONIEC;x+=x>80.4||x>53&&x<57.4?.11:.5)l.push([x,lustroS(x)+(x>64?0:.015)-.62*(1-gl(47.4,49.4,x))-.5*Math.pow(max(0,x-80.95),2),strumyk(x),1.75-.75*gl(52,53.4,x)+.45*gl(57,59.5,x)-.75*gl(78.6,81,x)]);tasma(l,mat.strumyk);
     // progi w żlebie: woda skacze z jednego kociołka do drugiego
     PROGI.forEach(([p,a,b],i)=>opad(p-.02,a-.02,b+.02,strumyk(p),.95+.12*i,i<2?.72:.85,dotyk?12:18))}
   {const l=[],Z=KRAS.zrodlo;for(let i=0;i<Z.length-1;i++)for(let t=0;t<1;t+=.2){const a=Z[i],b=Z[i+1];l.push([mix(a[0],b[0],t),mix(a[2],b[2],t)+.03,mix(a[1],b[1],t),.95])}tasma(l,mat.strumyk)}

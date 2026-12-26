@@ -610,3 +610,25 @@ N609|każda postać poza: kram|Lola vende una. La tiene en una maleta, al lado d
 N610|każda postać poza: kram|Pregunta a Lola. En su maleta hay de todo.|pytania.js
 N611|każda postać poza: kram|Lola vende unos. Los tiene en una maleta, al lado del puesto.|pytania.js
 N612|każda postać poza: kram|En la torre del bosque hay unos viejos. Los nuevos los vende Lola.|pytania.js
+N613|maria|Hoy nos bañamos en el lago, Inés y yo. ¿Te vienes?|bano-dane.js
+N614|ines|Esta mañana toca lago. El correo puede esperar.|bano-dane.js
+N615|carmen|Dejo el molino un rato. Me voy al lago.|bano-dane.js
+N616|pedro|Antes de serrar, un baño en el lago.|bano-dane.js
+N617|maria|¡Métete, que está buenísima!|bano-dane.js
+N618|ines|Yo floto. Nadar es otra cosa.|bano-dane.js
+N619|carmen|¡Cuidado, que salpico!|bano-dane.js
+N620|pedro|Aquí no cubre. Un poco más allá, sí.|bano-dane.js
+N621|ladron|Aquí no hay nadie. Soy un tronco.|bano-dane.js
+N622|ladron|No has visto nada.|bano-dane.js
+N623|maria|Fría, sí. A los tres minutos ni te acuerdas.|bano-dane.js
+N624|ines|Para las cartas, mala. Para mí, perfecta.|bano-dane.js
+N625|carmen|Un poco. Por eso me muevo tanto.|bano-dane.js
+N626|pedro|Fresca. Despierta mejor que el café.|bano-dane.js
+N627|ladron|Baja la voz. Los troncos no hablan.|bano-dane.js
+N628|maria|Algunas mañanas, con Inés. Antes de que el sol pique.|bano-dane.js
+N629|ines|Cuando María me convence. Y me convence casi siempre.|bano-dane.js
+N630|carmen|Si no hay colada, voy con María e Inés.|bano-dane.js
+N631|pedro|Algún día, temprano. Así se me va el serrín.|bano-dane.js
+N632|ladron|¿Yo? No. ¿Quién te lo ha dicho?|bano-dane.js
+N633|mar|En el lago, no sé. Yo tengo el mar entero.|bano-dane.js
+N634|każda postać poza: mar, maria, ines, carmen, pedro, ladron, duende|María e Inés, algunas mañanas. Vuelven con el pelo mojado.|bano-dane.js
