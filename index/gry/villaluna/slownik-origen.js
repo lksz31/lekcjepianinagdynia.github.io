@@ -500,7 +500,8 @@ gratis|za darmo|łac. gratis
 temporal|chwilowy|łac. temporalis
 `;
 /* rzeczowniki z rodzajnikiem */
-export const RZECZOWN=`la vocal|samogłoska|łac. vocalis, „dźwięczna”, od vox „głos”; por. „wokal”
+export const RZECZOWN=`la granada|granat (owoc)|łac. granum „ziarno”: owoc pełen ziaren; stąd też miasto Granada z owocem w herbie
+la vocal|samogłoska|łac. vocalis, „dźwięczna”, od vox „głos”; por. „wokal”
 la eñe|litera „ñ”|od nazwy litery n; falka nad nią to dawne drugie n
 la revancha|rewanż|franc. revanche; por. „rewanż”
 el orgullo|duma|frankijskie urgōli, „wyniosłość”

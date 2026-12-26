@@ -10,25 +10,31 @@ export const DL=1.70,OSI=.56,KOLO=.40;const obr=(k,c,t)=>k+atan2(sin(c-k),cos(c-
 /* dyszel: prosty przy skrzyni, z przodu wygięty ku górze; [z, wysokość, odległość od środka] */
 const DYSZEL=[[-.45,.56,.40],[.60,.58,.40],[1.25,.60,.38],[1.86,.655,.365],[2.25,.76,.36],[2.55,.90,.365]];
 const naDyszlu=z=>{let i=0;while(i<DYSZEL.length-2&&DYSZEL[i+1][0]<z)i++;const [a,b,c]=DYSZEL[i],[d,e,f]=DYSZEL[i+1],t=(z-a)/(d-a);return[b+(e-b)*t,c+(f-c)*t]};
-function kolo(r){const K=()=>new THREE.Color(1,.92,.8).multiplyScalar(.75+r()*.35);daj('zelazo',new THREE.TorusGeometry(KOLO-.012,.017,6,36).rotateY(PI/2),0,0,0);const o=new THREE.TorusGeometry(KOLO-.045,.034,7,36).rotateY(PI/2);daj('drewno',o,0,0,0,0,0,0,0x9a7650);
+export function kolo(r){const K=()=>new THREE.Color(1,.92,.8).multiplyScalar(.75+r()*.35);daj('zelazo',new THREE.TorusGeometry(KOLO-.012,.017,6,36).rotateY(PI/2),0,0,0);const o=new THREE.TorusGeometry(KOLO-.045,.034,7,36).rotateY(PI/2);daj('drewno',o,0,0,0,0,0,0,0x9a7650);
   for(let i=0;i<10;i++){const a=i/10*2*PI;daj('drewno',new THREE.CylinderGeometry(.014,.019,KOLO-.10,6).translate(0,(KOLO-.10)/2+.04,0).rotateX(a),0,0,0,0,0,0,K())}daj('drewno',walec(.062,.062,.17,14).rotateZ(PI/2),0,0,0,0,0,0,0x7d5c3a);for(const q of [-.07,.07])daj('zelazo',walec(.066,.066,.022,14).rotateZ(PI/2),q,0,0);daj('zelazo',walec(.020,.020,.24,8).rotateZ(PI/2),0,0,0)}
-function pudlo(r){const K=(a=.72)=>new THREE.Color(1,.90,.76).multiplyScalar(a+r()*.34);
-  daj('zelazo',walec(.024,.024,2*OSI,8).rotateZ(PI/2),0,KOLO,0);daj('drewno',klocek(.86,.10,.10),0,KOLO+.06,0,0,0,0,0x7d5c3a);
-  for(const q of [-1,1]){const p=DYSZEL.map(([z,y,x])=>V(q*x,y,z)),c=new THREE.CatmullRomCurve3(p,false,'centripetal');daj('drewno',new THREE.TubeGeometry(c,30,.030,9),0,0,0,0,0,0,0xa98256);const e=p.at(-1);daj('drewno',new THREE.SphereGeometry(.036,10,8),e.x,e.y,e.z,0,0,0,0x8a6640);daj('gladki',new THREE.TubeGeometry(new THREE.CatmullRomCurve3([1.74,1.86,2.0,2.14].map(z=>{const [y,x]=naDyszlu(z);return V(q*x,y,z)})),10,.0335,9),0,0,0,0,0,0,0x5f4028)}
-  for(let i=0;i<7;i++)daj('drewno',decha(.142,.035,1.20),-.435+i*.145,.625,0,(r()-.5)*.012,0,0,K());for(const z of [-.45,0,.45])daj('drewno',klocek(1.0,.05,.07),0,.59,z,0,0,0,0x7d5c3a);
-  // burty z listew, z tyłu niższa
-  for(const q of [-1,1]){for(const h of [.74,.88])daj('drewno',decha(1.24,.10,.022).rotateY(PI/2),q*.505,h,0,(r()-.5)*.012,(r()-.5)*.012,0,K());for(const z of [-.52,0,.52])daj('drewno',klocek(.05,.40,.05),q*.525,.78,z,0,0,0,0x84623e)}
-  for(const h of [.74,.88])daj('drewno',decha(1.02,.10,.022),0,h,.59,0,0,(r()-.5)*.012,K());daj('drewno',decha(1.02,.12,.022),0,.73,-.59,0,0,.01,K());for(const q of [-1,1]){daj('drewno',klocek(.05,.36,.05),q*.44,.77,.60,0,0,0,0x84623e);daj('zelazo',klocek(.03,.10,.012),q*.3,.73,-.605)}
+/* części skrzyni: z nich składa się gotowy wóz, a carretero.js pokazuje je po kolei, gdy Pedro robi nowy */
+export const KOLORY=[0xa64a34,0x2f6f9c,0x5f8a3e,0xe2ab3c,null];
+const K1=r=>(a=.72)=>new THREE.Color(1,.90,.76).multiplyScalar(a+r()*.34),malK=(r,kol)=>new THREE.Color(kol).multiplyScalar(.90+r()*.16);
+export const DESKI=7,vara=q=>{const p=DYSZEL.map(([z,y,x])=>V(q*x,y,z)),c=new THREE.CatmullRomCurve3(p,false,'centripetal');daj('drewno',new THREE.TubeGeometry(c,30,.030,9),0,0,0,0,0,0,0xa98256);const e=p.at(-1);daj('drewno',new THREE.SphereGeometry(.036,10,8),e.x,e.y,e.z,0,0,0,0x8a6640);daj('gladki',new THREE.TubeGeometry(new THREE.CatmullRomCurve3([1.74,1.86,2.0,2.14].map(z=>{const [y,x]=naDyszlu(z);return V(q*x,y,z)})),10,.0335,9),0,0,0,0,0,0,0x5f4028)};
+export const osG=()=>{daj('zelazo',walec(.024,.024,2*OSI,8).rotateZ(PI/2),0,KOLO,0);daj('drewno',klocek(.86,.10,.10),0,KOLO+.06,0,0,0,0,0x7d5c3a)},poprz=()=>{for(const z of [-.45,0,.45])daj('drewno',klocek(1.0,.05,.07),0,.59,z,0,0,0,0x7d5c3a)};
+export const deskaG=(i,r)=>daj('drewno',decha(.142,.035,1.20),-.435+i*.145,.625,0,(r()-.5)*.012,0,0,K1(r)());
+/* burty z listew, z tyłu niższa; kol – pomalowane, gr – o ile grubsza warstwa farby */
+export function bokG(q,r,kol,gr=0){const K=K1(r);for(const h of [.74,.88])daj(kol?'gladki':'drewno',decha(1.24+gr,.10+gr,.022+gr).rotateY(PI/2),q*.505,h,0,(r()-.5)*.012,(r()-.5)*.012,0,kol?malK(r,kol):K());if(!gr)for(const z of [-.52,0,.52])daj('drewno',klocek(.05,.40,.05),q*.525,.78,z,0,0,0,0x84623e)}
+export function przodG(r,kol,gr=0){const K=K1(r);for(const h of [.74,.88])daj(kol?'gladki':'drewno',decha(1.02+gr,.10+gr,.022+gr),0,h,.59,0,0,(r()-.5)*.012,kol?malK(r,kol):K());if(!gr)for(const q of [-1,1])daj('drewno',klocek(.05,.36,.05),q*.44,.77,.60,0,0,0,0x84623e)}
+export function tylG(r,kol,gr=0){daj(kol?'gladki':'drewno',decha(1.02+gr,.12+gr,.022+gr),0,.73,-.59,0,0,.01,kol?malK(r,kol):K1(r)());if(!gr)for(const q of [-1,1])daj('zelazo',klocek(.03,.10,.012),q*.3,.73,-.605)}
+function pudlo(r,kol){osG();for(const q of [-1,1])vara(q);for(let i=0;i<DESKI;i++)deskaG(i,r);poprz();for(const q of [-1,1])bokG(q,r,kol);przodG(r,kol);tylG(r,kol);
   // zwinięta lina na burcie
   for(let i=0;i<3;i++)daj('lina',new THREE.TorusGeometry(.10-i*.004,.013,6,18).rotateY(PI/2),.565,.84-i*.012,.26+i*.01,.1,0,0,0xb99a68)}
-/* gdzie stoją na początku: przy dźwigu i przy warsztacie Pedra */
+/* gdzie stoją na początku: przy dźwigu, przy warsztacie Pedra, przy zejściu z pomostu i przy dźwigu nad jaskinią.
+   Ten z portu (n: 'port') zawsze tam wraca: puszczony gdzie indziej i pusty, następnym razem, gdy nikt nie patrzy, stoi znów pod pomostem.
+   Wozy zrobione przez Pedra mają wl – numer właściciela, i c – kolor burt. */
 const kUV=(u1,v1,u2,v2)=>{const [a,b]=zUV(u1,v1),[c,d]=zUV(u2,v2);return atan2(c-a,d-b)};
-export const POCZATEK=()=>[{u:[DZW.u+4.0,1.2],k:kUV(0,1,-1,1.35)},{x:38.2,z:27.6,k:2.4}].map(q=>{const [x,z]=q.u?zUV(...q.u):[q.x,q.z];return{x:+x.toFixed(2),z:+z.toFixed(2),k:+q.k.toFixed(3),kto:null,lad:[]}});
-const wzor=()=>{const r=rng(911);return{p:grupa(()=>pudlo(r)),k:grupa(()=>kolo(r))}};
+export const POCZATEK=()=>[{u:[DZW.u+4.0,1.2],k:kUV(0,1,-1,1.35)},{x:38.2,z:27.6,k:2.4},{n:'port',x:76.3,z:-63.9,k:-.12},{n:'lago',x:68.6,z:84.6,k:2.2}].map(q=>{const [x,z]=q.u?zUV(...q.u):[q.x,q.z];return{...(q.n?{n:q.n}:{}),x:+x.toFixed(2),z:+z.toFixed(2),k:+q.k.toFixed(3),kto:null,lad:[]}});
+const wzor=c=>{const r=rng(911);return{p:grupa(()=>pudlo(r,KOLORY[c])),k:grupa(()=>kolo(r))}};
 const przod=(q,z=DL)=>({x:q.x+sin(q.k)*z,z:q.z+cos(q.k)*z});
-let W0=null;
+const WZ={};
 /* nowy wóz na scenie: skrzynia z dyszlami i dwa koła */
-export function wozek(){W0??=wzor();const g=new THREE.Group(),p=new THREE.Group(),a=W0.p.clone(),K=[-1,1].map(q=>{const k=W0.k.clone();k.position.set(q*OSI,KOLO,0);if(q<0)k.rotation.y=PI;p.add(k);return k});p.add(a);g.add(p);g.rotation.order='YXZ';p.rotation.order='YXZ';scena.add(g);return{g,p,K,x:0,z:0,k:0,y:undefined,pch:.39,prz:0,ob:0,kto:null,tip:V(),sr:V(),kl:V()}}
+export function wozek(c){const W0=WZ[c??'']??=wzor(c),g=new THREE.Group(),p=new THREE.Group(),a=W0.p.clone(),K=[-1,1].map(q=>{const k=W0.k.clone();k.position.set(q*OSI,KOLO,0);if(q<0)k.rotation.y=PI;p.add(k);return k});p.add(a);g.add(p);g.rotation.order='YXZ';p.rotation.order='YXZ';scena.add(g);return{g,p,K,x:0,z:0,k:0,y:undefined,pch:.39,prz:0,ob:0,kto:null,tip:V(),sr:V(),kl:V()}}
 /* ustawia wóz na ziemi: wysokość osi, przechył na boki i pochylenie wzdłuż dyszli */
 export function poloz(o,trzymany,dt,start){
   const s=sin(o.k),c=cos(o.k),y0=(o.y??W.grunt(o.x,o.z))+.35,yl=W.grunt(o.x+c*OSI,o.z-s*OSI,y0),yp=W.grunt(o.x-c*OSI,o.z+s*OSI,y0),y=(yl+yp)/2,e=start?1:1-Math.exp(-dt*14);o.y=o.y===undefined||start||abs(y-o.y)>1.5?y:mix(o.y,y,e);
@@ -38,10 +44,12 @@ export function poloz(o,trzymany,dt,start){
 /* dłonie postaci na dyszlach wozu o */
 const _d=V();
 export function dloniePrzyWozie(q,o){const C=q.b.chw;if(!o||!C)return;const [y,x]=naDyszlu(1.86);for(const i of [0,1]){_d.set((i?-1:1)*x,y,1.86).applyMatrix4(o.p.matrix).applyMatrix4(o.g.matrix);_d.x-=q.x;_d.z-=q.z;_d.y-=q.y;const s=sin(-q.k),c=cos(-q.k);C[i].p.set((_d.x*c+_d.z*s)/q.s,_d.y/q.s,(-_d.x*s+_d.z*c)/q.s);C[i].w=1}q.b.m.rotation.x=.07}
-export function stworzWozy({ja,S,nr,osoby,gosc,zrob,odbij,wolno,wewn,kartka,poznaj,DZ,naMoscie}){
-  let mam=null;const l=[];
+let PORT=null;
+export const PORT_MOW=[['Para eso está. Si lo dejas por ahí, esta noche lo bajo yo: un muelle sin carro es una mesa sin pan.','Po to tu stoi. Jeśli gdzieś go zostawisz, w nocy sama go sprowadzę: pomost bez wozu to stół bez chleba.'],['Alguien lo ha dejado arriba. En cuanto esté vacío, lo bajo.','Ktoś zostawił go na górze. Gdy tylko będzie pusty, sprowadzę go na dół.']];
+export function stworzWozy({ja,S,nr,osoby,gosc,zrob,odbij,wolno,wewn,kartka,poznaj,DZ,naMoscie,rozglos,mow}){
+  let mam=null,cz=0;const l=[];
   const lista=()=>S()?.wozy||[];
-  function widok(i){if(l[i])return l[i];const o=wozek();
+  function widok(i){if(l[i])return l[i];const o=wozek(lista()[i]?.c);
     przeszkody.push({get x(){return o.x},get z(){return o.z},get y(){return o.y},get r(){return mam&&mam.i===i?0:.52}});
     cele.push({es:'el carro',pl:'wóz',p:o.sr,r:.7,q:o.sr,dal:40},{es:'la vara',pl:'dyszel (drążek do ciągnięcia wozu)',p:o.tip,r:.22,q:o.tip,dal:12},{es:'la rueda',pl:'koło',p:o.kl,r:.34,q:o.kl,dal:14});return l[i]=o}
   function chwyc(i){const q=lista()[i];if(mam||!q||q.kto!=null)return;const o=l[i],f=przod(o);
@@ -77,7 +85,7 @@ export function stworzWozy({ja,S,nr,osoby,gosc,zrob,odbij,wolno,wewn,kartka,pozn
     dlonie(){if(!mam)return null;const o=l[mam.i],z=2.22,[y,x]=naDyszlu(z);for(const [p,q] of [[_l,1],[_p,-1]])p.set(q*x,y+.025,z).applyMatrix4(o.p.matrix).applyMatrix4(o.g.matrix);return[_l,_p]},
     oferty(daje,patrzy,of){if(mam)return;for(const [i,q] of lista().entries()){const o=l[i];if(!o||q.kto!=null)continue;const f=przod(o,1.95);if(abs(o.y-ja.y)>2)continue;const f0=W.grunt(f.x,f.z,o.y+.3);
       daje(patrzy(f.x,f0+.35,f.z,2.2,.75,[.4,.5,.55]),()=>of('las varas','dyszle (drążki do ciągnięcia wozu)','Agárralas y tira del carro',()=>chwyc(i)));if(hypot(ja.x-o.x,ja.z-o.z)<28){const s=patrzy(o.x,o.y+.65,o.z,2.6,.6,[.4,.35,.75])*.96;patrzy.c=[f.x,f.z,2.0];daje(s,()=>of('el carro','wóz','Ponte entre las varas',()=>chwyc(i)))}}},
-    regula(kto,d){const s=S(),q=s.wozy?.[d.i];if(!q)return false;if(d.co==='wez'){if(q.kto!=null&&q.kto!==kto)return false;q.kto=kto}else if(d.co==='pusc'&&q.kto===kto){q.kto=null;if([d.x,d.z,d.k].every(isFinite))Object.assign(q,{x:+d.x,z:+d.z,k:+d.k})}return true},
+    regula(kto,d){const s=S(),q=s.wozy?.[d.i];if(!q)return false;if(d.co==='wez'){if(q.kto!=null&&q.kto!==kto)return false;q.kto=kto}else if(d.co==='pusc'&&q.kto===kto){q.kto=null;if([d.x,d.z,d.k].every(isFinite))Object.assign(q,{x:+d.x,z:+d.z,k:+d.k});if(q.n==='port')q.od=+(s.dz*24+s.h).toFixed(2)}return true},
     odeszla(i){for(const q of lista())if(q.kto===i)q.kto=null},
     /* co dołożyć do wysyłanego położenia, gdy się ciągnie */
     paczka(){if(!mam)return{};const o=l[mam.i];return{w:[mam.i,+o.x.toFixed(2),+o.z.toFixed(2),+o.k.toFixed(3)]}},
@@ -87,7 +95,11 @@ export function stworzWozy({ja,S,nr,osoby,gosc,zrob,odbij,wolno,wewn,kartka,pozn
     /* figura osoby, która ciągnie: stoi między dyszlami, dłonie na drewnie */
     postac(i,q){const d=q.woz;if(!d||!l[d[0]])return null;const o=l[d[0]],f=przod(o),x0=q.x,z0=q.z;q.x=f.x;q.z=f.z;q.k=o.k;q.y=W.grunt(f.x,f.z,(q.cy||0)+.4);return hypot(q.x-x0,q.z-z0)},
     lapy(q){const d=q.woz;dloniePrzyWozie(q,d&&l[d[0]])},
-    ustaw(){const s=S();if(!gosc()){if(!Array.isArray(s.wozy))s.wozy=POCZATEK();for(const q of s.wozy)q.kto=null}},
+    ustaw(){const s=S();if(!gosc()){if(!Array.isArray(s.wozy))s.wozy=POCZATEK();else for(const p of POCZATEK())if(p.n&&!s.wozy.some(q=>q.n===p.n))s.wozy.push(p);for(const q of s.wozy)q.kto=null}},
+    /* wóz z portu wraca pod pomost: pusty, puszczony co najmniej dwie godziny temu i daleko od wszystkich */
+    host(dt){cz+=dt;if(cz<1)return;cz=0;const s=S(),q=lista().find(q=>q.n==='port');if(!q||q.kto!=null||q.lad?.length)return;const p=PORT??=POCZATEK().find(q=>q.n==='port');if(hypot(q.x-p.x,q.z-p.z)<1.2)return;if(s.dz*24+s.h-(q.od??=s.dz*24+s.h)<2)return;
+      const noc=s.h<5.5||s.h>22.5,R=noc?24:42,lud=[ja,...Object.values(osoby)];if(lud.some(o=>[q,p].some(a=>hypot((o.cx??o.x)-a.x,(o.cz??o.z)-a.z)<R)))return;Object.assign(q,{x:p.x,z:p.z,k:p.k});delete q.od;rozglos()},
+    opcje(id){const q=lista().find(q=>q.n==='port');if(id!=='mar'||!q)return[];const p=PORT??=POCZATEK().find(q=>q.n==='port'),jest=q.kto==null&&hypot(q.x-p.x,q.z-p.z)<6;return[jest?{es:'¿Puedo llevarme el carro del muelle?',pl:'Mogę wziąć wóz spod pomostu?',f:()=>mow('mar',...PORT_MOW[0])}:{es:'¿Dónde está el carro del muelle?',pl:'Gdzie jest wóz spod pomostu?',f:()=>mow('mar',...PORT_MOW[1])}]},
     tyk(dt){if(mam&&mam.t>2.5&&lista()[mam.i]?.kto!==nr()){mam=null;ja.woz=null}for(const [i,q] of lista().entries()){const nowy=!l[i],o=widok(i),moj=mam&&mam.i===i;let ruch=0;
       if(!moj){const r=q.kto!=null&&q.kto!==nr()?osoby[q.kto]?.woz:null,[cx,cz,ck]=r&&r[0]===i?[r[1],r[2],r[3]]:[q.x,q.z,q.k],d=hypot(cx-o.x,cz-o.z);if(nowy||d>12){o.x=cx;o.z=cz;o.k=ck}else{const e=1-Math.exp(-dt*9),x0=o.x,z0=o.z;o.x=mix(o.x,cx,e);o.z=mix(o.z,cz,e);o.k=obr(o.k,ck,e);ruch=(o.x-x0)*sin(o.k)+(o.z-z0)*cos(o.k);o.ob+=ruch/KOLO}}
       if(o.cy===undefined||nowy)o.cy=1;const daleko=hypot(o.x-ja.x,o.z-ja.z)>170;o.g.visible=!daleko&&!ja.jask;if(!daleko||nowy)poloz(o,q.kto!=null||moj,dt,nowy)}}}}

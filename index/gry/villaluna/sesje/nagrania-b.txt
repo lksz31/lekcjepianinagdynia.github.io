@@ -650,3 +650,19 @@ N649|paco|Vamos iguales. Como dos barras del mismo horno.|letras-dane.js
 N650|luis|Yo, por ahora. Pero Luz juega sin prisa.|letras.js
 N651|pedro|En la plaza, algunas tardes. Luis no perdona una partida.|letras-dane.js
 N652|kram|Inés y Luis. Se sientan en la plaza cuando acaba el reparto.|letras-dane.js
+N653|pedro|Un carro, sí. ¿De qué color lo quieres?|carretero-dane.js
+N654|pedro|Bien. Me hacen falta diez maderas y tres hierros. Déjalo todo ahí fuera, junto a los caballetes.|carretero-dane.js
+N655|pedro|Primero termino este. Después, el tuyo.|carretero-dane.js
+N656|pedro|Buen material. Con esto ya se puede empezar a pensar.|carretero-dane.js
+N657|pedro|Falta madera y falta hierro. Lo demás lo pongo yo: las manos.|carretero-dane.js
+N658|pedro|Hierro ya hay. Falta madera: sin tablas, el carro es solo ruido.|carretero-dane.js
+N659|pedro|Madera ya hay. Falta hierro: para el eje y para los aros de las ruedas.|carretero-dane.js
+N660|pedro|Hoy empiezo. Primero, los caballetes; después, las prisas.|carretero-dane.js
+N661|pedro|Ya tiene varas y eje. Ahora le pongo el suelo.|carretero-dane.js
+N662|pedro|Ya tiene suelo. Le faltan las paredes, como a una casa.|carretero-dane.js
+N663|pedro|Estoy con las ruedas. Tienen que ser redondas: es lo más difícil.|carretero-dane.js
+N664|pedro|Lo estoy pintando. No lo toques, que mancha.|carretero-dane.js
+N665|pedro|Casi está. Quito los caballetes y es tuyo.|carretero-dane.js
+N666|pedro|Tu carro está listo. Trátalo bien y no hará ruido.|carretero-dane.js
+N667|mar|Para eso está. Si lo dejas por ahí, esta noche lo bajo yo: un muelle sin carro es una mesa sin pan.|woz.js
+N668|mar|Alguien lo ha dejado arriba. En cuanto esté vacío, lo bajo.|woz.js

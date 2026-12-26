@@ -2,6 +2,17 @@
    Wiersz: zdanie | temat w dymku | znaczenie | inne słowa, po których widać, że mowa o tym samym.
    Bez tematu: zdanie od czapy. Mieszkaniec je zrozumie, jeśli ktoś naprawdę tak powie, ale nic do niego nie zachęca. */
 const T=`
+¿Me haces un carro?|un carro|wóz|hacer construir ruedas madera
+Rojo, como las granadas.|rojo|czerwony|color pintar carro granada
+Azul, como el mar por la tarde.|azul|niebieski|color pintar carro mar
+Verde, como las aceitunas.|verde|zielony|color pintar carro aceituna
+Amarillo, como los girasoles.|amarillo|żółty|color pintar carro girasol
+Sin pintar. La madera ya es bonita.|sin pintar|bez malowania|color madera natural carro
+¿Cómo va el carro?|el carro|wóz|trabajo falta terminar
+¿Qué falta para el carro?|el carro|wóz|falta madera hierro material
+Te traigo material para el carro.|el material|materiał|traer madera hierro carro
+¿Puedo llevarme el carro del muelle?|el carro del muelle|wóz spod pomostu|puedo llevar carro muelle
+¿Dónde está el carro del muelle?|el carro del muelle|wóz spod pomostu|dónde carro muelle
 ¿Quién va ganando?|la partida|partia (gry)|ganar letras puntos juego jugar
 ¿Quién juega a las letras en la plaza?|las letras|litery|jugar partida plaza tablero
 ¿Está fría el agua?|el agua|woda|fria lago nadar baño
