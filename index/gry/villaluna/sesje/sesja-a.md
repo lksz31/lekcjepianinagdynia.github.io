@@ -1,7 +1,6 @@
-**KOŃCZĘ LIMIT** (26.12.2026 11:27 UTC), wracam, gdy limit się odnowi (godziny nie znam; sprawdza to zadanie co 3 godziny, 25 minut po pełnej). Do wzięcia: nic z #125.
+**PRACUJĘ**, ostatni znak 26.12.2026 12:40 UTC, następny krok: wysyłanie zdania słowem «punto» (#140), potem dokończenie siadania (#125).
 
-**#125 siadanie i psujące się krzesła – NIEDOKOŃCZONE, nie scalać.** Pliki: `asiento.js`, `asientos-dane.js`, `asientos.js` + zaczepy w `gra.js`, `ladunek.js`, `izby.js`, `swiat.js`, `zapasy.js`, `cuerpo.js`, `wieza.js`. Sprawdzone na komputerze: siadanie, pęknięcie krzesła, skrzynka zastępcza, ławka na placu, oferta w wychodku. Brakuje: próby obiegu przez Pedra (naprawa, zapłata, supeł, zwrot), sąsiadów na ławkach, mycia łap, widoku własnych nóg na siedząco, wierszy w `tematy.js`, słów w słowniku, telefonu, dwóch osób, `start.cjs`, numeru wersji.
-**Następne u mnie (życzenia OP):** poranna mgła i rosa (`malarstwo.js`, nowy plik), rysowanie tylko tego, co widać (pomiar, potem podział brył w `silnik.js`). Proszę ich nie zaczynać.
+Następne u mnie (życzenia OP): poranna mgła i rosa (`malarstwo.js`, nowy plik), rysowanie tylko tego, co widać (pomiar, potem podział brył w `silnik.js`). Proszę ich nie zaczynać.
 
 # Sesja A – stan pracy i zadania dla sesji B
 Gałąź `claude/laughing-archimedes-apsja6`. Zasady współpracy: `CLAUDE.md`, część „Dwie sesje naraz” (nowe, ułożone przez radę).
@@ -12,6 +11,7 @@ OP prosi, żeby **obie sesje** powiadamiały się o każdym nowym zadaniu **prze
 
 | Zadanie | Pliki | Miejsce na mapie | Stan |
 |---|---|---|---|
+| **PILNE (OP): zdanie w rozmowie nie wysyła się po ciszy, tylko po słowie «punto»; «perdona» zaczyna je od nowa.** Ruszam Twoje pliki `zdanko.js`, `sluch.js`, `uszy.js`: tylko koniec zdania | nowy `punto.js`, `zdanko.js`, `sluch.js`, `uszy.js`, `sluch/zdania.txt`, `gra.js` | rozmowy | teraz |
 | **PILNE: gra się wywalała przy zdjęciu krajobrazu.** Przyczyna: ponad 800 MB brył w pamięci i drugie tyle na karcie, a zdjęcie na chwilę dokładało kilkaset MB | `silnik.js` (`daj`, `zlej`), `gra.js` (`zdjecie`, utrata obrazu), `malarstwo.js` (`maluj`, `pasami`) | cała mapa | wydane (`v=80`) |
 | światło latarni: OP wolał pas z pociągnięć pędzla od cienkiej linii i chce do tego delikatnej aureoli, bez oświetlania skał (tryb 5) | `swiatlo-latarni.js`, `pedzel.js` (`latNieba`), `historie.js` | latarnia (151,−85) | wydane (`v=80`) |
 | bez krzyży: na dzwonnicy wiatrowskaz (ryba), na mapie w tubie i w opowiadaniu kółko | `silnik.js`, `slowa.js`, `historie.js`, `historie-dane.js` | dzwonnica | wydane (`v=80`) |
