@@ -3,6 +3,7 @@
    Póki na pokładzie coś leży, barka nie wypływa, więc czego nikt nie wziął do popołudnia następnego dnia, to Marina sama przenosi na pomost.
    S.barco = {e: 0 stoi, 1 Marina idzie na pokład, 2 w rejsie, 3 Marina przenosi towar na pomost; t – od kiedy (dz·24+h); dz – dzień
    ostatniego rejsu; zal – towar już wzięty; nr – który to rejs; prz – kiedy ostatnio przypłynęła}. Gdzie jest barka, liczy każde urządzenie z tego samego zegara. */
+import {zawczasu} from './zawczasu.js';
 import * as X from './silnik.js';
 import {GODZ} from './czas.js';
 import * as W from './swiat.js';
@@ -82,7 +83,7 @@ const belka=(a,b,g,k,mt='drewno',g2=g)=>{const d=b.clone().sub(a),l=walec(g2,g,d
 export function stworzStatki({ja,S,npc,gosc,rozglos,ladunek,zycie,rusz,questCel,mow,taca=()=>null}){
   const g=new THREE.Group();g.rotation.order='YXZ';
   /* materiały powstają dopiero w trakcie wczytywania, dlatego barka buduje się przy pierwszym użyciu */
-  let plotno,zwoj,rumpel,linki;const buduj=()=>{g.add(grupa(kadlub));
+  let plotno,zwoj,rumpel,linki;zawczasu('statki',()=>{if(!plotno)buduj()});const buduj=()=>{g.add(grupa(kadlub));
   const reja=grupa(()=>belka(REJA[0].clone().add(V(0,-.08,.08)),REJA[1].clone().add(V(0,.2,-.18)),.050,0xb08a5c,'drewno',.032));plotno=grupa(zagiel);zwoj=grupa(()=>{const l=[];for(let i=0;i<=16;i++){const c=V().lerpVectors(REJA[0],REJA[1],.06+i/16*.86);l.push([c.x+.03,c.y-.10-.02*sin(i*2.4),c.z-.03])}rura(l,.085,0xf2e6cc,'kolor',40);for(let i=1;i<8;i++){const c=V().lerpVectors(REJA[0],REJA[1],.06+i/8*.86);daj('lina',new THREE.TorusGeometry(.105,.012,5,14).rotateX(PI/2-.75),c.x+.02,c.y-.08,c.z-.02,0,0,0,0xb99a68)}});g.add(reja,plotno,zwoj);
   rumpel=grupa(()=>{belka(V(0,0,0),V(0,.10,1.05),.030,0xa9824e,'drewno',.022);daj('drewno',kul(.034),0,.10,1.05,0,0,0,0x7d5c3a)});rumpel.position.set(0,POKLAD+.58,L0+.06);g.add(rumpel);
   /* cumy: od burty do polera i do słupa latarni na pomoście, tylko na postoju */

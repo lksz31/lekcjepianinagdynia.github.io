@@ -1,6 +1,6 @@
 /* Wiatr: porywy, które słychać, widać po trawie i moście, a czasem też po malowanych smugach i unoszonych liściach.
    Dźwięk powstaje na żywo z szumu; każda osoba słyszy wiatr tam, gdzie sama stoi. */
-import {petla} from './nagrania.js';
+import {petla} from './nagrania.js';import {zawczasu} from './zawczasu.js';
 import * as X from './silnik.js';
 import {ziemia,DRZEWA} from './swiat.js';
 const {THREE,V,MOST,MORZE,scena,kam,mix,kl,gl,rng,wiatrU,spokojnie,dotyk}=X,{sin,cos,PI,random,floor,max,min,hypot}=Math;
@@ -15,7 +15,7 @@ function zbudujSmugi(){
   g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setIndex(ix);const at=(n,k)=>{const a=new THREE.InstancedBufferAttribute(new Float32Array(ILE*k),k);a.setUsage(THREE.DynamicDrawUsage);g.setAttribute(n,a);return a};
   const A=at('aP',4),B=at('aK',4),C=at('aC',4);g.instanceCount=ILE;
   // aP: środek i kąt; aK: długość drogi, promień pętli, miejsce pętli, wysokość fali; aC: postęp, długość smugi, faza, krycie
-  const m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,uniforms:{uK:{value:new THREE.Color(1,1,1)},uG:{value:.0042}},vertexShader:`attribute vec4 aP,aK,aC;varying float vA;varying float vQ;uniform float uG;
+  const m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,forceSinglePass:true,uniforms:{uK:{value:new THREE.Color(1,1,1)},uG:{value:.0042}},vertexShader:`attribute vec4 aP,aK,aC;varying float vA;varying float vQ;uniform float uG;
     vec3 droga(float s){float L=aK.x,r=aK.y,z=aK.z,x=s*L,o=0.,h=0.;float pe=6.2832*r,p0=z*L;if(r>.01){float u=clamp((x-p0)/pe,0.,1.);float a=6.2832*u;o=r*sin(a);h=r*(1.-cos(a));x=min(x,p0)+max(0.,x-p0-pe)+o;}
       h+=aK.w*sin(s*7.+aC.z)+aK.w*.4*sin(s*17.+aC.z*2.);float b=aK.w*1.2*sin(s*5.+aC.z*1.7);x-=L*.5;vec2 d=vec2(sin(aP.w),cos(aP.w));return vec3(aP.x+d.x*x+d.y*b,aP.y+h,aP.z+d.y*x-d.x*b);}
     void main(){float u=position.x,gl0=aC.x*(1.+aC.y)-aC.y,s=gl0+u*aC.y,q=clamp(s,0.,1.);vec3 a=droga(q),b=droga(min(1.,q+.004)),c=droga(max(0.,q-.004));vec4 A=viewMatrix*vec4(a,1.),T=viewMatrix*vec4(b-c,0.);vec2 t=T.xy;t=length(t)>1e-5?normalize(t):vec2(1.,0.);
@@ -41,6 +41,7 @@ function dzwiek(o,moc){const c=window.Glosnia?.ctx();if(!c)return;const t=c.curr
   D.dol.ust(.20*(.16+m)*o.otw*z,.5,{f:600+900*m});D.sr.ust(.18*m*m*o.otw,.5,{f:500+600*m,pan:.5*sin(t*.23)});D.gwizd.ust(.13*max(0,m-.45)*o.wys*z,.6,{v:.9+.2*m,pan:.7*sin(t*.17+1)});D.lisc.ust(.26*(.10+m)*o.liscie*z,.5,{pan:.6*sin(t*.31+2)})}
 /* o: {wn: w domu, jask: pod ziemią, film: czołówka ma własne dźwięki, widok: czy pokazywać smugi} */
 let nast=0;
+zawczasu('wiatr',()=>{if(!siatkaS){zbudujSmugi();zbudujLiscie()}});
 export function tykWiatru(t,dt,o){
   if(!siatkaS){zbudujSmugi();zbudujLiscie()}const moc=wiatr.moc=sila(t);wiatr.k=1.15+.42*sin(t*.021)+.16*sin(t*.057+2);wiatrU.value=spokojnie?0:.62+moc*1.15;
   if(t>nast){nast=t+.25;const p=kam.position,g=ziemia(p.x,p.z),nadM=p.z<-20||p.y<-15?1:.62,wys=p.y-g>4?1:p.x>120?.55:.12;let d=0;for(const q of DRZEWA)if(abs(q.x-p.x)<13&&abs(q.z-p.z)<13)d++;dzwiek({cicho:o.jask||o.film||document.hidden,otw:(o.wn?.16:wys>.5?1:nadM),wys:o.wn?.12:wys,liscie:(o.wn?.12:1)*min(1,.18+d*.22)},moc)}

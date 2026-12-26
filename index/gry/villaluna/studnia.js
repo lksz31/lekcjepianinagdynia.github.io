@@ -1,5 +1,6 @@
 /* Studnia w zagłębieniu przy polu Maríi: prawdziwy, głęboki szyb, woda na dnie i wiadro na kołowrocie. Wodę trzeba wyciągnąć: ktoś kręci korbą,
    wiadro zjeżdża, nabiera i wraca pełne. S.poz = {n – ile razy opuszczono wiadro, p – 1, gdy na górze czeka pełne, kto – kto kręci}. */
+import {zawczasu} from './zawczasu.js';
 import {graj} from './nagrania.js';
 import * as X from './silnik.js';
 const {THREE,V,w,macierz,daj,grupa,klocek,walec,toczony,polac,scena,slowo,przeszkoda,rng,gl,kl,mix}=X,{sin,cos,PI,hypot,min,max,floor}=Math;
@@ -29,6 +30,7 @@ export function stworzStudnie({ja,P,S,nr,osoby,gosc,zrob,DZ,czas,poznaj,kartka,z
   const y0=()=>X.H(SX,SZ),swiat=(x,y,z,o=V())=>o.set(SX+x,y0()+y,SZ+z);
   function stan(){const s=S();return s?.poz||{n:0,p:0}}
   function regula(kto,d){const s=S(),q=s.poz??={n:0,p:0};if(d.co==='saca'){if(!q.p){q.p=1;q.n++}q.kto=kto;return true}if(d.co==='toma'){if(!q.p)return false;q.p=0;return true}return false}
+  zawczasu('studnia',()=>{if(!g)buduj()});
   function buduj(){g=new THREE.Group();g.position.copy(swiat(0,0,0));scena.add(g);
     /* wał z korbą kręci się; nawinięty sznur jest osobno, bo na dole prawie go nie ma */
     os=grupa(()=>{daj('drewno',walec(.085,.085,1.98,14).rotateZ(PI/2),0,0,0,0,0,0,DREWNO);for(const q of [-1,1])daj('zelazo',new THREE.TorusGeometry(.088,.010,5,20).rotateY(PI/2),q*.93,0,0);daj('zelazo',walec(.017,.017,.30,8).rotateZ(PI/2),-1.12,0,0);daj('zelazo',klocek(.026,.30,.032),KORBA,-.135,0);daj('drewno',walec(.021,.024,.20,10).rotateZ(PI/2),KORBA-.11,-.27,0,0,0,0,0xb98a5a)});os.position.y=WAL;

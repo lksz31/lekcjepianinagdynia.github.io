@@ -44,7 +44,7 @@ export function stworzHistorie({P,S,ja,nr,npc,zrob,gzik,el,esT,zapisz,DZ,Lektor,
   const DOM=(k,R)=>{const x=sin(k)*R,z=cos(k)*R;return macierz(x,H(x,z),z,k+PI)},M={paco:DOM(.68,18.2),ines:DOM(1.92,18.4),luis:DOM(-.68,18.2),pusty:DOM(-1.92,18.4),wieza:macierz(-13.5,0,-17.5,.7),pedro:macierz(31,H(31,24),24,-2.35),kram:macierz(-6.6,H(-6.6,9.6),9.6,2.5),rosa:macierz(CR.x,CR.y+.22,CR.z,CR.ry),ogrod:macierz(CR.x,0,CR.z,CR.ry),strach:macierz(-51,H(-51,57),57,.7),latarnia:macierz(152,H(152,-34),-34)};
   const gr=(m,f)=>{const q=grupa(f);m&&m.decompose(q.position,q.quaternion,q.scale);scena.add(q);return q},razem=(...m)=>m.reduce((a,b)=>a.clone().multiply(b)),pkt=(m,x,y,z)=>V(x,y,z).applyMatrix4(m),bryla=(x,y,z,a,b,c,k,mt='kolor',ry=0,rx=0,rz=0)=>daj(mt,klocek(a,b,c),x,y,z,ry,rx,rz,k),kula=(q,a=1,b=1,c=1)=>new THREE.SphereGeometry(q,12,8).scale(a,b,c),cel=(es,pl,p,r,dal=9)=>cele.push({es,pl,p,r,q:p,dal,drobne:1});
   /* książka w skrytce: macierz miejsca, gdzie się klika i z jakiej odległości */
-  const kryj=(n,m,o={})=>{const t=tom(N(n).k,o.m||.92);m.decompose(t.position,t.quaternion,new THREE.Vector3());scena.add(t);K[n]=t;g[n]={p:o.p||t.position.clone().add(V(0,.06,0)),zas:o.zas||2.9,wn:o.wn||'',br:o.br||[.2,.3,.45],karta:o.karta}};
+  const kryj=(n,m,o={})=>{const t=tom(N(n).k,o.m||.92,n);m.decompose(t.position,t.quaternion,new THREE.Vector3());scena.add(t);K[n]=t;g[n]={p:o.p||t.position.clone().add(V(0,.06,0)),zas:o.zas||2.9,wn:o.wn||'',br:o.br||[.2,.3,.45],karta:o.karta}};
   const biale=0xf4f1e6,stopy=[];
   function buduj(){if(zbud)return;zbud=true;const r=rng(1515);
     // 1. kupka trocin i jeden nowy gwóźdź na progu warsztatu

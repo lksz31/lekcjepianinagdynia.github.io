@@ -3,7 +3,7 @@
    Wiek placka, wielkość kopca, droga żuka i mrówek wynikają z zegara gry, więc dwie osoby widzą to samo; muchy i złotooki każdy liczy u siebie. */
 import {graj} from './nagrania.js';
 import * as X from './silnik.js';
-import {ziemia,grunt} from './swiat.js';import {GODZ} from './czas.js';import {siatka,kula} from './nidos.js';import {ozywNogi} from './robaczki.js';
+import {ziemia,grunt} from './swiat.js';import {GODZ} from './czas.js';import {siatka,kula} from './nidos.js';import {ozywNogi} from './robaczki.js';import {zawczasu} from './zawczasu.js';
 const {THREE,V,rng,scena,macierz,daj,grupa,kl,gl,mix,dotyk,WYDEPTANE,walec}=X,{sin,cos,PI,abs,hypot,min,max,floor,atan2,pow,sqrt,random:L}=Math,TAU=PI*2;
 const K=c=>new THREE.Color(c),lag=(t,dt)=>1-Math.exp(-dt*t),kat=a=>atan2(sin(a),cos(a)),h3=(a,b,c)=>{const s=sin(a*127.1+b*311.7+c*74.7)*43758.5453;return s-floor(s)};
 /* placki na łące za oborą Maríi (x, z, dokąd żuki toczą, przesunięcie w dniach): codziennie dokładnie jeden jest świeży */
@@ -73,7 +73,7 @@ export function stworzInsectos({ja,kam,P,zapisz,poznaj,mow,otwarte=()=>false,cic
     const kop=KOPCE.map((q,i)=>{const [x,z,[a,b],co]=q,r=rng(60+i),{baza,zi}=kopiec(r,[0xc08a4c,0xa87440,0xb8864a,0x9a7440][i]),g=new THREE.Group(),mk=X.mat.kolor;const B=new THREE.Mesh(baza,mk),Z=new THREE.Mesh(zi,mk);B.receiveShadow=Z.receiveShadow=true;g.add(B,Z);g.position.set(x,ziemia(x,z)-.002,z);g.quaternion.setFromUnitVectors(UP,norm(x,z));scena.add(g);
       const zr=grupa(()=>zrodlo(co));zr.position.set(a,ziemia(a,b),b);zr.quaternion.setFromUnitVectors(UP,norm(a,b));scena.add(zr);const l=hypot(a-x,b-z),dx=(a-x)/l,dz=(b-z)/l,pk=[];for(let u=0;u<=1.0001;u+=.05){const f=(.16*sin(u*PI*2.2+i)+.05*sin(u*PI*7+i*2))*sin(PI*u);pk.push([mix(x,a,u)+dz*f,mix(z,b,u)-dx*f])}
       const t=sciezka(pk,.03);return{i,q,x,z,y:ziemia(x,z),g,Z,zr,ax:a,az:b,ile:zi.attributes.position.count,t,n:min(dotyk?26:44,floor(t.dl*2/.13)),co}});
-    const mt=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.62,side:THREE.DoubleSide}),pol=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.22,metalness:.25,side:THREE.DoubleSide}),szk=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.25,transparent:true,opacity:.42,side:THREE.DoubleSide,depthWrite:false}),mgla=new THREE.MeshBasicMaterial({color:0xdfe6ea,transparent:true,opacity:.20,side:THREE.DoubleSide,depthWrite:false});
+    const mt=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.62,side:THREE.DoubleSide}),pol=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.22,metalness:.25,side:THREE.DoubleSide}),szk=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.25,transparent:true,opacity:.42,side:THREE.DoubleSide,forceSinglePass:true,depthWrite:false}),mgla=new THREE.MeshBasicMaterial({color:0xdfe6ea,transparent:true,opacity:.20,side:THREE.DoubleSide,forceSinglePass:true,depthWrite:false});
     const I=(g,c,mat,nog)=>{let a=null;if(nog){a=new THREE.InstancedBufferAttribute(new Float32Array(c),1);a.setUsage(THREE.DynamicDrawUsage);g.setAttribute('aDr',a);mat=ozywNogi(mat,nog[0],nog[1])}const m=new THREE.InstancedMesh(g,mat,c);m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);m.frustumCulled=false;m.receiveShadow=true;m.count=0;m.visible=false;m.userData={a,n:0,max:c};scena.add(m);return m};
     const NM=dotyk?70:110;
     M={zuk:I(ZUK(),4,pol,['zuk',[.021,.020,.022]]),kula:I(siatka(d=>{const r=rng(8);d(new THREE.IcosahedronGeometry(1,3),(x,y,z)=>K([0x5a4522,0x4a381a,0x6a532c][floor(h3(floor(x*4),floor(y*4),floor(z*4))*3)]),null);for(let i=0;i<34;i++){const a=i*2.39996,y=1-2*(i+.5)/34,q=sqrt(1-y*y);d(new THREE.CylinderGeometry(.022,.022,.55,4),K(0xb9a45c),new THREE.Matrix4().compose(V(cos(a)*q,y,sin(a)*q).multiplyScalar(.99),new THREE.Quaternion().setFromUnitVectors(UP,V(-sin(a)+r()*.4,(r()-.5),cos(a)).normalize()),V(1,1,1)))}}),4,mt),
@@ -85,6 +85,7 @@ export function stworzInsectos({ja,kam,P,zapisz,poznaj,mow,otwarte=()=>false,cic
 
   /* ---------- żuk: lepi kulkę, pcha ją tyłem, wchodzi na nią i patrzy w niebo, zakopuje ---------- */
   const TANCE=[.30,.66],TAN=6.5;
+  zawczasu('insectos',()=>{if(!G)buduj()});
   function zuk(g,j,f){const w=g.tory[j],[,,R]=TOCZ[j],D=w.dl,pcha=CYK-GRA-20-14-TAN*2;/* sekundy samego pchania */
     const o={R,j,g,st:'',b:null,z:null};const kula0=na(w,0);
     if(f<GRA){/* lepienie: chodzi dookoła kulki i ją uklepuje */const u=f/GRA,r=mix(.007,R,pow(u,.6)),a=.6*sin(f*.55)*2.2+kula0[3]+PI,od=r+.031;o.st='hace';o.b=[kula0[0],kula0[1],r,0,kula0[3]];o.z={x:kula0[0]+sin(a)*od,z:kula0[1]+cos(a)*od,k:a+PI,rx:-.10+.10*sin(f*9),dy:0,dr:f*.035,t:f};return o}

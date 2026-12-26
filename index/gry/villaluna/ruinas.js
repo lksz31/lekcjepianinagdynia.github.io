@@ -9,7 +9,7 @@ import {kij,obrecz} from './obejscia.js';
 import {bezKwiatow} from './izby.js';
 import {drzewko as drzewoOwocowe,owoceD} from './arboles.js';
 import {siedzisko} from './asiento.js';
-import {RUDAS,MYSLI} from './ruinas-dane.js';
+import {RUDAS,MYSLI} from './ruinas-dane.js';import {zawczasu} from './zawczasu.js';
 const {THREE,V,w,tu,macierz,daj,grupa,scena,klocek,decha,walec,toczony,rng,fbm,pek,cienPod,slowo,H}=X,{sin,cos,PI,abs,min,max,tan,hypot,floor,atan2,sqrt,pow}=Math;
 const gl=(a,b,x)=>{const u=min(1,max(0,(x-a)/(b-a)));return u*u*(3-2*u)},na=(x,y,z,ry,f,rx=0,rz=0)=>w(macierz(x,y,z,ry,rx,rz),f);
 const wytnij=(x,z,a,b)=>w(macierz(x,0,z),()=>{const m=tu().clone().invert();X.WYCIETE.push({m:m.elements,a,b});bezKwiatow(k=>{const p=V(k.x,0,k.z).applyMatrix4(m);return abs(p.x)<a+.1&&abs(p.z)<b+.1})});
@@ -179,12 +179,13 @@ export function stworzRuinas({ja,S,P,nr,zapisz,zrob,rozglos,dar,poznaj,doSiebie,
   const wzrost=()=>1.35*(P.wyg?.wz??1);
   function buduj(){G={f:[],d:null,r:{}};for(let k=0;k<FIG;k++){const g=grupa(()=>owoceD('higuera',211,0,4.3,[k,FIG]));g.applyMatrix4(GDZIE.figa);scena.add(g);G.f.push(g)}
     G.d=new THREE.Group();const b=grupa(dzwonek);G.d.add(b);G.b=b;b.v=0;b.a=0;G.d.applyMatrix4(GDZIE.dzw);scena.add(G.d)}
+  zawczasu('ruinas',()=>{if(!G&&GDZIE.figa){buduj();for(const g of G.f)g.visible=false;G.d.visible=false}});
   /* kreska węglem na wysokości czubka głowy, pod kreskami dzieci zostaje wolne drewno */
   function kreski(){const r=sr().ray||{};for(const i in r)if(!G.r[i]){const q=rng(77+i*13),g=grupa(()=>{for(let j=0;j<7;j++)daj('kolor',klocek(.012+q()*.006,.006+q()*.004,.004),-.036+j*.012,(q()-.5)*.005,.002,0,0,(q()-.5)*.25,0x15130f)});g.applyMatrix4(GDZIE.slup.clone().multiply(macierz(0,r[i],.004)));scena.add(g);G.r[i]=g}}
   const mysl=m=>doSiebie(MYSLI[m]);
   return{
     regula(kto,d){if(gosc())return;const s=S().rui??={};if(d.c==='higo'){const k=+d.k;if(!(k>=0&&k<FIG)||!jest(k))return;(s.hig??={})[k]=S().dz;dar(kto,{higo:2});rozglos()}else if(d.c==='raya'){const h=+d.h;if(!(h>.9&&h<1.75)||s.ray?.[kto])return;(s.ray??={})[kto]=+h.toFixed(3);rozglos()}},
-    tyk(dt){T+=dt;if((t+=dt)>.4){t=0;let bl=0;for(const [n,m,r] of M){const o=hypot(ja.x-m.x,ja.z-m.z);if(o<60)bl=1;if(!ja.jask&&o<r&&!st().v[n]){st().v[n]=1;zapisz()}}/* od razu na początku gry, nie dopiero przy podejściu */if(!G&&GDZIE.figa)buduj();if(G){kreski();G.f.forEach((g,k)=>g.visible=bl&&jest(k));G.d.visible=!!bl}}
+    tyk(dt){T+=dt;if((t+=dt)>.4){t=0;let bl=0;for(const [n,m,r] of M){const o=hypot(ja.x-m.x,ja.z-m.z);if(o<60)bl=1;if(!ja.jask&&o<r&&!st().v[n]){st().v[n]=1;zapisz()}}if(!G&&GDZIE.figa)buduj();if(G){kreski();G.f.forEach((g,k)=>g.visible=bl&&jest(k));G.d.visible=!!bl}}
       if(G?.d.visible){const b=G.b;b.v+=(-b.a*42-b.v*1.1)*dt;b.a+=b.v*dt;b.rotation.z=b.a+.02*sin(T*1.3)}},
     oferty(daje,patrzy,of){if(!G||ja.jask)return;const p=(m,x,y,z)=>roj(m,x,y,z);
       if(hypot(ja.x-PUENTE.x,ja.z-PUENTE.z)<9){const q=p(GDZIE.slup,0,.95,.02),mam=sr().ray?.[nr()];daje(patrzy(q.x,q.y,q.z,2.3,.42,[.10,.30,.10])*1.05,()=>of('la muesca','nacięcie w drewnie',mam?'Busca tu raya':st().m?'Mídete con un carbón':'Cuenta las muescas',()=>{poznaj('la muesca','nacięcie w drewnie',null,true);if(mam)return mysl('miraya');if(!st().m){st().m=1;zapisz();return mysl('muescas')}DZ.stuk?.();zrob('rui',{c:'raya',h:wzrost()});mysl('raya')}));

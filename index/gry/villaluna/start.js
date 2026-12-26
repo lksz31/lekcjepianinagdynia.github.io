@@ -59,7 +59,7 @@ window.START={klatka,
   precz(){document.body.classList.remove('czeka');faza='nic';cancelAnimationFrame(petla);kor.hidden=true},
   /* tytuł się rozpływa, a potem pędzel odsłania to, co jest pod spodem */
   rozplyn(){if(rozplyw)return rozplyw;if(faza==='nic'||od){this.precz();return rozplyw=Promise.resolve()}
-    document.body.classList.remove('czeka');if(napis)napis.textContent='';kor.classList.add('caly');faza='znika';cancelAnimationFrame(petla);const t0=performance.now(),f=t=>{if(faza==='znika'&&rysujTytul(1e6,Math.max(0,t-t0)))requestAnimationFrame(f)};if(ciapki.length)requestAnimationFrame(f);
+    document.body.classList.remove('czeka');if(napis)napis.textContent='';kor.classList.add('caly','znika');faza='znika';cancelAnimationFrame(petla);const t0=performance.now(),f=t=>{if(faza==='znika'&&rysujTytul(1e6,Math.max(0,t-t0)))requestAnimationFrame(f)};if(ciapki.length)requestAnimationFrame(f);
     return rozplyw=(async()=>{await spij(ciapki.length?950:0);przesun(1,0);farba.getBoundingClientRect();przesun(2,1500,'cubic-bezier(.45,.05,.55,1)');await spij(1050);setTimeout(()=>this.precz(),600)})()}};
 if(od)przesun(1,0);else{przesun(0,0);START.do(.10,5000)}
 })();

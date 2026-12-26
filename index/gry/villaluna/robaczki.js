@@ -3,10 +3,12 @@
    Kto gdzie mieszka danego dnia, wynika z numeru dnia i miejsca, więc dwie osoby obok siebie widzą to samo. */
 import {THREE,V,scena,grupa,tu,macierz,kl,mix,gl,dotyk,trawaTu,srodekRzeki,lustroRzeki,PLAC,MORZE} from './silnik.js';
 import {ziemia,grunt} from './swiat.js';
+import {zawczasu} from './zawczasu.js';
 import {mokroD} from './dorzecze.js';import {jezD,bagD} from './kras.js';
 const {sin,cos,PI,hypot,min,max,abs,atan2,floor}=Math;
 let WZORY=null,klatka=1;const LISTA=[],PULA={},OSOBY=new Map();
-export const wzory=o=>{WZORY=o};
+/* po jednym gatunku na krok: pierwszy żuk na ścieżce nie może zatrzymać gry */
+export const wzory=o=>{WZORY=o;zawczasu('robaczki',()=>Object.keys(RUCH).filter(n=>WZORY[n]?.[3]).map(n=>()=>pula(n)))};
 /* kto jak się rusza: v – tempo (m/s), r – jak daleko odchodzi, s – sposób, plochy – ucieka, gdy ktoś się nachyli */
 const RUCH={escarabajo:{v:.050,r:.42,s:'idzie',plochy:1},mariquita:{v:.022,r:.20,s:'idzie'},lombriz:{v:.006,r:.05,s:'pelza'},gusano:{v:.005,r:.04,s:'pelza'},oruga:{v:.012,r:.18,s:'pelza'},caracol:{v:.004,r:.10,s:'sunie'},babosa:{v:.004,r:.10,s:'sunie'},
   arana:{v:.09,r:.28,s:'idzie',plochy:1},ciempies:{v:.09,r:.42,s:'idzie',plochy:1},saltamontes:{v:0,r:0,s:'skacze'},grillo:{v:0,r:0,s:'skacze'},mosca:{v:.06,r:.09,s:'idzie'},avispa:{v:.03,r:.08,s:'idzie'},mariposa:{v:0,r:0,s:'macha'},libelula:{v:0,r:0,s:'wisi'},rana:{v:0,r:0,s:'oddycha'},lagartija:{v:0,r:0,s:'oddycha'},raton:{v:0,r:0,s:'oddycha'},

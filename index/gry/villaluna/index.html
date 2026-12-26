@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Alegreya+Sans:wght@400;500;700;800&family=Caveat:wght@500;700&family=Ibarra+Real+Nova:wght@500;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="start/szkic.webp?v=2" media="(orientation:landscape)"><link rel="preload" as="image" href="start/szkic-p.webp?v=2" media="(orientation:portrait)">
-<link rel="stylesheet" href="styl.css?v=18">
+<link rel="stylesheet" href="styl.css?v=19">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 </head>
 <body>
@@ -19,8 +19,9 @@
   <div class="farba"><picture><source media="(orientation:portrait)" srcset="start/plac-p.webp?v=2"><img src="start/plac.webp?v=2" alt=""></picture></div>
   <canvas></canvas>
 </div>
+<p id="wersja"></p>
 <p id="postep" role="status">Rozkładam płótno…</p>
-<script src="start.js?v=2"></script>
+<script src="start.js?v=3"></script>
 <canvas id="plotno" aria-label="Hiszpańska wieś w 3D"></canvas>
 <div id="metka" class="ukryte" hidden></div>
 <div id="celownik" hidden aria-hidden="true"><i></i><i></i><i></i><i></i><span id="zblizenie"></span></div>
@@ -34,6 +35,7 @@
 <div id="drazek" aria-hidden="true" hidden><i></i></div>
 <div id="wizjer" hidden><button id="schowajAp" lang="es">Guardar la cámara</button><button id="spust" lang="es" aria-label="Haz la foto"></button></div>
 <section id="mowa" class="ukryte" hidden lang="es" role="dialog" aria-labelledby="mKto"></section>
+<section id="ayuda" class="ukryte" hidden lang="es" role="note" aria-label="¿Qué hago?"></section>
 <section id="kolo" class="ukryte" hidden role="dialog" aria-modal="true" lang="es" aria-label="¿Qué quieres sacar?"></section>
 <section id="arkusz" class="ukryte" hidden role="dialog" aria-modal="true"></section>
 <section id="ksiega" class="ukryte" hidden role="dialog" aria-modal="true" lang="es"></section>
@@ -60,6 +62,8 @@
 <script src="wspolne/muzyka.js?v=2"></script>
 <script src="wspolne/mowa.js"></script>
 <script src="wspolne/glos.js"></script>
-<script type="module" src="gra.js?v=110"></script>
+<script type="module" src="gra.js?v=117"></script>
+<!-- numer w rogu ekranu startowego bierze się sam z adresu gra.js -->
+<script>document.getElementById('wersja').textContent='wersja '+document.querySelector('script[src^="gra.js"]').src.split('v=')[1]</script>
 </body>
 </html>

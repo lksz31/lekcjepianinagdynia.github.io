@@ -5,6 +5,7 @@
    c: {id, h} – kto właśnie kupuje i od kiedy, k: 1 po zakończeniu sprzedaży}. Prowadzi to gospodarz. */
 import * as X from './silnik.js';
 import * as W from './swiat.js';
+import {zawczasu} from './zawczasu.js';
 import {GODZ,idzie} from './czas.js';
 import {rozpisz} from './charla.js';
 import {ksztalt} from './bultos.js';
@@ -78,18 +79,19 @@ export function stworzMuelle(G){
   function regula(kto,d){const m=M(),c=max(1,min(60,floor(d?.c)||1));if(!m||!Object.hasOwn(TOWAR_MAR,d?.r))return;if(!(m.z[d.r]>0))return void G.powiedz(kto,{molo:{r:d.r,c,nie:1}});m.z[d.r]--;G.zKasy('mar',-c);G.rozglos();G.powiedz(kto,{molo:{r:d.r}})}
   function wiesc({r:rz,c,nie}){if(nie){P.monety+=c;G.zapisz();return G.mow('mar',...BRAK)}P.plecak[rz]=(P.plecak[rz]||0)+1;G.zapisz();G.DZ.wez();G.poznaj(RZECZY[rz][0],RZECZY[rz][1],null,true);const s=corro.poziom('mar');G.mow('mar',...DLA_CIEBIE[s<0?0:s>0?2:1])}
   /* ---------- to, co widać ---------- */
-  const g=new THREE.Group();g.rotation.order='YXZ';let pusta=null,pelna=null,pasek=null,stan='',bylF=null,od=null,prz=1;const teraz_={p:V(),k:0},cel={p:V(),k:0},_a=V();
+  const g=new THREE.Group();g.rotation.order='YXZ';let pusta=null,pasek=null,stan='',bylF=null,od=null,prz=1;const teraz_={p:V(),k:0},cel={p:V(),k:0},_a=V();
   function gdzie(f){if(f===2){cel.p.set(BECZKA.x,BECZKA.y,BECZKA.z);cel.k=BECZKA.k;return true}
     if(f===1){const q=npc.mar;if(!q)return false;const z=.24*q.h+SG/2+.01;cel.p.set(q.x+sin(q.k)*z,q.y+.41*q.h,q.z+cos(q.k)*z);cel.k=q.k;return true}
     const l=statki.grupa;if(!l.visible)return false;cel.p.set(0,1.045,-1.95);l.updateMatrixWorld();l.localToWorld(cel.p);cel.k=l.rotation.y;return true}
   function buduj(){pusta=grupa(skrzynka);g.add(pusta);pasek=grupa(()=>{/* płaska taśma od rogów skrzynki przez ramiona za szyję */const h=npc.mar?.h||1.2,b=-(.24*h+SG/2+.01),y=.245*h,k=[[-1,SW/2+.004,SH*.8,-SG/2+.045],[-1,.225,y*.62,-SG/2-.03],[-1,.150,y*1.02,b+.115],[-1,.085,y*1.20,b-.055],[0,0,y*1.24,b-.115]],pt=k.map(([q,x,yy,z])=>V(q*x,yy,z)),c=new THREE.CatmullRomCurve3([...pt,...pt.slice(0,-1).reverse().map(p=>V(-p.x,p.y,p.z))]),n=44,t=new THREE.TubeGeometry(c,n,.013,8),a=t.attributes.position;for(let i=0;i<=n;i++){const o=c.getPointAt(i/n);for(let m=0;m<=8;m++){const e=i*9+m;a.setXYZ(e,o.x+(a.getX(e)-o.x)*1.3,o.y+(a.getY(e)-o.y)*.32,o.z+(a.getZ(e)-o.z)*.32)}}t.computeVertexNormals();daj('kolor',t,0,0,0,0,0,0,0x7a4a2c)});g.add(pasek);scena.add(g);
     for(const [i,rz] of KOLEJNOSC.entries()){const p=V(0,-999,0);miejsca[rz]=p;cele.push({es:RZECZY[rz][0],pl:RZECZY[rz][1],p,q:p,r:.07,zyje:1,dal:9,gdy:()=>g.visible&&ile(rz)>0})}}
-  const miejsca={};
+  const miejsca={};zawczasu('muelle',()=>{if(!pusta)buduj();return KOLEJNOSC.map(rz=>()=>void porcja(rz,TOWAR_MAR[rz]))});
+  const PORCJE={},pelna=new THREE.Group();g.add(pelna);const porcja=(rz,n)=>PORCJE[rz+n]??=grupa(()=>towar({[rz]:n}));
   function rysuj(dt){const m=M(),d=hypot(ja.x-SRODEK.x,ja.z-SRODEK.z);if(!m||ja.jask||d>75){g.visible=false;bylF=null;return}if(!pusta)buduj();
     if(!gdzie(m.f)){g.visible=false;bylF=null;return}g.visible=true;
     if(bylF!==null&&bylF!==m.f&&teraz_.p.distanceTo(cel.p)<3){od={p:teraz_.p.clone(),k:teraz_.k};prz=0}bylF=m.f;prz=min(1,prz+dt/.75);if(prz<1&&od){const e=gl(prz);teraz_.p.lerpVectors(od.p,cel.p,e);teraz_.p.y+=.14*sin(prz*PI);teraz_.k=od.k+atan2(sin(cel.k-od.k),cos(cel.k-od.k))*e}else{teraz_.p.copy(cel.p);teraz_.k=cel.k}
     g.position.copy(teraz_.p);g.rotation.set(0,teraz_.k,0);pasek.visible=m.f===1&&prz>.6;
-    const kl=KOLEJNOSC.map(rz=>ile(rz)).join();if(kl!==stan){stan=kl;if(pelna){g.remove(pelna);pelna.traverse(o=>o.geometry?.dispose())}pelna=kl==='0,0,0,0'?null:grupa(()=>towar(m.z));if(pelna)g.add(pelna)}
+    const kl=KOLEJNOSC.map(rz=>ile(rz)).join();/* każdy towar osobno i raz na zawsze: gdy ktoś coś kupi, tylko podmieniamy jego porcję */if(kl!==stan){stan=kl;pelna.clear();for(const rz of KOLEJNOSC)if(ile(rz)>0)pelna.add(porcja(rz,ile(rz)))}
     g.updateMatrixWorld();for(const [i,rz] of KOLEJNOSC.entries())miejsca[rz].set(PX_(i),.045,0).applyMatrix4(g.matrixWorld)}
   /* łapy Mariny na brzegach skrzynki; gesty z rozmowy (charla.lapy) mają pierwszeństwo, bo liczą się później */
   function lapy(id,q){if(id!=='mar'||M()?.f!==1||!q.jest||q.lodz&&statki.sekunda()===null)return;const C=q.b?.chw;if(!C)return;const y=.41*q.h+.05,z=.24*q.h+.10;for(const i of [0,1]){C[i].p.set((i?-1:1)*(SW/2+.012)/q.s,y/q.s,z/q.s);C[i].w=1}}

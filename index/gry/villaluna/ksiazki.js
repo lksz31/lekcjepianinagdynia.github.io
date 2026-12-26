@@ -1,6 +1,7 @@
 /* Schowane książki. Tamtej nocy pismo spłynęło wszędzie, gdzie ktoś na nie patrzył; zostało tylko to, co było schowane przed
    wzrokiem. Kto szpera, znajduje książkę z trudniejszymi słowami. Druk zostaje na stronie, a słowo do zapamiętania ktoś kiedyś zakreślił
    ołówkiem: powiedziane na głos jest już poznane. */
+import {PRZEPISY,brudOkladki} from './brud.js';
 import * as X from './silnik.js';
 import {SCHOWKI} from './obejscia.js';
 
@@ -91,8 +92,10 @@ export const SLOWA_KSIAZEK=()=>Object.values(KSIAZKI).flatMap(k=>k.s.map(s=>[s[1
 
 /* ---------- książka jako rzecz: okładka, grzbiet i kartki ---------- */
 const kartki=new THREE.MeshStandardMaterial({color:0xf0e4c4,roughness:.9});
-export function tom(k,m=1){const g=new THREE.Group(),o=new THREE.MeshStandardMaterial({color:k,roughness:.7}),b=(a,h,c,mt,x,y,z)=>{const q=new THREE.Mesh(new THREE.BoxGeometry(a,h,c),mt);q.position.set(x,y,z);q.castShadow=q.receiveShadow=true;g.add(q)};
-  b(.17,.008,.24,o,0,.004,0);b(.17,.008,.24,o,0,.042,0);b(.010,.046,.24,o,-.085,.023,0);b(.155,.031,.226,kartki,.002,.023,0);b(.03,.0015,.03,new THREE.MeshStandardMaterial({color:0xd8b45a,roughness:.4,metalness:.5}),0,.0468,-.03);g.scale.setScalar(m);return g}
+/* zabrudzona okładka leżącej książki: ten sam przepis co w łapach, w małym rozmiarze */
+const brudne=new Map(),brudna=(k,nr)=>{const i=k+'|'+nr;let m=brudne.get(i);if(!m){const c=document.createElement('canvas');c.width=128;c.height=180;const g=c.getContext('2d');g.fillStyle='#'+k.toString(16).padStart(6,'0');g.fillRect(0,0,128,180);brudOkladki(g,128,180,nr);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;brudne.set(i,m=new THREE.MeshStandardMaterial({map:t,roughness:.85}))}return m};
+export function tom(k,m=1,nr){const g=new THREE.Group(),o=new THREE.MeshStandardMaterial({color:k,roughness:.7}),b=(a,h,c,mt,x,y,z)=>{const q=new THREE.Mesh(new THREE.BoxGeometry(a,h,c),mt);q.position.set(x,y,z);q.castShadow=q.receiveShadow=true;g.add(q)};
+  b(.174,.011,.246,o,0,.0055,0);b(.174,.011,.246,o,0,.0455,0);b(.012,.051,.246,o,-.087,.0255,0);b(.157,.030,.228,kartki,.002,.0255,0);b(.03,.0015,.03,new THREE.MeshStandardMaterial({color:0xd8b45a,roughness:.4,metalness:.5}),0,.0513,-.03);if(nr&&PRZEPISY[nr]){const p=new THREE.Mesh(new THREE.PlaneGeometry(.174,.246).rotateX(-Math.PI/2),brudna(k,nr));p.position.y=.0514;p.receiveShadow=true;g.add(p)}g.scale.setScalar(m);return g}
 
 export function stworzKsiazki({P,el,gzik,esT,arkusz,sluchaj,przestan,mikrofon,napiszS,Mowa,Lektor,poznaj,DZ,zapisz,$,karta,wCioci,Yc,Ry,mow,lubGo,inne=()=>[],fraza=()=>null}){
   P.ksiazki??={};const g={},polka=new THREE.Group();
