@@ -729,3 +729,6 @@ N728|nico|El retrete está fuera, entre la casa y el trigo.|pytania.js
 N729|trini|El retrete está fuera, entre la casa y el trigo.|pytania.js
 N730|mar|Hay uno aquí abajo, al lado de la escalera.|pytania.js
 N731|ladron|El retrete está fuera, detrás de la torre. La puerta tiene una luna.|pytania.js
+N732|rosa|Todavía gotea, cariño. Esta tarde estará seca.|colada-dane.js
+N733|rosa|Claro. Huele la sábana antes de doblarla: eso es el sol.|colada-dane.js
+N734|rosa|Qué bien doblado. Hoy duermes en sábanas limpias.|colada-dane.js

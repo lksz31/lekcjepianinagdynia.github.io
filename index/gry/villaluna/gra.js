@@ -92,9 +92,10 @@ function tlo(){const t=performance.now()/1000,cisza=ja.jask||document.hidden||hi
   if(!na)return;const gd=(x,z)=>{const e=kam.matrixWorld.elements,dx=x-kam.position.x,dz=z-kam.position.z,d=Math.hypot(dx,dz)||1;return[(dx*e[0]+dz*e[2])/d*.8,d]};
   if(noc){if(ja.y>-6){/* autillo, mała sówka: jeden gwizd co trzy sekundy, przez dłuższą chwilę */if(t>sowaOd){if(sowaN<=0){sowaN=5+losuj(8);sowaP=Math.random()*1.6-.8;sowaOd=t+20+Math.random()*50}else{graj('sowka',.030*dach,{pan:sowaP,lp:2600,v:1});sowaN--;sowaOd=t+2.75+Math.random()*.25}}
       if(t>zabaOd){zabaOd=t+.5+Math.random()*2.6;const [p,d]=gd(22,82);if(d<60)graj('zaba',.07*(1-d/60)*dach,{pan:p,v:.9+Math.random()*.25,lp:5000})}}return}
-  if(t<glosOd)return;glosOd=t+2.5+Math.random()*7;const los=Math.random();
-  if(los<.5){let q=null,d=48;for(const n of Object.values(npc))if(n.pasie){const e=gd(n.x,n.z)[1];if(e<d){d=e;q=n}}if(q&&Math.random()<.6)return void graj(q.h<1.4?'owca':'krowa',.16*(1-d/52)**1.6*dach,{pan:gd(q.x,q.z)[0],lp:9000-d*130})}
-  if(ja.y>-10)los<.72?graj('golab',.022*dach,{pan:Math.random()*1.6-.8}):graj('wrobel',.018*dach,{pan:Math.random()*1.6-.8});
+  /* ptaki śpiewają najwięcej o świcie i przed zachodem, a w upale prawie milkną: s – jak bardzo teraz śpiewają */
+  if(t<glosOd)return;const sp=Math.max(gl(5.2,5.8,S.h)*gl(10.8,8.2,S.h),.75*gl(17,18.6,S.h),.12);glosOd=t+(1.1+Math.random()*3.2)/(.24+.76*sp);const los=Math.random();
+  if(los<.5-.3*sp){let q=null,d=48;for(const n of Object.values(npc))if(n.pasie){const e=gd(n.x,n.z)[1];if(e<d){d=e;q=n}}if(q&&Math.random()<.6)return void graj(q.h<1.4?'owca':'krowa',.16*(1-d/52)**1.6*dach,{pan:gd(q.x,q.z)[0],lp:9000-d*130})}
+  if(ja.y>-10&&Math.random()<.3+.7*sp)Math.random()<.5?graj('golab',.022*dach,{pan:Math.random()*1.6-.8}):graj('wrobel',.018*dach,{pan:Math.random()*1.6-.8});
 }
 setInterval(tlo,700);
 /* tworzenie postaci i ostatnie ujęcie czołówki: spokojna muzyka, fale i mewy */
