@@ -6,7 +6,7 @@ import * as W from './swiat.js';
 import {SCH,DZW,KOLOWROT,zUV,SKARPA} from './klif.js';
 import {lina} from './most.js';
 import {MIEJSCE} from './obejscia.js';
-const {THREE,V,kl,mix,rng,w,macierz,daj,grupa,klocek,walec,decha,scena,cele,lampy,przeszkody}=X,{sin,cos,PI,abs,min,max}=Math;
+const {THREE,V,kl,mix,rng,w,macierz,daj,grupa,klocek,walec,decha,scena,cele,przeszkody}=X,{sin,cos,PI,abs,min,max}=Math;
 const {kat,n:NB,st:ST,g:GO,L,sz:SZ,sp:SP,v0:V0,h:HB}=SCH,UK=macierz(63,0,-34,-kat),yB=i=>GO-HB*i,vB=i=>V0+SZ*i;
 /* w układzie urwiska: x = u, z = −v */
 export const p3=(u,y,v)=>V(u,y,-v).applyMatrix4(UK);
@@ -64,7 +64,7 @@ function schody(r){
     // ławka z połówki bala
     {polbal(r,.21,1.9,1.9,GO+.47,-(TV+.73),1,deska(r,.8));for(const q of [-.6,.62])bal(r,[1.9+q,GO,TV+.73],[1.9+q,GO+.34,TV+.73],.13,null,'kora',10);{const a=p3(1.9,GO,TV+.71),b=p3(1.9,GO,TV+1.5);LAWKA.x=a.x;LAWKA.z=a.z;LAWKA.y=GO;LAWKA.k=Math.atan2(b.x-a.x,b.z-a.z);LAWKA.wyj=b}const p=p3(1.9,0,TV+.73);for(const q of [-.55,0,.55]){const s=p3(1.9+q,0,TV+.73);przeszkody.push({x:s.x,z:s.z,r:.27})}cele.push({es:'el banco',pl:'ławka',p:V(p.x,GO+.4,p.z),r:.7,q:V(p.x,GO+.5,p.z),dal:16})}
     // latarnie na przedłużonych balach podestów
-    for(const k of [0,2,3,5]){const s=k%2?1:-1,u=s*(TL-.12),v=vB(k+1)-.14,y=yB(k);bal(r,[u,y+.7,v],[u+.03,y+2.25,v],.055);daj('drewno',klocek(.5,.05,.05),u-s*.2,y+2.12,-v,0,0,(r()-.5)*.08,deska(r));lina([V(u-s*.38,y+2.1,-v),V(u-s*.385,y+2.0,-v),V(u-s*.38,y+1.92,-v)],.009,0xb99a68,5,.06);daj('lampa',walec(.075,.06,.18,8),u-s*.38,y+1.78,-v);daj('zelazo',walec(.03,.095,.06,8),u-s*.38,y+1.90,-v);daj('zelazo',walec(.09,.09,.03,8),u-s*.38,y+1.68,-v);lampy.push(p3(u-s*.38,y+1.75,v))}
+    for(const k of [0,2,3,5]){const s=k%2?1:-1,u=s*(TL-.12),v=vB(k+1)-.14,y=yB(k);bal(r,[u,y+.7,v],[u+.03,y+2.25,v],.055);daj('drewno',klocek(.5,.05,.05),u-s*.2,y+2.12,-v,0,0,(r()-.5)*.08,deska(r));lina([V(u-s*.38,y+2.1,-v),V(u-s*.385,y+2.0,-v),V(u-s*.38,y+1.92,-v)],.009,0xb99a68,5,.06);const nr=X.lampaNr('sch'+k,u-s*.38,y+1.75,-v,{rodz:'schody',kto:'mar',nr:k,st:[u-s*.98,y,-v+.10],tip:[u-s*.38,y+1.68,-v],moc0:11});daj('lampa',walec(.075,.06,.18,8),u-s*.38,y+1.78,-v,0,0,0,nr);daj('zelazo',walec(.03,.095,.06,8),u-s*.38,y+1.90,-v);daj('zelazo',walec(.09,.09,.03,8),u-s*.38,y+1.68,-v)}
     // zwój liny i wiadro na podeście w połowie drogi
     {const k=3,y=yB(k),u=TL-.45,v=vB(k)+.35;for(let i=0;i<4;i++)daj('lina',new THREE.TorusGeometry(.17-i*.006,.022,6,20).rotateX(PI/2),u+(r()-.5)*.02,y+.025+i*.038,-v,0,0,0,0xb99a68);daj('drewno',walec(.14,.11,.26,12),u-.02,y+.13,-(v-.52),0,0,0,0x9a7c58);daj('zelazo',new THREE.TorusGeometry(.137,.01,5,18).rotateX(PI/2),u-.02,y+.2,-(v-.52))}
   });

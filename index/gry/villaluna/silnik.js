@@ -5,7 +5,7 @@ import {ShaderPass} from './vendor/postprocessing/ShaderPass.js';
 import {stokLeja,rzezbaKrasu,bezTrawyKras,KRAS,SCIEZKA} from './kras.js';
 import {rzezbaPortu,naBoisku,DROGA_PORT,DROGA_SCHODY} from './klif.js';
 import {rzezbaDorzecza,mokroD,gdzie} from './dorzecze.js';
-import {farol,materialyFarol,zar} from './farol.js';
+import {farol,materialyFarol,zar,PAL} from './farol.js';
 import {rzezbaMogotu,trawaMogotu,DROGA_MOSTKU} from './mogot.js';
 
 const $=id=>document.getElementById(id),V=(x,y,z)=>new THREE.Vector3(x,y,z),dotyk=matchMedia('(pointer:coarse)').matches,spokojnie=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -252,9 +252,16 @@ function okno(x,y,z,o){const a=o.sz||.95,b=o.wy||1.35;w(macierz(x,y,z),()=>{
   /* gdzie okiennice zamyka się na noc, doniczki wiszą pod parapetem w żelaznych obręczach */
   const n=o.nisko&&y<3?.52:0;if(o.kwiaty)for(let i=0;i<3;i++){const X=(i-1)*.31;donica(n?X:(i-1)*.3,n?.2:.17,.52,'pelargonia',-b/2-n);if(n){daj('zelazo',new THREE.TorusGeometry(.127,.009,6,22),X,-b/2-n+.135,.2,0,Math.PI/2);daj('zelazo',klocek(.018,.018,.10),X,-b/2-n+.135,.035);daj('zelazo',klocek(.03,.12,.012),X,-b/2-n+.12,.008)}}})}
 /* głowica latarni i kinkiet: lampa wisząca na ramieniu o długości l, przy ścianie w (0,0,0) */
-const glowica=o=>farol({THREE,daj,w,macierz,walec,klocek,toczony},o),kinkiet=l=>{daj('zelazoK',klocek(.022,.022,l),0,.20,l/2);daj('zelazoK',klocek(.05,.16,.014),0,.15,.007);daj('zelazoK',klocek(.014,.014,.17),0,.14,.08,0,.75);w(macierz(0,-.03,l-.03),()=>glowica({rg:.088,rd:.058,h:.19,noga:0}))};
-function latarnia(x,z,ry=0){w(macierz(x,H(x,z),z,ry),()=>{daj('zelazo',toczony([[.2,0],[.2,.1],[.12,.18],[.09,.6],[.055,.7],[.045,2.9],[.07,2.95],[.03,3.05]],14));w(macierz(0,3.33,0),()=>glowica());lampy.push(V(0,3.25,0).applyMatrix4(tu()));cze('latarnia')});przeszkoda(x,z,.3)}
-const lampy=[],OKIENNICE=[];
+/* Lampa, którą ktoś musi zapalić (faroles.js): zwraca kolor z jej numerem dla bryły, która świeci. id – stała nazwa, o – kto, gdzie się przy niej staje
+   i dokąd sięga żerdź: st i tip w tym samym układzie co lampa. Ta sama nazwa po przebudowie domu dostaje ten sam numer. */
+const FAR=[],lampaNr=(id,x,y,z,o={})=>{let n=FAR.findIndex(q=>q.id===id);if(n<0)n=FAR.length;const M=tu(),p=Object.assign(V(x,y,z).applyMatrix4(M),{id,far:n,pal:0},o);if(o.st)p.st=V(...o.st).applyMatrix4(M);p.tip=(o.tip?V(...o.tip):V(x,y,z)).applyMatrix4(M);PAL.value[n]=0;FAR[n]=p;lampy.push(p);return new THREE.Color().setRGB(n/64,0,1)};
+/* wisząca lampa naftowa: hak, blaszany klosz, szkiełko, płomień i mosiężny zbiornik pod nim; (x,y,z) to miejsce płomienia */
+const naftowa=(M,x,y,z,g,kol=0xc08a3a,nr)=>{daj('zelazo',walec(.007,.007,max0(g-.20),6),x,y+.20+max0(g-.20)/2,z);for(const e of [-1,1]){daj('metal',klocek(.010,.34,.010),x+e*.098,y+.03,z,0,0,e*.10,0xb5813c)}daj('metal',klocek(.17,.010,.012),x,y+.20,z,0,0,0,0xb5813c);
+  daj('gladki',toczony([[.03,.19],[.055,.185],[.205,.075],[.21,.06],[.195,.062],[.05,.165],[.03,.168]],28),x,y,z,0,0,0,kol);daj('szklo',toczony([[.022,-.055],[.034,-.02],[.036,.01],[.022,.06],[.018,.15],[.019,.155]],20),x,y,z);daj(M,new THREE.SphereGeometry(.024,12,10).scale(1,1.9,.7),x,y+.004,z,0,0,0,nr);
+  daj('metal',toczony([[0,-.165],[.045,-.162],[.085,-.140],[.094,-.115],[.080,-.088],[.036,-.072],[.026,-.055],[0,-.055]],26),x,y,z,0,0,0,0xb5813c);daj('metal',walec(.006,.006,.03,8).rotateZ(Math.PI/2),x+.040,y-.062,z,0,0,0,0x8a6a30)},max0=v=>Math.max(0,v);
+const glowica=o=>farol({THREE,daj,w,macierz,walec,klocek,toczony},o),kinkiet=(l,id,o)=>{const nr=id&&lampaNr(id,0,-.14,l+.16,{st:[0,0,l+.62],tip:[0,-.15,l-.03],...o});daj('zelazoK',klocek(.022,.022,l),0,.20,l/2);daj('zelazoK',klocek(.05,.16,.014),0,.15,.007);daj('zelazoK',klocek(.014,.014,.17),0,.14,.08,0,.75);w(macierz(0,-.03,l-.03),()=>glowica({rg:.088,rd:.058,h:.19,noga:0,nr}))};
+function latarnia(x,z,ry=0){w(macierz(x,H(x,z),z,ry),()=>{daj('zelazo',toczony([[.2,0],[.2,.1],[.12,.18],[.09,.6],[.055,.7],[.045,2.9],[.07,2.95],[.03,3.05]],14));const nr=lampaNr('plac'+plNr++,0,3.25,0,{rodz:'plac',kto:'ladron',tip:[0,3.08,0]});w(macierz(0,3.33,0),()=>glowica({nr}));cze('latarnia')});przeszkoda(x,z,.3)}
+const lampy=[],OKIENNICE=[];let plNr=0,doNr=0;
 /* dachówka: połówka rury; układana rzędami, każda trochę inna */
 function polac(x,y,z,dl,sk,kat,ry){w(macierz(x,y,z,ry),()=>{const k=.235,r=.40,nx=Math.round(dl/k),nr=Math.ceil(sk/r);daj('gladki',klocek(dl,.08,sk),0,-Math.sin(kat)*sk/2-.03,Math.cos(kat)*sk/2,0,kat,0,0x7c4630);
   for(let j=0;j<nr;j++)for(let i=0;i<nx;i++)for(const s of [0,1]){const d=(j+.55)*r;dachowki.push([tu().clone().multiply(macierz(-dl/2+(i+.25+s*.5)*k*dl/(nx*k),-Math.sin(kat)*d+(s?.075:.028)+(R()-.5)*.012,Math.cos(kat)*d,(R()-.5)*.05,kat+(s?-.045:-.02),s?0:Math.PI)),.72+R()*.5,R()])}
@@ -270,7 +277,7 @@ function dom(k,r,o){
     // drzwi w kamiennym łuku
     const f=g/2,dx=o.dx||0;w(macierz(dx,0,f),()=>{for(const q of [-1,1])daj('mur',klocek(.26,2.05,.22,.9),q*.72,1.02,.06);daj('mur',luk(.59,.26,.17),0,2.05,0);if(!o.izba)daj('drewno',klocek(1.18,2.05,.07,.9),0,1.02,.03,0,0,0,o.drzwi);daj('drewno',new THREE.CircleGeometry(.59,20,0,Math.PI),0,2.05,.05,0,0,0,o.drzwi);
       if(!o.izba){for(let i=0;i<4;i++)for(let j=0;j<4;j++)daj('zelazo',new THREE.SphereGeometry(.026,8,6),-.42+i*.28,.4+j*.48,.075);daj('zelazo',new THREE.TorusGeometry(.065,.013,6,16),.32,1.12,.10)}daj('mur',klocek(1.7,.16,.55,.8),0,.08,.3);
-      w(macierz(1.25,2.35,.05),()=>{kinkiet(.32)})});
+      w(macierz(1.25,2.35,.05),()=>{kinkiet(.32,'dom'+doNr++,{rodz:'dom',moc0:7})})});
     for(const [X,Y,q] of o.okna)okno(X,Y,f,{...o,sz:.95,wy:1.35,...(q||{})});
     w(macierz(0,0,0,Math.PI),()=>{for(let y=1.85;y<wy-.7;y+=2.85)for(const q of [-1,1])okno(q*sz*.25,y,f,{...o,sz:.95,wy:1.35,kwiaty:y<2&&q>0});/* tylne drzwi ma tylko dom, w którym dokądś prowadzą (izby.js) */if(sz>7&&!o.izba)daj('drewno',klocek(1,2.05,.1),0,1.05,f+.02,0,0,0,o.drzwi)});
     if(o.balkon){const [X,Y,W]=o.balkon;w(macierz(X,Y,f),()=>{daj('gladki',klocek(W,.14,.95),0,0,.47,0,0,0,o.obr);for(const q of [-1,1])daj('zelazo',klocek(.05,.35,.6),q*(W/2-.2),-.22,.3,0,.6);const n=W/.12|0;for(let i=0;i<=n;i++)daj('zelazo',klocek(.016,.92,.016),-W/2+.03+i*(W-.06)/n,.53,.92);for(const q of [-1,1])for(let i=0;i<7;i++)daj('zelazo',klocek(.016,.92,.016),q*(W/2-.03),.53,.05+i*.14);daj('zelazo',klocek(W,.035,.045),0,1,.92);for(const q of [-1,1])daj('zelazo',klocek(.045,.035,.92),q*(W/2-.03),1,.47);for(let i=0;i<W/.6;i++)donica(-W/2+.35+i*.6,.72,.8,'pelargonia',.07)})}
@@ -371,7 +378,7 @@ function niebiosa(h,dz=1){
 function ustawPore(p){
   slonce.color.copy(p.sl);slonce.intensity=p.mo;slonceK.value.copy(p.sl).multiplyScalar(p.mo);
   nieboU.uZen.value.copy(p.zen);nieboU.uHor.value.copy(p.hor);nieboU.uBl.value.copy(p.bl);nieboU.uCh.value.copy(p.ch);nieboU.uNoc.value=p.noc;scena.fog.color.copy(p.hor).lerp(p.zen,.22);scena.fog.density=p.mg;scena.environmentIntensity=p.env;
-  koniec.uniforms.uEks.value=p.eks;koniec.uniforms.uProm.value=p.ray;mat.szyba.emissiveIntensity=p.poz*1.1;mat.lampa.emissiveIntensity=p.poz*7+.05;mat.lampaK.emissiveIntensity=p.poz;for(const l of swiatlaL)l.userData.moc=p.poz*17;stanKr.kr&&stanKr.kr.uK.value.copy(p.hor).multiplyScalar(.75).add(p.sl.clone().multiplyScalar(p.mo*.09));
+  koniec.uniforms.uEks.value=p.eks;koniec.uniforms.uProm.value=p.ray;mat.szyba.emissiveIntensity=p.poz*1.1;mat.lampa.emissiveIntensity=Math.max(p.poz,.3)*7;mat.lampaK.emissiveIntensity=Math.max(p.poz,.35);for(const l of swiatlaL)l.userData.moc=p.poz*17;stanKr.kr&&stanKr.kr.uK.value.copy(p.hor).multiplyScalar(.75).add(p.sl.clone().multiplyScalar(p.mo*.09));
 }
 function otoczenie(){scNieba.add(niebo);niebo.position.set(0,0,0);nieboU.uTar.value=0;const n=pmrem.fromScene(scNieba,.01,1,6000);nieboU.uTar.value=1;scena.add(niebo);if(env)env.dispose();env=n;scena.environment=n.texture}
 const mieszaj=(a,b,t)=>{const o={};for(const k in a)o[k]=a[k].isColor?a[k].clone().lerp(b[k],t):mix(a[k],b[k],t);return o};
@@ -389,4 +396,4 @@ const koniec=new ShaderPass({uniforms:{tDiffuse:{value:null},uSl:{value:new THRE
     c*=uEks/.6;c=aces(c);float l=dot(c,vec3(.2126,.7152,.0722));c=mix(vec3(l),c,1.10);c=pow(c,vec3(1./2.2));vec2 v=vUv-.5;c*=1.-dot(v,v)*.10;c+=(h(gl_FragCoord.xy+fract(uC)*91.)-.5)*.014;gl_FragColor=vec4(c,texture2D(tDiffuse,vUv).a);}`});
 
 
-export {TERU,THREE,$,V,dotyk,spokojnie,rng,R,kl,gl,mix,plotno,rend,scena,kam,czas,slonceU,slonceK,wiatrU,srodekU,siec,szum,fbm,TK,te,MORZE,SW,NX,NZ,GS,GSY,gX,gZ,KRAWEDZ,srodekKan,srodekRzeki,lacha,skarpa,RZEKA,wPoprzek,MOST,PLASKIE,ZEJSCIE,DROGI,odLinii,odDrogi,dnoKan,lustroRzeki,H,trawaTu,WYDEPTANE,WYCIETE,OKIENNICE,PLAC,wstrzyk,mat,materialy,uklad,CZE,cele,przeszkody,macierz,tu,w,daj,zlej,grupa,klocek,decha,toczony,walec,luk,slowo,przeszkoda,pek,korona,zlejLiscie,pien,drzewoP,oliwka,cyprys,donica,okno,latarnia,glowica,kinkiet,lampy,polac,dom,cienPod,dzwonnica,domy,plac,trawa,dachy,cienie,krople,nieboU,niebo,PORY,slonce,sm,swiatlaL,ciala,niebiosa,ustawPore,otoczenie,mieszaj,koniec,stanKr};
+export {TERU,THREE,$,V,dotyk,spokojnie,rng,R,kl,gl,mix,plotno,rend,scena,kam,czas,slonceU,slonceK,wiatrU,srodekU,siec,szum,fbm,TK,te,MORZE,SW,NX,NZ,GS,GSY,gX,gZ,KRAWEDZ,srodekKan,srodekRzeki,lacha,skarpa,RZEKA,wPoprzek,MOST,PLASKIE,ZEJSCIE,DROGI,odLinii,odDrogi,dnoKan,lustroRzeki,H,trawaTu,WYDEPTANE,WYCIETE,OKIENNICE,PLAC,wstrzyk,mat,materialy,uklad,CZE,cele,przeszkody,macierz,tu,w,daj,zlej,grupa,klocek,decha,toczony,walec,luk,slowo,przeszkoda,pek,korona,zlejLiscie,pien,drzewoP,oliwka,cyprys,donica,okno,latarnia,glowica,kinkiet,naftowa,lampaNr,FAR,PAL,lampy,polac,dom,cienPod,dzwonnica,domy,plac,trawa,dachy,cienie,krople,nieboU,niebo,PORY,slonce,sm,swiatlaL,ciala,niebiosa,ustawPore,otoczenie,mieszaj,koniec,stanKr};
