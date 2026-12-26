@@ -20,3 +20,8 @@ Ustalone 25.12 przez radę pięciu recenzentów na prośbę OP. Mieszkańcy mog�
 | ktoś nieznany | ok. 1860 | | Nico: pirat |
 
 Napisy na kamieniach zniknęły razem z literami. Kto usłyszy coś od mieszkańców, wpisuje to na właściwy kamień; gdy są dwie wersje, wybiera ten, kto pisze (`S.cem.n`, wiedza gracza w `P.dif`). Pomyłki o latach nie dotyczą czasu po 1979.
+
+## Opuszczone domy (`ruinas.js`, sesja A; kwestie w `ruinas-dane.js`)
+- **Dom przy moście** (64,4; 27): rodzina, która doglądała mostu (on naprawiał deski, ona robiła ser), dwoje dzieci i koza. Wyjechali do fabryki w mieście w latach 60. Dach zawalił się później, od jednej pękniętej dachówki, której nikt nie wymienił. Nazwisk nikt nie podaje.
+- **Kamienne schronienie** (143,4; −36,4): zbudował je Aurelio, ojciec Rosy, bez zaprawy, w jedno lato; spał tam latem z owcami. Zniszczył je piorun.
+- **Dom w lesie** (−88,6; 96,6): węglarz; obok czarna ziemia po mielerzu. Najstarsza ruina, zostały niskie mury i komin.
