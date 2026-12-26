@@ -1,6 +1,7 @@
 /* Rekwizyty do questów: rzeczy, które pojawiają się w świecie na czas opowieści albo zostają po niej na stałe. */
 import * as X from './silnik.js';
 import * as W from './swiat.js';
+import {chleb} from './pan.js';
 const {THREE,w,macierz,daj,grupa,klocek,walec,toczony,scena}=X,kul=(r,a=1,b=1,c=1)=>new THREE.SphereGeometry(r,12,9).scale(a,b,c);
 const napisT=(t,o={})=>{const c=document.createElement('canvas');c.width=o.W||512;c.height=o.H||160;const g=c.getContext('2d');if(o.tlo){g.fillStyle=o.tlo;g.fillRect(0,0,c.width,c.height)}g.fillStyle=o.k||'#1f5fb0';let r=o.r||110;g.textAlign='center';g.textBaseline='middle';do{g.font=`700 ${r}px Caveat,"Segoe Print",cursive`;r-=6}while(g.measureText(t).width>c.width*.92&&r>20);g.fillText(t,c.width/2,c.height/2);const x=new THREE.CanvasTexture(c);x.colorSpace=THREE.SRGBColorSpace;x.anisotropy=8;return x};
 const plansza=(t,a,b,o)=>new THREE.Mesh(new THREE.PlaneGeometry(a,b),new THREE.MeshStandardMaterial({map:napisT(t,o),transparent:!o?.tlo,roughness:.9,polygonOffset:true,polygonOffsetFactor:-2}));
@@ -25,7 +26,7 @@ const TRE={
  /* kolacja u Rosy */
  taza(){daj('kolor',toczony([[0,0],[.036,0],[.042,.075],[.038,.075],[.033,.01],[0,.01]],20),0,0,0,0,0,0,0xe9e2d0);const t=new THREE.TorusGeometry(.024,.006,6,14);daj('kolor',t,.056,.04,0,0,0,0,0xe9e2d0);daj('kolor',kul(.014,1,.7,1),-.038,.076,.006,0,0,0,0x8a6f52)},
  cuchara(){daj('metal',klocek(.013,.006,.15),0,.004,.03,0,0,0,0xdfe4ea);daj('metal',kul(.024,1,.3,1.4),0,.006,-.065,0,0,0,0xdfe4ea)},
- panecillo(){daj('kolor',kul(.062,1.2,.62,1),0,.034,0,0,0,0,0xc98a3e);daj('kolor',kul(.02,.3,.3,1.8),0,.070,0,.6,0,0,0xf0d09a)},
+ panecillo(){chleb('bollo',0,0,0,0,1.15)},
  flor(){daj('szklo',toczony([[0,0],[.024,0],[.03,.05],[.014,.09],[.02,.10]],16),0,0,0);daj('kolor',walec(.003,.003,.15,5),0,.10,0,0,0,.08,0x4f7a34);for(let i=0;i<6;i++)daj('kolor',kul(.018,1,.6,1.3),Math.sin(i*1.05)*.022,.185,Math.cos(i*1.05)*.022,i*1.05,.5,0,0xd8304a);daj('kolor',kul(.012),0,.19,0,0,0,0,0xf0c84a)},
  agua(){daj('kolor',toczony([[0,0],[.06,0],[.085,.07],[.055,.16],[.06,.2],[.05,.2],[.04,.15],[0,.14]],22),0,0,0,0,0,0,0xb5613c);daj('kolor',new THREE.TorusGeometry(.045,.010,7,14),.08,.12,0,0,0,0,0xb5613c)},
  cebolla(){daj('kolor',kul(.052,1,.9,1),0,.045,0,0,0,0,0xd9a55a);daj('kolor',walec(.004,.014,.04,8),0,.105,0,0,0,0,0xc08a44);daj('kolor',kul(.045,1,.9,1),.09,.04,.03,0,0,0,0xcf9648)},
@@ -38,7 +39,7 @@ const TRE={
  zuparoja(){daj('metal',toczony([[0,0],[.13,0],[.15,.03],[.15,.15],[.16,.155],[.13,.15],[.13,.03],[0,.03]],26),0,0,0,0,0,0,0xb9743a);daj('kolor',walec(.13,.13,.014,24),0,.115,0,0,0,0,0xd8301e)},
  sillabaja(){w(macierz(0,0,0,0,0,0,.82),()=>W.krzeslo());daj('gladki',toczony([[0,0],[.10,0],[.13,.16],[.11,.16],[.09,.02]],18),0,.40,0,0,0,0,0xb5613c);for(let i=0;i<9;i++)daj('kolor',kul(.035,1,.8,1),Math.sin(i*2.1)*.08,.60+(i%3)*.05,Math.cos(i*2.1)*.08,0,0,0,[0xd8304a,0xf0c84a,0x6a9a3a][i%3])},
  okruchy(){const r=X.rng(5);for(let i=0;i<16;i++)daj('kolor',kul(.012+r()*.014,1.2,.7,1),(r()-.5)*.5,.012,(r()-.5)*.4,r()*6,0,0,[0xd9a35a,0xc98a3e,0xf0d8a8][i%3])},
- chleb(){daj('kolor',kul(.16,1.25,.62,.82),0,.09,0,0,0,0,0xc98a3e);for(let i=-1;i<2;i++)daj('kolor',kul(.05,.25,.3,1.7),i*.09,.175,0,.35,0,0,0xf0d09a)},
+ chleb(){chleb('pan',0,0,0,0,1.15)},
  kartka(){daj('kolor',klocek(.24,.008,.32),0,.01,0,.3,.05,.03,0xf4ecd8);daj('kolor',klocek(.05,.010,.05),.08,.014,-.11,.3,0,0,0x2f6ab0)},
  kartka2(){daj('kolor',klocek(.34,.46,.012),0,0,0,0,0,0,0xf4ecd8);for(let i=0;i<7;i++)daj('kolor',klocek(.24-(i%3)*.05,.010,.004),-.01,.15-i*.048,.008,0,0,0,0x5a5a6a)},
  swieca(){swiecaG(1)},swieca0(){swiecaG(0)},
@@ -53,7 +54,7 @@ const TRE={
  /* czołówka: listy rozpoznawane po zapachu, chleb zamiast napisu, książka bez liter */
  koperta(){daj('kolor',klocek(.22,.006,.14),0,.004,0,0,0,0,0xf3ead2);daj('kolor',klocek(.03,.008,.035),.08,.005,-.04,0,0,0,0xb5483a);for(const q of [-1,1])daj('kolor',klocek(.115,.0075,.004),q*.052,.004,.0,q*.5,0,0,0xd9cba6)},
  worek(){daj('kolor',klocek(.50,.36,.20,.5),0,.19,0,0,0,0,0x7a4a2c);daj('kolor',klocek(.52,.20,.215,.5),0,.30,.004,0,0,0,0x8f5a36);daj('metal',klocek(.05,.05,.02),0,.215,.115,0,0,0,0xd0a040);daj('kolor',new THREE.TorusGeometry(.22,.014,7,22,Math.PI),0,.36,-.02,0,-.35,0,0x5a3420)},
- chlebsznur(){daj('kolor',walec(.006,.006,.34,5),0,.02,.05,0,0,0,0xcbb083);daj('kolor',kul(.17,1.35,.66,.8),0,-.26,.05,0,0,.1,0xc98a3e);for(let i=-1;i<2;i++)daj('kolor',kul(.05,.25,1.6,.3),i*.10,-.25,.165,0,0,.5,0xf0d09a)},
+ chlebsznur(){daj('kolor',walec(.006,.006,.34,5),0,.02,.05,0,0,0,0xcbb083);chleb('pan',0,-.37,.05,0,1.25,0,0,.1)},
  ksiazkapusta(){for(const q of [-1,1]){daj('kolor',klocek(.24,.018,.32),q*.12,0,0,0,.55,q*.16,0x8a3f34);daj('kolor',klocek(.225,.022,.30),q*.115,.016,0,0,.55,q*.16,0xf8f1de)}},
  litera(){daj('kolor',klocek(.26,.16,.012),0,0,0,0,.2,0,0x8a623c);for(let i=0;i<7;i++)daj('kolor',klocek(.006,.05,.004),.01+i*.016,0,.010,0,.2,0,0xf0d8a8)},
  stolik(){w(macierz(0,0,0),()=>{W.stol(1.9,1,.74);daj('kolor',klocek(2,.02,1.08),0,.78,0,0,0,0,0xf6f0e2);for(const [x,z] of [[-.6,.28],[.6,.28],[0,-.28]]){daj('kolor',toczony([[0,.004],[.08,.004],[.13,.022],[.135,.028],[.08,.014],[0,.012]],24),x,.792,z,0,0,0,0xfbf8f0);daj('metal',klocek(.012,.006,.15),x-.18,.795,z,0,0,0,0xc8ccd0);daj('metal',klocek(.012,.006,.15),x+.18,.795,z,0,0,0,0xc8ccd0)}w(macierz(-.25,.79,-.05),()=>swiecaG(1));daj('kolor',kul(.13,1.2,.62,.8),.28,.86,-.05,.4,0,0,0xc98a3e);daj('kolor',toczony([[0,0],[.07,0],[.09,.09],[.06,.16],[.07,.2]],18),-.02,.79,.12,0,0,0,0x2f6a9a);for(const [x,z,k] of [[-.6,.95,Math.PI],[.6,.95,Math.PI],[0,-.95,0]])w(macierz(x,0,z,k),()=>W.krzeslo())})},

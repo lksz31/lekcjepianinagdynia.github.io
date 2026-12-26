@@ -3,6 +3,7 @@
 import * as X from './silnik.js';
 import * as W from './swiat.js';
 import {kij,obrecz} from './obejscia.js';
+import {chleb} from './pan.js';
 const {THREE,V,rng,w,macierz,daj,grupa,klocek,walec,toczony,przeszkoda,pek,slowo,scena,cele,mix}=X,{sin,cos,PI,abs,min,max,hypot}=Math;
 export const MESA={x:146.1,z:79.3,b:.78};
 /* kto gdzie siedzi: x, z od środka stołu, k – dokąd patrzy, s – wysokość siedzenia, bok – skąd się siada */
@@ -18,7 +19,7 @@ export function stolPodWinorosla(){const y=W.ziemia(MESA.x,MESA.z);MESA.y=y;w(ma
   daj('gladki',walec(.135,.135,.012,24),GARNEK.x,MESA.b+.006,GARNEK.z,0,0,0,0xc9a86a);daj('zelazo',toczony([[0,.012],[.10,.012],[.125,.04],[.128,.14],[.134,.146],[.120,.146],[.116,.05],[0,.03]],28),GARNEK.x,MESA.b,GARNEK.z,0,0,0,0x3a3836);for(const p of [-1,1])daj('zelazo',obrecz(.028,.006,14,PI),GARNEK.x+p*.128,MESA.b+.11,GARNEK.z,PI/2,0,p*PI/2,0x3a3836);daj('kolor',walec(.116,.116,.004,26),GARNEK.x,MESA.b+.112,GARNEK.z,0,0,0,0xc9702c);for(let i=0;i<9;i++)daj('kolor',kul(.012+.006*(i%3),1,.5,1,8),GARNEK.x+sin(i*2.4)*.018*Math.sqrt(i+1)*1.6,MESA.b+.115,cos(i*2.4)*.018*Math.sqrt(i+1)*1.6,0,0,0,[0xe08a2c,0x7a9a3a,0xe8d8a0][i%3]);
   kij(-.07,MESA.b+.10,.02,-.17,MESA.b+.30,.05,.008,0x8a6844);
   w(macierz(-.80,MESA.b,.02,.6),()=>{daj('kolor',toczony([[0,0],[.058,0],[.090,.08],[.056,.18],[.068,.215],[.054,.205],[.044,.17],[0,.16]],22),0,0,0,0,0,0,0xc8703a);daj('kolor',obrecz(.048,.010,16,PI).rotateZ(-PI/2),.074,.12,0,0,0,0,0xc8703a)});
-  w(macierz(.62,MESA.b,0,.5),()=>{daj('drewno',klocek(.30,.018,.20),0,.009,0,0,0,0,0x8a6240);daj('kolor',kul(.10,1.15,.62,.85,18),-.02,.066,0,0,0,0,0xb5793e);for(let i=0;i<3;i++)daj('kolor',kul(.03,2,.18,.35,8),-.07+i*.05,.122-.004*abs(i-1),0,.5,0,0,0xe2b878)});
+  w(macierz(.62,MESA.b,0,.5),()=>{daj('drewno',klocek(.30,.018,.20),0,.009,0,0,0,0,0x8a6240);chleb('hogaza',-.02,.018,0,.4,.80,1)});
   slowo('la olla','garnek',GARNEK.x,MESA.b+.12,0,.17);slowo('el cucharón','chochla',-.16,MESA.b+.26,.045,.08);slowo('la jarra','dzbanek',-.80,MESA.b+.13,.02,.12);slowo('el pan de pueblo','wiejski bochenek',.62,MESA.b+.08,0,.13);slowo('el taburete','stołek, taboret',KRZESLA.trini.x,.45,KRZESLA.trini.z,.24);slowo('la mesa','stół',-.80,MESA.b,.30,.20);slowo('los platos','talerze',STOS.x,MESA.b+.05,STOS.z,.13);
   // cztery żerdzie i krata, po której pnie się winorośl
   /* od strony klepiska zostaje przejście między słupem a kamieniami */const P=[[-1.42,-1.38],[1.75,-1.38],[-1.42,1.38],[1.75,1.38]],T=2.42;for(const [x,z] of P){kij(x,-.15,z,x*.985,T,z*.985,.058,0x86643f,'drewno',.046);przeszkoda(x,z,.10)}for(const z of [-1.36,1.36])kij(-2.0,T,z,2.0,T+.03,z,.040,0x86643f);for(let i=0;i<6;i++){const x=-1.80+i*.71;kij(x,T+.055,-1.72,x+.02,T+.075,1.72,.026,0x96734a)}for(let i=0;i<4;i++)kij(-1.95,T+.10,-1.05+i*.70,1.95,T+.11,-1.02+i*.70,.012,0xa98a5c);
