@@ -8,6 +8,7 @@ import {dodajDrabine} from './drabina.js';
 const {THREE,V,w,tu,macierz,daj,grupa,klocek,decha,walec,toczony,rng,cele,mat,czas}=X,{sin,cos,PI,abs,hypot,max,min,atan2}=Math;
 export const H1=5.6,P2=H1+.16,P3=10.11,WIEZA_M=()=>macierz(-13.5,0,-17.5,.7);
 const A=1.74,r=rng(2217),ZL=0xb98a5c,SO=0xd2b07c,odc=(k,a=.12)=>new THREE.Color(k).multiplyScalar(1-a+r()*a*2),kul=(q,a=1,b=1,c=1,n=14)=>new THREE.SphereGeometry(q,n,max(6,n*.7|0)).scale(a,b,c);
+const gl_=t=>{t=max(0,min(1,t));return t*t*(3-2*t)};
 /* otwory: x0, x1, z0, z1 */
 export const KLAPA1=[.72,1.64,-1.34,-.70],KLAPA2=[-1.77,-1.08,-1.02,.02];
 /* płyta z otworem */
@@ -45,6 +46,17 @@ export function gora(){
   const nag=()=>X.kam.position.y>P3+.4,c=(es,pl,x,y,z,q,dal,o)=>{const p=V(x,y,z).applyMatrix4(tu());cele.push({es,pl,p,q:p.clone(),r:q,dal,gdy:nag,...o})};
   c('el badajo','serce dzwonu',0,11.26,0,.12,5);c('la barandilla','balustrada, barierka',0,P3+.8,1.86,.40,6);c('la trampilla','klapa',-1.42,P3+.05,-.45,.30,5);c('la cuerda','lina',.66,11.2,-1.36,.12,5);c('el arco','łuk',0,12.6,-1.8,.35,6);
 }
+/* ---------- lina na dworze: z krążka pod gzymsem, z drewnianą gałką na końcu; ciągnie się za nią naprawdę ---------- */
+const LX=1.35,LZ=2.2,LG=6.25,LD=.86;let sznur=null;
+const swiat_=(x,y,z)=>V(x,y,z).applyMatrix4(macierz(-13.5,0,-17.5,.7)),_c=swiat_(LX,0,LZ),_m=swiat_(LX,0,LZ+.29);
+/* y: gdzie łapie się linę dolną łapą, skok: jak daleko się ją ściąga, stoi: miejsce dla tego, kto ciągnie */
+export const CUERDA={x:_c.x,z:_c.z,y:.99,skok:.34,stoi:{x:_m.x,z:_m.z,k:.7+PI}};
+export function cuerda(){
+  /* żelazny wspornik z krążkiem i otwór w murze, w którym lina znika */
+  daj('zelazo',klocek(.07,.16,.02),LX,LG+.02,2.01);daj('zelazo',klocek(.022,.03,.20),LX-.035,LG+.07,2.10);daj('zelazo',klocek(.022,.03,.20),LX+.035,LG+.07,2.10);daj('zelazo',walec(.012,.012,.10,10).rotateZ(PI/2),LX,LG+.02,LZ-.045);daj('drewno',walec(.045,.045,.026,20).rotateZ(PI/2),LX,LG+.02,LZ-.045,0,0,0,0x7a5a3c);
+  daj('gladki',walec(.038,.038,.012,18).rotateX(PI/2),LX,LG+.062,2.004,0,0,0,0x1c1814);kij(LX,LG+.062,1.99,LX,LG+.066,LZ-.05,.014,0xd2b684,'lina');kij(LX,LG+.066,LZ-.05,LX,LG+.02,LZ,.014,0xd2b684,'lina');
+  const L=LG-LD,g=grupa(()=>{daj('lina',walec(.015,.015,L,9),0,-L/2+.03,0,0,0,0,0xd2b684)}),k=grupa(()=>{daj('lina',kul(.030,1,1.1,1,12),0,.10,0,0,0,0,0xc8a870);daj('drewno',toczony([[0,-.062],[.022,-.060],[.042,-.040],[.048,-.012],[.040,.018],[.024,.036],[.018,.052],[0,.054]],24),0,0,0,0,0,0,0x8a5a34)});
+  g.position.copy(V(LX,LG,LZ).applyMatrix4(tu()));k.position.copy(V(LX,LD,LZ).applyMatrix4(tu()));X.scena.add(g,k);sznur={g,k,L,y:k.position.y,d:0,t:9,m:0,s:0,sv:0}}
 /* ---------- komora zegara ---------- */
 /* koło zębate w płaszczyźnie xy */
 const kolo=(R,n,g,k,ram=5)=>{daj('metal',obrecz(R*.90,R*.055,max(28,n)).scale(1,1,g/(R*.11)),0,0,0,0,0,0,k);for(let i=0;i<n;i++){const a=i/n*2*PI;daj('metal',klocek(R*2*PI/n*.46,R*.13,g),sin(a)*R*.985,cos(a)*R*.985,0,0,0,-a,k)}for(let i=0;i<ram;i++){const a=i/ram*PI*2;daj('metal',klocek(R*.075,R*.84,g*.55),sin(a)*R*.44,cos(a)*R*.44,0,0,0,-a,k)}daj('metal',walec(R*.16,R*.16,g*1.5,18).rotateX(PI/2),0,0,0,0,0,0,k)};
@@ -86,20 +98,25 @@ export const miejsceLampy=()=>V(.165,.16+H1-.16-3.05-.34+.02,.30).applyMatrix4(W
 export function stworzCampanario(G){
   const {ja,DZ,poznaj}=G,naGorze=()=>ja.y>P3-.5&&hypot(ja.x+13.5,ja.z+17.5)<3;let takt=0,lat=null,h0=null,dzis=-1,bije=null;
   const teraz=()=>G.S().dz*24+G.S().h;
+  /* szarpnięcie za linę: pół sekundy w dół, wtedy serce uderza, i wolniej z powrotem w górę */
+  const ciagnij=(m=.9)=>{if(!sznur)return;sznur.t=0;sznur.m=m;const l=hypot(ja.x+13.5,ja.z+17.5);if(l<14)DZ.skrzyp(.45*(1-l/15))},DOL=.5;
+  const uderz=m=>{if(dzwon)dzwon.v+=dzwon.a||dzwon.v?(dzwon.v<0?-m*.65:m*.65):m;const s=slychac();if(s)DZ.dzwon(s.g,s);G.sploszy?.()};
+  function lina(dt){const q=sznur;if(!q||q.t>8)return;const b=q.t;q.t+=dt;if(b<DOL&&q.t>=DOL)uderz(q.m);const t=q.t;q.d=t<DOL?gl_(t/DOL):t<1.6?1-gl_((t-DOL)/1.1):0;q.k.position.y=q.y-CUERDA.skok*q.d;q.g.scale.y=1+CUERDA.skok*q.d/q.L;
+    /* po puszczeniu lina jeszcze chwilę się kołysze */const o=t>1.6?.05*Math.exp(-(t-1.6)*.9)*sin((t-1.6)*4.2):0;q.g.rotation.x=o;if(t>7.9){q.g.rotation.x=0;q.g.scale.y=1;q.d=0}}
   const bij=(m=1.5)=>{if(dzwon&&abs(dzwon.a)<.4)dzwon.v+=m;DZ.dzwon()},w1=()=>!!G.wewn()?.startsWith('ladron');blisko=()=>w1()||naGorze();
   /* południe (życzenie OP): mechanizm zegara rozkołysuje dzwon i słychać dwanaście uderzeń, co jedno wahnięcie. Im dalej od wieży,
      tym ciszej i ciemniej; w domu tłumią je ściany, a pod ziemią nie słychać nic */
   const UDERZEN=12,CO=2.1;
-  const slychac=()=>{if(ja.jask)return null;const dx=-13.5-ja.x,dz=-17.5-ja.z,l=hypot(dx,dz,12-ja.y),wn=G.wewn(),t=wn&&!w1()?.42:1,bok=(-cos(ja.k)*dx+sin(ja.k)*dz)/max(l,1);return{g:t*min(1,26/(l+14)),lp:min(12000,(wn&&!w1()?.35:1)*(900+260000/(l+18))),pan:.6*bok*min(1,l/20)}};
+  const slychacZ=(x,y,z,sila)=>{if(ja.jask)return null;const dx=x-ja.x,dz=z-ja.z,l=hypot(dx,dz,y-ja.y),wn=G.wewn(),t=wn&&!w1()?.42:1,bok=(-cos(ja.k)*dx+sin(ja.k)*dz)/max(l,1);return{g:t*min(1,sila/(l+14)),lp:min(12000,(wn&&!w1()?.35:1)*(900+260000/(l+18))),pan:.6*bok*min(1,l/20)}},slychac=()=>slychacZ(-13.5,12,-17.5,26);
   function poludnie(dt){const {h,dz}=G.S();if(h0!==null&&h0<12&&h>=12&&h-h0<1&&dzis!==dz){dzis=dz;bije={n:0,t:0};G.sploszy?.()}h0=h;if(!bije)return;
     if((bije.t-=dt)<=0){bije.t+=CO;if(bije.n>=UDERZEN){bije=null;if(!G.P.poludnie&&slychac()?.g>.12&&G.wolno()){G.P.poludnie=1;G.zapisz();G.doSiebie('Doce campanadas. Son las doce.')}return}bije.n++;if(dzwon)dzwon.v+=dzwon.a||dzwon.v?(dzwon.v<0?-.55:.55):.8;const s=slychac();if(s)DZ.dzwon(s.g,s)}}
-  return{naGorze,wSrodku:wn=>!!wn&&wn.startsWith('ladron'),wysoko:()=>ja.y>P2-.5&&hypot(ja.x+13.5,ja.z+17.5)<3,bij,
+  return{naGorze,slychac,slychacZ,ciagnij,glebia:()=>sznur?.d||0,wSrodku:wn=>!!wn&&wn.startsWith('ladron'),wysoko:()=>ja.y>P2-.5&&hypot(ja.x+13.5,ja.z+17.5)<3,bij,
     /* lampa: kto ją zapali albo zgasi ręką, decyduje na trzy godziny gry; poza tym pali się, gdy Zorro nie śpi */
     lampa(d){const b=d?1:0,q=G.S().quin;G.D().czuwa=b;if(q&&(q.b!==b||teraz()>q.do)){if(!G.gosc())delete G.S().quin;return d}return q?q.v:d},
     regula(d){G.S().quin={v:d.v?1:0,b:G.D().czuwa?1:0,do:teraz()+3};return true},
     oferty(daje,patrzy,of,wn){if(!wn?.startsWith('ladron'))return;if(wn==='ladron'){const p=miejsceLampy(),D=G.D();daje(patrzy(p.x,p.y,p.z,2.9,.42),()=>of('el quinqué','lampa naftowa',D.sw?'Apaga la mecha':'Enciende la mecha',()=>{poznaj('el quinqué','lampa naftowa',null,true);G.zrob('quinque',{v:D.sw?0:1})}))}},
     ofertyGora(daje,patrzy,of){const p=V(0,11.7,0).applyMatrix4(WIEZA_M());daje(patrzy(p.x,p.y,p.z,2.4,.6,[.6,.6,.6]),()=>of('la campana','dzwon','Toca',()=>{poznaj('la campana','dzwon',null,true);bij(.55)}))},
     bije:()=>bije&&{...bije,s:slychac(),a:dzwon?.a},
-    tyk(dt,wn){poludnie(dt);if(dzwon&&(dzwon.a||dzwon.v)){dzwon.v+=(-9.2*sin(dzwon.a)-dzwon.v*.34)*dt;dzwon.a+=dzwon.v*dt;if(abs(dzwon.a)<.002&&abs(dzwon.v)<.004)dzwon.a=dzwon.v=0;dzwon.b.rotation.set(0,.7,0);dzwon.b.rotateX(dzwon.a)}
+    tyk(dt,wn){poludnie(dt);lina(dt);if(dzwon&&(dzwon.a||dzwon.v)){dzwon.v+=(-9.2*sin(dzwon.a)-dzwon.v*.34)*dt;dzwon.a+=dzwon.v*dt;if(abs(dzwon.a)<.002&&abs(dzwon.v)<.004)dzwon.a=dzwon.v=0;dzwon.b.rotation.set(0,.7,0);dzwon.b.rotateX(dzwon.a)}
       if(!ZG||!wn?.startsWith('ladron')&&ja.y<4)return;const t=czas.value,f=sin(t*PI),sk=Math.floor(t)+min(1,(t%1)*7);ZG.a.rotation.z=-sk*.0143;ZG.b.rotation.z=sk*.0143*44/26;ZG.c.rotation.z=-sk*2*PI/20;ZG.w.rotation.z=f*.075;mat.tarcza.emissiveIntensity=.10+.75*(1-G.noc());
       if(wn==='ladron2'&&Math.floor(t)!==takt){takt=Math.floor(t);DZ.tyk?.(takt%2)}}}}
