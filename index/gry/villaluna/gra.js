@@ -154,7 +154,7 @@ function przeklad(pl){slowoT='#';slowoP={x:innerWidth/2,y:innerHeight*.55};const
 const OES={'Dalej':'Sigue, por favor.','Dobrze':'Muy bien.','Zapisuję to w notesie':'Lo apunto.','Jeszcze się naradzimy':'Vamos a pensarlo.','Może później':'Quizás más tarde.','Znam to słowo!':'¡Sé la palabra!','Pójdę popatrzeć':'Voy a mirar.','Opowiem to drugiej osobie':'Voy a contarlo.','Odejdź od szyldu':'Me voy.','Zostaw literę':'La dejo aquí.','Zetrzyj ją rękawem':'La borro.'};
 let odbitka=null;const otwarte=()=>kreator.jest()||odbitka?.jest()||!$('kolo').hidden||!$('arkusz').hidden||!$('notes').hidden||!$('polaroid').hidden||!$('mowa').hidden||!$('litery').hidden||!$('ksiega').hidden||!$('talia').hidden;
 function zamknij(){if(odbitka?.jest())schowajZdj();Lektor.stop();schowajSlowo();ksiega.zamknij();talia.zamknij();litery.odloz();przestan();for(const i of ['kolo','arkusz','notes','polaroid','mowa'])$(i).hidden=true}
-function arkusz(e){schowajSlowo();klaw.clear();$('mowa').hidden=true;$('arkusz').replaceChildren(e);$('arkusz').hidden=false;const f=e.querySelector('input,.wazny,button');if(f&&!dotyk)f.focus({preventScroll:true});if(!e.querySelector('input'))sluchaj((t,k)=>wybrane(t,k,e),false,doWyboru(e))}
+function arkusz(e){if(odbitka?.jest())schowajZdj();schowajSlowo();klaw.clear();$('mowa').hidden=true;$('arkusz').replaceChildren(e);$('arkusz').hidden=false;const f=e.querySelector('input,.wazny,button');if(f&&!dotyk)f.focus({preventScroll:true});if(!e.querySelector('input'))sluchaj((t,k)=>wybrane(t,k,e),false,doWyboru(e))}
 const gzik=(t,f,k='',es=t)=>{const b=el('button','gzik '+k,t);b.dataset.es=es;b.type='button';b.onclick=f;return b};
 /* powiedz albo napisz słowo */
 const Mowa=window.stworzMowe({$,el,losuj,tasuj,stan:()=>null,ja:()=>0});
@@ -274,7 +274,7 @@ async function swobodnie(id,t,x={}){przestan();t=t.trim();if(!t)return;t=t[0].to
   const krotko1=corro.poziom(id)<-1?o.es.match(/^[^.!?…]+[.!?…]+/)?.[0]||o.es:o.es;lubGo(id,o.lub);zapisz();powiedz1(poprawka(id,r)+krotko1,{wolno:o.wolno})}
 /* kartka rozmowy na dole ekranu: kto mówi, co mówi i co można odpowiedzieć; po znaku nowego wiersza idzie dopisek */
 let kwestia=null;
-function panel(kto,es,pl,dzieci,o={},r=dzieci.at(-1)){
+function panel(kto,es,pl,dzieci,o={},r=dzieci.at(-1)){if(odbitka?.jest())schowajZdj();/* gdy ktoś zagada, zdjęcie idzie do notesu */
   const l=LUDZIE[kto],h=el('h2','maly',l?(l.rol?`${l.i}, ${l.rol}`:l.i):'');h.id='mKto';$('napis').hidden=true;schowajSlowo();for(const x of $('karteczki').querySelectorAll('[data-cel]'))x.remove();const k=el('div','kwestia'),[g,...dop]=es.split('\n'),e=esT(g),p=el('p','pl',pl);p.lang='pl';p.hidden=true;klaw.clear();if(o.przed)k.append(o.przed);if(l)k.append(h);k.append(e,...dop.map(t=>el('p','',t)),p);
   /* ratunek bez przycisków (życzenie OP): «más despacio» powtarza wolniej, «¿qué significa?» pokazuje tłumaczenie całego zdania (prosby.js);
      tłumaczenie pokazuje też dłuższe przytrzymanie zdania albo prawy przycisk */
