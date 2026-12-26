@@ -632,3 +632,21 @@ N631|pedro|Algún día, temprano. Así se me va el serrín.|bano-dane.js
 N632|ladron|¿Yo? No. ¿Quién te lo ha dicho?|bano-dane.js
 N633|mar|En el lago, no sé. Yo tengo el mar entero.|bano-dane.js
 N634|każda postać poza: mar, maria, ines, carmen, pedro, ladron, duende|María e Inés, algunas mañanas. Vuelven con el pelo mojado.|bano-dane.js
+N635|luis|Yo, por ahora. Inés no se rinde nunca.|letras-dane.js
+N636|luis|No soy yo. Me faltan vocales y me sobra orgullo.|letras-dane.js
+N637|luis|Vamos iguales. Es lo más incómodo.|letras-dane.js
+N638|ines|Yo. Y hoy no he abierto ningún diccionario.|letras-dane.js
+N639|ines|Luis. Es maestro: juega con ventaja.|letras-dane.js
+N640|ines|Nadie. Vamos iguales, y eso me pone nerviosa.|letras-dane.js
+N641|luz|Yo. Las palabras cortas también ganan.|letras-dane.js
+N642|luz|Luis. Tiene más palabras que yo velas.|letras-dane.js
+N643|luz|Vamos iguales. La tarde es larga.|letras-dane.js
+N644|maria|¡Yo! Mira qué cara pone Paco.|letras-dane.js
+N645|maria|Paco. Pero solo sabe palabras de comer.|letras-dane.js
+N646|maria|Vamos iguales. Ahora viene lo bueno.|letras-dane.js
+N647|paco|Yo. Amasar palabras es como amasar pan.|letras-dane.js
+N648|paco|María. Yo pongo «pan» y ella pone el resto.|letras-dane.js
+N649|paco|Vamos iguales. Como dos barras del mismo horno.|letras-dane.js
+N650|luis|Yo, por ahora. Pero Luz juega sin prisa.|letras.js
+N651|pedro|En la plaza, algunas tardes. Luis no perdona una partida.|letras-dane.js
+N652|kram|Inés y Luis. Se sientan en la plaza cuando acaba el reparto.|letras-dane.js

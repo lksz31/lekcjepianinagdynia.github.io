@@ -2,6 +2,8 @@
    Wiersz: zdanie | temat w dymku | znaczenie | inne słowa, po których widać, że mowa o tym samym.
    Bez tematu: zdanie od czapy. Mieszkaniec je zrozumie, jeśli ktoś naprawdę tak powie, ale nic do niego nie zachęca. */
 const T=`
+¿Quién va ganando?|la partida|partia (gry)|ganar letras puntos juego jugar
+¿Quién juega a las letras en la plaza?|las letras|litery|jugar partida plaza tablero
 ¿Está fría el agua?|el agua|woda|fria lago nadar baño
 ¿Te bañas en el lago?|el lago|jezioro|bañar nadar mañana agua
 ¿Quién se baña en el lago?|el lago|jezioro|bañar nadar quien mañana

@@ -258,7 +258,7 @@ este|wschód (kierunek)|staroang. east przez francuski
 oeste|zachód (kierunek)|ang. west
 `;
 /* przymiotniki i zaimki: końcówki -o, -a, -os, -as albo -e, -es */
-export const PRZYM=`
+export const PRZYM=`incómodo|niewygodny|łac. incommodus, „nieporęczny”; por. „komoda”
 buenísimo|świetny, przepyszny|bueno z końcówką -ísimo „bardzo, bardzo”
 liso|gładki|pochodzenie niepewne
 callejero|bezpański, uliczny|od calle, łac. callis „ścieżka”
@@ -500,7 +500,12 @@ gratis|za darmo|łac. gratis
 temporal|chwilowy|łac. temporalis
 `;
 /* rzeczowniki z rodzajnikiem */
-export const RZECZOWN=`la correa|rzemień, pasek|łac. corrigia „rzemień”
+export const RZECZOWN=`la vocal|samogłoska|łac. vocalis, „dźwięczna”, od vox „głos”; por. „wokal”
+la eñe|litera „ñ”|od nazwy litery n; falka nad nią to dawne drugie n
+la revancha|rewanż|franc. revanche; por. „rewanż”
+el orgullo|duma|frankijskie urgōli, „wyniosłość”
+la ventaja|przewaga|franc. avantage; por. ang. advantage
+la correa|rzemień, pasek|łac. corrigia „rzemień”
 la hebilla|klamra, sprzączka|łac. fibella, zdrobnienie od fibula „zapinka”
 la sima|czeluść, bardzo głęboka dziura w ziemi|pochodzenie niepewne, słowo używane od średniowiecza
 la espuerta|duży kosz z dwoma uchami, pleciony z trawy espartu|łac. sporta „kosz”

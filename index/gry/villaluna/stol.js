@@ -11,7 +11,7 @@ export const STRONY=[0,PI,PI/2,-PI/2];
 
 /* ---------- wspólne kształty ---------- */
 let wsp=null;
-function wspolne(){
+export function wspolne(){
   if(wsp)return wsp;const C=192,c=document.createElement('canvas');c.width=C*7;c.height=C*5;const g=c.getContext('2d'),t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;
   const rys=()=>{g.fillStyle='#f3e2bb';g.fillRect(0,0,c.width,c.height);g.fillStyle='#c79c60';g.fillRect(0,C*4,C*2,C);g.fillStyle='#2b2620';for(let i=0;i<27;i++){const x=i%7*C,y=(i/7|0)*C,l=AB[i];g.textAlign='center';g.textBaseline='alphabetic';g.font=`800 ${C*.70}px ${DRUK}`;g.fillText(l.toUpperCase(),x+C*.46,y+C*.72);g.font=`800 ${C*.24}px ${DRUK}`;g.textAlign='right';g.fillText(PKT[l],x+C*.93,y+C*.90)}t.needsUpdate=true};rys();document.fonts?.load(`800 40px "Alegreya Sans"`).then(rys,()=>{});
   // płytka: zaokrąglony klocek, na wierzchu litera
