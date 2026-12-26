@@ -18,6 +18,7 @@ try{rend=new THREE.WebGLRenderer({canvas:plotno,antialias:true,powerPreference:'
 {const C=THREE.ShaderChunk,k='lights_fragment_begin',a=C[k];C[k]=a.replace('RE_Direct( directLight','if ( directLight.visible ) RE_Direct( directLight').replace(/directLight\.color \*= \( directLight\.visible && receiveShadow \) \? (getShadow\( directionalShadowMap[^;]*?) : 1\.0;/,'if ( directLight.visible && receiveShadow && dot( geometryNormal, directLight.direction ) > 0. ) directLight.color *= $1;');if(C[k].length<a.length+60)console.warn('silnik: światła w three.js się zmieniły')}
 /* Najpierw to, co blisko: rzeczy za nim karta odrzuca, zanim zacznie je cieniować. W jednym pasie odległości razem idą te same materiały */
 {const pas=z=>z<14?0:z<38?1:z<95?2:3;rend.setOpaqueSort((a,b)=>a.groupOrder-b.groupOrder||a.renderOrder-b.renderOrder||pas(a.z)-pas(b.z)||a.material.id-b.material.id||a.z-b.z||a.id-b.id)}
+/* pytanie karty o błędy programu zatrzymuje obraz, aż program powstanie; w testach zostaje */rend.debug.checkShaderErrors=!!window.RECZNIE;
 rend.shadowMap.enabled=true;rend.shadowMap.type=THREE.PCFSoftShadowMap;rend.toneMapping=THREE.NoToneMapping;
 const scena=new THREE.Scene(),kam=new THREE.PerspectiveCamera(62,1,.08,6000),czas={value:0},slonceU={value:V(0,1,0)},slonceK={value:new THREE.Color()},wiatrU={value:spokojnie?0:1},srodekU={value:new THREE.Vector2()};
 
