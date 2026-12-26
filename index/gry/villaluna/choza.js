@@ -2,7 +2,7 @@
    Marina czuwa nocą w latarni, więc u siebie śpi po południu (RYTM w goscina.js). Meble i drzwi działają tak samo jak w innych domach (izby.js). */
 import * as X from './silnik.js';
 import * as W from './swiat.js';
-import {izba,U,PRACA,NARZ} from './izby.js';
+import {izba,U,PRACA,NARZ,swieca} from './izby.js';
 import {kij,obrecz,siatkaM} from './obejscia.js';
 const {THREE,V,w,tu,macierz,daj,klocek,decha,walec,toczony,rng,okno,polac,cienPod,domy,przeszkoda,MORZE}=X,{sin,cos,PI,abs,min,max,tan,round,sign}=Math;
 const {mu,bl,na,odc,krz,stolik,worek,kubek,kuchnia,dywan,kul,D_}=NARZ,S=(...a)=>NARZ.S(...a),r=rng(6205);
@@ -53,7 +53,7 @@ U.mar=D=>{const {A,B,h1}=D;siatkaM();
   na(-.72,0,-B+.33,0,()=>{W.MEBLE.baul[4]();S('el baúl','kufer',0,.35,0,.40);bl(-.42,0,.42,0,.25);na(-.10,.685,.0,.3,()=>{for(let i=0;i<5;i++)daj('lina',obrecz(.125-i*.004,.017,26).rotateX(PI/2),(i%2)*.006,.012+i*.026,0,i,0,0,0xc9ab78);S('la cuerda','lina, sznur',0,.08,0,.15)})});
   // stół pod oknem: mapa, na której zostały same głębokości, i kubek
   na(1.30,0,B-.36,PI,()=>{stolik(1.05,.58,.74,D_.zl);daj('kolor',klocek(.62,.004,.42),.10,.765,.02,.06,0,0,0xe9e2c8);for(let i=0;i<4;i++){let p=null;for(let j=0;j<9;j++){const q=[-.18+j*.07,.769,-.12+i*.075+.03*sin(j*.9+i)];if(p)kij(...p,...q,.0016,0x6a93ac,'kolor');p=q}}kij(.12,.775,.12,.17,.782,.02,.0035,D_.oc,'metal');kij(.12,.775,.12,.10,.782,.02,.0035,D_.oc,'metal');kubek(-.36,.765,.10,0x2f6a9a);
-    na(.44,.765,-.12,0,()=>{daj('metal',walec(.045,.045,.024,22),0,.012,0,0,0,0,D_.oc);daj('kolor',walec(.038,.038,.026,22),0,.013,0,0,0,0,0xf6f0e2);kij(-.022,.028,-.012,.022,.028,.012,.003,0xb5281a,'kolor')});S('la carta marina','mapa morska',.05,.78,.05,.24);S('el compás','cyrkiel',.13,.79,.07,.07);S('la brújula','kompas',.44,.79,-.12,.07);S('la taza','filiżanka, kubek',-.36,.80,.10,.07);S('la mesa','stół',-.2,.72,.26,.2)});krz(1.30,.72,0,0xa9cbd6);D.stol={x:1.30,z:.72,k:0,s:.20};
+    na(.44,.765,-.12,0,()=>{daj('metal',walec(.045,.045,.024,22),0,.012,0,0,0,0,D_.oc);daj('kolor',walec(.038,.038,.026,22),0,.013,0,0,0,0,0xf6f0e2);kij(-.022,.028,-.012,.022,.028,.012,.003,0xb5281a,'kolor')});swieca(-.42,.765,-.13,.15,0xf6ecd2,'mar');S('la vela','świeca',-.42,.86,-.13,.09);S('la carta marina','mapa morska',.05,.78,.05,.24);S('el compás','cyrkiel',.13,.79,.07,.07);S('la brújula','kompas',.44,.79,-.12,.07);S('la taza','filiżanka, kubek',-.36,.80,.10,.07);S('la mesa','stół',-.2,.72,.26,.2)});krz(1.30,.72,0,0xa9cbd6);D.stol={x:1.30,z:.72,k:0,s:.20};
   // między drzwiami a oknem: dwa płaszcze od deszczu, mały i duży
   na(0,0,B,PI,()=>{plaszcz(-.24,0xe8b828,.88);plaszcz(.36,0xc9a43a,1.12,1);daj('drewno',decha(1.15,.09,.025),.06,1.98,.012,0,0,0,D_.zl);S('el impermeable','płaszcz przeciwdeszczowy',.36,1.45,.16,.36);
     for(const [q,s,k] of [[-.24,.86,0x2f5a4a],[.36,1.16,0x3a3a34]])for(const e of [-1,1])na(q+e*.085,0,.18,e*.1,()=>{daj('gladki',walec(.060,.055,.34,14),0,.19,-.03,0,0,0,k);daj('gladki',kul(.062,1,.72,1.75),0,.044,.05,0,0,0,k);daj('gladki',walec(.062,.062,.02,14),0,.35,-.03,0,0,0,new THREE.Color(k).multiplyScalar(1.6))},s);S('las botas de agua','kalosze',.0,.2,.2,.22);bl(-.30,.16,.42,.16,.14)});

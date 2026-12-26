@@ -2,6 +2,9 @@
    Wiersz: zdanie | temat w dymku | znaczenie | inne słowa, po których widać, że mowa o tym samym.
    Bez tematu: zdanie od czapy. Mieszkaniec je zrozumie, jeśli ktoś naprawdę tak powie, ale nic do niego nie zachęca. */
 const T=`
+¿Me vendes una vela?|la vela|świeca|vender comprar vela velas cuánto cuesta moneda
+¿Cómo haces las velas?|la cera|wosk|hacer velas mojar hilo mecha palo cómo
+¿Quién te compra velas?|vender|sprzedać|comprar compra velas quién vende cliente vecinos
 ¿Te falta algo?|la despensa|spiżarnia; zapasy|faltar necesitar quedar comida despensa
 Yo tengo. Toma, para ti.|un regalo|prezent|dar regalar regalo gratis toma traer
 Yo tengo. ¿Cuánto me das?|vender|sprzedać|vendo precio monedas cuánto pagar comprar
