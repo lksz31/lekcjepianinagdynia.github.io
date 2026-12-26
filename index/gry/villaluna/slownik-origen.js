@@ -498,7 +498,10 @@ gratis|za darmo|łac. gratis
 temporal|chwilowy|łac. temporalis
 `;
 /* rzeczowniki z rodzajnikiem */
-export const RZECZOWN=`
+export const RZECZOWN=`la gatera|gatera, otwór dla kota; w jaskini: bardzo ciasne przejście|od gato „kot”
+el hito|kopczyk z kamieni pokazujący drogę, słupek graniczny|łac. fictus „wbity”
+la cornisa|półka skalna, gzyms|wł. cornice
+
 la colada|pranie (rzeczy do prania)|od colar „cedzić”: dawniej pranie polewano gorącą wodą cedzoną przez popiół
 el vestido|sukienka, ubranie|łac. vestītus, od vestīre „ubierać”
 la funda|poszewka, pokrowiec|łac. późna funda „torba, sakiewka”

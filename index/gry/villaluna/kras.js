@@ -26,7 +26,7 @@ export function rzezbaKrasu(x,z,h,dno,lus,srodek,dach=0){
   {const q=Math.abs(z-61.6),f=kG(12.5,7.5,q)*kG(74,80,x);if(h<1.3)h=kM(h,1.3+kFala(x,z)*.12,f*kG(83.4,82.2,x));else if(h>2.6)h=kM(h,2.6+(h-2.6)*.35,f)}
   // urwisko pod wodospadem, jeziorko u jego stóp i odpływ do rzeki
   const n=kFala(x,z),r=z-zWodosp+.8+n*1.1;if(x>80.5&&Math.abs(r)<14){const xf=82.5+.085*r*r+(Math.abs(r)>2?n*.9:0);h=Math.min(h,kM(h,dno+.35+n*.4,kG(xf,xf+2+Math.abs(r)*.12,x)));
-    const [px,pr]=KRAS.lej,p=Math.hypot(x-px,(z-zWodosp)*.92)-pr+n*.5;if(p<1.4&&x>83.4)h=Math.min(h,kM(lus-3.3,lus+.7,kG(-3.1,1.2,p)));
+    const [px,pr]=KRAS.lej,p=Math.hypot(x-px,(z-zWodosp)*.92)-pr+n*.5;if(p<4)h=Math.min(h,kM(h,kM(lus-3.3,lus+.7,kG(-3.1,1.2,p)),kG(4,1.4,p)*kG(82.9,84.4,x)));
     if(x>87&&x<srodek)h=Math.min(h,kM(lus-.8,h,kG(1.1,2.9+.9*kG(101,106,x),Math.abs(z-odplyw(x))+n*.22)))}
   // półka wykuta w skale
   const [d,y]=polkaD(x,z);if(d<2){const t=kM(y+n*.03,h,kG(.85,1.85,d));h=t<h?t:kM(h,t,Math.max(kG(1.5,1.1,d),kG(3.5,1.2,y-h)))}

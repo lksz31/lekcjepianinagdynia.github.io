@@ -27,7 +27,7 @@ export function szczeliny(r){
     przeszkody.push({x,z,r:g+.10,y});DZIURY_J.push({x:x+DX,y:y+.05,z:z+DZ,T:[1.5,2.3,1.1][nr],woda:nr!==2,r:g+.25});
     cele.push({es:'el agujero',pl:'dziura, otwór',p:V(x,y,z),r:g+.12,q:V(x,y+.2,z),dal:13})});
   // skąd bierze się woda przy trzeciej: sączy się z pęknięcia przy podłodze
-  {const [x,z]=GATERY[2][3][0];wnetrze(x,-6.72,z+.02,.22,.20,.30);for(const [a,b,s] of [[-.42,.12,.34],[.40,.06,.38],[.02,.36,.36]])glaz(r,x+a,-6.72+b,z-.16,s,0x9c8a72,.7,1.3,'mokra')}
+  {const [x,z]=GATERY[2][3][0];wnetrze(x,-6.76,z-.02,.24,.13,.14);for(const [a,b,s] of [[-.42,.12,.34],[.40,.06,.38],[.02,.36,.36]])glaz(r,x+a,-6.72+b,z-.16,s,0x9c8a72,.7,1.3,'mokra')}
   // koniec korytarza: strumyk wchodzi pod ścianę
   {const x=81.15,z=strumyk(81),y=lustroS(81.4);wnetrze(x+.18,y+.16,z,.42,.34,1.02);
     for(const [a,b,c,s] of [[.52,.80,-.05,.95],[.46,.70,-.95,.80],[.48,.72,.90,.82],[.30,.10,-1.52,.66],[.28,.04,1.46,.62],[-.02,-.16,-1.72,.30],[-.10,-.18,1.58,.26]])glaz(r,x+a,y+b,z+c,s,0x9c8a72,.62,1.3,'mokra');

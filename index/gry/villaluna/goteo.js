@@ -19,6 +19,7 @@ float wM=smoothstep(.40,.66,nM(vec2(uM*1.7,vSw.y*.30))*.62+nM(vec2(uM*5.3+3.,vSw
 diffuseColor.rgb*=mix(1.02,.58,wM);float roughnessFactor=mix(.80,.17,wM);`)
    .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
 {float a=nM(vec2(uM*9.,vSw.y*1.6+uC*.33)),b=nM(vec2(uM*9.+.35,vSw.y*1.6+uC*.33)),c=nM(vec2(uM*9.,vSw.y*1.6+.35+uC*.33));normal=normalize(mix(normal,normalize(vNormal)*(gl_FrontFacing?1.:-1.),wM*.72)+(vec3(a-b,a-c,0.))*.55*wM);}`);bezNieba(s,.10)});
+  /* podziemne jezioro też nie odbija łąki ani nieba, tylko ciemne sklepienie */{const p=mat.podziemne,b=p.onBeforeCompile;p.onBeforeCompile=s=>{b(s);bezNieba(s,.10)};p.customProgramCacheKey=()=>'podziemne'}
   mat.szybaKaluzy=wstrzyk(new THREE.MeshStandardMaterial({color:0x1d160f,roughness:.05}),s=>bezNieba(s,.10))}
 const CZEKA=2.6,G=9.8;let kr=null,br=null,kg=null,L=[],ostatnie=0;
 /* wspólny początek: gdzie jest kropla i ile czasu minęło, odkąd upadła */
