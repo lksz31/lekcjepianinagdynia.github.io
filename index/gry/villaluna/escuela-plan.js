@@ -9,7 +9,7 @@ export const dlugosc=es=>max(2.1,1+es.length*.072);
 export const kawalki=s=>{const o=[];let k='b',t='';for(const c of s){if(c==='*'||c==='_'){if(t)o.push([k,t]);t='';k=k==='b'?(c==='*'?'c':'z'):'b'}else t+=c}if(t)o.push([k,t]);return o};
 export const gole=s=>s.replace(/[*_]/g,'');
 /* godziny: w dni nieparzyste jedna lekcja (potem przypływa barka), w parzyste dwie z przerwą */
-export const H1=9.3,H2=10.95,OSYP=2.8,DO_DOMU=12.4;
+export const H1=9.25,H2=11.05,OSYP=2.8,DO_DOMU=12.4;
 const BLOKI=DNI.flatMap((d,i)=>[[d[0],d[1]],[d[2],d[3]]]);
 /* które dwa ćwiczenia: lekcje idą po kolei, więc nic się nie powtarza, dopóki nie przejdzie się wszystkich */
 const ktore=(dz,b)=>{const n=max(0,dz-1);return((n>>1)*3+(n%2?1+b:0))%BLOKI.length};

@@ -2496,4 +2496,34 @@ chirriar|skrzypieć|naśladuje dźwięk
 conformar|zadowalać; conformarse: zadowolić się|łac. conformare „nadać kształt”
 asomar|wystawać; asomarse: wyjrzeć, zajrzeć|od somo „szczyt”, łac. summus
 alcanzar|dogonić, dosięgnąć|z łac. calx: pięta; deptać komuś po piętach
+el acento|akcent; kreska nad samogłoską|łac. accentus „zaśpiew”
+el bar|bar|ang. bar „lada, drążek”
+el barcito|barek, mały bar|od bar
+el barquito|stateczek|od barco
+la casita|domek|od casa
+el caramelo|cukierek|port. caramelo „karmel, sopel”
+el castillo|zamek|łac. castellum „warownia”
+la consonante|spółgłoska|łac. consonans „współbrzmiąca”
+contagiar|zarażać|łac. contagium „dotknięcie”
+convertir|zamieniać; convertirse: zamieniać się|łac. convertere „obracać”
+especial|szczególny, specjalny|łac. specialis
+la esponja|gąbka|łac. spongia, z greki
+el foso|fosa, rów|wł. fosso, z łac. fossa
+la gramática|gramatyka|gr. grammatiké „sztuka liter”
+el hipo|czkawka|naśladuje dźwięk
+el jardincito|ogródek|od jardín
+el pececito|rybka|od pez
+el plan|plan|od plano: rysunek rozłożony na płasko
+poquitito|odrobineczkę|poco zdrobnione dwa razy
+el puertecito|mały port, przystań|od puerto
+el ratoncito|myszka|od ratón
+rebelde|niesforny, buntowniczy|łac. rebellis
+el recreo|przerwa w szkole|od recrear „odświeżać siły”
+la reina|królowa|łac. regina
+siquiera|przynajmniej; ni siquiera: nawet nie|si „jeśli” + quiera „chce”
+la tacita|filiżaneczka|od taza
+el álbum|album|łac. album „biała tablica”
+la ele|litera l|
+quiénes|kto (o kilku osobach)|
+chis|ćśś|naśladuje uciszanie
 `;

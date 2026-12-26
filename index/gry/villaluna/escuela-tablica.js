@@ -3,10 +3,10 @@
    tylko wtedy, gdy coś na nim powstaje albo się osypuje. */
 import {kawalki,gole,OSOBY,poPolsku} from './escuela-plan.js';
 export const PW=1040,PH=736,SZ=1.50,WY=SZ*PH/PW;
-const REKA='Caveat,"Segoe Print","Bradley Hand",cursive',KOL={b:'#f2eee2',c:'#f0997c',z:'#a6d096'},BLADY='rgba(242,238,226,.66)',{min,max,sin,cos,PI,floor}=Math;
+const REKA='Caveat,"Segoe Print","Bradley Hand",cursive',KOL={b:'#fbf8ee',c:'#ffa585',z:'#b2e29f'},BLADY='rgba(242,238,226,.84)',{min,max,sin,cos,PI,floor}=Math;
 const plotno=(a,b)=>{const c=document.createElement('canvas');c.width=a;c.height=b;return c},los=(a,b=0)=>{const x=sin(a*127.1+b*311.7)*43758.5453;return x-floor(x)};
 /* łupek: ciemna zieleń, ślady po gąbce, resztki kredowego pyłu na dole */
-function lupek(nr){const c=plotno(PW,PH),q=c.getContext('2d');q.fillStyle='#29483d';q.fillRect(0,0,PW,PH);
+function lupek(nr){const c=plotno(PW,PH),q=c.getContext('2d');q.fillStyle='#31503c';q.fillRect(0,0,PW,PH);
   for(let i=0;i<46;i++){const x=los(i,nr)*PW,y=los(i,nr+9)*PH,a=160+los(i,nr+3)*420,b=26+los(i,nr+5)*60;q.save();q.translate(x,y);q.rotate((los(i,nr+7)-.5)*.9);const g=q.createLinearGradient(-a/2,0,a/2,0),v=.018+los(i,nr+1)*.030;g.addColorStop(0,'rgba(226,232,220,0)');g.addColorStop(.5,`rgba(226,232,220,${v})`);g.addColorStop(1,'rgba(226,232,220,0)');q.fillStyle=g;q.fillRect(-a/2,-b/2,a,b);q.restore()}
   const g=q.createLinearGradient(0,PH-70,0,PH);g.addColorStop(0,'rgba(232,232,222,0)');g.addColorStop(1,'rgba(232,232,222,.13)');q.fillStyle=g;q.fillRect(0,PH-70,PW,70);
   for(let i=0;i<900;i++){q.fillStyle=los(i,nr+21)<.5?'rgba(16,30,25,.20)':'rgba(230,234,222,.07)';q.fillRect(los(i,nr+22)*PW,los(i,nr+23)*PH,1.6,1.6)}return c}
@@ -21,8 +21,8 @@ const SLOWA=/[\p{L}\d]+/gu;
 function uklad(it){const u={},A=it.a,B=it.b,cz=B.cz;
   u.T=[napis([['b',A.v]],PW/2,70,96,PW-160,{es:A.v,pl:poPolsku.tytul(A.v),razem:1})];u.T.push({kreska:[u.T[0].x-14,122,u.T[0].x+u.T[0].w+14,118],k:'c'});
   const kol=[268,776],wie=[236,412,588];
-  if(A.r){u.p=OSOBY.map((o,i)=>napis([['p',o]],kol[i/3|0],wie[i%3]-58,50,440,{es:o,pl:poPolsku.osoba(i),razem:1}));u.p.push({kreska:[522,168,519,664],k:'p'});A.r.forEach((s,i)=>{u['a'+i]=[napis(s,kol[i/3|0],wie[i%3]+18,116,474,{es:gole(s),pl:poPolsku.forma(cz,A.v,i),razem:1})]})}
-  else if(A.c){u.p=[];/* dwa przysłówki na zmianę: jeden po lewej, drugi po prawej */const na2=A.c.length===6;A.c.forEach(([k,s],i)=>{const x=kol[na2?i%2:i/3|0],y=wie[na2?i>>1:i%3];u['a'+i]=[napis([['p',k]],x,y-58,50,440,{es:k,pl:poPolsku.kiedy(k),razem:1}),napis(s,x,y+18,112,474,{es:gole(s),pl:poPolsku.para(k,s),razem:1})]})}
+  if(A.r){u.p=OSOBY.map((o,i)=>napis([['p',o]],kol[i/3|0],wie[i%3]-60,58,440,{es:o,pl:poPolsku.osoba(i),razem:1}));u.p.push({kreska:[522,168,519,664],k:'p'});A.r.forEach((s,i)=>{u['a'+i]=[napis(s,kol[i/3|0],wie[i%3]+18,116,474,{es:gole(s),pl:poPolsku.forma(cz,A.v,i),razem:1})]})}
+  else if(A.c){u.p=[];/* dwa przysłówki na zmianę: jeden po lewej, drugi po prawej */const na2=A.c.length===6;A.c.forEach(([k,s],i)=>{const x=kol[na2?i%2:i/3|0],y=wie[na2?i>>1:i%3];u['a'+i]=[napis([['p',k]],x,y-60,58,440,{es:k,pl:poPolsku.kiedy(k),razem:1}),napis(s,x,y+18,112,474,{es:gole(s),pl:poPolsku.para(k,s),razem:1})]})}
   else A.n.forEach(([a,b],i)=>{const y=232+i*176,k=x=>x;u['a'+i]=[napis(a,250,y,100,430),{kreska:[k(490),y+6,k(556),y+6],k:'p',grot:1},napis(b,802,y,100,450)]});
   if(B.zd){u.c=[napis([['p',cz]],PW/2,62,66,PW-120,{es:cz,pl:poPolsku.czas(cz),razem:1}),...os(B.os)];B.zd.forEach((z,i)=>{u['b'+i]=[napis(z,PW/2,430+i*166,104,PW-70,{zd:1})]})}
   else{u.c=[napis([['p',cz]],PW/2,42,50,PW-120,{es:cz,pl:poPolsku.czas(cz),razem:1})];B.rys.forEach(([r,s],i)=>{const x=i%2?784:256;u['r'+i]=[{rys:r,x:x-250,y:88,w:500,h:442},napis(s,x,620,96,490)]})}
