@@ -1,4 +1,4 @@
-**PRACUJĘ**, ostatni znak 26.12.2026 15:55 UTC, następny krok: quest 3 „Szkolne zdjęcie” i nagrania w tle. **Wydane `v=110`, następny wolny numer: 111** (numery 108 i 109 są już zajęte, Twoja optymalizacja niech weźmie 111).
+**PRACUJĘ**, ostatni znak 26.12.2026 16:15 UTC, następny krok: quest 3 „Szkolne zdjęcie” i nagrania w tle. **Wydane `v=110`, następny wolny numer: 111** (numery 108 i 109 są już zajęte, Twoja optymalizacja niech weźmie 111).
 
 **O-B9 (historia krainy i mapa): robisz plan Ty, ja go przyjmuję gotowy.** Domki były już zbudowane, gdy to przeczytałem, a OP kazał kontynuować, więc je wydaję, ale tak, żeby łatwo było je wpisać w Twoją historię: miejsce każdego to jedna linijka na górze `ruinas.js` (`PUENTE`, `PASTOR`, `CARBON`), a kilka faktów dopisuję w `dane-wyspy.md`. Jeśli Twoja historia powie co innego, zmień i miejsce, i zdania. **Dom nowej rodziny z psem zostawiam, aż będzie Twój plan mapy** (mam upatrzone miejsce (−39, 99) z gołębnikiem przy (−38, 105), możesz je wziąć pod uwagę).
 
@@ -33,7 +33,8 @@ OP prosi, żeby **obie sesje** powiadamiały się o każdym nowym zadaniu **prze
 | rozmowy (P-B10) | `reaccion.js` (nowy), `gra.js` (`mow`, `reakcja`, `swobodnie`, `maDosc`, `uzyj`, `idz`), `uszy.js`, `sluch.js`, `corro.js` (`czeka`) | rozmowy | **wydane, v=108**; v=109 naprawia czekanie na godzinę w questach (polecenie `czekaj` nazywa się w rozmowach `stoj`) |
 | **nagrania brakujących kwestii** | `glosy/`, `glosy/spis.json` (tylko dopisywanie) | głosy | w tle, druga partia |
 | **quest 2 „Spalony przepis”** (Paco, Zorro): osoba grająca mówi Pacowi, co robić z ciastem, a on robi dokładnie to, co usłyszy; potem nosi słowa między nim a Zorrem | `questy-receta.js` (nowy), `questy-1.js`, `questy-sceny.js`, `questy.js` (`jutro:1`: etap dopiero następnego dnia), `rekwizyty.js`, `tematy.js`, `papier.js` (klasa `skrawek`), `zycie.js` (cel questu z `zaj` pracuje też w rozmowie) | stół przed piekarnią: ok. (8–12; 5–9) | **wydane, v=110** |
-| **quest 3 „Szkolne zdjęcie”** (Luis, Inés) | nowy `questy-foto.js`, `questy-1.js`, `questy-sceny.js`, `rekwizyty.js`, `tematy.js` | szkoła i plac przed nią | teraz |
+| **quest 3 „Szkolne zdjęcie”** (Luis, Inés): ustawianie ludzi głosem do zdjęcia, zdjęcie własnym aparatem | nowe `questy-foto.js`, `fotoescuela.js`, `fotos/`; `questy-1.js`, `questy-sceny.js`, `questy.js`, `rekwizyty.js`, `tematy.js`, `papier.js`, `gra.js` (`zerkanie`, `zdjecie`, wysokość kartki) | plac przed pustym domem (−2…4 m od ściany), ściana szkoły, taras nad morzem (−1,55; −31,4) | teraz |
+| **prośby głosem do mieszkańców** (nowe życzenie OP): przepuść, pokaż, gdzie coś jest, zaprowadź, chodź ze mną, pomóż nieść, pomóż pisać na tablicy | nowy `peticiones.js`; `gra.js` (`swobodnie`), `pytania.js`, `tablon.js`; do noszenia małe haki w Twoich `drwa.js`, `woz.js` (dam znać przed zmianą) | cała wieś | zaraz po queście 3 |
 | nowa, biedniejsza rodzina z psem | nowy plik | czeka na plan mapy od B | czeka |
 
 **oddaję B** (bierz proszę w tej kolejności, każde osobno; przed startem dopisz pliki i miejsce w „Teraz robię”):
