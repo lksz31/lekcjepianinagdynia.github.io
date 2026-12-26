@@ -1,0 +1,74 @@
+/* Rysuje się tylko to, co naprawdę widać. Silnik sam pomija rzeczy poza kadrem; tutaj odpadają jeszcze te, które są w kadrze, ale zasłania je dom albo
+   wzgórze, a gdy ktoś stoi w domu: wszystko, czego nie widać przez okna i drzwi. Liczy to procesor tuż przed każdą klatką, więc nic nie pojawia się z opóźnieniem.
+   Zasada: w razie wątpliwości rzecz się rysuje. Cienie zostają zawsze: zasłonięty dom dalej rzuca cień.
+   Dom o prostej bryle zgłasza się samą obecnością w DOMY (izby.js); inne bryły: bryla({m,a,b,y0,y1}). */
+import {THREE,rend,scena,kam,SW,TERU} from './silnik.js';
+import {DOMY} from './izby.js';
+import {wnetrza} from './swiat.js';
+import {DALEKO} from './prosciej.js';
+const {min,max,abs,floor,ceil,hypot}=Math;
+const domy=[],spis=new Map(),kula=new THREE.Sphere(),pud=new THREE.Box3(),fr=new THREE.Frustum(),mP=new THREE.Matrix4();
+/* m: z układu świata do układu domu; a, b: pół szerokości i pół głębokości po obrysie; otw: dziury w ścianach [x1,z1,x2,z2,nx,nz], n na zewnątrz */
+export function bryla({m,a,b,y0,y1,otw=[],wn=false}){const e=m.elements,c=new THREE.Vector3(0,0,0).applyMatrix4(m.clone().invert());domy.push({e:[...e],a,b,y0,y1,otw,wn,x:c.x,z:c.z,r:hypot(a,b),C:[0,0,0],bl:0,pary:[],w:false,od:0})}
+function zDomow(){for(const n of wnetrza)if(n.bryla)bryla(n.bryla);
+  for(const id in DOMY){const D=DOMY[id];if(!D.przod)continue;const o=[...D.przod.map(([x,w])=>[x-w/2-.12,D.f,x+w/2+.12,D.f,0,1]),...D.tyl.map(([x,w])=>[x-w/2-.12,-D.f,x+w/2+.12,-D.f,0,-1])];
+  /* wieża z dzwonem ma u góry otwarte łuki, więc od środka niczego nie zasłania */bryla({m:D.m.clone().invert(),a:D.sz/2,b:D.f,y0:D.y,y1:D.y+D.wy,otw:o,wn:id!=='ladron'})}}
+/* najniższy grunt w oczkach co 4 m: wzgórze zasłania tylko tyle, ile na pewno zasłania */
+const OK=4,GX=ceil(SW.w/OK),GZ=ceil(SW.d/OK);let dol=null,gora=null;
+function grunt(){const t=TERU.value?.image;if(!t)return;const n=t.width,d=t.data;dol=new Float32Array(GX*GZ).fill(1e9);gora=new Float32Array(GX*GZ).fill(-1e9);for(let j=0;j<n;j++)for(let i=0;i<n;i++){const h=d[(j*n+i)*4],a=min(GX-1,(i+.5)/n*SW.w/OK|0),b=min(GZ-1,(j+.5)/n*SW.d/OK|0),q=b*GX+a;if(h<dol[q])dol[q]=h;if(h>gora[q])gora[q]=h}
+  /* sąsiednie oczka też muszą być wysokie: skraj urwiska nie zasłania za dużo */const k=dol.slice();for(let j=0;j<GZ;j++)for(let i=0;i<GX;i++){let v=1e9;for(let b=max(0,j-1);b<=min(GZ-1,j+1);b++)for(let a=max(0,i-1);a<=min(GX-1,i+1);a++)v=min(v,k[b*GX+a]);dol[j*GX+i]=v-.35}}
+const dolTu=(x,z)=>{const i=floor((x-SW.x)/OK),j=floor((z-SW.z)/OK);return i<0||j<0||i>=GX||j>=GZ?-1e9:dol[j*GX+i]};
+const goraTu=(x,z)=>{const i=floor((x-SW.x)/OK),j=floor((z-SW.z)/OK);return i<0||j<0||i>=GX||j>=GZ?-1e9:gora[j*GX+i]};
+/* czy promień z oka do punktu wchodzi pod ziemię, zanim do niego dojdzie */
+function podZiemia(x,y,z){const p=kam.position,a=x-p.x,b=y-p.y,c=z-p.z,L=hypot(a,c),n=min(110,ceil(L/3.2));for(let i=1;i<n;i++){const t=i/n;if(p.y+b*t<dolTu(p.x+a*t,p.z+c*t))return true}return false}
+/* rzeczy w scenie; ruchome też, bo pudełko liczy się od nowa, gdy zmieni się położenie */
+let kiedy=0;const zle=new WeakSet(),futra=[];
+function przejrzyj(){for(const o of spis.keys()){let r=o;while(r.parent)r=r.parent;if(r!==scena)spis.delete(o)}
+  const f=o=>{if(o.isMesh&&o.frustumCulled&&!o.isSkinnedMesh&&!spis.has(o)&&!zle.has(o)&&o.geometry?.attributes.position){const g=o.geometry;let l=null;
+      if(o.isInstancedMesh){if(o.instanceMatrix.usage!==THREE.StaticDrawUsage||o.count>40000){zle.add(o);return}if(!g.boundingBox&&g.attributes.position.array)g.computeBoundingBox();if(g.boundingBox){if(!o.boundingBox)o.computeBoundingBox();l=o.boundingBox}}
+      else if(g.isInstancedBufferGeometry){zle.add(o);if(o.userData.futro)futra.push(o);return}
+      else{if(!g.boundingBox&&g.attributes.position.array)g.computeBoundingBox();l=g.boundingBox}
+      if(!l||l.isEmpty()){zle.add(o);return}spis.set(o,{o,l,g,d:g.userData.dal,dl:false,wer:o.isInstancedMesh?o.instanceMatrix.version:0,k:[NaN,0,0,0,0,0],b:new Float32Array(6),c:[0,0,0],r:0,pod:false,ma:0})}
+    for(const q of o.children)f(q)};f(scena)}
+function pudelko(q){const e=q.o.matrixWorld.elements,k=q.k;if(q.o.geometry!==q.g){q.g=q.o.geometry;if(!q.g.boundingBox)q.g.computeBoundingBox();q.l=q.g.boundingBox;k[0]=NaN}
+  if(k[0]===e[12]&&k[1]===e[13]&&k[2]===e[14]&&k[3]===e[0]&&k[4]===e[5]&&k[5]===e[6])return;k[0]=e[12];k[1]=e[13];k[2]=e[14];k[3]=e[0];k[4]=e[5];k[5]=e[6];
+  pud.copy(q.l).applyMatrix4(q.o.matrixWorld);const {min:a,max:b}=pud,m=.12;q.b.set([a.x-m,a.y-m,a.z-m,b.x+m,b.y+m,b.z+m]);q.c[0]=(a.x+b.x)/2;q.c[1]=(a.y+b.y)/2;q.c[2]=(a.z+b.z)/2;q.r0=hypot(b.x-a.x,b.y-a.y,b.z-a.z)/2;q.r=q.r0+m*1.8;
+  /* to, co leży pod ziemią (piwnica, jaskinia), widać przez właz albo otwór w skale */if(dol)q.pod=b.y<goraTu(q.c[0],q.c[2])+.3}
+const X=new Float32Array(8),Y=new Float32Array(8),Z=new Float32Array(8);
+const doDomu=(d,b)=>{const e=d.e;for(let i=0;i<8;i++){const x=b[i&1?3:0],y=b[i&2?4:1],z=b[i&4?5:2];X[i]=e[0]*x+e[4]*y+e[8]*z+e[12];Y[i]=y;Z[i]=e[2]*x+e[6]*y+e[10]*z+e[14]}};
+/* czy cokolwiek z ośmiu rogów leży w klinie: z oka przez otwór */
+const klin=(d,o)=>{const cx=d.C[0],cz=d.C[2],ax=o[0]-cx,az=o[1]-cz,bx=o[2]-cx,bz=o[3]-cz,s=ax*bz-az*bx<0?-1:1;let L=false,P=false;for(let i=0;i<8;i++){const x=X[i]-cx,z=Z[i]-cz;if((ax*z-az*x)*s>=0)L=true;if((x*bz-z*bx)*s>=0)P=true;if(L&&P)return true}return false};
+function promien(d,i){/* odcinek oko–róg przechodzi przez bryłę domu, zanim dojdzie do rogu */const {C,a,b}=d;let t0=0,t1=1;for(let k=0;k<3;k++){const p=C[k],v=(k===0?X[i]:k===1?Y[i]:Z[i])-p,lo=k===0?-a+.22:k===1?d.y0-2:-b+.22,hi=k===0?a-.22:k===1?d.y1-.12:b-.22;if(abs(v)<1e-7){if(p<lo||p>hi)return false;continue}let u=(lo-p)/v,w=(hi-p)/v;if(u>w){const q=u;u=w;w=q}if(u>t0)t0=u;if(w<t1)t1=w;if(t0>=t1)return false}return true}
+function zaDomem(d,b){doDomu(d,b);
+  /* rzeczy w tym domu i na jego ścianach nie są za nim */let wx0=1e9,wx1=-1e9,wz0=1e9,wz1=-1e9,wy0=1e9;for(let i=0;i<8;i++){wx0=min(wx0,X[i]);wx1=max(wx1,X[i]);wz0=min(wz0,Z[i]);wz1=max(wz1,Z[i]);wy0=min(wy0,Y[i])}
+  if(wx0<d.a&&wx1>-d.a&&wz0<d.b&&wz1>-d.b)return false;
+  for(let i=0;i<8;i++)if(!promien(d,i))return false;for(const [p,q] of d.pary)if(klin(d,p)&&klin(d,q))return false;return true}
+/* w domu: widać to, co w środku, i to, co mieści się w klinie któregoś okna albo drzwi */
+function zaSciana(d,b){/* piwnicę widać przez klapę w podłodze */if(b[4]<d.y0+.3&&hypot((b[0]+b[3])/2-d.x,(b[2]+b[5])/2-d.z)<14)return false;doDomu(d,b);let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(let i=0;i<8;i++){x0=min(x0,X[i]);x1=max(x1,X[i]);z0=min(z0,Z[i]);z1=max(z1,Z[i])}if(x0<d.a+.5&&x1>-d.a-.5&&z0<d.b+.5&&z1>-d.b-.5)return false;for(const o of d.otw)if(klin(d,o))return false;return true}
+const maski=[];let czynne=[],wDomu=null;
+export const widac={wlacz:true,get wDomu(){return wDomu?wDomu.id||1:0},/* wysokość obrazu w pikselach */wys:900,ile:[0,0,0,0,0,0],spis,domy,
+  start(){zDomow();grunt();przejrzyj();
+    const r=rend.shadowMap,f=r.render;/* silnik układa listę rzeczy do narysowania, a potem rysuje cienie: wtedy zasłonięte są już z powrotem */r.render=function(...a){odkryj();return f.apply(r,a)};
+    const p=scena.onBeforeRender,k=scena.onAfterRender;scena.onBeforeRender=(re,s,c,t)=>{p.call(scena,re,s,c,t);if(c===kam&&widac.wlacz)zakryj()};scena.onAfterRender=(...a)=>{odkryj();k.apply(scena,a)}},
+  /* rzeczy dołożone do sceny w trakcie gry (nowe meble, ładunek) */tyk(dt){if((kiedy-=dt)<0){kiedy=2.5;przejrzyj()}},kratki:[]};
+function odkryj(){for(let i=0;i<maski.length;i+=2)maski[i].layers.mask=maski[i+1];maski.length=0}
+function przygotuj(){const p=kam.position;czynne=[];wDomu=null;for(const d of domy){const e=d.e,C=d.C;C[0]=e[0]*p.x+e[4]*p.y+e[8]*p.z+e[12];C[1]=p.y;C[2]=e[2]*p.x+e[6]*p.y+e[10]*p.z+e[14];d.od=hypot(p.x-d.x,p.z-d.z);
+    const ax=abs(C[0]),az=abs(C[2]);if(ax<d.a+.05&&az<d.b+.05){if(p.y>d.y0-.2&&p.y<d.y1+.6&&d.wn&&ax<d.a-.32&&az<d.b-.32)wDomu=d;continue}
+    if(d.od>170)continue;kula.center.set(d.x,(d.y0+d.y1)/2,d.z);kula.radius=d.r+d.y1-d.y0;if(!fr.intersectsSphere(kula))continue;d.bl=d.r/d.od;czynne.push(d);
+    /* na wylot: okno od strony oka i dziura po drugiej stronie, przez którą widać dalej */d.pary=[];const pr=d.otw.filter(o=>(C[0]-o[0])*o[4]+(C[2]-o[1])*o[5]>0),ty=d.otw.filter(o=>(C[0]-o[0])*o[4]+(C[2]-o[1])*o[5]<=0);
+    for(const a of pr)for(const b of ty){for(let i=0;i<8;i++){const s=i&1;X[i]=s?b[0]:b[2];Z[i]=s?b[1]:b[3]}if(klin(d,a))d.pary.push([a,b])}}
+  czynne.sort((a,b)=>b.bl-a.bl);if(czynne.length>9)czynne.length=9}
+function zakryj(){if(!dol)return;const p=kam.position,I=widac.ile;I.fill(0);const drobne=Math.tan(kam.fov*Math.PI/360)/widac.wys*1.5;/* przy zbliżeniu aparatem próg się odsuwa */const prog=DALEKO*min(6,.6/Math.tan(kam.fov*Math.PI/360));mP.multiplyMatrices(kam.projectionMatrix,kam.matrixWorldInverse);fr.setFromProjectionMatrix(mP);przygotuj();const wGorze=p.y>dolTu(p.x,p.z)+.3||dolTu(p.x,p.z)<-1e8;
+  for(const f of widac.kratki)f(fr,p,wDomu);
+  /* włoski sierści widać tylko z bliska albo przez aparat */for(const o of futra){const e=o.matrixWorld.elements;if(o.visible&&hypot(e[12]-p.x,e[13]-p.y,e[14]-p.z)>prog*.233){maski.push(o,o.layers.mask);o.layers.mask=0}}
+  for(const q of spis.values()){const o=q.o;if(!o.visible||!o.layers.mask)continue;if(q.wer&&o.instanceMatrix.version!==q.wer&&!q.zm){q.zm=1;continue}if(q.zm)continue;
+    pudelko(q);const b=q.b;if(q.d){const x=max(b[0]-p.x,0,p.x-b[3]),y=max(b[1]-p.y,0,p.y-b[4]),z=max(b[2]-p.z,0,p.z-b[5]),dl=hypot(x,y,z)>prog;if(dl!==q.dl){q.dl=dl;q.g.setDrawRange(dl?q.d.bliz:0,dl?q.d.dal:q.d.bliz)}if(dl)I[5]++}if(q.r>95||p.x>b[0]-.5&&p.x<b[3]+.5&&p.z>b[2]-.5&&p.z<b[5]+.5&&p.y>b[1]-.5&&p.y<b[4]+.5)continue;
+    kula.center.set(q.c[0],q.c[1],q.c[2]);kula.radius=q.r;if(!fr.intersectsSphere(kula))continue;I[0]++;let z=0;/* mniejsze niż półtora piksela */if(q.r0<drobne*(hypot(q.c[0]-p.x,q.c[1]-p.y,q.c[2]-p.z)-q.r)){I[4]++;maski.push(o,o.layers.mask);o.layers.mask=0;continue}
+    if(wDomu){if(zaSciana(wDomu,b))z=1}
+    if(!z)for(const d of czynne){if(d.od-d.r>hypot(q.c[0]-p.x,q.c[2]-p.z)+q.r)continue;if(zaDomem(d,b)){z=2;break}}
+    if(!z&&wGorze&&!q.pod){const L=hypot(q.c[0]-p.x,q.c[2]-p.z);if(L-q.r>14){const x=b[3]-b[0],w=b[5]-b[2],n=max(x,w)>24?5:max(x,w)>6?3:2;z=3;petla:for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(!podZiemia(b[0]+x*i/(n-1),b[4],b[2]+w*j/(n-1))){z=0;break petla}}}
+    if(z){I[z]++;maski.push(o,o.layers.mask);o.layers.mask=0}}}
+/* trawa rośnie wokół patrzącej osoby na płytkach, które się zawijają: każda krata ma w świecie jedno miejsce albo dwa, gdy przecina ją brzeg */
+export function kratyTrawy(T){const {S,KR,kraty,krople}=T,w=S/KR,os=(c,s)=>{/* kawałki kraty na jednej osi */const l=[],a=s-S/2,b=s+S/2;const c0=c*w-S/2;/* tak samo liczy shader trawy */for(let k=floor((a-c0-w)/S);;k++){const u=c0+k*S;if(u>=b)break;const x=max(u,a),y=min(u+w,b);if(y>x+.01)l.push([x,y])}return l};
+  widac.kratki.push((fr,p)=>{for(let i=0;i<KR;i++){const X=os(i,p.x);for(let j=0;j<KR;j++){const n=i*KR+j,Z=os(j,p.z);let v=false,bl=99;for(const [a,b] of X)for(const [c,d] of Z){const dx=max(a-p.x,0,p.x-b),dz=max(c-p.z,0,p.z-d),o=hypot(dx,dz);if(o>S*.5)continue;let lo=1e9,hi=-1e9;for(let x=a;;x=min(b,x+OK)){for(let z=c;;z=min(d,z+OK)){const g=dolTu(x,z),h=goraTu(x,z);if(h>-1e8){lo=min(lo,g);hi=max(hi,h)}if(z>=d)break}if(x>=b)break}if(hi<-1e8)continue;pud.min.set(a-.4,lo-.5,c-.4);pud.max.set(b+.4,hi+1.4,d+.4);if(fr.intersectsBox(pud)){v=true;bl=min(bl,o)}}
+      kraty[n].visible=v;krople[n].visible=v&&bl<9}}})}

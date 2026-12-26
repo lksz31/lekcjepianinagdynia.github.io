@@ -217,7 +217,7 @@ normal=normalize(normal+(vec3(nn(vPo*vec3(80.,30.,80.)),nn(vPo*vec3(80.,30.,80.)
     for(const e of gal){const p=e.userData.pat,a=Math.acos(max(-1,min(1,p.dot(cE))));qE.setFromUnitVectors(p,cE);e.quaternion.identity().slerp(qE,(a>1e-4?min(1,.62/a):1)*w)}};
   /* głowa czworonoga: ky w bok, kx w dół (dodatnie), dl – o ile dłuższa szyja przy skubaniu trawy */
   const glowa=(ky,kx,dl=1)=>{if(!glo)return;glo.rotation.set(kx,ky,0,'YXZ');glo.scale.set(1,1,dl);qG.copy(glo.quaternion);mG.makeRotationFromQuaternion(qG).scale(_w.set(1,1,dl));uGl.value.setFromMatrix4(mG)};
-  let futro=null,m2=null;if(g.futro){m2=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.85});m2.onBeforeCompile=przepis(1);m2.customProgramCacheKey=()=>klucz+'f';futro=new THREE.Mesh(g.futro,m2);futro.receiveShadow=true;gr.add(futro)}
+  let futro=null,m2=null;if(g.futro){m2=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.85});m2.onBeforeCompile=przepis(1);m2.customProgramCacheKey=()=>klucz+'f';futro=new THREE.Mesh(g.futro,m2);futro.receiveShadow=true;futro.userData.futro=1;gr.add(futro)}
   gr.scale.setScalar(wys);
   let sp=false;matSen??=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.8});
   return{m:gr,futro,bez:uBez.value,oczy:[o,glo],spojrz,galki:gal,glowa,spi(wl){if(sp===wl)return;sp=wl;if(glo){glo.visible=!wl;o.visible=wl;if(wl)spojrz(0,0,0)}o.geometry=wl?g.zamkniete():g.oczy;o.material=wl?matSen:g.matOczu},ruch:ruch.value,osie:g.osie,konce:g.konce,rece:g.rece,chw,dlon,zwolnij(cale){m.dispose();m2&&m2.dispose();if(cale&&wyg){gotowe.delete(kl0);g.geo.dispose();g.oczy.dispose();for(const q of g.galki||[])q.geo.dispose();g.far.dispose();g.futro?.dispose()}}};
