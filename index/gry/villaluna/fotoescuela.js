@@ -1,5 +1,6 @@
 /* Szkolne zdjęcia: stara odbitka w dwóch połowach, jej odwrót i nowe zdjęcie, które robi osoba grająca.
    Na kartce rozmowy stara połowa blaknie po kilku sekundach, bo zjada ją światło; można ją obejrzeć jeszcze raz.
+   Zdjęcie jest sprzed zniknięcia pisma, więc na szyldzie są jeszcze litery; światło zjada je jako pierwsze (vieja1n.webp: ten sam szyld bez nich).
    Pliki: fotos/vieja1.webp (połowa Luisa), fotos/vieja2.webp (druga połowa), fotos/nueva.webp (gdy ktoś nie ma swojego zdjęcia). */
 import * as X from './silnik.js';
 const {THREE,daj,klocek,walec}=X,OBR={},W1=705,W2=314,XN=566,W0=880,H0=634;
@@ -9,22 +10,26 @@ const wez=n=>{const src=n==='nueva'&&moje.url||new URL(`./fotos/${n}.webp`,impor
 const papier=(g,w,h,s=5)=>{const r=X.rng(s);g.fillStyle='#e9e0c8';g.fillRect(0,0,w,h);for(let i=0;i<260;i++){g.fillStyle=`rgba(${r()<.5?'150,120,76':'255,250,230'},${.02+r()*.05})`;g.beginPath();g.ellipse(r()*w,r()*h,10+r()*60,5+r()*26,r()*3,0,7);g.fill()}};
 /* odwrót drugiej połowy: po imionach nie ma śladu, zostały tylko kółka po cyrklu, wyryte w papierze */
 function odwrot(g,w,h){papier(g,w,h,9);const r=X.rng(77);g.strokeStyle='#cfc2a0';g.lineWidth=2;for(let i=0;i<7;i++){const y=90+i*66;g.beginPath();g.moveTo(26,y);g.lineTo(w-26,y);g.stroke()}
-  for(let i=0;i<58;i++){const x=56+(i*.618%1)*150+r()*6,y=262+r()*30,R=9;g.lineWidth=2.4;g.strokeStyle='rgba(92,70,44,.62)';g.beginPath();g.arc(x,y,R,0,7);g.stroke();g.lineWidth=1.4;g.strokeStyle='rgba(255,252,240,.75)';g.beginPath();g.arc(x+1.4,y+1.6,R,0,7);g.stroke()}
-  g.fillStyle='rgba(60,42,24,.7)';for(let i=0;i<22;i++){g.beginPath();g.arc(56+(i*.618%1)*150+r()*6,262+r()*30,1.7,0,7);g.fill()}}
+  /* wydrapane imię: cyrkiel stawiany raz przy razie, w trzech rządkach, zawsze ten sam promień */
+  const K=[];for(let i=0;i<44;i++)K.push([62+(i%16)*10.4+r()*4,268+(i/16|0)*11+r()*5]);const R=11;for(const [x,y] of K){g.lineWidth=2;g.strokeStyle='rgba(255,252,240,.9)';g.beginPath();g.arc(x+1.3,y+1.5,R,0,7);g.stroke();g.lineWidth=1.7;g.strokeStyle='rgba(74,52,30,.78)';g.beginPath();g.arc(x,y,R,0,7);g.stroke()}
+  g.fillStyle='rgba(40,26,14,.9)';for(const [x,y] of K){g.beginPath();g.arc(x,y,1.5,0,7);g.fill()}}
 /* co widać na kartce: vieja1 – połowa Luisa, zapato – jej róg z bliska, vieja2, dorso – odwrót, entera – sklejona, nueva */
-const WZ={vieja1:[W1,H0,.62],zapato:[420,300,.44],vieja2:[W2,H0,.30],dorso:[W2,H0,.30],entera:[W0,H0,.62],nueva:[880,634,.60]};
+const WZ={vieja1:[W1,H0,.62],zapato:[420,300,.44],vieja2:[W2,H0,.30],dorso:[W2,H0,.30],vieja2c:[W2,330,.42],dorsoc:[W2,250,.46],entera:[W0,H0,.62],nueva:[880,634,.60]};
+const zBliska=async(g,n,y,h)=>{const c=document.createElement('canvas');c.width=W2;c.height=H0;await rysuj[n](c.getContext('2d'));g.drawImage(c,0,y,W2,h,0,0,W2,h)};
 const rysuj={
   vieja1:async g=>{const i=await wez('vieja1').gotowy;if(i)g.drawImage(i,0,0)},
   zapato:async g=>{const i=await wez('vieja1').gotowy;if(i)g.drawImage(i,W1-262,330,210,150,0,0,420,300)},
   vieja2:async g=>{const i=await wez('vieja2').gotowy;if(i)g.drawImage(i,0,0)},
   dorso:async g=>{const i=await wez('vieja2').gotowy;odwrot(g,W2,H0);if(i){g.globalCompositeOperation='destination-in';g.save();g.translate(W2,0);g.scale(-1,1);g.drawImage(i,0,0);g.restore();g.globalCompositeOperation='source-over'}},
-  entera:async g=>{const a=await wez('vieja1').gotowy,b=await wez('vieja2').gotowy;if(b)g.drawImage(b,XN,0);if(a)g.drawImage(a,0,0);g.fillStyle='rgba(236,222,176,.55)';for(const [x,y,k] of [[572,96,.10],[648,300,-.18],[690,520,.08]]){g.save();g.translate(x,y);g.rotate(k);g.fillRect(-62,-15,124,30);g.restore()}},
+  /* te same połówki z bliska: tyle, ile trzeba zobaczyć */
+  vieja2c:async g=>zBliska(g,'vieja2',175,330),dorsoc:async g=>zBliska(g,'dorso',170,250),
+  entera:async g=>{const a=await wez('vieja1').gotowy,b=await wez('vieja2').gotowy,c=await wez('vieja1n').gotowy;if(b)g.drawImage(b,XN,0);if(a)g.drawImage(a,0,0);if(c)g.drawImage(c,424,84);g.fillStyle='rgba(236,222,176,.55)';for(const [x,y,k] of [[572,96,.10],[648,300,-.18],[690,520,.08]]){g.save();g.translate(x,y);g.rotate(k);g.fillRect(-62,-15,124,30);g.restore()}},
   nueva:async g=>{const i=await wez('nueva').gotowy;g.fillStyle='#fdfcf8';g.fillRect(0,0,880,634);if(i)g.drawImage(i,20,20,840,594)}};
 /* kartka rozmowy rysuje się od nowa po każdej zmianie atrybutu, więc wystarczy go ruszyć */
 const odnow=c=>{c.dataset.k=(+c.dataset.k||0)+1};
 export function obrazekFoto(n,o={}){const [w,h,s]=WZ[n],c=document.createElement('canvas'),wz=document.createElement('canvas');c.width=wz.width=w;c.height=wz.height=h;c.className='skrawek';c.dataset.s=s;c.setAttribute('aria-label','la foto');const g=c.getContext('2d'),blad=n==='vieja1'?Math.min(.42,moje.razy*.07):0;
-  const pok=a=>{g.clearRect(0,0,w,h);g.globalAlpha=1;g.drawImage(wz,0,0);if(a>0){g.globalCompositeOperation='source-atop';g.globalAlpha=a;g.fillStyle='#f1ead6';g.fillRect(0,0,w,h);g.globalCompositeOperation='source-over';g.globalAlpha=1}odnow(c)};
-  rysuj[n](wz.getContext('2d')).then(()=>{pok(blad);if(n!=='vieja1'||o.stoi)return;moje.razy++;const t0=performance.now(),na=o.na||7000,i=setInterval(()=>{const t=performance.now()-t0;if(!c.isConnected||t>na+2600)return clearInterval(i);if(t>na)pok(blad+(.93-blad)*Math.min(1,(t-na)/2400))},130)});return c}
+  const lat=n==='vieja1'?wez('vieja1n'):null,pok=(a,l=0)=>{g.clearRect(0,0,w,h);g.globalAlpha=1;g.drawImage(wz,0,0);if(l>0&&lat?.naturalWidth){g.globalAlpha=Math.min(1,l);g.drawImage(lat,424,84);g.globalAlpha=1}if(a>0){g.globalCompositeOperation='source-atop';g.globalAlpha=a;g.fillStyle='#f1ead6';g.fillRect(0,0,w,h);g.globalCompositeOperation='source-over';g.globalAlpha=1}odnow(c)};
+  rysuj[n](wz.getContext('2d')).then(()=>{const l0=Math.min(.9,moje.razy*.3);pok(blad,l0);if(n!=='vieja1'||o.stoi)return;moje.razy++;const t0=performance.now(),na=o.na||7000,i=setInterval(()=>{const t=performance.now()-t0;if(!c.isConnected||t>na+2600)return clearInterval(i);if(t>2600&&(t<5400||t>na))pok(blad+(.93-blad)*Math.max(0,Math.min(1,(t-na)/2400)),l0+(1-l0)*Math.min(1,(t-2600)/2600))},130)});return c}
 /* ---------- to samo w świecie ---------- */
 const tek=(n,o)=>{const [w,h]=WZ[n],c=document.createElement('canvas');c.width=w;c.height=h;const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;rysuj[n](c.getContext('2d')).then(()=>{o?.(c.getContext('2d'),w,h);t.needsUpdate=true});return t};
 const mat={},M=(k,f)=>mat[k]??=new THREE.MeshStandardMaterial({map:f(),alphaTest:.5,roughness:.8,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2});

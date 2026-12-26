@@ -55,7 +55,7 @@ slowa:[
 {es:'la vela',pl:'świeca',kto:'luz',m:['La tienda de Luz','Sklepik Luz'],e:'🕯️',kol:'#c9a6e4',op:'Viene de «velar»: pasar la noche sin dormir, con una luz encendida.',
  opow:[['Yo tengo… una tienda de noches largas. No, así no la llamaba nadie.','Mam tu… sklep z długimi nocami. Nie, nikt tak tego nie nazywał.'],
   ['Es de cera. La enciendes con una cerilla, llora un poco y se hace cada vez más pequeña.','Jest z wosku. Zapalasz zapałką, a ona trochę płacze i robi się coraz mniejsza.'],
-  ['Cuando se va la electricidad, todos llaman a mi puerta. Soplas, y desaparece la habitación.','Kiedy wysiada prąd, wszyscy pukają do moich drzwi. Dmuchniesz i znika cały pokój.']],
+  ['Cuando la lámpara se queda sin petróleo, todos llaman a mi puerta. Soplas, y desaparece la habitación.','Kiedy w lampie kończy się nafta, wszyscy pukają do moich drzwi. Dmuchniesz i znika cały pokój.']],
  tez:[['la tienda','sklep']],
  wsp:['Encendimos muchas y esperamos toda la noche.','Zapaliliśmy ich wiele i czekaliśmy całą noc.'],slad:['Las letras se inclinan a la izquierda, como siempre.','Litery pochylają się w lewo, tak jak wszędzie.']},
 {es:'la campana',pl:'dzwon',kto:'ladron',m:['La torre','Wieża'],e:'🔔',kol:'#d8c79c',op:'Viene de Campania, una región de Italia famosa por su bronce.',

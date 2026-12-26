@@ -10,18 +10,19 @@ const PI=Math.PI,KD=-1.92,KP=KD+PI,KS=-.68+PI,sin=Math.sin,cos=Math.cos;
 /* układ pustego domu: a – w prawo patrząc na fasadę, b – od domu w stronę placu */
 const lok=(x,z)=>{const dx=x-sin(KD)*18.4,dz=z-cos(KD)*18.4;return[dx*cos(KP)-dz*sin(KP),dx*sin(KP)+dz*cos(KP)]};
 /* kratka, na której stają ludzie: kolumny co metr z kawałkiem (bliżej nie pozwala im futro), dwa rzędy; Luis zawsze w środku */
-const POLE=(c,r)=>[-.35+c*1.08+(r?(c<0?.08:.03):0),r?7.50:6.45],naPolu=([c,r])=>[...PUSTY(...POLE(c,r)),KP];
+const POLE=(c,r)=>[-.35+c*1.08+(r?(c<0?.08:.03):0),r?7.50:6.45],TU={dokl:1},naPolu=([c,r])=>[...PUSTY(...POLE(c,r)),KP,TU];
 const KOLEJKA={ines:[-3.25,6.6],paco:[-4.1,7.3],nico:[-3.2,8.1],maria:[-4.2,6.2],ladron:[-5.1,6.7]};
 /* Duende patrzy zza aparatu, żeby puste miejsce naprawdę zostało puste */
-const WIDZ=()=>({duende:[...PUSTY(-3.0,10.7),KD+.35]});
+const WIDZ=()=>({duende:[...PUSTY(-3.0,10.7),KD+.35,TU]});
 const CEL={ines:[-1,0],paco:[-1,1],nico:[0,1],maria:[1,0],ladron:[2,0]},SZESC=['luis',...Object.keys(CEL)];
 const APARAT=()=>PUSTY(-.35,10.35),MIRADOR=[0,-31],KTOTO=['paco','ines','maria','nico','ladron'];
-const tamci=(o)=>Object.fromEntries(SZESC.map(id=>[id,[...naPolu(id==='luis'?[0,0]:CEL[id]),o]]));
+const tamci=()=>Object.fromEntries(SZESC.map(id=>[id,naPolu(id==='luis'?[0,0]:CEL[id])]));
 /* rzeczy, które zostają: cyrkiel na półeczce tablicy przed szkołą, zdjęcie na ścianie */
 const CYRKIEL=()=>{const [x,z]=SZKOLA(-4.30,4.72),[cx,cz]=SZKOLA(0,0);return{r:'compas',id:'compasL',x,z,y:X.H(cx,cz)+.375,k:KS+.5}};
-const SCIANA=[1.55,3.62];
-const ramka=(r,a=0)=>{const [x,z]=SZKOLA(SCIANA[0]+a,SCIANA[1]),[cx,cz]=SZKOLA(0,0);return{r,id:r+a,x,z,y:X.H(cx,cz)+1.32,k:KS}};
-const nasciane=c=>[ramka(c.w.hueco==='marca'?'fotomarca':'fotonueva',c.w.lista==='todos'?-.44:0),...(c.w.lista==='todos'?[ramka('fotoentera',.42)]:[])];
+/* wolny kawałek ściany po prawej stronie drzwi, pod lampą */
+const SCIANA=[3.12,3.02];
+const ramka=(r,b=0)=>{const [x,z]=SZKOLA(...SCIANA),[cx,cz]=SZKOLA(0,0);return{r,id:r,x,z,y:X.H(cx,cz)+1.40+b,k:KS}};
+const nasciane=c=>[ramka(c.w.hueco==='marca'?'fotomarca':'fotonueva',c.w.lista==='todos'?.28:.10),...(c.w.lista==='todos'?[ramka('fotoentera',-.33)]:[])];
 const POLOWKA=()=>({r:'mediafoto',id:'mediafoto',x:-1.55,z:-31.36,y:W.ziemia(0,-30)+.46,k:0});
 const pokaz=(E,h,id)=>{const [es,pl]=id==='ines'?['Mira bien lo que hay detrás de la gente.','Przyjrzyj się, co jest za ludźmi.']:['Un momento, nada más. La luz se la come.','Tylko na chwilę. Światło ją zjada.'];E.G.mow(id,es,pl,[{es:'Gracias.',pl:'Dziękuję.',f(){}}],{hist:1,przed:obrazek('vieja1')})};
 
@@ -32,8 +33,10 @@ export const FOTO=()=>({id:'foto',kto:'luis',po:['receta'],t:['La foto de la esc
   ['@h','luis','Una pared sin foto es una pared que no recuerda nada.','Ściana bez zdjęcia to ściana, która nic nie pamięta.','b'],
   ['@a','luis','No lo sé. Un año no la hicimos. Al año siguiente, nadie preguntó.','Nie wiem. Jednego roku nie zrobiliśmy. A następnego nikt nie zapytał.'],
   ['@b','luis','Esta es la última. Mírala deprisa: está rota, y la luz se la come un poco más cada vez.','To jest ostatnie. Patrz szybko: jest podarte, a światło za każdym razem zjada je trochę bardziej.',[
-   ['¿Qué es esa mancha azul?','Co to za niebieska plama?'],['Todos miran hacia el mismo lado.','Wszyscy patrzą w tę samą stronę.','d']],{obraz:'vieja1'}],
+   ['¿Qué es esa mancha azul?','Co to za niebieska plama?'],['Todos miran hacia el mismo lado.','Wszyscy patrzą w tę samą stronę.','d'],['En el letrero todavía hay letras.','Na szyldzie są jeszcze litery.','r']],{obraz:'vieja1'}],
   ['luis','Un fallo de la película. Pasa mucho.','Wada kliszy. To się często zdarza.','e'],
+  ['@r','luis','Había letras, sí. La luz siempre empieza por ellas. ¿Lo ves? Ya no están.','Były, tak. Światło zawsze zaczyna od liter. Widzisz? Już ich nie ma.'],
+  ['luis','Y la mancha azul es un fallo de la película. Pasa mucho.','A niebieska plama to wada kliszy. To się często zdarza.','e'],
   ['@d','luis','A un pájaro, supongo. En las fotos siempre pasa un pájaro.','Pewnie na ptaka. Na zdjęciach zawsze akurat przelatuje ptak.'],
   ['@e','luis','Quiero una igual: el mismo sitio y la misma gente. Pero ya no sé dónde la hicimos. Pregunta a Inés, si quieres perder el tiempo. Ella dice que la mancha es otra cosa.','Chcę takie samo: to samo miejsce i ci sami ludzie. Tylko nie wiem już, gdzie je zrobiliśmy. Zapytaj Inés, jeśli masz za dużo czasu. Ona mówi, że ta plama to coś innego.',[['Voy a hablar con Inés.','Porozmawiam z Inés.','>'],['Ahora no puedo.','Teraz nie mogę.','x']]]]},
  {c:['Luis dice que la mancha azul es un fallo de la película. Pregunta a Inés qué ve ella.','Luis mówi, że niebieska plama to wada kliszy. Zapytaj Inés, co ona tam widzi.'],kto:'ines',p:['Luis dice que la mancha es un fallo de la película.','Luis mówi, że ta plama to wada kliszy.'],rz0:()=>[CYRKIEL()],r:[
@@ -78,9 +81,9 @@ export const FOTO=()=>({id:'foto',kto:'luis',po:['receta'],t:['La foto de la esc
   ['@d','luis','Al mirador, supongo. Allí no hay nada. De verdad: nada. No hace falta que vayas.','Pewnie na taras nad klifem. Tam nic nie ma. Naprawdę: nic. Nie trzeba tam iść.',[
    ['Has dicho «nada» dos veces.','Słyszę „nic” już drugi raz.','>',{w:{oido:1}}],['Voy a ver el mar.','Pójdę popatrzeć na morze.','>',{w:{oido:0}}]]]]},
  {c:['Ve al mirador, al otro lado de la plaza, y mira bien el muro.','Idź na taras widokowy po drugiej stronie placu i obejrzyj dokładnie mur.'],rz0:()=>[CYRKIEL()],rz:()=>[{...POLOWKA(),es:'el trozo de foto',pl:'kawałek zdjęcia',czyn:'Sácalo del muro',R:.24,wys:.02,n:[
-   [null,'Es la otra mitad. Alguien llega corriendo: una bata azul y un pincel en la mano izquierda. La cara no se ve.','To druga połowa. Ktoś wbiega na zdjęcie: niebieski fartuch, a w lewej ręce pędzel. Twarzy nie widać.',[['A ver qué hay detrás.','Zobaczmy, co jest z tyłu.'],['La cara de El Zorro, por fin entera.','Pyszczek Zorra, nareszcie w całości.']],{obraz:'vieja2'}],
+   [null,'Es la otra mitad. Alguien llega corriendo: una bata azul y un pincel en la mano izquierda. La cara no se ve.','To druga połowa. Ktoś wbiega na zdjęcie: niebieski fartuch, a w lewej ręce pędzel. Twarzy nie widać.',[['A ver qué hay detrás.','Zobaczmy, co jest z tyłu.'],['La cara de El Zorro, por fin entera.','Pyszczek Zorra, nareszcie w całości.']],{obraz:'vieja2c'}],
    [null,'Detrás había una lista de nombres. La tinta se ha ido. Pero alguien rascó uno, y el rasguño sigue ahí: círculos pequeños, todos iguales.','Na odwrocie była lista imion. Atrament zniknął. Ale jedno imię ktoś wydrapał i to zostało: małe kółka, wszystkie jednakowe.',[
-    ['Querían borrar un nombre, y es el único que ha dejado huella.','Ktoś chciał usunąć jedno imię i właśnie po nim został ślad.','>'],['Con la mano no salen círculos así.','Ręką nie da się zrobić takich kółek.','>']],{obraz:'dorso'}]]}]},
+    ['Querían borrar un nombre, y es el único que ha dejado huella.','Ktoś chciał usunąć jedno imię i właśnie po nim został ślad.','>'],['Con la mano no salen círculos así.','Ręką nie da się zrobić takich kółek.','>']],{obraz:'dorsoc'}]]}]},
  {c:['Alguien rascó un nombre con algo que hace círculos perfectos. ¿De quién es? Enséñale la media foto.','Ktoś wydrapał imię czymś, co robi idealne kółka. Czyje to? Pokaż tej osobie pół zdjęcia.'],rz0:()=>[CYRKIEL()],oddaj:'luis',p:['¿Estos círculos son tuyos?','Te kółka są twoje?'],nie:{
    paco:['¿Círculos? Yo hago panes. Nunca me salen redondos.','Kółka? Ja robię chleby. Nigdy nie wychodzą okrągłe.'],pedro:['Yo trabajo con sierra y martillo. Eso es de alguien con mucha paciencia y muy buena punta.','Ja mam piłę i młotek. To robota kogoś, kto ma dużo cierpliwości i bardzo ostry szpic.'],ines:['Mis sellos hacen un círculo grande. Estos son de alguien que lo mide todo.','Moje stemple robią jedno duże kółko. Te są od kogoś, kto wszystko mierzy.'],ladron:['A mí no me mires. A esa foto yo solo le debo una oreja.','Na mnie nie patrz. Mam z tym zdjęciem wspólne tylko ucho.'],nico:['¡Círculos! Yo sé quién manda hacer círculos.','Kółka! Ja wiem, kto każe rysować kółka.'],maria:['No. Pero guárdala bien, que no se moje.','Nie. Ale schowaj to dobrze, żeby nie zamokło.'],inni:['No, eso no es mío.','Nie, to nie moje.']},r:[
   ['luis','No. … ¿Dónde la has encontrado? No, no me lo digas. Ya sé dónde.','Nie. … Gdzie to było? Nie, nie mów. Wiem gdzie.',[
@@ -93,7 +96,7 @@ export const FOTO=()=>({id:'foto',kto:'luis',po:['receta'],t:['La foto de la esc
   ['@t','luis','A todos. … Mañana. Déjame una noche más.','Wszystkim. … Jutro. Daj mi jeszcze jedną noc.','>'],
   ['@i','luis','A Inés. No va a decir «ya te lo dije». Lo va a pensar muy fuerte.','Inés. Nie powie: „a nie mówiłam”. Pomyśli to bardzo głośno.','>'],
   ['@g','luis','Gracias. La foto nueva sí la cuelgo. Mañana. Y si alguien te pregunta por la otra… tú verás.','Dziękuję. Nowe zdjęcie powieszę. Jutro. A jeśli ktoś zapyta o tamto… zrobisz, jak uważasz.','>']]},
- {c:['Mañana, después de las diez, ve a la escuela. Luis va a colgar la foto.','Jutro po 10:00 przyjdź pod szkołę. Luis będzie wieszać zdjęcie.'],jutro:1,h:[10,14],scena:[...SZKOLA(.9,6.0),3.4],npc:()=>({luis:[...SZKOLA(.35,4.75),KS+.2],ines:[...SZKOLA(2.75,4.85),KS-.5],nico:[...SZKOLA(1.95,5.65),KS+PI+.2],ladron:[...SZKOLA(3.35,5.75),KS-1.9]}),rz0:c=>[CYRKIEL(),...nasciane(c)],r:c=>[...({
+ {c:['Mañana, después de las diez, ve a la escuela. Luis va a colgar la foto.','Jutro po 10:00 przyjdź pod szkołę. Luis będzie wieszać zdjęcie.'],jutro:1,h:[10,14],scena:[...SZKOLA(3.0,6.2),3.2],npc:()=>({luis:[...SZKOLA(2.15,3.95),KS+.5,TU],ladron:[...SZKOLA(3.95,3.85),KS-1.9,TU],nico:[...SZKOLA(2.0,5.1),KS+2.0,TU],ines:[...SZKOLA(4.25,5.0),KS-1.6,TU]}),rz0:c=>[CYRKIEL(),...nasciane(c)],r:c=>[...({
   todos:[
    [null,'En la pared hay dos fotos: la nueva y la vieja, pegada con mucho cuidado. El Zorro busca su oreja con el dedo.','Na ścianie wiszą dwa zdjęcia: nowe i stare, sklejone bardzo starannie. Zorro szuka palcem swojego ucha.',[['¡Ahí está tu oreja!','Tu jest twoje ucho!',undefined,{l:{ladron:1}}],['Ha quedado muy bien.','Świetnie to wyszło.']],{obraz:'entera'}],
    ['ladron','Esa oreja es mía. Se nota. No me rompían a mí.','To moje ucho. Od razu widać. Nie o mnie im chodziło.'],
@@ -125,7 +128,7 @@ export const FOTO=()=>({id:'foto',kto:'luis',po:['receta'],t:['La foto de la esc
  stoi:c=>{const d=c.dz-c.z.dz;if(d<1)return null;
   if(c.w.lista==='ines'&&d<9){const D=['paco','maria','luz','rosa','pedro','kram','duende','luis'][(d-1)%8],q=W.DRZWI[D];if(q)return{ines:[q.x+sin(q.k)*.9+cos(q.k)*.55,q.z+cos(q.k)*.9-sin(q.k)*.55,q.k+PI-.5,{h:[17,17.8]}]}}
   if(c.w.lista==='nadie'&&d%3===1)return{luis:[-1.1,-30.3,PI+.15,{h:[18.2,19.2]}]};
-  if(c.w.lista==='todos'&&d%3===1)return{nico:[...SZKOLA(1.75,4.75),KS+PI-.15,{h:[10.1,10.9]}],luis:[...SZKOLA(.55,4.7),KS+.9,{h:[10.1,10.9]}]};return null},
+  if(c.w.lista==='todos'&&d%3===1)return{nico:[...SZKOLA(3.05,4.25),KS+PI,{h:[10.1,10.9]}],luis:[...SZKOLA(2.1,3.95),KS+1.1,{h:[10.1,10.9]}]};return null},
  potem:c=>({luis:c.w.hueco==='marca'?['Hoy me han preguntado por la marca azul. He dicho: «No lo sé todo». No ha pasado nada malo.','Pytali mnie dziś o niebieski ślad. Odpowiedziałem: „Nie wiem wszystkiego”. I nic złego się nie stało.']:['Esta mañana he pasado lista. En el silencio del final, alguien ha dicho «presente». Era el viento.','Mówiłem dziś rano listę obecności. W ciszy na końcu ktoś powiedział: „obecna”. To był wiatr.'],
   nico:['En la foto nueva no me moví. Bueno, un poco. Los ojos.','Na nowym zdjęciu się nie ruszałem. No, trochę. Oczami.'],
   ladron:c.w.lista==='todos'?['Tengo dos orejas y una pared. No está mal.','Mam dwoje uszu i ścianę. Nieźle.']:['En la foto nueva salgo entero. La he mirado dos veces.','Na nowym zdjęciu jestem cały. Dwa razy sprawdzałem.'],
@@ -165,7 +168,7 @@ posar(E,h){
       if(byl)return{es:`${N}, ahí. Y ${IM[byl][0]}, fuera, a esperar otra vez.`,pl:`${IM[kto][1]} tutaj. A ${IM[byl][1]} z powrotem do kolejki.`};
       if(dobrze(p,kto))return{es:[`${N}, ahí. Sí. Así era.`,`${N} ya sabe ponerse sin mirar. Bien.`,`${N}, ahí. Eso lo recuerdo hasta yo.`][KTOTO.indexOf(kto)%3],pl:[`${IM[kto][1]} tutaj. Tak. Tak było.`,`${IM[kto][1]} staje bez zastanowienia. Dobrze.`,`${IM[kto][1]} tutaj. To nawet ja pamiętam.`][KTOTO.indexOf(kto)%3]};
       return{es:`${N}, ahí. Mmm. En la foto antigua no era así.`,pl:`${IM[kto][1]} tutaj. Hmm. Na starym zdjęciu było inaczej.`}}});
-  return{rek:()=>[CYRKIEL()],npc(){const o={luis:naPolu([0,0]),...WIDZ()};for(const id of KTOTO){const p=m()[id];o[id]=p?naPolu(p):[...PUSTY(...KOLEJKA[id]),KP+.5]}return o},
+  return{rek:()=>[CYRKIEL()],npc(){const o={luis:naPolu([0,0]),...WIDZ()};for(const id of KTOTO){const p=m()[id];o[id]=p?naPolu(p):[...PUSTY(...KOLEJKA[id]),KP+.5,TU]}return o},
     opcje:id=>id==='luis'?[[['¿Colocamos a la gente?','Ustawiamy ludzi?'],start],[['¿Me enseñas la foto otra vez?','Pokażesz mi zdjęcie jeszcze raz?'],()=>pokaz(E,h,id)],[['¿Cómo estabais colocados?','Jak wtedy staliście?'],()=>{const [es,pl]=podp();E.G.mow('luis',es+(E.c(h).sam?'':' El resto lo sabe la otra persona.'),pl,[{es:'Gracias, Luis.',pl:'Dziękuję, Luis.',f(){}}],{hist:1})}]]:[],miejsce:()=>PUSTY(-.35,8.4),start}},
 /* zdjęcie: dopóki aparat jest przy oku, wszyscy patrzą w morze, choć nikt ich o to nie prosił */
 retrato(E,h){const morze=X.V(MIRADOR[0],W.ziemia(0,-30)+1.2,MIRADOR[1]-20);

@@ -8,6 +8,7 @@ const T=`
 La pared está muy guapa sin foto.
 ¿Qué es esa mancha azul?|la mancha|plama|azul mancha qué
 Todos miran hacia el mismo lado.|mirar|patrzeć|todos miran lado mismo
+En el letrero todavía hay letras.|el letrero|szyld|letrero letras escrito pone
 Voy a hablar con Inés.|Inés|Inés|voy hablar vale claro
 Luis dice que la mancha es un fallo de la película.|la mancha|plama|fallo película azul luis
 Es verdad: hay un zapato.|el zapato|but|verdad zapato
