@@ -88,6 +88,7 @@ const mT=new THREE.Matrix4();
 const vN=V();function normalneB(b,T,no,i0=0,i1=b.n,j0=0,j1=b.m){const {n,m}=b,S=n+1,dx=SW.w/NX/b.k,dz=SW.d/NZ/b.k;for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const q=j*S+i;if(!i||!j||i===n||j===m){const x=b.X(i),z=b.Z(j);vN.set((ziemia(x-1,z)-ziemia(x+1,z))/2,1,(ziemia(x,z-1)-ziemia(x,z+1))/2)}else if(b.d){/* nad jaskinią są dwie warstwy: sąsiad to ta, która leży bliżej */const y=T[q],s=e=>Math.abs(b.d[e]-y)<Math.abs(b.h[e]-y)?b.d[e]:b.h[e];vN.set((s(q-1)-s(q+1))/(2*dx),1,(s(q-S)-s(q+S))/(2*dz))}else vN.set((T[q-1]-T[q+1])/(2*dx),1,(T[q-S]-T[q+S])/(2*dz));vN.normalize();no[q*3]=vN.x;no[q*3+1]=vN.y;no[q*3+2]=vN.z}}
 /* kolor ziemi w tym miejscu, żeby to, co stoi na łące, mogło się z nią zlać */
 export let barwaTerenu=null;
+export const DAL={p:null};
 export function krajobraz(){
   const n=(NX+1)*(NZ+1),ps=new Float32Array(n*3),ks=new Float32Array(n*3),us=new Float32Array(n*2),k=new THREE.Color(),W=NX+1;
   const barwa=(x,z,y,wn,h0)=>{const t=trawaTu(x,z,0,undefined,h0),f=fbm(x/90+3,z/90+3,12,3,140),mokro=gl(-24.6,-26,y);
@@ -111,10 +112,10 @@ export function krajobraz(){
     for(let j=0;j<=m;j++)for(let i=0;i<=n;i++){const q=j*S+i,x=b.X(i),z=b.Z(j);p.set([x,T[q],z],q*3);uv.set([x*.22,z*.22],q*2);barwa(x,z,T[q],D&&T===G&&D[q]-G[q]>1.2?1:0);c.set([k.r,k.g,k.b],q*3)}normalneB(b,T,no);
     for(let j=0;j<m;j++)for(let i=0;i<n;i++){const q=j*S+i,l=[q,q+1,q+S,q+S+1];/* otwory jaskini: czeluść w dnie sali i komin w łące (pozo.js) */if(D&&(otworJ(b.X(i),b.Z(j),T===D)||otworJ(b.X(i+1),b.Z(j),T===D)||otworJ(b.X(i),b.Z(j+1),T===D)||otworJ(b.X(i+1),b.Z(j+1),T===D)))continue;if(T===D&&(gX(i)<KRAWEDZ[0]-.01||gX(i+1)>KRAWEDZ[1]+.01||!l.some(e=>D[e]-G[e]>.02)))continue;ix.push(q,q+S,q+1,q+S,q+S+1,q+1)}
     const g=new THREE.BufferGeometry(),aP=new THREE.BufferAttribute(p,3),aN=new THREE.BufferAttribute(no,3),aK=new THREE.BufferAttribute(c,3);g.setAttribute('position',aP);g.setAttribute('normal',aN);g.setAttribute('color',aK);g.setAttribute('uv',new THREE.BufferAttribute(uv,2));g.setIndex(ix);const o=new THREE.Mesh(g,mat.teren);o.receiveShadow=true;o.castShadow=true;scena.add(o);if(!D)b.g={ps:p,ks:c,ns:no,aP,aN,aK}}}
-  // dal: dalszy ciąg wybrzeża i góry
+  // dal: dalszy ciąg wybrzeża i góry (punkty siatki bierze dal.js)
   const N=360,M=56,q=new THREE.BufferGeometry(),p2=[],k2=[],ix=[];for(let j=0;j<=M;j++)for(let i=0;i<=N;i++){const a=i/N*6.2832,r=150+Math.pow(j/M,2)*2600,x=20+Math.sin(a)*r,z=70+Math.cos(a)*r,wsr=x>SW.x+2&&x<SW.x+SW.w-2&&z>SW.z+2&&z<SW.z+SW.d-2,X=x/2600+9,Z=z/2600+9,gr=1-Math.abs(fbm(X,Z,7,6,160)*2-1),da=gl(-40,320,z+Math.abs(x-20)*.12),g0=da*gl(230,1500,r)*Math.pow(gr,1.7)*360*(.45+.8*fbm(X,Z,4,2,170));
     let h=wsr?-60:H(x,z)*gl(1200,300,r)+g0;if(z<-60)h=mix(h,-40,gl(-60,-130,z));p2.push(x,h,z);const s=fbm(X,Z,60,4,180),vv=gl(30,190,h);k2.push(mix(.32,.47,vv)*(.7+s*.6),mix(.34,.43,vv)*(.7+s*.6),mix(.15,.36,vv)*(.7+s*.6))}
-  for(let j=0;j<M;j++)for(let i=0;i<N;i++){const a=j*(N+1)+i,b=a+N+1;ix.push(a,b,a+1,b,b+1,a+1)}q.setAttribute('position',new THREE.Float32BufferAttribute(p2,3));q.setAttribute('color',new THREE.Float32BufferAttribute(k2,3));q.setIndex(ix);q.computeVertexNormals();scena.add(new THREE.Mesh(q,new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,side:THREE.DoubleSide})));
+  for(let j=0;j<M;j++)for(let i=0;i<N;i++){const a=j*(N+1)+i,b=a+N+1;ix.push(a,b,a+1,b,b+1,a+1)}q.setAttribute('position',new THREE.Float32BufferAttribute(p2,3));q.setAttribute('color',new THREE.Float32BufferAttribute(k2,3));q.setIndex(ix);q.computeVertexNormals();scena.add(new THREE.Mesh(q,new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,side:THREE.DoubleSide})));Object.assign(DAL,{p:p2,q,N,M});
   const mo=new THREE.Mesh(new THREE.PlaneGeometry(9000,9000).rotateX(-Math.PI/2),mat.morze);mo.position.set(0,MORZE,-4400);scena.add(mo);
   // rzeka na dnie kanionu
   const rp=[],ru=[],ri=[];for(let i=0;i<=120;i++){const [z,...x]=RZEKA.rzadRz(i),y=lustroRzeki(z);for(const s of [-1,1]){rp.push(x[s>0?1:0],y,z);ru.push(s,z*.1)}if(i<120){const a=i*2;ri.push(a,a+1,a+2,a+1,a+3,a+2)}}
@@ -299,7 +300,7 @@ export const JAMA={x:-107,z:98,k:2.2};
 /* ---------- rośliny: las do ścinania, sad, lawenda, zwierzęta ---------- */
 export const DRZEWA=[];
 let wzoryD=null;
-const wzory=()=>wzoryD||=[
+export const wzory=()=>wzoryD||=[
   ()=>{daj('kora',walec(.1,.26,6.2,8),0,3,0,0,0,0,0x9a7f68);for(let i=0;i<(dotyk?80:150);i++){const t=R(),a=R()*6.283,r=(1-t)*1.9*(.55+R()*.5)+.12;pek('sosna',Math.cos(a)*r,1.5+t*5.4,Math.sin(a)*r,Math.cos(a),.45,Math.sin(a),.95+R()*.5,.6+R()*.5)}},
   ()=>{for(const k of pien(0,0,0,1.7,.24,.55,3,0x93806a))korona('dab',k.x,k.y+.3,k.z,.95,.75,.95,dotyk?9:16,.95);korona('dab',0,4.1,0,2,1.4,2,dotyk?50:90,1.05)},
   ()=>{daj('kora',walec(.09,.17,3.4,8),0,1.6,0,0,0,.04,0xe4ded2);daj('kora',walec(.05,.09,1.7,7),.4,3.7,0,0,0,-.35,0xe4ded2);korona('dab',.1,4.2,0,1.3,1.7,1.3,dotyk?70:120,.72)}
