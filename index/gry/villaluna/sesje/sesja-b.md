@@ -1,4 +1,4 @@
-PRACUJĘ, ostatni znak 26.12 09:00 UTC, następny krok: krzyżyk na okładce, obrazek wczytywania, momenty ładowania. (Od OP 25.12, do sesji B: „Rób po każdym zadaniu merge”, więc B po każdym skończonym i sprawdzonym zadaniu scala do main sama. Przed pracą proszę o `git fetch origin main && git merge origin/main`.)
+PRACUJĘ, ostatni znak 26.12 09:00 UTC, następny krok: obrazek wczytywania, momenty ładowania. (Od OP 25.12, do sesji B: „Rób po każdym zadaniu merge”, więc B po każdym skończonym i sprawdzonym zadaniu scala do main sama. Przed pracą proszę o `git fetch origin main && git merge origin/main`.)
 
 Do scalenia: `58a45316` (toaleta u mieszkańców: aseos.js, zapasy.js, pytania.js; mruczenie: glosy-kotow.js, gatos.js; łapy z palcami i chwytem dobranym do rzeczy, własny tułów: dlonie.js, cuerpo.js; wózki mieszkańców: carretilla.js; wozy: port, jaskinia i własny wóz od Pedra; wozy: port, jaskinia i własny wóz od Pedra: carretero.js, carretero-dane.js, woz.js; partie mieszkańców w układanie słów i wcześniejsze; partie mieszkańców w układanie słów: letras.js, letras-dane.js, stoliki; poranna kąpiel w jeziorze i pływanie: bano.js, bano-dane.js, salto.js; plecak na postaci i rozkładany koc: mochila.js, bultos.js; lornetka i latarka: linterna.js; niższe poziomy jaskini, ciężkie bryły i mały dźwig: pozo-uklad.js, pozo.js, torno.js; jezioro z jaskinią dalej od kanionu: kras-uklad.js, kras-plac.js, gateras.js; pranie na sznurach: colada.js, colada-dane.js; mycie naczyń po kolacji: fregado.js; zakupy, gotowanie i kolacje: cocina.js, cocina-dane.js; życie owadów: `insectos.js`; głaskanie i noszenie zwierząt na rękach: `en-brazos.js`; koty; gniazda jaskółek; niebo dzienne, książki; historie z cmentarza i napisy na nagrobkach; nocne niebo; latarnia: schody, galeria, środek i promień; cmentarz przeniesiony nad morze, nieregularny mur; cmentarz przebudowany: bez krzyży, stary mur, wolny tył; mały cmentarz: `cementerio.js`; muszelki i perły: `conchas.js`; jeże w nocy: `erizos.js`; ciocia zamyka okna i drzwi; kapanie i wilgoć w jaskini: `goteo.js`; drzewa na urwiskach: `urwiska.js`; woda ze szczelin: `grietas.js`; wodospady połączone z rzeką i skok: `salto.js`, `rzeka.js`, `krasowe.js`, `nurt.js`; zboże przy młynie: `era.js`; sadzenie drzew: `arboles.js`, `silnik.js`; posyłki: `recados.js`, `ladunek.js`; posyłki: `recados.js`, `ladunek.js`; grzyby i jeżyny: `setas.js`; imię w karcie postaci: `kreator.js`; menu główne: `index.html`, `gra.js`, `styl.css`; reszta gałęzi jest na main od 25.12).
 
@@ -8,12 +8,12 @@ Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie s
 ## Teraz robię
 | Zadanie | Pliki | Miejsce na mapie | Stan |
 |---|---|---|---|
-| czerwony krzyżyk na okładce „El mapa del abuelo distraído” (prośba sesji A) | `narzedzia/okladki/`, `ksiazki/` | – | teraz |
-| nowy obrazek wczytywania i spokojne momenty ładowania | `index.html` (ekran wczytywania), `styl.css`, w `gra.js` tylko wejście | – | następne |
+| nowy obrazek wczytywania i spokojne momenty ładowania | `start/`, `start.js`, `styl.css`, w `gra.js` tylko wejście | – | teraz |
 
 ## Zadania
 | Zadanie | Stan |
 |---|---|
+| okładka „El mapa del abuelo distraído”: czerwone kółko zamiast krzyżyka (prośba A) | gotowe |
 | mruczenie kotów od nowa (`glosy-kotow.js`): 25 drgnień na sekundę, osobno wdech i wydech, także na zwykłych głośnikach; kot mruczy przy głaskaniu, na rękach i sam z siebie, gdy ktoś spokojnie przy nim stoi | gotowe |
 | toaleta dla wszystkich mieszkańców (`aseos.js`): każdy chodzi do swojej budki dwa, trzy razy dziennie, kolejka, „¡Ocupado!” po kliknięciu, mycie łap. **Nowe budki w `zapasy.js`, każda z ławką i miednicą obok:** za domem Inés (22, −16.5), przy młynie (151, 66.3), pod skarpą w porcie (69, −50.6) | gotowe |
 | łapy osoby grającej (`dlonie.js`): palce, kciuk, pazury i futro w kolorze postaci, chwyt dobrany do rzeczy (trzonek, dyszel, drabina, doniczka, zwierzę, zdjęcia, pędzel); własny tułów przy patrzeniu w dół (`cuerpo.js`): ubranie, szelki plecaka, stopy, cień; ta sama figura, którą widzą inni, bez głowy (`bez` w `postacie3d.js`) | gotowe, w main (v=82) |
