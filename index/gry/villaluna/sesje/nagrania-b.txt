@@ -564,3 +564,17 @@ N563|luis|La sal está en el estante. Yo no la toco: una vez me pasé.|cocina.js
 N564|luz|Prueba. Sopla un poco.|cocina.js
 N565|luz|Pues mañana, más.|cocina.js
 N566|luz|La sal está en el estante. Yo no la toco: una vez me pasé.|cocina.js
+N567|maria|Seca tú. El paño está ahí colgado.|cocina.js
+N568|maria|Gracias. Mis vacas nunca me ayudan con esto.|cocina.js
+N569|benito|Carmen cocina, yo friego. Tú seca, si quieres.|cocina.js
+N570|benito|Seco del todo. Ni una gota. Gracias.|cocina.js
+N571|kram|Claro. Yo mojo y tú secas. Y mientras, me cuentas algo.|cocina.js
+N572|kram|Mira qué manos. Si te cansas de tu casa, vente a la mía.|cocina.js
+N573|pedro|No hace falta. Bueno. Seca.|cocina.js
+N574|pedro|Bien secado.|cocina.js
+N575|ines|Sí, por favor. Hoy ya he andado bastante.|cocina.js
+N576|ines|Gracias. Con dos personas se acaba antes.|cocina.js
+N577|luis|Con mucho gusto. Yo friego, tú friegas: buen verbo para hoy.|cocina.js
+N578|luis|Un diez. En secar platos no hay nota más alta.|cocina.js
+N579|luz|Hay un hechizo para esto. Se llama agua caliente.|cocina.js
+N580|luz|Qué bien brilla. Eso no lo hace la magia.|cocina.js

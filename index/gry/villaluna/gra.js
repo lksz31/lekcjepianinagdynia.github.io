@@ -307,7 +307,7 @@ function wykonaj(kto,co,d){
   else if(co==='pr')return casa.host(kto,d);
   else if(co==='korba'||co==='ayuda'){korba.regula(kto,co,d)}
   else if(co==='woz'){if(!wozy.regula(kto,d))return}
-  else if(co==='lad'){if(!ladunek.regula(kto,d))return}else if(co==='brz'){if(!brazos.regula(kto,d))return}
+  else if(co==='lad'){if(!ladunek.regula(kto,d))return}else if(co==='brz'){if(!brazos.regula(kto,d))return}else if(co==='susz'){if(!cocina.regula(kto,d))return}
   else if(co==='kury'){if(!kury.regula(kto,d))return}
   else if(co==='molino'){if(!molino.regula(kto,d))return}
   else if(co==='faro'){if(!faro.regula(kto,d))return}
@@ -651,7 +651,7 @@ const sen=stworzSen({ja,P,S:()=>S,nr:()=>nr,imie,obecni,zrob,rozglos,powiedz,gos
 const goscina=stworzGoscine({npc,ja,P,nr:()=>nr,S:()=>S,osoby,mow,rzuca,doSiebie,poznaj,zrob,powiedz,lubGo,zapisz,DZ,wewn,zagadaj,podst,podejdz,otwarte,kartkuj:()=>DZ.kartkuj(.7),cel:id=>questy.cel(id)||wolanie.biegnie(id),lampa:d=>campanario.lampa(d),rozm:id=>corro.wRozmowie(id),uwaga:id=>corro.uwaga(id)});
 const casa=stworzCase({npc,ja,S:()=>S,P,gosc,zrob,rozglos,rozm:()=>corro.wRozmowie('rosa'),cel:id=>questy.cel(id),DZ,obecni:()=>Object.values(osoby).filter(o=>o.jest),wCioci,poznaj,zajeta:()=>!!alkowa.stan()});
 /* zakupy, gotowanie i kolacje mieszkańców */
-const cocina=stworzCocina({npc,ja,P,LUDZIE,S:()=>S,dom:domKogo,goscina,charla,wewn:()=>wewn(),rozm:id=>corro.wRozmowie(id),cel:id=>celOsoby(id),grunt:(x,z)=>W.grunt(x,z),drzwi:id=>W.DRZWI[id],zapisz:()=>zapisz(),mow:(id,es,pl,o)=>mow(id,es,pl,o||oCzym(id),{wolna:id}),doSiebie,lubGo,poznaj,szur,ton,DZ});
+const cocina=stworzCocina({zrob,rzuca,npc,ja,P,LUDZIE,S:()=>S,dom:domKogo,goscina,charla,wewn:()=>wewn(),rozm:id=>corro.wRozmowie(id),cel:id=>celOsoby(id),grunt:(x,z)=>W.grunt(x,z),drzwi:id=>W.DRZWI[id],zapisz:()=>zapisz(),mow:(id,es,pl,o)=>mow(id,es,pl,o||oCzym(id),{wolna:id}),doSiebie,lubGo,poznaj,szur,ton,DZ});
 const alkowa=stworzAlkowe({casa:()=>casa,npc,ja,S:()=>S,P,wCioci,rozm:()=>corro.wRozmowie('rosa'),cel:id=>questy.cel(id),DZ,goscina,obecni:()=>Object.values(osoby).filter(o=>o.jest),kartka});
 const nidos=stworzNidos({P,zapisz:()=>zapisz(),poznaj,mow:(id,es,pl)=>mow(id,es,pl,oCzym(id),{wolna:id}),cicho:()=>document.hidden||!!wewn()||historie.cisza()});
 const insectos=stworzInsectos({ja,kam,P,zapisz:()=>zapisz(),poznaj,mow:(id,es,pl)=>mow(id,es,pl,oCzym(id),{wolna:id}),otwarte:()=>otwarte(),cicho:()=>document.hidden||!!wewn()||historie.cisza()});

@@ -199,6 +199,7 @@ No lo sé.|no sé|nie wiem|se idea
 ¡Qué bien huele!|oler|pachnieć|huele bien olla comida
 Está muy rico.|rico|smaczny|rica bueno buena gusta
 Le falta sal.|la sal|sól|falta sal soso
+¿Te ayudo a fregar?|fregar|zmywać naczynia|ayudo ayudar ayuda fregar lavar platos secar
 ¿Puedo plantar un árbol?|plantar un árbol|sadzić drzewo|puedo plantar plantamos sembrar árbol arbolito hoyo fruta
 ¿Te ayudo a llevar algo?|llevar algo|zanieść coś|ayudo ayudar ayuda llevar paquete cesta recado
 Claro, yo lo llevo.|yo lo llevo|ja to zaniosę|claro llevo si vale

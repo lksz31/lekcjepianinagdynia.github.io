@@ -1,4 +1,4 @@
-PRACUJĘ, ostatni znak 26.12 00:20 UTC, następny krok: mieszkańcy myją naczynia. (Od OP 25.12, do sesji B: „Rób po każdym zadaniu merge”, więc B po każdym skończonym i sprawdzonym zadaniu scala do main sama. Przed pracą proszę o `git fetch origin main && git merge origin/main`.)
+PRACUJĘ, ostatni znak 26.12 00:45 UTC, następny krok: pranie na sznurach. (Od OP 25.12, do sesji B: „Rób po każdym zadaniu merge”, więc B po każdym skończonym i sprawdzonym zadaniu scala do main sama. Przed pracą proszę o `git fetch origin main && git merge origin/main`.)
 
 Do scalenia: `70cb57d6` (zakupy, gotowanie i kolacje: cocina.js, cocina-dane.js; życie owadów: `insectos.js`; głaskanie i noszenie zwierząt na rękach: `en-brazos.js`; koty; gniazda jaskółek; niebo dzienne, książki; historie z cmentarza i napisy na nagrobkach; nocne niebo; latarnia: schody, galeria, środek i promień; cmentarz przeniesiony nad morze, nieregularny mur; cmentarz przebudowany: bez krzyży, stary mur, wolny tył; mały cmentarz: `cementerio.js`; muszelki i perły: `conchas.js`; jeże w nocy: `erizos.js`; ciocia zamyka okna i drzwi; kapanie i wilgoć w jaskini: `goteo.js`; drzewa na urwiskach: `urwiska.js`; woda ze szczelin: `grietas.js`; wodospady połączone z rzeką i skok: `salto.js`, `rzeka.js`, `krasowe.js`, `nurt.js`; zboże przy młynie: `era.js`; sadzenie drzew: `arboles.js`, `silnik.js`; posyłki: `recados.js`, `ladunek.js`; posyłki: `recados.js`, `ladunek.js`; grzyby i jeżyny: `setas.js`; imię w karcie postaci: `kreator.js`; menu główne: `index.html`, `gra.js`, `styl.css`; reszta gałęzi jest na main od 25.12).
 
@@ -8,11 +8,12 @@ Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie s
 ## Teraz robię
 | Zadanie | Pliki | Miejsce na mapie | Stan |
 |---|---|---|---|
-| mieszkańcy myją naczynia po kolacji | `cocina.js`, `cocina-dane.js` | kuchnie w domach | w toku |
+| pranie na sznurach: mieszkańcy zdejmują je, składają i zanoszą do domu | nowy `colada.js`; w `gra.js` tylko podłączenie | sznury z praniem przy domach | w toku |
 
 ## Zadania
 | Zadanie | Stan |
 |---|---|
+| mycie naczyń po kolacji: kto sam gotuje, sam zmywa, u młynarzy zmywa Benito (zbiera talerze ze stołu); miska z haka, woda z dzbanka, zmywak, ścierka; gracz może wytrzeć talerze (stan wspólny `S.susz`, czynność `susz`) | gotowe, w main (`fregado.js`; stałe talerze ze stołu młynarzy w `familia.js` zastąpione ruchomymi). Nagrania N567–N580 |
 | zakupy i gotowanie: kto kupił coś u Loli, niesie to w siatce do domu i odkłada na blat (Rosa pod swoje drzwi, Duende od razu zjada marchewkę); wieczorem gotują maria 20:25, carmen 19:57, kram 20:55, pedro 21:06, ines 21:12, luis 21:24, luz 21:30, potem niosą talerz do stołu i jedzą; u młynarzy garnek stoi na stole, Carmen nalewa czterem, rozmowa przy kolacji; rano maria i carmen grzeją mleko; Paco je bagietkę | gotowe, w main (`cocina.js`, dania i teksty w `cocina-dane.js`; zmienione też `izby.js` – kuchenki i `DODATKI`, `goscina.js` – godziny `RYTM`, `charla.js` – `kupuje`, spotkanie `cena`). Kuchnia stoi tam, gdzie `GDZIE[dom]` w `cocina.js`; u pedra i ines doszedł mały stolik. Nagrania N516–N566 |
 | życie owadów: krowie placki na pastwisku (−61,48; −70,44; −58,38; −59,48; −70,40; codziennie jeden świeży), żuki toczą kulki, muchy, jajeczka, larwy, poczwarki, złotooki; mrowiska: 4,8/21; −44,6/14 (przy domu cioci); 140,6/70,6 (przy młynie); −58,7/31; klik „Míralo de cerca” pochyla się i patrzy z bliska | gotowe, w main (`insectos.js`). Wszystko liczy się z `S.dz` i `S.h`, bez nowych czynności w sieci |
 | głaskanie zwierząt kliknięciem (kot, kura, kogut, kurczę, jeż, krowa, owca), a po dłuższym przytrzymaniu branie na ręce i przenoszenie (kot, kura, kurczę, jeż); odstawione wracają same do siebie; stan wspólny `S.brz`, czynność `brz` | gotowe, w main (`en-brazos.js`; `nosz` w `gatos.js`, `kury.js`, `noszJeze` w `erizos.js`). Nowe zwierzę (np. pies, osioł): dopisać rodzaj w `rodz` w `gra.js` |

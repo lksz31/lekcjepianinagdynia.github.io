@@ -12,7 +12,7 @@ import {staj} from './chodzenie.js';
 import {RODZINA,DOMOWNICY} from './familia.js';
 const {V,mix,kl}=X,{sin,cos,PI,abs,min,max,hypot,atan2}=Math,obr=(k,c,t)=>k+atan2(sin(c-k),cos(c-k))*t,miek=t=>t*t*(3-2*t);
 /* wr: wraca, s: zasypia, w: wstaje, wy: wychodzi */
-export const RYTM={benito:{wr:20.2,s:22,w:6,wy:7.1},carmen:{wr:19.75,s:22.5,w:6.4,wy:8.1},nico:{wr:19.3,s:21.5,w:7,wy:7.8},trini:{wr:19.3,s:21.4,w:7.1,wy:7.8},paco:{wr:20.8,s:21.3,w:4.5,wy:7.4},maria:{wr:20.3,s:21.9,w:5.5,wy:7.2},ines:{wr:21,s:23,w:6.5,wy:7.6},luis:{wr:21.2,s:1,w:8,wy:8.6},pedro:{wr:20.9,s:22.5,w:6,wy:7.3},duende:{wr:20.4,s:5.6,w:8.6,wy:9},ladron:{wr:23.4,s:2.6,w:9.6,wy:10.2},luz:{wr:21.3,s:3.2,w:9.4,wy:9.8},kram:{wr:20.7,s:22.3,w:6,wy:7}};
+export const RYTM={benito:{wr:20.2,s:22,w:6,wy:7.1},carmen:{wr:19.75,s:22.5,w:6.4,wy:8.1},nico:{wr:19.3,s:21.5,w:7,wy:7.8},trini:{wr:19.3,s:21.4,w:7.1,wy:7.8},paco:{wr:20.8,s:21.3,w:4.5,wy:7.4},maria:{wr:20.3,s:22.3,w:5.5,wy:7.2},ines:{wr:21,s:23,w:6.5,wy:7.6},luis:{wr:21.2,s:1,w:8,wy:8.6},pedro:{wr:20.9,s:23,w:6,wy:7.3},duende:{wr:20.4,s:5.6,w:8.6,wy:9},ladron:{wr:23.4,s:2.6,w:9.6,wy:10.2},luz:{wr:21.3,s:3.2,w:9.4,wy:9.8},kram:{wr:20.7,s:22.8,w:6,wy:7}};
 /* kto zamyka na klucz i gdzie ten klucz leży; czujnosc: ile hałasu trzeba, żeby kogoś obudzić */
 /* kto zamyka na noc okiennice: María boi się chłodu, Luis spojrzeń, Pedro i Lola po prostu tak robią */
 const OKIEN={benito:1,maria:1,luis:1,pedro:1,kram:1},KLUCZ={luis:1,ines:1,kram:1},CZUJ={benito:1.35,carmen:.7,nico:1.2,trini:1.4,paco:1.25,maria:.9,ines:1,luis:1,pedro:1.5,duende:.8,ladron:.7,luz:.6,kram:.95},MOC={luz:.42,luis:.55};
@@ -20,7 +20,7 @@ const miedzy=(h,a,b)=>a<b?h>=a&&h<b:h>=a||h<b,los=(...a)=>{let h=2166136261;for(
 const DOBRZE={es:'Ya me voy.',pl:'Już idę.'},CO={paco:['amasar'],luis:['leer'],luz:['remover'],duende:['bailar']};
 /* w jednym domu może mieszkać kilka osób: dom ma swoją nazwę, a każdy domownik własne łóżko, krzesło i zajęcie */
 export const dom=id=>RODZINA[id]||id,mieszk=d=>[d,...Object.keys(RODZINA).filter(i=>RODZINA[i]===d)];
-const wlasny={},uSiebie=id=>{const d=DOMY[dom(id)];if(!d||d.id===id||!d.L)return d;return wlasny[id]??=(()=>{const o=DOMOWNICY[id],sw=(p,y)=>{const u=d.na(p.x,p.z);return{x:u.x,z:u.z,y:d.y+y,k:p.k+d.ry,g:p.g,gl:p.gl,sk:p.sk,s:p.s}},L=sw(o.loz,d.p2||.16),b=d.na(...o.loz.bok);L.bok={x:b.x,z:b.z};const moje={L,ST:sw(o.stol,.16),PRA:sw(o.pra,.16),kolK:o.kol,KU:d.KUkto===id?d.KUc:undefined,MES:d.KUkto===id?d.MES:undefined};return new Proxy(d,{get:(t,k)=>k in moje?moje[k]:t[k],set:(t,k,v)=>(t[k]=v,true)})})()};
+const wlasny={},uSiebie=id=>{const d=DOMY[dom(id)];if(!d||d.id===id||!d.L)return d;return wlasny[id]??=(()=>{const o=DOMOWNICY[id],sw=(p,y)=>{const u=d.na(p.x,p.z);return{x:u.x,z:u.z,y:d.y+y,k:p.k+d.ry,g:p.g,gl:p.gl,sk:p.sk,s:p.s}},L=sw(o.loz,d.p2||.16),b=d.na(...o.loz.bok);L.bok={x:b.x,z:b.z};const moje={L,ST:sw(o.stol,.16),PRA:sw(o.pra,.16),kolK:o.kol,KU:d.KUkto===id?d.KUc:undefined,MES:d.KUkto===id?d.MESc:undefined};return new Proxy(d,{get:(t,k)=>k in moje?moje[k]:t[k],set:(t,k,v)=>(t[k]=v,true)})})()};
 export function stworzGoscine(G){
   const {npc,ja,P,mow,rzuca,doSiebie,poznaj,zrob,powiedz,lubGo,zapisz,DZ}=G,S=()=>G.S(),wezw={},wroc={},kol={},stuk={};let halas=0,wDomu=null,bylaDeska=null,chrap=0,ladB=0,powiedziane={},ostrz=0;
   const lub=id=>P.lub?.[id]||0,dozw=id=>P.wst?.[dom(id)]===S().dz,zla=id=>(P.zly?.[dom(id)]||0)>=S().dz,domId=wn=>wn?wn.replace(/2$/,''):null,tuJa=()=>{const d=domId(G.wewn());return DOMY[d]?d:null};

@@ -499,6 +499,9 @@ temporal|chwilowy|łac. temporalis
 `;
 /* rzeczowniki z rodzajnikiem */
 export const RZECZOWN=`
+el estropajo|zmywak|pochodzenie niepewne, może od łac. stuppa „pakuły”
+el paño de cocina|ścierka kuchenna|
+el hechizo|zaklęcie|łac. facticius „zrobiony”
 la tabla de cortar|deska do krojenia|
 la cuchara de palo|drewniana łyżka|
 el plato hondo|głęboki talerz|
