@@ -34,8 +34,10 @@ export function stworzUszy({P,zapisz,Sluch,Lektor,ja,npc,LUDZIE,wolno,slyszy,zna
   function uslysz(t,{glos='zwykle',obce=0}={}){t=(t||'').trim();const pn=polecenie(t),punto=pn.co==='punto'&&!!pn.t;if(punto)t=pn.t;if(!t||!wolno())return null;const w=t.split(/\s+/).length;if(wolanie?.(t,glos,()=>!!kto(t,min(ZASIEG[glos],5))))return ost={t,glos,wolanie:1};
     if(obce>.34||w===1&&obce>0||/^(si|no|e|a|i|o|u|y|el|la|de|ke|un|es)$/.test(brzmi(t)))return ost={t,glos,obce,nic:1};
     const k=kto(t,ZASIEG[glos]);if(!k)return ost={t,glos,nikt:1};ost={...k,glos};const z=k.t[0].toUpperCase()+k.t.slice(1);mow(k.id,z,{punto,powitanie:POWIT.test(brzmi(k.t).trim()),glos,d:k.d});return ost}
+  /* ktoś stoi przy tablicy albo pod szyldem i mówi, ale nie do deski: woła sąsiada po imieniu albo się wita */
+  function doKogos(t){const k=kto(t||'',ZASIEG.zwykle);if(!k||k.jak!=='imie'&&!POWIT.test(brzmi(t).trim()))return false;const r=uslysz(t);return !!r&&!r.nic&&!r.nikt}
   const mozna=()=>!!ucho&&!ucho.blad&&P.tlo!==0&&!P.reka&&Sluch.samMik()&&(zgoda||Sluch.mialMik())&&(ucho.gotowe||!navigator.connection?.saveData)&&!document.hidden&&!Sluch.ktoSlucha()&&wolno();
   function stop(od=4000){if(!akt)return;akt=false;ucho.stop(od)}
   Sluch.naZajecie=()=>stop(0);
   function start(){akt=true;ucho.start((t,tekst,d)=>{if(!akt||t!=='kon')return;const g=d.db===undefined?'zwykle':miara.ocen(d.db,d.szum,d.szczyt);if(d.db!==undefined&&!(d.obce>.5))miara.ucz(d.db);uslysz(tekst,{glos:g,obce:d.obce||0})},{tlo:1,zwykle:miara.zwykle,gluche:()=>Lektor().trwa()}).then(ok=>{if(!ok)akt=false}).catch(()=>{akt=false;zeg=20})}
-  return{tyk(dt){zeg-=dt;if(zeg>0)return;zeg=.35;const m=mozna();if(m&&!akt)start();else if(!m&&akt)stop()},uslysz,kto,zImienia,miara,stan:()=>({akt,zgoda,mozna:mozna(),ost,glosn:P.glosn,db:ucho?.db,szum:ucho?.szum})}}
+  return{tyk(dt){zeg-=dt;if(zeg>0)return;zeg=.35;const m=mozna();if(m&&!akt)start();else if(!m&&akt)stop()},uslysz,doKogos,zgoda:()=>zgoda||!!Sluch.mialMik(),kto,zImienia,miara,stan:()=>({akt,zgoda,mozna:mozna(),ost,glosn:P.glosn,db:ucho?.db,szum:ucho?.szum})}}
