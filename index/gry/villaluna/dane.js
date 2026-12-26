@@ -2,6 +2,7 @@
 export const RZECZY={ // id → [hiszpański, polski, znaczek, cena w monetach]
  madera:['la madera','drewno','🪵',5],piedra:['la piedra','kamień','🪨',3],cobre:['el cobre','miedź','🟠',10],hierro:['el hierro','żelazo','⚙️',14],oro:['el oro','złoto','✨',34],cristal:['el cristal','kryształ','💎',28],reliquia:['el tesoro','skarb','🏺',70],
  plata:['la plata','srebro','🥈',24],cuarzo:['el cuarzo','kwarc','🔷',16],calcita:['la calcita','kalcyt','🔶',9],yeso:['el yeso','gips','⬜',6],
+ malaquita:['la malaquita','malachit','🟢',18],pirita:['la pirita','piryt','🟨',12],aragonito:['el aragonito','aragonit','🟤',20],fluorita:['la fluorita','fluoryt','🟣',26],
  tomate:['el tomate','pomidor','🍅',11],zanahoria:['la zanahoria','marchewka','🥕',9],maiz:['el maíz','kukurydza','🌽',14],calabaza:['la calabaza','dynia','🎃',22],fresa:['la fresa','truskawka','🍓',16],
  trigo:['el trigo','pszenica','🌾',7],harina:['la harina','mąka','🥣',17],
  niscalo:['el níscalo','rydz','🍄',7],boleto:['el boleto','borowik','🍄',9],mora:['la mora','jeżyna','🫐',2],limon:['el limón','cytryna','🍋',4],almendra:['la almendra','migdał','🌰',3],granada:['la granada','granat (owoc)','🔴',6],

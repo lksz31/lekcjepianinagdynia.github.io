@@ -584,3 +584,18 @@ N583|carmen|¿La has recogido tú? Mis hijos no saben ni dónde está la cuerda.
 N584|maria|No, que gotea. Vuelve esta tarde.|colada-dane.js
 N585|maria|Vale. Todo a la cesta. La sábana es la más pesada.|colada-dane.js
 N586|maria|Qué bien. Hoy las vacas cenan antes.|colada-dane.js
+N587|luz|¡Alabastro! Con una vela dentro parece de miel.|torno.js
+N588|luz|Qué piedra tan clara. Voy a hacer una lámpara.|torno.js
+N589|pedro|¡Para mí! De aquí salen cien bisagras.|torno.js
+N590|pedro|Buen mineral, pesa como un burro. Gracias.|torno.js
+N591|paco|¡Mármol! Frío y liso. Es para amasar.|torno.js
+N592|paco|Con esta piedra, los hojaldres me salen solos.|torno.js
+N593|luis|¡Una geoda! Mañana la abrimos en clase.|torno.js
+N594|luis|Por fuera es una patata. Por dentro, un cielo. ¡Gracias!|torno.js
+N595|pedro|Yo. Mi espalda ya no quiere subir piedras. La cuerda no se queja.|torno.js
+N596|pedro|La metes en la cesta. Tiras de la cuerda abajo o giras la manivela arriba. Entre dos, más rápido.|torno.js
+N597|luis|Otra cueva. Y debajo, un río que nadie ha seguido hasta el final.|torno.js
+N598|każda postać poza: luz|Eso le gusta a Luz. Pone una vela detrás y la piedra brilla.|torno.js
+N599|każda postać poza: pedro|Pedro hace bisagras y clavos con eso. Llévaselo a él.|torno.js
+N600|każda postać poza: paco|Paco quiere una mesa de mármol. La masa no se pega.|torno.js
+N601|każda postać poza: luis|Llévala a la escuela. Luis colecciona piedras raras.|torno.js

@@ -8,6 +8,7 @@ import {izba,umebluj} from './izby.js';
 import {buduj as okiennice} from './okiennice.js';
 import {zapasy} from './zapasy.js';
 import {SX,SZ,murStudni} from './studnia.js';import {bezTrawyKras,jezD,bagD,wKrasie,strumyk,osJaskini,szerJaskini,nadJaskinia,lejD} from './kras.js';
+import {podziemie,gruntPodziemi,wOtworze as otworJ} from './pozo-uklad.js';export {podziemie};
 import {naSchodach,doUV} from './klif.js';
 import {krasowe,dachK,barwaKrasu} from './krasowe.js';import {mogot} from './mogot-skala.js';import {faro,podlogaFaro} from './faro.js';import {mostek} from './mostek.js';
 import {alkowa} from './alcoba.js';import {wieza} from './wieza.js';
@@ -53,7 +54,7 @@ const lokC=(x,z)=>{const c=Math.cos(CIOCIA.ry),s=Math.sin(CIOCIA.ry),a=x-CIOCIA.
 /* −1 w piwnicy, 1 na strychu, 0 wszędzie indziej */
 export function poziom(x,z,y){if(Math.abs(x-CIOCIA.x)>6||Math.abs(z-CIOCIA.z)>6)return 0;const Y=y-CIOCIA.y-.22;if(Y>-.95&&Y<STR.y-.5)return 0;const [a,b]=lokC(x,z);return Y<0?a>PIW.x0-.1&&a<PIW.x1+.1&&b>PIW.z0-.1&&b<PIW.z1+.1?-1:0:Y<STR.y+2&&a>STR.x0&&a<STR.x1+.2&&Math.abs(b)<STR.z?1:0}
 export function grunt(x,z,y=1e9){
-  if(Math.abs(x-JASK.x)<90)return 0;if(poziom(x,z,y)<0)return CIOCIA.y+.22+PIW.y;
+  if(Math.abs(x-JASK.x)<90)return 0;if(y<-9.4&&podziemie(x,z,y))return gruntPodziemi(x,z,y);if(poziom(x,z,y)<0)return CIOCIA.y+.22+PIW.y;
   let h=ziemia(x,z);MOSTX.x=x;MOSTX.z=z;for(const p of podlogi){const a=x-p.x,b=z-p.z,X=a*p.c-b*p.s,Z=a*p.s+b*p.c;if(Math.abs(X)>p.a||Math.abs(Z)>p.b)continue;const q=p.nx?p.y+p.nx*X:p.y;if(q>h&&q<y+.7)h=q}
   const s=dachK(x,z);if(s!==null&&s>h&&s<y+.7)h=s;const m=x<147?podlogaMlyna(x,z,y):podlogaFaro(x,z,y);if(m!==null&&m>h)h=m;return h;
 }
@@ -85,6 +86,8 @@ export function zmienTeren(x0,z0,x1,z1,f){
 const mT=new THREE.Matrix4();
 /* ---------- krajobraz ---------- */
 const vN=V();function normalneB(b,T,no,i0=0,i1=b.n,j0=0,j1=b.m){const {n,m}=b,S=n+1,dx=SW.w/NX/b.k,dz=SW.d/NZ/b.k;for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const q=j*S+i;if(!i||!j||i===n||j===m){const x=b.X(i),z=b.Z(j);vN.set((ziemia(x-1,z)-ziemia(x+1,z))/2,1,(ziemia(x,z-1)-ziemia(x,z+1))/2)}else if(b.d){/* nad jaskinią są dwie warstwy: sąsiad to ta, która leży bliżej */const y=T[q],s=e=>Math.abs(b.d[e]-y)<Math.abs(b.h[e]-y)?b.d[e]:b.h[e];vN.set((s(q-1)-s(q+1))/(2*dx),1,(s(q-S)-s(q+S))/(2*dz))}else vN.set((T[q-1]-T[q+1])/(2*dx),1,(T[q-S]-T[q+S])/(2*dz));vN.normalize();no[q*3]=vN.x;no[q*3+1]=vN.y;no[q*3+2]=vN.z}}
+/* kolor ziemi w tym miejscu, żeby to, co stoi na łące, mogło się z nią zlać */
+export let barwaTerenu=null;
 export function krajobraz(){
   const n=(NX+1)*(NZ+1),ps=new Float32Array(n*3),ks=new Float32Array(n*3),us=new Float32Array(n*2),k=new THREE.Color(),W=NX+1;
   const barwa=(x,z,y,wn)=>{const t=trawaTu(x,z),f=fbm(x/90+3,z/90+3,12,3,140),mokro=gl(-24.6,-26,y);
@@ -92,7 +95,7 @@ export function krajobraz(){
     const pl=gl(-19,-23.2,y),dol=Math.abs(x-srodekKan(z))<22&&z>-50;k.lerp(new THREE.Color(1.55,1.36,1.02),pl);
     /* łachy: jasny, a tuż nad wodą mokry piasek; podcięty brzeg: ciemniejsza, świeżo odsłonięta ziemia */
     if(dol){const nad=y-lustroRzeki(z),la=lacha(x,z),sk=skarpa(x,z),fi=.93+.14*fbm(x/9+z/31,z/9,8,2,19);if(la>0)k.lerp(new THREE.Color(1.60*fi,1.38*fi,1.0*fi),la*gl(-1.2,-.2,nad));if(sk>0)k.lerp(new THREE.Color(1.12*fi,.84*fi,.56*fi),sk*gl(-.9,-.1,nad)*.9);if(nad<.34)k.multiplyScalar(1-.34*gl(.34,.06,nad)*Math.max(la,sk))}k.multiplyScalar(1-mokro*.35);
-    const po=Math.max(Math.abs(x+42)-10.5,Math.abs(z-64)-8.5);if(po<0)k.lerp(new THREE.Color(.62,.45,.34),gl(0,-1.2,po));if(wKrasie(x,z))barwaKrasu(x,z,y,k,wn);if(gdzie(x,z)>=0)barwaBrzegu(x,z,y,k);return k};
+    const po=Math.max(Math.abs(x+42)-10.5,Math.abs(z-64)-8.5);if(po<0)k.lerp(new THREE.Color(.62,.45,.34),gl(0,-1.2,po));if(wKrasie(x,z))barwaKrasu(x,z,y,k,wn);if(gdzie(x,z)>=0)barwaBrzegu(x,z,y,k);return k};barwaTerenu=(x,z,y)=>barwa(x,z,y,0);
   for(let j=0;j<=NZ;j++)for(let i=0;i<=NX;i++){const q=j*W+i,x=SW.x+i/NX*SW.w,z=SW.z+j/NZ*SW.d,y=HT[q];ps.set([x,y,z],q*3);us.set([x*.22,z*.22],q*2);barwa(x,z,y,0);ks.set([k.r,k.g,k.b],q*3)}
   const aP=new THREE.BufferAttribute(ps,3),aK=new THREE.BufferAttribute(ks,3),aU=new THREE.BufferAttribute(us,2),ns=new Float32Array(n*3),dx=SW.w/NX,dz=SW.d/NZ,v=V();
   for(let j=0;j<=NZ;j++)for(let i=0;i<=NX;i++){const h=(a,b)=>HT[kl(b,0,NZ)*W+kl(a,0,NX)];v.set((h(i-1,j)-h(i+1,j))/(2*dx),1,(h(i,j-1)-h(i,j+1))/(2*dz)).normalize();ns.set([v.x,v.y,v.z],(j*W+i)*3)}
@@ -106,7 +109,7 @@ export function krajobraz(){
   // gęste kawałki: ziemia, a nad jaskinią druga warstwa – łąka
   for(const b of GSY){const {n,m,h:G,d:D}=b,S=n+1;for(const T of D?[G,D]:[G]){const p=new Float32Array(S*(m+1)*3),c=new Float32Array(p.length),no=new Float32Array(p.length),uv=new Float32Array(S*(m+1)*2),ix=[];
     for(let j=0;j<=m;j++)for(let i=0;i<=n;i++){const q=j*S+i,x=b.X(i),z=b.Z(j);p.set([x,T[q],z],q*3);uv.set([x*.22,z*.22],q*2);barwa(x,z,T[q],D&&T===G&&D[q]-G[q]>1.2?1:0);c.set([k.r,k.g,k.b],q*3)}normalneB(b,T,no);
-    for(let j=0;j<m;j++)for(let i=0;i<n;i++){const q=j*S+i,l=[q,q+1,q+S,q+S+1];if(T===D&&(gX(i)<KRAWEDZ[0]-.01||gX(i+1)>KRAWEDZ[1]+.01||!l.some(e=>D[e]-G[e]>.02)))continue;ix.push(q,q+S,q+1,q+S,q+S+1,q+1)}
+    for(let j=0;j<m;j++)for(let i=0;i<n;i++){const q=j*S+i,l=[q,q+1,q+S,q+S+1];/* otwory jaskini: czeluść w dnie sali i komin w łące (pozo.js) */if(D&&(otworJ(b.X(i),b.Z(j),T===D)||otworJ(b.X(i+1),b.Z(j),T===D)||otworJ(b.X(i),b.Z(j+1),T===D)||otworJ(b.X(i+1),b.Z(j+1),T===D)))continue;if(T===D&&(gX(i)<KRAWEDZ[0]-.01||gX(i+1)>KRAWEDZ[1]+.01||!l.some(e=>D[e]-G[e]>.02)))continue;ix.push(q,q+S,q+1,q+S,q+S+1,q+1)}
     const g=new THREE.BufferGeometry(),aP=new THREE.BufferAttribute(p,3),aN=new THREE.BufferAttribute(no,3),aK=new THREE.BufferAttribute(c,3);g.setAttribute('position',aP);g.setAttribute('normal',aN);g.setAttribute('color',aK);g.setAttribute('uv',new THREE.BufferAttribute(uv,2));g.setIndex(ix);const o=new THREE.Mesh(g,mat.teren);o.receiveShadow=true;o.castShadow=true;scena.add(o);if(!D)b.g={ps:p,ks:c,ns:no,aP,aN,aK}}}
   // dal: dalszy ciąg wybrzeża i góry
   const N=360,M=56,q=new THREE.BufferGeometry(),p2=[],k2=[],ix=[];for(let j=0;j<=M;j++)for(let i=0;i<=N;i++){const a=i/N*6.2832,r=150+Math.pow(j/M,2)*2600,x=20+Math.sin(a)*r,z=70+Math.cos(a)*r,wsr=x>SW.x+2&&x<SW.x+SW.w-2&&z>SW.z+2&&z<SW.z+SW.d-2,X=x/2600+9,Z=z/2600+9,gr=1-Math.abs(fbm(X,Z,7,6,160)*2-1),da=gl(-40,320,z+Math.abs(x-20)*.12),g0=da*gl(230,1500,r)*Math.pow(gr,1.7)*360*(.45+.8*fbm(X,Z,4,2,170));

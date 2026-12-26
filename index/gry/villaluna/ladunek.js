@@ -1,6 +1,6 @@
 /* Rzeczy, które niesie się w łapach i wozi: skrzynki ze statku, kloce drewna. Każda leży w jednym miejscu naraz i to miejsce jest
    we wspólnym stanie: S.lad = {n: kolejny numer, r: {numer: {t – rodzaj, m – gdzie jest, …}}, dl: komu należy się podziękowanie}.
-   m: 'z' ziemia (x,y,z,k) · 'r' w łapach osoby (kto) · 'w' wóz (i) · 'p' platforma dźwigu (x,z,k w jej układzie) · 'b' pokład (s – miejsce)
+   m: 'z' ziemia (x,y,z,k) · 'r' w łapach osoby (kto) · 'w' wóz (i) · 'p' platforma dźwigu (x,z,k w jej układzie) · 'b' pokład albo kosz dźwigu nad jaskinią (s – miejsce: liczba na statku, 'gr0'–'gr2' w koszu)
       'n' niesie ją mieszkaniec (id) · 'd' oddana, stoi przy czyichś drzwiach · 'k' kłoda na koźle (j).
    Rodzaje dopisują inne pliki przez rodzaj(): statki.js towary, drwa.js drewno. */
 import * as X from './silnik.js';
@@ -19,7 +19,7 @@ export function uloz(l){const o={},sk=l.filter(([,q])=>!RODZAJE[q.t].dl),kl_=l.f
   const M=[[-.235,.28],[.235,.28],[-.235,-.28],[.235,-.28]],hs=[0,0];sk.forEach(([id,q],i)=>{const T=RODZAJE[q.t];if(i<4){o[id]=[M[i][0],D,M[i][1],0];hs[i>>1]=max(hs[i>>1],T.h);gora=max(gora,D+T.h)}else{const r=i-4;o[id]=[0,D+hs[r],r?-.28:.28,PI/2];gora=max(gora,D+hs[r]+T.h)}});
   let i=0,w=0;for(const [id,q] of kl_){const R=RODZAJE[q.t].h/2,n=w%2?3:4,j=i;o[id]=[(j-(n-1)/2)*R*2.08,gora+w*R*1.76,0,0];if(++i>=n){i=0;w++}}
   return o}
-export function stworzLadunek({ja,S,nr,osoby,npc,gosc,zrob,rozglos,dar,powiedz,wozy,odbij,wolno,DZ,poznaj,kartka,rzuca,kam,LUDZIE,wskaz,razem,mow,zagadaj,poklad,koziol,wdzieczny}){
+export function stworzLadunek({ja,S,nr,osoby,npc,gosc,zrob,rozglos,dar,powiedz,wozy,odbij,wolno,DZ,poznaj,kartka,rzuca,kam,LUDZIE,wskaz,razem,mow,zagadaj,poklad,koziol,wdzieczny,cesta}){
   const ob={};let doPodl=null;
   const L=()=>{const s=S();return s?(s.lad??={n:1,r:{},dl:[]}):{r:{},dl:[]}},wpis=()=>Object.entries(L().r).filter(([,q])=>RODZAJE[q.t]);
   const mamE=()=>wpis().find(([,q])=>q.m==='r'&&q.kto===nr()),mam=()=>{const e=mamE();return e?{id:e[0],...e[1]}:null},nesie=kto=>wpis().some(([,q])=>q.m==='r'&&q.kto===kto);
@@ -35,6 +35,7 @@ export function stworzLadunek({ja,S,nr,osoby,npc,gosc,zrob,rozglos,dar,powiedz,w
     else{if(q.m!=='r'||q.kto!==kto)return false;const pusc=o=>{czysc(q);Object.assign(q,o)};
       if(d.co==='woz'){if(!S().wozy?.[d.i]||pelny(d.i,q.t))return powiedz(kto,{k:'En el carro no cabe nada más.'}),false;pusc({m:'w',i:d.i})}
       else if(d.co==='poloz'){if(![d.x,d.y,d.z,d.k].every(isFinite))return false;const o={x:+d.x.toFixed(2),z:+d.z.toFixed(2),k:+d.k.toFixed(2)};if(d.p)pusc({m:'p',...o});else if(T.dla&&przyDrzwiach(q.t,d.x,d.z)){pusc({m:'d',y:+d.y.toFixed(2),dz:S().dz,...o});l.dl.push({kto,t:q.t})}else pusc({m:'z',y:+d.y.toFixed(2),dz:S().dz,...o})}
+      else if(d.co==='cesta'){const s=cesta?.();if(!s)return powiedz(kto,{k:'En la cesta no cabe nada más.'}),false;pusc({m:'b',s})}
       else if(d.co==='koziol'){const j=String(d.j);if(!T.dl||!koziol(j)||wpis().some(([,o])=>o.m==='k'&&o.j===j))return false;pusc({m:'k',j})}
       else if(d.co==='daj'){if(T.dla!==d.kto)return false;pusc({m:'n',id:d.kto,h:S().dz*24+S().h});l.dl.push({kto,t:q.t})}
       else return false}
@@ -61,7 +62,7 @@ export function stworzLadunek({ja,S,nr,osoby,npc,gosc,zrob,rozglos,dar,powiedz,w
   function tyk(dt){const l=L();for(const id in ob)if(!l.r[id])usun(id);maja.clear();const wz={};for(const t in RODZAJE)RODZAJE[t].cel.set(0,-999,0);let nd={};
     for(const [id,q] of wpis()){const o=widok(id,q),T=RODZAJE[q.t],kl_=q.m+(q.i??'')+(q.m==='z'?q.y:''),nowe=o.m!==kl_;o.m=kl_;o.p.r=0;o.g.visible=!ja.jask;
       const e=nowe?1:1-Math.exp(-dt*10);
-      if(q.m==='z'||q.m==='d'){rodzic(o,scena);o.g.position.set(q.x,q.y,q.z);if(nowe&&T.dl){const a=sin(q.k)*T.d/2,b=cos(q.k)*T.d/2;o.pch=-atan2(W.grunt(q.x+a,q.z+b,q.y+.4)-W.grunt(q.x-a,q.z-b,q.y+.4),T.d)}o.g.rotation.set(T.dl?o.pch:0,q.k,0);Object.assign(o.p,{x:q.x,z:q.z,y:q.y,r:T.dl?.26:.24})}
+      if(q.m==='z'||q.m==='d'){rodzic(o,scena);o.g.position.set(q.x,q.y,q.z);if(nowe&&T.dl){const a=sin(q.k)*T.d/2,b=cos(q.k)*T.d/2;o.pch=-atan2(W.grunt(q.x+a,q.z+b,q.y+.4)-W.grunt(q.x-a,q.z-b,q.y+.4),T.d)}o.g.rotation.set(T.dl?o.pch:0,q.k,0);Object.assign(o.p,{x:q.x,z:q.z,y:q.y,poz:-W.podziemie(q.x,q.z,q.y)-1||0,r:T.dl?.26:.24});if(o.p.poz===-1)o.p.poz=0}
       else if(q.m==='k'){rodzic(o,scena);const p=koziol(q.j);if(!p){o.g.visible=false;continue}o.g.position.set(p.x,p.y,p.z);o.g.rotation.set(0,p.k,0)}
       else if(q.m==='p'){rodzic(o,winda.gr);o.g.position.set(q.x,0,q.z);o.g.rotation.set(0,q.k,0);_a.set(q.x,0,q.z);winda.gr.updateMatrixWorld();winda.gr.localToWorld(_a);Object.assign(o.p,{x:_a.x,z:_a.z,y:_a.y,r:.24})}
       else if(q.m==='w'){const w=wozy.widok(q.i);if(!w){o.g.visible=false;continue}const u=(wz[q.i]??=uloz(naWozie(q.i)))[id];rodzic(o,w.p);_b.set(u[0],u[1],u[2]);nowe?o.g.position.copy(_b):o.g.position.lerp(_b,e);o.g.rotation.set(0,u[3],0)}

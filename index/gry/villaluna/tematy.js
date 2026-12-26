@@ -2,6 +2,13 @@
    Wiersz: zdanie | temat w dymku | znaczenie | inne słowa, po których widać, że mowa o tym samym.
    Bez tematu: zdanie od czapy. Mieszkaniec je zrozumie, jeśli ktoś naprawdę tak powie, ale nic do niego nie zachęca. */
 const T=`
+¿Quién hizo la grúa de la cueva?|la grúa|dźwig|quien hizo construyo cueva pedro
+¿Cómo saco una piedra grande de la cueva?|la piedra grande|duży kamień|sacar subir cesta cueva cuerda
+¿Qué hay debajo de la cueva?|debajo de la cueva|pod jaskinią|abajo rio fondo profundo sima
+¿Para quién es el alabastro?|el alabastro|alabaster|quien para luz piedra blanca
+¿Para quién es este hierro?|el hierro|żelazo|quien para pedro mineral mena
+¿Para quién es el mármol?|el mármol|marmur|quien para paco mesa piedra
+¿Para quién es la geoda?|la geoda|geoda|quien para luis cristales piedra
 Huele muy bien.|el olor|zapach|huele pan rico
 ¿A qué hora abres?|la hora|godzina|abres abre horario cuando
 Mi zapato es un lunes.

@@ -259,6 +259,7 @@ oeste|zachód (kierunek)|ang. west
 `;
 /* przymiotniki i zaimki: końcówki -o, -a, -os, -as albo -e, -es */
 export const PRZYM=`
+liso|gładki|pochodzenie niepewne
 callejero|bezpański, uliczny|od calle, łac. callis „ścieżka”
 empapado|przemoczony|od papa „papka”
 presumido|wystrojony, próżny|od presumir „chwalić się”
@@ -498,7 +499,22 @@ gratis|za darmo|łac. gratis
 temporal|chwilowy|łac. temporalis
 `;
 /* rzeczowniki z rodzajnikiem */
-export const RZECZOWN=`la gatera|gatera, otwór dla kota; w jaskini: bardzo ciasne przejście|od gato „kot”
+export const RZECZOWN=`la sima|czeluść, bardzo głęboka dziura w ziemi|pochodzenie niepewne, słowo używane od średniowiecza
+la espuerta|duży kosz z dwoma uchami, pleciony z trawy espartu|łac. sporta „kosz”
+el esparto|esparto: twarda trawa, z której plecie się kosze i sznury|łac. spartum, z gr. spárton „sznur”
+el alabastro|alabaster: jasny kamień, przez który przechodzi światło|łac. alabaster, z gr. alábastros
+la mena|ruda: kamień, z którego robi się metal|prawdopodobnie z języków celtyckich
+el mineral|minerał, ruda|średn.-łac. minerale, od minera „kopalnia”
+la mina|kopalnia|fr. mine, prawdopodobnie z języków celtyckich
+el minero|górnik|od mina „kopalnia”
+el torno|kołowrót, wałek, na który nawija się linę|łac. tornus, z gr. tórnos „narzędzie do toczenia”
+el bloque|blok, duży kawałek|fr. bloc
+la malaquita|malachit: zielony kamień|gr. maláchē „malwa”, bo ma kolor jej liści
+la pirita|piryt, „złoto głupców”|gr. pyr „ogień”, bo uderzony sypie iskrami
+el aragonito|aragonit: kamień, który rośnie jak krzaczek|od miejsca w Hiszpanii: Molina de Aragón
+la fluorita|fluoryt: fioletowe albo zielone kostki|łac. fluere „płynąć”
+el hojaldre|ciasto francuskie|łac. foliātilis, od folium „liść”
+la gatera|gatera, otwór dla kota; w jaskini: bardzo ciasne przejście|od gato „kot”
 el hito|kopczyk z kamieni pokazujący drogę, słupek graniczny|łac. fictus „wbity”
 la cornisa|półka skalna, gzyms|wł. cornice
 
@@ -1872,6 +1888,7 @@ la hojarasca|suche, opadłe liście|od hoja „liść”
 `;
 /* czasowniki; czwarte pole: zmiana w rdzeniu (ie, ue, i), y – z „y” w środku, albo własne formy */
 export const CZASOWN=`
+coleccionar|zbierać, kolekcjonować|od colección, łac. collectiō „zbieranie”
 descolgar|zdejmować (coś, co wisi)|des- „odwrócenie czynności” + colgar „wieszać”|ue
 enterrar|zakopywać, grzebać|od tierra „ziemia”
 chocar|zderzać się|prawdopodobnie dźwiękonaśladowcze

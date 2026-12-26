@@ -94,7 +94,7 @@ export function stworzStatki({ja,S,npc,gosc,rozglos,ladunek,zycie,rusz,questCel,
   let sek=null,wsiad=null,byla=false,cz=0,ost=null;
   /* ile sekund trwa rejs: ze wspólnego zegara, wygładzone, bo zegar gościa dostaje poprawki */
   function rejs(dt){const b=st();if(b?.e!==2){sek=null;return null}let p=(teraz()-b.t)*GODZ;if(p<-600)p+=24*GODZ;/* gość po północy: godzina już nowa, dzień jeszcze stary */if(sek===null||abs(p-sek)>4)sek=p;else sek+=dt+(p-sek-dt)*(1-Math.exp(-dt*1.2));return sek}
-  const naPokladzie=()=>ladunek.wpis().some(([,q])=>q.m==='b');
+  const naPokladzie=()=>ladunek.wpis().some(([,q])=>q.m==='b'&&typeof q.s==='number');
   function zaladuj(b){const n=b.nr||0;REJS(n).forEach((t,i)=>ladunek.dodaj(t,{m:'b',s:i}));b.nr=n+1}
   /* miejsca na pokładzie: dwa rzędy w ramie, za masztem */
   const MIEJSCA=[[.44,-1.08],[-.44,-1.02],[.44,-.32],[-.42,-.26],[.42,.46],[-.44,.50]];
