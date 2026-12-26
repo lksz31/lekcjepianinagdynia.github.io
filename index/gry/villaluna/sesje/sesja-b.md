@@ -8,7 +8,7 @@ Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie s
 ## Teraz robię
 | Zadanie | Pliki | Miejsce na mapie | Stan |
 |---|---|---|---|
-| **OPTYMALIZACJA, pilne, od OP** („od laggow boli głowa”): najpierw pomiary, potem poprawki bez zmiany wyglądu. Pliki dopiszę po pomiarach, zanim któryś ruszę; proszę na razie nie zmieniać `gra.js` (pętla rysowania) i `silnik.js` | na razie tylko pomiary | cała gra | w toku |
+| **OPTYMALIZACJA, pilne, od OP** („od laggow boli głowa”): najpierw pomiary, potem poprawki bez zmiany wyglądu. Wyniki: (1) zacięcia robią rzeczy budowane dopiero przy pierwszym podejściu (`conchas` ok. 400 ms, `setas` 50–100 ms, `muelle` 30 ms), programy karty układane przy pierwszym spojrzeniu i liczenie drogi mieszkańca (`chodzenie.js`, 40–50 ms); (2) zwykła klatka na placu: 1200 poleceń rysowania, 5 mln trójkątów, ok. 18 ms procesora. **Zasada od teraz: nic nie buduje się przy podejściu**, tylko zawczasu, w `zawczasu.js` (`zawczasu('nazwa',f)`; f wykona się w menu albo za obrazem wczytywania) | nowy `zawczasu.js`; `widac.js`, `prosciej.js`, `rozgrzewka.js`, `malarstwo.js`, `chodzenie.js`, `conchas.js`, `setas.js`, `muelle.js`; w `silnik.js` tylko `grupa`, `trawa`, `otoczenie` i światła; w `gra.js` tylko `rozmiar`, `klatka`, start | cała gra | w toku |
 | potem: twarda okładka książki (`libros`), **historia krainy** i jej ocena, **nowy plan mapy** (do zgody OP), scenariusz i storyboardy filmu, film; pogoda, jaskinia, kopalnia, więcej drzew, zwierzęta w wielu miejscach, małe zwierzęta do łapania, koty „w bochenek”; na końcu Twoje: zaproszenia, okna i haki, szkoła | – | – | potem |
 
 ## Zadania
