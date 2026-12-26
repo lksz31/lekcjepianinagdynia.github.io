@@ -90,13 +90,13 @@ const vN=V();function normalneB(b,T,no,i0=0,i1=b.n,j0=0,j1=b.m){const {n,m}=b,S=
 export let barwaTerenu=null;
 export function krajobraz(){
   const n=(NX+1)*(NZ+1),ps=new Float32Array(n*3),ks=new Float32Array(n*3),us=new Float32Array(n*2),k=new THREE.Color(),W=NX+1;
-  const barwa=(x,z,y,wn)=>{const t=trawaTu(x,z),f=fbm(x/90+3,z/90+3,12,3,140),mokro=gl(-24.6,-26,y);
+  const barwa=(x,z,y,wn,h0)=>{const t=trawaTu(x,z,0,undefined,h0),f=fbm(x/90+3,z/90+3,12,3,140),mokro=gl(-24.6,-26,y);
     k.setRGB(mix(1.12,mix(.42,.80,f),t),mix(1,mix(.88,1.02,f),t),mix(.86,.34,t));
     const pl=gl(-19,-23.2,y),dol=Math.abs(x-srodekKan(z))<22&&z>-50;k.lerp(new THREE.Color(1.55,1.36,1.02),pl);
     /* łachy: jasny, a tuż nad wodą mokry piasek; podcięty brzeg: ciemniejsza, świeżo odsłonięta ziemia */
     if(dol){const nad=y-lustroRzeki(z),la=lacha(x,z),sk=skarpa(x,z),fi=.93+.14*fbm(x/9+z/31,z/9,8,2,19);if(la>0)k.lerp(new THREE.Color(1.60*fi,1.38*fi,1.0*fi),la*gl(-1.2,-.2,nad));if(sk>0)k.lerp(new THREE.Color(1.12*fi,.84*fi,.56*fi),sk*gl(-.9,-.1,nad)*.9);if(nad<.34)k.multiplyScalar(1-.34*gl(.34,.06,nad)*Math.max(la,sk))}k.multiplyScalar(1-mokro*.35);
     const po=Math.max(Math.abs(x+42)-10.5,Math.abs(z-64)-8.5);if(po<0)k.lerp(new THREE.Color(.62,.45,.34),gl(0,-1.2,po));if(wKrasie(x,z))barwaKrasu(x,z,y,k,wn);if(gdzie(x,z)>=0)barwaBrzegu(x,z,y,k);return k};barwaTerenu=(x,z,y)=>barwa(x,z,y,0);
-  for(let j=0;j<=NZ;j++)for(let i=0;i<=NX;i++){const q=j*W+i,x=SW.x+i/NX*SW.w,z=SW.z+j/NZ*SW.d,y=HT[q];ps.set([x,y,z],q*3);us.set([x*.22,z*.22],q*2);barwa(x,z,y,0);ks.set([k.r,k.g,k.b],q*3)}
+  for(let j=0;j<=NZ;j++)for(let i=0;i<=NX;i++){const q=j*W+i,x=SW.x+i/NX*SW.w,z=SW.z+j/NZ*SW.d,y=HT[q];ps.set([x,y,z],q*3);us.set([x*.22,z*.22],q*2);barwa(x,z,y,0,y);ks.set([k.r,k.g,k.b],q*3)}
   const aP=new THREE.BufferAttribute(ps,3),aK=new THREE.BufferAttribute(ks,3),aU=new THREE.BufferAttribute(us,2),ns=new Float32Array(n*3),dx=SW.w/NX,dz=SW.d/NZ,v=V();
   for(let j=0;j<=NZ;j++)for(let i=0;i<=NX;i++){const h=(a,b)=>HT[kl(b,0,NZ)*W+kl(a,0,NX)];v.set((h(i-1,j)-h(i+1,j))/(2*dx),1,(h(i,j-1)-h(i,j+1))/(2*dz)).normalize();ns.set([v.x,v.y,v.z],(j*W+i)*3)}
   const aN=new THREE.BufferAttribute(ns,3),KX=8,KZ=6;siatkaT={ps,ks,ns,aP,aK,aN};

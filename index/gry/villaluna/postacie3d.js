@@ -45,23 +45,30 @@ export function warsztat(){
   return w;
 }
 function odl(b,x,y,z){
-  if(b.t){const {a,b:c}=b,ux=c[0]-a[0],uy=c[1]-a[1],uz=c[2]-a[2],px=x-a[0],py=y-a[1],pz=z-a[2],t=kl((px*ux+py*uy+pz*uz)/(ux*ux+uy*uy+uz*uz));return hypot(px-ux*t,py-uy*t,pz-uz*t)-(b.r1+(b.r2-b.r1)*t)}
-  let px=x-b.c[0],py=y-b.c[1],pz=z-b.c[2];if(b.m){const m=b.m;[px,py,pz]=[m[0]*px+m[4]*py+m[8]*pz,m[1]*px+m[5]*py+m[9]*pz,m[2]*px+m[6]*py+m[10]*pz]}
-  const [a,c,d]=b.r,k0=hypot(px/a,py/c,pz/d),k1=hypot(px/a/a,py/c/c,pz/d/d);return k1<1e-6?-min(a,c,d):k0*(k0-1)/k1;
+  if(b.t){const {a,b:c}=b,ux=c[0]-a[0],uy=c[1]-a[1],uz=c[2]-a[2],px=x-a[0],py=y-a[1],pz=z-a[2],t=kl((px*ux+py*uy+pz*uz)/(ux*ux+uy*uy+uz*uz)),X=px-ux*t,Y=py-uy*t,Z=pz-uz*t;return sqrt(X*X+Y*Y+Z*Z)-(b.r1+(b.r2-b.r1)*t)}
+  let px=x-b.c[0],py=y-b.c[1],pz=z-b.c[2];const m=b.m;if(m){const u=px,v=py,w=pz;px=m[0]*u+m[4]*v+m[8]*w;py=m[1]*u+m[5]*v+m[9]*w;pz=m[2]*u+m[6]*v+m[10]*w}
+  const r=b.r,a=r[0],c=r[1],d=r[2],X=px/a,Y=py/c,Z=pz/d,P=X/a,Q=Y/c,S=Z/d,k0=sqrt(X*X+Y*Y+Z*Z),k1=sqrt(P*P+Q*Q+S*S);return k1<1e-6?-min(a,c,d):k0*(k0-1)/k1;
 }
-function pole(br,x,y,z){let d=9;for(const b of br){const e=odl(b,x,y,z),h=max(b.k-abs(d-e),0)/b.k;d=min(d,e)-h*h*b.k*.25}return d}
+function pole(br,x,y,z){let d=9;for(let i=0;i<br.length;i++){const b=br[i],e=odl(b,x,y,z),h=max(b.k-abs(d-e),0)/b.k;d=min(d,e)-h*h*b.k*.25}return d}
+/* To samo pole, tylko szybciej, gdy pyta się o nie setki tysięcy razy: bryła, która leży dalej niż najbliższa znaleziona razem z miękkim
+   sklejeniem, niczego nie zmienia, więc wystarcza odległość od kuli, w której się mieści. [bryła, środek kuli, odległość >= (dystans − B)/A] */
+const kule=br=>br.map(b=>{if(b.t){const {a,b:c}=b,L=hypot(c[0]-a[0],c[1]-a[1],c[2]-a[2])/2;return{b,k:b.k,x:(a[0]+c[0])/2,y:(a[1]+c[1])/2,z:(a[2]+c[2])/2,A:1,B:L+max(b.r1,b.r2)}}const M=max(...b.r),m=min(...b.r);return{b,k:b.k,x:b.c[0],y:b.c[1],z:b.c[2],A:M/m,B:M}});
+function poleK(ku,x,y,z){let d=9;for(let i=0;i<ku.length;i++){const q=ku[i],k=q.k,X=x-q.x,Y=y-q.y,Z=z-q.z,g=q.A*(d+k)+q.B;if(g<=0||X*X+Y*Y+Z*Z>=g*g)continue;const e=odl(q.b,x,y,z),h=max(k-abs(d-e),0)/k;d=min(d,e)-h*h*k*.25}return d}
+/* tylko te bryły, które mogą coś znaczyć w promieniu 3 cm od punktu; d – pole w tym punkcie */
+const bliskie=(ku,x,y,z,d,w)=>{w.length=0;d+=ku.zap;for(let i=0;i<ku.length;i++){const q=ku[i],X=x-q.x,Y=y-q.y,Z=z-q.z,g=q.A*d+q.B;if(g>0&&X*X+Y*Y+Z*Z<g*g)w.push(q)}return w};
+function normK(ku,x,y,z,e=.004){const a=poleK(ku,x+e,y,z)-poleK(ku,x-e,y,z),b=poleK(ku,x,y+e,z)-poleK(ku,x,y-e,z),c=poleK(ku,x,y,z+e)-poleK(ku,x,y,z-e),l=hypot(a,b,c)||1;return[a/l,b/l,c/l]}
 function norm(br,x,y,z,e=.004){const a=pole(br,x+e,y,z)-pole(br,x-e,y,z),b=pole(br,x,y+e,z)-pole(br,x,y-e,z),c=pole(br,x,y,z+e)-pole(br,x,y,z-e),l=hypot(a,b,c)||1;return[a/l,b/l,c/l]}
 
 /* siatka z pola: jeden wierzchołek na komórkę przeciętą powierzchnią, dosunięty dokładnie do niej */
 export function siatka(br,s){
   const lo=[9,9,9],hi=[-9,-9,-9];for(const b of br){const p=b.t?[[b.a,b.r1],[b.b,b.r2]]:[[b.c,b.m?max(...b.r):b.r]];for(const [c,r] of p)for(let i=0;i<3;i++){const R=r[i]??r;lo[i]=min(lo[i],c[i]-R);hi[i]=max(hi[i],c[i]+R)}}
-  const n=[0,1,2].map(i=>{lo[i]-=s*2;return Math.ceil((hi[i]+s*2-lo[i])/s)+1}),[A,B,C]=n,F=new Float32Array(A*B*C),I=(i,j,k)=>(k*B+j)*A+i;
-  for(let k=0;k<C;k++)for(let j=0;j<B;j++)for(let i=0;i<A;){const d=pole(br,lo[0]+i*s,lo[1]+j*s,lo[2]+k*s);F[I(i,j,k)]=d;let q=1;const skok=(d/s*.5|0)-1;while(skok>0&&q<=skok&&i+q<A){F[I(i+q,j,k)]=d;q++}i+=q} // daleko od powierzchni można przeskoczyć kilka pól
+  const n=[0,1,2].map(i=>{lo[i]-=s*2;return Math.ceil((hi[i]+s*2-lo[i])/s)+1}),[A,B,C]=n,F=new Float32Array(A*B*C),I=(i,j,k)=>(k*B+j)*A+i,ku=kule(br),bl=[];ku.zap=1.3*max(...br.map(b=>b.k))+.06;
+  for(let k=0;k<C;k++)for(let j=0;j<B;j++)for(let i=0;i<A;){const d=poleK(ku,lo[0]+i*s,lo[1]+j*s,lo[2]+k*s);F[I(i,j,k)]=d;let q=1;const skok=(d/s*.5|0)-1;while(skok>0&&q<=skok&&i+q<A){F[I(i+q,j,k)]=d;q++}i+=q} // daleko od powierzchni można przeskoczyć kilka pól
   const id=new Int32Array(A*B*C).fill(-1),P=[],E=[];for(let a=0;a<8;a++)for(let b=0;b<3;b++)if(!(a>>b&1))E.push([a,a|1<<b]);
   for(let k=0;k<C-1;k++)for(let j=0;j<B-1;j++)for(let i=0;i<A-1;i++){let m=0;const v=[];for(let a=0;a<8;a++){v[a]=F[I(i+(a&1),j+(a>>1&1),k+(a>>2&1))];if(v[a]<0)m|=1<<a}if(!m||m===255)continue;
     let x=0,y=0,z=0,q=0;for(const [a,b] of E)if(v[a]<0!==v[b]<0){const t=v[a]/(v[a]-v[b]);x+=(a&1)+((b&1)-(a&1))*t;y+=(a>>1&1)+((b>>1&1)-(a>>1&1))*t;z+=(a>>2&1)+((b>>2&1)-(a>>2&1))*t;q++}
-    let p=[lo[0]+(i+x/q)*s,lo[1]+(j+y/q)*s,lo[2]+(k+z/q)*s];for(let u=0;u<2;u++){const d=kl(pole(br,...p),-s*.5,s*.5),N=norm(br,...p);p=p.map((c,h)=>c-N[h]*d)}id[I(i,j,k)]=P.length/3;P.push(...p)}
-  const X=[],N=new Float32Array(P.length);for(let i=0;i<P.length;i+=3)N.set(norm(br,P[i],P[i+1],P[i+2],.006),i);
+    let p=[lo[0]+(i+x/q)*s,lo[1]+(j+y/q)*s,lo[2]+(k+z/q)*s];for(let u=0;u<2;u++){const d0=poleK(ku,p[0],p[1],p[2]),d=kl(d0,-s*.5,s*.5),N=normK(bliskie(ku,p[0],p[1],p[2],d0,bl),p[0],p[1],p[2]);p=[p[0]-N[0]*d,p[1]-N[1]*d,p[2]-N[2]*d]}id[I(i,j,k)]=P.length/3;P.push(...p)}
+  const X=[],N=new Float32Array(P.length);for(let i=0;i<P.length;i+=3)N.set(normK(bliskie(ku,P[i],P[i+1],P[i+2],poleK(ku,P[i],P[i+1],P[i+2]),bl),P[i],P[i+1],P[i+2],.006),i);
   const tr=(a,b,c)=>{const u=[0,1,2].map(i=>P[b*3+i]-P[a*3+i]),v=[0,1,2].map(i=>P[c*3+i]-P[a*3+i]),g=(u[1]*v[2]-u[2]*v[1])*(N[a*3]+N[b*3]+N[c*3])+(u[2]*v[0]-u[0]*v[2])*(N[a*3+1]+N[b*3+1]+N[c*3+1])+(u[0]*v[1]-u[1]*v[0])*(N[a*3+2]+N[b*3+2]+N[c*3+2]);g>0?X.push(a,b,c):X.push(a,c,b)};
   for(let k=1;k<C-1;k++)for(let j=1;j<B-1;j++)for(let i=1;i<A-1;i++){const m=F[I(i,j,k)]<0;for(const [e,q] of [[I(i+1,j,k),[[0,0,0],[0,-1,0],[0,-1,-1],[0,0,-1]]],[I(i,j+1,k),[[0,0,0],[-1,0,0],[-1,0,-1],[0,0,-1]]],[I(i,j,k+1),[[0,0,0],[-1,0,0],[-1,-1,0],[0,-1,0]]]])if(F[e]<0!==m){const [a,b,c,d]=q.map(o=>id[I(i+o[0],j+o[1],k+o[2])]);if(a<0||b<0||c<0||d<0)continue;tr(a,b,c);tr(a,c,d)}}
   return{P,N,X};
