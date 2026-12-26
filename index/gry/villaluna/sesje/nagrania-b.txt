@@ -732,3 +732,8 @@ N731|ladron|El retrete está fuera, detrás de la torre. La puerta tiene una lun
 N732|rosa|Todavía gotea, cariño. Esta tarde estará seca.|colada-dane.js
 N733|rosa|Claro. Huele la sábana antes de doblarla: eso es el sol.|colada-dane.js
 N734|rosa|Qué bien doblado. Hoy duermes en sábanas limpias.|colada-dane.js
+N735|paco|Les echo las migas del pan de ayer. Y mira cómo me lo agradecen: el tejado, blanco.|palomas.js
+N736|maria|Cuando se van todas a la vez, miro quién viene.|palomas.js
+N737|luis|Siempre vuelven al mismo sitio. No necesitan leer el nombre de la calle.|palomas.js
+N738|ines|Una paloma bien enseñada lleva una carta. Estas solo saben dejar manchas.|palomas.js
+N739|luz|De noche duermen en la torre, todas en fila. Mira hacia arriba antes de acostarte.|palomas.js

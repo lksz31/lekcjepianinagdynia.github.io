@@ -96,6 +96,7 @@ He visto un escarabajo con una bola.|el escarabajo|żuk|visto escarabajo bola
 ¿Qué insecto tiene los ojos de oro?|el insecto|owad|insecto ojos oro crisopa
 Mira a quién traigo.|en brazos|na rękach|mira traigo animal brazos
 Hay un nido de golondrinas en tu casa.|el nido|gniazdo|golondrinas golondrina pájaros nido
+Hay palomas en tu tejado.|las palomas|gołębie|palomas paloma tejado pájaros
 ¿Está torcido el muelle?|el muelle|pomost|torcido recto
 ¿Quién plantó el ciprés pequeño?|el ciprés pequeño|mały cyprys|plantar arbol madera
 ¿Queda sitio en el cementerio?|el cementerio|cmentarz|sitio quedar
