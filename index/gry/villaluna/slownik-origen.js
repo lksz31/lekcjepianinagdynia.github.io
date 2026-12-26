@@ -292,6 +292,13 @@ automático|automatyczny|gr. automatos „samorzutny”
 azul|niebieski|pers. lāzaward „lapis lazuli”; por. „lazur”
 bajo|niski|łac. bassus; por. „bas”
 barato|tani|od baratar „handlować”
+violeta|fioletowy|od la violeta „fiołek”
+lila|liliowy|przez francuski z arabskiego līlak „bez”
+celeste|błękitny|łac. caelestis „niebiański”
+turquesa|turkusowy|od „turecki”: tamtędy przywożono ten kamień
+morado|fioletowy|od mora „morwa, jeżyna”
+honrado|uczciwy|od honra „cześć, honor”, łac. honor
+delicado|delikatny; wybredny|łac. delicatus „wyszukany”
 bastante|dość, sporo|od bastar „wystarczać”
 blando|miękki|łac. blandus „łagodny”
 jugoso|soczysty|od jugo „sok”, łac. sucus
@@ -1600,7 +1607,6 @@ el horario|rozkład godzin|łac. horarium, od hora „godzina”
 el litro|litr|fr. litre, z grec. litra (dawna miara)
 la gasolina|benzyna|od gas „gaz” z zakończeniem jak w nazwach substancji
 la garganta|gardło|od rdzenia garg-, który naśladuje dźwięk bulgotania
-honrado|uczciwy|od honra „cześć, honor”, łac. honor
 la infusión|napar|łac. infusio „wlewanie”
 el flan|budyń z karmelem|fr. flan, z germ. flado „placek”
 el lujo|luksus|łac. luxus „zbytek”
@@ -1611,6 +1617,21 @@ tacaño|skąpy|pochodzenie niepewne, może od hebrajskiego słowa „układ, pla
 alrededor|dookoła|dawniej al derredor, z łac. retro „do tyłu”
 la almendra|migdał|łac. amygdala, z greki
 el rocío|rosa (krople na trawie o świcie)|łac. roscidus „zroszony”; por. rociar „spryskiwać”
+el animal|zwierzę|łac. animal „istota żywa”, od anima „oddech”
+la pedalada|naciśnięcie pedału, jeden obrót|od pedal, a to od łac. pes, pedis „stopa”
+el cric|„skrzyp” (odgłos)|naśladuje dźwięk
+el crac|„trach” (odgłos)|naśladuje dźwięk
+el sabor|smak|łac. sapor, jak saber „smakować; wiedzieć”
+la venta|sprzedaż|od vender, łac. vendere
+caro|drogi|łac. carus „drogi, ukochany”
+la lástima|litość; qué lástima: jaka szkoda|od lastimar „ranić”
+la altura|wysokość|od alto „wysoki”
+la ballena|wieloryb|łac. ballaena
+el conductor|kierowca|łac. conductor „ten, kto prowadzi”
+el capitán|kapitan|łac. caput „głowa”
+la capitana|pani kapitan|od capitán, łac. caput „głowa”
+el estómago|żołądek|łac. stomachus z greki
+la bocina|klakson; róg|łac. bucina „trąba”
 el nudo|węzeł|łac. nodus
 la verja|furtka, krata|łac. virga „pręt”
 el cerdo|świnia|od cerda „szczecina”
@@ -2435,4 +2456,9 @@ verter|nalewać, przelewać|łac. vertere „obracać”|ie
 colar|cedzić, przecedzać|łac. colum „sito”|ue
 curiosear|oglądać z ciekawością|od curioso „ciekawski”
 deshacer|rozwiązywać, psuć|des- „od-” i hacer „robić”||*=hacer
+ofender|obrazić; ofenderse: obrażać się|łac. offendere „uderzyć o coś”
+adoptar|przygarnąć, adoptować|łac. adoptare „wybrać dla siebie”
+chirriar|skrzypieć|naśladuje dźwięk
+conformar|zadowalać; conformarse: zadowolić się|łac. conformare „nadać kształt”
+asomar|wystawać; asomarse: wyjrzeć, zajrzeć|od somo „szczyt”, łac. summus
 `;
