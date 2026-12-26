@@ -6,8 +6,8 @@ import * as X from './silnik.js';
 import {ziemia,grunt} from './swiat.js';import {GODZ} from './czas.js';import {siatka,kula} from './nidos.js';import {ozywNogi} from './robaczki.js';
 const {THREE,V,rng,scena,macierz,daj,grupa,kl,gl,mix,dotyk,WYDEPTANE,walec}=X,{sin,cos,PI,abs,hypot,min,max,floor,atan2,pow,sqrt,random:L}=Math,TAU=PI*2;
 const K=c=>new THREE.Color(c),lag=(t,dt)=>1-Math.exp(-dt*t),kat=a=>atan2(sin(a),cos(a)),h3=(a,b,c)=>{const s=sin(a*127.1+b*311.7+c*74.7)*43758.5453;return s-floor(s)};
-/* placki na pastwisku Marii (x, z, dokąd żuki toczą, przesunięcie w dniach): codziennie dokładnie jeden jest świeży */
-const PLACKI=[[-61.2,47.6,60,0],[-70.4,44.4,180,2],[-57.6,38.0,90,4],[-58.8,47.6,345,6],[-70.4,40.0,0,8]],DNI=10,RP=.155;
+/* placki na łące za oborą Maríi (x, z, dokąd żuki toczą, przesunięcie w dniach): codziennie dokładnie jeden jest świeży */
+const PLACKI=[[12.6,60.4,80,0],[8.4,61.9,150,2],[17.6,63.6,250,4],[17.9,58.0,335,6],[10.8,57.2,20,8]],DNI=10,RP=.155;
 const TOCZ=[[-.16,4.1,.034],[.30,3.3,.029]];/* odchylenie, droga w metrach, promień kulki */
 /* kopce: x, z, dokąd prowadzi ścieżka, co stamtąd noszą, przesunięcie w dniach */
 const KOPCE=[[4.8,21.0,[2.5,22.6],'miga',3],[-44.6,14.0,[-43.5,11.5],'grano',7],[140.6,70.6,[143.0,69.6],'trigo',0],[-58.7,31.0,[-56.2,30.6],'hoja',10]],WIEK=14;
