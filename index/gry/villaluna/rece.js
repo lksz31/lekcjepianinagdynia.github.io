@@ -1,7 +1,9 @@
 /* To, co postać trzyma: każda rzecz jest bryłą przed oczami, nie obrazkiem na ekranie. */
-import {THREE,macierz,w,daj,grupa,klocek,toczony,walec} from './silnik.js';
+import {THREE,V,macierz,w,daj,grupa,klocek,toczony,walec} from './silnik.js';
 import {MODELE} from './linterna.js';
 import {MOCHILA} from './mochila.js';
+import {stworzDlonie,NADG} from './dlonie.js';
+const {sin,cos,abs,min,max,PI}=Math;
 const D=0xa9794a,M=0xc4ccd4;
 const B={
  mano(){},
@@ -21,14 +23,34 @@ B.linterna=()=>MODELE.linterna(1);B.prismaticos=()=>MODELE.prismaticos();B.mochi
 const KOLEM={mochila:[.10,Math.PI+.5,0],linterna:[-.12,Math.PI+.35,0],prismaticos:[1.02,.42,.10]};
 export const rzecz=n=>{const k=KOLEM[n];if(!k)return grupa(B[n]);const g=grupa(B[n]),o=new THREE.Group();g.rotation.set(...k);o.add(g);return o};
 export const KOL={C:0xad9068,G:0x2a2a30,H:0xf0ece6,F:0xecca5a,A:0x678a66,D:0xa66f5f,E:0x90939a};
-export function stworzRece(kam,futro,w={}){
-  const rek=w.ub&&w.ub!=='peto'?w.uk??0x2f6a9a:futro;
-  const gr=new THREE.Group(),m={};kam.add(gr);const lapa=grupa(()=>{daj('kolor',new THREE.SphereGeometry(.062,18,12).scale(1,.9,1.25),0,-.09,.03,0,0,0,futro);daj('kolor',walec(.052,.07,.34,14).rotateX(Math.PI/2),0,-.13,.2,0,-.25,0,rek)});gr.add(lapa);
-  let co='mano',zam=0,kroki=0;
-  /* obie łapy na czymś, co stoi w świecie: na drążku kołowrotu albo na dyszlach wozu; przedramię wychodzi z dołu obrazu */
-  const dw=new THREE.Group();kam.parent?.add(dw);dw.visible=false;const pary=[0,1].map(()=>{const d=grupa(()=>{daj('kolor',new THREE.SphereGeometry(.074,18,12).scale(1.08,.80,1.15),0,0,0,0,0,0,futro);for(let i=-1;i<2;i++)daj('kolor',new THREE.SphereGeometry(.030,10,8).scale(1,1,1.35),i*.044,.004,.060,0,.75,0,futro)}),r=grupa(()=>{daj('kolor',new THREE.CylinderGeometry(.047,.070,.86,14).translate(0,.57,0),0,0,0,0,0,0,rek);daj('kolor',new THREE.CylinderGeometry(.040,.044,.12,12).translate(0,.10,0),0,0,0,0,0,0,futro);daj('kolor',new THREE.TorusGeometry(.046,.012,8,20).rotateX(Math.PI/2),0,.145,0,0,0,0,rek)});for(const q of [d,r])q.traverse(x=>{x.castShadow=false;x.frustumCulled=false});dw.add(d,r);return{d,r}}),_a=new THREE.Vector3(),_b=new THREE.Vector3(),_y=new THREE.Vector3(0,1,0);let trz=0;
+/* gdzie prawa łapa trzyma każdą rzecz: p – środek chwytu, x – kierunek trzonka w stronę kciuka, y – kierunek grzbietu dłoni */
+const UCHWYT={...Object.fromEntries(['hacha','pico','azada','pala'].map(n=>[n,{p:[0,-.09,0],x:[0,1,0],y:[.87,0,-.5]}])),cana:{p:[0,.064,-.081],x:[0,.796,-.605],y:[.9,-.2,-.4]},regadera:{p:[0,.186,.03],x:[0,0,1],y:[.5,.86,0]},permiso:{poza:'kartka',p:[.03,-.085,.105],x:[1,0,0],y:[0,-.479,-.878]},linterna:{p:[.006,-.072,.004],x:[0,1,0],y:[.87,0,-.5]}};
+export function stworzRece(kam,futro,w={},zw='C'){
+  const D=stworzDlonie({zw,kol:futro,wyg:w}),gr=new THREE.Group(),m={},_a=V(),_b=V(),_x=V(),_y=V(),_z=V(),_p=V(),_q=new THREE.Quaternion(),_m=new THREE.Matrix4(),GORA=V(0,1,0);kam.add(gr);
+  const baza=(o,x,y,z)=>o.quaternion.setFromRotationMatrix(_m.makeBasis(x,y,z));
+  /* przedramię od nadgarstka danej łapy do łokcia E (w tym samym układzie co łapa) */
+  const wRekaw=(r,d,E)=>{r.position.set(...NADG).applyQuaternion(d.quaternion).add(d.position);_p.copy(E).sub(r.position);const l=_p.length();r.quaternion.setFromUnitVectors(GORA,_p.multiplyScalar(1/l));r.rozciagnij(l)};
+  /* łapa z narzędziem: każda poza powstaje dopiero, gdy jest potrzebna */
+  const lapy={},ramie=D.ramie();gr.add(ramie);
+  const lapa=n=>{const U=UCHWYT[n];if(!U)return null;const k=U.poza||'chwyt',d=lapy[k]??=(q=>(gr.add(q),q))(D.dlon(-1,k));_x.set(...U.x).normalize();_y.set(...U.y).addScaledVector(_x,-_x.dot(_y)).normalize();baza(d,_x,_y,_z.crossVectors(_x,_y));d.position.set(...U.p);return d};
+  let co='mano',zam=0,teraz=null;
+  /* obie łapy na czymś, co stoi w świecie; ch mówi, jak to chwycić:
+     'x' – drążek w poprzek, 'para' – drążek biegnący od łapy do łapy, 'dyszel' – drążek biegnący do przodu, 'bok' – dłonie po bokach rzeczy,
+     'gora' – dłoń leży z wierzchu, 'karta' – palce z tyłu, kciuk z przodu, {os} – trzonek o podanym kierunku */
+  const dw=new THREE.Group();kam.parent?.add(dw);dw.visible=false;const pary=[0,1].map(()=>{const r=D.ramie();dw.add(r);return{r,d:{}}}),F=V(),R=V();let trz=0;
+  function ustawDlon(i,ch,P,E,pk){const s=i?-1:1,poza=ch==='karta'?'kartka':ch==='gora'||ch==='bok'?'luz':'chwyt',l=pary[i].d,d=l[poza]??=(q=>(dw.add(q),q))(D.dlon(s,poza));for(const k in l)l[k].visible=k===poza;d.position.copy(P);
+    if(ch==='dyszel'){const c=cos(.72),o=sin(.72);_x.copy(F).multiplyScalar(-s*c).addScaledVector(GORA,-s*o);_z.copy(F).multiplyScalar(o).addScaledVector(GORA,-c);_y.crossVectors(_z,_x)}
+    else if(ch==='bok'){_y.copy(R).multiplyScalar(-s*.88).addScaledVector(GORA,-.48);_z.copy(F).multiplyScalar(.94).addScaledVector(GORA,.10).addScaledVector(R,s*.30);_z.addScaledVector(_y,-_z.dot(_y)).normalize();_x.crossVectors(_y,_z);d.position.addScaledVector(_y,-.012)}
+    else if(ch==='gora'){_y.copy(GORA);_z.copy(F).addScaledVector(R,s*.35).normalize();_x.crossVectors(_y,_z);d.position.y-=.022}
+    else if(ch==='karta'){_z.copy(GORA).addScaledVector(R,s*.25).normalize();_y.copy(F).addScaledVector(_z,-_z.dot(F)).normalize();_x.crossVectors(_y,_z);d.position.addScaledVector(_y,-.030).addScaledVector(_z,-.035)}
+    else{if(ch.os)_x.copy(ch.os).multiplyScalar(-s);else if(ch==='para'){_x.copy(pk[0]).sub(pk[1]).normalize();if(_x.dot(R)>0)_x.negate()}else _x.copy(R).negate();_z.copy(P).sub(E);_z.addScaledVector(_x,-_z.dot(_x)).normalize();_y.crossVectors(_z,_x)}
+    baza(d,_x,_y,_z);return d}
   /* pk: dwa punkty w świecie (lewy, prawy) i kąt, w którym patrzą dłonie; bez punktów łapy puszczają */
-  function trzymaj(pk,kat,dt){trz=pk?Math.min(1,trz+dt*4):0;dw.visible=!!pk&&trz>0;if(!pk)return;for(const i of [0,1]){const {d,r}=pary[i],s=i?-1:1;_a.copy(pk[i]);_a.y-=(1-trz)*.35;d.position.copy(_a);d.rotation.set(0,kat,0);_b.set(-s*.30,-.50,.02).applyQuaternion(kam.quaternion);_b.y-=.10;_b.add(kam.position);r.position.copy(_a);const l=_b.sub(_a).length();r.scale.set(1,l,1);r.quaternion.setFromUnitVectors(_y,_b.multiplyScalar(1/l))}}
-  return{gr,trzymaj,precz(){kam.remove(gr);dw.parent?.remove(dw)},wez(n){co=n;for(const k in m)m[k].visible=false;if(!m[n]){m[n]=grupa(B[n]);m[n].traverse(x=>{x.castShadow=false;x.frustumCulled=false});gr.add(m[n])}m[n].visible=true},zamach(){zam=1},zam:()=>zam,co:()=>co,
-   tyk(dt,krok,ped,widac,t){gr.visible=widac&&!dw.visible;/* obie łapy zajęte: narzędzie czeka */zam=Math.max(0,zam-dt*2.6);const s=Math.sin(zam*Math.PI),a=co==='mano';const wys=innerWidth<innerHeight?.12:.27;gr.position.set(wys+Math.sin(krok)*.012*ped,-.25+Math.abs(Math.cos(krok))*.014*ped+Math.sin(t*1.4)*.004+(a?-.06:0)+s*.07,-.52-s*.16);gr.rotation.set(['hacha','pico','azada','pala'].includes(co)?-.35-s*1.15:co==='regadera'?-s*.8:co==='camara'?.08:-s*.35,co==='camara'?.25:.1,['hacha','pico','azada','pala'].includes(co)?.12:0)}};
+  function trzymaj(pk,kat,dt,ch='x'){trz=pk?min(1,trz+dt*4):0;dw.visible=!!pk&&trz>0;if(!pk)return;F.set(sin(kat),0,cos(kat));R.set(-cos(kat),0,sin(kat));
+    for(const i of [0,1]){const s=i?-1:1;_a.copy(pk[i]);_a.y-=(1-trz)*.35;_b.set(-s*.36,-.56,.10).applyQuaternion(kam.quaternion);_b.y-=.10;_b.add(kam.position);wRekaw(pary[i].r,ustawDlon(i,Array.isArray(ch)?ch[i]:ch,_a,_b,pk),_b)}}
+  const TRZONEK=['hacha','pico','azada','pala'];
+  return{gr,trzymaj,zajete:()=>dw.visible?2:gr.visible?1:0,precz(){kam.remove(gr);dw.parent?.remove(dw);D.zwolnij()},wez(n){co=n;for(const k in m)m[k].visible=false;if(!m[n]){m[n]=grupa(B[n]);m[n].traverse(x=>{x.castShadow=false;x.frustumCulled=false});gr.add(m[n])}m[n].visible=true;teraz=lapa(n);for(const k in lapy)lapy[k].visible=lapy[k]===teraz;ramie.visible=!!teraz},zamach(){zam=1},zam:()=>zam,co:()=>co,
+   tyk(dt,krok,ped,widac,t){gr.visible=widac&&!dw.visible;/* obie łapy zajęte: narzędzie czeka */zam=max(0,zam-dt*2.6);const s=sin(zam*PI),tr=TRZONEK.includes(co),pion=innerWidth<innerHeight;
+    gr.position.set((pion?.12:.27)+sin(krok)*.012*ped,-.25+abs(cos(krok))*.014*ped+sin(t*1.4)*.004+(co==='mano'?-.06:tr||co==='cana'?.07:co==='permiso'?.05:0)+s*.07,-.52-s*.16);gr.rotation.set(tr?-.35-s*1.15:co==='regadera'?-s*.8:co==='camara'?.08:-s*.35,co==='camara'?.25:.1,tr?.12:0);
+    if(teraz&&gr.visible){_b.set(pion?.27:.45,-.66,.02).sub(gr.position).applyQuaternion(_q.copy(gr.quaternion).invert());wRekaw(ramie,teraz,_b)}}};
 }

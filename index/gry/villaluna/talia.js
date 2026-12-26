@@ -116,8 +116,8 @@ export function stworzTalia({P,S,ja,npc,LUDZIE,foty,el,gzik,$,gUI,kam,tablon,slu
     kciuk.visible=true;kciuk.material.color.setScalar(jas);kciuk.position.set(wach.x+w*.60,wach.y-w*.50,-.6);kciuk.rotation.z=.62}
   const zKamery=(o,x,y,z)=>o.set(x,y,z).applyQuaternion(kam.quaternion).add(kam.position);
   /* lewa łapa pod wachlarzem, prawa z pędzlem: czeka przy boku, a przy pisaniu prowadzi włosie po literach */
-  function dlonie(dt){if(!A)return null;const f=wach.f,L=zKamery(_u,wach.x*f+.012,(wach.y-wach.h*.86)*f,-.62),cel=_w;let pi=0;if(A.q&&A.w){cel.copy(tablon.pioro(A.w,A.f==='pisze'?A.q.p:0));pi=1;if(A.f==='do')cel.add(_v.set(0,.02,.05).applyQuaternion(kam.quaternion))}else pion()?zKamery(cel,.17*f,-.135*f,-.66):zKamery(cel,.34*f,-.20*f,-.66);
-    reka??=cel.clone();reka.lerp(cel,1-exp(-dt*(pi&&A.f==='pisze'?26:7)));const R=new THREE.Vector3(.62,-.66,.44).normalize().applyQuaternion(kam.quaternion);pedzel.visible=true;pedzel.position.copy(reka);pedzel.quaternion.setFromUnitVectors(_y,R);return{p:[L.clone(),reka.clone().addScaledVector(R,.185)],k:ja.k}}
+  function dlonie(dt){if(!A)return null;const f=wach.f,L=zKamery(_u,(wach.x+wach.h*.22)*f,(wach.y-wach.h*.62)*f,-.62),cel=_w;let pi=0;if(A.q&&A.w){cel.copy(tablon.pioro(A.w,A.f==='pisze'?A.q.p:0));pi=1;if(A.f==='do')cel.add(_v.set(0,.02,.05).applyQuaternion(kam.quaternion))}else pion()?zKamery(cel,.17*f,-.135*f,-.66):zKamery(cel,.34*f,-.20*f,-.66);
+    reka??=cel.clone();reka.lerp(cel,1-exp(-dt*(pi&&A.f==='pisze'?26:7)));const R=new THREE.Vector3(.62,-.66,.44).normalize().applyQuaternion(kam.quaternion);pedzel.visible=true;pedzel.position.copy(reka);pedzel.quaternion.setFromUnitVectors(_y,R);return{p:[L.clone(),reka.clone().addScaledVector(R,.185)],k:ja.k,ch:['karta',{os:R.clone().negate()}]}}
   return{
     jest:()=>!!A,otworz,zamknij,tyk,uloz,dlonie,plan,regula,lista,wybierz,slysz,pista,
     /* świeżo poznane słowo ze zdjęcia: raz przychodzi do głowy, że można je zapisać na placu */

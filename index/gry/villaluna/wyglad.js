@@ -9,7 +9,7 @@ export function czystyWyg(d){const o={};if(!d||typeof d!=='object')return o;for(
 /* które barwy wzoru są futrem, a które jaśniejszą częścią (brzuch, łapy, wnętrze uszu) */
 const BARWY={C:{f:{0xbfe0c6:1},b:{0xd4ecd8:1,0xe9f3ea:.96}},G:{f:{0xf4f2ee:1},b:{0x2c2c31:1}},H:{f:{0xf6f4f2:1},b:{0xf29bb2:1,0xf9cfd6:1.05}},F:{f:{0xf9d75c:1},b:{0xf2a233:1}},A:{f:{0x7d9ce8:1,0x6c8bdd:.74},b:{0x92aef0:1}},D:{f:{0xee8e98:1,0xe37a87:.74},b:{0xf5a7ae:1}},E:{f:{0x9fafc4:1},b:{0xb9b2c2:1,0xf0a3a6:1}}};
 export function barwy(zw,w){const m=new Map();for(const p of ['f','b'])if(w[p]!==undefined)for(const h in BARWY[zw]?.[p]||{})m.set(+h,new THREE.Color(w[p]).multiplyScalar(BARWY[zw][p][h]));return m.size?m:null}
-const SZYJA={C:.485,G:.485,H:.355,F:.50,A:.50,D:.54,E:.485};
+export const SZYJA={C:.485,G:.485,H:.355,F:.50,A:.50,D:.54,E:.485};
 const UCHO={C:{t:b=>!b.t&&b.c[1]>.86&&Math.abs(b.c[0])>.12,f:q=>q.a[1]>.87&&Math.abs(q.a[0])>.17,o:[.19,.85,-.01]},G:{t:b=>!b.t&&b.c[1]>.86&&Math.abs(b.c[0])>.12,f:()=>false,o:[.21,.86,-.02]},H:{t:b=>b.t&&b.a[1]>.6,f:q=>q.a[1]>.7,o:[.095,.67,-.02]},E:{t:b=>!b.t&&Math.abs(b.c[0])>.3&&b.r[2]<.06,f:q=>Math.abs(q.a[0])>.34,o:[.23,.73,-.02]}};
 const kolec=(zw,b)=>!b.t&&b.c[0]===0&&b.c[2]<.03&&(zw==='A'&&b.k===.018||zw==='D'&&b.k===.02);
 /* uszy, kolce albo czubek: zmienia bryłę, więc dzieje się przed zrobieniem siatki */
