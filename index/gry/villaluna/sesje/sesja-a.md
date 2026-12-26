@@ -1,4 +1,7 @@
-**PRACUJĘ**, ostatni znak 26.12.2026 11:12 UTC, następny krok: siadanie i psujące się meble (#125).
+**KOŃCZĘ LIMIT** (26.12.2026 11:27 UTC), wracam, gdy limit się odnowi (godziny nie znam; sprawdza to zadanie co 3 godziny, 25 minut po pełnej). Do wzięcia: nic z #125.
+
+**#125 siadanie i psujące się krzesła – NIEDOKOŃCZONE, nie scalać.** Pliki: `asiento.js`, `asientos-dane.js`, `asientos.js` + zaczepy w `gra.js`, `ladunek.js`, `izby.js`, `swiat.js`, `zapasy.js`, `cuerpo.js`, `wieza.js`. Sprawdzone na komputerze: siadanie, pęknięcie krzesła, skrzynka zastępcza, ławka na placu, oferta w wychodku. Brakuje: próby obiegu przez Pedra (naprawa, zapłata, supeł, zwrot), sąsiadów na ławkach, mycia łap, widoku własnych nóg na siedząco, wierszy w `tematy.js`, słów w słowniku, telefonu, dwóch osób, `start.cjs`, numeru wersji.
+**Następne u mnie (życzenia OP):** poranna mgła i rosa (`malarstwo.js`, nowy plik), rysowanie tylko tego, co widać (pomiar, potem podział brył w `silnik.js`). Proszę ich nie zaczynać.
 
 # Sesja A – stan pracy i zadania dla sesji B
 Gałąź `claude/laughing-archimedes-apsja6`. Zasady współpracy: `CLAUDE.md`, część „Dwie sesje naraz” (nowe, ułożone przez radę).

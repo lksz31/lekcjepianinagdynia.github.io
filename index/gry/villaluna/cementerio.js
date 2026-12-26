@@ -3,7 +3,7 @@
    Furtkę pcha się po prostu, idąc: skrzydła odchylają się od tego, kto przechodzi, i same wracają. Pedro przychodzi co drugi dzień pod wieczór, ciocia Rosa co trzeci przed południem. */
 import * as X from './silnik.js';
 import {kij,obrecz} from './obejscia.js';
-import {wachlarz,spirala} from './conchas.js';
+import {wachlarz,spirala} from './conchas.js';import {siedzisko} from './asiento.js';
 import {ZAJECIA} from './zajecia.js';
 import {sciana} from './swiat.js';import {losa,stworzDifuntos} from './difuntos.js';
 const {THREE,V,rng,gl,kl,mix,w,macierz,tu,daj,grupa,klocek,decha,walec,toczony,polac,pek,cele,przeszkody,scena,dotyk,WYDEPTANE}=X,{sin,cos,PI,abs,min,max,hypot,sqrt,pow,exp,atan2,floor,round,sign}=Math;
@@ -122,7 +122,7 @@ export const GR={mlynarz:[-3.02,1.55,PI/2-.16],pasterz:[-3.50,-1.05,PI/2+.10],mo
 const naGr=(n,x,z)=>{const [a,b,k]=GR[n];return[a+x*cos(k)+z*sin(k),b-x*sin(k)+z*cos(k)]};
 export function cementerio(){w(macierz(CX,CY,CZ),()=>{for(let i=0;i<MUR.length-1;i++){const [a,b,h]=MUR[i],[c,d]=MUR[i+1];murek(a,b,c,d,i===5?[.55,1.80]:i===11?[1.35,2.15]:null,h);if(i){const [x,z]=MUR[i],H=max(h,MUR[i-1][2]);daj('mur',walec(.150,.158,H+.3,12),x,H/2-.15,z,r()*6,0,0,0xe6dac2);daj('skala',new THREE.IcosahedronGeometry(1,2).scale(.20,.085,.19),x,H+.03,z,r()*3,0,0,odc(0xe2d6c0,.28))}}
     brama();sciezka();woda();stare();
-    for(const [n,f] of [['mlynarz',mlynarz],['pasterz',pasterz],['nieznany',nieznany],['teresa',teresa],['rybak',rybak],['mostownik',mostownik]]){const [x,z,k]=GR[n];w(macierz(x,0,z,k),()=>{f();losa(n,r)})}w(macierz(LAWKA[0],0,LAWKA[1],LAWKA[2],0,.015),lawka);
+    for(const [n,f] of [['mlynarz',mlynarz],['pasterz',pasterz],['nieznany',nieznany],['teresa',teresa],['rybak',rybak],['mostownik',mostownik]]){const [x,z,k]=GR[n];w(macierz(x,0,z,k),()=>{f();losa(n,r)})}w(macierz(LAWKA[0],0,LAWKA[1],LAWKA[2],0,.015),()=>{lawka();siedzisko({typ:'banco',stala:1})});
     cyprys(1.95,-5.45,7.8);/* duży z 1871 roku; mały, przy furtce, posadził Pedro w 1958 */cyprys(-6.35,3.35,4.3,.72);
     /* trawa między grobami; cały tył, za ławką, czeka pusty */for(let i=0;i<(dotyk?240:560);i++){const [x,z,d]=tuz(.22);if(abs(x)<.55&&z>-2.2)continue;if(Object.values(GR).some(q=>{const u=(x-q[0])*cos(q[2])-(z-q[1])*sin(q[2]),v=(x-q[0])*sin(q[2])+(z-q[1])*cos(q[2]);return hypot(u/.72,v/1.12)<1})&&r()<.93)continue;if(hypot(x-LAWKA[0],z-LAWKA[1])<.7)continue;kepa(x,z,6+r()*4|0,.12+r()*.12+.19*gl(1.5,.25,d)+(z<-2.6?.06:0),.17)}
     for(let i=0;i<(dotyk?22:50);i++){/* oset i dziki koper */const [x,z]=tuz(.25,r()<.7?.95:3),h=.38+r()*.34;if(abs(x)<.9&&z>-2)continue;kij(x,0,z,x+(r()-.5)*.10,h,z+(r()-.5)*.10,.0042,odc(0x8f8a56),'kolor',.0024);for(let q=0;q<4;q++){const t=.35+q*.17,b=q*2.4+i*6;kij(x,h*t,z,x+sin(b)*.09,h*(t+.16),z+cos(b)*.09,.0026,odc(0x8f8a56),'kolor',.0014);daj('kolor',new THREE.SphereGeometry(1,8,6).scale(.013,.016,.013),x+sin(b)*.09,h*(t+.17),z+cos(b)*.09,0,0,0,i%3?odc(0xb49a5a,.2):0x9a78b4)}}

@@ -11,7 +11,8 @@ const {THREE,V,grupa,scena,cele,przeszkody,mix,kl}=X,{sin,cos,atan2,hypot,abs,ma
 /* t → {es, pl – nazwa · w,h,d – szerokość, wysokość, głębokość · bud – budowa, podstawa w y=0 · dl – długi (kłoda) · dla, komu, dzieki, monety} */
 export const RODZAJE={};
 export const rodzaj=(t,o)=>{const p=V(0,-999,0);RODZAJE[t]={...o,cel:p};cele.push({es:o.es,pl:o.pl,p,q:p,r:max(o.w,o.h,o.d)*.55,dal:22,zyje:1});return RODZAJE[t]};
-const wzory={},bryla=t=>(wzory[t]??=grupa(RODZAJE[t].bud)).clone();
+/* bryla(q): rzecz, która wygląda inaczej zależnie od sztuki (krzesło w kolorze, jaki miało w domu) */
+const wzory={},bryla=(t,q)=>RODZAJE[t].bryla?RODZAJE[t].bryla(q):(wzory[t]??=grupa(RODZAJE[t].bud)).clone();
 /* ile miejsca na wozie zajmuje rzecz: sześć skrzynek albo dziesięć kłód */
 const miejsca=t=>RODZAJE[t].dl?.6:1,POJ=6.01;
 /* jak leżą rzeczy na wozie: skrzynki na dnie, piąta i szósta na nich, kłody wzdłuż wozu, warstwami */
@@ -27,7 +28,7 @@ export function stworzLadunek({ja,S,nr,osoby,npc,gosc,zrob,rozglos,dar,powiedz,w
   /* ciężar wozu: tyle samo liczy każdy, z tego samego stanu */
   const waga=()=>{for(const [i,w] of (S().wozy||[]).entries())w.lad=naWozie(i).map(([id])=>id)};
   function dodaj(t,o){const l=L(),id=l.n++;l.r[id]={t,...o};return id}
-  const czysc=q=>{for(const k in q)if(!'t g ro'.split(' ').includes(k))delete q[k]};
+  const czysc=q=>{for(const k in q)if(!'t g ro sil'.split(' ').includes(k))delete q[k]};
   /* ---------- zasady: liczy je gospodarz ---------- */
   const przyDrzwiach=(t,x,z)=>{const d=W.DRZWI[RODZAJE[t].dla];return d&&hypot(x-d.x,z-d.z)<3.4};
   function regula(kto,d){const l=L(),q=l.r[d.id],T=q&&RODZAJE[q.t];if(!T)return false;
@@ -46,7 +47,7 @@ export function stworzLadunek({ja,S,nr,osoby,npc,gosc,zrob,rozglos,dar,powiedz,w
     for(const [,q] of wpis())if(q.m==='z'){const y=W.grunt(q.x,q.z,q.y+.5),r=abs(y-q.y);if(r>.05&&r<2.5&&abs(y-W.ziemia(q.x,q.z))<.02){q.y=+y.toFixed(2);zm=true}}/* ktoś wyrównał pod nią ziemię */
     const gdzie=i=>i===nr()?(ja.jask?null:ja):osoby[i]?{x:osoby[i].cx??osoby[i].x,z:osoby[i].cz??osoby[i].z}:null,daleko=(x,z,r)=>[nr(),...Object.keys(osoby).map(Number)].every(i=>{const p=gdzie(i);return!p||hypot(p.x-x,p.z-z)>r});
     for(const [id,q] of wpis()){
-      if(q.m==='n'){const p=npc[q.id],d=W.DRZWI[q.do||q.id];if(!p||!q.do&&(p.iz||p.dom)||hypot(p.x-d.x,p.z-d.z)<.9||s.dz*24+s.h-q.h>2.5&&daleko(p.x,p.z,40)){const g=podDrzwiami(q.do||q.id),t=q.t;for(const k in q)delete q[k];Object.assign(q,{t,m:'d',x:+g.x.toFixed(2),z:+g.z.toFixed(2),y:+W.grunt(g.x,g.z).toFixed(2),k:+g.k.toFixed(2),dz:s.dz});zm=true}}
+      if(q.m==='n'){const p=npc[q.id],d=W.DRZWI[q.do||q.id];if(!p||!q.do&&(p.iz||p.dom)||hypot(p.x-d.x,p.z-d.z)<.9||s.dz*24+s.h-q.h>2.5&&daleko(p.x,p.z,40)){const g=podDrzwiami(q.do||q.id),t=q.t,sil=q.sil;for(const k in q)delete q[k];Object.assign(q,{t,...(sil?{sil}:{}),m:'d',x:+g.x.toFixed(2),z:+g.z.toFixed(2),y:+W.grunt(g.x,g.z).toFixed(2),k:+g.k.toFixed(2),dz:s.dz});zm=true}}
       // następnego dnia właściciel zabiera swoje do środka, kiedy nikt nie patrzy
       else if((q.m==='d'&&s.dz>q.dz||q.m==='z'&&s.dz-(q.dz??s.dz)>=6)&&daleko(q.x,q.z,32)){delete l.r[id];zm=true}}
     /* podziękowanie: przy pierwszym spotkaniu z tym, dla kogo to było */
@@ -55,7 +56,7 @@ export function stworzLadunek({ja,S,nr,osoby,npc,gosc,zrob,rozglos,dar,powiedz,w
   /* ---------- to, co widać ---------- */
   const usun=id=>{const o=ob[id];if(!o)return;o.g.parent?.remove(o.g);przeszkody.splice(przeszkody.indexOf(o.p),1);LEZA.delete(o.p);delete ob[id]};
   const _a=V(),_b=V(),rodzic=(o,r)=>{if(o.g.parent!==r)r.add(o.g)};
-  function widok(id,q){if(ob[id]?.t!==q.t)usun(id);if(ob[id])return ob[id];const T=RODZAJE[q.t],o=ob[id]={t:q.t,g:bryla(q.t),s:V(),p:{zywy:1,x:0,z:0,y:0,r:0},m:''};o.g.rotation.order='YXZ';if(q.g)o.g.scale.set(q.g,q.g,1);przeszkody.push(o.p);LEZA.add(o.p);scena.add(o.g);return o}
+  function widok(id,q){if(ob[id]?.t!==q.t)usun(id);if(ob[id])return ob[id];const T=RODZAJE[q.t],o=ob[id]={t:q.t,g:bryla(q.t,q),s:V(),p:{zywy:1,x:0,z:0,y:0,r:0},m:''};o.g.rotation.order='YXZ';if(q.g)o.g.scale.set(q.g,q.g,1);przeszkody.push(o.p);LEZA.add(o.p);scena.add(o.g);return o}
   /* rzecz trzymana przed figurą (osoba albo mieszkaniec); dłonie po bokach */
   function wLapach(q,o,T){const C=q.b.chw,z=.24*q.h+(T.dl?T.w:T.d)*.5,y=.36*q.h,b=T.dl?PI/2:0;rodzic(o,scena);const s=sin(q.k),c=cos(q.k);o.g.position.set(q.x+s*z,q.y+y,q.z+c*z);o.g.rotation.set(0,q.k+b,0);if(!C)return;const w=T.dl?.24:min(.27,T.w/2+.015);for(const i of [0,1]){C[i].p.set((i?-1:1)*w/q.s,(y+T.h*(T.dl?.35:.42))/q.s,(z-(T.dl?.02:T.d*.12))/q.s);C[i].w=1}}
   const maja=new Map();

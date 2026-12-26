@@ -257,7 +257,7 @@ export function stworzZapasy({ja,P,S,nr,osoby,DZ,poznaj,doSiebie,mow,kartka,zapi
   /* reguły gospodarza pokoju */
   function regula(kto,d){const p=S().piw??={};if('o'in d){if(!d.o&&niziej()){powiedz(kto,{k:'Hay alguien abajo. La trampilla se queda abierta.'});return false}p.o=d.o?1:0}else if('l'in d)p.l=d.l?1:0;else if(d.w){(p.w??={})[d.w]=d.v?1:0}else return false;return true}
   function myj(p,es,pl,zd,twarz){if(myc)return;myc={t:0,p:p.clone(),k0:ja.k,twarz,ch:0};ja.idzie=null;ja.vx=ja.vz=0;poznaj(es,pl,zd,true)}
-  return{Z,osobno:()=>poz()!==0,wPiwnicy:()=>poz()<0,mycie:()=>!!myc,regula,
+  return{Z,osobno:()=>poz()!==0,wPiwnicy:()=>poz()<0,mycie:()=>!!myc,myj,regula,
     oferty(daje,patrzy,of,wn){const n=poz(),st=stan();
       if(wn==='rosa'&&!n){{const o=Z.kat>.5,p=sw0(-2.4,o?.55:.02,o?-2.88:-2.25);daje(patrzy(p.x,p.y,p.z,2.9,.42,o?[.35,.35,.45]:[.35,.3,.45])*(o?1.5:1),()=>of('la trampilla','klapa w podłodze',st.o?'Ciérrala':'Ábrela',()=>{if(st.o&&niziej())return kartka('Hay alguien abajo. La trampilla se queda abierta.');zrob('piw',{o:st.o?0:1});poznaj('la trampilla','klapa w podłodze',null,true)}))}
         const p=Z.umyw;daje(patrzy(p.x,p.y,p.z,2.5,.42,[.3,.25,.3]),()=>of('la palangana','miska do mycia','Lávate la cara',()=>myj(p,'lavarse','myć się',['Me lavo la cara con agua fría.','Myję twarz zimną wodą.'],1)))}
@@ -277,7 +277,7 @@ export function stworzZapasy({ja,P,S,nr,osoby,DZ,poznaj,doSiebie,mow,kartka,zapi
     idz(dt){const m=myc;if(!m)return false;m.t+=dt;ja.vx=ja.vz=0;const a=Math.atan2(m.p.x-ja.x,m.p.z-ja.z);ja.k+=Math.atan2(sin(a-ja.k),cos(a-ja.k))*(1-Math.exp(-dt*7));const d=hypot(m.p.x-ja.x,m.p.z-ja.z);
       const f=(m.t-.5)/1.25,c=f<0?-1:f|0,u=f-c;m.uni=m.twarz&&c>=0&&c<2?max(0,sin(min(1,max(0,(u-.28)/.72))*PI)):0;m.uni=m.uni**.7;ja.g=blisko(ja.g,mix(Math.atan2(m.p.y-ja.y-ja.oczy,d)*.82,-.10,m.uni),dt*6);
       if(c>=0&&c!==m.ch-1&&c<3){m.ch=c+1;DZ.plusk();setTimeout(()=>DZ.kropla(1),330);setTimeout(()=>DZ.kropla(.8),560)}
-      if(m.t>(m.twarz?3.3:2.4)){myc=null;if(m.twarz){P.myte=S().dz;zapisz()}}return true},
+      if(m.t>(m.twarz?3.3:2.4)){myc=null;if(P.lapy){P.lapy=null;zapisz()}if(m.twarz){P.myte=S().dz;zapisz()}}return true},
     slyszy(d){if(d.puk){const o=Z.drz.find(q=>q.k===d.puk);if(o&&wBudce(o,ja)){DZ.aldaba();doSiebie(['¡Ocupado!','Zajęte!'])}}},
     tyk(dt,gosc,noc){const st=stan(),n=poz(),d=hypot(ja.x-W.CIOCIA.x,ja.z-W.CIOCIA.z);const c=st.o?1:0,k0=Z.kat;
       if(c!==Z.cel){if(Z.cel!==undefined&&d<14)DZ.drzwi(c,.8);Z.cel=c}Z.kat=c>Z.kat?min(1,Z.kat+dt*1.15):max(0,Z.kat-dt*1.5);const e=Z.kat*Z.kat*(3-2*Z.kat);Z.klapa.rotation.x=-e*1.80;for(const s of Z.brzeg)s.yr=Z.kat>.02?1e9:-1;if(k0>0&&Z.kat===0&&d<14)DZ.stuk();

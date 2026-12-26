@@ -8,7 +8,7 @@ import {MLYN} from './molino.js';
 import {wozek,poloz,dloniePrzyWozie,DL,KOLO} from './woz.js';
 import {ZAJECIA,przyMiejscu} from './zajecia.js';
 import {OMIJAJ} from './chodzenie.js';
-import {SZNURY} from './colada-dane.js';
+import {SZNURY} from './colada-dane.js';import {siedzisko} from './asiento.js';
 const {THREE,V,w,tu,macierz,daj,klocek,decha,walec,toczony,grupa,rng,przeszkoda,przeszkody,cele,scena}=X,{sin,cos,PI,abs,min,max,hypot,atan2}=Math;
 const r=rng(2261),kul=(q,a=1,b=1,c=1,n=12)=>new THREE.SphereGeometry(q,n,max(5,n*.7|0)).scale(a,b,c),odc=(k,o=.1)=>new THREE.Color(k).multiplyScalar(1-o+r()*o*2);
 const SL=(l,dal)=>{for(const [es,pl,x,y,z,q] of l){const p=V(x,y,z).applyMatrix4(tu());cele.push({es,pl,p,q:p,r:q,...(dal?{dal,drobne:1}:{})})}};
@@ -47,7 +47,7 @@ function pranie(){const x1=148.4,x2=152.6,z=69.0,a=W.ziemia(x1,z)+1.19,b=W.ziemi
 let hus=null;function hustawka(){const x=150.4,z=80.5,y=W.ziemia(x,z);w(macierz(x,y,z,.06),()=>{for(const e of [-1,1]){for(const q of [-1,1])kij(e*1.18,-.05,q*.62,e*1.02,2.16,0,.048,0x8a6844);kij(e*1.12,.72,-.42,e*1.12,.72,.42,.030,0x7d5c3a);przeszkoda(e*1.1,0,.5)}kij(-1.22,2.17,0,1.22,2.17,0,.055,0x94714c);for(const e of [-1,1])daj('lina',obrecz(.062,.016,14),e*.27,2.17,0,PI/2)});
   X.WYDEPTANE.push([x,z,1.3]);hus=grupa(()=>{for(const e of [-1,1])kij(e*.27,-.02,0,e*.25,-1.66,0,.013,0xb99a68,'lina');daj('drewno',decha(.66,.24,.04),0,-1.68,0,0,0,0,0xb5483a);for(const e of [-1,1])daj('lina',kul(.030),e*.25,-1.72,0,0,0,0,0xb99a68)});hus.position.set(x,y+2.17,z);hus.rotation.y=.06;scena.add(hus);const p=V(x,y+.50,z);cele.push({es:'el columpio',pl:'huśtawka',p,q:p,r:.36})}
 /* ławka pod oknem kuchni i dzban z wodą przy progu */
-function podOknem(){w(macierz(147.62,8,75.6,-PI/2),()=>{for(let i=0;i<3;i++)daj('drewno',decha(1.5,.125,.04),0,.44,-.13+i*.13,0,0,0,odc(0xa67c4e,.07));for(const e of [-1,1]){daj('drewno',klocek(.07,.42,.36),e*.60,.21,0,0,0,0,0x7d5c3a)}for(const e of [-.5,0,.5])przeszkoda(e,0,.20);SL([['el banco','ławka',0,.46,.1,.4]])});
+function podOknem(){w(macierz(147.62,8,75.6,-PI/2),()=>{for(let i=0;i<3;i++)daj('drewno',decha(1.5,.125,.04),0,.44,-.13+i*.13,0,0,0,odc(0xa67c4e,.07));for(const e of [-1,1]){daj('drewno',klocek(.07,.42,.36),e*.60,.21,0,0,0,0,0x7d5c3a)}for(const e of [-.5,0,.5])przeszkoda(e,0,.20);siedzisko({typ:'banco',stala:1,sz:.36});SL([['el banco','ławka',0,.46,.1,.4]])});
   w(macierz(147.45,8,70.95),()=>{daj('kolor',toczony([[0,0],[.15,0],[.29,.22],[.33,.48],[.26,.74],[.17,.84],[.20,.90],[.18,.905],[.145,.85],[0,.80]],26),0,0,0,0,0,0,0xb8663c);daj('kolor',obrecz(.332,.008,30).rotateX(PI/2),0,.48,0,0,0,0,0x9a5230);daj('drewno',walec(.185,.185,.022,20),0,.915,0,0,0,0,0xa67c4e);daj('drewno',kul(.03),0,.945,0,0,0,0,0x7d5c3a);przeszkoda(0,0,.36);SL([['la tinaja','wielki gliniany dzban na wodę',0,.45,.2,.34]])})}
 /* łan pszenicy na płaskim, między młynem a zboczem: gęste, dojrzałe rzędy, które kołysze wiatr; brzeg od podwórka jest już zżęty,
    stoją na nim snopy. Rysuje się z czterech wzorów kępki, więc cały łan to cztery wywołania. */
