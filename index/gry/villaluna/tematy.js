@@ -2,6 +2,13 @@
    Wiersz: zdanie | temat w dymku | znaczenie | inne słowa, po których widać, że mowa o tym samym.
    Bez tematu: zdanie od czapy. Mieszkaniec je zrozumie, jeśli ktoś naprawdę tak powie, ale nic do niego nie zachęca. */
 const T=`
+¿Me enseñas a ordeñar?|ordeñar|doić|enseñar leche vaca aprender ordeño
+¿Cómo están las vacas?|las vacas|krowy|vaca Lucera Morena prado establo
+¿Me vendes una jarra de leche?|la leche|mleko|vender comprar jarra leche
+¿Me vendes un poco de jamón?|el jamón|szynka|vender comprar jamón carne
+¿De dónde viene el jamón?|la matanza|świniobicie|dónde viene jamón cerdo carne invierno
+¿Qué significan los nudos?|los nudos|węzły|nudo cuerda significa deuda
+Me lo llevo.|sí|tak|vale quiero toma llevar bueno
 ¿Adónde vas con el carrito?|el carrito|wózek|adónde ir carrito prisa
 ¿Qué llevas en el carrito?|la carga|ładunek|llevar carrito leña leche paquete
 ¿Me haces un carro?|un carro|wóz|hacer construir ruedas madera

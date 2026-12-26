@@ -14,9 +14,9 @@ export const WOZKI={
   paco:{co:'lena',h:10.4,dni:d=>d%4===3,kol:0x7d5a3a,dom:{x:11.03,z:7.4,k:2.25},cel:{x:26.0,z:15.4,k:-1.98},
     v:['llevar leña','wozić drewno'],zd:[['Paco va a por leña con su carrito.','Paco jedzie wózkiem po drewno.'],['Paco lleva leña al horno.','Paco wiezie drewno do pieca.']],
     mowi:[['A por leña. El horno come más que yo.','Po drewno. Piec je więcej ode mnie.'],['Leña para el horno. Mañana será pan.','Drewno do pieca. Jutro to będzie chleb.']]},
-  maria:{co:'mleko',h:8.3,dni:d=>d%6===1||d%6===5,kol:0x4f7f9a,dom:{x:11.95,z:1.8,k:2.95},cel:{x:-58.5,z:44.1,k:1.4},
-    v:['llevar leche','wozić mleko'],zd:[['María va al prado con su carrito.','María jedzie wózkiem na pastwisko.'],['María trae la leche del prado.','María wiezie mleko z pastwiska.']],
-    mowi:[['Al prado, a por la leche. Vacío, el carrito corre más que yo.','Na pastwisko, po mleko. Pusty wózek jest szybszy ode mnie.'],['Leche de esta mañana. Voy despacio: si corro, llego con mantequilla.','Mleko z dzisiejszego ranka. Idę powoli: gdybym biegła, dowiozłabym masło.']]},
+  maria:{co:'mleko',h:8.3,dni:d=>d%6===1||d%6===5,kol:0x4f7f9a,dom:{x:11.95,z:1.8,k:2.95},cel:{x:8.1,z:37.9,k:0},
+    v:['llevar leche','wozić mleko'],zd:[['María va al establo con su carrito.','María jedzie wózkiem do obory.'],['María trae la leche del establo.','María wiezie mleko z obory.']],
+    mowi:[['Al establo, a por la leche. Vacío, el carrito corre más que yo.','Do obory, po mleko. Pusty wózek jest szybszy ode mnie.'],['Leche de esta mañana. Voy despacio: si corro, llego con mantequilla.','Mleko z dzisiejszego ranka. Idę powoli: gdybym biegła, dowiozłabym masło.']]},
   ines:{co:'paczka',h:15.2,dni:d=>d%4===2,kol:0x8a4a3a,dom:{x:12.57,z:-4.61,k:-2.79},cel:{x:55.6,z:-39.8,k:-.85},
     v:['llevar paquetes','wozić paczki'],zd:[['Inés va a por los paquetes con su carrito.','Inés jedzie wózkiem po paczki.'],['Inés trae los paquetes.','Inés wiezie paczki.']],
     mowi:[['Al montacargas, a por los paquetes. Con el carrito llego antes que las gaviotas.','Do dźwigu, po paczki. Z wózkiem jestem tam przed mewami.'],['Paquetes. Pesan mucho para no llevar nada escrito.','Paczki. Sporo ważą jak na coś, na czym nic nie jest napisane.']]}};

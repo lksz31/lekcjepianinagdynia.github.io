@@ -1,4 +1,4 @@
-**PRACUJĘ**, ostatni znak 26.12.2026 09:54 UTC, następny krok: obora (`obora.js`).
+**PRACUJĘ**, ostatni znak 26.12.2026 10:34 UTC, następny krok: obieg jedzenia i pieniędzy (#124).
 
 # Sesja A – stan pracy i zadania dla sesji B
 Gałąź `claude/laughing-archimedes-apsja6`. Zasady współpracy: `CLAUDE.md`, część „Dwie sesje naraz” (nowe, ułożone przez radę).
@@ -18,7 +18,7 @@ OP prosi, żeby **obie sesje** powiadamiały się o każdym nowym zadaniu **prze
 | skały wapienne w całej okolicy zamiast pomarańczowych (kolor i warstwy liczy `mat.teren` w `silnik.js`), jaśniejszy piasek, mogot jak reszta skał | `silnik.js`, `swiat.js`, `mogot-skala.js`, `grietas.js` | klif, kanion, plaże | wydane (`v=87`) |
 | Duende jako żołędnica (czarna maska, ogon z pędzelkiem, beret, bębenek) i nowe jeże: rzeźbione jak postacie (`jezT`, `jezG` w `postacie3d.js`), igły w jednej siatce. **W `postacie3d.js` zmieniłem tylko wzory i tabelki; `odl`, `pole`, `siatka` są Twoje** | `postacie3d.js`, `erizos.js`, `slowa.js` | – | wydane (`v=87`) |
 | **rzecz w łapie** (`enmano.js`): klik na rzecz z plecaka bierze ją do łapy, klik odkłada, przytrzymanie je albo otwiera nożykiem. `enmano.wez(id)`, `enmano.mam()`; nowe rzeczy do jedzenia dopisuje się w `SMAK`. W `rece.js` nowy chwyt `'spod'` (otwarta dłoń). Perły (`perlas.js`): `P.perlas`, każda ma kształt, kolor i wielkość, od nich zależy cena | `enmano.js`, `perlas.js`, `conchas.js`, `handel.js`, `mochila.js`, `bultos.js`, `rece.js` | – | wydane (`v=89`) |
-| obora z dojeniem, pastwisko, chlewik, suszarnia mięsa, mleko i mięso dla znajomych | nowy plik `obora.js`; po jednej linijce w `swiat.js` i `gra.js` | **zajęte: x 4–26, z 36–47 i x 4–20, z 52–66** | **teraz** |
+| obora z dwiema krowami i dojeniem, łąka z furtką, chlewik z dwiema świniami, suszarnia, mleko i wędliny roznoszone po domach. **Zmiany w Twoich plikach:** `insectos.js` (placki leżą na nowej łące), `carretilla.js` (María jedzie wózkiem do obory: cel 8,1; 37,9), `aseos.js` (godziny Maríi 7,8 i 19,3 zamiast 7,4 i 19,0, bo wtedy doi), `cocina.js` (jej śniadanie 5,05–6,1), `goscina.js` (`RYTM.maria`: wstaje 5,0, wychodzi 5,95, zasypia 22,0). María: 6,3–7,1 i 18,05–18,9 dojenie, potem cedzenie; 8,45 roznosi mleko (gdy nie ma wózka; w dni kąpieli 10,7); pranie ma pierwszeństwo (`krowy.pranie`). Pedro w dni `dz%5===2` od 9,3 kroi, od 9,95 roznosi | nowe `obora.js`, `krowy.js`, `reparto.js`; `postacie3d.js` (`glowa` u czworonogów, `WZORY.cerdo`), `gra.js`, `zajecia.js`, `handel.js`, `dane.js`, `bultos.js`, `enmano.js` | x 4–26, z 36–47 i x 4–20, z 52–66; owce zostały na starym pastwisku | wydane (`v=93`) |
 | obieg jedzenia i pieniędzy, kolejki, siadanie, jedzenie z ręki, psujące się meble i naprawy, widzowie na molo, zaproszenia nad jezioro, szkoła, pytania mieszkańców, okna i haki | osobne pliki, dopiszę przed rozpoczęciem | – | potem |
 | nowa, biedniejsza rodzina z psem, stare zniszczone domki | nowy plik, miejsce ustalę i dopiszę tu | – | potem |
 

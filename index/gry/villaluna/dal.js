@@ -63,6 +63,7 @@ export function stworzDal({kam}){
   const dalekie=lasek(l,m);DAL.p=null;
   /* ---------- prawdziwe drzewa: z daleka stoją zamiast nich odbitki ---------- */
   const PROG=dotyk?62:92,zam=lasek(DRZEWA.map(d=>[d.x,d.g.position.y,d.z,d.rodz,d.s,1,false,0]),m),aM=zam.geometry.attributes.aM,H=DRZEWA.map(d=>KAF[d.rodz][4]*d.s),bl=new Uint8Array(DRZEWA.length).fill(2);let co=0;
-  const api={ile:()=>[l.length,DRZEWA.length,bl.reduce((a,b)=>a+(b?0:1),0)],on:true,wlacz(t){api.on=t;dalekie.visible=t;zam.visible=t;if(!t)DRZEWA.forEach((d,i)=>{bl[i]=2;d.g.children.forEach(c=>c.visible=true)});co=0},
-    tyk(dt){if(!api.on||(co-=dt)>0)return;co=.25;/* przez lornetkę drzewo jest bliżej */const k=kam.position,zb=Math.tan(kam.fov*PI/360)/.6009;let zm=0;DRZEWA.forEach((d,i)=>{const o=hypot(d.x-k.x,d.z-k.z)*zb,b=o<PROG+(bl[i]===1?5:0)?1:0;if(b!==bl[i]){bl[i]=b;for(const c of d.g.children)c.visible=!!b}const w=b||!d.g.visible?0:H[i];if(aM.array[i*4+3]!==w||aM.array[i*4+1]!==d.g.position.y){aM.array[i*4+3]=w;aM.array[i*4+1]=d.g.position.y;zm=1}});if(zm)aM.needsUpdate=true}};
+  const api={ile:()=>[l.length,DRZEWA.length,bl.reduce((a,b)=>a+(b?0:1),0)],odb:i=>aM.array[i*4+3],on:true,wlacz(t){api.on=t;dalekie.visible=t;zam.visible=t;if(!t)DRZEWA.forEach((d,i)=>{bl[i]=2;d.g.children.forEach(c=>c.visible=true)});co=0},
+    tyk(dt){if(!api.on||(co-=dt)>0)return;co=.25;/* przez lornetkę drzewo jest bliżej */const k=kam.position,zb=Math.tan(kam.fov*PI/360)/.6009;let zm=0;DRZEWA.forEach((d,i)=>{const o=hypot(d.x-k.x,d.z-k.z)*zb,
+      /* ścięte drzewo leży albo właśnie pada: odbitka umie tylko stać */lezy=abs(d.g.quaternion.x)+abs(d.g.quaternion.z)>.03,b=lezy||o<PROG+(bl[i]===1?5:0)?1:0;if(b!==bl[i]){bl[i]=b;for(const c of d.g.children)c.visible=!!b}const w=b||!d.g.visible?0:H[i];if(aM.array[i*4+3]!==w||aM.array[i*4+1]!==d.g.position.y){aM.array[i*4+3]=w;aM.array[i*4+1]=d.g.position.y;zm=1}});if(zm)aM.needsUpdate=true}};
   api.tyk(1);return api}

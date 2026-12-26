@@ -1470,7 +1470,7 @@ la lavanda|lawenda|łac. lavare „myć” (dodawano ją do kąpieli)
 el lazo|kokarda, pętla|łac. laqueus
 la leche|mleko|łac. lac; por. „laktoza”
 la lechería|mleczarnia|od leche
-la lechera|mleczarka|od leche
+la lechera|kanka na mleko; mleczarka|od leche
 la lengua|język|łac. lingua; por. „lingwista”
 la leña|drewno na opał|łac. ligna
 la letra|litera|łac. littera
@@ -1489,7 +1489,7 @@ la llama|płomień|łac. flamma
 la llave|klucz|łac. clavis; por. „klawisz”
 la lluvia|deszcz|łac. pluvia
 la lombriz|dżdżownica|łac. lumbricus
-el lomo|grzbiet|łac. lumbus
+el lomo|grzbiet; schab|łac. lumbus
 la luna|księżyc|łac. luna
 el lunes|poniedziałek|łac. dies Lunae „dzień Księżyca”
 la luz|światło|łac. lux
@@ -1586,6 +1586,20 @@ el racimo|kiść, grono|łac. racemus
 la nota|notatka, nuta|łac. nota „znak”
 la nube|chmura|łac. nubes
 el nudo|węzeł|łac. nodus
+la verja|furtka, krata|łac. virga „pręt”
+el cerdo|świnia|od cerda „szczecina”
+el rabo|ogon|łac. rapum „rzepa”
+la patada|kopniak|od pata „łapa, noga”
+la matanza|świniobicie|od matar „zabijać”
+el pesebre|żłób|łac. praesaepe
+el colador|cedzak|od colar „cedzić”
+la horca|widły|łac. furca „widły”
+el abrevadero|poidło|od łac. bibere „pić”
+la pocilga|chlewik|od łac. porcus „świnia”
+el secadero|suszarnia|od secar „suszyć”
+el pimentón|mielona papryka|od pimiento „papryka”
+Lucera|imię krowy: „jasna gwiazdka”|od lucero „jasna gwiazda”
+Morena|imię krowy: „ciemna”|od moreno „śniady”
 el número|numer, liczba|łac. numerus
 el objeto|przedmiot|łac. obiectum
 el oído|ucho, słuch|łac. auditus; por. „audio”
@@ -2380,4 +2394,12 @@ vivir|żyć, mieszkać|łac. vivere
 volar|latać|łac. volare|ue
 volver|wracać; volver a: znowu coś robić|łac. volvere „toczyć”|ue|p=vuelto
 descorrer|odsuwać (zasuwę, zasłonę)|des- „od-” i correr „biec, przesuwać”
+rumiar|przeżuwać|łac. rumigare
+hozar|ryć (ryjem w ziemi)|od łac. fodere „kopać”
+revolcar|przewracać; revolcarse: tarzać się|łac. volvere „toczyć”|ue
+trotar|truchtać|fr. trotter
+tumbar|przewrócić; tumbarse: położyć się|dźwięk upadku: ¡tum!
+verter|nalewać, przelewać|łac. vertere „obracać”|ie
+colar|cedzić, przecedzać|łac. colum „sito”|ue
+deshacer|rozwiązywać, psuć|des- „od-” i hacer „robić”||*=hacer
 `;
