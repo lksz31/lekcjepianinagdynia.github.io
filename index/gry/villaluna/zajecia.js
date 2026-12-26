@@ -1,6 +1,7 @@
 /* Zajęcia mieszkańców: co kto robi, kiedy jest u siebie. Każde ma swoje miejsce, rzecz w łapach i ruch, więc da się je
    sfotografować. Kropka na odbitce zapisuje wtedy czasownik i zdanie o tym, co ta osoba właśnie robi. */
 import * as X from './silnik.js';
+import {chleb} from './pan.js';
 import {MIEJSCE} from './obejscia.js';
 import {worekG} from './izby.js';import {uchwytKorby,KORBA} from './faro.js';
 const {THREE,V,w,macierz,daj,grupa,klocek,walec,toczony,cele,MORZE}=X,PI=Math.PI,sin=Math.sin,cos=Math.cos,abs=Math.abs,max=Math.max,min=Math.min;
@@ -40,7 +41,7 @@ export const ZAJECIA={
   {m:'paco',v:['amasar','ugniatać (ciasto)'],zd:['Paco está amasando el pan.','Paco ugniata ciasto na chleb.'],k:[0,.60,.44],
    rz:{ciasto(){daj('kolor',kul(.135,1.25,.52,1,18),0,.05,0,0,0,0,0xf2e2b8);daj('kolor',kul(.07,1.2,.5,1),.09,.075,.03,0,0,0,0xf5e8c6)}},
    r(t,u){const s=sin(t*3.4),q=sin(t*3.4+.6);u.ciasto.position.set(0,.545,.44+.02*s);u.ciasto.scale.set(1+.10*s,1-.20*s,1+.13*s);u.chwyt(1,.075,.655-.025*s,.42+.045*s);u.chwyt(2,-.075,.655-.025*q,.42+.045*q);return{l:-1,p:-1,poch:.05+.07*s}}},
-  {m:'paco',v:['oler','wąchać'],zd:['Paco está oliendo el pan recién hecho.','Paco wącha świeżo upieczony chleb.'],k:[0,.62,.46],rz:{bulka(){daj('kolor',kul(.10,1.55,.72,.95),0,0,0,0,0,0,0xc98a3e);for(let i=-1;i<2;i++)daj('kolor',kul(.030,.25,.3,1.8,8),i*.062,.062,0,0,.35,0,0xf0d09a)}},
+  {m:'paco',v:['oler','wąchać'],zd:['Paco está oliendo el pan recién hecho.','Paco wącha świeżo upieczony chleb.'],k:[0,.62,.46],rz:{bulka(){chleb('pan',0,-.05,0,0,.85)}},
    r(t,u){const s=.5+.5*sin(t*1.1);u.bulka.position.set(0,.50+.13*s,.42-.02*s);u.bulka.rotation.x=-.35*s;u.chwyt(1,.145,-.02,0,u.bulka);u.chwyt(2,-.145,-.02,0,u.bulka);return{l:-1,p:-1,poch:.02+.12*s}}},
   {m:'huerto_paco',v:['arrancar','wyrywać'],zd:['Paco está arrancando cebollas en su huerto.','Paco wyrywa cebule w swoim ogródku.'],k:[.04,.20,.52],rz:chwast(),r:plewi}],
  maria:[

@@ -2,6 +2,7 @@
    ale nikt tego nie mówi: widać to po radiu, motorowerze i aucie, które zostało za mostem, bo most jest za wąski. */
 import * as X from './silnik.js';
 import * as W from './swiat.js';
+import {chleb} from './pan.js';
 import {sl} from './slowa.js';
 const {THREE,V,w,tu,macierz,daj,klocek,walec,toczony,H,MORZE,MOST,rng,pek,przeszkoda,cele,mat}=X,PI=Math.PI,sin=Math.sin,cos=Math.cos;
 const r=rng(1983),kul=(q,a=1,b=1,c=1,n=12)=>new THREE.SphereGeometry(q,n,Math.max(6,n*.7|0)).scale(a,b,c),obrecz=(R,g,n=26,luk=PI*2)=>new THREE.TorusGeometry(R,g,6,n,luk),MALE={drobne:1};
@@ -143,7 +144,7 @@ const KON=(q,kol)=>{daj('gladki',toczony([[0,0],[.13,0],[.145,.03],[.145,.36],[.
 const przyDomu=(kat,R,f)=>{const x=sin(kat)*R,z=cos(kat)*R;w(macierz(x,H(x,z),z,kat+PI),f)};
 function piekarnia(){przyDomu(.68,18.2,()=>w(macierz(1.7,0,4.25),()=>{daj('drewno',klocek(1.35,.06,.80),0,.50,.42,0,0,0,0x9a7650);for(const a of [-1,1])for(const b of [.10,.74])daj('drewno',klocek(.07,.48,.07),a*.60,.24,b,0,0,0,0x8a6844);daj('kolor',klocek(1.1,.012,.60),0,.535,.42,0,0,0,0xe2c79a);daj('drewno',klocek(.40,.05,.36),1.0,.46,-.10,0,0,0,0xb08a5c);for(const a of [-1,1])for(const b of [-.23,.03])daj('drewno',klocek(.045,.44,.045),1.0+a*.15,.22,b,0,0,0,0x94714c);
    for(let i=0;i<26;i++)daj('kolor',kul(.018+r()*.012,1.6,.14,1.2,7),(r()-.5)*1.0,.543,.42+(r()-.5)*.52,r()*6,0,0,0xfaf6ea);daj('drewno',walec(.030,.030,.34,12).rotateZ(PI/2),.40,.575,.60,.5,0,0,0xc9a26a);for(const q of [-1,1])daj('drewno',walec(.012,.014,.07,8).rotateZ(PI/2),.40+q*.18,.575,.60-q*.098,.5,0,0,0xa87a44);
-   w(macierz(-.46,.54,.56),()=>{daj('kolor',toczony([[0,0],[.075,0],[.13,.10],[.123,.104],[.07,.014],[0,.014]],24),0,0,0,0,0,0,0x2f6a9a);daj('kolor',kul(.112,1,.35,1),0,.082,0,0,0,0,0xfaf6ea)});w(macierz(.46,.54,.24,.5),()=>{daj('kolor',kul(.12,1.25,.62,.85),0,.066,0,0,0,0,0xc98a3e);for(let i=-1;i<2;i++)daj('kolor',kul(.036,.25,.3,1.7,8),i*.065,.132,0,.35,0,0,0xf0d09a)});
+   w(macierz(-.46,.54,.56),()=>{daj('kolor',toczony([[0,0],[.075,0],[.13,.10],[.123,.104],[.07,.014],[0,.014]],24),0,0,0,0,0,0,0x2f6a9a);daj('kolor',kul(.112,1,.35,1),0,.082,0,0,0,0,0xfaf6ea)});w(macierz(.46,.54,.24,.5),()=>{chleb('pan',0,.004,0,0,.9)});
    w(macierz(-1.05,0,.30),()=>{daj('kolor',toczony([[0,0],[.19,0],[.24,.10],[.225,.34],[.17,.43],[.20,.48],[.18,.485],[.145,.43],[0,.42]],16),0,0,0,0,0,0,0xe0d4b8);daj('kolor',kul(.14,1,.3,1),0,.43,0,0,0,0,0xfaf6ea);przeszkoda(0,0,.24);kryj('paco',.03,.45,.02,.5,-PI/2+.35)});
    sciana(-.55,.42,.55,.42,.42);tutaj('paco',0,-.28);przeszkoda(1.0,-.10,.22);sl([['la harina','mąka',-1.05,.43,.30,.17],['el rodillo','wałek',.40,.58,.60,.16],['la barra de pan','bochenek',.46,.62,.24,.14],['el cuenco','miska',-.46,.60,.56,.12],['el saco','worek',-1.05,.2,.42,.2],['el taburete','stołek, taboret',1.0,.44,-.02,.2]])}))}
 function mleczarnia(){przyDomu(1.3,18.4,()=>{w(macierz(-4.1,0,4.55),()=>{wydepcz(0,0,1.6);for(const [x,z,h] of [[0,0,1],[.36,.08,1],[.18,-.26,.8]])w(macierz(x,0,z,0,0,0,h),()=>KON(1,0xb8bec4));przeszkoda(.15,0,.38);kryj('maria',.52,.12,-.42,-.2,LEN);sl([['la lechera','kanka na mleko',.02,.35,.05,.24]])});
