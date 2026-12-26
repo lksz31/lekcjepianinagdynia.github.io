@@ -2,6 +2,8 @@
    Wiersz: zdanie | temat w dymku | znaczenie | inne słowa, po których widać, że mowa o tym samym.
    Bez tematu: zdanie od czapy. Mieszkaniec je zrozumie, jeśli ktoś naprawdę tak powie, ale nic do niego nie zachęca. */
 const T=`
+¿Adónde vas con el carrito?|el carrito|wózek|adónde ir carrito prisa
+¿Qué llevas en el carrito?|la carga|ładunek|llevar carrito leña leche paquete
 ¿Me haces un carro?|un carro|wóz|hacer construir ruedas madera
 Rojo, como las granadas.|rojo|czerwony|color pintar carro granada
 Azul, como el mar por la tarde.|azul|niebieski|color pintar carro mar

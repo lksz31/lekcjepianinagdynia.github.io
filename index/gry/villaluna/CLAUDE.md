@@ -73,7 +73,7 @@ słów → głos urządzenia → sam napis.
   `wykonaj(kto, co, d)` u gospodarza → `rozglos()`. Godzina gry trwa 80 s (`S.h`, `S.dz`), liczba stoi w `czas.js` (`GODZ`) i stamtąd biorą ją wszyscy.
 - `gra.js` spina wszystko. `silnik.js`: teren, woda, materiały. `swiat.js`: wieś. `rzeka.js`, `lachy.js`, `krasowe.js`: rzeka i skały.
   `zycie.js`, `zajecia.js`, `chodzenie.js`: rytm dnia i chodzenie. `goscina.js`, `izby.js`: domy. `familia.js`, `krewni.js`,
-  `drzewo.js`: rodziny. `molino.js`: młyn i wożenie mąki. `woz.js`, `korba.js`, `klif.js`, `port.js`: wóz, dźwig, port. `carretero.js`: wóz zamawiany u Pedra, robiony część po części (`KROKI`, `S.tal`); `ladunek.js`: rzeczy do noszenia i wożenia; `statki.js`: rejsy z towarem;
+  `drzewo.js`: rodziny. `molino.js`: młyn i wożenie mąki. `woz.js`, `korba.js`, `klif.js`, `port.js`: wóz, dźwig, port. `carretero.js`: wóz zamawiany u Pedra, robiony część po części (`KROKI`, `S.tal`); `carretilla.js`: wózki Paca, Maríi i Inés; `ladunek.js`: rzeczy do noszenia i wożenia; `statki.js`: rejsy z towarem;
   `drwa.js`: ścięte drzewa, kłody, kozły do piłowania. `studnia.js`: studnia, z której wyciąga się wodę.
   `glosy-kur.js`: prawdziwe głosy kur i koguta z `dzwieki/kury.mp3` (jedyny wyjątek od dźwięków robionych w kodzie, na życzenie
   osoby prowadzącej; źródła i licencje w `dzwieki/LICENCJA.md`). `menu-dzwiek.js`: dźwięk ekranu startowego.

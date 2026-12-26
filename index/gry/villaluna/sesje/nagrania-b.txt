@@ -666,3 +666,9 @@ N665|pedro|Casi está. Quito los caballetes y es tuyo.|carretero-dane.js
 N666|pedro|Tu carro está listo. Trátalo bien y no hará ruido.|carretero-dane.js
 N667|mar|Para eso está. Si lo dejas por ahí, esta noche lo bajo yo: un muelle sin carro es una mesa sin pan.|woz.js
 N668|mar|Alguien lo ha dejado arriba. En cuanto esté vacío, lo bajo.|woz.js
+N669|paco|A por leña. El horno come más que yo.|carretilla.js
+N670|paco|Leña para el horno. Mañana será pan.|carretilla.js
+N671|maria|Al prado, a por la leche. Vacío, el carrito corre más que yo.|carretilla.js
+N672|maria|Leche de esta mañana. Voy despacio: si corro, llego con mantequilla.|carretilla.js
+N673|ines|Al montacargas, a por los paquetes. Con el carrito llego antes que las gaviotas.|carretilla.js
+N674|ines|Paquetes. Pesan mucho para no llevar nada escrito.|carretilla.js
