@@ -184,12 +184,28 @@ function liscie(t,sila){
 let kosze={},dachowki=[],pekiGrup={};const uklad=[new THREE.Matrix4()],bialy=new THREE.Color(1,1,1),cele=[],przeszkody=[];
 const macierz=(x,y,z,ry=0,rx=0,rz=0,s=1)=>new THREE.Matrix4().compose(V(x,y,z),new THREE.Quaternion().setFromEuler(new THREE.Euler(rx,ry,rz,'YXZ')),typeof s==='number'?V(s,s,s):s);
 const tu=()=>uklad[uklad.length-1],w=(m,f)=>{uklad.push(tu().clone().multiply(m));f();uklad.pop()};
+/* Każda bryła od razu dostaje swoje miejsce i mały zapis: normalna i barwa po 16 bitów, a wspólne wierzchołki zostają wspólne.
+   Pudełko i walec zajmują dzięki temu od dwóch do sześciu razy mniej pamięci niż osobne trójkąty w pełnych liczbach. */
+const _mD=new THREE.Matrix4(),_mN=new THREE.Matrix3(),i16=v=>v>=1?32767:v<=-1?-32767:Math.round(v*32767);
 function daj(k,geo,x=0,y=0,z=0,ry=0,rx=0,rz=0,kol=bialy,s=1){
-  let g=geo.index?geo.toNonIndexed():geo.clone();g.applyMatrix4(tu().clone().multiply(macierz(x,y,z,ry,rx,rz,s)));const n=g.attributes.position.count,c=new Float32Array(n*3);kol=kol.isColor?kol:new THREE.Color(kol);for(let i=0;i<n;i++)c.set([kol.r,kol.g,kol.b],i*3);g.setAttribute('color',new THREE.BufferAttribute(c,3));const E=tu().elements;(kosze[k+'|'+Math.round((E[12]+(E[0]*x+E[8]*z)*.7)/50)+','+Math.round((E[14]+(E[2]*x+E[10]*z)*.7)/50)]??=[]).push(g);
+  const M=_mD.copy(tu()).multiply(macierz(x,y,z,ry,rx,rz,s)),e=M.elements,q=_mN.getNormalMatrix(M).elements,P=geo.attributes.position,N=geo.attributes.normal,U=geo.attributes.uv,n=P.count,p=new Float32Array(n*3),nb=new Int16Array(n*6),u=U?new Float32Array(n*2):null;
+  kol=kol.isColor?kol:new THREE.Color(kol);const r=i16(kol.r),g=i16(kol.g),b=i16(kol.b);if(Math.max(kol.r,kol.g,kol.b)>1.0001)(STAT.jasne??={})[k]=Math.max(STAT.jasne[k]||0,kol.r,kol.g,kol.b);
+  for(let i=0,j=0,h=0;i<n;i++,j+=3,h+=6){const a=P.getX(i),c=P.getY(i),d=P.getZ(i);p[j]=e[0]*a+e[4]*c+e[8]*d+e[12];p[j+1]=e[1]*a+e[5]*c+e[9]*d+e[13];p[j+2]=e[2]*a+e[6]*c+e[10]*d+e[14];
+    if(N){const a=N.getX(i),c=N.getY(i),d=N.getZ(i),X=q[0]*a+q[3]*c+q[6]*d,Y=q[1]*a+q[4]*c+q[7]*d,Z=q[2]*a+q[5]*c+q[8]*d,l=32767/(Math.sqrt(X*X+Y*Y+Z*Z)||1);nb[h]=X*l;nb[h+1]=Y*l;nb[h+2]=Z*l}nb[h+3]=r;nb[h+4]=g;nb[h+5]=b;if(u){u[i*2]=U.getX(i);u[i*2+1]=U.getY(i)}}
+  const E=tu().elements;(kosze[k+'|'+Math.round((E[12]+(E[0]*x+E[8]*z)*.7)/50)+','+Math.round((E[14]+(E[2]*x+E[10]*z)*.7)/50)]??=[]).push({n,p,nb,u,ix:geo.index?geo.index.array:null});
 }
+/* Po wysłaniu do karty graficznej kopia w pamięci nie jest już potrzebna. Dotyczy tylko nieruchomej wsi: ruchome rzeczy bywają potem zmieniane. */
+export const STAT={};const zapomnij=function(){this.array=null},czeka=[];/* czeka: rzeczy zbudowane, zanim powstały materiały */
+
 function zlej(cel=scena){
-  for(const kk in kosze){const l=kosze[kk],k=kk.split('|')[0],n=l.reduce((a,g)=>a+g.attributes.position.count,0),g=new THREE.BufferGeometry();for(const [a,i] of [['position',3],['normal',3],['uv',2],['color',3]]){const d=new Float32Array(n*i);let o=0;for(const q of l){if(q.attributes[a])d.set(q.attributes[a].array,o);o+=q.attributes.position.count*i}g.setAttribute(a,new THREE.BufferAttribute(d,i))}
-    l.forEach(q=>q.dispose());const m=new THREE.Mesh(g,mat[k]);m.castShadow=!/^szyba|^lampa|^(szklo|zar|knot|kaluza)$/.test(k);m.receiveShadow=true;cel.add(m)}
+  for(const kk in kosze){const l=kosze[kk],k=kk.split('|')[0],mt=mat[k],zInd=l.some(q=>q.ix),g=new THREE.BufferGeometry();let n=0,t=0;for(const q of l){n+=q.n;t+=q.ix?q.ix.length:q.n}
+    const mapa=!mt||mt.map||mt.normalMap||mt.alphaMap||mt.bumpMap||mt.roughnessMap||mt.emissiveMap||mt.onBeforeCompile!==THREE.Material.prototype.onBeforeCompile,p=new Float32Array(n*3),nb=new Int16Array(n*6),u=mapa?new Float32Array(n*2):null,ix=zInd?new(n>65535?Uint32Array:Uint16Array)(t):null;let o=0,j=0;
+    for(const q of l){p.set(q.p,o*3);nb.set(q.nb,o*6);if(u&&q.u)u.set(q.u,o*2);if(ix){if(q.ix)for(let i=0;i<q.ix.length;i++)ix[j++]=q.ix[i]+o;else for(let i=0;i<q.n;i++)ix[j++]=i+o}o+=q.n}
+    const N=new THREE.InterleavedBuffer(nb,6),st=STAT[k]??={n:0,nn:0,t:0};st.n+=n;st.t+=t;for(const q of l)if(!q.ix)st.nn+=q.n;
+    g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('normal',new THREE.InterleavedBufferAttribute(N,3,0,true));g.setAttribute('color',new THREE.InterleavedBufferAttribute(N,3,3,true));if(u)g.setAttribute('uv',new THREE.BufferAttribute(u,2));if(ix)g.setIndex(new THREE.BufferAttribute(ix,1));
+    if(cel===scena){g.computeBoundingSphere();for(const a of [g.attributes.position,N,g.attributes.uv,g.index])a?.onUpload(zapomnij)}
+    kosze[kk]=null;const m=new THREE.Mesh(g,mt);if(!mt)czeka.push([m,k]);m.castShadow=!/^szyba|^lampa|^(szklo|zar|knot|kaluza)$/.test(k);m.receiveShadow=true;cel.add(m)}
+  kosze={};for(let i=czeka.length;i--;)if(mat[czeka[i][1]]){czeka[i][0].material=mat[czeka[i][1]];czeka.splice(i,1)}
 }
 /* osobna, ruchoma rzecz: to, co zbuduje f, trafia do własnej grupy zamiast do wspólnych siatek */
 function grupa(f){const s=[kosze,pekiGrup,dachowki];kosze={};pekiGrup={};dachowki=[];uklad.push(new THREE.Matrix4());const g=new THREE.Group();try{f();zlej(g);zlejLiscie(g);if(dachowki.length)dachy(g)}finally{uklad.pop();[kosze,pekiGrup,dachowki]=s}return g}
@@ -267,7 +283,8 @@ function dzwonnica(x,z,dol,gora){w(macierz(x,0,z,.7),()=>{
   for(const a of [-1,1])for(const b of [-1,1])daj('tynk',klocek(.95,2.9,.95),a*1.52,11.5,b*1.52,0,0,0,0xfff6e6);for(let i=0;i<4;i++)w(macierz(0,0,0,i*Math.PI/2),()=>{daj('gladki',luk(1.05,.22,.25),0,11.9,1.8,0,0,0,0xe8c88f)});daj('tynk',klocek(4,.5,4),0,13.15,0,0,0,0,0xfff6e6);daj('gladki',klocek(4.5,.22,4.5),0,13.45,0,0,0,0,0xe8c88f);
   for(let i=0;i<4;i++)w(macierz(0,15.6,0,i*Math.PI/2),()=>{const kat=.79,sk=3;daj('gladki',new THREE.BufferGeometry().setAttribute('position',new THREE.Float32BufferAttribute([0,-.03,0,-2.15,-2.13,2.15,2.15,-2.13,2.15],3)).setAttribute('normal',new THREE.Float32BufferAttribute([0,.7,.7,0,.7,.7,0,.7,.7],3)).setAttribute('uv',new THREE.Float32BufferAttribute([0,0,0,1,1,1],2)),0,0,0,0,0,0,0x7c4630);
     for(let j=0;j<8;j++){const d=(j+.55)*.38,W=d*Math.cos(kat)*2,n=Math.max(1,W/.235|0);for(let q=0;q<n;q++)dachowki.push([tu().clone().multiply(macierz(-W/2+(q+.5)*W/n,-Math.sin(kat)*d+.05,Math.cos(kat)*d,0,kat,0)),.7+R()*.5,R()])}});
-  daj('zelazo',klocek(.05,1.1,.05),0,16.2,0);daj('zelazo',klocek(.5,.05,.05),0,16.4,0);
+  /* wiatrowskaz: żelazna ryba, która pokazuje, skąd wieje */daj('zelazo',walec(.022,.03,1.25,8),0,16.2,0);daj('zelazo',new THREE.SphereGeometry(.07,14,10),0,16.5,0);
+  w(macierz(0,17.0,0,.9),()=>{const s=new THREE.Shape();s.moveTo(-.46,.02);s.bezierCurveTo(-.30,.24,.10,.25,.32,.05);s.quadraticCurveTo(.44,.13,.60,.21);s.quadraticCurveTo(.53,.02,.60,-.17);s.quadraticCurveTo(.44,-.10,.32,-.03);s.bezierCurveTo(.10,-.22,-.30,-.19,-.46,.02);const o=new THREE.Path();o.absarc(-.27,.06,.028,0,6.283,true);s.holes.push(o);const g=new THREE.ExtrudeGeometry(s,{depth:.02,bevelEnabled:false,curveSegments:10});g.translate(0,0,-.01);daj('zelazo',g)});
   mat.braz??=new THREE.MeshStandardMaterial({vertexColors:true,metalness:.85,roughness:.38});/* komora zegara, podłoga pod dzwonem i ruchomy dzwon: campanario.js */if(gora)gora();else{daj('braz',toczony([[0,.95],[.2,.93],[.33,.8],[.38,.45],[.5,.12],[.62,0],[.55,.02]],28),0,11.25,0,0,0,0,0xb98a3e);daj('drewno',klocek(3,.16,.16),0,12.25,0,0,0,0,0x7a5a3c)}
   daj('szyba',new THREE.CircleGeometry(.62,28),0,8.3,2.02);daj('gladki',new THREE.TorusGeometry(.68,.10,8,32),0,8.3,2.02,0,0,0,0xe8c88f);
   slowo('la campana','dzwon',0,11.7,0,1.5);slowo('la torre','wieża',0,5,0,3.2,4.6);if(!dol)przeszkoda(0,0,3);cienPod(0,0,4,4)})}
