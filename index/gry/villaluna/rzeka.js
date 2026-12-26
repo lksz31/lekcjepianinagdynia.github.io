@@ -5,7 +5,9 @@ const gl=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)},mix
 export const srodekKan=z=>92+15*sin(z*.019+.6);
 const AMP=5.4,POL=3.9;/* wychylenie nurtu od osi doliny i pół szerokości lustra wody */
 /* przy z=76 wpadają dwa strumyki, więc tam nurt przecina środek doliny; u ujścia i na skraju świata zakola wygasają */
-const zak=z=>gl(-50,-22,z)*gl(262,238,z),meander=z=>AMP*zak(z)*(1+.16*sin(z*.043+1))*sin((76-z)*.1047+.32*(sin(z*.037+2)-sin(4.812)));
+const zak=z=>gl(-50,-22,z)*gl(262,238,z),meander0=z=>AMP*zak(z)*(1+.16*sin(z*.043+1))*sin((76-z)*.1047+.32*(sin(z*.037+2)-sin(4.812)));
+/* teren pyta o ten sam rząd z setki razy pod rząd, więc ostatnie wyniki czekają w pamięci */
+const MZ=new Float64Array(512).fill(NaN),MW=new Float64Array(512),meander=z=>{const i=(z*61.7|0)&511;if(MZ[i]===z)return MW[i];MZ[i]=z;return MW[i]=meander0(z)};
 export const srodekRzeki=z=>srodekKan(z)+meander(z);
 const skos=z=>hypot(1,(srodekRzeki(z+.5)-srodekRzeki(z-.5))*zak(z));
 /* −1…1: w którą stronę wygina się rzeka */

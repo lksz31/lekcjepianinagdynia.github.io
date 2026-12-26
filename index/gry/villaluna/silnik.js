@@ -18,9 +18,13 @@ const scena=new THREE.Scene(),kam=new THREE.PerspectiveCamera(62,1,.08,6000),cza
 
 /* ---------- tekstury: wysokość, kolor i szorstkość liczone dla każdego punktu, bez szwów ---------- */
 const siec=(x,y,n,z)=>{x=(x%n+n)%n;y=(y%n+n)%n;let h=Math.imul(x*374761393+y*668265263+z*1442695041|0,1274126177);h=Math.imul(h^h>>>13,1103515245);return((h^h>>>16)>>>0)/4294967296};
-function szum(u,v,n,z){const x=u*n,y=v*n,i=Math.floor(x),j=Math.floor(y),f=x-i,g=y-j,a=f*f*(3-2*f),b=g*g*(3-2*g);return mix(mix(siec(i,j,n,z),siec(i+1,j,n,z),a),mix(siec(i,j+1,n,z),siec(i+1,j+1,n,z),a),b)}
+/* te same liczby co cztery wywołania siec(): szum liczy się przy wczytywaniu dziesiątki milionów razy, więc reszty z dzielenia i mnożenia są wspólne (n całkowite) */
+const miesz=h=>{h=Math.imul(h,1274126177);h=Math.imul(h^h>>>13,1103515245);return((h^h>>>16)>>>0)/4294967296};
+function szum(u,v,n,z){const x=u*n,y=v*n,i=Math.floor(x),j=Math.floor(y),f=x-i,g=y-j,a=f*f*(3-2*f),b=g*g*(3-2*g);
+  let p=i%n,q=j%n;if(p<0)p+=n;if(q<0)q+=n;const c=Math.imul(z,1442695041),r=p+1<n?p+1:p+1-n,t=q+1<n?q+1:q+1-n,P=Math.imul(p,374761393),A=Math.imul(r,374761393),Q=(Math.imul(q,668265263)+c)|0,B=(Math.imul(t,668265263)+c)|0,o=miesz(P+Q|0),w=miesz(P+B|0),k=o+(miesz(A+Q|0)-o)*a;
+  return k+(w+(miesz(A+B|0)-w)*a-k)*b}
 const fbm=(u,v,n,o,z)=>{let s=0,a=.5,w=0;for(let i=0;i<o;i++){s+=a*szum(u,v,n,z+i);w+=a;a*=.5;n*=2}return s/w};
-function komorki(u,v,n,z){const x=u*n,y=v*n,i=Math.floor(x),j=Math.floor(y);let a=9,b=9,id=0;for(let q=-1;q<2;q++)for(let p=-1;p<2;p++){const d=Math.hypot(i+p+.5+(siec(i+p,j+q,n,z)-.5)*.72-x,j+q+.5+(siec(i+p,j+q,n,z+1)-.5)*.72-y);if(d<a){b=a;a=d;id=siec(i+p,j+q,n,z+2)}else if(d<b)b=d}return[a,b,id]}
+function komorki(u,v,n,z){const x=u*n,y=v*n,i=Math.floor(x),j=Math.floor(y),K=1442695041,c=Math.imul(z,K);let a=81,b=81,w=0;for(let q=-1;q<2;q++){let J=(j+q)%n;if(J<0)J+=n;const r=Math.imul(J,668265263)+c|0;for(let p=-1;p<2;p++){let I=(i+p)%n;if(I<0)I+=n;const h=Math.imul(I,374761393)+r|0,X=i+p+.5+(miesz(h)-.5)*.72-x,Y=j+q+.5+(miesz(h+K|0)-.5)*.72-y,d=X*X+Y*Y;if(d<a){b=a;a=d;w=h}else if(d<b)b=d}}return[Math.sqrt(a),Math.sqrt(b),miesz(w+K+K|0)]}
 const aniz=Math.min(8,rend.capabilities.getMaxAnisotropy());
 function tkanina(n,sila,f){
   const H=new Float32Array(n*n),k=new Uint8Array(n*n*4),r=new Uint8Array(n*n*4),m=new Uint8Array(n*n*4);
@@ -66,25 +70,27 @@ const ZEJSCIE=[[44,12,1.2],[58,2,-2.5],[65,-12,-8],[68,-27,-14],[76,-42,-19.5],[
 const DROGI=[[[0,13],[2,30],[0,50],[-4,75],[-22,108]],[[-3,62],[-28,63]],[[2,34],[MOST.a,34]],[[MOST.b+3,34],[149,8],[151,-24]],[[MOST.b+3,34],[139,58]],[[1.5,21.5],[14,21.5],[23,14.5],[34,11.5],[44,12]],[[1.5,21.5],[-14,21.5],[-23,16],[-38,15]],[[-4,75],[-42,77],[-70,84],[-104,96]]];
 /* pierwsze osiem dróg znają losowania roślin; późniejsze dochodzą na końcu */
 const STARYCH=DROGI.length;/* ostatni kawałek drogi do młyna: dookoła wieży, bo od frontu kręcą się śmigła */const DROGA_MLYN=[[139,58],[136.7,60.8],[135.5,65.2],[136.6,69.4],[140.3,71.7],[144.2,71.4]];DROGI.push(DROGA_PORT,SCIEZKA,DROGA_MLYN,DROGA_SCHODY,DROGA_MOSTKU);/* ścieżka na cmentarz odchodzi od drogi do portu; jest wąska, więc trawa podchodzi bliżej */const DROGA_CEM=[[52.4,-21],[49.6,-24.4],[46.0,-27.0],[44.2,-29.0],[43.5,-31.2]];
-function odcinek(x,z,a,b){const u=b[0]-a[0],v=b[1]-a[1],t=kl(((x-a[0])*u+(z-a[1])*v)/(u*u+v*v));return[Math.hypot(x-a[0]-u*t,z-a[1]-v*t),t]}
-const odLinii=(x,z,l)=>{let d=1e9,y=0;for(let i=0;i<l.length-1;i++){const [e,t]=odcinek(x,z,l[i],l[i+1]);if(e<d){d=e;y=mix(l[i][2]||0,l[i+1][2]||0,t)}}return[d,y]};
-const odDrogi=(x,z,stary=0)=>{let d=1e9;for(let i=0,n=stary?STARYCH:DROGI.length;i<n;i++)d=Math.min(d,odLinii(x,z,DROGI[i])[0]);if(!stary&&x>38&&x<56&&z>-34&&z<-18)d=Math.min(d,odLinii(x,z,DROGA_CEM)[0]+.95);return d+(fbm(x/40+5,z/40+5,16,2,33)-.5)*1.2};
+function odcinek(x,z,a,b){const u=b[0]-a[0],v=b[1]-a[1],t=kl(((x-a[0])*u+(z-a[1])*v)/(u*u+v*v));const p=x-a[0]-u*t,q=z-a[1]-v*t;return[Math.sqrt(p*p+q*q),t]}
+const odLinii=(x,z,l)=>{let d=1e18,k=0,T=0;for(let i=0;i<l.length-1;i++){const a=l[i],b=l[i+1],u=b[0]-a[0],v=b[1]-a[1],X=x-a[0],Z=z-a[1],t=kl((X*u+Z*v)/(u*u+v*v)),p=X-u*t,q=Z-v*t,e=p*p+q*q;if(e<d){d=e;k=i;T=t}}return[Math.sqrt(d),l.length>1?mix(l[k][2]||0,l[k+1][2]||0,T):0]};
+/* prostokąt dookoła każdej drogi: gdy leży dalej niż najbliższa znaleziona, nie trzeba przeglądać jej odcinków */
+const OBR_DROG=DROGI.map(l=>[0,1].flatMap(k=>[Math.min(...l.map(p=>p[k])),Math.max(...l.map(p=>p[k]))])),naj2=(x,z,l,d)=>{for(let i=0;i<l.length-1;i++){const a=l[i],b=l[i+1],u=b[0]-a[0],v=b[1]-a[1],X=x-a[0],Z=z-a[1],t=kl((X*u+Z*v)/(u*u+v*v)),p=X-u*t,q=Z-v*t,e=p*p+q*q;if(e<d)d=e}return d};
+const odDrogi=(x,z,stary=0)=>{let d=1e18;for(let i=0,n=stary?STARYCH:DROGI.length;i<n;i++){const o=OBR_DROG[i],a=Math.max(o[0]-x,x-o[1],0),b=Math.max(o[2]-z,z-o[3],0);if(a*a+b*b<d)d=naj2(x,z,DROGI[i],d)}d=Math.sqrt(d);if(!stary&&x>38&&x<56&&z>-34&&z<-18)d=Math.min(d,odLinii(x,z,DROGA_CEM)[0]+.95);return d+(fbm(x/40+5,z/40+5,16,2,33)-.5)*1.2};
 const dnoKan=z=>mix(-24.6,-13,gl(-40,220,z))-gl(-60,-112,z)*17;
 const lustroRzeki=z=>Math.max(MORZE,dnoKan(z)-.35);
 /* stary: teren sprzed schodów i jeziorka; pytają o niego tylko losowania roślin, żeby reszta świata się nie poprzestawiała */
 function H(x,z,stary=0,dach=0){
-  const d=Math.min(Math.hypot(x,z)-25,Math.max(Math.abs(x)-8,Math.abs(z+22)-14)),k=gl(0,26,d),r=Math.hypot(x,z);
-  let h=k*Math.max((fbm(x/160+5,z/160+5,8,4,101)-.38)*17+fbm(x/160+5,z/160+5,40,3,120)*.8,-.4)+gl(24,90,z)*4*k+gl(80,230,r)*fbm(x/300+3,z/300+3,7,3,77)*26;
-  for(const [a,b,c,y] of PLASKIE){const e=Math.hypot(x-a,z-b);if(e<c+11)h=mix(h,y,gl(c+11,c,e))}
+  const r=Math.sqrt(x*x+z*z),d=Math.min(r-25,Math.max(Math.abs(x)-8,Math.abs(z+22)-14)),k=gl(0,26,d),da=gl(80,230,r);/* wzgórza liczymy tylko tam, gdzie coś wnoszą */
+  let h=(k?k*Math.max((fbm(x/160+5,z/160+5,8,4,101)-.38)*17+fbm(x/160+5,z/160+5,40,3,120)*.8,-.4)+gl(24,90,z)*4*k:0)+(da?da*fbm(x/300+3,z/300+3,7,3,77)*26:0);
+  for(let i=0;i<PLASKIE.length;i++){const q=PLASKIE[i],a=x-q[0],b=z-q[1],c=q[2],e=a*a+b*b;if(e<(c+11)*(c+11))h=mix(h,q[3],gl(c+11,c,Math.sqrt(e)))}
   const ax=Math.abs(x),kr=-33.2-Math.abs(Math.sin(x*.09))*2.5*gl(4,12,ax)-gl(9,40,ax)*9-gl(30,80,ax)*13;const u0=gl(kr-13,kr,z),st=u0*4,u1=(Math.floor(st)+gl(.3,.8,st%1))/4;h=mix(-35,h,mix(u0,u1,.6));
   // kanion: ściany schodzą półkami skalnymi
-  const e=Math.abs(x-srodekKan(z)),n=fbm(x/120+7,z/120+7,14,3,55)-.5,F0=9+gl(-40,-62,z)*17+n*5,F=stary?F0:szerDna(z,Math.sign(x-srodekKan(z)),F0),W=27+n*16+gl(-40,-62,z)*10;
-  if(e<W+2){const u=kl((e-F)/(W-F)),q=u*5,p=(Math.floor(q)+gl(.35,.85,q%1))/5,dno=stary?dnoKan(z)+n*.5*gl(4,9,e)-gl(5.2,3,e)*1.5:dnoDoliny(x,z,dnoKan(z),n);h=mix(dno,h,mix(u,p,.78))}
+  const sK=srodekKan(z),e=Math.abs(x-sK);
+  if(e<47.5){const n=fbm(x/120+7,z/120+7,14,3,55)-.5,F0=9+gl(-40,-62,z)*17+n*5,F=stary?F0:szerDna(z,Math.sign(x-sK),F0),W=27+n*16+gl(-40,-62,z)*10;if(e<W+2){const u=kl((e-F)/(W-F)),q=u*5,p=(Math.floor(q)+gl(.35,.85,q%1))/5,dno=stary?dnoKan(z)+n*.5*gl(4,9,e)-gl(5.2,3,e)*1.5:dnoDoliny(x,z,dnoKan(z),n);h=mix(dno,h,mix(u,p,.78))}}
   // przyczółki mostu: wcięcie w krawędzi, żeby zbocze nie przykryło desek
   const b=Math.abs(z-MOST.z);if(b<9&&e>19)h=mix(h,Math.min(h,2+gl(32,37,e)*1.1),gl(9,2.6,b)*gl(19,25,e)*gl(58,44,e));
   if(stary){const [s,y]=odLinii(x,z,ZEJSCIE);return s<8?mix(h,y,gl(7,2.1,s)):h}
-  for(const [a,b,c,y,s] of PLASKIE2){const e=Math.hypot(x-a,z-b);if(e<c+s)h=mix(h,y,gl(c+s,c,e))}
-  const o=rzezbaDorzecza(x,z,rzezbaKrasu(x,z,naBoisku(x,z,rzezbaPortu(x,z,rzezbaMogotu(x,z,h),odLinii)),dnoKan(z),lustroRzeki(z),srodekRzeki(z),dach)),cm=Math.hypot(x-43.5,(z+37.2)/1.02)-7.1;
+  for(let i=0;i<PLASKIE2.length;i++){const q=PLASKIE2[i],a=x-q[0],b=z-q[1],R=q[2]+q[4],e=a*a+b*b;if(e<R*R)h=mix(h,q[3],gl(R,q[2],Math.sqrt(e)))}
+  const o=rzezbaDorzecza(x,z,rzezbaKrasu(x,z,naBoisku(x,z,rzezbaPortu(x,z,rzezbaMogotu(x,z,h),odLinii)),dnoKan(z),lustroRzeki(z),srodekRzeki(z),dach)),cx=x-43.5,cz=(z+37.2)/1.02,cm=Math.sqrt(cx*cx+cz*cz)-7.1;
   /* cmentarz (cementerio.js) stoi na równym */return cm>4.2?o:mix(o,1.5,gl(4.2,0,cm));
 }
 /* siatka terenu */
@@ -98,11 +104,19 @@ const GSY=[GS,blok(5,36.8,64,117),blok(-12,5,72,117),blok(77.6,89.6,45.6,96),blo
 const KRAWEDZ=[52.3,72].map(x=>gX(Math.round(((x-SW.x)/SW.w*NX-GS.i0)*GS.k)));
 const PLAC=13.2;
 /* ile trawy: 0 na bruku, drogach, skałach i plaży */
-function trawaTu(x,z,stary=0){
-  const d=Math.min(Math.hypot(x,z)-PLAC-.2,Math.max(Math.abs(x)-3.6,Math.abs(z+21)-11)),st=Math.abs(H(x+1,z,stary,1)-H(x-1,z,stary,1))+Math.abs(H(x,z+1,stary,1)-H(x,z-1,stary,1));
-  let t=gl(.05,1.6,d)*gl(1.5,2.6,odDrogi(x,z,stary))*gl(2.2,1.2,stary?st:st*(1-.5*stokLeja(x,z)))*(stary?gl(1.9,3,odLinii(x,z,ZEJSCIE)[0]):bezTrawyKras(x,z))*(H(x,z,stary,1)>-23.5||Math.abs(x-srodekKan(z))>30?1:0)*(stary||gdzie(x,z)<0?1:gl(-.1,.9,mokroD(x,z)))*(stary||z<-45||Math.abs(x-srodekKan(z))>22?1:(1-lacha(x,z))*(1-skarpa(x,z))*gl(.12,.5,H(x,z)-lustroRzeki(z)));
-  for(const [a,b,c] of (stary?[[15,42,6.4],[-15,38,5.5],[-15,55,5.5],[16,60,5.5],[31,24,5.5],[-50,16,7]]:[[31,24,5.5],[-50,16,7]]))t*=gl(c-1,c+.6,Math.hypot(x-a,z-b));
-  if(Math.abs(x+42)<13&&Math.abs(z-64)<11)t*=.0;return stary?t:t*trawaMogotu(x,z);
+/* h1, h0: wysokość z łąką nad jaskinią i bez niej, jeśli ktoś ją już policzył. Najpierw to, co tanie: gdzie wyjdzie zero, reszty nie liczymy */
+function trawaTu(x,z,stary=0,h1,h0){
+  const d=Math.min(Math.sqrt(x*x+z*z)-PLAC-.2,Math.max(Math.abs(x)-3.6,Math.abs(z+21)-11));
+  let t=gl(.05,1.6,d);if(!t||Math.abs(x+42)<13&&Math.abs(z-64)<11)return 0;
+  t*=gl(1.5,2.6,odDrogi(x,z,stary));if(!t)return 0;
+  if(stary)for(const [a,b,c] of [[15,42,6.4],[-15,38,5.5],[-15,55,5.5],[16,60,5.5]])t*=gl(c-1,c+.6,Math.hypot(x-a,z-b));
+  t*=gl(4.5,6.1,Math.hypot(x-31,z-24))*gl(6,7.6,Math.hypot(x+50,z-16));if(!t)return 0;
+  t*=stary?gl(1.9,3,odLinii(x,z,ZEJSCIE)[0]):bezTrawyKras(x,z)*trawaMogotu(x,z);if(!t)return 0;
+  if(!stary&&gdzie(x,z)>=0){t*=gl(-.1,.9,mokroD(x,z));if(!t)return 0}
+  const kan=Math.abs(x-srodekKan(z));if(kan<=30&&(h1??=H(x,z,stary,1))<=-23.5)return 0;
+  if(!stary&&z>=-45&&kan<=22){t*=(1-lacha(x,z))*(1-skarpa(x,z))*gl(.12,.5,(h0??H(x,z))-lustroRzeki(z));if(!t)return 0}
+  const st=Math.abs(H(x+1,z,stary,1)-H(x-1,z,stary,1))+Math.abs(H(x,z+1,stary,1)-H(x,z-1,stary,1));
+  return t*gl(2.2,1.2,stary?st:st*(1-.5*stokLeja(x,z)));
 }
 
 const TERU={value:null},stanKr={kr:null};
@@ -328,9 +342,13 @@ function plac(){
 }
 /* trawa: jedna kępa powielona wokół gracza; położenie, wysokość i brak trawy na bruku czyta z tekstury terenu */
 /* wydeptane miejsca przy domach: [x, z, promień] */
-const WYDEPTANE=[],WYCIETE=[],niski=(x,z)=>{let m=1;for(const q of WYCIETE){const e=q.m,a=Math.abs(e[0]*x+e[8]*z+e[12])-q.a,b=Math.abs(e[2]*x+e[10]*z+e[14])-q.b,d=Math.max(a,b);if(d<.7)m=Math.min(m,gl(.05,.7,d))}for(const [a,b,r] of WYDEPTANE){const d=Math.hypot(x-a,z-b);if(d<r)m=Math.min(m,gl(r*.62,r,d))}return m};
+const WYDEPTANE=[],WYCIETE=[],niskiZ=(x,z,wc,wd)=>{let m=1;for(const q of wc){const e=q.m,a=Math.abs(e[0]*x+e[8]*z+e[12])-q.a,b=Math.abs(e[2]*x+e[10]*z+e[14])-q.b,d=Math.max(a,b);if(d<.7)m=Math.min(m,gl(.05,.7,d))}for(const [a,b,r] of wd){const d=Math.hypot(x-a,z-b);if(d<r)m=Math.min(m,gl(r*.62,r,d))}return m};
+/* miejsc są setki, więc na każdy kafelek 6 × 6 m wybieramy raz te, które go dotykają */
+const NK=6,NR=NK*.7072,niski=(()=>{let k=new Map(),ile=-1;return(x,z)=>{if(ile!==WYDEPTANE.length+WYCIETE.length){k=new Map();ile=WYDEPTANE.length+WYCIETE.length}const i=Math.floor(x/NK),j=Math.floor(z/NK),n=i*4096+j;let l=k.get(n);
+  if(!l){const X=(i+.5)*NK,Z=(j+.5)*NK;l=[WYCIETE.filter(q=>{const e=q.m;return Math.abs(e[0]*X+e[8]*Z+e[12])-q.a<.7+NR*Math.hypot(e[0],e[8])&&Math.abs(e[2]*X+e[10]*Z+e[14])-q.b<.7+NR*Math.hypot(e[2],e[10])}),WYDEPTANE.filter(q=>Math.hypot(X-q[0],Z-q[1])<q[2]+NR)];k.set(n,l)}
+  return l[0].length||l[1].length?niskiZ(x,z,l[0],l[1]):1}})();
 function trawa(ile){
-  const n=512,d=new Float32Array(n*n*4);for(let y=0;y<n;y++)for(let x=0;x<n;x++){const X=(x+.5)/n*SW.w+SW.x,Z=(y+.5)/n*SW.d+SW.z;d.set([H(X,Z,0,1),trawaTu(X,Z)*niski(X,Z),fbm(X/160+2,Z/160+2,24,3,200),1],(y*n+x)*4)}
+  const n=512,d=new Float32Array(n*n*4);for(let y=0;y<n;y++)for(let x=0;x<n;x++){const X=(x+.5)/n*SW.w+SW.x,Z=(y+.5)/n*SW.d+SW.z;const h=H(X,Z,0,1),t=trawaTu(X,Z,0,h),i=(y*n+x)*4;d[i]=h;d[i+1]=t&&t*niski(X,Z);d[i+2]=fbm(X/160+2,Z/160+2,24,3,200);d[i+3]=1}
   const t=new THREE.DataTexture(d,n,n,THREE.RGBAFormat,THREE.FloatType);t.minFilter=t.magFilter=rend.extensions.has('OES_texture_float_linear')?THREE.LinearFilter:THREE.NearestFilter;t.needsUpdate=true;TERU.value=t;
   const g=new THREE.InstancedBufferGeometry(),ps=[],ns=[],us=[];for(let b=0;b<5;b++){const a=b*1.31,r=.05+b*.022,x=Math.cos(a*2.1)*r,z=Math.sin(a*2.1)*r,c=Math.cos(a),s=Math.sin(a),h=.7+((b*37)%10)/22,q=[0,.35,.7,1];for(let i=0;i<3;i++){const v=(k,e)=>{const W=.011*(1-q[k]*q[k]*.96)*e,o=q[k]*q[k]*.16;return[x+c*W+s*o,q[k]*h,z+s*W-c*o,q[k]]};for(const [k,e] of [[i,-1],[i,1],[i+1,-1],[i+1,-1],[i,1],[i+1,1]]){const f=v(k,e);ps.push(f[0],f[1],f[2]);us.push(f[3],b/5);ns.push(s*.5,1,-c*.5)}}}
   g.setAttribute('position',new THREE.Float32BufferAttribute(ps,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(ns,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(us,2));const o=new Float32Array(ile*4);for(let i=0;i<ile;i++)o.set([R(),R(),R(),R()],i*4);g.setAttribute('aO',new THREE.InstancedBufferAttribute(o,4));g.instanceCount=ile;
