@@ -103,17 +103,18 @@ export const naPolke=(t,x,gr)=>{t.quaternion.setFromRotationMatrix(new THREE.Mat
 export const grzbiety=(p,co)=>{const l=[];p.updateWorldMatrix(true,false);for(const t of p.children)if(t.userData[co]!==undefined)l.push([t.userData[co],new THREE.Vector3(-.087,.0255,0).applyMatrix4((t.updateMatrix(),t.matrix)).applyMatrix4(p.matrixWorld)]);return l};
 
 export function stworzKsiazki({P,el,gzik,esT,arkusz,sluchaj,przestan,mikrofon,napiszS,Mowa,Lektor,poznaj,DZ,zapisz,$,karta,wCioci,Yc,Ry,mow,lubGo,inne=()=>[],fraza=()=>null}){
-  P.ksiazki??={};const g={},polka=new THREE.Group();
-  /* stoją schowane, dopóki ta osoba ich nie znajdzie; znalezione trafiają na półkę przy łóżku u cioci */
+  P.ksiazki??={};/* wPolce: te, które stoją już na półce u cioci, w kolejności wstawiania; ze starszych zapisów wszystkie */P.wPolce??=Object.keys(P.ksiazki);const g={},polka=new THREE.Group();
+  /* stoją schowane, dopóki ta osoba ich nie znajdzie; znalezione nosi się w plecaku, aż ktoś wstawi je na półkę przy łóżku u cioci (estante.js) */
   function ustaw(){for(const id in KSIAZKI){const s=NA_MAPIE&&SCHOWKI[id];if(!s)continue;if(!g[id]){g[id]=tom(KSIAZKI[id].k,s.m||1);s.mac.decompose(g[id].position,g[id].quaternion,new THREE.Vector3());X.scena.add(g[id])}g[id].visible=!(id in P.ksiazki)}
     if(!polka.parent){const [x,z]=wCioci(4.27,2.45);polka.position.set(x,Yc+.22+1.565,z);polka.rotation.y=Ry-Math.PI/2;X.scena.add(polka)}
-    polka.clear();Object.keys(P.ksiazki).forEach((id,i)=>{if(!KSIAZKI[id])return;const t=tom(KSIAZKI[id].k);naPolke(t,-.42+i*.062,.9+(i*7%5)*.05);t.userData.id=id;polka.add(t)})}
+    polka.clear();P.wPolce.forEach((id,i)=>{if(!KSIAZKI[id])return;const t=tom(KSIAZKI[id].k);naPolke(t,naX(i),grub(i));t.userData.id=id;polka.add(t)})}
+  const naX=i=>-.42+i*.062,grub=i=>.9+(i*7%5)*.05,czekaja=()=>Object.keys(P.ksiazki).filter(id=>KSIAZKI[id]&&!P.wPolce.includes(id)).map((id,j)=>{const i=P.wPolce.length+j;return{id,tom:[KSIAZKI[id].k,1],x:naX(i),gr:grub(i),polka,postaw(){if(!P.wPolce.includes(id))P.wPolce.push(id);zapisz();ustaw()}}});
   const gdzie=id=>g[id]&&g[id].visible?g[id].position:null;
   function oferty(daje,patrzy,of,wn){for(const id in KSIAZKI){const p=gdzie(id);if(!p||(id==='rosa')!==(wn==='rosa'))continue;if(wn&&wn!=='rosa')continue;const [es,pl,czyn]=KSIAZKI[id].co;const w=patrzy(p.x,p.y+.06,p.z,2.9,.34,[.15,.25,.42]);patrzy.p=[p.x,p.y+.42,p.z];daje(w*1.02,()=>Object.assign(of(es,pl,czyn,()=>znajdz(id)),{tom:1}))}
     if(wn==='rosa')grzbiety(polka,'id').forEach(([id,q])=>{const w=patrzy(q.x,q.y,q.z,2.9,.085,[.11,.11,.075]);/* podpis pod deską, żeby nie zasłaniał grzbietów */patrzy.p=[q.x,q.y-.30,q.z];daje(w*1.25,()=>Object.assign(of(...KSIAZKI[id].t,'Lee otra vez',()=>otworz(id)),{tom:1,tytul:1}))});
-    if(wn==='rosa'&&(Object.keys(P.ksiazki).length||inne().length)){const p=polka.position,w=patrzy(p.x,p.y+.12,p.z,2.9,.4,[.1,.25,.5]);patrzy.p=[p.x,p.y-.18,p.z];daje(w,()=>of('los libros','książki','Lee otra vez',wybor))}}
+    if(wn==='rosa'&&(P.wPolce.length||inne().length)){const p=polka.position,w=patrzy(p.x,p.y+.12,p.z,2.9,.4,[.1,.25,.5]);patrzy.p=[p.x,p.y-.18,p.z];daje(w,()=>of('los libros','książki','Lee otra vez',wybor))}}
   function znajdz(id){P.ksiazki[id]=0;zapisz();DZ.wez();ustaw();otworz(id)}
-  function wybor(){const d=el('div','papier'),h=el('h2','','Los libros');h.lang='es';d.append(h);const u=el('ul');for(const id in P.ksiazki){const li=el('li');li.append(esT(KSIAZKI[id].t[0]),gzik('Leer',()=>otworz(id)));u.append(li)}for(const q of inne()){const li=el('li');li.append(esT(q.es),gzik('Leer',()=>{$('arkusz').hidden=true;q.f()}));u.append(li)}const fr=fraza();if(fr)d.append(gzik('Di lo que dicen las letras',fr,'wazny'));d.append(u,gzik('Dejarlos aquí',()=>{$('arkusz').hidden=true}));arkusz(d)}
+  function wybor(){const d=el('div','papier'),h=el('h2','','Los libros');h.lang='es';d.append(h);const u=el('ul');for(const id of P.wPolce){const li=el('li');li.append(esT(KSIAZKI[id].t[0]),gzik('Leer',()=>otworz(id)));u.append(li)}for(const q of inne()){const li=el('li');li.append(esT(q.es),gzik('Leer',()=>{$('arkusz').hidden=true;q.f()}));u.append(li)}const fr=fraza();if(fr)d.append(gzik('Di lo que dicen las letras',fr,'wazny'));d.append(u,gzik('Dejarlos aquí',()=>{$('arkusz').hidden=true}));arkusz(d)}
   const zamk=()=>{przestan();Lektor.stop();$('arkusz').hidden=true;ustaw()};
   /* okładka z dedykacją */
   function otworz(id){const K=KSIAZKI[id],d=el('div','papier tom'),h=el('h1','',K.t[0]);h.lang='es';const p=el('p','reka',K.d[0]);p.lang='es';const r=el('div','rzad');r.append(gzik('Abrir el libro',()=>strona(id,Math.min(P.ksiazki[id]||0,3)),'wazny'),gzik('Cerrar el libro',zamk));d.append(h,p,r);arkusz(d);Lektor.mow(K.t[0]+'. '+K.d[0])}
@@ -135,4 +136,4 @@ export function stworzKsiazki({P,el,gzik,esT,arkusz,sluchaj,przestan,mikrofon,na
   /* właścicielka albo właściciel poznaje swoją książkę */
   function opcje(id){const K=KSIAZKI[id];if(!K?.o||(P.ksiazki[id]||0)<4||P.oddane?.[id])return[];return[{es:'He encontrado un libro. ¿Es tuyo?',pl:'Ta książka była schowana. Czy to Twoja?',f:()=>{(P.oddane??={})[id]=1;lubGo(id,2);zapisz();mow(id,K.o[0],K.o[1])}}]}
   const cele=(PK,wn)=>Object.keys(KSIAZKI).flatMap(id=>{const p=gdzie(id);return p&&(id==='rosa')===(wn==='rosa')?[PK('el libro escondido','schowana książka',p.x,p.y+.03,p.z,.13)]:[]});
-  return{ustaw,oferty,opcje,cele,otworz,strona,znajdz,g,polka}}
+  return{ustaw,oferty,opcje,cele,czekaja,otworz,strona,znajdz,g,polka}}

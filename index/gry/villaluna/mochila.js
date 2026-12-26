@@ -8,7 +8,10 @@ import * as W from './swiat.js';
 import {RZECZY,NARZEDZIA} from './dane.js';
 import {rzecz} from './rece.js';
 import {kij} from './obejscia.js';
-import {bulto,ILE,ROZM} from './bultos.js';
+import {bulto,ILE,ROZM as ROZMI} from './bultos.js';
+import {tom,KSIAZKI} from './ksiazki.js';import {HISTORIE} from './historie-dane.js';
+/* książki, których nikt jeszcze nie wstawił na półkę: „@3” to trzecia historyjka, „@rosa” zeszyt Rosy */
+const ksiazka=i=>i[0]!=='@'?null:+i.slice(1)?HISTORIE[+i.slice(1)-1]:KSIAZKI[i.slice(1)],ROZM=new Proxy(ROZMI,{get:(o,i)=>typeof i==='string'&&i[0]==='@'?[.13,1,1.2,0]:o[i]}),bryla=(i,n,p)=>{const k=ksiazka(i);if(!k)return bulto(i,n,p);const g=new THREE.Group();g.add(tom(k.k,.80,+i.slice(1)||undefined));return g};
 const {THREE,V,daj,grupa,klocek,walec,macierz,w,scena,cele,mix,kl,gl}=X,{sin,cos,PI,abs,min,max,hypot,sign,pow,floor,ceil,sqrt,atan2}=Math;
 const SKORA=0x6e4526,SKORA2=0x54331c,MOSIADZ=0xc09a4e,PLOTNO=0x74774f,PASY=[0xe9dfc6,0xa63c2c,0xe9dfc6,0x2f5f84,0xd39c38,0xe9dfc6,0x4d7448,0xa63c2c,0xe9dfc6,0x2f5f84,0xe9dfc6];
 const WATEK=[0xcdb68c,0x9c3a2a,0xb9a076,0x2c5674,0xc08a34,0xd6c49c,0x4a6844,0x7a4438,0xa89066,0x6a7f8c,0xbf6a3a];
@@ -79,10 +82,10 @@ const miek=t=>t*t*(3-2*t),_p=V(),_s=V(),_q=new THREE.Quaternion(),_e=new THREE.E
 const LUPA=new Set(['permiso','camara']);
 /* gdzie jest narzędzie w łapie: sama łapa i trzonek, w układzie figury */
 function wLapie(n,m,cios,s){const S=m.S,z=sin(cios*PI);if(n==='camara')return{l:[-.085,.735,.405],l2:[.085,.735,.405],p:[0,.775,.445],r:[0,PI,0],s:.95/s};const l=[-S.x*.92,S.y-.085+z*.09,S.z+.245+z*.02],a=n==='regadera'?-z*.8:n==='permiso'?-.1:n==='cana'?-.62-z*.6:-.42-z*1.15;return{l,p:[l[0],l[1]+.012,l[2]+.028],r:[a,PI,0],s:(n==='cana'?1.35:n==='regadera'?.78:n==='permiso'?1:.92)/s}}
-export function stworzMochile({ja,P,S,osoby,kam,DZ,poznaj,kartka,doSiebie,wybierz,odbij,dostepne,rece,liczba,wolneRece,LUDZIE,oferta,wLapie=()=>0,doLapy,perly}){
+export function stworzMochile({ja,P,S,osoby,kam,DZ,poznaj,kartka,doSiebie,wybierz,odbij,dostepne,rece,liczba,wolneRece,LUDZIE,oferta,wLapie=()=>0,doLapy,perly,tomy=()=>[],czytaj}){
   const wPlecaku=n=>n==='cana'?wzor('cana',wedkaZ):rzecz(n);
   /* wszystko, co ta osoba ma przy sobie, w jednym napisie: też dla drugiej osoby, która patrzy na koc */
-  const spis=()=>{const l=[];for(const i in P.plecak){const n=P.plecak[i]-wLapie(i);if(n>0&&ILE[i])l.push(i+':'+min(9999,n))}for(const i in P.nasiona)if(P.nasiona[i]>0&&ILE[i])l.push('~'+i+':'+min(9999,P.nasiona[i]));if(P.monety>0)l.push('$:'+P.monety);return l.join(',')};
+  const spis=()=>{const l=[];for(const i in P.plecak){const n=P.plecak[i]-wLapie(i);if(n>0&&ILE[i])l.push(i+':'+min(9999,n))}for(const i in P.nasiona)if(P.nasiona[i]>0&&ILE[i])l.push('~'+i+':'+min(9999,P.nasiona[i]));for(const i of tomy())l.push('@'+i+':1');if(P.monety>0)l.push('$:'+P.monety);return l.join(',')};
   const pelny=()=>{let n=0;for(const i in P.plecak)n+=max(0,P.plecak[i])*(ROZM[i]?.[2]||1);return kl(n/26,0,1)};
   let cios=0,bylZ=0,licz=0,moj=null,_n=0;
   const reka=()=>ja.ap?'camara':W_LAPIE.includes(ja.narz)&&ja.narz!=='camara'&&wolneRece()?ja.narz:'';
@@ -98,9 +101,9 @@ export function stworzMochile({ja,P,S,osoby,kam,DZ,poznaj,kartka,doSiebie,wybier
   /* rozłożona zawartość: ten sam kod dla siebie i dla innych osób */
   function rozklad(p,moje){const G=new THREE.Group();G.position.set(p[0],p[1],p[2]);G.rotation.y=p[3];const kc=koc(p);G.add(kc);scena.add(G);let l=[],spisK=null,strona=0,ileS=1;
     const pusto=()=>{for(const q of l)G.remove(q.g);l=[]};
-    function uloz(sp){if(sp===spisK)return;spisK=sp;pusto();const w0=sp?sp.split(',').map(t=>{const [i,n]=t.split(':');return{i,n:+n||1}}).filter(q=>q.i==='$'||ILE[q.i.replace('~','')]):[],NA=24;ileS=max(1,ceil(w0.length/NA));strona%=ileS;const ws=w0.slice(strona*NA,strona*NA+NA),n=ws.length;/* małe z przodu, duże przy plecaku */ws.sort((a,b)=>(ROZM[a.i.replace('~','')]?.[0]||.06)-(ROZM[b.i.replace('~','')]?.[0]||.06));if(!n)return;
+    function uloz(sp){if(sp===spisK)return;spisK=sp;pusto();const w0=sp?sp.split(',').map(t=>{const [i,n]=t.split(':');return{i,n:+n||1}}).filter(q=>q.i==='$'||ILE[q.i.replace('~','')]||ksiazka(q.i)):[],NA=24;ileS=max(1,ceil(w0.length/NA));strona%=ileS;const ws=w0.slice(strona*NA,strona*NA+NA),n=ws.length;/* małe z przodu, duże przy plecaku */ws.sort((a,b)=>(ROZM[a.i.replace('~','')]?.[0]||.06)-(ROZM[b.i.replace('~','')]?.[0]||.06));if(!n)return;
       const kol=min(7,max(min(n,3),ceil(sqrt(n*1.7)))),rz=ceil(n/kol),dx=min(.225,(D.w-.14)/kol),dz=min(.205,(D.h-.10)/rz),r=X.rng(5);
-      ws.forEach((q,i)=>{const b=floor(i/kol),wr=b===rz-1?n-b*kol:kol,a=(i%kol-(wr-1)/2)*dx+(r()-.5)*.018,c=(b-(rz-1)/2)*dz+(r()-.5)*.018,[x,z]=naKocu(p,a,c),y=ziem(x,z,p[1])-p[1]+.018,g=bulto(q.i,q.n,moje&&q.i==='perla'?perly():null);g.position.set(a,y,c);g.rotation.y=(r()-.5)*.7;G.add(g);l.push({...q,g,a,y,c,o:i/n,R:ROZM[q.i.replace('~','')]?.[0]||.07})})}
+      ws.forEach((q,i)=>{const b=floor(i/kol),wr=b===rz-1?n-b*kol:kol,a=(i%kol-(wr-1)/2)*dx+(r()-.5)*.018,c=(b-(rz-1)/2)*dz+(r()-.5)*.018,[x,z]=naKocu(p,a,c),y=ziem(x,z,p[1])-p[1]+.018,g=bryla(q.i,q.n,moje&&q.i==='perla'?perly():null);g.position.set(a,y,c);g.rotation.y=(r()-.5)*.7;G.add(g);l.push({...q,g,a,y,c,o:i/n,R:ROZM[q.i.replace('~','')]?.[0]||.07})})}
     return{G,uloz,l:()=>l,stron:()=>ileS,dalej(){strona++;const s=spisK;spisK=null;uloz(s)},precz(){scena.remove(G);kc.children[0].geometry.dispose();kc.children[1].traverse(o=>o.geometry?.dispose())},
       /* o: 0 – wszystko w plecaku, 1 – wszystko na kocu; koc rozwija się od plecaka w stronę osoby */
       tyk(o,dt=0){const wsk=oferta?.()?.rz,u=miek(gl(.34,.66,o));kc.visible=u>.02;kc.scale.set(1,1,max(.02,u));kc.position.z=D.h/2*(1-u);for(const q of l){const t=miek(kl((o-.52-q.o*.26)/.22,0,1));q.g.visible=t>.02;q.g.position.set(q.a*t,mix(.36,q.y,t)+sin(t*PI)*.16,mix(D.h/2+.22,q.c,t));q.u=mix(q.u||0,wsk===q?1:0,1-Math.exp(-dt*10));q.g.position.y+=.022*q.u;q.g.scale.setScalar(mix(.35,1,t)*(1+.10*q.u))}}}}
@@ -127,8 +130,8 @@ export function stworzMochile({ja,P,S,osoby,kam,DZ,poznaj,kartka,doSiebie,wybier
     ja.zwrot={x:p[0]+sin(p[3])*.12,z:p[2]+cos(p[3])*.12,t:1.1};graj('szelest',.10,{v:.75});poznaj('la mochila','plecak',null,true);if(!P.mochV){P.mochV=1;kartka('Toca una cosa para saber su nombre. Si te alejas, la mochila vuelve a tu espalda.','la mochila',6500)}}
   function zamknij(){if(!moj||!moj.cel)return;moj.cel=0;graj('szelest',.09,{v:.68})}
   const spr=(p,a,b,c)=>{const [x,z]=naKocu(p,a,c);return[x,p[1]+b,z]};
-  const nazwa=q=>q.i==='$'?['el dinero','pieniądze']:q.i[0]==='~'?['la semilla','nasiono']:RZECZY[q.i];
-  const zdanie=(q,moje)=>{const c=moje?'Tengo':'Tiene';if(q.i==='$')return`${c} ${q.n===1?'una moneda':`${zenskie(liczba(q.n))} monedas`}.`;if(q.i[0]==='~')return`${c} semillas de ${RZECZY[q.i.slice(1)][0].replace(/^(el|la) /,'')}.`;const [un,wi]=ILE[q.i];return`${c} ${q.n===1?un:`${/^una /.test(un)?zenskie(liczba(q.n)):liczba(q.n).replace(/uno$/,'ún')} ${wi}`}.`};
+  const nazwa=q=>q.i==='$'?['el dinero','pieniądze']:q.i[0]==='~'?['la semilla','nasiono']:q.i[0]==='@'?['el libro','książka']:RZECZY[q.i];
+  const zdanie=(q,moje)=>{const c=moje?'Tengo':'Tiene';if(q.i[0]==='@')return`${c} el libro «${ksiazka(q.i).t[0]}».`;if(q.i==='$')return`${c} ${q.n===1?'una moneda':`${zenskie(liczba(q.n))} monedas`}.`;if(q.i[0]==='~')return`${c} semillas de ${RZECZY[q.i.slice(1)][0].replace(/^(el|la) /,'')}.`;const [un,wi]=ILE[q.i];return`${c} ${q.n===1?un:`${/^una /.test(un)?zenskie(liczba(q.n)):liczba(q.n).replace(/uno$/,'ún')} ${wi}`}.`};
   const zenskie=t=>t.replace(/uno$/,'una').replace(/cientos/g,'cientas').replace('quinientos','quinientas');
   /* co można dotknąć na czyimś kocu */
   const koce=()=>{const l=[];if(moj&&moj.cel&&moj.o>.9)l.push([moj.p,moj.roz,1]);for(const i in osoby){const m=osoby[i].moch;if(m?.roz&&m.o>.9)l.push([m.lp,m.roz,0])}return l};
@@ -150,7 +153,7 @@ export function stworzMochile({ja,P,S,osoby,kam,DZ,poznaj,kartka,doSiebie,wybier
       /* głowa sama schyla się nad kocem, póki nikt nią nie rusza */if(m.cel&&m.t<1.3&&ja.zwrot){const e=Math.atan2(m.p[1]+.02-ja.y-ja.oczy,D.od+.06);ja.g=mix(ja.g,e,1-Math.exp(-dt*5))}
       /* z pleców na ziemię: przy własnych oczach przechodzi z prawej strony */const t=miek(gl(0,.34,m.o)),R=[ja.x-cos(ja.k)*.45-sin(ja.k)*.25,ja.y+.75,ja.z+sin(ja.k)*.45-cos(ja.k)*.25];m.K.position.set(mix(R[0],m.g.x,t),mix(R[1],m.g.y+.004,t)+sin(t*PI)*.10,mix(R[2],m.g.z,t));m.K.rotation.set(.05,mix(m.g.k+1.2,m.g.k,t),0,'YXZ');m.K.scale.setScalar(m.s);
       m.klapa.rotation.x=miek(gl(.30,.50,m.o))*2.75;m.ru.visible=m.o<.36;if(m.cel){m.roz.uloz(spis());napelnij(m,pelny())}m.roz.tyk(m.o,dt);for(const k in m.narz)m.narz[k].visible=ja.narz!==k&&P.narz.includes(k)},
-    oferty(daje,patrzy,of){for(const [p,roz,moje] of koce()){if(hypot(p[0]-ja.x,p[2]-ja.z)>3)continue;for(const q of roz.l()){const [x,y,z]=spr(p,q.a,q.y+.03,q.c),n=nazwa(q);if(!n)continue;daje(patrzy(x,y,z,2.6,.13,[.03,.05,q.R])*.98,()=>{/* podpis pod kocem, żeby nie zasłaniał rzeczy */const [ex,ez]=naKocu(p,q.a*.5,-D.h/2);patrzy.p=[ex,p[1]+.02,ez];const o=of(n[0],n[1],'',()=>{poznaj(n[0],n[1],null);DZ.stuk?.();kartka(zdanie(q,moje),n[0],3600);/* własna rzecz trafia od razu do łapy */if(moje&&!/^[$~]/.test(q.i))doLapy?.(q.i)});o.rz=q;return o})}
+    oferty(daje,patrzy,of){for(const [p,roz,moje] of koce()){if(hypot(p[0]-ja.x,p[2]-ja.z)>3)continue;for(const q of roz.l()){const [x,y,z]=spr(p,q.a,q.y+.03,q.c),n=nazwa(q);if(!n)continue;daje(patrzy(x,y,z,2.6,.13,[.03,.05,q.R])*.98,()=>{/* podpis pod kocem, żeby nie zasłaniał rzeczy */const [ex,ez]=naKocu(p,q.a*.5,-D.h/2);patrzy.p=[ex,p[1]+.02,ez];const o=of(n[0],n[1],'',()=>{poznaj(n[0],n[1],null);DZ.stuk?.();/* własną książkę od razu się czyta */if(moje&&q.i[0]==='@')return czytaj(q.i.slice(1));kartka(zdanie(q,moje),n[0],3600);/* własna rzecz trafia od razu do łapy */if(moje&&!/^[$~@]/.test(q.i))doLapy?.(q.i)});o.rz=q;return o})}
         const g=gdzieP(p);if(moje){const m=moj;for(const k in m.narz){if(!m.narz[k].visible)continue;m.narz[k].getWorldPosition(_p);const Y=k==='regadera'?0:.10;daje(patrzy(_p.x,_p.y+Y,_p.z,2.9,.12,[.12,.22,.05])*.97,()=>of(NARZEDZIA[k][0],NARZEDZIA[k][1],'Cógela',()=>{wybierz(k)}))}
           daje(patrzy(g.x,g.y+.17,g.z,2.9,.24,[.17,.17,.14])*.93,()=>roz.stron()>1?of('la mochila','plecak','Hay más cosas dentro',()=>{roz.dalej();graj('szelest',.10,{v:.72})}):of('la mochila','plecak','Póntela',()=>zamknij()))}
         else daje(patrzy(g.x,g.y+.17,g.z,2.9,.24,[.17,.17,.14])*.9,()=>of('la mochila','plecak','',()=>poznaj('la mochila','plecak',null,true)))}
