@@ -935,7 +935,7 @@ el código|kod|łac. codex
 el codo|łokieć|łac. cubitus „łokieć”
 el cofre|kufer, skrzynia|fr. coffre; por. „kufer”
 el cojín|poduszka ozdobna|łac. ludowa coxinum, od coxa „biodro”: to, na czym się siedzi
-la cola|ogon|łac. cauda
+la cola|ogon; kolejka|łac. cauda „ogon”: ludzie stoją jeden za drugim jak ogon
 el colchón|materac|z francuskiego, łac. collocare „układać”
 el colegio|szkoła|łac. collegium „wspólnota”
 la colina|wzgórze|wł. collina
@@ -1585,6 +1585,24 @@ el cucharón|chochla|od cuchara „łyżka”
 el racimo|kiść, grono|łac. racemus
 la nota|notatka, nuta|łac. nota „znak”
 la nube|chmura|łac. nubes
+el adorno|ozdoba|od adornar, łac. adornare „ozdobić”
+el oficio|zawód, rzemiosło|łac. officium „obowiązek, praca”
+el abogado|adwokat|łac. advocatus „wezwany na pomoc”
+el mérito|zasługa|łac. meritum
+el horario|rozkład godzin|łac. horarium, od hora „godzina”
+el litro|litr|fr. litre, z grec. litra (dawna miara)
+la gasolina|benzyna|od gas „gaz” z zakończeniem jak w nazwach substancji
+la garganta|gardło|od rdzenia garg-, który naśladuje dźwięk bulgotania
+honrado|uczciwy|od honra „cześć, honor”, łac. honor
+la infusión|napar|łac. infusio „wlewanie”
+el flan|budyń z karmelem|fr. flan, z germ. flado „placek”
+el lujo|luksus|łac. luxus „zbytek”
+el gajo|cząstka owocu|łac. galleus, od galla „narośl na liściu”
+correcto|poprawny|łac. correctus „wyprostowany”
+el abasto|zaopatrzenie; dar abasto: nadążać|od abastar „wystarczać”, jak basta
+tacaño|skąpy|pochodzenie niepewne, może od hebrajskiego słowa „układ, plan”
+alrededor|dookoła|dawniej al derredor, z łac. retro „do tyłu”
+la almendra|migdał|łac. amygdala, z greki
 el nudo|węzeł|łac. nodus
 la verja|furtka, krata|łac. virga „pręt”
 el cerdo|świnia|od cerda „szczecina”
@@ -1937,7 +1955,11 @@ la dorada|dorada (ryba)|od dorar „złocić”
 la hojarasca|suche, opadłe liście|od hoja „liść”
 `;
 /* czasowniki; czwarte pole: zmiana w rdzeniu (ie, ue, i), y – z „y” w środku, albo własne formy */
-export const CZASOWN=`chorrear|ściekać, lać się|od chorro „strumień”
+export const CZASOWN=`arruinar|zrujnować|od ruina, łac. ruina „zawalenie się”
+enderezar|prostować|od derecho „prosty”, łac. directus
+desconfiar|nie ufać|des- „nie” + confiar „ufać”, łac. fidere
+constar|być pewnym, być zapisanym; que conste: niech będzie jasne|łac. constare „stać mocno”
+chorrear|ściekać, lać się|od chorro „strumień”
 aburrir|nudzić; aburrirse: nudzić się|łac. abhorrere „mieć wstręt”
 salpicar|chlapać, pryskać|od sal „sól” i picar „kłuć”: najpierw posypywać solą
 convencer|przekonać, namówić|łac. convincere, od vincere „zwyciężać”; por. ang. convince
