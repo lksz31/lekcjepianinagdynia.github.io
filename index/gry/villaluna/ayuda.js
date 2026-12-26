@@ -19,11 +19,11 @@ export function stworzAyude({grupa,sekcja,el,dotyk,pion,Sluch,zdanko,mowa,esT}){
   let nad=0,jasny=0,klucz='';
   const jest=()=>!mowa.hidden&&!!mowa.querySelector('.odpowiedzi .rzad:not([hidden])'),otwarta=()=>!sekcja.hidden;
   /* wiersze kartki: najpierw to, co trzeba zrobić z mikrofonem, potem dwa słowa, na końcu pisanie */
-  function wiersze(){const s=Sluch.pomoc(),l=[],z=zdanko.czeka();if(STAN[s.k])l.push(STAN[s.k](s.x,dotyk));
-    if(z&&s.k!=='pisz'&&s.k!=='reka'){l.push(['Al final, di «punto».','Na końcu zdania powiedz „punto”.'],['Para borrar, di «perdona».','Żeby zacząć od nowa, powiedz „perdona”.']);
+  function wiersze(){const s=Sluch.pomoc(),l=[],z=zdanko.czeka(),sam=!!mowa.querySelector('.dalej');if(STAN[s.k])l.push(STAN[s.k](s.x,dotyk));
+    if(z&&s.k!=='pisz'&&s.k!=='reka'){l.push(sam?['Para seguir, di «punto».','Żeby iść dalej, powiedz „punto”.']:['Al final, di «punto».','Na końcu zdania powiedz „punto”.'],['Para borrar, di «perdona».','Żeby zacząć od nowa, powiedz „perdona”.']);
       l.push(dotyk?['O toca tu frase.','Albo dotknij swojego zdania.']:['O pulsa Enter o Retroceso.','Albo naciśnij Enter lub Backspace.'])}
     const di=s.k==='pisz'||s.k==='reka'?['Escribe','Napisz']:['Di','Powiedz'];l.push([`${di[0]} «más despacio» y lo repite.`,`${di[1]} „más despacio”, a powtórzy wolniej.`],[`${di[0]} «¿qué significa?» y verás la traducción.`,`${di[1]} „¿qué significa?”, a zobaczysz tłumaczenie.`]);
-    if(mowa.querySelector('.dalej'))l.push(dotyk?['Toca la pantalla para seguir.','Dotknij ekranu, żeby iść dalej.']:['Haz clic para seguir.','Kliknij, żeby iść dalej.']);
+    if(sam&&(s.k==='pisz'||s.k==='reka'))l.push(dotyk?['Toca la pantalla para seguir.','Dotknij ekranu, żeby iść dalej.']:['Haz clic para seguir.','Kliknij, żeby iść dalej.']);
     return l}
   function rys(){const l=wiersze(),n=JSON.stringify(l);if(n===klucz&&sekcja.childElementCount)return;klucz=n;sekcja.replaceChildren(...l.flatMap(([es,pl],i)=>{const a=el('p','');a.lang='es';a.append(esT(es));const b=el('small','',pl);b.lang='pl';const o=el('div','odstep');o.dataset.h=12;return i?[o,a,b]:[a,b]}))}
   const zamknij=()=>{sekcja.hidden=true};
