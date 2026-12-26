@@ -2,7 +2,7 @@
 import * as X from './silnik.js';
 import {ziemia,podloga,sciana,sciany} from './swiat.js';
 import {dodajDrabine} from './drabina.js';
-const {THREE,V,rng,w,tu,macierz,daj,grupa,klocek,decha,walec,scena,cele,przeszkody,przeszkoda,lampy,WYDEPTANE}=X,{sin,cos,PI,hypot,min,max,abs,atan2}=Math;
+const {THREE,V,rng,w,tu,macierz,daj,grupa,klocek,decha,walec,scena,cele,przeszkody,przeszkoda,WYDEPTANE}=X,{sin,cos,PI,hypot,min,max,abs,atan2}=Math;
 export const WIEZA={x:-79.5,z:57,k:2.42,y:0,A:1.42,B:1.22};
 const D=0xd8b48a,D2=0xc4a27e,KORA=0xb08a68;let szkla=null;
 /* drąg od a do b (układ lokalny) */
@@ -35,7 +35,7 @@ export function wieza(){
     daj('kolor',walec(.055,.062,.012,14),.98,.917,B-.04,0,0,0,0x9a8a70);daj('kolor',walec(.030,.046,.016,12),.98,.930,B-.04,0,0,0,0xf0e6cc);daj('kolor',walec(.0035,.0035,.018,5),.98,.945,B-.04,0,0,.3,0x201812);
     {const c=0xe2cba4,ga=(P,a,b)=>{const q=new THREE.CatmullRomCurve3(P.map(e=>V(...e))),t=new THREE.TubeGeometry(q,14,1,7),p=t.attributes.position;for(let i=0;i<=14;i++){const o=q.getPointAt(i/14),R=a+(b-a)*i/14;for(let j=0;j<8;j++){const e=i*8+j;p.setXYZ(e,o.x+(p.getX(e)-o.x)*R,o.y+(p.getY(e)-o.y)*R,o.z+(p.getZ(e)-o.z)*R)}}t.computeVertexNormals();daj('gladki',t,LX-.05,1.18,-B+.05,0,0,0,c)};ga([[0,0,0],[.10,.14,.05],[.12,.32,.07],[.02,.50,.06]],.026,.009);ga([[.04,.05,.02],[.16,.06,.09],[.22,.14,.12]],.018,.007);ga([[.12,.24,.06],[.24,.28,.10],[.28,.38,.10]],.017,.007);ga([[.10,.38,.07],[.18,.46,.09]],.014,.006)}
     // latarnia pod dachem
-    daj('zelazo',walec(.005,.005,.16,6),1.12,T-.04,-.78);daj('zelazo',walec(.022,.055,.04,10),1.12,T-.13,-.78);daj('lampa',walec(.034,.038,.09,10),1.12,T-.19,-.78);daj('zelazo',walec(.046,.046,.018,10),1.12,T-.245,-.78);{const p=V(1.02,T-.26,-.66).applyMatrix4(tu());lampy.push(p)}
+    daj('zelazo',walec(.005,.005,.16,6),1.12,T-.04,-.78);daj('zelazo',walec(.022,.055,.04,10),1.12,T-.13,-.78);const nrL=X.lampaNr('wieza',1.02,T-.26,-.66,{rodz:'wieza',kto:'',tip:[1.12,T-.24,-.78],moc0:7});daj('lampa',walec(.034,.038,.09,10),1.12,T-.19,-.78,0,0,0,nrL);daj('zelazo',walec(.046,.046,.018,10),1.12,T-.245,-.78);
     // drabina: dwie żerdzie i szczeble wpuszczone w drewno; poręcze wystają ponad podłogę
     const dx=-.59,zg=-B-.10,wych=.72,z0=zg-wych,y0=lok(dx,z0),sz=[dx,.92,zg+wych*.92/(-y0)],st=[dx,y0,z0];for(const s of [-1,1])drag([dx+s*.235,y0-.12,z0-.02],[dx+s*.225,sz[1],sz[2]],.036,.030,'kora',los(0xd0aa80),9);
     const kier=V(sz[0]-st[0],sz[1]-st[1],sz[2]-st[2]).divideScalar(sz[1]-st[1]);for(let y=y0+.30;y<-.12;y+=.30){const t=y-y0;drag([dx-.29,y,z0+kier.z*t],[dx+.29,y+(r()-.5)*.02,z0+kier.z*t],.021,.019,'kora',los(0xe0bc90),8)}
