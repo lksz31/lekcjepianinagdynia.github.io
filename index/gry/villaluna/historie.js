@@ -4,7 +4,7 @@ import * as X from './silnik.js';
 import * as W from './swiat.js';
 import {HISTORIE} from './historie-dane.js';
 import {SZNURY} from './colada-dane.js';
-import {tom} from './ksiazki.js';
+import {tom,grzbiety,naPolke} from './ksiazki.js';
 import {osJaskini} from './kras.js';
 import {swiec} from './swiatlo-latarni.js';
 import {polW,wJaskini} from './krasowe.js';
@@ -93,7 +93,7 @@ export function stworzHistorie({P,S,ja,nr,npc,zrob,gzik,el,esT,zapisz,DZ,Lektor,
   const DESKA=2.0;
   /* grzbiety z literą; miejsca tych, których jeszcze nie ma, są po prostu puste */
   const LITM={};const litera=z=>LITM[z]??=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const q=c.getContext('2d');q.fillStyle='#f0d890';q.font='700 50px Georgia,serif';q.textAlign='center';q.textBaseline='middle';q.fillText(z,32,35);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return new THREE.MeshStandardMaterial({map:t,transparent:true,roughness:.5,emissive:0x6a5420,emissiveIntensity:.5,emissiveMap:t})})();
-  function polkaUstaw(){if(!polka)return;polka.clear();let x=-.49;for(let n=1;n<=ILE;n++){if(n===6||n===11||n===13)x+=.032;const h=moje(n);if(h){const t=tom(N(n).k);t.rotation.set(0,PI/2,PI/2);t.rotation.order='YXZ';t.position.set(x,.12,.02);t.scale.y=.92+(n*7%5)*.05;polka.add(t);if(h.l){const m=new THREE.Mesh(new THREE.PlaneGeometry(.058,.058),litera(N(n).l[2]));m.position.set(x-.0215*t.scale.y,.155,.108);polka.add(m)}}x+=.066}}
+  function polkaUstaw(){if(!polka)return;polka.clear();let x=-.49;for(let n=1;n<=ILE;n++){if(n===6||n===11||n===13)x+=.032;const h=moje(n);if(h){const t=tom(N(n).k);const gr=.92+(n*7%5)*.05;naPolke(t,x,gr);t.userData.n=n;polka.add(t);if(h.l){const m=new THREE.Mesh(new THREE.PlaneGeometry(.058,.058),litera(N(n).l[2]));m.position.set(x-.0255*gr,.165,.1145);polka.add(m)}}x+=.066}}
   function odswiez(){if(!zbud)return;const s=S();for(let n=1;n<=ILE;n++)if(K[n]){K[n].visible=!moje(n)&&wolna(n)&&(n!==15||!!P.spadla)}
     const d=n=>dni(n);K.k1.forEach((q,i)=>q.visible=d(1)>=(i<2?1:2));K.k2.forEach((q,i)=>q.visible=d(2)>i);K.kreski.forEach(q=>q.visible=d(4)>q.userData.i);const l=min(5,d(5));K.listek.visible=l>=1;K.listek.scale.setScalar(.25+.15*max(1,l));K.kwiatek.visible=d(5)>=6;K.sloj.visible=d(7)>=1;K.soczew.scale.y=.3+.75*los('soczewica',s.dz);const kk=min(3,d(8));K.kiesz.visible=d(8)>=1||wolna(8)&&!moje(8);K.kiesz.scale.setScalar(kk>0?.7+.3*kk:.75);K.krzeslo.visible=K.lampa.visible=d(12)>=1;polkaUstaw()}
   /* ---------- czytanie ---------- */
@@ -107,7 +107,8 @@ export function stworzHistorie({P,S,ja,nr,npc,zrob,gzik,el,esT,zapisz,DZ,Lektor,
   /* wspólna reguła: kto prowadzi grę, zapisuje dzień znalezienia i dzień przeczytania */
   function regula(d){const n=d.nr|0,s=S();if(d.fraza){s.fraza=s.dz;return}if(d.lampa){s.lampa=s.h<12?s.dz-1:s.dz;return}if(n<1||n>ILE)return;(s.kz??={})[n]??=s.dz;if(d.r)(s.ks??={})[n]??=s.dz}
   /* ---------- klikanie ---------- */
-  function oferty(daje,patrzy,of,wn){if(!zbud)return;for(let n=1;n<=ILE;n++){const q=g[n];if(!q||!K[n].visible||q.wn!==(wn||''))continue;const s=patrzy(q.p.x,q.p.y,q.p.z,q.zas,.36,q.br);patrzy.p=[q.p.x,q.p.y+.36,q.p.z];daje(s*1.03,()=>of(...CO[n],()=>znajdz(n)))}
+  function oferty(daje,patrzy,of,wn){if(!zbud)return;for(let n=1;n<=ILE;n++){const q=g[n];if(!q||!K[n].visible||q.wn!==(wn||''))continue;const s=patrzy(q.p.x,q.p.y,q.p.z,q.zas,.36,q.br);patrzy.p=[q.p.x,q.p.y+.36,q.p.z];daje(s*1.12,()=>Object.assign(of(...CO[n],()=>znajdz(n)),{tom:1}))}
+    /* na półce bierze się tę książkę, której grzbiet się dotknęło */if(wn==='rosa'&&polka)grzbiety(polka,'n').forEach(([n,q])=>{const s=patrzy(q.x,q.y,q.z,2.9,.085,[.11,.11,.075]);patrzy.p=[q.x,q.y+.30,q.z];daje(s*1.25,()=>Object.assign(of(...N(n).t,'Lee otra vez',()=>otworz(n)),{tom:1,tytul:1}))});
     if(!wn&&K.lampa.visible&&!pali()){const h=S().h;if(h>18.5||h<5){const p=K.lampa.position,s=patrzy(p.x,p.y+.2,p.z,2.9,.34,[.2,.3,.4]);patrzy.p=[p.x,p.y+.62,p.z];daje(s*1.02,()=>of('la lámpara','lampa','Enciende la lámpara',()=>{DZ.wez();poznaj('la lámpara','lampa',null,true);zrob('ksiazka',{lampa:1})}))}}}
   /* lina dzwonu: gdy przyjdzie pora, zza tarczy zegara spada książka */
   function lina(){if(P.spadla||moje(15)||!wolna(15))return false;P.spadla=1;zapisz();DZ.dzwon();K[15].visible=true;pada={t:0,a:pkt(M.wieza,.3,8.1,2.4),b:K[15].position.clone(),q:K[15].quaternion.clone()};return true}

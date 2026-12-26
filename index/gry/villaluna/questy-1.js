@@ -1,6 +1,7 @@
 /* Questy 1–5: talerz, przepis, zdjęcie, list, latarnia. Format opisuje questy-dane.js. */
 import {PIEKARNIA,POCZTA,SZKOLA,PUSTY,STOL_R,MIEJSCA_R} from './questy-dane.js';
 import {RECETA} from './questy-receta.js';
+import {FOTO} from './questy-foto.js';
 const NOC=[21,5],xz=([x,z],o)=>({x,z,...o});
 const zupa=s=>({buena:['rosa','La sopa está en su punto. ¡Y con la sal al final!','Zupa w sam raz. I sól na końcu!'],roja:['rosa','La sopa es… roja. ¿No te dije que sin tomate? Pues mira, me gusta.','Zupa jest… czerwona. Miało być bez pomidora, prawda? A wiesz co, smakuje mi.'],salada:['rosa','¡Uf! Esta sopa tiene más sal que el mar. Bebed agua.','Uff! W tej zupie jest więcej soli niż w morzu. Pijcie wodę.'],rara:['rosa','La sopa está rara, pero está caliente. Con eso basta.','Zupa wyszła dziwna, ale gorąca. To wystarczy.']})[s]||['rosa','Comed, comed, que se enfría.','Jedzcie, jedzcie, bo stygnie.'];
 export const QUESTY1=()=>[
@@ -57,7 +58,9 @@ export const QUESTY1=()=>[
  stoi:c=>c.w.plato==='si'&&(c.dz-c.z.dz)%3===0?{rosa:[...MIEJSCA_R[0].slice(0,3),{s:1,h:[19,21]}],[c.w.gosc]:[...MIEJSCA_R[2].slice(0,3),{s:1,h:[19,21]}]}:null,
  potem:c=>({rosa:c.w.plato==='si'?['El plato de más ya no está de más.','Dodatkowy talerz nie jest już dodatkowy.']:['Ayer puse los platos justos. Dormí toda la noche.','Wczoraj postawiłam tyle talerzy, ile trzeba. Przespałam całą noc.']})},
 /* ---------- 2 ---------- */
-RECETA()
+RECETA(),
+/* ---------- 3 ---------- */
+FOTO()
 ];
 /* stół w ogrodzie; ile: 1 – nakryty, 2 – kolacja z zupą, 3 – po queście */
 function stolR(c,ile){const p=(r,a,y,b,k=0,o={})=>({r,id:r+'M',x:STOL_R.x+a,z:STOL_R.z+b,y:undefined,nad:y,k,...o});return[{r:'stolrosy',...STOL_R},p('flor',.24,.79,-.32),p('taza',-.22,.79,-.32),...(ile<3?[p('cuchara',-.29,.79,-.32),p('panecillo',0,.80,-.30)]:[]),...(ile===2?[{r:c.w.sopa==='roja'?'zuparoja':'zupa',x:STOL_R.x+.1,z:STOL_R.z+.08,nad:.79}]:[])]}

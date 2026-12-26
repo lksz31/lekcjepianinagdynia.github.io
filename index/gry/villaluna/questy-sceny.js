@@ -5,9 +5,10 @@ import * as X from './silnik.js';
 import * as W from './swiat.js';
 import {STOL_R} from './questy-dane.js';
 import {SC_RECETA} from './questy-receta.js';
+import {SC_FOTO} from './questy-foto.js';
 const slo=(l,k)=>l.find(o=>o[0]===k);
 /* mieszkaniec robi to, co usłyszał: reakcja pasuje do polecenia, a nie do tego, co gracz miał na myśli */
-export const SCENY={...SC_RECETA,
+export const SCENY={...SC_RECETA,...SC_FOTO,
 /* Q1: zupa. Kolejność znaczy więcej niż same składniki. */
 kuchnia(E,h){
   const L=[['agua','el agua','woda','agua',-1.95,0],['cebolla','la cebolla','cebula','cebolla',-1.42,.06],['zanahorias','la zanahoria','marchewka','zanahorias',-1.68,.10],['sal','la sal','sól','salero',-1.24,-.12],['tomate','el tomate','pomidor','',-2.35,0]],GAR=[-3.95,-1.0],m=()=>E.c(h).m,w=()=>m().k||[];

@@ -140,6 +140,7 @@ os|was, wam|łac. vos
 papá|tata|z mowy małych dzieci
 para|dla, żeby|łac. pro + ad
 pero|ale|łac. per hoc „przez to”
+sino|lecz, tylko (po przeczeniu)|si „jeśli” + no „nie”: no es rojo, sino azul
 puaj|fuj|okrzyk naśladujący plucie
 pues|więc, no|łac. post „po”
 por|przez, za|łac. pro
@@ -292,6 +293,10 @@ automático|automatyczny|gr. automatos „samorzutny”
 azul|niebieski|pers. lāzaward „lapis lazuli”; por. „lazur”
 bajo|niski|łac. bassus; por. „bas”
 barato|tani|od baratar „handlować”
+guapo|ładny, przystojny|łac. vappa „zwietrzałe wino”, potem „hultaj”, w końcu ktoś, kto się podoba
+borroso|rozmazany, niewyraźny|od borra „osad, mętna resztka”
+suficiente|wystarczający|łac. sufficiens, od sufficere „wystarczać”
+imposible|niemożliwy|łac. impossibilis: in- „nie” + possibilis „możliwy”
 útil|przydatny, pożyteczny|łac. utilis, od uti „używać”
 regular|taki sobie, zwykły|łac. „regularis”, od „regula” – reguła; na «¿Qué tal?» znaczy: tak sobie
 violeta|fioletowy|od la violeta „fiołek”
@@ -1651,6 +1656,13 @@ el refugio|schronienie|z łac. refugium, od fugere: uciekać
 la losa|płyta kamienna|słowo starsze niż Rzymianie: lausa, płaski kamień
 el cemento|cement|z łac. caementum: kamień łamany, od caedere: ciąć
 el carbonero|węglarz|od „carbón”: węgiel
+el fallo|błąd, usterka, wada|od fallar „zawodzić”, to z łac. falla „wada”
+la película|film; klisza|łac. pellicula „skórka”, od pellis „skóra”: klisza to cienka błonka
+el flamenco|flamenco (taniec i śpiew z Andaluzji); flaming|niderl. flaming „Flamandczyk”
+el elefante|słoń|łac. elephas, elephantis, z greki
+el rasguño|zadrapanie, rysa|od rasguñar „drapać”; słychać w nim uña „paznokieć”
+la geometría|geometria|gr. geometria: „mierzenie ziemi”
+la bata|fartuch roboczy, kitel; szlafrok|pochodzenie niepewne, być może fr. ouate „wata”
 el nudo|węzeł|łac. nodus
 la verja|furtka, krata|łac. virga „pręt”
 el cerdo|świnia|od cerda „szczecina”
@@ -2471,6 +2483,7 @@ rumiar|przeżuwać|łac. rumigare
 hozar|ryć (ryjem w ziemi)|od łac. fodere „kopać”
 revolcar|przewracać; revolcarse: tarzać się|łac. volvere „toczyć”|ue
 trotar|truchtać|fr. trotter
+suponer|przypuszczać, zakładać|łac. supponere „podłożyć pod spód”||*=poner
 tumbar|przewrócić; tumbarse: położyć się|dźwięk upadku: ¡tum!
 verter|nalewać, przelewać|łac. vertere „obracać”|ie
 colar|cedzić, przecedzać|łac. colum „sito”|ue
