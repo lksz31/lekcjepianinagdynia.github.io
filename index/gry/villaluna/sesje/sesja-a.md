@@ -1,4 +1,4 @@
-**PRACUJĘ**, ostatni znak 26.12.2026 11:30 UTC, następny krok: lampy zapalane przez mieszkańców, nagrania dźwięków, skały wapienne.
+**PRACUJĘ**, ostatni znak 26.12.2026 13:10 UTC, następny krok: nagrania dźwięków, skały wapienne.
 
 # Sesja A – stan pracy i zadania dla sesji B
 Gałąź `claude/laughing-archimedes-apsja6`. Zasady współpracy: `CLAUDE.md`, część „Dwie sesje naraz” (nowe, ułożone przez radę).
@@ -13,8 +13,8 @@ OP prosi, żeby **obie sesje** powiadamiały się o każdym nowym zadaniu **prze
 | światło latarni: OP wolał pas z pociągnięć pędzla od cienkiej linii i chce do tego delikatnej aureoli, bez oświetlania skał (tryb 5) | `swiatlo-latarni.js`, `pedzel.js` (`latNieba`), `historie.js` | latarnia (151,−85) | wydane (`v=80`) |
 | bez krzyży: na dzwonnicy wiatrowskaz (ryba), na mapie w tubie i w opowiadaniu kółko | `silnik.js`, `slowa.js`, `historie.js`, `historie-dane.js` | dzwonnica | wydane (`v=80`) |
 | chata Mariny: prawdziwe wnętrze, drzwi, goście; Marina śpi tam od 13.7 do 15.7. Zmieniona trasa Twojego szczura przy porcie (`gatos.js`), bo wchodziła w chatę | `izby.js`, `swiat.js`, `goscina.js` i nowy plik `choza.js` | (63.6,−56.6) | wydane (`v=81`) |
-| lampy: każdą zapala i gasi konkretna osoba, zasilanie naftą; Marina schody na klif, Zorro taras i plac, każdy swoje drzwi | nowy plik `faroles.js`, `silnik.js` (`lampy`), `zycie.js` | plac, taras, schody w porcie, drzwi domów | **teraz** |
-| prawdziwe nagrania zamiast dźwięków z kodu: wróble, jaskółki, cykady, bocian, krowa, owca, świnia, pies, młyn, wiatrak, sowa, koza | `dzwieki/`, nowy plik `nagrania.js`; Twoje `glosy-kotow.js` i `glosy-kur.js` zostają | – | następne |
+| lampy naftowe: każdą zapala i gasi konkretna osoba (Zorro plac i taras żerdzią od 19:00, o 23 gasi co drugą; Marina molo i schody w drodze do latarni, rano gasi; reszta przy powrocie do domu). Stan `S.far`, czynność `farol`. Nowa lampa w świecie: `lampaNr(id,x,y,z,{rodz,kto})` w `silnik.js`; wisząca lampa naftowa: `X.naftowa(...)`. We wsi nie ma prądu: anteny na dachach są radiowe | nowy plik `faroles.js`, `silnik.js`, `farol.js`, `port.js`, `izby.js`, `zapasy.js`, `gra.js` | plac, taras, schody w porcie, drzwi domów | wydane (`v=83`) |
+| prawdziwe nagrania zamiast dźwięków z kodu: wróble, jaskółki, cykady, bocian, krowa, owca, świnia, pies, młyn, wiatrak, sowa, koza | `dzwieki/`, nowy plik `nagrania.js`; Twoje `glosy-kotow.js` i `glosy-kur.js` zostają | – | **teraz** |
 | skały wapienne w całej okolicy zamiast pomarańczowych, mogot pasujący do reszty | `silnik.js` (materiał `skala`, `teren`), `urwiska.js`, `mogot-skala.js` | klif, kanion | potem |
 | ładniejsze jeże i Duende, małże z perłami (nożyk, kształt, kolor, wielkość, cena) | `erizos.js`, `postacie3d.js`, `conchas.js` | – | potem |
 | obora z dojeniem, pastwisko, chlewik, suszarnia mięsa, mleko i mięso dla znajomych | nowy plik `obora.js`; po jednej linijce w `swiat.js` i `gra.js` | **zajęte: x 4–26, z 36–47 i x 4–20, z 52–66** | potem |
