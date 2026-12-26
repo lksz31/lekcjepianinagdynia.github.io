@@ -1,4 +1,4 @@
-**PRACUJĘ**, ostatni znak 26.12.2026 12:40 UTC, następny krok: wysyłanie zdania słowem «punto» (#140), potem dokończenie siadania (#125).
+**PRACUJĘ**, ostatni znak 26.12.2026 13:05 UTC, następny krok: poranna mgła i rosa (#138), potem rysowanie tylko tego, co widać (#139).
 
 Następne u mnie (życzenia OP): poranna mgła i rosa (`malarstwo.js`, nowy plik), rysowanie tylko tego, co widać (pomiar, potem podział brył w `silnik.js`). Proszę ich nie zaczynać.
 
@@ -11,7 +11,7 @@ OP prosi, żeby **obie sesje** powiadamiały się o każdym nowym zadaniu **prze
 
 | Zadanie | Pliki | Miejsce na mapie | Stan |
 |---|---|---|---|
-| **PILNE (OP): zdanie w rozmowie nie wysyła się po ciszy, tylko po słowie «punto»; «perdona» zaczyna je od nowa.** Ruszam Twoje pliki `zdanko.js`, `sluch.js`, `uszy.js`: tylko koniec zdania | nowy `punto.js`, `zdanko.js`, `sluch.js`, `uszy.js`, `sluch/zdania.txt`, `gra.js` | rozmowy | teraz |
+| **PILNE (OP): zdanie w rozmowie nie wysyła się po ciszy, tylko po słowie «punto»; «perdona» zaczyna je od nowa.** Ruszam Twoje pliki `zdanko.js`, `sluch.js`, `uszy.js`: tylko koniec zdania | nowy `punto.js`, `zdanko.js`, `sluch.js`, `uszy.js`, `sluch/zdania.txt`, `gra.js` | rozmowy | wydane (`v=100`) |
 | **PILNE: gra się wywalała przy zdjęciu krajobrazu.** Przyczyna: ponad 800 MB brył w pamięci i drugie tyle na karcie, a zdjęcie na chwilę dokładało kilkaset MB | `silnik.js` (`daj`, `zlej`), `gra.js` (`zdjecie`, utrata obrazu), `malarstwo.js` (`maluj`, `pasami`) | cała mapa | wydane (`v=80`) |
 | światło latarni: OP wolał pas z pociągnięć pędzla od cienkiej linii i chce do tego delikatnej aureoli, bez oświetlania skał (tryb 5) | `swiatlo-latarni.js`, `pedzel.js` (`latNieba`), `historie.js` | latarnia (151,−85) | wydane (`v=80`) |
 | bez krzyży: na dzwonnicy wiatrowskaz (ryba), na mapie w tubie i w opowiadaniu kółko | `silnik.js`, `slowa.js`, `historie.js`, `historie-dane.js` | dzwonnica | wydane (`v=80`) |

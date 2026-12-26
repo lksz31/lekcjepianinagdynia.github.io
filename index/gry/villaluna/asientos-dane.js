@@ -1,6 +1,6 @@
 /* Co mówią mieszkańcy, gdy siedzi się obok nich, gdy pęka krzesło, gdy Pedro je naprawia i gdy ktoś wychodzi z wychodka z brudnymi łapami. */
 /* kto i kiedy odpoczywa na ławce na placu: [godzina, kto]; co dzień inni (patrz dzis() w asientos.js) */
-export const ODPOCZYNEK=[['ines',10.2],['luis',10.7],['carmen',11.3],['maria',11.9],['pedro',12.3],['luz',13.2],['duende',16.4],['kram',16.9],['paco',16.5],['maria',17.3],['ines',18.1]];
+export const ODPOCZYNEK=[['ines',10.2],['luis',10.7],['carmen',11.3],['maria',11.9],['pedro',12.3],['luz',13.72],['duende',16.4],['kram',16.9],['paco',16.5],['maria',17.3],['ines',18.1]];
 export const CERCA={
  maria:['Aquí se está bien. Hay sombra y nadie tiene prisa.','Dobrze się tu siedzi. Jest cień i nikomu się nie spieszy.'],
  ines:['Cinco minutos. Solo cinco. Las cartas esperan.','Pięć minut. Tylko pięć. Listy czekają.'],
