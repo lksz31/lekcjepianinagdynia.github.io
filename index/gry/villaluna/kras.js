@@ -29,5 +29,5 @@ export function rzezbaKrasu(x,z,h,dno,lus,srodek,dach=0){
     const [px,pr]=KRAS.lej,p=Math.hypot(x-px,(z-zWodosp)*.92)-pr+n*.5;if(p<1.4&&x>83.4)h=Math.min(h,kM(lus-3.3,lus+.7,kG(-3.1,1.2,p)));
     if(x>87&&x<srodek)h=Math.min(h,kM(lus-.8,h,kG(1.1,2.9+.9*kG(101,106,x),Math.abs(z-odplyw(x))+n*.22)))}
   // półka wykuta w skale
-  const [d,y]=polkaD(x,z);if(d<2)h=kM(y+n*.03,h,kG(.85,1.85,d))
+  const [d,y]=polkaD(x,z);if(d<2){const t=kM(y+n*.03,h,kG(.85,1.85,d));h=t<h?t:kM(h,t,Math.max(kG(1.5,1.1,d),kG(3.5,1.2,y-h)))}
   return h}

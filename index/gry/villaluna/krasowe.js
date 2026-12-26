@@ -18,7 +18,7 @@ export const polW=x=>szerJaskini(x)+.9,polP=x=>polW(x)+extJ(x),wysJ=x=>(3.1+3.2*
 /* wysokość łąki nad jaskinią; null poza nią */
 export function dachK(x,z){return x<X.KRAWEDZ[0]-.05||x>X.KRAWEDZ[1]+.05||!nadJaskinia(x,z)?null:W.ziemiaD(x,z)}
 const glab=x=>gl(64,69.5,x); // 0 przy wyjściu, 1 w środku
-export function barwaKrasu(x,z,y,k,wn){const pol=polkaD(x,z)[0];if(pol<1.4)k.lerp(new THREE.Color(.78,.70,.58),gl(1.3,.5,pol+(fbm(x/8,z/8,12,2,92)-.5)*.6)*.7);x-=DX;z-=DZ;
+export function barwaKrasu(x,z,y,k,wn){const [pol,yp]=polkaD(x,z);if(pol<1.4&&abs(y-yp)<.6)k.lerp(new THREE.Color(.78,.70,.58),gl(1.3,.5,pol+(fbm(x/8,z/8,12,2,92)-.5)*.6)*.7);x-=DX;z-=DZ;
   if(wn){const n=fbm(x/12+4,z/12+2,16,3,93);k.setRGB(.86,.78,.66).lerp(new THREE.Color(.58,.40,.27),gl(.45,.72,n)*.8);k.multiplyScalar((1-.34*glab(x))*(.82+.34*fbm(x/5,z/5,14,2,94)));return}
   const j=jezD(x,z),b=bagD(x,z),s=x>46&&x<64?abs(z-strumyk(x))-2:9,zr=zrodloD(x,z)[0]-1.6,d=min(j,b,s,zr);
   if(d<1.3){const u=gl(1.3,-.2,d+(fbm(x/20+1,z/20+1,14,2,91)-.5)*1.4);const bl=b<.6&&b<s;k.lerp(new THREE.Color(...(bl?y>KRAS.woda?[.48,.53,.25]:[.46,.45,.28]:[.60,.52,.38])),u*.92);if(j<-1)k.lerp(new THREE.Color(.30,.34,.24),gl(-1,-4,j));if(b<.6&&y<KRAS.woda)k.lerp(new THREE.Color(.36,.40,.24),gl(.6,-1.5,b)*.6)}
@@ -100,7 +100,7 @@ function jaskinia(r){const wn=scianaJ;mokraSkala();
   {const l=[];for(let x=X0-.6;x<78;x+=1.2)l.push(x);for(let x=78.4;x<80.75;x+=.4)l.push(x);const E=l.at(-1),b=q=>osJaskini(E)+q*(polW(E)-.28);sciany.push({x1:E,z1:b(-1),x2:E,z2:b(1),r:.12,yy:-6.2,yr:2.6});
   for(const q of [-1,1])for(let i=1;i<l.length;i++){const x=l[i-1],a=l[i];if(q>0&&a>66.4&&x<78.9)continue;sciany.push({x1:x,z1:osJaskini(x)+q*(polW(x)-.28),x2:a,z2:osJaskini(a)+q*(polW(a)-.28),r:.12,yy:-6.2,yr:2.6})}}
   // głazy po bokach otworu i rumosz na dnie leja
-  for(const [dx,q,s] of [[-1.0,1.12,1.25],[-1.9,1.42,.9],[-1.0,-1.16,1.3],[-2.0,-1.5,.95],[-3.1,-1.62,.5],[-2.6,1.62,.55],[-.2,-1.0,.7]]){const x=X0+dx,z=osJaskini(X0)+q*polW(X0);glaz(r,x,ziemia(x,z)+s*.12,z,s);przeszkody.push({x,z,r:s*.8,y:ziemia(x,z)})}
+  for(const [dx,q,s] of [[-1.0,1.12,1.25],[-1.9,1.42,.9],[-1.0,-1.16,1.3],[-2.0,-1.5,.95],[-3.1,-1.62,.5],[-2.6,1.62,.55],[-.2,-1.0,.7]]){const x=X0+dx,z=osJaskini(X0)+q*polW(X0),y=min(...[0,1,2,3,4,5,6,7].map(i=>ziemia(x+cos(i*.785)*s*.8,z+sin(i*.785)*s*.8)));/* na stromej ścianie głaz siada na dole, a nie w powietrzu */glaz(r,x,y+s*.22,z,s);przeszkody.push({x,z,r:s*.8,y})}
   for(let i=0;i<(dotyk?26:54);i++){const f=r()*6.283,d=1.2+r()*3.2,x=KRAS.ponor[0]+cos(f)*d,z=KRAS.ponor[1]+sin(f)*d,s=.07+r()*r()*.34;if(abs(z-strumyk(x))<1.3||odDrogi(x,z)<1.1||stromoZ(x,z)>.8)continue;glaz(r,x,ziemia(x,z)+s*.15,z,s)}
   // blok, który kiedyś spadł z krawędzi
   {const x=58.4,z=58.6+6.4,s=1.05;glaz(r,x,ziemia(x,z)+.25,z,s,0xd8d2c2,.7);przeszkody.push({x,z,r:.9,y:ziemia(x,z)})}
