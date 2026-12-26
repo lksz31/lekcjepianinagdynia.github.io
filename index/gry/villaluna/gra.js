@@ -311,7 +311,7 @@ function wykonaj(kto,co,d){
   if(co==='ksiazka')historie.regula(d);
   else if(co==='handel')handel.regula(kto,d);
   else if(co==='seta')setas.regula(kto,d);
-  else if(co==='concha')conchas.regula(kto,d);else if(co==='cem')cementerio.regula(kto,d);else if(co==='czekaj'){if(npc[d.id])corro.czeka(d.id,Math.min(12,+d.s||4))}else if(co==='rui')ruinas.regula(kto,d);
+  else if(co==='concha')conchas.regula(kto,d);else if(co==='cem')cementerio.regula(kto,d);else if(co==='stoj'){if(npc[d.id])corro.czeka(d.id,Math.min(12,+d.s||4))}else if(co==='rui')ruinas.regula(kto,d);
   else if(co==='arbol'){if(!drzewka.regula(kto,d))return}
   else if(co==='lit'){zasadyStolu(S,kto,d,imie,obecni())}
   else if(co==='slych'){const t=(x,n)=>String(x||'').slice(0,n),q={kto:LUDZIE[d.kto]?d.kto:null,es:t(d.es,260),pl:t(d.pl,260),r:LUDZIE[d.r]?d.r:undefined,do:Number.isInteger(d.do)?d.do:undefined,k:d.k&&typeof d.k==='object'?{t:t(d.k.t,40),b:t(d.k.b,200),p:t(d.k.p,20),e:t(d.k.e,260)}:undefined};for(const i of obecni())if(i!==kto)powiedz(i,{slych:q,od:kto});return}
@@ -831,7 +831,7 @@ function celuj(px,py){
   else for(let t=.6;t<34;t+=t<7?.25:.5){const x=o.x+d.x*t,y=o.y+d.y*t,z=o.z+d.z*t,g=W.ziemia(x,z);if(g<X.MORZE-.5&&z<-55&&y<=X.MORZE){wsk.w={x,z,y:X.MORZE,r:'morze'};break}if(z>-60&&Math.abs(x-X.srodekRzeki(z))<8){const l=X.lustroRzeki(z);if(g<l-.25&&y<=l){wsk.w={x,z,y:l,r:'rzeka'};break}}if(y<=KRAS.woda&&P.narz.includes('cana')&&jezD(x,z)<-.6&&g<KRAS.woda-.3){wsk.w={x,z,y:KRAS.woda,r:'lago'};break}if(P.narz.includes('cana')){const s=stawTu(x,z);if(s&&y<=s.y&&g<s.y-.4){wsk.w={x,z,y:s.y,r:'lago'};break}}if(y<=g){wsk.z={x,z};break}}
   try{return szukaj()}finally{wsk=null}
 }
-function uzyj(o){ja.idzie=ja.praca=null;const c=o.c;if(c&&o.gada){c[0]=npc[o.gada].x;c[1]=npc[o.gada].z;/* ten, do kogo się idzie, widzi to i czeka */const d=Math.hypot(c[0]-ja.x,c[1]-ja.z);if(d>c[2])zrob('czekaj',{id:o.gada,s:Math.round(d/2.6)+2})}if(c&&Math.hypot(c[0]-ja.x,c[1]-ja.z)>c[2]){const zas=Math.max(1.05,c[2]*.86),tr=droga(c[0],c[1],zas);if(!tr&&ja.jask)return kartka('Las rocas cierran el paso. Rompe primero las más cercanas.');ja.idzie={o,tr:tr||[],x:c[0],z:c[1],zas,t:0,st:0,bok:0,str:1,prob:0,px:ja.x,pz:ja.z};return}
+function uzyj(o){ja.idzie=ja.praca=null;const c=o.c;if(c&&o.gada){c[0]=npc[o.gada].x;c[1]=npc[o.gada].z;/* ten, do kogo się idzie, widzi to i czeka */const d=Math.hypot(c[0]-ja.x,c[1]-ja.z);if(d>c[2])zrob('stoj',{id:o.gada,s:Math.round(d/2.6)+2})}if(c&&Math.hypot(c[0]-ja.x,c[1]-ja.z)>c[2]){const zas=Math.max(1.05,c[2]*.86),tr=droga(c[0],c[1],zas);if(!tr&&ja.jask)return kartka('Las rocas cierran el paso. Rompe primero las más cercanas.');ja.idzie={o,tr:tr||[],x:c[0],z:c[1],zas,t:0,st:0,bok:0,str:1,prob:0,px:ja.x,pz:ja.z};return}
   if(c){const k=Math.atan2(c[0]-ja.x,c[1]-ja.z);if(ja.jask)ja.k=k;else if(Math.abs(Math.atan2(Math.sin(k-ja.k),Math.cos(k-ja.k)))>.3)ja.zwrot={x:c[0],z:c[1],t:.5}}o.f();if(o.dalej&&o.dalej())ja.praca=o}
 /* rzecz, z którą nic się nie robi, też odpowiada: słowem albo podpowiedzią */
 function opowiedz(){const wn=wewn(),r=promien.ray;let n=null,naj=0;for(const c of X.cele){if(c.wn?c.wn!==wn:wn&&!c.duzy)continue;const l=_w.copy(c.p).sub(r.origin).dot(r.direction);if(l<.3||!c.duzy&&l>Math.min(40,c.dal||60))continue;const q=r.distanceToPoint(c.p),R=Math.max(c.r*1.1,l*.03);if(q>R||!c.duzy&&zasloniety(c.p,c))continue;const s=1.2-q/R*.6-Math.min(.5,c.r/l*.5);if(s>naj){naj=s;n=c}}
