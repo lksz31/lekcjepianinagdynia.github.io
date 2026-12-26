@@ -9,6 +9,13 @@ export const GDZIE=[-13.5,-17.5,.7,-.35,-4.75,PI/2];                            
 const SZ=.55,GL=.60,HP=2.12,HT=1.84,DE=0xd2b48e,BE=0xa88a68,DR=0x9ab0a4;
 /* skrzydło na zawiasach (g), przeszkody w progu (prog) i miejsca w świecie: przed drzwiami, w środku, zawias */
 export const WYG={kat:0,cel:0,pl:0,g:null,prog:[]};
+/* ławka z miednicą, dzbankiem i mydłem przy prawej ścianie budki i ręcznik na gwoździu; sz: gdzie jest ściana, dol: o ile niżej jest tam ziemia */
+export function aguamanil({sz,odc,S,dol=0}){w(macierz(0,-dol,0),()=>{
+    w(macierz(sz+.36,0,.42),()=>{for(const e of [-1,1])for(const x of [-.12,.12])kij(x*1.25,0,e*.28,x,.60,e*.24,.020,BE);for(const x of [-.095,.095])daj('drewno',decha(.74,.026,.180),x,.615,0,PI/2,0,0,odc(DE));
+      daj('kolor',toczony([[0,0],[.095,0],[.17,.075],[.195,.082],[.195,.090],[.165,.086],[.09,.012],[0,.012]],32),0,.628,-.10,0,0,0,0xf4f0e6);daj('gladki',walec(.140,.128,.004,28),0,.685,-.10,0,0,0,0x9ac4cc);daj('kolor',obrecz(.194,.0045,32).rotateX(PI/2),0,.716,-.10,0,0,0,0x2f5f8a);
+      daj('kolor',toczony([[0,0],[.058,0],[.078,.08],[.070,.16],[.042,.205],[.048,.245],[.054,.25],[.040,.245],[.034,.205],[0,.200]],26),.02,.628,.24,0,0,0,0xf4f0e6);daj('kolor',obrecz(.052,.009,16,PI),.02,.765,.305,PI/2,0,-PI/2,0x2f5f8a);daj('kolor',klocek(.075,.026,.048),-.12,.641,.13,.4,0,0,0xd8c87a);S('la palangana','miednica',0,.70,-.10,.17);S('la jarra','dzbanek',.02,.76,.24,.11);S('el jabón','mydło',-.12,.65,.13,.05)});
+    // ręcznik na gwoździu
+    {const g=new THREE.PlaneGeometry(.34,.62,14,12),q=g.attributes.position;for(let i=0;i<q.count;i++){const v=.5-q.getY(i)/.62,x=q.getX(i)*(.10+.90*Math.min(1,v*1.9));q.setX(i,x);q.setZ(i,.020+sin(q.getX(i)*46)*.013*(.4+v))}g.computeVertexNormals();daj('kolor',g,sz+.052,1.16,.42,PI/2,0,0,0xe8dcc0);const h=g.clone().rotateY(PI);h.computeVertexNormals();daj('zelazo',walec(.005,.005,.07,6),sz+.07,1.475,.42,0,0,PI/2);S('la toalla','ręcznik',sz+.07,1.14,.42,.22)}})}
 export function retrete({ziemia}){const [wx,wz,wr,x0,z0,k]=GDZIE,p=V(x0,0,z0).applyMatrix4(macierz(wx,0,wz,wr)),y=ziemia(p.x,p.z);
   const S=(es,pl,x,y,z,q,o)=>{const c=V(x,y,z).applyMatrix4(tu());cele.push({es,pl,p:c,r:q,dal:22,...o})};
   w(macierz(p.x,y,p.z,wr+k),()=>{const wys=z=>HT+(HP-HT)*(z+GL)/(2*GL);
@@ -35,15 +42,11 @@ export function retrete({ziemia}){const [wx,wz,wr,x0,z0,k]=GDZIE,p=V(x0,0,z0).ap
     W.podloga(0,.141,0,2*SZ,2*GL+.1);const zam=()=>WYG.kat<.25;S('la puerta','drzwi',-SZ+.13+a/2,.14+h*.4,GL+.085,.4,{gdy:zam});S('la luna','księżyc',-SZ+.13+a/2,h,GL+.085,.09,{gdy:zam});
     // miejsce do mycia przy prawej ścianie: beczka i ławka
     w(macierz(SZ+.42,0,-.28),()=>{daj('drewno',toczony([[0,0],[.205,0],[.215,.03],[.262,.36],[.215,.72],[.200,.72],[.244,.36],[.200,.06],[0,.06]],28),0,0,0,0,0,0,0xc0986c);for(const [y,q] of [[.07,.226],[.24,.258],[.48,.258],[.65,.226]])daj('zelazo',obrecz(q,.011,30).rotateX(PI/2),0,y,0);daj('gladki',walec(.200,.200,.008,28),0,.62,0,0,0,0,0x3a5a62);S('el barril','beczka',0,.40,.15,.28);S('el agua de lluvia','deszczówka',0,.63,0,.16)});
-    w(macierz(SZ+.36,0,.42),()=>{for(const e of [-1,1])for(const x of [-.12,.12])kij(x*1.25,0,e*.28,x,.60,e*.24,.020,BE);for(const x of [-.095,.095])daj('drewno',decha(.74,.026,.180),x,.615,0,PI/2,0,0,odc(DE));
-      daj('kolor',toczony([[0,0],[.095,0],[.17,.075],[.195,.082],[.195,.090],[.165,.086],[.09,.012],[0,.012]],32),0,.628,-.10,0,0,0,0xf4f0e6);daj('gladki',walec(.140,.128,.004,28),0,.685,-.10,0,0,0,0x9ac4cc);daj('kolor',obrecz(.194,.0045,32).rotateX(PI/2),0,.716,-.10,0,0,0,0x2f5f8a);
-      daj('kolor',toczony([[0,0],[.058,0],[.078,.08],[.070,.16],[.042,.205],[.048,.245],[.054,.25],[.040,.245],[.034,.205],[0,.200]],26),.02,.628,.24,0,0,0,0xf4f0e6);daj('kolor',obrecz(.052,.009,16,PI),.02,.765,.305,PI/2,0,-PI/2,0x2f5f8a);daj('kolor',klocek(.075,.026,.048),-.12,.641,.13,.4,0,0,0xd8c87a);S('la palangana','miednica',0,.70,-.10,.17);S('la jarra','dzbanek',.02,.76,.24,.11);S('el jabón','mydło',-.12,.65,.13,.05)});
-    // ręcznik na gwoździu
-    {const g=new THREE.PlaneGeometry(.34,.62,14,12),q=g.attributes.position;for(let i=0;i<q.count;i++){const v=.5-q.getY(i)/.62,x=q.getX(i)*(.10+.90*Math.min(1,v*1.9));q.setX(i,x);q.setZ(i,.020+sin(q.getX(i)*46)*.013*(.4+v))}g.computeVertexNormals();daj('kolor',g,SZ+.052,1.16,.42,PI/2,0,0,0xe8dcc0);const h=g.clone().rotateY(PI);h.computeVertexNormals();daj('zelazo',walec(.005,.005,.07,6),SZ+.07,1.475,.42,0,0,PI/2);S('la toalla','ręcznik',SZ+.07,1.14,.42,.22)}
+    aguamanil({sz:SZ,odc,S});
     S('el retrete','wygódka, ubikacja',0,1.3,GL,.75,{duzy:1});S('el cubo','wiadro',.36,.26,.12,.12);S('el gancho','gwóźdź, haczyk',SZ+.07,1.47,.42,.05);
     const mur=(a,b,c,d,q)=>{const n=Math.ceil(Math.hypot(c-a,d-b)/.22);for(let i=0;i<=n;i++){const m=V(a+(c-a)*i/n,0,b+(d-b)*i/n).applyMatrix4(tu());X.przeszkody.push({x:m.x,z:m.z,r:q})}};mur(-SZ,-GL,SZ,-GL,.10);mur(-SZ,-GL,-SZ,GL,.10);mur(SZ,-GL,SZ,GL,.10);mur(-SZ+.05,GL,SZ-.05,GL,.10);/* próg: przeszkoda znika, gdy drzwi są otwarte; ława w środku zostaje */WYG.prog=X.przeszkody.slice(-6).slice(1,-1);mur(-.30,-.38,.30,-.38,.12);mur(SZ+.42,-.28,SZ+.42,-.28,.27);mur(SZ+.36,.15,SZ+.36,.68,.16)})}
 /* poranne mycie: łapy do miednicy, potem do pyska. Miejsce liczy się z GDZIE, więc idzie za podwórkiem */
-const LAVARSE={v:['lavarse','myć się'],zd:['El Zorro se está lavando la cara.','Zorro myje sobie pysk.'],k:[0,.72,.58],rz:{},
+export const LAVARSE={v:['lavarse','myć się'],zd:['El Zorro se está lavando la cara.','Zorro myje sobie pysk.'],k:[0,.72,.58],rz:{},
   r(t,u){const c=(t%4.2)/4.2,g=c<.34?0:c<.46?(c-.34)/.12:c<.80?1:c<.92?1-(c-.80)/.12:0,q=g*g*(3-2*g),tr=sin(t*13)*.022;for(const i of [0,1]){const e=i?-1:1;u.chwyt(i+1,e*(.075+.012*(1-q))+tr*(1-q),.870+.13*q+tr*q*e,.335-.06*q)}return{l:-1.1,p:-1.1,poch:.34-.20*q}}};
 /* ---------- kiedy i jak z tego korzysta ---------- */
 /* godziny wyjścia do wygódki; zaraz potem Zorro myje łapy, a rano także pysk */

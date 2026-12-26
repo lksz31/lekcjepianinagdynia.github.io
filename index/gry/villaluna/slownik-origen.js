@@ -188,6 +188,7 @@ tú|ty|łac. tu
 u|albo (przed słowem na „o”)|łac. aut
 usted|pan, pani (grzecznie „Ty”)|skrót od „vuestra merced” („Wasza Łaskawość”)
 uf|uff|
+toc|puk (pukanie)|naśladuje dźwięk
 uy|oj|
 vale|dobra, okej|od valer „być wartym”, łac. valere
 vosotros|wy|łac. vos + alteros
@@ -1670,6 +1671,7 @@ el pie|stopa|łac. pes; por. „pedał”
 la piedra|kamień|gr. petra; stąd imię Pedro
 la piel|skóra|łac. pellis
 la pierna|noga|łac. perna
+el pis|siusiu|słowo dziecięce, naśladuje dźwięk; por. „sisi”
 el pincel|pędzel|łac. penicillus „ogonek”
 el pino|sosna|łac. pinus
 la pintura|farba, obraz|łac. pictura

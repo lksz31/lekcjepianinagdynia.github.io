@@ -672,3 +672,60 @@ N671|maria|Al prado, a por la leche. Vacío, el carrito corre más que yo.|carre
 N672|maria|Leche de esta mañana. Voy despacio: si corro, llego con mantequilla.|carretilla.js
 N673|ines|Al montacargas, a por los paquetes. Con el carrito llego antes que las gaviotas.|carretilla.js
 N674|ines|Paquetes. Pesan mucho para no llevar nada escrito.|carretilla.js
+N675|rosa|¡Un momento, corazón!|aseos.js
+N676|rosa|Sin prisa, que yo espero.|aseos.js
+N677|luis|¡Ocupado! Estoy pensando.|aseos.js
+N678|luis|Espero. No tengo prisa.|aseos.js
+N679|kram|¡Ya salgo!|aseos.js
+N680|kram|¿Te falta mucho? He dejado el puesto solo.|aseos.js
+N681|pedro|¡Ocupado! Y la puerta la hice yo.|aseos.js
+N682|pedro|¿Te has dormido ahí dentro?|aseos.js
+N683|paco|¡Hay gente!|aseos.js
+N684|paco|¿Te falta mucho? Tengo el pan en el horno.|aseos.js
+N685|maria|¡Está ocupado!|aseos.js
+N686|maria|Tranquilidad. Yo espero.|aseos.js
+N687|ines|Un momento, por favor.|aseos.js
+N688|ines|¿Te falta mucho?|aseos.js
+N689|luz|Estoy dentro.|aseos.js
+N690|luz|Hay cosas que no esperan. Esta, por ejemplo.|aseos.js
+N691|duende|¡Aquí no hay nadie!|aseos.js
+N692|duende|¡Toc, toc, toc!|aseos.js
+N693|benito|¡Hay gente!|aseos.js
+N694|benito|¡Venga, que el viento no espera!|aseos.js
+N695|carmen|¡Ni aquí me dejáis tranquila!|aseos.js
+N696|carmen|¿Quién está dentro? ¿Nico?|aseos.js
+N697|nico|¡Estoy yo!|aseos.js
+N698|nico|¡Date prisa, por favor!|aseos.js
+N699|trini|¡Estamos Pepa y yo!|aseos.js
+N700|trini|¡Tengo pis!|aseos.js
+N701|mar|Ocupado. Ya acabo.|aseos.js
+N702|mar|Espero. El mar también espera.|aseos.js
+N703|rosa|Con permiso.|aseos.js
+N704|luis|Con permiso.|aseos.js
+N705|kram|Con permiso.|aseos.js
+N706|pedro|Con permiso.|aseos.js
+N707|paco|Con permiso.|aseos.js
+N708|maria|Con permiso.|aseos.js
+N709|ines|Con permiso.|aseos.js
+N710|luz|Con permiso.|aseos.js
+N711|duende|Con permiso.|aseos.js
+N712|benito|Con permiso.|aseos.js
+N713|carmen|Con permiso.|aseos.js
+N714|nico|Con permiso.|aseos.js
+N715|trini|Con permiso.|aseos.js
+N716|mar|Con permiso.|aseos.js
+N717|rosa|El retrete está fuera, en mi jardín. La puerta tiene un corazón.|pytania.js
+N718|luis|El retrete está fuera. Hay uno cerca del lavadero.|pytania.js
+N719|kram|El retrete está fuera. Hay uno cerca del lavadero.|pytania.js
+N720|pedro|El retrete está fuera, al lado del taller de Pedro. La puerta tiene un corazón.|pytania.js
+N721|paco|El retrete está fuera, al lado del taller de Pedro. La puerta tiene un corazón.|pytania.js
+N722|maria|El retrete está fuera, al lado del taller de Pedro. La puerta tiene un corazón.|pytania.js
+N723|ines|El retrete está fuera, detrás de la casa de Inés, entre la hierba.|pytania.js
+N724|luz|El retrete está fuera, detrás de la casa de Inés, entre la hierba.|pytania.js
+N725|duende|El retrete está fuera, detrás de la casa de Inés, entre la hierba.|pytania.js
+N726|benito|El retrete está fuera, entre la casa y el trigo.|pytania.js
+N727|carmen|El retrete está fuera, entre la casa y el trigo.|pytania.js
+N728|nico|El retrete está fuera, entre la casa y el trigo.|pytania.js
+N729|trini|El retrete está fuera, entre la casa y el trigo.|pytania.js
+N730|mar|Hay uno aquí abajo, al lado de la escalera.|pytania.js
+N731|ladron|El retrete está fuera, detrás de la torre. La puerta tiene una luna.|pytania.js

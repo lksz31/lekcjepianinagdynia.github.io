@@ -104,6 +104,7 @@ export function stworzGatos({ja,S,P,npc,pogladz:glaszcz_,zapisz,poznaj,mow,doSie
     for(const q of K){const p=plan(q,h),dk=hypot(q.x-pk.x,q.z-pk.z);let co=null;q.je=0;q.cel=p.m;
       if(q.nowy||lad&&dk>14&&hypot(p.m.x-pk.x,p.m.z-pk.z)>14){/* na początku i po śnie każdy jest tam, gdzie o tej porze powinien */q.nowy=0;q.x=p.m.x;q.y=p.m.y;q.z=p.m.z;q.k=p.m.k;q.na=p.m.baza?p.m:null;q.m=p.m.n;q.kr=[];q.od=null;q.low=null;q.v=0}
       const [o,d]=osoba(q),od=q.od;q.cisza-=dt;
+      /* kto stoi spokojnie przy zadowolonym kocie, słyszy ciche mruczenie */if(o&&d<1.7&&!q.nies&&!q.wsk&&(q.v||0)<.1&&/^(spi|chleb|lezy|siedzi|mizia|siad_mizia)$/.test(q.poza)&&ufa(q,o)){if((q.spok=(q.spok||0)+dt)>2.5&&q.cisza<0){glos(q,'pur',.55);q.cisza=5+L()*7}}else if(d>2.2)q.spok=0;
       /* obcy kot: ucieka przed kimś, kto biegnie albo wchodzi mu na głowę; kto stoi spokojnie, temu z czasem zaufa */
       if(o&&!q.nies&&!ufa(q,o)){const v0=q.onr===o.nr?hypot(o.x-q.ox,o.z-q.oz)/dt:0,vo=v0>15?0:v0;q.onr=o.nr;q.ox=o.x;q.oz=o.z;q.sp=d<6.5&&vo<.25?(q.sp||0)+dt:d<6.5&&vo<1.2?(q.sp||0):0;if(q.od?.t!=='ucieka'&&(d<4.2&&vo>2.6||d<1.75&&q.od?.t!=='idzieDo'&&(q.sp||0)<4))ucieka(q,o);
         else if(q.sp>5.5&&!q.od&&!q.wsk&&p.p!=='czai'){const a=atan2(q.x-o.x,q.z-o.z);droga(q,{x:o.x+sin(a)*.75,z:o.z+cos(a)*.75});q.od={t:'idzieDo',do:T+26};q.m=null}}
