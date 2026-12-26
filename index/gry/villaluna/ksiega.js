@@ -7,6 +7,7 @@
 import {THREE,V,rng} from './silnik.js';
 import {Karta,STYLE,olowek} from './papier.js';
 import {Pismo} from './pismo.js';
+import {brudOkladki,brudStrony,starteLitery} from './brud.js';
 const {PI,sin,cos,min,max,abs,round}=Math,kl=(x,a=0,b=1)=>min(b,max(a,x)),gl=(a,b,x)=>{x=kl((x-a)/(b-a));return x*x*(3-2*x)};
 /* książki mają własny krój, inny niż rozmowy: Ibarra, wzorowany na dawnym hiszpańskim druku */
 export const DRUK_KS='"Ibarra Real Nova",Georgia,"Noto Serif",serif';
@@ -74,13 +75,14 @@ export function stworzKsiege({gUI,$,el,gzik,DZ,Lektor,slowko,pionowo,spokojnie,p
   /* strony po kolei: o – okładka, tyt – tytuł, t – druk (numer kawałka), il – rycina, kon – ostatnia; {} – pusta */
   function uklad(D){const n=D.s.length,l=[{p:{o:1}}];if(pion){l.push({p:{tyt:1}});for(let i=1;i<=n;i++)l.push({p:{t:i}});return l}
     l.push({l:{},p:{tyt:1}});if(zRycinami?.(S.nr))for(let i=1;i<=n;i++)l.push({l:{il:i},p:{t:i}});else for(let i=1;i<=n;i+=2)l.push({l:{t:i},p:i<n?{t:i+1}:{kon:1}});return l}
+  /* zabrudzone brzegi stron tej jednej książki */const brudy={nr:0},brud=l=>{if(brudy.nr!==S.nr){brudy.nr=S.nr;brudy.p=brudy.l=null}return brudy[l?'l':'p']??=brudStrony(PW,PH,S.nr,l)||canv(1,1)};
   const strony=()=>pion?[K]:[KL,K],teksty=()=>strony().filter(q=>q.pg?.t),naKtorej=t=>strony().find(q=>q.pg?.t===t),ostatnia=()=>S.s===S.u.length-1;
   /* zwykła winieta drukarska */
   function ozdoba(g,gdzie){g.save();g.translate(PW/2,PH*gdzie);g.strokeStyle=g.fillStyle='#9a7a48';g.globalAlpha=.8;g.lineWidth=4;g.lineCap='round';for(const q of [-1,1]){g.beginPath();g.moveTo(q*24,0);g.bezierCurveTo(q*90,-70,q*170,-40,q*150,10);g.bezierCurveTo(q*140,44,q*96,34,q*108,6);g.stroke();g.beginPath();g.moveTo(q*40,18);g.bezierCurveTo(q*90,52,q*180,60,q*236,8);g.stroke();for(let i=0;i<4;i++){g.beginPath();g.ellipse(q*(70+i*42),(i%2?34:-26)-i*2,15,6,q*(i%2?.5:-.6),0,7);g.fill()}}g.beginPath();for(let i=0;i<10;i++){const a=i*PI/5-PI/2,r=i%2?9:22;g.lineTo(cos(a)*r,sin(a)*r)}g.fill();g.restore()}
   for(const Q of [KL,K]){
-    Q.o.tlo=(g,W,H)=>{g.drawImage(Q.pg?.o?Q.druk||opr:Q===KL?papL:papP,0,0,W,H)};
+    Q.o.tlo=(g,W,H)=>{const o=Q.pg?.o,l=Q===KL;g.drawImage(o?Q.druk||opr:l?papL:papP,0,0,W,H);if(!o&&S)g.drawImage(brud(l),0,0,W,H)};
     /* na wierzchu: litera zakreślona ołówkiem, dopisek i rzecz między kartkami */
-    Q.o.po=g=>{const p=Q.pg;if(!S||!p||p.o)return;const D=S.d;
+    Q.o.po=g=>{const p=Q.pg;if(!S||!p)return;/* brud leży na wierzchu, więc brudny jest też tytuł, a jego litery są miejscami starte */if(p.o){if(Q.druk)starteLitery(g,PW,PH,S.nr,Q.druk);brudOkladki(g,PW,PH,S.nr);return}const D=S.d;
       if(p.il){const o=obrazek(S.nr,p.il,()=>{Q.brudna=true});if(o){const w=PW*.80,h=w*o.height/o.width;g.globalCompositeOperation='multiply';g.drawImage(o,(PW-w)/2-PW*.012,(PH-h)*.30,w,h);g.globalCompositeOperation='source-over'}else ozdoba(g,.44)}
       if(p.tyt)ozdoba(g,pion?.50:.52);if(p.kon)ozdoba(g,.46);if(!p.t)return;
       const lt=S.co.litera&&D.l[0]===p.t?litera(Q,g,D.l[1],D.l[2]):null;if(lt){S.gdzieL=lt;olowek(g,lt.x+lt.w/2,lt.y-lt.h*.36,lt.w*.5+13,lt.h*.62,S.nr)}
@@ -148,7 +150,7 @@ export function stworzKsiege({gUI,$,el,gzik,DZ,Lektor,slowko,pionowo,spokojnie,p
     const od_=h.kier>0?1:-1,e=kl(q.e,-1,1),r=(od_-h.e0)*(h.kier>0?kl((e+1)/(h.e0+1.001)):kl((1-e)/(1.001-h.e0)));ruch.cel=twarda()?Math.acos(kl(e+r,-1,1))/PI:zBrzegu(kl(e+r,-1,1));ruch.skT=h.y;return true}
   /* puszczona po lewej stronie książki leci na lewo, po prawej wraca na prawo; na telefonie widać jedną stronę i dzieli je jej środek */
   function pusc(){const h=reka;reka=null;if(!h||!h.kier)return false;/* okładkę wystarczy pociągnąć kawałek */const lewo=h.kier===1&&ruch?.z===0?h.e<h.e0-.2:h.e<(pion?.5:0);if(h.kier===2){if(lewo)koniec();return true}if(ruch?.reka){ruch.reka=false;ruch.wolna=1;ruch.cel=lewo?1:0;DZ.kartkuj?.(1)}return true}
-  const pusta=(c,t)=>{const g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.drawImage(papL,0,0);t.needsUpdate=true};
+  const pusta=(c,t)=>{const g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.drawImage(papL,0,0);if(S)g.drawImage(brud(true),0,0);t.needsUpdate=true};
   const doszla=()=>{const t=teksty().at(-1)?.pg.t;if(t)S.co.strona?.(t);if(!S.cicho)czytaj()};
   function dalej(){bezZachety();if(!S||ruch)return;ostatnia()?koniec():przeloz(1,1,doszla)}
   function wstecz(){if(!S||ruch||S.s<1)return;przeloz(-1,1,czytaj)}
