@@ -31,7 +31,7 @@ export function stworzZdanko({el,gzik,Sluch,DZ,P,zapisz}){
       /* polecenie w zdaniu, które przeglądarka jeszcze poprawia: liczy się, gdy przez chwilę nic po nim nie padnie («punto de vista») */
       if(!k){rys((w.co?w.t[0]||'':t[0]).trim());if(w.co)q.zeg=setTimeout(()=>{if(q.juz||Z!==q||!q.d.isConnected)return;q.dalej='';if(Sluch.domknij(f))q.zeg=setTimeout(()=>{if(!q.juz)rob(w,t)},1600);else{rob(w,t);if(w.co==='perdona')Sluch.znowu(f)}},650);return false}
       rob(w,t);return false}
-    f.zdanko=1;f.czekaj=()=>clearTimeout(q.zeg);if(pocz){q.cz=[[pocz]];rys()}Object.assign(q,{f,tekst,domknij,wyslij,znowu,czysc});return q}
+    f.zdanko=1;f.czekaj=()=>clearTimeout(q.zeg);f.mam=()=>q.cz.length>0;if(pocz){q.cz=[[pocz]];rys()}Object.assign(q,{f,tekst,domknij,wyslij,znowu,czysc});return q}
   return{nowe,
     /* ołówek: usłyszane zdanie przechodzi do pola pisania, żeby poprawić w nim jedno słowo */
     zabierz(){if(!zyje())return'';Z.domknij();const t=Z.tekst();Z.czysc();return t},
