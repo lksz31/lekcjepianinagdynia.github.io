@@ -14,6 +14,7 @@ import {KOLEJKA} from './cola-dane.js';
 import {KLIENCI_LUZ} from './velas-dane.js';
 import {CENA} from './cocina-dane.js';
 import {ksztalt} from './bultos.js';
+import {clases} from './escuela.js';
 import {MESA,KRZESLA,stworzMese,nakrycie} from './mesa.js';
 const {THREE,V,daj,grupa,scena,mix,w,macierz}=X,{sin,cos,PI,abs,min,max,hypot,atan2,exp,floor}=Math;
 const kat=(a,b)=>atan2(b.x-a.x,b.z-a.z),przed=(m,d,a=0)=>({x:m.x+sin(m.k+a)*d,z:m.z+cos(m.k+a)*d}),PRZERWA=9;
@@ -30,6 +31,7 @@ export function rozpisz(e,dz){const w=e.w||ROZMOWY[e.n],n=min(e.ile||(e.mija||e.
     for(let i=0;i<n;i++){const D=w[(od+i)%w.length],dod=(q,x={})=>{const s=q[1]?dlugosc(q[1]):0;e.zd.push({kto:q[0],es:q[1],pl:q[2],g:q[3],t,s,D,...x});t+=s+(q[4]??.55)};e.zd.push({t,s:0,D,pocz:1});t+=e.kr?.7:e.daleko?.1:3;D.l.forEach((q,j)=>dod(q,{j}));if(e.mija&&D.mija){e.mija.t=t;t+=2.4;D.mija.forEach((q,j)=>dod(q,{j:9+j,po:1}))}e.zd.push({t,s:0,D,kon:1});t+=e.kr?1.3:PRZERWA}
     e.dl=t;e.h1=e.h0+t/GODZ;return e}
 export function spotkania(dz){if(pamiec.has(dz))return pamiec.get(dz);const l=[],d3=dz%3,d2=dz%2,E=(n,h,m,o={})=>l.push({n,h0:h,m,kto:Object.keys(m),...o});
+  /* lekcje w parku mają własny scenariusz (escuela.js) */l.push(...clases(dz));
   /* rano: przy fontannie albo przy straganie */
   if(d3===1){const L=ZAJECIA.kram[0],p=przyMiejscu(L),k={x:-5.75,z:7.55};E('kram+maria',8.7,{kram:{...p,k:p.k,stoi:1},maria:{...k,k:kat(k,p)}})}else/* w dni nieparzyste Marina jest rano na morzu */if(!(d3&&d2))E(d3?'maria+mar':'maria+ines',d3?9.3:8.7,para({id:'maria',x:-.55,z:3.25},{id:d3?'mar':'ines',x:.80,z:3.40}));
   /* przed południem: pod piekarnią */
@@ -50,7 +52,7 @@ export function spotkania(dz){if(pamiec.has(dz))return pamiec.get(dz);const l=[]
     /* świece od Luz: co dnia ktoś inny (velas-dane.js), zawsze poza wspólnym graniem */const kl=KLIENCI_LUZ[dz%6];if(kl)U('luz',kl[0],kl[1],uDrzwi('luz',kl[0],1.35,.3))}
   /* kolacja w domu młynarzy: każdy siedzi na swoim krześle, nikogo tam nie trzeba prowadzić */
   E('cena',20.80,Object.fromEntries(['nico','trini','benito','carmen'].map(i=>[i,{x:0,z:0,k:0,siad:1}])),{w:CENA,wDomu:1,ile:1});
-  for(const e of l)rozpisz(e,dz);
+  for(const e of l)if(!e.clase)rozpisz(e,dz);
   if(pamiec.size>5)pamiec.clear();pamiec.set(dz,l);return l}
 const NOWE=['chocolate','jabon','hilo','canica'];
 const walec_=(a,b,h)=>new THREE.CylinderGeometry(a,b,h,12);
@@ -71,21 +73,22 @@ export function stworzCharle(G){
     return null}
   /* ---------- kto już jest na miejscu ---------- */
   const usiadl=new Map(),siedzi=id=>usiadl.has(id);
-  const jest=(e,id)=>{const q=npc[id],m=e.m[id];return!!q&&q.jest!==false&&(e.wDomu?!!q.siad&&q.iz?.s==='siedzi':m.siad?!!q.siad:!q.tr&&obok_(q,m,m.zaj?1:1.05))};
+  const jest=(e,id)=>{const q=npc[id],m=e.m[id];return e.clase?G.lekcja().jest(e,id):!!q&&q.jest!==false&&(e.wDomu?!!q.siad&&q.iz?.s==='siedzi':m.siad?!!q.siad:!q.tr&&obok_(q,m,m.zaj?1:1.05))};
   const wSpotkaniu=id=>mam(id,e=>S().h>=e.h0-.12&&S().h<e.h1&&jest(e,id)),komplet=e=>e.kto.filter(i=>jest(e,i)).length>=(e.je?3:e.kto.length);
-  const linia=e=>{const t=(S().h-e.h0)*GODZ;let i=-1;while(i+1<e.zd.length&&e.zd[i+1].t<=t)i++;return{i,z:e.zd[i],t}};
+  const linia=e=>{if(e.clase)return G.lekcja().linia(e);const t=(S().h-e.h0)*GODZ;let i=-1;while(i+1<e.zd.length&&e.zd[i+1].t<=t)i++;return{i,z:e.zd[i],t}};
   /* z kim mówi osoba grająca */
   const zajety=e=>e.kto.some(i=>corro.uczestnicy(i).length);
   const srodek=e=>{let x=0,z=0,y=0,n=0;for(const i of e.kto){const q=npc[i];x+=q.x;z+=q.z;y+=q.y;n++}return{x:x/n,z:z/n,y:y/n}};
   /* ---------- głos i napis: tylko dla tych, którzy są blisko ---------- */
   let nap=[];
-  function powiedz(id,es,pl,s,g){const q=npc[id];if(!q||!es)return;q.mowi=max(q.mowi,s*.82);q.gst={g,c:zeg,s:s+.25};if(!G.gram()||ja.jask||ja.sen)return;const d=hypot(q.x-ja.x,q.z-ja.z);if(d>12||abs(q.y-ja.y)>3||!G.razem(q))return;sluch=teraz();if(G.otwarte())return;
-    const t=Date.now();nap=[...nap.filter(o=>t-o.t<7000),{t,id,es}].slice(-2);if(d<8.5)G.pokazNapis(nap.flatMap(o=>[G.el('p','kto',LUDZIE[o.id].i),G.esT(o.es)]),2300+es.length*62,()=>{nap=[]});
+  /* jeden: na lekcji widać tylko ostatnie zdanie, żeby napis nie zasłaniał tablic */
+  function powiedz(id,es,pl,s,g,jeden){const q=npc[id];if(!q||!es)return;q.mowi=max(q.mowi,s*.82);q.gst={g,c:zeg,s:s+.25};if(!G.gram()||ja.jask||ja.sen)return;const d=hypot(q.x-ja.x,q.z-ja.z);if(d>12||abs(q.y-ja.y)>3||!G.razem(q))return;sluch=teraz();if(G.otwarte())return;
+    const t=Date.now();nap=[...nap.filter(o=>t-o.t<7000),{t,id,es}].slice(jeden?-1:-2);if(d<8.5)G.pokazNapis(nap.flatMap(o=>[G.el('p','kto',LUDZIE[o.id].i),G.esT(o.es)]),2300+es.length*62,()=>{nap=[]});
     const L=G.Lektor(),mow=()=>{if(G.otwarte())return;const e=d<8.5?document.querySelector('#napis')?.lastElementChild:null;if(e)e.dataset.czyta=1;moje=es;L.mow(es,id,{glosno:max(.10,min(1,1.1-d/11.5)),slowo:(a,b)=>{if(d<8.5&&moje===es)G.czytaNapis(a,b);if(a>=0)q.mowi=max(q.mowi,.6)},koniec(){if(moje===es)moje=null}})};
     if(!L.trwa())mow();else if(moje){const c=teraz();L.potem(()=>{if(teraz()-c<3.2)mow()})}}
   const zZapasu=(l,e,k)=>l[(S().dz+e.n.length+k)%l.length];
   /* ---------- bieg spotkania ---------- */
-  function bieg(e,dt){const s=st(e);if(!komplet(e)||e.kto.some(i=>G.cel(i))){s.trwa=0;return}s.trwa=1;const {i,z}=linia(e);
+  function bieg(e,dt){const s=st(e);if(e.clase)return G.lekcja().bieg(e,s,(...a)=>{a[5]=1;powiedz(...a)});if(!komplet(e)||e.kto.some(i=>G.cel(i))){s.trwa=0;return}s.trwa=1;const {i,z}=linia(e);
     if(zajety(e)){for(const a of e.kto)if(!corro.uczestnicy(a).length&&!e.daleko)corro.przyKims(a,e.kto.find(b=>corro.uczestnicy(b).length));s.i=i;s.cisza=0;return}
     /* kto stoi obok i jak na niego patrzą */
     const n=e.daleko?null:corro.osobaPrzy(srodek(e),6.2),pz=n?e.kto.map(a=>corro.poziom(a,n.j)):[],zle=n&&min(...pz)<0,dobrze=n&&!zle&&max(...pz)>0;s.ktos=n?n.j:null;
@@ -96,7 +99,7 @@ export function stworzCharle(G){
     if(z.kon&&dobrze&&n.d<5&&z.D.pyt&&z0>=0&&!s.pyt[n.j+z.D.t]){s.pyt[n.j+z.D.t]=1;const [a,es,pl]=z.D.pyt;s.patrzNa={j:n.j,do:zeg+8.5};powiedz(a,es,pl,dlugosc(es),'dlon');if(n.j===G.nr()){G.Pytania().zapytane(a,es);G.Pytania().kontekst(a,{t:z.D.t})}}}
   const gdzieJ=j=>corro.osobaNr(j);
   /* na kogo się teraz patrzy: {x,y,z, bok, odrywa} */
-  function patrz(id){const e=wSpotkaniu(id);if(!e)return null;const s=st(e),q=npc[id];if(!s.trwa)return null;const gl=i=>({x:npc[i].x,z:npc[i].z,y:npc[i].y+npc[i].h*.72,odrywa:1,i});
+  function patrz(id){const e=wSpotkaniu(id);if(!e)return null;if(e.clase)return G.lekcja().patrz(id);const s=st(e),q=npc[id];if(!s.trwa)return null;const gl=i=>({x:npc[i].x,z:npc[i].z,y:npc[i].y+npc[i].h*.72,odrywa:1,i});
     /* Paco przy Zorrze odwraca się i zakłada ręce */if(e.mija){const o=npc[e.mija.id],d=hypot(o.x-q.x,o.z-q.z);if(d<8.4&&o.jest!==false&&S().h>e.h0+(e.mija.t-1.5)/GODZ){if(id==='paco')return{...gl('ines'),bok:.95*(sin(kat(q,npc.ines)-kat(q,o))>=0?1:-1),zly:1};if(id==='ines'&&linia(e).z?.g==='mach')return{x:o.x,z:o.z,y:o.y+o.h*.75,odrywa:1}}}
     const z=linia(e).z,inny=e.kto.find(i=>i!==id&&corro.uczestnicy(i).length)||(z?.kto&&z.kto!==id?z.kto:null);if(s.cisza){const p=gdzieJ(s.ktos);return{...gl(e.kto.find(i=>i!==id)),bok:p&&corro.poziom(id,s.ktos??undefined)<0?.7*(sin(kat(q,npc[e.kto.find(i=>i!==id)])-kat(q,p))>=0?1:-1):0,cicho:corro.poziom(id,s.ktos??undefined)<0?1:2,p}}
     if(s.patrzNa&&s.patrzNa.do>zeg){const p=gdzieJ(s.patrzNa.j);if(p)return{x:p.x,z:p.z,y:p.y+1.2,odrywa:1,j:s.patrzNa.j}}
@@ -117,7 +120,7 @@ export function stworzCharle(G){
   const _p=V(),ust=(C,i,w,x,y,z)=>{const c=C[i];if(w<=c.w*.3)return;c.p.set(x,y,z);c.w=max(c.w,w)};
   function lapy(id,q,t,dt){const C=q.b?.chw;if(!C)return;const e=wSpotkaniu(id);if(q.smieje&&!(e&&q.gst)){q.smieje=0;q.b.spi?.(false)}q.robi=null;if(!e||!q.jest){if(lyzki[id])lyzki[id].visible=false;return}
     const s=st(e),h=q.h/q.s,m=q.b.m,g=gest(q),p=patrz(id),roz=corro.uczestnicy(id).length>0;let kiwa=0,kreci=0,ladn=0;
-    if(e.je&&q.siad)je(id,q,C,h,t,dt,g,e);else{if(lyzki[id])lyzki[id].visible=false;if(q.siad){/* dłonie na kolanach */for(const i of[0,1])ust(C,i,.9,(i?-1:1)*.12*h,.20*h,.30*h);if(!e.wDomu)q.robi={v:['charlar','gawędzić'],zd:[`${LUDZIE[id].i} está charlando en el banco.`,`${LUDZIE[id].i} gawędzi na ławce.`]}}}
+    if(e.je&&q.siad)je(id,q,C,h,t,dt,g,e);else{if(lyzki[id])lyzki[id].visible=false;if(q.siad){/* dłonie na kolanach */for(const i of[0,1])ust(C,i,.9,(i?-1:1)*.12*h,.20*h,.30*h);if(!e.wDomu&&!e.clase)q.robi={v:['charlar','gawędzić'],zd:[`${LUDZIE[id].i} está charlando en el banco.`,`${LUDZIE[id].i} gawędzi na ławce.`]}}}
     if(p?.zly||p?.cicho===1&&!q.siad){q.zz=min(1,(q.zz||0)+dt*3)}else q.zz=max(0,(q.zz||0)-dt*3);if(q.zz>.02)for(const i of[0,1]){C[i].p.set((i?1:-1)*.045*h,(.45+i*.045)*h,(.25+i*.03)*h);C[i].w=max(C[i].w,q.zz)}
     if(g&&!roz&&!q.zz){const w=g.w,b=sin(t*5.2),u=g.u,c=sin(u*PI);const R=(x,y,z)=>ust(C,1,w,-x*h,y*h,z*h),L=(x,y,z)=>ust(C,0,w,x*h,y*h,z*h);
       switch(g.g){
@@ -130,6 +133,8 @@ export function stworzCharle(G){
         case'piers':R(.03,.47,.27);kiwa=.06*w*sin(t*3);break;
         case'licz':{const k=abs(sin(t*3.6));L(.07,.50,.30);R(-.02+.03*k,.53+.05*k,.31);break}
         case'smiech':R(.05,.36,.27);m.rotation.x-=.07*w*c;m.position.y+=.012*abs(sin(t*13))*w;kiwa=-.12*w;if(!q.smieje&&u>.18&&u<.75&&q.b.spi){q.smieje=1;q.b.spi(true)}if(q.smieje&&u>.75){q.smieje=0;q.b.spi(false)}break;
+        case'alza':R(.20,.98+.012*sin(t*9),.10);break;
+        case'palmas':{const d=.022+.075*abs(sin(t*8.6));R(-d,.60,.30);L(-d,.60,.30);break}
         case'mach':R(.27+.09*sin(t*10.5),.86,.12);break;
         case'paga':case'daje':R(.10,.50,.40+.05*c);ladn=.06*w;break;
         case'bierze':R(.08,.50,.40+.05*(1-u));break;
@@ -139,7 +144,7 @@ export function stworzCharle(G){
     /* kto słucha, czasem przytakuje */else if(!roz&&!g&&p&&!p.zly&&!p.cicho&&p.i&&npc[p.i].mowi>0){const f=(t*.23+q.f)%1;if(f<.16)kiwa=.10*sin(f/.16*PI*4)}
     const z=linia(e).z;if(z?.D?.taniec&&s.trwa&&!roz&&!s.cisza&&!z.kon&&!z.pocz){const f=t*(id==='duende'?2.0:2.0),a=.30*sin(f+(id==='duende'?.35:0));m.rotation.z+=.10*sin(f);m.rotation.y+=a;m.position.y+=.05*abs(sin(f));if(!g){ust(C,0,.9,.30*h,(.55+.12*sin(f))*h,.18*h);ust(C,1,.9,-.30*h,(.55-.12*sin(f))*h,.18*h)}q.robi={v:['bailar','tańczyć'],zd:[`${LUDZIE[id].i} está bailando.`,`${LUDZIE[id].i} tańczy.`]}}
     if(ladn)m.rotation.x+=ladn;if((kiwa||kreci)&&q.b.spojrz&&!q.smieje)q.b.spojrz((q.gy||0)+kreci,(q.gx||0)+kiwa,max(q.gw||0,.9));
-    trzyma(e,id,q,C,z)}
+    if(e.clase)return G.lekcja().lapy(id,q);trzyma(e,id,q,C,z)}
   /* drożdżówka albo ołówek: najpierw u tego, kto daje, od swojego zdania u drugiej osoby */
   /* rzecz leży tam, dokąd łapa naprawdę sięga */
   const naLapie=(q,p,y,dal=0)=>{const r=q.b.rece?.[1];_p.copy(p);if(r){_p.sub(r.S);const l=_p.length(),M=r.L*1.36;_p.multiplyScalar((min(l,M)+dal)/l);_p.add(r.S)}_p.y+=y;return _p};
@@ -156,7 +161,7 @@ export function stworzCharle(G){
   function nakrycia(dt){const d=hypot(ja.x-MESA.x,ja.z-MESA.z);mesa??=stworzMese();if(d>70||ja.jask){mesa.ustaw(nak,1,false);nak=-1;return}const h=S().h,od=obiadOd(S().dz),e=spotkania(S().dz).find(e=>e.n==='obiad'),q=npc.carmen,kl=PONER.includes(q?.zaj)||RECOGER.includes(q?.zaj),cel=h>=od-.42&&h<e.h1+.02?4:0;if(nak<0)nak=h>=od-.1&&h<e.h1+.02?4:0;else if(kl&&q.zajS>.6&&(cel>nak?floor(nak)>=2:Math.ceil(nak)>2)===!!strona(q.zaj)||nak%1)nak=cel>nak?min(floor(nak)+1,nak+dt/2.6):cel<nak?max(Math.ceil(nak)-1,nak-dt/2.6):nak;else if(d>40)nak=cel;mesa.ustaw(nak,h>e.h1?0:pelne(),true)}
   /* co kupujący już trzyma: e – które zakupy, ma – czy towar jest już u niego */
   const kupuje=id=>{const e=wSpotkaniu(id);if(!e?.sp||e.sp===id)return null;const z=linia(e).z,D=z?.D,j=z?.kon?99:z?.j??-1;return{e:e.n+S().dz,rz:D?.rz,ma:!!D?.rz&&(j>D.daj||j===D.daj&&!(D.l[D.daj]?.[3]==='daje'&&(gest(npc[e.sp])?.u??1)<.7))}};
-  return{plan,patrz,oczy,lapy,siedzi,kupuje,powiedz,/* zakupy, które właśnie się kończą */zakupy:()=>lista().filter(e=>e.sp&&S().h>=e.h1-.05&&S().h<e.h1&&st(e).trwa).map(e=>({n:e.n,sp:e.sp,kto:e.kto.find(i=>i!==e.sp),m:(e.zd[0]?.D||e.w[0]).m})),trwa:id=>{const e=wSpotkaniu(id);return!!e&&!!st(e).trwa},slychac:()=>teraz()-sluch<6,
+  return{plan,patrz,oczy,lapy,siedzi,kupuje,powiedz,zeg:()=>zeg,/* zakupy, które właśnie się kończą */zakupy:()=>lista().filter(e=>e.sp&&S().h>=e.h1-.05&&S().h<e.h1&&st(e).trwa).map(e=>({n:e.n,sp:e.sp,kto:e.kto.find(i=>i!==e.sp),m:(e.zd[0]?.D||e.w[0]).m})),trwa:id=>{const e=wSpotkaniu(id);return!!e&&!!st(e).trwa},slychac:()=>teraz()-sluch<6,
     /* kto podchodzi do rozmawiających, zaczyna od ich tematu */
     dolacz(id){const e=wSpotkaniu(id);if(!e||!st(e).trwa)return null;const z=linia(e).z,k=S().dz+e.n+id;if(poszly.has(k)||!z?.D)return null;poszly.add(k);const s=corro.poziom(id);if(s<0||e.daleko)return s<0?'Estábamos hablando nosotros. Pero bueno.':null;return`${s>0?'¡Ven, ven!':'Hola.'} Hablábamos ${G.oCzyms(z.D.t)}. ¿Y tú qué dices?`},
     tyk(dt){zeg+=dt;if(window.BEZ_SPACERU||!npc.paco)return;const {h,dz}=S();for(const n in rzeczy)if(teraz()-(rzeczy[n].c||0)>.2)rzeczy[n].visible=false;nakrycia(dt);

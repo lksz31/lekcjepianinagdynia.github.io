@@ -1,5 +1,6 @@
 /* Podwórko młynarzy i ich dzień: klepisko, snopy, stóg, pranie, huśtawka, poletko pszenicy, a do tego wóz,
    którym Benito co drugi dzień zjeżdża z mąką do Paca i wraca z pszenicą. Dom i rodzina są w familia.js, młyn w molino.js. */
+import {poLekcji} from './escuela.js';
 import * as X from './silnik.js';
 import * as W from './swiat.js';
 import {kij,obrecz,MIEJSCE} from './obejscia.js';
@@ -92,9 +93,10 @@ export function stworzRodzine({npc,czasGry,zajety,DZ,ja}){
     poloz(o,false,0,1);return o}
   const faza=({dz,h})=>!KURS(dz)?'mlyn':h<ODJAZD?'mlyn':h<POWROT?'paco':h<KONIEC?'mlyn':'mlyn',wKursie=({dz,h})=>KURS(dz)&&h>=ODJAZD&&h<KONIEC,przy=(id,m,v)=>({...przyMiejscu(z_(id,m)),v});
   function plan(id,C){const {dz,h}=C;
-    if(id==='luis'&&h>=9&&h<12.4&&hypot(npc.luis.x-W.DRZWI.luis.x,npc.luis.z-W.DRZWI.luis.z)<60)return przy('luis','luis1');
-    // rano dzieci idą na lekcję do Luisa: Nico codziennie, Trini co drugi dzień
-    if(id==='nico'&&h>=7.8&&h<12.4)return przy('nico','escuela1',2.35);if(id==='trini'&&h>=7.8&&h<12.4&&dz%2)return przy('trini','escuela2',2.35);
+    // Luis po lekcji ściera tablice, a w wolnej chwili czyta przed szkołą (same lekcje: escuela.js)
+    if(id==='luis'&&h>=9&&h<12.6&&hypot(npc.luis.x-W.DRZWI.luis.x,npc.luis.z-W.DRZWI.luis.z)<60)return przy('luis',poLekcji(dz,h)?'luis1':'luis2');
+    // rano dzieci przychodzą do parku na lekcje, a przed nimi i na przerwie bawią się pod dębami
+    if((id==='nico'||id==='trini')&&h>=7.8&&h<12.4)return przy(id,id==='nico'?'parque1':'parque2',2.35);
     if((id==='nico'||id==='trini')&&h>=12.4&&h<14.2&&hypot(npc[id].x-W.DRZWI.benito.x,npc[id].z-W.DRZWI.benito.z)>14)return{...W.DRZWI.benito,v:2.35};
     if(id==='benito'&&wKursie(C)&&o){const f=faza(C),t=PARK[f];if(ma)return{x:t.x,z:t.z,k:t.k,v:1.3,przez:{s:PARK[skad].s,e:t.e}};if(skad!==f){const p={x:o.x+sin(o.k)*DL,z:o.z+cos(o.k)*DL};return{...p,k:o.k}}return f==='paco'?h<12.2?przy('benito','paco_woz'):przyMiejscu(z_('benito','ml_woz'),'paco_woz'):h<KONIEC-.4&&lad?przy('benito','ml_woz'):null}
     return null}
