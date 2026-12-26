@@ -96,13 +96,13 @@ export function stworzHistorie({P,S,ja,nr,npc,zrob,gzik,el,esT,zapisz,DZ,Lektor,
   function odswiez(){if(!zbud)return;const s=S();for(let n=1;n<=ILE;n++)if(K[n]){K[n].visible=!moje(n)&&wolna(n)&&(n!==15||!!P.spadla)}
     const d=n=>dni(n);K.k1.forEach((q,i)=>q.visible=d(1)>=(i<2?1:2));K.k2.forEach((q,i)=>q.visible=d(2)>i);K.kreski.forEach(q=>q.visible=d(4)>q.userData.i);const l=min(5,d(5));K.listek.visible=l>=1;K.listek.scale.setScalar(.25+.15*max(1,l));K.kwiatek.visible=d(5)>=6;K.sloj.visible=d(7)>=1;K.soczew.scale.y=.3+.75*los('soczewica',s.dz);const kk=min(3,d(8));K.kiesz.visible=d(8)>=1||wolna(8)&&!moje(8);K.kiesz.scale.setScalar(kk>0?.7+.3*kk:.75);K.krzeslo.visible=K.lampa.visible=d(12)>=1;polkaUstaw()}
   /* ---------- czytanie ---------- */
-  function znajdz(n){if(moje(n))return otworz(n);P.hist[n]={s:0,w:[]};zapisz();DZ.wez();zrob('ksiazka',{nr:n});if(CO[n])poznaj(CO[n][0],CO[n][1],null,true);odswiez();otworz(n)}
+  let wzieta=0;function znajdz(n){if(moje(n))return otworz(n);wzieta=n;P.hist[n]={s:0,w:[]};zapisz();DZ.wez();zrob('ksiazka',{nr:n});if(CO[n])poznaj(CO[n][0],CO[n][1],null,true);odswiez();otworz(n)}
   /* we dwoje jedna osoba widzi podkreśloną literę, a druga to, co ktoś dopisał albo zostawił między kartkami */
   function otworz(n){const h=moje(n)||(P.hist[n]={s:0,w:[]}),razemGra=wspolnie(),a=(n+nr())%2===0,lit=!razemGra||a,zn=!razemGra||!a,byla=!!h.k;
     ksiega.otworz(n,N(n),{byla,litera:lit||h.l,znak:zn||h.d,
       strona(s){if(s>h.s){h.s=s;zapisz()}},widzial(){if(!h.d){h.d=1;zapisz()}},rzecz(){if(!h.d){h.d=1;zapisz()}},
 /* trudniejsze słowo sprawdzone w tekście jest już poznane */trudne(i){if(h.w.includes(i))return;const [es,pl]=N(n).w[i];h.w.push(i);poznaj(es,pl,null,true);zapisz()},
-      koniec(){if(!h.k){h.k=1;h.s=5;if(lit)h.l=1;zapisz();zrob('ksiazka',{nr:n,r:1})}},spelnione(){odswiez();if(lit)DZ.slowo();kartka('El libro ya está en la estantería de la tía Rosa.')},zamknij(){odswiez()}})}
+      koniec(){if(!h.k){h.k=1;h.s=5;if(lit)h.l=1;zapisz();zrob('ksiazka',{nr:n,r:1})}},spelnione(){odswiez();if(lit)DZ.slowo();kartka('El libro ya está en la estantería de la tía Rosa.')},/* wzięta i odłożona bez czytania: krótka wiadomość, że już się ją ma */zamknij(){odswiez();if(wzieta===n&&!h.k)kartka(`Has cogido el libro «${N(n).t[0]}».`);wzieta=0}})}
   /* wspólna reguła: kto prowadzi grę, zapisuje dzień znalezienia i dzień przeczytania */
   function regula(d){const n=d.nr|0,s=S();if(d.fraza){s.fraza=s.dz;return}if(d.lampa){s.lampa=s.h<12?s.dz-1:s.dz;return}if(n<1||n>ILE)return;(s.kz??={})[n]??=s.dz;if(d.r)(s.ks??={})[n]??=s.dz}
   /* ---------- klikanie ---------- */

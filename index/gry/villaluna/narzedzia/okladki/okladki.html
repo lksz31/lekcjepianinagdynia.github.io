@@ -1,5 +1,5 @@
 <!doctype html><meta charset="utf-8"><title>Okładki</title><body style="margin:0;background:#777"><script type="importmap">{"imports":{"three":"../../vendor/three.module.min.js"}}</script><script type="module">
 import * as THREE from '../../vendor/three.module.min.js';import {szkic} from './szkic.js';import {zrob,K} from './sceny.js';
 const ren=new THREE.WebGLRenderer({antialias:false});ren.outputColorSpace=THREE.LinearSRGBColorSpace;ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFShadowMap;
-window.okladka=nr=>{const o=zrob(nr),c=szkic({...o,ren,ziarno:nr});document.body.replaceChildren(c);return c.toDataURL('image/webp',.74)};window.numery=Object.keys(K).map(Number);window.gotowe=1;
+window.okladka=nr=>{const o=zrob(nr),c=szkic({...o,ren,ziarno:nr,W:800,H:1390});document.body.replaceChildren(c);return c.toDataURL('image/webp',.74)};window.numery=Object.keys(K).map(Number);window.gotowe=1;
 </script>
