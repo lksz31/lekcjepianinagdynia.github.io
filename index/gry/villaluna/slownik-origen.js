@@ -670,6 +670,13 @@ el acantilado|klif|pochodzenie niepewne
 la veleta|chorągiewka na dachu, która pokazuje wiatr|pochodzenie niepewne
 la cúpula|kopuła|wł. cupola, od łac. cupula „mała kadź”
 la lente|soczewka|łac. lens „soczewica”, od kształtu ziarna
+la onza|kostka czekolady; uncja|łac. uncia „dwunasta część”
+la brea|smoła|od brear „smołować”, fr. brayer
+la burbuja|bąbelek|od burbujar, łac. bulla „bąbel”
+la tableta|tabliczka; tabletka|zdrobnienie od tabla „deska”
+la pastilla|kostka (np. mydła); pastylka|łac. pastillum „krążek z mąki”
+el pantalón|spodnie|fr. pantalon, od Pantalone, postaci z włoskiej komedii
+el carrete|szpulka|zdrobnienie od carro „wóz”
 la manivela|korba|fr. manivelle
 el depósito|zbiornik|łac. depositum „rzecz złożona”
 la escalera de caracol|kręte schody|dosłownie „schody ślimaka”
@@ -2447,6 +2454,7 @@ trotar|truchtać|fr. trotter
 tumbar|przewrócić; tumbarse: położyć się|dźwięk upadku: ¡tum!
 verter|nalewać, przelewać|łac. vertere „obracać”|ie
 colar|cedzić, przecedzać|łac. colum „sito”|ue
+curiosear|oglądać z ciekawością|od curioso „ciekawski”
 deshacer|rozwiązywać, psuć|des- „od-” i hacer „robić”||*=hacer
 ofender|obrazić; ofenderse: obrażać się|łac. offendere „uderzyć o coś”
 adoptar|przygarnąć, adoptować|łac. adoptare „wybrać dla siebie”

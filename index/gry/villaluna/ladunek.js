@@ -47,9 +47,10 @@ export function stworzLadunek({ja,S,nr,osoby,npc,gosc,zrob,rozglos,dar,powiedz,w
     for(const [,q] of wpis())if(q.m==='z'){const y=W.grunt(q.x,q.z,q.y+.5),r=abs(y-q.y);if(r>.05&&r<2.5&&abs(y-W.ziemia(q.x,q.z))<.02){q.y=+y.toFixed(2);zm=true}}/* ktoś wyrównał pod nią ziemię */
     const gdzie=i=>i===nr()?(ja.jask?null:ja):osoby[i]?{x:osoby[i].cx??osoby[i].x,z:osoby[i].cz??osoby[i].z}:null,daleko=(x,z,r)=>[nr(),...Object.keys(osoby).map(Number)].every(i=>{const p=gdzie(i);return!p||hypot(p.x-x,p.z-z)>r});
     for(const [id,q] of wpis()){
-      if(q.m==='n'){const p=npc[q.id],d=W.DRZWI[q.do||q.id];if(!p||!q.do&&(p.iz||p.dom)||hypot(p.x-d.x,p.z-d.z)<.9||s.dz*24+s.h-q.h>2.5&&daleko(p.x,p.z,40)){const g=podDrzwiami(q.do||q.id),t=q.t,sil=q.sil;for(const k in q)delete q[k];Object.assign(q,{t,...(sil?{sil}:{}),m:'d',x:+g.x.toFixed(2),z:+g.z.toFixed(2),y:+W.grunt(g.x,g.z).toFixed(2),k:+g.k.toFixed(2),dz:s.dz});zm=true}}
+      if(q.m==='n'){const p=npc[q.id],d=q.na?{x:q.na[0]+.6,z:q.na[1]}:W.DRZWI[q.do||q.id];if(q.na){/* Marina odkłada skrzynkę na pomost */if(!p||hypot(p.x-d.x,p.z-d.z)<.55&&!p.tr||s.dz*24+s.h-q.h>1.5){const [x,z,k]=q.na;czysc(q);Object.assign(q,{m:'z',mo:1,x:+x.toFixed(2),z:+z.toFixed(2),y:+W.grunt(x,z,1e9).toFixed(2),k:+k.toFixed(2),dz:s.dz});zm=true}continue}
+        if(!p||!q.do&&(p.iz||p.dom)||hypot(p.x-d.x,p.z-d.z)<.9||s.dz*24+s.h-q.h>2.5&&daleko(p.x,p.z,40)){const g=podDrzwiami(q.do||q.id),t=q.t,sil=q.sil;for(const k in q)delete q[k];Object.assign(q,{t,...(sil?{sil}:{}),m:'d',x:+g.x.toFixed(2),z:+g.z.toFixed(2),y:+W.grunt(g.x,g.z).toFixed(2),k:+g.k.toFixed(2),dz:s.dz});zm=true}}
       // następnego dnia właściciel zabiera swoje do środka, kiedy nikt nie patrzy
-      else if((q.m==='d'&&s.dz>q.dz||q.m==='z'&&s.dz-(q.dz??s.dz)>=6)&&daleko(q.x,q.z,32)){delete l.r[id];zm=true}}
+      else if((q.m==='d'&&s.dz>q.dz||q.m==='z'&&s.dz-(q.dz??s.dz)>=(q.mo?3:6))&&daleko(q.x,q.z,32)){delete l.r[id];zm=true}}
     /* podziękowanie: przy pierwszym spotkaniu z tym, dla kogo to było */
     for(let i=l.dl.length;i--;){const {kto,t}=l.dl[i],T=RODZAJE[t],p=gdzie(kto),n=npc[T?.dla];if(!T){l.dl.splice(i,1);continue}if(!p||!n||!n.jest&&kto===nr()||hypot(p.x-n.x,p.z-n.z)>4.5)continue;l.dl.splice(i,1);if(T.monety||T.reszta)dar(kto,{monety:T.monety,...(T.reszta||{})});powiedz(kto,{lad:t});zm=true}
     if(zm)rozglos()}
@@ -85,7 +86,7 @@ export function stworzLadunek({ja,S,nr,osoby,npc,gosc,zrob,rozglos,dar,powiedz,w
     /* figury: kto niesie, trzyma naprawdę (po rusz) */
     lapy(klucz,q){const u=maja.get(klucz);if(u&&q.jest!==false)wLapach(q,...u)},
     /* mieszkaniec z rzeczą w łapach idzie z nią do siebie */
-    cel(id){for(const [,q] of wpis())if(q.m==='n'&&q.id===id){const d=W.DRZWI[q.do||id];return{x:d.x,z:d.z,k:d.k,v:1.7}}return null},
+    cel(id){for(const [,q] of wpis())if(q.m==='n'&&q.id===id){if(q.na)return{x:q.na[0]+.6,z:q.na[1],k:-PI/2,v:1.45};const d=W.DRZWI[q.do||id];return{x:d.x,z:d.z,k:d.k,v:1.7}}return null},
     oferty(daje,patrzy,of){const m=mam();
       if(m){const [es,pl]=nazwa(m.t),R=RODZAJE[m.t];
         for(const id in LUDZIE){const q=npc[id];if(!q||!q.jest||q.lodz||!razem(q))continue;const s=patrzy(q.x,q.y+q.h*.6,q.z,3.2,.6,[q.h*.45,q.h*.35,.55]);patrzy.p=[q.x,q.y+q.h*.12,q.z];daje(s,()=>of(LUDZIE[id].i,LUDZIE[id].pl,R.dla?'Dáselo':'Hablar',()=>R.dla?daj(id,m):zagadaj(id)))}

@@ -17,7 +17,7 @@ const SPOZN=.75;
 export const SPRZEDAJA=['kram','paco'];
 /* kto kiedy przychodzi: [id, godzina]; z jednego domu chodzi jedna osoba */
 export function klienci(dz,sp){const d2=dz%2,d3=dz%3,l=[];
-  if(sp==='kram'){const o=(d2?['maria','duende','ines',d3===2?'rosa':0]:['pedro','ines',d3!==1?'rosa':'maria']).filter(Boolean),p=dz%o.length;/* z portu i z młyna idzie się najdłużej, więc stamtąd przychodzą na końcu */[...o.slice(p),...o.slice(0,p)].slice(0,3).concat(dz%3===0?'mar':dz%2?'carmen':'benito').forEach((id,i)=>l.push({id,h:10.98+i*.085+(dz*7+i*5)%4*.012+(i>2?.14:0)}))}
+  if(sp==='kram'){const d6=dz%6,o=(/* w dni nieparzyste część mieszkańców schodzi na molo zobaczyć barkę (muelle-dane.js) */d6===1?['maria','ines']:d6===5?['maria','duende','rosa']:d2?['maria','duende','ines']:['pedro','ines',d3!==1?'rosa':'maria']).filter(Boolean),p=dz%o.length;/* z portu i z młyna idzie się najdłużej, więc stamtąd przychodzą na końcu */[...o.slice(p),...o.slice(0,p)].slice(0,3).concat(d6===0?'mar':dz%2?'carmen':'benito').forEach((id,i)=>l.push({id,h:10.98+i*.085+(dz*7+i*5)%4*.012+(i>2?.14:0)}))}
   else{/* kto o tej porze układa słowa przy stoliku, ten nie stoi w kolejce, a gdy gra Paco, piekarnia jest po południu zamknięta */const graja=partidas(dz).filter(q=>q.h0<18.6).flatMap(q=>[q.a,q.b]);if(graja.includes('paco'))return l;(/* gdy ktoś idzie do Luz po świece, ona zostaje u siebie */[d2?'trini':'nico',dz%3===2?'luz':'rosa',d2?0:'luis','ladron'].filter(Boolean)).filter(id=>!graja.includes(id)).forEach((id,i)=>l.push({id,h:17.06+i*.10+(id==='luis'?.16:id==='ladron'?.10:0)}))}
   return l}
 export function stworzCole(G){

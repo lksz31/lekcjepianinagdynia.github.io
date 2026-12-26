@@ -1,7 +1,8 @@
 /* Barka z ładunkiem. Co drugi dzień rano Marina wchodzi na pokład, wypływa, a koło południa wraca z towarem dla wsi. Skrzynki stoją na
    pokładzie, aż ktoś je wyładuje: w łapach na pomost, wozem albo w łapach na platformę dźwigu, dźwigiem na górę i dalej do wsi.
-   Póki na pokładzie coś leży, barka nie wypływa. S.barco = {e: 0 stoi, 1 Marina idzie na pokład, 2 w rejsie; t – od kiedy (dz·24+h); dz – dzień
-   ostatniego rejsu; zal – towar już wzięty; nr – który to rejs}. Gdzie jest barka, liczy każde urządzenie z tego samego zegara. */
+   Póki na pokładzie coś leży, barka nie wypływa, więc czego nikt nie wziął do popołudnia następnego dnia, to Marina sama przenosi na pomost.
+   S.barco = {e: 0 stoi, 1 Marina idzie na pokład, 2 w rejsie, 3 Marina przenosi towar na pomost; t – od kiedy (dz·24+h); dz – dzień
+   ostatniego rejsu; zal – towar już wzięty; nr – który to rejs; prz – kiedy ostatnio przypłynęła}. Gdzie jest barka, liczy każde urządzenie z tego samego zegara. */
 import * as X from './silnik.js';
 import {GODZ} from './czas.js';
 import * as W from './swiat.js';
@@ -38,7 +39,7 @@ export const NA_BRZEGU={x:BRZEG.x,z:BRZEG.z,k:-PI/2};
 const krzywa=l=>{const c=new THREE.CatmullRomCurve3(l.map(([x,z])=>V(x,0,z)),false,'centripetal');c.arcLengthDivisions=400;return c};
 const TAM=krzywa([[70.15,-83.9],[69.9,-92],[71.6,-106],[82,-138],[108,-200],[140,-290],[176,-420]]),ZPOW=krzywa([[112,-420],[94,-290],[78,-200],[63,-140],[55,-106],[53.4,-92],[53.7,-81.5],[56.05,-75.85],[61.7,-73.5],[67.35,-75.85],[69.65,-81.0],[70.15,-83.9]]);
 /* sekundy rejsu: wejście, odpływanie, za horyzontem, powrót, zejście */
-const T1=5,T2=66,T3=44,T4=84,T5=5,RAZEM=T1+T2+T3+T4+T5,RUSZA=[7.5,9.2];
+const T1=5,T2=66,T3=84,T4=84,T5=5,RAZEM=T1+T2+T3+T4+T5,RUSZA=[7.5,9.2];
 const _p=V(),_q=V();
 /* położenie barki w sekundzie s; ruch: rusza powoli, a przy pomoście zwalnia */
 export function tor(s){
@@ -78,7 +79,7 @@ function zagiel(){const N=14,p=[],uv=[],ix=[];for(let i=0;i<=N;i++)for(let j=0;j
   for(const o of [0,1]){const g=new THREE.BufferGeometry(),I=ix.slice();if(o)for(let i=0;i<I.length;i+=3)[I[i],I[i+1]]=[I[i+1],I[i]];g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(I);g.computeVertexNormals();daj('kolor',g,0,0,0,0,0,0,0xf6ead2)}
   for(const f of [.35,.62]){const a=V().lerpVectors(REJA[0],REJA[1],f),b=V().lerpVectors(REJA[0],ROG,f);rura([[a.x,a.y,a.z],[(a.x+b.x)/2+.62*sin(f*PI*.85)+.015,(a.y+b.y)/2,(a.z+b.z)/2],[b.x,b.y,b.z]],.012,0xb5613c,'kolor',14)}}
 const belka=(a,b,g,k,mt='drewno',g2=g)=>{const d=b.clone().sub(a),l=walec(g2,g,d.length(),9);l.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(V(0,1,0),d.normalize()));const m=a.clone().add(b).multiplyScalar(.5);daj(mt,l,m.x,m.y,m.z,0,0,0,k)};
-export function stworzStatki({ja,S,npc,gosc,rozglos,ladunek,zycie,rusz,questCel,mow}){
+export function stworzStatki({ja,S,npc,gosc,rozglos,ladunek,zycie,rusz,questCel,mow,taca=()=>null}){
   const g=new THREE.Group();g.rotation.order='YXZ';
   /* materiały powstają dopiero w trakcie wczytywania, dlatego barka buduje się przy pierwszym użyciu */
   let plotno,zwoj,rumpel,linki;const buduj=()=>{g.add(grupa(kadlub));
@@ -96,16 +97,22 @@ export function stworzStatki({ja,S,npc,gosc,rozglos,ladunek,zycie,rusz,questCel,
   function rejs(dt){const b=st();if(b?.e!==2){sek=null;return null}let p=(teraz()-b.t)*GODZ;if(p<-600)p+=24*GODZ;/* gość po północy: godzina już nowa, dzień jeszcze stary */if(sek===null||abs(p-sek)>4)sek=p;else sek+=dt+(p-sek-dt)*(1-Math.exp(-dt*1.2));return sek}
   const naPokladzie=()=>ladunek.wpis().some(([,q])=>q.m==='b'&&typeof q.s==='number');
   function zaladuj(b){const n=b.nr||0;REJS(n).forEach((t,i)=>ladunek.dodaj(t,{m:'b',s:i}));b.nr=n+1}
+  /* gdzie Marina odkłada na pomoście to, czego nikt nie wziął: rząd przy zachodniej krawędzi, bliżej plaży, przejście zostaje wolne */
+  const naPomoscie=()=>{for(let i=0;i<14;i++){const x=72.26,z=-75.15+i*.62;if(!X.przeszkody.some(p=>p.r>0&&hypot(p.x-x,p.z-z)<p.r+.22&&(p.y===undefined||abs(p.y-MORZE-1.1)<1.5)))return[x,z,PI/2+(i*37%7-3)*.03]}return null},
+    niesie=()=>ladunek.wpis().some(([,q])=>q.m==='n'&&q.id==='mar'),/* w dni parzyste przed południem, a gdy nie zdążyła, rano przed samym rejsem */poraNosic=s=>s.dz%2?s.h>=6.95&&s.h<8.4:s.dz%6>0&&s.h>=10.6&&s.h<11.9;
   /* miejsca na pokładzie: dwa rzędy w ramie, za masztem */
   const MIEJSCA=[[.44,-1.08],[-.44,-1.02],[.44,-.32],[-.42,-.26],[.42,.46],[-.44,.50]];
   const T={
-    grupa:g,sekunda:()=>sek,wRejsie:()=>st()?.e===2,/* Marina nie ma teraz czasu na kołowrót */zajeta:()=>st()?.e===2,
+    RAZEM,grupa:g,sekunda:()=>sek,wRejsie:()=>st()?.e===2,stan:()=>st()?.e??0,/* kiedy (dz·24+h) barka przypływa albo niedawno przypłynęła */przyplyw(){const b=st();return!b?null:b.e===2?b.t+RAZEM/GODZ:b.e===0&&b.prz&&teraz()-b.prz<2.6?b.prz:null},/* Marina nie ma teraz czasu na kołowrót */zajeta:()=>st()?.e===2,
     poklad:s=>{const m=MIEJSCA[s%6];return{g,x:m[0],y:POKLAD,z:m[1],k:(s*37%7-3)*.05}},
-    cel(){return st()?.e===1?{...NA_BRZEGU,v:2.5}:null},
+    cel(){const e=st()?.e;return e===1?taca()||{...NA_BRZEGU,v:2.5}:e===3&&!niesie()?{...NA_BRZEGU,v:1.7}:null},
     host(dt){cz+=dt;if(cz<.5)return;cz=0;const s=S(),q=mar();if(!s||!q)return;let b=s.barco;if(!b){b=s.barco={e:0,t:0,dz:s.dz,nr:0};zaladuj(b);return rozglos()}
-      if(b.e===0){if(s.dz%2===1&&s.dz!==b.dz&&s.h>=RUSZA[0]&&s.h<RUSZA[1]&&!naPokladzie()&&!s.wind&&!s.kor?.f&&!questCel('mar')){b.e=1;b.t=teraz();b.dz=s.dz;rozglos()}}
+      if(b.e===0){if(s.dz%2===1&&s.dz!==b.dz&&s.h>=RUSZA[0]&&s.h<RUSZA[1]&&!naPokladzie()&&!s.wind&&!s.kor?.f&&!questCel('mar')){b.e=1;b.t=teraz();b.dz=s.dz;rozglos()}
+        else if(poraNosic(s)&&b.dz!==s.dz&&b.nie!==s.dz&&naPokladzie()&&!s.wind&&!s.kor?.f&&!questCel('mar')&&!q.iz){b.e=3;b.t=teraz();rozglos()}}
+      else if(b.e===3){const l=ladunek.wpis().filter(([,o])=>o.m==='b'&&typeof o.s==='number'),n=niesie();if(questCel('mar')||s.kor?.f||!n&&(s.dz%2===0?s.h>=12:teraz()-b.t>1.6)||!l.length&&!n){b.e=0;if(l.length)b.nie=s.dz;rozglos()}
+        else if(!n&&!q.tr&&hypot(q.x-BRZEG.x,q.z-BRZEG.z)<.7){const m=naPomoscie();if(!m){b.e=0;b.nie=s.dz}else{const o=l[0][1];delete o.s;Object.assign(o,{m:'n',id:'mar',na:m,h:teraz()})}rozglos()}}
       else if(b.e===1){if(questCel('mar')||teraz()-b.t>2.2){b.e=0;rozglos()}else if(!s.wind&&!s.kor?.f&&!q.iz&&hypot(q.x-BRZEG.x,q.z-BRZEG.z)<.7){b.e=2;b.t=teraz();delete b.zal;rozglos()}}
-      else{const p=(teraz()-b.t)*GODZ;if(!b.zal&&p>T1+T2+T3*.5){b.zal=1;zaladuj(b);rozglos()}if(p>=RAZEM){b.e=0;delete b.zal;rozglos()}}},
+      else{const p=(teraz()-b.t)*GODZ;if(!b.zal&&p>T1+T2+T3*.5){b.zal=1;zaladuj(b);rozglos()}if(p>=RAZEM){b.e=0;b.prz=b.t+RAZEM/GODZ;delete b.zal;rozglos()}}},
     /* Marina na barce: zwraca true, kiedy jej krokiem rządzi rejs, a nie zwykły dzień */
     wiezie(id,q,dt,t){if(id!=='mar')return false;const s=sek;if(s===null||st()?.e!==2){if(wsiad){/* koniec rejsu: stoi na pomoście tam, gdzie zeszła */wsiad=null;q.lodz=0;if(abs(q.x-BRZEG.x)>.5||abs(q.z-BRZEG.z)>.5||q.y>MORZE+2||q.y<MORZE+.9)Object.assign(q,{x:BRZEG.x,z:BRZEG.z,k:PI/2});q.y=W.grunt(q.x,q.z,MORZE+2);q.ide=0;q.mysl=.6}return false}
       if(!wsiad){zycie().stop(q);q.iz=null;q.mpr=null;q.wDomu=false;wsiad={x:hypot(q.x-BRZEG.x,q.z-BRZEG.z)<12?q.x:BRZEG.x,z:hypot(q.x-BRZEG.x,q.z-BRZEG.z)<12?q.z:BRZEG.z,k:q.k}}
@@ -121,5 +128,5 @@ export function stworzStatki({ja,S,npc,gosc,rozglos,ladunek,zycie,rusz,questCel,
       else ost=null;
       g.updateMatrixWorld();for(const q of slowa)if(g.visible&&!(q===slowa[4]&&!plotno.visible))q.p.copy(q.l).applyMatrix4(g.matrixWorld);else q.p.set(0,-999,0);if(!gra||!b)return;byla=true},
     opcje(id){if(id!=='mar')return[];return[...(naPokladzie()?[{es:'¿Qué llevas en el barco?',pl:'Co wieziesz na statku?',f:()=>mow('mar','Lo que han pedido en el pueblo. Cada cosa tiene su dueño: si dudas, pregunta.','To, co zamówiono we wsi. Każda rzecz ma właściciela: w razie wątpliwości pytaj.')}]:[]),{es:'¿Cuándo sales al mar?',pl:'Kiedy wypływasz w morze?',f:()=>mow('mar','Un día sí y otro no, por la mañana. Pero con la cubierta llena no salgo.','Co drugi dzień, rano. Ale z pełnym pokładem nie wypływam.')}]},
-    ustaw(){const s=S();if(gosc())return;const b=s.barco;if(!b)return;if(b.e===1){b.e=0;b.dz=0}else if(b.e===2){/* gra była wyłączona w trakcie rejsu: barka jest już w porcie, z towarem */if(!b.zal)zaladuj(b);b.e=0;delete b.zal}}};
+    ustaw(){const s=S();if(gosc())return;const b=s.barco;if(!b)return;if(b.e===1||b.e===3){if(b.e===1)b.dz=0;b.e=0}else if(b.e===2){/* gra była wyłączona w trakcie rejsu: barka jest już w porcie, z towarem */if(!b.zal)zaladuj(b);b.e=0;delete b.zal}}};
   return T}

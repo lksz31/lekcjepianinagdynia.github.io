@@ -9,11 +9,13 @@ import {MIEJSCE} from './obejscia.js';
 import {ZAJECIA,przyMiejscu} from './zajecia.js';
 import {ROZMOWY,URYWA,WRACA,WOLA} from './charla-dane.js';
 import {ZAKUPY} from './handel-dane.js';
+import {MOLO,ZORRO_PRZY} from './muelle-dane.js';
 import {KOLEJKA} from './cola-dane.js';
 import {KLIENCI_LUZ} from './velas-dane.js';
 import {CENA} from './cocina-dane.js';
+import {ksztalt} from './bultos.js';
 import {MESA,KRZESLA,stworzMese,nakrycie} from './mesa.js';
-const {THREE,V,daj,grupa,scena,mix}=X,{sin,cos,PI,abs,min,max,hypot,atan2,exp,floor}=Math;
+const {THREE,V,daj,grupa,scena,mix,w,macierz}=X,{sin,cos,PI,abs,min,max,hypot,atan2,exp,floor}=Math;
 const kat=(a,b)=>atan2(b.x-a.x,b.z-a.z),przed=(m,d,a=0)=>({x:m.x+sin(m.k+a)*d,z:m.z+cos(m.k+a)*d}),PRZERWA=9;
 const dlugosc=es=>max(2.1,1.0+es.length*.072);
 /* ławki na rynku: te same cztery, które stawia silnik.js */
@@ -29,11 +31,11 @@ export function rozpisz(e,dz){const w=e.w||ROZMOWY[e.n],n=min(e.ile||(e.mija||e.
     e.dl=t;e.h1=e.h0+t/GODZ;return e}
 export function spotkania(dz){if(pamiec.has(dz))return pamiec.get(dz);const l=[],d3=dz%3,d2=dz%2,E=(n,h,m,o={})=>l.push({n,h0:h,m,kto:Object.keys(m),...o});
   /* rano: przy fontannie albo przy straganie */
-  if(d3===1){const L=ZAJECIA.kram[0],p=przyMiejscu(L),k={x:-5.75,z:7.55};E('kram+maria',8.7,{kram:{...p,k:p.k,stoi:1},maria:{...k,k:kat(k,p)}})}else E(d3?'maria+mar':'maria+ines',d3?9.3:8.7,para({id:'maria',x:-.55,z:3.25},{id:d3?'mar':'ines',x:.80,z:3.40}));
+  if(d3===1){const L=ZAJECIA.kram[0],p=przyMiejscu(L),k={x:-5.75,z:7.55};E('kram+maria',8.7,{kram:{...p,k:p.k,stoi:1},maria:{...k,k:kat(k,p)}})}else/* w dni nieparzyste Marina jest rano na morzu */if(!(d3&&d2))E(d3?'maria+mar':'maria+ines',d3?9.3:8.7,para({id:'maria',x:-.55,z:3.25},{id:d3?'mar':'ines',x:.80,z:3.40}));
   /* przed południem: pod piekarnią */
-  if(d2){const m=uDrzwi('paco','ines',1.35,-.5);E('paco+ines',11.55,m,{mija:{id:'ladron',a:{x:3.7,z:7.7},b:{x:-2.4,z:11.6}}})}else if(MIEJSCE.paco_woz){const b=ZAJECIA.benito.find(z=>z.m==='paco_woz'),p=przyMiejscu(b),d=W.DRZWI.paco,c=przed(d,-.02);E('paco+benito',10.6,{benito:{...p,stoi:1},paco:{...c,k:kat(c,p)}})}
+  if(d2){/* co szósty dzień Inés i Zorro są o tej porze na molo */const m=uDrzwi('paco','ines',1.35,-.5);if(dz%6!==5)E('paco+ines',11.55,m,{mija:{id:'ladron',a:{x:3.7,z:7.7},b:{x:-2.4,z:11.6}}})}else if(MIEJSCE.paco_woz){const b=ZAJECIA.benito.find(z=>z.m==='paco_woz'),p=przyMiejscu(b),d=W.DRZWI.paco,c=przed(d,-.02);E('paco+benito',10.6,{benito:{...p,stoi:1},paco:{...c,k:kat(c,p)}})}
   /* po lekcjach */
-  if(d2)E('trini+duende',12.45,uDrzwi('duende','trini',1.25,.3));else E('nico+paco',12.45,uDrzwi('paco','nico',1.15,.4));
+  if(d2){/* co szósty dzień Duende wraca wtedy z mola */if(dz%6!==1)E('trini+duende',12.45,uDrzwi('duende','trini',1.25,.3))}else E('nico+paco',12.45,uDrzwi('paco','nico',1.15,.4));
   /* obiad pod winoroślą */
   {const o={};for(const id in KRZESLA){const c=KRZESLA[id];o[id]={x:MESA.x+c.bok,z:MESA.z+c.z,k:c.k,siad:{x:MESA.x+c.x,z:MESA.z+c.z,k:c.k,s:c.s}}}E('obiad',obiadOd(dz)+.06,o,{je:1,ile:2})}
   /* po południu: u stolarza, a co trzeci dzień Luz przystaje przed ogrodem Rosy */
@@ -43,12 +45,14 @@ export function spotkania(dz){if(pamiec.has(dz))return pamiec.get(dz);const l=[]
   if(d3===2)E('luis+luz',20.15,uDrzwi('luz','luis',1.7,-.3));
   /* zakupy: kto przychodzi do sprzedawcy, naprawdę płaci (handel.js) */
   {const U=(sp,kto,h,m)=>E('zakupy:'+sp+'+'+kto,h,m,{w:ZAKUPY[sp+'+'+kto]||KOLEJKA[sp+'+'+kto],sp}),L=ZAJECIA.kram[0],p=przyMiejscu(L),k={x:-5.75,z:7.55},uLoli=(kto,h)=>{if(p)U('kram',kto,h,{kram:{...p,stoi:1},[kto]:{...k,k:kat(k,p)}})},pod=(sp,kto,h)=>U(sp,kto,h,uDrzwi(sp,kto,1.35,-.3));
-    pod('paco',d2?'pedro':'ines',8.1);uLoli(d2?'pedro':'duende',10);uLoli(d2?'luis':'rosa',13.35);pod('pedro',d2?'luis':'luz',15.9);uLoli(d2?'ines':'maria',16.3);pod('ines',d2&&d3!==2?'luz':'pedro',18.5);
+    pod('paco',d2?'pedro':'ines',8.1);uLoli(d2?'pedro':'duende',dz%6===3?8.7:10);uLoli(d2?'luis':'rosa',13.35);pod('pedro',d2?'luis':'luz',15.9);uLoli(d2?'ines':'maria',16.3);pod('ines',d2&&d3!==2?'luz':'pedro',18.5);
+    /* Zorro przychodzi do skrzynki Mariny, gdy wszyscy inni już poszli (muelle.js) */if(dz%6===4){const {mar:a,ladron:b}=ZORRO_PRZY;E('molo:mar+ladron',12.38,{mar:{...a,k:kat(a,b),stoi:1},ladron:{...b,k:kat(b,a),v:2.1}},{w:MOLO['mar+ladron'],sp:'mar',ile:1,kr:1})}
     /* świece od Luz: co dnia ktoś inny (velas-dane.js), zawsze poza wspólnym graniem */const kl=KLIENCI_LUZ[dz%6];if(kl)U('luz',kl[0],kl[1],uDrzwi('luz',kl[0],1.35,.3))}
   /* kolacja w domu młynarzy: każdy siedzi na swoim krześle, nikogo tam nie trzeba prowadzić */
   E('cena',20.80,Object.fromEntries(['nico','trini','benito','carmen'].map(i=>[i,{x:0,z:0,k:0,siad:1}])),{w:CENA,wDomu:1,ile:1});
   for(const e of l)rozpisz(e,dz);
   if(pamiec.size>5)pamiec.clear();pamiec.set(dz,l);return l}
+const NOWE=['chocolate','jabon','hilo','canica'];
 const walec_=(a,b,h)=>new THREE.CylinderGeometry(a,b,h,12);
 export function stworzCharle(G){
   const {npc,ja,LUDZIE,corro}=G,S=()=>G.S(),stan={},ruszyl={},poszly=new Set(),lista=()=>{const n=G.nadto?.();return n?.length?[...spotkania(S().dz),...n]:spotkania(S().dz)},mam=(id,f)=>{for(const e of lista())if(e.m[id]&&f(e))return e;return null},teraz=()=>performance.now()/1000;
@@ -63,7 +67,7 @@ export function stworzCharle(G){
   const dwa=z=>[z,{...z}],PONER=dwa({v:['poner la mesa','nakrywać do stołu'],zd:['Carmen está poniendo la mesa.','Carmen nakrywa do stołu.'],k:[0,.75,.4],rz:{},r:RECE}),RECOGER=dwa({v:['recoger la mesa','sprzątać ze stołu'],zd:['Carmen está recogiendo la mesa.','Carmen sprząta ze stołu.'],k:[0,.75,.4],rz:{},r:RECE});
   function plan(id,C){const {dz,h}=C;if(id==='benito'&&G.wozi?.())return null;if(id==='carmen'){const z=sprzata(C);if(z)return{...(strona(z)?POLN:POLUD),zaj:z,pilne:1};if(h<obiadOd(dz)-.44&&h>=obiadOd(dz)-1&&pora(id,'nakrywa',obiadOd(dz)-.44,POLUD,C))return{...POLUD,pilne:1,dokl:1}}
     for(const e of spotkania(dz)){if(e.wDomu||h>e.h1+.4||h<e.h0-2)continue;const w=e.mija;if(w?.id===id){const hA=e.h0+w.t/GODZ;if(h>=hA+.09&&h<e.h1)return{...w.b,k:kat(w.a,w.b),pilne:1};if(h<hA+.09&&pora(id,'mija',hA,w.a,C))return{...w.a,k:kat(w.a,w.b),pilne:1,v:1.35}}
-      const m=e.m[id];if(!m||h>=e.h1)continue;if(!pora(id,e.n,e.h0,m,C))continue;return{x:m.x,z:m.z,k:m.k,pilne:1,dokl:1,...(m.zaj?{zaj:m.zaj,y:m.y,wej:m.wej,podl:m.podl}:{})}}
+      const m=e.m[id];if(!m||h>=e.h1)continue;if(!pora(id,e.n,e.h0,m,C))continue;return{x:m.x,z:m.z,k:m.k,pilne:1,dokl:1,...(m.v?{v:m.v}:{}),...(m.zaj?{zaj:m.zaj,y:m.y,wej:m.wej,podl:m.podl}:{})}}
     return null}
   /* ---------- kto już jest na miejscu ---------- */
   const usiadl=new Map(),siedzi=id=>usiadl.has(id);
@@ -107,6 +111,7 @@ export function stworzCharle(G){
     else if(n==='naranja'||n==='tomate'){daj('gladki',new THREE.SphereGeometry(.050,20,14).scale(1.03,n==='tomate'?.84:.97,1),0,.02,0,0,0,0,n==='tomate'?0xd0301c:0xe88a22);for(let i=0;i<5;i++)daj('kolor',new THREE.ConeGeometry(.007,.030,4),sin(i*1.257)*.014,n==='tomate'?.062:.068,cos(i*1.257)*.014,i*1.257,1.35,0,0x4f8a34)}
     else if(n==='zanahoria'){daj('gladki',new THREE.ConeGeometry(.024,.19,14).rotateX(PI),0,.02,0,0,0,0,0xe07a28);for(let i=0;i<6;i++)daj('kolor',new THREE.ConeGeometry(.006,.11,4).translate(0,.055,0),0,.115,0,i*1.05,.32,0,0x4f8a34)}
     else if(n==='vela'){for(let i=0;i<4;i++){const a=i*1.571+.4;daj('gladki',walec_(.0125,.0135,.17),sin(a)*.015,.085,cos(a)*.015,0,0,0,0xf4ead0);daj('kolor',walec_(.0014,.0014,.022),sin(a)*.015,.180,cos(a)*.015,0,.2,0,0x3a322a)}daj('kolor',new THREE.TorusGeometry(.030,.0026,5,18).rotateX(PI/2),0,.075,0,0,0,0,0x9a6a3a)}
+    else if(NOWE.includes(n)){const s=n==='canica'?1.5:1.1;w(macierz(0,0,0,0,0,0,s),()=>ksztalt(n,X.rng(31)))}
     else if(n==='sobre'){daj('kolor',new THREE.BoxGeometry(.13,.085,.004),0,.03,0,0,0,0,0xf1e7d0);daj('kolor',new THREE.BoxGeometry(.020,.024,.0046),.048,.055,.0004,0,0,0,0xb5483a)}
     else{daj('drewno',new THREE.CylinderGeometry(.0065,.0065,.115,6),0,0,0,0,0,0,0xd8a020);daj('drewno',new THREE.ConeGeometry(.0065,.020,6),0,.0675,0,0,0,0,0xe8d0a0);daj('kolor',new THREE.SphereGeometry(.0065,8,6),0,-.058,0,0,0,0,0xc86a6a)}});scena.add(g);return g})();
   const _p=V(),ust=(C,i,w,x,y,z)=>{const c=C[i];if(w<=c.w*.3)return;c.p.set(x,y,z);c.w=max(c.w,w)};
