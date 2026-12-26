@@ -14,6 +14,10 @@ const rng=z=>()=>{z=z+0x6D2B79F5|0;let t=Math.imul(z^z>>>15,1|z);t=t+Math.imul(t
 const R=rng(2024),kl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),gl=(a,b,x)=>{x=kl((x-a)/(b-a));return x*x*(3-2*x)},mix=(a,b,t)=>a+(b-a)*t;
 let plotno=$('plotno'),rend;
 try{rend=new THREE.WebGLRenderer({canvas:plotno,antialias:true,powerPreference:'high-performance'})}catch(e){$('stan').textContent='Ta przeglądarka nie pokaże świata 3D, bo nie ma WebGL 2.';throw e}
+/* Ten sam obraz, mniej liczenia: lampa, która nie świeci albo jest za daleko, nie liczy się wcale, a powierzchnia odwrócona od słońca nie sprawdza cienia */
+{const C=THREE.ShaderChunk,k='lights_fragment_begin',a=C[k];C[k]=a.replace('RE_Direct( directLight','if ( directLight.visible ) RE_Direct( directLight').replace(/directLight\.color \*= \( directLight\.visible && receiveShadow \) \? (getShadow\( directionalShadowMap[^;]*?) : 1\.0;/,'if ( directLight.visible && receiveShadow && dot( geometryNormal, directLight.direction ) > 0. ) directLight.color *= $1;');if(C[k].length<a.length+60)console.warn('silnik: światła w three.js się zmieniły')}
+/* Najpierw to, co blisko: rzeczy za nim karta odrzuca, zanim zacznie je cieniować. W jednym pasie odległości razem idą te same materiały */
+{const pas=z=>z<14?0:z<38?1:z<95?2:3;rend.setOpaqueSort((a,b)=>a.groupOrder-b.groupOrder||a.renderOrder-b.renderOrder||pas(a.z)-pas(b.z)||a.material.id-b.material.id||a.z-b.z||a.id-b.id)}
 rend.shadowMap.enabled=true;rend.shadowMap.type=THREE.PCFSoftShadowMap;rend.toneMapping=THREE.NoToneMapping;
 const scena=new THREE.Scene(),kam=new THREE.PerspectiveCamera(62,1,.08,6000),czas={value:0},slonceU={value:V(0,1,0)},slonceK={value:new THREE.Color()},wiatrU={value:spokojnie?0:1},srodekU={value:new THREE.Vector2()};
 
@@ -142,18 +146,19 @@ function materialy(){
   mat.teren=wstrzyk(new THREE.MeshStandardMaterial({...te.ziemia,vertexColors:true,normalScale:new THREE.Vector2(.9,.9)}),s=>{s.uniforms.uRo=ROSA.uRo;s.uniforms.uSl_=ROSA.uSl_;s.vertexShader=s.vertexShader.replace('#include <common>',SWIAT_V+'varying vec3 vNs;').replace('#include <project_vertex>',PO_V+'\nvNs=normal;');
     s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vSw,vNs;uniform float uRo;uniform sampler2D uSl_;').replace('#include <map_fragment>',`vec4 z1=texture2D(map,vMapUv),z2=texture2D(map,vMapUv*.137+.3);vec3 zi=mix(z1.rgb,z2.rgb,.45)*1.25;
       // strome miejsca to wapień: jasna, kremowoszara skała w grubych ławicach, z pionowymi żłobkami i zaciekami po wodzie, rdzawymi plamami i mchem na półkach
-      vec3 an=abs(normalize(vNs));float bz=smoothstep(-.12,.12,an.x-an.z),st=max(smoothstep(.80,.62,an.y),smoothstep(.60,.42,abs(normalize(cross(dFdx(vSw),dFdy(vSw))).y))*step(vSw.y,-.5));vec4 b1=mix(texture2D(map,vSw.xy*vec2(.10,.16)),texture2D(map,vSw.zy*vec2(.10,.16)),bz),b2=mix(texture2D(map,vSw.xy*.021),texture2D(map,vSw.zy*.021),bz);
+      // przy leju skała wychodzi też na płaskim: jasny kolor wierzchołków zaznacza żebra
+      vec3 an=abs(normalize(vNs));float bz=smoothstep(-.12,.12,an.x-an.z),n1=0.,ly=0.,ma=0.,zl=0.,zm=0.,st=max(smoothstep(.80,.62,an.y),smoothstep(.60,.42,abs(normalize(cross(dFdx(vSw),dFdy(vSw))).y))*step(vSw.y,-.5)),wa=smoothstep(82.5,77.,vSw.x)*smoothstep(40.,48.,vSw.x)*smoothstep(86.,78.,vSw.z)*smoothstep(42.,47.,vSw.z);st=mix(st,max(smoothstep(.86,.72,an.y),smoothstep(.90,.97,vColor.b)*.92),wa);
+      // na łące skały nie ma, więc się jej nie liczy (sąsiednie punkty liczą się razem, bo tekstura ich potrzebuje)
+      vec3 ro=zi;if(st+fwidth(st)>0.){vec4 b1=mix(texture2D(map,vSw.xy*vec2(.10,.16)),texture2D(map,vSw.zy*vec2(.10,.16)),bz),b2=mix(texture2D(map,vSw.xy*.021),texture2D(map,vSw.zy*.021),bz);
       
       #define SZ_(q) clamp((dot(texture2D(map,q).rgb,vec3(.33))-.172)*9.+.5,0.,1.)
-      float wb=mix(vSw.x-vSw.z*.35,vSw.z-vSw.x*.35,bz),n1=clamp((dot(b1.rgb,vec3(.33))-.172)*9.+.5,0.,1.),n2=clamp((dot(b2.rgb,vec3(.33))-.172)*9.+.5,0.,1.),pl_=SZ_(vec2(wb*.013+.37,vSw.y*.026)),zf=wb*.085+n2*.05,zl=SZ_(vec2(zf,vSw.y*.0085)),zm=SZ_(vec2(zf+.024,vSw.y*.0085)),zg=SZ_(vec2(wb*.026+.7,vSw.y*.004+.2));
+      float wb=mix(vSw.x-vSw.z*.35,vSw.z-vSw.x*.35,bz);n1=clamp((dot(b1.rgb,vec3(.33))-.172)*9.+.5,0.,1.);float n2=clamp((dot(b2.rgb,vec3(.33))-.172)*9.+.5,0.,1.),pl_=SZ_(vec2(wb*.013+.37,vSw.y*.026)),zf=wb*.085+n2*.05;zl=SZ_(vec2(zf,vSw.y*.0085));zm=SZ_(vec2(zf+.024,vSw.y*.0085));float zg=SZ_(vec2(wb*.026+.7,vSw.y*.004+.2));
       // ławice są grube i nierówne: faluje je szum, a szczeliny między nimi miejscami znikają
-      float ly=vSw.y*.93+n2*2.6+sin(wb*.047+pl_*2.)*1.7,ma=smoothstep(.34,.60,pl_*.75+n1*.25),sz=smoothstep(.76,1.,sin(ly))*ma,sz2=smoothstep(.84,1.,sin(ly*2.3+n1*1.6+2.))*(1.-ma)*.5,za=smoothstep(.52,.80,zl*.55+zg*.45+(n1-.5)*.22);
+      ly=vSw.y*.93+n2*2.6+sin(wb*.047+pl_*2.)*1.7;ma=smoothstep(.34,.60,pl_*.75+n1*.25);float sz=smoothstep(.76,1.,sin(ly))*ma,sz2=smoothstep(.84,1.,sin(ly*2.3+n1*1.6+2.))*(1.-ma)*.5,za=smoothstep(.52,.80,zl*.55+zg*.45+(n1-.5)*.22);
       vec3 wk=mix(vec3(1.14,1.04,.87),vec3(.88,.82,.71),smoothstep(.25,.75,n2*.6+zl*.4));wk=mix(wk,vec3(1.16,.80,.50),smoothstep(.50,.78,pl_*.7+zg*.3)*.68);wk=mix(wk,vec3(.44,.43,.41),za*.78);wk*=1.-.52*max(sz,sz2);wk=mix(wk,vec3(.42,.52,.20),smoothstep(.55,.76,an.y+(n1-.5)*.16)*.75);
-      vec3 ro=wk*(.32+n1*.32);
-      // przy leju skała wychodzi też na płaskim: jasny kolor wierzchołków zaznacza żebra
-      float wa=smoothstep(82.5,77.,vSw.x)*smoothstep(40.,48.,vSw.x)*smoothstep(86.,78.,vSw.z)*smoothstep(42.,47.,vSw.z);st=mix(st,max(smoothstep(.86,.72,an.y),smoothstep(.90,.97,vColor.b)*.92),wa);
+      ro=wk*(.32+n1*.32);
       // kolor ziemi z wierzchołków (piasek, trawa) nie barwi ścian
-      ro/=mix(vec3(1.),clamp(vColor.rgb,vec3(.35),vec3(2.)),.80*(1.-wa));
+      ro/=mix(vec3(1.),clamp(vColor.rgb,vec3(.35),vec3(2.)),.80*(1.-wa));}
       diffuseColor.rgb*=mix(zi,ro,st);`).replace('#include <color_fragment>',`#include <color_fragment>
       if(uRo>.01){/* łąka w rosie jest srebrna, a tam, gdzie ktoś przeszedł, znowu zielona */float zie=smoothstep(.0,.05,diffuseColor.g-max(diffuseColor.r*.92,diffuseColor.b))*smoothstep(.80,.92,an.y),dal=length(vSw-cameraPosition),sl_=texture2D(uSl_,vSw.xz/64.).r*smoothstep(31.,24.,dal);diffuseColor.rgb=mix(diffuseColor.rgb,mix(diffuseColor.rgb*.7,vec3(.50,.60,.57),.72),uRo*zie*(1.-sl_)*(.34+.22*smoothstep(4.,40.,dal)));}`).replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
       // żłobki i ławice łapią światło: normalna odchyla się w bok przy żłobkach, a w górę i w dół na brzuchach ławic
@@ -234,7 +239,7 @@ function zlej(cel=scena){if(cel===scena)kafelki();
   for(const kk in kosze){const l=kosze[kk],k=kk.split('|')[0],mt=mat[k],zInd=l.some(q=>q.ix),g=new THREE.BufferGeometry();let n=0,t=0;for(const q of l){n+=q.n;t+=q.ix?q.ix.length:q.n}
     const mapa=!mt||mt.map||mt.normalMap||mt.alphaMap||mt.bumpMap||mt.roughnessMap||mt.emissiveMap||mt.onBeforeCompile!==THREE.Material.prototype.onBeforeCompile,p=new Float32Array(n*3),nb=new Int16Array(n*6),u=mapa?new Float32Array(n*2):null;let ix=zInd?new(n>65535?Uint32Array:Uint16Array)(t):null,o=0,j=0;
     for(const q of l){p.set(q.p,o*3);nb.set(q.nb,o*6);if(u&&q.u)u.set(q.u,o*2);if(ix){if(q.ix)for(let i=0;i<q.ix.length;i++)ix[j++]=q.ix[i]+o;else for(let i=0;i<q.n;i++)ix[j++]=i+o}o+=q.n}
-    /* gęste siatki mają na końcu indeksu uproszczoną postać na daleko; przełącza ją widac.js */const D=cel===scena&&t>18000&&PROSTE.has(k)?uprosc(p,nb,ix,n):null;if(D){ix=D.ix;g.userData.dal=D;D.ix=null;g.setDrawRange(0,D.bliz)}
+    /* gęste siatki mają na końcu indeksu lżejsze postacie na daleko i do cieni; przełącza je widac.js */const D=t>5400&&PROSTE.has(k)?uprosc(p,nb,ix,n):null;if(D){ix=D.ix;g.userData.st=D.st;g.setDrawRange(...D.st[0])}
     const N=new THREE.InterleavedBuffer(nb,6);
     g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('normal',new THREE.InterleavedBufferAttribute(N,3,0,true));g.setAttribute('color',new THREE.InterleavedBufferAttribute(N,3,3,true));if(u)g.setAttribute('uv',new THREE.BufferAttribute(u,2));if(ix)g.setIndex(new THREE.BufferAttribute(ix,1));
     if(cel===scena){g.computeBoundingSphere();g.computeBoundingBox();for(const a of [g.attributes.position,N,g.attributes.uv,g.index])a?.onUpload(zapomnij)}
@@ -405,7 +410,7 @@ const niebo=new THREE.Mesh(new THREE.SphereGeometry(4500,32,24),new THREE.Shader
   void main(){vec3 d=normalize(vD);float y=max(d.y,0.),mu=max(dot(d,uSl),0.);vec3 c=mix(uZen,uHor,pow(1.-y,4.2));c+=uBl*(pow(mu,5.)*.22*pow(1.-y,2.)+pow(mu,48.)*.45);
     vec2 p=d.xz/(d.y+.16)*.95+uC*.0025;float a=fb(p*1.15),b=smoothstep(.47,.80,a+.13*fb(p*4.)),cie=smoothstep(.0,.35,fb((p+uSl.xz*.13)*1.15)-.42);float bz=smoothstep(.015,.20,d.y);
     c=mix(c,mix(uCh,uHor*.62+uZen*.25,cie*.75)+uBl*pow(mu,7.)*.55*(1.-cie*.6),b*bz*.86);
-    c+=uTar*uBl*(smoothstep(.99955,.9998,mu)*mix(26.,3.,uNoc))*(1.-b*bz*.8);if(d.y<0.)c=mix(c,uHor*.55,smoothstep(0.,-.12,d.y));gl_FragColor=vec4(c,0.);}`}));niebo.frustumCulled=false;
+    c+=uTar*uBl*(smoothstep(.99955,.9998,mu)*mix(26.,3.,uNoc))*(1.-b*bz*.8);if(d.y<0.)c=mix(c,uHor*.55,smoothstep(0.,-.12,d.y));gl_FragColor=vec4(c,0.);}`}));niebo.frustumCulled=false;niebo.renderOrder=90;/* na końcu: liczy się tylko tam, gdzie je widać */
 const kS=(a,b,c)=>new THREE.Color(a,b,c);
 const PORY={
   dzien:{el:50,az:-140,sl:kS(1,.95,.86),mo:4.0,zen:kS(.10,.27,.66),hor:kS(.58,.74,.92),bl:kS(1,.93,.8),ch:kS(1.15,1.15,1.15),mg:.00028,eks:.80,noc:0,env:.85,poz:0,ray:.12},
