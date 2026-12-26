@@ -737,3 +737,9 @@ N736|maria|Cuando se van todas a la vez, miro quién viene.|palomas.js
 N737|luis|Siempre vuelven al mismo sitio. No necesitan leer el nombre de la calle.|palomas.js
 N738|ines|Una paloma bien enseñada lleva una carta. Estas solo saben dejar manchas.|palomas.js
 N739|luz|De noche duermen en la torre, todas en fila. Mira hacia arriba antes de acostarte.|palomas.js
+N740|luis|Tres acordes y una plaza. Con eso se puede dar clase de casi todo.|musica.js
+N741|duende|El tambor va delante. Yo solo corro detrás.|musica.js
+N742|ladron|¡Baila tú también! Nadie mira los pies. Bueno, yo sí.|musica.js
+N743|kram|Me duelen los pies desde la segunda canción. Que toquen otra.|musica.js
+N744|luz|Yo llevo el ritmo. Si paro, se caen todos.|musica.js
+N745|paco|Llevo toda la noche amasando y aquí sigo, dando palmas.|musica.js

@@ -1,10 +1,11 @@
 /* Kto z kim gra na rynku w układanie słów (letras.js): dzień, godzina, stół. Zdania o wygrywaniu mówią sami grający. */
 import {spotkania} from './charla.js';
+import {zajetyGraniem} from './musica-dane.js';
 export const los=(...a)=>{let h=2166136261;for(const c of a.join('|'))h=Math.imul(h^c.charCodeAt(0),16777619);h^=h>>>15;h=Math.imul(h,2246822519);return((h^h>>>13)>>>0)/4294967296};
 export const DLUGO=2;
-/* a siada od strony, z której plansza stoi prosto. Wieczorem Inés i Luis, po południu Luis z Luz albo María z Paco; nie codziennie */
-const PARY=[{a:'ines',b:'luis',st:0,h0:19.15,p:dz=>dz%2===0,ile:.75},{a:'luz',b:'luis',st:0,h0:16.95,p:dz=>dz%2===1&&dz%3!==2,ile:.6},{a:'maria',b:'paco',st:1,h0:16.9,p:dz=>dz%2===1&&dz%3===0,ile:.7}];
-const wolni=(dz,q)=>!spotkania(dz).some(e=>!e.wDomu&&(e.kto.includes(q.a)||e.kto.includes(q.b))&&e.h0<q.h0+DLUGO-.1&&e.h1>q.h0-.1);
+/* a siada od strony, z której plansza stoi prosto. Wieczorem Inés i Luis, po południu Luis z Luz albo (po obiedzie) María z Paco; nie codziennie. W dni wspólnego grania (musica-dane.js) kończą przed muzyką */
+const PARY=[{a:'ines',b:'luis',st:0,h0:19.15,p:dz=>dz%2===0,ile:.9},{a:'luz',b:'luis',st:0,h0:16.95,p:dz=>dz%6===1,ile:.9},{a:'maria',b:'paco',st:1,h0:15.2,p:dz=>dz%2===1&&dz%3!==1,ile:.85}];
+const wolni=(dz,q)=>![q.a,q.b].some(i=>zajetyGraniem(i,dz,q.h0-.1,q.h0+DLUGO))&&!spotkania(dz).some(e=>!e.wDomu&&(e.kto.includes(q.a)||e.kto.includes(q.b))&&e.h0<q.h0+DLUGO-.1&&e.h1>q.h0-.1);
 const pamiec=new Map();
 export function partidas(dz){if(pamiec.has(dz))return pamiec.get(dz);const l=PARY.filter(q=>q.p(dz)&&los('letras',dz,q.a)<q.ile&&wolni(dz,q)).map(q=>({...q,h1:q.h0+DLUGO}));if(pamiec.size>6)pamiec.clear();pamiec.set(dz,l);return l}
 /* „¿Quién va ganando?”: wygrywa, przegrywa, remis */
