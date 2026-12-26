@@ -48,7 +48,7 @@ function meble(D,id){const g=GDZIE[id],[x0,z0,ry]=g.o(D),yb=g.y,{na}=NARZ,S=(...
 const KTO={};for(const k in KUCHARZE)KTO[KUCHARZE[k].dom]=k;for(const id in GDZIE)DODATKI[id]=D=>meble(D,id);
 /* którą godzinę liczy się jako dalszy ciąg wieczoru */
 const wiecz=h=>h<5?h+24:h,kuchnie={};let FR=null;
-const RANO={maria:[5.5,7.4],benito:[6.4,8.3]};
+const RANO={maria:[5.05,6.1],benito:[6.4,8.3]};
 /* druga część kolacji u młynarzy: Carmen stoi z garnkiem przy stole i nalewa */
 function podaje(h,C){const K=kuchnie.benito,hh=wiecz(h);if(C?.proba||!K){const a=KUCHARZE.carmen.od+TC/GODZ;return hh>=a&&hh<a+SR/GODZ+.05}return K.p>=TC&&K.s<SR&&hh<22.4}
 function trwa(id,h,C){const K=kuchnie[id],a=KUCHARZE[KTO[id]].od,hh=wiecz(h),r=RANO[id];if(r&&h>=r[0]&&h<r[1])return true;if(hh<a)return false;const T=(KTO[id]==='carmen'?TC:TS)/GODZ;if(C?.proba||!K?hh<a+T:K.p<naT(K)&&hh<a+T+.7)return true;return KTO[id]!=='carmen'&&!!FR?.trwa(id,KTO[id],h,C,2)}

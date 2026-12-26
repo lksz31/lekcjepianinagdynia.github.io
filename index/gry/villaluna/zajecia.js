@@ -200,7 +200,7 @@ const V_={ide:['caminar','iść, spacerować'],gada:['charlar','gawędzić'],cze
 export function czasowniki({kam,npc,osoby,LUDZIE,imie,h,jask,pole=[]}){
   const l=[],k=kam.position,blisko=(x,z,d)=>Math.hypot(x-k.x,z-k.z)<d;if(jask)return l;
   for(const id in npc){const q=npc[id];if(!q.jest||!blisko(q.x,q.z,17))continue;const s=sin(q.k+(q.obrW||0)),c=cos(q.k+(q.obrW||0)),w_=(a,b,f)=>[q.x+a*c+f*s,q.y+b,q.z-a*s+f*c],L=LUDZIE[id],n=L?.i;
-    if(!L){l.push(id.startsWith('krowa')?PC(V_.pasie,['La vaca está pastando en el prado.','Krowa pasie się na łące.'],...w_(0,q.h*.60,-.15),.2):PC(V_.odp,['La oveja está descansando en la hierba.','Owca odpoczywa na trawie.'],...w_(0,q.h*.42,-.1),.2));continue}
+    if(!L){l.push(q.krowa?PC(...(q.czyn||[V_.pasie,['La vaca está pastando en el prado.','Krowa pasie się na łące.']]),...w_(0,q.h*(.60-.33*(q.low||0)),-.15),.2):PC(V_.odp,['La oveja está descansando en la hierba.','Owca odpoczywa na trawie.'],...w_(0,q.h*.42,-.1),.2));continue}
     if(q.zaj&&q.zajS>.5){l.push(PC(q.zaj.v,q.zaj.zd,...w_(...q.zaj.k),.16,{alt:[[0,q.h*.45,.27],[0,q.h*.45,-.24],[.26,q.h*.45,0],[-.26,q.h*.45,0],[0,q.h*.80,.1]].map(a=>V(...w_(...a)))}));continue}
     if(q.iz?.s==='okna'&&q.iz.e){const z=q.iz.cel;l.push(PC(z?V_.zam:V_.otw,z?[`${n} está cerrando las contraventanas.`,`${n} zamyka okiennice.`]:[`${n} está abriendo las contraventanas.`,`${n} otwiera okiennice.`],...w_(0,q.h*.72,.34),.16,{alt:[[0,q.h*.45,-.24],[.26,q.h*.45,0],[-.26,q.h*.45,0]].map(a=>V(...w_(...a)))}));continue}
     if(q.iz?.s==='spi'){if((q.lt||0)>=1)l.push(PC(V_.spi,[`${n} está durmiendo.`,`${n} śpi.`],q.x,q.y+.75,q.z,.3));continue}

@@ -8,9 +8,9 @@ import {MOWI,PUSTO} from './handel-dane.js';
 import {cenaPerly,nazwaPerly,dobra} from './perlas.js';
 import {stworzKoszyk} from './cesta.js';
 const {THREE,daj,grupa,walec,klocek,macierz,w,scena}=X,{max,min,round,floor,sin,cos}=Math;
-const START={kram:90,paco:45,pedro:60,ines:30,mar:50};
+const START={kram:90,paco:45,pedro:60,ines:30,mar:50,maria:25};
 /* Lola bierze wszystko, a piekarz, stolarz i rybaczka to, czego potrzebują do pracy: i płacą za to trochę lepiej */
-const BIERZE={paco:['harina','trigo','huevo','miel'],pedro:['madera','hierro','cobre'],mar:['ostra','almeja','mejillon','cangrejo','sardina','dorada','trucha','pulpo']},LEPIEJ=1.15;
+const BIERZE={maria:[],paco:['harina','trigo','huevo','miel'],pedro:['madera','hierro','cobre'],mar:['ostra','almeja','mejillon','cangrejo','sardina','dorada','trucha','pulpo']},LEPIEJ=1.15;
 const DROZEJ=[1.4,1.2,1,.9,.8],SKUP=[.65,.82,1,1.1,1.2];
 /* s: sympatia −2…2; kupujemy: ile zapłacimy, sprzedajemy: ile dostaniemy */
 export const cenaDla=(c,s)=>s<0?max(c-s,round(c*DROZEJ[s+2])):s>0?max(1,min(c-(c>1?1:0),round(c*DROZEJ[s+2]))):c;
