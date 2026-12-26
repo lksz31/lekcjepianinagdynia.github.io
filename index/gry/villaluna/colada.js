@@ -1,7 +1,7 @@
 /* Pranie na sznurach. W dniu prania rano kosz z mokrymi rzeczami stoi przy drzwiach; Carmen albo María niesie go pod sznur i wiesza wszystko po kolei.
    Po południu zdejmuje, składa na pół i jeszcze raz na pół, układa w koszu i zanosi do domu. Co jest czyimś ubraniem, trafia na niego:
    fartuch wkłada się od razu przy sznurze, koszulkę i sukienkę dzieci mają na sobie od następnego ranka do kolejnego prania.
-   Klamerki zostają na sznurze. Stoi tu: słupy i sznur przy młynie (era.js: pranie), za dachem pralni (zapasy.js: pralnia), kosz pod sznurem albo obok drzwi. */
+   Klamerki zostają na sznurze. Stoi tu: słupy i sznur przy młynie (era.js: pranie), za dachem pralni (zapasy.js: pralnia), w ogrodzie cioci (obejscia.js: rosa_), kosz pod sznurem albo obok drzwi. */
 import {graj} from './nagrania.js';
 import * as X from './silnik.js';
 import * as W from './swiat.js';
@@ -11,7 +11,7 @@ import {SZNURY,RZECZY,PRANIE} from './colada-dane.js';
 const {THREE,V,daj,grupa,klocek,walec,kl,mix,scena}=X,{sin,cos,PI,abs,max,min,hypot,atan2,sqrt}=Math;
 const gl=u=>{u=kl(u,0,1);return u*u*(3-2*u)},kat=(a,b)=>atan2(sin(a-b),cos(a-b)),_v=V(),_w=V();
 /* sznur wieszają teraz naprawdę, więc znika losowe zajęcie z jedną szmatką */
-ZAJECIA.carmen=ZAJECIA.carmen.filter(z=>z.m!=='ml_sznur');
+ZAJECIA.carmen=ZAJECIA.carmen.filter(z=>z.m!=='ml_sznur');ZAJECIA.rosa=ZAJECIA.rosa.filter(z=>z.m!=='rosa2');
 
 /* ---------- krój: u −1…1 w poprzek, v 0…1 z góry na dół ---------- */
 const KROJ={plachta:()=>1,koszula:v=>v<.26?1:v<.34?.66:.62,fartuch:v=>v<.30?.56:1,rura:v=>v<.2?.80:.90+.10*v,sukienka:v=>.62+.38*v,skarpety:()=>1};

@@ -3,6 +3,7 @@
 import * as X from './silnik.js';
 import * as W from './swiat.js';
 import {HISTORIE} from './historie-dane.js';
+import {SZNURY} from './colada-dane.js';
 import {tom} from './ksiazki.js';
 import {osJaskini} from './kras.js';
 import {swiec} from './swiatlo-latarni.js';
@@ -57,8 +58,8 @@ export function stworzHistorie({P,S,ja,nr,npc,zrob,gzik,el,esT,zapisz,DZ,Lektor,
     {gr(M.strach,()=>{bryla(.62,.005,.42,.52,.05,.52,0x3a2618,'kolor',.12);for(let i=0;i<26;i++)daj('kolor',kula(.03+r()*.035,1,.6,1),.62+(r()-.5)*.48,.035,.42+(r()-.5)*.48,r()*6,0,0,[0x33210f,0x452d1a,0x2c1c10][i%3]);daj('metal',toczony([[0,0],[.10,0],[.105,.02],[.10,.21],[.085,.22],[.085,.21],[0,.02]],18),1.10,.02,.30,0,0,0,0x5f8f7a);daj('metal',walec(.011,.016,.24,8),1.24,.17,.30,0,0,-.9,0x5f8f7a);daj('metal',walec(.032,.014,.03,10),1.335,.245,.30,0,0,-.9,0x5f8f7a);daj('metal',new THREE.TorusGeometry(.085,.009,6,16,PI),1.05,.20,.30,0,0,.5,0x5f8f7a);daj('gladki',toczony([[0,0],[.05,0],[.05,.13],[.046,.13],[.046,.01],[0,.01]],14),-.30,.02,-.30,0,0,0,0x2f6a9a)});const p=(x,z)=>pkt(M.strach,x,.12,z);cel('la regadera','konewka',p(1.1,.30),.16);kryj(5,razem(M.strach,macierz(-.02,.125,-.13,0,PI/2-.22,0)),{p:pkt(M.strach,0,.25,-.15)})}
     // 7. rower z poczty: książka między listami
     kryj(7,razem(M.ines,macierz(3.35,0,3.75,-.45,0,-.10),macierz(-.02,.73,.52,.25,PI/2-.2,.1)),{m:.85,p:pkt(razem(M.ines,macierz(3.35,0,3.75,-.45,0,-.10)),0,.78,.50),br:[.35,.3,.5]});
-    // 8. zimowy płaszcz na sznurze między letnim praniem
-    {const y=(x,z)=>{const p=pkt(M.ogrod,x,0,z);return W.ziemia(p.x,p.z)},L=macierz(5.2,0,8.4,.15),g0=x=>{const p=pkt(razem(M.ogrod,L),x,0,0);return W.ziemia(p.x,p.z)},a=g0(-1.7),b=g0(1.7),t=(.16+1.7)/3.4,yy=a+(b-a)*t+1.52-sin(t*PI)*.07,m=razem(M.ogrod,L,macierz(.16,yy,-.18,PI)),k=0x4a3f52;
+    // 8. zimowy płaszcz na końcu sznura cioci: wisi tam także wtedy, gdy nie ma prania (colada.js)
+    {const s=SZNURY.rosa,t=.905,yy=s.a.y+(s.b.y-s.a.y)*t-sin(t*PI)*s.zw,m=razem(M.ogrod,macierz(5.2,0,8.4,.15),macierz(-1.7+4.15*t,yy,0,PI)),k=0x4a3f52;
       const cialo=(o,z0)=>{const s=o,q=new THREE.CylinderGeometry(.155,.27,.88,16,6);q.scale(1.18,1,.42);daj('kolor',q,0,-.47,z0,0,0,0,k)};K.plaszcz=gr(m,()=>{cialo(1,0);bryla(0,-.47,.118,.012,.80,.012,0x342b3c);for(let i=0;i<4;i++)daj('kolor',walec(.017,.017,.01,10).rotateX(PI/2),.045,-.22-i*.17,.128,0,0,0,0xd8b45a);daj('kolor',new THREE.TorusGeometry(.105,.042,8,16,PI*1.25).rotateX(PI/2),0,-.055,.01,.6,0,0,0x5c4f66);for(const q of [-1,1]){bryla(q*.15,-.60,.112,.13,.035,.02,0x342b3c,'kolor',0,0,q*.12);bryla(q*.13,.0,0,.016,.07,.022,0xd8b47c,'drewno')}});
       const rek=()=>grupa(()=>{daj('kolor',walec(.052,.066,.58,12),0,-.29,0,0,0,0,k);daj('kolor',walec(.069,.069,.06,12),0,-.56,0,0,0,0,0x5c4f66)});K.rek1=rek();K.rek2=rek();K.rek1.position.set(-.20,-.10,0);K.rek2.position.set(.20,-.10,0);K.plaszcz.add(K.rek1,K.rek2);K.kiesz=grupa(()=>daj('kolor',kula(.062,1,1.15,.7),0,0,0,0,0,0,k));K.kiesz.position.set(.15,-.665,.095);K.plaszcz.add(K.kiesz);
       const p=pkt(m,.15,-.6,.12);cel('el abrigo','płaszcz',pkt(m,0,-.4,.05),.36,12);cel('el bolsillo','kieszeń',p,.08,6);cel('la manga','rękaw',pkt(m,-.2,-.4,0),.1,6);kryj(8,razem(m,macierz(.15,-.60,.10,0,PI/2,0)),{m:.62,p,zas:3.0,br:[.35,.35,.5]})}
