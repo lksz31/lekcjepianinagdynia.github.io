@@ -1,8 +1,9 @@
 /* Jeże: w dzień śpią w gniazdach z suchych liści, po zmroku wychodzą i do świtu obchodzą swoje ścieżki – węszą, grzebią nosem w ziemi, chrupią chrząszcze.
    Drogę liczy się z godziny, więc wszyscy widzą to samo. Kto podbiegnie, zobaczy tylko kolczastą kulkę; kto stoi spokojnie, doczeka się, aż jeż się rozwinie i pójdzie dalej. */
 import {graj} from './nagrania.js';
-import {THREE,V,kl,mix,gl,rng,w,macierz,daj,grupa,walec,scena,przeszkody,WYDEPTANE,dotyk} from './silnik.js';
+import {THREE,V,kl,mix,gl,rng,daj,grupa,scena,slonceU,slonceK,przeszkody,WYDEPTANE,dotyk} from './silnik.js';
 import {GODZ} from './czas.js';
+import {postac3d} from './postacie3d.js';
 import {ziemia,grunt,CIOCIA} from './swiat.js';import {trasa} from './chodzenie.js';
 const {sin,cos,PI,atan2,hypot,min,max,abs,floor,sqrt}=Math;
 const OD=22,DO=5.6,NOC=(DO+24-OD)*GODZ;
@@ -16,24 +17,24 @@ const RODY=[
 for(const r of RODY)WYDEPTANE.push([...r.gn,1.0]);
 const h3=(a,b,c)=>{const s=sin(a*127.1+b*311.7+c*74.7)*43758.5453;return s-floor(s)};
 
-/* ---------- wygląd ---------- */
-const FUTRO=0xd0b48e,MASKA=0x7e6248,KOLEC=0x6e5840,CZUBEK=0xfff2d6;
+/* ---------- wygląd: tułów i głowa rzeźbione tak samo jak postacie (postacie3d.js), z futerkiem; na grzbiecie igły jasne z ciemnym paskiem ---------- */
 const J=(a,b,c,x,y,z,k,rx=0)=>daj('gladki',new THREE.SphereGeometry(1,14,10).scale(a,b,c),x,y,z,0,rx,0,k);
-const _q=new THREE.Quaternion(),_g=V(0,1,0);
-/* jeden kolec: ciemny u nasady, jasny na czubku */
-function kolec(x,y,z,d,dl){const g=(h,r1,r2,o)=>new THREE.CylinderGeometry(r1,r2,h,4,1,true).translate(0,o,0).applyQuaternion(_q.setFromUnitVectors(_g,d)),a=dl*.46;daj('gladki',g(a,.0028,.0036,a/2),x,y,z,0,0,0,KOLEC);daj('gladki',g(dl-a,.0005,.0028,a+(dl-a)/2),x,y,z,0,0,0,CZUBEK)}
-function kolce(ile,c,R,gdzie,kier,r,roz=.30){for(let i=0;i<ile;i++){const y=1-2*(i+.5)/ile,a=i*2.39996,q=sqrt(1-y*y),n=V(cos(a)*q,y,sin(a)*q);if(!gdzie(n))continue;const d=kier(n.clone()).add(V(r()-.5,r()-.5,r()-.5).multiplyScalar(roz)).normalize();kolec(c[0]+n.x*R[0]*.94,c[1]+n.y*R[1]*.94,c[2]+n.z*R[2]*.94,d,.030+r()*.010)}}
+const SKT=.262,SKG=.128;/* wielkość tułowia i głowy w metrach na jednostkę rzeźby */
+const PASY=[[0,1.0,0x4c3826],[.30,1.05,0x8a6a46],[.44,1.0,0xdcc08a],[.68,.74,0xe6cd98],[.78,.60,0x6b4c30],[.90,.34,0x7a5838],[1,.03,0xf6e8c6]].map(([t,r,k])=>[t,r,new THREE.Color(k)]);
+/* igły: jedna siatka; c, R – elipsoida, z której wyrastają, gdzie(n) – czy tu rosną, kier(n) – dokąd się kładą */
+function igly(ile,c,R,gdzie,kier,r,dl,gr,roz=.26){const P=[],N=[],K=[],X=[],u=V(),v=V(),q=new THREE.Color();for(let i=0;i<ile;i++){const y=1-2*(i+.5)/ile,a=i*2.39996,s=sqrt(1-y*y),n=V(cos(a)*s,y,sin(a)*s);if(!gdzie(n))continue;
+    const d=kier(n.clone()).add(V(r()-.5,r()-.5,r()-.5).multiplyScalar(roz)).normalize(),D=dl*(.82+r()*.36),j=.86+r()*.26,o=V(c[0]+n.x*R[0]*.95,c[1]+n.y*R[1]*.95,c[2]+n.z*R[2]*.95);u.set(d.y,d.z,d.x).cross(d).normalize();v.crossVectors(d,u);const b=P.length/3;
+    for(const [t,g,k] of PASY)for(let e=0;e<3;e++){const A=e/3*2*PI+i,x=cos(A),w_=sin(A),l=d.clone().multiplyScalar(t*D).addScaledVector(u,x*gr*g).addScaledVector(v,w_*gr*g).add(o);/* koniec igły lekko opada */l.y-=t*t*D*.07;P.push(l.x,l.y,l.z);const m=u.clone().multiplyScalar(x).addScaledVector(v,w_).addScaledVector(n,.8).normalize();N.push(m.x,m.y,m.z);q.copy(k).multiplyScalar(j*(.50+.50*min(1,t*2.2)));K.push(q.r,q.g,q.b)}
+    for(let t=0;t<PASY.length-1;t++)for(let e=0;e<3;e++){const f=(e+1)%3,A=b+t*3+e,B=b+t*3+f;X.push(A,B,A+3,B,B+3,A+3)}}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));g.setAttribute('color',new THREE.Float32BufferAttribute(K,3));g.setIndex(X);return g}
 let WZ=null;
-function wzor(){const r=rng(77),N=dotyk?360:620;
-  const tul=grupa(()=>{J(.070,.062,.112,0,.072,-.022,KOLEC);J(.058,.045,.105,0,.050,-.012,FUTRO);
-    kolce(N,[0,.072,-.022],[.074,.068,.118],n=>n.y>-.12-.2*abs(n.x)&&!(n.z>.80&&n.y<.62),n=>n.multiplyScalar(.72).add(V(0,.06,-.62)),r)});
-  const glowa=grupa(()=>{J(.050,.046,.045,0,.0,-.020,FUTRO);J(.041,.038,.046,0,0,.020,FUTRO);J(.026,.023,.042,0,-.008,.055,MASKA,.10);J(.014,.013,.026,0,-.010,.088,MASKA,-.12);J(.0085,.0075,.0075,0,-.004,.113,0x120d0b);
-    for(const e of [-1,1]){J(.0068,.0068,.0068,e*.026,.012,.052,0x0b0807);J(.0020,.0020,.0020,e*.0295,.0155,.0565,0xffffff);J(.0125,.0135,.006,e*.034,.028,.016,0x7a5e46);J(.0080,.0090,.004,e*.0345,.027,.0205,0xc49a80)}});
-  const noga=grupa(()=>{daj('gladki',walec(.011,.009,.040,8),0,-.018,0,0,0,0,MASKA);J(.0125,.0065,.020,0,-.037,.008,MASKA);for(let i=-1;i<2;i++)J(.0022,.0022,.006,i*.006,-.040,.027,0x2a1c14)});
-  const kula=grupa(()=>{J(.088,.082,.092,0,0,0,KOLEC);kolce(N*1.35|0,[0,0,0],[.090,.084,.094],()=>true,n=>n,r,1.05)});
-  return{tul,glowa,noga,kula}}
-function jez(s){WZ??=wzor();const g=new THREE.Group(),o={g,s,tul:WZ.tul.clone(),glowa:WZ.glowa.clone(),kula:WZ.kula.clone(),nogi:[]};g.add(o.tul,o.glowa,o.kula);for(const [x,z] of [[.042,.050],[-.042,.050],[.046,-.085],[-.046,-.085]]){const n=WZ.noga.clone();n.position.set(x,.043,z);g.add(n);o.nogi.push(n)}
-  g.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true}});g.scale.setScalar(s);g.visible=false;scena.add(g);return o}
+function wzor(){const r=rng(77),N=dotyk?850:1500,m=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.62,side:THREE.DoubleSide});
+  return{m,tul:igly(N,[0,.345,-.08],[.268,.228,.410],n=>n.y>-.16-.22*abs(n.x)&&!(n.z>.90&&n.y<.42),n=>n.multiplyScalar(.62).add(V(0,.10,-.66)),r,.175,.0082),
+    glowa:igly(N*.42|0,[0,.51,-.13],[.41,.375,.36],n=>n.y>.42&&n.z<.50+.16*cos(n.x*3),n=>n.multiplyScalar(.70).add(V(0,.30,-.70)),r,.27,.0160),
+    kula:igly(N*1.5|0,[0,0,0],[.088,.081,.092],()=>true,n=>n,r,.044,.0022,.80),sr:grupa(()=>J(.086,.079,.090,0,0,0,0x4c3826))}}
+function jez(s){WZ??=wzor();const g=new THREE.Group(),sw={slonceU,slonceK,real:true},T=postac3d('jezT',SKT,sw),G=postac3d('jezG',SKG,sw),siat=(q,na)=>{const m=new THREE.Mesh(q,WZ.m);na.add(m);return m},tul=new THREE.Group(),glowa=new THREE.Group(),kula=WZ.sr.clone();
+  siat(WZ.tul,T.m);siat(WZ.glowa,G.m);siat(WZ.kula,kula);tul.add(T.m);G.m.position.y=-.5*SKG;glowa.add(G.m);g.add(tul,glowa,kula);
+  g.traverse(m=>{if(m.isMesh){m.castShadow=m!==T.futro&&m!==G.futro;m.receiveShadow=true}});g.scale.setScalar(s);g.visible=false;scena.add(g);return{g,s,tul,glowa,kula,T,G}}
 const LISCIE=[0x8a5a2e,0xa8743a,0x6e4a2a,0xb98a4a,0x94632f,0x7c5a3a];
 function gniazdo([x,z],nr,ku){const r=rng(300+nr),y=ziemia(x,z),k=atan2(ku[0]-x,ku[1]-z),g=grupa(()=>{J(.37,.150,.33,0,.015,-.04,0x5a3e26);J(.13,.085,.10,0,.055,.27,0x140d09);
     for(let i=0;i<(dotyk?300:460);i++){const a=r()*6.283,d=sqrt(r())*(i%2?.86:1.28),X=sin(a)*d*.42,Z=cos(a)*d*.38-.03,h=.200*sqrt(max(0,1-d*d))+.006;if(Z>.22&&abs(X)<.11&&d<1)continue;const q=.036+r()*.024;daj('kolor',new THREE.SphereGeometry(1,7,4).scale(q*.62,.0035,q),X,h+r()*.012,Z,r()*6.28,(r()-.5)*.9+(d<1?Z*1.1:0),(r()-.5)*.9-(d<1?X*1.1:0),LISCIE[r()*LISCIE.length|0])}});
@@ -83,16 +84,18 @@ export function tykJezy(dt,{h,dz,ludzie,mieszkancy=[],czas,widac=true}){
     g.position.set(X,(p0+p1)/2+.002+(idzie?abs(sin(q.krok))*.004*s:0),Z);g.rotation.set(-atan2(p1-p0,.20*s)*(1-e),q.k,idzie?sin(q.krok)*.05:0,'YXZ');
     const cava=q.poza==='cava',huele=q.poza==='huele'||q.poza==='anda',come=q.poza==='come',rasca=q.poza==='rasca';
     q.tul.visible=u<.93;q.tul.scale.set(1+.10*e,(1+.32*e)*(1+sin(cz*2.4)*.012),1-.20*e);q.tul.position.y=-.004*e;q.tul.rotation.x=.12*q.nied;
-    const G_=q.glowa;G_.visible=u<.8;G_.position.set(0,mix(.066,.050,e)-.010*q.nied,mix(.082,.012,e)-.014*q.nied);G_.scale.setScalar(1-.35*e);
+    const G_=q.glowa;G_.visible=u<.8;G_.position.set(0,mix(.079,.050,e)-.012*q.nied,mix(.106,.012,e)-.014*q.nied);G_.scale.setScalar(1-.35*e);
     G_.rotation.x=mix((huele?.10+.09*sin(cz*13)*(sin(cz*1.7)>-.2?1:.2):cava?.42+.16*sin(cz*9):come?.20+.05*sin(cz*17):rasca?-.25:-.12)*(1-q.nied)-.10*q.nied,1.7,e);G_.rotation.y=(cava?.34*sin(cz*2.3):huele?.22*sin(cz*1.1):0)*(1-e);G_.rotation.z=rasca?.35*(1-e):0;
-    const A=idzie?.62:0;q.nogi.forEach((n,j)=>{const f=q.krok+(j===1||j===2?PI:0);n.visible=u<.8;n.scale.y=1-.75*e;n.rotation.x=sin(f)*A+(rasca&&j===2?-1.1+.35*sin(cz*34):cava&&j<2?.35*sin(cz*9+j*PI):0);n.position.y=.043+max(0,cos(f))*A*.012+(rasca&&j===2?.022:0)});
+    /* łapki: tylna prawa, tylna lewa, przednia lewa, przednia prawa; przy zwijaniu chowają się pod brzuch */
+    const A=idzie?.62:0,L_=(j,o)=>sin(q.krok+(j?PI:0))*A*(1-e)+o*e;q.T.ruch.set((rasca?-1.0+.35*sin(cz*34):L_(1,0))*(1-e)-1.1*e,L_(0,-1.1),(cava?.35*sin(cz*9):0)*(1-e)+L_(1,1.1),(cava?.35*sin(cz*9+PI):0)*(1-e)+L_(0,1.1));
+    /* mruga, a głaskany mruży oczy z zadowolenia */q.G.spi(q.gp>czas&&!q.nied||sin(cz*.83)*sin(cz*2.31)>.965);
     q.kula.visible=u>.30;const R=gl(.30,.95,u);q.kula.scale.setScalar((.72+.28*R)*(1+sin(cz*1.9)*.014));q.kula.position.set(0,.083,-.012);q.kula.rotation.x=.5*e;
     g.scale.set(s*max(.4,W),s*max(.4,W),s*max(.4,W));
     if(!q.i&&naj<7&&czas>q.nast&&u<.1){q.nast=czas+2.2+h3(floor(czas),q.nr,5)*4;szmer(come?'chrup':wGn||cava?'szel':'wesz',naj)}}}
 const CZYNY={huele:[['olfatear','węszyć'],['El erizo está olfateando la tierra.','Jeż węszy przy ziemi.']],anda:[['pasear','spacerować'],['El erizo pasea de noche.','Jeż spaceruje nocą.']],cava:[['escarbar','grzebać, rozgrzebywać (ziemię)'],['El erizo está escarbando la tierra.','Jeż rozgrzebuje ziemię.']],come:[['comer','jeść'],['El erizo está comiendo un escarabajo.','Jeż je chrząszcza.']],rasca:[['rascarse','drapać się'],['El erizo se está rascando.','Jeż się drapie.']],escucha:[['escuchar','słuchać'],['El erizo escucha si viene alguien.','Jeż słucha, czy ktoś idzie.']],bola:[['hacerse una bola','zwinąć się w kulkę'],['El erizo se ha hecho una bola.','Jeż zwinął się w kulkę.']]};
 /* nazwy na zdjęciach: jeż, kolce, pyszczek, młode i sterta suchych liści */
 export function celeJezy(p){const l=[];if(!L)return l;for(const q of L){const o=hypot(q.x-p.x,q.z-p.z),s=q.s;if(q.i===0&&hypot(q.gn.p.x-p.x,q.gn.p.z-p.z)<18)l.push({es:'la hojarasca',pl:'suche, opadłe liście',p:q.gn.p,r:.4,dal:18});if(!q.g.visible||o>18)continue;const P=(x,y,z)=>V(q.x+(x*cos(q.k)+z*sin(q.k))*s,q.y+y*s,q.z+(z*cos(q.k)-x*sin(q.k))*s);
-    l.push(q.i?{es:'la cría',pl:'młode (zwierzęcia)',p:P(0,.07,0),r:.08,zyje:1,dal:12}:{es:'el erizo',pl:'jeż',p:P(0,.08,-.02),r:.13,zyje:1,dal:18});if(q.i)continue;l.push({es:'las púas',pl:'kolce',p:P(.03,.13,-.05),r:.05,zyje:1,drobne:1,dal:6});if(q.u<.4)l.push({es:'el hocico',pl:'pyszczek, ryjek',p:P(0,.055,.17),r:.04,zyje:1,drobne:1,dal:6});
+    l.push(q.i?{es:'la cría',pl:'młode (zwierzęcia)',p:P(0,.07,0),r:.08,zyje:1,dal:12}:{es:'el erizo',pl:'jeż',p:P(0,.08,-.02),r:.13,zyje:1,dal:18});if(q.i)continue;l.push({es:'las púas',pl:'kolce',p:P(.03,.13,-.05),r:.05,zyje:1,drobne:1,dal:6});if(q.u<.4)l.push({es:'el hocico',pl:'pyszczek, ryjek',p:P(0,.080,.18),r:.04,zyje:1,drobne:1,dal:6});
     const c=CZYNY[q.poza];if(c&&o<12)l.push({es:c[0][0],pl:c[0][1],zd:c[1],p:P(0,.05,.10),r:.10,zyje:1,czyn:1})}return l}
 const WIE=[['Por la noche busca caracoles y escarabajos.','W nocy szuka ślimaków i chrząszczy.'],['Si te quedas quieto, sigue su camino.','Jeśli stoisz spokojnie, pójdzie dalej.'],['No hay que darle leche: le sienta mal.','Nie wolno dawać mu mleka, bo mu szkodzi.'],['Tiene unas cinco mil púas.','Ma około pięciu tysięcy kolców.']];let wie=0;
 export function ofertyJezy(daje,patrzy,of,poznaj,pogladz,wn){if(L)for(const q of L)if(q.g.visible&&!q.i){if(q.nie||wn&&!q.dm)continue;const s=patrzy(q.x,q.y+.08,q.z,2.8,.30,[.10,.14,.18]);patrzy.p=[q.x,q.y+(dotyk?.80:.50),q.z];daje(s,()=>Object.assign(q.u>.5?of('el erizo','jeż','Espera sin moverte',()=>poznaj('la bola','kulka, piłka',['El erizo se ha hecho una bola.','Jeż zwinął się w kulkę.'],true)):of('el erizo','jeż','Acarícialo con cuidado',()=>pogladz('e'+L.indexOf(q))),{brz:'e'+L.indexOf(q)}))}}
