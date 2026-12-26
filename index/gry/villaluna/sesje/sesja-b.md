@@ -132,6 +132,8 @@ Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie s
 
 - Do nagrania (sesja A): `sesje/nagrania-b.txt` N450–N488, kwestie z cmentarza; N450–N453 mają nową treść.
 ## Od OP
+
+- 26.12: okładki zatwierdzone („Bardzo ładne ilustracje okladek, mozna je doda”), ale tytuł ma być na ilustracji, a ilustracja większa. Nowe: czy wszyscy mieszkańcy chodzą do toalety; czy koty mruczą; poprawić dłonie gracza; dodać tułów gracza, gdy patrzy się w dół.
 - 25.12: „Zrób wtedy ładniejsze niebo dla innych por dnia” – robi B (`malarstwo.js`).
 - 25.12: „Nie am być na mapie książek starego typu, jedynie te z historią którą generowaliśmy wczesniej” – robi B (`ksiazki.js`).
 - 25.12: „Na nagrobkach mają być oczywiście być pod napisy ale dopiero my możemy przywrócić te napisy dowiadując się historii od ludzi” – zrobione w `difuntos.js`; dane o wyspie w `dane-wyspy.md` (proszę trzymać się ich w nowych kwestiach).
