@@ -1,6 +1,6 @@
 /* Pismo w Villalunie. Co napisze mieszkaniec, spływa z deski, kartki albo tablicy. Zostaje tylko to, co pisze osoba,
    której tamtej nocy tu nie było, i tylko wtedy, gdy napis zgadza się z tym, co stoi przed oczami. Nikt o tym nie mówi: to widać. */
-import {THREE,V,rng,scena} from './silnik.js';
+import {THREE,V,rng,scena} from './silnik.js';import {rotulo} from './rotulos.js';
 export const REKA='Caveat,"Segoe Print","Bradley Hand",cursive',SZYLD='Georgia,"Times New Roman",serif';
 const zywe=new Set(),{min,max}=Math,kl=(x,a=0,b=1)=>min(b,max(a,x)),gl=(a,b,x)=>{x=kl((x-a)/(b-a));return x*x*(3-2*x)};
 /* litery/<kod>.webp: każda litera ma własną, wcześniej wygenerowaną animację tuszu na mokrym papierze – mięknie, jaśnieje,
@@ -8,7 +8,8 @@ const zywe=new Set(),{min,max}=Math,kl=(x,a=0,b=1)=>min(b,max(a,x)),gl=(a,b,x)=>
 const DWIE='aeosrnildtcu',KL=24,KOL=6,SZ=1.5,WY=2.15,BAZA=.98,LIT=new Map(),plik=(z,b)=>z.codePointAt(0).toString(16)+(b?'b':'');
 const obraz=(z,b)=>{const a=LIT.get(plik(z,b));if(a?.ok)return a;const c=b&&LIT.get(plik(z));return c?.ok?c:null};
 export function wczytajLitery(napis){const l=[];for(const z of new Set(napis.replace(/\s/g,'')))for(const b of DWIE.includes(z)?[0,1]:[0]){const k=plik(z,b);let i=LIT.get(k);if(!i){i=new Image();LIT.set(k,i);i.src=new URL(`litery/${k}.webp`,import.meta.url);i.gotowe=i.decode().then(()=>{i.ok=true},()=>{})}l.push(i.gotowe)}return Promise.all(l)}
-/* tlo(g,W,H) maluje pustą powierzchnię; kol – farba; reka – pismo odręczne; trwaly – ten napis się nie rozpływa */
+/* tlo(g,W,H) maluje pustą powierzchnię; kol – farba; reka – pismo odręczne; trwaly – ten napis się nie rozpływa;
+   rotulo – ozdobny szyld (rotulos.js): najpierw powstają litery, potem od środka wyrasta gałązka */
 export class Pismo{
   constructor(c,t,tlo,o={}){Object.assign(this,{c,t,tlo,o,napis:'',stan:'puste',cz:0,dl:0,czeka:null});this.z=document.createElement('canvas');this.z.width=c.width;this.z.height=c.height;this.maluj()}
   /* układ: każda litera osobno, żeby każda mogła się potem rozpłynąć po swojemu */
@@ -16,7 +17,8 @@ export class Pismo{
     const f=this.kroj=s.reka?q=>`700 ${q}px ${REKA}`:q=>`italic 700 ${q}px ${this.o.font||SZYLD}`;let px=s.px||this.o.px||H/w.length*(s.reka?.80:.62);do{g.font=f(px);px*=.95}while(max(...w.map(x=>g.measureText(x).width))>W-2*mg&&px>9);g.font=f(px);
     const wys=px*(s.reka?1.0:1.2);g.textBaseline='middle';const m=g.measureText('H').actualBoundingBoxAscent;g.textBaseline='alphabetic';const d=g.measureText('H').actualBoundingBoxAscent-m;this.px=px;
     w.forEach((x,i)=>{const cala=g.measureText(x).width,y=H/2+(i-(w.length-1)/2)*wys+px*.05+d;let j=0;for(const z of x){j+=z.length;if(z===' ')continue;const a=g.measureText(z).width;l.push({z,x:W/2-cala/2+g.measureText(x.slice(0,j)).width-a/2,y})}});return l}
-  wzor(napis,s){const g=this.z.getContext('2d');g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.clearRect(0,0,this.z.width,this.z.height);if(!this.uklad(napis,s).length)return;g.font=this.kroj(this.px);g.textAlign='center';g.textBaseline='alphabetic';g.fillStyle=s.kol||this.o.kol||'#1c4f9c';for(const q of this.lit)g.fillText(q.z,q.x,q.y);if(s.reka&&!this.o.trwaly)wczytajLitery(napis)}
+  wzor(napis,s){if(this.o.rotulo){const q=rotulo(this.o.rotulo,napis,this.z.width,this.z.height);this.z=q.L;this.oz=q.O;return}const g=this.z.getContext('2d');g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.clearRect(0,0,this.z.width,this.z.height);if(!this.uklad(napis,s).length)return;g.font=this.kroj(this.px);g.textAlign='center';g.textBaseline='alphabetic';g.fillStyle=s.kol||this.o.kol||'#1c4f9c';for(const q of this.lit)g.fillText(q.z,q.x,q.y);if(s.reka&&!this.o.trwaly)wczytajLitery(napis)}
+  odnow(){if(!this.napis)return;this.wzor(this.napis,this.s);this.maluj()}
   ustaw(napis,s={}){if(this.stan==='jest'&&this.napis===napis&&this.klucz===JSON.stringify(s))return;this.klucz=JSON.stringify(s);this.napis=napis;this.s=s;this.wzor(napis,s);this.stan=napis?'jest':'puste';zywe.delete(this);this.maluj()}
   /* litera po literze; potem f albo rozpłynięcie */
   pisz(napis,s={},f){this.klucz=JSON.stringify(s);this.napis=napis;this.s=s;this.wzor(napis,s);this.stan='pisze';this.cz=0;this.dl=s.czas||.5+napis.length*.13;this.po=f;zywe.add(this)}
@@ -31,8 +33,8 @@ export class Pismo{
       if(im&&ostra<1){const i=k|0,u=k-i,a=im.width/KOL,c=im.height/(KL/KOL),x=q.x-w/2,y=q.y-px*BAZA;for(const [j,v] of [[i,1-u],[min(i+1,KL-1),u]]){g.globalAlpha=v*(1-ostra);if(g.globalAlpha>.004)g.drawImage(im,(j%KOL)*a,(j/KOL|0)*c,a,c,x,y,w,h)}}
       if(f>.5&&q.kap){q.kap=0;this.o.kap?.(q.x/W)}}
     g.globalAlpha=1;g.globalCompositeOperation='source-in';g.fillStyle=this.s?.kol||this.o.kol||'#1c4f9c';g.fillRect(0,0,W,H);g.globalCompositeOperation='source-over'}
-  maluj(){const g=this.c.getContext('2d'),W=this.c.width,H=this.c.height;g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;this.tlo(g,W,H);if(this.stan==='jest')g.drawImage(this.z,0,0);
-    else if(this.stan==='pisze'){const p=kl(this.cz/this.dl),x=W*(.03+p*.95);g.save();g.beginPath();g.moveTo(0,0);g.lineTo(x+H*.10,0);g.lineTo(x-H*.10,H);g.lineTo(0,H);g.clip();g.drawImage(this.z,0,0);g.restore()}
+  maluj(){const g=this.c.getContext('2d'),W=this.c.width,H=this.c.height;g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;this.tlo(g,W,H);if(this.stan==='jest'){if(this.oz)g.drawImage(this.oz,0,0);g.drawImage(this.z,0,0)}
+    else if(this.stan==='pisze'){const c=kl(this.cz/this.dl),p=this.oz?kl(c/.68):c,x=W*(.03+p*.95);if(this.oz&&c>.6){const q=gl(.6,1,c)*W/2;g.drawImage(this.oz,W/2-q,0,q*2,H,W/2-q,0,q*2,H)}g.save();g.beginPath();g.moveTo(0,0);g.lineTo(x+H*.10,0);g.lineTo(x-H*.10,H);g.lineTo(0,H);g.clip();g.drawImage(this.z,0,0);g.restore()}
     else if(this.stan==='splywa'){this.rozplyw(kl(this.cz/this.dl));g.drawImage(this.z,0,0)}
     this.t.needsUpdate=true}
   tyk(dt){this.cz+=dt;if(this.cz>=this.dl){const f=this.po;this.po=null;zywe.delete(this);if(this.stan==='pisze'){this.stan='jest';this.maluj()}else{this.stan='puste';this.napis='';this.maluj()}f&&f();return}

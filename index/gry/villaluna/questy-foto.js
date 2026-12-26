@@ -35,7 +35,7 @@ export const FOTO=()=>({id:'foto',kto:'luis',po:['receta'],t:['La foto de la esc
   ['@b','luis','Esta es la última. Mírala deprisa: está rota, y la luz se la come un poco más cada vez.','To jest ostatnie. Patrz szybko: jest podarte, a światło za każdym razem zjada je trochę bardziej.',[
    ['¿Qué es esa mancha azul?','Co to za niebieska plama?'],['Todos miran hacia el mismo lado.','Wszyscy patrzą w tę samą stronę.','d'],['En el letrero todavía hay letras.','Na szyldzie są jeszcze litery.','r']],{obraz:'vieja1'}],
   ['luis','Un fallo de la película. Pasa mucho.','Wada kliszy. To się często zdarza.','e'],
-  ['@r','luis','Había letras, sí. La luz siempre empieza por ellas. ¿Lo ves? Ya no están.','Były, tak. Światło zawsze zaczyna od liter. Widzisz? Już ich nie ma.'],
+  ['@r','luis','Había letras, sí. La luz siempre empieza por ellas. ¿Lo ves? Ya no están.','Były, tak. Światło zawsze zaczyna od liter. Widzisz? Już ich nie ma.',undefined,{obraz:'letrero'}],
   ['luis','Y la mancha azul es un fallo de la película. Pasa mucho.','A niebieska plama to wada kliszy. To się często zdarza.','e'],
   ['@d','luis','A un pájaro, supongo. En las fotos siempre pasa un pájaro.','Pewnie na ptaka. Na zdjęciach zawsze akurat przelatuje ptak.'],
   ['@e','luis','Quiero una igual: el mismo sitio y la misma gente. Pero ya no sé dónde la hicimos. Pregunta a Inés, si quieres perder el tiempo. Ella dice que la mancha es otra cosa.','Chcę takie samo: to samo miejsce i ci sami ludzie. Tylko nie wiem już, gdzie je zrobiliśmy. Zapytaj Inés, jeśli masz za dużo czasu. Ona mówi, że ta plama to coś innego.',[['Voy a hablar con Inés.','Porozmawiam z Inés.','>'],['Ahora no puedo.','Teraz nie mogę.','x']]]]},
