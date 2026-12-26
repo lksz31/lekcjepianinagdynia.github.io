@@ -112,7 +112,7 @@ export function cele(S,ja){const l=[];for(const m of S.domy){const d=m?.dz;if(!d
 /* ---------- pozwolenie w ręku: zarys działki leży tam, gdzie patrzysz ---------- */
 export function zarys(){
   const NA=16,NB=19,g=new THREE.BufferGeometry(),p=new THREE.BufferAttribute(new Float32Array(NA*NB*3),3),ix=[];for(let j=0;j<NB-1;j++)for(let i=0;i<NA-1;i++){const q=j*NA+i;ix.push(q,q+NA,q+1,q+1,q+NA,q+NA+1)}g.setAttribute('position',p);g.setIndex(ix);
-  const M=(o)=>new THREE.MeshBasicMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4,...o}),tlo=new THREE.Mesh(g,M({color:0xfff2b8,opacity:.26}));
+  const M=(o)=>new THREE.MeshBasicMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,forceSinglePass:true,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4,...o}),tlo=new THREE.Mesh(g,M({color:0xfff2b8,opacity:.26}));
   const O=66,gs=new THREE.BufferGeometry(),ps=new THREE.BufferAttribute(new Float32Array((O+1)*2*3),3),is=[];for(let i=0;i<O;i++){const q=i*2;is.push(q,q+1,q+2,q+1,q+3,q+2)}gs.setAttribute('position',ps);gs.setIndex(is);const sznur=new THREE.Mesh(gs,M({color:0xfffaf0,opacity:.95}));
   const gp=new THREE.InstancedMesh(new THREE.CylinderGeometry(.035,.045,.8,7),new THREE.MeshStandardMaterial({color:0xd8b888,roughness:.8}),12),dm=new THREE.BufferGeometry(),pd=new THREE.BufferAttribute(new Float32Array(5*3),3);dm.setAttribute('position',pd);const dom=new THREE.Line(dm,new THREE.LineBasicMaterial({color:0xfffaf0,transparent:true,opacity:.7}));
   const gr=new THREE.Group();gr.add(tlo,sznur,gp,dom);gr.visible=false;for(const m of gr.children)m.frustumCulled=false;scena.add(gr);const o=new THREE.Object3D();let byl='',zle=null;

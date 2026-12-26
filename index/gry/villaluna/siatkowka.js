@@ -16,7 +16,7 @@ export function boisko(){
   // siatka: drobne oczka, białe taśmy dookoła
   {const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,64,5);g.fillRect(0,0,5,64);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;t.repeat.set(Math.round(A/.075),Math.round(WYS/.075));
     const p=new THREE.PlaneGeometry(A,WYS,24,4),q=p.attributes.position;for(let i=0;i<q.count;i++){const u=q.getX(i)/A*2;q.setY(i,q.getY(i)-.035*(1-u*u));q.setZ(i,.02*Math.sin(u*5+q.getY(i)*3))}p.computeVertexNormals();
-    const m=new THREE.Mesh(p,new THREE.MeshStandardMaterial({color:0x2c3a4c,alphaMap:t,transparent:true,side:THREE.DoubleSide,roughness:.9,depthWrite:false}));m.position.set(X0,GORA-WYS/2,Z0);m.rotation.y=Math.PI/2;m.renderOrder=1;scena.add(m)}
+    const m=new THREE.Mesh(p,new THREE.MeshStandardMaterial({color:0x2c3a4c,alphaMap:t,transparent:true,side:THREE.DoubleSide,forceSinglePass:true,roughness:.9,depthWrite:false}));m.position.set(X0,GORA-WYS/2,Z0);m.rotation.y=Math.PI/2;m.renderOrder=1;scena.add(m)}
   const spad=u=>-.035*(1-(u*2-1)**2),N=16;for(let i=0;i<N;i++){const u=(i+.5)/N,z=Z0-A/2+u*A,l=A/N*1.01;for(const [y,wy,k] of [[GORA-.028,.062,0xf6f2e6],[GORA-WYS+.02,.042,0xf0ebdc]])daj('kolor',new THREE.BoxGeometry(.014,wy,l),X0,y+spad(u),z,0,0,0,k)}
   for(const q of [-1,1]){daj('kolor',new THREE.BoxGeometry(.016,WYS,.045),X0,GORA-WYS/2,Z0+q*(A/2-.02),0,0,0,0xf6f2e6);/* antenki nad liniami bocznymi */for(let i=0;i<9;i++)daj('kolor',walec(.009,.009,.145,7),X0+.016,GORA-WYS+.07+i*.145,Z0+q*SZ,0,0,0,i%2?0xf6f2e6:0xc83226)}
   // taśmy na piasku, w rogach przypięte sznurkiem

@@ -278,7 +278,7 @@ export const SMIGLA=new THREE.Group(),BLASK=new THREE.Group(),lodzie=[];
 export function okolica(){
   zbudujMost();
   // snop światła latarni; sama latarnia stoi na mogocie: faro.js ustawia tu położenie lampy
-  {const sm=new THREE.MeshBasicMaterial({color:0xfff0c0,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,fog:false});BLASK.userData.m=sm;for(const q of [0,Math.PI]){const g=new THREE.CylinderGeometry(.5,9,110,20,1,true);g.rotateX(-Math.PI/2);g.translate(0,0,55);g.rotateY(q);const u=g.attributes.position,al=new Float32Array(u.count*3);for(let i=0;i<u.count;i++){const v=Math.pow(1-Math.min(1,Math.abs(u.getZ(i))/110),2);al.set([v,v,v],i*3)}g.setAttribute('color',new THREE.BufferAttribute(al,3));BLASK.add(new THREE.Mesh(g,sm))}sm.vertexColors=true;scena.add(BLASK)}
+  {const sm=new THREE.MeshBasicMaterial({color:0xfff0c0,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,forceSinglePass:true,fog:false});BLASK.userData.m=sm;for(const q of [0,Math.PI]){const g=new THREE.CylinderGeometry(.5,9,110,20,1,true);g.rotateX(-Math.PI/2);g.translate(0,0,55);g.rotateY(q);const u=g.attributes.position,al=new Float32Array(u.count*3);for(let i=0;i<u.count;i++){const v=Math.pow(1-Math.min(1,Math.abs(u.getZ(i))/110),2);al.set([v,v,v],i*3)}g.setAttribute('color',new THREE.BufferAttribute(al,3));BLASK.add(new THREE.Mesh(g,sm))}sm.vertexColors=true;scena.add(BLASK)}
   // przystań: pomost, chata rybacka, łodzie
   const PX=73,py=MORZE+1.1;for(let i=0;i<116;i++)R();
   // deski na całą szerokość, przybite do dwóch długich belek; na końcu sięgają aż do krawędzi bocznego podestu

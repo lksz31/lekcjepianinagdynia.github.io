@@ -15,7 +15,7 @@ function zbudujSmugi(){
   g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setIndex(ix);const at=(n,k)=>{const a=new THREE.InstancedBufferAttribute(new Float32Array(ILE*k),k);a.setUsage(THREE.DynamicDrawUsage);g.setAttribute(n,a);return a};
   const A=at('aP',4),B=at('aK',4),C=at('aC',4);g.instanceCount=ILE;
   // aP: środek i kąt; aK: długość drogi, promień pętli, miejsce pętli, wysokość fali; aC: postęp, długość smugi, faza, krycie
-  const m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,uniforms:{uK:{value:new THREE.Color(1,1,1)},uG:{value:.0042}},vertexShader:`attribute vec4 aP,aK,aC;varying float vA;varying float vQ;uniform float uG;
+  const m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,forceSinglePass:true,uniforms:{uK:{value:new THREE.Color(1,1,1)},uG:{value:.0042}},vertexShader:`attribute vec4 aP,aK,aC;varying float vA;varying float vQ;uniform float uG;
     vec3 droga(float s){float L=aK.x,r=aK.y,z=aK.z,x=s*L,o=0.,h=0.;float pe=6.2832*r,p0=z*L;if(r>.01){float u=clamp((x-p0)/pe,0.,1.);float a=6.2832*u;o=r*sin(a);h=r*(1.-cos(a));x=min(x,p0)+max(0.,x-p0-pe)+o;}
       h+=aK.w*sin(s*7.+aC.z)+aK.w*.4*sin(s*17.+aC.z*2.);float b=aK.w*1.2*sin(s*5.+aC.z*1.7);x-=L*.5;vec2 d=vec2(sin(aP.w),cos(aP.w));return vec3(aP.x+d.x*x+d.y*b,aP.y+h,aP.z+d.y*x-d.x*b);}
     void main(){float u=position.x,gl0=aC.x*(1.+aC.y)-aC.y,s=gl0+u*aC.y,q=clamp(s,0.,1.);vec3 a=droga(q),b=droga(min(1.,q+.004)),c=droga(max(0.,q-.004));vec4 A=viewMatrix*vec4(a,1.),T=viewMatrix*vec4(b-c,0.);vec2 t=T.xy;t=length(t)>1e-5?normalize(t):vec2(1.,0.);
