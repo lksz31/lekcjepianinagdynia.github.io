@@ -2,6 +2,7 @@
    Mówi się po hiszpańsku, co jest na którymś zdjęciu (albo się to wpisuje), a łapa maluje słowo litera po literze. Za każde
    słowo ktoś zostawia w lacie na słupku parę monet, a kto cieszy się z tablicy, lubi piszącą osobę trochę bardziej.
    Gdy pan Luis ma czas, przychodzi i podpowiada: najpierw początek słowa, potem całe do powtórzenia. */
+import {graj} from './nagrania.js';
 import * as X from './silnik.js';
 import * as W from './swiat.js';
 import {TABLICE} from './obejscia.js';
@@ -34,7 +35,7 @@ const ZAJ={},zaj=(id,co,i)=>ZAJ[id+co]??={
  mirar:{v:['mirar','patrzeć'],zd:[`${i} está mirando el tablón.`,`${i} patrzy, jak ktoś pisze na tablicy.`],k:[0,.72,.30],rz:{},r:t=>({n:-.06+.05*sin(t*.9),obr:.14*sin(t*.37),l:-.05,p:-.05})}}[co];
 export const SLOWA_TALII=()=>[['ayudar','pomagać'],['mirar','patrzeć'],['escribir','pisać'],['el pincel','pędzel'],['la lata','puszka'],['el bote de pintura','słoik z farbą']];
 
-export function stworzTalia({P,S,ja,npc,LUDZIE,foty,el,gzik,$,gUI,kam,tablon,sluchaj,przestan,mikrofon,napiszS,trafia,prawie,Lektor,DZ,szur,dostan,lubGo,zapisz,zrob,rozglos,gosc,rzuca,doSiebie,futro,nr,wolno,zajete,lapa}){
+export function stworzTalia({P,S,ja,npc,LUDZIE,foty,el,gzik,$,gUI,kam,tablon,sluchaj,przestan,mikrofon,napiszS,trafia,prawie,Lektor,DZ,dostan,lubGo,zapisz,zrob,rozglos,gosc,rzuca,doSiebie,futro,nr,wolno,zajete,lapa}){
   const T=()=>S()?.tablon,czas=()=>S().dz*24+S().h,_v=new THREE.Vector3(),_w=new THREE.Vector3(),_u=new THREE.Vector3(),_y=new THREE.Vector3(0,1,0);
   let A=null,K=null,grK=null,kciuk=null,pedzel=null,wl=null,wach={x:-.4,y:-.3,h:.12,f:1},reka=null,licz=0,tyk1=0,poraP=0;
   const pion=()=>innerWidth<innerHeight,sekcja=()=>$('talia');
@@ -80,7 +81,7 @@ export function stworzTalia({P,S,ja,npc,LUDZIE,foty,el,gzik,$,gUI,kam,tablon,slu
   /* ---------- gospodarz pamięta, kto pisze i przy której desce ---------- */
   function regula(kto,d){const b=T();if(!b)return;b.pi??={};const st=d.st|0;/* b: pan Luis podejdzie z tej strony, z której ma bliżej, więc nie przeciska się obok piszącej osoby */if(st>=0&&st<4){const o=b.pi[kto],L=npc.luis;b.pi[kto]={st,t:+czas().toFixed(3),b:o?.st===st?o.b:L&&naBoku(st,L.x,L.z)[0]<0?-1:1}}else delete b.pi[kto]}
   /* ---------- nagroda ---------- */
-  function nagroda(q){A.n++;licz++;const s=S(),dz=s.dz,rdz=q.es.replace(/^(el|la|los|las|un|una) /,'').length;dostan({monety:q.z||rdz<8?1:2},true);szur(2600,.05,.10,9);
+  function nagroda(q){A.n++;licz++;const s=S(),dz=s.dz,rdz=q.es.replace(/^(el|la|los|las|un|una) /,'').length;dostan({monety:q.z||rdz<8?1:2},true);graj('moneta',.12);
     P.tabW=dz;const L=P.tabL??={};for(const id of ZA)if(L[id]!==dz&&obok(id,15)){L[id]=dz;lubGo(id,1)}for(const id of ZA)if(obok(id,15))A.mili.add(id);
     /* wieść o tablicy rozchodzi się po wsi: kto jej nie widział, usłyszy wieczorem */const N=P.tabN?.dz===dz?P.tabN:P.tabN={dz,n:0};if(++N.n===4)for(const id of ZA)if(L[id]!==dz){L[id]=dz;lubGo(id,.5)}zapisz()}
   /* ---------- ruch ---------- */
@@ -95,7 +96,7 @@ export function stworzTalia({P,S,ja,npc,LUDZIE,foty,el,gzik,$,gUI,kam,tablon,slu
   const trwaPis=q=>.40+q.es.length*.155;
   function pisz(dt){const q=A.q;A.t+=dt;
     if(A.f==='do'){A.w??=T()?.l.find(w=>w.es===q.es&&!w.z)||null;if(!A.w){if(A.t>4){A.zle.add(q.es);q.zegnaj=.01;A.q=null;A.f='czeka'}return}const g=tablon.gdzieS(A.w);A.st=g.st;const a=((g.x/1180)-.5)*TABLON.sz,y=TABLON.y+(.5-g.y/660)*TABLON.wy;stan(kl(a,-1,1),pion()?1.12:.94);wzrok(a,y-(pion()?.24:.12));if(A.t>.45&&hypot(A.cel.x-ja.x,A.cel.z-ja.z)<.10){A.f='pisze';A.t=0}return}
-    q.p=kl(q.p+dt/trwaPis(q));const li=floor(q.p*q.es.length);if(li!==A.lit&&q.es[li]&&q.es[li]!==' '){A.lit=li;szur(1500+los(q.es,li)*900,.13,.055,1.4)}
+    q.p=kl(q.p+dt/trwaPis(q));const li=floor(q.p*q.es.length);if(li!==A.lit&&q.es[li]&&q.es[li]!==' '){A.lit=li;graj('kreda',.10,{dl:.16+los(q.es,li)*.08})}
     if(q.p>=1){q.gotowe=1;q.rys();DZ.slowo();nagroda(q);A.byl=q;A.q=null;A.f='od';A.t=0;if(luisTu(3.4)&&A.n%3===1)powie(LUIS.dobrze[A.n/3%3|0]);if(!A.kol.length)baza()}}
   /* między deską a kimś, kto pisze, nikt nie przechodzi: droga prowadzi dookoła */
   let omK='',om=[];function omin(){const l=pisza(),k=l.map(q=>q.st).sort().join();if(k===omK)return;omK=k;for(const q of om)OMIJAJ.splice(OMIJAJ.indexOf(q),1);const byly=om;om=[...new Set(l.map(q=>q.st))].map(st=>{const p=przyDesce(st,0,.95);return[p.x,p.z,.60]});OMIJAJ.push(...om);for(const [x,z] of [...byly,...om])odswiezSiatke(x,z,3)}

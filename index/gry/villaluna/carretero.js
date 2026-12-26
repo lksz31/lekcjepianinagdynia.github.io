@@ -4,6 +4,7 @@
    S.tal = {k: dla kogo, c: kolor, m: {madera, hierro} – ile już przyniesiono, n: który krok (brak – jeszcze zbieramy)}.
    Krok liczy gospodarz, a ruch w jego trakcie każde urządzenie samo. Gotowy wóz trafia do S.wozy (woz.js).
    Miejsce: przy warsztacie Pedra, od strony pola (MJ); kozły stoją tam zawsze, oparte przy ścianie. */
+import {graj} from './nagrania.js';
 import * as X from './silnik.js';
 import * as W from './swiat.js';
 import {KOLO,OSI,KOLORY,DESKI,kolo,vara,osG,poprz,deskaG,bokG,przodG,tylG} from './woz.js';
@@ -45,7 +46,7 @@ const Z_KOLO={v:['montar','składać, montować'],zd:['Pedro está montando una 
 const Z_FARBA={v:['pintar','malować'],zd:['Pedro está pintando un carro.','Pedro maluje wóz.'],k:[0,.70,.45],rz:{pedzel(){daj('drewno',walec(.010,.014,.17,9).rotateX(PI/2),0,0,-.02,0,0,0,0xb98a5a);daj('metal',klocek(.050,.024,.035),0,0,.080,0,0,0,0xc8ccd0);daj('kolor',klocek(.052,.022,.055),0,0,.120,0,0,0,0xf0e4cc)}},
   r(t,u){const x=.46-.92*malE,y=.80+.075*sin(t*4.4);u.pedzel.position.set(x*.62-.03,y-.02,.40);u.pedzel.rotation.set(.12+.18*cos(t*4.4),x*.35,0);u.chwyt(2,0,-.005,-.055,u.pedzel);u.chwyt(1,.16,.62,.33);return{l:-1.0,p:-1.2,poch:.13,obr:x*.28}}};
 
-export function stworzCarretero({ja,P,S,nr,osoby,npc,gosc,zrob,rozglos,dar,rozm,cel,mow,rzuca,poznaj,doSiebie,liczba,ile,zapisz,szur,DZ,stop}){
+export function stworzCarretero({ja,P,S,nr,osoby,npc,gosc,zrob,rozglos,dar,rozm,cel,mow,rzuca,poznaj,doSiebie,liczba,ile,zapisz,DZ,stop}){
   let G=null,T=0,cz=0,ost=-1;const c={},Z={n:-1,f:'',t:0,droga:null,ma:null,pr:null},_i=new THREE.Matrix4(),_q=V(),_v=V(),_w=V(),tal=()=>S()?.tal,pedro=()=>npc.pedro;
   const suma=t=>t.m.madera>=POTRZEBA.madera&&t.m.hierro>=POTRZEBA.hierro,robota=t=>t&&t.n!==undefined;
   /* ---------- budowa ---------- */
@@ -84,10 +85,10 @@ export function stworzCarretero({ja,P,S,nr,osoby,npc,gosc,zrob,rozglos,dar,rozm,
     else if(Z.f==='robi'){Z.zaj=Z_KOLO;if(Z.t>12.5)koniec()}else if(Z.f==='maluje'){Z.zaj=Z_FARBA;malE=kl((Z.t-.8)/10);if(Z.t>11.6)koniec()}
     else if(Z.f==='bierze'){if(Z.t>1.15)faza('niesie')}
     else if(Z.f==='niesie'){v=idz(q,kr.st,1.05,dt);if(v<0){v=0;faza('kladzie')}}
-    else if(Z.f==='kladzie'){if(Z.t>1.35){DZ&&blisko(q)&&szur(260,.10,.10);if(kr.b)faza('bije');else koniec()}}
+    else if(Z.f==='kladzie'){if(Z.t>1.35){blisko(q)&&graj('stuk',.10);if(kr.b)faza('bije');else koniec()}}
     else if(Z.f==='bije'){Z.zaj=kr.nisko?Z_KOLO:Z_BIJE;if(Z.t>5.2)koniec()}
     else if(Z.f==='czeka'){Z.zaj=null}
-    q.zaj=Z.zaj;q.mysl=.5;if(Z.zaj&&Z.zaj!==Z_FARBA&&q.jest){const f=(T+q.f)/.92,n=floor(f-.72);if(n!==ost){ost=n;const d=hypot(q.x-ja.x,q.z-ja.z);if(d<22&&q.zajS>.6){const g=.30*(1-d/22)**2;szur(900,.035,g);szur(2300,.05,g*.5,6)}}}
+    q.zaj=Z.zaj;q.mysl=.5;if(Z.zaj&&Z.zaj!==Z_FARBA&&q.jest){const f=(T+q.f)/.92,n=floor(f-.72);if(n!==ost){ost=n;const d=hypot(q.x-ja.x,q.z-ja.z);if(d<22&&q.zajS>.6){const g=.30*(1-d/22)**2;graj('mlotek',g*.8)}}}
     if(v)q.krok+=v*dt*2.1;q.ide=v?min(1,v/1.6):0;return{v:q.ide}}
   const blisko=q=>hypot(q.x-ja.x,q.z-ja.z)<14;
   function koniec(){Z.zaj=null;faza('czeka');if(!gosc())dalej()}
@@ -113,7 +114,7 @@ export function stworzCarretero({ja,P,S,nr,osoby,npc,gosc,zrob,rozglos,dar,rozm,
     const p=Math.asin(kl(.865/2.66,-.3,.6))*tilt;for(const k of Object.keys(c)){if(!/^(vara|os|d\d|bok|przod|tyl)/.test(k)||!c[k].visible||KROKI[n]?.n===k)continue;if(p){c[k].rotation.x=p;c[k].position.set(0,KOLO-KOLO*cos(p),-KOLO*sin(p))}}c.woz.rotation.x=p;c.woz.position.set(0,KOLO-KOLO*cos(p),-KOLO*sin(p))}
   /* ---------- z graczem ---------- */
   const brak=t=>Object.keys(POTRZEBA).map(k=>[k,POTRZEBA[k]-t.m[k]]).filter(([,n])=>n>0);
-  function daje_(r){const t=tal();if(!t||robota(t))return;const n=min(ile(r),POTRZEBA[r]-t.m[r]);if(n<1)return;P.plecak[r]-=n;zapisz();szur(r==='madera'?320:1500,.14,.25);if(r==='hierro')szur(3100,.25,.08,9);else DZ.stuk();zrob('tal',{co:'da',r,n})}
+  function daje_(r){const t=tal();if(!t||robota(t))return;const n=min(ile(r),POTRZEBA[r]-t.m[r]);if(n<1)return;P.plecak[r]-=n;zapisz();if(r==='hierro')graj('lancuch',.18);else DZ.stuk();zrob('tal',{co:'da',r,n})}
   const czego=t=>{const l=brak(t).map(([k,n])=>k==='madera'?[n===1?'una madera':liczba(n)+' maderas',n]:[n===1?'un hierro':liczba(n)+' hierros',n]);const s=l.map(x=>x[0]).join(' y '),ile_=l.reduce((a,x)=>a+x[1],0);return(ile_===1?'Falta ':'Faltan ')+s+'.'};
   const etap=n=>n<3?0:n<13?1:n<17?2:n<21?3:n<25?4:5;
   return{regula,plan,tyk,lapy,stan:()=>({Z,c,G,KROKI,IL}),MJ,

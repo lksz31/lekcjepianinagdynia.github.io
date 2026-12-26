@@ -2,6 +2,7 @@
    Siekiera, kilof, motyka, łopata, wędka i konewka wiszą przy nim w pętlach, a to, czego się używa, jest w łapie. Paski leżą na prawdziwej bryle
    zwierzęcia, więc pasują na każde ciało i ubranie. Przy siadaniu i na noc plecak staje na ziemi obok.
    Z koła ekwipunku zdejmuje się go z pleców: koc rozkłada się na ziemi, a na nim leży wszystko, co jest w środku (bryły: bultos.js). */
+import {graj} from './nagrania.js';
 import * as X from './silnik.js';
 import * as W from './swiat.js';
 import {RZECZY,NARZEDZIA} from './dane.js';
@@ -78,7 +79,7 @@ const miek=t=>t*t*(3-2*t),_p=V(),_s=V(),_q=new THREE.Quaternion(),_e=new THREE.E
 const LUPA=new Set(['permiso','camara']);
 /* gdzie jest narzędzie w łapie: sama łapa i trzonek, w układzie figury */
 function wLapie(n,m,cios,s){const S=m.S,z=sin(cios*PI);if(n==='camara')return{l:[-.085,.735,.405],l2:[.085,.735,.405],p:[0,.775,.445],r:[0,PI,0],s:.95/s};const l=[-S.x*.92,S.y-.085+z*.09,S.z+.245+z*.02],a=n==='regadera'?-z*.8:n==='permiso'?-.1:n==='cana'?-.62-z*.6:-.42-z*1.15;return{l,p:[l[0],l[1]+.012,l[2]+.028],r:[a,PI,0],s:(n==='cana'?1.35:n==='regadera'?.78:n==='permiso'?1:.92)/s}}
-export function stworzMochile({ja,P,S,osoby,kam,DZ,szur,poznaj,kartka,doSiebie,wybierz,odbij,dostepne,rece,liczba,wolneRece,LUDZIE,oferta}){
+export function stworzMochile({ja,P,S,osoby,kam,DZ,poznaj,kartka,doSiebie,wybierz,odbij,dostepne,rece,liczba,wolneRece,LUDZIE,oferta}){
   const wPlecaku=n=>n==='cana'?wzor('cana',wedkaZ):rzecz(n);
   /* wszystko, co ta osoba ma przy sobie, w jednym napisie: też dla drugiej osoby, która patrzy na koc */
   const spis=()=>{const l=[];for(const i in P.plecak)if(P.plecak[i]>0&&ILE[i])l.push(i+':'+min(9999,P.plecak[i]));for(const i in P.nasiona)if(P.nasiona[i]>0&&ILE[i])l.push('~'+i+':'+min(9999,P.nasiona[i]));if(P.monety>0)l.push('$:'+P.monety);return l.join(',')};
@@ -123,8 +124,8 @@ export function stworzMochile({ja,P,S,osoby,kam,DZ,szur,poznaj,kartka,doSiebie,w
   function otworz(){if(moj)return zamknij();if(ja.jask||ja.lezy||ja.siedzi||ja.stol||ja.drab||ja.woz||ja.korba||ja.grua||ja.lina)return doSiebie('Ahora no puedo abrirla.');if(!wolneRece())return doSiebie('Con las manos ocupadas, no puedo.');const p=wolneMiejsce();if(!p)return doSiebie('Aquí no cabe la mochila.');
     if(ja.narz!=='mano')wybierz('mano',true);const kol=Number.isInteger(P.wyg?.mk)?P.wyg.mk:PLOTNO,n=nowy(kol);moj={...n,sk:1,p,g:gdzieP(p),o:0,cel:1,roz:rozklad(p),t:0,s:1.35*(P.wyg?.wz||1),g0:ja.g};scena.add(moj.K);moj.lu.visible=true;napelnij(moj,pelny());moj.roz.uloz(spis());
     for(const k of NARZ_P)if(P.narz.includes(k)){const o=wPlecaku(k),Z=PRZY[k];o.position.set(Z[0],Z[1],Z[2]*(Z[2]<-.02?moj.G.scale.z:1));o.rotation.set(Z[4],Z[3],Z[5],'YXZ');o.scale.setScalar(Z[6]);o.traverse(m=>{if(m.isMesh)m.castShadow=m.receiveShadow=true});moj.K.add(o);moj.narz[k]=o}
-    ja.zwrot={x:p[0]+sin(p[3])*.12,z:p[2]+cos(p[3])*.12,t:1.1};szur(900,.18,.16);poznaj('la mochila','plecak',null,true);if(!P.mochV){P.mochV=1;kartka('Toca una cosa para saber su nombre. Si te alejas, la mochila vuelve a tu espalda.','la mochila',6500)}}
-  function zamknij(){if(!moj||!moj.cel)return;moj.cel=0;szur(700,.22,.14)}
+    ja.zwrot={x:p[0]+sin(p[3])*.12,z:p[2]+cos(p[3])*.12,t:1.1};graj('szelest',.10,{v:.75});poznaj('la mochila','plecak',null,true);if(!P.mochV){P.mochV=1;kartka('Toca una cosa para saber su nombre. Si te alejas, la mochila vuelve a tu espalda.','la mochila',6500)}}
+  function zamknij(){if(!moj||!moj.cel)return;moj.cel=0;graj('szelest',.09,{v:.68})}
   const spr=(p,a,b,c)=>{const [x,z]=naKocu(p,a,c);return[x,p[1]+b,z]};
   const nazwa=q=>q.i==='$'?['el dinero','pieniądze']:q.i[0]==='~'?['la semilla','nasiono']:RZECZY[q.i];
   const zdanie=(q,moje)=>{const c=moje?'Tengo':'Tiene';if(q.i==='$')return`${c} ${q.n===1?'una moneda':`${zenskie(liczba(q.n))} monedas`}.`;if(q.i[0]==='~')return`${c} semillas de ${RZECZY[q.i.slice(1)][0].replace(/^(el|la) /,'')}.`;const [un,wi]=ILE[q.i];return`${c} ${q.n===1?un:`${/^una /.test(un)?zenskie(liczba(q.n)):liczba(q.n).replace(/uno$/,'ún')} ${wi}`}.`};
@@ -151,7 +152,7 @@ export function stworzMochile({ja,P,S,osoby,kam,DZ,szur,poznaj,kartka,doSiebie,w
       m.klapa.rotation.x=miek(gl(.30,.50,m.o))*2.75;m.ru.visible=m.o<.36;if(m.cel){m.roz.uloz(spis());napelnij(m,pelny())}m.roz.tyk(m.o,dt);for(const k in m.narz)m.narz[k].visible=ja.narz!==k&&P.narz.includes(k)},
     oferty(daje,patrzy,of){for(const [p,roz,moje] of koce()){if(hypot(p[0]-ja.x,p[2]-ja.z)>3)continue;for(const q of roz.l()){const [x,y,z]=spr(p,q.a,q.y+.03,q.c),n=nazwa(q);if(!n)continue;daje(patrzy(x,y,z,2.6,.13,[.03,.05,q.R])*.98,()=>{/* podpis pod kocem, żeby nie zasłaniał rzeczy */const [ex,ez]=naKocu(p,q.a*.5,-D.h/2);patrzy.p=[ex,p[1]+.02,ez];const o=of(n[0],n[1],'',()=>{poznaj(n[0],n[1],null);DZ.stuk?.();kartka(zdanie(q,moje),n[0],3600)});o.rz=q;return o})}
         const g=gdzieP(p);if(moje){const m=moj;for(const k in m.narz){if(!m.narz[k].visible)continue;m.narz[k].getWorldPosition(_p);const Y=k==='regadera'?0:.10;daje(patrzy(_p.x,_p.y+Y,_p.z,2.9,.12,[.12,.22,.05])*.97,()=>of(NARZEDZIA[k][0],NARZEDZIA[k][1],'Cógela',()=>{wybierz(k)}))}
-          daje(patrzy(g.x,g.y+.17,g.z,2.9,.24,[.17,.17,.14])*.93,()=>roz.stron()>1?of('la mochila','plecak','Hay más cosas dentro',()=>{roz.dalej();szur(800,.16,.16)}):of('la mochila','plecak','Póntela',()=>zamknij()))}
+          daje(patrzy(g.x,g.y+.17,g.z,2.9,.24,[.17,.17,.14])*.93,()=>roz.stron()>1?of('la mochila','plecak','Hay más cosas dentro',()=>{roz.dalej();graj('szelest',.10,{v:.72})}):of('la mochila','plecak','Póntela',()=>zamknij()))}
         else daje(patrzy(g.x,g.y+.17,g.z,2.9,.24,[.17,.17,.14])*.9,()=>of('la mochila','plecak','',()=>poznaj('la mochila','plecak',null,true)))}
       /* plecak kogoś, kto stoi tyłem */for(const i in osoby){const q=osoby[i],m=q.moch;if(!m||q.jest===false||m.roz||hypot(q.x-ja.x,q.z-ja.z)>4)continue;m.K.getWorldPosition(_p);if(m.z===0&&cos(q.k-atan2(q.x-ja.x,q.z-ja.z))<.2)continue;daje(patrzy(_p.x,_p.y+.17,_p.z,3,.22,[.17,.17,.12])*.7,()=>of('la mochila','plecak','',()=>poznaj('la mochila','plecak',null,true)))}},
     /* nazwy na zdjęciach: rzeczy z koca i sam plecak */

@@ -1,6 +1,7 @@
 /* Ciasne dziury w jaskini: woda w nie wpływa i znika, a człowiek się nie zmieści. W dnie są trzy gładkie studzienki wymyte przez strużki,
    na końcu korytarza cały strumyk wchodzi pod ścianę (wychodzi dopiero w kanionie), a obok jest wąskie, suche pęknięcie, z którego wieje chłodem.
    Do każdej można wrzucić kamyk i posłuchać, jak długo leci. Miejsca: kras-uklad.js (GATERY, KONIEC). */
+import {graj} from './nagrania.js';
 import * as X from './silnik.js';
 import {DX,DZ,ziemia,scena,cele,przeszkody} from './kras-plac.js';
 import {GATERY,struzka,strumyk,lustroS,osJaskini,dnoJaskini} from './kras-uklad.js';
@@ -40,11 +41,11 @@ export function szczeliny(r){
     DZIURY_J.push({x:x+DX,y,z:z+DZ,T:2.9,woda:1,r:.55});cele.push({es:'la gatera',pl:'gatera, przejście tak ciasne, że zmieści się tylko kot',p:V(x,y,z),r:.5,q:V(x-.4,y,z),dal:16})}
 }
 /* wrzucanie kamyków: stuka o ściany coraz ciszej, a na końcu słychać plusk albo suchy stuk */
-export function stworzGateras({ja,szur,DZ:dzw,doSiebie}){let zaj=0,ile=0;
+export function stworzGateras({ja,DZ:dzw,doSiebie}){let zaj=0,ile=0;
   function kamyk(q){if(zaj)return true;zaj=1;ile++;const T=q.T*(.95+Math.random()*.1),n=max(2,Math.round(T*3.2));dzw.krok?.('');
-    for(let i=0;i<n;i++){const t=.18+T*Math.pow(i/n,.8);setTimeout(()=>szur(2600-1500*i/n+Math.random()*300,.045,.16*Math.pow(1-i/n,1.3)+.012,5),t*1000)}
+    for(let i=0;i<n;i++){const t=.18+T*Math.pow(i/n,.8);graj('kilof',.16*Math.pow(1-i/n,1.3)+.012,{za:t,lp:9000-7000*i/n})}
     if(T>1.4)doSiebie(T>2?'Uno… dos…':'Uno…');
-    setTimeout(()=>{if(q.woda){szur(640,.30,.05,.8);setTimeout(()=>szur(1500,.25,.02,.7),90)}else szur(900,.06,.05,3)},T*1000+260);
+    setTimeout(()=>{if(q.woda){graj('kropla',.06,{v:.6,lp:2200})}else graj('kilof',.03,{lp:1500})},T*1000+260);
     setTimeout(()=>{zaj=0;doSiebie(q.woda?(ile%2?'¡Plof! Qué hondo.':'Abajo hay más agua.'):'Ahí abajo está seco.')},T*1000+1500);return true}
   return{oferty(daje,patrzy,of){if(ja.y>-3||!wJaskini(ja.x,ja.z,ja.y))return;for(const q of DZIURY_J){if(abs(q.x-ja.x)>3.4||abs(q.z-ja.z)>3.4)continue;
     daje(patrzy(q.x,q.y,q.z,2.9,q.r,[.35,.5,q.r])*.95,()=>q.T?of('el agujero','dziura','Tira una piedrecita',()=>kamyk(q)):of('el sumidero','ponor, tu woda znika pod ziemią','Mira dentro',()=>{doSiebie('Yo no quepo. El agua, sí.');return true}))}}}}

@@ -1,6 +1,7 @@
 /* Życie owadów. Krowi placek przez dziesięć dni: świeży (muchy, żuki toczą z niego kulki), potem jajeczka, larwy, poczwarki, na końcu suchy i już go nie ma;
    larwy wyjadają złotooki. Mrówki wynoszą ziemię ziarnko po ziarnku, więc kopiec z dnia na dzień rośnie, i noszą do niego jedzenie po wspólnej ścieżce.
    Wiek placka, wielkość kopca, droga żuka i mrówek wynikają z zegara gry, więc dwie osoby widzą to samo; muchy i złotooki każdy liczy u siebie. */
+import {graj} from './nagrania.js';
 import * as X from './silnik.js';
 import {ziemia,grunt} from './swiat.js';import {GODZ} from './czas.js';import {siatka,kula} from './nidos.js';import {ozywNogi} from './robaczki.js';
 const {THREE,V,rng,scena,macierz,daj,grupa,kl,gl,mix,dotyk,WYDEPTANE,walec}=X,{sin,cos,PI,abs,hypot,min,max,floor,atan2,pow,sqrt,random:L}=Math,TAU=PI*2;
@@ -113,7 +114,7 @@ export function stworzInsectos({ja,kam,P,zapisz,poznaj,mow,otwarte=()=>false,cic
       const lot=f.st!=='siedzi',jaj=!lot&&wiek<2&&!f.idz&&sin(T*.7+f.a*5)>.3;m1.compose(p.set(f.x,f.y-(lot?0:.004),f.z),q4.setFromEuler(eu.set(lot?-.15:jaj?-.22:0,f.k,lot?.2*sin(T*7+f.a):0,'YXZ')),s.setScalar(1.12));wstaw(M.mucha,m1,f.dr);if(lot){m2.copy(m1).scale(_c.set(1,1+.3*sin(T*90),1));wstaw(M.mLot,m2)}else wstaw(M.mSpo,m1);
       if(lot)blisko=min(blisko,hypot(f.x-kam.position.x,f.y-kam.position.y,f.z-kam.position.z))}
     if(blisko<1.25&&(cw-=dt)<0){cw=.7+L()*1.8;bzz(blisko)}}
-  function bzz(d){const c=window.Glosnia?.ctx?.();if(!c||c.state!=='running'||cicho())return;const t=c.currentTime+.01,l=.35+L()*.8,o=c.createOscillator(),f=c.createBiquadFilter(),v=c.createGain(),b=185+L()*40,g=.012*pow(1-d/1.35,1.3);o.type='sawtooth';o.frequency.setValueAtTime(b,t);for(let i=1;i<6;i++)o.frequency.linearRampToValueAtTime(b*(.93+L()*.16),t+l*i/5);f.type='bandpass';f.frequency.value=620;f.Q.value=.7;v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(max(.0002,g),t+l*.45);v.gain.exponentialRampToValueAtTime(.0001,t+l);o.connect(f).connect(v).connect(c.destination);o.start(t);o.stop(t+l+.03);o.onended=()=>v.disconnect()}
+  function bzz(d){if(!cicho())graj('mucha',.10*pow(max(0,1-d/1.35),1.3),{v:.95+L()*.15})}
 
   /* ---------- larwy, poczwarki, jajeczka ---------- */
   const wPek=(g,i)=>{const a=i*2.39996,q=.040*sqrt((i+.5)/12);return p.set(cos(a)*q*1.15,.030,.086+sin(a)*q*.62)};

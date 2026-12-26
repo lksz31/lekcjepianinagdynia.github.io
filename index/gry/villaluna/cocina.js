@@ -3,6 +3,7 @@
    U młynarzy gotuje Carmen, niesie garnek do stołu i nalewa całej rodzinie. Co i kiedy: cocina-dane.js.
    Kuchnie stoją: María przy piecu na prawej ścianie, młynarze przy piecu na lewej, Lola, Pedro, Luis, Inés i Luz – murowany blat przy lewej ścianie.
    Układ kuchni: x wzdłuż ściany (garnek −.20, talerz −.485, deska −.79), z od ściany ku kucharzowi (stoi w x −.46, z .80), y od podłogi. */
+import {graj} from './nagrania.js';
 import * as X from './silnik.js';
 import {DOMY,KUCHNIE,DODATKI,NARZ} from './izby.js';
 import {W_,kij,obrecz} from './obejscia.js';
@@ -90,7 +91,7 @@ const SIATKA=rz=>{const g=grupa(()=>{const N=11,M=12,f=u=>{const a=u*(PRO.length
 const MARCHEW=()=>[0,1,2,3,4,5,6].map(i=>plaster('zanahoria',i));
 
 export function stworzCocina(G){
-  const {npc,ja,P,zapisz,mow,doSiebie,lubGo,poznaj,szur,ton,DZ}=G,S=()=>G.S(),dom=G.dom,zak={},_a=V(),_b=V(),_q=new THREE.Quaternion(),_e=new THREE.Euler();let T=0;
+  const {npc,ja,P,zapisz,mow,doSiebie,lubGo,poznaj,DZ}=G,S=()=>G.S(),dom=G.dom,zak={},_a=V(),_b=V(),_q=new THREE.Quaternion(),_e=new THREE.Euler();let T=0;
   const danie=(K,dz=S().dz)=>K.o.d[dz%2?0:1],blisko=(p,z)=>max(0,1-hypot(p.x-ja.x,p.y-(ja.y||0)-1,p.z-ja.z)/z),wDomu=id=>(G.wewn()||'').replace(/2$/,'')===id;
   /* ---------- budowa ---------- */
   function buduj(id){const D=DOMY[id];if(!D?.wn||!D.KU&&!D.KUc)return null;const g=GDZIE[id],[x0,z0,ry]=g.o(D),kto=KTO[id],M=D.m.clone().multiply(macierz(0,PR,0)).multiply(macierz(x0,0,z0,ry)),gr=new THREE.Group();gr.matrixAutoUpdate=false;gr.matrix.copy(M);scena.add(gr);
@@ -219,7 +220,7 @@ export function stworzCocina(G){
 
   /* ---------- dźwięki: tylko z bliska ---------- */
   G.dzw=(K,co,o)=>{const p=o||K.poz,d=hypot(p.x-ja.x,p.z-ja.z),wsr=K.id==null||wDomu(K.id),g=max(0,1-d/8)*(wsr?1:DOMY[K.id]?.cel?.45:.10);if(g<.03)return;
-    if(co==='ciach'){szur(620,.045,.30*g,2.2);ton([190],.03,.09*g,'triangle')}else if(co==='plum'){szur(900,.10,.10*g,1.2);ton([340+Math.random()*160],.05,.05*g)}else if(co==='wrze'){const f=170+Math.random()*190;ton([f,f*1.35],.035,.020*g,'sine',.03);szur(1500,.30,.012*g,.7)}else if(co==='leje')szur(1300,.55,.075*g,1.1);else if(co==='gaz'){DZ.zapalka?.(1)}else if(co==='lyzka')ton([1750+Math.random()*300],.05,.018*g,'triangle');else if(co==='chlup'){szur(700,.16,.075*g,.9);szur(1500,.10,.03*g,1.2)}else if(co==='szor')szur(2300+Math.random()*500,.13,.035*g,.9);else if(co==='stuk'){ton([1250,2100],.05,.030*g,'triangle');szur(900,.03,.05*g,2)}else if(co==='gryz'){for(let i=0;i<3;i++)setTimeout(()=>szur(1900+i*300,.05,.11*g,1.6),i*170)}};
+    const Q={ciach:['noz',.22],plum:['kropla',.14,.75],wrze:['wrze',.05,1,.35],leje:['leje',.13,1,.9],lyzka:['naczynie',.06,1.2],chlup:['chlup',.13],szor:['szelest',.06,1.2,.25],stuk:['naczynie',.12]}[co];if(Q)graj(Q[0],Q[1]*g,{v:Q[2]||1,dl:Q[3]});else if(co==='gaz')DZ.zapalka?.(1);else if(co==='gryz')for(let i=0;i<3;i++)graj('gryz',.12*g,{za:i*.3})};
 
   /* gracz wyciera talerz ścierką: kto zmywał, dziękuje */
   function secar(K){G.zrob('susz',{id:K.id});G.dzw(K,'stuk');poznaj('secar','wycierać, suszyć',['Seco el plato con el paño.','Wycieram talerz ścierką.']);const q=npc[K.myj],py=P.coc??={},d=S().dz;if(q?.iz&&q.iz.s!=='spi'&&hypot(q.x-ja.x,q.z-ja.z)<6&&py['s'+K.myj]!==d){py['s'+K.myj]=d;lubGo(K.myj,.5);zapisz();setTimeout(()=>G.rzuca(K.myj,...FRIEGA[K.myj][1]),900)}}

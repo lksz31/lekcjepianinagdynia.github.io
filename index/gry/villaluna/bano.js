@@ -2,6 +2,7 @@
    (żabką, na plecach, kraulem, sama głowa nad wodą), wraca w to samo miejsce, otrząsa się i wyciera swoim ręcznikiem. Położenie w wodzie wynika z godziny gry, więc wszyscy
    widzą to samo. Ręcznik każdy przynosi z domu zwinięty pod pachą, wiesza, a potem zabiera i zostawia przy swoich drzwiach (do środka trafia, gdy nikt nie patrzy). Pływać może też osoba grająca (salto.js); drugiej osobie układa się wtedy ciało tak samo.
    Stoi tu: sznur między drzewami (33,1; 68,95) i (29,7; 66,5), nic więcej. Kto i kiedy: bano-dane.js. */
+import {graj} from './nagrania.js';
 import * as X from './silnik.js';
 import * as W from './swiat.js';
 import {KRAS,jezD} from './kras.js';
@@ -33,7 +34,7 @@ export function ulozPlywaka(q,w,dt){const m=q.b?.m,C=q.b?.chw;if(!m||!q.jest)ret
 const LUSTRO0=q=>q.lustro??LUSTRO;
 
 export function stworzBano(G){
-  const {npc,ja,P,LUDZIE,zapisz,mow,rzuca,lubGo,poznaj,szur,DZ}=G,S=()=>G.S(),st={},gl_=o=>max(0,1-hypot(o.x-ja.x,o.z-ja.z)/16),HD=()=>{const h=S().h;return h<5?h+24:h},dzien=()=>S().dz-(S().h<5?1:0);let T=0;
+  const {npc,ja,P,LUDZIE,zapisz,mow,rzuca,lubGo,poznaj,DZ}=G,S=()=>G.S(),st={},gl_=o=>max(0,1-hypot(o.x-ja.x,o.z-ja.z)/16),HD=()=>{const h=S().h;return h<5?h+24:h},dzien=()=>S().dz-(S().h<5?1:0);let T=0;
   /* ---------- krople i kręgi ---------- */
   const N=X.dotyk?60:150,r=rng(4417),K=new THREE.InstancedMesh(new THREE.SphereGeometry(1,6,4),new THREE.MeshStandardMaterial({color:0xe6f4f4,roughness:.15,transparent:true,opacity:.85}),N),kr_=Array(N).fill(null),o=new THREE.Object3D(),NIC=new THREE.Matrix4().makeScale(0,0,0);let kn=0,zywe=0;
   for(let i=0;i<N;i++)K.setMatrixAt(i,NIC);K.frustumCulled=false;K.visible=false;K.renderOrder=5;scena.add(K);
@@ -95,7 +96,7 @@ export function stworzBano(G){
     return O.wyc&&ziel[id]!==dzis&&h<O.out-.4?{...O.wyc,pilne:1,dokl:1,v:O.v||1.5,zaj:ZAW[id]}:{...naBrzegu(id),pilne:1,dokl:1,v:O.v||1.5}}
   /* po kąpieli najpierw do domu, odłożyć ręcznik */
   function doDomu(id,C){const O=OSOBY[id];if(!O?.wyc||C.proba||TOW[id].wzial!==dzis||odl[id]===dzis&&npc[id].zaj!==KLA[id])return null;const h=C.h<5?C.h+24:C.h;if(h>O.out+3)return null;const c=npc[id].zajRz?.z===KLA[id]?T-npc[id].zajRz.u.t0:0;if(c>2.3){odl[id]=dzis;return null}return{...przyDrzwiach(id).st,pilne:1,dokl:1,v:1.4,zaj:KLA[id]}}
-  const slychac=(q,f,d,g,kq)=>{const s=gl_(q);if(s>0&&!ja.jask)szur(f,d,g*s,kq)};
+  const slychac=(q,co,g,v=1)=>{const s=gl_(q);if(s>0&&!ja.jask)graj(co,g*s,{v})};
   /* zwraca {v,po}, dopóki prowadzi: od brzegu, przez wodę, do brzegu */
   function tyk(id,q,dt,t){const O=OSOBY[id];if(!O)return null;let w=st[id];const h=HD(),jd=dzisiaj().includes(id);
     if(!w){if(!jd||h<O.t0||h>=O.out-.06||q.iz||q.wDomu||q.cel||G.cel(id))return null;const d=hypot(q.x-O.brz[0],q.z-O.brz[1]),poza=!q.jest||ja.jask,sz=O.wyc&&ziel[id]===dzis&&hypot(q.x-O.wyc.x,q.z-O.wyc.z)<.6;if(d>.55&&!sz&&!(poza&&h>O.t0+.95))return null;if(G.rozm(id))return null;
@@ -116,12 +117,12 @@ export function stworzBano(G){
     /* na plecach płynie się głową do przodu, więc przodem ciała w przeciwną stronę */let kc=q.k;if(rozm)kc=atan2(ja.x-q.x,ja.z-q.z);else if(w.st==='otrzasa')kc=atan2(O.brz[0]-O.tor.x,O.brz[1]-O.tor.z);else if(O.typ==='chlapie'&&plyw){const l=npc[lista.includes('ines')?'ines':'maria'];kc=l&&st[l.id]?atan2(l.x-q.x,l.z-q.z):q.k}else if(O.typ==='grzbiet'&&plyw)kc=.9+h*.8;else if(w.kier!==undefined&&w.v>.05)kc=w.kier;
     if(O.typ==='oczy'&&blisko<11&&!rozm&&w.pl>.6){/* zauważony: patrzy, a z bliska znika pod wodą na chwilę */kc=atan2(ja.x-q.x,ja.z-q.z);w.nur=blisko<7&&(T%9)<2.6?-.30:-.03}
     q.k=obr(q.k,kc,1-exp(-dt*(w.pl>.5?1.7:4)));w.fz=(w.fz+dt*(w.typ==='kraul'?.62:w.typ==='zabka'?.46+.20*w.v:.5))%1;
-    /* plusk */w.kr-=dt*(w.pl>.4?.55+w.v*1.1:w.brodzi*w.v*2.2);if(w.kr<=0&&d2>.08&&q.jest){w.kr=1;krag(q.x+(r()-.5)*.1,q.z+(r()-.5)*.1,w.nur<-.2?1.5:O.typ==='oczy'?.8:1);if(w.pl<.5&&w.v>.2)slychac(q,900+r()*400,.22,.06,.7)}
-    const fl=(w.fz*2|0);if(fl!==w.fl){w.fl=fl;if(plyw&&w.typ==='kraul'&&blisko<45){const s=fl?-1:1;prysk(q.x+sin(q.k)*.75+cos(q.k)*s*.3,LUSTRO+.05,q.z+cos(q.k)*.75-sin(q.k)*s*.3,5,.7);slychac(q,820+r()*200,.26,.07,.6)}else if(w.typ==='zabka'&&!fl)slychac(q,640,.34,.04,.6)}
-    if(plyw&&O.typ==='chlapie'){const ch=(T/3.4+(q.f||0))%1;if(ch>.16&&w.ch<=.16&&blisko<45){prysk(q.x+sin(q.k)*.55,LUSTRO+.08,q.z+cos(q.k)*.55,16,1.05,sin(q.k)*1.7,cos(q.k)*1.7);krag(q.x+sin(q.k)*.6,q.z+cos(q.k)*.6,.9);slychac(q,1100,.38,.10,.6);}w.ch=ch}
+    /* plusk */w.kr-=dt*(w.pl>.4?.55+w.v*1.1:w.brodzi*w.v*2.2);if(w.kr<=0&&d2>.08&&q.jest){w.kr=1;krag(q.x+(r()-.5)*.1,q.z+(r()-.5)*.1,w.nur<-.2?1.5:O.typ==='oczy'?.8:1);if(w.pl<.5&&w.v>.2)slychac(q,'chlup',.10)}
+    const fl=(w.fz*2|0);if(fl!==w.fl){w.fl=fl;if(plyw&&w.typ==='kraul'&&blisko<45){const s=fl?-1:1;prysk(q.x+sin(q.k)*.75+cos(q.k)*s*.3,LUSTRO+.05,q.z+cos(q.k)*.75-sin(q.k)*s*.3,5,.7);slychac(q,'chlup',.12,.9)}else if(w.typ==='zabka'&&!fl)slychac(q,'chlup',.07,.75)}
+    if(plyw&&O.typ==='chlapie'){const ch=(T/3.4+(q.f||0))%1;if(ch>.16&&w.ch<=.16&&blisko<45){prysk(q.x+sin(q.k)*.55,LUSTRO+.08,q.z+cos(q.k)*.55,16,1.05,sin(q.k)*1.7,cos(q.k)*1.7);krag(q.x+sin(q.k)*.6,q.z+cos(q.k)*.6,.9);slychac(q,'plusk',.12,1.15);}w.ch=ch}
     w.oczy=rozm||blisko<9&&!plyw?[kl(atan2(sin(atan2(ja.x-q.x,ja.z-q.z)-q.k),cos(atan2(ja.x-q.x,ja.z-q.z)-q.k)),-1.1,1.1),.05]:[.35*sin(T*.23+(q.f||0)*3),.04];
     q.robi=lad?null:w.st==='otrzasa'?OTRZASA(n):w.st==='wraca'?WYCHODZI(n):w.st==='wchodzi'&&w.pl<.6?WCHODZI(n):CZYN[id];
-    if(w.st==='otrzasa'&&q.jest&&blisko<45){const s=sin(PI*kl(w.f/1.4,0,1));if(w.f<1.4&&(w.s0=(w.s0||0)+dt*70*s)>1){const i=w.s0|0;w.s0-=i;for(let j=0;j<i;j++){const g=r()*6.283,y=.25+r()*.65;kropla(q.x+cos(g)*.24*q.h,q.y+y*q.h,q.z+sin(g)*.24*q.h,cos(g)*(1.2+r()*1.6),.6+r()*1.4,sin(g)*(1.2+r()*1.6),.006+r()*.012)}}if(!w.szum){w.szum=1;slychac(q,1500,.9,.10,.8);setTimeout(()=>slychac(q,1900,.6,.07,.8),260)}}
+    if(w.st==='otrzasa'&&q.jest&&blisko<45){const s=sin(PI*kl(w.f/1.4,0,1));if(w.f<1.4&&(w.s0=(w.s0||0)+dt*70*s)>1){const i=w.s0|0;w.s0-=i;for(let j=0;j<i;j++){const g=r()*6.283,y=.25+r()*.65;kropla(q.x+cos(g)*.24*q.h,q.y+y*q.h,q.z+sin(g)*.24*q.h,cos(g)*(1.2+r()*1.6),.6+r()*1.4,sin(g)*(1.2+r()*1.6),.006+r()*.012)}}if(!w.szum){w.szum=1;slychac(q,'plusk',.15);setTimeout(()=>slychac(q,'chlup',.12),260)}}
     /* odzywa się z wody */if(blisko<13&&!ja.jask&&!rozm&&G.wolno()&&w.st==='plywa'&&w.f>1.5){const py=P.bano??={};if(py[id]!==dzis&&!(gadal>T)){py[id]=dzis;gadal=T+9;zapisz();rzuca(id,...Z_WODY[id]);q.mowi=1.7}}
     if(w.st==='otrzasa'&&PO_KAPIELI[id]&&blisko<11&&w.f>1.5&&!w.po){w.po=1;if(G.wolno())rzuca(id,...PO_KAPIELI[id])}
     const zyw=w.pl<.5&&w.st!=='otrzasa'?min(1,w.v/.7):0;q.krok+=w.v*dt*2.4;q.ide=zyw;if(lad)return{v:zyw};
