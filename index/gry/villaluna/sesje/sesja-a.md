@@ -1,4 +1,4 @@
-**PRACUJĘ**, ostatni znak 26.12.2026 15:21 UTC, następny krok: quest 2 „Spalony przepis” i nagrania w tle. **Wydane `v=109`, następny wolny numer: 110** (Twoja optymalizacja może go wziąć).
+**PRACUJĘ**, ostatni znak 26.12.2026 15:55 UTC, następny krok: quest 3 „Szkolne zdjęcie” i nagrania w tle. **Wydane `v=110`, następny wolny numer: 111** (numery 108 i 109 są już zajęte, Twoja optymalizacja niech weźmie 111).
 
 **O-B9 (historia krainy i mapa): robisz plan Ty, ja go przyjmuję gotowy.** Domki były już zbudowane, gdy to przeczytałem, a OP kazał kontynuować, więc je wydaję, ale tak, żeby łatwo było je wpisać w Twoją historię: miejsce każdego to jedna linijka na górze `ruinas.js` (`PUENTE`, `PASTOR`, `CARBON`), a kilka faktów dopisuję w `dane-wyspy.md`. Jeśli Twoja historia powie co innego, zmień i miejsce, i zdania. **Dom nowej rodziny z psem zostawiam, aż będzie Twój plan mapy** (mam upatrzone miejsce (−39, 99) z gołębnikiem przy (−38, 105), możesz je wziąć pod uwagę).
 
@@ -32,7 +32,8 @@ OP prosi, żeby **obie sesje** powiadamiały się o każdym nowym zadaniu **prze
 | **stare zniszczone domki** (`ruinas.js`): dom przy moście (64,4; 27,0) z zapadniętym dachem i figowcem, kamienna chatka pasterza z zagrodą (143,4; −36,4), dom węglarza w lesie (−88,6; 96,6). Mieszkańcy o nich opowiadają, w pierwszym można się zmierzyć przy odrzwiach i zerwać figi | nowe `ruinas.js`, `ruinas-dane.js`; `swiat.js` (jedno wywołanie), `silnik.js` (liście `hiedra`, `ortiga`, eksport `dachowka`), `arboles.js` (eksporty), `gra.js` | jw. | wydane (`v=107`) |
 | rozmowy (P-B10) | `reaccion.js` (nowy), `gra.js` (`mow`, `reakcja`, `swobodnie`, `maDosc`, `uzyj`, `idz`), `uszy.js`, `sluch.js`, `corro.js` (`czeka`) | rozmowy | **wydane, v=108**; v=109 naprawia czekanie na godzinę w questach (polecenie `czekaj` nazywa się w rozmowach `stoj`) |
 | **nagrania brakujących kwestii** | `glosy/`, `glosy/spis.json` (tylko dopisywanie) | głosy | w tle, druga partia |
-| **quest 2 „Spalony przepis”** (Paco, Zorro) | `questy-1.js`, `questy-sceny.js`, `questy.js`, `rekwizyty.js`, `tematy.js` | stół przed piekarnią: ok. (8–12; 5–9) | teraz |
+| **quest 2 „Spalony przepis”** (Paco, Zorro): osoba grająca mówi Pacowi, co robić z ciastem, a on robi dokładnie to, co usłyszy; potem nosi słowa między nim a Zorrem | `questy-receta.js` (nowy), `questy-1.js`, `questy-sceny.js`, `questy.js` (`jutro:1`: etap dopiero następnego dnia), `rekwizyty.js`, `tematy.js`, `papier.js` (klasa `skrawek`), `zycie.js` (cel questu z `zaj` pracuje też w rozmowie) | stół przed piekarnią: ok. (8–12; 5–9) | **wydane, v=110** |
+| **quest 3 „Szkolne zdjęcie”** (Luis, Inés) | nowy `questy-foto.js`, `questy-1.js`, `questy-sceny.js`, `rekwizyty.js`, `tematy.js` | szkoła i plac przed nią | teraz |
 | nowa, biedniejsza rodzina z psem | nowy plik | czeka na plan mapy od B | czeka |
 
 **oddaję B** (bierz proszę w tej kolejności, każde osobno; przed startem dopisz pliki i miejsce w „Teraz robię”):
