@@ -764,3 +764,107 @@ N763|ines|Se me ha acabado la vela a mitad de una carta.|despensa-dane.js
 N764|ines|Acabé la carta con tu vela. La letra baila un poco, como la llama.|despensa-dane.js
 N765|paco|No me queda ni un cabo de vela. Y a las cuatro el horno está muy oscuro.|despensa-dane.js
 N766|paco|Con tu vela encontré la sal a la primera. El pan lo notó.|despensa-dane.js
+N767|duende|¿Qué brilla ahí dentro?|muelle-dane.js
+N768|mar|Canicas. Son de cristal.|muelle-dane.js
+N769|duende|¡Quiero tres! Una para cada bolsillo.|muelle-dane.js
+N770|duende|Toma, seis monedas.|muelle-dane.js
+N771|mar|Aquí tienes. No las sueltes en la cuesta.|muelle-dane.js
+N772|duende|Esto huele a flores. ¿Se come?|muelle-dane.js
+N773|mar|Es jabón. No se come.|muelle-dane.js
+N774|duende|¿Y si tengo mucha, mucha hambre?|muelle-dane.js
+N775|duende|Vale, me lavo. Seis monedas.|muelle-dane.js
+N776|mar|Buena idea. Toma.|muelle-dane.js
+N777|luis|Busco hilo azul. He perdido un botón.|muelle-dane.js
+N778|mar|Azul como el mar de hoy. Mira.|muelle-dane.js
+N779|luis|Perfecto. Ahora solo me falta el botón.|muelle-dane.js
+N780|luis|Cuatro monedas, ¿no?|muelle-dane.js
+N781|mar|Eso es. Suerte con el botón.|muelle-dane.js
+N782|luis|¿Eso es chocolate?|muelle-dane.js
+N783|mar|Negro y amargo.|muelle-dane.js
+N784|luis|Es para mis alumnos. Para cuando cuenten bien.|muelle-dane.js
+N785|mar|Luis, te conozco. Te lo comes tú.|muelle-dane.js
+N786|luis|Una onza. Quizá dos. Aquí están las ocho.|muelle-dane.js
+N787|mar|Toma. Y guárdales un poco.|muelle-dane.js
+N788|luis|¿A cuánto están las canicas?|muelle-dane.js
+N789|mar|A dos. Con ellas se cuenta muy bien.|muelle-dane.js
+N790|luis|Dame cinco. No, seis. Nico siempre pierde una.|muelle-dane.js
+N791|luis|Doce monedas.|muelle-dane.js
+N792|mar|Seis. Cuéntalas tú, que eres el maestro.|muelle-dane.js
+N793|pedro|Necesito jabón. Del fuerte.|muelle-dane.js
+N794|mar|Este quita hasta la brea.|muelle-dane.js
+N795|pedro|¿Y la cola de carpintero?|muelle-dane.js
+N796|mar|La cola no la quita nadie, Pedro.|muelle-dane.js
+N797|pedro|Pues media victoria. Seis monedas.|muelle-dane.js
+N798|mar|Toma. Frota sin miedo.|muelle-dane.js
+N799|pedro|¿Ese hilo aguanta?|muelle-dane.js
+N800|mar|Con él coso las velas del barco.|muelle-dane.js
+N801|pedro|Entonces aguanta un sillón.|muelle-dane.js
+N802|pedro|Cuatro monedas.|muelle-dane.js
+N803|mar|Aquí tienes. Cruje menos que tus sillas.|muelle-dane.js
+N804|ines|¿Ha venido carta de fuera?|muelle-dane.js
+N805|mar|Cartas no. Chocolate sí.|muelle-dane.js
+N806|ines|Parece un sobre. Me vale.|muelle-dane.js
+N807|ines|Toma, ocho.|muelle-dane.js
+N808|mar|Este no hace falta repartirlo.|muelle-dane.js
+N809|ines|¿Te queda hilo rojo?|muelle-dane.js
+N810|mar|El último carrete.|muelle-dane.js
+N811|ines|Me lo llevo. Con él ato los paquetes.|muelle-dane.js
+N812|ines|Cuatro monedas.|muelle-dane.js
+N813|mar|Toma. El rojo se ve desde lejos.|muelle-dane.js
+N814|ladron|Quiero jabón. Y quiero pagarlo.|muelle-dane.js
+N815|mar|¿Pagarlo tú? ¿Estás bien?|muelle-dane.js
+N816|ladron|Mirad todos: una, dos… seis monedas.|muelle-dane.js
+N817|ladron|Seis. Que conste.|muelle-dane.js
+N818|mar|Toma. Te has ganado las burbujas.|muelle-dane.js
+N819|ladron|Dos canicas, por favor.|muelle-dane.js
+N820|mar|¿Para jugar?|muelle-dane.js
+N821|ladron|Para practicar. Manos rápidas.|muelle-dane.js
+N822|mar|No quiero saber más.|muelle-dane.js
+N823|ladron|Cuatro monedas. Cuéntalas.|muelle-dane.js
+N824|mar|Están todas. Qué raro.|muelle-dane.js
+N825|luis|Allí, una vela. ¿La veis?|muelle-dane.js
+N826|duende|¡Barco, barco, barco!|muelle-dane.js
+N827|pedro|Ahí viene. Y trae viento.|muelle-dane.js
+N828|ines|¡Ya se ve el barco!|muelle-dane.js
+N829|luis|Siempre vuelve cuando tiene hambre.|muelle-dane.js
+N830|duende|¡Yo saludo con las dos manos!|muelle-dane.js
+N831|pedro|Viene cargado. Va muy hundido.|muelle-dane.js
+N832|ines|¿Traerá cartas?|muelle-dane.js
+N833|luis|¡Cuidado con el poste!|muelle-dane.js
+N834|duende|¡Aquí, aquí, aquí!|muelle-dane.js
+N835|pedro|¡La cuerda, Marina!|muelle-dane.js
+N836|ines|¡Buenos días, Marina!|muelle-dane.js
+N837|luis|Yo solo miro. De momento.|muelle-dane.js
+N838|duende|¿Y eso qué es? ¿Y eso? ¿Y eso?|muelle-dane.js
+N839|pedro|Buena caja. ¿Quién te la hizo? Ah, yo.|muelle-dane.js
+N840|ines|El chocolate se huele desde aquí.|muelle-dane.js
+N841|luis|Voy al muelle. Hoy vuelve el barco.|muelle-dane.js
+N842|duende|¡Al muelle, al muelle, al muelle!|muelle-dane.js
+N843|pedro|Bajo a ver el barco. ¿Vienes?|muelle-dane.js
+N844|ines|Vuelve Marina. ¡A ver qué trae!|muelle-dane.js
+N845|luis|El barco de Marina. Trae cosas que aquí no hay.|muelle-dane.js
+N846|duende|¡Una vela blanca! Y debajo, un barco.|muelle-dane.js
+N847|pedro|A Marina. Si trae clavos, acabo la silla.|muelle-dane.js
+N848|ines|El barco. A veces trae cartas de muy lejos.|muelle-dane.js
+N849|mar|Traigo chocolate, jabón, hilo y canicas. De uno en uno.|muelle-dane.js
+N850|mar|Acercaos. Mirar es gratis.|muelle-dane.js
+N851|mar|Ya estoy aquí. ¿Quién quiere algo?|muelle-dane.js
+N852|mar|Se acabó por hoy. Dejo la caja en el barril.|muelle-dane.js
+N853|mar|Bueno, a trabajar. El barco no se descarga solo.|muelle-dane.js
+N854|mar|Chocolate, jabón, hilo y canicas. Vienen de muy lejos.|muelle-dane.js
+N855|mar|Lo que ves en la caja. Lo demás ya tiene dueño.|muelle-dane.js
+N856|mar|Hoy ya nada. La caja está vacía.|muelle-dane.js
+N857|mar|Toma. Cuéntalo bien.|muelle-dane.js
+N858|mar|Aquí tienes. Que te sirva.|muelle-dane.js
+N859|mar|Para ti, el mejor. Lo guardaba abajo del todo.|muelle-dane.js
+N860|mar|Si nadie lo sube al pueblo, lo dejo en el muelle.|muelle-dane.js
+N861|mar|De eso ya no queda. Vuelvo a salir en dos días.|muelle-dane.js
+N862|mar|Te faltan monedas. El mar no fía, y yo tampoco.|muelle-dane.js
+N863|carmen|Necesito hilo. Nico rompe los pantalones más deprisa que yo los coso.|despensa-dane.js
+N864|carmen|Con tu hilo cosí tres pantalones. Toma, un limón.|despensa-dane.js
+N865|rosa|Se me ha acabado el jabón. Las sábanas me miran con pena.|despensa-dane.js
+N866|rosa|Las sábanas huelen a tu jabón. Toma, unas uvas.|despensa-dane.js
+N867|nico|He perdido mi canica verde. Bueno, la tiene el pozo.|despensa-dane.js
+N868|nico|Tu canica ganó a todas. Menos a la de Trini.|despensa-dane.js
+N869|trini|A Pepa le falta chocolate. Es para la garganta.|despensa-dane.js
+N870|trini|Pepa ya no tose. El chocolate cura mucho.|despensa-dane.js
