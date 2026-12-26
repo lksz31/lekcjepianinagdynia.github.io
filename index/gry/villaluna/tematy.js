@@ -2,6 +2,62 @@
    Wiersz: zdanie | temat w dymku | znaczenie | inne słowa, po których widać, że mowa o tym samym.
    Bez tematu: zdanie od czapy. Mieszkaniec je zrozumie, jeśli ktoś naprawdę tak powie, ale nic do niego nie zachęca. */
 const T=`
+¿Qué se ha quemado?|quemarse|spalić się|quemado quemar fuego humo
+¿Estaba escrita?|escribir|pisać|escrita letras papel
+¿Queda algo?|quedar|zostać|queda resto trozos
+El horno tenía hambre.
+Voy a mirar los dibujos.|los dibujos|rysunki|mirar ver voy dibujo
+Harina, agua y sal.|la harina|mąka|agua sal
+Un saco, una jarra… y nieve.|la nieve|śnieg|saco jarra blanco
+Las manos doblan la masa.|doblar|składać|manos masa
+Aquí alguien cuenta algo.|contar|liczyć|cuenta números rayas tres
+La masa duerme.|dormir|spać|masa noche descansa
+Hay que esperar.|esperar|czekać|tiempo paciencia
+Esto lo dibujó otra persona.|dibujar|rysować|dibujó otra persona mano
+¿Una cola? ¿De quién?|la cola|ogon|quién zorro gato
+¿Qué le falta a este pan?|faltar|brakować|falta pan
+Hay una cola dibujada en la esquina.|la cola|ogon|esquina dibujo zorro
+¿Quién más trabajaba aquí?|trabajar|pracować|quién más ayudante antes
+El pan tiene novia.
+Le pregunto yo.|preguntar|pytać|pregunto zorro voy
+¿Este dibujo es tuyo?|el dibujo|rysunek|tuyo cola horno
+¿Por qué te fuiste?|marcharse|odejść|fuiste irse por qué
+Paco no sabe terminar el pan.|terminar|kończyć|pan falta mitad ayuda
+¿Robaste tú el dinero?|robar|kraść|dinero caja ladrón
+Se lo digo.|decir|powiedzieć|digo claro vale
+Mejor díselo tú.|tú mismo|ty sam|díselo mejor habla
+Traigo un recado de El Zorro.|el recado|wiadomość do przekazania|zorro traigo mensaje dice
+Dice que os la dio a los dos y que no tocó la caja.|los dos|obaj|dio caja tocó
+Dice que quiere hacer pan contigo otra vez.|contigo|z tobą|hacer pan otra vez volver
+Dice que lo siente mucho.|sentirlo|żałować, być przykro|siente perdón disculpa
+¿Cuánto costó ese reloj?|el precio|cena|cuánto costó reloj dinero
+Olvida el dinero. Primero, el pan.|olvidar|zapomnieć|olvida dinero primero pan
+El reloj es un pan con números.
+Cuenta las veces que se dobla la masa.|doblar|składać|veces masa rayas dibujo
+Cuenta los gatos.|los gatos|koty|gato
+Voy a buscarlo.|buscar|szukać|voy zorro ahora
+Paco te necesita. Ven a la panadería.|necesitar|potrzebować|paco ven panadería ayuda
+Esas palabras no eran tuyas. Eran mías.|la verdad|prawda|palabras mías mentira inventé
+Paco no entendió bien.|entender|rozumieć|paco mal entendió
+Díselo tú. Tiene que saberlo.|saber|wiedzieć|díselo contar verdad tiene
+Hoy no se lo digas.|callar|milczeć|no digas secreto hoy
+Por la puerta, como todos.|la puerta|drzwi|todos entrar
+Por detrás, para que no te vean.|detrás|z tyłu|atrás escondido vean
+Por la sopa.
+Tú, Paco. Es tu casa.|Paco|Paco|tú casa
+El Zorro. Son sus manos.|El Zorro|Zorro|manos sus
+Los dos juntos.|juntos|razem|los dos
+¿Estás contento, Paco?|contento|zadowolony|feliz estás
+¿Por qué lo apagaste?|apagar|gasić|por qué apagaste horno
+No tienes que contarlo.|no hace falta|nie trzeba|contarlo tranquilo tienes
+No. Esas palabras eran mías.|la verdad|prawda|no palabras mías
+Sí, lo dijo él.|decir|powiedzieć|sí dijo
+Lo hemos hecho.|conseguir|osiągnąć, dopiąć swego|hemos hecho bien
+¿Hacemos el pan?|el pan|chleb|hacemos hacer empezamos
+¿Cómo eran los dibujos?|los dibujos|rysunki|cómo eran repetir
+Hasta mañana.|mañana|jutro|hasta adiós
+¿Doblamos la masa?|la masa|ciasto|doblamos doblar empezamos
+¿Cómo era la canción?|la canción|piosenka|cómo era letra paco
 ¿Quién vivía en la casa rota del puente?|la casa rota|zniszczony dom|vivir puente familia quién
 ¿De quién era el refugio de piedra?|el refugio|schronienie|refugio piedra pastor padre
 ¿Por qué se cayó el tejado de la casa del puente?|el tejado|dach|caer tejado casa puente teja

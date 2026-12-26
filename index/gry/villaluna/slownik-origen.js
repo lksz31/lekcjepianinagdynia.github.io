@@ -292,6 +292,7 @@ automático|automatyczny|gr. automatos „samorzutny”
 azul|niebieski|pers. lāzaward „lapis lazuli”; por. „lazur”
 bajo|niski|łac. bassus; por. „bas”
 barato|tani|od baratar „handlować”
+útil|przydatny, pożyteczny|łac. utilis, od uti „używać”
 regular|taki sobie, zwykły|łac. „regularis”, od „regula” – reguła; na «¿Qué tal?» znaczy: tak sobie
 violeta|fioletowy|od la violeta „fiołek”
 lila|liliowy|przez francuski z arabskiego līlak „bez”
@@ -1385,6 +1386,10 @@ la espalda|plecy|łac. spatula „łopatka”
 el espejo|lustro|łac. speculum; por. „spekulacja”
 la espuma|piana|łac. spuma
 la esquina|róg (ulicy, domu)|z germańskiego
+el recado|wiadomość do przekazania; sprawunek|od recaudar „zebrać, odebrać”
+la colección|kolekcja, zbiór|łac. collectio, od colligere „zbierać”
+la disculpa|przeprosiny; wymówka|od disculpar: dis- + culpa „wina”
+la gracia|wdzięk; tener gracia: być zabawnym|łac. gratia „wdzięk, życzliwość”
 la esperanza|nadzieja|od esperar
 el estante|półka|łac. stans „stojący”
 la estantería|regał|łac. stans „stojący”
@@ -2281,6 +2286,7 @@ llenar|napełniać|od lleno „pełny”
 llevar|nosić, zanosić, prowadzić|łac. levare „podnosić”
 llorar|płakać|łac. plorare
 llover|padać (o deszczu)|łac. pluere|ue
+nevar|padać (o śniegu)|łac. nivare, od nix „śnieg”|ie
 lograr|osiągać, zdołać|łac. lucrari „zyskiwać”
 madrugar|wstawać bardzo wcześnie|łac. ludowa maturicare, od maturare „przyspieszać”
 mandar|kazać, rządzić; wysyłać|łac. mandare; por. „mandat”
