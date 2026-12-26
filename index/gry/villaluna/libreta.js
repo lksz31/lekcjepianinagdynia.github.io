@@ -3,13 +3,14 @@
    znaczenie i samo słowo. Każde sprawdzone słowo zostaje w dzienniku; na lewej stronie są wcześniejsze. Notes (zwykłe A5) trzyma
    prawa łapa po prawej stronie widoku, a kamera w rozmowie skręca w prawo, więc rozmówca stoi po lewej i nic go nie zasłania (cel).
    W rozmowie jest otwarty do końca rozmowy, w marszu zamyka się, gdy się odejdzie.
-   Dotknięte hasło mówi głos, wcześniejsze słowo otwiera się znowu, a dotknięty pusty papier zamyka dziennik. */
+   Usta narysowane przy haśle każą naszej postaci je powiedzieć; samo dotykanie słów niczego nie czyta. Słowo dotknięte drugi raz zostaje
+   oznaczone jako trudne (na czerwono). Wcześniejsze słowo otwiera się znowu, a dotknięty pusty papier zamyka dziennik. */
 import {THREE,rng} from './silnik.js';import {Karta,STYLE} from './papier.js';import {stworzDlonie,chwytKartki} from './dlonie.js';import {bryla,CUADERNO} from './kieszen.js';
 const {PI,sin,cos,min,max,exp,hypot}=Math,kl=(x,a=0,b=1)=>min(b,max(a,x)),gl=x=>{x=kl(x);return x*x*(3-2*x)},mix=(a,b,t)=>a+(b-a)*t;
 const REKA='Caveat,"Segoe Print","Bradley Hand",cursive',PX=600,N=12;
 STYLE.libreta={tlo:null,txt:'#33313a',es:'#1c4f9c',h:'#a43a22',guz:'#0000',waz:'#0000',gt:'#a43a22',kr:'#b99a63',kroj:REKA,podkr:1};
 const goleSl=t=>t.toLowerCase().replace(/^(el|la|los|las) /,'');
-export function stworzLibrete({gUI,P,el,esT,DZ,Slownik,Wyr,mow,zapisz,dzien,wyglad,pion,spokojnie,drobne,zdjecia=()=>[]}){
+export function stworzLibrete({gUI,P,el,esT,DZ,Slownik,Wyr,mow,usta,zapisz,dzien,wyglad,pion,spokojnie,drobne,zdjecia=()=>[]}){
   /* W, H: strona; UCH: o ile strony odchylają się ku patrzącemu; ILE: ile wcześniejszych słów widać */
   const W=pion?.212:.250,H=W*210/148,UCH=.13,ILE=pion?3:9,PH=Math.round(PX*H/W),G=new THREE.Group(),PR=new THREE.Group(),LE=new THREE.Group();G.add(PR,LE);PR.rotation.y=-UCH;
   const sek=el('section','sr'),sekL=el('section','sr');sek.hidden=sekL.hidden=true;sek.setAttribute('aria-label','El cuaderno');sek.setAttribute('aria-live','polite');sekL.setAttribute('aria-label','Palabras de antes');document.body.append(sek,sekL);G.visible=false;gUI.add(G);
@@ -63,7 +64,7 @@ export function stworzLibrete({gUI,P,el,esT,DZ,Slownik,Wyr,mow,zapisz,dzien,wygl
     else if(l.length){Object.assign(q,{es:l[0].l,pl:l[0].pl,h0:l[0],id:l[0].l,inne:l.slice(1,3)});if(l[0].l.includes(' '))q.sl=Wyr.rozbij(goleSl(l[0].l))||[]}
     else Object.assign(q,{es:t,brak:1});q.zd=P.zd?.[t]||P.zd?.[q.id];return q}
   /* zapis: wyrażenie zamiast samego słowa; drobne słowa (el, de, y) i imiona nie zaśmiecają listy */
-  function zapamietaj(q){if(q.brak||!q.id||/^imię: /.test(q.pl)||q.id===q.h0?.l&&drobne.has(q.t.toLowerCase()))return;P.trudne??={};delete P.trudne[q.id];P.trudne[q.id]={pl:q.pl,n:dzien()};const k=Object.keys(P.trudne);if(k.length>400)delete P.trudne[k[0]];zapisz()}
+  function zapamietaj(q,wazne){if(q.brak||!q.id||/^imię: /.test(q.pl)||!wazne&&q.id===q.h0?.l&&drobne.has(q.t.toLowerCase()))return;P.trudne??={};const t=wazne||P.trudne[q.id]?.t;delete P.trudne[q.id];P.trudne[q.id]={pl:q.pl,n:dzien(),...(t?{t:1}:{})};const k=Object.keys(P.trudne);if(k.length>400)delete P.trudne[k[0]];zapisz()}
   /* co jest na lewej stronie: podpięte zdjęcie albo same słowa. Zmienia się dopiero, gdy przykryje ją przerzucana kartka */
   /* foto: 1 – świeże zdjęcie w lewej łapie, 2 – przegląda się podpięte zdjęcia (alb), żeby któreś wyjąć */
   let foto=0,lewaF=null,lewaK='',prawaF=null,prawaK='',alb=null,poKartce=null;
@@ -71,9 +72,9 @@ export function stworzLibrete({gUI,P,el,esT,DZ,Slownik,Wyr,mow,zapisz,dzien,wygl
   function prawaStrona(){const f=foto===2&&prawaF&&obraz(prawaF)?prawaF:null,k=f?f.id+(f.id===wyjete):'';if(k===prawaK)return;prawaK=k;const g=papier(zbud.c0,0);if(f)podpiete(g,f);zbud.gora.material.map.needsUpdate=true}
   let q=null,tem=null,cel=null,czeka=0,pole=null,hist=[],otw=false,wid=0,fl=null,pisze=0,start=[0,0],byla=0,po=0,czas=0;
   const pol=(e,t,k='')=>{const p=el(e,k,t);p.lang='pl';return p},hisz=(e,t,k='')=>{const p=el(e,k,t);p.lang='es';return p},odst=h=>{const o=el('div','odstep');o.dataset.h=h;return o};
-  function tresc(){if(!q){sek.replaceChildren();sek.hidden=false;if(!pion)lewa();return zmiesc(K,sek,0)}const d=[esT(q.es)];if(q.brak)d.push(hisz('p','Esta palabra no está en el diccionario.'));else{const p=pol('p','','tlum');/* wyrażenie tak, jak stoi w słowniku */if(q.baza)p.append(hisz('em',q.baza),' – ');p.append(q.pl);d.push(p)}if(q.uwaga)d.push(pol('p',q.uwaga));
+  function tresc(){if(!q){sek.replaceChildren();sek.hidden=false;if(!pion)lewa();return zmiesc(K,sek,0)}const d=[esT(q.es)];if(P.trudne?.[q.id]?.t)d[0].classList.add('trudne');/* usta stoją przy tym, co naprawdę da się powiedzieć: przy haśle, a gdy go nie nagrano, przy formie podstawowej albo przy samym słowie */let us=usta(q.es,q.h0?.l);if(us){d[0].append(' ',us);us=null}else us=1;const zUst=(e,t)=>{if(!us||!t)return;const u=usta(t);if(u){us=null;e.append(' ',u)}};if(q.brak)d.push(hisz('p','Esta palabra no está en el diccionario.'));else{const p=pol('p','','tlum');/* wyrażenie tak, jak stoi w słowniku */if(q.baza){p.append(hisz('em',q.baza),' – ')}p.append(q.pl);zUst(p,q.baza);d.push(p)}if(q.uwaga)d.push(pol('p',q.uwaga));
     const opis=(h,u)=>{const o=[h.inf,h.o].filter(Boolean).join(' · ');if(o){const p=pol('small',o);p.dataset.waga=u;d.push(p)}};if(q.h0)opis(q.h0,2);
-    if(q.h){d.push(odst(14));const p=el('p',''),b=hisz('em',q.h.l);p.append(b,pol('span',' – '+(q.swoje&&!q.h.pl.includes(q.swoje)&&q.swoje!=='się'?q.swoje+'; ':'')+q.h.pl));d.push(p);opis(q.h,2)}
+    if(q.h){d.push(odst(14));const p=el('p',''),b=hisz('em',q.h.l);p.append(b,pol('span',' – '+(q.swoje&&!q.h.pl.includes(q.swoje)&&q.swoje!=='się'?q.swoje+'; ':'')+q.h.pl));zUst(p,q.h.l);d.push(p);opis(q.h,2)}
     q.sl.forEach(([es,pl],i)=>{const p=el('p','');p.append(hisz('span',es),pol('span',' – '+pl));p.dataset.waga=i>2?4:3;d.push(p)});
     q.inne.forEach(h=>{const p=el('p','');p.append(hisz('em',h.l),pol('span',' – '+h.pl));p.dataset.waga=4;d.push(p)});if(q.zd){const a=esT(q.zd[0]),b=pol('p',q.zd[1]);a.classList.add('mniej');a.dataset.waga=b.dataset.waga=3;d.push(a,b)}
     /* słowo z dymka: ratunek dla kogoś, kto nie wie, jak zacząć, i dla tych, którzy wolą nie mówić */
@@ -98,7 +99,7 @@ export function stworzLibrete({gUI,P,el,esT,DZ,Slownik,Wyr,mow,zapisz,dzien,wygl
   function pokaz(n,te,wstecz){tem=te||null;const nowa=!otw;if(q&&q.id!==n?.id){hist=hist.filter(x=>x.id!==q.id&&x.id!==n?.id).slice(-11);if(!q.brak)hist.push({id:q.id,es:q.baza||q.es,pl:q.pl,q})}przerzuc(nowa?4:foto?1:3,nowa,wstecz);q=n;tresc();if(nowa){otw=true;czas=0;cover=0;lewaStrona()}}
   const L={otwarta:()=>otw,widac:()=>G.visible,
     /* te: dymek, z którego jest słowo */
-    szukaj(t,wyr,te,x=0,z=0){zbuduj();ubierz();const n=haslo(t,wyr);start=[x,z];po=0;foto=0;if(otw&&q&&q.id===n.id&&q.t.toLowerCase()===t.toLowerCase()&&!te)return L.powiedz();zapamietaj(n);pokaz(n,te)},
+    szukaj(t,wyr,te,x=0,z=0){zbuduj();ubierz();const n=haslo(t,wyr);start=[x,z];po=0;foto=0;if(otw&&q&&q.id===n.id&&q.t.toLowerCase()===t.toLowerCase()&&!te)return L.oznacz();zapamietaj(n);pokaz(n,te)},
     /* przy świeżym zdjęciu (odbitka.js) notes czeka otwarty na pustej stronie */
     otworz(x=0,z=0){zbuduj();ubierz();if(otw)return;start=[x,z];po=0;foto=1;wyjete='';hist=[];q=null;const l=zdjecia();lewaF=l[0]||null;wczytaj();pokaz(null)},
     /* strony z podpiętymi zdjęciami, od najnowszego; wybierz(f, lewa): dotknięto zdjęcia */
@@ -114,6 +115,7 @@ export function stworzLibrete({gUI,P,el,esT,DZ,Slownik,Wyr,mow,zapisz,dzien,wygl
     wpisz(es,pl,o){zbuduj();ubierz();const n=Object.assign(haslo(goleSl(es),[es,pl]),o);if(otw&&q&&q.id===n.id)return L.powiedz();pokaz(n)},
     brawo(){if(q){q.brawo=1;tresc()}},
     powiedz(t){if(t||q)mow(t||q.es)},
+    /* drugie dotknięcie: trudne słowo, na czerwono */oznacz(){if(!q||q.brak)return;const byl=P.trudne?.[q.id]?.t;zapamietaj(q,1);if(!byl){DZ.slowo();tresc();pisze=1}},
     /* zdj: do środka idzie zdjęcie, więc najpierw zamyka się okładka, a dopiero potem notes opada */
     zamknij(zdj){if(!otw)return;otw=false;byla=0;po=0;tem=null;czeka=zdj?1:0;DZ.kartkuj(.5)},
     /* rozm: trwa rozmowa; wolno: nic większego nie zasłania notesu; dol: górna krawędź napisu na dole */
@@ -140,7 +142,7 @@ export function stworzLibrete({gUI,P,el,esT,DZ,Slownik,Wyr,mow,zapisz,dzien,wygl
       const r=K.traf(prom),a=!r&&!pion?KL.traf(prom):null;if(r||a){const t=r||a;return t.s||t.b?t:{pusto:1}}return prom.intersectObjects([zbud.lewa],false).length?{pusto:1}:null},
     nad(s){K.nad(s&&!s.dl&&K.slowa.includes(s)?s:null);KL.nad(s&&KL.slowa.includes(s)?s:null)},
     tknij(r){if(foto===2)return r.foto?alb.wybierz(r.foto,r.lewa):r.s?L.powiedz(r.s.a?.e?.dataset?.id||r.s.t):void L.obroc(r.lewa?-1:1);if(r.b)return r.b.click();if(!r.s)return L.zamknij();/* wcześniejsze słowo otwiera się znowu */const e=r.s.a?.e,id=e?.dataset?.id;if(id){const h=hist.find(x=>x.id===id);return pokaz(h?h.q:haslo(id,[id,P.trudne[id]?.pl||'']),null,true)}
-      /* hasło mówi się całe, a z reszty strony to słowo, którego się dotknęło */L.powiedz(!e||e===sek.firstElementChild?q.es:e.classList.contains('tlum')&&q.baza?q.baza.replace(/ \+ .*/,''):e.classList.contains('es')?e.textContent:r.s.t)},
+      /* dotknięte hasło zaznacza się jako trudne, a inne słowo z tej strony wyszukuje się tak samo jak słowo z rozmowy */if(!e||e===sek.firstElementChild)return L.oznacz();L.szukaj(r.s.t,null,null,...start)},
     /* miejsce zajęte na ekranie, dla dymków */
     cel:()=>otw?cel:null,pole:()=>pole,okladka:()=>cover,lewaLapa,obraz,otwieraSie:()=>!!fl||otw&&cover<.98,
     /* miejsce zdjęcia na prawej stronie, w układzie kart; wys: o ile niżej, z: jak wysoko nad papierem */

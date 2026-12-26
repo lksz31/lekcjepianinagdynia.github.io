@@ -42,7 +42,9 @@ export function stan(e,t){const c=e.cw.filter(c=>t>=c.t0).at(-1);if(!c)return nu
 export const rysunki=e=>{const c=e.cw.at(-1),r=c.it.b.rys?c.z.filter(z=>z.co==='r').slice(-2):[];return r.length?{c,it:c.it,el:r.map(z=>({co:'r',i:z.i,n:1,p:1,goly:1})),u:0}:null};
 export const brawo=(e,k)=>BRAWO[(e.dz+k+e.b)%BRAWO.length];
 /* ile trwa odpowiedź Luisa po tym, co powie osoba na krześle */
-export const poOdp=(e,k,ok)=>{const q=e.cw[k].it.q;return dlugosc((ok?q.bien:q.fin)[0])+.5+(ok?2.3:.4)};
+/* co Luis mówi po odpowiedzi; im: imię ucznia, gdy tym razem zwraca się do niego po imieniu, po dobrej odpowiedzi wesoło, po złej smutno */
+export const ocena=(q,ok,im)=>{const l=ok?q.bien:q.fin;if(!im)return l;const a=!ok?[`Ay, ${im}, no pasa nada. `,`Oj, ${im}, nic nie szkodzi. `]:/muy bien/i.test(l[0])?[`¡Eso es, ${im}! `,`Właśnie tak, ${im}! `]:[`¡Muy bien, ${im}! `,`Bardzo dobrze, ${im}! `];return[a[0]+l[0],a[1]+l[1]]};
+export const poOdp=(e,k,ok,im)=>dlugosc(ocena(e.cw[k].it.q,ok,im)[0])+.5+(ok?2.3:.4);
 /* ---------- tłumaczenia form z tablicy ---------- */
 export const OSOBY=['yo','tú','él, ella','nosotros','vosotros','ellos, ellas'],OSOBY_PL=['ja','ty','on, ona','my','wy','oni, one'];
 const F={presente:{tener:'mam|masz|ma|mamy|macie|mają',cenar:'jem kolację|jesz kolację|je kolację|jemy kolację|jecie kolację|jedzą kolację',llamar:'wołam|wołasz|woła|wołamy|wołacie|wołają',comer:'jem|jesz|je|jemy|jecie|jedzą',ser:'jestem (kimś)|jesteś (kimś)|jest (kimś)|jesteśmy (kimś)|jesteście (kimś)|są (kimś)',estar:'jestem (gdzieś, jakoś)|jesteś (gdzieś, jakoś)|jest (gdzieś, jakoś)|jesteśmy (gdzieś, jakoś)|jesteście (gdzieś, jakoś)|są (gdzieś, jakoś)',ir:'idę|idziesz|idzie|idziemy|idziecie|idą',querer:'chcę|chcesz|chce|chcemy|chcecie|chcą'},

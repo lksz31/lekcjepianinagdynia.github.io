@@ -1,9 +1,17 @@
-# Imiona osób grających do nagrania (dla sesji A). Każde imię to osobny, krótki plik, a zdanie po nim jest zwykłym nagraniem, które już jest.
-# Tekst do modelu i klucz w glosy/spis.json: ¡Imię!  (np. ¡Zosia! → klucz liczony z „¡zosia!”), te same przepisy głosów co zawsze.
-# WAŻNE: polskie imiona z językiem <pl>…</pl>, nie <es>: po hiszpańsku „Zosia” brzmi jak „Socia”, „Szymon” jak „Simon”. Hiszpańskie z <es>.
-# Głosy: rosa, paco, benito, carmen, maria, ines, luis, pedro, mar, duende, luz, ladron, kram. Bez nico i trini (głosy dzieci osobno).
-# Cisza na brzegach obcięta do ok. 0,05 s z przodu i 0,08 s z tyłu; głośność jak zwykle (gra sama ścisza imię do 0,78).
-# Kolejność według ważności: najpierw pierwsze 40.
+# Zdania z imieniem do nagrania (dla sesji A). NOWY SPOSÓB (zatwierdzony przez OP 26.12): całe zdanie z imieniem powstaje naraz,
+# jednym głosem i z jedną melodią; polską wymowę mają tylko litery imienia. Nie nagrywać samego „¡Zosia!” (to stara, odrzucona wersja).
+# Program: sesje/imie-w-zdaniu.py (funkcja `jeden`; bierze Twój model i Twoje przepisy głosów). W zdaniu imię stoi w {}.
+# Klucz w glosy/spis.json liczy się zwyczajnie z gotowego zdania, np. z „Hola, Zosia.” – gra sama je znajdzie.
+#
+# Każdy głos (rosa, paco, benito, carmen, maria, ines, luis, pedro, mar, duende, luz, ladron, kram), dwa zdania na imię:
+#   Hola, {X}.                      zwykle: tempo 1, siła .11
+#   ¡Eh, {X}!                       wołanie: tempo .9, ton +1.2 półtonu, powyżej 1500 Hz +5 dB, siła .15
+# Tylko luis, trzy zdania więcej:
+#   A ver, {X}, dinos tú.           zwykle
+#   Ay, {X}, no pasa nada.          smutno: tempo .88, ton −.8 półtonu, siła .085
+#   ¡Muy bien, {X}!                 wesoło: tempo 1.03, ton +.8 półtonu, siła .12
+# Najwyżej ok. 10 kroków, z trzech prób ta bez przerwy przed imieniem. Imiona z „es” w całości z <es>. Bez nico i trini.
+# Pierwsze 40 imion to 1160 krótkich plików (ok. 9 MB); reszta kiedyś. Od najważniejszych.
 # jezyk|imię
 
 pl|Ola

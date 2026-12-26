@@ -74,7 +74,8 @@ export function stworzGoscine(G){
     // wstawanie z łóżka
     if((q.lt||0)>0&&iz.s!=='spi'){q.lt=max(0,q.lt-dt/1.3);lezy(q,D,dt);if(!q.lt){q.b.spi?.(false);if(kol[id])kol[id].visible=false;q.x=D.L.bok.x;q.z=D.L.bok.z}return{lezy:1}}
     if(iz.s==='spi'){if(c!=='spi'){iz.s='idzie';iz.do=null;iz.tr=[];return{lezy:1}}q.lt=min(1,(q.lt||0)+dt/1.4);lezy(q,D,dt);return{lezy:1}}
-    // przyłapanie: raz zobaczona obca osoba nie zostaje bez pytania
+    // przyłapanie: raz zobaczona obca osoba nie zostaje bez pytania; kto zna jej imię, woła ją po imieniu, i to zdanie przygotowuje się zawczasu
+    if(tuJa()!==D.id)iz.szyk=0;else if(!iz.szyk&&!dozw(id)){iz.szyk=1;G.szykuj(id,GOSC[id][S().h>20.5||S().h<6.6?'noche':'dia'][0])}
     if(tuJa()===D.id&&!dozw(id)&&!G.otwarte()&&!ja.sen&&(iz.kogo!=null||!['stoi','pilnuje'].includes(iz.s))){const w=widzi(q);iz.widz=max(0,(iz.widz||0)+(w?w*dt:-dt*.5));if(iz.widz>.55){iz.widz=0;zlap(id,q)}}
     if(iz.s==='siedzi'){if(c!=='siedzi'&&!rozm){q.siad=0;q.cel=null;const m=dokad(D,'siedzi');iz.s='idzie';iz.do=null;iz.tr=[{x:m.x,z:m.z}];return{v:0}}return{v:G.podejdz(q,dt)}}
     // przyłapana może być też druga osoba: wtedy gospodarz pilnuje jej, a nie mnie
@@ -100,7 +101,7 @@ export function stworzGoscine(G){
   function obudz(id,p){const q=npc[id],D=uSiebie(id);if(naDworze(q)||['szuka','stoi','pilnuje'].includes(q.iz.s))return;const iz=q.iz,byl=iz.s;q.siad=0;q.cel=null;q.zaj=null;Object.assign(iz,{kogo:null,s:'szuka',roz:byl==='spi'?1.2:2.6,k0:null,t:0,drzwi:0,tr:[],gdzie:[p,{...wDrzwiach(D)[1],y:D.y+.16},{...D.PRA}]});if(hypot(ja.x-q.x,ja.z-q.z)<16&&(tuJa()===D.id||hypot(ja.x-D.prog.x,ja.z-D.prog.z)<7))setTimeout(()=>q.iz?.s==='szuka'&&!G.otwarte()&&rzuca(id,...GOSC[id].quien2),byl==='spi'?900:200)}
   function zlap(id,q){const iz=q.iz,noc=S().h>20.5||S().h<6.6,o=GOSC[id];if(ja.kryj)wyjdzZKryjowki(1);q.siad=0;q.cel=null;q.zaj=null;Object.assign(iz,{s:'stoi',t:0,tr:[],odl:0,drzwi:0,kogo:null});ja.idzie=null;poWizycie(id);zrob('dom',{zl:id});
     const kon=(l,ile,dni)=>()=>{lubGo(id,ile);if(dni){(P.zly??={})[dom(id)]=S().dz+dni;if(P.wie)delete P.wie[id];(P.bezK??={})[id]=S().dz+3}zapisz();mow(id,...o[l],[{...DOBRZE,f:()=>{q.iz&&(q.iz.t=2);rzuca(id,...o.fuera)}}])};
-    mow(id,...o[noc?'noche':'dia'],[{es:'Quería ver cómo vives. Perdona.',pl:'Chcę tylko zobaczyć, jak mieszkasz. Przepraszam.',f:kon('verdad',-1,0)},{es:'La puerta estaba abierta.',pl:'Drzwi były otwarte.',f:kon('excusa',-2,1)},{es:'Me manda Rosa.',pl:'Przysyła mnie Rosa.',f:()=>{P.klam=S().dz;kon('rosa',-1,1)()}},{es:'Busco una cuchara.',pl:'Szukam łyżki.',f:kon('raro',-1,1)}])}
+    mow(id,...G.wolaj(id,o[noc?'noche':'dia']),[{es:'Quería ver cómo vives. Perdona.',pl:'Chcę tylko zobaczyć, jak mieszkasz. Przepraszam.',f:kon('verdad',-1,0)},{es:'La puerta estaba abierta.',pl:'Drzwi były otwarte.',f:kon('excusa',-2,1)},{es:'Me manda Rosa.',pl:'Przysyła mnie Rosa.',f:()=>{P.klam=S().dz;kon('rosa',-1,1)()}},{es:'Busco una cuchara.',pl:'Szukam łyżki.',f:kon('raro',-1,1)}])}
   const poWizycie=id=>{P.plot={dz:S().dz,id}};
   /* ---------- pukanie, klamka i zaproszenie ---------- */
   const stan1=id=>{const q=npc[id];return naDworze(q)||q.iz.s==='wychodzi'?'poza':q.iz.s==='spi'?'spi':'jest'},/* dom: ktoś nie śpi, wszyscy śpią albo nikogo nie ma */stan=d=>{const l=mieszk(dom(d)).map(stan1);return l.includes('jest')?'jest':l.includes('spi')?'spi':'poza'},ktoJest=(d,st)=>mieszk(d).find(i=>stan1(i)===st)||d,naZewn=d=>mieszk(d).map(i=>npc[i]).filter(q=>q&&naDworze(q)).sort((a,b)=>hypot(a.x-ja.x,a.z-ja.z)-hypot(b.x-ja.x,b.z-ja.z))[0],pozno=()=>S().h>=21.5||S().h<6.5;
@@ -113,7 +114,7 @@ export function stworzGoscine(G){
   function pytam(id){const l=lub(id),k=S().h>=20.3?l>=3?'si':'tarde':l>=0?'si':'no';if(k==='si')pozwol(id);mow(id,...WSPOLNE[k],[k==='si'?{es:'Gracias.',pl:'Dziękuję.',f:()=>{}}:{es:'Vale. Otro día.',pl:'Dobrze. Innym razem.',f:()=>{}}])}
   /* gospodarz stoi na dworze i widzi, że ktoś majstruje przy jego domu */
   function widziPrzyDomu(czyj){if(dozw(czyj))return false;const q=naZewn(czyj),id=q?.id;if(!q||q.siadQ)return false;const d=hypot(q.x-ja.x,q.z-ja.z);if(!(d<9&&(cos(doMnie(q)-q.k)>.1||d<2.6)))return false;q.k0=doMnie(q);
-    mow(id,...WSPOLNE.eh,[{es:'¿Puedo ver tu casa?',pl:'Mogę zobaczyć twój dom?',f:()=>zla(id)?mow(id,...GOSC[id].contigo):pytam(id)},{es:'A ninguna parte.',pl:'Donikąd.',f:()=>{}},{es:'A la luna, por la escalera.',pl:'Na księżyc, po schodach.',f:()=>mow(id,...WSPOLNE.nada)}]);return true}
+    mow(id,...G.wolaj(id,WSPOLNE.eh),[{es:'¿Puedo ver tu casa?',pl:'Mogę zobaczyć twój dom?',f:()=>zla(id)?mow(id,...GOSC[id].contigo):pytam(id)},{es:'A ninguna parte.',pl:'Donikąd.',f:()=>{}},{es:'A la luna, por la escalera.',pl:'Na księżyc, po schodach.',f:()=>mow(id,...WSPOLNE.nada)}]);return true}
   function naciskaj(id){const D=DOMY[id];poznaj('la manilla','klamka',null,true);if(D.cel)return zrob('dom',{o:id,v:0});if(tuJa()===id)return zrob('dom',{o:id,v:1});
     if(widziPrzyDomu(id))return;
     if(zamk(id)){DZ.klamka();return doSiebie(MYSLI.zam)}if(KLUCZ[id]&&!dozw(id)&&stan(id)!=='jest'){DZ.klucz();doSiebie(MYSLI.otwiera);return setTimeout(()=>zrob('dom',{o:id,v:1}),700)}zrob('dom',{o:id,v:1})}
