@@ -11,10 +11,10 @@ export function wczytajNagrania(f){return idzie[f]??=fetch(new URL(`dzwieki/${f}
 export const nagraniaGotowe=()=>!!(B.wies&&B.petle);
 const ost={};
 /* jeden odgłos: g głośność, v tempo i wysokość (sama z siebie trochę inna za każdym razem), pan strona, za – za ile sekund (albo t: chwila),
-   nr – konkretne nagranie, dl – najwyżej tyle sekund, lp – z daleka albo zza ściany słychać ciemniej. Zwraca, ile potrwa. */
-export function graj(n,g=.2,{v=1,pan=0,za=0,t,do_,nr,dl,lp}={}){const c=zywy();if(!c||!(g>.0004))return 0;if(!B.wies){wczytajNagrania('wies');return 0}
+   rowno – zawsze ta sama wysokość (dzwon, zegar), nr – konkretne nagranie, dl – najwyżej tyle sekund, lp – z daleka albo zza ściany słychać ciemniej. Zwraca, ile potrwa. */
+export function graj(n,g=.2,{v=1,pan=0,za=0,t,do_,nr,dl,lp,rowno}={}){const c=zywy();if(!c||!(g>.0004))return 0;if(!B.wies){wczytajNagrania('wies');return 0}
   const l=SPIS[n];if(!l)return 0;let i=nr;if(i===undefined){i=R()*l.length|0;if(l.length>1&&i===ost[n])i=(i+1)%l.length;ost[n]=i}
-  const [a,b]=l[i%l.length],q=v*(.96+R()*.08),ile=min(b,dl??b),T=t??c.currentTime+za,s=c.createBufferSource(),w=c.createGain();s.buffer=B.wies;s.playbackRate.value=q;w.gain.setValueAtTime(g,T);
+  const [a,b]=l[i%l.length],q=v*(rowno?1:.96+R()*.08),ile=min(b,dl??b),T=t??c.currentTime+za,s=c.createBufferSource(),w=c.createGain();s.buffer=B.wies;s.playbackRate.value=q;w.gain.setValueAtTime(g,T);
   if(ile<b){w.gain.setValueAtTime(g,T+max(0,ile-.05)/q);w.gain.linearRampToValueAtTime(0,T+ile/q)}
   let x=w;const wezly=[s,w];s.connect(w);if(lp){const f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=lp;x.connect(f);x=f;wezly.push(f)}if(pan&&c.createStereoPanner){const p=c.createStereoPanner();p.pan.value=max(-1,min(1,pan));x.connect(p);x=p;wezly.push(p)}
   x.connect(do_||c.destination);s.onended=()=>{for(const z of wezly)z.disconnect()};s.start(T,max(0,a+od.wies),ile);return ile/q}

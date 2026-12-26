@@ -22,6 +22,8 @@ export class Pismo{
   ustaw(napis,s={}){if(this.stan==='jest'&&this.napis===napis&&this.klucz===JSON.stringify(s))return;this.klucz=JSON.stringify(s);this.napis=napis;this.s=s;this.wzor(napis,s);this.stan=napis?'jest':'puste';zywe.delete(this);this.maluj()}
   /* litera po literze; potem f albo rozpłynięcie */
   pisz(napis,s={},f){this.klucz=JSON.stringify(s);this.napis=napis;this.s=s;this.wzor(napis,s);this.stan='pisze';this.cz=0;this.dl=s.czas||.5+napis.length*.13;this.po=f;zywe.add(this)}
+  /* stary napis wyłania się spod wytartej farby: najpierw blady ślad na całej desce, potem kolor plama po plamie */
+  wraca(napis,s={},f){this.klucz=JSON.stringify(s);this.napis=napis;this.s=s;this.wzor(napis,s);this.stan='wraca';this.cz=0;this.dl=s.czas||3.4;this.po=f;const r=rng(napis.length*53+11),W=this.z.width,H=this.z.height;this.plamy=Array.from({length:46},(_,i)=>{const x=(i%12+.5+(r()-.5)*1.1)/12,y=((i/12|0)+.5+(r()-.5)*.9)/4;return{x:x*W,y:y*H,od:.62*min(1,Math.hypot((x-.5)*1.7,(y-.5)*.8))*.8+r()*.18,R:H*(.34+r()*.22)}});zywe.add(this)}
   splyn(f){if(!this.napis)return f&&f();wczytajLitery(this.napis);this.stan='splywa';this.cz=0;this.ost=-1;this.dl=this.s?.wolno||4.8;this.po=f;this.zmoknij();zywe.add(this)}
   /* woda rozchodzi się po kartce od kilku miejsc: tam litery rozpływają się najpierw */
   zmoknij(){const W=this.z.width,H=this.z.height,r=rng(this.napis.length*31+7),n=this.lit.length>30?4:2,pl=[];for(let i=0;i<n;i++)pl.push([r()*W,r()*H]);let mx=1;const b={};
@@ -35,11 +37,14 @@ export class Pismo{
     g.globalAlpha=1;g.globalCompositeOperation='source-in';g.fillStyle=this.s?.kol||this.o.kol||'#1c4f9c';g.fillRect(0,0,W,H);g.globalCompositeOperation='source-over'}
   maluj(){const g=this.c.getContext('2d'),W=this.c.width,H=this.c.height;g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;this.tlo(g,W,H);if(this.stan==='jest'){if(this.oz)g.drawImage(this.oz,0,0);g.drawImage(this.z,0,0)}
     else if(this.stan==='pisze'){const c=kl(this.cz/this.dl),p=this.oz?kl(c/.68):c,x=W*(.03+p*.95);if(this.oz&&c>.6){const q=gl(.6,1,c)*W/2;g.drawImage(this.oz,W/2-q,0,q*2,H,W/2-q,0,q*2,H)}g.save();g.beginPath();g.moveTo(0,0);g.lineTo(x+H*.10,0);g.lineTo(x-H*.10,H);g.lineTo(0,H);g.clip();g.drawImage(this.z,0,0);g.restore()}
+    else if(this.stan==='wraca'){const c=kl(this.cz/this.dl),M=Pismo.maska??=document.createElement('canvas'),B=Pismo.bufor??=document.createElement('canvas');for(const q of [M,B])if(q.width!==W||q.height!==H){q.width=W;q.height=H}const m=M.getContext('2d'),b=B.getContext('2d'),raz=q=>{if(this.oz)q.drawImage(this.oz,0,0);q.drawImage(this.z,0,0)};
+      g.globalAlpha=.20*gl(0,.28,c);raz(g);g.globalAlpha=1;m.globalCompositeOperation='source-over';m.clearRect(0,0,W,H);for(const q of this.plamy){const u=gl(q.od,q.od+.34,c*1.02);if(!u)continue;const R=q.R*(.35+u*1.35),a=m.createRadialGradient(q.x,q.y,R*.25,q.x,q.y,R);a.addColorStop(0,`rgba(0,0,0,${min(1,u*1.5)})`);a.addColorStop(1,'rgba(0,0,0,0)');m.fillStyle=a;m.fillRect(q.x-R,q.y-R,R*2,R*2)}
+      b.globalCompositeOperation='source-over';b.clearRect(0,0,W,H);raz(b);b.globalCompositeOperation='destination-in';b.drawImage(M,0,0);g.drawImage(B,0,0);const k=gl(.80,1,c);if(k){g.globalAlpha=k;raz(g);g.globalAlpha=1}}
     else if(this.stan==='splywa'){this.rozplyw(kl(this.cz/this.dl));g.drawImage(this.z,0,0)}
     this.t.needsUpdate=true}
-  tyk(dt){this.cz+=dt;if(this.cz>=this.dl){const f=this.po;this.po=null;zywe.delete(this);if(this.stan==='pisze'){this.stan='jest';this.maluj()}else{this.stan='puste';this.napis='';this.maluj()}f&&f();return}
+  tyk(dt){this.cz+=dt;if(this.cz>=this.dl){const f=this.po;this.po=null;zywe.delete(this);if(this.stan==='pisze'||this.stan==='wraca'){this.stan='jest';this.maluj()}else{this.stan='puste';this.napis='';this.maluj()}f&&f();return}
     // rozpływanie jest powolne: 25 obrazów na sekundę wystarcza i oszczędza telefon
-    if(this.stan==='splywa'&&this.cz-this.ost<.04)return;this.ost=this.cz;this.maluj()}
+    if((this.stan==='splywa'||this.stan==='wraca')&&this.cz-this.ost<.04)return;this.ost=this.cz;this.maluj()}
 }
 /* krople farby spadające z deski i plamki, które po chwili wysychają */
 const N=36,kr=[];let mK=null,mP=null;const O=new THREE.Object3D();

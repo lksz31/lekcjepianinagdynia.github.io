@@ -857,6 +857,7 @@ el camino|droga|z celtyckiego
 la camisa|koszula|łac. camisia
 la camiseta|koszulka|od la camisa „koszula” + -eta „mała”
 la campana|dzwon|od Kampanii we Włoszech, znanej z brązu
+la campanada|uderzenie dzwonu|od campana „dzwon”
 el campanario|dzwonnica|od campana „dzwon”
 el campo|pole|łac. campus; por. „kampus”
 el canal|kanał, rynna|łac. canalis

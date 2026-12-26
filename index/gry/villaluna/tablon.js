@@ -78,7 +78,7 @@ const zajecie=(id,co,i)=>ZAJ[id+co]??={
   rz:{szmata(){X.daj('kolor',new THREE.SphereGeometry(.085,12,8).scale(1.3,.8,.35),0,0,0,0,0,0,0xd8cdb4)}},r(t,u){u.szmata.position.set(-.13*u.h+.20*sin(t*3.4),.86*u.h+.07*sin(t*.85),.335*u.h);u.chwyt(2,0,0,-.05,u.szmata);return{p:-2,l:-.1,obr:.10*sin(t*3.4),poch:.04}}}}[co];
 export const SLOWA_TABLONU=()=>[['disimular','udawać, że nic się nie dzieje'],['el tablón','tablica ogłoszeń'],['leer','czytać'],['quejarse','narzekać'],['borrar','ścierać, wymazywać'],['el clavo','gwóźdź']];
 
-export function stworzTablon({P,S,ja,npc,LUDZIE,el,esT,gzik,arkusz,zapytaj,mow,rzuca,lubGo,dostan,zapisz,zrob,rozglos,gosc,wolno,pl,DZ,$,glos,nr,gracze,promien,scenaKart}){
+export function stworzTablon({P,S,ja,npc,LUDZIE,mow,rzuca,doSiebie,lubGo,zapisz,zrob,rozglos,gosc,wolno,pl,DZ,glos,nr,gracze,promien,scenaKart}){
   const T=()=>S()?.tablon,zywe=()=>(T()?.l||[]).filter(q=>!q.z),stan=new Map(),szm=new Map(),str=[];let c=null,pisarz=null,brudne=[1,1,1,1],cisza=6,dwa=20,odliczanie=0,licz=0,nocna=null,spokoj=9,dymek=null;
   const daleko=()=>hypot(ja.x-TABLON.x,ja.z-TABLON.z),blisko=()=>!ja.jask&&daleko()<13;
   /* ---------- deska i słowa ---------- */
@@ -145,9 +145,8 @@ export function stworzTablon({P,S,ja,npc,LUDZIE,el,esT,gzik,arkusz,zapytaj,mow,r
   const naDesce=(st,x,y,od=.05)=>{const D=deska(st),a=(x/PW-.5)*TABLON.sz*(tyl(st)?-1:1),b=tyl(st)?-od:od;return new THREE.Vector3(D.x+a*Math.cos(D.ry)+b*sin(D.ry),W.ziemia(D.x,D.z)+TABLON.y+(.5-y/PH)*TABLON.wy,D.z-a*sin(D.ry)+b*Math.cos(D.ry))};
   function pioro(w,p){const g=gdzieS(w),q=str[g.st].c.getContext('2d'),k=kroje.get(w.es)||44;q.save();q.font=`700 ${k}px ${REKA}`;const d=q.measureText(w.es).width/2+2;q.restore();const a=(los(w.es,2)-.5)*.07,u=(p*2-1)*d,v=sin(p*w.es.length*5.2)*k*.20+sin(p*w.es.length*2.1)*k*.07+k*.06;return naDesce(g.st,g.x+u*Math.cos(a)-v*sin(a),g.y+u*sin(a)+v*Math.cos(a),.05)}
   function przetlumacz(w){const g=gdzieS(w),p=naDesce(g.st,g.x,g.y-g.wy*.36,.09);dymek.pokaz(w.es,P.slowa[w.es]||pl(w.es)||'…',p,deska(g.st).ry+(tyl(g.st)?Math.PI:0),hypot(p.x-ja.x,p.z-ja.z),ja);if(wolno())glos(w.es)}
-  /* kawałek deski z tym, co zostało ze słowa */
-  function wycinek(w){const g=gdzieS(w),k=document.createElement('canvas');maluj(g.st);k.width=g.sz*2|0;k.height=g.wy*2|0;const q=k.getContext('2d'),kx=kl(g.x-g.sz/2,0,PW-g.sz),ky=kl(g.y-g.wy/2,0,PH-g.wy);q.drawImage(str[g.st].c,kx,ky,g.sz,g.wy,0,0,k.width,k.height);return k}
-  function przypomnij(w){zapytaj({es:w.es,pl:P.slowa[w.es]||pl(w.es)||'…',tytul:'¿Qué ponía aquí?',obraz:wycinek(w)},()=>{zrob('tablon',{es:w.es,wroc:1});dostan({monety:3},true);cisza=0})}
+  /* dotknięte starte słowo przypomina się po kawałku; wraca, gdy ktoś je powie albo napisze (talia.js) */
+  const pam=new Map();function przypomnij(w){const n=(pam.get(w.es)||0)+1,p=w.es.includes(' ')?w.es.indexOf(' ')+1:0,k=p+n*2;pam.set(w.es,n);doSiebie(k>=w.es.length||n>3?`Aquí ponía «${w.es}».`:`Aquí ponía algo que empezaba por «${w.es.slice(0,k)}…».`)}
   /* ---------- reguły gospodarza ---------- */
   const DA=es=>!!es&&es.length<=34&&/^[\p{L}\d ,.'¡!¿?()-]+$/u.test(es),wolnych=st=>st>=0&&st<STRON?ILE-(T()?.l||[]).filter(w=>floor(w.s/ILE)===st).length:0;
   function regula(kto,d){const es=String(d.es||'').trim();if(!DA(es))return;const s=S(),b=s.tablon??={l:[],n:0,d:0},f=b.l.find(q=>q.es===es);if(f){if(f.z&&d.wroc){f.z=0;f.k=kto;f.od=(b.rn||0)+1}return}if(d.wroc)return;

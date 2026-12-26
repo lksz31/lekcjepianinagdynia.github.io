@@ -84,15 +84,22 @@ export function quinque(x,su,z,L,S,zar){const y=su-L;
 export const miejsceLampy=()=>V(.165,.16+H1-.16-3.05-.34+.02,.30).applyMatrix4(WIEZA_M());
 /* ---------- co się tu dzieje i co można zrobić ---------- */
 export function stworzCampanario(G){
-  const {ja,DZ,poznaj}=G,naGorze=()=>ja.y>P3-.5&&hypot(ja.x+13.5,ja.z+17.5)<3;let takt=0,lat=null;
+  const {ja,DZ,poznaj}=G,naGorze=()=>ja.y>P3-.5&&hypot(ja.x+13.5,ja.z+17.5)<3;let takt=0,lat=null,h0=null,dzis=-1,bije=null;
   const teraz=()=>G.S().dz*24+G.S().h;
   const bij=(m=1.5)=>{if(dzwon&&abs(dzwon.a)<.4)dzwon.v+=m;DZ.dzwon()},w1=()=>!!G.wewn()?.startsWith('ladron');blisko=()=>w1()||naGorze();
+  /* południe (życzenie OP): mechanizm zegara rozkołysuje dzwon i słychać dwanaście uderzeń, co jedno wahnięcie. Im dalej od wieży,
+     tym ciszej i ciemniej; w domu tłumią je ściany, a pod ziemią nie słychać nic */
+  const UDERZEN=12,CO=2.1;
+  const slychac=()=>{if(ja.jask)return null;const dx=-13.5-ja.x,dz=-17.5-ja.z,l=hypot(dx,dz,12-ja.y),wn=G.wewn(),t=wn&&!w1()?.42:1,bok=(-cos(ja.k)*dx+sin(ja.k)*dz)/max(l,1);return{g:t*min(1,26/(l+14)),lp:min(12000,(wn&&!w1()?.35:1)*(900+260000/(l+18))),pan:.6*bok*min(1,l/20)}};
+  function poludnie(dt){const {h,dz}=G.S();if(h0!==null&&h0<12&&h>=12&&h-h0<1&&dzis!==dz){dzis=dz;bije={n:0,t:0};G.sploszy?.()}h0=h;if(!bije)return;
+    if((bije.t-=dt)<=0){bije.t+=CO;if(bije.n>=UDERZEN){bije=null;if(!G.P.poludnie&&slychac()?.g>.12&&G.wolno()){G.P.poludnie=1;G.zapisz();G.doSiebie('Doce campanadas. Son las doce.')}return}bije.n++;if(dzwon)dzwon.v+=dzwon.a||dzwon.v?(dzwon.v<0?-.55:.55):.8;const s=slychac();if(s)DZ.dzwon(s.g,s)}}
   return{naGorze,wSrodku:wn=>!!wn&&wn.startsWith('ladron'),wysoko:()=>ja.y>P2-.5&&hypot(ja.x+13.5,ja.z+17.5)<3,bij,
     /* lampa: kto ją zapali albo zgasi ręką, decyduje na trzy godziny gry; poza tym pali się, gdy Zorro nie śpi */
     lampa(d){const b=d?1:0,q=G.S().quin;G.D().czuwa=b;if(q&&(q.b!==b||teraz()>q.do)){if(!G.gosc())delete G.S().quin;return d}return q?q.v:d},
     regula(d){G.S().quin={v:d.v?1:0,b:G.D().czuwa?1:0,do:teraz()+3};return true},
     oferty(daje,patrzy,of,wn){if(!wn?.startsWith('ladron'))return;if(wn==='ladron'){const p=miejsceLampy(),D=G.D();daje(patrzy(p.x,p.y,p.z,2.9,.42),()=>of('el quinqué','lampa naftowa',D.sw?'Apaga la mecha':'Enciende la mecha',()=>{poznaj('el quinqué','lampa naftowa',null,true);G.zrob('quinque',{v:D.sw?0:1})}))}},
     ofertyGora(daje,patrzy,of){const p=V(0,11.7,0).applyMatrix4(WIEZA_M());daje(patrzy(p.x,p.y,p.z,2.4,.6,[.6,.6,.6]),()=>of('la campana','dzwon','Toca',()=>{poznaj('la campana','dzwon',null,true);bij(.55)}))},
-    tyk(dt,wn){if(dzwon&&(dzwon.a||dzwon.v)){dzwon.v+=(-9.2*sin(dzwon.a)-dzwon.v*.34)*dt;dzwon.a+=dzwon.v*dt;if(abs(dzwon.a)<.002&&abs(dzwon.v)<.004)dzwon.a=dzwon.v=0;dzwon.b.rotation.set(0,.7,0);dzwon.b.rotateX(dzwon.a)}
+    bije:()=>bije&&{...bije,s:slychac(),a:dzwon?.a},
+    tyk(dt,wn){poludnie(dt);if(dzwon&&(dzwon.a||dzwon.v)){dzwon.v+=(-9.2*sin(dzwon.a)-dzwon.v*.34)*dt;dzwon.a+=dzwon.v*dt;if(abs(dzwon.a)<.002&&abs(dzwon.v)<.004)dzwon.a=dzwon.v=0;dzwon.b.rotation.set(0,.7,0);dzwon.b.rotateX(dzwon.a)}
       if(!ZG||!wn?.startsWith('ladron')&&ja.y<4)return;const t=czas.value,f=sin(t*PI),sk=Math.floor(t)+min(1,(t%1)*7);ZG.a.rotation.z=-sk*.0143;ZG.b.rotation.z=sk*.0143*44/26;ZG.c.rotation.z=-sk*2*PI/20;ZG.w.rotation.z=f*.075;mat.tarcza.emissiveIntensity=.10+.75*(1-G.noc());
       if(wn==='ladron2'&&Math.floor(t)!==takt){takt=Math.floor(t);DZ.tyk?.(takt%2)}}}}

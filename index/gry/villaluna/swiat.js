@@ -129,13 +129,13 @@ export function szyld(id,x,y,z,sz=1.9,ry=0){
   const c=document.createElement('canvas');c.width=1024;c.height=Math.round(1024*.27);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;
   let m0=null;w(macierz(x,y,z,ry),()=>{daj('drewno',klocek(sz+.12,sz*.27+.12,.06),0,0,0,0,0,0,0x8a6440);daj('zelazo',klocek(.03,.16,.03),-sz*.36,sz*.17+.06,0);daj('zelazo',klocek(.03,.16,.03),sz*.36,sz*.17+.06,0);
     const m=new THREE.Mesh(new THREE.PlaneGeometry(sz,sz*.27),new THREE.MeshStandardMaterial({map:t,roughness:.8}));m.applyMatrix4(tu().clone().multiply(macierz(0,0,.035)));m.receiveShadow=true;scena.add(m);m0=m;const p=V(0,0,.1).applyMatrix4(tu()),mac=m.matrix.clone();
-    szyldy[id]={c,t,p,napis:null,pismo:new Pismo(c,t,deska(id),{rotulo:id,trwaly:1,kap:u=>{const q=V((u-.5)*sz,-sz*.135-.03,.05).applyMatrix4(mac);kapnij(q,ziemia(q.x,q.z)+.01)}})}});
+    szyldy[id]={c,t,p,m,sz,napis:null,pismo:new Pismo(c,t,deska(id),{rotulo:id,trwaly:1,kap:u=>{const q=V((u-.5)*sz,-sz*.135-.03,.05).applyMatrix4(mac);kapnij(q,ziemia(q.x,q.z)+.01)}})}});
   piszSzyld(id,'');{const s=szyldy[id];if(!kroje.sa)kroje().then(()=>s.pismo.odnow())}return m0;
 }
 /* słowo wraca na deskę ozdobnym pismem (rotulos.js); pusta deska zostaje pusta */
 export function piszSzyld(id,napis,caly){
   const s=szyldy[id];if(!s||s.napis===napis+caly)return;const byl=s.napis,p=s.pismo;s.napis=napis+caly;
-  if(caly&&napis&&byl!==null&&!/true$/.test(byl))return p.pisz(napis,{czas:2.2+napis.length*.2});
+  if(caly&&napis&&byl!==null&&!/true$/.test(byl))return id.startsWith('dz')?p.pisz(napis,{czas:2.2+napis.length*.2}):p.wraca(napis,{czas:3.4});
   p.ustaw(napis)}
 
 /* ---------- drobiazgi z okolicy ---------- */

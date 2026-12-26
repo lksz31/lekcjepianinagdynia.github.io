@@ -100,7 +100,7 @@ export function stworzLibrete({gUI,P,el,esT,DZ,Slownik,Wyr,mow,zapisz,dzien,wygl
     /* te: dymek, z którego jest słowo */
     szukaj(t,wyr,te,x=0,z=0){zbuduj();ubierz();const n=haslo(t,wyr);start=[x,z];po=0;foto=0;if(otw&&q&&q.id===n.id&&q.t.toLowerCase()===t.toLowerCase()&&!te)return L.powiedz();zapamietaj(n);pokaz(n,te)},
     /* przy świeżym zdjęciu (odbitka.js) notes czeka otwarty na pustej stronie */
-    otworz(){zbuduj();ubierz();if(otw)return;foto=1;wyjete='';hist=[];q=null;const l=zdjecia();lewaF=l[0]||null;wczytaj();pokaz(null)},
+    otworz(x=0,z=0){zbuduj();ubierz();if(otw)return;start=[x,z];po=0;foto=1;wyjete='';hist=[];q=null;const l=zdjecia();lewaF=l[0]||null;wczytaj();pokaz(null)},
     /* strony z podpiętymi zdjęciami, od najnowszego; wybierz(f, lewa): dotknięto zdjęcia */
     album(o){zbuduj();ubierz();const l=zdjecia();if(otw||!l.length)return false;foto=2;wyjete='';alb={n:0,...o};hist=[];q=null;prawaF=l[0];lewaF=null;for(const f of l)obraz(f);pokaz(null);L.podpisz(prawaF.es||[]);return true},
     /* k: 1 – następna strona (starsze zdjęcie), −1 – poprzednia. Kartka niesie ze sobą to, co na niej było, więc strona, na którą spada, zmienia się dopiero pod nią */
