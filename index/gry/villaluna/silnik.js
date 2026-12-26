@@ -90,11 +90,11 @@ function H(x,z,stary=0,dach=0){
 const NX=dotyk?320:400,NZ=dotyk?253:316;
 /* okolica leja krasowego ma siatkę trzy razy gęstszą; h – ziemia, d – łąka nad jaskinią */
 const kol=x=>Math.round((x-SW.x)/SW.w*NX),wie=z=>Math.round((z-SW.z)/SW.d*NZ),blok=(x0,x1,z0,z1)=>{const b={k:3,i0:kol(x0),i1:kol(x1),j0:wie(z0),j1:wie(z1)};b.n=(b.i1-b.i0)*b.k;b.m=(b.j1-b.j0)*b.k;b.X=i=>SW.x+(b.i0+i/b.k)/NX*SW.w;b.Z=j=>SW.z+(b.j0+j/b.k)/NZ*SW.d;return b};
-const GS=blok(48.8,89.6,45.6,95),gX=GS.X,gZ=GS.Z;
-/* wszystkie gęste kawałki: jaskinia, jezioro, trzy strumyki, laguna, urwisko ze schodami do portu i mogot z latarnią; na telefonie strumyki mają oczko pół metra */
-const GSY=[GS,blok(17,48.8,48,93),blok(-12,17,72,117),blok(-81,-55,49.2,109),blok(-105,-65,4,49.2),blok(104.5,166,69,108),blok(56.4,81.6,-53,-27.6),blok(133,169,-105,-51)];
+const GS=blok(36.8,77.6,61.6,111),gX=GS.X,gZ=GS.Z;
+/* wszystkie gęste kawałki: jaskinia, jezioro, ściana z wodospadem, trzy strumyki, laguna, urwisko ze schodami do portu i mogot z latarnią; na telefonie strumyki mają oczko pół metra */
+const GSY=[GS,blok(5,36.8,64,117),blok(-12,5,72,117),blok(77.6,89.6,45.6,96),blok(-81,-55,49.2,109),blok(-105,-65,4,49.2),blok(104.5,166,69,108),blok(56.4,81.6,-53,-27.6),blok(133,169,-105,-51)];
 /* gdzie zaczyna się i kończy łąka nad jaskinią: linie gęstej siatki */
-const KRAWEDZ=[64.3,82.6].map(x=>gX(Math.round(((x-SW.x)/SW.w*NX-GS.i0)*GS.k)));
+const KRAWEDZ=[52.3,72].map(x=>gX(Math.round(((x-SW.x)/SW.w*NX-GS.i0)*GS.k)));
 const PLAC=13.2;
 /* ile trawy: 0 na bruku, drogach, skałach i plaży */
 function trawaTu(x,z,stary=0){

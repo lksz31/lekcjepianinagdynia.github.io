@@ -1,9 +1,9 @@
 /* Żyły minerałów w ścianach jaskini pod łąką. Każdą rozbija się kilofem; gospodarz pokoju pilnuje, kto ją zabrał,
    a po trzech dniach odsłania się dalszy kawałek. Oraz stworzenia, które żyją tylko w ciemności. */
-import {THREE,V,rng,w,grupa,daj,scena,cele,mat} from './silnik.js';
-import {ziemia} from './swiat.js';
+import {THREE,V,rng,w,grupa,daj,cele,mat} from './silnik.js';
+import {DX,DZ,ziemia,scena} from './kras-plac.js';
 import {scianaJ,scianaK} from './krasowe.js';
-import {osJaskini,KOM} from './kras.js';
+import {osJaskini,KOM} from './kras-uklad.js';
 import {postaw} from './slowa.js';
 const {sin,PI}=Math;
 /* [co, x, kąt na ścianie (0 – strona strumyka, π – przeciwna), ile daje, 1 – w komorze za korytarzem]; nowe dopisywać na końcu, bo zapis pamięta numery */
@@ -32,7 +32,7 @@ export function zyly(){
     // na wysokości rąk: kąt, przy którym ściana jest metr z kawałkiem nad ziemią
     {const scianaJ=mur(kom),y0=ziemia(x,(kom?KOM.z:osJaskini(x))+(a>PI/2?-1:1)*1.5)+1.15;let b=0;for(let t=.05;t<1.2;t+=.01)if(scianaJ(x,a>PI/2?PI-t:t).y>y0){b=t;break}if(b)a=a>PI/2?PI-b:b}
     const [p,N]=naZyle(x,a,0,0,0,kom),g=grupa(()=>zyla(co,r,x,a,p,kom)),d=grupa(()=>{for(let j=0;j<9;j++){const [q]=naZyle(x,a,(r()-.5)*1.4,0,.3+r()*.4,kom),s=.03+r()*.05;daj('skala',bryla(s,j,.8),q.x-p.x,ziemia(q.x,q.z)-p.y+s*.4,q.z-p.z,r()*6,0,0,m2(co,r))}});
-    for(const m of [g,d]){m.position.copy(p);scena.add(m)}const s=smuga(x,a,p,BARWY[co][2],.30,kom);s.position.copy(p);scena.add(s);d.visible=false;const c=p.clone().addScaledVector(N,.2);return{co,x:c.x,y:c.y,z:c.z,g,d,p,n:N}});
+    for(const m of [g,d]){m.position.copy(p);scena.add(m)}const s=smuga(x,a,p,BARWY[co][2],.30,kom);s.position.copy(p);scena.add(s);d.visible=false;p.x+=DX;p.z+=DZ;const c=p.clone().addScaledVector(N,.2);return{co,x:c.x,y:c.y,z:c.z,g,d,p,n:N}});
   const N={yeso:['el yeso','gips'],calcita:['la calcita','kalcyt'],hierro:['el hierro','żelazo'],cobre:['el cobre','miedź'],plata:['la plata','srebro'],cuarzo:['el cuarzo','kwarc']},byl={};
   for(const q of L)if(!byl[q.co]){byl[q.co]=1;cele.push({es:N[q.co][0],pl:N[q.co][1],p:q.p,r:.34,q:V(q.p.x,q.p.y,q.p.z),dal:14})}
   cele.push({es:'la veta',pl:'żyła (pas minerału w skale)',p:L[3].p,r:.5,q:L[3].p,dal:9,drobne:1});

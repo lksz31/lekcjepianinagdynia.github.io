@@ -1,8 +1,8 @@
 /* Jaskinia, w której kapie: na końcu większych nacieków zbiera się kropla, robi się ciężka, spada i pluska tam, gdzie naprawdę doleci – w strumyk,
    w kałużę, na czubek stalagmitu albo na skałę. Kręgi, bryzgi i dźwięk biorą się z tej samej chwili. Skała jest mokra: spływa po niej cienka błona wody. */
 import * as X from './silnik.js';
-import {ziemia} from './swiat.js';
-const {THREE,V,gl,mix,kl,rng,fbm,scena,mat,czas,wstrzyk,dotyk,daj,cele}=X,{sin,cos,PI,abs,min,max,hypot,sqrt,floor}=Math;
+import {DX,DZ,ziemia,scena} from './kras-plac.js';
+const {THREE,V,gl,mix,kl,rng,fbm,mat,czas,wstrzyk,dotyk,daj,cele}=X,{sin,cos,PI,abs,min,max,hypot,sqrt,floor}=Math;
 /* [x, y czubka, z, długość nacieku, y miejsca, w które trafia kropla, co tam jest: 0 skała, 1 woda] */
 export const SOPLE=[];
 /* pod ziemią w mokrej skale odbijają się lampy, a nie niebo z zewnątrz */
@@ -25,7 +25,7 @@ const CZEKA=2.6,G=9.8;let kr=null,br=null,kg=null,L=[],ostatnie=0;
 const START=`attribute vec4 aK,aT;uniform float uC;float hK(float n){return fract(sin(n*12.9898)*43758.5453);}
 void chwila(out float u,out float tf,out float h){u=mod(uC+aT.y,aT.x);h=aK.y-aK.w;tf=sqrt(max(.01,2.*h/9.8));u-=aT.x-${CZEKA.toFixed(1)};}`;
 const mater=(v,f,o={})=>new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{uC:czas,uJ:{value:1}},vertexShader:START+v,fragmentShader:'uniform float uJ;'+f,...o});
-const powiel=(geo,m,n,rz)=>{const g=new THREE.InstancedBufferGeometry();g.index=geo.index;for(const k in geo.attributes)g.setAttribute(k,geo.attributes[k]);const K=new Float32Array(L.length*n*4),T=new Float32Array(L.length*n*4);L.forEach((q,i)=>{for(let j=0;j<n;j++){K.set([q.x,q.y,q.z,q.d],(i*n+j)*4);T.set([q.T,q.f,q.w,j+i*7.3],(i*n+j)*4)}});g.setAttribute('aK',new THREE.InstancedBufferAttribute(K,4));g.setAttribute('aT',new THREE.InstancedBufferAttribute(T,4));g.instanceCount=L.length*n;const q=new THREE.Mesh(g,m);q.frustumCulled=false;q.renderOrder=rz;q.visible=false;scena.add(q);return q};
+const powiel=(geo,m,n,rz)=>{const g=new THREE.InstancedBufferGeometry();g.index=geo.index;for(const k in geo.attributes)g.setAttribute(k,geo.attributes[k]);const K=new Float32Array(L.length*n*4),T=new Float32Array(L.length*n*4);L.forEach((q,i)=>{for(let j=0;j<n;j++){K.set([q.x,q.y,q.z,q.d],(i*n+j)*4);T.set([q.T,q.f,q.w,j+i*7.3],(i*n+j)*4)}});g.setAttribute('aK',new THREE.InstancedBufferAttribute(K,4));g.setAttribute('aT',new THREE.InstancedBufferAttribute(T,4));g.instanceCount=L.length*n;const q=new THREE.Mesh(g,m);q.frustumCulled=false;q.renderOrder=rz;q.visible=false;X.scena.add(q);return q};
 /* mapa: czyste miejsca na kałuże; suche(x,z) – czy to podłoga jaskini, a nie strumyk, jeziorko albo ściana */
 export function goteo(suche,swiatla=[]){const r=rng(60600),l=SOPLE.slice().sort((a,b)=>b[3]-a[3]),blisko=(q,m)=>L.some(o=>hypot(o.x-q[0],o.z-q[2])<m);
   /* najpierw nad wodą, tam widać kręgi, potem największe; krople nie idą gęsto obok siebie */
@@ -37,6 +37,7 @@ export function goteo(suche,swiatla=[]){const r=rng(60600),l=SOPLE.slice().sort(
   {const x0=64.4,x1=80.6,z0=55.5,z1=72,k=dotyk?.55:.36,p=[],c=[],ix=[],id=new Map(),pt=(i,j)=>{const q=i*1000+j;if(!id.has(q)){id.set(q,p.length/3);const x=x0+i*k,z=z0+j*k,n=fbm(x/7+3.3,z/7+1.2,11,4,97),b=L.reduce((m,o)=>max(m,o.w&&o.d>-6.9?0:gl(1.5,.1,hypot(o.x-x,o.z-z))),0),a=suche(x,z)?gl(.44,.60,n+.22*b):0;p.push(x,ziemia(x,z)+.016,z);c.push(.13,.095,.06,a*.62)}return id.get(q)};
     for(let i=0;i<(x1-x0)/k;i++)for(let j=0;j<(z1-z0)/k;j++){const x=x0+(i+.5)*k,z=z0+(j+.5)*k;if(!suche(x,z))continue;const a=pt(i,j),b=pt(i+1,j),d=pt(i,j+1),e=pt(i+1,j+1);if(max(c[a*4+3],c[b*4+3],c[d*4+3],c[e*4+3])>.01)ix.push(a,d,b,b,d,e)}
     const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('color',new THREE.Float32BufferAttribute(c,4));g.setIndex(ix);g.computeVertexNormals();const m=new THREE.Mesh(g,wstrzyk(new THREE.MeshStandardMaterial({vertexColors:true,transparent:true,roughness:.20,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}),s=>bezNieba(s,.08)));m.receiveShadow=true;m.renderOrder=0;scena.add(m)}
+  /* dalej już we współrzędnych mapy */for(const q of L){q.x+=DX;q.z+=DZ}for(const k of kal){k[0]+=DX;k[2]+=DZ}
   /* kropla: łezka zwrócona do patrzącego, w locie dłuższa */
   kr=powiel(new THREE.PlaneGeometry(2,2),mater(`varying vec2 vQ;varying float vA;void main(){float u,tf,h;chwila(u,tf,h);vQ=position.xy;vec3 c=aK.xyz;float s=.021,d=1.35;vA=1.;
 if(u<0.){float g=clamp(1.+u/(aT.x-${CZEKA.toFixed(1)}),0.,1.);s*=.35+.65*g;d=1.1+.5*g*g;c.y-=s*d*.7;}else{float y=min(h,4.9*u*u);c.y-=y+s;d=1.35+min(4.5,u*7.5);if(u>tf)vA=0.;}
@@ -53,7 +54,7 @@ vec4 q=viewMatrix*vec4(c,1.);q.xy+=vQ*.0085*(.6+hK(aT.w+1.3))*zy;gl_Position=zy>
 function kap(sila,woda,pan){const c=window.Glosnia?.ctx?.();if(!c||c.state!=='running')return;const t=c.currentTime+.01,f=woda?620+Math.random()*620:1700+Math.random()*1300,wy=c.createStereoPanner?c.createStereoPanner():c.createGain();if(wy.pan)wy.pan.value=kl(pan,-.9,.9);wy.connect(c.destination);
   for(const [d,g] of [[0,1],[.13+Math.random()*.05,.30],[.31+Math.random()*.08,.13]]){const o=c.createOscillator(),v=c.createGain(),T=woda?.085:.030;o.type='sine';o.frequency.setValueAtTime(f,t+d);o.frequency.exponentialRampToValueAtTime(f*(woda?2.3:1.25),t+d+T*.8);v.gain.setValueAtTime(0,t+d);v.gain.linearRampToValueAtTime(sila*g*(woda?.060:.032),t+d+.004);v.gain.exponentialRampToValueAtTime(.0004,t+d+T);o.connect(v).connect(wy);o.start(t+d);o.stop(t+d+T+.02)}setTimeout(()=>wy.disconnect(),900)}
 /* co klatkę; jasno – ile światła jest w jaskini, slychac – czy osoba grająca jest w środku */
-export function tykGoteo(kam,jasno,slychac){if(!kr)return;const p=kam.position,d=hypot(p.x-73,p.z-64),wid=d<26&&p.y<2;kr.visible=wid;br.visible=wid;kg.visible=wid;if(!wid)return;for(const q of [kr,br,kg])q.material.uniforms.uJ.value=mix(.42,.86,jasno);
+export function tykGoteo(kam,jasno,slychac){if(!kr)return;const p=kam.position,d=hypot(p.x-73-DX,p.z-64-DZ),wid=d<26&&p.y<2;kr.visible=wid;br.visible=wid;kg.visible=wid;if(!wid)return;for(const q of [kr,br,kg])q.material.uniforms.uJ.value=mix(.42,.86,jasno);
   const t=czas.value;if(!slychac||t<ostatnie||t-ostatnie>1){ostatnie=t;for(const q of L)q.n=floor((t+q.f-q.T+CZEKA-sqrt(2*(q.y-q.d)/G))/q.T);return}ostatnie=t;
   for(const q of L){const n=floor((t+q.f-q.T+CZEKA-sqrt(2*(q.y-q.d)/G))/q.T);if(n===q.n)continue;q.n=n;const dx=q.x-p.x,dz=q.z-p.z,o=hypot(dx,q.d-p.y,dz);if(o>10)continue;const m=kam.matrixWorld.elements;kap(gl(11,1,o)*(.55+.45*Math.random()),q.w,(dx*m[0]+dz*m[2])/max(1.5,o)*.85)}}
 export const KROPLE=()=>L;

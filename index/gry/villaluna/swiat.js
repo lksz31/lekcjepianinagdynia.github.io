@@ -36,7 +36,7 @@ export function ziemia(x,z){ // ten sam podział na trójkąty co w siatce
   const u=kl((x-SW.x)/SW.w*NX,0,NX-.001),v=kl((z-SW.z)/SW.d*NZ,0,NZ-.001);const i=u|0,j=v|0,w=KTORY[j*NX+i];if(w)return zGestej(GSY[w-1],GSY[w-1].h,u,v);const f=u-i,g=v-j,q=j*(NX+1)+i,a=HT[q],b=HT[q+1],c=HT[q+NX+1],d=HT[q+NX+2];return f+g<1?a+(b-a)*f+(c-a)*g:d+(c-d)*(1-f)+(b-d)*(1-g);
 }
 /* ta sama siatka, ale sprzed schodów, jeziorka i jaskini: czytają ją tylko losowania roślin, żeby nic innego nie zmieniło miejsca */
-const nowe=(x,z)=>x>14&&x<110&&z>43&&z<94||x>1&&x<60&&z>60&&z<100||x>34&&x<96&&z>-64&&z<18||gdzie(x,z)>=0||x>130&&z<-24;
+const nowe=(x,z)=>x>14&&x<110&&z>43&&z<96||x>-2&&x<78&&z>60&&z<116||x>34&&x<96&&z>-64&&z<18||gdzie(x,z)>=0||x>130&&z<-24;
 export function ziemiaS(x,z){if(!nowe(x,z))return ziemia(x,z);const u=kl((x-SW.x)/SW.w*NX,0,NX-.001),v=kl((z-SW.z)/SW.d*NZ,0,NZ-.001),i=u|0,j=v|0,f=u-i,g=v-j,h=(a,b)=>Math.fround(H(SW.x+(i+a)/NX*SW.w,SW.z+(j+b)/NZ*SW.d,1)),b=h(1,0),c=h(0,1);if(f+g<1){const a=h(0,0);return a+(b-a)*f+(c-a)*g}const d=h(1,1);return d+(c-d)*(1-f)+(b-d)*(1-g)}
 const stromoS=(x,z)=>Math.hypot(ziemiaS(x+1,z)-ziemiaS(x-1,z),ziemiaS(x,z+1)-ziemiaS(x,z-1))/2;
 const stromo=(x,z)=>Math.hypot(ziemia(x+1,z)-ziemia(x-1,z),ziemia(x,z+1)-ziemia(x,z-1))/2;

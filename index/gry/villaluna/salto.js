@@ -1,4 +1,4 @@
-/* Skok z wodospadu: woda ze strumyka wypada z jaskini kilkanaście metrów nad jeziorkiem. Z progu da się skoczyć (spacja albo klik w wodę w dole):
+/* Skok z wodospadu: woda ze strumyka wypada ze szczeliny w ścianie kanionu, kilkanaście metrów nad jeziorkiem. Z półki obok da się skoczyć (spacja albo klik w wodę w dole):
    tor lotu jest policzony z góry i kończy się zawsze tam, gdzie najgłębiej, więc nie ma w co uderzyć. Potem chwila pod wodą, wypłynięcie
    i pływanie aż do miejsca, gdzie znowu sięga się dna. Do jeziorka można też wejść z brzegu. Lot widać u obu osób, bo leci zwykłe położenie. */
 import * as X from './silnik.js';
@@ -6,7 +6,7 @@ import {ziemia} from './swiat.js';
 import {zWodosp,KRAS,odplyw} from './kras.js';
 const {THREE,scena,czas,kl,mix,gl,rng}=X,{sin,cos,hypot,min,max,exp,abs,PI,sqrt}=Math;
 export const JEZ={x:KRAS.lej[0]+.7,z:zWodosp,r:KRAS.lej[1]+1.5,y:X.lustroRzeki(zWodosp)+.02};
-const PROG={x0:78.6,x1:82.5,sz:2.6},G=12,V0=4.4;
+const PROG={x0:80.8,x1:84,z0:zWodosp+.7,z1:zWodosp+3.9},G=12,V0=4.4;
 /* jeziorko razem z początkiem odpływu: tu się pływa */
 export const wJeziorku=(x,z)=>x>82.6&&x<101&&z>54&&z<70&&(hypot(x-KRAS.lej[0],z-JEZ.z)<JEZ.r||x>87&&abs(z-odplyw(x))<3.4);
 export function stworzSkok({ja,DZ,szur,doSiebie,wolneRece,osoby}){
@@ -21,7 +21,7 @@ export function stworzSkok({ja,DZ,szur,doSiebie,wolneRece,osoby}){
   /* pod wodą: wszystko robi się zielone i ciemne, im głębiej, tym bardziej */
   function woda(g){if(g<=0&&!zaslona)return;if(!zaslona){zaslona=document.createElement('div');Object.assign(zaslona.style,{position:'fixed',inset:'0',pointerEvents:'none',background:'radial-gradient(circle at 50% 18%,rgba(74,158,156,.80),rgba(18,78,86,.90) 55%,rgba(8,44,54,.96))'});X.plotno.after(zaslona)}zaslona.style.opacity=g<=0?0:kl(.62+g*.35);zaslona.style.display=g<=0?'none':''}
   /* ---------- lot ---------- */
-  const przyProgu=()=>!ja.jask&&!ja.lot&&!ja.plyn&&ja.x>PROG.x0&&ja.x<PROG.x1&&abs(ja.z-zWodosp)<PROG.sz&&ja.y<-5.5&&ja.y>-9;
+  const przyProgu=()=>!ja.jask&&!ja.lot&&!ja.plyn&&ja.x>PROG.x0&&ja.x<PROG.x1&&ja.z>PROG.z0&&ja.z<PROG.z1&&ja.y<-5.5&&ja.y>-9;
   const naZewnatrz=()=>sin(ja.k)>.62;
   function skocz(){if(!przyProgu())return false;if(!wolneRece()){doSiebie('Con las manos ocupadas, no.');return true}
     const y0=ja.y,H=y0+1.0-JEZ.y,T=(V0+sqrt(V0*V0+2*G*H))/G;ja.lot={f:'lot',t:0,T,x0:ja.x,z0:ja.z,y0,x1:JEZ.x,z1:JEZ.z+(r()-.5)*.8};ja.idzie=ja.praca=null;ja.vx=ja.vz=0;ja.vs=ja.sk=0;DZ.krok('');szur(520,1.6,.05,.5);return true}
