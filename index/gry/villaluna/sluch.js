@@ -2,7 +2,7 @@
    przed każdą odpowiedzią i także tam, gdzie przeglądarka nie ma rozpoznawania mowy (np. Chrome na iPhonie). Na komputerze słucha
    usługa przeglądarki, a własny słuch zastępuje ją, gdy jej nie ma albo odmówi. Jednorazowy błąd nigdy nie wyłącza głosu na stałe. */
 import {brzmi,odl} from './rozumie.js';
-import {stworzProg} from './prog-glosu.js';
+import {stworzProg} from './prog-glosu.js';import {koniecZdania,bezPunto,polecenie} from './punto.js';
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition,MOZE=!!(window.Worker&&window.WebAssembly&&navigator.mediaDevices?.getUserMedia&&(window.AudioContext||window.webkitAudioContext));
 const CZYSC=t=>t.toLowerCase().replace(/[^\p{L} ]+/gu,' ').replace(/\s+/g,' ').trim();
 const ZDALNY=/Android/i.test(navigator.userAgent);
@@ -49,7 +49,7 @@ export function stworzSluch({P,dotyk,zapisz,Glos,Lektor,el,brak}){
   function wylaczMik(){const r=rozp;rozp=null;if(r==='ucho'){ucho.stop();Glos().odzyskaj()}else if(r){r.onresult=r.onerror=r.onend=null;clearTimeout(r.zeg);try{r.abort()}catch{}Glos().odzyskaj()}if(r&&r!=='ucho')bezPomocy()}
   /* słucha, dopóki kartka jest w łapach; f(teksty, koniec zdania) → true, gdy odpowiedź padła; slowa: odpowiedzi do wyboru.
      Sam mikrofon włącza się tylko w rozmowie, kiedy przychodzi nasza kolej. Przy rzeczach, zdjęciach i słówkach czeka na dotknięcie. */
-  function sluchaj(f,rozmowa=false,slowa=null){naZajecie?.();przestan();sluchacz=f;lista=slowa;cisza=0;wRozmowie=!!rozmowa;if(!slyszy()||P.reka)return;/* mikrofon czeka, aż lektor skończy, żeby nie słyszał jego głosu */if(samRusza())Lektor().potem(()=>{if(sluchacz===f)wlaczMik()});else napiszS(NA_ZNAK())}
+  function sluchaj(f,rozmowa=false,slowa=null){if(!f.zdanko){const g=f;f=(t,k)=>g(bezPunto(t),k)}naZajecie?.();przestan();sluchacz=f;lista=slowa;cisza=0;wRozmowie=!!rozmowa;if(!slyszy()||P.reka)return;/* mikrofon czeka, aż lektor skończy, żeby nie słyszał jego głosu */if(samRusza())Lektor().potem(()=>{if(sluchacz===f)wlaczMik()});else napiszS(NA_ZNAK())}
   function wlaczMik(){if(!slyszy()||P.reka||!sluchacz||rozp)return;terazWlasny()?wlaczUcho():wlaczSR()}
 
   /* ---------- własny słuch ---------- */
@@ -57,10 +57,10 @@ export function stworzSluch({P,dotyk,zapisz,Glos,Lektor,el,brak}){
     ucho.wczytaj(p=>{if(rozp==='ucho'&&!ucho.gotowe)napiszS(`🎤 Preparo el oído… ${p} %`)});let praca=0;
     ucho.start(async(t,tekst)=>{if(!nasz())return;cisza=0;const daj=(l,k)=>{const r=f(l,k);if(r&&sluchacz===f)przestan();return r};
       if(t==='cz'){uslysz(tekst);if(!praca)daj([tekst],false);return}
-      if(daj([tekst],false))return;const L=(typeof lista==='function'?lista():lista||[]).map(CZYSC).filter(Boolean);let l=[tekst];
+      /* na kartce polecenie («punto», «perdona») oddziela się od zdania, zanim drugie przejście porówna je z odpowiedziami */let co=null;if(f.zdanko){f.czekaj();const r=koniecZdania([tekst],true);if(r.co&&!r.t.length||r.co==='perdona')return void daj([tekst],true);if(r.co){co=r.co;tekst=r.t[0]}}else if(daj([tekst],false))return;const L=(typeof lista==='function'?lista():lista||[]).map(CZYSC).filter(Boolean);let l=[tekst];
       /* drugie przejście: czy to nie jest któraś z odpowiedzi, które widać */
-      if(L.length){praca=1;const d=await ucho.drugi(L);praca=0;if(!nasz())return;const a=brzmi(d.tekst).replace(/ /g,''),b=brzmi(tekst).replace(/ /g,'');if(d.tekst&&d.pew>.55&&odl(a,b)<=Math.max(a.length,b.length)*.55)l=[d.tekst,tekst]}
-      uslysz(l[0]);daj(l,true)}).then(ok=>{if(ok&&nasz()){zablok=niema=false;napiszS('🎤 Te escucho…')}}).catch(e=>{if(!nasz())return;rozp=null;Glos().odzyskaj();
+      if(L.length){praca=1;const d=await ucho.drugi(co?[...L,...L.map(x=>x+' punto'),'punto']:L);praca=0;if(!nasz())return;if(co)d.tekst=polecenie(d.tekst).t;const a=brzmi(d.tekst).replace(/ /g,''),b=brzmi(tekst).replace(/ /g,'');if(d.tekst&&d.pew>.55&&odl(a,b)<=Math.max(a.length,b.length)*.55)l=[d.tekst,tekst]}
+      uslysz(l[0]);if(co)f(l,true,co);else daj(l,true)}).then(ok=>{if(ok&&nasz()){zablok=niema=false;napiszS('🎤 Te escucho…')}}).catch(e=>{if(!nasz())return;rozp=null;Glos().odzyskaj();
         if(ucho.blad){if(SR&&!odmowa){napiszS(DOTKNIJ());return}nieMa();return napiszS(PISZ)}
         const n=e&&e.name;zablok=n==='NotAllowedError'||n==='SecurityError';if(zablok||n==='NotFoundError')nieMa();napiszS(zablok?BLOK:n==='NotFoundError'?PISZ:DOTKNIJ())})}
 
@@ -85,7 +85,7 @@ export function stworzSluch({P,dotyk,zapisz,Glos,Lektor,el,brak}){
     if(wlasny())ucho.wczytaj().then(()=>{if(rozp===r&&!ost){wylaczMik();wlaczUcho()}}).catch(()=>{})}
 
   const mikrofon=rozmowa=>{const b=el('button','slysze',P.reka?'Toca un tema o escribe':!slyszy()?PISZ:rozmowa&&samMik()?'🎤 Dilo en voz alta':NA_ZNAK());b.type='button';b.setAttribute('role','status');b.onclick=()=>{if(P.reka){P.reka=0;zapisz()}if(!slyszy())return;Lektor().trwa()&&Lektor().pomin();cisza=0;wylaczMik();wlaczMik()};return b};
-  return{set naZajecie(f){naZajecie=f},/* mikrofon już raz ruszył, więc jest na niego zgoda */mialMik:()=>mialSR||!!ucho?.mial,sluchaj,przestan,poGlosie,mikrofon,konczy(f){if(sluchacz===f)przestan()},ktoSlucha:()=>sluchacz,znowu(f){if(sluchacz!==f)return;cisza=0;wylaczMik();wlaczMik()},/* to samo słuchanie jeszcze raz, np. po powtórzeniu kwestii wolniej */ponow(){const f=sluchacz,r=wRozmowie,l=lista;return f?()=>sluchaj(f,r,l):null},napiszS,samMik,slyszy,glosem:()=>slyszy()&&!P.reka&&!niema,ucho,
+  return{set naZajecie(f){naZajecie=f},/* mikrofon już raz ruszył, więc jest na niego zgoda */mialMik:()=>mialSR||!!ucho?.mial,sluchaj,przestan,poGlosie,mikrofon,konczy(f){if(sluchacz===f)przestan()},ktoSlucha:()=>sluchacz,/* własny słuch kończy zdanie od razu, bez czekania na ciszę; przeglądarka tego nie umie */domknij(f){if(sluchacz!==f||rozp!=='ucho')return false;ucho.pusc();return true},znowu(f){if(sluchacz!==f)return;cisza=0;wylaczMik();wlaczMik()},/* to samo słuchanie jeszcze raz, np. po powtórzeniu kwestii wolniej */ponow(){const f=sluchacz,r=wRozmowie,l=lista;return f?()=>sluchaj(f,r,l):null},napiszS,samMik,slyszy,glosem:()=>slyszy()&&!P.reka&&!niema,ucho,
     /* przycisk T na klawiaturze: mówi się, dopóki jest wciśnięty */
     naT(){if(!sluchacz||samRusza())return false;cisza=0;wylaczMik();wlaczMik();return true},puscT(){if(!rozp||samRusza())return;if(rozp==='ucho')ucho.pusc();else try{rozp.stop()}catch{}},
     /* w telefonie model ściąga się w tle, zanim będzie potrzebny; przy oszczędzaniu danych dopiero przy pierwszej rozmowie */

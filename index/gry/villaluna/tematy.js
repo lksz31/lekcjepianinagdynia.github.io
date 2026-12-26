@@ -2,6 +2,12 @@
    Wiersz: zdanie | temat w dymku | znaczenie | inne słowa, po których widać, że mowa o tym samym.
    Bez tematu: zdanie od czapy. Mieszkaniec je zrozumie, jeśli ktoś naprawdę tak powie, ale nic do niego nie zachęca. */
 const T=`
+¿Está lista mi silla?|mi silla|moje krzesło|silla lista arreglar pata reparar terminado
+Toma, aquí tienes el dinero.|pagar|płacić|toma dinero monedas pago aquí cuatro
+¿Puedo pagar otro día?|otro día|innym razem|pagar mañana luego después nudo
+Quiero pagar la silla.|la silla|krzesło|pagar nudo cuerda deber dinero
+Sí, claro, con mucho jabón.|jabón|mydło|sí claro lavado manos
+Uy, se me ha olvidado.|olvidar|zapomnieć|no olvidado verdad perdón
 ¿Me vendes una vela?|la vela|świeca|vender comprar vela velas cuánto cuesta moneda
 ¿Cómo haces las velas?|la cera|wosk|hacer velas mojar hilo mecha palo cómo
 ¿Quién te compra velas?|vender|sprzedać|comprar compra velas quién vende cliente vecinos

@@ -1,5 +1,5 @@
 /* Villaluna: teren, kanion, morze, latarnia, wieś i domy. Tu powstaje to, co się nie zmienia, oraz domy budowane etapami. */
-import {rodowod} from './drzewo.js';
+import {rodowod} from './drzewo.js';import {krzeslo,siedzisko,zdejmijSiedzisko,SIEDZENIA} from './asiento.js';
 import {CZ,CZ_MEBLI,uCioci,drobiazgi,stworzenia} from './slowa.js';import {zlejGlebe} from './gleba.js';import {kury} from './kury.js';import {cementerio} from './cementerio.js';import {domMlynarza} from './familia.js';import {choza} from './choza.js';import {stolPodWinorosla} from './mesa.js';import {podworko} from './era.js';import {mlyn,podlogaMlyna} from './molino.js';import {ogrodki} from './ogrodki.js';
 import {OKIENNICE as X_OKIENNICE,lampaNr as X_lampaNr,naftowa as X_naftowa,TERU,THREE,V,dotyk,rng,R,kl,gl,mix,scena,czas,slonceU,srodekU,fbm,MORZE,SW,srodekKan,srodekRzeki,lacha,skarpa,MOST,ZEJSCIE,DROGI,odLinii,odDrogi,dnoKan,lustroRzeki,RZEKA,H,trawaTu,PLAC,mat,CZE,cele,przeszkody,macierz,tu,w,daj,zlej,grupa,klocek,decha,toczony,walec,luk,slowo,przeszkoda,pek,korona,zlejLiscie,pien,drzewoP,oliwka,cyprys,donica,okno,kinkiet,lampy,polac,dom,dzwonnica,plac,trawa,dachy,cienie,krople,stanKr,NX,NZ,GS,GSY,gX,gZ,KRAWEDZ} from './silnik.js';
 import {gdzie,mokroD} from './dorzecze.js';
@@ -142,7 +142,7 @@ export function piszSzyld(id,napis,caly){
 /* ---------- drobiazgi z okolicy ---------- */
 const KOL={bialy:0xf6f0e2,krem:0xe9d9b8,drewno:0xa98058,ciemne:0x7a5a3c,glina:0xb5613c,nieb:0x2f6a9a};
 export function stol(a=1.6,b=.9,h=.76,k=KOL.drewno){daj('drewno',klocek(a,.06,b),0,h,0,0,0,0,k);for(const p of [-1,1])for(const q of [-1,1])daj('drewno',klocek(.08,h,.08),p*(a/2-.09),h/2,q*(b/2-.09),0,0,0,k);daj('drewno',klocek(a-.16,.09,.04),0,h-.08,b/2-.08,0,0,0,k);daj('drewno',klocek(a-.16,.09,.04),0,h-.08,-b/2+.08,0,0,0,k)}
-export function krzeslo(k=KOL.drewno){for(const p of [-1,1])for(const q of [-1,1])daj('drewno',klocek(.045,q<0?.95:.45,.045),p*.19,q<0?.475:.225,q*.19,0,0,0,k);daj('drewno',klocek(.44,.045,.44),0,.46,0,0,0,0,0xd8b878);for(let i=0;i<3;i++)daj('drewno',klocek(.38,.07,.025),0,.62+i*.14,-.19,0,0,0,k)}
+export {krzeslo};
 const talerz=(x,y,z,k=0xfbf8f0)=>{daj('kolor',toczony([[0,.004],[.08,.004],[.13,.022],[.135,.028],[.08,.014],[0,.012]],26),x,y,z,0,0,0,k);const t=new THREE.TorusGeometry(.115,.006,5,28);t.rotateX(Math.PI/2);daj('kolor',t,x,y+.022,z,0,0,0,0x2f6a9a)};
 export function beczka(x,z,s=1,y=H(x,z)){w(macierz(x,y,z,R()*6,0,0,s),()=>{daj('drewno',toczony([[0,0],[.27,0],[.34,.42],[.27,.84],[0,.84]],16),0,0,0,0,0,0,0x9a7248);for(const q of [.14,.42,.70]){const t=new THREE.TorusGeometry(q===.42?.345:.305,.014,5,24);t.rotateX(Math.PI/2);daj('zelazo',t,0,q,0)}CZ.beczka()});przeszkody.push({x,z,r:.34*s})}
 function plot(l,h=1){for(let i=0;i<l.length-1;i++){const [a,b]=l[i],[c,d]=l[i+1],L=Math.hypot(c-a,d-b),n=Math.max(1,Math.round(L/1.8)),k=Math.atan2(c-a,d-b);for(let j=0;j<=n;j++){const x=mix(a,c,j/n),z=mix(b,d,j/n);daj('drewno',walec(.055,.07,h+.2,7),x,H(x,z)+h/2,z,0,0,0,0x94714c)}for(let j=0;j<n;j++){const x=mix(a,c,(j+.5)/n),z=mix(b,d,(j+.5)/n),y0=H(mix(a,c,j/n),mix(b,d,j/n)),y1=H(mix(a,c,(j+1)/n),mix(b,d,(j+1)/n)),e=L/n;for(const q of [.42,.80])daj('drewno',klocek(.04,.09,Math.hypot(e,y1-y0)+.05),x,(y0+y1)/2+q*h,z,k,-Math.atan2(y1-y0,e),0,0xa07c54)}sciana(a,b,c,d,.1)}}
@@ -210,8 +210,8 @@ export const MEBLE={
  baul:['el baúl','kufer',40,.5,()=>{daj('drewno',klocek(1,.42,.55),0,.21,0,0,0,0,0x8a5a38);daj('drewno',new THREE.CylinderGeometry(.275,.275,1,20,1,false,0,Math.PI).rotateZ(Math.PI/2),0,.42,0,0,-Math.PI/2+Math.PI/2,0,0x8a5a38);for(const q of [-.36,.36])daj('metal',klocek(.05,.44,.57),q,.215,0,0,0,0,0xc08a3a);daj('metal',klocek(.12,.14,.03),0,.4,.285,0,0,0,0xd0a040)}],
  espejo:['el espejo','lustro',28,.25,()=>{daj('drewno',klocek(.62,1.5,.05),0,.85,0,0,-.08,0,0xc09a50);daj('metal',klocek(.52,1.4,.02),0,.853,.03,0,-.08,0,0xe8f0f4)}]
 };
-export function mebel(n,x,y,z,ry,id){const M=MEBLE[n],n0=cele.length;const g=grupa(()=>w(macierz(x,y,z,ry),()=>{M[4]();slowo(M[0],M[1],0,n==='alfombra'?.1:.5,0,Math.max(.3,Math.min(.7,M[3])));for(const [a,b,c,d,e,r] of M[5]||[])slowo(a,b,c,d,e,r)}));const moje=cele.slice(n0);for(const c of moje)c.wn=id;const p=M[3]?{x,z,r:M[3]*.8,y}:null;if(p)przeszkody.push(p);scena.add(g);
-  return{g,zdejmij(){scena.remove(g);g.traverse(m=>m.isMesh&&!m.isInstancedMesh&&m.geometry.dispose());for(const c of moje)cele.splice(cele.indexOf(c),1);if(p)przeszkody.splice(przeszkody.indexOf(p),1)}}}
+export function mebel(n,x,y,z,ry,id){const M=MEBLE[n],n0=cele.length;const g=grupa(()=>w(macierz(x,y,z,ry),()=>{M[4]();slowo(M[0],M[1],0,n==='alfombra'?.1:.5,0,Math.max(.3,Math.min(.7,M[3])));for(const [a,b,c,d,e,r] of M[5]||[])slowo(a,b,c,d,e,r)}));const moje=cele.slice(n0);for(const c of moje)c.wn=id;const p=M[3]?{x,z,r:M[3]*.8,y}:null;if(p)przeszkody.push(p);scena.add(g);const sie=n==='silla'?SIEDZENIA[SIEDZENIA.push({typ:'silla',stala:1,x,y,z,k:ry,prz:p})-1]:null;
+  return{g,zdejmij(){scena.remove(g);g.traverse(m=>m.isMesh&&!m.isInstancedMesh&&m.geometry.dispose());for(const c of moje)cele.splice(cele.indexOf(c),1);if(p)przeszkody.splice(przeszkody.indexOf(p),1);if(sie)zdejmijSiedzisko(sie)}}}
 
 /* ---------- stół u cioci Rosy: obiad dla czterech, choć osób jest mniej ---------- */
 export const CIOCIA={x:-50,z:16,ry:Math.PI/2+.12,y:1};
@@ -221,7 +221,7 @@ export function domCioci(){
     const S=(es,pl,x,y,z,r,q=y+r)=>{slowo(es,pl,x,y,z,r,q);cele.at(-1).wn='rosa'};
     w(macierz(-.6,0,.1),()=>{stol(2.5,1.15,.76);daj('kolor',klocek(2.3,.012,.55),0,.80,0,0,0,0,0xf3e4c4);for(const q of [-1,1])daj('kolor',klocek(2.3,.014,.05),0,.801,q*.2,0,0,0,0xb5483a);
       const m=[[-.62,.4,Math.PI],[.62,.4,Math.PI],[-.62,-.4,0],[.62,-.4,0]];m.forEach(([x,z],i)=>{const s=Math.sign(z);talerz(x,.80,z*.98);if(i!==2)daj('kolor',walec(.085,.07,.012,20),x,.826,z*.98,0,0,0,[0xe0a040,0xd8782e,0,0xd8782e][i]);daj('szklo',toczony([[0,0],[.032,0],[.038,.11]],16),x+.2,.80,z*.75);daj('kolor',walec(.030,.029,.06,14),x+.2,.835,z*.75,0,0,0,0xf39a1e);daj('metal',klocek(.012,.006,.17),x+.18,.805,z*1.05,0,0,0,0xdfe4ea);daj('metal',new THREE.SphereGeometry(.024,10,6).scale(1,.3,1.4),x+.18,.807,z*1.05-.1*s,0,0,0,0xdfe4ea);daj('metal',klocek(.014,.006,.2),x-.18,.805,z*1.05,0,0,0,0xdfe4ea);for(const e of [-1,0,1])daj('metal',klocek(.004,.005,.06),x-.18+e*.009,.805,z*1.05-.11*s,0,0,0,0xdfe4ea);
-        w(macierz(x,0,z>0?1.02:-1.02,z>0?Math.PI:0),()=>krzeslo());przeszkoda(x,z>0?1.02:-1.02,.24)});
+        w(macierz(x,0,z>0?1.02:-1.02,z>0?Math.PI:0),()=>{siedzisko({dom:'rosa',kol:KOL.drewno})});przeszkoda(x,z>0?1.02:-1.02,.24);SIEDZENIA.at(-1).prz=przeszkody.at(-1)});
       // chleb, dzban, miska z owocami, garnek z zupą, solniczka, ser
       daj('drewno',klocek(.5,.025,.24),-.06,.815,0,0,0,0,0xc9a070);chleb('pan',-.1,.827,0,.2,.95);
       daj('kolor',toczony([[0,0],[.08,0],[.12,.09],[.07,.22],[.075,.26],[.06,.25],[.05,.21],[0,.2]],24),.36,.80,-.03,0,0,0,0x2f6a9a);const u=new THREE.TorusGeometry(.055,.012,7,16);daj('kolor',u,.47,.93,-.03,0,0,0,0x2f6a9a);

@@ -6,7 +6,7 @@ import * as W from './swiat.js';
 import {siatkaQ,klin,bieg0,bieg} from './molino.js';
 import {kij,obrecz,MIEJSCE} from './obejscia.js';
 import {MOGOT,MOSTEK,naSciezce} from './mogot.js';
-import {GODZ} from './czas.js';
+import {GODZ} from './czas.js';import {siedzisko} from './asiento.js';
 const {THREE,V,w,tu,macierz,daj,grupa,klocek,decha,walec,toczony,rng,mat,cele,scena,kl,gl,mix,lampy,dotyk}=X,{sin,cos,PI,abs,min,max,hypot,atan2,pow,floor}=Math;
 export const FARO={x:MOGOT.x,z:MOGOT.z,y:0};
 const H1=.15,HW=15,Ro=y=>3.35-1.0*pow(kl(y/HW),.85),GR=y=>.46-.16*y/HW,Ri=y=>Ro(y)-GR(y),RL=2.08,RG=3.35,DZ_=.34,DS=.168,K=.42;
@@ -100,7 +100,7 @@ function wnetrze(M,na){CZ.gr=grupa(()=>w(M,()=>{const S_=wn=>(es,pl,x,y,z,q)=>{X
   /* stół z dziennikiem latarni i krzesło: tu Marina zapisuje każdą noc i drzemie między nakręcaniem mechanizmu */
   na(2.50,PUL,H1,()=>{const T=0x6a4a30;for(const [x,z] of [[-.40,-.21],[.40,-.21],[-.40,.21],[.40,.21]])daj('drewno',klocek(.05,.72,.05),x,.36,z,0,0,0,T);daj('drewno',klocek(.84,.09,.44),0,.665,0,0,0,0,T);daj('drewno',klocek(.96,.032,.56),0,.735,0,0,0,0,0x7a5636);
     w(macierz(0,.755,.08),()=>{daj('kolor',klocek(.44,.010,.31),0,.003,0,0,0,0,0x5a2a22);for(const e of [-1,1]){daj('kolor',klocek(.205,.020,.29),e*.105,.017,0,0,0,e*-.04,0xf4ecd8);for(let i=0;i<9;i++)if(e<0||i<5)daj('kolor',klocek(.12+r()*.04,.001,.004),e*.105-.008,.0285,-.11+i*.026,0,0,e*-.04,0x3a4a6a)}});
-    daj('gladki',walec(.028,.034,.05,12),-.30,.776,-.06,0,0,0,0x22344a);w(macierz(.33,.751,-.13,.15),()=>{for(let i=0;i<4;i++)daj('kolor',klocek(.19,.038,.25),(r()-.5)*.02,.02+i*.040,0,(r()-.5)*.2,0,0,[0x7a2a20,0x2a4a5a,0x4a5a30,0x6a5030][i])});w(macierz(-.36,.751,.12),()=>{daj('metal',walec(.042,.042,.09,14),0,.045,0,0,0,0,0x3f6f9a);daj('metal',obrecz(.026,.006,12),-.055,.05,0,0,0,0,0x3f6f9a)})},PI);na(1.90,PUL,H1,()=>W.krzeslo(0x7a5236));
+    daj('gladki',walec(.028,.034,.05,12),-.30,.776,-.06,0,0,0,0x22344a);w(macierz(.33,.751,-.13,.15),()=>{for(let i=0;i<4;i++)daj('kolor',klocek(.19,.038,.25),(r()-.5)*.02,.02+i*.040,0,(r()-.5)*.2,0,0,[0x7a2a20,0x2a4a5a,0x4a5a30,0x6a5030][i])});w(macierz(-.36,.751,.12),()=>{daj('metal',walec(.042,.042,.09,14),0,.045,0,0,0,0,0x3f6f9a);daj('metal',obrecz(.026,.006,12),-.055,.05,0,0,0,0,0x3f6f9a)})},PI);na(1.90,PUL,H1,()=>{W.krzeslo(0x7a5236);siedzisko({stala:1})});
   S('el diario','dziennik',...bieg(2.42,PUL,H1+.78),.16);S('el tintero','kałamarz',...bieg(2.56,PUL-.12,H1+.79),.06);S('la mesa','stół',...bieg(2.50,PUL,H1+.5),.35);S('la silla','krzesło',...bieg(1.80,PUL,H1+.7),.26);{const p=pkt(1.90,PUL);X.przeszkody.push({x:p.x,z:p.z,r:.22,y:FARO.y+H1});const q=pkt(2.52,PUL);X.przeszkody.push({x:q.x,z:q.z,r:.40,y:FARO.y+H1})}
   // bańki z naftą, lejek, szmatki i zapasowe szkła na półce
   na(2.42,DZ_-.92,H1,()=>{for(let i=0;i<3;i++)w(macierz(-.42+i*.36,0,(i%2)*.06,i),()=>{daj('metal',walec(.13,.13,.34,18),0,.17,0,0,0,0,[0x9a4030,0x7a8a90,0x9a4030][i]);daj('metal',new THREE.ConeGeometry(.13,.08,18),0,.38,0,0,0,0,0x8a9094);daj('metal',walec(.03,.03,.06,10),0,.44,0,0,0,0,ZL);daj('metal',obrecz(.07,.008,12,PI),0,.42,0,0,0,0,0x8a9094)})},PI);S('el petróleo','nafta',...bieg(2.42,DZ_-.92,H1+.25),.32);
