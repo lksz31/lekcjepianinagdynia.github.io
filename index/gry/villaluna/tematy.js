@@ -59,6 +59,7 @@ Quiero construir la mía.|construir|budować|casa mia propia
 El martillo está enamorado del jueves.
 ¿Dónde hay peces?|los peces|ryby|pez pescar pescado
 ¿Dónde hay perlas?|la perla|perła|perlas ostra ostras buscar
+¿Me dejas una navaja?|la navaja|nożyk, scyzoryk|navaja cuchillo prestar abrir ostra
 ¿Cómo se coge un cangrejo?|el cangrejo|krab|cangrejos atrapar pinzas coger
 Traigo pescado y marisco.|el marisco|owoce morza|vender pescado almejas ostras mejillones cangrejos
 ¿Por qué se llama el Redil?|el Redil|cmentarz, dawna zagroda|redil ovejas esquinas redondo

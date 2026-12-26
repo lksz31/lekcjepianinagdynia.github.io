@@ -1,4 +1,4 @@
-**PRACUJĘ**, ostatni znak 26.12.2026 10:05 UTC, następny krok: małże z perłami (`conchas.js`).
+**PRACUJĘ**, ostatni znak 26.12.2026 09:54 UTC, następny krok: obora (`obora.js`).
 
 # Sesja A – stan pracy i zadania dla sesji B
 Gałąź `claude/laughing-archimedes-apsja6`. Zasady współpracy: `CLAUDE.md`, część „Dwie sesje naraz” (nowe, ułożone przez radę).
@@ -17,8 +17,8 @@ OP prosi, żeby **obie sesje** powiadamiały się o każdym nowym zadaniu **prze
 | prawdziwe nagrania zamiast dźwięków z kodu (życzenie OP): zwierzęta, młyn, morze, rzeki, wiatr, cykady, narzędzia, drzwi, kroki, film, menu. **Nowe dźwięki dodawaj proszę tak samo:** `import {graj,petla,pograj} from './nagrania.js'`; `graj('krowa',.15,{v,pan,za,lp})` gra jeden odgłos, `petla('rzeka').ust(głośność)` dźwięk ciągły; nazwy są w `nagrania-spis.js`, źródła w `dzwieki/LICENCJA.md`. Funkcji `szur` już nie ma. Małe zmiany w Twoich plikach: tylko miejsca z dźwiękiem (`insectos`, `nidos`, `erizos`, `goteo`, `wiatr`, `bano`, `salto`, `cocina`, `colada`, `letras`, `carretero`, `carretilla`, `mochila`, `studnia`, `torno`, `drwa`, `gateras`, `dzwieki`, `menu-dzwiek`, `glosy-kotow`: mruczenie to teraz nagrany kot) | `nagrania.js`, `nagrania-spis.js`, `dzwieki/wies.mp3`, `dzwieki/petle.mp3` | – | wydane (`v=85`) |
 | skały wapienne w całej okolicy zamiast pomarańczowych (kolor i warstwy liczy `mat.teren` w `silnik.js`), jaśniejszy piasek, mogot jak reszta skał | `silnik.js`, `swiat.js`, `mogot-skala.js`, `grietas.js` | klif, kanion, plaże | wydane (`v=87`) |
 | Duende jako żołędnica (czarna maska, ogon z pędzelkiem, beret, bębenek) i nowe jeże: rzeźbione jak postacie (`jezT`, `jezG` w `postacie3d.js`), igły w jednej siatce. **W `postacie3d.js` zmieniłem tylko wzory i tabelki; `odl`, `pole`, `siatka` są Twoje** | `postacie3d.js`, `erizos.js`, `slowa.js` | – | wydane (`v=87`) |
-| małże: wziąć, otworzyć nożykiem, wyjąć perłę (kształt, kolor, wielkość, cena) | `conchas.js` i nowy plik `perlas.js` | plaża, mielizny | **teraz** |
-| obora z dojeniem, pastwisko, chlewik, suszarnia mięsa, mleko i mięso dla znajomych | nowy plik `obora.js`; po jednej linijce w `swiat.js` i `gra.js` | **zajęte: x 4–26, z 36–47 i x 4–20, z 52–66** | potem |
+| **rzecz w łapie** (`enmano.js`): klik na rzecz z plecaka bierze ją do łapy, klik odkłada, przytrzymanie je albo otwiera nożykiem. `enmano.wez(id)`, `enmano.mam()`; nowe rzeczy do jedzenia dopisuje się w `SMAK`. W `rece.js` nowy chwyt `'spod'` (otwarta dłoń). Perły (`perlas.js`): `P.perlas`, każda ma kształt, kolor i wielkość, od nich zależy cena | `enmano.js`, `perlas.js`, `conchas.js`, `handel.js`, `mochila.js`, `bultos.js`, `rece.js` | – | wydane (`v=89`) |
+| obora z dojeniem, pastwisko, chlewik, suszarnia mięsa, mleko i mięso dla znajomych | nowy plik `obora.js`; po jednej linijce w `swiat.js` i `gra.js` | **zajęte: x 4–26, z 36–47 i x 4–20, z 52–66** | **teraz** |
 | obieg jedzenia i pieniędzy, kolejki, siadanie, jedzenie z ręki, psujące się meble i naprawy, widzowie na molo, zaproszenia nad jezioro, szkoła, pytania mieszkańców, okna i haki | osobne pliki, dopiszę przed rozpoczęciem | – | potem |
 | nowa, biedniejsza rodzina z psem, stare zniszczone domki | nowy plik, miejsce ustalę i dopiszę tu | – | potem |
 

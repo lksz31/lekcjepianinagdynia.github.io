@@ -38,10 +38,11 @@ export function stworzRece(kam,futro,w={},zw='C'){
      'x' – drążek w poprzek, 'para' – drążek biegnący od łapy do łapy, 'dyszel' – drążek biegnący do przodu, 'bok' – dłonie po bokach rzeczy,
      'gora' – dłoń leży z wierzchu, 'karta' – palce z tyłu, kciuk z przodu, {os} – trzonek o podanym kierunku */
   const dw=new THREE.Group();kam.parent?.add(dw);dw.visible=false;const pary=[0,1].map(()=>{const r=D.ramie();dw.add(r);return{r,d:{}}}),F=V(),R=V();let trz=0;
-  function ustawDlon(i,ch,P,E,pk){const s=i?-1:1,poza=ch==='karta'?'kartka':ch==='gora'||ch==='bok'?'luz':'chwyt',l=pary[i].d,d=l[poza]??=(q=>(dw.add(q),q))(D.dlon(s,poza));for(const k in l)l[k].visible=k===poza;d.position.copy(P);
+  function ustawDlon(i,ch,P,E,pk){const s=i?-1:1,poza=ch==='karta'?'kartka':ch==='gora'||ch==='bok'||ch==='spod'?'luz':'chwyt',l=pary[i].d,d=l[poza]??=(q=>(dw.add(q),q))(D.dlon(s,poza));for(const k in l)l[k].visible=k===poza;d.position.copy(P);
     if(ch==='dyszel'){const c=cos(.72),o=sin(.72);_x.copy(F).multiplyScalar(-s*c).addScaledVector(GORA,-s*o);_z.copy(F).multiplyScalar(o).addScaledVector(GORA,-c);_y.crossVectors(_z,_x)}
     else if(ch==='bok'){_y.copy(R).multiplyScalar(-s*.88).addScaledVector(GORA,-.48);_z.copy(F).multiplyScalar(.94).addScaledVector(GORA,.10).addScaledVector(R,s*.30);_z.addScaledVector(_y,-_z.dot(_y)).normalize();_x.crossVectors(_y,_z);d.position.addScaledVector(_y,-.012)}
     else if(ch==='gora'){_y.copy(GORA);_z.copy(F).addScaledVector(R,s*.35).normalize();_x.crossVectors(_y,_z);d.position.y-=.022}
+    else if(ch==='spod'){/* rzecz leży na otwartej dłoni, zwróconej trochę do patrzącego */_y.copy(GORA).multiplyScalar(-.80).addScaledVector(F,.60);_z.copy(F).multiplyScalar(.62).addScaledVector(R,s*.55).addScaledVector(GORA,.52).normalize();_y.addScaledVector(_z,-_z.dot(_y)).normalize();_x.crossVectors(_y,_z);d.position.addScaledVector(_y,.030).addScaledVector(_z,-.012)}
     else if(ch==='karta'){_z.copy(GORA).addScaledVector(R,s*.25).normalize();_y.copy(F).addScaledVector(_z,-_z.dot(F)).normalize();_x.crossVectors(_y,_z);d.position.addScaledVector(_y,-.030).addScaledVector(_z,-.035)}
     else{if(ch.os)_x.copy(ch.os).multiplyScalar(-s);else if(ch==='para'){_x.copy(pk[0]).sub(pk[1]).normalize();if(_x.dot(R)>0)_x.negate()}else _x.copy(R).negate();_z.copy(P).sub(E);_z.addScaledVector(_x,-_z.dot(_x)).normalize();_y.crossVectors(_z,_x)}
     baza(d,_x,_y,_z);return d}
