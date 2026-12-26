@@ -2,6 +2,12 @@
    Wiersz: zdanie | temat w dymku | znaczenie | inne słowa, po których widać, że mowa o tym samym.
    Bez tematu: zdanie od czapy. Mieszkaniec je zrozumie, jeśli ktoś naprawdę tak powie, ale nic do niego nie zachęca. */
 const T=`
+¿Te falta algo?|la despensa|spiżarnia; zapasy|faltar necesitar quedar comida despensa
+Yo tengo. Toma, para ti.|un regalo|prezent|dar regalar regalo gratis toma traer
+Yo tengo. ¿Cuánto me das?|vender|sprzedać|vendo precio monedas cuánto pagar comprar
+¿Qué tal el negocio?|el negocio|interes|ventas dinero negocio vender ganar trabajo
+¿Llevas mucho tiempo esperando?|esperar|czekać|cuánto tiempo llevas esperando paciencia cola
+¿Quién es el último?|el último|ostatni|cola turno vez fila último quién
 ¿Me enseñas a ordeñar?|ordeñar|doić|enseñar leche vaca aprender ordeño
 ¿Cómo están las vacas?|las vacas|krowy|vaca Lucera Morena prado establo
 ¿Me vendes una jarra de leche?|la leche|mleko|vender comprar jarra leche
