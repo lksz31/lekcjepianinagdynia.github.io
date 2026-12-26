@@ -1,5 +1,5 @@
 /* Opuszczone domy, każdy zniszczony inaczej:
-   – PUENTE: dom przy moście; runął narożnik i pół dachu, pod resztą dachówek stoi jeszcze nakryty stół, a w izbie wyrósł figowiec,
+   – PUENTE: dom przy moście; runął narożnik i pół dachu, na podłodze leży połamany stół, a w izbie wyrósł figowiec,
    – PASTOR: okrągła chatka pasterza z kamieni bez zaprawy, na wzgórzu za kanionem; połowa kopuły leży w środku,
    – CARBON: dom węglarza w lesie; zostały niskie mury w mchu i bluszczu i sam komin.
    Świat budują ruinas() (wywołuje je swiat.js), a to, co można zrobić, stworzRuinas() w gra.js: figi, nacięcia na odrzwiach, dzwonek. */
@@ -7,6 +7,7 @@ import * as X from './silnik.js';
 import * as W from './swiat.js';
 import {kij,obrecz} from './obejscia.js';
 import {bezKwiatow} from './izby.js';
+import {drzewko as drzewoOwocowe,owoceD} from './arboles.js';
 const {THREE,V,w,tu,macierz,daj,klocek,decha,walec,toczony,rng,fbm,pek,cienPod,slowo,H}=X,{sin,cos,PI,abs,min,max,tan,hypot,floor,atan2,sqrt,pow}=Math;
 const gl=(a,b,x)=>{const u=min(1,max(0,(x-a)/(b-a)));return u*u*(3-2*u)},na=(x,y,z,ry,f,rx=0,rz=0)=>w(macierz(x,y,z,ry,rx,rz),f);
 const wytnij=(x,z,a,b)=>w(macierz(x,0,z),()=>{const m=tu().clone().invert();X.WYCIETE.push({m:m.elements,a,b});bezKwiatow(k=>{const p=V(k.x,0,k.z).applyMatrix4(m);return abs(p.x)<a+.1&&abs(p.z)<b+.1})});
@@ -18,7 +19,8 @@ function kamulec(a,b,c){const g=new THREE.BoxGeometry(a,b,c,2,2,2),p=g.attribute
     const X_=(x/q+sz(kx,ky,kz,0)*J)*a/2,Y=(y/q+sz(kx,ky,kz,1)*J)*b/2,Z=(z/q+sz(kx,ky,kz,2)*J)*c/2,ox=abs(n.getX(i))>.5,oy=abs(n.getY(i))>.5;p.setXYZ(i,X_,Y,Z);
     u.setXY(i,(ci+.5+(ox?z:x)*.30-(ri%2)*.5)/3,(ri+.5+(oy?z:y)*.30)/6)}
   g.computeVertexNormals();return g}
-const barwaK=(r,mech=0)=>{const k=new THREE.Color(KA[floor(r()*KA.length)]).multiplyScalar(.86+r()*.22);return mech>0?k.lerp(new THREE.Color(0x7f8f52),mech):k};
+/* wapien z pola jest szary, a rysunek muru brązowy, więc kolor go chłodzi i rozjaśnia */const WAP=[[1.62,1.86,2.40],[1.48,1.70,2.18],[1.74,1.96,2.46],[1.36,1.58,2.06],[1.66,1.82,2.22]];let wapien=false;
+const barwaK=(r,mech=0)=>{const k=(wapien?new THREE.Color().setRGB(...WAP[floor(r()*WAP.length)]):new THREE.Color(KA[floor(r()*KA.length)])).multiplyScalar(.86+r()*.22);if(wapien&&mech>0)return k.lerp(new THREE.Color().setRGB(.72,1.02,.62),mech);return mech>0?k.lerp(new THREE.Color(0x7f8f52),mech):k};
 /* Mur układany rzędami. o: L – długość, T – grubość, h(x) – ile z niego zostało, otw – otwory [x1,x2,y1,y2], mech(x,y) – omszenie, zapr – kolor zaprawy
    (brak: mur bez zaprawy), gdzie(x,y,f) – ustawienie kamienia; domyślnie prosty mur wzdłuż x */
 function mur(o,nr){const r=rng(nr),{L,T,h,otw=[],mech=()=>0,skal=1}=o,gdzie=o.gdzie||((x,y,f)=>na(x,y,0,0,f)),wOtw=(x,y,m=0)=>otw.find(q=>x>q[0]-m&&x<q[1]+m&&y>q[2]-m&&y<q[3]+m);let Hm=0;for(let x=-L/2;x<=L/2;x+=.1)Hm=max(Hm,h(x));
@@ -28,7 +30,7 @@ function mur(o,nr){const r=rng(nr),{L,T,h,otw=[],mech=()=>0,skal=1}=o,gdzie=o.gd
         const cx=(x1+x2)/2,ost=h(cx)-cy;if(ost<-.02||ost<.05&&r()<.4)continue;const lu=ost<rh?1:0;
         gdzie(cx,cy,()=>daj('mur',kamulec(x2-x1+.012,rh+.010,T+(r()-.5)*.07),0,0,(r()-.5)*.02,(r()-.5)*(lu?.30:.035),(r()-.5)*(lu?.14:.02),(r()-.5)*(lu?.18:.03),barwaK(r,mech(cx,cy)))) }
     y+=rh}
-  if(o.zapr!==undefined)for(let x=-L/2;x<L/2-.01;x+=.24){const cx=x+.12,g=h(cx)-.16;const c=[[-.25,g]];for(const q of otw)if(cx>q[0]-.05&&cx<q[1]+.05){const [a,b]=c.pop();if(q[2]>a+.05)c.push([a,q[2]-.04]);if(b>q[3])c.push([q[3]+.04,b])}
+  if(o.zapr!==undefined)for(let x=-L/2+.07;x<L/2-.10;x+=.24){const cx=min(x+.12,L/2-.19),g=h(cx)-.16;const c=[[-.25,g]];for(const q of otw)if(cx>q[0]-.16&&cx<q[1]+.16){const [a,b]=c.pop();if(q[2]>a+.05)c.push([a,q[2]-.10]);if(b>q[3])c.push([q[3]+.10,b])}
     for(const [a,b] of c)if(b-a>.05)gdzie(cx,(a+b)/2,()=>daj('tynk',klocek(.25,b-a,T-.075),0,0,0,0,0,0,o.zapr))}}
 /* Płat tynku o wykruszonym brzegu: f(x,y)>0 tam, gdzie się jeszcze trzyma; brzeg ma grubość, więc rzuca cień */
 function tynk(x1,x2,y1,y2,f,z,k,g=.028,s=.11){const nx=Math.ceil((x2-x1)/s),ny=Math.ceil((y2-y1)/s),P=[],U=[],F=[];for(let j=0;j<=ny;j++)for(let i=0;i<=nx;i++)F.push(f(x1+i*s,y1+j*s));
@@ -84,53 +86,59 @@ function domPrzyMoscie(){const {A,B,T,s,dx}=PUENTE,Hs=PUENTE.H,r=rng(4471),yy=H(
     rumowisko(-2.75,1.25,1.85,.62,51,{ka:46,da:62});w(macierz(-4.35,0,2.95),()=>{});rumowisko(-4.25,2.75,1.25,.30,52,{ka:26,da:14});rumowisko(1.2,0,.9,.10,53,{ka:3,da:9,k:0x9a8870});slowo('los escombros','gruz',-2.9,.55,1.4,.8);slowo('la teja','dachówka',-2.2,.50,.75,.16);
     /* palenisko z okapem przy szczycie i komin nad dachem */
     na(A-T/2,0,.10,-PI/2,()=>{daj('mur',klocek(1.45,.22,.80,.8),0,.09,.40,0,0,0,0xb9aa90);for(const e of [-1,1])for(let i=0;i<7;i++)na(e*.66,.28+i*.18,.24,0,()=>daj('mur',kamulec(.20,.185,.46),0,0,0,0,0,0,barwaK(r)));daj('drewno',klocek(1.62,.15,.16),0,1.58,.48,0,0,.012,0x5e4b3a);
-      const g=new THREE.CylinderGeometry(.36,.98,1.5,4,1).rotateY(PI/4),p=g.attributes.position;for(let i=0;i<p.count;i++)p.setZ(i,max(0,p.getZ(i)*.62+.02));g.computeVertexNormals();daj('tynk',g,0,2.38,.0,0,0,0,0xd9d2c2);/* sadza */daj('kolor',klocek(1.12,1.30,.02),0,.86,.022,0,0,0,0x1d1916);daj('kolor',klocek(1.30,.012,.70),0,.205,.40,0,0,0,0x3a332c);
+      const g=new THREE.CylinderGeometry(.36,.98,1.5,4,1).rotateY(PI/4),p=g.attributes.position;for(let i=0;i<p.count;i++)p.setZ(i,max(0,p.getZ(i)*.62+.02));g.computeVertexNormals();daj('tynk',g,0,2.38,.0,0,0,0,0xd9d2c2);/* sadza */daj('kolor',klocek(1.14,1.30,.02),0,.86,.052,0,0,0,0x1d1916);daj('kolor',klocek(1.30,.012,.70),0,.205,.40,0,0,0,0x3a332c);
       for(let i=0;i<7;i++)kij((r()-.5)*.5,.23,.30+r()*.2,(r()-.5)*.6,.24+r()*.05,.35+r()*.25,.018,0x2a2420,'kora');/* łańcuch z haczykiem na kociołek */for(let i=0;i<11;i++)daj('zelazo',obrecz(.021,.0045,10,PI*2).scale(.7,1,1),0,1.52-i*.036,.33,i%2*PI/2,0,0,0x6b4a38);
-      na(0,.86,.33,.4,()=>{daj('zelazo',toczony([[0,0],[.10,.01],[.155,.09],[.150,.19],[.165,.215],[.158,.218],[.140,.19],[.145,.09],[.09,.02],[0,.015]],26),0,0,0,0,0,0,0x4c3a30);daj('zelazo',obrecz(.158,.006,22,PI),0,.205,0,0,0,0,0x5a4234)});slowo('el hogar','palenisko',0,.55,.45,.42);slowo('la cadena','łańcuch',0,1.35,.33,.14);slowo('la olla','garnek',0,.97,.33,.18)});
+      na(.24,.30,.52,.7,()=>{daj('zelazo',toczony([[0,0],[.10,.01],[.155,.09],[.150,.19],[.165,.215],[.158,.218],[.140,.19],[.145,.09],[.09,.02],[0,.015]],26),0,0,0,0,0,0,0x4c3a30);daj('zelazo',obrecz(.158,.006,22,PI),0,.205,0,0,0,0,0x5a4234)},1.15,.25);slowo('el hogar','palenisko',0,.55,.45,.42);slowo('la cadena','łańcuch',0,1.35,.33,.14);slowo('la olla','garnek',.24,.36,.52,.2)});
     na(A-.42,top-.35,.10,0,()=>{mur({L:.62,T:.62,h:x=>1.72,zapr:0xa8987e},61)});slowo('la chimenea','komin',A-.42,top+.95,.10,.42);
-    /* nakryty stół: cztery miski, dzban i krzesła; nikt nie posprzątał */
-    na(2.05,0,-1.25,.05,()=>{const D=0x8d7d6a,D2=0x7a6a58;for(let i=0;i<4;i++)daj('drewno',decha(1.42,.032,.182),0,.735,-.28+i*.187,0,0,0,new THREE.Color(D).multiplyScalar(.9+r()*.2));for(const a of [-1,1])for(const b of [-1,1])daj('drewno',klocek(.065,.72,.065),a*.60,.36,b*.29,0,0,0,D2);for(const b of [-1,1])daj('drewno',klocek(1.2,.09,.025),0,.665,b*.30,0,0,0,D2);
-      for(const [x,z,k,l] of [[-.36,.19,0xb0704a,1],[.34,.20,0xc0b49a,0],[-.34,-.17,0xc0b49a,0],[.36,-.18,0xb0704a,0]]){daj('gladki',toczony([[0,.008],[.045,.0],[.05,.006],[.095,.045],[.102,.05],[.094,.050],[.046,.014],[0,.014]],24),x,.752,z,0,l?.02:0,0,k);daj('kolor',new THREE.CircleGeometry(.066,20).rotateX(-PI/2),x,.752+.024,z,0,0,0,0xa79a84)}
-      daj('gladki',toczony([[0,0],[.055,0],[.082,.06],[.080,.13],[.045,.19],[.050,.225],[.044,.224],[.038,.19],[.07,.12],[0,.02]],26),.02,.752,.0,0,0,0,0xa65f3e);daj('gladki',new THREE.TorusGeometry(.042,.0085,8,16,PI*1.1),.095,.752+.135,0,0,0,-PI*.55,0xa65f3e);for(const [x,z] of [[-.20,.21],[.18,.18],[-.18,-.2],[.2,-.19]])daj('metal',klocek(.012,.004,.13),x,.756,z,.1,0,0,0x7a6a5c);
-      slowo('el cuenco','miska',-.36,.79,.19,.12);slowo('el jarro','dzban',.02,.86,0,.14);slowo('la mesa','stół',0,.6,.3,.35);W.sciana&&0;
-      const krz=()=>{for(const a of [-1,1])for(const b of [-1,1])daj('drewno',klocek(.036,b<0?.88:.44,.036),a*.17,b<0?.44:.22,b*.16,0,0,0,D2);for(let i=0;i<4;i++)daj('drewno',decha(.38,.020,.086),0,.45,-.135+i*.090,0,0,0,D);for(const y of [.62,.80])daj('drewno',klocek(.32,.07,.018),0,y,-.165,0,0,0,D);for(const e of [-1,1])daj('drewno',klocek(.022,.022,.30),e*.17,.16,0,0,0,0,D2)};
-      na(-.36,0,.62,PI,krz);na(.36,0,-.55,.1,krz);na(-.40,0,-.56,-.06,krz);/* czwarte leży */na(.62,.19,.86,2.2,krz,-PI/2+.06);X.przeszkoda(0,0,.52);X.przeszkoda(.55,.95,.25)});
+    /* podłoga z glinianych płytek: pod dachem jeszcze jest, w stronę wyrwy znika pod ziemią i trawą */
+    {const r2=rng(79),x0=.15,x1=A-T/2-.02,zz=B-T/2-.02,br=(x,z)=>x-x0-.35-.55*(szum(z*2.2,3,35)-.5)*2-(z>1.2&&abs(x-dx)<.7?-.3:0),nx=34,nz=40,P=[],I=[],U=[];for(let j=0;j<=nz;j++)for(let i=0;i<=nx;i++){const x=x0+(x1-x0)*i/nx,z=-zz+2*zz*j/nz,b=br(x,z);P.push(x,b>0?.024+(szum(x*3,z*3,36)-.5)*.03:.024-.35*min(1,-b*3),z);U.push(x*.5,z*.5)}for(let j=0;j<nz;j++)for(let i=0;i<nx;i++){const a=j*(nx+1)+i;I.push(a,a+nx+1,a+1,a+1,a+nx+1,a+nx+2)}
+      const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));g.setIndex(I);g.computeVertexNormals();daj('tynk',g,0,0,0,0,0,0,0xa08a6c);
+      for(let i=0;i<13;i++)for(let j=0;j<16;j++){const x=x1-.14-i*.283,z=-zz+.15+j*.283,b=br(x,z);if(b<.05||r2()<.16+.55*gl(1.2,.1,b)||z>zz-.1)continue;const lu=r2()<.25+.5*gl(1,.1,b)?1:.15;daj('gladki',klocek(.272,.022,.272),x,.036+(lu===1?.006:0),z,(r2()-.5)*.10*lu,(r2()-.5)*.07*lu,(r2()-.5)*.07*lu,new THREE.Color([0xb0735a,0xa86a4e,0xb97f62,0x9d6650][floor(r2()*4)]).multiplyScalar(.82+r2()*.24))}slowo('la baldosa','płytka podłogowa',2.9,.05,.9,.25)}
+    /* z mebli zostało to, czego nikt nie chciał zabrać: stół przygnieciony belką, z dwiema złamanymi nogami, i rama jednego krzesła */
+    na(1.55,0,-1.15,.32,()=>{const D=0x857868,D2=0x6f6254,r2=rng(77);/* blat: jeden koniec leży na ziemi, dwóch desek brakuje */na(0,.335,0,0,()=>{for(let i=0;i<4;i++){const L=[1.36,.74,1.30,.52][i];daj('drewno',decha(L,.030,.178),(1.36-L)/2*(i%2?1:-1),(r2()-.5)*.012,-.28+i*.187,(r2()-.5)*.05,0,(r2()-.5)*.02,new THREE.Color(D).multiplyScalar(.80+r2()*.25))}daj('drewno',klocek(.06,.05,.70),.44,-.035,0,0,0,0,D2);daj('drewno',klocek(.06,.05,.70),-.46,-.035,0,0,0,0,D2)},0,-.50);
+      for(const b of [-1,1])daj('drewno',klocek(.062,.60,.062),.52,.29,b*.28,0,b*.03,.05,D2);daj('drewno',klocek(.060,.52,.060),-.92,.035,.30,1.1,PI/2-.04,0,D2);daj('drewno',klocek(.060,.40,.060),-.55,.035,-.46,-.5,PI/2-.04,0,D2);
+      slowo('la mesa rota','połamany stół',.05,.40,0,.55);X.przeszkoda(.1,0,.55)});
+    /* belka, która spadła na stół, i dachówki z tego miejsca */bel([2.35,.80,-1.95],[.35,.10,-.30],.10,0x6a543f);
+    na(3.05,.17,-2.05,.9,()=>{const D2=0x6f6254;/* krzesło bez siedziska, przewrócone na bok */for(const a of [-1,1])for(const b of [-1,1]){if(a>0&&b>0)continue;daj('drewno',klocek(.034,b<0?.86:.43,.034),a*.17,b<0?.43:.215,b*.16,0,0,0,D2)}for(const y of [.60,.79])daj('drewno',klocek(.32,.065,.018),0,y,-.165,0,0,y>.7?.16:0,D2);for(const e of [-1,1])daj('drewno',klocek(.022,.022,.30),e*.17,.40,0,0,0,0,D2);daj('drewno',klocek(.32,.022,.022),0,.40,-.16,0,0,0,D2);slowo('la silla rota','połamane krzesło',0,.45,0,.3)},0,PI/2-.02);
+    /* skorupy miski na podłodze */{const r2=rng(78);for(let i=0;i<7;i++){const g=new THREE.SphereGeometry(.10,7,4,r2()*6,.7+r2()*.6,1.7,.55);daj('gladki',g,.55+r2()*.42,.055+r2()*.015,-1.75+r2()*.34,r2()*6,r2()*.9,r2()*.7,i%3?0xb9ad94:0xa9694a)}}slowo('los pedazos','skorupy, kawałki',.75,.07,-1.58,.24);
     slowo('la telaraña','pajęczyna',A-.45,2.25,-B+.45,.35);{const n=new THREE.BufferGeometry(),P=[],c=[A-T/2-.02,2.42,-B+T/2+.02],e=[[-.85,0,0],[-.62,-.42,.0],[0,-.80,0],[0,-.45,.55],[0,.02,.82]].map(q=>V(c[0]+q[0],c[1]+q[1],c[2]+q[2]));for(let i=0;i<e.length;i++){const o=V(...c);P.push(o,e[i]);if(i)for(let j=1;j<8;j++){const t=j/8,a=o.clone().lerp(e[i-1],t),b=o.clone().lerp(e[i],t),m=a.clone().add(b).multiplyScalar(.5).lerp(o,.07);P.push(a,m,m.clone(),b)}}for(let i=0;i<P.length;i+=2)kij(P[i].x,P[i].y,P[i].z,P[i+1].x,P[i+1].y,P[i+1].z,.0011,0xd8d6cc,'kolor')}
     /* jaśniejszy ślad po obrazku i sam gwóźdź */
     na(.10,1.62,-B+T/2+.045,0,()=>{daj('tynk',klocek(.42,.54,.006),0,0,0,0,0,0,0xb9d6e2);kij(0,.24,0,0,.255,.045,.004,0x4a3a30,'zelazo')});slowo('el clavo','gwóźdź',.10,1.87,-B+T/2+.08,.09);
     slowo('el hueco','dziura, wyrwa',-3.4,1.6,2.4,.7);slowo('la grieta','pęknięcie',-1.0,1.9,B+.2,.3);slowo('la ruina','ruina',-.4,2.0,B+.5,2.6,3.4);
-    bluszcz(2.6,x=>1.9*gl(1.35,.4,abs(x+.1))+.2,0,0,1,0);na(2.6,0,-B-T/2,PI,()=>bluszcz(3.0,x=>2.5*gl(1.5,.5,abs(x)),0,1,71,130));na(-A-T/2,0,-1.5,-PI/2,()=>bluszcz(1.9,x=>1.9*gl(1.0,.2,abs(x)),0,1,72,60));slowo('la hiedra','bluszcz',2.6,1.4,-B-T/2-.1,.7);
-    pokrzywy([[-5.1,1.0,.55,9],[-2.2,3.45,.5,8],[3.9,-3.4,.6,8],[-3.2,-1.6,.45,6]],81);slowo('la ortiga','pokrzywa',-5.1,.45,1.0,.4);
+    /* figowiec wyrósł z gruzu tam, gdzie wpadło światło */na(FIGA.x,W.ziemia(PUENTE.x+FIGA.x,PUENTE.z+FIGA.z)-tu().elements[13],FIGA.z,0,()=>drzewoOwocowe('higuera',4.3,211));slowo('la higuera','figowiec',FIGA.x,2.3,FIGA.z,.9);X.przeszkoda(FIGA.x,FIGA.z,.2);
+    na(2.6,0,-B-T/2,PI,()=>bluszcz(3.0,x=>2.5*gl(1.5,.5,abs(x)),0,1,71,130));na(-A-T/2,0,-1.5,-PI/2,()=>bluszcz(1.9,x=>1.9*gl(1.0,.2,abs(x)),0,1,72,60));slowo('la hiedra','bluszcz',2.6,1.4,-B-T/2-.1,.7);
+    pokrzywy([[-5.1,1.0,.55,9],[-2.2,3.45,.5,8],[3.9,-3.4,.6,8],[-3.45,-2.0,.35,5]],81);slowo('la ortiga','pokrzywa',-5.1,.45,1.0,.4);
     const S=(a,b,c,d)=>W.sciana(a,b,c,d,T/2+.03);S(-2.4,B,dx-.62,B);S(dx+.62,B,A,B);S(-A,-B,A,-B);S(A,-B,A,B);S(-A,-B,-A,.2);X.przeszkoda(-3.1,1.5,.9);X.przeszkoda(-4.3,2.6,.7);X.przeszkoda(A-.5,.1,.62);X.przeszkoda(-1.5,.0,.42);
     for(const [a,b,c,d] of [[1.7,B,5.0,1.1],[0,-B,2*A+.6,1.1],[A,0,1.1,2*B+.4]])cienPod(a,b,c,d)});
   wytnij(PUENTE.x+2.2,PUENTE.z,2.1,2.7);wytnij(PUENTE.x-2.75,PUENTE.z+1.25,1.3,1.3);X.WYDEPTANE.push([PUENTE.x+dx,PUENTE.z+B+1.1,1.2]);X.domy.push({x:PUENTE.x+1.2,z:PUENTE.z,r:3.4,h:top})}
 /* dwoje dzieci, dwa rzędy: im wyżej, tym starsze; [wysokość, rząd] */
+export const FIGA={x:-2.55,z:-1.05};
 export const NACIECIA=[[.74,0],[.83,0],[.905,0],[.98,0],[1.045,0],[.92,1],[1.02,1],[1.10,1],[1.185,1],[1.25,1],[1.31,1],[1.36,1]];
 
 /* ================= chatka pasterza ================= */
-function chatkaPasterza(){const {x,z,R,T}=PASTOR,y=H(x,z)-.03;w(macierz(x,y,z,.35),()=>{const Hw=1.30,Hk=2.75,rr=q=>q<Hw?R:R*sqrt(max(.02,1-pow((q-Hw)/(Hk-Hw+.12),2))),wyrwa=a=>{const d=abs(atan2(sin(a-2.35),cos(a-2.35)));return d},r=rng(911);
-    /* kąt 0 to wejście (+z); kopuła runęła z tyłu po prawej */
-    const ile=a=>{const d=wyrwa(a);return min(Hk,.80+2.4*gl(.45,1.35,d)+(szum(a*2,3,41)-.5)*.5)};
-    let q=-.20;while(q<Hk){const rh=.105+r()*.075,cy=q+rh/2,Rq=rr(cy),n=6.283*Rq;let a=r()*.4;const k=a+6.283;while(a<k-.06){const b=min((.24+r()*.30)/Rq,k-a),c=a+b/2;a+=b;if(cy>ile(c))continue;const dd=abs(atan2(sin(c),cos(c)))*Rq;if(cy<1.32&&dd<.40+b*Rq*.42)continue;const lu=ile(c)-cy<.2;
+function chatkaPasterza(){const {x,z,R,T}=PASTOR,y=H(x,z)-.03;w(macierz(x,y,z,.35),()=>{const Hw=1.55,Hk=3.05,rr=q=>q<Hw?R:R*sqrt(max(.02,1-pow((q-Hw)/(Hk-Hw+.12),2))),wyrwa=a=>{const d=abs(atan2(sin(a-2.35),cos(a-1.45)));return d},r=rng(911);
+    /* kąt 0 to wejście (+z); kopuła runęła po prawej, więc z drogi widać środek */
+    const ile=a=>{const d=wyrwa(a);return min(Hk,.62+2.7*gl(.42,1.30,d)+(szum(a*2,3,41)-.5)*.5)};
+    let q=-.20;while(q<Hk){const rh=.105+r()*.075,cy=q+rh/2,Rq=rr(cy),n=6.283*Rq;let a=r()*.4;const k=a+6.283;while(a<k-.06){const b=min((.24+r()*.30)/Rq,k-a),c=a+b/2;a+=b;if(cy>ile(c))continue;const dd=abs(atan2(sin(c),cos(c)))*Rq;if(cy<1.74&&dd<.40+b*Rq*.42)continue;const lu=ile(c)-cy<.2;
         na(sin(c)*Rq,cy,cos(c)*Rq,c,()=>daj('mur',kamulec(b*Rq+.02,rh+.012,T+(r()-.5)*.10),0,0,0,(r()-.5)*(lu?.3:.06),(r()-.5)*(lu?.25:.05)-(cy>Hw?.10:0),(r()-.5)*.05,barwaK(r,cy>1.0?.10+r()*.18:r()*.08)))}q+=rh}
     /* w szparach widać ciemność, nie światło */
-    {const P=[],I=[],N=40,M=12;for(let j=0;j<=M;j++)for(let i=0;i<=N;i++){const a=i/N*6.283,h=min(ile(a)-.14,-.1+(Hk+.02)*j/M),Rq=rr(h);P.push(sin(a)*Rq,h,cos(a)*Rq)}for(let j=0;j<M;j++)for(let i=0;i<N;i++){const a=(i+.5)/N*6.283,d=abs(atan2(sin(a),cos(a)))*R;if(d<.50&&j<6)continue;const s=j*(N+1)+i;I.push(s,s+1,s+N+1,s+1,s+N+2,s+N+1,s,s+N+1,s+1,s+1,s+N+1,s+N+2)}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(new Array(P.length/3*2).fill(.1),2));g.setIndex(I);g.computeVertexNormals();daj('kolor',g,0,0,0,0,0,0,0x4b4334)}
+    {const P=[],I=[],N=40,M=12;for(let j=0;j<=M;j++)for(let i=0;i<=N;i++){const a=i/N*6.283,h=min(ile(a)-.14,-.1+(Hk+.02)*j/M),Rq=rr(h);P.push(sin(a)*Rq,h,cos(a)*Rq)}for(let j=0;j<M;j++)for(let i=0;i<N;i++){const a=(i+.5)/N*6.283,d=abs(atan2(sin(a),cos(a)))*R;if(d<.50&&j<8)continue;const s=j*(N+1)+i;I.push(s,s+1,s+N+1,s+1,s+N+2,s+N+1,s,s+N+1,s+1,s+1,s+N+1,s+N+2)}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(new Array(P.length/3*2).fill(.1),2));g.setIndex(I);g.computeVertexNormals();daj('kolor',g,0,0,0,0,0,0,0x5b5648)}
     /* wejście: dwa stojące kamienie i płaska płyta */
-    for(const e of [-1,1])daj('mur',kamulec(.24,1.36,T+.06),e*.50,.62,R-.02,e*-.12,0,e*.02,0xcfc2a6);daj('mur',kamulec(1.46,.17,T+.16),.02,1.36,R-.03,0,.02,.012,0xd8ccb2);daj('mur',kamulec(1.0,.12,.55),0,-.01,R+.20,.05,0,0,0xc2b499);
-    rumowisko(.95,-.80,1.15,.52,55,{ka:40,k:0x93866c});rumowisko(1.75,-1.75,.95,.26,56,{ka:24,k:0x93866c});
+    for(const e of [-1,1]){let y=-.05;for(const h of [.42,.30,.40,.26,.44]){daj('mur',kamulec(.25+r()*.05,h+.015,T+.05),e*.515,y+h/2,R-.03,e*-.12+(r()-.5)*.06,0,(r()-.5)*.03,barwaK(r));y+=h}}daj('mur',kamulec(1.52,.20,T+.18),.02,1.84,R-.06,0,.02,.012,barwaK(r));daj('mur',kamulec(1.0,.12,.55),0,-.01,R+.20,.05,0,0,barwaK(r));
+    rumowisko(1.02,.10,.92,.42,55,{ka:30,k:0x9b927c});rumowisko(2.35,.25,1.05,.34,56,{ka:34,k:0x9b927c});
     /* ława z płyty, a na kołku w ścianie dzwonek owcy przewodniczki; kij pasterza stoi oparty */
-    daj('mur',kamulec(1.05,.13,.42),-.86,.42,-.20,PI/2-.25,0,0,0xd6cab0);for(const e of [-.34,.34])daj('mur',kamulec(.24,.38,.34),-.86+e*.24,.19,-.20+e,PI/2,0,0,0xc4b69c);slowo('el banco de piedra','kamienna ławka',-.86,.48,-.2,.4);
+    daj('mur',kamulec(1.05,.13,.42),-.86,.42,-.20,PI/2-.25,0,0,barwaK(r));for(const e of [-.34,.34])daj('mur',kamulec(.24,.38,.34),-.86+e*.24,.19,-.20+e,PI/2,0,0,barwaK(r));slowo('el banco de piedra','kamienna ławka',-.86,.48,-.2,.4);
     kij(-1.18,1.12,.62,-1.02,1.16,.54,.013,0x7a6248);na(DZW[0],DZW[1],DZW[2],-1.05,()=>{kij(0,.11,0,0,.15,0,.006,0x5a4030,'lina');daj('zelazo',toczony([[.046,-.052],[.050,-.05],[.047,.0],[.040,.055],[.022,.082],[0,.085]],22).scale(1,1,.72),0,.02,0,0,0,0,0x8a6a40);daj('zelazo',new THREE.SphereGeometry(.013,10,8),0,-.036,0,0,0,0,0x4a3a30)});slowo('el cencerro','dzwonek na szyję owcy albo krowy',DZW[0],DZW[1]+.02,DZW[2],.12);
     {const p=[];for(let i=0;i<=16;i++){const t=i/16;p.push(t<.72?V(0,t/.72*1.22,0):V(.085-.085*cos((t-.72)/.28*PI*1.25),1.22+.085*sin((t-.72)/.28*PI*1.25),0))}na(-.78,.02,1.02,.7,()=>daj('drewno',new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p),40,.0135,8),0,0,0,0,0,0,0x8f6c46),-.14,.13)}slowo('el cayado','kij pasterza',-.80,.85,.98,.3);
     /* popiół po ognisku na środku i trochę słomy */
-    daj('kolor',new THREE.CircleGeometry(.24,20).rotateX(-PI/2),-.10,.055,.05,0,0,0,0x4a443c);for(let i=0;i<7;i++){const a=i*.9;daj('mur',kamulec(.13,.09,.10),-.10+sin(a)*.26,.07,.05+cos(a)*.26,a,0,0,0x8d8272)}
-    slowo('el refugio','schronienie',0,1.7,R+.2,1.5,2.6);slowo('la losa','płyta kamienna',.02,1.36,R+.15,.35);
+    daj('kolor',new THREE.CircleGeometry(.24,20).rotateX(-PI/2),-.10,.055,.05,0,0,0,0x4a443c);for(let i=0;i<7;i++){const a=i*.9;daj('mur',kamulec(.13,.09,.10),-.10+sin(a)*.26,.07,.05+cos(a)*.26,a,0,0,barwaK(r).multiplyScalar(.6))}
+    slowo('el refugio','schronienie',0,2.1,R+.2,1.5,2.6);slowo('la losa','płyta kamienna',.02,1.84,R+.15,.35);
     /* zagroda dla owiec: niski mur bez zaprawy, przerwany tam, gdzie się rozsypał */
     const RK=6.2,C=[-2.6,-3.2];for(const [a1,a2,nr] of [[1.95,3.55,63],[3.95,5.85,64]]){const L=(a2-a1)*RK,am=(a1+a2)/2;mur({L,T:.42,skal:1.1,h:t=>max(.12,(.86-.75*gl(L/2-.9,L/2,abs(t))+(szum(t,5,nr)-.5)*.35)),mech:(a,b)=>b>.55?.2:.05,gdzie:(t,h,f)=>{const a=am+t/RK,X_=C[0]+sin(a)*RK,Z=C[1]+cos(a)*RK,p=V(X_,0,Z).applyMatrix4(tu());na(X_,h+W.ziemia(p.x,p.z)-tu().elements[13],Z,a,f)}},nr);
       for(let i=0;i<Math.ceil(L/1.4);i++){const a=a1+.12+(i/Math.ceil(L/1.4))*(a2-a1-.24),b=a1+.12+((i+1)/Math.ceil(L/1.4))*(a2-a1-.24);W.sciana(C[0]+sin(a)*RK,C[1]+cos(a)*RK,C[0]+sin(b)*RK,C[1]+cos(b)*RK,.24)}}
     w(macierz(C[0]+sin(3.75)*RK,0,C[1]+cos(3.75)*RK),()=>rumowisko(0,0,.85,.12,57,{ka:22,k:0x8f8468}));slowo('el corral','zagroda',C[0]+sin(3)*RK,.6,C[1]+cos(3)*RK,1.0);
     pokrzywy([[2.4,.6,.5,7],[-2.3,-1.0,.4,5]],83);
-    for(let i=0;i<14;i++){const a=.62+i*(5.03/14),b=.62+(i+1)*(5.03/14);W.sciana(sin(a)*R,cos(a)*R,sin(b)*R,cos(b)*R,T/2)}X.przeszkoda(1.0,-.85,.55);X.przeszkoda(-.86,-.2,.3);cienPod(0,0,2*R+T+.4,2*R+T+.4)});
+    for(let i=0;i<14;i++){const a=.62+i*(5.03/14),b=.62+(i+1)*(5.03/14);W.sciana(sin(a)*R,cos(a)*R,sin(b)*R,cos(b)*R,T/2)}X.przeszkoda(1.05,.12,.5);X.przeszkoda(-.86,-.2,.3);{const N=30,P=[0,.02,0],I=[],U=[.5,.5];for(let i=0;i<N;i++){const a=i/N*6.283,q=R-.05;P.push(sin(a)*q,-.005,cos(a)*q);U.push(.5+sin(a)*.6,.5+cos(a)*.6);I.push(0,1+i,1+(i+1)%N)}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));g.setIndex(I);g.computeVertexNormals();daj('tynk',g,0,.03,0,0,0,0,0x9a8a6c)}});wytnij(x,z,1.25,1.25);
   X.domy.push({x,z,r:2.0,h:2.6});const q=V(0,0,R+1.0).applyMatrix4(macierz(x,0,z,.35));X.WYDEPTANE.push([q.x,q.z,.9],[x,z,1.6])}
 export const DZW=[-1.02,1.02,.54];
 
@@ -155,4 +163,4 @@ function domWeglarza(){const {x,z,A,B,T}=CARBON,y=H(x,z),r=rng(2203);w(macierz(x
     const S=(a,b,c,d)=>W.sciana(a,b,c,d,T/2+.02);S(-A+.4,B,-.62,B);S(.52,B,A,B);S(-A,-B,A,-B);S(-A,-B,-A,B-.4);S(A,-B,A,B);X.przeszkoda(A-.62,-B+.62,.68);X.przeszkoda(-2.2,1.4,.5)});
   const q=V(5.0,0,1.4).applyMatrix4(macierz(x,0,z,.12)),d=V(0,0,B+1.1).applyMatrix4(macierz(x,0,z,.12));X.WYDEPTANE.push([q.x,q.z,2.0],[d.x,d.z,.8]);X.domy.push({x,z,r:2.6,h:2})}
 const gr0=(a,b)=>{const p=V(a,0,b).applyMatrix4(tu());return W.ziemia(p.x,p.z)-tu().elements[13]};
-export function ruinas(){domPrzyMoscie();chatkaPasterza();domWeglarza()}
+export function ruinas(){domPrzyMoscie();wapien=true;chatkaPasterza();domWeglarza();wapien=false}
