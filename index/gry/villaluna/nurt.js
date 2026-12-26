@@ -4,7 +4,7 @@ import {ziemia,podloga} from './swiat.js';
 import {glaz,tafla,opad,kepy,kepa,paproc} from './krasowe.js';
 import {RZEKI,STAWY,BAGNA,PONOR2,KLADKA,ciek,stawD,bagnoD,ponorD,mokroD,gdzie} from './dorzecze.js';
 import {postaw} from './slowa.js';
-import {kaskada} from './kaskada.js';
+import {kaskada} from './kaskada.js';import {grietas,szumSzczelin} from './grietas.js';
 const {THREE,V,kl,gl,mix,rng,fbm,w,macierz,daj,grupa,klocek,walec,scena,mat,cele,dotyk,przeszkody}=X,{sin,cos,PI,hypot,min,max,abs}=Math;
 /* przy wodzie glina i mokry piasek, na dnie laguny i rozlewiska zielonkawy muł */
 const kB=new THREE.Color();
@@ -17,10 +17,12 @@ function potok(l){const sz=6,p=[],a=[],n=[],ix=[];l.forEach((q,i)=>{const o=l[ma
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(n,3));g.setAttribute('aP',new THREE.Float32BufferAttribute(a,3));g.setIndex(ix);const m=new THREE.Mesh(g,mat.potok);m.receiveShadow=true;m.renderOrder=1;scena.add(m)}
 function wody(r){
   for(const [i,R] of RZEKI.entries()){let l=[];const kon=()=>{if(l.length>2)potok(l);l=[]};
-    R.os.forEach((p,j)=>{const w0=STAWY.some(q=>q.ob===i&&stawD(q,p[0],p[1])<-1.1),n=R.os[j+1];if(w0||i===2&&p[0]<131&&p[0]>113){kon();return}l.push([p[0],p[2]+.012,p[1],p[3]+.42,p[4]]);if(n&&p[2]-n[2]>1.2)kon()});kon();
+    R.os.forEach((p,j)=>{const w0=STAWY.some(q=>q.ob===i&&stawD(q,p[0],p[1])<-1.1),n=R.os[j+1];if(w0||i===2&&p[0]<131){kon();return}l.push([p[0],p[2]+.012,p[1],p[3]+.42,p[4]]);if(n&&p[2]-n[2]>1.2)kon()});kon();
     // kamienie w nurcie: woda się na nich łamie; w bystrzu gęściej
     for(let j=2;j<R.os.length-2;j++){const a=R.os[j],b=R.os[j+1],sp=(a[2]-b[2])/(b[4]-a[4]);if(i===2&&a[0]<131.4&&a[0]>112||sp>1.5||r()>.14+kl(sp*1.6,0,.7))continue;const u=(b[0]-a[0])/(b[4]-a[4]),v=(b[1]-a[1])/(b[4]-a[4]),q=(r()<.6?(r()<.5?-1:1)*(a[3]+.15+r()*.5):(r()-.5)*a[3]*1.2),x=a[0]-v*q,z=a[1]+u*q;if(X.odDrogi(x,z)<1.2)continue;const s=.10+r()*r()*.34;glaz(r,x,ziemia(x,z)+s*.25,z,s,0xc8bfae,.7)}}
-  for(const q of STAWY)tafla((x,z)=>stawD(q,x,z)<1.5,q.y,q.x-q.a*1.35-1,q.x+q.a*1.35+1,q.z-q.b*1.35-1,q.z+q.b*1.35+1,.5,q.id==='e2'?mat.rzeka:mat.jezioro);
+  // kipiel pod kaskadą i jej odpływ to jedna tafla, która schodzi do poziomu rzeki
+  {const q=STAWY.find(q=>q.id==='e2'),K=z=>X.RZEKA.krawRz(z,1);tafla((x,z)=>{if(x<K(z)-.35)return false;const [d,,w]=ciek(2,x,z);return stawD(q,x,z)<1.5||x<114&&d<w+1.6},(x,z)=>mix(X.lustroRzeki(z),q.y,gl(K(z),K(z)+2.7,x)),105,119.5,71,84.5,.5,mat.rzeka,(x,z)=>max(x,K(z)))}
+  for(const q of STAWY)if(q.id!=='e2')tafla((x,z)=>stawD(q,x,z)<1.5,q.y,q.x-q.a*1.35-1,q.x+q.a*1.35+1,q.z-q.b*1.35-1,q.z+q.b*1.35+1,.5,mat.jezioro);
   for(const q of BAGNA)tafla((x,z)=>bagnoD(q,x,z)<1.4&&!STAWY.some(s=>s.ob===q.ob&&s.y===q.y&&stawD(s,x,z)<1.5),q.y,q.x-q.a*1.4,q.x+q.a*1.4,q.z-q.b*1.4,q.z+q.b*1.4,.5,mat.jezioro);
 }
 function rosliny(r){
@@ -62,9 +64,9 @@ function ptak(){const q=STAWY.find(s=>s.id==='laguna');let x=-71,z=30;for(let f=
   c.position.set(x,y,z);c.rotation.y=Math.atan2(q.x-x,q.z-z);g.position.set(0,.80,.15);c.add(g);scena.add(c);czapla={c,g};przeszkody.push({x,z,r:.25,y});cele.push({es:'la garza',pl:'czapla',p:V(x,y+.85,z),r:.42,q:V(x,y+.9,z),dal:34})}
 export function tykNurtu(t){if(!czapla)return;const f=t*.13,a=Math.floor(f),h=n=>{const s=sin(n*127.1)*43758.5;return s-Math.floor(s)},k=gl(0,.12,f-a);czapla.g.rotation.y=mix((h(a)-.5)*2.2,(h(a+1)-.5)*2.2,k);czapla.g.rotation.x=mix(h(a+7)>.8?.5:0,h(a+8)>.8?.5:0,k)}
 /* jak słychać strumyki: [siła, częstotliwość filtra] */
-export function szumNurtu(p){const i=gdzie(p.x,p.z);let s=0,f=1500;if(i>=0){const [d,y,,m]=ciek(i,p.x,p.z);s=gl(9,1.2,hypot(d,max(0,p.y-y-2)*.6))*(m<14||i===2?.034:.024)}for(const R of RZEKI)for(const q of R.progi){const d=hypot(p.x-q.x,(p.y-q.d)*.6,p.z-q.z),e=gl(34,4,d)*.05;if(e>s){s=e;f=mix(700,1200,gl(26,6,d))}}const u=gl(12,2,hypot(p.x-PONOR2.x,p.z-PONOR2.z))*.05;if(u>s){s=u;f=900}return s>.001?[s,f]:null}
+export function szumNurtu(p){const i=gdzie(p.x,p.z);let s=0,f=1500;if(i>=0){const [d,y,,m]=ciek(i,p.x,p.z);s=gl(9,1.2,hypot(d,max(0,p.y-y-2)*.6))*(m<14||i===2?.034:.024)}for(const R of RZEKI)for(const q of R.progi){const d=hypot(p.x-q.x,(p.y-q.d)*.6,p.z-q.z),e=gl(34,4,d)*.05;if(e>s){s=e;f=mix(700,1200,gl(26,6,d))}}const u=gl(12,2,hypot(p.x-PONOR2.x,p.z-PONOR2.z))*.05;if(u>s){s=u;f=900}const g=szumSzczelin(p);if(g>s){s=g;f=2300}return s>.001?[s,f]:null}
 export function nurt(){const r=rng(86086);wody(r);rosliny(r);kladka(r);ponor(r);ptak();
-  kaskada();
+  kaskada();grietas();
   const S=id=>STAWY.find(q=>q.id===id);
   cel('la laguna','laguna, płytkie jezioro',-81.5,-.62,30,6,130);cel('el carrizal','trzcinowisko, szuwary',BAGNA[0].x+1,.1,BAGNA[0].z,2.4,40);cel('el remanso','spokojna woda, zakole bez prądu',-76.4,-.62,38.4,1.6,30);cel('la desembocadura','ujście (rzeki, strumyka)',-74.6,-.2,46.2,1.3,30);
   const os=(i,m)=>RZEKI[i].os.reduce((a,b)=>abs(b[4]-m)<abs(a[4]-m)?b:a),A=(es,pl,i,m,R,dal)=>{const p=os(i,m);cel(es,pl,p[0],p[2],p[1],R,dal)};

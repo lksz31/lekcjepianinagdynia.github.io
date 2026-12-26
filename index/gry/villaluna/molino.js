@@ -4,6 +4,7 @@ import * as X from './silnik.js';
 import * as W from './swiat.js';
 import {worekG} from './izby.js';
 import {kij,obrecz,MIEJSCE} from './obejscia.js';
+import {stworzHarine,rowek,rynna} from './harina.js';
 const {THREE,V,w,tu,macierz,daj,grupa,klocek,decha,walec,toczony,rng,mat,cele,scena,kl,mix}=X,{sin,cos,PI,abs,min,max,hypot,atan2}=Math;
 export const MLYN={x:140,z:66,k:2.6,y:8,PI:3.1};
 const H1=.12,H2=3.10,HW=7.0,GR=.42,Ro=y=>3.4-.6*y/HW,Ri=y=>Ro(y)-GR,HUB=7.95,DZ_=1.25,DS=.185,SCH0=1.80,SCH1=4.02,NS=15,OT=2.55,RS=1.90,CI=0x5e452e,JA=0xb98a5c,SO=0xd2b07c,NB=0x2f6a9a;
@@ -22,6 +23,7 @@ function mury(){const ka=[],hs=new Set([0,.75,3,5.6,HW]);for(let i=0;i<=72;i++)k
   daj('tynk',siatkaQ(zew),0,0,0,0,0,0,0xffffff);daj('tynk',siatkaQ(wew),0,0,0,0,0,0,0xf4ecdc)}
 /* klin schodów: od promienia a do b, od kąta c do d, od y0 do y1 */
 const klin=(a,b,c,d,y0,y1)=>{const P=(q,k,y)=>bieg0(q,k,y),u=(x,y)=>[[0,y0*K],[x*K,y0*K],[x*K,y1*K],[0,y1*K]],n=c,m=(c+d)/2;return[[P(a,d,y0),P(a,c,y0),P(a,c,y1),P(a,d,y1),[-sin(m),0,-cos(m)],u(a*(d-c))],[P(a,c,y0),P(b,c,y0),P(b,c,y1),P(a,c,y1),[-cos(n),0,sin(n)],u(b-a)],[P(b,d,y0),P(a,d,y0),P(a,d,y1),P(b,d,y1),[cos(d),0,-sin(d)],u(b-a)]]};
+export {siatkaQ,klin,bieg0,bieg};/* z tych samych klocków jest latarnia: faro.js */
 const wOtw=a=>{const q=((a%(2*PI))+2*PI)%(2*PI);return q>OT&&q<SCH1};
 export const CZ={};let ruch=null,m0=null,mI=null;
 const sw=(a,y,b)=>V(a,y,b).applyMatrix4(m0);
@@ -36,7 +38,8 @@ export function mlyn(){
     for(const [a,s,d,g] of OTW.slice(1)){const b=s*Ro(d)*2;na(Ro((d+g)/2)-.16,a,(d+g)/2,()=>{daj('szklo',klocek(b-.10,g-d-.10,.010),0,0,0);for(const e of [-1,1]){daj('drewno',klocek(.055,g-d,.06),e*(b/2-.03),0,0,0,0,0,NB);daj('drewno',klocek(b,.055,.06),0,e*((g-d)/2-.03),0,0,0,0,NB)}daj('drewno',klocek(.03,g-d,.04),0,0,0,0,0,0,NB);daj('drewno',klocek(b,.03,.04),0,0,0,0,0,0,NB)});na(Ro(d)-.02,a,d-.03,()=>daj('mur',klocek(b+.16,.07,.20),0,0,0,0,0,0,0xe6dcc8))}
     na(Ro(1),DZ_,0,()=>{for(const e of [-1,1])for(let j=0;j<6;j++)daj('mur',klocek(.26+(j%2)*.10,.335,.20),e*(.72+(j%2)*.05),.18+j*.345,-.04,0,0,0,odc(0xe6dcc8,.1));daj('drewno',klocek(1.80,.20,.22),0,2.24,-.04,0,0,0,CI);daj('mur',klocek(1.5,.13,.62),0,.05,.26,0,0,0,0xd8cdb8);daj('mur',klocek(1.24,.10,.50),0,.07,-.22,0,0,0,0xd8cdb8)});
     // drzwi z desek; otwierają się do środka
-    CZ.skrz=grupa(()=>{for(let i=0;i<5;i++)daj('drewno',decha(1.98,.226,.05),.115+i*.230,1.10,0,0,0,PI/2,NB);for(const h of [.40,1.75])daj('drewno',klocek(1.10,.14,.035),.575,h,-.04,0,0,0,NB);daj('drewno',klocek(1.55,.12,.03),.575,1.08,-.04,0,0,.92,NB);for(const h of [.40,1.75])daj('zelazo',klocek(.42,.05,.012),.21,h,.031);daj('zelazo',obrecz(.055,.011,16),1.0,1.06,.045);daj('zelazo',klocek(.07,.13,.014),1.0,1.10,.030)});
+    CZ.skrz=grupa(()=>{for(let i=0;i<5;i++)daj('drewno',decha(1.98,.226,.05),.115+i*.230,1.10,0,0,0,PI/2,NB);for(const h of [.40,1.75])daj('drewno',klocek(1.10,.14,.035),.575,h,-.04,0,0,0,NB);daj('drewno',klocek(1.55,.12,.03),.575,1.08,-.04,0,0,.92,NB);for(const h of [.40,1.75])daj('zelazo',klocek(.42,.05,.012),.21,h,.031);daj('zelazo',obrecz(.055,.011,16),1.0,1.06,.045);daj('zelazo',klocek(.07,.13,.014),1.0,1.10,.030);
+      /* kreska za każde żniwa: czterdzieści siedem starych, ściemniałych, a niżej cztery nowe, w jasnym jeszcze drewnie (difuntos.js) */const kr=(i,x0,y0,k)=>{const g=Math.floor(i/5),j=i%5,x=x0+(g%5)*.150,y=y0-Math.floor(g/5)*.150,q=((i*37)%11-5)/5;if(j<4)daj('kolor',klocek(.0065,.088+q*.006,.004),x+j*.024,y+q*.003,.0265,0,0,q*.05,k);else daj('kolor',klocek(.0065,.128,.004),x+.036,y,.0275,0,0,1.02+q*.05,k)};for(let i=0;i<47;i++)kr(i,.13,1.56,0xa08e74);for(let i=0;i<4;i++)kr(i,.13,1.24,0xf0d2a0)});
     {const a=DZ_+DS-.012,q=sw(...bieg(Ro(1)-.20,a,.02));CZ.skrz.position.copy(q);CZ.k0=MLYN.k-DZ_;CZ.skrz.rotation.y=CZ.k0;scena.add(CZ.skrz)}
     // dach z desek na zakładkę, obracany, z belką do nastawiania na wiatr
     {const n=44;for(let i=0;i<n;i++){const a=i/n*2*PI;for(const [q0,y0,q1,y1,s] of [[3.06,HW-.06,1.62,HW+1.62,.45],[1.66,HW+1.58,.08,HW+2.62,.26]]){const dl=hypot(q0-q1,y1-y0)+.10,g=new THREE.BufferGeometry(),b0=q0*PI/n*1.10,b1=max(.02,q1*PI/n*1.10),k=atan2(y1-y0,q0-q1);g.setAttribute('position',new THREE.Float32BufferAttribute([-b0,0,0,b0,0,0,b1,0,-dl,-b0,0,0,b1,0,-dl,-b1,0,-dl],3));g.setAttribute('normal',new THREE.Float32BufferAttribute([0,1,0,0,1,0,0,1,0,0,1,0,0,1,0,0,1,0],3));g.setAttribute('uv',new THREE.Float32BufferAttribute([0,i*.2,0,i*.2+.18,dl*.4,i*.2+.18,0,i*.2,dl*.4,i*.2+.18,dl*.4,i*.2],2));na(q0,a,y0+(i%2)*.022,()=>daj('drewno',g,0,0,0,0,k,0,odc(0x7a6650,.16)))}}
@@ -112,26 +115,29 @@ function wnetrze(M){CZ.gr=grupa(()=>w(M,()=>{
   const wn=(id,y0,y1,ry,ok)=>W.wnetrza.push({id,x:MLYN.x,z:MLYN.z,m:mI,a:Ri(ry)+.05,b:Ri(ry)+.05,kolo:Ri(ry)+.12,y0:MLYN.y+y0,y1:MLYN.y+y1,dach:true,okna:ok.map(a=>[-sin(a)*Ri(ry),cos(a)*Ri(ry),sin(a),-cos(a)]),yo:y0-.1,sila:.8,lampa:18});
   wn('molino',H1,2.55,1.3,[-1.0,.22]);wn('molino2',2.55,9,4.6,[.42,1.75,-1.35,3.1])}
 /* ---------- to, co się kręci ---------- */
+const ZG=.4;
 function mechanizm(M){const A=ruch={},A0=2.55,JK=0xffe6bc,SK=0xfff4dc;
   CZ.mech=grupa(()=>w(M,()=>{const G=slowoM('molino2'),S=slowoM('molino');
     // drewniana rama pod kamieniami, dolny kamień i obudowa z przodu odkryta
     for(const e of [-1,1])for(const f of [-1,1])daj('drewno',klocek(.16,.42,.16),e*.52,H2+.21,f*.52,0,0,0,CI);for(const e of [-1,1]){daj('drewno',klocek(1.5,.15,.16),0,H2+.38,e*.52,0,0,0,JA);daj('drewno',klocek(.16,.15,1.2),e*.52,H2+.38,0,0,0,0,JA)}
     daj('skala',toczony([[0,0],[.80,0],[.80,.22],[.10,.22]],48),0,H2+.46,0,0,0,0,0xa8a090);for(let i=0;i<30;i++){const a=A0+i/29*PI*1.52;daj('drewno',klocek(.185,.62,.024),sin(a)*.90,H2+.74,cos(a)*.90,a,0,0,odc(SO,.08))}for(const h of [.50,.98]){daj('zelazo',obrecz(.915,.012,40,PI*1.55).rotateX(PI/2),0,H2+h,0,A0+PI*1.05,0,0)}
-    G('la solera','dolny, nieruchomy kamień młyński',...bieg(.82,.2,H2+.55),.16);
+    rowek(H2,odc,SO,JA);G('la solera','dolny, nieruchomy kamień młyński',...bieg(.82,.2,H2+.55),.16);
     // kosz zasypowy na czterech nogach i rynienka do oka kamienia
     for(const [x,z] of [[-.98,-.62],[-.98,.10],[.10,-.98]])kij(x,H2,z,x*.62-.10,H2+2.02,z*.62-.10,.040,JA);kij(.62,H2,-.80,.28,H2+2.02,-.60,.040,JA);
     w(macierz(-.30,H2+1.52,-.30,PI/4),()=>{for(let i=0;i<4;i++){const g=new THREE.BufferGeometry(),a=.44,b=.085,h=.62;const q=[[-b,0,b],[b,0,b],[a,h,a],[-a,h,a]];g.setAttribute('position',new THREE.Float32BufferAttribute([...q[0],...q[1],...q[2],...q[0],...q[2],...q[3],...q[2],...q[1],...q[0],...q[3],...q[2],...q[0]],3));g.setAttribute('uv',new THREE.Float32BufferAttribute([0,0,.1,0,.4,.5,0,0,.4,.5,0,.5,.4,.5,.1,0,0,0,0,.5,.4,.5,0,0],2));g.computeVertexNormals();w(macierz(0,0,0,i*PI/2),()=>{daj('drewno',g,0,0,0,0,0,0,odc(SO,.07));daj('drewno',klocek(.92,.06,.035),0,h-.02,a,0,0,0,JA)})}});
-    w(macierz(-.21,H2+1.40,-.21,PI/4),()=>{daj('drewno',klocek(.17,.018,.44),0,0,.04,0,.24,0,JA);for(const e of [-1,1])daj('drewno',klocek(.016,.08,.44),e*.085,.03,.04,0,.24,0,JA)});G('la tolva','kosz, do którego wsypuje się ziarno',-.30,H2+1.85,-.30,.42);
+    G('la tolva','kosz, do którego wsypuje się ziarno',-.30,H2+1.85,-.30,.42);
     // wrzeciono i jego koło palcowe, wał, wielkie koło z zębami, hamulec
     daj('drewno',klocek(5.0,.14,.17),0,HUB-1.62,0,0,0,0,0xb08c60);for(const z of [1.95,-1.55]){const l=2*Math.sqrt(max(.1,2.5**2-z*z));daj('drewno',klocek(l,.24,.24),0,HUB-.38,z,0,0,0,0xb08c60);for(const e of [-1,1])daj('drewno',klocek(.14,.34,.20),e*.27,HUB-.10,z,0,0,0,0xb08c60)}
     // rynna z mąką przechodzi przez podłogę
-    w(macierz(.70,H2-.55,.70,PI/4),()=>{for(const e of [-1,1])daj('drewno',klocek(.022,1.30,.17),e*.09,-.05,.02,0,.17,0,odc(SO));daj('drewno',klocek(.18,1.30,.020),0,-.05,-.06,0,.17,0,odc(SO));daj('drewno',klocek(.18,1.10,.020),0,.05,.10,0,.17,0,odc(SO))});
+    rynna(odc,SO);
     w(macierz(.62,H2+.42,.62,PI/4),()=>{daj('drewno',klocek(.22,.24,.22),0,.02,.02,0,0,0,JA)});S('el canal','rynna, którą zsypuje się mąka',.76,1.95,.76,.26);
     // trójnóg, na którym wisi worek
-    for(const e of [-1,1]){kij(.90+e*.30,H1,.90+e*.30,.90+e*.24,1.16,.90+e*.24,.022,JA);kij(.90+e*.30,H1,.90-e*.30,.90+e*.24,1.16,.90-e*.24,.022,JA)}daj('drewno',obrecz(.27,.020,26).rotateX(PI/2),.90,1.16,.90,0,0,0,JA)}));CZ.mech.visible=false;scena.add(CZ.mech);
+    for(const e of [-1,1]){kij(.90+e*.30,H1,.90+e*.30,.90+e*.196,1.165,.90+e*.196,.022,JA);kij(.90+e*.30,H1,.90-e*.30,.90+e*.196,1.165,.90-e*.196,.022,JA)}daj('drewno',obrecz(.27,.020,26).rotateX(PI/2),.90,1.16,.90,0,0,0,JA)}));CZ.mech.visible=false;scena.add(CZ.mech);
   const os=(f,x,y,z)=>{const g=grupa(f),o=new THREE.Group();o.matrixAutoUpdate=true;o.add(g);const h=new THREE.Group();h.applyMatrix4(M.clone().multiply(macierz(x,y,z)));h.add(o);CZ.mech.attach?CZ.mech.add(h):0;return o};
-  // górny kamień z żelaznym uchwytem
-  A.kam=os(()=>{daj('skala',toczony([[.09,0],[.76,0],[.78,.02],[.78,.17],[.75,.20],[.10,.20],[.09,.19]],48),0,0,0,0,0,0,0xc4bcab);for(let i=0;i<12;i++){const a=i*PI/6;daj('skala',klocek(.018,.008,.44),sin(a+.12)*.48,.200,cos(a+.12)*.48,a+.45,0,0,0x908a7a)}daj('zelazo',obrecz(.782,.012,48).rotateX(PI/2),0,.10,0);daj('zelazo',klocek(.46,.03,.05),0,.215,0);daj('kolor',kul(.05,1,.3,1),.18,.205,.09,0,0,0,0xf6f0e0)},0,H2+.70,0);
+  // korytko, które potrząsa ziarnem: wrzeciono trąca je przy każdym obrocie
+  A.ryn=os(()=>w(macierz(0,0,0,PI/4),()=>{daj('drewno',klocek(.17,.018,.44),0,0,.04,0,.24,0,JA);for(const e of [-1,1])daj('drewno',klocek(.016,.08,.44),e*.085,.03,.04,0,.24,0,JA)}),-.235,H2+1.40,-.235);
+  // górny kamień z żelaznym uchwytem i zgarniaczem mąki
+  A.kam=os(()=>{w(macierz(0,0,0,ZG),()=>{daj('drewno',klocek(.045,.05,.16),0,.11,.80,0,0,0,JA);daj('drewno',klocek(.020,.33,.062),0,-.035,.848,0,0,0,JA)});daj('skala',toczony([[.09,0],[.76,0],[.78,.02],[.78,.17],[.75,.20],[.10,.20],[.09,.19]],48),0,0,0,0,0,0,0xc4bcab);for(let i=0;i<12;i++){const a=i*PI/6;daj('skala',klocek(.018,.008,.44),sin(a+.12)*.48,.200,cos(a+.12)*.48,a+.45,0,0,0x908a7a)}daj('zelazo',obrecz(.782,.012,48).rotateX(PI/2),0,.10,0);daj('zelazo',klocek(.46,.03,.05),0,.215,0)},0,H2+.70,0);
   A.wrz=os(()=>{daj('zelazo',walec(.032,.040,HUB-1.66-(H2+.88),10),0,(HUB-1.66-(H2+.88))/2,0);const y=HUB-1.36-(H2+.88);daj('drewno',walec(.075,.085,.9,10),0,y-.10,0,0,0,0,JK);for(const e of [0,.52])daj('drewno',walec(.36,.36,.07,26),0,y+e,0,0,0,0,JK);for(let i=0;i<9;i++){const a=i/9*2*PI;daj('drewno',walec(.032,.032,.50,8),sin(a)*.29,y+.26,cos(a)*.29,0,0,0,SK)}},0,H2+.88,0);
   A.wal=os(()=>{daj('drewno',walec(.155,.17,5.0,16).rotateX(PI/2),0,0,.75,0,0,0,0xa88258);for(const z of [2.35,-1.45])daj('zelazo',walec(.178,.178,.12,16).rotateX(PI/2),0,0,z);
     w(macierz(0,0,.46),()=>{daj('drewno',obrecz(1.10,.085,56).scale(1,1,.85),0,0,0,0,0,0,0xc89c6c);daj('drewno',obrecz(1.10,.05,56).scale(1,1,2.6),0,0,-.02,0,0,0,JK);for(let i=0;i<4;i++)daj('drewno',klocek(2.10,.15,.09),0,0,(i%2)*.09-.04,0,0,i*PI/4,JK);for(let i=0;i<36;i++){const a=i/36*2*PI;daj('drewno',walec(.026,.034,.18,7).rotateX(-PI/2),sin(a)*1.08,cos(a)*1.08,-.18,0,0,0,SK)}})},0,HUB,0);
@@ -139,12 +145,12 @@ function mechanizm(M){const A=ruch={},A0=2.55,JK=0xffe6bc,SK=0xfff4dc;
   A.ham=os(()=>{for(let i=0;i<15;i++){const a=-1.15+i/14*2.3;daj('drewno',klocek(.18,.05,.15),sin(a)*1.235,cos(a)*1.235,0,0,0,-a,0xa07c54)}kij(1.12,.50,0,1.55,-.35,0,.030,0xa07c54)},0,HUB,.46);
   A.lina=os(()=>{daj('lina',walec(.012,.012,HUB-.35-(H2+1.05),7),0,-(HUB-.35-(H2+1.05))/2,0,0,0,0,0xd8c090);daj('lina',kul(.045,1,1.3,1),0,-(HUB-.35-(H2+1.05)),0,0,0,0,0xc8a868)},1.55,HUB-.35,.46);
   // worek pod rynną, strużka mąki i ziarno w koszu
-  A.wor=os(()=>{daj('kolor',worekG().scale(1.05,1.9,1.1),0,0,0,0,0,0,0xe8dfc8)},.90,H1,.90);A.maka=os(()=>daj('kolor',kul(.215,1.05,.30,1),0,0,0,0,0,0,0xfbf8ee),.90,.5,.90);A.str=os(()=>{for(let i=0;i<5;i++)daj('kolor',walec(.010,.016,.62,6),(i-2)*.016,-.31,((i*7)%5-2)*.010,0,0,0,0xfbf8ee)},.86,1.35,.86);
-  A.ziarno=os(()=>daj('kolor',new THREE.ConeGeometry(.40,.28,4).rotateX(PI).rotateY(PI/4+PI/4),0,0,0,0,0,0,0xd8b050),-.30,H2+1.98,-.30);A.sypie=os(()=>{for(let i=0;i<4;i++)daj('kolor',walec(.006,.010,.46,5),(i-1.5)*.014,-.23,((i*3)%4-1.5)*.012,0,0,0,0xd8b050)},-.06,H2+1.36,-.06);
+  A.wor=os(()=>{daj('kolor',worekG().scale(1.05,1.9,1.1),0,0,0,0,0,0,0xe8dfc8)},.90,H1,.90);A.maka=os(()=>{daj('kolor',kul(.215,1.05,.22,1),0,-.045,0,0,0,0,0xfbf8ee);daj('kolor',kul(.13,1,.42,1),0,-.036,0,0,0,0,0xfbf8ee)},.90,.5,.90);{const g=new THREE.Group();g.applyMatrix4(M);CZ.mech.add(g);A.har=stworzHarine(g,H1,H2)}
+  A.ziarno=os(()=>daj('kolor',new THREE.ConeGeometry(.40,.28,4).rotateX(PI).rotateY(PI/4+PI/4),0,0,0,0,0,0,0xd8b050),-.30,H2+1.98,-.30);
   const c=(es,pl,x,y,z,q,wn='molino2')=>{const p=V(x,y,z).applyMatrix4(M);cele.push({es,pl,p,q:p,r:q,wn});return p};c('la muela','kamień młyński',.45,H2+.80,.62,.26);c('el eje','wał, oś',0,HUB,-.9,.3);c('la rueda dentada','koło zębate',.75,HUB-.75,.40,.4);c('el diente','ząb (koła)',-.32,HUB-1.03,.28,.12);c('el engranaje','przekładnia, tryby',0,HUB-1.08,.30,.22);CZ.lp=c('el freno','hamulec',1.55,H2+1.25,.46,.18);CZ.tol=V(-.30,H2+1.9,-.30).applyMatrix4(M);CZ.sac=V(.90,.75,.90).applyMatrix4(M);
-  mu(0,0,.98,1);mu(1.273,-PI/4,.36);for(const o of [A.str,A.sypie])o.visible=false}
+  mu(0,0,.98,1);mu(1.273,-PI/4,.36);c('la harina','mąka',sin(1.8)*.86,H2+.50,cos(1.8)*.86,.13)}
 /* ---------- stan i ruch ---------- */
-export function stworzMlyn(G){const {ja,DZ,poznaj,zrob,rzuca,doSiebie}=G,S=()=>G.S(),st=()=>S().mol||{};let v=.42,kat=0,szum=0,ladD=0,byl=null,t0=0,hp=0,wys=.3;
+export function stworzMlyn(G){const {ja,DZ,poznaj,zrob,rzuca,doSiebie}=G,S=()=>G.S(),st=()=>S().mol||{};let v=.42,kat=0,szum=0,ladD=0,byl=null,t0=0,hp=0,wys=0,pierw=0;
   const wn=()=>{const p=G.wewn();return p==='molino'||p==='molino2'?p:null},praca=()=>!st().fr;
   /* godzina na jedno ziarno; liczy tylko gospodarz */
   function regula(kto,d){const s=S().mol??={};if('d'in d){s.d=d.d?1:0;return true}if('f'in d){s.fr=d.f?1:0;return true}if(d.g>0){(s.g??={})[kto]=min(40,(s.g?.[kto]||0)+min(20,d.g|0));return true}if(d.h&&(s.m?.[kto]||0)>0){const n=s.m[kto];delete s.m[kto];G.dar(kto,{harina:n});return true}return false}
@@ -162,6 +168,6 @@ export function stworzMlyn(G){const {ja,DZ,poznaj,zrob,rzuca,doSiebie}=G,S=()=>G
       const wid=!!w0||CZ.kat>.01&&o<30;CZ.gr.visible=CZ.mech.visible=wid;CZ.pali=ciemno&&!!CZ.wSrodku?.();CZ.szyby.visible=CZ.pali&&!w0;mat.szyba_molino.emissiveIntensity=CZ.pali?.9:0;mat.lampa_molino.emissiveIntensity=CZ.pali?6:.05;
       if(!wid)return;const A=ruch,L=G.nr(),suma=q=>Object.values(q||{}).reduce((a,b)=>a+b,0),g=suma(s.g),m=suma(s.m);A.wal.rotation.z=kat;A.wrz.rotation.y=A.kam.rotation.y=-kat*4;hp=mix(hp,s.fr?1:0,1-Math.exp(-dt*5));A.ham.position.y=-.075*hp;A.lina.position.y=-.16*hp;
       // Benito miele też swoje ziarno, więc rynna nie jest pusta, dopóki kamień się kręci
-      const miele=v>.12&&(CZ.wSrodku?.()||g>0);A.str.visible=A.sypie.visible=miele;A.str.scale.set(1,1,1);A.str.position.y=.02*sin(t*31);A.sypie.position.x=.006*sin(t*37);const cw=min(1,.22+m*.05+(miele?.25*((t/90)%1):.1));wys=mix(wys,cw,1-Math.exp(-dt*1.2));A.maka.position.y=wys*.62-.10;A.maka.scale.setScalar(.92+.08*sin(wys*3));A.ziarno.visible=g>0||miele;A.ziarno.position.y=-.22+min(.20,g*.012+(miele?.05:0));A.ziarno.scale.setScalar(min(1,.55+g*.03+(miele?.12:0)));
+      const miele=v>.12&&(CZ.wSrodku?.()||g>0);A.ryn.rotation.y=v>.03?.045*sin(kat*12):0;/* worek Benita rośnie przez cały dzień roboczy; opróżnia go, gdy nikt nie patrzy */const h=S().h,cw=min(1,.10+m*.04+.50*kl((h-7)/12,0,1));if(cw>wys||w0!=='molino')wys=cw>wys?min(cw,wys+dt*.02+(pierw?0:9)):cw;pierw=1;const wm=H1+.14+wys*.80;A.maka.position.y=wm;A.har.tyk(dt,{miele,v,zg:ZG-kat*4,wys:wm,gora:w0==='molino2',dol:w0!=='molino2'});A.ziarno.visible=g>0||miele;A.ziarno.position.y=-.22+min(.20,g*.012+(miele?.05:0));A.ziarno.scale.setScalar(min(1,.55+g*.03+(miele?.12:0)));
       // turkot: słychać go tylko w środku, im szybciej, tym gęściej
       if(w0&&v>.03&&!G.cicho()&&(szum-=dt*v*2.4)<=0){szum=.42;DZ.mlyn(w0==='molino2'?1:.45,v)}}}}

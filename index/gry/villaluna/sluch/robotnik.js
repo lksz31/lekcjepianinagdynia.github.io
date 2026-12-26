@@ -9,13 +9,13 @@ async function plik(u){u=new URL(u,self.location.href).href+'?v='+WERSJA;let c=n
   const r=await fetch(u);if(!r.ok)throw Error('sluch '+r.status);const n=+r.headers.get('content-length')||27.5e6,l=[],rd=r.body.getReader();let m=0,p0=-1;for(;;){const{done,value}=await rd.read();if(done)break;l.push(value);m+=value.length;const p=Math.min(99,m/n*100|0);if(p!==p0){p0=p;wyslij('postep',{p})}}
   const w=new Uint8Array(m);let o=0;for(const x of l){w.set(x,o);o+=x.length}l.length=0;try{await c?.put(u,new Response(w.slice()))}catch{}return w}
 const sprzatnij=d=>{for(const f of V.FS.readdir(d)){if(f==='.'||f==='..')continue;const p=d+'/'+f;if(V.FS.isDir(V.FS.stat(p).mode)){sprzatnij(p);V.FS.rmdir(p)}else V.FS.unlink(p)}};
-async function wczytaj(){const [w,z]=await Promise.all([plik('es.tar.gz'),fetch('zdania.txt?v='+WERSJA).then(r=>r.text())]);V=await LoadVosk();V.SetLogLevel(-1);V.FS.mkdir('/m');V.FS.writeFile('/m/downloaded.tar.gz',w);V.FS.writeFile('/m/downloaded.ok','');await V.downloadAndExtract('es.tar.gz','/m');M=new V.Model('/m');try{sprzatnij('/m')}catch{}
+async function wczytaj(){const [w,z]=await Promise.all([plik('es.tar.gz'),/* lista zdań zmienia się częściej niż model, dlatego ma własny numer */fetch('zdania.txt?v=2').then(r=>r.text())]);V=await LoadVosk();V.SetLogLevel(-1);V.FS.mkdir('/m');V.FS.writeFile('/m/downloaded.tar.gz',w);V.FS.writeFile('/m/downloaded.ok','');await V.downloadAndExtract('es.tar.gz','/m');M=new V.Model('/m');try{sprzatnij('/m')}catch{}
   const l=[];for(const x of z.split('\n')){const [a,n]=x.split('|');for(let i=0;i<(+n||1);i++)l.push(a)}l.push('[unk]');zdania=JSON.stringify(l);wyslij('gotowe',{ram:V.HEAPU8.length})}
 function nowy(r){if(og&&r===sr)return;og?.delete();sr=r;og=new V.Recognizer(M,sr,zdania)}
 function podaj(r,a){if(a.length*4>ile){if(adr)V._free(adr);ile=a.length*4;adr=V._malloc(ile)}V.HEAPF32.set(a,adr/4);return r.AcceptWaveform(adr,a.length)}
 const goly=t=>(t||'').replace(/\[unk\]|<unk>/g,' ').replace(/\s+/g,' ').trim();
 /* koniec wypowiedzi; samo milczenie się nie liczy */
-function koniec(j){const t=goly(JSON.parse(j).text);cz='';if(t){ost=buf;buf=[];dl=0;wyslij('kon',{nr:akt,tekst:t})}else{while(dl>sr*.6&&buf.length>1)dl-=buf.shift().length}}
+function koniec(j){const c=JSON.parse(j).text||'',t=goly(c),obce=(c.match(/\[unk\]|<unk>/g)||[]).length,obcych=obce/Math.max(1,obce+(t?t.split(' ').length:0));cz='';if(t){ost=buf;buf=[];dl=0;wyslij('kon',{nr:akt,tekst:t,obce:obcych})}else{while(dl>sr*.6&&buf.length>1)dl-=buf.shift().length}}
 onmessage=async({data:d})=>{try{
   if(d.t==='wczytaj')await wczytaj();
   else if(d.t==='start'){nowy(d.sr);og.FinalResult();akt=d.nr;buf=[];dl=0;cz=''}

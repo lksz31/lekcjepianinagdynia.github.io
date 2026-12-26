@@ -5,6 +5,7 @@ import {ShaderPass} from './vendor/postprocessing/ShaderPass.js';
 import {stokLeja,rzezbaKrasu,bezTrawyKras,KRAS,SCIEZKA} from './kras.js';
 import {rzezbaPortu,naBoisku,DROGA_PORT,DROGA_SCHODY} from './klif.js';
 import {rzezbaDorzecza,mokroD,gdzie} from './dorzecze.js';
+import {rzezbaMogotu,trawaMogotu,DROGA_MOSTKU} from './mogot.js';
 
 const $=id=>document.getElementById(id),V=(x,y,z)=>new THREE.Vector3(x,y,z),dotyk=matchMedia('(pointer:coarse)').matches,spokojnie=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const rng=z=>()=>{z=z+0x6D2B79F5|0;let t=Math.imul(z^z>>>15,1|z);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
@@ -43,9 +44,10 @@ const te={};
 function galazka(rodz){
   const n=256,c=document.createElement('canvas');c.width=c.height=n;const g=c.getContext('2d'),r=rng(rodz.length*77);g.lineCap='round';
   const lisc=(x,y,k,d,s,kol)=>{g.save();g.translate(x,y);g.rotate(k);const q=g.createLinearGradient(0,-s,0,s);q.addColorStop(0,kol[0]);q.addColorStop(.5,kol[1]);q.addColorStop(1,kol[0]);g.fillStyle=q;g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(d*.45,-s,d,0);g.quadraticCurveTo(d*.45,s,0,0);g.fill();g.strokeStyle='#ffffff30';g.lineWidth=1;g.beginPath();g.moveTo(0,0);g.lineTo(d*.9,0);g.stroke();g.restore()};
-  const P={oliwka:[[['#5f7350','#8a9c78'],['#75886a','#a7b596'],['#4f6343','#73865f']],58,40,6],pomarancza:[[['#24461f','#46702f'],['#30562a','#5c853f'],['#1c3a1b','#355c29']],46,52,15],kwiat:[[['#b01a63','#e0408f'],['#c92474','#f264a8'],['#8f1450','#cc2f7c'],['#3d6a2b','#5d8f3d']],64,28,13],pelargonia:[[['#b51419','#ec3b34'],['#d5202a','#ff6256'],['#2f6a2a','#4f9140'],['#285c26','#43803a']],60,26,14],lawenda:[[['#5b3f9a','#8f74cf'],['#6d4fb0','#a68ae0'],['#4d6a3a','#7a9460'],['#7a5cc0','#b59cec']],60,20,9],sosna:[[['#1d3b22','#35603a'],['#27492a','#457247'],['#16301b','#2c5230']],170,46,4],dab:[[['#3b5a1f','#668a35'],['#4a6d28','#7da044'],['#2f4a1a','#54762c']],62,42,20],pomidor:[[['#3c6b2c','#5f9444'],['#2f5a26','#4f8238']],50,34,15],cyprys:[[['#17351d','#2c5230'],['#1e4224','#3a653a'],['#122c18','#244728']],150,30,4]}[rodz];
-  for(let b=0;b<7;b++){const k=-Math.PI/2+(b-3)*.42;g.strokeStyle='#5a4a30';g.lineWidth=2.4;g.beginPath();g.moveTo(n/2,n*.9);g.quadraticCurveTo(n/2+Math.cos(k)*50,n*.7,n/2+Math.cos(k)*112,n*.72+Math.sin(k)*150);g.stroke()}
-  for(let i=0;i<P[1];i++){const k=-Math.PI/2+(r()-.5)*2.7,q=Math.sqrt(r())*96;lisc(n/2+Math.cos(k)*q,n*.72+Math.sin(k)*q*1.25,k+(r()-.5)*1.7,P[2]*(.7+r()*.5),P[3]*(.8+r()*.4),P[0][r()*P[0].length|0])}
+  const P={oliwka:[[['#5f7350','#8a9c78'],['#75886a','#a7b596'],['#4f6343','#73865f']],58,40,6],pomarancza:[[['#24461f','#46702f'],['#30562a','#5c853f'],['#1c3a1b','#355c29']],46,52,15],kwiat:[[['#b01a63','#e0408f'],['#c92474','#f264a8'],['#8f1450','#cc2f7c'],['#3d6a2b','#5d8f3d']],64,28,13],pelargonia:[[['#b51419','#ec3b34'],['#d5202a','#ff6256'],['#2f6a2a','#4f9140'],['#285c26','#43803a']],60,26,14],lawenda:[[['#5b3f9a','#8f74cf'],['#6d4fb0','#a68ae0'],['#4d6a3a','#7a9460'],['#7a5cc0','#b59cec']],60,20,9],sosna:[[['#1d3b22','#35603a'],['#27492a','#457247'],['#16301b','#2c5230']],170,46,4],dab:[[['#3b5a1f','#668a35'],['#4a6d28','#7da044'],['#2f4a1a','#54762c']],62,42,20],pomidor:[[['#3c6b2c','#5f9444'],['#2f5a26','#4f8238']],50,34,15],cyprys:[[['#17351d','#2c5230'],['#1e4224','#3a653a'],['#122c18','#244728']],150,30,4],
+   /* drzewa sadzone (arboles.js); czwarta liczba: liść z klapami */naranjo:[[['#28521f','#4c7c34'],['#356230','#649044'],['#20451a','#3c6a2a']],44,48,15,0],limonero:[[['#3a6424','#6a9a3c'],['#4a782c','#83b04a'],['#2f561e','#588634']],44,50,15,0],cerezo:[[['#2f5c26','#55883a'],['#3b6c2c','#6a9c46'],['#6a5a26','#94803a'],['#28501f','#487830']],46,46,17,0],granado:[[['#2e6a2a','#58983e'],['#3c7c32','#74b04c'],['#8a5a2a','#b8823a']],74,32,9,0],almendro:[[['#4a6a3c','#7a9a5a'],['#5a7a48','#90ad6c'],['#3d5b32','#668650']],66,50,9,0],higuera:[[['#2f5a24','#568438'],['#3b6a2c','#6a9a44'],['#274c1e','#467230']],17,58,11,1]}[rodz];
+  const nowy=P.length>4;for(let b=0;b<(nowy?4:7);b++){const k=nowy?-Math.PI/2+(b-1.5)*.62:-Math.PI/2+(b-3)*.42,d=nowy?.62:1;g.strokeStyle='#5a4a30';g.lineWidth=nowy?2:2.4;g.beginPath();g.moveTo(n/2,n*(nowy?.80:.9));g.quadraticCurveTo(n/2+Math.cos(k)*50*d,n*.7,n/2+Math.cos(k)*112*d,n*.72+Math.sin(k)*150*d);g.stroke()}
+  for(let i=0;i<P[1];i++){const k=-Math.PI/2+(r()-.5)*2.7,q=Math.sqrt(r())*96;const a=[n/2+Math.cos(k)*q,n*.72+Math.sin(k)*q*1.25,k+(r()-.5)*1.7,P[2]*(.7+r()*.5),P[3]*(.8+r()*.4),P[0][r()*P[0].length|0]];if(P[4])for(const e of[-1.15,1.15,-.58,.58,0])lisc(a[0],a[1],a[2]+e,a[3]*(1-Math.abs(e)*.32),a[4],a[5]);else lisc(...a)}
   // kolor rozlany pod przezroczystością, żeby z daleka nie było ciemnych obwódek
   const o=document.createElement('canvas');o.width=o.height=n;const h=o.getContext('2d');h.fillStyle=P[0][0][0];h.globalAlpha=.012;h.fillRect(0,0,n,n);h.globalAlpha=1;h.drawImage(c,0,0);
   const t=new THREE.CanvasTexture(o);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=aniz;return t;
@@ -57,15 +59,15 @@ const MOST={z:34,y:3.2};MOST.a=srodekKan(34)-37;MOST.b=srodekKan(34)+37;
 /* wyrównane miejsca: x, z, promień, wysokość */
 const PLASKIE=[[15,42,9,.8],[-15,38,8,.6],[-15,55,8,1],[16,60,8,1.2],[31,24,8,.8],[-42,64,17,1.6],[-50,16,16,1],[MOST.a-3,34,8,3.1],[MOST.b+4,34,9,3.1],[152,-34,13,7],[140,66,9,8],[44,12,5,1.2]];
 /* wyrównane później: dom młynarza i klepisko; losowania roślin o nich nie wiedzą, więc reszta świata zostaje, jak była. Czwarta liczba to wysokość, piąta – jak szybko teren wraca do siebie */
-const PLASKIE2=[/* dołek na studnię: studnia.js */[-25.5,67.6,2,1.12,3.7],[149.6,74.6,6.2,8,6],[142.2,77.2,4.3,8,3.4],[136.4,63.4,2.4,8,2.6]];
+const PLASKIE2=[/* dołek na studnię: studnia.js */[-25.5,67.6,2,1.12,3.7],[149.6,74.6,6.2,8,6],[142.2,77.2,4.3,8,3.4],[136.4,63.4,2.4,8,2.6],/* łan pszenicy obok młyna: era.js */[150.2,61.6,4.7,8,4.6]];
 /* droga zboczem kanionu na plażę; wysokości w metrach */
 const ZEJSCIE=[[44,12,1.2],[58,2,-2.5],[65,-12,-8],[68,-27,-14],[76,-42,-19.5],[88,-54,-24.2]];
 const DROGI=[[[0,13],[2,30],[0,50],[-4,75],[-22,108]],[[-3,62],[-28,63]],[[2,34],[MOST.a,34]],[[MOST.b+3,34],[149,8],[151,-24]],[[MOST.b+3,34],[139,58]],[[1.5,21.5],[14,21.5],[23,14.5],[34,11.5],[44,12]],[[1.5,21.5],[-14,21.5],[-23,16],[-38,15]],[[-4,75],[-42,77],[-70,84],[-104,96]]];
 /* pierwsze osiem dróg znają losowania roślin; późniejsze dochodzą na końcu */
-const STARYCH=DROGI.length;/* ostatni kawałek drogi do młyna: dookoła wieży, bo od frontu kręcą się śmigła */const DROGA_MLYN=[[139,58],[136.7,60.8],[135.5,65.2],[136.6,69.4],[140.3,71.7],[144.2,71.4]];DROGI.push(DROGA_PORT,SCIEZKA,DROGA_MLYN,DROGA_SCHODY);
+const STARYCH=DROGI.length;/* ostatni kawałek drogi do młyna: dookoła wieży, bo od frontu kręcą się śmigła */const DROGA_MLYN=[[139,58],[136.7,60.8],[135.5,65.2],[136.6,69.4],[140.3,71.7],[144.2,71.4]];DROGI.push(DROGA_PORT,SCIEZKA,DROGA_MLYN,DROGA_SCHODY,DROGA_MOSTKU);/* ścieżka na cmentarz odchodzi od drogi do portu; jest wąska, więc trawa podchodzi bliżej */const DROGA_CEM=[[52.4,-21],[49.6,-24.4],[46.0,-27.0],[44.2,-29.0],[43.5,-31.2]];
 function odcinek(x,z,a,b){const u=b[0]-a[0],v=b[1]-a[1],t=kl(((x-a[0])*u+(z-a[1])*v)/(u*u+v*v));return[Math.hypot(x-a[0]-u*t,z-a[1]-v*t),t]}
 const odLinii=(x,z,l)=>{let d=1e9,y=0;for(let i=0;i<l.length-1;i++){const [e,t]=odcinek(x,z,l[i],l[i+1]);if(e<d){d=e;y=mix(l[i][2]||0,l[i+1][2]||0,t)}}return[d,y]};
-const odDrogi=(x,z,stary=0)=>{let d=1e9;for(let i=0,n=stary?STARYCH:DROGI.length;i<n;i++)d=Math.min(d,odLinii(x,z,DROGI[i])[0]);return d+(fbm(x/40+5,z/40+5,16,2,33)-.5)*1.2};
+const odDrogi=(x,z,stary=0)=>{let d=1e9;for(let i=0,n=stary?STARYCH:DROGI.length;i<n;i++)d=Math.min(d,odLinii(x,z,DROGI[i])[0]);if(!stary&&x>38&&x<56&&z>-34&&z<-18)d=Math.min(d,odLinii(x,z,DROGA_CEM)[0]+.95);return d+(fbm(x/40+5,z/40+5,16,2,33)-.5)*1.2};
 const dnoKan=z=>mix(-24.6,-13,gl(-40,220,z))-gl(-60,-112,z)*17;
 const lustroRzeki=z=>Math.max(MORZE,dnoKan(z)-.35);
 /* stary: teren sprzed schodów i jeziorka; pytają o niego tylko losowania roślin, żeby reszta świata się nie poprzestawiała */
@@ -81,24 +83,25 @@ function H(x,z,stary=0,dach=0){
   const b=Math.abs(z-MOST.z);if(b<9&&e>19)h=mix(h,Math.min(h,2+gl(32,37,e)*1.1),gl(9,2.6,b)*gl(19,25,e)*gl(58,44,e));
   if(stary){const [s,y]=odLinii(x,z,ZEJSCIE);return s<8?mix(h,y,gl(7,2.1,s)):h}
   for(const [a,b,c,y,s] of PLASKIE2){const e=Math.hypot(x-a,z-b);if(e<c+s)h=mix(h,y,gl(c+s,c,e))}
-  return rzezbaDorzecza(x,z,rzezbaKrasu(x,z,naBoisku(x,z,rzezbaPortu(x,z,h,odLinii)),dnoKan(z),lustroRzeki(z),srodekRzeki(z),dach));
+  const o=rzezbaDorzecza(x,z,rzezbaKrasu(x,z,naBoisku(x,z,rzezbaPortu(x,z,rzezbaMogotu(x,z,h),odLinii)),dnoKan(z),lustroRzeki(z),srodekRzeki(z),dach)),cm=Math.hypot(x-43.5,(z+37.2)/1.02)-7.1;
+  /* cmentarz (cementerio.js) stoi na równym */return cm>4.2?o:mix(o,1.5,gl(4.2,0,cm));
 }
 /* siatka terenu */
 const NX=dotyk?320:400,NZ=dotyk?253:316;
 /* okolica leja krasowego ma siatkę trzy razy gęstszą; h – ziemia, d – łąka nad jaskinią */
 const kol=x=>Math.round((x-SW.x)/SW.w*NX),wie=z=>Math.round((z-SW.z)/SW.d*NZ),blok=(x0,x1,z0,z1)=>{const b={k:3,i0:kol(x0),i1:kol(x1),j0:wie(z0),j1:wie(z1)};b.n=(b.i1-b.i0)*b.k;b.m=(b.j1-b.j0)*b.k;b.X=i=>SW.x+(b.i0+i/b.k)/NX*SW.w;b.Z=j=>SW.z+(b.j0+j/b.k)/NZ*SW.d;return b};
-const GS=blok(48.8,89.6,45.6,95),gX=GS.X,gZ=GS.Z;
-/* wszystkie gęste kawałki: jaskinia, jezioro, trzy strumyki, laguna i urwisko ze schodami do portu; na telefonie strumyki mają oczko pół metra */
-const GSY=[GS,blok(17,48.8,48,93),blok(-12,17,72,117),blok(-81,-55,49.2,109),blok(-105,-65,4,49.2),blok(104.5,166,69,108),blok(56.4,81.6,-53,-27.6)];
+const GS=blok(36.8,77.6,61.6,111),gX=GS.X,gZ=GS.Z;
+/* wszystkie gęste kawałki: jaskinia, jezioro, ściana z wodospadem, trzy strumyki, laguna, urwisko ze schodami do portu i mogot z latarnią; na telefonie strumyki mają oczko pół metra */
+const GSY=[GS,blok(5,36.8,64,117),blok(-12,5,72,117),blok(77.6,89.6,45.6,96),blok(-81,-55,49.2,109),blok(-105,-65,4,49.2),blok(104.5,166,69,108),blok(56.4,81.6,-53,-27.6),blok(133,169,-105,-51)];
 /* gdzie zaczyna się i kończy łąka nad jaskinią: linie gęstej siatki */
-const KRAWEDZ=[64.3,82.6].map(x=>gX(Math.round(((x-SW.x)/SW.w*NX-GS.i0)*GS.k)));
+const KRAWEDZ=[52.3,72].map(x=>gX(Math.round(((x-SW.x)/SW.w*NX-GS.i0)*GS.k)));
 const PLAC=13.2;
 /* ile trawy: 0 na bruku, drogach, skałach i plaży */
 function trawaTu(x,z,stary=0){
   const d=Math.min(Math.hypot(x,z)-PLAC-.2,Math.max(Math.abs(x)-3.6,Math.abs(z+21)-11)),st=Math.abs(H(x+1,z,stary,1)-H(x-1,z,stary,1))+Math.abs(H(x,z+1,stary,1)-H(x,z-1,stary,1));
   let t=gl(.05,1.6,d)*gl(1.5,2.6,odDrogi(x,z,stary))*gl(2.2,1.2,stary?st:st*(1-.5*stokLeja(x,z)))*(stary?gl(1.9,3,odLinii(x,z,ZEJSCIE)[0]):bezTrawyKras(x,z))*(H(x,z,stary,1)>-23.5||Math.abs(x-srodekKan(z))>30?1:0)*(stary||gdzie(x,z)<0?1:gl(-.1,.9,mokroD(x,z)))*(stary||z<-45||Math.abs(x-srodekKan(z))>22?1:(1-lacha(x,z))*(1-skarpa(x,z))*gl(.12,.5,H(x,z)-lustroRzeki(z)));
   for(const [a,b,c] of (stary?[[15,42,6.4],[-15,38,5.5],[-15,55,5.5],[16,60,5.5],[31,24,5.5],[-50,16,7]]:[[31,24,5.5],[-50,16,7]]))t*=gl(c-1,c+.6,Math.hypot(x-a,z-b));
-  if(Math.abs(x+42)<13&&Math.abs(z-64)<11)t*=.0;return t;
+  if(Math.abs(x+42)<13&&Math.abs(z-64)<11)t*=.0;return stary?t:t*trawaMogotu(x,z);
 }
 
 const TERU={value:null},stanKr={kr:null};
@@ -114,7 +117,7 @@ function materialy(){
   mat.mur=std('mur');mat.drewno=std('drewno');mat.kora=std('kora');mat.bruk=std('bruk',{normalScale:new THREE.Vector2(1.25,1.25)});
   mat.gladki=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.72,normalMap:te.tynk.normalMap,normalScale:new THREE.Vector2(.3,.3)});mat.zelazo=new THREE.MeshStandardMaterial({color:0x24262a,roughness:.5,metalness:.75});
   mat.szyba=new THREE.MeshStandardMaterial({color:0x10161c,roughness:.06,metalness:.2,envMapIntensity:1.5,emissive:0xffa648,emissiveIntensity:0});
-  mat.lampa=new THREE.MeshStandardMaterial({color:0xfff1d0,roughness:.4,emissive:0xffb45c,emissiveIntensity:0});
+  mat.lampa=new THREE.MeshStandardMaterial({color:0xfff1d0,roughness:.4,emissive:0xffb45c,emissiveIntensity:0});/* lampa w jaskini pali się cały czas */mat.lampaC=mat.lampa.clone();mat.lampaC.emissiveIntensity=4.2;
   /* szyby auta i reflektor motoroweru: nikt nimi nie jeździ, więc nocą nie świecą */
   mat.szybaAuta=new THREE.MeshStandardMaterial({color:0x10161c,roughness:.06,metalness:.2,envMapIntensity:1.5});mat.reflektor=new THREE.MeshStandardMaterial({color:0xc4c8c2,roughness:.12,metalness:.35});
   mat.dach=new THREE.MeshStandardMaterial({...te.dach,side:THREE.DoubleSide});
@@ -126,8 +129,8 @@ function materialy(){
       vec3 an=abs(normalize(vNs));float st=smoothstep(.80,.62,an.y);vec4 b1=mix(texture2D(map,vSw.xy*vec2(.10,.16)),texture2D(map,vSw.zy*vec2(.10,.16)),step(an.z,an.x)),b2=mix(texture2D(map,vSw.xy*.021),texture2D(map,vSw.zy*.021),step(an.z,an.x));
       float w=vSw.y*.62+b2.r*3.2;vec3 sk=mix(vec3(1.02,.50,.27),vec3(1.10,.80,.52),smoothstep(.25,.75,.5+.5*sin(w*1.7)));sk=mix(sk,vec3(.72,.30,.18),smoothstep(.72,1.,sin(w*4.1+1.))*.7);
       vec3 ro=(b1.rgb*.75+b2.rgb*.55)*sk*1.45;
-      // w okolicy leja: jasnoszary wapień w ławicach, z ciemnymi zaciekami i mchem na półkach
-      float wa=smoothstep(82.5,77.,vSw.x)*smoothstep(40.,48.,vSw.x)*smoothstep(86.,78.,vSw.z)*smoothstep(42.,47.,vSw.z);if(wa>0.){float za=smoothstep(.50,.72,dot(texture2D(map,vec2((vSw.x+vSw.z)*.16,vSw.y*.018)).rgb,vec3(.4))),l1=dot(b1.rgb*.8+b2.rgb*.6,vec3(.40)),fu=smoothstep(.80,.98,sin(vSw.y*3.1+b2.r*7.+(vSw.x-vSw.z)*.12));
+      // w okolicy leja i na mogocie z latarnią: jasnoszary wapień w ławicach, z ciemnymi zaciekami i mchem na półkach
+      float wa=max(smoothstep(82.5,77.,vSw.x)*smoothstep(40.,48.,vSw.x)*smoothstep(86.,78.,vSw.z)*smoothstep(42.,47.,vSw.z),step(length(vSw.xz-vec2(151.,-85.)),13.5));if(wa>0.){float za=smoothstep(.50,.72,dot(texture2D(map,vec2((vSw.x+vSw.z)*.16,vSw.y*.018)).rgb,vec3(.4))),l1=dot(b1.rgb*.8+b2.rgb*.6,vec3(.40)),fu=smoothstep(.80,.98,sin(vSw.y*3.1+b2.r*7.+(vSw.x-vSw.z)*.12));
         vec3 wk=mix(vec3(1.02,.99,.90),vec3(.76,.74,.70),smoothstep(.25,.75,.5+.5*sin(vSw.y*1.35+b2.r*4.)));wk*=1.-.42*fu;wk=mix(wk,vec3(.42,.43,.40),za*.6);wk=mix(wk,vec3(.40,.54,.22),smoothstep(.60,.78,an.y)*.8);ro=mix(ro,wk*(.20+l1*1.30),wa);st=mix(st,max(smoothstep(.86,.72,an.y),smoothstep(.90,.97,vColor.b)*.92),wa);}
       diffuseColor.rgb*=mix(zi,ro,st);`)});
   // morze i fontanna: fale z dwóch warstw, połysk słońca, jaśniejsza woda przy brzegu
@@ -145,9 +148,13 @@ function materialy(){
   // jezioro i rozlewisko: dno prześwituje przy brzegu, dalej woda ciemnieje; strumyk płynie wzdłuż taśmy, wodospad to lecące smugi
   mat.jezioro=zDnem(woda({color:0x1d5a55,roughness:.06,transparent:true,opacity:.9},`vec2 q=vSw.xz;vec2 f=(texture2D(uW,q*.09+uC*vec2(.010,.006)).xy+texture2D(uW,q*.21-uC*vec2(.009,.013)).xy-1.)*.55;normal=normalize((viewMatrix*vec4(normalize(vec3(f.x,1.6,f.y)),0.)).xyz);float gb=vSw.y-dnoT(q);diffuseColor.rgb=mix(vec3(.30,.36,.20),diffuseColor.rgb,smoothstep(.05,1.1,gb));diffuseColor.a=mix(.42,.93,smoothstep(.02,.75,gb));`));
   /* podziemne jezioro: czarnozielone, prawie gładkie, lekkie koła od kropel */
-  mat.podziemne=woda({color:0x0c3a3a,roughness:.04,transparent:true,opacity:.86},`vec2 q=vSw.xz;vec2 f=(texture2D(uW,q*.07+uC*vec2(.006,.004)).xy+texture2D(uW,q*.17-uC*vec2(.005,.007)).xy-1.)*.28;vec2 c=floor(q*.55);float ti=uC*.35+fract(sin(dot(c,vec2(12.9,78.2)))*437.);vec2 o=(c+.5+.3*sin(floor(ti)*vec2(3.7,5.1)+c))/.55-q;float r=length(o),w=fract(ti)*2.4;f+=normalize(o+.001)*sin((r-w)*22.)*exp(-pow((r-w)*5.,2.))*(1.-fract(ti))*.5;normal=normalize((viewMatrix*vec4(normalize(vec3(f.x,1.6,f.y)),0.)).xyz);`);
-  mat.strumyk=woda({color:0x3f8a86,roughness:.06,transparent:true,opacity:.74,side:THREE.DoubleSide},`vec2 q=vPl;vec2 f=texture2D(uW,vec2(q.x*.42,q.y*.30-uC*.34)).xy+texture2D(uW,vec2(q.x*.8+.3,q.y*.5-uC*.52)).xy-1.;float pz=smoothstep(.60,.80,texture2D(uW,vec2(q.x*.9,q.y*.34-uC*.42)).x);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.88,.96,.95),pz*.62);normal=normalize((viewMatrix*vec4(normalize(vec3(f.x*1.3,1.2,f.y*1.3)),0.)).xyz);`);
-  {const p=mat.strumyk.onBeforeCompile;mat.strumyk.onBeforeCompile=s=>{p(s);s.vertexShader=s.vertexShader.replace('varying vec3 vSw;','varying vec3 vSw;attribute vec2 aP;varying vec2 vPl;').replace('#include <begin_vertex>','#include <begin_vertex>\nvPl=aP;');s.fragmentShader=s.fragmentShader.replace('varying vec3 vSw;','varying vec3 vSw;varying vec2 vPl;')};mat.strumyk.customProgramCacheKey=()=>'strumyk'}
+  mat.podziemne=woda({color:0x0c3a3a,roughness:.04,transparent:true,opacity:.86},`diffuseColor.rgb*=mix(1.,.30,step(vSw.y,-9.));vec2 q=vSw.xz;vec2 f=(texture2D(uW,q*.07+uC*vec2(.006,.004)).xy+texture2D(uW,q*.17-uC*vec2(.005,.007)).xy-1.)*.28;vec2 c=floor(q*.55);float ti=uC*.35+fract(sin(dot(c,vec2(12.9,78.2)))*437.);vec2 o=(c+.5+.3*sin(floor(ti)*vec2(3.7,5.1)+c))/.55-q;float r=length(o),w=fract(ti)*2.4;f+=normalize(o+.001)*sin((r-w)*22.)*exp(-pow((r-w)*5.,2.))*(1.-fract(ti))*.5;normal=normalize((viewMatrix*vec4(normalize(vec3(f.x,1.6,f.y)),0.)).xyz);`);
+  /* w jaskini strumyk jest ciemny, bo nie ma nad nim nieba; przy czeluści w sali (64.5, 81.3) woda opływa kamienny brzeg */
+  mat.strumyk=woda({color:0x3f8a86,roughness:.06,transparent:true,opacity:.74,side:THREE.DoubleSide},`float pod=max(step(vSw.y,-9.),step(vSw.y,-5.)*smoothstep(54.,59.,vSw.x)*(1.-smoothstep(66.,69.,vSw.x))*step(74.,vSw.z)*step(vSw.z,96.));if(vSw.y>-8.&&vSw.y<-5.&&distance(vSw.xz,vec2(64.5,81.3))<1.62)discard;vec2 q=vPl;vec2 f=texture2D(uW,vec2(q.x*.42,q.y*.30-uC*.34)).xy+texture2D(uW,vec2(q.x*.8+.3,q.y*.5-uC*.52)).xy-1.;float pz=smoothstep(.60,.80,texture2D(uW,vec2(q.x*.9,q.y*.34-uC*.42)).x);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.88,.96,.95),pz*mix(.62,.30,pod));diffuseColor.rgb*=mix(1.,.26,pod);normal=normalize((viewMatrix*vec4(normalize(vec3(f.x*1.3,1.2,f.y*1.3)),0.)).xyz);`);
+  {const p=mat.strumyk.onBeforeCompile;mat.strumyk.onBeforeCompile=s=>{p(s);s.vertexShader=s.vertexShader.replace('varying vec3 vSw;','varying vec3 vSw;attribute vec2 aP;varying vec2 vPl;').replace('#include <begin_vertex>','#include <begin_vertex>\nvPl=aP;');s.fragmentShader=s.fragmentShader.replace('varying vec3 vSw;','varying vec3 vSw;varying vec2 vPl;').replace('#include <lights_fragment_maps>',`#include <lights_fragment_maps>
+#if defined(RE_IndirectSpecular)
+radiance*=mix(1.,.10,pod);
+#endif`)};mat.strumyk.customProgramCacheKey=()=>'strumyk'}
   /* potok: przy brzegach woda jest płytka i przezroczysta, w środku ciemniejsza; piana tylko tam, gdzie jest spadek. aP: w poprzek −1…1, droga, spadek 0–1 */
   mat.potok=woda({color:0x23625c,roughness:.07,transparent:true,opacity:.9,side:THREE.DoubleSide},`vec3 q=vPl;float br=abs(q.x);vec2 f=texture2D(uW,vec2(q.x*.34+vSw.x*.05,q.y*.30-uC*mix(.13,.40,q.z))).xy+texture2D(uW,vec2(q.x*.6+.3,q.y*.52-uC*mix(.20,.62,q.z))).xy-1.;float n=texture2D(uW,vec2(q.x*.7,q.y*.36-uC*mix(.16,.46,q.z))).x,pz=smoothstep(mix(.80,.50,q.z),mix(.92,.72,q.z),n)*(1.-br*.4);
     diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.34,.40,.24),smoothstep(.35,.95,br)*.75);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.86,.94,.93),pz*mix(.35,.85,q.z));diffuseColor.a=mix(.88,.18,smoothstep(.30,.98,br+(n-.5)*.35));diffuseColor.a=max(diffuseColor.a,pz*.7*(1.-smoothstep(.85,1.,br)));normal=normalize((viewMatrix*vec4(normalize(vec3(f.x*mix(.5,1.4,q.z),1.3,f.y*mix(.5,1.4,q.z))),0.)).xyz);`);
@@ -203,7 +210,7 @@ function pek(rodz,x,y,z,nx,ny,nz,s,j=1){const p=V(x,y,z).applyMatrix4(tu()),n=V(
 function korona(rodz,cx,cy,cz,rx,ry,rz,ile,s){for(let i=0;i<ile;i++){const a=R()*6.283,u=R()*2-1,q=Math.sqrt(1-u*u),r=.62+.40*Math.cbrt(R()),nx=q*Math.cos(a),nz=q*Math.sin(a);pek(rodz,cx+nx*rx*r,cy+u*ry*r,cz+nz*rz*r,nx,u+.25,nz,s*(.75+R()*.5),(.62+.38*gl(-.9,.6,u))*(.62+.38*gl(.6,1,r))*(.85+R()*.3))}}
 const geoL=new THREE.PlaneGeometry(1,1);geoL.translate(0,.18,0);const matL={};
 function zlejLiscie(cel=scena){
-  for(const rodz in pekiGrup){const ml=matL[rodz]??=(()=>{const t=galazka(rodz);return[liscie(t,{cyprys:.05,pelargonia:.03,kwiat:.05,lawenda:.06,sosna:.07,pomidor:.03}[rodz]||.11),new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,map:t,alphaTest:.4,side:THREE.DoubleSide})]})(),kom={};
+  for(const rodz in pekiGrup){const ml=matL[rodz]??=(()=>{const t=galazka(rodz);return[liscie(t,{cyprys:.05,pelargonia:.03,kwiat:.05,lawenda:.06,sosna:.07,pomidor:.03,naranjo:.06,limonero:.06,cerezo:.06,granado:.06,almendro:.06,higuera:.05}[rodz]||.11),new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,map:t,alphaTest:.4,side:THREE.DoubleSide})]})(),kom={};
     for(const p of pekiGrup[rodz])(kom[Math.round(p[0].x/50)+','+Math.round(p[0].z/50)]??=[]).push(p);
     for(const n in kom){const l=kom[n],m=new THREE.InstancedMesh(geoL.clone(),ml[0],l.length),aN=new Float32Array(l.length*3),k=new THREE.Color(),o=new THREE.Object3D();
     l.forEach(([p,n,s,j],i)=>{o.position.copy(p);o.rotation.set((R()-.5)*(rodz==='lawenda'?.5:1.5),R()*6.283,(R()-.5)*(rodz==='cyprys'||rodz==='lawenda'?.5:2.4));o.scale.setScalar(s);o.updateMatrix();m.setMatrixAt(i,o.matrix);aN.set([n.x,n.y,n.z],i*3);k.setRGB(j,j,j*(.92+R()*.12));m.setColorAt(i,k)});
@@ -240,7 +247,7 @@ function dom(k,r,o){
     if(o.izba)o.izba(o);else{daj('tynk',klocek(sz,wy,g),0,wy/2,0,0,0,0,o.kol);daj('tynk',klocek(sz+.06,.75,g+.06),0,.375,0,0,0,0,o.pas)}
     const sh=new THREE.Shape([new THREE.Vector2(-g/2,0),new THREE.Vector2(g/2,0),new THREE.Vector2(0,Math.tan(s)*g/2)]),t=new THREE.ExtrudeGeometry(sh,{depth:sz,bevelEnabled:false}),u=t.attributes.uv;for(let i=0;i<u.count;i++)u.setXY(i,u.getX(i)*skl,u.getY(i)*skl);daj('tynk',t,-sz/2,wy,0,Math.PI/2,0,0,o.kol);
     polac(0,top+.10,0,sz+.5,sk,s,0);polac(0,top+.10,0,sz+.5,sk,s,Math.PI);for(let i=0;i<(sz+.5)/.38;i++)dachowki.push([tu().clone().multiply(macierz(-sz/2-.1+i*.38,top+.13,0,Math.PI/2,0,0,V(1.25,1.25,1))),.7+R()*.4,R()]);
-    daj('gladki',klocek(sz+.3,.14,.24),0,wy-.05,g/2+.1,0,0,0,o.obr);for(let i=0;i<sz/.6;i++)daj('drewno',klocek(.09,.12,.5),-sz/2+.3+i*.6,wy+.06,g/2+.22,0,0,0,0x8b6a4c);
+    daj('gladki',klocek(sz+.3,.14,.24),0,wy-.05,g/2+.1,0,0,0,o.obr);/* końce krokwi idą pod dachem, równolegle do niego, i kończą się tuż przed okapem */for(let i=0;i<Math.floor(sz/.6+.01);i++)daj('drewno',klocek(.085,.085,.30),-sz/2+.3+i*.6,wy-.165,g/2+.315,0,s,0,0x8b6a4c);
     // drzwi w kamiennym łuku
     const f=g/2,dx=o.dx||0;w(macierz(dx,0,f),()=>{for(const q of [-1,1])daj('mur',klocek(.26,2.05,.22,.9),q*.72,1.02,.06);daj('mur',luk(.59,.26,.17),0,2.05,0);if(!o.izba)daj('drewno',klocek(1.18,2.05,.07,.9),0,1.02,.03,0,0,0,o.drzwi);daj('drewno',new THREE.CircleGeometry(.59,20,0,Math.PI),0,2.05,.05,0,0,0,o.drzwi);
       if(!o.izba){for(let i=0;i<4;i++)for(let j=0;j<4;j++)daj('zelazo',new THREE.SphereGeometry(.026,8,6),-.42+i*.28,.4+j*.48,.075);daj('zelazo',new THREE.TorusGeometry(.065,.013,6,16),.32,1.12,.10)}daj('mur',klocek(1.7,.16,.55,.8),0,.08,.3);
@@ -255,13 +262,13 @@ function dom(k,r,o){
   });
 }
 const domy=[{x:-13.5,z:-17.5,r:2.6,h:15}],plamy=[];function cienPod(x,z,a,b){plamy.push([tu().clone().multiply(macierz(x,.035,z)),a,b])}
-function dzwonnica(x,z,dol){w(macierz(x,0,z,.7),()=>{
-  /* dół wieży ma prawdziwe ściany i izbę: torre.js */if(dol)dol();for(const y of [6.6,10])daj('gladki',klocek(4.4,.22,4.4),0,y,0,0,0,0,0xe8c88f);
+function dzwonnica(x,z,dol,gora){w(macierz(x,0,z,.7),()=>{
+  /* dół wieży ma prawdziwe ściany i izbę: torre.js */if(dol)dol();if(gora)for(const e of [-1,1]){daj('gladki',klocek(4.4,.22,.40),0,6.6,e*2,0,0,0,0xe8c88f);daj('gladki',klocek(.40,.22,3.6),e*2,6.6,0,0,0,0,0xe8c88f)}else for(const y of [6.6,10])daj('gladki',klocek(4.4,.22,4.4),0,y,0,0,0,0,0xe8c88f);
   for(const a of [-1,1])for(const b of [-1,1])daj('tynk',klocek(.95,2.9,.95),a*1.52,11.5,b*1.52,0,0,0,0xfff6e6);for(let i=0;i<4;i++)w(macierz(0,0,0,i*Math.PI/2),()=>{daj('gladki',luk(1.05,.22,.25),0,11.9,1.8,0,0,0,0xe8c88f)});daj('tynk',klocek(4,.5,4),0,13.15,0,0,0,0,0xfff6e6);daj('gladki',klocek(4.5,.22,4.5),0,13.45,0,0,0,0,0xe8c88f);
   for(let i=0;i<4;i++)w(macierz(0,15.6,0,i*Math.PI/2),()=>{const kat=.79,sk=3;daj('gladki',new THREE.BufferGeometry().setAttribute('position',new THREE.Float32BufferAttribute([0,-.03,0,-2.15,-2.13,2.15,2.15,-2.13,2.15],3)).setAttribute('normal',new THREE.Float32BufferAttribute([0,.7,.7,0,.7,.7,0,.7,.7],3)).setAttribute('uv',new THREE.Float32BufferAttribute([0,0,0,1,1,1],2)),0,0,0,0,0,0,0x7c4630);
     for(let j=0;j<8;j++){const d=(j+.55)*.38,W=d*Math.cos(kat)*2,n=Math.max(1,W/.235|0);for(let q=0;q<n;q++)dachowki.push([tu().clone().multiply(macierz(-W/2+(q+.5)*W/n,-Math.sin(kat)*d+.05,Math.cos(kat)*d,0,kat,0)),.7+R()*.5,R()])}});
   daj('zelazo',klocek(.05,1.1,.05),0,16.2,0);daj('zelazo',klocek(.5,.05,.05),0,16.4,0);
-  mat.braz??=new THREE.MeshStandardMaterial({vertexColors:true,metalness:.85,roughness:.38});daj('braz',toczony([[0,.95],[.2,.93],[.33,.8],[.38,.45],[.5,.12],[.62,0],[.55,.02]],28),0,11.25,0,0,0,0,0xb98a3e);daj('drewno',klocek(3,.16,.16),0,12.25,0,0,0,0,0x7a5a3c);
+  mat.braz??=new THREE.MeshStandardMaterial({vertexColors:true,metalness:.85,roughness:.38});/* komora zegara, podłoga pod dzwonem i ruchomy dzwon: campanario.js */if(gora)gora();else{daj('braz',toczony([[0,.95],[.2,.93],[.33,.8],[.38,.45],[.5,.12],[.62,0],[.55,.02]],28),0,11.25,0,0,0,0,0xb98a3e);daj('drewno',klocek(3,.16,.16),0,12.25,0,0,0,0,0x7a5a3c)}
   daj('szyba',new THREE.CircleGeometry(.62,28),0,8.3,2.02);daj('gladki',new THREE.TorusGeometry(.68,.10,8,32),0,8.3,2.02,0,0,0,0xe8c88f);
   slowo('la campana','dzwon',0,11.7,0,1.5);slowo('la torre','wieża',0,5,0,3.2,4.6);if(!dol)przeszkoda(0,0,3);cienPod(0,0,4,4)})}
 
@@ -321,7 +328,6 @@ const niebo=new THREE.Mesh(new THREE.SphereGeometry(4500,32,24),new THREE.Shader
   float h(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
   float fb(vec2 p){float s=0.,a=.5;for(int i=0;i<6;i++){s+=a*n(p);p=mat2(1.6,1.2,-1.2,1.6)*p+3.1;a*=.5;}return s;}
   void main(){vec3 d=normalize(vD);float y=max(d.y,0.),mu=max(dot(d,uSl),0.);vec3 c=mix(uZen,uHor,pow(1.-y,4.2));c+=uBl*(pow(mu,5.)*.22*pow(1.-y,2.)+pow(mu,48.)*.45);
-    if(uNoc>.01&&d.y>0.){vec2 g=vec2(atan(d.x,d.z)*160.,d.y*200.);vec2 k=floor(g);float s=h(k);c+=uNoc*step(.988,s)*smoothstep(.42,.0,length(fract(g)-.5))*vec3(.8,.88,1.)*(.35+.65*sin(uC*1.7+s*999.)*.5+.3)*smoothstep(0.,.2,d.y);}
     vec2 p=d.xz/(d.y+.16)*.95+uC*.0025;float a=fb(p*1.15),b=smoothstep(.47,.80,a+.13*fb(p*4.)),cie=smoothstep(.0,.35,fb((p+uSl.xz*.13)*1.15)-.42);float bz=smoothstep(.015,.20,d.y);
     c=mix(c,mix(uCh,uHor*.62+uZen*.25,cie*.75)+uBl*pow(mu,7.)*.55*(1.-cie*.6),b*bz*.86);
     c+=uTar*uBl*(smoothstep(.99955,.9998,mu)*mix(26.,3.,uNoc))*(1.-b*bz*.8);if(d.y<0.)c=mix(c,uHor*.55,smoothstep(0.,-.12,d.y));gl_FragColor=vec4(c,0.);}`}));niebo.frustumCulled=false;

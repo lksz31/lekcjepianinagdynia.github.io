@@ -65,10 +65,8 @@ export function rysujPlansze(c,pl,o={}){const W=c.width,g=c.getContext('2d'),R=W
     const n=o.nowe?.get(i),l=pl[i]||n;if(l)plytka(g,x,y,a,l,{nowa:!!n,ost:o.ost?.includes(i),zloto:o.zloto?.includes(i)})}}
 export const rama=.035,pole=(1-2*rama)/N;
 
-/* stoły do gry na rynku: na każdym leży zaczęta partia */
-export function stolik(X,W,x,z,k,nr){const pl=Array(N*N).fill('');for(const [s,a,b,d] of nr?[['silencio',2,5,0],['tres',5,3,1],['noche',9,4,1],['sol',2,5,1]]:[['palabra',2,5,0],['pan',2,5,1],['una',5,3,1],['amor',7,2,1]])[...s].forEach((l,i)=>{pl[(d?b+i:b)*N+(d?a:a+i)]=l});
-  const y=W.ziemia(x,z),c=document.createElement('canvas');c.width=c.height=768;const rys=()=>rysujPlansze(c,pl);rys();const T=X.THREE,t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;document.fonts?.ready.then(()=>{rys();t.needsUpdate=true});
-  const g=X.grupa(()=>{W.stol(1.05,1.05,.74);X.daj('drewno',X.klocek(.70,.03,.70),0,.775,0,0,0,0,0x7a4c2c);for(const q of [-1,1]){X.w(X.macierz(0,0,q*.98,q>0?Math.PI:0),()=>W.krzeslo());X.daj('drewno',X.klocek(.36,.035,.05),q*.08,.775,q*.43,0,0,0,0x9a6a40);for(let i=0;i<6;i++)X.daj('kolor',X.klocek(.046,.055,.016),q*.08-.14+i*.055,.815,q*.43,0,0,0,0xf3e2bb)}});
-  const m=new T.Mesh(new T.PlaneGeometry(.66,.66).rotateX(-Math.PI/2),new T.MeshStandardMaterial({map:t,roughness:.7}));m.position.y=.7925;m.receiveShadow=true;g.add(m);g.position.set(x,y,z);g.rotation.y=k;X.scena.add(g);X.przeszkody.push({x,z,r:.62});for(const q of [-1,1])X.przeszkody.push({x:x+Math.sin(k)*q*.98,z:z+Math.cos(k)*q*.98,r:.30});
-  const V=X.V;X.cele.push({es:'el tablero',pl:'plansza',p:V(x,y+.8,z),r:.36,q:V(x,y+1,z)},{es:'la partida',pl:'partia (gry)',p:V(x+.3*Math.cos(k),y+.82,z-.3*Math.sin(k)),r:.12,q:V(x,y+1,z)},{es:'la ficha',pl:'płytka z literą',p:V(x+Math.sin(k)*.43,y+.82,z+Math.cos(k)*.43),r:.16,q:V(x,y+1,z)});return{x,y:y+.85,z}}
-
+/* stoły do gry na rynku: stół i dwa krzesła. Planszę, podstawki, płytki i partie mieszkańców kładzie na nich letras.js */
+export function stolik(X,W,x,z,k){const y=W.ziemia(x,z);
+  const g=X.grupa(()=>{W.stol(1.14,1.05,.74);for(const q of [-1,1]){X.w(X.macierz(0,0,q*.86,q>0?Math.PI:0),()=>W.krzeslo())}});
+  g.position.set(x,y,z);g.rotation.y=k;X.scena.add(g);X.przeszkody.push({x,z,r:.62});for(const q of [-1,1])X.przeszkody.push({x:x+Math.sin(k)*q*.86,z:z+Math.cos(k)*q*.86,r:.30});
+  const V=X.V;X.cele.push({es:'el tablero',pl:'plansza',p:V(x,y+.8,z),r:.36,q:V(x,y+1,z)},{es:'la partida',pl:'partia (gry)',p:V(x+.3*Math.cos(k),y+.82,z-.3*Math.sin(k)),r:.12,q:V(x,y+1,z)},{es:'la ficha',pl:'płytka z literą',p:V(x+Math.sin(k)*.485,y+.82,z+Math.cos(k)*.485),r:.16,q:V(x,y+1,z)});return{x,y:y+.85,z,k,y0:y}}

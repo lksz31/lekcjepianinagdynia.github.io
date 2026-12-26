@@ -2,6 +2,7 @@
    delfiny, żółw i koziorożce. Każdy gatunek ptaka to jedna siatka rysowana wiele razy; skrzydła zgina karta graficzna.
    Nikt nie pojawia się znikąd: na noc ptaki odlatują albo chowają się w koronie drzewa, a spłoszone przelatują gdzie indziej. */
 import {THREE,V,kl,gl,mix,macierz,daj,grupa,walec,scena,cele,rng,dotyk,MORZE,PLAC,przeszkody,trawaTu} from './silnik.js';
+import {GODZ} from './czas.js';
 import {ziemia} from './swiat.js';
 import {PX,PY} from './obejscia.js';
 import {KRAS,jezD} from './kras.js';
@@ -179,7 +180,7 @@ export function stworzPtaki({ja,npc,ludzie,kam}){
   let ostT=0;
   oczy=kam.position;
   return{
-    tyk(dt,{h=11,dz=1,cicho=false}={}){dt=min(.1,max(1e-3,dt));const Z0=(dz*24+h)*50;if(T0.v===null||abs(Z0-T0.v)>6){/* po śnie albo przy wejściu do gry każdy zaczyna od nowego miejsca */T0.v=Z0;for(const l of [MEWY,JASK,SEPY,NIET])for(const q of l)q.nowa=1}else T0.v+=dt+(Z0-T0.v-dt)*lag(.4,dt);const T=T0.v%1e5;ostT=T;for(const n in STADA){STADA[n].n=0;STADA[n].l=[]}
+    tyk(dt,{h=11,dz=1,cicho=false}={}){dt=min(.1,max(1e-3,dt));const Z0=(dz*24+h)*GODZ;if(T0.v===null||abs(Z0-T0.v)>6){/* po śnie albo przy wejściu do gry każdy zaczyna od nowego miejsca */T0.v=Z0;for(const l of [MEWY,JASK,SEPY,NIET])for(const q of l)q.nowa=1}else T0.v+=dt+(Z0-T0.v-dt)*lag(.4,dt);const T=T0.v%1e5;ostT=T;for(const n in STADA){STADA[n].n=0;STADA[n].l=[]}
       const D=gl(5.7,6.7,h)*gl(20.9,20.0,h),N=h>12?gl(20.2,21.2,h):gl(6.0,5.2,h);mewy(dt,T,D);jaskolki(dt,T,gl(6,6.7,h)*gl(20.8,20.1,h));bociany(dt,T,D);sepy(dt,T,gl(8,9,h)*gl(19.8,19,h));naziemne(dt,T,h);kormorany(dt,T,D);nietoperze(dt,T,N);delfiny(dt,T,D);zolwie(dt,T,D);koziorozce(dt,T,D);
       for(const n in STADA){const s=STADA[n];s.m.count=s.n;s.m.visible=s.n>0;if(s.n){s.m.instanceMatrix.needsUpdate=true;s.aR.needsUpdate=true}}glosy(dt,T,h,cicho)},
     /* co widać w kadrze: po jednej, najbliższej sztuce z gatunku */

@@ -3,9 +3,10 @@
 import {THREE} from './silnik.js';
 const {sin,cos,atan2,hypot,min,max,floor,abs,PI,sign}=Math,V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),gl=(a,b,x)=>{const t=max(0,min(1,(x-a)/(b-a)));return t*t*(3-2*t)};
 export const DRABINY=[],SZCZEBEL=.30;
-/* st: podstawa, sz: szczyt poręczy, podl: wysokość podłogi u góry, przed: miejsce na ziemi, gora: miejsce na podłodze (wszystko w świecie); od: jak daleko od drabiny trzyma się ciało */
-export function dodajDrabine({es,pl,st,sz,podl,przed,gora,od=.40}){
-  const v=sz.clone().sub(st),k=atan2(gora.x-przed.x,gora.z-przed.z),u=v.clone().divideScalar(v.y),na=y=>st.clone().addScaledVector(u,y-st.y),cofnij=p=>p.add(V(-sin(k)*od,0,-cos(k)*od)),a=cofnij(na(st.y+.02)),b=cofnij(na(podl-.12));
+/* st: podstawa, sz: szczyt poręczy, podl: wysokość podłogi u góry, przed: miejsce na ziemi, gora: miejsce na podłodze (wszystko w świecie); od: jak daleko od drabiny trzyma się ciało;
+   k: w którą stronę patrzy ten, kto się wspina – podać, gdy na górze schodzi się z drabiny tyłem albo bokiem */
+export function dodajDrabine({es,pl,st,sz,podl,przed,gora,od=.40,k=atan2(gora.x-przed.x,gora.z-przed.z)}){
+  const v=sz.clone().sub(st),u=v.clone().divideScalar(v.y),na=y=>st.clone().addScaledVector(u,y-st.y),cofnij=p=>p.add(V(-sin(k)*od,0,-cos(k)*od)),a=cofnij(na(st.y+.02)),b=cofnij(na(podl-.12));
   const P=[przed.clone(),a,b,gora.clone()],L=[0];for(let i=1;i<4;i++)L.push(L[i-1]+P[i].distanceTo(P[i-1]));
   const d={es,pl,st,sz,podl,k,u,na,P,L,nr:DRABINY.length,maks:floor((podl-st.y-.05)/SZCZEBEL)};DRABINY.push(d);return d}
 const gdzie=(d,s)=>{let i=1;while(i<3&&s>d.L[i])i++;return d.P[i-1].clone().lerp(d.P[i],max(0,min(1,(s-d.L[i-1])/(d.L[i]-d.L[i-1]))))};

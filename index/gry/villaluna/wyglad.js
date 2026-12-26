@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 export const WYB={la:['','manchas','rayas','calcetines','antifaz'],ub:['','camiseta','marinera','peto','vestido'],sz:['','panuelo','bufanda','lazo','collar'],na:['','sombrero','gorra','boina','gorro','flor'],ok:['','gafas','sol'],lu:['','mar','huerto','montana','cocina','musica','libros']};
 export const ZAKR={wz:[.86,1.16],bu:[.82,1.26],gl:[.88,1.16],us:[.6,1.5],oc:[.8,1.35]};
-const HEX=['f','b','o','lk','uk','sk','nk'];
+const HEX=['f','b','o','lk','uk','sk','nk','mk'];
 /* z sieci i z pamięci przyjmuję tylko znane pola w dozwolonych granicach */
 export function czystyWyg(d){const o={};if(!d||typeof d!=='object')return o;for(const k in WYB)if(d[k]&&WYB[k].includes(d[k]))o[k]=d[k];for(const k in ZAKR){const n=+d[k];if(Number.isFinite(n)&&Math.abs(n-1)>.004)o[k]=Math.round(Math.max(ZAKR[k][0],Math.min(ZAKR[k][1],n))*100)/100}for(const k of HEX)if(Number.isInteger(d[k])&&d[k]>=0&&d[k]<=0xffffff)o[k]=d[k];return o}
 /* które barwy wzoru są futrem, a które jaśniejszą częścią (brzuch, łapy, wnętrze uszu) */

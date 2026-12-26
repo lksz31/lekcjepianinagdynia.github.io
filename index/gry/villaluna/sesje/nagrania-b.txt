@@ -57,3 +57,618 @@ N056|ladron|La puerta está donde la dejaste.|goscina-dane.js
 N057|ladron|He oído un paso. Falta el segundo.|goscina-dane.js
 N058|ladron|Nada. Es la cuerda, que se aburre.|goscina-dane.js
 N059|ladron|Me acuesto. Que vigile el reloj.|goscina-dane.js
+N060|rosa|¡Ay! ¡Aguanta, que ya voy!|wolanie.js
+N061|paco|¡Voy! ¡El pan puede esperar!|wolanie.js
+N062|maria|¡Voy corriendo! ¡No te muevas!|wolanie.js
+N063|ines|¡Voy! ¡Más rápido que una carta!|wolanie.js
+N064|luis|¡Ya voy! ¡Respira y cuenta hasta diez!|wolanie.js
+N065|pedro|¡Traigo una cuerda! ¡Aguanta!|wolanie.js
+N066|mar|¡Ya voy! ¡De cuerdas sé un rato!|wolanie.js
+N067|duende|¿Quién me llama? ¡Voy!|wolanie.js
+N068|luz|Te oigo. Ya voy.|wolanie.js
+N069|ladron|¿Y me llamas a mí? … Ya voy.|wolanie.js
+N070|kram|¡Que ya voy, que ya voy!|wolanie.js
+N071|benito|¡Voy! ¡Sigue gritando, que te oigo!|wolanie.js
+N072|carmen|¡Ya voy! ¡No te me pongas a llorar!|wolanie.js
+N073|ladron|¡Ocupado!|retrete.js
+N074|mar|Nadie. Yo subo por la tarde y enciendo la lámpara. Pero algunas noches se enciende sola.|dane.js
+N075|mar|De día pesco y de noche cuido el faro.|pytania.js
+N076|każda postać|¡Ven, ven! Hay sitio para todos.|corro.js
+N077|każda postać|Acércate. Hablamos de cosas sencillas.|corro.js
+N078|każda postać|Hola. Estábamos hablando un poco.|corro.js
+N079|każda postać|Acércate, si quieres.|corro.js
+N080|każda postać|Estábamos hablando nosotros. Pero bueno.|corro.js
+N081|każda postać|Ah. Tú también. Bueno.|corro.js
+N082|każda postać|¿Y tú qué dices?|corro.js
+N083|każda postać|¿Y tú qué piensas?|corro.js
+N084|każda postać|¿Tú también lo crees?|corro.js
+N085|każda postać|Bueno. Ya se me pasará.|pytania.js
+N086|każda postać|Vale. Gracias por decirlo.|pytania.js
+N087|każda postać|Está bien. Pero acuérdate.|pytania.js
+N088|każda postać|Que estoy aquí, ¿eh? Te oigo.|pytania.js
+N089|każda postać|¿Hablabais de mí? Seguid, seguid.|pytania.js
+N090|każda postać|Eso me lo puedes preguntar a mí.|pytania.js
+N091|każda postać|Yo también lo digo.|pytania.js
+N092|każda postać|Perdona que me meta.|pytania.js
+N093|każda postać|Yo tengo mi opinión.|pytania.js
+N094|każda postać|A mí también.|pytania.js
+N095|każda postać|A mí tampoco.|pytania.js
+N096|każda postać|Pues a mí sí.|pytania.js
+N097|każda postać|Pues a mí no.|pytania.js
+N098|każda postać|Yo te digo una cosa.|pytania.js
+N099|każda postać|Pues mira.|pytania.js
+N100|każda postać|Bueno, ya está. Adiós.|gra.js
+N101|każda postać|No tengo más que decir.|gra.js
+N102|każda postać|Otro día, quizá.|gra.js
+N103|maria|¿Otro bollo, Inés?|charla.js
+N104|ines|Paco me lo guarda cada mañana.|charla.js
+N105|maria|A mí me guarda la cuenta.|charla.js
+N106|ines|Es solo un bollo, María.|charla.js
+N107|maria|Claro. Y mis vacas son solo vacas.|charla.js
+N108|maria|¿Tú también crees que es solo un bollo?|charla.js
+N109|ines|¿Has dormido algo?|charla.js
+N110|maria|Poco. Las terneras han llorado toda la noche.|charla.js
+N111|ines|¿Y qué has hecho?|charla.js
+N112|maria|Cantar. Se han dormido para no oírme.|charla.js
+N113|ines|Pues ven conmigo. Con esa voz no necesito timbre.|charla.js
+N114|ines|¿Y tú cantas bien?|charla.js
+N115|kram|Tu queso se vende solo, María.|charla.js
+N116|maria|Entonces, ¿por qué te quedas la mitad?|charla.js
+N117|kram|Porque solo no sabe contar.|charla.js
+N118|maria|Y dos limones.|charla.js
+N119|kram|Uno. Y porque eres tú.|charla.js
+N120|kram|¿Uno o dos limones? Di tú.|charla.js
+N121|maria|Estos tomates, ¿de cuándo son?|charla.js
+N122|kram|De hoy. Casi.|charla.js
+N123|maria|¿Casi?|charla.js
+N124|kram|Hoy es un día muy largo, María.|charla.js
+N125|maria|Dame dos. De la parte de la mañana.|charla.js
+N126|maria|¿Tú los ves frescos?|charla.js
+N127|mar|Nunca bajas a la playa.|charla.js
+N128|maria|Porque después hay que subir.|charla.js
+N129|mar|El agua está muy buena.|charla.js
+N130|maria|Mis vacas dicen lo mismo del barro.|charla.js
+N131|mar|Te cambio un pescado por un queso.|charla.js
+N132|maria|Eso ya es hablar.|charla.js
+N133|mar|¿Y a ti qué te gusta más, el mar o el campo?|charla.js
+N134|maria|Las vacas están tumbadas. Va a llover.|charla.js
+N135|mar|Las gaviotas dicen que no.|charla.js
+N136|maria|¿Y a quién creemos?|charla.js
+N137|mar|Al que mañana esté seco.|charla.js
+N138|maria|Yo tiendo la ropa dentro, por si acaso.|charla.js
+N139|mar|¿Tú qué crees? ¿Llueve o no?|charla.js
+N140|paco|Toma, el tuyo. Todavía quema.|charla.js
+N141|ines|Me acostumbras mal, Paco.|charla.js
+N142|paco|Es que sobra uno.|charla.js
+N143|ines|Sobra uno todos los días.|charla.js
+N144|paco|Por la mañana cuento mal…|charla.js
+N145|ines|Buenos días, Zorro.|charla.js
+N146|ladron|Buenos días.|charla.js
+N147|ines|Ha dicho buenos días, Paco.|charla.js
+N148|paco|Se me quema el pan.|charla.js
+N149|ines|El horno está apagado.|charla.js
+N150|paco|¿Hay carta para mí?|charla.js
+N151|ines|Hoy no.|charla.js
+N152|paco|¿Y mañana?|charla.js
+N153|ines|Lo de mañana te lo digo mañana.|charla.js
+N154|paco|Anda, toma tu bollo…|charla.js
+N155|ines|Buenos días, Zorro. Hoy tampoco hay nada.|charla.js
+N156|ladron|Ya. Gracias.|charla.js
+N157|ines|Nunca recibe nada. Me da pena.|charla.js
+N158|paco|Tengo trabajo, Inés.|charla.js
+N159|paco|La harina de la semana pasada era más fina.|charla.js
+N160|benito|La semana pasada dijiste lo mismo.|charla.js
+N161|paco|¿Y la otra?|charla.js
+N162|benito|Lo mismo. Pero con sueño.|charla.js
+N163|paco|Entonces es verdad.|charla.js
+N164|paco|Mira esta harina. ¿Es fina o no?|charla.js
+N165|paco|¿Cuándo vuelves con más sacos?|charla.js
+N166|benito|Cuando quiera el viento.|charla.js
+N167|paco|¿Y cuándo quiere?|charla.js
+N168|benito|Esta noche se lo pregunto.|charla.js
+N169|paco|Dile que mi horno ya está caliente.|charla.js
+N170|benito|¿Tú oyes el viento por la noche?|charla.js
+N171|trini|Hoy bailamos despacio.|charla.js
+N172|duende|Despacio. Despacio. Despacio.|charla.js
+N173|trini|No, tan despacio no.|charla.js
+N174|duende|¿Así?|charla.js
+N175|trini|Pepa dice que le has pisado un pie.|charla.js
+N176|duende|Pepa no tiene pies.|charla.js
+N177|trini|Ahora ya no.|charla.js
+N178|trini|¿Tú bailas con nosotros?|charla.js
+N179|duende|Dame una palabra.|charla.js
+N180|trini|Mariposa.|charla.js
+N181|duende|Mariposa. Esa vuela.|charla.js
+N182|trini|Ahora tú.|charla.js
+N183|duende|Pared.|charla.js
+N184|trini|Esa no vuela nada.|charla.js
+N185|trini|Dinos una palabra que vuela.|charla.js
+N186|nico|¿Qué hay hoy, Paco?|charla.js
+N187|paco|Para ti, preguntas.|charla.js
+N188|nico|¿Y con chocolate?|charla.js
+N189|paco|Eso cuesta una respuesta. ¿Siete por ocho?|charla.js
+N190|nico|Cincuenta y… ¿seis?|charla.js
+N191|paco|Toma. Y guarda la mitad para tu hermana.|charla.js
+N192|nico|Ella ya la ha visto. Lo ve todo.|charla.js
+N193|nico|¿Tú sabes cuánto es siete por ocho?|charla.js
+N194|nico|¿Por qué el pan tiene agujeros?|charla.js
+N195|paco|Por ahí respira.|charla.js
+N196|nico|¿Y cuando me lo como?|charla.js
+N197|paco|Entonces respiras tú.|charla.js
+N198|nico|Pues dame otro. Tengo que respirar.|charla.js
+N199|nico|¿Tú también quieres respirar?|charla.js
+N200|nico|¿Por qué ya no vamos los domingos a casa de la tía?|charla.js
+N201|carmen|Come, Nico.|charla.js
+N202|benito|Está buena la sopa.|charla.js
+N203|nico|La de la tía es mejor.|charla.js
+N204|carmen|Sí. Es mejor.|charla.js
+N205|carmen|¿Quién se ha comido mi pan?|charla.js
+N206|nico|Ha sido Trini.|charla.js
+N207|trini|Ha sido Pepa.|charla.js
+N208|benito|Pepa come mucho estos días.|charla.js
+N209|carmen|Pues hoy Pepa friega los platos.|charla.js
+N210|trini|Pepa dice que ha sido Nico.|charla.js
+N211|carmen|¿Tú sabes dónde está mi pan?|charla.js
+N212|benito|Mañana cambia el viento.|charla.js
+N213|carmen|¿Te lo ha dicho él?|charla.js
+N214|benito|Esta mañana, muy bajito.|charla.js
+N215|carmen|¿Y ha dicho quién recoge la ropa?|charla.js
+N216|benito|Eso no lo he oído.|charla.js
+N217|trini|Yo sí. Ha dicho «papá».|charla.js
+N218|benito|¿Tú oyes algo?|charla.js
+N219|carmen|¿Qué habéis aprendido hoy?|charla.js
+N220|nico|A contar los minutos.|charla.js
+N221|trini|Yo he dibujado nuestra casa.|charla.js
+N222|benito|¿Y cabemos todos?|charla.js
+N223|trini|Tú no. Llevas mucha harina.|charla.js
+N224|carmen|Come, que se enfría.|charla.js
+N225|trini|¿Y en tu casa cabéis todos?|charla.js
+N226|mar|El remo izquierdo se va solo.|charla.js
+N227|pedro|Querrá volver a casa.|charla.js
+N228|mar|Yo también. Pero sin dar vueltas.|charla.js
+N229|pedro|Tráelo mañana y hablo con él.|charla.js
+N230|mar|Hablas más con la madera que conmigo.|charla.js
+N231|pedro|La madera no tiene prisa.|charla.js
+N232|mar|¿Tú sabes remar?|charla.js
+N233|pedro|¿Cómo está la barca?|charla.js
+N234|mar|Vieja. Como tú.|charla.js
+N235|pedro|Entonces aguanta.|charla.js
+N236|mar|Y cruje.|charla.js
+N237|pedro|Eso es que está contenta.|charla.js
+N238|pedro|¿A ti te gusta el olor de la madera?|charla.js
+N239|maria|Mi puerta todavía cruje, Pedro.|charla.js
+N240|pedro|Es una puerta que habla mucho.|charla.js
+N241|maria|Habla a las cinco de la mañana.|charla.js
+N242|pedro|Mañana voy.|charla.js
+N243|maria|Eso dijiste el martes.|charla.js
+N244|pedro|Y todavía es verdad.|charla.js
+N245|maria|¿Tú crees que viene mañana?|charla.js
+N246|maria|¿Y esa silla? ¿Para quién es?|charla.js
+N247|pedro|Esa no la vendo.|charla.js
+N248|maria|Perdona.|charla.js
+N249|pedro|Un día te sientas. A Teresa le gustaría.|charla.js
+N250|maria|Un día. Y traigo queso.|charla.js
+N251|ines|Te devuelvo el lápiz. Está más corto.|charla.js
+N252|luis|Eso es que ha vivido.|charla.js
+N253|ines|Nunca me preguntas para qué lo quiero.|charla.js
+N254|luis|Soy maestro. Ya pregunto todo el día.|charla.js
+N255|ines|¿Tienes otro?|charla.js
+N256|luis|¿Tú dibujas o escribes?|charla.js
+N257|luis|Hoy has tardado cuatro minutos menos.|charla.js
+N258|ines|¿Me cuentas los minutos?|charla.js
+N259|luis|Los cuento todos. Es una costumbre.|charla.js
+N260|ines|El viento me empujaba.|charla.js
+N261|luis|Entonces se los apunto al viento.|charla.js
+N262|ines|¿Tú también caminas rápido?|charla.js
+N263|paco|Mañana necesito dos cubos de leche.|charla.js
+N264|maria|Mañana las vacas descansan.|charla.js
+N265|paco|¿Las vacas descansan?|charla.js
+N266|maria|No. Pero me gusta esa cara.|charla.js
+N267|paco|Sin leche no hay bollos, María.|charla.js
+N268|maria|Y sin bollos no hay María.|charla.js
+N269|maria|¿Has visto su cara?|charla.js
+N270|maria|Qué bien se está aquí.|charla.js
+N271|paco|Cinco minutos y me voy.|charla.js
+N272|maria|Eso has dicho hace media hora.|charla.js
+N273|paco|El pan se levanta a las cuatro.|charla.js
+N274|maria|Y yo a las cinco. Tú tienes sueño y yo tengo una hora más.|charla.js
+N275|paco|¿Tú a qué hora te levantas?|charla.js
+N276|luis|Buenas tardes, Luz. ¿Qué cuenta la noche?|charla.js
+N277|luz|Poco. Y muy bajito.|charla.js
+N278|luis|Ayer vi una vela en su ventana, a las tres.|charla.js
+N279|luz|Y yo, otra en la suya.|charla.js
+N280|luis|Entonces dormimos igual de mal.|charla.js
+N281|luz|Buenas noches, Luis.|charla.js
+N282|rosa|Buenas tardes, Luz.|charla.js
+N283|luz|Buenas tardes, Rosa.|charla.js
+N284|rosa|Hace buen tiempo.|charla.js
+N285|luz|Sí. Todavía.|charla.js
+N286|każda postać|Luego te lo cuento.|charla.js
+N287|każda postać|Hablamos después.|charla.js
+N288|każda postać|Bueno. Qué buen tiempo, ¿no?|charla.js
+N289|każda postać|¿Por dónde íbamos?|charla.js
+N290|każda postać|Ya se ha ido. Sigue.|charla.js
+N291|każda postać|¡Ven, ven! Esto te interesa.|charla.js
+N292|każda postać|Acércate, que hay sitio.|charla.js
+N293|pedro|Dame algo que no se estropee.|handel.js
+N294|kram|¿Como tú?|handel.js
+N295|pedro|Como una silla.|handel.js
+N296|kram|Naranjas, entonces. Cinco monedas.|handel.js
+N297|pedro|Toma.|handel.js
+N298|kram|Y tráeme la silla cuando quieras.|handel.js
+N299|duende|¿Tienes algo que haga ruido?|handel.js
+N300|kram|Una zanahoria. Cruje.|handel.js
+N301|duende|¡Cruje, cruje, cruje! ¿Cuánto cuesta?|handel.js
+N302|duende|Dos monedas. Lo sé, lo sé, lo sé.|handel.js
+N303|kram|Cómetela lejos de la siesta.|handel.js
+N304|luis|Medio kilo de tomates, por favor.|handel.js
+N305|kram|¿Medio? Los maestros coméis poco.|handel.js
+N306|luis|Los maestros cobramos poco.|handel.js
+N307|kram|Anda. Seis monedas, y te pongo uno más.|handel.js
+N308|luis|Gracias, Lola.|handel.js
+N309|kram|Que no se enteren los demás.|handel.js
+N310|rosa|¿Estas naranjas son de hoy?|handel.js
+N311|kram|De esta mañana, Rosa.|handel.js
+N312|rosa|Huelen a ayer.|handel.js
+N313|kram|Contigo siempre pierdo. Cuatro monedas.|handel.js
+N314|rosa|Así me gusta.|handel.js
+N315|kram|Hasta mañana, jefa.|handel.js
+N316|ines|Dos naranjas para el camino.|handel.js
+N317|kram|¿Muchas cartas hoy?|handel.js
+N318|ines|Muchas cartas y pocas respuestas.|handel.js
+N319|kram|Siete monedas. La sonrisa es gratis.|handel.js
+N320|ines|Entonces me llevo dos sonrisas.|handel.js
+N321|kram|Toma. Y no corras.|handel.js
+N322|maria|¿Cuánto cuestan las zanahorias?|handel.js
+N323|kram|Para ti, tres monedas.|handel.js
+N324|maria|¿Y mi queso? Ayer costaba el doble.|handel.js
+N325|kram|Es que tu queso es famoso.|handel.js
+N326|maria|Toma tres. Y baja el queso.|handel.js
+N327|kram|Lo bajo… mañana.|handel.js
+N328|pedro|Lo de siempre, Paco.|handel.js
+N329|paco|Lo de siempre: el más tostado.|handel.js
+N330|pedro|¿Cuánto es?|handel.js
+N331|paco|Tres monedas. Desde hace diez años.|handel.js
+N332|pedro|Pues no subas el precio.|handel.js
+N333|paco|Pues no subas tú las sillas.|handel.js
+N334|ines|¡Buenos días, Paco! ¿Queda pan?|handel.js
+N335|paco|Para ti, siempre.|handel.js
+N336|ines|¿Y para los demás?|handel.js
+N337|paco|Para los demás, hasta las diez.|handel.js
+N338|ines|Tres monedas. Cuéntalas bien.|handel.js
+N339|paco|Tú cuentas mejor que yo.|handel.js
+N340|luis|La silla de la escuela cojea.|handel.js
+N341|pedro|¿La silla o el niño?|handel.js
+N342|luis|Los dos. Empieza por la silla.|handel.js
+N343|pedro|Ocho monedas. Mañana no cojea.|handel.js
+N344|luis|Aquí tienes.|handel.js
+N345|luz|Se me ha roto un candelero.|handel.js
+N346|pedro|¿Otra vez?|handel.js
+N347|luz|Las velas pesan más de noche.|handel.js
+N348|pedro|Eso no es verdad.|handel.js
+N349|luz|Pero suena bien. ¿Diez monedas?|handel.js
+N350|pedro|Un sello, por favor.|handel.js
+N351|ines|¡Pedro escribe! ¿A quién?|handel.js
+N352|pedro|A la fábrica de tornillos.|handel.js
+N353|ines|Qué romántico. Dos monedas.|handel.js
+N354|pedro|Toma. Y no lo cuentes.|handel.js
+N355|ines|Soy cartera, no una radio.|handel.js
+N356|luz|Quiero un sello bonito.|handel.js
+N357|ines|Me queda uno con un barco.|handel.js
+N358|luz|Ese.|handel.js
+N359|ines|¿Y la carta? ¿Para quién es?|handel.js
+N360|luz|Es para mi pared. Dos monedas, ¿no?|handel.js
+N361|ines|A tu pared le va a gustar.|handel.js
+N362|ines|Hoy no me queda dinero. Primero tengo que vender.|handel.js
+N363|ines|¡Qué bonitas! Cuatro monedas por cada una.|handel.js
+N364|ines|Dos monedas por cada una. No están mal.|handel.js
+N365|ines|¡Qué bonitas! Tres monedas por cada una.|handel.js
+N366|kram|Bien.|cesta.js
+N367|kram|Gracias. ¡Que aproveche!|cesta.js
+N368|kram|Gracias, cielo. ¡Vuelve mañana!|cesta.js
+N369|kram|En esa cesta no cabe nada más.|cesta.js
+N370|kram|¡Eh! La cesta se queda aquí.|cesta.js
+N371|paco|Esta cesta de pan es para Rosa. Todavía está caliente.|recados.js
+N372|każda postać|El pan es para Rosa, tu tía.|recados.js
+N373|rosa|Es para mí. Lo huelo desde la cocina.|recados.js
+N374|rosa|¡Pan caliente! Hoy comemos sopa con pan.|recados.js
+N375|paco|Rosa me ha contado lo del pan. ¡Muchas gracias!|recados.js
+N376|benito|Este saco es para Paco. Pesa mucho: mejor con el carro.|recados.js
+N377|każda postać|La harina es para Paco, el panadero.|recados.js
+N378|paco|¡Es mía! La necesito para mañana.|recados.js
+N379|paco|¡Harina del molino! Qué blanca. Mil gracias.|recados.js
+N380|benito|Paco ya tiene su harina. Eres muy amable.|recados.js
+N381|pedro|Esta silla es para Luis. Ya no baila.|recados.js
+N382|każda postać|La silla es para Luis, el maestro.|recados.js
+N383|luis|¡Mi silla! La esperaba desde el lunes.|recados.js
+N384|luis|¡Mi silla! A ver… No se mueve. ¡Perfecto!|recados.js
+N385|pedro|Luis dice que la silla está perfecta. ¡Gracias!|recados.js
+N386|maria|Es leche de esta mañana, para Lola. ¡No corras!|recados.js
+N387|każda postać|La leche es para Lola, la del mercado.|recados.js
+N388|kram|¡Es para mí! La gente ya pregunta.|recados.js
+N389|kram|¡Qué fresca! Ponla a la sombra, por favor.|recados.js
+N390|maria|Lola ya vende mi leche. ¡Gracias por llevarla!|recados.js
+N391|rosa|Es una manta para Marina. En el muelle hace viento.|recados.js
+N392|każda postać|La manta es para Marina, la pescadora.|recados.js
+N393|mar|¡Es mía! Por la noche hace mucho viento.|recados.js
+N394|mar|¡Qué suave! Esta noche no paso frío.|recados.js
+N395|rosa|Marina ya tiene su manta. Gracias, cariño.|recados.js
+N396|ines|He pintado esto para Luz. Cuidado, no está seco.|recados.js
+N397|każda postać|El cuadro es para Luz.|recados.js
+N398|luz|Es para mi pared. El mar no duerme nunca.|recados.js
+N399|luz|Es el mar de verdad. Gracias por traerlo.|recados.js
+N400|ines|A Luz le ha gustado el cuadro. ¡Qué alegría!|recados.js
+N401|carmen|El queso es para Lola. Huele fuerte, pero es muy bueno.|recados.js
+N402|każda postać|El queso es para Lola, la del mercado.|recados.js
+N403|kram|¡Para mí! El de Carmen es el mejor.|recados.js
+N404|kram|¡El queso de Carmen! Voy a probar un poquito…|recados.js
+N405|carmen|Lola ya tiene mis quesos. ¡Qué bien, gracias!|recados.js
+N406|mar|He pescado esto al amanecer. Es para Rosa.|recados.js
+N407|każda postać|El pescado es para Rosa. Hoy hace sopa.|recados.js
+N408|rosa|Es para la sopa. ¿Vienes a comer?|recados.js
+N409|rosa|¡Qué pescado tan bonito! Hoy hay sopa.|recados.js
+N410|mar|Rosa ha hecho sopa con mi pescado. ¡Gracias!|recados.js
+N411|luis|Son libros para los niños del molino.|recados.js
+N412|każda postać|Los libros son para la familia del molino.|recados.js
+N413|benito|Son para Nico y Trini. Leen mucho.|recados.js
+N414|benito|¡Libros! Nico va a leer toda la noche.|recados.js
+N415|luis|Nico y Trini ya están leyendo. ¡Muy bien!|recados.js
+N416|luz|Son velas para Duende. En su casa no hay luz.|recados.js
+N417|każda postać|Las velas son para Duende, el de la casa vacía.|recados.js
+N418|duende|¿Velas? ¡Velas, velas! Son mías.|recados.js
+N419|duende|¡Velas! Una, dos, tres… ¡Muchas!|recados.js
+N420|luz|Duende ya tiene luz por la noche. Gracias.|recados.js
+N421|rosa|Son hierbas para Carmen, mi sobrina. Curan la tos.|recados.js
+N422|każda postać|Las hierbas son para Carmen, la del molino.|recados.js
+N423|carmen|Son para mí. Hago un té muy bueno.|recados.js
+N424|carmen|¡Tomillo, menta y romero! Huele a la casa de mi tía.|recados.js
+N425|rosa|Carmen ya no tose. Gracias, cariño.|recados.js
+N426|każda postać|No, gracias. Ya lo llevo yo.|recados.js
+N427|każda postać|Bueno… Pero con mucho cuidado.|recados.js
+N428|każda postać|Está al lado de mi puerta.|recados.js
+N429|każda postać|¡Muchas gracias!|recados.js
+N430|każda postać|No pasa nada.|recados.js
+N431|maria|Ese no, por favor. Es para otra persona.|arboles.js
+N432|maria|¡Claro que sí! Los arbolitos están al lado de la valla. Los hoyos ya están hechos: en el camino del puente, aquí y en el molino.|arboles.js
+N433|pedro|Los hoyos los hice yo. Los arbolitos los tiene María, al lado del campo.|arboles.js
+N434|każda postać|Pregunta a María. Ella tiene arbolitos.|arboles.js
+N435|każda postać|Un árbol más. El pueblo te da las gracias.|arboles.js
+N436|każda postać|He visto tu naranjo. ¡Qué bien crece!|arboles.js
+N437|każda postać|¿Ese naranjo es tuyo? ¡Qué bonito está el camino!|arboles.js
+N438|każda postać|He visto tu limonero. ¡Qué bien crece!|arboles.js
+N439|każda postać|¿Ese limonero es tuyo? ¡Qué bonito está el camino!|arboles.js
+N440|każda postać|He visto tu cerezo. ¡Qué bien crece!|arboles.js
+N441|każda postać|¿Ese cerezo es tuyo? ¡Qué bonito está el camino!|arboles.js
+N442|każda postać|He visto tu higuera. ¡Qué bien crece!|arboles.js
+N443|każda postać|¿Esa higuera es tuya? ¡Qué bonito está el camino!|arboles.js
+N444|każda postać|He visto tu almendro. ¡Qué bien crece!|arboles.js
+N445|każda postać|¿Ese almendro es tuyo? ¡Qué bonito está el camino!|arboles.js
+N446|każda postać|He visto tu granado. ¡Qué bien crece!|arboles.js
+N447|każda postać|¿Ese granado es tuyo? ¡Qué bonito está el camino!|arboles.js
+N448|mar|En las ostras de las rocas. Pero casi todas están vacías.|conchas.js
+N449|mar|Por detrás. Si vas por delante, él te coge a ti.|conchas.js
+N454|mar|Hay una concha nueva en la tumba de mi padre. No es mía.|cementerio.js
+N450|rosa|Era un redil de ovejas. Es redondo porque las ovejas se asustan en las esquinas.|difuntos.js
+N451|rosa|De la oveja que más se perdía. Mi padre la quería más que a las otras.|difuntos.js
+N452|rosa|Se fueron con las letras. Yo los digo cuando barro: Eulalia, Aurelio, Consuelo. Y ya está.|difuntos.js
+N453|rosa|Más que la oveja. A ella no le pusimos cencerro.|difuntos.js
+N455|rosa|Nadie. Vienen solas.|difuntos.js
+N456|rosa|Mi madre quiso enseñarle a coser. No aprendió, pero se reían mucho.|difuntos.js
+N457|rosa|Mi abuela Eulalia. Llegó a los ciento uno.|difuntos.js
+N458|rosa|Es sitio para luego. Mientras, que crezca la hierba.|difuntos.js
+N459|pedro|Cuando termino una silla, voy y se lo cuento. Teresa siempre encontraba la pata coja.|difuntos.js
+N460|pedro|Mi padre, Mateo. Tardó siete años, y Teresa encontró la tabla suelta en una tarde.|difuntos.js
+N461|pedro|Torcida está la barca de Elías. El muelle, no.|difuntos.js
+N462|pedro|Yo, para tener madera. Ahora me da pena cortarlo.|difuntos.js
+N463|pedro|Sitio hay. Prisa, ninguna.|difuntos.js
+N464|pedro|Noventa y siete. Los otros cuatro se los inventó ella.|difuntos.js
+N465|mar|Yo. A mi padre las flores no le decían nada.|difuntos.js
+N466|mar|Elías. Salió mil veces al mar y se murió en su cama, quejándose de la sopa.|difuntos.js
+N467|mar|Torcidísimo. Lo decía mi padre cada mañana.|difuntos.js
+N468|benito|Es para mi padre. Decía que el mármol no ha trabajado nunca.|difuntos.js
+N469|benito|Mi madre, Vicenta, con la rodilla. Cuando ella faltó, mi padre se mojó dos inviernos.|difuntos.js
+N470|benito|Cincuenta. Lo decía siempre.|difuntos.js
+N471|benito|¿Cuarenta y siete? Los otros tres los pasó buscando el sombrero.|difuntos.js
+N472|carmen|Fermín, el padre de Benito. Mi abuelo no me habló en una semana.|difuntos.js
+N473|carmen|Discutieron treinta años por el viento. Si uno callaba, el otro se preocupaba.|difuntos.js
+N474|carmen|Eso dice Benito. Cuenta las rayas de la puerta y no se lo digas.|difuntos.js
+N475|luz|Alguien de antes de la tapia. No hace falta más para tener flores.|difuntos.js
+N476|luz|Las trae el viento desde el trigo.|difuntos.js
+N477|luis|De media, setenta y seis, y pienso subirla. Hace ochenta años eran treinta y cinco.|difuntos.js
+N478|luis|Ni veinte. En el año cincuenta eran ciento cuarenta.|difuntos.js
+N479|luis|Ciento doce, los dos. El pequeño no se esfuerza.|difuntos.js
+N480|luis|Por las rocas negras. Desde un barco parecen lunares.|difuntos.js
+N481|nico|De un pirata. Lo sé porque lo he inventado yo.|difuntos.js
+N482|trini|La Siesta Larga. Allí no se grita.|difuntos.js
+N483|paco|Me traía la harina y se quedaba a oler el pan. Decía que era para comprobar el peso.|difuntos.js
+N484|benito|Viento del oeste. Hoy no llueve.|charla-dane.js
+N485|carmen|Mi abuelo decía que sí.|charla-dane.js
+N486|benito|Y mi padre decía que no, cincuenta años seguidos.|charla-dane.js
+N487|carmen|Los dos últimos, empapado.|charla-dane.js
+N488|benito|Dame el paraguas, pero es por el sol.|charla-dane.js
+N489|maria|Llegan en marzo, antes que el calor. Dicen que traen suerte, y yo no lo discuto.|nidos.js
+N490|luis|Un día los conté: cuatrocientos viajes para dar de comer a cuatro hijos. Y nadie les pone nota.|nidos.js
+N491|luz|Ensucian la pared, sí. La pared se limpia. Un verano sin golondrinas, no.|nidos.js
+N492|pedro|La tabla la puse yo, debajo. El nido es suyo, pero la puerta es mía.|nidos.js
+N493|paco|Se despiertan antes que yo. Y yo hago pan.|nidos.js
+N494|kram|No pagan alquiler. Son las únicas en Lunares.|nidos.js
+N495|ines|Vuelven de África y encuentran esta pared sin dirección ni sello. Deberían repartir ellas.|nidos.js
+N496|duende|Ellas hacen ruido por la mañana y yo por la noche. Nos entendemos.|nidos.js
+N497|paco|La madre, Canela. Los pequeños, Miga y Anís. En esta casa todo huele a algo.|gatos.js
+N498|luz|Hollín. De noche solo le ves los ojos, y él lo sabe.|gatos.js
+N499|benito|Harina nació gris. Lo blanco es del trabajo.|gatos.js
+N500|mar|De nadie. Yo le doy la cabeza del pescado y él me da la espalda.|gatos.js
+N501|ines|De la calle. Come en cinco casas y en cada una tiene otro nombre.|gatos.js
+N502|paco|Canela se deja llevar si el paseo es corto. Después avisa con las uñas.|gatos.js
+N503|paco|Si lo sueltas lejos, vuelve solo. Pero llega con hambre.|gatos.js
+N504|luz|Hollín no deja que lo coja nadie. Le has caído bien.|gatos.js
+N505|benito|Ahora tú también pareces del molino.|gatos.js
+N506|mar|¿En brazos? A mí me bufa.|gatos.js
+N507|ines|Yo la llamo Retal, por los colores. A ella le da igual.|gatos.js
+N508|rosa|¡Suéltala en el corral, cielo, que luego no pone!|kury.js
+N509|maria|Esa pica. Cógela por debajo.|kury.js
+N510|pedro|Esa gallina ha visto más mundo que yo.|kury.js
+N511|luz|Déjalo donde lo has encontrado. Tiene su camino.|erizos.js
+N512|maria|Limpian el prado mejor que yo. Y no piden queso.|insectos.js
+N513|benito|Un grano cada una. Yo las llamo socias.|insectos.js
+N514|nico|¿Más grande que él? ¡Yo quiero verlo!|insectos.js
+N515|luis|La crisopa. De lejos parece un hada. De cerca, para una larva, es un león.|insectos.js
+N516|maria|Patatas con queso. El queso no lo vendo todo, me lo como yo.|cocina.js
+N517|maria|Sopa de zanahoria. Las vacas también la quieren, pero hoy no.|cocina.js
+N518|carmen|Lentejas. Si quieres, las comes, y si no, las dejas. Eso decía mi madre.|cocina.js
+N519|carmen|Potaje de garbanzos. Con cuatro bocas en casa, la olla nunca es grande.|cocina.js
+N520|kram|Pisto. Lo que no se vende, se cena.|cocina.js
+N521|kram|Crema de calabacín. Hoy nadie quería calabacines. Mejor para mí.|cocina.js
+N522|pedro|Lentejas. Ayer también. Y mañana.|cocina.js
+N523|ines|Arroz con verduras. Ando todo el día y tengo un hambre de lobo.|cocina.js
+N524|ines|Sopa de ajo. Con el pan de ayer sale más rica.|cocina.js
+N525|luis|Arroz con tomate. Mis alumnos se equivocan mucho. Yo, cocinando, más.|cocina.js
+N526|luis|Patatas viudas. Se llaman así porque van sin carne.|cocina.js
+N527|luz|Sopa de cebolla. Lloras un poco y luego cenas bien.|cocina.js
+N528|luz|Crema de calabaza. No es magia: es paciencia.|cocina.js
+N529|trini|Pepa no quiere cebolla.|cocina.js
+N530|carmen|Pepa no tiene boca.|cocina.js
+N531|trini|Por eso no la quiere.|cocina.js
+N532|benito|Tiene razón la niña.|cocina.js
+N533|carmen|Come la tuya y la de Pepa.|cocina.js
+N534|trini|¿Tú te comes la cebolla?|cocina.js
+N535|nico|Papá, haces ruido con la cuchara.|cocina.js
+N536|benito|No soy yo. Es el molino, que me ha enseñado.|cocina.js
+N537|carmen|Pues enséñale tú a estar callado.|cocina.js
+N538|nico|Clac, clac, clac.|cocina.js
+N539|carmen|Dos molinos en la mesa. Qué suerte.|cocina.js
+N540|carmen|¿Quién apaga hoy la luz?|cocina.js
+N541|trini|Yo no. Está muy alta.|cocina.js
+N542|nico|Yo tampoco. Ya estoy dormido.|cocina.js
+N543|benito|Entonces la apaga el sueño.|cocina.js
+N544|carmen|El sueño se llama Carmen, como siempre.|cocina.js
+N545|carmen|¿Y en tu casa quién apaga la luz?|cocina.js
+N546|maria|Prueba. Sopla un poco.|cocina.js
+N547|maria|Pues mañana, más.|cocina.js
+N548|maria|La sal está en el estante. Yo no la toco: una vez me pasé.|cocina.js
+N549|carmen|Prueba. Sopla un poco.|cocina.js
+N550|carmen|Pues mañana, más.|cocina.js
+N551|carmen|La sal está en el estante. Yo no la toco: una vez me pasé.|cocina.js
+N552|kram|Prueba. Sopla un poco.|cocina.js
+N553|kram|Pues mañana, más.|cocina.js
+N554|kram|La sal está en el estante. Yo no la toco: una vez me pasé.|cocina.js
+N555|pedro|Prueba. Sopla un poco.|cocina.js
+N556|pedro|Pues mañana, más.|cocina.js
+N557|pedro|La sal está en el estante. Yo no la toco: una vez me pasé.|cocina.js
+N558|ines|Prueba. Sopla un poco.|cocina.js
+N559|ines|Pues mañana, más.|cocina.js
+N560|ines|La sal está en el estante. Yo no la toco: una vez me pasé.|cocina.js
+N561|luis|Prueba. Sopla un poco.|cocina.js
+N562|luis|Pues mañana, más.|cocina.js
+N563|luis|La sal está en el estante. Yo no la toco: una vez me pasé.|cocina.js
+N564|luz|Prueba. Sopla un poco.|cocina.js
+N565|luz|Pues mañana, más.|cocina.js
+N566|luz|La sal está en el estante. Yo no la toco: una vez me pasé.|cocina.js
+N567|maria|Seca tú. El paño está ahí colgado.|cocina.js
+N568|maria|Gracias. Mis vacas nunca me ayudan con esto.|cocina.js
+N569|benito|Carmen cocina, yo friego. Tú seca, si quieres.|cocina.js
+N570|benito|Seco del todo. Ni una gota. Gracias.|cocina.js
+N571|kram|Claro. Yo mojo y tú secas. Y mientras, me cuentas algo.|cocina.js
+N572|kram|Mira qué manos. Si te cansas de tu casa, vente a la mía.|cocina.js
+N573|pedro|No hace falta. Bueno. Seca.|cocina.js
+N574|pedro|Bien secado.|cocina.js
+N575|ines|Sí, por favor. Hoy ya he andado bastante.|cocina.js
+N576|ines|Gracias. Con dos personas se acaba antes.|cocina.js
+N577|luis|Con mucho gusto. Yo friego, tú friegas: buen verbo para hoy.|cocina.js
+N578|luis|Un diez. En secar platos no hay nota más alta.|cocina.js
+N579|luz|Hay un hechizo para esto. Se llama agua caliente.|cocina.js
+N580|luz|Qué bien brilla. Eso no lo hace la magia.|cocina.js
+N581|carmen|Ahora está mojada. Por la tarde, si quieres.|colada-dane.js
+N582|carmen|Sí. Descuélgala, dóblala y a la cesta.|colada-dane.js
+N583|carmen|¿La has recogido tú? Mis hijos no saben ni dónde está la cuerda.|colada-dane.js
+N584|maria|No, que gotea. Vuelve esta tarde.|colada-dane.js
+N585|maria|Vale. Todo a la cesta. La sábana es la más pesada.|colada-dane.js
+N586|maria|Qué bien. Hoy las vacas cenan antes.|colada-dane.js
+N587|luz|¡Alabastro! Con una vela dentro parece de miel.|torno.js
+N588|luz|Qué piedra tan clara. Voy a hacer una lámpara.|torno.js
+N589|pedro|¡Para mí! De aquí salen cien bisagras.|torno.js
+N590|pedro|Buen mineral, pesa como un burro. Gracias.|torno.js
+N591|paco|¡Mármol! Frío y liso. Es para amasar.|torno.js
+N592|paco|Con esta piedra, los hojaldres me salen solos.|torno.js
+N593|luis|¡Una geoda! Mañana la abrimos en clase.|torno.js
+N594|luis|Por fuera es una patata. Por dentro, un cielo. ¡Gracias!|torno.js
+N595|pedro|Yo. Mi espalda ya no quiere subir piedras. La cuerda no se queja.|torno.js
+N596|pedro|La metes en la cesta. Tiras de la cuerda abajo o giras la manivela arriba. Entre dos, más rápido.|torno.js
+N597|luis|Otra cueva. Y debajo, un río que nadie ha seguido hasta el final.|torno.js
+N598|każda postać poza: luz|Eso le gusta a Luz. Pone una vela detrás y la piedra brilla.|torno.js
+N599|każda postać poza: pedro|Pedro hace bisagras y clavos con eso. Llévaselo a él.|torno.js
+N600|każda postać poza: paco|Paco quiere una mesa de mármol. La masa no se pega.|torno.js
+N601|każda postać poza: luis|Llévala a la escuela. Luis colecciona piedras raras.|torno.js
+N602|kram|Una linterna y unos prismáticos. Son de mi hermano, que ya lo ha visto todo.|linterna.js
+N603|kram|Una linterna. Con ella, la cueva se vuelve amable.|linterna.js
+N604|kram|Unos prismáticos. Desde aquí le cuento los pelos a una cabra.|linterna.js
+N605|kram|Está en la maleta, al lado del puesto. Cógela y me la pagas.|pytania.js
+N606|kram|La tuya ya la tienes. ¿Funciona bien?|pytania.js
+N607|kram|Están en la maleta, al lado del puesto. Cógelos y me los pagas.|pytania.js
+N608|kram|Los tuyos ya los tienes. ¿Se ve bien la montaña?|pytania.js
+N609|każda postać poza: kram|Lola vende una. La tiene en una maleta, al lado del puesto.|pytania.js
+N610|każda postać poza: kram|Pregunta a Lola. En su maleta hay de todo.|pytania.js
+N611|każda postać poza: kram|Lola vende unos. Los tiene en una maleta, al lado del puesto.|pytania.js
+N612|każda postać poza: kram|En la torre del bosque hay unos viejos. Los nuevos los vende Lola.|pytania.js
+N613|maria|Hoy nos bañamos en el lago, Inés y yo. ¿Te vienes?|bano-dane.js
+N614|ines|Esta mañana toca lago. El correo puede esperar.|bano-dane.js
+N615|carmen|Dejo el molino un rato. Me voy al lago.|bano-dane.js
+N616|pedro|Antes de serrar, un baño en el lago.|bano-dane.js
+N617|maria|¡Métete, que está buenísima!|bano-dane.js
+N618|ines|Yo floto. Nadar es otra cosa.|bano-dane.js
+N619|carmen|¡Cuidado, que salpico!|bano-dane.js
+N620|pedro|Aquí no cubre. Un poco más allá, sí.|bano-dane.js
+N621|ladron|Aquí no hay nadie. Soy un tronco.|bano-dane.js
+N622|ladron|No has visto nada.|bano-dane.js
+N623|maria|Fría, sí. A los tres minutos ni te acuerdas.|bano-dane.js
+N624|ines|Para las cartas, mala. Para mí, perfecta.|bano-dane.js
+N625|carmen|Un poco. Por eso me muevo tanto.|bano-dane.js
+N626|pedro|Fresca. Despierta mejor que el café.|bano-dane.js
+N627|ladron|Baja la voz. Los troncos no hablan.|bano-dane.js
+N628|maria|Algunas mañanas, con Inés. Antes de que el sol pique.|bano-dane.js
+N629|ines|Cuando María me convence. Y me convence casi siempre.|bano-dane.js
+N630|carmen|Si no hay colada, voy con María e Inés.|bano-dane.js
+N631|pedro|Algún día, temprano. Así se me va el serrín.|bano-dane.js
+N632|ladron|¿Yo? No. ¿Quién te lo ha dicho?|bano-dane.js
+N633|mar|En el lago, no sé. Yo tengo el mar entero.|bano-dane.js
+N634|każda postać poza: mar, maria, ines, carmen, pedro, ladron, duende|María e Inés, algunas mañanas. Vuelven con el pelo mojado.|bano-dane.js
+N635|luis|Yo, por ahora. Inés no se rinde nunca.|letras-dane.js
+N636|luis|No soy yo. Me faltan vocales y me sobra orgullo.|letras-dane.js
+N637|luis|Vamos iguales. Es lo más incómodo.|letras-dane.js
+N638|ines|Yo. Y hoy no he abierto ningún diccionario.|letras-dane.js
+N639|ines|Luis. Es maestro: juega con ventaja.|letras-dane.js
+N640|ines|Nadie. Vamos iguales, y eso me pone nerviosa.|letras-dane.js
+N641|luz|Yo. Las palabras cortas también ganan.|letras-dane.js
+N642|luz|Luis. Tiene más palabras que yo velas.|letras-dane.js
+N643|luz|Vamos iguales. La tarde es larga.|letras-dane.js
+N644|maria|¡Yo! Mira qué cara pone Paco.|letras-dane.js
+N645|maria|Paco. Pero solo sabe palabras de comer.|letras-dane.js
+N646|maria|Vamos iguales. Ahora viene lo bueno.|letras-dane.js
+N647|paco|Yo. Amasar palabras es como amasar pan.|letras-dane.js
+N648|paco|María. Yo pongo «pan» y ella pone el resto.|letras-dane.js
+N649|paco|Vamos iguales. Como dos barras del mismo horno.|letras-dane.js
+N650|luis|Yo, por ahora. Pero Luz juega sin prisa.|letras.js
+N651|pedro|En la plaza, algunas tardes. Luis no perdona una partida.|letras-dane.js
+N652|kram|Inés y Luis. Se sientan en la plaza cuando acaba el reparto.|letras-dane.js
+N653|pedro|Un carro, sí. ¿De qué color lo quieres?|carretero-dane.js
+N654|pedro|Bien. Me hacen falta diez maderas y tres hierros. Déjalo todo ahí fuera, junto a los caballetes.|carretero-dane.js
+N655|pedro|Primero termino este. Después, el tuyo.|carretero-dane.js
+N656|pedro|Buen material. Con esto ya se puede empezar a pensar.|carretero-dane.js
+N657|pedro|Falta madera y falta hierro. Lo demás lo pongo yo: las manos.|carretero-dane.js
+N658|pedro|Hierro ya hay. Falta madera: sin tablas, el carro es solo ruido.|carretero-dane.js
+N659|pedro|Madera ya hay. Falta hierro: para el eje y para los aros de las ruedas.|carretero-dane.js
+N660|pedro|Hoy empiezo. Primero, los caballetes; después, las prisas.|carretero-dane.js
+N661|pedro|Ya tiene varas y eje. Ahora le pongo el suelo.|carretero-dane.js
+N662|pedro|Ya tiene suelo. Le faltan las paredes, como a una casa.|carretero-dane.js
+N663|pedro|Estoy con las ruedas. Tienen que ser redondas: es lo más difícil.|carretero-dane.js
+N664|pedro|Lo estoy pintando. No lo toques, que mancha.|carretero-dane.js
+N665|pedro|Casi está. Quito los caballetes y es tuyo.|carretero-dane.js
+N666|pedro|Tu carro está listo. Trátalo bien y no hará ruido.|carretero-dane.js
+N667|mar|Para eso está. Si lo dejas por ahí, esta noche lo bajo yo: un muelle sin carro es una mesa sin pan.|woz.js
+N668|mar|Alguien lo ha dejado arriba. En cuanto esté vacío, lo bajo.|woz.js
+N669|paco|A por leña. El horno come más que yo.|carretilla.js
+N670|paco|Leña para el horno. Mañana será pan.|carretilla.js
+N671|maria|Al prado, a por la leche. Vacío, el carrito corre más que yo.|carretilla.js
+N672|maria|Leche de esta mañana. Voy despacio: si corro, llego con mantequilla.|carretilla.js
+N673|ines|Al montacargas, a por los paquetes. Con el carrito llego antes que las gaviotas.|carretilla.js
+N674|ines|Paquetes. Pesan mucho para no llevar nada escrito.|carretilla.js

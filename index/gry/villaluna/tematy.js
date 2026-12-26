@@ -2,6 +2,34 @@
    Wiersz: zdanie | temat w dymku | znaczenie | inne słowa, po których widać, że mowa o tym samym.
    Bez tematu: zdanie od czapy. Mieszkaniec je zrozumie, jeśli ktoś naprawdę tak powie, ale nic do niego nie zachęca. */
 const T=`
+¿Adónde vas con el carrito?|el carrito|wózek|adónde ir carrito prisa
+¿Qué llevas en el carrito?|la carga|ładunek|llevar carrito leña leche paquete
+¿Me haces un carro?|un carro|wóz|hacer construir ruedas madera
+Rojo, como las granadas.|rojo|czerwony|color pintar carro granada
+Azul, como el mar por la tarde.|azul|niebieski|color pintar carro mar
+Verde, como las aceitunas.|verde|zielony|color pintar carro aceituna
+Amarillo, como los girasoles.|amarillo|żółty|color pintar carro girasol
+Sin pintar. La madera ya es bonita.|sin pintar|bez malowania|color madera natural carro
+¿Cómo va el carro?|el carro|wóz|trabajo falta terminar
+¿Qué falta para el carro?|el carro|wóz|falta madera hierro material
+Te traigo material para el carro.|el material|materiał|traer madera hierro carro
+¿Puedo llevarme el carro del muelle?|el carro del muelle|wóz spod pomostu|puedo llevar carro muelle
+¿Dónde está el carro del muelle?|el carro del muelle|wóz spod pomostu|dónde carro muelle
+¿Quién va ganando?|la partida|partia (gry)|ganar letras puntos juego jugar
+¿Quién juega a las letras en la plaza?|las letras|litery|jugar partida plaza tablero
+¿Está fría el agua?|el agua|woda|fria lago nadar baño
+¿Te bañas en el lago?|el lago|jezioro|bañar nadar mañana agua
+¿Quién se baña en el lago?|el lago|jezioro|bañar nadar quien mañana
+¿Qué hay en la maleta?|la maleta|walizka|dentro vendes tienes puesto
+¿Tienes una linterna?|la linterna|latarka|donde vende comprar luz oscuro cueva
+¿Quién vende unos prismáticos?|los prismáticos|lornetka|donde comprar tienes mirar lejos
+¿Quién hizo la grúa de la cueva?|la grúa|dźwig|quien hizo construyo cueva pedro
+¿Cómo saco una piedra grande de la cueva?|la piedra grande|duży kamień|sacar subir cesta cueva cuerda
+¿Qué hay debajo de la cueva?|debajo de la cueva|pod jaskinią|abajo rio fondo profundo sima
+¿Para quién es el alabastro?|el alabastro|alabaster|quien para luz piedra blanca
+¿Para quién es este hierro?|el hierro|żelazo|quien para pedro mineral mena
+¿Para quién es el mármol?|el mármol|marmur|quien para paco mesa piedra
+¿Para quién es la geoda?|la geoda|geoda|quien para luis cristales piedra
 Huele muy bien.|el olor|zapach|huele pan rico
 ¿A qué hora abres?|la hora|godzina|abres abre horario cuando
 Mi zapato es un lunes.
@@ -30,6 +58,51 @@ Quiero construir la mía.|construir|budować|casa mia propia
 ¿Haces muebles?|la carpintería|stolarstwo|haces muebles carpintero trabajo
 El martillo está enamorado del jueves.
 ¿Dónde hay peces?|los peces|ryby|pez pescar pescado
+¿Dónde hay perlas?|la perla|perła|perlas ostra ostras buscar
+¿Cómo se coge un cangrejo?|el cangrejo|krab|cangrejos atrapar pinzas coger
+Traigo pescado y marisco.|el marisco|owoce morza|vender pescado almejas ostras mejillones cangrejos
+¿Por qué se llama el Redil?|el Redil|cmentarz, dawna zagroda|redil ovejas esquinas redondo
+¿De quién es el cencerro del cementerio?|el cencerro|dzwonek owcy|oveja tumba padres
+¿Por qué no hay nombres en las piedras?|las piedras|kamienie|nombres letras tumba
+¿Tu hermana también se perdía?|tu hermana|twoja siostra|amparo perderse
+¿Quién planta las amapolas?|las amapolas|maki|plantar flores tumba
+¿Conociste a Teresa?|Teresa|Teresa|coser pedro mujer
+¿Quién ha vivido más años aquí?|los años|lata|vivir abuela eulalia edad
+¿Por qué hay tanta hierba vacía?|la hierba|trawa|sitio vacio cementerio
+¿Vas mucho al cementerio?|el cementerio|cmentarz|teresa tumba flores visitar
+¿Quién hizo el muelle?|el muelle|pomost|hacer construir padre
+¿Cómo se llaman tus gatos?|el gato|kot|llaman gatos gatitos nombre
+¿Cómo se llama tu gato?|el gato|kot|llama gato negro nombre
+¿Tu gata es blanca o gris?|la gata|kotka|gata blanca gris color
+¿De quién es el gato del puerto?|el gato|kot|gato puerto quién
+¿De quién es la gata de tres colores?|la gata|kotka|gata tres colores quién
+¿Qué hacen los escarabajos con la bola?|el escarabajo|żuk|hacen escarabajos bola pelotero
+Las hormigas se llevan tu trigo.|la hormiga|mrówka|hormigas llevan trigo grano
+He visto un escarabajo con una bola.|el escarabajo|żuk|visto escarabajo bola
+¿Qué insecto tiene los ojos de oro?|el insecto|owad|insecto ojos oro crisopa
+Mira a quién traigo.|en brazos|na rękach|mira traigo animal brazos
+Hay un nido de golondrinas en tu casa.|el nido|gniazdo|golondrinas golondrina pájaros nido
+¿Está torcido el muelle?|el muelle|pomost|torcido recto
+¿Quién plantó el ciprés pequeño?|el ciprés pequeño|mały cyprys|plantar arbol madera
+¿Queda sitio en el cementerio?|el cementerio|cmentarz|sitio quedar
+¿Llegó Eulalia a los ciento uno?|Eulalia|Eulalia|ciento uno años edad
+¿Quién lleva conchas al cementerio?|las conchas|muszle|tumba padre concha remo
+¿Cómo se llamaba tu padre?|tu padre|twój tata|nombre llamar elias
+¿Por qué hay una muela en el cementerio?|la muela|kamień młyński|piedra molino tumba padre
+¿Quién sabía si iba a llover?|la lluvia|deszcz|llover saber rodilla
+¿Cuántos años llevó tu padre el molino?|el molino|młyn|padre años cincuenta
+Hay cuarenta y siete rayas en la puerta.|las rayas|kreski|puerta cuarenta siete
+¿Quién te enseñó a escuchar el viento?|el viento|wiatr|escuchar enseñar fermin
+¿Eran amigos Fermín y tu abuelo?|Fermín|Fermín|abuelo amigos discutir
+¿Llevó Fermín el molino cincuenta años?|Fermín|Fermín|molino cincuenta años
+¿Quién está debajo de las amapolas?|las amapolas|maki|debajo tumba quien
+¿Aquí la gente vive muchos años?|los años|lata|vivir gente mucho edad
+¿Cuánta gente vive en Villaluna?|Villaluna|Villaluna|gente cuanta vivir
+¿Cuántos años tienen los cipreses?|los cipreses|cyprysy|años viejo arbol
+¿Por qué se llama Lunares?|Lunares|Lunares|isla nombre llamar
+¿De quién es la tumba de las amapolas?|las amapolas|maki|tumba pirata quien
+¿Cómo se llama ese sitio?|ese sitio|to miejsce|cementerio nombre llamar siesta
+¿Conociste a Fermín?|Fermín|Fermín|harina pan conocer
 ¿Quién vive en el faro?|el faro|latarnia morska|vive
 La ola lleva gafas de pan.
 ¿Quién decía eso?|ella|ona|quien decia eso
@@ -68,9 +141,19 @@ Hasta luego.|adiós|do widzenia|luego chao pronto mañana voy
 ¿Qué recuerdas de aquella noche?|aquella noche|tamta noc|recuerdas
 Queremos hablar contigo.|una conversación|rozmowa|hablar conversar
 Necesito una herramienta.|una herramienta|narzędzie|herramientas necesito
+¿Quién tiene un hacha?|el hacha|siekiera|hacha cortar árbol leña
+¿Dónde hay un pico?|el pico|kilof|pico romper piedra cueva
+¿Me prestas la pala?|la pala|łopata|pala prestar dejar
+¿Quién tiene una regadera?|la regadera|konewka|regadera regar agua azada
 ¡Gracias!|gracias|dziękuję|si
 Quizás más tarde.|más tarde|później|luego despues quizas
 ¿Jugamos a las letras?|las letras|litery|jugamos jugar juego partida
+¿Necesitas algo para el horno?|el horno|piec|necesitas harina trigo huevos miel vender
+¿Necesitas material para el taller?|el material|materiał|necesitas madera hierro cobre vender taller
+Quiero pagar.|pagar|płacić|quiero cuenta cuanto es dinero
+Aquí tienes.|el dinero|pieniądze|toma aqui tienes monedas pago
+Dejo la última cosa.|la última cosa|ostatnia rzecz|dejo quito ultima
+Hoy no compro nada.|no comprar nada|nic nie kupić|hoy nada compro
 Quiero comprar y vender.|el mercado|targ|comprar vender compro vendo precio
 ¿Puedo ver los muebles?|los muebles|meble|mueble silla mesa cama catalogo
 ¿Dónde puedo construir?|el terreno|teren, działka|donde construir sitio
@@ -138,6 +221,18 @@ No lo sé.|no sé|nie wiem|se idea
 ¿De quién es ese pincel?|el pincel|pędzel|pintura
 ¿Para quién son las siete velas iguales?|las velas|świece|vela siete
 ¿Quién es el hermano de la foto doblada?|el hermano|brat|foto doblada
+¿Qué cocinas?|cocinar|gotować|cocinas cocina olla cena comida haces
+¿Qué cenas?|cenar|jeść kolację|cenas cena comes plato comida
+¿Qué hay hoy para cenar?|la cena|kolacja|hoy cenar cena hay comida
+¡Qué bien huele!|oler|pachnieć|huele bien olla comida
+Está muy rico.|rico|smaczny|rica bueno buena gusta
+Le falta sal.|la sal|sól|falta sal soso
+¿Te ayudo con la ropa?|la colada|pranie|ayudo ayudar ayuda ropa colada tender recoger doblar sábana cuerda
+¿Te ayudo a fregar?|fregar|zmywać naczynia|ayudo ayudar ayuda fregar lavar platos secar
+¿Puedo plantar un árbol?|plantar un árbol|sadzić drzewo|puedo plantar plantamos sembrar árbol arbolito hoyo fruta
+¿Te ayudo a llevar algo?|llevar algo|zanieść coś|ayudo ayudar ayuda llevar paquete cesta recado
+Claro, yo lo llevo.|yo lo llevo|ja to zaniosę|claro llevo si vale
+Hoy no puedo.|no puedo|nie mogę|no puedo hoy tarde
 ¿Te ayudo con la cena?|la cena|kolacja|ayudo ayudar ayuda cenar
 ¿Qué tiene ese sitio?|ese sitio|to miejsce|sitio lugar silla plato tiene nerviosa
 Una silla es una silla.|la silla|krzesło|igual

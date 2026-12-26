@@ -4,7 +4,7 @@ import {THREE,V,mix,gl,kl,rng,fbm,w,macierz,daj,dotyk,scena,cele,przeszkody,srod
 import {ziemia} from './swiat.js';
 const {sin,cos,PI,abs,max,min,sqrt,hypot,exp,log}=Math;
 /* [z wzdłuż rzeki, ile metrów od nurtu, promień, wysokość względem szerokości] */
-const GLAZY=[[-19,11.4,2.1,.86],[6,-11,1.45,.74],[29,9,1.15,.80],[61,-9.6,2.7,.92],[96,11,1.9,.70],[126,-10.5,1.5,.95],[161,10,2.35,.78],[206,8.6,1.3,.72],[241,-9,1.75,.88]];
+const GLAZY=[[-19,11.4,2.1,.86],[6,-11,1.45,.74],[29,9,1.15,.80],[65.4,-9.4,2.7,.92],[96,11,1.9,.70],[126,-10.5,1.5,.95],[161,10,2.35,.78],[206,8.6,1.3,.72],[241,-9,1.75,.88]];
 /* ziarno granitu: skaleń, kwarc i czarna mika */
 function ziarno(){const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d'),r=rng(41);g.fillStyle='#d9d2cb';g.fillRect(0,0,256,256);
   for(let i=0;i<2600;i++){const q=r(),k=q<.34?'#f4eee6':q<.62?'#d8b7a6':q<.80?'#a8a4a2':'#3f3a3a',s=q<.80?2+r()*4.5:1.2+r()*2.6;g.fillStyle=k;g.beginPath();g.ellipse(r()*256,r()*256,s,s*(.5+r()*.5),r()*3,0,7);g.fill()}

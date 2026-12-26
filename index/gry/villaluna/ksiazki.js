@@ -5,6 +5,8 @@ import * as X from './silnik.js';
 import {SCHOWKI} from './obejscia.js';
 
 const {THREE,V}=X;
+/* Od OP 25.12: na mapie nie ma już tych książek, zostają tylko książki z historią (ksiega.js). Kto znalazł którąś wcześniej, ma ją nadal na półce u cioci. */
+const NA_MAPIE=false;
 /* s – strony: [zdanie z *słowem*, słowo, po polsku, objaśnienie po hiszpańsku, zdanie po polsku] */
 export const KSIAZKI={
  paco:{t:['El pan que no tenía prisa','Chleb, któremu się nie spieszyło'],k:0x9a5a2e,d:['Para Paco. Tu madre.','Dla Paca. Mama.'],co:['el saco','worek','Mete la pata en la harina'],s:[
@@ -95,7 +97,7 @@ export function tom(k,m=1){const g=new THREE.Group(),o=new THREE.MeshStandardMat
 export function stworzKsiazki({P,el,gzik,esT,arkusz,sluchaj,przestan,mikrofon,napiszS,Mowa,Lektor,poznaj,DZ,zapisz,$,karta,wCioci,Yc,Ry,mow,lubGo,inne=()=>[],fraza=()=>null}){
   P.ksiazki??={};const g={},polka=new THREE.Group();
   /* stoją schowane, dopóki ta osoba ich nie znajdzie; znalezione trafiają na półkę przy łóżku u cioci */
-  function ustaw(){for(const id in KSIAZKI){const s=SCHOWKI[id];if(!s)continue;if(!g[id]){g[id]=tom(KSIAZKI[id].k,s.m||1);s.mac.decompose(g[id].position,g[id].quaternion,new THREE.Vector3());X.scena.add(g[id])}g[id].visible=!(id in P.ksiazki)}
+  function ustaw(){for(const id in KSIAZKI){const s=NA_MAPIE&&SCHOWKI[id];if(!s)continue;if(!g[id]){g[id]=tom(KSIAZKI[id].k,s.m||1);s.mac.decompose(g[id].position,g[id].quaternion,new THREE.Vector3());X.scena.add(g[id])}g[id].visible=!(id in P.ksiazki)}
     if(!polka.parent){const [x,z]=wCioci(4.27,2.45);polka.position.set(x,Yc+.22+1.565,z);polka.rotation.y=Ry-Math.PI/2;X.scena.add(polka)}
     polka.clear();Object.keys(P.ksiazki).forEach((id,i)=>{if(!KSIAZKI[id])return;const t=tom(KSIAZKI[id].k);t.rotation.set(0,Math.PI/2,Math.PI/2);t.rotation.order='YXZ';t.position.set(-.42+i*.062,.12,.02);t.scale.y=.9+(i*7%5)*.06;polka.add(t)})}
   const gdzie=id=>g[id]&&g[id].visible?g[id].position:null;

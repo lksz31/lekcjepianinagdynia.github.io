@@ -3,6 +3,7 @@
    Póki na pokładzie coś leży, barka nie wypływa. S.barco = {e: 0 stoi, 1 Marina idzie na pokład, 2 w rejsie; t – od kiedy (dz·24+h); dz – dzień
    ostatniego rejsu; zal – towar już wzięty; nr – który to rejs}. Gdzie jest barka, liczy każde urządzenie z tego samego zegara. */
 import * as X from './silnik.js';
+import {GODZ} from './czas.js';
 import * as W from './swiat.js';
 import {lina} from './most.js';
 import {worekG} from './izby.js';
@@ -10,8 +11,8 @@ import {rodzaj} from './ladunek.js';
 const {THREE,V,w,macierz,daj,grupa,klocek,decha,walec,toczony,scena,cele,rng,mix,gl,kl,MORZE}=X,{sin,cos,atan2,hypot,abs,max,min,PI}=Math;
 const kul=(q,a=1,b=1,c=1,n=12)=>new THREE.SphereGeometry(q,n,max(6,n*.7|0)).scale(a,b,c),pier=(R,g,n=20)=>new THREE.TorusGeometry(R,g,6,n).rotateX(PI/2);
 /* ---------- towary ---------- */
-const sk=(a,h,b,k=0xc9a878)=>{const n=max(2,Math.round(h/.13)),e=h/n;for(let i=0;i<n;i++){for(const q of [-1,1]){daj('drewno',decha(a,e-.012,.022),0,e*(i+.5),q*(b/2-.011),0,0,0,k);daj('drewno',decha(b-.04,e-.012,.022).rotateY(PI/2),q*(a/2-.011),e*(i+.5),0,0,0,0,k)}}for(const q of [-1,1])for(const p of [-1,1])daj('drewno',klocek(.035,h,.035),q*(a/2-.035),h/2,p*(b/2-.035),0,0,0,0x94714c);daj('drewno',klocek(a-.03,.025,b-.03),0,.02,0,0,0,0,0xa88a5e);for(const q of [-1,1])daj('lina',new THREE.TorusGeometry(.05,.011,6,14,PI),q*(a/2+.004),h*.62,0,PI/2,0,0,0xb99a68)};
-const worek=(k,wz,s=.90)=>{daj('kolor',worekG(),0,0,0,0,0,0,k,s);daj('kolor',pier(.205*s,.012).scale(1.05,1,.9),0,.47*s,0,0,0,0,wz)};
+export const sk=(a,h,b,k=0xc9a878)=>{const n=max(2,Math.round(h/.13)),e=h/n;for(let i=0;i<n;i++){for(const q of [-1,1]){daj('drewno',decha(a,e-.012,.022),0,e*(i+.5),q*(b/2-.011),0,0,0,k);daj('drewno',decha(b-.04,e-.012,.022).rotateY(PI/2),q*(a/2-.011),e*(i+.5),0,0,0,0,k)}}for(const q of [-1,1])for(const p of [-1,1])daj('drewno',klocek(.035,h,.035),q*(a/2-.035),h/2,p*(b/2-.035),0,0,0,0x94714c);daj('drewno',klocek(a-.03,.025,b-.03),0,.02,0,0,0,0,0xa88a5e);for(const q of [-1,1])daj('lina',new THREE.TorusGeometry(.05,.011,6,14,PI),q*(a/2+.004),h*.62,0,PI/2,0,0,0xb99a68)};
+export const worek=(k,wz,s=.90)=>{daj('kolor',worekG(),0,0,0,0,0,0,k,s);daj('kolor',pier(.205*s,.012).scale(1.05,1,.9),0,.47*s,0,0,0,0,wz)};
 rodzaj('sal',{es:'la sal',pl:'sól',w:.46,h:.50,d:.42,dla:'paco',monety:16,bud(){worek(0xf0ece2,0x4f7fa8);daj('kolor',kul(.155,1.05,.34,.9),0,.445,0,0,0,0,0xffffff)},
  pyt:['¿Para quién es la sal?','Dla kogo jest ta sól?'],komu:['La sal es para Paco. Sin sal no hay pan.','Sól jest dla Paca. Bez soli nie ma chleba.'],moje:['¡Para mí! El pan sin sal es muy triste.','Dla mnie! Chleb bez soli jest bardzo smutny.'],dzieki:['¡Por fin, la sal! Mañana el pan va a saber a pan.','Nareszcie sól! Jutro chleb będzie smakował jak chleb.']});
 rodzaj('clavos',{es:'los clavos',pl:'gwoździe',w:.42,h:.24,d:.34,dla:'pedro',monety:18,bud(){sk(.42,.22,.34);const r=rng(41);for(let i=0;i<70;i++){const x=(r()-.5)*.32,z=(r()-.5)*.24,a=r()*6;daj('zelazo',walec(.005,.005,.10,5).rotateZ(PI/2),x,.185+r()*.03,z,a,0,(r()-.5)*.5,0x8c949c);daj('zelazo',walec(.012,.012,.004,7).rotateZ(PI/2),x+cos(a)*.05,.19+r()*.03,z-sin(a)*.05,a,0,0,0xa4acb4)}},
@@ -37,7 +38,7 @@ export const NA_BRZEGU={x:BRZEG.x,z:BRZEG.z,k:-PI/2};
 const krzywa=l=>{const c=new THREE.CatmullRomCurve3(l.map(([x,z])=>V(x,0,z)),false,'centripetal');c.arcLengthDivisions=400;return c};
 const TAM=krzywa([[70.15,-83.9],[69.9,-92],[71.6,-106],[82,-138],[108,-200],[140,-290],[176,-420]]),ZPOW=krzywa([[112,-420],[94,-290],[78,-200],[63,-140],[55,-106],[53.4,-92],[53.7,-81.5],[56.05,-75.85],[61.7,-73.5],[67.35,-75.85],[69.65,-81.0],[70.15,-83.9]]);
 /* sekundy rejsu: wejście, odpływanie, za horyzontem, powrót, zejście */
-const T1=5,T2=66,T3=44,T4=84,T5=5,RAZEM=T1+T2+T3+T4+T5,GODZ=50,RUSZA=[7.5,9.2];
+const T1=5,T2=66,T3=44,T4=84,T5=5,RAZEM=T1+T2+T3+T4+T5,RUSZA=[7.5,9.2];
 const _p=V(),_q=V();
 /* położenie barki w sekundzie s; ruch: rusza powoli, a przy pomoście zwalnia */
 export function tor(s){
@@ -93,7 +94,7 @@ export function stworzStatki({ja,S,npc,gosc,rozglos,ladunek,zycie,rusz,questCel,
   let sek=null,wsiad=null,byla=false,cz=0,ost=null;
   /* ile sekund trwa rejs: ze wspólnego zegara, wygładzone, bo zegar gościa dostaje poprawki */
   function rejs(dt){const b=st();if(b?.e!==2){sek=null;return null}let p=(teraz()-b.t)*GODZ;if(p<-600)p+=24*GODZ;/* gość po północy: godzina już nowa, dzień jeszcze stary */if(sek===null||abs(p-sek)>4)sek=p;else sek+=dt+(p-sek-dt)*(1-Math.exp(-dt*1.2));return sek}
-  const naPokladzie=()=>ladunek.wpis().some(([,q])=>q.m==='b');
+  const naPokladzie=()=>ladunek.wpis().some(([,q])=>q.m==='b'&&typeof q.s==='number');
   function zaladuj(b){const n=b.nr||0;REJS(n).forEach((t,i)=>ladunek.dodaj(t,{m:'b',s:i}));b.nr=n+1}
   /* miejsca na pokładzie: dwa rzędy w ramie, za masztem */
   const MIEJSCA=[[.44,-1.08],[-.44,-1.02],[.44,-.32],[-.42,-.26],[.42,.46],[-.44,.50]];

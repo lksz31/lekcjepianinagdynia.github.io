@@ -2,12 +2,13 @@
    Co która robi, wynika ze wspólnego zegara, więc dwie osoby widzą to samo; tylko ucieczka spod nóg liczy się na miejscu.
    Wieczorem wchodzą po rampie do kurnika i siadają na grzędzie, rano pieje kogut, a przed południem w gnieździe leżą jajka. */
 import {gallinero,L,D,DRZWI,SCIEZKA,GRZEDA,OPISY} from './gallinero.js';
+import {GODZ} from './czas.js';
 import * as X from './silnik.js';
 import * as W from './swiat.js';
 import {W_,kij,obrecz,MIEJSCE} from './obejscia.js';
 import {gdakaj,pieje,wczytajKury} from './glosy-kur.js';import {worekG,bezKwiatow} from './izby.js';
 import {plat} from './gleba.js';
-import {postaw} from './slowa.js';
+import {postaw} from './slowa.js';import {trasa} from './chodzenie.js';
 const {THREE,V,rng,w,tu,macierz,daj,grupa,klocek,decha,walec,toczony,scena,cele,mat,mix,gl,kl}=X,{sin,cos,PI,abs,min,max,hypot,atan2,floor}=Math;
 const kul=(q,a=1,b=1,c=1,n=12)=>new THREE.SphereGeometry(q,n,max(6,n*.7|0)).scale(a,b,c),r=rng(5077),odc=(k,s=.16)=>new THREE.Color(k).multiplyScalar(1-s/2+r()*s),sw=(x,y,z)=>V(x,y,z).applyMatrix4(tu());
 const h3=(a,b,c=0)=>{const s=sin(a*127.1+b*311.7+c*74.7)*43758.5453;return s-floor(s)};
@@ -105,7 +106,7 @@ const ctx=()=>{const c=window.Glosnia?.ctx();return c&&c.state==='running'?c:nul
 const gdacz=(g,pan,jak)=>{const c=ctx();if(c&&g>.01)gdakaj(c,c.destination,c.currentTime+.02,g*(jak==='cicho'?.62:.8),pan,jak)},piej=(g,pan)=>{const c=ctx();if(c&&g>.006)pieje(c,c.destination,c.currentTime+.03,g*.85,pan)};
 /* ---------- życie ---------- */
 const NA=(q,cel,dt,v=8)=>q+(cel-q)*(1-Math.exp(-dt*v)),kat=a=>atan2(sin(a),cos(a));
-export function stworzKury({przestan,ja,P,S,DZ,poznaj,doSiebie,kartka,zapisz,zrob,powiedz,dar,npc,rzuca,ludzie,mow,lubGo,jask=()=>false}){
+export function stworzKury({pogladz,przestan,ja,P,S,DZ,poznaj,doSiebie,kartka,zapisz,zrob,powiedz,dar,npc,rzuca,ludzie,mow,lubGo,jask=()=>false}){
   let PT=null,IM=null,tz=-1,pial=-1,gda=0,pyl=null;const _B=new THREE.Matrix4(),_T=new THREE.Matrix4(),_M=new THREE.Matrix4(),_N=new THREE.Matrix4(),_e=new THREE.Euler(0,0,0,'YXZ'),_q=new THREE.Quaternion(),_1=V(1,1,1),_p=V(),_s=V(),_k=new THREE.Color();
   const st=()=>S().kur??={},GR=8;
   /* pora snu: każda kura ma swoją minutę */
@@ -122,12 +123,27 @@ export function stworzKury({przestan,ja,P,S,DZ,poznaj,doSiebie,kartka,zapisz,zro
     else{const o=npc[Z.id];if(o?.zaj?.m==='kur_'+Z.id&&o.zajS>.5&&h3(q.nr,2)<.85){const m=floor(tz/3+q.f),k=h3(q.nr,m,5)*6.283,d=.15+.7*Math.sqrt(h3(q.nr,m,6));x=.95+sin(k)*d;z=Z.B-1.15+cos(k)*d;akt='je'}}
     return[...trzymaj(Z,x,z),akt]}
   function idz(q,x,z,v,dt){const dx=x-q.x,dz=z-q.z,d=hypot(dx,dz);if(d<.045)return 0;const k=atan2(dx,dz),r=kat(k-q.k);q.k+=kl(r,-dt*7,dt*7);const w=min(d,v*dt*max(.12,cos(r)));q.x+=dx/d*w;q.z+=dz/d*w;return w/max(dt,1e-3)}
-  function zyj(q,dt,h,lu){const Z=q.Z,sp=spac(q,h);let v=0,akt='patrzy',y=null;
+  /* poza swoim dniem: na rękach (en-brazos.js), postawiona w czyimś domu albo w drodze do swojej zagrody */
+  const luzem=q=>q.nie||q.dm||q.st==='wraca'||q.st==='fru',spieszy=q=>[q.x-ja.x,q.z-ja.z];
+  function poza_domem(q,dt,h,lu){const Z=q.Z;if(q.nie){const m=q.nie;q.x=m.x;q.z=m.z;q.y=m.y-(q.pis?.055:.175)*q.s;q.k=m.k;q.v=0;q.st='reka';q.akt=q.gp>tz?'mruga':'reka';if(q.pis)q.gl=NA(q.gl,.1*sin(tz*3+q.f),dt,6);return}
+    let bl=99,ucz=null;for(const l of lu){const d=hypot(l.x-q.x,l.z-q.z);if(d<bl){bl=d;ucz=l}}
+    if(q.dm){q.v=0;q.akt=floor(tz/5+q.f)%3?'patrzy':'dziobie';if(bl>8&&hypot(Z.x-ja.x,Z.z-ja.z)>14){q.dm=0;q.st=null}return}
+    if(bl>42){q.st=null;return}
+    if(q.st==='fru'){/* nad płotem kura przelatuje, trzepocząc; kurczę przeciska się dołem */const e=q.fr;e.t+=dt/(q.pis?1.5:1.05);const f=min(1,e.t);q.x=mix(e.x0,e.x1,f);q.z=mix(e.z0,e.z1,f);q.y=mix(e.y0,e.y1,f)+(q.pis?0:4*1.62*f*(1-f));q.k+=kat(atan2(e.x1-e.x0,e.z1-e.z0)-q.k)*min(1,dt*9);q.v=q.pis?.8:0;q.faza+=dt*18;q.akt='ucieka';q.lot=!q.pis&&f>.04&&f<.96;if(f>=1){q.lot=0;q.st='dzien';q.fr=null;q.uc=0}return}
+    if(q.gp>tz){q.v=0;q.akt='siedzi';return}
+    if(!q.wr){const [a,b]=wZ(Z,q.x,q.z);if(Z.wolne?hypot(a,b)<Z.R:abs(a)<Z.A-.05&&abs(b)<Z.B-.05){q.st='dzien';return}
+      const l=(Z.wolne?[[1.2,1.6,1.2,1.6],[-1.2,1.6,-1.2,1.6]]:[[Z.A+.62,.5,Z.A-.75,.5],[.6,Z.B+.62,.6,Z.B-.75],[-Z.A-.62,Z.B-.8,-Z.A+.75,Z.B-.8],[Z.A-.8,-Z.B-.62,Z.A-.8,-Z.B+.75]]).map(e=>[...poza(Z,e[0],e[1]),...poza(Z,e[2],e[3])]).sort((e,f)=>hypot(e[0]-q.x,e[1]-q.z)-hypot(f[0]-q.x,f[1]-q.z));q.wr={k:null,cz:tz+3};
+      for(const e of l){const t=trasa(q.x,q.z,e[0],e[1]),o=t?.at(-1);if(t&&(!o||hypot(o.x-e[0],o.z-e[1])<.9)){q.wr.k=[...t.map(p=>[p.x,p.z]),[e[0],e[1]]];q.wr.do=e;break}}}
+    const w_=q.wr;if(!w_.k){/* nie ma jak przejść: dziobie tu, gdzie jest, i co jakiś czas próbuje znowu */q.v=NA(q.v||0,0,dt,10);q.akt=floor(tz/4+q.f)%2?'dziobie':'patrzy';if(tz>w_.cz)q.wr=null;return}
+    const p=w_.k[0];if(!p){if(Z.wolne){q.st='dzien';q.wr=null}else{const e=w_.do;q.st='fru';q.wr=null;q.fr={t:0,x0:q.x,z0:q.z,y0:q.y,x1:e[2],z1:e[3],y1:wys(Z,e[2],e[3])}}return}
+    if(hypot(p[0]-q.x,p[1]-q.z)<.14){w_.k.shift();return}const v=idz(q,p[0],p[1],bl<1.4?1.9:q.pis?.75:.95,dt);q.v=NA(q.v||0,v,dt,12);q.faza+=v*dt*(v>1?17:22)/q.s;const g=wys(Z,q.x,q.z);q.y=abs(q.y-g)>.5?g:NA(q.y,g,dt,18);q.akt=bl<1.4?'ucieka':'idzie'}
+  function zyj(q,dt,h,lu){if(luzem(q))return poza_domem(q,dt,h,lu);const Z=q.Z,sp=spac(q,h);let v=0,akt='patrzy',y=null;
     if(q.st===null){q.st=sp?'spi':'dzien';if(q.st==='dzien'){const [a,b]=zamiar(q);[q.x,q.z]=poza(Z,a,b);q.k=h3(q.nr,1)*6.283}}
     if(q.pis){const m=q.ma;if(m.st==='spi'){q.st='spi';return}if(q.st==='spi'){q.st='dzien';q.x=m.x;q.z=m.z}const n=floor(tz/1.7+q.f),k=h3(q.nr,n,5)*6.283,d=.20+.30*h3(q.nr,n,6),[a,b]=trzymaj(Z,...wZ(Z,m.x+sin(k)*d,m.z+cos(k)*d)),[x,z]=poza(Z,a,b),o=hypot(x-q.x,z-q.z);for(const l of lu)if(hypot(l.x-q.x,l.z-q.z)<.8)q.uc=.6;q.uc-=dt;v=idz(q,x,z,o>.7||q.uc>0?1.3:.45,dt);q.faza+=v*dt*30;q.y=wys(Z,q.x,q.z)+abs(sin(q.faza))*.008;q.gl=NA(q.gl,!v&&h3(q.nr,n,8)<.6?.5*max(0,sin(tz*9+q.f)):0,dt,14);if(m.st!=='dzien'&&m.y>Z.y+.3)q.y=max(q.y,m.y-.02);return}
     if(q.st==='spi'){if(sp){const p=Z.grz[q.i];q.x=p.x;q.y=p.y-.052;q.z=p.z;q.k=Z.ry+(q.i%3-1)*.12;q.akt='spi';q.v=0;return}q.st='wstaje';q.et=2;q.x=Z.ramp[2].x;q.z=Z.ramp[2].z;q.y=Z.ramp[2].y}
     if(q.st==='dzien'&&sp){q.st='idzie';q.et=0}if(q.st==='idzie'&&!sp){q.st='wstaje';q.et=max(0,q.et-1)}
     if(q.st==='idzie'||q.st==='wstaje'){const p=Z.ramp[q.et],a=Z.ramp[0],b=Z.ramp[1];v=idz(q,p.x,p.z,q.st==='idzie'?.62:.8,dt);const u=kl(((q.x-a.x)*(b.x-a.x)+(q.z-a.z)*(b.z-a.z))/((b.x-a.x)**2+(b.z-a.z)**2)),g=wys(Z,q.x,q.z),na=q.et>0||q.st==='wstaje'&&hypot(p.x-q.x,p.z-q.z)>.12;y=na?max(g,mix(a.y,b.y,u)):g;akt='idzie';if(hypot(p.x-q.x,p.z-q.z)<.10){if(q.st==='idzie'){if(++q.et>2)q.st='spi'}else if(--q.et<0)q.st='dzien'}}
+    else if(q.gp>tz){/* głaskana przysiada */akt='siedzi';q.uc=0}
     else{let [a,b,c]=zamiar(q);akt=c;let bl=null,bd=9;for(const l of lu){const d=hypot(l.x-q.x,l.z-q.z);if(d<bd&&abs(l.y-q.y)<1.6){bd=d;bl=l}}if(bl&&bd<(Z.wolne?1.35:1.05)&&c!=='je'||bl&&bd<.55){if(q.uc<=0&&bd<.8&&ja===bl_(bl))gdacz(.8,0,'strach');q.uc=.75;q.ux=q.x-bl.x;q.uz=q.z-bl.z}q.uc-=dt;
       let [x,z]=poza(Z,a,b);if(q.uc>0){const L=hypot(q.ux,q.uz)||1,s=sin(q.nr*2.4)*.8,p=wZ(Z,q.x+(q.ux+q.uz*s)/L*1.1,q.z+(q.uz-q.ux*s)/L*1.1);[x,z]=poza(Z,...trzymaj(Z,...p));akt='ucieka'}
       v=idz(q,x,z,q.uc>0?2.3:c==='je'?(hypot(x-q.x,z-q.z)>.9?1.7:.5):.34+q.o*.16,dt);for(const o of PT)if(o!==q&&o.Z===Z&&!o.pis&&o.st==='dzien'){const e=hypot(q.x-o.x,q.z-o.z);if(e<.24&&e>.001){q.x+=(q.x-o.x)/e*dt*.35;q.z+=(q.z-o.z)/e*dt*.35}}
@@ -137,11 +153,12 @@ export function stworzKury({przestan,ja,P,S,DZ,poznaj,doSiebie,kartka,zapisz,zro
   /* poza ciała: gl – szyja w dół, ob – obrót głowy, po – pochylenie tułowia, ni – obniżenie, sk – skrzydła */
   function ustaw(q,dt,t){let gl_=0,ob=0,po=0,ni=0,sk=0,n1=0,n2=0,wy=0;const a=q.akt,f=q.f;
     if(q.kog&&pial>0){const u=1-pial/1.9,s=sin(PI*kl(u*1.05));gl_=-.45*s;po=-.42*s;wy=.03*s;sk=.25*s*(u<.35?abs(sin(t*22)):.15)}
-    else if(a==='idzie'||a==='ucieka'){const s=sin(q.faza);n1=s*.62;n2=-s*.62;wy=0;gl_=.06+.16*sin(q.faza*2);po=a==='ucieka'?.12:.03;sk=a==='ucieka'?.55+.5*sin(t*30+f):0;q.gz=.020*sin(q.faza*2+.6)}
+    else if(a==='idzie'||a==='ucieka'){const s=sin(q.faza);n1=s*.62;n2=-s*.62;wy=0;gl_=.06+.16*sin(q.faza*2);po=a==='ucieka'?.12:.03;sk=a==='ucieka'?(q.lot?.95+.75*sin(t*38+f):.55+.5*sin(t*30+f)):0;if(q.lot){n1=n2=-.5}q.gz=.020*sin(q.faza*2+.6)}
     else if(a==='dziobie'||a==='je'||a==='pije'){const w=a==='pije'?.55:a==='je'?2.1:1.25,u=(t*w+f)%1,cz=a==='pije'?(u<.45?sin(u/.45*PI):u<.8?-.35*sin((u-.45)/.35*PI):0):(floor(t*w+f)%4===3?0:u<.62?.62+.38*sin(u/.62*PI*3-PI/2):0);gl_=2.05*max(0,cz)+.6*min(0,cz)*1.4;po=.46*max(0,cz)}
     else if(a==='grzebie'){const u=(t*.42+f)%1;if(u<.45){const s=sin(t*17);n1=u<.24?-.55-.5*s:0;n2=u<.24?0:-.55-.5*s;po=.26;gl_=.55}else{const s=.5+.5*sin(t*9+f);gl_=1.5+.5*s;po=.42}}
     else if(a==='czysci'){gl_=.75+.10*sin(t*13);ob=2.3*(h3(q.nr,floor(t/3))<.5?-1:1);sk=.16}
     else if(a==='siedzi'){ni=.088;gl_=.10;sk=.10+.25*max(0,sin(t*1.7+f)-.8);ob=(h3(q.nr,floor(t*.8))-.5)*1.4}
+    else if(a==='reka'||a==='mruga'){/* na rękach: nogi schowane, głowa zostaje spokojna i rozgląda się skokami */ni=.088;gl_=a==='mruga'?.30:.06;ob=a==='mruga'?.1:(h3(q.nr,floor(t*.9+f))-.5)*1.9;sk=.04+(q.nie?.t<.9?.55+.5*sin(t*30):0)}
     else if(a==='spi'){ni=.080;gl_=.42;ob=.5*(q.nr%2?1:-1);po=-.04}else ob=(h3(q.nr,floor(t*1.25+f))-.5)*2.1;
     if(a!=='idzie'&&a!=='ucieka')q.gz=0;const V8=a==='je'?26:15;q.gl=NA(q.gl,gl_,dt,V8);q.ob=NA(q.ob,ob,dt,13);q.po=NA(q.po,po,dt,V8);q.ni=NA(q.ni,ni,dt,6);q.sk=NA(q.sk,sk,dt,20);q.n1=n1;q.n2=n2;q.wy=wy}
   const m4=(M,x,y,z,rx,ry,rz)=>M.compose(_p.set(x,y,z),_q.setFromEuler(_e.set(rx,ry,rz,'YXZ')),_1),wloz=(c,i,M,k)=>{for(const u of IM[c]){u.setMatrixAt(i,M);if(k)u.setColorAt(i,k)}};
@@ -158,15 +175,22 @@ export function stworzKury({przestan,ja,P,S,DZ,poznaj,doSiebie,kartka,zapisz,zro
   const PJ={dz:-1,g:null,p:null};function wTrawie(h){const Z=ZAGRODY.pedro,dz=S().dz;if(PJ.dz!==dz){PJ.dz=dz;if(!PJ.g){PJ.g=grupa(()=>{for(let i=0;i<40;i++){const a=i*2.4,q=.075+.03*h3(i,2);daj('kolor',walec(.0024,.003,.11,4),sin(a)*q,.012+.02*h3(i,3),cos(a)*q,a+PI/2+(h3(i,4)-.5)*.6,PI/2-.12,0,i%3?0xd8b860:0x9a9a4a)}w(macierz(0,.012,0,1),W_.huevo)});scena.add(PJ.g)}
       for(let n=0;n<40;n++){const k=h3(dz,n,11)*6.283,d=2.4+2.6*h3(dz,n,12),[x,z]=poza(Z,sin(k)*d,cos(k)*d);if(X.przeszkody.some(o=>o.r&&!o.zywy&&hypot(o.x-x,o.z-z)<o.r+.35)||W.sciany.some(s=>{const u=s.x2-s.x1,v=s.z2-s.z1,t=kl(((x-s.x1)*u+(z-s.z1)*v)/(u*u+v*v||1));return hypot(x-s.x1-u*t,z-s.z1-v*t)<s.r+.3}))continue;PJ.p=V(x,W.ziemia(x,z)+.01,z);PJ.g.position.copy(PJ.p);break}}PJ.g.visible=!!PJ.p&&h>=8&&!wziete('pedro',0);return PJ.g.visible}
   function regula(kto,d){const s=st();if('f'in d&&ZAGRODY[d.f]){(s.f??={})[d.f]=d.v?1:0;return true}if('l'in d&&ZAGRODY[d.l]){(s.l??={})[d.l]=d.v?1:0;return true}
-    if(d.g&&ZAGRODY[d.g]){(s.g??={})[d.g]=[(S().dz*24+S().h)*50,+d.x||0,+d.z||0];return true}
+    if(d.g&&ZAGRODY[d.g]){(s.g??={})[d.g]=[(S().dz*24+S().h)*GODZ,+d.x||0,+d.z||0];return true}
     if(d.j&&ZAGRODY[d.j]){const i=d.i|0;if(!s.j||s.j.d!==S().dz)s.j={d:S().dz,m:{}};if(s.j.m[d.j]>>i&1)return false;s.j.m[d.j]=(s.j.m[d.j]||0)|1<<i;dar(kto,{huevo:1});return true}return false}
   /* garść ziarna leci łukiem */
   function rozsyp(Z,a,b){if(!pyl){const g=grupa(()=>daj('kolor',kul(.009,1,.8,1.2,5),0,0,0,0,0,0,0xecbc48)).children[0];pyl={m:new THREE.InstancedMesh(g.geometry,g.material,GR*7),t:-1,l:[]};pyl.m.frustumCulled=false;scena.add(pyl.m)}const p=Z.ziarno,[x,z]=poza(Z,a,b),y=wys(Z,x,z);pyl.t=0;pyl.l=Array.from({length:GR*7},(_,i)=>{const k=h3(i,1)*6.283,d=.70*Math.sqrt(h3(i,2));return[p.x,p.y+.35,p.z,x+sin(k)*d,y+.008,z+cos(k)*d,h3(i,3)*.18,.45+h3(i,4)*.35]})}
+  /* głaskanie i noszenie: en-brazos.js */
+  const nosz={jest(i){if(!PT)start();return!!PT[i]},poz:i=>PT[i],styl:i=>PT[i].pis?'p':'k',bl:()=>1.4,grz:i=>PT[i].pis?.09:.27*PT[i].s-(PT[i].akt==='siedzi'?.08:0),imie:i=>PT[i].pis?['el pollito','pisklę, kurczątko']:PT[i].kog?['el gallo','kogut']:['la gallina','kura',1],
+    nies(i,m){const q=PT[i];if(!q.nie&&!q.pis)gdacz(.8,0,'strach');q.nie=m;q.dm=0;q.wr=q.fr=null},
+    pusc(i,p){const q=PT[i];q.nie=null;q.x=p.x;q.y=p.y;q.z=p.z;q.k=p.k;q.v=0;q.wr=q.fr=null;q.dm=p.dm?1:0;q.st='wraca'},
+    czekaj(i){PT[i].gp=max(PT[i].gp||0,tz+2.5)},glask(i){PT[i].gp=tz+4.5},zdanie:i=>PT[i].pis?['No pesa nada. Solo pía.','Nic nie waży. Tylko piszczy.']:PT[i].kog?['El gallo finge que la idea ha sido suya.','Kogut udaje, że to był jego pomysł.']:['La gallina se queda quieta. Por dentro está indignada.','Kura siedzi cicho. W środku aż się gotuje.'],
+    poglaskane(i){const q=PT[i];if(q.pis)poznaj('la pelusa','puch, meszek',['Es todo pelusa.','To sam puch.'],true);else{poznaj('las plumas','pióra',q.kog?['El gallo se deja, pero mira hacia otro lado.','Kogut pozwala, ale patrzy w drugą stronę.']:['Debajo de las plumas está caliente.','Pod piórami jest ciepła.'],true);gdacz(.5,0,'cicho')}},
+    mowi:(i,id)=>PT[i].Z.id!==id?null:id==='rosa'?['¡Suéltala en el corral, cielo, que luego no pone!','Puść ją w zagrodzie, skarbie, bo potem nie znosi jajek!']:id==='maria'?['Esa pica. Cógela por debajo.','Ta dziobie. Trzymaj ją od spodu.']:['Esa gallina ha visto más mundo que yo.','Ta kura zwiedziła więcej świata niż ja.']};
   let zas=0;const lok=()=>Object.values(ZAGRODY).filter(Z=>hypot(Z.x-ja.x,Z.z-ja.z)<60);
   return{regula,ZAGRODY,
     stan:()=>PT?.map(q=>({z:q.Z.id,st:q.st,akt:q.akt,kog:!!q.kog,pis:!!q.pis,x:+q.x.toFixed(2),y:+q.y.toFixed(2),z_:+q.z.toFixed(2)})),jajka:()=>Object.fromEntries(['rosa','maria'].map(k=>[k,ZAGRODY[k].kury.map((_,i)=>jest(k,i,S().h)?1:0).join('')])),trawa:()=>PJ,
-    tyk(dt,t,noc,film){const h=S().h,T=(S().dz*24+h)*50;if(tz<0||abs(tz-T)>2.5){if(PT&&abs(tz-T)>60)for(const q of PT)q.st=null;tz=T}else tz+=dt+(T-tz)*min(1,dt*1.5);
-      const bl=film||jask()?[]:lok();if(!bl.length){if(PT&&IM.tul.some(u=>u.visible)){rysuj([]);for(const q of PT)q.st=null}}else{if(!PT)start();const lu=ludzie(),l=[];let naj=99;for(const Z of bl){const d=hypot(Z.x-ja.x,Z.z-ja.z);Z.wid=d<10||cos(atan2(Z.x-ja.x,Z.z-ja.z)-ja.k)>.30;if(Z.wid)naj=min(naj,d)}blisko(naj);for(const q of PT){if(hypot(q.Z.x-ja.x,q.Z.z-ja.z)>60){q.st=null;continue}zyj(q,dt,h,lu);if(q.pis&&q.st==='spi')continue;if(q.st==='spi'&&q.Z.wolne)continue;if(!q.Z.wid)continue;ustaw(q,dt,t);l.push(q)}rysuj(l,naj>24)}
+    tyk(dt,t,noc,film){const h=S().h,T=(S().dz*24+h)*GODZ;if(tz<0||abs(tz-T)>2.5){if(PT&&abs(tz-T)>60)for(const q of PT)q.st=null;tz=T}else tz+=dt+(T-tz)*min(1,dt*1.5);
+      const bl=film||jask()?[]:lok(),lz=film||jask()||!PT?[]:PT.filter(q=>luzem(q)&&hypot(q.x-ja.x,q.z-ja.z)<60);if(!bl.length&&!lz.length){if(PT&&IM.tul.some(u=>u.visible)){rysuj([]);for(const q of PT)q.st=null}}else{if(!PT)start();const lu=ludzie(),l=[];let naj=99;for(const Z of bl){const d=hypot(Z.x-ja.x,Z.z-ja.z);Z.wid=d<10||cos(atan2(Z.x-ja.x,Z.z-ja.z)-ja.k)>.30;if(Z.wid)naj=min(naj,d)}for(const q of lz)naj=min(naj,hypot(q.x-ja.x,q.z-ja.z));blisko(naj);for(const q of PT){if(hypot(q.Z.x-ja.x,q.Z.z-ja.z)>60&&!luzem(q)){q.st=null;continue}zyj(q,dt,h,lu);if(!q.st||q.pis&&q.st==='spi')continue;if(q.st==='spi'&&q.Z.wolne)continue;if(luzem(q)?q.nie?.chowa:!q.Z.wid)continue;ustaw(q,dt,t);l.push(q)}rysuj(l,naj>24)}
       // kogut: o świcie i co jakiś czas w dzień; słychać go też z placu
       const K=ZAGRODY.maria,dK=hypot(K.x-ja.x,K.z-ja.z);if(pial>0)pial-=dt;{const n=floor(tz/37);if(n!==zas){const pr=zas;zas=n;const sw=h>6.05&&h<7.2;if(pr&&(sw||h>7&&h<19.6&&h3(n,8)<.20)){pial=1.9;if(!film)piej(gl(95,4,dK)**1.6,strona(K))}}}
       if(dK<95||bl.length){const c=ctx();if(c)wczytajKury(c)}
@@ -175,7 +199,9 @@ export function stworzKury({przestan,ja,P,S,DZ,poznaj,doSiebie,kartka,zapisz,zro
       for(const id of ['rosa','maria']){const Z=ZAGRODY[id],F=Z.fur,d=hypot(F.p.x-ja.x,F.p.z-ja.z);if(d>70)continue;const w=st().f?.[id]?1:0;if(F.cel!==w){if(F.cel!==undefined&&d<14)DZ.drzwi(w,.45);F.cel=w;F.ost=0}F.kat=w>F.kat?min(1,F.kat+dt*2.2):max(0,F.kat-dt*1.7);F.g.rotation.y=F.ry+F.kat*1.55;F.zam.r=F.kat>.5?-9:.07;if(w&&F.moja){F.ost=(F.ost||0)+dt;if(F.ost>2.2&&d>1.25){F.moja=0;zrob('kury',{f:id,v:0})}}
         const o=st().l?.[id]?1:0;if(Z.lcel!==o){if(Z.lcel!==undefined&&d<14)DZ.stuk();Z.lcel=o}Z.lk=NA(Z.lk||0,o,dt,7);Z.wieko.rotation.z=Z.lz-Z.lk*2.0;Z.jajka.forEach((q,i)=>{q.g.visible=Z.lk>.05&&jest(id,i,h)});if(o&&Z.moje&&hypot(Z.gn.x-ja.x,Z.gn.z-ja.z)>2.6){Z.moje=0;zrob('kury',{l:id,v:0})}}
       if(hypot(ZAGRODY.pedro.x-ja.x,ZAGRODY.pedro.z-ja.z)<60)wTrawie(h)},
-    oferty(daje,patrzy,of,wn){if(wn)return;for(const id of ['rosa','maria']){const Z=ZAGRODY[id];if(hypot(Z.x-ja.x,Z.z-ja.z)>9)continue;const F=Z.fur,ot=F.cel;daje(patrzy(F.p.x,F.p.y,F.p.z,2.5,.48,[.6,.4,.45]),()=>of('la cancela','furtka',ot?'Ciérrala':'Ábrela',()=>{F.moja=ot?0:1;zrob('kury',{f:id,v:ot?0:1});poznaj('la cancela','furtka',ot?null:['La cancela tiene un muelle y se cierra sola.','Furtka ma sprężynę i sama się zamyka.'],true)}));
+    nosz,
+    oferty(daje,patrzy,of,wn){if(PT)for(const q of PT){if(!q.st||q.st==='spi'||q.st==='fru'||q.nie||wn&&!q.dm)continue;const d=hypot(q.x-ja.x,q.z-ja.z);if(d>4)continue;const s=patrzy(q.x,q.y+(q.pis?.05:.22),q.z,2.5,q.pis?.16:.28,q.pis?[.05,.06,.10]:[.14,.16,.19]);patrzy.p=[q.x,q.y+(q.pis?.45:.72),q.z];const [es,pl,f]=nosz.imie(q.nr);daje(s,()=>Object.assign(of(es,pl,f?'Acaríciala':'Acarícialo',()=>pogladz('k'+q.nr)),{brz:'k'+q.nr}))}
+      if(wn)return;for(const id of ['rosa','maria']){const Z=ZAGRODY[id];if(hypot(Z.x-ja.x,Z.z-ja.z)>9)continue;const F=Z.fur,ot=F.cel;daje(patrzy(F.p.x,F.p.y,F.p.z,2.5,.48,[.6,.4,.45]),()=>of('la cancela','furtka',ot?'Ciérrala':'Ábrela',()=>{F.moja=ot?0:1;zrob('kury',{f:id,v:ot?0:1});poznaj('la cancela','furtka',ot?null:['La cancela tiene un muelle y se cierra sola.','Furtka ma sprężynę i sama się zamyka.'],true)}));
         {const p=Z.ziarno;daje(patrzy(p.x,p.y,p.z,2.5,.42,[.3,.25,.32]),()=>of('el grano','ziarno','Echa un puñado',()=>{const a=.95+(Math.random()-.5)*.8,b=Z.B-1.2-Math.random()*.4;rozsyp(Z,a,b);DZ.trawa?.();zrob('kury',{g:id,x:a,z:b});poznaj('echar de comer','sypać, dawać jeść (zwierzętom)',['Echo un puñado de maíz y todas vienen corriendo.','Rzucam garść kukurydzy i wszystkie przybiegają.'],true)}))}
         {const o=Z.lcel,p=Z.gnk;daje(patrzy(p.x,p.y+(o?.30:0),p.z,2.3,.40,[.12,o?.12:.22,.34]),()=>of('el ponedero','gniazdo kur',o?'Baja la tapa':'Levanta la tapa',()=>{Z.moje=o?0:1;zrob('kury',{l:id,v:o?0:1});if(!o){const n=Z.kury.filter((_,i)=>jest(id,i,S().h)).length;poznaj('el ponedero','gniazdo, w którym kury znoszą jajka',n?null:['El nido está vacío. Las gallinas ponen por la mañana.','Gniazdo jest puste. Kury znoszą jajka rano.'],true);const q=npc.maria;if(id==='maria'&&n&&q&&!q.iz&&hypot(q.x-ja.x,q.z-ja.z)<9&&Z.mow!==S().dz){Z.mow=S().dz;setTimeout(()=>rzuca('maria','¿Buscas algo? Los huevos los cuento cada mañana.','Szukasz czegoś? Jajka liczę co rano.'),700)}}}))
           if(o&&Z.lk>.6)Z.jajka.forEach((q,i)=>{if(jest(id,i,S().h))daje(patrzy(q.p.x,q.p.y+.03,q.p.z,2.3,.30,[.06,.07,.075])*1.5,()=>of('el huevo','jajko',id==='rosa'?'Cógelo':'Míralo',()=>{if(id!=='rosa')return poznaj('el huevo','jajko',['Son los huevos de María. Mejor no los toco.','To jajka Maríi. Lepiej ich nie ruszać.'],true);DZ.wez();zrob('kury',{j:id,i});if(P.hv?.d!==S().dz)P.hv={d:S().dz,n:0};P.hv.n++;zapisz();poznaj('el huevo','jajko',['El huevo todavía está caliente.','Jajko jest jeszcze ciepłe.'],true)}))})}}
