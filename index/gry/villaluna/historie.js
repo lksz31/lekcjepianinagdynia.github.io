@@ -39,7 +39,7 @@ const KWESTIE=[
  [15,'paco',1,'¿Tú tampoco duermes?','Ty też nie śpisz?','swit'],[15,'ines',1,'¿Tú tampoco duermes?','Ty też nie śpisz?','swit'],[15,'luis',2,'Faltaba una hora. Nadie preguntó cuál.','Brakowało jednej godziny. Nikt nie spytał której.']];
 
 export function stworzHistorie({P,S,ja,nr,npc,zrob,gzik,el,esT,zapisz,DZ,Lektor,poznaj,mow,szeptem,wizja,kartka,zapytaj,wspolnie,ksiega,wCioci,wiatr,questStol,wewn}){
-  P.hist??={};P.kwH??={};const N=n=>HISTORIE[n-1],moje=n=>P.hist[n],dni=n=>S()?.ks?.[n]?S().dz-S().ks[n]:-1,mam=()=>new Set([...Object.keys(P.hist),...Object.keys(S()?.kz||{})]),wolna=n=>{const m=mam();m.delete(String(n));return m.size>=PROG(n)},noc=h=>h>=21||h<6.5;
+  P.hist??={};P.kwH??={};/* p: książka stoi na półce u cioci; ze starszych zapisów stoją tam wszystkie */if(!P.polkaV){for(const n in P.hist)P.hist[n].p=1;P.polkaV=1}const N=n=>HISTORIE[n-1],moje=n=>P.hist[n],dni=n=>S()?.ks?.[n]?S().dz-S().ks[n]:-1,mam=()=>new Set([...Object.keys(P.hist),...Object.keys(S()?.kz||{})]),wolna=n=>{const m=mam();m.delete(String(n));return m.size>=PROG(n)},noc=h=>h>=21||h<6.5;
   const K={},g={},CR=W.CIOCIA,H=X.H;let zbud=false,polka=null,czas=0,stoi=0,tykl=0,wJask=0,szmer=0,snop=0,snopT=0,cichy=0,okna4=0,pada=null,lampaP=null,bylaG=-1;
   const DOM=(k,R)=>{const x=sin(k)*R,z=cos(k)*R;return macierz(x,H(x,z),z,k+PI)},M={paco:DOM(.68,18.2),ines:DOM(1.92,18.4),luis:DOM(-.68,18.2),pusty:DOM(-1.92,18.4),wieza:macierz(-13.5,0,-17.5,.7),pedro:macierz(31,H(31,24),24,-2.35),kram:macierz(-6.6,H(-6.6,9.6),9.6,2.5),rosa:macierz(CR.x,CR.y+.22,CR.z,CR.ry),ogrod:macierz(CR.x,0,CR.z,CR.ry),strach:macierz(-51,H(-51,57),57,.7),latarnia:macierz(152,H(152,-34),-34)};
   const gr=(m,f)=>{const q=grupa(f);m&&m.decompose(q.position,q.quaternion,q.scale);scena.add(q);return q},razem=(...m)=>m.reduce((a,b)=>a.clone().multiply(b)),pkt=(m,x,y,z)=>V(x,y,z).applyMatrix4(m),bryla=(x,y,z,a,b,c,k,mt='kolor',ry=0,rx=0,rz=0)=>daj(mt,klocek(a,b,c),x,y,z,ry,rx,rz,k),kula=(q,a=1,b=1,c=1)=>new THREE.SphereGeometry(q,12,8).scale(a,b,c),cel=(es,pl,p,r,dal=9)=>cele.push({es,pl,p,r,q:p,dal,drobne:1});
@@ -93,7 +93,10 @@ export function stworzHistorie({P,S,ja,nr,npc,zrob,gzik,el,esT,zapisz,DZ,Lektor,
   const DESKA=2.0;
   /* grzbiety z literą; miejsca tych, których jeszcze nie ma, są po prostu puste */
   const LITM={};const litera=z=>LITM[z]??=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const q=c.getContext('2d');q.fillStyle='#f0d890';q.font='700 50px Georgia,serif';q.textAlign='center';q.textBaseline='middle';q.fillText(z,32,35);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return new THREE.MeshStandardMaterial({map:t,transparent:true,roughness:.5,emissive:0x6a5420,emissiveIntensity:.5,emissiveMap:t})})();
-  function polkaUstaw(){if(!polka)return;polka.clear();let x=-.49;for(let n=1;n<=ILE;n++){if(n===6||n===11||n===13)x+=.032;const h=moje(n);if(h){const t=tom(N(n).k);const gr=.92+(n*7%5)*.05;naPolke(t,x,gr);t.userData.n=n;polka.add(t);if(h.l){const m=new THREE.Mesh(new THREE.PlaneGeometry(.058,.058),litera(N(n).l[2]));m.position.set(x-.0255*gr,.165,.1145);polka.add(m)}}x+=.066}}
+  const naX=n=>-.49+(n-1)*.066+.032*((n>5)+(n>10)+(n>12)),grub=n=>.92+(n*7%5)*.05;
+  function polkaUstaw(){if(!polka)return;polka.clear();for(let n=1;n<=ILE;n++){const x=naX(n),h=moje(n);if(h?.p){const t=tom(N(n).k),gr=grub(n);naPolke(t,x,gr);t.userData.n=n;polka.add(t);if(h.l){const m=new THREE.Mesh(new THREE.PlaneGeometry(.058,.058),litera(N(n).l[2]));m.position.set(x-.0255*gr,.165,.1145);polka.add(m)}}}}
+  /* znalezione, które ktoś jeszcze nosi w plecaku */
+  const czekaja=()=>polka?Object.keys(P.hist).map(Number).filter(n=>n>=1&&n<=ILE&&!moje(n).p).sort((a,b)=>a-b).map(n=>({id:n,tom:[N(n).k,1,n],x:naX(n),gr:grub(n),polka,postaw(){moje(n).p=1;zapisz();odswiez()}})):[];
   function odswiez(){if(!zbud)return;const s=S();for(let n=1;n<=ILE;n++)if(K[n]){K[n].visible=!moje(n)&&wolna(n)&&(n!==15||!!P.spadla)}
     const d=n=>dni(n);K.k1.forEach((q,i)=>q.visible=d(1)>=(i<2?1:2));K.k2.forEach((q,i)=>q.visible=d(2)>i);K.kreski.forEach(q=>q.visible=d(4)>q.userData.i);const l=min(5,d(5));K.listek.visible=l>=1;K.listek.scale.setScalar(.25+.15*max(1,l));K.kwiatek.visible=d(5)>=6;K.sloj.visible=d(7)>=1;K.soczew.scale.y=.3+.75*los('soczewica',s.dz);const kk=min(3,d(8));K.kiesz.visible=d(8)>=1||wolna(8)&&!moje(8);K.kiesz.scale.setScalar(kk>0?.7+.3*kk:.75);K.krzeslo.visible=K.lampa.visible=d(12)>=1;polkaUstaw()}
   /* ---------- czytanie ---------- */
@@ -103,7 +106,7 @@ export function stworzHistorie({P,S,ja,nr,npc,zrob,gzik,el,esT,zapisz,DZ,Lektor,
     ksiega.otworz(n,N(n),{byla,litera:lit||h.l,znak:zn||h.d,
       strona(s){if(s>h.s){h.s=s;zapisz()}},widzial(){if(!h.d){h.d=1;zapisz()}},rzecz(){if(!h.d){h.d=1;zapisz()}},
 /* trudniejsze słowo sprawdzone w tekście jest już poznane */trudne(i){if(h.w.includes(i))return;const [es,pl]=N(n).w[i];h.w.push(i);poznaj(es,pl,null,true);zapisz()},
-      koniec(){if(!h.k){h.k=1;h.s=5;if(lit)h.l=1;zapisz();zrob('ksiazka',{nr:n,r:1})}},spelnione(){odswiez();if(lit)DZ.slowo();kartka('El libro ya está en la estantería de la tía Rosa.')},/* wzięta i odłożona bez czytania: krótka wiadomość, że już się ją ma */zamknij(){odswiez();if(wzieta===n&&!h.k)kartka(`Has cogido el libro «${N(n).t[0]}».`);wzieta=0}})}
+      koniec(){if(!h.k){h.k=1;h.s=5;if(lit)h.l=1;zapisz();zrob('ksiazka',{nr:n,r:1})}},spelnione(){odswiez();if(lit)DZ.slowo();if(!h.p)kartka('Llévalo a la estantería de la tía Rosa.')},/* wzięta i odłożona bez czytania: krótka wiadomość, że już się ją ma */zamknij(){odswiez();if(wzieta===n&&!h.k)kartka(`Has cogido el libro «${N(n).t[0]}». Está en tu mochila.`);wzieta=0}})}
   /* wspólna reguła: kto prowadzi grę, zapisuje dzień znalezienia i dzień przeczytania */
   function regula(d){const n=d.nr|0,s=S();if(d.fraza){s.fraza=s.dz;return}if(d.lampa){s.lampa=s.h<12?s.dz-1:s.dz;return}if(n<1||n>ILE)return;(s.kz??={})[n]??=s.dz;if(d.r)(s.ks??={})[n]??=s.dz}
   /* ---------- klikanie ---------- */
@@ -116,8 +119,8 @@ export function stworzHistorie({P,S,ja,nr,npc,zrob,gzik,el,esT,zapisz,DZ,Lektor,
   /* co mieszkańcy mówią w przelocie: jedna nowa kwestia na osobę dziennie */
   function wola(id){const s=S(),h=s.h;if(!s||P.kwH['d'+id]===s.dz)return null;for(let i=0;i<KWESTIE.length;i++){const [n,kto,od,es,pl,war]=KWESTIE[i];if(kto!==id||P.kwH[i])continue;if(od===0?moje(n)||s.kz?.[n]||n===6&&wolna(6)&&los(s.dz,id)<.5:dni(n)<od)continue;if(war==='ja'&&!moje(n)?.k||war==='noc'&&!noc(h)||war==='swit'&&(h<3.8||h>6)||war==='lampa'&&!(s.lampa===s.dz-1&&h<14)||/mañana/.test(es)&&h>13)continue;P.kwH[i]=1;P.kwH['d'+id]=s.dz;zapisz();return[es,pl]}return null}
   /* półka: tytuły do ponownego czytania, a gdy liter jest dużo, można powiedzieć na głos to, co mówią */
-  const lista=()=>Object.keys(P.hist).map(Number).sort((a,b)=>a-b).map(n=>({es:N(n).t[0],pl:N(n).t[1],f:()=>otworz(n)}));
-  const powiedz=()=>Object.values(P.hist).filter(h=>h.l).length>=(wspolnie()?4:8)&&!P.fraza?()=>zapytaj({es:FRAZA,pl:'…',tytul:'¿Qué dicen las letras?',bez:['Mira las letras en su orden.','Son cuatro palabras.']},()=>{P.fraza=1;zapisz();zrob('ksiazka',{fraza:1});cichy=16;okna4=22}):null;
+  const lista=()=>Object.keys(P.hist).map(Number).filter(n=>moje(n).p).sort((a,b)=>a-b).map(n=>({es:N(n).t[0],pl:N(n).t[1],f:()=>otworz(n)}));
+  const powiedz=()=>Object.values(P.hist).filter(h=>h.l&&h.p).length>=(wspolnie()?4:8)&&!P.fraza?()=>zapytaj({es:FRAZA,pl:'…',tytul:'¿Qué dicen las letras?',bez:['Mira las letras en su orden.','Son cuatro palabras.']},()=>{P.fraza=1;zapisz();zrob('ksiazka',{fraza:1});cichy=16;okna4=22}):null;
   const pali=()=>{const s=S(),n=s.h<12?s.dz-1:s.dz;return s.lampa===n&&(s.h>17||s.h<6.5)};
   /* ---------- co klatkę ---------- */
   function tyk(dt,t,{wn,film}){if(!zbud)return;const s=S();czas=t;tykl+=dt;if(cichy>0)cichy-=dt;if(okna4>0)okna4-=dt;
@@ -147,4 +150,4 @@ export function stworzHistorie({P,S,ja,nr,npc,zrob,gzik,el,esT,zapisz,DZ,Lektor,
   const zegar=h=>{const g12=h%12;return g12>=4&&g12<5&&dni(15)<1?[5,0]:[g12,h%1]};
   /* okna gasną po pierwszej, a o czwartej zapalają się wszystkie naraz */
   let bilo=-1;function okna(h){const cz=dni(15)>=1,s=S();if(okna4>0)return gl(0,1.5,okna4);if(cz&&h>=4&&h<4.12&&bilo!==s.dz&&!ja.jask){bilo=s.dz;for(let i=0;i<4;i++)setTimeout(()=>DZ.dzyn(.5),i*1500)}if(h<1||h>=7.5)return 1;const gas=1-gl(1,1.25,h);return cz?max(gas,gl(4,4.05,h)):max(gas,gl(5.6,6.1,h)*.8)}
-  return{buduj,odswiez,znajdz,otworz,regula,oferty,opcje,wola,lina,lista,powiedz,tyk,latarnia,zegar,okna,/* o czwartej zapalają się same: ile z tego widać */czwarta:h=>okna4>0?gl(0,1.5,okna4):dni(15)>=1&&h>=4&&h<7.5?gl(4,4.05,h):0,cisza:()=>cichy>0,krzyz:()=>dni(14)>=1,K,g,dni,wolna,polka:()=>polka,HISTORIE}}
+  return{buduj,odswiez,znajdz,czekaja,otworz,regula,oferty,opcje,wola,lina,lista,powiedz,tyk,latarnia,zegar,okna,/* o czwartej zapalają się same: ile z tego widać */czwarta:h=>okna4>0?gl(0,1.5,okna4):dni(15)>=1&&h>=4&&h<7.5?gl(4,4.05,h):0,cisza:()=>cichy>0,krzyz:()=>dni(14)>=1,K,g,dni,wolna,polka:()=>polka,HISTORIE}}
