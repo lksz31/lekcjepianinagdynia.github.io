@@ -1039,6 +1039,8 @@ el ensayo|próba|łac. exagium „ważenie”
 la entrada|wejście|od entrar „wchodzić”
 la envidia|zazdrość|łac. invidia
 el erizo|jeż|łac. ericius
+el lirón|popielica, żołędnica (małe zwierzę, które przesypia zimę); „dormir como un lirón”: spać jak suseł|od dawnego lir, łac. glis, gliris
+la boina|beret|z baskijskiego
 el error|błąd|łac. error „błądzenie”
 la escalera|schody, drabina|łac. scala
 la cascada|wodospad|wł. cascata, od cascare „spadać”
