@@ -8,7 +8,9 @@ import * as W from './swiat.js';
 import {kij,obrecz} from './obejscia.js';
 import {bezKwiatow} from './izby.js';
 import {drzewko as drzewoOwocowe,owoceD} from './arboles.js';
-const {THREE,V,w,tu,macierz,daj,klocek,decha,walec,toczony,rng,fbm,pek,cienPod,slowo,H}=X,{sin,cos,PI,abs,min,max,tan,hypot,floor,atan2,sqrt,pow}=Math;
+import {siedzisko} from './asiento.js';
+import {RUDAS,MYSLI} from './ruinas-dane.js';
+const {THREE,V,w,tu,macierz,daj,grupa,scena,klocek,decha,walec,toczony,rng,fbm,pek,cienPod,slowo,H}=X,{sin,cos,PI,abs,min,max,tan,hypot,floor,atan2,sqrt,pow}=Math;
 const gl=(a,b,x)=>{const u=min(1,max(0,(x-a)/(b-a)));return u*u*(3-2*u)},na=(x,y,z,ry,f,rx=0,rz=0)=>w(macierz(x,y,z,ry,rx,rz),f);
 const wytnij=(x,z,a,b)=>w(macierz(x,0,z),()=>{const m=tu().clone().invert();X.WYCIETE.push({m:m.elements,a,b});bezKwiatow(k=>{const p=V(k.x,0,k.z).applyMatrix4(m);return abs(p.x)<a+.1&&abs(p.z)<b+.1})});
 export const PUENTE={x:64.4,z:27.0,A:4.1,B:2.6,H:2.55,T:.46,s:.42,dx:.35},PASTOR={x:143.4,z:-36.4,R:1.62,T:.46},CARBON={x:-88.6,z:96.6,A:3.0,B:2.25,T:.44};
@@ -66,7 +68,7 @@ function domPrzyMoscie(){const {A,B,T,s,dx}=PUENTE,Hs=PUENTE.H,r=rng(4471),yy=H(
     /* nadproża i odrzwia; na prawym słupku nacięcia */
     const ST=0x7c6c58,SZ=0x978672;for(const e of [-1,1])daj('drewno',klocek(1.75,.17,.17),dx+.05,2.12,B+e*.13,0,0,e*.006,ST);daj('drewno',klocek(1.25,.13,T-.04),2.475,1.98,B,0,0,0,ST);daj('drewno',klocek(.80,.11,T-.04),-2.5,1.87,-B,0,0,0,ST);daj('drewno',klocek(T-.04,.11,.72),A,1.77,-1.51,0,0,0,ST);
     for(const e of [-1,1])daj('drewno',decha(2.06,.13,.11),dx+e*.485,1.0,B-.06,PI/2,0,PI/2,SZ);
-    na(dx+.485-.057,0,B-.06,-PI/2,()=>{for(const [y,q] of NACIECIA)daj('kolor',klocek(.046,.0075,.010),q?.030:-.030,y,.0,0,0,(sin(y*50))*.07,0x2c2219)});slowo('la muesca','nacięcie w drewnie',dx+.42,1.18,B-.06,.10);
+    na(dx+.485-.057,0,B-.06,-PI/2,()=>{GDZIE.slup=tu().clone();for(const [y,q] of NACIECIA)daj('kolor',klocek(.046,.0075,.010),q?.030:-.030,y,.0,0,0,(sin(y*50))*.07,0x2c2219)});slowo('la muesca','nacięcie w drewnie',dx+.42,1.18,B-.06,.10);
     /* okno bez szyb, jedna okiennica wisi na dolnym zawiasie */
     daj('drewno',klocek(.90,.05,.07),2.475,.99,B+.05,0,0,0,SZ);for(const e of [-1,1])daj('drewno',klocek(.05,.90,.07),2.475+e*.40,1.42,B+.05,0,0,0,SZ);daj('drewno',klocek(.045,.42,.05),2.475,1.70,B+.05,0,0,.10,SZ);
     const okienn=()=>{for(let i=0;i<4;i++)if(i!==2)daj('drewno',decha(.88,.105,.022),-.17+i*.110,0,0,0,0,PI/2,[0x5f8a92,0x56808a,0x678f94,0x5a858c][i]);for(const y of [-.28,.28])daj('drewno',klocek(.44,.07,.022),0,y,-.022,0,0,0,0x50767e);daj('zelazo',klocek(.20,.022,.006),-.12,-.28,.014,0,0,0,0x6a4630)};
@@ -105,15 +107,18 @@ function domPrzyMoscie(){const {A,B,T,s,dx}=PUENTE,Hs=PUENTE.H,r=rng(4471),yy=H(
     /* jaśniejszy ślad po obrazku i sam gwóźdź */
     na(.10,1.62,-B+T/2+.045,0,()=>{daj('tynk',klocek(.42,.54,.006),0,0,0,0,0,0,0xb9d6e2);kij(0,.24,0,0,.255,.045,.004,0x4a3a30,'zelazo')});slowo('el clavo','gwóźdź',.10,1.87,-B+T/2+.08,.09);
     slowo('el hueco','dziura, wyrwa',-3.4,1.6,2.4,.7);slowo('la grieta','pęknięcie',-1.0,1.9,B+.2,.3);slowo('la ruina','ruina',-.4,2.0,B+.5,2.6,3.4);
-    /* figowiec wyrósł z gruzu tam, gdzie wpadło światło */na(FIGA.x,W.ziemia(PUENTE.x+FIGA.x,PUENTE.z+FIGA.z)-tu().elements[13],FIGA.z,0,()=>drzewoOwocowe('higuera',4.3,211));slowo('la higuera','figowiec',FIGA.x,2.3,FIGA.z,.9);X.przeszkoda(FIGA.x,FIGA.z,.2);
+    /* figowiec wyrósł z gruzu tam, gdzie wpadło światło */na(FIGA.x,W.ziemia(PUENTE.x+FIGA.x,PUENTE.z+FIGA.z)-tu().elements[13],FIGA.z,0,()=>{GDZIE.figa=tu().clone();drzewoOwocowe('higuera',4.3,211)});slowo('la higuera','figowiec',FIGA.x,2.3,FIGA.z,.9);X.przeszkoda(FIGA.x,FIGA.z,.2);
     na(2.6,0,-B-T/2,PI,()=>bluszcz(3.0,x=>2.5*gl(1.5,.5,abs(x)),0,1,71,130));na(-A-T/2,0,-1.5,-PI/2,()=>bluszcz(1.9,x=>1.9*gl(1.0,.2,abs(x)),0,1,72,60));slowo('la hiedra','bluszcz',2.6,1.4,-B-T/2-.1,.7);
     pokrzywy([[-5.1,1.0,.55,9],[-2.2,3.45,.5,8],[3.9,-3.4,.6,8],[-3.45,-2.0,.35,5]],81);slowo('la ortiga','pokrzywa',-5.1,.45,1.0,.4);
-    const S=(a,b,c,d)=>W.sciana(a,b,c,d,T/2+.03);S(-2.4,B,dx-.62,B);S(dx+.62,B,A,B);S(-A,-B,A,-B);S(A,-B,A,B);S(-A,-B,-A,.2);X.przeszkoda(-3.1,1.5,.9);X.przeszkoda(-4.3,2.6,.7);X.przeszkoda(A-.5,.1,.62);X.przeszkoda(-1.5,.0,.42);
+    const S=(a,b,c,d)=>W.sciana(a,b,c,d,T/2+.03);S(-2.4,B,dx-.62,B);S(dx+.62,B,A,B);S(-A,-B,A,-B);S(A,-B,A,B);S(-A,-B,-A,.2);X.przeszkoda(-3.35,1.25,.5);X.przeszkoda(-4.4,2.5,.5);X.przeszkoda(A-.5,.1,.62);
     for(const [a,b,c,d] of [[1.7,B,5.0,1.1],[0,-B,2*A+.6,1.1],[A,0,1.1,2*B+.4]])cienPod(a,b,c,d)});
   wytnij(PUENTE.x+2.2,PUENTE.z,2.1,2.7);wytnij(PUENTE.x-2.75,PUENTE.z+1.25,1.3,1.3);X.WYDEPTANE.push([PUENTE.x+dx,PUENTE.z+B+1.1,1.2]);X.domy.push({x:PUENTE.x+1.2,z:PUENTE.z,r:3.4,h:top})}
 /* dwoje dzieci, dwa rzędy: im wyżej, tym starsze; [wysokość, rząd] */
 export const FIGA={x:-2.55,z:-1.05};
-export const NACIECIA=[[.74,0],[.83,0],[.905,0],[.98,0],[1.045,0],[.92,1],[1.02,1],[1.10,1],[1.185,1],[1.25,1],[1.31,1],[1.36,1]];
+/* [wysokość, które dziecko]: młodsze prawie dogania starsze */
+export const NACIECIA=[[.70,0],[.79,0],[.875,0],[.955,0],[1.03,0],[.81,1],[.88,1],[.945,1],[.995,1],[1.04,1],[1.08,1],[1.11,1]];
+/* układy miejsc, w których coś się dzieje; wypełniają się przy budowie */
+const GDZIE={};
 
 /* ================= chatka pasterza ================= */
 function chatkaPasterza(){const {x,z,R,T}=PASTOR,y=H(x,z)-.03;w(macierz(x,y,z,.35),()=>{const Hw=1.55,Hk=3.05,rr=q=>q<Hw?R:R*sqrt(max(.02,1-pow((q-Hw)/(Hk-Hw+.12),2))),wyrwa=a=>{const d=abs(atan2(sin(a-2.35),cos(a-1.45)));return d},r=rng(911);
@@ -127,9 +132,9 @@ function chatkaPasterza(){const {x,z,R,T}=PASTOR,y=H(x,z)-.03;w(macierz(x,y,z,.3
     for(const e of [-1,1]){let y=-.05;for(const h of [.42,.30,.40,.26,.44]){daj('mur',kamulec(.25+r()*.05,h+.015,T+.05),e*.515,y+h/2,R-.03,e*-.12+(r()-.5)*.06,0,(r()-.5)*.03,barwaK(r));y+=h}}daj('mur',kamulec(1.52,.20,T+.18),.02,1.84,R-.06,0,.02,.012,barwaK(r));daj('mur',kamulec(1.0,.12,.55),0,-.01,R+.20,.05,0,0,barwaK(r));
     rumowisko(1.02,.10,.92,.42,55,{ka:30,k:0x9b927c});rumowisko(2.35,.25,1.05,.34,56,{ka:34,k:0x9b927c});
     /* ława z płyty, a na kołku w ścianie dzwonek owcy przewodniczki; kij pasterza stoi oparty */
-    daj('mur',kamulec(1.05,.13,.42),-.86,.42,-.20,PI/2-.25,0,0,barwaK(r));for(const e of [-.34,.34])daj('mur',kamulec(.24,.38,.34),-.86+e*.24,.19,-.20+e,PI/2,0,0,barwaK(r));slowo('el banco de piedra','kamienna ławka',-.86,.48,-.2,.4);
-    kij(-1.18,1.12,.62,-1.02,1.16,.54,.013,0x7a6248);na(DZW[0],DZW[1],DZW[2],-1.05,()=>{kij(0,.11,0,0,.15,0,.006,0x5a4030,'lina');daj('zelazo',toczony([[.046,-.052],[.050,-.05],[.047,.0],[.040,.055],[.022,.082],[0,.085]],22).scale(1,1,.72),0,.02,0,0,0,0,0x8a6a40);daj('zelazo',new THREE.SphereGeometry(.013,10,8),0,-.036,0,0,0,0,0x4a3a30)});slowo('el cencerro','dzwonek na szyję owcy albo krowy',DZW[0],DZW[1]+.02,DZW[2],.12);
-    {const p=[];for(let i=0;i<=16;i++){const t=i/16;p.push(t<.72?V(0,t/.72*1.22,0):V(.085-.085*cos((t-.72)/.28*PI*1.25),1.22+.085*sin((t-.72)/.28*PI*1.25),0))}na(-.78,.02,1.02,.7,()=>daj('drewno',new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p),40,.0135,8),0,0,0,0,0,0,0x8f6c46),-.14,.13)}slowo('el cayado','kij pasterza',-.80,.85,.98,.3);
+    daj('mur',kamulec(1.05,.13,.42),-.86,.42,-.20,PI/2-.25,0,0,barwaK(r));for(const e of [-.34,.34])daj('mur',kamulec(.24,.38,.34),-.86+e*.24,.19,-.20+e,PI/2,0,0,barwaK(r));na(-.86,0,-.20,PI/2-.25,()=>siedzisko({typ:'banco',stala:1,sz:.485,oc:1.16}));slowo('el banco de piedra','kamienna ławka',-.86,.48,-.2,.4);
+    kij(-1.18,1.12,.62,-1.02,1.16,.54,.013,0x7a6248);na(DZW[0],DZW[1]+.15,DZW[2],-1.05,()=>{GDZIE.dzw=tu().clone()});slowo('el cencerro','dzwonek na szyję owcy albo krowy',DZW[0],DZW[1]+.02,DZW[2],.12);
+    {const p=[];for(let i=0;i<=16;i++){const t=i/16;p.push(t<.72?V(0,t/.72*1.22,0):V(.085-.085*cos((t-.72)/.28*PI*1.25),1.22+.085*sin((t-.72)/.28*PI*1.25),0))}na(-.735,.02,.955,.7,()=>daj('drewno',new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p),40,.0135,8),0,0,0,0,0,0,0x8f6c46),-.14,.13)}slowo('el cayado','kij pasterza',-.80,.85,.98,.3);
     /* popiół po ognisku na środku i trochę słomy */
     daj('kolor',new THREE.CircleGeometry(.24,20).rotateX(-PI/2),-.10,.055,.05,0,0,0,0x4a443c);for(let i=0;i<7;i++){const a=i*.9;daj('mur',kamulec(.13,.09,.10),-.10+sin(a)*.26,.07,.05+cos(a)*.26,a,0,0,barwaK(r).multiplyScalar(.6))}
     slowo('el refugio','schronienie',0,2.1,R+.2,1.5,2.6);slowo('la losa','płyta kamienna',.02,1.84,R+.15,.35);
@@ -164,3 +169,29 @@ function domWeglarza(){const {x,z,A,B,T}=CARBON,y=H(x,z),r=rng(2203);w(macierz(x
   const q=V(5.0,0,1.4).applyMatrix4(macierz(x,0,z,.12)),d=V(0,0,B+1.1).applyMatrix4(macierz(x,0,z,.12));X.WYDEPTANE.push([q.x,q.z,2.0],[d.x,d.z,.8]);X.domy.push({x,z,r:2.6,h:2})}
 const gr0=(a,b)=>{const p=V(a,0,b).applyMatrix4(tu());return W.ziemia(p.x,p.z)-tu().elements[13]};
 export function ruinas(){domPrzyMoscie();wapien=true;chatkaPasterza();domWeglarza();wapien=false}
+
+/* ================= to, co można tu zrobić ================= */
+const FIG=3,WRACA=2,dzwonek=()=>{kij(0,-.04,0,0,0,0,.006,0x5a4030,'lina');daj('zelazo',toczony([[.046,-.202],[.050,-.20],[.047,-.15],[.040,-.095],[.022,-.068],[0,-.065]],22).scale(1,1,.72),0,.02,0,0,0,0,0x8a6a40);daj('zelazo',new THREE.SphereGeometry(.013,10,8),0,-.186,0,0,0,0,0x4a3a30)};
+export function stworzRuinas({ja,S,P,nr,zapisz,zrob,rozglos,dar,poznaj,doSiebie,DZ,mow,gosc}){
+  const st=()=>P.rui??={v:{},o:{}},sr=()=>S().rui||{},M=[['puente',PUENTE,5.5],['pastor',PASTOR,4.5],['carbon',CARBON,5]];let t=0,G=null,T=0;const roj=(m,x,y,z)=>V(x,y,z).applyMatrix4(m);
+  /* figi dojrzewają na nowo dwa dni po zerwaniu; każda z trzech części korony osobno */
+  const jest=k=>{const d=sr().hig?.[k];return d===undefined||d===null||S().dz-d>=WRACA},wolna=()=>{for(let k=0;k<FIG;k++)if(jest(k))return k;return-1};
+  const wzrost=()=>1.35*(P.wyg?.wz??1);
+  function buduj(){G={f:[],d:null,r:{}};for(let k=0;k<FIG;k++){const g=grupa(()=>owoceD('higuera',211,0,4.3,[k,FIG]));g.applyMatrix4(GDZIE.figa);scena.add(g);G.f.push(g)}
+    G.d=new THREE.Group();const b=grupa(dzwonek);G.d.add(b);G.b=b;b.v=0;b.a=0;G.d.applyMatrix4(GDZIE.dzw);scena.add(G.d)}
+  /* kreska węglem na wysokości czubka głowy, pod kreskami dzieci zostaje wolne drewno */
+  function kreski(){const r=sr().ray||{};for(const i in r)if(!G.r[i]){const q=rng(77+i*13),g=grupa(()=>{for(let j=0;j<7;j++)daj('kolor',klocek(.012+q()*.006,.006+q()*.004,.004),-.036+j*.012,(q()-.5)*.005,.002,0,0,(q()-.5)*.25,0x15130f)});g.applyMatrix4(GDZIE.slup.clone().multiply(macierz(0,r[i],.004)));scena.add(g);G.r[i]=g}}
+  const mysl=m=>doSiebie(MYSLI[m]);
+  return{
+    regula(kto,d){if(gosc())return;const s=S().rui??={};if(d.c==='higo'){const k=+d.k;if(!(k>=0&&k<FIG)||!jest(k))return;(s.hig??={})[k]=S().dz;dar(kto,{higo:2});rozglos()}else if(d.c==='raya'){const h=+d.h;if(!(h>.9&&h<1.75)||s.ray?.[kto])return;(s.ray??={})[kto]=+h.toFixed(3);rozglos()}},
+    tyk(dt){T+=dt;if((t+=dt)>.4){t=0;let bl=0;for(const [n,m,r] of M){const o=hypot(ja.x-m.x,ja.z-m.z);if(o<60)bl=1;if(!ja.jask&&o<r&&!st().v[n]){st().v[n]=1;zapisz()}}/* od razu na początku gry, nie dopiero przy podejściu */if(!G&&GDZIE.figa)buduj();if(G){kreski();G.f.forEach((g,k)=>g.visible=bl&&jest(k));G.d.visible=!!bl}}
+      if(G?.d.visible){const b=G.b;b.v+=(-b.a*42-b.v*1.1)*dt;b.a+=b.v*dt;b.rotation.z=b.a+.02*sin(T*1.3)}},
+    oferty(daje,patrzy,of){if(!G||ja.jask)return;const p=(m,x,y,z)=>roj(m,x,y,z);
+      if(hypot(ja.x-PUENTE.x,ja.z-PUENTE.z)<9){const q=p(GDZIE.slup,0,.95,.02),mam=sr().ray?.[nr()];daje(patrzy(q.x,q.y,q.z,2.3,.42,[.10,.30,.10])*1.05,()=>of('la muesca','nacięcie w drewnie',mam?'Busca tu raya':st().m?'Mídete con un carbón':'Cuenta las muescas',()=>{poznaj('la muesca','nacięcie w drewnie',null,true);if(mam)return mysl('miraya');if(!st().m){st().m=1;zapisz();return mysl('muescas')}DZ.stuk?.();zrob('rui',{c:'raya',h:wzrost()});mysl('raya')}));
+        const k=wolna();if(k>=0){const f=p(GDZIE.figa,0,1.75,0);daje(patrzy(f.x,f.y,f.z,2.9,.6,[.95,.75,.95]),()=>of('el higo','figa','Coge unos higos',()=>{DZ.wez();poznaj('el higo','figa',null,true);zrob('rui',{c:'higo',k})}))}}
+      if(hypot(ja.x-PASTOR.x,ja.z-PASTOR.z)<6){const q=p(GDZIE.dzw,0,-.13,0);daje(patrzy(q.x,q.y,q.z,2.1,.4,[.10,.14,.10])*1.05,()=>of('el cencerro','dzwonek owcy','Toca el cencerro',()=>{poznaj('el cencerro','dzwonek owcy',null,true);G.b.v+=4.2;DZ.cencerro?.(1.5)}))}},
+    /* na zdjęciu widać figi, póki wiszą */
+    cele(){if(!G||hypot(ja.x-PUENTE.x,ja.z-PUENTE.z)>22||wolna()<0)return[];const l=[];G.f.forEach((g,k)=>{if(!g.visible)return;const b=g.sr??=(()=>{const c=new THREE.Box3().setFromObject(g.children[0]||g),o=V(0,0,0);return c.getCenter(o)})();l.push({es:'el higo',pl:'figa',p:b,r:.5,zyje:1,dal:12})});return l.slice(0,1)},
+    opcje(id){const q=RUDAS[id]?.find(q=>st().v[q[1]]&&!st().o[q[0]]&&(!q[6]||st().o[q[6]]));return q?[{es:q[2],pl:q[3],f:()=>{st().o[q[0]]=1;zapisz();mow(id,q[4],q[5])}}]:[]},
+    stan:()=>({...sr(),v:st().v,fig:G?.f.map(g=>g.visible),dz:G?.b.a,slup:GDZIE.slup&&p3(GDZIE.slup),figa:p3(GDZIE.figa),dzw:p3(GDZIE.dzw)})}}
+const p3=m=>[12,13,14].map(i=>+m.elements[i].toFixed(2));
