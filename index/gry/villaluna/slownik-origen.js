@@ -292,6 +292,7 @@ automático|automatyczny|gr. automatos „samorzutny”
 azul|niebieski|pers. lāzaward „lapis lazuli”; por. „lazur”
 bajo|niski|łac. bassus; por. „bas”
 barato|tani|od baratar „handlować”
+regular|taki sobie, zwykły|łac. „regularis”, od „regula” – reguła; na «¿Qué tal?» znaczy: tak sobie
 violeta|fioletowy|od la violeta „fiołek”
 lila|liliowy|przez francuski z arabskiego līlak „bez”
 celeste|błękitny|łac. caelestis „niebiański”

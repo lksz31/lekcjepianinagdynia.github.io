@@ -100,7 +100,7 @@ export function stworzPreguntas(G){
       const m=los('pam',id,S().dz,floor(S().h/2))<.85||window.PREG?pamiec(id):null;if(m)return m;const d=D_();if(d.m?.id===id&&d.m.dz<S().dz&&d.d[id]!==S().dz){const q=MIRA.find(q=>q.k===d.m.k);cz={id,typ:'mira',k:d.m.k,q:[MIRA_R.znow[0]+' '+q.q[0],MIRA_R.znow[1]+' '+q.q[1]]};d.d[id]=S().dz;zapisz();return cz.q}
       return mozna(id)&&(window.PREG||los('pocz',id,S().dz,floor(S().h))<.5)?nowe(id):null},
     /* pytanie dopowiedziane po odpowiedzi, w środku rozmowy */
-    dopisz(id,es){if(cz||/[?]/.test(es)||es.length>110||!mozna(id)||!(window.PREG||Math.random()<.4))return'';const q=nowe(id);return q?' '+q[0]:''},
+    dopisz(id,es,zawsze){if(cz||/[?]/.test(es)||es.length>110||!mozna(id)||!(window.PREG||zawsze||Math.random()<.4))return'';const q=nowe(id);return q?' '+q[0]:''},
     /* woła z daleka; o co pyta, mówi dopiero z bliska */
     wola(id){/* pytanie, na które nikt nie odpowiedział, po godzinie przepada */if(cz&&!(abs(teraz()-(cz.t??-9))<1)&&!G.otwarte())cz=null;if(!mozna(id)||cz||S().h<8||S().h>20||los('wola',id,S().dz)>.4)return null;const q=nowe(id);if(!q)return null;wolane={id,t:teraz()};return z(WOLA_ID[id]||WOLA,id,S().dz)},
     czeka:id=>cz?.id===id,/* każde słowo jest dobrą odpowiedzią, także obce */surowa:id=>cz?.id===id&&cz.typ==='do'&&cz.Q.r.some(r=>r[0]==='raw'),wolal:id=>wolane?.id===id&&teraz()-wolane.t<.6,slysz:(id,t)=>odpowiedz(id,t,false),luzno:(id,t)=>odpowiedz(id,[t],true),
