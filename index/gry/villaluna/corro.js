@@ -76,7 +76,7 @@ export function stworzCorro(G){
   function doKogo(t,id){const z=G.uszy().zImienia(t);if(!z||z.id===id||!z.t.trim())return null;if(!obok(id).includes(z.id)&&!(krag[z.id]?.do>teraz()))return null;/* „Paco es simpático” to zdanie o nim, a nie do niego */if(/^(es|esta|está|tiene|vive|hace|trabaja|dice|era|no es|no está)\b/i.test(z.t.trim()))return null;return z}
   function przejdz(id){krag[ja.rozmowca]={do:teraz()+22,przy:id};delete krag[id]}
 
-  return{/* kto stoi obok rozmówcy i słucha */przyKims(id,przy){krag[id]={do:teraz()+1.2,przy}},osobaNr:j=>{const p=gdzie(j);return p&&{x:p.x,z:p.z,y:p.y||0,j}},pole(){const id=moja();return id?{r:id}:{}},uczestnicy,poziom,stopien:id=>poziom(id),wRozmowie,uwaga,bokiem,podejdz,oczy,lapy,osobaPrzy,powiedziane,slyszy,dolacz,podaj,wtraca,dopowiedz,doKogo,przejdz,inni,obok,
+  return{/* ktoś do niego idzie: staje i czeka */czeka(id,s){krag[id]={do:teraz()+s,przy:null}},/* kto stoi obok rozmówcy i słucha */przyKims(id,przy){krag[id]={do:teraz()+1.2,przy}},osobaNr:j=>{const p=gdzie(j);return p&&{x:p.x,z:p.z,y:p.y||0,j}},pole(){const id=moja();return id?{r:id}:{}},uczestnicy,poziom,stopien:id=>poziom(id),wRozmowie,uwaga,bokiem,podejdz,oczy,lapy,osobaPrzy,powiedziane,slyszy,dolacz,podaj,wtraca,dopowiedz,doKogo,przejdz,inni,obok,
     pozegnaj(id){if(npc[id]&&poziom(id)>0&&!npc[id].zaj){npc[id].mach=1.9;mach[id+G.nr()]=teraz()+170}},
     /* reguła u gospodarza: stopnie sympatii danej osoby */
     regula(kto,d){const o={};for(const i in d.l||{})if(LUDZIE[i])o[i]=max(-2,min(2,d.l[i]|0));(G.S().lb??={})[kto]=o},

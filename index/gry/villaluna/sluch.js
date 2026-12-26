@@ -78,7 +78,7 @@ export function stworzSluch({P,dotyk,zapisz,Glos,Lektor,el,brak}){
       const kon=w.isFinal&&!(ZDALNY&&!w[0].confidence);ost=kon?null:t;clearTimeout(r.zeg);if(f(t,kon)){if(sluchacz===f)przestan();return}if(!kon)r.zeg=setTimeout(koniecZd,dotyk?1500:2600)};
     r.onerror=e=>{if(rozp!==r)return;const b=e.error;if(b==='service-not-allowed'||b==='language-not-supported'||b==='not-allowed'||b==='audio-capture'){wylaczMik();if(b!=='audio-capture'&&(sw||b[0]!=='n'))odmowa=true;/* bez dotknięcia przeglądarka odmawia z zasady; to nie jest zakaz */if(terazWlasny()&&sluchacz===f)return wlaczUcho();zablok=b==='not-allowed'&&sw;if(zablok)nieMa();napiszS(zablok?BLOK:DOTKNIJ())}};
     r.onend=()=>{if(rozp!==r)return;clearTimeout(r.zeg);rozp=null;Glos().odzyskaj();if(!sluchacz||sluchacz!==f)return;/* sesja skończyła się w środku zdania: liczy się to, co już padło */if(ost&&f(ost,true)){if(sluchacz===f)przestan();return}if(sluchacz!==f)return;if(!samRusza())return napiszS(NA_ZNAK());cisza++;
-      if(terazWlasny())wlaczUcho();else if(cisza<(dotyk?2:40))setTimeout(()=>{if(sluchacz===f&&!rozp)wlaczMik()},250);else napiszS(DOTKNIJ())};
+      if(terazWlasny())wlaczUcho();else if(/* zdanie w rozmowie kończy dopiero «punto»: mikrofon czeka, ile trzeba, a najdłużej wtedy, gdy na kartce już coś jest */cisza<(f.zdanko?f.mam?.()?400:dotyk?12:40:dotyk?2:40))setTimeout(()=>{if(sluchacz===f&&!rozp)wlaczMik()},250);else napiszS(DOTKNIJ())};
     try{r.start()}catch{rozp=null;napiszS(DOTKNIJ())}
     pomoc(f);
     /* gdy własny słuch zdąży się wczytać w trakcie słuchania, przejmuje je po cichu */
