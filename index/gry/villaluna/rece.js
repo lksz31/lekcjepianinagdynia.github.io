@@ -1,6 +1,7 @@
 /* To, co postać trzyma: każda rzecz jest bryłą przed oczami, nie obrazkiem na ekranie. */
 import {THREE,macierz,w,daj,grupa,klocek,toczony,walec} from './silnik.js';
 import {MODELE} from './linterna.js';
+import {MOCHILA} from './mochila.js';
 const D=0xa9794a,M=0xc4ccd4;
 const B={
  mano(){},
@@ -15,10 +16,10 @@ const B={
  cana(){daj('drewno',walec(.004,.015,1.7,7),0,.55,-.45,0,-.65,0,D);daj('metal',walec(.03,.03,.03,16).rotateZ(Math.PI/2),0,-.02,-.02,0,0,0,0xb8382c)}};
 
 /* ta sama bryła do koła ekwipunku */
-B.linterna=()=>MODELE.linterna(1);B.prismaticos=()=>MODELE.prismaticos();
+B.linterna=()=>MODELE.linterna(1);B.prismaticos=()=>MODELE.prismaticos();B.mochila=()=>MOCHILA();
 /* w kole latarka stoi soczewką do patrzącego, a lornetkę widać trochę z góry */
-const KOLEM={linterna:[-.12,Math.PI+.35,0],prismaticos:[1.02,.42,.10]};
-export const rzecz=n=>{const k=KOLEM[n];if(!k)return grupa(B[n]);const g=grupa(MODELE[n]),o=new THREE.Group();g.rotation.set(...k);o.add(g);return o};
+const KOLEM={mochila:[.10,Math.PI+.5,0],linterna:[-.12,Math.PI+.35,0],prismaticos:[1.02,.42,.10]};
+export const rzecz=n=>{const k=KOLEM[n];if(!k)return grupa(B[n]);const g=grupa(B[n]),o=new THREE.Group();g.rotation.set(...k);o.add(g);return o};
 export const KOL={C:0xad9068,G:0x2a2a30,H:0xf0ece6,F:0xecca5a,A:0x678a66,D:0xa66f5f,E:0x90939a};
 export function stworzRece(kam,futro,w={}){
   const rek=w.ub&&w.ub!=='peto'?w.uk??0x2f6a9a:futro;
@@ -28,6 +29,6 @@ export function stworzRece(kam,futro,w={}){
   const dw=new THREE.Group();kam.parent?.add(dw);dw.visible=false;const pary=[0,1].map(()=>{const d=grupa(()=>{daj('kolor',new THREE.SphereGeometry(.074,18,12).scale(1.08,.80,1.15),0,0,0,0,0,0,futro);for(let i=-1;i<2;i++)daj('kolor',new THREE.SphereGeometry(.030,10,8).scale(1,1,1.35),i*.044,.004,.060,0,.75,0,futro)}),r=grupa(()=>{daj('kolor',new THREE.CylinderGeometry(.047,.070,.86,14).translate(0,.57,0),0,0,0,0,0,0,rek);daj('kolor',new THREE.CylinderGeometry(.040,.044,.12,12).translate(0,.10,0),0,0,0,0,0,0,futro);daj('kolor',new THREE.TorusGeometry(.046,.012,8,20).rotateX(Math.PI/2),0,.145,0,0,0,0,rek)});for(const q of [d,r])q.traverse(x=>{x.castShadow=false;x.frustumCulled=false});dw.add(d,r);return{d,r}}),_a=new THREE.Vector3(),_b=new THREE.Vector3(),_y=new THREE.Vector3(0,1,0);let trz=0;
   /* pk: dwa punkty w świecie (lewy, prawy) i kąt, w którym patrzą dłonie; bez punktów łapy puszczają */
   function trzymaj(pk,kat,dt){trz=pk?Math.min(1,trz+dt*4):0;dw.visible=!!pk&&trz>0;if(!pk)return;for(const i of [0,1]){const {d,r}=pary[i],s=i?-1:1;_a.copy(pk[i]);_a.y-=(1-trz)*.35;d.position.copy(_a);d.rotation.set(0,kat,0);_b.set(-s*.30,-.50,.02).applyQuaternion(kam.quaternion);_b.y-=.10;_b.add(kam.position);r.position.copy(_a);const l=_b.sub(_a).length();r.scale.set(1,l,1);r.quaternion.setFromUnitVectors(_y,_b.multiplyScalar(1/l))}}
-  return{gr,trzymaj,precz(){kam.remove(gr);dw.parent?.remove(dw)},wez(n){co=n;for(const k in m)m[k].visible=false;if(!m[n]){m[n]=grupa(B[n]);m[n].traverse(x=>{x.castShadow=false;x.frustumCulled=false});gr.add(m[n])}m[n].visible=true},zamach(){zam=1},co:()=>co,
+  return{gr,trzymaj,precz(){kam.remove(gr);dw.parent?.remove(dw)},wez(n){co=n;for(const k in m)m[k].visible=false;if(!m[n]){m[n]=grupa(B[n]);m[n].traverse(x=>{x.castShadow=false;x.frustumCulled=false});gr.add(m[n])}m[n].visible=true},zamach(){zam=1},zam:()=>zam,co:()=>co,
    tyk(dt,krok,ped,widac,t){gr.visible=widac&&!dw.visible;/* obie łapy zajęte: narzędzie czeka */zam=Math.max(0,zam-dt*2.6);const s=Math.sin(zam*Math.PI),a=co==='mano';const wys=innerWidth<innerHeight?.12:.27;gr.position.set(wys+Math.sin(krok)*.012*ped,-.25+Math.abs(Math.cos(krok))*.014*ped+Math.sin(t*1.4)*.004+(a?-.06:0)+s*.07,-.52-s*.16);gr.rotation.set(['hacha','pico','azada','pala'].includes(co)?-.35-s*1.15:co==='regadera'?-s*.8:co==='camara'?.08:-s*.35,co==='camara'?.25:.1,['hacha','pico','azada','pala'].includes(co)?.12:0)}};
 }

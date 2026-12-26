@@ -499,7 +499,9 @@ gratis|za darmo|łac. gratis
 temporal|chwilowy|łac. temporalis
 `;
 /* rzeczowniki z rodzajnikiem */
-export const RZECZOWN=`la sima|czeluść, bardzo głęboka dziura w ziemi|pochodzenie niepewne, słowo używane od średniowiecza
+export const RZECZOWN=`la correa|rzemień, pasek|łac. corrigia „rzemień”
+la hebilla|klamra, sprzączka|łac. fibella, zdrobnienie od fibula „zapinka”
+la sima|czeluść, bardzo głęboka dziura w ziemi|pochodzenie niepewne, słowo używane od średniowiecza
 la espuerta|duży kosz z dwoma uchami, pleciony z trawy espartu|łac. sporta „kosz”
 el esparto|esparto: twarda trawa, z której plecie się kosze i sznury|łac. spartum, z gr. spárton „sznur”
 el alabastro|alabaster: jasny kamień, przez który przechodzi światło|łac. alabaster, z gr. alábastros

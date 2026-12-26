@@ -7,7 +7,7 @@ import {kij} from './obejscia.js';
 const {THREE,V,rng,daj,grupa,w,macierz,toczony,scena,odDrogi,trawaTu,PLAC}=X,{sin,cos,PI,abs,hypot,floor,max}=Math;
 const ODROST=2,SETY=['niscalo','boleto','niscalo','matamoscas','boleto'],NAZWY={matamoscas:['la matamoscas','muchomor czerwony']};
 /* ---------- grzyby ---------- */
-const kap={
+export const kap={
   niscalo(s){daj('kolor',toczony([[0,0],[.017*s,0],[.015*s,.030*s],[.018*s,.046*s],[.052*s,.066*s],[.056*s,.072*s],[.050*s,.075*s],[.028*s,.066*s],[0,.060*s]],22),0,0,0,0,0,0,0xd98a4a);for(let i=1;i<4;i++)daj('kolor',new THREE.TorusGeometry((.012+i*.012)*s,.0028*s,5,26).rotateX(PI/2),0,(.0625+i*.0033)*s,0,0,0,0,0xc06a30)},
   boleto(s){daj('kolor',toczony([[0,0],[.030*s,0],[.034*s,.018*s],[.026*s,.050*s],[.022*s,.072*s],[0,.074*s]],20),0,0,0,0,0,0,0xe8dcc0);daj('kolor',toczony([[0,.064*s],[.046*s,.066*s],[.058*s,.074*s]],22),0,0,0,0,0,0,0xd8cc90);daj('gladki',toczony([[.058*s,.074*s],[.060*s,.082*s],[.050*s,.104*s],[.028*s,.118*s],[0,.122*s]],24),0,0,0,0,0,0,0x7a4a26)},
   matamoscas(s){daj('kolor',toczony([[0,0],[.022*s,0],[.024*s,.012*s],[.013*s,.022*s],[.011*s,.084*s],[0,.086*s]],18),0,0,0,0,0,0,0xf4efe2);daj('kolor',toczony([[.011*s,.060*s],[.026*s,.052*s],[.024*s,.055*s],[.011*s,.064*s]],18),0,0,0,0,0,0,0xf4efe2);daj('gladki',toczony([[0,.080*s],[.052*s,.078*s],[.054*s,.084*s],[.044*s,.102*s],[.024*s,.114*s],[0,.118*s]],24),0,0,0,0,0,0,0xc8201a);for(let i=0;i<13;i++){const a=i*2.4,q=.013*Math.sqrt(i)*s;daj('kolor',new THREE.SphereGeometry(.0052*s,7,5).scale(1,.6,1),sin(a)*q,(.119-(q/s)**2*13)*s,cos(a)*q,0,0,0,0xf6f0e0)}}};
