@@ -39,8 +39,8 @@ export const TABLICZKI={
   ['El puesto es abierto.','Stragan jest otwarty (z natury).',()=>0,null,['¿Es? No, hija, no. Está o no está.','Z natury? O nie. Albo jest teraz, albo nie.']],
   ['El puesto está en el mar.','Stragan jest na morzu.',()=>0]]},
  clase:{kto:'luis',g:()=>[...SZKOLA(-2.35,4.95),obrot(-.68,-.2)],opt:[
-  ['Ahora hay clase.','Teraz jest lekcja.',s=>robocze(s.npc,'luis'),['ahora','teraz'],['Ahora, sí. Silencio, por favor.','Teraz, tak. Proszę o ciszę.']],
-  ['Ahora no hay clase.','Teraz nie ma lekcji.',s=>!robocze(s.npc,'luis'),['ahora','teraz'],['Ahora no. Pero vuelvo enseguida.','Teraz nie. Ale zaraz wracam.']],
+  ['Ahora hay clase.','Teraz jest lekcja.',s=>!!s.npc.luis?.uczy,['ahora','teraz'],['Ahora, sí. Silencio, por favor.','Teraz, tak. Proszę o ciszę.']],
+  ['Ahora no hay clase.','Teraz nie ma lekcji.',s=>!s.npc.luis?.uczy,['ahora','teraz'],['Ahora no. Pero vuelvo enseguida.','Teraz nie. Ale zaraz wracam.']],
   ['Todavía es de día.','Jeszcze jest dzień.',s=>s.h>=7&&s.h<20.5,['todavía','jeszcze, wciąż'],['Todavía. Qué palabra tan paciente.','Jeszcze. Jakie cierpliwe słowo.']],
   ['Ya es de noche.','Już jest noc.',s=>s.h>=20.5||s.h<7,['ya','już'],['Ya. Y tú aún despierto, como yo.','Już. A ty jeszcze nie śpisz, tak jak ja.']]]},
  silla:{kto:'pedro',g:()=>{const c=Math.cos(-2.35),s=Math.sin(-2.35),a=-1.95,b=5.1;return[31+a*c+b*s,24-a*s+b*c,-2.35+.25]},opt:[
