@@ -6,6 +6,7 @@ import {brzmi,odl} from './rozumie.js';
 import * as X from './silnik.js';
 import * as W from './swiat.js';
 import {rekwizyt,obrazek} from './rekwizyty.js';
+import {moje} from './fotoescuela.js';
 import {QUESTY,BEZ_SENSU} from './questy-dane.js';
 import {SCENY} from './questy-sceny.js';
 const war=(v,...a)=>typeof v==='function'?v(...a):v;
@@ -65,7 +66,7 @@ export function stworzQuesty(G){
     const idz=(t,i)=>{if(typeof t==='function')t=t(k.w,c(h));if(t===undefined||t===null)t=i+1;if(t==='>'){trwa=null;return koniec(k)}if(t==='x'){trwa=null;return}if(t==='?'){const b=BEZ_SENSU[Math.random()*BEZ_SENSU.length|0];return mow(l[i][0],b[0],b[1],[{es:'Perdón. Otra vez.',pl:'Przepraszam, jeszcze raz.',f:()=>graj(i)}])}graj(typeof t==='string'?etyk[t]:t)};
     const graj=i=>{const n=l[i];if(!n){trwa=null;return koniec(k)}const [kto,es,pl,o,sk]=n;skutek(sk);pyt=[es,pl];if(!sk?.szept)G.naGlos(kto,es,pl);
       if(Array.isArray(o))mow(kto,es,pl,tasuj(o.map(q=>({es:(P.zdania|0)>1&&q[4]||q[0],es0:q[0],pl:q[1],hist:1,wazne:q[3]?.dec,f:()=>{skutek(q[3],q);if(q[2]!=='x')G.naGlos(null,q[0],q[1]);idz(q[2],i)}}))),{hist:1,cicho:sk?.cicho,przed:sk?.obraz?obrazek(sk.obraz):null});
-      else mow(kto,es,pl,[{es:o==='>'?'Muy bien.':'Sigue, por favor.',pl:o==='>'?'Dobrze':'Dalej',f:()=>idz(o,i)}],{hist:1,cicho:sk?.cicho})};graj(0)}
+      else mow(kto,es,pl,[{es:o==='>'?'Muy bien.':'Sigue, por favor.',pl:o==='>'?'Dobrze':'Dalej',f:()=>idz(o,i)}],{hist:1,cicho:sk?.cicho,przed:sk?.obraz?obrazek(sk.obraz):null})};graj(0)}
   /* ---------- układanie po kolei ---------- */
   function uloz(h,e,et,koniec){trwa={id:h.id,e};let l=[];const cc=c(h),el0=war(et.uloz,cc),d=el('div','deska'),wyn=el('ul','lista'),inf=el('p','','Ponlo en orden.'),r=el('div','rzad'),kol=tasuj(el0.map((_,i)=>i)),lit=i=>'ABCDEF'[kol.indexOf(i)],widzi=i=>!et.poPol||moja(i%2);
     const nazwa=i=>widzi(i)?el0[i][0]:`Papel ${lit(i)}: lo tiene la otra persona`;
@@ -123,6 +124,8 @@ export function stworzQuesty(G){
     for(const h of gotowe()){const m=(war(h.stoi,c(h))||{})[id];if(m&&pora(m[3]?.h))return norm(m,h)}return null}
   const wola=id=>{const h=ma(id);return h?h.wola:null},potem=id=>{const l=gotowe().map(h=>war(h.potem,c(h))?.[id]).filter(Boolean);return l.length?l[S().dz%l.length]:null};
 
+  /* dokąd mieszkaniec patrzy, kiedy tak chce scena questa; null: sam wybiera */
+  function patrzy(id){for(const h of aktywne()){const z=stan(h.id),et=h.et[z.e];if(!et?.sc)continue;const p=scena(h,z.e,et).patrz?.(id);if(p)return p}return null}
   /* ---------- sceny z własnymi zasadami ---------- */
   const pamiec=new Map(),E={G,c,stan,etap,dalej,zmien,rozkaz,rozmowa,uloz,parsuj,moja,pora,wynik,wybierzSlowo,otwarte:()=>G.otwarte(),war,koniec:()=>{trwa=null}};
   function scena(h,e,et){const k=h.id+e;let s=pamiec.get(k);if(!s)pamiec.set(k,s=SCENY[et.sc](E,h,e,et));return s}
@@ -132,7 +135,7 @@ export function stworzQuesty(G){
     for(const q of rzN){const {h,e,et,r,nr:i,g}=q;if((r.dom||null)!==(wn||null))continue;const s=patrzy(g.x,g.y+(r.wys??.15),g.z,3.1,.55,[.25,.35,r.R||.5]);if(!s)continue;daje(s*1.02,()=>of(r.es,r.pl,moze(h,et)?r.czyn:`Vuelve después de las ${poraT(et.h)}`,()=>{if(!moze(h,et))return kartka(`Todavía no es la hora. Vuelve después de las ${poraT(et.h)}.`);if(r.dz)DZ[r.dz]();else DZ.wez();G.poznaj(r.es,r.pl,null,true);const n=war(r.n,c(h));if(r.zly)return G.wizja(n[0],n[1],4200);if(Array.isArray(n[0])||n[0]===null)return rozmowa(h,e,n,null,k=>dalej(h,e,k,i));G.wizja(n[0],n[1],4600);dalej(h,e,{},i)}))}
     for(const h of aktywne()){const z=stan(h.id),et=h.et[z.e];if(et.sc&&moze(h,et))scena(h,z.e,et).oferty?.(daje,patrzy,of,wn)}}
   /* zdjęcie jako dowód */
-  function foto(widac,osoby){for(const h of aktywne()){const z=stan(h.id),et=h.et[z.e];if(!et.foto&&!et.fotoOsob)continue;const [x,q,r]=et.przy;if(Math.hypot(ja.x-x,ja.z-q)>r||!moze(h,et))continue;const o=et.fotoOsob&&osoby.filter(i=>!et.kogo||et.kogo.includes(i));if(et.foto?et.foto.every(widac):o.length>=et.fotoOsob){dalej(h,z.e);return true}setTimeout(()=>kartka(et.foto?'En esta foto no se ve bien lo importante.':`En la foto hay ${o.length}. Tienen que salir ${et.fotoOsob} como mínimo.`),400)}return false}
+  function foto(widac,osoby,c0,kam){for(const h of aktywne()){const z=stan(h.id),et=h.et[z.e];if(et.sc&&moze(h,et)){const f=scena(h,z.e,et).foto;if(f&&f({ja,kam,npc,c:c0,widac,osoby}))return true;continue}if(!et.foto&&!et.fotoOsob)continue;const [x,q,r]=et.przy;if(Math.hypot(ja.x-x,ja.z-q)>r||!moze(h,et))continue;const o=et.fotoOsob&&osoby.filter(i=>!et.kogo||et.kogo.includes(i));if(et.foto?et.foto.every(widac):o.length>=et.fotoOsob){dalej(h,z.e);return true}setTimeout(()=>kartka(et.foto?'En esta foto no se ve bien lo importante.':`En la foto hay ${o.length}. Tienen que salir ${et.fotoOsob} como mínimo.`),400)}return false}
 
   /* ---------- czekanie ---------- */
   function czekaj(h){const g=Array.isArray(h)?h[0]:h;G.zrob('czekaj',{g});if(razem().length>1)kartka('Falta la respuesta de la otra persona.')}
@@ -161,6 +164,7 @@ export function stworzQuesty(G){
     if(g.length){k.append(el('h3','','Terminado'));const u=el('ul','lista');for(const h of g){const li=el('li','zrob');li.append(el('span','','✓'),el('span','',`${h.t[0]}. ${konc(h)[0][0]}`));u.append(li)}k.append(u)}}
   const nocna=t=>{const [a,b]=t.split(':').map(Number);return(a<12?a+24:a)*60+b},zeznania=()=>gotowe().map(h=>({id:h.id,...zezn(h)})).filter(t=>t.h).sort((a,b)=>nocna(a.h)-nocna(b.h)),szczegoly=()=>gotowe().map(h=>({id:h.id,...war(h.karta,c(h))})).filter(k=>k.es);
   function os(k){const l=zeznania();if(!l.length)return;k.append(el('h2','','Aquella noche, hora a hora'));const c2=el('div');for(const t of l){const d=el('div','trop');d.append(...G.zdanie(`${t.h}  ${t.kto}: ${t.es}`,t.pl,'es'));c2.append(d)}const r=el('div','rzad');r.append(G.znaczenie(c2));k.append(c2,r)}
-  return{regula,wiesc,opcje,plotka,odswiez,oferty,foto,tyk,cel,wola,potem,strona,os,scal,zgoda,czekaj,zeznania,szczegoly,miejsca:()=>aktywne().map(h=>({h,m:miejsce(h),nr:NR[h.id]})).filter(q=>q.m),stan,etap,aktywne,gotowe,dostepne,parsuj,Q,rzN:()=>rzN,trwa:()=>trwa,E,scena,stoja,
+  moje.url=P.fotoEsc||null;
+  return{regula,wiesc,opcje,plotka,odswiez,oferty,foto,patrzy,tyk,cel,wola,potem,strona,os,scal,zgoda,czekaj,zeznania,szczegoly,miejsca:()=>aktywne().map(h=>({h,m:miejsce(h),nr:NR[h.id]})).filter(q=>q.m),stan,etap,aktywne,gotowe,dostepne,parsuj,Q,rzN:()=>rzN,trwa:()=>trwa,E,scena,stoja,
     wyszla(){zgoda();G.rozglos()}}
 }

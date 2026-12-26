@@ -2,6 +2,74 @@
    Wiersz: zdanie | temat w dymku | znaczenie | inne słowa, po których widać, że mowa o tym samym.
    Bez tematu: zdanie od czapy. Mieszkaniec je zrozumie, jeśli ktoś naprawdę tak powie, ale nic do niego nie zachęca. */
 const T=`
+¿Qué foto te falta?|faltar|brakować|falta foto pared
+¿Por qué dejasteis de hacerla?|dejar de|przestać|dejasteis hacer por qué
+¿Tienes la última?|último|ostatni|última foto antigua vieja
+La pared está muy guapa sin foto.
+¿Qué es esa mancha azul?|la mancha|plama|azul mancha qué
+Todos miran hacia el mismo lado.|mirar|patrzeć|todos miran lado mismo
+En el letrero todavía hay letras.|el letrero|szyld|letrero letras escrito pone
+Voy a hablar con Inés.|Inés|Inés|voy hablar vale claro
+Luis dice que la mancha es un fallo de la película.|la mancha|plama|fallo película azul luis
+Es verdad: hay un zapato.|el zapato|but|verdad zapato
+Puede ser una sombra.|la sombra|cień|sombra puede
+La mancha baila flamenco.
+Voy a buscar el sitio.|el sitio|miejsce|buscar voy lugar
+La persona de la cámara corrió para salir en la foto.|correr|biec|corrió persona cámara salir foto
+Alguien pintaba la casa y goteaba la pintura.|la pintura|farba|pintaba casa alguien gotas
+¿Quieres salir en la foto de la escuela?|salir en la foto|być na zdjęciu|quieres foto escuela
+Quieto, por favor. Solo un momento.|quieto|nieruchomo|momento favor no muevas
+Si te mueves, sales borroso.|borroso|rozmazany|mueves moverse sales
+Trae un elefante.
+¿Y quién era?|quién|kto|era quién nombre
+¿Se lo has dicho a Luis?|decir|powiedzieć|dicho luis sabe
+Ven a la foto de la escuela, María.|venir|przyjść|ven foto escuela maría
+A lo mejor lo recuerdas en el mismo sitio.|recordar|przypominać sobie|recuerdas mejor sitio mismo quizás
+Es solo una foto.|solo|tylko|solo foto importa
+Mirabas la sopa.
+Perdona. Ven solo si quieres.|perdonar|wybaczać|perdona siento quieres
+Sin ti habrá otro hueco.|el hueco|puste miejsce|sin ti hueco falta
+Queremos que salgas en la foto de la escuela.|salir en la foto|być na zdjęciu|salgas foto escuela ven
+Quizás no rompían tu parte, sino lo que había al lado.|al lado|obok|quizás parte lado otra persona
+En la nueva sales entero, con las dos orejas.|entero|cały|nueva entero orejas
+Una oreja es suficiente.|suficiente|wystarczający|oreja una basta
+¿Me enseñas la foto otra vez?|enseñar|pokazywać|foto otra vez ver mirar
+¿Colocamos a la gente?|colocar|ustawiać|colocamos gente empezamos
+¿Cómo estabais colocados?|cómo|jak|estabais colocados antes orden
+¿Dónde me pongo?|ponerse|stanąć|dónde pongo sitio
+Voy a hacer la foto.|hacer una foto|zrobić zdjęcie|voy foto cámara
+Nadie ha mirado a la cámara.|nadie|nikt|mirado cámara foto
+Todos miráis hacia el mar.|el mar|morze|miráis todos mar
+Miráis al mismo lado que en la foto antigua.|la foto antigua|stare zdjęcie|mismo lado antigua vieja
+¡Qué guapos salís!|guapo|ładny|guapos salís bonita
+Hacia el mar, los seis.|el mar|morze|hacia mar seis
+Has dicho «nada» dos veces.|dos veces|dwa razy|nada dicho repetir
+Voy a ver el mar.|ver|zobaczyć|voy mar mirador
+A ver qué hay detrás.|detrás|z tyłu|ver detrás vuelta
+La cara de El Zorro, por fin entera.
+Querían borrar un nombre, y es el único que ha dejado huella.|la huella|ślad|borrar nombre único huella
+Con la mano no salen círculos así.|el círculo|koło|círculos mano herramienta
+¿Estos círculos son tuyos?|el círculo|koło|círculos tuyos foto
+Los círculos son de tu compás.|el compás|cyrkiel|círculos compás tuyo
+Me dijiste que allí no había nada.|nada|nic|dijiste había mentira allí
+Enséñame geometría.
+Enséñasela a todos.|todos|wszyscy|enseñar enseña todos pueblo
+Dásela a Inés. Ella lo vio antes que nadie.|Inés|Inés|dar dásela inés ella
+Guárdala tú, hasta que puedas hablar.|guardar|przechować|guárdala guarda tú
+¡Ahí está tu oreja!|la oreja|ucho|ahí está oreja
+Ha quedado muy bien.|quedar bien|dobrze wyjść|bien bonito quedado
+Luis, cuéntalo como puedas.|contar|opowiadać|cuéntalo cuenta puedas luis
+Nico, eso es lo que queremos recordar.|recordar|przypominać sobie|queremos recordar nico
+¿Qué llevas ahí, Inés?|llevar|nieść|llevas sobre qué ahí
+La foto está muy bien.|bien|dobrze|foto bien bonita
+¿Y ese hueco?|el hueco|puste miejsce|hueco vacío sitio
+Sí. Pero todavía no puedo decirte dónde está.|todavía|jeszcze|sí puedo decirte encontré
+No. Allí no había nada.|nada|nic|no había allí
+Nada. Dilo en voz alta cada mañana.|en voz alta|na głos|dilo voz mañana nada
+Una marca azul. El color no se va.|azul|niebieski|marca color azul pintura
+Un bocadillo.
+Encontré tu oreja. La tiene Luis.|encontrar|znaleźć|encontré oreja luis verdad sí
+Nada de nada.|nada|nic|nada no
 ¿Qué se ha quemado?|quemarse|spalić się|quemado quemar fuego humo
 ¿Estaba escrita?|escribir|pisać|escrita letras papel
 ¿Queda algo?|quedar|zostać|queda resto trozos
