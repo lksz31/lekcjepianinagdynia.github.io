@@ -6,6 +6,7 @@ import * as X from './silnik.js';
 import * as W from './swiat.js';
 import {DOMY} from './izby.js';
 import {bulto} from './bultos.js';
+import {chleb} from './pan.js';
 import {SECA} from './obora.js';
 import {kapiel} from './bano-dane.js';
 import {cenaDla} from './handel.js';
@@ -36,7 +37,7 @@ export function stworzReparto(G){
   /* miejsce przy drzwiach: dzbanek pod ścianą i ten, kto przy nim staje */
   const GDZ={},gdzie=c=>GDZ[c]??=(()=>{const p=DOMY[c]?.prog||W.DRZWI[c],s=sin(p.k),o=cos(p.k),b=BOK[c],f=(a,q)=>({x:p.x-s*a+o*q,z:p.z-o*a-s*q}),j=f(1.70,b),y=W.grunt(j.x,j.z,W.ziemia(j.x,j.z)+.5);return{...j,y,k:p.k,st:{...f(1.05,b),k:p.k+PI},pk:f(1.87,b>0?.80:-.80)}})();
   /* ---------- modele ---------- */
-  const zaplata={pan(){daj('gladki',new THREE.SphereGeometry(.10,18,12).scale(1.25,.62,.9),0,.062,0,.5,0,0,0xb87838);for(const e of [-.05,0,.05])daj('kolor',klocek(.012,.006,.11),e,.120-Math.abs(e)*.25,0,.5,0,0,0xe8cfa0)},
+  const zaplata={pan(){chleb('pan',0,.004,0,.5,.72)},
     monety(){for(let i=0;i<4;i++)daj('metal',walec(.016,.016,.0035,16),(i%2)*.034-.017+.004*i,.002+(i===3?.004:0),floor(i/2)*.032-.016,0,i===3?.12:0,0,0xc9a24a)},
     ziola(){for(let i=0;i<16;i++)daj('kolor',walec(.0016,.0022,.17+.02*(i%3),5),0,.012+(i%4)*.006,(i%4-1.5)*.007,0,0,PI/2+(i%5-2)*.05,0x6f8a4a);for(let i=0;i<22;i++)daj('kolor',new THREE.SphereGeometry(.008,6,5).scale(1.4,.8,1),-.07-(i%5)*.012,.014+(i%4)*.008,(i%7-3)*.007,i,0,0,i%3?0x8ea860:0x8a6fb0);daj('lina',new THREE.TorusGeometry(.016,.003,5,12).rotateY(PI/2),.03,.020,0,0,0,0,0xd8c8a0)},
     kwiat(){daj('kolor',walec(.0022,.0028,.20,6),0,.008,0,0,0,PI/2,0x5f8a3a);for(let i=0;i<7;i++){const a=i/7*6.283;daj('kolor',new THREE.SphereGeometry(.013,8,6).scale(.35,1.4,.9),-.108,.022+.022*cos(a),.022*sin(a),0,a,0,0xe86a8a)}daj('kolor',new THREE.SphereGeometry(.011,8,6),-.112,.022,0,0,0,0,0xf0c040)}};
