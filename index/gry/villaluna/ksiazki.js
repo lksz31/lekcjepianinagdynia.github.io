@@ -92,7 +92,7 @@ export const SLOWA_KSIAZEK=()=>Object.values(KSIAZKI).flatMap(k=>k.s.map(s=>[s[1
 /* ---------- książka jako rzecz: okładka, grzbiet i kartki ---------- */
 const kartki=new THREE.MeshStandardMaterial({color:0xf0e4c4,roughness:.9});
 export function tom(k,m=1){const g=new THREE.Group(),o=new THREE.MeshStandardMaterial({color:k,roughness:.7}),b=(a,h,c,mt,x,y,z)=>{const q=new THREE.Mesh(new THREE.BoxGeometry(a,h,c),mt);q.position.set(x,y,z);q.castShadow=q.receiveShadow=true;g.add(q)};
-  b(.17,.008,.24,o,0,.004,0);b(.17,.008,.24,o,0,.042,0);b(.010,.046,.24,o,-.085,.023,0);b(.155,.031,.226,kartki,.002,.023,0);b(.03,.0015,.03,new THREE.MeshStandardMaterial({color:0xd8b45a,roughness:.4,metalness:.5}),0,.0468,-.03);g.scale.setScalar(m);return g}
+  b(.174,.011,.246,o,0,.0055,0);b(.174,.011,.246,o,0,.0455,0);b(.012,.051,.246,o,-.087,.0255,0);b(.157,.030,.228,kartki,.002,.0255,0);b(.03,.0015,.03,new THREE.MeshStandardMaterial({color:0xd8b45a,roughness:.4,metalness:.5}),0,.0513,-.03);g.scale.setScalar(m);return g}
 
 export function stworzKsiazki({P,el,gzik,esT,arkusz,sluchaj,przestan,mikrofon,napiszS,Mowa,Lektor,poznaj,DZ,zapisz,$,karta,wCioci,Yc,Ry,mow,lubGo,inne=()=>[],fraza=()=>null}){
   P.ksiazki??={};const g={},polka=new THREE.Group();
