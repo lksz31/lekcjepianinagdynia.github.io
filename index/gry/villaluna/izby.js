@@ -2,6 +2,7 @@
    Tu jest budowa i umeblowanie; pukanie, zakradanie się i powroty gospodarzy są w goscina.js. */
 import * as X from './silnik.js';
 import * as W from './swiat.js';
+import {chleb as bochenek} from './pan.js';
 import {miejsce,podlogaZ,dolek} from './doly.js';
 import {rower,radio,waga,KON,W_,kij,obrecz,klosz} from './obejscia.js';
 const {THREE,V,w,macierz,tu,daj,grupa,klocek,decha,walec,toczony,rng,mat,cele,scena}=X,{sin,cos,PI,abs,min,max}=Math;
@@ -71,7 +72,7 @@ const kuchnia=(h1)=>{daj('zelazo',klocek(.86,.62,.56),0,.363,.28);for(const a of
   na(.2,.713,.32,.4,()=>{daj('metal',toczony([[0,0],[.075,0],[.058,.09],[.052,.10],[.062,.19],[.02,.20],[0,.215]],8),0,0,0,0,0,0,0xb8bec4);daj('gladki',klocek(.022,.13,.022),.095,.12,0,0,0,-.2,0x2a2624);daj('metal',new THREE.ConeGeometry(.02,.06,6),-.066,.17,0,0,0,.9,0xb8bec4)});S('la cafetera','kawiarka',.2,.833,.32,.12)};
 const dywan=(a,b,k,p)=>{(wnT.dyw??=[]).push({m:tu().clone(),a,b});daj('kolor',klocek(a,.014,b),0,.008,0,0,0,0,k);for(let i=0;i<5;i++)daj('kolor',klocek(a*.98,.016,b*.05),0,.0085,(i-2)*b*.19,0,0,0,p[i%p.length]);for(const e of [-1,1])for(let i=0;i<a/.07;i++)daj('kolor',klocek(.012,.006,.06),-a/2+.03+i*.07,.006,e*(b/2+.025),0,0,0,0xe9dcc0);S('la alfombra','dywan',0,.03,0,min(a,b)*.4)};
 /* bochenki, bagietki, bułki */
-const chleb={barra(){daj('kolor',kul(.05,3.6,.8,1,16),0,.038,0,0,0,0,odc(0xc88a42,.10));for(let i=-2;i<3;i++)daj('kolor',kul(.03,.22,.3,1.2,7),i*.062,.072,0,.5,0,0,0xeecb90)},bochen(){daj('kolor',kul(.13,1,.62,1,18),0,.07,0,0,0,0,odc(0xb87a3a,.10));for(const e of [-.4,.4])daj('kolor',kul(.05,.2,.3,2.0,8),sin(e)*.05,.145,0,e*2,0,0,0xeecb90)},bollo(){daj('kolor',kul(.055,1,.72,1,12),0,.036,0,0,0,0,odc(0xd89a4a,.10))}};
+const chleb={barra(){bochenek('barra',0,0,0,0,1,R()*3|0)},bochen(){bochenek('hogaza',0,0,0,.3,.92,R()*3|0)},bollo(){const u=R()*3;bochenek('bollo',0,0,0,u*2,1,u|0)}};
 
 /* ---------- co stoi u kogo; x: wzdłuż ściany z drzwiami, +z: strona drzwi ---------- */
 export const U={

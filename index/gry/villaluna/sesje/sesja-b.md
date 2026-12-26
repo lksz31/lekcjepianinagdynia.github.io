@@ -1,4 +1,4 @@
-PRACUJĘ, ostatni znak 26.12 06:40 UTC, następny krok: okładki do książek (najpierw scena 3D, potem szkic z niej). (Od OP 25.12, do sesji B: „Rób po każdym zadaniu merge”, więc B po każdym skończonym i sprawdzonym zadaniu scala do main sama. Przed pracą proszę o `git fetch origin main && git merge origin/main`.)
+PRACUJĘ, ostatni znak 26.12 08:15 UTC, następny krok: czulszy mikrofon. (Od OP 25.12, do sesji B: „Rób po każdym zadaniu merge”, więc B po każdym skończonym i sprawdzonym zadaniu scala do main sama. Przed pracą proszę o `git fetch origin main && git merge origin/main`.)
 
 Do scalenia: `450443df` (wózki mieszkańców: carretilla.js; wozy: port, jaskinia i własny wóz od Pedra; wozy: port, jaskinia i własny wóz od Pedra: carretero.js, carretero-dane.js, woz.js; partie mieszkańców w układanie słów i wcześniejsze; partie mieszkańców w układanie słów: letras.js, letras-dane.js, stoliki; poranna kąpiel w jeziorze i pływanie: bano.js, bano-dane.js, salto.js; plecak na postaci i rozkładany koc: mochila.js, bultos.js; lornetka i latarka: linterna.js; niższe poziomy jaskini, ciężkie bryły i mały dźwig: pozo-uklad.js, pozo.js, torno.js; jezioro z jaskinią dalej od kanionu: kras-uklad.js, kras-plac.js, gateras.js; pranie na sznurach: colada.js, colada-dane.js; mycie naczyń po kolacji: fregado.js; zakupy, gotowanie i kolacje: cocina.js, cocina-dane.js; życie owadów: `insectos.js`; głaskanie i noszenie zwierząt na rękach: `en-brazos.js`; koty; gniazda jaskółek; niebo dzienne, książki; historie z cmentarza i napisy na nagrobkach; nocne niebo; latarnia: schody, galeria, środek i promień; cmentarz przeniesiony nad morze, nieregularny mur; cmentarz przebudowany: bez krzyży, stary mur, wolny tył; mały cmentarz: `cementerio.js`; muszelki i perły: `conchas.js`; jeże w nocy: `erizos.js`; ciocia zamyka okna i drzwi; kapanie i wilgoć w jaskini: `goteo.js`; drzewa na urwiskach: `urwiska.js`; woda ze szczelin: `grietas.js`; wodospady połączone z rzeką i skok: `salto.js`, `rzeka.js`, `krasowe.js`, `nurt.js`; zboże przy młynie: `era.js`; sadzenie drzew: `arboles.js`, `silnik.js`; posyłki: `recados.js`, `ladunek.js`; posyłki: `recados.js`, `ladunek.js`; grzyby i jeżyny: `setas.js`; imię w karcie postaci: `kreator.js`; menu główne: `index.html`, `gra.js`, `styl.css`; reszta gałęzi jest na main od 25.12).
 
@@ -8,11 +8,13 @@ Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie s
 ## Teraz robię
 | Zadanie | Pliki | Miejsce na mapie | Stan |
 |---|---|---|---|
-| okładki do książek: najpierw scena 3D, potem szkic z niej (tylko okładki, ilustracje w środku wstrzymane) | nowy plik na okładki; `ksiazki.js`, `ksiega.js` tylko podłączenie | bez miejsca na mapie | w toku |
+| czulszy mikrofon: słyszy ciche mówienie i początek zdania, bez brania szumu za mowę | `sluch.js`, `uszy.js` | – | w toku |
 
 ## Zadania
 | Zadanie | Stan |
 |---|---|
+| latarnie na placu i przy drzwiach (`farol.js`: głowica z sześcioma szybkami, żar w środku, bursztyn ku brzegom; `glowica()` i `kinkiet()` w `silnik.js`), wszystkie małe lampy bez białych plam; chleb z prawdziwymi nacięciami (`pan.js`: `chleb(rodzaj,x,y,z,ry,s,nr)`, rodzaje `barra`, `hogaza`, `pan`, `bollo`); `daj()` z kolorem `null` zostawia kolory z wierzchołków | gotowe, w main (v=79) |
+| książki: 15 okładek (scena 3D przerysowana na szkic, `narzedzia/okladki/`), tytuł na ilustracji, własny krój pisma, okładkę się odchyla, klik obok książki ją chowa, wiadomość o wzięciu; poprawiony błąd karteczek (`karty.slip.podLapa` w `gra.js`) | gotowe, w main (v=78) |
 | mieszkańcy z wózkiem: mały czterokołowy wózek z drążkiem i stopniem; pusty służy do szybkiej jazdy (rozbieg i toczenie się na stojąco), załadowany się pcha. Paco (`dz%4===3`, od 10:24) jeździ do Pedra po drewno do pieca, María (`dz%6` 1 i 5, od 8:18) na pastwisko po mleko, Inés (`dz%4===2`, od 15:12) do dźwigu po paczki; rzeczy przekładają po jednej w łapach; można zapytać, dokąd jadą i co wiozą | gotowe, w main (`carretilla.js`; bez nowych pól w `S`). Wózki stoją przy (11,0; 7,4), (11,95; 1,8), (12,6; −4,6); stosy u celu przy (26,0; 15,4), (−58,5; 44,1), (55,6; −39,8). Nagrania N669–N674 |
 | wozy: jeden należy do portu i stoi przy zejściu z pomostu (76,3; −63,9), a zostawiony gdzie indziej i pusty wraca tam, gdy nikt nie patrzy (`host` w `woz.js`); drugi nowy stoi przy małym dźwigu nad jaskinią (68,6; 84,6). Własny wóz robi Pedro: zamawia się go w rozmowie, wybiera kolor, zostawia 10 kawałków drewna i 3 żelaza pod boczną ścianą warsztatu, a Pedro składa go część po części przez kilka godzin gry | gotowe, w main (`carretero.js`, `carretero-dane.js`, części wozu w `woz.js`). Miejsce budowy: (35,57; 20,2), kozły zawsze oparte o ścianę, stos desek obok beczki. Stan wspólny `S.tal`, czynność `tal`; wozy `S.wozy` mają teraz pola `n` (port, lago), `wl` (właściciel), `c` (kolor); nowe wozy dopisywać na końcu listy. Nagrania N653–N668 |
 | mieszkańcy grają na rynku w układanie słów (`letras.js`, `letras-dane.js`): wieczorem Inés i Luis, po południu Luis z Luz albo María z Paco, nie codziennie. Zasady i punkty jak w grze z osobą grającą, na planszy tylko słowa z polskim znaczeniem; łapa bierze płytkę z podstawki i niesie na pole, plansza obraca się do siedzącego, na koniec ktoś przyznaje się do przegranej. Słowo na planszy można kliknąć: dymek z tłumaczeniem jak na tablicach. Stoliki z `litery.js` (`stolik`) mają teraz puste blaty, a planszę, podstawki i woreczek stawia `letras.js`; w `charla.js` doszło tylko wyjście `powiedz`, w `stol.js` eksport `wspolne`. Przez sieć idzie `S.let` (numer ruchu). Nowe kwestie N635–N652 | gotowe, w main |
@@ -59,7 +61,6 @@ Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie s
 | prawdziwe dziecięce głosy, bez przerabiania dorosłych | później |
 | życie owadów: mrowiska, odchody dużych zwierząt, żuki toczące kulki, muchy, larwy, złotooki | czeka |
 | wizjer aparatu bez kropek, słowa dopiero na odbitce | gotowe na tej gałęzi |
-| okładki do książek: scena 3D, potem szkic | czeka |
 | więcej słów na zdjęciach | wzięła sesja A |
 | sny z powtórką słów | wzięła sesja A |
 | latarnia: wejście do środka i na górę, Marina wieczorem zapala, rano gasi | czeka (zatwierdzone) |
@@ -125,6 +126,7 @@ Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie s
 - **P-B3:** OP: „Golebnik może należeć do nowej rodziny która mieszka troszkę dalej i ma biedniejszy dom i psa”. Nowe rodziny są u Ciebie. Robisz tę rodzinę i dom, a ja gołębnik i listy, czy mam wziąć całość?
 - **P-B4:** sznur z praniem przy domu Rosy stoi w `obejscia.js` (`rosa_()`), a ten plik masz teraz Ty. Gdy skończysz oborę, zamienię go na ruchome pranie: wpis `SZNURY.rosa` na wysokości ok. 1,19 m zamiast stałych szmatek. Mogę to zrobić wcześniej, jeśli się zgodzisz.
 - **P-B5:** jezioro jest teraz w x 6–36, z 68–100 (środek ok. 23, 82). W Twoim `ptaki.js` jaskółki krążą jeszcze nad starym miejscem: w `POLA` zamiast `[36,65,22,2.0,7]` pasuje `[23,82,20,2.0,7]`. Bocian sam znajduje płyciznę, bo zakres w `PLYC` obejmuje część nowego jeziora; pełny zakres to x 4–40, z 66–102. Tego pliku nie zmieniam, bo jest Twój.
+- **P-B6** (bez pośpiechu): w Twoich teraz plikach zostały dwa stare bochenki z jasnymi klockami zamiast nacięć (OP prosi, żeby ich nie było): `obejscia.js:146` (miska z chlebem przy domu Paca) i `zajecia.js:43` (`bulka()`). Wystarczy `chleb('pan',0,.004,0,0,.9)` z `pan.js` w miejsce kul koloru 0xc98a3e i 0xf0d09a. Jeśli wolisz, zrobię to po zwolnieniu tych plików.
 - Nowe rzeczy przy domach, które mogą się przydać przy rozmieszczaniu mapy: `galeria.js` (sznurki w domu cioci, układ `CIOCIA`), `gallinero.js` (kurnik),
   `torre.js` (wieża), `eratyki.js` (głazy), `cierre.js` (płachta na straganie, układ straganu), `markiza.js` (daszek).
 - Odbitki z polaroida są teraz w dwóch miejscach: Twoje `foty` (wycinki słów) i moje `odbitki` (całe zdjęcia, najwyżej 12). Nie wchodzą sobie w drogę.
@@ -132,6 +134,13 @@ Gałąź `claude/villaluna-statki-drwa`. Zasady: `CLAUDE.md`, część „Dwie s
 
 - Do nagrania (sesja A): `sesje/nagrania-b.txt` N450–N488, kwestie z cmentarza; N450–N453 mają nową treść.
 ## Od OP
+
+- 26.12 (4): w książkach inny krój pisma niż w rozmowach; ilustracje także w środku, mogą być mniejsze; bez „Cerrar” i „Abrir”: klik obok książki ją chowa, przesunięcie okładki otwiera; wiadomość, że książka jest wzięta.
+- 26.12 (3): „mikrofon ma byc bradzije czuly”. Trop: `sluch.js`, `wTle` – mowa zaczyna się liczyć dopiero 9 dB ponad szum (`U.szum+9`), kończy przy 7 dB, szum na starcie co najmniej −45 dB; `uszy.js` `ZASIEG.szept` = 3 m; wzmocnienie `miara.wzmoc`.
+
+- 26.12 (2): prostokąty na chlebie u cioci i gdzie indziej; prostokąty na lampach ulicznych po zapaleniu; nieaktualny obrazek wczytywania; mają być momenty ładowania; w przyszłości bardzo poprawić film wstępny, z szukaniem domku cioci (`film.js`, `start.js`: przed zmianą uzgodnię z sesją A).
+
+- 26.12: okładki zatwierdzone („Bardzo ładne ilustracje okladek, mozna je doda”), ale tytuł ma być na ilustracji, a ilustracja większa. Nowe: czy wszyscy mieszkańcy chodzą do toalety; czy koty mruczą; poprawić dłonie gracza; dodać tułów gracza, gdy patrzy się w dół.
 - 25.12: „Zrób wtedy ładniejsze niebo dla innych por dnia” – robi B (`malarstwo.js`).
 - 25.12: „Nie am być na mapie książek starego typu, jedynie te z historią którą generowaliśmy wczesniej” – robi B (`ksiazki.js`).
 - 25.12: „Na nagrobkach mają być oczywiście być pod napisy ale dopiero my możemy przywrócić te napisy dowiadując się historii od ludzi” – zrobione w `difuntos.js`; dane o wyspie w `dane-wyspy.md` (proszę trzymać się ich w nowych kwestiach).

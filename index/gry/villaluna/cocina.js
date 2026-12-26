@@ -8,6 +8,7 @@ import {DOMY,KUCHNIE,DODATKI,NARZ} from './izby.js';
 import {W_,kij,obrecz} from './obejscia.js';
 import {GODZ} from './czas.js';
 import {wiatr} from './wiatr.js';
+import {chleb} from './pan.js';
 import {KUCHARZE,CZYNY,NAZWY,JARZYNY,FRIEGA} from './cocina-dane.js';
 import {stworzFregado,SLOWA_FREGADO} from './fregado.js';
 const {THREE,V,rng,macierz,daj,grupa,klocek,walec,toczony,kl,mix,scena}=X,{sin,cos,PI,abs,min,max,hypot,floor,atan2,sqrt}=Math,PR=.16;
@@ -85,7 +86,7 @@ const BUKA=()=>[0,1,2,3,4,5].map(i=>grupa(()=>{const a=i/6,b=(i+1)/6,L=.42,f=u=>
 const PRO=[[.006,0],[.010,-.09],[.055,-.15],[.088,-.22],[.082,-.29],[.040,-.335],[.004,-.345]];
 const SIATKA=rz=>{const g=grupa(()=>{const N=11,M=12,f=u=>{const a=u*(PRO.length-1),i=min(PRO.length-2,floor(a)),e=a-i;return[mix(PRO[i][0],PRO[i+1][0],e),mix(PRO[i][1],PRO[i+1][1],e)]};for(const s of [-1,1])for(let j=0;j<N;j++)for(let i=0;i<M;i++){const [ra,ya]=f(.17+.83*i/M),[rb,yb]=f(.17+.83*(i+1)/M),a=j/N*2*PI+s*i*.30,b=a+s*.30,p=V(sin(a)*ra,ya,cos(a)*ra),q=V(sin(b)*rb,yb,cos(b)*rb),d=q.clone().sub(p),l=new THREE.CylinderGeometry(.0021,.0021,d.length(),4);l.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(V(0,1,0),d.normalize()));daj('kolor',l,(p.x+q.x)/2,(p.y+q.y)/2,(p.z+q.z)/2,0,0,0,0xd8483a)}
     for(const e of [-1,1]){kij(0,0,e*.010,e*.006,-.10,e*.012,.0035,0xd8483a,'kolor');daj('kolor',obrecz(.013,.0035,10),e*.004,-.006,0,0,0,0,0xc03a30)}});
-  const t=grupa(()=>{if(rz==='pan'){X.w(macierz(.012,-.150,0,0,0,.16),()=>daj('kolor',new THREE.CapsuleGeometry(.030,.30,6,14),0,0,0,0,0,0,0xc08040));for(let i=0;i<5;i++)daj('kolor',klocek(.040,.004,.010),.045-i*.013,-.05-i*.055,.027,0,0,.6,0xf0d8a8)}else for(let i=0;i<6;i++){const a=i*2.4,d=i<3?.038:.036,y=i<3?-.325:-.262;X.w(macierz(sin(a)*d,y,cos(a)*d,a,rz==='zanahoria'?-1.2:0,0,.86),()=>W_[rz]?.())}});g.add(t);scena.add(g);g.tresc=t;return g};
+  const t=grupa(()=>{if(rz==='pan'){X.w(macierz(.012,-.150,-.024,0,0,.16),()=>chleb('barra',0,0,0,PI/2,1,0,0,PI/2))}else for(let i=0;i<6;i++){const a=i*2.4,d=i<3?.038:.036,y=i<3?-.325:-.262;X.w(macierz(sin(a)*d,y,cos(a)*d,a,rz==='zanahoria'?-1.2:0,0,.86),()=>W_[rz]?.())}});g.add(t);scena.add(g);g.tresc=t;return g};
 const MARCHEW=()=>[0,1,2,3,4,5,6].map(i=>plaster('zanahoria',i));
 
 export function stworzCocina(G){
@@ -163,7 +164,7 @@ export function stworzCocina(G){
     if((K.bul=(K.bul||0)-dt)<0&&wrze>.3&&K.p<T_){K.bul=.35+Math.random()*.5;G.dzw(K,'wrze')}
     /* siatka i to, co z niej wyłożone */for(const n of ['naranja','pan']){const g=K['b_'+n];if(K.nab[n]===nowy){const z=g||(K['b_'+n]=poloz(K,n));z.visible=!(zak[kto]&&zak[kto].st==='dom'&&zak[kto].rz===n&&(zak[kto].t||0)<3.4)}else if(g)g.visible=false}
     K.rece=wK?Rk:null;K.przy=przy}
-  const poloz=(K,n)=>{const y=K.yb+.414,g=grupa(()=>{if(n==='pan'){X.w(macierz(-.63,y+.034,.085,0,0,PI/2),()=>daj('kolor',new THREE.CapsuleGeometry(.032,.24,6,14),0,0,0,0,0,0,0xc08040));for(let i=0;i<5;i++)daj('kolor',klocek(.010,.004,.040),-.72+i*.045,y+.065,.085,.5,0,0,0xf0d8a8)}else for(const [x,z] of [[-.70,.06],[-.59,.055],[-.645,.12]])X.w(macierz(x,y,z,x*40),()=>W_.naranja())});K.gr.add(g);return g};
+  const poloz=(K,n)=>{const y=K.yb+.414,g=grupa(()=>{if(n==='pan'){chleb('barra',-.63,y+.002,.085,0,.86)}else for(const [x,z] of [[-.70,.06],[-.59,.055],[-.645,.12]])X.w(macierz(x,y,z,x*40),()=>W_.naranja())});K.gr.add(g);return g};
   function czysto(K){FR.czysto(K);K.p=0;K.s=0;K.nal=K.nalC=0;K.wG=0;K.je={};K.siad={};for(const i in K.tal)K.tal[i].nal=0}
   const mm=new THREE.Matrix4(),fig=q=>q.b.m.updateMatrixWorld();
   /* talerz i kto z niego je */

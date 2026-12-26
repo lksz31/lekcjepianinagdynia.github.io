@@ -1,0 +1,40 @@
+/* Szkic ze sceny 3D: kontury i kreskowanie liczą się z prawdziwych brył (głębia, normalne, światło z cieniem), a kolor jest jeden,
+   odbity trochę obok, jak w druku z dwóch kamieni. Wejście: scena, kamera, światło; wyjście: płótno. Używane tylko do robienia okładek. */
+import * as THREE from '../../vendor/three.module.min.js';
+const {hypot,atan2,sin,cos,abs,min,max,PI,floor,round}=Math;
+export const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+export function szkic({scena,kam,W=700,H=900,papier='#f3e9d3',tusz='#2b2622',kolor='#c8622e',ziarno=1,kontur=1,ren}){
+  const SS=2,w=W*SS,h=H*SS,rt=()=>new THREE.WebGLRenderTarget(w,h,{type:THREE.FloatType,minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter}),czyt=(mat,tlo)=>{const st=[];if(mat)scena.traverse(o=>{if(o.isMesh){st.push([o,o.material]);o.material=mat(o)}});const T=rt();ren.setRenderTarget(T);ren.setClearColor(tlo,1);ren.clear();ren.render(scena,kam);const b=new Float32Array(w*h*4);ren.readRenderTargetPixels(T,0,0,w,h,b);ren.setRenderTarget(null);T.dispose();for(const [o,m] of st)o.material=m;return b};
+  scena.updateMatrixWorld(true);let nid=1;scena.traverse(o=>{if(o.isMesh)o.userData.id=nid++});
+  /* jednym przebiegiem: normalna w świecie + numer bryły; osobno głębia; osobno światło */
+  const sh=(v,f,u={})=>new THREE.ShaderMaterial({uniforms:u,vertexShader:v,fragmentShader:f,side:THREE.DoubleSide}),VS='varying vec3 n;varying vec4 e;void main(){vec4 p=vec4(position,1.);vec3 q=normal;\n#ifdef USE_INSTANCING\np=instanceMatrix*p;q=mat3(instanceMatrix)*q;\n#endif\nn=normalize(mat3(modelMatrix)*q);e=modelViewMatrix*p;gl_Position=projectionMatrix*e;}';
+  const N=czyt(o=>sh(VS,'varying vec3 n;uniform float id;void main(){vec3 m=normalize(n);if(!gl_FrontFacing)m=-m;gl_FragColor=vec4(m,id);}',{id:{value:o.userData.id}}),0),D=czyt(()=>sh(VS,'varying vec4 e;void main(){gl_FragColor=vec4(-e.z,0.,0.,1.);}'),0);
+  const bial=new THREE.MeshLambertMaterial({color:0xffffff,side:THREE.DoubleSide}),L=czyt(()=>bial,0xffffff);
+  const ton=new Float32Array(w*h),id=new Uint16Array(w*h),dl=new Float32Array(w*h),mat={};scena.traverse(o=>{if(o.isMesh)mat[o.userData.id]=o.userData});
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(h-1-y)*w+x,j=y*w+x;id[j]=round(N[i*4+3])>nid?0:N[i*4]===0&&N[i*4+1]===0&&N[i*4+2]===0?0:round(N[i*4+3]);dl[j]=id[j]?D[i*4]:99;ton[j]=id[j]?min(1,L[i*4]*(1-(mat[id[j]]?.ciemny||0))):1}
+  const nor=(j,k)=>{const y=floor(j/w),x=j-y*w;return N[((h-1-y)*w+x)*4+k]};
+  /* ---------- kontury: gdzie kończy się bryła, gdzie łamie się płaszczyzna ---------- */
+  const kr=new Uint8Array(w*h);for(let y=2;y<h-2;y++)for(let x=2;x<w-2;x++){const j=y*w+x;let e=0;for(const d of [1,w]){const a=j-d,b=j+d;if(id[a]!==id[b]&&(mat[id[a]]?.gr??id[a])!==(mat[id[b]]?.gr??id[b]))e=2;else if(id[j]){const dd=abs(dl[a]+dl[b]-2*dl[j]);if(dd>.018*dl[j])e=2;else{const s=nor(a,0)*nor(b,0)+nor(a,1)*nor(b,1)+nor(a,2)*nor(b,2);if(s<.78&&!mat[id[j]]?.gladki)e=max(e,1)}}}kr[j]=e}
+  const m=new Uint8Array(w*h);for(let j=0;j<w*h;j++)m[j]=kr[j]?1:0;
+  for(let it=0,zm=1;zm&&it<12;it++){zm=0;for(const f of [0,1]){const us=[];for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const j=y*w+x;if(!m[j])continue;const p=[m[j-w],m[j-w+1],m[j+1],m[j+w+1],m[j+w],m[j+w-1],m[j-1],m[j-w-1]];let s=0,a=0;for(let k=0;k<8;k++){s+=p[k];if(!p[k]&&p[(k+1)%8])a++}if(s<2||s>6||a!==1)continue;if(f?p[0]*p[2]*p[6]||p[0]*p[4]*p[6]:p[0]*p[2]*p[4]||p[2]*p[4]*p[6])continue;us.push(j)}for(const j of us)m[j]=0;zm+=us.length}}
+  const SAS=[-1,1,-w,w,-w-1,-w+1,w-1,w+1],linie=[],uz=new Uint8Array(w*h),ile=j=>{let s=0;for(const d of SAS)s+=m[j+d];return s};
+  const idz=j=>{const l=[j];uz[j]=1;let ost=0;for(;;){let n=-1,nb=-9;for(const d of SAS){const k=j+d;if(!m[k]||uz[k])continue;const b=ost?(((d%w+w+w/2)%w-w/2)*((ost%w+w+w/2)%w-w/2)+round(d/w)*round(ost/w)):0;if(b>nb){nb=b;n=k}}if(n<0)break;ost=n-j;j=n;uz[j]=1;l.push(j)}return l};
+  for(const kon of [1,0])for(let j=w;j<w*h-w;j++)if(m[j]&&!uz[j]&&(!kon||ile(j)===1)){const l=idz(j);if(l.length>9)linie.push(l)}
+  /* ---------- papier i kolor ---------- */
+  const r=rng(77*ziarno),c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.fillStyle=papier;g.fillRect(0,0,W,H);
+  const kc=document.createElement('canvas');kc.width=W;kc.height=H;const kg=kc.getContext('2d'),kd=kg.createImageData(W,H),kk=new THREE.Color(kolor).convertLinearToSRGB(),R=[kk.r*255,kk.g*255,kk.b*255];
+  const sz=new Float32Array(64*64).map(()=>r()),szum=(x,y)=>{const X=x-floor(x),Y=y-floor(y),a=(floor(x)&63),b=(floor(y)&63),q=(i,j)=>sz[((b+j)&63)*64+((a+i)&63)];const u=X*X*(3-2*X),v=Y*Y*(3-2*Y);return(q(0,0)*(1-u)+q(1,0)*u)*(1-v)+(q(0,1)*(1-u)+q(1,1)*u)*v};
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const xs=min(w-1,max(0,(x-3)*SS+round((szum(x/9,y/9)-.5)*7))),ys=min(h-1,max(0,(y+2)*SS+round((szum(y/9+30,x/9)-.5)*7))),j=ys*w+xs,k=mat[id[j]]?.kol??(id[j]?0:scena.userData.tlo||0),o=(y*W+x)*4;const zi=szum(x/1.7,y/1.7)*.6+szum(x/26,y/7)*.4;kd.data[o]=R[0];kd.data[o+1]=R[1];kd.data[o+2]=R[2];kd.data[o+3]=k?255*k*min(1,max(0,(zi-.16)*4.2))*(.80+.20*szum(x/60,y/60)):0}
+  kg.putImageData(kd,0,0);g.globalCompositeOperation='multiply';g.drawImage(kc,0,0);
+  /* ---------- kreskowanie: kreski idą po powierzchni, w poprzek światła ---------- */
+  g.strokeStyle=g.fillStyle=tusz;g.lineCap='round';g.lineJoin='round';
+  const kier=(j,v)=>{const nx=nor(j,0),ny=nor(j,1),nz=nor(j,2);const u=mat[id[j]]?.wzdluz;let t;if(u)t=u;else if(abs(ny)>.8)t=[1,0,-.35];else t=[-nz,0,nx];if(v&&!u){t=abs(ny)>.8?[.35,0,1]:[nx*ny*-1,1-ny*ny,-ny*nz]}else if(v)t=[u[1]*nz-u[2]*ny,u[2]*nx-u[0]*nz,u[0]*ny-u[1]*nx];return t};
+  const E=kam.matrixWorldInverse.elements,ekr=t=>{const a=E[0]*t[0]+E[4]*t[1]+E[8]*t[2],b=E[1]*t[0]+E[5]*t[1]+E[9]*t[2],q=hypot(a,b)||1;return[a/q,-b/q]};
+  const wars=[[.80,5.2,0,.62],[.50,5.0,1,.62],[.30,4.2,0,.75],[.16,3.6,1,.80]];
+  for(const [prog,odst,v,gr] of wars)for(let y=0;y<H;y+=odst)for(let x=0;x<W;x+=odst*1.9){let X=(x+(r()-.5)*odst*1.6)*SS,Y=(y+(r()-.5)*odst*.9)*SS;let j=(Y|0)*w+(X|0);if(X<1||Y<1||X>=w-1||Y>=h-1||!id[j]||mat[id[j]]?.czysty)continue;const pr=prog+(szum(x/40,y/40)-.5)*.10;if(ton[j]>pr)continue;const i0=id[j],dlug=(9+r()*15)*SS,p=[[X/SS,Y/SS]];let zn=1;for(let s=0;s<dlug;s+=3){const [a,b]=ekr(kier(j,v));if(s===0)zn=1;X+=a*3*zn;Y+=b*3*zn;if(X<1||Y<1||X>=w-1||Y>=h-1)break;const k=(Y|0)*w+(X|0);if(id[k]!==i0||ton[k]>pr+.05||abs(dl[k]-dl[j])>.05*dl[j])break;j=k;p.push([X/SS+(szum(X/30,Y/30+v*9)-.5)*1.3,Y/SS+(szum(Y/30+5,X/30)-.5)*1.3])}
+    if(p.length<3)continue;g.globalAlpha=.62+.3*r();for(let i=1;i<p.length;i++){const t=i/p.length;g.lineWidth=gr*(1.25-t*.75);g.beginPath();g.moveTo(...p[i-1]);g.lineTo(...p[i]);g.stroke()}}
+  /* ---------- linia: nacisk zmienia się wzdłuż kreski, na końcach pióro trochę wyjeżdża ---------- */
+  for(const l of linie){let p=[];for(let i=0;i<l.length;i+=4)p.push([(l[i]%w)/SS,floor(l[i]/w)/SS]);p.push([(l.at(-1)%w)/SS,floor(l.at(-1)/w)/SS]);for(let n=0;n<3;n++)p=p.map((q,i)=>i&&i<p.length-1?[(p[i-1][0]+2*q[0]+p[i+1][0])/4,(p[i-1][1]+2*q[1]+p[i+1][1])/4]:q);const S=l.reduce((a,j)=>a+(kr[j]===2?1:0),0)/l.length,f0=r()*50,G=kontur*(S>.4?1.75:.95);if(p.length<3)continue;
+    if(S>.4&&p.length>6){const a=p[0],b=p[2],q=hypot(a[0]-b[0],a[1]-b[1])||1,o=2+r()*3;p.unshift([a[0]+(a[0]-b[0])/q*o,a[1]+(a[1]-b[1])/q*o])}
+    for(const pow of S>.4&&r()<.35?[0,1]:[0]){g.globalAlpha=pow?.45:.94;let d=0;for(let i=1;i<p.length;i++){const a=p[i-1],b=p[i];d+=hypot(a[0]-b[0],a[1]-b[1]);const n=szum(d/34+f0,pow*7),bx=(szum(d/22+f0,3)-.5)*(1.5+pow*3),by=(szum(d/22+f0,9)-.5)*(1.5+pow*3),bx0=(szum((d-hypot(a[0]-b[0],a[1]-b[1]))/22+f0,3)-.5)*(1.5+pow*3),by0=(szum((d-hypot(a[0]-b[0],a[1]-b[1]))/22+f0,9)-.5)*(1.5+pow*3);if(!pow&&n<.13)continue;g.lineWidth=G*(.45+n*1.15)*(pow?.6:1);g.beginPath();g.moveTo(a[0]+bx0,a[1]+by0);g.lineTo(b[0]+bx,b[1]+by);g.stroke()}}}
+  g.globalAlpha=1;g.globalCompositeOperation='source-over';return c}
