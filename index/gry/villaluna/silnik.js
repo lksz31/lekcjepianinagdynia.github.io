@@ -239,15 +239,15 @@ function zlej(cel=scena){if(cel===scena)kafelki();
   for(const kk in kosze){const l=kosze[kk],k=kk.split('|')[0],mt=mat[k],zInd=l.some(q=>q.ix),g=new THREE.BufferGeometry();let n=0,t=0;for(const q of l){n+=q.n;t+=q.ix?q.ix.length:q.n}
     const mapa=!mt||mt.map||mt.normalMap||mt.alphaMap||mt.bumpMap||mt.roughnessMap||mt.emissiveMap||mt.onBeforeCompile!==THREE.Material.prototype.onBeforeCompile,p=new Float32Array(n*3),nb=new Int16Array(n*6),u=mapa?new Float32Array(n*2):null;let ix=zInd?new(n>65535?Uint32Array:Uint16Array)(t):null,o=0,j=0;
     for(const q of l){p.set(q.p,o*3);nb.set(q.nb,o*6);if(u&&q.u)u.set(q.u,o*2);if(ix){if(q.ix)for(let i=0;i<q.ix.length;i++)ix[j++]=q.ix[i]+o;else for(let i=0;i<q.n;i++)ix[j++]=i+o}o+=q.n}
-    /* gęste siatki mają na końcu indeksu lżejsze postacie na daleko i do cieni; przełącza je widac.js */const D=t>5400&&PROSTE.has(k)?uprosc(p,nb,ix,n):null;if(D){ix=D.ix;g.userData.st=D.st;g.setDrawRange(...D.st[0])}
+    /* gęste siatki mają na końcu indeksu lżejsze postacie na daleko i do cieni; przełącza je widac.js */const D=t>5400&&PROSTE.has(k)?uprosc(p,nb,ix,n,cel.userData.jak):null;if(D){ix=D.ix;g.userData.lod=D.lod;g.setDrawRange(...D.lod.st[0])}
     const N=new THREE.InterleavedBuffer(nb,6);
     g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('normal',new THREE.InterleavedBufferAttribute(N,3,0,true));g.setAttribute('color',new THREE.InterleavedBufferAttribute(N,3,3,true));if(u)g.setAttribute('uv',new THREE.BufferAttribute(u,2));if(ix)g.setIndex(new THREE.BufferAttribute(ix,1));
     if(cel===scena){g.computeBoundingSphere();g.computeBoundingBox();for(const a of [g.attributes.position,N,g.attributes.uv,g.index])a?.onUpload(zapomnij)}
     kosze[kk]=null;const m=new THREE.Mesh(g,mt);if(!mt)czeka.push([m,k]);m.castShadow=!/^szyba|^lampa|^(szklo|zar|knot|kaluza)$/.test(k);m.receiveShadow=true;cel.add(m)}
   kosze={};for(let i=czeka.length;i--;)if(mat[czeka[i][1]]){czeka[i][0].material=mat[czeka[i][1]];czeka.splice(i,1)}
 }
-/* osobna, ruchoma rzecz: to, co zbuduje f, trafia do własnej grupy zamiast do wspólnych siatek */
-function grupa(f){const s=[kosze,pekiGrup,dachowki];kosze={};pekiGrup={};dachowki=[];uklad.push(new THREE.Matrix4());const g=new THREE.Group();try{f();zlej(g);zlejLiscie(g);if(dachowki.length)dachy(g)}finally{uklad.pop();[kosze,pekiGrup,dachowki]=s}return g}
+/* osobna, ruchoma rzecz: to, co zbuduje f, trafia do własnej grupy zamiast do wspólnych siatek; jak: własne progi uproszczeń, {oczka,progi} z prosciej.js */
+function grupa(f,jak){const s=[kosze,pekiGrup,dachowki];kosze={};pekiGrup={};dachowki=[];uklad.push(new THREE.Matrix4());const g=new THREE.Group();if(jak)g.userData.jak=jak;try{f();zlej(g);zlejLiscie(g);if(dachowki.length)dachy(g)}finally{uklad.pop();[kosze,pekiGrup,dachowki]=s}return g}
 const skl=.42; // powtórzeń tekstury na metr
 function klocek(a,b,c,k=skl){const g=new THREE.BoxGeometry(a,b,c),u=g.attributes.uv,n=g.attributes.normal,p=g.attributes.position;for(let i=0;i<u.count;i++){const X=p.getX(i),Y=p.getY(i),Z=p.getZ(i),nx=Math.abs(n.getX(i)),ny=Math.abs(n.getY(i));nx>.5?u.setXY(i,Z*k,Y*k):ny>.5?u.setXY(i,X*k,Z*k):u.setXY(i,X*k,Y*k)}return g}
 /* jedna deska długości a: słoje biegną wzdłuż, a rowki tekstury nigdy jej nie przecinają */

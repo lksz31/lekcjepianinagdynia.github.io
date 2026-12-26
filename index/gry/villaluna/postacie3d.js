@@ -2,6 +2,7 @@
    Przód patrzy w +z, stopy stoją na y = 0, wysokość to około 1. Farba (paski, uśmiech, łaty) liczy się w shaderze, więc jest ostra. */
 import * as THREE from 'three';
 import {barwy,uszy,ubierz,SZYJA} from './wyglad.js';
+import {lzej} from './prosciej.js';
 const {hypot,sin,cos,max,min,abs,PI,exp,sqrt}=Math,kl=(x,a=0,b=1)=>max(a,min(b,x)),K0=h=>new THREE.Color(h);
 /* wersja bliższa naturze (Villaluna): naturalne umaszczenie, smuklejsza sylwetka, wyraźny pysk, oczy z tęczówką i powieką, futro */
 const NATUR={0xbfe0c6:0xa98a64,0xd4ecd8:0xcbb08c,0xe9f3ea:0xc4a880,0x4a4266:0x37333a,0x8f82b8:0x7d7680,0x8fa9c9:0x75818c,0xd9e5f2:0xc3c9cc,0xf9d75c:0xe9c65a,0x7d9ce8:0x62805c,0x92aef0:0x86a077,0x6c8bdd:0x4a6648,0x4c68b4:0x384c34,0x41579c:0x34442f,0xee8e98:0x9f6a55,0xf5a7ae:0xbb8a70,0xe37a87:0x7c4a3c,0xb85a68:0x6a3c32,0xa84a58:0x5f342c,0x9fafc4:0x8d8d8f,0xb9b2c2:0xa79c98,0xf0a3a6:0xb98f88,0xf8b72e:0xdc8a34,0xffd070:0xf1dfc4,0xffd98a:0xf3dcbc,0xf7e08a:0xcdb98a,0xe3bb3c:0x9a7d4c,0xf0cb62:0xb09462,0xd9692e:0xc0602c,0xb5623a:0x9a5534,0xf29bb2:0xdca0a4,0xf9cfd6:0xf0dcd8};
@@ -178,7 +179,7 @@ export const MIESZKANCY=['benito','carmen','nico','trini','rosa','maria','luis',
 const gotowe=new Map(),siatki=new Map();
 const _mr=new THREE.Matrix4(),_ms=new THREE.Matrix4(),_mt=new THREE.Matrix4(),_q=new THREE.Quaternion(),[_P,_u,_v,_w,_E,_d]=[...Array(6)].map(()=>new THREE.Vector3());
 export function postac3d(nazwa,wys,swiat,wyg=null){
-  const rl=!!swiat.real,kl0=nazwa+(rl?'·r':'')+(wyg?JSON.stringify(wyg):'');let g=gotowe.get(kl0);if(!g){real=rl;try{g=wyrzezb(nazwa,rl?wyg:null)}finally{real=false;mapaK=null}gotowe.set(kl0,g)}
+  const rl=!!swiat.real,kl0=nazwa+(rl?'·r':'')+(wyg?JSON.stringify(wyg):'');let g=gotowe.get(kl0);if(!g){real=rl;try{g=wyrzezb(nazwa,rl?wyg:null)}finally{real=false;mapaK=null}/* z daleka i do cieni lżejsza siatka; małe zwierzę dostaje ją bliżej */lzej(g.geo,wys,{oczka:[.028*wys,.075*wys],progi:[max(5,22*wys),52*wys]});gotowe.set(kl0,g)}
   const ruch={value:new THREE.Vector4()},uBez={value:new THREE.Vector3()},uGl={value:new THREE.Matrix3()},m=new THREE.MeshStandardMaterial({vertexColors:true,roughness:rl?.72:.58}),gr=new THREE.Group(),{ile,osie}=g;
   /* ręce: każda ma cel dłoni. Bez zadania cel wynika z kąta (ruch.z i ruch.w: 0 – opuszczona, −1.5 – w przód, −3 – w górę),
      a chw[i] prowadzi dłoń tam, gdzie naprawdę jest uchwyt. Łokieć zgina się sam, na zewnątrz ciała. */

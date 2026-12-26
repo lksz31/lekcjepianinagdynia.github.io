@@ -4,6 +4,8 @@ import {graj} from './nagrania.js';
 import {THREE,V,kl,mix,gl,rng,daj,grupa,scena,slonceU,slonceK,przeszkody,WYDEPTANE,dotyk} from './silnik.js';
 import {GODZ} from './czas.js';
 import {postac3d} from './postacie3d.js';
+import {zawczasu} from './zawczasu.js';
+import {lzej} from './prosciej.js';
 import {ziemia,grunt,CIOCIA} from './swiat.js';import {trasa} from './chodzenie.js';
 const {sin,cos,PI,atan2,hypot,min,max,abs,floor,sqrt}=Math;
 const OD=22,DO=5.6,NOC=(DO+24-OD)*GODZ;
@@ -29,9 +31,10 @@ function igly(ile,c,R,gdzie,kier,r,dl,gr,roz=.26){const P=[],N=[],K=[],X=[],u=V(
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));g.setAttribute('color',new THREE.Float32BufferAttribute(K,3));g.setIndex(X);return g}
 let WZ=null;
 function wzor(){const r=rng(77),N=dotyk?850:1500,m=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.62,side:THREE.DoubleSide});
-  return{m,tul:igly(N,[0,.345,-.08],[.268,.228,.410],n=>n.y>-.16-.22*abs(n.x)&&!(n.z>.90&&n.y<.42),n=>n.multiplyScalar(.62).add(V(0,.10,-.66)),r,.175,.0082),
-    glowa:igly(N*.42|0,[0,.51,-.13],[.41,.375,.36],n=>n.y>.42&&n.z<.50+.16*cos(n.x*3),n=>n.multiplyScalar(.70).add(V(0,.30,-.70)),r,.27,.0160),
-    kula:igly(N*1.5|0,[0,0,0],[.088,.081,.092],()=>true,n=>n,r,.044,.0022,.80),sr:grupa(()=>J(.086,.079,.090,0,0,0,0x4c3826))}}
+  /* igły z kilku metrów mają mniej boków, a rzucają cień jako garść kresek */const lz=(g,s)=>lzej(g,s,{oczka:[.004,.012,.035],progi:[2.5,7,20]});
+  return{m,tul:lz(igly(N,[0,.345,-.08],[.268,.228,.410],n=>n.y>-.16-.22*abs(n.x)&&!(n.z>.90&&n.y<.42),n=>n.multiplyScalar(.62).add(V(0,.10,-.66)),r,.175,.0082),SKT),
+    glowa:lz(igly(N*.42|0,[0,.51,-.13],[.41,.375,.36],n=>n.y>.42&&n.z<.50+.16*cos(n.x*3),n=>n.multiplyScalar(.70).add(V(0,.30,-.70)),r,.27,.0160),SKG),
+    kula:lz(igly(N*1.5|0,[0,0,0],[.088,.081,.092],()=>true,n=>n,r,.044,.0022,.80),1),sr:grupa(()=>J(.086,.079,.090,0,0,0,0x4c3826))}}
 function jez(s){WZ??=wzor();const g=new THREE.Group(),sw={slonceU,slonceK,real:true},T=postac3d('jezT',SKT,sw),G=postac3d('jezG',SKG,sw),siat=(q,na)=>{const m=new THREE.Mesh(q,WZ.m);na.add(m);return m},tul=new THREE.Group(),glowa=new THREE.Group(),kula=WZ.sr.clone();
   siat(WZ.tul,T.m);siat(WZ.glowa,G.m);siat(WZ.kula,kula);tul.add(T.m);G.m.position.y=-.5*SKG;glowa.add(G.m);g.add(tul,glowa,kula);
   g.traverse(m=>{if(m.isMesh){m.castShadow=m!==T.futro&&m!==G.futro;m.receiveShadow=true}});g.scale.setScalar(s);g.visible=false;scena.add(g);return{g,s,tul,glowa,kula,T,G}}
@@ -54,6 +57,7 @@ function gdzie(q,t,dz){const W=q.dr;t-=W.od;if(t<=0||t>=W.T*W.ile)return null;co
 const pun=(q,d)=>{const p=q.dr.c.getPointAt(kl(d/q.dr.D,0,1));return[p.x,p.z]};
 function buduj(){L=[];RODY.forEach((R,nr)=>{const gn=gniazdo(R.gn,nr,R.l[0]),dr=przygotuj(R,nr);for(let i=0;i<=(R.mlode||0);i++){const q={nr,i,R,dr,gn,...jez(i?.62-.04*(i%2):1.18),x:0,z:0,y:0,k:0,krok:0,u:0,cel:0,op:0,spok:0,nowe:1,poza:'',f:h3(nr,i,9)*6.28,nast:0};L.push(q);
     przeszkody.push({zywy:1,get x(){return q.x},get z(){return q.z},get y(){return q.y},get r(){return q.g.visible&&!q.nie?.10*q.s:0}})}})}
+zawczasu('erizos',()=>[()=>{WZ??=wzor()},()=>{if(!L)buduj()}]);
 
 /* gdzie jest jeż, który zszedł ze swojej ścieżki: na rękach, w domu, w który go wniesiono, albo w drodze do miejsca, gdzie ścieżka na niego czeka */
 function pozaDroga(q,dt,X,Z,K,lu){if(q.nie)return[q.nie.x,q.nie.z,q.nie.k];const naj=lu.reduce((a,o)=>min(a,hypot(o.x-q.x,o.z-q.z)),99);

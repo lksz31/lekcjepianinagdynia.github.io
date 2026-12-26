@@ -3,26 +3,36 @@
 import * as X from './silnik.js';
 import {MLYN} from './molino.js';
 import * as W from './swiat.js';
+import {zawczasu} from './zawczasu.js';
 import {SCHODY_PIESZO} from './port.js';
 import {SCH,naSchodach,doUV} from './klif.js';
 import {KRAS,jezD,bagD,strumyk} from './kras.js';
 import {gdzie,mokroD,naKladce} from './dorzecze.js';
 import {naMogocie,naMostku,przyMostku,PRZEZ_MOSTEK} from './mogot.js';import {FARO} from './faro.js';
 const X0=-196,Z0=-98,SZ=432,WY=334,N=SZ*WY,ix=(x,z)=>Math.round(x-X0)+Math.round(z-Z0)*SZ,srX=i=>X0+i%SZ,srZ=i=>Z0+(i/SZ|0);
-const stan=new Int8Array(N),wys=new Float32Array(N),kosz=new Float32Array(N),g=new Float32Array(N),skad=new Int32Array(N),czas=new Int32Array(N),zam=new Int32Array(N);let bieg=0,kubly=null;
+const stan=new Int8Array(N),wys=new Float32Array(N),kosz=new Float32Array(N),g=new Float32Array(N),skad=new Int32Array(N),czas=new Int32Array(N),zam=new Int32Array(N);let bieg=0,kubly=null,mury=null;
 const naMoscie=(x,z)=>Math.abs(z-X.MOST.z)<=1&&x>X.MOST.a-1.4&&x<X.MOST.b+1.4,naPomoscie=(x,z)=>Math.abs(x-73)<1.05&&z<-61.5&&z>-85.3||x>73&&x<77.2&&z<-79.4&&z>-85.3;
 const wysokosc=(x,z)=>naMoscie(x,z)?W.grunt(x,z,X.MOST.y+1):naPomoscie(x,z)?W.grunt(x,z,X.MORZE+2):naKladce(x,z)?W.grunt(x,z,W.ziemia(x,z)+1.5):W.ziemia(x,z);
-function przygotuj(){kubly=new Map();for(const p of [...X.przeszkody,...OMIJAJ.map(([x,z,r])=>({x,z,r}))]){if(p.zywy||!p.r||p.poz)continue;const r=p.r+.34;for(let a=Math.floor((p.x-r)/8);a<=Math.floor((p.x+r)/8);a++)for(let b=Math.floor((p.z-r)/8);b<=Math.floor((p.z+r)/8);b++){const k=a+','+b;(kubly.get(k)||kubly.set(k,[]).get(k)).push([p.x,p.z,r])}}}
+/* przeszkody i ściany rozłożone w kratkach co 8 m, żeby pole sprawdzało tylko swoją okolicę */
+function przygotuj(){mury=new Map();for(const s of W.sciany){if(s.poz)continue;const r=s.r+.54;for(let a=Math.floor((Math.min(s.x1,s.x2)-r)/8);a<=Math.floor((Math.max(s.x1,s.x2)+r)/8);a++)for(let b=Math.floor((Math.min(s.z1,s.z2)-r)/8);b<=Math.floor((Math.max(s.z1,s.z2)+r)/8);b++){const k=a+','+b;(mury.get(k)||mury.set(k,[]).get(k)).push(s)}}
+  kubly=new Map();for(const p of [...X.przeszkody,...OMIJAJ.map(([x,z,r])=>({x,z,r}))]){if(p.zywy||!p.r||p.poz)continue;const r=p.r+.34;for(let a=Math.floor((p.x-r)/8);a<=Math.floor((p.x+r)/8);a++)for(let b=Math.floor((p.z-r)/8);b<=Math.floor((p.z+r)/8);b++){const k=a+','+b;(kubly.get(k)||kubly.set(k,[]).get(k)).push([p.x,p.z,r])}}}
 function wolne(i){ // 1 – można stanąć, 2 – nie
   if(stan[i])return stan[i]===1;if(!kubly)przygotuj();const x=srX(i),z=srZ(i),h=wys[i]=wysokosc(x,z),most=naMoscie(x,z)||naPomoscie(x,z);let ok=true;/* mostek i ścieżka na mogot mają stałą drogę; do siatki należy tylko łąka przed drzwiami latarni */if(naMogocie(x,z,3)&&!(Math.hypot(x-FARO.x,z-FARO.z)<5.6&&z>FARO.z+2)||przyMostku(x,z)&&z<-59){stan[i]=2;return false}
   if(!most){if(h<X.MORZE+.12&&z<-40)ok=false;else if(gdzie(x,z)>=0&&!naKladce(x,z)&&mokroD(x,z)<.25)ok=false;else if(z>-66&&Math.abs(x-X.srodekRzeki(z))<28&&h<X.lustroRzeki(z)+.1)ok=false;else if(x>-2&&x<92&&z>45&&z<112&&(jezD(x,z)<.3||bagD(x,z)<.2||x>34&&x<KRAS.x0&&Math.abs(z-strumyk(x))<(x>40.4&&x<46?3:1.2)&&Math.abs(x-KRAS.brod)>.8||h<-18&&h<X.lustroRzeki(z)+.2))ok=false;
     // schody mają własną, stałą drogę (łącznik), więc pola pod nimi i przy krawędzi nie należą do siatki
     else if(x>50&&x<84&&z<-22&&z>-56){const [u,v]=doUV(x,z);if(u>-SCH.L-SCH.sp-.8&&u<SCH.L+SCH.sp+.8&&v>6.2&&v<SCH.v0+SCH.sz*SCH.n+1.2||u<-9&&u>-15.4&&v>4.4&&v<13.4)ok=false}}
   if(ok&&!naMoscie(x,z))for(const [a,b,r] of kubly.get(Math.floor(x/8)+','+Math.floor(z/8))||[])if((x-a)**2+(z-b)**2<r*r){ok=false;break}
-  if(ok&&!most)for(const s of W.sciany){if(s.poz)continue;const u=s.x2-s.x1,v=s.z2-s.z1,t=X.kl(((x-s.x1)*u+(z-s.z1)*v)/(u*u+v*v)),r=s.r+.52;if((x-s.x1-u*t)**2+(z-s.z1-v*t)**2<r*r){ok=false;break}}
+  if(ok&&!most)for(const s of mury.get(Math.floor(x/8)+','+Math.floor(z/8))||[]){const u=s.x2-s.x1,v=s.z2-s.z1,t=X.kl(((x-s.x1)*u+(z-s.z1)*v)/(u*u+v*v)),r=s.r+.52;if((x-s.x1-u*t)**2+(z-s.z1-v*t)**2<r*r){ok=false;break}}
   kosz[i]=most||Math.hypot(x,z)<X.PLAC+1?1:X.odDrogi(x,z)<2.2?1:1.75;stan[i]=ok?1:2;return ok}
 /* teren albo przeszkody się zmieniły (działka gracza): okolica liczy się od nowa */
 export function odswiezSiatke(x,z,r){kubly=null;for(let b=Math.floor(z-r);b<=z+r;b++)for(let a=Math.floor(x-r);a<=x+r;a++){const i=ix(a,b);if(i>=0&&i<N)stan[i]=0}kat.fill(0)}
+/* Cała siatka liczy się zawczasu, w menu; dawniej każde pole liczyło się dopiero, gdy ktoś szukał drogi, i gra na chwilę stawała. Przeszkody i ściany,
+   które doszły albo znikły między menu a pierwszą drogą, liczą się od nowa tylko w swojej okolicy */
+let znane=null;const RZ=6;
+zawczasu('chodzenie',()=>Array.from({length:Math.ceil(WY/RZ)},(_,k)=>()=>{znane??=[new Set(X.przeszkody),new Set(W.sciany)];for(let i=k*RZ*SZ;i<Math.min(N,(k+1)*RZ*SZ);i++)wolne(i)}));
+const zeruj=(x0,z0,x1,z1)=>{for(let b=Math.floor(z0)-1;b<=z1+1;b++)for(let a=Math.floor(x0)-1;a<=x1+1;a++){const u=a-X0,v=b-Z0;if(u>=0&&v>=0&&u<SZ&&v<WY)stan[u+v*SZ]=0}};
+function dolozone(){const [P,S]=znane;znane=null;kubly=null;const f=p=>{if(p.zywy||!p.r||p.poz)return;const r=p.r+.4;zeruj(p.x-r,p.z-r,p.x+r,p.z+r)},s=q=>{if(q.poz)return;const r=q.r+.6;zeruj(Math.min(q.x1,q.x2)-r,Math.min(q.z1,q.z2)-r,Math.max(q.x1,q.x2)+r,Math.max(q.z1,q.z2)+r)};
+  const T=new Set(X.przeszkody),U=new Set(W.sciany);for(const p of T)if(!P.has(p))f(p);for(const p of P)if(!T.has(p))f(p);for(const q of U)if(!S.has(q))s(q);for(const q of S)if(!U.has(q))s(q);for(const [x,z,r] of OMIJAJ)f({x,z,r});kat.fill(0)}
 const NACH=1.0,przejscie=(a,b,d)=>wolne(b)&&Math.abs(wys[a]-wys[b])<=NACH*d;
 /* zakątek: kilka wolnych pól za stołem albo między płotem a ścianą, z których nie ma wyjścia; droga się tam nie zaczyna ani nie kończy */
 const kat=new Int8Array(N);
@@ -47,13 +57,16 @@ function przezMost(w,x1,z1){const o=[],K=[X.MOST.a-1,X.MOST.b+1];let p={x:x1,z:z
 /* miejsca, które mieszkańcy omijają, choć nic tam na stałe nie stoi (na przykład postój wozu): [x,z,promień] */
 export const OMIJAJ=[];
 export function trasa(x1,z1,x2,z2){const t=trasa0(x1,z1,x2,z2);return t&&przezMost(t,x1,z1)}
+/* kolejka: kopiec w tablicy, posortowany po F (długość drogi i tego, co zostało) */
+const F=new Float64Array(N);let kop=new Int32Array(1<<16),nk=0;
+function doK(k){if(nk===kop.length){const w=new Int32Array(nk*2);w.set(kop);kop=w}const f=F[k];let i=nk++;while(i){const o=i-1>>1;if(F[kop[o]]<=f)break;kop[i]=kop[o];i=o}kop[i]=k}
+function zK(){const w=kop[0],k=kop[--nk];if(nk){const f=F[k];let i=0;for(;;){let d=2*i+1;if(d>=nk)break;if(d+1<nk&&F[kop[d+1]]<F[kop[d]])d++;if(F[kop[d]]>=f)break;kop[i]=kop[d];i=d}kop[i]=k}return w}
 function trasa0(x1,z1,x2,z2){
-  if(!kubly)przygotuj();const s=najblizsze(x1,z1),c=najblizsze(x2,z2);if(s<0||c<0)return null;if(prosto(x1,z1,x2,z2))return[{x:x2,z:z2}];
-  bieg++;const kop=[s],f=new Map(),cx=c%SZ,cz=c/SZ|0,hh=i=>Math.hypot(i%SZ-cx,(i/SZ|0)-cz);g[s]=0;czas[s]=bieg;skad[s]=-1;f.set(s,hh(s));let n=0;
-  const wgl=i=>f.get(i),do_=k=>{let i=kop.length;kop.push(k);while(i){const o=i-1>>1;if(wgl(kop[o])<=wgl(k))break;kop[i]=kop[o];i=o}kop[i]=k},zd=()=>{const w=kop[0],k=kop.pop();if(kop.length){let i=0;for(;;){let d=2*i+1;if(d>=kop.length)break;if(d+1<kop.length&&wgl(kop[d+1])<wgl(kop[d]))d++;if(wgl(kop[d])>=wgl(k))break;kop[i]=kop[d];i=d}kop[i]=k}return w};
-  while(kop.length&&n++<60000){const a=zd();if(zam[a]===bieg)continue;zam[a]=bieg;if(a===c)break;const ax=a%SZ,az=a/SZ|0,lk=lacznik()[a];
-    if(lk&&zam[lk[0]]!==bieg){const b=lk[0],q=g[a]+lk[2];if(czas[b]!==bieg||g[b]>q){czas[b]=bieg;g[b]=q;skad[b]=a;f.set(b,q+hh(b));do_(b)}}
-    for(let u=-1;u<2;u++)for(let v=-1;v<2;v++){if(!u&&!v)continue;const i=ax+u,j=az+v;if(i<0||j<0||i>=SZ||j>=WY)continue;const b=i+j*SZ,d=u&&v?1.4142:1;if(zam[b]===bieg||!przejscie(a,b,d)||u&&v&&!(wolne(ax+u+az*SZ)&&wolne(ax+(az+v)*SZ)))continue;const q=g[a]+d*kosz[b];if(czas[b]===bieg&&g[b]<=q)continue;czas[b]=bieg;g[b]=q;skad[b]=a;f.set(b,q+hh(b));do_(b)}}
+  if(znane)dolozone();if(!kubly)przygotuj();const s=najblizsze(x1,z1),c=najblizsze(x2,z2);if(s<0||c<0)return null;if(prosto(x1,z1,x2,z2))return[{x:x2,z:z2}];
+  bieg++;const cx=c%SZ,cz=c/SZ|0,hh=i=>{const u=i%SZ-cx,v=(i/SZ|0)-cz;return Math.sqrt(u*u+v*v)},LK=lacznik();g[s]=0;czas[s]=bieg;skad[s]=-1;F[s]=hh(s);nk=0;doK(s);let n=0;
+  while(nk&&n++<60000){const a=zK();if(zam[a]===bieg)continue;zam[a]=bieg;if(a===c)break;const ax=a%SZ,az=a/SZ|0,lk=LK[a];
+    if(lk&&zam[lk[0]]!==bieg){const b=lk[0],q=g[a]+lk[2];if(czas[b]!==bieg||g[b]>q){czas[b]=bieg;g[b]=q;skad[b]=a;F[b]=q+hh(b);doK(b)}}
+    for(let u=-1;u<2;u++)for(let v=-1;v<2;v++){if(!u&&!v)continue;const i=ax+u,j=az+v;if(i<0||j<0||i>=SZ||j>=WY)continue;const b=i+j*SZ,d=u&&v?1.4142:1;if(zam[b]===bieg||!przejscie(a,b,d)||u&&v&&!(wolne(ax+u+az*SZ)&&wolne(ax+(az+v)*SZ)))continue;const q=g[a]+d*kosz[b];if(czas[b]===bieg&&g[b]<=q)continue;czas[b]=bieg;g[b]=q;skad[b]=a;F[b]=q+hh(b);doK(b)}}
   if(zam[c]!==bieg)return null;const l=[],LC=lacznik();for(let i=c;i>=0;i=skad[i]){l.unshift({x:srX(i),z:srZ(i),d:kosz[i]===1});const q=LC[skad[i]];if(q&&q[0]===i&&Math.hypot(srX(i)-srX(skad[i]),srZ(i)-srZ(skad[i]))>2)for(let j=q[1].length;j--;)l.unshift({x:q[1][j].x,z:q[1][j].z,s:1})}l[0]={x:x1,z:z1};
   /* zakręty prostują się, ale droga bita zostaje drogą: skróty najwyżej 12 m */
   const w=[];for(let i=0;i<l.length-1;){if(l[i].s||l[i+1].s){w.push(l[++i]);continue}let j=Math.min(l.length-1,i+(l[i].d?7:14));for(let q=i+1;q<=j;q++)if(l[q].s){j=q-1;break}while(j>i+1&&!prosto(l[i].x,l[i].z,l[j].x,l[j].z))j--;w.push(l[j]);i=j}/* cel bywa tuż przy ścianie (czyjś próg), więc ostatni krok jest zawsze prosty */

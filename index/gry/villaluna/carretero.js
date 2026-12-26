@@ -4,6 +4,7 @@
    S.tal = {k: dla kogo, c: kolor, m: {madera, hierro} – ile już przyniesiono, n: który krok (brak – jeszcze zbieramy)}.
    Krok liczy gospodarz, a ruch w jego trakcie każde urządzenie samo. Gotowy wóz trafia do S.wozy (woz.js).
    Miejsce: przy warsztacie Pedra, od strony pola (MJ); kozły stoją tam zawsze, oparte przy ścianie. */
+import {zawczasu} from './zawczasu.js';
 import {graj} from './nagrania.js';
 import * as X from './silnik.js';
 import * as W from './swiat.js';
@@ -50,6 +51,7 @@ export function stworzCarretero({ja,P,S,nr,osoby,npc,gosc,zrob,rozglos,dar,rozm,
   let G=null,T=0,cz=0,ost=-1;const c={},Z={n:-1,f:'',t:0,droga:null,ma:null,pr:null},_i=new THREE.Matrix4(),_q=V(),_v=V(),_w=V(),tal=()=>S()?.tal,pedro=()=>npc.pedro;
   const suma=t=>t.m.madera>=POTRZEBA.madera&&t.m.hierro>=POTRZEBA.hierro,robota=t=>t&&t.n!==undefined;
   /* ---------- budowa ---------- */
+  zawczasu('carretero',()=>{if(!G)zbuduj()});
   function zbuduj(){G=new THREE.Group();G.position.set(MJ.x,W.grunt(MJ.x,MJ.z),MJ.z);G.rotation.y=MJ.k;scena.add(G);const r=rng(912),d=(n,f)=>{const g=c[n]=new THREE.Group();g.rotation.order='YXZ';g.add(grupa(f));G.add(g);g.visible=false};
     d('koz0',koziolek);d('koz1',koziolek);for(const [i,z] of kozioly.entries())ustawR(c['koz'+i],z);
     /* przechylana reszta: to, co już przybite */c.woz=new THREE.Group();G.add(c.woz);

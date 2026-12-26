@@ -5,7 +5,6 @@
 import {THREE,rend,scena,kam,SW,TERU,slonce,slonceU} from './silnik.js';
 import {DOMY} from './izby.js';
 import {wnetrza} from './swiat.js';
-import {PROGI} from './prosciej.js';
 const {min,max,abs,floor,ceil,hypot}=Math;
 const domy=[],spis=new Map(),kula=new THREE.Sphere(),pud=new THREE.Box3(),fr=new THREE.Frustum(),mP=new THREE.Matrix4();
 /* m: z układu świata do układu domu; a, b: pół szerokości i pół głębokości po obrysie; otw: dziury w ścianach [x1,z1,x2,z2,nx,nz], n na zewnątrz */
@@ -28,13 +27,13 @@ function przejrzyj(){for(const o of spis.keys()){let r=o;while(r.parent)r=r.pare
       if(o.isInstancedMesh){if(o.instanceMatrix.usage!==THREE.StaticDrawUsage||o.count>40000){zle.add(o);return}if(!g.boundingBox&&g.attributes.position.array)g.computeBoundingBox();if(g.boundingBox){if(!o.boundingBox)o.computeBoundingBox();l=o.boundingBox}}
       else if(g.isInstancedBufferGeometry){zle.add(o);if(o.userData.futro)futra.push(o);return}
       else{if(!g.boundingBox&&g.attributes.position.array)g.computeBoundingBox();l=g.boundingBox}
-      if(!l||l.isEmpty()){zle.add(o);return}const q={o,l,g,st:g.userData.st,n:0,wew:null,wer:o.isInstancedMesh?o.instanceMatrix.version:0,k:[NaN,0,0,0,0,0],b:new Float32Array(6),c:[0,0,0],r:0,pod:false,ma:0};spis.set(o,q);if(q.st)haki(q)}
+      if(!l||l.isEmpty()){zle.add(o);return}const q={o,l,g,lod:g.userData.lod,n:0,wew:null,wer:o.isInstancedMesh?o.instanceMatrix.version:0,k:[NaN,0,0,0,0,0],b:new Float32Array(6),c:[0,0,0],r:0,pod:false,ma:0};spis.set(o,q);if(q.lod)haki(q)}
     for(const q of o.children)f(q)};f(scena)}
 /* lżejsza siatka na czas jednego rysowania: ta sama bryła bywa u kilku rzeczy naraz, więc zaraz potem wraca pełna */
-function haki(q){const {o,g,st}=q,p=st[0],br=o.onBeforeRender,bs=o.onBeforeShadow,na=n=>{const s=st[n];g.setDrawRange(s[0],s[1])};
-  o.onBeforeRender=function(r,s,c,ge,m,gr){br.call(o,r,s,c,ge,m,gr);if(q.n&&c===kam)na(q.n)};o.onAfterRender=()=>g.setDrawRange(p[0],p[1]);
-  /* piksel mapy cienia ma 2 cm, więc drobniejszych szczegółów i tak w niej nie widać; w izbie piksel jest mniejszy */o.onBeforeShadow=function(r,b,c,k,ge,m,gr){bs.call(o,r,b,c,k,ge,m,gr);na(wDomu||widac.pelne?q.n:max(1,q.n))};o.onAfterShadow=o.onAfterRender}
-function pudelko(q){const e=q.o.matrixWorld.elements,k=q.k;if(q.o.geometry!==q.g){q.g=q.o.geometry;if(!q.g.boundingBox)q.g.computeBoundingBox();q.l=q.g.boundingBox;k[0]=NaN}
+function haki(q){q.hak=1;const o=q.o,br=o.onBeforeRender,bs=o.onBeforeShadow,na=n=>{if(!q.lod)return;const s=q.lod.st[n];q.g.setDrawRange(s[0],s[1])};
+  o.onBeforeRender=function(r,s,c,ge,m,gr){br.call(o,r,s,c,ge,m,gr);if(q.n&&c===kam)na(q.n)};o.onAfterRender=()=>na(0);
+  /* piksel mapy cienia ma 2 cm, więc drobniejszych szczegółów i tak w niej nie widać; w izbie piksel jest mniejszy */o.onBeforeShadow=function(r,b,c,k,ge,m,gr){bs.call(o,r,b,c,k,ge,m,gr);na(wDomu||widac.pelne||!q.lod?q.n:max(q.lod.cien,q.n))};o.onAfterShadow=o.onAfterRender}
+function pudelko(q){const e=q.o.matrixWorld.elements,k=q.k;if(q.o.geometry!==q.g){q.g=q.o.geometry;if(!q.g.boundingBox)q.g.computeBoundingBox();q.l=q.g.boundingBox;k[0]=NaN;q.n=0;q.lod=q.g.userData.lod;if(q.lod&&!q.hak)haki(q)}
   if(k[0]===e[12]&&k[1]===e[13]&&k[2]===e[14]&&k[3]===e[0]&&k[4]===e[5]&&k[5]===e[6])return;k[0]=e[12];k[1]=e[13];k[2]=e[14];k[3]=e[0];k[4]=e[5];k[5]=e[6];
   pud.copy(q.l).applyMatrix4(q.o.matrixWorld);const {min:a,max:b}=pud,m=.12;q.b.set([a.x-m,a.y-m,a.z-m,b.x+m,b.y+m,b.z+m]);q.c[0]=(a.x+b.x)/2;q.c[1]=(a.y+b.y)/2;q.c[2]=(a.z+b.z)/2;q.r0=hypot(b.x-a.x,b.y-a.y,b.z-a.z)/2;q.r=q.r0+m*1.8;
   /* to, co leży pod ziemią (piwnica, jaskinia), widać przez właz albo otwór w skale */if(dol)q.pod=b.y<goraTu(q.c[0],q.c[2])+.3;
@@ -69,11 +68,11 @@ function przygotuj(){const p=kam.position;czynne=[];wDomu=null;for(const d of do
     /* na wylot: okno od strony oka i dziura po drugiej stronie, przez którą widać dalej */d.pary=[];const pr=d.otw.filter(o=>(C[0]-o[0])*o[4]+(C[2]-o[1])*o[5]>0),ty=d.otw.filter(o=>(C[0]-o[0])*o[4]+(C[2]-o[1])*o[5]<=0);
     for(const a of pr)for(const b of ty){for(let i=0;i<8;i++){const s=i&1;X[i]=s?b[0]:b[2];Z[i]=s?b[1]:b[3]}if(klin(d,a))d.pary.push([a,b])}}
   czynne.sort((a,b)=>b.bl-a.bl);if(czynne.length>9)czynne.length=9}
-function zakryj(){if(!dol)return;const p=kam.position,I=widac.ile;I.fill(0);const drobne=Math.tan(kam.fov*Math.PI/360)/widac.wys*1.5;/* przy zbliżeniu aparatem próg się odsuwa */const lup=min(6,.6/Math.tan(kam.fov*Math.PI/360)),ost=lup*min(1.5,max(.75,widac.wys/1080)),pr1=PROGI[0]*ost,pr2=PROGI[1]*ost;mP.multiplyMatrices(kam.projectionMatrix,kam.matrixWorldInverse);fr.setFromProjectionMatrix(mP);przygotuj();const wGorze=p.y>dolTu(p.x,p.z)+.3||dolTu(p.x,p.z)<-1e8;
+function zakryj(){if(!dol)return;const p=kam.position,I=widac.ile;I.fill(0);const drobne=Math.tan(kam.fov*Math.PI/360)/widac.wys*1.5;/* przy zbliżeniu aparatem próg się odsuwa */const lup=min(6,.6/Math.tan(kam.fov*Math.PI/360)),ost=lup*min(1.5,max(.75,widac.wys/1080));mP.multiplyMatrices(kam.projectionMatrix,kam.matrixWorldInverse);fr.setFromProjectionMatrix(mP);przygotuj();const wGorze=p.y>dolTu(p.x,p.z)+.3||dolTu(p.x,p.z)<-1e8;
   for(const f of widac.kratki)f(fr,p,wDomu);
   /* włoski sierści widać tylko z bliska albo przez aparat */for(const o of futra){const e=o.matrixWorld.elements;if(o.visible&&hypot(e[12]-p.x,e[13]-p.y,e[14]-p.z)>14*lup){maski.push(o,o.layers.mask);o.layers.mask=0}}
   for(const q of spis.values()){const o=q.o;if(!o.visible||!o.layers.mask)continue;if(q.wer&&o.instanceMatrix.version!==q.wer&&!q.zm){q.zm=1;continue}if(q.zm)continue;
-    pudelko(q);const b=q.b;if(q.st){const x=max(b[0]-p.x,0,p.x-b[3]),y=max(b[1]-p.y,0,p.y-b[4]),z=max(b[2]-p.z,0,p.z-b[5]),d=x*x+y*y+z*z;q.n=widac.pelne?0:d>pr2*pr2?2:d>pr1*pr1?1:0;if(q.n)I[5]++}if(q.r>95||p.x>b[0]-.5&&p.x<b[3]+.5&&p.z>b[2]-.5&&p.z<b[5]+.5&&p.y>b[1]-.5&&p.y<b[4]+.5)continue;
+    pudelko(q);const b=q.b;if(q.lod){const x=max(b[0]-p.x,0,p.x-b[3]),y=max(b[1]-p.y,0,p.y-b[4]),z=max(b[2]-p.z,0,p.z-b[5]),d=hypot(x,y,z)/ost,P=q.lod.progi;let n=0;if(!widac.pelne)while(n<P.length&&d>P[n])n++;q.n=n;if(n)I[5]++}if(q.r>95||p.x>b[0]-.5&&p.x<b[3]+.5&&p.z>b[2]-.5&&p.z<b[5]+.5&&p.y>b[1]-.5&&p.y<b[4]+.5)continue;
     kula.center.set(q.c[0],q.c[1],q.c[2]);kula.radius=q.r;if(!fr.intersectsSphere(kula))continue;I[0]++;let z=0;/* mniejsze niż półtora piksela */if(q.r0<drobne*(hypot(q.c[0]-p.x,q.c[1]-p.y,q.c[2]-p.z)-q.r)){I[4]++;maski.push(o,o.layers.mask);o.layers.mask=0;continue}
     if(wDomu){if(zaSciana(wDomu,b))z=1}else if(q.wew&&!widac.pelne){const d=q.wew;doDomu(d,b);z=1;for(const o of d.otw)if((d.C[0]-o[0])*o[4]+(d.C[2]-o[1])*o[5]>0&&klin(d,o)){z=0;break}}
     if(!z)for(const d of czynne){if(d.od-d.r>hypot(q.c[0]-p.x,q.c[2]-p.z)+q.r)continue;if(zaDomem(d,b)){z=2;break}}

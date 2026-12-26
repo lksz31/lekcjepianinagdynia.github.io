@@ -2,6 +2,7 @@
    a kosz jedzie na linie przez otwór w stropie aż na łąkę. Kręci się korbą na górze albo ciągnie za sznur na dole; dwie osoby robią to szybciej.
    S.gru = {p: 0 na dnie – 1 na łące, k: {numer osoby: [kierunek, 'g' przy korbie | 'd' przy sznurze]}}, S.blq = {numer bryły: dzień wydobycia}.
    Miejsca i to, co się nie rusza: pozo.js. Dźwig zbudował Pedro. */
+import {zawczasu} from './zawczasu.js';
 import {graj} from './nagrania.js';
 import * as X from './silnik.js';
 import {rodzaj,RODZAJE} from './ladunek.js';
@@ -32,6 +33,7 @@ export function stworzPozo({ja,P,S,nr,osoby,gosc,zrob,rozglos,DZ:dzw,poznaj,kart
   function regula(kto,co1,d){const s=S();
     if(co1==='gru'){const q=gru();if(!gosc())q.p=+pl.toFixed(4);if(!d.k&&!d.t)delete q.k[kto];else q.k[kto]=[sign(d.k||0),d.t==='d'?'d':'g'];return true}
     const i=d.i|0,b=B[i];if(!b||zabrana(i))return false;(s.blq??={})[i]=s.dz;ladunek.dodaj(b.t,{m:'z',x:+b.pod[0].toFixed(2),y:+b.pod[1].toFixed(2),z:+b.pod[2].toFixed(2),k:+b.k.toFixed(2),dz:s.dz});return true}
+  zawczasu('torno',()=>{if(!g&&S()){YL=lakaY();pl=gru().p;buduj()}});
   function buduj(){walLaki();g=new THREE.Group();g.position.set(CX,YL,CZ);X.scena.add(g);
     wal=grupa(()=>{daj('drewno',walec(.085,.085,.62,16).rotateZ(PI/2),0,0,0,0,0,0,0x8d6a45);for(let i=0;i<14;i++)daj('lina',new THREE.TorusGeometry(.100,.013,6,18).rotateY(PI/2),-.19+i*.028,0,0,0,0,.05,0xd8c49a);daj('zelazo',walec(.017,.017,.36,8).rotateZ(PI/2),-.46,0,0);daj('zelazo',klocek(.026,.30,.032),KORBA,-.135,0);daj('drewno',walec(.021,.024,.30,10).rotateZ(PI/2),KORBA-.16,-.27,0,0,0,0,0xb98a5a)});wal.position.set(0,WAL,NOGI);
     const krazek=r=>grupa(()=>{daj('drewno',walec(r,r,.05,20).rotateZ(PI/2),0,0,0,0,0,0,0x9a7a52);daj('zelazo',new THREE.TorusGeometry(r,.012,6,22).rotateY(PI/2),0,0,0);daj('zelazo',walec(.02,.02,.14,8).rotateZ(PI/2),0,0,0);for(let i=0;i<3;i++)daj('zelazo',klocek(.056,r*1.7,.016),0,0,0,0,i*PI/3,0)});

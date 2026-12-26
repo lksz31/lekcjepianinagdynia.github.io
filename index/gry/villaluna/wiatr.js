@@ -1,6 +1,6 @@
 /* Wiatr: porywy, które słychać, widać po trawie i moście, a czasem też po malowanych smugach i unoszonych liściach.
    Dźwięk powstaje na żywo z szumu; każda osoba słyszy wiatr tam, gdzie sama stoi. */
-import {petla} from './nagrania.js';
+import {petla} from './nagrania.js';import {zawczasu} from './zawczasu.js';
 import * as X from './silnik.js';
 import {ziemia,DRZEWA} from './swiat.js';
 const {THREE,V,MOST,MORZE,scena,kam,mix,kl,gl,rng,wiatrU,spokojnie,dotyk}=X,{sin,cos,PI,random,floor,max,min,hypot}=Math;
@@ -41,6 +41,7 @@ function dzwiek(o,moc){const c=window.Glosnia?.ctx();if(!c)return;const t=c.curr
   D.dol.ust(.20*(.16+m)*o.otw*z,.5,{f:600+900*m});D.sr.ust(.18*m*m*o.otw,.5,{f:500+600*m,pan:.5*sin(t*.23)});D.gwizd.ust(.13*max(0,m-.45)*o.wys*z,.6,{v:.9+.2*m,pan:.7*sin(t*.17+1)});D.lisc.ust(.26*(.10+m)*o.liscie*z,.5,{pan:.6*sin(t*.31+2)})}
 /* o: {wn: w domu, jask: pod ziemią, film: czołówka ma własne dźwięki, widok: czy pokazywać smugi} */
 let nast=0;
+zawczasu('wiatr',()=>{if(!siatkaS){zbudujSmugi();zbudujLiscie()}});
 export function tykWiatru(t,dt,o){
   if(!siatkaS){zbudujSmugi();zbudujLiscie()}const moc=wiatr.moc=sila(t);wiatr.k=1.15+.42*sin(t*.021)+.16*sin(t*.057+2);wiatrU.value=spokojnie?0:.62+moc*1.15;
   if(t>nast){nast=t+.25;const p=kam.position,g=ziemia(p.x,p.z),nadM=p.z<-20||p.y<-15?1:.62,wys=p.y-g>4?1:p.x>120?.55:.12;let d=0;for(const q of DRZEWA)if(abs(q.x-p.x)<13&&abs(q.z-p.z)<13)d++;dzwiek({cicho:o.jask||o.film||document.hidden,otw:(o.wn?.16:wys>.5?1:nadM),wys:o.wn?.12:wys,liscie:(o.wn?.12:1)*min(1,.18+d*.22)},moc)}

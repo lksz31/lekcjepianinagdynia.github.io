@@ -3,7 +3,7 @@
    Wiek placka, wielkość kopca, droga żuka i mrówek wynikają z zegara gry, więc dwie osoby widzą to samo; muchy i złotooki każdy liczy u siebie. */
 import {graj} from './nagrania.js';
 import * as X from './silnik.js';
-import {ziemia,grunt} from './swiat.js';import {GODZ} from './czas.js';import {siatka,kula} from './nidos.js';import {ozywNogi} from './robaczki.js';
+import {ziemia,grunt} from './swiat.js';import {GODZ} from './czas.js';import {siatka,kula} from './nidos.js';import {ozywNogi} from './robaczki.js';import {zawczasu} from './zawczasu.js';
 const {THREE,V,rng,scena,macierz,daj,grupa,kl,gl,mix,dotyk,WYDEPTANE,walec}=X,{sin,cos,PI,abs,hypot,min,max,floor,atan2,pow,sqrt,random:L}=Math,TAU=PI*2;
 const K=c=>new THREE.Color(c),lag=(t,dt)=>1-Math.exp(-dt*t),kat=a=>atan2(sin(a),cos(a)),h3=(a,b,c)=>{const s=sin(a*127.1+b*311.7+c*74.7)*43758.5453;return s-floor(s)};
 /* placki na łące za oborą Maríi (x, z, dokąd żuki toczą, przesunięcie w dniach): codziennie dokładnie jeden jest świeży */
@@ -85,6 +85,7 @@ export function stworzInsectos({ja,kam,P,zapisz,poznaj,mow,otwarte=()=>false,cic
 
   /* ---------- żuk: lepi kulkę, pcha ją tyłem, wchodzi na nią i patrzy w niebo, zakopuje ---------- */
   const TANCE=[.30,.66],TAN=6.5;
+  zawczasu('insectos',()=>{if(!G)buduj()});
   function zuk(g,j,f){const w=g.tory[j],[,,R]=TOCZ[j],D=w.dl,pcha=CYK-GRA-20-14-TAN*2;/* sekundy samego pchania */
     const o={R,j,g,st:'',b:null,z:null};const kula0=na(w,0);
     if(f<GRA){/* lepienie: chodzi dookoła kulki i ją uklepuje */const u=f/GRA,r=mix(.007,R,pow(u,.6)),a=.6*sin(f*.55)*2.2+kula0[3]+PI,od=r+.031;o.st='hace';o.b=[kula0[0],kula0[1],r,0,kula0[3]];o.z={x:kula0[0]+sin(a)*od,z:kula0[1]+cos(a)*od,k:a+PI,rx:-.10+.10*sin(f*9),dy:0,dr:f*.035,t:f};return o}

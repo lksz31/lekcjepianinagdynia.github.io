@@ -4,6 +4,7 @@
    S.arb = {nr miejsca: {t – gatunek, e – ile urosło (0–5), k – zasypane, w – podlane, z – dzień ostatniego zbioru}}, S.viv = {nr puszki: dzień, w którym ją wzięto}. */
 import * as X from './silnik.js';
 import * as W from './swiat.js';
+import {zawczasu} from './zawczasu.js';
 import {rodzaj,RODZAJE} from './ladunek.js';
 import {CUDZE,czyjaZiemia} from './dzialka.js';
 import {W_,kij} from './obejscia.js';
@@ -69,6 +70,7 @@ export function stworzDrzewka({ja,S,P,nr,npc,zrob,dar,rozglos,ladunek,corro,rzuc
     if(d.co==='sadz'){const l=s.lad?.r,o=l?.[d.id];if(a||!o||o.m!=='r'||o.kto!==kto||!RODZAJE[o.t]?.arb)return false;(s.arb??={})[d.i]={t:RODZAJE[o.t].arb,e:0,k:0,w:0};delete l[d.id];return true}
     if(!a)return false;if(d.co==='zasyp'){if(a.k)return false;a.k=1;return true}if(d.co==='lej'){if(!a.k||a.w)return false;a.w=1;return true}
     if(d.co==='zryw'){if(!dojrz(a))return false;a.z=s.dz;dar(kto,{[GAT[a.t].o]:GAT[a.t].n});return true}return false}
+  const szkolka=()=>{if(L.g)return;L.g=grupa(lawka);const y=W.ziemia(VIV.x,VIV.z);L.g.position.set(VIV.x,y,VIV.z);scena.add(L.g);KOLEJ.forEach((g,i)=>{const p=viv(i),o=grupa(()=>puszka(g,i));o.position.set(p.x,y+.168,p.z);o.rotation.y=i*1.9;scena.add(o);L.s.push(o)});L.g.visible=false;for(const o of L.s)o.visible=false};zawczasu('arboles',szkolka);
   /* każdej nocy drzewka rosną: podlane dwa razy szybciej */
   const ranek=()=>{for(const i in A()){const a=S().arb[i];if(!a.k)continue;a.e=min(5,a.e+(a.w?1:.5));a.w=0}};
   function widok(q){const a=A()[q.i],zl=cudze(q),d=hypot(q.x-ja.x,q.z-ja.z),bl=!ja.jask&&d<150&&!zl,k=zl?'x':a?[a.t,a.e,a.k,a.w,dojrz(a)?1:0].join():'0';q.p.r=zl?0:a?a.k?.12+.03*a.e:.34:.42;
@@ -96,7 +98,7 @@ export function stworzDrzewka({ja,S,P,nr,npc,zrob,dar,rozglos,ladunek,corro,rzuc
         else{const G=GAT[a.t],H=mie(WYS,a.e);l.push({es:G.es,pl:G.pl,p:V(q.x,y+H*.66,q.z),r:max(.25,H*.28),zyje:1,dal:40});if(a.e<4&&d<12)l.push({es:'la estaca',pl:'palik',p:V(q.x+.13*cos(q.k),y+.5,q.z-.13*sin(q.k)),r:.12,zyje:1,dal:12});if(dojrz(a)&&d<14){const o=RZECZY[G.o],{kon}=galezie(a.t,5,q.i),c=kon.map(([x,Y,z])=>V(q.x+x*cos(q.k)+z*sin(q.k),y+Y-.25,q.z-x*sin(q.k)+z*cos(q.k))).sort((u,v)=>u.distanceTo(V(ja.x,ja.y+1.4,ja.z))-v.distanceTo(V(ja.x,ja.y+1.4,ja.z)))[0];l.push({es:o[0],pl:o[1],p:c,r:.25,zyje:1,dal:14})}}if(d<14&&!a?.k)l.push({es:'el montón de tierra',pl:'kopczyk ziemi',p:V(q.kop[0],y+.18,q.kop[1]),r:.35,zyje:1,dal:14})}
       if(L.g?.visible&&hypot(VIV.x-ja.x,VIV.z-ja.z)<14)KOLEJ.forEach((g,i)=>{if(!jest(i))return;const p=viv(i),y=W.ziemia(p.x,p.z);l.push({es:GAT[g].es,pl:GAT[g].pl,p:V(p.x,y+.72,p.z),r:.18,zyje:1,dal:12});if(i===2)l.push({es:'la lata',pl:'puszka',p:V(p.x,y+.28,p.z),r:.12,zyje:1,dal:9})});return l},
     tyk(dt){if((t+=dt)<.3)return;const kr=t;t=0;if(!S())return;for(const q of M)widok(q);
-      const bl=!ja.jask&&hypot(VIV.x-ja.x,VIV.z-ja.z)<90;if(bl&&!L.g){L.g=grupa(lawka);const y=W.ziemia(VIV.x,VIV.z);L.g.position.set(VIV.x,y,VIV.z);scena.add(L.g);KOLEJ.forEach((g,i)=>{const p=viv(i),o=grupa(()=>puszka(g,i));o.position.set(p.x,y+.168,p.z);o.rotation.y=i*1.9;scena.add(o);L.s.push(o)})}if(L.g){L.g.visible=bl;L.s.forEach((o,i)=>o.visible=bl&&jest(i))}
+      const bl=!ja.jask&&hypot(VIV.x-ja.x,VIV.z-ja.z)<90;if(bl)szkolka();if(L.g){L.g.visible=bl;L.s.forEach((o,i)=>o.visible=bl&&jest(i))}
       /* ktoś z sąsiadów zauważa posadzone drzewko */
       if((cisza-=kr)>0||!P.arbM?.length||ja.jask||otwarte())return;cisza=1;const [i,g]=P.arbM[0],a=A()[i];if(!a){P.arbM.shift();return zapisz()}if(!a.k||a.e<.5)return;
       for(const id in npc){const n=npc[id];if(!n||n.jest===false||n.wDomu||n.dom||n.iz||n.lezy||hypot(n.x-ja.x,n.z-ja.z)>4.2||abs(n.y-ja.y)>1.5||corro.poziom(id)<0)continue;P.arbM.shift();lubGo(id,1);zapisz();const l=ROZM.widzi(g);rzuca(id,...l[(i+id.length)%l.length]);cisza=14;return}}}}
