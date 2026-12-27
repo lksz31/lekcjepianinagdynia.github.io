@@ -7,6 +7,7 @@
      Wszyscy smutni… wspólne „UGH!” kruszy kamyczki. Śpiewają chaotycznie — nic. Rozumieją: tylko razem, w harmonii!
      Minigra: 6 linijek do zaśpiewania po kolei (klik w zwierzątko albo klawisz), zator kruszy się co linijkę,
      na końcu wybucha, tryska fontanna i woda zalewa koryto. Potem mapa pokazuje wodę płynącą w dół góry. */
+  // ta sama melodia co w SQ_EX nr 31 (dane.js); stamtąd są też słowa, po jednej sylabie na nutę
   const FIN_LINES = [['C', 'D', 'E', 'F', 'G'], ['G', 'F', 'E', 'D', 'C'], ['C+E', 'D+F', 'E+G'], ['F+A', 'G+H', 'E+G', 'C+E'], ['C', 'E', 'G', 'C+E'], ['E', 'G', 'C+E+G']];
   const FIN_POSE = { spiewa: 'skacze', smutny: 'ups', zdziwiony: 'skacze', stoi: 'stoi', skacze: 'skacze', ups: 'ups' };
   // poza z własnego obrazka (zwierzatka/X-spiewa.webp itd.), a gdy go nie ma — najbliższa istniejąca
@@ -188,13 +189,14 @@
     q.hidden = false;
     // linijka wygląda jak pasek w zwykłych utworkach: duże zwierzątka z literkami, bieżąca nuta świeci, akordy w żółtej ramce
     const toks = FIN_LINES[G.line], most = Math.max(...toks.map(t => t.split('+').length)), jam = $('#finJam'), room = (jam ? jam.offsetTop : stage.clientHeight * 0.45) - 46,
-      u = Math.round(Math.max(34, Math.min(stage.clientWidth < 600 ? 60 : 82, stage.clientWidth * 0.86 / (toks.length * 1.45), room / (most * 0.88 + 0.3)))), so = 'CDEFGAH';
+      u = Math.round(Math.max(34, Math.min(stage.clientWidth < 600 ? 60 : 82, (room < 150 ? stage.clientWidth * 0.38 - 30 : stage.clientWidth * 0.86) / (toks.length * 1.45), room / (most * 0.88 + 0.62)))), so = 'CDEFGAH',
+      syl = (SQ_EX[G.st.ex - 1] || {}).syl || [], from = FIN_LINES.slice(0, G.line).reduce((a, l) => a + l.length, 0);
     q.classList.add('as-strip'); q.classList.toggle('bok', room < 150);          // telefon poziomo: pasek obok zatoru, nie na nim
     q.innerHTML = '<div class="strip fin-strip" style="--u:' + u + 'px"><span class="lnote">Linijka ' + (G.line + 1) + ' z 6</span><div class="phrase">' + toks.map((t, i) => {
       const ns = t.split('+').sort((a, b) => so.indexOf(a) - so.indexOf(b));
       return '<div class="tok' + (ns.length > 1 ? ' chord' : '') + (i < G.tok ? ' done' : i === G.tok ? ' now' : '') + '" style="--i:' + i + '"><div class="fing"></div><div class="pics">' +
         ns.map(n => '<div class="pic' + (i === G.tok && G.got.has(n) ? ' got' : '') + '" data-n="' + n + '"><img src="' + ch(n).img + '" alt="' + n + '"><span class="nl" style="background:' + ch(n).color + '">' + n + '</span></div>').join('') +
-        '</div><div class="syl"></div></div>'; }).join('') + '</div></div>';
+        '</div><div class="syl">' + esc(syl[from + i] || '') + '</div></div>'; }).join('') + '</div></div>';
     const sc = $('#finScore'); sc.hidden = true;   // „Linijka x z 6” jest już na pasku
     prog(G.line / 6);
   }
