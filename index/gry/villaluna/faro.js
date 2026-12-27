@@ -1,6 +1,7 @@
 /* Latarnia morska na mogocie: prawdziwe drzwi, kręte schody przy murze aż na samą górę, soczewka z lampą naftową i galeria nad morzem.
    Mechanizm obrotu napędza ciężar, który przez całą noc zjeżdża w żeliwnej rurze środkiem wieży; żeby znów ruszył, trzeba go nakręcić korbą.
-   Lampę zapala wieczorem i gasi rano Marina (MIEJSCE.faro_gora); w niektóre noce światło pali się samo. Snop liczy historie.js. */
+   Lampę zapala wieczorem i gasi rano Marina (MIEJSCE.faro_gora); w niektóre noce światło pali się samo. Snop liczy historie.js.
+   Od piątego zadania (questy-faro.js) wiadomo, kto wtedy wchodzi na górę: GOSC mówi, kto to jest i czy lampa na niego czeka. */
 import * as X from './silnik.js';
 import * as W from './swiat.js';
 import {siatkaQ,klin,bieg0,bieg} from './molino.js';
@@ -121,33 +122,42 @@ const PUL=DZ_+PI+.25;
 function miejsca(){const srod=h=>(rs(h)+Ri(h))/2,P=(q,a)=>pkt(q,a);FARO.wej=[[5.0,DZ_],[4.2,DZ_],[3.2,DZ_],[2.2,DZ_+.05]].map(a=>P(...a));
   FARO.gora=[P(1.9,DZ_+.36),...Array.from({length:Math.ceil(CAL/.32)},(_,i)=>{const f=min(CAL-.03,.06+i*.32);return P(srod(H1+f/DA*DH),S0+f)}),P(1.45,S0+CAL+.32)];
   const d=P(1.90,PUL),AG=DG+PI-.12,g=P(1.10,AG);MIEJSCE.faro_dol={...d,k:-PUL,y:0,podl:FARO.y+H1,wej:[...FARO.wej,P(1.45,DZ_+1.1),P(1.05,DZ_+2.2),P(1.15,PUL-.35),d]};MIEJSCE.faro_gora={...g,k:-AG+PI,y:0,podl:FARO.y+HW,wej:[...FARO.wej,...FARO.gora,...[.9,1.6,2.3,2.9].filter(q=>q<mod(AG-S0-CAL)).map(q=>P(1.12,S0+CAL+q)),g]}}
+/* okrągły, miękki blask: płomień widziany z daleka */
+let blT=null;export const blaskT=()=>blT??=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),q=g.createRadialGradient(32,32,0,32,32,32);q.addColorStop(0,'rgba(255,255,255,1)');q.addColorStop(.16,'rgba(255,255,255,.72)');q.addColorStop(.45,'rgba(255,255,255,.20)');q.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=q;g.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)})();
 /* ---------- kto i kiedy ---------- */
 const los=n=>{let h=n*2654435761>>>0;h^=h>>>15;h=Math.imul(h,2246822519)>>>0;h^=h>>>13;return(h>>>0)/4294967296};
 /* noc należy do dnia, w którym się zaczęła; w niektóre noce Marina zostaje na dole, a światło pali się i tak */
-export const nocLatarni=(h,dz)=>h<12?dz-1:dz,samoSwieci=n=>n>2&&los(n+11)<.27;
+/* zadanie z latarnią może zmienić te noce: noc(n) → true, false albo null (jak zwykle); kto – mieszkaniec, który wtedy wchodzi na górę;
+   czeka() – nie wejdzie, dopóki ktoś grający jest w pobliżu; klucz() – osoba grająca ma klucz */
+export const GOSC={noc:()=>null,kto:()=>null,czeka:()=>false,klucz:()=>false,mig:null,kier:null};
+export const nocLatarni=(h,dz)=>h<12?dz-1:dz,samoSwieci=n=>GOSC.noc(n)??(n>2&&los(n+11)<.27);
+/* punkty dla zadań: i-ty stopień (o – od poręczy 0 do muru 1), skraj żeliwnej kolumny na górze, okna widziane z dworu, trawnik dookoła wieży */
+export const naStopien=(i,o=.5)=>{const h=H1+(i+1)*DH,p=pkt(mix(rs(h)+.10,Ri(h)-.08,o),S0+(i+.5)*DA);return{...p,y:FARO.y+h,k:-(S0+(i+.5)*DA)}},naKolumnie=(a,q=.40)=>({...pkt(q,DG+PI+a),y:FARO.y+HW+.822,k:-(DG+PI+a)}),oknaZewn=()=>OKNA.map(([a,,d,g])=>sw(...bieg(Ro((d+g)/2)+.10,a,(d+g)/2))),dookola=(q,a)=>pkt(q,a);
 /* plan Mariny na wieczór, noc i świt; null, gdy ma zwykły dzień */
 export function strazMariny(h,dz){if(h>=6.9&&h<17.3||samoSwieci(nocLatarni(h,dz)))return null;/* na górę idzie zapalić i zgasić lampę, a w nocy dwa razy nakręca mechanizm */return h>=17.3?h<19.1?'lente':h<19.45?'encender':h<20.2?'cuerda':h<20.9?'lente':'escribir':h<.4?'cuerda':h<1.1?'escribir':h<3?'dormitar':h<3.5?'cuerda':h<5.7?'dormitar':h<6.25?'lente':h<6.6?'apagar':'lente'}
 /* gdzie w układzie Mariny jest uchwyt korby, gdy jest obrócona o kąt f */
 export const KORBA={f:0,od:-9};export function uchwytKorby(f){const m=MIEJSCE.faro_gora,R=.21,a=DG+PI,q=.52,[x,y,z]=bieg(q,a,HW+.50-R*cos(f)),b=R*sin(f),p=sw(x+cos(a)*b,y,z+sin(a)*b),u=p.x-m.x,v=p.z-m.z,c=cos(m.k),s=sin(m.k);return[u*c-v*s,p.y-FARO.y-HW,u*s+v*c]}
-export function stworzFaro(G){const {ja,DZ,poznaj,zrob,rzuca,doSiebie,npc}=G,S=()=>G.S(),st=()=>S()?.faro||{},mar=()=>npc.mar;let sila=0,ost=0,krec=0,brzek=0,pw=null;
-  const wn=()=>{const p=G.wewn();return p==='faro'?p:null},naGorze=()=>hypot(ja.x-FARO.x,ja.z-FARO.z)<RG&&ja.y>FARO.y+HW-.6,wSrodku=()=>{const q=mar();return!!(q?.jest&&hypot(q.x-FARO.x,q.z-FARO.z)<3.1&&q.y>FARO.y-.5)},teraz=()=>S().dz*24+S().h;
+export function stworzFaro(G){const {ja,DZ,poznaj,zrob,rzuca,doSiebie,npc}=G,S=()=>G.S(),st=()=>S()?.faro||{},mar=()=>npc.mar,swoi=()=>[npc.mar,npc[GOSC.kto()]],naG=q=>!!q&&!q.tr&&hypot(q.x-MIEJSCE.faro_gora.x,q.z-MIEJSCE.faro_gora.z)<.8&&q.y>FARO.y+HW-.6,wieza=q=>!!(q?.jest&&hypot(q.x-FARO.x,q.z-FARO.z)<3.1&&q.y>FARO.y-.5);let okn=null;let sila=0,ost=0,krec=0,brzek=0,pw=null;
+  const wn=()=>{const p=G.wewn();return p==='faro'?p:null},naGorze=()=>hypot(ja.x-FARO.x,ja.z-FARO.z)<RG&&ja.y>FARO.y+HW-.6,wSrodku=()=>swoi().some(wieza),teraz=()=>S().dz*24+S().h;
   /* pali się: on; n – która noc; c – kiedy ostatnio nakręcono mechanizm; d – drzwi otwarte */
   function regula(kto,d){const s=S().faro??={};if('d'in d){s.d=d.d?1:0;return true}if(d.c){s.c=+teraz().toFixed(2);return true}return false}
-  function host(){const s=S();if(!s)return;const f=s.faro??={},h=s.h,n=nocLatarni(h,s.dz),q=mar(),przy=q&&!q.tr&&hypot(q.x-MIEJSCE.faro_gora.x,q.z-MIEJSCE.faro_gora.z)<.8&&q.y>FARO.y+HW-.6,noc=h>=19||h<7.6;
-    if(!f.on&&noc&&f.zg!==n){/* zapala Marina, kiedy dojdzie na górę; światło, które pali się samo, i spóźniony wieczór: o tej samej godzinie, bez nikogo */if(przy&&(h>=19.25||h<5)&&!samoSwieci(n)||h>=(samoSwieci(n)?20.3:21.7)||h<5.5){Object.assign(f,{on:1,n,c:+(s.dz*24+h).toFixed(2)});G.rozglos()}}
-    else if(f.on){if(h>=6.42&&h<12&&(przy||h>=7.3||samoSwieci(n)&&h>=6.6)||h>=12&&h<19){f.on=0;f.zg=n;G.rozglos()}else if(przy&&q.zaj?.f==='cuerda'&&s.dz*24+h-(f.c||0)>.6){f.c=+(s.dz*24+h).toFixed(2);G.rozglos()}}
+  function host(){const s=S();if(!s)return;const f=s.faro??={},h=s.h,n=nocLatarni(h,s.dz),q=mar(),przy=naG(q),noc=h>=19||h<7.6,samo=samoSwieci(n),kto=npc[GOSC.kto()];
+    if(!f.on&&noc&&f.zg!==n){/* zapala Marina, kiedy dojdzie na górę; światło, które pali się samo, i spóźniony wieczór: o tej samej godzinie, bez nikogo */if(samo&&kto?naG(kto)||(h>=22.6||h<5.5)&&!GOSC.czeka():przy&&(h>=19.25||h<5)&&!samo||h>=(samo?20.3:21.7)||h<5.5){Object.assign(f,{on:1,n,c:+(s.dz*24+h).toFixed(2)});G.rozglos()}}
+    else if(f.on){if(h>=6.42&&h<12&&(przy||h>=7.3||samo&&h>=6.6)||h>=12&&h<19){f.on=0;f.zg=n;G.rozglos()}else if(przy&&q.zaj?.f==='cuerda'&&s.dz*24+h-(f.c||0)>.6){f.c=+(s.dz*24+h).toFixed(2);G.rozglos()}}
     // za ostatnim, kto wyszedł, drzwi zamykają się na klucz
     if(f.d&&!wSrodku()&&!G.ludzie().some(o=>hypot(o.x-FARO.x,o.z-FARO.z)<5.5)){f.d=0;G.rozglos()}}
   const naDrzwi=()=>CZ.skrz.localToWorld(V(.98,1.10,wn()?-.07:.07)),korba=()=>CZ.kor.localToWorld(V(0,-.1,.05));
-  return{regula,host,wn,naGorze,wSrodku,pali:()=>sila,CZ,FARO,strazMariny,samo:()=>samoSwieci(nocLatarni(S().h,S().dz)),
+  return{regula,host,wn,naGorze,wSrodku,pali:()=>sila,kier:()=>GOSC.kier,CZ,FARO,strazMariny,samo:()=>samoSwieci(nocLatarni(S().h,S().dz)),
     oferty(daje,patrzy,of,w0){const o=hypot(ja.x-FARO.x,ja.z-FARO.z);if(o>7)return;
-      if(!w0||w0==='faro'){const p=naDrzwi();if(ja.y<FARO.y+2.4)daje(patrzy(p.x,p.y,p.z,2.8,.5,[.35,.6,.35])*1.03,()=>{const mozna=CZ.cel||w0||wSrodku();return of('la puerta','drzwi',CZ.cel?'Cierra la puerta':'Abre la puerta',()=>{poznaj('la puerta','drzwi',null,true);if(mozna)return zrob('faro',{d:CZ.cel?0:1});DZ.stuk();doSiebie(sila>.5&&!wSrodku()?['Está cerrada con llave. Pero arriba hay luz.','Zamknięte na klucz. A na górze świeci się światło.']:['Está cerrada con llave.','Zamknięte na klucz.'])})})}
+      if(!w0||w0==='faro'){const p=naDrzwi();if(ja.y<FARO.y+2.4)daje(patrzy(p.x,p.y,p.z,2.8,.5,[.35,.6,.35])*1.03,()=>{const klucz=GOSC.klucz(),mozna=CZ.cel||w0||wSrodku()||klucz;return of('la puerta','drzwi',CZ.cel?'Cierra la puerta':'Abre la puerta',()=>{poznaj('la puerta','drzwi',null,true);if(mozna){if(klucz&&!CZ.cel&&!w0&&!wSrodku())DZ.klucz();return zrob('faro',{d:CZ.cel?0:1})}DZ.stuk();doSiebie(sila>.5&&!wSrodku()?['Está cerrada con llave. Pero arriba hay luz.','Zamknięte na klucz. A na górze świeci się światło.']:['Está cerrada con llave.','Zamknięte na klucz.'])})})}
       if(naGorze()){const k=korba();daje(patrzy(k.x,k.y,k.z,2.2,.5,[.25,.3,.25])*1.05,()=>of('la manivela','korba','Dale cuerda',()=>{poznaj('la manivela','korba',null,true);krec=2.6;zrob('faro',{c:1});if(!st().on)doSiebie(['La pesa sube. Esta noche la luz dará vueltas.','Ciężar jedzie w górę. Tej nocy światło będzie się kręcić.'])}))}},
     tyk(dt,t,ciemno,snop){if(!m0||!S())return;const s=st(),o=hypot(ja.x-FARO.x,ja.z-FARO.z),w0=wn(),gora=naGorze();CZ.ciemno=ciemno;CZ.sw=sila>.3;
-      const c=s.on?1:0;if(c!==ost){if(o<14&&ja.y>FARO.y-1){if(c)DZ.zapalka();else DZ.stuk()}ost=c}sila=G.start()?c:mix(sila,c,1-Math.exp(-dt*(c?.8:1.6)));if(abs(sila-c)<.004)sila=c;
+      const c=s.on?1:0;if(c!==ost){if(o<14&&ja.y>FARO.y-1){if(c)DZ.zapalka();else DZ.stuk()}ost=c}/* znaki dawane lampą: zasłona przed płomieniem działa od razu */const mig=c?GOSC.mig?.():null;sila=G.start()?c:mig!=null?mix(sila,mig,1-Math.exp(-dt*26)):mix(sila,c,1-Math.exp(-dt*(c?.8:1.6)));if(mig==null&&abs(sila-c)<.004)sila=c;
       const mi=.94+.06*sin(t*11.3)*sin(t*7.1);mat.lampa_faro.emissiveIntensity=sila*(gora?3.2:7)*mi;CZ.plo.visible=sila>.02;CZ.plo.scale.set(1,.35+.65*sila*mi,1);/* z daleka świeci cała soczewka, z bliska widać w niej sam płomień */mat.soczewka.emissiveIntensity=sila*(gora?.12:2.6)*mi;mat.soczewka.opacity=.20+(gora?0:.45*sila);CZ.soc.rotation.y=snop;
-      // drzwi uchylają się same przed Mariną
-      const q=mar(),idzie=!!(q?.jest&&q.tr&&q.wew&&q.y<FARO.y+1&&hypot(q.x-FARO.x,q.z-FARO.z)>1.9&&hypot(q.x-FARO.x,q.z-FARO.z)<5.2),cel=s.d||idzie?1:0;if(cel!==CZ.cel){if(CZ.cel!==undefined&&o<11)DZ.drzwi(cel,max(.15,1-o/12));CZ.cel=cel}CZ.kat=kl(CZ.kat+Math.sign(cel-CZ.kat)*min(abs(cel-CZ.kat),dt*2.1));CZ.skrz.rotation.y=CZ.k0+1.72*(1-(1-CZ.kat)**2);
-      const wid=!!w0||gora||CZ.kat>.01&&o<34;CZ.gr.visible=CZ.cie.visible=wid;CZ.pali2=ciemno&&wSrodku();mat.lampa_faro2.emissiveIntensity=CZ.pali2?6:.05;
+      // drzwi uchylają się same przed tym, kto ma klucz
+      const q=mar(),idzie=swoi().some(q=>q?.jest&&q.tr&&q.wew&&q.y<FARO.y+1&&hypot(q.x-FARO.x,q.z-FARO.z)>1.9&&hypot(q.x-FARO.x,q.z-FARO.z)<5.2),cel=s.d||idzie?1:0;if(cel!==CZ.cel){if(CZ.cel!==undefined&&o<11)DZ.drzwi(cel,max(.15,1-o/12));CZ.cel=cel}CZ.kat=kl(CZ.kat+Math.sign(cel-CZ.kat)*min(abs(cel-CZ.kat),dt*2.1));CZ.skrz.rotation.y=CZ.k0+1.72*(1-(1-CZ.kat)**2);
+      /* kto wchodzi po ciemku, niesie światło: z dworu widać, jak zapala się w kolejnych okienkach */if(!okn&&ciemno&&swoi().some(wieza))okn=oknaZewn().map(p=>{const q=new THREE.Sprite(new THREE.SpriteMaterial({map:blaskT(),color:0xffc470,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,fog:false}));q.position.copy(p);q.scale.setScalar(2.6);q.visible=false;scena.add(q);return q});
+      if(okn){const l=ciemno&&!w0?swoi().filter(q=>wieza(q)&&q.tr&&q.y>FARO.y+.6).map(q=>q.y-FARO.y+.9):[];okn.forEach((s,i)=>{const h=(OKNA[i][2]+OKNA[i][3])/2,w=max(0,...l.map(y=>Math.exp(-(((y-h)/1.15)**2)))),m=s.material;m.opacity=mix(m.opacity,w,1-Math.exp(-dt*5));s.visible=m.opacity>.02})}
+      const wid=!!w0||gora||CZ.kat>.01&&o<34;CZ.gr.visible=CZ.cie.visible=wid;CZ.pali2=ciemno&&wieza(mar());mat.lampa_faro2.emissiveIntensity=CZ.pali2?6:.05;
       krec=max(0,krec-dt);if(!wid)return;/* ciężar: po nakręceniu wisi pod sufitem, a przez dziewięć godzin zjeżdża */const wys=s.on?1-kl((teraz()-(s.c||0))/9):kl(1-(teraz()-(s.c||0))/9,.0,1),y=H1+.25+wys*(HW-2.4);pw=pw===null||abs(pw-y)<.3?y:mix(pw,y,1-Math.exp(-dt*1.4));CZ.cie.position.y=FARO.y+pw;CZ.pCie.set(FARO.x,FARO.y+pw+.25,FARO.z);
       const mk=q?.zaj?.f==='cuerda'&&!q.przerwa,kr=krec>0||mk;if(mk)CZ.kor.rotation.z=KORBA.f;else if(kr)CZ.kor.rotation.z-=dt*5.2;if(kr&&gora&&(brzek-=dt)<=0){brzek=.42;DZ.palanca()}}}}

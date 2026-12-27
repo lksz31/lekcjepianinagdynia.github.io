@@ -94,6 +94,8 @@ const TAG=[['¿Ves? Ya lo decía yo.','Me alegro de que lo veas igual.'],['¿No?
 /* kto usłyszał kilka razy samo „aha”, oddaje głos */
 const TERAZ_TY=['Pero hablo yo solo todo el rato. Dime algo tú.','Bueno, ya he hablado bastante. Ahora tú.','Y tú escuchas muy bien. Cuéntame algo.'],TERAZ_TYF=['Pero hablo yo sola todo el rato. Dime algo tú.',...TERAZ_TY.slice(1)],ONE=/^(?:rosa|carmen|trini|maria|ines|mar|luz|kram)$/;
 
+/* mieszkaniec czeka, aż ktoś poruszy jeden z tematów */
+const CZEKA=['Te escucho.','Dime, dime.','¿Y entonces?'];
 export function stworzReaccion({P,S,LUDZIE,Slownik,preguntas,tn,zapisz}){
   const ost={};let nast=null;const czas=x=>Slownik.znajdz(x).some(h=>h.r==='c'),licz={},z=(l,id)=>{const k=l[0];licz[k]=(licz[k]??Math.floor(los(id,k)*l.length))+1;return l[licz[k]%l.length]};
   const odTematu=(T,id)=>z(T[id]||T['*'],id),im=id=>LUDZIE[id].i.replace(/^(Tía|Maga) /,'');
@@ -119,9 +121,9 @@ export function stworzReaccion({P,S,LUDZIE,Slownik,preguntas,tn,zapisz}){
   const reaguj=(id,t)=>{const w=ocen(id,t);if(!w)return null;/* zgoda za zgodą nie robi z nikogo przyjaciela: liczy się kilka razy dziennie */const b=(P.rk??={})[id]??={u:[],n:0};if(b.d!==S().dz){b.d=S().dz;b.l=0}if(w.lub&&b.l++>4)w.lub=0;return w};
   /* samo „sí”, „no”, „muy bien”: ma pierwszeństwo przed tematami z dymków */
   const czyste=t=>{const g=gole(t);return SAMO_TN.test(g)||SAMO_SLUCHA.test(g)||NIEWIE.test(g)&&g.split(' ').length<5};
-  function ocen(id,t){const p=ost[id]?.p,g=gole(t),w=g.split(' ');const s=SAMO_SLUCHA.test(g);/* «¿De verdad?» i «¿y qué más?» to też słuchanie, a nie pytanie */if(!g||!s&&(/[¿?]/.test(t)||PYTA.test(g)))return null;const zn=znak(g,p),lub=.1;
+  function ocen(id,t,sama){const p=ost[id]?.p,g=gole(t),w=g.split(' ');const s=SAMO_SLUCHA.test(g);/* «¿De verdad?» i «¿y qué más?» to też słuchanie, a nie pytanie */if(!g||!s&&(/[¿?]/.test(t)||PYTA.test(g)))return null;const zn=znak(g,p),lub=.1;
     if(!p){/* zdanie, które nie czekało na odpowiedź */if(!ost[id])return null;if(s)return{es:dalej(id,jestDz.test(g)?'dz':jestDa.test(g)?'da':''),lub};if(w.length<4&&/^(?:no|nunca|que va|para nada)(?: |$)/.test(g)&&!/^no (?:se|lo|entiendo|te|gracias|me)/.test(g))return{es:z(PRZECZY,id)};return null}
-    if(zn==='nw')return{es:z(NIEW,id)};const T=tn(id);if(T&&(zn==='tak'||zn==='nie'))return{es:zn==='tak'?T[0]:T[1],lub};
+    if(zn==='nw')return{es:z(NIEW,id)};const T=!sama&&tn(id);if(T&&(zn==='tak'||zn==='nie'))return{es:zn==='tak'?T[0]:T[1],lub};
     if(p.typ==='tag')return zn==='nie'?{es:z(TAG[1],id)}:zn==='tak'||s?{es:z(TAG[0],id),lub}:null;
     if(p.typ==='tn'){if(zn)return{es:oTak(id,p,zn==='tak'),lub};return s?jestDz.test(g)||jestDa.test(g)?null:{es:oTak(id,p,true),lub}:null}
     if(p.typ==='o'){const r=wybor(p,g);if(r)return{es:r,lub};if(zn==='nie')return{es:'Ni una cosa ni la otra. Vale.'};return zn==='tak'||s?{es:`Sí, pero… ¿${mala(p.q)}?`}:null}
@@ -138,6 +140,9 @@ export function stworzReaccion({P,S,LUDZIE,Slownik,preguntas,tn,zapisz}){
     /* każde zdanie mieszkańca w swobodnej rozmowie; puste: to osoba grająca zaczęła albo pytanie było do kogoś obok */
     mowi(id,es){const c=nast?.id===id?nast.ctx:null;nast=null;const p0=ost[id]?.p;ost[id]=es?{es,p:pytanie(es),ctx:c||KONTEKST.find(q=>q[0].test(gole(es)))?.[1]||null}:null;if(p0&&ost[id]?.p&&p0.q.toLowerCase()===ost[id].p.q.toLowerCase())ost[id].p.raz=1},
     reaguj,czyste,slucha,dalej,
+    /* pytanie z rozmowy, która ma własne odpowiedzi (obiad, zadania): „tak”, „nie”, „nw” albo null; reakcja – co mieszkaniec na to mówi, gdy żadna z tamtych odpowiedzi nie pasuje */
+    znaczy(es,t){const p=pytanie(es),g=gole(t);if(!p||!g||/[¿?]/.test(t)||PYTA.test(g))return null;return znak(g,p)||(SAMO_TN.test(g)?NIE.test(g)?'nie':'tak':SAMO_SLUCHA.test(g)&&p.typ!=='co'?'tak':null)},
+    reakcja(id,es,t){const p=pytanie(es),g=gole(t),s=SAMO_SLUCHA.test(g)||SAMO_TN.test(g);if(!p)return s?z(CZEKA,id):null;const st=ost[id];ost[id]={es,p,ctx:null};let w=null;try{w=p.typ==='co'&&s?{es:z(CZEKA,id)}:ocen(id,t,1)}finally{if(st)ost[id]=st;else delete ost[id]}return w?.es||null},
     /* dłuższa wypowiedź, której nikt nie rozpoznał, a padła po pytaniu: to jest odpowiedź na nie */
     luzno(id,t,rzecz){const p=ost[id]?.p,g=gole(t);if(!p||p.meta||/[¿?]/.test(t))return null;const zn=znak(g,p)||(NIE.test(g)?'nie':TAK.test(g)?'tak':null);if(p.typ==='tn'||p.typ==='tag')return zn&&zn!=='nw'?(p.typ==='tag'?z(TAG[zn==='tak'?0:1],id):oTak(id,p,zn==='tak')):null;if(p.typ==='o')return wybor(p,g);
       if(p.typ==='ty'){const K=TY[ost[id].ctx]||TY['*'];return z(/ (?:no|nunca|nada|tampoco) /.test(` ${g} `)?K[1]:/ tambien /.test(` ${g} `)?K[0]:K[2]||K[0],id)};

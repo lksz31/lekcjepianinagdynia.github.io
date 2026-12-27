@@ -4,6 +4,7 @@ import * as W from './swiat.js';
 import {chleb} from './pan.js';
 import {obrazekFoto,polowaG,scienneG,ramkaG} from './fotoescuela.js';
 import {jestCarta,obrazekCarta,sobreM,stronaM,cenizaM,TRE_CARTA} from './matasellos.js';
+import {jestFaro,obrazekFaro,TRE_FARO} from './questy-faro-obrazki.js';
 const {THREE,w,macierz,daj,grupa,klocek,walec,toczony,scena}=X,kul=(r,a=1,b=1,c=1)=>new THREE.SphereGeometry(r,12,9).scale(a,b,c);
 const napisT=(t,o={})=>{const c=document.createElement('canvas');c.width=o.W||512;c.height=o.H||160;const g=c.getContext('2d');if(o.tlo){g.fillStyle=o.tlo;g.fillRect(0,0,c.width,c.height)}g.fillStyle=o.k||'#1f5fb0';let r=o.r||110;g.textAlign='center';g.textBaseline='middle';do{g.font=`700 ${r}px Caveat,"Segoe Print",cursive`;r-=6}while(g.measureText(t).width>c.width*.92&&r>20);g.fillText(t,c.width/2,c.height/2);const x=new THREE.CanvasTexture(c);x.colorSpace=THREE.SRGBColorSpace;x.anisotropy=8;return x};
 const plansza=(t,a,b,o)=>new THREE.Mesh(new THREE.PlaneGeometry(a,b),new THREE.MeshStandardMaterial({map:napisT(t,o),transparent:!o?.tlo,roughness:.9,polygonOffset:true,polygonOffsetFactor:-2}));
@@ -36,7 +37,7 @@ function rysujSkrawek(n){
   g.restore();obrys();g.strokeStyle='rgba(30,16,8,.85)';g.lineWidth=5;g.stroke();return c}
 export const skrawekC=n=>RYS[n]??=rysujSkrawek(n);
 /* ten sam rysunek na kartce rozmowy, kiedy ktoś go ogląda z bliska */
-export const obrazek=(n,o)=>{if(typeof n==='string')return jestCarta(n)?obrazekCarta(n):obrazekFoto(n,o);const c=skrawekC(n),k=document.createElement('canvas');k.width=c.width;k.height=c.height;k.getContext('2d').drawImage(c,0,0);k.className='skrawek';k.setAttribute('aria-label','dibujo');return k};
+export const obrazek=(n,o)=>{if(typeof n==='string')return jestCarta(n)?obrazekCarta(n):jestFaro(n)?obrazekFaro(n):obrazekFoto(n,o);const c=skrawekC(n),k=document.createElement('canvas');k.width=c.width;k.height=c.height;k.getContext('2d').drawImage(c,0,0);k.className='skrawek';k.setAttribute('aria-label','dibujo');return k};
 const mSkr={};
 function skrawekG(n){mSkr[n]??=new THREE.MeshStandardMaterial({map:Object.assign(new THREE.CanvasTexture(skrawekC(n)),{colorSpace:THREE.SRGBColorSpace,anisotropy:8}),alphaTest:.5,side:THREE.DoubleSide,roughness:.95});
   const q=new THREE.PlaneGeometry(.232,.174,8,6).rotateX(-Math.PI/2),p=q.attributes.position;for(let i=0;i<p.count;i++)p.setY(i,.004+.014*Math.pow(Math.abs(p.getX(i))/.116,3)+.006*Math.pow(Math.abs(p.getZ(i))/.087,2)*(n%2?1:.4));q.computeVertexNormals();const m=new THREE.Mesh(q,mSkr[n]);m.receiveShadow=true;m.castShadow=true;return m}
@@ -55,7 +56,7 @@ const hogazaG=kr=>{const R0=.215,q=kr?new THREE.SphereGeometry(R0,34,20,Math.PI*
   for(let i=0;i<p.count;i++){const x=p.getX(i)/R0,y=p.getY(i)/R0,z=p.getZ(i)/R0;let n=0;for(const k of [-.42,0,.42])n=Math.max(n,Math.exp(-Math.pow((x*.92+z*.38-k)/.055,2))*(Math.abs(z*.92-x*.38)<.72?1:0));n*=y>.25?1:0;const h=.030*Math.sin(x*5+z*3)*.3;p.setXYZ(i,x*R0*(1+h),Math.max(0,(y>0?y*.62:y*.22)*R0+.045-n*.014),z*R0*(1+h));c.setHex(0xb8702e).lerp(new THREE.Color(0xe0ad68),Math.max(0,Math.min(1,n+.25*(1-y))));if(y>.45&&n<.3)c.lerp(new THREE.Color(0xf4e6cc),.30*(.5+.5*Math.sin(x*31+z*23)));kol.set([c.r,c.g,c.b],i*3)}
   q.computeVertexNormals();q.setAttribute('color',new THREE.BufferAttribute(kol,3));return new THREE.Mesh(q,matB())};
 const gotaG=()=>{const r=X.rng(31);for(let i=0;i<17;i++){const t=i/16,R=.026*(1-.35*t)*(.6+r()*.8);daj('kolor',walec(R,R*1.06,.004,11).scale(1,1,.72+r()*.5),t*2.5+(r()-.5)*.10,.003,-t*2.1+(r()-.5)*.16,r()*3,0,0,[0x2f62a4,0x3a70b4,0x28558e][i%3]);if(r()<.5)daj('kolor',walec(R*.35,R*.4,.004,8),t*2.5+(r()-.5)*.22,.003,-t*2.1+(r()-.5)*.24,0,0,0,0x3a70b4)}};
-const TRE={...TRE_CARTA,
+const TRE={...TRE_CARTA,...TRE_FARO,
  mediafoto(){},fotonueva(){ramkaG('nueva')},fotomarca(){ramkaG('nueva')},fotoentera(){ramkaG('entera')},gotas(){gotaG()},
  compas(){for(const q of [-1,1])daj('metal',walec(.004,.002,.13,8),q*.017,.062,0,0,0,q*.26,0xc9a24a);daj('metal',walec(.007,.007,.022,10),0,.132,0,0,0,0,0xc9a24a)},
  trozo1(){},trozo2(){},trozo3(){},trozo4(){},hogaza(){},hogaza2(){for(const [a,s] of [[Math.PI*.17,1],[Math.PI*1.83,-1]]){const g=new THREE.CircleGeometry(.205,24,0,Math.PI/2),p=g.attributes.position;for(let i=0;i<p.count;i++)p.setXY(i,p.getX(i),p.getY(i)*.62+.045);g.computeVertexNormals();daj('kolor',g.rotateY(Math.PI-a),0,0,0,0,0,0,0xf3e3bd)}for(let i=0;i<12;i++)daj('kolor',kul(.007,1.2,.7,1),-.20-(i%5)*.03,.004,-.05+(i*.017%.12),i,0,0,0xe2bd80)},

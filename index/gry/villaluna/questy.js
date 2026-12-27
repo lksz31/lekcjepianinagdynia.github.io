@@ -21,7 +21,8 @@ export function stworzQuesty(G){
   const wynik=id=>stan(id)?.kon?stan(id).w:null,c=h=>{const z=stan(h.id)||{e:0,cz:[],w:{},m:{}};return{z,w:z.w,m:z.m,W:wynik,moja,sam:razem().length<2,dz:S().dz,h:S().h}};
   const pora=(h,zapas=0)=>{if(!h)return true;const t=S().h,a=(h[0]-zapas+24)%24,b=h[1];return a<b?t>=a&&t<b:t>=a||t<b},poraT=h=>`${h[0]|0}:${h[0]%1?'30':'00'}`;
   /* etap może czekać na następny dzień (jutro): liczy się dzień, w którym się zaczął */
-  const moze=(h,et,zapas=0)=>pora(et.h,zapas)&&!(et.jutro&&S().dz<=(stan(h.id)?.dzE??-1));
+  /* jutro:'noc' – następnej nocy: noc należy do dnia, w którym się zaczęła, więc rozmowa o pierwszej w nocy nie przesuwa wszystkiego o dobę */
+  const ktoraNoc=(dz,h)=>h<12?dz-1:dz,moze=(h,et,zapas=0)=>{const z=stan(h.id);return pora(et.h,zapas)&&!(et.jutro==='noc'?ktoraNoc(S().dz,S().h)<=ktoraNoc(z?.dzE??-9,z?.hE??20):et.jutro&&S().dz<=(z?.dzE??-1))};
   const gotowe=()=>QUESTY.filter(h=>stan(h.id)?.kon),aktywne=()=>QUESTY.filter(h=>stan(h.id)&&!stan(h.id).kon).sort((a,b)=>stan(b.id).nr-stan(a.id).nr);
   const etap=h=>h.et[stan(h.id)?.e??0],wolna=h=>!stan(h.id)&&(h.po||[]).every(p=>stan(p)?.kon)&&gotowe().filter(q=>!q.maly).length>=(h.ile||0);
   const dostepne=()=>P.intro>=2?QUESTY.filter(wolna):[],ma=id=>dostepne().find(h=>h.kto===id&&!aktywne().some(q=>war(etap(q).kto,c(q))===id));
@@ -29,7 +30,7 @@ export function stworzQuesty(G){
 
   /* ---------- reguły: liczy je tylko gospodarz ---------- */
   const nast=()=>S().nrQ=(S().nrQ||0)+1,potrzeba=(h,et)=>et.rz?war(et.rz,c(h)).filter(r=>!r.zly).length:et.wiele?(et.ile||Object.keys(war(et.wiele,c(h))).length):0;
-  function przejdz(kto,h,z,d){const et=h.et[z.e];Object.assign(z.w,d.w||{});z.kto=kto;z.nr=nast();z.gl=null;z.dzE=S().dz;
+  function przejdz(kto,h,z,d){const et=h.et[z.e];Object.assign(z.w,d.w||{});z.kto=kto;z.nr=nast();z.gl=null;z.dzE=S().dz;z.hE=S().h;
     if(d.cz!==undefined&&d.cz!==null){if(!z.cz.includes(d.cz))z.cz.push(d.cz);if(z.cz.length<potrzeba(h,et))return G.rozglos()}
     z.cz=[];do z.e++;while(h.et[z.e]&&h.et[z.e].gdy&&!h.et[z.e].gdy(c(h)));if(z.e>=h.et.length){z.kon=1;z.dz=S().dz;z.gdz=S().h}G.rozglos();G.powiedz('*',{q:h.id,kon:z.kon||0,kto})}
   function regula(kto,co,d){
@@ -65,7 +66,7 @@ export function stworzQuesty(G){
     const skutek=(o,odp)=>{if(!o)return;if(o.w)Object.assign(k.w,o.w);if(o.l)for(const i in o.l)(P.lub??={})[i]=X.kl(((P.lub[i]||0)+o.l[i]),-10,10);if(o.dec&&odp)k.dec=[odp[0],odp[1],...pyt]};
     const idz=(t,i)=>{if(typeof t==='function')t=t(k.w,c(h));if(t===undefined||t===null)t=i+1;if(t==='>'){trwa=null;return koniec(k)}if(t==='x'){trwa=null;return}if(t==='?'){const b=BEZ_SENSU[Math.random()*BEZ_SENSU.length|0];return mow(l[i][0],b[0],b[1],[{es:'Perdón. Otra vez.',pl:'Przepraszam, jeszcze raz.',f:()=>graj(i)}])}graj(typeof t==='string'?etyk[t]:t)};
     const graj=i=>{const n=l[i];if(!n){trwa=null;return koniec(k)}const [kto,es,pl,o,sk]=n;skutek(sk);pyt=[es,pl];if(!sk?.szept)G.naGlos(kto,es,pl);
-      if(Array.isArray(o))mow(kto,es,pl,tasuj(o.map(q=>({es:(P.zdania|0)>1&&q[4]||q[0],es0:q[0],pl:q[1],hist:1,wazne:q[3]?.dec,f:()=>{skutek(q[3],q);if(q[2]!=='x')G.naGlos(null,q[0],q[1]);idz(q[2],i)}}))),{hist:1,cicho:sk?.cicho,przed:sk?.obraz?obrazek(sk.obraz):null});
+      if(Array.isArray(o))mow(kto,es,pl,tasuj(o.map(q=>({es:(P.zdania|0)>1&&q[4]||q[0],es0:q[0],pl:q[1],hist:1,wazne:q[3]?.dec,sn:q[3]?.sn,f:()=>{skutek(q[3],q);if(q[2]!=='x')G.naGlos(null,q[0],q[1]);idz(q[2],i)}}))),{hist:1,cicho:sk?.cicho,przed:sk?.obraz?obrazek(sk.obraz):null});
       else mow(kto,es,pl,[{es:o==='>'?'Muy bien.':'Sigue, por favor.',pl:o==='>'?'Dobrze':'Dalej',f:()=>idz(o,i)}],{hist:1,cicho:sk?.cicho,przed:sk?.obraz?obrazek(sk.obraz):null})};graj(0)}
   /* ---------- układanie po kolei ---------- */
   function uloz(h,e,et,koniec){trwa={id:h.id,e};let l=[];const cc=c(h),el0=war(et.uloz,cc),d=el('div','deska'),wyn=el('ul','lista'),inf=el('p','','Ponlo en orden.'),r=el('div','rzad'),kol=tasuj(el0.map((_,i)=>i)),lit=i=>'ABCDEF'[kol.indexOf(i)],widzi=i=>!et.poPol||moja(i%2);
@@ -120,19 +121,19 @@ export function stworzQuesty(G){
   /* ---------- dokąd mieszkaniec ma iść ---------- */
   const lider=i=>i===nr()?(ja.jask?null:ja):G.osoby[i],norm=(m,h)=>({x:m[0],z:m[1],k:m[2]||0,h,...m[3]});
   function cel(id){
-    for(const h of aktywne()){const z=stan(h.id),et=h.et[z.e];if(!et)continue;const cc=c(h);if(war(et.prow,cc)===id)return{za:()=>{const l=lider(z.kto);return l||npc[id]},h};const n=et.sc?scena(h,z.e,et).npc?.():null,m=(n||{})[id]||(war(et.npc,cc)||{})[id];if(m&&moze(h,et,1))return norm(m,h)}
+    for(const h of aktywne()){const z=stan(h.id),et=h.et[z.e];if(!et)continue;const cc=c(h);if(war(et.prow,cc)===id)return{za:()=>{const l=lider(z.kto);return l||npc[id]},h};const n=et.sc?scena(h,z.e,et).npc?.():null,m=(n||{})[id]||(war(et.npc,cc)||{})[id];if(m&&moze(h,et,1))return norm(m,h);/* gdzie bywa ktoś przez całe zadanie, niezależnie od etapu */const g=(war(h.noc,cc)||{})[id];if(g&&pora(g[3]?.h))return norm(g,h)}
     for(const h of gotowe()){const m=(war(h.stoi,c(h))||{})[id];if(m&&pora(m[3]?.h))return norm(m,h)}return null}
   const wola=id=>{const h=ma(id);return h?h.wola:null},potem=id=>{const l=gotowe().map(h=>war(h.potem,c(h))?.[id]).filter(Boolean);return l.length?l[S().dz%l.length]:null};
 
   /* dokąd mieszkaniec patrzy, kiedy tak chce scena questa; null: sam wybiera */
   function patrzy(id){for(const h of aktywne()){const z=stan(h.id),et=h.et[z.e];if(!et?.sc)continue;const p=scena(h,z.e,et).patrz?.(id);if(p)return p}return null}
   /* ---------- sceny z własnymi zasadami ---------- */
-  const pamiec=new Map(),E={G,c,stan,etap,dalej,zmien,rozkaz,rozmowa,uloz,parsuj,moja,pora,wynik,wybierzSlowo,otwarte:()=>G.otwarte(),war,koniec:()=>{trwa=null},trwa:()=>trwa,trwam:h=>{trwa={id:h.id,e:stan(h.id)?.e??0}}};
+  const klatki=new Set(),pamiec=new Map(),E={G,c,stan,etap,dalej,zmien,rozkaz,rozmowa,uloz,parsuj,moja,pora,wynik,wybierzSlowo,otwarte:()=>G.otwarte(),war,koniec:()=>{trwa=null},trwa:()=>trwa,klatka:f=>klatki.add(f),trwam:h=>{trwa={id:h.id,e:stan(h.id)?.e??0}}};
   function scena(h,e,et){const k=h.id+e;let s=pamiec.get(k);if(!s)pamiec.set(k,s=SCENY[et.sc](E,h,e,et));return s}
 
   /* ---------- rzeczy do kliknięcia ---------- */
   function oferty(daje,patrzy,of,wn){
-    for(const q of rzN){const {h,e,et,r,nr:i,g}=q;if((r.dom||null)!==(wn||null))continue;const s=patrzy(g.x,g.y+(r.wys??.15),g.z,3.1,.55,[.25,.35,r.R||.5]);if(!s)continue;daje(s*1.02,()=>of(r.es,r.pl,moze(h,et)?r.czyn:`Vuelve después de las ${poraT(et.h)}`,()=>{if(!moze(h,et))return kartka(`Todavía no es la hora. Vuelve después de las ${poraT(et.h)}.`);if(r.dz)DZ[r.dz]();else DZ.wez();G.poznaj(r.es,r.pl,null,true);const n=war(r.n,c(h));if(r.zly)return G.wizja(n[0],n[1],4200);if(Array.isArray(n[0])||n[0]===null)return rozmowa(h,e,n,null,k=>dalej(h,e,k,i));G.wizja(n[0],n[1],4600);dalej(h,e,{},i)}))}
+    for(const q of rzN){const {h,e,et,r,nr:i,g}=q;if((r.wn||r.dom||null)!==(wn||null))continue;const s=patrzy(g.x,g.y+(r.wys??.15),g.z,3.1,.55,[.25,.35,r.R||.5]);if(!s)continue;daje(s*1.02,()=>of(r.es,r.pl,moze(h,et)?r.czyn:`Vuelve después de las ${poraT(et.h)}`,()=>{if(!moze(h,et))return kartka(`Todavía no es la hora. Vuelve después de las ${poraT(et.h)}.`);if(r.dz)DZ[r.dz]();else DZ.wez();G.poznaj(r.es,r.pl,null,true);const n=war(r.n,c(h));if(r.zly)return G.wizja(n[0],n[1],4200);if(Array.isArray(n[0])||n[0]===null)return rozmowa(h,e,n,null,k=>dalej(h,e,k,i));G.wizja(n[0],n[1],4600);dalej(h,e,{},i)}))}
     for(const h of aktywne()){const z=stan(h.id),et=h.et[z.e];if(et.sc&&moze(h,et))scena(h,z.e,et).oferty?.(daje,patrzy,of,wn)}}
   /* zdjęcie jako dowód */
   function foto(widac,osoby,c0,kam){for(const h of aktywne()){const z=stan(h.id),et=h.et[z.e];if(et.sc&&moze(h,et)){const f=scena(h,z.e,et).foto;if(f&&f({ja,kam,npc,c:c0,widac,osoby}))return true;continue}if(!et.foto&&!et.fotoOsob)continue;const [x,q,r]=et.przy;if(Math.hypot(ja.x-x,ja.z-q)>r||!moze(h,et))continue;const o=et.fotoOsob&&osoby.filter(i=>!et.kogo||et.kogo.includes(i));if(et.foto?et.foto.every(widac):o.length>=et.fotoOsob){dalej(h,z.e);return true}setTimeout(()=>kartka(et.foto?'En esta foto no se ve bien lo importante.':`En la foto hay ${o.length}. Tienen que salir ${et.fotoOsob} como mínimo.`),400)}return false}
@@ -146,10 +147,10 @@ export function stworzQuesty(G){
     if(G.otwarte()||razem().length<2)return;const s=S(),pyt=(g,es,pl,co,d)=>{/* zamknięte bez odpowiedzi pytanie wraca po chwili */if(!g||g.tak.includes(nr())||pytN===g.n&&performance.now()-pytT<25000)return false;pytN=g.n;pytT=performance.now();mow(null,es,pl,[{es:'Estoy de acuerdo.',pl:'Zgadzam się.',f:()=>G.zrob(co,d)},{es:'Espera, vamos a hablarlo.',pl:'Naradźmy się.',f:()=>G.zrob(co,{...d,nie:1})}]);return true};
     if(pyt(s.czek,`¿Esperamos hasta las ${s.czek?poraT([s.czek.g]):''}?`,s.czek&&`${G.imie(s.czek.kto)}: czekamy razem do ${poraT([s.czek.g])}?`,'czekaj',{g:s.czek?.g}))return;
     for(const h of aktywne()){const z=stan(h.id),g=z.gl;if(pyt(g,g&&`«${g.es}»\n${g.pyt?.[0]?`La pregunta era: «${g.pyt[0]}» `:''}Es la idea de ${G.imie(g.kto)}. ¿Qué dices tú?`,g&&`${g.pyt?.[1]?`Pytanie: „${g.pyt[1]}” `:''}Propozycja: „${g.pl}”`,'qgl',{id:h.id,e:z.e}))return}}
-  function tyk(dt){lecz(dt);if((od+=dt)<.2)return;const d=od;od=0;odSceny-=d;mowaOd-=d;if(!G.otwarte()&&kolejka.length&&!ja.ap)kolejka.shift()();pytania();
+  function tyk(dt){lecz(dt);for(const f of klatki)f(dt);if((od+=dt)<.2)return;const d=od;od=0;odSceny-=d;mowaOd-=d;if(!G.otwarte()&&kolejka.length&&!ja.ap)kolejka.shift()();pytania();
     // siadanie i wstawanie od stołu
     for(const id in npc){const q=npc[id];if(!q||q.pasie)continue;const m=q.siadQ||q.dokad||!q.tr?cel(id):null;if(m?.s&&!q.siadQ&&!q.cel&&Math.hypot(q.x-m.x,q.z-m.z)<2.4)G.usiadz(id,m);else if(q.siadQ&&!(m?.s&&Math.hypot(m.x-q.siadQ.x,m.z-q.siadQ.z)<.1))G.wstan(id)}
-    for(const h of aktywne()){const z=stan(h.id),et=h.et[z.e],cc=c(h);if(et.sc)scena(h,z.e,et).tyk?.(d);
+    for(const h of aktywne()){const z=stan(h.id),et=h.et[z.e],cc=c(h);h.tykA?.(E,cc,d);if(et.sc)scena(h,z.e,et).tyk?.(d);
       if(et.scena&&moze(h,et)&&odSceny<=0&&!G.otwarte()&&!ja.ap&&!ja.jask&&!ja.stol&&!z.gl){const [x,q,r]=war(et.scena,cc);if(Math.hypot(ja.x-x,ja.z-q)>r||Math.abs(ja.y-W.grunt(x,q,W.ziemia(x,q)+3))>2.5)continue;const brak=Object.entries(war(et.npc,cc)||{}).filter(([i,m])=>!naMiejscu(i,m));if(brak.length){if(czekam!==h.id+z.e){czekam=h.id+z.e;kartka('Ya casi empieza. Falta gente por llegar.')}continue}
         odSceny=9;ja.vx=ja.vz=0;const l=war(et.r,cc);if(et.uloz)uloz(h,z.e,et,k=>dalej(h,z.e,k));else rozmowa(h,z.e,l,l[0]?.[0],k=>dalej(h,z.e,k))}
       const pr=war(et.prow,cc);if(pr&&et.do&&z.kto===nr()){const q=npc[pr],[x,b,r]=et.do,o=Math.hypot(ja.x-q.x,ja.z-q.z);if(Math.hypot(q.x-x,q.z-b)<r&&o<9)dalej(h,z.e);else if(mowaOd<=0&&!G.otwarte()&&o<9&&q.ide>.4&&et.mowi){q.nrM=(q.nrM||0);const m=et.mowi[q.nrM%et.mowi.length];if(q.nrM<et.mowi.length)G.rzuca(pr,...m);q.nrM++;mowaOd=12}}}
