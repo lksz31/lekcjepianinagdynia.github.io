@@ -3,7 +3,7 @@
    Kto ciągnie, liczy ruch u siebie i wysyła go razem ze swoim położeniem. */
 import * as X from './silnik.js';
 import * as W from './swiat.js';
-import {doUV,zUV,naSchodach,DZW} from './klif.js';
+import {doUV,zUV,DZW} from './klif.js';import {przyUliczce} from './cuesta-uklad.js';
 import {winda,naPlatformie} from './port.js';
 const {THREE,V,kl,mix,w,macierz,daj,grupa,klocek,walec,decha,scena,cele,przeszkody,rng}=X,{sin,cos,atan2,hypot,abs,max,min,PI,asin}=Math;
 export const DL=1.70,OSI=.56,KOLO=.40;const obr=(k,c,t)=>k+atan2(sin(c-k),cos(c-k))*t,kat=(a,b)=>atan2(sin(a-b),cos(a-b));
@@ -56,10 +56,10 @@ export function stworzWozy({ja,S,nr,osoby,gosc,zrob,odbij,wolno,wewn,kartka,pozn
     mam={i,t:0,x:ja.x,z:ja.z,k0:ja.k,v:0};ja.woz=mam;ja.idzie=null;poznaj('la vara','dyszel',null,true);DZ.stuk();zrob('woz',{i,co:'wez'})}
   function pusc(){if(!mam)return;const o=l[mam.i],i=mam.i;mam=null;ja.woz=null;ja.vx=ja.vz=0;DZ.stuk();zrob('woz',{i,co:'pusc',x:+o.x.toFixed(3),z:+o.z.toFixed(3),k:+o.k.toFixed(4)})}
   let powiedzOd=0;const powiedz=t=>{const n=performance.now();if(n-powiedzOd<6000)return;powiedzOd=n;kartka(t)};
-  const schody=(x,z)=>{if(x<38||x>92||z>16)return false;const [u,v]=doUV(x,z);return naSchodach(u,v)!==null};
+  const schody=(x,z)=>{if(x<58||x>92||z<-54||z>30)return false;const q=przyUliczce(x,z);return!!q&&q[0]<1.5&&q[1]>1&&q[1]<q[2].L-.6};
   /* czy wóz może stać na (x,z) skierowany w k, jeśli był na (o.x,o.z) */
   function dobrze(o,x,z,k,rucha){
-    const px=x+sin(k)*DL,pz=z+cos(k)*DL;if(schody(px,pz)||schody(x,z)){powiedz('Por la escalera no pasa el carro. Usa la grúa.');return false}
+    const px=x+sin(k)*DL,pz=z+cos(k)*DL;if(schody(px,pz)||schody(x,z)){powiedz('Por la cuesta no pasa el carro. Usa la grúa.');return false}
     const [a,b]=odbij(x,z,undefined,.60,o.y);if(hypot(a-x,b-z)>.02)return false;const [c,d]=odbij(px,pz);if(hypot(c-px,d-pz)>.04)return false;
     const g0=W.grunt(o.x,o.z,o.y+.3),g=W.grunt(x,z,o.y+.3);if(abs(g-g0)>.16&&abs(g-g0)>hypot(x-o.x,z-o.z)*.9)return false;
     for(const q of [-1,1]){const r=W.grunt(x+cos(k)*OSI*q,z-sin(k)*OSI*q,o.y+.35);if(abs(r-g)>.55)return false}

@@ -3,7 +3,7 @@ import {srodekKan,srodekRzeki,szerDna,dnoDoliny,lacha,skarpa,wPoprzek,RZEKA} fro
 import * as THREE from 'three';
 import {ShaderPass} from './vendor/postprocessing/ShaderPass.js';
 import {stokLeja,rzezbaKrasu,bezTrawyKras,KRAS,SCIEZKA} from './kras.js';
-import {rzezbaPortu,naBoisku,DROGA_PORT,DROGA_SCHODY} from './klif.js';
+import {rzezbaCuesty,DROGA_CUESTY,BORDE,ETAP as CUESTA_ETAP} from './cuesta-uklad.js';import {rzezbaPortu,naBoisku,DROGA_PORT,DROGA_SCHODY} from './klif.js';
 import {rzezbaDorzecza,mokroD,gdzie} from './dorzecze.js';
 import {farol,materialyFarol,zar,PAL} from './farol.js';
 import {rzezbaMogotu,trawaMogotu,DROGA_MOSTKU} from './mogot.js';
@@ -75,7 +75,7 @@ const PLASKIE2=[/* dołek na studnię: studnia.js */[-25.5,67.6,2,1.12,3.7],[149
 const ZEJSCIE=[[44,12,1.2],[58,2,-2.5],[65,-12,-8],[68,-27,-14],[76,-42,-19.5],[88,-54,-24.2]];
 const DROGI=[[[0,13],[2,30],[0,50],[-4,75],[-22,108]],[[-3,62],[-28,63]],[[2,34],[MOST.a,34]],[[MOST.b+3,34],[149,8],[151,-24]],[[MOST.b+3,34],[139,58]],[[1.5,21.5],[14,21.5],[23,14.5],[34,11.5],[44,12]],[[1.5,21.5],[-14,21.5],[-23,16],[-38,15]],[[-4,75],[-42,77],[-70,84],[-104,96]]];
 /* pierwsze osiem dróg znają losowania roślin; późniejsze dochodzą na końcu */
-const STARYCH=DROGI.length;/* ostatni kawałek drogi do młyna: dookoła wieży, bo od frontu kręcą się śmigła */const DROGA_MLYN=[[139,58],[136.7,60.8],[135.5,65.2],[136.6,69.4],[140.3,71.7],[144.2,71.4]];DROGI.push(DROGA_PORT,SCIEZKA,DROGA_MLYN,DROGA_SCHODY,DROGA_MOSTKU);/* ścieżka na cmentarz odchodzi od drogi do portu; jest wąska, więc trawa podchodzi bliżej */const DROGA_CEM=[[52.4,-21],[49.6,-24.4],[46.0,-27.0],[44.2,-29.0],[43.5,-31.2]];
+const STARYCH=DROGI.length;/* ostatni kawałek drogi do młyna: dookoła wieży, bo od frontu kręcą się śmigła */const DROGA_MLYN=[[139,58],[136.7,60.8],[135.5,65.2],[136.6,69.4],[140.3,71.7],[144.2,71.4]];DROGI.push(DROGA_PORT,SCIEZKA,DROGA_MLYN,DROGA_SCHODY,DROGA_MOSTKU,DROGA_CUESTY);if(CUESTA_ETAP>1)DROGI.push(BORDE);/* ścieżka na cmentarz odchodzi od drogi do portu; jest wąska, więc trawa podchodzi bliżej */const DROGA_CEM=[[52.4,-21],[49.6,-24.4],[46.0,-27.0],[44.2,-29.0],[43.5,-31.2]];
 function odcinek(x,z,a,b){const u=b[0]-a[0],v=b[1]-a[1],t=kl(((x-a[0])*u+(z-a[1])*v)/(u*u+v*v));const p=x-a[0]-u*t,q=z-a[1]-v*t;return[Math.sqrt(p*p+q*q),t]}
 const odLinii=(x,z,l)=>{let d=1e18,k=0,T=0;for(let i=0;i<l.length-1;i++){const a=l[i],b=l[i+1],u=b[0]-a[0],v=b[1]-a[1],X=x-a[0],Z=z-a[1],t=kl((X*u+Z*v)/(u*u+v*v)),p=X-u*t,q=Z-v*t,e=p*p+q*q;if(e<d){d=e;k=i;T=t}}return[Math.sqrt(d),l.length>1?mix(l[k][2]||0,l[k+1][2]||0,T):0]};
 /* prostokąt dookoła każdej drogi: gdy leży dalej niż najbliższa znaleziona, nie trzeba przeglądać jej odcinków */
@@ -96,7 +96,7 @@ function H(x,z,stary=0,dach=0){
   const b=Math.abs(z-MOST.z);if(b<9&&e>19)h=mix(h,Math.min(h,2+gl(32,37,e)*1.1),gl(9,2.6,b)*gl(19,25,e)*gl(58,44,e));
   if(stary){const [s,y]=odLinii(x,z,ZEJSCIE);return s<8?mix(h,y,gl(7,2.1,s)):h}
   for(let i=0;i<PLASKIE2.length;i++){const q=PLASKIE2[i],a=x-q[0],b=z-q[1],R=q[2]+q[4],e=a*a+b*b;if(e<R*R)h=mix(h,q[3],gl(R,q[2],Math.sqrt(e)))}
-  const o=rzezbaDorzecza(x,z,rzezbaKrasu(x,z,naBoisku(x,z,rzezbaPortu(x,z,rzezbaMogotu(x,z,h),odLinii)),dnoKan(z),lustroRzeki(z),srodekRzeki(z),dach)),cx=x-43.5,cz=(z+37.2)/1.02,cm=Math.sqrt(cx*cx+cz*cz)-7.1;
+  const o=rzezbaDorzecza(x,z,rzezbaKrasu(x,z,naBoisku(x,z,rzezbaCuesty(x,z,rzezbaPortu(x,z,rzezbaMogotu(x,z,h),odLinii))),dnoKan(z),lustroRzeki(z),srodekRzeki(z),dach)),cx=x-43.5,cz=(z+37.2)/1.02,cm=Math.sqrt(cx*cx+cz*cz)-7.1;
   /* cmentarz (cementerio.js) stoi na równym */return cm>4.2?o:mix(o,1.5,gl(4.2,0,cm));
 }
 /* siatka terenu */
@@ -104,8 +104,8 @@ const NX=dotyk?320:400,NZ=dotyk?253:316;
 /* okolica leja krasowego ma siatkę trzy razy gęstszą; h – ziemia, d – łąka nad jaskinią */
 const kol=x=>Math.round((x-SW.x)/SW.w*NX),wie=z=>Math.round((z-SW.z)/SW.d*NZ),blok=(x0,x1,z0,z1)=>{const b={k:3,i0:kol(x0),i1:kol(x1),j0:wie(z0),j1:wie(z1)};b.n=(b.i1-b.i0)*b.k;b.m=(b.j1-b.j0)*b.k;b.X=i=>SW.x+(b.i0+i/b.k)/NX*SW.w;b.Z=j=>SW.z+(b.j0+j/b.k)/NZ*SW.d;return b};
 const GS=blok(36.8,77.6,61.6,111),gX=GS.X,gZ=GS.Z;
-/* wszystkie gęste kawałki: jaskinia, jezioro, ściana z wodospadem, trzy strumyki, laguna, urwisko ze schodami do portu i mogot z latarnią; na telefonie strumyki mają oczko pół metra */
-const GSY=[GS,blok(5,36.8,64,117),blok(-12,5,72,117),blok(77.6,89.6,45.6,96),blok(-81,-55,49.2,109),blok(-105,-65,4,49.2),blok(104.5,166,69,108),blok(56.4,81.6,-53,-27.6),blok(133,169,-105,-51)];
+/* wszystkie gęste kawałki: jaskinia, jezioro, ściana z wodospadem, trzy strumyki, laguna, urwisko nad portem z uliczką i osuwiskiem i mogot z latarnią; na telefonie strumyki mają oczko pół metra */
+const GSY=[GS,blok(5,36.8,64,117),blok(-12,5,72,117),blok(77.6,89.6,45.6,96),blok(-81,-55,49.2,109),blok(-105,-65,4,49.2),blok(104.5,166,69,108),blok(56.4,94,-53,30),blok(133,169,-105,-51)];
 /* gdzie zaczyna się i kończy łąka nad jaskinią: linie gęstej siatki */
 const KRAWEDZ=[52.3,72].map(x=>gX(Math.round(((x-SW.x)/SW.w*NX-GS.i0)*GS.k)));
 const PLAC=13.2;

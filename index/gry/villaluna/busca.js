@@ -6,14 +6,14 @@
 import * as X from './silnik.js';
 import * as W from './swiat.js';
 import {trasa,staj} from './chodzenie.js';
-import {SCHODY_PIESZO} from './port.js';
+import {GORA as KONIEC} from './cuesta-uklad.js';
 import {Pismo,wczytajLitery} from './pismo.js';
 import {dym} from './cocina.js';
 const {THREE,czas,mix,gl,kl}=X,{sin,cos,atan2,hypot,PI,exp,min,max}=Math,obr=(k,c,t)=>k+atan2(sin(c-k),cos(c-k))*t;
 export const START_BUSCA=[73,-79.5,0];
-const INES={x:72.35,z:-75.2,k:atan2(.6,-2.1)},MAR={x:74.05,z:-84.75,k:.35},MUR={nico:{x:-1.1,z:-29.6,k:PI},trini:{x:.4,z:-29.7,k:PI-.3}},GORA=SCHODY_PIESZO[0];
+const INES={x:72.35,z:-75.2,k:atan2(.6,-2.1)},MAR={x:74.05,z:-84.75,k:.35},MUR={nico:{x:-1.1,z:-29.6,k:PI},trini:{x:.4,z:-29.7,k:PI-.3}},GORA=(q=>({x:q.x-1.6,z:q.z-.4}))(KONIEC.w(KONIEC.L));/* górny koniec uliczki */
 const T={pyt:['¿Dónde vive Rosa?','Gdzie mieszka Rosa?'],ines:[['Rosa vive en la última casa.','Rosa mieszka w ostatnim domu.'],['Pregunta: «¿Dónde vive Rosa?»','Pytaj: „Gdzie mieszka Rosa?”']],ven:['¡Ven!','Chodź!'],
-  mar:['Arriba, en el pueblo. Sube la escalera.'],abajo:['Sube la escalera y pregunta arriba.'],arriba:['Todo recto, hasta la plaza.'],derecha:['En el cruce, a la derecha.','Ve hasta el cruce. Luego, a la derecha.'],izquierda:['En el cruce, a la izquierda.','Ve hasta el cruce. Luego, a la izquierda.'],recto:['Todo recto, por el camino.'],humo:['Sigue el humo. Es la última casa.','Es la última casa. ¿Ves el humo?'],
+  mar:['Arriba, en el pueblo. Sube la cuesta.'],abajo:['Sube la cuesta y pregunta arriba.'],arriba:['Todo recto, hasta la plaza.'],derecha:['En el cruce, a la derecha.','Ve hasta el cruce. Luego, a la derecha.'],izquierda:['En el cruce, a la izquierda.','Ve hasta el cruce. Luego, a la izquierda.'],recto:['Todo recto, por el camino.'],humo:['Sigue el humo. Es la última casa.','Es la última casa. ¿Ves el humo?'],
   hola:['Hola. ¿Buscas a alguien?','Cześć. Szukasz kogoś?'],perdido:['¿Te has perdido? ¡Ven!','¿Os habéis perdido? ¡Venid!'],rosa:[['¡Ya estás aquí! Pasa, que la sopa no espera.','Nareszcie jesteś! Wchodź, zupa nie będzie czekać.'],['¡Ya estáis aquí! Pasad, que la sopa no espera.','Nareszcie jesteście! Wchodźcie, zupa nie będzie czekać.']]};
 export const ZDANIA_BUSCA=T;
 const AQUI=['¡Aquí! ¡Ven!','Tutaj! Chodź!'];
