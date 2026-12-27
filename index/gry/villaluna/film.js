@@ -151,7 +151,7 @@ export function stworzFilm({kam,scena,el,$,figura,usunFigure,rusz,wzrok,npc,Lekt
     tlo(t,dt){if(!tlem)return;tlem+=dt;const s=t/1000,q=npc.ines,f=(tlem/8)%1,m=npc.mar;naLodzi(1,s);ina.c=ina.d=0;maList=1;ina.a=gl(.06,.14,f)*gl(.46,.38,f);ina.b=gl(.54,.62,f)*gl(.96,.88,f);q.naco=f>.47&&f<.53?kam.position:null;q.jest=true;q.mowi=m.mowi=0;q.zajS=1;rusz(q,0,s,dt);wzrok(q,q.naco,dt);
       const u=kl((tlem-1.2)/2.6);if(u<=0)pasazer(m,0,-1.15,s);else{const a=zLodzi(0,.30,-1.15),b=[74.05,PY,-84.75],w=gl(0,1,u);Object.assign(m,{x:mix(a.x,b[0],w),y:mix(a.y,b[1],gl(.15,.6,u))+.12*sin(PI*kl(u*1.5)),z:mix(a.z,b[2],w),siad:0,jest:true,k:u<1?atan2(b[0]-a.x,b[2]-a.z):m.k+atan2(sin(.35-m.k),cos(.35-m.k))*(1-exp(-dt*4))});m.krok+=u<1?dt*2.4:0;rusz(m,u<1?.7:0,s,dt)}},
     /* łódka czeka przy pomoście, dopóki ktoś jest blisko (busca.js) */
-    lodka:()=>lodz,sprzatnij(){if(tlem||lodz)sprzatnij()},
+    lodka:()=>lodz,/* już w grze: znika sama łódka i kartki, mieszkańców nie rusza */bezLodki(){tlem=0;if(lodz)scena.remove(lodz,list,kartka);mewa?.precz();mewa=lodz=list=kartka=null},sprzatnij(){if(tlem||lodz)sprzatnij()},
     /* gra przejmuje osoby, a łódka i worek z pocztą jeszcze stoją */oddajOsoby(){tlem=0;for(const id in npc){const q=npc[id];q.tu=0;q.naco=null;if(q.zaj?.film)q.zaj=null}},
     tyk(t,dt){const s=t/1000;if(czeka){if(grz?.length){const [i,c]=grz.shift();wlacz(i);if(c===99)doKonca();else{cz=c;klatka(s,.016)}return}klatka(s,.016);return}
       /* zasłona: w połowie zmienia się ujęcie; dwie klatki stoi pełna, bo pierwsza klatka nowego miejsca bywa dłuższa */if(za){if(!za.ok){za.t=min(za.dl*.5,za.t+dt);if(za.t>=za.dl*.5){za.ok=1;const z=za;z.f();za=z}}else if(za.stoi<2)za.stoi++;else{za.t+=min(dt,.034);if(za.t>=za.dl)za=null}}
