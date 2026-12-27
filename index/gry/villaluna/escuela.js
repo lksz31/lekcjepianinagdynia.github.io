@@ -153,7 +153,7 @@ export function stworzEscuele(G){
   function krok(id,q,dt){if(id!=='luis')return null;const e=biezaca();if(!e||G.cel(id)||rozm(id)||q.siad||q.iz){rob=null;return null}if(!prow[e.kl]&&hypot(q.x-LUZ.x,q.z-LUZ.z)>.6){return null}prow[e.kl]=1;
     G.stop(q);const L=sek(e),st=stan(e,L.t),y=L.odp!=null&&ost?.pyt?.zd&&!ost.pyt.zn&&ost.pyt.p<1?ost.pyt:null,/* zdanie osoby z krzesła Luis zapisuje na prawej tablicy */z=y?{co:'zd',n:1,i:0}:st&&!st.u?st.teraz||(st.do<1.5?st.nast:null):null;let c=LUZ,k=O.k,pi=null;
     if(z){pi=(y?T?.pioroZd(y,st?.stoi):T?.pioro(st.it,z))||[PW/2,PH/2];const t=TAB[z.n],u=max(-SZ/2-.36,min(SZ/2-.42,(pi[0]/PW-.5)*SZ-.36)),od=.46;c={x:t.x+u*cos(t.k)+od*sin(t.k),z:t.z-u*sin(t.k)+od*cos(t.k)};k=t.k+PI-.22}
-    const dx=c.x-q.x,dz=c.z-q.z,d=hypot(dx,dz),v=min(d/max(dt,.001),d>.9?1.9:.35+1.7*d),r=v*dt;if(d>.012){q.x+=dx/d*r;q.z+=dz/d*r}q.krok+=r*2.7/q.h;q.ide=X.mix(q.ide||0,min(1,v/1.5),1-exp(-dt*10));
+    if(!isFinite(c.x+c.z))c=LUZ;const dx=c.x-q.x,dz=c.z-q.z,d=hypot(dx,dz),v=min(d/max(dt,.001),d>.9?1.9:.35+1.7*d),r=v*dt;if(d>.012){q.x+=dx/d*r;q.z+=dz/d*r}q.krok+=r*2.7/q.h;q.ide=X.mix(q.ide||0,min(1,v/1.5),1-exp(-dt*10));
     const daleko=d>.55&&v>.5;/* mówiąc do klasy, odwraca się do niej; pisząc, stoi bokiem do tablicy */q.k=obr(q.k,daleko?atan2(dx,dz):k,1-exp(-dt*(daleko?9:6)));q.y=X.mix(q.y,W.grunt(q.x,q.z,q.y+.3),1-exp(-dt*10));rob=z&&d<.62&&(y?y.p>0:st.teraz===z)?{z,st,pi}:null;return q.ide}
   function patrz(id){const e=biezaca();if(!e||!e.kto.includes(id))return null;const L=linia(e),gl=i=>({x:npc[i].x,z:npc[i].z,y:npc[i].y+npc[i].h*.72,odrywa:1,i}),s=L.s;
     if(s?.od!=null||L.odp!=null){const p=corro.osobaNr(s.nr);if(p){return{x:p.x,z:p.z,y:p.y+1.15,odrywa:1,j:s.nr}}}
