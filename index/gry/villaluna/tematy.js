@@ -264,6 +264,13 @@ Hay palomas en tu tejado.|las palomas|gołębie|palomas paloma tejado pájaros
 ¿Cómo se llamaba tu padre?|tu padre|twój tata|nombre llamar elias
 ¿Por qué hay una muela en el cementerio?|la muela|kamień młyński|piedra molino tumba padre
 ¿Quién sabía si iba a llover?|la lluvia|deszcz|llover saber rodilla
+¿Qué llevas ahí?|llevar|nieść, wieźć|qué llevas traes ahí carrito caja
+¿Por qué corres tanto?|correr|biec|prisa corres corriendo rápido deprisa por qué
+¿Me das el de la tía Rosa?|la tía Rosa|ciocia Rosa|dame das periódico rosa tía llevo suyo
+¿Cuándo llega el periódico?|llegar|przybywać|cuándo periódico viene semana barco
+¿Qué dice el periódico?|el periódico|gazeta|noticias dice pone periódico leer cuenta fotos
+¿Tú lo lees?|leer|czytać|lees lee leído voz alta tú
+Te traigo el periódico.|traer|przynosić|periódico traigo toma aquí tienes para ti
 ¿Va a llover?|llover|padać|lluvia nube nubes tiempo mojar agua paraguas
 ¿Te ayudo con las sillas?|las sillas|krzesła|ayudo ayudar ayuda silla sillas pizarra pizarras tapar cubrir guardar meter lona
 ¿Cuántos años llevó tu padre el molino?|el molino|młyn|padre años cincuenta

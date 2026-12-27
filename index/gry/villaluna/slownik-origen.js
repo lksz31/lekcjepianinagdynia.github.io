@@ -280,7 +280,9 @@ este|wschód (kierunek)|staroang. east przez francuski
 oeste|zachód (kierunek)|ang. west
 `;
 /* przymiotniki i zaimki: końcówki -o, -a, -os, -as albo -e, -es */
-export const PRZYM=`pegajoso|klejący, lepki|od pegar „kleić”, z łac. picare „smołować” (pix „smoła”)
+export const PRZYM=`informado|poinformowany|od informar, z łac. informare „nadawać kształt, uczyć”
+intacto|nietknięty, nienaruszony|łac. in- „nie” + tactus „dotknięty”
+pegajoso|klejący, lepki|od pegar „kleić”, z łac. picare „smołować” (pix „smoła”)
 mágico|magiczny|łac. magicus, z greki; la palabra mágica to „proszę”
 formal|porządny, grzeczny, poważny|łac. formalis, od forma „kształt”
 independiente|niezależny|łac. in- „nie” + dependere „zwisać, zależeć”
@@ -555,7 +557,16 @@ gratis|za darmo|łac. gratis
 temporal|chwilowy|łac. temporalis
 `;
 /* rzeczowniki z rodzajnikiem */
-export const RZECZOWN=`la aventura|przygoda|łac. adventura „to, co ma nadejść”
+export const RZECZOWN=`el crucigrama|krzyżówka|łac. crux „krzyż” + gr. grámma „litera”
+el título|tytuł|łac. titulus „napis, tabliczka”
+la medalla|medal|z włoskiego medaglia, a to z łac. metallum „metal”
+la arruga|zagniecenie, zmarszczka|od arrugar, z łac. rugare „marszczyć”
+el grado|stopień|łac. gradus „krok, stopień schodów”
+la nubecita|chmurka|zdrobnienie słowa nube, z łac. nubes „chmura”
+la feria|targi, jarmark, wesołe miasteczko|łac. feria „dzień świąteczny”: w święta odbywały się targi
+la piscina|basen|łac. piscina „staw na ryby”, od piscis „ryba”
+el edificio|budynek|łac. aedificium, od aedes „dom” i facere „robić”
+la aventura|przygoda|łac. adventura „to, co ma nadejść”
 la travesura|psota, figiel|od travieso „psotny”, łac. transversus „poprzeczny”
 el tropezón|potknięcie|od tropezar „potknąć się”
 el cabezota|uparciuch|od cabeza „głowa” + zgrubienie -ota
@@ -2127,7 +2138,8 @@ la dorada|dorada (ryba)|od dorar „złocić”
 la hojarasca|suche, opadłe liście|od hoja „liść”
 `;
 /* czasowniki; czwarte pole: zmiana w rdzeniu (ie, ue, i), y – z „y” w środku, albo własne formy */
-export const CZASOWN=`resbalar|ślizgać się, poślizgnąć się|niepewne; dawniej resbarar
+export const CZASOWN=`recortar|wycinać (nożyczkami)|re- + cortar „ciąć”
+resbalar|ślizgać się, poślizgnąć się|niepewne; dawniej resbarar
 apartar|odsuwać|od parte „część, strona”: odłożyć na bok
 obedecer|słuchać się, być posłusznym|łac. oboedire, od audire „słyszeć”
 estrenar|mieć albo robić coś pierwszy raz|od estreno, łac. strena „podarek na dobrą wróżbę”
