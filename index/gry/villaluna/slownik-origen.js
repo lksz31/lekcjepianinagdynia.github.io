@@ -1530,6 +1530,11 @@ la hoja|liść; kartka|łac. folia; por. „folia”
 el hombre|człowiek, mężczyzna|łac. homo
 el hombro|bark|łac. umerus
 la hora|godzina|gr. hōra; por. „horoskop”
+el ferry|prom|ang. ferry
+el carguero|frachtowiec, statek towarowy|od cargar „ładować”
+el velero|żaglówka, statek żaglowy|od vela „żagiel”
+la goleta|szkuner|fr. goélette, od goéland „mewa”
+el pesquero|kuter rybacki|od pescar „łowić ryby”
 el horizonte|horyzont|gr. horizōn „ograniczający”
 la hormiga|mrówka|łac. formica
 el horno|piec|łac. furnus
