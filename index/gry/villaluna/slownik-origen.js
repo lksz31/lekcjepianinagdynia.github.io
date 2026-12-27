@@ -280,7 +280,10 @@ este|wschód (kierunek)|staroang. east przez francuski
 oeste|zachód (kierunek)|ang. west
 `;
 /* przymiotniki i zaimki: końcówki -o, -a, -os, -as albo -e, -es */
-export const PRZYM=`contrario|przeciwny|łac. contrarius, od contra „przeciw”
+export const PRZYM=`cocido|ugotowany|od cocer „gotować”, łac. coquere
+breve|krótki, zwięzły|łac. brevis „krótki”
+discreto|dyskretny|łac. discretus „oddzielony, rozróżniony”
+contrario|przeciwny|łac. contrarius, od contra „przeciw”
 informado|poinformowany|od informar, z łac. informare „nadawać kształt, uczyć”
 intacto|nietknięty, nienaruszony|łac. in- „nie” + tactus „dotknięty”
 pegajoso|klejący, lepki|od pegar „kleić”, z łac. picare „smołować” (pix „smoła”)
@@ -558,7 +561,22 @@ gratis|za darmo|łac. gratis
 temporal|chwilowy|łac. temporalis
 `;
 /* rzeczowniki z rodzajnikiem */
-export const RZECZOWN=`la palmera|palma (drzewo)|od palma, łac. palma „dłoń”: liście rozchodzą się jak palce
+export const RZECZOWN=`la posdata|dopisek pod listem (P. D.)|łac. post data „po danych (podanych już) rzeczach”
+la máquina|maszyna|łac. machina, z gr. mēkhanḗ „narzędzie, sposób”
+el tranvía|tramwaj|tran- (z ang. tramway „droga z szyn”) + vía „droga”
+el barrio|dzielnica|arab. barrī „zewnętrzny, spoza miasta”
+la tecla|klawisz|pochodzenie niepewne, może arab. ṭibla „bębenek, pudełko”
+el billete|bilet; banknot|fr. billet „karteczka”
+el octubre|październik|łac. october, od octo „osiem”: ósmy miesiąc dawnego roku
+la elección|wybór|łac. electio, od eligere „wybierać”
+el telegrama|telegram|gr. tele „daleko” + grámma „litera”
+la diferencia|różnica|łac. differentia, od differre „rozchodzić się”
+el gramo|gram|gr. grámma „mała waga”
+el mango|rączka, trzonek|łac. manicus, od manus „ręka”
+la mejora|poprawa, ulepszenie|od mejorar „poprawiać”
+el trombón|puzon|wł. trombone „wielka trąba”
+la tilde|kreska nad literą, znak akcentu|z łac. titulus „napis, znak”; to samo słowo co „título”
+la palmera|palma (drzewo)|od palma, łac. palma „dłoń”: liście rozchodzą się jak palce
 el través|skos, ukos (w „a través de”: przez)|łac. transversus „poprzeczny”
 el crucigrama|krzyżówka|łac. crux „krzyż” + gr. grámma „litera”
 el título|tytuł|łac. titulus „napis, tabliczka”
@@ -2150,7 +2168,10 @@ el alfiletero|poduszka na igły|od alfiler „szpilka”, arab. ḫilāl „kole
 el bajo|dół spódnicy albo nogawki|od bajo „niski”, łac. bassus
 `;
 /* czasowniki; czwarte pole: zmiana w rdzeniu (ie, ue, i), y – z „y” w środku, albo własne formy */
-export const CZASOWN=`alumbrar|oświetlać, przyświecać|łac. illuminare „oświetlać”, od lumen „światło”; dawniej alumnar
+export const CZASOWN=`mejorar|poprawiać, ulepszać|łac. meliorare, od melior „lepszy”
+agradecer|dziękować, być wdzięcznym|a- + dawne gradecer, od łac. gratus „miły”
+pulir|polerować, szlifować|łac. polire „wygładzać”
+alumbrar|oświetlać, przyświecać|łac. illuminare „oświetlać”, od lumen „światło”; dawniej alumnar
 tranquilizar|uspokajać|tranquilo + -izar
 recortar|wycinać (nożyczkami)|re- + cortar „ciąć”
 resbalar|ślizgać się, poślizgnąć się|niepewne; dawniej resbarar

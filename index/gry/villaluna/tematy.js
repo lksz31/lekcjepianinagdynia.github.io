@@ -2,6 +2,13 @@
    Wiersz: zdanie | temat w dymku | znaczenie | inne słowa, po których widać, że mowa o tym samym.
    Bez tematu: zdanie od czapy. Mieszkaniec je zrozumie, jeśli ktoś naprawdę tak powie, ale nic do niego nie zachęca. */
 const T=`
+¿A quién se las daba?|a quién|komu|daba regalaba cucharas quién
+¿Y si el mar no quiere?|el mar|morze|quiere tormenta olas malo
+Fue un otoño, hace treinta años.|hace treinta años|trzydzieści lat temu|otoño años
+¿Y luego?|y luego|a potem|después pasó
+¿Dijo su nombre?|su nombre|jego imię|dijo cómo llamaba
+Era Tomás, tu tío.|Tomás|Tomás, wujek Rosy|era tío
+Sí. Quiere venir a verte.|visitar|odwiedzić|sí quiere venir verte
 Ya sé por dónde ha pasado la carta.|los sellos|stemple; znaczki|sé carta pasado camino
 La cogí yo. Ya ha vuelto a su sitio.|coger|brać|cogí yo vuelto sitio fui
 Se la llevaría el viento.|el viento|wiatr|llevaría llevó viento
