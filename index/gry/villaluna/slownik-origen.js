@@ -396,6 +396,9 @@ dorado|złocisty, zrumieniony|od dorar „złocić”, od oro „złoto”
 dulce|słodki|łac. dulcis
 duro|twardy|łac. durus
 educado|grzeczny|łac. educare „wychowywać”; por. „edukacja”
+enrollado|zwinięty|od rollo „zwój”
+podrido|zgniły, spróchniały|od pudrir
+rastrero|płożący się|od rastro „ślad”
 empinado|stromy|od pino „stromy, wyprostowany”
 enamorado|zakochany|od amor „miłość”
 enfadado|zły, rozgniewany|od enfadar „złościć”
@@ -1913,6 +1916,19 @@ la postal|pocztówka|od posta „poczta”
 el poste|słup|łac. postis
 el postre|deser|od postrero „ostatni”
 el pozo|studnia|łac. puteus
+el anillo|pierścień, słój drzewa|łac. anellus
+el león|lew|łac. leo
+la retama|żarnowiec|arab. ratam
+la jara|czystek|arab. ša‘rā’ „zarośla”
+el cardo|oset|łac. carduus
+el diente de león|mlecz, mniszek|dosłownie „lwi ząb”, od kształtu liści
+el trébol|koniczyna|grec. triphyllon „trójlistny”
+el arbusto|krzew|łac. arbustum
+la caja nido|budka dla ptaków|caja „skrzynka” + nido „gniazdo”
+el pino rastrero|kosodrzewina|rastrero „płożący się”, od rastro
+el tronco podrido|spróchniały pień|podrido „zgniły”, od pudrir
+la rama seca|sucha gałąź|łac. siccus „suchy”
+la hoja seca|suchy liść|łac. folium
 la vagoneta|wagonik|od vagón, z ang. waggon
 los raíles|szyny|ang. rail
 el puntal|podpora, stempel|od punta
