@@ -9,7 +9,7 @@ import {CIOCIA} from './swiat.js';
 import {STYLE,olowek} from './papier.js';
 import {stworzMaquina,uloz} from './maquina.js';
 import {kopertaC,sobreM} from './matasellos.js';
-import {DZIEN} from './periodico-dane.js';
+import {DZIEN} from './periodico-dane.js';import {wczytajNagrania} from './nagrania.js';
 import {HOLA,ADIOS,FIRMA,LISTY,VISITA,CORTAS,TECLAS,TEMATY,CYTATY,INNE,LUIS,JA,INES,ROSA,PYTANIA,MYSL} from './cartas-dane.js';
 const {THREE,V,macierz,grupa,daj,klocek}=X,{hypot,max,min,floor,PI}=Math,DRUKM='"Special Elite","Courier Prime","Courier New",monospace';
 STYLE.maquina={tlo:'#f4ecd8',txt:'#2a2628',es:'#1c4f9c',h:'#a43a22',guz:'#e2d6ba',waz:'#d8b061',kr:'#b9a47a',kroj:DRUKM};
@@ -38,7 +38,7 @@ export function stworzCartas(G){
     gotowa(w){const s=st();s.k={t:w.t,r:s.h.r||0,nr:s.dos.at(-1)?.i??-1,kola:[]};s.h={t:'',c:0,pas:[]};zapisz();setTimeout(()=>{if(blisko('luis',5)&&!G.otwarte()&&!npc.luis.iz?.szuka)lee();else doSiebie(MYSL.blanca)},1100)},
     obok(){const l=st().dos.at(-1);return l?listC(l):null},leer(){const l=st().dos.length;if(l)leer(l-1)}});
   function siadaj(){const s=st();if(M.przyStole())return;if(zajete())return doSiebie(LUIS.ocup);if(!s.maq){if(blisko('luis',7))return prosi();return doSiebie(LUIS.primero)}
-    korektor();czcionka();if(naKrzesle()){czeka=6;return rzuca('luis',LUIS.sitio,'',1)}G.przedStolem();M.siadaj()}
+    korektor();czcionka();wczytajNagrania('maquina');if(naKrzesle()){czeka=6;return rzuca('luis',LUIS.sitio,'',1)}G.przedStolem();M.siadaj()}
   const prosi=()=>ciag('luis',[LUIS.pide[1],LUIS.pide[2],LUIS.pide[3]],{},()=>{const s=st();s.maq=1;zapisz();poznaj('la máquina de escribir','maszyna do pisania',null,true)});
   /* kilka kwestii po kolei */
   function ciag(kto,l,o,f){const [a,...r]=l;mow(kto,a,'',[{es:'Sigue.',pl:'Mów dalej.',f:()=>r.length?ciag(kto,r,o,f):f?.()}],typeof o==='function'?o():{...o,przed:o.przed?.()})}
@@ -58,15 +58,16 @@ export function stworzCartas(G){
       /* powtórzone to samo, co w kółku */if(gole(e.co)===g[0]&&g[0]!==jak){setTimeout(()=>kolko(K,i,st_,los(LUIS.blisko,i)),20);return true}return false}})}
   function co(){const s=st(),k=s.k;if(!k)return;const o=(q,f)=>({es:q[0][0],pl:q[0][1],tem:q[1],f});
     mow('luis',k.r>1||!k.kola?.length?LUIS.co:LUIS.co,'',[...(k.kola?.length?[o(JA.arreglo,()=>mow('luis',LUIS.arregla,'',[{es:'Gracias.',pl:'Dziękuję.',f(){}}]))]:[]),o(JA.yo,()=>mow('luis',s.zn?LUIS.llevo.replace(/ Son dos.*/,''):LUIS.llevo,'',[{es:'Gracias.',pl:'Dziękuję.',f(){}}])),o(JA.tu,()=>oddaje()),o(JA.nada,()=>{})],{przed:hojaC(k.t,k.kola||[])})}
-  function oddaje(){const s=st();let t;if(s.zn>0){s.zn--;t=LUIS.mandaSello}else if(P.monety>=2){P.monety-=2;DZ.moneta();zrob('handel',{s:'ines',za:2});t=LUIS.manda}else if((P.lub?.luis||0)>=0){t=LUIS.mandaFia;lubGo('luis',-.2)}else return mow('luis',LUIS.mandaNo,'',[{es:'Vale.',pl:'Dobrze.',f(){}}]);
+  function oddaje(){const s=st(),{h}=S();let t;if(s.zn>0){s.zn--;t=LUIS.mandaSello}else if(P.monety>=2){P.monety-=2;DZ.moneta();zrob('handel',{s:'ines',za:2});t=h>=9&&h<19.4?LUIS.mandaYa:LUIS.manda}else if((P.lub?.luis||0)>=0){t=LUIS.mandaFia;lubGo('luis',-.2)}else return mow('luis',LUIS.mandaNo,'',[{es:'Vale.',pl:'Dobrze.',f(){}}]);
     wysyla('luis');zrob('cta',{a:'lleva'});mow('luis',t,'',[{es:'Muchas gracias.',pl:'Bardzo dziękuję.',f(){}}])}
   /* zdanie, które babcia zacytuje: najdłuższe z tych, w których Luis nic nie znalazł */
   function cytat(t){const Z=C.zdania(t).map(T=>T.s).filter(q=>/^\p{Lu}/u.test(q)&&/[.!]$/.test(q)&&q.length<=88&&q.split(' ').length>=3&&!/querida|abuela:|un beso|gracias por/i.test(q)&&!C.sprawdz(q).length);return Z.sort((a,b)=>b.length-a.length)[0]||''}
-  /* ---------- wysłane: barka zabiera list w najbliższy nieparzysty ranek, a odpowiedź wraca cztery dni później ---------- */
-  const odplywa=()=>{const {dz,h}=S();return dz%2===1&&h<8.1?dz:nieparz(dz+1)};
-  function wysyla(kto){const s=st(),k=s.k,od=odplywa();s.wys.push({t:k.t.replace(/[\v\n]+/g,' '),nr:k.nr,dz:S().dz,od,kto,cyt:k.cyt||'',rodz:k.rodz||''});if(s.wys.length>8)s.wys.shift();s.k=null;s.cis=0;s.nast=min(s.nast??1e9,od+4);zapisz();return od}
+  /* ---------- wysłane: barka zabiera list w najbliższy nieparzysty ranek, a odpowiedź wraca następnym kursem ---------- */
+  const odplywa=kto=>{const {dz,h}=S();/* wieczorem Luis zaniesie ją dopiero rano, gdy barka już płynie */if(kto==='luis'&&h>=19.4)return nieparz(dz+2);return dz%2===1&&h<8.1?dz:nieparz(dz+1)};
+  function wysyla(kto){const s=st(),k=s.k,od=odplywa(kto);s.wys.push({t:k.t.replace(/[\v\n]+/g,' '),nr:k.nr,dz:S().dz,od,kto,cyt:k.cyt||'',rodz:k.rodz||''});if(s.wys.length>8)s.wys.shift();s.k=null;s.cis=0;s.nast=min(s.nast??1e9,od+2);zapisz();return od}
   /* ---------- babcia pisze ---------- */
-  const jakiNast=dz=>{for(let d=dz+2;d<dz+16;d++)if(DZIEN(d))return d;return nieparz(dz+8)};
+  /* bez odpowiedzi babcia pisze co cztery dni, a później, gdy historia jest opowiedziana, raz na tydzień, razem z gazetą */
+  const jakiNast=dz=>{if(st().n<LISTY.length)return nieparz(dz+4);for(let d=dz+2;d<dz+16;d++)if(DZIEN(d))return d;return nieparz(dz+8)};
   function pisze(dz){const s=st(),nr=s.n,L=LISTY[nr],nowe=s.wys.filter(q=>!q.odp&&q.od+2<=dz),a=[];let krotki=0;
     if(!nowe.length&&s.dos.length&&++s.cis>=3&&s.cis%2===1){krotki=1;a.push(los(TECLAS,s.cis))}
     if(nowe.length){const q=nowe.at(-1),t=maly(nowe.map(x=>x.t).join(' '));for(const x of nowe)x.odp=1;if(q.rodz==='polski'||q.rodz==='litery')a.push(INNE.lejos);else{const pyt=LISTY[q.nr],o=pyt?.odp.find(([re])=>pas(re,t))?.[1],tem=TEMATY.find(([id,re])=>!s.tem.includes(id)&&pas(re,t.replace(/querida abuela:?/,''))&&!(o&&id!=='como'&&id!=='pena'));if(o)a.push(o);if(tem){a.push(tem[2]);s.tem.push(tem[0]);if(s.tem.length>7)s.tem.shift()}if(q.cyt)a.push(los(CYTATY,s.cy++)(q.cyt));if(!a.length)a.push(los(INNE.nada,s.cy++))}}
@@ -75,7 +76,7 @@ export function stworzCartas(G){
     s.n++;return{i:nr,hola:nr?los(HOLA,nr):HOLA[1],t:a,ad:los(ADIOS,nr),pd:L?.pd||(cruce?INNE.cruce:''),sello:L?.sello||0,dz}}
   function poczta(){if(P.intro<2)return;const s=st(),{dz,h}=S();if(s.jest||dz<3)return;s.nast??=dz%2===1&&h<12.5?dz:nieparz(dz+1);if(dz<s.nast||dz===s.nast&&h<13)return;/* po długiej przerwie czeka jeden list, nie pięć */s.jest=pisze(dz);s.jest.od=dz;s.nast=null;zapisz()}
   const uInes=()=>{const j=st().jest,{dz,h}=S();return!!j&&j.od===dz&&h<20.4};
-  function bierze(){const s=st(),j=s.jest;if(!j)return;s.jest=null;s.dos.push(j);if(s.dos.length>16)s.dos.shift();if(j.sello)s.zn=(s.zn||0)+1;const cz=s.wys.filter(q=>!q.odp).at(-1);s.nast=cz?max(cz.od+4,nieparz(S().dz+2)):jakiNast(S().dz);zapisz();poznaj('el sobre','koperta',null,true);leer(s.dos.length-1,1)}
+  function bierze(){const s=st(),j=s.jest;if(!j)return;s.jest=null;s.dos.push(j);if(s.dos.length>16)s.dos.shift();if(j.sello)s.zn=(s.zn||0)+1;const cz=s.wys.filter(q=>!q.odp).at(-1);s.nast=cz?max(cz.od+2,nieparz(S().dz+2)):jakiNast(S().dz);zapisz();poznaj('el sobre','koperta',null,true);leer(s.dos.length-1,1)}
   /* ---------- list na ekranie ---------- */
   const wiersze=l=>[l.hola,...l.t,l.ad,FIRMA,...(l.pd?[l.pd]:[])];
   function leer(i,pierwszy){const s=st(),l=s.dos[i];if(!l)return;const d=el('div','deska');d.dataset.styl='maquina';const p=(t,k='cytat')=>{const e=el('p',k,t);e.lang='es';return e},od=n=>{const e=el('div','odstep');e.dataset.h=n;return e};

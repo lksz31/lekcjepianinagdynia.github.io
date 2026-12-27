@@ -786,7 +786,7 @@ const studnia=stworzStudnie({ja,P,S:()=>S,nr:()=>nr,osoby,gosc,zrob,DZ,czas,pozn
 const drwa=stworzDrwa({ja,P,S:()=>S,nr:()=>nr,osoby,npc,gosc,zrob,rozglos,dar,ladunek,odbij,wybierz,zamach:()=>rece.zamach(),odpryski,DZ,czas,poznaj,kartka,mow:(id,es,pl)=>mow(id,es,pl,oCzym(id),{wolna:id})});
 /* sadzanie przy stole: mieszkaniec sam podchodzi do swojego stołka, nikt się nie przenosi */
 function stworzUsadzanie(){
-  const brak=(x,z,r,y,q)=>{let b=0;for(const p of X.przeszkody){if(!p.r||q&&Math.hypot(p.x-q.x,p.z-q.z)<.05)continue;b=Math.max(b,p.r+r-Math.hypot(p.x-x,p.z-z))}for(const s of W.sciany){const u=s.x2-s.x1,v=s.z2-s.z1,t=kl(((x-s.x1)*u+(z-s.z1)*v)/(u*u+v*v));if(s.yy===undefined?Math.abs(y-W.ziemia(s.x1,s.z1))<4:Math.abs(y-s.yy)<s.yr)b=Math.max(b,s.r+r-Math.hypot(x-s.x1-u*t,z-s.z1-v*t))}return b+Math.max(0,Math.abs(W.grunt(x,z,y+.4)-y)-.16)*2.5};
+  const brak=(x,z,r,y,q)=>{let b=0;for(const p of X.przeszkody){if(!p.r||!(p.x<1e6)||q&&Math.hypot(p.x-q.x,p.z-q.z)<.05)continue;b=Math.max(b,p.r+r-Math.hypot(p.x-x,p.z-z))}for(const s of W.sciany){const u=s.x2-s.x1,v=s.z2-s.z1,t=kl(((x-s.x1)*u+(z-s.z1)*v)/(u*u+v*v));if(s.yy===undefined?Math.abs(y-W.ziemia(s.x1,s.z1))<4:Math.abs(y-s.yy)<s.yr)b=Math.max(b,s.r+r-Math.hypot(x-s.x1-u*t,z-s.z1-v*t))}return b+Math.max(0,Math.abs(W.grunt(x,z,y+.4)-y)-.16)*2.5};
   return{
     /* wolne miejsce na stół i stołki, możliwie blisko mieszkańca i po mojej stronie */
     miejsce(id){const q=npc[id],y=q.siad?q.podl:q.dom?W.grunt(q.x,q.z,q.y+.2):q.y,a0=Math.atan2(ja.x-q.x,ja.z-q.z);let naj=1e9,m=null;

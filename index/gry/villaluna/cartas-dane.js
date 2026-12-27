@@ -72,7 +72,7 @@ export const LUIS={
  fin:'Tu abuela lo va a entender. Eso es lo que cuenta.',
  arregla:'La máquina te espera. Los círculos se quedan hasta que los cambies.',
  llevo:'Inés la pesa y le pone el sello. Son dos monedas.',
- manda:'Mañana temprano paso por su mostrador. Son dos monedas, y te olvidas.',mandaSello:'Ya lleva sello. Entonces solo pongo las piernas.',mandaFia:'Ya me lo pagarás. Una abuela no espera por dos monedas.',mandaNo:'Sin dos monedas, Inés no levanta el brazo. Cuando las tengas, me la traes.',
+ mandaYa:'Hoy mismo paso por su mostrador. Son dos monedas, y te olvidas.',manda:'Mañana temprano paso por su mostrador. Son dos monedas, y te olvidas.',mandaSello:'Ya lleva sello. Entonces solo pongo las piernas.',mandaFia:'Ya me lo pagarás. Una abuela no espera por dos monedas.',mandaNo:'Sin dos monedas, Inés no levanta el brazo. Cuando las tengas, me la traes.',
  rodzaj:{pusty:'Muy discreto. Ni una falta.',polski:'Suena a tu casa, no a la mía. ¿Qué quieres decir? Dímelo despacio y lo escribes otra vez.',litery:'La máquina funciona. Ahora, si quieres, una palabra.',brzydki:'Esa palabra la conozco. Tu abuela, también.',smutny:'Hoy no corrijo. Siéntate un momento conmigo. Lo demás puede esperar.'}};
 /* odpowiedzi osoby grającej */
 export const JA={pista:[['No lo veo. ¿Otra pista?','Nie widzę tego. Jeszcze jedna podpowiedź?'],['otra pista','jeszcze jedna podpowiedź','más ayuda']],como:[['¿Cómo se escribe?','Jak to się pisze?'],['cómo se escribe','jak to się pisze','dímelo']],sigue:[['Ya lo veo. El siguiente.','Już widzę. Następne.'],['el siguiente','następne','ya está']],
