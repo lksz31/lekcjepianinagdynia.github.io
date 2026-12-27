@@ -1,8 +1,13 @@
-SKOŃCZONE, ostatni znak 27.12 22:10 UTC. Okna wydane jako v=156; niczego nie mam w toku.
+PRACUJĘ, ostatni znak 27.12 22:40 UTC, następny krok: haki z bloczkami przy strychach (nowy czat sesji C).
 
 # Sesja C (pomocnicza)
 
 Skarpa i płaskowyż zostają przy sesji B. Nie ruszam plików skarpy poza jednym wierszem w `swiat.js` i oknem w `silnik.js`.
+
+## Teraz robię: haki
+| zadanie | pliki | miejsce | stan |
+|---|---|---|---|
+| haki i bloczki przy strychach, mieszkańcy wciągają worek | `polea.js` (nowy), `polea-dane.js` (nowy), `zapasy.js` (`domyWsi`), jeden import i wywołania w `gra.js`, `tematy.js` | szczyty domów Paca i Maríi | w trakcie |
 
 ## Zrobione: Z-A7, część pierwsza – okna (v=156)
 - `ventanas.js`: w domach z wnętrzem okna mają dwa skrzydła na zawiasach, otwierane do środka. Miejsca zbiera `okno()` w `silnik.js` do `X.OKNA`.
