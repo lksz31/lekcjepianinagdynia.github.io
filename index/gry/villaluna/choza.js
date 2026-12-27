@@ -3,7 +3,7 @@
 import * as X from './silnik.js';
 import * as W from './swiat.js';
 import {izba,U,PRACA,NARZ,swieca} from './izby.js';
-import {kij,obrecz,siatkaM} from './obejscia.js';
+import {kij,obrecz,siatkaM} from './obejscia.js';import {aparat,WYS,STACJE} from './telefono-aparat.js';
 const {THREE,V,w,tu,macierz,daj,klocek,decha,walec,toczony,rng,okno,polac,cienPod,domy,przeszkoda,MORZE}=X,{sin,cos,PI,abs,min,max,tan,round,sign}=Math;
 const {mu,bl,na,odc,krz,stolik,worek,kubek,kuchnia,dywan,kul,D_}=NARZ,S=(...a)=>NARZ.S(...a),r=rng(6205);
 export const CHOZA={x:63.6,z:-56.6,y:MORZE+1.38,ry:1.72,sz:5.0,gl:4.0,wy:2.75,dx:-1.2};
@@ -57,6 +57,8 @@ U.mar=D=>{const {A,B,h1}=D;siatkaM();
   // między drzwiami a oknem: dwa płaszcze od deszczu, mały i duży
   na(0,0,B,PI,()=>{plaszcz(-.24,0xe8b828,.88);plaszcz(.36,0xc9a43a,1.12,1);daj('drewno',decha(1.15,.09,.025),.06,1.98,.012,0,0,0,D_.zl);S('el impermeable','płaszcz przeciwdeszczowy',.36,1.45,.16,.36);
     for(const [q,s,k] of [[-.24,.86,0x2f5a4a],[.36,1.16,0x3a3a34]])for(const e of [-1,1])na(q+e*.085,0,.18,e*.1,()=>{daj('gladki',walec(.060,.055,.34,14),0,.19,-.03,0,0,0,k);daj('gladki',kul(.062,1,.72,1.75),0,.044,.05,0,0,0,k);daj('gladki',walec(.062,.062,.02,14),0,.35,-.03,0,0,0,new THREE.Color(k).multiplyScalar(1.6))},s);S('las botas de agua','kalosze',.0,.2,.2,.22);bl(-.30,.16,.42,.16,.14)});
+  // telefon na korbkę, przy piecyku (telefono.js)
+  na(-A+.008,WYS,.34,PI/2,()=>aparat('choza',S));STACJE.choza.gr=()=>D.gr;
   // kąt za drzwiami: wędki i podbierak; pod belkami boje ze szkła
   na(-A+.10,0,B-.12,0,()=>{for(const [a,l] of [[.0,2.35],[.09,2.2]])kij(a,.02,-.02,a-.02,l,.06,.013,0xb98a5a,'drewno',.004);kij(.02,.02,-.14,.0,1.7,-.02,.014,D_.so);daj('zelazo',obrecz(.15,.008,20),.0,1.86,.0,PI/2);S('la caña de pescar','wędka',.05,1.3,.0,.22);S('el salabre','podbierak',0,1.86,0,.17)});
   for(const [x,z,d,q,k] of [[1.78,.05,.44,.115,0x9fe0c4],[1.52,.28,.62,.09,0xa8dcec],[-1.95,.25,.40,.10,0xc0e4a0]]){kij(x,h1-.10,z,x,h1-d+q,z,.004,0xc9ab78,'lina');boja(x,h1-d,z,q,k)}S('la boya de cristal','szklana boja',1.78,h1-.44,.05,.14);
