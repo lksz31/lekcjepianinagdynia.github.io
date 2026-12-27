@@ -43,10 +43,10 @@ export function stworzGacete(G){
   /* pytanie o ten numer dla preguntas.js; Marina ma jedno ważne, zanim wyjdzie siódmy */
   const glosuje=()=>nr()===6&&!S().gaz?.v&&!('mar:voto' in (P.preg?.r||{}));
   function pytanie(id,pilne){const n=nr(),b=B();if(!n)return null;if(id==='mar')return glosuje()?{...VOTO,f:v=>v!=='-'&&G.zrob('per',{a:'v',v})}:null;if(pilne)return null;const l=b.l[id],v=glos(n,id);if(!v?.q||teraz()-b.dz*24>110||!(l&&l.co!=='jug'&&(l.co!=='puerta'||l.w))&&!'nico trini carmen benito'.includes(id))return null;const k='gaz'+n;return id+':'+k in(P.preg?.r||{})?null:{k,...v}}
-  function mowi(id){const n=nr(),q=pytanie(id),v=glos(n,id);if(q)return G.mow(id,...G.preguntas().zadajTo(id,q));const d=v?.d||(n===1?DICE[id]:null)||SIEMPRE[id]||DICE[id];G.mow(id,...d)}
+  function mowi(id){const n=nr(),q=pytanie(id),v=glos(n,id);if(q)return G.wolna(id,G.preguntas().zadajTo(id,q));const d=v?.d||(n===1?DICE[id]:null)||SIEMPRE[id]||DICE[id];G.wolna(id,d)}
   /* Marina: pierwsza strona z pamięci, po dwa–trzy zdania */
   const kawalki=t=>{const l=[];for(const z of t.match(/[^.!?»]+[.!?»]+(?:\s|$)/g)||[t]){const o=l.at(-1);if(o&&(o+z).length<150)l[l.length-1]+=z;else l.push(z)}return l.map(z=>z.trim())};
-  function czyta(){const n=nr(),d=D(n);if(!n)return;G.seria('mar',[LEE.antes,...d.p.flatMap(kawalki).map(t=>[t,'']),LEE.despues],()=>{});G.lector().przeczytana(n,'n')}
+  function czyta(){const n=nr(),d=D(n);if(!n)return;G.seria('mar',[LEE.antes,...d.p.flatMap(kawalki).map(t=>[t,''])],()=>G.wolna('mar',LEE.despues));G.lector().przeczytana(n,'n')}
   /* ---------- wspólne: litery krzyżówki i wiadomość dla pana z dworca ---------- */
   function regula(kto,d){if(d?.a!=='l'&&d?.a!=='v')return false;const g=S().gaz??={cr:{}};if(d.a==='l'){if(!litera(g,d))return true}else{if(d.v!=='A'&&d.v!=='B'||g.v||nr()!==6)return true;g.v=d.v}G.rozglos();return true}
   return{nr,regula,oferty,tyk,pytanie,mowi,czyta,moja:()=>{if(!P.perNr||P.perNr>nr())P.perNr=nr();return P.perNr||0},/* jeden towar w tygodniu drożej u Loli: tak piszą na ostatniej stronie */drozej:i=>{const n=nr();return n&&D(n).sube===i?1.5:1},co:()=>nr()?CENY[D(nr()).sube]?.[0]:null,test:{uRosy,stare,glos,kawalki,zbud:()=>zbud,STOL,KOSZ}}}
