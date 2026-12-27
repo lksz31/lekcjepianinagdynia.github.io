@@ -1913,6 +1913,11 @@ la postal|pocztówka|od posta „poczta”
 el poste|słup|łac. postis
 el postre|deser|od postrero „ostatni”
 el pozo|studnia|łac. puteus
+la vagoneta|wagonik|od vagón, z ang. waggon
+los raíles|szyny|ang. rail
+el puntal|podpora, stempel|od punta
+el candado|kłódka|łac. catenatus, „skuty łańcuchem”
+los escombros|gruz|od escombrar, „usuwać gruz”
 el precio|cena|łac. pretium
 la pregunta|pytanie|od preguntar
 el prima|kuzyn|łac. primus „pierwszy”

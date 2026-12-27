@@ -6,7 +6,7 @@ import {stworzSiatkowke,boisko} from './siatkowka.js';
 import * as X from './silnik.js';
 import * as W from './swiat.js';
 import * as izby from './izby.js';import * as Okiennice from './okiennice.js';
-import * as J from './jaskinia.js';
+import * as J from './mina.js';
 import {czasowniki,CZASOWNIKI,przyPracy,odloz,ZAJECIA,przyMiejscu} from './zajecia.js';
 import {stworzKsiazki,SLOWA_KSIAZEK} from './ksiazki.js';import {stworzKsiege} from './ksiega.js';import {stworzEstante} from './estante.js';import {stworzEscabel} from './escabel.js';import {stworzHistorie,SLOWA_HISTORII,IMIONA_HISTORII} from './historie.js';
 import {stworzSen,poraSnu} from './sen.js';import {stworzAlkowe} from './alcoba.js';
@@ -66,7 +66,7 @@ const OSZCZ=Math.min(2,+sesja('oszcz')||0),powrot=(()=>{try{const p=JSON.parse(s
 const foty=trwale('foty')||{};let zapisOd=0;const zapiszTeraz=()=>{clearTimeout(zapisOd);zapisOd=0;P.poz=ja.jask?null:[ja.x,ja.z,ja.k];trwale('p',P)},zapisz=()=>{zapisOd||=setTimeout(zapiszTeraz,400)};
 /* karta zamknięta tuż po czymś ważnym: to, co czekało na zapis, zapisuje się od razu */
 addEventListener('pagehide',()=>{if(zapisOd)zapiszTeraz()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&zapisOd)zapiszTeraz()});
-const nowyS=()=>({v:1,dz:1,h:12.6,osoby:[{kto:P.kto,imie:P.imie,zw:P.zw,w:P.wyg||{}}],domy:Array.from({length:MAKS},()=>({etap:0,meble:[]})),pole:{},ciete:{},jask:{p:1,wyb:[]},zebr:{},fab:{gotowe:[],mow:{},rozm:0,wn:0,odp:{},wybor:{},final:''}});
+const nowyS=()=>({v:1,dz:1,h:12.6,osoby:[{kto:P.kto,imie:P.imie,zw:P.zw,w:P.wyg||{}}],domy:Array.from({length:MAKS},()=>({etap:0,meble:[]})),pole:{},ciete:{},jask:J.nowaMina(),zebr:{},fab:{gotowe:[],mow:{},rozm:0,wn:0,odp:{},wybor:{},final:''}});
 let S=Object.assign(trwale('s')||nowyS(),{lit:{}}),nr=0,gram=false,wspolny=trwale('pokoj')||'';
 const ja={x:0,z:0,y:0,k:0,g:-.05,vx:0,vz:0,krok:0,siedzi:false,jask:false,narz:'mano',nasiono:'',mebel:'',ap:false,zoom:0,oczy:1.45};
 const gosc=()=>Siec.rola()==='gosc',obecni=()=>gosc()?(S.tu||[0,nr]):[0,...Siec.online()].sort(),para=()=>{const o=obecni().slice(0,2);return o.length?o:[nr]};
@@ -346,7 +346,7 @@ function wykonaj(kto,co,d){
   else if(co==='zryw'){const k=d.co+d.n;if(S.zebr[k]!==S.dz&&RZECZY[d.co]){S.zebr[k]=S.dz;dar(kto,{[d.co]:d.co==='naranja'?2:1})}else powiedz(kto,{k:'Hoy aquí no queda nada. Vuelve mañana.'})}
   else if(co==='gru'||co==='blq'){if(!pozo.regula(kto,co,d))return}
   else if(co==='zyla'){const z=ZYLY[d.i];if(!z||zabrana(S,d.i))return;(S.zyly??={})[d.i]=S.dz;dar(kto,{[z[0]]:z[3]})}
-  else if(co==='kop'){const l=J.plan(S.jask.p,S.dz);if(d.p!==S.jask.p||S.jask.wyb.includes(d.i))return;if(d.i===l.skrzynia){S.jask.wyb.push(d.i);dar(kto,{monety:20+S.jask.p*6+losuj(12),reliquia:1})}else if(l.skaly[d.i]){S.jask.wyb.push(d.i);dar(kto,{[l.skaly[d.i]]:l.skaly[d.i]==='piedra'?2:1})}}
+  else if(co==='kop'){const J_=S.jask=J.nowaMina(S.jask);if(d.p!==J_.p)return;if(d.sk){if(J_.s[d.p])return;J_.s[d.p]=1;dar(kto,{monety:20+d.p*6+losuj(12),reliquia:1})}else{const r=J.wykuj(J_,d.p,d.i);if(r)dar(kto,r)}}
   else if(co==='busca')return busca.regula(kto,d);
   else if(co==='dom')return goscina.host(kto,d);
   else if(co==='per')return periodico.regula(kto,d);else if(co==='cta')return cartas.regula(kto,d);
@@ -358,7 +358,8 @@ function wykonaj(kto,co,d){
   else if(co==='molino'){if(!molino.regula(kto,d))return}
   else if(co==='faro'){if(!faro.regula(kto,d))return}
   else if(co==='piw'){if(d.puk)return powiedz('*',{puk:String(d.puk).slice(0,12)});if(!zapasy.regula(kto,d))return}
-  else if(co==='pietro'){S.jask={p:kl(d.p|0,1,9),wyb:[]}}
+  else if(co==='pietro'){S.jask=J.nowaMina(S.jask);S.jask.p=kl(d.p|0,1,J.POZIOMOW);S.jask.zg=d.zg?1:0}
+  else if(co==='farol'){const f=(S.jask.f??={})[S.jask.p]??=[];if(!f.includes(d.i|0))f.push(d.i|0)}
   else if(co==='dzialka'){const r=Dz.zajmij(S,kto,d);if(r)return powiedz(kto,{k:r[0]});powiedz('*',{k:`${imie(kto)}: ya tengo mi parcela.`})}
   else if(co==='nivel'){if(!Dz.wyrownaj(S,d.n,d.i))return}
   else if(co==='etap'){const m=S.domy[d.nr];if(m&&m.dz&&m.etap<8&&d.e===m.etap){m.etap++;powiedz('*',{k:`${imie(d.nr)}: la casa ya tiene ${W.CZESCI[m.etap-1][0]}`})}}
@@ -380,7 +381,7 @@ function rosnij(dh){let z=false;for(const i in S.pole){const p=S.pole[i];if(p.r&
 /* spać można nocą (21–7) i w czasie sjesty (14–17) */
 function poSjescie(){const dh=17-S.h;S.h=17;rosnij(dh);rozglos();powiedz('*',{sjesta:1})}
 function ranek(){const dh=(24-S.h+7)%24;S.dz++;S.h=7;rosnij(Math.max(5,dh));nowyDzien();rozglos();powiedz('*',{ranek:1})}
-function nowyDzien(){S.jask={p:1,wyb:[]};drzewka.ranek();for(const i in S.ciete)if(S.dz-S.ciete[i]>=2&&!Dz.czyjaZiemia(S,W.DRZEWA[i]))delete S.ciete[i];for(const i in S.zyly||{})if(S.dz-S.zyly[i]>=3)delete S.zyly[i]}
+function nowyDzien(){S.jask=J.nowaMina(S.jask);J.noc(S.jask,ja.jask||Object.values(osoby).some(q=>q.wj)?S.jask.p:0);drzewka.ranek();for(const i in S.ciete)if(S.dz-S.ciete[i]>=2&&!Dz.czyjaZiemia(S,W.DRZEWA[i]))delete S.ciete[i];for(const i in S.zyly||{})if(S.dz-S.zyly[i]>=3)delete S.zyly[i]}
 /* czekanie do wieczora: nic nie przeskakuje, słońce tylko biegnie po niebie (S.szyb – godzina, na którą czekamy) */
 function przewijaj(dt){if(S.szyb==null)return 0;const zost=(S.szyb-S.h+24)%24,kr=Math.min(zost,dt*1.6);if(zost<.02||zost>23.9){S.szyb=null;if(!gosc())rozglos();return 0}S.h=(S.h+kr);S.przew=(S.przew||0)+kr;if(zost-kr<.02){S.szyb=null;if(!gosc()){rosnij(S.przew);S.przew=0;rozglos()}}return kr}
 let czasOd=0;function zegar(dt){przewijaj(dt);if(!S.sen&&!busca.czeka())S.h+=dt/GODZ;if(gosc()){if(S.h>=24)S.h-=24;return}if(S.h>=24){S.h-=24;S.dz++;nowyDzien();rozglos()}czasOd+=dt;if(czasOd>4){const z=rosnij(czasOd/GODZ);czasOd=0;Siec.wyslij({t:'czas',h:S.h});if(z)rozglos();else trwale('s',S)}}
@@ -412,7 +413,7 @@ function zastosuj(){
   const f=S.fab;HASLA.forEach((s,i)=>{const g=f.gotowe.includes(i);W.piszSzyld(s.id,g?napis(i):'',g)});
   W.piszSzyld('alba',f.wn<F.wnioski.length?'':f.final==='zostaw'?'Al':f.final==='zetrzyj'?'A':f.final==='roznie'?(f.wybor[nr]?'':'A'):'A',true);
   // jaskinia
-  if(ja.jask){const l=J.pokaz(S.jask.p,S.dz,S.jask.wyb),k=S.jask.p+':'+S.dz;if(ja.jaskK!==k){ja.jaskK=k;[ja.x,ja.z]=J.sr(l.start);ja.k=Math.PI}mapaJ=l}
+  if(ja.jask){const l=J.pokaz(S.jask=J.nowaMina(S.jask)),k='p'+S.jask.p;if(ja.jaskK!==k){/* z dołu wychodzi się z szybu, z góry po drabinie */ja.jaskK=k;[ja.x,ja.z]=J.sr(S.jask.zg&&l.zejscie!=null?l.zDolu:l.start);if(l.p>1&&!S.jask.zg)ja.z-=.5;ja.k=Math.PI;ja.idzie=ja.praca=null;$('czern').classList.remove('ciemno')}mapaJ=l}
   if(S.osoby[nr])for(const i of Object.keys(osoby))if(!obecni().includes(+i))usunOsobe(i);if(!$('notes').hidden)cuaderno.zmiana();glosPrzycisk();if(gram){litery.siec();questy.odswiez();zdania.zastosuj()}
 }
 
@@ -558,10 +559,9 @@ const patrzy=(x,y,z,zas,szer=.42,br=[0,0])=>{patrzy.p=[x,y,z];patrzy.c=[x,z,zas]
   const a=x-kam.position.x,b=y-kam.position.y,c=z-kam.position.z,l=Math.hypot(a,b,c);if(Math.hypot(x-ja.x,z-ja.z)>zas)return 0;const d=(a*Math.sin(ja.k)*Math.cos(ja.g)+b*Math.sin(ja.g)+c*Math.cos(ja.k)*Math.cos(ja.g))/l;return d>1-szer*szer?d+(.4-l*.04)*.2:0};
 function szukaj(){
   if(!gram||otwarte()||ja.ap||ja.lot||ja.scenka||zapasy.mycie()||ja.korba||ja.grua||ja.woz||ja.drab||ja.lor||ja.lina||estante.trwa())return null;let naj=0,o=null;patrzy.p=null;const daje=(w,f)=>{if(w>naj){naj=w;o=f();if(o){o.p=patrzy.p;o.c=patrzy.c}}patrzy.p=patrzy.c=null},of=(es,pl,czyn,f,dalej)=>({es,pl,czyn,f,dalej});
-  if(ja.jask){const l=mapaJ;if(!l)return null;const blisko=(i,z)=>{const [x,y]=J.sr(i),a=x-ja.x,b=y-ja.z,d=Math.hypot(a,b);patrzy.c=[x,y,z];if(wsk){const q=Math.hypot(x-wsk.z.x,y-wsk.z.z);return q>1.1?0:2-q}return d>z?0:3-d+(d<.5?1:(a*Math.sin(ja.k)+b*Math.cos(ja.k))/d)};
-    for(const i in l.skaly)if(!S.jask.wyb.includes(+i))daje(blisko(+i,2),()=>of(...RZECZY[l.skaly[i]].slice(0,2),P.narz.includes('pico')?'Golpea con el pico':'',()=>kop(+i),()=>P.narz.includes('pico')&&ja.jask&&!S.jask.wyb.includes(+i)));
-    if(!S.jask.wyb.includes(l.skrzynia))daje(blisko(l.skrzynia,2.1)+.5,()=>of('el cofre','skrzynia','Ábrelo: la cerradura sabe una palabra',()=>{const zn=tasuj(X.cele.map(c=>[c.es,c.pl]).filter(c=>zna(c[0])))[0]||['el cofre','skrzynia'];zapytaj({es:zn[0],pl:zn[1],tytul:'El cofre se abre con una palabra'},()=>zrob('kop',{p:S.jask.p,i:l.skrzynia}))}));
-    daje(blisko(l.zejscie,1.6)+.6,()=>of('la escalera','drabina',`Baja al nivel ${S.jask.p+1}`,()=>{poznaj('la escalera','drabina',null,true);zrob('pietro',{p:S.jask.p+1});ja.jaskK=''}));daje(blisko(l.start,1.5)+.2,()=>of('la salida','wyjście','Sal de la cueva',wyjdzZJaskini));return o}
+  if(ja.jask){const l=mapaJ;if(!l)return null;const blisko=(x,y,z)=>{const a=x-ja.x,b=y-ja.z,d=Math.hypot(a,b);patrzy.c=[x,y,z];if(wsk){const q=Math.hypot(x-wsk.z.x,y-wsk.z.z);return q>1.1?0:2-q}return d>z?0:3-d+(d<.5?1:(a*Math.sin(ja.k)+b*Math.cos(ja.k))/d)};
+    J.oferty(l,S.jask,ja,wsk?.z,daje,blisko,of,{RZECZY,zna,pico:P.narz.includes('pico'),kop,zapal:i=>{poznaj('el farol','latarnia',null,true);DZ.wez();zrob('farol',{i})},mira:(es,pl,zd)=>{poznaj(es,pl,null,true);doSiebie(zd)},wyjdz:wyjdzZJaskini,
+      pietro:p=>{poznaj('la escalera','drabina',null,true);const zg=p<l.p;wCiemno(()=>zrob('pietro',{p,zg}))},skrzynia:()=>{const zn=tasuj(X.cele.map(c=>[c.es,c.pl]).filter(c=>zna(c[0])))[0]||['la caja','skrzynka'];zapytaj({es:zn[0],pl:zn[1],tytul:'La caja se abre con una palabra'},()=>zrob('kop',{p:S.jask.p,sk:1}))}});return o}
   if(ja.siedzi){const q=npc.rosa;if(q&&P.intro===0)return of('la tía Rosa','ciocia Rosa','Hablar',()=>obiad());return null}
   if(ja.lezy)return sen.oferta(of);if(ja.kryj){goscina.oferty(daje,patrzy,of,wewn());return o}
   if(ja.mebel){const g=widmoGdzie();return g?of(W.MEBLE[ja.mebel][0],W.MEBLE[ja.mebel][1],rodz(W.MEBLE[ja.mebel][0],'Ponlo')+' aquí',()=>{const n=ja.mebel;P.meble[n]--;zrob('mebel',{nr:g.nr,n,x:g.x,z:g.z,k:g.k});odlozWidmo();DZ.buduj();poznaj(W.MEBLE[n][0],W.MEBLE[n][1],null,true)}):null}
@@ -587,7 +587,7 @@ function szukaj(){
     for(const [n,t] of stoly.entries())if(!letras.zajety(n))daje(patrzy(t.x,t.y,t.z,3.6,.6,[.6,.4,.6]),()=>of('el tablero','plansza','Mira quién juega a las letras',()=>{const c=el('div');litery.strona(c);arkusz(c)}));for(const t of litery.stoly())daje(patrzy(t.x,t.y+.85,t.z,4.2,.6,[.6,.4,.7]),()=>of('la partida','partia (gry)',`Siéntate: juega ${imie(t.wl)}`,()=>litery.dolacz(t.wl)));
     gateras.oferty(daje,patrzy,of);
     if(ja.y<-3&&wJaskini(ja.x,ja.z,ja.y))wszystkieZyly().forEach((q,i)=>{if(!zabrana(S,i)&&Math.abs(q.y-ja.y-1.2)<2.4)daje(patrzy(q.x,q.y,q.z,2.9,.45,[.8,.9,.8]),()=>of(...RZECZY[q.co].slice(0,2),P.narz.includes('pico')?'Golpea con el pico':'',()=>rozbij(i),()=>P.narz.includes('pico')&&!zabrana(S,i)&&wJaskini(ja.x,ja.z,ja.y)))});
-    {const a=W.JAMA;daje(patrzy(a.x+Math.sin(a.k)*.5,ja.y+1.2,a.z+Math.cos(a.k)*.5,3.6,.7,[.8,.9,1.3]),()=>of('la cueva','jaskinia','Entra',wejdzDoJaskini))}
+    {const a=W.JAMA;daje(patrzy(a.x+Math.sin(a.k)*.5,ja.y+1.2,a.z+Math.cos(a.k)*.5,3.6,.7,[.8,.9,1.3]),()=>of('la mina','kopalnia','Entra',wejdzDoJaskini))}
     if(Math.hypot(ja.x-winda.podl.x,ja.z-winda.podl.z)<34)korba.oferty(daje,patrzy,of);if(!ja.law&&Math.abs(ja.y-LAWKA.y)<.6)daje(patrzy(LAWKA.x,LAWKA.y+.45,LAWKA.z,2.4,.45,[.9,.2,.35]),()=>of('el banco','ławka','Siéntate y mira el mar',()=>{ja.law={...LAWKA,t:0};ja.idzie=null;poznaj('el banco','ławka',null,true)}));wozy.oferty(daje,patrzy,of);ladunek.oferty(daje,patrzy,of);refugio.oferty(daje,patrzy,of);drwa.oferty(daje,patrzy,of);drabiny.oferty(daje,patrzy,of);
     // pole
     if(wsk?wsk.z&&Math.hypot(wsk.z.x-ja.x,wsk.z.z-ja.z)<ZASIEG:Math.abs(ja.x+42)<11&&Math.abs(ja.z-64)<9.5){const od=kl((ja.oczy)/Math.max(.2,Math.tan(kl(-ja.g,.05,1.3))),.6,2.8),x=wsk?wsk.z.x:ja.x+Math.sin(ja.k)*od,z=wsk?wsk.z.z:ja.z+Math.cos(ja.k)*od,c=Math.round((x+42)/2+3.5),r=Math.round((z-64)/2.3+2.5),i=r*8+c;if(c>=0&&c<8&&r>=0&&r<6){if(wsk){const X0=(c-3.5)*2-42,Z0=(r-2.5)*2.3+64;patrzy.c=[X0,Z0,3];patrzy.p=[X0,W.ziemia(X0,Z0)+.4,Z0]}daje(wsk?.7:.93,()=>poleCzyn(i,of))}}
@@ -624,15 +624,16 @@ function poleCzyn(i,of){const p=S.pole[i];
 /* bez narzędzia: sama myśl, że łapami się nie da; kto ma narzędzie, mówią dopiero zapytani mieszkańcy */
 const GOLE={hacha:'Con las manos no puedo cortarlo.',pico:'Con las manos no puedo romperla.',pala:'Con las manos no acabo nunca.',azada:'Esta tierra está muy dura para mis manos.',regadera:'Tiene sed y no tengo con qué regar.'};
 function tnij(d){if(!P.narz.includes('hacha'))return kartka(GOLE.hacha);if(ja.narz!=='hacha')wybierz('hacha',true);ja.odloz=czas.value+6;if(ja.zajete>czas.value)return;ja.zajete=czas.value+.42;rece.zamach();setTimeout(()=>{DZ.rab();d.cios=(d.cios||0)+1;d.drzy=1;poznaj('el árbol','drzewo',null,true);if(d.cios>=5){d.cios=0;drwa.zetnij(d)}},150)}
-function kop(i){if(!P.narz.includes('pico'))return kartka(GOLE.pico);if(ja.zajete>czas.value)return;ja.zajete=czas.value+.36;ja.cios=ja.cios||{};mojB.mowi=.25;DZ.kilof();const m=J.trzes(i);if(m){m.rotation.z=(Math.random()-.5)*.14}ja.cios[i]=(ja.cios[i]||0)+1;if(ja.cios[i]>=3){delete ja.cios[i];zrob('kop',{p:S.jask.p,i})}}
+function kop(i){if(!P.narz.includes('pico'))return kartka(GOLE.pico);if(ja.zajete>czas.value)return;ja.zajete=czas.value+.40;ja.cios=ja.cios||{};mojB.mowi=.25;ja.kilof=(ja.kilof||0)+1;setTimeout(()=>{DZ.kilof();const n=ja.cios[i]=(ja.cios[i]||0)+1;if(n>=3){delete ja.cios[i];zrob('kop',{p:S.jask.p,i})}else J.uderz(i,n,ja)},130)}
 /* żyła w ścianie prawdziwej jaskini: pięć uderzeń, odpryski lecą na boki */
 function rozbij(i){kuj(zylaTu(i),'z'+i,5,()=>zrob('zyla',{i}))}
 /* uderzenia kilofem w skałę q ({x,y,z,n – kierunek od ściany, g – co drga, p – jego miejsce}); po ile uderzeniach odpada */
 function kuj(q,k,ile,f){if(!P.narz.includes('pico'))return kartka(GOLE.pico);if(ja.narz!=='pico')wybierz('pico',true);ja.odloz=czas.value+6;if(ja.zajete>czas.value)return;ja.zajete=czas.value+.44;rece.zamach();setTimeout(()=>{DZ.kilof();odpryski(q);q.g.position.copy(q.p).addScaledVector(q.n,-Math.random()*.02);ja.cios=ja.cios||{};ja.cios[k]=(ja.cios[k]||0)+1;if(ja.cios[k]>=ile){delete ja.cios[k];q.g.position.copy(q.p);graj('trzask',.12,{v:.7});graj('ziemia',.18,{za:.05});f()}},160)}
 let odpr=null;function odpryski(q,kol=0xcbb894){odpr??=(()=>{const G=new THREE.TetrahedronGeometry(.035);G.setAttribute('color',new THREE.BufferAttribute(new Float32Array(G.attributes.position.count*3).fill(1),3));const g=new THREE.InstancedMesh(G,mat.gladki,16);g.frustumCulled=false;g.visible=false;scena.add(g);return{g,l:[],o:new THREE.Object3D(),t:0}})();const k=new THREE.Color(kol);odpr.t=.9;odpr.y=ja.y;odpr.l=Array.from({length:16},(_,i)=>{odpr.g.setColorAt(i,k.clone().multiplyScalar(.6+Math.random()*.6));return{p:V(q.x,q.y,q.z),v:V((Math.random()-.5)*2.4,Math.random()*2.2,(Math.random()-.5)*1.4).addScaledVector(q.n,.6+Math.random()*2),r:Math.random()*6}});odpr.g.instanceColor.needsUpdate=true;odpr.g.visible=true}
 function tykOdpryskow(dt){if(!odpr||odpr.t<=0)return;odpr.t-=dt;odpr.l.forEach((q,i)=>{q.v.y-=9*dt;q.p.addScaledVector(q.v,dt);if(q.p.y<odpr.y+.03){q.p.y=odpr.y+.03;q.v.multiplyScalar(.3)}odpr.o.position.copy(q.p);odpr.o.rotation.set(q.r+q.p.x*9,q.r,q.p.z*7);odpr.o.scale.setScalar(kl(odpr.t*3));odpr.o.updateMatrix();odpr.g.setMatrixAt(i,odpr.o.matrix)});odpr.g.instanceMatrix.needsUpdate=true;if(odpr.t<=0)odpr.g.visible=false}
-function wejdzDoJaskini(){poznaj('la cueva','jaskinia',null,true);ja.powrot=[ja.x,ja.z,ja.k];ja.jask=true;ja.jaskK='';aparat(false);mojaFigura();mojB.jest=true;schowajWedke();if(P.narz.includes('pico'))wybierz('pico',true);zastosuj();rozmiar();kartka(P.narz.includes('pico')?'Pica las rocas. Busca el cofre y la escalera.':'Sin pico no puedes hacer mucho. Lo tiene Pedro.')}
-function wyjdzZJaskini(){ja.jask=false;J.ukryj();mapaJ=null;const a=W.JAMA;ja.x=a.x+Math.sin(a.k)*2.2;ja.z=a.z+Math.cos(a.k)*2.2;ja.k=a.k;ja.g=0;ja.y=W.grunt(ja.x,ja.z);if(mojB)mojB.jest=false;wybierz('mano',true);rozmiar()}
+/* przejście w ciemność, żeby nikt nie przeskakiwał z miejsca na miejsce */function wCiemno(f){const c=$('czern');c.classList.add('ciemno');ja.zajete=czas.value+.5;setTimeout(()=>{f();setTimeout(()=>c.classList.remove('ciemno'),160)},390)}
+function wejdzDoJaskini(){if(ja.zajete>czas.value)return;wCiemno(()=>{poznaj('la mina','kopalnia',null,true);ja.powrot=[ja.x,ja.z,ja.k];ja.jask=true;ja.jaskK='';ja.cios={};if(!Object.values(osoby).some(q=>q.wj)&&(S.jask?.p!==1||S.jask.zg))zrob('pietro',{p:1});aparat(false);mojaFigura();mojB.jest=true;schowajWedke();if(P.narz.includes('pico'))wybierz('pico',true);zastosuj();rozmiar();doSiebie(P.narz.includes('pico')?'Hay hierro en las paredes. Puedo picar.':'Aquí hace falta un pico.')})}
+function wyjdzZJaskini(){wCiemno(()=>{ja.jask=false;J.ukryj();mapaJ=null;const a=W.JAMA;ja.x=a.x+Math.sin(a.k)*2.2;ja.z=a.z+Math.cos(a.k)*2.2;ja.k=a.k;ja.g=0;ja.y=W.grunt(ja.x,ja.z);if(mojB)mojB.jest=false;wybierz('mano',true);rozmiar()})}
 /* ---------- budowa domu ---------- */
 function koszt(k){return Object.entries(k).map(([a,n])=>a==='monety'?`${n} monedas`:`${RZECZY[a][0]} ×${n}`).join(', ')}
 const stac=k=>Object.entries(k).every(([a,n])=>a==='monety'?P.monety>=n:ile(a)>=n);
@@ -985,7 +986,7 @@ function naDroge(){let c=null;while(slady.length&&!c){const p=slady.pop();if(Mat
 /* droga do klikniętej rzeczy: szukanie na siatce co 0,7 m, potem prostowanie zakrętów */
 function droga(X1,Z1,zas){
   const s=.7,y0=ja.y,kl0=(i,j)=>i*1000+j,wez=new Map(),op=[],start={i:0,j:0,x:ja.x,z:ja.z,y:ja.y,g:0,o:null};start.f=Math.hypot(X1-ja.x,Z1-ja.z);const sx=(X1+ja.x)/2,sz=(Z1+ja.z)/2,zak=start.f/2+16,blis=X.przeszkody.filter(p=>p.r&&Math.abs(p.x-sx)<zak+p.r&&Math.abs(p.z-sz)<zak+p.r);op.push(start);wez.set(kl0(0,0),start);
-  const krokOk=(a,x,z)=>{if(ja.jask)return J.stoi(mapaJ,S.jask.wyb,x,z)&&J.stoi(mapaJ,S.jask.wyb,(a.x+x)/2,(a.z+z)/2);ja.y=a.y;const [u,v]=odbij(x,z,blis);if(Math.hypot(u-x,v-z)>.10)return false;const [m,n]=odbij((a.x+x)/2,(a.z+z)/2,blis);return Math.hypot(m-(a.x+x)/2,n-(a.z+z)/2)<.10&&wolno(a.x,a.z,x,z)};
+  const krokOk=(a,x,z)=>{if(ja.jask)return J.stoi(mapaJ,S.jask,x,z)&&J.stoi(mapaJ,S.jask,(a.x+x)/2,(a.z+z)/2);ja.y=a.y;const [u,v]=odbij(x,z,blis);if(Math.hypot(u-x,v-z)>.10)return false;const [m,n]=odbij((a.x+x)/2,(a.z+z)/2,blis);return Math.hypot(m-(a.x+x)/2,n-(a.z+z)/2)<.10&&wolno(a.x,a.z,x,z)};
   let kon=null,ile=0;try{while(op.length&&ile++<2400){let b=0;for(let q=1;q<op.length;q++)if(op[q].f<op[b].f)b=q;const a=op.splice(b,1)[0];if(a.zam)continue;a.zam=1;if(Math.hypot(X1-a.x,Z1-a.z)<=zas*.96){kon=a;break}
     for(let u=-1;u<2;u++)for(let v=-1;v<2;v++){if(!u&&!v)continue;const i=a.i+u,j=a.j+v,k=kl0(i,j),x=start.x+i*s,z=start.z+j*s,g=a.g+Math.hypot(u,v)*s,st=wez.get(k);if(st&&(st.zam||st.g<=g)||Math.abs(x-sx)>zak||Math.abs(z-sz)>zak||!krokOk(a,x,z))continue;const q={i,j,x,z,y:ja.jask?0:W.grunt(x,z,a.y),g,o:a,f:g+Math.hypot(X1-x,Z1-z)*1.15};wez.set(k,q);op.push(q)}}
     if(!kon)return null;const l=[];for(let q=kon;q;q=q.o)l.unshift(q);
@@ -1014,7 +1015,7 @@ function idz(dt){
   if(goscina.wSkrytce(dt,l))return 0;
   {const pl=skok.idz(dt,a,b,odbij);if(pl!==null)return pl}
   const v=ja.jask?4.2:(klaw.has('b')||ja.idzie||dotyk&&l>.92?6.2:3.8)*(ja.ap?.4:1)*goscina.tempo()*ladunek.tempo(),t=1-Math.exp(-dt*10),kk=ja.jask?Math.PI:ja.k,s=Math.sin(kk),c=Math.cos(kk),ha=hamuj((s*b-c*a)*v,(c*b+s*a)*v);ja.vx=mix(ja.vx,(s*b-c*a)*v*ha,t);ja.vz=mix(ja.vz,(c*b+s*a)*v*ha,t);let nx=ja.x+ja.vx*dt,nz=ja.z+ja.vz*dt;const x0=ja.x,z0=ja.z;
-  if(ja.jask){const st=(x,z)=>J.stoi(mapaJ,S.jask.wyb,x,z);if(st(nx,nz)){ja.x=nx;ja.z=nz}else if(st(nx,ja.z))ja.x=nx;else if(st(ja.x,nz))ja.z=nz;ja.y=0;if(l>.1)ja.k=obrot(ja.k,Math.atan2(ja.vx,ja.vz),1-Math.exp(-dt*12))}
+  if(ja.jask){const st=(x,z)=>J.stoi(mapaJ,S.jask,x,z);if(st(nx,nz)){ja.x=nx;ja.z=nz}else if(st(nx,ja.z))ja.x=nx;else if(st(ja.x,nz))ja.z=nz;ja.y=0;if(l>.1)ja.k=obrot(ja.k,Math.atan2(ja.vx,ja.vz),1-Math.exp(-dt*12))}
   else{/* przy biegu droga dzieli się na krótkie kroki, żeby na schodach nie wychodziło po kilka stopni naraz */const n=Math.min(6,Math.ceil(Math.hypot(ja.vx,ja.vz)*dt/.13)||1),du=dt/n;for(let i=0;i<n;i++){const x0=ja.x,z0=ja.z;[nx,nz]=odbij(x0+ja.vx*du,z0+ja.vz*du);[nx,nz]=trzymaWieza(x0,z0,nx,nz,ja.y);if(wolno(x0,z0,nx,nz)){ja.x=nx;ja.z=nz}else if(wolno(x0,z0,nx,z0))ja.x=nx;else if(wolno(x0,z0,x0,nz))ja.z=nz;else if(!wolno(x0,z0,x0,z0)&&ja.dobre){[ja.x,ja.z,ja.y]=ja.dobre}ja.y=mix(ja.y,W.grunt(ja.x,ja.z,ja.y),1-Math.exp(-du*14))}if(l<.05)ja.dobre=[ja.x,ja.z,ja.y]}
   const pr=Math.hypot(ja.x-x0,ja.z-z0)/Math.max(dt,.001);ja.krok+=pr*dt*2.1;krokD+=pr*dt;if(!ja.jask&&!wieza.naGorze()&&!campanario.wysoko()&&!zapasy.osobno()&&!naMogocie(ja.x,ja.z,2)&&!naMostku(ja.x,ja.z))ratunek(ha<.4?0:l,pr,dt);if(krokD>1.5){krokD=0;DZ.krok(wewn()?goscina.skrada()&&pr<2.5?'cicho':'wnetrze':naMoscie(ja.x,ja.z)||naMostku(ja.x,ja.z)?'most':'');if(naMostku(ja.x,ja.z)&&czas.value>trzaskOd){trzaskOd=czas.value+.9+Math.random()*1.8;DZ.skrzyp(.55+Math.random()*.4)}}ja.oczy=mix(ja.oczy,mochila.jest()/* kuca nad kocem */?.92:goscina.oczy(),1-Math.exp(-dt*6));return pr;
 }
@@ -1047,7 +1048,7 @@ function swiatlo(t,dt){
   X.koniec.uniforms.uEks.value*=ja.jask?1:lluvia.blask();
   swiatloIzby(dt);mgla.ustaw(h,S.dz,{wn:ja.wn||0,mrok:Math.min(1,(ja.gr||0)*1.4+(ja.piw||0)),brak:!gram||ja.jask});
   // sześć świateł wędruje do lamp najbliżej osoby grającej
-  const p=kam.position,noc=poraTeraz.noc>.3||poraTeraz.poz>.5;if(ja.jask){swL.forEach((l,j)=>{l.intensity=j?0:150;l.distance=j?1:30;if(!j){l.color.set(0xffb870);l.position.set(ja.x,4.2,ja.z+1.4)}})}else{const wn=wewn(),l=[];l.push(...linterna.punkty(),...velas.punkty(ja.y<-9?1:poraTeraz.noc));for(const o of W.ognie)if(o.id===wn)l.push([o.p,6.5+Math.sin(czas.value*11)*.9+Math.sin(czas.value*17)*.6,0xff7a30,8]);for(const q of X.lampy)if(q.stale||(q.far!==undefined?q.dom&&q.dom===wn&&!noc||q.pal>.02&&(!q.dom||q.dom===wn||!wn&&q.rodz!=='sufit'):q.wsr?q.dom===wn&&q.pali():q.dom?q.dom===wn||noc&&!wn:noc)){const u=tlum(q,ja,p.y);if(u<.01)continue;l.push(q.moc?[q,u*q.moc*mix(1,.07,poraTeraz.noc),q.kolor,q.zas]:[q,u*(q.far!==undefined&&noc?q.pal:1)*(q.moc0||(q.dom===wn&&q.dom?3.2:15)),0xffb060,15])}l.sort((a,b)=>a[0].distanceTo(p)-b[0].distanceTo(p));swL.forEach((s,j)=>{const q=l[j];if(q&&q[0].distanceTo(p)<46){s.position.copy(q[0]);s.intensity=q[1];s.color.set(q[2]);s.distance=q[3]}else s.intensity=0})}
+  const p=kam.position,noc=poraTeraz.noc>.3||poraTeraz.poz>.5;if(ja.jask){J.swiatla(ja,swL,S.jask,czas.value,1-Math.max(poraTeraz.noc,poraTeraz.poz*.4));J.tyk(dt,S.jask)}else{const wn=wewn(),l=[];l.push(...linterna.punkty(),...velas.punkty(ja.y<-9?1:poraTeraz.noc));for(const o of W.ognie)if(o.id===wn)l.push([o.p,6.5+Math.sin(czas.value*11)*.9+Math.sin(czas.value*17)*.6,0xff7a30,8]);for(const q of X.lampy)if(q.stale||(q.far!==undefined?q.dom&&q.dom===wn&&!noc||q.pal>.02&&(!q.dom||q.dom===wn||!wn&&q.rodz!=='sufit'):q.wsr?q.dom===wn&&q.pali():q.dom?q.dom===wn||noc&&!wn:noc)){const u=tlum(q,ja,p.y);if(u<.01)continue;l.push(q.moc?[q,u*q.moc*mix(1,.07,poraTeraz.noc),q.kolor,q.zas]:[q,u*(q.far!==undefined&&noc?q.pal:1)*(q.moc0||(q.dom===wn&&q.dom?3.2:15)),0xffb060,15])}l.sort((a,b)=>a[0].distanceTo(p)-b[0].distanceTo(p));swL.forEach((s,j)=>{const q=l[j];if(q&&q[0].distanceTo(p)<46){s.position.copy(q[0]);s.intensity=q[1];s.color.set(q[2]);s.distance=q[3]}else s.intensity=0})}
   faroles.swiatla(dt,czas.value,gram);if(gram&&!gosc())faro.host();faro.tyk(dt,czas.value,poraTeraz.noc>.35,W.BLASK.rotation.y);historie.latarnia(dt,czas.value,poraTeraz.noc*faro.pali(),faro.kier());mat.szyba.emissiveIntensity=poraTeraz.poz*1.1*(gram?historie.okna(h):1);goscina.swiatla(dt,poraTeraz.poz,gram,historie.czwarta(h)*poraTeraz.poz*1.1);
   if(W.ZEGAR.godz){const [a,b]=historie.zegar(h);W.ZEGAR.godz.rotation.z=-a/12*6.283;W.ZEGAR.min.rotation.z=-b*6.283}
 }
@@ -1065,7 +1066,7 @@ const twL=[];function twarze(f){ // najbliższe twarze na ekranie, żeby pędzel
 let kotwK=0;
 function rysuj(dt){const f=innerHeight*rozd/2/Math.tan(kam.fov*Math.PI/360);if(ja.jask)malarz.kotwica(ja.x*f/14,-ja.z*f/15.5);else{const d=kam.getWorldDirection(_v),k=Math.atan2(d.x,d.z);kotwK+=Math.atan2(Math.sin(k-kotwK),Math.cos(k-kotwK));malarz.kotwica(-kotwK*f,Math.asin(kl(d.y,-1,1))*f)}malarz.U.uNoc.value=poraTeraz.noc;malarz.U.uNieb.value=ja.jask?0:1;const za=film.zaslona();malarz.U.uZa.value.set(za?za[0]:0,za?za[1]:0,0,0);if(za)malarz.U.uZb.value.set(za[2],za[3],za[4],0);const list=film.list();malarz.U.uSk.value=malarz.pedzel*(list?.55:1);malarz.U.uPole.value=mix(malarz.U.uPole.value,list?.5:ja.ap?.78:ja.jask?.88:1,.2);twarze(f);malarz.maluj(sklad,dt,scenaKart)}
 function odswiezMetke(){const my=!palec&&!otwarte()&&!ja.ap?wskaz():null,nad=my?celuj(my.x,my.y):null,kn=my&&!wSrodku()?nadKarta(my.x,my.y):null;karty.slip.podLapa=!!(kn&&!nad)||zlap.rec;oferta=nad||szukaj();if(!otwarte())lapa(nad||kn?'palec':'');const m=$('metka');m.hidden=!oferta||!!oferta.cicho||/* nad otwartą sakiewką widać monety, a nie podpisy tego, co w oddali */enmano.co()==='$'&&!oferta.gada&&!oferta.rz;if(oferta){const w0=oferta.tytul||LUDZIE_NAZWY.has(oferta.es)||zna(oferta.es),k=(w0?oferta.es:'¿…?')+oferta.czyn;if(m.dataset.k!==k){m.dataset.k=k;m.replaceChildren(esB(w0?oferta.es:'¿…?'),el('small','',oferta.czyn))}}}
-const LUDZIE_NAZWY=new Set([...Object.values(LUDZIE).map(l=>l.i),'la tía Rosa','construir','letrero','la salida','el letrero','el cofre','la caña de pescar']);
+const LUDZIE_NAZWY=new Set([...Object.values(LUDZIE).map(l=>l.i),'la tía Rosa','construir','letrero','la salida','el letrero','la caña de pescar']);
 let ost=0,start=0;
 let podObrazem=0;
 function klatka(t){
