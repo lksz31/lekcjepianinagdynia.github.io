@@ -68,7 +68,7 @@ const DYM_F=`uniform vec3 uK;varying float vA,vF;float h(vec2 q){return fract(si
 void main(){vec2 u=gl_PointCoord*2.-1.;float d=length(u)+(n(u*2.2+vF)-.5)*.75;float a=vA*(1.-smoothstep(.25,.95,d));if(a<.004)discard;gl_FragColor=vec4(uK*(.90+.16*n(u*3.+vF*1.7)),a);
 #include <colorspace_fragment>
 }`;
-function dym(ile,o){const g=new THREE.BufferGeometry(),a=new Float32Array(ile*4);for(let i=0;i<ile;i++)a.set([i/ile,los(i*3+1),los(i*5+2),o.v*(.8+.4*los(i*7+3))],i*4);g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(ile*3),3));g.setAttribute('aS',new THREE.BufferAttribute(a,4));
+export function dym(ile,o){const g=new THREE.BufferGeometry(),a=new Float32Array(ile*4);for(let i=0;i<ile;i++)a.set([i/ile,los(i*3+1),los(i*5+2),o.v*(.8+.4*los(i*7+3))],i*4);g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(ile*3),3));g.setAttribute('aS',new THREE.BufferAttribute(a,4));
   const m=new THREE.Points(g,new THREE.ShaderMaterial({vertexShader:DYM_V,fragmentShader:DYM_F,transparent:true,depthWrite:false,uniforms:{uT:{value:0},uW:{value:o.wys},uR:{value:o.roz},uD:{value:1},uM:{value:0},uP:{value:V()},uWi:{value:new THREE.Vector2()},uK:{value:new THREE.Color(o.k)}}}));m.frustumCulled=false;m.renderOrder=6;m.visible=false;scena.add(m);
   return{m,ust(p,moc,t,wi=[0,0]){const u=m.material.uniforms;m.visible=moc>.01;if(!m.visible)return;u.uP.value.copy(p);u.uM.value=moc;u.uT.value=t;u.uWi.value.set(...wi);u.uD.value=o.d*X.rend.domElement.height*X.kam.projectionMatrix.elements[5]*.5}}}
 

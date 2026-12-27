@@ -17641,3 +17641,19 @@ cuánto cuesta|4
 cuánto cuesta esto|4
 muchas gracias|4
 tengo hambre|4
+dónde vive rosa|4
+dónde vive mi tía|4
+dónde vive la tía rosa|4
+busco a mi tía|4
+busco a rosa|4
+busco la casa de rosa|4
+busco la casa de mi tía|4
+busco la última casa|4
+dónde está la última casa|4
+dónde está la casa de rosa|4
+cómo llego a la casa de rosa|4
+sabes dónde vive rosa|4
+perdona dónde vive rosa|4
+hola busco a rosa|4
+hola dónde vive rosa|4
+tengo una carta de rosa|4
