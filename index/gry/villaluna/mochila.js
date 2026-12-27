@@ -81,7 +81,7 @@ const BRUK=(x,z)=>abs(x)<3.6&&z<-10&&z>-32;
 const miek=t=>t*t*(3-2*t),_p=V(),_s=V(),_q=new THREE.Quaternion(),_e=new THREE.Euler(),_m=new THREE.Matrix4(),_i=new THREE.Matrix4();
 const LUPA=new Set(['permiso','camara']);
 /* gdzie jest narzędzie w łapie: sama łapa i trzonek, w układzie figury */
-function wLapie(n,m,cios,s){const S=m.S,z=sin(cios*PI);if(n==='camara')return{l:[-.085,.735,.405],l2:[.085,.735,.405],p:[0,.775,.445],r:[0,PI,0],s:.95/s};const l=[-S.x*.92,S.y-.085+z*.09,S.z+.245+z*.02],a=n==='regadera'?-z*.8:n==='permiso'?-.1:n==='cana'?-.62-z*.6:-.42-z*1.15;return{l,p:[l[0],l[1]+.012,l[2]+.028],r:[a,PI,0],s:(n==='cana'?1.35:n==='regadera'?.78:n==='permiso'?1:.92)/s}}
+function ustawWLapie(n,m,cios,s){const S=m.S,z=sin(cios*PI);if(n==='camara')return{l:[-.085,.735,.405],l2:[.085,.735,.405],p:[0,.775,.445],r:[0,PI,0],s:.95/s};const l=[-S.x*.92,S.y-.085+z*.09,S.z+.245+z*.02],a=n==='regadera'?-z*.8:n==='permiso'?-.1:n==='cana'?-.62-z*.6:-.42-z*1.15;return{l,p:[l[0],l[1]+.012,l[2]+.028],r:[a,PI,0],s:(n==='cana'?1.35:n==='regadera'?.78:n==='permiso'?1:.92)/s}}
 export function stworzMochile({ja,P,S,osoby,kam,DZ,poznaj,kartka,doSiebie,wybierz,odbij,dostepne,rece,liczba,wolneRece,LUDZIE,oferta,wLapie=()=>0,doLapy,perly,tomy=()=>[],czytaj}){
   const wPlecaku=n=>n==='cana'?wzor('cana',wedkaZ):rzecz(n);
   /* wszystko, co ta osoba ma przy sobie, w jednym napisie: też dla drugiej osoby, która patrzy na koc */
@@ -119,7 +119,7 @@ export function stworzMochile({ja,P,S,osoby,kam,DZ,poznaj,kartka,doSiebie,wybier
       const u=o||(m.narz[n]={g:LUPA.has(n)?rzecz(n):wPlecaku(n),t:1,w:null}),r=n==='cana'&&!u.d?(u.d=rzecz('cana')):null;if(r){u.g=new THREE.Group();const z=wPlecaku('cana');u.g.add(z,r);u.zl=z}if(!o)u.g.traverse(k=>{if(k.isMesh)k.castShadow=k.receiveShadow=true});
       if(u.w!==trz){if(u.w!==null&&u.g.parent){u.t=0;(trz?q.b.m:m.K).attach(u.g);u.od=[u.g.position.clone(),u.g.quaternion.clone(),u.g.scale.x]}else{(trz?q.b.m:m.K).add(u.g);u.t=1}u.w=trz}
       if(!trz&&!ma){u.g.visible=false;continue}u.g.visible=true;if(u.zl){u.zl.visible=!trz;u.d.visible=trz}
-      let p,a,sk;if(trz){const L=wLapie(n,m,m.cios,s);p=L.p;a=L.r;sk=L.s;if(C&&!q.lor){C[1].p.set(...L.l);C[1].w=1;if(L.l2){C[0].p.set(...L.l2);C[0].w=1}}}else{const Z=PRZY[n],b=m.G.scale;p=[Z[0]*(abs(Z[0])>.1?b.x:1),Z[1],Z[2]*(Z[2]<-.02?b.z:1)];a=[Z[4]+(n==='regadera'?.10*sin((q.krok||0)*2.2):0),Z[3],Z[5]];sk=Z[6]}
+      let p,a,sk;if(trz){const L=ustawWLapie(n,m,m.cios,s);p=L.p;a=L.r;sk=L.s;if(C&&!q.lor){C[1].p.set(...L.l);C[1].w=1;if(L.l2){C[0].p.set(...L.l2);C[0].w=1}}}else{const Z=PRZY[n],b=m.G.scale;p=[Z[0]*(abs(Z[0])>.1?b.x:1),Z[1],Z[2]*(Z[2]<-.02?b.z:1)];a=[Z[4]+(n==='regadera'?.10*sin((q.krok||0)*2.2):0),Z[3],Z[5]];sk=Z[6]}
       _q.setFromEuler(_e.set(a[0],a[1],a[2],'YXZ'));if(u.t<1&&u.od){u.t=min(1,u.t+dt/.34);const e=miek(u.t);u.g.position.set(...p).lerp(u.od[0],1-e);u.g.quaternion.copy(u.od[1]).slerp(_q,e);u.g.scale.setScalar(mix(u.od[2],sk,e))}else{u.g.position.set(...p);u.g.quaternion.copy(_q);u.g.scale.setScalar(sk)}}}
   /* ---------- własny plecak przed oczami ---------- */
   const jestM=()=>!!moj;

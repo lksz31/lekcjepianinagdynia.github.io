@@ -6,7 +6,7 @@ const VS='varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.
 const cel=o=>new THREE.WebGLRenderTarget(4,4,{depthBuffer:false,generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter,magFilter:THREE.LinearFilter,...o});
 const obraz=cel({}),kier=cel({type:THREE.HalfFloatType}),farba=cel({generateMipmaps:false,minFilter:THREE.LinearFilter});
 const mk=(f,u)=>new THREE.ShaderMaterial({vertexShader:VS,fragmentShader:f,uniforms:u,depthTest:false,depthWrite:false,toneMapped:false});
-const U={...MG,uCm:nieboU.uCm,uTc:nieboU.uTc,uFl:FARO.uFl,uFo:FARO.uFo,uFd:FARO.uFd,uFz:FARO.uFz,uFod:{value:null},uFsw:{value:null},uFoko:{value:kam.position},uFg:{value:null},tO:{value:obraz.texture},tK:{value:kier.texture},tF:{value:farba.texture},uR:{value:new THREE.Vector2()},uPrz:{value:new THREE.Vector2()},uSk:{value:1},uNoc:{value:0},uDrobne:{value:1},uNieb:{value:1},uPole:{value:1},uOstrz:{value:1},uT:{value:0},uPlo:{value:.028},uKx:{value:new THREE.Vector3()},uKy:{value:new THREE.Vector3()},uKz:{value:new THREE.Vector3()},uSlo:ciala.slo,uKsi:ciala.ksi,uWid:ciala.wid,uFar:FARO.uFar,uTw:{value:Array.from({length:6},()=>new THREE.Vector4())}};
+const U={uZa:{value:new THREE.Vector4()},uZb:{value:new THREE.Vector4()},...MG,uCm:nieboU.uCm,uTc:nieboU.uTc,uFl:FARO.uFl,uFo:FARO.uFo,uFd:FARO.uFd,uFz:FARO.uFz,uFod:{value:null},uFsw:{value:null},uFoko:{value:kam.position},uFg:{value:null},tO:{value:obraz.texture},tK:{value:kier.texture},tF:{value:farba.texture},uR:{value:new THREE.Vector2()},uPrz:{value:new THREE.Vector2()},uSk:{value:1},uNoc:{value:0},uDrobne:{value:1},uNieb:{value:1},uPole:{value:1},uOstrz:{value:1},uT:{value:0},uPlo:{value:.028},uKx:{value:new THREE.Vector3()},uKy:{value:new THREE.Vector3()},uKz:{value:new THREE.Vector3()},uSlo:ciala.slo,uKsi:ciala.ksi,uWid:ciala.wid,uFar:FARO.uFar,uTw:{value:Array.from({length:6},()=>new THREE.Vector4())}};
 /* kierunek kształtów (tensor struktury); wygładzają go mipmapy */
 const mKier=mk(`varying vec2 vUv;uniform sampler2D tO;uniform vec2 uR;uniform float uSk;
   vec3 s(float x,float y){return textureLod(tO,vUv+vec2(x,y)*uSk*1.6/uR,1.+log2(max(uSk,1.))).rgb;}
@@ -136,12 +136,33 @@ function mapaNieba(dt){mapaOd+=dt;const k=nieboU.uNoc.value+nieboU.uZen.value.r*
   if(!mMapa){const f=niebo.material.fragmentShader,a=f.lastIndexOf('gl_FragColor=');mMapa=mk('varying vec2 vUv;uniform float uEks,uProm;\n'+f.slice(0,a).replace('varying vec3 vD;','').replace('void main(){','vec3 aces(vec3 v){v=mat3(.59719,.076,.0284,.35458,.90834,.13383,.04823,.01566,.83777)*v;v=(v*(v+.0245786)-.000090537)/(v*(.983729*v+.4329510)+.238081);return clamp(mat3(1.60475,-.10208,-.00327,-.53108,1.10813,-.07276,-.07367,-.00605,1.07602)*v,0.,1.);}\n  void main(){float A=(vUv.x-.5)*6.2831853,E=(vUv.y-.5)*3.1415927;vec3 vD=vec3(sin(A)*cos(E),sin(E),cos(A)*cos(E));')+'c+=uBl*uProm*(pow(mu,26.)*.55+pow(mu,160.)*.7)*(1.-uNoc);c*=uEks/.6;c=aces(c);float l=dot(c,vec3(.2126,.7152,.0722));c=pow(max(mix(vec3(l),c,1.10),0.),vec3(1./2.2));gl_FragColor=vec4(c,0.);}',{...nieboU,uEks:koniec.uniforms.uEks,uProm:koniec.uniforms.uProm})}
   przejscie(mMapa,nMapa)}
 let mSwiat=null;/* pociągnięcia przypięte do ścian zamiast do ekranu; włącza je malarz.swiat */
-const mKon=mk(`varying vec2 vUv;uniform sampler2D tF;uniform vec2 uR,uPrz;uniform float uSk,uNoc,uNieb,uPole,uOstrz,uPlo;
+/* zasłona między ujęciami filmu: kształt, który na chwilę zakrywa cały kadr. uZa: x – co (1 skrzydło, 2 cień, 3 mąka, 4 kartka, 5 piana), y – 0…1 (w połowie nie widać już nic); uZb: skąd się bierze (x, y w wysokościach ekranu od środka, z – wielkość) */
+const mKon=mk(`varying vec2 vUv;uniform vec4 uZa,uZb;uniform sampler2D tF;uniform vec2 uR,uPrz;uniform float uSk,uNoc,uNieb,uPole,uOstrz,uPlo;
   float h1(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
   float sz(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1.,0.)),f.x),mix(h1(i+vec2(0.,1.)),h1(i+1.),f.x),f.y);}
   /* jak dokładnie namalowane: 1 w dużym środku, potem stopniowo coraz luźniej, bez rozmywania */
   float ostre(vec2 uv){vec2 e=abs(uv-.5)*vec2(1.88,1.92);float r=pow(e.x*e.x*e.x+e.y*e.y*e.y,.3333);vec2 q=(uv*uR+uPrz)/uSk;r+=(sz(q/190.)-.5)*.17+(sz(q/60.+7.)-.5)*.06;return 1.-.70*smoothstep(.34,1.24,r*uPole);}
   ${KOD_PROMIEN}
+  float fz(vec2 p){float a=0.,b=.5;for(int i=0;i<4;i++){a+=b*sz(p);p=p*2.03+vec2(7.1,3.7);b*=.5;}return a;}
+  void zaslona(inout vec3 c,vec2 uv){float as=uR.x/uR.y,p=uZa.y,e=1.6/uR.y;vec2 q=vec2((uv.x-.5)*as,uv.y-.5);float pe=(fz(vec2(q.x*9.,q.y*38.))-.5);
+    if(uZa.x<1.5){/* skrzydło przelatuje w prawo: z przodu gładki brzeg, z tyłu końce piór */
+      float W=as+1.5,X=mix(-W-.1,W+.1,p)*1.0,s=q.x-X+q.y*.34-q.y*q.y*.30;float n=(q.y+.10*s)*5.2+s*s*.16+20.,i=floor(n),f=fract(n),dl=.10+.16*h1(vec2(i,3.));
+      float tyl=-W*.5-dl*(1.-pow(abs(f*2.-1.),2.2))+.18,prz=W*.5;float a=smoothstep(prz+e,prz-e,s)*smoothstep(tyl-e,tyl+e,s);if(a<=0.)return;
+      float g=(prz-s)/W;vec3 k=mix(vec3(.965,.965,.95),vec3(.62,.68,.74),smoothstep(.04,.22,g+pe*.06));k=mix(k,vec3(.95,.95,.94),smoothstep(.52,.60,g+pe*.05+.03*h1(vec2(i,9.))));k=mix(k,vec3(.10,.11,.13),smoothstep(.80,.86,g+pe*.05+.05*h1(vec2(i,5.))));k=mix(k,vec3(.95),smoothstep(.95,.965,g)*smoothstep(1.02,.99,g));
+      k*=.80+.24*smoothstep(0.,.42,f)-.16*smoothstep(.86,1.,f)*step(.1,g);k*=1.+.16*pe+.05*sin(s*70.+f*9.)*smoothstep(.1,.3,g);k*=1.-.05*smoothstep(.06,0.,abs(f-.5))*step(.25,g);c=mix(c,k,a);}
+    else if(uZa.x<2.5){/* cień mewy: rośnie, aż zakryje wszystko, potem zsuwa się w prawo */
+      if(p<.5){float t=p*2.,r=.10+pow(t,2.2)*6.5;vec2 u=(q-mix(vec2(.12*as,-.22),vec2(0.),t))/r;u.x=abs(u.x);float sk=.16-.10*u.x+.09*sin(u.x*5.2)-abs(u.y-.10*sin(u.x*4.4)+.04)*1.25;float d=max(min(sk,1.05-u.x),.30-length(u*vec2(2.1,1.0)));c*=mix(vec3(1.),vec3(.16,.19,.27)*(1.-.75*smoothstep(.55,1.,t)),smoothstep(-.03,.05,d+pe*.05));if(t>.93)c=mix(c,vec3(.03,.035,.05),smoothstep(.93,1.,t));}
+      else{float t=p*2.-1.,s=q.x-mix(-as*.5-.35,as*.5+.45,t*t*(3.-2.*t))-.16*sin(q.y*4.6+.7)+pe*.05;c=mix(c,vec3(.03,.035,.05)*1.0,smoothstep(-.05,.12,s)*.985);}}
+    else if(uZa.x<3.5){/* chmura mąki */
+      float n=fz(q*2.6+vec2(-p*1.3,-p*.9))*.75+fz(q*7.+vec2(3.-p*2.,p))*.25,d=length(q-uZb.xy)/(as*.62+.3);float a=p<.5?smoothstep(.0,.26,p*3.1-d*.72-(1.-n)*.62):1.-smoothstep(.0,.42,(p-.5)*2.6-(n)*.85);
+      float l=fz(q*2.6+vec2(-p*1.3+.10,-p*.9-.12))*.75+.25*fz(q*7.+vec2(3.-p*2.,p));vec3 k=mix(vec3(.965,.945,.895),vec3(.80,.79,.80),clamp((l-n)*5.+.22,0.,1.)*(1.-smoothstep(.36,.5,p)*step(p,.5)-step(.5,p)));c=mix(c,k,a);}
+    else if(uZa.x<4.5){/* kartka: przelatuje tuż przed okiem */
+      float t=p<.5?p*2.:2.-p*2.,r=uZb.z+pow(t,2.4)*(as*1.9+1.),o=(p<.5?1.2*(1.-t):-1.5*(1.-t));vec2 m=mix(uZb.xy,vec2(0.),t);vec2 u=q-m;u=vec2(u.x*cos(o)-u.y*sin(o),u.x*sin(o)+u.y*cos(o))/r;u.y+=.05*sin(u.x*4.+p*20.);float a=smoothstep(e/r+.004,-.004,max(abs(u.x)-.40,abs(u.y)-.53));
+      vec3 k=vec3(.975,.955,.900)*(1.-.10*smoothstep(-.4,.4,u.x+.5*sin(u.y*3.+p*9.)))*(1.+.05*pe);k*=1.-.05*smoothstep(.012,0.,abs(u.y))*step(t,.9);c=mix(c,k,a);}
+    else{/* piana po plusku */
+      float g=p<.5?mix(-.75,1.35,smoothstep(0.,1.,p*2.)):0.;vec2 u=q*vec2(5.,5.)+vec2(0.,p*1.6);float n=fz(u)*.6+.4*fz(u*2.7),b=1.;for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){vec2 k=floor(u*1.8)+vec2(i,j);vec2 o=vec2(h1(k),h1(k+31.));b=min(b,length(u*1.8-k-o)/(.45+.5*h1(k+7.)));}
+      float a=p<.5?smoothstep(-.10,.10,g-(q.y+.5)+(n-.5)*.9-.35*b*(1.-p*2.)):1.-smoothstep(.0,.30,(p-.5)*2.5-(1.-b*.7)*.55-n*.5);vec3 k=mix(vec3(.93,.985,.985),vec3(.42,.72,.80),smoothstep(.55,.95,b)*.75);k=mix(k,vec3(.20,.50,.62),smoothstep(.52,.36,n)*.35);c=mix(c,k,a);}
+  }
   void main(){vec2 x=vec2(1.2*uSk/uR.x,0.),y=vec2(0.,1.2*uSk/uR.y);vec4 f=textureLod(tF,vUv,0.);vec3 c=f.rgb;float os=ostre(vUv),br=1.-os;
     // środek wyostrzony; dalej o wyrazistości decyduje już tylko wielkość pociągnięć
     if(os>.02){vec2 q=1.5*uSk/uR;vec3 b=(textureLod(tF,vUv+vec2(q.x,0.),0.).rgb+textureLod(tF,vUv-vec2(q.x,0.),0.).rgb+textureLod(tF,vUv+vec2(0.,q.y),0.).rgb+textureLod(tF,vUv-vec2(0.,q.y),0.).rgb)*.25;c+=clamp(c-b,-.16,.16)*.42*uOstrz*os;}
@@ -156,7 +177,7 @@ const mKon=mk(`varying vec2 vUv;uniform sampler2D tF;uniform vec2 uR,uPrz;unifor
     c*=1.+sw*mix(.34,.26,os);
     // płótno pod farbą
     vec2 p=(vUv*uR+uPrz)/uSk;float pl=(sin(p.x*2.1+sz(p*.25)*2.)*sin(p.y*2.1+sz(p*.25+9.)*2.))*.5+(sz(p*.8)-.5)*.8;c*=1.+pl*uPlo*(1.4-l);
-    promien(c,vUv);gl_FragColor=vec4(c,1.);}`,U);
+    promien(c,vUv);if(uZa.x>.5)zaslona(c,vUv);gl_FragColor=vec4(c,1.);}`,U);
 const sc=new THREE.Scene(),km=new THREE.OrthographicCamera(-1,1,1,-1,0,1),tr=new THREE.Mesh(new THREE.BufferGeometry().setAttribute('position',new THREE.Float32BufferAttribute([-1,-1,0,3,-1,0,-1,3,0],3)).setAttribute('uv',new THREE.Float32BufferAttribute([0,0,2,0,0,2],2)));tr.frustumCulled=false;sc.add(tr);
 const przejscie=(m,c)=>{tr.material=m;rend.setRenderTarget(c);rend.render(sc,km)};
 /* duży obraz maluje się pasami: jedno bardzo długie polecenie potrafi zawiesić kartę graficzną, a wtedy przeglądarka zabiera grze cały obraz */

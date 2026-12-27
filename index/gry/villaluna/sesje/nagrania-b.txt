@@ -1050,3 +1050,98 @@ N1050|rosa|Sí, cariño. Enhebra la aguja, que sin gafas no veo el ojo.|costura-
 N1051|rosa|Ya está todo. Mañana, si quieres.|costura-dane.js
 N1052|rosa|¡A la primera! Toma, una moneda. El trabajo se paga.|costura-dane.js
 N1053|rosa|Coso. Un codo, un bolsillo, un botón… Y necesito poco, cariño.|pesca-dane.js
+N1054|rosa|Hola, cariño: ven a comer. Hay sopa.|film.js
+N1055|rosa|Vivo en la última casa, junto a la laguna. Un beso, tía Rosa.|film.js
+N1056|rosa|Queridos: venid a comer. Hay sopa.|film.js
+N1057|mar|Agárrate, que ya se ve el muelle.|film.js
+N1058|mar|Agarraos, que ya se ve el muelle.|film.js
+N1059|maria|¿Qué hay hoy?|film.js
+N1060|paco|Huele…|film.js
+N1061|paco|¡Eh! ¡Mi pan!|film.js
+N1062|luis|Página nueve. Había una vez… un pez.|film.js
+N1063|trini|¡Que se escapa!|film.js
+N1064|mar|Será la humedad.|film.js
+N1065|rosa|La última casa…|film.js
+N1066|ines|Esta huele a tiza. Es de Luis.|film.js
+N1067|ines|Y esta… huele a sopa. ¡Es de Rosa!|film.js
+N1068|ines|¿Y tú? ¿Quién eres?|film.js
+N1069|ines|¿Y vosotros quiénes sois?|film.js
+N1070|ines|Rosa vive en la última casa.|busca.js
+N1071|ines|Pregunta: «¿Dónde vive Rosa?»|busca.js
+N1072|ines|¡Ven!|busca.js
+N1073|ines|Sube la escalera y pregunta arriba.|busca.js
+N1074|mar|Arriba, en el pueblo. Sube la escalera.|busca.js
+N1075|pedro|Todo recto, hasta la plaza.|busca.js
+N1076|nico|¿Te has perdido? ¡Ven!|busca.js
+N1077|nico|¿Os habéis perdido? ¡Venid!|busca.js
+N1078|rosa|¡Aquí! ¡Ven!|busca.js
+N1079|rosa|¡Ya estás aquí! Pasa, que la sopa no espera.|busca.js
+N1080|rosa|¡Ya estáis aquí! Pasad, que la sopa no espera.|busca.js
+N1081|ines|¿Dónde vive Rosa?|busca.js
+N1082|ines|Hola. ¿Buscas a alguien?|busca.js
+N1083|ines|En el cruce, a la derecha.|busca.js
+N1084|ines|En el cruce, a la izquierda.|busca.js
+N1085|ines|Todo recto, por el camino.|busca.js
+N1086|ines|Sigue el humo. Es la última casa.|busca.js
+N1087|mar|¿Dónde vive Rosa?|busca.js
+N1088|mar|Hola. ¿Buscas a alguien?|busca.js
+N1089|pedro|¿Dónde vive Rosa?|busca.js
+N1090|pedro|Hola. ¿Buscas a alguien?|busca.js
+N1091|pedro|En el cruce, a la derecha.|busca.js
+N1092|pedro|En el cruce, a la izquierda.|busca.js
+N1093|pedro|Todo recto, por el camino.|busca.js
+N1094|pedro|Sigue el humo. Es la última casa.|busca.js
+N1095|paco|¿Dónde vive Rosa?|busca.js
+N1096|paco|Hola. ¿Buscas a alguien?|busca.js
+N1097|paco|En el cruce, a la derecha.|busca.js
+N1098|paco|En el cruce, a la izquierda.|busca.js
+N1099|paco|Todo recto, por el camino.|busca.js
+N1100|paco|Sigue el humo. Es la última casa.|busca.js
+N1101|maria|¿Dónde vive Rosa?|busca.js
+N1102|maria|Hola. ¿Buscas a alguien?|busca.js
+N1103|maria|En el cruce, a la derecha.|busca.js
+N1104|maria|En el cruce, a la izquierda.|busca.js
+N1105|maria|Todo recto, por el camino.|busca.js
+N1106|maria|Sigue el humo. Es la última casa.|busca.js
+N1107|luis|¿Dónde vive Rosa?|busca.js
+N1108|luis|Hola. ¿Buscas a alguien?|busca.js
+N1109|luis|En el cruce, a la derecha.|busca.js
+N1110|luis|En el cruce, a la izquierda.|busca.js
+N1111|luis|Todo recto, por el camino.|busca.js
+N1112|luis|Sigue el humo. Es la última casa.|busca.js
+N1113|luz|¿Dónde vive Rosa?|busca.js
+N1114|luz|Hola. ¿Buscas a alguien?|busca.js
+N1115|luz|En el cruce, a la derecha.|busca.js
+N1116|luz|En el cruce, a la izquierda.|busca.js
+N1117|luz|Todo recto, por el camino.|busca.js
+N1118|luz|Sigue el humo. Es la última casa.|busca.js
+N1119|duende|¿Dónde vive Rosa?|busca.js
+N1120|duende|Hola. ¿Buscas a alguien?|busca.js
+N1121|duende|En el cruce, a la derecha.|busca.js
+N1122|duende|En el cruce, a la izquierda.|busca.js
+N1123|duende|Todo recto, por el camino.|busca.js
+N1124|duende|Sigue el humo. Es la última casa.|busca.js
+N1125|ladron|¿Dónde vive Rosa?|busca.js
+N1126|ladron|Hola. ¿Buscas a alguien?|busca.js
+N1127|ladron|En el cruce, a la derecha.|busca.js
+N1128|ladron|En el cruce, a la izquierda.|busca.js
+N1129|ladron|Todo recto, por el camino.|busca.js
+N1130|ladron|Sigue el humo. Es la última casa.|busca.js
+N1131|kram|¿Dónde vive Rosa?|busca.js
+N1132|kram|Hola. ¿Buscas a alguien?|busca.js
+N1133|kram|En el cruce, a la derecha.|busca.js
+N1134|kram|En el cruce, a la izquierda.|busca.js
+N1135|kram|Todo recto, por el camino.|busca.js
+N1136|kram|Sigue el humo. Es la última casa.|busca.js
+N1137|nico|¿Dónde vive Rosa?|busca.js
+N1138|nico|Hola. ¿Buscas a alguien?|busca.js
+N1139|nico|En el cruce, a la derecha.|busca.js
+N1140|nico|En el cruce, a la izquierda.|busca.js
+N1141|nico|Todo recto, por el camino.|busca.js
+N1142|nico|Sigue el humo. Es la última casa.|busca.js
+N1143|trini|¿Dónde vive Rosa?|busca.js
+N1144|trini|Hola. ¿Buscas a alguien?|busca.js
+N1145|trini|En el cruce, a la derecha.|busca.js
+N1146|trini|En el cruce, a la izquierda.|busca.js
+N1147|trini|Todo recto, por el camino.|busca.js
+N1148|trini|Sigue el humo. Es la última casa.|busca.js

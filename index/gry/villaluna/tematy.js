@@ -560,6 +560,7 @@ Me duele la mesa.
 ¿Para quién es el papel?|el papel|papier|quien para ines cartas
 ¿Para quién es la cera?|la cera|wosk|quien para luz velas
 ¿Para quién son las semillas?|las semillas|nasiona|quien para maria semilla sembrar
+¿Dónde vive Rosa?|la última casa|ostatni dom|donde vive rosa casa tia busco
 ¿Para quién es el café?|el café|kawa|quien para rosa
 ¿Para quién son las tizas?|las tizas|kreda|quien para luis tiza escuela
 ¿Qué llevas en el barco?|la carga|ładunek|llevas traes barco cubierta cosas
