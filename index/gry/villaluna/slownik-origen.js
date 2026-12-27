@@ -699,6 +699,9 @@ el mosquito|komar|od mosca „mucha”: „muszka”
 la canela|cynamon|od caña „trzcina”, bo kora zwija się w rurkę
 la hornada|wypiek, jeden wsad do pieca|od horno „piec”
 el bicho|robal, żyjątko|łac. bestius „zwierzęcy”, ta sama rodzina co bestia
+escurrirse|wyślizgnąć się, wymknąć się|łac. excurrere „wybiegać”, od currere „biec”
+el rastro|ślad|łac. rastrum „grabie”: ślad jak po grabiach
+echar a volar|odlecieć, wzbić się|echar „rzucać” + a + czasownik znaczy: nagle zacząć; volar z łac. volare „latać”
 la carrera|wyścig, bieg|od correr „biec”
 la moda|moda|franc. mode, z łac. modus „sposób”
 el moño|kok|niepewne; może od dawnego słowa na wypukłość

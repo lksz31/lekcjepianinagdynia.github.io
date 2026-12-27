@@ -5,6 +5,7 @@ import {graj} from './nagrania.js';
 import {bulto,ROZM} from './bultos.js';import {sakiewka,SLOWA_MONEDERO} from './monedero.js';
 import {polowka} from './conchas.js';
 import {swiecaWLapie} from './velas.js';
+import {stworzBichos,zywe,ZYWE,SLOWA_BICHOS} from './bichos.js';
 import {wMuszli,losuj,opis,bryla,cenaPerly,dobra} from './perlas.js';
 const {sin,cos,PI,min,max,floor,hypot,abs}=Math,miek=t=>t*t*(3-2*t);
 /* co się czuje, gdy się to zje: zdanie i słowo, które z niego zostaje */
@@ -26,7 +27,7 @@ function muszla(co){const f=Math.random()*6,o=WIELK[co],G=new THREE.Group(),d=ne
   for(const [gr,q] of [[d,polowka(co,f,o,false)],[g,polowka(co,f,o,true)]]){const zr=q=>q.isBufferGeometry?q:q[0];gr.add(siatka(zr(q[0]),muszlaM),siatka(zr(q[1]),perlowa))}
   const c=co==='ostra'?.86:co==='almeja'?.70:.70,b=siatka(mieso,new THREE.MeshStandardMaterial({color:MIESO[co],roughness:.24}));b.scale.set(o*(co==='mejillon'?.17:.44),o*.075,o*(co==='mejillon'?.38:.46));b.position.set(0,co==='ostra'?-.004:-o*.10,o*c);m.add(b);m.visible=false;G.add(d,g,m);
   return{G,g,m,o,c:V(o*.12,co==='ostra'?.004:-o*.04,o*(c+.10)),dl:co==='ostra'?o*1.86:co==='almeja'?o*1.42:o*1.24,otw:co==='ostra'?2.45:1.75}}
-export function stworzEnMano({ja,P,kam,DZ,poznaj,kartka,doSiebie,zapisz,wybierz,wolne,otwarte,RZECZY,zna,niesie,dinero=()=>''}){
+export function stworzEnMano({ja,P,kam,DZ,poznaj,kartka,doSiebie,zapisz,wybierz,wolne,otwarte,RZECZY,zna,niesie,dinero=()=>'',robaczki,miejsce,uzyj}){
   let q=null,czas=0,dl=false,nastP=0;const _a=V(),_b=V(),_c=V(),_q=new THREE.Quaternion(),_m=new THREE.Matrix4(),_x=V(),_y=V(),_z=V();
   const zK=(o,x,y,z)=>o.set(x,y,z).applyQuaternion(kam.quaternion).add(kam.position),kier=(o,x,y,z)=>o.set(x,y,z).applyQuaternion(kam.quaternion).normalize(),pion=()=>kam.aspect<1;
   const perly=()=>{const l=P.perlas=(Array.isArray(P.perlas)?P.perlas:[]).filter(dobra),n=P.plecak.perla||0;while(l.length<n)l.push(losuj());l.length=min(l.length,n);return l};
@@ -85,14 +86,20 @@ export function stworzEnMano({ja,P,kam,DZ,poznaj,kartka,doSiebie,zapisz,wybierz,
       else{r=zK(V(),.34,-.62,-.25);ch='bok'}}
     return{p:[l,r],k:ja.k,ch:['spod',ch]}}
   const _s=V();
-  return{wez,odloz,duza,tyk,dlonie,perly,mam:()=>!!q,co:()=>q&&q.f===0?q.i:'',jadalne,
+  const rzecz={wez,odloz,duza,tyk,dlonie,perly,mam:()=>!!q,co:()=>q&&q.f===0?q.i:'',jadalne,
     /* przytrzymanie palca albo myszy zaczyna używanie, puszczenie kończy */
     trzymaj(){if(!q)return false;if(q.f<2)q.trz=1;return dl=true},pusc(){const b=dl;dl=false;if(q)q.trz=0;return b},zajety:()=>!!q&&(q.f===2||q.f===3||q.k>0||q.f===1&&!!q.w),
     klik(){if(!q)return false;if(q.t<.35)return true;if(q.f===1&&q.w){if(q.o>=1)bierze();return true}if(q.f===2){if(q.p>=1)doTorby();return true}if(q.f===3||q.k>0)return true;odloz();return true},
     /* co widzą inni: rzecz w łapie i to, że ktoś właśnie je */
     /* gdzie palą się świece trzymane w łapach: własna i innych osób */plomienie(osoby){const l=[];if(q?.pali&&q.pl){/* światło stoi trochę przed płomieniem, żeby nie wybielało samej łapy */const p=zK(V(),.06,0,-1.15);p.y=max(p.y,ja.y+.55);l.push([p.x,p.y,p.z])}for(const i in osoby){const o=osoby[i];if(o.en==='vela'&&o.enJ&&o.enG&&o.jest!==false){const p=o.enG.getWorldPosition(V());l.push([p.x+sin(o.k)*.12,p.y+.25,p.z+cos(o.k)*.12])}}return l},
-    pole:()=>q?{en:q.mon?'$'+q.mon.ile():q.i+(q.k>0||q.pali?'!':'')}:{},odbierz(o,d){const s=typeof d.en==='string'?d.en.slice(0,14):'';o.enJ=s.endsWith('!');const i=s.replace('!','');o.en=RZECZY[i]||/^\$\d{1,6}$/.test(i)?i:''},
-    lapy(o,dt){if(o.en!==o.enB){if(o.enG)o.enG.removeFromParent();o.enG=null;o.enB=o.en;if(o.en){const g=o.enG=new THREE.Group();o.enS=null;g.add(o.en==='vela'?(o.enS=swiecaWLapie()):o.en[0]==='$'?sakiewka(+o.en.slice(1)).G:bulto(o.en,1));o.b.m.add(g);g.scale.setScalar(1/(o.s||1.35))}}if(!o.enG)return;const C=o.b.chw;o.enU=(o.enU||0)+((o.enJ&&!o.enS?1:0)-(o.enU||0))*(1-Math.exp(-dt*9));const u=o.enU,p=[mix(-.17,-.05,u),mix(.50,.60,u),mix(.33,.40,u)];if(C&&!o.siad){C[1].p.set(...p);C[1].w=1}const sa=o.en[0]==='$';/* sakiewka stoi na łapie, trochę przechylona, żeby było widać monety */o.enG.position.set(p[0],p[1]+(sa?.088:.045),p[2]+(sa?.055:.02));o.enG.rotation.x=sa?.34:0;o.enS?.ustaw(1,o.enJ,czas)},
+    pole:()=>q?{en:q.mon?'$'+q.mon.ile():q.i+(q.k>0||q.pali?'!':'')}:{},odbierz(o,d){const s=typeof d.en==='string'?d.en.slice(0,14):'';o.enJ=s.endsWith('!');const i=s.replace('!','');o.en=RZECZY[i]||/^\$\d{1,6}$/.test(i)||i[0]==='~'&&ZYWE[i.slice(1)]?i:''},
+    lapy(o,dt){if(o.en!==o.enB){if(o.enG)o.enG.removeFromParent();o.enG=null;o.enB=o.en;if(o.en){const g=o.enG=new THREE.Group();o.enS=null;g.add(o.en==='vela'?(o.enS=swiecaWLapie()):o.en[0]==='~'?zywe(o.en.slice(1)).G:o.en[0]==='$'?sakiewka(+o.en.slice(1)).G:bulto(o.en,1));o.b.m.add(g);g.scale.setScalar(1/(o.s||1.35))}}if(!o.enG)return;const C=o.b.chw;o.enU=(o.enU||0)+((o.enJ&&!o.enS?1:0)-(o.enU||0))*(1-Math.exp(-dt*9));const u=o.enU,p=[mix(-.17,-.05,u),mix(.50,.60,u),mix(.33,.40,u)];if(C&&!o.siad){C[1].p.set(...p);C[1].w=1}const sa=o.en[0]==='$';/* sakiewka stoi na łapie, trochę przechylona, żeby było widać monety */o.enG.position.set(p[0],p[1]+(sa?.088:.045),p[2]+(sa?.055:.02));o.enG.rotation.x=sa?.34:0;o.enS?.ustaw(1,o.enJ,czas)},
     /* nazwy na zdjęciach robi plecak; tu tylko to, co leży w łapie innej osoby */
-    test:()=>q&&{i:q.i,f:q.f,u:q.u,o:q.o,p:q.p,k:q.k,kes:q.kes,w:q.w},_ust(w){if(q)q.w=w}}}
-export const SLOWA_MANO=()=>[...SLOWA_MONEDERO(),['la navaja','nożyk, scyzoryk'],['el nácar','masa perłowa'],['la barbilla','broda (część twarzy)'],['el bocado','kęs'],['jugoso','soczysty'],['crudo','surowy'],['amargo','gorzki'],['salado','słony'],['blando','miękki'],['irregular','nieregularny'],['achatado','spłaszczony'],['diminuto','maleńki'],['en forma de','w kształcie'],['chorrear','ściekać'],['salpicar','pryskać'],['la gota','kropla']];
+    test:()=>q&&{i:q.i,f:q.f,u:q.u,o:q.o,p:q.p,k:q.k,kes:q.kes,w:q.w},_ust(w){if(q)q.w=w}};
+  /* małe zwierzę w łapie (bichos.js) zajmuje to samo miejsce co rzecz: jest albo jedno, albo drugie */
+  const b=stworzBichos({ja,kam,P,DZ,poznaj,doSiebie,kartka,zapisz,wybierz,otwarte,robaczki,miejsce,uzyj,wolne:()=>wolne()&&!q});
+  return{...rzecz,bicho:b,oferty:b.oferty,mam:()=>!!q||b.mam(),co:()=>b.mam()?'~'+b.co():rzecz.co(),
+    wez(i){if(b.mam())b.odloz();return wez(i)},odloz(c){b.mam()?b.odloz():odloz(c)},tyk(dt){tyk(dt);b.tyk(dt)},dlonie:()=>b.mam()?b.dlonie():dlonie(),
+    klik:()=>b.mam()?b.klik():rzecz.klik(),trzymaj:()=>b.mam()?b.klik():rzecz.trzymaj(),pole:()=>b.mam()?{en:'~'+b.co()}:rzecz.pole(),
+    /* przytrzymane zwierzę pod palcem albo myszą */chwyc(o){if(!o?.bich)return false;o.bich();return true}}}
+export const SLOWA_MANO=()=>[...SLOWA_MONEDERO(),...SLOWA_BICHOS(),['la navaja','nożyk, scyzoryk'],['el nácar','masa perłowa'],['la barbilla','broda (część twarzy)'],['el bocado','kęs'],['jugoso','soczysty'],['crudo','surowy'],['amargo','gorzki'],['salado','słony'],['blando','miękki'],['irregular','nieregularny'],['achatado','spłaszczony'],['diminuto','maleńki'],['en forma de','w kształcie'],['chorrear','ściekać'],['salpicar','pryskać'],['la gota','kropla']];
