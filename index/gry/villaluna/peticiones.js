@@ -199,8 +199,8 @@ export function stworzPeticiones(G){
       case'ojos':if(q.b.spi){g.oczy=1;q.b.spi(w>.5)}break}}
   /* ---------- co klatkę: prowadzący dopasowuje krok i czeka ---------- */
   function tyk(dt){const st=S().pet;for(const id in st||{}){const w=st[id],q=npc[id],o=osoba(w.od);if(!q||!o||w.co!=='lleva')continue;const d=odl(q,o),naSt=q.tr?.[0]?.s;
-      const c=celL(w),blisko=odl(o,c)<odl(q,c)-1,s=czk[id]?.h===w.h?czk[id]:czk[id]={h:w.h,cz:null,wo:0};/* kto wyprzedził przewodnika, na tego się nie czeka */
-      if(s.cz){if(d<4.6||blisko){s.cz=null;staj(q);q.mysl=0}}else if(d>9&&!blisko&&!naSt&&!q.iz&&!q.wDomu&&odl(q,c)>2){staj(q);s.cz={x:q.x,z:q.z};q.mysl=0;if(w.od===G.nr()&&!(s.wo>czas.value)){s.wo=czas.value+14;ustawGest(id,{g:'saluda',s:2.4});if(!G.otwarte())G.rzuca(id,los(DICHO.vienes),'',true)}}
+      const c=celL(w),blisko=odl(o,c)<odl(q,c)-1,s=czk[id]?.h===w.h?czk[id]:czk[id]={h:w.h,cz:null,wo:0,ile:0};/* kto wyprzedził przewodnika, na tego się nie czeka */
+      if(s.cz){if(d<4.6||blisko){s.cz=null;staj(q);q.mysl=0}}else if(d>9&&!blisko&&!naSt&&!q.iz&&!q.wDomu&&odl(q,c)>2){staj(q);s.cz={x:q.x,z:q.z};q.mysl=0;if(w.od===G.nr()&&!(s.wo>czas.value)){/* macha za każdym razem, a woła coraz rzadziej i za każdym razem inaczej */s.wo=czas.value+14;ustawGest(id,{g:'saluda',s:2.4});if(!G.otwarte()&&!(s.gl>czas.value)){s.gl=czas.value+[30,60,120][min(2,s.ile)];G.rzuca(id,DICHO.vienes[s.ile++%DICHO.vienes.length],'',true)}}}
       if(q.tr&&!s.cz)q.v=mix(q.v||2.4,d>6.5&&!blisko?1.7:blisko||d<2.6?3.5:2.7,1-exp(-dt*2))}}
   /* ---------- rozmowa: temat „un favor” i to, co pod nim ---------- */
   const T1=(tem,es,f)=>({es,pl:tem[1],tem,f});

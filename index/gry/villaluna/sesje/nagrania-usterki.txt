@@ -1,1 +1,5 @@
 U001|maria|Qué raro. Nunca me ha hablado de esa prima.|questy-1.js
+U002|pedro|Un momento, que estaba contando las tablas. Dime.|carretero-dane.js
+U003|pedro|Este carro va a durar más que yo. Y yo pienso durar mucho.|carretero-dane.js
+U004|pedro|Si una tabla baila, baila el carro entero.|carretero-dane.js
+U005|pedro|Una hoja pequeña… Esa marca es de mi padre. Empezó a hacer cucharas cuando acabó el muelle, en el año treinta y tres. Antes no tenía tiempo.|cartas-dane.js
