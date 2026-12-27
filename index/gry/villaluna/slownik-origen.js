@@ -2,6 +2,8 @@
    zwykłym złożeniem albo gdy nic pewnego nie da się powiedzieć). Pochodzenie niepewne jest tak nazwane. */
 /* krótkie słowa, zwroty i liczebniki: bez odmiany */
 export const DROBNE=`
+grises|szarzy, szare|liczba mnoga od gris „szary”
+meses|miesiące|liczba mnoga od mes „miesiąc”
 además|poza tym, oprócz tego|a + demás „reszta”
 rin|dzyń (odgłos dzwonka)|naśladuje dźwięk
 mu|mu (głos krowy)|naśladuje głos
@@ -329,7 +331,8 @@ este|wschód (kierunek)|staroang. east przez francuski
 oeste|zachód (kierunek)|ang. west
 `;
 /* przymiotniki i zaimki: końcówki -o, -a, -os, -as albo -e, -es */
-export const PRZYM=`fatal|fatalny; fatalnie|łac. fatalis „zesłany przez los”, od fatum
+export const PRZYM=`despierto|obudzony; bystry|od despertar „budzić”
+fatal|fatalny; fatalnie|łac. fatalis „zesłany przez los”, od fatum
 policíaco|kryminalny (o powieści, filmie)|od policía
 profesional|zawodowy; zawodowiec|od profesión „zawód”
 horizontal|poziomy|od horizonte „horyzont”
@@ -627,7 +630,8 @@ gratis|za darmo|łac. gratis
 temporal|chwilowy|łac. temporalis
 `;
 /* rzeczowniki z rodzajnikiem */
-export const RZECZOWN=`el acordeón|akordeon|z niem. Akkordeon
+export const RZECZOWN=`el aplauso|brawa, oklaski|od aplaudir „klaskać”, łac. applaudere
+el acordeón|akordeon|z niem. Akkordeon
 la actriz|aktorka|łac. actrix, od agere „działać”
 el ánimo|otucha, nastrój, zapał|łac. animus „duch”
 el anuncio|ogłoszenie|od anunciar „ogłaszać”, łac. annuntiare
