@@ -630,7 +630,10 @@ gratis|za darmo|łac. gratis
 temporal|chwilowy|łac. temporalis
 `;
 /* rzeczowniki z rodzajnikiem */
-export const RZECZOWN=`el aplauso|brawa, oklaski|od aplaudir „klaskać”, łac. applaudere
+export const RZECZOWN=`la capa|peleryna; warstwa|późnołac. cappa „okrycie głowy, płaszcz”
+la paz|pokój, spokój|łac. pax, pacis
+la pantalla|zasłona, osłona; ekran|prawdop. z katal. pantalla „osłona światła, abażur”
+el aplauso|brawa, oklaski|od aplaudir „klaskać”, łac. applaudere
 el acordeón|akordeon|z niem. Akkordeon
 la actriz|aktorka|łac. actrix, od agere „działać”
 el ánimo|otucha, nastrój, zapał|łac. animus „duch”
@@ -2361,7 +2364,9 @@ el alfiletero|poduszka na igły|od alfiler „szpilka”, arab. ḫilāl „kole
 el bajo|dół spódnicy albo nogawki|od bajo „niski”, łac. bassus
 `;
 /* czasowniki; czwarte pole: zmiana w rdzeniu (ie, ue, i), y – z „y” w środku, albo własne formy */
-export const CZASOWN=`abrigar|okrywać, grzać (o ubraniu)|późnołac. apricare „grzać na słońcu”
+export const CZASOWN=`trabar|łączyć, wiązać; blokować|od traba „spójka, pęta”, łac. trabs „belka”
+guiñar|mrugać (jednym okiem)|pochodzenie niepewne, może naśladowcze
+abrigar|okrywać, grzać (o ubraniu)|późnołac. apricare „grzać na słońcu”
 alquilar|wynajmować|z arab. al-kirā „wynajem”
 apostar|zakładać się, stawiać|łac. appositum „położone przy”|ue
 convenir|wypadać, opłacać się|łac. convenire „schodzić się”||*=venir

@@ -7,7 +7,7 @@
    rz – rzeczy do obejrzenia; rz0 – same rekwizyty; foto, fotoOsob – dowód na zdjęciu; scena – miejsce, w którym coś się zaczyna;
    prow+do – ktoś idzie z graczem; uloz – kolejność; slowa – słowa do powiedzenia; sc – scena z własnymi zasadami (questy-sceny.js);
    h – godziny; jutro – dopiero następnego dnia ('noc' – następnej nocy); gdy – tylko po takim wyborze; npc – gdzie wtedy stoją mieszkańcy; tajne – bez znaku na mapie.
-   Całe zadanie: noc(c) – gdzie kto bywa, gdy etap nie mówi inaczej; tykA(E,c,dt) – co chwilę, dopóki trwa; zyje(E,c,dt) – co chwilę, gdy już skończone.
+   Całe zadanie: noc(c) – gdzie kto bywa, gdy etap nie mówi inaczej; zaw(c) – rzeczy, które stoją przez całe zadanie; tykA(E,c,dt) – co chwilę, dopóki trwa; zyje(E,c,dt) – co chwilę, gdy już skończone.
    Rzecz we wnętrzu innym niż dom cioci: wn – nazwa wnętrza, a x, z, y jak na dworze.
    Prawie wszystko może być funkcją z argumentem {w, m, W, moja, sam}: wybory, stan sceny, wybory z innego questa, podział wiedzy.
    Zasada całej opowieści: imienia, na które wszyscy czekali, nikt nie wymawia przed finałem. */

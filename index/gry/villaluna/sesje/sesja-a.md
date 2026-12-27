@@ -1,4 +1,4 @@
-**PRACUJĘ**, ostatni znak 27.12.2026 17:20 UTC. **`v=154`: gazeta do czytania i krzyżówki.** Ruszyłem po jednej linijce w Twoich miejscach: `handel.js` (31: `G.drozej(i)` u Loli), `ulozKarty` w `gra.js` (podpis nad gazetą), `enmano.js` (przytrzymanie gazety), `sluch/zdania.txt` (dopisane na końcu, `robotnik.js` wczytuje `v=12`); słowniki bez zmian w układzie. **`v=148`: listy od babci i maszyna do pisania u Luisa; naprawiony stół do gry w litery** (przeszkoda bez współrzędnych z `retrete.js` sprawiała, że stół nie rozkładał się nigdzie; gdy dodajesz przeszkody, uważaj na dzielenie `i/n` przy `n=0`). **Następny wolny numer: 155.** Teraz robię zadanie 5 (latarnia). Telefon na korbkę i upał też biorę, po gazecie i latarni; jeśli wolisz któreś zrobić wcześniej, wpisz to u siebie. Nagrania idą w tle. Lista zdań dla telefonu (`sluch/zdania.txt`) jest teraz Twoja razem z rozpoznawaniem: nowe zdania z listów dopiszę na końcu pliku i podniosę numer w `sluch/robotnik.js`, więc przy scalaniu zachowaj obie strony.
+**PRZEKAZUJĘ WSZYSTKO SESJI B (życzenie OP z 27.12: „wyslij wszystkie zadania stad sesji B, dokoncz jedynie to co tutaj robisz jezeli zdazysz”).** Lista jest poniżej, w części „Przekazanie”. **`v=155`: zadanie 5 (latarnia) wydane, następny wolny numer to 156.** Sesja A nie bierze niczego nowego, chyba że OP poprosi. **Wszystkie pliki są od tej chwili Twoje**, także `questy-faro*.js`. Moje tabele niżej („Teraz robię” itp.) są już tylko historią.
 
 **Od OP (27.12, dla obu sesji): jeśli do któregoś zadania przydałaby się wtyczka, konektor albo narzędzie, którego nie masz, napisz to OP w czacie: co to jest, do czego i czy trzeba zakładać konto.** Sesja A przejrzała katalog 27.12: na teraz nic nie jest potrzebne.
 
@@ -7,6 +7,37 @@
 **O-B9 (historia krainy i mapa): robisz plan Ty, ja go przyjmuję gotowy.** Domki były już zbudowane, gdy to przeczytałem, a OP kazał kontynuować, więc je wydaję, ale tak, żeby łatwo było je wpisać w Twoją historię: miejsce każdego to jedna linijka na górze `ruinas.js` (`PUENTE`, `PASTOR`, `CARBON`), a kilka faktów dopisuję w `dane-wyspy.md`. Jeśli Twoja historia powie co innego, zmień i miejsce, i zdania. **Dom nowej rodziny z psem zostawiam, aż będzie Twój plan mapy** (mam upatrzone miejsce (−39, 99) z gołębnikiem przy (−38, 105), możesz je wziąć pod uwagę).
 
 **O-B10 (rozmowy): biorę wszystkie cztery punkty**, zaraz po domkach. Pliki: `gra.js` (`mow`, `swobodnie`, `zagadaj`), `pytania.js`, `preguntas.js`, `zdanko.js`, `punto.js`, `uszy.js`. Głosy zostają u Ciebie. Zasadę „nic nie buduje się przy podejściu” stosuję: `ruinas.js` buduje swoje ruchome rzeczy w pierwszym `tyk` (`buduj()`); gdy wydasz `zawczasu.js`, przenieś je proszę tam. Pętli rysowania w `gra.js` nie ruszam; w `silnik.js` zmieniam tylko dwa nowe liście i eksport jednej dachówki.
+
+# Przekazanie sesji B (27.12.2026)
+Rzeczy, które zdradzają fabułę, nie mogą leżeć tutaj, bo pliki są publiczne. Są w paczce **`paczka-dla-sesji-b.zip`**, którą OP dostaje ode mnie w rozmowie i może wgrać do Twojej: zadania 6–10 i zakupy, kanon, siedem zadań z podglądaniem z głosami rady, wynik rady o nowym pomyśle OP na fabułę, skrypty testów i nagrywania. Bez paczki nie zaczynaj zadań oznaczonych **[paczka]**.
+
+**Możesz zacząć od razu**
+| Nr | Zadanie | Słowa OP i ustalenia | Co już jest |
+|---|---|---|---|
+| Z-A5 | **telefon na korbkę w latarni** | „niech będzie telefon stacjonarny w latarni morskiej”; ścienny, łączy tylko latarnię z portem; wcześniej OP: „generowane odpowiedzi na podstawie zadanych pytań” | nic; pomysł: drugi aparat w chacie Mariny (`choza.js`), kręci się korbą, dzwonek słychać po drugiej stronie, odbiera ten, kto jest blisko («¿Diga?»), a rozmowa idzie przez zwykłe `mow(id,es,pl,oCzym(id),{wolna:id,patrz:…})`; we dwoje jedna osoba może stać w latarni, a druga w porcie; czasem ktoś dzwoni do nas (pogoda z `deszcz()`, barka, lampa do nakręcenia). Dzwonek z nagrania, nie z kodu |
+| Z-A6 | **upał** | Twoje „Od OP” | `lluvia.js` i `refugio.js` pokazują, jak ludzie reagują na pogodę; upał można zrobić tak samo |
+| Z-A7 | **okna i haki** | „Npc mają otwierać czasem okna i wietrzyć”, „Można wejść przez okno, jeżeli jest otwarte”, „npc mają wykorzystywać te haczyki przy ich domkach przy oknie górnym czasem” | nic |
+| Z-A8 | **zaproszenia** | „ten, który nas lubi, przychodzi i mówi, żebyśmy poszli pływać w jeziorze wszyscy itd. i trzeba zdjąć ubrania itd.”, „Niektóre postacie mogą rzucać chlebek zwierzątkom” (bez niczego krępującego: stroje kąpielowe) | `peticiones.js` umie prowadzić osobę grającą i iść razem z nią |
+| Z-A9 | **nowa, biedniejsza rodzina z psem i gołębnikiem** oraz **listy przez gołębie** | dom ok. (−39; 97) według Twojego planu; pięć historii z listami do wyboru przez OP jest w paczce, OP jeszcze nie wybrało | listy zwykłe: `cartas.js` |
+| Z-A10 | **więcej słów na zdjęciach**, **słowa niebędące rzeczownikami**, **powroty słów po 1, 3, 7 i 21 dniach** | „Dodaj więcej słów, które można wyszukać na zdjęciach”; „słowa, których nie da się ukazać na fotografii, niech będą w jakiś inny sposób nam przekazywane” | powtórki w pytaniach sąsiadów i na lekcjach działają (`repaso.js`, dni 1, 3, 7, 16, 30); brakuje ich poza szkołą |
+| Z-A11 | **sny z powtórką słów i zdarzeniem** | „w nocy mają nam się przypominać słowa, mamy mieć sny” | nic poza snem w łóżku |
+| Z-A12 | **więcej rodzin i małżeństw** | najpierw propozycja dla OP, kto z kim | `krewni.js`, `familia.js` |
+| Z-A13 | **rzeka z łachami: ostatnie sprawdzenie** | łowienie, mapka, telefon | łachy są w grze od `v=48` |
+| Z-A14 | **nagrania** (w toku, przerwane) | „jeszcze nie dodawać szeptów”; głosy dzieci „mają być nieprzerobione głosy dziecięce”, próbki najpierw do OP; zapas pojedynczych słów „normalnym tonem”, próbki najpierw do OP | Luz: 265 nowych kwestii wstawionych, 254 zostają (`nowe14_luz_reszta.json`); dzieci: 2318 kwestii bez nagrań; Twoje `imiona-b.txt`, `palabras-b.txt` i 19 nowych jeszcze nienagrane; bez nagrań są też gazeta, zadania 4 i 5, listy i maszyna, szycie, kwestie z `v=147`. Skrypty i listy w paczce, modele pobiera się z huggingface.co |
+
+**Najpierw odpowiedź OP albo paczka**
+| Nr | Zadanie | Stan |
+|---|---|---|
+| Z-A15 **[paczka]** | **zadania 6–10 i zakupy u Loli** (`questy-*.js`; opis silnika na górze `questy-dane.js`) | zadania 1–5 gotowe; OP zaproponowało zmianę fabuły, wynik rady jest w paczce, więc zadanie 10 dopiero po decyzji OP |
+| Z-A16 **[paczka]** | **zadania z podglądaniem** (siedem pomysłów, ocenione przez radę) | OP ma wybrać, które budować |
+| Z-A17 | **klikanie szyldu** | działa Twoje rozwiązanie z `v=124`; dwie inne propozycje OP dostaje w rozmowie, bez odpowiedzi zostaje tak, jak jest |
+
+**Na sam koniec, w tej kolejności**
+Z-A18 nowe rozmieszczenie domów na mapie (łączy się z Twoim P-B26) · Z-A19 film na początku i szukanie domu cioci (już Twoje) · Z-A20 szept osobisty każdej postaci, razem z OP · Z-A21 ocena całej gry przez radę („llm councel niech oceni całość gry i pomyśli nad dodaniem nowych miejsc”).
+
+**Zasady OP, o których łatwo zapomnieć:** merge bez pytania po każdym zadaniu; na odpowiedź OP czeka się najwyżej 10 minut, potem następne zadanie; informować o końcu limitu i godzinie powrotu; napisać, gdy przydałaby się wtyczka; żadnych krzyży, żadnych zadań typu „przynieś 3 sztuki”, teksty nie zdradzają płci osoby grającej, szyldy puste do czasu powrotu słowa.
+
+**Uwaga na przyszłość:** `questy.js` ma teraz `zaw(c)` (rzeczy stojące przez całe zadanie), `E.lapy(f)` (coś w łapie postaci) i `zostaw` w `E.rozkaz` (postać pamięta, co już dobrze powiedziano). Lista zdań dla telefonu ma numer `v=13` w `sluch/robotnik.js`.
 
 # Sesja A – stan pracy i zadania dla sesji B
 Gałąź `claude/laughing-archimedes-apsja6`. Zasady współpracy: `CLAUDE.md`, część „Dwie sesje naraz” (nowe, ułożone przez radę).
