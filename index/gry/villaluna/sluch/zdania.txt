@@ -10365,3 +10365,913 @@ dónde está la rueda perdona
 puedo gastar perdona
 me gusta el resfriado perdona
 dónde está la voz perdona
+llamo|2
+llama|2
+llamáis|2
+sillas|3
+dos sillas|3
+tengo|3
+tiene|2
+tenéis|2
+ceno|3
+ceno a las nueve|3
+cenas|2
+cenáis|2
+como|3
+como fruta|3
+como queso|3
+comemos|2
+coméis|2
+somos|2
+sois|2
+estoy|3
+estáis|2
+los colores|3
+colores|3
+dos colores|3
+quieres|2
+queréis|2
+me gustan los higos|3
+te gusta|2
+le gusta|2
+nos gusta|2
+os gusta|2
+les gusta|2
+voy al río|3
+vais|2
+la mesita|3
+mesita|3
+una mesita|3
+mesilla|3
+el sueño|3
+niño|3
+mañana|3
+la hache|3
+me levanto|3
+te levantas|2
+se levanta|2
+nos levantamos|2
+os levantáis|2
+se levantan|2
+me lavo|3
+las manos|3
+mis manos|3
+hago|3
+los domingos salgo a pasear|3
+yo|5
+pongo|2
+la mano|3
+él come|3
+ven|3
+sal|2
+haz|2
+voy a|3
+voy a dormir|3
+voy a cenar|2
+vas a cenar|2
+va a cenar|2
+vamos a cenar|2
+vais a cenar|2
+van a cenar|2
+llamaré|3
+llamaré a tu puerta|3
+llamarás|2
+llamará|2
+llamaremos|2
+llamaréis|2
+llamarán|2
+el azúcar|3
+he comido|3
+hoy he comido fruta|3
+he cenado|2
+has cenado|2
+ha cenado|2
+hemos cenado|2
+habéis cenado|2
+han cenado|2
+ha llamado|3
+he llamado|2
+has llamado|2
+hemos llamado|2
+habéis llamado|2
+han llamado|2
+cené|3
+ayer cené sopa|3
+cenaste|2
+cenasteis|2
+llamasteis|2
+tuvimos|3
+tuve|2
+tuviste|2
+tuvo|2
+tuvisteis|2
+los lápices|3
+lapices|3
+dos lapices|3
+ayer fui al río|3
+fuisteis|2
+fueron|2
+ayer hice un castillo|3
+hiciste|2
+hicisteis|2
+lo veo|3
+te doy|3
+me da|2
+te da|2
+le da|2
+nos da|2
+os da|2
+les da|2
+cenaba|3
+antes cenaba sopa|3
+cenabas|2
+cenábamos|2
+cenabais|2
+cenaban|2
+llamaba|3
+mi abuela me llamaba|3
+llamabas|2
+llamábamos|2
+llamabais|2
+llamaban|2
+tenía|3
+tenía miedo de la tormenta|3
+tenías|2
+teníamos|2
+teníais|2
+tenían|2
+un poquito|3
+comí|3
+ayer comí queso|3
+comisteis|2
+comieron|2
+yo cenaba|3
+todas las noches cenaba|3
+he tenido|3
+hoy he tenido suerte|3
+tenido|3
+comido|3
+has tenido|2
+ha tenido|2
+hemos tenido|2
+habéis tenido|2
+han tenido|2
+los gatitos|3
+gatitos|3
+dos gatitos|3
+pude|3
+vine|2
+he visto|3
+hoy he visto el mar|3
+hecho|2
+dicho|2
+puesto|2
+roto|2
+abierto|2
+tendré|3
+tendré un año más|3
+tendrás|2
+tendrá|2
+tendremos|2
+tendréis|2
+tendrán|2
+el jardincito|3
+cito|3
+vendré|3
+sí vendré|3
+pondré|2
+saldré|2
+podré|2
+diré|2
+será|3
+seré|2
+serás|2
+seremos|2
+seréis|2
+serán|2
+se lo doy|3
+haré|3
+haré un castillo|3
+harás|2
+hará|2
+haremos|2
+haréis|2
+harán|2
+me siento|3
+te sientas|2
+se sienta|2
+nos sentamos|2
+os sentáis|2
+se sientan|2
+se me ha caído|3
+no corras|3
+pase|3
+usted|3
+pasad|2
+pasen|2
+oso|3
+ojo|3
+estrenar|3
+cenaré|3
+mañana cenaré sopa|3
+los ratoncitos|3
+ratoncitos|3
+dos ratoncitos|3
+cenes|3
+que cenes|3
+quiero que cenes|3
+cene|2
+cenemos|2
+cenéis|2
+cenen|2
+que aproveche|3
+coma|2
+comas|2
+comamos|2
+comáis|2
+coman|2
+que tengas suerte|3
+tenga|2
+tengas|2
+tengamos|2
+tengáis|2
+tengan|2
+cuando pueda|3
+ojalá haya|3
+vaya|2
+haya|2
+sepa|2
+esté|2
+puede que sea|3
+del presente|4
+quiero hablar del presente|2
+podemos hablar del presente|2
+hablamos del presente|2
+háblame del presente|2
+del pasado|4
+quiero hablar del pasado|2
+podemos hablar del pasado|3
+hablamos del pasado|2
+háblame del pasado|2
+del futuro|4
+quiero hablar del futuro|2
+podemos hablar del futuro|3
+hablamos del futuro|2
+háblame del futuro|2
+de los verbos con se|4
+quiero hablar de los verbos con se|2
+podemos hablar de los verbos con se|3
+hablamos de los verbos con se|2
+háblame de los verbos con se|2
+de las órdenes|4
+quiero hablar de las órdenes|3
+podemos hablar de las órdenes|2
+hablamos de las órdenes|2
+háblame de las órdenes|2
+de las palabras pequeñas|4
+quiero hablar de las palabras pequeñas|2
+podemos hablar de las palabras pequeñas|2
+hablamos de las palabras pequeñas|2
+háblame de las palabras pequeñas|2
+de las excepciones|4
+quiero hablar de las excepciones|2
+podemos hablar de las excepciones|2
+hablamos de las excepciones|2
+háblame de las excepciones|2
+de los plurales y los diminutivos|4
+quiero hablar de los plurales y los diminutivos|2
+podemos hablar de los plurales y los diminutivos|2
+hablamos de los plurales y los diminutivos|2
+háblame de los plurales y los diminutivos|2
+de las curiosidades del idioma|4
+quiero hablar de las curiosidades del idioma|2
+podemos hablar de las curiosidades del idioma|2
+hablamos de las curiosidades del idioma|2
+háblame de las curiosidades del idioma|2
+del subjuntivo|4
+quiero hablar del subjuntivo|3
+podemos hablar del subjuntivo|2
+hablamos del subjuntivo|3
+háblame del subjuntivo|2
+ceno a las ocho|2
+normalmente ceno a las ocho|2
+yo ceno a las ocho|2
+yo me levanto a las ocho|2
+siempre me levanto a las ocho|2
+me levanto a las nueve|2
+normalmente ceno a las nueve|2
+yo ceno a las nueve|2
+yo me levanto a las nueve|2
+siempre me levanto a las nueve|2
+ceno a las diez|2
+me levanto a las diez|2
+normalmente ceno a las diez|2
+yo ceno a las diez|2
+yo me levanto a las diez|2
+siempre me levanto a las diez|2
+ceno a las siete|2
+normalmente ceno a las siete|2
+yo ceno a las siete|2
+yo me levanto a las siete|2
+siempre me levanto a las siete|2
+ceno a las seis|2
+normalmente ceno a las seis|2
+yo ceno a las seis|2
+yo me levanto a las seis|2
+siempre me levanto a las seis|2
+ceno a las siete y media|2
+me levanto a las siete y media|2
+normalmente ceno a las siete y media|2
+yo ceno a las siete y media|2
+yo me levanto a las siete y media|2
+siempre me levanto a las siete y media|2
+ceno a las nueve y media|2
+me levanto a las nueve y media|2
+normalmente ceno a las nueve y media|2
+yo ceno a las nueve y media|2
+yo me levanto a las nueve y media|2
+siempre me levanto a las nueve y media|2
+cené sopa|2
+hoy he comido sopa|2
+he comido sopa|2
+he desayunado sopa|2
+ayer comí sopa|2
+comí sopa|2
+cenaré sopa|2
+esta noche cenaré sopa|2
+voy a cenar sopa|2
+quiero sopa|2
+hoy como sopa|2
+quiero cenar sopa|2
+cenábamos sopa|2
+ayer cené queso|2
+cené queso|2
+hoy he comido queso|2
+he comido queso|2
+he desayunado queso|2
+comí queso|2
+cenaré queso|2
+mañana cenaré queso|2
+esta noche cenaré queso|2
+voy a cenar queso|2
+quiero queso|2
+hoy como queso|2
+quiero cenar queso|2
+antes cenaba queso|2
+cenábamos queso|2
+ayer cené tortilla|2
+cené tortilla|2
+hoy he comido tortilla|2
+he comido tortilla|2
+he desayunado tortilla|2
+ayer comí tortilla|2
+comí tortilla|2
+cenaré tortilla|2
+mañana cenaré tortilla|2
+esta noche cenaré tortilla|2
+voy a cenar tortilla|2
+quiero tortilla|2
+hoy como tortilla|2
+quiero cenar tortilla|2
+antes cenaba tortilla|2
+cenábamos tortilla|2
+ayer cené fruta|2
+cené fruta|2
+he comido fruta|2
+he desayunado fruta|2
+ayer comí fruta|2
+comí fruta|2
+cenaré fruta|2
+mañana cenaré fruta|2
+esta noche cenaré fruta|2
+voy a cenar fruta|2
+quiero fruta|2
+hoy como fruta|2
+quiero cenar fruta|2
+antes cenaba fruta|2
+cenábamos fruta|2
+ayer cené una manzana|2
+cené una manzana|2
+hoy he comido una manzana|2
+he comido una manzana|2
+he desayunado una manzana|2
+ayer comí una manzana|2
+comí una manzana|2
+cenaré una manzana|2
+mañana cenaré una manzana|2
+esta noche cenaré una manzana|2
+voy a cenar una manzana|2
+quiero una manzana|2
+hoy como una manzana|2
+quiero cenar una manzana|2
+antes cenaba una manzana|2
+cenábamos una manzana|2
+ayer cené ensalada|2
+cené ensalada|2
+hoy he comido ensalada|2
+he comido ensalada|2
+he desayunado ensalada|2
+ayer comí ensalada|2
+comí ensalada|2
+cenaré ensalada|2
+mañana cenaré ensalada|2
+esta noche cenaré ensalada|2
+voy a cenar ensalada|2
+quiero ensalada|2
+hoy como ensalada|2
+quiero cenar ensalada|2
+antes cenaba ensalada|2
+cenábamos ensalada|2
+ayer cené arroz|2
+cené arroz|2
+hoy he comido arroz|2
+he comido arroz|2
+he desayunado arroz|2
+ayer comí arroz|2
+comí arroz|2
+cenaré arroz|2
+mañana cenaré arroz|2
+esta noche cenaré arroz|2
+voy a cenar arroz|2
+quiero arroz|2
+hoy como arroz|2
+quiero cenar arroz|2
+antes cenaba arroz|2
+cenábamos arroz|2
+ayer cené patatas|2
+cené patatas|2
+hoy he comido patatas|2
+he comido patatas|2
+he desayunado patatas|2
+ayer comí patatas|2
+comí patatas|2
+cenaré patatas|2
+mañana cenaré patatas|2
+esta noche cenaré patatas|2
+voy a cenar patatas|2
+quiero patatas|2
+hoy como patatas|2
+quiero cenar patatas|2
+antes cenaba patatas|2
+cenábamos patatas|2
+ayer cené carne|2
+cené carne|2
+hoy he comido carne|2
+he comido carne|2
+he desayunado carne|2
+ayer comí carne|2
+comí carne|2
+cenaré carne|2
+mañana cenaré carne|2
+esta noche cenaré carne|2
+voy a cenar carne|2
+quiero carne|2
+hoy como carne|2
+quiero cenar carne|2
+antes cenaba carne|2
+cenábamos carne|2
+ayer cené huevos|2
+cené huevos|2
+hoy he comido huevos|2
+he comido huevos|2
+he desayunado huevos|2
+ayer comí huevos|2
+comí huevos|2
+cenaré huevos|2
+mañana cenaré huevos|2
+esta noche cenaré huevos|2
+voy a cenar huevos|2
+quiero huevos|2
+hoy como huevos|2
+quiero cenar huevos|2
+antes cenaba huevos|2
+cenábamos huevos|2
+ayer cené una naranja|2
+cené una naranja|2
+hoy he comido una naranja|2
+he comido una naranja|2
+he desayunado una naranja|2
+ayer comí una naranja|2
+comí una naranja|2
+cenaré una naranja|2
+mañana cenaré una naranja|2
+esta noche cenaré una naranja|2
+voy a cenar una naranja|2
+quiero una naranja|2
+hoy como una naranja|2
+quiero cenar una naranja|2
+antes cenaba una naranja|2
+cenábamos una naranja|2
+ayer cené nada|2
+cené nada|2
+hoy he comido nada|2
+he comido nada|2
+he desayunado nada|2
+ayer comí nada|2
+comí nada|2
+cenaré nada|2
+mañana cenaré nada|2
+esta noche cenaré nada|2
+voy a cenar nada|2
+quiero nada|2
+hoy como nada|2
+quiero cenar nada|2
+antes cenaba nada|2
+cenábamos nada|2
+ayer cené lentejas|2
+cené lentejas|2
+hoy he comido lentejas|2
+he comido lentejas|2
+he desayunado lentejas|2
+ayer comí lentejas|2
+comí lentejas|2
+cenaré lentejas|2
+mañana cenaré lentejas|2
+esta noche cenaré lentejas|2
+voy a cenar lentejas|2
+quiero lentejas|2
+hoy como lentejas|2
+quiero cenar lentejas|2
+antes cenaba lentejas|2
+cenábamos lentejas|2
+ayer cené tomates con sal|2
+cené tomates con sal|2
+hoy he comido tomates con sal|2
+he comido tomates con sal|2
+he desayunado tomates con sal|2
+ayer comí tomates con sal|2
+comí tomates con sal|2
+cenaré tomates con sal|2
+mañana cenaré tomates con sal|2
+esta noche cenaré tomates con sal|2
+voy a cenar tomates con sal|2
+quiero tomates con sal|2
+hoy como tomates con sal|2
+quiero cenar tomates con sal|2
+antes cenaba tomates con sal|2
+cenábamos tomates con sal|2
+ayer cené un bocadillo|2
+cené un bocadillo|2
+hoy he comido un bocadillo|2
+he comido un bocadillo|2
+he desayunado un bocadillo|2
+ayer comí un bocadillo|2
+comí un bocadillo|2
+cenaré un bocadillo|2
+mañana cenaré un bocadillo|2
+esta noche cenaré un bocadillo|2
+voy a cenar un bocadillo|2
+quiero un bocadillo|2
+hoy como un bocadillo|2
+quiero cenar un bocadillo|2
+antes cenaba un bocadillo|2
+cenábamos un bocadillo|2
+ayer cené dos huevos|2
+cené dos huevos|2
+hoy he comido dos huevos|2
+he comido dos huevos|2
+he desayunado dos huevos|2
+ayer comí dos huevos|2
+comí dos huevos|2
+cenaré dos huevos|2
+mañana cenaré dos huevos|2
+esta noche cenaré dos huevos|2
+voy a cenar dos huevos|2
+quiero dos huevos|2
+hoy como dos huevos|2
+quiero cenar dos huevos|2
+antes cenaba dos huevos|2
+cenábamos dos huevos|2
+ayer fui a casa|2
+fui a casa|2
+mañana iré a casa|2
+iré a casa|2
+voy a ir a casa|2
+fui a la playa|2
+mañana iré a la playa|3
+iré a la playa|2
+voy a ir a la playa|2
+ayer fui al puerto|2
+fui al puerto|2
+mañana iré al puerto|2
+iré al puerto|2
+voy a ir al puerto|2
+voy a la plaza|2
+ayer fui a la plaza|2
+fui a la plaza|2
+mañana iré a la plaza|2
+iré a la plaza|2
+voy a ir a la plaza|2
+voy al lago|2
+ayer fui al lago|2
+fui al lago|2
+mañana iré al lago|2
+iré al lago|2
+voy a ir al lago|2
+voy al mercado|2
+ayer fui al mercado|2
+fui al mercado|2
+mañana iré al mercado|2
+iré al mercado|2
+voy a ir al mercado|2
+voy al molino|2
+ayer fui al molino|2
+fui al molino|2
+mañana iré al molino|2
+iré al molino|2
+voy a ir al molino|2
+voy al bosque|2
+ayer fui al bosque|2
+fui al bosque|2
+mañana iré al bosque|2
+iré al bosque|2
+voy a ir al bosque|2
+voy a la fuente|2
+ayer fui a la fuente|2
+fui a la fuente|2
+mañana iré a la fuente|2
+iré a la fuente|2
+voy a ir a la fuente|2
+fui al río|2
+mañana iré al río|2
+iré al río|2
+voy a ir al río|2
+ayer fui a dormir|2
+fui a dormir|2
+mañana iré a dormir|2
+iré a dormir|2
+voy a ir a dormir|2
+voy a trabajar|2
+ayer fui a trabajar|2
+fui a trabajar|2
+mañana iré a trabajar|2
+iré a trabajar|2
+voy a ir a trabajar|2
+tengo mucha hambre|3
+no tengo hambre|3
+ayer tuve suerte|3
+tuve un buen día|3
+no tuve un buen día|3
+he tenido sueño|3
+no he tenido suerte|3
+antes tenía miedo de la noche|3
+tenía miedo de los perros|3
+no tenía miedo|3
+tendré treinta años|3
+tendré cuarenta años|3
+tendré veinte años|3
+tendré cincuenta años|3
+soy de lejos|3
+yo soy de gdynia|5
+estoy bien gracias|3
+estoy un poco mal|3
+estoy cansada|3
+estoy muy bien|3
+estoy regular|3
+estoy contenta|3
+hago deporte los domingos|3
+salgo con mis amigos|3
+los domingos duermo|3
+los domingos descanso|3
+hago la comida|3
+doy un paseo|3
+veo la televisión|3
+voy a leer|3
+voy a nadar mañana|3
+mañana voy a descansar|3
+mañana voy a trabajar|3
+voy a hablar con luis|3
+llamaré a la tía rosa|3
+llamaré a paco|3
+llamaré a pedro|3
+llamaré a maría|3
+llamaré a luis|3
+llamaré a la puerta de paco|3
+no ha llamado nadie|3
+ha llamado el viento|3
+ha llamado nico|3
+llamó el viento|3
+llamó un vecino|3
+no llamó nadie|3
+me llamaban por mi nombre|3
+me llamaba mi madre|3
+me llamaban pepe|3
+sí se la doy|3
+dásela|3
+no se la doy|3
+no se la des|3
+te doy una manzana|3
+te doy dos naranjas|3
+te doy la mano|3
+te doy las gracias|3
+sí la veo|3
+no la veo|3
+la he visto|3
+no la he visto|3
+sí lo veo|3
+no lo veo|3
+no me gustan los higos|3
+me gustan las naranjas|3
+me gustan los gatos|3
+me gustan los tomates|3
+me lavo las manos|3
+me lavo la cara|3
+la cara|3
+me siento en la silla|3
+me siento a la sombra|3
+me siento en el banco|3
+me siento debajo del árbol|3
+me siento cerca de nico|3
+hice una silla|3
+ayer hice la cama|3
+hice muchas cosas|3
+no hice nada|3
+ayer hice fotos|3
+hice la comida|3
+haré fotos|3
+haré una casa|3
+vendré mañana|3
+no vendré|3
+claro que vendré|3
+pude dormir|3
+no pude dormir|3
+sí pude dormir muy bien|3
+he visto un barco|3
+he visto una gaviota|3
+he visto el mar|3
+hoy he visto muchas cosas|3
+he visto a nico|3
+he hecho una foto|3
+serán las diez|3
+serán las once|3
+será la una|3
+serán las tres de la tarde|3
+baja nico|3
+baja del árbol|3
+ven aquí|3
+ven gatito|3
+no saltes|3
+no corras nico|3
+pase señora|3
+quiero que comas|3
+buen provecho|3
+que tengas buen viaje|3
+buen viaje|3
+que vaya bien|3
+que tengas un buen día|3
+ojalá haya viento|3
+ojalá haya sol|3
+ojalá haya fiesta|3
+ojalá tenga suerte|3
+cuando tenga tiempo|3
+cuando quieras|3
+creo que sí|3
+creo que no|3
+creo que es una ballena|3
+no creo que sea una ballena|3
+puede que haya una|3
+no creo que haya|3
+se me ha caído la taza|3
+no se me ha caído nada|3
+estreno zapatos|3
+estreno sombrero|3
+no estreno nada|3
+un barquito|3
+un gatito|3
+muchos peces|3
+los peces|3
+veo árboles|3
+muchos árboles|3
+los ratones|3
+la hache no suena|3
+la hache es muda|3
+el problema|3
+el día|3
+es el problema|3
+la eñe|3
+muñeca|3
+no lo entiendo|5
+no entiendo la pregunta|5
+ahora sí lo entiendo|5
+lo entiendo|5
+sí lo entiendo|5
+más o menos|3
+un poco|3
+otra vez|3
+puede repetir|3
+repite por favor|3
+yo lo sé|5
+maestro|5
+yo maestro|5
+podemos hablar de otra cosa|3
+podemos hablar de otro tema|5
+quiero otro tema|5
+otro tema|5
+otro tema por favor|5
+quiero aprender el futuro|3
+quiero aprender el pasado|3
+de qué hablamos hoy|3
+de qué va la clase|3
+cuál es el tema de hoy|5
+las órdenes|3
+el imperativo|3
+los verbos con se|3
+el pasado|3
+el futuro|3
+el presente|3
+las excepciones|3
+cosas curiosas|3
+plurales y diminutivos|3
+lo la le|3
+el subjuntivo|3
+llamo punto
+ceno a las nueve punto
+sois punto
+te gusta punto
+una mesita punto
+nos levantamos punto
+pongo punto
+vas a cenar punto
+llamaremos punto
+hemos cenado punto
+cené punto
+tuvisteis punto
+hicisteis punto
+cenaba punto
+llamábamos punto
+un poquito punto
+tenido punto
+dos gatitos punto
+abierto punto
+cito punto
+serás punto
+haremos punto
+se me ha caído punto
+cenaré punto
+cenemos punto
+que tengas suerte punto
+haya punto
+del pasado punto
+háblame del futuro punto
+hablamos de las órdenes punto
+podemos hablar de las excepciones punto
+quiero hablar de las curiosidades del idioma punto
+ceno a las ocho punto
+siempre me levanto a las nueve punto
+yo ceno a las siete punto
+me levanto a las siete y media punto
+yo me levanto a las nueve y media punto
+esta noche cenaré sopa punto
+he comido queso punto
+quiero cenar queso punto
+comí tortilla punto
+cenábamos tortilla punto
+esta noche cenaré fruta punto
+hoy he comido una manzana punto
+quiero una manzana punto
+he desayunado ensalada punto
+quiero cenar ensalada punto
+comí arroz punto
+cenábamos arroz punto
+mañana cenaré patatas punto
+cené carne punto
+voy a cenar carne punto
+he comido huevos punto
+hoy como huevos punto
+ayer comí una naranja punto
+antes cenaba una naranja punto
+cenaré nada punto
+ayer cené lentejas punto
+esta noche cenaré lentejas punto
+hoy he comido tomates con sal punto
+quiero tomates con sal punto
+he desayunado un bocadillo punto
+quiero cenar un bocadillo punto
+comí dos huevos punto
+cenábamos dos huevos punto
+voy a ir a la playa punto
+mañana iré a la plaza punto
+voy al mercado punto
+mañana iré al molino punto
+voy a la fuente punto
+voy a ir al río punto
+mañana iré a trabajar punto
+no he tenido suerte punto
+yo soy de gdynia punto
+los domingos duermo punto
+voy a hablar con luis punto
+ha llamado nico punto
+no se la doy punto
+no la he visto punto
+la cara punto
+no hice nada punto
+no pude dormir punto
+serán las once punto
+pase señora punto
+ojalá haya fiesta punto
+no creo que haya punto
+los peces punto
+la eñe punto
+otra vez punto
+otro tema punto
+los verbos con se punto

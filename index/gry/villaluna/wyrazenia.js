@@ -161,6 +161,18 @@ por suerte|na szczęście
 por poco|o mało co
 por la calle|ulicą
 por el camino|po drodze
+colorín, colorado|i tak się kończy bajka (po «colorín, colorado» mówi się: «este cuento se ha acabado»)|colorín colorado|colorín=jaskrawy kolor, colorado=czerwony
+que aproveche|smacznego||que=niech, aproveche=wyjdzie na zdrowie
+de mentirijillas|na niby||de=z, mentirijillas=małe kłamstewka
+a ratos|chwilami||a=w, ratos=chwile
+puede ser|być może||puede=może, ser=być
+puede que|możliwe, że||puede=może, que=że
+hacer como que|udawać, że||hacer=robić, como=jak, que=że
+por algo|nie bez powodu||por=z powodu, algo=coś
+buen ojo|dobre oko||buen=dobre, ojo=oko
+cuando quieras|kiedy tylko chcesz||cuando=kiedy, quieras=będziesz chcieć
+buen camino|dobrej drogi||buen=dobra, camino=droga
+Santa Rita, Rita|co dane, to dane (dalej: «lo que se da no se quita»)|santa rita rita|santa=święta
 de repente|nagle||repente=nagłość
 de pronto|nagle||de=z, pronto=szybko
 de vez en cuando|od czasu do czasu

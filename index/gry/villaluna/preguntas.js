@@ -47,7 +47,7 @@ export function stworzPreguntas(G){
     return o.length?o[floor(los('ws',id,dz)*o.length)%o.length]:null}
   function onas(id){const d=D_(),l=(PYTANIA_DO[id]||[]).filter(q=>!(id+':'+q.k in d.r));return l.length?l[0]:null}
   const mozna=id=>PYTANIA_DO[id]&&zna(id)&&corro.poziom(id)>-1&&D_().d[id]!==S().dz&&!(teraz()-(D_().t??-9)<.35&&teraz()>=D_().t);
-  function nowe(id){const w=los('co',id,S().dz)<.45?owsi(id):null;if(w){const d=D_();d['o'+w[0]]=S().dz;if(w[0]==='mira')d.m={id,k:w[2].k,dz:S().dz};return zadaj(id,w[0],w[1](),w[2])}const q=onas(id);if(q)return zadaj(id,'do',q.q,{Q:q});const r=owsi(id);if(r){const d=D_();d['o'+r[0]]=S().dz;if(r[0]==='mira')d.m={id,k:r[2].k,dz:S().dz};return zadaj(id,r[0],r[1](),r[2])}return null}
+  function nowe(id){/* najpierw to, co było na lekcji i czeka na powtórkę (repaso.js) */const R=G.repaso?.().dla(id);if(R){G.repaso().zapytano();return zadaj(id,'do',R.q,{Q:R})}const w=los('co',id,S().dz)<.45?owsi(id):null;if(w){const d=D_();d['o'+w[0]]=S().dz;if(w[0]==='mira')d.m={id,k:w[2].k,dz:S().dz};return zadaj(id,w[0],w[1](),w[2])}const q=onas(id);if(q)return zadaj(id,'do',q.q,{Q:q});const r=owsi(id);if(r){const d=D_();d['o'+r[0]]=S().dz;if(r[0]==='mira')d.m={id,k:r[2].k,dz:S().dz};return zadaj(id,r[0],r[1](),r[2])}return null}
   /* ---------- co pamięta ---------- */
   function pamiec(id){const d=D_(),dz=S().dz;
     /* skutek tego, co się powiedziało o wsi */
@@ -60,7 +60,7 @@ export function stworzPreguntas(G){
   /* ---------- odpowiedź ---------- */
   const rzecz=t=>G.Pytania().tematy(t).find(q=>q.r!=='n'&&/^(el|la|los|las) /.test(q.l)&&!KOLORY[bez(q.l.split(' ')[1])])?.l||null;
   /* pasuje na pewno: słowo, liczba, kolor, „tak” albo „nie”; bez tego dopiero cała rozmowa rozstrzyga, czy to odpowiedź */
-  function dopasuj(Q,t,luz){const g=goly(t);if(PYTA.test(g)||/[¿?]/.test(t)||GRZECZN.test(g))return null;const nw=NIEWIE.test(g);if(PROSBA.test(g))luz=false;
+  function dopasuj(Q,t,luz){const g=goly(t),pyta=PYTA.test(g);/* „como sopa”, „que aproveche”, „cuando pueda” to w powtórkach odpowiedzi, a nie pytania */if(pyta&&!Q.rep||/[¿?]/.test(t)||GRZECZN.test(g))return null;const nw=NIEWIE.test(g);if(pyta&&!(Q.rep&&/^ (?:como|cuando|que) (?!se |te |es |esta|dices|dice )\w+/.test(g)))luz=false;if(PROSBA.test(g))luz=false;
     for(const [w,es,v,dar] of Q.r){let ok=0,f={};if(w instanceof RegExp)ok=w.test(g);else if(w==='si')ok=TAK.test(g)&&!NIE.test(g)&&!nw;else if(w==='no')ok=NIE.test(g)&&!nw;
       else if(w.startsWith('n:')){const n=liczba(t,!!Q.un),[a,b]=w.slice(2).split('-').map(Number);ok=n!==null&&n>=a&&n<=b;f={num:n!==null?slownie(n):''}}
       else if(w==='kolor'){const c=kolor(t);ok=!!c;f={c}}else if(w==='rzecz'){let n=nw?null:rzecz(t);if(n&&OSOBY.test(bez(n)))n=Q.bliscy?n.replace(/^(el|la) /,'tu ').replace(/^(los|las) /,'tus '):null;ok=!!n;f={n}}
@@ -78,7 +78,7 @@ export function stworzPreguntas(G){
     return null}
   /* → {es, lub, dar} albo null, gdy to nie jest odpowiedź na pytanie; luz: bierze też zdanie, które niczego z listy nie przypomina */
   function odpowiedz(id,teksty,luz){if(cz?.id!==id)return null;for(const t of teksty){const o=cz.typ==='do'?dopasuj(cz.Q,t,luz):oWsi(id,t,luz);if(!o)continue;
-      if(cz.typ==='do'){if(o.nw){cz=null}else if(o.v!==null&&o.v!==undefined){zapamietaj(id,cz.Q,o);cz=null}else if(!o.otw)cz=null}else if(o.kon)cz=null;if(o.dar)G.potem(1.6,()=>G.dostan({...o.dar}));zapisz();return{es:o.es,lub:o.lub||0}}return null}
+      if(cz.Q?.rep){G.repaso().wynik(cz.Q.rep,o.nw?0:o.v==='ok'?2:1);po=o.nw?null:{id,yo:cz.Q.yo};if(!o.nw)lubGo(id,.4);cz=null}else if(cz.typ==='do'){if(o.nw){cz=null}else if(o.v!==null&&o.v!==undefined){zapamietaj(id,cz.Q,o);cz=null}else if(!o.otw)cz=null}else if(o.kon)cz=null;if(o.dar)G.potem(1.6,()=>G.dostan({...o.dar}));zapisz();return{es:o.es,lub:o.lub||0}}return null}
 
   /* ---------- kto szuka sąsiada, idzie tam, gdzie mu powiedziano ---------- */
   function punkt(n,o){const m=MIEJSCA[n];if(!m)return null;const d=typeof m[1]==='string'?G.drzwi(m[1]==='o'?o:m[1]):{x:m[1],z:m[2]};return d&&isFinite(d.x)?{x:d.x,z:d.z}:null}
@@ -98,7 +98,7 @@ export function stworzPreguntas(G){
     /* od czego zacząć rozmowę: skutek poprzedniej odpowiedzi, wspomnienie albo pytanie */
     poczatek(id){po=null;if(corro.poziom(id)<-1||!zna(id))return null;const w=wolane?.id===id&&teraz()-wolane.t<.6;if(cz&&(cz.id!==id||!w&&(cz.n=(cz.n||0)+1)>1))cz=null;if(w){wolane=null;if(cz)return cz.q}if(cz)return cz.q;
       const m=los('pam',id,S().dz,floor(S().h/2))<.85||window.PREG?pamiec(id):null;if(m)return m;const d=D_();if(d.m?.id===id&&d.m.dz<S().dz&&d.d[id]!==S().dz){const q=MIRA.find(q=>q.k===d.m.k);cz={id,typ:'mira',k:d.m.k,q:[MIRA_R.znow[0]+' '+q.q[0],MIRA_R.znow[1]+' '+q.q[1]]};d.d[id]=S().dz;zapisz();return cz.q}
-      return mozna(id)&&(window.PREG||los('pocz',id,S().dz,floor(S().h))<.5)?nowe(id):null},
+      return mozna(id)&&(window.PREG||los('pocz',id,S().dz,floor(S().h))<.5||G.repaso?.().dla(id))?nowe(id):null},
     /* pytanie dopowiedziane po odpowiedzi, w środku rozmowy */
     dopisz(id,es,zawsze){if(cz||/[?]/.test(es)||es.length>110||!mozna(id)||!(window.PREG||zawsze||Math.random()<.4))return'';const q=nowe(id);return q?' '+q[0]:''},
     /* woła z daleka; o co pyta, mówi dopiero z bliska */

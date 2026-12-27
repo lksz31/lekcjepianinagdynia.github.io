@@ -1,7 +1,7 @@
 /* Dwie szkolne tablice jako płótna: kreda na łupku. Lewa: czasownik i jego formy, prawa: czas na osi dnia i zdania albo rysunki.
    Wszystko maluje się od nowa z jednego opisu (stan() z escuela-plan.js), więc nie ma czego gubić ani zsynchronizować. Płótno odświeża się
    tylko wtedy, gdy coś na nim powstaje albo się osypuje. */
-import {kawalki,gole,OSOBY,poPolsku} from './escuela-plan.js';
+import {kawalki,gole,OSOBY,poPolsku,szukane} from './escuela-plan.js';
 export const PW=1040,PH=736,SZ=1.50,WY=SZ*PH/PW;
 const REKA='Caveat,"Segoe Print","Bradley Hand",cursive',KOL={b:'#fbf8ee',c:'#ffa585',z:'#b2e29f'},BLADY='rgba(242,238,226,.84)',{min,max,sin,cos,PI,floor}=Math;
 const plotno=(a,b)=>{const c=document.createElement('canvas');c.width=a;c.height=b;return c},los=(a,b=0)=>{const x=sin(a*127.1+b*311.7)*43758.5453;return x-floor(x)};
@@ -19,12 +19,12 @@ const napis=(s,x,y,px,m,o={})=>{const t=Array.isArray(s)?s:kawalki(s),g=t.map(q=
 const SLOWA=/[\p{L}\d]+/gu;
 /* każde zadanie jako lista kresek: napisy i linie, każda ma swój udział w czasie pisania */
 function uklad(it){const u={},A=it.a,B=it.b,cz=B.cz;
-  u.T=[napis([['b',A.v]],PW/2,70,96,PW-160,{es:A.v,pl:poPolsku.tytul(A.v),razem:1})];u.T.push({kreska:[u.T[0].x-14,122,u.T[0].x+u.T[0].w+14,118],k:'c'});
+  u.T=[napis(A.v,PW/2,70,96,PW-160,{es:gole(A.v),pl:poPolsku.tyt(A),razem:1})];u.T.push({kreska:[u.T[0].x-14,122,u.T[0].x+u.T[0].w+14,118],k:'c'});
   const kol=[268,776],wie=[236,412,588];
-  if(A.r){u.p=OSOBY.map((o,i)=>napis([['p',o]],kol[i/3|0],wie[i%3]-60,58,440,{es:o,pl:poPolsku.osoba(i),razem:1}));u.p.push({kreska:[522,168,519,664],k:'p'});A.r.forEach((s,i)=>{u['a'+i]=[napis(s,kol[i/3|0],wie[i%3]+18,116,474,{es:gole(s),pl:poPolsku.forma(cz,A.v,i),razem:1})]})}
-  else if(A.c){u.p=[];/* dwa przysłówki na zmianę: jeden po lewej, drugi po prawej */const na2=A.c.length===6;A.c.forEach(([k,s],i)=>{const x=kol[na2?i%2:i/3|0],y=wie[na2?i>>1:i%3];u['a'+i]=[napis([['p',k]],x,y-60,58,440,{es:k,pl:poPolsku.kiedy(k),razem:1}),napis(s,x,y+18,112,474,{es:gole(s),pl:poPolsku.para(k,s),razem:1})]})}
-  else A.n.forEach(([a,b],i)=>{const y=232+i*176,k=x=>x;u['a'+i]=[napis(a,250,y,100,430),{kreska:[k(490),y+6,k(556),y+6],k:'p',grot:1},napis(b,802,y,100,450)]});
-  if(B.zd){u.c=[napis([['p',cz]],PW/2,62,66,PW-120,{es:cz,pl:poPolsku.czas(cz),razem:1}),...os(B.os)];B.zd.forEach((z,i)=>{u['b'+i]=[napis(z,PW/2,430+i*166,104,PW-70,{zd:1})]})}
+  if(A.r){u.p=(A.os||OSOBY).map((o,i)=>napis([['p',o]],kol[i/3|0],wie[i%3]-60,58,440,{es:o,pl:A.ospl?A.ospl[i]:poPolsku.osoba(i),razem:1}));u.p.push({kreska:[522,168,519,664],k:'p'});A.r.forEach((s,i)=>{u['a'+i]=[napis(s,kol[i/3|0],wie[i%3]+18,116,474,{es:gole(s),pl:poPolsku.naTab(it,i),razem:1})]})}
+  else if(A.c){u.p=[];/* dwa przysłówki na zmianę: jeden po lewej, drugi po prawej */const na2=A.c.length%2===0,wys=A.c.length===4?[290,520]:wie;A.c.forEach(([k,s,pl,kpl],i)=>{const x=kol[na2?i%2:i/3|0],y=wys[na2?i>>1:i%3];u['a'+i]=[napis([['p',k]],x,y-60,58,440,{es:k,pl:kpl||poPolsku.kiedy(k),razem:1}),napis(s,x,y+18,112,474,{es:gole(s),pl:pl||poPolsku.para(k,s),razem:1})]})}
+  else{/* kolumna ma jedną wielkość pisma */const px=[0,1].map(k=>min(100,...A.n.map(q=>zmiesc(gole(q[k]),100,k?450:430))));A.n.forEach(([a,b,pa,pb],i)=>{const y=232+i*176,o=(t,pl)=>pl?{es:gole(t),pl,razem:1,obcy:/\(po /.test(pl)}:{};u['a'+i]=[napis(a,250,y,px[0],430,o(a,pa)),{kreska:[490,y+6,556,y+6],k:'p',grot:1},napis(b,802,y,px[1],450,o(b,pb))]})}
+  if(B.zd){/* zdania o czasie mają nad sobą oś dnia, inne stoją same */const wy=B.os?[430,596]:B.zd.length>2?[236,412,588]:[290,500];u.c=[napis([['p',cz]],PW/2,62,66,PW-120,{es:cz,pl:B.czpl||poPolsku.czas(cz),razem:1}),...(B.os?os(B.os):[])];B.zd.forEach((z,i)=>{u['b'+i]=[napis(z,PW/2,wy[i],104,PW-70,{zd:1})]})}
   else{u.c=[napis([['p',cz]],PW/2,42,50,PW-120,{es:cz,pl:poPolsku.czas(cz),razem:1})];B.rys.forEach(([r,s],i)=>{const x=i%2?784:256;u['r'+i]=[{rys:r,x:x-250,y:88,w:500,h:442},napis(s,x,620,96,490)]})}
   return u}
 /* oś dnia: wczoraj, dziś, jutro i znak czasu, o którym mowa */
@@ -45,20 +45,34 @@ export function stworzTablice(M=1){let kr=null;const OBR={},lup=[lupek(1),lupek(
   kr=W.getContext('2d');
   /* gdzie jest kreda, gdy ktoś pisze zadanie z: to samo co w maluj(), tylko bez malowania */
   function pioro(it,z){const l=uk(it)[z.co+('abr'.includes(z.co)?z.i:'')]||[];if(z.co==='w')return[PW*z.p,320+sin(z.p*22)*190];if(!l.length)return null;const W_=l.reduce((s,q)=>s+waga(q),0);let g=(z.p||0)*W_,e=null;const st=kr;kr=mierz;for(const q of l){const w=waga(q),p=min(1,max(.001,g/w));e=rysuj(q,p,0);if(p<1)break;g-=w;if(g<=0)break}kr=st;return e}
-  /* jedna tablica: st – stan z planu, n – która, dop – dopisek po odpowiedzi osoby; zwraca miejsce kredy w pikselach */
-  function maluj(n,st,o={}){kr.setTransform(1,0,0,1,0,0);kr.globalAlpha=1;kr.globalCompositeOperation='source-over';kr.clearRect(0,0,PW,PH);let pen=null;
-    if(st){const u=uk(st.it),starte=st.el.find(z=>z.co==='w');for(const z of st.el){if(z.n!==n||z.co==='w')continue;const l=u[z.co+('abr'.includes(z.co)?z.i:'')]||[];if(z.co==='r'&&z.i<2&&starte){if(starte.p>=1)continue;kr.save();kr.beginPath();kr.rect(PW*starte.p,0,PW,PH);kr.clip();for(const q of l)rysuj(q,1,.9);kr.restore();pen=[PW*starte.p,320+sin(starte.p*22)*190];continue}
-        const jas=st.teraz===z||o.jasno?.(z)?1:.86;if(z.p>=1){for(const q of l)if(!z.goly||q.rys)rysuj(q,1,jas);continue}
-        const W_=l.reduce((s,q)=>s+waga(q),0);let g=z.p*W_;for(const q of l){const w=waga(q),p=min(1,g/w);if(p<=0)break;const e=rysuj(q,p,1);if(p<1||q===l.at(-1))pen=e;g-=w}}}
-    if(o.dop&&n===1){const q=napis(o.dop,PW-210,PH-52,70,380),p=min(1,o.dopP);const e=rysuj(q,p,1);if(p<1)pen=e}
-    if(o.sciera!=null&&n===1){/* ktoś wyciera gąbką to, co zostało */kr.globalCompositeOperation='destination-out';kr.globalAlpha=.94;for(let i=0;i<7;i++){const f=min(1,max(0,o.sciera*7-i));if(f>0)kr.fillRect(i%2?PW*(1-f):0,i*PH/7-4,PW*f,PH/7+8)}}
-    kr.globalAlpha=1;kr.globalCompositeOperation='destination-out';kr.fillStyle=kr.createPattern(zi,'repeat');kr.fillRect(0,0,PW,PH);kr.globalCompositeOperation='source-over';
-    const c=D[n],q=c.getContext('2d');q.setTransform(1,0,0,1,0,0);q.globalAlpha=1;q.drawImage(lup[n],0,0,c.width,c.height);q.setTransform(c.width/PW,0,0,c.height/PH,0,0);
-    if(!st||!st.u)q.drawImage(W,0,0);else if(st.u<1){/* nikt już nie mówi, więc litery puszczają: pasek po pasku osuwają się w dół */const a=13,b=92;for(let i=0;i*a<PW;i++)for(let j=0;j*b<PH;j++){const d=los(i,j+n*31)*.42+.10*los(floor(i/9),j),t=max(0,st.u*1.42-d);if(t>=1)continue;q.globalAlpha=1-t*t;q.drawImage(W,i*a,j*b,a,b,i*a+sin(i+j)*t*9,j*b+t*t*PH*.62,a,b)}q.globalAlpha=1}
-    return pen}
+  /* zdanie osoby z krzesła na prawej tablicy: duże, na środku, a pod rysunkami w wierszu podpisu */
+  const zdPam=new Map(),zdanie=(zd,rys)=>{const k=zd+(rys?1:0);if(!zdPam.has(k)){if(zdPam.size>12)zdPam.clear();zdPam.set(k,napis([['b',zd]],PW/2,rys?620:PH/2,rys?92:108,PW-90,{zd:1}))}return zdPam.get(k)};
+  /* lewa tablica przy pytaniu: co wraca (1 – wszystko oprócz szukanej formy, 2 – wszystko) */
+  const wraca=(it,ile)=>{const u=uk(it),bez=ile===1?szukane(it):[],n=(it.a.r||it.a.c||it.a.n).length,l=[...u.T,...(u.p||[])];for(let i=0;i<n;i++)if(!bez.includes(i))l.push(...u['a'+i]);else if(it.a.c)l.push(u['a'+i][0]);return l};
+  /* ziarno kredy i położenie warstwy na łupku; u: jak daleko zaszło osypywanie (przy powrocie liter idzie wstecz) */
+  function zloz(q,n,u){kr.globalAlpha=1;kr.globalCompositeOperation='destination-out';kr.fillStyle=kr.createPattern(zi,'repeat');kr.fillRect(0,0,PW,PH);kr.globalCompositeOperation='source-over';
+    if(!u)q.drawImage(W,0,0);else if(u<1){/* nikt już nie mówi, więc litery puszczają: pasek po pasku osuwają się w dół */const a=13,b=92;for(let i=0;i*a<PW;i++)for(let j=0;j*b<PH;j++){const d=los(i,j+n*31)*.42+.10*los(floor(i/9),j),t=max(0,u*1.42-d);if(t>=1)continue;q.globalAlpha=1-t*t;q.drawImage(W,i*a,j*b,a,b,i*a+sin(i+j)*t*9,j*b+t*t*PH*.62,a,b)}q.globalAlpha=1}}
+  const czysc=()=>{kr.setTransform(1,0,0,1,0,0);kr.globalAlpha=1;kr.globalCompositeOperation='source-over';kr.clearRect(0,0,PW,PH)};
+  /* jedna tablica: st – stan z planu, n – która, o.pyt – pytanie do osoby na krześle: {it, lewa: co wraca, w: jak dalece wróciło, zd: jej zdanie, p: ile go napisano, zn: jak dalece znowu spadło} */
+  function maluj(n,st,o={}){const c=D[n],q=c.getContext('2d');q.setTransform(1,0,0,1,0,0);q.globalAlpha=1;q.drawImage(lup[n],0,0,c.width,c.height);q.setTransform(c.width/PW,0,0,c.height/PH,0,0);
+    if(st&&!(st.u>=1)){czysc();const u=uk(st.it),starte=st.el.find(z=>z.co==='w'),stoi=st.stoi&&st.u>0;for(const z of st.el){if(z.n!==n||z.co==='w')continue;const l=u[z.co+('abr'.includes(z.co)?z.i:'')]||[];if(z.co==='r'&&z.i<2&&starte){if(starte.p>=1)continue;kr.save();kr.beginPath();kr.rect(PW*starte.p,0,PW,PH);kr.clip();for(const q of l)rysuj(q,1,.9);kr.restore();continue}
+        const jas=st.teraz===z?1:.86;if(z.p>=1){for(const q of l)if(q.rys?!stoi:!z.goly)rysuj(q,1,jas);continue}
+        const W_=l.reduce((s,q)=>s+waga(q),0);let g=z.p*W_;for(const q of l){const w=waga(q),p=min(1,g/w);if(p<=0)break;rysuj(q,p,1);g-=w}}
+      if(o.sciera!=null&&n===1){/* ktoś wyciera gąbką to, co zostało */kr.globalCompositeOperation='destination-out';kr.globalAlpha=.94;for(let i=0;i<7;i++){const f=min(1,max(0,o.sciera*7-i));if(f>0)kr.fillRect(i%2?PW*(1-f):0,i*PH/7-4,PW*f,PH/7+8)}}
+      zloz(q,n,st.u)}
+    /* rysunki z ostatniego ćwiczenia stoją dalej */
+    if(st?.stoi&&st.u>0&&n===1){czysc();const u=uk(st.it);for(const z of st.el)if(z.co==='r'&&(z.i>1||!st.el.some(z=>z.co==='w')))for(const q of u['r'+z.i])if(q.rys)rysuj(q,1,.86);zloz(q,n,0)}
+    const y=o.pyt;if(!y||y.zn>=1)return;
+    if(!n&&y.lewa&&y.w>0){czysc();for(const q of wraca(y.it,y.lewa))rysuj(q,1,.9);zloz(q,n,max(1-y.w,y.zn))}
+    if(n&&y.zd&&y.p>0){czysc();rysuj(zdanie(y.zd,st?.stoi),y.p,1);zloz(q,n,y.zn)}}
+  /* gdzie jest kreda, gdy na prawej tablicy powstaje czyjeś zdanie */
+  const pioroZd=(y,stoi)=>{const q=zdanie(y.zd,stoi);return[q.x+q.w*y.p,q.y+sin(y.p*q.g.length*5)*q.px*.20+q.px*.06]};
+  /* napisy, które w tej chwili da się przeczytać */
+  function widoczne(n,{st,pyt:y}){const l=[];if(st&&!st.u){const u=uk(st.it),starte=st.el.some(z=>z.co==='w'&&z.p>0);for(const z of st.el){if(z.n!==n||z.p<1||z.co==='w'||z.goly||z.co==='r'&&z.i<2&&starte)continue;l.push(...u[z.co+('abr'.includes(z.co)?z.i:'')]||[])}}
+    if(y&&!y.zn){if(!n&&y.lewa&&y.w>=1)l.push(...wraca(y.it,y.lewa));if(n&&y.zd&&y.p>=1)l.push(zdanie(y.zd,st?.stoi))}return l}
   /* słowo pod wskazanym punktem tablicy: {es, pl?, x, y} */
-  function slowo(n,st,px,py){if(!st||st.u)return null;const u=uk(st.it),starte=st.el.some(z=>z.co==='w'&&z.p>0);let naj=null,d0=30;for(const z of st.el){if(z.n!==n||z.p<1||z.co==='w'||z.goly||z.co==='r'&&z.i<2&&starte)continue;for(const q of u[z.co+('abr'.includes(z.co)?z.i:'')]||[]){if(!q.t||Math.abs(py-q.y)>q.px*.42)continue;
-        const cz=[];if(q.razem)cz.push([q.es,q.x,q.x+q.w,q.pl]);else for(const m of q.g.matchAll(SLOWA)){const a=q.x+szer(q.g.slice(0,m.index),q.px);cz.push([m[0],a,a+szer(m[0],q.px)])}
-        for(const [es,a,b,pl] of cz){const d=max(0,a-px,px-b);if(d<d0){d0=d;naj={es,pl,x:(a+b)/2,y:q.y-q.px*.40}}}}}return naj}
+  function slowo(n,o,px,py){let naj=null,d0=30;for(const q of widoczne(n,o)){if(!q.t||Math.abs(py-q.y)>q.px*.42)continue;
+        const cz=[];if(q.razem)cz.push([q.es,q.x,q.x+q.w,q.pl,q.obcy]);else for(const m of q.g.matchAll(SLOWA)){const a=q.x+szer(q.g.slice(0,m.index),q.px);cz.push([m[0],a,a+szer(m[0],q.px)])}
+        for(const [es,a,b,pl,obcy] of cz){const d=max(0,a-px,px-b);if(d<d0){d0=d;naj={es,pl,obcy,x:(a+b)/2,y:q.y-q.px*.40}}}}return naj}
   const obrazy=it=>it?.b.rys?.forEach(([r])=>obraz(r));
-  return{D,maluj,pioro,slowo,obrazy,gotowe:it=>!it?.b.rys||it.b.rys.every(([r])=>obraz(r).ok),czcionka:()=>document.fonts?.load?.('700 44px Caveat').then(()=>pam.clear(),()=>{})}}
+  return{D,maluj,pioro,pioroZd,slowo,obrazy,gotowe:it=>!it?.b.rys||it.b.rys.every(([r])=>obraz(r).ok),czcionka:()=>document.fonts?.load?.('700 44px Caveat').then(()=>{pam.clear();zdPam.clear()},()=>{})}}
