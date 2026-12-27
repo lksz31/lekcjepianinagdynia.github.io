@@ -38,8 +38,8 @@ function rura(pk,r0,r1,kol,bok=7){const K=new THREE.CatmullRomCurve3(pk),n=max(3
 const luk=(r,a,b,o,n=3)=>{const l=[a];for(let i=1;i<n;i++)l.push(a.clone().lerp(b,i/n).add(V((r()-.5)*o,(r()-.3)*o*.6,(r()-.5)*o)));l.push(b);return l};
 /* kępa liści wokół końca gałęzi; so – środek całej korony: liście od środka i od spodu są ciemniejsze, a światło układa się po całej koronie */
 function kepa(l,r,c,a,b,ile,s,so,barwa=(j,r)=>[j,j,j*(.92+r()*.12)]){for(let i=0;i<ile;i++){const f=r()*6.283,u=r()*2-1,q=sqrt(1-u*u),R=.45+.57*cbrt(r()),n=V(q*cos(f),u,q*sin(f)),p=V(c.x+n.x*a*R,c.y+n.y*b*R,c.z+n.z*a*R),z=p.clone().sub(so).normalize();n.multiplyScalar(.55).addScaledVector(z,.6);n.y+=.22;n.normalize();
-  l.push([p,n,s*(.75+r()*.5),barwa((.60+.40*gl(-.9,.5,u))*(.66+.34*gl(.5,1,R))*(.80+.20*gl(-.5,.5,z.y))*(.86+r()*.3),r)])}}
-const ile=n=>dotyk?Math.round(n*.55):n;
+  l.push([p,n,s*(dotyk?1.18:1)*(.75+r()*.5),barwa((.60+.40*gl(-.9,.5,u))*(.66+.34*gl(.5,1,R))*(.80+.20*gl(-.5,.5,z.y))*(.86+r()*.3),r)])}}
+/* na dotyku kęp jest mniej, za to są większe, więc korona zostaje pełna */const ile=n=>dotyk?Math.round(n*.68):n;
 const DRZEWO={
   /* dąb ostrolistny: krótki szary pień, szeroka, ciemna, gęsta korona */
   encina:{sila:'sosna',buduj(r,L){const k0=V(.10,1.45,-.06),so=V(0,2.7,0),K=0x85796c;rura([V(0,-.15,0),V(-.05,.6,.04),k0],.30,.23,K,9);for(let i=0;i<5;i++){const a=i*1.257+r()*.5,q=1.15+r()*.55,b=V(sin(a)*q,2.75+r()*.75,cos(a)*q);rura(luk(r,k0,b,.35),.15,.055,K);kepa(L,r,b,1.05,.74,ile(23),1.02,so);for(const e of[-1,1]){const c=V(sin(a+e*.52)*(q+.55),b.y-.15+r()*.45,cos(a+e*.52)*(q+.55));if(e<0||i%2)rura(luk(r,b.clone().lerp(k0,.35),c,.2,2),.06,.022,K,5);kepa(L,r,c,.72,.52,ile(7),.94,so)}}
