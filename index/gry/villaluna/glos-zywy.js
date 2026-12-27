@@ -8,8 +8,9 @@ const G=(...w)=>w;
 export const GLOSY={maria:{w:G([0,1]),tempo:.924},mar:{w:G([1,1]),p:.944,tempo:.876},nikt:{w:G([2,1]),tempo:.905},ines:{w:G([3,1]),tempo:.99},ja:{w:G([2,1]),tempo:.905},
   paco:{w:G([5,1]),tempo:.933},luis:{w:G([6,1]),tempo:.876},ladron:{w:G([7,1]),tempo:.914},duende:{w:G([8,1]),tempo:.971},pedro:{w:G([9,1]),tempo:.886},
   rosa:{w:G([0,.6],[5,.4]),p:1.059,tempo:.876},kram:{w:G([1,.6],[7,.4]),tempo:1.01},
-  /* Luz ma nagrania z innego modelu; proporcje dobrane tak, żeby brzmiała możliwie tak samo */
-  luz:{w:G([2,-.2],[4,1.05],[6,-.2],[7,.45],[9,-.1]),p:1.08,tempo:.93},
+  /* Luz ma nagrania z innego modelu; proporcje dobrane tak, żeby brzmiała możliwie tak samo. inny:1 – mimo to na żywo nie mówi, bo w jednej
+     rozmowie słychać by było dwa głosy (lektor.js); czego nie nagrano, zostaje napisem */
+  luz:{inny:1,w:G([2,-.2],[4,1.05],[6,-.2],[7,.45],[9,-.1]),p:1.08,tempo:.93},
   benito:{w:G([6,1.35],[5,-.35]),p:.944,tempo:.914},carmen:{w:G([4,.6],[5,.4]),tempo:.981},
   nico:{w:G([3,.6],[5,.4]),p:1.20},trini:{w:G([1,.35],[3,.65]),p:1.17,tempo:.95}};
 export function stworzGlosZywy({P,dotyk,zapisz}){

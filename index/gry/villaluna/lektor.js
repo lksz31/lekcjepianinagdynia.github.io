@@ -2,6 +2,7 @@
    narrator. Napis na dole podświetla słowo w chwili, gdy ono pada. Czego nie nagrano, to mówi ten sam głos liczony na
    żywo (glos-zywy.js), a bez niego zostaje sam napis: głosu urządzenia (syntezatora z przeglądarki) nie ma nigdzie. Nagrania: glosy/<postać>/<klucz>.mp3, spis w glosy/spis.json. */
 import {wymowa} from './imiona.js';
+import {GLOSY} from './glos-zywy.js';
 /* z kwestii zostaje to, co słychać: bez cudzysłowów, kropek środkowych i podwójnych odstępów */
 export const czysto=t=>t.replace(/[«»„”"·]/g,' ').replace(/\s+([.,!?…:;])/g,'$1').replace(/\s+/g,' ').trim();
 /* klucz nagrania nie zależy od wielkości liter ani od końcowej kropki */
@@ -9,21 +10,24 @@ export const klucz=t=>{const z=czysto(t).toLowerCase().replace(/[.,:;]+$/,'');le
 export const zdaniaZ=t=>[...t.matchAll(/[^.!?…]+[.!?…»”"]*\s*/g)].map(m=>[m[0],m.index]);
 let SPIS=null;const NAGR=new URL('./glosy/',import.meta.url).href;
 fetch(NAGR+'spis.json').then(r=>r.ok?r.json():null).then(j=>{SPIS=j}).catch(()=>{});
-const OSOBA=kto=>SPIS?.[kto]?kto:'nikt';
+/* Jedna postać to jeden głos (życzenie OP): kto ma własny głos, ten nigdy nie dostaje nagrania narratora, choćby sam nie miał żadnego
+   (Nico i Trini). Narrator czyta tylko to, czego nikt nie mówi, i słówka osoby grającej ('ja' to ten sam głos) */
+const OSOBA=kto=>SPIS?.[kto]||GLOSY[kto]&&kto!=='ja'?kto:'nikt';
 /* spis: klucz → suma pliku albo [sumy kolejnych wariantów, …początki dalszych zdań w setnych sekundy dla każdego wariantu];
    częste okrzyki mają kilka nagrań i dwa razy pod rząd nie leci to samo */
 const bylo=new Map(),wariant=(k,q,v)=>{if(typeof v==='number')return[`${k}/${q}.mp3?v=${v}`];const n=v.length;let i=0;if(n>1){const o=bylo.get(k+q);do i=Math.random()*n|0;while(i===o);bylo.set(k+q,i)}const w=v[i],[c,...g]=Array.isArray(w)?w:[w];return[`${k}/${q}${i?'_'+(i+1):''}.mp3?v=${c}`,g.map(x=>x/100)]};
-/* kwestia → kolejne nagrania [adres, początek, koniec]; najpierw całość, potem zdania, na końcu najdłuższe znane kawałki */
+/* kwestia → kolejne nagrania [adres, początek, koniec]; najpierw całość, potem zdania, na końcu najdłuższe znane kawałki (wtedy wynik ma
+   pole kawalki: gdy jest głos na żywo, lepiej powiedzieć nim całość niż sklejać słowa) */
 function nagrania(t,kto){
-  if(!SPIS)return null;const o=OSOBA(kto),ma=(z,k=o)=>{const q=klucz(z);const v=SPIS[k]?.[q];return v!==undefined?wariant(k,q,v):null};
+  if(!SPIS)return null;const o=OSOBA(kto),ma=z=>{const q=klucz(z),v=SPIS[o]?.[q];return v!==undefined?wariant(o,q,v):null};
   const c=ma(t);if(c)return[[c[0],0,t.length,c[1]]];const w=[];
   for(const [z,od] of zdaniaZ(t)){if(!/[\p{L}\d]/u.test(z))continue;const u=ma(z);if(u){w.push([u[0],od,od+z.length,u[1]]);continue}
-    const sl=[...z.matchAll(/[^\s]+/g)].map(m=>[m.index,m.index+m[0].length]);let i=0;
-    while(i<sl.length){let j=sl.length,a=null;for(;j>i;j--){const cz=z.slice(sl[i][0],sl[j-1][1]);a=ma(cz)||(o!=='nikt'&&/^[«¡¿]*«[^»]+»[.!?…,]*$/.test(cz)?ma(cz,'nikt'):null);if(a)break}if(!a&&/^[¡¿]*«/.test(z.slice(sl[i][0]))){/* cudzego zdania w cudzysłowie nikt nie nagrał: zostaje sam napis */j=i+1;while(j<sl.length&&!/»/.test(z.slice(sl[j-1][0],sl[j-1][1])))j++;w.push([null,od+sl[i][0],od+sl[j-1][1]]);i=j;continue}if(!a)return null;w.push([a[0],od+sl[i][0],od+sl[j-1][1],a[1]]);i=j}}
+    w.kawalki=1;const sl=[...z.matchAll(/[^\s]+/g)].map(m=>[m.index,m.index+m[0].length]);let i=0;
+    while(i<sl.length){let j=sl.length,a=null;for(;j>i;j--){const cz=z.slice(sl[i][0],sl[j-1][1]);a=ma(cz);if(a)break}if(!a&&/^[¡¿]*«/.test(z.slice(sl[i][0]))){/* cudzego zdania w cudzysłowie nikt nie nagrał: zostaje sam napis */j=i+1;while(j<sl.length&&!/»/.test(z.slice(sl[j-1][0],sl[j-1][1])))j++;w.push([null,od+sl[i][0],od+sl[j-1][1]]);i=j;continue}if(!a)return null;w.push([a[0],od+sl[i][0],od+sl[j-1][1],a[1]]);i=j}}
   return w.length?w:null}
 export function stworzLektora(P,Zywy=null,osoby=()=>[]){
   /* czego nie nagrano, mówi głos na żywo; po jednym zdaniu, żeby zacząć od razu */
-  const zywe=(t,kto,od=0)=>zdaniaZ(t).filter(q=>/[\p{L}\d]/u.test(q[0])).map(([z,o])=>[()=>Zywy.zdanie(czysto(z),kto),od+o,od+o+z.length]),jestZywy=()=>!!Zywy?.gotowy();
+  const zywe=(t,kto,od=0)=>zdaniaZ(t).filter(q=>/[\p{L}\d]/u.test(q[0])).map(([z,o])=>[()=>Zywy.zdanie(czysto(z),kto),od+o,od+o+z.length]),/* nagrania Luz są z innego modelu niż głos na żywo, więc ona mówi tylko z nagrań (inny w glos-zywy.js) */jestZywy=kto=>!!Zywy?.gotowy()&&!GLOSY[kto]?.inny;
   let nr=0,trwa=false,po=[],zeg=0,krok=0,pom=null,/* kiedy ucichło ostatnie słowo (performance.now); koniec nagrania przychodzi do gry trochę później */cisza=0;const braki=new Map(),gra=new Audio();gra.preload='auto';gra.preservesPitch=true;
   /* Imię osoby grającej w zdaniu (imiona.js): «Hola, Zosia.», «¡Eh, Zosia! ¿Qué haces en mi casa?». Zdanie z imieniem zawsze powstaje
      w całości, jednym głosem i z jedną melodią: jest nagrane albo mówi je głos na żywo; pozostałe zdania to zwykłe nagrania.
@@ -35,16 +39,16 @@ export function stworzLektora(P,Zywy=null,osoby=()=>[]){
   /* zdanie z imieniem: samo albo (wołanie, smutek, radość) razem z następnym, krótkim */
   function zdanieIm(t,im){const zd=zdaniaZ(t),j=zd.findIndex(q=>im[1]>=q[1]&&im[1]<q[1]+q[0].length),a=zd[j][1],b=a+zd[j][0].length,styl=nastroj(t,im),n=zd[j+1],l=[[a,b]];if(styl!=='zwykle'&&n&&b-a+n[0].length<=64)l.unshift([a,b+n[0].length]);return{styl,l}}
   const opis=(im,styl)=>({im:wymowa(im[0])==='pl'?im[0]:'',styl});
-  const czesci=(t,kto)=>{let N=nagrania(t,kto);if(N?.every(q=>q[0]))return N;const im=imieW(t);if(im){const c=zImieniem(t,kto,im);if(c)return c}
-    if(jestZywy()){/* zdanie z cudzysłowem w środku mówi się jednym tchem, więc całe na żywo */const c=N&&N.length>1?N.flatMap(q=>q[0]?[q]:zywe(t.slice(q[1],q[2]),kto,q[1])):zywe(t,kto);if(c.length)N=c}return N};
+  const czesci=(t,kto)=>{let N=nagrania(t,kto);if(N?.every(q=>q[0])&&!(N.kawalki&&jestZywy(kto)))return N;const im=imieW(t);if(im){const c=zImieniem(t,kto,im);if(c)return c}
+    if(jestZywy(kto)){/* całość jednym głosem i jednym tchem, także zdanie z cudzysłowem w środku */const c=zywe(t,kto);if(c.length)N=c}return N};
   function zImieniem(t,kto,im){const {styl,l:l0}=zdanieIm(t,im),o=opis(im,styl),tn=([a,b])=>t.slice(a,b).trim(),kaw=(a,b)=>{const z=t.slice(a,b);if(!/[\p{L}\d]/u.test(z))return[];const r=czesci(z,kto);return r?r.map(([u,p,q,g])=>[u,p+a,q+a,g]):null},l=l0.filter(q=>kaw(q[1],t.length));if(!l.length)return null;let w=null,c=null;
     for(const q of l){const n=nagrIm(tn(q),kto);if(n){w=q;c=[n[0],q[0],q[1],n[1]];break}}
-    if(!c&&jestZywy()){w=l.find(q=>Zywy.jest(tn(q),kto,o))||(Zywy.ile(tn(l[0]))<1.4?l[0]:l.at(-1));const z=tn(w),zy=()=>Zywy.zdanie(z,kto,o).then(u=>{if(u)return u;/* nie wyszło: to samo zdanie bez imienia */const r=nagrania(bezIm(z,im[0]),kto);return r?.length===1&&r[0][0]?NAGR+r[0][0]:null});zy.imie=1;c=[zy,w[0],w[1]]}
+    if(!c&&jestZywy(kto)){w=l.find(q=>Zywy.jest(tn(q),kto,o))||(Zywy.ile(tn(l[0]))<1.4?l[0]:l.at(-1));const z=tn(w),zy=()=>Zywy.zdanie(z,kto,o).then(u=>{if(u)return u;/* nie wyszło: to samo zdanie bez imienia */const r=nagrania(bezIm(z,im[0]),kto);return r?.length===1&&r[0][0]?NAGR+r[0][0]:null});zy.imie=1;c=[zy,w[0],w[1]]}
     /* nie ma jak powiedzieć imienia: zostaje na napisie, a słychać resztę */
     if(!c)w=l.at(-1);const A=kaw(0,w[0]),B=kaw(w[1],t.length);if(!A||!B||!(A.length+B.length)&&!c)return null;return[...A,...(c?[c]:[]),...B]}
   /* czy ta postać powie to zdanie z imieniem od razu i w całości. szykuj: jeśli jeszcze nie, niech się policzy na później; czekam: może się policzyć dopiero przy mówieniu */
   function umie(t,kto,{szykuj,czekam}={}){if(!moze())return true;const im=imieW(t);if(!im)return!!czesci(t,kto);const {styl,l}=zdanieIm(t,im),o=opis(im,styl),tn=([a,b])=>t.slice(a,b).trim(),r=w=>{const z=t.slice(w[1]);return!/[\p{L}\d]/u.test(z)||!!czesci(z,kto)};
-    for(const w of l)if(r(w)&&(nagrIm(tn(w),kto)||Zywy?.jest(tn(w),kto,o)))return true;if(!jestZywy())return false;const w=l.find(r);if(!w)return false;if(szykuj)Zywy.zdanie(tn(w),kto,o);return!!czekam||Zywy.ile(tn(w))<1.4}
+    for(const w of l)if(r(w)&&(nagrIm(tn(w),kto)||jestZywy(kto)&&Zywy.jest(tn(w),kto,o)))return true;if(!jestZywy(kto))return false;const w=l.find(r);if(!w)return false;if(szykuj)Zywy.zdanie(tn(w),kto,o);return!!czekam||Zywy.ile(tn(w))<1.4}
   /* głosu z przeglądarki nie ma nigdzie (życzenie OP): mówi postać albo narrator, a czego nie da się powiedzieć ładnie, zostaje napisem */
   const moze=()=>!P.bezLektora&&!!SPIS;
   const koniec=()=>{trwa=false;cisza=Math.min(cisza||Infinity,performance.now());clearTimeout(zeg);clearInterval(krok);const l=po;po=[];for(const f of l)f()};
