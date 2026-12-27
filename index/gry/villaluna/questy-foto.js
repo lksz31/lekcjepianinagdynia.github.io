@@ -53,7 +53,7 @@ export const FOTO=()=>({id:'foto',kto:'luis',po:['receta'],t:['La foto de la esc
  {c:['Paco e Inés ya han dicho que sí. Convence también a Nico, a María y a El Zorro.','Paco i Inés już się zgodzili. Przekonaj jeszcze Nica, Maríę i Zorra.'],rz0:()=>[CYRKIEL()],wiele:{
   nico:{p:['¿Quieres salir en la foto de la escuela?','Chcesz być na szkolnym zdjęciu?'],r:[
    ['nico','En la otra yo tenía siete años. Me dijeron: «No te muevas». Y no me moví. ¿Esta vez puedo moverme?','Na tamtym mam siedem lat. Powiedzieli mi: „Nie ruszaj się”. I się nie ruszałem. A teraz mogę?',[
-    ['Quieto, por favor. Solo un momento.','Proszę, stój spokojnie. Tylko przez chwilę.','a'],['Si te mueves, sales borroso.','Jak się ruszysz, wyjdziesz rozmazany.','b'],['Trae un elefante.','Przyprowadź słonia.','?']]],
+    ['Quieto, por favor. Solo un momento.','Proszę, stój spokojnie. Tylko przez chwilę.','a',{sn:'nie'}],['Si te mueves, sales borroso.','Jak się ruszysz, wyjdziesz rozmazany.','b'],['Trae un elefante.','Przyprowadź słonia.','?']]],
    ['@a','nico','Vale. Pero un momento pequeño.','Dobra. Ale taką małą chwilę.','>'],
    ['@b','nico','Como la de azul. Ella sí se movió. Corría y se reía. … ¿Qué? Yo me acuerdo.','Jak ta w niebieskim. Ona się ruszyła. Biegła i się śmiała. … No co? Ja pamiętam.',[
     ['¿Y quién era?','A kto to był?','c'],['¿Se lo has dicho a Luis?','Luis o tym wie?','d']]],
