@@ -948,7 +948,7 @@ N947|mar|Entonces lo entiendo todo.|pesca-dane.js
 N948|ines|Señor maestro, su sueldo.|pesca-dane.js
 N949|luis|¿A tiempo? ¿Estoy soñando?|pesca-dane.js
 N950|ines|Lo ha traído Marina. El mar es puntual.|pesca-dane.js
-N951|luis|Cuarenta monedas. Y una es para tizas.|pesca-dane.js
+N951|luis|Cincuenta monedas. Y una es para tizas.|pesca-dane.js
 N952|kram|El reloj no se ha parado ni un día.|pesca-dane.js
 N953|ladron|Subo cada mañana. Los brazos me lo recuerdan.|pesca-dane.js
 N954|kram|El mercado te paga seis monedas.|pesca-dane.js
@@ -964,7 +964,6 @@ N963|pedro|Hago muebles. Algunos se van en el barco.|pesca-dane.js
 N964|ines|Soy cartera. Mi sueldo llega por mar, en un sobre.|pesca-dane.js
 N965|mar|Pesco, llevo cosas en el barco y enciendo el faro. Son tres sueldos pequeños.|pesca-dane.js
 N966|maria|De mis vacas. Vendo leche y queso, y ellas no me piden sueldo.|pesca-dane.js
-N967|rosa|Tengo mi huerto y mi miel. Y necesito poco, cariño.|pesca-dane.js
 N968|luis|Soy maestro. El sueldo es pequeño, pero llega.|pesca-dane.js
 N969|luz|Hago velas. Mientras haya noche, hay trabajo.|pesca-dane.js
 N970|duende|Busco setas y toco el tambor. ¡Y como poco! Mentira.|pesca-dane.js
@@ -1004,3 +1003,50 @@ N1003|luis|Es un velero. Va hacia el sur con el viento de lado.|barcos-lejos-dan
 N1004|luis|Una goleta. Se llama así porque tiene dos mástiles o más.|barcos-lejos-dane.js
 N1005|luis|Son pesqueros. Pescan de noche, con luz, y duermen de día.|barcos-lejos-dane.js
 N1006|paco|Cree que es un pan. Una mañana casi le puse precio.|gatos.js
+N1007|luis|¿Está lista mi camisa, Rosa?|costura-dane.js
+N1008|rosa|Lista. Y con los dos codos.|costura-dane.js
+N1009|luis|Parece nueva.|costura-dane.js
+N1010|rosa|Parece. Cuatro monedas.|costura-dane.js
+N1011|luis|Aquí tiene.|costura-dane.js
+N1012|rosa|Y piensa sin apoyarte.|costura-dane.js
+N1013|maria|¿Has terminado mi falda, Rosa?|costura-dane.js
+N1014|rosa|Sí. El bajo estaba comido. ¿Las gallinas?|costura-dane.js
+N1015|maria|Las gallinas. Creen que todo es pan.|costura-dane.js
+N1016|rosa|Ahora lleva doble costura. Cuatro monedas.|costura-dane.js
+N1017|maria|Toma. Y seis huevos, de su parte.|costura-dane.js
+N1018|rosa|Dales las gracias. Y la falda, lejos del corral.|costura-dane.js
+N1019|pedro|¿Y mi chaleco?|costura-dane.js
+N1020|rosa|Aquí. Tenía siete clavos en el bolsillo.|costura-dane.js
+N1021|pedro|¿Siete? Busco ocho.|costura-dane.js
+N1022|rosa|El octavo lo encontró la aguja.|costura-dane.js
+N1023|pedro|Toma, cuatro monedas. Y perdona a la aguja.|costura-dane.js
+N1024|rosa|Está perdonada.|costura-dane.js
+N1025|kram|Rosa, ¿cómo va mi bolsillo?|costura-dane.js
+N1026|rosa|Cosido dos veces. Ya no se escapan las monedas.|costura-dane.js
+N1027|kram|Pues tres monedas se escapan ahora.|costura-dane.js
+N1028|rosa|Esas saben el camino.|costura-dane.js
+N1029|ladron|¿Has arreglado mi chaqueta?|costura-dane.js
+N1030|rosa|Sí. ¿Cómo era ese gato?|costura-dane.js
+N1031|ladron|Grande. Y con forma de valla.|costura-dane.js
+N1032|rosa|Tres monedas, por la chaqueta. La historia es gratis.|costura-dane.js
+N1033|ladron|Toma. Son mías, de verdad.|costura-dane.js
+N1034|rosa|Te creo. Casi.|costura-dane.js
+N1035|ines|¡Buenos días, Rosa! ¿Y mi blusa?|costura-dane.js
+N1036|rosa|Con todos los botones. Los he contado.|costura-dane.js
+N1037|ines|Corro por el pueblo y ellos corren más.|costura-dane.js
+N1038|rosa|Estos ya no corren. Cuatro monedas.|costura-dane.js
+N1039|ines|Toma. Y una carta, de regalo.|costura-dane.js
+N1040|rosa|El mejor pago.|costura-dane.js
+N1041|rosa|Es de Luis. Se le rompen los codos de tanto pensar.|costura-dane.js
+N1042|rosa|Es de María. Las gallinas le picotean el bajo.|costura-dane.js
+N1043|rosa|Es de Pedro. Lleva clavos en los bolsillos, y mira.|costura-dane.js
+N1044|rosa|Es de Lola. El bolsillo pesa más que ella.|costura-dane.js
+N1045|rosa|Es de Zorro. Dice que se la rompió un gato. Un gato muy grande.|costura-dane.js
+N1046|rosa|Es de Inés. Corre tanto que pierde los botones.|costura-dane.js
+N1047|rosa|Mi madre. La máquina era suya. Pesa más que una vaca y come menos.|costura-dane.js
+N1048|rosa|Claro. Tres o cuatro monedas. Con eso compro harina, y todavía me queda para ti.|costura-dane.js
+N1049|rosa|El pie mueve el pedal, el pedal mueve la rueda y la rueda mueve la aguja. Yo solo miro.|costura-dane.js
+N1050|rosa|Sí, cariño. Enhebra la aguja, que sin gafas no veo el ojo.|costura-dane.js
+N1051|rosa|Ya está todo. Mañana, si quieres.|costura-dane.js
+N1052|rosa|¡A la primera! Toma, una moneda. El trabajo se paga.|costura-dane.js
+N1053|rosa|Coso. Un codo, un bolsillo, un botón… Y necesito poco, cariño.|pesca-dane.js

@@ -16,7 +16,7 @@ export const lista=(id,cel)=>moje(id).sort((a,b)=>abs(a.x-DOMY[id].dx)-abs(b.x-D
 export function ustaw(id,cel){for(const o of moje(id))for(const j of [0,1]){o.kat[j]=cel;poloz(o,j)}}
 const kraw=({o,j},y=0)=>{const a=alfa(o,j),e=j?-1:1;return V(e*(ZX+(SZ-.03)*cos(a)),y,ZZ+(SZ-.03)*sin(a)).applyMatrix4(o.m)};
 /* gdzie stoi się przy skrzydle: o wyciągnięcie ręki przed jego krawędzią */
-export function miejsce(z,h){const a=alfa(z.o,z.j),e=z.j?-1:1,p=V(e*(ZX+(SZ-.03)*cos(a)),0,ZZ+(SZ-.03)*sin(a)+.30+.13*h).applyMatrix4(z.o.m),k=V(0,0,-1).transformDirection(z.o.m);return{x:p.x,z:p.z,k:atan2(k.x,k.z)}}
+export function miejsce(z,h){const a=alfa(z.o,z.j),e=z.j?-1:1,/* przed oknem coś stoi (ciasno): prowadzi skrzydło z boku, tuż przy ścianie */b=z.o.ciasno===z.j,p=(b?V(e*(ZX+(SZ-.03)*cos(a)+.17*(cos(a)+1)+.20*sin(a)),0,ZZ+.22+.13*h):V(e*(ZX+(SZ-.03)*cos(a)),0,ZZ+(SZ-.03)*sin(a)+.30+.13*h)).applyMatrix4(z.o.m),k=V(0,0,-1).transformDirection(z.o.m);return{x:p.x,z:p.z,k:atan2(k.x,k.z)}}
 export function rusz(z,u){const p=z.od??=z.o.kat[z.j];z.o.kat[z.j]=u>=1?z.cel:p+(z.cel-p)*u*u*(3-2*u);poloz(z.o,z.j)}
 /* dłonie na krawędzi skrzydła; wołane po ustawieniu postaci */
 export function dlonie(q,z,sila){const C=q.b.chw,p=kraw(z,-H/2+.13),a=p.x-q.x,b=p.z-q.z,c=cos(q.k),s=sin(q.k),h=q.s;for(const i of [0,1]){C[i].p.set((a*c-b*s)/h+(i?-.035:.035),(p.y+(i?-.03:.09)-q.y)/h,(a*s+b*c)/h);C[i].w=sila}}

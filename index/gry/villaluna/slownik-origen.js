@@ -2139,6 +2139,15 @@ el hocico|pyszczek, ryjek|od hozar „ryć ziemię”
 la melodía|melodia|gr. melōdia
 la dorada|dorada (ryba)|od dorar „złocić”
 la hojarasca|suche, opadłe liście|od hoja „liść”
+la máquina de coser|maszyna do szycia|máquina: łac. machina; coser: łac. consuere „zszywać”
+el parche|łata|z dawnego fr. parche „skóra”, łac. parthica pellis „skóra od Partów”
+la costura|szew; szycie|od coser „szyć”, łac. consuere „zszywać”
+el dobladillo|rąbek, podwinięcie|od doblar „zginać”, łac. duplare „podwajać”
+la falda|spódnica|z germańskiego falda „fałda”; ta sama rodzina co polska „fałda”
+la blusa|bluzka|fr. blouse
+la chaqueta|kurtka|fr. jaquette
+el alfiletero|poduszka na igły|od alfiler „szpilka”, arab. ḫilāl „kolec do spinania”
+el bajo|dół spódnicy albo nogawki|od bajo „niski”, łac. bassus
 `;
 /* czasowniki; czwarte pole: zmiana w rdzeniu (ie, ue, i), y – z „y” w środku, albo własne formy */
 export const CZASOWN=`alumbrar|oświetlać, przyświecać|łac. illuminare „oświetlać”, od lumen „światło”; dawniej alumnar
@@ -2630,4 +2639,5 @@ asomar|wystawać; asomarse: wyjrzeć, zajrzeć|od somo „szczyt”, łac. summu
 alcanzar|dogonić, dosięgnąć|z łac. calx: pięta; deptać komuś po piętach
 contagiar|zarażać|łac. contagium „dotknięcie”
 convertir|zamieniać; convertirse: zamieniać się|łac. convertere „obracać”|iei
+enhebrar|nawlekać igłę|od hebra „nitka”, łac. fibra „włókno”
 `;

@@ -12152,6 +12152,11 @@ quién te paga por el faro|3
 qué esperas|3
 qué vendes hoy|3
 cómo haces las velas|3
+te ayudo con la costura|3
+de quién es esta ropa|3
+quién te enseñó a coser|3
+te pagan por coser|3
+cómo funciona la máquina|3
 quién te compra velas|3
 te falta algo|3
 yo tengo toma para ti|3
