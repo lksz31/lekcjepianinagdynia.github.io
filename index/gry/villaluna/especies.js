@@ -12,7 +12,7 @@ const {sin,cos,PI,hypot,min,max,abs,sqrt,floor,cbrt}=Math;
 /* ---------- rysunek liści: gałązka na przezroczystym tle, 256 × 256 ---------- */
 const MAL={
   encina(g,r,lisc){for(let i=0;i<58;i++)lisc(18,(x,y,k)=>{const d=26+r()*15,s=9+r()*4,sp=r()<.20;zab(g,x,y,k,d,s,sp?['#8b9478','#a8b092']:[['#2f4122','#546b37'],['#3a4d2a','#647a42'],['#283819','#485c2f']][r()*3|0])})},
-  alamo(g,r,lisc){for(let i=0;i<46;i++)lisc(20,(x,y,k)=>{const d=27+r()*14,bi=r()<.36;klon(g,x,y,k,d,bi?['#c3ccb8','#eef2e8']:[['#456a30','#7a9c50'],['#527a3a','#8cae60'],['#3b5c29','#688a45']][r()*3|0])})},
+  alamo(g,r,lisc){for(let i=0;i<46;i++)lisc(20,(x,y,k)=>{const d=27+r()*14,bi=r()<.28;klon(g,x,y,k,d,bi?['#c3ccb8','#eef2e8']:[['#456a30','#7a9c50'],['#527a3a','#8cae60'],['#3b5c29','#688a45']][r()*3|0])})},
   pino(g,r){for(let i=0;i<150;i++){const k=-PI/2+(r()-.5)*2.5,x=128+(r()-.5)*70,y=188-r()*46,d=66+r()*56,l=['#46682c','#5c8238','#74994a','#38561f','#86aa58'][r()*5|0];g.strokeStyle=l;g.lineWidth=2.2+r()*1.8;g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+cos(k)*d*.5,y+sin(k)*d*.55,x+cos(k)*d,y+sin(k)*d+6);g.stroke()}},
   algarrobo(g,r,lisc){for(let i=0;i<15;i++)lisc(8,(x,y,k)=>{const L=66+r()*24,m=r()<.16,K=m?['#6d8a3c','#a0b860']:[['#233b1d','#456a33'],['#2c4824','#557b3d'],['#1d3218','#3b5c2c']][r()*3|0];g.strokeStyle='#6e4a34';g.lineWidth=2;g.beginPath();g.moveTo(x,y);g.lineTo(x+cos(k)*L,y+sin(k)*L);g.stroke();for(let j=0;j<4;j++)for(const e of[-1,1]){const u=.24+j*.25;owal(g,x+cos(k)*L*u,y+sin(k)*L*u,k+e*1.15,23+r()*6,9.5+r()*2,K)}})},
   madrono(g,r,lisc){for(let i=0;i<50;i++)lisc(17,(x,y,k)=>{const d=36+r()*18,m=r()<.13;g.strokeStyle='#a4513a';g.lineWidth=2.6;g.beginPath();g.moveTo(x,y);g.lineTo(x+cos(k)*8,y+sin(k)*8);g.stroke();owal(g,x+cos(k)*6,y+sin(k)*6,k,d,7.5+r()*3,m?['#8a9c40','#b8c468']:[['#355a28','#6a9244'],['#406a30','#7ba452'],['#2b4a20','#567a38']][r()*3|0])});
@@ -32,7 +32,8 @@ function rysunek(n){const N=256,c=document.createElement('canvas');c.width=c.hei
 
 /* ---------- drewno i korona ---------- */
 /* gałąź: gładka, zwężająca się rura przez podane punkty */
-function rura(pk,r0,r1,kol,bok=7){const K=new THREE.CatmullRomCurve3(pk),n=max(3,pk.length*2-1),g=new THREE.TubeGeometry(K,n,1,bok),p=g.attributes.position,u=g.attributes.uv,q=V(),L=K.getLength();for(let i=0;i<=n;i++){K.getPointAt(i/n,q);const R=r0+(r1-r0)*(i/n);for(let j=0;j<=bok;j++){const a=i*(bok+1)+j;p.setXYZ(a,q.x+(p.getX(a)-q.x)*R,q.y+(p.getY(a)-q.y)*R,q.z+(p.getZ(a)-q.z)*R);u.setXY(a,j/bok,i/n*L*.45)}}daj('kora',g,0,0,0,0,0,0,kol)}
+let drewno='kora';/* topola ma korę gładką i białą, a wspólny rysunek kory jest brunatny */
+function rura(pk,r0,r1,kol,bok=7){const K=new THREE.CatmullRomCurve3(pk),n=max(3,pk.length*2-1),g=new THREE.TubeGeometry(K,n,1,bok),p=g.attributes.position,u=g.attributes.uv,q=V(),L=K.getLength();for(let i=0;i<=n;i++){K.getPointAt(i/n,q);const R=r0+(r1-r0)*(i/n);for(let j=0;j<=bok;j++){const a=i*(bok+1)+j;p.setXYZ(a,q.x+(p.getX(a)-q.x)*R,q.y+(p.getY(a)-q.y)*R,q.z+(p.getZ(a)-q.z)*R);u.setXY(a,j/bok,i/n*L*.45)}}daj(drewno,g,0,0,0,0,0,0,kol)}
 /* miękko wygięta droga z a do b; o ile metrów odchyla się od prostej */
 const luk=(r,a,b,o,n=3)=>{const l=[a];for(let i=1;i<n;i++)l.push(a.clone().lerp(b,i/n).add(V((r()-.5)*o,(r()-.3)*o*.6,(r()-.5)*o)));l.push(b);return l};
 /* kępa liści wokół końca gałęzi; so – środek całej korony: liście od środka i od spodu są ciemniejsze, a światło układa się po całej koronie */
@@ -44,8 +45,8 @@ const DRZEWO={
   encina:{sila:'sosna',buduj(r,L){const k0=V(.10,1.45,-.06),so=V(0,2.7,0),K=0x85796c;rura([V(0,-.15,0),V(-.05,.6,.04),k0],.30,.23,K,9);for(let i=0;i<5;i++){const a=i*1.257+r()*.5,q=1.15+r()*.55,b=V(sin(a)*q,2.75+r()*.75,cos(a)*q);rura(luk(r,k0,b,.35),.15,.055,K);kepa(L,r,b,1.05,.74,ile(23),1.02,so);for(const e of[-1,1]){const c=V(sin(a+e*.52)*(q+.55),b.y-.15+r()*.45,cos(a+e*.52)*(q+.55));if(e<0||i%2)rura(luk(r,b.clone().lerp(k0,.35),c,.2,2),.06,.022,K,5);kepa(L,r,c,.72,.52,ile(7),.94,so)}}
     rura(luk(r,k0,V(.1,3.7,.05),.3),.14,.05,K);kepa(L,r,V(.1,3.75,.05),1.2,.62,ile(26),1.02,so)}},
   /* topola biała: wysoki jasny pień z ciemnymi rysami, gałęzie w górę, liście od spodu białe */
-  alamo:{sila:'dab',buduj(r,L){const K=0xf2efe6,pk=[V(0,-.15,0),V(.10,1.6,.05),V(-.06,3.6,.12),V(.08,5.8,-.02),V(0,8.2,.05)],C=new THREE.CatmullRomCurve3(pk),so=V(0,5.4,0),bar=(j,r)=>r()<.30?[j*1.22,j*1.24,j*1.20]:[j,j,j*.96];rura(pk,.21,.035,K,9);
-    for(let i=0;i<13;i++){const y=.5+r()*3.6,a=r()*6.283,R=.215-.021*y,c=C.getPoint(kl((y+.15)/8.35));w(macierz(c.x+sin(a)*(R-.012),y,c.z+cos(a)*(R-.012),a),()=>daj('kora',new THREE.SphereGeometry(1,7,5).scale(.05+r()*.05,.022+r()*.02,.024),0,0,0,0,0,0,0x3a342e))}
+  alamo:{sila:'dab',buduj(r,L){const K=0xc9c5b8,pk=[V(0,-.15,0),V(.10,1.6,.05),V(-.06,3.6,.12),V(.08,5.8,-.02),V(0,8.2,.05)],C=new THREE.CatmullRomCurve3(pk),so=V(0,5.4,0),bar=(j,r)=>r()<.22?[j*1.14,j*1.16,j*1.12]:[j,j,j*.96];rura(pk,.21,.035,K,9);
+    for(let i=0;i<13;i++){const y=.5+r()*3.6,a=r()*6.283,R=.215-.021*y,c=C.getPoint(kl((y+.15)/8.35));w(macierz(c.x+sin(a)*(R-.012),y,c.z+cos(a)*(R-.012),a),()=>daj(drewno,new THREE.SphereGeometry(1,7,5).scale(.05+r()*.05,.022+r()*.02,.024),0,0,0,0,0,0,0x3a342e))}
     for(let i=0;i<13;i++){const u=i/12,y=1.9+u*5.3,a=i*2.4+r()*.5,q=(.55+1.0*sin(PI*(.18+u*.74)))*(.8+r()*.4),c=C.getPoint((y+.15)/8.35),b=V(c.x+sin(a)*q,y+.75+r()*.5,c.z+cos(a)*q);rura(luk(r,c,b,.18,2),.062-.03*u,.016,K,5);kepa(L,r,b,.60,.64,ile(10),.84,so,bar);kepa(L,r,c.clone().lerp(b,.5).add(V(0,.1,0)),.50,.50,ile(4),.78,so,bar)}
     kepa(L,r,V(0,8.3,.05),.42,.75,ile(10),.66,so,bar)}},
   /* pinia: długi rudy pień i płaski parasol na górze */
@@ -66,7 +67,7 @@ const DRZEWO={
 const plat=new THREE.PlaneGeometry(1,1);plat.translate(0,.18,0);
 /* materiał liści: ten sam co u dawnych drzew (wiatr, światło pod słońce), tylko z innym rysunkiem */
 function material(wz,t){let m0=null,g0=null;wz.traverse(c=>{if(c.isInstancedMesh){m0=c.material;g0=c.customDepthMaterial}});const m=m0.clone(),d=g0.clone();m.map=t;m.roughness=.86;m.onBeforeCompile=m0.onBeforeCompile;m.customProgramCacheKey=m0.customProgramCacheKey;d.map=t;return[m,d]}
-function wzorD(n,nr,stare){const r=rng(3301+nr*97),D=DRZEWO[n],L=[],g=grupa(()=>D.buduj(r,L)),[mt,md]=material(stare[D.sila==='dab'?1:0],rysunek(n));
+function wzorD(n,nr,stare){const r=rng(3301+nr*97),D=DRZEWO[n],L=[],g=grupa(()=>{drewno=n==='alamo'?'kolor':'kora';D.buduj(r,L);drewno='kora'}),[mt,md]=material(stare[D.sila==='dab'?1:0],rysunek(n));
   /* drwa.js obcina gałęzie, skracając listę liści, więc kolejność ma być przemieszana */for(let i=L.length-1;i>0;i--){const j=floor(r()*(i+1));[L[i],L[j]]=[L[j],L[i]]}
   const m=new THREE.InstancedMesh(plat.clone(),mt,L.length),aN=new Float32Array(L.length*3),o=new THREE.Object3D(),k=new THREE.Color(),pl=n==='pino'?.8:2.4;
   L.forEach(([p,q,s,b],i)=>{o.position.copy(p);o.rotation.set((r()-.5)*(pl<1?1.1:1.5),r()*6.283,(r()-.5)*pl);o.scale.setScalar(s);o.updateMatrix();m.setMatrixAt(i,o.matrix);aN.set([q.x,q.y,q.z],i*3);m.setColorAt(i,k.setRGB(...b))});
@@ -131,10 +132,10 @@ export function stworzEspecies({ja,S,P,W,gosc,poznaj,zna,doSiebie,tnij,mow}){
     ustaw(){if(gosc()||S().esp)return;S().esp=1;for(const d of W.DRZEWA)if(nowy(d)&&czyjaZiemia(S(),d))S().ciete[d.id]=S().dz},
     tyk(dt){if((t+=dt)<.5||!W.DRZEWA.length)return;t=0;if(!l){l=spis()}blisko=[];const N={};if(!ja.jask)for(const o of l){const d=hypot(o.d.x-ja.x,o.d.z-ja.z);if(d>26||!jest(o.d))continue;blisko.push(o);if(d<22)(N[o.d.rodz]??=[]).push(o)}
       for(const k in GAT){const n=N[k];if(!n){if(im[k])for(const I of im[k]){I.count=0;I.visible=false}continue}for(const I of siatka(k)){let x=0,y=0,z=0,R=0;n.forEach((o,j)=>{q.setFromUnitVectors(OY,p.set(o.nx,1,o.nz).normalize());I.setMatrixAt(j,m.compose(p.set(o.x,o.y,o.z),q,s));x+=o.x/n.length;y+=o.y/n.length;z+=o.z/n.length});for(const o of n)R=max(R,hypot(o.x-x,o.y-y,o.z-z));I.boundingSphere.center.set(x,y,z);I.boundingSphere.radius=R+1.4;I.count=n.length;I.visible=true;I.instanceMatrix.needsUpdate=true}}},
-    oferty(daje,patrzy,of){if(ja.jask)return;for(const o of blisko){const {d,G}=o,od=hypot(d.x-ja.x,d.z-ja.z);if(od>4.4)continue;
+    oferty(daje,patrzy,of){if(ja.jask)return;for(const o of blisko){const {d,G}=o,od=hypot(d.x-ja.x,d.z-ja.z);
         /* nazwa zamiast ogólnego „el árbol”; z siekierą można je tak samo ściąć */
-        daje(patrzy(d.x,W.ziemia(d.x,d.z)+1.35,d.z,3.4,.5,[1,3.2,1])*.915,()=>{const k=of(G.es,G.pl,hacha()?'Corta':'Mira',()=>{const n=poznaj(G.es,G.pl,null,!hacha()?0:1);if(hacha())tnij(d);else if(n||1)doSiebie(G.zd)},()=>hacha()&&jest(d));if(!hacha()&&zna(G.es))k.cicho=1;return k});
-        if(G.na){const a=d.k+.6,[es,pl,h,R,zd]=G.na;daje(patrzy(d.x+sin(a)*1.5*d.s,W.ziemia(d.x,d.z)+h*d.s,d.z+cos(a)*1.5*d.s,2.4,.3,[.1,.1,R])*.92,()=>{const k=of(es,pl,'Mira',()=>{poznaj(es,pl);doSiebie(zd)});if(zna(es))k.cicho=1;return k})}
+        /* z daleka działa tylko dotknięcie palcem albo myszą */daje(patrzy(d.x,(od<4?ja.y:W.ziemia(d.x,d.z))+1.1,d.z,3.3,.5,[1,3.2,1])*.93,()=>{const k=of(G.es,G.pl,hacha()?'Corta':'Mira',()=>{poznaj(G.es,G.pl);if(hacha())tnij(d);else doSiebie(G.zd)},()=>hacha()&&jest(d));if(!hacha()&&zna(G.es))k.cicho=1;return k});
+        if(od>5)continue;if(G.na){const a=d.k+.6,[es,pl,h,R,zd]=G.na;daje(patrzy(d.x+sin(a)*1.5*d.s,W.ziemia(d.x,d.z)+h*d.s,d.z+cos(a)*1.5*d.s,2.4,.3,[.1,.1,R])*.92,()=>{const k=of(es,pl,'Mira',()=>{poznaj(es,pl);doSiebie(zd)});if(zna(es))k.cicho=1;return k})}
         {const [es,pl,zd]=G.pod;daje(patrzy(o.x,o.y+.04,o.z,2.5,.34,[.06,.10,.34])*.94,()=>{const k=of(es,pl,'Mira',()=>{poznaj(es,pl);doSiebie(zd)});if(zna(es))k.cicho=1;return k})}}},
     cele(){if(ja.jask)return[];return blisko.filter(o=>hypot(o.x-ja.x,o.z-ja.z)<12).map(o=>({es:o.G.pod[0],pl:o.G.pod[1],p:V(o.x,o.y+.04,o.z),r:.26,zyje:1,dal:9}))},
     opcje(id){const a=PYTANIA[id];return a&&zna(a[0])?[{es:a[1],pl:a[2],f:()=>mow(id,a[3],a[4])}]:[]}}}
