@@ -71,6 +71,10 @@ export const poPolsku={tytul:v=>BEZOK[v]||CZASY[v]||'',tyt:A=>A.tpl||BEZOK[A.v]|
   /* „ayer · cené”: czas wynika z przysłówka, a czasownik z początku słowa */
   para(k,f){const s=gole(f),v=/cen/.test(s)?'cenar':/llam/.test(s)?'llamar':'tener',cz={ayer:'pretérito indefinido',antes:'pretérito imperfecto',hoy:'presente','hoy, ya':'pretérito perfecto','mañana':'futuro'}[k];return poPolsku.forma(cz,v,0)}};
 
+/* lewa tablica wiersz po wierszu, z tłumaczeniami: [podpis, forma, forma po polsku, podpis po polsku]; bierze to też notatnik (cuaderno-strony.js) */
+export const wiersze=it=>{const A=it.a;return A.r?A.r.map((f,i)=>[(A.os||OSOBY)[i],f,poPolsku.naTab(it,i),A.ospl?A.ospl[i]:OSOBY_PL[i]]):A.c?A.c.map(([k,f,pl,kpl])=>[k,f,pl||poPolsku.para(k,f),kpl||poPolsku.kiedy(k)]):A.n.map(([a,b,pa,pb])=>[gole(a),b,pb||'',pa||''])};
+/* wszystkie ćwiczenia po kolei, każde ma własny tytuł (t) */
+export const CWICZENIA=ORDEN.flatMap(b=>BLOKI[b]);
 /* to samo jeszcze raz i prościej, z przykładami, które stoją na tablicy */
 export function prosciej(it){if(it.s)return it.s;const A=it.a,g=x=>gole(x);
   if(A.r){const [a,b,c]=A.r.map(g),cale=A.r.every(x=>/^_[^_]+_$/.test(x)),dwa=a.includes(' ');return cale?[`Yo ${a}, tú ${b}, él ${c}. Aquí no hay regla: se aprende de oído.`,`«Yo ${a}», «tú ${b}», «él ${c}». Tu nie ma reguły, uczy się tego ze słuchu.`]:dwa?[`Yo ${a}, tú ${b}, él ${c}. Solo cambia la primera palabra.`,`«Yo ${a}», «tú ${b}», «él ${c}». Zmienia się tylko pierwsze słowo.`]:[`Yo ${a}, tú ${b}, él ${c}. El final dice quién es.`,`«Yo ${a}», «tú ${b}», «él ${c}». Końcówka mówi, o kogo chodzi.`]}

@@ -19,12 +19,12 @@ const napis=(s,x,y,px,m,o={})=>{const t=Array.isArray(s)?s:kawalki(s),g=t.map(q=
 const SLOWA=/[\p{L}\d]+/gu;
 /* każde zadanie jako lista kresek: napisy i linie, każda ma swój udział w czasie pisania */
 function uklad(it){const u={},A=it.a,B=it.b,cz=B.cz;
-  u.T=[napis([['b',A.v]],PW/2,70,96,PW-160,{es:A.v,pl:poPolsku.tytul(A.v),razem:1})];u.T.push({kreska:[u.T[0].x-14,122,u.T[0].x+u.T[0].w+14,118],k:'c'});
+  u.T=[napis(A.v,PW/2,70,96,PW-160,{es:gole(A.v),pl:poPolsku.tyt(A),razem:1})];u.T.push({kreska:[u.T[0].x-14,122,u.T[0].x+u.T[0].w+14,118],k:'c'});
   const kol=[268,776],wie=[236,412,588];
-  if(A.r){u.p=OSOBY.map((o,i)=>napis([['p',o]],kol[i/3|0],wie[i%3]-60,58,440,{es:o,pl:poPolsku.osoba(i),razem:1}));u.p.push({kreska:[522,168,519,664],k:'p'});A.r.forEach((s,i)=>{u['a'+i]=[napis(s,kol[i/3|0],wie[i%3]+18,116,474,{es:gole(s),pl:poPolsku.forma(cz,A.v,i),razem:1})]})}
-  else if(A.c){u.p=[];/* dwa przysłówki na zmianę: jeden po lewej, drugi po prawej */const na2=A.c.length===6;A.c.forEach(([k,s],i)=>{const x=kol[na2?i%2:i/3|0],y=wie[na2?i>>1:i%3];u['a'+i]=[napis([['p',k]],x,y-60,58,440,{es:k,pl:poPolsku.kiedy(k),razem:1}),napis(s,x,y+18,112,474,{es:gole(s),pl:poPolsku.para(k,s),razem:1})]})}
-  else A.n.forEach(([a,b],i)=>{const y=232+i*176,k=x=>x;u['a'+i]=[napis(a,250,y,100,430),{kreska:[k(490),y+6,k(556),y+6],k:'p',grot:1},napis(b,802,y,100,450)]});
-  if(B.zd){u.c=[napis([['p',cz]],PW/2,62,66,PW-120,{es:cz,pl:poPolsku.czas(cz),razem:1}),...os(B.os)];B.zd.forEach((z,i)=>{u['b'+i]=[napis(z,PW/2,430+i*166,104,PW-70,{zd:1})]})}
+  if(A.r){u.p=(A.os||OSOBY).map((o,i)=>napis([['p',o]],kol[i/3|0],wie[i%3]-60,58,440,{es:o,pl:A.ospl?A.ospl[i]:poPolsku.osoba(i),razem:1}));u.p.push({kreska:[522,168,519,664],k:'p'});A.r.forEach((s,i)=>{u['a'+i]=[napis(s,kol[i/3|0],wie[i%3]+18,116,474,{es:gole(s),pl:poPolsku.naTab(it,i),razem:1})]})}
+  else if(A.c){u.p=[];/* dwa przysłówki na zmianę: jeden po lewej, drugi po prawej */const na2=A.c.length%2===0,wys=A.c.length===4?[290,520]:wie;A.c.forEach(([k,s,pl,kpl],i)=>{const x=kol[na2?i%2:i/3|0],y=wys[na2?i>>1:i%3];u['a'+i]=[napis([['p',k]],x,y-60,58,440,{es:k,pl:kpl||poPolsku.kiedy(k),razem:1}),napis(s,x,y+18,112,474,{es:gole(s),pl:pl||poPolsku.para(k,s),razem:1})]})}
+  else{/* kolumna ma jedną wielkość pisma */const px=[0,1].map(k=>min(100,...A.n.map(q=>zmiesc(gole(q[k]),100,k?450:430))));A.n.forEach(([a,b,pa,pb],i)=>{const y=232+i*176,o=(t,pl)=>pl?{es:gole(t),pl,razem:1,obcy:/\(po /.test(pl)}:{};u['a'+i]=[napis(a,250,y,px[0],430,o(a,pa)),{kreska:[490,y+6,556,y+6],k:'p',grot:1},napis(b,802,y,px[1],450,o(b,pb))]})}
+  if(B.zd){/* zdania o czasie mają nad sobą oś dnia, inne stoją same */const wy=B.os?[430,596]:B.zd.length>2?[236,412,588]:[290,500];u.c=[napis([['p',cz]],PW/2,62,66,PW-120,{es:cz,pl:B.czpl||poPolsku.czas(cz),razem:1}),...(B.os?os(B.os):[])];B.zd.forEach((z,i)=>{u['b'+i]=[napis(z,PW/2,wy[i],104,PW-70,{zd:1})]})}
   else{u.c=[napis([['p',cz]],PW/2,42,50,PW-120,{es:cz,pl:poPolsku.czas(cz),razem:1})];B.rys.forEach(([r,s],i)=>{const x=i%2?784:256;u['r'+i]=[{rys:r,x:x-250,y:88,w:500,h:442},napis(s,x,620,96,490)]})}
   return u}
 /* oś dnia: wczoraj, dziś, jutro i znak czasu, o którym mowa */
@@ -58,7 +58,7 @@ export function stworzTablice(M=1){let kr=null;const OBR={},lup=[lupek(1),lupek(
     return pen}
   /* słowo pod wskazanym punktem tablicy: {es, pl?, x, y} */
   function slowo(n,st,px,py){if(!st||st.u)return null;const u=uk(st.it),starte=st.el.some(z=>z.co==='w'&&z.p>0);let naj=null,d0=30;for(const z of st.el){if(z.n!==n||z.p<1||z.co==='w'||z.goly||z.co==='r'&&z.i<2&&starte)continue;for(const q of u[z.co+('abr'.includes(z.co)?z.i:'')]||[]){if(!q.t||Math.abs(py-q.y)>q.px*.42)continue;
-        const cz=[];if(q.razem)cz.push([q.es,q.x,q.x+q.w,q.pl]);else for(const m of q.g.matchAll(SLOWA)){const a=q.x+szer(q.g.slice(0,m.index),q.px);cz.push([m[0],a,a+szer(m[0],q.px)])}
-        for(const [es,a,b,pl] of cz){const d=max(0,a-px,px-b);if(d<d0){d0=d;naj={es,pl,x:(a+b)/2,y:q.y-q.px*.40}}}}}return naj}
+        const cz=[];if(q.razem)cz.push([q.es,q.x,q.x+q.w,q.pl,q.obcy]);else for(const m of q.g.matchAll(SLOWA)){const a=q.x+szer(q.g.slice(0,m.index),q.px);cz.push([m[0],a,a+szer(m[0],q.px)])}
+        for(const [es,a,b,pl,obcy] of cz){const d=max(0,a-px,px-b);if(d<d0){d0=d;naj={es,pl,obcy,x:(a+b)/2,y:q.y-q.px*.40}}}}}return naj}
   const obrazy=it=>it?.b.rys?.forEach(([r])=>obraz(r));
   return{D,maluj,pioro,slowo,obrazy,gotowe:it=>!it?.b.rys||it.b.rys.every(([r])=>obraz(r).ok),czcionka:()=>document.fonts?.load?.('700 44px Caveat').then(()=>pam.clear(),()=>{})}}

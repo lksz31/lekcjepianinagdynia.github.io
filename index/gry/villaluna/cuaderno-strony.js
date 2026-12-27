@@ -2,9 +2,8 @@
    sama dzieli je na strony. Element z polem „cala” to strona z własnym rysunkiem: po(g, lewa, brudna, karta). */
 import {LUDZIE} from './dane.js';
 import {ZAJECIE} from './cuaderno-gente.js';import {MIEJSCA,KIERUNKI,znak,roza,podzialka} from './cuaderno-mapas.js';
-import {DNI} from './escuela-dane.js';import {kawalki,gole,poPolsku,prosciej,OSOBY} from './escuela-plan.js';import {KOL} from './cuaderno.js';
+import {CWICZENIA,wiersze,kawalki,gole,prosciej} from './escuela-plan.js';import {KOL} from './cuaderno.js';
 const REKA='Caveat,"Segoe Print","Bradley Hand",cursive',{min,max,round,ceil}=Math;
-const CWICZENIA=DNI.flat();
 export function stworzStrony(G){
   const {P,el,esB,esT,gzik,foty,zapisz,DZ,questy,gente,mapy,pion}=G,PW=pion?760:900,mg=pion?52:74,odst=h=>{const o=el('div','odstep');o.dataset.h=h;return o},nowa=e=>{e.dataset.nowa=1;return e};
   /* lista po jednym wierszu, żeby mogła przejść na następną stronę */
@@ -40,7 +39,7 @@ export function stworzStrony(G){
   function swiatNa(g,q,m,i){g.drawImage(m.c,i*PW,0,PW,m.c.height,0,0,PW,m.c.height);for(const s of m.slowa){const x=s.x-i*PW;if(x+s.w<0||x>PW)continue;cel(q,s.t,s.pl,x,s.y,s.w,s.h)}}
   /* ---------- lekcje, na których się było ---------- */
   function lecciones(){const by=P.lek||{},l=CWICZENIA.filter(c=>by[c.t]).sort((a,b)=>by[a.t]-by[b.t]);if(!l.length)return[el('h2','','Lecciones'),el('p','','La escuela está en el parque, detrás de la torre. Cuando suena la campana, siéntate en una silla libre y escucha.'),el('p','','Aquí se queda lo que se escribe en la pizarra.')];
-    return l.map(it=>{const d=el('div'),A=it.a,h=el('h2','',it.t);h.dataset.r=54;d.append(h);const rz=A.r?A.r.map((f,i)=>[OSOBY[i],f,poPolsku.forma(it.b.cz,A.v,i),poPolsku.osoba(i)]):(A.c||A.n).map(([a,b])=>A.c?[a,b,poPolsku.para(a,b),poPolsku.kiedy(a)]:[gole(a),b,'',''])
+    return l.map(it=>{const d=el('div'),A=it.a,h=el('h2','',it.t);h.dataset.r=54;d.append(h);const rz=wiersze(it)
       ,R=pion?78:88,y0=pion?150:176;d.append(odst(rz.length*R+34));if(it.b.cz)d.append(el('h3','',it.b.cz));for(const z of it.b.zd||[])d.append(el('p','reka',gole(z)));d.append(el('p','',prosciej(it)[0]));
       d.cala={po:(g,lewa,br,q)=>{const px=pion?48:56,X=PW*(A.n?.50:.46);g.textBaseline='alphabetic';g.textAlign='left';rz.forEach(([a,f,pl,plO],i)=>{const y=y0+i*R+R*.62;g.font=`700 ${px*.86}px ${REKA}`;g.fillStyle='#33313a';g.fillText(a,mg,y,X-mg-16);cel(q,a,plO||undefined,mg,y-px*.8,min(X-mg-16,g.measureText(a).width),px);g.font=`700 ${px}px ${REKA}`;let x=X;for(const [k,t] of kawalki(f)){g.fillStyle=k==='b'?'#1c4f9c':k==='c'?'#c0452c':'#4f7f3c';g.fillText(t,x,y);x+=g.measureText(t).width}cel(q,gole(f),pl||undefined,X,y-px*.8,x-X,px);g.fillStyle='#b99a6366';g.fillRect(mg,y+R*.26,PW-2*mg,2)})}};return d})}
   /* siedzi się w klasie w czasie lekcji: ćwiczenie z tablicy zostaje w notatniku */
