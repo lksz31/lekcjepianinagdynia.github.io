@@ -28,7 +28,8 @@ export class Pismo{
   /* woda rozchodzi się po kartce od kilku miejsc: tam litery rozpływają się najpierw */
   zmoknij(){const W=this.z.width,H=this.z.height,r=rng(this.napis.length*31+7),n=this.lit.length>30?4:2,pl=[];for(let i=0;i<n;i++)pl.push([r()*W,r()*H]);let mx=1;const b={};
     for(const q of this.lit){q.d=min(...pl.map(([x,y])=>Math.hypot(q.x-x,q.y-y)));mx=max(mx,q.d);b[q.z]=(b[q.z]||0)+1;q.b=b[q.z]%2===0&&DWIE.includes(q.z)}
-    for(const q of this.lit){q.od=.34*q.d/mx+r()*.07;q.dl=min(1-q.od,.52+r()*.16);q.kap=r()<.45}}
+    for(const q of this.lit){q.od=.34*q.d/mx+r()*.07;q.dl=min(1-q.od,.52+r()*.16);q.kap=r()<.45}
+    /* te słowa zostają najdłużej */const o=this.s?.ostatnie?.replace(/\s/g,''),i=o?this.lit.map(q=>q.z).join('').indexOf(o):-1;if(i>=0)this.lit.forEach((q,j)=>{const t=j>=i&&j<i+o.length;q.od=t?.60+.05*(j-i)/o.length+r()*.03:q.od*.55;q.dl=t?.30:min(.44,q.dl)})}
   rozplyw(p){const g=this.z.getContext('2d'),W=this.z.width,H=this.z.height,px=this.px,w=px*SZ,h=px*WY;g.globalCompositeOperation='source-over';g.clearRect(0,0,W,H);g.globalCompositeOperation='lighter';g.fillStyle='#fff';g.font=this.kroj(px);g.textAlign='center';g.textBaseline='alphabetic';
     for(const q of this.lit){const f=kl((p-q.od)/q.dl),k=3+f*(KL-4);if(f>=1)continue;const im=this.s?.reka&&obraz(q.z,q.b),ostra=im?1-gl(3,5.6,k):(1-f)**1.5;
       if(ostra>.004){g.globalAlpha=ostra;g.fillText(q.z,q.x,q.y)}

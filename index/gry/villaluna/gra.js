@@ -100,11 +100,11 @@ function tlo(){const t=performance.now()/1000,cisza=ja.jask||document.hidden||hi
 setInterval(tlo,700);
 /* tworzenie postaci i ostatnie ujęcie czołówki: spokojna muzyka, fale i mewy */
 const naPrzystani=()=>{try{return kreator.jest()||film.przystan()}catch{return false}};stworzPrzystan({tu:()=>naPrzystani()&&!document.hidden,woda:()=>!gram});
-/* gitara towarzyszy całej czołówce i milknie tylko wtedy, gdy z listu znikają słowa */
-const wFilmie=()=>{try{return film.jest()&&film.ujecie()!==2}catch{return false}};
+/* film ma własną gitarę, zgraną z obrazem (dzwieki.js); muzyka w tle wraca na pomoście */
+const wFilmie=()=>{try{return film.jest()}catch{return false}};
 /* ekran startowy: wieczorny plac i gitara */
 const wMenu=()=>{try{return !gram&&!$('list').hidden&&!naPrzystani()&&!wFilmie()}catch{return false}};stworzDzwiekMenu({tu:()=>wMenu()&&!document.hidden});
-const Muzyka=window.stworzMuzyke({trwale:(k,v)=>trwale(k,v),gram:()=>gram||naPrzystani()||wFilmie()||wMenu(),styl:()=>naPrzystani()||wFilmie()||wMenu()?'przystan':ja.jask?'kopalnia':S.h>20.5||S.h<5.5?'noc':'swiat',napiecie:()=>0});
+const Muzyka=window.stworzMuzyke({trwale:(k,v)=>trwale(k,v),gram:()=>gram||naPrzystani()||wMenu(),styl:()=>naPrzystani()||wMenu()?'przystan':ja.jask?'kopalnia':S.h>20.5||S.h<5.5?'noc':'swiat',napiecie:()=>0});
 for(const z of ['pointerdown','keydown'])addEventListener(z,()=>window.Glosnia.obudz(),{passive:true});
 
 /* ---------- karteczki, metki, wizja ---------- */
@@ -1051,7 +1051,7 @@ const twL=[];function twarze(f){ // najbliższe twarze na ekranie, żeby pędzel
   twL.sort((a,b)=>a[0]-b[0]);malarz.U.uTw.value.forEach((v,i)=>{const t=twL[i];t?v.set(t[1],t[2],t[3],1-gl(14,22,t[0])):v.set(0,0,0,0)})}
 /* pociągnięcia pędzla trzymają się tego, co widzi kamera, także w filmie, w którym mysz jej nie prowadzi */
 let kotwK=0;
-function rysuj(dt){const f=innerHeight*rozd/2/Math.tan(kam.fov*Math.PI/360);if(ja.jask)malarz.kotwica(ja.x*f/14,-ja.z*f/15.5);else{const d=kam.getWorldDirection(_v),k=Math.atan2(d.x,d.z);kotwK+=Math.atan2(Math.sin(k-kotwK),Math.cos(k-kotwK));malarz.kotwica(-kotwK*f,Math.asin(kl(d.y,-1,1))*f)}malarz.U.uNoc.value=poraTeraz.noc;malarz.U.uNieb.value=ja.jask?0:1;const list=film.list();malarz.U.uSk.value=malarz.pedzel*(list?.55:1);malarz.U.uPole.value=mix(malarz.U.uPole.value,list?.5:ja.ap?.78:ja.jask?.88:1,.2);twarze(f);malarz.maluj(sklad,dt,scenaKart)}
+function rysuj(dt){const f=innerHeight*rozd/2/Math.tan(kam.fov*Math.PI/360);if(ja.jask)malarz.kotwica(ja.x*f/14,-ja.z*f/15.5);else{const d=kam.getWorldDirection(_v),k=Math.atan2(d.x,d.z);kotwK+=Math.atan2(Math.sin(k-kotwK),Math.cos(k-kotwK));malarz.kotwica(-kotwK*f,Math.asin(kl(d.y,-1,1))*f)}malarz.U.uNoc.value=poraTeraz.noc;malarz.U.uNieb.value=ja.jask?0:1;const za=film.zaslona();malarz.U.uZa.value.set(za?za[0]:0,za?za[1]:0,0,0);if(za)malarz.U.uZb.value.set(za[2],za[3],za[4],0);const list=film.list();malarz.U.uSk.value=malarz.pedzel*(list?.55:1);malarz.U.uPole.value=mix(malarz.U.uPole.value,list?.5:ja.ap?.78:ja.jask?.88:1,.2);twarze(f);malarz.maluj(sklad,dt,scenaKart)}
 function odswiezMetke(){const my=!palec&&!otwarte()&&!ja.ap?wskaz():null,nad=my?celuj(my.x,my.y):null,kn=my&&!wSrodku()?nadKarta(my.x,my.y):null;karty.slip.podLapa=!!(kn&&!nad)||zlap.rec;oferta=nad||szukaj();if(!otwarte())lapa(nad||kn?'palec':'');const m=$('metka');m.hidden=!oferta||!!oferta.cicho||/* nad otwartą sakiewką widać monety, a nie podpisy tego, co w oddali */enmano.co()==='$'&&!oferta.gada&&!oferta.rz;if(oferta){const w0=oferta.tytul||LUDZIE_NAZWY.has(oferta.es)||zna(oferta.es),k=(w0?oferta.es:'¿…?')+oferta.czyn;if(m.dataset.k!==k){m.dataset.k=k;m.replaceChildren(esB(w0?oferta.es:'¿…?'),el('small','',oferta.czyn))}}}
 const LUDZIE_NAZWY=new Set([...Object.values(LUDZIE).map(l=>l.i),'la tía Rosa','construir','letrero','la salida','el letrero','el cofre','la caña de pescar']);
 let ost=0,start=0;
@@ -1064,7 +1064,7 @@ function klatka(t){
 }
 /* wejście: gra rusza jeszcze za malowanym obrazem, a pędzel odsłania ją dopiero, gdy kilka klatek z rzędu nie potrzebuje już niczego nowego */
 let rownych=0,bylo=[0,0];const naStart=()=>P.intro>=2&&P.poz&&P.poz.every(isFinite)?P.poz:P.intro>0?wCioci(0,0):[73,-70];
-async function odslon(napis){if(!START.kryje())return START.rozplyn();START.czekaj(napis);podObrazem=-1e6;rownych=0;const t0=performance.now();while(Zaw.krok(45))await START.klatka();Zaw.gotowe();await Rozgrzewka.programy(sklad,5000,scenaKart);while(rownych<2&&performance.now()-t0<9000)await START.klatka();/* i jeszcze raz: pierwsze klatki dołożyły ludzi, zwierzęta i rzeczy */await Rozgrzewka.programy(sklad,2500,scenaKart);podObrazem=0;return START.rozplyn()}
+async function odslon(napis){if(!START.kryje())return START.rozplyn();START.czekaj(napis);podObrazem=-1e6;rownych=0;const t0=performance.now();while(Zaw.krok(45))await START.klatka();Zaw.gotowe();await Rozgrzewka.programy(sklad,5000,scenaKart);while((rownych<2||film.grzeje())&&performance.now()-t0<(film.grzeje()?14000:9000))await START.klatka();/* i jeszcze raz: pierwsze klatki dołożyły ludzi, zwierzęta i rzeczy */await Rozgrzewka.programy(sklad,2500,scenaKart);podObrazem=0;return START.rozplyn()}
 /* kliknięcie w menu: najpierw pokazuje się karteczka, dopiero potem rusza liczenie; dźwięk trzeba obudzić od razu */
 const poKarteczce=f=>{if(!START.kryje())return f();Lektor.obudz();chowajList();START.czekaj(ODSLON);START.klatka().then(f)},ODSLON='Otwieram drzwi…';
 function tykniecie(t,dt){
