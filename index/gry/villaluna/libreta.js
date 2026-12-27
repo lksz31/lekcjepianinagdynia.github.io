@@ -6,7 +6,7 @@
    Usta narysowane przy haśle każą naszej postaci je powiedzieć; samo dotykanie słów niczego nie czyta. Słowo dotknięte drugi raz zostaje
    oznaczone jako trudne (na czerwono). Wcześniejsze słowo otwiera się znowu, a dotknięty pusty papier zamyka dziennik. */
 import {THREE,rng} from './silnik.js';import {Karta,STYLE} from './papier.js';import {stworzDlonie,chwytKartki} from './dlonie.js';import {bryla,CUADERNO} from './kieszen.js';
-const {PI,sin,cos,min,max,exp,hypot}=Math,kl=(x,a=0,b=1)=>min(b,max(a,x)),gl=x=>{x=kl(x);return x*x*(3-2*x)},mix=(a,b,t)=>a+(b-a)*t;
+const {PI,sin,cos,min,max,abs,exp,hypot}=Math,kl=(x,a=0,b=1)=>min(b,max(a,x)),gl=x=>{x=kl(x);return x*x*(3-2*x)},mix=(a,b,t)=>a+(b-a)*t;
 const REKA='Caveat,"Segoe Print","Bradley Hand",cursive',PX=600,N=12;
 STYLE.libreta={tlo:null,txt:'#33313a',es:'#1c4f9c',h:'#a43a22',guz:'#0000',waz:'#0000',gt:'#a43a22',kr:'#b99a63',kroj:REKA,podkr:1};
 const goleSl=t=>t.toLowerCase().replace(/^(el|la|los|las) /,'');
@@ -82,7 +82,7 @@ export function stworzLibrete({gUI,P,el,esT,DZ,Slownik,Wyr,mow,usta,zapisz,dzien
     /* słowo ze zdjęcia: pochwała po wymówieniu, tłok wokół kropki, mikrofon tam, gdzie sam się nie włącza */if(q.brawo)d.push(hisz('p','¡Muy bien dicho!'));if(q.tlok){const p=hisz('small','Aquí hay más cosas. Haz otra foto más cerca.');p.dataset.waga=4;d.push(p)}if(q.mik&&!q.brawo)d.push(q.mik);
     /* przy zdjęciu pod hasłem zostają słowa z tego samego zdjęcia */const h=foto&&!pion?[...hist].reverse().filter(x=>x.id!==q.id):dawne();
     if((pion||foto)&&h.length){const o=odst(16);o.dataset.waga=5;d.push(o);h.slice(0,ILE).forEach((x,i)=>{const p=stare(x,'small');p.dataset.waga=6+i;d.push(p)})}
-    if(!pion)foto?lewa():stareSlowa(h);
+    if(!pion&&!bezL)foto?lewa():stareSlowa(h);
     sek.replaceChildren(...d);sek.hidden=false;
     zmiesc(K,sek,PH*.15)}
   const stare=(x,k)=>{const p=el(k,'');p.dataset.id=x.id;p.append(hisz('em',x.es),pol('span',' – '+x.pl));return p};
@@ -91,15 +91,25 @@ export function stworzLibrete({gUI,P,el,esT,DZ,Slownik,Wyr,mow,usta,zapisz,dzien
   /* strona nie przewija się: co najmniej ważne, to się nie mieści; zostaw: ile miejsca ma być na dole */
   function zmiesc(K,sek,zostaw){K.nowa=false;K.brudna=false;K.prz=0;K.rysuj();for(let i=0;i<14&&K.cal>K.H-zostaw;i++){const u=[...sek.querySelectorAll('[data-waga]')];if(!u.length)break;const m=max(...u.map(e=>+e.dataset.waga));u.filter(e=>+e.dataset.waga===m).at(-1).remove();K.rysuj()}}
   /* wcześniejsze słowa: najpierw z tej rozmowy, potem zapisane dawniej */
-  function dawne(){const l=[...hist].reverse(),b=new Set([q?.id,...l.map(x=>x.id)]);for(const id of Object.keys(P.trudne||{}).reverse()){if(l.length>=ILE)break;const t=P.trudne[id];if(!b.has(id)&&t.pl){b.add(id);l.push({id,es:id,pl:t.pl})}}return l.filter(x=>x.id!==q?.id).slice(0,ILE)}
+  function dawne(ile=ILE){const l=[...hist].reverse(),b=new Set([q?.id,...l.map(x=>x.id)]);for(const id of Object.keys(P.trudne||{}).reverse()){if(l.length>ile)break;const t=P.trudne[id];if(!b.has(id)&&t.pl){b.add(id);l.push({id,es:id,pl:t.pl})}}return l.filter(x=>x.id!==q?.id).slice(0,ile)}
+  /* przewracanie kartek wstecz (życzenie OP): na wcześniejszych stronach stoją kolejne trudne słowa; cof: ile kartek od otwartego hasła.
+     Kartka niesie ze sobą to, co na niej było, więc strona, na którą spada, zmienia się dopiero pod nią */
+  const NA=pion?10:9,KROK=pion?NA:2*NA;let cof=0,bezL=false,wR=null;
+  const starsze=()=>dawne(9999).slice(ILE),kartek=()=>Math.ceil(starsze().length/KROK),lista=(k,s,l)=>{s.replaceChildren(...l.map((x,i)=>{const p=stare(x,'p');p.dataset.waga=i;return p}));s.hidden=false;zmiesc(k,s,40)};
+  function cofnij(k){const n=cof+k;if(!otw||foto||fl||!q||n<0||n>kartek())return false;const S=zbud,w=starsze(),g=S.cs[0].getContext('2d'),a=(n-1)*KROK;cof=n;
+    const Pr=()=>{if(n)lista(K,sek,w.slice(a,a+NA));else{bezL=true;tresc();bezL=false}pisze=1.01},Le=()=>{if(pion)return;n?lista(KL,sekL,w.slice(a+NA,a+2*NA)):stareSlowa(dawne())};
+    for(const m of S.str)m.visible=false;g.drawImage(k<0?S.c0:S.cl,0,0);if(k<0||!pion)g.drawImage((k<0?K:KL).c,0,0);S.ts[0].needsUpdate=true;DZ.kartkuj(1);if(spokojnie){Pr();Le();return true}kier=k<0?1:-1;fl={t:0,ile:1,nowy:false};if(k<0){Pr();poKartce=Le}else{Le();poKartce=Pr}return true}
+  /* zagięty róg mówi, że w tę stronę jest jeszcze kartka */
+  function rogi(g,k){if(foto||!q)return;const wcz=cof<kartek(),poz=cof>0,R=PX*.085,rog=l=>{const x=l?0:PX,e=l?1:-1;g.save();g.translate(x,PH);g.scale(e,1);g.fillStyle='rgba(70,45,20,.26)';g.beginPath();g.moveTo(0,-R*1.12);g.lineTo(R*1.12,0);g.lineTo(0,0);g.fill();g.fillStyle='#e9dcbe';g.strokeStyle='#a48f68';g.lineWidth=2;g.beginPath();g.moveTo(0,-R);g.lineTo(R,0);g.quadraticCurveTo(R*.86,-R*.62,R*.70,-R*.72);g.quadraticCurveTo(R*.4,-R*.86,0,-R);g.closePath();g.fill();g.stroke();g.restore()};if(wcz&&(pion?k===K:k===KL))rog(true);if(poz&&k===K)rog(false)}
+  K.o.po=g=>rogi(g,K);KL.o.po=g=>rogi(g,KL);
   let kier=1,cover=0;
   function przerzuc(ile,nowy,wstecz){const z=zbuduj();for(const m of z.str)m.visible=false;kier=wstecz?-1:1;if(spokojnie){fl=null;pisze=.6;return}
     /* starsze strony mają podpięte zdjęcia; ostatnie z nich leży na lewej */const zd=zdjecia(),fz=i=>zd.length>i?zd[i]:null;
     fl={t:0,ile,nowy};/* pierwsza kartka zabiera ze sobą to, co było napisane */if(!nowy&&!wstecz&&q){const g=papier(z.cs[0],3);g.drawImage(K.c,0,0);if(foto)spinacz(g,PX*SPX,-4)}else dawna(z.cs[0],3,false,fz(3)||fz(1));if(ile>1){dawna(z.cs[1],4+hist.length,false,!foto||nowy?fz(2)||fz(0):null);dawna(z.cs[2],9+hist.length,false,!foto?fz(1):nowy?fz(1):null)}for(const t of z.ts)t.needsUpdate=true;pisze=0;DZ.kartkuj(.8);if(ile>1)setTimeout(()=>otw&&DZ.kartkuj(1.1),nowy?330:190)}
-  function pokaz(n,te,wstecz){tem=te||null;const nowa=!otw;if(q&&q.id!==n?.id){hist=hist.filter(x=>x.id!==q.id&&x.id!==n?.id).slice(-11);if(!q.brak)hist.push({id:q.id,es:q.baza||q.es,pl:q.pl,q})}przerzuc(nowa?4:foto?1:3,nowa,wstecz);q=n;tresc();if(nowa){otw=true;czas=0;cover=0;lewaStrona()}}
+  function pokaz(n,te,wstecz){tem=te||null;cof=0;const nowa=!otw;if(q&&q.id!==n?.id){hist=hist.filter(x=>x.id!==q.id&&x.id!==n?.id).slice(-11);if(!q.brak)hist.push({id:q.id,es:q.baza||q.es,pl:q.pl,q})}przerzuc(nowa?4:foto?1:3,nowa,wstecz);q=n;tresc();if(nowa){otw=true;czas=0;cover=0;lewaStrona()}}
   const L={otwarta:()=>otw,widac:()=>G.visible,
     /* te: dymek, z którego jest słowo */
-    szukaj(t,wyr,te,x=0,z=0){zbuduj();ubierz();const n=haslo(t,wyr);start=[x,z];po=0;foto=0;if(otw&&q&&q.id===n.id&&q.t.toLowerCase()===t.toLowerCase()&&!te)return L.oznacz();zapamietaj(n);pokaz(n,te)},
+    szukaj(t,wyr,te,x=0,z=0){zbuduj();ubierz();const n=haslo(t,wyr);start=[x,z];po=0;foto=0;if(otw&&q&&q.id===n.id&&q.t.toLowerCase()===t.toLowerCase()&&!te)return cof?void cofnij(-cof):L.oznacz();zapamietaj(n);pokaz(n,te)},
     /* przy świeżym zdjęciu (odbitka.js) notes czeka otwarty na pustej stronie */
     otworz(x=0,z=0){zbuduj();ubierz();if(otw)return;start=[x,z];po=0;foto=1;wyjete='';hist=[];q=null;const l=zdjecia();lewaF=l[0]||null;wczytaj();pokaz(null)},
     /* strony z podpiętymi zdjęciami, od najnowszego; wybierz(f, lewa): dotknięto zdjęcia */
@@ -139,13 +149,16 @@ export function stworzLibrete({gUI,P,el,esT,DZ,Slownik,Wyr,mow,usta,zapisz,dzien
     /* {s: słowo, b: przycisk} albo {pusto}; null: obok notesu */
     traf(prom){if(!otw||!G.visible)return null;
       if(foto===2){for(const [m,F,lw] of [[zbud.gora,prawaF,0],[zbud.lewa,pion?null:lewaF,1]]){const h=prom.intersectObject(m,false)[0];if(!h)continue;if(F&&F.id!==wyjete&&(1-h.uv.y)*PH<DOLF&&h.uv.x>.05&&h.uv.x<.95)return{foto:F,lewa:lw,b:1};const t=(lw?KL:K).traf(prom);return t?.s?t:{pusto:1,lewa:lw}}return null}
-      const r=K.traf(prom),a=!r&&!pion?KL.traf(prom):null;if(r||a){const t=r||a;return t.s||t.b?t:{pusto:1}}return prom.intersectObjects([zbud.lewa],false).length?{pusto:1}:null},
+      const r=K.traf(prom),a=!r&&!pion?KL.traf(prom):null;if(r||a){const t=r||a;if(t.s||t.b)return t;const h=prom.intersectObject((r?K:KL).m,false)[0];return{pusto:1,l:!r,u:h?h.uv.x:.5}}return prom.intersectObjects([zbud.lewa],false).length?{pusto:1}:null},
     nad(s){K.nad(s&&!s.dl&&K.slowa.includes(s)?s:null);KL.nad(s&&KL.slowa.includes(s)?s:null)},
-    tknij(r){if(foto===2)return r.foto?alb.wybierz(r.foto,r.lewa):r.s?L.powiedz(r.s.a?.e?.dataset?.id||r.s.t):void L.obroc(r.lewa?-1:1);if(r.b)return r.b.click();if(!r.s)return L.zamknij();/* wcześniejsze słowo otwiera się znowu */const e=r.s.a?.e,id=e?.dataset?.id;if(id){const h=hist.find(x=>x.id===id);return pokaz(h?h.q:haslo(id,[id,P.trudne[id]?.pl||'']),null,true)}
+    tknij(r){if(foto===2)return r.foto?alb.wybierz(r.foto,r.lewa):r.s?L.powiedz(r.s.a?.e?.dataset?.id||r.s.t):void L.obroc(r.lewa?-1:1);if(r.b)return r.b.click();if(!r.s){/* brzeg strony przekłada kartkę */if(r.u!==undefined){if((r.l?r.u<.24:pion&&r.u<.16)&&cofnij(1))return;if(!r.l&&r.u>.80&&cofnij(-1))return}return L.zamknij()}/* wcześniejsze słowo otwiera się znowu */const e=r.s.a?.e,id=e?.dataset?.id;if(id){const h=hist.find(x=>x.id===id);return pokaz(h?h.q:haslo(id,[id,P.trudne[id]?.pl||'']),null,!cof)}
       /* dotknięte hasło zaznacza się jako trudne, a inne słowo z tej strony wyszukuje się tak samo jak słowo z rozmowy */if(!e||e===sek.firstElementChild)return L.oznacz();L.szukaj(r.s.t,null,null,...start)},
     /* miejsce zajęte na ekranie, dla dymków */
     cel:()=>otw?cel:null,pole:()=>pole,okladka:()=>cover,lewaLapa,obraz,otwieraSie:()=>!!fl||otw&&cover<.98,
     /* miejsce zdjęcia na prawej stronie, w układzie kart; wys: o ile niżej, z: jak wysoko nad papierem */
     strona(p,k,wys=0,z=.0095,lw=0){if(lw){G.updateMatrix();LE.updateMatrix();p.set(-W/2,H/2-FG-FH/2-wys,z).applyMatrix4(LE.matrix).applyMatrix4(G.matrix);k.copy(G.quaternion).multiply(LE.quaternion);return FW*G.scale.x}zbud.cz.position.y=H/2-FG-FH/2-.0016-wys;zbud.cz.material.opacity=kl((.0135-z)/.004);G.updateMatrix();PR.updateMatrix();p.set(W/2,H/2-FG-FH/2-wys,z).applyMatrix4(PR.matrix).applyMatrix4(G.matrix);k.copy(G.quaternion).multiply(PR.quaternion);return FW*G.scale.x},ramka:()=>otw?{x:G.position.x+.012,y:G.position.y,w:2*W*G.scale.x+.062,h:H*G.scale.y+.03}:null,
     /* punkt na stronie, do testów; v: 0 – górny brzeg */punkt(l,v){const m=l?zbud.lewa:zbud.gora;m.updateWorldMatrix(true,false);return new THREE.Vector3(0,H*(.5-v),0).applyMatrix4(m.matrixWorld).toArray()},
-    kroki:[()=>{zbuduj();wczytaj()},()=>{ubierz()}],stan:()=>({otw,foto,n:alb?.n,prawa:foto===2?prawaF?.id:null,lewa:lewaF?.id||null,q:q&&{es:q.es,pl:q.pl,id:q.id,h:q.h?.l,sl:q.sl},hist:hist.map(x=>x.id),t:sek.innerText,tl:sekL.innerText,cal:K.cal,calL:KL.cal,cover:+cover.toFixed(2),H:K.H,pisze,wid:+wid.toFixed(2),fl:!!fl,p:G.position.toArray(),sk:G.scale.x,slowa:K.slowa.map(s=>[s.t,s.x,s.y,s.w,s.h]),slowaL:KL.slowa.map(s=>[s.t,s.x,s.y,s.w,s.h]),ekr(l,i){const k=l?KL:K,s=typeof i==='number'?k.slowa.at(i):{x:PX*.8,y:PH-50,w:4,h:4},v=new THREE.Vector3((s.x+s.w/2)/PX-.5,.5-(s.y+s.h/2)/PH,0);k.m.updateWorldMatrix(true,false);return v.applyMatrix4(k.m.matrixWorld).toArray()},W,Hn:H,PX})};let czasR=0;return L}
+    /* kartka pod palcem: przeciągnięta w prawo pokazuje wcześniejsze słowa, w lewo wraca */cofnij,zlap(prom){wR=null;if(!otw||foto||!G.visible)return false;const h=prom.intersectObjects([zbud.lewa,zbud.gora,K.m,KL.m].filter(m=>m?.visible),false)[0];if(!h)return false;wR={x:h.point.x,sk:G.scale.x*W,o:0};return true},
+    ciagnij(prom){if(!wR)return false;if(wR.o)return true;const h=prom.intersectObjects([zbud.lewa,zbud.gora].filter(m=>m?.visible),false)[0];if(h&&abs(h.point.x-wR.x)>wR.sk*.12){wR.o=1;cofnij(h.point.x>wR.x?1:-1)}return true},pusc(){const o=wR?.o;wR=null;return!!o},nadNim:prom=>otw&&!foto&&prom.intersectObjects([zbud.lewa,zbud.gora].filter(m=>m?.visible),false).length>0,
+    /* zdjęcie pod spinaczem na stronie dużego notatnika (cuaderno-strony.js); k: skala */dolF:DOLF,podepnij(g,f,k,gotowe){g.save();g.scale(k,k);const ok=podpiete(g,f);g.restore();if(ok===false)obrazy.get(f.id)?.addEventListener('load',()=>gotowe?.(),{once:true})},
+    kroki:[()=>{zbuduj();wczytaj()},()=>{ubierz()}],stan:()=>({cof,kartek:otw?kartek():0,otw,foto,n:alb?.n,prawa:foto===2?prawaF?.id:null,lewa:lewaF?.id||null,q:q&&{es:q.es,pl:q.pl,id:q.id,h:q.h?.l,sl:q.sl},hist:hist.map(x=>x.id),t:sek.innerText,tl:sekL.innerText,cal:K.cal,calL:KL.cal,cover:+cover.toFixed(2),H:K.H,pisze,wid:+wid.toFixed(2),fl:!!fl,p:G.position.toArray(),sk:G.scale.x,slowa:K.slowa.map(s=>[s.t,s.x,s.y,s.w,s.h]),slowaL:KL.slowa.map(s=>[s.t,s.x,s.y,s.w,s.h]),ekr(l,i){const k=l?KL:K,s=typeof i==='number'?k.slowa.at(i):{x:PX*.8,y:PH-50,w:4,h:4},v=new THREE.Vector3((s.x+s.w/2)/PX-.5,.5-(s.y+s.h/2)/PH,0);k.m.updateWorldMatrix(true,false);return v.applyMatrix4(k.m.matrixWorld).toArray()},W,Hn:H,PX})};let czasR=0;return L}

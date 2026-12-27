@@ -1,7 +1,7 @@
 /* Koło ekwipunku: przytrzymanie palca albo myszy rozkłada przed oczami rzeczy, które ma się przy sobie. Poza tym na ekranie nic nie leży.
    Wybrany aparat wędruje do oka i odwraca się obiektywem do świata. */
 import {THREE} from './silnik.js';
-import {rzecz} from './rece.js';
+import {rzecz} from './rece.js';import {sakiewka} from './monedero.js';
 const m=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.55,...o}),{PI,sin,min,max}=Math,mix=(a,b,t)=>a+(b-a)*t;
 export function bryla(a,b,c,r,mat){const x=a/2-r,y=b/2-r,f=min(.03,r*.6),s=new THREE.Shape();s.moveTo(-x,-b/2);s.lineTo(x,-b/2);s.absarc(x,-y,r,-PI/2,0);s.lineTo(a/2,y);s.absarc(x,y,r,0,PI/2);s.lineTo(-x,b/2);s.absarc(-x,y,r,PI/2,PI);s.lineTo(-a/2,-y);s.absarc(-x,-y,r,PI,PI*1.5);
   const g=new THREE.ExtrudeGeometry(s,{depth:c-2*f,bevelSize:f*.9,bevelThickness:f,bevelSegments:3,curveSegments:8});g.translate(0,0,-(c-2*f)/2);return new THREE.Mesh(g,mat)}
@@ -24,10 +24,10 @@ function notes(){
 const NOWA=()=>{const c=document.createElement('canvas');c.width=c.height=1024;const x=new THREE.CanvasTexture(c);x.colorSpace=THREE.SRGBColorSpace;return[c,x]};
 /* rzeczy trzymane w ręce mają różne wielkości, a w kole zajmują tyle samo miejsca */
 function naMiare(q){const g=new THREE.Group(),b=new THREE.Box3().setFromObject(q),s=b.getSize(new THREE.Vector3()),c=b.getCenter(new THREE.Vector3());q.position.sub(c);g.add(q);g.scale.setScalar(1.5/Math.hypot(s.x,s.y,s.z));const z=new THREE.Group();z.add(g);return z}
-export function stworzKolo(gr,{el,sekcja,lista,wez}){
+export function stworzKolo(gr,{el,sekcja,lista,wez,monety=()=>0}){
   const hem=new THREE.HemisphereLight(0xfff6e6,0x8a7a90,2.0),dir=new THREE.DirectionalLight(0xfff0d8,2.6);dir.position.set(-.8,1.3,1.2);gr.add(hem,dir,dir.target);
   const [c,tx]=NOWA(),tarcza=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:tx,transparent:true,depthWrite:false}));/* leży za rzeczami, więc rysuje się tylko tam, gdzie ich nie ma */tarcza.visible=false;gr.add(tarcza);
-  const mod={},model=k=>{if(mod[k])return mod[k];const q=k==='camara'?aparat():k==='cuaderno'?notes():naMiare(rzecz(k));q.traverse(x=>{x.frustumCulled=false;x.castShadow=false});gr.add(q);q.visible=false;return mod[k]=q};
+  let sak=null;const mod={},model=k=>{if(mod[k])return mod[k];const q=k==='camara'?aparat():k==='cuaderno'?notes():k==='monedero'?naMiare((sak=sakiewka(monety())).G):naMiare(rzecz(k));q.traverse(x=>{x.frustumCulled=false;x.castShadow=false});gr.add(q);q.visible=false;return mod[k]=q};
   const oko=aparat();oko.traverse(x=>{x.frustumCulled=false});oko.visible=false;gr.add(oko);
   let l=[],wyb=-1,otw=0,wyj=0,R=.2,sr=[0,0],kl='',start=null;
   const jest=()=>!sekcja.hidden,ust=i=>{if(i!==wyb){wyb=i;kl=''}},nazwa=i=>l[i]?l[i][1]:'';
@@ -39,7 +39,7 @@ export function stworzKolo(gr,{el,sekcja,lista,wez}){
   function zamknij(){sekcja.hidden=true;start=null}
   function bierz(i){const q=l[i];zamknij();if(q)wez(q[0])}
   return{jest,zamknij,bierz,
-    otworz(x,y,trzyma){l=lista();if(!l.length)return false;wyb=-1;kl='';start=trzyma?{x,y}:null;sekcja.replaceChildren(...l.map(([,t],i)=>{const b=el('button','',t);b.type='button';b.onfocus=()=>ust(i);b.onclick=()=>bierz(i);return b}));sekcja.hidden=false;return true},
+    otworz(x,y,trzyma){l=lista();if(!l.length)return false;sak?.ustaw(monety());wyb=-1;kl='';start=trzyma?{x,y}:null;sekcja.replaceChildren(...l.map(([,t],i)=>{const b=el('button','',t);b.type='button';b.onfocus=()=>ust(i);b.onclick=()=>bierz(i);return b}));sekcja.hidden=false;return true},
     /* trzyma: palec albo przycisk wciąż wciśnięty */
     ruch(x,y){if(start){const a=x-start.x,b=y-start.y;ust(Math.hypot(a,b)>26?zKata(a,b):-1);return}const a=x-sr[0],b=y-sr[1],d=Math.hypot(a,b)/sr[2];ust(d>.34&&d<1.12?zKata(a,b):-1)},
     pusc(x,y){if(!start)return;this.ruch(x,y);const i=wyb;start=null;if(i>=0)bierz(i)},
@@ -51,5 +51,5 @@ export function stworzKolo(gr,{el,sekcja,lista,wez}){
       oko.visible=wyj>.01&&wyj<.97;if(oko.visible){const w=wyj*wyj*(3-2*wyj);oko.position.set(mix(.10,0,w),mix(-vh*.62,-.04,w),mix(-.6,-.5,w));oko.scale.setScalar(mix(.13,.24,w));oko.rotation.set(.1,mix(-.42,PI,w),mix(.05,0,w))}
       R=min(vh*.35,vw*.46);sr=[innerWidth/2,innerHeight/2,R/vh*innerHeight];tarcza.visible=otw>.01;for(const k in mod)mod[k].visible=false;if(!tarcza.visible)return;
       const k2=l.length+'/'+wyb;if(kl!==k2){kl=k2;maluj()}const s=R*2*(.7+.3*otw);tarcza.scale.set(s*1.4,s*1.4,1);tarcza.position.set(0,0,-.84);tarcza.material.opacity=otw;tarcza.material.color.setScalar(mix(.75,1,jasno));
-      l.forEach(([k],i)=>{const q=model(k),a=i*PI*2/l.length-PI/2,w=i===wyb,r=R*.655*(.7+.3*otw);q.visible=otw>.25;q.position.set(Math.cos(a)*r,-sin(a)*r,-.6);q.scale.setScalar(R*min(.36,2.5/l.length)*(w?1.2:1)*otw);q.rotation.set(.12,(k==='cuaderno'?.34:k==='camara'?-.42:-.5)+(w?sin(t*2.4)*.35:0),k==='cuaderno'?-.1:.05)})}
+      l.forEach(([k],i)=>{const q=model(k),a=i*PI*2/l.length-PI/2,w=i===wyb,r=R*.655*(.7+.3*otw);q.visible=otw>.25;q.position.set(Math.cos(a)*r,-sin(a)*r,-.6);q.scale.setScalar(R*min(.36,2.5/l.length)*(w?1.2:1)*otw);q.rotation.set(k==='monedero'?.62:.12,(k==='cuaderno'?.34:k==='camara'?-.42:-.5)+(w?sin(t*2.4)*.35:0),k==='cuaderno'?-.1:.05)})}
   }}

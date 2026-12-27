@@ -2,11 +2,11 @@
    muszlę otwiera się nożykiem i czasem wyjmuje perłę. Dopóki rzecz nie jest zjedzona ani otwarta, liczy się dalej w plecaku. */
 import {THREE,V,grupa,daj,walec,scena,kl,gl,mix} from './silnik.js';
 import {graj} from './nagrania.js';
-import {bulto,ROZM} from './bultos.js';
+import {bulto,ROZM} from './bultos.js';import {sakiewka,SLOWA_MONEDERO} from './monedero.js';
 import {polowka} from './conchas.js';
 import {swiecaWLapie} from './velas.js';
 import {wMuszli,losuj,opis,bryla,cenaPerly,dobra} from './perlas.js';
-const {sin,cos,PI,min,max,floor,hypot}=Math,miek=t=>t*t*(3-2*t);
+const {sin,cos,PI,min,max,floor,hypot,abs}=Math,miek=t=>t*t*(3-2*t);
 /* co się czuje, gdy się to zje: zdanie i słowo, które z niego zostaje */
 const SMAK={tomate:['Está jugoso. Me chorrea por la barbilla.','jugoso','soczysty'],zanahoria:['Cruje con cada bocado.','crujir','chrupać'],fresa:['Está dulce. Quiero otra.','dulce','słodki'],mora:['Dulce y un poco ácida.','ácido','kwaśny'],
  granada:['Está llena de granos rojos.','el grano','ziarnko'],lechuga:['Está fresca, como el agua del pozo.','fresco','świeży, chłodny'],pimiento:['No pica. Menos mal.','picar','być ostrym; szczypać'],melocoton:['Está blando y dulce.','blando','miękki'],
@@ -26,13 +26,15 @@ function muszla(co){const f=Math.random()*6,o=WIELK[co],G=new THREE.Group(),d=ne
   for(const [gr,q] of [[d,polowka(co,f,o,false)],[g,polowka(co,f,o,true)]]){const zr=q=>q.isBufferGeometry?q:q[0];gr.add(siatka(zr(q[0]),muszlaM),siatka(zr(q[1]),perlowa))}
   const c=co==='ostra'?.86:co==='almeja'?.70:.70,b=siatka(mieso,new THREE.MeshStandardMaterial({color:MIESO[co],roughness:.24}));b.scale.set(o*(co==='mejillon'?.17:.44),o*.075,o*(co==='mejillon'?.38:.46));b.position.set(0,co==='ostra'?-.004:-o*.10,o*c);m.add(b);m.visible=false;G.add(d,g,m);
   return{G,g,m,o,c:V(o*.12,co==='ostra'?.004:-o*.04,o*(c+.10)),dl:co==='ostra'?o*1.86:co==='almeja'?o*1.42:o*1.24,otw:co==='ostra'?2.45:1.75}}
-export function stworzEnMano({ja,P,kam,DZ,poznaj,kartka,doSiebie,zapisz,wybierz,wolne,otwarte,RZECZY,zna,niesie}){
+export function stworzEnMano({ja,P,kam,DZ,poznaj,kartka,doSiebie,zapisz,wybierz,wolne,otwarte,RZECZY,zna,niesie,dinero=()=>''}){
   let q=null,czas=0,dl=false,nastP=0;const _a=V(),_b=V(),_c=V(),_q=new THREE.Quaternion(),_m=new THREE.Matrix4(),_x=V(),_y=V(),_z=V();
   const zK=(o,x,y,z)=>o.set(x,y,z).applyQuaternion(kam.quaternion).add(kam.position),kier=(o,x,y,z)=>o.set(x,y,z).applyQuaternion(kam.quaternion).normalize(),pion=()=>kam.aspect<1;
   const perly=()=>{const l=P.perlas=(Array.isArray(P.perlas)?P.perlas:[]).filter(dobra),n=P.plecak.perla||0;while(l.length<n)l.push(losuj());l.length=min(l.length,n);return l};
   const jadalne=i=>!!SMAK[i];
-  function precz(){if(!q)return;scena.remove(q.G);if(q.per)scena.remove(q.per);if(q.noz)scena.remove(q.noz);q=null}
-  function wez(i){if(!(P.plecak[i]>0)||!RZECZY[i])return false;if(!wolne())return doSiebie('Con las manos ocupadas, no puedo.'),false;if(q)precz();if(ja.narz!=='mano')wybierz('mano',true);let q9=null;const mu=MUSZLE.includes(i)?muszla(i):null,G=new THREE.Group();
+  function precz(){if(!q)return;scena.remove(q.G);if(q.per)scena.remove(q.per);if(q.noz)scena.remove(q.noz);q.mon?.precz();q=null}
+  /* sakiewka: otwarta, przechylona do oczu, a w środku tyle monet, ile się ma; przytrzymana brzęczy */
+  function monedero(){if(!wolne())return doSiebie('Con las manos ocupadas, no puedo.'),false;if(q){const ta=q.mon;odloz(true);if(ta||q)return false}if(ja.narz!=='mano')wybierz('mano',true);const mon=sakiewka(P.monety),G=new THREE.Group();G.add(mon.G);scena.add(G);q={i:'$',G,mon,mu:null,sw:null,t:0,u:0,f:0,o:0,k:0,trz:0,kes:0,R:.075,br:0};DZ.wez();if(P.monety>0)graj('moneta',.10,{v:.9});poznaj('el monedero','portmonetka, sakiewka na monety',null,true);doSiebie(dinero());return true}
+  function wez(i){if(i==='$')return monedero();if(!(P.plecak[i]>0)||!RZECZY[i])return false;if(!wolne())return doSiebie('Con las manos ocupadas, no puedo.'),false;if(q)precz();if(ja.narz!=='mano')wybierz('mano',true);let q9=null;const mu=MUSZLE.includes(i)?muszla(i):null,G=new THREE.Group();
     let sw=null;if(mu)G.add(mu.G);else if(i==='vela')G.add(sw=swiecaWLapie());else{const b=i==='perla'?bryla(q9=perly()[nastP++%P.perlas.length]):bulto(i,1);if(i==='perla')b.scale.setScalar(duza(q9[2]));b.traverse(m=>{if(m.isMesh){m.frustumCulled=false;m.castShadow=false}});G.add(b)}
     scena.add(G);q={i,G,mu,sw,t:0,u:0,f:0,o:0,k:0,trz:0,kes:0,R:ROZM[i]?.[0]||.06};DZ.wez();if(q9){q.R=.075;q.pr=duza(q9[2]);doSiebie(opis(q9)[0])}const [es,pl]=RZECZY[i];poznaj(es,pl,null,true);
     const w=mu?'navaja':sw?'vela':jadalne(i)?'comer':'';P.enM??=[];if(w&&!P.enM.includes(w)){if(w==='navaja'&&!P.navaja)return true;P.enM.push(w);zapisz();kartka(sw?'Mantén pulsado para encenderla o apagarla. Un toque y vuelve a la mochila.':mu?'Mantén pulsado y se abre con la navaja. Un toque y vuelve a la mochila.':'Mantén pulsado para comer. Un toque y vuelve a la mochila.',es,6500)}return true}
@@ -51,7 +53,7 @@ export function stworzEnMano({ja,P,kam,DZ,poznaj,kartka,doSiebie,zapisz,wybierz,
   function zjada(){const i=q.i,z=SMAK[i];if(q.f===0){P.plecak[i]--;if(!(P.plecak[i]>0))delete P.plecak[i]}zapisz();precz();poznaj('comer','jeść',null,true);if(z){doSiebie(z[0]);poznaj(z[1],z[2],null,true)}}
   function kes(){q.kes++;graj(MUSZLE.includes(q.i)?'kropla':'gryz',.20,{v:.94+Math.random()*.12});if(!MUSZLE.includes(q.i))graj('gryz',.12,{v:1.05,za:.22})}
   const DO=.62;/* tyle trwa jeden kęs */
-  function tyk(dt){czas+=dt;if(!q)return;q.t+=dt;if(ja.narz!=='mano'||!wolne()||ja.plyn||ja.lezy||ja.stol||ja.ap&&q.f<1)return odloz(true);if(otwarte())q.trz=0;if(q.sw)return swieca(dt);
+  function tyk(dt){czas+=dt;if(!q)return;q.t+=dt;if(ja.narz!=='mano'||!wolne()||ja.plyn||ja.lezy||ja.stol||ja.ap&&q.f<1)return odloz(true);if(otwarte())q.trz=0;if(q.sw)return swieca(dt);if(q.mon){if(q.mon.ustaw(P.monety))q.br=.5;q.br=max(0,q.br-dt);if(q.trz&&(q.brz=(q.brz||0)-dt)<=0&&P.monety>0){q.brz=.34;q.br=.4;graj('moneta',.09,{v:.85+Math.random()*.4})}return}
     if(q.mu&&q.f===0){/* nożyk szuka szpary, a potem się obraca */if(q.trz&&!P.navaja){q.trz=0;doSiebie(P.bezN?'Marina abre ostras todos los días. Algo tendrá.':'Está cerrada. Sin una navaja no se abre.');P.bezN=1;return}const c=q.trz?1:-1.6,u0=q.u;q.u=kl(q.u+dt*c/1.7,0,1);if(q.u>.42&&u0<=.42||q.u>.66&&u0<=.66)graj('muszla',.10,{v:1.2});if(q.u>.50&&u0<=.50||q.u>.76&&u0<=.76)graj('noz',.09,{v:1.1});if(q.u>=1){q.trz=0;otwiera()}}
     else if(q.mu&&q.f===1){q.o=min(1,q.o+dt*1.5);q.mu.m.visible=true;if(q.o>=1&&!q.rzekl){q.rzekl=1;if(q.w){doSiebie('¡Una perla!');poznaj('la perla','perła',null,true)}else doSiebie(PUSTE[ktora++%3])}if(q.trz&&q.o>=1){if(q.w){q.trz=0;bierze()}else jedz(dt)}else if(q.k>0)jedz(dt)}
     else if(q.f===2){const p0=q.p;q.p=min(1,q.p+dt/.9);if(p0<1&&q.p>=1){doSiebie(opis(q.w)[0]);if(q.w[0]==='i')poznaj('irregular','nieregularny',null,true)}}
@@ -67,6 +69,7 @@ export function stworzEnMano({ja,P,kam,DZ,poznaj,kartka,doSiebie,zapisz,wybierz,
       const drg=q.f===0&&u>.35?sin(czas*21)*.012*gl(.35,.6,u):0;M.g.rotation.x=-M.otw*e-(q.f===0?.10*gl(.62,1,u):0)-drg*.4;
       if(q.per&&q.f===1){q.per.position.copy(M.c).applyQuaternion(q.G.quaternion).add(q.G.position);q.per.quaternion.copy(q.G.quaternion)}
       return}
+    if(q.mon){const d=q.br>0?sin(czas*34)*.004*min(1,q.br*4):0;zK(q.G.position,(w?.012:.045)+d,(w?-.125:-.118)-wy+ch+od+abs(d)*.6,w?-.30:-.31);kier(_y,-.10,.62,.78);kier(_z,.25,-.70,.66);_z.addScaledVector(_y,-_y.dot(_z)).normalize();_x.crossVectors(_y,_z);q.G.quaternion.setFromRotationMatrix(_m.makeBasis(_x,_y,_z));q.G.scale.setScalar(mix(1.15,.95,min(1,(q.mon.h()-.044)/.05)));return}
     const e=q.k>0?miek(sin(min(1,q.k)*PI)):0,n=(KESY[q.i]||3),s=(1-.62*min(1,(q.kes)/n))*(q.i==='perla'?1:min(1.15,.075/q.R));
     const pe=q.i==='perla';zK(q.G.position,mix(pe?.050:w?.055:.095,.005,e),mix(pe?-.085:-.145,-.100,e)-wy+ch+od,mix(pe?-.32:-.42,-.15,e));kier(_z,.25,0,-1);_z.y*=.35;_z.normalize();_y.set(0,1,0);kier(_x,0,.35,.94);_y.lerp(_x,.22+.35*e);_y.addScaledVector(_z,-_y.dot(_z)).normalize();_x.crossVectors(_y,_z);q.G.quaternion.setFromRotationMatrix(_m.makeBasis(_x,_y,_z));q.G.scale.setScalar(s)}
   function dlonie(){if(!q)return null;uloz();const w=pion(),sch=zK(_c,-.30,-.75,-.20);
@@ -88,8 +91,8 @@ export function stworzEnMano({ja,P,kam,DZ,poznaj,kartka,doSiebie,zapisz,wybierz,
     klik(){if(!q)return false;if(q.t<.35)return true;if(q.f===1&&q.w){if(q.o>=1)bierze();return true}if(q.f===2){if(q.p>=1)doTorby();return true}if(q.f===3||q.k>0)return true;odloz();return true},
     /* co widzą inni: rzecz w łapie i to, że ktoś właśnie je */
     /* gdzie palą się świece trzymane w łapach: własna i innych osób */plomienie(osoby){const l=[];if(q?.pali&&q.pl){/* światło stoi trochę przed płomieniem, żeby nie wybielało samej łapy */const p=zK(V(),.06,0,-1.15);p.y=max(p.y,ja.y+.55);l.push([p.x,p.y,p.z])}for(const i in osoby){const o=osoby[i];if(o.en==='vela'&&o.enJ&&o.enG&&o.jest!==false){const p=o.enG.getWorldPosition(V());l.push([p.x+sin(o.k)*.12,p.y+.25,p.z+cos(o.k)*.12])}}return l},
-    pole:()=>q?{en:q.i+(q.k>0||q.pali?'!':'')}:{},odbierz(o,d){const s=typeof d.en==='string'?d.en.slice(0,14):'';o.enJ=s.endsWith('!');const i=s.replace('!','');o.en=RZECZY[i]?i:''},
-    lapy(o,dt){if(o.en!==o.enB){if(o.enG)o.enG.removeFromParent();o.enG=null;o.enB=o.en;if(o.en){const g=o.enG=new THREE.Group();o.enS=null;g.add(o.en==='vela'?(o.enS=swiecaWLapie()):bulto(o.en,1));o.b.m.add(g);g.scale.setScalar(1/(o.s||1.35))}}if(!o.enG)return;const C=o.b.chw;o.enU=(o.enU||0)+((o.enJ&&!o.enS?1:0)-(o.enU||0))*(1-Math.exp(-dt*9));const u=o.enU,p=[mix(-.17,-.05,u),mix(.50,.60,u),mix(.33,.40,u)];if(C&&!o.siad){C[1].p.set(...p);C[1].w=1}o.enG.position.set(p[0],p[1]+.045,p[2]+.02);o.enS?.ustaw(1,o.enJ,czas)},
+    pole:()=>q?{en:q.mon?'$'+q.mon.ile():q.i+(q.k>0||q.pali?'!':'')}:{},odbierz(o,d){const s=typeof d.en==='string'?d.en.slice(0,14):'';o.enJ=s.endsWith('!');const i=s.replace('!','');o.en=RZECZY[i]||/^\$\d{1,6}$/.test(i)?i:''},
+    lapy(o,dt){if(o.en!==o.enB){if(o.enG)o.enG.removeFromParent();o.enG=null;o.enB=o.en;if(o.en){const g=o.enG=new THREE.Group();o.enS=null;g.add(o.en==='vela'?(o.enS=swiecaWLapie()):o.en[0]==='$'?sakiewka(+o.en.slice(1)).G:bulto(o.en,1));o.b.m.add(g);g.scale.setScalar(1/(o.s||1.35))}}if(!o.enG)return;const C=o.b.chw;o.enU=(o.enU||0)+((o.enJ&&!o.enS?1:0)-(o.enU||0))*(1-Math.exp(-dt*9));const u=o.enU,p=[mix(-.17,-.05,u),mix(.50,.60,u),mix(.33,.40,u)];if(C&&!o.siad){C[1].p.set(...p);C[1].w=1}const sa=o.en[0]==='$';/* sakiewka stoi na łapie, trochę przechylona, żeby było widać monety */o.enG.position.set(p[0],p[1]+(sa?.088:.045),p[2]+(sa?.055:.02));o.enG.rotation.x=sa?.34:0;o.enS?.ustaw(1,o.enJ,czas)},
     /* nazwy na zdjęciach robi plecak; tu tylko to, co leży w łapie innej osoby */
     test:()=>q&&{i:q.i,f:q.f,u:q.u,o:q.o,p:q.p,k:q.k,kes:q.kes,w:q.w},_ust(w){if(q)q.w=w}}}
-export const SLOWA_MANO=()=>[['la navaja','nożyk, scyzoryk'],['el nácar','masa perłowa'],['la barbilla','broda (część twarzy)'],['el bocado','kęs'],['jugoso','soczysty'],['crudo','surowy'],['amargo','gorzki'],['salado','słony'],['blando','miękki'],['irregular','nieregularny'],['achatado','spłaszczony'],['diminuto','maleńki'],['en forma de','w kształcie'],['chorrear','ściekać'],['salpicar','pryskać'],['la gota','kropla']];
+export const SLOWA_MANO=()=>[...SLOWA_MONEDERO(),['la navaja','nożyk, scyzoryk'],['el nácar','masa perłowa'],['la barbilla','broda (część twarzy)'],['el bocado','kęs'],['jugoso','soczysty'],['crudo','surowy'],['amargo','gorzki'],['salado','słony'],['blando','miękki'],['irregular','nieregularny'],['achatado','spłaszczony'],['diminuto','maleńki'],['en forma de','w kształcie'],['chorrear','ściekać'],['salpicar','pryskać'],['la gota','kropla']];

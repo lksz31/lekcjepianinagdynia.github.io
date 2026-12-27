@@ -1,6 +1,6 @@
 /* Bryły wszystkiego, co mieści się w plecaku (mochila.js): każda rzecz z RZECZY ma tu swój kształt w prawdziwej wielkości.
    Warzywa i owoce są te same, co na straganach (obejscia.js), muszle i grzyby te same, co na plaży i pod drzewami. */
-import {bryla} from './perlas.js';
+import {bryla} from './perlas.js';import {sakiewka} from './monedero.js';
 import * as X from './silnik.js';
 import {W_,kij} from './obejscia.js';
 import {kap} from './setas.js';import {chleb} from './pan.js';
@@ -75,7 +75,6 @@ const B={
   pulpo(r){daj('gladki',kul(.040,.95,.80,1.25,18),0,.030,-.045,0,.12,0,0xa85a4c);daj('gladki',kul(.026,1.05,.8,1,14),0,.022,.004,0,0,0,0xb06254);for(const e of [-1,1]){daj('gladki',kul(.0075,1,.8,1,9),e*.018,.040,.002,0,0,0,0xe0c8a0);daj('gladki',kul(.0040,1.4,.7,.8,7),e*.020,.045,.004,0,0,0,0x17120f)}
     for(let i=0;i<8;i++){const a=-1.75+i*.5,L=.085+r()*.030,f=r()*6;const pk=[];for(let j=0;j<=8;j++){const t=j/8,k=a+sin(t*4.6+f)*.75*t;const p=pk.length?pk.at(-1).clone():V(sin(a)*.014,.014,.006+cos(a)*.012);if(j)p.add(V(sin(k)*L/8*1.35,0,cos(k)*L/8*1.35));p.y=.0125*(1-t)+.0035;pk.push(p)}const c=new THREE.CatmullRomCurve3(pk);for(let j=0;j<12;j++){const p=c.getPoint(j/12),q=c.getPoint((j+1)/12);kij(p.x,p.y,p.z,q.x,q.y,q.z,.0095*(1-j/12*.80)+.0006,j_(0xa85a4c,1-.1*(j%2)),'gladki',.0095*(1-(j+1)/12*.80)+.0006)}}},
   bota(){const k=0x5a3a24,s=0x2c1e14;daj('gladki',plat(20,20,(u,v)=>{const a=v*2*PI,q=1-pow(abs(u*2-1),5);return[sin(a)*.030*(.75+.35*sin(u*2.6))*q,max(.006,.026+cos(a)*(.024+.012*(1-u))*q),-.045+u*.155]}),0,0,0,0,0,0,k);daj('gladki',toczony([[.034,0],[.031,.03],[.034,.075],[.037,.082],[.033,.080],[.027,.030],[0,.026]],20),0,.028,-.018,0,.10,.06,j_(k,1.1));daj('gladki',klocek(.062,.010,.158),0,.005,.030,0,0,0,s);daj('gladki',klocek(.056,.016,.044),0,.008,-.028,0,0,0,s);for(let i=0;i<4;i++)kij(-.014,.052+i*.012,.016-i*.003,.014,.056+i*.012,.016-i*.003,.0016,0xc8b48a,'kolor')},
-  /* sakiewka z monetami */$(r,n){daj('gladki',toczony([[0,0],[.034,.001],[.044,.016],[.042,.036],[.028,.054],[.013,.062],[.012,.066],[.022,.078],[.018,.077],[0,.066]],20),0,0,0,0,0,0,0x7a4a2a);daj('gladki',new THREE.TorusGeometry(.0135,.0026,6,18).rotateX(PI/2),0,.0635,0,0,0,0,0xc8a060);const m=min(9,n);for(let i=0;i<m;i++){const a=i*.62-.9,q=.060+(i%3)*.013;daj('metal',walec(.0105,.0105,.0020,18),sin(a)*q,.0012+(i%4===3?.0022:0),cos(a)*q,0,i%4===3?.12:0,0,i%2?0xe0b850:0xc89a3c)}},
   '~'(r){zPlotna(.028,.066,0xd8c49a,0x8a5a34);for(let i=0;i<9;i++){const a=i*.35-1.3;daj('gladki',kul(.0030,1.5,.8,1,6),sin(a)*(.040+(i%3)*.008),.0026,cos(a)*(.040+(i%3)*.008),r()*6,0,0,[0xd8b060,0xc49a48,0xe4c47c][i%3])}}};
 /* z muszli: gotowe siatki z własnymi barwami */
 const M={concha:r=>[barwna(wachlarz(r,.055+r()*.016,floor(r()*5)),0,.001,0,r()*6)],caracola:r=>{const s=.036+r()*.010;return[barwna(spirala(r,s,{}),0,s*.62,0,r()*6,PI/2-.38)]},almeja:r=>[barwna(malz(r,.044),0,.013,0,r()*6)],mejillon:r=>[barwna(omulek(),0,.004,0,r()*6)],
@@ -83,11 +82,12 @@ const M={concha:r=>[barwna(wachlarz(r,.055+r()*.016,floor(r()*5)),0,.001,0,r()*6
 /* sama rzecz, do ustawienia wewnątrz grupa(…) */
 export const ksztalt=(id,r)=>B[id](r,1);
 const ZLOZ={};
-const jedna=(id,i,n)=>{const k=id+'|'+i+(id==='$'?'|'+min(9,n):'');return(ZLOZ[k]??=(()=>{const r=rng(31+i*97+id.length*13+id.charCodeAt(0));let g;if(M[id]){g=new THREE.Group();g.add(...M[id](r))}else g=grupa(()=>B[id]?B[id](r,n):W_[id]());g.traverse(m=>{if(m.isMesh)m.castShadow=m.receiveShadow=true});return g})()).clone()};
+const jedna=(id,i,n)=>{const k=id+'|'+i;return(ZLOZ[k]??=(()=>{const r=rng(31+i*97+id.length*13+id.charCodeAt(0));let g;if(M[id]){g=new THREE.Group();g.add(...M[id](r))}else g=grupa(()=>B[id]?B[id](r,n):W_[id]());g.traverse(m=>{if(m.isMesh)m.castShadow=m.receiveShadow=true});return g})()).clone()};
 /* kupka: tyle sztuk, ile się ma, ale nie więcej, niż mieści się w jednym miejscu na kocu */
 export function bulto(i,n,perly){const id=i[0]==='~'?'~':i,G=new THREE.Group(),[,naj=1,,od=.08]=ROZM[id]||[];const ile=max(1,min(naj,n)),r=rng(7+id.charCodeAt(0)+n);
+  /* sakiewka: w środku tyle monet, ile się ma */if(id==='$')return sakiewka(n).G;
   if(id==='perla'){const [a,b]=ostryga(1.3,.036,false);G.add(barwna(a,0,.009,-.03),barwna(b,0,.009,-.03));if(perly)perly.slice(-ile).forEach((p,j)=>{const q=bryla(p);q.scale.setScalar(p[2]*.0019);q.position.set((j-(ile-1)/2)*.020,.0145,.002+(j%2)*.014);G.add(q)});else for(let j=0;j<ile;j++)G.add((()=>{const q=grupa(()=>daj('gladki',kul(.0070,1,1,1,16),0,0,0,0,0,0,0xf6f0ea));q.position.set((j-(ile-1)/2)*.017,.0145,.002+(j%2)*.012);return q})());return G}
   const dlugie=['zanahoria','sardina','trucha','dorada','madera','maiz','calabacin','trigo','vela'].includes(id);
-  for(let j=0;j<ile;j++){const q=jedna(id,id==='$'?0:j%4,n);if(dlugie){/* obok siebie, a czwarta na wierzchu */{const d=(j-(ile-1)/2)*od,e=(r()-.5)*.02,wz=id==='zanahoria'||id==='calabacin';/* te leżą wzdłuż z */q.position.set(wz?d:e,0,wz?e:d)}q.rotation.y=(r()-.5)*.22;if(id==='madera'&&j===2){q.position.set(0,.046,0)}else if(id==='madera')q.position.z=(j-(min(2,ile)-1)/2)*od}
+  for(let j=0;j<ile;j++){const q=jedna(id,j%4,n);if(dlugie){/* obok siebie, a czwarta na wierzchu */{const d=(j-(ile-1)/2)*od,e=(r()-.5)*.02,wz=id==='zanahoria'||id==='calabacin';/* te leżą wzdłuż z */q.position.set(wz?d:e,0,wz?e:d)}q.rotation.y=(r()-.5)*.22;if(id==='madera'&&j===2){q.position.set(0,.046,0)}else if(id==='madera')q.position.z=(j-(min(2,ile)-1)/2)*od}
     else if(ile>1){const a=j*2.4+r()*.5,d=ile===2?od/2:od*.60*sqrt(j+.35);q.position.set(ile===2?(j?1:-1)*d:sin(a)*d,0,ile===2?(r()-.5)*.02:cos(a)*d);q.rotation.y=r()*6}G.add(q)}
   if(id==='calabaza')G.scale.setScalar(.80);else if(id==='lechuga')G.scale.setScalar(.86);return G}
