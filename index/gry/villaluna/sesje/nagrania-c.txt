@@ -42,3 +42,30 @@ C041|maria|Abajo, que las vacas ya preguntan.|polea-dane.js
 C042|maria|Arriba el heno. Si lo dejo aquí, mañana no hay heno.|polea-dane.js
 C043|maria|El heno mojado no lo quiere nadie. ¡Arriba!|polea-dane.js
 C044|maria|Para el heno. Yo tiro, las pesas ayudan y la vaca espera.|polea-dane.js
+C045|benito|Baja el trigo. El molino tiene hambre.|polea-dane.js
+C046|benito|¡Arriba! El trigo duerme mejor en alto.|polea-dane.js
+C047|benito|Viene la lluvia. Trigo mojado, molino parado.|polea-dane.js
+C048|benito|Para el trigo. Aquí arriba está seco y no lo encuentra ningún ratón.|polea-dane.js
+C049|ines|Abajo. Vamos a ver quién ha escrito.|polea-dane.js
+C050|ines|Arriba el correo. En alto no lo lee nadie.|polea-dane.js
+C051|ines|Que llueve. Una carta mojada no dice nada.|polea-dane.js
+C052|ines|Para el correo. Los secretos pesan, y la polea ayuda.|polea-dane.js
+C053|luis|Bajan los libros. Con cuidado, que son mayores que yo.|polea-dane.js
+C054|luis|Suben los libros. Eso es alta literatura.|polea-dane.js
+C055|luis|Lluvia y papel: mala rima. ¡Arriba!|polea-dane.js
+C056|luis|Para los libros. En casa ya no cabe ni un poema.|polea-dane.js
+C057|pedro|Bajo unas tablas. Hoy hay trabajo.|polea-dane.js
+C058|pedro|Arriba. La madera se seca al aire.|polea-dane.js
+C059|pedro|Lluvia. La madera, arriba.|polea-dane.js
+C060|pedro|Para la madera. La polea la pongo yo; la fuerza, las pesas.|polea-dane.js
+C061|kram|¡Baja la tela! Hoy vendo hasta el hilo.|polea-dane.js
+C062|kram|¡Arriba! Lo que no se vende, se cuelga.|polea-dane.js
+C063|kram|¡Que llueve! La tela encoge y el precio también.|polea-dane.js
+C064|kram|Para la tela. Arriba no hay polvo ni clientes con las manos sucias.|polea-dane.js
+C065|paco|¡Gracias! Mi espalda te debe un pan.|polea-dane.js
+C066|maria|¡Gracias! La vaca también te lo agradece.|polea-dane.js
+C067|benito|Gracias. Así da gusto tener vecinos.|polea-dane.js
+C068|ines|¡Gracias! Eso merece un sello bonito.|polea-dane.js
+C069|luis|Gracias. Hoy me ahorras un verso sobre el dolor de brazos.|polea-dane.js
+C070|pedro|Bien tirado. Gracias.|polea-dane.js
+C071|kram|¡Gracias! Por ti, la sonrisa es gratis.|polea-dane.js
