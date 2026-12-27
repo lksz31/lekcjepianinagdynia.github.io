@@ -94,7 +94,7 @@ export function stworzPesce(G){
     if(f===3){const d=dom();c_.p.set(d.x,W.grunt(d.x,d.z)+.004,d.z);c_.k=d.k;return true}
     c_.p.set(0,.052,-.86);g.updateMatrixWorld();g.localToWorld(c_.p);c_.k=g.rotation.y;return g.visible}
   function rysujS(dt){const b=st(),q=npc.mar;if(!b||!sk.children.length||ja.jask||!gdzie(b.f)||hypot(ja.x-c_.p.x,ja.z-c_.p.z)>80){sk.visible=false;bylF=null;return}sk.visible=true;
-    if(bylF!==null&&bylF!==b.f&&tz.p.distanceTo(c_.p)<3.4){od={p:tz.p.clone(),k:tz.k};prz=0}bylF=b.f;prz=min(1,prz+dt/.8);if(prz<1&&od){const e=gl(prz);tz.p.lerpVectors(od.p,c_.p,e);tz.p.y+=.16*sin(prz*PI);tz.k=od.k+atan2(sin(c_.k-od.k),cos(c_.k-od.k))*e}else{tz.p.copy(c_.p);tz.k=c_.k}
+    if(bylF!==null&&bylF!==b.f&&tz.p.distanceTo(c_.p)<3.4){od={p:tz.p.clone(),k:tz.k};prz=0}bylF=b.f;prz=min(1,prz+dt/.8);if(prz<1&&od){const e=gl(0,1,prz);tz.p.lerpVectors(od.p,c_.p,e);tz.p.y+=.16*sin(prz*PI);tz.k=od.k+atan2(sin(c_.k-od.k),cos(c_.k-od.k))*e}else{tz.p.copy(c_.p);tz.k=c_.k}
     sk.position.copy(tz.p);sk.rotation.set(b.f===0?g.rotation.x:0,tz.k,b.f===0?g.rotation.z:0);const z=wSkrzynce(),kl_=KOL.map(i=>z[i]||0).join();if(kl_!==stan){stan=kl_;pelna.clear();for(const i of KOL)if(z[i]>0)pelna.add(porcja(i,z[i]))}
     sk.updateMatrixWorld();for(const i of KOL)miejsca[i].set(...MIEJSCE[i](i==='sardina'?5:0).slice(0,3)).setY(.09).applyMatrix4(sk.matrixWorld)}
   /* ---------- obsługa przy stole: zwykłe spotkanie z charla.js ---------- */
@@ -106,15 +106,15 @@ export function stworzPesce(G){
     const zmien=(e,f)=>{b.e=e;b.t=teraz();if(f!==undefined)b.f=f;b.c=null;cze=0;zm=1};
     /* barka wróciła: za każdą rzecz właściciel płaci Marinie za przewóz, a za samą rzecz na stały ląd */
     if(b.br===undefined)b.br=s.barco.prz||0;if(s.barco.prz&&s.barco.prz!==b.br){b.br=s.barco.prz;for(const [,o] of G.ladunek.wpis())if(o.m==='b'&&typeof o.s==='number'&&RODZAJE[o.t]?.dla){const id=RODZAJE[o.t].dla;G.zKasy(id,4);G.przelew(id,'mar',PRZEWOZ)}zm=1}
-    if(b.e===0){if(b.dz!==s.dz&&wolnaRano(s)&&!q.iz&&!q.wDomu){b.dz=s.dz;b.z=polow(s.dz);b.by=[];zmien(1)}}
+    if(b.e===0){if(b.dz!==s.dz&&wolnaRano(s)&&!q.iz&&!q.wDomu){b.dz=s.dz;b.z=polow(s.dz);b.by=[];b.pn={};zmien(1)}}
     else if(b.e===1){if(!wolnaRano(s)&&s.h>=8.95||G.questCel('mar')||s.dz!==b.dz){b.z={};zmien(0,3)}else if(b.f===3&&blisko(q,dom().st,.7)&&!corro.uczestnicy('mar').length){b.f=1;zm=1}else if(b.f===1&&blisko(q,BRZEG,.7)&&!q.iz&&!corro.uczestnicy('mar').length)zmien(2,0)}
     else if(b.e===2){if((teraz()-b.t)*GODZ>=RAZEM)zmien(3,1)}
     else if(b.e===3){if(naMiejscu('mar',MAR))zmien(4,2);else if(s.h>12.2||s.dz!==b.dz)zmien(6)}
     else if(b.e===4){const kon=DO[s.dz%6]??11.5;
-      if(b.c){const e=zdarzenie(),o=npc[b.c.id];if(!b.c.h){cze+=d;if(naMiejscu('mar',MAR)&&naMiejscu(b.c.id,KUPUJE)&&!corro.uczestnicy('mar').length&&!corro.uczestnicy(b.c.id).length){b.c.h=+(teraz()+.010).toFixed(4);cze=0;zm=1}else if(cze>46||!o||s.h>kon){b.by.push(b.c.id);b.c=null;cze=0;zm=1}}
+      if(b.c){const e=zdarzenie(),o=npc[b.c.id];if(!b.c.h){cze+=d;if(naMiejscu('mar',MAR)&&naMiejscu(b.c.id,KUPUJE)&&!corro.uczestnicy('mar').length&&!corro.uczestnicy(b.c.id).length){b.c.h=+(teraz()+.010).toFixed(4);cze=0;zm=1}else if(cze>30||!o||s.h>kon){/* nie zdążyła podejść: jeszcze jedna próba trochę później */if(b.pn?.[b.c.id]||!o)b.by.push(b.c.id);else(b.pn??={})[b.c.id]=+(s.h+.3).toFixed(2);b.c=null;cze=0;zm=1}}
         else if(!e||s.h>=e.h1){if(e){const D=e.w[0],id=b.c.id;if(e.co==='pez')b.z[D.rz]=max(0,(b.z[D.rz]||0)-1);else if(e.co==='cuenta'){G.wplyw(id,D.m);G.przelew(id,'mar',PRZEWOZ)}else if(e.co==='sueldo')G.wplyw('mar',PENSJA.mar)}b.by.push(b.c.id);b.c=null;cze=0;zm=1}}
       else if(s.h>kon||s.dz!==b.dz)zmien(ZABIERA[s.dz%6]?5:6);
-      else{const l=sceny().find(([id,co,h])=>s.h>=h-.1&&s.h<kon-.2&&!b.by.includes(id)&&npc[id]&&!npc[id].iz&&!npc[id].wDomu&&(co!=='pez'||G.ma(id)>=5&&b.z.sardina>0));if(l){b.c={id:l[0],h:0};cze=0;zm=1}}}
+      else{const l=sceny().find(([id,co,h])=>s.h>=max(h-.1,b.pn?.[id]||0)&&s.h<kon-.2&&!b.by.includes(id)&&npc[id]&&!npc[id].iz&&!npc[id].wDomu&&(co!=='pez'||G.ma(id)>=5&&b.z.sardina>0));if(l){b.c={id:l[0],h:0};cze=0;zm=1}}}
     else if(b.e===5){if(s.h>(ZABIERA[s.dz%6]??12.6)||s.dz!==b.dz)zmien(6)}
     else if(b.e===6){if(b.f===2&&naMiejscu('mar',MAR,.9)){b.f=1;zm=1}else if(b.f===1&&(blisko(q,dom().st,.8)||q.iz||q.wDomu)||s.h>13.7||s.dz!==b.dz){b.z={};zmien(0,3)}}
     if(zm)G.rozglos()}
@@ -142,7 +142,7 @@ export function stworzPesce(G){
   return{plan,host,regula,wiesc,lapy,wiezie,cel:cel_,wMorzu:()=>st()?.e===2,zajeta:()=>st()?.e>0,zdarzenia:()=>{const e=zdarzenie();return e?[e]:[]},sekunda:()=>sek,RAZEM,grupa:g,skrzynka:sk,STOL,
     opcje(id){const o=[],l=P.ofi??=[];if(OFICIO[id]&&!l.includes(id))o.push({es:DE_QUE[0],pl:DE_QUE[1],f:()=>{l.push(id);G.zapisz();G.mow(id,...OFICIO[id])}});
       if(id==='mar'){const b=st(),n=b?razem(b.z||{}):0,dzis=b?.dz===S().dz;o.push({es:PESCA[0],pl:PESCA[1],f:()=>G.mow('mar',...PESCA_O[dzis&&b.e===1?'voy':dzis&&b.e>2&&n?'mar':dzis?'fin':'nada'])});if(!l.includes('v'))o.push({es:VIAJE[0],pl:VIAJE[1],f:()=>{l.push('v');G.zapisz();G.mow('mar',...VIAJE_O)}});if(!l.includes('f'))o.push({es:FARO[0],pl:FARO[1],f:()=>{l.push('f');G.zapisz();G.mow('mar',...FARO_O)}})}return o},
-    oferty(daje,patrzy,of){const b=st();if(!sk.visible||!b||b.f!==2||prz<1||hypot(ja.x-sk.position.x,ja.z-sk.position.z)>3.6)return;for(const i of KOL){if(ile(i)<1)continue;const p=miejsca[i],a=patrzy(p.x,p.y,p.z,2.7,.20,[.07,.05,.07]);patrzy.p=[p.x,p.y+.18,p.z];daje(a*1.06,()=>of(RZECZY[i][0],RZECZY[i][1],`${KUP_PEZ[i]} (${cena(i)})`,()=>kup(i)))}},
+    oferty(daje,patrzy,of){const b=st();if(!sk.visible||!b||b.f!==2||prz<1||b.c?.h||hypot(ja.x-sk.position.x,ja.z-sk.position.z)>3.6)return;for(const i of KOL){if(ile(i)<1)continue;const p=miejsca[i],a=patrzy(p.x,p.y,p.z,2.7,.20,[.07,.05,.07]);patrzy.p=[p.x,p.y+.18,p.z];daje(a*1.5,()=>of(RZECZY[i][0],RZECZY[i][1],`${KUP_PEZ[i]} (${cena(i)})`,()=>kup(i)))}},
     tyk(dt,t,gra){const b=st(),s=rejs(dt),d=hypot(ja.x-g.position.x,ja.z-g.position.z),p=!gra||!b||s===null?{...PORT,v:0}:tor(s);if(gra&&!stolik)postaw();if(gra&&gotowe<kroki.length&&hypot(ja.x-75,ja.z+75)<120)buduj();
       g.visible=!!kad&&!ja.jask&&hypot(ja.x-p.x,ja.z-p.z)<190;if(cuma)cuma.visible=g.visible&&p.v===0&&(s===null||s<T1-1.2||s>RAZEM-T5+1.4);if(boja){boja.visible=!ja.jask;boja.position.set(BOJA.x,MORZE+.03+.05*sin(t*1.1),BOJA.z);boja.rotation.set(.07*sin(t*.9),.3,.09*sin(t*1.2+1))}
       if(kad){const lowi=p.lowi!==undefined&&!p.obr,kr=ost===null?0:atan2(sin(p.k-ost),cos(p.k-ost));ost=p.k;g.position.set(p.x,MORZE+sin(t*.8+75.6)*.030+.13,p.z);const wio=p.v>0||p.obr,f=faza(s??0);g.rotation.set(sin(t*.7)*.012+(wio?.012*sin(f):0),p.k,sin(t*.6+1)*.022-(lowi?.055:0));

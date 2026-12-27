@@ -18,7 +18,7 @@ const KIESZEN={rosa:26,luis:20,luz:24,duende:9,ladron:11,benito:42,carmen:18,nic
    Bez sceny zostaje tylko mąka, którą odbiera auto za mostem. Pieniądze odpływają: za towar z barki płaci się na ląd. */
 const ZE_SWIATA={benito:5},OD_MAMY={carmen:6,nico:1,trini:1};
 /* stałe rachunki między sąsiadami: [dzień, godzina, kto płaci, komu, ile]; za mąkę z wozu, drewno z wózka, wełnę i jajka */
-const RACHUNKI=[[d=>d%2===0,11.1,'paco','benito',7],[d=>d%4===3,11.6,'paco','pedro',5],[d=>d%3===1,12.3,'ines','rosa',3],[d=>d%5===4,12.6,'luis','pedro',4],/* mleko, ser, miód, jajka */[d=>d%2===1,8.3,'paco','maria',4],[d=>d%3===1,9.2,'kram','maria',5],[d=>d%4===1,15.2,'kram','rosa',5],[d=>d%4===2,15.4,'kram','pedro',3],[d=>d%2===0,15.6,'benito','maria',2]];
+const RACHUNKI=[[d=>d%2===0,11.1,'paco','benito',7],[d=>d%4===3,11.6,'paco','pedro',5],[d=>d%3===1,12.3,'ines','rosa',3],[d=>d%5===4,12.6,'luis','pedro',4],/* mleko, ser, miód, jajka */[d=>d%2===1,8.3,'paco','maria',4],[d=>d%3===1,9.2,'kram','maria',5],[d=>d%3===2,15.2,'kram','rosa',6],[d=>d%4===2,15.4,'kram','pedro',3],[d=>d%2===0,15.6,'benito','maria',2],/* codzienny chleb, świece na stragan, naprawy w młynie */[()=>true,9.4,'kram','paco',3],[()=>true,9.7,'mar','paco',2],[()=>true,16.6,'mar','kram',2],[()=>true,8.8,'benito','paco',2],[d=>d%2===1,16.2,'kram','luz',5],[d=>d%3===0,14.6,'benito','pedro',4]];
 /* Lola bierze wszystko, a piekarz, stolarz i rybaczka to, czego potrzebują do pracy: i płacą za to trochę lepiej */
 const BIERZE={maria:[],paco:['harina','trigo','huevo','miel'],pedro:['madera','hierro','cobre'],mar:['ostra','almeja','mejillon','cangrejo','sardina','dorada','trucha','pulpo']},LEPIEJ=1.15;
 const DROZEJ=[1.4,1.2,1,.9,.8],SKUP=[.65,.82,1,1.1,1.2];
