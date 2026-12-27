@@ -127,7 +127,7 @@ export function stworzQuesty(G){
   /* dokąd mieszkaniec patrzy, kiedy tak chce scena questa; null: sam wybiera */
   function patrzy(id){for(const h of aktywne()){const z=stan(h.id),et=h.et[z.e];if(!et?.sc)continue;const p=scena(h,z.e,et).patrz?.(id);if(p)return p}return null}
   /* ---------- sceny z własnymi zasadami ---------- */
-  const pamiec=new Map(),E={G,c,stan,etap,dalej,zmien,rozkaz,rozmowa,uloz,parsuj,moja,pora,wynik,wybierzSlowo,otwarte:()=>G.otwarte(),war,koniec:()=>{trwa=null}};
+  const pamiec=new Map(),E={G,c,stan,etap,dalej,zmien,rozkaz,rozmowa,uloz,parsuj,moja,pora,wynik,wybierzSlowo,otwarte:()=>G.otwarte(),war,koniec:()=>{trwa=null},trwa:()=>trwa,trwam:h=>{trwa={id:h.id,e:stan(h.id)?.e??0}}};
   function scena(h,e,et){const k=h.id+e;let s=pamiec.get(k);if(!s)pamiec.set(k,s=SCENY[et.sc](E,h,e,et));return s}
 
   /* ---------- rzeczy do kliknięcia ---------- */
@@ -141,9 +141,9 @@ export function stworzQuesty(G){
   function czekaj(h){const g=Array.isArray(h)?h[0]:h;G.zrob('czekaj',{g});if(razem().length>1)kartka('Falta la respuesta de la otra persona.')}
 
   /* ---------- co chwilę ---------- */
-  let od=0,odSceny=0,mowaOd=0,czekam='',pytN=0;const naMiejscu=(id,m)=>{const q=npc[id];return!q||q.siadQ||Math.hypot(q.x-m[0],q.z-m[1])<1.6||q.brak};
+  let od=0,odSceny=0,mowaOd=0,czekam='',pytN=0,pytT=0;const naMiejscu=(id,m)=>{const q=npc[id];return!q||q.siadQ||Math.hypot(q.x-m[0],q.z-m[1])<1.6||q.brak};
   function pytania(){ // ktoś proponuje decyzję albo czekanie
-    if(G.otwarte()||razem().length<2)return;const s=S(),pyt=(g,es,pl,co,d)=>{if(!g||g.tak.includes(nr())||pytN===g.n)return false;pytN=g.n;mow(null,es,pl,[{es:'Estoy de acuerdo.',pl:'Zgadzam się.',f:()=>G.zrob(co,d)},{es:'Espera, vamos a hablarlo.',pl:'Naradźmy się.',f:()=>G.zrob(co,{...d,nie:1})}]);return true};
+    if(G.otwarte()||razem().length<2)return;const s=S(),pyt=(g,es,pl,co,d)=>{/* zamknięte bez odpowiedzi pytanie wraca po chwili */if(!g||g.tak.includes(nr())||pytN===g.n&&performance.now()-pytT<25000)return false;pytN=g.n;pytT=performance.now();mow(null,es,pl,[{es:'Estoy de acuerdo.',pl:'Zgadzam się.',f:()=>G.zrob(co,d)},{es:'Espera, vamos a hablarlo.',pl:'Naradźmy się.',f:()=>G.zrob(co,{...d,nie:1})}]);return true};
     if(pyt(s.czek,`¿Esperamos hasta las ${s.czek?poraT([s.czek.g]):''}?`,s.czek&&`${G.imie(s.czek.kto)}: czekamy razem do ${poraT([s.czek.g])}?`,'czekaj',{g:s.czek?.g}))return;
     for(const h of aktywne()){const z=stan(h.id),g=z.gl;if(pyt(g,g&&`«${g.es}»\n${g.pyt?.[0]?`La pregunta era: «${g.pyt[0]}» `:''}Es la idea de ${G.imie(g.kto)}. ¿Qué dices tú?`,g&&`${g.pyt?.[1]?`Pytanie: „${g.pyt[1]}” `:''}Propozycja: „${g.pl}”`,'qgl',{id:h.id,e:z.e}))return}}
   function tyk(dt){lecz(dt);if((od+=dt)<.2)return;const d=od;od=0;odSceny-=d;mowaOd-=d;if(!G.otwarte()&&kolejka.length&&!ja.ap)kolejka.shift()();pytania();

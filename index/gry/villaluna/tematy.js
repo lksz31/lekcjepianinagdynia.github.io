@@ -2,6 +2,69 @@
    Wiersz: zdanie | temat w dymku | znaczenie | inne słowa, po których widać, że mowa o tym samym.
    Bez tematu: zdanie od czapy. Mieszkaniec je zrozumie, jeśli ktoś naprawdę tak powie, ale nic do niego nie zachęca. */
 const T=`
+Ya sé por dónde ha pasado la carta.|los sellos|stemple; znaczki|sé carta pasado camino
+La cogí yo. Ya ha vuelto a su sitio.|coger|brać|cogí yo vuelto sitio fui
+Se la llevaría el viento.|el viento|wiatr|llevaría llevó viento
+¿Qué le pasa a esa carta?|esa carta|ten list|qué pasa carta pesa
+Pesa más que las otras.|pesar|ważyć|pesa más otras
+¿Quién la manda?|mandar|wysyłać|quién manda escribe
+Habrá comido mucho.
+¿Por qué la mandas otra vez?|otra vez|jeszcze raz|por qué mandas vuelves mandar
+¿Y no la has abierto?|abrir|otwierać|abierto abres no has
+Voy a mirar los sellos.|los sellos|stemple; znaczki|voy mirar vale dibujos
+El primero está debajo de los demás.|debajo|pod spodem|primero demás está
+¿Y por detrás?|por detrás|z tyłu|detrás otro lado vuelta
+Hay trece lunas: una por cada vuelta.|contar|liczyć|trece lunas cada vuelta hay
+Son muchas lunas.|la luna|księżyc|muchas son lunas
+Lo dejamos así.|así|tak (w ten sposób)|dejamos dejar vale bien
+Miro otra vez.|mirar|patrzeć|miro otra vez espera
+La escribió alguien del pueblo.|alguien|ktoś|escribió pueblo aquí
+Es verdad.|la verdad|prawda|verdad cierto sí claro
+Hay que leer esa carta, Inés.|leer|czytać|hay leer carta abrir
+Si nadie la lee, nunca va a llegar.|llegar|docierać|nadie lee nunca llega llegará
+En trece viajes, nadie la ha querido.|nadie|nikt|trece viajes querido quiere
+Dásela a las gaviotas.
+Tú también miras al suelo.|el suelo|ziemia, podłoga|también miras tú
+Entonces preguntamos a la carta.|preguntar|pytać|preguntamos entonces carta
+Ven conmigo. Yo leo y tú no miras.|conmigo|ze mną|ven leo miras no juntos
+Nada. No quiero que rompas tu regla.|la regla|zasada|nada quiero rompas romper
+Me la llevo. Mañana la devuelvo.|llevarse|zabrać ze sobą|llevo mañana devuelvo cojo
+No. Se lo pido otra vez.|pedir|prosić|pido otra vez no
+Quiero leer una carta sin letras.|la carta sin letras|list bez liter|quiero leer vela
+¿Oyes algo, Inés?|oír|słyszeć|oyes algo
+Nada, nada.|nada|nic|no
+Empezamos.|empezar|zaczynać|empezamos vale vamos
+Vale, escucho.|escuchar|słuchać|escucho vale bien
+Parece una hebilla.|la hebilla|klamra (przy pasku)|parece hebilla cinturón
+Parece una mesa pequeña.|la mesa|stół|parece mesa pequeña
+¿Esta carta es tuya?|¿es tuya?|czy to twoje?|esta carta tuya tu
+¿Quién era?|quién|kto|era quién
+¿Y la cuerda?|la cuerda|lina|cuerda
+La escribiste tú, Inés.|tú|ty|escribiste escrito
+Pon la carta encima de tu cartera.|la cartera|torba listonosza; portfel|pon encima carta
+Es de la reina de Francia.
+Mira tu cartera. Mira la hebilla.|la hebilla|klamra (przy pasku)|mira cartera
+Es la misma marca.|la marca|ślad, znak|misma igual
+Alguien escribió encima de tu cartera.|encima de|na (czymś)|alguien escribió cartera
+Prometiste tirar de la cuerda a las dos de la noche.|prometer|obiecywać|prometiste tirar cuerda dos noche
+Esta carta vuelve siempre para que no la olvides.|volver|wracać|carta vuelve siempre olvides
+Todos pensaron lo mismo.|todos|wszyscy|pensaron mismo
+Y lo escribiste para no olvidarlo.|olvidar|zapominać|escribiste olvidarlo
+¿Y si hubieras tocado?|tocar|dzwonić; grać; dotykać|hubieras tocado si
+Cuélgala fuera, donde la vean todos.|colgar|wieszać|cuélgala fuera pared vean todos
+Guárdala. Lo sabemos tú y yo.|guardar|chować, przechowywać|guárdala sabemos secreto
+Quémala. Ya ha vuelto bastante.|quemar|palić (coś)|quémala fuego bastante
+Buenos días, Inés.|buenos días|dzień dobry|hola inés
+Se lee muy bien.|leer|czytać|lee bien letra
+Entonces ya sois tres.|tres|trzy, troje|sois entonces
+Hoy lo habéis dicho.|decir|mówić|hoy dicho habéis
+¿Y la carta?|la carta|list|dónde
+¿Quieres que vaya contigo?|contigo|z tobą|quieres vaya voy
+No se lo digo a nadie.|el secreto|sekret|digo nadie no
+Se ha quemado todo, menos eso.|menos|oprócz; mniej|quemado todo eso
+¿La has quemado tú?|quemar|palić (coś)|quemado has tú
+¿Qué vas a hacer con la ceniza?|la ceniza|popiół|vas hacer
+Entonces no lo olvides.|olvidar|zapominać|entonces olvides
 ¿Qué foto te falta?|faltar|brakować|falta foto pared
 ¿Por qué dejasteis de hacerla?|dejar de|przestać|dejasteis hacer por qué
 ¿Tienes la última?|último|ostatni|última foto antigua vieja
