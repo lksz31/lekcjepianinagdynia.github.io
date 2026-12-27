@@ -1,0 +1,36 @@
+C001|benito|Abro las ventanas, que hay harina hasta en el aire.|ventanas-dane.js
+C002|benito|Cierro ya. El molino ronca, y yo también.|ventanas-dane.js
+C003|benito|Cierro, que la harina mojada es engrudo.|ventanas-dane.js
+C004|benito|Por la harina. Si no abro, estornudamos los cuatro.|ventanas-dane.js
+C005|paco|Que entre el fresco, que el horno no perdona.|ventanas-dane.js
+C006|paco|Cierro. Mañana madrugo antes que el gallo.|ventanas-dane.js
+C007|paco|¡A cerrar, que se me moja el pan!|ventanas-dane.js
+C008|paco|El horno calienta toda la casa. Y así el olor del pan sale a la calle.|ventanas-dane.js
+C009|maria|Aire nuevo, que el queso también respira.|ventanas-dane.js
+C010|maria|Cierro, que de noche refresca.|ventanas-dane.js
+C011|maria|Huele a lluvia. Cierro.|ventanas-dane.js
+C012|maria|Por la mañana el aire huele a hierba. Por la tarde, a vaca.|ventanas-dane.js
+C013|ines|Un poco de aire para tanto papel.|ventanas-dane.js
+C014|ines|Cierro, no sea que se vuele una carta.|ventanas-dane.js
+C015|ines|Va a llover. Las cartas, lo primero.|ventanas-dane.js
+C016|ines|El papel cerrado huele a triste. Hay que ventilar.|ventanas-dane.js
+C017|luis|Abro. Pienso mejor con aire fresco.|ventanas-dane.js
+C018|luis|Cierro la ventana y abro un libro.|ventanas-dane.js
+C019|luis|Lluvia. Cierro antes de que lean las nubes.|ventanas-dane.js
+C020|luis|Los libros también necesitan respirar. Y yo, más.|ventanas-dane.js
+C021|luz|Que salga el humo y entre la mañana.|ventanas-dane.js
+C022|luz|Cierro. Una corriente apaga más que un soplido.|ventanas-dane.js
+C023|luz|El cielo gotea. Cierro.|ventanas-dane.js
+C024|luz|La cera caliente marea. Abro una hora y ya se puede pensar.|ventanas-dane.js
+C025|pedro|Abro, que esto es todo serrín.|ventanas-dane.js
+C026|pedro|Cierro. Esta bisagra la hice yo.|ventanas-dane.js
+C027|pedro|Cierro, que la madera se hincha.|ventanas-dane.js
+C028|pedro|Para que salga el serrín. Y para oír si alguien me llama.|ventanas-dane.js
+C029|kram|¡Aire, aire! Que las cebollas mandan mucho.|ventanas-dane.js
+C030|kram|Cierro, cielo, que entran los mosquitos.|ventanas-dane.js
+C031|kram|¡Que llueve! Cierro volando.|ventanas-dane.js
+C032|kram|Por las cebollas, cielo. Duermen aquí conmigo.|ventanas-dane.js
+C033|duende|Abro para que salgan los sueños viejos.|ventanas-dane.js
+C034|duende|Cierro. Hoy no espero a la luna.|ventanas-dane.js
+C035|duende|Las gotas no saben llamar a la puerta. Cierro.|ventanas-dane.js
+C036|duende|Un cuarto cerrado se aburre.|ventanas-dane.js
