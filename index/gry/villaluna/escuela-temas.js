@@ -210,7 +210,8 @@ imp1:[
  ['nico','Ya estoy aquí.','Przecież tu jestem.','dlon'],
  ['luis','Pues ten cuidado con la tiza.','To uważaj na kredę.','wskaz',.4,'b1'],
  ['trini','Nico, di la verdad: ¿quién se ha comido el higo?','Nico, powiedz prawdę: kto zjadł figę?','biodra',.4,'b2'],
- ['nico','Haz otra pregunta.','Zadaj inne pytanie.','smiech']],
+ ['nico','Haz otra pregunta.','Zadaj inne pytanie.','smiech'],
+ ['luis','Y fuera de aquí, probad: «Llévame al lago, por favor». Veréis cómo os llevan.','A poza lekcją spróbujcie: «Llévame al lago, por favor». Zobaczycie, że was zaprowadzą.','dlon']],
  q:{p:['Trini está lejos. Dile que se acerque.','Trini stoi daleko. Powiedz jej, żeby podeszła.'],re:/\bven(te)?\b|\bacercate\b/,sl:['¡ven!','chodź!, przyjdź!'],bien:['¡Ven! Y ya viene corriendo.','«¡Ven!» I już biegnie.'],pista:['Tres letras. Empieza por «v».','Trzy litery. Zaczyna się na „v”.'],fin:['¡Ven! Corto, para que llegue antes.','«¡Ven!» Krótkie, żeby szybciej doleciało.']}}],
 imp2:[
 {t:'las órdenes con «no»',a:{v:'sí · no',tpl:'tak · nie',n:[['¡com*e*!','no com*as*','jedz!','nie jedz'],['¡corr*e*!','no corr*as*','biegnij!','nie biegaj'],['¡grit*a*!','no grit*es*','krzycz!','nie krzycz']]},b:{cz:'imperativo',czpl:'tryb rozkazujący',zd:['No comas tierra.','No corras en clase.','No grites, que te oigo.']},s:['¡Come! No comas. Con «no», la «e» se hace «a», y la «a» se hace «e».','«¡Come!» «No comas». Z «no» litera „e” robi się „a”, a „a” robi się „e”.'],l:[
