@@ -13,6 +13,7 @@ import {MOLO,ZORRO_PRZY} from './muelle-dane.js';
 import {KOLEJKA} from './cola-dane.js';
 import {ZAPLATY,PENSJA} from './pesca-dane.js';
 import {KLIENCI_LUZ} from './velas-dane.js';
+import {ODBIOR,zlecenie} from './costura-dane.js';import {zlozone} from './costura.js';
 import {CENA} from './cocina-dane.js';
 import {ksztalt} from './bultos.js';
 import {clases} from './escuela.js';
@@ -48,11 +49,12 @@ function reszta(dz){const l=[],d3=dz%3,d2=dz%2,E=(n,h,m,o={})=>l.push({n,h0:h,m,
   E(d2?'luis+ines':'maria+paco',19.25,naLawce(d2?['luis','ines']:['maria','paco'],d2?-.95:.95,8.2));
   if(d3===2)E('luis+luz',20.15,uDrzwi('luz','luis',1.7,-.3));
   /* zakupy: kto przychodzi do sprzedawcy, naprawdę płaci (handel.js) */
-  {const U=(sp,kto,h,m)=>E('zakupy:'+sp+'+'+kto,h,m,{w:ZAKUPY[sp+'+'+kto]||KOLEJKA[sp+'+'+kto],sp}),L=ZAJECIA.kram[0],p=przyMiejscu(L),k={x:-5.75,z:7.55},uLoli=(kto,h)=>{if(p)U('kram',kto,h,{kram:{...p,stoi:1},[kto]:{...k,k:kat(k,p)}})},pod=(sp,kto,h)=>U(sp,kto,h,uDrzwi(sp,kto,1.35,-.3));
+  {const U=(sp,kto,h,m)=>E('zakupy:'+sp+'+'+kto,h,m,{w:ZAKUPY[sp+'+'+kto]||KOLEJKA[sp+'+'+kto]||ODBIOR[sp+'+'+kto],sp}),L=ZAJECIA.kram[0],p=przyMiejscu(L),k={x:-5.75,z:7.55},uLoli=(kto,h)=>{if(p)U('kram',kto,h,{kram:{...p,stoi:1},[kto]:{...k,k:kat(k,p)}})},pod=(sp,kto,h)=>U(sp,kto,h,uDrzwi(sp,kto,1.35,-.3));
     pod('paco',d2?'pedro':'ines',8.1);uLoli(d2?'pedro':'duende',dz%6===3?8.7:10);uLoli(d2?'luis':'rosa',13.35);pod('pedro',d2?'luis':'luz',15.9);uLoli(d2?'ines':'maria',16.3);pod('ines',d2&&d3!==2?'luz':'pedro',18.5);
     /* Zorro przychodzi do skrzynki Mariny, gdy wszyscy inni już poszli (muelle.js) */if(dz%6===4){const {mar:a,ladron:b}=ZORRO_PRZY;E('molo:mar+ladron',12.38,{mar:{...a,k:kat(a,b),stoi:1},ladron:{...b,k:kat(b,a),v:2.1}},{w:MOLO['mar+ladron'],sp:'mar',ile:1,kr:1})}
     /* pensje z lądu, za zegar i za grzyby */const zapl=(n,h,m,o)=>E(n,h,m,{w:ZAPLATY[n],ile:1,...o});if(dz%6===2)/* po drugiej lekcji */zapl('sueldo:ines+luis',13.3,uDrzwi('luis','ines',1.35,.3),{wy:[['luis',PENSJA.luis],['ines',PENSJA.ines]]});if(p&&(dz%6===3||dz%6===5)){const id=dz%6===3?'ladron':'duende';zapl(dz%6===3?'reloj:kram+ladron':'setas:kram+duende',12.62,{kram:{...p,stoi:1},[id]:{...k,k:kat(k,p)}},{sp:id})}
-    /* świece od Luz: co dnia ktoś inny (velas-dane.js), zawsze poza wspólnym graniem */const kl=KLIENCI_LUZ[dz%6];if(kl)U('luz',kl[0],kl[1],uDrzwi('luz',kl[0],1.35,.3))}
+    /* świece od Luz: co dnia ktoś inny (velas-dane.js), zawsze poza wspólnym graniem */const kl=KLIENCI_LUZ[dz%6];if(kl)U('luz',kl[0],kl[1],uDrzwi('luz',kl[0],1.35,.3));
+    /* wczoraj uszyte u Rosy (costura.js): właściciel przychodzi, płaci i zabiera */{const z=zlecenie(dz-1);U('rosa',z.kto,z.h,uDrzwi('rosa',z.kto,1.35,.3))}}
   /* kolacja w domu młynarzy: każdy siedzi na swoim krześle, nikogo tam nie trzeba prowadzić */
   E('cena',20.80,Object.fromEntries(['nico','trini','benito','carmen'].map(i=>[i,{x:0,z:0,k:0,siad:1}])),{w:CENA,wDomu:1,ile:1});
   for(const e of l)if(!e.clase)rozpisz(e,dz);
@@ -117,6 +119,7 @@ export function stworzCharle(G){
     else if(n==='naranja'||n==='tomate'){daj('gladki',new THREE.SphereGeometry(.050,20,14).scale(1.03,n==='tomate'?.84:.97,1),0,.02,0,0,0,0,n==='tomate'?0xd0301c:0xe88a22);for(let i=0;i<5;i++)daj('kolor',new THREE.ConeGeometry(.007,.030,4),sin(i*1.257)*.014,n==='tomate'?.062:.068,cos(i*1.257)*.014,i*1.257,1.35,0,0x4f8a34)}
     else if(n==='zanahoria'){daj('gladki',new THREE.ConeGeometry(.024,.19,14).rotateX(PI),0,.02,0,0,0,0,0xe07a28);for(let i=0;i<6;i++)daj('kolor',new THREE.ConeGeometry(.006,.11,4).translate(0,.055,0),0,.115,0,i*1.05,.32,0,0x4f8a34)}
     else if(n==='vela'){for(let i=0;i<4;i++){const a=i*1.571+.4;daj('gladki',walec_(.0125,.0135,.17),sin(a)*.015,.085,cos(a)*.015,0,0,0,0xf4ead0);daj('kolor',walec_(.0014,.0014,.022),sin(a)*.015,.180,cos(a)*.015,0,.2,0,0x3a322a)}daj('kolor',new THREE.TorusGeometry(.030,.0026,5,18).rotateX(PI/2),0,.075,0,0,0,0,0x9a6a3a)}
+    else if(n.startsWith('ropa'))zlozone(+n[4]);
     else if(NOWE.includes(n)){const s=n==='canica'?1.5:1.1;w(macierz(0,0,0,0,0,0,s),()=>ksztalt(n,X.rng(31)))}
     else if(n==='sobre'){daj('kolor',new THREE.BoxGeometry(.13,.085,.004),0,.03,0,0,0,0,0xf1e7d0);daj('kolor',new THREE.BoxGeometry(.020,.024,.0046),.048,.055,.0004,0,0,0,0xb5483a)}
     else{daj('drewno',new THREE.CylinderGeometry(.0065,.0065,.115,6),0,0,0,0,0,0,0xd8a020);daj('drewno',new THREE.ConeGeometry(.0065,.020,6),0,.0675,0,0,0,0,0xe8d0a0);daj('kolor',new THREE.SphereGeometry(.0065,8,6),0,-.058,0,0,0,0,0xc86a6a)}});scena.add(g);return g})();
@@ -164,7 +167,7 @@ export function stworzCharle(G){
   function nakrycia(dt){const d=hypot(ja.x-MESA.x,ja.z-MESA.z);mesa??=stworzMese();if(d>70||ja.jask){mesa.ustaw(nak,1,false);nak=-1;return}const h=S().h,od=obiadOd(S().dz),e=spotkania(S().dz).find(e=>e.n==='obiad'),q=npc.carmen,kl=PONER.includes(q?.zaj)||RECOGER.includes(q?.zaj),cel=h>=od-.42&&h<e.h1+.02?4:0;if(nak<0)nak=h>=od-.1&&h<e.h1+.02?4:0;else if(kl&&q.zajS>.6&&(cel>nak?floor(nak)>=2:Math.ceil(nak)>2)===!!strona(q.zaj)||nak%1)nak=cel>nak?min(floor(nak)+1,nak+dt/2.6):cel<nak?max(Math.ceil(nak)-1,nak-dt/2.6):nak;else if(d>40)nak=cel;mesa.ustaw(nak,h>e.h1?0:pelne(),true)}
   /* co kupujący już trzyma: e – które zakupy, ma – czy towar jest już u niego */
   const kupuje=id=>{const e=wSpotkaniu(id);if(!e?.sp||e.sp===id)return null;const z=linia(e).z,D=z?.D,j=z?.kon?99:z?.j??-1;return{e:e.n+S().dz,rz:D?.rz,ma:!!D?.rz&&(j>D.daj||j===D.daj&&!(D.l[D.daj]?.[3]==='daje'&&(gest(npc[e.sp])?.u??1)<.7))}};
-  return{plan,patrz,oczy,lapy,siedzi,kupuje,powiedz,zeg:()=>zeg,/* zakupy, które właśnie się kończą */zakupy:()=>lista().filter(e=>(e.sp||e.wy)&&S().h>=e.h1-.05&&S().h<e.h1&&st(e).trwa).map(e=>({n:e.n,sp:e.sp,wy:e.wy,kto:e.kto.find(i=>i!==e.sp),m:(e.zd[0]?.D||e.w[0]).m})),trwa:id=>{const e=wSpotkaniu(id);return!!e&&!!st(e).trwa},slychac:()=>teraz()-sluch<6,
+  return{plan,patrz,oczy,lapy,siedzi,kupuje,powiedz,zeg:()=>zeg,/* zakupy, które właśnie się kończą */zakupy:()=>lista().filter(e=>(e.sp||e.wy)&&S().h>=e.h1-.05&&S().h<e.h1&&st(e).trwa).map(e=>({n:e.n,sp:e.sp,wy:e.wy,kto:e.kto.find(i=>i!==e.sp),m:(e.zd[0]?.D||e.w[0]).m})),odbior(){const z=zlecenie(S().dz-1),e=lista().find(e=>e.n==='zakupy:rosa+'+z.kto);return e?{h0:e.h0,h1:e.h1,kto:z.kto,trwa:!!st(e).trwa}:null},trwa:id=>{const e=wSpotkaniu(id);return!!e&&!!st(e).trwa},slychac:()=>teraz()-sluch<6,
     /* kto podchodzi do rozmawiających, zaczyna od ich tematu */
     dolacz(id){const e=wSpotkaniu(id);if(!e||!st(e).trwa)return null;const z=linia(e).z,k=S().dz+e.n+id;if(poszly.has(k)||!z?.D)return null;poszly.add(k);const s=corro.poziom(id);if(s<0||e.daleko)return s<0?'Estábamos hablando nosotros. Pero bueno.':null;return`${s>0?'¡Ven, ven!':'Hola.'} Hablábamos ${G.oCzyms(z.D.t)}. ¿Y tú qué dices?`},
     tyk(dt){zeg+=dt;if(window.BEZ_SPACERU||!npc.paco)return;const {h,dz}=S();for(const n in rzeczy)if(teraz()-(rzeczy[n].c||0)>.2)rzeczy[n].visible=false;nakrycia(dt);

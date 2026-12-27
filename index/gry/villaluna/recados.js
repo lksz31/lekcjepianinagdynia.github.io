@@ -48,7 +48,7 @@ export const SAMO={
   tam:['Está al lado de mi puerta.','Stoi obok moich drzwi.'],dzieki:['¡Muchas gracias!','Bardzo dziękuję!']};
 /* ile posyłek dziennie i które: tak samo na każdym urządzeniu */
 export function naDzis(dz){const r=rng(dz*131+7),l=[...POSYLKI],o=[];while(o.length<3&&l.length){const t=l.splice(floor(r()*l.length),1)[0],R=RODZAJE[t];if(o.some(q=>RODZAJE[q].od===R.od))continue;o.push(t)}return o}
-export function stworzPosylki({ja,S,P,npc,gosc,rozglos,ladunek,corro,rzuca,mow,otwarte,lubGo,zapisz,osoby}){
+export function stworzPosylki({ja,S,P,npc,gosc,rozglos,ladunek,corro,rzuca,mow,otwarte,lubGo,zapisz,osoby,cicho=()=>false}){
   const leza=()=>ladunek.wpis().filter(([,q])=>q.rc&&q.m==='z'),jego=id=>leza().find(([,q])=>RODZAJE[q.t].od===id);let co=0,cisza=8;
   const wolno_=id=>{const q=npc[id];return q&&q.jest!==false&&!q.wDomu&&!q.dom&&!q.iz&&!q.lezy};
   for(const t of POSYLKI)RODZAJE[t].stop=q=>{const id=RODZAJE[q.t].od,n=npc[id];if(!q.rc||!wolno_(id)||hypot(n.x-ja.x,n.z-ja.z)>9)return false;const p=corro.poziom(id);if(p<-1){rzuca(id,...SAMO.sam,1);return true}rzuca(id,...(p<0?SAMO.chlodno:RODZAJE[q.t].prosi),1);P.rcZ=S().dz+q.t;return false};
@@ -67,4 +67,4 @@ export function stworzPosylki({ja,S,P,npc,gosc,rozglos,ladunek,corro,rzuca,mow,o
     tyk(dt){if((cisza-=dt)>0||ja.jask||otwarte())return;cisza=.7;
       for(const t of P.rcOd||[]){const id=RODZAJE[t]?.od,n=npc[id];if(!wolno_(id)||hypot(n.x-ja.x,n.z-ja.z)>4.2||abs(n.y-ja.y)>1.5)continue;P.rcOd=P.rcOd.filter(q=>q!==t);zapisz();rzuca(id,...RODZAJE[t].potem);cisza=9;return}
       /* kto nas lubi, zagaduje, kiedy przechodzimy obok jego posyłki */
-      if(ladunek.mam())return;for(const [,q] of leza()){const R=RODZAJE[q.t],n=npc[R.od],zn=S().dz+q.t;if(q.po||P.rcZ===zn||!wolno_(R.od)||hypot(n.x-ja.x,n.z-ja.z)>5.5||hypot(q.x-ja.x,q.z-ja.z)>9||corro.poziom(R.od)<0)continue;P.rcZ=zn;rzuca(R.od,...R.prosi);cisza=12;return}}}}
+      if(ladunek.mam())return;for(const [,q] of leza()){const R=RODZAJE[q.t],n=npc[R.od],zn=S().dz+q.t;if(q.po||P.rcZ===zn||cicho(R.od)||!wolno_(R.od)||hypot(n.x-ja.x,n.z-ja.z)>5.5||hypot(q.x-ja.x,q.z-ja.z)>9||corro.poziom(R.od)<0)continue;P.rcZ=zn;rzuca(R.od,...R.prosi);cisza=12;return}}}}

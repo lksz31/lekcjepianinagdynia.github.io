@@ -8,7 +8,7 @@ const {THREE,V,macierz,scena,cele,mix}=X,{sin,cos,PI,abs,min,max,hypot,atan2}=Ma
 const C=W.CIOCIA,ZD=W.IZBA.gl/2-.10,OTW=1.72,KLAMKA=1.0,CZAS=1.9;
 const miek=t=>t*t*(3-2*t),obr=(k,c,t)=>k+atan2(sin(c-k),cos(c-k))*t;
 /* którędy ciocia obchodzi dom: przed każdym oknem punkty, przez które do niego idzie (współrzędne domu) */
-const OBCHOD=[{o:[2.7,3.5],d:[[.75,5.5],[.92,4.7]]},{o:[4.5,.9],d:[[4.0,4.05],[5.35,4.0]]},{o:[2.2,-3.5],d:[[5.7,-2.4],[5.3,-4.5]]},{o:[-2.2,-3.5],d:[]},{o:[-4.5,1.6],d:[[-5.3,-4.5],[-5.75,-1.2]]},{o:[-2.7,3.5],d:[[-5.4,4.3]]}],KONIEC=[[-.85,4.75],[0,5.4]];
+const OBCHOD=[{o:[2.7,3.5],d:[[.75,5.5],[.92,4.7]]},{o:[4.5,.9],d:[[4.0,4.05],[5.35,4.0]]},{o:[2.2,-3.5],d:[[5.7,-2.4],[5.3,-4.5]]},{o:[-2.2,-3.5],d:[]},{o:[-4.5,1.6],d:[[-5.3,-4.5],[-5.75,-1.2]]},{o:[-2.7,3.5],ciasno:1,d:[[-5.4,4.3],[-4.6,4.02]]/* między ścianą a maszyną do szycia (costura.js) */}],KONIEC=[[-.85,4.75],[0,5.4]];
 export function stworzCase({npc,ja,S,P,gosc,zrob,rozglos,rozm,cel,DZ,obecni,wCioci,poznaj,zajeta}){
   const M=macierz(C.x,C.y,C.z,C.ry),na=(x,y,z)=>V(x,y,z).applyMatrix4(M),pkt=([x,z])=>{const [a,b]=wCioci(x,z);return{x:a,z:b}};
   /* skrzydło drzwi na zawiasach po lewej stronie, otwiera się do izby */
@@ -25,7 +25,7 @@ export function stworzCase({npc,ja,S,P,gosc,zrob,rozglos,rozm,cel,DZ,obecni,wCio
   /* ---------- obchód ---------- */
   let st=null;
   const trzeba=c=>okna().some(o=>o.kat[0]!==c||o.kat[1]!==c);
-  function zacznij(r){const c=chce(),l=[];let n=0;OBCHOD.forEach(({o,d},i)=>{const q=okno(o),j=q?[1,0].filter(j=>q.kat[j]!==c):[];/* przez rogi idzie się także wtedy, gdy przy oknie nie ma już nic do zrobienia */l.push({d:d.map(pkt),z:j.map(j=>({o:q,j,cel:c}))})});while(l.length&&!l.at(-1).z.length)l.pop();
+  function zacznij(r){const c=chce(),l=[];let n=0;OBCHOD.forEach(({o,d,ciasno},i)=>{const q=okno(o);if(q&&ciasno!==undefined)q.ciasno=ciasno;const j=q?[1,0].filter(j=>q.kat[j]!==c):[];/* przez rogi idzie się także wtedy, gdy przy oknie nie ma już nic do zrobienia */l.push({d:d.map(pkt),z:j.map(j=>({o:q,j,cel:c}))})});while(l.length&&!l.at(-1).z.length)l.pop();
     st={cel:c,l,tr:[],e:0,u:0,t:0,koniec:0};r.zaj=null;r.tr=null;r.dokad=null;r.mpr=null;r.wDomu=true;r.iz={s:'okna',cel:c,e:0}}
   function puszcza(r){st=null;if(r.iz?.s==='okna')r.iz=null;r.wDomu=false;r.k0=W.DRZWI.rosa.k;r.mysl=0}
   function idz(r,dt,tr,v){if(!tr.length)return 0;let c=tr[0],a=c.x-r.x,b=c.z-r.z,d=hypot(a,b);while(d<.13&&tr.length>1){tr.shift();c=tr[0];a=c.x-r.x;b=c.z-r.z;d=hypot(a,b)}if(d<.05){tr.length=0;return 0}

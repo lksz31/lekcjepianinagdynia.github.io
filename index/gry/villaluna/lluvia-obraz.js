@@ -39,7 +39,8 @@ function zbierzDachy(){const m=new Map(),i=new THREE.Matrix4();dachy=[];
     if(d){d.a=max(d.a,n.a+okap);d.b=max(d.b,n.b+okap);d.y=max(d.y,n.y1+.4)}else m.set(k,{x:c.x,z:c.z,c:e[0]/q,s:e[8]/q,a:n.a+okap,b:n.b+okap,y:n.y1+.4})}
   dachy.push(...m.values());const doda=(x,z,ry,a,b,y,ox=0,oz=0)=>dachy.push({x:x+cos(ry)*ox+sin(ry)*oz,z:z-sin(ry)*ox+cos(ry)*oz,c:cos(ry),s:-sin(ry),a,b,y});
   /* wspólna pralnia, płócienny daszek nad straganem i daszek studni */
-  doda(PRAL.x,PRAL.z,PRAL.ry,3.1,2.45,W.ziemia(PRAL.x,PRAL.z)+2.75);doda(-6.6,9.6,2.5,1.44,1.02,W.ziemia(-6.6,9.6)+2.4,0,.04);}
+  doda(PRAL.x,PRAL.z,PRAL.ry,3.1,2.45,W.ziemia(PRAL.x,PRAL.z)+2.75);doda(-6.6,9.6,2.5,1.44,1.02,W.ziemia(-6.6,9.6)+2.4,0,.04);
+  /* daszek nad maszyną cioci (costura.js) */doda(W.CIOCIA.x,W.CIOCIA.z,W.CIOCIA.ry,1.53,1.18,W.CIOCIA.y+2.42,-3.10,4.82);}
 const pod=(d,x,z)=>{const p=x-d.x,q=z-d.z;return abs(d.c*p+d.s*q)<d.a&&abs(-d.s*p+d.c*q)<d.b};
 /* czy nad tym miejscem jest dach */
 export const podDachem=(x,z,y=-99)=>{if(!dachy)zbierzDachy();for(const d of dachy)if(y<d.y&&pod(d,x,z))return d;return null};

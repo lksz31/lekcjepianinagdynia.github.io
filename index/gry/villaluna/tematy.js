@@ -218,6 +218,11 @@ Uy, se me ha olvidado.|olvidar|zapomnieć|no olvidado verdad perdón
 ¿Quién te paga por el faro?|el sueldo|pensja|pagar faro gobierno sobre dinero luz
 ¿Qué esperas?|esperar|czekać|esperas barco vela muelle llega Marina
 ¿Qué vendes hoy?|vender|sprzedawać|vendes caja chocolate jabón hilo canicas cuánto
+¿Te ayudo con la costura?|la costura|szycie|ayudar ayudo coser costura aguja enhebrar hilo
+¿De quién es esta ropa?|la ropa|ubranie|ropa quién camisa falda chaleco delantal chaqueta blusa dueño
+¿Quién te enseñó a coser?|coser|szyć|enseñar enseñó aprender aprendiste coser madre quién
+¿Te pagan por coser?|pagar|płacić|pagan pagar dinero monedas cobrar cuánto coser
+¿Cómo funciona la máquina?|la máquina de coser|maszyna do szycia|funciona máquina pedal rueda cómo
 ¿Cómo haces las velas?|la cera|wosk|hacer velas mojar hilo mecha palo cómo
 ¿Quién te compra velas?|vender|sprzedać|comprar compra velas quién vende cliente vecinos
 ¿Te falta algo?|la despensa|spiżarnia; zapasy|faltar necesitar quedar comida despensa
