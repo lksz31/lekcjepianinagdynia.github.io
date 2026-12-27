@@ -7,26 +7,33 @@ const SR=window.SpeechRecognition||window.webkitSpeechRecognition,MOZE=!!(window
 const CZYSC=t=>t.toLowerCase().replace(/[^\p{L} ]+/gu,' ').replace(/\s+/g,' ').trim();
 const ZDALNY=/Android/i.test(navigator.userAgent);
 /* próbki z mikrofonu zbierają się w osobnym wątku dźwięku, więc rysowanie świata ich nie gubi */
-const WORKLET="registerProcessor('villaluna-ucho',class extends AudioWorkletProcessor{constructor(){super();this.b=new Float32Array(4096);this.n=0}process(i){const a=i[0]&&i[0][0];if(a)for(let k=0;k<a.length;k++){this.b[this.n++]=a[k];if(this.n===4096){this.port.postMessage(this.b);this.b=new Float32Array(4096);this.n=0}}return true}})";
+const WORKLET="registerProcessor('villaluna-ucho',class extends AudioWorkletProcessor{constructor(){super();this.b=new Float32Array(4096);this.n=0}process(i){const a=i[0]&&i[0][0];if(a)for(let k=0;k<a.length;k++){this.b[this.n++]=a[k];if(this.n===4096){this.port.postMessage({a:this.b,t:currentTime+k/sampleRate});this.b=new Float32Array(4096);this.n=0}}return true}})";
+
+/* drugie przejście zna tylko słowa z kartki, więc z każdego zdania umie zrobić coś z tych słów («no me gusta el pescado» → «me gusta el resfriado»).
+   Liczy się dopiero wtedy, gdy wyszła z niego cała odpowiedź z kartki, podobna do tego, co padło, i tak samo twierdząca albo przecząca */
+const NIE=/(^| )(no|nunca|nada|nadie|ni|tampoco|sin)(?= |$)/g;
+export function toOdpowiedz(d,tekst,L){if(!d.tekst||!(d.pew>.6)||!L.includes(CZYSC(d.tekst)))return false;if((d.tekst.match(NIE)||[]).length!==(tekst.match(NIE)||[]).length)return false;const a=brzmi(d.tekst).replace(/ /g,''),b=brzmi(tekst).replace(/ /g,'');return odl(a,b)<=Math.max(a.length,b.length)*.5}
 
 function stworzUcho(){
-  let robot=null,wcz=null,p=0,nr=0,cb=null,akt=0,tlo=null,szczyt=0,/* tłumik szumu w przeglądarce razem z szumem wycina ciche mówienie, więc włącza się dopiero w głośnym pokoju */tlumik=false,glosno=0,strum=null,wezly=null,zegZw=0,cisza0=0,otw=null,czekaDrugi=null;const prog=stworzProg(),U={blad:null,gotowe:false,ram:0,get postep(){return p},get slucha(){return !!akt&&!!strum}};
+  let robot=null,wcz=null,p=0,nr=0,cb=null,akt=0,tlo=null,szczyt=0,/* tłumik szumu w przeglądarce razem z szumem wycina ciche mówienie, więc włącza się dopiero w głośnym pokoju */tlumik=false,glosno=0,strum=null,wezly=null,zegZw=0,cisza0=0,otw=null,czekaDrugi=null,/* ostatnie dwie sekundy z mikrofonu, zanim gra zaczęła słuchać: kto odpowiada od razu, nie traci początku */zapas=[],odCzasu=0;const prog=stworzProg(),U={blad:null,gotowe:false,ram:0,get postep(){return p},get slucha(){return !!akt&&!!strum}};
   U.wczytaj=naPostep=>{U.naPostep=naPostep||U.naPostep;return wcz??=new Promise((ok,zle)=>{try{robot=new Worker(new URL('./sluch/robotnik.js',import.meta.url))}catch(e){U.blad='robot';return zle(e)}
     robot.onerror=e=>{U.blad='robot';zle(e)};robot.onmessage=({data:d})=>{if(d.t==='postep'){p=d.p;U.naPostep?.(p)}else if(d.t==='gotowe'){U.gotowe=true;U.ram=d.ram;ok()}else if(d.t==='blad'){console.warn('słuch:',d.b);if(!U.gotowe){U.blad=d.b;zle(Error(d.b))}}else if(d.t==='drugi'){czekaDrugi?.(d);czekaDrugi=null}else if(d.nr===akt&&cb){if(d.t==='kon'&&tlo&&tlo.nag)Object.assign(d,tlo.nag);cb(d.t,d.tekst,d)}};robot.postMessage({t:'wczytaj'})})};
   /* słuchanie w tle: do rozpoznawania idzie tylko głos, który wystaje ponad szum pokoju (prog-glosu.js); głośność wypowiedzi to średnia z jej najgłośniejszych kawałków */
   function wTle(a,sr,m){const dl=a.length/sr;if(tlo.gluche?.()){U.cisza=.25;if(prog.mowi){robot.postMessage({t:'stop'});robot.postMessage({t:'start',nr:akt,sr})}prog.zeruj();return}if((U.cisza=(U.cisza||0)-dl)>0)return;
     const w=prog.tlem(a,sr,tlo.zwykle?.());U.db=w.db;U.szum=prog.szum;if(!prog.mowi)pokoj(dl);if(w.pocz)szczyt=0;if(w.ida.length)szczyt=Math.max(szczyt,m);for(const b of w.ida)robot.postMessage({t:'dzw',a:b},[b.buffer]);if(w.kon!==undefined){tlo.nag={db:w.kon,szum:prog.szum,szczyt};robot.postMessage({t:'pusc'})}}
-  function pokoj(dl){glosno=!tlumik&&prog.szum>-54?glosno+dl:0;if(glosno>4){tlumik=true;glosno=0;prog.odNowa();zamknijMik();otworzMik().catch(()=>{})}}
-  function zamknijMik(){clearTimeout(zegZw);const w=wezly,s=strum;wezly=strum=null;try{w?.zr.disconnect();w?.u.disconnect();w?.g.disconnect();if(w?.u.port)w.u.port.onmessage=null}catch{}for(const t of s?.getTracks()||[])t.stop()}
-  async function otworzMik(){clearTimeout(zegZw);if(otw)await otw.catch(()=>{});const cichy=!!tlo;if(strum?.getAudioTracks()[0]?.readyState==='live'&&strum.cichy===cichy&&strum.tlumik===tlumik)return;return otw=(async()=>{zamknijMik();const k=window.Glosnia.obudz();if(!k)throw Error('ctx');
-    const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:tlumik,autoGainControl:!cichy}});s.cichy=cichy;s.tlumik=tlumik;if(k.state!=='running')await Promise.race([k.resume().catch(()=>{}),new Promise(r=>setTimeout(r,800))]);
-    const zr=k.createMediaStreamSource(s),g=k.createGain();g.gain.value=0;let u;const wez=a=>{if(!akt)return;let m=0;for(let i=0;i<a.length;i+=8)m=Math.max(m,Math.abs(a[i]));if(tlo)return wTle(a,k.sampleRate,m);/* mikrofon, który oddaje samo zero, trzeba otworzyć od nowa */cisza0=m?0:cisza0+a.length/k.sampleRate;U.glosnosc=m;if(cisza0>3){cisza0=-6;zamknijMik();otworzMik().catch(()=>{});return}/* cichy głos dochodzi do rozpoznawania tak samo mocny jak zwykły */prog.rozmowa(a,k.sampleRate);pokoj(a.length/k.sampleRate);robot.postMessage({t:'dzw',a},[a.buffer])};
-    if(k.audioWorklet){if(!k.villaUcho){const url=URL.createObjectURL(new Blob([WORKLET],{type:'text/javascript'}));await k.audioWorklet.addModule(url);URL.revokeObjectURL(url);k.villaUcho=1}u=new AudioWorkletNode(k,'villaluna-ucho',{numberOfInputs:1,numberOfOutputs:1,channelCount:1,channelCountMode:'explicit'});u.port.onmessage=e=>wez(e.data)}
-    else{u=k.createScriptProcessor(4096,1,1);u.onaudioprocess=e=>wez(e.inputBuffer.getChannelData(0).slice())}
-    zr.connect(u);u.connect(g);g.connect(k.destination);strum=s;wezly={zr,u,g};if(!cb){clearTimeout(zegZw);zegZw=setTimeout(zamknijMik,3000)}})().finally(()=>{otw=null})}
-  U.start=async(f,o)=>{const n=++nr;cb=f;akt=0;tlo=o?.tlo?o:null;prog.zeruj();clearTimeout(zegZw);await Promise.all([U.wczytaj(),otworzMik()]);if(n!==nr)return false;cisza0=0;akt=n;U.mial=true;robot.postMessage({t:'start',nr:n,sr:window.Glosnia.ctx().sampleRate});return true};
+  /* tylko w tle: w rozmowie mikrofonu nie wolno zamknąć w pół słowa */function pokoj(dl){glosno=!tlumik&&prog.szum>-54?glosno+dl:0;if(glosno>4){tlumik=true;glosno=0;prog.odNowa();zamknijMik();otworzMik().catch(()=>{})}}
+  function zamknijMik(){clearTimeout(zegZw);zapas=[];const w=wezly,s=strum;wezly=strum=null;try{w?.zr.disconnect();w?.u.disconnect();w?.g.disconnect();if(w?.u.port)w.u.port.onmessage=null}catch{}for(const t of s?.getTracks()||[])t.stop()}
+  async function otworzMik(){clearTimeout(zegZw);if(otw)await otw.catch(()=>{});/* ten sam mikrofon dla nasłuchu w tle i dla rozmowy: otwieranie go od nowa trwa w tablecie nawet pół sekundy i zjada początek zdania */if(strum?.getAudioTracks()[0]?.readyState==='live'&&strum.tlumik===tlumik)return;return otw=(async()=>{zamknijMik();const k=window.Glosnia.obudz();if(!k)throw Error('ctx');
+    const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:tlumik,autoGainControl:false}});s.tlumik=tlumik;if(k.state!=='running')await Promise.race([k.resume().catch(()=>{}),new Promise(r=>setTimeout(r,800))]);
+    const zr=k.createMediaStreamSource(s),g=k.createGain();g.gain.value=0;let u;const wez=(a,t)=>{if(!akt){zapas.push([a,t]);if(zapas.length>24)zapas.shift();return}let m=0;for(let i=0;i<a.length;i+=8)m=Math.max(m,Math.abs(a[i]));if(tlo)return wTle(a,k.sampleRate,m);/* mikrofon, który oddaje samo zero, trzeba otworzyć od nowa */cisza0=m?0:cisza0+a.length/k.sampleRate;U.glosnosc=m;if(cisza0>3){cisza0=-6;zamknijMik();otworzMik().catch(()=>{});return}/* mówi ktoś z gry: jego słowa nie są odpowiedzią */if(U.gluche?.())return;/* cichy głos dochodzi do rozpoznawania tak samo mocny jak zwykły */prog.rozmowa(a,k.sampleRate,U.zwykle?.());robot.postMessage({t:'dzw',a},[a.buffer])};
+    if(k.audioWorklet){if(!k.villaUcho){const url=URL.createObjectURL(new Blob([WORKLET],{type:'text/javascript'}));await k.audioWorklet.addModule(url);URL.revokeObjectURL(url);k.villaUcho=1}u=new AudioWorkletNode(k,'villaluna-ucho',{numberOfInputs:1,numberOfOutputs:1,channelCount:1,channelCountMode:'explicit'});u.port.onmessage=e=>wez(e.data.a,e.data.t)}
+    else{u=k.createScriptProcessor(4096,1,1);u.onaudioprocess=e=>wez(e.inputBuffer.getChannelData(0).slice(),k.currentTime)}
+    zr.connect(u);u.connect(g);g.connect(k.destination);U.wez=wez;strum=s;wezly={zr,u,g};if(!cb){clearTimeout(zegZw);zegZw=setTimeout(zamknijMik,30000)}})().finally(()=>{otw=null})}
+  U.start=async(f,o)=>{const n=++nr;cb=f;akt=0;tlo=o?.tlo?o:null;prog.zeruj();clearTimeout(zegZw);await Promise.all([U.wczytaj(),otworzMik()]);if(n!==nr)return false;cisza0=0;akt=n;U.mial=true;const k=window.Glosnia.ctx();robot.postMessage({t:'start',nr:n,sr:k.sampleRate});/* o.od: od kiedy w pokoju jest cicho po głosie postaci; to, co padło od tamtej chwili, też jest odpowiedzią */const z=zapas;zapas=[];if(o?.od){const od=k.currentTime-(performance.now()-o.od)/1000,pol=2048/k.sampleRate;for(const [a,t] of z)if(t-pol>od)U.wez?.(a,t)}return true};
   /* po rozmowie mikrofon gaśnie sam, ale między kwestiami zostaje otwarty */
-  U.stop=(od=6000)=>{nr++;cb=null;if(akt)robot?.postMessage({t:'stop'});akt=0;clearTimeout(zegZw);if(strum||otw)zegZw=setTimeout(zamknijMik,od)};
+  U.stop=(od=30000)=>{nr++;cb=null;if(akt)robot?.postMessage({t:'stop'});akt=0;clearTimeout(zegZw);if(strum||otw)zegZw=setTimeout(zamknijMik,od)};
+  /* postać dopiero mówi, a mikrofon już się otwiera, żeby był gotowy, zanim ona skończy; tylko gdy jest na niego zgoda */
+  U.grzej=()=>{if((U.mial||U.zgoda)&&!U.blad)otworzMik().catch(()=>{})};
   U.pusc=()=>{if(akt)robot.postMessage({t:'pusc'})};
   U.drugi=slowa=>new Promise(ok=>{czekaDrugi?.({tekst:'',pew:0});czekaDrugi=ok;robot.postMessage({t:'drugi',nr,slowa});setTimeout(()=>{if(czekaDrugi===ok){czekaDrugi=null;ok({tekst:'',pew:0})}},2500)});
   document.addEventListener('visibilitychange',()=>{if(document.hidden){U.stop(0)}});return U}
@@ -49,14 +56,17 @@ export function stworzSluch({P,dotyk,zapisz,Glos,Lektor,el,brak}){
   /* w rozmowie całe zdanie stoi na kartce (zdanko.js), więc przycisk mikrofonu go nie powtarza */
   const uslysz=t=>{const p=document.querySelector('section:not([hidden]) .slysze');p?.dataset.roz?pokazS('slucham'):napiszS(`«${t}»`)};
   const samMik=()=>P.mik===undefined?!Glos().wlaczony():!!P.mik,samRusza=()=>wRozmowie&&samMik(),NA_ZNAK=()=>dotyk?'🎤 Toca y habla':wRozmowie?'🎤 Mantén T y habla':'🎤 Haz clic y habla',DOTKNIJ=()=>dotyk?'🎤 Toca aquí y habla':'🎤 Haz clic aquí y habla',BLOK='El micrófono está bloqueado. Dale permiso y toca aquí.',PISZ='No tengo micrófono. Escribe, o toca un tema.';
-  function przestan(){sluchacz=null;lista=null;wylaczMik()}
+  function przestan(){sluchacz=null;lista=null;wylaczMik();cicho()}
+  /* gdy gra słucha, świat milknie: z głośnika tabletu ptaki, morze i muzyka wpadają prosto do mikrofonu i zagłuszają mówiącego.
+     W rozmowie, gdy mówi postać, świat jest tylko trochę cichszy */
+  function cicho(){window.Glosnia?.scisz?.('sluch',rozp&&!P.reka?.08:sluchacz&&wRozmowie&&samRusza()&&slyszy()&&!P.reka?.25:1)}
   /* w trakcie słuchania odezwał się ktoś z gry: mikrofon milknie na ten czas, żeby go nie zapisać, i wraca */
   function poGlosie(){const f=sluchacz;if(!f||!rozp)return;wylaczMik();Lektor().potem(()=>{if(sluchacz===f)wlaczMik()})}
-  function wylaczMik(){const r=rozp;rozp=null;if(r==='ucho'){ucho.stop();Glos().odzyskaj()}else if(r){r.onresult=r.onerror=r.onend=null;clearTimeout(r.zeg);try{r.abort()}catch{}Glos().odzyskaj()}if(r&&r!=='ucho')bezPomocy()}
+  function wylaczMik(){const r=rozp;rozp=null;if(r)cicho();if(r==='ucho'){ucho.stop();Glos().odzyskaj()}else if(r){r.onresult=r.onerror=r.onend=null;clearTimeout(r.zeg);try{r.abort()}catch{}Glos().odzyskaj()}if(r&&r!=='ucho')bezPomocy()}
   /* słucha, dopóki kartka jest w łapach; f(teksty, koniec zdania) → true, gdy odpowiedź padła; slowa: odpowiedzi do wyboru.
      Sam mikrofon włącza się tylko w rozmowie, kiedy przychodzi nasza kolej. Przy rzeczach, zdjęciach i słówkach czeka na dotknięcie. */
-  function sluchaj(f,rozmowa=false,slowa=null){if(!f.zdanko){const g=f;f=(t,k)=>g(bezPunto(t),k)}naZajecie?.();przestan();sluchacz=f;lista=slowa;cisza=0;wRozmowie=!!rozmowa;if(!slyszy()||P.reka)return;/* mikrofon czeka, aż lektor skończy, żeby nie słyszał jego głosu */if(samRusza())Lektor().potem(()=>{if(sluchacz===f)wlaczMik()});else pokazS('znak')}
-  function wlaczMik(){if(!slyszy()||P.reka||!sluchacz||rozp)return;terazWlasny()?wlaczUcho():wlaczSR()}
+  function sluchaj(f,rozmowa=false,slowa=null){if(!f.zdanko){const g=f;f=(t,k)=>g(bezPunto(t),k)}naZajecie?.();przestan();sluchacz=f;lista=slowa;cisza=0;wRozmowie=!!rozmowa;if(!slyszy()||P.reka)return;/* mikrofon czeka, aż lektor skończy, żeby nie słyszał jego głosu */if(samRusza()){cicho();if(wlasny())ucho.grzej();Lektor().potem(()=>{if(sluchacz===f)wlaczMik()})}else pokazS('znak')}
+  function wlaczMik(){if(!slyszy()||P.reka||!sluchacz||rozp)return;terazWlasny()?wlaczUcho():wlaczSR();cicho()}
 
   /* ---------- własny słuch ---------- */
   function wlaczUcho(){const f=sluchacz;rozp='ucho';Glos().oddaj();const nasz=()=>rozp==='ucho'&&sluchacz===f;pokazS(ucho.gotowe?'slucham':'gotuje');
@@ -65,8 +75,8 @@ export function stworzSluch({P,dotyk,zapisz,Glos,Lektor,el,brak}){
       if(t==='cz'){uslysz(tekst);if(!praca)daj([tekst],false);return}
       /* na kartce polecenie («punto», «perdona») oddziela się od zdania, zanim drugie przejście porówna je z odpowiedziami */let co=null;if(f.zdanko){f.czekaj();const r=koniecZdania([tekst],true);if(r.co&&!r.t.length||r.co==='perdona')return void daj([tekst],true);if(r.co){co=r.co;tekst=r.t[0]}}else if(daj([tekst],false))return;const L=(typeof lista==='function'?lista():lista||[]).map(CZYSC).filter(Boolean);let l=[tekst];
       /* drugie przejście: czy to nie jest któraś z odpowiedzi, które widać */
-      if(L.length){praca=1;const d=await ucho.drugi(co?[...L,...L.map(x=>x+' punto'),'punto']:L);praca=0;if(!nasz())return;if(co)d.tekst=polecenie(d.tekst).t;const a=brzmi(d.tekst).replace(/ /g,''),b=brzmi(tekst).replace(/ /g,'');if(d.tekst&&d.pew>.55&&odl(a,b)<=Math.max(a.length,b.length)*.55)l=[d.tekst,tekst]}
-      uslysz(l[0]);if(co)f(l,true,co);else daj(l,true)}).then(ok=>{if(ok&&nasz()){zablok=niema=false;pokazS('slucham')}}).catch(e=>{if(!nasz())return;rozp=null;Glos().odzyskaj();
+      if(L.length){praca=1;const d=await ucho.drugi(co?[...L,...L.map(x=>x+' punto'),'punto']:L);praca=0;if(!nasz())return;if(co)d.tekst=polecenie(d.tekst).t;if(toOdpowiedz(d,tekst,L))l=[d.tekst,tekst]}
+      uslysz(l[0]);if(co)f(l,true,co);else daj(l,true)},{od:Lektor().ucichl?.()||0}).then(ok=>{if(ok&&nasz()){zablok=niema=false;pokazS('slucham')}}).catch(e=>{if(!nasz())return;rozp=null;Glos().odzyskaj();
         if(ucho.blad){if(SR&&!odmowa){pokazS('dotknij');return}nieMa();return pokazS('pisz')}
         const n=e&&e.name;zablok=n==='NotAllowedError'||n==='SecurityError';if(zablok||n==='NotFoundError')nieMa();pokazS(zablok?'blok':n==='NotFoundError'?'pisz':'dotknij')})}
 

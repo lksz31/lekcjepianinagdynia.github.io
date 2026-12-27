@@ -2,8 +2,12 @@
    a w każdym wyzwaniu trochę inna: instrumenty, rytm, melodia, ozdobniki, tempo i dynamika. Żadnych plików. */
 /* jedno wyjście dźwięku dla muzyki i efektów; telefony pozwalają na dźwięk dopiero po dotknięciu strony */
 window.Glosnia=(function(){
-  let ctx=null;
-  return {obudz(){try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();if(ctx.state!=='running')ctx.resume().catch(()=>{})}catch(e){}return ctx},ctx:()=>ctx};
+  let ctx=null,g=null,ile=1;const prosby=new Map();
+  /* wszystko w grze gra do ctx.destination; pod tą nazwą stoi tu wspólny regulator, więc całą grę można ściszyć jednym ruchem */
+  function nowy(){ctx=new (window.AudioContext||window.webkitAudioContext)();try{g=ctx.createGain();g.gain.value=ile;g.connect(ctx.destination);Object.defineProperty(ctx,'destination',{value:g,configurable:true})}catch(e){g=null}}
+  return {obudz(){try{if(!ctx)nowy();if(ctx.state!=='running')ctx.resume().catch(()=>{})}catch(e){}return ctx},ctx:()=>ctx,
+    /* kto prosi o ciszę i jak głęboką (1 – wcale); liczy się najcichsza prośba. Głos mieszkańców idzie osobno i zostaje, jaki był */
+    scisz(kto,x=1,tau){if(x<1)prosby.set(kto,x);else if(!prosby.delete(kto))return;const n=Math.min(1,...prosby.values());if(n===ile)return;const w=n<ile;ile=n;if(g)g.gain.setTargetAtTime(n,ctx.currentTime,tau??(w?.07:.6))},ile:()=>ile};
 })();
 window.stworzMuzyke=function(api){
 'use strict';
