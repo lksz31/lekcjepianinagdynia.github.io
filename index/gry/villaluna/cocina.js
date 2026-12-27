@@ -10,6 +10,7 @@ import {W_,kij,obrecz} from './obejscia.js';
 import {GODZ} from './czas.js';
 import {wiatr} from './wiatr.js';
 import {chleb} from './pan.js';
+import {ksztalt} from './bultos.js';
 import {KUCHARZE,CZYNY,NAZWY,JARZYNY,FRIEGA} from './cocina-dane.js';
 import {stworzFregado,SLOWA_FREGADO} from './fregado.js';
 const {THREE,V,rng,macierz,daj,grupa,klocek,walec,toczony,kl,mix,scena}=X,{sin,cos,PI,abs,min,max,hypot,floor,atan2,sqrt}=Math,PR=.16;
@@ -87,7 +88,7 @@ const BUKA=()=>[0,1,2,3,4,5].map(i=>grupa(()=>{const a=i/6,b=(i+1)/6,L=.42,f=u=>
 const PRO=[[.006,0],[.010,-.09],[.055,-.15],[.088,-.22],[.082,-.29],[.040,-.335],[.004,-.345]];
 const SIATKA=rz=>{const g=grupa(()=>{const N=11,M=12,f=u=>{const a=u*(PRO.length-1),i=min(PRO.length-2,floor(a)),e=a-i;return[mix(PRO[i][0],PRO[i+1][0],e),mix(PRO[i][1],PRO[i+1][1],e)]};for(const s of [-1,1])for(let j=0;j<N;j++)for(let i=0;i<M;i++){const [ra,ya]=f(.17+.83*i/M),[rb,yb]=f(.17+.83*(i+1)/M),a=j/N*2*PI+s*i*.30,b=a+s*.30,p=V(sin(a)*ra,ya,cos(a)*ra),q=V(sin(b)*rb,yb,cos(b)*rb),d=q.clone().sub(p),l=new THREE.CylinderGeometry(.0021,.0021,d.length(),4);l.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(V(0,1,0),d.normalize()));daj('kolor',l,(p.x+q.x)/2,(p.y+q.y)/2,(p.z+q.z)/2,0,0,0,0xd8483a)}
     for(const e of [-1,1]){kij(0,0,e*.010,e*.006,-.10,e*.012,.0035,0xd8483a,'kolor');daj('kolor',obrecz(.013,.0035,10),e*.004,-.006,0,0,0,0,0xc03a30)}});
-  const t=grupa(()=>{if(rz==='pan'){X.w(macierz(.012,-.150,-.024,0,0,.16),()=>chleb('barra',0,0,0,PI/2,1,0,0,PI/2))}else for(let i=0;i<6;i++){const a=i*2.4,d=i<3?.038:.036,y=i<3?-.325:-.262;X.w(macierz(sin(a)*d,y,cos(a)*d,a,rz==='zanahoria'?-1.2:0,0,.86),()=>W_[rz]?.())}});g.add(t);scena.add(g);g.tresc=t;return g};
+  const t=grupa(()=>{if(rz==='pan'){X.w(macierz(.012,-.150,-.024,0,0,.16),()=>chleb('barra',0,0,0,PI/2,1,0,0,PI/2))}else if(rz==='sardina'){for(let i=0;i<3;i++)X.w(macierz((i-1)*.030,-.285-i%2*.02,(i-1)*.012,.4+i*.5,0,1.25+i*.12),()=>ksztalt('sardina',X.rng(5+i)))}else for(let i=0;i<6;i++){const a=i*2.4,d=i<3?.038:.036,y=i<3?-.325:-.262;X.w(macierz(sin(a)*d,y,cos(a)*d,a,rz==='zanahoria'?-1.2:0,0,.86),()=>W_[rz]?.())}});g.add(t);scena.add(g);g.tresc=t;return g};
 const MARCHEW=()=>[0,1,2,3,4,5,6].map(i=>plaster('zanahoria',i));
 
 export function stworzCocina(G){
@@ -194,7 +195,7 @@ export function stworzCocina(G){
 
   /* ---------- zakupy: siatka w lewej łapie, droga do domu, wykładanie na blat ---------- */
   const siatki={},siatka=(id,rz)=>{const k=id+rz;return siatki[k]??=SIATKA(rz)};let march=null;
-  const RZ={naranja:'naranja',tomate:'tomate',zanahoria:'zanahoria',bollo:'pan'};
+  const RZ={naranja:'naranja',tomate:'tomate',zanahoria:'zanahoria',bollo:'pan',sardina:'sardina'};
   function zakupy(id,q,dt){let z=zak[id];const k=G.charla.kupuje(id);if(k&&k.ma&&RZ[k.rz]&&(!z||z.e!==k.e)){if(z)koniecZ(id);z=zak[id]={e:k.e,rz:RZ[k.rz],dz:S().dz,st:'kupuje',n:0,t:0,cz:0};if(id==='duende'){z.st='kupuje'}else z.g=siatka(id,z.rz)}
     if(!z)return;if(z.dz!==S().dz&&!(z.st==='idzie'))return koniecZ(id);const K=kuchnie[dom(id)],u=q.h/q.s;z.n=min(1,z.n+dt/1.3);q.wSiatce=!!z.g&&z.n>.5;fig(q);_i.copy(q.b.m.matrixWorld).invert();
     if(id==='duende')return chrup(id,q,z,k,dt);

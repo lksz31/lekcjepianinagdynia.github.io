@@ -290,7 +290,7 @@ export function okolica(){
   sciana(PX-1.3,-71,PX-1.3,-85.4,.05);sciana(PX-1.3,-85.4,PX+4.3,-85.4,.05);sciana(PX+1.3,-71,PX+1.3,-79.1,.05);sciana(PX+1.3,-79.1,PX+4.3,-79.1,.05);sciana(PX+4.3,-79.1,PX+4.3,-85.4,.05);
   choza({szyld,drzwi,skrzynka});
   const lodkaM=(x,z,k,kol,zagiel)=>{const g=lodka(kol,zagiel);g.position.set(x,MORZE,z);g.rotation.y=k;g.userData.f=x;scena.add(g);lodzie.push(g)};
-  lodkaM(PX+2.6,-76,.1,0x2f6a9a);lodkaM(PX-2.65,-72,-.06,0xb8382c);lodkaM(20,-190,1.2,0xf0e6d0,1);lodkaM(-60,-260,.6,0x2f6a9a,1);lodkaM(110,-240,2,0xb8382c,1);cele.push({es:'el barco',pl:'łódź',p:V(PX+2.6,MORZE+.5,-76),r:1.6,q:V(PX+2.6,MORZE+1.5,-76),dal:60},{es:'la vela del barco',pl:'żagiel',p:V(20,-22,-190),r:5,q:V(20,-20,-190),duzy:1});
+  lodkaM(PX-2.65,-72,-.06,0xb8382c);lodkaM(20,-190,1.2,0xf0e6d0,1);lodkaM(-60,-260,.6,0x2f6a9a,1);lodkaM(110,-240,2,0xb8382c,1);/* niebieska łódka Mariny pływa naprawdę: pesca.js */cele.push({es:'el barco',pl:'łódź',p:V(PX-2.65,MORZE+.5,-72),r:1.5,q:V(PX-2.65,MORZE+1.4,-72),dal:60},{es:'la vela del barco',pl:'żagiel',p:V(20,-22,-190),r:5,q:V(20,-20,-190),duzy:1});
   // parasol na plaży; muszle, które można zbierać, są w conchas.js
   w(macierz(60.6,H(60.6,-64.4),-64.4),()=>{daj('drewno',walec(.03,.03,2.3,8),0,1.1,0,0,0,.1);const g=new THREE.ConeGeometry(1.4,.5,12,1,true);daj('kolor',g,-.12,2.2,0,0,0,.1,0xe8b83a);daj('kolor',klocek(.8,.02,1.8),1.1,.04,.2,.2,0,0,0x2f8a9a);slowo('la sombrilla','parasol plażowy',0,2,0,1,2.8);slowo('la toalla','ręcznik',1.1,.1,.2,.6,.5)});
   for(let i=0;i<24;i++)R();

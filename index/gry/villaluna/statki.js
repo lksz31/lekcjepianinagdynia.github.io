@@ -10,6 +10,7 @@ import * as W from './swiat.js';
 import {lina} from './most.js';
 import {worekG} from './izby.js';
 import {rodzaj} from './ladunek.js';
+import {KOLEJ} from './pesca-dane.js';
 const {THREE,V,w,macierz,daj,grupa,klocek,decha,walec,toczony,scena,cele,rng,mix,gl,kl,MORZE}=X,{sin,cos,atan2,hypot,abs,max,min,PI}=Math;
 const kul=(q,a=1,b=1,c=1,n=12)=>new THREE.SphereGeometry(q,n,max(6,n*.7|0)).scale(a,b,c),pier=(R,g,n=20)=>new THREE.TorusGeometry(R,g,6,n).rotateX(PI/2);
 /* ---------- towary ---------- */
@@ -33,6 +34,12 @@ rodzaj('tizas',{es:'las tizas',pl:'kreda (kawałki)',w:.38,h:.24,d:.32,dla:'luis
  pyt:['¿Para quién son las tizas?','Dla kogo jest ta kreda?'],komu:['Las tizas son para Luis, el maestro.','Kreda jest dla Luisa, nauczyciela.'],moje:['Son para la escuela. Aquí dibujamos mucho.','To do szkoły. Dużo tu rysujemy.'],dzieki:['¡Tizas de colores! Mañana dibujamos un pez azul.','Kolorowa kreda! Jutro rysujemy niebieską rybę.']});
 /* co przypływa: pięć rzeczy, za każdym rejsem trochę inne; Rosa i sąsiedzi z rynku nie dostają dwa razy z rzędu tego samego */
 const TOWARY=['sal','clavos','cera','aceite','papel','semillas','cafe','tizas'],REJS=n=>[0,1,2,3,4].map(i=>TOWARY[(n*5+i)%TOWARY.length]);
+/* co odpływa na sprzedaż: następnego dnia ta osoba odbiera od Mariny pieniądze (pesca.js) */
+const krzeslo=()=>{for(const q of [-1,1]){daj('drewno',klocek(.030,.30,.030),q*.13,.15,.12,0,0,0,0xb98a55);daj('drewno',klocek(.030,.62,.030),q*.13,.31,-.13,0,0,0,0xb98a55);daj('drewno',klocek(.022,.022,.24),q*.13,.14,0,0,0,0,0xa57a48)}for(let i=0;i<3;i++)daj('drewno',decha(.30,.018,.090),0,.305,-.092+i*.094,0,0,0,0xc99a62);for(const y of [.42,.52])daj('drewno',decha(.25,.055,.016),0,y,-.13,0,0,0,0xc99a62)};
+const WYWOZ={pedro(){w(macierz(-.40,0,-.70,.15),krzeslo);w(macierz(.12,0,-.62,-.10),krzeslo);w(macierz(-.13,.62,-.70,.05,0,PI),krzeslo);daj('lina',new THREE.TorusGeometry(.33,.010,6,26).rotateX(PI/2).scale(1.15,1,.62),-.14,.36,-.68,0,0,0,0xb99a68)},
+ maria(){for(const [x,z,y] of [[-.36,-.72,0],[.24,-.70,0]])w(macierz(x,y,z,.08-x*.1),()=>{sk(.50,.20,.40,0xcfb184);for(const [a,b] of [[-.115,-.075],[.115,-.080],[0,.085]]){daj('gladki',toczony([[0,.03],[.082,.03],[.092,.055],[.092,.115],[.082,.140],[0,.142]],24),a,.04,b,0,0,0,0xe8c264);daj('kolor',walec(.030,.030,.002,14),a,.183,b,0,0,0,0xb5483a)}})},
+ paco(){for(const [x,z,k,c] of [[-.34,-.76,.1,0x4f7fa8],[.10,-.70,-.2,0xb5483a],[-.10,-.24,.4,0xe0b040]]){daj('metal',walec(.150,.150,.18,26),x,.09,z,k,0,0,c);daj('metal',walec(.156,.156,.035,26),x,.195,z,k,0,0,0xd8cfb8);daj('lina',new THREE.TorusGeometry(.152,.005,5,24).rotateX(PI/2),x,.10,z,0,0,0,0xe8d8b0);daj('lina',new THREE.TorusGeometry(.024,.005,5,12),x,.232,z,k,0,0,0xe8d8b0)}}},
+ wywozi=dz=>(KOLEJ[dz%6]||[]).find(l=>l[1]==='cuenta')?.[0]||null;
 /* ---------- gdzie i kiedy ---------- */
 /* przy końcu pomostu od zachodu, burtą do desek, dziobem w morze; BRZEG – stąd Marina schodzi na pokład */
 const PORT={x:70.15,z:-83.9,k:PI},BRZEG={x:72.2,z:-81.25},RUFA={x:0,y:.60,z:-2.7},POKLAD=.60;
@@ -96,11 +103,14 @@ export function stworzStatki({ja,S,npc,gosc,rozglos,ladunek,zycie,rusz,questCel,
   let sek=null,wsiad=null,byla=false,cz=0,ost=null;
   /* ile sekund trwa rejs: ze wspólnego zegara, wygładzone, bo zegar gościa dostaje poprawki */
   function rejs(dt){const b=st();if(b?.e!==2){sek=null;return null}let p=(teraz()-b.t)*GODZ;if(p<-600)p+=24*GODZ;/* gość po północy: godzina już nowa, dzień jeszcze stary */if(sek===null||abs(p-sek)>4)sek=p;else sek+=dt+(p-sek-dt)*(1-Math.exp(-dt*1.2));return sek}
+  /* towar na wywóz leży na pokładzie od wieczora przed rejsem i nie wraca; pojawia się tylko wtedy, gdy nikt nie stoi blisko */
+  const naWywoz={};let wyw=null;function wywoz(s,p){const S_=S(),b=st();let k=null;if(S_&&b&&g.visible){const przed=b.e<2&&!naPokladzie()&&(S_.dz%2===1?b.dz!==S_.dz&&S_.h<RUSZA[1]||b.e===1:S_.h>20.2),plynie=b.e===2&&s!==null&&s<T1+T2;k=przed?wywozi(S_.dz+(S_.dz%2===1?1:2)):plynie?wywozi(S_.dz+1):null}
+    if(k!==wyw&&(!p||p.v>0||s!==null||hypot(ja.x-g.position.x,ja.z-g.position.z)>16||wyw===null&&S_?.h>20.2&&hypot(ja.x-g.position.x,ja.z-g.position.z)>9)){if(wyw&&naWywoz[wyw])naWywoz[wyw].visible=false;wyw=k;if(k){const o=naWywoz[k]??=(()=>{const o=grupa(()=>w(macierz(.14,POKLAD,.42),WYWOZ[k]));g.add(o);return o})();o.visible=true}}}
   const naPokladzie=()=>ladunek.wpis().some(([,q])=>q.m==='b'&&typeof q.s==='number');
   function zaladuj(b){const n=b.nr||0;REJS(n).forEach((t,i)=>ladunek.dodaj(t,{m:'b',s:i}));b.nr=n+1}
   /* gdzie Marina odkłada na pomoście to, czego nikt nie wziął: rząd przy zachodniej krawędzi, bliżej plaży, przejście zostaje wolne */
   const naPomoscie=()=>{for(let i=0;i<14;i++){const x=72.26,z=-75.15+i*.62;if(!X.przeszkody.some(p=>p.r>0&&hypot(p.x-x,p.z-z)<p.r+.22&&(p.y===undefined||abs(p.y-MORZE-1.1)<1.5)))return[x,z,PI/2+(i*37%7-3)*.03]}return null},
-    niesie=()=>ladunek.wpis().some(([,q])=>q.m==='n'&&q.id==='mar'),/* w dni parzyste przed południem, a gdy nie zdążyła, rano przed samym rejsem */poraNosic=s=>s.dz%2?s.h>=6.95&&s.h<8.4:s.dz%6>0&&s.h>=10.6&&s.h<11.9;
+    niesie=()=>ladunek.wpis().some(([,q])=>q.m==='n'&&q.id==='mar'),/* w dni parzyste po południu (rano łowi: pesca.js), a gdy nie zdążyła, rano przed samym rejsem */poraNosic=s=>s.dz%2?s.h>=6.95&&s.h<8.4:s.h>=16.42&&s.h<17.1;
   /* miejsca na pokładzie: dwa rzędy w ramie, za masztem */
   const MIEJSCA=[[.44,-1.08],[-.44,-1.02],[.44,-.32],[-.42,-.26],[.42,.46],[-.44,.50]];
   const T={
@@ -110,7 +120,7 @@ export function stworzStatki({ja,S,npc,gosc,rozglos,ladunek,zycie,rusz,questCel,
     host(dt){cz+=dt;if(cz<.5)return;cz=0;const s=S(),q=mar();if(!s||!q)return;let b=s.barco;if(!b){b=s.barco={e:0,t:0,dz:s.dz,nr:0};zaladuj(b);return rozglos()}
       if(b.e===0){if(s.dz%2===1&&s.dz!==b.dz&&s.h>=RUSZA[0]&&s.h<RUSZA[1]&&!naPokladzie()&&!s.wind&&!s.kor?.f&&!questCel('mar')){b.e=1;b.t=teraz();b.dz=s.dz;rozglos()}
         else if(poraNosic(s)&&b.dz!==s.dz&&b.nie!==s.dz&&naPokladzie()&&!s.wind&&!s.kor?.f&&!questCel('mar')&&!q.iz){b.e=3;b.t=teraz();rozglos()}}
-      else if(b.e===3){const l=ladunek.wpis().filter(([,o])=>o.m==='b'&&typeof o.s==='number'),n=niesie();if(questCel('mar')||s.kor?.f||!n&&(s.dz%2===0?s.h>=12:teraz()-b.t>1.6)||!l.length&&!n){b.e=0;if(l.length)b.nie=s.dz;rozglos()}
+      else if(b.e===3){const l=ladunek.wpis().filter(([,o])=>o.m==='b'&&typeof o.s==='number'),n=niesie();if(questCel('mar')||s.kor?.f||!n&&(s.dz%2===0?s.h>=17.25:teraz()-b.t>1.6)||!l.length&&!n){b.e=0;if(l.length)b.nie=s.dz;rozglos()}
         else if(!n&&!q.tr&&hypot(q.x-BRZEG.x,q.z-BRZEG.z)<.7){const m=naPomoscie();if(!m){b.e=0;b.nie=s.dz}else{const o=l[0][1];delete o.s;Object.assign(o,{m:'n',id:'mar',na:m,h:teraz()})}rozglos()}}
       else if(b.e===1){if(questCel('mar')||teraz()-b.t>2.2){b.e=0;rozglos()}else if(!s.wind&&!s.kor?.f&&!q.iz&&hypot(q.x-BRZEG.x,q.z-BRZEG.z)<.7){b.e=2;b.t=teraz();delete b.zal;rozglos()}}
       else{const p=(teraz()-b.t)*GODZ;if(!b.zal&&p>T1+T2+T3*.5){b.zal=1;zaladuj(b);rozglos()}if(p>=RAZEM){b.e=0;b.prz=b.t+RAZEM/GODZ;delete b.zal;rozglos()}}},
@@ -122,7 +132,7 @@ export function stworzStatki({ja,S,npc,gosc,rozglos,ladunek,zycie,rusz,questCel,
       if(na<1){const A=zej>0?BRZEG:wsiad,yA=MORZE+1.14;q.x=mix(A.x,_p.x,na);q.z=mix(A.z,_p.z,na);q.y=mix(yA,_p.y,gl(.30,.72,na))+.16*sin(gl(.22,.80,na)*PI);q.k=zej>0?mix(kL,kL-PI/2,gl(0,.25,zej)):mix(kL+PI/2,kL,gl(.75,1,wej));v=na>0&&na<1?.8:0;q.krok+=dt*3.2}else{q.x=_p.x;q.z=_p.z;q.y=_p.y;q.k=kL}
       q.jest=!!g.visible&&!ja.jask&&hypot(q.x-ja.x,q.z-ja.z)<130;rusz(q,v,t,dt);const C=q.b.chw;if(C&&na>=1){rumpel.updateWorldMatrix(true,false);_q.set(0,.12,.98).applyMatrix4(rumpel.matrixWorld);const a=_q.x-q.x,b=_q.z-q.z,c=cos(-q.k),d=sin(-q.k);C[1].p.set((a*c+b*d)/q.s,(_q.y-q.y)/q.s,(-a*d+b*c)/q.s);C[1].w=1}return true},
     tyk(dt,t,gra){const b=st(),s=rejs(dt),p=!gra||!b?undefined:s===null?{...PORT,v:0,y:0}:tor(s);
-      if(p&&!plotno)buduj();g.visible=!!p&&!ja.jask;if(linki)linki.visible=g.visible&&!p.v&&(s===null||s<T1-1.4||s>RAZEM-T5+1.2);
+      if(p&&!plotno)buduj();if(plotno)wywoz(s,p);g.visible=!!p&&!ja.jask;if(linki)linki.visible=g.visible&&!p.v&&(s===null||s<T1-1.4||s>RAZEM-T5+1.2);
       if(p){const kr=ost===null?0:atan2(sin(p.k-ost),cos(p.k-ost))/max(dt,.001);ost=p.k;const fal=.6+.5*p.v;g.position.set(p.x,MORZE+p.y+sin(t*.9)*.035*fal,p.z);g.rotation.set(sin(t*.72)*.010*fal,p.k,sin(t*.61)*.018*fal+.05*p.v-kl(kr,-.4,.4)*.10);
         const z=p.v;plotno.visible=z>.03;zwoj.visible=!plotno.visible;if(plotno.visible){const e=max(.04,gl(.03,.7,z));plotno.scale.set(1,1,1);plotno.children.forEach(m=>{m.scale.set(1,1,1)});plotno.position.set(REJA[0].x*(1-e),REJA[0].y*0,0);plotno.scale.x=e*(1+.05*sin(t*2.3))}
         rumpel.rotation.y=kl(-kr*1.6,-.45,.45);mP.opacity=.42*z;piana.visible=z>.05}
