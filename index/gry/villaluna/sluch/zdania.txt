@@ -17734,3 +17734,372 @@ quiero aprender a tocar el piano|3
 quiero aprender a bailar|3
 qué fecha es hoy|3
 en qué año estamos|3
+quién enciende el faro|3
+y quién tiene la llave|3
+no te da miedo|3
+será una gaviota con cerillas|3
+y por la mañana|3
+falta algo arriba|3
+voy a buscar huellas|3
+la arena del puerto es más oscura|3
+viene de la playa|3
+alguien subió anoche con una vela|3
+huele a miel|3
+alguien gasta muy poco|3
+quién corta una cerilla|3
+quién ha visto algo por la noche|3
+vamos a apuntar las horas|3
+quién la llevaba|3
+a las ocho una luz pequeña|3
+qué necesitabas|3
+a las once no había nadie en casa|3
+una capa sola|3
+a las dos una capa|3
+no a las dos|3
+dos una y una|3
+dos horas después de medianoche|3
+mira mis dedos uno dos|3
+mira mis dedos|2
+de qué color era la arena|3
+a las tres el faro ya daba vueltas|3
+no a las tres|3
+tres una dos y tres|3
+a las tres|3
+las tres una dos y tres|3
+las tres|2
+una dos y tres|2
+díselo a tus alumnos te van a ayudar|3
+díselo a tus alumnos|2
+te van a ayudar|2
+me pongo siempre de este lado|3
+ya sé quién sube al faro|3
+ves algo|3
+marina tiene la única llave|3
+por qué tú y no marina|3
+por qué enciendes el faro|5
+y hace falta|3
+quién apagó las otras|3
+y la tuya|3
+tú no tuviste miedo|3
+marina no sabe nada|3
+entonces ya no es una queja|3
+por qué una voz|3
+adónde vamos|3
+por quién es esta vela|3
+por tus alumnos|3
+por mis alumnos|3
+perdón son tuyos por tus alumnos|3
+son tuyos|2
+por qué por ellos|3
+y la segunda vela|3
+por tu hija|3
+por mi hija|3
+por tu hija pedro|3
+no no por tu hija|3
+no no|2
+se ve desde el mar|3
+y la tercera vela|3
+por ella|3
+por quién|3
+por la que miró atrás|3
+vamos a contar luis|3
+estoy contando|3
+un momento luis|3
+trece|4
+doce|4
+el último no venía de la torre|3
+tu oído estaba bien luis|3
+es madera contra madera|3
+es el viento en las cuerdas|3
+es una luz en el mar|3
+marina mira esa luz|3
+sí es luz|3
+que te lo diga ella|3
+se enciende solo|3
+cómo contesta un faro|5
+larga|5
+primero corta después larga|3
+aquí estamos|5
+vamos a contestar|5
+ya sé qué nombre es|3
+eran trece|4
+trece los contamos juntos|3
+y funciona|3
+te queda muy bien|3
+lo enciende luz|3
+las gaviotas han aprendido|3
+y a qué otra hora|3
+voy contigo|3
+chsss|3
+a las ocho|3
+qué pasó a las ocho|3
+qué viste a las ocho|3
+vamos a las ocho|3
+ahora a las ocho|3
+empezamos por las ocho|3
+a las ocho era una luz|2
+a las ocho era una luz quieta|2
+a las ocho había una luz|2
+a las ocho vi una luz|2
+a las ocho se movía|2
+a las ocho estaba quieta|2
+a las ocho subía|2
+a las ocho no había luz|2
+a las ocho estaba oscuro|2
+a las once|3
+qué pasó a las once|3
+qué viste a las once|3
+vamos a las once|3
+ahora a las once|3
+empezamos por las once|3
+a las once era una luz|2
+a las once era una luz quieta|2
+a las once había una luz|2
+a las once vi una luz|2
+a las once se movía|2
+a las once estaba quieta|2
+a las once subía|2
+a las once no había luz|2
+a las once estaba oscuro|2
+a las dos|3
+qué pasó a las dos|3
+qué viste a las dos|3
+vamos a las dos|3
+ahora a las dos|3
+empezamos por las dos|3
+a las dos era una luz|2
+a las dos era una luz quieta|2
+a las dos había una luz|2
+a las dos vi una luz|2
+a las dos se movía|2
+a las dos estaba quieta|2
+a las dos subía|2
+a las dos no había luz|2
+a las dos estaba oscuro|2
+qué pasó a las tres|3
+qué viste a las tres|3
+vamos a las tres|3
+ahora a las tres|3
+empezamos por las tres|3
+a las tres era una luz|2
+a las tres era una luz quieta|2
+a las tres había una luz|2
+a las tres vi una luz|2
+a las tres se movía|2
+a las tres estaba quieta|2
+a las tres subía|2
+a las tres no había luz|2
+a las tres estaba oscuro|2
+catorce|4
+once|4
+han sido doce|4
+han sido trece|4
+creo que eran trece|4
+creo que eran doce|4
+trece golpes|4
+doce golpes|4
+he contado trece|4
+he contado doce|4
+larga y corta|5
+corta y larga|5
+primero larga|5
+primero corta|5
+larga corta|5
+corta larga|5
+larga y después corta|5
+corta y después larga|5
+ahora larga|5
+ahora corta|5
+una larga|5
+una corta|5
+una larga y una corta|5
+una corta y una larga|5
+larga larga corta|5
+corta larga corta larga corta|5
+vamos a contestar juntos|5
+estamos aquí|5
+quiero decir vuelve|5
+quiero decir aquí estamos|5
+quiero preguntar quién eres|5
+maga luz sube al faro
+maga luz sube al faro a las ocho|4
+maga luz sube al faro a las once|2
+maga luz sube al faro a las dos|2
+maga luz sube al faro a las tres|2
+maga luz va al faro
+maga luz va al faro a las ocho|2
+maga luz enciende el faro
+maga luz enciende la luz
+maga luz sube a la torre
+maga luz baja al puerto
+maga luz va al puerto
+es maga luz|2
+creo que es maga luz|2
+luz sube al faro
+luz sube al faro a las ocho|4
+luz sube al faro a las once|2
+luz sube al faro a las dos|2
+luz sube al faro a las tres|2
+luz va al faro
+luz va al faro a las ocho|2
+luz enciende el faro
+luz enciende la luz
+luz sube a la torre
+luz baja al puerto
+luz va al puerto
+es luz|2
+creo que es luz|2
+el zorro sube al faro
+el zorro sube al faro a las ocho|4
+el zorro sube al faro a las once|2
+el zorro sube al faro a las dos|2
+el zorro sube al faro a las tres|2
+el zorro va al faro
+el zorro va al faro a las ocho|2
+el zorro enciende el faro
+el zorro enciende la luz
+el zorro sube a la torre
+el zorro baja al puerto
+el zorro va al puerto
+es el zorro|2
+creo que es el zorro|2
+zorro sube al faro
+zorro sube al faro a las ocho|4
+zorro sube al faro a las once|2
+zorro sube al faro a las dos|2
+zorro sube al faro a las tres|2
+zorro va al faro
+zorro va al faro a las ocho|2
+zorro enciende el faro
+zorro enciende la luz
+zorro sube a la torre
+zorro baja al puerto
+zorro va al puerto
+es zorro|2
+creo que es zorro|2
+paco sube al faro
+paco sube al faro a las ocho|4
+paco sube al faro a las once|2
+paco sube al faro a las dos|2
+paco sube al faro a las tres|2
+paco va al faro
+paco va al faro a las ocho|2
+paco enciende el faro
+paco enciende la luz
+paco sube a la torre
+paco baja al puerto
+paco va al puerto
+es paco|2
+creo que es paco|2
+inés sube al faro
+inés sube al faro a las ocho|4
+inés sube al faro a las once|2
+inés sube al faro a las dos|2
+inés sube al faro a las tres|2
+inés va al faro
+inés va al faro a las ocho|2
+inés enciende el faro
+inés enciende la luz
+inés sube a la torre
+inés baja al puerto
+inés va al puerto
+es inés|2
+creo que es inés|2
+duende sube al faro
+duende sube al faro a las ocho|4
+duende sube al faro a las once|2
+duende sube al faro a las dos|2
+duende sube al faro a las tres|2
+duende va al faro
+duende va al faro a las ocho|2
+duende enciende el faro
+duende enciende la luz
+duende sube a la torre
+duende baja al puerto
+duende va al puerto
+es duende|2
+creo que es duende|2
+marina sube al faro
+marina sube al faro a las ocho|4
+marina sube al faro a las once|2
+marina sube al faro a las dos|2
+marina sube al faro a las tres|2
+marina va al faro
+marina va al faro a las ocho|2
+marina enciende el faro
+marina enciende la luz
+marina sube a la torre
+marina baja al puerto
+marina va al puerto
+es marina|2
+creo que es marina|2
+sube al faro a las ocho|2
+sube al faro a las once|2
+sube al faro a las dos|2
+sube al faro a las tres|2
+va al faro a las ocho|2
+va al faro a las once|2
+va al faro a las dos|2
+va al faro a las tres|2
+enciende el faro a las ocho|2
+enciende el faro a las once|2
+enciende el faro a las dos|2
+enciende el faro a las tres|2
+enciende la luz a las ocho|2
+enciende la luz a las once|2
+enciende la luz a las dos|2
+enciende la luz a las tres|2
+al faro|4
+sale a las ocho|4
+sale de casa a las ocho|4
+a las ocho sale de casa|4
+es por tus alumnos|3
+la vela es por tus alumnos|3
+es por tu hija|3
+la vela es por tu hija|3
+es por ella|3
+la vela es por ella|3
+es por la que miró atrás|3
+la vela es por la que miró atrás|3
+por quien está en el mar|3
+es por quien está en el mar|3
+la vela es por quien está en el mar|3
+quién enciende el faro punto
+alguien subió anoche con una vela punto
+a las once no había nadie en casa punto
+a las tres el faro ya daba vueltas punto
+te van a ayudar punto
+y la tuya punto
+perdón son tuyos por tus alumnos punto
+se ve desde el mar punto
+doce punto
+se enciende solo punto
+y funciona punto
+qué viste a las ocho punto
+a las ocho estaba quieta punto
+empezamos por las once punto
+a las once estaba oscuro punto
+a las dos había una luz punto
+vamos a las tres punto
+a las tres subía punto
+trece golpes punto
+corta larga punto
+larga larga corta punto
+maga luz sube al faro a las once punto
+maga luz va al puerto punto
+luz va al faro a las ocho punto
+el zorro sube al faro a las ocho punto
+el zorro baja al puerto punto
+zorro va al faro punto
+paco sube al faro punto
+paco sube a la torre punto
+inés sube al faro a las tres punto
+creo que es inés punto
+duende enciende la luz punto
+marina sube al faro a las dos punto
+es marina punto
+va al faro a las tres punto
+al faro punto
+la vela es por ella punto
+para qué usas la polea punto
+para qué usas la polea

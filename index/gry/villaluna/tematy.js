@@ -2,6 +2,107 @@
    Wiersz: zdanie | temat w dymku | znaczenie | inne słowa, po których widać, że mowa o tym samym.
    Bez tematu: zdanie od czapy. Mieszkaniec je zrozumie, jeśli ktoś naprawdę tak powie, ale nic do niego nie zachęca. */
 const T=`
+¿Quién enciende el faro?|el faro|latarnia morska|quién enciende luz lámpara solo
+¿Y quién tiene la llave?|la llave|klucz|quién tiene llaves puerta
+¿No te da miedo?|el miedo|strach|da miedo asusta tienes
+Será una gaviota con cerillas.|una gaviota|mewa|gaviotas cerillas será pájaro
+¿Y por la mañana?|por la mañana|rano|mañana día siguiente pasa
+¿Falta algo arriba?|lo que falta|to, czego brakuje|falta algo arriba falta nada roban
+Voy a buscar huellas.|las huellas|ślady|voy buscar huella busco subir subo mirar
+La arena del puerto es más oscura.|más oscura|ciemniejszy|puerto arena oscura negra gris otra
+Viene de la playa.|la playa|plaża|viene playa de allí
+Alguien subió anoche con una vela.|alguien subió|ktoś tu wchodził|anoche vela subió noche
+Huele a miel.|la miel|miód|huele olor dulce
+Alguien gasta muy poco.|gastar poco|mało zużywać|ahorra ahorrar poco gasta
+¿Quién corta una cerilla?|cortar|przecinać|quién corta mitad cerilla
+¿Quién ha visto algo por la noche?|ver algo|zobaczyć coś|visto vio noche quién alguien sube faro testigos
+Vamos a apuntar las horas.|las horas|godziny|apuntar hora horas empezamos empezar vamos
+¿Quién la llevaba?|quién|kto|llevaba persona era
+A las ocho, una luz pequeña.|a las ocho|o ósmej|ocho luz pequeña
+¿Qué necesitabas?|necesitar|potrzebować|necesitabas querías quería buscabas para qué
+A las once no había nadie en casa.|a las once|o jedenastej|once nadie casa puerta cerrada
+¿Una capa sola?|una capa sola|sama peleryna|sola nadie dentro quién
+A las dos, una capa.|a las dos|o drugiej|dos capa plaza
+No, a las dos.|a las dos|o drugiej|no dos
+Dos: una y una.|una y una|jedna i jedna|dos uno y uno más
+Dos horas después de medianoche.|después de medianoche|po północy|dos horas después medianoche
+Mira mis dedos: uno, dos.|los dedos|palce|mira dedos uno dos mano
+¿De qué color era la arena?|el color|kolor|qué color arena
+A las tres, el faro ya daba vueltas.|a las tres|o trzeciej|tres faro vueltas
+No, a las tres.|a las tres|o trzeciej|no tres
+Tres: una, dos y tres.|una, dos y tres|raz, dwa, trzy|tres uno dos
+A las tres.|a las tres|o trzeciej|tres
+Las tres: una, dos y tres.|una, dos y tres|raz, dwa, trzy|uno dos tres dedos
+Díselo a tus alumnos. Te van a ayudar.|tus alumnos|twoi uczniowie|díselo decir dile niños ayudar van a ayudar cuéntaselo
+Me pongo siempre de este lado.|este lado|ta strona|pongo siempre lado derecha oído bueno
+Come más zanahorias.
+Ya sé quién sube al faro.|quién sube|kto wchodzi|ya sé faro sé quién
+¿Ves algo?|ver|widzieć|ves algo ve nada
+Marina tiene la única llave.|la única llave|jedyny klucz|marina llave cómo entras entrar
+¿Por qué tú, y no Marina?|¿por qué tú?|dlaczego ty?|marina por qué enciendes
+¿Por qué enciendes el faro?|el faro|latarnia morska|por qué enciendes luz haces aquí
+¿Esto es una fiesta?
+¿Cómo se llama?|su nombre|jej imię|llama nombre quién era
+¿Y hace falta?|hacer falta|być potrzebnym|hace falta necesario
+¿Quién apagó las otras?|las otras luces|pozostałe światła|quién apagó otras
+¿Y la tuya?|la tuya|twoja|tu vela luz tuya
+Tú no tuviste miedo.|no tener miedo|nie bać się|miedo valiente tuviste
+¿Marina no sabe nada?|Marina|Marina|sabe nada marina
+Entonces ya no es una queja.|la queja|skarga|ya no queja entonces
+Voy a ir.|ir|iść, przyjść|voy a ir iré vendré sí claro allí estaré
+¿Por qué una voz?|una voz|głos|por qué voz para qué
+¿Adónde vamos?|adónde|dokąd|dónde vamos vela siguiente
+¿Por quién es esta vela?|esta vela|ta świeca|por quién vela
+Por tus alumnos.|tus alumnos|twoi uczniowie|
+Por mis alumnos.|mis alumnos|moi uczniowie|
+Perdón. Son tuyos: por tus alumnos.|son tuyos|są twoi|tuyos perdón tus
+¿Por qué por ellos?|¿por qué ellos?|dlaczego oni?|por qué
+¿Y la segunda vela?|la segunda vela|druga świeca|segunda otra siguiente dónde
+Por tu hija.|tu hija|twoja córka|montse
+Por mi hija.|mi hija|moja córka|
+Por tu hija, Pedro.|tu hija|twoja córka|montse pedro
+No, no: por tu hija.|la tuya|twoja|no tuya tu perdón
+¿Se ve desde el mar?|desde el mar|od strony morza|se ve ven barcos
+¿Y la tercera vela?|la tercera vela|trzecia świeca|tercera última siguiente dónde
+Por ella.|ella|ona|por ella
+¿Por quién?|quién|kto|por quién es
+Por la que miró atrás.|mirar atrás|obejrzeć się|miró atrás buscando luces
+Vamos a contar, Luis.|contar|liczyć|vamos contamos golpes empezamos
+Estoy contando.|contar|liczyć|cuento contando sí listo lista empieza
+Un momento, Luis.|un momento|chwileczkę|espera todavía no momento
+Trece.|trece|trzynaście|13
+Doce.|doce|dwanaście|12
+Otra vez, por favor.|otra vez|jeszcze raz|repite repetir vez escuchar no sé
+El último no venía de la torre.|el último|ostatnie|último torre venía otro sitio
+Tu oído estaba bien, Luis.|tu oído|twoje ucho|oído bien razón
+Es madera contra madera.|la madera|drewno|madera barca muelle golpe barco
+Es el viento en las cuerdas.|el viento|wiatr|viento cuerdas aire
+Es mi estómago.
+Es una luz en el mar.|una luz|światło|luz mar barco lejos
+¿Quién es?|quién|kto|es quién será
+Marina, mira esa luz.|esa luz|tamto światło|mira luz mar faro quién enciende
+Sí. Es Luz.|Luz|Luz|maga luz sí es ella
+Que te lo diga ella.|que lo diga ella|niech ona powie|diga ella pregúntale
+Se enciende solo.|solo|samo|enciende solo nadie no sé no
+¿Cómo contesta un faro?|contestar|odpowiadać|cómo contesta faro contestamos
+Corta.|corta|krótka, krótko|corto breve
+Larga.|larga|długa, długo|largo
+Primero corta, después larga.|primero y después|najpierw i potem|primero corta después larga luego
+Vuelve.|vuelve|wróć|vuelve volver regresa ven
+¿Quién eres?|¿quién eres?|kim jesteś?|quién eres nombre
+Aquí estamos.|aquí estamos|jesteśmy tutaj|aquí estamos todos
+Vamos a contestar.|contestar|odpowiadać|vamos contestamos señal luz
+Ya sé qué nombre es.|el nombre|imię|sé nombre
+Buenas noches, Luz.|buenas noches|dobranoc|noches adiós
+Eran trece.|trece|trzynaście|eran sí 13
+Trece. Los contamos juntos.|juntos|razem|contamos trece los dos
+¿Y funciona?|funcionar|działać|funciona sirve oyes
+Te queda muy bien.|quedar bien|pasować|queda bien bonita guapo
+Lo enciende Luz.|Luz|Luz|enciende maga
+Las gaviotas han aprendido.|las gaviotas|mewy|gaviotas aprendido
+¿Y a qué otra hora?|otra hora|inna godzina|
+Voy contigo.|contigo|z tobą|voy vamos sí
+Chsss.|callar|być cicho|silencio chsss calla vale
 ¿A quién se las daba?|a quién|komu|daba regalaba cucharas quién
 ¿Y si el mar no quiere?|el mar|morze|quiere tormenta olas malo
 Fue un otoño, hace treinta años.|hace treinta años|trzydzieści lat temu|otoño años
@@ -567,6 +668,8 @@ Me duele la mesa.
 ¿Cuándo sales al mar?|salir al mar|wypływać w morze|cuando sales vas mar barco hora dia
 ¿Cómo traigo los troncos?|traer los troncos|przywieźć kłody|como traigo llevar tronco troncos madera carro bosque
 ¿Dónde puedo serrar un tronco?|serrar|piłować|donde puedo sierra tronco madera cortar caballete
+¿Por qué abres las ventanas?|las ventanas|okna|ventana abrir abierta aire fresco ventilar
+¿Para qué usas la polea?|la polea|bloczek|polea cuerda gancho saco heno subir bajar tirar
 `;
 const M=new Map();for(const w of T.trim().split('\n')){const [z,t,pl,kl]=w.split('|');M.set(z.trim(),{t:(t||'').trim(),pl:(pl||'').trim(),kl:(kl||'').trim()})}
 /* zdanie spoza listy: najdłuższe słowo, które coś znaczy */

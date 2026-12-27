@@ -80,6 +80,7 @@ export function stworzGoscine(G){
     if(tuJa()!==D.id)iz.szyk=0;else if(!iz.szyk&&!dozw(id)){iz.szyk=1;G.szykuj(id,GOSC[id][S().h>20.5||S().h<6.6?'noche':'dia'][0])}
     if(tuJa()===D.id&&!dozw(id)&&!G.otwarte()&&!ja.sen&&(iz.kogo!=null||!['stoi','pilnuje'].includes(iz.s))){const w=widzi(q);iz.widz=max(0,(iz.widz||0)+(w?w*dt:-dt*.5));if(iz.widz>.55){iz.widz=0;zlap(id,q)}}
     {const n=G.nakreca?.(id,q,dt,{c,D,droga:drogaWDomu,idz,stoi,doRozm});if(n)return n}
+    /* okna: rano wietrzenie, przed snem i przed deszczem zamykanie (ventanas.js) */{const n=G.okna?.(id,q,dt,{c,D,droga:drogaWDomu,idz,stoi,doRozm});if(n)return n}
     if(iz.s==='siedzi'){if(c!=='siedzi'&&!rozm){q.siad=0;q.cel=null;const m=dokad(D,'siedzi');iz.s='idzie';iz.do=null;iz.tr=[{x:m.x,z:m.z}];return{v:0}}return{v:G.podejdz(q,dt)}}
     // przyłapana może być też druga osoba: wtedy gospodarz pilnuje jej, a nie mnie
     const kto=iz.kogo==null?ja:G.osoby[iz.kogo]||ja,jest=iz.kogo==null?tuJa()===D.id:wDomuO(D,kto),naK=()=>atan2(kto.x-q.x,kto.z-q.z);
