@@ -18101,4 +18101,9 @@ es marina punto
 va al faro a las tres punto
 al faro punto
 la vela es por ella punto
+<<<<<<< HEAD
 siempre les echas pan punto
+=======
+para qué usas la polea punto
+para qué usas la polea
+>>>>>>> origin/main
