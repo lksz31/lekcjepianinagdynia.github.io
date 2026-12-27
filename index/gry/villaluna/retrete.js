@@ -50,7 +50,7 @@ export const LAVARSE={v:['lavarse','myć się'],zd:['El Zorro se está lavando l
   r(t,u){const c=(t%4.2)/4.2,g=c<.34?0:c<.46?(c-.34)/.12:c<.80?1:c<.92?1-(c-.80)/.12:0,q=g*g*(3-2*g),tr=sin(t*13)*.022;for(const i of [0,1]){const e=i?-1:1;u.chwyt(i+1,e*(.075+.012*(1-q))+tr*(1-q),.870+.13*q+tr*q*e,.335-.06*q)}return{l:-1.1,p:-1.1,poch:.34-.20*q}}};
 /* ---------- kiedy i jak z tego korzysta ---------- */
 /* godziny wyjścia do wygódki; zaraz potem Zorro myje łapy, a rano także pysk */
-const PORY=[10.2,16.1,21.4],MYCIE=.42;let tuStoi=null,byl={},st=null;
+const PORY=[11.05,16.1,21.4],MYCIE=.42;let tuStoi=null,byl={},st=null;
 const pora=h=>PORY.findIndex(p=>h>=p&&h<p+1.1);
 export function aseo(id,C){if(id!=='ladron')return null;const i=pora(C.h);if(i<0)return null;const kl=C.dz+':'+i,po=byl[kl];
   if(po===undefined){if(C.h>PORY[i]+.75)return null;const p=WYG.prz,d=WYG.dz;return{x:p.x,z:p.z,k:Math.atan2(d.x-p.x,d.z-p.z),pilne:1}}

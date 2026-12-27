@@ -20,7 +20,7 @@ export function stworzCampanero(G){
   const {npc,ja,P,LUDZIE,corro,statki}=G,S=()=>G.S(),teraz=()=>S().dz*24+S().h,B={1:G.campanario,3:G.puerto},Z={};
   const zdarzenia=()=>{const {dz}=S(),T=statki.przyplyw(),D=dz*24,k=clases(dz),l=k.map((e,i)=>({kl:dz+'c'+i,n:1,id:i?null:'luis',H:D+e.h0,h:D+max(e.h0-PRZED[i?1:0],i?k[i-1].h1+.02:0),do:D+e.h0+.05}));if(T!==null)l.push({kl:'b'+T.toFixed(1),n:3,id:'mar',h:T,do:T+.4});return l};
   const wolny=id=>{const q=npc[id];return!!q&&!q.lodz&&!G.cel(id)&&!corro.wRozmowie(id)},
-    najblizej=()=>Object.keys(LUDZIE).filter(id=>{const q=npc[id];return!NIE_DZWONI.has(id)&&wolny(id)&&q.jest!==false&&!q.siad&&!q.siadQ&&!q.cel&&q.iz?.s!=='spi'&&!G.zebrani(id)}).sort((a,b)=>hypot(npc[a].x-CUERDA.stoi.x,npc[a].z-CUERDA.stoi.z)-hypot(npc[b].x-CUERDA.stoi.x,npc[b].z-CUERDA.stoi.z))[0]||null,
+    najblizej=()=>Object.keys(LUDZIE).filter(id=>{const q=npc[id];return!NIE_DZWONI.has(id)&&wolny(id)&&q.jest!==false&&!q.siad&&!q.siadQ&&!q.cel&&q.iz?.s!=='spi'&&!q.gora&&!G.zebrani(id)}).sort((a,b)=>hypot(npc[a].x-CUERDA.stoi.x,npc[a].z-CUERDA.stoi.z)-hypot(npc[b].x-CUERDA.stoi.x,npc[b].z-CUERDA.stoi.z))[0]||null,
     kto=(e,T)=>e.n===3?wolny('mar')?'mar':null:e.id&&T<e.h+SPOZN?wolny(e.id)?e.id:null:najblizej();
   /* kto jest jeszcze w domu, potrzebuje chwili, żeby wyjść */const droga=(q,n)=>n===3?0:idzie(q,JAK[n].m.stoi,1.5)*1.2/JAK[n].v+(q.iz?.13:.03);
   const lap=(q,m)=>{const a=m.x-q.x,b=m.z-q.z,c=cos(q.k),s=sin(q.k);return[a*c-b*s,m.y-q.y,a*s+b*c]};

@@ -4,6 +4,7 @@ import * as X from './silnik.js';
 import {izba,U,PRACA,KUCHNIE,NARZ} from './izby.js';
 import {kij,obrecz} from './obejscia.js';
 import {komora,quinque} from './campanario.js';
+import {pesas} from './reloj-torre.js';
 const {THREE,V,w,tu,macierz,daj,grupa,klocek,decha,walec,luk,toczony,rng}=X,{sin,cos,PI,abs,min,max}=Math,A_=1.74,B_=1.74;
 const {mu,bl,na,odc,polka,swieca,lozko,krz,stolik,buty,kubek,dywan,kul,D_}=NARZ,S=(...a)=>NARZ.S(...a),r=rng(1717);
 const H1=5.6,TYL=[[0,.66,1.40,2.40]],GORA=[0,.46,4.45,5.25];
@@ -30,7 +31,7 @@ U.ladron=D=>{const {A,B,h1}=D,su=h1-.16,LEW=-A;
   // lina dzwonu: przechodzi przez dziurę w suficie, na końcu węzły, a nadmiar leży zwinięty
   {const [x,,z]=LINA_W;daj('zelazo',obrecz(.075,.016,20).rotateX(PI/2),x,su-.01,z);daj('gladki',walec(.06,.06,.012,20),x,su-.004,z,0,0,0,0x1c1814);let a=[x,su,z];for(let i=1;i<=9;i++){const t=i/9,b=[x+sin(t*2.6)*.018,su-(su-.42)*t,z+sin(t*3.9)*.014];kij(...a,...b,.015,0xd2b684,'lina',.015);a=b}for(const y of [.46,.95,1.42])daj('lina',kul(.034,1,1.15,1,10),x+.004,y,z,0,0,0,0xc8a870);for(let i=0;i<3;i++)daj('lina',obrecz(.13-.012*i,.016,26).rotateX(PI/2),x+.02,.018+i*.028,z+.02,0,0,0,0xd2b684);S('la cuerda','lina',x,1.35,z,.20);S('el nudo','węzeł',x,.95,z,.08)}
   // kamienne ciężary zegara wiszą w rogu wysoko nad głową
-  for(const [x,z,y,s] of [[-1.38,1.30,3.05,1],[-1.05,1.42,3.95,.78]]){kij(x,su,z,x,y+.30*s,z,.008,0x8a8a86,'zelazo');daj('zelazo',obrecz(.035,.008,14),x,y+.30*s,z);daj('gladki',toczony([[0,-.24],[.12,-.23],[.145,-.18],[.135,.16],[.10,.22],[.03,.24],[0,.24]],18),x,y,z,0,0,0,0xb8b0a4,s);S('la pesa','ciężar, odważnik',x,y,z,.18)}
+  pesas(D,su,S);
   // stół przy ścianie: pasjans, świeca i kubek; nad nim kreski kredą po pięć
   na(A-.37,0,.02,0,()=>{stolik(.64,.66,.76,D_.ci);const K=[0xb0302a,0x2a2a30,0xc8902a,0x2f5f8a];let n=0;for(let i=0;i<4;i++)for(let j=0;j<=(i*2+1)%3+1;j++)na(-.20+i*.10,.798+j*.0012+n*.00002,-.10+j*.052,(r()-.5)*.06,()=>{daj('kolor',klocek(.062,.0012,.095),0,0,0,0,0,0,0xfaf4e4);daj('kolor',klocek(.022,.0006,.026),0,.0010,-.018,0,0,0,K[(i+j)%4]);n++});daj('kolor',klocek(.064,.018,.097),.23,.804,.20,.2,0,0,0x3a4f7a);swieca(.24,.795,-.20,.11,0xf0dcb0);kubek(-.22,.795,.24,0x9a5a3a);S('la mesa','stół',-.1,.74,.30,.25);S('la baraja','talia kart',.23,.80,.20,.09);S('la carta','karta',-.05,.79,-.05,.13);S('la vela','świeca',.24,.88,-.20,.08)});D.swie=[A-.13,1.01,-.18];krz(A-.42,.74,PI,D_.ci);D.stol={x:A-.42,z:.74,k:PI,s:.20};
   w(macierz(A-.004,1.42,.05,-PI/2),()=>{for(let i=0;i<23;i++){const g=i/5|0,j=i%5,x=-.34+(g%3)*.26,y=.10-(g/3|0)*.20;daj('kolor',klocek(j<4?.009:.15,j<4?.13:.009,.004),x+(j<4?j*.032:.048),y+(r()-.5)*.01,0,0,0,j<4?(r()-.5)*.14:.62,0x3c342e)}S('la raya','kreska',-.1,.05,.02,.26)});

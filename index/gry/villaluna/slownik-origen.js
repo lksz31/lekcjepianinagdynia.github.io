@@ -1730,6 +1730,7 @@ la pajarita|papierowy ptaszek; muszka|od pájaro
 el pájaro|ptak|łac. passer „wróbel”
 la palabra|słowo|gr. parabolē; por. „parabola”
 la palanca|dźwignia|gr. phalanx „kłoda”
+el alambre|drut|łac. aeramen „brąz, rzecz z brązu”
 el palo|kij|łac. palus „pal”
 la paloma|gołąb|łac. palumba
 arrullar|gruchać, usypiać śpiewem|naśladuje głos gołębia: „rru”
