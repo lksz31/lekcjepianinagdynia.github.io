@@ -432,6 +432,7 @@ Mira a quién traigo.|en brazos|na rękach|mira traigo animal brazos
 Hay un nido de golondrinas en tu casa.|el nido|gniazdo|golondrinas golondrina pájaros nido
 Tocáis muy bien.|la música|muzyka|música canción guitarra tambor
 Hay palomas en tu tejado.|las palomas|gołębie|palomas paloma tejado pájaros
+¿Siempre les echas pan?|el pan|chleb|migas palomas patos comer pájaros
 ¿Está torcido el muelle?|el muelle|pomost|torcido recto
 ¿Quién plantó el ciprés pequeño?|el ciprés pequeño|mały cyprys|plantar arbol madera
 ¿Queda sitio en el cementerio?|el cementerio|cmentarz|sitio quedar

@@ -30,7 +30,7 @@ const PLAMA=r=>{const p=[],c=[],ix=[],n=13,R=rng(911);const dod=(x,z,k)=>{p.push
 const MASC=[[1,1,1],[.62,.64,.70],[1,1,1],[1.18,.84,.70],[.80,.82,.88],[1.75,1.70,1.60],[1,1,1],[.66,.66,.70]];
 
 /* zdanie do mieszkańca i jego odpowiedzi: nagrania N735–N739 */
-export function stworzPalomas({P,zapisz,poznaj,mow,ludzie,cicho=()=>false}){
+export function stworzPalomas({P,zapisz,poznaj,mow,ludzie,cicho=()=>false,/* okruchy na placu: migas.js */karmi=()=>false,pora=()=>false,okruch=()=>null,zjedz=()=>{}}){
   let M=null,T=0,B=null,ostT=null,plamyOd='',lista=[],oG=0;const G=[{nr:0,gdzie:null},{nr:1,gdzie:null}];
   const q4=new THREE.Quaternion(),q5=new THREE.Quaternion(),eu=new THREE.Euler(),m1=new THREE.Matrix4(),m2=new THREE.Matrix4(),p=V(),s=V(),kol=new THREE.Color();
   /* układ dachu: u wzdłuż kalenicy, d w dół po połaci (znak = strona) */
@@ -41,7 +41,7 @@ export function stworzPalomas({P,zapisz,poznaj,mow,ludzie,cicho=()=>false}){
     if(id==='torre'){const b=i+(g.nr?NN-MNIEJ:0),bok=b>6,u=bok?1.5-(b-7)*.52:[-1.82,-1.24,-.68,-.12,.42,.94,1.80][b],[x,y,z,k]=WIEZA(u,bok);return{x,y,z,k:k+(los(q.i,3)<.5?-1:1)*(1.15+.25*los(q.i,4)),luz:0,ku:k}}
     if(id==='plaza'){const a=i*2.4+g.nr,r=.5+1.35*Math.sqrt((i+.5)/n);return{x:PL[0]+cos(a)*r,y:.036,z:PL[1]+sin(a)*r,k:los(q.i,8)*6.28,luz:9,plac:1}}
     const D=DOMY[id],L0=D.sz-1.1,krok=L0/max(n-1,1),st=.5*(D.sz-1.1-min(.95,krok)*(n-1))*(los(g.nr,D.sz)*1.6-.8),u=(i-(n-1)/2)*min(.95,krok)+st+(los(q.i,2)-.5)*.22,e=los(q.i,floor(D.sz*10))<.62?1:-1,o=dach(id,u,0);return{x:o.x,y:o.y,z:o.z,k:D.ry+(e>0?0:PI)+(los(q.i,5)-.5)*.8,luz:min(.30,min(.95,krok)*.34),kx:D.ry+PI/2,u,e}}
-  const gdzie=(g,t)=>{const h=((t%24)+24)%24,m=g.nr*.17;if(h<RANO+m||h>WIECZ+m)return'torre';const N=floor(t/TURA);return GDZIE[(N*3+floor(N/8)*2+g.nr*4)%8]};
+  const gdzie=(g,t)=>{const h=((t%24)+24)%24,m=g.nr*.17;if(h<RANO+m||h>WIECZ+m)return'torre';if(pora(floor(t/24),h))return'plaza';const N=floor(t/TURA);return GDZIE[(N*3+floor(N/8)*2+g.nr*4)%8]};
   function buduj(){const mt=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.72,side:THREE.DoubleSide}),I=(g,n,m=mt)=>{const o=new THREE.InstancedMesh(g,m,n);o.instanceMatrix.setUsage(THREE.DynamicDrawUsage);o.frustumCulled=false;o.count=0;scena.add(o);return o};
     M={cialo:I(CIALO(),NN),glowa:I(GLOWA(),NN),zloz:I(ZLOZ(),NN),skrz:I(SKRZ(),NN*2),nogi:I(NOGI(),NN)};for(const n of ['cialo','zloz'])M[n].castShadow=true;
     const mp=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.9,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});M.pd=I(PLAMA(1.9),PLAMY*6,mp);M.pp=I(PLAMA(0),PLAMY*3+40,mp);for(const n of ['pd','pp'])M[n].receiveShadow=true;
@@ -66,9 +66,9 @@ export function stworzPalomas({P,zapisz,poznaj,mow,ludzie,cicho=()=>false}){
     if(noc&&!d.plac){ck=d.k;q.st='spi';q.gl=mix(q.gl,-.75,lag(1.2,dt));q.gk=mix(q.gk,q.i%3===1?2.5:.1,lag(.8,dt));q.gx=mix(q.gx,q.i%3===1?.45:.30,lag(.8,dt));q.x=mix(q.x,d.x,lag(3,dt));q.z=mix(q.z,d.z,lag(3,dt));q.k+=kat(ck-q.k)*lag(3,dt);return}
     if(q.st==='spi')q.st='stoi';
     if(q.kupa>0){q.kupa-=dt;q.k+=kat(d.k-q.k)*lag(8,dt);const e=sin(PI*kl(1-q.kupa/1.1,0,1));q.px=mix(q.px,.34*e,.6);q.gl=mix(q.gl,-.2*e,lag(9,dt));q.gx=mix(q.gx,0,lag(8,dt));if(!d.plac){q.x=mix(q.x,d.x,lag(5,dt));q.z=mix(q.z,d.z,lag(5,dt))}return}
-    if(q.st==='stoi'){/* głowa przeskakuje z miejsca na miejsce, jak u prawdziwego ptaka */const n=floor(T*1.3+q.f*3);gk=(los(n,q.i)-.5)*1.7;gl_=.06*(los(n,q.i+40)-.5);if(q.t>q.ile){const r=L();q.t=0;if(d.plac){q.st=r<.62?'dziob':r<.95?'idz':'czysci'}else q.st=r<.34?'idz':r<.72?'czysci':r<.88?'gruch':'stoi';q.ile=q.st==='idz'?6:q.st==='czysci'?3+L()*4:q.st==='gruch'?3.6:q.st==='dziob'?1.4+L()*2:2+L()*5;
-        if(q.st==='idz'){if(d.plac){const a=L()*6.28,r=1.9*Math.sqrt(L());q.cx=PL[0]+cos(a)*r;q.cz=PL[1]+sin(a)*r}else{const u=(L()*2-1)*d.luz;q.cx=d.x+sin(d.kx||0)*u;q.cz=d.z+cos(d.kx||0)*u}}if(q.st==='gruch'&&!cicho()){const D=hypot(q.x-X.kam.position.x,q.y-X.kam.position.y,q.z-X.kam.position.z),e=X.kam.matrixWorld.elements;if(D<26&&T-oG>5){oG=T;graj('golab',.11*pow(1-D/27,1.5),{pan:kl(((q.x-X.kam.position.x)*e[0]+(q.z-X.kam.position.z)*e[2])/max(D,1),-.8,.8)})}}}}
-    else if(q.st==='idz'){const dx=q.cx-q.x,dz=q.cz-q.z,D=hypot(dx,dz);if(D<.03||q.t>q.ile){q.st='stoi';q.t=0;q.ile=1.5+L()*4}else{ck=atan2(dx,dz);if(abs(kat(ck-q.k))<.7){let zaj=0;if(d.plac)for(const o of B)if(o!==q&&o.st!=='lot'&&hypot(o.x-q.x-dx/D*.2,o.z-q.z-dz/D*.2)<.2)zaj=1;if(zaj&&q.t>.4){q.st='stoi';q.t=0;q.ile=.6+L()}else if(!zaj){const v=min(d.plac?.34:.16,D*3)*dt;q.x+=dx/D*v;q.z+=dz/D*v;q.krok+=v;idzie=1}}}
+    if(q.st==='stoi'){/* głowa przeskakuje z miejsca na miejsce, jak u prawdziwego ptaka */const n=floor(T*1.3+q.f*3);gk=(los(n,q.i)-.5)*1.7;gl_=.06*(los(n,q.i+40)-.5);if(q.t>q.ile){const r=L();q.t=0;if(d.plac){q.st=karmi()?r<.45?'dziob':'idz':r<.62?'dziob':r<.95?'idz':'czysci'}else q.st=r<.34?'idz':r<.72?'czysci':r<.88?'gruch':'stoi';q.ile=q.st==='idz'?6:q.st==='czysci'?3+L()*4:q.st==='gruch'?3.6:q.st==='dziob'?1.4+L()*2:2+L()*5;
+        if(q.st==='idz'){const ok=d.plac&&karmi()?okruch(q.x,q.z):null;if(ok){q.cx=ok.x;q.cz=ok.z;q.ok=ok}else if(d.plac){const a=L()*6.28,r=1.9*Math.sqrt(L());q.cx=PL[0]+cos(a)*r;q.cz=PL[1]+sin(a)*r}else{const u=(L()*2-1)*d.luz;q.cx=d.x+sin(d.kx||0)*u;q.cz=d.z+cos(d.kx||0)*u}}if(q.st==='gruch'&&!cicho()){const D=hypot(q.x-X.kam.position.x,q.y-X.kam.position.y,q.z-X.kam.position.z),e=X.kam.matrixWorld.elements;if(D<26&&T-oG>5){oG=T;graj('golab',.11*pow(1-D/27,1.5),{pan:kl(((q.x-X.kam.position.x)*e[0]+(q.z-X.kam.position.z)*e[2])/max(D,1),-.8,.8)})}}}}
+    else if(q.st==='idz'){const dx=q.cx-q.x,dz=q.cz-q.z,D=hypot(dx,dz);if(D<.09&&q.ok){zjedz(q.ok);q.ok=null;q.st='dziob';q.t=0;q.ile=.5+L()*.6}else if(D<.03||q.t>q.ile){q.ok=null;q.st='stoi';q.t=0;q.ile=karmi()?.2+L()*.7:1.5+L()*4}else{ck=atan2(dx,dz);if(abs(kat(ck-q.k))<.7){let zaj=0;if(d.plac)for(const o of B)if(o!==q&&o.st!=='lot'&&hypot(o.x-q.x-dx/D*.2,o.z-q.z-dz/D*.2)<.2)zaj=1;if(zaj&&q.t>.4){q.st='stoi';q.t=0;q.ile=.6+L()}else if(!zaj){const v=min(d.plac?q.ok?.75:.34:.16,D*(q.ok?9:3))*dt;q.x+=dx/D*v;q.z+=dz/D*v;q.krok+=v;idzie=1}}}
       /* przy chodzeniu głowa stoi w miejscu i doskakuje do przodu */const f=(q.krok/.075)%1;gx=idzie?(f<.7?mix(.5,-.5,f/.7):mix(-.5,.5,(f-.7)/.3)):0}
     else if(q.st==='czysci'){const e=sin(q.t*7)*.5+.5;gl_=.55+.12*e;gk=(q.i%2?1:-1)*(1.75+.25*sin(q.t*1.3));gx=.2}
     else if(q.st==='gruch'){/* nadyma szyję, kłania się i obraca */gl_=.5+.42*sin(q.t*5.2);gx=.25;ck=q.k+1.5*dt*8;q.nad=1}
@@ -95,8 +95,8 @@ export function stworzPalomas({P,zapisz,poznaj,mow,ludzie,cicho=()=>false}){
     const w=daleko()<125;for(const n in M)M[n].visible=w;if(!w){for(const g of G)if(g.lot||g.gdzie!==gdzie(g,t))ustaw();return}
     const os=ludzie(),noc=h<RANO-.1||h>WIECZ+.45;
     for(const g of G){const cel=gdzie(g,t),leci=B.some(q=>q.g===g&&q.st==='lot');g.lot=leci;if(cel!==g.plan){g.plan=cel;g.ucieka=0}
-      if(!leci&&!g.ucieka&&cel!==g.gdzie){/* na plac zlatują tylko wtedy, gdy nikt tam nie stoi */if(cel==='plaza'&&os.some(o=>hypot(o.x-PL[0],o.z-PL[1])<6.5)){if(!g.czeka)g.czeka=T;if(T-g.czeka>14){g.ucieka=1;g.czeka=0}}else{g.czeka=0;odlec(g,cel)}}
-      else if(!leci&&g.gdzie==='plaza'&&os.some(o=>hypot(o.x-PL[0],o.z-PL[1])<4.6&&B.some(q=>q.g===g&&hypot(q.x-o.x,q.z-o.z)<2.6))){g.ucieka=1;odlec(g,g.nr?'luis':'paco',1)}}
+      if(!leci&&!g.ucieka&&cel!==g.gdzie){/* na plac zlatują tylko wtedy, gdy nikt tam nie stoi */if(cel==='plaza'&&os.some(o=>hypot(o.x-PL[0],o.z-PL[1])<(karmi()?1.6:6.5))){if(!g.czeka)g.czeka=T;if(T-g.czeka>14){g.ucieka=1;g.czeka=0}}else{g.czeka=0;odlec(g,cel)}}
+      else if(!leci&&g.gdzie==='plaza'&&os.some(o=>hypot(o.x-PL[0],o.z-PL[1])<4.6&&B.some(q=>q.g===g&&hypot(q.x-o.x,q.z-o.z)<(karmi()?.8:2.6)))){g.ucieka=1;odlec(g,g.nr?'luis':'paco',1)}}
     for(const q of B){if(q.st==='lot')lec(q,dt);else{let kto=null;if(q.dom.plac)for(const o of mieszk)if(hypot(o.x-q.x,o.z-q.z)<.95)kto=o;siedz(q,dt,noc,kto)}}
     /* świeża plama: ptak najpierw unosi ogon */for(const q of lista)if(q.t>t&&!q.zap&&(q.t-t)*GODZs<.7){q.zap=1;const b=B[q.i];if(b.st!=='lot'&&!b.g.ucieka&&b.st!=='spi')b.kupa=1.1;else q.t=1e9}
     plamy();if(lista.some(q=>q.ur>0&&T-q.ur<.45))rysujPlamy();rysuj()}
