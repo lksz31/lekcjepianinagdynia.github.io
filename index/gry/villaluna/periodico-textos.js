@@ -93,6 +93,8 @@ export const NUMERY=[
 /* Po dziesiątym numerze gazeta dalej przypływa, ale nowin już nie ma: pogoda, ceny i ogłoszenia, które się powtarzają */
 export const POTEM={t:'Sin novedad',p:['Esta semana no ha pasado nada. Lo hemos comprobado dos veces. El tren llegó a su hora, el cuadro sigue en su sitio y Caruso canta a las cuatro.','Si usted tiene una noticia, guárdela bien. Si no la tiene, disfrute: es lo más difícil de encontrar.'],foto:'ciudad',pie:'La calle Mayor. Todo sigue igual, y menos mal.',
  br:[['Café Levante','Los domingos sigue cantando Julia. Sigue cantando fatal. Conviene llegar temprano.']],l:['Las cuatro de la mañana es una hora muy buena. Ya no canto a las cinco: no hace falta.','El vecino de abajo'],re:['Nada','Hoy no cocine. Abra la puerta, saque una silla a la calle y espere. Alguien traerá algo.']};
+/* co drożeje: nazwa z rodzajnikiem i czy to liczba mnoga */
+export const CENY={tomate:['los tomates',1],miel:['la miel',0],huevo:['los huevos',1],ostra:['las ostras',1],maiz:['el maíz',0],fresa:['las fresas',1],zanahoria:['las zanahorias',1],madera:['la madera',0],calabaza:['las calabazas',1]};
 /* 8 lipca 1983 to piątek; numer przypływa w piątek albo w sobotę */
 const MIES=['julio','agosto','septiembre','octubre','noviembre','diciembre'],ILE=[31,31,30,31,30,31],DNI=['viernes','sábado','domingo','lunes','martes','miércoles','jueves'];
 /* dzień gry → data; trzeci dzień gry to 8 lipca */
