@@ -9,23 +9,23 @@ import {deszcz} from './lluvia.js';
 import {POLEA} from './polea-dane.js';
 const {V,scena,mix}=X,{sin,cos,min,max,abs,hypot,atan2,exp,PI}=Math;
 const los=(...a)=>{let h=2166136261;for(const c of a.join('|'))h=Math.imul(h^c.charCodeAt(0),16777619);h^=h>>>15;h=Math.imul(h,2246822519);return((h^h>>>13)>>>0)/4294967296};
-const GORA={paco:3.4,maria:2.2},PODEST=.12,V0=.27,ZASIEG=.36,ST=.32,OKRES=ST/.6;   // ile liny wisi u góry; prędkość; jak daleko od liny się stoi; jak długi jest jeden chwyt
+const GORA={paco:3.4,maria:2.2},PODEST=.12,V0=.27,ZASIEG={paco:.36,maria:.48},ST=.32,OKRES=ST/.6;   // ile liny wisi u góry; prędkość; jak daleko od liny się stoi; jak długi jest jeden chwyt
 export function stworzPolea(G){
   const {npc,ja,LUDZIE,DZ,rzuca}=G,S=()=>G.S(),mow_={};let gotowe=false,kr=0;
   function buduj(){if(gotowe||!HAKI.paco)return;gotowe=true;for(const id in HAKI){const H=HAKI[id];H.k=atan2(H.m.elements[8],H.m.elements[10]);
       /* u góry i na dole: ile liny jest po stronie ładunku; po drugiej stronie tyle, żeby odważniki nie zeszły na wysokość głowy */
       H.dg=GORA[id];H.dd=.785-H.wys-(H.g+PODEST);H.L=H.dg+(H.wy+.36-1.85);H.p=0;H.v=0;H.r=0;H.cz=0;
       H.gr=new X.THREE.Group();H.m.decompose(H.gr.position,H.gr.quaternion,H.gr.scale);H.l=[H.lina(),H.lina(),H.lina()];H.gr.add(H.hak,H.lad,H.waga,H.zwoj,...H.l);scena.add(H.gr);
-      /* stoi z boku liny, dalej od ładunku, przodem do niej */const a=id==='maria'?-1:1,sx=a*ZASIEG*.8,sz=H.zO-ZASIEG*.6,p=V(sx,0,sz).applyMatrix4(H.m),q=V(0,0,H.zO).applyMatrix4(H.m);H.st={x:p.x,z:p.z,k:atan2(q.x-p.x,q.z-p.z)};H.w=q;
+      /* stoi z boku liny, dalej od ładunku, przodem do niej */const Q=ZASIEG[id],a=id==='maria'?-1:1,sx=a*Q*.8,sz=H.zO-Q*.6,p=V(sx,0,sz).applyMatrix4(H.m),q=V(0,0,H.zO).applyMatrix4(H.m);H.st={x:p.x,z:p.z,k:atan2(q.x-p.x,q.z-p.z)};H.w=q;
       const i=LUDZIE[id].i,co=id==='paco'?['el saco','worek']:['la paca de heno','belę siana'];
-      const zaj=(v,zd)=>({v,zd,k:[0,.75,ZASIEG],hak:1,r:(t,u)=>{const y=u.h*.60;for(const n of [0,1]){/* dłoń jedzie z liną, puszcza ją i wraca do przodu ruchu */const f=(((H.r/OKRES+n*.5)%1)+1)%1,s=f<.6?f/.6:1-(f-.6)/.4,wraca=f<.6?0:sin((f-.6)/.4*PI);u.chwyt(n+1,(n?-1:1)*(.010+.07*wraca),y+ST/2-ST*s,ZASIEG-.02-.05*wraca)}return{poch:.04+.03*sin(H.r/OKRES*4*PI)}}});
+      const zaj=(v,zd)=>({v,zd,k:[0,.75,Q],hak:1,r:(t,u)=>{const y=u.h*(id==='maria'?.55:.60);for(const n of [0,1]){/* dłoń jedzie z liną, puszcza ją i wraca do przodu ruchu */const f=(((H.r/OKRES+n*.5)%1)+1)%1,s=f<.6?f/.6:1-(f-.6)/.4,wraca=f<.6?0:sin((f-.6)/.4*PI);u.chwyt(n+1,(n?-1:1)*(.010+.07*wraca),y+ST/2-ST*s,Q-.02-.05*wraca)}return{poch:.04+.03*sin(H.r/OKRES*4*PI)}}});
       H.zaj=[zaj(['subir','wciągać do góry'],[`${i} está subiendo ${co[0]}.`,`${i} wciąga ${co[1]}.`]),zaj(['bajar','opuszczać'],[`${i} está bajando ${co[0]}.`,`${i} opuszcza ${co[1]}.`])];uloz(H)}}
   function uloz(H){const s=H.p,d=mix(H.dg,H.dd,s),o=H.L-d,t=.88-o-.52,kon=H.g+.03;H.hak.position.set(0,.785-d,H.zH);H.lad.position.set(0,.785-d,H.zH);H.lad.rotation.y=.03*sin(H.r*2.1);H.waga.position.set(0,.88-o,H.zO);
     const li=(l,y0,y1,z)=>{l.position.set(0,y0,z);l.scale.set(1,max(.01,y0-y1),1)};li(H.l[0],.88,.90-d,H.zH);li(H.l[1],.88,.88-o,H.zO);li(H.l[2],t,kon,H.zO);H.zwoj.position.set(0,H.g,H.zO);H.zwoj.scale.set(1,1.5-s*.9,1);
     const z=(c,y,zz)=>{c.p.set(0,y,zz).applyMatrix4(H.m);c.q?.copy(c.p)};z(H.zn.lina,.88-d*.5,H.zH);z(H.zn.hak,.825-d,H.zH);z(H.zn.waga,.88-o-.3,H.zO);z(H.zn.lad,.785-d-(H.id==='paco'?.48:.42),H.zH)}
   /* 1: ładunek stoi na dole, 0: wisi u góry */
   const mokro=C=>{const d=deszcz(C.dz,C.h);return d.pada>.03||d.idzie!=null&&d.idzie<1.4};
-  function cel(id,C){const od=(id==='maria'?8.4:9.6)+los(id,C.dz,'od')*1.4,do_=(id==='maria'?17.2:16.6)+los(id,C.dz,'do')*1.2;return los(id,C.dz,'polea')<.6&&C.h>=od&&C.h<do_&&!mokro(C)?1:0}
+  function cel(id,C){/* María do południa rozwozi mleko, a przed wieczorem doi */const M=id==='maria',od=(M?13.3:9.6)+los(id,C.dz,'od')*(M?.6:1.4),do_=(M?16.1:16.6)+los(id,C.dz,'do')*(M?.6:1.2);return los(id,C.dz,'polea')<.6&&C.h>=od&&C.h<do_&&!mokro(C)?1:0}
   const teraz=()=>({dz:S().dz,h:S().h});
   function plan(id,C){const H=HAKI[id];if(!gotowe||!H||C.proba||C.h<7.6||C.h>20)return null;const c=cel(id,C);if(H.p===c&&!H.cz)return null;return{...H.st,zaj:H.zaj[H.p===c?H.ost:c],dokl:1}}
   function tyk(dt){buduj();if(!gotowe)return;const C=teraz();kr+=dt;
