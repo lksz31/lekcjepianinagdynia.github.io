@@ -63,6 +63,7 @@ słów → głos urządzenia → sam napis.
 - Nikt się nie teleportuje, przez nikogo nie da się przejść, mieszkańcy nie wchodzą w siebie. Ruch rąk naprawdę trzyma rzeczy.
 - Na ekranie **nic na stałe**. Interfejs jest rzeczą w świecie. Klika się to, na co się patrzy; w marszu nie ma kursora.
 - Styl malowany, ale wyraźny; brzegi mniej dokładnie namalowane, bez rozmycia.
+- Gdy gra słucha, świat cichnie (`Glosnia.scisz`), bo dźwięki z głośnika tabletu wchodzą do mikrofonu. Mikrofon jest jeden dla nasłuchu w tle i dla rozmowy; nie wolno go zamykać i otwierać między kwestiami, bo ginie początek zdania. Nowe zdanie, które ktoś ma powiedzieć, dopisz do `sluch/zdania.txt` i podnieś numer w `sluch/robotnik.js`: słowa spoza tej listy tablet nie usłyszy.
 - Mikrofon włącza się sam tylko w rozmowie, przed tablicą ze słowami i pod pustym szyldem, nie przy klikaniu przedmiotów. Odpowiedzi osób grających nie są czytane na głos.
 - Gra działa dla jednej osoby i dla dwóch na osobnych urządzeniach. Słowa i postępy każda osoba ma własne, dźwięki słyszy ta,
   która coś robi. Powitania pasują do pory dnia. Da się grać bez śledzenia fabuły.

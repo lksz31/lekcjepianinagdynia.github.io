@@ -24,7 +24,7 @@ function nagrania(t,kto){
 export function stworzLektora(P,Zywy=null,osoby=()=>[]){
   /* czego nie nagrano, mówi głos na żywo; po jednym zdaniu, żeby zacząć od razu */
   const zywe=(t,kto,od=0)=>zdaniaZ(t).filter(q=>/[\p{L}\d]/u.test(q[0])).map(([z,o])=>[()=>Zywy.zdanie(czysto(z),kto),od+o,od+o+z.length]),jestZywy=()=>!!Zywy?.gotowy();
-  let nr=0,trwa=false,po=[],zeg=0,krok=0,pom=null;const braki=new Map(),gra=new Audio();gra.preload='auto';gra.preservesPitch=true;
+  let nr=0,trwa=false,po=[],zeg=0,krok=0,pom=null,/* kiedy ucichło ostatnie słowo (performance.now); koniec nagrania przychodzi do gry trochę później */cisza=0;const braki=new Map(),gra=new Audio();gra.preload='auto';gra.preservesPitch=true;
   /* Imię osoby grającej w zdaniu (imiona.js): «Hola, Zosia.», «¡Eh, Zosia! ¿Qué haces en mi casa?». Zdanie z imieniem zawsze powstaje
      w całości, jednym głosem i z jedną melodią: jest nagrane albo mówi je głos na żywo; pozostałe zdania to zwykłe nagrania.
      Nastrój wynika z tego, jak zdanie jest napisane, więc druga osoba grająca słyszy to samo. Zna się też imiona innych grających. */
@@ -47,8 +47,8 @@ export function stworzLektora(P,Zywy=null,osoby=()=>[]){
     for(const w of l)if(r(w)&&(nagrIm(tn(w),kto)||Zywy?.jest(tn(w),kto,o)))return true;if(!jestZywy())return false;const w=l.find(r);if(!w)return false;if(szykuj)Zywy.zdanie(tn(w),kto,o);return!!czekam||Zywy.ile(tn(w))<1.4}
   /* głosu z przeglądarki nie ma nigdzie (życzenie OP): mówi postać albo narrator, a czego nie da się powiedzieć ładnie, zostaje napisem */
   const moze=()=>!P.bezLektora&&!!SPIS;
-  const koniec=()=>{trwa=false;clearTimeout(zeg);clearInterval(krok);const l=po;po=[];for(const f of l)f()};
-  function stop(){nr++;gra.onended=gra.onerror=gra.onplaying=null;if(!gra.paused)gra.pause();clearTimeout(zeg);clearInterval(krok);pom=null;trwa=false;po=[]}
+  const koniec=()=>{trwa=false;cisza=Math.min(cisza||Infinity,performance.now());clearTimeout(zeg);clearInterval(krok);const l=po;po=[];for(const f of l)f()};
+  function stop(){nr++;gra.onended=gra.onerror=gra.onplaying=null;if(!gra.paused)gra.pause();clearTimeout(zeg);clearInterval(krok);pom=null;if(trwa)cisza=performance.now();trwa=false;po=[]}
   /* które słowo pada: czas nagrania dzieli się według długości słów i przerw po znakach */
   function plan(t,od,ko,gr,dl){/* gdy wiadomo, w której sekundzie zaczyna się każde zdanie, słowa liczy się w obrębie zdania */
     if(gr?.length&&dl){const zz=zdaniaZ(t.slice(od,ko)).filter(q=>/[\p{L}\d]/u.test(q[0]));if(zz.length===gr.length+1){const g=[0,...gr,dl];return zz.flatMap(([z,o],i)=>plan(t,od+o,od+o+z.length).map(q=>[q[0],q[1],(g[i]+q[2]*(g[i+1]-g[i]))/dl]))}}
@@ -65,12 +65,12 @@ export function stworzLektora(P,Zywy=null,osoby=()=>[]){
       /* nagranie nie doszło: ten kawałek zostaje samym napisem, który chwilę się czyta */
       const zle=()=>{if(byl||n!==nr)return;byl=true;cytat(t.slice(od,ko),od,o,n,dalej)};
       const start=adres=>{gra.src=adres;gra.volume=Math.max(0,Math.min(1,o.glosno??1));gra.playbackRate=gra.defaultPlaybackRate=o.wolniej?.76:1;gra.onended=nast;gra.onerror=zle;
-      gra.onplaying=()=>{if(n!==nr)return;clearInterval(krok);let j=-1;krok=setInterval(()=>{if(n!==nr)return clearInterval(krok);const d=gra.duration;if(!d)return;if(!zGr){zGr=true;w=plan(t,od,ko,gr,d)}const f=gra.currentTime/d;let k=j;while(w[k+1]&&w[k+1][2]<=f)k++;if(k!==j){j=k;o.slowo&&o.slowo(w[k][0],w[k][1])}},40)};
+      gra.onplaying=()=>{if(n!==nr)return;clearInterval(krok);let j=-1;krok=setInterval(()=>{if(n!==nr)return clearInterval(krok);const d=gra.duration;if(!d)return;cisza=performance.now()+Math.max(0,d-gra.currentTime-.04)*1000/(gra.playbackRate||1);if(!zGr){zGr=true;w=plan(t,od,ko,gr,d)}const f=gra.currentTime/d;let k=j;while(w[k+1]&&w[k+1][2]<=f)k++;if(k!==j){j=k;o.slowo&&o.slowo(w[k][0],w[k][1])}},40)};
       clearTimeout(zeg);zeg=setTimeout(zle,5000);gra.addEventListener('playing',()=>{if(n===nr)clearTimeout(zeg)},{once:true});gra.play().catch(zle)};
       if(typeof u==='string')start(NAGR+u);else{const s=N[i]?.[0];clearTimeout(zeg);zeg=setTimeout(zle,9000);u().then(a=>{if(byl||n!==nr)return;if(!a)return u.imie?nast():zle();start(a);if(typeof s==='function')s()})}};
     dalej()}
   /* czego nikt nie powie: podświetlenie idzie po słowach w tempie mowy */
   function cytat(z,od,o,n,dalej){const sl=[...z.matchAll(/[\p{L}\d]+/gu)],ms=o.wolniej?90:66;let j=0,czas=0;clearInterval(krok);krok=setInterval(()=>{if(n!==nr)return clearInterval(krok);if(czas<=0){if(j>=sl.length){clearInterval(krok);return setTimeout(()=>{if(n===nr)dalej()},160)}o.slowo&&o.slowo(od+sl[j].index,od+sl[j].index+sl[j][0].length);czas=(sl[j][0].length+1.8)*ms;j++}czas-=40},40)}
-  return{mow,stop,moze,umie,/* w jakim zapisie da się powiedzieć to słowo («hola» jest nagrane jako «¡Hola!»); '' – wcale */powie(t,kto){if(!moze())return'';t=t.replace(/ ?\+.*$/,'');const b=t.replace(/^(el|la|los|las|un|una) /,'');return[t,`¡${t}!`,b,`¡${b}!`,`¿${t}?`].find(x=>czesci(x,kto))||''},trwa:()=>trwa,potem(f){trwa?po.push(f):f()},pomin(){if(!pom)return false;const f=pom;pom=null;f();return true},
+  return{mow,stop,moze,umie,/* w jakim zapisie da się powiedzieć to słowo («hola» jest nagrane jako «¡Hola!»); '' – wcale */powie(t,kto){if(!moze())return'';t=t.replace(/ ?\+.*$/,'');const b=t.replace(/^(el|la|los|las|un|una) /,'');return[t,`¡${t}!`,b,`¡${b}!`,`¿${t}?`].find(x=>czesci(x,kto))||''},trwa:()=>trwa,ucichl:()=>cisza,potem(f){trwa?po.push(f):f()},pomin(){if(!pom)return false;const f=pom;pom=null;f();return true},
     /* pierwszy dźwięk na telefonie musi wyjść z dotknięcia */
     obudz(){if(!gra.src){gra.src='data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQIAAAAAAA==';gra.play().catch(()=>{})}},braki:()=>[...braki.keys()],nagrania,gotowe:()=>!!SPIS}}
