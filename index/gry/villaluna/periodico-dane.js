@@ -35,7 +35,6 @@ export const DAJE={
   benito:[[['Benito, el periódico. Mira el mapa: sol por todas partes.','Benito, gazeta. Popatrz na mapę: wszędzie słońce.'],['Para un molino, mala noticia. Yo quiero viento.','Dla młyna to zła wiadomość. Ja chcę wiatru.']]]};
 /* «¿Qué dice el periódico?»: przez dwa dni, potem gazeta idzie do pieca, na okna albo na pomidory */
 export const DICE={
-  mar:['En la capital hace cuarenta grados y la gente mete los pies en las fuentes.','W stolicy jest czterdzieści stopni i ludzie wkładają nogi do fontann.'],
   leo:['En el viaje lo leo en voz alta, de la primera página a la última. Cuando se borra, por lo menos me acuerdo yo.','W drodze czytam ją na głos, od pierwszej strony do ostatniej. Kiedy się zetrze, przynajmniej ja pamiętam.'],
   rosa:['Decir, no dice nada. Pero mira esta foto: una calle llena de coches. ¿Y dónde juegan los niños?','Mówić to nic nie mówi. Ale popatrz na to zdjęcie: ulica pełna samochodów. A gdzie bawią się dzieci?'],
   paco:['En la ciudad hay una fábrica de galletas. Dice Marina que allí nadie se mancha las manos. ¿Y entonces a qué saben?','W mieście jest fabryka ciastek. Marina mówi, że nikt nie brudzi sobie tam rąk. To jak one smakują?'],
@@ -60,8 +59,6 @@ export const PYT={
   lee:['¿Tú lo lees?','Ty ją czytasz?'],
   cuando:[['¿Cuándo llega el periódico?','Kiedy przypływa gazeta?'],['Una vez por semana, con el barco. Oirás mis gritos.','Raz w tygodniu, z barką. Usłyszysz moje krzyki.']],
   pasa:['El viento del mar se lleva las letras. Yo llevo el resto.','Morski wiatr zabiera litery. Ja przywożę resztę.']};
-/* co tydzień coś innego, wszystko z kontynentu; Marina zna to, bo przeczytała na głos na barce */
-export const NOTICIAS=[DICE.mar,['Hay un tren nuevo que cruza el país en una noche. Con camas, con cena y casi siempre con retraso.','Jest nowy pociąg, który przejeżdża kraj w jedną noc. Z łóżkami, z kolacją i prawie zawsze spóźniony.'],['En una feria del norte le han dado una medalla a una vaca. El dueño lloraba más que ella.','Na targach na północy dali medal krowie. Właściciel płakał bardziej niż ona.'],['En la ciudad ya no se puede cruzar la calle. Hay más coches que perros.','W mieście nie da się już przejść przez ulicę. Samochodów jest więcej niż psów.'],['Ha salido del puerto grande un barco con piscina. Un barco con agua dentro, y tan contentos.','Z dużego portu wypłynął statek z basenem. Statek z wodą w środku, a oni zadowoleni.']];
 export const PYTANIE=['¿Qué dice el periódico?','Co piszą w gazecie?'],DLA_ROSY=[['Te traigo el periódico.','Przynoszę ci gazetę.'],['¡Qué bien! Ven, que miramos las fotos. Tú me cuentas quién es quién, aunque sea mentira.','Jak miło! Chodź, obejrzymy zdjęcia. Opowiesz mi, kto jest kim, choćby to była nieprawda.']];
 /* myśli osoby grającej */
 export const MYSLI={mio:'El periódico de la tía. Las letras se han corrido. Las fotos, no.',ajeno:i=>`Es el periódico de ${i}. Lo dejo donde está.`,lejos:'Los periódicos son de Marina. Mejor preguntarle.',mirar:['Solo quedan sombras de letras. Pero la foto de la ciudad se ve muy bien.','Aquí había un título muy grande. Ahora es una mancha.','El crucigrama está vacío. Bueno, como todos.','Cuántos coches. Y qué edificios tan altos. Eso está muy lejos de aquí.']};

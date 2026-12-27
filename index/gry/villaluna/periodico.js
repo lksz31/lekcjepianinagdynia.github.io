@@ -17,7 +17,8 @@ import {sk} from './statki.js';
 import {WIDZOWIE} from './muelle-dane.js';
 import {pudlo,kolko,RK,ZA,STOPIEN,PLAT,DR} from './carretilla.js';
 import {egzemplarz,stos,NA} from './periodico-hoja.js';
-import {OSTATNI,TRASA,MLYN,NICO,TRINI,KRZYK,WOLA,IDE,PROG,SPI,DAJE,DICE,PYT,PYTANIE,DLA_ROSY,MYSLI,NOTICIAS} from './periodico-dane.js';
+import {OSTATNI,TRASA,MLYN,NICO,TRINI,KRZYK,WOLA,IDE,PROG,SPI,DAJE,DICE,PYT,PYTANIE,DLA_ROSY,MYSLI} from './periodico-dane.js';
+import {stworzGacete} from './gaceta.js';
 const {THREE,V,grupa,scena,przeszkody,rng,mix,kl,MORZE,cele}=X,{sin,cos,atan2,hypot,abs,max,min,PI,floor}=Math;
 const gl=t=>{t=kl(t);return t*t*(3-2*t)},kat=(a,b)=>atan2(sin(a-b),cos(a-b)),PY=MORZE+1.14;
 /* pomost: paczka stoi za Mariną, przy krawędzi; BIERZE – stąd się po nią sięga */
@@ -28,6 +29,7 @@ const KOLOR=0x5f7a52,SKRZ=-.16/* skrzynka stoi bliżej tyłu wózka, żeby dało
 const T0=1.2,TP=1.9,TK=2.6;/* sekundy: sięgnięcie po egzemplarz, pukanie, położenie na progu */
 const pt=(p,a,b)=>({x:p.x+a*cos(p.k)+b*sin(p.k),z:p.z-a*sin(p.k)+b*cos(p.k)}),odl=(a,b)=>hypot(a.x-b.x,a.z-b.z),ku=(a,b)=>atan2(b.x-a.x,b.z-a.z);
 export function stworzPeriodico(G){
+  const gaceta=stworzGacete(G);
   const {npc,ja,P,LUDZIE,corro,charla,statki,rzuca,doSiebie,poznaj,zapisz,DZ}=G,S=()=>G.S(),B=()=>S()?.per,teraz=()=>S().dz*24+S().h,sek=t=>(teraz()-t)*GODZ,imie=id=>LUDZIE[id].i;
   const trwa=()=>{const b=B();return!!b&&b.dz===S().dz&&b.e>0&&b.e<4},ma=(b,id)=>!!b.l[id]||MLYN.includes(id)&&MLYN.some(i=>b.l[i]),bierze=()=>S().muelle?.f===1;
   /* drzwi: a w głąb (2 to same drzwi), b w bok */
@@ -128,14 +130,14 @@ export function stworzPeriodico(G){
   /* ile trwa podanie: tyle, żeby Marina zdążyła powiedzieć swoje zdanie */
   const linie=id=>{const l=DAJE[id];return l?l[(floor((B().dz)/7)+id.length)%l.length]:null},dlWym=c=>{const l=linie(c.id);return max(2.2,1.2+(l?l[0][0].length*.062:0))};
   /* ---------- osoba grająca: egzemplarz cioci ---------- */
-  function regula(kto,d){const b=B();if(!b||typeof d?.a!=='string')return;const l=b.l.rosa;if(d.a==='toma'){const prog=l?.co==='puerta'&&!l.w&&!l.p;if(l&&!prog||!l&&!(b.dz===S().dz&&b.e<4&&!statki.wRejsie()))return;b.l.rosa={h:+teraz().toFixed(3),co:'jug',j:kto};if(b.c?.id==='rosa')b.c=null;G.rozglos();G.powiedz(kto,{per:{od:prog?'prog':'mar'}})}
+  function regula(kto,d){if(gaceta.regula(kto,d))return;const b=B();if(!b||typeof d?.a!=='string')return;const l=b.l.rosa;if(d.a==='toma'){const prog=l?.co==='puerta'&&!l.w&&!l.p;if(l&&!prog||!l&&!(b.dz===S().dz&&b.e<4&&!statki.wRejsie()))return;b.l.rosa={h:+teraz().toFixed(3),co:'jug',j:kto};if(b.c?.id==='rosa')b.c=null;G.rozglos();G.powiedz(kto,{per:{od:prog?'prog':'mar'}})}
     else if(d.a==='da'&&l?.co==='jug'){b.l.rosa={h:+teraz().toFixed(3),co:'mano'};if(npc.rosa)npc.rosa.mysl=0;G.rozglos()}}
-  function wiesc({od}){P.plecak.periodico=1;zapisz();DZ.wez();graj('szelest',.12,{v:1});poznaj('el periódico','gazeta',null,true);if(od==='mar')G.otwarte()?G.mow('mar',...PYT.uno[1]):rzuca('mar',...PYT.uno[1]);else doSiebie(MYSLI.mio)}
+  function wiesc({od}){P.plecak.periodico=1;P.perNr=gaceta.nr();zapisz();DZ.wez();graj('szelest',.12,{v:1});poznaj('el periódico','gazeta',null,true);if(od==='mar')G.otwarte()?G.mow('mar',...PYT.uno[1]):rzuca('mar',...PYT.uno[1]);else doSiebie(MYSLI.mio)}
   const swieza=()=>{const b=B();return b&&teraz()-b.dz*24<62&&(b.e>0||!statki.wRejsie())?b:null};
-  function opcje(id){const b=swieza(),x=[],m=(...a)=>G.mow(id,...a);if(id==='mar'){if(b&&b.dz===S().dz&&b.e<4){x.push({es:PYT.co[0][0],pl:PYT.co[0][1],f:()=>m(...PYT.co[1])});if(b.e===2)x.push({es:PYT.prisa[0][0],pl:PYT.prisa[0][1],f:()=>m(...PYT.prisa[1])});x.push({es:PYT.uno[0][0],pl:PYT.uno[0][1],f:()=>b.l.rosa?m(...PYT.nada):G.zrob('per',{a:'toma'})})}else x.unshift({es:PYT.cuando[0][0],pl:PYT.cuando[0][1],f:()=>m(...PYT.cuando[1])});if(b&&b.dz===S().dz&&b.e<4)x.push({es:PYT.cuando[0][0],pl:PYT.cuando[0][1],f:()=>m(...PYT.cuando[1])});if(b)x.push({es:PYTANIE[0],pl:PYTANIE[1],f:()=>m(...NOTICIAS[floor(b.dz/7)%NOTICIAS.length])},{es:PYT.lee[0],pl:PYT.lee[1],f:()=>m(...DICE.leo)});return x}
+  function opcje(id){const b=swieza(),x=[],m=(...a)=>G.mow(id,...a);if(id==='mar'){if(b&&b.dz===S().dz&&b.e<4){x.push({es:PYT.co[0][0],pl:PYT.co[0][1],f:()=>m(...PYT.co[1])});if(b.e===2)x.push({es:PYT.prisa[0][0],pl:PYT.prisa[0][1],f:()=>m(...PYT.prisa[1])});x.push({es:PYT.uno[0][0],pl:PYT.uno[0][1],f:()=>b.l.rosa?m(...PYT.nada):G.zrob('per',{a:'toma'})})}else x.unshift({es:PYT.cuando[0][0],pl:PYT.cuando[0][1],f:()=>m(...PYT.cuando[1])});if(b&&b.dz===S().dz&&b.e<4)x.push({es:PYT.cuando[0][0],pl:PYT.cuando[0][1],f:()=>m(...PYT.cuando[1])});if(b)x.push({es:PYTANIE[0],pl:PYTANIE[1],f:()=>gaceta.czyta()},{es:PYT.lee[0],pl:PYT.lee[1],f:()=>m(...DICE.leo)});return x}
     if(id==='rosa'&&P.plecak.periodico>0)x.push({es:DLA_ROSY[0][0],pl:DLA_ROSY[0][1],f(){delete P.plecak.periodico;zapisz();G.zrob('per',{a:'da'});G.lubGo('rosa',1);m(...DLA_ROSY[1])}});
-    const l=b?.l[id];if(b&&DICE[id]&&(l&&l.co!=='jug'&&(l.co!=='puerta'||l.w)||MLYN.includes(id)&&ma(b,id)||id==='trini'&&ma(b,'nico')))x.push({es:PYTANIE[0],pl:PYTANIE[1],f:()=>m(...DICE[id])});return x}
-  function oferty(daje,patrzy,of,wn){const b=B();if(!b||wn||ja.jask||!o.g)return;for(const id of TRASA){const l=b.l[id],e=E[id];if(l?.co!=='puerta'||l.w||l.p||!e?.g.visible)continue;const p=e.g.position;if(odl(p,ja)>3)continue;daje(patrzy(p.x,p.y+.03,p.z,2.8,.22,[.16,.05,.13]),()=>id==='rosa'?of('el periódico','gazeta','Cógelo',()=>G.zrob('per',{a:'toma'})):of('el periódico','gazeta','Mira',()=>{poznaj('el periódico','gazeta',null,true);doSiebie(MYSLI.ajeno(imie(id)))}))}
+    const l=b?.l[id];if(b&&DICE[id]&&(l&&l.co!=='jug'&&(l.co!=='puerta'||l.w)||MLYN.includes(id)&&ma(b,id)||id==='trini'&&ma(b,'nico')))x.push({es:PYTANIE[0],pl:PYTANIE[1],f:()=>gaceta.mowi(id)});return x}
+  function oferty(daje,patrzy,of,wn){if(wn==='rosa')return gaceta.oferty(daje,patrzy,of);const b=B();if(!b||wn||ja.jask||!o.g)return;for(const id of TRASA){const l=b.l[id],e=E[id];if(l?.co!=='puerta'||l.w||l.p||!e?.g.visible)continue;const p=e.g.position;if(odl(p,ja)>3)continue;daje(patrzy(p.x,p.y+.03,p.z,2.8,.22,[.16,.05,.13]),()=>id==='rosa'?of('el periódico','gazeta','Cógelo',()=>G.zrob('per',{a:'toma'})):of('el periódico','gazeta','Mira',()=>{poznaj('el periódico','gazeta',null,true);doSiebie(MYSLI.ajeno(imie(id)))}))}
     if(S_.g.visible&&b.dz===S().dz&&b.n!==1&&!statki.wRejsie()&&odl(S_.g.position,ja)<3){const p=S_.g.position,jest=npc.mar&&odl(npc.mar,p)<7&&!b.l.rosa&&b.e<4;daje(patrzy(p.x,p.y+.10,p.z,2.7,.24,[.17,.12,.14]),()=>jest?of('el periódico','gazeta','Coge uno',()=>G.zrob('per',{a:'toma'})):of('el periódico','gazeta','Mira',()=>{poznaj('el periódico','gazeta',null,true);doSiebie(MYSLI.lejos)}))}}
   /* ---------- co kto mówi: każde urządzenie liczy to z tego samego stanu ---------- */
   let kolej=[],bylo={},krz=0,nk=0,pierw=1;const potem=(s,f)=>kolej.push({s,f}),glos=(id,l,ge)=>{if(l&&npc[id])charla.powiedz(id,l[0],l[1],max(1.8,1+l[0].length*.068),ge)};
@@ -190,7 +192,7 @@ export function stworzPeriodico(G){
       if(l&&r&&(r.iz||r.wDomu)&&(l.co!=='puerta'||l.w))dom[id+l.h]=1;
       if(f&&(ja.jask||odl(_p,ja)>48))f='';e.forma(f);if(f&&b)e.wiek(l?.co==='molo'?wiek(b):1);f?e.p.copy(_p):e.p.set(0,-999,0)}}
   const _m=new THREE.Matrix4(),dom={},chw=(q,i,p,y,w)=>{const C=q.b?.chw?.[i];if(!C||w<.02)return;q.b.m.updateMatrixWorld();_a.set(p.x,p.y-y*.2,p.z);q.b.m.worldToLocal(_a);C.p.copy(_a);C.w=max(C.w,w)};
-  function tyk(dt){T+=dt;if(!S())return;if(!o.g)buduj();const b=B();/* wczytana gra albo nowy dzień: wózek tam, gdzie zapisany */const kl_=b?b.dz+(b.e===4||!b.e?'k':''):'';if(kl_!==zmyty){if(!zmyty||b?.e===4&&odl(o,ja)>40)postaw(b);zmyty=kl_}
+  function tyk(dt){T+=dt;if(!S())return;gaceta.tyk();if(!o.g)buduj();const b=B();/* wczytana gra albo nowy dzień: wózek tam, gdzie zapisany */const kl_=b?b.dz+(b.e===4||!b.e?'k':''):'';if(kl_!==zmyty){if(!zmyty||b?.e===4&&odl(o,ja)>40)postaw(b);zmyty=kl_}
     wozek(dt);ustawStos(dt);mowi(dt);for(const [p,f] of slowa){const a=o.g.visible&&f();a?p.set(...a):p.set(0,-999,0)}}
-  return{plan,cel,patrz,zajety,host,tyk,lapy,regula,wiesc,opcje,oferty,/* tego dnia Marina wraca do chaty dopiero po objeździe */wTrasie:(id,C)=>id==='mar'?!!B()&&B().dz===C.dz&&B().e<4&&C.h>7&&C.h<17:czeka(id,C),jazda:(id,q,v)=>id==='mar'&&o.ma?v*(1-gl(o.jz)):v,stan:()=>({...B(),wozek:[o.x,o.z,o.k,o.ma,o.jz].map(v=>+v.toFixed(2))}),test:{o,E,S_:()=>S_,drzwi,OSTATNI}}}
+  return{gaceta,plan,cel,patrz,zajety,host,tyk,lapy,regula,wiesc,opcje,oferty,/* tego dnia Marina wraca do chaty dopiero po objeździe */wTrasie:(id,C)=>id==='mar'?!!B()&&B().dz===C.dz&&B().e<4&&C.h>7&&C.h<17:czeka(id,C),jazda:(id,q,v)=>id==='mar'&&o.ma?v*(1-gl(o.jz)):v,stan:()=>({...B(),wozek:[o.x,o.z,o.k,o.ma,o.jz].map(v=>+v.toFixed(2))}),test:{o,E,S_:()=>S_,drzwi,OSTATNI}}}
 export const SLOWA_GAZETY=()=>[['el periódico','gazeta'],['llamar a la puerta','pukać do drzwi'],['dejar','zostawiać'],['leer el periódico','czytać gazetę'],['cargar','ładować, dźwigać']];

@@ -2,6 +2,7 @@
    Druk spływa z papieru w drodze przez morze: tuż po przypłynięciu widać jeszcze litery, które się obsuwają, a po godzinie same smugi.
    Zdjęcia, krzyżówka i mapa pogody zostają. Gazeta jest o świecie z kontynentu (życzenie OP): ulica w mieście, pociąg na dworcu, wielki statek, targi.
    Zdjęcia zrobione z modeli 3D, periodico/*.webp. */
+import {zloz,rysuj,ZDJ,czcionki} from './periodico-lam.js';
 import {THREE,grupa,daj,rng,klocek} from './silnik.js';
 const {sin,cos,PI,floor,min,max}=Math,W=512,H=716,TUSZ=[52,48,44];
 const plotno=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c},tus=a=>`rgba(${TUSZ[0]},${TUSZ[1]},${TUSZ[2]},${a})`;
@@ -36,11 +37,18 @@ function srodek(F){const c=plotno(1024,H),g=c.getContext('2d'),r=rng(131);papier
 function tyl(){const c=plotno(W,H),g=c.getContext('2d'),r=rng(203);papier(g,0,0,W,H,r);g.font='9.5px Georgia,serif';tytul(g,30,48,300,30,r,1);linia(g,26,60,W-52);mapa(g,34,78,330,280);ksiezyc(g,446,104);lam(g,366,140,118,210,r,1);linia(g,26,374,W-52);g.strokeStyle=tus(.6);g.lineWidth=2;g.strokeRect(30,390,218,170);szynka(g,130,464,1.35);g.strokeRect(264,390,218,170);kapelusz(g,372,466,1.4);lam(g,50,520,178,26,r,1,10);lam(g,284,520,178,26,r,1,10);for(let i=0;i<3;i++)lam(g,30+i*154,576,142,H-600,r,1);linia(g,26,H-14,W-52);return c}
 /* gazeta otwarta, widziana z zewnątrz: ostatnia strona po lewej, tytułowa po prawej */
 const zewn=(im,st)=>{const c=plotno(W*2,H),g=c.getContext('2d');g.drawImage(tyl(),0,0);g.drawImage(przod(im,st),W,0);return c};
-let T=null;
+let T=null,nrD='';
 /* tekstury: [strona tytułowa z literami, bez liter, środek]; zdjęcia dochodzą, gdy się wczytają */
 export function kartki(){if(T)return T;const tx=c=>{const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t},m=t=>new THREE.MeshStandardMaterial({map:t,roughness:.96,side:THREE.FrontSide});
   const p0=tx(przod(null,0)),p1=tx(przod(null,1)),F={},s=tx(srodek(F)),z0=tx(zewn(null,0)),z1=tx(zewn(null,1));T={nowa:m(p0),stara:m(p1),zNowa:m(z0),zStara:m(z1),srodek:m(s),bok:new THREE.MeshStandardMaterial({color:0xd8cfb8,roughness:1})};
-  const wez=(n,f)=>{const i=new Image();i.onload=()=>f(i);i.src=new URL('./periodico/'+n+'.webp',import.meta.url).href};wez('ciudad',i=>{for(const [t,st,f] of [[p0,0,przod],[p1,1,przod],[z0,0,zewn],[z1,1,zewn]]){t.image=f(i,st);t.needsUpdate=true}});for(const n of ['tren','vaca','barco'])wez(n,i=>{F[n]=i;if(F.tren&&F.vaca&&F.barco){s.image=srodek(F);s.needsUpdate=true}});return T}
+  const wez=(n,f)=>{const i=new Image();i.onload=()=>f(i);i.src=new URL('./periodico/'+n+'.webp',import.meta.url).href};wez('ciudad',i=>{if(nrD)return;for(const [t,st,f] of [[p0,0,przod],[p1,1,przod],[z0,0,zewn],[z1,1,zewn]]){t.image=f(i,st);t.needsUpdate=true}});for(const n of ['tren','vaca','barco'])wez(n,i=>{F[n]=i;if(F.tren&&F.vaca&&F.barco&&!nrD){s.image=srodek(F);s.needsUpdate=true}});return T}
+/* prawdziwe strony tego numeru (periodico-lam.js) na egzemplarzach, które chodzą po wsi: te same tytuły i zdjęcia, co po otwarciu.
+   Rysuje się po jednej stronie na raz, kiedy czcionka i zdjęcia już są */
+export async function druk(D,n,droga){if(nrD===n+droga)return;nrD=n+droga;const moj=nrD,t=kartki(),F={};
+  await Promise.all([czcionki(),...ZDJ(D).map(f=>new Promise(r=>{const i=new Image();i.onload=()=>{F[f]=i;r()};i.onerror=r;i.src=new URL('./periodico/'+f+'.webp',import.meta.url).href}))]);
+  const Z=zloz(n,droga,{}),str=(k,v)=>{const c=plotno(W,H),g=c.getContext('2d');g.scale(W/660,H/924);rysuj(g,Z.str[k-1],F,()=>v);return c},obok=(a,b)=>{const c=plotno(W*2,H),g=c.getContext('2d');g.drawImage(a,0,0);g.drawImage(b,W,0);const q=g.createLinearGradient(W-16,0,W+16,0);q.addColorStop(0,'rgba(90,70,40,0)');q.addColorStop(.5,'rgba(90,70,40,.30)');q.addColorStop(1,'rgba(90,70,40,0)');g.fillStyle=q;g.fillRect(W-16,0,32,H);return c},da=(m,c)=>{m.map.image=c;m.map.needsUpdate=true},P={};
+  const kroki=[()=>P.a=str(1,0),()=>P.d=str(4,0),()=>{da(t.stara,P.a);da(t.zStara,obok(P.d,P.a))},()=>P.b=str(2,0),()=>P.c=str(3,0),()=>da(t.srodek,obok(P.b,P.c)),()=>P.n=str(1,1),()=>{da(t.nowa,P.n);da(t.zNowa,obok(P.d,P.n))}];
+  for(const f of kroki){if(nrD!==moj)return;f();await new Promise(r=>setTimeout(r,90))}}
 /* ---------- kształty (metry); środek na dole, zdjęciem do góry, góra strony w stronę −z ---------- */
 export const SZ=.285,GL=.205;/* złożona wpół */
 const uvy=(g,f)=>{const p=g.attributes.position,u=new Float32Array(p.count*2);for(let i=0;i<p.count;i++){const [a,b]=f(p.getX(i),p.getY(i),p.getZ(i));u[i*2]=a;u[i*2+1]=b}g.setAttribute('uv',new THREE.BufferAttribute(u,2));return g};

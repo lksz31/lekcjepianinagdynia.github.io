@@ -2,6 +2,8 @@
    Wszystko liczy się na urządzeniu. Mieszkańcy rozumieją i mówią wyłącznie po hiszpańsku, a o brak liter nikt nie umie odpowiedzieć:
    urywają albo zmieniają temat, bo sami tego nie pamiętają. */
 import {POWITANIE} from './dane.js';
+import {data} from './periodico-textos.js';
+import {slownie} from './preguntas.js';
 const bez=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300\u0301\u0302\u0308]/g,'').normalize('NFC');
 import {oKrewnych} from './krewni.js';
 /* do którego wychodka kto chodzi (nazwy budek z zapasy.js; godziny w aseos.js) */
@@ -127,7 +129,8 @@ export function stworzPytania(G){
     if(ma('que hora es','tienes hora','la hora'))return O(`${godzina(h)}, más o menos.`,{bo:'Lo dice la torre'});
     if(ma('que tiempo','va a llover','hace frio','hace calor','hace sol','el tiempo'))return O(!ma('hace frio','hace calor')&&G.pogoda?.()||(h<7||h>20?'Refresca por la noche. Ponte algo.':h<11?'Ahora se está bien. Luego apretará el sol.':h<18?'Hace sol. Busca la sombra.':'Está bajando el sol. Es la mejor hora.'),{bo:'Me lo dicen las nubes'});
     if(ma('donde estamos','como se llama este pueblo','que pueblo','que lugar'))return O('En Villaluna. Mar delante, montaña detrás y todos en medio.');
-    if(ma('que ano','en que ano','que dia es','que fecha'))return O('Es verano. Con eso basta, ¿no?',{bo:'El calendario de Rosa solo tiene dibujos'});
+    if(ma('que ano','en que ano'))return O('Mil novecientos ochenta y tres. Eso dice el periódico.',{bo:'Lo dice el periódico, arriba, en pequeño'});
+    if(ma('que dia es','que dia tenemos','que fecha')){const q=data(G.dz());return O(`${q.t[0].toUpperCase()+q.t.slice(1)}, ${q.d===1?'uno':slownie(q.d)} de ${q.m}.`,{bo:'Lo sé por el periódico. El calendario de Rosa solo tiene dibujos'})}
     if(ma(/ (coche|coches|autobus|tren|carretera|gasolina) /))return O(z(['Aquí no entran coches. El puente es estrecho y nosotros no tenemos prisa.','El último coche se quedó antes del puente. Ahora viven gallinas dentro, creo.','¿Un coche? Inés tiene bicicleta y Marina, barca. Con eso llegamos a todo.'],id,rozm),{bo:'Porque el puente es de madera y tiene su carácter'});
     /* narzędzia: cała wieś wie, kto czym pracuje; właściciel pożycza je od razu */
     {const nz=Object.keys(NARZ).find(x=>ma(NARZ[x][0]));if(nz&&(ma(/ (quien|donde|tienes|tiene|dejas|deja|prestas|presta|prestarme|dejarme|necesito|busco|hay|encontrar|encuentro|dame|quiero|quisiera) /))&&!ma('para que')){const [,u,l,wl,es,on,tw]=NARZ[nz],moje=G.mam?.(nz);
