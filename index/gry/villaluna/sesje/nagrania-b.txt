@@ -868,3 +868,52 @@ N867|nico|He perdido mi canica verde. Bueno, la tiene el pozo.|despensa-dane.js
 N868|nico|Tu canica ganó a todas. Menos a la de Trini.|despensa-dane.js
 N869|trini|A Pepa le falta chocolate. Es para la garganta.|despensa-dane.js
 N870|trini|Pepa ya no tose. El chocolate cura mucho.|despensa-dane.js
+N871|luis|¡A clase!|campanero.js
+N872|benito|¡A clase!|campanero.js
+N873|carmen|¡A clase!|campanero.js
+N874|rosa|¡A clase!|campanero.js
+N875|paco|¡A clase!|campanero.js
+N876|maria|¡A clase!|campanero.js
+N877|ines|¡A clase!|campanero.js
+N878|pedro|¡A clase!|campanero.js
+N879|duende|¡A clase!|campanero.js
+N880|luz|¡A clase!|campanero.js
+N881|ladron|¡A clase!|campanero.js
+N882|luis|Un toque: empieza la clase.|campanero.js
+N883|luis|Tres toques: ha llegado el barco.|campanero.js
+N884|luis|Doce toques: es mediodía. Yo ya tengo hambre.|campanero.js
+N885|benito|Un toque: empieza la clase.|campanero.js
+N886|benito|Tres toques: ha llegado el barco.|campanero.js
+N887|benito|Doce toques: es mediodía. Yo ya tengo hambre.|campanero.js
+N888|carmen|Un toque: empieza la clase.|campanero.js
+N889|carmen|Tres toques: ha llegado el barco.|campanero.js
+N890|carmen|Doce toques: es mediodía. Yo ya tengo hambre.|campanero.js
+N891|rosa|Un toque: empieza la clase.|campanero.js
+N892|rosa|Tres toques: ha llegado el barco.|campanero.js
+N893|rosa|Doce toques: es mediodía. Yo ya tengo hambre.|campanero.js
+N894|paco|Un toque: empieza la clase.|campanero.js
+N895|paco|Tres toques: ha llegado el barco.|campanero.js
+N896|paco|Doce toques: es mediodía. Yo ya tengo hambre.|campanero.js
+N897|maria|Un toque: empieza la clase.|campanero.js
+N898|maria|Tres toques: ha llegado el barco.|campanero.js
+N899|maria|Doce toques: es mediodía. Yo ya tengo hambre.|campanero.js
+N900|ines|Un toque: empieza la clase.|campanero.js
+N901|ines|Tres toques: ha llegado el barco.|campanero.js
+N902|ines|Doce toques: es mediodía. Yo ya tengo hambre.|campanero.js
+N903|pedro|Un toque: empieza la clase.|campanero.js
+N904|pedro|Tres toques: ha llegado el barco.|campanero.js
+N905|pedro|Doce toques: es mediodía. Yo ya tengo hambre.|campanero.js
+N906|duende|Un toque: empieza la clase.|campanero.js
+N907|duende|Tres toques: ha llegado el barco.|campanero.js
+N908|duende|Doce toques: es mediodía. Yo ya tengo hambre.|campanero.js
+N909|luz|Un toque: empieza la clase.|campanero.js
+N910|luz|Tres toques: ha llegado el barco.|campanero.js
+N911|luz|Doce toques: es mediodía. Yo ya tengo hambre.|campanero.js
+N912|ladron|Un toque: empieza la clase.|campanero.js
+N913|ladron|Tres toques: ha llegado el barco.|campanero.js
+N914|ladron|Doce toques: es mediodía. Yo ya tengo hambre.|campanero.js
+N915|mar|Un toque: empieza la clase.|campanero.js
+N916|mar|Tres toques: ha llegado el barco.|campanero.js
+N917|mar|Doce toques: es mediodía. Yo ya tengo hambre.|campanero.js
+N918|duende|¿Yo? Duende. Eso me dicen.|pytania.js
+N919|ladron|Le doy cuerda al reloj. Si no, se para.|reloj-torre.js

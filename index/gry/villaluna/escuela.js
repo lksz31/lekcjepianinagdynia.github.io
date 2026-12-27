@@ -15,7 +15,7 @@ import {ZAJECIA,przyMiejscu} from './zajecia.js';
 import {zawczasu} from './zawczasu.js';
 import {stworzDymekSlowa} from './dymek-slowa.js';
 import {stworzTablice,PW,PH,SZ,WY} from './escuela-tablica.js';
-import {lekcje,przy,stan,rysunki,brawo,poOdp,dlugosc,gole,prosciej,H2,DO_DOMU} from './escuela-plan.js';
+import {lekcje,przy,stan,rysunki,brawo,poOdp,ocena,dlugosc,gole,prosciej,H2,DO_DOMU} from './escuela-plan.js';
 import {SIENTATE,EN_CLASE,NO_SE,ROBI,ENTIENDES,ENT_ODP,ENT_SI,ENT_NO} from './escuela-dane.js';
 const {THREE,V,w,macierz,daj,grupa,klocek,walec,decha,rng,dotyk,scena,przeszkody,tu}=X,{sin,cos,PI,abs,hypot,min,max,atan2,exp}=Math;
 /* układ klasy: +z w stronę krzeseł (na zachód), +x to prawa ręka kogoś, kto siedzi i patrzy na tablice */
@@ -56,10 +56,10 @@ export const clases=dz=>lekcje(dz,M_??=miejsca(),pauza);
 /* zaraz po lekcji Luis ściera tablice */
 export const poLekcji=(dz,h)=>{const b=przy(dz,h,M_??=miejsca(),pauza);return!!b&&!b.trwa&&h<b.e.h1+.45};
 export function stworzEscuele(G){
-  const {npc,ja,P,LUDZIE,corro,Lektor}=G,S=()=>G.S();S_=S;let T=null,siat=null,dymek=null,zeg=0,brudne=0,kl0=['',''],rob=null,zwrot={},skup=1,ost=null,otw=null,glosK=0;const klik={},prow={};
+  const {npc,ja,P,LUDZIE,corro,Lektor}=G,S=()=>G.S();S_=S;let T=null,siat=null,dymek=null,zeg=0,brudne=0,kl0=['',''],rob=null,zwrot={},skup=1,ost=null,otw=null,glosK=0,zgl=null,reka=0;const klik={},prow={};
   const esc=e=>{const s=S().esc;return s&&s.dz===e.dz&&s.b===e.b?s:null},blok=()=>przy(S().dz,S().h,M_??=miejsca(),pauza);
   /* sekunda lekcji; pytanie ją zatrzymuje, a po odpowiedzi rusza dopiero wtedy, gdy Luis skończy mówić (fo: ile sekund minęło od odpowiedzi) */
-  function sek(e){const s=esc(e),t=(S().h-e.h0)*GODZ;if(!s||s.k<0)return{t};const c=e.cw[s.k],D=poOdp(e,s.k,s.ok);if(s.od!=null)return{t:c.tq,pyt:s.k,s};const r=t-s.p;return r<c.tq?{t:c.tq,odp:s.k,fo:D-(c.tq-r),s}:{t:r,s}}
+  function sek(e){const s=esc(e),t=(S().h-e.h0)*GODZ;if(!s||s.k<0)return{t};const c=e.cw[s.k],D=poOdp(e,s.k,s.ok,s.im);if(s.od!=null)return{t:c.tq,pyt:s.k,s};const r=t-s.p;return r<c.tq?{t:c.tq,odp:s.k,fo:D-(c.tq-r),s}:{t:r,s}}
   const jestTu=(e,id)=>{const q=npc[id],m=e.m[id];return!!q&&q.jest!==false&&(m.siad?!!q.siad:!q.tr&&!q.wDomu&&hypot(q.x-m.x,q.z-m.z)<m.r)},gotowa=e=>jestTu(e,'luis')&&(jestTu(e,'nico')||jestTu(e,'trini'));
   /* lekcja, którą naprawdę widać: ktoś uczy i ktoś słucha */
   function biezaca(){const b=blok();return b?.trwa&&gotowa(b.e)?b.e:null}
@@ -70,7 +70,7 @@ export function stworzEscuele(G){
   const uczniowie=()=>{const l=siedze()&&P.intro>1&&!G.otwarte()?[G.nr()]:[];for(const i in G.osoby){const q=G.osoby[i];if(q.siad&&!q.r&&naKrzesle(q))l.push(+i)}return l.sort((a,b)=>a-b)};
   /* ---------- przebieg ---------- */
   function bieg(e,s,powiedz){const jest=gotowa(e);if(!jest){s.trwa=0;return}s.trwa=1;const L=linia(e),z=L.z;
-    if(L.odp!=null){const kl=e.n+e.dz+L.odp,q=e.cw[L.odp].it.q,ok=L.s.ok,l=ok?q.bien:q.fin,d=dlugosc(l[0]);if(s.odp!==kl&&L.fo<d*.6){s.odp=kl;s.br=0;powiedz('luis',l[0],l[1],d,ok?'tak':'dlon');if(ok)for(const id of ['nico','trini'])if(jestTu(e,id)&&!rozm(id))npc[id].gst={g:'palmas',c:G.zeg(),s:2.6}}
+    if(L.odp!=null){const kl=e.n+e.dz+L.odp,q=e.cw[L.odp].it.q,ok=L.s.ok,l=ocena(q,ok,L.s.im),d=dlugosc(l[0]);if(s.odp!==kl&&L.fo<d*.6){s.odp=kl;s.br=0;powiedz('luis',l[0],l[1],d,ok?'tak':'dlon');if(ok)for(const id of ['nico','trini'])if(jestTu(e,id)&&!rozm(id))npc[id].gst={g:'palmas',c:G.zeg(),s:2.6}}
       if(ok&&!s.br&&L.fo>d+.25&&L.fo<d+1.6){s.br=1;const b=brawo(e,L.odp);if(jestTu(e,b[0])&&!rozm(b[0]))powiedz(b[0],b[1],b[2],2.1,'palmas')}s.i=L.i;return}
     if(L.i===s.i||!z)return;s.i=L.i;
     if(z.pyt!=null){const l=uczniowie();/* pyta się po kolei, a na przerwę i tak trzeba zdążyć */if(l.length&&e.h1+.32<(e.b?DO_DOMU+.3:e.dz%2?11.2:H2+.1)&&l[z.pyt%l.length]===G.nr())G.zrob('esc',{co:'pyt',b:e.b,k:z.pyt});
@@ -79,17 +79,21 @@ export function stworzEscuele(G){
   /* ---------- pytanie do osoby na krześle ---------- */
   const goly=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z ]+/g,' ').replace(/\s+/g,' ').trim();
   function dobrze(q,c,t){const g=goly(t);if(q.re)return q.re.test(g);if(q.ok.includes(g))return true;const sl=g.split(' '),ok=q.ok.map(goly).filter(o=>!o.includes(' ')),inne=(c.it.a.r||c.it.a.c?.map(x=>x[1])||[]).map(x=>goly(gole(x))).filter(x=>!ok.includes(x));return sl.length<8&&ok.some(o=>sl.includes(o))&&!inne.some(o=>sl.includes(o))}
-  function pytaj(e,k){const c=e.cw[k],q=c.it.q;let proba=0;
-    const koniec=ok=>{G.zamknij();if(ok){G.poznaj(q.sl[0],q.sl[1],[q.bien[0],q.bien[1]],true);G.lubGo('luis',.3);P.esc=(P.esc||0)+1;G.zapisz()}G.zrob('esc',{co:'odp',b:e.b,k,ok:ok?1:0})};
+  /* imię ucznia pada tylko czasem; oba zdania przygotowują się, gdy uczeń jeszcze myśli */
+  function pytaj(e,k){const c=e.cw[k],q=c.it.q;let proba=0;const zIm=[Math.random()<.6,Math.random()<.55],zd=ok=>i=>ocena(q,ok,i)[0];for(const o of [0,1])if(zIm[o])G.imie('luis',zd(o),{szykuj:1});
+    /* kto się zgłosił, tego Luis wybiera, po imieniu, i pyta od razu */const wyb=zgl===e.n+e.dz&&(i=>i?[`A ver, ${i}, dinos tú. `,`No to ty, ${i}. `]:['',''])(G.imie('luis',i=>`A ver, ${i}, dinos tú.`,{czekam:1}));zgl=null;
+    const koniec=ok=>{G.zamknij();if(ok){G.poznaj(q.sl[0],q.sl[1],[q.bien[0],q.bien[1]],true);G.lubGo('luis',.3);P.esc=(P.esc||0)+1;G.zapisz()}G.zrob('esc',{co:'odp',b:e.b,k,ok:ok?1:0,im:zIm[ok?1:0]?G.imie('luis',zd(ok?1:0)):''})};
     const slowa=[...new Set([...(q.ok||[]),q.sl[0],...(c.it.a.r||[]).map(gole),'no lo sé'])];
     const z=l=>l[(e.dz+k+e.b)%l.length],razem=(a,b)=>[a[0]+' '+b[0],a[1]+' '+b[1]],odNowa=()=>{G.zamknij();karta(razem(razem(z(ENT_NO),prosciej(c.it)),q.p))};
     /* przy pierwszym pytaniu najpierw: czy to jasne? po „tak” Luis sprawdza, po „nie” tłumaczy jeszcze raz */
     const jasne=()=>G.mow('luis',...z(ENTIENDES),ENT_ODP.map((o,i)=>({...o,f:()=>i?odNowa():karta(razem(z(ENT_SI),q.p))})),{slowa:['sí','lo entiendo','no lo entiendo','más o menos','un poco','otra vez','repite'],probuj:(t,pelne)=>{if(!pelne)return false;const g=t.map(goly),nie=g.find(x=>/\bno\b|mas o menos|un poco|regular|otra vez|repit|despacio|casi|a medias|dud/.test(x)),tak=g.find(x=>/^(si|claro|vale|bien|muy bien|perfecto|por supuesto|entendido|todo)\b|\bentiendo\b|\bcomprendo\b|\bte sigo\b|\bclaro\b/.test(x));if(!nie&&!tak)return false;G.naGlos(null,t[0],'');if(nie)odNowa();else{G.zamknij();karta(razem(z(ENT_SI),q.p))}return true}});
-    const karta=l=>G.mow('luis',l[0],l[1],[{...NO_SE,f:()=>koniec(0)}],{slowa:[...slowa,'no lo entiendo'],probuj:(t,pelne)=>{const d=t.find(x=>dobrze(q,c,x));if(d){G.naGlos(null,d,'');koniec(1);return true}if(!pelne||/^no( lo)? se\b/.test(goly(t[0])))return false;if(!proba&&/\bno( lo)? (entiendo|comprendo)\b|\botra vez\b|\brepi/.test(goly(t[0]))){proba=1;odNowa();return true}G.naGlos(null,t[0],'');if(proba++)koniec(0);else{G.zamknij();karta(q.pista)}return true}});if(k)karta(q.p);else jasne()}
+    const karta=l=>G.mow('luis',l[0],l[1],[{...NO_SE,f:()=>koniec(0)}],{slowa:[...slowa,'no lo entiendo'],probuj:(t,pelne)=>{const d=t.find(x=>dobrze(q,c,x));if(d){G.naGlos(null,d,'');koniec(1);return true}if(!pelne||/^no( lo)? se\b/.test(goly(t[0])))return false;if(!proba&&/\bno( lo)? (entiendo|comprendo)\b|\botra vez\b|\brepi/.test(goly(t[0]))){proba=1;odNowa();return true}G.naGlos(null,t[0],'');if(proba++)koniec(0);else{G.zamknij();karta(q.pista)}return true}});if(wyb)karta([wyb[0]+q.p[0],wyb[1]+q.p[1]]);else if(k)karta(q.p);else jasne()}
+  /* zgłasza się: siedząc w klasie dotyka pana Luisa albo mówi «yo»; łapa zostaje w górze do najbliższego pytania na tej lekcji */
+  function zglos(){const e=biezaca();if(!e||!siedze()||G.otwarte())return false;const k=esc(e)?.k??-1,t=sek(e).t;if(zgl===e.n+e.dz)return true;if(!e.cw.some((c,i)=>i>k&&c.tq>t))return false;zgl=e.n+e.dz;G.imie('luis',i=>`A ver, ${i}, dinos tú.`,{szykuj:1});return true}
   function regula(kto,d){const b=blok(),e=b?.e;if(!e||d.b!==e.b)return false;const k=d.k|0;if(!e.cw[k])return false;let s=esc(e);if(!s)s=S().esc={dz:e.dz,b:e.b,p:0,k:-1,od:null,nr:null,ok:0};
-    if(d.co==='pyt'){if(s.od!=null||k<=s.k||!b.trwa)return false;Object.assign(s,{k,od:e.h0+(e.cw[k].tq+s.p)/GODZ,nr:kto,ok:0});return true}
-    if(d.co==='odp'){if(s.od==null||s.k!==k||s.nr!==kto)return false;zamknijPytanie(e,s,d.ok?1:0);return true}return false}
-  const zamknijPytanie=(e,s,ok)=>{s.ok=ok;s.p=+(s.p+max(0,(S().h-s.od)*GODZ)+poOdp(e,s.k,ok)).toFixed(2);s.od=null};
+    if(d.co==='pyt'){if(s.od!=null||k<=s.k||!b.trwa)return false;Object.assign(s,{k,od:e.h0+(e.cw[k].tq+s.p)/GODZ,nr:kto,ok:0,im:''});return true}
+    if(d.co==='odp'){if(s.od==null||s.k!==k||s.nr!==kto)return false;s.im=typeof d.im==='string'&&/^[\p{L}' -]{2,14}$/u.test(d.im)?d.im:'';zamknijPytanie(e,s,d.ok?1:0);return true}return false}
+  const zamknijPytanie=(e,s,ok)=>{s.ok=ok;s.p=+(s.p+max(0,(S().h-s.od)*GODZ)+poOdp(e,s.k,ok,s.im)).toFixed(2);s.od=null};
   /* ---------- Luis przy tablicach ---------- */
   const naTablicy=(n,px,py,od=0)=>{const t=TAB[n],u=(px/PW-.5)*SZ;return V(t.x+u*cos(t.k)+od*sin(t.k),yT[n]+DOL+(1-py/PH)*WY,t.z-u*sin(t.k)+od*cos(t.k))};
   const obr=(a,b,e)=>a+atan2(sin(b-a),cos(b-a))*e;
@@ -123,7 +127,7 @@ export function stworzEscuele(G){
   function podWzrokiem(){if(!ost||!T||ost.sciera!=null)return null;const {o,d}=G.promien();let naj=null;TAB.forEach((t,n)=>{const nx=sin(t.k),nz=cos(t.k),m=d.x*nx+d.z*nz;if(m>-.05)return;const s=-((o.x-t.x)*nx+(o.z-t.z)*nz)/m;if(s<.2||s>9||naj&&s>naj.s)return;const x=o.x+d.x*s-t.x,z=o.z+d.z*s-t.z,y=o.y+d.y*s-yT[n]-DOL,u=x*nz-z*nx;if(abs(u)>SZ/2||y<0||y>WY)return;const q=T.slowo(n,ost.st,(u/SZ+.5)*PW,(1-y/WY)*PH);if(q)naj={s,n,q}});return naj}
   function oferty(daje,patrzy,of,wn){if(wn||hypot(ja.x-SR.x,ja.z-SR.z)>8)return;const r=podWzrokiem();if(!r)return;const {q,n}=r,p=naTablicy(n,q.x,q.y,.05),pl=q.pl||G.tlum(q.es);if(!pl)return;const a=patrzy(p.x,p.y-.05,p.z,6,.34,[.12,.10,.2]);
     daje(max(a||0,.9)+.5,()=>of(q.es,pl,dymek.stan()?.es===q.es&&!dymek.stan().gasnie?'Cerrar':'Lee',()=>{dymek.pokaz(q.es,pl,p,TAB[n].k,hypot(p.x-ja.x,p.z-ja.z),ja);G.poznaj(q.es,pl,null,true);if(!Lektor().trwa())Lektor().mow(q.es)}))}
-  function tyk(dt,jas=1){zeg+=dt;if(!T&&hypot(ja.x-SR.x,ja.z-SR.z)>34)return;for(const o of [kreda,gabka])if(o&&o.zy!==zeg)o.visible=zeg-(o.zy??-9)<.12;siat?.forEach(s=>{s.material.emissiveIntensity=.42*jas});tablice(dt);dymek?.tyk(dt,ja,jas);
+  function tyk(dt,jas=1){zeg+=dt;if(zgl){/* do końca lekcji albo do wstania z krzesła */const b=blok();if(!b?.trwa||zgl!==b.e.n+b.e.dz||!siedze())zgl=null}reka=max(0,min(1,reka+(zgl?dt*2.6:-dt*3.4)));if(!T&&hypot(ja.x-SR.x,ja.z-SR.z)>34)return;for(const o of [kreda,gabka])if(o&&o.zy!==zeg)o.visible=zeg-(o.zy??-9)<.12;siat?.forEach(s=>{s.material.emissiveIntensity=.42*jas});tablice(dt);dymek?.tyk(dt,ja,jas);
     const b=blok(),e=b?.e,s=e&&esc(e);/* gospodarz nie czeka bez końca */if(s?.od!=null&&!G.gosc()&&((S().h-s.od)*GODZ>110||!G.obecni().includes(s.nr))){zamknijPytanie(e,s,0);G.rozglos()}
     if(s?.od!=null&&s.nr===G.nr()&&b.trwa){const kl=e.n+e.dz+s.k;if(otw!==kl&&!G.otwarte()){otw=kl;pytaj(e,s.k)}}
     npc.luis&&(npc.luis.uczy=!!(e&&b.trwa&&gotowa(e)));
@@ -131,7 +135,8 @@ export function stworzEscuele(G){
     skup+=(cel-skup)*(1-exp(-dt*2.2));ja.skup=abs(skup-1)<.004?1:skup}
   return{linia,bieg,krok,patrz,lapy,oferty,tyk,regula,jest:jestTu,
     /* w czasie lekcji najpierw się o niej mówi; kto zagada drugi raz, naprawdę chce rozmawiać */
-    przerywa(id){const e=biezaca();if(!e||!e.kto.includes(id)||!EN_CLASE[id]||G.wola(id))return false;const t=performance.now();if(klik[id]&&t-klik[id]<9000){klik[id]=0;return false}klik[id]=t;G.rzuca(id,EN_CLASE[id][0],EN_CLASE[id][1],1);return true},
+    /* łapa w górze 0…1; «yo», «yo lo sé», «maestro» z ust kogoś, kto siedzi w klasie */podnosi:()=>reka*reka*(3-2*reka),zglasza:t=>/^[¡¿\s]*(yo|yo lo s[eé]|yo s[eé]|lo s[eé]|maestro|profesor|don luis|se[nñ]or maestro)[\s,!.]*(yo|yo lo s[eé]|punto|por favor)?[\s!.]*$/i.test(t)&&zglos(),
+    przerywa(id){if(id==='luis'&&zglos())return true;const e=biezaca();if(!e||!e.kto.includes(id)||!EN_CLASE[id]||G.wola(id))return false;const t=performance.now();if(klik[id]&&t-klik[id]<9000){klik[id]=0;return false}klik[id]=t;G.rzuca(id,EN_CLASE[id][0],EN_CLASE[id][1],1);return true},
     /* na lekcję wychodzi się przed innymi sprawami */
     plan(id,C){if(id!=='luis'&&id!=='nico'&&id!=='trini')return null;if(id==='luis'&&poLekcji(C.dz,C.h)&&hypot(npc.luis.x-SR.x,npc.luis.z-SR.z)<6)return{...przyMiejscu(ZAJECIA.luis.find(z=>z.m==='luis1')),pilne:1};for(const e of clases(C.dz)){if(C.h<e.h0-(id==='luis'?.2:.3)||C.h>=e.h1)continue;const m=e.m[id];return{x:m.x,z:m.z,k:m.k,pilne:1,dokl:1,...(m.v?{v:m.v}:{})}}return null},
     stan:()=>{const b=blok(),e=b?.e;return e?{n:e.n,h0:e.h0,h1:+e.h1.toFixed(2),trwa:b.trwa,gotowa:gotowa(e),t:+sek(e).t.toFixed(1),z:linia(e).z?.es,esc:S().esc,rob:rob&&rob.z.co+rob.z.i,tab:ost&&{it:ost.st.it.t,el:ost.st.el.map(z=>z.co+z.i+(z.p<1?'~':'')).join(' '),u:ost.st.u,dop:ost.dop},siedze:siedze(),ucz:uczniowie()}:null},test:{clases,podWzrokiem,naTablicy,TAB,LUZ,krzesla,T:()=>T}}}

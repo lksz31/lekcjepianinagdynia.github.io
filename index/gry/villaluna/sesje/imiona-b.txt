@@ -1,0 +1,115 @@
+# Zdania z imieniem do nagrania (dla sesji A). NOWY SPOSÓB (zatwierdzony przez OP 26.12): całe zdanie z imieniem powstaje naraz,
+# jednym głosem i z jedną melodią; polską wymowę mają tylko litery imienia. Nie nagrywać samego „¡Zosia!” (to stara, odrzucona wersja).
+# Program: sesje/imie-w-zdaniu.py (funkcja `jeden`; bierze Twój model i Twoje przepisy głosów). W zdaniu imię stoi w {}.
+# Klucz w glosy/spis.json liczy się zwyczajnie z gotowego zdania, np. z „Hola, Zosia.” – gra sama je znajdzie.
+#
+# Każdy głos (rosa, paco, benito, carmen, maria, ines, luis, pedro, mar, duende, luz, ladron, kram), dwa zdania na imię:
+#   Hola, {X}.                      zwykle: tempo 1, siła .11
+#   ¡Eh, {X}!                       wołanie: tempo .9, ton +1.2 półtonu, powyżej 1500 Hz +5 dB, siła .15
+# Tylko luis, trzy zdania więcej:
+#   A ver, {X}, dinos tú.           zwykle
+#   Ay, {X}, no pasa nada.          smutno: tempo .88, ton −.8 półtonu, siła .085
+#   ¡Muy bien, {X}!                 wesoło: tempo 1.03, ton +.8 półtonu, siła .12
+# Najwyżej ok. 10 kroków, z trzech prób ta bez przerwy przed imieniem. Imiona z „es” w całości z <es>. Bez nico i trini.
+# Pierwsze 40 imion to 1160 krótkich plików (ok. 9 MB); reszta kiedyś. Od najważniejszych.
+# jezyk|imię
+
+pl|Ola
+pl|Janek
+pl|Zosia
+pl|Jan
+pl|Hania
+pl|Kuba
+pl|Kasia
+pl|Jakub
+pl|Basia
+pl|Antek
+pl|Asia
+pl|Antoni
+pl|Ania
+pl|Staś
+pl|Gosia
+pl|Franek
+pl|Małgosia
+pl|Szymon
+pl|Magda
+pl|Filip
+pl|Marta
+pl|Mikołaj
+pl|Maja
+pl|Wojtek
+pl|Julia
+pl|Wojciech
+pl|Lena
+pl|Tomek
+pl|Zuzia
+pl|Tomasz
+pl|Zuzanna
+pl|Łukasz
+pl|Natalia
+pl|Michał
+pl|Weronika
+pl|Piotrek
+pl|Wiktoria
+pl|Piotr
+pl|Oliwia
+pl|Paweł
+pl|Amelia
+pl|Krzysiek
+pl|Alicja
+pl|Krzysztof
+pl|Iga
+pl|Marcin
+pl|Agnieszka
+pl|Maciek
+pl|Ewa
+pl|Mateusz
+pl|Ewelina
+pl|Bartek
+pl|Monika
+pl|Adam
+pl|Karolina
+pl|Adrian
+pl|Paulina
+pl|Dawid
+pl|Dorota
+pl|Kamil
+pl|Joanna
+pl|Grzegorz
+pl|Katarzyna
+pl|Marek
+pl|Aleksandra
+pl|Andrzej
+pl|Justyna
+pl|Jacek
+pl|Beata
+pl|Robert
+pl|Iwona
+pl|Rafał
+pl|Anna
+pl|Igor
+pl|Emilia
+pl|Oskar
+pl|Gabrysia
+pl|Leon
+pl|Helena
+pl|Ignacy
+pl|Ela
+pl|Olek
+pl|Kinga
+pl|Jędrzej
+pl|Patrycja
+pl|Sebastian
+pl|Sylwia
+pl|Karol
+es|Carmen
+es|Lucía
+es|Sofía
+es|José
+es|Juan
+es|Carlos
+es|Miguel
+es|Pablo
+es|Diego
+es|Laura
+es|Elena

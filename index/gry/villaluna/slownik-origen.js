@@ -255,6 +255,19 @@ shift|klawisz Shift|
 wasd|klawisze W, A, S, D|
 alba|świt|łac. alba „biała”
 norte|północ (kierunek)|ang. north
+España|Hiszpania|łac. Hispania, zapewne z fenickiego
+África|Afryka|łac. Africa
+Europa|Europa|gr. Europe
+Asia|Azja|gr. Asia
+América|Ameryka|od imienia żeglarza: Amerigo Vespucci
+Oceanía|Oceania|od océano „ocean”
+Portugal|Portugalia|łac. Portus Cale: port Cale
+Francia|Francja|łac. Francia: kraj Franków
+Italia|Włochy|łac. Italia
+atlántico|atlantycki; el Atlántico: Atlantyk|gr. Atlantikos: od Atlasa
+pacífico|spokojny; el Pacífico: Pacyfik|łac. pacificus: niosący pokój
+índico|indyjski; el Índico: Ocean Indyjski|łac. Indicus
+mediterráneo|śródziemny; el Mediterráneo: Morze Śródziemne|łac. mediterraneus: w środku lądów
 sur|południe (kierunek)|staroang. suth przez francuski
 este|wschód (kierunek)|staroang. east przez francuski
 oeste|zachód (kierunek)|ang. west
@@ -525,7 +538,11 @@ gratis|za darmo|łac. gratis
 temporal|chwilowy|łac. temporalis
 `;
 /* rzeczowniki z rodzajnikiem */
-export const RZECZOWN=`la herradura|podkowa|od hierro „żelazo”; wiesza się ją nad drzwiami na szczęście
+export const RZECZOWN=`el índice|spis treści; palec wskazujący|łac. index „ten, który wskazuje”
+el monedero|portmonetka, sakiewka na monety|od moneda
+el parque|park|franc. parc
+el océano|ocean|gr. Okeanos
+la herradura|podkowa|od hierro „żelazo”; wiesza się ją nad drzwiami na szczęście
 la estufa|piecyk|od estufar „ogrzewać parą”; krewna niem. Stube „izba z piecem”
 la litera|koja, łóżko jedno nad drugim|od łac. lectus „łóżko”; nie mylić z la letra „litera”
 la carta marina|mapa morska|carta „karta, list” i marino „morski”
@@ -858,6 +875,7 @@ la camisa|koszula|łac. camisia
 la camiseta|koszulka|od la camisa „koszula” + -eta „mała”
 la campana|dzwon|od Kampanii we Włoszech, znanej z brązu
 la campanada|uderzenie dzwonu|od campana „dzwon”
+el toque|uderzenie, dzwonienie; dotknięcie|od tocar
 el campanario|dzwonnica|od campana „dzwon”
 el campo|pole|łac. campus; por. „kampus”
 el canal|kanał, rynna|łac. canalis
@@ -1712,6 +1730,7 @@ la pajarita|papierowy ptaszek; muszka|od pájaro
 el pájaro|ptak|łac. passer „wróbel”
 la palabra|słowo|gr. parabolē; por. „parabola”
 la palanca|dźwignia|gr. phalanx „kłoda”
+el alambre|drut|łac. aeramen „brąz, rzecz z brązu”
 el palo|kij|łac. palus „pal”
 la paloma|gołąb|łac. palumba
 arrullar|gruchać, usypiać śpiewem|naśladuje głos gołębia: „rru”

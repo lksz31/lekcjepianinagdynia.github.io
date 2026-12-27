@@ -1,0 +1,1637 @@
+# Słowa i wyrażenia ze słownika, których narrator jeszcze nie ma (dla sesji A). Głos: nikt, jedno hasło w jednym pliku, spokojnie i wyraźnie.
+# Klucz w glosy/spis.json zwyczajnie z tego, co w wierszu. Po co: usta narysowane przy słowie w dzienniku (dotknięte – nasza postać mówi to słowo).
+# Haseł: 1634, razem 12771 znaków. Najpierw pojedyncze słowa, potem wyrażenia.
+chist
+jo
+tam
+cualquier
+demasiada
+demasiados
+demasiadas
+acaso
+adelante
+adónde
+al
+abajo
+adiós
+adentro
+afuera
+ah
+ahí
+alguien
+allí
+allá
+anoche
+aquello
+aquí
+arriba
+así
+atrás
+aún
+ay
+ayer
+bah
+bajo
+bu
+buenas
+cerca
+ciento
+clac
+claro
+como
+con
+conmigo
+contigo
+contra
+cual
+cuáles
+cuál
+cualquiera
+cuando
+cuándo
+cuánto
+cuántas
+cuanto
+cuántos
+de
+del
+debajo
+delante
+demás
+demasiado
+deprisa
+desde
+después
+destiempo
+detrás
+don
+donde
+dónde
+doscientas
+durante
+e
+eh
+el
+en
+encima
+enfrente
+entonces
+entre
+esta
+este
+esto
+estas
+estos
+exactamente
+excepto
+fuera
+hacia
+hasta
+hmm
+la
+las
+le
+les
+lo
+los
+mal
+mamá
+mañana
+me
+menos
+mi
+mis
+muy
+mí
+nadie
+ni
+no
+nos
+nosotros
+o
+ojalá
+os
+papá
+para
+pero
+sino
+puaj
+pues
+por
+porque
+pronto
+que
+quien
+quién
+recién
+perdón
+repente
+shhh
+unos
+unas
+enter
+clic
+quizás
+quizá
+qué
+quiere
+salvo
+se
+seguramente
+si
+sí
+sin
+sobre
+solo
+su
+sus
+también
+tampoco
+tan
+te
+temprano
+ti
+todavía
+tranquilamente
+tras
+tu
+tus
+tú
+u
+usted
+uf
+toc
+uy
+vale
+vosotros
+y
+ya
+yo
+él
+ella
+ellos
+ellas
+ello
+nadita
+cero
+uno
+una
+un
+dos
+tres
+cuatro
+cinco
+siete
+ocho
+diez
+once
+doce
+trece
+catorce
+quince
+dieciséis
+diecisiete
+dieciocho
+diecinueve
+veinte
+veintiuno
+veintidós
+veintitrés
+veinticuatro
+veinticinco
+veintiséis
+veintisiete
+veintiocho
+veintinueve
+treinta
+cuarenta
+cincuenta
+sesenta
+setenta
+ochenta
+noventa
+cien
+doscientos
+mil
+shh
+tilín
+talán
+muuu
+mmm
+cataplum
+esc
+shift
+wasd
+alba
+norte
+sur
+oeste
+buenísimo
+liso
+empapado
+presumido
+tostado
+afinado
+maleducado
+inocente
+elegante
+sospechoso
+pardo
+trasero
+abierto
+aburrido
+agudo
+alguno
+algún
+amable
+amarillo
+anterior
+antiguo
+aquel
+aquella
+aquellos
+aquellas
+atascado
+automático
+azul
+guapo
+borroso
+suficiente
+imposible
+útil
+regular
+violeta
+lila
+celeste
+turquesa
+morado
+honrado
+delicado
+bastante
+blando
+jugoso
+ácido
+amargo
+achatado
+diminuto
+rosado
+plateado
+mediano
+blanco
+bonito
+bueno
+buen
+caído
+calentito
+caliente
+caliza
+callado
+cansado
+tumbado
+casado
+celoso
+cercano
+cerrado
+ciego
+cierto
+completo
+común
+contento
+corto
+creíble
+cuarto
+culpable
+curioso
+delgado
+dentado
+desconocido
+desnudo
+desvelado
+diferente
+difícil
+distinto
+distraído
+doble
+dorado
+dulce
+duro
+educado
+empinado
+enamorado
+enfadado
+enfermo
+entero
+entornado
+ese
+esa
+eso
+español
+estrecho
+exacto
+extraño
+falso
+famoso
+favorito
+feliz
+feo
+fino
+flojo
+fresco
+frío
+genealógico
+gordo
+gracioso
+gran
+gris
+harto
+horrible
+hueco
+húmedo
+impaciente
+injusto
+interesante
+mimado
+normal
+ofendido
+paciente
+pelirrojo
+perezoso
+práctico
+precioso
+quisquilloso
+rodado
+ronco
+igual
+importante
+invisible
+izquierdo
+derecho
+joven
+junto
+largo
+lejano
+libre
+ligero
+listo
+lleno
+llano
+plano
+loco
+marrón
+mayor
+medio
+mejor
+menor
+mojado
+mucho
+mudo
+mío
+mínimo
+negro
+nervioso
+ninguno
+ningún
+oscuro
+otro
+peligroso
+peor
+pequeño
+perdido
+perfecto
+pesado
+pobre
+poco
+polaco
+posible
+preocupado
+primero
+primer
+próximo
+profundo
+propio
+quieto
+raro
+real
+recto
+redondo
+rojo
+roto
+rápido
+salado
+seco
+segundo
+seguro
+sencillo
+serio
+siguiente
+simpático
+sincero
+sonámbulo
+sordo
+suave
+subterráneo
+sucio
+suelto
+suyo
+tal
+tanto
+tercero
+terráqueo
+tibio
+tonto
+torcido
+tranquilo
+triste
+tuyo
+único
+último
+urgente
+valiente
+varado
+verdadero
+verde
+viejo
+vivo
+vario
+nuestro
+vuestro
+ocupado
+quemado
+enorme
+gratis
+temporal
+la brisa
+el nácar
+la barbilla
+el bocado
+la forma
+la granada
+la vocal
+la eñe
+la revancha
+el orgullo
+la ventaja
+la correa
+la hebilla
+el esparto
+el alabastro
+la mena
+el mineral
+la mina
+el minero
+el bloque
+el hojaldre
+el hito
+la funda
+el estropajo
+el hechizo
+el vapor
+la compra
+la rodaja
+el potaje
+el pisto
+la crema
+el arroz
+la viuda
+boñiga
+escarabajo
+hormiga
+hormiguero
+larva
+pupa
+crisopa
+miga
+pelotero
+pelota
+prado
+socio
+hada
+insecto
+pluma
+retal
+puñado
+uña
+el gatito
+la gata
+la rata
+la garra
+el hollín
+la presa
+el alquiler
+el redil
+la tapia
+el lunar
+el pirata
+la media
+la cigüeña
+el buitre
+el gorrión
+la abubilla
+el cormorán
+el delfín
+la tortuga
+el caparazón
+el mosquito
+la canela
+la hornada
+el bicho
+la carrera
+la moda
+el moño
+el cobertizo
+la camarera
+el correo
+el margen
+la puntualidad
+los modales
+la Navidad
+la colonia
+la tranquilidad
+la emoción
+la magia
+la confianza
+la pereza
+el madrugón
+el cubierto
+la coartada
+la policía
+la pirámide
+la rebaja
+el céntimo
+el plic
+el ploc
+el abedul
+el abrazo
+la abuela
+el abuelo
+la onza
+la brea
+la burbuja
+la tableta
+la pastilla
+el pantalón
+el carrete
+el mecanismo
+el accidente
+la aceituna
+el acertijo
+el acuerdo
+el águila
+el aire
+el ajuste
+el alcalde
+la alcaldesa
+la aleta
+el alivio
+el alma
+el almíbar
+el alumno
+la alumna
+el amanecer
+la amiga
+el amor
+el aseo
+el asiento
+el asunto
+el atardecer
+el autobús
+el aviso
+la ayuda
+el azadón
+el azúcar
+el baile
+la banda
+la bañera
+la baqueta
+la barba
+el barreño
+la barriga
+el beso
+la biblioteca
+el bidón
+el bigote
+el bocadillo
+la boca
+la boda
+el bolígrafo
+la bolsa
+el bolso
+la bota
+el bote
+la botella
+la botita
+el brazo
+la broma
+el bronce
+la bufanda
+el búho
+el burro
+el caballito
+la cabeza
+el cabo
+la cabra
+el cabrito
+el cactus
+el calcetín
+el caldo
+el calendario
+la calle
+el calor
+la campanada
+el toque
+el campanario
+la canción
+el cansancio
+la caña
+el canto
+la capital
+el capítulo
+la cara
+el carácter
+la cárcel
+la carga
+el cariño
+la carne
+la carpintería
+el carpintero
+la carretera
+el cartel
+el cartero
+la casilla
+el castigo
+el catálogo
+el escape
+el salto
+la causa
+la caza
+la cena
+el centro
+el aparejo
+el cervatillo
+el chaleco
+la chica
+el chiste
+el chocolate
+el cielo
+la cierva
+el ciervo
+la ciudad
+la clase
+el cliente
+el código
+el codo
+el colegio
+el collar
+el color
+la comarca
+la comba
+la comida
+la compañía
+el compañero
+la compañera
+el concierto
+la condena
+la conexión
+el consejo
+la conversación
+la copa
+la copia
+el cordero
+la cortesía
+los correos
+la cosa
+las cosquillas
+la costa
+el cuaderno
+el cuarto
+el cuello
+el cuento
+el cuerno
+el cuerpo
+el cuidado
+la culpa
+el cumpleaños
+la cámara
+la curiosidad
+el curso
+el daño
+el dato
+los deberes
+la decisión
+el dedo
+la derecha
+el desastre
+la desgracia
+el desorden
+la despensa
+el detalle
+el día
+el diccionario
+el dinero
+el dinosaurio
+la dirección
+la directora
+el disgusto
+el dispositivo
+la docena
+el domingo
+el dormitorio
+la ducha
+el duende
+el dueño
+el eco
+la edad
+el ejemplo
+la electricidad
+el empujón
+el enero
+el enlace
+la ensalada
+la entrada
+la envidia
+el lirón
+la boina
+el escondite
+la espinaca
+la estación
+el examen
+la excusa
+el extremo
+el fantasma
+la fecha
+la flora
+la galleta
+la garantía
+el globo
+el gobierno
+la golondrina
+el guisante
+la hebra
+el herrero
+el humor
+la impresión
+la isla
+el jardinero
+el jefe
+el jersey
+la judía
+el juguete
+la lección
+la legumbre
+la leyenda
+el lío
+el lugar
+la madrugada
+el malentendido
+la maravilla
+el marzo
+el matrimonio
+el mayo
+el mensaje
+la menta
+la mercería
+la merienda
+el miércoles
+la modista
+el modo
+el molinero
+el monstruo
+el montón
+la naftalina
+el negocio
+la nieta
+el nieto
+la noticia
+la novia
+el novio
+la nuera
+la opinión
+el otoño
+la paca
+el país
+el pantano
+la pareja
+la pena
+el pendiente
+el pepino
+el perfume
+el periódico
+la pescadería
+la piedrecita
+el plástico
+la plataforma
+la primavera
+el problema
+el propósito
+la puntilla
+el puñado
+la relojera
+el rencor
+el resfriado
+el retraso
+el revés
+el rincón
+la ristra
+el rumor
+la sala
+la sartén
+la seda
+el semáforo
+el servicio
+la sobremesa
+el sobrino
+la suegra
+el suegro
+el susto
+el teléfono
+la ternera
+la tortura
+la trampa
+el tren
+la trompeta
+el túnel
+el valle
+el váter
+la vendedora
+el verano
+el viernes
+el yerno
+la escuela
+el espacio
+la espalda
+el recado
+la colección
+la disculpa
+la gracia
+la esperanza
+la estrella
+la falta
+la familia
+el farero
+el favor
+la fiesta
+la fila
+el final
+el fin
+la firma
+el florero
+la foca
+el fondo
+la foto
+la frase
+la frente
+la fresa
+el gato
+la gente
+el golpe
+el gorro
+las gracias
+el grito
+el guardián
+el guante
+el gusto
+la habitación
+el hermano
+el hijo
+la historia
+el hombre
+el hombro
+el hueso
+el humo
+el informe
+el invierno
+la invitación
+la izquierda
+el jarrón
+el jueves
+el juego
+el juez
+el juicio
+el kilo
+el labio
+el lado
+el ladrón
+el latín
+el lazo
+la lechería
+la lengua
+la letra
+la liebre
+la lima
+la limpieza
+la lista
+la lluvia
+el lunes
+la luz
+la lágrima
+la madre
+el maestro
+la maestra
+la maga
+la mancha
+la manera
+la mano
+la mañana
+el marinero
+el martes
+la medianoche
+el mediodía
+la medicina
+el médico
+la memoria
+la mentira
+el mes
+el metal
+el metro
+el micrófono
+el minuto
+la mirada
+el misterio
+la mitad
+el momento
+la mujer
+el mundo
+la música
+la nariz
+el navegador
+la nieve
+la niña
+el niño
+el nivel
+la noche
+el nombre
+la costumbre
+la jefa
+la pescadora
+el tomillo
+el arbolito
+enterar
+el candelero
+la fábrica
+romántico
+el material
+enterarse
+rascarse
+el racimo
+la nota
+la nube
+el adorno
+el oficio
+el abogado
+el mérito
+el horario
+el litro
+la gasolina
+la garganta
+la infusión
+el flan
+el lujo
+el gajo
+correcto
+el abasto
+tacaño
+alrededor
+la almendra
+el animal
+la pedalada
+el cric
+el crac
+el sabor
+la venta
+caro
+la lástima
+la altura
+la ballena
+el conductor
+el capitán
+la capitana
+el estómago
+la bocina
+el escombro
+el pedazo
+el cemento
+el carbonero
+el fallo
+la película
+el flamenco
+el elefante
+el rasguño
+la geometría
+la bata
+el rabo
+la patada
+la matanza
+el pimentón
+Lucera
+Morena
+el número
+el objeto
+el oído
+el ojo
+el olor
+la oreja
+el orden
+el origen
+el alga
+el marisco
+el mejillón
+la ostra
+la caracola
+el nicho
+el mármol
+la almeja
+el oro
+la oscuridad
+el padre
+la paciencia
+el pájaro
+la palabra
+la palanca
+el palo
+arrullar
+la caca
+las palomitas
+las púas
+la panadería
+el panadero
+el panecillo
+el paño
+el pañuelo
+la cuesta
+el terreno
+el olivar
+la alegría
+la parte
+el paso
+el pasillo
+el pastel
+el pecho
+el permiso
+el perro
+la persona
+enrollar
+la pesca
+el pescador
+el peso
+la pestaña
+el pez
+el pie
+la piel
+la pierna
+el pis
+la pintura
+la pista
+la planta
+el pocito
+el poema
+la portada
+el postre
+el precio
+la pregunta
+el prima
+la prima
+el primo
+el principio
+la prisa
+el profesor
+la promesa
+la prueba
+el pueblo
+el puerto
+el pulpo
+el punto
+la púa
+la página
+el rato
+el rayo
+la razón
+la receta
+el recuerdo
+el regalo
+la región
+el reparto
+la respuesta
+el resto
+el robo
+la rodilla
+el sábado
+el salero
+la sardina
+el secreto
+la sed
+la semana
+el señor
+la señora
+la mora
+el níscalo
+el boleto
+la matamoscas
+la siesta
+el siglo
+el silencio
+el sitio
+el sol
+la sonrisa
+la sorpresa
+el sueño
+el tacto
+el taller
+el tallo
+el tambor
+el tapón
+la tarea
+la tela
+el tema
+el tesoro
+el testigo
+el tiempo
+la tienda
+el tigre
+las tijeras
+la tía
+la tortilla
+el trabajo
+el traje
+el trozo
+la trucha
+el truco
+el turno
+la uña
+el valor
+el vecino
+la vecina
+el vendedor
+la verdad
+la vergüenza
+la vez
+el viaje
+la victoria
+la vida
+el vidrio
+el viento
+el vino
+la visita
+la vista
+la voz
+la vuelta
+el zapato
+la zarza
+el zinc
+el zorro
+el botones
+la caldera
+la alcoba
+el pecado
+el voleibol
+la tormenta
+la sirena
+el borrador
+la goma
+el sello
+el remitente
+el buzo
+el alfabeto
+el verbo
+el pasado
+el presente
+el futuro
+el favorito
+el jugador
+la jugadora
+la vajilla
+la servilleta
+el cumplido
+el pastor
+el lobo
+el conejo
+el oso
+el pelo
+la vigilia
+el acento
+el bar
+el barcito
+el barquito
+la casita
+el caramelo
+el castillo
+la consonante
+especial
+la esponja
+el foso
+la gramática
+el hipo
+el jardincito
+el pececito
+el plan
+poquitito
+el puertecito
+el ratoncito
+rebelde
+el recreo
+la reina
+siquiera
+la tacita
+el álbum
+la ele
+quiénes
+chis
+la cría
+la rima
+el verso
+el estribillo
+el hocico
+la melodía
+la dorada
+la hojarasca
+enderezar
+desconfiar
+constar
+chorrear
+aburrir
+salpicar
+convencer
+cubrir
+iluminar
+coleccionar
+descolgar
+enterrar
+chocar
+fiar
+bufar
+maullar
+acariciar
+lamer
+estirar
+arañar
+bostezar
+incubar
+ensuciar
+discutir
+turnar
+posar
+anidar
+vadear
+planear
+picotear
+olfatear
+rascar
+escarbar
+escupir
+atrapar
+revolotear
+avanzar
+trepar
+ronronear
+regañar
+silbar
+manchar
+estornudar
+apoyar
+apetecer
+rebotar
+registrar
+acusar
+abrazar
+abrochar
+acabar
+acercar
+acertar
+acompañar
+acordar
+acostar
+admirar
+agachar
+agarrar
+aguantar
+ahorrar
+alegrar
+amanecer
+amar
+añadir
+andar
+aparecer
+apretar
+aprovechar
+apuntar
+arder
+armar
+arrastrar
+allanar
+arreglar
+asustar
+atravesar
+atrever
+avisar
+acostumbrar
+interesar
+bajar
+bañar
+bastar
+beber
+bloquear
+borrar
+brillar
+caber
+calentar
+cansar
+casar
+cazar
+celebrar
+cenar
+cobrar
+cocinar
+coger
+cojear
+compartir
+comprar
+comprender
+comprobar
+conducir
+conectar
+confesar
+confirmar
+conocer
+conseguir
+consolar
+construir
+contestar
+copiar
+corregir
+cortar
+coser
+costar
+crear
+creer
+criar
+crujir
+cruzar
+cultivar
+curar
+deber
+decidir
+decir
+dedicar
+dejar
+depender
+derribar
+desafinar
+desaparecer
+desayunar
+descoser
+describir
+descubrir
+desear
+desenterrar
+desmayar
+despedir
+despeinar
+desperdiciar
+despertar
+disimular
+doblar
+doler
+duchar
+durar
+elegir
+empezar
+encajar
+encantar
+encoger
+encontrar
+enfadar
+enfriar
+enganchar
+engañar
+engordar
+engrasar
+enseñar
+entender
+entrar
+entregar
+envejecer
+enviar
+envolver
+equivocar
+escapar
+escuchar
+estar
+estropear
+exagerar
+exigir
+existir
+explicar
+faltar
+fijar
+fingir
+firmar
+florecer
+forzar
+funcionar
+gastar
+golpear
+gotear
+grabar
+guardar
+guiar
+gustar
+haber
+heredar
+hundir
+imaginar
+importar
+inclinar
+intentar
+inventar
+invitar
+ir
+juntar
+jurar
+lanzar
+levantar
+llamar
+llegar
+llenar
+llevar
+llorar
+llover
+nevar
+lograr
+madrugar
+mandar
+mantener
+marcar
+marchar
+matar
+merecer
+merendar
+meter
+mezclar
+mojar
+moler
+molestar
+montar
+morder
+morir
+mostrar
+mover
+nacer
+nadar
+navegar
+necesitar
+negar
+notar
+ocupar
+ocurrir
+odiar
+oír
+olvidar
+opinar
+ordenar
+oxidar
+pagar
+parecer
+parpadear
+partir
+pasar
+pasear
+pegar
+pelar
+pelear
+perdonar
+permitir
+perseguir
+pesar
+picar
+pillar
+pintar
+pisar
+pitar
+plantar
+poder
+poner
+practicar
+preferir
+preguntar
+preocupar
+preparar
+prestar
+prohibir
+prometer
+proteger
+protestar
+provocar
+pulsar
+quedar
+quejar
+quemar
+quitar
+rebuscar
+recibir
+recoger
+reconocer
+reconstruir
+recordar
+recuperar
+refrescar
+regalar
+reparar
+repartir
+repasar
+repetir
+respetar
+respirar
+responder
+robar
+rodar
+saber
+sacar
+sacudir
+saldar
+salir
+saludar
+salvar
+secuestrar
+seguir
+sembrar
+señalar
+sentar
+sentir
+separar
+ser
+servir
+significar
+sobrar
+soler
+soltar
+sonar
+soñar
+soplar
+soportar
+sufrir
+sujetar
+sumar
+tallar
+tapar
+tararear
+tardar
+temblar
+terminar
+tirar
+tomar
+torcer
+toser
+trabajar
+tratar
+tropezar
+usar
+vaciar
+vacilar
+vender
+venir
+ver
+vestir
+viajar
+vigilar
+visitar
+vivir
+descorrer
+rumiar
+hozar
+revolcar
+trotar
+suponer
+tumbar
+verter
+colar
+curiosear
+deshacer
+ofender
+adoptar
+chirriar
+conformar
+asomar
+alcanzar
+contagiar
+convertir
+por delante
+por detrás
+hacerse una bola
+en forma de
+el paño de cocina
+la cuchara de palo
+el plato hondo
+la bolsa de red
+el potaje de garbanzos
+la crema de calabacín
+la crema de calabaza
+el arroz con tomate
+el arroz con verduras
+la sopa de zanahoria
+la sopa de ajo
+la sopa de cebolla
+las patatas con queso
+las patatas viudas
+la cabra montés
+el año nuevo
+la promesa rota
+la cosecha buena

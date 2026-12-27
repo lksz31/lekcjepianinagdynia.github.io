@@ -94,7 +94,7 @@ export function stworzMuelle(G){
     const kl=KOLEJNOSC.map(rz=>ile(rz)).join();/* każdy towar osobno i raz na zawsze: gdy ktoś coś kupi, tylko podmieniamy jego porcję */if(kl!==stan){stan=kl;pelna.clear();for(const rz of KOLEJNOSC)if(ile(rz)>0)pelna.add(porcja(rz,ile(rz)))}
     g.updateMatrixWorld();for(const [i,rz] of KOLEJNOSC.entries())miejsca[rz].set(PX_(i),.045,0).applyMatrix4(g.matrixWorld)}
   /* łapy Mariny na brzegach skrzynki; gesty z rozmowy (charla.lapy) mają pierwszeństwo, bo liczą się później */
-  function lapy(id,q){if(id!=='mar'||M()?.f!==1||!q.jest||q.lodz&&statki.sekunda()===null)return;const C=q.b?.chw;if(!C)return;const y=.41*q.h+.05,z=.24*q.h+.10;for(const i of [0,1]){C[i].p.set((i?-1:1)*(SW/2+.012)/q.s,y/q.s,z/q.s);C[i].w=1}}
+  function lapy(id,q){if(id!=='mar'||M()?.f!==1||!q.jest||q.lodz&&statki.sekunda()===null)return;const C=q.b?.chw;if(!C)return;const y=.41*q.h+.05,z=.24*q.h+.10;for(const i of [0,1]){/* prawa łapa ciągnie za sznurek dzwonu (campanero.js) */if(i&&q.zaj?.dzwon&&q.zajS>.2)continue;C[i].p.set((i?-1:1)*(SW/2+.012)/q.s,y/q.s,z/q.s);C[i].w=1}}
   /* ---------- co kto mówi: każde urządzenie liczy to z tego samego zegara ---------- */
   let widzial=null,byl=null,byO=null,bylK=null,bylE=null,kolej=[];const wDrodze={},powiedz=(id,l,ge)=>{if(l&&npc[id])charla.powiedz(id,l[0],l[1],max(2,1+l[0].length*.07),ge)},potem=(s,f)=>kolej.push({s,f});
   function mowi(dt){kolej=kolej.filter(k=>(k.s-=dt)>0||(k.f(),false));const m=M(),s=S(),x=r(),e=statki.stan();if(!m)return;const L=(WIDZOWIE[s.dz%6]||[]).filter(id=>blisko(npc[id],SRODEK,7)),los=l=>l[(s.dz>>1)%l.length];

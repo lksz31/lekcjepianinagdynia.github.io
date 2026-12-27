@@ -36,19 +36,22 @@ export function stworzRece(kam,futro,w={},zw='C'){
   let co='mano',zam=0,teraz=null;
   /* obie łapy na czymś, co stoi w świecie; ch mówi, jak to chwycić:
      'x' – drążek w poprzek, 'para' – drążek biegnący od łapy do łapy, 'dyszel' – drążek biegnący do przodu, 'bok' – dłonie po bokach rzeczy,
-     'gora' – dłoń leży z wierzchu, 'karta' – palce z tyłu, kciuk z przodu, {os} – trzonek o podanym kierunku */
+     'gora' – dłoń leży z wierzchu, 'arriba' – otwarta łapa w górze, 'cuna' i 'abrazo' – od spodu i z przodu w poprzek (pk.E: łokcie), 'karta' – palce z tyłu, kciuk z przodu, {os} – trzonek o podanym kierunku */
   const dw=new THREE.Group();kam.parent?.add(dw);dw.visible=false;const pary=[0,1].map(()=>{const r=D.ramie();dw.add(r);return{r,d:{}}}),F=V(),R=V();let trz=0;
-  function ustawDlon(i,ch,P,E,pk){const s=i?-1:1,poza=ch==='karta'?'kartka':ch==='gora'||ch==='bok'||ch==='spod'?'luz':'chwyt',l=pary[i].d,d=l[poza]??=(q=>(dw.add(q),q))(D.dlon(s,poza));for(const k in l)l[k].visible=k===poza;d.position.copy(P);
+  function ustawDlon(i,ch,P,E,pk){const s=i?-1:1,poza=ch==='karta'?'kartka':ch==='gora'||ch==='bok'||ch==='spod'||ch==='arriba'||ch==='cuna'||ch==='abrazo'?'luz':'chwyt',l=pary[i].d,d=l[poza]??=(q=>(dw.add(q),q))(D.dlon(s,poza));for(const k in l)l[k].visible=k===poza;d.position.copy(P);
     if(ch==='dyszel'){const c=cos(.72),o=sin(.72);_x.copy(F).multiplyScalar(-s*c).addScaledVector(GORA,-s*o);_z.copy(F).multiplyScalar(o).addScaledVector(GORA,-c);_y.crossVectors(_z,_x)}
     else if(ch==='bok'){_y.copy(R).multiplyScalar(-s*.88).addScaledVector(GORA,-.48);_z.copy(F).multiplyScalar(.94).addScaledVector(GORA,.10).addScaledVector(R,s*.30);_z.addScaledVector(_y,-_z.dot(_y)).normalize();_x.crossVectors(_y,_z);d.position.addScaledVector(_y,-.012)}
     else if(ch==='gora'){_y.copy(GORA);_z.copy(F).addScaledVector(R,s*.35).normalize();_x.crossVectors(_y,_z);d.position.y-=.022}
     else if(ch==='spod'){/* rzecz leży na otwartej dłoni, zwróconej trochę do patrzącego */_y.copy(GORA).multiplyScalar(-.80).addScaledVector(F,.60);_z.copy(F).multiplyScalar(.62).addScaledVector(R,s*.55).addScaledVector(GORA,.52).normalize();_y.addScaledVector(_z,-_z.dot(_y)).normalize();_x.crossVectors(_y,_z);d.position.addScaledVector(_y,.030).addScaledVector(_z,-.012)}
+    else if(ch==='arriba'){/* łapa podniesiona jak w szkole: palce w górę, dłoń do przodu */_z.copy(GORA).addScaledVector(F,.16).addScaledVector(R,-s*.10).normalize();_y.copy(F).multiplyScalar(-1).addScaledVector(R,-s*.22);_y.addScaledVector(_z,-_z.dot(_y)).normalize();_x.crossVectors(_y,_z)}
+    else if(ch==='cuna'){/* podtrzymuje od spodu: dłoń do góry, palce w poprzek */_y.copy(GORA).multiplyScalar(-1).addScaledVector(F,-.25);_z.copy(R).multiplyScalar(s).addScaledVector(F,.25);_z.addScaledVector(_y.normalize(),-_z.dot(_y)).normalize();_x.crossVectors(_y,_z)}
+    else if(ch==='abrazo'){/* obejmuje z przodu: dłoń do siebie, palce w poprzek */_y.copy(F).addScaledVector(GORA,.45).normalize();_z.copy(R).multiplyScalar(s).addScaledVector(GORA,.30);_z.addScaledVector(_y,-_z.dot(_y)).normalize();_x.crossVectors(_y,_z)}
     else if(ch==='karta'){_z.copy(GORA).addScaledVector(R,s*.25).normalize();_y.copy(F).addScaledVector(_z,-_z.dot(F)).normalize();_x.crossVectors(_y,_z);d.position.addScaledVector(_y,-.030).addScaledVector(_z,-.035)}
     else{if(ch.os)_x.copy(ch.os).multiplyScalar(-s);else if(ch==='para'){_x.copy(pk[0]).sub(pk[1]).normalize();if(_x.dot(R)>0)_x.negate()}else _x.copy(R).negate();_z.copy(P).sub(E);_z.addScaledVector(_x,-_z.dot(_x)).normalize();_y.crossVectors(_z,_x)}
     baza(d,_x,_y,_z);return d}
   /* pk: dwa punkty w świecie (lewy, prawy) i kąt, w którym patrzą dłonie; bez punktów łapy puszczają */
   function trzymaj(pk,kat,dt,ch='x'){trz=pk?min(1,trz+dt*4):0;dw.visible=!!pk&&trz>0;if(!pk)return;F.set(sin(kat),0,cos(kat));R.set(-cos(kat),0,sin(kat));
-    for(const i of [0,1]){const s=i?-1:1;_a.copy(pk[i]);_a.y-=(1-trz)*.35;_b.set(-s*.36,-.56,.10).applyQuaternion(kam.quaternion);_b.y-=.10;_b.add(kam.position);wRekaw(pary[i].r,ustawDlon(i,Array.isArray(ch)?ch[i]:ch,_a,_b,pk),_b)}}
+    for(const i of [0,1]){const s=i?-1:1;_a.copy(pk[i]);_a.y-=(1-trz)*.35;_b.set(-s*.36,-.56,.10).applyQuaternion(kam.quaternion);_b.y-=.10;_b.add(kam.position);if(pk.E)_b.copy(pk.E[i]);wRekaw(pary[i].r,ustawDlon(i,Array.isArray(ch)?ch[i]:ch,_a,_b,pk),_b)}}
   const TRZONEK=['hacha','pico','azada','pala'];
   return{gr,trzymaj,zajete:()=>dw.visible?2:gr.visible?1:0,precz(){kam.remove(gr);dw.parent?.remove(dw);D.zwolnij()},wez(n){co=n;for(const k in m)m[k].visible=false;if(!m[n]){m[n]=grupa(B[n]);m[n].traverse(x=>{x.castShadow=false;x.frustumCulled=false});gr.add(m[n])}m[n].visible=true;teraz=lapa(n);for(const k in lapy)lapy[k].visible=lapy[k]===teraz;ramie.visible=!!teraz},zamach(){zam=1},zam:()=>zam,co:()=>co,
    tyk(dt,krok,ped,widac,t){gr.visible=widac&&!dw.visible;/* obie łapy zajęte: narzędzie czeka */zam=max(0,zam-dt*2.6);const s=sin(zam*PI),tr=TRZONEK.includes(co),pion=innerWidth<innerHeight;

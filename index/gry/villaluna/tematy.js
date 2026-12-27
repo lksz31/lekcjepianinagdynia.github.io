@@ -278,6 +278,7 @@ Soy una ventana con patas.
 ¿Recuerdas algo?|los recuerdos|wspomnienia|recuerdas memoria
 Dame tres kilos de martes.
 No. Necesito pruebas.|las pruebas|dowody|prueba inocente culpable creo
+¿Por qué ha sonado la campana?|la campanada|uderzenie dzwonu|por que sonado suena campana dzwon toca toque
 ¿Por qué estás siempre en la torre?|la torre|wieża|campana siempre
 La luna me debe un calcetín.
 ¿Para mí?|para mí|dla mnie|mi mia mio yo

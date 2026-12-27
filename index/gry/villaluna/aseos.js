@@ -45,7 +45,7 @@ export function stworzAseos({ja,osoby,npc,LUDZIE,S,DZ,rzuca,cel,rozm,wazne,zrob,
   const stoi=(q,k,dt)=>{q.k=obr(q.k,k,1-exp(-dt*6));return 0};
   return{plan,budka,
     /* podchodzi (to prowadzi zycie.js), otwiera, wchodzi, zamyka za sobą, wychodzi */
-    tyk(id,q,dt){const K=KTO[id];if(!K)return null;const o=budka(RETRETE[id]);if(!o)return null;let s=st[o.k];
+    tyk(id,q,dt){const K=KTO[id];if(!K)return null;const o=budka(RETRETE[id]);if(!o)return null;let s=st[o.k];/* ktoś odpłynął łodzią albo odszedł daleko: budka jest wolna */if(s?.id===id&&hypot(q.x-o.p.x,q.z-o.p.z)>5){koniec(o);q.skryty=false;s=null}
       if(!s||s.id!==id){if(s||window.BEZ_SPACERU||q.iz||q.cel||q.tr||q.siad||cel(id)||rozm(id))return null;const C={h:S().h,dz:S().dz},i=okres(id,C);if(i<0)return null;const kl=klucz(id,C.dz,i);if(byl[kl]!==undefined)return null;
         if(hypot(q.x-o.prz.x,q.z-o.prz.z)>.35){/* w kolejce */const e=kolej[o.k]?.find(e=>e.id===id);if(e&&hypot(q.x-o.p.x,q.z-o.p.z)<4.5){e.c=(e.c||0)+dt;if(e.c>7&&!e.rz&&(st[o.k]||gracz(o))&&blisko(o)<14){e.rz=1;rzuca(id,K.kol[0],K.kol[1])}}return null}
         if(gracz(o)&&o.kat<.5)return null;if(miejsce(o,id))return null;q.zaj=null;s=st[o.k]={id,f:'otwiera',t:0,kl,ile:W_SRODKU+los(id,C.dz,i)*6};o.kto={id,v:1,puk:()=>rzuca(id,K.zaj[0],K.zaj[1])}}
