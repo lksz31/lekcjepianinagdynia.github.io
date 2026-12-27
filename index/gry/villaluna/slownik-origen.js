@@ -2,6 +2,11 @@
    zwykłym złożeniem albo gdy nic pewnego nie da się powiedzieć). Pochodzenie niepewne jest tak nazwane. */
 /* krótkie słowa, zwroty i liczebniki: bez odmiany */
 export const DROBNE=`
+enseguida|zaraz, od razu|en „w” + seguida „następujące”, od seguir „iść za”
+hop|hop!|okrzyk przy skoku
+bravo|brawo!|z włoskiego bravo „dzielny”
+ja|ha!|naśladuje śmiech; hiszpańskie j brzmi jak polskie h
+a que no|założę się, że nie|dosłownie „do tego, że nie”: skrócone apuesto a que no
 miles|tysiące|liczba mnoga od mil
 gramaticalmente|gramatycznie|od gramática
 dar cuerda|nakręcać|dosłownie „dać liny”: dawne zegary napędzał ciężar na linie
@@ -275,7 +280,8 @@ este|wschód (kierunek)|staroang. east przez francuski
 oeste|zachód (kierunek)|ang. west
 `;
 /* przymiotniki i zaimki: końcówki -o, -a, -os, -as albo -e, -es */
-export const PRZYM=`formal|porządny, grzeczny, poważny|łac. formalis, od forma „kształt”
+export const PRZYM=`mágico|magiczny|łac. magicus, z greki; la palabra mágica to „proszę”
+formal|porządny, grzeczny, poważny|łac. formalis, od forma „kształt”
 independiente|niezależny|łac. in- „nie” + dependere „zwisać, zależeć”
 viajero|podróżny, wędrowny|od viaje „podróż”
 árabe|arabski|ar. ʿarab
@@ -548,7 +554,8 @@ gratis|za darmo|łac. gratis
 temporal|chwilowy|łac. temporalis
 `;
 /* rzeczowniki z rodzajnikiem */
-export const RZECZOWN=`la travesura|psota, figiel|od travieso „psotny”, łac. transversus „poprzeczny”
+export const RZECZOWN=`la aventura|przygoda|łac. adventura „to, co ma nadejść”
+la travesura|psota, figiel|od travieso „psotny”, łac. transversus „poprzeczny”
 el tropezón|potknięcie|od tropezar „potknąć się”
 el cabezota|uparciuch|od cabeza „głowa” + zgrubienie -ota
 el gemelo|bliźniak|łac. gemellus
@@ -2106,7 +2113,9 @@ la dorada|dorada (ryba)|od dorar „złocić”
 la hojarasca|suche, opadłe liście|od hoja „liść”
 `;
 /* czasowniki; czwarte pole: zmiana w rdzeniu (ie, ue, i), y – z „y” w środku, albo własne formy */
-export const CZASOWN=`obedecer|słuchać się, być posłusznym|łac. oboedire, od audire „słyszeć”
+export const CZASOWN=`resbalar|ślizgać się, poślizgnąć się|niepewne; dawniej resbarar
+apartar|odsuwać|od parte „część, strona”: odłożyć na bok
+obedecer|słuchać się, być posłusznym|łac. oboedire, od audire „słyszeć”
 estrenar|mieć albo robić coś pierwszy raz|od estreno, łac. strena „podarek na dobrą wróżbę”
 disfrutar|cieszyć się czymś|od fruto „owoc”: zbierać owoce
 roncar|chrapać|gr. rhónkos „chrapanie”

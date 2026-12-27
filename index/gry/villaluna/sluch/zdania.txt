@@ -9373,7 +9373,7 @@ sí eso|3
 no otra cosa|3
 claro que sí|3
 claro que no|3
-por favor|3
+por favor|8
 hola soy|3
 me llamo|3
 quiero hablar de otra cosa|3
@@ -11275,3 +11275,640 @@ la eñe punto
 otra vez punto
 otro tema punto
 los verbos con se punto
+llévame al puesto de lola|5
+llévame al puesto de lola por favor|4
+me llevas al puesto de lola|3
+puedes llevarme al puesto de lola|3
+me acompañas al puesto de lola|5
+vamos al puesto de lola|3
+ve al puesto de lola|2
+espérame en el puesto de lola
+llévame al tablón|5
+llévame al tablón por favor|4
+me llevas al tablón|3
+puedes llevarme al tablón|3
+me acompañas al tablón|5
+vamos al tablón|3
+ve al tablón|2
+espérame en el tablón
+llévame a la plaza|5
+llévame a la plaza por favor|4
+me llevas a la plaza|3
+puedes llevarme a la plaza|3
+me acompañas a la plaza|5
+ve a la plaza|2
+espérame en la plaza
+llévame al puerto|5
+llévame al puerto por favor|4
+me llevas al puerto|3
+puedes llevarme al puerto|3
+me acompañas al puerto|5
+vamos al puerto|3
+ve al puerto|2
+espérame en el puerto
+llévame a la playa|5
+llévame a la playa por favor|4
+me llevas a la playa|3
+puedes llevarme a la playa|3
+me acompañas a la playa|5
+vamos a la playa|3
+ve a la playa|2
+espérame en la playa
+llévame al faro|5
+llévame al faro por favor|4
+me llevas al faro|3
+puedes llevarme al faro|3
+me acompañas al faro|5
+vamos al faro|3
+ve al faro|2
+espérame en el faro
+llévame al molino|5
+llévame al molino por favor|4
+me llevas al molino|3
+puedes llevarme al molino|3
+me acompañas al molino|5
+vamos al molino|3
+ve al molino|2
+espérame en el molino
+llévame al pozo|5
+llévame al pozo por favor|4
+me llevas al pozo|3
+puedes llevarme al pozo|3
+me acompañas al pozo|5
+vamos al pozo|3
+ve al pozo|2
+espérame en el pozo
+llévame al lago|5
+llévame al lago por favor|4
+me llevas al lago|3
+puedes llevarme al lago|3
+me acompañas al lago|5
+vamos al lago|3
+ve al lago|2
+espérame en el lago
+llévame a la torre|5
+llévame a la torre por favor|4
+me llevas a la torre|3
+puedes llevarme a la torre|3
+me acompañas a la torre|5
+vamos a la torre|3
+ve a la torre|2
+espérame en la torre
+llévame al establo|5
+llévame al establo por favor|4
+me llevas al establo|3
+puedes llevarme al establo|3
+me acompañas al establo|5
+vamos al establo|3
+ve al establo|2
+espérame en el establo
+llévame al cementerio|5
+llévame al cementerio por favor|4
+me llevas al cementerio|3
+puedes llevarme al cementerio|3
+me acompañas al cementerio|5
+vamos al cementerio|3
+ve al cementerio|2
+espérame en el cementerio
+llévame al puente|5
+llévame al puente por favor|4
+me llevas al puente|3
+puedes llevarme al puente|3
+me acompañas al puente|5
+vamos al puente|3
+ve al puente|2
+espérame en el puente
+llévame a la cueva|5
+llévame a la cueva por favor|4
+me llevas a la cueva|3
+puedes llevarme a la cueva|3
+me acompañas a la cueva|5
+vamos a la cueva|3
+ve a la cueva|2
+espérame en la cueva
+llévame a la torreta|5
+llévame a la torreta por favor|4
+me llevas a la torreta|3
+puedes llevarme a la torreta|3
+me acompañas a la torreta|5
+vamos a la torreta|3
+ve a la torreta|2
+espérame en la torreta
+llévame al bosque|5
+llévame al bosque por favor|4
+me llevas al bosque|3
+puedes llevarme al bosque|3
+me acompañas al bosque|5
+vamos al bosque|3
+ve al bosque|2
+espérame en el bosque
+llévame al campo|5
+llévame al campo por favor|4
+me llevas al campo|3
+puedes llevarme al campo|3
+me acompañas al campo|5
+vamos al campo|3
+ve al campo|2
+espérame en el campo
+llévame a la cascada|5
+llévame a la cascada por favor|4
+me llevas a la cascada|3
+puedes llevarme a la cascada|3
+me acompañas a la cascada|5
+vamos a la cascada|3
+ve a la cascada|2
+espérame en la cascada
+llévame al lavadero|5
+llévame al lavadero por favor|4
+me llevas al lavadero|3
+puedes llevarme al lavadero|3
+me acompañas al lavadero|5
+vamos al lavadero|3
+ve al lavadero|2
+espérame en el lavadero
+llévame al parque|5
+llévame al parque por favor|4
+me llevas al parque|3
+puedes llevarme al parque|3
+me acompañas al parque|5
+vamos al parque|3
+ve al parque|2
+espérame en el parque
+llévame al río|5
+llévame al río por favor|4
+me llevas al río|3
+puedes llevarme al río|3
+me acompañas al río|5
+vamos al río|3
+ve al río|2
+espérame en el río
+llévame al campo de lavanda|5
+llévame al campo de lavanda por favor|4
+me llevas al campo de lavanda|3
+puedes llevarme al campo de lavanda|3
+me acompañas al campo de lavanda|5
+vamos al campo de lavanda|3
+ve al campo de lavanda|2
+espérame en el campo de lavanda
+llévame a mi casa|5
+llévame a mi casa por favor|4
+me llevas a mi casa|3
+puedes llevarme a mi casa|3
+me acompañas a mi casa|5
+vamos a mi casa|3
+ve a mi casa|2
+espérame en mi casa
+llévame a casa|5
+llévame a casa por favor|4
+me llevas a casa|3
+puedes llevarme a casa|3
+me acompañas a casa|5
+vamos a casa|3
+ve a casa|2
+espérame en casa
+llévame a la fuente|5
+llévame a la fuente por favor|4
+me llevas a la fuente|3
+puedes llevarme a la fuente|3
+me acompañas a la fuente|5
+vamos a la fuente|3
+ve a la fuente|2
+espérame en la fuente
+llévame a la barca|5
+llévame a la barca por favor|4
+me llevas a la barca|3
+puedes llevarme a la barca|3
+me acompañas a la barca|5
+vamos a la barca|3
+ve a la barca|2
+espérame en la barca
+llévame a los patos|5
+llévame a los patos por favor|4
+me llevas a los patos|3
+puedes llevarme a los patos|3
+me acompañas a los patos|5
+vamos a los patos|3
+ve a los patos|2
+espérame en los patos
+llévame a casa de paco|3
+llévame a casa de paco por favor|2
+llévame a casa de maría|3
+llévame a casa de maría por favor|2
+llévame a casa de inés|3
+llévame a casa de inés por favor|2
+llévame a casa de luis|3
+llévame a casa de luis por favor|2
+llévame a casa de pedro|3
+llévame a casa de pedro por favor|2
+llévame a casa de marina|3
+llévame a casa de marina por favor|2
+llévame a casa de lola|3
+llévame a casa de lola por favor|2
+llévame a casa de benito|3
+llévame a casa de benito por favor|2
+llévame a casa de carmen|3
+llévame a casa de carmen por favor|2
+llévame a casa de nico|3
+llévame a casa de nico por favor|2
+llévame a casa de trini|3
+llévame a casa de trini por favor|2
+llévame a ver a paco|2
+paco sígueme
+paco ven aquí
+paco espera aquí
+paco ven conmigo
+paco ayúdame
+paco ya puedes irte
+paco gracias
+llévame a ver a maría|2
+maría sígueme
+maría ven aquí
+maría espera aquí
+maría ven conmigo
+maría ayúdame
+maría ya puedes irte
+maría gracias
+llévame a ver a inés|2
+inés sígueme
+inés ven aquí
+inés espera aquí
+inés ven conmigo
+inés ayúdame
+inés ya puedes irte
+inés gracias
+llévame a ver a luis|2
+luis sígueme
+luis ven aquí
+luis espera aquí
+luis ven conmigo
+luis ayúdame
+luis ya puedes irte
+luis gracias
+llévame a ver a pedro|2
+pedro sígueme
+pedro ven aquí
+pedro espera aquí
+pedro ven conmigo
+pedro ayúdame
+pedro ya puedes irte
+pedro gracias
+llévame a ver a marina|2
+marina sígueme
+marina ven aquí
+marina espera aquí
+marina ven conmigo
+marina ayúdame
+marina ya puedes irte
+marina gracias
+llévame a ver a lola|2
+lola sígueme
+lola ven aquí
+lola espera aquí
+lola ven conmigo
+lola ayúdame
+lola ya puedes irte
+lola gracias
+llévame a ver a benito|2
+benito sígueme
+benito ven aquí
+benito espera aquí
+benito ven conmigo
+benito ayúdame
+benito ya puedes irte
+benito gracias
+llévame a ver a carmen|2
+carmen sígueme
+carmen ven aquí
+carmen espera aquí
+carmen ven conmigo
+carmen ayúdame
+carmen ya puedes irte
+carmen gracias
+llévame a ver a nico|2
+nico sígueme
+nico ven aquí
+nico espera aquí
+nico ven conmigo
+nico ayúdame
+nico ya puedes irte
+nico gracias
+llévame a ver a trini|2
+trini sígueme
+trini ven aquí
+trini espera aquí
+trini ven conmigo
+trini ayúdame
+trini ya puedes irte
+trini gracias
+llévame a ver a duende|2
+duende sígueme
+duende ven aquí
+duende espera aquí
+duende ven conmigo
+duende ayúdame
+duende ya puedes irte
+duende gracias
+llévame a ver a zorro|2
+zorro sígueme
+zorro ven aquí
+zorro espera aquí
+zorro ven conmigo
+zorro ayúdame
+zorro ya puedes irte
+zorro gracias
+llévame a ver a maga luz|2
+maga luz sígueme
+maga luz ven aquí
+maga luz espera aquí
+maga luz ven conmigo
+maga luz ayúdame
+maga luz ya puedes irte
+maga luz gracias
+llévame a ver a tía rosa|2
+tía rosa sígueme
+tía rosa ven aquí
+tía rosa espera aquí
+tía rosa ven conmigo
+tía rosa ayúdame
+tía rosa ya puedes irte
+tía rosa gracias
+señala me el faro|7
+señala me el faro por favor|3
+enséñame el faro|2
+por dónde se va al faro|2
+señala me el molino|7
+señala me el molino por favor|3
+enséñame el molino|2
+por dónde se va al molino|2
+señala me el lago|7
+señala me el lago por favor|3
+enséñame el lago|2
+por dónde se va al lago|2
+señala me la plaza|7
+señala me la plaza por favor|3
+enséñame la plaza|2
+por dónde se va a la plaza|2
+señala me el puerto|7
+señala me el puerto por favor|3
+enséñame el puerto|2
+por dónde se va al puerto|2
+señala me la torre|7
+señala me la torre por favor|3
+enséñame la torre|2
+por dónde se va a la torre|2
+señala me el pozo|7
+señala me el pozo por favor|3
+enséñame el pozo|2
+por dónde se va al pozo|2
+señala me la playa|7
+señala me la playa por favor|3
+enséñame la playa|2
+por dónde se va a la playa|2
+señala me el puente|7
+señala me el puente por favor|3
+enséñame el puente|2
+por dónde se va al puente|2
+señala me la cueva|7
+señala me la cueva por favor|3
+enséñame la cueva|2
+por dónde se va a la cueva|2
+señala me la farola|7
+señala me la farola por favor|3
+enséñame la farola|2
+por dónde se va a la farola|2
+señala me el camino|7
+señala me el camino por favor|3
+enséñame el camino|2
+por dónde se va al camino|2
+señala me la fuente|7
+señala me la fuente por favor|3
+enséñame la fuente|2
+por dónde se va a la fuente|2
+señala me tu casa|7
+señala me tu casa por favor|3
+enséñame tu casa|2
+por dónde se va a tu casa|2
+señala me mi casa|7
+señala me mi casa por favor|3
+enséñame mi casa|2
+por dónde se va a mi casa|2
+señala me el río|7
+señala me el río por favor|3
+enséñame el río|2
+por dónde se va al río|2
+señala me el bosque|7
+señala me el bosque por favor|3
+enséñame el bosque|2
+por dónde se va al bosque|2
+señala me la cascada|7
+señala me la cascada por favor|3
+enséñame la cascada|2
+por dónde se va a la cascada|2
+señala me el establo|7
+señala me el establo por favor|3
+enséñame el establo|2
+por dónde se va al establo|2
+con permiso|14
+con permiso por favor|8
+déjame pasar|5
+déjame pasar por favor|3
+me dejas pasar|5
+me dejas pasar por favor|3
+puedo pasar|5
+puedo pasar por favor|3
+apártate|5
+apártate por favor|3
+aparta|5
+aparta por favor|3
+sígueme|8
+sígueme por favor|3
+ven conmigo|5
+ven conmigo por favor|3
+vienes conmigo|5
+vienes conmigo por favor|3
+me acompañas|3
+me acompañas por favor|5
+acompáñame|5
+acompáñame por favor|3
+espera aquí|5
+espera aquí por favor|3
+espérame aquí|5
+espérame aquí por favor|3
+quédate aquí|5
+quédate aquí por favor|3
+espera un momento|5
+espera un momento por favor|3
+ven por favor|3
+ven aquí por favor|3
+acércate|5
+acércate por favor|3
+ya puedes irte|12
+ya puedes irte por favor|3
+puedes irte|6
+puedes irte por favor|3
+vete a casa|5
+vete a casa por favor|3
+para por favor|3
+llévame|5
+llévame por favor|3
+ayúdame por favor|3
+me ayudas por favor|3
+puedes ayudarme por favor|3
+ayúdame con esto|5
+ayúdame con esto por favor|3
+me ayudas con esto|5
+me ayudas con esto por favor|3
+ayúdame a llevar esto|5
+ayúdame a llevar esto por favor|3
+me ayudas a llevar la caja|5
+me ayudas a llevar la caja por favor|3
+lleva esto|5
+lleva esto por favor|3
+coge esto|5
+coge esto por favor|3
+coge la caja|5
+coge la caja por favor|3
+cógelo|5
+cógelo por favor|3
+déjalo aquí|5
+déjalo aquí por favor|3
+déjala aquí|5
+déjala aquí por favor|3
+ponlo en el carro|5
+ponlo en el carro por favor|3
+ponla en el carro|5
+ponla en el carro por favor|3
+dámelo|5
+dámelo por favor|3
+dámela|5
+dámela por favor|3
+ayúdame a cargar el carro|5
+ayúdame a cargar el carro por favor|3
+carga el carro|5
+carga el carro por favor|3
+cargamos el carro|5
+cargamos el carro por favor|3
+ayúdame a descargar el carro|5
+ayúdame a descargar el carro por favor|3
+descarga el carro|5
+descarga el carro por favor|3
+empuja|5
+empuja por favor|3
+empuja el carro|5
+empuja el carro por favor|3
+ayúdame a empujar|5
+ayúdame a empujar por favor|3
+me ayudas a empujar el carro|5
+me ayudas a empujar el carro por favor|3
+ayúdame con la pizarra|5
+ayúdame con la pizarra por favor|3
+me ayudas con la pizarra|5
+me ayudas con la pizarra por favor|3
+ayúdame a escribir en el tablón|5
+ayúdame a escribir en el tablón por favor|3
+me ayudas a escribir|5
+me ayudas a escribir por favor|3
+me haces un favor|5
+me haces un favor por favor|3
+necesito ayuda por favor|3
+necesito un favor|5
+necesito un favor por favor|3
+salta por favor|3
+baila|5
+baila por favor|3
+date la vuelta|5
+date la vuelta por favor|3
+corre|5
+corre por favor|3
+aplaude por favor|3
+saluda|5
+saluda por favor|3
+levanta la mano|5
+levanta la mano por favor|3
+ríete|5
+ríete por favor|3
+cierra los ojos|5
+cierra los ojos por favor|3
+canta|5
+canta por favor|3
+siéntate|5
+siéntate por favor|3
+cállate|5
+cállate por favor|3
+puedes saltar|5
+puedes saltar por favor|3
+puedes bailar|5
+puedes bailar por favor|3
+no te muevas|5
+no te muevas por favor|3
+llévame al puesto de lola punto
+llévame al tablón por favor punto
+me llevas a la plaza punto
+me acompañas al puerto punto
+vamos a la playa punto
+ve al faro punto
+espérame en el molino punto
+llévame al lago punto
+llévame a la torre por favor punto
+me llevas al establo punto
+puedes llevarme al cementerio punto
+me acompañas al puente punto
+vamos a la cueva punto
+ve a la torreta punto
+espérame en el bosque punto
+llévame a la cascada punto
+llévame al lavadero por favor punto
+me llevas al parque punto
+puedes llevarme al río punto
+me acompañas al campo de lavanda punto
+vamos a mi casa punto
+ve a casa punto
+espérame en la fuente punto
+llévame a los patos punto
+llévame a casa de paco por favor punto
+llévame a casa de marina punto
+llévame a casa de nico por favor punto
+paco ya puedes irte punto
+maría gracias punto
+llévame a ver a luis punto
+pedro sígueme punto
+marina ven aquí punto
+lola espera aquí punto
+benito ven conmigo punto
+carmen ayúdame punto
+nico ya puedes irte punto
+trini gracias punto
+llévame a ver a zorro punto
+maga luz sígueme punto
+tía rosa ven aquí punto
+por dónde se va al faro punto
+señala me la plaza punto
+señala me la torre por favor punto
+enséñame la playa punto
+por dónde se va a la cueva punto
+señala me la fuente punto
+señala me mi casa por favor punto
+enséñame el bosque punto
+por dónde se va al establo punto
+apártate punto
+vienes conmigo por favor punto
+quédate aquí punto
+ya puedes irte por favor punto
+me ayudas por favor punto
+me ayudas a llevar la caja por favor punto
+déjalo aquí punto
+dámelo por favor punto
+ayúdame a descargar el carro punto
+ayúdame a empujar por favor punto
+me ayudas a escribir punto
+baila por favor punto
+levanta la mano por favor punto
+cállate punto
+con permiso punto
+ya puedes irte punto
+señala me el molino punto
+señala me el faro punto
+señala me el lago punto
+me acompañas al lago punto
+sígueme punto
+señala me la torre punto

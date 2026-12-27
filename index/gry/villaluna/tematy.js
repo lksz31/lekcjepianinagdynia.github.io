@@ -180,6 +180,8 @@ Sin pintar. La madera ya es bonita.|sin pintar|bez malowania|color madera natura
 ¿Cómo va el carro?|el carro|wóz|trabajo falta terminar
 ¿Qué falta para el carro?|el carro|wóz|falta madera hierro material
 Te traigo material para el carro.|el material|materiał|traer madera hierro carro
+¿Me haces un favor?|un favor|przysługa|favor ayuda ayudar necesito pedir
+Nada, gracias.
 ¿Puedo llevarme el carro del muelle?|el carro del muelle|wóz spod pomostu|puedo llevar carro muelle
 ¿Dónde está el carro del muelle?|el carro del muelle|wóz spod pomostu|dónde carro muelle
 ¿Quién va ganando?|la partida|partia (gry)|ganar letras puntos juego jugar

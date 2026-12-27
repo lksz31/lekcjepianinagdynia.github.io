@@ -46,7 +46,7 @@ const _d=V();
 export function dloniePrzyWozie(q,o){const C=q.b.chw;if(!o||!C)return;const [y,x]=naDyszlu(1.86);for(const i of [0,1]){_d.set((i?-1:1)*x,y,1.86).applyMatrix4(o.p.matrix).applyMatrix4(o.g.matrix);_d.x-=q.x;_d.z-=q.z;_d.y-=q.y;const s=sin(-q.k),c=cos(-q.k);C[i].p.set((_d.x*c+_d.z*s)/q.s,_d.y/q.s,(-_d.x*s+_d.z*c)/q.s);C[i].w=1}q.b.m.rotation.x=.07}
 let PORT=null;
 export const PORT_MOW=[['Para eso está. Si lo dejas por ahí, esta noche lo bajo yo: un muelle sin carro es una mesa sin pan.','Po to tu stoi. Jeśli gdzieś go zostawisz, w nocy sama go sprowadzę: pomost bez wozu to stół bez chleba.'],['Alguien lo ha dejado arriba. En cuanto esté vacío, lo bajo.','Ktoś zostawił go na górze. Gdy tylko będzie pusty, sprowadzę go na dół.']];
-export function stworzWozy({ja,S,nr,osoby,gosc,zrob,odbij,wolno,wewn,kartka,poznaj,DZ,naMoscie,rozglos,mow}){
+export function stworzWozy({ja,S,nr,osoby,gosc,zrob,odbij,wolno,wewn,kartka,poznaj,DZ,naMoscie,rozglos,mow,pomaga=()=>false}){
   let mam=null,cz=0;const l=[];
   const lista=()=>S()?.wozy||[];
   function widok(i){if(l[i])return l[i];const o=wozek(lista()[i]?.c);
@@ -69,7 +69,7 @@ export function stworzWozy({ja,S,nr,osoby,gosc,zrob,odbij,wolno,wewn,kartka,pozn
   function idz(dt,a,b,bieg){
     const m=mam,o=l[m.i];m.t+=dt;const e=min(1,m.t/.45),h=e*e*(3-2*e);
     if(e<1){const f=przod(o);ja.x=mix(m.x,f.x,h);ja.z=mix(m.z,f.z,h);ja.k=obr(m.k0,o.k,h);ja.g+=(-.15-ja.g)*(1-Math.exp(-dt*5));ja.vx=ja.vz=0;return 0}
-    const n=min(1,hypot(a,b)),lad=(lista()[m.i]?.lad||[]).length,sx=sin(o.k),cx=cos(o.k),pod=W.grunt(ja.x+sx*.6,ja.z+cx*.6,ja.y)-W.grunt(ja.x,ja.z,ja.y),cel=n<.12?0:(bieg?3.9:2.7)*n*(1-min(.45,lad*.05))*(1-.55*kl(pod/.35)),tyl=b<-.3;
+    const n=min(1,hypot(a,b)),lad=(lista()[m.i]?.lad||[]).length,sx=sin(o.k),cx=cos(o.k),pod=W.grunt(ja.x+sx*.6,ja.z+cx*.6,ja.y)-W.grunt(ja.x,ja.z,ja.y),po=pomaga(m.i)/* ktoś pcha z tyłu: lżej pod górę i z ładunkiem */,cel=n<.12?0:(bieg?3.9:2.7)*n*(1-min(.45,lad*.05)*(po?.35:1))*(1-(po?.2:.55)*kl(pod/.35))*(po?1.12:1),tyl=b<-.3;
     m.v=mix(m.v,cel,1-Math.exp(-dt*(cel?4.5:9)));if(m.v<.02&&!cel){m.v=0;ja.vx=ja.vz=0;return 0}
     let al,dk;if(n>=.12)m.kier=tyl?null:atan2(sin(ja.k)*b-cos(ja.k)*a,cos(ja.k)*b+sin(ja.k)*a);m.tyl=n>=.12?tyl:m.tyl;
     if(m.tyl){al=-m.v*.62*dt;dk=kl(kat(ja.k,o.k),-1,1)*m.v*.5/DL*dt}else{const r=kat(m.kier??o.k,o.k),s=abs(r)>PI/2?Math.sign(r):sin(r);al=m.v*max(0,cos(r))*dt;dk=s*m.v*.85/DL*dt}
