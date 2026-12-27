@@ -5,7 +5,7 @@ import {THREE,V,kl,gl,mix,macierz,daj,grupa,walec,scena,cele,rng,dotyk,MORZE,PLA
 import {GODZ} from './czas.js';
 import {ziemia} from './swiat.js';
 import {PX,PY} from './obejscia.js';
-import {KRAS,jezD} from './kras.js';
+import {KRAS,jezD} from './kras.js';import {upalnie} from './calor.js';
 import {graj,petla,mewaDo} from './nagrania.js';
 const {sin,cos,PI,hypot,min,max,abs,atan2,floor,sqrt}=Math,pow=(a,b)=>Math.pow(max(0,a),b),R=Math.random,K=h=>new THREE.Color(h);
 const kat=a=>atan2(sin(a),cos(a)),lag=(t,dt)=>1-Math.exp(-dt*t);
@@ -171,8 +171,8 @@ export function stworzPtaki({ja,npc,ludzie,kam}){
 
   /* ---------- głosy: tylko to, co jest blisko osoby grającej ---------- */
   let nast=3,cw=2,jas=4,klS=0,koz=20;const cyk=petla('cykady'),str=q=>{const e=kam.matrixWorld.elements,dx=q.x-kam.position.x,dz=q.z-kam.position.z;return(dx*e[0]+dz*e[2])/max(3,hypot(dx,dz))*.8};
-  function glosy(dt,T,h,cicho){const k=kam.position,od=q=>hypot(q.x-k.x,q.y-k.y,q.z-k.z),blisko=(l,m)=>{let b=m,q0=null;for(const q of l){const d=od(q);if(d<b){b=d;q0=q}}return[b,q0]};
-    /* cykady grają w upał, falami */const upal=cicho?0:gl(11.5,13.5,h)*gl(19.2,17.6,h)*gl(-8,0,k.y)*gl(-48,-26,k.z);cyk.ust(upal*.06*(.35+.65*gl(-.4,.5,sin(T*.21)+.4*sin(T*.083))),.9);if(cicho)return;const c=window.Glosnia?.ctx?.();if(!c||c.state!=='running')return;
+  function glosy(dt,T,h,cicho,dz){const k=kam.position,od=q=>hypot(q.x-k.x,q.y-k.y,q.z-k.z),blisko=(l,m)=>{let b=m,q0=null;for(const q of l){const d=od(q);if(d<b){b=d;q0=q}}return[b,q0]};
+    /* cykady grają w upał, falami */const upal=cicho?0:gl(11.5,13.5,h)*gl(19.2,17.6,h)*gl(-8,0,k.y)*gl(-48,-26,k.z);cyk.ust(upal*(upalnie(dz)?.095:.035)*(.35+.65*gl(-.4,.5,sin(T*.21)+.4*sin(T*.083))),.9);if(cicho)return;const c=window.Glosnia?.ctx?.();if(!c||c.state!=='running')return;
     if((nast-=dt)<0){const [b]=blisko(MEWY.filter(q=>!q.nowa),95);nast=5+R()*9;if(b<95&&h>5.8&&h<20.8)mewaDo(c,c.destination,c.currentTime+.05,{dal:kl(b/95,.05,1),g:.11*(1-b/95)*(1-b/95)+.008})}
     if((cw-=dt)<0){cw=.8+R()*2.2;const [b,q]=blisko(NAZIEMNE.filter(q=>q.rodz==='gorrion'&&q.st!=='drzewo'),20);if(q)graj('wrobel',.07*pow(1-b/20,1.6),{pan:str(q)})}
     if((jas-=dt)<0){jas=3+R()*5;const [b,q]=blisko(JASK.filter(q=>!q.nowa),26);if(q&&h>6&&h<20.6)graj('jaskolka',.06*pow(1-b/26,1.4),{pan:str(q)})}
@@ -184,7 +184,7 @@ export function stworzPtaki({ja,npc,ludzie,kam}){
   return{
     tyk(dt,{h=11,dz=1,cicho=false}={}){dt=min(.1,max(1e-3,dt));const Z0=(dz*24+h)*GODZ;if(T0.v===null||abs(Z0-T0.v)>6){/* po śnie albo przy wejściu do gry każdy zaczyna od nowego miejsca */T0.v=Z0;for(const l of [MEWY,JASK,SEPY,NIET])for(const q of l)q.nowa=1}else T0.v+=dt+(Z0-T0.v-dt)*lag(.4,dt);const T=T0.v%1e5;ostT=T;for(const n in STADA){STADA[n].n=0;STADA[n].l=[]}
       const D=gl(5.7,6.7,h)*gl(20.9,20.0,h),N=h>12?gl(20.2,21.2,h):gl(6.0,5.2,h);mewy(dt,T,D);jaskolki(dt,T,gl(6,6.7,h)*gl(20.8,20.1,h));bociany(dt,T,D);sepy(dt,T,gl(8,9,h)*gl(19.8,19,h));naziemne(dt,T,h);kormorany(dt,T,D);nietoperze(dt,T,N);delfiny(dt,T,D);zolwie(dt,T,D);koziorozce(dt,T,D);
-      for(const n in STADA){const s=STADA[n];s.m.count=s.n;s.m.visible=s.n>0;if(s.n){s.m.instanceMatrix.needsUpdate=true;s.aR.needsUpdate=true}}glosy(dt,T,h,cicho)},
+      for(const n in STADA){const s=STADA[n];s.m.count=s.n;s.m.visible=s.n>0;if(s.n){s.m.instanceMatrix.needsUpdate=true;s.aR.needsUpdate=true}}glosy(dt,T,h,cicho,dz)},
     /* co widać w kadrze: po jednej, najbliższej sztuce z gatunku */
     kadr(f){const l=[],bl=n=>{let b=null,m=1e9;for(const q of STADA[n].l){if(q.pod>.3)continue;const d=hypot(q.x-kam.position.x,q.y-kam.position.y,q.z-kam.position.z)*(wprost(q)?1:3);if(d<m){m=d;b=q}}return b};
       const p=(n,es,pl,dy,r,dal,o)=>{const q=bl(n);if(q)l.push(f(es,pl,q.x,q.y+dy,q.z,r,{dal,zyje:1,...o}))};

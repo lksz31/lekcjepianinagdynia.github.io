@@ -1,6 +1,6 @@
 /* Malowany obraz: gotową klatkę zamalowują trzy warstwy pociągnięć pędzla, od szerokich do drobnych.
    Pociągnięcia układają się wzdłuż kształtów, a przy obracaniu głowy jadą razem ze światem, nie z ekranem. */
-import {THREE,rend,scena,kam,dotyk,ciala,niebo,nieboU,koniec} from './silnik.js';import {pedzelSwiata} from './pedzel.js';import {FARO,KOD_FARO,KOD_PROMIEN} from './swiatlo-latarni.js';import {mgla,MG,KOD_MGLY} from './mgla.js';
+import {THREE,rend,scena,kam,dotyk,ciala,niebo,nieboU,koniec} from './silnik.js';import {pedzelSwiata} from './pedzel.js';import {FARO,KOD_FARO,KOD_PROMIEN} from './swiatlo-latarni.js';import {mgla,MG,KOD_MGLY} from './mgla.js';import {ZAR,KOD_ZAR} from './calor.js';
 const spokojnie=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const VS='varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}';
 const cel=o=>new THREE.WebGLRenderTarget(4,4,{depthBuffer:false,generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter,magFilter:THREE.LinearFilter,...o});
@@ -223,6 +223,6 @@ const mCien=mk(`varying vec2 vUv;uniform sampler2D tG;uniform mat4 uOd,uSwi,uIz;
     gl_FragColor=vec4(ao,min(sw,1.25)*.8,gn,1.);}`,{tG:{value:null},uOd:{value:null},uSwi:{value:null},uIz:{value:new THREE.Matrix4()},uOkna:{value:Array.from({length:6},()=>new THREE.Vector4(0,99,0,0))},uIzba:{value:new THREE.Vector3(1,1,0)},uPk:{value:new THREE.Vector2()},uOg:{value:1},uDz:{value:1},uYo:{value:0},uWy:{value:4.9},uOw:{value:[1.8,1.8,1.8,1.8,1.8,1.8]}});
 const cien=cel({generateMipmaps:false,minFilter:THREE.LinearFilter});
 U.tC={value:cien.texture};
-const kopia=mk(`varying vec2 vUv;uniform sampler2D t,tC;uniform vec2 uPk;${KOD_FARO}${KOD_MGLY}
-  void main(){vec4 c=texture2D(t,vUv);vec2 q=(texture2D(tC,vUv+uPk*vec2(1.,.5)).rg+texture2D(tC,vUv+uPk*vec2(-.5,1.)).rg+texture2D(tC,vUv-uPk*vec2(1.,.5)).rg+texture2D(tC,vUv-uPk*vec2(-.5,1.)).rg)*.25;float l=dot(c.rgb,vec3(.3,.59,.11)),j=smoothstep(.80,1.,l)*.55,w=mix(q.y/.8,1.,q.y<.8?j:0.);
-  c.rgb*=mix(vec3(.26,.22,.33),vec3(1.),mix(q.x,1.,j*.6))*mix(vec3(1.02,.97,.98),vec3(1.),smoothstep(.4,1.,w))*w;mgla(c.rgb,vUv,uFg,uFod);faro(c,vUv);gl_FragColor=vec4(c.rgb,step(.95,c.a));}`,{...MG,t:{value:null},tC:{value:cien.texture},uPk:mCien.uniforms.uPk,uFl:FARO.uFl,uFo:FARO.uFo,uFd:FARO.uFd,uFz:FARO.uFz,uFm:FARO.uFm,uFod:{value:null},uFsw:{value:null},uFoko:{value:kam.position},uFg:{value:null}});
+const kopia=mk(`varying vec2 vUv;uniform sampler2D t,tC;uniform vec2 uPk;${KOD_FARO}${KOD_MGLY}${KOD_ZAR}
+  void main(){vec4 c=texture2D(t,zar(vUv,uFg,uFod,uFsw));vec2 q=(texture2D(tC,vUv+uPk*vec2(1.,.5)).rg+texture2D(tC,vUv+uPk*vec2(-.5,1.)).rg+texture2D(tC,vUv-uPk*vec2(1.,.5)).rg+texture2D(tC,vUv-uPk*vec2(-.5,1.)).rg)*.25;float l=dot(c.rgb,vec3(.3,.59,.11)),j=smoothstep(.80,1.,l)*.55,w=mix(q.y/.8,1.,q.y<.8?j:0.);
+  c.rgb*=mix(vec3(.26,.22,.33),vec3(1.),mix(q.x,1.,j*.6))*mix(vec3(1.02,.97,.98),vec3(1.),smoothstep(.4,1.,w))*w;mgla(c.rgb,vUv,uFg,uFod);faro(c,vUv);gl_FragColor=vec4(c.rgb,step(.95,c.a));}`,{...MG,...ZAR,t:{value:null},tC:{value:cien.texture},uPk:mCien.uniforms.uPk,uFl:FARO.uFl,uFo:FARO.uFo,uFd:FARO.uFd,uFz:FARO.uFz,uFm:FARO.uFm,uFod:{value:null},uFsw:{value:null},uFoko:{value:kam.position},uFg:{value:null}});

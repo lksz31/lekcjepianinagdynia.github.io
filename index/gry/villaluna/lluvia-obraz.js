@@ -8,7 +8,7 @@ import * as X from './silnik.js';
 import * as W from './swiat.js';
 import {petla,graj,wczytajNagrania} from './nagrania.js';
 import {zawczasu} from './zawczasu.js';
-import {deszcz,deszczDnia} from './lluvia.js';
+import {deszcz,deszczDnia} from './lluvia.js';import {czysto} from './calor.js';
 import {PRAL} from './zapasy.js';
 import {LUSTRO,wJeziorze} from './bano.js';
 import {porywy} from './wiatr.js';
@@ -23,7 +23,7 @@ export function pogodaO(dz,h,o={}){const T=dz*24+h,d=deszcz(dz,h);o.pada=d.pada;
     o.chm=max(o.chm,przed>0?gl(2.6,.25,przed):po>0?gl(1.35,.02,po):1);if(przed>0)continue;
     const t=min(T,r.do)-r.od,u=max(0,po);o.mok=max(o.mok,gl(0,.22,t)*(1-gl(.6,5.5,u)));o.kal=max(o.kal,(.35+.65*r.moc)*gl(.08,.8,t)*(1-gl(1,7.5,u)));if(r.moc>.74){o.burza=po<0?1:0;o.od=r.od}
     if(po>0)o.tecza=max(o.tecza,gl(.12,.34,po)*(1-gl(.95,1.5,po)))}
-  o.baza=-.30+.55*fala(dz+h/24,3)*(.7+.3*fala(T/2.3,5));o.tecza*=gl(38,31,Math.asin(kl(ciala.slo.value.y,-1,1))*180/PI)*gl(-1,3,Math.asin(kl(ciala.slo.value.y,-1,1))*180/PI);return o}
+  o.baza=-.30+.55*fala(dz+h/24,3)*(.7+.3*fala(T/2.3,5));o.baza=mix(o.baza,-.30,czysto(dz,h));o.tecza*=gl(38,31,Math.asin(kl(ciala.slo.value.y,-1,1))*180/PI)*gl(-1,3,Math.asin(kl(ciala.slo.value.y,-1,1))*180/PI);return o}
 /* ile chmur widać na niebie, razem z tymi zwykłymi */
 const chmur=()=>mix(pogoda.baza,1,pogoda.chm);
 export const kluczPogody=()=>pogoda.chm.toFixed(2)+pogoda.baza.toFixed(1);
