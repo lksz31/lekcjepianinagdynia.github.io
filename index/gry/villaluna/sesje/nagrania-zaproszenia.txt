@@ -1,0 +1,4 @@
+Z001|paco|Toma, echa tú también. El pan de ayer es para ellas.|migas.js
+Z002|ines|Toma un trozo. Poco, que mucho pan no les sienta bien.|migas.js
+Z003|paco|Un día sí y un día no. El pan que sobra es para ellas.|migas.js
+Z004|ines|Los días que puedo. Los patos nunca preguntan si hay correo.|migas.js
