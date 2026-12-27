@@ -12621,6 +12621,179 @@ primero la mano punto
 la mano y después el ancla punto
 el tren la palmera y la mano punto
 esta carta vuelve siempre punto
+puedo escribir en tu máquina|4
+me lees estas líneas|4
+no lo veo otra pista|4
+otra pista|3
+más ayuda|3
+cómo se escribe|4
+dímelo|3
+ya lo veo el siguiente|4
+el siguiente|3
+voy a corregirla|4
+corregir|3
+la llevo yo a inés|4
+llevarla|3
+la llevo yo|3
+la mandas tú|4
+mandarla|3
+mándala tú|3
+todavía no la guardo|4
+guardarla|3
+ha llegado algo para mí|4
+algo para mí|3
+un sobre|3
+quiero mandar esto al norte|4
+mandar un sobre|3
+aquí tienes dos monedas|4
+dos monedas|3
+tengo un sello|4
+un sello|3
+el sello|3
+mejor otro día|4
+otro día|3
+luego|3
+de quién es una cuchara con una hoja en el mango|4
+la cuchara de madera|3
+a quién se las daba|4
+cuánto tarda la barca en cruzar|4
+y si el mar no quiere|4
+diste de comer a alguien que no conocías|4
+un desconocido|3
+fue un otoño hace treinta años|4
+y luego|4
+dijo su nombre|4
+era tomás tu tío|4
+aquel señor del sombrero era tomás|4
+el señor del sombrero|3
+nieves pregunta si hay sitio en tu mesa|4
+sitio en la mesa|3
+sí quiere venir a verte|4
+tienes algo para mí|3
+hay carta para mí|3
+quiero mandar una carta|3
+quiero mandar esto|3
+quiero enviar una carta|3
+un sello por favor|3
+pago yo|3
+toma dos monedas|3
+puedo usar la máquina|3
+puedo escribir a máquina|3
+me lees la carta|3
+está bien escrito|3
+hay errores|3
+qué está mal|3
+dame otra pista|3
+no lo sé dímelo tú|3
+llévala tú|3
+esta casa
+mis amigos
+el gato
+mucha gente
+otra casa
+una casa blanca
+los gatos negros
+la sopa está buena
+las calles son estrechas
+buen amigo
+ningún problema
+a la playa
+en la cocina
+la casa es
+el gato duerme
+todos los días
+cada día
+vaso de agua
+kilo de tomates
+la casa de mi abuela
+el gato de mi vecina
+tres gatos
+cinco sillas
+gente es
+gente canta
+tiene ocho
+tengo mucho sueño
+tengo miedo
+estoy en
+está la
+está en
+estás enferma
+hace calor
+hace mucho
+hay un
+hay muchos
+había muchos
+había dos
+estoy escribiendo
+estoy comiendo
+gustan los
+gusta el
+duelen los
+gusta leer
+a mí me
+me duele la cabeza
+yo me levanto
+nosotros nos vamos
+me llamo ana
+me levanto a
+me acuesto tarde
+la veo
+te quiero
+veo a trini
+visito a mi
+conozco a paco
+se lo
+se la
+ellos comen
+mis padres viven
+los barcos llegan
+quiero hablar
+puedo dormir
+que escribir
+para tener
+voy a comer
+empiezo a trabajar
+tengo que ir
+tienes que comer
+a comer
+ha comido
+si tengo
+cuando vaya
+que vengas
+que sepas
+ojalá haga
+ayer fui
+anoche dormí
+no tengo nada
+no hay nadie
+gracias por
+vamos al
+el domingo
+a las siete
+a la una
+e inés
+u ocho
+mucho calor
+muy bonito
+hablo bien
+cocina bien
+un buen
+juego al
+pienso en
+soy de
+sueño con
+hace dos años
+tres días después
+de mayo
+treinta y dos
+tú tienes
+tu gato
+ayer mi abuela llegó
+ayer paco me llamó
+cuándo vienes
+querida abuela
+creo que
+sé que
 me hacen falta diez maderas y tres hierros
 junto a los caballetes
 los caballetes
@@ -12778,7 +12951,6 @@ en cuanto esté vacío
 esas dos palabras son pareja
 esa palabra no hace juego con su pareja
 me gustan los gatos negros
-las calles son estrechas
 le falta el artículo
 has contado más de uno
 para los lugares hay otro verbo
@@ -14185,7 +14357,6 @@ has limpiado|2
 has preparado|2
 has probado|2
 ha hablado|2
-ha comido|2
 ha bebido|2
 ha visto|2
 ha hecho|2
@@ -14407,7 +14578,6 @@ me he ayudado|2
 me he limpiado|2
 me he preparado|2
 me he probado|2
-quiero hablar|2
 quiero aprender|2
 quiero vender|2
 quiero ver|2
@@ -14488,7 +14658,6 @@ no quiero repetir|2
 no quiero sentarme|2
 no quiero quedarme|2
 no quiero lavarme|2
-puedo dormir|2
 puedo hablar|2
 puedo aprender|2
 puedo comprar|2
@@ -14579,7 +14748,6 @@ tengo que aprender|2
 tengo que comprar|2
 tengo que vender|2
 tengo que ver|2
-tengo que ir|2
 tengo que venir|2
 tengo que volver|2
 tengo que salir|2
@@ -14611,7 +14779,6 @@ tengo que repetir|2
 tengo que sentarme|2
 tengo que quedarme|2
 tengo que lavarme|2
-voy a comer|2
 voy a beber|2
 voy a hablar|2
 voy a aprender|2
@@ -15070,7 +15237,6 @@ hay que repetir|2
 hay que sentarme|2
 hay que quedarme|2
 hay que lavarme|2
-estoy comiendo|2
 estoy bebiendo|2
 estoy durmiendo|2
 estoy hablando|2
@@ -15078,7 +15244,6 @@ estoy buscando|2
 estoy esperando|2
 estoy trabajando|2
 estoy leyendo|2
-estoy escribiendo|2
 estoy cocinando|2
 estoy aprendiendo|2
 estoy haciendo|2
@@ -16312,7 +16477,6 @@ veo unos pies|2
 veo una espalda|2
 veo una barriga|2
 veo unos ojos|2
-me duele la cabeza|2
 me duele la mano|2
 me duele el pie|2
 me duele la espalda|2
@@ -16716,7 +16880,6 @@ estás cansado|2
 estás cansada|2
 estás contenta|2
 estás enfermo|2
-estás enferma|2
 estás perdido|2
 estás perdida|2
 estás listo|2
@@ -16934,7 +17097,6 @@ qué interesante|2
 tengo mucha sed|2
 tengo mucho frío|2
 tengo mucho calor|2
-tengo mucho sueño|2
 tengo mucho miedo|2
 tengo prisa|2
 tengo mucha prisa|2
@@ -16978,7 +17140,6 @@ no tengo mucha prisa|2
 no tengo suerte|2
 no tengo razón|2
 no tengo ganas|2
-hace calor|2
 hace frío|2
 hace mucho viento|2
 hace buen tiempo|2
@@ -17009,7 +17170,6 @@ uno monedas|2
 uno huevos|2
 uno manzanas|2
 dos por favor|2
-dos monedas|2
 dos huevos|2
 dos manzanas|2
 tres por favor|2
@@ -17280,7 +17440,6 @@ tu perro es|2
 tu perro vive aquí|2
 tu perro está|2
 tu perro tiene|2
-tu gato|2
 tu gato se llama|2
 tu gato es|2
 tu gato vive aquí|2
