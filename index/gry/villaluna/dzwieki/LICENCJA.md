@@ -157,3 +157,11 @@ Wycinki ze zbioru ESC-50 (K. J. Piczak), wyłącznie z nagrań oznaczonych tam C
 
 - struny gitary: „Fluid R3 GM” (Frank Wen), instrument acoustic guitar (nylon), nuty z projektu midi-js-soundfonts, licencja **CC BY 3.0**, https://github.com/gleitz/midi-js-soundfonts; przycięte i wyrównane
 - bębenek i klaskanie: „Versilian Community Sample Library” (Versilian Studios), grupy Darbuka i Claps, licencja **CC0**, https://github.com/sgossner/VCSL; przycięte i wyrównane
+
+# Maszyna do pisania
+
+`maquina.mp3`: uderzenia klawiszy, odstęp, dzwonek, wózek i wałek, wycięte z prawdziwych nagrań maszyn, przycięte, lekko odszumione i wyrównane. Wszystkie ze zbioru FSD50K (serwis freesound.org).
+
+- uderzenia i odstęp: „TypeWriting-1Line-CarrierReturn-OneLineWrite-Another Carrier Return.mp3” – Leossom, https://freesound.org/people/Leossom/sounds/185522/, licencja Creative Commons Attribution 3.0 (https://creativecommons.org/licenses/by/3.0/); zmiany: wycięte pojedyncze uderzenia, odszumione, wyrównana głośność
+- dzwonek, jeden powrót wózka i klawisz cofania: „Typewriter bell & carriage reset” – knufds, https://freesound.org/people/knufds/sounds/345955/, CC0
+- drugi powrót wózka i wałek: „Typewriter Carriage Return.wav” – ramsamba, https://freesound.org/people/ramsamba/sounds/318686/, CC0
