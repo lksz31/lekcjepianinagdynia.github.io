@@ -10,7 +10,8 @@ const slowa=t=>t.trim().split(/\s+/).filter(Boolean),ucho=w=>brzmi(w.replace(/[^
 export function polecenie(t){const w=slowa(t.replace(/[.…]+\s*$/,'')),b=w.map(ucho),n=w.length;if(!n)return{t:'',co:/[.…]/.test(t)?'punto':null};
   const c=b.join(' ');if(SAMO_PUNTO.test(c))return{t:'',co:'punto'};if(SAMO_PERDONA.test(c))return{t:'',co:'perdona'};
   let k=n;if(b[k-1]==='final'&&b[k-2]==='punto')k--;
-  if(b[k-1]==='punto'&&!NALEZY_PUNTO.test(b[k-2])&&!(b[k-2]==='ke'&&/^(asta|en|a|de)$/.test(b[k-3]))){k--;if(/^[iy]$/.test(b[k-1]))k--;return{t:w.slice(0,k).join(' ').replace(/[,;:]+$/,''),co:'punto'}}
+  /* «¿y tú? punto», «para mí punto»: zaimek z akcentem albo koniec pytania zamyka zdanie, więc «punto» już do niego nie należy */const zamkn=/[?!]$|^(tú|él|mí)$/iu.test(w[k-2]||'')||b[k-2]==='tu'&&/^([iy]|pero)$/.test(b[k-3]||'')&&k<5;
+  if(b[k-1]==='punto'&&(zamkn||!NALEZY_PUNTO.test(b[k-2]))&&!(b[k-2]==='ke'&&/^(asta|en|a|de)$/.test(b[k-3]))){k--;if(/^[iy]$/.test(b[k-1]))k--;return{t:w.slice(0,k).join(' ').replace(/[,;:]+$/,''),co:'punto'}}
   if(/^perdon(e|ar?)?$/.test(b[n-1])&&!NALEZY_PERDON.test(b[n-2]))return{t:w.slice(0,-1).join(' ').replace(/[,;:]+$/,''),co:'perdona'};
   return{t,co:null}}
 /* Niektóre przeglądarki zamiast słowa «punto» piszą kropkę, a inne same stawiają znaki. Kropka jest poleceniem dopiero u tej, która sama ich nie stawia. */

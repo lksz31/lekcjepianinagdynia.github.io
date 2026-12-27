@@ -32,7 +32,7 @@ function zadania(it,linie){const l=[];let ostA=0,c=0,j=0;const dod=(co,i,t)=>l.p
 const pamiec=new Map();
 /* jedna lekcja: c – ćwiczenia, h0 – początek; w – gdy ktoś poprosił o inny temat: {t: temat, c, h: od której, gdy zaczęła się od nowa, s: co było na tablicach przedtem} */
 function zbuduj(dz,b,M,pauza,w){const h0=w?.h??(b?H2:H1),cwl=w?.c||zwykle(dz,b),nr=ktora(dz,b),n=cwl.length,T=w&&TEMAS.find(x=>x.id===w.t);
-  const e={n:'clase'+(b+1),clase:1,b,dz,h0,m:M||{},kto:['luis','nico','trini'],zd:[],cw:[],w:w||null,kl:'clase'+(b+1)+dz+(w?'t'+w.t+cwl[0]+(w.h||''):''),get h1(){return h0+(this.dl+pauza(this))/GODZ}};let t=w?.s?OSYP:1.2;
+  const e={n:'clase'+(b+1),clase:1,b,dz,h0,m:M||{},kto:['luis','nico','trini'],zd:[],cw:[],w:w||null,kl:'clase'+(b+1)+dz+(w?'t'+w.t+cwl[0]+(w.h||''):''),/* kto zostawi pytanie bez odpowiedzi, nie zatrzyma następnej lekcji ani barki */get h1(){return min(h0+(this.dl+pauza(this))/GODZ,KRES(dz,b)+.06)}};let t=w?.s?OSYP:1.2;
   const mow=(q,D,x={})=>{const s=q[1]?dlugosc(q[1]):0,o={kto:q[0],es:q[1],pl:q[2],g:q[3],t,s,D,...x};e.zd.push(o);t+=s+(q[4]??.55);return o},l0=POCZATEK[b?2:1],kon=KONIEC[b||dz%2?2:1],wstep=w?.h?zT(ZMIANA[(dz+b)%ZMIANA.length],T):w?[l0[nr%l0.length][0],...zT(PEDIDO[dz%PEDIDO.length],T)]:l0[nr%l0.length];
   cwl.map(cwicz).forEach((it,k)=>{const D={t:it.t,l:[]};if(!k){e.zd.push({t:0,s:0,D,pocz:1});for(const q of wstep)mow(q,D);t+=.6}
     const c={k,it,t0:t},lin=[];/* następne zdanie czeka, aż będzie widać to, o czym mowa: najpierw rysunek, potem „un gato” */for(const q of it.l){lin.push(Object.assign([...q],{t0:mow(q,D,{cw:k}).t}));c.z=zadania(it,lin);for(const z of c.z)if(z.j===lin.length-1)t=max(t,z.t1-(z.co==='r'?.3:.9))}t=max(t,c.z.at(-1).t1+.7);

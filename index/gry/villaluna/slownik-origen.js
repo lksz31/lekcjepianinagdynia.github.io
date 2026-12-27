@@ -2,6 +2,8 @@
    zwykłym złożeniem albo gdy nic pewnego nie da się powiedzieć). Pochodzenie niepewne jest tak nazwane. */
 /* krótkie słowa, zwroty i liczebniki: bez odmiany */
 export const DROBNE=`
+miles|tysiące|liczba mnoga od mil
+gramaticalmente|gramatycznie|od gramática
 dar cuerda|nakręcać|dosłownie „dać liny”: dawne zegary napędzał ciężar na linie
 por delante|od przodu|
 por detrás|od tyłu|
@@ -273,7 +275,15 @@ este|wschód (kierunek)|staroang. east przez francuski
 oeste|zachód (kierunek)|ang. west
 `;
 /* przymiotniki i zaimki: końcówki -o, -a, -os, -as albo -e, -es */
-export const PRZYM=`incómodo|niewygodny|łac. incommodus, „nieporęczny”; por. „komoda”
+export const PRZYM=`formal|porządny, grzeczny, poważny|łac. formalis, od forma „kształt”
+independiente|niezależny|łac. in- „nie” + dependere „zwisać, zależeć”
+viajero|podróżny, wędrowny|od viaje „podróż”
+árabe|arabski|ar. ʿarab
+tímido|nieśmiały|łac. timidus, od timere „bać się”
+femenino|żeński|łac. femininus, od femina „kobieta”
+colorado|czerwony, zabarwiony|od color „barwa”
+pequeñito|malutki|od pequeño „mały” + zdrobnienie -ito
+incómodo|niewygodny|łac. incommodus, „nieporęczny”; por. „komoda”
 buenísimo|świetny, przepyszny|bueno z końcówką -ísimo „bardzo, bardzo”
 liso|gładki|pochodzenie niepewne
 callejero|bezpański, uliczny|od calle, łac. callis „ścieżka”
@@ -538,7 +548,34 @@ gratis|za darmo|łac. gratis
 temporal|chwilowy|łac. temporalis
 `;
 /* rzeczowniki z rodzajnikiem */
-export const RZECZOWN=`el índice|spis treści; palec wskazujący|łac. index „ten, który wskazuje”
+export const RZECZOWN=`la travesura|psota, figiel|od travieso „psotny”, łac. transversus „poprzeczny”
+el tropezón|potknięcie|od tropezar „potknąć się”
+el cabezota|uparciuch|od cabeza „głowa” + zgrubienie -ota
+el gemelo|bliźniak|łac. gemellus
+la mentirijilla|małe kłamstewko|od mentira „kłamstwo” + zdrobnienie
+el soplido|dmuchnięcie|od soplar „dmuchać”, łac. sufflare
+el monje|mnich|gr. monachós „samotny”, od mónos „jeden, sam”
+el pergamino|pergamin|od miasta Pergamon, gdzie go wyrabiano
+la hache|litera „h”|starofr. hache
+la efe|litera „f”|łac. ef
+la ene|litera „n”|łac. en
+la zeta|litera „z”|gr. dzeta
+el algodón|bawełna|ar. al-quṭn
+el millar|tysiąc sztuk|od mil „tysiąc”
+la cucharadita|łyżeczka (ilość)|od cucharada, cuchara „łyżka”
+el signo|znak|łac. signum
+el otorrinolaringólogo|laryngolog|gr. otós „ucha”, rhinós „nosa”, lárynx „krtań”
+el idioma|język (obcy)|gr. idíōma „cecha własna”; dlatego el, a nie la
+el estreno|pierwszy raz, premiera|łac. strena „podarek na dobrą wróżbę”
+el deseo|życzenie, pragnienie|łac. desidium „pragnienie”
+el subjuntivo|tryb łączący|łac. subiunctivus „podporządkowany”
+la excepción|wyjątek|łac. exceptio, od excipere „wyjąć”
+el plural|liczba mnoga|łac. pluralis, od plus „więcej”
+el diminutivo|zdrobnienie|łac. deminutivus, od deminuere „zmniejszać”
+el colorín|jaskrawy kolor; szczygieł|od color „barwa”
+el apetito|apetyt|łac. appetitus „pragnienie”
+la tripa|brzuch|pochodzenie niepewne
+el índice|spis treści; palec wskazujący|łac. index „ten, który wskazuje”
 el monedero|portmonetka, sakiewka na monety|od moneda
 el parque|park|franc. parc
 el océano|ocean|gr. Okeanos
@@ -2065,7 +2102,11 @@ la dorada|dorada (ryba)|od dorar „złocić”
 la hojarasca|suche, opadłe liście|od hoja „liść”
 `;
 /* czasowniki; czwarte pole: zmiana w rdzeniu (ie, ue, i), y – z „y” w środku, albo własne formy */
-export const CZASOWN=`arruinar|zrujnować|od ruina, łac. ruina „zawalenie się”
+export const CZASOWN=`obedecer|słuchać się, być posłusznym|łac. oboedire, od audire „słyszeć”
+estrenar|mieć albo robić coś pierwszy raz|od estreno, łac. strena „podarek na dobrą wróżbę”
+disfrutar|cieszyć się czymś|od fruto „owoc”: zbierać owoce
+roncar|chrapać|gr. rhónkos „chrapanie”
+arruinar|zrujnować|od ruina, łac. ruina „zawalenie się”
 enderezar|prostować|od derecho „prosty”, łac. directus
 desconfiar|nie ufać|des- „nie” + confiar „ufać”, łac. fidere
 constar|być pewnym, być zapisanym; que conste: niech będzie jasne|łac. constare „stać mocno”

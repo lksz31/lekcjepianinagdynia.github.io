@@ -30,8 +30,9 @@ const pamiec=new Map();
 export function rozpisz(e,dz){const w=e.w||ROZMOWY[e.n],n=min(e.ile||(e.mija||e.daleko?1:2),w.length),od=e.od??floor(dz/(e.n==='obiad'?1:2))+(e.n.length%2);let t=0;e.zd=[];
     for(let i=0;i<n;i++){const D=w[(od+i)%w.length],dod=(q,x={})=>{const s=q[1]?dlugosc(q[1]):0;e.zd.push({kto:q[0],es:q[1],pl:q[2],g:q[3],t,s,D,...x});t+=s+(q[4]??.55)};e.zd.push({t,s:0,D,pocz:1});t+=e.kr?.7:e.daleko?.1:3;D.l.forEach((q,j)=>dod(q,{j}));if(e.mija&&D.mija){e.mija.t=t;t+=2.4;D.mija.forEach((q,j)=>dod(q,{j:9+j,po:1}))}e.zd.push({t,s:0,D,kon:1});t+=e.kr?1.3:PRZERWA}
     e.dl=t;e.h1=e.h0+t/GODZ;return e}
-export function spotkania(dz){if(pamiec.has(dz))return pamiec.get(dz);const l=[],d3=dz%3,d2=dz%2,E=(n,h,m,o={})=>l.push({n,h0:h,m,kto:Object.keys(m),...o});
-  /* lekcje w parku mają własny scenariusz (escuela.js) */l.push(...clases(dz));
+/* lekcja może w trakcie dnia zmienić temat i godzinę (escuela.js), więc plan szkoły bierze się zawsze świeży, a reszta dnia zostaje ta sama */
+export function spotkania(dz){const c=clases(dz),p=pamiec.get(dz)||{b:reszta(dz)};if(!pamiec.has(dz)){if(pamiec.size>5)pamiec.clear();pamiec.set(dz,p)}if(p.c!==c){p.c=c;p.l=[...c,...p.b]}return p.l}
+function reszta(dz){const l=[],d3=dz%3,d2=dz%2,E=(n,h,m,o={})=>l.push({n,h0:h,m,kto:Object.keys(m),...o});
   /* rano: przy fontannie albo przy straganie */
   if(d3===1){const L=ZAJECIA.kram[0],p=przyMiejscu(L),k={x:-5.75,z:7.55};E('kram+maria',8.7,{kram:{...p,k:p.k,stoi:1},maria:{...k,k:kat(k,p)}})}else/* w dni nieparzyste Marina jest rano na morzu */if(!(d3&&d2))E(d3?'maria+mar':'maria+ines',d3?9.3:8.7,para({id:'maria',x:-.55,z:3.25},{id:d3?'mar':'ines',x:.80,z:3.40}));
   /* przed południem: pod piekarnią */
@@ -53,7 +54,7 @@ export function spotkania(dz){if(pamiec.has(dz))return pamiec.get(dz);const l=[]
   /* kolacja w domu młynarzy: każdy siedzi na swoim krześle, nikogo tam nie trzeba prowadzić */
   E('cena',20.80,Object.fromEntries(['nico','trini','benito','carmen'].map(i=>[i,{x:0,z:0,k:0,siad:1}])),{w:CENA,wDomu:1,ile:1});
   for(const e of l)if(!e.clase)rozpisz(e,dz);
-  if(pamiec.size>5)pamiec.clear();pamiec.set(dz,l);return l}
+  return l}
 const NOWE=['chocolate','jabon','hilo','canica'];
 const walec_=(a,b,h)=>new THREE.CylinderGeometry(a,b,h,12);
 export function stworzCharle(G){
@@ -167,5 +168,5 @@ export function stworzCharle(G){
     tyk(dt){zeg+=dt;if(window.BEZ_SPACERU||!npc.paco)return;const {h,dz}=S();for(const n in rzeczy)if(teraz()-(rzeczy[n].c||0)>.2)rzeczy[n].visible=false;nakrycia(dt);
       for(const e of lista()){if(h<e.h0-.2||h>e.h1+.1)continue;if(h<e.h1)bieg(e,dt);
         for(const id of e.kto){const m=e.m[id],q=npc[id];if(!m.siad||e.wDomu)continue;if(!usiadl.has(id)&&h<e.h1-.02&&!G.cel(id)&&!q.cel&&!q.siadQ&&!q.iz&&!q.tr&&!q.zaj&&obok_(q,m,.5)&&!corro.uczestnicy(id).length){usiadl.set(id,e);G.stop(q);q.dom={x:q.x,z:q.z,y:q.y,k:q.k};q.podl=W.grunt(m.siad.x,m.siad.z);q.siad=0;q.siadQ={x:m.siad.x,z:m.siad.z};q.cel={x:m.siad.x,z:m.siad.z,k:m.siad.k,y:q.podl+m.siad.s-.085*q.h}}}}
-      for(const [id,e] of usiadl){const q=npc[id];if((h>=e.h1&&!corro.uczestnicy(id).length||h<e.h0-.3||G.cel(id)||h>e.h1+.5)||!spotkania(dz).includes(e)){usiadl.delete(id);G.wstan(id)}}},
+      for(const [id,s] of usiadl){const q=npc[id];let e=s;if(e.clase&&!spotkania(dz).includes(e)){/* ta sama lekcja, tylko z nowym tematem: siedzi się dalej */const n=spotkania(dz).find(x=>x.clase&&x.b===e.b&&x.dz===e.dz);if(n)usiadl.set(id,e=n)}if((h>=e.h1&&!corro.uczestnicy(id).length||h<e.h0-.3||G.cel(id)||h>e.h1+.5)||!spotkania(dz).includes(e)){usiadl.delete(id);G.wstan(id)}}},
     stan:()=>({dz:S().dz,h:S().h,nak,l:lista().map(e=>({n:e.n,h0:+e.h0.toFixed(2),h1:+e.h1.toFixed(2),jest:e.kto.filter(i=>npc[i]&&jest(e,i)),...(stan[e.n+S().dz]||{}),z:linia(e).z?.es}))})}}

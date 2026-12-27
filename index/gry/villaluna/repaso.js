@@ -3,7 +3,7 @@
    nic nie widać na ekranie i nic się nie traci. P.rep[tytuł ćwiczenia] = {n: ile razy z rzędu się udało, od: od kiedy znowu wolno zapytać
    (godziny gry), ms: kiedy było to ostatnio naprawdę}. Pytania sąsiadów: repaso-dane.js; pytają przez preguntas.js. */
 import {REPASO} from './repaso-dane.js';
-import {ORDEN,cwicz} from './escuela-plan.js';
+import {ORDEN} from './escuela-temas.js';import {cwicz} from './escuela-plan.js';
 /* przerwa w dniach gry po n udanych powtórkach z rzędu; dzień gry trwa pół godziny, więc liczy się też prawdziwa doba */
 const PRZERWA=[1,1,3,7,16,30],DOBA=20*36e5,{min,max}=Math;
 export function stworzRepaso({P,S,zapisz}){

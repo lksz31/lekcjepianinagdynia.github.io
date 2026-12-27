@@ -367,7 +367,7 @@ export const SPADA=[[['trini','¡Se ha caído todo!','Wszystko spadło!','obie',
   [['nico','Ya no hay nada que mirar.','Nie ma już na co patrzeć.','dol',.3],['luis','Pues ahora se escucha.','To teraz się słucha.','tak',.3]]];
 /* gdy odpowiedź wyszła dopiero za wzorem, i gdy jeszcze nie wyszła */
 export const PO_WZORZE=[['Eso es.','Właśnie tak.'],['Ahora sí.','Teraz tak.'],['Así se dice.','Tak się mówi.']],INNYM_RAZEM=[['No pasa nada. Otro día sale.','Nic nie szkodzi. Innym razem wyjdzie.'],['Poco a poco. Ya saldrá.','Po trochu. W końcu wyjdzie.']];
-export const AHORA_TU=['Ahora tú.','Teraz ty.'],DE_OTRO_DIA=['Y una de otro día.','I jeszcze jedno, z innego dnia.'],TAMBIEN=['Eso también se dice. Ahora, con la palabra de hoy.','Tak też się mówi. A teraz z dzisiejszym słowem.'],ENTERA=['Bien. Ahora, la frase entera.','Dobrze. A teraz całym zdaniem.'];
+export const AHORA_TU=['Ahora tú.','Teraz ty.'],DE_OTRO_DIA=['Y una de otro día.','I jeszcze jedno, z innego dnia.'],TAMBIEN=['Eso también se dice. Ahora, con la palabra de hoy.','Tak też się mówi. A teraz z dzisiejszym słowem.'],ENTERA=['A ver, la frase entera.','A teraz całym zdaniem.'];
 /* do kogoś, kto stoi obok; do kogoś, kto pyta w czasie lekcji */
 export const SIENTATE=[['Siéntate con nosotros. Hay sillas libres.','Usiądź z nami. Są wolne krzesła.'],['Hay sitio a la sombra. ¿Te sientas?','Jest miejsce w cieniu. Siadasz?']];
 export const EN_CLASE={luis:['Estamos en clase. Siéntate, si quieres, y pregúntame.','Mamy lekcję. Usiądź, jeśli chcesz, i pytaj.'],nico:['Chis. Estamos en clase.','Cii. Mamy lekcję.'],trini:['Ahora no puedo. Estoy aprendiendo.','Teraz nie mogę. Uczę się.']};

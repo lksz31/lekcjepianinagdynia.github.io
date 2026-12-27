@@ -60,7 +60,7 @@ export function stworzPreguntas(G){
   /* ---------- odpowiedź ---------- */
   const rzecz=t=>G.Pytania().tematy(t).find(q=>q.r!=='n'&&/^(el|la|los|las) /.test(q.l)&&!KOLORY[bez(q.l.split(' ')[1])])?.l||null;
   /* pasuje na pewno: słowo, liczba, kolor, „tak” albo „nie”; bez tego dopiero cała rozmowa rozstrzyga, czy to odpowiedź */
-  function dopasuj(Q,t,luz){const g=goly(t),pyta=PYTA.test(g);/* „como sopa”, „que aproveche”, „cuando pueda” to w powtórkach odpowiedzi, a nie pytania */if(pyta&&!Q.rep||/[¿?]/.test(t)||GRZECZN.test(g))return null;const nw=NIEWIE.test(g);if(pyta)luz=false;if(PROSBA.test(g))luz=false;
+  function dopasuj(Q,t,luz){const g=goly(t),pyta=PYTA.test(g);/* „como sopa”, „que aproveche”, „cuando pueda” to w powtórkach odpowiedzi, a nie pytania */if(pyta&&!Q.rep||/[¿?]/.test(t)||GRZECZN.test(g))return null;const nw=NIEWIE.test(g);if(pyta&&!(Q.rep&&/^ (?:como|cuando|que) (?!se |te |es |esta|dices|dice )\w+/.test(g)))luz=false;if(PROSBA.test(g))luz=false;
     for(const [w,es,v,dar] of Q.r){let ok=0,f={};if(w instanceof RegExp)ok=w.test(g);else if(w==='si')ok=TAK.test(g)&&!NIE.test(g)&&!nw;else if(w==='no')ok=NIE.test(g)&&!nw;
       else if(w.startsWith('n:')){const n=liczba(t,!!Q.un),[a,b]=w.slice(2).split('-').map(Number);ok=n!==null&&n>=a&&n<=b;f={num:n!==null?slownie(n):''}}
       else if(w==='kolor'){const c=kolor(t);ok=!!c;f={c}}else if(w==='rzecz'){let n=nw?null:rzecz(t);if(n&&OSOBY.test(bez(n)))n=Q.bliscy?n.replace(/^(el|la) /,'tu ').replace(/^(los|las) /,'tus '):null;ok=!!n;f={n}}
