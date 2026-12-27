@@ -17,8 +17,8 @@ export const KTO={
  duende:{p:[9.4,14.9,19.0],zaj:['¡Aquí no hay nadie!','Tu nikogo nie ma!'],kol:['¡Toc, toc, toc!','Puk, puk, puk!']},
  benito:{p:[7.3,12.4,18.6],zaj:['¡Hay gente!','Zajęte!'],kol:['¡Venga, que el viento no espera!','No dalej, wiatr nie czeka!']},
  carmen:{p:[8.4,16.2,18.9],zaj:['¡Ni aquí me dejáis tranquila!','Nawet tutaj nie dacie mi spokoju!'],kol:['¿Quién está dentro? ¿Nico?','Kto jest w środku? Nico?']},
- nico:{p:[8.0,12.9,17.6],zaj:['¡Estoy yo!','Ja tu jestem!'],kol:['¡Date prisa, por favor!','Pospiesz się, proszę!']},
- trini:{p:[8.15,13.0,17.8],zaj:['¡Estamos Pepa y yo!','Jesteśmy tu z Pepą!'],kol:['¡Tengo pis!','Siku mi się chce!']},
+ nico:{p:[8.0,13.4,17.6],zaj:['¡Estoy yo!','Ja tu jestem!'],kol:['¡Date prisa, por favor!','Pospiesz się, proszę!']},
+ trini:{p:[8.15,13.5,17.8],zaj:['¡Estamos Pepa y yo!','Jesteśmy tu z Pepą!'],kol:['¡Tengo pis!','Siku mi się chce!']},
  mar:{p:[8.6,12.2,16.7],zaj:['Ocupado. Ya acabo.','Zajęte. Już kończę.'],kol:['Espero. El mar también espera.','Czekam. Morze też czeka.']}};
 const OKNO=1.6,MYCIE=.20,W_SRODKU=9;
 const los=(...a)=>{let h=2166136261;for(const c of a.join('|'))h=Math.imul(h^c.charCodeAt(0),16777619);h^=h>>>15;h=Math.imul(h,2246822519);return((h^h>>>13)>>>0)/4294967296};
