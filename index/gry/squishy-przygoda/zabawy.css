@@ -181,4 +181,3 @@ canvas.zb-rope{position:absolute;pointer-events:none;}
 @keyframes finTokGone{40%{transform:scale(1.12);opacity:1}100%{transform:scale(.3) translateY(-14px);opacity:0}}
 .fin-strip .pic.got img{filter:drop-shadow(0 0 7px #22c55e) drop-shadow(0 0 3px #22c55e);}
 .fin-strip .pic.got .nl{box-shadow:0 0 0 3px #22c55e;}
-.fin-strip .syl{display:none;}
