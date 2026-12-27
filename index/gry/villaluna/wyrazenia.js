@@ -181,6 +181,12 @@ buen camino|dobrej drogi||buen=dobra, camino=droga
 Santa Rita, Rita|co dane, to dane (dalej: «lo que se da no se quita»)|santa rita rita|santa=święta
 de repente|nagle||repente=nagłość
 de pronto|nagle||de=z, pronto=szybko
+llevar la contraria|sprzeciwiać się, robić na przekór|me/te/le/nos/os/les llevar la contraria|llevar=nosić, contraria=przeciwna
+darse la vuelta|odwrócić się|me/te/se/nos/os/se dar la vuelta|darse=dać sobie, vuelta=obrót
+por algo será|widocznie jest jakiś powód||por=przez, algo=coś, será=będzie
+será por algo|widocznie jest jakiś powód||será=będzie, por=przez, algo=coś
+estar de espaldas|stać tyłem|estar de espaldas|estar=być, espaldas=plecy
+de espaldas|tyłem||de=z, espaldas=plecy
 de vez en cuando|od czasu do czasu
 de nuevo|znowu||de=od, nuevo=nowy
 de verdad|naprawdę

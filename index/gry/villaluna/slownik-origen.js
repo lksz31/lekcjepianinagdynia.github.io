@@ -280,7 +280,8 @@ este|wschód (kierunek)|staroang. east przez francuski
 oeste|zachód (kierunek)|ang. west
 `;
 /* przymiotniki i zaimki: końcówki -o, -a, -os, -as albo -e, -es */
-export const PRZYM=`informado|poinformowany|od informar, z łac. informare „nadawać kształt, uczyć”
+export const PRZYM=`contrario|przeciwny|łac. contrarius, od contra „przeciw”
+informado|poinformowany|od informar, z łac. informare „nadawać kształt, uczyć”
 intacto|nietknięty, nienaruszony|łac. in- „nie” + tactus „dotknięty”
 pegajoso|klejący, lepki|od pegar „kleić”, z łac. picare „smołować” (pix „smoła”)
 mágico|magiczny|łac. magicus, z greki; la palabra mágica to „proszę”
@@ -557,7 +558,9 @@ gratis|za darmo|łac. gratis
 temporal|chwilowy|łac. temporalis
 `;
 /* rzeczowniki z rodzajnikiem */
-export const RZECZOWN=`el crucigrama|krzyżówka|łac. crux „krzyż” + gr. grámma „litera”
+export const RZECZOWN=`la palmera|palma (drzewo)|od palma, łac. palma „dłoń”: liście rozchodzą się jak palce
+el través|skos, ukos (w „a través de”: przez)|łac. transversus „poprzeczny”
+el crucigrama|krzyżówka|łac. crux „krzyż” + gr. grámma „litera”
 el título|tytuł|łac. titulus „napis, tabliczka”
 la medalla|medal|z włoskiego medaglia, a to z łac. metallum „metal”
 la arruga|zagniecenie, zmarszczka|od arrugar, z łac. rugare „marszczyć”
@@ -2138,7 +2141,9 @@ la dorada|dorada (ryba)|od dorar „złocić”
 la hojarasca|suche, opadłe liście|od hoja „liść”
 `;
 /* czasowniki; czwarte pole: zmiana w rdzeniu (ie, ue, i), y – z „y” w środku, albo własne formy */
-export const CZASOWN=`recortar|wycinać (nożyczkami)|re- + cortar „ciąć”
+export const CZASOWN=`alumbrar|oświetlać, przyświecać|łac. illuminare „oświetlać”, od lumen „światło”; dawniej alumnar
+tranquilizar|uspokajać|tranquilo + -izar
+recortar|wycinać (nożyczkami)|re- + cortar „ciąć”
 resbalar|ślizgać się, poślizgnąć się|niepewne; dawniej resbarar
 apartar|odsuwać|od parte „część, strona”: odłożyć na bok
 obedecer|słuchać się, być posłusznym|łac. oboedire, od audire „słyszeć”
