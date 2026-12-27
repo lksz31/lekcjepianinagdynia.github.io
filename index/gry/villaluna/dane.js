@@ -77,7 +77,8 @@ export const OBIAD={
  razem:[['¡Por fin estáis aquí! Sentaos, la comida está lista.','Nareszcie jesteście! Siadajcie, obiad gotowy.'],['Soy la tía Rosa. Una tía muy lejana, sí, pero tía. ¿Y quién viene contigo?','Jestem ciocia Rosa. Bardzo daleka, ale ciocia. A kto przyjechał z Tobą?']],
  solo:[['¡Por fin estás aquí! La comida está lista.','Nareszcie jesteś! Obiad gotowy.'],['Soy la tía Rosa. Una tía muy lejana, sí, pero tía.','Jestem ciocia Rosa. Bardzo daleka, ale ciocia.']],
  talerz:['Siempre pongo un plato de más. No sé por qué.','Zawsze stawiam o jeden talerz za dużo. Nie wiem dlaczego.'],
- odp:[[['¡Qué hambre! Gracias, tía.','Umieram z głodu! Dziękuję, ciociu.'],1],[['¿Para quién es el plato de más?','Dla kogo jest ten dodatkowy talerz?'],2],[['El tenedor vive en Portugal.','Widelec mieszka w Portugalii.'],0]],
+ odp:[[['¡Qué hambre! Gracias, tía.','Umieram z głodu! Dziękuję, ciociu.'],1,{sn:'tak'}],[['No, gracias, tía.','Nie, dziękuję, ciociu.'],3,{sn:'nie',cicha:1}],[['¿Para quién es el plato de más?','Dla kogo jest ten dodatkowy talerz?'],2],[['El tenedor vive en Portugal.','Widelec mieszka w Portugalii.'],0]],
+ poco:['Pues un poquito, solo para probar. La sopa se pone triste si nadie la mira.','No to odrobinę, tylko na spróbowanie. Zupie robi się smutno, gdy nikt na nią nie patrzy.'],
  nie:['Ay, el viaje ha sido largo, ¿verdad?','Oj, długa była podróż, prawda?'],
  plato:['Para nadie. Las manos lo ponen solas. Come, come.','Dla nikogo. Ręce same go stawiają. Jedz, jedz.'],
  /* pokazać, nie opowiadać: imię pisane ręką Rosy spływa, imię pisane przez osobę grającą zostaje */
