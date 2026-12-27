@@ -54,4 +54,4 @@ export function promien(p,x,z,a,y){const u=sin(a),v=cos(a);let d=.3,b=.12;while(
 /* czy między okiem k a punktem p (na mapie) jest skała: dotyczy tylko niższych poziomów; null – nie dotyczy */
 export function zaSkala(k,p){const a=k.y<-9,b=p.y<-9;if(!a&&!b)return null;const L=hypot(p.x-k.x,p.y-k.y,p.z-k.z),n=min(24,Math.ceil(L/.4));for(let i=1;i<n;i++){const t=i/n;if((1-t)*L<.7)break;const y=k.y+(p.y-k.y)*t;if(y>SALA-.2){if(hypot(k.x+(p.x-k.x)*t-DX-SIMA[0].x,k.z+(p.z-k.z)*t-DZ-SIMA[0].z)>6)return true;continue}if(skala(k.x+(p.x-k.x)*t-DX,y,k.z+(p.z-k.z)*t-DZ)>.12)return true}return false}
 /* bryły, które da się wydobyć: [rodzaj, x, z, kąt, pod którym siedzi w ścianie]; miejsce liczy pozo.js */
-export const BRYLY=[['alabastro',71.2,69.3,1.50],['mena',71.2,69.3,-2.62],['marmol',71.2,69.3,.02],['geoda',65.5,75.3,-2.44],['mena',76.3,65.5,-2.62],['alabastro',65.5,75.3,.87]];
+export const BRYLY=[['alabastro',71.2,69.3,1.50],['mena',76.3,65.5,-2.62],['marmol',71.2,69.3,.02],['geoda',65.5,75.3,-2.44]];
