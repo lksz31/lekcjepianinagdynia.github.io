@@ -129,13 +129,22 @@ const TERU={value:null},stanKr={kr:null};
 /* ---------- materiały ---------- */
 const wstrzyk=(m,f)=>{m.onBeforeCompile=f;m.customProgramCacheKey=()=>f.toString();return m};
 const SWIAT_V='#include <common>\nvarying vec3 vSw;',PO_V='#include <project_vertex>\n vec4 sw0=vec4(transformed,1.);\n#ifdef USE_INSTANCING\n sw0=instanceMatrix*sw0;\n#endif\n vSw=(modelMatrix*sw0).xyz;';
+/* mokra ziemia po deszczu: uMo ile zmokła, uKa ile jest kałuż, uPd czy teraz pada (kręgi); prowadzi je lluvia-obraz.js (tam te same kałuże dla dźwięku i bryzgów) */
+const MOKRO={uMo:{value:0},uKa:{value:0},uPd:{value:0}};
+const KOD_MOKRE=`uniform float uMo,uKa,uPd,uCk;float hK_(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}float nK_(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hK_(i),hK_(i+vec2(1.,0.)),f.x),mix(hK_(i+vec2(0.,1.)),hK_(i+1.),f.x),f.y);}
+float kaluza(vec2 p){return smoothstep(0.,.05,nK_(p*.36)*.52+nK_(p*.97+7.)*.33+nK_(p*2.6+3.)*.15-mix(.88,.645,uKa));}
+vec2 kregi(vec2 p){vec2 f=vec2(0.);for(int i=0;i<2;i++){float C=i==0?.40:.26;vec2 g=floor(p/C);float s=hK_(g+float(i)*17.),t=uCk*(1.1+s)+s*9.,k=floor(t),u=t-k;vec2 o=(g+.5+(vec2(hK_(g+k),hK_(g+k+9.))-.5)*.4)*C-p;float r=length(o),w=u*C*.46;f+=o/(r+1e-4)*sin((r-w)*95.)*exp(-pow((r-w)*36.,2.))*(1.-u);}return f*uPd;}
+`,mokre=s=>{Object.assign(s.uniforms,MOKRO,{uCk:czas})},
+ MOKRA_SZORSTKOSC='#include <roughnessmap_fragment>\nif(uMo>.004)roughnessFactor=mix(mix(roughnessFactor,max(.36,roughnessFactor*.62),uMo),.045,ka_);',
+ MOKRE_ODBICIE='#include <lights_fragment_maps>\n#if defined(RE_IndirectSpecular)\nradiance*=mix(1.,.55,ka_);\n#endif',
+ MOKRA_NORMALNA='if(ka_>.01){float bl_=smoothstep(17.,9.,length(vViewPosition));vec2 kr_=uPd>.01&&bl_>0.?kregi(vSw.xz)*bl_:vec2(0.);normal=normalize(mix(normal,normalize((viewMatrix*vec4(kr_.x*.55,1.,kr_.y*.55,0.)).xyz),ka_));}';
 const mat={};
 function materialy(){
   const std=(t,o={})=>new THREE.MeshStandardMaterial({...te[t],vertexColors:true,...o});
   // tynk: zacieki pod dachem, ciemniej przy ziemi; to zastępuje cień zetknięcia
   mat.tynk=wstrzyk(std('tynk',{normalScale:new THREE.Vector2(.75,.75)}),s=>{s.vertexShader=s.vertexShader.replace('#include <common>',SWIAT_V).replace('#include <project_vertex>',PO_V);
     s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vSw;').replace('#include <color_fragment>','#include <color_fragment>\n float dol=smoothstep(0.,1.1,vSw.y);vec4 pl=texture2D(map,vSw.xz*.031+vSw.y*vec2(.013,.021));diffuseColor.rgb*=mix(vec3(.60,.56,.50),vec3(1.),dol)*mix(.86,1.,smoothstep(.84,.95,pl.r));')});
-  mat.mur=std('mur');mat.drewno=std('drewno');mat.kora=std('kora');mat.bruk=std('bruk',{normalScale:new THREE.Vector2(1.25,1.25)});
+  mat.mur=std('mur');mat.drewno=std('drewno');mat.kora=std('kora');mat.bruk=wstrzyk(std('bruk',{normalScale:new THREE.Vector2(1.25,1.25)}),s=>{mokre(s);s.vertexShader=s.vertexShader.replace('#include <common>',SWIAT_V).replace('#include <project_vertex>',PO_V);s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vSw;'+KOD_MOKRE).replace('#include <color_fragment>','#include <color_fragment>\nfloat ka_=0.;if(uMo>.004){if(uKa>.01)ka_=kaluza(vSw.xz);diffuseColor.rgb*=mix(1.,.62,uMo);diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*.45,ka_);}').replace('#include <roughnessmap_fragment>',MOKRA_SZORSTKOSC).replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n'+MOKRA_NORMALNA).replace('#include <lights_fragment_maps>',MOKRE_ODBICIE)});
   mat.gladki=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.72,normalMap:te.tynk.normalMap,normalScale:new THREE.Vector2(.3,.3)});mat.zelazo=new THREE.MeshStandardMaterial({color:0x24262a,roughness:.5,metalness:.75});
   mat.szyba=new THREE.MeshStandardMaterial({color:0x10161c,roughness:.06,metalness:.2,envMapIntensity:1.5,emissive:0xffa648,emissiveIntensity:0});
   mat.lampa=zar({THREE,wstrzyk},new THREE.MeshStandardMaterial({color:0xfff1d0,roughness:.4,emissive:0xffb45c,emissiveIntensity:0}));materialyFarol({THREE,mat,wstrzyk});/* lampa w jaskini pali się cały czas */mat.lampaC=mat.lampa.clone();mat.lampaC.emissiveIntensity=4.2;
@@ -144,8 +153,8 @@ function materialy(){
   mat.dach=new THREE.MeshStandardMaterial({...te.dach,side:THREE.DoubleSide});
   // rozkopana ziemia (barwa z wierzchołków, faktura drobna) i woda stojąca w kałuży
   mat.gleba=wstrzyk(new THREE.MeshStandardMaterial({normalMap:te.ziemia.normalMap,normalScale:new THREE.Vector2(.5,.5),roughness:1,vertexColors:true}),s=>{s.fragmentShader=s.fragmentShader.replace('#include <roughnessmap_fragment>','float roughnessFactor=mix(.58,.96,smoothstep(.045,.17,dot(diffuseColor.rgb,vec3(.333))));')});mat.kaluza=new THREE.MeshStandardMaterial({color:0x3a2f24,roughness:.05,metalness:.05,envMapIntensity:1.35,transparent:true,opacity:.80,vertexColors:true});
-  mat.teren=wstrzyk(new THREE.MeshStandardMaterial({...te.ziemia,vertexColors:true,normalScale:new THREE.Vector2(.9,.9)}),s=>{s.uniforms.uRo=ROSA.uRo;s.uniforms.uSl_=ROSA.uSl_;s.vertexShader=s.vertexShader.replace('#include <common>',SWIAT_V+'varying vec3 vNs;').replace('#include <project_vertex>',PO_V+'\nvNs=normal;');
-    s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vSw,vNs;uniform float uRo;uniform sampler2D uSl_;').replace('#include <map_fragment>',`vec4 z1=texture2D(map,vMapUv),z2=texture2D(map,vMapUv*.137+.3);vec3 zi=mix(z1.rgb,z2.rgb,.45)*1.25;
+  mat.teren=wstrzyk(new THREE.MeshStandardMaterial({...te.ziemia,vertexColors:true,normalScale:new THREE.Vector2(.9,.9)}),s=>{mokre(s);s.uniforms.uRo=ROSA.uRo;s.uniforms.uSl_=ROSA.uSl_;s.vertexShader=s.vertexShader.replace('#include <common>',SWIAT_V+'varying vec3 vNs;').replace('#include <project_vertex>',PO_V+'\nvNs=normal;');
+    s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vSw,vNs;uniform float uRo;uniform sampler2D uSl_;'+KOD_MOKRE).replace('#include <map_fragment>',`vec4 z1=texture2D(map,vMapUv),z2=texture2D(map,vMapUv*.137+.3);vec3 zi=mix(z1.rgb,z2.rgb,.45)*1.25;
       // strome miejsca to wapień: jasna, kremowoszara skała w grubych ławicach, z pionowymi żłobkami i zaciekami po wodzie, rdzawymi plamami i mchem na półkach
       // przy leju skała wychodzi też na płaskim: jasny kolor wierzchołków zaznacza żebra
       vec3 an=abs(normalize(vNs));float bz=smoothstep(-.12,.12,an.x-an.z),n1=0.,ly=0.,ma=0.,zl=0.,zm=0.,st=max(smoothstep(.80,.62,an.y),smoothstep(.60,.42,abs(normalize(cross(dFdx(vSw),dFdy(vSw))).y))*step(vSw.y,-.5)),wa=smoothstep(82.5,77.,vSw.x)*smoothstep(40.,48.,vSw.x)*smoothstep(86.,78.,vSw.z)*smoothstep(42.,47.,vSw.z);st=mix(st,max(smoothstep(.86,.72,an.y),smoothstep(.90,.97,vColor.b)*.92),wa);
@@ -161,9 +170,11 @@ function materialy(){
       // kolor ziemi z wierzchołków (piasek, trawa) nie barwi ścian
       ro/=mix(vec3(1.),clamp(vColor.rgb,vec3(.35),vec3(2.)),.80*(1.-wa));}
       diffuseColor.rgb*=mix(zi,ro,st);`).replace('#include <color_fragment>',`#include <color_fragment>
-      if(uRo>.01){/* łąka w rosie jest srebrna, a tam, gdzie ktoś przeszedł, znowu zielona */float zie=smoothstep(.0,.05,diffuseColor.g-max(diffuseColor.r*.92,diffuseColor.b))*smoothstep(.80,.92,an.y),dal=length(vSw-cameraPosition),sl_=texture2D(uSl_,vSw.xz/64.).r*smoothstep(31.,24.,dal);diffuseColor.rgb=mix(diffuseColor.rgb,mix(diffuseColor.rgb*.7,vec3(.50,.60,.57),.72),uRo*zie*(1.-sl_)*(.34+.22*smoothstep(4.,40.,dal)));}`).replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
+      if(uRo>.01){/* łąka w rosie jest srebrna, a tam, gdzie ktoś przeszedł, znowu zielona */float zie=smoothstep(.0,.05,diffuseColor.g-max(diffuseColor.r*.92,diffuseColor.b))*smoothstep(.80,.92,an.y),dal=length(vSw-cameraPosition),sl_=texture2D(uSl_,vSw.xz/64.).r*smoothstep(31.,24.,dal);diffuseColor.rgb=mix(diffuseColor.rgb,mix(diffuseColor.rgb*.7,vec3(.50,.60,.57),.72),uRo*zie*(1.-sl_)*(.34+.22*smoothstep(4.,40.,dal)));}
+      float ka_=0.;if(uMo>.004){/* mokra ziemia ciemnieje, trawa mniej; kałuże stoją na płaskim, prawie nigdy w trawie */float zm_=smoothstep(.0,.05,diffuseColor.g-max(diffuseColor.r*.92,diffuseColor.b));if(uKa>.01&&an.y>.97&&vSw.y>-25.6)ka_=kaluza(vSw.xz)*smoothstep(.972,.992,an.y)*(1.-zm_*.94)*(1.-st);diffuseColor.rgb*=mix(1.,mix(.60,.82,zm_),uMo);diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*.42,ka_);}`).replace('#include <roughnessmap_fragment>',MOKRA_SZORSTKOSC).replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
       // żłobki i ławice łapią światło: normalna odchyla się w bok przy żłobkach, a w górę i w dół na brzuchach ławic
-      if(st>.02){vec3 gr=normalize((viewMatrix*vec4(0.,1.,0.,0.)).xyz),bo=normalize(cross(gr,normal)+vec3(1e-4));float od=smoothstep(190.,25.,length(vViewPosition));normal=normalize(normal+st*(gr*(-cos(ly)*.34*ma-cos(ly*2.3+n1*1.6+2.)*.14*(1.-ma))+bo*sign(dot(bo,(viewMatrix*vec4(mix(vec3(1.,0.,-.35),vec3(-.35,0.,1.),bz),0.)).xyz))*clamp((zl-zm)*2.6,-.7,.7)*od));}`)});
+      if(st>.02){vec3 gr=normalize((viewMatrix*vec4(0.,1.,0.,0.)).xyz),bo=normalize(cross(gr,normal)+vec3(1e-4));float od=smoothstep(190.,25.,length(vViewPosition));normal=normalize(normal+st*(gr*(-cos(ly)*.34*ma-cos(ly*2.3+n1*1.6+2.)*.14*(1.-ma))+bo*sign(dot(bo,(viewMatrix*vec4(mix(vec3(1.,0.,-.35),vec3(-.35,0.,1.),bz),0.)).xyz))*clamp((zl-zm)*2.6,-.7,.7)*od));}
+      ${MOKRA_NORMALNA}`).replace('#include <lights_fragment_maps>',MOKRE_ODBICIE)});
   // morze i fontanna: fale z dwóch warstw, połysk słońca, jaśniejsza woda przy brzegu
   /* pod ziemią woda nie odbija nieba: w jaskini gaśnie */
   const CIEN='float cJ=smoothstep(65.,68.5,vSw.x)*smoothstep(82.,78.5,vSw.x)*smoothstep(-2.,-4.5,vSw.y)*smoothstep(54.,56.,vSw.z)*smoothstep(96.,93.,vSw.z);outgoingLight*=mix(1.,.34,cJ);\n#include <opaque_fragment>';
@@ -404,14 +415,16 @@ function krople(){ // woda z fontanny: tory liczone w shaderze
 }
 
 /* ---------- niebo i pory dnia ---------- */
-const nieboU={uSl:slonceU,uC:czas,uZen:{value:new THREE.Color()},uHor:{value:new THREE.Color()},uBl:{value:new THREE.Color()},uCh:{value:new THREE.Color()},uNoc:{value:0},uTar:{value:1}};
-const niebo=new THREE.Mesh(new THREE.SphereGeometry(4500,32,24),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,uniforms:nieboU,vertexShader:'varying vec3 vD;void main(){vD=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`varying vec3 vD;uniform vec3 uSl,uZen,uHor,uBl,uCh;uniform float uC,uNoc,uTar;
+const nieboU={uSl:slonceU,uC:czas,uZen:{value:new THREE.Color()},uHor:{value:new THREE.Color()},uBl:{value:new THREE.Color()},uCh:{value:new THREE.Color()},uNoc:{value:0},uTar:{value:1},uCm:{value:0}/* zachmurzenie: −.3 czysto, 1 całe niebo */,uTc:{value:0}/* tęcza */};
+const niebo=new THREE.Mesh(new THREE.SphereGeometry(4500,32,24),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,uniforms:nieboU,vertexShader:'varying vec3 vD;void main(){vD=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`varying vec3 vD;uniform vec3 uSl,uZen,uHor,uBl,uCh;uniform float uC,uNoc,uTar,uCm,uTc;
   float h(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
   float fb(vec2 p){float s=0.,a=.5;for(int i=0;i<6;i++){s+=a*n(p);p=mat2(1.6,1.2,-1.2,1.6)*p+3.1;a*=.5;}return s;}
   void main(){vec3 d=normalize(vD);float y=max(d.y,0.),mu=max(dot(d,uSl),0.);vec3 c=mix(uZen,uHor,pow(1.-y,4.2));c+=uBl*(pow(mu,5.)*.22*pow(1.-y,2.)+pow(mu,48.)*.45);
-    vec2 p=d.xz/(d.y+.16)*.95+uC*.0025;float a=fb(p*1.15),b=smoothstep(.47,.80,a+.13*fb(p*4.)),cie=smoothstep(.0,.35,fb((p+uSl.xz*.13)*1.15)-.42);float bz=smoothstep(.015,.20,d.y);
-    c=mix(c,mix(uCh,uHor*.62+uZen*.25,cie*.75)+uBl*pow(mu,7.)*.55*(1.-cie*.6),b*bz*.86);
-    c+=uTar*uBl*(smoothstep(.99955,.9998,mu)*mix(26.,3.,uNoc))*(1.-b*bz*.8);if(d.y<0.)c=mix(c,uHor*.55,smoothstep(0.,-.12,d.y));gl_FragColor=vec4(c,0.);}`}));niebo.frustumCulled=false;niebo.renderOrder=90;/* na końcu: liczy się tylko tam, gdzie je widać */
+    vec2 p=d.xz/(d.y+.16)*.95+uC*.0025;float a=fb(p*1.15),cm=max(uCm,0.),b=smoothstep(.47-.44*uCm,.80-.36*uCm,a+.13*fb(p*4.)),cie=smoothstep(.0,.35,fb((p+uSl.xz*.13)*1.15)-.42);float bz=smoothstep(.015,.20,d.y);vec3 ck=mix(uCh,uHor*.62+uZen*.25,cie*.75);
+    /* pod całym zachmurzeniem chmury różnią się już tylko jasnością: ciężkie brzuchy i jaśniejsze przerwy */if(cm>.01)ck=mix(ck,uCh*mix(1.75,.62,smoothstep(.30,.66,fb(p*.62+11.)+.22*(fb(p*2.6+4.)-.5))),cm*cm);
+    c=mix(c,ck+uBl*pow(mu,7.)*.55*(1.-cie*.6),b*mix(bz,smoothstep(-.02,.16,d.y),cm)*mix(.86,.98,cm));
+    /* tęcza: naprzeciw słońca, zawsze 42 stopnie od punktu, w którym jest nasz cień; druga, blada i odwrócona, na 51 */if(uTc>.01&&d.y>-.02){float ka=degrees(acos(clamp(dot(d,-uSl),-1.,1.)));for(int i=0;i<2;i++){float t=i==0?(ka-39.4)/4.6:(55.6-ka)/5.6;if(t>-.2&&t<1.2){vec3 k=clamp(1.5-abs(vec3(t)*4.-vec3(3.5,2.1,.7)),0.,1.);k+=vec3(.35,0.,.30)*smoothstep(.22,-.05,t);c+=k*(uHor*.55+.10)*uTc*smoothstep(-.2,.12,t)*smoothstep(1.2,.88,t)*(i==0?.62:.15*smoothstep(.56,.46,uSl.y))*smoothstep(-.02,.06,d.y);}}if(ka<40.2)c*=1.+.07*uTc;}
+    c+=uTar*uBl*(smoothstep(.99955,.9998,mu)*mix(26.,3.,uNoc))*(1.-b*bz*.8)*(1.-smoothstep(.35,.8,cm));if(d.y<0.)c=mix(c,uHor*.55,smoothstep(0.,-.12,d.y));gl_FragColor=vec4(c,0.);}`}));niebo.frustumCulled=false;niebo.renderOrder=90;/* na końcu: liczy się tylko tam, gdzie je widać */
 const kS=(a,b,c)=>new THREE.Color(a,b,c);
 const PORY={
   dzien:{el:50,az:-140,sl:kS(1,.95,.86),mo:4.0,zen:kS(.10,.27,.66),hor:kS(.58,.74,.92),bl:kS(1,.93,.8),ch:kS(1.15,1.15,1.15),mg:.00028,eks:.80,noc:0,env:.85,poz:0,ray:.12},
@@ -422,11 +435,11 @@ const pmrem=new THREE.PMREMGenerator(rend),scNieba=new THREE.Scene();let env=nul
 const swiatlaL=[];
 /* słońce wschodzi nad lądem i zachodzi za morzem, księżyc idzie tą samą drogą nocą; światło i cienie zawsze idą od tego, co widać na niebie.
    slo, ksi – prawdziwe kierunki; wid: x słońce, y księżyc (ile go widać), z faza księżyca */
-const ciala={slo:{value:V(0,1,0)},ksi:{value:V(0,-1,0)},wid:{value:V(1,0,.4)},przy:1};
+const ciala={slo:{value:V(0,1,0)},ksi:{value:V(0,-1,0)},wid:{value:V(1,0,.4)},przy:1,chm:0};
 const kieruj=(v,el,az)=>v.set(Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el));
 function niebiosa(h,dz=1){
   const S=Math.PI/180,u=(h-6.4)/14.2,sEl=(u>0&&u<1?56*Math.sin(u*Math.PI):-70*Math.sin(((u<0?u+24/14.2:u)-1)/(24/14.2-1)*Math.PI))*S,sAz=(-22-158*u)*S,k=h<13?h+24:h,q=(k-19.6)/12.2,mEl=(q>0&&q<1?44*Math.sin(q*Math.PI):-30)*S,mAz=(-48-150*q)*S;
-  kieruj(ciala.slo.value,sEl,sAz);kieruj(ciala.ksi.value,mEl,mAz);const dz0=h>5.95&&h<20.75;ciala.wid.value.set(gl(-3*S,1*S,sEl),gl(20.0,21,k)*gl(31.2,30,k),.14+.72*((dz*.125+.92)%1));
+  kieruj(ciala.slo.value,sEl,sAz);kieruj(ciala.ksi.value,mEl,mAz);const dz0=h>5.95&&h<20.75;const od_=1-gl(.25,.75,ciala.chm);/* za chmurami nie widać tarcz */ciala.wid.value.set(gl(-3*S,1*S,sEl)*od_,gl(20.0,21,k)*gl(31.2,30,k)*od_,.14+.72*((dz*.125+.92)%1));
   // zmiana warty o świcie i o zmierzchu: przez chwilę świeci tylko niebo
   ciala.przy=Math.min(1,Math.abs(h-20.75)/.42,Math.abs(h-5.95)/.42);dz0?kieruj(slonceU.value,Math.max(sEl,12*S),sAz):kieruj(slonceU.value,Math.max(mEl,16*S),mAz)}
 function ustawPore(p){
@@ -451,4 +464,4 @@ const koniec=new ShaderPass({uniforms:{tDiffuse:{value:null},uSl:{value:new THRE
 
 
 export const dachowka=(m,j,z)=>dachowki.push([m,j,z]);/* pojedyncza dachówka, np. na ruinach */
-export {ROSA,ROSA_M,TERU,THREE,$,V,dotyk,spokojnie,rng,R,kl,gl,mix,plotno,rend,scena,kam,czas,slonceU,slonceK,wiatrU,srodekU,siec,szum,fbm,TK,te,MORZE,SW,NX,NZ,GS,GSY,gX,gZ,KRAWEDZ,srodekKan,srodekRzeki,lacha,skarpa,RZEKA,wPoprzek,MOST,PLASKIE,ZEJSCIE,DROGI,odLinii,odDrogi,dnoKan,lustroRzeki,H,trawaTu,WYDEPTANE,WYCIETE,OKIENNICE,PLAC,wstrzyk,mat,materialy,uklad,CZE,cele,przeszkody,macierz,tu,w,daj,zlej,grupa,klocek,decha,toczony,walec,luk,slowo,przeszkoda,pek,korona,zlejLiscie,pien,drzewoP,oliwka,cyprys,donica,okno,latarnia,glowica,kinkiet,naftowa,lampaNr,FAR,PAL,lampy,polac,dom,cienPod,dzwonnica,domy,plac,trawa,dachy,cienie,krople,nieboU,niebo,PORY,slonce,sm,swiatlaL,ciala,niebiosa,ustawPore,otoczenie,mieszaj,koniec,stanKr};
+export {MOKRO,ROSA,ROSA_M,TERU,THREE,$,V,dotyk,spokojnie,rng,R,kl,gl,mix,plotno,rend,scena,kam,czas,slonceU,slonceK,wiatrU,srodekU,siec,szum,fbm,TK,te,MORZE,SW,NX,NZ,GS,GSY,gX,gZ,KRAWEDZ,srodekKan,srodekRzeki,lacha,skarpa,RZEKA,wPoprzek,MOST,PLASKIE,ZEJSCIE,DROGI,odLinii,odDrogi,dnoKan,lustroRzeki,H,trawaTu,WYDEPTANE,WYCIETE,OKIENNICE,PLAC,wstrzyk,mat,materialy,uklad,CZE,cele,przeszkody,macierz,tu,w,daj,zlej,grupa,klocek,decha,toczony,walec,luk,slowo,przeszkoda,pek,korona,zlejLiscie,pien,drzewoP,oliwka,cyprys,donica,okno,latarnia,glowica,kinkiet,naftowa,lampaNr,FAR,PAL,lampy,polac,dom,cienPod,dzwonnica,domy,plac,trawa,dachy,cienie,krople,nieboU,niebo,PORY,slonce,sm,swiatlaL,ciala,niebiosa,ustawPore,otoczenie,mieszaj,koniec,stanKr};

@@ -3,7 +3,7 @@
    czekają gotowe; w telefonie w mniejszej rozdzielczości, żeby nie zajmowały pamięci. */
 import {SPIS,PETLE,ZNAK} from './nagrania-spis.js';
 const {random:R,min,max,abs}=Math,SR=typeof matchMedia==='function'&&matchMedia('(pointer:coarse)').matches?22050:32000;
-const B={wies:null,petle:null},od={wies:0,petle:0},idzie={};
+const B={wies:null,petle:null,lluvia:null},od={wies:0,petle:0,lluvia:0},idzie={};
 const zywy=()=>{const c=window.Glosnia?.ctx?.();return c&&(c.state==='running'||c.startRendering)?c:null};
 const dekoduj=a=>new Promise((t,n)=>{const O=window.OfflineAudioContext||window.webkitOfflineAudioContext;let c;try{c=new O(1,1,SR)}catch{c=new O(1,1,44100)}c.decodeAudioData(a,t,n)});
 /* mp3 zaczyna się w każdej przeglądarce trochę później: krótki znak na początku pokazuje, o ile */
@@ -12,15 +12,15 @@ export const nagraniaGotowe=()=>!!(B.wies&&B.petle);
 const ost={};
 /* jeden odgłos: g głośność, v tempo i wysokość (sama z siebie trochę inna za każdym razem), pan strona, za – za ile sekund (albo t: chwila),
    rowno – zawsze ta sama wysokość (dzwon, zegar), nr – konkretne nagranie, dl – najwyżej tyle sekund, lp – z daleka albo zza ściany słychać ciemniej. Zwraca, ile potrwa. */
-export function graj(n,g=.2,{v=1,pan=0,za=0,t,do_,nr,dl,lp,rowno}={}){const c=zywy();if(!c||!(g>.0004))return 0;if(!B.wies){wczytajNagrania('wies');return 0}
-  const l=SPIS[n];if(!l)return 0;let i=nr;if(i===undefined){i=R()*l.length|0;if(l.length>1&&i===ost[n])i=(i+1)%l.length;ost[n]=i}
-  const [a,b]=l[i%l.length],q=v*(rowno?1:.96+R()*.08),ile=min(b,dl??b),T=t??c.currentTime+za,s=c.createBufferSource(),w=c.createGain();s.buffer=B.wies;s.playbackRate.value=q;w.gain.setValueAtTime(g,T);
+export function graj(n,g=.2,{v=1,pan=0,za=0,t,do_,nr,dl,lp,rowno}={}){const c=zywy();if(!c||!(g>.0004))return 0;const l=SPIS[n];if(!l)return 0;const F=l[0][2]||'wies';if(!B[F]){wczytajNagrania(F);return 0}
+  let i=nr;if(i===undefined){i=R()*l.length|0;if(l.length>1&&i===ost[n])i=(i+1)%l.length;ost[n]=i}
+  const [a,b]=l[i%l.length],q=v*(rowno?1:.96+R()*.08),ile=min(b,dl??b),T=t??c.currentTime+za,s=c.createBufferSource(),w=c.createGain();s.buffer=B[F];s.playbackRate.value=q;w.gain.setValueAtTime(g,T);
   if(ile<b){w.gain.setValueAtTime(g,T+max(0,ile-.05)/q);w.gain.linearRampToValueAtTime(0,T+ile/q)}
   let x=w;const wezly=[s,w];s.connect(w);if(lp){const f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=lp;x.connect(f);x=f;wezly.push(f)}if(pan&&c.createStereoPanner){const p=c.createStereoPanner();p.pan.value=max(-1,min(1,pan));x.connect(p);x=p;wezly.push(p)}
-  x.connect(do_||c.destination);s.onended=()=>{for(const z of wezly)z.disconnect()};s.start(T,max(0,a+od.wies),ile);return ile/q}
+  x.connect(do_||c.destination);s.onended=()=>{for(const z of wezly)z.disconnect()};s.start(T,max(0,a+od[F]),ile);return ile/q}
 /* dźwięk ciągły: ust(głośność, jak szybko, {v tempo, f barwa, pan}) wołane co chwilę; po dłuższej ciszy sam się wyłącza */
 export function petla(n,{do_,lp,hp,bp,q=.7}={}){let s=null,w,f,p,cisza=0;return{ust(g,tau=.4,o={}){const c=zywy();if(!c)return;const t=c.currentTime;
-  if(!s){if(!(g>0))return;if(!B.petle)return void wczytajNagrania('petle');const [a,d]=PETLE[n],a0=max(0,a+od.petle);s=c.createBufferSource();w=c.createGain();s.buffer=B.petle;s.loop=true;s.loopStart=a0;s.loopEnd=a0+d;w.gain.value=0;let x=s;f=p=null;
+  if(!s){if(!(g>0))return;const [a,d,F='petle']=PETLE[n];if(!B[F])return void wczytajNagrania(F);const a0=max(0,a+od[F]);s=c.createBufferSource();w=c.createGain();s.buffer=B[F];s.loop=true;s.loopStart=a0;s.loopEnd=a0+d;w.gain.value=0;let x=s;f=p=null;
     if(lp||hp||bp){f=c.createBiquadFilter();f.type=lp?'lowpass':hp?'highpass':'bandpass';f.frequency.value=lp||hp||bp;f.Q.value=q;x.connect(f);x=f}x.connect(w);if(c.createStereoPanner){p=c.createStereoPanner();w.connect(p);p.connect(do_||c.destination)}else w.connect(do_||c.destination);s.start(0,a0+R()*d)}
   w.gain.setTargetAtTime(g,t,tau);if(o.v)s.playbackRate.setTargetAtTime(o.v,t,tau);if(o.f&&f)f.frequency.setTargetAtTime(o.f,t,tau);if(o.pan!==undefined&&p)p.pan.setTargetAtTime(o.pan,t,tau);
   if(g>0)cisza=0;else if(!cisza)cisza=t;else if(t-cisza>6+tau*4){s.stop();for(const z of [s,w,f,p])z?.disconnect();s=null;cisza=0}},gra:()=>!!s}}

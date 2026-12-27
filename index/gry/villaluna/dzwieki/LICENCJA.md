@@ -138,6 +138,19 @@ Zmiany: wycięte krótkie fragmenty, odszumione, wyrównana głośność.
 - wycie wiatru: „Wind_Heulen_Wind howling_2.mp3” – Jeffreys2, https://freesound.org/people/Jeffreys2/sounds/327771/
 - mruczenie kota: „poppykitten_purring.aiff” – soundatADM, https://freesound.org/people/soundatADM/sounds/223743/
 
+## CC0: `lluvia.mp3` (deszcz i grzmoty)
+
+Wycinki ze zbioru ESC-50 (K. J. Piczak), wyłącznie z nagrań oznaczonych tam CC0; przycięte, zapętlone, wyrównana głośność.
+
+- ulewa: „rain recording.mp3” – Keygenerator, https://freesound.org/people/Keygenerator/sounds/157615/
+- ulewa: „rain_session_27sec_2006.wav” – vibe_crc, https://freesound.org/people/vibe_crc/sounds/50060/
+- drobny deszcz: „rain.aiff” – laura222, https://freesound.org/people/laura222/sounds/181766/
+- drobny deszcz: „rain.wav” – schafferdavid, https://freesound.org/people/schafferdavid/sounds/198321/
+- deszcz słyszany pod dachem: „Heavy rain - some people 2” – jop9798, https://freesound.org/people/jop9798/sounds/142006/
+- grzmot: „Thunder.wav” – chrscrwfrd18, https://freesound.org/people/chrscrwfrd18/sounds/156993/
+- grzmot: „20120202 Bangkok Thunderstorm” – kijjaz, https://freesound.org/people/kijjaz/sounds/144891/
+- daleki grzmot: „20120720Thunder.wav” – daveincamas, https://freesound.org/people/daveincamas/sounds/161519/
+
 # Instrumenty
 
 `musica.mp3`: pojedyncze dźwięki, z których gra układa melodię (`musica-dane.js`; melodia jest własna).

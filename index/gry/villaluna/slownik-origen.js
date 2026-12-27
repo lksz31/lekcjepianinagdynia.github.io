@@ -1683,6 +1683,8 @@ el cucharón|chochla|od cuchara „łyżka”
 el racimo|kiść, grono|łac. racemus
 la nota|notatka, nuta|łac. nota „znak”
 la nube|chmura|łac. nubes
+despejado|bezchmurny|od despejar „oczyścić, odsłonić”
+nublado|zachmurzony|od nube „chmura”
 el adorno|ozdoba|od adornar, łac. adornare „ozdobić”
 el oficio|zawód, rzemiosło|łac. officium „obowiązek, praca”
 el abogado|adwokat|łac. advocatus „wezwany na pomoc”
@@ -2051,6 +2053,9 @@ el remo|wiosło|łac. remus
 la red|sieć|łac. rete
 el voleibol|siatkówka|ang. volleyball: volley „odbicie w locie” + ball „piłka”
 la tormenta|burza|łac. tormenta „męki”
+el arcoíris|tęcza|z arco „łuk” i Iris, imienia greckiej bogini tęczy
+el relámpago|błyskawica|od łac. lampas „pochodnia”
+el trueno|grzmot|z dawnego tronido, od łac. tonare „grzmieć”
 la niebla|mgła|łac. nebula
 la sirena|syrena|gr. seirēn
 la promesa rota|złamana obietnica|

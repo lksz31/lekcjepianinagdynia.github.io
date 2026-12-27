@@ -4,8 +4,8 @@
    Lato nad morzem: pada raz na mniej więcej cztery dni, po południu albo wieczorem, nigdy w porze lekcji, barki ani wspólnego grania.
    Ludzi przed deszczem prowadzi refugio.js. W próbach: window.DESZCZ={od,do,moc} (godziny od początku gry) zamiast losowania. */
 const los=(...a)=>{let h=2166136261;for(const c of a.join('|'))h=Math.imul(h^c.charCodeAt(0),16777619);h^=h>>>15;h=Math.imul(h,2246822519);return((h^h>>>13)>>>0)/4294967296};
-/* 0: ludzie nie szykują się na deszcz, bo nie ma go jeszcze na obrazie; 1: działa wszystko */
-export const JEST=0;
+/* 0: pogoda jest zawsze sucha; 1: działa wszystko. Obraz i dźwięk: lluvia-obraz.js */
+export const JEST=1;
 const BLOK=4,pamiec=new Map();
 /* deszcz, który zaczyna się tego dnia: {od, do, moc} w godzinach od początku gry, albo null */
 export function deszczDnia(dz){const W=globalThis.DESZCZ;if(W)return Math.floor(W.od/24)===dz?{moc:.8,...W}:null;if(!JEST||dz<3)return null;if(pamiec.has(dz))return pamiec.get(dz);

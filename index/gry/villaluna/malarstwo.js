@@ -6,7 +6,7 @@ const VS='varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.
 const cel=o=>new THREE.WebGLRenderTarget(4,4,{depthBuffer:false,generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter,magFilter:THREE.LinearFilter,...o});
 const obraz=cel({}),kier=cel({type:THREE.HalfFloatType}),farba=cel({generateMipmaps:false,minFilter:THREE.LinearFilter});
 const mk=(f,u)=>new THREE.ShaderMaterial({vertexShader:VS,fragmentShader:f,uniforms:u,depthTest:false,depthWrite:false,toneMapped:false});
-const U={...MG,uFl:FARO.uFl,uFo:FARO.uFo,uFd:FARO.uFd,uFz:FARO.uFz,uFod:{value:null},uFsw:{value:null},uFoko:{value:kam.position},uFg:{value:null},tO:{value:obraz.texture},tK:{value:kier.texture},tF:{value:farba.texture},uR:{value:new THREE.Vector2()},uPrz:{value:new THREE.Vector2()},uSk:{value:1},uNoc:{value:0},uDrobne:{value:1},uNieb:{value:1},uPole:{value:1},uOstrz:{value:1},uT:{value:0},uPlo:{value:.028},uKx:{value:new THREE.Vector3()},uKy:{value:new THREE.Vector3()},uKz:{value:new THREE.Vector3()},uSlo:ciala.slo,uKsi:ciala.ksi,uWid:ciala.wid,uFar:FARO.uFar,uTw:{value:Array.from({length:6},()=>new THREE.Vector4())}};
+const U={...MG,uCm:nieboU.uCm,uTc:nieboU.uTc,uFl:FARO.uFl,uFo:FARO.uFo,uFd:FARO.uFd,uFz:FARO.uFz,uFod:{value:null},uFsw:{value:null},uFoko:{value:kam.position},uFg:{value:null},tO:{value:obraz.texture},tK:{value:kier.texture},tF:{value:farba.texture},uR:{value:new THREE.Vector2()},uPrz:{value:new THREE.Vector2()},uSk:{value:1},uNoc:{value:0},uDrobne:{value:1},uNieb:{value:1},uPole:{value:1},uOstrz:{value:1},uT:{value:0},uPlo:{value:.028},uKx:{value:new THREE.Vector3()},uKy:{value:new THREE.Vector3()},uKz:{value:new THREE.Vector3()},uSlo:ciala.slo,uKsi:ciala.ksi,uWid:ciala.wid,uFar:FARO.uFar,uTw:{value:Array.from({length:6},()=>new THREE.Vector4())}};
 /* kierunek kształtów (tensor struktury); wygładzają go mipmapy */
 const mKier=mk(`varying vec2 vUv;uniform sampler2D tO;uniform vec2 uR;uniform float uSk;
   vec3 s(float x,float y){return textureLod(tO,vUv+vec2(x,y)*uSk*1.6/uR,1.+log2(max(uSk,1.))).rgb;}
@@ -22,7 +22,7 @@ const mFarba=mk(`varying vec2 vUv;uniform sampler2D tO,tK;uniform vec2 uR,uPrz;u
   /* niebo jak u van Gogha: wiry przypięte do kierunku patrzenia, więc zostają na swoim miejscu.
      .xy = kierunek pędzla, .z = siła wiru, .w = kręgi */
   /* słońce i księżyc: odległość kątowa od środka tarczy (gS, gM); pędzel obiega je dookoła */
-  uniform vec3 uSlo,uKsi,uWid;uniform vec4 uFar;float gS=9.,gM=9.;vec2 naTarczy(vec3 w,vec3 s){vec3 a=normalize(vec3(-s.z,0.,s.x)),b=cross(a,s);return dot(w,s)>0.?vec2(dot(w,a),dot(w,b)):vec2(9.);}
+  uniform float uCm,uTc;uniform vec3 uSlo,uKsi,uWid;uniform vec4 uFar;float gS=9.,gM=9.;vec2 naTarczy(vec3 w,vec3 s){vec3 a=normalize(vec3(-s.z,0.,s.x)),b=cross(a,s);return dot(w,s)>0.?vec2(dot(w,a),dot(w,b)):vec2(9.);}
   vec3 gW=vec3(0.,1.,0.);
   vec4 wiryK(vec3 w){gW=w;float N=13.,C=6.2831853/N,el=asin(clamp(w.y,-1.,1.));vec2 p=vec2(-atan(w.x,w.z),el),g=floor(p/C);
     vec2 k=vec2(1.,(sz(w.xz*3.1+vec2(el*4.,9.))-.5)*2.4);float m=0.,ph=0.;
@@ -47,13 +47,18 @@ const mFarba=mk(`varying vec2 vUv;uniform sampler2D tO,tK;uniform vec2 uR,uPrz;u
     /* obłoki: tam, gdzie prawdziwe niebo jest jaśniejsze i mniej niebieskie */float ob=smoothstep(.56,.84,l+(r.z-.5)*.10)*smoothstep(.34,.10,b.b-b.r)*smoothstep(.02,.14,y),ce=smoothstep(.30,.75,sz(gW.xz/(.22+y)*3.1+2.)+(r.x-.5)*.3);
     vec3 o=mix(mix(vec3(.985,.985,.965),vec3(.80,.85,.93),ce*.75),mix(vec3(1.,.84,.62),vec3(.78,.56,.66),ce),ni);d=mix(d,o,ob*.88);
     d=mix(d,d*mix(.90,1.08,smoothstep(.3,.7,wr.w*.5+.5)),wr.z*.8);return d*(.955+.09*r.x);}
+  /* pod deszczowymi chmurami: szarości z liliowym i zielonkawym odcieniem, jaśniejsze przerwy; chmury nachodzą płatami, a nie wszędzie naraz */
+  vec3 pochmurna(vec3 ni,vec3 b,float l,vec4 wr,vec4 r){float y=max(gW.y,0.),k=smoothstep(.0,.30,uCm*1.30-sz(gW.xz/(.28+y)*1.25+3.)*.95-(r.y-.5)*.10);if(k<.01)return ni;
+    float j=smoothstep(mix(.34,.06,uNoc),mix(.88,.30,uNoc),l+(r.z-.5)*mix(.075,.03,uNoc)+(wr.w*.03+.02)*wr.z);vec3 g=mix(mix(vec3(.315,.355,.430),vec3(.690,.715,.735),j),mix(vec3(.042,.056,.105),vec3(.105,.130,.190),j),uNoc);
+    g=mix(g,r.x<.5?g*vec3(.96,.99,1.05):g*vec3(1.03,1.,.96),step(.6,r.w)*.8);g=mix(g,b*.98,.42);/* nad samym horyzontem niebo ma tę samą barwę co deszczowa mgła na dalekich wzgórzach */g=mix(g,b,smoothstep(.17,.01,y)*.9);return mix(ni,g*(.98+.04*r.x),k);}
   vec3 kolorNieba(vec3 b,vec4 wr,vec4 r){float l=dot(b,vec3(.3,.59,.11)),cie=clamp((b.r-b.b)*3.+.15,0.,1.)*(1.-uNoc),pa=wr.w*.5+.5;
     vec3 ni=mix(mix(vec3(.12,.36,.78),vec3(.80,.88,.93),smoothstep(.45,.82,l)),mix(vec3(.06,.13,.38),vec3(.24,.42,.72),smoothstep(.05,.30,l)),uNoc);
     vec3 ja=mix(vec3(.74,.87,.95),vec3(.55,.74,.86),uNoc),ci=mix(vec3(.12,.34,.74),vec3(.04,.09,.30),uNoc);
     vec3 nD=ni;ni=mix(ni,b*1.06,cie*.75);ja=mix(ja,vec3(1.,.86,.62),cie);ci=mix(ci,vec3(.78,.52,.56),cie*.8);
     ni=mix(ni,mix(ci,ja,smoothstep(.30,.62,pa+(r.z-.5)*.4)),wr.z*mix(.26,.66,uNoc));
     ni=mix(ni,mix(vec3(.94,.97,.99),vec3(.98,.79,.27),uNoc),0.);
-    ni=mix(ni,r.w<.5?ci:ja,step(.80,r.y)*mix(.12,.0,uNoc)*(1.-wr.z*.8));if(uNoc<.99)ni=mix(dzienna(b,l,wr,r),ni,.22);if(uNoc>.01)ni=mix(ni,noca(l,wr,r),uNoc);
+    ni=mix(ni,r.w<.5?ci:ja,step(.80,r.y)*mix(.12,.0,uNoc)*(1.-wr.z*.8));if(uNoc<.99)ni=mix(dzienna(b,l,wr,r),ni,.22);if(uNoc>.01)ni=mix(ni,noca(l,wr,r),uNoc);if(uCm>.01)ni=pochmurna(ni,b,l,wr,r);
+    /* tęczę maluje się tym, co ma w sobie obraz nieba, tylko mocniej */if(uTc>.02&&gW.y>-.02){float ka=degrees(acos(clamp(dot(normalize(gW),-uSlo),-1.,1.)))+(r.x-.5)*.5;for(int i=0;i<2;i++){float t=i==0?(ka-39.4)/4.6:(55.6-ka)/5.6,w1=smoothstep(-.06,.10,t)*smoothstep(1.06,.92,t)*(i==0?.70:.17*smoothstep(.56,.46,uSlo.y))*uTc;if(w1<.01)continue;vec3 q=clamp(1.55-abs(vec3(t)*4.-vec3(3.45,2.05,.62)),0.,1.);q+=vec3(.42,0.,.12)*smoothstep(.24,0.,t);ni=mix(ni,ni*.42+q*vec3(.62,.56,.60),w1);}if(ka<39.4)ni*=1.+.05*uTc;}
     // blask wokół tarczy: jaśniejsze i ciemniejsze kręgi
     float ni0=smoothstep(.32,.02,uSlo.y),ks=.5+.5*sin(gS*74.+r.x*2.2),hs=exp(-gS*gS/.017)*uWid.x,km=.5+.5*sin(gM*56.+r.x*2.2),hm=exp(-gM*gM/.024)*uWid.y;
     ni=mix(ni,mix(mix(vec3(1.,.82,.36),vec3(1.,.95,.70),ks),mix(vec3(1.,.50,.20),vec3(1.,.76,.40),ks),ni0),clamp(hs*1.15,0.,.94));ni=mix(ni,mix(vec3(.38,.56,.70),vec3(.93,.88,.58),km),clamp(hm*.90,0.,.74));
@@ -86,7 +91,7 @@ const mFarba=mk(`varying vec2 vUv;uniform sampler2D tO,tK;uniform vec2 uR,uPrz;u
         if(sr>.5){float RH=du>.5?.026+.012*h.z:.0105+.004*h.z,nr=du>.5?3.:2.,t=(l-rc)/(RH-rc);if(t>0.&&t<1.){float q=floor(t*nr),f=fract(t*nr),ns=5.+q*4.,a=(atan(d.y,d.x)/6.2831853+.5+h.x+q*.13)*ns,s=mod(floor(a),ns);vec4 v=h4(vec2(s+q*17.,zi+ia*3.+b*7.));float nn=sz(vec2(a*2.6,f*3.+v.x*9.));
             float m=smoothstep(.50,.30,abs(fract(a)-.5+(v.y-.5)*.14)+(nn-.5)*.16)*smoothstep(.50,.22,abs(f-.5+(v.z-.5)*.2)+(nn-.5)*.2)*step(.16,v.w)*(1.-t*.72)*(du>.5?.62:.50)*wid;c=vec4(mix(c.rgb,mix(k*vec3(.92,.90,.74),vec3(.42,.60,.86),clamp(t*.9+(v.x-.5)*.5,0.,1.)),m),mix(c.a,.5,m));}}
         float m=smoothstep(1.22,.78,l/rc+(sz(u*1.5+h.xy*40.)-.5)*.42)*sl*wid*(dr>.5?.75:.96);c=vec4(mix(c.rgb,k,m),mix(c.a,.62,m));}}}
-  void tarcze(inout vec4 c,vec2 uv,float nieba){if(nieba<.02)return;vec2 e=uv*2.-1.;vec3 w=normalize(uKz+uKx*e.x+uKy*e.y);if(uNoc>.03&&w.y>-.02){gwiazdy(c,w,nieba*uNoc,.034,311.,.22,1.);gwiazdy(c,w,nieba*uNoc,.105,57.,.62,0.);}float ni0=smoothstep(.32,.02,uSlo.y);
+  void tarcze(inout vec4 c,vec2 uv,float nieba){if(nieba<.02)return;vec2 e=uv*2.-1.;vec3 w=normalize(uKz+uKx*e.x+uKy*e.y);if(uNoc>.03&&w.y>-.02&&uCm<.6){float gw_=nieba*uNoc*smoothstep(.6,.2,uCm);gwiazdy(c,w,gw_,.034,311.,.22,1.);gwiazdy(c,w,gw_,.105,57.,.62,0.);}float ni0=smoothstep(.32,.02,uSlo.y);
     tarcza(c,naTarczy(w,uSlo),.056+ni0*.010,0.,0.,ni0,nieba*uWid.x);tarcza(c,naTarczy(w,uKsi),.070,1.,uWid.z,0.,nieba*uWid.y);}
   /* rozmiar kratki, długość i szerokość pędzla, od jakiej ilości szczegółu warstwa się pojawia */
   /* jak dokładnie namalowane: 1 w dużym środku, potem stopniowo coraz luźniej, bez rozmywania */
@@ -127,7 +132,7 @@ const mFarba=mk(`varying vec2 vUv;uniform sampler2D tO,tK;uniform vec2 uR,uPrz;u
     gl_FragColor=vec4(clamp(c.rgb,0.,1.),c.a);}`,U);
 /* całe niebo w jednym małym obrazie, niezależnym od tego, gdzie ktoś patrzy: stąd pociągnięcia biorą kolor, więc przy obracaniu nic nie miga */
 const nMapa=cel({type:THREE.HalfFloatType,wrapS:THREE.RepeatWrapping});nMapa.setSize(dotyk?512:1024,dotyk?256:512);let mMapa=null,mapaOd=9;
-function mapaNieba(dt){mapaOd+=dt;const k=nieboU.uNoc.value+nieboU.uZen.value.r*7+koniec.uniforms.uEks.value*3;if(mapaOd<.8&&(Math.abs(k-mapaNieba.k)<.004||mapaOd<.12))return;mapaOd=0;mapaNieba.k=k;
+function mapaNieba(dt){mapaOd+=dt;const k=nieboU.uNoc.value+nieboU.uZen.value.r*7+koniec.uniforms.uEks.value*3+nieboU.uCm.value*2+nieboU.uTc.value;if(mapaOd<.8&&(Math.abs(k-mapaNieba.k)<.004||mapaOd<.12))return;mapaOd=0;mapaNieba.k=k;
   if(!mMapa){const f=niebo.material.fragmentShader,a=f.lastIndexOf('gl_FragColor=');mMapa=mk('varying vec2 vUv;uniform float uEks,uProm;\n'+f.slice(0,a).replace('varying vec3 vD;','').replace('void main(){','vec3 aces(vec3 v){v=mat3(.59719,.076,.0284,.35458,.90834,.13383,.04823,.01566,.83777)*v;v=(v*(v+.0245786)-.000090537)/(v*(.983729*v+.4329510)+.238081);return clamp(mat3(1.60475,-.10208,-.00327,-.53108,1.10813,-.07276,-.07367,-.00605,1.07602)*v,0.,1.);}\n  void main(){float A=(vUv.x-.5)*6.2831853,E=(vUv.y-.5)*3.1415927;vec3 vD=vec3(sin(A)*cos(E),sin(E),cos(A)*cos(E));')+'c+=uBl*uProm*(pow(mu,26.)*.55+pow(mu,160.)*.7)*(1.-uNoc);c*=uEks/.6;c=aces(c);float l=dot(c,vec3(.2126,.7152,.0722));c=pow(max(mix(vec3(l),c,1.10),0.),vec3(1./2.2));gl_FragColor=vec4(c,0.);}',{...nieboU,uEks:koniec.uniforms.uEks,uProm:koniec.uniforms.uProm})}
   przejscie(mMapa,nMapa)}
 let mSwiat=null;/* pociągnięcia przypięte do ścian zamiast do ekranu; włącza je malarz.swiat */
