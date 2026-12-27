@@ -43,6 +43,10 @@ dar una vuelta|przejść się||dar=dawać, una=jeden, vuelta=obrót
 dar vueltas|kręcić się w kółko||vueltas=obroty
 dar la vuelta|odwrócić, zawrócić
 dar igual|być bez różnicy
+con retraso|z opóźnieniem||con=z, retraso=opóźnienie
+hacia arriba|do góry||hacia=w stronę, arriba=góra
+sin ruido|po cichu||sin=bez, ruido=hałas
+estar lleno de|być pełnym (czegoś)||lleno=pełny
 hacer falta|być potrzebnym||hacer=robić, falta=brak
 hacer frío|jest zimno|hace/hacía/hará/hizo/hacer frío|frío=zimno
 hacer calor|jest gorąco|hace/hacía/hará/hizo/hacer calor

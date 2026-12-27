@@ -1,5 +1,6 @@
 /* Rzecz w łapie: klik na rzecz (na kocu z plecaka) bierze ją do łapy, klik odkłada, a przytrzymanie używa: jedzenie idzie do pyska kęs po kęsie,
    muszlę otwiera się nożykiem i czasem wyjmuje perłę. Dopóki rzecz nie jest zjedzona ani otwarta, liczy się dalej w plecaku. */
+import {MYSLI as PER} from './periodico-dane.js';
 import {THREE,V,grupa,daj,walec,scena,kl,gl,mix} from './silnik.js';
 import {graj} from './nagrania.js';
 import {bulto,ROZM} from './bultos.js';import {sakiewka,SLOWA_MONEDERO} from './monedero.js';
@@ -27,6 +28,7 @@ function muszla(co){const f=Math.random()*6,o=WIELK[co],G=new THREE.Group(),d=ne
   for(const [gr,q] of [[d,polowka(co,f,o,false)],[g,polowka(co,f,o,true)]]){const zr=q=>q.isBufferGeometry?q:q[0];gr.add(siatka(zr(q[0]),muszlaM),siatka(zr(q[1]),perlowa))}
   const c=co==='ostra'?.86:co==='almeja'?.70:.70,b=siatka(mieso,new THREE.MeshStandardMaterial({color:MIESO[co],roughness:.24}));b.scale.set(o*(co==='mejillon'?.17:.44),o*.075,o*(co==='mejillon'?.38:.46));b.position.set(0,co==='ostra'?-.004:-o*.10,o*c);m.add(b);m.visible=false;G.add(d,g,m);
   return{G,g,m,o,c:V(o*.12,co==='ostra'?.004:-o*.04,o*(c+.10)),dl:co==='ostra'?o*1.86:co==='almeja'?o*1.42:o*1.24,otw:co==='ostra'?2.45:1.75}}
+const MIRAR=PER.mirar;
 export function stworzEnMano({ja,P,kam,DZ,poznaj,kartka,doSiebie,zapisz,wybierz,wolne,otwarte,RZECZY,zna,niesie,dinero=()=>'',robaczki,miejsce,uzyj}){
   let q=null,czas=0,dl=false,nastP=0;const _a=V(),_b=V(),_c=V(),_q=new THREE.Quaternion(),_m=new THREE.Matrix4(),_x=V(),_y=V(),_z=V();
   const zK=(o,x,y,z)=>o.set(x,y,z).applyQuaternion(kam.quaternion).add(kam.position),kier=(o,x,y,z)=>o.set(x,y,z).applyQuaternion(kam.quaternion).normalize(),pion=()=>kam.aspect<1;
@@ -37,7 +39,7 @@ export function stworzEnMano({ja,P,kam,DZ,poznaj,kartka,doSiebie,zapisz,wybierz,
   function monedero(){if(!wolne())return doSiebie('Con las manos ocupadas, no puedo.'),false;if(q){const ta=q.mon;odloz(true);if(ta||q)return false}if(ja.narz!=='mano')wybierz('mano',true);const mon=sakiewka(P.monety),G=new THREE.Group();G.add(mon.G);scena.add(G);q={i:'$',G,mon,mu:null,sw:null,t:0,u:0,f:0,o:0,k:0,trz:0,kes:0,R:.075,br:0};DZ.wez();if(P.monety>0)graj('moneta',.10,{v:.9});poznaj('el monedero','portmonetka, sakiewka na monety',null,true);doSiebie(dinero());return true}
   function wez(i){if(i==='$')return monedero();if(!(P.plecak[i]>0)||!RZECZY[i])return false;if(!wolne())return doSiebie('Con las manos ocupadas, no puedo.'),false;if(q)precz();if(ja.narz!=='mano')wybierz('mano',true);let q9=null;const mu=MUSZLE.includes(i)?muszla(i):null,G=new THREE.Group();
     let sw=null;if(mu)G.add(mu.G);else if(i==='vela')G.add(sw=swiecaWLapie());else{const b=i==='perla'?bryla(q9=perly()[nastP++%P.perlas.length]):bulto(i,1);if(i==='perla')b.scale.setScalar(duza(q9[2]));b.traverse(m=>{if(m.isMesh){m.frustumCulled=false;m.castShadow=false}});G.add(b)}
-    scena.add(G);q={i,G,mu,sw,t:0,u:0,f:0,o:0,k:0,trz:0,kes:0,R:ROZM[i]?.[0]||.06};DZ.wez();if(q9){q.R=.075;q.pr=duza(q9[2]);doSiebie(opis(q9)[0])}const [es,pl]=RZECZY[i];poznaj(es,pl,null,true);
+    scena.add(G);q={i,G,mu,sw,t:0,u:0,f:0,o:0,k:0,trz:0,kes:0,R:ROZM[i]?.[0]||.06};DZ.wez();if(q9){q.R=.075;q.pr=duza(q9[2]);doSiebie(opis(q9)[0])}if(i==='periodico')doSiebie(MIRAR[(P.perM=(P.perM??-1)+1)%MIRAR.length]);const [es,pl]=RZECZY[i];poznaj(es,pl,null,true);
     const w=mu?'navaja':sw?'vela':jadalne(i)?'comer':'';P.enM??=[];if(w&&!P.enM.includes(w)){if(w==='navaja'&&!P.navaja)return true;P.enM.push(w);zapisz();kartka(sw?'Mantén pulsado para encenderla o apagarla. Un toque y vuelve a la mochila.':mu?'Mantén pulsado y se abre con la navaja. Un toque y vuelve a la mochila.':'Mantén pulsado para comer. Un toque y vuelve a la mochila.',es,6500)}return true}
   function odloz(cicho){if(!q||q.kes>0&&q.f===0&&q.u>0)return;if(q.f===2)return doTorby();if(q.f>0){/* otwarta muszla: zostaje dla mew */if(!cicho){doSiebie('Las gaviotas se comerán el resto.');poznaj('la gaviota','mewa',null,true)}}if(q.pali)gasi();if(!cicho)graj('szelest',.07,{v:.9});precz()}
   /* ---------- świeca: przytrzymanie zapala ją albo gasi, bieg gasi, a po czterech godzinach gry zostaje tylko ogarek ---------- */
@@ -54,7 +56,7 @@ export function stworzEnMano({ja,P,kam,DZ,poznaj,kartka,doSiebie,zapisz,wybierz,
   function zjada(){const i=q.i,z=SMAK[i];if(q.f===0){P.plecak[i]--;if(!(P.plecak[i]>0))delete P.plecak[i]}zapisz();precz();poznaj('comer','jeść',null,true);if(z){doSiebie(z[0]);poznaj(z[1],z[2],null,true)}}
   function kes(){q.kes++;graj(MUSZLE.includes(q.i)?'kropla':'gryz',.20,{v:.94+Math.random()*.12});if(!MUSZLE.includes(q.i))graj('gryz',.12,{v:1.05,za:.22})}
   const DO=.62;/* tyle trwa jeden kęs */
-  function tyk(dt){czas+=dt;if(!q)return;q.t+=dt;if(ja.narz!=='mano'||!wolne()||ja.plyn||ja.lezy||ja.stol||ja.ap&&q.f<1)return odloz(true);if(otwarte())q.trz=0;if(q.sw)return swieca(dt);if(q.mon){if(q.mon.ustaw(P.monety))q.br=.5;q.br=max(0,q.br-dt);if(q.trz&&(q.brz=(q.brz||0)-dt)<=0&&P.monety>0){q.brz=.34;q.br=.4;graj('moneta',.09,{v:.85+Math.random()*.4})}return}
+  function tyk(dt){czas+=dt;if(!q)return;/* oddana komuś rzecz znika z łapy */if(!q.mon&&q.f===0&&!(P.plecak[q.i]>0))return precz();q.t+=dt;if(ja.narz!=='mano'||!wolne()||ja.plyn||ja.lezy||ja.stol||ja.ap&&q.f<1)return odloz(true);if(otwarte())q.trz=0;if(q.sw)return swieca(dt);if(q.mon){if(q.mon.ustaw(P.monety))q.br=.5;q.br=max(0,q.br-dt);if(q.trz&&(q.brz=(q.brz||0)-dt)<=0&&P.monety>0){q.brz=.34;q.br=.4;graj('moneta',.09,{v:.85+Math.random()*.4})}return}
     if(q.mu&&q.f===0){/* nożyk szuka szpary, a potem się obraca */if(q.trz&&!P.navaja){q.trz=0;doSiebie(P.bezN?'Marina abre ostras todos los días. Algo tendrá.':'Está cerrada. Sin una navaja no se abre.');P.bezN=1;return}const c=q.trz?1:-1.6,u0=q.u;q.u=kl(q.u+dt*c/1.7,0,1);if(q.u>.42&&u0<=.42||q.u>.66&&u0<=.66)graj('muszla',.10,{v:1.2});if(q.u>.50&&u0<=.50||q.u>.76&&u0<=.76)graj('noz',.09,{v:1.1});if(q.u>=1){q.trz=0;otwiera()}}
     else if(q.mu&&q.f===1){q.o=min(1,q.o+dt*1.5);q.mu.m.visible=true;if(q.o>=1&&!q.rzekl){q.rzekl=1;if(q.w){doSiebie('¡Una perla!');poznaj('la perla','perła',null,true)}else doSiebie(PUSTE[ktora++%3])}if(q.trz&&q.o>=1){if(q.w){q.trz=0;bierze()}else jedz(dt)}else if(q.k>0)jedz(dt)}
     else if(q.f===2){const p0=q.p;q.p=min(1,q.p+dt/.9);if(p0<1&&q.p>=1){doSiebie(opis(q.w)[0]);if(q.w[0]==='i')poznaj('irregular','nieregularny',null,true)}}

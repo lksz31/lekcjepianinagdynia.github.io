@@ -8,8 +8,9 @@ import * as X from './silnik.js';
 import * as W from './swiat.js';
 import {LEZA} from './chodzenie.js';
 const {THREE,V,w,macierz,daj,grupa,klocek,walec,decha,toczony,scena,przeszkody,rng,mix,kl}=X,{sin,cos,atan2,hypot,abs,max,min,PI,floor}=Math;
-const gl=t=>{t=kl(t);return t*t*(3-2*t)},kat=(a,b)=>atan2(sin(a-b),cos(a-b)),RK=.17;
-const ZA=1.10/* tyle za wózkiem idzie ten, kto pcha */,STOPIEN=.88,PLAT=.335,STOI=-.80/* gdzie staje się przy przekładaniu */,STOS=-1.52,ILE=4,TAKT=5.2;
+const gl=t=>{t=kl(t);return t*t*(3-2*t)},kat=(a,b)=>atan2(sin(a-b),cos(a-b));
+export const RK=.17,ZA=1.10/* tyle za wózkiem idzie ten, kto pcha */,STOPIEN=.88,PLAT=.335;
+const STOI=-.80/* gdzie staje się przy przekładaniu */,STOS=-1.52,ILE=4,TAKT=5.2;
 export const WOZKI={
   paco:{co:'lena',h:10.4,dni:d=>d%4===3,kol:0x7d5a3a,dom:{x:11.03,z:7.4,k:2.25},cel:{x:26.0,z:15.4,k:-1.98},
     v:['llevar leña','wozić drewno'],zd:[['Paco va a por leña con su carrito.','Paco jedzie wózkiem po drewno.'],['Paco lleva leña al horno.','Paco wiezie drewno do pieca.']],
@@ -23,8 +24,8 @@ export const WOZKI={
 /* punkt z układu miejsca (x w lewo, z do przodu) na mapie */
 const pt=(p,a,b)=>[p.x+a*cos(p.k)+b*sin(p.k),p.z-a*sin(p.k)+b*cos(p.k)];
 /* ---------- modele ---------- */
-const kolko=r=>()=>{const n=daj;n('zelazo',new THREE.TorusGeometry(RK-.010,.012,6,26).rotateY(PI/2),0,0,0);n('drewno',walec(RK-.012,RK-.012,.034,22).rotateZ(PI/2),0,0,0,0,0,0,0x9a744a);for(const q of [-1,1])n('drewno',klocek(.012,.05,(RK-.03)*2),q*.022,0,0,0,q*.5,0,0x7a5836);n('zelazo',walec(.022,.022,.09,10).rotateZ(PI/2),0,0,0)};
-function pudlo(r,kol){const K=(a=.74)=>new THREE.Color(1,.88,.70).multiplyScalar(a+r()*.26);
+export const kolko=r=>()=>{const n=daj;n('zelazo',new THREE.TorusGeometry(RK-.010,.012,6,26).rotateY(PI/2),0,0,0);n('drewno',walec(RK-.012,RK-.012,.034,22).rotateZ(PI/2),0,0,0,0,0,0,0x9a744a);for(const q of [-1,1])n('drewno',klocek(.012,.05,(RK-.03)*2),q*.022,0,0,0,q*.5,0,0x7a5836);n('zelazo',walec(.022,.022,.09,10).rotateZ(PI/2),0,0,0)};
+export function pudlo(r,kol){const K=(a=.74)=>new THREE.Color(1,.88,.70).multiplyScalar(a+r()*.26);
   for(const z of [-.30,.30]){daj('zelazo',walec(.013,.013,.60,8).rotateZ(PI/2),0,RK,z);daj('drewno',klocek(.44,.07,.06),0,RK+.045,z,0,0,0,0x7a5836)}
   for(const q of [-1,1])daj('drewno',klocek(.05,.06,1.42),q*.19,RK+.105,-.25,0,0,0,0x84603c);
   for(let i=0;i<5;i++)daj('drewno',decha(.108,.024,.92),-.226+i*.113,PLAT-.012,0,(r()-.5)*.01,0,0,K());
@@ -33,7 +34,7 @@ function pudlo(r,kol){const K=(a=.74)=>new THREE.Color(1,.88,.70).multiplyScalar
   /* stopień i drążek */daj('drewno',decha(.50,.026,.19),0,RK+.02,-.865,0,0,0,0xa07c50);for(const q of [-1,1])daj('drewno',klocek(.045,.075,.05),q*.19,RK+.07,-.865,0,0,0,0x7a5836);
   for(const q of [-1,1]){const l=walec(.016,.019,.50,9).rotateX(-.16);daj('drewno',l,q*.215,PLAT+.235,-.475,0,0,0,0x9a744a);daj('drewno',klocek(.03,.03,.30),q*.215,PLAT+.13,-.33,0,-.62,0,0x84603c)}
   daj('drewno',walec(.019,.019,.56,10).rotateZ(PI/2),0,PLAT+.475,-.515,0,0,0,0x6a4a2c)}
-const DR=[.17,PLAT+.482,-.515];
+export const DR=[.17,PLAT+.482,-.515];
 /* rzeczy, środek na dole: h – jak wysoko sięga, d – jak szeroko trzymają ją łapy */
 const RZ={lena:{h:.12,d:.15,es:'la leña',pl:'drewno na opał',g(r){const L=[];for(const [x,y,s] of [[-.075,.055,1],[.075,.055,.96],[0,.155,.98],[.005,.06,.9]]){const g=new THREE.CylinderGeometry(.075*s,.078*s,.40,9,1,false,r()*6,PI*(1.0+r()*.35)).rotateX(PI/2);daj('kora',g,x,y,0,(r()-.5)*.08,0,r()*6,0xa08058);daj('drewno',klocek(.105*s,.095*s,.392),x,y,0,(r()-.5)*.06,0,r()*3,0xd8b27c)}
       for(const z of [-.10,.10])daj('lina',new THREE.TorusGeometry(.135,.008,6,20).scale(1.05,.86,1),0,.10,z,0,0,0,0xb99a68);return L}},
