@@ -1,4 +1,4 @@
-Do scalenia: SHA_TU
+Do scalenia: 04a1396520a50dcf847debcdbf2954337f04566e
 
 # Sesja „drzewa”: nowe gatunki
 Gałąź `claude/villaluna-drzewa`. Numer `gra.js?v=` bez zmian.
