@@ -669,6 +669,7 @@ Me duele la mesa.
 ¿Cómo traigo los troncos?|traer los troncos|przywieźć kłody|como traigo llevar tronco troncos madera carro bosque
 ¿Dónde puedo serrar un tronco?|serrar|piłować|donde puedo sierra tronco madera cortar caballete
 ¿Por qué abres las ventanas?|las ventanas|okna|ventana abrir abierta aire fresco ventilar
+¿Para qué usas la polea?|la polea|bloczek|polea cuerda gancho saco heno subir bajar tirar
 `;
 const M=new Map();for(const w of T.trim().split('\n')){const [z,t,pl,kl]=w.split('|');M.set(z.trim(),{t:(t||'').trim(),pl:(pl||'').trim(),kl:(kl||'').trim()})}
 /* zdanie spoza listy: najdłuższe słowo, które coś znaczy */

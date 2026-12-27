@@ -34,3 +34,11 @@ C033|duende|Abro para que salgan los sueños viejos.|ventanas-dane.js
 C034|duende|Cierro. Hoy no espero a la luna.|ventanas-dane.js
 C035|duende|Las gotas no saben llamar a la puerta. Cierro.|ventanas-dane.js
 C036|duende|Un cuarto cerrado se aburre.|ventanas-dane.js
+C037|paco|Bajo la harina. Hoy toca amasar.|polea-dane.js
+C038|paco|¡Arriba! Que los ratones no saben volar.|polea-dane.js
+C039|paco|Rápido, arriba, que viene la lluvia.|polea-dane.js
+C040|paco|Para la harina. En el suelo la visitan los ratones. Colgada, solo la miran.|polea-dane.js
+C041|maria|Abajo, que las vacas ya preguntan.|polea-dane.js
+C042|maria|Arriba el heno. Si lo dejo aquí, mañana no hay heno.|polea-dane.js
+C043|maria|El heno mojado no lo quiere nadie. ¡Arriba!|polea-dane.js
+C044|maria|Para el heno. Yo tiro, las pesas ayudan y la vaca espera.|polea-dane.js

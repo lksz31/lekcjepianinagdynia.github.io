@@ -205,18 +205,30 @@ const BL=.98,KR=.215;   // bloczek: jak daleko od ściany i jak szeroko rozsuwa 
 /* dwa żeliwne odważniki na pręcie: równoważą ładunek, więc worek wciąga jedna osoba */
 function odwazniki(y,z){daj('zelazo',obrecz(.030,.007,12).rotateY(PI/2),0,y-.03,z);daj('zelazo',walec(.009,.009,.46,8),0,y-.29,z);daj('zelazo',walec(.034,.034,.016,14),0,y-.515,z);
   for(const [h,q,g] of [[.44,.118,.12],[.285,.098,.105]]){daj('gladki',toczony([[0,0],[q-.012,0],[q,.012],[q,g-.014],[q-.014,g],[.030,g],[.026,g-.01],[0,g-.01]],26),0,y-h-.06,z,0,0,0,0x4a4e55);daj('metal',toczony([[q+.0015,g*.38],[q+.004,g*.42],[q+.004,g*.58],[q+.0015,g*.62]],26),0,y-h-.06,z,0,0,0,0xb08a48)}}
+/* ruchome części bloczka: każda grupa ma początek tam, gdzie trzyma ją lina */
+export const HAKI={};
+function hak(id,D,zH,zO){const wy=D.wy,H=HAKI[id]={id,m:tu().clone(),wy,zH,zO,wys:id==='paco'?.72:.62},zn=(...a)=>{S(...a);return cele.at(-1)};
+  H.hak=grupa(()=>{daj('zelazo',obrecz(.022,.006,12).rotateY(PI/2),0,.10,0);daj('zelazo',obrecz(.040,.009,14,PI*1.45),0,.04,0,PI/2,0,-.7)});
+  H.lad=grupa(()=>{if(id==='maria')w(macierz(0,-.42,0,.3),()=>{daj('kolor',klocek(.62,.40,.40,1),0,0,0,0,0,0,0xd8b85a);for(let i=0;i<60;i++)daj('kolor',klocek(.10,.004,.005),(r()-.5)*.6,(r()-.5)*.41,(r()<.5?-1:1)*.202,0,0,(r()-.5)*1.6,odc(0xe6cc78,.25));for(const q of [-.18,.18]){daj('kolor',klocek(.012,.415,.415),q,0,0,0,0,0,0xb09050);kij(q,.205,0,0,.42,0,.007,0xd8c090,'lina')}});
+    /* worek: szyja związana sznurkiem, nad nią pętla, a dopiero w pętli hak – każda rzecz osobno, nic w nic nie wchodzi */
+    else w(macierz(0,-.72,0,.5),()=>{daj('kolor',worekG(),0,0,0,0,0,0,0xdccfae);daj('kolor',toczony([[.205,.43],[.190,.455],[.120,.500],[.066,.535],[.056,.552],[.070,.580],[.105,.612],[.092,.618],[.040,.590],[0,.584]],22),0,0,0,0,0,0,0xdccfae);daj('lina',new THREE.TorusGeometry(.060,.010,7,18).rotateX(PI/2),0,.548,0,0,0,0,0xb08a50);daj('lina',new THREE.TorusGeometry(.060,.009,7,18).rotateX(PI/2),.002,.561,0,0,.08,0,0xb08a50);for(const q of [-1,1])kij(q*.058,.555,0,q*.006,.722,0,.008,0xb08a50,'lina')})});
+  H.waga=grupa(()=>odwazniki(0,0));H.lina=()=>grupa(()=>kij(0,0,0,0,-1,0,.010,0xd8c090,'lina'));
+  H.zwoj=grupa(()=>{for(let i=0;i<4;i++)daj('lina',new THREE.TorusGeometry(.105-.012*(i%2),.010,7,26).rotateX(PI/2),.006*(i%3),.012+i*.019,0,0,0,0,0xd8c090)});
+  /* podest, żeby ładunek nie stał na mokrej ziemi */
+  const p=sw(0,0,zH),g=W.grunt(p.x,p.z,D.y+1)-D.y-wy;H.g=g;for(const q of [-1,1])daj('drewno',klocek(.07,.09,.46),q*.26,g+.045,zH,0,0,0,CI);for(let i=0;i<4;i++)daj('drewno',decha(.70,.03,.105),0,g+.105,zH-.18+i*.12,0,0,0,0x9a7a54);przeszkody.push({x:p.x,z:p.z,r:.30});
+  H.zn={lina:zn('la cuerda','lina, sznur',0,0,zH,.14,{dal:18}),hak:zn('el gancho','hak',0,0,zH,.07),waga:zn('la pesa','odważnik',0,0,zO,.17,{dal:22}),lad:id==='paco'?zn('el saco','worek',0,0,zH,.27,{dal:22}):zn('la paca de heno','bela siana',0,0,zH,.36,{dal:24})}}
 function domyWsi(){for(const id in SZCZYT){const D=DOMY[id],e=SZCZYT[id],{wy,sz}=D;w(D.m,()=>w(macierz(e*sz/2,wy,0,e*PI/2),()=>{const k=D.o.drzwi;for(const q of [-1,1])daj('drewno',klocek(.08,.98,.07),q*.44,.52,.02,0,0,0,CI);daj('drewno',klocek(.96,.08,.07),0,1.0,.02,0,0,0,CI);daj('drewno',klocek(1.0,.07,.14),0,.03,.05,0,0,0,CI);
     for(let i=0;i<4;i++)daj('drewno',decha(.90,.03,.195),-.30+i*.20,.52,.025,PI/2,0,PI/2,odc(k));for(const h of [.24,.80])daj('drewno',klocek(.74,.07,.03),0,h,.05,0,0,0,k);for(const h of [.24,.80])daj('zelazo',klocek(.26,.03,.01),-.24,h,.07);daj('zelazo',obrecz(.035,.007,12),.28,.52,.06);
     // belka z bloczkiem i lina
     daj('drewno',klocek(.11,.13,1.45),0,1.12,.50,0,0,0,0x7a5a3c);kij(0,.66,.04,0,1.04,.62,.030,0x7a5a3c);w(macierz(0,.93,BL),()=>{daj('zelazo',walec(.010,.010,.14,6),0,.08,0);daj('drewno',toczony([[0,-.022],[KR+.018,-.022],[KR,-.006],[KR,.006],[KR+.018,.022],[0,.022]],26).rotateZ(PI/2),0,-.05,0,0,0,0,0x9a7048);daj('zelazo',walec(.012,.012,.09,8).rotateZ(PI/2),0,-.05,0);for(const q of [-1,1])daj('zelazo',klocek(.006,.20,.04),q*.034,-.02,0)});
-    const dl=id==='maria'?2.2:min(wy-1.0,3.4),lad=id==='maria'||id==='paco',zH=BL+KR,zO=BL-KR,od=lad?max(.9,dl-1.15):dl+.5;   // z przodu ładunek na haku, od strony ściany drugi koniec liny
+    S('el altillo','stryszek, poddasze na zapasy',0,.52,.1,.5,{dal:40});S('la polea','bloczek, krążek z liną',0,.88,BL,.18,{dal:26});
+    const zH=BL+KR,zO=BL-KR;   // z przodu ładunek na haku, od strony ściany drugi koniec liny
+    /* u Paca i Maríi lina chodzi: ruchome części zabiera stąd polea.js */
+    if(id==='paco'||id==='maria'){hak(id,D,zH,zO);return}
+    const dl=min(wy-1.0,3.4),od=dl+.5;
     kij(0,.88,zH,0,.90-dl,zH,.010,0xd8c090,'lina');kij(0,.88,zO,0,.88-od,zO,.010,0xd8c090,'lina');
-    daj('zelazo',obrecz(.022,.006,12).rotateY(PI/2),0,.885-dl,zH);daj('zelazo',obrecz(.040,.009,14,PI*1.45),0,.825-dl,zH,PI/2,0,-.7);
-    if(lad)odwazniki(.88-od,zO);else daj('lina',kul(.022,1,1.3,1),0,.87-od,zO,0,0,0,0xd8c090);
-    if(id==='maria')w(macierz(0,.785-dl-.42,zH,.3),()=>{daj('kolor',klocek(.62,.40,.40,1),0,0,0,0,0,0,0xd8b85a);for(let i=0;i<60;i++)daj('kolor',klocek(.10,.004,.005),(r()-.5)*.6,(r()-.5)*.41,(r()<.5?-1:1)*.202,0,0,(r()-.5)*1.6,odc(0xe6cc78,.25));for(const q of [-.18,.18]){daj('kolor',klocek(.012,.415,.415),q,0,0,0,0,0,0xb09050);kij(q,.205,0,0,.42,0,.007,0xd8c090,'lina')}S('la paca de heno','bela siana',0,0,.15,.36,{dal:24})});
-    /* worek: szyja związana sznurkiem, nad nią pętla, a dopiero w pętli hak – każda rzecz osobno, nic w nic nie wchodzi */
-    if(id==='paco')w(macierz(0,.785-dl-.72,zH,.5),()=>{daj('kolor',worekG(),0,0,0,0,0,0,0xdccfae);daj('kolor',toczony([[.205,.43],[.190,.455],[.120,.500],[.066,.535],[.056,.552],[.070,.580],[.105,.612],[.092,.618],[.040,.590],[0,.584]],22),0,0,0,0,0,0,0xdccfae);daj('lina',new THREE.TorusGeometry(.060,.010,7,18).rotateX(PI/2),0,.548,0,0,0,0,0xb08a50);daj('lina',new THREE.TorusGeometry(.060,.009,7,18).rotateX(PI/2),.002,.561,0,0,.08,0,0xb08a50);for(const q of [-1,1])kij(q*.058,.555,0,q*.006,.722,0,.008,0xb08a50,'lina')});
-    S('el altillo','stryszek, poddasze na zapasy',0,.52,.1,.5,{dal:40});S('la polea','bloczek, krążek z liną',0,.88,BL,.18,{dal:26});S('la cuerda','lina, sznur',0,.88-dl*(lad?.35:.6),zH,.14,{dal:18});S('el gancho','hak',0,.825-dl,zH,.07);if(lad)S('la pesa','odważnik',0,.88-od-.30,zO,.17,{dal:22});if(id==='paco')S('el saco','worek',0,.785-dl-.48,zH,.27,{dal:22})}))}
+    daj('zelazo',obrecz(.022,.006,12).rotateY(PI/2),0,.885-dl,zH);daj('zelazo',obrecz(.040,.009,14,PI*1.45),0,.825-dl,zH,PI/2,0,-.7);daj('lina',kul(.022,1,1.3,1),0,.87-od,zO,0,0,0,0xd8c090);
+    S('la cuerda','lina, sznur',0,.88-dl*.6,zH,.14,{dal:18});S('el gancho','hak',0,.825-dl,zH,.07)}))}
   // klapa w suficie: na strych wchodzi się od środka, po składanej drabince
   for(const id in DOMY){const D=DOMY[id];if(D.q.bezStrychu)continue;const y=(D.p2?D.wy-.10:D.h1)-.015,x=D.q.klapa?.[0]??-Math.sign(D.dx||1)*(D.A-1.0),z=D.q.klapa?.[1]??(D.p2?.2:-D.B+1.0);if(D.sch&&abs(x-D.sch.sx)<1.1)continue;const g=grupa(()=>w(D.m,()=>{for(const e of [-1,1]){daj('drewno',klocek(.86,.04,.07),x,y,z+e*.38,0,0,0,CI);daj('drewno',klocek(.07,.04,.70),x+e*.395,y,z,0,0,0,CI)}for(let i=0;i<4;i++)daj('drewno',decha(.70,.03,.175),x-.27+i*.18,y+.004,z,PI/2,0,0,odc(0xa88a64));daj('zelazo',obrecz(.035,.006,14),x,y-.045,z+.22);kij(x,y-.07,z+.22,x,y-.62,z+.22,.004,0xd8c8a0,'lina');wnT=id+(D.p2?'2':'');S('la trampilla del techo','klapa w suficie',x,y-.03,z,.34);wnT=''}));D.gr.add(g)}}
 /* trawa i kwiaty nie rosną przez kamienną podłogę ani w wychodku */
