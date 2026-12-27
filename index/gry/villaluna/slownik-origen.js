@@ -630,7 +630,17 @@ gratis|za darmo|łac. gratis
 temporal|chwilowy|łac. temporalis
 `;
 /* rzeczowniki z rodzajnikiem */
-export const RZECZOWN=`la capa|peleryna; warstwa|późnołac. cappa „okrycie głowy, płaszcz”
+export const RZECZOWN=`la encina|dąb ostrolistny|późnołac. ilicina, od ilex „dąb ostrolistny”
+el álamo|topola, zwłaszcza biała|pochodzenie niepewne
+el piñonero|pinia, sosna rodząca jadalne orzeszki|od piñón „orzeszek pinii”
+el pino piñonero|pinia|pino „sosna” + piñonero „rodząca orzeszki”
+el piñón|orzeszek pinii|od piña „szyszka”, łac. pinea
+el algarrobo|szarańczyn, drzewo chleba świętojańskiego|od algarroba, z arab. al-ḫarrūba
+la algarroba|strąk szarańczynu, chleb świętojański|z arab. al-ḫarrūba
+el madroño|drzewo truskawkowe i jego owoc|pochodzenie niepewne
+el envés|spodnia strona (liścia, tkaniny)|łac. inversum „odwrócone”
+el fruto|owoc (na drzewie lub krzewie); wynik|łac. fructus
+la capa|peleryna; warstwa|późnołac. cappa „okrycie głowy, płaszcz”
 la paz|pokój, spokój|łac. pax, pacis
 la pantalla|zasłona, osłona; ekran|prawdop. z katal. pantalla „osłona światła, abażur”
 el aplauso|brawa, oklaski|od aplaudir „klaskać”, łac. applaudere

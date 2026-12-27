@@ -1,4 +1,4 @@
-PRACUJĘ, ostatni znak 27.12 23:26 UTC, następny krok: wzory nowych gatunków drzew (`arboles.js`, `swiat.js`).
+PRACUJĘ, ostatni znak 27.12 23:36 UTC, następny krok: pomiar rysowań, dalekie odbitki, ścinanie, telefon.
 
 # Sesja „drzewa”: nowe gatunki
 Gałąź `claude/villaluna-drzewa`.
