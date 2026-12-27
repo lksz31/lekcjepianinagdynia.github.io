@@ -5,7 +5,7 @@
    P.nudo: ile jesteśmy winni Pedrowi (nikt tu już nie pisze, więc dług to supeł na sznurku). P.lapy: chwila wyjścia z wychodka, dopóki łapy nieumyte. */
 import * as X from './silnik.js';
 import * as W from './swiat.js';
-import {SIEDZENIA,brylaKrzesla,brylaSkrzynki,placu} from './asiento.js';
+import {deszcz} from './lluvia.js';import {SIEDZENIA,brylaKrzesla,brylaSkrzynki,placu} from './asiento.js';
 import {DOMY} from './izby.js';
 import {DOMOWNICY} from './familia.js';
 import {MESA,KRZESLA} from './mesa.js';
@@ -90,15 +90,15 @@ export function stworzAsientos({ja,P,S,nr,osoby,npc,LUDZIE,DZ,Z,poznaj,doSiebie,
     if(m||ja.law||ja.siedzi||ja.stol||ja.lezy||ja.drab)return;
     const b=wBudce();if(b){const x=b.sr.x-sin(b.k)*.44,z=b.sr.z-cos(b.k)*.44;return daje(patrzy(x,b.y+.42,z,1.6,.5,[.4,.25,.3]),()=>of('el retrete','wychodek, ustęp','Siéntate',()=>{if(b.otw)return doSiebie(LAPY.drzwi);const k=b.k;ja.law={x,z,y:b.y,k,wyj:{x:b.sr.x,z:b.sr.z},t:0,k0:ja.k,oc:1.14,wc:.01};ja.idzie=null}))}
     for(const o of wn?[]:budki()){const p=o.mis;if(!p||hypot(p.x-ja.x,p.z-ja.z)>3)continue;daje(patrzy(p.x,p.y+.70,p.z,2.3,.42,[.25,.2,.25]),()=>of('la palangana','miska do mycia','Lávate las manos',()=>zapasy.myj(V(p.x,p.y+.72,p.z),'lavarse las manos','myć ręce',['Me lavo las manos con agua y jabón.','Myję ręce wodą z mydłem.'],0)))}
-    for(const s of SIEDZENIA){if(abs(s.x-ja.x)>3.2||abs(s.z-ja.z)>3.2||abs(s.y-ja.y)>.7||s.key&&st().r[s.key]&&!s.npc)continue;let naj=null;for(const p of miejsca(s)){const d=hypot(p.x-ja.x,p.z-ja.z);if(!zajete(p.x,p.z,s.y)&&(!naj||d<naj.d))naj={...p,d}}if(!naj)continue;
+    for(const s of SIEDZENIA){if(abs(s.x-ja.x)>3.2||abs(s.z-ja.z)>3.2||abs(s.y-ja.y)>.7||s.key&&st().r[s.key]&&!s.npc||s.nie?.())continue;let naj=null;for(const p of miejsca(s)){const d=hypot(p.x-ja.x,p.z-ja.z);if(!zajete(p.x,p.z,s.y)&&(!naj||d<naj.d))naj={...p,d}}if(!naj)continue;
       daje(patrzy(naj.x,s.y+.45,naj.z,2.4,.42,[.24,.16,.24]),()=>of(...NAZWY[s.key&&st().r[s.key]?'caja':s.typ],'Siéntate',()=>siadaj(s,naj)))}}
   /* ---------- sąsiedzi na ławkach ---------- */
   const dzis=(()=>{let d=-1,l=[];return dz=>{if(d!==dz){d=dz;l=[];const b=SIEDZENIA.filter(s=>s.sz===.43);for(const [i,[id,h]] of ODPOCZYNEK.entries())if(los(i,dz,'odp')<.45&&b.length){const s=b[los(id,dz,'l')*b.length|0],m=miejsca(s)[los(id,dz,'m')<.5?0:1];l.push({id,h0:h+los(id,dz,'h')*.25,s,m})}}return l}})();
   const siadl={},byl={};let przy=0;
-  const slot=(id,C)=>dzis(C.dz).find(e=>e.id===id&&C.h>=e.h0&&C.h<e.h0+TRWA),przed=e=>({x:e.m.x+sin(e.s.k)*.72,z:e.m.z+cos(e.s.k)*.72});
+  const mokro=C=>{const d=deszcz(C.dz,C.h);return d.pada>0||d.idzie!=null&&d.idzie<.4||d.po<1},slot=(id,C)=>mokro(C)?undefined:dzis(C.dz).find(e=>e.id===id&&C.h>=e.h0&&C.h<e.h0+TRWA),przed=e=>({x:e.m.x+sin(e.s.k)*.72,z:e.m.z+cos(e.s.k)*.72});
   function plan(id,C){if(!BY)return null;const e=slot(id,C);if(!e||!C.proba&&(byl[id]===C.dz||zajete(e.m.x,e.m.z,e.s.y)&&!siadl[id]))return null;return{...przed(e),k:e.s.k,dokl:1}}
   function sadzaj(dt){const C={h:S().h,dz:S().dz};for(const e of dzis(C.dz)){const q=npc[e.id];if(!q||siadl[e.id]||slot(e.id,C)!==e||byl[e.id]===C.dz||window.BEZ_SPACERU)continue;if(cel(e.id)||q.cel||q.siad||q.siadQ||q.iz||q.tr||q.zaj||rozm(e.id))continue;const p=przed(e);if(hypot(q.x-p.x,q.z-p.z)>.4||zajete(e.m.x,e.m.z,e.s.y))continue;siadl[e.id]=e;byl[e.id]=C.dz;usiadz(e.id,{x:e.m.x,z:e.m.z,k:e.s.k})}
-    for(const id in siadl){const e=siadl[id],q=npc[id];if(C.dz!==byl[id]||C.h>e.h0+TRWA&&!rozm(id)||cel(id)){delete siadl[id];wstan(id);continue}
+    for(const id in siadl){const e=siadl[id],q=npc[id];if(C.dz!==byl[id]||(C.h>e.h0+TRWA||mokro(C))&&!rozm(id)||cel(id)){delete siadl[id];wstan(id);continue}
       if(!q.siad||rozm(id)||ja.jask)continue;const d=hypot(q.x-ja.x,q.z-ja.z),zn=S().dz+id;
       if(ja.law&&d<1.1){przy+=dt;if(przy>4&&P.cercaZ!==zn&&CERCA[id]){P.cercaZ=zn;lubGo(id,.3);zapisz();rzuca(id,...CERCA[id],1)}}
       else if(d<4.2&&corro.poziom(id)>=0&&P.sitioZ!==S().dz&&!otwarte()&&!ja.law){const m=miejsca(e.s).find(m=>hypot(m.x-e.m.x,m.z-e.m.z)>.3);if(m&&!zajete(m.x,m.z,e.s.y)){P.sitioZ=S().dz;zapisz();rzuca(id,...HAY_SITIO,1)}}}

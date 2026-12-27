@@ -262,6 +262,8 @@ Hay palomas en tu tejado.|las palomas|gołębie|palomas paloma tejado pájaros
 ¿Cómo se llamaba tu padre?|tu padre|twój tata|nombre llamar elias
 ¿Por qué hay una muela en el cementerio?|la muela|kamień młyński|piedra molino tumba padre
 ¿Quién sabía si iba a llover?|la lluvia|deszcz|llover saber rodilla
+¿Va a llover?|llover|padać|lluvia nube nubes tiempo mojar agua paraguas
+¿Te ayudo con las sillas?|las sillas|krzesła|ayudo ayudar ayuda silla sillas pizarra pizarras tapar cubrir guardar meter lona
 ¿Cuántos años llevó tu padre el molino?|el molino|młyn|padre años cincuenta
 Hay cuarenta y siete rayas en la puerta.|las rayas|kreski|puerta cuarenta siete
 ¿Quién te enseñó a escuchar el viento?|el viento|wiatr|escuchar enseñar fermin

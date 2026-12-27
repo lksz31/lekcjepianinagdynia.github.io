@@ -280,7 +280,8 @@ este|wschód (kierunek)|staroang. east przez francuski
 oeste|zachód (kierunek)|ang. west
 `;
 /* przymiotniki i zaimki: końcówki -o, -a, -os, -as albo -e, -es */
-export const PRZYM=`mágico|magiczny|łac. magicus, z greki; la palabra mágica to „proszę”
+export const PRZYM=`pegajoso|klejący, lepki|od pegar „kleić”, z łac. picare „smołować” (pix „smoła”)
+mágico|magiczny|łac. magicus, z greki; la palabra mágica to „proszę”
 formal|porządny, grzeczny, poważny|łac. formalis, od forma „kształt”
 independiente|niezależny|łac. in- „nie” + dependere „zwisać, zależeć”
 viajero|podróżny, wędrowny|od viaje „podróż”

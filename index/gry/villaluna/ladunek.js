@@ -10,6 +10,8 @@ import {LEZA} from './chodzenie.js';
 const {THREE,V,grupa,scena,cele,przeszkody,mix,kl}=X,{sin,cos,atan2,hypot,abs,max,min,PI}=Math;
 /* t → {es, pl – nazwa · w,h,d – szerokość, wysokość, głębokość · bud – budowa, podstawa w y=0 · dl – długi (kłoda) · dla, komu, dzieki, monety} */
 export const RODZAJE={};
+/* „Ponlo” przy „el cesto”, „Ponla” przy „la silla”, „Ponlos”, „Ponlas” */
+export const rodz=(es,t)=>{const m=/^(las|la|los|una|unas|unos) /.exec(es)?.[1];return m?t.replace(/lo$/,'l'+(m[0]==='l'?m.slice(1):m.slice(2))):t};
 export const rodzaj=(t,o)=>{const p=V(0,-999,0);RODZAJE[t]={...o,cel:p};cele.push({es:o.es,pl:o.pl,p,q:p,r:max(o.w,o.h,o.d)*.55,dal:22,zyje:1});return RODZAJE[t]};
 /* bryla(q): rzecz, która wygląda inaczej zależnie od sztuki (krzesło w kolorze, jaki miało w domu) */
 const wzory={},bryla=(t,q)=>RODZAJE[t].bryla?RODZAJE[t].bryla(q):(wzory[t]??=grupa(RODZAJE[t].bud)).clone();
@@ -79,7 +81,7 @@ export function stworzLadunek({ja,S,nr,osoby,npc,gosc,zrob,rozglos,dar,powiedz,w
     if(naPlatformie(x,z,-.18)&&abs(winda.y-y)<.15){_a.set(x,winda.y,z);winda.gr.updateMatrixWorld();winda.gr.worldToLocal(_a);return{x,y,z,p:1,lx:_a.x,lz:_a.z}}return{x,y,z}}
   const nazwa=t=>[RODZAJE[t].es,RODZAJE[t].pl];
   const T={
-    RODZAJE,podDrzwiami,mam,regula,host,dodaj,tyk,wpis,naWozie,waga,miejsce,nesie,
+    RODZAJE,podDrzwiami,mam,regula,host,dodaj,usunRzecz(l){delete L().r[l];waga()},tyk,wpis,naWozie,waga,miejsce,nesie,
     tempo:()=>mamE()?.72:1,
     /* to, co trzyma osoba patrząca własnymi oczami, i dwa punkty, za które to trzyma */
     dlonie(){const e=mamE(),o=e&&ob[e[0]];if(!o||ja.ap)return null;const R=RODZAJE[e[1].t],s=sin(ja.k),c=cos(ja.k),z=R.dl?.74:.50+R.d*.5,wa=R.dl&&kam.aspect<1,y=kam.position.y-(wa?.80:R.dl?.66:.50)-R.h*.55+.10*kl(-ja.g,-.3,.8)+sin(ja.krok*2)*.008;o.g.position.set(kam.position.x+s*z,y,kam.position.z+c*z);o.g.rotation.set(0,ja.k+(R.dl?PI/2:R.przod?PI:0),0);
@@ -102,11 +104,11 @@ export function stworzLadunek({ja,S,nr,osoby,npc,gosc,zrob,rozglos,dar,powiedz,w
     cel(id){for(const [,q] of wpis())if(q.m==='n'&&q.id===id&&q.za==null){if(q.na)return{x:q.na[0]+.6,z:q.na[1],k:-PI/2,v:1.45};const d=W.DRZWI[q.do||id];return{x:d.x,z:d.z,k:d.k,v:1.7}}return null},
     oferty(daje,patrzy,of){const m=mam();
       if(m){const [es,pl]=nazwa(m.t),R=RODZAJE[m.t];
-        for(const id in LUDZIE){const q=npc[id];if(!q||!q.jest||q.lodz||!razem(q))continue;const s=patrzy(q.x,q.y+q.h*.6,q.z,3.2,.6,[q.h*.45,q.h*.35,.55]);patrzy.p=[q.x,q.y+q.h*.12,q.z];daje(s,()=>of(LUDZIE[id].i,LUDZIE[id].pl,R.dla?'Dáselo':'Hablar',()=>R.dla?daj(id,m):zagadaj(id)))}
-        for(const [i] of (S().wozy||[]).entries()){const o=wozy.widok(i);if(!o||abs(o.y-ja.y)>1.6)continue;daje(patrzy(o.x,o.y+.75,o.z,2.7,.62,[.35,.4,.75])*1.02,()=>of(es,pl,pelny(i,m.t)?'En el carro no cabe nada más':'Ponlo en el carro',()=>{if(pelny(i,m.t))return kartka('En el carro no cabe nada más.');DZ.stuk();zrob('lad',{co:'woz',id:m.id,i})}))}
-        const p=miejsce();if(p){/* tuż pod nogami kartka wypadłaby poza ekran */patrzy.p=hypot(p.x-ja.x,p.z-ja.z)>1.3?[p.x,p.y+.12,p.z]:null;daje(.3,()=>of(es,pl,'Ponlo aquí',()=>{const p=miejsce();if(!p)return;DZ.stuk();zrob('lad',{co:'poloz',id:m.id,x:p.p?p.lx:p.x,y:p.y,z:p.p?p.lz:p.z,k:p.p?ja.k-winda.gr.rotation.y+(R.dl?PI/2:0):ja.k+(R.dl?PI/2:0),...(p.p?{p:1}:{})})}))}return}
+        for(const id in LUDZIE){const q=npc[id];if(!q||!q.jest||q.lodz||!razem(q))continue;const s=patrzy(q.x,q.y+q.h*.6,q.z,3.2,.6,[q.h*.45,q.h*.35,.55]);patrzy.p=[q.x,q.y+q.h*.12,q.z];daje(s,()=>of(LUDZIE[id].i,LUDZIE[id].pl,R.dla?rodz(es,'Dáselo'):'Hablar',()=>R.dla?daj(id,m):zagadaj(id)))}
+        for(const [i] of (S().wozy||[]).entries()){const o=wozy.widok(i);if(!o||abs(o.y-ja.y)>1.6)continue;daje(patrzy(o.x,o.y+.75,o.z,2.7,.62,[.35,.4,.75])*1.02,()=>of(es,pl,pelny(i,m.t)?'En el carro no cabe nada más':rodz(es,'Ponlo')+' en el carro',()=>{if(pelny(i,m.t))return kartka('En el carro no cabe nada más.');DZ.stuk();zrob('lad',{co:'woz',id:m.id,i})}))}
+        const p=miejsce();if(p){/* tuż pod nogami kartka wypadłaby poza ekran */patrzy.p=hypot(p.x-ja.x,p.z-ja.z)>1.3?[p.x,p.y+.12,p.z]:null;daje(.3,()=>of(es,pl,rodz(es,'Ponlo')+' aquí',()=>{const p=miejsce();if(!p)return;DZ.stuk();zrob('lad',{co:'poloz',id:m.id,x:p.p?p.lx:p.x,y:p.y,z:p.p?p.lz:p.z,k:p.p?ja.k-winda.gr.rotation.y+(R.dl?PI/2:0):ja.k+(R.dl?PI/2:0),...(p.p?{p:1}:{})})}))}return}
       for(const [id,q] of wpis()){const o=ob[id];if(!o||!o.g.visible||!'zwpb'.includes(q.m))continue;if(abs(o.s.x-ja.x)>4||abs(o.s.z-ja.z)>4||abs(o.s.y-ja.y-.6)>1.7)continue;const R=RODZAJE[q.t];
-        daje(patrzy(o.s.x,o.s.y,o.s.z,q.m==='b'?3.3:2.7,.5,[R.h*.5,R.h*.5,R.dl?.42:max(.26,R.w*.7)])*(q.m==='w'?1.05:1.01),()=>of(...nazwa(q.t),q.m==='b'?'Descárgalo':'Cógelo',()=>{if(R.stop?.(q))return;DZ.stuk();poznaj(...nazwa(q.t),null,true);zrob('lad',{co:'wez',id});R.wziete?.(q)}))}},
+        daje(patrzy(o.s.x,o.s.y,o.s.z,q.m==='b'?3.3:2.7,.5,[R.h*.5,R.h*.5,R.dl?.42:max(.26,R.w*.7)])*(q.m==='w'?1.05:1.01),()=>of(...nazwa(q.t),rodz(nazwa(q.t)[0],q.m==='b'?'Descárgalo':'Cógelo'),()=>{if(R.stop?.(q))return;DZ.stuk();poznaj(...nazwa(q.t),null,true);zrob('lad',{co:'wez',id});R.wziete?.(q)}))}},
     wiesc(t){const R=RODZAJE[t];if(!R)return;wdzieczny?.(t);const [es,pl]=R.dzieki;setTimeout(()=>rzuca(R.dla,es,pl),350)},
     /* „dla kogo to jest?”: o rzecz, którą się trzyma albo ma tuż obok */
     opcje(id){const m=mam(),bl=m?[m.t]:[...new Set(wpis().filter(([i,q])=>'zwp'.includes(q.m)&&ob[i]&&hypot(ob[i].s.x-ja.x,ob[i].s.z-ja.z)<9).map(([,q])=>q.t))];return bl.filter(t=>RODZAJE[t].dla).slice(0,2).map(t=>{const R=RODZAJE[t];return{es:R.pyt[0],pl:R.pyt[1],f:()=>mow(id,...(R.dla===id?R.moje:R.komu))}})},
