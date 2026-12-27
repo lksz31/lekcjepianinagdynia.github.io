@@ -1,4 +1,4 @@
-SKOŃCZONE, ostatni znak 27.12 22:50 UTC. Haki wydane jako v=157; niczego nie mam w toku.
+PRACUJĘ, ostatni znak 27.12 22:55 UTC, następny krok: osoba grająca sama ciągnie linę (`polea.js`, wiersze w `gra.js`), potem haki przy pozostałych domach z gospodarzem (`zapasy.js`).
 
 # Sesja C (pomocnicza)
 
