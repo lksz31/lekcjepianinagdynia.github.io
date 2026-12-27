@@ -30,7 +30,7 @@ function stempel(n,R,s,sila=1){const c=plotno(R*2.3|0,R*2.3|0),g=c.getContext('2
 /* gdzie leżą stemple na kopercie: [x, y, promień, obrót], w kolejności podróży */
 export const SELLOS=['luna','ancla','tren','palmera','mano'];
 const GDZIE={luna:[652,184,96,-.22],ancla:[700,322,92,.18],tren:[570,398,98,-.12],palmera:[436,326,94,.16],mano:[300,396,96,-.10]};
-function koperta(g){papier(g,W,H,5);
+function koperta(g,bez){papier(g,W,H,5);if(bez)return;
   /* znaczek: łódka na wodzie, ząbkowane brzegi */const x0=684,y0=44,a=132,b=160;g.save();g.translate(x0+a/2,y0+b/2);g.rotate(.03);g.fillStyle='#f7efdb';g.shadowColor='rgba(60,40,20,.35)';g.shadowBlur=6;g.fillRect(-a/2,-b/2,a,b);g.shadowBlur=0;g.fillStyle='#d9a877';g.fillRect(-a/2+12,-b/2+12,a-24,b-24);g.fillStyle='#7f9a86';g.fillRect(-a/2+12,18,a-24,b/2-30);g.fillStyle='#6a3b2a';luk(g,[[-34,14],[34,14],[22,32],[-22,32]]);g.closePath();g.fill();g.fillStyle='#f7efdb';luk(g,[[-3,10],[-3,-44],[-32,6]]);g.closePath();g.fill();luk(g,[[4,10],[4,-34],[26,6]]);g.closePath();g.fill();g.fillStyle='#e6d8ba';for(let i=0;i<9;i++)for(const q of [-1,1]){g.beginPath();g.arc(-a/2+i*a/8,q*b/2,5,0,7);g.fill()}for(let i=0;i<11;i++)for(const q of [-1,1]){g.beginPath();g.arc(q*a/2,-b/2+i*b/10,5,0,7);g.fill()}g.restore()}
 /* późniejszy stempel wyciska farbę wcześniejszego: tam, gdzie przechodzi jego kreska, dolna jest przerwana */
 function warstwa(g,n,i){const [x,y,R,k]=GDZIE[n],s=stempel(n,R,31+i*7,.96),m=s.width/2,t=plotno(W,H),q=t.getContext('2d');q.translate(x,y);q.rotate(k);for(const [dx,dy] of [[-4,0],[4,0],[0,-4],[0,4],[3,3],[-3,-3],[3,-3],[-3,3]])q.drawImage(s,dx-m,dy-m);q.setTransform(1,0,0,1,0,0);return{t,rys:c=>{c.save();c.translate(x,y);c.rotate(k);c.drawImage(s,-m,-m);c.restore()}}}
@@ -75,6 +75,9 @@ const WZ={sobre:[W,H,.62],sobreI:[430,H,.42],sobreD:[430,H,.42],trece:[W,H,.60],
 export const jestCarta=n=>n in WZ;
 export function obrazekCarta(n){const [w,h,s]=WZ[n],c=plotno(w,h),g=c.getContext('2d');c.className='skrawek';c.dataset.s=s;c.setAttribute('aria-label','la carta');
   if(n.startsWith('sobre')){const x=n==='sobreI'?170:n==='sobreD'?W-430:0;g.translate(-x,0);koperta(g);g.drawImage(stemple(),0,0)}else if(n==='trece')tyl(g);else if(n==='hebilla'){papier(g,w,h,21,'#dcc28c');klamra(g,170,150,1.7)}else if(n==='ceniza')popiol(g,w,h);return c}
+/* zwykła koperta (listy od babci): 'bez' – jeszcze bez znaczka, a inaczej stemple, które już na niej są; adresu nie widać, bo pismo odeszło */
+export function kopertaC(l){const c=plotno(W,H),g=c.getContext('2d'),b=l.includes('bez');c.className='skrawek';c.setAttribute('aria-label','el sobre');koperta(g,b);if(!b)l.forEach((n,i)=>{const s=stempel(n,92,77+i*5,.96),m=s.width/2;g.save();g.translate(i?452:664,i?236:196);g.rotate(i?-.2:.16);g.drawImage(s,-m,-m);g.restore()});
+  g.strokeStyle='rgba(90,72,44,.10)';g.lineCap='round';for(let i=0;i<3;i++){g.lineWidth=16-i*3;luk(g,[[250,300+i*56],[560-i*60,296+i*56]]);g.stroke()}return c}
 /* kartka rozmowy rysuje się od nowa po każdej zmianie atrybutu */
 export function swiatlo(ile,widzi){const c=plotno(W,H),g=c.getContext('2d'),t0=performance.now();c.className='skrawek';c.dataset.s=.72;c.setAttribute('aria-label','la carta');const rys=()=>{kartkaPodSwiatlo(g,ile(),widzi,(performance.now()-t0)/1000);c.dataset.k=(+c.dataset.k||0)+1};rys();document.fonts?.load?.(`700 ${DUZE}px Caveat`).then(rys,()=>{});
   const i=setInterval(()=>{if(c.isConnected)rys();else if(performance.now()-t0>1500)clearInterval(i)},140);return c}

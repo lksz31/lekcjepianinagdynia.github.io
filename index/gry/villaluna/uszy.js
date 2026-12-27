@@ -15,7 +15,7 @@ export function stworzMiare(P,zapisz){
     /* zwykła głośność tej osoby, gdy gra już ją zna */zwykle(){const g=P.glosn;return g?.n>2?g.t:undefined}}}
 export function stworzUszy({P,zapisz,Sluch,Lektor,ja,npc,LUDZIE,wolno,slyszy,znane=()=>false,zaRogiem=()=>false,mow,wolanie}){
   const ucho=Sluch.ucho,miara=stworzMiare(P,zapisz);/* db – głośność wypowiedzi, szum – tło, szczyt – najwyższa próbka */let akt=false,zgoda=false,zeg=0,ost=null;
-  if(ucho&&navigator.permissions?.query)navigator.permissions.query({name:'microphone'}).then(p=>{const u=()=>{zgoda=p.state==='granted'};u();p.onchange=u}).catch(()=>{});
+  if(ucho){ucho.zwykle=miara.zwykle;ucho.gluche=()=>Lektor().trwa()}if(ucho&&navigator.permissions?.query)navigator.permissions.query({name:'microphone'}).then(p=>{const u=()=>{ucho.zgoda=zgoda=p.state==='granted'};u();p.onchange=u}).catch(()=>{});
   const imiona=()=>Object.keys(LUDZIE).flatMap(id=>npc[id]?[[id,brzmi(LUDZIE[id].i.replace(/^(El|La|Tía|Tío|Don|Doña) /i,'')).split(' ')[0]]]:[]);
   /* imię na początku albo na końcu zdania; zwraca osobę i zdanie bez imienia */
   function zImienia(t){const w=t.trim().split(/\s+/),b=w.map(x=>brzmi(x.replace(/[^\p{L}]+/gu,''))),im=imiona();
@@ -37,7 +37,7 @@ export function stworzUszy({P,zapisz,Sluch,Lektor,ja,npc,LUDZIE,wolno,slyszy,zna
   /* ktoś stoi przy tablicy albo pod szyldem i mówi, ale nie do deski: woła sąsiada po imieniu albo się wita */
   function doKogos(t){const k=kto(t||'',ZASIEG.zwykle);if(!k||k.jak!=='imie'&&!POWIT.test(brzmi(t).trim()))return false;const r=uslysz(t);return !!r&&!r.nic&&!r.nikt}
   const mozna=()=>!!ucho&&!ucho.blad&&P.tlo!==0&&!P.reka&&Sluch.samMik()&&(zgoda||Sluch.mialMik())&&(ucho.gotowe||!navigator.connection?.saveData)&&!document.hidden&&!Sluch.ktoSlucha()&&wolno();
-  function stop(od=4000){if(!akt)return;akt=false;ucho.stop(od)}
-  Sluch.naZajecie=()=>stop(0);
+  function stop(od=12000){if(!akt)return;akt=false;ucho.stop(od)}
+  /* zaczyna się rozmowa: własny słuch gry bierze ten sam, otwarty mikrofon; usłudze przeglądarki trzeba go oddać od razu */Sluch.naZajecie=()=>stop(Sluch.stan().wlasny?30000:0);
   function start(){akt=true;ucho.start((t,tekst,d)=>{if(!akt||t!=='kon')return;const g=d.db===undefined?'zwykle':miara.ocen(d.db,d.szum,d.szczyt);if(d.db!==undefined&&!(d.obce>.5))miara.ucz(d.db);uslysz(tekst,{glos:g,obce:d.obce||0})},{tlo:1,zwykle:miara.zwykle,gluche:()=>Lektor().trwa()}).then(ok=>{if(!ok)akt=false}).catch(()=>{akt=false;zeg=20})}
   return{tyk(dt){zeg-=dt;if(zeg>0)return;zeg=.35;const m=mozna();if(m&&!akt)start();else if(!m&&akt)stop()},uslysz,doKogos,zgoda:()=>zgoda||!!Sluch.mialMik(),kto,zImienia,miara,stan:()=>({akt,zgoda,mozna:mozna(),ost,glosn:P.glosn,db:ucho?.db,szum:ucho?.szum})}}
