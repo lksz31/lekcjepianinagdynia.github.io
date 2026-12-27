@@ -242,6 +242,7 @@ Traigo pescado y marisco.|el marisco|owoce morza|vender pescado almejas ostras m
 ¿Por qué hay tanta hierba vacía?|la hierba|trawa|sitio vacio cementerio
 ¿Vas mucho al cementerio?|el cementerio|cmentarz|teresa tumba flores visitar
 ¿Quién hizo el muelle?|el muelle|pomost|hacer construir padre
+¿Por qué se sienta así tu gata?|la hogaza|bochenek|sienta sentada gata gato pan hogaza así rara
 ¿Cómo se llaman tus gatos?|el gato|kot|llaman gatos gatitos nombre
 ¿Cómo se llama tu gato?|el gato|kot|llama gato negro nombre
 ¿Tu gata es blanca o gris?|la gata|kotka|gata blanca gris color

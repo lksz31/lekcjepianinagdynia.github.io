@@ -1003,3 +1003,4 @@ N1002|luis|Es un carguero. Va del oeste al norte, cargado de madera.|barcos-lejo
 N1003|luis|Es un velero. Va hacia el sur con el viento de lado.|barcos-lejos-dane.js
 N1004|luis|Una goleta. Se llama así porque tiene dos mástiles o más.|barcos-lejos-dane.js
 N1005|luis|Son pesqueros. Pescan de noche, con luz, y duermen de día.|barcos-lejos-dane.js
+N1006|paco|Cree que es un pan. Una mañana casi le puse precio.|gatos.js
