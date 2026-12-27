@@ -8,7 +8,7 @@
 import * as X from './silnik.js';
 import * as W from './swiat.js';
 import {MIEJSCE,SCHOWKI} from './obejscia.js';
-import {krzeslo,siedzisko} from './asiento.js';
+import {siedzisko} from './asiento.js';
 import {CUDZE} from './dzialka.js';
 import {bezKwiatow} from './izby.js';
 import {sl} from './slowa.js';
@@ -23,12 +23,15 @@ import {SIENTATE,EN_CLASE,NO_SE,ROBI,ENTIENDES,ENT_ODP,ENT_SI,ENT_NO,AHORA_TU,DE
 const {THREE,V,w,macierz,daj,grupa,klocek,walec,decha,rng,dotyk,scena,przeszkody,tu}=X,{sin,cos,PI,abs,hypot,min,max,atan2,exp}=Math;
 /* układ klasy: +z w stronę krzeseł (na zachód), +x to prawa ręka kogoś, kto siedzi i patrzy na tablice */
 const O={x:-10.4,z:28.5,k:-PI/2},SR={x:-12.6,z:28.5},sw=(x,z)=>({x:O.x+x*cos(O.k)+z*sin(O.k),z:O.z-x*sin(O.k)+z*cos(O.k)}),kat=(a,b)=>atan2(b.x-a.x,b.z-a.z);
-const DOL=.36,TAB=[[-1.16,.22],[1.16,-.22]].map(([x,r])=>({...sw(x,0),k:O.k+r})),LUZ={...sw(0,.30),k:O.k};
+export const DOL=.36;export {WY,SZ};
+const TAB=[[-1.16,.22],[1.16,-.22]].map(([x,r])=>({...sw(x,0),k:O.k+r})),LUZ={...sw(0,.30),k:O.k};
 const KRZ={nico:[-1.42,2.35],trini:[1.42,2.35]},MOJE=[[-.46,2.72],[.46,2.72]];
 const przodem=(x,z)=>kat(sw(x,z),sw(x*.25,0)),siedz=([x,z])=>{const p=sw(x,z),k=przodem(x,z);return{...p,k}};
 const DEBY=[[-16.1,28.9,1.5,.4],[-13.3,33.1,1.25,2.1]];
 CUDZE.push([-13.2,28.9,5.5,'Aquí dan clase los niños.','Tu dzieci mają lekcje.']);
 let yT=[0,0];
+/* cztery krzesła i dwie tablice: rysuje je i przed deszczem chowa refugio.js; tu powstaje miejsce, przeszkoda i siedzisko */
+export const SILLAS=[],PIZARRAS=()=>TAB.map((t,n)=>({...t,y:yT[n]}));
 /* ---------- miejsce: woła zbuduj() w swiat.js ---------- */
 export function parque(){const r=rng(618),y=(x,z)=>W.ziemia(x,z);
   for(const [x,z,s,k] of DEBY){W.drzewo(1,x,z,s,k);przeszkody.push({x,z,r:.25*s})}
@@ -44,8 +47,8 @@ export function parque(){const r=rng(618),y=(x,z)=>W.ziemia(x,z);
       sl([['la pizarra','tablica szkolna',0,yc,.05,.6],['la tiza','kreda',n?.08:-.12,DOL-.01,.08,.10],...(n?[['la esponja','gąbka',-.42,DOL+.01,.08,.09]]:[])]);
       for(const q of [-.5,0,.5]){const p=V(q,0,0).applyMatrix4(tu());przeszkody.push({x:p.x,z:p.z,r:.20})}})});
   /* krzesła */
-  for(const id in KRZ){const m=siedz(KRZ[id]);w(macierz(m.x,y(m.x,m.z),m.z,m.k,0,0,.8),()=>krzeslo(id==='nico'?0x8fa070:0xb07a5a));przeszkody.push({x:m.x,z:m.z,r:.17})}
-  for(const q of MOJE){const m=siedz(q);w(macierz(m.x,y(m.x,m.z),m.z,m.k),()=>{krzeslo(0x8a6a48);siedzisko({typ:'silla',stala:1,esc:1});sl([['la silla','krzesło',0,.5,0,.34]])});przeszkody.push({x:m.x,z:m.z,r:.19})}
+  for(const id in KRZ){const m=siedz(KRZ[id]),prz={x:m.x,z:m.z,r:.17};przeszkody.push(prz);SILLAS.push({...m,y:y(m.x,m.z),s:.8,kol:id==='nico'?0x8fa070:0xb07a5a,prz})}
+  for(const q of MOJE){const m=siedz(q);let sied;w(macierz(m.x,y(m.x,m.z),m.z,m.k),()=>{sied=siedzisko({typ:'silla',stala:1,esc:1})});const prz={x:m.x,z:m.z,r:.19};przeszkody.push(prz);SILLAS.push({...m,y:y(m.x,m.z),s:1,kol:0x8a6a48,prz,sied})}
   const miejsce=(n,x,z,k)=>{const p=sw(x,z);MIEJSCE[n]={...p,k,y:0};X.WYDEPTANE.push([p.x,p.z,1.7])};
   {const t=TAB[1],s={x:t.x+sin(t.k)*.52,z:t.z+cos(t.k)*.52};MIEJSCE.luis1={...s,k:t.k+PI,y:0}}miejsce('parque1',-3.3,1.9,O.k+.5);miejsce('parque2',3.2,1.2,O.k-.4);
   for(const [x,z,q] of [[0,1.6,2.6],[0,3.2,2.2],[-1.6,1.2,1.8],[1.6,1.2,1.8],[-2.6,3.0,1.5],[-4.2,3.2,1.3]]){const p=sw(x,z);X.WYDEPTANE.push([p.x,p.z,q])}

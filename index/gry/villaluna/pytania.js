@@ -125,7 +125,7 @@ export function stworzPytania(G){
     if(ma('estas triste','estas enfadado','estas enfadada','estas contento','estas contenta','eres feliz'))return O(lubie<-3?'Contigo, un poco.':'A ratos. Como todo el mundo.',{bo:'No lo sé. A veces falta algo y no sé qué es'});
     // świat dookoła
     if(ma('que hora es','tienes hora','la hora'))return O(`${godzina(h)}, más o menos.`,{bo:'Lo dice la torre'});
-    if(ma('que tiempo','va a llover','hace frio','hace calor','hace sol','el tiempo'))return O(h<7||h>20?'Refresca por la noche. Ponte algo.':h<11?'Ahora se está bien. Luego apretará el sol.':h<18?'Hace sol. Busca la sombra.':'Está bajando el sol. Es la mejor hora.',{bo:'Me lo dicen las nubes'});
+    if(ma('que tiempo','va a llover','hace frio','hace calor','hace sol','el tiempo'))return O(!ma('hace frio','hace calor')&&G.pogoda?.()||(h<7||h>20?'Refresca por la noche. Ponte algo.':h<11?'Ahora se está bien. Luego apretará el sol.':h<18?'Hace sol. Busca la sombra.':'Está bajando el sol. Es la mejor hora.'),{bo:'Me lo dicen las nubes'});
     if(ma('donde estamos','como se llama este pueblo','que pueblo','que lugar'))return O('En Villaluna. Mar delante, montaña detrás y todos en medio.');
     if(ma('que ano','en que ano','que dia es','que fecha'))return O('Es verano. Con eso basta, ¿no?',{bo:'El calendario de Rosa solo tiene dibujos'});
     if(ma(/ (coche|coches|autobus|tren|carretera|gasolina) /))return O(z(['Aquí no entran coches. El puente es estrecho y nosotros no tenemos prisa.','El último coche se quedó antes del puente. Ahora viven gallinas dentro, creo.','¿Un coche? Inés tiene bicicleta y Marina, barca. Con eso llegamos a todo.'],id,rozm),{bo:'Porque el puente es de madera y tiene su carácter'});

@@ -21,6 +21,8 @@ hay que + infinitivo|trzeba coś zrobić|hay que +inf|hay=jest, que=że
 había que + infinitivo|trzeba było coś zrobić|había que +inf|había=było, que=że
 ir a + infinitivo|zaraz coś zrobić, mieć zamiar|ir a +inf|ir=iść, a=do
 volver a + infinitivo|zrobić coś jeszcze raz|volver a +inf|volver=wracać, a=do
+baja la lona|opuść płachtę|baja la lona|bajar=opuszczać, schodzić, la=ta, lona=płachta
+recoge la lona|zwiń płachtę|recoge la lona|recoger=zbierać, zwijać, la=ta, lona=płachta
 empezar a + infinitivo|zaczynać coś robić|empezar a +inf|empezar=zaczynać, a=do
 aprender a + infinitivo|uczyć się coś robić|aprender a +inf|aprender=uczyć się, a=do
 ayudar a + infinitivo|pomagać coś zrobić|ayudar a +inf|ayudar=pomagać, a=do

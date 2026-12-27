@@ -8,6 +8,7 @@ import * as W from './swiat.js';
 import {kij,obrecz} from './obejscia.js';
 import {ZAJECIA} from './zajecia.js';
 import {SZNURY,RZECZY,PRANIE} from './colada-dane.js';
+import {deszczDnia} from './lluvia.js';
 const {THREE,V,daj,grupa,klocek,walec,kl,mix,scena}=X,{sin,cos,PI,abs,max,min,hypot,atan2,sqrt}=Math;
 const gl=u=>{u=kl(u,0,1);return u*u*(3-2*u)},kat=(a,b)=>atan2(sin(a-b),cos(a-b)),_v=V(),_w=V();
 /* sznur wieszają teraz naprawdę, więc znika losowe zajęcie z jedną szmatką */
@@ -31,7 +32,7 @@ export function stworzColada(G){
   const {npc,ja,P,LUDZIE,zapisz,mow,doSiebie,lubGo,poznaj,zrob}=G,S=()=>G.S(),L_={},_i=new THREE.Matrix4();let T=0;
   /* szelest tkaniny (i trzask klamerki), słychać go tylko z bliska */
   const szel=(o,klam)=>{const g=1-hypot(o.x-ja.x,o.z-ja.z)/10;if(g<=0)return;graj('szelest',.05*g,{v:.8,dl:.5});if(klam)graj('noz',.08*g,{v:1.3})};
-  const dzien=()=>S().dz-(S().h<5?1:0),pierze=(L,dz)=>dz>0&&(dz+L.o.od)%2===0,HD=L=>{const h=S().h;return h<5?h+24:h};
+  const dzien=()=>S().dz-(S().h<5?1:0),/* przed deszczem zbiera się pranie wcześniej, tak żeby zdążyć je złożyć */wcz=(L,dz=dzien())=>min(L.o.wiecz,max(L.o.rano+2.4,(deszczDnia(dz)?.od??1e9)-dz*24-2.1)),pierze=(L,dz)=>dz>0&&(dz+L.o.od)%2===0,HD=L=>{const h=S().h;return h<5?h+24:h};
   function zbuduj(id){const s=SZNURY[id],o=PRANIE[id];if(!s||!o||!npc[o.kto])return null;const d=V().subVectors(s.b,s.a),dl=hypot(d.x,d.z);d.set(d.x/dl,0,d.z/dl);
     const L={id,o,a:s.a,b:s.b,dl,d,n:V(-d.z,0,d.x),ry:atan2(-d.z,d.x),st:'',i:0,t:0,sch:0,it:[],y:t=>mix(s.a.y,s.b.y,t)-sin(PI*kl(t,0,1))*s.zw,kosz:KOSZ(),kp:V(),kk:0};scena.add(L.kosz);
     L.it=RZECZY[id].map((r,i)=>{const it={...r,nr:i,L,s:1,z:0,gdzie:'dom',xc:r.x};it.m=tkanina(it);scena.add(it.m);return it});L.sr=V((s.a.x+s.b.x)/2,0,(s.a.z+s.b.z)/2);
@@ -66,7 +67,7 @@ export function stworzColada(G){
   function zGodziny(L){const h=HD(L),o=L.o,pr=pierze(L,dzien());L.t=0;L.i=0;L.sch=0;L.px=null;const ub=()=>{for(const it of L.it){if(it.nosi){if(it.gdzie!=='cialo')zaloz(it)}else{it.gdzie='dom';it.m.visible=false}}};
     if(!pr||h>=21.6){L.st='dom';ub();return}
     if(h<o.rano+.35){L.st='rano';for(const it of L.it)wKoszu(it);postaw(L,'drzwi')}
-    else if(h<o.wiecz+.35){L.st='wisi';for(const it of L.it)zabrane(L,it.nr)?wKoszu(it):naSznur(it);postaw(L,'pod')}
+    else if(h<wcz(L)+.35){L.st='wisi';for(const it of L.it)zabrane(L,it.nr)?wKoszu(it):naSznur(it);postaw(L,'pod')}
     else{L.st='prog';for(const it of L.it)if(it.nosi===o.kto){if(it.gdzie!=='cialo')zaloz(it)}else wKoszu(it);postaw(L,'drzwi')}
     warstwy(L);for(const it of L.it)it.nowe=1}
   const zabrane=(L,i)=>{const s=S().ropa;return s&&s.dz===dzien()?s.l[L.id+i]:undefined};
@@ -75,12 +76,12 @@ export function stworzColada(G){
   /* ---------- przebieg ---------- */
   const W_TOKU={bierzR:1,niesieR:1,stawiaR:1,wiesza:1,zbiera:1,bierzW:1,niesieW:1,stawiaW:1};
   function tykL(L,dt){const q=npc[L.o.kto],h=HD(L),od=min(hypot(L.sr.x-ja.x,L.sr.z-ja.z),L.kosz.visible?hypot(L.kp.x-ja.x,L.kp.z-ja.z):1e9),blisko=od<62&&!ja.jask,wid=od<130&&!ja.jask,dz=dzien(),t=X.czas.value;L.wid=blisko;L.kto=q;
-    if(!L.st||L.dz!==dz||!blisko){const kl_=[dz,h<L.o.rano+.35?0:h<L.o.wiecz+.35?1:h<21.6?2:3].join();if(L.kl!==kl_||!L.st||L.bylo){if(L.dz!==dz&&L.st&&blisko&&od<22&&h<7){/* rano czeka, aż nikt nie patrzy */}else{L.kl=kl_;L.dz=dz;L.bylo=0;zGodziny(L)}}}
+    if(!L.st||L.dz!==dz||!blisko){const kl_=[dz,h<L.o.rano+.35?0:h<wcz(L,dz)+.35?1:h<21.6?2:3].join();if(L.kl!==kl_||!L.st||L.bylo){if(L.dz!==dz&&L.st&&blisko&&od<22&&h<7){/* rano czeka, aż nikt nie patrzy */}else{L.kl=kl_;L.dz=dz;L.bylo=0;zGodziny(L)}}}
     if(blisko)L.bylo=W_TOKU[L.st]?1:0;if(L.st==='prog'&&h>21.6&&od>16)zGodziny(L);
     const pr=pierze(L,dz),jest=q&&q.jest&&!q.iz&&!q.wDomu,roz=G.rozm(L.o.kto),bl=c=>hypot(q.x-c.x,q.z-c.z)<.52&&!q.tr,stoi=c=>q.zaj===L.zK&&(q.zajS||0)>.4&&hypot(q.x-c.x,q.z-c.z)<.10&&abs(kat(q.k,c.k))<.25,d=drzwi(L);L.R={};let sch=0,ide=0;
     if(blisko&&jest&&pr&&!G.cel(L.o.kto)){const st=L.st;
       if(st==='rano'&&h>=L.o.rano&&h<L.o.rano+3)nowy(L,'bierzR');
-      else if(st==='wisi'&&h>=L.o.wiecz&&h<L.o.wiecz+2.4)nowy(L,'zbiera');
+      else if(st==='wisi'&&h>=wcz(L)&&h<wcz(L)+2.4)nowy(L,'zbiera');
       else if(st==='bierzR'||st==='bierzW'){const c=st==='bierzR'?d.st:L.stoj(L.xk);if(!roz&&(stoi(c)||L.t>0))L.t+=dt;L.rk=gl((L.t-.7)/.9);sch=gl(L.t/.6)*(1-gl((L.t-.8)/.8));if(L.t>1.7)nowy(L,st==='bierzR'?'niesieR':'niesieW')}
       else if(st==='niesieR'||st==='niesieW'){L.rk=1;if(bl(st==='niesieR'?L.stoj(L.xk):d.st))nowy(L,st==='niesieR'?'stawiaR':'stawiaW')}
       else if(st==='stawiaR'||st==='stawiaW'){const c=st==='stawiaR'?L.stoj(L.xk):d.st;if(!roz&&(stoi(c)||L.t>0))L.t+=dt;L.rk=1-gl((L.t-.1)/.9);sch=gl(L.t/.7)*(1-gl((L.t-1.0)/.6));if(L.t>1.6){if(st==='stawiaR'){L.i=0;L.px=L.xk;nowy(L,'wiesza')}else nowy(L,'prog')}}
@@ -111,20 +112,20 @@ export function stworzColada(G){
           else if(it.s>.78){const y=-R.H/2;chwyc(q,1,'kl',rog(R.x0+.02,y),dt);chwyc(q,2,'kp',rog(R.x1-.02,y),dt)}else{const sz=it.w/2*(it.s<.24?KROJ[it.kroj](0):1);chwyc(q,1,'rl',rog(-sz+.015,-.012),dt);chwyc(q,2,'rp'+R.nr,rog((R.nr?R.xr:sz)-.015,-.012),dt)}}}
       if(L.akt&&L.akt.gdzie==='kosz'&&st==='wiesza'&&q&&L.sch>.3){for(const i of [1,2]){_v.set(i>1?-1:1,0,0).transformDirection(q.b.m.matrixWorld);chwyc(q,i,'wez',_w.copy(L.kp).addScaledVector(_v,.12).add(V(0,.10,0)),dt)}}}}
   /* ---------- kto tam idzie ---------- */
-  function plan(id,C){for(const k in L_){const L=L_[k],o=L.o;if(o.kto!==id)continue;const dz=C.dz-(C.h<5?1:0),h=C.h;if(!pierze(L,dz))return null;const w=C.proba?0:L.wid,st=L.st;
-      if(!w){if(h>=o.rano&&h<o.rano+.5)return{...L.stoj(L.xk),pilne:1,dokl:1,zaj:L.zT};if(h>=o.wiecz&&h<o.wiecz+.6)return{...L.stoj(L.xk),pilne:1,dokl:1,zaj:L.zR};return null}
+  function plan(id,C){for(const k in L_){const L=L_[k],o=L.o;if(o.kto!==id)continue;const dz=C.dz-(C.h<5?1:0),h=C.h;if(!pierze(L,dz))return null;const w=C.proba?0:L.wid,st=L.st,wi=wcz(L,dz);
+      if(!w){if(h>=o.rano&&h<o.rano+.5)return{...L.stoj(L.xk),pilne:1,dokl:1,zaj:L.zT};if(h>=wi&&h<wi+.6)return{...L.stoj(L.xk),pilne:1,dokl:1,zaj:L.zR};return null}
       if(st==='bierzR'||st==='niesieW'||st==='stawiaW')return{...drzwi(L).st,pilne:1,dokl:1,...(st==='niesieW'?{v:1.25}:{zaj:L.zK})};if(st==='rano'&&h>=o.rano-.15&&h<o.rano+3)return{...drzwi(L).st,pilne:1,dokl:1};
-      if(st==='niesieR'||st==='stawiaR'||st==='bierzW')return{...L.stoj(L.xk),pilne:1,dokl:1,v:1.25,...(st==='niesieR'?{}:{zaj:L.zK})};if(st==='wisi'&&h>=o.wiecz-.15&&h<o.wiecz+2.4)return{...L.stoj(L.xk),pilne:1,dokl:1};
+      if(st==='niesieR'||st==='stawiaR'||st==='bierzW')return{...L.stoj(L.xk),pilne:1,dokl:1,v:1.25,...(st==='niesieR'?{}:{zaj:L.zK})};if(st==='wisi'&&h>=wi-.15&&h<wi+2.4)return{...L.stoj(L.xk),pilne:1,dokl:1};
       if(st==='wiesza'||st==='zbiera')return{...L.stoj(L.px??L.xk),pilne:1,dokl:1,zaj:st==='wiesza'?L.zT:L.zR};return null}return null}
   /* ---------- gracz: zdejmuje suche rzeczy ---------- */
-  const suche=L=>HD(L)>L.o.rano+3,srodek=it=>V(it.L.a.x+it.L.d.x*it.xc,it.L.y(it.xc/it.L.dl)-it.h*.45,it.L.a.z+it.L.d.z*it.xc);
+  const suche=L=>HD(L)>min(L.o.rano+3,wcz(L)),srodek=it=>V(it.L.a.x+it.L.d.x*it.xc,it.L.y(it.xc/it.L.dl)-it.h*.45,it.L.a.z+it.L.d.z*it.xc);
   function regula(kto,d){const L=L_[d.l],it=L?.it[d.i];if(!it&&!(RZECZY[d.l]?.[d.i]))return false;let s=S().ropa;if(!s||s.dz!==dzien())s=S().ropa={dz:dzien(),l:{}};if(s.l[d.l+d.i]!==undefined)return false;s.l[d.l+d.i]=kto;return true}
   function zbierz(L,it){poznaj(it.es,it.pl,null,true);zrob('ropa',{l:L.id,i:it.nr});const py=P.col??={};py[L.id]=S().dz;zapisz();const q=npc[L.o.kto];if(q?.jest&&!q.iz&&hypot(q.x-ja.x,q.z-ja.z)<9&&py['d'+L.id]!==S().dz&&!G.rozm(L.o.kto)){py['d'+L.id]=S().dz;zapisz();lubGo(L.o.kto,.5);G.rzuca(L.o.kto,...L.o.dzieki,true)}}
-  const api={stan:()=>L_,lapy,plan,regula,
+  const api={stan:()=>L_,lapy,plan,regula,/* ktoś właśnie zbiera albo rozwiesza: tego się nie przerywa */zajeta:id=>Object.values(L_).some(L=>L.o.kto===id&&L.wid&&W_TOKU[L.st]),
     tyk(dt){T+=dt;for(const id in SZNURY){const L=L_[id]??=zbuduj(id);if(L)tykL(L,dt);else delete L_[id]}},
     /* łapy gracza, gdy sam składa */dlonie(){if(ja.ap)return null;for(const id in L_)for(const it of L_[id].it)if(it.gr===ja&&it.F&&it.s<.95){const F=fazy(it),R=it.R,t=L_[id].t_,rog=(x,y)=>punkt(it,V(x,y,0),F,R,t),sz=it.w/2*(it.s<.24?KROJ[it.kroj](0):1);return[rog((R.nr?R.x0:-sz)+.02,-.02),rog((R.nr?R.xr:sz)-.02,-.02)]}return null},
     oferty(daje,patrzy,of,wn){if(wn)return;for(const id in L_){const L=L_[id];if(L.st!=='wisi'||L.od>12)continue;for(const it of L.it)if(it.gdzie==='sznur'){const p=srodek(it);daje(patrzy(p.x,p.y,p.z,2.6,.34,[.42,.36,it.w*.5]),()=>suche(L)?of(it.es,it.pl,it.cz[0],()=>zbierz(L,it)):of(it.es,it.pl,it.cz[1],()=>{poznaj(it.es,it.pl,null,true);doSiebie(it.cz[2]);szel(ja)}))}}},
-    opcje(id){for(const k in L_){const L=L_[k];if(L.o.kto!==id||!pierze(L,dzien()))continue;const py=P.col??={},h=S().h,o=[];if(h>L.o.rano&&h<L.o.wiecz+1.5&&py['p'+k]!==S().dz)o.push({es:'¿Te ayudo con la ropa?',pl:'Pomóc ci z praniem?',f:()=>{py['p'+k]=S().dz;zapisz();poznaj('la colada','pranie (rzeczy do prania)',null,true);mow(id,...(suche(L)?L.o.suche:L.o.mokre))}});
+    opcje(id){for(const k in L_){const L=L_[k];if(L.o.kto!==id||!pierze(L,dzien()))continue;const py=P.col??={},h=S().h,o=[];if(h>L.o.rano&&h<wcz(L)+1.5&&py['p'+k]!==S().dz)o.push({es:'¿Te ayudo con la ropa?',pl:'Pomóc ci z praniem?',f:()=>{py['p'+k]=S().dz;zapisz();poznaj('la colada','pranie (rzeczy do prania)',null,true);mow(id,...(suche(L)?L.o.suche:L.o.mokre))}});
         if(py[k]===S().dz&&py['d'+k]!==S().dz)o.push({es:'He recogido tu ropa.',pl:'Twoje pranie jest już zdjęte ze sznura.',f:()=>{py['d'+k]=S().dz;zapisz();lubGo(id,.5);mow(id,...L.o.dzieki)}});return o}return[]},
     cele(){const l=[],e=(es,pl,p,r,o)=>l.push({es,pl,p,q:p,r,...o});for(const id in L_){const L=L_[id];if(L.od>40)continue;if(L.kosz.visible)e('la cesta','kosz',V(L.kp.x,L.kp.y+.14,L.kp.z),.22,{dal:22});const it=L.it.find(i=>i.gdzie==='sznur');if(it)e('la pinza','klamerka do bielizny',V(L.a.x+L.d.x*(it.xc-it.w*.4),L.y(it.xc/L.dl)+.02,L.a.z+L.d.z*(it.xc-it.w*.4)),.05,{drobne:1,dal:9});
         for(const it of L.it)if(it.gdzie==='sznur'||it.gdzie==='rece'&&it.s<.3)e(it.es,it.pl,srodek(it),.24,{dal:26})}
