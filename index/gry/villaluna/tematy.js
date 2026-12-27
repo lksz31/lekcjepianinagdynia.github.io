@@ -148,6 +148,7 @@ Quiero pagar la silla.|la silla|krzesło|pagar nudo cuerda deber dinero
 Sí, claro, con mucho jabón.|jabón|mydło|sí claro lavado manos
 Uy, se me ha olvidado.|olvidar|zapomnieć|no olvidado verdad perdón
 ¿Me vendes una vela?|la vela|świeca|vender comprar vela velas cuánto cuesta moneda
+¿Adónde va ese barco?|ir a|płynąć, jechać do|barco barcos ferry carguero velero goleta pesquero mar horizonte lejos luz luces África puerto norte sur
 ¿De qué vives?|ganarse la vida|zarabiać na życie|vivir trabajo trabajar dinero sueldo ganar monedas
 ¿Has pescado algo hoy?|pescar|łowić ryby|pescado pez peces red barca mar sardina dorada pulpo
 ¿Te pagan por el viaje?|el viaje|podróż, przewóz|pagar barco monedas caja llevar cobrar
@@ -241,6 +242,7 @@ Traigo pescado y marisco.|el marisco|owoce morza|vender pescado almejas ostras m
 ¿Por qué hay tanta hierba vacía?|la hierba|trawa|sitio vacio cementerio
 ¿Vas mucho al cementerio?|el cementerio|cmentarz|teresa tumba flores visitar
 ¿Quién hizo el muelle?|el muelle|pomost|hacer construir padre
+¿Por qué se sienta así tu gata?|la hogaza|bochenek|sienta sentada gata gato pan hogaza así rara
 ¿Cómo se llaman tus gatos?|el gato|kot|llaman gatos gatitos nombre
 ¿Cómo se llama tu gato?|el gato|kot|llama gato negro nombre
 ¿Tu gata es blanca o gris?|la gata|kotka|gata blanca gris color

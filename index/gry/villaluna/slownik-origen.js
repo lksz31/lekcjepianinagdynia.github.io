@@ -699,6 +699,9 @@ el mosquito|komar|od mosca „mucha”: „muszka”
 la canela|cynamon|od caña „trzcina”, bo kora zwija się w rurkę
 la hornada|wypiek, jeden wsad do pieca|od horno „piec”
 el bicho|robal, żyjątko|łac. bestius „zwierzęcy”, ta sama rodzina co bestia
+escurrirse|wyślizgnąć się, wymknąć się|łac. excurrere „wybiegać”, od currere „biec”
+el rastro|ślad|łac. rastrum „grabie”: ślad jak po grabiach
+echar a volar|odlecieć, wzbić się|echar „rzucać” + a + czasownik znaczy: nagle zacząć; volar z łac. volare „latać”
 la carrera|wyścig, bieg|od correr „biec”
 la moda|moda|franc. mode, z łac. modus „sposób”
 el moño|kok|niepewne; może od dawnego słowa na wypukłość
@@ -1530,6 +1533,11 @@ la hoja|liść; kartka|łac. folia; por. „folia”
 el hombre|człowiek, mężczyzna|łac. homo
 el hombro|bark|łac. umerus
 la hora|godzina|gr. hōra; por. „horoskop”
+el ferry|prom|ang. ferry
+el carguero|frachtowiec, statek towarowy|od cargar „ładować”
+el velero|żaglówka, statek żaglowy|od vela „żagiel”
+la goleta|szkuner|fr. goélette, od goéland „mewa”
+el pesquero|kuter rybacki|od pescar „łowić ryby”
 el horizonte|horyzont|gr. horizōn „ograniczający”
 la hormiga|mrówka|łac. formica
 el horno|piec|łac. furnus
@@ -1678,6 +1686,8 @@ el cucharón|chochla|od cuchara „łyżka”
 el racimo|kiść, grono|łac. racemus
 la nota|notatka, nuta|łac. nota „znak”
 la nube|chmura|łac. nubes
+despejado|bezchmurny|od despejar „oczyścić, odsłonić”
+nublado|zachmurzony|od nube „chmura”
 el adorno|ozdoba|od adornar, łac. adornare „ozdobić”
 el oficio|zawód, rzemiosło|łac. officium „obowiązek, praca”
 el abogado|adwokat|łac. advocatus „wezwany na pomoc”
@@ -2046,6 +2056,9 @@ el remo|wiosło|łac. remus
 la red|sieć|łac. rete
 el voleibol|siatkówka|ang. volleyball: volley „odbicie w locie” + ball „piłka”
 la tormenta|burza|łac. tormenta „męki”
+el arcoíris|tęcza|z arco „łuk” i Iris, imienia greckiej bogini tęczy
+el relámpago|błyskawica|od łac. lampas „pochodnia”
+el trueno|grzmot|z dawnego tronido, od łac. tonare „grzmieć”
 la niebla|mgła|łac. nebula
 la sirena|syrena|gr. seirēn
 la promesa rota|złamana obietnica|

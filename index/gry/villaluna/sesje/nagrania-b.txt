@@ -985,3 +985,22 @@ N984|mar|La más bonita, para ti.|pesca-dane.js
 N985|mar|Ya no queda. El mar tiene más; yo, no.|pesca-dane.js
 N986|mar|¡Pescado fresco! ¡Recién salido del mar!|pesca-dane.js
 N987|mar|Se acabó el pescado. A casa.|pesca-dane.js
+N988|mar|Es el ferry. Sale del puerto grande y va a África. Mañana vuelve.|barcos-lejos-dane.js
+N989|mar|Es el ferry, que vuelve de África. Esta noche duerme en el puerto grande.|barcos-lejos-dane.js
+N990|mar|Es un carguero. Lleva madera al norte. Pesa más que toda la isla y nunca saluda.|barcos-lejos-dane.js
+N991|mar|Ese velero no va a ninguna parte. Va por gusto. Qué envidia.|barcos-lejos-dane.js
+N992|mar|Es la goleta de la sal. Dos mástiles, velas viejas y mucha prisa.|barcos-lejos-dane.js
+N993|mar|Son pesqueros del norte. De noche encienden una lámpara y las sardinas suben a mirar.|barcos-lejos-dane.js
+N994|ladron|El ferry va a África. Yo una vez casi subo. Casi.|barcos-lejos-dane.js
+N995|ladron|El ferry vuelve a casa. Desde la torre cuento sus ventanas.|barcos-lejos-dane.js
+N996|ladron|Un carguero. Si pasa despacio, va lleno. Este va lleno.|barcos-lejos-dane.js
+N997|ladron|Un velero. Sin ruido y sin motor. Así se viaja.|barcos-lejos-dane.js
+N998|ladron|Es la goleta de la sal. La reconozco por las velas rojas.|barcos-lejos-dane.js
+N999|ladron|Esas luces son pesqueros. Parecen estrellas que han bajado a cenar.|barcos-lejos-dane.js
+N1000|luis|Es el ferry de África. Va hacia el sur. El sur está a la izquierda.|barcos-lejos-dane.js
+N1001|luis|Es el ferry, que vuelve del sur. Va hacia el norte, a la derecha.|barcos-lejos-dane.js
+N1002|luis|Es un carguero. Va del oeste al norte, cargado de madera.|barcos-lejos-dane.js
+N1003|luis|Es un velero. Va hacia el sur con el viento de lado.|barcos-lejos-dane.js
+N1004|luis|Una goleta. Se llama así porque tiene dos mástiles o más.|barcos-lejos-dane.js
+N1005|luis|Son pesqueros. Pescan de noche, con luz, y duermen de día.|barcos-lejos-dane.js
+N1006|paco|Cree que es un pan. Una mañana casi le puse precio.|gatos.js

@@ -66,13 +66,13 @@ export class Kot{
     this.lapy=[6,9,12,15].map((a,i)=>{const P=j=>V(...w.B[j].p),s=P(a),l=P(a+1),n=P(a+2),st=i<2?V(w.B[a+2].p[0],.0125*K.no,w.B[a+2].p[2]+.018):V(w.B[a+2].p[0],.0125*K.no,w.B[a+2].p[2]+.044);return{a,ty:i>1,ro:i>1?0:2,u:l.clone().sub(s),l:n.clone().sub(l),f:st.clone().sub(n),st,la:l.distanceTo(s),lb:n.distanceTo(l),uk:l.clone().sub(s).normalize(),lk:n.clone().sub(l).normalize()}})}
   /* poza p: hy wysokość bioder (1 = stoi), hz, px/ry/rz obrót miednicy, s1/s2 grzbiet, n szyja, g głowa, o ogon, L łapy: [x,y,z,stopa] względem stania */
   ustaw(p,t,dt,{v=0,ped=0}={}){const k=this.k,B=this.B,K=this.K,r=(i,x,y=0,z=0)=>k[i].rotation.set(x,y,z,'YXZ'),W=B[0].p[1];const od=sin(t*2.1+this.fala)*.5+.5;
-    k[0].position.set(p.hx||0,W*p.hy+(p.po||0),B[0].p[2]+p.hz);r(0,p.px,p.ry,p.rz);r(1,p.s1,p.s1y,p.s1z||0);r(2,p.s2,p.s2y,p.s2z||0);const od_=1+.018*od;k[1].scale.set(od_,od_,1);k[2].scale.set(1/od_,1/od_,1);r(3,p.n,p.ny);r(4,p.g,p.gy,p.gz);r(5,p.zu);
+    k[0].position.set(p.hx||0,W*p.hy+(p.po||0),B[0].p[2]+p.hz);r(0,p.px,p.ry,p.rz);r(1,p.s1,p.s1y,p.s1z||0);r(2,p.s2,p.s2y,p.s2z||0);const od_=1+.018*od;k[1].scale.set(od_,od_,1);k[2].scale.set(1/od_,1/od_,1);r(3,p.n,p.ny);{/* sk skraca tułów, pu go napusza, sc wciąga szyję, oh opuszcza nasadę ogona */const {sk,pu}=p,b=i=>B[i].p,q=B[0].p;k[0].scale.set(pu,pu,1);for(const i of [1,2,3])k[i].position.z=(b(i)[2]-b(i-1)[2])*(i<3?sk:mix(1,sk,.6))-(i===3?p.sc:0);k[3].position.y=b(3)[1]-b(2)[1]-(p.sc?p.sc*.25:0);k[3].scale.set(1/pu,1/pu,1);k[4].position.z=b(4)[2]-b(3)[2]-p.sc*.5;k[18].scale.set(1/pu,1/pu,1);k[18].position.y=b(18)[1]-q[1]-p.oh}r(4,p.g,p.gy,p.gz);r(5,p.zu);
     for(let i=0;i<OG;i++){const f=i/OG,s=p.mach*(sin(t*p.tem-i*.55+this.fala)*(.3+f));r(18+i,(i?p.oc:p.o)+(i>4?p.ok||0:0),(i?p.oy:p.oy0||0)+s*.5)}
     const o=p.oko,z=p.zre;for(const q of this.oczy){q.scale.y=max(.10,o);q.zr.scale.set(max(.16,z),.92,.995);q.bl.visible=o>.4}for(const u of this.uszy){u.rotation.set(-.12+p.us*.10-(p.ut||0)*.9,u.e*(.30+p.us*.55),-u.e*(.30+(p.ut||0)*.75),'YXZ')}
     k[0].updateMatrix();const M0=k[0].matrix,M1=_M1.copy(M0).multiply((k[1].updateMatrix(),k[1].matrix)),M2=_M2.copy(M1).multiply((k[2].updateMatrix(),k[2].matrix));
-    this.lapy.forEach((l,j)=>{const M=l.ty?M0:M2,q=p.L[j],f=q[3];_i.copy(M).invert();
-      _t.set(l.st.x+q[0],l.st.y+q[1],l.st.z+q[2]);/* wektor stopy: od nadgarstka do łapy; f kładzie ją płasko albo podwija */_c.copy(l.f).applyAxisAngle(OX,f);_t.sub(_c);_t.applyMatrix4(_i);_c.transformDirection(_i).multiplyScalar(l.f.length());
-      _t.sub(k[l.a].position);let d=_t.length();const D=kl(d,abs(l.la-l.lb)+.004,(l.la+l.lb)*.998);_u.copy(_t).multiplyScalar(1/(d||1));d=D;const x=(l.la*l.la-l.lb*l.lb+d*d)/(2*d),hh=sqrt(max(0,l.la*l.la-x*x));_h.set(0,0,l.ty?1:-1).addScaledVector(_u,-(_u.z*(l.ty?1:-1)));if(_h.lengthSq()<1e-4)_h.set(0,1,0);_h.normalize();
+    this.lapy.forEach((l,j)=>{const M=l.ty?M0:M2,q=p.L[j],f=q[3],lw=l.ty?p.lt:p.lp,la=l.la*lw,lb=l.lb*lw;k[l.a].scale.setScalar(lw);_i.copy(M).invert();
+      _t.set(l.st.x+q[0],l.st.y+q[1],l.st.z+q[2]);/* wektor stopy: od nadgarstka do łapy; f kładzie ją płasko albo podwija */_c.copy(l.f).applyAxisAngle(OX,f);_t.sub(_c);_t.applyMatrix4(_i);_c.transformDirection(_i).multiplyScalar(l.f.length()*lw);
+      _t.sub(k[l.a].position);let d=_t.length();const D=kl(d,abs(la-lb)+.004*lw,(la+lb)*.998);_u.copy(_t).multiplyScalar(1/(d||1));d=D;const x=(la*la-lb*lb+d*d)/(2*d),hh=sqrt(max(0,la*la-x*x));_h.set(0,0,l.ty?1:-1).addScaledVector(_u,-(_u.z*(l.ty?1:-1)));if(_h.lengthSq()<1e-4)_h.set(0,1,0);_h.normalize();
       _a.copy(_u).multiplyScalar(x).addScaledVector(_h,hh);_b.copy(_u).multiplyScalar(d).sub(_a).normalize();_a.normalize();
       k[l.a].quaternion.setFromUnitVectors(l.uk,_a);_q.copy(k[l.a].quaternion).invert();_b.applyQuaternion(_q);k[l.a+1].quaternion.setFromUnitVectors(l.lk,_b);_q2.copy(k[l.a+1].quaternion).invert();_c.normalize().applyQuaternion(_q).applyQuaternion(_q2);k[l.a+2].quaternion.setFromUnitVectors(_v.copy(l.f).normalize(),_c)})}
   /* płynne przejście do pozy; w: jak szybko */
@@ -81,11 +81,12 @@ export class Kot{
 }
 const matO={},OX=V(1,0,0),_M1=_m(),_M2=_m();
 /* ---------- pozy ---------- */
-const S0={hy:1,hz:0,px:0,ry:0,rz:0,s1:0,s1y:0,s2:0,s2y:0,n:-.22,ny:0,g:.20,gy:0,gz:0,zu:0,o:-.55,oc:.10,oy:0,mach:.10,tem:1.3,oko:1,zre:.45,us:0,ut:0,po:0,hx:0},poza=(o,L)=>({...S0,...o,L:L||[[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]]});
+const S0={hy:1,hz:0,px:0,ry:0,rz:0,s1:0,s1y:0,s2:0,s2y:0,n:-.22,ny:0,g:.20,gy:0,gz:0,zu:0,o:-.55,oc:.10,oy:0,mach:.10,tem:1.3,oko:1,zre:.45,us:0,ut:0,po:0,hx:0,sk:1,pu:1,sc:0,lp:1,lt:1,oh:0},poza=(o,L)=>({...S0,...o,L:L||[[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]]});
 export const POZY={
   stoi:poza({}),
   siedzi:poza({hy:.40,hz:.012,px:-.66,s1:-.02,s2:.16,n:.02,g:.52,o:.42,oc:-.02,oy:-.30,oy0:-.35,mach:.05,tem:.8},[[-.004,0,-.052,0],[.004,0,-.052,0],[.012,-.001,.125,-.70],[-.012,-.001,.125,-.70]]),
-  chleb:poza({hy:.375,px:.02,s1:-.06,s2:.02,n:-.30,g:.32,o:-.05,oc:-.02,oy:-.34,oy0:-.5,mach:.02,oko:.35,zre:.3},[[-.012,.004,-.045,1.5],[.012,.004,-.045,1.5],[.012,0,.080,-.72],[-.012,0,.080,-.72]]),
+  /* bochenek: krótki, okrągły, łapy schowane pod sobą, szyja wciągnięta, ogon owinięty przy boku */
+  chleb:poza({hy:.335,hz:.03,px:-.10,s1:.05,s2:.08,n:-.55,g:.55,sk:.60,pu:1.30,sc:.030,lp:.55,lt:.80,oh:.030,o:-.35,oc:.045,oy0:-1.05,oy:-.27,mach:.004,tem:.5,oko:.22,zre:.3},[[-.006,.016,-.088,1.5],[.006,.016,-.088,1.5],[.004,0,.070,-.72],[-.004,0,.070,-.72]]),
   spi:poza({hy:.29,hx:-.05,hz:-.02,rz:0,px:.02,s1:.05,s1y:.95,s2:.07,s2y:1.0,n:.12,ny:.85,g:.42,gy:.4,gz:0,o:-.02,oc:0,oy:-.36,oy0:-.62,mach:.004,tem:.5,oko:.02,zre:.2,us:.2},[[.10,.012,-.115,1.3],[.075,.012,-.085,1.3],[.070,.004,.075,-.72],[.095,.010,.060,-.72]]),
   lezy:poza({hy:.30,rz:1.32,px:0,s1y:.10,s2:.0,s2y:.08,s2z:-.25,n:-.05,ny:.1,g:.15,gy:0,gz:-.55,o:-.1,oc:.03,oy:.14,mach:.10,tem:1.0,oko:.12,zre:.2},[[.150,.030,.030,.2],[.200,.022,.055,.2],[.145,.030,-.030,-.3],[.200,.020,.0,-.3]]),
   czai:poza({hy:.54,px:.10,s1:-.06,s2:.02,n:.26,g:-.20,o:-.25,oc:.02,mach:.10,tem:5.2,zre:.95,us:-.2},[[0,0,.018,0],[0,0,-.030,0],[.006,0,.040,-.30],[-.006,0,.012,-.30]]),

@@ -7,7 +7,8 @@ const {THREE,V,MOST,MORZE,scena,kam,mix,kl,gl,rng,wiatrU,spokojnie,dotyk}=X,{sin
 const los=n=>{const s=sin(n*127.1+31.7)*43758.5453;return s-floor(s)},fala=t=>{const i=floor(t),f=t-i,u=f*f*(3-2*f);return mix(los(i),los(i+1),u)};
 export const wiatr={moc:.3,k:1.15};
 /* siła 0–1: długi oddech i krótsze porywy; kierunek zmienia się powoli */
-const sila=t=>kl(.10+gl(.38,.92,fala(t/9)*.72+fala(t/3.1+50)*.28)*.95,0,1);
+/* przed deszczem i w burzy wieje mocniej: dodaje lluvia-obraz.js */export const porywy={dod:0};
+const sila=t=>kl(porywy.dod+.10+gl(.38,.92,fala(t/9)*.72+fala(t/3.1+50)*.28)*.95,0,1);
 /* ---------- smugi ---------- */
 const ILE=dotyk?4:6,SEG=56,smugi=[];let siatkaS=null,odS=2;
 function zbudujSmugi(){

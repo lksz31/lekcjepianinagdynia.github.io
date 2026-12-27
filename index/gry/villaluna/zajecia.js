@@ -182,7 +182,9 @@ ZAJECIA.nico.push({...ZAJECIA.nico.find(z=>z.m==='ml_kulki'),m:'parque1'});ZAJEC
 ZAJECIA.mar.push(ZAJECIA.mar[2],ZAJECIA.mar[2]); // przy dźwigu bywa najczęściej
 /* tylko o swojej porze (lekcja, wóz): plan rodziny, nie losowanie */
 const O_PORZE=new Set(['luis1','parque1','parque2','paco_woz','ml_woz','faro_dol','faro_gora']);
-export const praca=(id,los)=>{const l=ZAJECIA[id]?.filter(z=>!O_PORZE.has(z.m));if(!l?.length)return null;const z=l[Math.floor(los*l.length)%l.length],m=MIEJSCE[z.m];return m?{x:m.x,z:m.z,k:m.k,y:m.y+(z.y||0),zaj:z,...(m.wej?{wej:m.wej,podl:m.podl}:{})}:null};
+/* po deszczu ziemia jest mokra: nikt nie podlewa (ustawia to lluvia-obraz.js) */
+export const mokro={jest:false};
+export const praca=(id,los)=>{const l=ZAJECIA[id]?.filter(z=>!O_PORZE.has(z.m)&&!(mokro.jest&&z.v?.[0]==='regar'));if(!l?.length)return null;const z=l[Math.floor(los*l.length)%l.length],m=MIEJSCE[z.m];return m?{x:m.x,z:m.z,k:m.k,y:m.y+(z.y||0),zaj:z,...(m.wej?{wej:m.wej,podl:m.podl}:{})}:null};
 export const przyMiejscu=(z,n=z.m)=>{const m=MIEJSCE[n];return m?{x:m.x,z:m.z,k:m.k,y:m.y+(z.y||0),zaj:z,...(m.wej?{wej:m.wej,podl:m.podl}:{})}:null};
 const POZA={l:0,p:0,n:0,poch:0,skok:0,obr:0,kol:0,kuca:0};
 /* układa postać przy pracy: zwraca false, gdy nic teraz nie robi. sila: 0 przerwa (rozmowa), 1 praca */
