@@ -917,3 +917,71 @@ N916|mar|Tres toques: ha llegado el barco.|campanero.js
 N917|mar|Doce toques: es mediodía. Yo ya tengo hambre.|campanero.js
 N918|duende|¿Yo? Duende. Eso me dicen.|pytania.js
 N919|ladron|Le doy cuerda al reloj. Si no, se para.|reloj-torre.js
+N920|ines|¿Cuándo las has pescado?|pesca-dane.js
+N921|mar|Esta mañana. Todavía no saben que están aquí.|pesca-dane.js
+N922|ines|Pues no se lo digas. Una, por favor.|pesca-dane.js
+N923|ines|Cinco monedas.|pesca-dane.js
+N924|mar|A la plancha y con limón.|pesca-dane.js
+N925|rosa|¿Está fresco, Marina?|pesca-dane.js
+N926|mar|Más que tú y que yo.|pesca-dane.js
+N927|rosa|Eso no es difícil. Ponme una.|pesca-dane.js
+N928|rosa|Cinco monedas, justas.|pesca-dane.js
+N929|mar|Con un poco de sal, y nada más.|pesca-dane.js
+N930|mar|Tus sillas se han vendido en el puerto grande.|pesca-dane.js
+N931|pedro|¿Las tres?|pesca-dane.js
+N932|mar|Las tres. Doce monedas.|pesca-dane.js
+N933|pedro|Y dos para ti, por el viaje.|pesca-dane.js
+N934|mar|Así da gusto navegar.|pesca-dane.js
+N935|mar|En el puerto grande tu queso ya tiene nombre.|pesca-dane.js
+N936|maria|¿Ah, sí? ¿Y cómo se llama?|pesca-dane.js
+N937|mar|«El de la isla». Son diez monedas.|pesca-dane.js
+N938|maria|Dos son tuyas. El queso no sabe nadar.|pesca-dane.js
+N939|mar|Tus galletas han llegado enteras. Casi todas.|pesca-dane.js
+N940|paco|¿Casi?|pesca-dane.js
+N941|mar|El mar tenía hambre. Nueve monedas.|pesca-dane.js
+N942|paco|Ese mar se llama Marina. Toma dos, por el viaje.|pesca-dane.js
+N943|ines|Ha llegado tu sobre del faro.|pesca-dane.js
+N944|mar|¿Dice algo?|pesca-dane.js
+N945|ines|Nada, está en blanco. Pero suena.|pesca-dane.js
+N946|ines|Son veinticuatro monedas.|pesca-dane.js
+N947|mar|Entonces lo entiendo todo.|pesca-dane.js
+N948|ines|Señor maestro, su sueldo.|pesca-dane.js
+N949|luis|¿A tiempo? ¿Estoy soñando?|pesca-dane.js
+N950|ines|Lo ha traído Marina. El mar es puntual.|pesca-dane.js
+N951|luis|Cuarenta monedas. Y una es para tizas.|pesca-dane.js
+N952|kram|El reloj no se ha parado ni un día.|pesca-dane.js
+N953|ladron|Subo cada mañana. Los brazos me lo recuerdan.|pesca-dane.js
+N954|kram|El mercado te paga seis monedas.|pesca-dane.js
+N955|ladron|Dinero honrado. ¡Qué raro pesa!|pesca-dane.js
+N956|duende|¡Setas, setas, setas! ¿Cuánto me das?|pesca-dane.js
+N957|kram|¿Son todas buenas?|pesca-dane.js
+N958|duende|Las mismas de siempre. Y yo sigo aquí.|pesca-dane.js
+N959|kram|Me convences. Siete monedas.|pesca-dane.js
+N960|duende|¡Tin, tin, tin!|pesca-dane.js
+N961|paco|Del pan. Compro la harina a Benito y vendo barras.|pesca-dane.js
+N962|kram|Vendo fruta y verdura. Y compro casi todo lo que me traen.|pesca-dane.js
+N963|pedro|Hago muebles. Algunos se van en el barco.|pesca-dane.js
+N964|ines|Soy cartera. Mi sueldo llega por mar, en un sobre.|pesca-dane.js
+N965|mar|Pesco, llevo cosas en el barco y enciendo el faro. Son tres sueldos pequeños.|pesca-dane.js
+N966|maria|De mis vacas. Vendo leche y queso, y ellas no me piden sueldo.|pesca-dane.js
+N967|rosa|Tengo mi huerto y mi miel. Y necesito poco, cariño.|pesca-dane.js
+N968|luis|Soy maestro. El sueldo es pequeño, pero llega.|pesca-dane.js
+N969|luz|Hago velas. Mientras haya noche, hay trabajo.|pesca-dane.js
+N970|duende|Busco setas y toco el tambor. ¡Y como poco! Mentira.|pesca-dane.js
+N971|ladron|Le doy cuerda al reloj y me pagan. De antes, mejor no preguntes.|pesca-dane.js
+N972|benito|Del molino. La gente siempre come pan.|pesca-dane.js
+N973|carmen|Del molino, como Benito. Yo llevo las cuentas.|pesca-dane.js
+N974|nico|Mamá me da una moneda. Dura un día.|pesca-dane.js
+N975|trini|Yo guardo mis monedas en un zapato. No lo digas.|pesca-dane.js
+N976|mar|Mucho. Están en la caja. Míralas.|pesca-dane.js
+N977|mar|Hoy no toca red. Mañana, antes de las nueve.|pesca-dane.js
+N978|mar|Todavía no. Voy ahora a por la red.|pesca-dane.js
+N979|mar|Sí, y ya está todo vendido.|pesca-dane.js
+N980|mar|Cada caja paga dos monedas. El mar no cobra, pero yo sí.|pesca-dane.js
+N981|mar|El gobierno, desde el continente. El sobre viene en mi propio barco.|pesca-dane.js
+N982|mar|Toma. Está fresca, eso sí.|pesca-dane.js
+N983|mar|Aquí tienes. Cómela hoy.|pesca-dane.js
+N984|mar|La más bonita, para ti.|pesca-dane.js
+N985|mar|Ya no queda. El mar tiene más; yo, no.|pesca-dane.js
+N986|mar|¡Pescado fresco! ¡Recién salido del mar!|pesca-dane.js
+N987|mar|Se acabó el pescado. A casa.|pesca-dane.js

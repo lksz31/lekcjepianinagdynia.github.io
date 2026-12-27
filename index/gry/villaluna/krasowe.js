@@ -1,6 +1,7 @@
 /* Teren krasowy: jezioro z rozlewiskiem, strumyk, jaskinia z naciekami i wodospad. Rzeźbę liczą kras.js i kras-uklad.js, tu powstaje wszystko, co na niej stoi.
    Budowa idzie w układzie jeziora (kras-uklad.js) i w całości trafia na mapę przez kras-plac.js; to, co eksportowane dla świata, bierze współrzędne mapy.
    Losowania mają własne ziarno, żeby reszta wsi została na swoim miejscu. */
+import {stworzKaczki} from './patos.js';
 import * as X from './silnik.js';
 import {podloga} from './swiat.js';
 import * as W from './swiat.js';
@@ -152,7 +153,7 @@ const LEJ={x:NA_MAPIE.lej[0],z:zWodosp};LEJ.y=lustroRzeki(LEJ.z);
 /* spadająca woda: trzy zasłony, każda leci trochę inaczej */
 export function opad(x0,yg,yd,zs,vv,ss,N,u=1,w=0,M=mat.wodospad){const g=9.4,y0=yg,T=Math.sqrt(2*(y0-yd)/g);for(const [v,sz,d,z0] of [[1.55,1.15,0,0],[1.2,.8,.37,.35],[1.95,.62,.71,-.3]]){const p=[],n=[],a=[],ix=[];for(let i=0;i<=N;i++){const t=T*Math.pow(i/N,.7),y=y0-.5*g*t*t,x=x0+v*vv*t,s=sz*ss*(1+.42*t/T);for(let j=0;j<=6;j++){const q=j/6*2-1;{const f=x-x0+(1-q*q)*.22*ss,b=z0*ss+q*s*1.25;p.push(x0+u*f-w*b,y,zs+w*f+u*b);n.push(.8*u-w*q*.3,.55,.8*w+u*q*.3)}a.push(q,y0-y+t*1.2,d);if(i&&j){const c=i*7+j,b=c-7;ix.push(b-1,c-1,b,b,c-1,c)}}}
     const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.Float32BufferAttribute(p,3));G.setAttribute('normal',new THREE.Float32BufferAttribute(n,3));G.setAttribute('aP',new THREE.Float32BufferAttribute(a,3));G.setIndex(ix);const m=dodaj(G,M,0);m.renderOrder=3+d}}
-let mgla=null,kaczki=[],kapie=0;
+let mgla=null,kapie=0;
 /* zejście po półce: lina na żelaznych kołkach od strony skały, a na łące kopczyki z kamieni, które pokazują drogę od jeziora */
 function polka(r){const P=[];for(let i=2;i<POLKA.length;i++)for(const t of i===POLKA.length-1?[0,.5,1]:[0,.5]){const a=POLKA[i-1],b=POLKA[i],u=b[0]-a[0],v=b[1]-a[1],h=hypot(u,v),x=mix(a[0],b[0],t)+v/h*1.12,z=mix(a[1],b[1],t)-u/h*1.12,y=mix(a[2],b[2],t)+.82;daj('zelazo',walec(.014,.018,.34,6),x,y,z,0,0,-.95,0x5a4a40);daj('zelazo',new THREE.TorusGeometry(.035,.008,6,12),x+.13,y+.09,z,r()*.4,0,0,0x5a4a40);P.push(V(x+.13,y+.07,z))}
   for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i],k=[];for(let j=0;j<=8;j++){const t=j/8;k.push(a.clone().lerp(b,t).add(V(0,-.16*4*t*(1-t),0)))}daj('lina',new THREE.TubeGeometry(new THREE.CatmullRomCurve3(k),14,.012,5),0,0,0,0,0,0,0xb09a72)}
@@ -223,19 +224,17 @@ function brzeg(r){
   // stworzenia
   const n=(s,x,z,k,h=1)=>postaw(s,x,max(ziemia(x,z),KRAS.woda-.02)+.012,z,k,h);n('rana',29.6,57.4,1.2,1.2);n('rana',24.4,81.6,3.4);n('rana',19.8,78.6,.3,1.1);postaw('libelula',24.8,KRAS.woda+.75,78.2,1,1.2);postaw('libelula',44.6,KRAS.woda+.6,57.2,2.4,1.1);n('caracol',36.9,51.9,2);n('babosa',42.6,83.8,1);
 }
-/* kaczka: kadłub, szyja, dziób, ogon; pływa powoli po jeziorku */
-function kaczka(kol,mala){return grupa(()=>w(macierz(0,0,0,0,0,0,mala?.5:1),()=>{const k=(s,a,b,c,x,y,z,kk)=>daj('gladki',new THREE.SphereGeometry(s,14,10).scale(a,b,c),x,y,z,0,0,0,kk);const [c,g,sz]=kol;k(.17,.78,.62,1.35,0,.075,0,c);k(.10,.7,.55,1.1,0,.13,-.20,c);daj('gladki',walec(.045,.065,.16,10),0,.21,.17,0,.25,0,sz);k(.072,.9,.95,1.1,0,.31,.20,g);daj('gladki',new THREE.SphereGeometry(.035,8,6).scale(.8,.38,1.6),0,.295,.285,0,.1,0,0xe0a020);for(const q of [-1,1]){k(.010,1,1,1,q*.048,.33,.238,0x120d0a);daj('gladki',new THREE.SphereGeometry(.12,10,8).scale(.30,.55,1.35),q*.115,.115,-.02,0,0,0,new THREE.Color(c).multiplyScalar(.72))}}))}
-function kaczki_(){const K=[[[0x9a8468,0x2f6a48,0xf0ece0],0],[[0x9c7a52,0x8a6844,0x9c7a52],0],[[0xe0c050,0xe0c050,0xe0c050],1],[[0xdcb84a,0xdcb84a,0xdcb84a],1],[[0xe4c65c,0xe4c65c,0xe4c65c],1]];K.forEach(([k,m],i)=>{const g=kaczka(k,m);scena.add(g);kaczki.push({g,i,m})});X.cele.push({es:'el pato',pl:'kaczka',p:kaczki[1].g.position,r:.3,q:kaczki[1].g.position,dal:35},{es:'el patito',pl:'kaczątko',p:kaczki[3].g.position,r:.16,q:kaczki[3].g.position,dal:18})}
+/* kaczki: patos.js */
+const torKaczek=u=>{const a=u*.036;return[DX+35.6+cos(a)*6.4+sin(a*2.3)*1.2,DZ+68.2+sin(a)*6.6+cos(a*1.7)*.8]};let kaczki=null;
 /* co klatkę: kaczki, jasność mgły; kto: miejsce patrzącego */
 export function tykKrasu(t,jasno,wys){
   if(smugaS){for(const [m,k] of smugi)m.material.uniforms.uJ.value=(gl(.16,1,jasno)*.94+.06)*k;mat.sacz.color.setRGB(.21,.27,.29).multiplyScalar(mix(.30,1,gl(.16,1,jasno)));niebkoS.material.color.setRGB(.62,.80,1).multiplyScalar(mix(.05,1.25,gl(.16,1,jasno)))}
   if(mgla){mgla.material.uniforms.uJ.value=jasno;mgla.material.uniforms.uP.value=wys||900}
-  const S=u=>{const a=u*.036;return[DX+35.6+cos(a)*6.4+sin(a*2.3)*1.2,DZ+68.2+sin(a)*6.6+cos(a*1.7)*.8]};
-  for(const k of kaczki){const u=k.i<2?t+k.i*11:t+11-2.2*(k.i-1)*2.4,[x,z]=S(u),[a,b]=S(u+.4);k.g.position.set(x,KRAS.woda+.004+sin(t*1.7+k.i)*.008,z);k.g.rotation.set(sin(t*1.3+k.i*2)*.03,Math.atan2(a-x,b-z),sin(t*1.9+k.i)*.03)}
+  kaczki?.tyk(t);
 }
 /* jak głośno słychać tu wodę: [siła, częstotliwość filtra] */
 export function szumKrasu(p,y){if(p.x<-8||p.x>120||p.z<20||p.z>122)return null;const X=p.x-DX,Z=p.z-DZ,wd=hypot(p.x-85.5,(y-LEJ.y)*.55,p.z-LEJ.z),wg=min(hypot(p.x-82.5,y-WYP.y,p.z-LEJ.z),hypot(p.x-WLOT.x,(y-WLOT.y)*.8,p.z-WLOT.z)+1.5,hypot(X-56.4,(y+3)*.6,Z-62)+1,hypot(X-81.2,(y+7)*.8,Z-62.3)+1.8,...(y<-2?GATERY.map(([a,b])=>hypot(X-a,(y+7),Z-b)*2.2+5):[]));let s=max(gl(46,6,wd)*.10,gl(17,2,wg)*.075),f=mix(620,1100,gl(30,6,wd));if(y<-8.5){/* niżej słychać tylko to, co płynie tutaj */const dno=y>-14,a=dno?min(...SPADA.map(([a,b])=>hypot(X-a,(y+11)*.8,Z-b)),hypot(X-SIMA[1].x,(y+13)*.6,Z-SIMA[1].z)+1.2):hypot(max(0,abs(X-70)-5),(y+17)*.8,Z-80.5);s=dno?gl(8,1,a)*.045:gl(9,1,a)*.075;f=dno?1500:900;return s>.001?[s,f]:null}const st=X>47&&X<KONIEC?abs(Z-strumyk(X)):99,zr=zrodloD(X,Z)[0],m=max(gl(8,1,st)*.032,gl(9,1.5,zr)*.034);if(m>s){s=m;f=1500}return s>.001?[s,f]:null}
 export const wJaskini=(x,z,y)=>podziemie(x,z,y)>0||(x-=DX)>X0&&x<KONIEC&&y<-2.5&&wnJ(x,z-DZ)<.2;
 /* jak ciemno w tym miejscu jaskini (0 przy wyjściach) */
 export const mrokJaskini=(x,z)=>z-DZ>71?1:gl(X0-.5,X0+4.5,x-DX);
-export function krasowe(){const r=rng(60615);uKrasu(()=>{jaskinia(r);wody();brzeg(r);zyly()});wodospad();kaczki_()}
+export function krasowe(){const r=rng(60615);uKrasu(()=>{jaskinia(r);wody();brzeg(r);zyly()});wodospad();kaczki=stworzKaczki({woda:KRAS.woda,tor:torKaczek})}

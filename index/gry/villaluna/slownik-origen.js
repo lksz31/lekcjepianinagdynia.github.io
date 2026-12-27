@@ -834,6 +834,10 @@ la bañera|wanna|od baño „kąpiel”
 la baqueta|pałeczka perkusyjna|wł. bacchetta „kijek”
 la barandilla|balustrada|pochodzenie niepewne
 la barba|broda|łac. barba
+el sueldo|pensja, wypłata|łac. solidus „złota moneta”; stąd też „żołd”
+la plancha|płyta do smażenia; żelazko|fr. planche „deska”
+el continente|kontynent, stały ląd|łac. continens „nieprzerwany”
+puntual|punktualny|od punto „punkt”, łac. punctum
 el barco|statek, łódź|łac. barca; por. „barka”
 la barca|łódka|łac. barca; por. „barka”
 la barra|drążek, pręt|pochodzenie niepewne, może przedrzymskie

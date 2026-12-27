@@ -11,6 +11,7 @@ import {ROZMOWY,URYWA,WRACA,WOLA} from './charla-dane.js';
 import {ZAKUPY} from './handel-dane.js';
 import {MOLO,ZORRO_PRZY} from './muelle-dane.js';
 import {KOLEJKA} from './cola-dane.js';
+import {ZAPLATY,PENSJA} from './pesca-dane.js';
 import {KLIENCI_LUZ} from './velas-dane.js';
 import {CENA} from './cocina-dane.js';
 import {ksztalt} from './bultos.js';
@@ -34,15 +35,15 @@ export function rozpisz(e,dz){const w=e.w||ROZMOWY[e.n],n=min(e.ile||(e.mija||e.
 export function spotkania(dz){const c=clases(dz),p=pamiec.get(dz)||{b:reszta(dz)};if(!pamiec.has(dz)){if(pamiec.size>5)pamiec.clear();pamiec.set(dz,p)}if(p.c!==c){p.c=c;p.l=[...c,...p.b]}return p.l}
 function reszta(dz){const l=[],d3=dz%3,d2=dz%2,E=(n,h,m,o={})=>l.push({n,h0:h,m,kto:Object.keys(m),...o});
   /* rano: przy fontannie albo przy straganie */
-  if(d3===1){const L=ZAJECIA.kram[0],p=przyMiejscu(L),k={x:-5.75,z:7.55};E('kram+maria',8.7,{kram:{...p,k:p.k,stoi:1},maria:{...k,k:kat(k,p)}})}else/* w dni nieparzyste Marina jest rano na morzu */if(!(d3&&d2))E(d3?'maria+mar':'maria+ines',d3?9.3:8.7,para({id:'maria',x:-.55,z:3.25},{id:d3?'mar':'ines',x:.80,z:3.40}));
+  if(d3===1){const L=ZAJECIA.kram[0],p=przyMiejscu(L),k={x:-5.75,z:7.55};E('kram+maria',8.7,{kram:{...p,k:p.k,stoi:1},maria:{...k,k:kat(k,p)}})}else/* w dni nieparzyste Marina jest rano na morzu */if(!d3&&!d2)/* z Maríą i z Pedrem Marina rozmawia przy stole z rybami (pesca.js) */E('maria+ines',8.7,para({id:'maria',x:-.55,z:3.25},{id:'ines',x:.80,z:3.40}));
   /* przed południem: pod piekarnią */
   if(d2){/* co szósty dzień Inés i Zorro są o tej porze na molo */const m=uDrzwi('paco','ines',1.35,-.5);if(dz%6!==5)E('paco+ines',11.55,m,{mija:{id:'ladron',a:{x:3.7,z:7.7},b:{x:-2.4,z:11.6}}})}else if(MIEJSCE.paco_woz){const b=ZAJECIA.benito.find(z=>z.m==='paco_woz'),p=przyMiejscu(b),d=W.DRZWI.paco,c=przed(d,-.02);E('paco+benito',10.6,{benito:{...p,stoi:1},paco:{...c,k:kat(c,p)}})}
   /* po lekcjach */
-  if(d2){/* co szósty dzień Duende wraca wtedy z mola */if(dz%6!==1)E('trini+duende',12.45,uDrzwi('duende','trini',1.25,.3))}else E('nico+paco',12.45,uDrzwi('paco','nico',1.15,.4));
+  if(d2){/* co szósty dzień Duende wraca wtedy z mola */if(dz%6!==1)E('trini+duende',12.45,uDrzwi('duende','trini',1.25,.3))}else/* po drugiej lekcji */E('nico+paco',12.95,uDrzwi('paco','nico',1.15,.4));
   /* obiad pod winoroślą */
   {const o={};for(const id in KRZESLA){const c=KRZESLA[id];o[id]={x:MESA.x+c.bok,z:MESA.z+c.z,k:c.k,siad:{x:MESA.x+c.x,z:MESA.z+c.z,k:c.k,s:c.s}}}E('obiad',obiadOd(dz)+.06,o,{je:1,ile:2})}
   /* po południu: u stolarza, a co trzeci dzień Luz przystaje przed ogrodem Rosy */
-  if(d3===2){const r=przyMiejscu(ZAJECIA.rosa[0]),d=W.DRZWI.rosa,k=kat(r,{x:0,z:0}),c={x:r.x+sin(k)*8.5,z:r.z+cos(k)*8.5};E('rosa+luz',18,{rosa:{...r,stoi:1},luz:{...c,k:kat(c,r)}},{daleko:1})}else if(d3)E('pedro+maria',d2?16.45:17.3,uDrzwi('pedro','maria',1.35,.4),{ile:d2?1:2});/* w dni nieparzyste Pedro idzie o 17 na cmentarz *//* Marina wstępuje po drodze do Loli; po zakupach niesie siatkę do domu, a o 17.4 idzie już do latarni; w dni nieparzyste María gra wtedy z Paco w litery */else if(!d2)E('pedro+mar',10.2,uDrzwi('pedro','mar',1.35,.4));
+  if(d3===2){const r=przyMiejscu(ZAJECIA.rosa[0]),d=W.DRZWI.rosa,k=kat(r,{x:0,z:0}),c={x:r.x+sin(k)*8.5,z:r.z+cos(k)*8.5};E('rosa+luz',18,{rosa:{...r,stoi:1},luz:{...c,k:kat(c,r)}},{daleko:1})}else if(d3)E('pedro+maria',d2?16.45:17.3,uDrzwi('pedro','maria',1.35,.4),{ile:d2?1:2});/* w dni nieparzyste Pedro idzie o 17 na cmentarz *//* Marina wstępuje po drodze do Loli; po zakupach niesie siatkę do domu, a o 17.4 idzie już do latarni; w dni nieparzyste María gra wtedy z Paco w litery */
   /* wieczorem na ławce */
   E(d2?'luis+ines':'maria+paco',19.25,naLawce(d2?['luis','ines']:['maria','paco'],d2?-.95:.95,8.2));
   if(d3===2)E('luis+luz',20.15,uDrzwi('luz','luis',1.7,-.3));
@@ -50,12 +51,13 @@ function reszta(dz){const l=[],d3=dz%3,d2=dz%2,E=(n,h,m,o={})=>l.push({n,h0:h,m,
   {const U=(sp,kto,h,m)=>E('zakupy:'+sp+'+'+kto,h,m,{w:ZAKUPY[sp+'+'+kto]||KOLEJKA[sp+'+'+kto],sp}),L=ZAJECIA.kram[0],p=przyMiejscu(L),k={x:-5.75,z:7.55},uLoli=(kto,h)=>{if(p)U('kram',kto,h,{kram:{...p,stoi:1},[kto]:{...k,k:kat(k,p)}})},pod=(sp,kto,h)=>U(sp,kto,h,uDrzwi(sp,kto,1.35,-.3));
     pod('paco',d2?'pedro':'ines',8.1);uLoli(d2?'pedro':'duende',dz%6===3?8.7:10);uLoli(d2?'luis':'rosa',13.35);pod('pedro',d2?'luis':'luz',15.9);uLoli(d2?'ines':'maria',16.3);pod('ines',d2&&d3!==2?'luz':'pedro',18.5);
     /* Zorro przychodzi do skrzynki Mariny, gdy wszyscy inni już poszli (muelle.js) */if(dz%6===4){const {mar:a,ladron:b}=ZORRO_PRZY;E('molo:mar+ladron',12.38,{mar:{...a,k:kat(a,b),stoi:1},ladron:{...b,k:kat(b,a),v:2.1}},{w:MOLO['mar+ladron'],sp:'mar',ile:1,kr:1})}
+    /* pensje z lądu, za zegar i za grzyby */const zapl=(n,h,m,o)=>E(n,h,m,{w:ZAPLATY[n],ile:1,...o});if(dz%6===2)/* po drugiej lekcji */zapl('sueldo:ines+luis',12.95,uDrzwi('luis','ines',1.35,.3),{wy:[['luis',PENSJA.luis],['ines',PENSJA.ines]]});if(p&&(dz%6===3||dz%6===5)){const id=dz%6===3?'ladron':'duende';zapl(dz%6===3?'reloj:kram+ladron':'setas:kram+duende',12.62,{kram:{...p,stoi:1},[id]:{...k,k:kat(k,p)}},{sp:id})}
     /* świece od Luz: co dnia ktoś inny (velas-dane.js), zawsze poza wspólnym graniem */const kl=KLIENCI_LUZ[dz%6];if(kl)U('luz',kl[0],kl[1],uDrzwi('luz',kl[0],1.35,.3))}
   /* kolacja w domu młynarzy: każdy siedzi na swoim krześle, nikogo tam nie trzeba prowadzić */
   E('cena',20.80,Object.fromEntries(['nico','trini','benito','carmen'].map(i=>[i,{x:0,z:0,k:0,siad:1}])),{w:CENA,wDomu:1,ile:1});
   for(const e of l)if(!e.clase)rozpisz(e,dz);
   return l}
-const NOWE=['chocolate','jabon','hilo','canica'];
+const NOWE=['chocolate','jabon','hilo','canica','sardina','dorada'];
 const walec_=(a,b,h)=>new THREE.CylinderGeometry(a,b,h,12);
 export function stworzCharle(G){
   const {npc,ja,LUDZIE,corro}=G,S=()=>G.S(),stan={},ruszyl={},poszly=new Set(),lista=()=>{const n=G.nadto?.();return n?.length?[...spotkania(S().dz),...n]:spotkania(S().dz)},mam=(id,f)=>{for(const e of lista())if(e.m[id]&&f(e))return e;return null},teraz=()=>performance.now()/1000;
@@ -162,7 +164,7 @@ export function stworzCharle(G){
   function nakrycia(dt){const d=hypot(ja.x-MESA.x,ja.z-MESA.z);mesa??=stworzMese();if(d>70||ja.jask){mesa.ustaw(nak,1,false);nak=-1;return}const h=S().h,od=obiadOd(S().dz),e=spotkania(S().dz).find(e=>e.n==='obiad'),q=npc.carmen,kl=PONER.includes(q?.zaj)||RECOGER.includes(q?.zaj),cel=h>=od-.42&&h<e.h1+.02?4:0;if(nak<0)nak=h>=od-.1&&h<e.h1+.02?4:0;else if(kl&&q.zajS>.6&&(cel>nak?floor(nak)>=2:Math.ceil(nak)>2)===!!strona(q.zaj)||nak%1)nak=cel>nak?min(floor(nak)+1,nak+dt/2.6):cel<nak?max(Math.ceil(nak)-1,nak-dt/2.6):nak;else if(d>40)nak=cel;mesa.ustaw(nak,h>e.h1?0:pelne(),true)}
   /* co kupujący już trzyma: e – które zakupy, ma – czy towar jest już u niego */
   const kupuje=id=>{const e=wSpotkaniu(id);if(!e?.sp||e.sp===id)return null;const z=linia(e).z,D=z?.D,j=z?.kon?99:z?.j??-1;return{e:e.n+S().dz,rz:D?.rz,ma:!!D?.rz&&(j>D.daj||j===D.daj&&!(D.l[D.daj]?.[3]==='daje'&&(gest(npc[e.sp])?.u??1)<.7))}};
-  return{plan,patrz,oczy,lapy,siedzi,kupuje,powiedz,zeg:()=>zeg,/* zakupy, które właśnie się kończą */zakupy:()=>lista().filter(e=>e.sp&&S().h>=e.h1-.05&&S().h<e.h1&&st(e).trwa).map(e=>({n:e.n,sp:e.sp,kto:e.kto.find(i=>i!==e.sp),m:(e.zd[0]?.D||e.w[0]).m})),trwa:id=>{const e=wSpotkaniu(id);return!!e&&!!st(e).trwa},slychac:()=>teraz()-sluch<6,
+  return{plan,patrz,oczy,lapy,siedzi,kupuje,powiedz,zeg:()=>zeg,/* zakupy, które właśnie się kończą */zakupy:()=>lista().filter(e=>(e.sp||e.wy)&&S().h>=e.h1-.05&&S().h<e.h1&&st(e).trwa).map(e=>({n:e.n,sp:e.sp,wy:e.wy,kto:e.kto.find(i=>i!==e.sp),m:(e.zd[0]?.D||e.w[0]).m})),trwa:id=>{const e=wSpotkaniu(id);return!!e&&!!st(e).trwa},slychac:()=>teraz()-sluch<6,
     /* kto podchodzi do rozmawiających, zaczyna od ich tematu */
     dolacz(id){const e=wSpotkaniu(id);if(!e||!st(e).trwa)return null;const z=linia(e).z,k=S().dz+e.n+id;if(poszly.has(k)||!z?.D)return null;poszly.add(k);const s=corro.poziom(id);if(s<0||e.daleko)return s<0?'Estábamos hablando nosotros. Pero bueno.':null;return`${s>0?'¡Ven, ven!':'Hola.'} Hablábamos ${G.oCzyms(z.D.t)}. ¿Y tú qué dices?`},
     tyk(dt){zeg+=dt;if(window.BEZ_SPACERU||!npc.paco)return;const {h,dz}=S();for(const n in rzeczy)if(teraz()-(rzeczy[n].c||0)>.2)rzeczy[n].visible=false;nakrycia(dt);

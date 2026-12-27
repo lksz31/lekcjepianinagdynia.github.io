@@ -148,6 +148,10 @@ Quiero pagar la silla.|la silla|krzesło|pagar nudo cuerda deber dinero
 Sí, claro, con mucho jabón.|jabón|mydło|sí claro lavado manos
 Uy, se me ha olvidado.|olvidar|zapomnieć|no olvidado verdad perdón
 ¿Me vendes una vela?|la vela|świeca|vender comprar vela velas cuánto cuesta moneda
+¿De qué vives?|ganarse la vida|zarabiać na życie|vivir trabajo trabajar dinero sueldo ganar monedas
+¿Has pescado algo hoy?|pescar|łowić ryby|pescado pez peces red barca mar sardina dorada pulpo
+¿Te pagan por el viaje?|el viaje|podróż, przewóz|pagar barco monedas caja llevar cobrar
+¿Quién te paga por el faro?|el sueldo|pensja|pagar faro gobierno sobre dinero luz
 ¿Qué esperas?|esperar|czekać|esperas barco vela muelle llega Marina
 ¿Qué vendes hoy?|vender|sprzedawać|vendes caja chocolate jabón hilo canicas cuánto
 ¿Cómo haces las velas?|la cera|wosk|hacer velas mojar hilo mecha palo cómo
