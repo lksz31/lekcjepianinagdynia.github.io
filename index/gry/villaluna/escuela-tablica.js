@@ -44,7 +44,7 @@ export function stworzTablice(M=1){let kr=null;const OBR={},lup=[lupek(1),lupek(
     const n=9,kon=p*n,pas=q.w/n;let ex=q.x,ey=q.y;kr.save();kr.beginPath();for(let i=0;i<kon;i++){const f=min(1,kon-i),w=i%2,x=q.x+i*pas,g=q.y+(w?q.h*(1-f):0),h=q.h*f;kr.rect(x-1,g,pas+2,h);ex=x+pas*.5;ey=w?g:g+h}kr.clip();if(o.ok)kr.drawImage(o.i,q.x,q.y,q.w,q.h);kr.restore();return[ex,ey]}
   kr=W.getContext('2d');
   /* gdzie jest kreda, gdy ktoś pisze zadanie z: to samo co w maluj(), tylko bez malowania */
-  function pioro(it,z){const l=uk(it)[z.co+('abr'.includes(z.co)?z.i:'')]||[];if(z.co==='w')return[PW*z.p,320+sin(z.p*22)*190];if(!l.length)return null;const W_=l.reduce((s,q)=>s+waga(q),0);let g=(z.p||0)*W_,e=null;const st=kr;kr=mierz;for(const q of l){const w=waga(q),p=min(1,max(.001,g/w));e=rysuj(q,p,0);if(p<1)break;g-=w;if(g<=0)break}kr=st;return e}
+  function pioro(it,z){const l=uk(it)[z.co+('abr'.includes(z.co)?z.i:'')]||[];if(z.co==='w')return[PW*(z.p||0),320+sin((z.p||0)*22)*190];if(!l.length)return null;const W_=l.reduce((s,q)=>s+waga(q),0);let g=(z.p||0)*W_,e=null;const st=kr;kr=mierz;for(const q of l){const w=waga(q),p=min(1,max(.001,g/w));e=rysuj(q,p,0);if(p<1)break;g-=w;if(g<=0)break}kr=st;return e}
   /* zdanie osoby z krzesła na prawej tablicy: duże, na środku, a pod rysunkami w wierszu podpisu */
   const zdPam=new Map(),zdanie=(zd,rys)=>{const k=zd+(rys?1:0);if(!zdPam.has(k)){if(zdPam.size>12)zdPam.clear();zdPam.set(k,napis([['b',zd]],PW/2,rys?620:PH/2,rys?92:108,PW-90,{zd:1}))}return zdPam.get(k)};
   /* lewa tablica przy pytaniu: co wraca (1 – wszystko oprócz szukanej formy, 2 – wszystko) */
