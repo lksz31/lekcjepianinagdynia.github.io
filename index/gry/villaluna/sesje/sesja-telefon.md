@@ -1,4 +1,4 @@
-PRACUJĘ, ostatni znak 27.12 23:26 UTC, następny krok: czytam `faro.js`, `choza.js` i rozmowy, potem model aparatu.
+PRACUJĘ, ostatni znak 27.12 23:36 UTC, następny krok: model aparatu i oba miejsca, potem rozmowa. Dzwonek jest: prawdziwe nagranie, licencja MIT (`dzwieki/telefono.mp3`).
 
 # Telefon na korbkę w latarni (Z-A5)
 
