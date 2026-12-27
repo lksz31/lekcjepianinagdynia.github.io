@@ -1145,3 +1145,30 @@ N1145|trini|En el cruce, a la derecha.|busca.js
 N1146|trini|En el cruce, a la izquierda.|busca.js
 N1147|trini|Todo recto, por el camino.|busca.js
 N1148|trini|Sigue el humo. Es la última casa.|busca.js
+N1149|mar|Yo, cuando subo al faro. Y por la mañana las apago al bajar. Ciento treinta y dos escalones en la oscuridad no perdonan.|faroles.js
+N1150|ines|Subo a dormir. Mañana hay mucha cuesta.|goscina-dane.js
+N1151|mar|Hay uno aquí abajo, al principio de la cuesta.|pytania.js
+N1152|mar|Mi madre, Remedios. Vive en la cuesta y su ventana mira al molino, pero cada noche pregunta si he vuelto.|krewni.js
+N1153|rosa|La marca de una olla. Mi abuela Eulalia bajaba la sopa hasta ahí y se iba. Luego venía alguien a por ella. Así, cuarenta días.|cuesta-recuerdos.js
+N1154|rosa|Fue el verano malo. Vino un barco con un enfermo, y nadie podía subir ni bajar. Los salvó el ajo.|cuesta-recuerdos.js
+N1155|rosa|De mi abuela. Se la pedí a Remedios. Me dijo: la olla, no. Un esqueje, sí.|cuesta-recuerdos.js
+N1156|rosa|Las cabras lo supieron primero. Dejaron de dormir allí.|cuesta-recuerdos.js
+N1157|luis|Se llama el Caño. En 1885 enfermó la gente que bebía de esa pila. Un año después lo taparon con piedras, por si acaso.|cuesta-recuerdos.js
+N1158|luis|Rosa dice que fue el ajo. Yo digo que fue hervir el agua. La sopa llevaba las dos cosas.|cuesta-recuerdos.js
+N1159|luis|Taparon el Caño. ¿Y qué hizo el agua?|cuesta-recuerdos.js
+N1160|benito|Fue el viento. Empujó un invierno entero, y al final la tierra se cansó.|cuesta-recuerdos.js
+N1161|mar|Sí, en la casa entera. Su ventana mira al molino. Dice que el mar ya sabe cómo es.|cuesta-recuerdos.js
+N1162|mar|Mi padre dijo: esperamos a la primavera. No dijo a cuál.|cuesta-recuerdos.js
+N1163|mar|Fue el mar. Siempre quiere un poco más.|cuesta-recuerdos.js
+N1164|ines|Aquí, en mi casa. Leandro y Dolores subieron con ella a la espalda. Era verde, como el marco. Después la pintaron de marrón.|cuesta-recuerdos.js
+N1165|carmen|Leandro y Dolores. Se llevaron la puerta y dejaron el marco. Un marco no se puede llevar a la espalda.|cuesta-recuerdos.js
+N1166|pedro|Nadie. La última casa se quedó vacía en noviembre, y la ladera se cayó en febrero. La tierra esperó. Fue muy educada.|cuesta-recuerdos.js
+N1167|paco|Eran de la casa de Jacinto. Antes de coger una almendra se dice un nombre: Blasa, Tobías, Marcela, Ramiro o Casimiro.|cuesta-recuerdos.js
+N1168|paco|Vendía pescado y siempre ponía uno de más. Me lo contó mi abuela. Por eso yo digo su nombre.|cuesta-recuerdos.js
+N1169|luz|Hacía barquitos de corteza para los niños. Ninguno llegó muy lejos, pero todos flotaban.|cuesta-recuerdos.js
+N1170|kram|Felisa, para los marineros. Luego se casó en Barcelona, y cada año mandaba un calendario. Sin ella no sabíamos qué día era.|cuesta-recuerdos.js
+N1171|duende|De los barriles de los Salaos. Se fueron por el olor. El olor eran ellos.|cuesta-recuerdos.js
+N1172|ladron|Brea. Damián tapaba con ella los agujeros de los barcos. Llegaron los motores, y él se fue detrás de ellos.|cuesta-recuerdos.js
+N1173|nico|Ciento treinta y dos. Trini dice ciento treinta, porque salta los que no le gustan.|cuesta-recuerdos.js
+N1174|trini|Un poquito. Yo puse la oreja. Dice: plin. Y luego no dice nada.|cuesta-recuerdos.js
+N1175|maria|Esa no. Está sobre roca dura. Lo demás era barro con ganas de irse.|cuesta-recuerdos.js

@@ -146,13 +146,14 @@ słów → głos urządzenia → sam napis.
 - Rzecz oddana komuś z plecaka sama znika z łapy (`enmano.js`, początek `tyk`).
 - `rodz(es,'Ponlo')` w `ladunek.js`: „Ponla” przy „la silla”, „Ponlos” przy „los clavos”; używać przy każdej kartce z zaimkiem.
 - `repaso.js` + `repaso-dane.js`: powtórki po 1, 3, 7, 16 i 30 dniach. To, co było na lekcji, wraca jako zwyczajne pytanie sąsiada («¿Qué cenaste ayer?», najwyżej jedno dziennie) i raz na lekcję („Y una de otro día”). `P.rep`: kiedy co wraca.
+- `cuesta-uklad.js`, `cuesta.js`, `cuesta-recuerdos.js`: skarpa nad portem. Układ to same liczby (odcinki uliczki `DOL`, `GORA`, `SLEPA`, działki `DOMY`, osuwisko `OSUW`, rzeźba terenu, `ETAP` – co już stoi), z niego korzystają `silnik.js`, `klif.js` i `chodzenie.js`. Rysowanie w pięciu kawałkach (`GRUPY`), które znikają, gdy patrzy się ze wsi. Pytania o skarpę: `RUDAS_CUESTA`, `ruinas.js` dokłada je do pytań o domy na górze, dopiero gdy ktoś był na miejscu.
 - `ruinas.js` + `ruinas-dane.js`: trzy opuszczone domy (miejsca: `PUENTE`, `PASTOR`, `CARBON` na górze pliku; mury z kamieni układa `mur(o,nr)`, tynk `tynk(...)`, gruz `rumowisko(...)`). Figi, kreska na odrzwiach i dzwonek: `S.rui`, czynność `rui`; kto który dom widział: `P.rui`, i dopiero wtedy może o niego pytać. W ruinach nic nie stoi porządnie: meble są połamane albo ich nie ma.
 - `reaccion.js`: co znaczy krótka odpowiedź osoby grającej. Pamięta ostatnie zdanie każdego mieszkańca (`mowi(id,es)` woła `mow()` przy `o.wolna`), dzieli je na pytanie „tak/nie”, wybór, „¿y tú?”, pytanie ze słowem pytającym albo zwykłe zdanie (`pytanie(es)`). „Sí” po «¿Tienes hambre?» znaczy „tak, chce mi się jeść” (wpisy w `TEMATY`, bez wpisu echo pytania), a „muy bien” po zwykłym zdaniu prowadzi rozmowę dalej (`dalej(id)`: fakty z `WIEDZA` w `pytania.js`, co czwarty raz mieszkaniec oddaje głos). Nowe pytanie mieszkańca z własną odpowiedzią: dopisz wiersz do `TEMATY` albo `WYBOR`. Sprawdzenie: test, który po każdym typie zdania mówi „sí”, „no”, „muy bien”.
 - Rozmowa: `mow(kto, es, pl, [{es, pl, f}], opcje)`. **Każde nowe zdanie do powiedzenia dostaje wiersz w `tematy.js`**
   (zdanie | temat | znaczenie | słowa pokrewne). Zdanie bez tematu to zdanie od czapy i nie ma dymka.
 - Nowe słowa: tłumaczenie razem z miejscem użycia, pochodzenie w `slownik-origen.js`.
 - Współrzędne: plac około (0, 0), ciocia Rosa (-50, 16), pomost x=73 i z od -62 do -85, latarnia (151, -85) na mogocie, mostek do niej x=151 i z od -58,5 do -74,3 (`mogot.js`), młyn (140, 66),
-  most z=34, dźwig i schody przy klifie nad portem.
+  most z=34, dźwig przy klifie nad portem; z plaży na górę prowadzi uliczka la Cuesta (`cuesta-uklad.js`: x 63–82, z od −49 do 5).
 
 ## Sprawdzanie
 - Uruchom w folderze repozytorium `python3 -m http.server 8124` i otwórz `/index/gry/villaluna/`.

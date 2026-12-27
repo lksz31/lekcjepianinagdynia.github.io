@@ -12137,6 +12137,26 @@ por qué está roto el refugio del pastor|3
 quién vivía en la casa del bosque|3
 por qué es negra la tierra del bosque|3
 hay alguien en la casa del bosque|3
+qué es el círculo de la piedra|3
+qué pasó esos cuarenta días|3
+de quién es la olla del geranio|3
+por qué se cayó la ladera|3
+por qué está tapada la fuente|3
+qué curó a los enfermos|3
+tu madre vive en la cuesta|3
+por qué no se fue tu familia|3
+dónde está la puerta del marco verde|3
+quién vivía en la casa del marco verde|3
+había alguien cuando se cayó la ladera|3
+de quién son los almendros|3
+quién era blasa|3
+quién era tobías|3
+quién cocinaba en ese horno|3
+qué son los círculos del suelo|3
+qué es la mancha negra de la pared|3
+cuántos escalones tiene la cuesta|3
+sale agua de la fuente tapada|3
+la casa de remedios no se cae|3
 está lista mi silla|3
 toma aquí tienes el dinero|3
 puedo pagar otro día|3
@@ -12380,6 +12400,7 @@ cómo vas a sacar la barca de casa|3
 de quién es ese pincel|3
 enciendes tú las farolas de la plaza|3
 quién enciende las lámparas de la escalera|3
+quién enciende las lámparas de la cuesta|3
 hay luz eléctrica en el pueblo|3
 de dónde viene el queroseno|3
 de quién es el impermeable grande|3

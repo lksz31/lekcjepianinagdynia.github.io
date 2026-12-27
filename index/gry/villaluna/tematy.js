@@ -312,6 +312,26 @@ Hasta mañana.|mañana|jutro|hasta adiós
 ¿Quién vivía en la casa del bosque?|la casa del bosque|dom w lesie|vivía bosque casa
 ¿Por qué es negra la tierra del bosque?|la tierra negra|czarna ziemia|tierra negra bosque carbón
 ¿Hay alguien en la casa del bosque?|la casa del bosque|dom w lesie|alguien bosque casa
+¿Qué es el círculo de la piedra?|el círculo|kółko|círculo piedra marca olla
+¿Qué pasó esos cuarenta días?|los días|dni|cuarenta días pasó verano
+¿De quién es la olla del geranio?|la olla|garnek|olla geranio quién
+¿Por qué se cayó la ladera?|la ladera|zbocze|ladera caer cayó tierra por qué
+¿Por qué está tapada la fuente?|la fuente|źródło|fuente tapada caño agua
+¿Qué curó a los enfermos?|curar|leczyć|curar enfermos ajo agua
+¿Tu madre vive en la cuesta?|la madre|mama|madre vive cuesta casa
+¿Por qué no se fue tu familia?|marcharse|wyjechać|familia fue quedarse
+¿Dónde está la puerta del marco verde?|la puerta|drzwi|puerta marco verde dónde
+¿Quién vivía en la casa del marco verde?|el marco|futryna|vivía casa marco verde
+¿Había alguien cuando se cayó la ladera?|la ladera|zbocze|alguien había cayó ladera
+¿De quién son los almendros?|el almendro|migdałowiec|almendros árboles quién
+¿Quién era Blasa?|Blasa|Blasa (imię)|quién era pescado
+¿Quién era Tobías?|Tobías|Tobías (imię)|quién era barquitos
+¿Quién cocinaba en ese horno?|el horno|piec|horno cocinar cocinaba
+¿Qué son los círculos del suelo?|el círculo|kółko|círculos suelo barriles
+¿Qué es la mancha negra de la pared?|la mancha|plama|mancha negra pared
+¿Cuántos escalones tiene la cuesta?|el escalón|stopień|escalones cuántos cuesta contar
+¿Sale agua de la fuente tapada?|la fuente|źródło|agua sale fuente tapada
+¿La casa de Remedios no se cae?|la casa|dom|casa Remedios caer roca
 ¿Está lista mi silla?|mi silla|moje krzesło|silla lista arreglar pata reparar terminado
 Toma, aquí tienes el dinero.|pagar|płacić|toma dinero monedas pago aquí cuatro
 ¿Puedo pagar otro día?|otro día|innym razem|pagar mañana luego después nudo
@@ -580,7 +600,7 @@ No lo sé.|no sé|nie wiem|se idea
 ¿Cómo vas a sacar la barca de casa?|la barca|łódka|barco sacar
 ¿De quién es ese pincel?|el pincel|pędzel|pintura
 ¿Enciendes tú las farolas de la plaza?|las farolas|latarnie|encender farola plaza noche luz
-¿Quién enciende las lámparas de la escalera?|las lámparas|lampy|encender lámpara escalera noche luz
+¿Quién enciende las lámparas de la cuesta?|las lámparas|lampy|encender lámpara cuesta escalera noche luz
 ¿Hay luz eléctrica en el pueblo?|la luz|światło|eléctrica electricidad lámpara
 ¿De dónde viene el queroseno?|el queroseno|nafta|donde viene comprar lámpara
 ¿De quién es el impermeable grande?|el impermeable|płaszcz przeciwdeszczowy|impermeable

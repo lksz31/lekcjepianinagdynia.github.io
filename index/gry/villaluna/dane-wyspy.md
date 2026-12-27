@@ -25,3 +25,21 @@ Napisy na kamieniach zniknęły razem z literami. Kto usłyszy coś od mieszkań
 - **Dom przy moście** (64,4; 27): rodzina, która doglądała mostu (on naprawiał deski, ona robiła ser), dwoje dzieci i koza. Wyjechali do fabryki w mieście w latach 60. Dach zawalił się później, od jednej pękniętej dachówki, której nikt nie wymienił. Nazwisk nikt nie podaje.
 - **Kamienne schronienie** (143,4; −36,4): zbudował je Aurelio, ojciec Rosy, bez zaprawy, w jedno lato; spał tam latem z owcami. Zniszczył je piorun.
 - **Dom w lesie** (−88,6; 96,6): węglarz; obok czarna ziemia po mielerzu. Najstarsza ruina, zostały niskie mury i komin.
+
+## Skarpa nad portem, la Cuesta (`cuesta*.js`; kwestie w `cuesta-recuerdos.js`; zatwierdzone przez OP 27.12)
+- Najstarsza część wsi: pierwszy dom ok. 1790, w 1870 dziesięć domów przy jednej uliczce, w 1956 dwa. Uliczka ma **132 stopnie**.
+- **El verano malo**, sierpień 1885: choroba ze statku, 40 dni nikt nie wchodził ani nie schodził; 14 osób chorych, 5 zmarło (Blasa, Tobías, Marcela, Ramiro, Casimiro; leżą w el Redil). Choroby nikt nie nazywa. Eulalia stawiała garnek zupy na kamieniu w połowie drogi. Chorowali ci, którzy pili z koryta pod źródłem.
+- **El Caño**: źródło w połowie skarpy, zamurowane w 1886. Woda szukała innego wyjścia; po mokrej jesieni i mrozie, w lutym 1956, wschodni kawałek zjechał. Domy były już puste. Mieszkańcy tłumaczą to różnie (Benito: wiatr, Marina: morze, Rosa: kozy wiedziały, Luis: pyta o wodę) i nikt nie mówi osobie grającej, kto ma rację.
+
+| Dom | Kto mieszkał | Kiedy i dokąd | Co zostało |
+|---|---|---|---|
+| 1 | los Calafates, ostatni Damián: smołowali łodzie | 1934, do dużego portu | ściana z drzwiami donikąd, plama smoły, kociołek |
+| 2 | los Salaos: solili sardynki | 1951, pokłóceni o zapach | podłoga z kółkami po beczkach, ławka |
+| 3 | Felisa: gotowała dla załóg | 1948, ślub w Barcelonie; do 1970 przysyłała kalendarze | piec, półka na dzbany |
+| 4 | Jacinto; dwie z pięciu osób | jesień 1885, na górę | trzy migdałowce i pniak |
+| 5 | los Marengos, rybacy; dziś **Remedios** (62), mama Mariny | nigdy; dom stoi na twardej skale | cały dom, w garnku Eulalii pelargonia |
+| 6 | los Aguadores: wozili wodę na statki | 1886, do studni | zamurowane źródło i koryto |
+| 7 | Leandro i Dolores | listopad 1955, z drzwiami na plecach; 1962 Niemcy | zielona futryna; drzwi są u Inés, pomalowane na brązowo |
+| 8 | los Esparteros: kręcili liny | 1953; 1964 szklarnie pod Almeríą | rumowisko (dom zjechał w 1956) |
+| 9 | los Caleros: palili wapno | 1954; młodszy syn do Madrytu | dwa narożniki (etap 3) |
+| 10 | los Palomeros: gołębie | 1961, fabryka pod Barceloną; wrócili wiosną 1983 | odnawiany dom (etap 2) |

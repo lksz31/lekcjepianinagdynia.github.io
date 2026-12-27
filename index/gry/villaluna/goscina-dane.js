@@ -111,7 +111,7 @@ export const GOSC={
   fuera:['Por favor, sal. Y deja la puerta como estaba.','Wyjdź, proszę. I zostaw drzwi tak, jak były.'],
   quien2:['¿Hola? ¿Quién está abajo?','Halo? Kto jest na dole?'],
   viento:['Nadie. Un montón de sobres que se ha caído.','Nikogo. To stos kopert się przewrócił.'],
-  cama:['Subo a dormir. Mañana hay mucha escalera.','Idę na górę spać. Jutro czeka mnie dużo schodów.']},
+  cama:['Subo a dormir. Mañana hay mucha cuesta.','Idę na górę spać. Jutro dużo chodzenia pod górę.']},
  luis:{
   quien:['Un momento. ¿Quién es y qué pregunta trae?','Chwileczkę. Kto tam i z jakim pytaniem?'],
   pasa:['Pasa. Siéntate donde quieras, menos en el globo.','Wejdź. Usiądź, gdzie chcesz, byle nie na globusie.'],
