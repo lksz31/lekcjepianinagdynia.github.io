@@ -25,8 +25,9 @@ function plomyk(g,x,y,h,moc){const q=g.createRadialGradient(x,y-h*.45,2,x,y-h*.4
 export function plomyki(wzor,ile=wzor.length,widzi=true){const n=max(wzor.length,2),W=190*n,H=300,c=plotno(W,H),g=c.getContext('2d'),r=X.rng(9);g.fillStyle='#23304a';g.fillRect(0,0,W,H);for(let i=0;i<260;i++){g.fillStyle=`rgba(${r()<.5?'14,20,40':'74,98,140'},${.05+r()*.10})`;g.beginPath();g.ellipse(r()*W,r()*H,10+r()*60,4+r()*14,(r()-.5)*.6,0,7);g.fill()}
   [...wzor].forEach((z,i)=>{const x=W*(i+.5)/wzor.length,y=H-52,juz=i<ile;if(!juz&&!widzi)return;/* knot */g.strokeStyle='rgba(20,14,10,.9)';g.lineWidth=7;g.beginPath();g.moveTo(x,y+16);g.lineTo(x+2,y-6);g.stroke();g.fillStyle='#efe4c6';g.fillRect(x-21,y+14,42,40);if(juz)plomyk(g,x,y,z==='l'?196:88,1);else{g.save();g.globalAlpha=.55;g.strokeStyle='#ffd48a';g.lineWidth=4;g.setLineDash([12,10]);const h=z==='l'?196:88;g.beginPath();g.moveTo(x,y-h);g.bezierCurveTo(x+h*.10+8,y-h*.55,x+20+h*.04,y-h*.22,x,y);g.bezierCurveTo(x-20-h*.04,y-h*.22,x-h*.10-4,y-h*.50,x,y-h);g.stroke();g.restore()}});
   c.className='skrawek';c.dataset.s=min(.62,.15*n);c.setAttribute('aria-label','luces largas y cortas');return c}
-export const jestFaro=n=>typeof n==='string'&&n.startsWith('luz:');
-export const obrazekFaro=n=>plomyki(n.slice(4));
+export const jestFaro=n=>typeof n==='string'&&/^(luz|reloj):/.test(n);
+/* 'luz:clc' – płomyki; 'reloj:20,-,12!,-' – zegary, wykrzyknik: narysowany źle */
+export const obrazekFaro=n=>{if(n.startsWith('luz:'))return plomyki(n.slice(4));const l=n.slice(6).split(',');return tabliczka(l.map(x=>x==='-'?null:parseInt(x)),l.findIndex(x=>x.endsWith('!')))};
 
 /* ---------- rekwizyty (rekwizyty.js woła je razem z resztą) ---------- */
 const slojG=pali=>{daj('szklo',toczony([[0,.004],[.058,.004],[.066,.018],[.068,.10],[.064,.128],[.050,.146],[.050,.160],[.055,.163],[.055,.168],[.046,.168]],22,1),0,0,0);
@@ -52,8 +53,8 @@ export function latarenka(){const g=grupa(()=>{daj('metal',walec(.050,.056,.018,
     b=new THREE.Sprite(new THREE.SpriteMaterial({map:blaskT(),color:0xffc074,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,fog:false}));b.position.set(0,-.138,0);g.add(b);g.userData.blask=b;return g}
 
 /* ---------- światło daleko na morzu: jasny punkt i drżąca smuga na wodzie w stronę patrzącej osoby ---------- */
-export const NA_MORZU=V(24,X.MORZE+3.4,-470);
+export const NA_MORZU=V(24,X.MORZE+7,-470);
 export function swiatloMorza(){const m=()=>({blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,fog:false}),a=new THREE.Sprite(new THREE.SpriteMaterial({map:blaskT(),color:0xfff0c4,...m()})),n=18,p=[],k=[],ix=[];a.position.copy(NA_MORZU);
   for(let i=0;i<=n;i++){const u=i/n;for(const e of [-1,0,1]){p.push(e*(1.3+2.6*u)*(1+.4*sin(u*37)),0,u);const j=(e?0:.8)*Math.pow(1-u,1.2)*(.65+.35*sin(u*52));k.push(j,j*.86,j*.58)}if(i<n)for(const e of [0,1]){const q=i*3+e;ix.push(q,q+1,q+3,q+1,q+4,q+3)}}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('color',new THREE.Float32BufferAttribute(k,3));g.setIndex(ix);const s=new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide,forceSinglePass:true,...m()}));s.frustumCulled=false;s.position.set(NA_MORZU.x,X.MORZE+.35,NA_MORZU.z);X.scena.add(a,s);
-  return{moc(v,kam){a.visible=s.visible=v>.01;if(!a.visible)return;const d=a.position.distanceTo(kam.position);a.material.opacity=min(1,v);a.scale.setScalar(max(9,d*.030)*(.6+.4*v));s.material.opacity=v*.8;s.rotation.y=atan2(kam.position.x-NA_MORZU.x,kam.position.z-NA_MORZU.z);s.scale.set(1.6,1,d*.42)}}}
+  return{moc(v,kam){a.visible=s.visible=v>.01;if(!a.visible)return;const d=a.position.distanceTo(kam.position);a.material.opacity=min(1,v);a.scale.setScalar(max(9,d*.036)*(.6+.4*v));s.material.opacity=v*.8;s.rotation.y=atan2(kam.position.x-NA_MORZU.x,kam.position.z-NA_MORZU.z);s.scale.set(1.6,1,d*.42)}}}

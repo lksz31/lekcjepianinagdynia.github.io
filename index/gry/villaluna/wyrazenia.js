@@ -3,7 +3,17 @@
    We wzorze czasownik w bezokoliczniku pasuje do każdej swojej formy; „-se” na jego końcu: przed formą stoi me, te, se, nos albo os.
    a/b: jedno albo drugie · +inf, +ger: dowolny bezokolicznik albo gerundio · _: jedno dowolne słowo · =słowo: tylko dokładnie to słowo
    ^ i $: wyrażenie stoi samo, od przecinka do przecinka */
-const T=`tener hambre|być głodnym
+const T=`se me traba la lengua|język mi się plącze|me/te/le/nos/os/les trabar la lengua|traba=blokuje się
+guiñar un ojo|puszczać oko||ojo=oko
+estar en paz|być kwita||paz=pokój
+a lo largo|wzdłuż||largo=długi
+de uno en uno|po kolei, pojedynczo||uno=jeden
+por si un día|na wypadek, gdyby kiedyś||si=jeśli, día=dzień
+tener que levantar la mano|musieć podnieść rękę||levantar=podnosić, mano=ręka
+me fío de|ufam (komuś, czemuś)|fiarse de|
+ya me dirás|jeszcze pogadamy, zobaczymy||dirás=powiesz
+a mitad de|w połowie (czegoś)||mitad=połowa
+tener hambre|być głodnym
 tener sed|być spragnionym
 tener sueño|być śpiącym
 tener frío|marznąć („jest mi zimno”)||frío=zimno
