@@ -173,8 +173,10 @@ export function stworzCorrige(I,DUZY){
   /* łagodne: Luis tylko o nich napomyka, bez kółka */
   const JEDNO=zb('corto akcent enie nieznane mi si se pytajne esta mas el wielka grzecznosc imie-mala hache regularny imieslow');/* zakreślone jest samo słowo */
   const LAGODNE=zb('ayer-he que-subj art-poczatek dopelniacz naglowek en-dzien falsi');
+  /* imiona osób, które grają: podpis pod listem to nie literówka */
+  const MOJE=new Set(),imiona=l=>{for(const i of l)for(const w of (i||'').split(/\s+/))if(w){MOJE.add(w);IMIE.add(w.toLowerCase())}};
   function sprawdz(t){const Z=zdania(t),o=[];Z.forEach((T,nr)=>{for(const r of R)for(const [a,b] of r[3](T,{nr,przed:Z[nr-1]?.s,po:Z[nr+1]?.s})){const W=T.slice(a,JEDNO.has(r[0])?a+1:r[0]==='ir-en'&&T[b+1]?.l==='el'||r[0]==='a-osoba'&&0?b+2:b+1);if(!W.length)continue;const y=W[W.length-1];o.push({id:r[0],rada:r[1],wzor:r[2],od:W[0].o,do:y.o+y.w.length,co:W.map(x=>x.w).join(' '),jak:jakMaByc(r[0],W,T,a),z:T.s,w:waga(r[0]),lag:LAGODNE.has(r[0])})}});
-    /* to samo miejsce: wygrywa reguła dokładniejsza, a akcent i nieznane słowo ustępują */const sl=e=>/^(nieznane|akcent|corto)$/.test(e.id)?1:0;const p=o.filter((e,i)=>!o.some((f,j)=>i!==j&&e.od<f.do&&f.od<e.do&&(sl(e)>sl(f)||sl(e)===sl(f)&&(f.do-f.od<e.do-e.od||f.do-f.od===e.do-e.od&&j<i))));return p.sort((a,b)=>a.od-b.od)}
+    /* to samo miejsce: wygrywa reguła dokładniejsza, a akcent i nieznane słowo ustępują */const sl=e=>/^(nieznane|akcent|corto)$/.test(e.id)?1:0;const p=o.filter((e,i)=>!e.co.split(' ').every(w=>MOJE.has(w))&&!o.some((f,j)=>i!==j&&e.od<f.do&&f.od<e.do&&(sl(e)>sl(f)||sl(e)===sl(f)&&(f.do-f.od<e.do-e.od||f.do-f.od===e.do-e.od&&j<i))));return p.sort((a,b)=>a.od-b.od)}
   /* kółka na kartkę: do 5 naraz; akcenty i znaki najwyżej dwa; ten sam błąd zakreśla się raz, a Luis mówi, ile jest jeszcze takich */
   function kolka(t){const W=sprawdz(t).filter(e=>!e.lag),n=(t.match(/\p{L}+/gu)||[]).length,ile=n<=40?3:n<=80?4:5,o=[];let zn=0;for(const e of [...W].sort((a,b)=>a.w-b.w||a.od-b.od)){const s=o.find(x=>x.id===e.id&&(e.id!=='nieznane'||x.co===e.co));if(s){s.jeszcze=(s.jeszcze||0)+1;continue}if(o.some(x=>e.od<x.do&&e.do>x.od)||o.length>=ile||e.w===3&&zn>=2)continue;/* jedno miejsce, jedno kółko */if(e.w===3)zn++;o.push(e)}return{k:o.sort((a,b)=>a.od-b.od),razem:W.length}}
   /* jaki to list: '' zwykły, 'pusty', 'polski', 'litery' (przypadkowe), 'brzydki', 'smutny' */
@@ -182,4 +184,4 @@ export function stworzCorrige(I,DUZY){
   function rodzaj(t){const c=t.replace(/^\s*querida abuela:?/i,''),w=(c.toLowerCase().match(/\p{L}+/gu)||[]);if(!w.length)return'pusty';if(SMU.test(bez(c)))return'smutny';if(BRZ.test(c))return'brzydki';const nz=w.filter(x=>!ZNANE(x)&&!KROTKIE[x]&&!IMIE.has(x)),pl=w.filter(x=>PL.has(x)&&!/^(a|i|to|co)$/.test(x)).length;if(w.length>2&&nz.length/w.length>.45)return pl||/[ąęłśżźć]/.test(c)?'polski':nz.filter(x=>x.length>3&&bliskie(x)).length<nz.length*.5?'litery':'';if(w.length<=2&&nz.length===w.length&&!nz.some(bliskie))return'litery';return''}
   /* co pochwalić: jedną prawdziwą rzecz */
   function pochwala(t){const til=(t.match(/[áéíóú]/gi)||[]).length,Z=zdania(t),slow=Z.map(T=>T.length),dl=Z.find(T=>T.length>=9&&!sprawdz(T.s).length),pyt=/¿[^?]+\?/.test(t),en=/ñ/i.test(t);return{til,dl:dl?.s||'',pyt,en,zdan:slow.length}}
-  return{sprawdz,kolka,rodzaj,pochwala,zdania,znane:ZNANE,bliskie}}
+  return{imiona,sprawdz,kolka,rodzaj,pochwala,zdania,znane:ZNANE,bliskie}}

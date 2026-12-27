@@ -86,7 +86,7 @@ export function stworzMaszyne({ostro=8}={}){
   const zn=new THREE.Mesh(new THREE.PlaneGeometry(CP*.86,.0011),new THREE.MeshBasicMaterial({color:0xa43a22,transparent:true,opacity:.75}));zn.renderOrder=4;gr.add(zn);
   /* kółka ołówkiem: wstęga na papierze, dwa niedomknięte okrążenia, jak ręką */
   const NO=6,PO=46,og=new THREE.BufferGeometry(),op_=new Float32Array(NO*PO*2*3),oi=[];for(let i=0;i<NO;i++)for(let j=0;j<PO-1;j++){const a=(i*PO+j)*2;oi.push(a,a+1,a+2,a+1,a+3,a+2)}og.setAttribute('position',new THREE.BufferAttribute(op_,3).setUsage(THREE.DynamicDrawUsage));og.setIndex(oi);og.setDrawRange(0,0);
-  const kola=new THREE.Mesh(og,new THREE.MeshBasicMaterial({color:0xb0402c,transparent:true,opacity:.82,side:THREE.DoubleSide,depthWrite:false}));kola.frustumCulled=false;kola.renderOrder=3;woz.add(kola);
+  const kola=new THREE.Mesh(og,new THREE.MeshBasicMaterial({color:0x4a4750,transparent:true,opacity:.78,side:THREE.DoubleSide,depthWrite:false}));kola.frustumCulled=false;kola.renderOrder=3;woz.add(kola);
   /* cztery ruchome dźwigienki */
   const dzw=[0,1,2,3].map(()=>{const o=new THREE.Mesh(pud(.0026,.0034,1),met.clone());o.material.vertexColors=false;o.material.color.set(CH);const gl=new THREE.Mesh(pud(.0062,.0085,.0050),o.material);o.visible=gl.visible=false;gr.add(o,gl);return{o,gl,t:9,k:0}});let nd=0;
   const LX=k=>-KOL*CP/2+(k+.5)*CP;

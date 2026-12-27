@@ -7,7 +7,7 @@ const {PI,sin,cos,tan,min,max,abs,exp,hypot,atan2}=Math,kl=(x,a=0,b=1)=>x<a?a:x>
 export const DLUG=340,WIERSZY=18;const OSTRY={a:'á',e:'é',i:'í',o:'ó',u:'ú',A:'Á',E:'É',I:'Í',O:'Ó',U:'Ú'},KROPKI={u:'ü',U:'Ü'};
 /* tekst rozłożony na wiersze: całe wyrazy przechodzą niżej; miejsca[i] mówi, gdzie stoi i-ty znak */
 export function uloz(t){const zn=[],m=[];let r=0,k=0,i=0;const n=t.length;while(i<n){const z=t[i];if(z==='\n'||z==='\v'){m[i]=[r,min(k,KOL)];r++;k=0;i++;continue}if(z===' '){m[i]=[r,k];if(k<KOL)k++;i++;continue}let j=i;while(j<n&&!/\s/.test(t[j]))j++;if(k>0&&k+j-i>KOL){r++;k=0}for(;i<j;i++){if(k>=KOL){r++;k=0}m[i]=[r,k];zn.push({z:t[i],r,k,i,n:i});k++}}m[n]=[r,k];/* przy brzegu wózek stoi i czeka na dźwignię */return{zn,m,w:m[n][0]+1}}
-export function stworzMaquina({ja,kam,karty,graj,lapa=()=>{},gdzie,hoja,zapisz,gotowa,mysl=()=>{},wstal=()=>{},siadl=()=>{},wyglad=()=>({})}){
+export function stworzMaquina({ja,kam,karty,graj,lapa=()=>{},gdzie,hoja,zapisz,gotowa,mysl=()=>{},wstal=()=>{},siadl=()=>{},wyglad=()=>({}),obok=()=>null,leer=()=>{}}){
   const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z);let M=null,cel=0,we=0,G=null,cien=null,widok=0,wid=0,H=null,gr=null,pat={y:0,g:0};
   /* kolejka uderzeń: żadna litera nie ginie, nawet przy bardzo szybkim pisaniu */
   let kolej=[],czek=0,may=0,akc='',palce=new Map(),ciag=null,U=uloz(''),dzw=-1,sam=null,wyjeta=0;/* L – ruch dźwigni, blok – ile razy uderzono w klawisz przy brzegu, drg – dźwignia drży, żeby było ją widać, prz – przesunięcie obrazu w jej stronę */let L=null,blok=0,drg=0,prz=0,LP_=null;
@@ -18,15 +18,20 @@ export function stworzMaquina({ja,kam,karty,graj,lapa=()=>{},gdzie,hoja,zapisz,g
   function gdzieJest(m){/* 'klawisz' | 'kartka' | 'wozek' | 'maszyna' | '' */
     const R=promien(m),q=naKartce(.03),nrm=V(0,sin(.44),cos(.44)),pl=new THREE.Plane().setFromNormalAndCoplanarPoint(nrm,V(0,q[0],q[1])),t=R.intersectPlane(pl,V());
     if(t){const u=.03+hypot(t.y-q[0],t.z-q[1])*(t.y<q[0]?-1:1),g=M.wier*LP+ARK.gora+M.wyc;if(abs(t.x-M.x)<ARK.w/2+.004&&u>-.004&&u<g+.006)return{co:'kartka',x:t.x-M.x,u}}
+    if(LI&&!widok){pr.setFromCamera(_n.set(m.x/innerWidth*2-1,1-m.y/innerHeight*2),kam);if(pr.intersectObject(LI,false).length&&!(klawisz(m)>=0))return{co:'list'}}
     const i=klawisz(m);if(i>=0)return{co:'klawisz',i};
     _b.copy(pudla[1]).translate(V(M.x,0,0));if(R.intersectsBox(_b))return{co:'wozek'};const w=R.intersectBox(pudla[0],V());if(w)return{co:abs(w.x)>.112||w.z<.040?'bok':'maszyna'};/* tuż obok maszyny, na wysokości wózka */const o=R.intersectPlane(new THREE.Plane(V(0,1,0),-.11),V());if(o&&abs(o.x)<.30&&o.z>-.16&&o.z<.06||blok&&m.x<innerWidth*.3)return{co:'bok'};return{co:''}}
   function klawisz(m,luz=1){let naj=1e9,co=-1;const [ax]=ekran(KLAW[0].x,KLAW[0].y,KLAW[0].zz),[bx]=ekran(KLAW[1].x,KLAW[1].y,KLAW[1].zz),p=abs(bx-ax);KLAW.forEach((k,i)=>{const [x,y]=ekran(k.x,k.y,k.zz),h=k.z===' '||k.z==='may'||k.z==='<'?(k.a-.0085)/.020*p:0,dx=max(0,abs(m.x-x)-h),d=hypot(dx,(m.y-y)*.86);if(d<naj){naj=d;co=i}});return naj<p*.86*luz?co:-1}
   /* ---------- tekst ---------- */
-  const t=()=>H.t;function odswiez(skok){const w0=U.m[H.c]?.[0];U=uloz(H.t);const [r,k]=U.m[H.c];M.pas=H.pas||[];const l=U.zn.slice();if(akc)l.push({z:akc,r,k,n:9999});M.pisz(l);if(!widok){M.doWiersza(r);M.doKol(k)}else{M.doWiersza(max(r,U.w-1));M.cx=0}
+  const t=()=>H.t;function odswiez(skok){const w0=U.m[H.c]?.[0];U=uloz(H.t);const [r,k]=U.m[H.c];M.pas=H.pas||[];M.kola=kolka();M.brud=1;const l=U.zn.slice();if(akc)l.push({z:akc,r,k,n:9999});M.pisz(l);if(!widok){M.doWiersza(r);M.doKol(k)}else{M.doWiersza(max(r,U.w-1));M.cx=0}
     if(skok&&k===KOL-5&&dzw!==r){dzw=r;graj('timbre',.34)}else if(k<KOL-7&&dzw===r)dzw=-1}
+  /* kółka po Luisie: [od, do) w tekście, jedno na każdy wiersz, w którym leży zakreślony kawałek */
+  const kolka=()=>(H.kola||[]).flatMap(e=>{const l={};for(const z of U.zn)if(z.i>=e.od&&z.i<e.do){const q=l[z.r]??={r:z.r,k0:z.k,k1:z.k};q.k0=min(q.k0,z.k);q.k1=max(q.k1,z.k)}return Object.values(l)});
+  function przesun(c,d){if(!H.kola?.length)return;for(const e of H.kola){if(d>0){if(e.od>=c)e.od+=d;if(e.do>=c)e.do+=d}else{if(e.od>=c-d)e.od+=d;else if(e.od>c)e.od=c;if(e.do>=c-d)e.do+=d;else if(e.do>c)e.do=c}}
+    const g=s=>s.replace(/\s+/g,' ').trim().toLowerCase();H.kola=H.kola.filter(e=>{const s=g(H.t.slice(e.od,e.do));if(!s||e.jak&&s===g(e.jak)){graj('kartka',.12,{v:1.5});return false}return true})}
   const poprawia=()=>{if(H.c<H.t.length&&/\v/.test(H.t))H.t=H.t.replace(/\v/g,' ')};/* przy poprawkach wiersze układają się same */
-  function wstaw(z){poprawia();const n=H.t.slice(0,H.c)+z+H.t.slice(H.c);if(n.length>DLUG||uloz(n).w>WIERSZY){graj('timbre',.4);if(!H.pelna){H.pelna=1;mysl(['Ya no cabe más.','Więcej się nie zmieści.'])}return false}H.t=n;H.c+=z.length;return true}
-  const zamien=z=>{H.t=H.t.slice(0,H.c-1)+z+H.t.slice(H.c)};
+  function wstaw(z){poprawia();const n=H.t.slice(0,H.c)+z+H.t.slice(H.c);if(n.length>DLUG||uloz(n).w>WIERSZY){graj('timbre',.4);if(!H.pelna){H.pelna=1;mysl(['Ya no cabe más.','Więcej się nie zmieści.'])}return false}H.t=n;H.c+=z.length;przesun(H.c-z.length,z.length);return true}
+  const zamien=z=>{H.t=H.t.slice(0,H.c-1)+z+H.t.slice(H.c);przesun(H.c,0)};
   /* akcent: najpierw akcent, potem samogłoska, jak na prawdziwej maszynie; dopisany po samogłosce też trafia na miejsce */
   function zAkcentem(z){if(!akc)return z;const T=akc==='´'?OSTRY:KROPKI,a=akc;akc='';if(T[z])return T[z];const p=H.t[H.c-1];if(T[p])zamien(T[p]);return z}
   function uderzenie(i){const k=KLAW[i];if(L&&L.t<PCH)return kolej.unshift(i);if(k.z==='may'){may=may===1&&teraz-mayT<.45?2:may?0:1;mayT=teraz;graj('atras',.22);return}
@@ -34,7 +39,7 @@ export function stworzMaquina({ja,kam,karty,graj,lapa=()=>{},gdzie,hoja,zapisz,g
     if(z===' '){graj('espacio',.5);z=zAkcentem(z);wstaw(z);odswiez(1);zmiana();return}
     if(przyBrzegu(z))return zablokuj(i);M.uderz(i);graj('tecla',.62);if(z==='´'||z==='¨'){akc=akc===z?'':z;setTimeout(()=>M&&H&&odswiez(),45);return}
     z=zAkcentem(z);if(wstaw(z))setTimeout(()=>M&&H&&odswiez(1),42);zmiana()}
-  function cofnij(){poprawia();blok=0;graj('atras',.45);if(akc){akc='';return odswiez()}if(!H.c)return;const [r,k]=uloz(H.t).m[H.c-1],z=H.t[H.c-1];H.t=H.t.slice(0,H.c-1)+H.t.slice(H.c);H.c--;if(!/\s/.test(z))(H.pas??=[]).push({r,k});if(H.pas?.length>22)H.pas.shift();odswiez();zmiana()}
+  function cofnij(){poprawia();blok=0;graj('atras',.45);if(akc){akc='';return odswiez()}if(!H.c)return;const [r,k]=uloz(H.t).m[H.c-1],z=H.t[H.c-1];H.t=H.t.slice(0,H.c-1)+H.t.slice(H.c);H.c--;przesun(H.c,-1);if(!/\s/.test(z))(H.pas??=[]).push({r,k});if(H.pas?.length>22)H.pas.shift();odswiez();zmiana()}
   /* pełny wiersz: litera już się nie zmieści, więc klawisz nie uderza */
   const przyBrzegu=z=>{const n=H.t.length;if(H.c<n)return false;const [r,k]=uloz(H.t).m[n];if(z==='´'||z==='¨')return k>=KOL;const T=akc==='´'?OSTRY[z]:0,u=uloz(H.t+(T||z));return u.zn[u.zn.length-1].r>r};
   function zablokuj(){blok++;drg=.7;graj('atras',.3);if(blok===3)mysl(['La palanca está a un lado de la máquina.','Dźwignia jest z boku maszyny.'])}
@@ -66,6 +71,7 @@ export function stworzMaquina({ja,kam,karty,graj,lapa=()=>{},gdzie,hoja,zapisz,g
     if(!dot){const g=gdzieJest(m).co;lapa(g?'palec':'');}}
   function gora(m,id,bez){if(!M)return;const f=pus(id);if(f){if(!f.po&&!bez)pisz(f.i);return}if(!ciag||ciag.id!==id)return;const c=ciag;ciag=null;lapa('');const d=hypot(c.dx,c.dy);
     if(c.g.co==='kartka'){if(c.kier==='gora'){if(!bez&&-c.dy/innerHeight>.16)return wyjmij();M.cwyc=0;return}if(c.kier==='bok'){if(!bez&&c.dx>innerWidth*.10)dzwignia();return}if(bez)return;return stuk(m,c.g)}
+    if(c.g.co==='list'){if(!bez&&d<14)leer();return}
     if(bez)return;if(c.g.co==='wozek'||c.g.co==='bok'){if(d<12||c.dx>18)dzwignia();return}if(d<=9&&c.g.co==='')return wstan()}
   /* dotknięty wyraz: wózek wraca do niego i można go poprawić; puste miejsce na kartce pokazuje całą stronę */
   function stuk(m){let naj=1e9,co=null;for(const q of U.zn){const [y,z]=naKartce((M.wier-q.r)*LP+M.wyc+.003),[x,Y]=ekran(M.x+M.LX(q.k),y,z),d=hypot(x-m.x,(Y-m.y)*.8);if(d<naj){naj=d;co=q}}const [a]=ekran(M.x,DRUK.y,DRUK.z),[b]=ekran(M.x+CP,DRUK.y,DRUK.z);
@@ -75,10 +81,12 @@ export function stworzMaquina({ja,kam,karty,graj,lapa=()=>{},gdzie,hoja,zapisz,g
   /* ---------- wejście i wyjście ---------- */
   function siadaj(){if(M)return false;G=gdzie();if(!G)return false;H=hoja();H.c=kl(H.c??H.t.length,0,H.t.length);cel=1;we=0;widok=0;wid=0;wyjeta=0;kolej=[];palce.clear();ciag=null;L=null;blok=0;drg=0;prz=0;may=0;akc='';pat={y:0,g:0};dzw=-1;
     M=stworzMaszyne();gr=new THREE.Group();gr.position.set(G.x,G.y,G.z);gr.rotation.y=G.k;gr.add(M.gr);cien??=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d'),q=g.createRadialGradient(64,64,18,64,64,64);q.addColorStop(0,'rgba(24,18,16,.62)');q.addColorStop(.55,'rgba(24,18,16,.38)');q.addColorStop(1,'rgba(24,18,16,0)');g.fillStyle=q;g.fillRect(0,0,128,128);return new THREE.Mesh(new THREE.PlaneGeometry(.46,.50).rotateX(-PI/2),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false}))})();cien.position.set(0,.0012,.01);gr.add(cien);gr.visible=false;karty.add(gr);
-    odswiez();M.x=M.cx;M.wier=M.cw;ja.stol={kamera,zyje:()=>!!M};ja.stolP=G.siad;siadl();
+    poloz();odswiez();M.x=M.cx;M.wier=M.cw;ja.stol={kamera,zyje:()=>!!M};ja.stolP=G.siad;siadl();
     if(!H.t)sam={t:.6,l:[...'Querida abuela:','\n','\n']};return true}
+  /* list, na który się odpowiada: na szerokim ekranie leży po prawej, na wąskim wystaje spod przodu maszyny */
+  let LI=null;function poloz(){const k=obok();if(!k)return;const t=new THREE.CanvasTexture(k);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;const pion=kam.aspect<1,w=pion?.105:.148,h=w*k.height/k.width,ge=new THREE.PlaneGeometry(w,h);if(!pion)ge.rotateX(-PI/2);LI=new THREE.Mesh(ge,new THREE.MeshBasicMaterial({map:t,color:0xe2d8c8}));/* na wąskim ekranie stoi oparty o ścianę za maszyną */if(pion){LI.position.set(-.050,.215,-.235);LI.rotation.set(-.30,.06,.05)}else{LI.position.set(.256,.002,.070);LI.rotation.y=-.07}gr.add(LI)}
   function wstan(){if(!M||!cel)return;cel=0;zapisz();palce.clear();ciag=null;lapa('')}
-  function koniec(){gr.remove(cien);LP_?.D.zwolnij();LP_=null;L=null;M.zwolnij();gr.removeFromParent();M=null;gr=null;ja.stolP=null;wstal()}
+  function koniec(){if(LI){LI.material.map.dispose();LI.material.dispose();LI.geometry.dispose();LI=null}gr.remove(cien);LP_?.D.zwolnij();LP_=null;L=null;M.zwolnij();gr.removeFromParent();M=null;gr=null;ja.stolP=null;wstal()}
   /* ---------- klatka ---------- */
   function tyk(dt){if(!M)return;teraz+=dt;const nie=ja.jask||ja.lezy;if(nie&&cel)wstan();gr.visible=we>.72;G.widac?.(!gr.visible);
     if(sam&&we>.95){if(!L)sam.t-=dt;if(sam.t<=0&&!L){const z=sam.l.shift();if(z==null)sam=null;else{if(z==='\n')dzwignia();else{const D=z.toUpperCase(),i=KLAW.findIndex(k=>k.z===z||k.z===D||GORA[k.z]===z);if(i>=0){M.wcis(i,1);setTimeout(()=>M?.wcis(i,0),70);if(z===' ')graj('espacio',.5);else{M.uderz(i);graj('tecla',.55)}}wstaw(z);setTimeout(()=>M&&odswiez(),42)}sam.t=z==='\n'?.12:.085+(sam.l.length%4)*.022}zmiana()}}
@@ -94,4 +102,4 @@ export function stworzMaquina({ja,kam,karty,graj,lapa=()=>{},gdzie,hoja,zapisz,g
     /* na telefonie dźwignia wyjeżdża poza ekran, więc obraz przesuwa się za nią */{const pol=tg*as*Od,c=blok||L?min(0,M.x-.160+pol*.80):0;prz+=(c-prz)*(1-exp(-dt*(L?16:7)))}
     swiat(prz,cy+sin(kat+pat.g)*Od,cz+cos(kat+pat.g)*Od,_c);swiat(prz,cy,cz,_t);const kx=cos(G.k)*sin(pat.y)*.12,kz=-sin(G.k)*sin(pat.y)*.12;_c.x+=kx;_c.z+=kz;_m4.lookAt(_c,_t,V(0,1,0));_kq.setFromRotationMatrix(_m4);if(!ciag){pat.y*=exp(-dt*1.6);pat.g*=exp(-dt*1.6)}
     k.position.lerp(_c,e);k.quaternion.slerp(_kq,e);const f=mix(k.fov,fov,e);if(abs(f-k.fov)>.02){k.fov=f;k.updateProjectionMatrix()}k.updateMatrixWorld();const d=k.getWorldDirection(_t);return{k:atan2(d.x,d.z),g:Math.asin(kl(d.y,-1,1))}}
-  return{siadaj,wstan,tyk,dol,ruch,gora,kolko(d){if(M&&!!widok!==d<0){widok=d<0?1:0;odswiez()}},przyStole:()=>!!M,test:()=>({chw:null,M,H,U,we,klaw:z=>{const i=KLAW.findIndex(k=>k.z===z);return ekran(KLAW[i].x,KLAW[i].y,KLAW[i].zz)},kartka:(r,k)=>{const [y,z]=naKartce((M.wier-r)*LP+M.wyc+.003);return ekran(M.x+M.LX(k),y,z)},widok:()=>widok,may:()=>may,akc:()=>akc,wyjmij,kolej:()=>kolej.length,sam:()=>!!sam,blok:()=>blok,ruchL:()=>!!L,lewar:()=>{const [x,y,z]=M.skrzydelko();return ekran(x,y,z)},bok:s=>ekran(s*.140,.07,.02),pralka:()=>ekran(M.x+.143,WAL.y,WAL.z+.018)})}}
+  return{siadaj,wstan,tyk,dol,ruch,gora,kolko(d){if(M&&!!widok!==d<0){widok=d<0?1:0;odswiez()}},przyStole:()=>!!M,test:()=>({chw:null,M,H,U,we,gr,li:LI,klaw:z=>{const i=KLAW.findIndex(k=>k.z===z);return ekran(KLAW[i].x,KLAW[i].y,KLAW[i].zz)},kartka:(r,k)=>{const [y,z]=naKartce((M.wier-r)*LP+M.wyc+.003);return ekran(M.x+M.LX(k),y,z)},widok:()=>widok,may:()=>may,akc:()=>akc,wyjmij,kolej:()=>kolej.length,sam:()=>!!sam,blok:()=>blok,ruchL:()=>!!L,lewar:()=>{const [x,y,z]=M.skrzydelko();return ekran(x,y,z)},bok:s=>ekran(s*.140,.07,.02),pralka:()=>ekran(M.x+.143,WAL.y,WAL.z+.018)})}}
