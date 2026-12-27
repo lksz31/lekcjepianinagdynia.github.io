@@ -264,6 +264,15 @@ al lado|obok||al=przy tym, lado=bok
 al final|na końcu, w końcu
 al principio|na początku
 al revés|na odwrót
+tienda de campaña|namiot
+fe de errores|sprostowanie błędów
+por entregas|w odcinkach
+por escrito|na piśmie
+se vende|na sprzedaż
+se busca|poszukiwany, poszukiwana
+se alquila|do wynajęcia
+la dentadura postiza|sztuczna szczęka
+en pleno verano|w samym środku lata
 al menos|przynajmniej
 al día siguiente|następnego dnia
 al fin|wreszcie

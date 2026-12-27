@@ -47,7 +47,7 @@ export function stworzPreguntas(G){
     return o.length?o[floor(los('ws',id,dz)*o.length)%o.length]:null}
   function onas(id){const d=D_(),l=(PYTANIA_DO[id]||[]).filter(q=>!(id+':'+q.k in d.r));return l.length?l[0]:null}
   const mozna=id=>PYTANIA_DO[id]&&zna(id)&&corro.poziom(id)>-1&&D_().d[id]!==S().dz&&!(teraz()-(D_().t??-9)<.35&&teraz()>=D_().t);
-  function nowe(id){/* najpierw to, co było na lekcji i czeka na powtórkę (repaso.js) */const R=G.repaso?.().dla(id);if(R){G.repaso().zapytano();return zadaj(id,'do',R.q,{Q:R})}const w=los('co',id,S().dz)<.45?owsi(id):null;if(w){const d=D_();d['o'+w[0]]=S().dz;if(w[0]==='mira')d.m={id,k:w[2].k,dz:S().dz};return zadaj(id,w[0],w[1](),w[2])}const q=onas(id);if(q)return zadaj(id,'do',q.q,{Q:q});const r=owsi(id);if(r){const d=D_();d['o'+r[0]]=S().dz;if(r[0]==='mira')d.m={id,k:r[2].k,dz:S().dz};return zadaj(id,r[0],r[1](),r[2])}return null}
+  function nowe(id){/* najpierw to, co było na lekcji i czeka na powtórkę (repaso.js) */const R=G.repaso?.().dla(id);if(R){G.repaso().zapytano();return zadaj(id,'do',R.q,{Q:R})}/* to, o czym piszą w gazecie, czeka tylko tydzień */const Z=G.gazeta?.(id);if(Z)return zadaj(id,'do',Z.q,{Q:Z});const w=los('co',id,S().dz)<.45?owsi(id):null;if(w){const d=D_();d['o'+w[0]]=S().dz;if(w[0]==='mira')d.m={id,k:w[2].k,dz:S().dz};return zadaj(id,w[0],w[1](),w[2])}const q=onas(id);if(q)return zadaj(id,'do',q.q,{Q:q});const r=owsi(id);if(r){const d=D_();d['o'+r[0]]=S().dz;if(r[0]==='mira')d.m={id,k:r[2].k,dz:S().dz};return zadaj(id,r[0],r[1](),r[2])}return null}
   /* ---------- co pamięta ---------- */
   function pamiec(id){const d=D_(),dz=S().dz;
     /* skutek tego, co się powiedziało o wsi */
@@ -67,7 +67,7 @@ export function stworzPreguntas(G){
       else if(w==='raw'){if(!luz||nw||SAMO.test(g))continue;const x=surowe(t);ok=!!x;f={x};if(ok&&BRZYDKO.test(goly(x)))return{es:'Eso no lo voy a repetir.',v:null}}else if(w==='x')ok=luz&&!nw;
       if(ok)return{es:wzor(es,f),v:v===undefined?f.n||f.c||f.num||f.x||'x':v,f,dar,otw:v===null}}
     return nw?{es:z(NIE_WIEM,cz.id,S().dz),nw:1}:null}
-  const zapamietaj=(id,Q,o)=>{D_().r[id+':'+Q.k]={v:o.v,f:o.f||{},dz:S().dz};po={id,yo:Q.yo};lubGo(id,.4)};
+  const zapamietaj=(id,Q,o)=>{Q.f?.(o.v);D_().r[id+':'+Q.k]={v:o.v,f:o.f||{},dz:S().dz};po={id,yo:Q.yo};lubGo(id,.4)};
   function oWsi(id,t,luz){const c=cz,g=goly(t),d=D_(),tak=TAK.test(g)&&!NIE.test(g),nie=NIE.test(g),nw=NIEWIE.test(g);if(PYTA.test(g)&&c.typ!=='szuka'||GRZECZN.test(g))return null;
     if(c.typ==='hora'){if(nw||nie)return{es:HORA_R.nie,kon:1};const n=/mediodia/.test(g)?12:/medianoche/.test(g)?0:liczba(t,false);if(n===null)return luz?{es:HORA_R.jeszcze}:null;const r=((S().h-n)%12+12)%12,ok=min(r,12-r)<=1.15;if(ok)lubGo(id,.4);return{es:ok?z(HORA_R.ok,id,S().dz):HORA_R.zle.replace('{h}',G.godzina(S().h)),kon:1}}
     if(c.typ==='szuka'){if(/^ (?:si|claro|creo que si) $/.test(g))return{es:SZUKA_R.gdzie};const n=MIEJSCA.findIndex(m=>m[0].test(g));if(n<0&&/ (aqui|alli|ahi|detras|cerca) /.test(g)){const o=npc[c.o];if(hypot(o.x-ja.x,o.z-ja.z)<14)return{es:SZUKA_R.tu,kon:1,lub:.5}}if(n<0)return nie||nw?{es:z(SZUKA_R.nie,id,S().dz),kon:1}:luz?{es:SZUKA_R.nieznam}:null;if(nie&&/ no (lo |la )?(he visto|esta|estaba|se) /.test(g)&&!/ esta /.test(g))return{es:z(SZUKA_R.nie,id,S().dz),kon:1};
@@ -96,9 +96,10 @@ export function stworzPreguntas(G){
 
   return{regula,host,wiesc,cel,liczba,stan:()=>({cz,po,P:P.preg}),/* do prób */ustawTest(id,Q,x){D_();cz=x?{id,...x}:{id,typ:'do',q:Q.q,Q};po=null},
     /* od czego zacząć rozmowę: skutek poprzedniej odpowiedzi, wspomnienie albo pytanie */
-    poczatek(id){po=null;if(corro.poziom(id)<-1||!zna(id))return null;const w=wolane?.id===id&&teraz()-wolane.t<.6;if(cz&&(cz.id!==id||!w&&(cz.n=(cz.n||0)+1)>1))cz=null;if(w){wolane=null;if(cz)return cz.q}if(cz)return cz.q;
+    poczatek(id){po=null;if(corro.poziom(id)<-1||!zna(id))return null;const w=wolane?.id===id&&teraz()-wolane.t<.6;if(cz&&(cz.id!==id||!w&&(cz.n=(cz.n||0)+1)>1))cz=null;if(w){wolane=null;if(cz)return cz.q}if(cz)return cz.q;const wazne=G.gazeta?.(id,1);if(wazne)return zadaj(id,'do',wazne.q,{Q:wazne});
       const m=los('pam',id,S().dz,floor(S().h/2))<.85||window.PREG?pamiec(id):null;if(m)return m;const d=D_();if(d.m?.id===id&&d.m.dz<S().dz&&d.d[id]!==S().dz){const q=MIRA.find(q=>q.k===d.m.k);cz={id,typ:'mira',k:d.m.k,q:[MIRA_R.znow[0]+' '+q.q[0],MIRA_R.znow[1]+' '+q.q[1]]};d.d[id]=S().dz;zapisz();return cz.q}
       return mozna(id)&&(window.PREG||los('pocz',id,S().dz,floor(S().h))<.5||G.repaso?.().dla(id))?nowe(id):null},
+    /* pytanie z zewnątrz, zadane od razu (gaceta.js) */zadajTo:(id,Q)=>zadaj(id,'do',Q.q,{Q}),
     /* pytanie dopowiedziane po odpowiedzi, w środku rozmowy */
     dopisz(id,es,zawsze){if(cz||/[?]/.test(es)||es.length>110||!mozna(id)||!(window.PREG||zawsze||Math.random()<.4))return'';const q=nowe(id);return q?' '+q[0]:''},
     /* woła z daleka; o co pyta, mówi dopiero z bliska */

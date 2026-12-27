@@ -17657,3 +17657,80 @@ perdona dónde vive rosa|4
 hola busco a rosa|4
 hola dónde vive rosa|4
 tengo una carta de rosa|4
+me lees la primera página|3
+es de una actriz|3
+es de una cantante|3
+es de una mujer triste|3
+no creo que sea un ladrón|3
+detrás de otro cuadro|3
+en el garaje|3
+lo corto en trozos|3
+miente el señor|3
+miente la señora|3
+no miente nadie|3
+los dos mienten|3
+yo llenaría la bañera|3
+me ducho por la noche|3
+llenar cubos y ollas|3
+compro agua|3
+sesenta|3
+setenta|3
+setenta y dos|3
+cien|3
+muy despacio|3
+muy deprisa|3
+el saco es más difícil|3
+el volcán es más difícil|3
+es igual de difícil|3
+una cantante|3
+una artista|3
+una espía|3
+yo iría en tren|3
+yo iría en coche|3
+yo iría en barco|3
+dile la verdad|3
+dígale la verdad|3
+guarda el secreto|3
+guarde el secreto|3
+no le digas nada|3
+se lo decimos|3
+no se lo decimos|3
+no te lo digo es un secreto|3
+pido salud|3
+pido amor|3
+pido dinero|3
+no pido nada|3
+veinte segundos|3
+treinta segundos|3
+un minuto|3
+el plano del piso|3
+una tortuga|3
+un corazón|3
+yo no podría|3
+yo sí podría|3
+le pregunto a mi madre|3
+le pregunto a rosa|3
+no pregunto a nadie|3
+lo busco yo|3
+me parece una fiesta|3
+me parece una pena|3
+es una pena|3
+yo mandaría mantas|3
+yo mandaría ropa|3
+yo mandaría comida|3
+yo mandaría dinero|3
+yo iría a ayudar|3
+es anselmo|3
+es el funcionario|3
+es su hermano|3
+no guardaría nada|3
+guardaría una foto|3
+guardaría una canción|3
+guardaría recuerdos|3
+quiero aprender a silbar|3
+quiero aprender español|3
+quiero aprender a cocinar|3
+quiero aprender a tocar el piano|3
+quiero aprender a bailar|3
+qué fecha es hoy|3
+en qué año estamos|3

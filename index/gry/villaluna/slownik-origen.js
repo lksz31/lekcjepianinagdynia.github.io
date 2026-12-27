@@ -2,6 +2,57 @@
    zwykłym złożeniem albo gdy nic pewnego nie da się powiedzieć). Pochodzenie niepewne jest tak nazwane. */
 /* krótkie słowa, zwroty i liczebniki: bez odmiany */
 export const DROBNE=`
+grises|szarzy, szare|liczba mnoga od gris „szary”
+meses|miesiące|liczba mnoga od mes „miesiąc”
+además|poza tym, oprócz tego|a + demás „reszta”
+rin|dzyń (odgłos dzwonka)|naśladuje dźwięk
+mu|mu (głos krowy)|naśladuje głos
+guau|hau (szczekanie psa)|naśladuje głos
+miau|miau (głos kota)|naśladuje głos
+fiuuu|fiu (gwizdnięcie)|naśladuje dźwięk
+trescientas|trzysta (rodzaj żeński)|tres + cientos
+trescientos|trzysta|tres + cientos
+veintiún|dwadzieścia jeden (przed rzeczownikiem)|z veinte y uno
+naturalmente|naturalnie, oczywiście|natural + -mente
+P.|w „P. D.”: posdata, dopisek pod listem|skrót od posdata, łac. post data
+suscríbase|proszę zaprenumerować|od suscribirse; tryb rozkazujący, forma grzecznościowa
+septiembre|wrzesień|łac. september, od septem „siedem”: u Rzymian siódmy miesiąc
+agosto|sierpień|łac. Augustus: na cześć cesarza Augusta
+julio|lipiec|łac. Iulius: na cześć Juliusza Cezara
+abril|kwiecień|łac. aprilis, dalsze pochodzenie niepewne
+Bilbao|Bilbao, miasto na północy Hiszpanii|pochodzenie niepewne
+Valencia|Walencja, miasto nad Morzem Śródziemnym|łac. Valentia „siła, męstwo”
+París|Paryż|od nazwy celtyckiego plemienia Paryzjów
+Helsinki|Helsinki, stolica Finlandii|z fińskiego
+Buñol|Buñol, miasteczko koło Walencji|pochodzenie niepewne
+Neptuno|Neptun, ósma planeta|od rzymskiego boga morza
+Puy|część nazwy Puy de Dôme, wygasłego wulkanu we Francji|franc. puy „wzgórze”, z łac. podium
+Tour|Tour de France, wyścig kolarski|franc. tour „objazd, okrążenie”
+Pilar|imię żeńskie|od pilar „filar”: z legendy o Matce Boskiej na filarze w Saragossie
+Amparo|imię żeńskie|od amparo „opieka, schronienie”
+Rosario|imię żeńskie|od rosario „różaniec”
+Benigno|imię męskie|łac. benignus „dobrotliwy”
+Ángel|imię męskie|od ángel „anioł”
+Óscar|imię męskie; także nagroda filmowa|imię germańskie albo irlandzkie
+Julia|imię żeńskie|łac. Iulia
+Nuria|imię żeńskie|od doliny Núria w Pirenejach
+Lucía|imię żeńskie, Łucja|od łac. lux „światło”
+Vicente|imię męskie, Wincenty|łac. vincens „zwyciężający”
+Sergio|imię męskie|łac. Sergius
+Damián|imię męskie|grec. Damianós
+Ramiro|imię męskie|pochodzenie germańskie
+Josep|imię męskie, po katalońsku José|z hebrajskiego
+Laurent|imię męskie, po francusku Lorenzo|łac. Laurentius
+Carl|imię męskie|germańskie „człowiek wolny”
+Pepito|zdrobnienie od Pepe, czyli José|Pepe + -ito
+Pepa|zdrobnienie od Josefa|żeńska postać Pepe
+Pedro|imię męskie, Piotr|łac. Petrus, od gr. pétra „skała”
+Anselmo|imię męskie|germańskie „boski hełm”
+Soto|nazwisko|od soto „zagajnik nad rzeką”
+Ruiz|nazwisko|„syn Ruya”, czyli Rodriga
+Molina|nazwisko|od łac. molina „młyn”
+Marín|nazwisko|od łac. marinus „morski”
+Caruso|nazwisko słynnego śpiewaka operowego|włoskie
 enseguida|zaraz, od razu|en „w” + seguida „następujące”, od seguir „iść za”
 hop|hop!|okrzyk przy skoku
 bravo|brawo!|z włoskiego bravo „dzielny”
@@ -280,7 +331,22 @@ este|wschód (kierunek)|staroang. east przez francuski
 oeste|zachód (kierunek)|ang. west
 `;
 /* przymiotniki i zaimki: końcówki -o, -a, -os, -as albo -e, -es */
-export const PRZYM=`cocido|ugotowany|od cocer „gotować”, łac. coquere
+export const PRZYM=`despierto|obudzony; bystry|od despertar „budzić”
+fatal|fatalny; fatalnie|łac. fatalis „zesłany przez los”, od fatum
+policíaco|kryminalny (o powieści, filmie)|od policía
+profesional|zawodowy; zawodowiec|od profesión „zawód”
+horizontal|poziomy|od horizonte „horyzont”
+vertical|pionowy|łac. vertex „wierzchołek”
+público|publiczny; publiczność|łac. publicus, od populus „lud”
+pálido|blady|łac. pallidus
+pleno|pełny; en pleno verano: w samym środku lata|łac. plenus „pełny”
+rencoroso|pamiętliwy, zawzięty|od rencor „uraza”
+gigante|olbrzymi; olbrzym|łac. gigas, z greckiego
+estadounidense|amerykański; Amerykanin, Amerykanka|od Estados Unidos „Stany Zjednoczone”
+francés|francuski; Francuz|od Francia
+cuadrado|kwadratowy; kwadrat|łac. quadratus, od quattuor „cztery”
+ahogado|zduszony, przytłumiony; topielec|od ahogar „dusić, topić”
+cocido|ugotowany|od cocer „gotować”, łac. coquere
 breve|krótki, zwięzły|łac. brevis „krótki”
 discreto|dyskretny|łac. discretus „oddzielony, rozróżniony”
 contrario|przeciwny|łac. contrarius, od contra „przeciw”
@@ -564,7 +630,113 @@ gratis|za darmo|łac. gratis
 temporal|chwilowy|łac. temporalis
 `;
 /* rzeczowniki z rodzajnikiem */
-export const RZECZOWN=`la posdata|dopisek pod listem (P. D.)|łac. post data „po danych (podanych już) rzeczach”
+export const RZECZOWN=`el aplauso|brawa, oklaski|od aplaudir „klaskać”, łac. applaudere
+el acordeón|akordeon|z niem. Akkordeon
+la actriz|aktorka|łac. actrix, od agere „działać”
+el ánimo|otucha, nastrój, zapał|łac. animus „duch”
+el anuncio|ogłoszenie|od anunciar „ogłaszać”, łac. annuntiare
+la apuesta|zakład, stawka|od apostar „zakładać się”
+el arrepentimiento|żal, skrucha|od arrepentirse „żałować”
+el artista|artysta|włos. artista, od łac. ars „sztuka”
+la artista|artystka|włos. artista, od łac. ars „sztuka”
+el atleta|lekkoatleta|z greckiego athlḗs „zawodnik”
+el atletismo|lekkoatletyka|atleta + -ismo
+el ayuntamiento|ratusz, urząd miasta|od dawnego ayuntar „łączyć”
+la azotea|płaski dach, taras na dachu|z arabskiego
+la bahía|zatoka|pochodzenie niepewne
+el bañador|strój kąpielowy|od bañar „kąpać”
+la bandeja|taca|z portugalskiego bandeja
+el bastón|laska|późnołac. bastum „kij”
+la bici|rower (skrót)|skrót od bicicleta
+el bombero|strażak|od bomba „pompa”
+el caballo|koń|łac. caballus „koń roboczy”
+el cable|kabel, przewód|franc. câble
+el camarero|kelner|od cámara „izba”: kiedyś pokojowy
+la campaña|kampania; tienda de campaña: namiot|późnołac. campania „pole”
+el campeonato|mistrzostwa|od campeón
+el campeón|mistrz, zwycięzca|włos. campione, od łac. campus „pole”
+el canario|kanarek|od Wysp Kanaryjskich
+la casualidad|przypadek, zbieg okoliczności|od casual, łac. casus „przypadek”
+la centésima|setna część|łac. centesimus, od centum „sto”
+el ciclista|kolarz, rowerzysta|gr. kýklos „koło”
+la ciclista|kolarka, rowerzystka|gr. kýklos „koło”
+el cine|kino|skrót od cinematógrafo, gr. kínēma „ruch”
+el circo|cyrk|łac. circus „krąg”
+la corbata|krawat|włos. corvatta „chorwacka”: nosili go chorwaccy jeźdźcy
+el corredor|biegacz; korytarz|od correr „biec”
+el cubito|kostka lodu; mały sześcian|cubo + -ito
+la cucharada|łyżka (ilość)|cuchara + -ada
+la curva|zakręt; krzywizna|łac. curvus „zakrzywiony”
+la dentadura|uzębienie; sztuczna szczęka|od diente „ząb”
+la denuncia|doniesienie, zgłoszenie na policję|od denunciar, łac. denuntiare
+el deporte|sport|od dawnego deportarse „bawić się”
+el dictado|dyktando|od dictar „dyktować”
+el director|dyrektor|łac. director, od dirigere „kierować”
+el dominó|domino|franc. domino
+el drama|dramat|gr. drâma „działanie”
+la dueña|właścicielka|łac. domina „pani”
+la educación|wychowanie, wykształcenie, dobre maniery|łac. educatio
+la enfermedad|choroba|enfermo + -edad
+el entierro|pogrzeb|od enterrar „zakopywać”, en + tierra
+el espía|szpieg|pochodzenie germańskie
+la espía|kobieta szpieg|pochodzenie germańskie
+la etapa|etap|franc. étape
+la experiencia|doświadczenie|łac. experientia
+el experto|znawca|łac. expertus „doświadczony”
+la explicación|wyjaśnienie|od explicar „wyjaśniać”
+la fe|wiara; fe de errores: sprostowanie błędów|łac. fides
+el funcionario|urzędnik państwowy|od función
+la furgoneta|furgonetka|franc. fourgonnette
+el fútbol|piłka nożna|ang. football
+el gazpacho|gazpacho, zimna zupa z pomidorów|pochodzenie niepewne
+la guitarra|gitara|arab. qīṯāra, z gr. kithára
+la heladería|lodziarnia|helado + -ería
+el helado|lody|od helar „mrozić”
+el hotel|hotel|franc. hôtel, od łac. hospes „gość”
+el instrumento|instrument, narzędzie|łac. instrumentum
+el kilómetro|kilometr|gr. khílioi „tysiąc” + metro
+el lector|czytelnik|łac. lector, od legere „czytać”
+la lectora|czytelniczka|łac. lector, od legere „czytać”
+la ley|prawo, ustawa|łac. lex
+el metrónomo|metronom|gr. métron „miara” + nómos „prawo”
+el millón|milion|włos. milione „wielki tysiąc”
+el museo|muzeum|łac. museum, z gr. „miejsce muz”
+la natación|pływanie|łac. natatio
+la nave|statek, okręt|łac. navis
+el nervio|nerw; los nervios: zdenerwowanie|łac. nervus „ścięgno”
+la novela|powieść|włos. novella „nowinka, opowieść”
+la oficina|biuro|łac. officina „warsztat”
+la paella|paella, ryż z patelni z Walencji|katal. paella „patelnia”
+el payaso|klaun|włos. pagliaccio, od paglia „słoma”
+la peluca|peruka|franc. perruque
+la peseta|peseta, dawna hiszpańska waluta|od peso „ciężar, moneta”
+el piano|pianino, fortepian|skrót od włos. pianoforte „cicho-głośno”
+la pieza|kawałek, sztuka, część|celtyckie pettia „kawałek”
+el pleno|zebranie całej rady|łac. plenus „pełny”
+el portero|dozorca domu; bramkarz|od puerta „drzwi”
+el premio|nagroda|łac. praemium
+el redactor|redaktor|łac. redactus, od redigere „zebrać, ułożyć”
+el refrán|przysłowie|franc. refrain
+el reglamento|regulamin|od regla „reguła”
+la rosquilla|mały obwarzanek|rosca + -illa
+el rostro|twarz|łac. rostrum „dziób”
+la sección|dział, sekcja|łac. sectio „cięcie”
+la solución|rozwiązanie|łac. solutio
+la sospecha|podejrzenie|od sospechar „podejrzewać”
+la subasta|licytacja|łac. sub hasta „pod włócznią”: tak Rzymianie sprzedawali łupy
+el subastador|prowadzący licytację|od subastar „licytować”
+el telefonista|telefonista|teléfono + -ista
+la telefonista|telefonistka|teléfono + -ista
+la teoría|teoria|gr. theōría „oglądanie”
+el termo|termos|gr. thermós „ciepły”
+el ternero|cielę, cielak|od tierno „delikatny”
+las vacaciones|wakacje, urlop|łac. vacatio, od vacare „być wolnym”
+el vértigo|zawrót głowy, lęk wysokości|łac. vertigo „wirowanie”
+la vía|tor kolejowy; droga|łac. via „droga”
+el vinagre|ocet|łac. vinum acre „ostre wino”
+la víspera|przeddzień|łac. vespera „wieczór”
+el volcán|wulkan|od Wulkana, rzymskiego boga ognia
+la posdata|dopisek pod listem (P. D.)|łac. post data „po danych (podanych już) rzeczach”
 la máquina|maszyna|łac. machina, z gr. mēkhanḗ „narzędzie, sposób”
 el tranvía|tramwaj|tran- (z ang. tramway „droga z szyn”) + vía „droga”
 el barrio|dzielnica|arab. barrī „zewnętrzny, spoza miasta”
@@ -2189,7 +2361,22 @@ el alfiletero|poduszka na igły|od alfiler „szpilka”, arab. ḫilāl „kole
 el bajo|dół spódnicy albo nogawki|od bajo „niski”, łac. bassus
 `;
 /* czasowniki; czwarte pole: zmiana w rdzeniu (ie, ue, i), y – z „y” w środku, albo własne formy */
-export const CZASOWN=`mejorar|poprawiać, ulepszać|łac. meliorare, od melior „lepszy”
+export const CZASOWN=`abrigar|okrywać, grzać (o ubraniu)|późnołac. apricare „grzać na słońcu”
+alquilar|wynajmować|z arab. al-kirā „wynajem”
+apostar|zakładać się, stawiać|łac. appositum „położone przy”|ue
+convenir|wypadać, opłacać się|łac. convenire „schodzić się”||*=venir
+demostrar|udowadniać, pokazywać|łac. demonstrare|ue
+dividir|dzielić|łac. dividere
+exprimir|wyciskać|łac. exprimere „wytłaczać”
+freír|smażyć|łac. frigere „prażyć”||*=reir
+jubilar|przenosić na emeryturę; jubilarse: przechodzić na emeryturę|łac. iubilare „wołać z radości”
+latir|bić (o sercu)|łac. glattire „szczekać krótko”
+retirar|wycofywać, usuwać|re- + tirar „ciągnąć”
+rogar|prosić, błagać|łac. rogare „pytać, prosić”|ue
+subastar|licytować|łac. sub hasta „pod włócznią”
+tachar|skreślać|od tacha „skaza”
+unir|łączyć|łac. unire, od unus „jeden”
+mejorar|poprawiać, ulepszać|łac. meliorare, od melior „lepszy”
 agradecer|dziękować, być wdzięcznym|a- + dawne gradecer, od łac. gratus „miły”
 pulir|polerować, szlifować|łac. polire „wygładzać”
 alumbrar|oświetlać, przyświecać|łac. illuminare „oświetlać”, od lumen „światło”; dawniej alumnar
