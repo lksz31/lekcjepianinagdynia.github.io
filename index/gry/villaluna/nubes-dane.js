@@ -11,8 +11,8 @@ export const BURZA=.74;/* od tej mocy deszcz jest burzą, tak samo jak w lluvia-
 export const skad=dz=>PI+(los(dz,71)-.5)*1.1;
 /* zwykły dzień: sucho (bez jednej chmury), cirros, cumulos; do tego czasem rano niski stratus nad morzem, a po południu daleka wieża nad górami */
 export function rodzajDnia(dz){if(dz<=1)return{ci:.35,cu:.8,st:0,lad:0};const a=los(dz,31),b=los(dz,32);return{ci:a<.22?0:a<.48?.95:.25*b,cu:a<.48?0:.55+.45*b,st:los(dz,33)<.34?1:0,lad:a>.70&&los(dz,34)<.6?1:0}}
-/* doba ma swój rytm: cumulusy budzą się po dziewiątej, są największe ok. szesnastej i gasną wieczorem */
-const doba=(h,r,o)=>{o.cu=max(o.cu,r.cu*gl(9,12.2,h)*(1-gl(17.8,20.4,h)));o.wys=max(o.wys,.25+.75*gl(9.5,16,h)*(1-.6*gl(17.5,20,h)));const s=r.st*gl(3.6,5.6,h)*(1-gl(9.0,11.2,h));if(s>o.st){o.st=s;o.stOd=3.2+gl(7.4,11,h)*26}};
+/* doba ma swój rytm: cumulusy budzą się po dziewiątej, są największe ok. szesnastej i gasną po zachodzie */
+const doba=(h,r,o)=>{o.cu=max(o.cu,r.cu*gl(9,12.2,h)*(1-gl(18.6,21,h)));o.wys=max(o.wys,.25+.75*gl(9.5,16,h)*(1-.6*gl(18.4,20.8,h)));const s=r.st*gl(3.6,5.6,h)*(1-gl(9.0,11.2,h));if(s>o.st){o.st=s;o.stOd=3.2+gl(7.4,11,h)*26}};
 export const PREDKOSC=10;/* burza: kilometrów na godzinę gry */
 /* całe niebo w jednej chwili */
 export function nieboO(dz,h,o={}){const T=dz*24+h;Object.assign(o,{T,az:skad(dz),ci:0,ciOd:-999,ciDo:999,cs:0,csOd:-999,csDo:999,as:0,asOd:999,asDo:999,ns:0,nsOd:999,nsDo:999,cu:0,wys:0,st:0,stOd:3,wal:0,walS:99,des:0,desOd:999,desDo:999,burze:[],rozb:0});
@@ -30,12 +30,12 @@ export function nieboO(dz,h,o={}){const T=dz*24+h;Object.assign(o,{T,az:skad(dz)
       o.ns=1*zos;o.nsOd=kr(15,-.55);o.nsDo=y>-3?ty(17,.14):999;
       o.des=(.55+.6*q.moc)*zos;o.desOd=kr(15,-.05);o.desDo=y>-3?ty(17,-.02):999;
       /* po deszczu zostają białe cumulusy, jeśli jest jeszcze dzień */
-      const po=gl(.25,1.1,y)*(1-gl(17.8,20.6,h))*gl(6,9,h)*(1-gl(5,7,y));if(po>.01){o.cu=max(o.cu,.75*po);o.wys=max(o.wys,.55)}}
+      const po=gl(.25,1.1,y)*(1-gl(18.6,21,h))*gl(6,9,h)*(1-gl(5,7,y));if(po>.01){o.cu=max(o.cu,.75*po);o.wys=max(o.wys,.55)}}
     else{o.burza=1;const dl=q.do-q.od,mid=(q.od+q.do)/2,s=V*(mid-T),a=V*dl/2+1.0,g=gl(-5.2,-2.9,x),kon=1-gl(2.2,5,y),px=cos(az),pz=-sin(az);
       /* ciepły dzień: najpierw zwykłe cumulusy, coraz wyższe; gdy wieże są już blisko, małe chmury gasną w ich cieniu */
       const u=h+(D-dz)*24;o.cu=max(o.cu*suchy,.8*gl(-7.5,-4.5,x)*gl(8.2,10.5,h)*(1-gl(-1.3,-.35,x)));o.wys=max(o.wys*suchy,mix(.5,1.35,gl(-6,-2,x)));o.ci=max(o.ci*suchy,.25);
       if(x>-5.4&&kon>.02){const b=(d,bok,R,H,k,nr,war=1)=>{const G=gl(-5.2+war*.35,-2.9+war*.4,x);if(G<.02)return;o.burze.push({x:fx*d+px*bok,z:fz*d+pz*bok,top:1.9+(H-1.9)*G*(.55+.45*kon),r:mix(1.5,R,G)*(.6+.4*kon),wzd:nr===0?mix(1,a/R,gl(-2.2,-.6,x)):1,kow:k*gl(.72,1,G)*(1+1.2*gl(-1.9,-.2,x)),n:los(D,40+nr)*40+nr*7,w:kon,des:gl(-3.2,-2.2,x)*(1-gl(.9,2.4,y))*(nr?.8:1.1)})};
         b(s,(los(D,51)-.5)*3,7.0,11.2,8.6,0,0);b(s+3.5,-15-4*los(D,52),4.6,8.8+los(D,54),6,1,1);b(s+6,14+6*los(D,53),4.2,7.6+1.4*los(D,55),6,2,2.2)}
       o.wal=gl(-1.9,-1.0,x)*(1-gl(.05,.35,x));o.walS=s+a;o.walS=-V*(x+.10);
-      const po=gl(.45,1.3,y)*(1-gl(17.8,20.6,h))*gl(6,9,h)*(1-gl(5,7,y));if(po>.01){o.cu=max(o.cu,.7*po);o.wys=max(o.wys,.6)}}}
+      const po=gl(.45,1.3,y)*(1-gl(18.6,21,h))*gl(6,9,h)*(1-gl(5,7,y));if(po>.01){o.cu=max(o.cu,.7*po);o.wys=max(o.wys,.6)}}}
   return o}
