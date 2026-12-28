@@ -2,6 +2,7 @@
    zwykłym złożeniem albo gdy nic pewnego nie da się powiedzieć). Pochodzenie niepewne jest tak nazwane. */
 /* krótkie słowa, zwroty i liczebniki: bez odmiany */
 export const DROBNE=`
+brr|brr (gdy komuś zimno)|naśladuje dźwięk
 grises|szarzy, szare|liczba mnoga od gris „szary”
 meses|miesiące|liczba mnoga od mes „miesiąc”
 además|poza tym, oprócz tego|a + demás „reszta”

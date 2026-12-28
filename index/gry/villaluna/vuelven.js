@@ -14,7 +14,7 @@ const bez=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300\u0301\u0308]/g,''
 /* „ces” z „cesta”: spółgłoski z początku i pierwsza samogłoska */
 const poczatekSl=es=>{const s=gole(es);return (s.match(/^[^aeiouáéíóú]*(?:(?<=q)u|(?<=g)u(?=[eiéí]))?[aeiouáéíóú]/i)||[s.slice(0,2)])[0]};
 const odl=(a,b)=>{let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const n=[i];for(let j=1;j<=b.length;j++)n.push(min(n[j-1]+1,p[j]+1,p[j-1]+(a[i-1]===b[j-1]?0:1)));p=n}return p[b.length]};
-const ZLEP=t=>t.replace(/ de el /g,' del ').replace(/ a el /g,' al ').replace(/([.!?…]\s+[¿¡]*)(\p{Ll})/gu,(q,a,b)=>a+b.toUpperCase());
+const ZLEP=t=>t.replace(/ de el /g,' del ').replace(/ a el /g,' al ').replace(/([.!?]\s+[¿¡]*)(\p{Ll})/gu,(q,a,b)=>a+b.toUpperCase());
 const NIEWIE=/^ (?:(?:pues|bueno|uy|mmm|eh|yo|ay) )*(?:no (?:lo )?se|ni idea|no tengo ni idea|no me acuerdo|no me sale|tampoco (?:lo )?se|yo tampoco|quien sabe|paso|dimelo tu) /,NIE=/^ (?:(?:pues|uy|eh|ay|mmm) )*no(?: no)? (?!se )/,TAK=/^ (?:(?:pues|uy|ay) )*(?:si|claro|creo que si|es verdad|exacto)(?: si| claro| asi es| eso es)? $/;
 const INNE=/[¿?]|^ (?:hola|buenos dias|buenas tardes|buenas noches|adios|hasta luego|hasta manana|gracias|muchas gracias|perdon|perdona|repite|otra vez|mas despacio|y tu) /;
 
@@ -48,7 +48,7 @@ export function stworzVuelven(G){
       return kartka?wKadrzeRozmowy(b):abs(odm(a,ja.k))<polKat()*.85}).map(q=>q.c)}
   /* nazwa, którą łatwo pomylić: znane słowo tego samego rodzaju, brzmiące podobnie */
   function podobne(es){const [ro]=es.match(rodzajnik),a=bez(gole(es));let n=null,D=.62;for(const b in P.slowa){if(b===es||!b.startsWith(ro)||b.split(' ').length>2||!wolnoS(b))continue;const s=bez(gole(b)),d=odl(a,s)/max(a.length,s.length)-(s[0]===a[0]?.08:0);if(d<D){D=d;n=b}}return n}
-  const F=(t,V,o={})=>{const p={n:V.es,N:duza(V.es),np:pl(V.es).replace(/ \(.*\)$/,''),s:poczatekSl(V.es),z:V.zd?.[0],...V.f,...o};let es=ZLEP(' '+t[0].replace(/\{(\w+)\}/g,(q,k)=>p[k]??'')).trim();const p2={...p,z:V.zd?.[1]};let w=t[1].replace(/\{(\w+)\}/g,(q,k)=>p2[k]??'');return[duzaZ(es),duzaZ(w)]},duzaZ=t=>t.replace(/^([¿¡«„…\s]*)(\p{L})/u,(q,a,b)=>a+b.toUpperCase());
+  const F=(t,V,o={})=>{const n=V.es.startsWith('tener ')?V.w||V.es:V.es,p={n,N:duza(n),np:pl(V.es).replace(/ \(.*\)$/,''),s:poczatekSl(V.w||V.es),z:V.zd?.[0],...V.f,...o};let es=ZLEP(' '+t[0].replace(/\{(\w+)\}/g,(q,k)=>p[k]??'')).trim();const p2={...p,z:V.zd?.[1]};let w=t[1].replace(/\{(\w+)\}/g,(q,k)=>p2[k]??'');return[duzaZ(es),duzaZ(w)]},duzaZ=t=>t.replace(/^([¿¡«„…\s]*)(\p{L})/u,(q,a,b)=>a+b.toUpperCase());
 
   /* ---------- pytanie ---------- */
   const spokoj=()=>window.VUELVEN||cisza<=0&&!(abs(Date.now()-(P.vueC||0))<PAUZA);
@@ -66,11 +66,11 @@ export function stworzVuelven(G){
     if(!l.length)return null;/* rzecz dokładnie za sąsiadem ustępuje tym z boku: lepiej widać, na co pokazuje */const a0=atan2(q.x-ja.x,q.z-ja.z),rz=o=>cz.indexOf(o.es)+(o.typ==='cosa'&&abs(odm(atan2(o.p.x-ja.x,o.p.z-ja.z),a0))<.22?12:0);l.sort((a,b)=>rz(a)-rz(b));const V=l[0],n=P.vue[V.es][0];
     if(V.typ==='cosa'){const bok=abs(odm(atan2(V.p.x-ja.x,V.p.z-ja.z),ja.k))>.2,m=n&&!V.c.duzy?podobne(V.es):null;/* pierwszy powrót: wystarczy rozpoznać; potem trzeba nazwać */if(!kartka&&!n&&!trudne(V.es)&&bok&&V.r>=.25&&window.VUELVEN!=='nazwa')Object.assign(V,{typ:'mira',t:MIRA_});else if(m&&Math.random()<.5)Object.assign(V,{typ:'conf',t:CONFUNDE,m,f:{m,mp:pl(m)}});else V.t=OLVIDA[id]&&Math.random()<.6?[OLVIDA[id]]:OLVIDA_}
     delete V.c;V.q=F(los(V.t),V);V.pr=0;P.vueC=Date.now();odloz(V.es);if(V.typ==='mira')szuka={id,V,t:0,na:0};else pytam={id,V};pokaz(id,V,7);return V}
-  const pokaz=(id,V,s)=>{if(V.p&&V.typ!=='mira')G.zrob('pet',{id,co:'reka',x:+V.p.x.toFixed(1),z:+V.p.z.toFixed(1),y:+V.p.y.toFixed(1),s})};
+  const pokaz=(id,V,s)=>{if(V.g)G.zrob('pet',{id,co:'gest',g:V.g});if(V.p&&V.typ!=='mira')G.zrob('pet',{id,co:'reka',x:+V.p.x.toFixed(1),z:+V.p.z.toFixed(1),y:+V.p.y.toFixed(1),s})};
 
   /* ---------- odpowiedź: {es, lub, kon} albo null, gdy to nie jest odpowiedź ---------- */
   const lematy=t=>t.split(/\s+/).flatMap(x=>G.Slownik.znajdz(x).map(h=>h.l));
-  function pada(V,t){const g=' '+bez(t).replace(/[^a-zñ ]+/g,' ').replace(/\s+/g,' ').trim()+' ',c=bez(gole(V.es));/* „el saco” wystarczy za „el saco de harina” */if([c,c.split(' ')[0]].some(w=>w.length>2&&g.includes(' '+w+' '))||V.ok?.test(g))return true;const l=lematy(t.toLowerCase().replace(/[^\p{L} ]+/gu,' ').trim());if(l.includes(V.es))return true;return g.trim().split(' ').length<5&&G.trafia([g.trim().replace(/^(?:es|son|se llama|se llaman|no es|creo que es) /,'')],V.es)}
+  function pada(V,t){const g=' '+bez(t).replace(/[^a-zñ ]+/g,' ').replace(/\s+/g,' ').trim()+' ',c=bez(gole(V.es));/* słowo bez rzeczy: „frío” wystarczy za „tener frío”, ale „por” to za mało */if(V.typ==='sin')return V.ok?.test(g.replace(/ñ/g,'n'))||g.includes(' '+c+' ')||lematy(t.toLowerCase().replace(/[^\p{L} ]+/gu,' ').trim()).includes(V.es);/* „el saco” wystarczy za „el saco de harina” */if([c,c.split(' ')[0]].some(w=>w.length>2&&g.includes(' '+w+' '))||V.ok?.test(g))return true;const l=lematy(t.toLowerCase().replace(/[^\p{L} ]+/gu,' ').trim());if(l.includes(V.es))return true;return g.trim().split(' ').length<5&&G.trafia([g.trim().replace(/^(?:es|son|se llama|se llaman|no es|creo que es) /,'')],V.es)}
   const koniec=(V,v)=>{wynik(V.es,v);if(pytam)G.opusc(pytam.id);pytam=null};
   function odpowiedz(V,teksty,luz){const w=(t,o)=>({es:F(t,V,o)[0],lub:0}),hago=V.typ==='hago',hace=V.typ==='hace';
     for(const t of teksty)if(pada(V,t)){const po=V.pr>0;koniec(V,po?1:2);return{...w(los(V.dobrze||(hago?BIEN_HAGO:hace?BIEN_HACE:po?BIEN_TARDE:V.typ==='conf'?BIEN_CONF:BIEN))),lub:.4,kon:1}}
@@ -81,7 +81,7 @@ export function stworzVuelven(G){
     if(V.pr++){koniec(V,0);return{...w(los(V.ya||(hago?YA_HAGO:hace?YA_HACE:YA))),kon:1}}
     if(nw)return w(los(PISTA_NOSE));
     /* padła nazwa innej rzeczy, która stoi tuż obok wskazanej */
-    if(x&&V.p&&V.typ!=='hace'&&G.cele().some(c=>c.es===x&&c.p&&hypot(c.p.x-V.p.x,c.p.y-V.p.y,c.p.z-V.p.z)<2.2+(V.r||0)))return w(TAMBIEN,{x});
+    if(x&&V.p&&V.typ!=='sin'&&V.typ!=='hace'&&G.cele().some(c=>c.es===x&&c.p&&hypot(c.p.x-V.p.x,c.p.y-V.p.y,c.p.z-V.p.z)<2.2+(V.r||0)))return w(TAMBIEN,{x});
     return x?w(PISTA[0],{X:x}):w(PISTA[1])}
 
   /* ---------- co klatkę ---------- */
