@@ -12149,6 +12149,22 @@ dónde está la puerta del marco verde|3
 quién vivía en la casa del marco verde|3
 había alguien cuando se cayó la ladera|3
 de quién son los almendros|3
+por qué el suelo tiene dos colores|3
+por qué nadie se llevó ese suelo|3
+por qué no tiene tejado la casa de la rosa|3
+quién vivía en la casa de la rosa|3
+por qué tienen un hueco esas piedras blancas|3
+quién vivía en la casa de las ovejas|3
+cómo era herminia|3
+de quién era la pila de piedra|3
+dormía bien el primer farero|3
+quién plantó el árbol grande del columpio|3
+cuántos años tiene el ficus|3
+quién hizo el columpio del árbol|3
+de quién es el aguacate|3
+por qué es roja la savia del drago|3
+qué hace una palmera aquí|3
+las flores con pico son pájaros|3
 quién era blasa|3
 quién era tobías|3
 quién cocinaba en ese horno|3
@@ -18238,6 +18254,23 @@ el cerezo
 es un cerezo
 el almendro
 es un almendro
+el ficus
+es un ficus
+la raíz aérea
+es una raíz aérea
+el aguacate
+es un aguacate
+el ave del paraíso
+es un ave del paraíso
+el drago
+es un drago
+la savia
+es savia
+es una palmera
+la piedra de sal
+es una piedra de sal
+la mitad
+es la mitad
 el granado
 es un granado
 el bloque de alabastro

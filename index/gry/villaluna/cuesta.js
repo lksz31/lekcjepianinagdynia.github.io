@@ -128,3 +128,5 @@ function slowa(){const c=(es,pl,O,v,b,y,g,dal)=>{const q=O.w(v);cele.push({es,pl
   c('la cuesta','uliczka pod górę, stok',DOL,26,0,.1,1.2,60);c('el escalón','stopień',DOL,DOL.cz[1].s+.6,0,.1,.35,9);c('el escalón','stopień',GORA,GORA.cz[3].s+.6,0,.1,.35,9);c('el muro','mur',DOL,13.5,1.33,.5,.6,16);c('la cuesta','uliczka pod górę, stok',GORA,20,0,.1,1.0,30)}
 /* w kilku kawałkach, żeby silnik mógł pominąć te, których nie widać; ze wsi cała skarpa chowa się za krawędzią (GRUPY: cuesta-recuerdos.js) */
 export function cuesta(B){for(const [za,f] of [[1,()=>{uliczka([DOL]);sieci();lampa('sch1',DOL,17.5,1)}],[1,()=>{uliczka([GORA],1,0,GORA.L-6);uliczka(ODC.filter(o=>o!==DOL&&o!==GORA));lampa('sch0',GORA,11.3,0)}],[0,()=>{uliczka([GORA],0,GORA.L-6);slowa()}],[1,dzisDol],[1,()=>dzisGora(B)],[1,osuwisko]]){const g=X.grupa(f);X.scena.add(g);if(za)GRUPY.push(g)}zderzenia()}
+/* z tych samych kawałków stoją domy na górze: monte.js */
+export {scianka,gruz,fund,podloga,dzban,caly,obrecz};

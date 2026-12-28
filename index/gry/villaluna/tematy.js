@@ -320,6 +320,22 @@ Hasta mañana.|mañana|jutro|hasta adiós
 ¿Qué curó a los enfermos?|curar|leczyć|curar enfermos ajo agua
 ¿Tu madre vive en la cuesta?|la madre|mama|madre vive cuesta casa
 ¿Por qué no se fue tu familia?|marcharse|wyjechać|familia fue quedarse
+¿Por qué el suelo tiene dos colores?|la mitad|połowa|suelo dos colores baldosas
+¿Por qué nadie se llevó ese suelo?|el suelo|podłoga|nadie llevó suelo
+¿Por qué no tiene tejado la casa de la rosa?|el tejado|dach|tejado casa rosa
+¿Quién vivía en la casa de la rosa?|la casa de la rosa|dom z różą|vivía casa rosa quién
+¿Por qué tienen un hueco esas piedras blancas?|la piedra de sal|kamień do lizania dla owiec|hueco piedras blancas sal
+¿Quién vivía en la casa de las ovejas?|las ovejas|owce|vivía casa ovejas quién
+¿Cómo era Herminia?|Herminia|Herminia|Herminia cómo era lavandera
+¿De quién era la pila de piedra?|la pila|kamienny basen|pila piedra quién
+¿Dormía bien el primer farero?|el farero|latarnik|dormía primer farero
+¿Quién plantó el árbol grande del columpio?|el árbol grande|wielkie drzewo|plantó árbol grande columpio quién
+¿Cuántos años tiene el ficus?|el ficus|figowiec|años ficus cuántos
+¿Quién hizo el columpio del árbol?|el columpio|huśtawka|columpio árbol hizo quién
+¿De quién es el aguacate?|el aguacate|awokado|aguacate quién
+¿Por qué es roja la savia del drago?|la savia|sok drzewa|savia roja drago
+¿Qué hace una palmera aquí?|la palmera|palma (drzewo)|palmera aquí hace
+¿Las flores con pico son pájaros?|el ave del paraíso|strelicja|flores pico pájaros
 ¿Dónde está la puerta del marco verde?|la puerta|drzwi|puerta marco verde dónde
 ¿Quién vivía en la casa del marco verde?|el marco|futryna|vivía casa marco verde
 ¿Había alguien cuando se cayó la ladera?|la ladera|zbocze|alguien había cayó ladera
