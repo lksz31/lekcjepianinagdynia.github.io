@@ -336,6 +336,19 @@ Hasta mañana.|mañana|jutro|hasta adiós
 ¿Por qué es roja la savia del drago?|la savia|sok drzewa|savia roja drago
 ¿Qué hace una palmera aquí?|la palmera|palma (drzewo)|palmera aquí hace
 ¿Las flores con pico son pájaros?|el ave del paraíso|strelicja|flores pico pájaros
+¿Por qué hay una sábana colgada sobre el cañón?|la sábana|prześcieradło|sábana colgada cañón
+¿Para qué sirve el muro ancho del puente?|el mulo|muł|muro ancho puente
+¿Quién vivía en la casa de la puerta roja?|la puerta roja|czerwone drzwi|vivía casa puerta roja quién
+¿Quién vendía en la casa del puente?|la venta|zajazd przy drodze|vendía casa puente quién
+¿Adónde se fueron Rogelio y Milagros?|irse|wyjechać|fueron Rogelio Milagros
+¿Por qué está cerrada la casa de los fareros?|cerrado|zamknięty|cerrada casa fareros
+¿Para qué es el muro de la casa de los fareros?|el levante|wiatr ze wschodu|muro casa fareros
+¿Qué hay debajo de la tapa de madera?|el aljibe|podziemny zbiornik na deszczówkę|debajo tapa madera
+¿De quién son las chapas del suelo?|la chapa|kapsel|chapas suelo quién
+¿A qué jugáis Nico y tú con las chapas?|la carrera|wyścig|jugáis chapas Nico
+¿De quién es el coche viejo del puente?|la cuenta|rachunek|coche viejo puente quién
+¿Por qué la ventana de la venta mira al puente?|servir|nalewać, podawać|ventana venta mira puente
+¿Quién se sentaba en las piedras del puente?|sentarse|siadać|sentaba piedras puente quién
 ¿Dónde está la puerta del marco verde?|la puerta|drzwi|puerta marco verde dónde
 ¿Quién vivía en la casa del marco verde?|el marco|futryna|vivía casa marco verde
 ¿Había alguien cuando se cayó la ladera?|la ladera|zbocze|alguien había cayó ladera
