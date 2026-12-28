@@ -11,7 +11,7 @@ import {uprosc} from './prosciej.js';
 
 const $=id=>document.getElementById(id),V=(x,y,z)=>new THREE.Vector3(x,y,z),dotyk=matchMedia('(pointer:coarse)').matches,spokojnie=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const rng=z=>()=>{z=z+0x6D2B79F5|0;let t=Math.imul(z^z>>>15,1|z);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
-const R=rng(2024),kl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),gl=(a,b,x)=>{x=kl((x-a)/(b-a));return x*x*(3-2*x)},mix=(a,b,t)=>a+(b-a)*t;
+let los=rng(2024);/* osobneR: to, co buduje f, losuje po swojemu i nie przesuwa reszty świata */const R=()=>los(),osobneR=(nr,f)=>{const a=los;los=rng(nr);try{f()}finally{los=a}},kl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),gl=(a,b,x)=>{x=kl((x-a)/(b-a));return x*x*(3-2*x)},mix=(a,b,t)=>a+(b-a)*t;
 let plotno=$('plotno'),rend;
 try{rend=new THREE.WebGLRenderer({canvas:plotno,antialias:true,powerPreference:'high-performance'})}catch(e){$('stan').textContent='Ta przeglądarka nie pokaże świata 3D, bo nie ma WebGL 2.';throw e}
 /* Ten sam obraz, mniej liczenia: lampa, która nie świeci albo jest za daleko, nie liczy się wcale, a powierzchnia odwrócona od słońca nie sprawdza cienia */
@@ -75,15 +75,17 @@ const PLASKIE2=[/* dołek na studnię: studnia.js */[-25.5,67.6,2,1.12,3.7],[149
 const ZEJSCIE=[[44,12,1.2],[58,2,-2.5],[65,-12,-8],[68,-27,-14],[76,-42,-19.5],[88,-54,-24.2]];
 const DROGI=[[[0,13],[2,30],[0,50],[-4,75],[-22,108]],[[-3,62],[-28,63]],[[2,34],[MOST.a,34]],[[MOST.b+3,34],[149,8],[151,-24]],[[MOST.b+3,34],[139,58]],[[1.5,21.5],[14,21.5],[23,14.5],[34,11.5],[44,12]],[[1.5,21.5],[-14,21.5],[-23,16],[-38,15]],[[-4,75],[-42,77],[-70,84],[-104,96]]];
 /* pierwsze osiem dróg znają losowania roślin; późniejsze dochodzą na końcu */
-const STARYCH=DROGI.length;/* ostatni kawałek drogi do młyna: dookoła wieży, bo od frontu kręcą się śmigła */const DROGA_MLYN=[[139,58],[136.7,60.8],[135.5,65.2],[136.6,69.4],[140.3,71.7],[144.2,71.4]];DROGI.push(DROGA_PORT,SCIEZKA,DROGA_MLYN,DROGA_SCHODY,DROGA_MOSTKU,DROGA_CUESTY);if(CUESTA_ETAP>1)DROGI.push(BORDE);/* ścieżka na cmentarz odchodzi od drogi do portu; jest wąska, więc trawa podchodzi bliżej */const DROGA_CEM=[[52.4,-21],[49.6,-24.4],[46.0,-27.0],[44.2,-29.0],[43.5,-31.2]];
+const STARE=DROGI.slice();/* łuk na drodze do mostu, kręta droga do latarni i szosa, którą od 1952 przyjeżdżały ciężarówki (dane-wyspy.md) */DROGI[2]=[[2,34],[14,34.4],[26,34.2],[38,32.6],[50,31.2],[60,32.2],[MOST.a,34]];DROGI[3]=[[MOST.b+3,34],[146,26],[148,19],[150,13],[149,7],[149,-5],[150,-14],[151,-24]];DROGI.push([[210,40],[203,36],[196,33],[189,31],[182,28.6],[172,27.6],[162,27],[152,28],[MOST.b+3,34]]);/* ostatni kawałek drogi do młyna: dookoła wieży, bo od frontu kręcą się śmigła */const DROGA_MLYN=[[139,58],[136.7,60.8],[135.5,65.2],[136.6,69.4],[140.3,71.7],[144.2,71.4]];DROGI.push(DROGA_PORT,SCIEZKA,DROGA_MLYN,DROGA_SCHODY,DROGA_MOSTKU,DROGA_CUESTY);if(CUESTA_ETAP>1)DROGI.push(BORDE);/* ścieżka na cmentarz odchodzi od drogi do portu; jest wąska, więc trawa podchodzi bliżej */const DROGA_CEM=[[52.4,-21],[49.6,-24.4],[46.0,-27.0],[44.2,-29.0],[43.5,-31.2]];
 function odcinek(x,z,a,b){const u=b[0]-a[0],v=b[1]-a[1],t=kl(((x-a[0])*u+(z-a[1])*v)/(u*u+v*v));const p=x-a[0]-u*t,q=z-a[1]-v*t;return[Math.sqrt(p*p+q*q),t]}
 const odLinii=(x,z,l)=>{let d=1e18,k=0,T=0;for(let i=0;i<l.length-1;i++){const a=l[i],b=l[i+1],u=b[0]-a[0],v=b[1]-a[1],X=x-a[0],Z=z-a[1],t=kl((X*u+Z*v)/(u*u+v*v)),p=X-u*t,q=Z-v*t,e=p*p+q*q;if(e<d){d=e;k=i;T=t}}return[Math.sqrt(d),l.length>1?mix(l[k][2]||0,l[k+1][2]||0,T):0]};
 /* prostokąt dookoła każdej drogi: gdy leży dalej niż najbliższa znaleziona, nie trzeba przeglądać jej odcinków */
-const OBR_DROG=DROGI.map(l=>[0,1].flatMap(k=>[Math.min(...l.map(p=>p[k])),Math.max(...l.map(p=>p[k]))])),naj2=(x,z,l,d)=>{for(let i=0;i<l.length-1;i++){const a=l[i],b=l[i+1],u=b[0]-a[0],v=b[1]-a[1],X=x-a[0],Z=z-a[1],t=kl((X*u+Z*v)/(u*u+v*v)),p=X-u*t,q=Z-v*t,e=p*p+q*q;if(e<d)d=e}return d};
-const odDrogi=(x,z,stary=0)=>{let d=1e18;for(let i=0,n=stary?STARYCH:DROGI.length;i<n;i++){const o=OBR_DROG[i],a=Math.max(o[0]-x,x-o[1],0),b=Math.max(o[2]-z,z-o[3],0);if(a*a+b*b<d)d=naj2(x,z,DROGI[i],d)}d=Math.sqrt(d);if(!stary&&x>38&&x<56&&z>-34&&z<-18)d=Math.min(d,odLinii(x,z,DROGA_CEM)[0]+.95);return d+(fbm(x/40+5,z/40+5,16,2,33)-.5)*1.2};
+const obrysy=L=>L.map(l=>[0,1].flatMap(k=>[Math.min(...l.map(p=>p[k])),Math.max(...l.map(p=>p[k]))])),OBR_DROG=obrysy(DROGI),OBR_STARE=obrysy(STARE),naj2=(x,z,l,d)=>{for(let i=0;i<l.length-1;i++){const a=l[i],b=l[i+1],u=b[0]-a[0],v=b[1]-a[1],X=x-a[0],Z=z-a[1],t=kl((X*u+Z*v)/(u*u+v*v)),p=X-u*t,q=Z-v*t,e=p*p+q*q;if(e<d)d=e}return d};
+const odDrogi=(x,z,stary=0)=>{let d=1e18;const L=stary?STARE:DROGI,O=stary?OBR_STARE:OBR_DROG;for(let i=0,n=L.length;i<n;i++){const o=O[i],a=Math.max(o[0]-x,x-o[1],0),b=Math.max(o[2]-z,z-o[3],0);if(a*a+b*b<d)d=naj2(x,z,L[i],d)}d=Math.sqrt(d);if(!stary&&x>38&&x<56&&z>-34&&z<-18)d=Math.min(d,odLinii(x,z,DROGA_CEM)[0]+.95);return d+(fbm(x/40+5,z/40+5,16,2,33)-.5)*1.2};
 const dnoKan=z=>mix(-24.6,-13,gl(-40,220,z))-gl(-60,-112,z)*17;
 const lustroRzeki=z=>Math.max(MORZE,dnoKan(z)-.35);
 /* stary: teren sprzed schodów i jeziorka; pytają o niego tylko losowania roślin, żeby reszta świata się nie poprzestawiała */
+/* wykopy: przy moście teren leży nisko, więc szosa i droga do latarni wcinają się w zbocze i wspinają powoli; x, z, wysokość drogi */
+const WYKOPY=[[[182,28.6,9],[172,27.6,6.9],[162,27,4.8],[152,28,3.1]],[[146,27,3.1],[147.6,20,4.7],[149.6,13,6.2],[149,6,7.4]]];
 function H(x,z,stary=0,dach=0){
   const r=Math.sqrt(x*x+z*z),d=Math.min(r-25,Math.max(Math.abs(x)-8,Math.abs(z+22)-14)),k=gl(0,26,d),da=gl(80,230,r);/* wzgórza liczymy tylko tam, gdzie coś wnoszą */
   let h=(k?k*Math.max((fbm(x/160+5,z/160+5,8,4,101)-.38)*17+fbm(x/160+5,z/160+5,40,3,120)*.8,-.4)+gl(24,90,z)*4*k:0)+(da?da*fbm(x/300+3,z/300+3,7,3,77)*26:0);
@@ -96,6 +98,7 @@ function H(x,z,stary=0,dach=0){
   const b=Math.abs(z-MOST.z);if(b<9&&e>19)h=mix(h,Math.min(h,2+gl(32,37,e)*1.1),gl(9,2.6,b)*gl(19,25,e)*gl(58,44,e));
   if(stary){const [s,y]=odLinii(x,z,ZEJSCIE);return s<8?mix(h,y,gl(7,2.1,s)):h}
   for(let i=0;i<PLASKIE2.length;i++){const q=PLASKIE2[i],a=x-q[0],b=z-q[1],R=q[2]+q[4],e=a*a+b*b;if(e<R*R)h=mix(h,q[3],gl(R,q[2],Math.sqrt(e)))}
+  if(x>138&&x<190&&z>-2&&z<36)for(let i=0;i<WYKOPY.length;i++){const [s,y]=odLinii(x,z,WYKOPY[i]);if(s<6.6&&y<h)h=mix(h,y,gl(6.6,1.9,s))}
   const o=rzezbaDorzecza(x,z,rzezbaKrasu(x,z,naBoisku(x,z,rzezbaCuesty(x,z,rzezbaPortu(x,z,rzezbaMogotu(x,z,h),odLinii))),dnoKan(z),lustroRzeki(z),srodekRzeki(z),dach)),cx=x-43.5,cz=(z+37.2)/1.02,cm=Math.sqrt(cx*cx+cz*cz)-7.1;
   /* cmentarz (cementerio.js) stoi na równym */return cm>4.2?o:mix(o,1.5,gl(4.2,0,cm));
 }
@@ -327,7 +330,7 @@ function dom(k,r,o){
     // drzwi w kamiennym łuku
     const f=g/2,dx=o.dx||0;w(macierz(dx,0,f),()=>{for(const q of [-1,1])daj('mur',klocek(.26,2.05,.22,.9),q*.72,1.02,.06);daj('mur',luk(.59,.26,.17),0,2.05,0);if(!o.izba)daj('drewno',klocek(1.18,2.05,.07,.9),0,1.02,.03,0,0,0,o.drzwi);daj('drewno',new THREE.CircleGeometry(.59,20,0,Math.PI),0,2.05,.05,0,0,0,o.drzwi);
       if(!o.izba){for(let i=0;i<4;i++)for(let j=0;j<4;j++)daj('zelazo',new THREE.SphereGeometry(.026,8,6),-.42+i*.28,.4+j*.48,.075);daj('zelazo',new THREE.TorusGeometry(.065,.013,6,16),.32,1.12,.10)}daj('mur',klocek(1.7,.16,.55,.8),0,.08,.3);
-      w(macierz(1.25,2.35,.05),()=>{kinkiet(.32,'dom'+doNr++,{rodz:'dom',moc0:7})})});
+      /* przy pustym domu nie ma kto zapalać lampy */if(!o.pusty)w(macierz(1.25,2.35,.05),()=>{kinkiet(.32,'dom'+doNr++,{rodz:'dom',moc0:7})})});
     for(const [X,Y,q] of o.okna)okno(X,Y,f,{...o,sz:.95,wy:1.35,...(q||{})});
     w(macierz(0,0,0,Math.PI),()=>{for(let y=1.85;y<wy-.7;y+=2.85)for(const q of [-1,1])okno(q*sz*.25,y,f,{...o,sz:.95,wy:1.35,kwiaty:y<2&&q>0});/* tylne drzwi ma tylko dom, w którym dokądś prowadzą (izby.js) */if(sz>7&&!o.izba)daj('drewno',klocek(1,2.05,.1),0,1.05,f+.02,0,0,0,o.drzwi)});
     if(o.balkon){const [X,Y,W]=o.balkon;w(macierz(X,Y,f),()=>{daj('gladki',klocek(W,.14,.95),0,0,.47,0,0,0,o.obr);for(const q of [-1,1])daj('zelazo',klocek(.05,.35,.6),q*(W/2-.2),-.22,.3,0,.6);const n=W/.12|0;for(let i=0;i<=n;i++)daj('zelazo',klocek(.016,.92,.016),-W/2+.03+i*(W-.06)/n,.53,.92);for(const q of [-1,1])for(let i=0;i<7;i++)daj('zelazo',klocek(.016,.92,.016),q*(W/2-.03),.53,.05+i*.14);daj('zelazo',klocek(W,.035,.045),0,1,.92);for(const q of [-1,1])daj('zelazo',klocek(.045,.035,.92),q*(W/2-.03),1,.47);for(let i=0;i<W/.6;i++)donica(-W/2+.35+i*.6,.72,.8,'pelargonia',.07)})}
@@ -466,4 +469,4 @@ const koniec=new ShaderPass({uniforms:{tDiffuse:{value:null},uSl:{value:new THRE
 
 
 export const dachowka=(m,j,z)=>dachowki.push([m,j,z]);/* pojedyncza dachówka, np. na ruinach */
-export {KOC_U,OKNA,MOKRO,ROSA,ROSA_M,TERU,THREE,$,V,dotyk,spokojnie,rng,R,kl,gl,mix,plotno,rend,scena,kam,czas,slonceU,slonceK,wiatrU,srodekU,siec,szum,fbm,TK,te,MORZE,SW,NX,NZ,GS,GSY,gX,gZ,KRAWEDZ,srodekKan,srodekRzeki,lacha,skarpa,RZEKA,wPoprzek,MOST,PLASKIE,ZEJSCIE,DROGI,odLinii,odDrogi,dnoKan,lustroRzeki,H,trawaTu,WYDEPTANE,WYCIETE,OKIENNICE,PLAC,wstrzyk,mat,materialy,uklad,CZE,cele,przeszkody,macierz,tu,w,daj,zlej,grupa,klocek,decha,toczony,walec,luk,slowo,przeszkoda,pek,korona,zlejLiscie,pien,drzewoP,oliwka,cyprys,donica,okno,latarnia,glowica,kinkiet,naftowa,lampaNr,FAR,PAL,lampy,polac,dom,cienPod,dzwonnica,domy,plac,trawa,dachy,cienie,krople,nieboU,niebo,PORY,slonce,sm,swiatlaL,ciala,niebiosa,ustawPore,otoczenie,mieszaj,koniec,stanKr};
+export {KOC_U,OKNA,MOKRO,ROSA,ROSA_M,TERU,THREE,$,V,dotyk,spokojnie,rng,R,osobneR,kl,gl,mix,plotno,rend,scena,kam,czas,slonceU,slonceK,wiatrU,srodekU,siec,szum,fbm,TK,te,MORZE,SW,NX,NZ,GS,GSY,gX,gZ,KRAWEDZ,srodekKan,srodekRzeki,lacha,skarpa,RZEKA,wPoprzek,MOST,PLASKIE,ZEJSCIE,DROGI,odLinii,odDrogi,dnoKan,lustroRzeki,H,trawaTu,WYDEPTANE,WYCIETE,OKIENNICE,PLAC,wstrzyk,mat,materialy,uklad,CZE,cele,przeszkody,macierz,tu,w,daj,zlej,grupa,klocek,decha,toczony,walec,luk,slowo,przeszkoda,pek,korona,zlejLiscie,pien,drzewoP,oliwka,cyprys,donica,okno,latarnia,glowica,kinkiet,naftowa,lampaNr,FAR,PAL,lampy,polac,dom,cienPod,dzwonnica,domy,plac,trawa,dachy,cienie,krople,nieboU,niebo,PORY,slonce,sm,swiatlaL,ciala,niebiosa,ustawPore,otoczenie,mieszaj,koniec,stanKr};

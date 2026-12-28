@@ -30,6 +30,6 @@ export function rzezbaMogotu(x,z,h){
 /* ile trawy: na ścieżce i pod latarnią nic nie rośnie */
 export const trawaMogotu=(x,z)=>naMogocie(x,z,.5)?lG(.75,1.5,sciezkaM(x,z)[0])*lG(4.4,5.2,Math.hypot(x-MOGOT.x,z-MOGOT.z)):1;
 /* droga od wsi do mostku */
-export const DROGA_MOSTKU=[[151,-24],[156.6,-30],[157.4,-39],[152.6,-49],[151,-57.8]];
+export const DROGA_MOSTKU=[[151,-24],[149.4,-33],[149.5,-42],[150.4,-50],[151,-57.8]];
 /* droga pieszych: od brzegu przez mostek i dookoła skały pod drzwi */
 export const PRZEZ_MOSTEK=[[151,-57.0],...Array.from({length:9},(_,i)=>[151,lM(MOSTEK.a,MOSTEK.b,i/8)]),...Array.from({length:25},(_,i)=>naSciezce(.012+.988*i/24).slice(0,2))].map(([x,z])=>({x,z}));

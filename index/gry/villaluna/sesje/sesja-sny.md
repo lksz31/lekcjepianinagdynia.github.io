@@ -2,7 +2,7 @@ Do scalenia: ac648115c30f7c7fde646cbd3563dd2628ddc563
 
 # Sny (Z-A11), gałąź `claude/villaluna-sny`
 
-Zadanie od czatu rozdzielającego (sesja B). Na `main` wydaje sesja B. Numer `gra.js?v=` bez zmian; `sluch/zdania.txt?v=24`.
+Zadanie od czatu rozdzielającego (sesja B). Na `main` wydaje sesja B. Numer `gra.js?v=` bez zmian; `sluch/zdania.txt?v=25`.
 
 ## Co jest
 - Po zaśnięciu w łóżku nocą (nie w czasie sjesty) krótki sen, około minuty: do czterech rzeczy ze słowami do powtórki podpływa po kolei i czeka na nazwę (głosem albo pisaną: dotknięcie lub Enter). Po 9 s widać początek słowa, po 14 s więcej, po 19 s całe. Potem jedno spokojne zdarzenie i ranek.
