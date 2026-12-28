@@ -50,7 +50,7 @@ export function stworzPeticiones(G){
     if((pom&&(W.rzecz.test(g)||/ (llevar|cargar|levantar|mover)(lo|la)? /.test(g)))||W.coge.test(g)&&!/ (a|al|hasta) (la|el|casa|una?) /.test(g.replace(/ a (cargar|llevar) /,' ')))return z('coge');
     if(pom&&/ (ayudame|me ayudas|puedes ayudarme|podrias ayudarme|echame una mano|me echas una mano|puedes echarme una mano) $/.test(g)&&(G.trzymam()!=null||G.wozMoj()!=null))return z(G.trzymam()!=null?'coge':'empuja');
     for(const q of GESTOS)if(q.r.test(g)&&!(q.g==='corre'&&W.ir.test(g)))return z('gest',{gest:q});
-    for(const [r,l] of SLOWNE)if(r.test(g))return z('slowo',{l});
+    /* «¿Dónde duerme…?» to pytanie, a nie prośba */if(!/ (donde|cuando|como|quien|cuanto|por que) /.test(g))for(const [r,l] of SLOWNE)if(r.test(g))return z('slowo',{l});
     const m=dokad(g,id);
     if(W.camino.test(g)||W.lleva.test(g)&&m||W.llevaS.test(g)||W.llevaM.test(g))return z('lleva',m?{m}:W.llevaS.test(g)?{pytaj:1}:{obce:1});
     if(W.ir.test(g)&&m&&!m.os||/ (esperame|espera|me esperas|quedate) (alli |alla )?(en|junto|al) /.test(g)&&m)return z('ir',{m});

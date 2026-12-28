@@ -20,9 +20,9 @@ const DZIEN={canela:[[0,5.6,'mama_p','spi'],[5.6,7.3,'lapka_p','czai'],[7.3,8.3,
 /* pod miskami i legowiskami trawa jest wydeptana (tu, bo trawa rośnie razem ze światem) */
 for(const q of [[11.85,9.17,1.1],[6.59,13.64,1.5],[5.42,11.95,1.1],[7.16,-14.43,1.1],[12.01,-10.98,1.4],[147.38,74.3,1.1],[147.54,77.35,1.4]])X.WYDEPTANE.push(q);
 const KARMI=[['paco',7.55,'misa_p'],['paco',19.2,'misa_p'],['luz',10.1,'misa_l'],['luz',20.1,'misa_l'],['benito',7.5,'misa_m'],['benito',19,'misa_m'],['mar',12.6,'misa_r',1.2],['mar',16.05,'misa_r',1.15]],ILE=.62;
-const ZD={paco:['Paco está dando de comer a los gatos.','Paco karmi koty.'],luz:['Luz está dando de comer al gato negro.','Luz karmi czarnego kota.'],benito:['Benito está dando de comer a la gata.','Benito karmi kotkę.'],mar:['Marina le da pescado al gato del puerto.','Marina daje rybę portowemu kotu.']};
+export const ZD={paco:['Paco está dando de comer a los gatos.','Paco karmi koty.'],luz:['Luz está dando de comer al gato negro.','Luz karmi czarnego kota.'],benito:['Benito está dando de comer a la gata.','Benito karmi kotkę.'],mar:['Marina le da pescado al gato del puerto.','Marina daje rybę portowemu kotu.']};
 /* przysiad przy misce: najpierw sypie z garnka, potem drapie kota po grzbiecie */
-const DAJE=id=>({cicho:1,m:'miska_'+id,v:['dar de comer','karmić'],zd:ZD[id],k:[-.12,.30,.60],rz:{garnek(){daj('gladki',toczony([[0,0],[.052,0],[.070,.075],[.074,.078],[.066,.080],[.050,.012],[0,.012]],20),0,-.04,0,0,0,0,0x7d8a94);daj('gladki',new THREE.TorusGeometry(.030,.007,7,14),.082,0,0,0,0,0,0x7d8a94)}},
+export const DAJE=id=>({cicho:1,m:'miska_'+id,v:['dar de comer','karmić'],zd:ZD[id],k:[-.12,.30,.60],rz:{garnek(){daj('gladki',toczony([[0,0],[.052,0],[.070,.075],[.074,.078],[.066,.080],[.050,.012],[0,.012]],20),0,-.04,0,0,0,0,0x7d8a94);daj('gladki',new THREE.TorusGeometry(.030,.007,7,14),.082,0,0,0,0,0,0x7d8a94)}},
   r(t,u){const c=t%19,s=gl(.2,1.0,c)*gl(4.0,3.2,c),g=gl(4.4,5.6,c)*gl(18.6,17.4,c),a=sin(t*2.3);u.garnek.position.set(mix(.20,.03,s),mix(.055,.30,s),mix(.46,.52,s));u.garnek.rotation.set(1.15*s*gl(.9,1.5,c),0,.25*s);u.chwyt(1,.085,.0,-.005,u.garnek);
    if(g>.02)u.chwyt(2,mix(-.16,-.27+.10*a,g),mix(.40,.315-.012*abs(a),g),mix(.36,.62,g));else u.chwyt(2,-.16,.40,.36);return{l:-1.1,p:-1.15,poch:.46+.05*g,kuca:.17,obr:.05*sin(t*.5)}}});
 
