@@ -303,6 +303,7 @@ Hasta mañana.|mañana|jutro|hasta adiós
 ¿Se puede arreglar esa casa?|arreglar|naprawić|arreglar casa puente
 ¿De quién es la higuera de la casa rota?|la higuera|figowiec|higos higuera casa rota
 ¿Adónde se fueron los de la casa del puente?|marcharse|wyjechać|adónde fueron casa puente
+¿Para qué es el ventanuco de la casa del puente?|el ventanuco|małe okienko|ventanuco ventana puente para qué
 ¿Qué son las muescas de la puerta?|las muescas|nacięcia|muescas puerta marcas
 ¿Por qué se fue tanta gente?|marcharse|wyjechać|fue gente ciudad
 ¿Juegas en la casa rota?|jugar|bawić się|juegas jugar casa rota

@@ -1230,3 +1230,4 @@ N1230|luis|El retrete está fuera. Hay uno cerca del cobertizo.|pytania.js
 N1231|kram|El retrete está fuera. Hay uno cerca del cobertizo.|pytania.js
 N1232|luis|Sí, por favor. Llévalas al cobertizo, debajo del tejado.|refugio-dane.js
 N1233|każda postać|En el lavadero, al lado del lago. Allí se lava y se habla.|pytania.js
+N1234|ines|Para contar las tablas desde la cama. Si faltaba una, él se levantaba. Si faltaban dos, se levantaba de mal humor.|ruinas-dane.js
