@@ -1,4 +1,4 @@
-Do scalenia: 604f041019553c6d6b770d32e9791d5cdd24afa3 (część A i wskazywanie całym ciałem). PRACUJĘ dalej nad częścią B, ostatni znak 28.12 09:34 UTC
+Do scalenia: 2d275eb0978a532161ef1162e8a11dab0c811680 (część B, słowa bez fotografii; część A jest już na main). Zadanie skończone, 28.12 09:48 UTC
 
 # Powtórki poza szkołą i słowa bez fotografii (Z-A10, części 2 i 3), gałąź `claude/villaluna-repaso`
 
@@ -22,7 +22,7 @@ Nie ruszam: `slowa-widoki.js` i słów na zdjęciach (czat „słowa”).
 Sąsiad pokazuje na rzecz obok i nie pamięta nazwy, myli ją z podobną, prosi, żeby spojrzeć w jej stronę (tylko pierwszy powrót, tylko z daleka), albo pyta, co robi on sam lub ktoś obok. Najwyżej jedno pytanie na pięć minut i nigdy w cudzej rozmowie. Podpowiedź to początek słowa, potem sąsiad sam sobie przypomina. Pytanie bez odpowiedzi nie jest pomyłką.
 
 ## Słowa bez fotografii
-Mieszkaniec mówi takie słowo zamiast zwykłej zaczepki, gdy osoba grająca przechodzi obok i widać, co ono znaczy: przy pracy (15 cech, 4 sposoby, 11 czasowników, „dentro”, „detrás”, „abajo”), gestem (8), wskazując na rzecz (7) albo z powodu pory, pogody i samopoczucia (14). Najwyżej jedno na cztery minuty, tylko od osób już poznanych i tylko gdy tę postać widać. Słowo i zdanie trafiają do dziennika. Gdy wraca, sąsiad jest w tej samej sytuacji i brakuje mu właśnie tego słowa. Do prób: `SIN_FOTO=1` w konsoli znosi przerwy, `VILLA.sinFoto.stan('paco')` pokazuje, co mógłby teraz powiedzieć.
+Mieszkaniec mówi takie słowo zamiast zwykłej zaczepki, gdy osoba grająca przechodzi obok i widać, co ono znaczy: przy pracy (15 cech, 4 sposoby, 10 czasowników, „dentro”, „detrás”, „abajo”), gestem (8), wskazując na rzecz (7) albo z powodu pory, pogody i samopoczucia (13). Najwyżej jedno na cztery minuty, tylko od osób już poznanych i tylko gdy tę postać widać. Słowo i zdanie trafiają do dziennika. Gdy wraca, sąsiad jest w tej samej sytuacji i brakuje mu właśnie tego słowa. Do prób: `SIN_FOTO=1` w konsoli znosi przerwy, `VILLA.sinFoto.stan('paco')` pokazuje, co mógłby teraz powiedzieć.
 Niektóre słowa trafiają się rzadko, bo wymagają konkretnej pracy (np. „ligero” i „juntos” w co czwarty dzień gry).
 `tematy.js` bez zmian: osoba grająca nie dostała nowych tematów do wyboru.
 
