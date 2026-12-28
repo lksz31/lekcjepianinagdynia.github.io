@@ -23,6 +23,7 @@ Napisy na kamieniach zniknęły razem z literami. Kto usłyszy coś od mieszkań
 
 ## Opuszczone domy (`ruinas.js`, sesja A; kwestie w `ruinas-dane.js`)
 - **Dom przy moście** (64,4; 27): rodzina, która doglądała mostu (on naprawiał deski, ona robiła ser), dwoje dzieci i koza. Wyjechali do fabryki w mieście w latach 60. Dach zawalił się później, od jednej pękniętej dachówki, której nikt nie wymienił. Nazwisk nikt nie podaje.
+- W ścianie od kanionu tego domu jest małe okienko: mieści się w nim cały most. Mostowy liczył przez nie deski.
 - **Kamienne schronienie** (143,4; −36,4): zbudował je Aurelio, ojciec Rosy, bez zaprawy, w jedno lato; spał tam latem z owcami. Zniszczył je piorun.
 - **Dom w lesie** (−88,6; 96,6): węglarz; obok czarna ziemia po mielerzu. Najstarsza ruina, zostały niskie mury i komin.
 
