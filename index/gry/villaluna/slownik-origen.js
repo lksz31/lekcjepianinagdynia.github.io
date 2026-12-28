@@ -668,6 +668,7 @@ el récord|rekord|ang. record
 la rebanada|kromka|pochodzenie niepewne
 la ceja|brew|łac. cilia „powieki, rzęsy”
 el palomar|gołębnik|od paloma, łac. palumba
+la bandada|stado (ptaków)|od banda „grupa, oddział”
 el palomero|gołębiarz|od paloma, łac. palumba
 el tejón|borsuk|późnołac. taxo
 la encina|dąb ostrolistny|późnołac. ilicina, od ilex „dąb ostrolistny”

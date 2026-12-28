@@ -650,3 +650,38 @@ N639|każda postać|Arriba, en la puerta del número diez.|perro-dane.js
 N640|każda postać|En el parque de la escuela, detrás de la silla de Quique.|perro-dane.js
 N641|każda postać|Donde esté Quique. Va siempre detrás de él.|perro-dane.js
 N642|każda postać|El perro de Quique. Marrón, con el pecho blanco. Si oyes una cola contra una puerta, es él.|perro-dane.js
+
+# Krok 4: gołębie
+N643|salva|Siempre dan tres vueltas y vuelven. Yo di solo una, pero más larga.|palomar-dane.js
+N644|salva|Cuento hasta doce. Si me salen trece, alguna ha traído a un amigo.|palomar-dane.js
+N645|nuria|De lejos, mucho. De cerca me miran la lana.|palomar-dane.js
+N646|mar|Mi madre dice que antes tendía para una y ahora tiende para cuatro.|palomar-dane.js
+N647|salva|Mi padre les ponía nombre a todas. Yo voy más despacio: de momento, la Blanca.|palomar-dane.js
+N648|salva|He crecido con ellas. Es como preguntar si me gusta el viento.|palomar-dane.js
+N649|salva|Lo sé. Yo le he pedido perdón a Remedios. Las palomas, no.|palomar-dane.js
+N650|salva|Doce. Si las cuento bien.|palomar-dane.js
+N651|salva|Trigo y un poco de maíz. Por la mañana y por la tarde.|palomar-dane.js
+N652|salva|Dentro, cada una en su hueco. Se acuestan antes que yo.|palomar-dane.js
+N653|salva|Por la mañana y por la tarde. Tres vueltas, y a casa.|palomar-dane.js
+N654|salva|Entran antes de que llueva. Yo miro el palomar, no el cielo.|palomar-dane.js
+N655|nuria|Lo sé. Remedios lava la sábana otra vez y no dice nada. Eso es peor.|palomar-dane.js
+N656|nuria|Doce. Y todas opinan.|palomar-dane.js
+N657|nuria|Trigo. Y lana, si no las vigilo.|palomar-dane.js
+N658|salva|Nuestras. O nosotros somos suyos, según la hora.|palomar-dane.js
+N659|nuria|Nuestras. O nosotros somos suyos, según la hora.|palomar-dane.js
+# Quique (głos dziecka, na razie tylko napis)
+N660|quique|Doce nombres. Pero no se están quietas, así que las llamo a todas Paloma.|palomar-dane.js
+N661|quique|Doce. Once, si una está detrás. Trece, si una se mueve.|palomar-dane.js
+N662|quique|Son tres, y siempre las mismas. Les gusta esa cuerda.|palomar-dane.js
+N663|quique|Doce. A veces once. Se mueven a propósito.|palomar-dane.js
+N664|quique|Trigo. Una me come de la mano y hace cosquillas.|palomar-dane.js
+N665|quique|En el palomar. Cada una tiene su puerta, y ninguna tiene llave.|palomar-dane.js
+N666|quique|Tres vueltas. Eso sí que me sale siempre.|palomar-dane.js
+N667|quique|Lo saben antes que Luis, y sin mirar las nubes.|palomar-dane.js
+N668|quique|Nuestras. O nosotros somos suyos, según la hora.|palomar-dane.js
+# wspólne odpowiedzi: każda postać oprócz Salvadora, Nurii i Quique
+N669|każda postać|Doce, dice Salvador. A Quique le salen otras.|palomar-dane.js
+N670|każda postać|De los Palomeros. Viven en el palomar, arriba, en la casa número diez.|palomar-dane.js
+N671|każda postać|En el palomar, arriba, en la casa número diez.|palomar-dane.js
+N672|każda postać|Eso, a Quique. Yo solo las conozco de lejos.|palomar-dane.js
+N673|każda postać|Es la ropa de Remedios. Las palomas no preguntan de quién es.|palomar-dane.js

@@ -386,6 +386,12 @@ A mí me salen ciento treinta y dos.|ciento treinta y dos|sto trzydzieści dwa|s
 ¿Bruno sabe contar?|contar|liczyć|bruno perro sabe números hueso
 ¿Dónde duerme Bruno?|dormir|spać|duerme perro noche manta
 ¿Bruno no persigue a las palomas?|perseguir|ścigać|bruno perro palomas corre
+¿Por qué dan tantas vueltas las palomas?|dar vueltas|krążyć|vueltas palomas vuelan tantas
+¿Cómo sabes que están todas?|todas las palomas|wszystkie gołębie|sabes palomas cuentas doce
+¿Tienen nombre las palomas?|el nombre|imię|palomas llaman nombres
+¿Has contado las palomas?|contar|liczyć|contado palomas cuántas doce
+¿Te gustan las palomas?|las palomas|gołębie|gustan palomas pájaros
+Hay palomas en la ropa de tu madre.|la ropa tendida|rozwieszone pranie|palomas ropa madre sábana
 ¿Sale agua de la fuente tapada?|la fuente|źródło|agua sale fuente tapada
 ¿La casa de Remedios no se cae?|la casa|dom|casa Remedios caer roca
 ¿Está lista mi silla?|mi silla|moje krzesło|silla lista arreglar pata reparar terminado
