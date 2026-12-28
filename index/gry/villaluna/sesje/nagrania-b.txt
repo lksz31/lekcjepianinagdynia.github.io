@@ -1206,3 +1206,14 @@ N1206|trini|A las carreras. La mía siempre gana. Nico dice que es por la cuesta
 N1207|carmen|Un cliente pagó la cuenta con ese coche. Rogelio no sabía conducir.|monte-recuerdos.js
 N1208|carmen|Para ver quién venía. Llegabas y ya lo tenías servido.|monte-recuerdos.js
 N1209|carmen|Mi abuelo se sentaba aquí y Fermín allí. Discutían del viento, y el viento no les dejaba oír nada.|monte-recuerdos.js
+N1210|luis|Algunos no lo sabían. Cenaban donde había sopa.|monte-recuerdos.js
+N1211|luis|Eran los dientes del trillo. Cortaban la paja. Y algún zapato.|monte-recuerdos.js
+N1212|luis|Gente que vivió aquí hace ochocientos años. Molían el trigo con agua. No dejaron ni una nota.|monte-recuerdos.js
+N1213|maria|Es la única que tiene tejado. La vaca no paga alquiler, pero paga en leche.|monte-recuerdos.js
+N1214|pedro|Los Silleros. Hacían los asientos de las sillas. Desde que se fueron, mis sillas duran menos.|monte-recuerdos.js
+N1215|pedro|A una fábrica de muebles, en Yecla. Me dejaron los moldes, por si volvían. Ahí siguen, colgados.|monte-recuerdos.js
+N1216|benito|Higinio. Quería el doble de agua y se quedó sin una gota.|monte-recuerdos.js
+N1217|paco|Una era. Allí separaban el trigo de la paja. Lo hacía el viento, y no cobraba.|monte-recuerdos.js
+N1218|ines|A Valencia, a plantar naranjos después de la gran helada. Eran tantos que fueron en dos barcos.|monte-recuerdos.js
+N1219|carmen|A Barcelona, a cavar el metro. Cambiaron de agujero, y les pagaban más.|monte-recuerdos.js
+N1220|duende|El agua. Lleva ochocientos años contando lo mismo, y todavía no se aburre.|monte-recuerdos.js
