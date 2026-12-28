@@ -1,4 +1,4 @@
-Do scalenia: SHA_TU (gałąź `claude/villaluna-telefon`, z `main` v=158)
+Do scalenia: 3abbb64c (gałąź `claude/villaluna-telefon`, z `main` v=158)
 
 # Telefon na korbkę w latarni (Z-A5)
 
