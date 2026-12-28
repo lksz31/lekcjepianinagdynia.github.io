@@ -12,7 +12,7 @@ const {THREE,V,daj,grupa,walec,toczony,scena,kl,gl,FAR,PAL}=X,{sin,cos,PI,abs,mi
 const los=(...a)=>{let h=2166136261;for(const c of a.join('|'))h=Math.imul(h^c.charCodeAt(0),16777619);h^=h>>>15;h=Math.imul(h,2246822519);return((h^h>>>13)>>>0)/4294967296};
 const kat=(a,b)=>atan2(sin(b-a),cos(b-a)),obr=(a,b,k)=>a+kat(a,b)*k;
 /* w domu młynarzy lampę zapala ten z dorosłych, kto pierwszy wraca */
-const DOROSLI={benito:['carmen','benito']},T0=.55,T1=2.0,T2=2.7;
+const DOROSLI={benito:['carmen','benito'],nuria:['nuria','salva']},T0=.55,T1=2.0,T2=2.7;
 const ZAP=['encender','zapalać'],GAS=['apagar','gasić'];
 export function stworzFaroles(G){
   const {npc,ja,P,LUDZIE,zrob,DZ,poznaj,doSiebie,rzuca,lubGo,mow,zapisz}=G,S=()=>G.S(),st=()=>{const s=S();const f=s.far??={};f.z??={};f.r??={};return f};

@@ -64,4 +64,4 @@ DOL.benito=(S,r)=>{const Y=-1.35,PO=-.93,n2=(x,y,z,ry,f,s=1)=>w(macierz(x,y,z,ry
 export function domMlynarza(){const {x,z,y,ry}=DOM_M;
   dom(0,0,{obr:0xefe0c2,stol:0xf4efe4,okien:0x6f8fa0,pas:0x9fb4bc,kol:0xffffff,drzwi:0x5f7f90,kwiaty:1,X:x,Z:z,Y:y,RY:ry,sz:8.4,wy:5.9,gl:6,dx:-1.9,izba:izba('benito',{p2:3.05,sch:1,podl:[0xd0b898,1],pas:0xb8ccd0}),okna:[[1.0,1.8],[-2.5,4.65],[.3,4.65],[2.7,4.65,{kwiaty:0}]],slowa(){const p=V(-1.9,0,5).applyMatrix4(tu()),q=V(-1.9,0,7).applyMatrix4(tu());W.DRZWI.benito={x:p.x,z:p.z,k:atan2(q.x-p.x,q.z-p.z)};X.slowo('la casa del molinero','dom młynarza',1.4,3.4,3.1,1.4,3.6)}});
   X.WYDEPTANE.push([146.4,72.6,1.9],[145.2,69.4,1.8],[143.8,68.2,1.6]);
-  for(const i in RODZINA)W.DRZWI[i]=W.DRZWI.benito}
+  for(const i in RODZINA)if(RODZINA[i]==='benito')W.DRZWI[i]=W.DRZWI.benito}

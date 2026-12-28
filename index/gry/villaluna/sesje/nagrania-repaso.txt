@@ -1,0 +1,150 @@
+R001|benito|Con el ruido de las aspas se me va todo. ¿Cómo se llama eso de ahí?|vuelven-dane.js
+R002|benito|Mira, eso de ahí. ¿Cómo se llama? Se me ha ido la palabra.|vuelven-dane.js
+R003|benito|Tengo el nombre en la punta de la lengua. ¿Cómo se llama eso?|vuelven-dane.js
+R004|benito|¿Ves eso de ahí? Iba a decir una cosa, y me falta el nombre.|vuelven-dane.js
+R005|benito|¿Nada? Entonces era el viento. Gracias.|vuelven-dane.js
+R006|benito|Pues ya no hay nada. Gracias por mirar.|vuelven-dane.js
+R007|benito|Vale. Sería un pájaro.|vuelven-dane.js
+R008|benito|Ahora no puedo parar. Estoy… ¿cómo se dice esto que hago?|vuelven-dane.js
+R009|benito|Todos los días lo mismo, y hoy no me sale la palabra. ¿Qué estoy haciendo?|vuelven-dane.js
+R010|benito|¿No? ¿Y cómo se llama, entonces?|vuelven-dane.js
+R011|carmen|Quería contarle algo a Benito, y me falta una palabra. ¿Cómo se llama eso de ahí?|vuelven-dane.js
+R012|carmen|Mira, eso de ahí. ¿Cómo se llama? Se me ha ido la palabra.|vuelven-dane.js
+R013|carmen|Tengo el nombre en la punta de la lengua. ¿Cómo se llama eso?|vuelven-dane.js
+R014|carmen|¿Ves eso de ahí? Iba a decir una cosa, y me falta el nombre.|vuelven-dane.js
+R015|carmen|¿Nada? Entonces era el viento. Gracias.|vuelven-dane.js
+R016|carmen|Pues ya no hay nada. Gracias por mirar.|vuelven-dane.js
+R017|carmen|Vale. Sería un pájaro.|vuelven-dane.js
+R018|carmen|Ahora no puedo parar. Estoy… ¿cómo se dice esto que hago?|vuelven-dane.js
+R019|carmen|Todos los días lo mismo, y hoy no me sale la palabra. ¿Qué estoy haciendo?|vuelven-dane.js
+R020|carmen|¿No? ¿Y cómo se llama, entonces?|vuelven-dane.js
+R021|duende|Yo le he puesto un nombre muy tonto a eso de ahí. ¿Cuál es el bueno?|vuelven-dane.js
+R022|duende|Mira, eso de ahí. ¿Cómo se llama? Se me ha ido la palabra.|vuelven-dane.js
+R023|duende|Tengo el nombre en la punta de la lengua. ¿Cómo se llama eso?|vuelven-dane.js
+R024|duende|¿Ves eso de ahí? Iba a decir una cosa, y me falta el nombre.|vuelven-dane.js
+R025|duende|¿Nada? Entonces era el viento. Gracias.|vuelven-dane.js
+R026|duende|Pues ya no hay nada. Gracias por mirar.|vuelven-dane.js
+R027|duende|Vale. Sería un pájaro.|vuelven-dane.js
+R028|duende|Ahora no puedo parar. Estoy… ¿cómo se dice esto que hago?|vuelven-dane.js
+R029|duende|Todos los días lo mismo, y hoy no me sale la palabra. ¿Qué estoy haciendo?|vuelven-dane.js
+R030|duende|¿No? ¿Y cómo se llama, entonces?|vuelven-dane.js
+R031|ines|Me sé todas las puertas del pueblo, y mira. Eso de ahí, ¿cómo se llama?|vuelven-dane.js
+R032|ines|Mira, eso de ahí. ¿Cómo se llama? Se me ha ido la palabra.|vuelven-dane.js
+R033|ines|Tengo el nombre en la punta de la lengua. ¿Cómo se llama eso?|vuelven-dane.js
+R034|ines|¿Ves eso de ahí? Iba a decir una cosa, y me falta el nombre.|vuelven-dane.js
+R035|ines|¿Nada? Entonces era el viento. Gracias.|vuelven-dane.js
+R036|ines|Pues ya no hay nada. Gracias por mirar.|vuelven-dane.js
+R037|ines|Vale. Sería un pájaro.|vuelven-dane.js
+R038|ines|Ahora no puedo parar. Estoy… ¿cómo se dice esto que hago?|vuelven-dane.js
+R039|ines|Todos los días lo mismo, y hoy no me sale la palabra. ¿Qué estoy haciendo?|vuelven-dane.js
+R040|ines|¿No? ¿Y cómo se llama, entonces?|vuelven-dane.js
+R041|kram|Si no sé el nombre, no sé el precio. ¿Cómo se llama eso de ahí?|vuelven-dane.js
+R042|kram|Mira, eso de ahí. ¿Cómo se llama? Se me ha ido la palabra.|vuelven-dane.js
+R043|kram|Tengo el nombre en la punta de la lengua. ¿Cómo se llama eso?|vuelven-dane.js
+R044|kram|¿Ves eso de ahí? Iba a decir una cosa, y me falta el nombre.|vuelven-dane.js
+R045|kram|¿Nada? Entonces era el viento. Gracias.|vuelven-dane.js
+R046|kram|Pues ya no hay nada. Gracias por mirar.|vuelven-dane.js
+R047|kram|Vale. Sería un pájaro.|vuelven-dane.js
+R048|kram|Ahora no puedo parar. Estoy… ¿cómo se dice esto que hago?|vuelven-dane.js
+R049|kram|Todos los días lo mismo, y hoy no me sale la palabra. ¿Qué estoy haciendo?|vuelven-dane.js
+R050|kram|¿No? ¿Y cómo se llama, entonces?|vuelven-dane.js
+R051|ladron|Eso de ahí no lo he tocado, que conste. ¿Cómo se llama?|vuelven-dane.js
+R052|ladron|Mira, eso de ahí. ¿Cómo se llama? Se me ha ido la palabra.|vuelven-dane.js
+R053|ladron|Tengo el nombre en la punta de la lengua. ¿Cómo se llama eso?|vuelven-dane.js
+R054|ladron|¿Ves eso de ahí? Iba a decir una cosa, y me falta el nombre.|vuelven-dane.js
+R055|ladron|¿Nada? Entonces era el viento. Gracias.|vuelven-dane.js
+R056|ladron|Pues ya no hay nada. Gracias por mirar.|vuelven-dane.js
+R057|ladron|Vale. Sería un pájaro.|vuelven-dane.js
+R058|ladron|Ahora no puedo parar. Estoy… ¿cómo se dice esto que hago?|vuelven-dane.js
+R059|ladron|Todos los días lo mismo, y hoy no me sale la palabra. ¿Qué estoy haciendo?|vuelven-dane.js
+R060|ladron|¿No? ¿Y cómo se llama, entonces?|vuelven-dane.js
+R061|luis|Un alumno me ha preguntado cómo se llama eso de ahí. Y yo, en blanco.|vuelven-dane.js
+R062|luis|Mira, eso de ahí. ¿Cómo se llama? Se me ha ido la palabra.|vuelven-dane.js
+R063|luis|Tengo el nombre en la punta de la lengua. ¿Cómo se llama eso?|vuelven-dane.js
+R064|luis|¿Ves eso de ahí? Iba a decir una cosa, y me falta el nombre.|vuelven-dane.js
+R065|luis|¿Nada? Entonces era el viento. Gracias.|vuelven-dane.js
+R066|luis|Pues ya no hay nada. Gracias por mirar.|vuelven-dane.js
+R067|luis|Vale. Sería un pájaro.|vuelven-dane.js
+R068|luis|Ahora no puedo parar. Estoy… ¿cómo se dice esto que hago?|vuelven-dane.js
+R069|luis|Todos los días lo mismo, y hoy no me sale la palabra. ¿Qué estoy haciendo?|vuelven-dane.js
+R070|luis|¿No? ¿Y cómo se llama, entonces?|vuelven-dane.js
+R071|luz|Tengo el nombre aquí, pero no sale. Eso de ahí, ¿cómo se llama?|vuelven-dane.js
+R072|luz|Mira, eso de ahí. ¿Cómo se llama? Se me ha ido la palabra.|vuelven-dane.js
+R073|luz|Tengo el nombre en la punta de la lengua. ¿Cómo se llama eso?|vuelven-dane.js
+R074|luz|¿Ves eso de ahí? Iba a decir una cosa, y me falta el nombre.|vuelven-dane.js
+R075|luz|¿Nada? Entonces era el viento. Gracias.|vuelven-dane.js
+R076|luz|Pues ya no hay nada. Gracias por mirar.|vuelven-dane.js
+R077|luz|Vale. Sería un pájaro.|vuelven-dane.js
+R078|luz|Ahora no puedo parar. Estoy… ¿cómo se dice esto que hago?|vuelven-dane.js
+R079|luz|Todos los días lo mismo, y hoy no me sale la palabra. ¿Qué estoy haciendo?|vuelven-dane.js
+R080|luz|¿No? ¿Y cómo se llama, entonces?|vuelven-dane.js
+R081|mar|En el barco lo llamo todo «eso». ¿Y cómo se llama eso de ahí?|vuelven-dane.js
+R082|mar|Mira, eso de ahí. ¿Cómo se llama? Se me ha ido la palabra.|vuelven-dane.js
+R083|mar|Tengo el nombre en la punta de la lengua. ¿Cómo se llama eso?|vuelven-dane.js
+R084|mar|¿Ves eso de ahí? Iba a decir una cosa, y me falta el nombre.|vuelven-dane.js
+R085|mar|¿Nada? Entonces era el viento. Gracias.|vuelven-dane.js
+R086|mar|Pues ya no hay nada. Gracias por mirar.|vuelven-dane.js
+R087|mar|Vale. Sería un pájaro.|vuelven-dane.js
+R088|mar|Ahora no puedo parar. Estoy… ¿cómo se dice esto que hago?|vuelven-dane.js
+R089|mar|Todos los días lo mismo, y hoy no me sale la palabra. ¿Qué estoy haciendo?|vuelven-dane.js
+R090|mar|¿No? ¿Y cómo se llama, entonces?|vuelven-dane.js
+R091|maria|De mis vacas me sé todos los nombres. Pero eso de ahí, ¿cómo se llama?|vuelven-dane.js
+R092|maria|Mira, eso de ahí. ¿Cómo se llama? Se me ha ido la palabra.|vuelven-dane.js
+R093|maria|Tengo el nombre en la punta de la lengua. ¿Cómo se llama eso?|vuelven-dane.js
+R094|maria|¿Ves eso de ahí? Iba a decir una cosa, y me falta el nombre.|vuelven-dane.js
+R095|maria|¿Nada? Entonces era el viento. Gracias.|vuelven-dane.js
+R096|maria|Pues ya no hay nada. Gracias por mirar.|vuelven-dane.js
+R097|maria|Vale. Sería un pájaro.|vuelven-dane.js
+R098|maria|Ahora no puedo parar. Estoy… ¿cómo se dice esto que hago?|vuelven-dane.js
+R099|maria|Todos los días lo mismo, y hoy no me sale la palabra. ¿Qué estoy haciendo?|vuelven-dane.js
+R100|maria|¿No? ¿Y cómo se llama, entonces?|vuelven-dane.js
+R101|nico|Trini y yo hemos apostado. ¿Cómo se llama eso de ahí?|vuelven-dane.js
+R102|nico|Mira, eso de ahí. ¿Cómo se llama? Se me ha ido la palabra.|vuelven-dane.js
+R103|nico|Tengo el nombre en la punta de la lengua. ¿Cómo se llama eso?|vuelven-dane.js
+R104|nico|¿Ves eso de ahí? Iba a decir una cosa, y me falta el nombre.|vuelven-dane.js
+R105|nico|¿Nada? Entonces era el viento. Gracias.|vuelven-dane.js
+R106|nico|Pues ya no hay nada. Gracias por mirar.|vuelven-dane.js
+R107|nico|Vale. Sería un pájaro.|vuelven-dane.js
+R108|nico|Ahora no puedo parar. Estoy… ¿cómo se dice esto que hago?|vuelven-dane.js
+R109|nico|Todos los días lo mismo, y hoy no me sale la palabra. ¿Qué estoy haciendo?|vuelven-dane.js
+R110|nico|¿No? ¿Y cómo se llama, entonces?|vuelven-dane.js
+R111|paco|Estoy en pie desde las cuatro. ¿Cómo se llama eso de ahí?|vuelven-dane.js
+R112|paco|Mira, eso de ahí. ¿Cómo se llama? Se me ha ido la palabra.|vuelven-dane.js
+R113|paco|Tengo el nombre en la punta de la lengua. ¿Cómo se llama eso?|vuelven-dane.js
+R114|paco|¿Ves eso de ahí? Iba a decir una cosa, y me falta el nombre.|vuelven-dane.js
+R115|paco|¿Nada? Entonces era el viento. Gracias.|vuelven-dane.js
+R116|paco|Pues ya no hay nada. Gracias por mirar.|vuelven-dane.js
+R117|paco|Vale. Sería un pájaro.|vuelven-dane.js
+R118|paco|Ahora no puedo parar. Estoy… ¿cómo se dice esto que hago?|vuelven-dane.js
+R119|paco|Todos los días lo mismo, y hoy no me sale la palabra. ¿Qué estoy haciendo?|vuelven-dane.js
+R120|paco|¿No? ¿Y cómo se llama, entonces?|vuelven-dane.js
+R121|pedro|Yo me entiendo mejor con las manos. Eso de ahí, ¿cómo se llama?|vuelven-dane.js
+R122|pedro|Mira, eso de ahí. ¿Cómo se llama? Se me ha ido la palabra.|vuelven-dane.js
+R123|pedro|Tengo el nombre en la punta de la lengua. ¿Cómo se llama eso?|vuelven-dane.js
+R124|pedro|¿Ves eso de ahí? Iba a decir una cosa, y me falta el nombre.|vuelven-dane.js
+R125|pedro|¿Nada? Entonces era el viento. Gracias.|vuelven-dane.js
+R126|pedro|Pues ya no hay nada. Gracias por mirar.|vuelven-dane.js
+R127|pedro|Vale. Sería un pájaro.|vuelven-dane.js
+R128|pedro|Ahora no puedo parar. Estoy… ¿cómo se dice esto que hago?|vuelven-dane.js
+R129|pedro|Todos los días lo mismo, y hoy no me sale la palabra. ¿Qué estoy haciendo?|vuelven-dane.js
+R130|pedro|¿No? ¿Y cómo se llama, entonces?|vuelven-dane.js
+R131|rosa|Ay, mi cabeza. Eso de ahí, ¿cómo se llama?|vuelven-dane.js
+R132|rosa|Mira, eso de ahí. ¿Cómo se llama? Se me ha ido la palabra.|vuelven-dane.js
+R133|rosa|Tengo el nombre en la punta de la lengua. ¿Cómo se llama eso?|vuelven-dane.js
+R134|rosa|¿Ves eso de ahí? Iba a decir una cosa, y me falta el nombre.|vuelven-dane.js
+R135|rosa|¿Nada? Entonces era el viento. Gracias.|vuelven-dane.js
+R136|rosa|Pues ya no hay nada. Gracias por mirar.|vuelven-dane.js
+R137|rosa|Vale. Sería un pájaro.|vuelven-dane.js
+R138|rosa|Ahora no puedo parar. Estoy… ¿cómo se dice esto que hago?|vuelven-dane.js
+R139|rosa|Todos los días lo mismo, y hoy no me sale la palabra. ¿Qué estoy haciendo?|vuelven-dane.js
+R140|rosa|¿No? ¿Y cómo se llama, entonces?|vuelven-dane.js
+R141|trini|Pepa pregunta cómo se llama eso de ahí. Yo lo sé, ¿eh? Pero dilo tú.|vuelven-dane.js
+R142|trini|Mira, eso de ahí. ¿Cómo se llama? Se me ha ido la palabra.|vuelven-dane.js
+R143|trini|Tengo el nombre en la punta de la lengua. ¿Cómo se llama eso?|vuelven-dane.js
+R144|trini|¿Ves eso de ahí? Iba a decir una cosa, y me falta el nombre.|vuelven-dane.js
+R145|trini|¿Nada? Entonces era el viento. Gracias.|vuelven-dane.js
+R146|trini|Pues ya no hay nada. Gracias por mirar.|vuelven-dane.js
+R147|trini|Vale. Sería un pájaro.|vuelven-dane.js
+R148|trini|Ahora no puedo parar. Estoy… ¿cómo se dice esto que hago?|vuelven-dane.js
+R149|trini|Todos los días lo mismo, y hoy no me sale la palabra. ¿Qué estoy haciendo?|vuelven-dane.js
+R150|trini|¿No? ¿Y cómo se llama, entonces?|vuelven-dane.js

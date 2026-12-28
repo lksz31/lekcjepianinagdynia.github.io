@@ -12,7 +12,7 @@ const {PI,sin,cos,min,max,abs,round}=Math,kl=(x,a=0,b=1)=>min(b,max(a,x)),gl=(a,
 /* książki mają własny krój, inny niż rozmowy: Ibarra, wzorowany na dawnym hiszpańskim druku */
 export const DRUK_KS='"Ibarra Real Nova",Georgia,"Noto Serif",serif';
 /* czyje pismo na marginesie: kolor, pochylenie i wielkość; „?” – ta sama ręka co na dawnych szyldach */
-const REKI={benito:['#6a5a4a',.04,46],carmen:['#7a3a4a',.03,44],nico:['#b5601c',-.08,52],trini:['#c08a10',.12,56],pedro:['#4a4038',-.02,46],maria:['#5a5a66',.05,44],kram:['#7a3a2a',.02,46],paco:['#3a3026',-.05,48],duende:['#4a6a3a',.10,46],ines:['#24409a',.03,42],rosa:['#8a3a5a',.0,46],luis:['#2a3a4a',-.01,40],mar:['#2a5a6a',.06,46],ladron:['#6a4a2a',-.07,42],luz:['#5a5a5e',.02,44],'?':['#1f5fa8',-.10,52]};
+const REKI={benito:['#6a5a4a',.04,46],carmen:['#7a3a4a',.03,44],nico:['#b5601c',-.08,52],trini:['#c08a10',.12,56],pedro:['#4a4038',-.02,46],maria:['#5a5a66',.05,44],kram:['#7a3a2a',.02,46],paco:['#3a3026',-.05,48],duende:['#4a6a3a',.10,46],ines:['#24409a',.03,42],rosa:['#8a3a5a',.0,46],luis:['#2a3a4a',-.01,40],mar:['#2a5a6a',.06,46],ladron:['#6a4a2a',-.07,42],luz:['#5a5a5e',.02,44],salva:['#3a4658',-.02,46],nuria:['#2f6a70',.04,43],quique:['#7a5a1a',-.06,50],'?':['#1f5fa8',-.10,52]};
 const canv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c},hex=k=>'#'+k.toString(16).padStart(6,'0'),ciem=(k,m)=>{const c=new THREE.Color(k).multiplyScalar(m);return'#'+c.getHexString()};
 /* stary papier: włókna, plamki, cień przy grzbiecie i brzegi kartek leżących pod spodem */
 function papier(W,H,lewa,nr){const c=canv(W,H),g=c.getContext('2d'),r=rng(77+nr*13+(lewa?5:0));g.fillStyle='#f3e9d0';g.fillRect(0,0,W,H);
