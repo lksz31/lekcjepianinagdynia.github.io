@@ -1826,7 +1826,7 @@ const DAYS_AHEAD = 14;
 
 const MNIE_DURATION = 60;
 const BUFFER_SAME_TEACHER = 5;  /* obie lekcje (istniejąca i nowa) potwierdzone u nauczyciela */
-const BUFFER_DEFAULT = 30;      /* nie da się potwierdzić lokalizacji sąsiedniej lekcji, lub któraś jest u ucznia */
+const BUFFER_DEFAULT = 15;      /* nie da się potwierdzić lokalizacji sąsiedniej lekcji, lub któraś jest u ucznia */
 const UCZEN_DURATIONS = [60,75,90];
 
 const MONTH_NAMES = CT.monthNames;
@@ -1894,17 +1894,17 @@ function getDayWindows(weekday){
   if(weekday===3){
     return [
       {mode:'uczen', start:8, end:16},
-      {mode:'mnie', start:16, end:21}
+      {mode:'mnie', start:16, end:22}
     ];
   }
   if(weekday===4){
     return [
       {mode:'both', start:8, end:15},
-      {mode:'uczen', start:15, end:21}
+      {mode:'uczen', start:15, end:22}
     ];
   }
   if(weekday===1 || weekday===2 || weekday===5){
-    return [{mode:'uczen', start:8, end:21}];
+    return [{mode:'uczen', start:8, end:22}];
   }
   return [];
 }
@@ -1913,7 +1913,7 @@ function getDayWindows(weekday){
    kalendarzu Google jest tam realne wydarzenie. Dołączane do busyIntervals
    tak samo jak prawdziwe wydarzenia, więc obowiązuje przy nich ten sam
    bufor przed/po co przy każdej innej zajętości (lokalizacja nieznana →
-   domyślny, 30-minutowy odstęp). */
+   domyślny, 15-minutowy odstęp). */
 const RECURRING_BLOCKS = [
   {weekday:2, start:15, end:21}, /* wtorek 15:00–21:00 */
   {weekday:3, start:8,  end:15}, /* środa od rana do 15:00 */
@@ -2103,6 +2103,13 @@ function colorInfoForModes(modes){
   return {key:'gold', color:'#d4af37', tooltip:CT.tipStudentOnly};
 }
 
+/* Czy godzinna lekcja od tej godziny wypada bliżej niż 30 minut od zajętego
+   terminu (przed nim lub po nim). */
+function isNextToBusy(start, busy){
+  const end = new Date(start.getTime()+MNIE_DURATION*60000);
+  return busy.some(iv=> start - iv.end < 30*60000 && iv.start - end < 30*60000);
+}
+
 function computeDayState(dayDate){
   const isPast = dayDate < calToday;
   if(isPast) return {status:'past', slots:[], windows:[], candidates:[]};
@@ -2118,12 +2125,14 @@ function computeDayState(dayDate){
   const rangeEnd = Math.max.apply(null, windows.map(w=>w.end));
 
   /* Kandydaci co 30 minut — godzinne lekcje do wyboru o pełnej i połowie
-     godziny, bez dalszego rozbijania na mniejsze interwały. */
+     godziny. Kwadranse (:15 i :45) dochodzą tylko tuż obok zajętego terminu,
+     żeby dało się umówić lekcję z odstępem 15 minut, a nie dopiero 30. */
   const candidates = [];
-  for(let totalMin=rangeStart*60; totalMin<rangeEnd*60; totalMin+=30){
+  for(let totalMin=rangeStart*60; totalMin<rangeEnd*60; totalMin+=15){
     const hour = Math.floor(totalMin/60), minute = totalMin%60;
     const start = new Date(dayDate); start.setHours(hour, minute, 0, 0);
     if(isToday && start <= now) continue;
+    if(minute%30!==0 && !isNextToBusy(start, busyIntervals)) continue;
     const modes = candidateModesAt(dayDate, hour, minute, windows, busyIntervals);
     if(modes.size>0) candidates.push({hour, minute, modes});
   }
@@ -2136,6 +2145,9 @@ function computeDayState(dayDate){
     if(!(isToday && extraStart <= now)){
       const extraEnd = new Date(extraStart.getTime()+MNIE_DURATION*60000);
       if(isLowBufferWedSlotValid(extraStart, extraEnd, busyIntervals)){
+        /* 17:45 obok 17:40 byłoby zbędnym dublem */
+        const dup = candidates.findIndex(c=>c.hour===17 && c.minute===45);
+        if(dup!==-1) candidates.splice(dup, 1);
         candidates.push({hour:17, minute:40, modes:new Set(['mnie'])});
       }
     }
