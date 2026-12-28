@@ -1,4 +1,4 @@
-PRACUJĘ, ostatni znak 27.12 23:58 UTC, następny krok: przejście rzeki i jeziora w próbach, bez zmian w grze.
+PRACUJĘ, ostatni znak 28.12 00:04 UTC, następny krok: próby na telefonie i we dwoje.
 
 # Rzeka z łachami, ostatnie sprawdzenie (Z-A13)
 
