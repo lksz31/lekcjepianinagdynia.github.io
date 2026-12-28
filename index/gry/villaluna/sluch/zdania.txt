@@ -18853,6 +18853,54 @@ quique ven aquí
 quique espera aquí
 quique ven conmigo
 quique ayúdame
+es muy ligera
+está lleno
+es muy suave
+está blanda
+está caliente
+están mojadas
+está sucia
+está rota
+son redondas
+bailas solo
+estáis juntas
+se hace despacio
+hay que batir deprisa
+hay que golpear fuerte
+tener cuidado
+está dentro
+estás detrás
+está lejos
+está cerca
+está arriba
+va para abajo
+a la derecha
+a la izquierda
+al lado
+tienes calor
+tienes sueño
+pronto
+todavía
+está oscuro
+es temprano
+estás saltando
+estás girando
+estás corriendo
+te ríes
+reírse
+estás aplaudiendo
+levantas la mano
+estás saludando
+cierras los ojos
+estás regando
+estás tendiendo la ropa
+estás amasando el pan
+estás barriendo
+estás cavando
+estás dibujando
+estás peinando a pepa
+estás removiendo la cera
+peinar
 sí vamos
 más tarde quizá
 no gracias hoy no puedo
@@ -18878,7 +18926,6 @@ no tengo bañador
 no tengo toalla
 quién más viene
 quién va
-está lejos
 está muy fría el agua
 vamos a nadar
 quiero nadar

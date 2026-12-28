@@ -148,3 +148,241 @@ R147|trini|Vale. Sería un pájaro.|vuelven-dane.js
 R148|trini|Ahora no puedo parar. Estoy… ¿cómo se dice esto que hago?|vuelven-dane.js
 R149|trini|Todos los días lo mismo, y hoy no me sale la palabra. ¿Qué estoy haciendo?|vuelven-dane.js
 R150|trini|¿No? ¿Y cómo se llama, entonces?|vuelven-dane.js
+R151|benito|Uf, este saco es muy pesado.|sin-foto-dane.js
+R152|benito|Este saco no es ligero. Es muy… ¿cómo se dice?|sin-foto-dane.js
+R153|benito|El saco está lleno. Ya no cabe más.|sin-foto-dane.js
+R154|benito|En este saco ya no cabe nada. Está… ¿cómo se dice?|sin-foto-dane.js
+R155|benito|Esta harina es muy suave. No pica nada.|sin-foto-dane.js
+R156|benito|Toco la harina y no pica nada. Es muy… ¿cómo se dice?|sin-foto-dane.js
+R157|benito|Uf, tengo calor. ¡Qué sol!|sin-foto-dane.js
+R158|benito|Uf, este sol. No tengo frío. Tengo… ¿cómo se dice?|sin-foto-dane.js
+R159|benito|Me suenan las tripas. Tengo hambre.|sin-foto-dane.js
+R160|benito|¿Oyes mis tripas? Tengo… ¿cómo se dice?|sin-foto-dane.js
+R161|benito|Llevo todo el día trabajando. Estoy cansado.|sin-foto-dane.js
+R162|benito|He trabajado todo el día y ya no puedo más. Estoy muy… ¿cómo se dice?|sin-foto-dane.js
+R163|benito|Está lloviendo. Me mojo.|sin-foto-dane.js
+R164|benito|Cae agua del cielo. ¿Cómo se dice eso?|sin-foto-dane.js
+R165|benito|Mira las nubes. Pronto va a llover.|sin-foto-dane.js
+R166|benito|Mira las nubes. Todavía no llueve, pero va a llover muy… ¿cómo se dice?|sin-foto-dane.js
+R167|benito|Ya es tarde. Casi no quedan luces en las ventanas.|sin-foto-dane.js
+R168|benito|Mira qué pocas luces quedan. No es temprano. Ya es… ¿cómo se dice?|sin-foto-dane.js
+R169|carmen|Me acuerdo de una cosa y me río.|sin-foto-dane.js
+R170|carmen|¡Ja, ja! Ay, perdona. No puedo parar de… ¿Cómo se dice?|sin-foto-dane.js
+R171|carmen|Se me cierran los ojos. Tengo sueño.|sin-foto-dane.js
+R172|carmen|Se me cierran los ojos. Tengo… ¿cómo se dice?|sin-foto-dane.js
+R173|carmen|Perdona, no puedo parar. Tengo prisa.|sin-foto-dane.js
+R174|carmen|Hoy no puedo parar con nadie. Tengo mucha… ¿cómo se dice?|sin-foto-dane.js
+R175|carmen|Hoy estoy contenta. ¿Se nota?|sin-foto-dane.js
+R176|carmen|No estoy triste, mírame. Estoy… ¿cómo se dice?|sin-foto-dane.js
+R177|carmen|Está lloviendo. Me mojo.|sin-foto-dane.js
+R178|carmen|Cae agua del cielo. ¿Cómo se dice eso?|sin-foto-dane.js
+R179|carmen|Ya no llueve, pero el suelo todavía está mojado.|sin-foto-dane.js
+R180|carmen|El suelo sigue mojado. Se puede decir de otra manera: el suelo… está mojado. ¿Qué palabra falta?|sin-foto-dane.js
+R181|carmen|Ya es tarde. Casi no quedan luces en las ventanas.|sin-foto-dane.js
+R182|carmen|Mira qué pocas luces quedan. No es temprano. Ya es… ¿cómo se dice?|sin-foto-dane.js
+R183|duende|Bailo solo. No hace falta nadie más.|sin-foto-dane.js
+R184|duende|Bailo, y conmigo no baila nadie. Bailo… ¿cómo se dice?|sin-foto-dane.js
+R185|duende|¡Mira! Giro y no me caigo.|sin-foto-dane.js
+R186|duende|Mira esto. ¿Qué hago?|sin-foto-dane.js
+R187|duende|Aplaudo yo, porque nadie aplaude.|sin-foto-dane.js
+R188|duende|Escucha mis manos. ¿Qué hago?|sin-foto-dane.js
+R189|duende|Me suenan las tripas. Tengo hambre.|sin-foto-dane.js
+R190|duende|¿Oyes mis tripas? Tengo… ¿cómo se dice?|sin-foto-dane.js
+R191|duende|Hoy estoy contento. ¿Se nota?|sin-foto-dane.js
+R192|duende|No estoy triste, mírame. Estoy… ¿cómo se dice?|sin-foto-dane.js
+R193|duende|Está lloviendo. Me mojo.|sin-foto-dane.js
+R194|duende|Cae agua del cielo. ¿Cómo se dice eso?|sin-foto-dane.js
+R195|duende|Qué oscuro está. No veo ni mis pies.|sin-foto-dane.js
+R196|duende|No veo ni mis pies. Está muy… ¿cómo se dice?|sin-foto-dane.js
+R197|ines|La carta ya está dentro.|sin-foto-dane.js
+R198|ines|La carta no se ha quedado fuera del buzón. Está… ¿cómo se dice?|sin-foto-dane.js
+R199|ines|Yo saludo a todo el mundo. Así.|sin-foto-dane.js
+R200|ines|Cuando pasa alguien, yo hago esto. ¿Qué hago?|sin-foto-dane.js
+R201|ines|Brr. Tengo frío.|sin-foto-dane.js
+R202|ines|Brr. Hoy no tengo calor. Tengo… ¿cómo se dice?|sin-foto-dane.js
+R203|ines|Perdona, no puedo parar. Tengo prisa.|sin-foto-dane.js
+R204|ines|Hoy no puedo parar con nadie. Tengo mucha… ¿cómo se dice?|sin-foto-dane.js
+R205|ines|Está lloviendo. Me mojo.|sin-foto-dane.js
+R206|ines|Cae agua del cielo. ¿Cómo se dice eso?|sin-foto-dane.js
+R207|ines|Mira las nubes. Pronto va a llover.|sin-foto-dane.js
+R208|ines|Mira las nubes. Todavía no llueve, pero va a llover muy… ¿cómo se dice?|sin-foto-dane.js
+R209|ines|Qué oscuro está. No veo ni mis pies.|sin-foto-dane.js
+R210|ines|No veo ni mis pies. Está muy… ¿cómo se dice?|sin-foto-dane.js
+R211|ines|Es muy temprano. Medio pueblo duerme.|sin-foto-dane.js
+R212|ines|Medio pueblo duerme. No es tarde. Es muy… ¿cómo se dice?|sin-foto-dane.js
+R213|kram|Este tomate está maduro. Mira qué rojo.|sin-foto-dane.js
+R214|kram|Este tomate ya no está verde. Está… ¿cómo se dice?|sin-foto-dane.js
+R215|kram|Me acuerdo de una cosa y me río.|sin-foto-dane.js
+R216|kram|¡Ja, ja! Ay, perdona. No puedo parar de… ¿Cómo se dice?|sin-foto-dane.js
+R217|kram|Yo saludo a todo el mundo. Así.|sin-foto-dane.js
+R218|kram|Cuando pasa alguien, yo hago esto. ¿Qué hago?|sin-foto-dane.js
+R219|kram|Uf, tengo calor. ¡Qué sol!|sin-foto-dane.js
+R220|kram|Uf, este sol. No tengo frío. Tengo… ¿cómo se dice?|sin-foto-dane.js
+R221|kram|Me suenan las tripas. Tengo hambre.|sin-foto-dane.js
+R222|kram|¿Oyes mis tripas? Tengo… ¿cómo se dice?|sin-foto-dane.js
+R223|kram|Perdona, no puedo parar. Tengo prisa.|sin-foto-dane.js
+R224|kram|Hoy no puedo parar con nadie. Tengo mucha… ¿cómo se dice?|sin-foto-dane.js
+R225|kram|Hoy estoy contenta. ¿Se nota?|sin-foto-dane.js
+R226|kram|No estoy triste, mírame. Estoy… ¿cómo se dice?|sin-foto-dane.js
+R227|kram|Está lloviendo. Me mojo.|sin-foto-dane.js
+R228|kram|Cae agua del cielo. ¿Cómo se dice eso?|sin-foto-dane.js
+R229|kram|Ya no llueve, pero el suelo todavía está mojado.|sin-foto-dane.js
+R230|kram|El suelo sigue mojado. Se puede decir de otra manera: el suelo… está mojado. ¿Qué palabra falta?|sin-foto-dane.js
+R231|kram|Ya es tarde. Casi no quedan luces en las ventanas.|sin-foto-dane.js
+R232|kram|Mira qué pocas luces quedan. No es temprano. Ya es… ¿cómo se dice?|sin-foto-dane.js
+R233|ladron|Estoy detrás del barril. Tú no me has visto.|sin-foto-dane.js
+R234|ladron|El barril está delante, y yo estoy… ¿cómo se dice?|sin-foto-dane.js
+R235|luis|Paso el trapo, y la pizarra ya está limpia.|sin-foto-dane.js
+R236|luis|He pasado el trapo por la pizarra. Ahora está… ¿cómo se dice?|sin-foto-dane.js
+R237|luis|En clase levantamos la mano. Así.|sin-foto-dane.js
+R238|luis|En clase, antes de hablar, hago esto. ¿Qué hago?|sin-foto-dane.js
+R239|luis|Se me cierran los ojos. Tengo sueño.|sin-foto-dane.js
+R240|luis|Se me cierran los ojos. Tengo… ¿cómo se dice?|sin-foto-dane.js
+R241|luis|Perdona, no puedo parar. Tengo prisa.|sin-foto-dane.js
+R242|luis|Hoy no puedo parar con nadie. Tengo mucha… ¿cómo se dice?|sin-foto-dane.js
+R243|luis|Está lloviendo. Me mojo.|sin-foto-dane.js
+R244|luis|Cae agua del cielo. ¿Cómo se dice eso?|sin-foto-dane.js
+R245|luis|Mira las nubes. Pronto va a llover.|sin-foto-dane.js
+R246|luis|Mira las nubes. Todavía no llueve, pero va a llover muy… ¿cómo se dice?|sin-foto-dane.js
+R247|luis|Ya no llueve, pero el suelo todavía está mojado.|sin-foto-dane.js
+R248|luis|El suelo sigue mojado. Se puede decir de otra manera: el suelo… está mojado. ¿Qué palabra falta?|sin-foto-dane.js
+R249|luis|Ya es tarde. Casi no quedan luces en las ventanas.|sin-foto-dane.js
+R250|luis|Mira qué pocas luces quedan. No es temprano. Ya es… ¿cómo se dice?|sin-foto-dane.js
+R251|luz|Ten cuidado. La vela quema.|sin-foto-dane.js
+R252|luz|La vela quema. Hay que tener… ¿cómo se dice?|sin-foto-dane.js
+R253|luz|Estoy removiendo la cera. Si paro, se pega.|sin-foto-dane.js
+R254|luz|Cierro los ojos y oigo mejor.|sin-foto-dane.js
+R255|luz|Mírame la cara. ¿Qué hago para oír mejor?|sin-foto-dane.js
+R256|luz|Brr. Tengo frío.|sin-foto-dane.js
+R257|luz|Brr. Hoy no tengo calor. Tengo… ¿cómo se dice?|sin-foto-dane.js
+R258|luz|Está lloviendo. Me mojo.|sin-foto-dane.js
+R259|luz|Cae agua del cielo. ¿Cómo se dice eso?|sin-foto-dane.js
+R260|luz|Qué oscuro está. No veo ni mis pies.|sin-foto-dane.js
+R261|luz|No veo ni mis pies. Está muy… ¿cómo se dice?|sin-foto-dane.js
+R262|mar|La red está rota. Mira qué agujero.|sin-foto-dane.js
+R263|mar|La red tiene un agujero. Está… ¿cómo se dice?|sin-foto-dane.js
+R264|mar|Una cuerda se hace despacio. Así, vuelta a vuelta.|sin-foto-dane.js
+R265|mar|Una cuerda no se hace deprisa. Se hace… ¿cómo se dice?|sin-foto-dane.js
+R266|mar|Estoy pescando. Hay que saber esperar.|sin-foto-dane.js
+R267|mar|Se me cierran los ojos. Tengo sueño.|sin-foto-dane.js
+R268|mar|Se me cierran los ojos. Tengo… ¿cómo se dice?|sin-foto-dane.js
+R269|mar|Llevo todo el día trabajando. Estoy cansada.|sin-foto-dane.js
+R270|mar|He trabajado todo el día y ya no puedo más. Estoy muy… ¿cómo se dice?|sin-foto-dane.js
+R271|mar|Está lloviendo. Me mojo.|sin-foto-dane.js
+R272|mar|Cae agua del cielo. ¿Cómo se dice eso?|sin-foto-dane.js
+R273|mar|Mira las nubes. Pronto va a llover.|sin-foto-dane.js
+R274|mar|Mira las nubes. Todavía no llueve, pero va a llover muy… ¿cómo se dice?|sin-foto-dane.js
+R275|mar|Es muy temprano. Medio pueblo duerme.|sin-foto-dane.js
+R276|mar|Medio pueblo duerme. No es tarde. Es muy… ¿cómo se dice?|sin-foto-dane.js
+R277|maria|Tengo las manos mojadas. Es de lavar la ropa.|sin-foto-dane.js
+R278|maria|He metido las manos en el agua. Ahora están… ¿cómo se dice?|sin-foto-dane.js
+R279|maria|Esta ropa está muy sucia. Por eso la lavo.|sin-foto-dane.js
+R280|maria|Esta ropa no está limpia. Está… ¿cómo se dice?|sin-foto-dane.js
+R281|maria|Hay que batir deprisa. Si paro, no sale mantequilla.|sin-foto-dane.js
+R282|maria|Aquí no se puede ir despacio. Hay que batir… ¿cómo se dice?|sin-foto-dane.js
+R283|maria|Estoy barriendo. El polvo siempre vuelve.|sin-foto-dane.js
+R284|maria|Estoy cavando el huerto. La tierra está dura.|sin-foto-dane.js
+R285|maria|Suelto la cuerda y todo va para abajo.|sin-foto-dane.js
+R286|maria|Si tiro, sube. Si suelto, va para… ¿cómo se dice?|sin-foto-dane.js
+R287|maria|Uf, tengo calor. ¡Qué sol!|sin-foto-dane.js
+R288|maria|Uf, este sol. No tengo frío. Tengo… ¿cómo se dice?|sin-foto-dane.js
+R289|maria|Perdona, no puedo parar. Tengo prisa.|sin-foto-dane.js
+R290|maria|Hoy no puedo parar con nadie. Tengo mucha… ¿cómo se dice?|sin-foto-dane.js
+R291|maria|Llevo todo el día trabajando. Estoy cansada.|sin-foto-dane.js
+R292|maria|He trabajado todo el día y ya no puedo más. Estoy muy… ¿cómo se dice?|sin-foto-dane.js
+R293|maria|Está lloviendo. Me mojo.|sin-foto-dane.js
+R294|maria|Cae agua del cielo. ¿Cómo se dice eso?|sin-foto-dane.js
+R295|maria|Mira las nubes. Pronto va a llover.|sin-foto-dane.js
+R296|maria|Mira las nubes. Todavía no llueve, pero va a llover muy… ¿cómo se dice?|sin-foto-dane.js
+R297|maria|Es muy temprano. Medio pueblo duerme.|sin-foto-dane.js
+R298|maria|Medio pueblo duerme. No es tarde. Es muy… ¿cómo se dice?|sin-foto-dane.js
+R299|nico|La cometa es muy ligera. El viento la lleva.|sin-foto-dane.js
+R300|nico|La cometa no pesa nada. Es muy… ¿cómo se dice?|sin-foto-dane.js
+R301|nico|Las canicas son redondas. Por eso ruedan.|sin-foto-dane.js
+R302|nico|Las canicas ruedan porque son… ¿cómo se dice?|sin-foto-dane.js
+R303|nico|¡Mira cómo salto!|sin-foto-dane.js
+R304|nico|Mira esto. ¿Qué estoy haciendo?|sin-foto-dane.js
+R305|nico|¡Mira cómo corro!|sin-foto-dane.js
+R306|nico|¡Mira! ¿Qué hago?|sin-foto-dane.js
+R307|nico|Brr. Tengo frío.|sin-foto-dane.js
+R308|nico|Brr. Hoy no tengo calor. Tengo… ¿cómo se dice?|sin-foto-dane.js
+R309|nico|Me suenan las tripas. Tengo hambre.|sin-foto-dane.js
+R310|nico|¿Oyes mis tripas? Tengo… ¿cómo se dice?|sin-foto-dane.js
+R311|nico|Hoy estoy contento. ¿Se nota?|sin-foto-dane.js
+R312|nico|No estoy triste, mírame. Estoy… ¿cómo se dice?|sin-foto-dane.js
+R313|nico|Está lloviendo. Me mojo.|sin-foto-dane.js
+R314|nico|Cae agua del cielo. ¿Cómo se dice eso?|sin-foto-dane.js
+R315|paco|La masa está blanda. Mira cómo se hunde.|sin-foto-dane.js
+R316|paco|La masa no está dura. Está… ¿cómo se dice?|sin-foto-dane.js
+R317|paco|El pan todavía está caliente. Acaba de salir del horno.|sin-foto-dane.js
+R318|paco|El pan acaba de salir del horno. Está muy… ¿cómo se dice?|sin-foto-dane.js
+R319|paco|Estoy amasando el pan. Con las dos manos, así.|sin-foto-dane.js
+R320|paco|Me acuerdo de una cosa y me río.|sin-foto-dane.js
+R321|paco|¡Ja, ja! Ay, perdona. No puedo parar de… ¿Cómo se dice?|sin-foto-dane.js
+R322|paco|Suelto la cuerda y todo va para abajo.|sin-foto-dane.js
+R323|paco|Si tiro, sube. Si suelto, va para… ¿cómo se dice?|sin-foto-dane.js
+R324|paco|Brr. Tengo frío.|sin-foto-dane.js
+R325|paco|Brr. Hoy no tengo calor. Tengo… ¿cómo se dice?|sin-foto-dane.js
+R326|paco|Uf, tengo calor. ¡Qué sol!|sin-foto-dane.js
+R327|paco|Uf, este sol. No tengo frío. Tengo… ¿cómo se dice?|sin-foto-dane.js
+R328|paco|Se me cierran los ojos. Tengo sueño.|sin-foto-dane.js
+R329|paco|Se me cierran los ojos. Tengo… ¿cómo se dice?|sin-foto-dane.js
+R330|paco|Hoy estoy contento. ¿Se nota?|sin-foto-dane.js
+R331|paco|No estoy triste, mírame. Estoy… ¿cómo se dice?|sin-foto-dane.js
+R332|paco|Está lloviendo. Me mojo.|sin-foto-dane.js
+R333|paco|Cae agua del cielo. ¿Cómo se dice eso?|sin-foto-dane.js
+R334|paco|Qué oscuro está. No veo ni mis pies.|sin-foto-dane.js
+R335|paco|No veo ni mis pies. Está muy… ¿cómo se dice?|sin-foto-dane.js
+R336|paco|Es muy temprano. Medio pueblo duerme.|sin-foto-dane.js
+R337|paco|Medio pueblo duerme. No es tarde. Es muy… ¿cómo se dice?|sin-foto-dane.js
+R338|pedro|Esta tabla es demasiado larga. Le quito un trozo.|sin-foto-dane.js
+R339|pedro|Esta tabla no es corta. Es demasiado… ¿cómo se dice?|sin-foto-dane.js
+R340|pedro|Golpeo fuerte, y el clavo entra.|sin-foto-dane.js
+R341|pedro|Si golpeo flojo, el clavo no entra. Hay que golpear… ¿cómo se dice?|sin-foto-dane.js
+R342|pedro|Estoy serrando una tabla. ¿Oyes la sierra?|sin-foto-dane.js
+R343|pedro|Uf, tengo calor. ¡Qué sol!|sin-foto-dane.js
+R344|pedro|Uf, este sol. No tengo frío. Tengo… ¿cómo se dice?|sin-foto-dane.js
+R345|pedro|Me suenan las tripas. Tengo hambre.|sin-foto-dane.js
+R346|pedro|¿Oyes mis tripas? Tengo… ¿cómo se dice?|sin-foto-dane.js
+R347|pedro|Llevo todo el día trabajando. Estoy cansado.|sin-foto-dane.js
+R348|pedro|He trabajado todo el día y ya no puedo más. Estoy muy… ¿cómo se dice?|sin-foto-dane.js
+R349|pedro|Está lloviendo. Me mojo.|sin-foto-dane.js
+R350|pedro|Cae agua del cielo. ¿Cómo se dice eso?|sin-foto-dane.js
+R351|pedro|Ya no llueve, pero el suelo todavía está mojado.|sin-foto-dane.js
+R352|pedro|El suelo sigue mojado. Se puede decir de otra manera: el suelo… está mojado. ¿Qué palabra falta?|sin-foto-dane.js
+R353|pedro|Ya es tarde. Casi no quedan luces en las ventanas.|sin-foto-dane.js
+R354|pedro|Mira qué pocas luces quedan. No es temprano. Ya es… ¿cómo se dice?|sin-foto-dane.js
+R355|rosa|Tengo las manos mojadas. Es de lavar la ropa.|sin-foto-dane.js
+R356|rosa|He metido las manos en el agua. Ahora están… ¿cómo se dice?|sin-foto-dane.js
+R357|rosa|Esta ropa está muy sucia. Por eso la lavo.|sin-foto-dane.js
+R358|rosa|Esta ropa no está limpia. Está… ¿cómo se dice?|sin-foto-dane.js
+R359|rosa|Estoy regando las rosas. Tienen sed.|sin-foto-dane.js
+R360|rosa|Estoy tendiendo la ropa. Con este aire se seca pronto.|sin-foto-dane.js
+R361|rosa|Me acuerdo de una cosa y me río.|sin-foto-dane.js
+R362|rosa|¡Ja, ja! Ay, perdona. No puedo parar de… ¿Cómo se dice?|sin-foto-dane.js
+R363|rosa|Brr. Tengo frío.|sin-foto-dane.js
+R364|rosa|Brr. Hoy no tengo calor. Tengo… ¿cómo se dice?|sin-foto-dane.js
+R365|rosa|Llevo todo el día trabajando. Estoy cansada.|sin-foto-dane.js
+R366|rosa|He trabajado todo el día y ya no puedo más. Estoy muy… ¿cómo se dice?|sin-foto-dane.js
+R367|rosa|Hoy estoy contenta. ¿Se nota?|sin-foto-dane.js
+R368|rosa|No estoy triste, mírame. Estoy… ¿cómo se dice?|sin-foto-dane.js
+R369|rosa|Está lloviendo. Me mojo.|sin-foto-dane.js
+R370|rosa|Cae agua del cielo. ¿Cómo se dice eso?|sin-foto-dane.js
+R371|rosa|Ya no llueve, pero el suelo todavía está mojado.|sin-foto-dane.js
+R372|rosa|El suelo sigue mojado. Se puede decir de otra manera: el suelo… está mojado. ¿Qué palabra falta?|sin-foto-dane.js
+R373|rosa|Es muy temprano. Medio pueblo duerme.|sin-foto-dane.js
+R374|rosa|Medio pueblo duerme. No es tarde. Es muy… ¿cómo se dice?|sin-foto-dane.js
+R375|trini|Pepa y yo siempre estamos juntas.|sin-foto-dane.js
+R376|trini|Pepa va conmigo a todas partes. Siempre estamos… ¿cómo se dice?|sin-foto-dane.js
+R377|trini|Estoy dibujando en la tierra. Es un gato, creo.|sin-foto-dane.js
+R378|trini|Estoy peinando a Pepa. No se queja nunca.|sin-foto-dane.js
+R379|trini|¡Mira cómo salto!|sin-foto-dane.js
+R380|trini|Mira esto. ¿Qué estoy haciendo?|sin-foto-dane.js
+R381|trini|¡Mira! Giro y no me caigo.|sin-foto-dane.js
+R382|trini|Mira esto. ¿Qué hago?|sin-foto-dane.js
+R383|trini|Se me cierran los ojos. Tengo sueño.|sin-foto-dane.js
+R384|trini|Se me cierran los ojos. Tengo… ¿cómo se dice?|sin-foto-dane.js
+R385|trini|Está lloviendo. Me mojo.|sin-foto-dane.js
+R386|trini|Cae agua del cielo. ¿Cómo se dice eso?|sin-foto-dane.js
+R387|trini|Qué oscuro está. No veo ni mis pies.|sin-foto-dane.js
+R388|trini|No veo ni mis pies. Está muy… ¿cómo se dice?|sin-foto-dane.js
