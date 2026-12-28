@@ -2,8 +2,8 @@
    Same liczby, bez three.js. Zwroty domów jak w grze: k=π/2 patrzy na dolinę (+x).
    ETAP: ile z projektu stoi już w grze: 1 – uliczka i domy przy niej, 2 – krawędź i dom gołębiarzy, 3 – ucięty kawałek za wyrwą, 4 – dolna pętla. */
 export const ETAP=4;
-/* dom numer 10 i gołębnik: 1 dopiero razem z rodziną, która go odnawia (inaczej stałby tam pusty plac budowy) */
-export const RODZINA=0;
+/* dom numer 10 i gołębnik: rodzina, która go odnawia (palomeros.js); 0 zostawia tam gołe zbocze */
+export const RODZINA=1;
 const lG=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)},mx=(a,b,t)=>a+(b-a)*t,PI=Math.PI;
 /* odcinki: punkty, wysokość na początku i na końcu, ile serii po 12 stopni, po której stronie jest zbocze (1: na lewo od idącego) */
 const DOL={p:[[74.5,-49],[78,-43],[80,-36],[80,-29],[78.8,-22],[79.2,-14],[80.6,-6],[81.1,-.4]],a:-24.5,b:-8.75,n:7,z:-1},
@@ -42,18 +42,21 @@ export const DOMY=[
  {n:'caly',x:74.3,z:-17.6,k:PI/2+.03,sz:5.4,gl:4.4,y:-14.7,dw:1.5},
  {n:'futryna',x:77.7,z:6.3,k:PI,sz:4.8,gl:4.4,y:-8.0},
  {n:'polka',x:76.3,z:19.6,k:PI/2+.02,sz:4.8,gl:4.2,y:-2.3,et:3},
- {n:'palomar',x:67.0,z:-13.2,k:PI+.10,sz:4.0,gl:4.6,y:.35,et:2}].filter(d=>(!d.et||d.et<=ETAP)&&(d.n!=='palomar'||RODZINA));
+ {n:'palomar',x:65.4,z:-13.4,k:PI+.42,sz:6.0,gl:5.2,y:2.7,et:2}].filter(d=>(!d.et||d.et<=ETAP)&&(d.n!=='palomar'||RODZINA));
 export const OSUW={z:12.4,a:4.6,b:7.2,x:67.6};
+/* podwórko domu nr 10 w układzie domu: v rośnie w stronę morza, u w stronę ścieżki krawędzią */
+export const PODW={x:65.4,z:-13.4,k:PI+.42,u:.35,a:3.5,v:4.25,b:1.75,y:2.64};
+export const wPodworku=(x,z)=>{const a=x-PODW.x,b=z-PODW.z,c=Math.cos(PODW.k),s=Math.sin(PODW.k);return[a*c-b*s,a*s+b*c]};
 const szum=(x,z)=>Math.sin(x*.9+z*.55)*.45+Math.sin(z*1.3-x*.5)*.35+Math.sin(x*2.1+z*1.7)*.22;
 export function rzezbaCuesty(x,z,h){if(x<58||x>95||z<-54||z>33)return h;const h0=h;
   {const c=Math.abs(z-OSUW.z+Math.sin(x*.5)*.8),m=lG(OSUW.b,OSUW.a,c-Math.max(0,x-80)*.12);if(m>0&&x>OSUW.x-1.5){/* łukowata ściana, rumowisko, garbaty jęzor */const g=OSUW.x+(c/OSUW.b)**2*3.2,q=x-g;let y=q<0?h:q<1.7?mx(h,-4.4,lG(0,1.7,q)):-4.4-(q-1.7)*.72+szum(x,z)*lG(1.7,6,q)*1.1;if(x>84)y=Math.max(y,mx(y,h+.7+szum(z,x)*.7,lG(84,89,x)*lG(95,90,x)));h=mx(h,x>86?y:Math.min(h,y),m)}}
   for(const d of DOMY){const a=x-d.x,b=z-d.z,c=Math.cos(d.k),s=Math.sin(d.k),u=a*c-b*s,v=a*s+b*c,e=Math.max(Math.abs(u)-d.sz/2-.1,Math.abs(v)-d.gl/2-.1);if(e<1.2&&!(d.n==='futryna'&&z>6.2))h=mx(d.y-.12,h,lG(.05,1.1,e))}
-  /* podwórko domu, który ktoś odnawia */if(RODZINA){const e=Math.max(Math.abs(x-65.6)-2.2,Math.abs(z+17.6)-1.5);if(e<1.2)h=mx(.28,h,lG(.05,1.1,e))}
+  /* podwórko domu, który ktoś odnawia */if(RODZINA){const [u,v]=wPodworku(x,z),e=Math.max(Math.abs(u-PODW.u)-PODW.a,Math.abs(v-PODW.v)-PODW.b);if(e<1.3)h=mx(PODW.y,h,lG(.05,u>PODW.u+PODW.a?1.3:.9,e))}
   /* metr podwórka przed domem Remedios */{const e=Math.max(Math.abs(x-77.2)-.9,Math.abs(z+17.7)-2.6);if(e<.8)h=mx(-14.8,h,lG(.05,.7,e))}
   /* podwórko przed pustą futryną */{const e=Math.max(Math.abs(x-77.6)-2.9,Math.abs(z-3.3)-1.3);if(e<1.2)h=mx(-8.12,h,lG(.05,1.1,e))}
   const q=przyUliczce(x,z);if(q&&q[0]<2.5){const w=q[2].sz/2;h=mx(q[1]-(q[2].ziemia?.02:.14),h,lG(w+.17,w+1.17,q[0]))}
   {const e=Math.hypot(x-PLACYK.x,z-PLACYK.z);if(e<PLACYK.r+1.2)h=Math.min(h,mx(PLACYK.y-.12,h,lG(PLACYK.r+.1,PLACYK.r+1.1,e)))}return h}
 export const DROGA_CUESTY=[DOL,GORA].flatMap(O=>O.p);
 /* czy może tu rosnąć drzewo albo krzak z losowania: nie na uliczce, w domach ani na rumowisku */
-export function rosnieTu(x,z){if(x<56||x>92||z<-54||z>32)return true;const q=przyUliczce(x,z);if(q&&q[0]<2.6||Math.hypot(x-PLACYK.x,z-PLACYK.z)<PLACYK.r+1.2)return false;if(x>OSUW.x-1.5&&Math.abs(z-OSUW.z)<OSUW.b)return false;
+export function rosnieTu(x,z){if(x<56||x>92||z<-54||z>32)return true;const q=przyUliczce(x,z);if(q&&q[0]<2.6||Math.hypot(x-PLACYK.x,z-PLACYK.z)<PLACYK.r+1.2)return false;if(x>OSUW.x-1.5&&Math.abs(z-OSUW.z)<OSUW.b)return false;if(RODZINA){const [u,v]=wPodworku(x,z);if(Math.abs(u-PODW.u)<PODW.a+1&&Math.abs(v-PODW.v)<PODW.b+1)return false}
   return!DOMY.some(d=>{const a=x-d.x,b=z-d.z,c=Math.cos(d.k),s=Math.sin(d.k);return Math.abs(a*c-b*s)<d.sz/2+1.3&&Math.abs(a*s+b*c)<d.gl/2+1.3})}

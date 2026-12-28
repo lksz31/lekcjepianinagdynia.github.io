@@ -12,7 +12,7 @@ import {TABLICE} from './obejscia.js';
 import {przyDesce} from './talia.js';
 import {GRZECZNIE,LUGARES,W,GESTOS,SLOWNE,VOZ,DICHO,NIE,FAVOR} from './peticiones-dane.js';
 const {czas,mix,kl}=X,{sin,cos,atan2,hypot,abs,min,max,PI,exp}=Math;
-const DZIECI=new Set(['nico','trini']),STARSI=new Set(['rosa','pedro','luis']);
+const DZIECI=new Set(['nico','trini','quique']),STARSI=new Set(['rosa','pedro','luis']);
 const goly=t=>' '+t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z ]+/g,' ').replace(/\s+/g,' ').trim()+' ';
 const obr=(k,c,t)=>k+atan2(sin(c-k),cos(c-k))*t,kat=(q,p)=>atan2(p.x-q.x,p.z-q.z),odl=(a,b)=>hypot(a.x-b.x,a.z-b.z),alA=s=>s.replace(/^a el /,'al ').replace(/ a el /g,' al ').replace(/ de el /g,' del ');
 export function stworzPeticiones(G){

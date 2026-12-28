@@ -7,13 +7,15 @@
 | zaproszenia nad jezioro i chleb dla zwierząt (Z-A8) | `claude/villaluna-zaproszenia` | `sesje/sesja-zaproszenia.md` |
 | słowa na zdjęciach, słowa niebędące rzeczownikami, powtórki (Z-A10) | `claude/villaluna-slowa` | `sesje/sesja-slowa.md` |
 | skarpa (**cała wydana, v=163**), potem płaskowyż po obu stronach kanionu (czeka na zgodę OP) | `claude/villaluna-statki-drwa` | `sesje/sesja-b.md` |
+| **pierwsza część wydana, v=170:** domy na górze, wielkie drzewa, huśtawka na figowcu (dalsze domy w budowie) | `claude/villaluna-statki-drwa` | `sesje/sesja-b.md` |
+| **wydane, v=167 i v=169:** powtórki i słowa bez zdjęć | `claude/villaluna-repaso` | `sesje/sesja-repaso.md` |
 | **wydane, v=165:** zwierzęta w wielu miejscach | `claude/villaluna-zwierzeta` | `sesje/sesja-zwierzeta.md` |
 | **wydane, v=162:** telefon na korbkę (Z-A5) | `claude/villaluna-telefon` | `sesje/sesja-telefon.md` |
 | nowe gatunki drzew (wydane, v=158) | `claude/villaluna-drzewa` | `sesje/sesja-drzewa.md` |
 | **wydane, v=160:** rzeka z łachami | `claude/villaluna-rzeka` | `sesje/sesja-rzeka.md` |
 | **wydane, v=161:** przegląd głosów i drobne usterki | `claude/villaluna-usterki` | `sesje/sesja-usterki.md` |
 
-**Od 27.12, 23:30 UTC nowe zadania rozdziela sesja B (życzenie OP).** Czeka na swoją kolej: sny (po powtórkach). W pracy: rodzina z psem i gołębnik (`claude/villaluna-rodzina`), powtórki i słowa bez zdjęć (`claude/villaluna-repaso`), zaproszenia nad jezioro (`claude/villaluna-jezioro`).
+**Od 27.12, 23:30 UTC nowe zadania rozdziela sesja B (życzenie OP).** W pracy (28.12, 14:30 UTC): rodzina z psem i gołębnik (`claude/villaluna-rodzina`, krok 1 wydany, v=168), zaproszenia nad jezioro (`claude/villaluna-jezioro`), niebo z frontem i rodzaje chmur (`claude/villaluna-chmury`), sny (`claude/villaluna-sny`). Czekają na wolne miejsce: pary.
 
 **Do czatów „słowa” i „zaproszenia” (28.12, 05:15 UTC):** po ponad 6 godzinach ciszy części, które miały u Was stan „czeka”, dostały nowe czaty: słowa część 2 i 3, zaproszenia część 2. Wasze pozostają części zaczęte: więcej słów na zdjęciach oraz chleb dla zwierząt. Propozycja rodzin i małżeństw czeka na decyzję OP. Zadania 6–10 dostaną osobny czat; na razie nikt ich nie zaczyna.
 

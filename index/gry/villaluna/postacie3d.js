@@ -175,7 +175,17 @@ WZORY.trini=w=>{const k=0xf6f0e4,c=0x4a403c;dwunog(w,k,{glowa:c,lapy:c});w.para(
   w.para(s=>w.jajo([.10+s*.062,1.015,.085],[.062,.040,.026],0xd0402e,{k:.008,rz:s*.35})).jajo([.10,1.015,.095],[.024,.024,.022],0xb03224,{k:.006});w.farba([0,.42,.24],[0,.27,.25],.12,0xf2c85a,.05)};
 Object.assign(CIALO,{benito:{pysk:[.632,.12,.155]},carmen:{pysk:[.65,.13,.09]},nico:{gl:.94,tu:1.06,sm:.90,pysk:[.632,.12,.13]},trini:{gl:.98,tu:1.0,sm:.92,pysk:[.65,.12,.07]}});
 Object.assign(SIERSC,{benito:.014,carmen:.010,nico:.012,trini:.010});Object.assign(TECZA,{benito:0xc8a23c,nico:0xb98a34,carmen:0x8a5f30,trini:0x6a4526});
-export const MIESZKANCY=['benito','carmen','nico','trini','rosa','maria','luis','pedro','marina','luz','zorro'];
+/* dom numer 10: dwa borsuki i wiewiórka (palomeros.js) */
+const borsuk=(w,k,b,c,q=1)=>{dwunog(w,k,{glowa:b,lapy:c,rek:c,brzuch:c});w.jajo([0,.628,.25],[.090,.066,.112],b,{k:.05}).jajo([0,.660,.355],[.031,.023,.020],czern,{k:.004}).para(s=>w.jajo([s*.205,.895,-.02],[.058,.060,.034],c,{k:.018,rz:-s*.35}).farba([s*.222,.935,.0],[s*.232,.945,.0],.026,b,.2).farba([s*.062,.655,.315],[s*.118,.745,.235],.036*q,c,.10).farba([s*.118,.745,.235],[s*.165,.90,.02],.050*q,c,.12).farba([s*.165,.90,.02],[s*.15,.80,-.22],.055*q,c,.2).oko(s*.122,.735,.029)).kij([0,.17,-.23],[0,.23,-.34],.052,.030,b,{k:.03});usmiech(w,.592,.040,.006,0x4a3a34)};
+WZORY.salvador=w=>{borsuk(w,0x928c84,0xf2eee4,0x3b3733);chusta(w,0x3f6488);
+  // czapka z daszkiem, trochę na bakier
+  w.geo(new THREE.SphereGeometry(.205,26,14).scale(1.02,.34,1.06),0x6f6a5c,.012,.952,-.035,0,-.10,-.06).geo(new THREE.CylinderGeometry(.135,.150,.016,24,1,false,-PI/2,PI).rotateY(PI/2*0),0x5f5a4e,.016,.945,.120,0,.22,-.05).geo(new THREE.SphereGeometry(.018,8,6),0x5f5a4e,.016,1.022,-.045)};
+WZORY.nuria=w=>{const k=0xa9562c,b=0xf6ecdd,c=0x7e3d20;dwunog(w,k,{brzuch:b});w.jajo([0,.636,.235],[.082,.058,.066],b,{k:.05}).jajo([0,.664,.298],[.021,.015,.014],0x4a2c22,{k:.004}).para(s=>w.kij([s*.185,.87,-.01],[s*.225,1.00,-.02],.066,.028,k,{k:.03}).kij([s*.225,1.00,-.02],[s*.245,1.105,-.035],.026,.007,c,{k:.012}).farba([s*.190,.89,.05],[s*.217,.965,.03],.030,0xe7b9a0,.3).farba([s*.15,.62,.22],[s*.19,.64,.18],.050,b,.3).oko(s*.128,.728,.034));
+  // ogon: kita wzdłuż pleców, na końcu zawinięta
+  w.kij([0,.14,-.23],[0,.20,-.38],.055,.095,k,{k:.04}).kij([0,.20,-.38],[0,.50,-.44],.100,.125,k,{k:.06}).kij([0,.50,-.44],[0,.78,-.41],.125,.110,k,{k:.06}).kij([0,.78,-.41],[0,.90,-.53],.105,.050,c,{k:.06});pyszczek(w,.622,.034,.0055,0x5a2f22);fartuch(w,0x2f8078,0xe9dcc0)};
+WZORY.quique=w=>{borsuk(w,0xa09a90,0xf7f3ea,0x45403b,.92);for(let i=0;i<3;i++)w.jajo([(i-1)*.034,.955+.012*(i%2),.03-.02*i],[.022,.040,.026],0xf2eee4,{k:.014});chusta(w,0x5f9a45)};
+Object.assign(CIALO,{salvador:{gl:.90,tu:1.05,sm:1.0,pysk:[.632,.10,.13]},nuria:{gl:.86,tu:1.10,sm:.86,pysk:[.645,.09,.07]},quique:{gl:.98,tu:1.02,sm:.90,pysk:[.632,.10,.12]}});Object.assign(SIERSC,{salvador:.017,nuria:.016,quique:.016});Object.assign(TECZA,{salvador:0x7a5228,nuria:0x5a3a20,quique:0x8a5f2c});
+export const MIESZKANCY=['benito','carmen','nico','trini','rosa','maria','luis','pedro','marina','luz','zorro','salvador','nuria','quique'];
 const gotowe=new Map(),siatki=new Map();
 const _mr=new THREE.Matrix4(),_ms=new THREE.Matrix4(),_mt=new THREE.Matrix4(),_q=new THREE.Quaternion(),[_P,_u,_v,_w,_E,_d]=[...Array(6)].map(()=>new THREE.Vector3());
 export function postac3d(nazwa,wys,swiat,wyg=null){

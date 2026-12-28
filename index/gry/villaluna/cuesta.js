@@ -2,7 +2,7 @@
    Gdzie co stoi: cuesta-uklad.js. Zderzenia: sc (w układzie domu) i mury uliczki; podłoga pod nogami: naCuescie i pod(). */
 import * as X from './silnik.js';
 import * as W from './swiat.js';
-import {ETAP,RODZINA,ODC,DOL,GORA,SLEPA,UCIETA,SENDA,PLACYK,STOPIEN,DOMY,OSUW,przyUliczce} from './cuesta-uklad.js';
+import {ETAP,ODC,DOL,GORA,SLEPA,UCIETA,SENDA,PLACYK,STOPIEN,DOMY,OSUW,przyUliczce} from './cuesta-uklad.js';
 import {lina} from './most.js';import {CANO,GRUPY} from './cuesta-recuerdos.js';
 const {THREE,V,mix,rng,w,tu,macierz,daj,klocek,walec,toczony,korona,pek,dom,H,luk,okno,przeszkody,cele}=X,{sin,cos,PI,abs,min,max,hypot}=Math;
 const r=rng(1983),K=(...c)=>c[r()*c.length|0],kam=(j=1)=>new THREE.Color(K(0xd8caa8,0xcdbd9a,0xe2d6b8,0xc2b28e,0xd3c7ad,0xbfb49c)).multiplyScalar(j*(.86+r()*.2)),BIEL=0xf4eee0;
@@ -13,9 +13,9 @@ const sw=(x,y,z)=>V(x,y,z).applyMatrix4(tu()),
  pod=(d,m=.1)=>W.podloga(0,.045,0,d.sz-m,d.gl-m),
  slowo=(es,pl,x,y,z,g,dal=18)=>{const p=sw(x,y,z);cele.push({es,pl,p,r:g,q:p.clone(),dal})};
 /* kamień: pudełko z lekko powykręcanymi rogami */
-const glaz=(a,b,c,j=.16)=>{const g=new THREE.BoxGeometry(a,b,c).toNonIndexed(),p=g.attributes.position,m=new Map();for(let i=0;i<p.count;i++){const k=[p.getX(i)>0,p.getY(i)>0,p.getZ(i)>0].join();let o=m.get(k);if(!o)m.set(k,o=[(r()-.5)*a*j,(r()-.5)*b*j,(r()-.5)*c*j]);p.setXYZ(i,p.getX(i)+o[0],p.getY(i)+o[1],p.getZ(i)+o[2])}g.computeVertexNormals();return g};
+export const glaz=(a,b,c,j=.16)=>{const g=new THREE.BoxGeometry(a,b,c).toNonIndexed(),p=g.attributes.position,m=new Map();for(let i=0;i<p.count;i++){const k=[p.getX(i)>0,p.getY(i)>0,p.getZ(i)>0].join();let o=m.get(k);if(!o)m.set(k,o=[(r()-.5)*a*j,(r()-.5)*b*j,(r()-.5)*c*j]);p.setXYZ(i,p.getX(i)+o[0],p.getY(i)+o[1],p.getZ(i)+o[2])}g.computeVertexNormals();return g};
 /* kamień ze ściętymi brzegami; lekki: samo lico, resztę zasłaniają sąsiednie kamienie i zaprawa. bok 'z': ścięte tylko lico (mury, mało trójkątów), 'y': ścięty wierzch (stopnie, płyty, czapy) */
-const ciosany=(a,b,c,j=.12,bok='z',f=.035,lekki=0)=>{const A=a/2,B=b/2,C=c/2,q=()=>(r()-.5)*2*j,F=min(f,a*.3,b*.35,c*.35),P=[];/* tył 0–3, brzeg lica 4–7, lico 8–11 */
+export const ciosany=(a,b,c,j=.12,bok='z',f=.035,lekki=0)=>{const A=a/2,B=b/2,C=c/2,q=()=>(r()-.5)*2*j,F=min(f,a*.3,b*.35,c*.35),P=[];/* tył 0–3, brzeg lica 4–7, lico 8–11 */
   const [u,v,n]=bok==='z'?[A,B,C]:[A,C,B],rog=[[-1,-1],[1,-1],[1,1],[-1,1]],e=rog.map(()=>[q()*u*.5,q()*v*.5]);
   for(const [m,z,zz] of [[0,-n,0],[0,n-F,0],[F,n,1]])rog.forEach(([x,y],i)=>P.push([x*(u-m)+e[i][0]+(zz?q()*.02:0),y*(v-m)+e[i][1]+(zz?q()*.02:0),z+(zz?q()*.03:0)]));
   const p=[],t=(...k)=>{for(const i of k){const [x,y,z]=P[i];p.push(...(bok==='z'?[x,y,z]:[x,z,-y]))}},cz=(i,k,l,m)=>t(i,k,l,i,l,m);
@@ -24,12 +24,12 @@ const ciosany=(a,b,c,j=.12,bok='z',f=.035,lekki=0)=>{const A=a/2,B=b/2,C=c/2,q=(
 /* odłam skały: nieregularna bryła, płaskie ściany */
 const odlam=(a,b,c)=>{const g=new THREE.IcosahedronGeometry(1,1),p=g.attributes.position,m=new Map(),v=V(0,0,0),c1=[V(r()-.5,r()-.2,r()-.5).normalize(),V(r()-.5,r()-.5,r()-.5).normalize(),V(r()-.5,r()-.5,r()-.5).normalize()];for(let i=0;i<p.count;i++){const k=[p.getX(i),p.getY(i),p.getZ(i)].map(q=>q.toFixed(2)).join();let o=m.get(k);if(!o){v.fromBufferAttribute(p,i).multiplyScalar(.86+r()*.24);for(const q of c1){const d=v.dot(q)-.52;if(d>0)v.addScaledVector(q,-d)}m.set(k,o=v.toArray())}p.setXYZ(i,o[0]*a,o[1]*b,o[2]*c)}g.computeVertexNormals();return g};
 /* mur bez zaprawy od punktu A do B; d0,d1 – dół, g0,g1 – góra (wysokości), nx,nz – strona, z której widać; pochylony w stronę zbocza */
-function mur(A,B,d0,d1,g0,g1,nx,nz,gr=.36,czapa=1){const L=hypot(B[0]-A[0],B[1]-A[1]);if(L<.1||max(g0-d0,g1-d1)<.12)return;const wysoki=czapa===0||min(g0-d0,g1-d1)>1.1,ry=Math.atan2(nx,nz),dn=min(d0,d1),gn=max(g0,g1),poch=.10;
+export function mur(A,B,d0,d1,g0,g1,nx,nz,gr=.36,czapa=1){const L=hypot(B[0]-A[0],B[1]-A[1]);if(L<.1||max(g0-d0,g1-d1)<.12)return;const wysoki=czapa===0||min(g0-d0,g1-d1)>1.1,ry=Math.atan2(nx,nz),dn=min(d0,d1),gn=max(g0,g1),poch=.10;
   {const n=max(1,Math.round(L/1.1));for(let i=0;i<n;i++){const t=(i+.5)/n,a=mix(d0,d1,t),b=mix(g0,g1,t)-.12;if(b-a>.05)daj('tynk',klocek(L/n+.02,b-a,gr-.055),mix(A[0],B[0],t)-nx*(poch*(b-a)/2),(a+b)/2,mix(A[1],B[1],t)-nz*(poch*(b-a)/2),ry,-poch*.9,0,0xc9ba98)}}
   for(let y=dn;y<gn;){const wz=kl((y-dn)/2.4),h=(.17+r()*.12)*(1.12-.34*wz);for(let s=-r()*.3;s<L;){const l=(.22+r()*.30)*(1.15-.35*wz),t=(s+l/2)/L,a=mix(d0,d1,kl(t)),b=mix(g0,g1,kl(t));if(y+h>a&&y+h*.55<b&&t<1.02&&t>-.02){const o=(y-a)*poch+(r()-.5)*.035,k=kam(.82+.24*kl((y-dn)/2.2)),gora=y+h*1.5>b&&czapa;daj('gladki',ciosany(l-.012,h-.012,gora?gr+.05:gr*.92,.12,'z',.035,wysoki&&y+h*1.6<b&&y>dn&&s>.02&&s+l<L-.05),mix(A[0],B[0],t)-nx*o,y+h/2,mix(A[1],B[1],t)-nz*o,ry+(r()-.5)*.05,-poch*.6,(r()-.5)*.03,k)}s+=l}y+=h}
   /* niski murek widać z góry: leżą na nim płaskie kamienie */if(czapa===2)for(let s=0;s<L-.05;){const l=min(L-s,.30+r()*.25),t=(s+l/2)/L,b=mix(g0,g1,t),o=(b-mix(d0,d1,t))*poch;daj('gladki',ciosany(l-.012,.10,gr+.06,.09,'y'),mix(A[0],B[0],t)-nx*o,b-.01,mix(A[1],B[1],t)-nz*o,ry+(r()-.5)*.04,0,Math.atan2(g1-g0,L)*(abs(nx*(B[1]-A[1])-nz*(B[0]-A[0]))>0?Math.sign(-(nx*(B[1]-A[1])-nz*(B[0]-A[0]))):1),kam(1));s+=l}
   /* w wysokim murze co kilka kroków kępka w szczelinie */if(czapa===2&&min(g0-d0,g1-d1)>1.3&&r()<.30){const t=.2+r()*.6,y=mix(d0,d1,t)+.8+r()*1.1,x=mix(A[0],B[0],t),z=mix(A[1],B[1],t);for(let i=0;i<5;i++)pek('hiedra',x+nx*(gr/2+.02)+(r()-.5)*.26*nz,y+(r()-.5)*.2,z+nz*(gr/2+.02)-(r()-.5)*.26*nx,nx,.35,nz,.17+r()*.08)}}
-const kl=(x,a=0,b=1)=>max(a,min(b,x));
+export {kam};const kl=(x,a=0,b=1)=>max(a,min(b,x));
 const wDzialce=(x,z,z0=.35)=>DOMY.some(d=>{const a=x-d.x,b=z-d.z,c=cos(d.k),s=sin(d.k);const v=a*s+b*c;return abs(a*c-b*s)<d.sz/2+z0&&v>-d.gl/2-z0&&v<d.gl/2+z0+(d.dw||0)});
 /* przerwa w murze: zejście z uliczki do starej kuchni (podłoga jest niżej niż ulica) */
 const WEJ=(()=>{const d=DOMY.find(d=>d.n==='kuchnia'),v=d.gl/2+.45;return[d.x+v*sin(d.k),d.z+v*cos(d.k)]})();
@@ -84,7 +84,7 @@ function domGora(B){
     for(let i=0;i<7;i++){const q=.40*(1-i*.125+(i%3-1)*.022),s=new THREE.Shape(),n=30,f=[];for(let k=0;k<n;k++){const a=k/n*2*PI,o=q*(1+.16*sin(a*2+1.1+i*.22)+.10*sin(a*3-i*.5)+.06*sin(a*7+i*1.7)+.04*sin(a*11+i));f.push(new THREE.Vector2(cos(a)*o*1.18,sin(a)*o*.82))}s.setFromPoints(f);daj('gladki',new THREE.ExtrudeGeometry(s,{depth:.004,bevelEnabled:false}),d.sz/2-.62+i*.016,.52-i*.012,d.gl/2-.010+i*.0042,0,0,(i%2-.5)*.10,[0xe6dcc4,0xf3ebd9,0xdccfb0,0xf6f0e2,0xe3d3b6,0xf1e7d2,0xa99b82][i])}
     slowo('la capa de cal','warstwa wapna',d.sz/2-.62,.52,d.gl/2+.05,.42,12);
     /* wejście jest od strony uliczki, między resztkami ścian; od wyrwy posadzka kończy się krawędzią */pod(d,.5);{const a=d.sz/2,b=d.gl/2;for(const q of [-1,1]){sc(q*a,b-.2,q*(a-1.7),b-.2);sc(q*(a-.2),b,q*(a-.2),b-1.8)}}slowo('la grieta','pęknięcie, szczelina',.2,.05,-1.3,.5,10)});
-  if(RODZINA)na('palomar',d=>odnowa(d,B));zrodlo();brzeg();if(ETAP>3)senda()}
+  zrodlo();brzeg();if(ETAP>3)senda()}
 function osuwisko(){
   /* osuwisko: bloki, rumosz, przechylony kawałek muru, krzewy */const {z:Z,b:Bw,x:X0}=OSUW,/* na pionowej ścianie nad rumowiskiem nic nie leży */sciana=(x,h)=>h>-4.6-(x-69.5)*.55;for(let i=0;i<34;i++){const x=X0+4+r()*21,z=Z+(r()-.5)*2*Bw*.86,s=.45+r()*r()*1.25,h=H(x,z);if(sciana(x,h))continue;daj('tynk',odlam(s*1.25,s*.85,s),x,h+s*.25,z,r()*6,(r()-.5)*.8,(r()-.5)*.8,new THREE.Color(K(0xd9cfb8,0xcfc4ab,0xc8bca2,0xbfb097,0xddd6c6,0xc4a68e)).multiplyScalar(.85+r()*.2))}
   for(let i=0;i<230;i++){const x=X0+2.5+r()*22,z=Z+(r()-.5)*2*Bw*.95,s=.10+r()*r()*.34,h=H(x,z);if(sciana(x,h))continue;daj('gladki',i%9?odlam(s*1.2,s*.8,s):glaz(s*2.2,.07,s*1.6,.3),x,h+s*.15,z,r()*6,(r()-.5)*.9,(r()-.5)*.9,i%9===0?0xb4553a:new THREE.Color(K(0xd9cfb8,0xbfa58c,0xb39480,0xcfc4ab)).multiplyScalar(.8+r()*.3))}
@@ -109,33 +109,10 @@ function zrodlo(){w(macierz(CANO.x,CANO.y,CANO.z,CANO.k),()=>{daj('mur',luk(1.5,
    daj('gladki',klocek(.16,.56,.012),0,.34,.075,0,0,0,0x5f6b52);daj('gladki',klocek(.07,.60,.014),.03,.34,.08,0,0,0,0x46543f);
    /* koryto z jednego kamienia, z zaokrąglonym brzegiem */{const ob=(a,b,q,S)=>{const x=a/2,y=b/2;S.moveTo(-x+q,-y);S.lineTo(x-q,-y);S.quadraticCurveTo(x,-y,x,-y+q);S.lineTo(x,y-q);S.quadraticCurveTo(x,y,x-q,y);S.lineTo(-x+q,y);S.quadraticCurveTo(-x,y,-x,y-q);S.lineTo(-x,-y+q);S.quadraticCurveTo(-x,-y,-x+q,-y);return S},S=ob(1.50,.50,.16,new THREE.Shape());S.holes.push(ob(1.24,.28,.12,new THREE.Path()));daj('gladki',new THREE.ExtrudeGeometry(S,{depth:.34,bevelEnabled:true,bevelThickness:.03,bevelSize:.03,bevelSegments:2,curveSegments:5}).rotateX(-PI/2),0,.03,.36,0,0,0,0xb9ad93)}daj('gladki',klocek(1.30,.05,.34),0,.24,.36,0,0,0,0x5a5138);for(let i=0;i<34;i++)daj('gladki',new THREE.ConeGeometry(.012,.16+r()*.20,4),(r()-.5)*1.1,.33,.36+(r()-.5)*.2,r()*6,(r()-.5)*.5,(r()-.5)*.5,new THREE.Color(0x5f8a3f).multiplyScalar(.8+r()*.5));
    /* mokry ślad biegnie w dół uliczki */for(let i=0;i<7;i++)daj('gladki',klocek(.26-i*.015,.006,.42),.86+i*.30,.012-i*.004,.42+sin(i*1.3)*.06,PI/2,0,0,0x7d7762);sc(-.72,.42,.72,.42,.9,.26);slowo('el caño','rura, z której leci woda (źródło)',0,.65,.3,.2,16);slowo('el pilón','kamienne koryto na wodę',0,.3,.4,.6,14)})}
-/* dom 10: ktoś go odnawia. Ściany stoją, połowa dachu z nowych belek i dachówek, na drugiej połowie płachta na żerdziach; obok gołębnik */
-const plachta=(a,b,zw,k)=>{const n=10,g=new THREE.PlaneGeometry(a,b,n,n).rotateX(-PI/2),p=g.attributes.position;for(let i=0;i<p.count;i++){const u=p.getX(i)/a*2,v=p.getZ(i)/b*2;p.setY(i,-zw*(1-u*u)*(1-v*v)-.05*sin(u*7)*(1-abs(v))+.03*sin(v*9+u*3))}g.computeVertexNormals();const h=g.clone(),q=h.index.array;for(let i=0;i<q.length;i+=3){const t=q[i];q[i]=q[i+1];q[i+1]=t}h.computeVertexNormals();for(const e of [g,h])daj('tynk',e,0,0,0,0,0,0,k)};
-function odnowa(d,B){fund(d,3);const {sz,gl}=d,W=2.7,F=gl/2;const bi=0xf6f0e2,st=0xd9c9a6;
-  w(macierz(0,0,F-.18),()=>scianka(sz,[[-1,W],[1,W]],[[1.0,1.05,0,2.05],[-1.1,.8,1.05,1.95]],.36,bi,.06));w(macierz(0,0,-F+.18),()=>scianka(sz,[[-1,W+.7],[1,W+.7]],[],.36,st,.10));
-  for(const q of [-1,1])w(macierz(q*(sz/2-.18),0,0,PI/2),()=>scianka(gl-.4,[[-1,W],[1,W+.7]].map(([a,b])=>[q*1*a*1,b]).sort((a,b)=>a[0]-b[0]),[],.36,q>0?bi:st,.08));
-  /* futryna, nowe drzwi oparte o ścianę, okno w stanie surowym */for(const q of [-1,1])daj('drewno',klocek(.10,2.05,.40),1.0+q*.48,1.02,F-.18,0,0,0,0xb98d5a);daj('drewno',klocek(1.1,.12,.42),1.0,2.08,F-.18,0,0,0,0xb98d5a);w(macierz(2.05,0,F+.20,0,-.16),()=>{for(let i=0;i<5;i++)daj('drewno',klocek(.17,1.9,.045),-.36+i*.18,.96,0,0,0,0,[0xc09a66,0xb98d5a,0xc7a474][i%3]);for(const y of [.35,1.5])daj('drewno',klocek(.88,.12,.04),0,y,-.045,0,0,0,0xa87c4c)});
-  for(const [a,b,x,y] of [[.8,.07,-1.1,1.08],[.8,.07,-1.1,1.92],[.07,.8,-1.47,1.5],[.07,.8,-.73,1.5],[.05,.8,-1.1,1.5]])daj('drewno',klocek(a,b,.10),x,y,F-.12,0,0,0,0xc09a66);
-  /* belki; dach opada do przodu */const al=Math.atan2(.7,gl-.3),L=gl+.75;w(macierz(0,W+.42,.05,0,al),()=>{for(let i=0;i<7;i++)daj('drewno',klocek(.13,.15,L),-sz/2+.3+i*(sz-.6)/6,0,0,0,(r()-.5)*.01,0,[0xb98d5a,0xc7a06a,0xad8250][i%3]);
-    for(let i=0;i<8;i++)daj('drewno',klocek(sz*.5,.035,.20),sz*.25,.095,-L/2+.3+i*(L-.5)/7,0,0,0,0xbf9866);
-    for(let i=0;i<9;i++)for(let j=0;j<11;j++)if(i*11+j<92)daj('gladki',new THREE.CylinderGeometry(.115,.13,.46,9,1,false,-PI/2,PI).rotateX(PI/2).scale(1,.62,1),.18+i*.25,.13,L/2-.2-j*.40,0,-.04,0,new THREE.Color(K(0xc4643f,0xb85838,0xcf7449,0xa94f34)).multiplyScalar(.85+r()*.25));
-    w(macierz(-sz*.25-.02,.20,0),()=>plachta(sz*.55,L+.1,.10,0xcbbf98))});
-  for(const [x,z] of [[-sz/2-.35,F+1.5],[.05,F+1.5]])daj('drewno',walec(.035,.045,3.4,8),x,1.7,z,0,(r()-.5)*.06,0,0x8a6b48);
-  w(macierz(-sz*.25-.1,W+.35,F+1.0,0,-.12),()=>plachta(2.7,1.5,.22,0xd6caa4));
-  /* materiał */for(let i=0;i<9;i++)daj('gladki',new THREE.CylinderGeometry(.115,.13,.46,9,1,false,-PI/2,PI).rotateX(PI/2),2.9+(i%3)*.27,.12+(i/3|0)*.11,-.3,0,0,0,new THREE.Color(0xc4643f).multiplyScalar(.8+r()*.4));for(let i=0;i<5;i++)daj('drewno',klocek(.14,.13,2.6),-sz/2-.55-(i%3)*.17,.10+(i/3|0)*.14,-.2+(r()-.5)*.2,(r()-.5)*.04,0,0,0xc7a06a);
-  daj('drewno',new THREE.CylinderGeometry(.27,.23,.78,18),-2.75,.39,F+.05,0,0,0,0x8a6340);for(const y of [.16,.62])daj('zelazo',new THREE.TorusGeometry(.262,.014,6,22).rotateX(PI/2),-2.75,y,F+.05);
-  drabina(-.1,F+.55)}
-const drabina=(x,z)=>w(macierz(x-1.4,0,z,0,-.24),()=>{for(const q of [-.21,.21])daj('drewno',klocek(.05,3.0,.06),q,1.5,0,0,0,0,0x9c7850);for(let i=0;i<9;i++)daj('drewno',walec(.018,.018,.42,7),0,.28+i*.31,0,0,0,PI/2,0xa98558)});
-/* gołębnik: skrzynia na czterech słupkach, dwa piętra okrągłych wejść i półeczki */
-function golebnik(x,z,k){w(macierz(x,H(x,z),z,k),()=>{for(const [a,b] of [[-.62,-.42],[.62,-.42],[-.62,.42],[.62,.42]])daj('drewno',walec(.05,.06,1.7,8),a,.85,b,0,0,0,0x7d6040);for(let i=0;i<9;i++)daj('drewno',klocek(.165,1.15,.05),-.68+i*.17,2.2,.46,0,0,0,[0xa9825a,0xb58e62,0x9c774f][i%3]);daj('drewno',klocek(1.46,1.15,.9),0,2.2,0,0,0,0,0x94704a);
-  for(let j=0;j<2;j++)for(let i=0;i<4;i++){const u=-.51+i*.34,y=1.98+j*.5;daj('kolor',new THREE.CylinderGeometry(.085,.085,.012,18).rotateX(PI/2),u,y,.489,0,0,0,0x1f1812);daj('drewno',klocek(.24,.025,.12),u,y-.11,.55,0,0,0,0xc09a66)}
-  for(const q of [-1,1])w(macierz(0,2.98,q*.32,0,q*.55),()=>{for(let i=0;i<8;i++)daj('gladki',new THREE.CylinderGeometry(.11,.12,.86,9,1,false,-PI/2,PI).rotateX(PI/2).scale(1,.6,1),-.74+i*.21,0,0,0,0,0,new THREE.Color(K(0xc4643f,0xb85838,0xcf7449)).multiplyScalar(.85+r()*.25))});
-  /* gołębie */for(const [a,b,y,o] of [[-.2,.62,1.90,.4],[.52,.60,2.40,-1.2],[.1,.05,3.21,1.7],[-.45,.02,3.21,-.6]]){w(macierz(a,y,b,o),()=>{daj('gladki',new THREE.SphereGeometry(.075,12,9).scale(1,.95,1.55),0,.085,0,0,-.25,0,0x9aa0aa);daj('gladki',new THREE.SphereGeometry(.042,10,8),0,.185,.085,0,0,0,0x5f7078);daj('gladki',new THREE.ConeGeometry(.012,.04,6).rotateX(PI/2),0,.18,.135,0,0,0,0x5a4a40);daj('gladki',klocek(.07,.02,.14),0,.09,-.15,0,.12,0,0x6d737e)})}})}
 /* ścieżka dolną półką: brzeg od rzeki obłożony kamieniami, które kiedyś tu spadły; między nimi lawenda i bluszcz */
 function senda(){for(let v=1.2;v<SENDA.L-.8;v+=.5+r()*.75){const q=SENDA.w(v),o=.80+r()*.14,x=q.x-q.tz*o,z=q.z+q.tx*o,y=H(x,z),s=.17+r()*r()*.34;if(r()<.16){pek('hiedra',x,y+.02,z,-q.tz*.3,1,q.tx*.3,.28+r()*.14,1);continue}daj('gladki',glaz(s*1.35,s*.95,s,.28),x,y+s*.12,z,r()*6,(r()-.5)*.4,(r()-.5)*.4,kam(.84+r()*.18));if(s>.36)X.przeszkoda(x,z,s*.7)}}
 /* krawędzią: niski płotek nad wyrwą i murek z ławką na końcu uciętego kawałka uliczki */
 function brzeg(){if(ETAP>1){const l=[[68.9,3.4],[67.1,6.4],[66.5,9.4],[66.4,12.6],[67.2,15.8],[68.7,18.6]],P=l.map(([x,z])=>[x-.55,z]);let o=null;for(let i=0;i<P.length;i++){const [x,z]=P[i],y=H(x,z);daj('drewno',walec(.045,.055,.95,8),x,y+.38,z,r(),(r()-.5)*.08,(r()-.5)*.08,0x8a7150);if(o)for(const q of [.42,.72])daj('lina',new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(V(o[0],o[1]+q,o[2]),V((o[0]+x)/2,(o[1]+y)/2+q-.16,(o[2]+z)/2),V(x,y+q,z)),8,.016,6),0,0,0,0,0,0,0xb7a078);o=[x,y,z]}}
-  if(RODZINA)golebnik(63.2,-15.9,PI+.35);
   if(ETAP>2){const u=UCIETA.w(.1);mur([u.x-u.tz*1.35,u.z+u.tx*1.35],[u.x+u.tz*1.35,u.z-u.tx*1.35],u.y-.5,u.y-.5,u.y+.85,u.y+.85,u.tx,u.tz,.4)}
   /* kamień, na którym stawiano garnek: na placyku w połowie drogi; wytarte kółko */
   w(macierz(78.35,PLACYK.y,2.35,1.1),()=>{daj('gladki',glaz(.78,.46,.62,.10),0,.20,0,0,0,0,kam(1.02));obrecz(0,.445,0,.17,0x9a8c72);stoi(0,0,.38);slowo('la piedra','kamień',0,.3,0,.4,14)})}
@@ -152,4 +129,4 @@ function slowa(){const c=(es,pl,O,v,b,y,g,dal)=>{const q=O.w(v);cele.push({es,pl
 /* w kilku kawałkach, żeby silnik mógł pominąć te, których nie widać; ze wsi cała skarpa chowa się za krawędzią (GRUPY: cuesta-recuerdos.js) */
 export function cuesta(B){for(const [za,f] of [[1,()=>{uliczka([DOL]);sieci();lampa('sch1',DOL,17.5,1)}],[1,()=>{uliczka([GORA],1,0,GORA.L-6);uliczka(ODC.filter(o=>o!==DOL&&o!==GORA));lampa('sch0',GORA,11.3,0)}],[0,()=>{uliczka([GORA],0,GORA.L-6);slowa()}],[1,dzisDol],[1,()=>dzisGora(B)],[1,osuwisko]]){const g=X.grupa(f);X.scena.add(g);if(za)GRUPY.push(g)}zderzenia()}
 /* z tych samych kawałków stoją domy na górze: monte.js */
-export {glaz,scianka,gruz,fund,podloga,dzban,caly,obrecz};
+export {scianka,gruz,fund,podloga,dzban,caly,obrecz};

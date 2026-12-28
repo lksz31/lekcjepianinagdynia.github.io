@@ -720,6 +720,19 @@ Ya le he dado cuerda a la lámpara.|dar cuerda|nakręcić|cuerda manivela lámpa
 ¿Vienes al faro?|venir|przyjść|vienes ven faro venir
 ¿Cuándo vuelves a casa?|volver|wracać|cuándo vuelves casa hora
 ¿Con quién habla este teléfono?|el teléfono|telefon|teléfono quién cable habla
+¿Qué es lo más difícil de la obra?|lo difícil|to, co trudne|más difícil obra cuesta trabajo casa reforma
+¿Te gusta la isla?|la isla|wyspa|gusta isla pueblo vivir aquí contenta
+¿Por qué no deshaces la maleta?|la maleta|walizka|deshaces maleta cerrada abres guardas ropa
+¿Qué cuentas?|contar|liczyć|cuentas contando números cuántos
+¿Te gusta la escuela?|la escuela|szkoła|gusta escuela clase maestro colegio
+La paloma lee el tejado con los codos.
+La maleta cena paraguas los jueves.
+El escalón se ha comido un número.
+¿Cómo va la obra?|la obra|remont|cómo va obra casa tejado avanza reforma
+¿Estás ayudando con la obra?|ayudar|pomagać|ayudando ayudas obra casa trabajas aquí
+¿Para quién es esa olla?|la olla|garnek|para quién olla sopa llevas eso
+¿Por qué no llamas a la puerta?|llamar a la puerta|zapukać|por qué no llamas puerta entras tocas
+¿Quién ha dejado esa olla?|la olla|garnek|quién ha dejado olla sopa puerta
 `;
 const M=new Map();for(const w of T.trim().split('\n')){const [z,t,pl,kl]=w.split('|');M.set(z.trim(),{t:(t||'').trim(),pl:(pl||'').trim(),kl:(kl||'').trim()})}
 /* zdanie spoza listy: najdłuższe słowo, które coś znaczy */

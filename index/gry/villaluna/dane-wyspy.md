@@ -3,7 +3,7 @@
 Ustalone 25.12 przez radę pięciu recenzentów na prośbę OP. Mieszkańcy mogą się mylić, opowiadając, ale tu jest wersja prawdziwa. Kwestie są w `difuntos.js`.
 
 - Wyspa: **Lunares**, ok. 9 km długości; nazwa od czarnych skał, które z morza wyglądają jak pieprzyki. W rozmowie mówi się „Lunares” albo „aquí”.
-- Ludzie: w 1950 na wyspie ok. 600 osób, w 1983 ok. 120. Villaluna: 140 w 1950, dziś piętnaście („ni veinte”).
+- Ludzie: w 1950 na wyspie ok. 600 osób, w 1983 ok. 120. Villaluna: 140 w 1950, dziś osiemnaście („ni veinte”): od wiosny 1983 mieszkają tu znowu los Palomeros (dom nr 10).
 - Średnio żyje się: ok. 1900 – 35 lat, 1950 – 62, 1983 – 76 (kobiety 79, mężczyźni 73).
 - Cmentarz: **el Redil** (dawna zagroda dla owiec, dlatego okrągły mur); Trini mówi „la Siesta Larga”.
 - Lata: trzy najstarsze kamienie 1840–1860; 1871 młyn, naprawa muru i duży cyprys; pomost 1926–1933; mały cyprys 1958 (posadził Pedro).
