@@ -18232,3 +18232,415 @@ aquí llueve mucho punto
 aquí llueve mucho
 aquí hace sol punto
 aquí hace sol
+el limonero
+es un limonero
+el cerezo
+es un cerezo
+el almendro
+es un almendro
+el granado
+es un granado
+el bloque de alabastro
+es un bloque de alabastro
+el mineral de hierro
+es un mineral de hierro
+el bloque de mármol
+es un bloque de mármol
+la fotografía
+es una fotografía
+el timón
+es un timón
+la proa
+es una proa
+la popa
+es una popa
+la contraventana
+es una contraventana
+el badajo
+es un badajo
+la chumbera
+es una chumbera
+el poyo
+es un poyo
+la cantarera
+es una cantarera
+el cántaro
+es un cántaro
+el tocón
+es un tocón
+la capa de cal
+es una capa de cal
+el caño
+es un caño
+el pilón
+es un pilón
+la herradura
+es una herradura
+el quinqué
+es un quinqué
+el bote de pintura
+es un bote de pintura
+la mantequera
+es una mantequera
+el noray
+es un noray
+el salabre
+es un salabre
+la colcha
+es una colcha
+el fleco
+es un fleco
+la banqueta
+es una banqueta
+las zapatillas
+son unas zapatillas
+el pliegue
+es un pliegue
+el catre
+es un catre
+la sobrina nieta
+es una sobrina nieta
+el árbol genealógico
+es un árbol genealógico
+la placa
+es una placa
+la veleta
+es una veleta
+la gatera
+es una gatera
+la estalactita
+es una estalactita
+la estalagmita
+es una estalagmita
+la sima
+es una sima
+la manivela
+es una manivela
+el torno
+es un torno
+la dolina
+es una dolina
+el nenúfar
+es un nenúfar
+la malaquita
+es una malaquita
+la pirita
+es una pirita
+el aragonito
+es un aragonito
+el opilión
+es un opilión
+el pseudoescorpión
+es un pseudoescorpión
+la cornisa
+es una cornisa
+el hito de piedras
+es un hito de piedras
+el tronco varado
+es un tronco varado
+el talud
+es un talud
+el meandro
+es un meandro
+el bloque errático
+es un bloque errático
+el granito
+es un granito
+el liquen
+es un liquen
+el mogote
+es un mogote
+la cúpula
+es una cúpula
+el depósito
+es un depósito
+el pasamanos
+es un pasamanos
+el tintero
+es un tintero
+el petróleo
+es un petróleo
+el chubasquero
+es un chubasquero
+el auricular
+es un auricular
+el puente colgante
+es un puente colgante
+el abismo
+es un abismo
+el arcón
+es un arcón
+la medida
+es una medida
+el cedazo
+es un cedazo
+la piqueta
+es una piqueta
+la solera
+es una solera
+la tolva
+es una tolva
+el canal
+es un canal
+la rueda dentada
+es una rueda dentada
+el engranaje
+es un engranaje
+el freno
+es un freno
+el cucharón
+es un cucharón
+el racimo de uvas
+es un racimo de uvas
+la parra
+es una parra
+el trillo
+es un trillo
+la paja
+es una paja
+la gavilla
+es una gavilla
+la espiga
+es una espiga
+el almiar
+es un almiar
+el tendedero
+es un tendedero
+el columpio
+es un columpio
+la tinaja
+es una tinaja
+la artesa
+es una artesa
+la hogaza
+es una hogaza
+la manteca
+es una manteca
+la cafetera
+es una cafetera
+el queso curado
+es un queso curado
+la cucharilla
+es una cucharilla
+la rendija
+es una rendija
+el aplique
+es un aplique
+el casillero
+es un casillero
+el perchero
+es un perchero
+la chincheta
+es una chincheta
+la conserva
+es una conserva
+el felpudo
+es un felpudo
+el molde
+es un molde
+la tetera
+es una tetera
+el cojín
+es un cojín
+el platito
+es un platito
+la tecla
+es una tecla
+la frontera
+es una frontera
+el pupitre
+es un pupitre
+el globo terráqueo
+es un globo terráqueo
+la lata de conserva
+es una lata de conserva
+el abrelatas
+es un abrelatas
+la puerta trasera
+es una puerta trasera
+la ristra de ajos
+es una ristra de ajos
+la romana
+es una romana
+el tocador
+es un tocador
+el peine
+es un peine
+la aceitera
+es una aceitera
+la baraja
+es una baraja
+el cepillo
+es un cepillo
+la cadena
+es una cadena
+el alambre
+es un alambre
+la grasa
+es una grasa
+la esfera
+es una esfera
+la viruta
+es una viruta
+el serrucho
+es un serrucho
+el formón
+es un formón
+la quilla
+es una quilla
+el nabo
+es un nabo
+la estufa
+es una estufa
+la litera
+es una litera
+la brújula
+es una brújula
+la alacena
+es una alacena
+el jarro
+es un jarro
+la flecha
+es una flecha
+las botitas
+son unas botitas
+el garbanzo
+es un garbanzo
+la cama de matrimonio
+es una cama de matrimonio
+la camita
+es una camita
+la peonza
+es una peonza
+la argolla
+es una argolla
+la reja
+es una reja
+el tonel
+es un tonel
+el chorizo
+es un chorizo
+el tomate en conserva
+es un tomate en conserva
+el melocotón en almíbar
+es un melocotón en almíbar
+la mermelada
+es una mermelada
+la garrafa
+es una garrafa
+el mimbre
+es un mimbre
+el respiradero
+es un respiradero
+el desván
+es un desván
+el ventanuco
+es un ventanuco
+la bola de naftalina
+es una bola de naftalina
+la pegatina
+es una pegatina
+la sombrerera
+es una sombrerera
+la rueca
+es una rueca
+el caballito de madera
+es un caballito de madera
+la nuez
+es una nuez
+la mazorca
+es una mazorca
+la manzanilla
+es una manzanilla
+el palanganero
+es un palanganero
+el aguamanil
+es un aguamanil
+la cal
+es una cal
+la pila
+es una pila
+el cesto
+es un cesto
+la tarima
+es una tarima
+el altillo
+es un altillo
+la paca de heno
+es una paca de heno
+el gallinero
+es un gallinero
+la rampa
+es una rampa
+el ponedero
+es un ponedero
+la chapa
+es una chapa
+la percha
+es una percha
+la alambrada
+es una alambrada
+el comedero
+es un comedero
+el bebedero
+es un bebedero
+la gallinaza
+es una gallinaza
+la jaula
+es una jaula
+el listón
+es un listón
+la tejuela
+es una tejuela
+la portezuela
+es una portezuela
+la persiana
+es una persiana
+la tomatera
+es una tomatera
+el perejil
+es un perejil
+la judía verde
+es una judía verde
+el pesebre
+es un pesebre
+el colador
+es un colador
+la horca
+es una horca
+el abrevadero
+es un abrevadero
+la pocilga
+es una pocilga
+el secadero
+es un secadero
+la lápida
+es una lápida
+la muesca
+es una muesca
+los escombros
+son unos escombros
+el hogar
+es un hogar
+los pedazos
+son unos pedazos
+la ruina
+es una ruina
+la hiedra
+es una hiedra
+la ortiga
+es una ortiga
+el cayado
+es un cayado
+la losa
+es una losa
+la esponja
+es una esponja
+el alfiletero
+es un alfiletero
+estás serrando
+está serrando
+estás midiendo
+está midiendo
+estás cribando
+está cribando

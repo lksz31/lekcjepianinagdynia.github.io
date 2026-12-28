@@ -63,15 +63,15 @@ export function stworzVuelven(G){
     for(const j in npc)if(j!==id&&LUDZIE[j]&&hypot(npc[j].x-ja.x,npc[j].z-ja.z)<16&&abs(odm(atan2(npc[j].x-ja.x,npc[j].z-ja.z),ja.k))<polKat()*.9&&!G.zaSciana(npc[j])){const v=robi(j,zb);if(v)l.push({es:v,typ:'hace',zd:npc[j].zaj.zd,t:HACE,f:{i:imie(j)},p:{x:npc[j].x,y:npc[j].y+npc[j].h*.6,z:npc[j].z}})}
     /* słowa bez rzeczy (sin-foto.js) wracają w swojej sytuacji */const s=G.sin?.()?.vuelve(id,zb);if(s)l.push({typ:'sin',...s});
     for(const c of obok(id,cz,kartka))l.push({es:c.es,typ:'cosa',p:{x:c.p.x,y:c.p.y,z:c.p.z},r:c.r,c});
-    if(!l.length)return null;l.sort((a,b)=>cz.indexOf(a.es)-cz.indexOf(b.es));const V=l[0],n=P.vue[V.es][0];
+    if(!l.length)return null;/* rzecz dokładnie za sąsiadem ustępuje tym z boku: lepiej widać, na co pokazuje */const a0=atan2(q.x-ja.x,q.z-ja.z),rz=o=>cz.indexOf(o.es)+(o.typ==='cosa'&&abs(odm(atan2(o.p.x-ja.x,o.p.z-ja.z),a0))<.22?12:0);l.sort((a,b)=>rz(a)-rz(b));const V=l[0],n=P.vue[V.es][0];
     if(V.typ==='cosa'){const bok=abs(odm(atan2(V.p.x-ja.x,V.p.z-ja.z),ja.k))>.2,m=n&&!V.c.duzy?podobne(V.es):null;/* pierwszy powrót: wystarczy rozpoznać; potem trzeba nazwać */if(!kartka&&!n&&!trudne(V.es)&&bok&&V.r>=.25&&window.VUELVEN!=='nazwa')Object.assign(V,{typ:'mira',t:MIRA_});else if(m&&Math.random()<.5)Object.assign(V,{typ:'conf',t:CONFUNDE,m,f:{m,mp:pl(m)}});else V.t=OLVIDA[id]&&Math.random()<.6?[OLVIDA[id]]:OLVIDA_}
-    delete V.c;V.q=F(los(V.t),V);V.pr=0;P.vueC=Date.now();odloz(V.es);if(V.typ==='mira')szuka={id,V,t:0,na:0};else pytam={id,V};pokaz(id,V,kartka?9:6);return V}
+    delete V.c;V.q=F(los(V.t),V);V.pr=0;P.vueC=Date.now();odloz(V.es);if(V.typ==='mira')szuka={id,V,t:0,na:0};else pytam={id,V};pokaz(id,V,7);return V}
   const pokaz=(id,V,s)=>{if(V.p&&V.typ!=='mira')G.zrob('pet',{id,co:'reka',x:+V.p.x.toFixed(1),z:+V.p.z.toFixed(1),y:+V.p.y.toFixed(1),s})};
 
   /* ---------- odpowiedź: {es, lub, kon} albo null, gdy to nie jest odpowiedź ---------- */
   const lematy=t=>t.split(/\s+/).flatMap(x=>G.Slownik.znajdz(x).map(h=>h.l));
   function pada(V,t){const g=' '+bez(t).replace(/[^a-zñ ]+/g,' ').replace(/\s+/g,' ').trim()+' ',c=bez(gole(V.es));/* „el saco” wystarczy za „el saco de harina” */if([c,c.split(' ')[0]].some(w=>w.length>2&&g.includes(' '+w+' '))||V.ok?.test(g))return true;const l=lematy(t.toLowerCase().replace(/[^\p{L} ]+/gu,' ').trim());if(l.includes(V.es))return true;return g.trim().split(' ').length<5&&G.trafia([g.trim().replace(/^(?:es|son|se llama|se llaman|no es|creo que es) /,'')],V.es)}
-  const koniec=(V,v)=>{wynik(V.es,v);pytam=null};
+  const koniec=(V,v)=>{wynik(V.es,v);if(pytam)G.opusc(pytam.id);pytam=null};
   function odpowiedz(V,teksty,luz){const w=(t,o)=>({es:F(t,V,o)[0],lub:0}),hago=V.typ==='hago',hace=V.typ==='hace';
     for(const t of teksty)if(pada(V,t)){const po=V.pr>0;koniec(V,po?1:2);return{...w(los(V.dobrze||(hago?BIEN_HAGO:hace?BIEN_HACE:po?BIEN_TARDE:V.typ==='conf'?BIEN_CONF:BIEN))),lub:.4,kon:1}}
     const t=teksty[0],g=' '+bez(t).replace(/[^a-zñ¿? ]+/g,' ').replace(/\s+/g,' ').trim()+' ',nw=NIEWIE.test(g)||/ (?:como se (?:llama|dice)|que es eso) /.test(g.replace(/[¿?]/g,' ')),tem=G.tematy(t).find(q=>q.r!=='n'&&rodzajnik.test(q.l))?.l,x=tem&&g.trim().split(' ').length<7?tem:null;
@@ -87,7 +87,7 @@ export function stworzVuelven(G){
   /* ---------- co klatkę ---------- */
   function tyk(dt){if(!G.gram())return;if((zeg-=dt)<=0){zeg=5;dopisz()}if(!G.otwarte())cisza-=dt;else cisza=max(cisza,20);
     /* w rozmowie widać i sąsiada, i to, na co pokazuje */
-    if(pytam){const w=G.rozmowca();if(w===pytam.id){if(!pytam.byl){pytam.byl=1;pokaz(pytam.id,pytam.V,9);/* rzecz poza kadrem: wzrok na chwilę idzie za łapą sąsiada */const p=pytam.V.p,q=npc[w];if(p&&!wKadrzeRozmowy(abs(odm(atan2(p.x-ja.x,p.z-ja.z),atan2(q.x-ja.x,q.z-ja.z)))))ja.zerka={p,do:czas.value+2.2}}if(pytam.V.p&&!ja.patrzTez)ja.patrzTez=pytam.V.p}else if(pytam.byl){pytam.byl=0}}
+    if(pytam){const w=G.rozmowca();if(w===pytam.id){if(!pytam.byl){pytam.byl=1;pokaz(pytam.id,pytam.V,7);/* rzecz poza kadrem: wzrok na chwilę idzie za łapą sąsiada */const p=pytam.V.p,q=npc[w];if(p&&!wKadrzeRozmowy(abs(odm(atan2(p.x-ja.x,p.z-ja.z),atan2(q.x-ja.x,q.z-ja.z)))))ja.zerka={p,do:czas.value+2.2}}if(pytam.V.p&&!ja.patrzTez)ja.patrzTez=pytam.V.p}else if(pytam.byl){pytam.byl=0}}
     if(!szuka)return;const {V,id}=szuka,q=npc[id];szuka.t+=dt;if(G.otwarte()||hypot(q.x-ja.x,q.z-ja.z)>20||ja.jask){if(szuka.t<SZUKANIE&&G.otwarte()&&G.rozmowca()!==id)return;szuka=null;return}
     const o=G.kam.position,d=hypot(V.p.x-o.x,V.p.y-o.y,V.p.z-o.z),w=G.wzrok(),k=Math.acos(min(1,((V.p.x-o.x)*w.x+(V.p.y-o.y)*w.y+(V.p.z-o.z)*w.z)/d));szuka.na=k<atan(V.r/d)+.07?szuka.na+dt:0;
     if(szuka.t>1.2&&szuka.na>1.1){szuka=null;wynik(V.es,2);const l=los(MIRA_OK);G.lubGo(id,.3);G.rzuca(id,l[0],l[1])}else if(szuka.t>SZUKANIE){szuka=null;wynik(V.es,0)}}

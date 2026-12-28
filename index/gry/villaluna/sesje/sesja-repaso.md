@@ -1,4 +1,4 @@
-PRACUJĘ, ostatni znak 28.12 05:10 UTC, następny krok: część A, powroty pojedynczych słów w rozmowach z sąsiadami
+PRACUJĘ, ostatni znak 28.12 11:00 UTC, następny krok: próby startowe części A i oddanie jej, potem część B
 
 # Powtórki poza szkołą i słowa bez fotografii (Z-A10, części 2 i 3), gałąź `claude/villaluna-repaso`
 
@@ -7,7 +7,25 @@ Zadanie od czatu rozdzielającego (sesja B). Na `main` wydaje sesja B.
 ## Teraz robię
 | zadanie | pliki | miejsce na mapie | stan |
 |---|---|---|---|
-| A. powroty słów (`P.slowa`, `P.trudne`) po 1, 3, 7 i 21 dniach, poza szkołą | `repaso.js`, `repaso-dane.js`, nowe `palabras-vuelven.js` i `palabras-vuelven-dane.js`, pojedyncze wiersze w `gra.js` i `preguntas.js`, `tematy.js`, `sluch/zdania.txt` | rozmowy w całej wsi | w trakcie |
-| B. słowa, których nie da się sfotografować | nowe `sin-foto.js`, `sin-foto-dane.js`, pojedyncze wiersze w `gra.js`, `slownik-origen.js` | przy pracy mieszkańców | czeka |
+| A. powroty słów (`P.slowa`, `P.trudne`) po 1, 3, 7 i 21 dniach, poza szkołą | nowe `vuelven.js` i `vuelven-dane.js`, pojedyncze wiersze w `gra.js` i `preguntas.js`, `sluch/zdania.txt` (`v=18`) | rozmowy w całej wsi | gotowe |
+| życzenie OP z 28.12: kto wskazuje, obraca się całym ciałem w tamtą stronę i na nas najwyżej zerka | `peticiones.js`, `zycie.js`, `gra.js` (`zerkanie`) | cała wieś | gotowe |
+| B. słowa, których nie da się sfotografować | nowe `sin-foto.js`, `sin-foto-dane.js`, pojedyncze wiersze w `gra.js`, `slownik-origen.js` | przy pracy mieszkańców | następne |
 
 Nie ruszam: `slowa-widoki.js` i słów na zdjęciach (czat „słowa”).
+
+## Dla snów i innych scen
+- `vuelven.paraVolver(ile=5)` → lista słów, którym najbardziej pora wrócić, najpilniejsze pierwsze: `{es, pl, pora, dificil, rzecz}`. `pora`: czy termin już minął. `rzecz`: `{x,y,z,r,wn}` najbliższej takiej rzeczy na świecie albo `null`.
+- `vuelven.wynik(es,v)`: `2` albo `true` nazwane od razu (przerwa rośnie), `1` z podpowiedzią (przerwa zostaje), `0` albo `false` nie (słowo wraca po dziesięciu godzinach gry).
+- Obie funkcje dotyczą słów tej osoby, która gra na tym urządzeniu (`P.vue`). Do prób: `VUELVEN=1` w konsoli znosi przerwy między pytaniami, `VUELVEN='nazwa'` dodatkowo wyłącza prośby o samo spojrzenie.
+
+## Jak to działa
+Sąsiad pokazuje na rzecz obok i nie pamięta nazwy, myli ją z podobną, prosi, żeby spojrzeć w jej stronę (tylko pierwszy powrót, tylko z daleka), albo pyta, co robi on sam lub ktoś obok. Najwyżej jedno pytanie na pięć minut i nigdy w cudzej rozmowie. Podpowiedź to początek słowa, potem sąsiad sam sobie przypomina. Pytanie bez odpowiedzi nie jest pomyłką.
+
+## Naprawione po drodze
+`P.pocz` było naraz licznikiem zdjęć na pocztówki i pamięcią o tym, kogo się poznało. Po sfotografowaniu nowego słowa rozmowa z sąsiadem kończyła się błędem. Licznik nazywa się teraz `P.pocztN` (także cztery miejsca w `handel.js`), stare zapisy przechodzą same.
+
+## Nagrania
+`sesje/nagrania-repaso.txt`: 150 kwestii ze stałym tekstem. Zdania, w które wchodzi nazwa rzeczy, czyta zwykły lektor.
+
+## Nieobejrzane
+Mikrofon z prawdziwym głosem i iPad. Do `sluch/zdania.txt` doszło około dwustu nazw rzeczy, których tablet dotąd nie mógł usłyszeć.
