@@ -12,7 +12,7 @@ export const KTO={
  pedro:{p:[7.7,13.1,18.4],zaj:['¡Ocupado! Y la puerta la hice yo.','Zajęte! A drzwi sam robiłem.'],kol:['¿Te has dormido ahí dentro?','Śpisz tam w środku?']},
  paco:{p:[7.9,14.6,19.5],zaj:['¡Hay gente!','Zajęte!'],kol:['¿Te falta mucho? Tengo el pan en el horno.','Długo jeszcze? Mam chleb w piecu.']},
  maria:{p:[7.8,12.6,19.3],zaj:['¡Está ocupado!','Zajęte!'],kol:['Tranquilidad. Yo espero.','Spokojnie. Poczekam.']},
- ines:{p:[7.8,13.8,19.7],zaj:['Un momento, por favor.','Chwileczkę, proszę.'],kol:['¿Te falta mucho?','Długo jeszcze?']},
+ ines:{p:[7.8,13.8,19.2],zaj:['Un momento, por favor.','Chwileczkę, proszę.'],kol:['¿Te falta mucho?','Długo jeszcze?']},
  luz:{p:[10.1,15.3,20.2],zaj:['Estoy dentro.','Jestem w środku.'],kol:['Hay cosas que no esperan. Esta, por ejemplo.','Są rzeczy, które nie czekają. Na przykład ta.']},
  duende:{p:[9.4,14.9,19.0],zaj:['¡Aquí no hay nadie!','Tu nikogo nie ma!'],kol:['¡Toc, toc, toc!','Puk, puk, puk!']},
  benito:{p:[7.3,12.4,18.6],zaj:['¡Hay gente!','Zajęte!'],kol:['¡Venga, que el viento no espera!','No dalej, wiatr nie czeka!']},
@@ -21,6 +21,7 @@ export const KTO={
  trini:{p:[8.15,13.5,17.8],zaj:['¡Estamos Pepa y yo!','Jesteśmy tu z Pepą!'],kol:['¡Tengo pis!','Siku mi się chce!']},
  salva:{p:[6.9,12.9,18.7],zaj:['¡Hay gente! Y sin teja.','Zajęte! I bez dachówek.'],kol:['Tranquilidad. Yo espero.','Spokojnie. Poczekam.']},
  nuria:{p:[7.5,13.6,19.3],zaj:['¡Un momento!','Chwileczkę!'],kol:['¿Eres tú, Quique?','To ty, Quique?']},
+ remedios:{p:[8.9,13.3,19.15],zaj:['Hay gente. Y la gente tiene su edad.','Zajęte. A zajmujący ma swoje lata.'],kol:['Espero. He esperado cosas peores.','Czekam. Czekałam już na gorsze rzeczy.']},
  quique:{p:[7.7,13.3,19.2],zaj:['¡Ocupado! Voy por el setenta.','Zajęte! Jestem przy siedemdziesięciu.'],kol:['Espero. Cuento hasta cien.','Czekam. Liczę do stu.']},
  mar:{p:[8.6,12.2,16.7],zaj:['Ocupado. Ya acabo.','Zajęte. Już kończę.'],kol:['Espero. El mar también espera.','Czekam. Morze też czeka.']}};
 const OKNO=1.6,MYCIE=.20,W_SRODKU=9;

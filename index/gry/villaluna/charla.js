@@ -16,7 +16,7 @@ import {KLIENCI_LUZ} from './velas-dane.js';
 import {ODBIOR,zlecenie} from './costura-dane.js';import {zlozone} from './costura.js';
 import {CENA} from './cocina-dane.js';
 import {ksztalt} from './bultos.js';
-import {clases} from './escuela.js';import {spotkaniaP} from './palomeros-plan.js';
+import {clases} from './escuela.js';import {spotkaniaP} from './palomeros-plan.js';import {spotkaniaPar,spacerDnia} from './parejas-plan.js';
 import {MESA,KRZESLA,stworzMese,nakrycie} from './mesa.js';
 const {THREE,V,daj,grupa,scena,mix,w,macierz}=X,{sin,cos,PI,abs,min,max,hypot,atan2,exp,floor}=Math;
 const kat=(a,b)=>atan2(b.x-a.x,b.z-a.z),przed=(m,d,a=0)=>({x:m.x+sin(m.k+a)*d,z:m.z+cos(m.k+a)*d}),PRZERWA=9;
@@ -46,7 +46,7 @@ function reszta(dz){const l=[],d3=dz%3,d2=dz%2,E=(n,h,m,o={})=>l.push({n,h0:h,m,
   /* po południu: u stolarza, a co trzeci dzień Luz przystaje przed ogrodem Rosy */
   if(d3===2){const r=przyMiejscu(ZAJECIA.rosa[0]),d=W.DRZWI.rosa,k=kat(r,{x:0,z:0}),c={x:r.x+sin(k)*8.5,z:r.z+cos(k)*8.5};E('rosa+luz',18,{rosa:{...r,stoi:1},luz:{...c,k:kat(c,r)}},{daleko:1})}else if(d3)E('pedro+maria',d2?16.45:17.3,uDrzwi('pedro','maria',1.35,.4),{ile:d2?1:2});/* w dni nieparzyste Pedro idzie o 17 na cmentarz *//* Marina wstępuje po drodze do Loli; po zakupach niesie siatkę do domu, a o 17.4 idzie już do latarni; w dni nieparzyste María gra wtedy z Paco w litery */
   /* wieczorem na ławce */
-  E(d2?'luis+ines':'maria+paco',19.25,naLawce(d2?['luis','ines']:['maria','paco'],d2?-.95:.95,8.2));
+  /* w wieczór spaceru Paco nie siada z Maríą */if(!spacerDnia(dz))E(d2?'luis+ines':'maria+paco',19.25,naLawce(d2?['luis','ines']:['maria','paco'],d2?-.95:.95,8.2));
   if(d3===2)E('luis+luz',20.15,uDrzwi('luz','luis',1.7,-.3));
   /* zakupy: kto przychodzi do sprzedawcy, naprawdę płaci (handel.js) */
   {const U=(sp,kto,h,m)=>E('zakupy:'+sp+'+'+kto,h,m,{w:ZAKUPY[sp+'+'+kto]||KOLEJKA[sp+'+'+kto]||ODBIOR[sp+'+'+kto],sp}),L=ZAJECIA.kram[0],p=przyMiejscu(L),k={x:-5.75,z:7.55},uLoli=(kto,h)=>{if(p)U('kram',kto,h,{kram:{...p,stoi:1},[kto]:{...k,k:kat(k,p)}})},pod=(sp,kto,h)=>U(sp,kto,h,uDrzwi(sp,kto,1.35,-.3));
@@ -58,6 +58,7 @@ function reszta(dz){const l=[],d3=dz%3,d2=dz%2,E=(n,h,m,o={})=>l.push({n,h0:h,m,
   /* kolacja w domu młynarzy: każdy siedzi na swoim krześle, nikogo tam nie trzeba prowadzić */
   E('cena',20.80,Object.fromEntries(['nico','trini','benito','carmen'].map(i=>[i,{x:0,z:0,k:0,siad:1}])),{w:CENA,wDomu:1,ile:1});
   /* rodzina z domu nr 10 */{const L=ZAJECIA.kram[0],p=przyMiejscu(L),k={x:-5.75,z:7.55};spotkaniaP(dz,E,uDrzwi,p&&(kto=>({kram:{...p,stoi:1},[kto]:{...k,k:kat(k,p)}})))}
+  /* Pedro i Remedios, Paco i Inés, dom numer 5 */spotkaniaPar(dz,E,uDrzwi,naLawce);
   for(const e of l)if(!e.clase)rozpisz(e,dz);
   return l}
 const NOWE=['chocolate','jabon','hilo','canica','sardina','dorada'];

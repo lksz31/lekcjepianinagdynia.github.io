@@ -5,7 +5,7 @@ import {THREE,ROSA,ROSA_M,dotyk,kl,gl,trawaTu,scena} from './silnik.js';
 import {pogodaMgly,mgla} from './mgla.js';
 const {hypot,sin,cos,max,min,floor}=Math,N=dotyk?256:512,PX=N/ROSA_M;
 /* co mówi bohater, gdy przyjrzy się śladom: zwierzę, imię */
-const CZYJE={rosa:['oveja','Rosa'],paco:['erizo','Paco'],benito:['cabra','Benito'],carmen:['oveja','Carmen'],nico:['cabrito','Nico'],trini:['cordero','Trini'],maria:['vaca','María'],ines:['tigre','Inés'],luis:['búho','Luis'],pedro:['burro','Pedro'],mar:['foca','Marina'],duende:['lirón','Duende'],luz:['gato','la maga Luz'],ladron:['zorro','el Zorro'],kram:['conejo','Lola'],salva:['tejón','Salvador'],nuria:['ardilla','Nuria'],quique:['tejón','Quique']};
+const CZYJE={rosa:['oveja','Rosa'],paco:['erizo','Paco'],benito:['cabra','Benito'],carmen:['oveja','Carmen'],nico:['cabrito','Nico'],trini:['cordero','Trini'],maria:['vaca','María'],ines:['tigre','Inés'],luis:['búho','Luis'],pedro:['burro','Pedro'],mar:['foca','Marina'],duende:['lirón','Duende'],luz:['gato','la maga Luz'],ladron:['zorro','el Zorro'],kram:['conejo','Lola'],salva:['tejón','Salvador'],nuria:['ardilla','Nuria'],quique:['tejón','Quique'],remedios:['foca','Remedios']};
 export const SLOWA_ROSY=()=>[['la niebla','mgła'],['el rocío','rosa'],['la gota','kropla'],['la huella','ślad'],['el zapato','but'],['el tigre','tygrys'],['el burro','osioł'],['el conejo','królik']];
 export function stworzRocio({ja,P,zapisz,poznaj,doSiebie,wDomu,cicho}){
   const d=new Uint8Array(N*N),t=new THREE.DataTexture(d,N,N,THREE.RedFormat,THREE.UnsignedByteType);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.minFilter=t.magFilter=THREE.LinearFilter;t.needsUpdate=true;ROSA.uSl_.value=t;

@@ -92,7 +92,7 @@ const WYBOR=[[/melon o un consejo/,[/consejo/,'Pues escucha: compra temprano y n
  [/olvidado la pregunta/,[/miedo|respuesta/,'A mí también me pasa. Por eso enciendo dos velas.'],[/pregunta|olvid/,'Ya volverá. Las preguntas siempre vuelven.']]];
 const TAG=[['¿Ves? Ya lo decía yo.','Me alegro de que lo veas igual.'],['¿No? Bueno, cada uno ve lo suyo.','Pues yo creo que sí.']],PRZECZY=['¿No? Pues yo diría que sí.','Bueno. Puede ser que no.'];
 /* kto usłyszał kilka razy samo „aha”, oddaje głos */
-const TERAZ_TY=['Pero hablo yo solo todo el rato. Dime algo tú.','Bueno, ya he hablado bastante. Ahora tú.','Y tú escuchas muy bien. Cuéntame algo.'],TERAZ_TYF=['Pero hablo yo sola todo el rato. Dime algo tú.',...TERAZ_TY.slice(1)],ONE=/^(?:rosa|carmen|trini|maria|ines|mar|luz|kram|nuria)$/;
+const TERAZ_TY=['Pero hablo yo solo todo el rato. Dime algo tú.','Bueno, ya he hablado bastante. Ahora tú.','Y tú escuchas muy bien. Cuéntame algo.'],TERAZ_TYF=['Pero hablo yo sola todo el rato. Dime algo tú.',...TERAZ_TY.slice(1)],ONE=/^(?:rosa|carmen|trini|maria|ines|mar|luz|kram|nuria|remedios)$/;
 
 /* mieszkaniec czeka, aż ktoś poruszy jeden z tematów */
 const CZEKA=['Te escucho.','Dime, dime.','¿Y entonces?'];
@@ -105,7 +105,7 @@ export function stworzReaccion({P,S,LUDZIE,Slownik,preguntas,tn,zapisz}){
     const wiele=(l,t)=>(/^(?:(?:no|se|nos|siempre) )*\p{L}{2,}n(?: |$)/u.test(t)&&!/^(?:con|sin|en|recién|también) /.test(t)||/^me l[oa]s /.test(t))&&!/^l[oa]s /.test(l)?l.replace(/^el /,'los ').replace(/^la /,'las ').replace(/ón$/,'ones').replace(/([aeiouáéíóú])$/,'$1s').replace(/([lrnd])$/,'$1es'):l;
     for(const [g,p] of [[W.si,''],[W.no,'No ']])for(const l in g){const m=wiele(l,g[l]);dod((p?'n:':'s:')+l,`${p?'No me':'Me'} gusta${/^l[oa]s /.test(m)?'n':''} ${kropka(m+': '+g[l])}`,p?'no':'gusto','¿Y a ti?')}
     dod('trab',kropka(W.trab));dod('casa',/^Vivo /.test(W.casa)?kropka(W.casa):`Vivo ${mala(kropka(W.casa))}`);dod('fam',`¿Mi familia? ${kropka(W.fam)}`);dod('come',`¿Qué como yo? ${kropka(W.come)}`,'come','¿Y tú?');dod('miedo',`¿Sabes a qué tengo miedo? ${kropka(W.miedo.replace(/^Que /,'A que '))}`,'miedo','¿Y tú?');dod('sueno',`¿Sabes qué me gustaría? ${kropka(W.sueno)}`,'sueno','¿Y a ti?');if(W.inv)dod('inv',`¿La comida del invierno? ${kropka(W.inv)}`);
-    const RODZ={nico:{benito:'mi padre',carmen:'mi madre'},trini:{benito:'',carmen:''},benito:{nico:'mi hijo',trini:'mi hija',carmen:'mi mujer'},carmen:{nico:'mi hijo',trini:'mi hija',benito:'mi marido'},salva:{nuria:'mi mujer',quique:'mi hijo'},nuria:{salva:'mi marido',quique:'mi hijo'},quique:{salva:'mi padre',nuria:'mi madre'}};
+    const RODZ={nico:{benito:'mi padre',carmen:'mi madre'},trini:{benito:'',carmen:''},benito:{nico:'mi hijo',trini:'mi hija',carmen:'mi mujer'},carmen:{nico:'mi hijo',trini:'mi hija',benito:'mi marido'},salva:{nuria:'mi mujer',quique:'mi hijo'},nuria:{salva:'mi marido',quique:'mi hijo'},quique:{salva:'mi padre',nuria:'mi madre'},remedios:{mar:'mi hija'},mar:{remedios:'mi madre'}};
     for(const a in W.am||{}){if(!LUDZIE[a])continue;const r=RODZ[id]?.[a];dod('a:'+a,(r===''?'':`¿Conoces a ${r||im(a)}? `.replace(' a El ',' al '))+kropka(W.am[a]))}
     return o}
   function dalej(id,ton){const b=(P.rk??={})[id]??={u:[],n:0};b.n++;/* rozmowa prowadzona samym „aha”: po trzech razach mieszkaniec oddaje głos */

@@ -19238,6 +19238,91 @@ mi madre tiene palomas en la ropa
 las palomas se sientan en la ropa|2
 cómo se llama la paloma blanca|2
 te gustan tus palomas|2
+qué está remendando|2
+el geranio ha pescado una aguja
+le digo algo a inés|2
+le digo algo a paco|2
+le digo algo a remedios|2
+le digo algo a pedro|2
+le digo algo a marina|2
+le digo algo a tu madre|2
+quieres que le diga algo
+tienes algún recado
+paco dice que el bollo está en la ventana|2
+paco dice que no hay prisa
+inés dice que la esperes en el banco|2
+inés dice que termina tarde
+pedro dice que el muelle sigue recto|2
+pedro dice que te guarda el café bueno
+remedios dice que te cuides|2
+remedios dice que está torcido
+tu madre dice que te abrigues|2
+tu madre dice que te pongas la chaqueta
+marina dice que ya ha vuelto|2
+ya se lo he dicho|2
+hoy se celebra algo|2
+de quién es el santo hoy
+felicidades|3
+felicidades hoy es tu santo|2
+feliz santo|2
+me vendes ese bollo de la ventana|2
+qué nombre tiene|2
+para quién es ese bollo
+paco e inés son novios|2
+paco es tu novio|2
+inés es tu novia|2
+paco sale con inés
+paco e inés salen juntos
+estás enamorado de inés
+estás enamorada de paco
+tienes novio|2
+tienes novia|2
+estás casado
+estás casada
+quién es tu marido
+quién es tu mujer
+cómo conociste a tu marido
+cómo conociste a tu mujer
+cómo se llama tu suegra
+quién es tu suegro
+te llevas bien con tu suegra|2
+tienes cuñados
+quién es tu cuñado|2
+quién es tu cuñada|2
+tienes yerno
+tienes nuera
+eres viuda|2
+eres viudo
+por qué discutes con pedro|2
+por qué discutes con remedios|2
+pedro y remedios se llevan bien|2
+pedro y remedios discuten por el muelle
+el muelle está torcido porque se dobla hacia el norte|2
+el muelle está recto porque lo hizo tu padre|2
+está torcido porque lo he visto
+está recto porque tiene dos dedos nada más
+dos dedos no es torcido
+no estás sola|2
+estoy contigo
+elías era tu marido
+la echas de menos
+le echas de menos
+lo echas de menos
+echo de menos a mi familia|2
+echo de menos a mi madre
+me llevo bien con todos
+me llevo bien con marina
+me llevo mal con mi cuñado
+yo creo que se quieren
+yo creo que te quiere
+yo creo que se llevan bien
+dile que te gusta
+dile que la quieres
+regálale una flor
+uno se enamora despacio
+uno se enamora deprisa
+salís juntos
+estáis sentados
 es segura la cuerda del lago|3
 la cuerda del lago|2
 el cordel

@@ -1,0 +1,474 @@
+N001|remedios|Cuidado con el escalón. El mío también cuenta.|parejas-dane.js
+N002|remedios|Una red de mi hija. El pez entra, mira y sale. Hay que quitarle esa costumbre.|parejas-dane.js
+N003|remedios|Ciento treinta y tres. Todos dicen ciento treinta y dos, porque se saltan el mío.|parejas-dane.js
+N004|remedios|Buenas. La cuesta hoy también es larga.|parejas-dane.js
+N005|remedios|Ese escalón también cuenta.|parejas-dane.js
+N006|remedios|Buenos días. El viento viene del norte. Me lo dice el molino.|parejas-dane.js
+N007|remedios|Remedios. La madre de Marina.|parejas-dane.js
+N008|remedios|Remiendo redes. Los peces las rompen, mi hija las trae y yo no digo nada.|parejas-dane.js
+N009|remedios|Aquí, en el número cinco de la cuesta. Sobre roca dura.|parejas-dane.js
+N010|remedios|Sesenta y dos. Los mismos que Pedro, pero mejor llevados.|parejas-dane.js
+N011|remedios|Mi hija, Marina. Y Elías, mi marido, que ya no está.|parejas-dane.js
+N012|remedios|De esta misma cuesta. He subido mucho y no he llegado lejos.|parejas-dane.js
+N013|remedios|Sardinas con pan. Las trae mi hija y las frío yo.|parejas-dane.js
+N014|remedios|a las seis.|parejas-dane.js
+N015|remedios|A una noche sin luz en el faro.|parejas-dane.js
+N016|remedios|Que Pedro diga una vez «tienes razón»|parejas-dane.js
+N017|remedios|Sardinas en sal y pan duro. Con eso y con hilo se pasa el invierno.|parejas-dane.js
+N018|remedios|En un barreño, detrás de la cortina. Y no se mira.|parejas-dane.js
+N019|remedios|Un geranio. De la olla no me pidas nada. De la planta, un esqueje.|parejas-dane.js
+N020|remedios|No. Bastante tengo con las palomas en la sábana.|parejas-dane.js
+N021|remedios|Dice que se abriga. No se abriga.|parejas-dane.js
+N022|remedios|Cabezota. Hace buen café y malos muelles.|parejas-dane.js
+N023|remedios|Quería la olla del geranio. Le di un esqueje. Seguimos siendo amigas.|parejas-dane.js
+N024|remedios|Me llama abuela. Ya le he dicho que no. Sigue.|parejas-dane.js
+N025|remedios|Me pidió perdón por las palomas. Las palomas, no.|parejas-dane.js
+N026|remedios|Mira esta casa como quien mira un tren. Ya se bajará de él.|parejas-dane.js
+N027|remedios|Sube con las cartas y baja con prisa. Abajo hay un bollo.|parejas-dane.js
+N028|remedios|Se pone rojo y dice que es el horno.|parejas-dane.js
+N029|remedios|Ciento treinta y tres. El mío también cuenta.|parejas-dane.js
+N030|remedios|Los Palomeros. Doce palomas y tres personas. Las palomas las conozco por la ropa.|parejas-dane.js
+N031|mar|Es mi madre. Pregunta poco y lo sabe todo.|parejas-dane.js
+N032|pedro|Dice que el muelle está torcido. Lleva años diciéndolo y todavía viene a tomar café.|parejas-dane.js
+N033|rosa|Me dio un esqueje de su geranio. La olla, no me la da.|parejas-dane.js
+N034|trini|Es mi abuela de repuesto. Ella todavía no lo sabe.|parejas-dane.js
+N035|ines|Cuenta un escalón más que todos. El suyo.|parejas-dane.js
+N036|salva|Lava la sábana otra vez y no dice nada. Le tengo más respeto que a la fábrica.|parejas-dane.js
+N037|remedios|Remiendo redes. Marina me paga y yo me hago la ofendida. Luego cojo las monedas.|parejas-dane.js
+N038|remedios|Mi madre me enseñó a remendar. Redes y penas, con el mismo hilo.|parejas-dane.js
+N039|remedios|Mi padre hablaba poco. De él lo he sacado.|parejas-dane.js
+N040|remedios|No tengo hermanos. Tengo vecinos, y también opinan.|parejas-dane.js
+N041|remedios|Una hija, Marina. Dice que se abriga. No se abriga.|parejas-dane.js
+N042|remedios|Soy viuda. Elías, mi marido, era pescador. Hace doce años que no me contradice nadie en casa.|parejas-dane.js
+N043|remedios|¿Nietos? Trini dice que es mi nieta. Yo no he firmado nada.|parejas-dane.js
+N044|remedios|¿Un yerno? Pregúntaselo a mi hija, y luego me cuentas la cara que pone.|parejas-dane.js
+N045|carmen|Ramón, el hermano de Benito, es mi cuñado. Se marchó por el ruido. Del molino, digo.|parejas-dane.js
+N046|rosa|Andrés es mi cuñado. Vino a por agua y se llevó a mi hermana.|parejas-dane.js
+N047|nuria|Mi cuñada, Angelines, tiene ascensor. Me lo recuerda en cada foto.|parejas-dane.js
+N048|salva|Tengo dos cuñados, los hermanos de Nuria. Ninguno sabe nadar y los dos opinan del mar.|parejas-dane.js
+N049|benito|¿Yerno yo? Trini tiene seis años. El yerno soy yo, y de Amparo.|parejas-dane.js
+N050|carmen|No tengo yerno ni nuera. La nuera soy yo. Fermín, mi suegro, me llamaba «hija»|parejas-dane.js
+N051|nuria|La nuera soy yo, de Virtudes. Y nos llevamos bien, que conste.|parejas-dane.js
+N052|salva|El yerno soy yo. A mi suegra le hablo de usted, por si acaso.|parejas-dane.js
+N053|paco|No tengo novia. Tengo… una clienta fija. No me mires así, que es el horno.|parejas-dane.js
+N054|ines|¿Paco, mi novio? Todavía no. … ¿He dicho «todavía»? Olvídalo. Es un bollo, nada más.|parejas-dane.js
+N055|każda postać|Remedios es la madre de Marina y la viuda de Elías. Vive en la cuesta y cuenta un escalón más que nadie.|parejas-dane.js
+N056|remedios|Hola. Siéntate, que el banco es de piedra y no se queja.|parejas-dane.js
+N057|remedios|¿Has contado los escalones? No me digas cuántos. Falta uno.|parejas-dane.js
+N058|remedios|El mío. Siempre es el mío.|parejas-dane.js
+N059|remedios|El mar ya me lo sé de memoria. El molino, cada día gira de otra manera.|parejas-dane.js
+N060|remedios|Esta red tiene más agujeros que red.|parejas-dane.js
+N061|remedios|Tres palomas en la sábana. Una más y les cobro.|parejas-dane.js
+N062|remedios|Buenos días. Anoche vi la luz del faro. Entonces, buenos días.|parejas-dane.js
+N063|remedios|A esta hora la cuesta es toda sombra. Se cose mejor.|parejas-dane.js
+N064|remedios|La luz del faro está encendida. Mi hija ha llegado. Ya puedo dormir.|parejas-dane.js
+N065|remedios|Tú vienes sin prisa. Eso me gusta.|parejas-dane.js
+N066|remedios|Espera. Tengo el hilo en la boca.|parejas-dane.js
+N067|remedios|¿Otra vez tú? Bueno. El banco es largo.|parejas-dane.js
+N068|remedios|Con niebla no veo el molino. Lo oigo. También vale.|parejas-dane.js
+N069|remedios|Patatas con pimiento. Elías les ponía demasiada sal. Yo les pongo la justa y las echo de menos saladas.|parejas-dane.js
+N070|remedios|Sopa de cebolla. Aquí se llora solo por la cebolla, y poco.|parejas-dane.js
+N071|remedios|Me he quedado sin hilo. Y la red tiene un agujero del tamaño de un atún.|parejas-dane.js
+N072|remedios|Tu hilo ya está en el mar. Ha pescado tres doradas. Toma, un poco de menta.|parejas-dane.js
+N073|remedios|No me queda jabón. Las palomas gastan más que yo.|parejas-dane.js
+N074|remedios|La sábana está limpia. De momento. Gracias por el jabón.|parejas-dane.js
+N075|remedios|¿Para mí? No hacía falta. … No, no te lo devuelvo.|parejas-dane.js
+N076|remedios|Toma. Contadas, y una más por la cuesta.|parejas-dane.js
+N077|remedios|Abro. Que entre el molino.|parejas-dane.js
+N078|remedios|Cierro. El faro ya está encendido.|parejas-dane.js
+N079|remedios|Llueve. La ventana. Y la sábana.|parejas-dane.js
+N080|remedios|Porque una casa cerrada huele a pena.|parejas-dane.js
+N081|remedios|Las palomas han dejado mi sábana en paz. Va a llover.|parejas-dane.js
+N082|remedios|Este banco lo puso mi marido. Está recto. Eso sí que está recto.|parejas-dane.js
+N083|remedios|Te sigo. Pero despacio, que la cuesta no se acaba.|parejas-dane.js
+N084|remedios|Te llevo {a}. Y no corras.|parejas-dane.js
+N085|remedios|Trae. He subido más peso y con peor cara.|parejas-dane.js
+N086|remedios|Dime. Si es para el muelle, no.|parejas-dane.js
+N087|remedios|¿Quién es? Si eres paloma, no.|parejas-dane.js
+N088|remedios|Pasa. Límpiate los pies y siéntate, por ese orden.|parejas-dane.js
+N089|remedios|Ahora no. Estoy con un nudo.|parejas-dane.js
+N090|remedios|Contigo, no. Cuando se me pase.|parejas-dane.js
+N091|remedios|¿A estas horas? ¿Le ha pasado algo a mi hija?|parejas-dane.js
+N092|remedios|¡Eh! La puerta sirve para llamar.|parejas-dane.js
+N093|remedios|¿Quién anda ahí? Tengo una aguja muy larga.|parejas-dane.js
+N094|remedios|Bueno. Por lo menos no mientes. La próxima vez, llama.|parejas-dane.js
+N095|remedios|Abierta, sí. Para el aire. Tú no eres aire.|parejas-dane.js
+N096|remedios|¿Rosa? Vendría por la olla. No está. La olla, digo. No se la doy.|parejas-dane.js
+N097|remedios|¿Una cuchara? Coge la de madera. Y la devuelves.|parejas-dane.js
+N098|remedios|Es tarde. Baja despacio, que los escalones no se ven.|parejas-dane.js
+N099|remedios|¿Marina? ¿Eres tú?|parejas-dane.js
+N100|remedios|Nada. El viento, que cuenta los escalones.|parejas-dane.js
+N101|remedios|Ya está la luz del faro. Buenas noches.|parejas-dane.js
+N102|remedios|Está torcido.|parejas-dane.js
+N103|pedro|¿El café?|parejas-dane.js
+N104|remedios|El muelle.|parejas-dane.js
+N105|pedro|No lo estás mirando.|parejas-dane.js
+N106|remedios|No me hace falta. Lo tengo en la cabeza.|parejas-dane.js
+N107|pedro|Pues en la cabeza lo tienes torcido.|parejas-dane.js
+N108|pedro|¿Tú qué dices? ¿Recto o torcido?|parejas-dane.js
+N109|remedios|A esa silla le falta una mano.|parejas-dane.js
+N110|pedro|Tiene las cuatro patas.|parejas-dane.js
+N111|remedios|De cera, digo.|parejas-dane.js
+N112|pedro|Le doy los domingos.|parejas-dane.js
+N113|remedios|Teresa le daba los sábados.|parejas-dane.js
+N114|pedro|… Los sábados, entonces.|parejas-dane.js
+N115|pedro|Ayer le puse el nivel al muelle.|parejas-dane.js
+N116|remedios|¿Y qué dijo?|parejas-dane.js
+N117|pedro|La burbuja, en el centro.|parejas-dane.js
+N118|remedios|La burbuja también es amiga tuya.|parejas-dane.js
+N119|pedro|La burbuja no tiene amigos.|parejas-dane.js
+N120|remedios|Como tú, si sigues así.|parejas-dane.js
+N121|remedios|Cinco dedos hacia el norte.|parejas-dane.js
+N122|pedro|Dos.|parejas-dane.js
+N123|remedios|Ah. Entonces, torcido está.|parejas-dane.js
+N124|pedro|Dos dedos no es torcido. Es carácter.|parejas-dane.js
+N125|remedios|Mi marido lo llamaba de otra manera.|parejas-dane.js
+N126|pedro|Tu marido decía que su barca estaba recta.|parejas-dane.js
+N127|remedios|¿Dos dedos es torcido o no es torcido?|parejas-dane.js
+N128|pedro|Ha llegado un sobre de Montse.|parejas-dane.js
+N129|remedios|¿Y qué dice tu hija?|parejas-dane.js
+N130|pedro|Las letras, nada. La foto, sí. Jordi está más alto que la puerta.|parejas-dane.js
+N131|remedios|Dile que la echas de menos.|parejas-dane.js
+N132|pedro|Ya lo sabe.|parejas-dane.js
+N133|remedios|No lo sabe. Los hijos creen que lo saben las sillas.|parejas-dane.js
+N134|pedro|… La echo de menos. Mucho.|parejas-dane.js
+N135|pedro|¿Y tú, a quién echas de menos?|parejas-dane.js
+N136|remedios|Dicen que Paco sale con alguien.|parejas-dane.js
+N137|pedro|¿Quién lo dice?|parejas-dane.js
+N138|remedios|El bollo de la ventana.|parejas-dane.js
+N139|pedro|Un bollo no habla.|parejas-dane.js
+N140|remedios|Ese, sí. Y dice «guapa».|parejas-dane.js
+N141|pedro|Yo a Teresa le hice una silla. También hablaba.|parejas-dane.js
+N142|remedios|Anoche oí crujir el muelle.|parejas-dane.js
+N143|pedro|Desde tu casa no se oye.|parejas-dane.js
+N144|remedios|Yo lo oigo.|parejas-dane.js
+N145|pedro|¿Y qué dice?|parejas-dane.js
+N146|remedios|«Ay, qué torcido estoy.»|parejas-dane.js
+N147|pedro|Eso es tu rodilla, mujer.|parejas-dane.js
+N148|pedro|Te apuesto un café a que está recto.|parejas-dane.js
+N149|remedios|Ya me debes once.|parejas-dane.js
+N150|pedro|Nueve.|parejas-dane.js
+N151|remedios|¿Los cuentas?|parejas-dane.js
+N152|pedro|Los hago.|parejas-dane.js
+N153|remedios|Pues haz otro. Este ya se ha acabado.|parejas-dane.js
+N154|remedios|El café está bueno.|parejas-dane.js
+N155|pedro|¿Te encuentras bien?|parejas-dane.js
+N156|remedios|El café, he dicho. El muelle sigue igual.|parejas-dane.js
+N157|pedro|Menos mal. Me habías asustado.|parejas-dane.js
+N158|remedios|Si un día te doy la razón, llama al médico.|parejas-dane.js
+N159|pedro|Refresca. En la cuesta hace viento. Cuídate.|parejas-dane.js
+N160|remedios|Cuídate tú, que tienes serrín en las orejas.|parejas-dane.js
+N161|pedro|¿Pasado mañana, a la misma hora?|parejas-dane.js
+N162|remedios|Si el muelle sigue torcido, sí.|parejas-dane.js
+N163|pedro|Entonces no vienes.|parejas-dane.js
+N164|remedios|A las cuatro y cuarto. Y más caliente.|parejas-dane.js
+N165|pedro|Buenos días, vecina. ¿Te arreglo ese escalón?|parejas-dane.js
+N166|remedios|¿Qué le pasa a mi escalón?|parejas-dane.js
+N167|pedro|Baila un poco.|parejas-dane.js
+N168|remedios|A su edad, que baile.|parejas-dane.js
+N169|remedios|Vas sin sombrero. Con este sol.|parejas-dane.js
+N170|pedro|Ya soy mayor, Remedios.|parejas-dane.js
+N171|remedios|Eso me preocupa. Toma agua, anda.|parejas-dane.js
+N172|pedro|Gracias. … Está fresca. Como tú.|parejas-dane.js
+N173|remedios|Hija mía, abrígate, que en el faro hay corriente.|parejas-dane.js
+N174|mar|Mamá, que no hace frío.|parejas-dane.js
+N175|remedios|El frío no avisa.|parejas-dane.js
+N176|mar|Esta noche voy al faro, no al polo.|parejas-dane.js
+N177|remedios|Con chaqueta.|parejas-dane.js
+N178|mar|… Con chaqueta.|parejas-dane.js
+N179|mar|Te traigo otra red, mamá.|parejas-dane.js
+N180|remedios|¿Qué le has hecho?|parejas-dane.js
+N181|mar|Un pulpo. No estaba de acuerdo.|parejas-dane.js
+N182|remedios|Mañana la tienes. ¿Has comido?|parejas-dane.js
+N183|mar|Casi me como el pulpo.|parejas-dane.js
+N184|remedios|Un pulpo que se va no es una comida.|parejas-dane.js
+N185|mar|Mamá, ¿ayer estuviste con Pedro?|parejas-dane.js
+N186|remedios|Estuve con el muelle.|parejas-dane.js
+N187|mar|Desde el taller no se ve el muelle.|parejas-dane.js
+N188|remedios|Por eso discutimos.|parejas-dane.js
+N189|mar|Os lleváis muy bien.|parejas-dane.js
+N190|remedios|Nos llevamos fatal. Cada dos días.|parejas-dane.js
+N191|mar|¿Tú crees que se llevan bien?|parejas-dane.js
+N192|remedios|¿Y cuándo me traes un yerno?|parejas-dane.js
+N193|mar|Te traigo sardinas.|parejas-dane.js
+N194|remedios|Las sardinas no arreglan una puerta.|parejas-dane.js
+N195|mar|Un yerno, a lo mejor, tampoco.|parejas-dane.js
+N196|remedios|Eso es verdad. Deja las sardinas.|parejas-dane.js
+N197|trini|Hola, abuela.|parejas-dane.js
+N198|remedios|No soy tu abuela.|parejas-dane.js
+N199|trini|Ya. Pero tienes cara de abuela.|parejas-dane.js
+N200|remedios|¿Y cómo es esa cara?|parejas-dane.js
+N201|trini|De tener galletas.|parejas-dane.js
+N202|remedios|… Queda una.|parejas-dane.js
+N203|trini|¿Verdad que tiene cara de abuela?|parejas-dane.js
+N204|trini|Pepa te quiere.|parejas-dane.js
+N205|remedios|¿Y tú?|parejas-dane.js
+N206|trini|Yo también te quiero. Pero un poco menos que a la galleta.|parejas-dane.js
+N207|remedios|Por lo menos no mientes.|parejas-dane.js
+N208|trini|¿A ti quién te dice «te quiero»?|parejas-dane.js
+N209|remedios|Tú. Hace un momento.|parejas-dane.js
+N210|remedios|¿Y tu novio, qué tal?|parejas-dane.js
+N211|ines|No tengo novio, Remedios.|parejas-dane.js
+N212|remedios|Pues alguien te guarda un bollo todos los días.|parejas-dane.js
+N213|ines|Eso es un bollo.|parejas-dane.js
+N214|remedios|Elías empezó con una sardina.|parejas-dane.js
+N215|ines|¿Y cómo acabó?|parejas-dane.js
+N216|remedios|En boda. Olía un poco.|parejas-dane.js
+N217|ines|¿Y usted cómo se enamoró de Elías?|parejas-dane.js
+N218|remedios|Despacio. Primero me caía mal.|parejas-dane.js
+N219|ines|¿Y después?|parejas-dane.js
+N220|remedios|Después me caía mal y lo echaba de menos.|parejas-dane.js
+N221|ines|¿Y se casó con él?|parejas-dane.js
+N222|remedios|Era la única manera de seguir discutiendo.|parejas-dane.js
+N223|remedios|¿Tú crees que uno se enamora deprisa o despacio?|parejas-dane.js
+N224|nuria|Ven aquí. Tienes cal en la nariz.|parejas-dane.js
+N225|salva|Es para estar guapo.|parejas-dane.js
+N226|nuria|Estás blanco.|parejas-dane.js
+N227|salva|Dame un beso.|parejas-dane.js
+N228|nuria|Primero, lávate.|parejas-dane.js
+N229|salva|¿Y después?|parejas-dane.js
+N230|nuria|Después, dos.|parejas-dane.js
+N231|salva|He soñado con tu madre.|parejas-dane.js
+N232|nuria|¿Y qué te decía?|parejas-dane.js
+N233|salva|«Yerno, ¿y el ascensor?»|parejas-dane.js
+N234|nuria|¿Y tú qué le contestas a tu suegra?|parejas-dane.js
+N235|salva|«Tiene usted razón, Pilar.»|parejas-dane.js
+N236|nuria|A mí nunca me dices usted.|parejas-dane.js
+N237|salva|A ti te doy la razón sin usted.|parejas-dane.js
+N238|salva|No te enfades.|parejas-dane.js
+N239|nuria|¿Qué has roto?|parejas-dane.js
+N240|salva|Nada. … Un cubo.|parejas-dane.js
+N241|nuria|¿El nuevo?|parejas-dane.js
+N242|salva|Ya no es nuevo.|parejas-dane.js
+N243|nuria|Menos mal que no arreglas barcos.|parejas-dane.js
+N244|salva|Lola me ha preguntado si somos recién casados.|parejas-dane.js
+N245|nuria|¿Y qué le has dicho?|parejas-dane.js
+N246|salva|Que sí. Con un hijo de once años.|parejas-dane.js
+N247|nuria|¿Y qué ha dicho ella?|parejas-dane.js
+N248|salva|Que crecen muy deprisa.|parejas-dane.js
+N249|paco|¿Está libre?|parejas-dane.js
+N250|ines|Este lado, sí.|parejas-dane.js
+N251|paco|¿Y el otro?|parejas-dane.js
+N252|ines|El otro es mío.|parejas-dane.js
+N253|paco|Entonces me quedo con el mío.|parejas-dane.js
+N254|ines|Ya tienes un lado, Paco. Enhorabuena.|parejas-dane.js
+N255|ines|Mi abuela contaba los días. Yo cuento ventanas.|parejas-dane.js
+N256|paco|¿Cuántas hay encendidas?|parejas-dane.js
+N257|ines|Seis. La tuya está apagada.|parejas-dane.js
+N258|paco|Es que estoy aquí.|parejas-dane.js
+N259|ines|Ya. Por eso no la enciendas.|parejas-dane.js
+N260|ines|María dice que estamos saliendo.|parejas-dane.js
+N261|paco|¿Saliendo de dónde?|parejas-dane.js
+N262|ines|Saliendo juntos, Paco.|parejas-dane.js
+N263|paco|Ah. ¿Y salimos?|parejas-dane.js
+N264|ines|Estamos sentados.|parejas-dane.js
+N265|paco|Por algo se empieza.|parejas-dane.js
+N266|ines|¿Y tú qué opinas? ¿Salimos o estamos sentados?|parejas-dane.js
+N267|paco|Mañana madrugo.|parejas-dane.js
+N268|ines|Madrugas siempre.|parejas-dane.js
+N269|paco|Sí. Lo digo para no irme todavía.|parejas-dane.js
+N270|ines|Pues quédate cinco minutos.|parejas-dane.js
+N271|paco|¿De los tuyos o de los del horno?|parejas-dane.js
+N272|ines|De los míos. Son más largos.|parejas-dane.js
+N273|ines|¿Cierras ya?|parejas-dane.js
+N274|paco|El horno, sí. La puerta, también. Espera, que me quito la harina.|parejas-dane.js
+N275|ines|Déjala. Así no te pierdo.|parejas-dane.js
+N276|paco|He limpiado los zapatos.|parejas-dane.js
+N277|ines|¿Para andar por la tierra?|parejas-dane.js
+N278|paco|Para andar contigo.|parejas-dane.js
+N279|ines|Desde aquí se ve todo.|parejas-dane.js
+N280|paco|Yo no veo el horno.|parejas-dane.js
+N281|ines|El horno está detrás.|parejas-dane.js
+N282|paco|Por eso. Está solo.|parejas-dane.js
+N283|ines|Cinco minutos, Paco. El pan no se escapa.|parejas-dane.js
+N284|paco|El pan, no.|parejas-dane.js
+N285|paco|¿Tú te irías en un barco?|parejas-dane.js
+N286|ines|A mí el agua me da miedo.|parejas-dane.js
+N287|paco|Menos mal.|parejas-dane.js
+N288|ines|¿Menos mal?|parejas-dane.js
+N289|paco|Por los bollos. Digo.|parejas-dane.js
+N290|ines|Claro. Pobres bollos.|parejas-dane.js
+N291|ines|¿Volvemos por el camino corto o por el largo?|parejas-dane.js
+N292|paco|¿Cuál es el largo?|parejas-dane.js
+N293|ines|El que no conocemos.|parejas-dane.js
+N294|paco|Conozco todos los caminos.|parejas-dane.js
+N295|ines|Entonces, el que se te olvide.|parejas-dane.js
+N296|paco|… Se me ha olvidado el corto.|parejas-dane.js
+N297|ines|Llego tarde. ¿Me perdonas?|parejas-dane.js
+N298|paco|El bollo, sí. Está frío, pero te perdona.|parejas-dane.js
+N299|ines|¿Y tú?|parejas-dane.js
+N300|paco|Yo… yo no estoy frío.|parejas-dane.js
+N301|ines|Te has puesto rojo.|parejas-dane.js
+N302|paco|Es el horno.|parejas-dane.js
+N303|ines|El horno está dentro, Paco.|parejas-dane.js
+N304|paco|Ayer no viniste.|parejas-dane.js
+N305|ines|Había muchos sobres.|parejas-dane.js
+N306|paco|Me sobró un bollo.|parejas-dane.js
+N307|ines|Se lo das a Nico.|parejas-dane.js
+N308|paco|No es eso. Me haces falta. … Para probarlo, digo.|parejas-dane.js
+N309|ines|Claro. Para probarlo.|parejas-dane.js
+N310|paco|Buenos días, guapa. … Digo, Inés.|parejas-dane.js
+N311|ines|¿Qué has dicho?|parejas-dane.js
+N312|paco|Buenos días.|parejas-dane.js
+N313|ines|Después.|parejas-dane.js
+N314|paco|Inés.|parejas-dane.js
+N315|ines|En medio, Paco.|parejas-dane.js
+N316|paco|En medio hacía mucho calor.|parejas-dane.js
+N317|kram|¿Qué te pongo, corazón?|parejas-dane.js
+N318|ines|Dos limones.|parejas-dane.js
+N319|kram|¿Solo dos? Tienes cara de cuatro.|parejas-dane.js
+N320|ines|Tengo cara de dos, Lola.|parejas-dane.js
+N321|kram|Lo que tú digas, corazón. Tres monedas.|parejas-dane.js
+N322|ines|A todo el mundo le dices «corazón».|parejas-dane.js
+N323|kram|Al que compra, sí.|parejas-dane.js
+N324|carmen|Benito, cariño, la harina.|parejas-dane.js
+N325|benito|¿Qué harina?|parejas-dane.js
+N326|carmen|La que llevas en la cabeza.|parejas-dane.js
+N327|benito|Mi amor, eso son años.|parejas-dane.js
+N328|carmen|Pues los años se sacuden en la puerta, cariño.|parejas-dane.js
+N329|trini|Papá es un bollo.|parejas-dane.js
+N330|carmen|Hijo mío, ¿otra vez sin zapatos?|parejas-dane.js
+N331|nico|Los zapatos están bien, mamá.|parejas-dane.js
+N332|carmen|¿Y dónde están?|parejas-dane.js
+N333|nico|En el río. Pero están bien.|parejas-dane.js
+N334|benito|Eso me lo decía Ramón.|parejas-dane.js
+N335|carmen|Hijo mío. … Mañana vamos a por ellos.|parejas-dane.js
+N336|trini|Me duele la barriga.|parejas-dane.js
+N337|carmen|Ay, mi vida. ¿Cuántas galletas?|parejas-dane.js
+N338|trini|Una.|parejas-dane.js
+N339|carmen|¿Una, mi vida?|parejas-dane.js
+N340|trini|Una y sus tres hermanas.|parejas-dane.js
+N341|nico|Eso es una familia.|parejas-dane.js
+N342|nico|¿Qué es un cuñado?|parejas-dane.js
+N343|carmen|El hermano de mi marido. Ramón es mi cuñado.|parejas-dane.js
+N344|nico|¿Y para papá?|parejas-dane.js
+N345|benito|Para mí es mi hermano. Depende de quién pregunta.|parejas-dane.js
+N346|trini|¿Y para Pepa?|parejas-dane.js
+N347|carmen|Para Pepa, su tío abuelo.|parejas-dane.js
+N348|nuria|Tesoro, a la cama.|parejas-dane.js
+N349|quique|Me faltan dos.|parejas-dane.js
+N350|nuria|¿Dos qué, tesoro?|parejas-dane.js
+N351|quique|Una página y un beso.|parejas-dane.js
+N352|nuria|Empieza por el beso.|parejas-dane.js
+N353|salva|¿Y para mí no hay?|parejas-dane.js
+N354|nuria|Para ti hay un cubo de cal.|parejas-dane.js
+N355|paco|Una pregunta de… harina. ¿Cómo se le dice a alguien que te gusta?|parejas-dane.js
+N356|paco|¿Así, de golpe? … Uf. Primero le doy el bollo.|parejas-dane.js
+N357|paco|«Guapa». Eso ya se me escapó una vez. Casi quemo el pan.|parejas-dane.js
+N358|paco|Con pan. ¡Eso ya lo hago! Entonces voy bien, ¿no?|parejas-dane.js
+N359|paco|Despacio. Como la masa. Eso lo entiendo.|parejas-dane.js
+N360|paco|Nada. Eso es lo que digo yo, y mira.|parejas-dane.js
+N361|paco|Lo apunto. Es para un amigo. Que hace pan.|parejas-dane.js
+N362|paco|¿Yo? Yo guardo un bollo. Es más fácil que hablar.|parejas-dane.js
+N363|paco|Casi se lo digo. Me ha salido «buenos días». Pero muy sentido. Toma, un bollo.|parejas-dane.js
+N364|ines|Si alguien te guarda un bollo cada día, ¿qué significa?|parejas-dane.js
+N365|ines|¿Tú crees? … No, no. Será que le sobran.|parejas-dane.js
+N366|ines|Amable, sí. Es muy amable. Todos los días. A la misma hora.|parejas-dane.js
+N367|ines|Eso digo yo. Un bollo es un bollo.|parejas-dane.js
+N368|ines|Yo también le doy muchas vueltas. En la bicicleta se piensa mucho.|parejas-dane.js
+N369|ines|¿Yo? Yo creo que significa «buenos días». Pero dicho con azúcar.|parejas-dane.js
+N370|paco|Inés me ha preguntado qué le has contado. ¡Yo no he dicho nada! ¿Tú has dicho algo?|parejas-dane.js
+N371|pedro|Tú que vienes de fuera: ¿mi muelle está recto o torcido?|parejas-dane.js
+N372|pedro|¡Recto, y con motivo! Eso se lo tienes que decir a Remedios. A mí no me escucha.|parejas-dane.js
+N373|pedro|Has hablado con Remedios. No me digas que no.|parejas-dane.js
+N374|pedro|Recto. Gracias. ¿Y por qué? Necesito un «porque» para discutir.|parejas-dane.js
+N375|pedro|¿Torcido? ¿Y por qué? Dime «porque…».|parejas-dane.js
+N376|pedro|Vale, pero ¿recto o torcido?|parejas-dane.js
+N377|pedro|Eso es diplomacia. Mi mujer también la tenía.|parejas-dane.js
+N378|pedro|No te escapes. ¿Recto o torcido?|parejas-dane.js
+N379|pedro|¿Yo? Recto. Dos dedos no cuentan.|parejas-dane.js
+N380|pedro|Se lo dije a Remedios: «Ya somos dos». Me contestó: «Dos torcidos». Toma, madera.|parejas-dane.js
+N381|pedro|He vuelto a medir. Dos dedos. No se lo cuentes a Remedios.|parejas-dane.js
+N382|remedios|Pedro va diciendo que tú estás de su parte. ¿Y por qué? No, no me lo digas.|parejas-dane.js
+N383|remedios|Le has dicho a Pedro que está torcido. A la cara. Siéntate, que hay café.|parejas-dane.js
+N384|remedios|Tú has bajado al muelle. ¿Está recto o está torcido?|parejas-dane.js
+N385|remedios|Torcido, y con un porque. Así se discute. Baja y díselo a Pedro.|parejas-dane.js
+N386|remedios|Un porque malísimo. Pero es un porque. Pedro te va a invitar a café.|parejas-dane.js
+N387|remedios|Eso digo yo. ¿Y por qué? Dime «porque…».|parejas-dane.js
+N388|remedios|¿Recto? ¿Y por qué? Dime «porque…».|parejas-dane.js
+N389|remedios|Bonito porque. ¿Pero recto o torcido?|parejas-dane.js
+N390|remedios|Pues baja y míralo. Yo de aquí no me muevo.|parejas-dane.js
+N391|remedios|Eso no me contesta. ¿Recto o torcido?|parejas-dane.js
+N392|remedios|¿Yo? Torcido. Mi marido lo decía cada mañana, y luego amarraba la barca.|parejas-dane.js
+N393|remedios|Pedro ya sabe lo que piensas del muelle. El café de hoy ha salido amargo. Toma, menta.|parejas-dane.js
+N394|remedios|«Recto», dijiste. No, no me he enfadado. Me he acordado.|parejas-dane.js
+N395|pedro|Remedios dice que tú también lo ves torcido. ¡Dos contra uno!|parejas-dane.js
+N396|pedro|Me han dicho que me has defendido el muelle. Delante de Remedios. Eso es valor.|parejas-dane.js
+N397|remedios|Esta mañana he puesto dos tazas. Una era para nadie. ¿Qué se dice en estos casos?|parejas-dane.js
+N398|remedios|Gracias. Eso se dice, sí. Y luego se friegan las dos tazas.|parejas-dane.js
+N399|remedios|Elías. Qué bien suena, cuando lo dice otra persona.|parejas-dane.js
+N400|remedios|Eso también vale. Mañana pongo dos tazas otra vez. Y no será por error.|parejas-dane.js
+N401|remedios|Sí. Lo echo de menos. Más por la mañana.|parejas-dane.js
+N402|remedios|Nada. A veces es lo mejor. Siéntate.|parejas-dane.js
+N403|remedios|No es fácil. Con «lo siento» basta.|parejas-dane.js
+N404|remedios|¿Yo? Yo digo «buenos días» a las dos tazas. Solo contesta una.|parejas-dane.js
+N405|remedios|Hoy he puesto dos tazas. Una es para ti. No hagas ruido, que me gusta.|parejas-dane.js
+N406|mar|Mi madre dice que el otro día supiste qué decir. Eso no lo sabe casi nadie. Gracias.|parejas-dane.js
+N407|remedios|¿Con quién te llevas bien en este pueblo?|parejas-dane.js
+N408|remedios|¿Con Pedro? Yo me llevo mal con él desde hace años. Es estupendo.|parejas-dane.js
+N409|remedios|Con mi hija. Entonces dile que se abrigue. A ti igual te hace caso.|parejas-dane.js
+N410|remedios|¿Conmigo? Vaya. Tengo que ser más antipática.|parejas-dane.js
+N411|remedios|Con todo el mundo no se lleva bien ni el pan.|parejas-dane.js
+N412|remedios|Con nadie. Eso también lo decía yo. Siéntate.|parejas-dane.js
+N413|remedios|Bien. Llevarse bien es no tener que explicarse.|parejas-dane.js
+N414|remedios|¿Yo? Me llevo bien con el geranio y mal con el muelle.|parejas-dane.js
+N415|paco|¿A Inés? … Dile que el bollo está en la ventana. Y que no hay prisa. El bollo espera.|parejas-dane.js
+N416|ines|¿Eso ha dicho? ¿Y se ha puesto rojo? … Voy ahora. Por el bollo.|parejas-dane.js
+N417|paco|¿Se lo has dicho? ¿Y qué cara ha puesto? No, no me lo digas. … Bueno, sí.|parejas-dane.js
+N418|ines|Dile a Paco que hoy termino tarde. Que me espere en el banco. … Si quiere.|parejas-dane.js
+N419|paco|¿En el banco? ¿A mí? … Vale. Voy a quitarme la harina. Toda.|parejas-dane.js
+N420|ines|¿Y qué ha dicho? … ¿Se va a quitar la harina? Uf. Eso es serio.|parejas-dane.js
+N421|pedro|Dile que mañana le guardo el café bueno. Y que el muelle sigue recto. Sobre todo, lo del muelle.|parejas-dane.js
+N422|remedios|Pues dile que su café sigue flojo. … Pero que voy.|parejas-dane.js
+N423|pedro|¿Flojo? ¿Mi café? … ¿Pero ha dicho que viene? Bien. Lo demás no lo he oído.|parejas-dane.js
+N424|remedios|Dile que está torcido. Él ya sabe qué. Y que se cuide, que lo vi toser.|parejas-dane.js
+N425|pedro|¿Que me cuide? ¿Eso ha dicho? … Y el muelle, torcido, claro. Lo primero es nuevo.|parejas-dane.js
+N426|remedios|¿Se lo has dicho? Bien. Es por el muelle, ¿eh? Si él se pone malo, ¿con quién discuto?|parejas-dane.js
+N427|remedios|Dile a mi hija que se abrigue. A mí ya no me oye.|parejas-dane.js
+N428|mar|¿Ahora manda mensajeros? Dile que sí, que llevo la chaqueta. … En la barca. Pero la llevo.|parejas-dane.js
+N429|remedios|¿Dice que la lleva? … En la barca, seguro. Conozco a mi hija.|parejas-dane.js
+N430|mar|Dile a mi madre que ya he vuelto. Lo pregunta cada noche.|parejas-dane.js
+N431|remedios|Bien. … No estaba preocupada. Siéntate un momento, anda.|parejas-dane.js
+N432|mar|¿Y ha dicho que no estaba preocupada? Entonces estaba preocupada. Gracias.|parejas-dane.js
+N433|benito|¡Te has acordado! Hoy el molino gira gratis. Bueno, como siempre.|parejas-dane.js
+N434|quique|¡Gracias! Contigo van nueve felicidades.|parejas-dane.js
+N435|carmen|¡Gracias! Hoy friega Benito. Ese es mi regalo.|parejas-dane.js
+N436|mar|¡Gracias! Mi madre ya me ha dado una chaqueta. Otra.|parejas-dane.js
+N437|salva|Gracias. En la fábrica, ese día sonaba la sirena igual.|parejas-dane.js
+N438|maria|¡Anda, gracias! Las vacas no me han dicho nada.|parejas-dane.js
+N439|luis|Gracias. Y bien dicho, con las dos admiraciones.|parejas-dane.js
+N440|rosa|¡Ay, gracias, cielo! Ven aquí. Hoy la sopa lleva una cosa más.|parejas-dane.js
+N441|remedios|¿Tú también? Gracias. Pedro me ha traído café a casa. Frío, pero a casa.|parejas-dane.js
+N442|nuria|¡Gracias! Creía que aquí no lo sabía nadie.|parejas-dane.js
+N443|kram|¡Gracias, corazón! Hoy, todo al mismo precio.|parejas-dane.js
+N444|paco|¡Gracias! Inés me ha felicitado a las seis de la mañana. A las seis.|parejas-dane.js
+N445|nico|¡Gracias! ¿Hay tarta?|parejas-dane.js
+N446|luz|Gracias. Hoy enciendo una vela más. No digo para quién.|parejas-dane.js
+N447|każda postać|Gracias, pero hoy no es mi santo. Te las guardo para otro día.|parejas-dane.js
+N448|każda postać|Gracias otra vez. Dos felicidades valen más que una.|parejas-dane.js
+N449|każda postać|No, hoy no es el santo de nadie. Pero se puede desayunar igual.|parejas.js
+N450|każda postać|¿Boda? Despacio. Todavía están con el bollo.|parejas.js
+N451|paco|Ese no. Ese tiene nombre.|parejas-dane.js
+N452|paco|… «Bollo». Se llama «bollo». ¿Quieres una barra?|parejas-dane.js
+N453|każda postać|¿Paco e Inés? Se guardan un bollo y un banco. Lo demás lo dirán ellos.|parejas-dane.js
+N454|paco|¿Quién? ¿Yo? ¿Con…? Se me quema el pan.|parejas-dane.js
+N455|ines|Paseamos. Pasear no es salir. … ¿O sí?|parejas-dane.js
+N456|maria|¿Paco e Inés? Yo no digo nada. Mira el bollo de la ventana y ya está.|parejas-dane.js
+N457|remedios|Él se pone rojo y ella baja la cuesta muy deprisa. Tú verás.|parejas-dane.js
+N458|pedro|Él le guarda un bollo. Yo empecé con una silla. Cada oficio, a su manera.|parejas-dane.js
+N459|rosa|Van despacio. La sopa buena también va despacio.|parejas-dane.js
+N460|trini|Son novios. Lo dice Pepa.|parejas-dane.js
+N461|nico|¡Puaj! Se miran. Mucho.|parejas-dane.js
+N462|luis|Todavía no han conjugado el verbo.|parejas-dane.js
+N463|mar|Ella tiene miedo al agua y él, a hablar. Hacen buena pareja.|parejas-dane.js
+N464|kram|¡Novios, novios! Yo ya tengo el mantel. Bueno, eso es de los dos, no mío.|parejas-dane.js
+N465|każda postać|¿Pedro y Remedios? Discuten por el muelle. Si un día no discuten, me preocupo.|parejas-dane.js
+N466|pedro|No discutimos. Yo tengo razón y ella tarda en verlo.|parejas-dane.js
+N467|remedios|¿Discutir? Yo solo digo que está torcido. El que discute es él.|parejas-dane.js
+N468|mar|Mi madre y Pedro discuten cada dos días. Los otros los pasa preparándose.|parejas-dane.js
+N469|remedios|Me trajo una sardina y me dijo que era para el gato. Yo no tenía gato.|parejas-dane.js
+N470|pedro|Teresa entró a por una silla y me dijo que cojeaba. La silla. Tenía razón.|parejas-dane.js
+N471|carmen|En un baile. Me dejó el vestido blanco de harina y todavía lo guardo.|parejas-dane.js
+N472|benito|En un baile. Le pisé un pie. Ella dice que los dos.|parejas-dane.js
+N473|nuria|En la fábrica. Mi telar se rompía mucho. Él venía mucho. No era el telar.|parejas-dane.js
+N474|salva|Arreglé su telar siete veces en una semana. Estaba bien desde la segunda.|parejas-dane.js
