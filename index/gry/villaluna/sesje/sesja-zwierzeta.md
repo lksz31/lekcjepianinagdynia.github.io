@@ -1,10 +1,10 @@
-PRACUJĘ, ostatni znak 28.12 UTC, następny krok: mrówki, żółwie i podpięcie w gra.js, potem próby.
+Do scalenia: df387d2f95c00496e58ac3bc4c6ee4f8b49b3622
 
 # Zwierzęta w wielu naturalnych miejscach (życzenie OP)
 
 | zadanie | pliki | miejsce na mapie | stan |
 |---|---|---|---|
-| każdy gatunek w kilku miejscach, w których naprawdę by żył; miejsce z dnia, godziny i pogody | `robaczki.js`, `insectos.js`, nowe: `siedliska.js`, `siedliska-dane.js`, `tortugas.js`; w `gra.js` import, utworzenie i wywołanie | cała wyspa, bez zmian terenu | w trakcie |
+| każdy gatunek w kilku miejscach, w których naprawdę by żył; miejsce z dnia, godziny i pogody | `robaczki.js`, `insectos.js`, nowe: `siedliska.js`, `siedliska-dane.js`, `tortugas.js`; w `gra.js` import, utworzenie i wywołanie | cała wyspa, bez zmian terenu | gotowe |
 
 Nie ruszam `ptaki.js`, `patos.js`, `palomas.js`, `cuesta*.js`. Żółw jest narysowany w `ptaki.js`; `tortugas.js` tylko mówi mu, gdzie dziś chodzi.
 
@@ -31,3 +31,17 @@ Nie ruszam `ptaki.js`, `patos.js`, `palomas.js`, `cuesta*.js`. Żółw jest nary
 | jeleń, krowy, kury, koty, zwierzęta w jaskini | własne miejsca | bez zmian | |
 
 Skrawek trawy ma danego dnia dwóch, trzech stałych bywalców, więc na raz rysuje się mniej gatunków niż dawniej. Zwierzęta zmieniają się po kolei, a nie wszystkie naraz, i chowają się powoli.
+
+## Sprawdzone (28.12)
+- `narzedzia/start.cjs` na komputerze i na telefonie po scaleniu bieżącego `main`: przechodzą.
+- `narzedzia/zwierzeta.cjs` (nowa próba): 43 mury stoją, ziemia pod mrowiskami, żółwiami i myszami jest sucha i wolna na obu urządzeniach, 354 zwierzęta na komputerze i telefonie takie same, jaszczurki z murów dają się wziąć w łapę.
+- Rysowania na klatkę w ośmiu miejscach: różnica od −1% do +2% wobec `main`.
+- Zrzuty: 11 mrowisk, żółwie, jaszczurki, ślimaki po deszczu na komputerze; mur i mrowisko na Pixelu 7.
+
+## Niesprawdzone
+- Prawdziwy iPad i telefon. Odsłuch żab znad laguny i trzcinowiska.
+- Dwie osoby w jednym pokoju przez sieć (porównane były dwie osobne strony o tej samej godzinie i pogodzie gry).
+
+## Do wiadomości
+- Drzewa i kwiaty na łąkach stoją na telefonie gdzie indziej niż na komputerze (tak było wcześniej, nie ruszam). Siedliska celowo od nich nie zależą.
+- Nowe zdanie przy mrowisku w deszczu: «Cuando llueve, todas se quedan en casa.» Tak jak sąsiednie zdania o mrówkach nie ma nagrania ani tematu, bo tylko opisuje to, co widać.
