@@ -70,7 +70,7 @@ const KOD=`uniform sampler2D tG;uniform mat4 uOd,uSwi,uPr;uniform vec3 uOko;unif
         if(uFl.w>.02){vec2 la=latNieba(S);if(la.x>.02)b3=mix(b3,(n4.z<.30+.35*la.y?vec3(1.,.93,.62):n4.z<.78?vec3(1.,.82,.36):vec3(.97,.69,.22))*(.93+.14*n4.w)*mix(vec3(.74,.60,.50),vec3(1.),smoothstep(.15,.75,la.x)),/* całe pociągnięcie jest ciepłe albo zostaje niebem: pół na pół dawałoby szarość */smoothstep(n4.y*.62,n4.y*.62+.16,la.x)*.96);}a*=1.-kr;kr+=a;ac+=a*vec4(b3,.42+r.w*.16+pl*.10);}}}
   /* przy zbliżeniu aparatu i lunety duże pociągnięcia przechodzą w dwa razy mniejsze */
   void niebo(inout vec4 c){vec2 e=vUv*2.-1.;vec3 w=normalize(uKz+uKx*e.x+uKy*e.y);float F=uR.y*.5/.70021,C=30.*uSk/F,t=log2(uFoc/F),l=floor(t),f=smoothstep(.25,.75,t-l);
-    vec4 ac=vec4(0.);float kr=0.;
+    vec4 ac=vec4(0.);float kr=0.;/* brzegi chmur maluje cienki pędzel, i tylko tam */float br=smoothstep(.10,.42,textureLod(tCk,uvCh(w),0.).w);if(br>.02)naNiebie(ac,kr,w,C*exp2(-t)*.25,151.,br,.24);
     if(f>.01){float q=C*exp2(-l-1.);naNiebie(ac,kr,w,q*.47,88.+l*17.,f,.36);naNiebie(ac,kr,w,q,20.+l*17.,f,0.);}
     if(f<.99){float q=C*exp2(-l);naNiebie(ac,kr,w,q*.47,71.+l*17.,1.,.36);naNiebie(ac,kr,w,q,3.+l*17.,1.,0.);}c=ac+(1.-kr)*c;}
 `;
