@@ -1,4 +1,4 @@
-/* Szkoła w parku: dwie tablice pod dębami za domem Luisa, dwa małe krzesła dla dzieci i dwa zwykłe dla tych, którzy chcą się dosiąść.
+/* Szkoła w parku: dwie tablice pod dębami za domem Luisa, trzy małe krzesła dla dzieci i dwa zwykłe dla tych, którzy chcą się dosiąść.
    Lekcja jest spotkaniem z charla.js (n: 'clase1', 'clase2'), więc chodzenie, siadanie, głos, napisy i gesty działają jak w innych
    rozmowach. Oś czasu: escuela-plan.js, zdania: escuela-dane.js, kreda: escuela-tablica.js. Tu jest miejsce, Luis przy tablicy (krok po
    kroku, z kredą w łapie), pytanie do osoby na krześle i to, co się dzieje, gdy odpowie. Pytanie zatrzymuje lekcję dla wszystkich:
@@ -25,7 +25,7 @@ const {THREE,V,w,macierz,daj,grupa,klocek,walec,decha,rng,dotyk,scena,przeszkody
 const O={x:-10.4,z:28.5,k:-PI/2},SR={x:-12.6,z:28.5},sw=(x,z)=>({x:O.x+x*cos(O.k)+z*sin(O.k),z:O.z-x*sin(O.k)+z*cos(O.k)}),kat=(a,b)=>atan2(b.x-a.x,b.z-a.z);
 export const DOL=.36;export {WY,SZ};
 const TAB=[[-1.16,.22],[1.16,-.22]].map(([x,r])=>({...sw(x,0),k:O.k+r})),LUZ={...sw(0,.30),k:O.k};
-const KRZ={nico:[-1.42,2.35],trini:[1.42,2.35]},MOJE=[[-.46,2.72],[.46,2.72]];
+const KRZ={nico:[-1.42,2.35],trini:[1.42,2.35]},MOJE=[[-.46,2.72],[.46,2.72]],/* trzecie dziecko: osobno, bo kolejność w SILLAS jest stała */QUI=[-2.38,2.66],DZIECI=['nico','trini','quique'],gdzieKrz=id=>KRZ[id]||QUI;
 const przodem=(x,z)=>kat(sw(x,z),sw(x*.25,0)),siedz=([x,z])=>{const p=sw(x,z),k=przodem(x,z);return{...p,k}};
 const DEBY=[[-16.1,28.9,1.5,.4],[-13.3,33.1,1.25,2.1]];
 CUDZE.push([-13.2,28.9,5.5,'Aquí dan clase los niños.','Tu dzieci mają lekcje.']);
@@ -49,6 +49,7 @@ export function parque(){const r=rng(618),y=(x,z)=>W.ziemia(x,z);
   /* krzesła */
   for(const id in KRZ){const m=siedz(KRZ[id]),prz={x:m.x,z:m.z,r:.17};przeszkody.push(prz);SILLAS.push({...m,y:y(m.x,m.z),s:.8,kol:id==='nico'?0x8fa070:0xb07a5a,prz})}
   for(const q of MOJE){const m=siedz(q);let sied;w(macierz(m.x,y(m.x,m.z),m.z,m.k),()=>{sied=siedzisko({typ:'silla',stala:1,esc:1})});const prz={x:m.x,z:m.z,r:.19};przeszkody.push(prz);SILLAS.push({...m,y:y(m.x,m.z),s:1,kol:0x8a6a48,prz,sied})}
+  {const m=siedz(QUI),prz={x:m.x,z:m.z,r:.18};przeszkody.push(prz);SILLAS.push({...m,y:y(m.x,m.z),s:.86,kol:0x7d92a0,prz})}
   const miejsce=(n,x,z,k)=>{const p=sw(x,z);MIEJSCE[n]={...p,k,y:0};X.WYDEPTANE.push([p.x,p.z,1.7])};
   {const t=TAB[1],s={x:t.x+sin(t.k)*.52,z:t.z+cos(t.k)*.52};MIEJSCE.luis1={...s,k:t.k+PI,y:0}}miejsce('parque1',-3.3,1.9,O.k+.5);miejsce('parque2',3.2,1.2,O.k-.4);
   for(const [x,z,q] of [[0,1.6,2.6],[0,3.2,2.2],[-1.6,1.2,1.8],[1.6,1.2,1.8],[-2.6,3.0,1.5],[-4.2,3.2,1.3]]){const p=sw(x,z);X.WYDEPTANE.push([p.x,p.z,q])}
@@ -58,7 +59,7 @@ let S_=()=>null,kreda=null,gabka=null;
 const rekw=()=>{if(kreda)return;kreda=grupa(()=>daj('kolor',walec(.0085,.0085,.07,8).rotateX(PI/2),0,0,0,0,0,0,0xfaf8f0));gabka=grupa(()=>daj('kolor',klocek(.12,.065,.05),0,0,0,0,0,0,0xd8b46a));for(const g of [kreda,gabka]){g.visible=false;scena.add(g)}};
 /* sekundy stracone na pytania, razem z tym, które właśnie trwa */const pauza=e=>{const S=S_(),s=S?.esc;if(!s||s.dz!==e.dz||s.b!==e.b)return 0;const od=s.od??s.m?.h;return s.p+(od!=null?max(0,(S.h-od)*GODZ):0)};
 const temat=(dz,b)=>S_()?.escP?.d?.[dz+':'+b];
-const miejsca=()=>{const o={luis:{...LUZ,stoi:1,r:2.5}};for(const id in KRZ){const m=siedz(KRZ[id]);o[id]={x:m.x+sin(m.k)*.52,z:m.z+cos(m.k)*.52,k:m.k,v:2.35,siad:{x:m.x+sin(m.k)*.03,z:m.z+cos(m.k)*.03,k:m.k,s:.39}}}return o};let M_=null;
+const miejsca=()=>{const o={luis:{...LUZ,stoi:1,r:2.5}};for(const id of DZIECI){const m=siedz(gdzieKrz(id));o[id]={x:m.x+sin(m.k)*.52,z:m.z+cos(m.k)*.52,k:m.k,v:2.35,siad:{x:m.x+sin(m.k)*.03,z:m.z+cos(m.k)*.03,k:m.k,s:id==='quique'?.42:.39}}}return o};let M_=null;
 export const clases=dz=>lekcje(dz,M_??=miejsca(),pauza,temat);
 /* zaraz po lekcji Luis ściera tablice */
 export const poLekcji=(dz,h)=>{const b=przy(dz,h,M_??=miejsca(),pauza,temat);return!!b&&!b.trwa&&h<b.e.h1+.45};
@@ -67,7 +68,7 @@ export function stworzEscuele(G){
   const esc=e=>{const s=S().esc;return s&&s.dz===e.dz&&s.b===e.b?s:null},blok=()=>przy(S().dz,S().h,M_??=miejsca(),pauza,temat);
   /* sekunda lekcji; pytanie ją zatrzymuje, a po odpowiedzi rusza dopiero wtedy, gdy Luis skończy mówić (fo: ile sekund minęło od odpowiedzi) */
   function sek(e){const s=esc(e),t=((s?.m?s.m.h:S().h)-e.h0)*GODZ;if(!s||s.k<0)return{t:t-(s?.p||0),s};const c=pk(e,s.k,s.r)||e.cw.at(-1),D=poOdp(c.it.q,s);if(s.od!=null)return{t:c.tq,pyt:s.k,s};const r=t-s.p;return r<c.tq?{t:c.tq,odp:s.k,fo:D-(c.tq-r),s}:{t:r,s}}
-  const jestTu=(e,id)=>{const q=npc[id],m=e.m[id];return!!q&&q.jest!==false&&(m.siad?!!q.siad:!q.tr&&!q.wDomu&&hypot(q.x-m.x,q.z-m.z)<m.r)},gotowa=e=>jestTu(e,'luis')&&(jestTu(e,'nico')||jestTu(e,'trini'));
+  const jestTu=(e,id)=>{const q=npc[id],m=e.m[id];return!!q&&q.jest!==false&&(m.siad?!!q.siad:!q.tr&&!q.wDomu&&hypot(q.x-m.x,q.z-m.z)<m.r)},gotowa=e=>jestTu(e,'luis')&&DZIECI.some(i=>jestTu(e,i));
   /* lekcja, którą naprawdę widać: ktoś uczy i ktoś słucha */
   function biezaca(){const b=blok();return b?.trwa&&gotowa(b.e)?b.e:null}
   const linia=e=>{const z=sek(e);let i=-1;while(i+1<e.zd.length&&e.zd[i+1].t<=z.t)i++;return{i,z:e.zd[i],...z}};
@@ -77,7 +78,7 @@ export function stworzEscuele(G){
   const uczniowie=()=>{const l=siedze()&&P.intro>1&&!G.otwarte()?[G.nr()]:[];for(const i in G.osoby){const q=G.osoby[i];if(q.siad&&!q.r&&naKrzesle(q))l.push(+i)}return l.sort((a,b)=>a-b)};
   /* ---------- przebieg ---------- */
   function bieg(e,s,powiedz){const jest=gotowa(e);if(!jest){s.trwa=0;return}s.trwa=1;if(s.kl!==e.kl){/* lekcja zaczęła się od nowa */s.kl=e.kl;s.i=-1;s.odp=null}const L=linia(e),z=L.z;
-    if(L.odp!=null){const kl=e.kl+L.odp,q=pk(e,L.odp,L.s.r).it.q,ok=udane(L.s),l=ocena(q,L.s),d=dlugosc(l[0]);if(s.odp!==kl&&L.fo<d*.6){s.odp=kl;s.br=0;powiedz('luis',l[0],l[1],d,ok?'tak':'dlon');if(ok)for(const id of ['nico','trini'])if(jestTu(e,id)&&!rozm(id))npc[id].gst={g:'palmas',c:G.zeg(),s:2.6}}
+    if(L.odp!=null){const kl=e.kl+L.odp,q=pk(e,L.odp,L.s.r).it.q,ok=udane(L.s),l=ocena(q,L.s),d=dlugosc(l[0]);if(s.odp!==kl&&L.fo<d*.6){s.odp=kl;s.br=0;powiedz('luis',l[0],l[1],d,ok?'tak':'dlon');if(ok)for(const id of DZIECI)if(jestTu(e,id)&&!rozm(id))npc[id].gst={g:'palmas',c:G.zeg(),s:2.6}}
       if(ok&&!s.br&&L.fo>d+.25&&L.fo<d+1.6){s.br=1;const b=brawo(e,L.odp);if(jestTu(e,b[0])&&!rozm(b[0]))powiedz(b[0],b[1],b[2],2.1,'palmas')}s.i=L.i;return}
     if(L.i===s.i||!z)return;s.i=L.i;
     if(z.pyt!=null){const l=uczniowie(),stare=z.pyt===e.cw.length;/* najpierw ten, kto trzyma łapę w górze, a gdy nikt, pyta się po kolei; przed przerwą i przed barką trzeba zdążyć, na drugiej lekcji nie ma pośpiechu */
@@ -157,7 +158,7 @@ export function stworzEscuele(G){
     const daleko=d>.55&&v>.5;/* mówiąc do klasy, odwraca się do niej; pisząc, stoi bokiem do tablicy */q.k=obr(q.k,daleko?atan2(dx,dz):k,1-exp(-dt*(daleko?9:6)));q.y=X.mix(q.y,W.grunt(q.x,q.z,q.y+.3),1-exp(-dt*10));rob=z&&d<.62&&(y?y.p>0:st.teraz===z)?{z,st,pi}:null;return q.ide}
   function patrz(id){const e=biezaca();if(!e||!e.kto.includes(id))return null;const L=linia(e),gl=i=>({x:npc[i].x,z:npc[i].z,y:npc[i].y+npc[i].h*.72,odrywa:1,i}),s=L.s;
     if(s?.od!=null||L.odp!=null){const p=corro.osobaNr(s.nr);if(p){return{x:p.x,z:p.z,y:p.y+1.15,odrywa:1,j:s.nr}}}
-    if(id==='luis'){if(rob){const p=naTablicy(rob.z.n,...rob.pi);return{x:p.x,y:p.y,z:p.z,odrywa:1}}return gl(L.z?.kto&&L.z.kto!=='luis'?L.z.kto:(L.i%2?'nico':'trini'))}
+    if(id==='luis'){if(rob){const p=naTablicy(rob.z.n,...rob.pi);return{x:p.x,y:p.y,z:p.z,odrywa:1}}return gl(L.z?.kto&&L.z.kto!=='luis'?L.z.kto:DZIECI[L.i%3])}
     /* dzieci: na tego, kto mówi, a gdy coś powstaje na tablicy, na tablicę */const st=stan(e,L.t);if(st?.teraz&&(L.i+id.length)%3){const t=TAB[st.teraz.n];return{x:t.x,z:t.z,y:yT[0]+DOL+WY*.55,odrywa:1}}return gl(L.z?.kto&&L.z.kto!==id?L.z.kto:'luis')}
   const _p=V();
   /* łapa z kredą sięga tam, gdzie właśnie powstaje kreska; na palce Luis wspina się tylko do tytułu */
@@ -201,5 +202,5 @@ export function stworzEscuele(G){
     /* łapa w górze 0…1; «yo», «yo lo sé», «maestro» z ust kogoś, kto siedzi w klasie */podnosi:()=>reka*reka*(3-2*reka),zglasza:t=>/^[¡¿\s]*(yo|yo lo s[eé]|yo s[eé]|lo s[eé]|maestro|profesor|don luis|se[nñ]or maestro)[\s,!.]*(yo|yo lo s[eé]|punto|por favor)?[\s!.]*$/i.test(t)&&zglos(),
     przerywa(id){if(id==='luis'){/* pierwsze dotknięcie podnosi łapę, drugie zaczyna rozmowę o lekcji */const mial=!!zgl;if(naLekcji()&&(mial||!zglos())){dime();return true}if(mial||zgl)return true}const e=biezaca();if(!e||!e.kto.includes(id)||!EN_CLASE[id]||G.wola(id))return false;const t=performance.now();if(klik[id]&&t-klik[id]<9000){klik[id]=0;return false}klik[id]=t;G.rzuca(id,EN_CLASE[id][0],EN_CLASE[id][1],1);return true},
     /* na lekcję wychodzi się przed innymi sprawami */
-    plan(id,C){if(id!=='luis'&&id!=='nico'&&id!=='trini')return null;if(id==='luis'&&poLekcji(C.dz,C.h)&&hypot(npc.luis.x-SR.x,npc.luis.z-SR.z)<6)return{...przyMiejscu(ZAJECIA.luis.find(z=>z.m==='luis1')),pilne:1};for(const e of clases(C.dz)){if(C.h<e.h0-(id==='luis'?.2:.3)||C.h>=e.h1)continue;const m=e.m[id];return{x:m.x,z:m.z,k:m.k,pilne:1,dokl:1,...(m.v?{v:m.v}:{})}}return null},
+    plan(id,C){if(id!=='luis'&&!DZIECI.includes(id))return null;if(id==='luis'&&poLekcji(C.dz,C.h)&&hypot(npc.luis.x-SR.x,npc.luis.z-SR.z)<6)return{...przyMiejscu(ZAJECIA.luis.find(z=>z.m==='luis1')),pilne:1};for(const e of clases(C.dz)){if(C.h<e.h0-(id==='luis'?.2:id==='quique'&&!e.b?/* z domu nad skarpą jest dalej */.85:.3)||C.h>=e.h1)continue;const m=e.m[id];return{x:m.x,z:m.z,k:m.k,pilne:1,dokl:1,...(m.v?{v:m.v}:{})}}return null},
     stan:()=>{const b=blok(),e=b?.e;return e?{n:e.n,h0:e.h0,h1:+e.h1.toFixed(2),trwa:b.trwa,gotowa:gotowa(e),t:+sek(e).t.toFixed(1),z:linia(e).z?.es,esc:S().esc,rob:rob&&rob.z.co+rob.z.i,tab:ost&&{it:ost.st.it.t,el:ost.st.el.map(z=>z.co+z.i+(z.p<1?'~':'')).join(' '),u:ost.st.u,pyt:ost.pyt&&{t:ost.pyt.it.t,lewa:ost.pyt.lewa,zd:ost.pyt.zd,p:+ost.pyt.p.toFixed(2),zn:+ost.pyt.zn.toFixed(2)}},siedze:siedze(),ucz:uczniowie()}:null},test:{clases,podWzrokiem,naTablicy,TAB,LUZ,krzesla,T:()=>T}}}

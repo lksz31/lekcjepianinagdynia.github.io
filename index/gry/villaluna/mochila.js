@@ -110,7 +110,7 @@ export function stworzMochile({ja,P,S,osoby,kam,DZ,poznaj,kartka,doSiebie,wybier
   /* gdzie stoi zdjęty plecak: za kocem, przodem do osoby */
   const gdzieP=p=>{const [x,z]=naKocu(p,0,D.h/2+.17);return{x,z,y:ziem(x,z,p[1]),k:p[3]}};
   /* przeniesienie między plecami (układ figury) a ziemią; t: 0 plecy, 1 ziemia */
-  function przenies(m,q,g,t){m.gr.visible=t<.25;m.lu.visible=!m.gr.visible;if(t<=0){if(m.K.parent!==q.b.m)q.b.m.add(m.K);naPlecy(m);return}
+  function przenies(m,q,g,t){m.gr.visible=t<.25&&!q.trajeN;m.lu.visible=t>=.25;if(t<=0){if(m.K.parent!==q.b.m)q.b.m.add(m.K);naPlecy(m);return}
     if(m.K.parent!==scena)scena.add(m.K);const s=q.s,e=miek(t);q.b.m.updateMatrixWorld();_m.compose(_p.set(0,m.Y+.028-WY*m.sk,m.zb),_q.identity(),_s.setScalar(m.sk)).premultiply(q.b.m.matrixWorld);const p0=V(),q0=new THREE.Quaternion(),s0=V();_m.decompose(p0,q0,s0);
     _q.setFromEuler(_e.set(.05,g.k,0,'YXZ'));m.K.position.set(mix(p0.x,g.x,e),mix(p0.y,g.y+.004,e)+sin(e*PI)*.12,mix(p0.z,g.z,e));m.K.quaternion.copy(q0).slerp(_q,e);m.K.scale.copy(s0).lerp(_s.setScalar(m.sk*s),e);m.K.visible=q.jest!==false}
   /* narzędzia innych osób: w pętlach albo w łapie, po drodze przechodzą płynnie */

@@ -131,7 +131,7 @@ export function stworzBano(G){
   /* druga osoba grająca pływa: to samo ułożenie ciała */const inni={};
   function osoba(i,q,dt){const s=G.strefa(q.x,q.z),dno=s?W.ziemia(q.x,q.z):0,w=inni[i];if(!s||q.jest===false||s.y-dno<.72||q.y>s.y-.55){if(w){if((w.pl=max(0,w.pl-dt*3))<=0){delete inni[i];q.lustro=undefined;if(q.b?.chw)for(const c of q.b.chw)c.w=0}}else return;if(!inni[i])return}
     const u=inni[i]??={pl:0,fz:0,p:0,kr:0,x:q.x,z:q.z,v:0};q.lustro=s?s.y:q.lustro;if(s)u.pl=min(1,u.pl+dt*2.5);u.v=mix(u.v,hypot(q.x-u.x,q.z-u.z)/max(dt,.001),1-exp(-dt*4));u.x=q.x;u.z=q.z;u.typ=u.v>.35?'zabka':'pion';u.fz=(u.fz+dt*.62)%1;u.t=T;if((u.kr-=dt*(.5+u.v))<=0&&s?.y===LUSTRO){u.kr=1;krag(q.x,q.z,1)}ulozPlywaka(q,u,dt)}
-  return{plan,tyk,osoba,krag,prysk,stan:()=>({dzis,lista:dzisiaj(),st}),wWodzie:id=>!!st[id],
+  return{plan,tyk,osoba,krag,prysk,recznik:{wLapach,rulon},stan:()=>({dzis,lista:dzisiaj(),st}),wWodzie:id=>!!st[id],
     tykSam(dt){if(!zb)zbuduj();T+=dt;tykWody(dt);reczniki(dt);const od=hypot(ja.x-a.x,ja.z-a.z);for(const id in TOW){const g=TOW[id].g,q=npc[id],m=SEC[id].siatka;if(m&&q?.zaj===SEC[id])m.visible=(q.zajS||0)>.72;if(g.visible&&od<40)g.rotation.x=.045*sin(T*1.1+OSOBY[id].tw*9)+.02*sin(T*2.3)}},
     wola(id){const Z=ZAPROSZENIA[id],h=HD();if(!Z||!dzisiaj().includes(id)||h>OSOBY[id].t0+1||h<5.5||st[id]||zaw[id]===dzis)return null;const py=P.bano??={};if(py['z'+id]===dzis)return null;py['z'+id]=dzis;return Z},
     oferty(daje,patrzy,of,wn){if(wn||hypot(ja.x-a.x,ja.z-a.z)>9)return;for(const id in TOW)if(TOW[id].g.visible){const p=TOW[id].p;daje(patrzy(p.x,p.y-.26,p.z,3,.30,[.30,.30,.26])*.98,()=>of('la toalla','ręcznik','',()=>{poznaj('la toalla','ręcznik',null,true);DZ.szum?.()}))}},

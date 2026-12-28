@@ -1,0 +1,190 @@
+J001|maria|¡Qué calor! Las vacas ya están a la sombra. Nos vamos todos al lago, a bañarnos. ¿Te vienes?|lago-dane.js
+J002|maria|No hace falta nadar. Te sientas en la orilla, con los pies en el agua. ¿Vienes?|lago-dane.js
+J003|maria|Yo llevo toallas, y un bañador de sobra. No necesitas nada. ¿Vienes?|lago-dane.js
+J004|maria|No. Al lado del pueblo, por el camino de abajo. Te acompaño yo. ¿Vienes?|lago-dane.js
+J005|maria|Al principio, un poco. Luego no quieres salir. ¿Vienes?|lago-dane.js
+J006|maria|¡Bien! Yo llevo las toallas. Ven, es por aquí.|lago-dane.js
+J007|maria|¡Venid los dos! Es por aquí.|lago-dane.js
+J008|maria|No pasa nada. Otro día será.|lago-dane.js
+J009|maria|Vale. Nosotros vamos yendo. Si te animas, estamos allí toda la tarde.|lago-dane.js
+J010|maria|¿Oyes las ranas? Ya queda poco.|lago-dane.js
+J011|maria|Mis vacas me miran raro cuando vuelvo mojada.|lago-dane.js
+J012|maria|El agua está fría al principio. Luego no quieres salir.|lago-dane.js
+J013|maria|En mi pueblo no había lago. Solo un río con prisa.|lago-dane.js
+J014|maria|Ya estamos. Aquí, en la hierba, se está muy bien.|lago-dane.js
+J015|maria|Ahí detrás tienes un bañador y una toalla.|lago-dane.js
+J016|maria|Está fría, ¿eh? Muévete y se te pasa.|lago-dane.js
+J017|maria|¡Al agua! Entra de una vez, es mejor.|lago-dane.js
+J018|maria|Poco a poco. Primero los pies.|lago-dane.js
+J019|maria|Aquí ya no hago pie.|lago-dane.js
+J020|maria|Desde el agua, el pueblo parece más pequeño.|lago-dane.js
+J021|maria|¡Qué gusto! Todo el día pensando en esto.|lago-dane.js
+J022|maria|Voy a bucear. Cuenta hasta cinco.|lago-dane.js
+J023|maria|Abajo hay piedras redondas. Y un pez muy serio.|lago-dane.js
+J024|maria|¿Una carrera hasta la otra orilla? Una, dos… ¡y tres!|lago-dane.js
+J025|maria|¡Me has ganado! La próxima vez salgo antes.|lago-dane.js
+J026|maria|¡He llegado! Pero casi me pillas.|lago-dane.js
+J027|maria|Bueno, pues he ganado yo.|lago-dane.js
+J028|maria|¡Toma agua!|lago-dane.js
+J029|maria|¡Eh! ¡Ahora verás!|lago-dane.js
+J030|maria|¡Me ha entrado en la nariz!|lago-dane.js
+J031|maria|Yo salgo ya. Tengo los dedos como pasas.|lago-dane.js
+J032|maria|Salgo a secarme. ¡Hay sandía!|lago-dane.js
+J033|maria|Se hace tarde. Recogemos y volvemos al pueblo.|lago-dane.js
+J034|maria|¡Que va a llover! Recogemos y a casa.|lago-dane.js
+J035|maria|Ha sido una tarde muy buena. Hay que repetir.|lago-dane.js
+J036|ines|Se acabó el reparto por hoy. Vamos al lago a bañarnos. ¿Te apuntas?|lago-dane.js
+J037|ines|No hace falta nadar. Te sientas en la orilla, con los pies en el agua. ¿Vienes?|lago-dane.js
+J038|ines|Yo llevo toallas, y un bañador de sobra. No necesitas nada. ¿Vienes?|lago-dane.js
+J039|ines|No. Al lado del pueblo, por el camino de abajo. Te acompaño yo. ¿Vienes?|lago-dane.js
+J040|ines|Al principio, un poco. Luego no quieres salir. ¿Vienes?|lago-dane.js
+J041|ines|¡Eso es! Hoy sin bolsa y sin cartas. Ven, te llevo.|lago-dane.js
+J042|ines|¡Venid los dos! Es por aquí.|lago-dane.js
+J043|ines|No pasa nada. El lago no se va a ninguna parte.|lago-dane.js
+J044|ines|Vale. Yo voy tirando. Estaremos en el lago hasta que baje el sol.|lago-dane.js
+J045|ines|Yo floto mejor que nado.|lago-dane.js
+J046|ines|En el mar me da miedo. En el lago, no: aquí veo las dos orillas.|lago-dane.js
+J047|ines|Sin la bolsa ando más deprisa, ¿has visto?|lago-dane.js
+J048|ines|¿Hueles el agua? Yo la huelo desde aquí.|lago-dane.js
+J049|ines|Ya estamos. Dejamos las cosas aquí.|lago-dane.js
+J050|ines|Ahí detrás tienes un bañador y una toalla.|lago-dane.js
+J051|ines|Está fría, ¿eh? Muévete y se te pasa.|lago-dane.js
+J052|ines|¡Al agua! Entra de una vez, es mejor.|lago-dane.js
+J053|ines|Poco a poco. Primero los pies.|lago-dane.js
+J054|ines|Mira: brazos abiertos y a flotar.|lago-dane.js
+J055|ines|Desde aquí solo veo cielo.|lago-dane.js
+J056|ines|Si no te mueves, los patos se acercan.|lago-dane.js
+J057|ines|¿Una carrera hasta la otra orilla? Una, dos… ¡y tres!|lago-dane.js
+J058|ines|¡Me has ganado! La próxima vez salgo antes.|lago-dane.js
+J059|ines|¡He llegado! Pero casi me pillas.|lago-dane.js
+J060|ines|Bueno, pues he ganado yo.|lago-dane.js
+J061|ines|¡Toma agua!|lago-dane.js
+J062|ines|¡Eh! ¡Ahora verás!|lago-dane.js
+J063|ines|¡Me ha entrado en la nariz!|lago-dane.js
+J064|ines|Yo salgo ya. Tengo los dedos como pasas.|lago-dane.js
+J065|ines|Salgo a secarme. ¡Hay sandía!|lago-dane.js
+J066|ines|Se hace tarde. Recogemos y volvemos al pueblo.|lago-dane.js
+J067|ines|¡Que va a llover! Recogemos y a casa.|lago-dane.js
+J068|ines|Ha sido una tarde muy buena. Hay que repetir.|lago-dane.js
+J069|carmen|Con este calor no hay quien trabaje. Nos vamos al lago a bañarnos. ¿Vienes con nosotros?|lago-dane.js
+J070|carmen|No hace falta nadar. Te sientas en la orilla, con los pies en el agua. ¿Vienes?|lago-dane.js
+J071|carmen|Yo llevo toallas, y un bañador de sobra. No necesitas nada. ¿Vienes?|lago-dane.js
+J072|carmen|No. Al lado del pueblo, por el camino de abajo. Te acompaño yo. ¿Vienes?|lago-dane.js
+J073|carmen|Al principio, un poco. Luego no quieres salir. ¿Vienes?|lago-dane.js
+J074|carmen|¡Qué bien! He cortado una sandía. Vamos, por aquí.|lago-dane.js
+J075|carmen|¡Venid los dos! Es por aquí.|lago-dane.js
+J076|carmen|No pasa nada. El lago sigue ahí mañana.|lago-dane.js
+J077|carmen|Cuando quieras. Estaremos en el lago toda la tarde.|lago-dane.js
+J078|carmen|Benito se queda con el molino. Hoy le toca a él.|lago-dane.js
+J079|carmen|De pequeña venía aquí con mi tía Rosa.|lago-dane.js
+J080|carmen|La sandía está fría. Ha dormido en el pozo.|lago-dane.js
+J081|carmen|Cuidado, que aquí el camino baja.|lago-dane.js
+J082|carmen|Aquí mismo. Ponemos la manta y al agua.|lago-dane.js
+J083|carmen|Ahí detrás tienes un bañador y una toalla.|lago-dane.js
+J084|carmen|Está fría, ¿eh? Muévete y se te pasa.|lago-dane.js
+J085|carmen|¡Al agua! Entra de una vez, es mejor.|lago-dane.js
+J086|carmen|Poco a poco. Primero los pies.|lago-dane.js
+J087|carmen|¡Cuidado, que salpico!|lago-dane.js
+J088|carmen|En el centro el lago es hondo. Aquí, no tanto.|lago-dane.js
+J089|carmen|Un rato sin cuentas y sin harina. ¡Qué maravilla!|lago-dane.js
+J090|carmen|¿Una carrera hasta la otra orilla? Una, dos… ¡y tres!|lago-dane.js
+J091|carmen|¡Me has ganado! La próxima vez salgo antes.|lago-dane.js
+J092|carmen|¡He llegado! Pero casi me pillas.|lago-dane.js
+J093|carmen|Bueno, pues he ganado yo.|lago-dane.js
+J094|carmen|¡Toma agua!|lago-dane.js
+J095|carmen|¡Eh! ¡Ahora verás!|lago-dane.js
+J096|carmen|¡Me ha entrado en la nariz!|lago-dane.js
+J097|carmen|Yo salgo ya. Tengo los dedos como pasas.|lago-dane.js
+J098|carmen|Salgo a secarme. ¡Hay sandía!|lago-dane.js
+J099|carmen|Se hace tarde. Recogemos y volvemos al pueblo.|lago-dane.js
+J100|carmen|¡Que va a llover! Recogemos y a casa.|lago-dane.js
+J101|carmen|Ha sido una tarde muy buena. Hay que repetir.|lago-dane.js
+J102|pedro|Hoy suda hasta la madera. Nos vamos al lago, a darnos un baño. ¿Vienes?|lago-dane.js
+J103|pedro|No hace falta nadar. Te sientas en la orilla, con los pies en el agua. ¿Vienes?|lago-dane.js
+J104|pedro|Yo llevo toallas, y un bañador de sobra. No necesitas nada. ¿Vienes?|lago-dane.js
+J105|pedro|No. Al lado del pueblo, por el camino de abajo. Te acompaño yo. ¿Vienes?|lago-dane.js
+J106|pedro|Al principio, un poco. Luego no quieres salir. ¿Vienes?|lago-dane.js
+J107|pedro|Así me gusta. Vamos despacio, que el lago no se mueve.|lago-dane.js
+J108|pedro|¡Venid los dos! Es por aquí.|lago-dane.js
+J109|pedro|Bueno. Otro día.|lago-dane.js
+J110|pedro|Sin prisa. Allí estaremos toda la tarde.|lago-dane.js
+J111|pedro|Nado todos los veranos. Mis rodillas me lo agradecen.|lago-dane.js
+J112|pedro|Mi hija aprendió a nadar en este lago.|lago-dane.js
+J113|pedro|¿Ves ese árbol? Buena madera. Pero mejor de pie.|lago-dane.js
+J114|pedro|Con el agua se me va el serrín.|lago-dane.js
+J115|pedro|Hemos llegado. Aquí hay hierba y hay sol.|lago-dane.js
+J116|pedro|Ahí detrás tienes un bañador y una toalla.|lago-dane.js
+J117|pedro|Está fría, ¿eh? Muévete y se te pasa.|lago-dane.js
+J118|pedro|¡Al agua! Entra de una vez, es mejor.|lago-dane.js
+J119|pedro|Poco a poco. Primero los pies.|lago-dane.js
+J120|pedro|Respira despacio. El agua te sujeta.|lago-dane.js
+J121|pedro|Hoy el agua está muy clara.|lago-dane.js
+J122|pedro|De una orilla a la otra, cincuenta brazadas.|lago-dane.js
+J123|pedro|Voy a bucear. Cuenta hasta cinco.|lago-dane.js
+J124|pedro|Abajo hay piedras redondas. Y un pez muy serio.|lago-dane.js
+J125|pedro|¿Una carrera hasta la otra orilla? Una, dos… ¡y tres!|lago-dane.js
+J126|pedro|¡Me has ganado! La próxima vez salgo antes.|lago-dane.js
+J127|pedro|¡He llegado! Pero casi me pillas.|lago-dane.js
+J128|pedro|Bueno, pues he ganado yo.|lago-dane.js
+J129|pedro|¡Toma agua!|lago-dane.js
+J130|pedro|¡Eh! ¡Ahora verás!|lago-dane.js
+J131|pedro|¡Me ha entrado en la nariz!|lago-dane.js
+J132|pedro|Yo salgo ya. Tengo los dedos como pasas.|lago-dane.js
+J133|pedro|Salgo a secarme. ¡Hay sandía!|lago-dane.js
+J134|pedro|Se hace tarde. Recogemos y volvemos al pueblo.|lago-dane.js
+J135|pedro|¡Que va a llover! Recogemos y a casa.|lago-dane.js
+J136|pedro|Ha sido una tarde muy buena. Hay que repetir.|lago-dane.js
+J137|maria|Coge un trozo, que está fría.|lago-dane.js
+J138|maria|Al sol me seco en diez minutos.|lago-dane.js
+J139|maria|¡Hasta luego! Nosotros nos quedamos un rato más.|lago-dane.js
+J140|maria|En el centro, unos tres metros. Aquí, menos.|lago-dane.js
+J141|maria|Un poco. A los tres minutos ni te acuerdas.|lago-dane.js
+J142|maria|Vale. Gracias por venir. ¡Hasta luego!|lago-dane.js
+J143|ines|Las pepitas, a la hierba. Nunca a la manta.|lago-dane.js
+J144|ines|Podría dormirme aquí mismo.|lago-dane.js
+J145|ines|¡Hasta luego! Nosotros nos quedamos un rato más.|lago-dane.js
+J146|ines|En el centro, unos tres metros. Aquí, menos.|lago-dane.js
+J147|ines|Un poco. A los tres minutos ni te acuerdas.|lago-dane.js
+J148|ines|Vale. Gracias por venir. ¡Hasta luego!|lago-dane.js
+J149|carmen|La sandía la ha elegido Lola. Sabe escucharlas.|lago-dane.js
+J150|carmen|Qué bien se está sin hacer nada.|lago-dane.js
+J151|carmen|¡Hasta luego! Nosotros nos quedamos un rato más.|lago-dane.js
+J152|carmen|En el centro, unos tres metros. Aquí, menos.|lago-dane.js
+J153|carmen|Un poco. A los tres minutos ni te acuerdas.|lago-dane.js
+J154|carmen|Vale. Gracias por venir. ¡Hasta luego!|lago-dane.js
+J155|pedro|El sol calienta más después del agua.|lago-dane.js
+J156|pedro|Un trozo más y me duermo.|lago-dane.js
+J157|pedro|¡Hasta luego! Nosotros nos quedamos un rato más.|lago-dane.js
+J158|pedro|En el centro, unos tres metros. Aquí, menos.|lago-dane.js
+J159|pedro|Un poco. A los tres minutos ni te acuerdas.|lago-dane.js
+J160|pedro|Vale. Gracias por venir. ¡Hasta luego!|lago-dane.js
+J161|paco|Yo he venido por la sandía.|lago-dane.js
+J162|paco|Yo no me baño. El agua, para la masa.|lago-dane.js
+J163|paco|¡Hasta luego! Nosotros nos quedamos un rato más.|lago-dane.js
+J164|paco|En el centro, unos tres metros. Aquí, menos.|lago-dane.js
+J165|paco|Un poco. A los tres minutos ni te acuerdas.|lago-dane.js
+J166|paco|Vale. Gracias por venir. ¡Hasta luego!|lago-dane.js
+J167|kram|Con estas orejas tardo dos días en secarme.|lago-dane.js
+J168|kram|¿A que está buena? La he elegido yo.|lago-dane.js
+J169|kram|¡Hasta luego! Nosotros nos quedamos un rato más.|lago-dane.js
+J170|kram|En el centro, unos tres metros. Aquí, menos.|lago-dane.js
+J171|kram|Un poco. A los tres minutos ni te acuerdas.|lago-dane.js
+J172|kram|Vale. Gracias por venir. ¡Hasta luego!|lago-dane.js
+J173|luis|Yo miro el lago desde la manta. También es bonito.|lago-dane.js
+J174|luis|Alguien tiene que vigilar la sandía.|lago-dane.js
+J175|luis|¡Hasta luego! Nosotros nos quedamos un rato más.|lago-dane.js
+J176|luis|En el centro, unos tres metros. Aquí, menos.|lago-dane.js
+J177|luis|Un poco. A los tres minutos ni te acuerdas.|lago-dane.js
+J178|luis|Vale. Gracias por venir. ¡Hasta luego!|lago-dane.js
+J179|benito|Un molinero mojado se convierte en masa.|lago-dane.js
+J180|benito|Hoy casi no hay viento. Puedo estar tranquilo.|lago-dane.js
+J181|benito|¡Hasta luego! Nosotros nos quedamos un rato más.|lago-dane.js
+J182|benito|En el centro, unos tres metros. Aquí, menos.|lago-dane.js
+J183|benito|Un poco. A los tres minutos ni te acuerdas.|lago-dane.js
+J184|benito|Vale. Gracias por venir. ¡Hasta luego!|lago-dane.js
+J185|luz|Mucho sol para mí. Pero la compañía es buena.|lago-dane.js
+J186|luz|El agua apaga las velas. Yo la miro de lejos.|lago-dane.js
+J187|luz|¡Hasta luego! Nosotros nos quedamos un rato más.|lago-dane.js
+J188|luz|En el centro, unos tres metros. Aquí, menos.|lago-dane.js
+J189|luz|Un poco. A los tres minutos ni te acuerdas.|lago-dane.js
+J190|luz|Vale. Gracias por venir. ¡Hasta luego!|lago-dane.js
