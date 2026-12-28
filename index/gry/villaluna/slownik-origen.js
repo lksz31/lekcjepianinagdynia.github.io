@@ -1474,6 +1474,7 @@ la guindilla|ostra papryczka|od la guinda „wiśnia” + -illa „mała”
 el guisante|groszek|od łac. pisum „groch”
 la hebra|nitka|łac. fibra „włókno”
 el herrero|kowal|od hierro „żelazo”
+la herrera|kobieta kowal|od hierro „żelazo”, łac. ferrum
 el hielo|lód|łac. gelum; por. „żel”
 el higo|figa|łac. ficus; por. „figa”
 la hogaza|bochen chleba|łac. focacia „placek z paleniska”, od focus „ognisko”; krewna włoskiej focaccii
@@ -1961,6 +1962,17 @@ el racimo|kiść, grono|łac. racemus
 la nota|notatka, nuta|łac. nota „znak”
 la luciérnaga|świetlik|od łac. lucerna „lampa”
 la nube|chmura|łac. nubes
+el cirro|cirrus, chmura pierzasta|łac. cirrus „lok, kędzior”
+el cúmulo|cumulus, chmura kłębiasta; stos|łac. cumulus „stos”; por. „kumulować”
+el estrato|stratus, chmura warstwowa; warstwa|łac. stratus „rozpostarty”
+el nimbo|nimbus, chmura deszczowa|łac. nimbus „ulewa, ciemna chmura”; por. „nimb”
+el cumulonimbo|cumulonimbus, wysoka chmura burzowa|cúmulo + nimbo, z łac. cumulus „stos” i nimbus „ulewa”
+el frente|front (w pogodzie); przód|łac. frons „czoło”; la frente to czoło, el frente to front
+la nube de tormenta|chmura burzowa|la nube, z łac. nubes + tormenta, z łac. tormenta „męki”
+el yunque|kowadło; płaski szczyt chmury burzowej|łac. incus, incudis „kowadło”
+el claro|przejaśnienie; polana|łac. clarus „jasny”; por. „klarowny”
+el velo|welon, zasłona|łac. velum „zasłona, żagiel”; por. „woal”
+el rollo|wałek, rulon|łac. rotulus „zwój”; por. „rolka”
 despejado|bezchmurny|od despejar „oczyścić, odsłonić”
 nublado|zachmurzony|od nube „chmura”
 el adorno|ozdoba|od adornar, łac. adornare „ozdobić”
@@ -2952,17 +2964,6 @@ untar|smarować, nacierać|łac. unctare, od unguere „namaszczać”
 atascar|zatykać; atascarse: zacinać się|od tasco „korek z pakuł”, pochodzenie niepewne
 distinguir|odróżniać|łac. distinguere
 encalar|bielić wapnem|od cal „wapno”, łac. calx
-el cirro|cirrus, chmura pierzasta|łac. cirrus „lok, kędzior”
-el cúmulo|cumulus, chmura kłębiasta; stos|łac. cumulus „stos”; por. „kumulować”
-el estrato|stratus, chmura warstwowa; warstwa|łac. stratus „rozpostarty”
-el nimbo|nimbus, chmura deszczowa|łac. nimbus „ulewa, ciemna chmura”; por. „nimb”
-el cumulonimbo|cumulonimbus, wysoka chmura burzowa|cúmulo + nimbo, z łac. cumulus „stos” i nimbus „ulewa”
-el frente|front (w pogodzie); przód|łac. frons „czoło”; la frente to czoło, el frente to front
-la nube de tormenta|chmura burzowa|la nube, z łac. nubes + tormenta, z łac. tormenta „męki”
-el yunque|kowadło; płaski szczyt chmury burzowej|łac. incus, incudis „kowadło”
-el claro|przejaśnienie; polana|łac. clarus „jasny”; por. „klarowny”
-el velo|welon, zasłona|łac. velum „zasłona, żagiel”; por. „woal”
-el rollo|wałek, rulon|łac. rotulus „zwój”; por. „rolka”
 bucear|nurkować|może od buzo „nurek”
 sudar|pocić się|łac. sudare
 animar|zachęcać; animarse: nabrać ochoty|łac. animare „ożywiać”

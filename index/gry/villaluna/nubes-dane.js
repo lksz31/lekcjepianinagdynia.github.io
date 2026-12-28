@@ -15,7 +15,7 @@ export function rodzajDnia(dz){if(dz<=1)return{ci:.35,cu:.8,st:0,lad:0};const a=
 const doba=(h,r,o)=>{o.cu=max(o.cu,r.cu*gl(9,12.2,h)*(1-gl(18.6,21,h)));o.wys=max(o.wys,.25+.75*gl(9.5,16,h)*(1-.6*gl(18.4,20.8,h)));const s=r.st*gl(3.6,5.6,h)*(1-gl(9.0,11.2,h));if(s>o.st){o.st=s;o.stOd=3.2+gl(7.4,11,h)*26}};
 export const PREDKOSC=10;/* burza: kilometrów na godzinę gry */
 /* całe niebo w jednej chwili */
-export function nieboO(dz,h,o={}){const T=dz*24+h;Object.assign(o,{T,az:skad(dz),ci:0,ciOd:-999,ciDo:999,cs:0,csOd:-999,csDo:999,as:0,asOd:999,asDo:999,ns:0,nsOd:999,nsDo:999,cu:0,wys:0,st:0,stOd:3,wal:0,walS:99,des:0,desOd:999,desDo:999,burze:[],rozb:0});
+export function nieboO(dz,h,o={}){const T=dz*24+h;Object.assign(o,{T,az:skad(dz),ci:0,ciOd:-999,ciDo:999,cs:0,csOd:-999,csDo:999,as:0,asOd:999,asDo:999,ns:0,nsOd:999,nsDo:999,cu:0,wys:0,st:0,stOd:3,wal:0,walS:99,des:0,desOd:999,desDo:999,burze:[],rozb:0,burza:0,front:0,moc:0,x:-99,y:-99});
   /* cirrusy zostają na noc i przechodzą płynnie w następny dzień */
   const r=rodzajDnia(dz),j=rodzajDnia(dz+1),w=rodzajDnia(dz-1),n=gl(22,24,h)*.5,p=(1-gl(0,2,h))*.5;o.ci=mix(mix(r.ci,j.ci,n),w.ci,p)*min(gl(0,.8,h),gl(24,23.2,h));/* o północy zmienia się wiatr, więc na tę chwilę niebo pustoszeje */doba(h,r,o);
   /* daleka burza nad górami: cały wieczór stoi na horyzoncie i nigdy tu nie dochodzi */
