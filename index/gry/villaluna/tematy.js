@@ -690,6 +690,11 @@ Me duele la mesa.
 ¿Dónde puedo serrar un tronco?|serrar|piłować|donde puedo sierra tronco madera cortar caballete
 ¿Por qué abres las ventanas?|las ventanas|okna|ventana abrir abierta aire fresco ventilar
 ¿Para qué usas la polea?|la polea|bloczek|polea cuerda gancho saco heno subir bajar tirar
+¿Para qué sirve la algarroba?|la algarroba|strąk szarańczynu|algarrobo algarrobas vacas sirve comer árbol
+¿Qué haces con los piñones?|los piñones|orzeszki pinii|piñón pino piña haces bollos árbol
+¿Qué madera es la más dura?|la madera dura|twarde drewno|encina roble dura fuerte árbol
+¿Dónde crecen los álamos?|los álamos|topole|álamo crecen agua árbol río
+¿Se come el fruto del madroño?|el madroño|drzewo truskawkowe|fruto madroños comer come árbol
 `;
 const M=new Map();for(const w of T.trim().split('\n')){const [z,t,pl,kl]=w.split('|');M.set(z.trim(),{t:(t||'').trim(),pl:(pl||'').trim(),kl:(kl||'').trim()})}
 /* zdanie spoza listy: najdłuższe słowo, które coś znaczy */

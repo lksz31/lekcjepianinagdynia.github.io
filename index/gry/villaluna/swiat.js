@@ -3,6 +3,7 @@ import {rodowod} from './drzewo.js';import {krzeslo,siedzisko,zdejmijSiedzisko,S
 import {CZ,CZ_MEBLI,uCioci,drobiazgi,stworzenia} from './slowa.js';import {zlejGlebe} from './gleba.js';import {kury} from './kury.js';import {cementerio} from './cementerio.js';import {domMlynarza} from './familia.js';import {choza} from './choza.js';import {stolPodWinorosla} from './mesa.js';import {podworko} from './era.js';import {mlyn,podlogaMlyna} from './molino.js';import {ogrodki} from './ogrodki.js';
 import {domy as X_domy,OKIENNICE as X_OKIENNICE,lampaNr as X_lampaNr,naftowa as X_naftowa,TERU,THREE,V,dotyk,rng,R,kl,gl,mix,scena,czas,slonceU,srodekU,fbm,MORZE,SW,srodekKan,srodekRzeki,lacha,skarpa,MOST,ZEJSCIE,DROGI,odLinii,odDrogi,dnoKan,lustroRzeki,RZEKA,H,trawaTu,PLAC,mat,CZE,cele,przeszkody,macierz,tu,w,daj,zlej,grupa,klocek,decha,toczony,walec,luk,slowo,przeszkoda,pek,korona,zlejLiscie,pien,drzewoP,oliwka,cyprys,donica,okno,kinkiet,lampy,polac,dom,dzwonnica,plac,trawa,dachy,cienie,krople,stanKr,NX,NZ,GS,GSY,gX,gZ,KRAWEDZ} from './silnik.js';
 import {gdzie,mokroD} from './dorzecze.js';
+import {gatunki,miejsca} from './especies.js';
 import {zbudujMost} from './most.js';
 import {izba,umebluj} from './izby.js';
 import {parque} from './escuela.js';
@@ -304,11 +305,11 @@ export const JAMA={x:-107,z:98,k:2.2};
 /* ---------- rośliny: las do ścinania, sad, lawenda, zwierzęta ---------- */
 export const DRZEWA=[];
 let wzoryD=null;
-export const wzory=()=>wzoryD||=[
+export const wzory=()=>wzoryD||=gatunki([
   ()=>{daj('kora',walec(.1,.26,6.2,8),0,3,0,0,0,0,0x9a7f68);for(let i=0;i<(dotyk?80:150);i++){const t=R(),a=R()*6.283,r=(1-t)*1.9*(.55+R()*.5)+.12;pek('sosna',Math.cos(a)*r,1.5+t*5.4,Math.sin(a)*r,Math.cos(a),.45,Math.sin(a),.95+R()*.5,.6+R()*.5)}},
   ()=>{for(const k of pien(0,0,0,1.7,.24,.55,3,0x93806a))korona('dab',k.x,k.y+.3,k.z,.95,.75,.95,dotyk?9:16,.95);korona('dab',0,4.1,0,2,1.4,2,dotyk?50:90,1.05)},
   ()=>{daj('kora',walec(.09,.17,3.4,8),0,1.6,0,0,0,.04,0xe4ded2);daj('kora',walec(.05,.09,1.7,7),.4,3.7,0,0,0,-.35,0xe4ded2);korona('dab',.1,4.2,0,1.3,1.7,1.3,dotyk?70:120,.72)}
- ].map(f=>grupa(f));
+ ].map(f=>grupa(f)));
 export function drzewo(rodz,x,z,s,k){const g=wzory()[rodz].clone();g.position.set(x,ziemia(x,z)-.05,z);g.rotation.y=k;g.scale.setScalar(s);scena.add(g);return g}
 /* drzewo, które stało tam, gdzie teraz jest woda, ścieżka albo skała, rośnie w najbliższym wolnym miejscu obok */
 const zajeteT=(x,z)=>nowe(x,z)&&(nadJaskinia(x,z,2)||lejD(x,z)[0]<1.7||bezTrawyKras(x,z)<1||odDrogi(x,z)<2.6||stromo(x,z)>.75||ziemia(x,z)<-1||bagD(x,z)<1.5||jezD(x,z)<2||!rosnieTu(x,z)||mokroD(x,z)<1.3);
@@ -322,6 +323,8 @@ export function rosliny(){
   /* więcej drzew (życzenie OP): własna losowość i na końcu listy, więc dawne drzewa stoją, gdzie stały, i mają te same numery */
   {const r2=rng(4177),omin=(x,z)=>zajeteT(x,z)||Math.hypot(x+39,z-97)<11||x>53&&z<36&&x<90||X_domy.some(d=>Math.hypot(d.x-x,d.z-z)<d.r+4)||przeszkody.some(p=>p.x!==undefined&&Math.hypot(p.x-x,p.z-z)<(p.r||.3)+1.6),wiecej=(a,b,c,d,n,t)=>las(a,b,c,d,dotyk?Math.round(n*.6):n,t,r2,omin);
     wiecej(-66,106,30,13,18,[1,1,2]);wiecej(18,106,26,15,14,[1,2]);wiecej(102,58,22,22,16,[0,1]);wiecej(68,122,30,20,14,[0,1]);wiecej(-132,72,26,30,16,[0,0,2]);wiecej(-88,8,24,18,12,[0,0,1]);wiecej(112,14,18,26,12,[0,1]);wiecej(-24,86,18,12,8,[1,2])}
+  /* nowe gatunki (especies.js): też własna losowość i sam koniec listy */
+  {const r3=rng(6203);for(const [x,z,t] of miejsca({wolne,zajete:zajeteT,ziemia,stromo,DRZEWA,woda:(x,z)=>nowe(x,z)?Math.min(bagD(x,z),jezD(x,z),mokroD(x,z)):99}))las(x,z,0,0,1,[t],r3)}
   // gaj oliwny i pomarańczowy przy domu cioci
   for(let i=0;i<12;i++){const x=-72+(i%4)*6.5+(r()-.5)*2,z=-6+(i/4|0)*7+(r()-.5)*2-(i%4)*.6;if(Math.hypot(x+50,z-16)>13&&stromo(x,z)<.5)oliwka(x,z,.85+r()*.4)}
   for(const [x,z] of [[-41,24],[-43.5,30],[-38.5,29]])drzewoP(x,z,1);cele.push({es:'la naranja',pl:'pomarańcza',p:V(-41,H(-41,24)+2.7,24),r:1.2,q:V(-41,H(-41,24)+1.8,24)});{const x=-65.5,z=1;cele.push({es:'el olivo',pl:'drzewo oliwne',p:V(x,H(x,z)+2.4,z),r:2,q:V(x,H(x,z)+2,z)})}

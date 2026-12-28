@@ -7,13 +7,13 @@ import {graj} from './nagrania.js';
 import * as X from './silnik.js';
 import * as W from './swiat.js';
 import {rodzaj} from './ladunek.js';
-import {LEZA} from './chodzenie.js';
+import {LEZA} from './chodzenie.js';import {GAT} from './especies.js';
 import {sw,lok,KOZIOL} from './dzialka.js';
 const {THREE,V,w,macierz,daj,grupa,klocek,walec,pek,scena,przeszkody,rng,mix,gl,kl}=X,{sin,cos,atan2,hypot,abs,max,min,PI,floor}=Math;
 export const DL_K=.95,R0=.118;const RUCHY=6;
 const ile=d=>3+(d.s>.95)+(d.s>1.18),grub=j=>.142-.011*j,pienOd=d=>.36*d.s+.10;
 /* kłoda leży wzdłuż osi z, spodem na y=0 */
-const KORA=[0xb09078,0xa08a74,0xe8e2d6];
+const KORA=[0xb09078,0xa08a74,0xe8e2d6];for(const i in GAT)KORA[i]=GAT[i].kora;
 function kloda(r=R0,rodz=1,l=DL_K){daj('kora',walec(r*.97,r,l,14,1,true).rotateX(PI/2),0,r,0,0,0,0,KORA[rodz]);for(const q of [-1,1]){daj('drewno',new THREE.CircleGeometry(r*.985,18).rotateY(q>0?0:PI),0,r,q*l/2,0,0,0,0xe6c48e);for(const [a,k] of [[.30,0xb98d58],[.58,0xc49a64],[.82,0xb98d58]])daj('kolor',new THREE.TorusGeometry(r*a,.0028,4,22),.006,r+.004,q*(l/2+.001),0,0,0,k)}}
 rodzaj('tronco',{es:'el tronco',pl:'kłoda, pień',w:.24,h:.236,d:DL_K,dl:1,bud:()=>kloda()});
 /* kozioł: dwa krzyżaki i poprzeczki; kłoda leży w widłach */
@@ -48,7 +48,7 @@ export function stworzDrwa({ja,P,S,nr,osoby,npc,gosc,zrob,rozglos,dar,ladunek,od
   const liscie=(g,u)=>g.traverse(m=>{if(!m.isInstancedMesh)return;m.userData.ile??=m.count;m.count=floor(m.userData.ile*u)});
   function wstan(d){d.g.position.set(d.x,W.ziemia(d.x,d.z)-.05,d.z);d.g.rotation.set(0,d.k,0);liscie(d.g,1)}
   function zdejmij(id){const o=ob[id];if(!o)return;scena.remove(o.gr);for(const p of o.prz){przeszkody.splice(przeszkody.indexOf(p),1);LEZA.delete(p)}wstan(o.d);o.d.g.visible=!(o.d.id in S().ciete);delete ob[id]}
-  const galaz=(r,rodz,l)=>{const K=[0x8a6a4c,0x7d6a55,0xd8d2c6][rodz],li=['sosna','dab','dab'][rodz];let p=V(0,0,0),k=0;for(let i=0;i<4;i++){const q=p.clone().add(V((r()-.5)*.22,(r()-.4)*.10,l/4)),d=q.clone().sub(p),c=walec(.016-.003*i,.020-.003*i,d.length(),6);c.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(GORA,d.normalize()));daj('kora',c,(p.x+q.x)/2,(p.y+q.y)/2+.04,(p.z+q.z)/2,0,0,0,K);if(i)for(const e of [-1,1])pek(li,q.x+e*(.12+r()*.10),max(.10,q.y+.10),q.z,e*.7,.7,.2,.42+r()*.22,.8+r()*.2);p=q}};
+  const galaz=(r,rodz,l)=>{const K=GAT[rodz]?.gal??[0x8a6a4c,0x7d6a55,0xd8d2c6][rodz],li=GAT[rodz]?.li??['sosna','dab','dab'][rodz];let p=V(0,0,0),k=0;for(let i=0;i<4;i++){const q=p.clone().add(V((r()-.5)*.22,(r()-.4)*.10,l/4)),d=q.clone().sub(p),c=walec(.016-.003*i,.020-.003*i,d.length(),6);c.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(GORA,d.normalize()));daj('kora',c,(p.x+q.x)/2,(p.y+q.y)/2+.04,(p.z+q.z)/2,0,0,0,K);if(i)for(const e of [-1,1])pek(li,q.x+e*(.12+r()*.10),max(.10,q.y+.10),q.z,e*.7,.7,.2,.42+r()*.22,.8+r()*.2);p=q}};
   function postaw(id,p,d){const o=ob[id]={d,t:pierwszy?9:0,gr:new THREE.Group(),prz:[],g:-1,k:'',cios:{},cg:0,kl:[],kr:[],ga:[]};scena.add(o.gr);const r=rng(500+ +id);
     for(let s=0;s<3;s++){const a=pienOd(d)+1.1+s*1.05*d.s,e=s%2?-1:1,x=d.x+sin(p.k)*a+cos(p.k)*e*.95,z=d.z+cos(p.k)*a-sin(p.k)*e*.95,g=grupa(()=>{for(let i=0;i<3;i++)w(macierz((r()-.5)*.35,.02+i*.05,(r()-.5)*.35,p.k+(r()-.5)*1.5+e*.5),()=>galaz(r,d.rodz,.8+r()*.5))});g.position.set(x,W.ziemia(x,z),z);g.visible=false;o.gr.add(g);o.ga.push(g)}
     for(let j=0;j<p.n;j++){const u=poz(d,p.k,j),o1={zywy:1,x:u.x,z:u.z,y:u.y,r:0};przeszkody.push(o1);LEZA.add(o1);o.prz.push(o1)}return o}
