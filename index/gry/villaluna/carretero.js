@@ -119,7 +119,9 @@ export function stworzCarretero({ja,P,S,nr,osoby,npc,gosc,zrob,rozglos,dar,rozm,
   function daje_(r){const t=tal();if(!t||robota(t))return;const n=min(ile(r),POTRZEBA[r]-t.m[r]);if(n<1)return;P.plecak[r]-=n;zapisz();if(r==='hierro')graj('lancuch',.18);else DZ.stuk();zrob('tal',{co:'da',r,n})}
   const czego=t=>{const l=brak(t).map(([k,n])=>k==='madera'?[n===1?'una madera':liczba(n)+' maderas',n]:[n===1?'un hierro':liczba(n)+' hierros',n]);const s=l.map(x=>x[0]).join(' y '),ile_=l.reduce((a,x)=>a+x[1],0);return(ile_===1?'Falta ':'Faltan ')+s+'.'};
   const etap=n=>n<3?0:n<13?1:n<17?2:n<21?3:n<25?4:5;
-  return{regula,plan,tyk,lapy,stan:()=>({Z,c,G,KROKI,IL}),MJ,
+  /* przy wozie Pedro mówi o wozie, a nie swoje zwykłe zaczepki: najpierw o tym, co właśnie robi, a potem coś przy robocie */
+  let mowE=-1,mowN=0;function slowo(id){if(id!=='pedro'||!Z.q||!pora())return null;const e=etap(tal().n);if(e!==mowE){mowE=e;return ZDANIA.etapy[e]}return ZDANIA.obok[mowN++%ZDANIA.obok.length]}
+  return{regula,plan,tyk,lapy,slowo,stan:()=>({Z,c,G,KROKI,IL}),MJ,
     klatka(dt){T+=dt;if(!S())return;const d=hypot(ja.x-MJ.x,ja.z-MJ.z);if(!G){if(d>60)return;zbuduj()}G.visible=d<90&&!ja.jask;if(!pora())Z.wzial=0;if(d<90)rysuj();
       if(c.cele&&(cz+=dt)>.3){cz=0;for(const [p,f] of c.cele){const g=f();if(G.visible&&g.visible){g.getWorldPosition(p);p.y+=g===c.koz0?.45:.05}else p.set(0,-999,0)}
         /* gotowy: Pedro mówi o tym przy pierwszym spotkaniu */const q=pedro(),i=(S().wozy||[]).findIndex(o=>o.wl===nr());if(i>=0&&!P.carro&&q?.jest&&!q.iz&&hypot(q.x-ja.x,q.z-ja.z)<7&&!rozm('pedro')){P.carro=1;zapisz();rzuca('pedro',...ZDANIA.gotowe,true);poznaj('el carro','wóz',null,true)}}},
