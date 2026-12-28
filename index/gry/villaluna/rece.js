@@ -54,6 +54,7 @@ export function stworzRece(kam,futro,w={},zw='C'){
     for(const i of [0,1]){const s=i?-1:1;_a.copy(pk[i]);_a.y-=(1-trz)*.35;_b.set(-s*.36,-.56,.10).applyQuaternion(kam.quaternion);_b.y-=.10;_b.add(kam.position);if(pk.E)_b.copy(pk.E[i]);wRekaw(pary[i].r,ustawDlon(i,Array.isArray(ch)?ch[i]:ch,_a,_b,pk),_b)}}
   const TRZONEK=['hacha','pico','azada','pala'];
   return{gr,trzymaj,zajete:()=>dw.visible?2:gr.visible?1:0,precz(){kam.remove(gr);dw.parent?.remove(dw);D.zwolnij()},wez(n){co=n;for(const k in m)m[k].visible=false;if(!m[n]){m[n]=grupa(B[n]);m[n].traverse(x=>{x.castShadow=false;x.frustumCulled=false});gr.add(m[n])}m[n].visible=true;teraz=lapa(n);for(const k in lapy)lapy[k].visible=lapy[k]===teraz;ramie.visible=!!teraz},zamach(){zam=1},zam:()=>zam,co:()=>co,
+   /* koniec wędki w świecie: szczyt walca z B.cana */punta(){gr.updateWorldMatrix(true,false);return V(0,.55+.85*cos(.65),-.45-.85*sin(.65)).applyMatrix4(gr.matrixWorld)},
    tyk(dt,krok,ped,widac,t){gr.visible=widac&&!dw.visible;/* obie łapy zajęte: narzędzie czeka */zam=max(0,zam-dt*2.6);const s=sin(zam*PI),tr=TRZONEK.includes(co),pion=innerWidth<innerHeight;
     gr.position.set((pion?.12:.27)+sin(krok)*.012*ped,-.25+abs(cos(krok))*.014*ped+sin(t*1.4)*.004+(co==='mano'?-.06:tr||co==='cana'?.07:co==='permiso'?.05:0)+s*.07,-.52-s*.16);gr.rotation.set(tr?-.35-s*1.15:co==='regadera'?-s*.8:co==='camara'?.08:-s*.35,co==='camara'?.25:.1,tr?.12:0);
     if(teraz&&gr.visible){_b.set(pion?.27:.45,-.66,.02).sub(gr.position).applyQuaternion(_q.copy(gr.quaternion).invert());wRekaw(ramie,teraz,_b)}}};
