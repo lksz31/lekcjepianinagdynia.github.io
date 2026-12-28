@@ -65,6 +65,7 @@ const DRZEWO={
       /* szare płaty starej kory */for(let j=0;j<3;j++)w(macierz(sin(a-.2)*(.12+j*.08)+.05,.32+j*.33,cos(a-.2)*(.12+j*.08),a+j),()=>daj('kora',new THREE.SphereGeometry(.08,6,5).scale(.7,1.5,.7),0,0,0,0,0,0,0x9c8c7c))}
     kepa(L,r,V(0,3.0,0),.62,.42,ile(12),.60,so)}}};
 const plat=new THREE.PlaneGeometry(1,1);plat.translate(0,.18,0);
+export {rura,luk,kepa,material,owal,przejscie};/* z tych samych kawałków rosną wielkie drzewa: gigantes.js */
 /* materiał liści: ten sam co u dawnych drzew (wiatr, światło pod słońce), tylko z innym rysunkiem */
 function material(wz,t){let m0=null,g0=null;wz.traverse(c=>{if(c.isInstancedMesh){m0=c.material;g0=c.customDepthMaterial}});const m=m0.clone(),d=g0.clone();m.map=t;m.roughness=.86;m.onBeforeCompile=m0.onBeforeCompile;m.customProgramCacheKey=m0.customProgramCacheKey;d.map=t;return[m,d]}
 function wzorD(n,nr,stare){const r=rng(3301+nr*97),D=DRZEWO[n],L=[],g=grupa(()=>{drewno=n==='alamo'?'kolor':'kora';D.buduj(r,L);drewno='kora'}),[mt,md]=material(stare[D.sila==='dab'?1:0],rysunek(n));

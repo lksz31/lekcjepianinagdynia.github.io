@@ -11,7 +11,7 @@ import {buduj as okiennice} from './okiennice.js';import {buduj as ventanas} fro
 import {zapasy} from './zapasy.js';
 import {SX,SZ,murStudni} from './studnia.js';import {bezTrawyKras,jezD,bagD,wKrasie,strumyk,osJaskini,szerJaskini,nadJaskinia,lejD} from './kras.js';
 import {podziemie,gruntPodziemi,wOtworze as otworJ} from './pozo-uklad.js';export {podziemie};
-import {cuesta} from './cuesta.js';import {naCuescie,rosnieTu} from './cuesta-uklad.js';
+import {cuesta} from './cuesta.js';import {monte} from './monte.js';import {gigantes} from './gigantes.js';import {naCuescie,rosnieTu} from './cuesta-uklad.js';
 import {krasowe,dachK,barwaKrasu} from './krasowe.js';import {mogot} from './mogot-skala.js';import {faro,podlogaFaro} from './faro.js';import {mostek} from './mostek.js';
 import {alkowa} from './alcoba.js';import {wieza} from './wieza.js';
 import {nurt,barwaBrzegu} from './nurt.js';import {gospodarstwo} from './obora.js';import {ruinas} from './ruinas.js';
@@ -263,7 +263,7 @@ export function wies(){
   // tablica Alby na rynku: ostatni, niczyj szyld
   w(macierz(3.4,0,-9.6,-.35),()=>{for(const q of [-1,1])daj('drewno',walec(.06,.07,2.3,8),q*1.1,1.15,0,0,0,0,KOL.ciemne);daj('drewno',klocek(2.4,.08,.3),0,2.32,0,0,0,0,KOL.ciemne);szyld('alba',0,1.65,.06,2);przeszkoda(-1.1,0,.2);przeszkoda(1.1,0,.2);sciana(-1.1,0,1.1,0,.1);slowo('el letrero','szyld',0,1.65,.1,.6,2.4)});
   kram({x:-6.6,z:9.6,k:2.5,kol:0xc8402e,f:stragan});
-  cuesta(B);
+  cuesta(B);monte();
   // warsztat Pedra
   dom(0,0,{...B,izba:izba('pedro',{podl:[0xb89468]}),X:31,Z:24,Y:.8,RY:-2.35,sz:7,wy:3.6,gl:5.4,dx:-1.4,okna:[[1.5,1.8,{kwiaty:0}]],kol:0xf4e2c4,pas:0x7a5a3c,drzwi:0x5a6a50,okien:0x5a6a50,slowa(){szyld('llave',1.4,3.0,2.84,1.7);drzwi('pedro',-1.4);w(macierz(1.4,0,3.9),()=>{stol(1.7,.7,.82);daj('metal',klocek(.05,.03,.4),-.4,.87,0,.4,0,0,0xaab4bc);daj('drewno',walec(.02,.02,.32,8).rotateZ(Math.PI/2),.2,.87,.1,.3,0,0,0xb98a5a);daj('metal',klocek(.09,.07,.16),.36,.88,.05,.3,0,0,0x6a7076);sciana(-.8,0,.8,0,.35);slowo('el martillo','młotek',.28,.9,.08,.22);slowo('la herramienta','narzędzie',-.4,.9,0,.25)});for(let i=0;i<10;i++)daj('kora',walec(.13,.14,1.7,9).rotateX(Math.PI/2),3.0+(i%4)*.27-(i>7?0:i>3?.0:0),.15+(i/4|0)*.24,3.1,0,0,0,0xb09a80);slowo('la madera','drewno',3.4,.4,3.4,.6,1);sciana(2.8,3.1,3.9,3.1,.7);w(macierz(-3.1,0,3.5),()=>{daj('kora',walec(.3,.34,.55,12),0,.27,0,0,0,0,0xa89478);daj('drewno',walec(.02,.025,.7,7),.1,.85,0,0,0,-.5,0xb98a5a);daj('metal',klocek(.05,.14,.22),-.03,.6,0,0,0,-.5,0x9aa4ac);przeszkoda(0,0,.4);slowo('el hacha','siekiera',.1,.8,0,.4,1.3)})}});
   // zieleń w miasteczku
@@ -355,4 +355,4 @@ export function motyle(){
   const bm=new THREE.ShaderMaterial({transparent:true,uniforms:{uC:czas,uP:{value:900}},vertexShader:'attribute vec4 aO;uniform float uC,uP;varying float vF;varying vec3 vK;void main(){float t=uC*(.5+aO.x*.4)+aO.y*40.;vec3 p=position+vec3(sin(t)*2.4+sin(t*2.3)*.6,sin(t*3.1)*.35+sin(t*1.3)*.25,cos(t*.8)*2.4);vF=abs(sin(uC*13.+aO.z*20.));vK=aO.w<.4?vec3(1.,.85,.35):aO.w<.7?vec3(.98,.98,.95):vec3(.45,.65,1.);vec4 q=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*q;gl_PointSize=min(40.,uP*.11/-q.z);}',fragmentShader:'varying float vF;varying vec3 vK;void main(){vec2 p=gl_PointCoord*2.-1.;p.x/=.25+.75*vF;p.x=abs(p.x);float a=min(length((p-vec2(.42,-.25))/vec2(.42,.5)),length((p-vec2(.32,.35))/vec2(.30,.35)));if(a>1.)discard;gl_FragColor=vec4(vK*(.55+.45*(1.-a)),1.);}'});const pt=new THREE.Points(bg,bm);pt.frustumCulled=false;scena.add(pt);
 }
 for(const n in CZ_MEBLI)(MEBLE[n][5]??=[]).push(...CZ_MEBLI[n]);
-export function zbuduj(){Object.assign(CZE,CZ);plac();wies();okolica();domCioci();obejscia();uCioci();alkowa();rodowod();rosliny();drobiazgi();stworzenia();krasowe();nurt();lachy();eratyki();mogot();faro();mostek();urwiska();retrete({ziemia});wieza();port();mlyn();domMlynarza();domPalomeros();stolPodWinorosla();podworko();umebluj();poMeblach();okiennice();ventanas();zapasy();kury();ogrodki();gospodarstwo();cementerio();ruinas();parque();zlej();zlejGlebe(scena);dachy();cienie();zlejLiscie()}
+export function zbuduj(){Object.assign(CZE,CZ);plac();wies();okolica();domCioci();obejscia();uCioci();alkowa();rodowod();rosliny();drobiazgi();stworzenia();krasowe();nurt();lachy();eratyki();mogot();faro();mostek();urwiska();retrete({ziemia});wieza();port();mlyn();domMlynarza();domPalomeros();stolPodWinorosla();podworko();umebluj();poMeblach();okiennice();ventanas();zapasy();kury();ogrodki();gospodarstwo();cementerio();ruinas();gigantes();parque();zlej();zlejGlebe(scena);dachy();cienie();zlejLiscie()}
