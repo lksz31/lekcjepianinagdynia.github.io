@@ -34,10 +34,10 @@ const KOD=`precision highp float;precision highp sampler3D;varying vec2 vUv;unif
   vec2 naWietrze(vec2 p){return vec2(dot(p,uF),p.x*uF.y-p.y*uF.x);}
   /* ---- cirrus: jasna główka i długi ogon włókien, na końcu zagięty jak haczyk ---- */
   float haczyki(vec2 p,float L,float W,float z,float ile){float o=0.;vec2 c=vec2(L*.62,W*1.05),g=floor(p/c);
-    for(int j=-1;j<=1;j++)for(int i=-2;i<=1;i++){vec2 id=g+vec2(float(i),float(j));vec4 r=h4(id+z);if(r.x>ile)continue;vec2 q=p-(id+vec2(.5)+(r.yz-.5)*.8)*c;float l=L*(.55+.6*r.w),u=q.x/l;if(u<-.06||u>1.)continue;
+    /* smuga jest dłuższa niż oczko siatki, więc szuka się jej aż trzy oczka w tył: inaczej kończy się równym cięciem */for(int j=-2;j<=2;j++)for(int i=-3;i<=1;i++){vec2 id=g+vec2(float(i),float(j));vec4 r=h4(id+z);if(r.x>ile)continue;vec2 q=p-(id+vec2(.5)+(r.yz-.5)*.8)*c;float l=L*(.55+.6*r.w),u=q.x/l;if(u<-.06||u>1.)continue;
       float zg=r.y<.5?1.:-1.,v=(q.y-zg*W*(.62*pow(1.-max(u,0.),6.)+.16*u*u))/W,sr=mix(.07,.40,pow(max(u,0.),.7))*(1.-.55*smoothstep(.6,1.,u)),e=v/sr;if(abs(e)>1.6)continue;
       float wl=sz(vec3(v*1.7+r.w*3.,u*.24+r.x*7.,r.z)).r*.75+sz(vec3(v*4.6+r.y*5.,u*.40,r.x)).r*.45;
-      o=max(o,exp(-e*e*1.1)*smoothstep(-.06,.03,u)*pow(1.-max(u,0.),.60)*smoothstep(.50,.74,wl+.20*smoothstep(.16,.02,u)));}
+      o=max(o,exp(-e*e*1.1)*smoothstep(-.06,.10,u)*pow(1.-max(u,0.),1.05)*smoothstep(.50,.74,wl+.20*smoothstep(.16,.02,u)));}
     return o;}
   float odl=1.;/* jak daleko jest liczony punkt: z daleka drobne kłęby zlewają się w większe */
   /* ---- cumulus: osobne kopuły na wspólnej płaskiej podstawie ---- */
@@ -66,7 +66,7 @@ const KOD=`precision highp float;precision highp sampler3D;varying vec2 vUv;unif
     t0=max(t0,tb*.98);float t=t0;for(int i=0;i<80;i++){if(t>t1||ac.x>.985)break;vec3 P=w*t;P.y=wys(w,t);odl=t;float wa,s1=wieza(k,P,1.),s2=kowadlo(k,P,wa),s=max(s1,s2);if(s<0.){t+=clamp(-s*.55,.10+t*.003,2.6);continue;}
       float st=min(.18+t*.003,.6),a=1.-exp(-s*(s1>s2?9.:3.2)*st),sl=cienB(k,P+uS*.15),yy=P.y/uA[k].z;vec3 z=uklB(k,P).xzy+uB[k].w;float bi=sz(z/vec3(7.5,7.5,8.5)).g,dr=mix(.45,sz(z/6.).b,smoothstep(75.,18.,t));
       float g=.10+.30*smoothstep(.05,.9,yy)+.62*sl*(.60+.40*smoothstep(.28,.62,mix(bi,dr,.55)));g*=mix(.62,1.08,smoothstep(.30,.60,mix(bi,dr,.45)));g=mix(g,g*.55,smoothstep(1.9,.95,P.y));if(s2>s1)g=mix(.50+.42*sl,.80+.16*sl,wa)*mix(.86,1.,smoothstep(.3,.6,bi));
-      kladz(a*uC[k].y,g,s2>s1?.75*wa:0.);t+=st;}}
+      kladz(a*uC[k].y,g,s2>s1?.36+.46*wa:0.);t+=st;}}
   void main(){float el=vUv.y*vUv.y*1.5707963,A=(vUv.x-.5)*6.2831853;vec3 w=vec3(sin(A)*cos(el),max(sin(el),.0006),cos(A)*cos(el));float zi=h1(gl_FragCoord.xy),mu=max(dot(w,uS),0.),sun=smoothstep(-.03,.12,uS.y);
     /* wał nad głową i przed burzą */
     if(uWa.x>.01){float t0=do_(w.y,.32),t1=min(do_(w.y,2.0),46.),t=t0;for(int i=0;i<44;i++){if(t>t1||ac.x>.98)break;vec3 P=w*t;P.y=wys(w,t);float s=wal(P);if(s<0.){t+=clamp(-s*.8,.07+t*.012,1.6);continue;}float st=.10+t*.012;kladz((1.-exp(-s*26.*st))*uWa.x,.05+.30*smoothstep(.60,1.45,P.y)+.13*(sz(vec3(P.xz/3.2,P.y/1.3)).g-.35),.55);t+=st;}}
@@ -146,7 +146,7 @@ export const KOD_CHMUR=`uniform sampler2D tCh,tCk;uniform vec4 uBl_;uniform floa
   vec3 rampa(float g,vec3 a,vec3 b,vec3 c,vec3 d){return g<.30?mix(a,b,smoothstep(.02,.30,g)):g<.62?mix(b,c,smoothstep(.30,.62,g)):mix(c,d,smoothstep(.62,.90,g));}
   /* zas: ile nieba zasłania chmura w tym miejscu */
   vec3 naChmurze(vec3 ni,vec3 w,vec4 r,out float zas){vec4 q=textureLod(tCh,uvCh(w),0.);float y=max(w.y,0.);zas=q.x;if(q.x+q.w<.012)return ni;
-    float st=.5+.5*dot(normalize(w.xz+1e-5),normalize(uSlo.xz+1e-5)),nis=smoothstep(.36,.05,uSlo.y)*smoothstep(-.22,-.06,uSlo.y),g=q.y+(r.z-.5)*mix(.13,.03,smoothstep(.1,.5,q.z))+(step(.86,r.x)-step(.86,r.w))*mix(.05,.0,smoothstep(.1,.5,q.z));
+    float st=.5+.5*dot(normalize(w.xz+1e-5),normalize(uSlo.xz+1e-5)),nis=smoothstep(.36,.05,uSlo.y)*smoothstep(-.22,-.06,uSlo.y),g=q.y+(r.z-.5)*mix(.105,.03,smoothstep(.1,.5,q.z))+(step(.86,r.x)-step(.86,r.w))*mix(.05,.0,smoothstep(.1,.5,q.z));
     vec3 k=rampa(g,vec3(.215,.255,.345),vec3(.475,.530,.640),vec3(.765,.815,.905),vec3(.990,.988,.965));
     if(nis>.01){/* niskie słońce świeci chmurom od spodu */float od=smoothstep(.45,1.,st),gz=clamp(g+nis*.16*od*smoothstep(.55,.10,y),0.,1.);vec3 z=mix(rampa(gz,vec3(.200,.205,.350),vec3(.400,.385,.570),vec3(.790,.590,.680),vec3(.985,.815,.745)),rampa(gz,vec3(.250,.200,.320),vec3(.560,.370,.480),vec3(.945,.560,.440),vec3(1.,.850,.560)),od);k=mix(k,z,nis);}
     if(uNoc>.01)k=mix(k,rampa(g,vec3(.020,.028,.066),vec3(.052,.076,.150),vec3(.125,.170,.300),vec3(.300,.375,.550)),uNoc);
@@ -155,7 +155,7 @@ export const KOD_CHMUR=`uniform sampler2D tCh,tCk;uniform vec4 uBl_;uniform floa
     /* błysk w środku chmury: rozświetla ją od wewnątrz, najmocniej tam, gdzie jest gruba */
     if(uBl_.w>.01){float b=smoothstep(.55,1.,dot(w,uBl_.xyz))*uBl_.w*q.x*(1.-.45*g);k=mix(k,vec3(.86,.88,1.),clamp(b*(.75+.5*r.y),0.,.95));}
     /* kłąb ma brzeg: pociągnięcie jest chmurą albo niebem; włókna i zasłony prześwitują */
-    float a=mix(smoothstep(.22,.62,q.x+(r.x-.5)*.30),mix(q.x*(.86+.28*r.y),1.,smoothstep(.55,.90,q.x)),smoothstep(.15,.6,q.z));vec3 o=mix(ni,k,clamp(a,0.,1.));
+    float a=mix(smoothstep(.22,.62,q.x+(r.x-.5)*.30),mix(q.x*(.90+.20*r.y),1.,smoothstep(.55,.90,q.x)),smoothstep(.15,.6,q.z));vec3 o=mix(ni,k,clamp(a,0.,1.));
     if(uHa>.01){float c=dot(w,uSlo);/* czerwonawy brzeg od środka, biały na zewnątrz */o+=vec3(.20,.175,.15)*uHa*smoothstep(.9455,.932,c)*smoothstep(.888,.922,c)*smoothstep(.10,.45,q.x)*smoothstep(.6,.85,q.y)*(.75+.5*r.y);}
     /* smugi deszczu pod chmurą */
     if(q.w>.012){vec3 d=mix(mix(vec3(.36,.415,.515),vec3(.58,.63,.70),r.z*.6+.2*q.y),vec3(.060,.080,.140),uNoc);d=mix(d,mix(d,vec3(.80,.58,.52),.45),nis*st*.7);o=mix(o,d*(.95+.1*r.x),clamp(q.w*(.70+.6*r.y),0.,.93)*(1.-.55*a*smoothstep(.02,.10,y)));}

@@ -34,8 +34,8 @@ export function nieboO(dz,h,o={}){const T=dz*24+h;Object.assign(o,{T,az:skad(dz)
     else{o.burza=1;const dl=q.do-q.od,mid=(q.od+q.do)/2,s=V*(mid-T),a=V*dl/2+1.0,g=gl(-5.2,-2.9,x),kon=1-gl(2.2,5,y),px=cos(az),pz=-sin(az);
       /* ciepły dzień: najpierw zwykłe cumulusy, coraz wyższe; gdy wieże są już blisko, małe chmury gasną w ich cieniu */
       const u=h+(D-dz)*24;o.cu=max(o.cu*suchy,.8*gl(-7.5,-4.5,x)*gl(8.2,10.5,h)*(1-gl(-1.3,-.35,x)));o.wys=max(o.wys*suchy,mix(.5,1.35,gl(-6,-2,x)));o.ci=max(o.ci*suchy,.25);
-      if(x>-5.4&&kon>.02){const b=(d,bok,R,H,k,nr,war=1)=>{const G=gl(-5.2+war*.35,-2.9+war*.4,x);if(G<.02)return;o.burze.push({x:fx*d+px*bok,z:fz*d+pz*bok,top:1.9+(H-1.9)*G*(.55+.45*kon),r:mix(1.5,R,G)*(.6+.4*kon),wzd:nr===0?mix(1,a/R,gl(-2.2,-.6,x)):1,kow:k*gl(.72,1,G)*(1+.75*gl(-1.6,0,x)),n:los(D,40+nr)*40+nr*7,w:kon,des:gl(-3.2,-2.2,x)*(1-gl(.9,2.4,y))*(nr?.8:1.1)})};
-        b(s,(los(D,51)-.5)*3,7.0,11.2,11,0,0);b(s+3.5,-15-4*los(D,52),4.6,8.8+los(D,54),7,1,1);b(s+6,14+6*los(D,53),4.2,7.6+1.4*los(D,55),6,2,2.2)}
+      if(x>-5.4&&kon>.02){const b=(d,bok,R,H,k,nr,war=1)=>{const G=gl(-5.2+war*.35,-2.9+war*.4,x);if(G<.02)return;o.burze.push({x:fx*d+px*bok,z:fz*d+pz*bok,top:1.9+(H-1.9)*G*(.55+.45*kon),r:mix(1.5,R,G)*(.6+.4*kon),wzd:nr===0?mix(1,a/R,gl(-2.2,-.6,x)):1,kow:k*gl(.72,1,G)*(1+1.2*gl(-1.9,-.2,x)),n:los(D,40+nr)*40+nr*7,w:kon,des:gl(-3.2,-2.2,x)*(1-gl(.9,2.4,y))*(nr?.8:1.1)})};
+        b(s,(los(D,51)-.5)*3,7.0,11.2,8.6,0,0);b(s+3.5,-15-4*los(D,52),4.6,8.8+los(D,54),6,1,1);b(s+6,14+6*los(D,53),4.2,7.6+1.4*los(D,55),6,2,2.2)}
       o.wal=gl(-1.9,-1.0,x)*(1-gl(.05,.35,x));o.walS=s+a;o.walS=-V*(x+.10);
       const po=gl(.45,1.3,y)*(1-gl(17.8,20.6,h))*gl(6,9,h);if(po>.01){o.cu=max(o.cu,.7*po);o.wys=max(o.wys,.6)}}}
   return o}
