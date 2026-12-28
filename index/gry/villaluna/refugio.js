@@ -61,7 +61,7 @@ export function stworzRefugio(G){
   const zajA={cicho:1,v:['descolgar','zdejmować (z wieszaka, ze sznura)'],zd:['Tía Rosa está descolgando el abrigo.','Tía Rosa zdejmuje płaszcz ze sznura.'],k:[0,.95,.42],rz:{},r(t,u){const p=gl(0,.5,t%2.4);for(const q of [0,1])u.chwyt(q+1,(q?-1:1)*.13,mix(.55,.86,p)*u.h,.34*u.h);return{l:-1.6,p:-1.6,poch:.04,skok:.004*abs(sin(t*2))}}};
   const praceRosy=p=>{const q=npc.rosa,a=st().a||0;if(st().w.rosa||!q||q.stol||q.wDomu||!wolny('rosa')||!plaszcz())return false;return p==='chowaj'?a!==2:a!==0};
   /* ---------- gospodarz ---------- */
-  const DZIECI={nico:1,trini:1},CHETNI=['luis','nico','trini','pedro','duende','ines','paco'];
+  const DZIECI={nico:1,trini:1,quique:1},CHETNI=['luis','nico','trini','pedro','duende','ines','paco'];
   function wolny(id){const q=npc[id];if(!q||q.jest===false||q.iz||q.wDomu||q.siad||q.cel||q.lodz||G.cel(id)||G.rozm(id)||G.klasa(id)||lad().npc.uNpc(id)!=null)return false;if(q.mpr?.pilne&&(q.zaj||q.tr))return false;return id==='rosa'||odl(q,SILLAS[0])<(id==='luis'?130:DZIECI[id]?100:62)}
   function roboty(p,wsz){const s=st(),l=[];for(const n of [0,1])if(p==='chowaj'?!s.t[n]:s.t[n])l.push('t'+n);for(const i of [0,1,2,3]){const q=rzecz(i);if(p==='chowaj'?!s.k[i]&&!G.zajete(i)||q?.m==='z'&&!podDachem(q)&&odl(q,SILLAS[i])<60:q?.m==='z'&&odl(q,SILLAS[i])<70)l.push('k'+i)}return wsz?l:l.filter(j=>!Object.values(s.w).some(w=>w.j===j))}
   function doKlasy(i){const s=st(),l=s.k[i];if(l)lad().usunRzecz(l);s.k[i]=0}

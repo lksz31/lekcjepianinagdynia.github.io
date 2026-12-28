@@ -39,6 +39,9 @@ export const GLOSY={
  maria:[['¿Otra? Estábamos tan tranquilos…','Znowu? Było tak spokojnie…'],['No me gusta. Primero una palabra, luego las preguntas.','Nie podoba mi się to. Najpierw słowo, potem pytania.']],
  pedro:[['¡Ese tablón lo hice para avisos, no para líos!','Zrobiłem tę tablicę na ogłoszenia, nie na kłopoty!'],['Vale, vale… Pero yo no he escrito nada, ¿eh?','Dobra, dobra… Ale ja nic nie napisałem, jasne?']],
  luz:[['Demasiado deprisa. Las palabras también queman.','Za szybko. Słowa też parzą.'],['Mmm. Esa podía esperar.','Mhm. To mogło zaczekać.']],
+ salva:[['Cuando me fui, estas letras estaban en todas las esquinas.','Kiedy wyjeżdżałem, takie litery były na każdym rogu.']],
+ nuria:[['En mi ciudad no miraba los carteles. Aquí me paro por una palabra.','W moim mieście nie patrzyłam na napisy. Tu zatrzymuję się dla jednego słowa.']],
+ quique:[['Una más. Ya las tengo apuntadas en la cabeza.','Jeszcze jedno. Mam je już zapisane w głowie.']],
  ladron:[['Yo no he sido. Pero me gusta.','To nie ja. Ale mi się podoba.']],
  mar:[['Bonita, sí. Pero en el mar, lo que vuelve trae algo detrás.','Ładne, owszem. Ale na morzu to, co wraca, coś za sobą ciągnie.']]};
 /* co kto o tym myśli i dlaczego */
@@ -56,6 +59,9 @@ export const ZDANIE={
  maria:['No me gusta. Si vuelven todas, también vuelve una que no quiero leer.','Nie podoba mi się. Jeśli wrócą wszystkie, wróci też jedno, którego nie chcę czytać.'],
  pedro:['Me pone nervioso. Lo escrito se queda, y entonces hay que arreglar lo que está mal.','Denerwuje mnie. Co napisane, zostaje, i wtedy trzeba naprawić to, co złe.'],
  luz:['Ve con cuidado. Aquí muchos duermen bien porque no leen.','Ostrożnie. Wielu tu dobrze śpi, bo nie czyta.'],
+ salva:['Me hace bien verlo. Un pueblo sin letras me parecía más viejo que yo.','Dobrze mi robi ten widok. Wieś bez liter wydawała mi się starsza ode mnie.'],
+ nuria:['Donde yo vivía había tantos carteles que nadie los leía. Aquí se lee hasta la última letra.','Tam, gdzie mieszkałam, było tyle napisów, że nikt ich nie czytał. Tu czyta się każdą literę.'],
+ quique:['Me gusta. Las cuento todos los días y siempre me sale el mismo número. No como la cuesta.','Podoba mi się. Liczę słowa codziennie i zawsze wychodzi tyle samo. Nie to co uliczka.'],
  ladron:['Me gusta más de lo que digo. Pero si falta una palabra, me mirarán a mí.','Podoba mi się bardziej, niż przyznaję. Ale gdy zniknie jakieś słowo, wszyscy spojrzą na mnie.'],
  mar:['No lo sé. Unos días quiero leerlo todo, y otros miro al mar.','Nie wiem. Raz chcę przeczytać wszystko, a raz patrzę w morze.']};
 /* dwoje przy tablicy: ktoś zadowolony i ktoś, kto wolałby ciszę */

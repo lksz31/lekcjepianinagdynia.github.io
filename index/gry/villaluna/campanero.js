@@ -10,7 +10,7 @@ import {PUERTO} from './campana-puerto.js';
 import {clases} from './escuela.js';
 const {hypot,sin,cos,max}=Math;
 /* ile godzin przed lekcją: pierwszy dzwonek ok. 35 sekund wcześniej (tyle, żeby Luis doszedł do szkoły), drugi ok. 20 */
-const PRZED=[.47,.26],SPOZN=.05,NIE_DZWONI=new Set(['luis','nico','trini','mar']);
+const PRZED=[.47,.26],SPOZN=.05,NIE_DZWONI=new Set(['luis','nico','trini','mar','quique']);
 /* dla liczby uderzeń: miejsce, odstęp, kiedy pierwsze, prędkość dojścia */
 const JAK={1:{m:CUERDA,co:2.1,start:.7,v:1.9},3:{m:PUERTO,co:1.15,start:.55,v:1.6}},czas=n=>JAK[n].start+n*JAK[n].co+.6;
 const WOLA={1:['¡A clase!','Na lekcję!']};

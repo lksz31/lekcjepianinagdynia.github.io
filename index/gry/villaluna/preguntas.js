@@ -37,7 +37,7 @@ export function stworzPreguntas(G){
   const zna=id=>!!P.pocz?.[id]?.p,wolny=id=>{const q=npc[id];return q&&!q.zaj&&!q.siad&&!q.siadQ&&!q.wDomu&&!q.dom&&!q.lodz&&!q.iz&&!G.celPracy(id)};
   const zadaj=(id,typ,q,x={})=>{const d=D_();d.d[id]=S().dz;d.t=+teraz().toFixed(2);cz={id,typ,q,t:teraz(),...x};zapisz();return q};
   /* ---------- o co zapytać ---------- */
-  const NICZEGO=[];
+  const NICZEGO=[],vue=(id,kartka)=>{const V=G.vuelven?.().dla(id,kartka);if(!V)return null;if(V.typ!=='mira')cz={id,typ:'vue',V,q:V.q,t:teraz()};return V.q};
   function owsi(id){const d=D_(),h=S().h,dz=S().dz,o=[],raz=(k,n)=>dz-(d['o'+k]??-99)>=n;
     if(h>8&&h<20&&!/ladron|trini|nico/.test(id)&&raz('hora',2))o.push(['hora',()=>z(HORA,id,dz)]);
     if(h>8&&h<18&&wolny(id)&&!S().bus?.[id])for(const s of SZUKA){const a=npc[s[1]],b=npc[id];if(s[0]!==id||!a||a.wDomu||a.dom||a.lodz||a.iz||hypot(a.x-b.x,a.z-b.z)<26||los('szuka',id,s[1],dz)>.6)continue;o.push(['szuka',()=>[s[2],s[3]],{o:s[1]}],['szuka',()=>[s[2],s[3]],{o:s[1]}])}
@@ -77,7 +77,7 @@ export function stworzPreguntas(G){
     if(c.typ==='mira'){const m=MIRA.find(q=>q.k===c.k),n=liczba(t),ok=typeof m.ok==='string'?n!==null&&n>=+m.ok.slice(2).split('-')[0]&&n<=+m.ok.split('-')[1]:m.ok.test(g);if(ok){(d.mk??=[]).push(m.k);d.m=null;lubGo(id,1);return{es:z(MIRA_R.ok,id,m.k),kon:1}}if(nw||nie)return{es:MIRA_R.nie+m.p,kon:1};/* pomyłka nie kończy pytania: w tej samej rozmowie można poprawić, ale tylko odpowiedzią, która wygląda jak odpowiedź */if((!luz||c.raz)&&n===null&&!kolor(t)&&!rzecz(t))return null;c.raz=1;return{es:z(MIRA_R.zle,id,g)+' '+m.p}}
     return null}
   /* → {es, lub, dar} albo null, gdy to nie jest odpowiedź na pytanie; luz: bierze też zdanie, które niczego z listy nie przypomina */
-  function odpowiedz(id,teksty,luz){if(cz?.id!==id)return null;for(const t of teksty){const o=cz.typ==='do'?dopasuj(cz.Q,t,luz):oWsi(id,t,luz);if(!o)continue;
+  function odpowiedz(id,teksty,luz){if(cz?.id!==id)return null;/* słowo, które wraca (vuelven.js) */if(cz.typ==='vue'){const o=G.vuelven().odpowiedz(cz.V,teksty,luz);if(o?.kon)cz=null;return o&&{es:o.es,lub:o.lub||0}}for(const t of teksty){const o=cz.typ==='do'?dopasuj(cz.Q,t,luz):oWsi(id,t,luz);if(!o)continue;
       if(cz.Q?.rep){G.repaso().wynik(cz.Q.rep,o.nw?0:o.v==='ok'?2:1);po=o.nw?null:{id,yo:cz.Q.yo};if(!o.nw)lubGo(id,.4);cz=null}else if(cz.typ==='do'){if(o.nw){cz=null}else if(o.v!==null&&o.v!==undefined){zapamietaj(id,cz.Q,o);cz=null}else if(!o.otw)cz=null}else if(o.kon)cz=null;if(o.dar)G.potem(1.6,()=>G.dostan({...o.dar}));zapisz();return{es:o.es,lub:o.lub||0}}return null}
 
   /* ---------- kto szuka sąsiada, idzie tam, gdzie mu powiedziano ---------- */
@@ -96,17 +96,17 @@ export function stworzPreguntas(G){
 
   return{regula,host,wiesc,cel,liczba,stan:()=>({cz,po,P:P.preg}),/* do prób */ustawTest(id,Q,x){D_();cz=x?{id,...x}:{id,typ:'do',q:Q.q,Q};po=null},
     /* od czego zacząć rozmowę: skutek poprzedniej odpowiedzi, wspomnienie albo pytanie */
-    poczatek(id){po=null;if(corro.poziom(id)<-1||!zna(id))return null;const w=wolane?.id===id&&teraz()-wolane.t<.6;if(cz&&(cz.id!==id||!w&&(cz.n=(cz.n||0)+1)>1))cz=null;if(w){wolane=null;if(cz)return cz.q}if(cz)return cz.q;const wazne=G.gazeta?.(id,1);if(wazne)return zadaj(id,'do',wazne.q,{Q:wazne});
+    poczatek(id){po=null;if(corro.poziom(id)<-1||!zna(id))return null;const w=wolane?.id===id&&teraz()-wolane.t<.6;if(cz&&(cz.id!==id||!w&&(cz.n=(cz.n||0)+1)>1))cz=null;if(w){wolane=null;if(cz)return cz.q}if(cz)return cz.q;const vu=vue(id,1);if(vu)return vu;const wazne=G.gazeta?.(id,1);if(wazne)return zadaj(id,'do',wazne.q,{Q:wazne});
       const m=los('pam',id,S().dz,floor(S().h/2))<.85||window.PREG?pamiec(id):null;if(m)return m;const d=D_();if(d.m?.id===id&&d.m.dz<S().dz&&d.d[id]!==S().dz){const q=MIRA.find(q=>q.k===d.m.k);cz={id,typ:'mira',k:d.m.k,q:[MIRA_R.znow[0]+' '+q.q[0],MIRA_R.znow[1]+' '+q.q[1]]};d.d[id]=S().dz;zapisz();return cz.q}
       return mozna(id)&&(window.PREG||los('pocz',id,S().dz,floor(S().h))<.5||G.repaso?.().dla(id))?nowe(id):null},
     /* pytanie z zewnątrz, zadane od razu (gaceta.js) */zadajTo:(id,Q)=>zadaj(id,'do',Q.q,{Q}),
     /* pytanie dopowiedziane po odpowiedzi, w środku rozmowy */
     dopisz(id,es,zawsze){if(cz||/[?]/.test(es)||es.length>110||!mozna(id)||!(window.PREG||zawsze||Math.random()<.4))return'';const q=nowe(id);return q?' '+q[0]:''},
     /* woła z daleka; o co pyta, mówi dopiero z bliska */
-    wola(id){/* pytanie, na które nikt nie odpowiedział, po godzinie przepada */if(cz&&!(abs(teraz()-(cz.t??-9))<1)&&!G.otwarte())cz=null;if(!mozna(id)||cz||S().h<8||S().h>20||los('wola',id,S().dz)>.4)return null;const q=nowe(id);if(!q)return null;wolane={id,t:teraz()};return z(WOLA_ID[id]||WOLA,id,S().dz)},
+    wola(id){/* słowo, które wraca, sąsiad ma na języku od razu, z daleka */if(!cz&&zna(id)&&corro.poziom(id)>-1){const v=vue(id,0);if(v){if(cz)wolane={id,t:teraz()};return v}}/* pytanie, na które nikt nie odpowiedział, po godzinie przepada */if(cz&&!(abs(teraz()-(cz.t??-9))<1)&&!G.otwarte())cz=null;if(!mozna(id)||cz||S().h<8||S().h>20||los('wola',id,S().dz)>.4)return null;const q=nowe(id);if(!q)return null;wolane={id,t:teraz()};return z(WOLA_ID[id]||WOLA,id,S().dz)},
     czeka:id=>cz?.id===id,/* każde słowo jest dobrą odpowiedzią, także obce */surowa:id=>cz?.id===id&&cz.typ==='do'&&cz.Q.r.some(r=>r[0]==='raw'),wolal:id=>wolane?.id===id&&teraz()-wolane.t<.6,slysz:(id,t)=>odpowiedz(id,t,false),luzno:(id,t)=>odpowiedz(id,[t],true),
     /* «¿Y tú?» po własnej odpowiedzi: mieszkaniec mówi o sobie */
     yo(id,t){if(po?.id!==id||!/^ (?:y )?(?:tu|a ti|usted|vosotros|el tuyo|la tuya|los tuyos|en la tuya|en tu casa)(?: que| como| cual)? $/.test(goly(t)))return null;const y=po.yo;po=null;return{es:y,lub:.2}},
-    slowa:id=>{if(cz?.id!==id)return[];const l=cz.typ==='do'?cz.Q.r.flatMap(r=>r[0]==='kolor'?Object.keys(KOLORY).slice(0,12):r[0]==='si'?['sí','sí claro']:r[0]==='no'?['no','no nunca']:[]):cz.typ==='szuka'?['en la plaza','en el puerto','en el molino','en el pozo','en su casa','en el lago','en la torre','no lo he visto']:cz.typ==='mira'?Object.keys(KOLORY).slice(0,12):[];return[...l,'no lo sé','y tú']}}}
+    slowa:id=>{if(cz?.id!==id)return[];if(cz.typ==='vue')return G.vuelven().slowa(cz.V);const l=cz.typ==='do'?cz.Q.r.flatMap(r=>r[0]==='kolor'?Object.keys(KOLORY).slice(0,12):r[0]==='si'?['sí','sí claro']:r[0]==='no'?['no','no nunca']:[]):cz.typ==='szuka'?['en la plaza','en el puerto','en el molino','en el pozo','en su casa','en el lago','en la torre','no lo he visto']:cz.typ==='mira'?Object.keys(KOLORY).slice(0,12):[];return[...l,'no lo sé','y tú']}}}
 /* wszystko, co mogą powiedzieć: do nagrań [kto, tekst]; miejsca na słowa osoby grającej zostają w klamrach */
 export const SLOWA_PREGUNTAS=()=>{const l=[];for(const id in PYTANIA_DO)for(const q of PYTANIA_DO[id]){l.push([id,q.q[0]],[id,q.yo],...q.r.map(r=>[id,r[1]]));for(const v of Object.values(q.l||{}))if(v)l.push([id,v[0]]);for(const v of Object.values(q.g||{}))if(v)l.push([v[0],v[1]])}for(const s of SZUKA)l.push([s[0],s[2]]);for(const id of MIRA_KTO)for(const m of MIRA)l.push([id,m.q[0]]);return l};

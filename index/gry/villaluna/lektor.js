@@ -13,6 +13,7 @@ let SPIS=null;const NAGR=new URL('./glosy/',import.meta.url).href;
 fetch(NAGR+'spis.json').then(r=>r.ok?r.json():null).then(j=>{SPIS=j}).catch(()=>{});
 /* Jedna postać to jeden głos (życzenie OP): kto ma własny głos, ten nigdy nie dostaje nagrania narratora, choćby sam nie miał żadnego
    (Nico i Trini). Narrator czyta tylko to, czego nikt nie mówi, i słówka osoby grającej ('ja' to ten sam głos) */
+/* Quique czeka na prawdziwy dziecięcy głos: do tego czasu ma sam napis, bez narratora i bez głosu dorosłego */const NIEMI=new Set(['quique']);
 const OSOBA=kto=>SPIS?.[kto]||GLOSY[kto]&&kto!=='ja'?kto:'nikt';
 /* spis: klucz → suma pliku albo [sumy kolejnych wariantów, …początki dalszych zdań w setnych sekundy dla każdego wariantu];
    częste okrzyki mają kilka nagrań i dwa razy pod rząd nie leci to samo */
@@ -53,7 +54,7 @@ export function stworzLektora(P,Zywy=null,osoby=()=>[]){
     /* nie ma jak powiedzieć imienia: zostaje na napisie, a słychać resztę */
     if(!c)w=l.at(-1);const A=kaw(0,w[0]),B=kaw(w[1],t.length);if(!A||!B||!(A.length+B.length)&&!c)return null;return[...A,...(c?[c]:[]),...B]}
   /* czy ta postać powie to zdanie z imieniem od razu i w całości. szykuj: jeśli jeszcze nie, niech się policzy na później; czekam: może się policzyć dopiero przy mówieniu */
-  function umie(t,kto,{szykuj,czekam}={}){if(!moze())return true;const im=imieW(t);if(!im)return!!czesci(t,kto);const {styl,l}=zdanieIm(t,im),o=opis(im,styl),tn=([a,b])=>t.slice(a,b).trim(),r=w=>{const z=t.slice(w[1]);return!/[\p{L}\d]/u.test(z)||!!czesci(z,kto)};
+  function umie(t,kto,{szykuj,czekam}={}){if(!moze()||NIEMI.has(kto))return true;const im=imieW(t);if(!im)return!!czesci(t,kto);const {styl,l}=zdanieIm(t,im),o=opis(im,styl),tn=([a,b])=>t.slice(a,b).trim(),r=w=>{const z=t.slice(w[1]);return!/[\p{L}\d]/u.test(z)||!!czesci(z,kto)};
     for(const w of l)if(r(w)&&(nagrIm(tn(w),kto)||jestZywy(kto)&&Zywy.jest(tn(w),kto,o)))return true;if(!jestZywy(kto))return false;const w=l.find(r);if(!w)return false;if(szykuj)Zywy.zdanie(tn(w),kto,o);return!!czekam||Zywy.ile(tn(w))<1.4}
   /* głosu z przeglądarki nie ma nigdzie (życzenie OP): mówi postać albo narrator, a czego nie da się powiedzieć ładnie, zostaje napisem */
   const moze=()=>!P.bezLektora&&!!SPIS;
@@ -65,7 +66,7 @@ export function stworzLektora(P,Zywy=null,osoby=()=>[]){
     const z=t.slice(od,ko),l=[...z.matchAll(/[\p{L}\d]+/gu)],w=[];let s=.6;l.forEach((m,i)=>{const e=m.index+m[0].length,p=z.slice(e,l[i+1]?.index??e);w.push([od+m.index,od+e,s]);s+=m[0].length+1.1+(/[.!?…]/.test(p)?7:/[,;:—]/.test(p)?3.6:0)});return w.map(q=>[q[0],q[1],q[2]/(s||1)])}
   /* o: slowo(początek, koniec) – co jest właśnie czytane; koniec(); glosno 0–1; wolniej */
   function mow(t,kto='nikt',o={}){
-    stop();/* szyld z lukami i same kropki czyta się oczami */if(!moze()||/_/.test(t)||!/[\p{L}\d]/u.test(t)){o.koniec&&o.koniec();return false}
+    stop();/* szyld z lukami i same kropki czyta się oczami */if(!moze()||NIEMI.has(kto)||/_/.test(t)||!/[\p{L}\d]/u.test(t)){o.koniec&&o.koniec();return false}
     const N=czesci(t,kto);if(!N){braki.set(kto+'|'+t,1);o.koniec&&o.koniec();return false}
     if(o.koniec)po.push(o.koniec);trwa=true;pom=()=>{const l=po;po=[];stop();o.slowo&&o.slowo(-1,-1);for(const f of l)f()};
     zNagran(N,t,kto,o);return true}

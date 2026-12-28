@@ -8,7 +8,7 @@ import {kij} from './obejscia.js';
 const {THREE,V,daj,grupa,klocek,toczony,kl,mix}=X,{sin,cos,PI,max,min,floor,hypot}=Math;
 const gl=u=>{u=kl(u,0,1);return u*u*(3-2*u)},trap=(p,a,b,d=.4)=>gl((p-a)/d)*gl((b-p)/d);
 const BX=-.70,BZ=.33,PX=-.955,PZ=.32,TAL=[-.485,.17],PL0=8.9,TM=4.8;
-export const TMK=n=>PL0+n*TM+2.8,TZB=n=>n>1?n*1.5+.6:0,ORD={benito:['nico','benito','carmen','trini']},MYJE=kto=>kto==='carmen'?'benito':kto;
+export const TMK=n=>PL0+n*TM+2.8,TZB=n=>n>1?n*1.5+.6:0,ORD={benito:['nico','benito','carmen','trini'],nuria:['quique','salva','nuria']},ZMYWA={carmen:'benito',salva:'nuria'},MYJE=kto=>ZMYWA[kto]||kto;
 
 const MISKA=()=>grupa(()=>{daj('gladki',toczony([[0,0],[.088,0],[.098,.008],[.120,.092],[.127,.096],[.126,.101],[.116,.098],[.093,.012],[.084,.006],[0,.006]],36),0,0,0,0,0,0,0xf4f1e8);daj('gladki',toczony([[.1165,.0975],[.1285,.0965],[.1280,.1015],[.1165,.1020]],36),0,0,0,0,0,0,0x2c4a78)});
 const DZBAN=()=>grupa(()=>{daj('gladki',toczony([[0,0],[.046,0],[.052,.008],[.062,.060],[.058,.105],[.040,.145],[.042,.178],[.048,.190],[.044,.190],[.037,.176],[.035,.146],[0,.140]],30),0,0,0,0,0,0,0xf0ede2);daj('gladki',toczony([[.0615,.052],[.0628,.060],[.0612,.070]],30),0,0,0,0,0,0,0x3f6aa0);
@@ -25,15 +25,15 @@ export function stworzFregado({G,K0,JE,kuchnie,fig}){
     const n=G.LUDZIE[K.myj].i;K.zajW={cicho:1,kuch:1,v:['fregar','zmywać naczynia'],zd:[`${n} está fregando los platos.`,`${n} zmywa naczynia.`],k:[.22,yb+.10,.47],rz:{},r:t=>({poch:.13+.012*sin(t*2.6),obr:.08+.02*sin(t*1.3)})};K.zajZ={cicho:1,kuch:1,zb:1,v:['recoger la mesa','sprzątać ze stołu'],zd:[`${n} está recogiendo la mesa.`,`${n} sprząta ze stołu.`],k:[0,.85,.55],rz:{},r:t=>({poch:.12,obr:.05*sin(t*1.4)})};K.robW={v:K.zajZ.v,zd:K.zajZ.zd};spoczynek(K)}
   function czysto(K){K.m=K.zc=K.po=K.wz=K.mw=0}
   /* kiedy zaczyna się mycie, w sekundach od początku gotowania; gdy nikt nie patrzy, wszystko liczy się z godziny */
-  const start=K=>K0.naT(K)+(K.kto==='carmen'?K0.SR+6:7)+JE+8,okno=(kto,T,n,h,cz)=>{const a=K0.od(kto)+T/K0.GODZ,z=n>1?14:6;return cz===1?h>=a&&h<a+10/K0.GODZ:h>=a&&h<a+(TMK(n)+z+4)/K0.GODZ};
+  const start=K=>K0.naT(K)+(ZMYWA[K.kto]?K0.SR+6:7)+JE+8,okno=(kto,T,n,h,cz)=>{const a=K0.od(kto)+T/K0.GODZ,z=n>1?14:6;return cz===1?h>=a&&h<a+10/K0.GODZ:h>=a&&h<a+(TMK(n)+z+4)/K0.GODZ};
   const zGodziny=(K,cel)=>{const n=K.ord.length,c=cel-start(K);K.po=c>0?9:0;K.zc=c>8?TZB(n):0;K.m=kl(c-(n>1?14:6),0,TMK(n));K.wz=K.m>0?1:0;K.mw=0};
   /* co: 1 – zbiera ze stołu, 2 – stoi przy misce */
-  function trwa(id,kto,h,C,co){const K=kuchnie[id],n=(ORD[id]||[0]).length;if(C?.proba||!K||!K.wid)return okno(kto,K0.naT({kto})+(kto==='carmen'?K0.SR+6:7)+JE+8,n,wiecz(h),co);if(!K.mw)return false;return co===1?K.zc<TZB(n):K.zc>=TZB(n)}
+  function trwa(id,kto,h,C,co){const K=kuchnie[id],n=(ORD[id]||[0]).length;if(C?.proba||!K||!K.wid)return okno(kto,K0.naT({kto})+(ZMYWA[kto]?K0.SR+6:7)+JE+8,n,wiecz(h),co);if(!K.mw)return false;return co===1?K.zc<TZB(n):K.zc>=TZB(n)}
   /* wszystko na swoim miejscu: tak jest w dzień */
   const REST=yb=>({mi:[-.56,yb+.580,.016,PI/2,0,0],dzb:[-.74,yb+.4185,.088,0,0,0],zmy:[-.625,yb+.440,.085,0,0,0],sci:[-.95,yb-.235,.488,PI/2,0,0]});
   function spoczynek(K){const r=REST(K.yb);for(const i in r)poz(K[i],r[i],r[i],0);K.wmi.visible=K.str.visible=false;for(const m of K.pia)m.visible=false}
   function mycie(K,dt,cel,hh){const {yb,ord}=K,n=ord.length,q=G.npc[K.myj],r=REST(yb),kon=TMK(n),u_=K.tal[K.myj];K.mR=null;
-    if(K.p<K0.naT(K)||K.kto==='carmen'&&K.s<K0.SR){if(K.m||K.mByl){czysto(K);K.mByl=0;spoczynek(K)}return}
+    if(K.p<K0.naT(K)||ZMYWA[K.kto]&&K.s<K0.SR){if(K.m||K.mByl){czysto(K);K.mByl=0;spoczynek(K)}return}
     if((K.je[K.myj]||0)>=JE||cel>start(K)+30)K.po+=dt;const poraH=hh<K0.od(K.kto)+start(K)/K0.GODZ+1.7;K.mw=K.po>6&&K.m<kon&&poraH?1:0;
     const blisko=q&&q.iz&&!q.iz.tr.length&&q.zaj?.kuch&&(q.zajS||0)>.45,przyM=blisko&&!q.zaj.zb&&hypot(q.x-K.poz.x,q.z-K.poz.z)<.35,R={},roz=G.rozm(K.myj);
     if(K.mw&&n>1&&K.zc<TZB(n)&&blisko&&q.zaj.zb&&!roz)K.zc+=dt;
