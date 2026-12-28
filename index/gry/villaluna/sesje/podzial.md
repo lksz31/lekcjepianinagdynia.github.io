@@ -6,13 +6,14 @@
 | upał (Z-A6) | `claude/villaluna-upal` | `sesje/sesja-upal.md` |
 | zaproszenia nad jezioro i chleb dla zwierząt (Z-A8) | `claude/villaluna-zaproszenia` | `sesje/sesja-zaproszenia.md` |
 | słowa na zdjęciach, słowa niebędące rzeczownikami, powtórki (Z-A10) | `claude/villaluna-slowa` | `sesje/sesja-slowa.md` |
-| skarpa, płaskowyż i nowe domy | `claude/villaluna-statki-drwa` | `sesje/sesja-b.md` |
-| telefon na korbkę (Z-A5) | `claude/villaluna-telefon` | `sesje/sesja-telefon.md` |
+| skarpa (**cała wydana, v=163**), potem płaskowyż po obu stronach kanionu (czeka na zgodę OP) | `claude/villaluna-statki-drwa` | `sesje/sesja-b.md` |
+| zwierzęta w wielu miejscach | `claude/villaluna-zwierzeta` | `sesje/sesja-zwierzeta.md` |
+| **wydane, v=162:** telefon na korbkę (Z-A5) | `claude/villaluna-telefon` | `sesje/sesja-telefon.md` |
 | nowe gatunki drzew (wydane, v=158) | `claude/villaluna-drzewa` | `sesje/sesja-drzewa.md` |
-| rzeka z łachami | `claude/villaluna-rzeka` | `sesje/sesja-rzeka.md` |
-| przegląd głosów i drobne usterki | `claude/villaluna-usterki` | `sesje/sesja-usterki.md` |
+| **wydane, v=160:** rzeka z łachami | `claude/villaluna-rzeka` | `sesje/sesja-rzeka.md` |
+| **wydane, v=161:** przegląd głosów i drobne usterki | `claude/villaluna-usterki` | `sesje/sesja-usterki.md` |
 
-**Od 27.12, 23:30 UTC nowe zadania rozdziela sesja B (życzenie OP).** Czeka na swoją kolej: zwierzęta w wielu miejscach (po usterkach), więcej rodzin (sama propozycja), sny (po słowach i powtórkach), rodzina z psem i gołębnik (po drugim etapie skarpy). Zadania 6–10 dostaną osobny czat; na razie nikt ich nie zaczyna.
+**Od 27.12, 23:30 UTC nowe zadania rozdziela sesja B (życzenie OP).** Czeka na swoją kolej: sny (po słowach i powtórkach). W pracy: rodzina z psem i gołębnik. Propozycja rodzin i małżeństw czeka na decyzję OP. Zadania 6–10 dostaną osobny czat; na razie nikt ich nie zaczyna.
 
 Czaty otwarte przez sesję B nie wypychają na `main`: wpisują u siebie `Do scalenia: <SHA>`, a sesja B wydaje je po kolei. Kto wydaje sam, robi to jak dotąd, według ostatniego akapitu.
 

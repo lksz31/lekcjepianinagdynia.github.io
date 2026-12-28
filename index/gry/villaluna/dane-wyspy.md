@@ -41,5 +41,5 @@ Napisy na kamieniach zniknęły razem z literami. Kto usłyszy coś od mieszkań
 | 6 | los Aguadores: wozili wodę na statki | 1886, do studni | zamurowane źródło i koryto |
 | 7 | Leandro i Dolores | listopad 1955, z drzwiami na plecach; 1962 Niemcy | zielona futryna; drzwi są u Inés, pomalowane na brązowo |
 | 8 | los Esparteros: kręcili liny | 1953; 1964 szklarnie pod Almeríą | rumowisko (dom zjechał w 1956) |
-| 9 | los Caleros: palili wapno | 1954; młodszy syn do Madrytu | dwa narożniki (etap 3) |
-| 10 | los Palomeros: gołębie | 1961, fabryka pod Barceloną; wrócili wiosną 1983 | odnawiany dom (etap 2) |
+| 9 | los Caleros: palili wapno | 1954; młodszy syn do Madrytu | dwa narożniki przy uciętym kawałku uliczki; na tynku warstwy wapna, po jednej na wiosnę |
+| 10 | los Palomeros: gołębie | 1961, fabryka pod Barceloną; wrócili wiosną 1983 | odnawiany dom; stanie razem z rodziną (`RODZINA` w `cuesta-uklad.js`) |
