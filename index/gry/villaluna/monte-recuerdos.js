@@ -4,9 +4,9 @@ import {GDZIE} from './gigantes.js';
 import {TYCZKA,stworzSabane} from './sabana.js';
 const {atan2,cos,sin,hypot,PI}=Math;
 /* dom z różą: okno patrzy dokładnie na latarnię */
-export const OKNO={x:61,z:0,k:atan2(90,-85)};
+export const OKNO={x:61,z:0,k:atan2(90,-85)};/* drzwi cortijo patrzą dokładnie na młyn */const kM=atan2(140-178,66+12);
 /* miejsca: x, z, obrót */
-export const MONTE={suelo:[-31,8,.25],redil:[-34,23,-.2],pila:[34,-6,-.5],rosa:[OKNO.x,OKNO.z,OKNO.k],faros:[159,-36,-PI/2],venta:[152,33.6,-PI/2],muro:[144.6,38.4,0],asiento:[144.3,30.9,-PI/2],sabana:[TYCZKA.x,TYCZKA.z,TYCZKA.k],/* okienko w chatce pasterza (ruinas.js) */refugio:[143.4+1.62*sin(1.456),-36.4+1.62*cos(1.456),0]};
+export const MONTE={suelo:[-31,8,.25],redil:[-34,23,-.2],pila:[34,-6,-.5],rosa:[OKNO.x,OKNO.z,OKNO.k],faros:[159,-36,-PI/2],venta:[152,33.6,-PI/2],muro:[144.6,38.4,0],asiento:[144.3,30.9,-PI/2],sillas:[39,58,.9],minas:[-39,98,PI/2],cortijo:[178,-12,kM],era:[178+9.4*sin(kM),-12+9.4*cos(kM),0],molino:[131.4,87.4,.25],sabana:[TYCZKA.x,TYCZKA.z,TYCZKA.k],/* okienko w chatce pasterza (ruinas.js) */refugio:[143.4+1.62*sin(1.456),-36.4+1.62*cos(1.456),0]};
 const L=(n,r)=>['mo_'+n,{x:MONTE[n][0],z:MONTE[n][1]},r],drz=(g,r)=>GDZIE.filter(q=>q[0]===g).map(q=>['mo_'+g,{x:q[1],z:q[2]},r]);
 export const LUGARES_MONTE=[L('suelo',4.5),L('redil',4.8),L('pila',3.6),L('rosa',4.5),L('faros',7),L('venta',5.5),L('muro',3.2),L('asiento',3),L('sabana',7),...drz('ficus',6),...drz('aguacate',5),...drz('ave',4.5),...drz('drago',5),...drz('palma',5)];
 /* [znak, miejsce, pytanie es, pl, odpowiedź es, pl, wcześniejsze pytanie] */
