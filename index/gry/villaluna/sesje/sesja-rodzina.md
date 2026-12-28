@@ -1,4 +1,4 @@
-Do scalenia: 4a2157ce97d523f62c3587d28477a26e3ad7bc37 (krok 3: pies Bruno). PRACUJĘ dalej, ostatni znak 28.12 15:31 UTC, następny krok: gołębie przy gołębniku. Kroki 1 i 2 zgłoszone wcześniej.
+Do scalenia: cb7e2f95107efd4a56890b54ae20203754ff4869 (krok 4: gołębie). Zadanie skończone, 28.12 19:31 UTC. Kroki 1–3 wydane (Bruno w v=177).
 
 # Rodzina z psem i gołębnik (Z-A9)
 Gałąź `claude/villaluna-rodzina`, założona z `main` v=163.
