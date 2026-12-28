@@ -143,7 +143,7 @@ export function biezace(kam,S,npc,poleXZ,wSrodku){const l=[],k=kam.position,h=S.
   const nb=(es,pl,az,el,r,o)=>{_d.set(Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el)).multiplyScalar(700);l.push({es,pl,p:V().copy(k).add(_d),r,niebo:1,...o})};
   for(let i=0;i<8;i++)nb(noc?'la noche':'el cielo',noc?'noc':'niebo',i*.785,.62,60);
   // jasne kłęby i gwiazdy są na malowanym niebie w środkach wirów, a świt i zachód tam, gdzie słońce
-  for(const [a,e,R] of WIRY)if(noc)nb('la estrella','gwiazda',a,e,R*400);else nb('la nube','chmura',a,e,R*400);const sl=ciala.slo.value,as=Math.atan2(sl.x,sl.z);if(h>5&&h<8)nb('el amanecer','świt',as,.10,40);if(h>18.5&&h<21)nb('el atardecer','zachód słońca',as,.10,40);
+  for(const [a,e,R] of WIRY)if(noc)nb('la estrella','gwiazda',a,e,R*400);/* chmury podpisuje nubes-palabras.js, tam gdzie naprawdę są */const sl=ciala.slo.value,as=Math.atan2(sl.x,sl.z);if(h>5&&h<8)nb('el amanecer','świt',as,.10,40);if(h>18.5&&h<21)nb('el atardecer','zachód słońca',as,.10,40);
   for(const [u,ile,es,pl] of [[ciala.slo.value,ciala.wid.value.x,'el sol','słońce'],[ciala.ksi.value,ciala.wid.value.y,'la luna','księżyc']])if(ile>.4&&u.y>.01)nb(es,pl,Math.atan2(u.x,u.z),Math.asin(u.y),32);l.push(PK('el horizonte','horyzont',k.x,MORZE+4,-900,40,{niebo:1,hor:1}));
   // ziemia: punkty na stałej kratce wokół
   const g=5.5,i0=Math.round(k.x/g),j0=Math.round(k.z/g);for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++){const a=i0+i,b=j0+j,x=(a+.35*Math.sin(a*12.9+b*7.1))*g,z=(b+.35*Math.sin(a*3.7+b*11.3))*g,y=ziemia(x,z),d=Math.hypot(x,z),o=odDrogi(x,z);

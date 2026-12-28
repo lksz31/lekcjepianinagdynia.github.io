@@ -507,6 +507,7 @@ Hay palomas en tu tejado.|las palomas|gołębie|palomas paloma tejado pájaros
 ¿Tú lo lees?|leer|czytać|lees lee leído voz alta tú
 Te traigo el periódico.|traer|przynosić|periódico traigo toma aquí tienes para ti
 ¿Va a llover?|llover|padać|lluvia nube nubes tiempo mojar agua paraguas
+¿Qué dicen las nubes?|las nubes|chmury|nube nubes cielo cirro cúmulo estrato nimbo cumulonimbo frente yunque claro tormenta anuncia anuncian
 ¿Te ayudo con las sillas?|las sillas|krzesła|ayudo ayudar ayuda silla sillas pizarra pizarras tapar cubrir guardar meter lona
 ¿Cuántos años llevó tu padre el molino?|el molino|młyn|padre años cincuenta
 Hay cuarenta y siete rayas en la puerta.|las rayas|kreski|puerta cuarenta siete
