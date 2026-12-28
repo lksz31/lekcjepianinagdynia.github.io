@@ -329,9 +329,21 @@ mediterráneo|śródziemny; el Mediterráneo: Morze Śródziemne|łac. mediterra
 sur|południe (kierunek)|staroang. suth przez francuski
 este|wschód (kierunek)|staroang. east przez francuski
 oeste|zachód (kierunek)|ang. west
+Barcelona|Barcelona, duże miasto w Katalonii|łac. Barcino; dalej niepewne
+Sabadell|Sabadell, miasto fabryk włókienniczych koło Barcelony|pochodzenie niepewne
+Salvador|imię męskie|od salvador „zbawca, wybawca”, łac. salvator
+Quique|zdrobnienie od Enrique|Enrique: germ. Heimrich, czyli Henryk
+Eusebio|imię męskie, Euzebiusz|grec. eusebés „pobożny”
+Virtudes|imię żeńskie|od virtud „cnota, zaleta”, łac. virtus
+Angelines|imię żeńskie|od ángel „anioł”
+Remedios|imię żeńskie|od remedio „lekarstwo”
+Palomeros|Gołębiarze: przezwisko rodziny z domu nr 10|od palomero „kto hoduje gołębie”
+total|w końcu, ostatecznie; razem|łac. totus „cały”
 `;
 /* przymiotniki i zaimki: końcówki -o, -a, -os, -as albo -e, -es */
-export const PRZYM=`despierto|obudzony; bystry|od despertar „budzić”
+export const PRZYM=`silvestre|dziki, polny|łac. silvestris, od silva „las”
+pobrecito|biedactwo, biedaczek|zdrobnienie od pobre „biedny”, łac. pauper
+despierto|obudzony; bystry|od despertar „budzić”
 fatal|fatalny; fatalnie|łac. fatalis „zesłany przez los”, od fatum
 policíaco|kryminalny (o powieści, filmie)|od policía
 profesional|zawodowy; zawodowiec|od profesión „zawód”
@@ -630,7 +642,22 @@ gratis|za darmo|łac. gratis
 temporal|chwilowy|łac. temporalis
 `;
 /* rzeczowniki z rodzajnikiem */
-export const RZECZOWN=`la encina|dąb ostrolistny|późnołac. ilicina, od ilex „dąb ostrolistny”
+export const RZECZOWN=`la obra|budowa, remont; dzieło|łac. opera „praca, dzieło”
+el jersey|sweter|ang. jersey, od wyspy Jersey
+el jerséi|sweter|ang. jersey, od wyspy Jersey
+la coliflor|kalafior|od col „kapusta” + flor „kwiat”
+el abono|nawóz|od abonar, z łac. bonus „dobry”
+el telar|krosno, warsztat tkacki|od tela, łac. tela „tkanina”
+el tejedor|tkacz|od tejer „tkać”, łac. texere
+el tinte|farbowanie, barwnik|łac. tinctus, od tingere „barwić”
+el tobillo|kostka u nogi|łac. tubellum, zdrobnienie od tuber „guz”
+el récord|rekord|ang. record
+la rebanada|kromka|pochodzenie niepewne
+la ceja|brew|łac. cilia „powieki, rzęsy”
+el palomar|gołębnik|od paloma, łac. palumba
+el palomero|gołębiarz|od paloma, łac. palumba
+el tejón|borsuk|późnołac. taxo
+la encina|dąb ostrolistny|późnołac. ilicina, od ilex „dąb ostrolistny”
 el álamo|topola, zwłaszcza biała|pochodzenie niepewne
 el piñonero|pinia, sosna rodząca jadalne orzeszki|od piñón „orzeszek pinii”
 el pino piñonero|pinia|pino „sosna” + piñonero „rodząca orzeszki”
@@ -2889,4 +2916,9 @@ alcanzar|dogonić, dosięgnąć|z łac. calx: pięta; deptać komuś po piętach
 contagiar|zarażać|łac. contagium „dotknięcie”
 convertir|zamieniać; convertirse: zamieniać się|łac. convertere „obracać”|iei
 enhebrar|nawlekać igłę|od hebra „nitka”, łac. fibra „włókno”
+comprometer|zobowiązywać; comprometerse: zobowiązać się|łac. compromittere
+untar|smarować, nacierać|łac. unctare, od unguere „namaszczać”
+atascar|zatykać; atascarse: zacinać się|od tasco „korek z pakuł”, pochodzenie niepewne
+distinguir|odróżniać|łac. distinguere
+encalar|bielić wapnem|od cal „wapno”, łac. calx
 `;

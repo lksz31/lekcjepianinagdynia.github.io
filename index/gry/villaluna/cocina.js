@@ -16,21 +16,23 @@ import {stworzFregado,SLOWA_FREGADO} from './fregado.js';
 const {THREE,V,rng,macierz,daj,grupa,klocek,walec,toczony,kl,mix,scena}=X,{sin,cos,PI,abs,min,max,hypot,floor,atan2,sqrt}=Math,PR=.16;
 const kul=(q,a=1,b=1,c=1,n=12)=>new THREE.SphereGeometry(q,n,max(6,n*.7|0)).scale(a,b,c),gl=u=>{u=kl(u,0,1);return u*u*(3-2*u)},trap=(p,a,b,d=.4)=>gl((p-a)/d)*gl((b-p)/d),lag=(k,dt)=>1-Math.exp(-dt*k),los=n=>{const s=sin(n*127.1+3.7)*43758.5453;return s-floor(s)};
 /* gdzie stoi kuchnia: początek układu w domu [x, z, obrót], wysokość blatu; piec – żeliwna kuchnia już tam jest */
-const GDZIE={maria:{o:D=>[D.A,-.7,-PI/2],piec:1,y:.70},benito:{o:D=>[-D.A,-1.5,PI/2],piec:1,y:.70},kram:{o:D=>[-D.A,-1.35,PI/2],y:.50,k:0xc8402e},pedro:{o:D=>[-D.A,1.12,PI/2],y:.62,k:0x5a6a4a,stolek:[.07,1.42]},luis:{o:D=>[-D.A,1.45,PI/2],y:.62,k:0x3f5f8a},ines:{o:D=>[-D.A,-2.25,PI/2],y:.62,k:0x2f6a78,stolek:[1.115,-.75]},luz:{o:D=>[-D.A,1.15,PI/2],y:.62,k:0x6a4a90}};
+const GDZIE={maria:{o:D=>[D.A,-.7,-PI/2],piec:1,y:.70},benito:{o:D=>[-D.A,-1.5,PI/2],piec:1,y:.70},kram:{o:D=>[-D.A,-1.35,PI/2],y:.50,k:0xc8402e},pedro:{o:D=>[-D.A,1.12,PI/2],y:.62,k:0x5a6a4a,stolek:[.07,1.42]},luis:{o:D=>[-D.A,1.45,PI/2],y:.62,k:0x3f5f8a},ines:{o:D=>[-D.A,-2.25,PI/2],y:.62,k:0x2f6a78,stolek:[1.115,-.75]},luz:{o:D=>[-D.A,1.15,PI/2],y:.62,k:0x6a4a90},nuria:{o:D=>[D.A,.45,-PI/2],y:.62,k:0x5f8a7a}};
 /* gdzie na stole stoi talerz: x, y, z w domu */
-const STOL={maria:{maria:[-1.96,.797,.62]},kram:{kram:[-1.02,.795,.70]},luis:{luis:[-1.35,.806,2.06]},luz:{luz:[.20,.785,.60]},pedro:{pedro:[.07,.462,1.42]},ines:{ines:[1.115,.462,-.75]},benito:{nico:[-.17,.785,-.85],trini:[1.27,.785,-.85],benito:[.10,.785,-.61],carmen:[1.0,.785,-.61]}};
-const KOLT={nico:0xe08a2c,trini:0xf2c85a,benito:0x5f8fb5,carmen:0xe8c8a0,maria:0x9cc0d8,kram:0xe8c878,luis:0xf4efe2,luz:0xb8a0d0,pedro:0xd8cbb0,ines:0x8fb8a8};
-const GAR=[-.20,.32],TAL=[-.485,.17],DES=[-.79,.30],KU=[-.46,.80],MES={x:.55,z:-.03,k:PI,gar:[.55,.785,-.55]};
+const STOL={maria:{maria:[-1.96,.797,.62]},kram:{kram:[-1.02,.795,.70]},luis:{luis:[-1.35,.806,2.06]},luz:{luz:[.20,.785,.60]},pedro:{pedro:[.07,.462,1.42]},ines:{ines:[1.115,.462,-.75]},benito:{nico:[-.17,.785,-.85],trini:[1.27,.785,-.85],benito:[.10,.785,-.61],carmen:[1.0,.785,-.61]},nuria:{nuria:[-.89,.787,.98],salva:[-1.71,.787,.98],quique:[-1.30,.787,.73]}};
+const KOLT={nico:0xe08a2c,trini:0xf2c85a,benito:0x5f8fb5,carmen:0xe8c8a0,maria:0x9cc0d8,kram:0xe8c878,luis:0xf4efe2,luz:0xb8a0d0,pedro:0xd8cbb0,ines:0x8fb8a8,salva:0x7fa0a8,nuria:0xf0e6d0,quique:0xd8a24a};
+const GAR=[-.20,.32],TAL=[-.485,.17],DES=[-.79,.30],KU=[-.46,.80];
+/* dwie rodziny jedzą razem: kto gotuje, stawia garnek na stole i nalewa po kolei; mes: gdzie wtedy stoi, gar: gdzie stoi garnek. Dom nazywa się od osoby, która zmywa. */
+const ROD={carmen:{dom:'benito',kol:['nico','trini','benito','carmen'],mes:{x:.55,z:-.03,k:PI,gar:[.55,.785,-.55]}},salva:{dom:'nuria',kol:['quique','nuria','salva'],mes:{x:-1.30,z:1.68,k:PI,gar:[-1.30,.787,1.15]}}};
 /* przebieg: trzy jarzyny po siedem sekund, pokrywka, deska nad garnkiem, mieszanie, nakładanie */
 const TV=[0,7,14],LID=21,TIP=22.8,MIE=27.4,T0=39.5,NAL=2.6,LB=T0+2*NAL,TAK=LB+1.4,TS=TAK+1.5,TC=T0+2.4,JE=40,SR=1.4+4*NAL+1.4;
-const naT=K=>K.kto==='carmen'?TC:TS;
+const naT=K=>ROD[K.kto]?TC:TS;
 
 /* ---------- meble: murowany blat z kafelkami, kuchenka na gaz z butlą, półka ---------- */
 const r=rng(90217),odc=(k,a=.09)=>new THREE.Color(k).multiplyScalar(1-a+r()*a*2);
 function meble(D,id){const g=GDZIE[id],[x0,z0,ry]=g.o(D),yb=g.y,{na}=NARZ,S=(...a)=>NARZ.S(...a),L=g.piec?[-1.10,-.50]:[-1.10,.10],sz=L[1]-L[0],sr=(L[0]+L[1])/2,h=yb-.045;
   const p=V(KU[0],0,KU[1]).applyMatrix4(macierz(x0,0,z0,ry));KUCHNIE[id]={x:p.x,z:p.z,k:ry+PI,kto:KTO[id],get zaj(){return kuchnie[id]?.zaj||null},pory:[],trwa:(h,C)=>trwa(id,h,C)};
-  if(id==='benito'){KUCHNIE[id].myj={x:p.x,z:p.z,k:ry+PI,trwa:(h,C)=>!!FR?.trwa('benito','carmen',h,C,2),get zaj(){return kuchnie.benito?.zajW||null}};KUCHNIE[id].mes2={x:MES.x,z:MES.z,k:MES.k,trwa:(h,C)=>!!FR?.trwa('benito','carmen',h,C,1),get zaj(){return kuchnie.benito?.zajZ||null}}}
-  if(id==='benito')KUCHNIE[id].mes={x:MES.x,z:MES.z,k:MES.k,trwa:podaje,get zaj(){return kuchnie.benito?.zajM||null}};
+  const RD=ROD[KTO[id]],MES=RD?.mes;if(RD){KUCHNIE[id].myj={x:p.x,z:p.z,k:ry+PI,trwa:(h,C)=>!!FR?.trwa(id,KTO[id],h,C,2),get zaj(){return kuchnie[id]?.zajW||null}};KUCHNIE[id].mes2={x:MES.x,z:MES.z,k:MES.k,trwa:(h,C)=>!!FR?.trwa(id,KTO[id],h,C,1),get zaj(){return kuchnie[id]?.zajZ||null}};
+  KUCHNIE[id].mes={x:MES.x,z:MES.z,k:MES.k,trwa:(h,C)=>podaje(id,h,C),get zaj(){return kuchnie[id]?.zajM||null}}}
   na(x0,0,z0,ry,()=>{
     for(const x of g.piec?[L[0]+.035,L[1]-.035]:[L[0]+.035,-.49,L[1]-.035])daj('tynk',klocek(.07,h,.50),x,h/2,.25,0,0,0,0xf4eadb);daj('tynk',klocek(sz,h,.03),sr,h/2,.015,0,0,0,0xe9dcc6);daj('tynk',klocek(sz,.05,.49),sr,.025,.245,0,0,0,0xe2d2b8);
     daj('drewno',klocek(sz+.03,.045,.55),sr,yb-.0235,.275,0,0,0,0x8a6844);
@@ -50,9 +52,9 @@ const KTO={};for(const k in KUCHARZE)KTO[KUCHARZE[k].dom]=k;for(const id in GDZI
 /* którą godzinę liczy się jako dalszy ciąg wieczoru */
 const wiecz=h=>h<5?h+24:h,kuchnie={};let FR=null;
 const RANO={maria:[5.05,6.1],benito:[6.4,8.3]};
-/* druga część kolacji u młynarzy: Carmen stoi z garnkiem przy stole i nalewa */
-function podaje(h,C){const K=kuchnie.benito,hh=wiecz(h);if(C?.proba||!K){const a=KUCHARZE.carmen.od+TC/GODZ;return hh>=a&&hh<a+SR/GODZ+.05}return K.p>=TC&&K.s<SR&&hh<22.4}
-function trwa(id,h,C){const K=kuchnie[id],a=KUCHARZE[KTO[id]].od,hh=wiecz(h),r=RANO[id];if(r&&h>=r[0]&&h<r[1])return true;if(hh<a)return false;const T=(KTO[id]==='carmen'?TC:TS)/GODZ;if(C?.proba||!K?hh<a+T:K.p<naT(K)&&hh<a+T+.7)return true;return KTO[id]!=='carmen'&&!!FR?.trwa(id,KTO[id],h,C,2)}
+/* druga część kolacji w rodzinie: osoba, która gotuje, stoi z garnkiem przy stole i nalewa */
+function podaje(id,h,C){const K=kuchnie[id],hh=wiecz(h);if(C?.proba||!K){const a=KUCHARZE[KTO[id]].od+TC/GODZ;return hh>=a&&hh<a+SR/GODZ+.05}return K.p>=TC&&K.s<SR&&hh<22.4}
+function trwa(id,h,C){const K=kuchnie[id],a=KUCHARZE[KTO[id]].od,hh=wiecz(h),r=RANO[id];if(r&&h>=r[0]&&h<r[1])return true;if(hh<a)return false;const T=(ROD[KTO[id]]?TC:TS)/GODZ;if(C?.proba||!K?hh<a+T:K.p<naT(K)&&hh<a+T+.7)return true;return !ROD[KTO[id]]&&!!FR?.trwa(id,KTO[id],h,C,2)}
 
 /* ---------- jarzyny z plasterków: profil (0 – prawy koniec, 1 – lewy), długość, liczba cięć, skórka, środek ---------- */
 const JAR={zanahoria:{L:.17,n:7,f:u=>.020*sqrt(min(1,u*14))*(1-.55*u),k:[0xe87a1c,0xf4a040]},cebolla:{L:.080,n:5,f:u=>.040*sqrt(max(0,1-(2*u-1)**2)),k:[0xc98a3e,0xf6eedc]},patata:{L:.105,n:5,f:u=>.037*Math.pow(max(0,1-(2*u-1)**2),.42),k:[0xb08a5a,0xf0dc98]},ajo:{L:.050,n:4,f:u=>.026*sqrt(max(0,1-(2*u-1)**2)),k:[0xf0e8d8,0xfaf4e2]},tomate:{L:.082,n:5,f:u=>.044*Math.pow(max(0,1-(2*u-1)**2),.46),k:[0xd8301c,0xf0604a]},pimiento:{L:.115,n:6,f:u=>.036*Math.pow(max(0,1-(2*u-1)**4),.6)*(1-.22*u),k:[0xc8201a,0xe8604a]},calabacin:{L:.175,n:7,f:u=>.027*Math.pow(max(0,1-(2*u-1)**6),.5),k:[0x4a7230,0xe8eebc]},calabaza:{L:.125,n:6,f:u=>.046*Math.pow(max(0,1-(2*u-1)**4),.5),k:[0xd87a20,0xf6b040]},queso:{L:.12,n:5,f:()=>.034,k:[0xe0b040,0xf6e6a0]},pan:{L:.16,n:6,f:u=>.038*Math.pow(max(0,1-(2*u-1)**4),.5),k:[0xb8783a,0xf4e6c8]}};
@@ -125,18 +127,18 @@ export function stworzCocina(G){
     }
     let zJ=0;for(const v of jd)zJ+=v.J.n;const wG=p>=MIE?1:w_gar/zJ;if(wG>(K.wG||0)+.001&&dt&&floor(wG*9)!==floor((K.wG||0)*9))G.dzw(K,'plum');K.wG=wG;
     /* nóż */const eN=trap(p,.85,20.7,.45)*sila,n=noz||{x:DES[0]+.05,y:yb+.09};K.nx=mix(K.nx??n.x,n.x,dt?lag(16,dt):1);K.noz.position.set(mix(-.80,K.nx,eN),mix(yb+.002,n.y,eN)+.06*sin(PI*eN)*(eN<1?1:0),mix(.480,DES[1]+.062,eN));K.noz.quaternion.setFromEuler(_e.set(0,PI/2*(1-eN),(1-eN)*PI/2*.96,'YXZ'));if(p>.45&&p<21)R[2]={k:'noz',p:nar(K.noz,0,.024,.058)};
-    /* pokrywka: na garnku, potem oparta o ścianę */const o1=gl((p-LID-.35)/1.0)-(K.kto==='carmen'?0:gl((p-LB-.25)/.9));daj1(K.tapa,mix(GAR[0],-.61,o1),mix(yp+.106,yb+.142,o1)+.10*sin(PI*o1),mix(GAR[1],.050,o1),0,1.36*gl(o1*1.3-.3),0);if(p>LID&&p<LID+1.6||K.kto!=='carmen'&&p>LB&&p<TAK-.1)R[2]={k:'tapa',p:nar(K.tapa,0,.048,.006)};
+    /* pokrywka: na garnku, potem oparta o ścianę */const o1=gl((p-LID-.35)/1.0)-(ROD[K.kto]?0:gl((p-LB-.25)/.9));daj1(K.tapa,mix(GAR[0],-.61,o1),mix(yp+.106,yb+.142,o1)+.10*sin(PI*o1),mix(GAR[1],.050,o1),0,1.36*gl(o1*1.3-.3),0);if(p>LID&&p<LID+1.6||!ROD[K.kto]&&p>LB&&p<TAK-.1)R[2]={k:'tapa',p:nar(K.tapa,0,.048,.006)};
     /* łyżka */const RL=[-.525,yb+.012,.285],RC=[-.445,yb+.036,.285],eL=(K.rano?trap(K.p2||0,.3,9e9,.6):trap(p,MIE,T0-.1,.55))*sila,a=T*2.3,st=K.rano?0:trap(p,MIE+5.6,MIE+8.9,.8),mx=GAR[0]+.058*cos(a),mz=GAR[1]+.050*sin(a);
     stawia(K.lyz,mix(mx,KU[0]+.05,st),mix(yp+.026,.585*h,st),mix(mz,KU[1]-.315*h,st),mix(-.02,.80,st),mix(.86,-.05,st),mix(.50,.35,st),eL,RL);if(K.rano?(K.p2||0)>.1:p>MIE-.25&&p<T0+.15)R[2]={k:'lyz',p:nar(K.lyz,0,.235,0)};
     if(!K.rano&&p>MIE-.4&&p<T0&&st<.5)R[1]={k:'ucho',p:V(GAR[0]-.150,yp+.088,GAR[1]+.03)};
     K.smak=st>.6;
     /* chochla i talerze */K.wch.visible=false;const A=V(GAR[0],yp,GAR[1]);
-    if(K.kto!=='carmen'){const c=(p-T0)/NAL,eC=trap(p,T0,LB,.45)*sila;if(c>=0&&c<2){const B=V(TAL[0],yb,TAL[1]),n=nalej(K,A,B,c%1,eC,RC);K.nal=max(K.nal||0,floor(c)*.5+n.L*.5);if(n.leje&&!K.lej&&dt)G.dzw(K,'leje');K.lej=n.leje;R[2]={k:'cho',p:nar(K.cho,0,.225,.047)};R[1]={k:'tal',p:V(TAL[0]-.105,yb+.040,TAL[1]+.045)}}else{stawia(K.cho,...RC,0,1,0,0,RC);if(p>=LB)K.nal=1}
+    if(!ROD[K.kto]){const c=(p-T0)/NAL,eC=trap(p,T0,LB,.45)*sila;if(c>=0&&c<2){const B=V(TAL[0],yb,TAL[1]),n=nalej(K,A,B,c%1,eC,RC);K.nal=max(K.nal||0,floor(c)*.5+n.L*.5);if(n.leje&&!K.lej&&dt)G.dzw(K,'leje');K.lej=n.leje;R[2]={k:'cho',p:nar(K.cho,0,.225,.047)};R[1]={k:'tal',p:V(TAL[0]-.105,yb+.040,TAL[1]+.045)}}else{stawia(K.cho,...RC,0,1,0,0,RC);if(p>=LB)K.nal=1}
       if(p>TAK)for(const i of [1,2])R[i]={k:'niesie',p:V(TAL[0]+(i>1?.112:-.112),yb+.036,TAL[1]+.02)}}
     else{/* Carmen wkłada chochlę do garnka i niesie garnek do stołu */const c=gl((p-T0-.2)/1.0);if(K.s<=0||K.s>SR-.05||p<T_){const Wg=[GAR[0]+.045,yp+.040,GAR[1]];stawia(K.cho,...Wg,.30,.90,.20,c,RC);if(p>T0&&p<T0+1.25)R[2]={k:'cho',p:nar(K.cho,0,.225,.047)}}if(p>T0+1.35)for(const i of [1,2])R[i]={k:'niesie',p:V(GAR[0]+(i>1?.158:-.158),yp+.082,GAR[1])}}
     return R}
   /* garnek z zawartością: gdzie stoi, ile w nim jest */
-  function garnek(K,pos,ry=0){const g=K.gar;g.position.copy(pos);g.rotation.set(0,ry,0);const p=K.p,war=K.rano?1:p>0?1:0,nal=K.kto==='carmen'?K.nalC||0:K.nal||0,poz_=mix(.046,.076,K.wG||0)*(1-.55*nal),pel=war&&(K.rano||p>0);K.woda.visible=!!pel;if(pel){const f=.118+.05*poz_;K.woda.scale.set(f,1,f);K.woda.position.set(pos.x,pos.y+poz_+.0012*sin(T*7),pos.z);if(K.rano)K.woda.material.color.set(0xfaf4e6);else K.woda.material.color.set(0xc8d2cc).lerp(_c.set(danie(K).kol),gl((p-TIP-1.5)/9))}
+  function garnek(K,pos,ry=0){const g=K.gar;g.position.copy(pos);g.rotation.set(0,ry,0);const p=K.p,war=K.rano?1:p>0?1:0,nal=ROD[K.kto]?K.nalC||0:K.nal||0,poz_=mix(.046,.076,K.wG||0)*(1-.55*nal),pel=war&&(K.rano||p>0);K.woda.visible=!!pel;if(pel){const f=.118+.05*poz_;K.woda.scale.set(f,1,f);K.woda.position.set(pos.x,pos.y+poz_+.0012*sin(T*7),pos.z);if(K.rano)K.woda.material.color.set(0xfaf4e6);else K.woda.material.color.set(0xc8d2cc).lerp(_c.set(danie(K).kol),gl((p-TIP-1.5)/9))}
     const n=K.rano?0:floor((K.wG||0)*26*(1-.45*nal)),rus=p>MIE&&p<T0&&K.sila>.4?1:.12;K.ob=(K.ob||0)+rus*K.dt*1.15;K.kaw.forEach((m,i)=>{m.visible=i<n&&p>TIP;if(!m.visible)return;const a=i*2.4+K.ob*(1.2-.4*(i%3)),d=.018+.088*sqrt((i+.5)/26);m.position.set(pos.x+sin(a)*d,pos.y+poz_+.003+.004*sin(T*3+i*1.7)*rus,pos.z+cos(a)*d);m.rotation.set(sin(i)*.4,a,cos(i*2)*.3)})}
   const _c=new THREE.Color();
   function zupa(t,L){t.zup.visible=L>.03;const f=.050+.032*L;t.zup.scale.set(f,1,f);t.zup.position.y=.009+.017*L;t.kaw.forEach((m,i)=>{m.visible=L>.12+i*.16;m.position.y=.011+.017*L})}
@@ -148,21 +150,20 @@ export function stworzCocina(G){
   /* ---------- czas ---------- */
   function tykK(K,dt){const {D,o,kto}=K,{h,dz}=S(),hh=wiecz(h),q=npc[kto],wid=D.gr.visible&&!ja.jask,R=RANO[K.id],rano=!!R&&h>=R[0]-.05&&h<R[1]+.25;K.dt=dt;K.gr.visible=wid;K.D.kuch=K;
     const cel=(hh-o.od)*GODZ,T_=naT(K),nowy=dz+(h<5?-1:0);
-    if(!wid||K.wid===undefined){/* z daleka wszystko jest tam, gdzie wypada o tej godzinie */K.wid=0;K.rano=0;K.p2=0;if(hh>=o.od){K.p=kl(cel,0,T_);K.s=kto==='carmen'?kl(cel-T_-4,0,SR):0;K.nal=K.nalC=0;for(const i in K.tal){K.siad[i]=0;K.je[i]=kl(cel-T_-(kto==='carmen'?SR+6:7),0,JE)}K.wG=0;K.dz=nowy;FR.zGodziny(K,cel)}else if(h>=5)czysto(K);if(!wid){if(K.para.m.visible)K.para.ust(_a,0,T);return}}
+    if(!wid||K.wid===undefined){/* z daleka wszystko jest tam, gdzie wypada o tej godzinie */K.wid=0;K.rano=0;K.p2=0;if(hh>=o.od){K.p=kl(cel,0,T_);K.s=ROD[kto]?kl(cel-T_-4,0,SR):0;K.nal=K.nalC=0;for(const i in K.tal){K.siad[i]=0;K.je[i]=kl(cel-T_-(ROD[kto]?SR+6:7),0,JE)}K.wG=0;K.dz=nowy;FR.zGodziny(K,cel)}else if(h>=5)czysto(K);if(!wid){if(K.para.m.visible)K.para.ust(_a,0,T);return}}
     if(!K.wid){K.wid=1;K.sila=0;if(K.p>=T_){K.nal=1;if(K.s>=SR)K.nalC=1}}
     if(h>=5&&hh<o.od&&K.p>0&&!wDomu(K.id))czysto(K);if(K.rano!==(rano?1:0)&&(rano?K.p===0:!wDomu(K.id))){K.rano=rano?1:0;K.p2=0}
     const przy=q&&q.iz&&!q.iz.tr.length&&q.zaj?.kuch&&(q.zajS||0)>.45&&!G.rozm(kto),wK=przy&&hypot(q.x-K.poz.x,q.z-K.poz.z)<.35;K.sila=mix(K.sila,wK?1:0,lag(9,dt));
     if(wK){if(K.rano)K.p2+=dt;else if(hh>=o.od&&K.p<T_){if(K.p===0){G.dzw(K,'gaz');K.dz=nowy;K.nal=K.nalC=K.s=0;K.je={};K.siad={}}K.p=min(T_,K.p+dt*(cel>K.p+4?1.45:1))}}
-    K.zaj=zajecie(K,teraz(K));if(kto==='carmen')K.zajM??={...zajecie(K,'naklada'),k:[0,.90,.52],r:t=>({poch:.03+.01*sin(t*2),obr:.04*sin(t*1.1)})};if(K.mw&&kto!=='carmen')K.zaj=K.zajW;const Rk=uklad(K,q,dt);
+    K.zaj=zajecie(K,teraz(K));if(ROD[kto])K.zajM??={...zajecie(K,'naklada'),k:[0,.90,.52],r:t=>({poch:.03+.01*sin(t*2),obr:.04*sin(t*1.1)})};if(K.mw&&!ROD[kto])K.zaj=K.zajW;const Rk=uklad(K,q,dt);
     /* garnek: na piecu, w łapach, na stole */let gp=V(GAR[0],K.yp,GAR[1]),gr=0;
-    if(kto==='carmen'){const st=K.wDom(...MES.gar);K.naStole=0;if(K.p>=T_){const M_=D.MES,przyS=przy&&M_&&hypot(q.x-M_.x,q.z-M_.z)<.4;if(K.s<SR&&(przyS||K.s>0)&&(przyS))K.s=min(SR,K.s+dt);const f=gl(K.s/1.1);if(K.s<SR&&q?.iz&&K.s<1.15){fig(q);_a.set(0,.455*q.h/q.s,.36*q.h/q.s).applyMatrix4(q.b.m.matrixWorld).applyMatrix4(K.Mi);_a.y-=.08;gp=_a.clone().lerp(st,f);gr=mix(q.k-K.ry(),MES.k-K.ry(),f)}else{gp=st;gr=MES.k-K.ry()}
-        K.naStole=f;const c=(K.s-1.4)/NAL,kol=['nico','trini','benito','carmen'],m4=macierz(gp.x,gp.y,gp.z,gr);if(c>=0&&c<4){K.ks=K.Mi&&V(M_.x,D.y+PR,M_.z).applyMatrix4(K.Mi);const i=floor(c),B=K.tal[kol[i]].st,n=nalej(K,gp,B.clone().lerp(V(gp.x,B.y,gp.z),.10),c%1,1,[0,0,0]);K.tal[kol[i]].nal=max(K.tal[kol[i]].nal||0,n.L);if(n.leje&&!K.lej)G.dzw(K,'leje');K.lej=n.leje;K.nalC=(i+n.L)/4;K.rs={k:'cho',p:nar(K.cho,0,.225,.047)}}
+    if(ROD[kto]){const {mes:MES,kol}=ROD[kto],st=K.wDom(...MES.gar);K.naStole=0;if(K.p>=T_){const M_=D.MES,przyS=przy&&M_&&hypot(q.x-M_.x,q.z-M_.z)<.4;if(K.s<SR&&(przyS||K.s>0)&&(przyS))K.s=min(SR,K.s+dt);const f=gl(K.s/1.1);if(K.s<SR&&q?.iz&&K.s<1.15){fig(q);_a.set(0,.455*q.h/q.s,.36*q.h/q.s).applyMatrix4(q.b.m.matrixWorld).applyMatrix4(K.Mi);_a.y-=.08;gp=_a.clone().lerp(st,f);gr=mix(q.k-K.ry(),MES.k-K.ry(),f)}else{gp=st;gr=MES.k-K.ry()}
+        K.naStole=f;const c=(K.s-1.4)/NAL,m4=macierz(gp.x,gp.y,gp.z,gr);if(c>=0&&c<kol.length){K.ks=K.Mi&&V(M_.x,D.y+PR,M_.z).applyMatrix4(K.Mi);const i=floor(c),B=K.tal[kol[i]].st,n=nalej(K,gp,B.clone().lerp(V(gp.x,B.y,gp.z),.10),c%1,1,[0,0,0]);K.tal[kol[i]].nal=max(K.tal[kol[i]].nal||0,n.L);if(n.leje&&!K.lej)G.dzw(K,'leje');K.lej=n.leje;K.nalC=(i+n.L)/kol.length;K.rs={k:'cho',p:nar(K.cho,0,.225,.047)}}
         else{K.rs=null;K.wch.visible=false;_a.set(.045,.040,0).applyMatrix4(m4);_q.setFromUnitVectors(_y,_d.set(.30,.90,.20).normalize());K.cho.position.copy(_a);K.cho.quaternion.setFromEuler(_e.set(0,gr,0,'YXZ')).multiply(_q);if(K.s>=SR-1.4)K.nalC=1}
         K.gm=m4}else for(const i in K.tal)K.tal[i].nal=0}
     garnek(K,gp,gr);
-    if(kto==='carmen'&&K.p>=T_){/* pokrywka została oparta przy piecu */}
     /* talerze */for(const i in K.tal)talerz(K,i,dt,T_);FR.mycie(K,dt,cel,hh);
-    const wrze=K.rano?gl((K.p2||0)/6):K.p>0&&K.p<T_?.35+.65*gl((K.p-LID)/2):K.p>=T_?max(0,.5-.5*(kto==='carmen'?K.s/SR*.3:0))*max(0,1-(cel-T_)/60):0;_a.copy(gp).applyMatrix4(K.M);_a.y+=.07;K.para.ust(_a,(K.rano?.5:K.p<LID+.6?.16:1)*wrze*.42,T);if(K.plo){K.plo.visible=K.p>0&&K.p<LB+.6;K.plo.scale.y=1}
+    const wrze=K.rano?gl((K.p2||0)/6):K.p>0&&K.p<T_?.35+.65*gl((K.p-LID)/2):K.p>=T_?max(0,.5-.5*(ROD[kto]?K.s/SR*.3:0))*max(0,1-(cel-T_)/60):0;_a.copy(gp).applyMatrix4(K.M);_a.y+=.07;K.para.ust(_a,(K.rano?.5:K.p<LID+.6?.16:1)*wrze*.42,T);if(K.plo){K.plo.visible=K.p>0&&K.p<LB+.6;K.plo.scale.y=1}
     if((K.bul=(K.bul||0)-dt)<0&&wrze>.3&&K.p<T_){K.bul=.35+Math.random()*.5;G.dzw(K,'wrze')}
     /* siatka i to, co z niej wyłożone */for(const n of ['naranja','pan']){const g=K['b_'+n];if(K.nab[n]===nowy){const z=g||(K['b_'+n]=poloz(K,n));z.visible=!(zak[kto]&&zak[kto].st==='dom'&&zak[kto].rz===n&&(zak[kto].t||0)<3.4)}else if(g)g.visible=false}
     K.rece=wK?Rk:null;K.przy=przy}
@@ -170,8 +171,8 @@ export function stworzCocina(G){
   function czysto(K){FR.czysto(K);K.p=0;K.s=0;K.nal=K.nalC=0;K.wG=0;K.je={};K.siad={};for(const i in K.tal)K.tal[i].nal=0}
   const mm=new THREE.Matrix4(),fig=q=>q.b.m.updateMatrixWorld();
   /* talerz i kto z niego je */
-  function talerz(K,i,dt,T_){const t=K.tal[i],q=npc[i],l=K.lys[i],carm=K.kto==='carmen',got=carm?(t.nal||0)>.95||K.nalC>=1:K.p>=T_,jeS=K.je[i]||0;let L=carm?t.nal||(K.nalC>=1?1:0):K.p>=T_?1:K.nal||0;
-    const siedzi=!!q&&q.siad&&q.iz?.s==='siedzi'&&got&&(!carm||K.s>=SR||i!=='carmen');K.siad[i]=siedzi?min(1,(K.siad[i]||0)+dt/.9):K.siad[i]>=1?1:0;const je=siedzi&&K.siad[i]>=1&&jeS<JE&&(!carm||K.s>=SR);
+  function talerz(K,i,dt,T_){const t=K.tal[i],q=npc[i],l=K.lys[i],carm=!!ROD[K.kto],got=carm?(t.nal||0)>.95||K.nalC>=1:K.p>=T_,jeS=K.je[i]||0;let L=carm?t.nal||(K.nalC>=1?1:0):K.p>=T_?1:K.nal||0;
+    const siedzi=!!q&&q.siad&&q.iz?.s==='siedzi'&&got&&(!carm||K.s>=SR||i!==K.kto);K.siad[i]=siedzi?min(1,(K.siad[i]||0)+dt/.9):K.siad[i]>=1?1:0;const je=siedzi&&K.siad[i]>=1&&jeS<JE&&(!carm||K.s>=SR);
     if(je&&!(q.mowi>.05)&&!G.rozm(i))K.je[i]=jeS+dt;L*=1-gl(jeS/JE)*.97;t.position.copy(t.st);t.rotation.set(0,0,0);if(!carm){if(K.p<TAK+.2)t.position.set(TAL[0],K.yb,TAL[1]);else if(K.siad[i]<1&&jeS<=0){const f=gl(K.siad[i]);if(q?.iz&&q.iz.s!=='spi'){fig(q);_a.set(0,.42*q.h/q.s,.335*q.h/q.s).applyMatrix4(q.b.m.matrixWorld).applyMatrix4(K.Mi);const e=gl((K.p-TAK-.2)/1.2);_a.lerp(V(TAL[0],K.yb,TAL[1]),1-e);t.position.copy(_a).lerp(t.st,f)}}}
     zupa(t,L);t.updateMatrix();if(!je){l.position.copy(l.sp);l.rotation.set(0,l.sk,0)}t.je=je;t.L=L}
   /* ---------- łapy ---------- */
@@ -181,7 +182,7 @@ export function stworzCocina(G){
     if(zak[id]?.st==='dom')return;
     if(K.mR&&id===K.myj){for(const i of [1,2])if(K.mR[i])chwyc(q,i,K.mR[i].k,naSw(K.mR[i].p),dt);return}
     if(id===K.kto){if(K.rece&&K.sila>.25){for(const i of [1,2])if(K.rece[i])chwyc(q,i,K.rece[i].k,naSw(K.rece[i].p),dt)}
-      else if(K.p>=naT(K)&&q.iz.s!=='spi'){if(K.kto==='carmen'){if(K.s<1.35){for(const i of [1,2])chwyc(q,i,'niesie',V(i>1?-.158:.158,.082,0).applyMatrix4(K.gm).applyMatrix4(K.M),dt);if(!q.zaj)q.robi=rob('naklada',id)}else if(K.s<SR&&K.rs&&K.przy){chwyc(q,2,'cho',naSw(K.rs.p),dt);chwyc(q,1,'ucho',V(.152,.088,.01).applyMatrix4(K.gm).applyMatrix4(K.M),dt)}}
+      else if(K.p>=naT(K)&&q.iz.s!=='spi'){if(ROD[K.kto]){if(K.s<1.35){for(const i of [1,2])chwyc(q,i,'niesie',V(i>1?-.158:.158,.082,0).applyMatrix4(K.gm).applyMatrix4(K.M),dt);if(!q.zaj)q.robi=rob('naklada',id)}else if(K.s<SR&&K.rs&&K.przy){chwyc(q,2,'cho',naSw(K.rs.p),dt);chwyc(q,1,'ucho',V(.152,.088,.01).applyMatrix4(K.gm).applyMatrix4(K.M),dt)}}
         else if(K.siad[id]<1&&!(K.je[id]>0)){const p=naSw(K.tal[id].position);for(const i of [1,2]){_a.set(i>1?-1:1,0,0).transformDirection(q.b.m.matrixWorld);chwyc(q,i,'niesie',V().copy(p).addScaledVector(_a,.112).add(V(0,.030,0)),dt)}if(!q.siad)q.robi=rob('naklada',id)}}}
     const tl=K.tal[id];if(tl?.je)je(K,id,q,tl,t,dt);else if(id==='paco')bocadillo(q,dt)}
   const robs={},rob=(co,id)=>robs[co+id]??=(()=>{const n=G.LUDZIE[id].i,c=CZYNY[co];return{v:[c[0],c[1]],zd:[c[2](n),c[3](n)]}})();
@@ -232,7 +233,7 @@ export function stworzCocina(G){
     plan(id){const z=zak[id];if(id!=='rosa'||!z||z.st!=='idzie'&&z.st!=='prog'||z.pol)return null;const d=G.drzwi('rosa');z.cel??={x:d.x,z:d.z,k:d.k};return{...z.cel,pilne:1,dokl:1}},
     regula:(kto,d)=>FR.regula(kto,d),
     oferty(daje,patrzy,of,wn){if(!wn)return;for(const id in kuchnie){const K=kuchnie[id];if(K.gr.visible&&wn===id&&FR.mokre(K)&&!K.rano){const p=FR.gdzie(K);daje(patrzy(p.x,p.y,p.z,2.3,.30,[.14,.14,.14]),()=>of('el plato','talerz','Sécalo',()=>secar(K)))}if(!K.gr.visible||wn!==id||K.p<=TIP||K.rano)continue;const p=_a.copy(K.gar.position).applyMatrix4(K.M),d=danie(K);daje(patrzy(p.x,p.y+.08,p.z,2.3,.30,[.16,.14,.16])*.86,()=>of('la olla','garnek','Huele la comida',()=>{poznaj(...NAZWY.olla,null,true);poznaj(d.es,d.pl,[`Huele a ${d.es.replace(/^(el|la|los|las) /,'')}.`,`Pachnie: ${d.pl}.`]);DZ.wdech?.()}))}},
-    opcje(id){if(id==='benito'){const K=kuchnie.benito,py=P.coc??={};return K&&K.mw&&K.gr.visible&&py.fbenito!==S().dz?[{es:'¿Te ayudo a fregar?',pl:'Pomóc ci zmywać?',f:()=>{py.fbenito=S().dz;zapisz();poznaj('fregar','zmywać naczynia',null,true);mow(id,...FRIEGA.benito[0])}}]:[]}const l=KUCHARZE[id]?.dom,K=kuchnie[l];if(!l)return[];const h=S().h,o=[],q=npc[id],H=wiecz(h),D_=KUCHARZE[id].d[S().dz%2?0:1],got=K&&K.gr.visible&&!K.rano&&K.p>0&&K.p<naT(K),je=K&&K.je[id]>0&&K.je[id]<JE,py=P.coc??={};
+    opcje(id){if(kuchnie[id]&&ROD[KTO[id]]){const K=kuchnie[id],py=P.coc??={},fk='f'+id;return K.mw&&K.gr.visible&&py[fk]!==S().dz?[{es:'¿Te ayudo a fregar?',pl:'Pomóc ci zmywać?',f:()=>{py[fk]=S().dz;zapisz();poznaj('fregar','zmywać naczynia',null,true);mow(id,...FRIEGA[id][0])}}]:[]}const l=KUCHARZE[id]?.dom,K=kuchnie[l];if(!l)return[];const h=S().h,o=[],q=npc[id],H=wiecz(h),D_=KUCHARZE[id].d[S().dz%2?0:1],got=K&&K.gr.visible&&!K.rano&&K.p>0&&K.p<naT(K),je=K&&K.je[id]>0&&K.je[id]<JE,py=P.coc??={};
       if(got||je||h>16&&H<KUCHARZE[id].od&&py[id]!==S().dz)o.push({es:got?'¿Qué cocinas?':je?'¿Qué cenas?':'¿Qué hay hoy para cenar?',pl:got?'Co gotujesz?':je?'Co jesz na kolację?':'Co dziś na kolację?',f:()=>{py[id]=S().dz;zapisz();poznaj(D_.es,D_.pl,null,true);mow(id,...D_.mow)}});
       if(K&&K.mw&&K.gr.visible&&py['f'+id]!==S().dz)o.push({es:'¿Te ayudo a fregar?',pl:'Pomóc ci zmywać?',f:()=>{py['f'+id]=S().dz;zapisz();poznaj('fregar','zmywać naczynia',null,true);mow(id,...FRIEGA[id][0])}});
       if(got&&K.p>MIE&&py['p'+id]!==S().dz&&(P.lub?.[id]||0)>=0)o.push({es:'¡Qué bien huele!',pl:'Jak pięknie pachnie!',f:()=>{py['p'+id]=S().dz;lubGo(id,.5);zapisz();mow(id,'Prueba. Sopla un poco.','Spróbuj. Podmuchaj trochę.',[{es:'Está muy rico.',pl:'Bardzo smaczne.',f:()=>mow(id,'Pues mañana, más.','No to jutro znowu.')},{es:'Le falta sal.',pl:'Brakuje soli.',f:()=>mow(id,'La sal está en el estante. Yo no la toco: una vez me pasé.','Sól stoi na półce. Ja jej nie ruszam, bo raz było za dużo.')}])}});return o},
@@ -244,5 +245,5 @@ export function stworzCocina(G){
       for(const id in zak){const z=zak[id];if(z.g?.visible){e(NAZWY.bolsa,V(z.g.position.x,z.g.position.y-.12*z.g.scale.y,z.g.position.z),.09,{dal:14});e(NAZWY.compra,V(z.g.position.x,z.g.position.y-.27*z.g.scale.y,z.g.position.z),.10,{dal:14})}}if(buka?.g.visible)e(NAZWY.bocadillo,buka.g.position,.12,{drobne:1,dal:9});if(march?.g.visible)e(JARZYNY.zanahoria,march.g.position,.08,{drobne:1,dal:9});return l}};
   return api}
 /* skąd siada się do talerza (x, y, z w domu): w tę stronę leży łyżka */
-const ZA={maria:{maria:[-1.9,.79,1.12]},kram:{kram:[-1.0,.79,1.22]},luis:{luis:[-1.35,.8,1.49]},luz:{luz:[.35,.78,1.12]},pedro:{pedro:[-.3,.46,1.69]},ines:{ines:[1.55,.46,-.6]},benito:{nico:[-.74,.78,-.85],trini:[1.86,.78,-.85],benito:[.1,.78,-.08],carmen:[1.0,.78,-.08]}};
+const ZA={maria:{maria:[-1.9,.79,1.12]},kram:{kram:[-1.0,.79,1.22]},luis:{luis:[-1.35,.8,1.49]},luz:{luz:[.35,.78,1.12]},pedro:{pedro:[-.3,.46,1.69]},ines:{ines:[1.55,.46,-.6]},benito:{nico:[-.74,.78,-.85],trini:[1.86,.78,-.85],benito:[.1,.78,-.08],carmen:[1.0,.78,-.08]},nuria:{nuria:[-.32,.78,.98],salva:[-2.28,.78,.98],quique:[-1.30,.78,.18]}};
 export const SLOWA_KUCHNI=()=>[...SLOWA_FREGADO(),...Object.values(NAZWY),...Object.values(JARZYNY),...Object.values(CZYNY).map(c=>[c[0],c[1]]),...Object.values(KUCHARZE).flatMap(k=>k.d.map(d=>[d.es,d.pl]))];
