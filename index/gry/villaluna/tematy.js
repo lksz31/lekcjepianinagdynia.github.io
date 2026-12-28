@@ -320,6 +320,22 @@ Hasta mañana.|mañana|jutro|hasta adiós
 ¿Qué curó a los enfermos?|curar|leczyć|curar enfermos ajo agua
 ¿Tu madre vive en la cuesta?|la madre|mama|madre vive cuesta casa
 ¿Por qué no se fue tu familia?|marcharse|wyjechać|familia fue quedarse
+¿Por qué el suelo tiene dos colores?|la mitad|połowa|suelo dos colores baldosas
+¿Por qué nadie se llevó ese suelo?|el suelo|podłoga|nadie llevó suelo
+¿Por qué no tiene tejado la casa de la rosa?|el tejado|dach|tejado casa rosa
+¿Quién vivía en la casa de la rosa?|la casa de la rosa|dom z różą|vivía casa rosa quién
+¿Por qué tienen un hueco esas piedras blancas?|la piedra de sal|kamień do lizania dla owiec|hueco piedras blancas sal
+¿Quién vivía en la casa de las ovejas?|las ovejas|owce|vivía casa ovejas quién
+¿Cómo era Herminia?|Herminia|Herminia|Herminia cómo era lavandera
+¿De quién era la pila de piedra?|la pila|kamienny basen|pila piedra quién
+¿Dormía bien el primer farero?|el farero|latarnik|dormía primer farero
+¿Quién plantó el árbol grande del columpio?|el árbol grande|wielkie drzewo|plantó árbol grande columpio quién
+¿Cuántos años tiene el ficus?|el ficus|figowiec|años ficus cuántos
+¿Quién hizo el columpio del árbol?|el columpio|huśtawka|columpio árbol hizo quién
+¿De quién es el aguacate?|el aguacate|awokado|aguacate quién
+¿Por qué es roja la savia del drago?|la savia|sok drzewa|savia roja drago
+¿Qué hace una palmera aquí?|la palmera|palma (drzewo)|palmera aquí hace
+¿Las flores con pico son pájaros?|el ave del paraíso|strelicja|flores pico pájaros
 ¿Dónde está la puerta del marco verde?|la puerta|drzwi|puerta marco verde dónde
 ¿Quién vivía en la casa del marco verde?|el marco|futryna|vivía casa marco verde
 ¿Había alguien cuando se cayó la ladera?|la ladera|zbocze|alguien había cayó ladera
@@ -330,6 +346,9 @@ Hasta mañana.|mañana|jutro|hasta adiós
 ¿De qué son los círculos del suelo?|el círculo|kółko|círculos suelo barriles
 ¿Qué es la mancha negra de la pared?|la mancha|plama|mancha negra pared
 ¿Cuántos escalones tiene la cuesta?|el escalón|stopień|escalones cuántos cuesta contar
+¿Hoy también cuentas los escalones?|contar los escalones|liczyć stopnie|hoy cuentas contar escalones también vas
+¿Cuántos te han salido hoy?|cuántos hoy|ile dziś|cuántos salido salen hoy número escalones
+A mí me salen ciento treinta y dos.|ciento treinta y dos|sto trzydzieści dwa|salen a mí son cuento yo
 ¿Sale agua de la fuente tapada?|la fuente|źródło|agua sale fuente tapada
 ¿La casa de Remedios no se cae?|la casa|dom|casa Remedios caer roca
 ¿Está lista mi silla?|mi silla|moje krzesło|silla lista arreglar pata reparar terminado
@@ -717,6 +736,12 @@ El escalón se ha comido un número.
 ¿Para quién es esa olla?|la olla|garnek|para quién olla sopa llevas eso
 ¿Por qué no llamas a la puerta?|llamar a la puerta|zapukać|por qué no llamas puerta entras tocas
 ¿Quién ha dejado esa olla?|la olla|garnek|quién ha dejado olla sopa puerta
+Sí, vamos.|el lago|jezioro|vamos voy sí claro vale apunto contigo
+Más tarde, quizá.|más tarde|później|luego después quizá quizás rato
+No, gracias. Hoy no puedo.|hoy no|dziś nie|gracias puedo otro día
+¿Es muy hondo el lago?|hondo|głęboki|lago profundo cubre metros fondo
+¿Hacemos una carrera?|la carrera|wyścig|carreras nadar orilla rápido primero
+Yo me vuelvo ya.|volver|wracać|vuelvo voy casa marcho
 `;
 const M=new Map();for(const w of T.trim().split('\n')){const [z,t,pl,kl]=w.split('|');M.set(z.trim(),{t:(t||'').trim(),pl:(pl||'').trim(),kl:(kl||'').trim()})}
 /* zdanie spoza listy: najdłuższe słowo, które coś znaczy */

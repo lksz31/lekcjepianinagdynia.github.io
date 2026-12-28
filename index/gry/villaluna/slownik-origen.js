@@ -2,6 +2,12 @@
    zwykłym złożeniem albo gdy nic pewnego nie da się powiedzieć). Pochodzenie niepewne jest tak nazwane. */
 /* krótkie słowa, zwroty i liczebniki: bez odmiany */
 export const DROBNE=`
+cuatrocientos|czterysta|cuatro + cientos
+cuatrocientas|czterysta (rodzaj żeński)|cuatro + cientos
+cuantas|ile, kilka (unas cuantas: kilka)|łac. quantas
+escaloncito|stopieniek|escalón + -cito
+patitas|łapki|pata + -ita
+ges|litery „g”|liczba mnoga od ge
 brr|brr (gdy komuś zimno)|naśladuje dźwięk
 grises|szarzy, szare|liczba mnoga od gris „szary”
 meses|miesiące|liczba mnoga od mes „miesiąc”
@@ -342,7 +348,8 @@ Palomeros|Gołębiarze: przezwisko rodziny z domu nr 10|od palomero „kto hoduj
 total|w końcu, ostatecznie; razem|łac. totus „cały”
 `;
 /* przymiotniki i zaimki: końcówki -o, -a, -os, -as albo -e, -es */
-export const PRZYM=`silvestre|dziki, polny|łac. silvestris, od silva „las”
+export const PRZYM=`mentiroso|kłamliwy; el mentiroso: kłamczuch|od mentir „kłamać”, łac. mentiri
+silvestre|dziki, polny|łac. silvestris, od silva „las”
 pobrecito|biedactwo, biedaczek|zdrobnienie od pobre „biedny”, łac. pauper
 despierto|obudzony; bystry|od despertar „budzić”
 fatal|fatalny; fatalnie|łac. fatalis „zesłany przez los”, od fatum
@@ -643,7 +650,12 @@ gratis|za darmo|łac. gratis
 temporal|chwilowy|łac. temporalis
 `;
 /* rzeczowniki z rodzajnikiem */
-export const RZECZOWN=`la obra|budowa, remont; dzieło|łac. opera „praca, dzieło”
+export const RZECZOWN=`el ascensor|winda|łac. ascensor „ten, co wchodzi w górę”, od ascendere
+el optimismo|optymizm|fr. optimisme, od łac. optimus „najlepszy”
+el silbido|gwizd, gwizdnięcie|od silbar, łac. sibilare
+el topo|kret|łac. talpa
+el quebrado|ułamek|od quebrar „łamać”, łac. crepare „trzaskać”
+la obra|budowa, remont; dzieło|łac. opera „praca, dzieło”
 el jersey|sweter|ang. jersey, od wyspy Jersey
 el jerséi|sweter|ang. jersey, od wyspy Jersey
 la coliflor|kalafior|od col „kapusta” + flor „kwiat”
@@ -793,6 +805,13 @@ la mejora|poprawa, ulepszenie|od mejorar „poprawiać”
 el trombón|puzon|wł. trombone „wielka trąba”
 la tilde|kreska nad literą, znak akcentu|z łac. titulus „napis, znak”; to samo słowo co „título”
 la palmera|palma (drzewo)|od palma, łac. palma „dłoń”: liście rozchodzą się jak palce
+el ficus|figowiec, fikus|łac. ficus „figowiec”
+la raíz aérea|korzeń powietrzny|raíz: łac. radix; aéreo: łac. aer „powietrze”
+el aguacate|awokado (drzewo i owoc)|nahuatl ahuacatl
+el ave del paraíso|strelicja (kwiat i roślina)|dosłownie „ptak raju”: kwiat wygląda jak głowa ptaka
+el drago|smokowiec, drzewo smocze|łac. draco „smok”
+la savia|sok drzewa|łac. sapa „moszcz, sok”
+la piedra de sal|kamień do lizania dla owiec, bryła soli|piedra: łac. petra; sal: łac. sal
 el través|skos, ukos (w „a través de”: przez)|łac. transversus „poprzeczny”
 el crucigrama|krzyżówka|łac. crux „krzyż” + gr. grámma „litera”
 el título|tytuł|łac. titulus „napis, tabliczka”
@@ -2273,6 +2292,8 @@ la mercancía|towar|od mercante „handlowy”, z łac. mercari „handlować”
 la tinta|atrament|łac. tincta „zabarwiona”
 el tío|wujek|gr. theios
 la tía|ciocia|gr. theia
+la brazada|ruch ramion w pływaniu|od brazo „ramię”
+el cortavientos|parawan, osłona od wiatru|cortar „ciąć” + viento „wiatr”
 la toalla|ręcznik|z germańskiego
 el toldo|markiza (daszek)|pochodzenie niepewne
 el tomate|pomidor|nahuatl tomatl
@@ -2408,7 +2429,9 @@ el alfiletero|poduszka na igły|od alfiler „szpilka”, arab. ḫilāl „kole
 el bajo|dół spódnicy albo nogawki|od bajo „niski”, łac. bassus
 `;
 /* czasowniki; czwarte pole: zmiana w rdzeniu (ie, ue, i), y – z „y” w środku, albo własne formy */
-export const CZASOWN=`trabar|łączyć, wiązać; blokować|od traba „spójka, pęta”, łac. trabs „belka”
+export const CZASOWN=`enterar|powiadamiać; enterarse: dowiadywać się|od entero „cały”: poznać całość
+trasnochar|siedzieć po nocy, zarywać noc|od tras „po” i noche „noc”
+trabar|łączyć, wiązać; blokować|od traba „spójka, pęta”, łac. trabs „belka”
 guiñar|mrugać (jednym okiem)|pochodzenie niepewne, może naśladowcze
 abrigar|okrywać, grzać (o ubraniu)|późnołac. apricare „grzać na słońcu”
 alquilar|wynajmować|z arab. al-kirā „wynajem”
@@ -2923,4 +2946,9 @@ untar|smarować, nacierać|łac. unctare, od unguere „namaszczać”
 atascar|zatykać; atascarse: zacinać się|od tasco „korek z pakuł”, pochodzenie niepewne
 distinguir|odróżniać|łac. distinguere
 encalar|bielić wapnem|od cal „wapno”, łac. calx
+bucear|nurkować|może od buzo „nurek”
+sudar|pocić się|łac. sudare
+animar|zachęcać; animarse: nabrać ochoty|łac. animare „ożywiać”
+extender|rozkładać, rozciągać|łac. extendere|ie
+competir|rywalizować, ścigać się|łac. competere|i
 `;

@@ -1,0 +1,7 @@
+S001|ja|¿Cómo se llamaba esto?|suenos-dane.js
+S002|ja|¿Y esto? Lo tengo en la punta de la lengua.|suenos-dane.js
+S003|ja|Esto lo conozco.|suenos-dane.js
+S004|ja|Un gato dormido encima de una naranja. Y nadie se cae.|suenos-dane.js
+S005|ja|Mira, una pata con sus patitos. Van andando por el aire, tan tranquilos.|suenos-dane.js
+S006|ja|Nieva hacia arriba. Y esa vaca va en una nube.|suenos-dane.js
+S007|ja|Las luciérnagas han dibujado un pato. Un pato enorme.|suenos-dane.js
