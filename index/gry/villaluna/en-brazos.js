@@ -16,8 +16,8 @@ export function stworzBrazos({ja,S,nr,P,osoby,npc,LUDZIE,kam,zrob,powiedz,gosc,D
   const wpisy=()=>Object.entries(S()?.brz||{}),rozb=k=>[rodz[k[0]],+k.slice(1),k],moj=()=>wpisy().find(([k,o])=>o===nr()&&!wolne[k])?.[0]||null,sty=k=>{const [r,i]=rozb(k);return CHWYT[r.styl?.(i)||k[0]]};
   const trzym={},wolne={};let cisza=0,gla=null,nis=0;const _m=new THREE.Matrix4(),_q=new THREE.Quaternion(),_c=V(),UP=V(0,1,0);
   /* ---------- zasady (gospodarz) ---------- */
-  function regula(kto,d){const b=S().brz??={};if(typeof d.kl==='string'&&!/^[gkev]\d{1,3}$/.test(d.kl))return false;
-    if(d.co==='wez'){if(!d.kl||d.kl[0]==='v'||b[d.kl]!==undefined||Object.values(b).includes(kto)||ladunek.nesie(kto))return false;b[d.kl]=kto;return true}
+  function regula(kto,d){const b=S().brz??={};if(typeof d.kl==='string'&&!/^[gkevb]\d{1,3}$/.test(d.kl))return false;
+    if(d.co==='wez'){if(!d.kl||/^[vb]/.test(d.kl)||b[d.kl]!==undefined||Object.values(b).includes(kto)||ladunek.nesie(kto))return false;b[d.kl]=kto;return true}
     if(d.co==='glask'&&d.kl){powiedz('*',{brz:{gl:d.kl,od:kto}});return false}
     if(d.co==='pusc'){const e=Object.entries(b).find(([,k])=>k===kto);if(!e||![d.x,d.y,d.z,d.k].every(Number.isFinite))return false;delete b[e[0]];powiedz('*',{brz:{kl:e[0],x:d.x,y:d.y,z:d.z,k:d.k,dm:d.dm?1:0,u:d.u?1:0}});return true}return false}
   function wiesc(d){const [r,i,k]=rozb(d.gl||d.kl);if(!r?.jest(i))return;if(d.gl)return r.glask?.(i,d.od);delete trzym[k];wolne[k]=.8;postaw(r,i,d)}
@@ -44,7 +44,7 @@ export function stworzBrazos({ja,S,nr,P,osoby,npc,LUDZIE,kam,zrob,powiedz,gosc,D
   return{regula,wiesc,tyk,mam:moj,glaszcz,pusc,wez:k=>wez(...rozb(k)),
     /* przytrzymanie: zwierzę pod palcem w chwili dotknięcia albo teraz (bo mogło zrobić krok) */
     pod(x,y){return moj()||ladunek.mam()?null:celuj(x,y)?.brz||null},
-    chwyc(x,y,k){k=this.pod(x,y)||(!moj()&&!ladunek.mam()?k:null);if(!k||k[0]==='v')return false;dojdz(k,1.30,wez);return true},
+    chwyc(x,y,k){k=this.pod(x,y)||(!moj()&&!ladunek.mam()?k:null);if(!k||/^[vb]/.test(k))return false;dojdz(k,1.30,wez);return true},
     /* głaszcząc, pochyla się i patrzy na zwierzę */
     wychyl(){const u=e_();if(!u||moj()===gla.kl)return;const [r,i]=rozb(gla.kl),p=r.poz(i),g=r.grz(i),a=p.x-ja.x,b=p.z-ja.z,d=hypot(a,b)||1,l=min(.75,max(0,d-(gla.kl[0]==='v'?owca(p)?.95:1.40:.60)))*u,y=max(p.y+g+.40,ja.y+.45);kam.position.x+=a/d*l;kam.position.z+=b/d*l;kam.position.y=mix(kam.position.y,min(kam.position.y,y),u);_m.lookAt(kam.position,_c.set(p.x,p.y+g*.8,p.z),UP);kam.quaternion.slerp(_q.setFromRotationMatrix(_m),u*.92)},
     /* dłonie osoby patrzącej własnymi oczami: [lewa, prawa], obrót */

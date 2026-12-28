@@ -14,6 +14,8 @@ import {klienci} from './cola.js';
 import {OBRA,KIEDY,DOM_P,naPodw,pod} from './palomeros-dom.js';
 import {zupaOd,ODDAJE} from './palomeros-plan.js';
 import {stworzEscalones} from './palomeros-escalones.js';
+import {DAJE} from './gatos.js';
+import {KARMI} from './perro.js';
 const {THREE,V,daj,grupa,klocek,walec,toczony,decha,kl,mix,scena}=X,{sin,cos,PI,abs,min,max,hypot,atan2,floor}=Math;
 Object.assign(WIEDZA,WIEDZA_P);for(const [a,b,t] of O_NICH)(WIEDZA[a].am??={})[b]=t;for(const i in ESCALONES)WIEDZA[i].esc=ESCALONES[i]+'.';for(const i in DIEZ)WIEDZA[i].diez=DIEZ[i]+'.';
 Object.assign(RETRETE,{salva:'palomar',nuria:'palomar',quique:'palomar'});
@@ -54,6 +56,8 @@ const MIEJSCA={
  teja:e=>p_(OBRA.drabX(e),F+.75,PI),punto:()=>p_(.58,5.38,PI,{y:LAWA}),regar:()=>p_(2.12,F+.95,PI),reparar:()=>p_(-.6,4.1,2.6),
  sujetar:e=>p_(OBRA.drabX(e)+.50,F+.72,PI+.62),murek:()=>p_(-.62,5.62,PI-.12,{y:MUREK}),
  encalar:e=>{const K=KIEDY;if(e<K.przod){const t=kl((e-K.dach[1])/(K.przod-K.dach[1]),0,1);return p_(mix(2.5,-2.4,t),F+.78,PI)}if(e<K.ulica)return p_(-2.72,F+.74,PI+.42);return p_(3.42,mix(F+.25,F-1.2,kl((e-K.ulica)/(K.sciezka-K.ulica),0,1)),-PI/2)}};
+/* karmienie Bruna: ten sam ruch co przy kotach, tylko głaszcze wyżej */
+const PSU=id=>zaj[id+'perro']??={...DAJE(id),m:'pal_perro',zd:[`${IMIE(id)} está dando de comer a Bruno.`,`${IMIE(id)} karmi Bruna.`]};
 /* co w danej chwili remontu robi Salvador; na zmianę, żeby nie stał cały dzień w jednym miejscu */
 function robota(e,h){const K=KIEDY,q=floor(h*1.25)%4;if(e<K.dach[1])return q===2?'serrar':'teja';if(e<K.sciezka)return q===2?'mezclar':'encalar';if(e<K.drzwi)return'pintar';if(e<K.winorosl)return q===1?'serrar':'clavar';if(e<K.lawka)return'clavar';return null}
 export function stworzPalomeros(G){
@@ -63,10 +67,10 @@ export function stworzPalomeros(G){
   function plan(id,C){if(!DOM_P)return null;const {h,dz}=C,e=dzienObry(S(),h,dz);
     if(id==='rosa'||id==='nuria'){const z=zupa(id,C);if(z)return z}
     if(id==='salva'){if(h<7.3)return null;if(h<8.5)return{...przyMiejscu(GOLEB),podl:PODW.y};if(h>=POCZ&&h<13.3||h>=14.7&&h<KON){const r=robota(e,h);return r?daj_(id,r,e):h<16&&floor(h)%3?daj_(id,'reparar',e):null}if(h>=13.9&&h<14.6)return{...p_(1.42,5.38,PI,{y:LAWA}),zaj:Z(id,'comer')};if(h>=17.2&&h<18.2)return{...przyMiejscu(GOLEB),podl:PODW.y};return null}
-    if(id==='nuria'){if(h>=8&&h<9)return{...p_(1.9,3.9,.4),zaj:MIOTLA};if(h>=9.6&&h<12.2||h>=15&&h<16.4)return daj_(id,'punto',e);if(h>=12.3&&h<13)return daj_(id,'regar',e);if(h>=13.9&&h<14.6)return{...p_(.58,5.38,PI,{y:LAWA}),zaj:Z(id,'comer')};return null}
+    if(id==='nuria'){if(h>=8&&h<9)return{...p_(1.9,3.9,.4),zaj:MIOTLA};if(h>=13.15&&h<13.5)return{...KARMI(),y:0,podl:PODW.y,dokl:1,zaj:PSU(id)};if(h>=9.6&&h<12.2||h>=15&&h<16.4)return daj_(id,'punto',e);if(h>=12.3&&h<13)return daj_(id,'regar',e);if(h>=13.9&&h<14.6)return{...p_(.58,5.38,PI,{y:LAWA}),zaj:Z(id,'comer')};return null}
     /* Quique: rano szkoła (escuela.js), po obiedzie pomaga ojcu albo karmi gołębie, o piątej liczy stopnie, a wieczorem wszystko zapisuje */
     if(id==='quique'){const m=MIEJSCE.parque1,naMurku=n=>({...MIEJSCA.murek(),zaj:Z(id,n)});if(dz%2===0&&h>=10.2&&h<11.6&&m){const a={x:m.x-1.15,z:m.z-.75};return{...a,k:atan2(m.x-a.x,m.z-a.z)}}
-      if(h>=12&&h<13.3||h>=18.3&&h<19.25)return naMurku('apuntar');if(h>=13.9&&h<14.85)return naMurku('comer');if(h>=14.95&&h<15.9)return robota(e,h)==='teja'&&e<KIEDY.dach[1]?daj_(id,'sujetar',e):{...przyMiejscu(GOLEB_Q),podl:PODW.y};return licz.plan(C)}
+      if(h>=18.3&&h<18.62)return{...KARMI(),y:0,podl:PODW.y,dokl:1,zaj:PSU(id)};if(h>=12&&h<13.3||h>=18.62&&h<19.25)return naMurku('apuntar');if(h>=13.9&&h<14.85)return naMurku('comer');if(h>=14.95&&h<15.9)return robota(e,h)==='teja'&&e<KIEDY.dach[1]?daj_(id,'sujetar',e):{...przyMiejscu(GOLEB_Q),podl:PODW.y};return licz.plan(C)}
     const p=POMOC_M[id];if(p&&S().obra){const k=ktoPomaga(dz-S().obra.d,dz),o=k&&k[0]===id&&pomoc(id,dz);if(o&&h>=o[0]&&h<o[1])return daj_(id,k[1],e)}return null}
   /* kto dziś przychodzi: osoba z tabeli, a jeśli nie ma czasu, ktoś inny, kto umie to samo */
   const dzis={};function ktoPomaga(d,dz){return dzis[d+':'+dz]??=(()=>{let co=null;for(const i in POMOC_M)for(const [n,c] of POMOC_M[i].k)if(n===d){co=c;if(pomoc(i,dz)[2])return[i,c]}if(!co)return 0;const l=['paco','maria','mar','pedro'];for(let i=0;i<4;i++){const a=l[(i+d)%4];if(pomoc(a,dz)[2])return[a,co]}return 0})()||null}

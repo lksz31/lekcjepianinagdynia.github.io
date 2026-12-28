@@ -31,7 +31,7 @@ export function stworzZycie({npc,ja,LUDZIE,ZACZEPKI,czasGry,ludzie,zajety,mowi,w
     wDomu,
     /* przy wejściu do gry każdy jest już tam, gdzie wypada mu być o tej godzinie */
     plan:(id,h,dz)=>plan(id,{h,dz,proba:1}),
-    ustaw(){for(const id of id_){let q=npc[id],p=q&&id!=='rosa'&&(plan(id)||W.DRZWI[id]);if(!p||q.dom)continue;staj(q);if(!p.zaj&&!p.dokl)p=obok(q,p,npc);Object.assign(q,{x:p.x,z:p.z,k:p.k,k0:p.k,zaj:p.zaj||null,wew:p.wej||null});q.mpr=p;q.y=podl0(p)+(p.y||0)}},
+    ustaw(){for(const id of id_){let q=npc[id],p=q&&id!=='rosa'&&(plan(id)||W.DRZWI[id]);if(!p||q.dom)continue;staj(q);if(!p.zaj&&!p.dokl)p=obok(q,p,npc);Object.assign(q,{x:p.x,z:p.z,k:p.k??q.k??0,k0:p.k??q.k??0,zaj:p.zaj||null,wew:p.wej||null});q.mpr=p;q.y=podl0(p)+(p.y||0)}},
     stop(q){staj(q);q.zaj=null},
     /* jeden krok; zwraca, jak żywo ktoś idzie */
     tyk(id,q,dt){
