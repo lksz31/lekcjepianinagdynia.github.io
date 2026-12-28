@@ -11,8 +11,7 @@ import {zawczasu} from './zawczasu.js';
 import {krzeslo} from './asiento.js';
 import {spotkania} from './charla.js';
 import {klienci} from './cola.js';
-import {data} from './periodico-textos.js';
-import {WIEDZA_R,ESC_R,DIEZ_R,O_REMEDIOS,CZYN_R,RECADOS,ODDANE,SANTOS,SWIETO,DZIEKI,BOLLO,SILLA_T,SALEN,DISCUTEN,CONOCIO} from './parejas-dane.js';
+import {WIEDZA_R,ESC_R,DIEZ_R,O_REMEDIOS,CZYN_R,RECADOS,ODDANE,BOLLO,SILLA_T,SALEN,DISCUTEN,CONOCIO} from './parejas-dane.js';
 import {KAWA,kawaDnia,spacerDnia} from './parejas-plan.js';
 const {THREE,V,daj,grupa,klocek,decha,walec,toczony,kl,mix,scena,przeszkody}=X,{sin,cos,PI,min,max,hypot,floor}=Math;
 WIEDZA.remedios={...WIEDZA_R,esc:ESC_R,diez:DIEZ_R};RETRETE.remedios='puerto';for(const [a,b,t] of O_REMEDIOS)if(WIEDZA[a])(WIEDZA[a].am??={})[b]=t;
@@ -66,13 +65,8 @@ export function stworzParejas(G){
   /* jedna prośba naraz i najwyżej jedna nowa dziennie; Remedios trzeba najpierw trochę poznać */
   const moznaBrac=()=>!RECADOS.some((_,i)=>niosę(i))&&M().d!==S().dz;
   const doWziecia=(id,do_)=>{if(!moznaBrac())return-1;const l=RECADOS.map((r,i)=>i).filter(i=>RECADOS[i].de===id&&wolny(i)&&(!do_||RECADOS[i].a===do_));return l.length?l[S().dz%l.length]:-1},doOddania=id=>RECADOS.findIndex((r,i)=>r.a===id&&niosę(i)),doPowrotu=id=>RECADOS.findIndex((r,i)=>r.de===id&&M().o[i]!==undefined&&M().w[i]===undefined);
-  /* ---------- imieniny ---------- */
-  const swieto=(dz=S().dz)=>{const q=data(dz);return SANTOS.filter(([d,m])=>d===q.d&&m===q.m).map(r=>r[2]).filter(i=>npc[i])};
-  const zyczenia=id=>{const m=M(),k=S().dz+id;if(!swieto().includes(id))return null;if(m.s===k)return[SWIETO.juz,'Dziękuję jeszcze raz. Podwójne życzenia są więcej warte.'];m.s=k;G.lubGo(id,.4);G.zapisz();return DZIEKI[id]};
   /* ---------- pytania własnymi słowami ---------- */
   function moje(id,t0){const t=cicho(t0);
-    if(/ (felicidades|feliz santo|feliz dia|muchas felicidades|felicitaciones) /.test(t)){const z=zyczenia(id);return z?z[0]:SWIETO.nie}
-    if(/ se celebra | que fiesta | quien .*(cumple|santo) | es el santo de | hay fiesta hoy | hoy es (?:fiesta|un dia especial) /.test(t)){const l=swieto();if(!l.length)return'No, hoy no es el santo de nadie. Pero se puede desayunar igual.';return l.includes(id)?'Hoy es mi santo. No se lo digas a nadie. Bueno, díselo a todos.':`Hoy es el santo de ${l.map(imie).join(' y de ')}. Dile «¡felicidades!».`}
     /* przyniesione słowa, powiedziane po swojemu */{const i=doOddania(id);if(i>=0&&RECADOS[i].ok.test(t)&&/ (dice|dijo|ha dicho|manda|quiere|pide|parte|que) /.test(t)){oddaj(i);return RECADOS[i].r[0]}}
     {const i=doPowrotu(id);if(i>=0&&/ (se lo he dicho|se lo dije|ya lo sabe|ya esta|he hablado con|dice que|ha dicho) /.test(t)){wroc(i);return RECADOS[i].w[0]}}
     if(/ (le digo|quieres que le diga|algun recado|algo para|un recado) /.test(t)){const do_=/ (marina|tu hija) /.test(t)?'mar':/ tu madre /.test(t)?'remedios':['paco','ines','pedro','remedios'].find(n=>n!==id&&t.includes(` ${n} `)),i=doWziecia(id,do_);if(i>=0){wez(i);return RECADOS[i].da[0]}const j=RECADOS.findIndex((r,k)=>r.de===id&&niosę(k));if(j>=0)return RECADOS[j].da[0]}
@@ -90,11 +84,10 @@ export function stworzParejas(G){
     {const i=doPowrotu(id);if(i>=0)o.push({es:ODDANE[0],pl:ODDANE[1],f(){wroc(i);mow(RECADOS[i].w)}})}
     if((G.lubi(id)||0)>=.6){const i=doWziecia(id);if(i>=0){const r=RECADOS[i];o.push({es:r.p[0],pl:r.p[1],f(){wez(i);mow(r.da)}})}}
     if(id==='paco'&&jestBulka()&&M().b!==S().dz)o.push({es:BOLLO.p[0],pl:BOLLO.p[1],f(){M().b=S().dz;G.zapisz();mow(BOLLO.o,[{es:BOLLO.p2[0],pl:BOLLO.p2[1],f:()=>mow(BOLLO.o2)}])}});
-    {const l=swieto(),k=S().dz+id;if(l.includes(id)){if(M().s!==k)o.push({es:SWIETO.z[0],pl:SWIETO.z[1],f(){mow(zyczenia(id))}})}else if(l.length&&M().sw!==S().dz)o.push({es:SWIETO.p[0],pl:SWIETO.p[1],f(){M().sw=S().dz;G.zapisz();const n=l.map(imie);mow([SWIETO.o[0].replace('{n}',n.join(' y de ')),SWIETO.o[1].replace('{n}',n.join(', '))])}})}
     return o}
   /* ---------- słowa w świecie ---------- */
   function cele(){const l=[],e=(es,pl,x,y,z,r,o={})=>l.push({es,pl,p:V(x,y,z),r,dal:9,...o});
     if(stol&&hypot(KAWA.x-ja.x,KAWA.z-ja.z)<14){const y=stol.position.y;e('la cafetera','kawiarka',KAWA.x+.13,y+.68,KAWA.z,.10);e('la taza','filiżanka, kubek',KAWA.x-.06,y+.61,KAWA.z-.17,.07);e('la taza','filiżanka, kubek',KAWA.x-.10,y+.61,KAWA.z+.17,.07);e('la mesita','stolik',KAWA.x+.20,y+.40,KAWA.z+.1,.16);e('la silla vacía','puste krzesło',KAWA.teresa.x,y+.60,KAWA.teresa.z,.30,{zd:SILLA_T.mira})}
     if(bulka?.visible){const q=bulka.position;if(hypot(q.x-ja.x,q.z-ja.z)<12)e('el bollo','bułeczka',q.x,q.y+.53,q.z,.12,{zd:BOLLO.mira})}
     return l}
-  return{plan,tyk,opcje,cele,jestBulka,swieto,moje,stan:()=>({kawa:kawa(),bulka:!!bulka?.visible,odbior:odbior(S().dz),spacer:spacerDnia(S().dz)})}}
+  return{plan,tyk,opcje,cele,jestBulka,moje,stan:()=>({kawa:kawa(),bulka:!!bulka?.visible,odbior:odbior(S().dz),spacer:spacerDnia(S().dz)})}}
