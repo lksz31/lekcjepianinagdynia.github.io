@@ -804,8 +804,6 @@ Remedios dice que te cuides.|de parte de Remedios|od Remedios|remedios dice cuid
 Tu madre dice que te abrigues.|de parte de tu madre|od twojej mamy|madre dice abrigarse chaqueta frío
 Marina dice que ya ha vuelto.|de parte de Marina|od Mariny|marina dice volver vuelto
 Ya se lo he dicho.|el recado|wiadomość|dicho recado ya sabe
-¿Hoy se celebra algo?|el santo|imieniny|celebrar fiesta santo felicidades hoy
-¡Felicidades! Hoy es tu santo.|¡felicidades!|wszystkiego najlepszego|felicitar santo fiesta
 ¿Me vendes ese bollo de la ventana?|el bollo|bułeczka|vender bollo ventana plato comprar
 ¿Qué nombre tiene?|el nombre|imię|nombre llamarse bollo
 `;

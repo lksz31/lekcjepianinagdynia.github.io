@@ -19,6 +19,17 @@
 | **wydane, v=160:** rzeka z łachami | `claude/villaluna-rzeka` | `sesje/sesja-rzeka.md` |
 | **wydane, v=161:** przegląd głosów i drobne usterki | `claude/villaluna-usterki` | `sesje/sesja-usterki.md` |
 
+**Od 28.12, 23:00 UTC (życzenia OP z tego wieczoru; instrukcja dla wszystkich: `sesje/wspolne.md`):**
+
+| zadanie | gałąź | główne pliki | kiedy |
+|---|---|---|---|
+| drzwi: zamykanie na klucz, wizjer, dziurka od klucza, pukanie | `claude/villaluna-puertas` | `goscina*.js`, nowe `puertas*.js` | teraz |
+| Bruno słucha poleceń | `claude/villaluna-ordenes` | `perro*.js` | teraz |
+| codzienne życie każdego mieszkańca, bez wyjątku | `claude/villaluna-rutina` | `bano`, `aseos`, `colada`, `cocina`, studnia, stół | teraz |
+| zadania 6–10 i zakupy u Loli | `claude/villaluna-zadania` | nowe `questy-*.js` | teraz |
+| rozmowa z kimś, kto jest na cmentarzu | `claude/villaluna-cementerio` | `cementerio.js`, `difuntos.js` | po poleceniach dla Bruna |
+| starsza sąsiadka | `claude/villaluna-abuela` | nowe pliki, wiersze w tabelach | po codziennym życiu |
+
 **Od 27.12, 23:30 UTC nowe zadania rozdziela sesja B (życzenie OP).** W pracy (28.12, 14:30 UTC): rodzina z psem i gołębnik (`claude/villaluna-rodzina`, krok 1 wydany, v=168), zaproszenia nad jezioro (`claude/villaluna-jezioro`), niebo z frontem i rodzaje chmur (`claude/villaluna-chmury`), sny (`claude/villaluna-sny`). Czekają na wolne miejsce: pary.
 
 **Do czatów „słowa” i „zaproszenia” (28.12, 05:15 UTC):** po ponad 6 godzinach ciszy części, które miały u Was stan „czeka”, dostały nowe czaty: słowa część 2 i 3, zaproszenia część 2. Wasze pozostają części zaczęte: więcej słów na zdjęciach oraz chleb dla zwierząt. Propozycja rodzin i małżeństw czeka na decyzję OP. Zadania 6–10 dostaną osobny czat; na razie nikt ich nie zaczyna.
