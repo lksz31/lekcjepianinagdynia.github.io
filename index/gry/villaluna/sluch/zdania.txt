@@ -18232,40 +18232,6 @@ aquí llueve mucho punto
 aquí llueve mucho
 aquí hace sol punto
 aquí hace sol
-<<<<<<< HEAD
-sí vamos
-más tarde quizá
-no gracias hoy no puedo
-es muy hondo el lago
-está fría el agua
-hacemos una carrera
-yo me vuelvo ya
-sí claro me apunto
-me apunto
-vale me apunto
-sí me encantaría
-sí quiero ir al lago
-vamos al lago
-luego voy
-ahora no luego voy
-quizá más tarde
-otro día
-hoy no puedo
-no gracias otro día
-no me apetece
-no sé nadar
-no tengo bañador
-no tengo toalla
-quién más viene
-quién va
-está lejos
-está muy fría el agua
-vamos a nadar
-quiero nadar
-una carrera
-me vuelvo ya
-me voy ya
-=======
 el limonero
 es un limonero
 el cerezo
@@ -18887,4 +18853,35 @@ quique ven aquí
 quique espera aquí
 quique ven conmigo
 quique ayúdame
->>>>>>> origin/main
+sí vamos
+más tarde quizá
+no gracias hoy no puedo
+es muy hondo el lago
+está fría el agua
+hacemos una carrera
+yo me vuelvo ya
+sí claro me apunto
+me apunto
+vale me apunto
+sí me encantaría
+sí quiero ir al lago
+vamos al lago
+luego voy
+ahora no luego voy
+quizá más tarde
+otro día
+hoy no puedo
+no gracias otro día
+no me apetece
+no sé nadar
+no tengo bañador
+no tengo toalla
+quién más viene
+quién va
+está lejos
+está muy fría el agua
+vamos a nadar
+quiero nadar
+una carrera
+me vuelvo ya
+me voy ya

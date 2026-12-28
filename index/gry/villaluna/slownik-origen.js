@@ -2918,17 +2918,14 @@ alcanzar|dogonić, dosięgnąć|z łac. calx: pięta; deptać komuś po piętach
 contagiar|zarażać|łac. contagium „dotknięcie”
 convertir|zamieniać; convertirse: zamieniać się|łac. convertere „obracać”|iei
 enhebrar|nawlekać igłę|od hebra „nitka”, łac. fibra „włókno”
-<<<<<<< HEAD
-bucear|nurkować|może od buzo „nurek”
-sudar|pocić się|łac. sudare
-animar|zachęcać; animarse: nabrać ochoty|łac. animare „ożywiać”
-extender|rozkładać, rozciągać|łac. extendere|ie
-competir|rywalizować, ścigać się|łac. competere|i
-=======
 comprometer|zobowiązywać; comprometerse: zobowiązać się|łac. compromittere
 untar|smarować, nacierać|łac. unctare, od unguere „namaszczać”
 atascar|zatykać; atascarse: zacinać się|od tasco „korek z pakuł”, pochodzenie niepewne
 distinguir|odróżniać|łac. distinguere
 encalar|bielić wapnem|od cal „wapno”, łac. calx
->>>>>>> origin/main
+bucear|nurkować|może od buzo „nurek”
+sudar|pocić się|łac. sudare
+animar|zachęcać; animarse: nabrać ochoty|łac. animare „ożywiać”
+extender|rozkładać, rozciągać|łac. extendere|ie
+competir|rywalizować, ścigać się|łac. competere|i
 `;
