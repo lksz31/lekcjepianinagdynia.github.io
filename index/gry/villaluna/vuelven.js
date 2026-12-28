@@ -4,6 +4,7 @@
    P.vue[słowo] = [n – ile razy z rzędu się udało, od – od kiedy wolno zapytać (godziny gry), ms – kiedy ostatnio naprawdę, 1 – trudne];
    P.vueC – kiedy padło ostatnie pytanie (prawdziwy czas). Wszystko należy do osoby, więc we dwoje każdy ma swoje słowa.
    Pytania zadaje i rozstrzyga preguntas.js (typ 'vue'), tak jak inne pytania sąsiadów. Zdania: vuelven-dane.js; lekcje wracają w repaso.js. */
+import {czas} from './silnik.js';
 import {OLVIDA,OLVIDA_,CONFUNDE,MIRA_,MIRA_OK,HACE,HAGO,BIEN,BIEN_TARDE,BIEN_CONF,BIEN_HACE,BIEN_HAGO,NO_ES,SI_ES,PISTA,PISTA_NOSE,TAMBIEN,YA,YA_HACE,YA_HAGO} from './vuelven-dane.js';
 const {hypot,atan2,sin,cos,atan,tan,min,max,abs,floor}=Math;
 /* przerwa w dniach gry po n udanych powrotach; dzień gry trwa pół godziny, więc liczy się też prawdziwa doba (tak samo jak w repaso.js) */
@@ -38,10 +39,13 @@ export function stworzVuelven(G){
 
   /* ---------- co widać obok ---------- */
   const daleko=(c,q)=>hypot(c.p.x-q.x,c.p.z-q.z),polKat=()=>atan(tan(G.kam.fov*Math.PI/360)*G.kam.aspect);
-  function obok(id,czekaja,kartka){const q=npc[id],pion=G.kam.aspect<1,szer=kartka?polKat()*.8+(pion?.12:.3):polKat()*.85,a0=atan2(q.x-ja.x,q.z-ja.z),a1=ja.k;
+  /* kąt, o jaki rzecz może leżeć w bok od rozmówcy, żeby oboje byli w kadrze rozmowy (kamera w gra.js zerka w jej stronę o najwyżej .12 albo .34) */
+  const wKadrzeRozmowy=a=>{const pion=G.kam.aspect<1;return a-min(a/2,pion?.12:.34)<atan(tan((pion?81:65)*Math.PI/360)*G.kam.aspect)-.07};
+  function obok(id,czekaja,kartka){const q=npc[id],a0=atan2(q.x-ja.x,q.z-ja.z),/* w rozmowie sąsiad podchodzi */dq=kartka?1.4:max(1.4,hypot(q.x-ja.x,q.z-ja.z)),oko=ja.y+1.4;
     return G.widok(new Set(czekaja)).filter(({c})=>{if(!rodzajnik.test(c.es)||c.niebo||c.hor||c.czyn)return false;const d=daleko(c,ja),e=daleko(c,q),zas=min(26,5+c.r*8);if(e<1||e>zas||d>zas+4||d<.8)return false;/* im większa rzecz, z tym dalsza się na nią pokazuje */
       if((c.p.y-(ja.y+1.4))/d<-.55)return false;/* ucho sąsiada albo własna łapa to nie jest „to tam” */if(Object.values(npc).some(o=>daleko(c,o)<(o.h||1)*.5&&abs(c.p.y-o.y)<2))return false;
-      return abs(odm(atan2(c.p.x-ja.x,c.p.z-ja.z),kartka?a0:a1))<szer}).map(q=>q.c)}
+      const a=atan2(c.p.x-ja.x,c.p.z-ja.z),b=abs(odm(a,a0));/* rozmówca nie może jej zasłaniać */if(d>dq-.3&&b<atan(.5/dq)&&(c.p.y-oko)/d<(q.y+q.h-oko)/dq+.12)return false;
+      return kartka?wKadrzeRozmowy(b):abs(odm(a,ja.k))<polKat()*.85}).map(q=>q.c)}
   /* nazwa, którą łatwo pomylić: znane słowo tego samego rodzaju, brzmiące podobnie */
   function podobne(es){const [ro]=es.match(rodzajnik),a=bez(gole(es));let n=null,D=.62;for(const b in P.slowa){if(b===es||!b.startsWith(ro)||b.split(' ').length>2||!wolnoS(b))continue;const s=bez(gole(b)),d=odl(a,s)/max(a.length,s.length)-(s[0]===a[0]?.08:0);if(d<D){D=d;n=b}}return n}
   const F=(t,V,o={})=>{const p={n:V.es,N:duza(V.es),np:pl(V.es).replace(/ \(.*\)$/,''),s:poczatekSl(V.es),z:V.zd?.[0],...V.f,...o};let es=ZLEP(' '+t[0].replace(/\{(\w+)\}/g,(q,k)=>p[k]??'')).trim();const p2={...p,z:V.zd?.[1]};let w=t[1].replace(/\{(\w+)\}/g,(q,k)=>p2[k]??'');return[duzaZ(es),duzaZ(w)]},duzaZ=t=>t.replace(/^([¿¡«„…\s]*)(\p{L})/u,(q,a,b)=>a+b.toUpperCase());
@@ -83,7 +87,7 @@ export function stworzVuelven(G){
   /* ---------- co klatkę ---------- */
   function tyk(dt){if(!G.gram())return;if((zeg-=dt)<=0){zeg=5;dopisz()}if(!G.otwarte())cisza-=dt;else cisza=max(cisza,20);
     /* w rozmowie widać i sąsiada, i to, na co pokazuje */
-    if(pytam){const w=G.rozmowca();if(w===pytam.id){if(!pytam.byl){pytam.byl=1;pokaz(pytam.id,pytam.V,9)}if(pytam.V.p&&!ja.patrzTez)ja.patrzTez=pytam.V.p}else if(pytam.byl){pytam.byl=0}}
+    if(pytam){const w=G.rozmowca();if(w===pytam.id){if(!pytam.byl){pytam.byl=1;pokaz(pytam.id,pytam.V,9);/* rzecz poza kadrem: wzrok na chwilę idzie za łapą sąsiada */const p=pytam.V.p,q=npc[w];if(p&&!wKadrzeRozmowy(abs(odm(atan2(p.x-ja.x,p.z-ja.z),atan2(q.x-ja.x,q.z-ja.z)))))ja.zerka={p,do:czas.value+2.2}}if(pytam.V.p&&!ja.patrzTez)ja.patrzTez=pytam.V.p}else if(pytam.byl){pytam.byl=0}}
     if(!szuka)return;const {V,id}=szuka,q=npc[id];szuka.t+=dt;if(G.otwarte()||hypot(q.x-ja.x,q.z-ja.z)>20||ja.jask){if(szuka.t<SZUKANIE&&G.otwarte()&&G.rozmowca()!==id)return;szuka=null;return}
     const o=G.kam.position,d=hypot(V.p.x-o.x,V.p.y-o.y,V.p.z-o.z),w=G.wzrok(),k=Math.acos(min(1,((V.p.x-o.x)*w.x+(V.p.y-o.y)*w.y+(V.p.z-o.z)*w.z)/d));szuka.na=k<atan(V.r/d)+.07?szuka.na+dt:0;
     if(szuka.t>1.2&&szuka.na>1.1){szuka=null;wynik(V.es,2);const l=los(MIRA_OK);G.lubGo(id,.3);G.rzuca(id,l[0],l[1])}else if(szuka.t>SZUKANIE){szuka=null;wynik(V.es,0)}}
