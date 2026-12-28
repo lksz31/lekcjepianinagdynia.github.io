@@ -3,10 +3,9 @@
    Kto tam teraz wychodzi, zależy od siedliska, pory dnia i pogody (SIEDL). Ślimaki po deszczu i w rosie, świerszcze wieczorem w trawie, żuki u krów, żaby przy wodzie.
    Wszystko wynika z numeru dnia, godziny i miejsca, więc dwie osoby obok siebie widzą to samo i nic nie idzie siecią. Rysuje robaczki.js, miejsca stałe: siedliska-dane.js. */
 import {deszcz} from './lluvia.js';
-import {cele,trawaTu,odDrogi,PLAC,MORZE} from './silnik.js';
-import {DRZEWA,KWIATY} from './swiat.js';
+import {trawaTu,odDrogi,PLAC,MORZE} from './silnik.js';
 import {mokroD} from './dorzecze.js';import {jezD,bagD} from './kras.js';import {LAKA} from './obora.js';import {MURY,ZABY} from './siedliska-dane.js';
-const {sin,cos,floor,hypot,min,abs}=Math;
+const {sin,cos,floor,hypot}=Math;
 export const h3=(a,b,c)=>{const s=sin(a*127.1+b*311.7+c*74.7)*43758.5453;return s-floor(s)};
 /* pora dla zwierząt: 'deszcz', 'mokro' (do pięciu godzin po nim), 'noc', 'rano' (rosa) albo 'dzien' */
 export function stan(dz,h){const T=dz*24+h;dz=floor(T/24);h=T-dz*24;const d=deszcz(dz,h);return d.pada>.12?'deszcz':d.po!==null&&d.po<5||d.pada?'mokro':h>20.2||h<5.3?'noc':h<9.2?'rano':'dzien'}
@@ -33,15 +32,15 @@ const SIEDL={
 export function lokator(kl,a,b,{st,d}){const q=SIEDL[kl]?.[st];if(!q||h3(a,b,d*3.7+q.nr*5.3)>q.s)return null;const u=floor(a/6),v=floor(b/6),i=floor(h3(a,b,d*1.3+q.nr)*3);return q.l[floor(h3(u*1.7+i*5.3,v*2.3+i,d*2.9+q.nr)*q.l.length)]}
 
 const wielokat=(l,x,z)=>{let w=false;for(let i=0,j=l.length-1;i<l.length;j=i++){const [a,b]=l[i],[c,d]=l[j];if(b>z!==d>z&&x<(c-a)*(z-b)/(d-b)+a)w=!w}return w};
-/* kwiaty i oliwki: spisane raz, przy pierwszym pytaniu */
-let kwiaty=null,oliwki=null;const KW=1.3,kluczKw=(x,z)=>floor(x/KW)*4096+floor(z/KW);
-function spisz(){kwiaty=new Set();for(const k of KWIATY)kwiaty.add(kluczKw(k.x,k.z));oliwki=cele.filter(c=>c.es==='el olivo').map(c=>[c.p.x,c.p.z])}
+/* Drzewa i kwiaty stoją na telefonie gdzie indziej (jest ich mniej), dlatego siedlisko nie pyta o nie, tylko o obszar: inaczej dwie osoby widziałyby co innego.
+   LASY: środek i promienie kęp drzew z rosliny() w swiat.js; GAJ: dwanaście oliwek pod wzgórzem; LAWENDA: pole przy kanionie. */
+const LASY=[[-90,72,36,36],[-112,30,34,34],[42,84,30,24],[155,14,30,26],[-20,122,52,26],[-66,106,30,13],[18,106,26,15],[102,58,22,22],[68,122,30,20],[-88,8,24,18],[112,14,18,26],[-24,86,18,12],[170,110,36,46],[-150,0,50,50]],GAJ=[-75.5,-49,-9.5,11.5],LAWENDA=[36,56,-16.5,-2];
+const wProst=([a,b,c,d],x,z)=>x>a&&x<b&&z>c&&z<d,wLesie=(x,z)=>LASY.some(([a,b,c,d])=>((x-a)/c)**2+((z-b)/d)**2<1)&&h3(floor(x/4.6),floor(z/4.6),31)<.6,wKwiatach=(x,z)=>wProst(LAWENDA,x,z)||h3(floor((x+z*.3)/6.5),floor((z-x*.3)/6.5),32)<.22;
 /* siedlisko w tym miejscu; blota: kałuże błota z własną wysokością (na), woda(x,z): czy tam stoi woda */
-export function siedlisko(x,z,y,blota,woda){if(!kwiaty)spisz();const m=mokroD(x,z);if(m<.15)return null;for(const [a,b,r,na] of blota)if(hypot(x-a,z-b)<r*.9)return{kl:'bloto',na};if(m<.6)return{kl:'bloto'};
+export function siedlisko(x,z,y,blota,woda){const m=mokroD(x,z);if(m<.15)return null;for(const [a,b,r,na] of blota)if(hypot(x-a,z-b)<r*.9)return{kl:'bloto',na};if(m<.6)return{kl:'bloto'};
   if(hypot(x,z)<PLAC)return{kl:'bruk'};if(y<MORZE+.25)return null;if(y<MORZE+2.2&&z<-50)return{kl:'piasek'};
   if(m<2.6||x>10&&x<92&&z>45&&z<92&&(jezD(x,z)<2.4||bagD(x,z)<1.6))return{kl:'brzeg'};for(let i=0;i<6;i++){const X=x+cos(i*1.047)*1.7,Z=z+sin(i*1.047)*1.7;if(woda(X,Z)&&Z>-50)return{kl:'brzeg'}}
-  if(wielokat(LAKA.l,x,z))return{kl:'laka'};for(const [a,b] of oliwki)if(abs(a-x)<3.4&&abs(b-z)<3.4)return{kl:'gaj'};
-  const dr=odDrogi(x,z,1);if(dr<1.2)return{kl:'droga'};if(kwiaty.has(kluczKw(x,z)))return{kl:'kwiaty'};for(const d of DRZEWA)if(abs(d.x-x)<2&&abs(d.z-z)<2)return{kl:'las'};return{kl:trawaTu(x,z)>.4?'trawa':'ziemia'}}
+  if(wielokat(LAKA.l,x,z))return{kl:'laka'};if(odDrogi(x,z,1)<1.2)return{kl:'droga'};if(wProst(GAJ,x,z))return{kl:'gaj'};if(wLesie(x,z))return{kl:'las'};if(trawaTu(x,z)<.4)return{kl:'ziemia'};return{kl:wKwiatach(x,z)?'kwiaty':'trawa'}}
 
 /* stali mieszkańcy murków, pni i poboczy (slowa.js) też mają swoje pory; kogo tu nie ma, ten jest zawsze */
 const PORY={caracol:'rano noc mokro deszcz',babosa:'rano noc mokro deszcz',lombriz:'noc mokro deszcz',lagartija:'dzien',mariposa:'dzien',libelula:'rano dzien',avispa:'dzien',saltamontes:'rano dzien',mosca:'rano dzien',grillo:'noc',mariquita:'rano dzien noc mokro',oruga:'rano dzien noc mokro',arana:'rano dzien noc mokro'};
