@@ -332,6 +332,8 @@ Hasta mañana.|mañana|jutro|hasta adiós
 ¿Quién plantó el árbol grande del columpio?|el árbol grande|wielkie drzewo|plantó árbol grande columpio quién
 ¿Cuántos años tiene el ficus?|el ficus|figowiec|años ficus cuántos
 ¿Quién hizo el columpio del árbol?|el columpio|huśtawka|columpio árbol hizo quién
+¿Por qué se lava tan lejos del pozo?|el lavadero|pralnia|lava lejos pozo
+¿De quién es el carro del cobertizo?|el cobertizo|wiata|carro cobertizo quién
 ¿Es segura la cuerda del lago?|la cuerda|lina|segura cuerda lago
 ¿De quién es el aguacate?|el aguacate|awokado|aguacate quién
 ¿Por qué es roja la savia del drago?|la savia|sok drzewa|savia roja drago

@@ -9,7 +9,7 @@ import * as W from './swiat.js';
 import {petla,graj,wczytajNagrania} from './nagrania.js';
 import {zawczasu} from './zawczasu.js';
 import {deszcz,deszczDnia} from './lluvia.js';
-import {PRAL} from './zapasy.js';
+import {PRAL,COBERTIZO,DACH_H} from './zapasy.js';
 import {LUSTRO,wJeziorze} from './bano.js';
 import {porywy} from './wiatr.js';
 import {mokro} from './zajecia.js';
@@ -41,8 +41,8 @@ function zbierzDachy(){const m=new Map(),i=new THREE.Matrix4();dachy=[];
   for(const n of W.wnetrza){if(!n.dach||n.id==='sotano')continue;const c=V(0,0,0).applyMatrix4(i.copy(n.m).invert()),k=Math.round(c.x)+','+Math.round(c.z),e=n.m.elements,q=Math.hypot(e[0],e[8])||1,okap=n.kolo?.35:.62,d=m.get(k);
     if(d){d.a=max(d.a,n.a+okap);d.b=max(d.b,n.b+okap);d.y=max(d.y,n.y1+.4)}else m.set(k,{x:c.x,z:c.z,c:e[0]/q,s:e[8]/q,a:n.a+okap,b:n.b+okap,y:n.y1+.4})}
   dachy.push(...m.values());const doda=(x,z,ry,a,b,y,ox=0,oz=0)=>dachy.push({x:x+cos(ry)*ox+sin(ry)*oz,z:z-sin(ry)*ox+cos(ry)*oz,c:cos(ry),s:-sin(ry),a,b,y});
-  /* wspólna pralnia, płócienny daszek nad straganem i daszek studni */
-  doda(PRAL.x,PRAL.z,PRAL.ry,3.1,2.45,W.ziemia(PRAL.x,PRAL.z)+2.75);doda(-6.6,9.6,2.5,1.44,1.02,W.ziemia(-6.6,9.6)+2.4,0,.04);
+  /* wspólna pralnia, wiata mulników, płócienny daszek nad straganem i daszek studni */
+  doda(PRAL.x,PRAL.z,PRAL.ry,3.1,2.45,PRAL.y+DACH_H);doda(COBERTIZO.x,COBERTIZO.z,COBERTIZO.ry,3.1,2.45,W.ziemia(COBERTIZO.x,COBERTIZO.z)+DACH_H);doda(-6.6,9.6,2.5,1.44,1.02,W.ziemia(-6.6,9.6)+2.4,0,.04);
   /* daszek nad maszyną cioci (costura.js) */doda(W.CIOCIA.x,W.CIOCIA.z,W.CIOCIA.ry,1.53,1.18,W.CIOCIA.y+2.42,-3.10,4.82);}
 const pod=(d,x,z)=>{const p=x-d.x,q=z-d.z;return abs(d.c*p+d.s*q)<d.a&&abs(-d.s*p+d.c*q)<d.b};
 /* czy nad tym miejscem jest dach */

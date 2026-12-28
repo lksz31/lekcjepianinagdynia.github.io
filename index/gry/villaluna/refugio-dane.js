@@ -21,7 +21,7 @@ export const DESPUES=[['Ya ha parado. Mira cómo brilla todo.','Już przestało.
 export const RESP={no:['No veo ni una nube.','Nie widzę ani jednej chmury.'],lejos:['Hoy sí. Antes de la noche, creo.','Dziś tak. Chyba przed nocą.'],pronto:['Sí, y pronto. Mete en casa lo que no quieras mojar.','Tak, i to niedługo. Schowaj do domu to, co ma nie zmoknąć.'],ya:['¿No lo oyes? Ya está lloviendo.','Nie słyszysz? Już pada.'],
   despues:['Ya ha llovido bastante por hoy.','Na dziś już dość popadało.']};
 /* «¿Te ayudo con las sillas?» */
-export const AYUDA={si:['Sí, por favor. Llévalas al lavadero, debajo del tejado.','Tak, poproszę. Zanieś je do pralni, pod dach.'],ya:['Ya están todas a cubierto. Gracias igual.','Wszystkie są już pod dachem. Dzięki i tak.']};
+export const AYUDA={si:['Sí, por favor. Llévalas al cobertizo, debajo del tejado.','Tak, poproszę. Zanieś je do wiaty, pod dach.'],ya:['Ya están todas a cubierto. Gracias igual.','Wszystkie są już pod dachem. Dzięki i tak.']};
 export const GRACIAS={luis:['Gracias. Sin ti se mojaban las sillas y las letras.','Dziękuję. Bez ciebie zmokłyby krzesła i litery.'],nico:['¡Lo hemos hecho antes que la lluvia!','Zdążyliśmy przed deszczem!'],trini:['¡Pepa dice que eres muy fuerte!','Pepa mówi, że masz dużo siły!'],pedro:['Bien hecho. Una silla mojada dura la mitad.','Dobra robota. Mokre krzesło wytrzyma o połowę krócej.']};
 export const NAZWY={lona:['la lona','płachta, plandeka'],silla:['la silla','krzesło'],lluvia:['la lluvia','deszcz']};
 export const ZDANIA_LLUVIA=()=>[...Object.values(ANTES),...LLUEVE,...DESPUES,...Object.values(RESP),...Object.values(AYUDA),...Object.values(GRACIAS)];

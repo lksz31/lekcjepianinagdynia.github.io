@@ -26,6 +26,10 @@ Napisy na kamieniach zniknęły razem z literami. Kto usłyszy coś od mieszkań
 - **Kamienne schronienie** (143,4; −36,4): zbudował je Aurelio, ojciec Rosy, bez zaprawy, w jedno lato; spał tam latem z owcami. Zniszczył je piorun.
 - **Dom w lesie** (−88,6; 96,6): węglarz; obok czarna ziemia po mielerzu. Najstarsza ruina, zostały niskie mury i komin.
 
+## Pralnia i wiata mulników (`zapasy.js`, `PRAL`, `COBERTIZO`; zatwierdzone przez OP 28.12)
+- **El lavadero** (23,1; 62) nad jeziorem: woda spływa rynną ze źródełka w zboczu. Od lata 1885 nikt nie pierze przy wodzie do picia.
+- **El cobertizo** (−9; 38,5) między placem a studnią: dawny skład wozów mulników. Został jeden wóz bez koła; przed deszczem stają tam krzesła szkolne.
+
 ## Skarpa nad portem, la Cuesta (`cuesta*.js`; kwestie w `cuesta-recuerdos.js`; zatwierdzone przez OP 27.12)
 - Najstarsza część wsi: pierwszy dom ok. 1790, w 1870 dziesięć domów przy jednej uliczce, w 1956 dwa. Uliczka ma **132 stopnie**.
 - **El verano malo**, sierpień 1885: choroba ze statku, 40 dni nikt nie wchodził ani nie schodził; 14 osób chorych, 5 zmarło (Blasa, Tobías, Marcela, Ramiro, Casimiro; leżą w el Redil). Choroby nikt nie nazywa. Eulalia stawiała garnek zupy na kamieniu w połowie drogi. Chorowali ci, którzy pili z koryta pod źródłem.

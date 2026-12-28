@@ -24,7 +24,7 @@ export const LUGARES=[
  {n:'bosque',r:/ bosque /,x:-88,z:68,a:'al bosque',en:'en el bosque',fin:'Ya estamos. Escucha los pájaros.'},
  {n:'campo',r:/ (campo|huerto|huerta) /,x:-40,z:68,a:'al campo',en:'en el campo',fin:'Ya estamos. No pises lo verde.'},
  {n:'cascada',r:/ (cascada|salto de agua) /,x:93,z:58,a:'a la cascada',en:'al lado de la cascada',fin:'Ya estamos. Aquí hay que hablar más alto.'},
- {n:'lavadero',r:/ (lavadero|lavar la ropa) /,x:-9.4,z:33.4,a:'al lavadero',en:'en el lavadero',fin:'Ya estamos. El agua es de todos.'},
+ {n:'lavadero',r:/ (lavadero|lavar la ropa) /,x:19.7,z:57.6,a:'al lavadero',en:'en el lavadero',fin:'Ya estamos. El agua es de todos.'},
  {n:'clase',r:/ (clase|clases|parque) /,x:-9.2,z:26.2,a:'al parque',en:'en el parque',fin:'Ya estamos. Siéntate donde quieras.'},
  {n:'rio',r:/ rio /,x:62,z:44,a:'al río',en:'al lado del río',fin:'Ya estamos. Cuidado, que las piedras resbalan.'},
  {n:'lavanda',r:/ (lavanda|flores) /,x:46,z:-10,a:'al campo de lavanda',en:'en la lavanda',fin:'Ya estamos. Respira hondo.'},
