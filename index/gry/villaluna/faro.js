@@ -7,7 +7,7 @@ import * as W from './swiat.js';
 import {siatkaQ,klin,bieg0,bieg} from './molino.js';
 import {kij,obrecz,MIEJSCE} from './obejscia.js';
 import {MOGOT,MOSTEK,naSciezce} from './mogot.js';
-import {GODZ} from './czas.js';import {siedzisko} from './asiento.js';
+import {GODZ} from './czas.js';import {siedzisko} from './asiento.js';import {aparat,WYS,STACJE} from './telefono-aparat.js';
 const {THREE,V,w,tu,macierz,daj,grupa,klocek,decha,walec,toczony,rng,mat,cele,scena,kl,gl,mix,lampy,dotyk}=X,{sin,cos,PI,abs,min,max,hypot,atan2,pow,floor}=Math;
 export const FARO={x:MOGOT.x,z:MOGOT.z,y:0};
 const H1=.15,HW=15,Ro=y=>3.35-1.0*pow(kl(y/HW),.85),GR=y=>.46-.16*y/HW,Ri=y=>Ro(y)-GR(y),RL=2.08,RG=3.35,DZ_=.34,DS=.168,K=.42;
@@ -109,6 +109,7 @@ function wnetrze(M,na){CZ.gr=grupa(()=>w(M,()=>{const S_=wn=>(es,pl,x,y,z,q)=>{X
   // sztormiak i czapka na kołkach, zwój liny, kalosze
   na(Ri(1.7)-.05,DZ_-1.72,1.78,()=>{daj('drewno',klocek(.80,.09,.03),0,0,0,0,0,0,0x8a6440);for(const x of [-.28,0,.28])daj('drewno',walec(.013,.013,.09,8).rotateX(PI/2),x,0,.05,0,.2,0,0x6a4a30);w(macierz(-.28,-.02,.08),()=>{daj('kolor',toczony([[.05,0],[.13,-.06],[.17,-.34],[.22,-.86],[.20,-.87],[.10,-.10]],14,1).scale(1,1,.42),0,0,0,0,0,0,0xe0a828);for(const e of [-1,1])kij(e*.13,-.08,0,e*.20,-.56,.02,.045,0xd89c20,'kolor')});w(macierz(.28,-.05,.09),()=>{for(let i=0;i<5;i++)daj('lina',obrecz(.13-i*.004,.014,22),0,-.13,i*.014,0,0,i,0xc8a868)})},PI);S('el chubasquero','płaszcz przeciwdeszczowy',...bieg(Ri(1.3)-.15,DZ_-1.61,1.35),.3);S('la cuerda','lina',...bieg(Ri(1.3)-.12,DZ_-1.83,1.6),.16);
   na(2.45,DZ_-1.60,H1,()=>{for(const e of [-1,1]){daj('gladki',walec(.055,.05,.26,12),e*.08,.15,0,0,0,0,0x2a4a3a);daj('gladki',kul(.055,1,.7,1.9),e*.08,.04,.05,0,0,0,0x2a4a3a)}},PI);S('las botas','kalosze',...bieg(2.42,DZ_-1.60,H1+.15),.17);
+  /* telefon na korbkę, między stołem a kołkami (telefono.js) */na(Ri(1.62)-.012,TEL,H1+WYS,()=>aparat('faro',(es,pl,x,y,z,q)=>{X.slowo(es,pl,x,y,z,q);cele.at(-1).wn='faro'}),PI);STACJE.faro.gr=()=>CZ.gr;
   // lampa na dole i światło dnia, które wpada przez okienka
   w(macierz(...bieg(2.55,PUL-.42,2.0)),()=>{daj('zelazo',klocek(.03,.10,.12),0,.06,0);daj('metal',walec(.06,.075,.06,14),0,-.06,0,0,0,0,ZL);daj('lampa_faro2',walec(.045,.05,.13,14),0,.035,0);daj('szklo',toczony([[.05,.0],[.065,.06],[.04,.16],[.036,.26]],14,1),0,0,0)});S('el quinqué','lampa naftowa',...bieg(2.50,PUL-.42,2.05),.16);
   for(const [q,a,y,o] of [[2.3,PUL-.42,2.1,{dom:'faro',wsr:1,pali:()=>CZ.pali2,moc0:2.8}],[.6,PUL,3.4,{dom:'faro',wsr:1,mala:1,pali:()=>!CZ.ciemno,moc:15,kolor:0xffeed8,zas:10}],[.4,2,7.2,{dom:'faro',wsr:1,mala:1,pali:()=>!CZ.ciemno,moc:13,kolor:0xffeed8,zas:11}],[.4,4,12.4,{dom:'faro',wsr:1,mala:1,pali:()=>!CZ.ciemno,moc:9,kolor:0xffdca8,zas:10}],[.4,4,13.4,{dom:'faro',wsr:1,mala:1,pali:()=>CZ.ciemno&&!!CZ.sw,moc:120,kolor:0xffb868,zas:17}]])lampy.push(Object.assign(V(...bieg(q,a,y)).applyMatrix4(tu()),o));
@@ -117,11 +118,11 @@ function wnetrze(M,na){CZ.gr=grupa(()=>w(M,()=>{const S_=wn=>(es,pl,x,y,z,q)=>{X
   /* mosiężny pierścień na rurze pokazuje, jak nisko jest już ciężar */CZ.cie=grupa(()=>{daj('metal',walec(.172,.172,.11,26),0,.25,0,0,0,0,ZL);for(const y of [.19,.31])daj('metal',obrecz(.172,.014,26).rotateX(PI/2),0,y,0,0,0,0,ZL)});for(const o of [CZ.cie]){o.position.copy(sw(0,H1,0));o.visible=false;scena.add(o)}{const p=V();cele.push({es:'la pesa',pl:'ciężar (napędza obrót lampy)',p,q:p,r:.26,wn:'faro'});CZ.pCie=p}
   /* cała wieża to jedno wnętrze, więc światło nie urywa się w połowie schodów; wy: wysokość, okno[4]: na jakiej wysokości jest okno */const wn=(id,y0,y1,ry,ok,yo)=>W.wnetrza.push({id,wy:HW-H1,x:FARO.x,z:FARO.z,m:mI,a:Ri(ry)+.05,b:Ri(ry)+.05,kolo:Ri(ry)+.10,y0:FARO.y+y0,y1:FARO.y+y1,dach:true,okna:ok.map(([a,,d,g])=>[-sin(a)*Ri(d),cos(a)*Ri(d),sin(a),-cos(a),(d+g)/2-H1]),yo,sila:.8,lampa:18});
   wn('faro',H1,HW-.75,.5,OKNA,0)}
-const PUL=DZ_+PI+.25;
+const PUL=DZ_+PI+.25,TEL=PUL+.60;
 /* gdzie Marina staje w środku i na górze; wej: droga od progu, po kolei */
 function miejsca(){const srod=h=>(rs(h)+Ri(h))/2,P=(q,a)=>pkt(q,a);FARO.wej=[[5.0,DZ_],[4.2,DZ_],[3.2,DZ_],[2.2,DZ_+.05]].map(a=>P(...a));
   FARO.gora=[P(1.9,DZ_+.36),...Array.from({length:Math.ceil(CAL/.32)},(_,i)=>{const f=min(CAL-.03,.06+i*.32);return P(srod(H1+f/DA*DH),S0+f)}),P(1.45,S0+CAL+.32)];
-  const d=P(1.90,PUL),AG=DG+PI-.12,g=P(1.10,AG);MIEJSCE.faro_dol={...d,k:-PUL,y:0,podl:FARO.y+H1,wej:[...FARO.wej,P(1.45,DZ_+1.1),P(1.05,DZ_+2.2),P(1.15,PUL-.35),d]};MIEJSCE.faro_gora={...g,k:-AG+PI,y:0,podl:FARO.y+HW,wej:[...FARO.wej,...FARO.gora,...[.9,1.6,2.3,2.9].filter(q=>q<mod(AG-S0-CAL)).map(q=>P(1.12,S0+CAL+q)),g]}}
+  const d=P(1.90,PUL),AG=DG+PI-.12,g=P(1.10,AG);MIEJSCE.faro_dol={...d,k:-PUL,y:0,podl:FARO.y+H1,wej:[...FARO.wej,P(1.45,DZ_+1.1),P(1.05,DZ_+2.2),P(1.15,PUL-.35),d]};STACJE.faro.wej=[...MIEJSCE.faro_dol.wej.slice(0,-1),P(1.25,PUL+.25)];STACJE.faro.podl=FARO.y+H1;MIEJSCE.faro_gora={...g,k:-AG+PI,y:0,podl:FARO.y+HW,wej:[...FARO.wej,...FARO.gora,...[.9,1.6,2.3,2.9].filter(q=>q<mod(AG-S0-CAL)).map(q=>P(1.12,S0+CAL+q)),g]}}
 /* okrągły, miękki blask: płomień widziany z daleka */
 let blT=null;export const blaskT=()=>blT??=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),q=g.createRadialGradient(32,32,0,32,32,32);q.addColorStop(0,'rgba(255,255,255,1)');q.addColorStop(.16,'rgba(255,255,255,.72)');q.addColorStop(.45,'rgba(255,255,255,.20)');q.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=q;g.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)})();
 /* ---------- kto i kiedy ---------- */
