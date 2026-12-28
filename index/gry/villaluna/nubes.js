@@ -137,7 +137,7 @@ nubes.licz=(dt,T)=>{if(!nubes.wlacz)return;if(!A)buduj();const e=rend.getRenderT
   {const o=nubes.stan,d=ciala.slo.value.y;CH.uHa.value=mix(CH.uHa.value,(o.cs||0)*(1-(o.as||0)*(o.asOd<-6?1:0))*kl((d-.12)*6,0,1),min(1,dt*.5))}
   if((odS+=dt)>.11){odS=0;uK.tA.value=A.texture;uK.tB.value=B.texture;uK.uM.value=kl((T-Ta)/max(1e-6,Tb-Ta),0,1);rys(mS,skl)}
   /* kopia wraca z karty bez czekania, co półtorej sekundy */
-  if(nubes.czytaj&&(odM-=dt)<0&&!czeka){odM=1.5;czeka=1;rys(mL,mala);rend.readRenderTargetPixelsAsync(mala,0,0,MS,MW,bufM).then(()=>{(nubes.male??=new Uint8Array(bufM.length)).set(bufM);czeka=0},()=>{czeka=0;odM=20})}
+  if(nubes.czytaj&&(odM-=dt)<0&&!czeka){odM=1.5;czeka=1;rys(mL,mala);rend.readRenderTargetPixelsAsync(mala,0,0,MS,MW,bufM).then(()=>{(nubes.male??=new Uint8Array(bufM.length)).set(bufM);czeka=0},()=>{czeka=0;odM=20});/* three zostawia swój bufor podpięty aż do odpowiedzi karty, a wtedy zwykły odczyt (zdjęcie z polaroida) nie działa */const g=rend.getContext();g.bindBuffer(g.PIXEL_PACK_BUFFER,null)}
   {const s=ciala.slo.value,q=s.y>.01&&nubes.przy(s);nubes.zas=mix(nubes.zas,q?kl((q[0]-.45)*2.2,0,1)*(1-.5*q[2]*(q[1]>.7?1:0)):0,min(1,dt*.4))}
   rend.setRenderTarget(e);rend.autoClear=ac};
 /* ---------- malowanie: jedno pociągnięcie pędzla na chmurze ---------- */
@@ -158,7 +158,7 @@ export const KOD_CHMUR=`uniform sampler2D tCh,tCk;uniform vec4 uBl_;uniform floa
     float a=mix(smoothstep(.22,.62,q.x+(r.x-.5)*.30),mix(q.x*(.90+.20*r.y),1.,smoothstep(.55,.90,q.x)),smoothstep(.15,.6,q.z));vec3 o=mix(ni,k,clamp(a,0.,1.));
     if(uHa>.01){float c=dot(w,uSlo);/* czerwonawy brzeg od środka, biały na zewnątrz */o+=vec3(.20,.175,.15)*uHa*smoothstep(.9455,.932,c)*smoothstep(.888,.922,c)*smoothstep(.10,.45,q.x)*smoothstep(.6,.85,q.y)*(.75+.5*r.y);}
     /* smugi deszczu pod chmurą */
-    if(q.w>.012){vec3 d=mix(mix(vec3(.36,.415,.515),vec3(.58,.63,.70),r.z*.6+.2*q.y),vec3(.060,.080,.140),uNoc);d=mix(d,mix(d,vec3(.80,.58,.52),.45),nis*st*.7);o=mix(o,d*(.95+.1*r.x),clamp(q.w*(.70+.6*r.y),0.,.93)*(1.-.55*a*smoothstep(.02,.10,y)));}
+    if(q.w>.012){vec3 d=mix(mix(vec3(.36,.415,.515),vec3(.58,.63,.70),r.z*mix(.55,.12,smoothstep(.12,.45,y))+.2*q.y),vec3(.060,.080,.140),uNoc);d=mix(d,mix(d,vec3(.80,.58,.52),.45),nis*st*.7);o=mix(o,d*(.95+.1*r.x),clamp(q.w*mix(.70+.6*r.y,.62+.14*r.y,smoothstep(.12,.45,y)),0.,.93)*(1.-.55*a*smoothstep(.02,.10,y)));}
     return o;}
   /* ile tarczy słońca albo księżyca widać przez chmurę: przez cienką zasłonę jeszcze sporo, przez kłęby nic */
   float zaslona(vec3 w,vec3 s){if(dot(w,s)<.98)return 0.;return smoothstep(.92,.35,textureLod(tCh,uvCh(w),0.).x);}
