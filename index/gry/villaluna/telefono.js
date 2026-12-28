@@ -57,7 +57,7 @@ export function stworzTelefono(G){
   let dz_=0,czeka=0,byl=-1;
   const stan=()=>{const s=S(),h=s.h,dz=s.dz;return{gdzie:jej()||'choza',h,dz,d:deszcz(dz,h),barco:s.barco,ladunek:G.ladunek(),swieci:!!s.faro?.on,naciag:dz*24+h-(s.faro?.c??-99),samo:samo()}};
   function dzwoniDoNas(dt){const s=S();if((dz_+=dt)<1)return;const d=dz_;dz_=0;if(byl===s.dz||s.telD===s.dz||!G.wolno()||s.sen)return;if(los(s.dz,'llamada')>.62&&!window.TELEFON)return;
-    /* w noc, w którą nie dyżuruje, nie dzwoni w ogóle */if(samo()&&(s.h>18||s.h<7))return;const C=stan();let ev=null;for(const e of LLAMADAS)if(e.jest(C)&&obok(DRUGA[e.z],e.z==='choza'?6:9).length&&slyszyM(e.z)&&!obok(e.z,5).length){ev=e;break}
+    if(samo()&&(s.h>18||s.h<7))return;const C=stan();let ev=null;for(const e of LLAMADAS)if(e.jest(C)&&obok(DRUGA[e.z],e.z==='choza'?6:9).length&&slyszyM(e.z)&&!obok(e.z,5).length){ev=e;break}
     /* dopiero gdy ktoś jest tam od dłuższej chwili */if(!ev){czeka=0;return}if((czeka+=d)<14)return;czeka=0;s.telD=byl=s.dz;s.tel={n:(s.telN=(s.telN||0)+1),z:ev.z,a:M,st:'idzie',co:ev.id};G.rozglos()}
   /* ---------- Marina idzie do aparatu ---------- */
   function cel(id){if(id!==M||!gotowe)return null;const l=jej();if(!l)return null;if(l==='faro')return STACJE.faro.st;const q=npc[M],p=DOMY.mar?.prog;return q?.iz||!p?null:{x:p.x,z:p.z,k:p.k,v:2.5,smialo:1,dokl:1}}

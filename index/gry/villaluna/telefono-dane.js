@@ -1,7 +1,6 @@
 /* Rozmowy przez telefon na korbkę (telefono.js). Odpowiedzi zależą od tego, co się naprawdę dzieje: C – stan świata
    {gdzie: z którego aparatu mówi Marina ('faro' | 'choza'), h, dz, d: deszcz(dz,h), barco: S.barco,
-    ladunek: czy na pokładzie coś leży, swieci, naciag: ile godzin temu nakręcono mechanizm lampy, samo: noc, w którą Marina tam nie dyżuruje}.
-   W noce, w które Marina zostaje na dole, o lampie w ogóle się tu nie mówi. */
+    ladunek: czy na pokładzie coś leży, swieci, naciag: ile godzin temu nakręcono mechanizm lampy, samo: wyłącza tematy o lampie}. */
 const pora=C=>C.h>=20.5||C.h<6?'noche':'dia';
 /* ile zostało: do pełnych słów, bo Marina nie patrzy na zegarek co do minuty */
 const deszczT=C=>{const {d}=C;if(d.pada>0)return C.gdzie==='faro'?['Aquí está lloviendo. El agua golpea los cristales.','Tu pada. Woda uderza o szyby.']:['Está lloviendo. Lo oigo en el tejado.','Pada. Słyszę to na dachu.'];
