@@ -2279,6 +2279,8 @@ la mercancía|towar|od mercante „handlowy”, z łac. mercari „handlować”
 la tinta|atrament|łac. tincta „zabarwiona”
 el tío|wujek|gr. theios
 la tía|ciocia|gr. theia
+la brazada|ruch ramion w pływaniu|od brazo „ramię”
+el cortavientos|parawan, osłona od wiatru|cortar „ciąć” + viento „wiatr”
 la toalla|ręcznik|z germańskiego
 el toldo|markiza (daszek)|pochodzenie niepewne
 el tomate|pomidor|nahuatl tomatl
@@ -2929,4 +2931,9 @@ untar|smarować, nacierać|łac. unctare, od unguere „namaszczać”
 atascar|zatykać; atascarse: zacinać się|od tasco „korek z pakuł”, pochodzenie niepewne
 distinguir|odróżniać|łac. distinguere
 encalar|bielić wapnem|od cal „wapno”, łac. calx
+bucear|nurkować|może od buzo „nurek”
+sudar|pocić się|łac. sudare
+animar|zachęcać; animarse: nabrać ochoty|łac. animare „ożywiać”
+extender|rozkładać, rozciągać|łac. extendere|ie
+competir|rywalizować, ścigać się|łac. competere|i
 `;

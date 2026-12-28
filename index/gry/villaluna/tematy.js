@@ -733,6 +733,12 @@ El escalón se ha comido un número.
 ¿Para quién es esa olla?|la olla|garnek|para quién olla sopa llevas eso
 ¿Por qué no llamas a la puerta?|llamar a la puerta|zapukać|por qué no llamas puerta entras tocas
 ¿Quién ha dejado esa olla?|la olla|garnek|quién ha dejado olla sopa puerta
+Sí, vamos.|el lago|jezioro|vamos voy sí claro vale apunto contigo
+Más tarde, quizá.|más tarde|później|luego después quizá quizás rato
+No, gracias. Hoy no puedo.|hoy no|dziś nie|gracias puedo otro día
+¿Es muy hondo el lago?|hondo|głęboki|lago profundo cubre metros fondo
+¿Hacemos una carrera?|la carrera|wyścig|carreras nadar orilla rápido primero
+Yo me vuelvo ya.|volver|wracać|vuelvo voy casa marcho
 `;
 const M=new Map();for(const w of T.trim().split('\n')){const [z,t,pl,kl]=w.split('|');M.set(z.trim(),{t:(t||'').trim(),pl:(pl||'').trim(),kl:(kl||'').trim()})}
 /* zdanie spoza listy: najdłuższe słowo, które coś znaczy */
