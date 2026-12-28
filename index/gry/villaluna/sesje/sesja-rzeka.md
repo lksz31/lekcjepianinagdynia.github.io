@@ -18,7 +18,7 @@ Gałąź `claude/villaluna-rzeka`. Bez nowych zdań, słów i nagrań.
 **Sprawdzone bez zmian:** pływanie przez jezioro i w jeziorku pod wodospadem, wyjście na brzeg; połów w sześciu miejscach rzeki, w jeziorze i z pomostu; dotyk na telefonie (zarzucanie, podejście do wody, wyciąganie); dwie osoby naraz: bród i łowienie, położenia zgodne.
 
 **Zauważone, niepoprawione (poza zadaniem)**
-- Tylko na telefonie i tablecie duży ciemny głaz (promień ok. 2 m) wystaje ze ściany kanionu przy (120,4; 69,4), obok kaskady. Stawia go pętla kamieni w `rosliny()` (`swiat.js`): sprawdza nachylenie w jednym punkcie, a nie pod całym głazem.
+- (poprawione 28.12) Tylko na telefonie i tablecie duży ciemny głaz (promień ok. 2 m) wystaje ze ściany kanionu przy (120,4; 69,4), obok kaskady. Stawia go pętla kamieni w `rosliny()` (`swiat.js`): sprawdza nachylenie w jednym punkcie, a nie pod całym głazem.
 - We dwoje druga osoba nie widzi cudzego spławika i żyłki, tylko wędkę w łapie. Tak było od początku.
 
 **Niesprawdzone:** prawdziwy iPad i Safari, płynność na urządzeniu, prawdziwe łącze między urządzeniami (w próbie było zastępcze), drążek pod kciukiem (chodzenie sprawdzane klawiszami, także w wersji na telefon).
