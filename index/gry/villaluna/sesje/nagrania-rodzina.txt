@@ -1,0 +1,453 @@
+# Rodzina z domu nr 10. numer|postać|zdanie dokładnie jak w kodzie|plik
+# Salvador: 44 lata, spokojny, trochę zachrypnięty głos. Nuria: 39 lat, niższy, ciepły, mówi powoli.
+N001|salva|Yo lo recordaba más grande. El pueblo, digo. Y el muelle.|palomeros-dane.js
+N002|salva|Había trabajo en una fábrica, cerca de Barcelona. Iba a ser un año. Fueron veintidós.|palomeros-dane.js
+N003|salva|El agua. Siempre entra por donde no has mirado.|palomeros-dane.js
+N004|salva|Buenas. Cuidado con las tejas.|palomeros-dane.js
+N005|salva|Las palomas ya te conocen.|palomeros-dane.js
+N006|salva|Aquí el viento entra sin llamar.|palomeros-dane.js
+N007|salva|Pasa, pasa. Lo que no está caído está en obras.|palomeros-dane.js
+N008|salva|Cuidado con la escalera. Es de Benito y tiene más años que yo.|palomeros-dane.js
+N009|salva|Cuando me fui, este muro me llegaba al cuello.|palomeros-dane.js
+N010|salva|Pues ahora me siento encima. Uno de los dos ha cambiado.|palomeros-dane.js
+N011|salva|¿Oyes eso? No. Pues eso es lo que echaba de menos.|palomeros-dane.js
+N012|salva|Una paloma, dos palomas… La tercera nunca se está quieta.|palomeros-dane.js
+N013|salva|Las palomas madrugan más que Paco. Y no venden pan.|palomeros-dane.js
+N014|salva|A esta hora, en la fábrica, tocaba la sirena. Aquí toca Luis.|palomeros-dane.js
+N015|salva|De noche se ve el faro desde la cama. Eso no lo había en Sabadell.|palomeros-dane.js
+N016|salva|Contigo se trabaja mejor. Sujeta esto. Es broma, ya lo tengo.|palomeros-dane.js
+N017|salva|Ahora no puedo. Tengo las manos ocupadas.|palomeros-dane.js
+N018|salva|¿Otra vez? Pues ya puedes coger una teja.|palomeros-dane.js
+N019|salva|Dime. Total, la casa no se va a mover.|palomeros-dane.js
+N020|salva|Con esta niebla no suelto a las palomas. Son listas, pero no tanto.|palomeros-dane.js
+N021|salva|Sopa de pan, con tomate. Así la hacen en casa de Nuria.|palomeros-dane.js
+N022|salva|Patatas con cebolla. En la fábrica comía de pie. Aquí, sentado y con vistas.|palomeros-dane.js
+N023|salva|De las palomas y de las máquinas. Vendo abono y arreglo lo que hace ruido.|palomeros-dane.js
+N024|salva|Me falta madera. El tejado se la come como si fuera pan.|palomeros-dane.js
+N025|salva|Con tu madera cerré el rincón de Quique. Toma, un tomate.|palomeros-dane.js
+N026|salva|Ando corto de piedra. El muro tiene un diente menos.|palomeros-dane.js
+N027|salva|El muro ya sonríe entero. Gracias por la piedra.|palomeros-dane.js
+N028|salva|¿Así, sin más? Ya no me acordaba de que aquí se hace esto. Gracias.|palomeros-dane.js
+N029|salva|Toma. Están contadas.|palomeros-dane.js
+N030|salva|Las palomas han entrado todas. Va a llover.|palomeros-dane.js
+N031|salva|Este banco es una tabla y dos piedras. No se ha caído nunca nadie. Todavía.|palomeros-dane.js
+N032|salva|¿Quién es? Empuja, que la puerta se atasca.|palomeros-dane.js
+N033|salva|Pasa. Mira dónde pisas y no mires el techo.|palomeros-dane.js
+N034|salva|Ahora no. Tengo la mezcla hecha y se me seca.|palomeros-dane.js
+N035|salva|Contigo, otro día.|palomeros-dane.js
+N036|salva|¿A estas horas? ¿Se ha caído algo?|palomeros-dane.js
+N037|salva|¡Eh! Que esto es una obra, pero también es una casa.|palomeros-dane.js
+N038|salva|¿Quién anda ahí? Tengo un martillo y mal despertar.|palomeros-dane.js
+N039|salva|Pues ya la has visto. Falta mucho, pero es mía. La próxima vez, llama.|palomeros-dane.js
+N040|salva|Abierta, sí. Es que la cerradura también está en obras.|palomeros-dane.js
+N041|salva|¿Rosa? No la hemos visto. Solo hemos visto la olla.|palomeros-dane.js
+N042|salva|¿Una cuchara? ¿A estas horas? Bueno, en este pueblo ya no pregunto.|palomeros-dane.js
+N043|salva|La puerta es eso que no está torcido.|palomeros-dane.js
+N044|salva|¿Hay alguien?|palomeros-dane.js
+N045|salva|Nada. El viento, que entra por donde quiere.|palomeros-dane.js
+N046|salva|Me voy a la cama. Mañana me espera el tejado.|palomeros-dane.js
+N047|salva|Mi madre, Virtudes, vive con mi hermana en Sabadell. Dice que ya ha subido bastantes cuestas|palomeros-dane.js
+N048|salva|Mi padre, Eusebio, criaba palomas. Decía que un palomar vacío es una casa triste|palomeros-dane.js
+N049|salva|Una hermana, Angelines. Tiene ascensor y no lo cambia por nada|palomeros-dane.js
+N050|salva|Quique. Once años y mil números|palomeros-dane.js
+N051|salva|Nuria es mi mujer. En la fábrica, ella llevaba los telares y yo los arreglaba. Se rompían mucho, qué casualidad|palomeros-dane.js
+N052|salva|Mi abuelo puso el primer palomar. De ahí nos viene el nombre: los Palomeros|palomeros-dane.js
+N053|salva|Mi suegra, Pilar, cree que esto no tiene luz. Y tiene razón|palomeros-dane.js
+N054|salva|Un tío en Francia. Se fue antes que nosotros|palomeros-dane.js
+N055|salva|Alguno, en Francia. No nos hemos visto nunca|palomeros-dane.js
+N056|salva|Dos, los de Angelines. No han visto una paloma de cerca|palomeros-dane.js
+N057|salva|¿Nietos? Déjame terminar el tejado|palomeros-dane.js
+N058|salva|¿Has vivido lejos de tu casa?|palomeros-dane.js
+N059|salva|Entonces sabes lo de las llaves. Las llevas en el bolsillo aunque no abran nada.|palomeros-dane.js
+N060|salva|Mejor. O peor. Uno nunca sabe.|palomeros-dane.js
+N061|salva|Lejos es donde nadie sabe tu nombre. Lo demás es viaje.|palomeros-dane.js
+N062|salva|¿Yo? Veintidós años. Los conté de uno en uno.|palomeros-dane.js
+N063|salva|¿Qué sabes hacer con las manos?|palomeros-dane.js
+N064|salva|Nada también es algo. Mañana te enseño a mezclar cal.|palomeros-dane.js
+N065|salva|Eso está bien. Las manos se acuerdan de todo.|palomeros-dane.js
+N066|salva|¿Yo? Arreglar telares. Aquí no hay ni uno.|palomeros-dane.js
+N067|salva|Salvador, de los Palomeros|palomeros-dane.js
+N068|salva|Crío palomas y arreglo máquinas. Y mi casa, que es lo que no se acaba|palomeros-dane.js
+N069|salva|En el número diez de la cuesta, la casa de las palomas|palomeros-dane.js
+N070|salva|Cuarenta y cuatro. La mitad, lejos de aquí|palomeros-dane.js
+N071|salva|Nuria, mi mujer, y Quique. Y una hermana en Sabadell que no quiere ver más cuestas|palomeros-dane.js
+N072|salva|De aquí. Me fui con veintidós años y he vuelto con cuarenta y cuatro|palomeros-dane.js
+N073|salva|siempre sabe volver. Yo tardé un poco más|palomeros-dane.js
+N074|salva|desde arriba todo parece pequeño, también los problemas|palomeros-dane.js
+N075|salva|con tomate. Eso lo aprendí fuera|palomeros-dane.js
+N076|salva|veintidós años al lado de una máquina son muchos|palomeros-dane.js
+N077|salva|siempre encuentra la cama|palomeros-dane.js
+N078|salva|Pan con tomate. Lo aprendí allí y no lo suelto|palomeros-dane.js
+N079|salva|a las once|palomeros-dane.js
+N080|salva|a las seis y cuarto|palomeros-dane.js
+N081|salva|A terminar la casa y no saber qué hacer con las manos|palomeros-dane.js
+N082|salva|Que Nuria deshaga la maleta|palomeros-dane.js
+N083|salva|Poca cosa. Patatas, aceite y mucho optimismo|palomeros-dane.js
+N084|salva|En un barreño, en casa. El agua la subimos de la fuente|palomeros-dane.js
+N085|salva|Todavía no. Primero el tejado y luego los tomates|palomeros-dane.js
+N086|salva|Gallinas, no. Palomas, doce. Si las cuento bien|palomeros-dane.js
+N087|salva|Dejó su casa por venir a la mía. Eso no se paga con un tejado|palomeros-dane.js
+N088|salva|Cuenta los escalones todos los días. No sé a quién sale|palomeros-dane.js
+N089|salva|Somos del mismo año. Él se quedó y yo no. Me presta la escalera y no me pregunta nada|palomeros-dane.js
+N090|salva|Me enseñó a clavar un clavo. Y todavía mira cómo lo hago|palomeros-dane.js
+N091|salva|Nos deja sopa en la puerta y se va antes de que le demos las gracias|palomeros-dane.js
+N092|salva|Cuando me fui era una niña y ya mandaba en el muelle|palomeros-dane.js
+N093|salva|Quique vuelve de la escuela hablando. Antes volvía callado|palomeros-dane.js
+N094|salva|El pan de su abuela estaba menos tostado. No se lo digas|palomeros-dane.js
+N095|nuria|Hola. Yo tampoco soy de aquí. Hasta septiembre. Luego, ya veremos.|palomeros-dane.js
+N096|nuria|Por la mañana, mucho. Por la noche hay tanto silencio que oigo mis zapatos.|palomeros-dane.js
+N097|nuria|Si la deshago, es que me quedo. Y eso todavía no lo hemos hablado, la maleta y yo.|palomeros-dane.js
+N098|nuria|Bonito día para tender.|palomeros-dane.js
+N099|nuria|¿Tú también cuentas los días?|palomeros-dane.js
+N100|nuria|Huele a pan hasta aquí arriba.|palomeros-dane.js
+N101|nuria|Hola. Siéntate, si encuentras dónde.|palomeros-dane.js
+N102|nuria|Estoy haciendo un gorro. En julio. Nadie me lo ha pedido.|palomeros-dane.js
+N103|nuria|¿Tú sabes nadar?|palomeros-dane.js
+N104|nuria|Qué suerte. Yo, solo en la bañera.|palomeros-dane.js
+N105|nuria|Aquí la gente te saluda aunque no te conozca. Todavía me asusto.|palomeros-dane.js
+N106|nuria|Salvador dice «enseguida está». Lleva desde abril con el enseguida.|palomeros-dane.js
+N107|nuria|Buenos días. He dormido sin despertarme ni una vez. Es la primera.|palomeros-dane.js
+N108|nuria|A esta hora se paran hasta las agujas.|palomeros-dane.js
+N109|nuria|Escucha. Nada. ¿Cómo dormís aquí con tanto nada?|palomeros-dane.js
+N110|nuria|Me alegro de verte. Aquí te cuento las cosas y no salen en la compra.|palomeros-dane.js
+N111|nuria|Perdona, estaba contando puntos.|palomeros-dane.js
+N112|nuria|¿Se te ha olvidado algo?|palomeros-dane.js
+N113|nuria|Dime, dime. Las agujas van solas.|palomeros-dane.js
+N114|nuria|No veo el mar. Sé que está, pero no lo veo. Hoy me gusta más.|palomeros-dane.js
+N115|nuria|Él cocina y yo friego. Tú seca, si quieres.|palomeros-dane.js
+N116|nuria|Ni una gota. Gracias. Aquí se friega con vistas al mar.|palomeros-dane.js
+N117|nuria|Hago punto y Lola lo vende. Un jersey en verano, ¿te imaginas? Pues se vende.|palomeros-dane.js
+N118|nuria|Me he quedado sin tomates. Y sin tomate, el pan es solo pan.|palomeros-dane.js
+N119|nuria|Tu tomate dio para tres rebanadas. Quique contó cuatro. Toma, unas almendras.|palomeros-dane.js
+N120|nuria|Se me ha acabado el jabón. Con tanta cal, no hay jabón que dure.|palomeros-dane.js
+N121|nuria|La ropa está blanca otra vez. Y Salvador, casi. Gracias.|palomeros-dane.js
+N122|nuria|Gracias. En mi escalera esto no pasaba.|palomeros-dane.js
+N123|nuria|Hecho. Y esta vez no me llevo una sandía.|palomeros-dane.js
+N124|nuria|Abro. Que salga el polvo y entre lo que sea.|palomeros-dane.js
+N125|nuria|Cierro. Demasiadas estrellas.|palomeros-dane.js
+N126|nuria|¡Que llueve! Los cubos.|palomeros-dane.js
+N127|nuria|Por el polvo de la obra. Y porque nunca he tenido el mar en la ventana.|palomeros-dane.js
+N128|nuria|Salvador mira el cielo y luego los cubos. Llueve, seguro.|palomeros-dane.js
+N129|nuria|Siéntate. Yo hago punto y tú miras el mar. O al revés.|palomeros-dane.js
+N130|nuria|¿Quién es? Un momento, que tengo las agujas en la mano.|palomeros-dane.js
+N131|nuria|Pasa. Está todo por hacer, pero hay silla.|palomeros-dane.js
+N132|nuria|Ahora no, por favor. Estoy contando puntos.|palomeros-dane.js
+N133|nuria|Prefiero que no. Otro día, quizá.|palomeros-dane.js
+N134|nuria|¿Pasa algo? En mi calle, a estas horas, solo llamaba la policía.|palomeros-dane.js
+N135|nuria|¡Ay! ¿Aquí se entra así en las casas?|palomeros-dane.js
+N136|nuria|¿Quién es? ¡Salvador! ¡Hay alguien!|palomeros-dane.js
+N137|nuria|Bueno. Me han dicho que aquí nadie cierra. Pero llama, que me asusto.|palomeros-dane.js
+N138|nuria|Abierta por el calor. La costumbre de entrar no la conocía.|palomeros-dane.js
+N139|nuria|¿Rosa? Ha pasado, seguro. Huele a sopa.|palomeros-dane.js
+N140|nuria|¿Una cuchara? ¿A estas horas? Bueno, en este pueblo ya no pregunto.|palomeros-dane.js
+N141|nuria|Por favor. Es muy tarde.|palomeros-dane.js
+N142|nuria|¿Quique? ¿Eres tú?|palomeros-dane.js
+N143|nuria|Nada. El viento. Todavía no sé distinguirlo.|palomeros-dane.js
+N144|nuria|Buenas noches. A ver si hoy el silencio me deja.|palomeros-dane.js
+N145|nuria|Mi madre, Pilar, vive en un cuarto piso, en Sabadell. Dice que desde allí ve más que yo|palomeros-dane.js
+N146|nuria|Mi padre era tejedor. Conocía las máquinas por el ruido|palomeros-dane.js
+N147|nuria|Dos hermanos. Ninguno sabe nadar, igual que yo|palomeros-dane.js
+N148|nuria|Uno, Quique. Cuenta por los tres|palomeros-dane.js
+N149|nuria|Salvador es mi marido. Antes de darme un beso me enseñó una foto de esta casa|palomeros-dane.js
+N150|nuria|Mi abuela hacía punto en el tranvía, sin mirar|palomeros-dane.js
+N151|nuria|Mi suegra, Virtudes, me dio la llave de esta casa. Ella no quiso venir|palomeros-dane.js
+N152|nuria|Muchos. En Navidad no cabíamos|palomeros-dane.js
+N153|nuria|Muchos, y todos en la misma calle|palomeros-dane.js
+N154|nuria|Tres. Me piden una paloma por correo|palomeros-dane.js
+N155|nuria|¿Nietos? Quique tiene once años. Vamos despacio|palomeros-dane.js
+N156|nuria|¿Qué metes primero en una maleta?|palomeros-dane.js
+N157|nuria|Los zapatos, abajo. Se nota que has viajado.|palomeros-dane.js
+N158|nuria|Un libro. Pesa, pero acompaña.|palomeros-dane.js
+N159|nuria|¿{n}? Eso yo no lo habría pensado.|palomeros-dane.js
+N160|nuria|Yo metí primero lo que no quería olvidar. No cerraba.|palomeros-dane.js
+N161|nuria|¿Yo? Las agujas. Con agujas, una tiene casa en cualquier sitio.|palomeros-dane.js
+N162|nuria|¿A ti también te cuesta dormir con tanto silencio?|palomeros-dane.js
+N163|nuria|Menos mal. Creía que era solo cosa mía.|palomeros-dane.js
+N164|nuria|Qué envidia. Yo oigo hasta las estrellas.|palomeros-dane.js
+N165|nuria|Yo cuento puntos. De lana, digo.|palomeros-dane.js
+N166|nuria|¿A mí? Mucho. En mi calle pasaba un autobús cada diez minutos.|palomeros-dane.js
+N167|nuria|Nuria. La de la maleta, dicen|palomeros-dane.js
+N168|nuria|Hago punto: jerséis, gorros, lo que haga falta. En la fábrica tejía para gente que no conocía|palomeros-dane.js
+N169|nuria|En el número diez de la cuesta. Por ahora|palomeros-dane.js
+N170|nuria|Treinta y nueve|palomeros-dane.js
+N171|nuria|Salvador, mi marido, y Quique, nuestro hijo. Mi madre, en Sabadell|palomeros-dane.js
+N172|nuria|De Sabadell, cerca de Barcelona. Allí el mar está en las postales|palomeros-dane.js
+N173|nuria|tiene mucha paciencia conmigo|palomeros-dane.js
+N174|nuria|por la mía se ve más mar que casa|palomeros-dane.js
+N175|nuria|huele a pan y todavía no hay moscas|palomeros-dane.js
+N176|nuria|yo la subo y ella no baja nunca|palomeros-dane.js
+N177|nuria|de noche hace demasiado ruido|palomeros-dane.js
+N178|nuria|Pan con tomate. Y pimientos, si los asa otro|palomeros-dane.js
+N179|nuria|a las once, si el silencio me deja|palomeros-dane.js
+N180|nuria|a las siete menos cuarto|palomeros-dane.js
+N181|nuria|A acostumbrarme|palomeros-dane.js
+N182|nuria|Saber un día si estoy de viaje o en casa|palomeros-dane.js
+N183|nuria|Nada todavía. Rosa dice que eso se arregla|palomeros-dane.js
+N184|nuria|En el barreño. Echo de menos el grifo, no te voy a mentir|palomeros-dane.js
+N185|nuria|Una maceta de perejil. Eso no compromete a nada|palomeros-dane.js
+N186|nuria|No. Ya tenemos doce palomas y todas opinan|palomeros-dane.js
+N187|nuria|Allí hablaba siempre de aquí. Ahora, algunas noches, habla de allí|palomeros-dane.js
+N188|nuria|Ha crecido más en una primavera que en dos años de ciudad|palomeros-dane.js
+N189|nuria|Sopa en la puerta y ni una pregunta. Así se recibe a la gente|palomeros-dane.js
+N190|nuria|Me enseñó a tender con este viento. Perdí una sábana, pero aprendí|palomeros-dane.js
+N191|nuria|Dice que las maletas también duermen|palomeros-dane.js
+N192|nuria|Habla tan deprisa que compro sin querer|palomeros-dane.js
+N193|nuria|Me pidió permiso para enseñarle a mi hijo. Nadie me lo había pedido nunca|palomeros-dane.js
+N194|nuria|Me ha dicho que me enseña a nadar. Yo le he dicho que en septiembre|palomeros-dane.js
+N195|rosa|Tiene la maleta cerrada y la cara abierta. Ya se quedará, o no. Mientras, que coma|palomeros-dane.js
+N196|rosa|Se fue con una bolsa y ha vuelto con una familia. No está mal|palomeros-dane.js
+N197|benito|De niños tirábamos piedras al río. Él siempre llegaba más lejos|palomeros-dane.js
+N198|pedro|Trabaja bien. Un poco deprisa. Eso se lo pegaron en la fábrica|palomeros-dane.js
+N199|carmen|Tiende la ropa como si se fuera mañana. Ya aprenderá|palomeros-dane.js
+N200|luis|Pregunta poco y cuenta mucho. Con los números no se equivoca: se equivoca la escalera|palomeros-dane.js
+N201|nico|Tiene once años y no corre. Pero sabe silbar con dos dedos|palomeros-dane.js
+N202|trini|Cuenta muy despacio. A Pepa le salen más|palomeros-dane.js
+N203|mar|Mira el mar como si fuera a morder. A veces muerde|palomeros-dane.js
+N204|benito|¿Todavía tiras piedras al río?|palomeros-dane.js
+N205|salva|En Sabadell el río era de colores. Según el día.|palomeros-dane.js
+N206|benito|¿De colores?|palomeros-dane.js
+N207|salva|Del tinte de las telas. Los martes, azul.|palomeros-dane.js
+N208|benito|Pues este solo tiene uno. Pero es suyo.|palomeros-dane.js
+N209|benito|¿De qué color es el río de tu pueblo?|palomeros-dane.js
+N210|salva|Te debo una escalera.|palomeros-dane.js
+N211|benito|Me debes veintidós años de partidas de cartas.|palomeros-dane.js
+N212|salva|¿Cuántas salen?|palomeros-dane.js
+N213|benito|Una por domingo. Tú dirás.|palomeros-dane.js
+N214|salva|Que las cuente Quique.|palomeros-dane.js
+N215|pedro|Esa viga está un poco torcida.|palomeros-dane.js
+N216|salva|Estaba así cuando nací.|palomeros-dane.js
+N217|pedro|Entonces ya sabe estar torcida.|palomeros-dane.js
+N218|salva|¿La cambio?|palomeros-dane.js
+N219|pedro|Ni se te ocurre. Lleva ochenta años trabajando.|palomeros-dane.js
+N220|pedro|¿Tú la ves torcida?|palomeros-dane.js
+N221|pedro|Un clavo, tres golpes. ¿Te acuerdas?|palomeros-dane.js
+N222|salva|Me acuerdo de mi dedo.|palomeros-dane.js
+N223|pedro|El dedo no aprende. La mano, sí.|palomeros-dane.js
+N224|salva|Pues hoy han sido cuatro.|palomeros-dane.js
+N225|pedro|Cuatro. Eso es la fábrica.|palomeros-dane.js
+N226|nuria|Se me ha volado otra sábana.|palomeros-dane.js
+N227|carmen|¿Cuántas pinzas le pones?|palomeros-dane.js
+N228|nuria|Dos.|palomeros-dane.js
+N229|carmen|Aquí, cinco. Y una piedra en cada esquina.|palomeros-dane.js
+N230|nuria|En mi calle no había viento. Había vecinas.|palomeros-dane.js
+N231|carmen|Eso también lo tenemos.|palomeros-dane.js
+N232|carmen|¿Tú cuántas pinzas pones?|palomeros-dane.js
+N233|carmen|Nico llega a casa contando.|palomeros-dane.js
+N234|nuria|Perdona. Es cosa del mío.|palomeros-dane.js
+N235|carmen|No, no. Ayer contó los garbanzos.|palomeros-dane.js
+N236|nuria|¿Y se los comió?|palomeros-dane.js
+N237|carmen|Todos. Para que saliera la cuenta.|palomeros-dane.js
+N238|mar|Hoy el agua está como un plato.|palomeros-dane.js
+N239|nuria|Los platos los friego. No me meto dentro.|palomeros-dane.js
+N240|mar|Hasta la rodilla.|palomeros-dane.js
+N241|nuria|Hasta el tobillo.|palomeros-dane.js
+N242|mar|El tobillo no sabe nadar.|palomeros-dane.js
+N243|nuria|Yo tampoco. En septiembre hablamos.|palomeros-dane.js
+N244|mar|¿Tú te meterías hoy?|palomeros-dane.js
+N245|luis|Quique ha medido la escuela con una cuerda.|palomeros-dane.js
+N246|nuria|¿Ha roto algo?|palomeros-dane.js
+N247|luis|Un récord. Antes nadie sabía cuánto medía.|palomeros-dane.js
+N248|nuria|¿Y cuánto mide?|palomeros-dane.js
+N249|luis|Dos cuerdas y media. Hemos aprendido quebrados.|palomeros-dane.js
+N250|luis|¿Y tú qué has medido hoy?|palomeros-dane.js
+N251|nico|Ciento treinta y dos.|palomeros-dane.js
+N252|nico|Ayer tenía prisa.|palomeros-dane.js
+N253|nico|Mañana, los dos a la vez. En voz alta.|palomeros-dane.js
+N254|nico|¿Tú de qué lado estás?|palomeros-dane.js
+N255|nico|Te cambio esta canica por una pluma.|palomeros-dane.js
+N256|nico|De la blanca.|palomeros-dane.js
+N257|nico|Entonces espero.|palomeros-dane.js
+N258|trini|Pepa cuenta ciento treinta.|palomeros-dane.js
+N259|trini|Cuenta por dentro.|palomeros-dane.js
+N260|trini|Los dos que están rotos. Pobrecitos.|palomeros-dane.js
+N261|trini|¿Tú también saltas los rotos?|palomeros-dane.js
+N262|nuria|Rosa, le traigo su olla.|palomeros-dane.js
+N263|rosa|¿Qué olla?|palomeros-dane.js
+N264|nuria|La de la puerta.|palomeros-dane.js
+N265|rosa|Mi abuela dejaba la olla en una piedra y se iba. Yo la dejo en una puerta. Es la misma sopa.|palomeros-dane.js
+N266|nuria|Le he puesto dentro un poco de perejil.|palomeros-dane.js
+N267|rosa|Ah, no. Una olla que vuelve llena… Así no se acaba nunca.|palomeros-dane.js
+N268|nuria|Un kilo de patatas, por favor.|palomeros-dane.js
+N269|kram|¿Y tomates? ¿Y ajos? ¿Y una sandía?|palomeros-dane.js
+N270|nuria|Un kilo de patatas.|palomeros-dane.js
+N271|kram|Aprendes rápido. Cuatro monedas.|palomeros-dane.js
+N272|nuria|La semana pasada me llevé la sandía.|palomeros-dane.js
+N273|kram|Y qué buena estaba.|palomeros-dane.js
+N274|kram|¡Nuria! Tengo tomates para tu pan.|palomeros-dane.js
+N275|nuria|¿Cómo sabes lo de mi pan?|palomeros-dane.js
+N276|kram|Quique lo cuenta todo. Hasta los tomates.|palomeros-dane.js
+N277|nuria|Entonces ponme seis. Él dirá si están.|palomeros-dane.js
+N278|nuria|Cinco monedas.|palomeros-dane.js
+N279|kram|Y siete tomates. Que cuente, que cuente.|palomeros-dane.js
+N280|nuria|Una barra. De las menos tostadas.|palomeros-dane.js
+N281|paco|¿Menos tostada? ¿Se encuentra mal?|palomeros-dane.js
+N282|nuria|Es para untar tomate.|palomeros-dane.js
+N283|paco|Tomate en el pan… Ya me lo ha explicado Salvador. Tres monedas.|palomeros-dane.js
+N284|nuria|Pruébalo, Paco.|palomeros-dane.js
+N285|paco|Lo probé. No se lo diga a mi abuela.|palomeros-dane.js
+N286|salva|Necesito dos tablas rectas.|palomeros-dane.js
+N287|pedro|¿Rectas? Eso cuesta más.|palomeros-dane.js
+N288|salva|¿Y torcidas?|palomeros-dane.js
+N289|pedro|Torcidas no vendo. Tengo un nombre.|palomeros-dane.js
+N290|salva|Pues rectas. Seis monedas.|palomeros-dane.js
+N291|benito|Ya no chirría.|palomeros-dane.js
+N292|salva|Le faltaba grasa. Y que alguien la escuchara.|palomeros-dane.js
+N293|benito|Eso decía mi padre. Siete monedas.|palomeros-dane.js
+N294|salva|Con cinco basta.|palomeros-dane.js
+N295|benito|Siete. Y las cartas, el domingo.|palomeros-dane.js
+N296|salva|Aquí tienes. Abono de paloma, del bueno.|palomeros-dane.js
+N297|maria|Huele a dinero.|palomeros-dane.js
+N298|salva|Mi padre decía que huele a tomates de agosto.|palomeros-dane.js
+N299|maria|Cinco monedas. Y si salen tomates, te guardo dos.|palomeros-dane.js
+N300|salva|Trato hecho.|palomeros-dane.js
+N301|kram|¡Lana! ¿Un jersey en verano?|palomeros-dane.js
+N302|nuria|Es para el barco. En el mar hace frío todo el año.|palomeros-dane.js
+N303|kram|¿Y los gorros?|palomeros-dane.js
+N304|nuria|Para quien madruga. Como Paco.|palomeros-dane.js
+N305|kram|Nueve monedas por todo. Y no regateo.|palomeros-dane.js
+N306|nuria|Eso me lo dijiste ayer de los tomates.|palomeros-dane.js
+N307|salva|Ayer eran ciento treinta.|palomeros-dane.js
+N308|nuria|Come, que se enfría.|palomeros-dane.js
+N309|nuria|En septiembre no habrá quien la suba.|palomeros-dane.js
+N310|salva|A esta hora entraba el turno de noche.|palomeros-dane.js
+N311|nuria|Y tú salías con las manos negras.|palomeros-dane.js
+N312|salva|Ahora las tengo blancas. De cal.|palomeros-dane.js
+N313|salva|Cuando acabe la casa.|palomeros-dane.js
+N314|nuria|O sea, nunca.|palomeros-dane.js
+N315|nuria|Rosa ha dejado otra olla en la puerta.|palomeros-dane.js
+N316|salva|¿Y no has salido?|palomeros-dane.js
+N317|nuria|He salido. Ya estaba lejos.|palomeros-dane.js
+N318|nuria|No corre. Es que no quiere que le demos las gracias.|palomeros-dane.js
+N319|pedro|Ayudar, no. Vigilo los clavos.|palomeros-dane.js
+N320|benito|De niños hicimos una cabaña los dos. Se cayó. Esta no se cae.|palomeros-dane.js
+N321|mar|Estas tablas vinieron en mi barca. Quiero ver dónde acaban.|palomeros-dane.js
+N322|carmen|La cal es como la harina, pero no la pruebes.|palomeros-dane.js
+N323|luis|Un maestro también sabe mezclar cal. Lo difícil es quitarla del pelo.|palomeros-dane.js
+N324|paco|He traído pan y dos manos. El pan ya no está.|palomeros-dane.js
+N325|maria|He traído la parra. Es hija de la de la plaza. Dentro de tres años me lo agradecen.|palomeros-dane.js
+N326|salva|Medio tejado. El otro medio, de momento, es una lona y mucha fe.|palomeros-dane.js
+N327|salva|El tejado ya está. Ahora toca la cal. Tengo cal hasta en las cejas.|palomeros-dane.js
+N328|salva|La puerta va de azul. El color lo eligió Nuria. Eso es buena señal, ¿no?|palomeros-dane.js
+N329|salva|Ahora, la sombra. Una casa sin parra es una caja.|palomeros-dane.js
+N330|salva|Terminada. Bueno, ayer oí una gota.|palomeros-dane.js
+N331|rosa|Ya está. Y yo no he estado aquí.|palomeros-dane.js
+N332|nuria|Todavía está caliente. ¡Rosa! … Nada. Ya se ha ido.|palomeros-dane.js
+N333|rosa|Para los del número diez. Mi abuela dejaba la olla en una piedra y se iba. Yo la dejo en una puerta. Es la misma sopa.|palomeros-dane.js
+N334|rosa|Porque entonces tendrían que darme las gracias. Y eso cansa más que subir la cuesta.|palomeros-dane.js
+N335|nuria|Nadie. Eso dice Rosa. Pues nadie cocina muy bien.|palomeros-dane.js
+N336|salva|¡Hay gente! Y sin teja.|aseos.js
+N337|nuria|¡Un momento!|aseos.js
+N338|nuria|¿Eres tú, Quique?|aseos.js
+N339|salva|Cuando me fui, estas letras estaban en todas las esquinas.|tablon.js
+N340|nuria|En mi ciudad no miraba los carteles. Aquí me paro por una palabra.|tablon.js
+N341|salva|Me hace bien verlo. Un pueblo sin letras me parecía más viejo que yo.|tablon.js
+N342|nuria|Donde yo vivía había tantos carteles que nadie los leía. Aquí se lee hasta la última letra.|tablon.js
+N343|salva|¡Voy! ¡Llevo la escalera!|wolanie.js
+N344|nuria|¡Voy! ¡Salvador, corre!|wolanie.js
+
+# Quique (11 lat): NIE nagrywać głosem dorosłego. Te kwestie czekają na prawdziwie dziecięcy głos, do tego czasu widać tylko napis.
+N345|quique|¡Chist! Estoy contando. … Ya está. Ciento treinta y uno. Creo.|palomeros-dane.js
+N346|quique|Los escalones de la cuesta. Cada día me salen distintos. Hoy, ciento treinta y uno.|palomeros-dane.js
+N347|quique|Somos tres. En la otra éramos cuarenta y dos, y nadie sabía mi nombre.|palomeros-dane.js
+N348|quique|¡No me hables, que pierdo la cuenta!|palomeros-dane.js
+N349|quique|Hoy hay un escalón de menos.|palomeros-dane.js
+N350|quique|¿Tú cuántos has contado?|palomeros-dane.js
+N351|quique|Ciento veintinueve, ciento treinta… Hola.|palomeros-dane.js
+N352|quique|¿Quieres saber cuántas ventanas tiene la cuesta?|palomeros-dane.js
+N353|quique|Diecinueve. Dos no tienen casa detrás.|palomeros-dane.js
+N354|quique|Remedios dice ciento treinta y tres. Cuenta el suyo: «El mío también cuenta».|palomeros-dane.js
+N355|quique|En Sabadell, mi escalera tenía cuarenta y ocho. Todos iguales.|palomeros-dane.js
+N356|quique|Mi madre dice que hasta septiembre. Quedan menos días que escalones.|palomeros-dane.js
+N357|quique|Hoy bajo contando y subo contando. Si no sale lo mismo, el escalón es de goma.|palomeros-dane.js
+N358|quique|¿Tienes pan? Yo tengo chocolate.|palomeros-dane.js
+N359|quique|De noche cuento las vueltas del faro. Me duermo antes de cien.|palomeros-dane.js
+N360|quique|A ti te lo digo: el escalón de Remedios sí que cuenta.|palomeros-dane.js
+N361|quique|Me has hecho perder la cuenta.|palomeros-dane.js
+N362|quique|¿Otra vez? Van dos.|palomeros-dane.js
+N363|quique|Con niebla no se ve el final. Hay que fiarse de los pies.|palomeros-dane.js
+N364|quique|Mi padre me da una moneda por cada cubo de agua. Ya me duelen los brazos.|palomeros-dane.js
+N365|quique|Se me ha acabado el chocolate. Lo tengo contado.|palomeros-dane.js
+N366|quique|Diecisiete trozos. Me quedan tres. Bueno, dos.|palomeros-dane.js
+N367|quique|¡Gracias! Lo apunto. Es para mi cuenta de cosas buenas.|palomeros-dane.js
+N368|quique|Una, dos y tres. Cuéntalas tú también.|palomeros-dane.js
+N369|quique|He contado nueve nubes. Con siete ya llueve.|palomeros-dane.js
+N370|quique|Desde aquí se ven once barcas. Ayer, diez.|palomeros-dane.js
+N371|quique|¿Quién es? He contado tres golpes.|palomeros-dane.js
+N372|quique|Pasa. Mis padres están por ahí.|palomeros-dane.js
+N373|quique|Ahora no puedo. Voy por el ochenta y cuatro.|palomeros-dane.js
+N374|quique|No. Tú me haces perder la cuenta.|palomeros-dane.js
+N375|quique|Es muy tarde. Ya había contado hasta doscientos.|palomeros-dane.js
+N376|quique|¡Eh! ¿Buscas a alguien?|palomeros-dane.js
+N377|quique|¿Papá? … ¿Quién eres?|palomeros-dane.js
+N378|quique|Vale. No digo nada. Pero son dos favores.|palomeros-dane.js
+N379|quique|La puerta está abierta porque no cierra.|palomeros-dane.js
+N380|quique|¿Rosa? Yo no he visto nada. Me lo pidió ella.|palomeros-dane.js
+N381|quique|¿Una cuchara? Tenemos seis. Bueno, cinco.|palomeros-dane.js
+N382|quique|Tienes que irte. Mi madre se asusta.|palomeros-dane.js
+N383|quique|¿Quién hay?|palomeros-dane.js
+N384|quique|Nada. Una paloma que sueña.|palomeros-dane.js
+N385|quique|Me voy a dormir. Ya no sé contar más.|palomeros-dane.js
+N386|quique|Mi madre es Nuria. Hace punto cuando piensa. Piensa mucho|palomeros-dane.js
+N387|quique|Mi padre es Salvador. Casi siempre está subido a algo|palomeros-dane.js
+N388|quique|No tengo hermanos. Tengo palomas|palomeros-dane.js
+N389|quique|¿Hijos? ¡Si tengo once años!|palomeros-dane.js
+N390|quique|No. Y no se lo preguntes a Trini, que se lo inventa|palomeros-dane.js
+N391|quique|La abuela Virtudes está en Sabadell. El abuelo Eusebio era el de las palomas|palomeros-dane.js
+N392|quique|Mi tía Angelines. Tiene ascensor|palomeros-dane.js
+N393|quique|Dos, en Sabadell. No se creen lo de los escalones|palomeros-dane.js
+N394|quique|¿Nietos? ¡Si tengo once años!|palomeros-dane.js
+N395|quique|¿Cuántos escalones tiene la cuesta? Yo cuento ciento treinta y uno.|palomeros-dane.js
+N396|quique|Ciento treinta y dos… Luis dice lo mismo. Mañana los cuento otra vez.|palomeros-dane.js
+N397|quique|¡Igual que a mí! Entonces no estoy loco.|palomeros-dane.js
+N398|quique|Tú también cuentas el de Remedios. Eso está bien.|palomeros-dane.js
+N399|quique|¿{num}? Uf. A ti la cuesta se te hace otra.|palomeros-dane.js
+N400|quique|Hay que contarlos con los pies, no con la cabeza.|palomeros-dane.js
+N401|quique|¿Yo? Hoy, ciento treinta y uno. Mañana, ya veremos.|palomeros-dane.js
+N402|quique|Si te cambias de casa, ¿cambias de amigos?|palomeros-dane.js
+N403|quique|Yo creía que no. Me han escrito dos.|palomeros-dane.js
+N404|quique|Eso digo yo. Pero están muy lejos.|palomeros-dane.js
+N405|quique|Yo tengo unos allí y otros aquí. No se conocen.|palomeros-dane.js
+N406|quique|¿Yo? Allí tenía cinco. Aquí tengo dos, pero vienen a buscarme.|palomeros-dane.js
+N407|quique|Quique. El de los escalones|palomeros-dane.js
+N408|quique|Voy a la escuela y cuento cosas|palomeros-dane.js
+N409|quique|Arriba de la cuesta, en la casa de las palomas|palomeros-dane.js
+N410|quique|Once. Soy el mayor de la clase. Somos tres|palomeros-dane.js
+N411|quique|Mi padre es de aquí y mi madre no. Yo todavía no lo sé|palomeros-dane.js
+N412|quique|De Sabadell. Pero mi casa era de mi abuelo, así que un poco de aquí|palomeros-dane.js
+N413|quique|cada día tiene un número distinto|palomeros-dane.js
+N414|quique|una me come de la mano|palomeros-dane.js
+N415|quique|con pan, a las cinco|palomeros-dane.js
+N416|quique|huele a examen|palomeros-dane.js
+N417|quique|pierdo la cuenta|palomeros-dane.js
+N418|quique|Pan con chocolate|palomeros-dane.js
+N419|quique|a las nueve y media|palomeros-dane.js
+N420|quique|a las siete y cuarto|palomeros-dane.js
+N421|quique|A irme otra vez, ahora que ya me sé los nombres|palomeros-dane.js
+N422|quique|Que dos días seguidos me salga el mismo número|palomeros-dane.js
+N423|quique|Debajo de la cama tengo siete canicas y medio chocolate|palomeros-dane.js
+N424|quique|Los sábados, en el barreño. Mi madre dice que el agua está tibia. No está tibia|palomeros-dane.js
+N425|quique|Mi madre tiene una maceta. Eso es todo|palomeros-dane.js
+N426|quique|Palomas. Son como gallinas, pero vuelven|palomeros-dane.js
+N427|quique|Me enseñó el camino secreto. No es secreto, pero no le dije nada|palomeros-dane.js
+N428|quique|Le salen ciento treinta escalones. Yo creo que salta dos|palomeros-dane.js
+N429|quique|Me dejó medir la escuela con una cuerda|palomeros-dane.js
+N430|quique|Se cae del tejado y dice que ha bajado|palomeros-dane.js
+N431|quique|Dice que hasta septiembre. Yo cuento los días, pero no se lo digo|palomeros-dane.js
+N432|quique|Un día la vi dejar la sopa. Me guiñó un ojo y se fue|palomeros-dane.js
+N433|quique|Sube los escalones de dos en dos. Así no hay quien cuente|palomeros-dane.js
+N434|quique|Ciento treinta y uno.|palomeros-dane.js
+N435|quique|Ayer te salieron ciento veintinueve.|palomeros-dane.js
+N436|quique|Los escalones no tienen prisa.|palomeros-dane.js
+N437|quique|¿De paloma?|palomeros-dane.js
+N438|quique|La blanca no da plumas. Las pierde cuando quiere.|palomeros-dane.js
+N439|quique|Pepa no tiene dedos.|palomeros-dane.js
+N440|quique|¿Y se salta dos?|palomeros-dane.js
+N441|quique|Hoy, ciento treinta y uno.|palomeros-dane.js
+N442|quique|La cuesta crece. Un escalón al día.|palomeros-dane.js
+N443|quique|¿A ti cuántos te salen?|palomeros-dane.js
+N444|quique|¿Y cuándo las tendrás normales?|palomeros-dane.js
+N445|quique|Corre mucho para tener setenta y uno.|palomeros-dane.js
+N446|quique|¡Ocupado! Voy por el setenta.|aseos.js
+N447|quique|Espero. Cuento hasta cien.|aseos.js
+N448|quique|Una más. Ya las tengo apuntadas en la cabeza.|tablon.js
+N449|quique|Me gusta. Las cuento todos los días y siempre me sale el mismo número. No como la cuesta.|tablon.js
