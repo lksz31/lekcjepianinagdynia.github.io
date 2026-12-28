@@ -2,6 +2,12 @@
    zwykłym złożeniem albo gdy nic pewnego nie da się powiedzieć). Pochodzenie niepewne jest tak nazwane. */
 /* krótkie słowa, zwroty i liczebniki: bez odmiany */
 export const DROBNE=`
+cuatrocientos|czterysta|cuatro + cientos
+cuatrocientas|czterysta (rodzaj żeński)|cuatro + cientos
+cuantas|ile, kilka (unas cuantas: kilka)|łac. quantas
+escaloncito|stopieniek|escalón + -cito
+patitas|łapki|pata + -ita
+ges|litery „g”|liczba mnoga od ge
 brr|brr (gdy komuś zimno)|naśladuje dźwięk
 grises|szarzy, szare|liczba mnoga od gris „szary”
 meses|miesiące|liczba mnoga od mes „miesiąc”
@@ -342,7 +348,8 @@ Palomeros|Gołębiarze: przezwisko rodziny z domu nr 10|od palomero „kto hoduj
 total|w końcu, ostatecznie; razem|łac. totus „cały”
 `;
 /* przymiotniki i zaimki: końcówki -o, -a, -os, -as albo -e, -es */
-export const PRZYM=`silvestre|dziki, polny|łac. silvestris, od silva „las”
+export const PRZYM=`mentiroso|kłamliwy; el mentiroso: kłamczuch|od mentir „kłamać”, łac. mentiri
+silvestre|dziki, polny|łac. silvestris, od silva „las”
 pobrecito|biedactwo, biedaczek|zdrobnienie od pobre „biedny”, łac. pauper
 despierto|obudzony; bystry|od despertar „budzić”
 fatal|fatalny; fatalnie|łac. fatalis „zesłany przez los”, od fatum
@@ -643,7 +650,12 @@ gratis|za darmo|łac. gratis
 temporal|chwilowy|łac. temporalis
 `;
 /* rzeczowniki z rodzajnikiem */
-export const RZECZOWN=`la obra|budowa, remont; dzieło|łac. opera „praca, dzieło”
+export const RZECZOWN=`el ascensor|winda|łac. ascensor „ten, co wchodzi w górę”, od ascendere
+el optimismo|optymizm|fr. optimisme, od łac. optimus „najlepszy”
+el silbido|gwizd, gwizdnięcie|od silbar, łac. sibilare
+el topo|kret|łac. talpa
+el quebrado|ułamek|od quebrar „łamać”, łac. crepare „trzaskać”
+la obra|budowa, remont; dzieło|łac. opera „praca, dzieło”
 el jersey|sweter|ang. jersey, od wyspy Jersey
 el jerséi|sweter|ang. jersey, od wyspy Jersey
 la coliflor|kalafior|od col „kapusta” + flor „kwiat”
@@ -2407,7 +2419,9 @@ el alfiletero|poduszka na igły|od alfiler „szpilka”, arab. ḫilāl „kole
 el bajo|dół spódnicy albo nogawki|od bajo „niski”, łac. bassus
 `;
 /* czasowniki; czwarte pole: zmiana w rdzeniu (ie, ue, i), y – z „y” w środku, albo własne formy */
-export const CZASOWN=`trabar|łączyć, wiązać; blokować|od traba „spójka, pęta”, łac. trabs „belka”
+export const CZASOWN=`enterar|powiadamiać; enterarse: dowiadywać się|od entero „cały”: poznać całość
+trasnochar|siedzieć po nocy, zarywać noc|od tras „po” i noche „noc”
+trabar|łączyć, wiązać; blokować|od traba „spójka, pęta”, łac. trabs „belka”
 guiñar|mrugać (jednym okiem)|pochodzenie niepewne, może naśladowcze
 abrigar|okrywać, grzać (o ubraniu)|późnołac. apricare „grzać na słońcu”
 alquilar|wynajmować|z arab. al-kirā „wynajem”

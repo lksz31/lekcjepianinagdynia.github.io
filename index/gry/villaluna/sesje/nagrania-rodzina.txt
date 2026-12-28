@@ -352,6 +352,36 @@ N349|salva|Ciento treinta y dos. De niño los bajaba de tres en tres: cuarenta y
 N350|nuria|Muchos. Pregúntale a Quique, que los lleva apuntados.|palomeros-dane.js
 N351|salva|Nosotros: Nuria, Quique y yo. Y unas cuantas palomas.|palomeros-dane.js
 N352|nuria|Nosotros tres. Y una maleta.|palomeros-dane.js
+# krok 2: Luis, Nico i Trini w rozmowach z Quique i na lekcji
+N460|salva|Te sigo. Mis pies se saben el camino.|palomeros-dane.js
+N461|nuria|Te sigo. Así aprendo el camino.|palomeros-dane.js
+N462|salva|Dime. Aquí nos ha ayudado todo el mundo.|palomeros-dane.js
+N463|nuria|Claro. ¿Qué necesitas?|palomeros-dane.js
+N464|nico|Enséñame a silbar con dos dedos.|palomeros-dane.js
+N465|nico|Ayer.|palomeros-dane.js
+N466|nico|Con uno solo sale aire.|palomeros-dane.js
+N467|nico|¿Es verdad que en Sabadell hay trenes debajo de la calle?|palomeros-dane.js
+N468|nico|¿Y quién los ha perdido ahí?|palomeros-dane.js
+N469|nico|Como los topos.|palomeros-dane.js
+N470|nico|¿Tú has ido en un tren de topos?|palomeros-dane.js
+N471|trini|¿Qué hay en la maleta de tu madre?|palomeros-dane.js
+N472|trini|Pepa dice que dentro hay otra casa.|palomeros-dane.js
+N473|trini|Doblada.|palomeros-dane.js
+N474|trini|¿Cuántas olas hay?|palomeros-dane.js
+N475|trini|¿Y mañana?|palomeros-dane.js
+N476|trini|Entonces no se acaban nunca.|palomeros-dane.js
+N477|trini|¿Tú has contado olas alguna vez?|palomeros-dane.js
+N478|luis|Se puede. En «ser» caben los dos.|escuela-quique.js
+N479|luis|Buenos días. ¿Estamos todos?|escuela-quique.js
+N480|trini|Pepa también cuenta.|escuela-quique.js
+N481|luis|¿Ya estáis sentados?|escuela-quique.js
+N482|luis|Entonces ha sido largo.|escuela-quique.js
+N483|luis|Descanso. Hasta que la sombra llegue a la pizarra.|escuela-quique.js
+N484|luis|Y con esto, hemos terminado.|escuela-quique.js
+N485|nico|¿Y quién las barre?|escuela-quique.js
+N486|luis|El viento, que es muy ordenado.|escuela-quique.js
+N487|luis|Y ninguna se ha hecho daño. Seguimos.|escuela-quique.js
+N488|luis|Allí no hacía falta decirlas en voz alta.|escuela-quique.js
 
 # Quique (11 lat): NIE nagrywać głosem dorosłego. Te kwestie czekają na prawdziwie dziecięcy głos, do tego czasu widać tylko napis.
 N353|quique|¡Chist! Estoy contando. … Ya está. Ciento treinta y uno. Creo.|palomeros-dane.js
@@ -461,3 +491,108 @@ N456|quique|Una más. Ya las tengo apuntadas en la cabeza.|tablon.js
 N457|quique|Me gusta. Las cuento todos los días y siempre me sale el mismo número. No como la cuesta.|tablon.js
 N458|quique|Hoy, ciento treinta y uno. Ayer, ciento treinta. Mañana te digo.|palomeros-dane.js
 N459|quique|Mi padre, mi madre y yo. Somos tres. Las palomas no se dejan contar.|palomeros-dane.js
+# krok 2: lekcje i liczenie stopni. Do liczenia na głos potrzebne będą też liczby od 1 do 133 (palomeros-escalones.js).
+N489|quique|¡Te sigo! Voy contando los pasos.|palomeros-dane.js
+N490|quique|¿Un favor? Vale. Es el número tres de hoy.|palomeros-dane.js
+N491|quique|¿Te has lavado las manos?|palomeros-dane.js
+N492|quique|Pues con uno.|palomeros-dane.js
+N493|quique|Es el silbido de los lunes.|palomeros-dane.js
+N494|quique|Uno cada seis minutos.|palomeros-dane.js
+N495|quique|Nadie. Van por dentro.|palomeros-dane.js
+N496|quique|Igual, pero con asientos.|palomeros-dane.js
+N497|quique|No lo sé. Casi no suena.|palomeros-dane.js
+N498|quique|No cabe.|palomeros-dane.js
+N499|quique|Ah. Doblada, sí.|palomeros-dane.js
+N500|quique|Hoy, todas.|palomeros-dane.js
+N501|quique|Mañana vienen otras.|palomeros-dane.js
+N502|quique|Por eso prefiero los escalones.|palomeros-dane.js
+N503|quique|Yo me llamo Enrique, pero nadie me llama así.|escuela-quique.js
+N504|quique|Tres gatos, doce patas.|escuela-quique.js
+N505|quique|Yo tengo once años y ninguna mosca.|escuela-quique.js
+N506|quique|En mi casa cenamos pan con tomate. De postre, también.|escuela-quique.js
+N507|quique|Nadie come coliflor. Es un hecho.|escuela-quique.js
+N508|quique|Yo soy de dos sitios. ¿Se puede?|escuela-quique.js
+N509|quique|Mi padre está en el tejado.|escuela-quique.js
+N510|quique|Un acento menos. Lo apunto.|escuela-quique.js
+N511|quique|Yo quiero contar las tizas.|escuela-quique.js
+N512|quique|A mí me gustan los números. También son muchos.|escuela-quique.js
+N513|quique|Yo voy a la cuesta. A contar.|escuela-quique.js
+N514|quique|Un escalón, un escaloncito. Ese no sé si cuenta.|escuela-quique.js
+N515|quique|Año, caña, niña: tres sombreros.|escuela-quique.js
+N516|quique|Está callada, pero ocupa sitio. Yo la cuento.|escuela-quique.js
+N517|quique|Mi padre se levanta antes que el gallo. Por las palomas.|escuela-quique.js
+N518|quique|Mi madre lava y yo me lavo. A veces.|escuela-quique.js
+N519|quique|Hago, pongo, salgo: tres ges.|escuela-quique.js
+N520|quique|La mano, el día, el problema. Tres mentirosos.|escuela-quique.js
+N521|quique|En casa hay una orden nueva: «¡Sujeta la escalera!».|escuela-quique.js
+N522|quique|Ven, ten, pon, sal, haz, di. Seis.|escuela-quique.js
+N523|quique|Yo esta tarde voy a contar los escalones otra vez.|escuela-quique.js
+N524|quique|Yo contaré los golpes.|escuela-quique.js
+N525|quique|Unas cuatro mil palabras. No las he contado yo.|escuela-quique.js
+N526|quique|Uno abre y el otro cierra. Como las ventanas.|escuela-quique.js
+N527|quique|Trini ha dicho «galletas». En plural.|escuela-quique.js
+N528|quique|Ha llamado tres veces.|escuela-quique.js
+N529|quique|Yo ayer cené pan con tomate. Una vez.|escuela-quique.js
+N530|quique|A mi casa también llamó. Se llevó una teja.|escuela-quique.js
+N531|quique|Yo conté treinta hipos. Veinte eran de Trini.|escuela-quique.js
+N532|quique|Una vez, dos veces. Esa también cambia.|escuela-quique.js
+N533|quique|Mi viaje fue muy largo. Fui contando barcos.|escuela-quique.js
+N534|quique|Yo conté las huellas. Cuatro patas.|escuela-quique.js
+N535|quique|¿Los escalones? Los cuento todos los días.|escuela-quique.js
+N536|quique|Mi padre me da una moneda. Por cubo de agua.|escuela-quique.js
+N537|quique|En Sabadell cenábamos con la radio. Hablaba más que nosotros.|escuela-quique.js
+N538|quique|En la fábrica de mi padre llamaba una sirena.|escuela-quique.js
+N539|quique|Yo antes tenía miedo del ascensor de mi tía.|escuela-quique.js
+N540|quique|«Pez», tres letras. «Pececito», ocho.|escuela-quique.js
+N541|quique|Dejó cuatro pepitas. Las conté.|escuela-quique.js
+N542|quique|Antes contaba hasta veinte. Un día conté hasta mil.|escuela-quique.js
+N543|quique|Yo he tenido hambre dos veces.|escuela-quique.js
+N544|quique|Y doce patitas, si contamos los gatitos.|escuela-quique.js
+N545|quique|Vine, vi y conté.|escuela-quique.js
+N546|quique|Dieciséis trozos. Ya los he contado.|escuela-quique.js
+N547|quique|Y yo siempre tendré cinco más que Trini.|escuela-quique.js
+N548|quique|«Niquitito» tiene nueve letras. Y Nico es uno.|escuela-quique.js
+N549|quique|Yo vendré. Y contaré las sillas.|escuela-quique.js
+N550|quique|Será, será. Suena cada diez minutos.|escuela-quique.js
+N551|quique|Yo haré la escalera. De doce escalones.|escuela-quique.js
+N552|quique|Y yo me siento en la tercera silla. Es la mía.|escuela-quique.js
+N553|quique|A mi padre se le ha caído una teja.|escuela-quique.js
+N554|quique|No subas a la escalera. No bajes tan deprisa.|escuela-quique.js
+N555|quique|Contad: uno, dos y tres. Estamos todos.|escuela-quique.js
+N556|quique|Diecinueve letras. Me canso solo de contarlas.|escuela-quique.js
+N557|quique|Mi madre trasnocha. Es lo contrario de madrugar.|escuela-quique.js
+N558|quique|La de Rosa no se enfría nunca.|escuela-quique.js
+N559|quique|Nueve letras, y todas se escapan.|escuela-quique.js
+N560|quique|Mi madre quiere que llame a la abuela.|escuela-quique.js
+N561|quique|Que coman todos. Pero coliflor, no.|escuela-quique.js
+N562|quique|Ojalá tengamos uvas en septiembre.|escuela-quique.js
+N563|quique|Cuando me salgan siempre los mismos, dejaré de contar.|escuela-quique.js
+N564|quique|Ojalá estemos aquí en octubre.|escuela-quique.js
+N565|quique|Creo que son dos. Voy a contarlas otra vez.|escuela-quique.js
+N566|quique|Tres. Y Pepa.|escuela-quique.js
+N567|quique|El recreo ha durado cuatrocientos pasos.|escuela-quique.js
+N568|quique|Son unos doscientos pasos.|escuela-quique.js
+N569|quique|Hoy han caído cuatrocientas letras. Más o menos.|escuela-quique.js
+N570|quique|Cincuenta y dos letras. Se han caído todas.|escuela-quique.js
+N571|quique|En mi otra escuela no se caían.|escuela-quique.js
+N572|quique|¡Un diez!|escuela-quique.js
+N573|quique|Luego te lo cuento. Ahora hay clase.|escuela-quique.js
+N574|quique|Vale. Desde abajo y sin hablar.|palomeros-dane.js
+N575|quique|¿Vienes? Entonces, sin hablar. Empiezo.|palomeros-dane.js
+N576|quique|Sí. A las cinco, desde la playa. Si vienes, sin hablar.|palomeros-dane.js
+N577|quique|Hoy no. Con lluvia se cuentan mal.|palomeros-dane.js
+N578|quique|Hoy ya no. Mañana a las cinco.|palomeros-dane.js
+N579|quique|Eso dicen Luis y Nico. Un día iremos todos juntos.|palomeros-dane.js
+N580|quique|¿Ciento veintiocho? La cuesta ha encogido.|palomeros-dane.js
+N581|quique|Ciento veintinueve. Faltan dos. Se los ha llevado una gaviota.|palomeros-dane.js
+N582|quique|Ciento treinta. Falta uno. Ayer estaba.|palomeros-dane.js
+N583|quique|¡Ciento treinta y uno! Otra vez.|palomeros-dane.js
+N584|quique|¿Ciento treinta y dos? Hoy hay uno más.|palomeros-dane.js
+N585|quique|¡Ciento treinta y tres! Como a Remedios.|palomeros-dane.js
+N586|quique|Ciento veintiocho. Hoy iba deprisa.|palomeros-dane.js
+N587|quique|Ciento veintinueve. Faltan dos y no sé cuáles.|palomeros-dane.js
+N588|quique|Ciento treinta. Uno menos que otras veces.|palomeros-dane.js
+N589|quique|Ciento treinta y uno. Como casi siempre.|palomeros-dane.js
+N590|quique|Ciento treinta y dos. Lo mismo que a Luis. Qué raro.|palomeros-dane.js
+N591|quique|Ciento treinta y tres. Lo mismo que a Remedios.|palomeros-dane.js
+N592|quique|¡Ciento treinta y dos! Contigo sale uno más. Mañana, otra vez.|palomeros-dane.js

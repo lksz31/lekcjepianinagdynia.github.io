@@ -21,7 +21,7 @@ export const KTO={
  trini:{p:[8.15,13.5,17.8],zaj:['¡Estamos Pepa y yo!','Jesteśmy tu z Pepą!'],kol:['¡Tengo pis!','Siku mi się chce!']},
  salva:{p:[6.9,12.9,18.7],zaj:['¡Hay gente! Y sin teja.','Zajęte! I bez dachówek.'],kol:['Tranquilidad. Yo espero.','Spokojnie. Poczekam.']},
  nuria:{p:[7.5,13.6,19.3],zaj:['¡Un momento!','Chwileczkę!'],kol:['¿Eres tú, Quique?','To ty, Quique?']},
- quique:{p:[7.7,13.6,18.9],zaj:['¡Ocupado! Voy por el setenta.','Zajęte! Jestem przy siedemdziesięciu.'],kol:['Espero. Cuento hasta cien.','Czekam. Liczę do stu.']},
+ quique:{p:[7.7,13.3,19.2],zaj:['¡Ocupado! Voy por el setenta.','Zajęte! Jestem przy siedemdziesięciu.'],kol:['Espero. Cuento hasta cien.','Czekam. Liczę do stu.']},
  mar:{p:[8.6,12.2,16.7],zaj:['Ocupado. Ya acabo.','Zajęte. Już kończę.'],kol:['Espero. El mar también espera.','Czekam. Morze też czeka.']}};
 const OKNO=1.6,MYCIE=.20,W_SRODKU=9;
 const los=(...a)=>{let h=2166136261;for(const c of a.join('|'))h=Math.imul(h^c.charCodeAt(0),16777619);h^=h>>>15;h=Math.imul(h,2246822519);return((h^h>>>13)>>>0)/4294967296};

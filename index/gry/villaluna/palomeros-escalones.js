@@ -10,7 +10,7 @@ import {WIEDZA} from './pytania.js';
 import {DOL,GORA,PLACYK,STOPIEN,naCuescie} from './cuesta-uklad.js';
 import {LICZY} from './palomeros-dane.js';
 const {sin,cos,abs,min,max,hypot,atan2,exp,floor}=Math;
-export const ZEJSCIE=15.75,START=16.9,KONIEC_L=18.9;
+export const ZEJSCIE=15.95,START=16.9,KONIEC_L=18.9;
 /* ---------- liczebniki ---------- */
 const JED=['cero','uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez','once','doce','trece','catorce','quince','dieciséis','diecisiete','dieciocho','diecinueve','veinte','veintiuno','veintidós','veintitrés','veinticuatro','veinticinco','veintiséis','veintisiete','veintiocho','veintinueve'],DZ_=['','','','treinta','cuarenta','cincuenta','sesenta','setenta','ochenta','noventa'];
 export const liczebnik=n=>n<30?JED[n]:n<100?DZ_[floor(n/10)]+(n%10?' y '+JED[n%10]:''):n===100?'cien':'ciento '+liczebnik(n-100);
@@ -38,7 +38,7 @@ export function stworzEscalones(G){
   const pora=()=>{const {h,dz}=S();return h>=ZEJSCIE&&h<KONIEC_L&&pam().esc?.[0]!==dz&&pogoda()&&h>clases(dz).at(-1).h1};
   /* dokąd idzie: na sam dół, tam chwilę czeka; potem prowadzi go krok() */
   function plan(C){const q=npc.quique;if(C.h<ZEJSCIE||C.h>=KONIEC_L)return null;if(C.proba)return null;if(st)return{x:q.x,z:q.z,k:q.k,pilne:1};if(!pora()||C.h>START+.55)return null;return{x:DNO.x,z:DNO.z,k:atan2(DNO.tx,DNO.tz),dokl:1,v:1.75,pilne:1}}
-  const zacznij=()=>{st={v:.6,e:0,i:-1,po:'',bok:0,dz:S().dz,razem:blisko(7)?1:0,zle:0,stoi:0,gada:0,ost:-9};mow(st.razem?LICZY.razem:LICZY.start)};
+  const zacznij=()=>{st={v:.6,e:0,i:-1,po:'',bok:0,dz:S().dz,razem:blisko(7)?1:0,zle:0,stoi:0,gada:0,ost:-9,pauza:2.8};mow(st.razem?LICZY.razem:LICZY.start)};
   const zapisz=n=>{const p=pam(),dz=S().dz;p.esc=[dz,n,dz-1,ile(dz-1)];G.zapisz()};
   /* jeden krok w górę; zwraca szybkość dla nóg albo null, gdy Quique robi teraz co innego */
   function krok(q,dt){cz+=dt;const s=S();if(!st){if(s.h>=START&&s.h<START+.55&&pora()&&!q.iz&&!q.siad&&!G.rozm('quique')&&hypot(q.x-DNO.x,q.z-DNO.z)<.7)zacznij();else return null}

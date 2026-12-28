@@ -55,7 +55,7 @@ const MIEJSCA={
  sujetar:e=>p_(OBRA.drabX(e)+.50,F+.72,PI+.62),murek:()=>p_(-.62,5.62,PI-.12,{y:MUREK}),
  encalar:e=>{const K=KIEDY;if(e<K.przod){const t=kl((e-K.dach[1])/(K.przod-K.dach[1]),0,1);return p_(mix(2.5,-2.4,t),F+.78,PI)}if(e<K.ulica)return p_(-2.72,F+.74,PI+.42);return p_(3.42,mix(F+.25,F-1.2,kl((e-K.ulica)/(K.sciezka-K.ulica),0,1)),-PI/2)}};
 /* co w danej chwili remontu robi Salvador; na zmianę, żeby nie stał cały dzień w jednym miejscu */
-function robota(e,h){const K=KIEDY,q=floor(h*1.25)%4;if(e<K.dach[1])return q===3?'serrar':'teja';if(e<K.sciezka)return q===2?'mezclar':'encalar';if(e<K.drzwi)return'pintar';if(e<K.winorosl)return q===1?'serrar':'clavar';if(e<K.lawka)return'clavar';return null}
+function robota(e,h){const K=KIEDY,q=floor(h*1.25)%4;if(e<K.dach[1])return q===2?'serrar':'teja';if(e<K.sciezka)return q===2?'mezclar':'encalar';if(e<K.drzwi)return'pintar';if(e<K.winorosl)return q===1?'serrar':'clavar';if(e<K.lawka)return'clavar';return null}
 export function stworzPalomeros(G){
   const {npc,ja,P,LUDZIE,DZ}=G,S=()=>G.S(),dal=(x,z)=>hypot(x-ja.x,z-ja.z);let T=0,olla=null,pok=0;IMIE=id=>LUDZIE[id].i;
   const daj_=(id,n,e)=>({...(n==='pintar'?p_(1.15,F+.74,PI):MIEJSCA[n](e)),zaj:Z(id,n)});
@@ -66,7 +66,7 @@ export function stworzPalomeros(G){
     if(id==='nuria'){if(h>=8&&h<9)return{...p_(1.9,3.9,.4),zaj:MIOTLA};if(h>=9.6&&h<12.2||h>=15&&h<16.4)return daj_(id,'punto',e);if(h>=12.3&&h<13)return daj_(id,'regar',e);if(h>=13.9&&h<14.6)return{...p_(.58,5.38,PI,{y:LAWA}),zaj:Z(id,'comer')};return null}
     /* Quique: rano szkoła (escuela.js), po obiedzie pomaga ojcu albo karmi gołębie, o piątej liczy stopnie, a wieczorem wszystko zapisuje */
     if(id==='quique'){const m=MIEJSCE.parque1,naMurku=n=>({...MIEJSCA.murek(),zaj:Z(id,n)});if(dz%2===0&&h>=10.2&&h<11.6&&m){const a={x:m.x-1.15,z:m.z-.75};return{...a,k:atan2(m.x-a.x,m.z-a.z)}}
-      if(h>=12&&h<13.3||h>=18.3&&h<19.25)return naMurku('apuntar');if(h>=13.9&&h<14.6)return naMurku('comer');if(h>=14.75&&h<15.7)return robota(e,h)==='teja'&&e<KIEDY.dach[1]?daj_(id,'sujetar',e):{...przyMiejscu(GOLEB_Q),podl:PODW.y};return licz.plan(C)}
+      if(h>=12&&h<13.3||h>=18.3&&h<19.25)return naMurku('apuntar');if(h>=13.9&&h<14.85)return naMurku('comer');if(h>=14.95&&h<15.9)return robota(e,h)==='teja'&&e<KIEDY.dach[1]?daj_(id,'sujetar',e):{...przyMiejscu(GOLEB_Q),podl:PODW.y};return licz.plan(C)}
     const p=POMOC_M[id];if(p&&S().obra){const k=ktoPomaga(dz-S().obra.d,dz),o=k&&k[0]===id&&pomoc(id,dz);if(o&&h>=o[0]&&h<o[1])return daj_(id,k[1],e)}return null}
   /* kto dziś przychodzi: osoba z tabeli, a jeśli nie ma czasu, ktoś inny, kto umie to samo */
   const dzis={};function ktoPomaga(d,dz){return dzis[d+':'+dz]??=(()=>{let co=null;for(const i in POMOC_M)for(const [n,c] of POMOC_M[i].k)if(n===d){co=c;if(pomoc(i,dz)[2])return[i,c]}if(!co)return 0;const l=['paco','maria','mar','pedro'];for(let i=0;i<4;i++){const a=l[(i+d)%4];if(pomoc(a,dz)[2])return[a,co]}return 0})()||null}
@@ -115,4 +115,4 @@ export function stworzPalomeros(G){
     if(id==='rosa'&&(st.z==='rosa'||st.z==='prog')&&raz_('olla'))o.push({es:ZUPA_M.p[0],pl:ZUPA_M.p[1],f(){uz('olla');G.mow('rosa',...ZUPA_M.o,[{es:ZUPA_M.p2[0],pl:ZUPA_M.p2[1],f:()=>G.mow('rosa',...ZUPA_M.o2)}])}});
     if(id==='nuria'&&(st.z==='okno'||st.z==='nuria'||st.z==='prog')&&raz_('quien'))o.push({es:ZUPA_M.n[0],pl:ZUPA_M.n[1],f(){uz('quien');mow(...ZUPA_M.on)}});
     return o}
-  return{plan,zejdz,pomoc,ktoPomaga,tyk,lapy,opcje,licz,/* dziecko liczy stopnie: samo prowadzi swoje kroki i wzrok */krok:(id,q,dt)=>id==='quique'?licz.krok(q,dt):null,patrz:id=>id==='quique'?licz.patrz():null,przerywa:id=>id==='quique'&&licz.przerywa(),dzien:()=>dzienObry(S()),stan:()=>({...st,nies:st.nies?.id})}}
+  return{cisza:q=>q===npc.quique&&licz.trwa(),plan,zejdz,pomoc,ktoPomaga,tyk,lapy,opcje,licz,/* dziecko liczy stopnie: samo prowadzi swoje kroki i wzrok */krok:(id,q,dt)=>id==='quique'?licz.krok(q,dt):null,patrz:id=>id==='quique'?licz.patrz():null,przerywa:id=>id==='quique'&&licz.przerywa(),dzien:()=>dzienObry(S()),stan:()=>({...st,nies:st.nies?.id})}}
