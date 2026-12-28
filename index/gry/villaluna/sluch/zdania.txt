@@ -18997,6 +18997,60 @@ me salen ciento treinta y tres
 te acompaño a contar los escalones|2
 puedo contar contigo|2
 puedo ir contigo a contar los escalones|2
+el palo
+la geoda
+el picaporte
+la buganvilla
+la cesta de huevos
+el canasto
+el racimo
+la vasija
+la cazuela
+los troncos
+los palos
+el mazo
+el frutero
+los libros
+la lata
+el bol
+el tazón
+la botella
+el gas
+la pelota
+el volante
+la bota
+el bote
+la pata
+el jabón
+la pala
+el recogedor
+el trigo
+el globo
+el mundo
+el sombrero
+el sombrero de paja
+la cebolla
+el caballete
+la caja de cerillas
+el fósforo
+el lápiz
+la sierra
+el molino de juguete
+el carbón
+la ropa sucia
+la paca
+el maíz
+el huerto
+la huerta
+el carrete
+el hilo
+las tijeras
+la tijera
+la pintura
+la anilla
+quiero despertarme
+me despierto
+despiértame
 el aljibe
 es un aljibe
 el áloe

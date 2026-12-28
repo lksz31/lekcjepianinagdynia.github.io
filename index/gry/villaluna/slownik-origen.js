@@ -1959,6 +1959,7 @@ la parra|winorośl prowadzona na podporach|może z gockiego parra „krata”
 el cucharón|chochla|od cuchara „łyżka”
 el racimo|kiść, grono|łac. racemus
 la nota|notatka, nuta|łac. nota „znak”
+la luciérnaga|świetlik|od łac. lucerna „lampa”
 la nube|chmura|łac. nubes
 despejado|bezchmurny|od despejar „oczyścić, odsłonić”
 nublado|zachmurzony|od nube „chmura”
