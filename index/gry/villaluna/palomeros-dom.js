@@ -7,6 +7,7 @@ import {izba,U,PRACA,NARZ,skrzydloD,DOMY as IZBY} from './izby.js';
 import {kij,obrecz,MIEJSCE} from './obejscia.js';
 import {DOMY as DZIALKI,PODW} from './cuesta-uklad.js';
 import {mur,glaz,ciosany,kam} from './cuesta.js';
+import {RODZINA,DOMOWNICY} from './familia.js';
 const {THREE,V,w,tu,macierz,grupa,daj,klocek,decha,walec,toczony,rng,mix,okno,cienPod,domy,pek,korona,H}=X,{sin,cos,PI,abs,min,max,hypot,atan2,round,ceil}=Math;
 const {mu,bl,na,odc,polka,obraz,lampaW,swieca,krz,stolik,buty,kubek,ksiazkaG,kul,D_}=NARZ,S=(...a)=>NARZ.S(...a),r=rng(1983),K=(...c)=>c[r()*c.length|0],kl=(x,a=0,b=1)=>max(a,min(b,x));
 const T=.26,WY=2.74,WZN=1.36,WAPNO=0xfbf6ea,STARY=0xd8c8a4,NOWE=[0xc09a66,0xb98d5a,0xc7a474],NIEB=0x4f8296;
@@ -104,23 +105,23 @@ const skrz=(a,b,h,k=0xc2a070)=>{for(const e of [-1,1]){for(let i=0;i<3;i++)daj('
 /* walizka z dwoma paskami, związana jeszcze sznurkiem: nikt jej nie rozpakował */
 const walizka=()=>{daj('gladki',klocek(.74,.24,.46),0,.12,0,0,0,0,0x7a4a2c);daj('gladki',klocek(.745,.018,.465),0,.145,0,0,0,0,0x5a3420);for(const e of [-1,1]){daj('gladki',klocek(.045,.248,.47),e*.21,.12,0,0,0,0,0xa06a3a);daj('metal',klocek(.05,.05,.012),e*.21,.15,.236,0,0,0,D_.oc);for(const q of [-1,1])for(const h of [.02,.22])daj('metal',kul(.024,1,1,1,8),e*.36,h,q*.22,0,0,0,0xb09050)}daj('lina',klocek(.752,.012,.474),0,.09,0,0,0,0,0xd8c090);daj('lina',klocek(.014,.252,.476),.02,.12,0,0,0,0,0xd8c090);daj('gladki',obrecz(.055,.011,12,PI),0,.14,.236,0,PI/2-1.2,0,0x3a2618)};
 const LOZ={x:-1.78,z:-1.62};
-U.salva=D=>{const {A,B,h1}=D,TX=-1.30,TZ=.98;
+U.nuria=D=>{const {A,B,h1}=D,TX=-1.30,TZ=.98;
   // duże łóżko w głębi, za prześcieradłem na sznurku
   na(-A+1.02,0,LOZ.z,PI/2,()=>{w(new THREE.Matrix4().makeScale(1.46,1,1),()=>W.lozko1(0x8a5a4a,0xe8dcc0));S('la cama de matrimonio','łóżko małżeńskie',0,.6,.3,.5);S('la almohada','poduszka',.34,.66,-.72,.2);S('la manta','koc',-.2,.62,.5,.3);bl(-.32,-.62,-.32,.62,.38);bl(.32,-.62,.32,.62,.38)});D.loz={x:-A+1.02,z:LOZ.z-.34,k:PI/2,g:.62,bok:[-.42,-1.75]};D.kolK=0x8a5a4a;
   {const y=2.12;let p=[-A,y,-.80];for(let i=1;i<=8;i++){const q=[-A+i*.27,y-.05*sin(i/8*PI),-.80];kij(...p,...q,.005,0xc8b070,'kolor');p=q}const g=new THREE.PlaneGeometry(1.15,1.72,22,6),P=g.attributes.position;for(let i=0;i<P.count;i++){const x=P.getX(i),t=.5-P.getY(i)/1.72;P.setZ(i,.045*sin(x*17)*(.6+.4*t)+.02*sin(x*39+2))}g.computeVertexNormals();const h=g.clone().rotateY(PI);for(const e of [g,h])daj('kolor',e,-A+.62,y-.90,-.80,0,0,0,0xe9e2d0);S('la sábana','prześcieradło',-A+.6,1.3,-.78,.4);S('la cuerda','sznur',-A+1.6,2.08,-.80,.2);bl(-A+.1,-.80,-A+1.1,-.80,.05)}
   // walizka: stoi w nogach łóżka i służy za stolik, na niej złożony płaszcz
-  na(-.12,0,-B+.36,.06,()=>{walizka();S('la maleta','walizka',0,.14,.24,.32);daj('kolor',klocek(.46,.07,.34),-.04,.275,0,.1,0,0,0x6a7a8a);daj('kolor',klocek(.45,.02,.33),-.04,.32,.0,.1,0,0,0x5f6f80);S('el abrigo','płaszcz',-.04,.31,0,.18);mu(-.15,0,.24);mu(.18,0,.24)});
+  na(.28,0,-B+.36,.06,()=>{walizka();S('la maleta','walizka',0,.14,.24,.32);daj('kolor',klocek(.46,.07,.34),-.04,.275,0,.1,0,0,0x6a7a8a);daj('kolor',klocek(.45,.02,.33),-.04,.32,.0,.1,0,0,0x5f6f80);S('el abrigo','płaszcz',-.04,.31,0,.18);mu(-.15,0,.24);mu(.18,0,.24)});
   // łóżko Quique'a po drugiej stronie, z latawcem z gazety nad głową
   na(A-.86,0,-B+.42,-PI/2,()=>{W.lozko1(0x5f8a9a,0xf0e4c8);S('la camita','łóżeczko',0,.6,.3,.45);bl(0,-.6,0,.6,.34)},.84);
-  na(A-1.72,0,-B+.24,0,()=>{skrz(.40,.34,.42);daj('drewno',klocek(.42,.02,.36),0,.43,0,0,0,0,D_.so);swieca(-.09,.44,0,.13,0xf6ecd2,'salva');daj('kolor',walec(.052,.052,.05,20).rotateX(PI/2),.09,.50,.02,0,0,0,0x5a7a6a);daj('kolor',walec(.043,.043,.052,20).rotateX(PI/2),.09,.50,.022,0,0,0,0xfbf6e6);for(const e of [-1,1])daj('metal',kul(.02,1,.7,1),.09+e*.033,.56,.02,0,0,0,D_.oc);S('la vela','świeca',-.09,.52,0,.09);S('el despertador','budzik',.09,.52,.03,.09);S('la caja','skrzynka',0,.2,.18,.2);mu(0,0,.22)});
+  na(A-1.72,0,-B+.24,0,()=>{skrz(.40,.34,.42);daj('drewno',klocek(.42,.02,.36),0,.43,0,0,0,0,D_.so);swieca(-.09,.44,0,.13,0xf6ecd2,'nuria');daj('kolor',walec(.052,.052,.05,20).rotateX(PI/2),.09,.50,.02,0,0,0,0x5a7a6a);daj('kolor',walec(.043,.043,.052,20).rotateX(PI/2),.09,.50,.022,0,0,0,0xfbf6e6);for(const e of [-1,1])daj('metal',kul(.02,1,.7,1),.09+e*.033,.56,.02,0,0,0,D_.oc);S('la vela','świeca',-.09,.52,0,.09);S('el despertador','budzik',.09,.52,.03,.09);S('la caja','skrzynka',0,.2,.18,.2);mu(0,0,.22)});
   // kreski kredą na ścianie: codziennie inna, bo codziennie wychodzi mu inaczej
   na(A,1.28,-1.45,-PI/2,()=>{for(let i=0;i<23;i++){const g=i/5|0,j=i%5;daj('kolor',klocek(j<4?.008:.17,j<4?.10+r()*.02:.007,.004),-.44+(g%3)*.26+(j<4?j*.036:.055),.16-(g/3|0)*.17,.004,0,0,j<4?(r()-.5)*.12:.45,0xf8f6ee)}daj('kolor',klocek(1.0,.56,.004),-.06,.08,-.001,0,0,0,0x7a8a80);S('la cuenta','rachunek; liczenie',-.05,.08,.02,.3);S('la raya','kreska',-.38,.16,.02,.10)});
   // stół pod oknem, trzy krzesła, każde z innego domu
   na(TX,0,TZ,0,()=>{stolik(1.20,.78,.75,0xa87c50);daj('kolor',klocek(1.22,.008,.80),0,.782,0,0,0,0,0xd8e0d8);for(let i=0;i<6;i++)daj('kolor',klocek(.05,.0095,.80),-.50+i*.2,.7825,0,0,0,0,0x7a9a8a);for(let i=0;i<4;i++)daj('kolor',klocek(1.22,.010,.05),0,.783,-.30+i*.2,0,0,0,0x7a9a8a);
     na(.36,.787,.16,.4,()=>{daj('kolor',toczony([[0,0],[.06,0],[.088,.08],[.056,.17],[.066,.21],[.052,.20],[.043,.16],[0,.15]],22),0,0,0,0,0,0,0x5f8a7a);for(let i=0;i<7;i++)kij(sin(i)*.012,.17,cos(i)*.012,sin(i*2.4)*.09,.36+.02*(i%3),cos(i*2.4)*.09,.0025,0x6a8a4a,'kolor');for(let i=0;i<7;i++)daj('kolor',kul(.024,1,.6,1,8),sin(i*2.4)*.09,.37+.02*(i%3),cos(i*2.4)*.09,0,0,0,[0xe8b830,0xf4efe0,0xd8604a][i%3])});S('el jarrón','wazon',.36,.88,.16,.12);S('la flor silvestre','polny kwiat',.36,1.14,.16,.12);S('la mesa','stół',-.3,.75,.40,.26);S('el hule','cerata',-.1,.79,.1,.2)});
   krz(TX-.98,TZ,PI/2,0x6f8f7a);krz(TX+.98,TZ,-PI/2,0xb5613c);krz(TX,TZ-.80,0,D_.zl);
-  // kuchnia: palnik z butlą stoi tu na starej podmurówce (cocina.js), nad nim półka i garnki po babci Rosy nie
-  na(A,1.56,.02,-PI/2,()=>{daj('drewno',decha(1.45,.035,.22),0,0,.11,0,0,0,D_.zl);for(const e of [-1,1])kij(e*.55,-.02,.16,e*.55,-.20,.01,.010,0x3a3c40,'zelazo');for(let i=0;i<3;i++)kubek(-.55+i*.15,.018,.11,[0xf0e6d0,0x7fa0a8,0xd8a24a][i]);for(let i=0;i<3;i++)daj('gladki',toczony([[0,0],[.07,0],[.115,.022],[.115,.027],[.07,.008],[0,.008]],24),.02,.018+i*.016,.11,0,0,0,0xf4efe2);for(const [x,q,h,k] of [[.32,.045,.16,0xd8a040],[.45,.05,.13,0xb8c0b0],[.58,.045,.17,0x8a3a2a]]){daj('szklo',toczony([[0,0],[q,0],[q,h*.8],[q*.8,h]],16),x,.018,.11);daj('kolor',walec(q*.9,q*.9,h*.7,14),x,.02+h*.35,.11,0,0,0,k);daj('metal',walec(q*.84,q*.84,.02,14),x,.02+h,.11,0,0,0,0xb8bec4)}S('la repisa','półeczka',-.2,.02,.2,.16);S('la taza','filiżanka, kubek',-.55,.06,.14,.10);S('el plato','talerz',.02,.05,.14,.12);S('el tarro','słoik',.45,.10,.14,.13)});
+  // kuchnia (cocina.js) stoi przy tej samej ścianie; obok niej półka na kubki i słoiki
+  na(A,1.56,1.28,-PI/2,()=>{daj('drewno',decha(1.05,.035,.20),.02,0,.10,0,0,0,D_.zl);for(const e of [-1,1])kij(e*.40,-.02,.15,e*.40,-.20,.01,.010,0x3a3c40,'zelazo');for(let i=0;i<3;i++)kubek(-.40+i*.13,.018,.10,[0xf0e6d0,0x7fa0a8,0xd8a24a][i]);for(let i=0;i<3;i++)daj('gladki',toczony([[0,0],[.07,0],[.115,.022],[.115,.027],[.07,.008],[0,.008]],24),.05,.018+i*.016,.10,0,0,0,0xf4efe2);for(const [x,q,h,k] of [[.25,.040,.15,0xd8a040],[.36,.043,.12,0xb8c0b0],[.47,.038,.16,0x8a3a2a]]){daj('szklo',toczony([[0,0],[q,0],[q,h*.8],[q*.8,h]],16),x,.018,.11);daj('kolor',walec(q*.9,q*.9,h*.7,14),x,.02+h*.35,.11,0,0,0,k);daj('metal',walec(q*.84,q*.84,.02,14),x,.02+h,.11,0,0,0,0xb8bec4)}S('la repisa','półeczka',-.2,.02,.2,.16);S('la taza','filiżanka, kubek',-.40,.06,.13,.10);S('el plato','talerz',.05,.05,.13,.11);S('el tarro','słoik',.36,.10,.13,.12)});
   // przy drzwiach: buty, kurtka robocza, kielnia i poziomica w skrzynce
   na(A-.24,0,B-.42,-PI/2,()=>{skrz(.52,.30,.24,0xb0946a);kij(-.16,.10,0,.10,.34,.02,.013,0xa97c4c);daj('metal',klocek(.11,.16,.006),-.20,.12,.02,.3,0,.4,0xb0b6bc);daj('drewno',klocek(.44,.05,.022),.02,.27,-.06,0,0,.05,0xd8b040);daj('szklo',walec(.010,.010,.05,8).rotateZ(PI/2),.02,.30,-.06,0,0,0,0xb8d860);daj('drewno',walec(.013,.015,.26,9),.16,.28,.05,0,0,.5,D_.so);daj('metal',klocek(.10,.04,.04),.10,.39,.05,0,0,.5,0x5a5e64);mu(0,0,.24);S('la caja de herramientas','skrzynka z narzędziami',0,.18,.12,.2);S('el nivel','poziomica',.05,.30,-.05,.12);S('la paleta','kielnia',-.18,.16,.03,.09)});
   buty(A-.62,B-.20,PI+.1,0x5a4636);buty(A-.92,B-.19,PI-.1,0x7a4a3a);na(A-1.16,0,B-.20,PI,()=>buty(0,0,0,0x3f5f7a),.78);S('las botas','buty z cholewami',A-.8,.16,B-.2,.16);
@@ -131,17 +132,19 @@ U.salva=D=>{const {A,B,h1}=D,TX=-1.30,TZ=.98;
   {const m=tu().clone(),g=grupa(()=>w(m,()=>{wiadro(-.50,.10,0x9aa0a6,0x7a8a90);na(.35,0,-.95,.4,()=>daj('gladki',toczony([[0,0],[.12,0],[.19,.10],[.20,.105],[.18,.10],[.11,.014],[0,.014]],22),0,0,0,0,0,0,0xe8e2d2));daj('kaluza',kul(.14,1.2,.02,1),-.24,.003,.22)}));(D.ruch??=[]).push(g);OBRA.czesci.wiadra=g}
   na(.55,0,.15,.05,()=>NARZ.dywan(1.15,.85,0x8a7a68,[0xb5613c,0x5f8a9a,0xd8c898]));
   D.lam=lampaW(TX+.1,h1,TZ-.05,0x5f8a7a,.55);D.stol={x:TX+.98,z:TZ,k:-PI/2,s:.20}};
-PRACA.salva={x:1.55,z:1.05,k:PI/2+.5};
+PRACA.nuria={x:.45,z:1.30,k:PI+.5};
 /* reszta domowników (familia.js): krzesło, łóżko, zajęcie przed wyjściem */
-export const DOMOWNICY_P={nuria:{stol:{x:-1.30-.98,z:.98,k:PI/2,s:.20},loz:{x:-2.74+1.02,z:LOZ.z+.34,k:PI/2,g:.62,bok:[-1.55,-.45]},pra:{x:.0,z:-1.55,k:PI},kol:0xb5613c}};
+Object.assign(RODZINA,{salva:'nuria',quique:'nuria'});
+Object.assign(DOMOWNICY,{salva:{stol:{x:-1.30-.98,z:.98,k:PI/2,s:.20},loz:{x:-2.74+1.02,z:LOZ.z+.34,k:PI/2,g:.62,bok:[-1.2,-.48]},pra:{x:.75,z:1.25,k:PI/2+.3},kol:0x8a5a4a},
+ quique:{stol:{x:-1.30,z:.98-.80,k:0,s:.27},loz:{x:2.74-.86,z:-2.34+.42,k:-PI/2,g:.62,gl:.86,sk:.86,bok:[1.2,-.95]},pra:{x:.95,z:-.55,k:PI/2-.3},kol:0xd8a24a}});
 /* ---------- */
 const POZA=[];
 export function domPalomeros(){if(!DOM_P)return;const {x,z,k,sz,gl,y}=d,o={sz,gl,wy:WY,dx:DOM_P.dx,Y:y,X:x,Z:z,RY:k,okna:[[-1.3,1.56]],drzwi:0xc7a474,okien:NIEB,obr:0xf4efe2,stol:0xb98d5a,pas:STARY,kol:0xffffff,kwiaty:0};
-  const g=grupa(()=>{w(DOM_P.m,()=>{izba('salva',{podl:[0xc0906a,1],h1:2.58,tyl:[],bezDolu:1,bezStrychu:1,mur:mury})(o);sciany(o);dach();podworko();W.drzwi('salva',o.dx,gl/2-3+1.9)});for(const f of POZA)f()});X.scena.add(g);
-  const D=W.DRZWI.salva;W.DRZWI.nuria=D;
+  const g=grupa(()=>{w(DOM_P.m,()=>{izba('nuria',{podl:[0xc0906a,1],h1:2.58,tyl:[],bezDolu:1,bezStrychu:1,mur:mury})(o);sciany(o);dach();podworko();W.drzwi('nuria',o.dx,gl/2-3+1.9)});for(const i in RODZINA)if(RODZINA[i]==='nuria')W.DRZWI[i]=W.DRZWI.nuria;for(const f of POZA)f()});X.scena.add(g);
+  
   /* drzwi z surowego drewna, a kiedy przyjdzie farba: pomalowane */const izb=OBRA.czesci;izb.farba=wl=>{const s=izb.skrz;for(const c of s.children)c.visible=c.userData.farba?wl:!wl};
   izb.drabina=grupa(drabina);X.scena.add(izb.drabina);
   for(const [n,a,b,q] of [['obra',-1.05,3.55,PI],['tejado_p',-1.7,3.55,PI],['palomar_m',-1.25,5.0,-PI/2],['patio_n',1.35,5.0,PI],['encala',-1.0,3.35,PI]])MIEJSCE[n]={...naPodw(a,b,q),y:0};
 }
 /* po umebluj(): skrzydło drzwi już wisi, więc dostaje drugą, malowaną wersję */
-export function poMeblach(){const D=IZBY.salva;if(!D)return;const f=skrzydloD(NIEB);for(const c of f.children)c.userData.farba=1;while(f.children.length)D.skrz.add(f.children[0]);OBRA.czesci.skrz=D.skrz;OBRA.ustaw(0)}
+export function poMeblach(){const D=IZBY.nuria;if(!D)return;const f=skrzydloD(NIEB);for(const c of f.children)c.userData.farba=1;while(f.children.length)D.skrz.add(f.children[0]);OBRA.czesci.skrz=D.skrz;OBRA.ustaw(0)}

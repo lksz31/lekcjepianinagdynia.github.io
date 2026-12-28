@@ -1,4 +1,5 @@
 /* Villaluna, rozdział 1. Świat wspólny (S) liczy gospodarz pokoju; słowa, plecak i monety (P) każdy ma swoje. */
+import './palomeros-dane.js';/* pierwszy: dopisuje rodzinę z domu nr 10 do wspólnych tabel, zanim ktokolwiek coś z nich policzy */
 import {stworzCartas} from './cartas.js';import {SLOWA_LISTOW} from './cartas-dane.js';import {graj,petla,wczytajNagrania} from './nagrania.js';import {stworzEscuele,SILLAS} from './escuela.js';import {stworzPrzystan} from './przystan.js';
 import * as Rozgrzewka from './rozgrzewka.js';import * as Zaw from './zawczasu.js';import {stworzTempo} from './tempo.js';
 import {GODZ} from './czas.js';
@@ -47,7 +48,7 @@ import {EffectComposer} from './vendor/postprocessing/EffectComposer.js';
 import {RenderPass} from './vendor/postprocessing/RenderPass.js';
 import {UnrealBloomPass} from './vendor/postprocessing/UnrealBloomPass.js';
 import {LINA_W} from './torre.js';
-import {stworzCierre} from './cierre.js';import {stworzCase} from './casa.js';
+import './palomeros.js';import {stworzCierre} from './cierre.js';import {stworzCase} from './casa.js';
 import {stworzGalerie} from './galeria.js';import {stworzCampanero} from './campanero.js';import {stworzImiona} from './imiona.js';import {stworzCampanePuerto} from './campana-puerto.js';import {stworzCuaderno} from './cuaderno.js';import {stworzGente} from './cuaderno-gente.js';import {stworzMapy} from './cuaderno-mapas.js';import {stworzStrony} from './cuaderno-strony.js';import {stworzLibrete} from './libreta.js';import {stworzOdbitke} from './odbitka.js';import {stworzRepaso} from './repaso.js';import {stworzPreguntas} from './preguntas.js';import {stworzReaccion,slucha} from './reaccion.js';import {stworzZdanko} from './zdanko.js';import {stworzAyude} from './ayuda.js';import {prosba} from './prosby.js';import {aseo,stworzWygodke} from './retrete.js';import {stworzAseos} from './aseos.js';import {stworzCorro,oCzyms} from './corro.js';import {stworzCharle} from './charla.js';import {stworzUszy} from './uszy.js';import {stworzWolanie} from './wolanie.js';import {stworzPeticiones} from './peticiones.js';import {stworzCampanario,P2 as PIETRO_ZEGARA} from './campanario.js';
 const {THREE,V,dotyk,spokojnie,kl,gl,mix,scena,kam,rend,czas,slonceU,slonceK,mat,macierz,w,daj,grupa}=X;
 const $=id=>document.getElementById(id),el=(t,k,x)=>{const e=document.createElement(t);if(k)e.className=k;if(x!=null)e.textContent=x;return e},losuj=n=>Math.random()*n|0,tasuj=a=>{for(let i=a.length-1;i>0;i--){const j=losuj(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
