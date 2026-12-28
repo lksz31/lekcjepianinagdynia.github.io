@@ -805,6 +805,13 @@ la mejora|poprawa, ulepszenie|od mejorar „poprawiać”
 el trombón|puzon|wł. trombone „wielka trąba”
 la tilde|kreska nad literą, znak akcentu|z łac. titulus „napis, znak”; to samo słowo co „título”
 la palmera|palma (drzewo)|od palma, łac. palma „dłoń”: liście rozchodzą się jak palce
+el ficus|figowiec, fikus|łac. ficus „figowiec”
+la raíz aérea|korzeń powietrzny|raíz: łac. radix; aéreo: łac. aer „powietrze”
+el aguacate|awokado (drzewo i owoc)|nahuatl ahuacatl
+el ave del paraíso|strelicja (kwiat i roślina)|dosłownie „ptak raju”: kwiat wygląda jak głowa ptaka
+el drago|smokowiec, drzewo smocze|łac. draco „smok”
+la savia|sok drzewa|łac. sapa „moszcz, sok”
+la piedra de sal|kamień do lizania dla owiec, bryła soli|piedra: łac. petra; sal: łac. sal
 el través|skos, ukos (w „a través de”: przez)|łac. transversus „poprzeczny”
 el crucigrama|krzyżówka|łac. crux „krzyż” + gr. grámma „litera”
 el título|tytuł|łac. titulus „napis, tabliczka”
