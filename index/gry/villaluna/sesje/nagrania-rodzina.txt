@@ -596,3 +596,5 @@ N589|quique|Ciento treinta y uno. Como casi siempre.|palomeros-dane.js
 N590|quique|Ciento treinta y dos. Lo mismo que a Luis. Qué raro.|palomeros-dane.js
 N591|quique|Ciento treinta y tres. Lo mismo que a Remedios.|palomeros-dane.js
 N592|quique|¡Ciento treinta y dos! Contigo sale uno más. Mañana, otra vez.|palomeros-dane.js
+N593|quique|Lo apunto. Así no soy el único.|palomeros-dane.js
+N594|quique|Hoy ya los he contado. Mañana, a las cinco.|palomeros-dane.js

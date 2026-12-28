@@ -69,4 +69,9 @@ export function stworzEscalones(G){
   function opcje(uz,raz,rozmowa){const o=[],{dz,h}=S(),byl=pam().esc?.[0]===dz||h>=KONIEC_L;
     if(!byl&&!st&&raz('kiedy'))o.push({es:LICZY.p[0],pl:LICZY.p[1],f(){uz('kiedy');rozmowa(...(!pogoda()&&h>12?LICZY.deszcz:h>START+.55?LICZY.nie:LICZY.o))}});
     if(byl&&raz('ile')){const n=ile(dz);o.push({es:LICZY.ile[0],pl:LICZY.ile[1],f(){uz('ile');rozmowa(...wypelnij(LICZY.powie[n]||LICZY.powie.x,n),[{es:LICZY.mnie[0],pl:LICZY.mnie[1],f:()=>rozmowa(...LICZY.oNas)}])}})}return o}
+  /* to samo zapytane własnymi słowami (pytania.js); t: małe litery bez akcentów, ze spacją na początku i na końcu */
+  WIEDZA.quique.slyszy=t=>{const {dz,h}=S(),byl=pam().esc?.[0]===dz||h>=KONIEC_L,m=t.match(/ (?:me salen|me han salido|he contado|son|a mi) (?:solo )?(ciento (?:veinti\p{L}+|treinta(?: y \p{L}+)?)|\d{3}) /u);
+    if(m)return(/^(ciento treinta y dos|132)$/.test(m[1])?LICZY.oNas:LICZY.inny)[0];
+    if(/ (cuantos|cuantas) .*(salido|salen|contado) /.test(t)&&!/ (dias|anos|veces|palomas|ventanas) /.test(t))return byl?wypelnij(LICZY.powie[ile(dz)]||LICZY.powie.x,ile(dz))[0]:opis||null;
+    if(/ (cuentas|contar|cuentes|cuento) .*escalones /.test(t)&&!/ cuantos /.test(t))return(byl?LICZY.juz:!pogoda()&&h>12?LICZY.deszcz:h>START+.55?LICZY.nie:LICZY.o)[0];return null};
   return{plan,krok,lapy,patrz,przerywa,tyk,opcje,trwa:()=>!!st,stan:()=>st&&{...st,...stopni(st.v)},ile,test:{naDrodze,stopni,SERIE,DNO,ustaw:v=>{st&&(st.v=v,st.x=null)}}}}
