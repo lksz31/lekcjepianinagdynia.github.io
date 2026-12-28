@@ -34,9 +34,9 @@ export function stworzTelefono(G){
     /* kto z grających jest przy aparacie: w środku albo tuż za drzwiami */obok=(l,r)=>{const c=C_[l];return[{...ja,nr:nr(),x:ja.x,z:ja.z,y:ja.y},...Object.entries(osoby).filter(([,o])=>o.jest!==false&&!o.wj).map(([i,o])=>({nr:+i,x:o.x,z:o.z,y:o.y}))].filter(o=>hypot(o.x-c.st.x,o.z-c.st.z)<r&&abs(o.y-c.st.y)<(l==='faro'?16:3))};
   const samo=()=>samoSwieci(nocLatarni(S().h,S().dz));
   /* czy Marina usłyszy dzwonek i może podejść */
-  function slyszyM(l){const q=npc[M],s=S();if(!q||q.lodz||!C_[l]||!G.wolna(M)||(q.lt||0)>0||q.iz?.s==='spi')return false;
+  function slyszyM(l){const q=npc[M],s=S();if(!q||q.lodz||!C_[l]||!G.wolna(M)||(q.lt||0)>0||q.siad&&!q.iz||q.iz?.s==='spi')return false;
     if(l==='faro')return hypot(q.x-FARO.x,q.z-FARO.z)<2.9&&q.y<FARO.y+1;
-    if(s.h>17.05&&s.h<17.35||strazMariny(s.h,s.dz)||['stoi','pilnuje','szuka','spi'].includes(q.iz?.s))return false;const p=DOMY.mar?.prog;return!!q.iz||!!p&&hypot(q.x-p.x,q.z-p.z)<46&&abs(q.y-C_.choza.st.y)<6}
+    /* rozwozi gazety: do domu wraca dopiero, gdy skończy */if(G.trasa(M,{h:s.h,dz:s.dz})||s.h>17.05&&s.h<17.35||strazMariny(s.h,s.dz)||['stoi','pilnuje','szuka','spi'].includes(q.iz?.s))return false;const p=DOMY.mar?.prog;return!!q.iz||!!p&&hypot(q.x-p.x,q.z-p.z)<46&&abs(q.y-C_.choza.st.y)<6}
   /* ---------- wspólny stan: liczy gospodarz ---------- */
   let ht=0,hn=-1,hx=0;
   function regula(kto,d){const s=S(),t=s.tel;
@@ -55,7 +55,7 @@ export function stworzTelefono(G){
     /* ktoś odszedł albo Marina musi iść */if([t.a,t.b].some(k=>typeof k==='number'&&k!==nr()&&!osoby[k]))koniec()}
   /* ---------- telefon do nas ---------- */
   let dz_=0,czeka=0,byl=-1;
-  const stan=()=>{const s=S(),h=s.h,dz=s.dz;return{gdzie:jej()||'choza',h,dz,d:deszcz(dz,h),barco:s.barco,plynie:G.przyplyw(),ladunek:G.ladunek(),swieci:!!s.faro?.on,naciag:dz*24+h-(s.faro?.c??-99),samo:samo()}};
+  const stan=()=>{const s=S(),h=s.h,dz=s.dz;return{gdzie:jej()||'choza',h,dz,d:deszcz(dz,h),barco:s.barco,ladunek:G.ladunek(),swieci:!!s.faro?.on,naciag:dz*24+h-(s.faro?.c??-99),samo:samo()}};
   function dzwoniDoNas(dt){const s=S();if((dz_+=dt)<1)return;const d=dz_;dz_=0;if(byl===s.dz||s.telD===s.dz||!G.wolno()||s.sen)return;if(los(s.dz,'llamada')>.62&&!window.TELEFON)return;
     /* w noc, w którą nie dyżuruje, nie dzwoni w ogóle */if(samo()&&(s.h>18||s.h<7))return;const C=stan();let ev=null;for(const e of LLAMADAS)if(e.jest(C)&&obok(DRUGA[e.z],e.z==='choza'?6:9).length&&slyszyM(e.z)&&!obok(e.z,5).length){ev=e;break}
     /* dopiero gdy ktoś jest tam od dłuższej chwili */if(!ev){czeka=0;return}if((czeka+=d)<14)return;czeka=0;s.telD=byl=s.dz;s.tel={n:(s.telN=(s.telN||0)+1),z:ev.z,a:M,st:'idzie',co:ev.id};G.rozglos()}
@@ -70,7 +70,7 @@ export function stworzTelefono(G){
   const _p=V(),_q=Q(),_e=new THREE.Euler(),_g=V(),_h=V(),_m=new THREE.Matrix4(),A=V(),B=V(),OSS=V(),OSK=V(),_s=V(1,1,1);
   /* przy uchu: u postaci liczy się od jej głowy, u osoby grającej od kamery */
   function przyUchu(k){if(k===nr()&&typeof k==='number'){const pol=.36*tan(kam.fov*PI/360),x=-min(.215,pol*kam.aspect*.80);_p.set(x,-pol*.40,-.36).applyMatrix4(kam.matrixWorld);_q.setFromEuler(_e.set(-.42,.95,.20,'YXZ')).premultiply(kam.quaternion);return true}
-    const q=typeof k==='number'?osoby[k]:npc[k];if(!q?.b)return false;const m=q.b.m,H=q.h;m.updateMatrix();_p.set(H*UCHO[0],H*UCHO[1],H*UCHO[2]).multiplyScalar(1/q.s).applyMatrix4(m.matrix);_q.setFromEuler(_e.set(-.30,-PI/2+.55,-.10,'YXZ')).premultiply(m.quaternion);return true}
+    const q=typeof k==='number'?osoby[k]:npc[k];if(!q?.b)return false;const m=q.b.m,u=ucho(q);m.updateMatrix();/* górna muszla przy uchu, dolna w stronę pyska, trochę od policzka */_p.set(u.x+.034/q.s,u.y-.080/q.s,u.z+.046/q.s).applyMatrix4(m.matrix);_q.copy(PRZY_UCHU).premultiply(m.quaternion);return true}
   function uloz(c){c.kor.rotation.x=c.kat;const e=gl(c.u);c.wid.rotation.z=.30*gl(c.u*4);
     if(c.u>0&&c.kto!==null&&przyUchu(c.kto)){c.sl.position.copy(c.wid0).lerp(_p,e);/* najpierw od widełek, dopiero potem do ucha */_h.set(0,.05,.10).applyQuaternion(c.kq);c.sl.position.addScaledVector(_h,sin(PI*min(1,c.u))*.9);c.sl.quaternion.copy(c.widQ).slerp(_q,e)}else{c.sl.position.copy(c.wid0);c.sl.quaternion.copy(c.widQ)}
     c.sl.updateMatrix();ulozSznur(c.sz,c.sznur,_g.set(0,-.120,-.012).applyMatrix4(c.sl.matrix));if(c.cel){c.cel.p.copy(c.sl.position);c.cel.q?.copy(c.sl.position)}}
@@ -109,7 +109,7 @@ export function stworzTelefono(G){
       const trzyma=k!==null&&k!==undefined&&c.kto===k,dzw=trzyma&&t.st==='dzwoni'&&l===t.z;if(trzyma)c.t+=dt;
       const f=dzw?c.t%OKRES:9,kreci=dzw&&f>.45&&f<.45+KRECI,odb=trzyma&&(!dzw||c.t>.45+KRECI+.15),u0=c.u,hk0=c.hk;c.hk=max(0,min(1,c.hk+(dzw&&f<.45+KRECI+.1?dt/.40:-dt/.35)));
       if(kreci){c.kat+=dt*11.5;if((c.zg=(c.zg||0)-dt)<=0){c.zg=.40;if(wPoblizu(l,9))graj('korba',.10/(1+hypot(ja.x-c.w.x,ja.z-c.w.z)*.2),{v:1.5,lp:4200})}const nrD=Math.floor(c.t/OKRES);if(c.nrD!==nrD||c.nrT!==t.n){c.nrD=nrD;c.nrT=t.n;c.ile=nrD+1;dzwonek(DRUGA[l]);C_[DRUGA[l]].bije=1.15;/* w słuchawce słychać ten sam dzwonek, cicho */if(c.kto===n)graj('telefono',.028,{rowno:1,lp:1500,za:.05})}}
-      else if(c.hk>0&&abs(sin(c.kat/2))>.06)c.kat+=dt*7;
+      else{/* puszczona korba opada */const r=atan2(sin(c.kat),cos(c.kat));if(abs(r)>.01){c.kat-=r*min(1,dt*5);c.ruch=2}}
       c.u=max(0,min(1,c.u+(odb?dt/.62:-dt/.62)));if(u0===0&&c.u>0||u0>0&&c.u===0){if(wPoblizu(l,9))DZ.stuk()}if(c.u===0&&!trzyma&&c.hk===0)c.kto=null;
       /* serce między gongami */c.bije=max(0,(c.bije||0)-dt);c.ser.rotation.z=c.bije>0?.13*sin(X.czas.value*2*PI*12.5):0;
       if(c.u!==u0||c.hk!==hk0||c.u>0&&c.kto!==n)c.ruch=2;if(c.ruch>0&&c.g.parent?.visible&&!(c.kto===n&&c.u>0)){uloz(c);c.ruch--}}
@@ -123,6 +123,9 @@ export function stworzTelefono(G){
     if(t.st==='rozmowa'){if(!otw&&c.u>=1)zacznij(t);else if(otw){pust=G.kartaTel()?0:pust+dt;if(pust>.45&&!poszed){poszed=1;cuelga()}}}klN=kl}
   return{cel,przy,lapy,dlonie,tyk,host,regula,wiesc,oferty,opcje,slysz,mowi,rozmawia,patrz,cuelga,mam:()=>!!mojAp&&!!moja(),zajeta:id=>id===M&&!!tel()&&(tel().a===M||tel().b===M)&&!rozmawia(M),
     /* dom czeka na Marinę, gdy dzwoni tam telefon (goscina.js) */doDomu:(id,C)=>id===M&&!C?.proba&&gotowe&&jej()==='choza',
-    odeszla(i){const t=tel();if(t&&(t.a===i||t.b===i))S().tel=null},stan:()=>({tel:tel(),st:Object.fromEntries(Object.entries(C_).map(([k,c])=>[k,{u:c.u,kto:c.kto,hk:c.hk,x:c.st.x,z:c.st.z,k:c.st.k}])),moj:mojAp,C:stan(),jej:jej(),przy:jej()&&przyAp(jej())}),C_}}
-/* lewe ucho Mariny i osób grających, w ułamkach wzrostu */
-const UCHO=[.15,.80,.05];
+    odeszla(i){const t=tel();if(t&&(t.a===i||t.b===i))S().tel=null},stan:()=>({tel:tel(),st:Object.fromEntries(Object.entries(C_).map(([k,c])=>[k,{u:c.u,kto:c.kto,hk:c.hk,x:c.st.x,z:c.st.z,k:c.st.k}])),moj:mojAp,C:stan(),slyszy:{faro:slyszyM('faro'),choza:slyszyM('choza')},jej:jej(),przy:jej()&&przyAp(jej())}),C_}}
+/* gdzie na głowie jest miejsce na słuchawkę: na wysokości oczu, za nimi, na samym boku futra. Każda postać ma inną głowę, więc raz na postać
+   szuka się go w jej siatce (układ ciała: +x to jej lewa strona, +z przód) */
+const PRZY_UCHU=new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(V(0,.50,.866),V(-.12,.86,-.4965).normalize(),V(-1,-.12,.07).normalize())).normalize(),UCHA=new WeakMap();
+function ucho(q){let u=UCHA.get(q.b);if(u)return u;const H=q.h/q.s;u=V(.2*H,.8*H,.02*H);let g=null,o=null;const os=q.b.oczy?.[0]?.geometry;q.b.m.traverse(c=>{const n=c.geometry?.attributes.position?.count||0;if(n>(g?.attributes.position.count||0))g=c.geometry});
+  if(os){os.computeBoundingBox();o=os.boundingBox}if(o&&g){const y=(o.min.y+o.max.y)/2+.03*H,z=o.min.z-.085*H,p=g.attributes.position,d=.035*H;let x=0;for(let i=0;i<p.count;i++)if(abs(p.getY(i)-y)<d&&abs(p.getZ(i)-z)<d&&p.getX(i)>x)x=p.getX(i);if(x>0)u.set(x,y,z)}UCHA.set(q.b,u);return u}

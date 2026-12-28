@@ -670,6 +670,15 @@ Me duele la mesa.
 ¿Dónde puedo serrar un tronco?|serrar|piłować|donde puedo sierra tronco madera cortar caballete
 ¿Por qué abres las ventanas?|las ventanas|okna|ventana abrir abierta aire fresco ventilar
 ¿Para qué usas la polea?|la polea|bloczek|polea cuerda gancho saco heno subir bajar tirar
+¿Qué tiempo hace ahí?|el tiempo|pogoda|tiempo hace llueve lluvia sol nubes viento
+¿Ha llegado la barca?|la barca|barka|barca barco llegado llegar puerto muelle
+¿Cómo está la lámpara?|la lámpara|lampa|lámpara luz encendida apagada pesa cuerda
+Ya le he dado cuerda a la lámpara.|dar cuerda|nakręcić|cuerda manivela lámpara girado pesa
+¿Dónde estás?|¿dónde?|gdzie?|dónde estás casa faro puerto
+¿Me oyes bien?|oír|słyszeć|oyes oigo escuchas bien
+¿Vienes al faro?|venir|przyjść|vienes ven faro venir
+¿Cuándo vuelves a casa?|volver|wracać|cuándo vuelves casa hora
+¿Con quién habla este teléfono?|el teléfono|telefon|teléfono quién cable habla
 `;
 const M=new Map();for(const w of T.trim().split('\n')){const [z,t,pl,kl]=w.split('|');M.set(z.trim(),{t:(t||'').trim(),pl:(pl||'').trim(),kl:(kl||'').trim()})}
 /* zdanie spoza listy: najdłuższe słowo, które coś znaczy */

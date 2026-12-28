@@ -2874,4 +2874,8 @@ alcanzar|dogonić, dosięgnąć|z łac. calx: pięta; deptać komuś po piętach
 contagiar|zarażać|łac. contagium „dotknięcie”
 convertir|zamieniać; convertirse: zamieniać się|łac. convertere „obracać”|iei
 enhebrar|nawlekać igłę|od hebra „nitka”, łac. fibra „włókno”
+el auricular|słuchawka|od łac. auricula „uszko”; por. oreja
+la horquilla|widełki; spinka do włosów|zdrobnienie słowa horca „widły”, z łac. furca
+la llamada|telefon (do kogoś), wołanie|od llamar „wołać”, łac. clamare
+la mercancía|towar|od mercante „handlowy”, z łac. mercari „handlować”
 `;

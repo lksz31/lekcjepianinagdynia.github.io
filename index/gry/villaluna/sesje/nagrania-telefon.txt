@@ -1,0 +1,34 @@
+T001|mar|¿Diga?|telefono-dane.js
+T002|mar|Aquí está lloviendo. El agua golpea los cristales.|telefono-dane.js
+T003|mar|Está lloviendo. Lo oigo en el tejado.|telefono-dane.js
+T004|mar|Hay nubes oscuras. Va a llover dentro de poco.|telefono-dane.js
+T005|mar|Ya no llueve, pero todo está mojado.|telefono-dane.js
+T006|mar|Ahora no llueve. Pero huele a lluvia.|telefono-dane.js
+T007|mar|Ahora hace bueno. Más tarde va a llover.|telefono-dane.js
+T008|mar|No llueve. Se ven las estrellas.|telefono-dane.js
+T009|mar|Hace buen tiempo. El mar está tranquilo.|telefono-dane.js
+T010|mar|Sí, ya está en el muelle. Hay cajas en la cubierta.|telefono-dane.js
+T011|mar|Sí, ya está en el muelle. Está vacía.|telefono-dane.js
+T012|mar|Todavía no. Salgo esta mañana y vuelvo a mediodía.|telefono-dane.js
+T013|mar|Hoy la barca no sale. Está en el muelle.|telefono-dane.js
+T014|mar|Hoy la barca no sale. Mañana voy a por mercancía.|telefono-dane.js
+T015|mar|En el faro, abajo. Estoy al lado de la mesa.|telefono-dane.js
+T016|mar|En casa, al lado de la estufa. ¿Y tú? ¿En el faro?|telefono-dane.js
+T017|mar|Está encendida y da vueltas. Todo va bien.|telefono-dane.js
+T018|mar|Todavía está apagada. La enciendo al anochecer.|telefono-dane.js
+T019|mar|De día está apagada. Pero la pesa ya está abajo. ¿Le das cuerda?|telefono-dane.js
+T020|mar|De día está apagada. Por la tarde subo y la enciendo.|telefono-dane.js
+T021|mar|Gracias. Así esta tarde subo con calma.|telefono-dane.js
+T022|mar|Desde aquí no lo veo. Gira la manivela de arriba.|telefono-dane.js
+T023|mar|Te oigo, pero suenas como dentro de una botella.|telefono-dane.js
+T024|mar|Más tarde. Subo a las cinco y pico, como siempre.|telefono-dane.js
+T025|mar|Ahora no puedo. Hablamos mañana.|telefono-dane.js
+T026|mar|Por la mañana, cuando apago la lámpara.|telefono-dane.js
+T027|mar|Ya estoy en casa. Aquí está el teléfono.|telefono-dane.js
+T028|mar|Solo con mi casa del puerto. Es un cable muy corto.|telefono-dane.js
+T029|mar|Solo con el faro. Es un cable muy corto.|telefono-dane.js
+T030|mar|Soy Marina. Va a llover dentro de poco. Cierra bien la puerta.|telefono-dane.js
+T031|mar|Soy Marina. Desde el faro veo nubes. Va a llover.|telefono-dane.js
+T032|mar|Soy Marina. Ya está aquí la barca. ¿La ves desde arriba?|telefono-dane.js
+T033|mar|Soy Marina. Mañana salgo temprano con la barca. ¿Quieres venir al muelle?|telefono-dane.js
+T034|mar|Soy Marina. La pesa de la lámpara está abajo. ¿Le das cuerda arriba?|telefono-dane.js
