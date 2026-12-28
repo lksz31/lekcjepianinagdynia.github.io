@@ -38,7 +38,7 @@ Gałąź `claude/villaluna-rodzina`, założona z `main` v=163.
 ## Krok 4: gołębie
 - Dwanaście gołębi: rano wychodzą na półki, kilka razy dziennie robią trzy koła nad skarpą, siadają na daszku i murku, jedzą na podwórku, gdy Salvador albo Quique sypie ziarno, a na noc i przed deszczem wchodzą do środka. Biegnąca osoba i Bruno je płoszą, spokojny spacer nie.
 - Przed domem nr 5 jest sznur z praniem Remedios (samej Remedios nie ma, czeka na decyzję OP); trzy gołębie na nim siadają.
-- Rozmowy: Salvador, Quique, Nuria, Marina i odpowiedzi pozostałych. Nowe kwestie: N643–N673 (Quique osobno). `zdania.txt` ma numer 28 w `sluch/robotnik.js`.
+- Rozmowy: Salvador, Quique, Nuria, Marina i odpowiedzi pozostałych. Nowe kwestie: N643–N673 (Quique osobno). `zdania.txt` ma numer 30 w `sluch/robotnik.js`.
 - `pytania.js`: pytania o stopnie, psa i gołębie są sprawdzane przed pytaniami o rodzinę, bo «el perro de Quique» albo «la ropa de tu madre» dostawały odpowiedź o krewnych.
 - `palomas.js`: ptak i jego ruch wydzielone do `stadoPalom`; stado z placu zachowuje się jak wcześniej (sprawdzony cały dzień gry).
 - Listów przez gołębie nie ma, czekają na historię wybraną przez OP.
