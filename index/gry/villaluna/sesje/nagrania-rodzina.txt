@@ -598,3 +598,55 @@ N591|quique|Ciento treinta y tres. Lo mismo que a Remedios.|palomeros-dane.js
 N592|quique|¡Ciento treinta y dos! Contigo sale uno más. Mañana, otra vez.|palomeros-dane.js
 N593|quique|Lo apunto. Así no soy el único.|palomeros-dane.js
 N594|quique|Hoy ya los he contado. Mañana, a las cinco.|palomeros-dane.js
+
+# Krok 3: pies Bruno
+N595|nuria|En la puerta, con su manta. Dentro ronca más que Salvador.|perro-dane.js
+N596|salva|Las mira y suspira. Un día lo intentó, y ganaron ellas.|perro-dane.js
+N597|nico|Corre más que yo. Pero yo sé frenar.|perro-dane.js
+N598|trini|Una vez la llevó en la boca. Pepa dice que fue un viaje.|perro-dane.js
+N599|luis|Es el único que no habla en clase. También es el único que se duerme.|perro-dane.js
+N600|rosa|Cuando dejo la olla, mueve la cola y no ladra. Es mi cómplice.|perro-dane.js
+N601|mar|Le ladra a la primera ola. A la segunda ya le pide perdón.|perro-dane.js
+N602|nuria|Bruno. Lo eligió mi madre. Ella dice que fue el perro.|perro-dane.js
+N603|nuria|Seis años. Cuando llegó cabía en un zapato.|perro-dane.js
+N604|nuria|Sobras. Y mis ovillos, si no miro.|perro-dane.js
+N605|nuria|Claro. Pero luego no te deja ir.|perro-dane.js
+N606|nuria|¿Bruno? Ese pide perdón a las moscas.|perro-dane.js
+N607|nuria|Ninguna. O todas, según el día.|perro-dane.js
+N608|nuria|Nuestro perro. Bueno, el de Quique. Yo solo le doy de comer.|perro-dane.js
+N609|salva|Bruno. En casa fueron tres votos contra ninguno. Él no votó.|perro-dane.js
+N610|salva|Seis años. Se ha adaptado a la isla antes que yo.|perro-dane.js
+N611|salva|De todo. Hasta un trozo de cal probó. Solo uno.|perro-dane.js
+N612|salva|Sí, hombre. Es lo único que sabe pedir.|perro-dane.js
+N613|salva|No. Ni siquiera a las palomas, y eso que se le ponen delante.|perro-dane.js
+N614|salva|Perro. Con eso le basta.|perro-dane.js
+N615|salva|En la puerta. Guarda la casa con los ojos cerrados.|perro-dane.js
+N616|salva|El perro de mi hijo. Me sigue a mí solo cuando llevo pan.|perro-dane.js
+# Quique (głos dziecka, na razie tylko napis)
+N617|quique|Bruno. Vino con nosotros en el barco. Se mareó más que mi madre.|perro-dane.js
+N618|quique|Hasta uno. Le pregunto cuántos huesos quiere y ladra una vez.|perro-dane.js
+N619|quique|No. Él los huele. Dice que falta uno, creo.|perro-dane.js
+N620|quique|Bruno. Lo eligió mi abuela Pilar, que siempre quiso un Bruno.|perro-dane.js
+N621|quique|Seis. En años de perro son cuarenta y dos. Casi como mi padre.|perro-dane.js
+N622|quique|Lo que cae de la mesa. Y lo que no cae, lo mira hasta que cae.|perro-dane.js
+N623|quique|Sí. Si mueve la cola, ya te ha dicho que sí.|perro-dane.js
+N624|quique|Solo el pan. Y una vez, un cuaderno de matemáticas.|perro-dane.js
+N625|quique|De todas un poco. Luis dice que eso es tener muchos abuelos.|perro-dane.js
+N626|quique|En la puerta, en su manta. Yo le dejé la mía, pero prefiere la suya.|perro-dane.js
+N627|quique|En su manta, delante de la puerta.|perro-dane.js
+N628|quique|Detrás de mi silla. Está estudiando con los ojos cerrados.|perro-dane.js
+N629|quique|Aquí, detrás de mí. Siempre viene.|perro-dane.js
+N630|quique|Mi perro. Viene conmigo a todas partes, menos al agua.|perro-dane.js
+N631|quique|Sí, es mío. O yo soy suyo. No lo hemos hablado.|perro-dane.js
+# wspólne odpowiedzi: każda postać oprócz Salvadora, Nurii i Quique
+N632|każda postać|Se llama Bruno. Es el perro de Quique.|perro-dane.js
+N633|każda postać|Eso lo sabe Quique, que lleva la cuenta de todo.|perro-dane.js
+N634|każda postać|Cualquier cosa que se caiga. En esta isla no pasa hambre.|perro-dane.js
+N635|każda postać|Sí. Es muy bueno. Acércate despacio.|perro-dane.js
+N636|każda postać|No. Ladra una vez y luego se tumba.|perro-dane.js
+N637|każda postać|Un poco de todo. Como casi todos.|perro-dane.js
+N638|każda postać|Arriba, en la puerta de los Palomeros.|perro-dane.js
+N639|każda postać|Arriba, en la puerta del número diez.|perro-dane.js
+N640|każda postać|En el parque de la escuela, detrás de la silla de Quique.|perro-dane.js
+N641|każda postać|Donde esté Quique. Va siempre detrás de él.|perro-dane.js
+N642|każda postać|El perro de Quique. Marrón, con el pecho blanco. Si oyes una cola contra una puerta, es él.|perro-dane.js

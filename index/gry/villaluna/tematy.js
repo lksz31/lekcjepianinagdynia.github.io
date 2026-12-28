@@ -362,6 +362,13 @@ Hasta mañana.|mañana|jutro|hasta adiós
 ¿Hoy también cuentas los escalones?|contar los escalones|liczyć stopnie|hoy cuentas contar escalones también vas
 ¿Cuántos te han salido hoy?|cuántos hoy|ile dziś|cuántos salido salen hoy número escalones
 A mí me salen ciento treinta y dos.|ciento treinta y dos|sto trzydzieści dwa|salen a mí son cuento yo
+¿Cómo se llama tu perro?|el perro|pies|llama perro nombre marrón
+¿Cuántos años tiene tu perro?|la edad del perro|wiek psa|años tiene perro cuántos
+¿Puedo acariciar a tu perro?|acariciar|głaskać|perro puedo tocar acaricio
+¿Dónde está Bruno?|Bruno|Bruno (pies Quique)|dónde perro está anda
+¿Bruno sabe contar?|contar|liczyć|bruno perro sabe números hueso
+¿Dónde duerme Bruno?|dormir|spać|duerme perro noche manta
+¿Bruno no persigue a las palomas?|perseguir|ścigać|bruno perro palomas corre
 ¿Sale agua de la fuente tapada?|la fuente|źródło|agua sale fuente tapada
 ¿La casa de Remedios no se cae?|la casa|dom|casa Remedios caer roca
 ¿Está lista mi silla?|mi silla|moje krzesło|silla lista arreglar pata reparar terminado

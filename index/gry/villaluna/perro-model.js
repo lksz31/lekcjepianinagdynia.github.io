@@ -74,6 +74,6 @@ export const PP={
   lapa:pp({hy:.46,hz:.022,px:-.68,s1:-.04,s2:.12,n:.05,g:.32,o:.62,oc:.03,mach:.30,tem:9,us:.4},[[.004,.100,.036,-.2],[.004,0,-.030,0],[.016,-.001,.118,-.80],[-.016,-.001,.118,-.80]])};
 /* chód jak u kota, ale ogon w górze i większy krok; bieg z uszami do tyłu */
 export const krokiem=(kot,v,dt,o={})=>({...chod(kot,v*.80,dt),n:v>1.9?.02:-.06,g:v>1.9?.10:.14,o:v>1.9?.35:.80,oc:v>1.9?.05:.13,mach:v>1.9?.10:.26,tem:v>1.9?5:8,us:v>1.9?-.45:.05,zu:v>1.6?.14:.03,...o});
-export class Pies extends Kot{constructor(s=1.78){super('bruno',{rodz:'b',s,f:.7});this.p={...PP.stoi,L:PP.stoi.L.map(l=>[...l])};this.f=kudly(this);
+export class Pies extends Kot{constructor(s=1.78){super('bruno',{rodz:'b',s,f:.7});this.p={...PP.stoi,L:PP.stoi.L.map(l=>[...l])};this.f=kudly(this);this.warstw=WARSTW;
     /* język, widoczny przy ziajaniu; siedzi na żuchwie */
     this.jez=grupa(()=>daj('gladki',new THREE.SphereGeometry(1,12,8).scale(.0072,.0018,.0200),0,-.0025,.050,0,.22,0,0xd8737a));this.k[5].add(this.jez);this.jez.visible=false}}

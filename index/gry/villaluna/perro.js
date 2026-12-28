@@ -12,7 +12,8 @@ import {SILLAS} from './escuela.js';
 import {deszcz} from './lluvia.js';
 import {graj} from './nagrania.js';
 import {zawczasu} from './zawczasu.js';
-import {O_PSIE,GLASK,WIDZE} from './perro-dane.js';
+import {WIEDZA} from './pytania.js';
+import {O_PSIE,GLASK,WIDZE,oBruno} from './perro-dane.js';
 const {THREE,V,scena,grupa,daj,w,macierz,toczony,kl,gl,mix}=X,{sin,cos,PI,abs,hypot,min,max,atan2,random:L}=Math;
 const lag=(t,dt)=>1-Math.exp(-dt*t),kat=a=>atan2(sin(a),cos(a)),F=DOM_P.gl/2,OD=1.05;
 const m_=(x,z,k)=>{const p=naPodw(x,z,k);return{...p,y:PODW.y}};
@@ -25,6 +26,7 @@ export function stworzPerro({ja,S,P,npc,pogladz,zapisz,poznaj,mow,ludzie,liczy=(
     const r=X.rng(4177);koc=grupa(()=>w(macierz(p.x,p.y+.012,p.z,p.k),()=>{const g=new THREE.PlaneGeometry(.86,.60,26,18).rotateX(-PI/2),a=g.attributes.position,c=[];for(let i=0;i<a.count;i++){const x=a.getX(i),z=a.getZ(i),b=max(abs(x)/.43,abs(z)/.30);a.setY(i,.012+.010*sin(x*19+z*7)*sin(z*17)+.016*gl(.62,.95,b)+r()*.003);const q=abs(((x+1)*9)%1-.5)<.13?0xe6d8b8:abs(((z+1)*8)%1-.5)<.13?0xc9b48c:0x5d7466,k=new THREE.Color(q).multiplyScalar(.86+r()*.2);c.push(k.r,k.g,k.b)}g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));g.computeVertexNormals();const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,side:THREE.DoubleSide}));m.receiveShadow=true;m.applyMatrix4(macierz(p.x,p.y,p.z,p.k));koc_=m}));koc=koc_;scena.add(koc);
     const q=MISKA();miska=grupa(()=>daj('gladki',toczony([[0,.004],[.098,.004],[.104,0],[.116,0],[.122,.052],[.126,.055],[.116,.057],[.096,.018],[0,.016]],30),0,0,0,0,0,0,0x7f9a9a));zarcie=grupa(()=>{daj('kolor',new THREE.SphereGeometry(.098,18,10).scale(1,.24,1),0,.026,0,0,0,0,0xa8784c);for(let i=0;i<26;i++){const a=r()*6.28,o=Math.sqrt(r())*.080;daj('kolor',new THREE.SphereGeometry(.012,6,5),cos(a)*o,.046+r()*.004,sin(a)*o,0,0,0,[0x8a5a34,0xd8b27a,0xb0482e][i%3])}});for(const g of [miska,zarcie]){g.position.set(q.x,q.y,q.z);scena.add(g)}zarcie.visible=false}
   let koc_=null;zawczasu('perro',()=>[()=>przygotuj(),()=>buduj()]);
+  /* pytania własnymi słowami: najpierw o psa, potem to, co dana osoba miała dotąd */const gdzieJest=()=>!B?'quique':/^(koc|misa)$/.test(B.m||'')?'casa':B.m==='klasa'?'escuela':'quique';for(const id in WIEDZA){const W_=WIEDZA[id],s=W_.slyszy;W_.slyszy=t=>oBruno(id,t,gdzieJest())||s?.(t)||null}
   /* ---------- gdzie ma być; null: idzie za Quique ---------- */
   const krzeslo=q=>{const s=q.siad?q:SILLAS[4],a=s.k;return{x:s.x-sin(a)*.86+cos(a)*.10,z:s.z-cos(a)*.86-sin(a)*.10,k:a+.5}};
   function gdzie(h){const q=npc.quique;if(M.l>.03&&(B.m==='misa'||odl(q||B,B)<9||odl(B,MISKA())<5)){const s=MISKA(),k=s.k+PI/2;return{x:s.x-sin(k)*.50,z:s.z-cos(k)*.50,k,n:'misa',p:'je'}}
@@ -32,7 +34,7 @@ export function stworzPerro({ja,S,P,npc,pogladz,zapisz,poznaj,mow,ludzie,liczy=(
     if(dom||h>21.2||h<6.6)return{...KOC(),n:'koc',p:h>20.7||h<6.9||h>13&&h<15?'spi':'lezy'};
     if(q.siad||odl(q,SILLAS[4])<.7)return{...krzeslo(q),n:'klasa',p:'klasa'};
     const m=q.zaj?.m;if(m==='pal_apuntar'||m==='pal_comer'){const p=m_(-1.46,4.42,.62);return{...p,n:m,p:m==='pal_comer'?'siedzi':'lezy'}}
-    if(m==='pal_sujetar'||m==='palomar_m')return{...m_(-.78,4.02,.9),n:'podw',p:m==='palomar_m'?'siedzi':'lezy'};return null}
+    if(m==='pal_sujetar'||m==='palomar_m')return{...(m==='palomar_m'?m_(.42,3.74,-1.1):m_(-.78,4.02,.9)),n:m,p:m==='palomar_m'?'siedzi':'lezy'};return null}
   /* ---------- droga ---------- */
   function droga(c){B.sl=[];const d=odl(c,B);if(d>1.4){const t=trasa(B.x,B.z,c.x,c.z);if(t)for(const p of t)B.sl.push({x:p.x,z:p.z})}B.sl.push({x:c.x,z:c.z,kon:1})}
   function krokDo(e,dt,v){const dx=e.x-B.x,dz=e.z-B.z,d=hypot(dx,dz);if(d<1e-4)return 0;const c=atan2(dx,dz),r=abs(kat(c-B.k)),ob=dt*(v>1.6?10:7);B.k+=kl(kat(c-B.k),-ob,ob);const s=min(d,B.v*gl(1.9,.4,r)*dt),a=r<.6?c:B.k;B.x+=sin(a)*s;B.z+=cos(a)*s;B.y=mix(B.y,grunt(B.x,B.z,B.y),lag(15,dt));return s}
@@ -47,7 +49,8 @@ export function stworzPerro({ja,S,P,npc,pogladz,zapisz,poznaj,mow,ludzie,liczy=(
   /* nikomu nie stoi na nogach: ustępuje o krok w bok */
   function ustap(dt){for(const o of ludzie()){const x=B.x-o.x,z=B.z-o.z,d=hypot(x,z);if(d>.62||d<1e-3||abs((o.y??B.y)-B.y)>.7||o.siad||o.wDomu)continue;const s=min(.62-d,.9*dt),a=B.x+x/d*s,b=B.z+z/d*s;if(wolne(a,b,.10)){B.x=a;B.z=b;B.y=mix(B.y,grunt(a,b,B.y),lag(15,dt))}}}
   /* Quique stoi: siada, obwąchuje okolicę, drapie się, w końcu się kładzie */
-  function czas(q,dt){const c=B.c??={co:'stoi',t:.6,od:T};c.t-=dt;if(c.co==='idzie'){const st=idz(dt,.75);if(st||c.t<-5){c.co='weszy';c.t=1.8+L()*2;B.sl=[]}return null}
+  function czas(q,dt){const c=B.c??={co:'stoi',t:.6,od:T};c.t-=dt;
+    /* stanął w wąskim przejściu albo tuż przy ścianie: odchodzi kawałek dalej */if(!c.sp){c.sp=1;if(!wolne(B.x,B.z,.20)){let n=null;for(let i=0;i<16&&!n;i++)for(const o of [.6,.95,1.35]){const a=i*PI/8+B.k+PI,x=B.x+sin(a)*o,z=B.z+cos(a)*o;if(wolne(x,z,.26)&&hypot(x-q.x,z-q.z)>.8){n={x,z,kon:1};break}}if(n){B.sl=[n];c.co='idzie';c.t=3}}}if(c.co==='idzie'){const st=idz(dt,.75);if(st||c.t<-5){c.co='weszy';c.t=1.8+L()*2;B.sl=[]}return null}
     if(c.t<=0){const r=L(),dl=T-c.od;if(dl>16&&r<.62){c.co='lezy';c.t=9+L()*9}else if(r<.40&&!liczy()){const a=L()*6.28,o=.7+L()*1.1,x=q.x+cos(a)*o,z=q.z+sin(a)*o;if(wolne(x,z)){B.sl=[{x,z,kon:1}];c.co='idzie';c.t=3}else{c.co='weszy';c.t=1.6}}else if(r<.50){c.co='drapie';c.t=2.4}else{c.co='siedzi';c.t=4+L()*6}}
     if(c.co==='siedzi'||c.co==='stoi')B.k+=kat(atan2(q.x-B.x,q.z-B.z)-B.k)*lag(2,dt);return c.co}
   const osoba=()=>{let n=null,D=1e9;for(const o of ludzie()){const d=odl(o,B)+abs((o.y??B.y)-B.y)*.8;if(d<D){D=d;n=o}}return[n,D]};
@@ -71,7 +74,7 @@ export function stworzPerro({ja,S,P,npc,pogladz,zapisz,poznaj,mow,ludzie,liczy=(
     if(!c||c.n!=='klasa'&&c.n!=='misa'&&B.poza!=='spi')ustap(dt);
     /* po deszczu się otrząsa */{const r=deszcz(dz,h),pod=c?.n==='koc'&&B.v<.1;if(r.pada>.25&&!pod)B.mok=1;else if(B.mok&&r.pada<.05&&B.v<.3&&!B.od&&co!=='spi'){B.mok=0;B.od={t:'otrzasa',do:T+1.7}}}
     rys(co,dt,h,dk,o,d,q)}
-  function rys(co,dt,h,dk,o,d,q){const K=B.kot,g=K.g;g.visible=dk<75&&!ja.jask;K.f.visible=dk<16;koc.visible=miska.visible=hypot(koc.position.x-X.kam.position.x,koc.position.z-X.kam.position.z)<60;let c;
+  function rys(co,dt,h,dk,o,d,q){const K=B.kot,g=K.g;g.visible=dk<75&&!ja.jask;K.f.visible=dk<16;K.f.geometry.instanceCount=dk<8?K.warstw:Math.ceil(K.warstw*.6);koc.visible=miska.visible=hypot(koc.position.x-X.kam.position.x,koc.position.z-X.kam.position.z)<60;let c;
     B.poza=B.v>.08?(B.v>1.9?'biegnie':'idzie'):co==='lezyM'?'mizia':co||'stoi';if(!g.visible)return;
     if(B.v>.08&&co!=='weszy')c=krokiem(K,B.v,dt);else c={...(co==='lezyM'?{...PP.lezy,mach:.36,tem:10,oko:.25,us:-.5,zu:.08}:PP[co]||PP.stoi)};
     if(B.v<.08){const sen=co==='spi'||co==='drapie'||co==='brzuch'||co==='je'||co==='weszy'||co==='otrzasa';if(!sen){const p=B.od&&o?o:d<4&&o?o:q;let a=0,b=0;if(p){a=kl(kat(atan2(p.x-B.x,p.z-B.z)-B.k),-1.2,1.2);const D=max(.5,odl(p,B));b=kl(atan2((p.y??B.y)+(p.h||1.3)*.85-B.y-.5,D),-.2,.9)}B.pat=mix(B.pat,a,lag(4,dt));B.paty=mix(B.paty||0,b,lag(4,dt));const m=co==='mizia'||co==='lezyM'?.35:1;c.ny=(c.ny||0)+B.pat*.45*m;c.gy=(c.gy||0)+B.pat*.45*m;c.g=(c.g||0)-B.paty*.62*m}

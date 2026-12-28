@@ -19073,3 +19073,44 @@ es una botella
 el levante
 es el levante
 es un muro
+cómo se llama tu perro|3
+cómo se llama tu perro punto
+cómo se llama el perro|2
+cómo se llama este perro
+cuántos años tiene tu perro|3
+cuántos años tiene bruno|2
+qué edad tiene tu perro
+puedo acariciar a tu perro|3
+puedo acariciar a tu perro punto
+puedo acariciar a bruno|2
+puedo tocar a tu perro
+dónde está bruno|3
+dónde está bruno punto
+dónde está tu perro|2
+dónde está el perro de quique|2
+has visto a bruno|2
+quién es bruno|2
+de quién es este perro|2
+es tuyo el perro
+bruno sabe contar|3
+bruno también cuenta los escalones|2
+dónde duerme bruno|3
+dónde duerme tu perro|2
+bruno no persigue a las palomas|3
+bruno persigue a las palomas
+qué come bruno|2
+qué come tu perro|2
+muerde tu perro|2
+bruno muerde|2
+de qué raza es tu perro|2
+bruno es muy bueno|2
+hola bruno|3
+ven bruno|2
+qué perro más bonito|2
+te gusta el perro de quique|3
+pepa y bruno son amigos|3
+bruno también es alumno tuyo|3
+conoces a bruno|3
+a bruno le gusta el mar|3
+el perro de quique|2
+el perro se llama bruno|2

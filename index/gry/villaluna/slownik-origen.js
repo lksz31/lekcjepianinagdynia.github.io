@@ -2433,6 +2433,12 @@ la blusa|bluzka|fr. blouse
 la chaqueta|kurtka|fr. jaquette
 el alfiletero|poduszka na igły|od alfiler „szpilka”, arab. ḫilāl „kolec do spinania”
 el bajo|dół spódnicy albo nogawki|od bajo „niski”, łac. bassus
+el cómplice|wspólnik|łac. complex „połączony”
+la intención|zamiar|łac. intentio, od tendere „napinać, kierować się ku”
+las matemáticas|matematyka|gr. mathema „nauka”
+el ovillo|kłębek (wełny)|łac. globellum „kuleczka”
+la raza|rasa|wł. razza „ród, rasa”
+el voto|głos (w głosowaniu)|łac. votum „obietnica, życzenie”
 `;
 /* czasowniki; czwarte pole: zmiana w rdzeniu (ie, ue, i), y – z „y” w środku, albo własne formy */
 export const CZASOWN=`enterar|powiadamiać; enterarse: dowiadywać się|od entero „cały”: poznać całość
@@ -2957,4 +2963,11 @@ sudar|pocić się|łac. sudare
 animar|zachęcać; animarse: nabrać ochoty|łac. animare „ożywiać”
 extender|rozkładać, rozciągać|łac. extendere|ie
 competir|rywalizować, ścigać się|łac. competere|i
+ladrar|szczekać|łac. latrare
+frenar|hamować|od freno „hamulec, wędzidło”, łac. frenum
+marear|przyprawiać o mdłości; marearse: mieć chorobę morską|od mar „morze”
+suspirar|wzdychać|łac. suspirare
+votar|głosować|od voto, łac. votum
+adaptar|dostosować; adaptarse: przystosować się|łac. adaptare „dopasować”
+estudiar|uczyć się, studiować|łac. studium „zapał”
 `;

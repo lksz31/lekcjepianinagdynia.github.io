@@ -7,7 +7,8 @@ Gałąź `claude/villaluna-rodzina`, założona z `main` v=163.
 |---|---|---|---|
 | dom nr 10 z bliska i jego wnętrze; Salvador i Nuria: figury, plan dnia, jedzenie, rozmowy, zarobki | nowe `palomeros*.js`; `cuesta.js`, `cuesta-uklad.js` (przełącznik `RODZINA`); wiersze w `gra.js` i w tabelach mieszkańców | skarpa, (65,4; −13,4) | dom, wnętrze, figury, plan dnia, spotkania i zakupy są; gotowe |
 | Quique i trzecie krzesło w klasie | nowe `escuela-quique.js`, `palomeros-escalones.js`; wiersze w `escuela.js`, `escuela-plan.js`, `refugio.js` | dom nr 10, park za szkołą, La Cuesta | gotowe |
-| pies Bruno, gołębie przy gołębniku | nowe pliki; `palomas.js` | dom nr 10 | czeka |
+| pies Bruno | nowe `perro.js`, `perro-model.js`, `perro-dane.js`; wiersze w `gra.js`, `gatos-model.js`, `gatos.js`, `en-brazos.js`, `palomeros.js`, `zycie.js`, `peticiones.js` | dom nr 10, park, La Cuesta | gotowe |
+| gołębie przy gołębniku | nowe `palomar.js`, `palomar-dane.js`; `palomas.js` | dom nr 10, sznur przed domem Remedios | w pracy |
 | odnawianie domu dzień po dniu, zupa Rosy | `palomeros.js`, `palomeros-dom.js`, `palomeros-plan.js` | dom nr 10 | gotowe: 15 dni gry, pomaga siedmioro sąsiadów, zupa co trzeci dzień |
 
 ## Krok 1: co jest
@@ -26,3 +27,10 @@ Gałąź `claude/villaluna-rodzina`, założona z `main` v=163.
 - Krzesła przed deszczem chowają się i wracają wszystkie, także nowe.
 - `zdania.txt` ma numer 22 w `sluch/robotnik.js`. Lista nagrań: N001–N594, kwestie Quique osobno (czekają na głos dziecka).
 - Niesprawdzone: prawdziwy iPad i telefon, rozpoznawanie nowych zdań z mikrofonu, gra w kilka osób.
+
+## Krok 3: Bruno
+- Pies chodzi za Quique przez cały dzień: do szkoły (na lekcji śpi za krzesłem), na plażę i z powrotem przy liczeniu stopni, pod drabinę. Je z miski przy drzwiach, śpi na kocu. Można go pogłaskać (podstawia grzbiet, brzuch, podaje łapę) i zapytać o niego każdą postać.
+- Rozmowy: Quique, Nuria, Salvador i sąsiedzi. Nowe kwestie: N595–N642 w `sesje/nagrania-rodzina.txt` (Quique osobno). `zdania.txt` ma numer 26 w `sluch/robotnik.js`.
+- Naprawione przy okazji, błędy sprzed tego zadania: `zycie.js` (w dniu roznoszenia gazety, po wejściu do gry w porze pracy Mariny, wszystkie postacie dostawały miejsce NaN i znikały), `peticiones.js` (pytanie «¿Dónde duerme…?» było brane za polecenie «duerme»).
+- Niesprawdzone: prawdziwy iPad i telefon, odsłuch szczekania w grze, rozpoznawanie nowych zdań z mikrofonu, gra w kilka osób.
+- Pomysł poza opisem zadania, do decyzji OP: polecenia dla psa po hiszpańsku («ven», «siéntate», «quieto»). Nie zrobione.
