@@ -156,7 +156,7 @@ słów → głos urządzenia → sam napis.
   (zdanie | temat | znaczenie | słowa pokrewne). Zdanie bez tematu to zdanie od czapy i nie ma dymka.
 - Nowe słowa: tłumaczenie razem z miejscem użycia, pochodzenie w `slownik-origen.js`.
 - Współrzędne: plac około (0, 0), ciocia Rosa (-50, 16), pomost x=73 i z od -62 do -85, latarnia (151, -85) na mogocie, mostek do niej x=151 i z od -58,5 do -74,3 (`mogot.js`), młyn (140, 66),
-  most z=34, dźwig przy klifie nad portem; z plaży na górę prowadzi uliczka la Cuesta (`cuesta-uklad.js`: x 63–82, z od −49 do 5).
+  most z=34, dźwig przy klifie nad portem; z plaży na górę prowadzi uliczka la Cuesta (`cuesta-uklad.js`: x 63–82, z od −49 do 5); krawędzią skarpy idzie ścieżka `BORDE` do mostu, a dolną półką `SENDA` nad rzeką. Dom nr 10 i gołębnik włącza `RODZINA`.
 
 ## Sprawdzanie
 - Uruchom w folderze repozytorium `python3 -m http.server 8124` i otwórz `/index/gry/villaluna/`.
