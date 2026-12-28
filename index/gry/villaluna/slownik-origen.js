@@ -2236,6 +2236,10 @@ la tierra|ziemia|łac. terra
 el tigre|tygrys|gr. tigris
 las tijeras|nożyczki|łac. tonsoriae „do strzyżenia”
 el timbre|dzwonek|gr. tympanon „bęben”
+el auricular|słuchawka|od łac. auricula „uszko”; por. oreja
+la horquilla|widełki; spinka do włosów|zdrobnienie słowa horca „widły”, z łac. furca
+la llamada|telefon (do kogoś), wołanie|od llamar „wołać”, łac. clamare
+la mercancía|towar|od mercante „handlowy”, z łac. mercari „handlować”
 la tinta|atrament|łac. tincta „zabarwiona”
 el tío|wujek|gr. theios
 la tía|ciocia|gr. theia

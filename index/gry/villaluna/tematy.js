@@ -695,6 +695,15 @@ Me duele la mesa.
 ¿Qué madera es la más dura?|la madera dura|twarde drewno|encina roble dura fuerte árbol
 ¿Dónde crecen los álamos?|los álamos|topole|álamo crecen agua árbol río
 ¿Se come el fruto del madroño?|el madroño|drzewo truskawkowe|fruto madroños comer come árbol
+¿Qué tiempo hace ahí?|el tiempo|pogoda|tiempo hace llueve lluvia sol nubes viento
+¿Ha llegado la barca?|la barca|barka|barca barco llegado llegar puerto muelle
+¿Cómo está la lámpara?|la lámpara|lampa|lámpara luz encendida apagada pesa cuerda
+Ya le he dado cuerda a la lámpara.|dar cuerda|nakręcić|cuerda manivela lámpara girado pesa
+¿Dónde estás?|¿dónde?|gdzie?|dónde estás casa faro puerto
+¿Me oyes bien?|oír|słyszeć|oyes oigo escuchas bien
+¿Vienes al faro?|venir|przyjść|vienes ven faro venir
+¿Cuándo vuelves a casa?|volver|wracać|cuándo vuelves casa hora
+¿Con quién habla este teléfono?|el teléfono|telefon|teléfono quién cable habla
 `;
 const M=new Map();for(const w of T.trim().split('\n')){const [z,t,pl,kl]=w.split('|');M.set(z.trim(),{t:(t||'').trim(),pl:(pl||'').trim(),kl:(kl||'').trim()})}
 /* zdanie spoza listy: najdłuższe słowo, które coś znaczy */

@@ -1172,3 +1172,4 @@ N1172|ladron|Brea. Damián tapaba con ella los agujeros de los barcos. Llegaron 
 N1173|nico|Ciento treinta y dos. Trini dice ciento treinta, porque salta los que no le gustan.|cuesta-recuerdos.js
 N1174|trini|Un poquito. Yo puse la oreja. Dice: plin. Y luego no dice nada.|cuesta-recuerdos.js
 N1175|maria|Esa no. Está sobre roca dura. Lo demás era barro con ganas de irse.|cuesta-recuerdos.js
+N1176|pedro|Los Caleros hacían cal. Cada primavera le daban otra capa a la casa. La casa engordaba, y ellos no.|cuesta-recuerdos.js
