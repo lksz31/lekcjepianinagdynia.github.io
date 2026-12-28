@@ -56,7 +56,7 @@ window.START={klatka,
   async tytulZnika(){if(faza!=='tytul')return;if(!od){await spij(1300);if(faza!=='tytul')return;const t0=performance.now();await new Promise(k=>{const f=t=>{if(faza!=='tytul')return k();if(rysujTytul(1e6,Math.max(0,t-t0)))requestAnimationFrame(f);else k()};requestAnimationFrame(f)})}if(faza==='tytul'){ciapki=[];plotno.getContext('2d').clearRect(0,0,plotno.width,plotno.height)}},
   /* po kliknięciu: obraz zostaje, a widok powoli idzie w jego głąb, dopóki gra się nie rozrusza */
   czekaj(t){if(!this.kryje())return;if(napis&&t)napis.textContent=t;document.body.classList.add('czeka');if(!od){kor.style.transformOrigin='47% 60%';kor.style.transition='transform 9s cubic-bezier(.2,.45,.4,1)';kor.style.transform='scale(1.07)'}},
-  precz(){document.body.classList.remove('czeka');faza='nic';cancelAnimationFrame(petla);kor.hidden=true},
+  precz(){document.body.classList.remove('czeka');/* karteczka leży poza obrazem startowym, więc sama by nie zniknęła (przy wyłączonych animacjach stała przez cały film) */if(napis)napis.textContent='';faza='nic';cancelAnimationFrame(petla);kor.hidden=true},
   /* tytuł się rozpływa, a potem pędzel odsłania to, co jest pod spodem */
   rozplyn(){if(rozplyw)return rozplyw;if(faza==='nic'||od){this.precz();return rozplyw=Promise.resolve()}
     document.body.classList.remove('czeka');if(napis)napis.textContent='';kor.classList.add('caly','znika');faza='znika';cancelAnimationFrame(petla);const t0=performance.now(),f=t=>{if(faza==='znika'&&rysujTytul(1e6,Math.max(0,t-t0)))requestAnimationFrame(f)};if(ciapki.length)requestAnimationFrame(f);

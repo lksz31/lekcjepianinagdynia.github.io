@@ -1,6 +1,7 @@
 /* Życie owadów. Krowi placek przez dziesięć dni: świeży (muchy, żuki toczą z niego kulki), potem jajeczka, larwy, poczwarki, na końcu suchy i już go nie ma;
    larwy wyjadają złotooki. Mrówki wynoszą ziemię ziarnko po ziarnku, więc kopiec z dnia na dzień rośnie, i noszą do niego jedzenie po wspólnej ścieżce.
    Wiek placka, wielkość kopca, droga żuka i mrówek wynikają z zegara gry, więc dwie osoby widzą to samo; muchy i złotooki każdy liczy u siebie. */
+import {stworzCienie,slad} from './cienie-owadow.js';
 import {graj} from './nagrania.js';
 import * as X from './silnik.js';
 import {ziemia,grunt} from './swiat.js';import {GODZ} from './czas.js';import {siatka,kula} from './nidos.js';import {ozywNogi} from './robaczki.js';import {zawczasu} from './zawczasu.js';
@@ -63,6 +64,7 @@ export function stworzInsectos({ja,kam,P,zapisz,poznaj,mow,otwarte=()=>false,cic
   function sciezka(pkt,krok=.05){/* gęsta ścieżka po ziemi: [x,z,y,kierunek] co równy odcinek */const o=[];let sm=0;for(let i=1;i<pkt.length;i++){const [a,b]=pkt[i-1],[c,e]=pkt[i],l=hypot(c-a,e-b);while(o.length*krok<=sm+l){const u=(o.length*krok-sm)/l;o.push([mix(a,c,u),mix(b,e,u)])}sm+=l}
     const w=o.map(([x,z])=>[x,z,ziemia(x,z),0]);for(let i=0;i<w.length;i++){const a=w[max(0,i-1)],b=w[min(w.length-1,i+1)];w[i][3]=atan2(b[0]-a[0],b[1]-a[1])}w.krok=krok;w.dl=(w.length-1)*krok;return w}
   const na=(w,d)=>{const f=kl(d/w.krok,0,w.length-1.001),i=f|0,u=f-i,a=w[i],b=w[i+1];return[mix(a[0],b[0],u),mix(a[1],b[1],u),mix(a[2],b[2],u),a[3]+kat(b[3]-a[3])*u]};
+  let cienie=null,SLAD=null;/* mrówki są za małe na cień od słońca */
   function buduj(){const W3=[0,1,2].map(et=>[0,1,2].map(i=>grupa(()=>placek(et,i))));
     const pl=PLACKI.map((q,i)=>{const [x,z,k]=q,g=new THREE.Group(),et=W3.map(l=>{const c=l[i%3].clone();g.add(c);return c});naZiemi(x,z,i*1.7);g.position.setFromMatrixPosition(m1);g.quaternion.setFromRotationMatrix(m1);scena.add(g);
       const tory=TOCZ.map(([o,l],j)=>{const a=k*PI/180+o,b=[];for(let s0=0;s0<=l+.01;s0+=.12){const f=.10*sin(s0*1.9+i*2+j)*gl(0,.7,s0)+.05*sin(s0*4.3+j*3)*gl(0,.7,s0);b.push([x+sin(a)*(RP+.05+s0)+cos(a)*f,z+cos(a)*(RP+.05+s0)-sin(a)*f])}return sciezka(b)});
@@ -75,12 +77,12 @@ export function stworzInsectos({ja,kam,P,zapisz,poznaj,mow,otwarte=()=>false,cic
       const t=sciezka(pk,.03);return{i,q,x,z,y:ziemia(x,z),g,Z,zr,ax:a,az:b,ile:zi.attributes.position.count,t,n:min(dotyk?26:44,floor(t.dl*2/.13)),co}});
     const mt=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.62,side:THREE.DoubleSide}),pol=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.22,metalness:.25,side:THREE.DoubleSide}),szk=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.25,transparent:true,opacity:.42,side:THREE.DoubleSide,forceSinglePass:true,depthWrite:false}),mgla=new THREE.MeshBasicMaterial({color:0xdfe6ea,transparent:true,opacity:.20,side:THREE.DoubleSide,forceSinglePass:true,depthWrite:false});
     const I=(g,c,mat,nog)=>{let a=null;if(nog){a=new THREE.InstancedBufferAttribute(new Float32Array(c),1);a.setUsage(THREE.DynamicDrawUsage);g.setAttribute('aDr',a);mat=ozywNogi(mat,nog[0],nog[1])}const m=new THREE.InstancedMesh(g,mat,c);m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);m.frustumCulled=false;m.receiveShadow=true;m.count=0;m.visible=false;m.userData={a,n:0,max:c};scena.add(m);return m};
-    const NM=dotyk?70:110;
+    const NM=dotyk?70:110;cienie=stworzCienie(NM);
     M={zuk:I(ZUK(),4,pol,['zuk',[.021,.020,.022]]),kula:I(siatka(d=>{const r=rng(8);d(new THREE.IcosahedronGeometry(1,3),(x,y,z)=>K([0x5a4522,0x4a381a,0x6a532c][floor(h3(floor(x*4),floor(y*4),floor(z*4))*3)]),null);for(let i=0;i<34;i++){const a=i*2.39996,y=1-2*(i+.5)/34,q=sqrt(1-y*y);d(new THREE.CylinderGeometry(.022,.022,.55,4),K(0xb9a45c),new THREE.Matrix4().compose(V(cos(a)*q,y,sin(a)*q).multiplyScalar(.99),new THREE.Quaternion().setFromUnitVectors(UP,V(-sin(a)+r()*.4,(r()-.5),cos(a)).normalize()),V(1,1,1)))}}),4,mt),
       mrowka:I(MROWKA(),NM,mt,['mrowka',[.0045,.011,.0065]]),grudka:I(siatka(d=>d(new THREE.IcosahedronGeometry(.0058,0),K(0xb07c44),null)),40,mt),mucha:I(MUCHA(),12,mt,['mucha',[.0065,.008,.006]]),mSpo:I(siatka((d)=>{const g=skrz(.024,.012,K(0xe8eef2),K(0x6a6f72));for(const q of [-1,1])d(g.clone(),(x,y,z)=>abs(x)>.0052||floor(z*500)%4===0?K(0x7c8386):K(0xeaf0f4),macierz(q*.0052,.0178,.001,-q*.36,.10,-q*.18))}),12,szk),
       mLot:I(siatka(d=>{for(const q of [-1,1])d(new THREE.CircleGeometry(.0145,12,0,PI).rotateX(-PI/2),K(0xffffff),macierz(q*.013,.0165,-.002,q>0?-PI/2-.2:PI/2+.2,0,0))}),14,mgla),larwa:I(LARWA(),40,mt),poczw:I(POCZW(),20,pol),jajka:I(JAJKA(),4,mt),zloto:I(ZLOTO(),3,mt,['zloto',[.0045,.008,.006]]),
       zSkr:I(siatka((d,p2)=>{const g=skrz(.043,.0165,K(0xd6efb8),K(0x5f9a34));d(g,(x,y,z)=>abs(x)>.0068||floor(z*420)%4===0||abs(x)<.0006?K(0x6fae3c):K(0xe2f6cc),null)}),14,szk)};
-    for(const k in LADUNEK)M['l_'+k]=I(LADUNEK[k](),30,mt);M.zuk.castShadow=M.kula.castShadow=M.zloto.castShadow=true;G={pl,kop}}
+    for(const k in LADUNEK)M['l_'+k]=I(LADUNEK[k](),30,mt);SLAD=slad([M.mrowka]);M.zuk.castShadow=M.kula.castShadow=M.zloto.castShadow=true;G={pl,kop}}
   const wstaw=(m,A,dr)=>{const u=m.userData;if(u.n>=u.max)return;m.setMatrixAt(u.n,A);if(u.a)u.a.setX(u.n,dr||0);u.n++};
 
   /* ---------- żuk: lepi kulkę, pcha ją tyłem, wchodzi na nią i patrzy w niebo, zakopuje ---------- */
@@ -138,16 +140,16 @@ export function stworzInsectos({ja,kam,P,zapisz,poznaj,mow,otwarte=()=>false,cic
   /* ---------- mrówki ---------- */
   function mrowki(o,h){const w=o.t,sz=o.sz,dzien=gl(6.2,7.2,h)*gl(21.2,20.4,h),N=floor(o.n*dzien),RM=.30*sz,wys=d=>{const q=d/RM;return q<1?PROFIL(q)*sz:0},v=.052;let nl=0;
     for(let i=0;i<N;i++){const ob=2*w.dl/v,f=(T/ob+i/N+.13*h3(i,o.i,1)/N)%1,tam=f<.5,u=tam?f*2:2-f*2,d=u*w.dl,b=na(w,d),bok=(tam?1:-1)*(.008+.010*h3(i,1,o.i))+.006*sin(d*23+i)+.030*sin(d*3.1+i*1.7)*h3(i,2,2),kk=b[3],x=b[0]+cos(kk)*bok,z=b[1]-sin(kk)*bok,y=wys(d),dy=y+(d<.03?-.006:0),wsp=d<RM?atan2(wys(d+.02)-wys(d-.02),.04):0;if(d<.012)continue;
-      const k=kk+(tam?0:PI)+.35*cos(d*23+i)*.5;naZiemi(x,z,k,1.25,dy,(tam?-1:1)*wsp*.9);wstaw(M.mrowka,m1,d*(tam?1:-1)*.8+i);if(!tam&&h3(i,floor(T/ob+i/N),4)>.12){m2.compose(p.set(0,.0115,.021),q4.setFromEuler(eu.set(.25,h3(i,5,5)*1.4-.7,0)),s.setScalar(.85+.5*h3(i,6,6)));m2.premultiply(m1);wstaw(M['l_'+o.co],m2)}}
-    /* te, które kopią: z ziarnkiem ziemi w górę krateru, na brzeg, i z powrotem */const KOP=floor((dotyk?7:12)*dzien);for(let i=0;i<KOP;i++){const cy=13+h3(i,o.i,7)*7,f=T/cy+i*.37,nr=floor(f),u=f-nr,a=h3(i,nr,o.i+9)*TAU,do_=RM*(.42+.42*h3(i,nr,3)),tam=u<.55,e=tam?u/.55:(1-u)/.45,d=.014+(do_-.014)*e,x=o.x+cos(a)*d,z=o.z+sin(a)*d,kk=atan2(cos(a),sin(a)),wsp=atan2(wys(d+.02)-wys(max(0,d-.02)),.04);naZiemi(x,z,kk+(tam?0:PI)+.3*sin(d*40+i),1.2,wys(d)+.001,(tam?-1:1)*wsp*.9);wstaw(M.mrowka,m1,d*(tam?1:-1)+i);if(tam){m2.makeTranslation(0,.0115,.0195);m2.premultiply(m1);wstaw(M.grudka,m2)}}
+      const k=kk+(tam?0:PI)+.35*cos(d*23+i)*.5;naZiemi(x,z,k,1.25,dy,(tam?-1:1)*wsp*.9);wstaw(M.mrowka,m1,d*(tam?1:-1)*.8+i);cienie.pod(m1,SLAD);if(!tam&&h3(i,floor(T/ob+i/N),4)>.12){m2.compose(p.set(0,.0115,.021),q4.setFromEuler(eu.set(.25,h3(i,5,5)*1.4-.7,0)),s.setScalar(.85+.5*h3(i,6,6)));m2.premultiply(m1);wstaw(M['l_'+o.co],m2)}}
+    /* te, które kopią: z ziarnkiem ziemi w górę krateru, na brzeg, i z powrotem */const KOP=floor((dotyk?7:12)*dzien);for(let i=0;i<KOP;i++){const cy=13+h3(i,o.i,7)*7,f=T/cy+i*.37,nr=floor(f),u=f-nr,a=h3(i,nr,o.i+9)*TAU,do_=RM*(.42+.42*h3(i,nr,3)),tam=u<.55,e=tam?u/.55:(1-u)/.45,d=.014+(do_-.014)*e,x=o.x+cos(a)*d,z=o.z+sin(a)*d,kk=atan2(cos(a),sin(a)),wsp=atan2(wys(d+.02)-wys(max(0,d-.02)),.04);naZiemi(x,z,kk+(tam?0:PI)+.3*sin(d*40+i),1.2,wys(d)+.001,(tam?-1:1)*wsp*.9);wstaw(M.mrowka,m1,d*(tam?1:-1)+i);cienie.pod(m1,SLAD);if(tam){m2.makeTranslation(0,.0115,.0195);m2.premultiply(m1);wstaw(M.grudka,m2)}}
     o.zywe=N>4}
 
-  function tyk(dt,h,dz){if(!G){if(ja.jask)return;buduj()}const cel=(dz*24+h)*GODZ;if(T===null||abs(cel-T)>5)T=cel;else T+=dt+(cel-T-dt)*min(1,dt*.5);for(const k in M)M[k].userData.n=0;
+  function tyk(dt,h,dz){if(!G){if(ja.jask)return;buduj()}const cel=(dz*24+h)*GODZ;if(T===null||abs(cel-T)>5)T=cel;else T+=dt+(cel-T-dt)*min(1,dt*.5);for(const k in M)M[k].userData.n=0;cienie.od();
     const dzienZ=h>7.5&&h<20.5;
     for(const g of G.pl){const od=hypot(g.x-kam.position.x,g.z-kam.position.z),wiek=wiekP(g.q,dz);g.wiek=wiek;g.od=od;g.e=wiek<2?0:wiek<6?1:2;const jest=wiek<8;g.g.visible=jest&&od<45;g.et.forEach((m,i)=>m.visible=i===g.e);g.g.scale.set(1,wiek===7?.6:1,1);for(const c of g.nory)c.visible=false;g.zuki=[];g.larwy=[];if(!jest||od>BLISKO)continue;g.g.updateMatrixWorld();
       if(wiek<=1)tykZuki(g,wiek,dzienZ);tykLarwy(g,wiek,dt);tykMuchy(g,wiek,dt,h>7&&h<20.7);tykZlote(g,wiek,dt,h)}
     for(const o of G.kop){const od=hypot(o.x-kam.position.x,o.z-kam.position.z);o.od=od;o.g.visible=o.zr.visible=od<45;o.sz=.42+.62*rosnie(o.q,dz,h);o.g.scale.set(o.sz,o.sz,o.sz);o.Z.geometry.setDrawRange(0,floor(o.ile/60*(.30+.70*rosnie(o.q,dz,h)))*60);if(od<BLISKO-2)mrowki(o,h);else o.zywe=0}
-    for(const k in M){const m=M[k],u=m.userData;m.count=u.n;m.visible=u.n>0;if(u.n){m.instanceMatrix.needsUpdate=true;if(u.a)u.a.needsUpdate=true}}
+    cienie.do();for(const k in M){const m=M[k],u=m.userData;m.count=u.n;m.visible=u.n>0;if(u.n){m.instanceMatrix.needsUpdate=true;if(u.a)u.a.needsUpdate=true}}
     if(patrze){patrze.t+=dt;const c=patrze.gdzie(),d=c?hypot(c.x-ja.x,c.z-ja.z):9;if(c)patrze.c=c;if(patrze.kon===undefined&&(!c||d>2.3||patrze.t>90||abs(kat(ja.k-patrze.k))+abs(ja.g-patrze.gg)>.38||patrze.t>.7&&hypot(ja.vx||0,ja.vz||0)>.7||otwarte()||ja.ap===2))patrze.kon=patrze.t;if(patrze.kon!==undefined&&patrze.t-patrze.kon>.55)patrze=null}}
 
   /* pochyla się nisko i patrzy z bliska; za żukiem wodzi wzrokiem */

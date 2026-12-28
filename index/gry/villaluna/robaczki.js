@@ -3,7 +3,7 @@
    Kto gdzie mieszka danego dnia, wynika z numeru dnia i miejsca, więc dwie osoby obok siebie widzą to samo. */
 import {THREE,V,scena,grupa,tu,macierz,kl,mix,gl,dotyk,trawaTu,srodekRzeki,lustroRzeki,PLAC,MORZE} from './silnik.js';
 import {ziemia,grunt} from './swiat.js';
-import {zawczasu} from './zawczasu.js';
+import {zawczasu} from './zawczasu.js';import {stworzCienie,slad} from './cienie-owadow.js';
 import {mokroD} from './dorzecze.js';import {jezD,bagD} from './kras.js';
 const {sin,cos,PI,hypot,min,max,abs,atan2,floor}=Math;
 let WZORY=null,klatka=1;const LISTA=[],PULA={},OSOBY=new Map();
@@ -26,7 +26,7 @@ export function ozywNogi(m,n,N=NOGI[n]){if(!N)return m;const k=m.clone(),byl=m.o
 /* zapisuje stworzenie w bieżącym układzie; c – jego wpis ze słowem (kropka idzie razem z nim) */
 export function mieszka(n,m,c,lezy){const M=tu().clone().multiply(m),p=new THREE.Vector3().setFromMatrixPosition(M);const q={n,M,x:p.x,y:p.y,z:p.z,c,lezy,f:abs(p.x*7.3+p.z*3.1)%6.283,widac:0,nr:'s'+LISTA.length};c.p=c.p.clone();c.gdy=()=>q.widac===klatka;LISTA.push(q)}
 const ILE=dotyk?18:32,NAGAT=dotyk?5:7,ZASIEG=dotyk?10:15;
-function pula(n){if(PULA[n])return PULA[n];const g=grupa(WZORY[n][3]),l=[];const aD=new THREE.InstancedBufferAttribute(new Float32Array(NAGAT),1);aD.setUsage(THREE.DynamicDrawUsage);for(const m of g.children){m.geometry.setAttribute('aDr',aD);const i=new THREE.InstancedMesh(m.geometry,ozywNogi(m.material,n),NAGAT);i.frustumCulled=false;i.castShadow=false;i.receiveShadow=true;i.count=0;i.visible=false;scena.add(i);l.push(i)}return PULA[n]={l,ile:0,aD}}
+function pula(n){if(PULA[n])return PULA[n];const g=grupa(WZORY[n][3]),l=[];const aD=new THREE.InstancedBufferAttribute(new Float32Array(NAGAT),1);aD.setUsage(THREE.DynamicDrawUsage);for(const m of g.children){m.geometry.setAttribute('aDr',aD);const i=new THREE.InstancedMesh(m.geometry,ozywNogi(m.material,n),NAGAT);i.frustumCulled=false;i.castShadow=false;i.receiveShadow=true;i.count=0;i.visible=false;scena.add(i);l.push(i)}return PULA[n]={l,ile:0,aD,sl:slad(l)}}
 const h3=(a,b,c)=>{const s=sin(a*127.1+b*311.7+c*74.7)*43758.5453;return s-floor(s)};
 /* kto może wyjść w tym miejscu: rodzaj podłoża i pora dnia (mrówek tu nie ma: chodzą tylko przy mrowiskach, insectos.js) */
 const GAT={
@@ -42,7 +42,7 @@ const KR=1.15;
 const woda=(x,z,y)=>y<MORZE+.1||z>-66&&abs(x-srodekRzeki(z))<10&&y<lustroRzeki(z)+.1||x>10&&x<92&&z>45&&z<92&&(jezD(x,z)<.2||bagD(x,z)<.1);
 export function stworzRobaczki({ja,wewn=()=>null,zlapany=()=>false}){
   /* wzięte w łapę znikają ze swojego miejsca, a odłożone zostają tam, gdzie je położono, do końca dnia (bichos.js) */const wziete=new Set(),luzem=[];let nrL=0;
-  let nast=0,bliskie=[],bylo='';const _m=new THREE.Matrix4(),_q=new THREE.Quaternion(),_e=new THREE.Euler(),_s=V(1,1,1),_p=V(),_l=new THREE.Matrix4();
+  let nast=0,bliskie=[],bylo='';const cienie=stworzCienie(ILE);const _m=new THREE.Matrix4(),_q=new THREE.Quaternion(),_e=new THREE.Euler(),_s=V(1,1,1),_p=V(),_l=new THREE.Matrix4();
   /* goście z trawy: komórki siatki wokół gracza; ta sama komórka tego samego dnia ma tego samego lokatora */
   function zaludnij(dz,noc){const R=dotyk?3.6:5.2,ci=floor(ja.x/KR),cj=floor(ja.z/KR),n=Math.ceil(R/KR),zos=new Set();if(!wewn()&&!ja.jask&&ja.y>ziemia(ja.x,ja.z)-1.6)for(let i=-n;i<=n;i++)for(let j=-n;j<=n;j++){const a=ci+i,b=cj+j,k=a+','+b;const x=(a+.15+.7*h3(a,b,1))*KR,z=(b+.15+.7*h3(a,b,2))*KR;if(hypot(x-ja.x,z-ja.z)>R)continue;zos.add(k);if(OSOBY.has(k))continue;
       const y=ziemia(x,z);if(abs(grunt(x,z,y+.2)-y)>.10||woda(x,z,y)||abs(ziemia(x+.3,z)-ziemia(x-.3,z))>.42||abs(ziemia(x,z+.3)-ziemia(x,z-.3))>.42){OSOBY.set(k,null);continue}const g=podloze(x,z,noc);if(!g||h3(a,b,dz*3.7+5)>g.s){OSOBY.set(k,null);continue}
@@ -67,11 +67,11 @@ export function stworzRobaczki({ja,wewn=()=>null,zlapany=()=>false}){
     case'wisi':return[sin(t*1.7+f)*.05,cos(t*1.1+f)*.05,(q.k0??0)+sin(t*.4+f)*.8,sin(t*2.3+f)*.03,1,0];
     default:return[0,0,q.k0??0,0,1+.03*sin(t*2.1+f),0]}}
   return{
-    tyk(dt,t,dz,noc){nast-=dt;if(nast<=0){nast=.3;const k=dz+'|'+(noc?1:0);if(k!==bylo){bylo=k;OSOBY.clear();wziete.clear();for(let i=luzem.length-1;i>=0;i--)if(hypot(luzem[i].x-ja.x,luzem[i].z-ja.z)>7)luzem.splice(i,1)}zaludnij(dz,noc);wybierz()}klatka++;for(const n in PULA)PULA[n].ile=0;
+    tyk(dt,t,dz,noc){nast-=dt;if(nast<=0){nast=.3;const k=dz+'|'+(noc?1:0);if(k!==bylo){bylo=k;OSOBY.clear();wziete.clear();for(let i=luzem.length-1;i>=0;i--)if(hypot(luzem[i].x-ja.x,luzem[i].z-ja.z)>7)luzem.splice(i,1)}zaludnij(dz,noc);wybierz()}klatka++;cienie.od();for(const n in PULA)PULA[n].ile=0;
       for(const q of bliskie){if(q.n==='cangrejo'&&zlapany(q.nr)||wziete.has(q.nr))continue;const u=pula(q.n),r=krok(q,t,dt);if(u.ile>=NAGAT)continue;q.widac=klatka;q.gora=r?r[3]:0;u.aD.setX(u.ile,q.dr||0);
         if(q.c){if(r){_l.makeRotationFromEuler(_e.set(r[5]*0,r[2]-(q.k0??0),0,'YXZ')).setPosition(r[0],r[3],r[1]);_l.scale(_s.set(1-r[5]*.75,1,r[4]));_m.multiplyMatrices(q.M,_l);if(q.lezy&&(r[0]||r[1])){const x=_m.elements[12],z=_m.elements[14];_m.elements[13]=q.y+(ziemia(x,z)-ziemia(q.x,q.z))}q.c.p.set(_m.elements[12],_m.elements[13]+q.c.r*.4,_m.elements[14])}else _m.copy(q.M)}
         else{q.nowy=min(1,q.nowy+dt*2.5);const x=q.x+r[0],z=q.z+r[1],y=q.y+ziemia(x,z)-ziemia(q.x,q.z)+r[3],e=.16,nx=(ziemia(x+e,z)-ziemia(x-e,z))/(2*e),nz=(ziemia(x,z+e)-ziemia(x,z-e))/(2*e),c=cos(r[2]),s=sin(r[2]);_q.setFromEuler(_e.set(-(nz*c+nx*s),r[2],nx*c-nz*s,'YXZ'));q.px=x;q.py=y;q.pz=z;_m.compose(_p.set(x,y,z),_q,_s.set(q.s*q.nowy*(1-r[5]*.75),q.s*q.nowy,q.s*q.nowy*r[4]))}
-        if(q.n==='cangrejo'){const e=_m.elements;q.kX=e[12];q.kY=e[13];q.kZ=e[14];q.kK=atan2(e[8],e[10])}for(const m of u.l)m.setMatrixAt(u.ile,_m);u.ile++}
+        if(q.n==='cangrejo'){const e=_m.elements;q.kX=e[12];q.kY=e[13];q.kZ=e[14];q.kK=atan2(e[8],e[10])}for(const m of u.l)m.setMatrixAt(u.ile,_m);u.ile++;/* kto siedzi na kwiatku, ścianie albo wisi w powietrzu, nie ma plamki pod sobą */if((!q.c||q.lezy)&&q.n!=='libelula')cienie.pod(_m,u.sl,r?.[3])}cienie.do();
       for(const n in PULA){const u=PULA[n];for(const m of u.l){m.count=u.ile;m.visible=u.ile>0;if(u.ile)m.instanceMatrix.needsUpdate=true}if(u.ile)u.aD.needsUpdate=true}},
     /* co można teraz wziąć w łapę: widać to, jest blisko i akurat nie skacze ani nie fruwa */
     lapalne:Z=>bliskie.filter(q=>Z[q.n]&&q.widac===klatka&&!wziete.has(q.nr)&&q.d<4&&(q.gora||0)<.06),

@@ -20,4 +20,9 @@ export const ZDANIA={
     ['Estoy con las ruedas. Tienen que ser redondas: es lo más difícil.','Robię koła. Muszą być okrągłe: to najtrudniejsze.'],
     ['Lo estoy pintando. No lo toques, que mancha.','Maluję go. Nie dotykaj, bo brudzi.'],
     ['Casi está. Quito los caballetes y es tuyo.','Prawie gotowy. Zabiorę kozły i jest twój.']],
+  /* gdy ktoś podchodzi do Pedra przy robocie, a o bieżącym etapie już słyszał */
+  obok:[
+    ['Un momento, que estaba contando las tablas. Dime.','Chwilę, właśnie liczę deski. Mów.'],
+    ['Este carro va a durar más que yo. Y yo pienso durar mucho.','Ten wóz przetrwa dłużej ode mnie. A mam zamiar żyć długo.'],
+    ['Si una tabla baila, baila el carro entero.','Jeśli rusza się jedna deska, rusza się cały wóz.']],
   gotowe:['Tu carro está listo. Trátalo bien y no hará ruido.','Twój wóz jest gotowy. Dbaj o niego, a nie będzie skrzypiał.']};
