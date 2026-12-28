@@ -23,8 +23,13 @@ Napisy na kamieniach zniknęły razem z literami. Kto usłyszy coś od mieszkań
 
 ## Opuszczone domy (`ruinas.js`, sesja A; kwestie w `ruinas-dane.js`)
 - **Dom przy moście** (64,4; 27): rodzina, która doglądała mostu (on naprawiał deski, ona robiła ser), dwoje dzieci i koza. Wyjechali do fabryki w mieście w latach 60. Dach zawalił się później, od jednej pękniętej dachówki, której nikt nie wymienił. Nazwisk nikt nie podaje.
+- W ścianie od kanionu tego domu jest małe okienko: mieści się w nim cały most. Mostowy liczył przez nie deski.
 - **Kamienne schronienie** (143,4; −36,4): zbudował je Aurelio, ojciec Rosy, bez zaprawy, w jedno lato; spał tam latem z owcami. Zniszczył je piorun.
 - **Dom w lesie** (−88,6; 96,6): węglarz; obok czarna ziemia po mielerzu. Najstarsza ruina, zostały niskie mury i komin.
+
+## Pralnia i wiata mulników (`zapasy.js`, `PRAL`, `COBERTIZO`; zatwierdzone przez OP 28.12)
+- **El lavadero** (23,1; 62) nad jeziorem: woda spływa rynną ze źródełka w zboczu. Od lata 1885 nikt nie pierze przy wodzie do picia.
+- **El cobertizo** (−9; 38,5) między placem a studnią: dawny skład wozów mulników. Został jeden wóz bez koła; przed deszczem stają tam krzesła szkolne.
 
 ## Skarpa nad portem, la Cuesta (`cuesta*.js`; kwestie w `cuesta-recuerdos.js`; zatwierdzone przez OP 27.12)
 - Najstarsza część wsi: pierwszy dom ok. 1790, w 1870 dziesięć domów przy jednej uliczce, w 1956 dwa. Uliczka ma **132 stopnie**.

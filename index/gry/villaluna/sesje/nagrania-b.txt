@@ -1223,3 +1223,11 @@ N1223|kram|Los barcos dejaron de parar por agua. Y un cántaro lleno no cabe en 
 N1224|luis|Aquí no nieva nunca. Por eso esa agua se vendía más cara.|monte-recuerdos.js
 N1225|pedro|Yo. Una tabla para el viento y otra para los curiosos.|monte-recuerdos.js
 N1226|nico|Una montaña con nieve. Trini cobra una chapa por mirar.|monte-recuerdos.js
+N1227|nico|Primero la probó mi padre. Luego cambiamos de rama.|monte-recuerdos.js
+N1228|maria|Porque donde se bebe no se lava. Lo decía mi bisabuela, y su madre, más alto.|monte-recuerdos.js
+N1229|ines|De los muleros. Vendieron las mulas, y el carro no supo irse solo.|monte-recuerdos.js
+N1230|luis|El retrete está fuera. Hay uno cerca del cobertizo.|pytania.js
+N1231|kram|El retrete está fuera. Hay uno cerca del cobertizo.|pytania.js
+N1232|luis|Sí, por favor. Llévalas al cobertizo, debajo del tejado.|refugio-dane.js
+N1233|każda postać|En el lavadero, al lado del lago. Allí se lava y se habla.|pytania.js
+N1234|ines|Para contar las tablas desde la cama. Si faltaba una, él se levantaba. Si faltaban dos, se levantaba de mal humor.|ruinas-dane.js

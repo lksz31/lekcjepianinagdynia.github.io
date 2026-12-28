@@ -983,7 +983,7 @@ echar a volar|odlecieć, wzbić się|echar „rzucać” + a + czasownik znaczy:
 la carrera|wyścig, bieg|od correr „biec”
 la moda|moda|franc. mode, z łac. modus „sposób”
 el moño|kok|niepewne; może od dawnego słowa na wypukłość
-el cobertizo|szopa, zadaszenie|od cubrir „przykrywać”
+el cobertizo|wiata, szopa, zadaszenie|od cubrir „przykrywać”
 la camarera|kelnerka|od cámara „pokój, izba”
 el correo|poczta|od correr „biec”: posłaniec biegł z listem
 el margen|margines, brzeg|łac. margo „brzeg”
@@ -2041,6 +2041,7 @@ el elefante|słoń|łac. elephas, elephantis, z greki
 el rasguño|zadrapanie, rysa|od rasguñar „drapać”; słychać w nim uña „paznokieć”
 la geometría|geometria|gr. geometria: „mierzenie ziemi”
 la bata|fartuch roboczy, kitel; szlafrok|pochodzenie niepewne, być może fr. ouate „wata”
+el cordel|sznurek|z katal. cordell, od corda „lina”
 el nudo|węzeł|łac. nodus
 la verja|furtka, krata|łac. virga „pręt”
 el cerdo|świnia|od cerda „szczecina”

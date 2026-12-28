@@ -5,10 +5,11 @@ import * as W from './swiat.js';
 import {dodajDrabine} from './drabina.js';
 import {W_,kij,obrecz,MIEJSCE} from './obejscia.js';
 import {SZNURY} from './colada-dane.js';
+/* części wozu (woz.js), kamienie i paprocie (krasowe.js) podaje swiat.js: import stąd zapętlałby moduły */let kolo,osG,poprz,vara,deskaG,bokG,przodG,OSI,KOLO,glaz,kepy,paproc;
 import {worekG,DOMY,bezKwiatow} from './izby.js';
 import {REKA} from './pismo.js';
 import {aguamanil} from './retrete.js';
-const {THREE,V,rng,w,tu,macierz,daj,grupa,klocek,decha,walec,toczony,scena,cele,przeszkody,mat,lampy,polac}=X,{sin,cos,PI,abs,min,max,hypot}=Math;
+const {THREE,V,rng,w,tu,macierz,daj,grupa,klocek,decha,walec,toczony,scena,cele,przeszkody,mat,lampy,polac,pek}=X,{sin,cos,PI,abs,min,max,hypot}=Math;
 const kul=(q,a=1,b=1,c=1,n=12)=>new THREE.SphereGeometry(q,n,max(6,n*.7|0)).scale(a,b,c),mix=(a,b,t)=>a+(b-a)*t;
 const DR=0xa8845c,CI=0x6a5038,JA=0xc9a878,r=rng(1946),odc=(k,s=.14)=>new THREE.Color(k).multiplyScalar(1-s/2+r()*s),na=(x,y,z,ry,f,s=1)=>w(macierz(x,y,z,ry,0,0,s),f);
 /* własna losowość ławek przy wychodkach, żeby reszta rzeczy stała tak jak dotąd */const rA=rng(5304),odcA=(k,s=.18)=>new THREE.Color(k).multiplyScalar(1-s/2+rA()*s);
@@ -164,10 +165,37 @@ function wychodek(k,x,z,ry,kol=0xb89a78){const y=min(...[[-.6,-.6],[.6,-.6],[-.6
     {const q=sw(.96,0,.42),dol=y+.10-W.ziemia(q.x,q.z);aguamanil({sz:.602,odc:odcA,S,dol});for(const zz of [.15,.42,.68]){const m=sw(.96,0,zz);przeszkody.push({x:m.x,z:m.z,r:.16})}}
     S('el retrete','wychodek, ustęp',0,1.5,B,.7,{duzy:1});S('el corazón','serce',0,1.45,B+.03,.09,{gdy:()=>o.kat<.2});S('el pestillo','zasuwka',.37,1.02,B+.05,.07,{gdy:()=>o.kat<.2});const ot=()=>o.kat>.7;S('la tapa','pokrywa',.36,.51,-.33,.15,{gdy:ot});S('el papel de periódico','papier gazetowy',-A+.05,.90,-.06,.10,{gdy:ot});S('la cal','wapno',-.36,.23,.30,.12,{gdy:ot})})}
 
-/* ---------- wspólna pralnia: dwa baseny pod dachem, pochyłe kamienie do prania po obu stronach ---------- */
-export const PRAL={x:-9,z:38.5,ry:PI/2+.10};
-function pralnia(){const {x,z,ry}=PRAL,y=W.ziemia(x,z);for(let i=0;i<7;i++)X.WYDEPTANE.push([mix(x,-1.5,i/6),mix(z,36,i/6),1.7]);X.WYDEPTANE.push([x,z,4.6],[x,z-3,2.6],[x,z+3,2.6]);
-  w(macierz(x,y,z,ry),()=>{wytnij(3.2,2.3);const K=0xd8ccb4;daj('mur',klocek(6.4,.5,4.6,.5),0,-.17,0,0,0,0,0xc4b8a0);W.podloga(0,.08,0,6.4,4.6);
+/* ---------- wspólna pralnia nad jeziorem: dwa baseny pod dachem, pochyłe kamienie do prania po obu stronach. Ściana z rurą wchodzi w zbocze; woda spływa do niej
+   drewnianą rynną ze źródełka wyżej. Od 1885 nikt nie pierze przy wodzie do picia, więc pralnia stoi daleko od studni. y – podłoga bez .08.
+   Dawna wiata mulników między placem a studnią (COBERTIZO) ma ten sam dach; tam przed deszczem zanosi się krzesła szkolne (refugio.js). ---------- */
+export const PRAL={x:23.1,z:62,y:1.68,ry:PI-.12},COBERTIZO={x:-9,z:38.5,ry:PI/2+.10},DACH_H=2.75;
+const PX=2.75,PZ=1.95,HS=2.50;
+/* sześć słupów i dach z dachówek */
+function wiata(x,z,y,K){for(const a of [-PX,0,PX])for(const e of [-1,1]){daj('mur',klocek(.30,.30,.30,.9),a,.20,e*PZ,0,0,0,K);daj('drewno',klocek(.15,HS-.3,.15),a,.30+(HS-.3)/2,e*PZ,0,0,0,0x8a6844);const p=sw(a,0,e*PZ);przeszkody.push({x:p.x,z:p.z,r:.17});for(const q of [-1,1])if(abs(a+q)<PX)kij(a,HS-.42,e*PZ,a+q*.40,HS-.02,e*PZ,.036,0x8a6844)}
+    for(const e of [-1,1])daj('drewno',klocek(2*PX+.7,.16,.16),0,HS+.05,e*PZ,0,0,0,0x8a6844);const s=.46,sk=(PZ+.55)/cos(s),top=HS+.13+Math.tan(s)*PZ;for(const a of [-PX,0,PX]){daj('drewno',klocek(.13,.14,2*PZ),a,HS+.17,0,0,0,0,0x80603e);daj('drewno',klocek(.11,top-HS-.2,.11),a,(top+HS)/2,0,0,0,0,0x80603e)}for(let i=0;i<8;i++)for(const q of [-1,1])daj('drewno',klocek(.08,.10,sk-.1),-PX-.2+i*(2*PX+.4)/7,top-Math.tan(s)*(PZ+.55)/2-.02,q*(PZ+.55)/2,0,q*s,0,0x8a6a48);
+    daj('drewno',klocek(2*PX+.7,.14,.14),0,top-.06,0,0,0,0,0x80603e);polac(0,top+.12,0,2*PX+.8,sk,s,0);polac(0,top+.12,0,2*PX+.8,sk,s,PI);W.bryly.push({x,z,r:2.6,h:y+top,id:'pralnia',luz:1})}
+function cobertizo(){const {x,z,ry}=COBERTIZO,y=W.ziemia(x,z),K=0xcfc2a8,q=rng(1902);for(let i=0;i<7;i++)X.WYDEPTANE.push([mix(x,-1.5,i/6),mix(z,36,i/6),1.7]);X.WYDEPTANE.push([x,z,4.6],[x,z-3,2.6],[x,z+3,2.6]);
+  w(macierz(x,y,z,ry),()=>{wytnij(3.2,2.3);daj('mur',klocek(6.4,.5,4.6,.5),0,-.17,0,0,0,0,0xb8ac94);W.podloga(0,.08,0,6.4,4.6);wiata(x,z,y,K);
+    /* stary wóz oparty na dyszlach; jedno koło stoi obok */
+    w(macierz(-1.15,.08,.78,PI/2+.05),()=>w(macierz(0,0,0,0,.215),()=>{osG();poprz();for(const e of [-1,1])vara(e);for(const i of [0,1,2,4,5])deskaG(i,q);bokG(-1,q);przodG(q);w(macierz(OSI,KOLO,0,0,.4),()=>kolo(q))}));
+    for(let i=0;i<4;i++)daj('mur',klocek(.30-i*.02,.10,.26,.9),-1.12+(q()-.5)*.03,.13+i*.10,1.34,(q()-.5)*.4,0,0,odcQ(q,0xb8ab92));
+    w(macierz(1.32,.08+KOLO*.97,1.62,PI/2,0,.17),()=>kolo(q));
+    /* kilka worków i zwinięty sznur */for(const [a,b,k,h] of [[2.15,1.30,.3,1],[2.28,.72,1.9,.9],[1.72,.86,2.6,.82]])w(macierz(a,.08,b,k,0,0,h),()=>{daj('kolor',worekG(),0,0,0,0,0,0,odcQ(q,0xc2ad84))});
+    const D={dal:20};S('el cobertizo','wiata, szopa',0,1.7,0,1.9,{duzy:1,dal:50});S('el carro viejo','stary wóz',-1.1,.7,.78,.55,D);S('la rueda','koło',1.32,.48,1.62,.34,D);S('el saco','worek',2.2,.32,1.05,.32);S('el poste','słup',PX,1.4,PZ,.3,D);
+    const s4=(a,b,c,d,q=.04)=>W.sciana(a,b,c,d,q);s4(-1.75,.78,-.55,.78,.52);s4(-.55,.42,1.15,.42,.08);s4(-.55,1.14,1.15,1.14,.08);s4(1.05,1.62,1.62,1.62,.10);for(const [a,b] of [[2.15,1.30],[2.28,.72],[1.72,.86]]){const p=sw(a,0,b);przeszkody.push({x:p.x,z:p.z,r:.22})}})}
+const odcQ=(q,k,s=.14)=>new THREE.Color(k).multiplyScalar(1-s/2+q()*s);
+/* źródełko w zboczu, rynna z trzech desek na rozwidlonych kijach i ławeczka z kamieni */
+function zrodelko(){const {x,z,y,ry}=PRAL,q=rng(1886);w(macierz(x,y,z,ry),()=>{const XA=-2.52,XB=-5.62,YA=1.235,yz=(a,b=0)=>{const p=sw(a,0,b);return W.ziemia(p.x,p.z)-y},g0=yz(XB),YB=max(YA+.06,g0+.10),L=hypot(XA-XB,YB-YA),k=Math.atan2(YB-YA,XA-XB),sr=[(XA+XB)/2,(YA+YB)/2];w(macierz(sr[0]-.1,0,0),()=>wytnij(1.7,.34));w(macierz(XB-.05,0,0),()=>wytnij(.95,.95));{const p=sw(XB+.3,0,0);X.WYDEPTANE.push([p.x,p.z,1.1])}
+    w(macierz(sr[0],sr[1],0,0,0,-k),()=>{daj('drewno',decha(L,.022,.155),0,0,0,0,0,0,0x7d6648);for(const e of [-1,1])daj('drewno',decha(L,.022,.105),0,.040,e*.076,0,PI/2+e*.22,0,odcQ(q,0x8a7254));daj('pralWoda',new THREE.PlaneGeometry(L-.02,.135).rotateX(-PI/2),0,.042,0)});
+    for(const u of [.30,.74]){const a=mix(XA,XB,u),h=mix(YA,YB,u)-.03,g=yz(a);if(h-g>.12){for(const e of [-1,1])kij(a,g-.15,e*.20,a,h+.05,-e*.10,.024,0x7a5f42,'kora');daj('lina',obrecz(.040,.009,12).rotateX(PI/2),a,mix(g,h,.70),0,0,0,0,0xc4ae86)}}
+    /* otwór w zboczu, kamienie dookoła i woda */daj('kolor',kul(.23,1,.9,1.2,14),XB-.20,YB-.01,0,0,0,0,0x1c2420);daj('pralWoda',new THREE.CircleGeometry(.24,18).rotateX(-PI/2),XB+.02,YB+.048,0);
+    for(const [a,h,b,s,kk] of [[-.34,.20,0,.34,.80],[-.20,.02,-.34,.27,.85],[-.20,.00,.35,.29,.80],[-.62,.16,-.36,.33,.85],[-.60,.10,.42,.30,.75],[.10,-.14,-.27,.15,.80],[.13,-.16,.27,.14,.85],[.02,-.20,0,.19,.70],[.36,-.24,.36,.10,.70]])glaz(q,XB+a,YB+h,b,s,q()<.5?0xc9c2ae:0xb7ae98,kk);
+    const pr=[];for(const [a,b,s] of [[-.05,-.62,.62],[-.10,.66,.70],[-.55,-.72,.80],[-.62,.78,.74],[-.95,.05,.66],[.42,.52,.48]]){const p=sw(XB+a,0,b);pr.push([p.x,W.ziemia(p.x,p.z)-.03,p.z,q()*6,s,s*.95])}kepy(pr,paproc(q),0xffffff,.1);
+    S('el manantial','źródło',XB+.05,YB+.10,0,.32,{dal:22});S('el canal','rynna, kanał',sr[0],sr[1]+.06,0,.30,{dal:18});
+    W.sciana(XA-.1,0,XB-.2,0,.14);for(const e of [-.36,.36]){const p=sw(XB-.2,0,e);przeszkody.push({x:p.x,z:p.z,r:.30})}})}
+function pralnia(){const {x,z,ry,y}=PRAL;for(let i=0;i<7;i++)X.WYDEPTANE.push([mix(x-1.5,8,i/6),mix(z-3.4,50,i/6),1.5]);X.WYDEPTANE.push([x-.6,z-.2,4.4],[x-1,z-3.4,2.4],[x-2.2,z+3,2.2]);zrodelko();
+  w(macierz(x,y,z,ry),()=>{wytnij(3.75,2.95);const K=0xd8ccb4;daj('mur',klocek(6.4,.9,4.6,.5),0,-.37,0,0,0,0,0xc4b8a0);W.podloga(0,.08,0,6.4,4.6);
+    /* stopień dookoła, od strony wsi i jeziora */daj('mur',klocek(7.1,.6,5.5,.5),.05,-.50,0,0,0,0,0xb5a98f);W.podloga(.05,-.20,0,7.1,5.5);
     // basen: długi do mydlenia, krótki do płukania; woda płynie z krótkiego
     const L=4.2,B=1.34,H=.74,T=.18,x0=-L/2,xs=x0+1.25,sc=(a,h,b,cx,cz,k=K)=>daj('mur',klocek(a,h,b,.8),cx,.08+h/2,cz,0,0,0,k);for(const e of [-1,1])sc(L,H-.10,T,0,e*(B/2-T/2));for(const cx of [x0+T/2,L/2-T/2])sc(T,H,B,cx,0);sc(T,H-.06,B-2*T,xs,0);
     for(const e of [-1,1])for(let i=0;i<6;i++){const xx=x0+.20+i*.76;daj('gladki',klocek(.72,.07,.46),xx+.0,.08+H-.09,e*(B/2-.09),0,e*.30,0,odc(0xe4dccb,.08));for(let j=0;j<5;j++)daj('gladki',klocek(.60,.012,.020),xx,.08+H-.045-.022*(j-2)*.62*-1*-1+(j-2)*-.0,e*(B/2-.09)+(j-2)*.07*e,0,e*.30,0,0xc8bfae)}
@@ -176,10 +204,7 @@ function pralnia(){const {x,z,ry}=PRAL,y=W.ziemia(x,z);for(let i=0;i<7;i++)X.WYD
     // ściana z rurą, z której leci woda
     sc(.34,1.55,1.6,x0-.32,0,0xcfc2a8);daj('mur',klocek(.46,.10,1.76,.8),x0-.32,1.67,0,0,0,0,K);daj('metal',walec(.030,.030,.34,12).rotateZ(PI/2),x0-.02,1.16,0,0,0,0,0xa07848);kij(x0+.12,1.16,0,x0+.15,1.10,0,.032,0xa07848,'metal');{const g=new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V(x0+.15,1.10,0),V(x0+.20,.98,0),V(x0+.225,.82,0),V(x0+.235,.66,0)]),14,.017,8);daj('szklo',g,0,0,0,0,0,0,0xd8f0f8)}Z.kran=sw(x0+.23,.7,0);
     daj('kolor',kul(.05,1.6,.18,1.6,12),x0+.24,.67,0,0,0,0,0xf4fafa);
-    // sześć słupów i dach z dachówek
-    const PX=2.75,PZ=1.95,HS=2.50;for(const a of [-PX,0,PX])for(const e of [-1,1]){daj('mur',klocek(.30,.30,.30,.9),a,.20,e*PZ,0,0,0,K);daj('drewno',klocek(.15,HS-.3,.15),a,.30+(HS-.3)/2,e*PZ,0,0,0,0x8a6844);const p=sw(a,0,e*PZ);przeszkody.push({x:p.x,z:p.z,r:.17});for(const q of [-1,1])if(abs(a+q)<PX)kij(a,HS-.42,e*PZ,a+q*.40,HS-.02,e*PZ,.036,0x8a6844)}
-    for(const e of [-1,1])daj('drewno',klocek(2*PX+.7,.16,.16),0,HS+.05,e*PZ,0,0,0,0x8a6844);const s=.46,sk=(PZ+.55)/cos(s),top=HS+.13+Math.tan(s)*PZ;for(const a of [-PX,0,PX]){daj('drewno',klocek(.13,.14,2*PZ),a,HS+.17,0,0,0,0,0x80603e);daj('drewno',klocek(.11,top-HS-.2,.11),a,(top+HS)/2,0,0,0,0,0x80603e)}for(let i=0;i<8;i++)for(const q of [-1,1])daj('drewno',klocek(.08,.10,sk-.1),-PX-.2+i*(2*PX+.4)/7,top-Math.tan(s)*(PZ+.55)/2-.02,q*(PZ+.55)/2,0,q*s,0,0x8a6a48);
-    daj('drewno',klocek(2*PX+.7,.14,.14),0,top-.06,0,0,0,0,0x80603e);polac(0,top+.12,0,2*PX+.8,sk,s,0);polac(0,top+.12,0,2*PX+.8,sk,s,PI);W.bryly.push({x,z,r:2.6,h:y+top,id:'pralnia',luz:1});
+    wiata(x,z,y,K);
     // rzeczy: kosze, deska do prania, mydło, wiadro, szczotka
     const kosz=(a,b,f)=>na(a,.08,b,r()*3,()=>{for(let i=0;i<8;i++)daj('drewno',obrecz(.20+i*.008,.014,24).rotateX(PI/2),0,.02+i*.026,0,0,0,0,odc(0xc8a468,.2));daj('kolor',walec(.20,.19,.02,20),0,.02,0,0,0,0,0xa88450);for(const e of [-1,1])daj('drewno',obrecz(.055,.012,12,PI),e*.262,.21,0,PI/2,0,0,0xb08a50);f()}),
       szmatki=l=>{for(let i=0;i<l.length;i++)daj('kolor',kul(.12,1+r()*.4,.42,.9+r()*.3,12),(r()-.5)*.14,.17+i*.045,(r()-.5)*.14,r()*6,(r()-.5)*.5,(r()-.5)*.5,l[i])};
@@ -187,16 +212,16 @@ function pralnia(){const {x,z,ry}=PRAL,y=W.ziemia(x,z);for(let i=0;i<7;i++)X.WYD
     na(.35,.73,.56,.3,()=>daj('kolor',klocek(.11,.05,.07),0,.035,0,0,0,0,0xc8a850));na(1.05,.74,-.56,1.2,()=>{daj('drewno',klocek(.15,.022,.055),0,.045,0,0,0,0,0xc09a68);for(let i=0;i<18;i++)daj('kolor',walec(.003,.003,.022,4),-.06+(i%6)*.024,.024,-.016+(i/6|0)*.016,0,0,0,0xe8d8a8)});
     na(1.72,.08,-1.45,.4,()=>{daj('metal',toczony([[0,0],[.11,0],[.15,.25],[.155,.255],[.145,.255],[.105,.015],[0,.015]],22),0,0,0,0,0,0,0xaab4bc);daj('zelazo',obrecz(.15,.006,20,PI),0,.25,0,0,.9,0);daj('szyba',new THREE.CircleGeometry(.135,20).rotateX(-PI/2),0,.20,0,0,0,0,0x8ab0b8)});{const p=sw(1.72,0,-1.45);przeszkody.push({x:p.x,z:p.z,r:.16})}
     w(macierz(L/2+.30,.08,.45,-.3,-.16,0),()=>{daj('drewno',klocek(.36,.62,.03),0,.40,0,0,0,0,0xc8a070);for(let i=0;i<10;i++)daj('metal',walec(.012,.012,.28,8).rotateZ(PI/2),0,.22+i*.036,.018,0,0,0,0xb8c0c6);for(const e of [-1,1])daj('drewno',klocek(.035,.72,.035),e*.165,.36,0,0,0,0,0xb08858)});
-    // sznur na pranie na słońcu, za dachem; co na nim wisi, liczy colada.js
-    const SX=[-2.4,2.4],SZ=3.5,YS=SX.map(a=>{const p=sw(a,0,SZ),g=W.ziemia(p.x,p.z)-y;kij(a,g-.2,SZ,a,g+1.30,SZ,.045,0xa88a68,'kora');przeszkody.push({x:p.x,z:p.z,r:.10});return g+1.20}),ly=t=>mix(YS[0],YS[1],t)-.05*sin(t*PI);{const pp=[];for(let i=0;i<=12;i++)pp.push(V(mix(SX[0],SX[1],i/12),ly(i/12),SZ));daj('lina',new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pp),24,.008,6),0,0,0,0,0,0,0xe8dcc0);SZNURY.pral={a:sw(SX[0],YS[0],SZ),b:sw(SX[1],YS[1],SZ),zw:.05};{const {a:p,b:q}=SZNURY.pral;W.sciany.push({x1:p.x,z1:p.z,x2:q.x,z2:q.z,r:.08,y:p.y-1.2})}}
     // słowa
     const D={dal:18};S('el lavadero','wspólna pralnia',0,1.6,0,1.9,{duzy:1,dal:50});S('la pila','kamienny basen',1.0,.55,B/2,.5,D);S('el caño','rura, z której leci woda',x0+.05,1.16,0,.13);S('el chorro','strumień wody',x0+.22,.90,0,.13);S('la espuma','piana',.7,.62,.1,.24);S('la piedra de lavar','kamień do prania',-.10,.80,B/2-.09,.26);S('el jabón','mydło',.35,.78,.56,.07);S('el cepillo','szczotka',1.05,.79,-.56,.09);S('la ropa sucia','brudne ubrania',1.35,.32,1.62,.22);S('el cesto','kosz (wiklinowy)',-.65,.20,-1.62,.24);S('el cubo','wiadro',1.72,.22,-1.45,.16);S('la tabla de lavar','tara do prania',L/2+.30,.48,.45,.24);S('el poste','słup',PX,1.4,PZ,.3,D);
-    S('el tendedero','sznur na pranie',SX[1]-.06,YS[1]+.04,SZ,.22);S('el charco','kałuża',-.9,.10,1.25,.24);daj('szyba',kul(.24,1.4,.02,.8,16),-.9,.085,1.25,.4,0,0,0x8aa8a8);
+    S('el charco','kałuża',-.9,.10,1.25,.24);daj('szyba',kul(.24,1.4,.02,.8,16),-.9,.085,1.25,.4,0,0,0x8aa8a8);
     const s4=(a,b,c,d,q=.04)=>W.sciana(a,b,c,d,q);s4(x0-.4,-.5,x0-.4,.5,.25);s4(x0,-B/2+.1,L/2,-B/2+.1,.18);s4(x0,B/2-.1,L/2,B/2-.1,.18);s4(x0,0,L/2,0,.4);
     // miejsca do pracy: naprzeciwko siebie, żeby dało się gadać
     const m=(n,a,b,k,h=.08)=>{const p=sw(a,.08,b),q=sw(a+sin(k),.08,b+cos(k));MIEJSCE[n]={x:p.x,z:p.z,k:Math.atan2(q.x-p.x,q.z-p.z),y:h}};m('pral1',-.10,1.12,PI,.33);m('pral2',.55,-1.12,0);
     // podest dla niższych: z desek na dwóch belkach
-    w(macierz(-.10,.08,1.16),()=>{for(const q of [-1,1])daj('drewno',klocek(.09,.22,.52),q*.34,.11,0,0,0,0,0x6b4c32);for(let i=0;i<4;i++)daj('drewno',decha(.94,.032,.135),0,.235,-.21+i*.14,0,0,0,odc(0x9a7a54));S('la tarima','podest z desek',.30,.22,.18,.18)});Z.pral=sw(.35,.85,0)})}
+    w(macierz(-.10,.08,1.16),()=>{for(const q of [-1,1])daj('drewno',klocek(.09,.22,.52),q*.34,.11,0,0,0,0,0x6b4c32);for(let i=0;i<4;i++)daj('drewno',decha(.94,.032,.135),0,.235,-.21+i*.14,0,0,0,odc(0x9a7a54));S('la tarima','podest z desek',.30,.22,.18,.18)});Z.pral=sw(.35,.85,0)});
+  /* sznur na pranie na słońcu, na równej trawie przed pralnią; co na nim wisi, liczy colada.js */
+  const A=[21.3,53.6],B=[21.5,58.4],YS=[A,B].map(([a,b])=>{const g=W.ziemia(a,b);kij(a,g-.2,b,a,g+1.30,b,.045,0xa88a68,'kora');przeszkody.push({x:a,z:b,r:.10});return g+1.20}),pp=[];for(let i=0;i<=12;i++)pp.push(V(mix(A[0],B[0],i/12),mix(YS[0],YS[1],i/12)-.05*sin(i/12*PI),mix(A[1],B[1],i/12)));daj('lina',new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pp),24,.008,6),0,0,0,0,0,0,0xe8dcc0);SZNURY.pral={a:V(A[0],YS[0],A[1]),b:V(B[0],YS[1],B[1]),zw:.05};W.sciany.push({x1:A[0],z1:A[1],x2:B[0],z2:B[1],r:.08,y:YS[0]-1.2});S('el tendedero','sznur na pranie',B[0],YS[1]+.04,B[1]-.06,.22);for(const u of [.2,.5,.8])X.WYDEPTANE.push([mix(A[0],B[0],u)-.4,mix(A[1],B[1],u),1.2])}
 
 /* ---------- drzwi od strychu i kratki piwnic przy innych domach ---------- */
 /* stryszek pod dachem: drzwiczki w szczycie, nad nimi belka z bloczkiem, którym wciąga się worki; w środku klapa w suficie */
@@ -234,9 +259,9 @@ function domyWsi(){for(const id in SZCZYT){const D=DOMY[id],e=SZCZYT[id],{wy,sz}
 /* trawa i kwiaty nie rosną przez kamienną podłogę ani w wychodku */
 const BEZ=[];const wytnij=(a,b)=>{const m=tu().clone().invert();X.WYCIETE.push({m:m.elements,a,b});BEZ.push({m,a,b})};
 
-export function zapasy(){w(DOM(),()=>{piwnica();strych();umywalka()});
+export function zapasy(czesci){({kolo,osG,poprz,vara,deskaG,bokG,przodG,OSI,KOLO,glaz,kepy,paproc}=czesci);w(DOM(),()=>{piwnica();strych();umywalka()});
   {const C=W.CIOCIA,c=cos(C.ry),s=sin(C.ry),lz=(x,z)=>[C.x+x*c+z*s,C.z-x*s+z*c],[a,b]=lz(-3.4,-7.6);wychodek('rosa',a,b,C.ry+PI/2-.2)}
-  pralnia();wychodek('pral',-17,34.5,1.9,0xa89a80);wychodek('taller',24,18.5,-2.5,0xb09070);domyWsi();
+  pralnia();X.osobneR(1902,cobertizo);wychodek('pral',-17,34.5,1.9,0xa89a80);wychodek('taller',24,18.5,-2.5,0xb09070);domyWsi();
   // za domami na północy, przy domu młynarzy i pod skarpą w porcie
   wychodek('norte',22,-16.5,-PI/2,0xa8b0a0);wychodek('molino',151,66.3,-PI/2+.06,0xc0a888);wychodek('puerto',69,-50.6,PI-.12,0xc8c0b0);wychodek('palomar',60.0,-25.3,-.5,0xc4a878);
   bezKwiatow(k=>BEZ.some(q=>{const p=V(k.x,0,k.z).applyMatrix4(q.m);return abs(p.x)<q.a+.1&&abs(p.z)<q.b+.1}))}

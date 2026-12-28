@@ -6,7 +6,8 @@ export const RUDAS={
  pedro:[['p2','puente','¿Por qué se cayó el tejado de la casa del puente?','Dlaczego zawalił się dach domu przy moście?','Se rompió una teja y nadie la cambió. El agua hizo lo demás.','Pękła jedna dachówka i nikt jej nie wymienił. Resztę zrobiła woda.'],
   ['p3','puente','¿Se puede arreglar esa casa?','Czy da się naprawić ten dom?','Todo se puede arreglar. Pero primero alguien tiene que querer vivir en ella.','Wszystko da się naprawić. Ale najpierw ktoś musi chcieć w nim zamieszkać.','p2']],
  paco:[['p4','puente','¿De quién es la higuera de la casa rota?','Czyj jest figowiec w zniszczonym domu?','De los pájaros. Nadie la plantó. Coge los higos blandos, los duros no saben a nada.','Ptaków. Nikt go nie sadził. Bierz miękkie figi, twarde nie mają smaku.']],
- ines:[['p5','puente','¿Adónde se fueron los de la casa del puente?','Dokąd wyjechali ci z domu przy moście?','A la ciudad, a una fábrica. Aquí había puente, pero no había trabajo.','Do miasta, do fabryki. Tu był most, ale nie było pracy.']],
+ ines:[['p5','puente','¿Adónde se fueron los de la casa del puente?','Dokąd wyjechali ci z domu przy moście?','A la ciudad, a una fábrica. Aquí había puente, pero no había trabajo.','Do miasta, do fabryki. Tu był most, ale nie było pracy.'],
+  ['p9','puente','¿Para qué es el ventanuco de la casa del puente?','Po co jest to małe okienko w domu przy moście?','Para contar las tablas desde la cama. Si faltaba una, él se levantaba. Si faltaban dos, se levantaba de mal humor.','Żeby liczyć deski z łóżka. Gdy brakowało jednej, on wstawał. Gdy brakowało dwóch, wstawał w złym humorze.','p5']],
  luis:[['p6','puente','¿Qué son las muescas de la puerta?','Co to za nacięcia przy drzwiach?','Dos niños que crecían. El pequeño casi alcanza al mayor. Y ahí se acaban las muescas.','Dwoje dzieci, które rosły. Młodsze prawie dogania starsze. I tam nacięcia się kończą.'],
   ['p7','puente','¿Por qué se fue tanta gente?','Dlaczego wyjechało tylu ludzi?','Primero se fue uno, y mandó dinero. Después se fueron los que vieron el dinero.','Najpierw wyjechał jeden i przysłał pieniądze. Potem wyjechali ci, którzy te pieniądze zobaczyli.','p6']],
  nico:[['p8','puente','¿Juegas en la casa rota?','Bawisz się w tym zniszczonym domu?','Mi madre dice que dentro no, porque se cae. Así que juego en la puerta. Que ya se ha caído.','Mama mówi, że w środku nie, bo się wali. Więc bawię się na drzwiach. One już się przewróciły.']],
@@ -18,6 +19,8 @@ export const RUDAS={
  duende:[['c3','carbon','¿Hay alguien en la casa del bosque?','Czy ktoś jest w domu w lesie?','Sí, un roble. Entró muy pequeño y ahora no cabe por la puerta.','Tak, dąb. Wszedł całkiem mały, a teraz nie mieści się w drzwiach.']]};
 /* co osoba grająca myśli na miejscu: krótkie zdania, bez zdradzania płci */
 export const MYSLI={
+ ventanuco:['El puente entero cabe en este ventanuco.','Cały most mieści się w tym okienku.'],
+ ventanoche:['De noche las tablas no se cuentan. Se oyen.','W nocy desek się nie liczy. Słychać je.'],
  muescas:['Doce muescas. Aquí crecían dos niños.','Dwanaście nacięć. Rosło tu dwoje dzieci.'],
  raya:['Una raya de carbón. Ahora también estoy yo.','Kreska węglem. Teraz jestem tu i ja.'],
  miraya:['Mi raya sigue aquí. Al lado de los dos niños.','Moja kreska wciąż tu jest. Obok tych dwojga dzieci.'],

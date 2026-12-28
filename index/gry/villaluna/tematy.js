@@ -303,6 +303,7 @@ Hasta mañana.|mañana|jutro|hasta adiós
 ¿Se puede arreglar esa casa?|arreglar|naprawić|arreglar casa puente
 ¿De quién es la higuera de la casa rota?|la higuera|figowiec|higos higuera casa rota
 ¿Adónde se fueron los de la casa del puente?|marcharse|wyjechać|adónde fueron casa puente
+¿Para qué es el ventanuco de la casa del puente?|el ventanuco|małe okienko|ventanuco ventana puente para qué
 ¿Qué son las muescas de la puerta?|las muescas|nacięcia|muescas puerta marcas
 ¿Por qué se fue tanta gente?|marcharse|wyjechać|fue gente ciudad
 ¿Juegas en la casa rota?|jugar|bawić się|juegas jugar casa rota
@@ -332,6 +333,9 @@ Hasta mañana.|mañana|jutro|hasta adiós
 ¿Quién plantó el árbol grande del columpio?|el árbol grande|wielkie drzewo|plantó árbol grande columpio quién
 ¿Cuántos años tiene el ficus?|el ficus|figowiec|años ficus cuántos
 ¿Quién hizo el columpio del árbol?|el columpio|huśtawka|columpio árbol hizo quién
+¿Por qué se lava tan lejos del pozo?|el lavadero|pralnia|lava lejos pozo
+¿De quién es el carro del cobertizo?|el cobertizo|wiata|carro cobertizo quién
+¿Es segura la cuerda del lago?|la cuerda|lina|segura cuerda lago
 ¿De quién es el aguacate?|el aguacate|awokado|aguacate quién
 ¿Por qué es roja la savia del drago?|la savia|sok drzewa|savia roja drago
 ¿Qué hace una palmera aquí?|la palmera|palma (drzewo)|palmera aquí hace
