@@ -5,7 +5,7 @@ import {deszczDnia} from './lluvia.js';
 const {sin,cos,PI,atan2,floor}=Math,kat=(a,b)=>atan2(b.x-a.x,b.z-a.z);
 /* stolik przed warsztatem Pedra. Remedios siedzi tyłem do morza, Pedro naprzeciwko, przodem do pomostu; krzesło Teresy stoi z boku i jest puste */
 export const KAWA={x:23.0,z:24.2,h:16.3,rem:{x:23.0,z:23.42,k:0},pedro:{x:23.0,z:24.98,k:PI},teresa:{x:22.18,z:24.26,k:PI/2}};
-/* skraj klifu, z którego Paco i Inés patrzą na zachód słońca */
+/* skraj klifu, z którego Paco i Inés patrzą wieczorem na morze */
 export const MIRADOR={x:12,z:-34.4,k:PI};
 const siad=(m,bok,s)=>({x:m.x+cos(m.k)*bok,z:m.z-sin(m.k)*bok,k:m.k,siad:{x:m.x,z:m.z,k:m.k,s}});
 export const kawaDnia=dz=>dz%2===0;

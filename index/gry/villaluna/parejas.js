@@ -19,8 +19,8 @@ WIEDZA.remedios={...WIEDZA_R,esc:ESC_R,diez:DIEZ_R};RETRETE.remedios='puerto';fo
 const gl=(a,b,x)=>{const t=kl((x-a)/(b-a),0,1);return t*t*(3-2*t)},kul=(q,a=1,b=1,c=1,n=14)=>new THREE.SphereGeometry(q,n,max(6,n*.7|0)).scale(a,b,c);
 /* ---------- podwórko domu numer 5: x w prawo od drzwi, z w stronę uliczki ---------- */
 const D5=DZIALKI.find(d=>d.n==='caly'),F5=D5.gl/2,p5=(x,z,k,o={})=>({x:D5.x+x*cos(D5.k)+z*sin(D5.k),z:D5.z-x*sin(D5.k)+z*cos(D5.k),k:k+D5.k,y:0,podl:D5.y,dokl:1,...o});
-/* skrzynka przed kamienną ławką: patrzy się z niej na młyn, a morze ma się za plecami */
-const ZYDEL=()=>p5(-1.35,F5+1.05,-.75,{y:.36});
+/* kamienna ławka pod oknem (stoi w cuesta.js): patrzy się z niej w stronę młyna, a morze ma się za plecami; dalej od ściany jest już bruk uliczki, wyższy od podwórka */
+const ZYDEL=()=>p5(-1.3,F5+.40,-.45,{y:.51});
 const barr=ZAJECIA.maria.find(z=>z.m==='maria2'),siec=ZAJECIA.mar.find(z=>z.m==='mar2'),zd=n=>({m:'par_'+n,v:CZYN_R[n][0],zd:CZYN_R[n].slice(1)});
 const RUCH={remendar:{...siec,...zd('remendar')},barrer:{...barr,...zd('barrer')},
  regar:{...zd('regar'),k:[-.15,.52,.52],rz:{jarra(){daj('gladki',toczony([[0,0],[.05,0],[.066,.07],[.046,.14],[.056,.17],[.044,.165],[0,.13]],18),0,-.08,0,0,0,0,0x3f6f8c)}},r(t,u){const s=sin(t*1.3);u.jarra.position.set(-.13,.58,.36);u.jarra.rotation.x=.72+.12*s;u.chwyt(2,0,.02,-.05,u.jarra);return{l:-.15,p:-1.3,poch:.18}}},
