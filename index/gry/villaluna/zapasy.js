@@ -238,7 +238,7 @@ export function zapasy(){w(DOM(),()=>{piwnica();strych();umywalka()});
   {const C=W.CIOCIA,c=cos(C.ry),s=sin(C.ry),lz=(x,z)=>[C.x+x*c+z*s,C.z-x*s+z*c],[a,b]=lz(-3.4,-7.6);wychodek('rosa',a,b,C.ry+PI/2-.2)}
   pralnia();wychodek('pral',-17,34.5,1.9,0xa89a80);wychodek('taller',24,18.5,-2.5,0xb09070);domyWsi();
   // za domami na północy, przy domu młynarzy i pod skarpą w porcie
-  wychodek('norte',22,-16.5,-PI/2,0xa8b0a0);wychodek('molino',151,66.3,-PI/2+.06,0xc0a888);wychodek('puerto',69,-50.6,PI-.12,0xc8c0b0);
+  wychodek('norte',22,-16.5,-PI/2,0xa8b0a0);wychodek('molino',151,66.3,-PI/2+.06,0xc0a888);wychodek('puerto',69,-50.6,PI-.12,0xc8c0b0);wychodek('palomar',60.0,-25.3,-.5,0xc4a878);
   bezKwiatow(k=>BEZ.some(q=>{const p=V(k.x,0,k.z).applyMatrix4(q.m);return abs(p.x)<q.a+.1&&abs(p.z)<q.b+.1}))}
 
 /* co mówi gospodarz, kiedy ktoś zagląda do jego zapasów */

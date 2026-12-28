@@ -16,7 +16,7 @@ import {KLIENCI_LUZ} from './velas-dane.js';
 import {ODBIOR,zlecenie} from './costura-dane.js';import {zlozone} from './costura.js';
 import {CENA} from './cocina-dane.js';
 import {ksztalt} from './bultos.js';
-import {clases} from './escuela.js';
+import {clases} from './escuela.js';import {spotkaniaP} from './palomeros-plan.js';
 import {MESA,KRZESLA,stworzMese,nakrycie} from './mesa.js';
 const {THREE,V,daj,grupa,scena,mix,w,macierz}=X,{sin,cos,PI,abs,min,max,hypot,atan2,exp,floor}=Math;
 const kat=(a,b)=>atan2(b.x-a.x,b.z-a.z),przed=(m,d,a=0)=>({x:m.x+sin(m.k+a)*d,z:m.z+cos(m.k+a)*d}),PRZERWA=9;
@@ -57,6 +57,7 @@ function reszta(dz){const l=[],d3=dz%3,d2=dz%2,E=(n,h,m,o={})=>l.push({n,h0:h,m,
     /* wczoraj uszyte u Rosy (costura.js): właściciel przychodzi, płaci i zabiera */{const z=zlecenie(dz-1);U('rosa',z.kto,z.h,uDrzwi('rosa',z.kto,1.35,.3))}}
   /* kolacja w domu młynarzy: każdy siedzi na swoim krześle, nikogo tam nie trzeba prowadzić */
   E('cena',20.80,Object.fromEntries(['nico','trini','benito','carmen'].map(i=>[i,{x:0,z:0,k:0,siad:1}])),{w:CENA,wDomu:1,ile:1});
+  /* rodzina z domu nr 10 */{const L=ZAJECIA.kram[0],p=przyMiejscu(L),k={x:-5.75,z:7.55};spotkaniaP(dz,E,uDrzwi,p&&(kto=>({kram:{...p,stoi:1},[kto]:{...k,k:kat(k,p)}})))}
   for(const e of l)if(!e.clase)rozpisz(e,dz);
   return l}
 const NOWE=['chocolate','jabon','hilo','canica','sardina','dorada'];
