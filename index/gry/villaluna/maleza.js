@@ -72,7 +72,7 @@ function posadz(){const l=[],r=rng(20127),plasko=(x,z,d,m)=>{const y=ziemia(x,z)
   /* w słońcu, niedaleko dróg */
   for(const [k,ile,o,od,do_,pl] of[['retama',18,9,2.6,24,.45],['jara',14,8,2.4,20,.40],['cardo',18,7,1.7,16,.35],['diente',26,5,1.5,12,.22],['trebol',18,6,1.6,14,.18]])for(let n=0,t=0;n<ile&&t<2600;t++){const x=-118+r()*165,z=-52+r()*172,g=odDrogi(x,z);if(g<od||g>do_||!wolne(x,z,RZECZ[k].r?1.3:.6)||!plasko(x,z,.5,pl)||!obok(x,z,o,k)||DRZEWA.some(d=>hypot(d.x-x,d.z-z)<(RZECZ[k].r?2.6:1.2)))continue;dod(k,x,z);n++}
   /* pod drzewami: co drugie drzewo przy drodze ma coś swojego */
-  const las=DRZEWA.map((d,i)=>[d,odDrogi(d.x,d.z),i]).filter(([d,g])=>g<34&&trawaTu(d.x,d.z,1)>.2),cien=(d,q)=>{const a=2.4+r()*2.2;return[d.x+sin(a)*q,d.z+cos(a)*q]};let b=0;
+  const las=DRZEWA.map((d,i)=>[d,odDrogi(d.x,d.z),i]).filter(([d,g])=>d.rodz<3/* nowe gatunki mają własną ściółkę: especies.js */&&g<34&&trawaTu(d.x,d.z,1)>.2),cien=(d,q)=>{const a=2.4+r()*2.2;return[d.x+sin(a)*q,d.z+cos(a)*q]};let b=0;
   las.forEach(([d,g],n)=>{if(n%2===0&&plasko(d.x,d.z,.8,.35))dod('raiz',d.x,d.z,{s:d.s*(d.rodz===2?.62:1),d,k:r()*.6});
     if(d.rodz===2&&n%3)return;const q=d.s*.5+.45+r()*.9,[x,z]=cien(d,q);if(wolne(x,z,.1)&&plasko(x,z,.5,.28)&&obok(x,z,2,''))dod(d.rodz===1?n%3?'bellotas':'helecho':n%3?'pinas':'helecho',x,z);
     if(n%4===1){const [u,v]=cien(d,1.7+r()*1.2);if(wolne(u,v,.4)&&plasko(u,v,.5,.3)&&obok(u,v,3,'helecho'))dod('helecho',u,v)}});

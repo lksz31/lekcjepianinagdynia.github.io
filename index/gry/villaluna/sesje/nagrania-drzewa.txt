@@ -1,0 +1,5 @@
+D001|maria|Para las vacas: con ella comen calladas, que ya es mucho.|especies.js
+D002|paco|Yo se los pongo a los bollos y Nico se los quita.|especies.js
+D003|pedro|La de encina: por cada silla me come una sierra.|especies.js
+D004|nico|Donde hay agua, y si oyes aplausos y no hay nadie, es un álamo.|especies.js
+D005|luz|Sí, pero pocos, que luego me salen las velas torcidas.|especies.js
