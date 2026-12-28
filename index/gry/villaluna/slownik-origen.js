@@ -1255,6 +1255,7 @@ el collar|naszyjnik|łac. collum „szyja”
 el color|kolor|łac. color
 la columna|kolumna|łac. columna
 el columpio|huśtawka|od columpiar „huśtać”, gr. kolymban „nurkować”
+columpiarse|huśtać się|jak columpio, gr. kolymban „nurkować”
 la comarca|okolica, kraina|od marca „pogranicze”
 la comba|skakanka|od combar „wyginać”
 el comedero|karmnik, koryto|od comer „jeść” + -dero (miejsce)
