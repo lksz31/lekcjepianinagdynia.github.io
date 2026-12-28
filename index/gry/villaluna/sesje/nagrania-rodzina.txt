@@ -344,110 +344,120 @@ N341|salva|Me hace bien verlo. Un pueblo sin letras me parecía más viejo que y
 N342|nuria|Donde yo vivía había tantos carteles que nadie los leía. Aquí se lee hasta la última letra.|tablon.js
 N343|salva|¡Voy! ¡Llevo la escalera!|wolanie.js
 N344|nuria|¡Voy! ¡Salvador, corre!|wolanie.js
+N345|trini|Ciento treinta. Los rotos no los cuento, que les da vergüenza.|palomeros-dane.js
+N346|nico|Ciento treinta y dos. Y bajando, los mismos, pero más rápido.|palomeros-dane.js
+N347|luis|Ciento treinta y dos. Los contamos un día en clase y tardamos toda la mañana.|palomeros-dane.js
+N348|mar|Ciento treinta y dos. De noche parecen más.|palomeros-dane.js
+N349|salva|Ciento treinta y dos. De niño los bajaba de tres en tres: cuarenta y cuatro saltos. Los mismos años que tengo ahora.|palomeros-dane.js
+N350|nuria|Muchos. Pregúntale a Quique, que los lleva apuntados.|palomeros-dane.js
+N351|salva|Nosotros: Nuria, Quique y yo. Y unas cuantas palomas.|palomeros-dane.js
+N352|nuria|Nosotros tres. Y una maleta.|palomeros-dane.js
 
 # Quique (11 lat): NIE nagrywać głosem dorosłego. Te kwestie czekają na prawdziwie dziecięcy głos, do tego czasu widać tylko napis.
-N345|quique|¡Chist! Estoy contando. … Ya está. Ciento treinta y uno. Creo.|palomeros-dane.js
-N346|quique|Los escalones de la cuesta. Cada día me salen distintos. Hoy, ciento treinta y uno.|palomeros-dane.js
-N347|quique|Somos tres. En la otra éramos cuarenta y dos, y nadie sabía mi nombre.|palomeros-dane.js
-N348|quique|¡No me hables, que pierdo la cuenta!|palomeros-dane.js
-N349|quique|Hoy hay un escalón de menos.|palomeros-dane.js
-N350|quique|¿Tú cuántos has contado?|palomeros-dane.js
-N351|quique|Ciento veintinueve, ciento treinta… Hola.|palomeros-dane.js
-N352|quique|¿Quieres saber cuántas ventanas tiene la cuesta?|palomeros-dane.js
-N353|quique|Diecinueve. Dos no tienen casa detrás.|palomeros-dane.js
-N354|quique|Remedios dice ciento treinta y tres. Cuenta el suyo: «El mío también cuenta».|palomeros-dane.js
-N355|quique|En Sabadell, mi escalera tenía cuarenta y ocho. Todos iguales.|palomeros-dane.js
-N356|quique|Mi madre dice que hasta septiembre. Quedan menos días que escalones.|palomeros-dane.js
-N357|quique|Hoy bajo contando y subo contando. Si no sale lo mismo, el escalón es de goma.|palomeros-dane.js
-N358|quique|¿Tienes pan? Yo tengo chocolate.|palomeros-dane.js
-N359|quique|De noche cuento las vueltas del faro. Me duermo antes de cien.|palomeros-dane.js
-N360|quique|A ti te lo digo: el escalón de Remedios sí que cuenta.|palomeros-dane.js
-N361|quique|Me has hecho perder la cuenta.|palomeros-dane.js
-N362|quique|¿Otra vez? Van dos.|palomeros-dane.js
-N363|quique|Con niebla no se ve el final. Hay que fiarse de los pies.|palomeros-dane.js
-N364|quique|Mi padre me da una moneda por cada cubo de agua. Ya me duelen los brazos.|palomeros-dane.js
-N365|quique|Se me ha acabado el chocolate. Lo tengo contado.|palomeros-dane.js
-N366|quique|Diecisiete trozos. Me quedan tres. Bueno, dos.|palomeros-dane.js
-N367|quique|¡Gracias! Lo apunto. Es para mi cuenta de cosas buenas.|palomeros-dane.js
-N368|quique|Una, dos y tres. Cuéntalas tú también.|palomeros-dane.js
-N369|quique|He contado nueve nubes. Con siete ya llueve.|palomeros-dane.js
-N370|quique|Desde aquí se ven once barcas. Ayer, diez.|palomeros-dane.js
-N371|quique|¿Quién es? He contado tres golpes.|palomeros-dane.js
-N372|quique|Pasa. Mis padres están por ahí.|palomeros-dane.js
-N373|quique|Ahora no puedo. Voy por el ochenta y cuatro.|palomeros-dane.js
-N374|quique|No. Tú me haces perder la cuenta.|palomeros-dane.js
-N375|quique|Es muy tarde. Ya había contado hasta doscientos.|palomeros-dane.js
-N376|quique|¡Eh! ¿Buscas a alguien?|palomeros-dane.js
-N377|quique|¿Papá? … ¿Quién eres?|palomeros-dane.js
-N378|quique|Vale. No digo nada. Pero son dos favores.|palomeros-dane.js
-N379|quique|La puerta está abierta porque no cierra.|palomeros-dane.js
-N380|quique|¿Rosa? Yo no he visto nada. Me lo pidió ella.|palomeros-dane.js
-N381|quique|¿Una cuchara? Tenemos seis. Bueno, cinco.|palomeros-dane.js
-N382|quique|Tienes que irte. Mi madre se asusta.|palomeros-dane.js
-N383|quique|¿Quién hay?|palomeros-dane.js
-N384|quique|Nada. Una paloma que sueña.|palomeros-dane.js
-N385|quique|Me voy a dormir. Ya no sé contar más.|palomeros-dane.js
-N386|quique|Mi madre es Nuria. Hace punto cuando piensa. Piensa mucho|palomeros-dane.js
-N387|quique|Mi padre es Salvador. Casi siempre está subido a algo|palomeros-dane.js
-N388|quique|No tengo hermanos. Tengo palomas|palomeros-dane.js
-N389|quique|¿Hijos? ¡Si tengo once años!|palomeros-dane.js
-N390|quique|No. Y no se lo preguntes a Trini, que se lo inventa|palomeros-dane.js
-N391|quique|La abuela Virtudes está en Sabadell. El abuelo Eusebio era el de las palomas|palomeros-dane.js
-N392|quique|Mi tía Angelines. Tiene ascensor|palomeros-dane.js
-N393|quique|Dos, en Sabadell. No se creen lo de los escalones|palomeros-dane.js
-N394|quique|¿Nietos? ¡Si tengo once años!|palomeros-dane.js
-N395|quique|¿Cuántos escalones tiene la cuesta? Yo cuento ciento treinta y uno.|palomeros-dane.js
-N396|quique|Ciento treinta y dos… Luis dice lo mismo. Mañana los cuento otra vez.|palomeros-dane.js
-N397|quique|¡Igual que a mí! Entonces no estoy loco.|palomeros-dane.js
-N398|quique|Tú también cuentas el de Remedios. Eso está bien.|palomeros-dane.js
-N399|quique|¿{num}? Uf. A ti la cuesta se te hace otra.|palomeros-dane.js
-N400|quique|Hay que contarlos con los pies, no con la cabeza.|palomeros-dane.js
-N401|quique|¿Yo? Hoy, ciento treinta y uno. Mañana, ya veremos.|palomeros-dane.js
-N402|quique|Si te cambias de casa, ¿cambias de amigos?|palomeros-dane.js
-N403|quique|Yo creía que no. Me han escrito dos.|palomeros-dane.js
-N404|quique|Eso digo yo. Pero están muy lejos.|palomeros-dane.js
-N405|quique|Yo tengo unos allí y otros aquí. No se conocen.|palomeros-dane.js
-N406|quique|¿Yo? Allí tenía cinco. Aquí tengo dos, pero vienen a buscarme.|palomeros-dane.js
-N407|quique|Quique. El de los escalones|palomeros-dane.js
-N408|quique|Voy a la escuela y cuento cosas|palomeros-dane.js
-N409|quique|Arriba de la cuesta, en la casa de las palomas|palomeros-dane.js
-N410|quique|Once. Soy el mayor de la clase. Somos tres|palomeros-dane.js
-N411|quique|Mi padre es de aquí y mi madre no. Yo todavía no lo sé|palomeros-dane.js
-N412|quique|De Sabadell. Pero mi casa era de mi abuelo, así que un poco de aquí|palomeros-dane.js
-N413|quique|cada día tiene un número distinto|palomeros-dane.js
-N414|quique|una me come de la mano|palomeros-dane.js
-N415|quique|con pan, a las cinco|palomeros-dane.js
-N416|quique|huele a examen|palomeros-dane.js
-N417|quique|pierdo la cuenta|palomeros-dane.js
-N418|quique|Pan con chocolate|palomeros-dane.js
-N419|quique|a las nueve y media|palomeros-dane.js
-N420|quique|a las siete y cuarto|palomeros-dane.js
-N421|quique|A irme otra vez, ahora que ya me sé los nombres|palomeros-dane.js
-N422|quique|Que dos días seguidos me salga el mismo número|palomeros-dane.js
-N423|quique|Debajo de la cama tengo siete canicas y medio chocolate|palomeros-dane.js
-N424|quique|Los sábados, en el barreño. Mi madre dice que el agua está tibia. No está tibia|palomeros-dane.js
-N425|quique|Mi madre tiene una maceta. Eso es todo|palomeros-dane.js
-N426|quique|Palomas. Son como gallinas, pero vuelven|palomeros-dane.js
-N427|quique|Me enseñó el camino secreto. No es secreto, pero no le dije nada|palomeros-dane.js
-N428|quique|Le salen ciento treinta escalones. Yo creo que salta dos|palomeros-dane.js
-N429|quique|Me dejó medir la escuela con una cuerda|palomeros-dane.js
-N430|quique|Se cae del tejado y dice que ha bajado|palomeros-dane.js
-N431|quique|Dice que hasta septiembre. Yo cuento los días, pero no se lo digo|palomeros-dane.js
-N432|quique|Un día la vi dejar la sopa. Me guiñó un ojo y se fue|palomeros-dane.js
-N433|quique|Sube los escalones de dos en dos. Así no hay quien cuente|palomeros-dane.js
-N434|quique|Ciento treinta y uno.|palomeros-dane.js
-N435|quique|Ayer te salieron ciento veintinueve.|palomeros-dane.js
-N436|quique|Los escalones no tienen prisa.|palomeros-dane.js
-N437|quique|¿De paloma?|palomeros-dane.js
-N438|quique|La blanca no da plumas. Las pierde cuando quiere.|palomeros-dane.js
-N439|quique|Pepa no tiene dedos.|palomeros-dane.js
-N440|quique|¿Y se salta dos?|palomeros-dane.js
-N441|quique|Hoy, ciento treinta y uno.|palomeros-dane.js
-N442|quique|La cuesta crece. Un escalón al día.|palomeros-dane.js
-N443|quique|¿A ti cuántos te salen?|palomeros-dane.js
-N444|quique|¿Y cuándo las tendrás normales?|palomeros-dane.js
-N445|quique|Corre mucho para tener setenta y uno.|palomeros-dane.js
-N446|quique|¡Ocupado! Voy por el setenta.|aseos.js
-N447|quique|Espero. Cuento hasta cien.|aseos.js
-N448|quique|Una más. Ya las tengo apuntadas en la cabeza.|tablon.js
-N449|quique|Me gusta. Las cuento todos los días y siempre me sale el mismo número. No como la cuesta.|tablon.js
+N353|quique|¡Chist! Estoy contando. … Ya está. Ciento treinta y uno. Creo.|palomeros-dane.js
+N354|quique|Los escalones de la cuesta. Cada día me salen distintos. Hoy, ciento treinta y uno.|palomeros-dane.js
+N355|quique|Somos tres. En la otra éramos cuarenta y dos, y nadie sabía mi nombre.|palomeros-dane.js
+N356|quique|¡No me hables, que pierdo la cuenta!|palomeros-dane.js
+N357|quique|Hoy hay un escalón de menos.|palomeros-dane.js
+N358|quique|¿Tú cuántos has contado?|palomeros-dane.js
+N359|quique|Ciento veintinueve, ciento treinta… Hola.|palomeros-dane.js
+N360|quique|¿Quieres saber cuántas ventanas tiene la cuesta?|palomeros-dane.js
+N361|quique|Diecinueve. Dos no tienen casa detrás.|palomeros-dane.js
+N362|quique|Remedios dice ciento treinta y tres. Cuenta el suyo: «El mío también cuenta».|palomeros-dane.js
+N363|quique|En Sabadell, mi escalera tenía cuarenta y ocho. Todos iguales.|palomeros-dane.js
+N364|quique|Mi madre dice que hasta septiembre. Quedan menos días que escalones.|palomeros-dane.js
+N365|quique|Hoy bajo contando y subo contando. Si no sale lo mismo, el escalón es de goma.|palomeros-dane.js
+N366|quique|¿Tienes pan? Yo tengo chocolate.|palomeros-dane.js
+N367|quique|De noche cuento las vueltas del faro. Me duermo antes de cien.|palomeros-dane.js
+N368|quique|A ti te lo digo: el escalón de Remedios sí que cuenta.|palomeros-dane.js
+N369|quique|Me has hecho perder la cuenta.|palomeros-dane.js
+N370|quique|¿Otra vez? Van dos.|palomeros-dane.js
+N371|quique|Con niebla no se ve el final. Hay que fiarse de los pies.|palomeros-dane.js
+N372|quique|Mi padre me da una moneda por cada cubo de agua. Ya me duelen los brazos.|palomeros-dane.js
+N373|quique|Se me ha acabado el chocolate. Lo tengo contado.|palomeros-dane.js
+N374|quique|Diecisiete trozos. Me quedan tres. Bueno, dos.|palomeros-dane.js
+N375|quique|¡Gracias! Lo apunto. Es para mi cuenta de cosas buenas.|palomeros-dane.js
+N376|quique|Una, dos y tres. Cuéntalas tú también.|palomeros-dane.js
+N377|quique|He contado nueve nubes. Con siete ya llueve.|palomeros-dane.js
+N378|quique|Desde aquí se ven once barcas. Ayer, diez.|palomeros-dane.js
+N379|quique|¿Quién es? He contado tres golpes.|palomeros-dane.js
+N380|quique|Pasa. Mis padres están por ahí.|palomeros-dane.js
+N381|quique|Ahora no puedo. Voy por el ochenta y cuatro.|palomeros-dane.js
+N382|quique|No. Tú me haces perder la cuenta.|palomeros-dane.js
+N383|quique|Es muy tarde. Ya había contado hasta doscientos.|palomeros-dane.js
+N384|quique|¡Eh! ¿Buscas a alguien?|palomeros-dane.js
+N385|quique|¿Papá? … ¿Quién eres?|palomeros-dane.js
+N386|quique|Vale. No digo nada. Pero son dos favores.|palomeros-dane.js
+N387|quique|La puerta está abierta porque no cierra.|palomeros-dane.js
+N388|quique|¿Rosa? Yo no he visto nada. Me lo pidió ella.|palomeros-dane.js
+N389|quique|¿Una cuchara? Tenemos seis. Bueno, cinco.|palomeros-dane.js
+N390|quique|Tienes que irte. Mi madre se asusta.|palomeros-dane.js
+N391|quique|¿Quién hay?|palomeros-dane.js
+N392|quique|Nada. Una paloma que sueña.|palomeros-dane.js
+N393|quique|Me voy a dormir. Ya no sé contar más.|palomeros-dane.js
+N394|quique|Mi madre es Nuria. Hace punto cuando piensa. Piensa mucho|palomeros-dane.js
+N395|quique|Mi padre es Salvador. Casi siempre está subido a algo|palomeros-dane.js
+N396|quique|No tengo hermanos. Tengo palomas|palomeros-dane.js
+N397|quique|¿Hijos? ¡Si tengo once años!|palomeros-dane.js
+N398|quique|No. Y no se lo preguntes a Trini, que se lo inventa|palomeros-dane.js
+N399|quique|La abuela Virtudes está en Sabadell. El abuelo Eusebio era el de las palomas|palomeros-dane.js
+N400|quique|Mi tía Angelines. Tiene ascensor|palomeros-dane.js
+N401|quique|Dos, en Sabadell. No se creen lo de los escalones|palomeros-dane.js
+N402|quique|¿Nietos? ¡Si tengo once años!|palomeros-dane.js
+N403|quique|¿Cuántos escalones tiene la cuesta? Yo cuento ciento treinta y uno.|palomeros-dane.js
+N404|quique|Ciento treinta y dos… Luis dice lo mismo. Mañana los cuento otra vez.|palomeros-dane.js
+N405|quique|¡Igual que a mí! Entonces no estoy loco.|palomeros-dane.js
+N406|quique|Tú también cuentas el de Remedios. Eso está bien.|palomeros-dane.js
+N407|quique|¿{num}? Uf. A ti la cuesta se te hace otra.|palomeros-dane.js
+N408|quique|Hay que contarlos con los pies, no con la cabeza.|palomeros-dane.js
+N409|quique|¿Yo? Hoy, ciento treinta y uno. Mañana, ya veremos.|palomeros-dane.js
+N410|quique|Si te cambias de casa, ¿cambias de amigos?|palomeros-dane.js
+N411|quique|Yo creía que no. Me han escrito dos.|palomeros-dane.js
+N412|quique|Eso digo yo. Pero están muy lejos.|palomeros-dane.js
+N413|quique|Yo tengo unos allí y otros aquí. No se conocen.|palomeros-dane.js
+N414|quique|¿Yo? Allí tenía cinco. Aquí tengo dos, pero vienen a buscarme.|palomeros-dane.js
+N415|quique|Quique. El de los escalones|palomeros-dane.js
+N416|quique|Voy a la escuela y cuento cosas|palomeros-dane.js
+N417|quique|Arriba de la cuesta, en la casa de las palomas|palomeros-dane.js
+N418|quique|Once. Soy el mayor de la clase. Somos tres|palomeros-dane.js
+N419|quique|Mi padre es de aquí y mi madre no. Yo todavía no lo sé|palomeros-dane.js
+N420|quique|De Sabadell. Pero mi casa era de mi abuelo, así que un poco de aquí|palomeros-dane.js
+N421|quique|cada día tiene un número distinto|palomeros-dane.js
+N422|quique|una me come de la mano|palomeros-dane.js
+N423|quique|con pan, a las cinco|palomeros-dane.js
+N424|quique|huele a examen|palomeros-dane.js
+N425|quique|pierdo la cuenta|palomeros-dane.js
+N426|quique|Pan con chocolate|palomeros-dane.js
+N427|quique|a las nueve y media|palomeros-dane.js
+N428|quique|a las siete y cuarto|palomeros-dane.js
+N429|quique|A irme otra vez, ahora que ya me sé los nombres|palomeros-dane.js
+N430|quique|Que dos días seguidos me salga el mismo número|palomeros-dane.js
+N431|quique|Debajo de la cama tengo siete canicas y medio chocolate|palomeros-dane.js
+N432|quique|Los sábados, en el barreño. Mi madre dice que el agua está tibia. No está tibia|palomeros-dane.js
+N433|quique|Mi madre tiene una maceta. Eso es todo|palomeros-dane.js
+N434|quique|Palomas. Son como gallinas, pero vuelven|palomeros-dane.js
+N435|quique|Me enseñó el camino secreto. No es secreto, pero no le dije nada|palomeros-dane.js
+N436|quique|Le salen ciento treinta escalones. Yo creo que salta dos|palomeros-dane.js
+N437|quique|Me dejó medir la escuela con una cuerda|palomeros-dane.js
+N438|quique|Se cae del tejado y dice que ha bajado|palomeros-dane.js
+N439|quique|Dice que hasta septiembre. Yo cuento los días, pero no se lo digo|palomeros-dane.js
+N440|quique|Un día la vi dejar la sopa. Me guiñó un ojo y se fue|palomeros-dane.js
+N441|quique|Sube los escalones de dos en dos. Así no hay quien cuente|palomeros-dane.js
+N442|quique|Ciento treinta y uno.|palomeros-dane.js
+N443|quique|Ayer te salieron ciento veintinueve.|palomeros-dane.js
+N444|quique|Los escalones no tienen prisa.|palomeros-dane.js
+N445|quique|¿De paloma?|palomeros-dane.js
+N446|quique|La blanca no da plumas. Las pierde cuando quiere.|palomeros-dane.js
+N447|quique|Pepa no tiene dedos.|palomeros-dane.js
+N448|quique|¿Y se salta dos?|palomeros-dane.js
+N449|quique|Hoy, ciento treinta y uno.|palomeros-dane.js
+N450|quique|La cuesta crece. Un escalón al día.|palomeros-dane.js
+N451|quique|¿A ti cuántos te salen?|palomeros-dane.js
+N452|quique|¿Y cuándo las tendrás normales?|palomeros-dane.js
+N453|quique|Corre mucho para tener setenta y uno.|palomeros-dane.js
+N454|quique|¡Ocupado! Voy por el setenta.|aseos.js
+N455|quique|Espero. Cuento hasta cien.|aseos.js
+N456|quique|Una más. Ya las tengo apuntadas en la cabeza.|tablon.js
+N457|quique|Me gusta. Las cuento todos los días y siempre me sale el mismo número. No como la cuesta.|tablon.js
+N458|quique|Hoy, ciento treinta y uno. Ayer, ciento treinta. Mañana te digo.|palomeros-dane.js
+N459|quique|Mi padre, mi madre y yo. Somos tres. Las palomas no se dejan contar.|palomeros-dane.js

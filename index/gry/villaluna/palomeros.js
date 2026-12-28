@@ -8,13 +8,13 @@ import {WIEDZA,RETRETE} from './pytania.js';
 import {ZAJECIA,przyMiejscu} from './zajecia.js';
 import {MIEJSCE,kij,obrecz} from './obejscia.js';
 import {PODW} from './cuesta-uklad.js';
-import {WIEDZA_P,O_NICH,CZYN,POMOC_M,OBRA_M,SOPA,ZUPA_M} from './palomeros-dane.js';
+import {WIEDZA_P,O_NICH,ESCALONES,DIEZ,CZYN,POMOC_M,OBRA_M,SOPA,ZUPA_M} from './palomeros-dane.js';
 import {spotkania} from './charla.js';
 import {klienci} from './cola.js';
 import {OBRA,KIEDY,DOM_P,naPodw,pod} from './palomeros-dom.js';
 import {zupaOd,ODDAJE} from './palomeros-plan.js';
 const {THREE,V,daj,grupa,klocek,walec,toczony,decha,kl,mix,scena}=X,{sin,cos,PI,abs,min,max,hypot,atan2,floor}=Math;
-Object.assign(WIEDZA,WIEDZA_P);for(const [a,b,t] of O_NICH)(WIEDZA[a].am??={})[b]=t;
+Object.assign(WIEDZA,WIEDZA_P);for(const [a,b,t] of O_NICH)(WIEDZA[a].am??={})[b]=t;for(const i in ESCALONES)WIEDZA[i].esc=ESCALONES[i]+'.';for(const i in DIEZ)WIEDZA[i].diez=DIEZ[i]+'.';
 Object.assign(RETRETE,{salva:'palomar',nuria:'palomar',quique:'palomar'});
 const kul=(q,a=1,b=1,c=1,n=12)=>new THREE.SphereGeometry(q,n,max(6,n*.7|0)).scale(a,b,c),gl=(a,b,x)=>{const t=kl((x-a)/(b-a),0,1);return t*t*(3-2*t)},F=DOM_P.gl/2;
 const _b=V(),_t=V(),_g=V(0,1,0),drag=(q,b,t)=>{_b.set(...b);q.quaternion.setFromUnitVectors(_g,_t.set(...t).sub(_b).normalize());q.position.copy(_b)};
@@ -99,7 +99,7 @@ export function stworzPalomeros(G){
     /* na drabinę i z drabiny: szczebel po szczeblu */const q=npc.salva,Zt=Z('salva','teja');if(q){const na=q.zaj===Zt&&st.chce,cel=na?1.62:0,v=.55*dt;if(q.zaj!==Zt&&st.y>.02&&(q.tr||q.cel||q.iz))st.y=max(0,st.y-2.4*dt);else st.y=st.y<cel?min(cel,st.y+v):max(cel,st.y-v);st.wsp=q.zaj===Zt&&abs(st.y-cel)>.03?1:0;if(st.y<=.02)st.m=null}
     ollaTyk(dt)}
   /* ---------- rozmowy ---------- */
-  function opcje(id){const o=[],q=npc[id],e=dzienObry(S()),mow=(a,b)=>G.mow(id,a,b),raz_=k=>(P.pal??={})[k]!==S().dz,uz=k=>{(P.pal??={})[k]=S().dz;G.zapisz()};
+  function opcje(id){const o=[],q=npc[id],e=dzienObry(S()),mow=(a,b)=>G.mow(id,a,b),raz_=k=>(P.palomeros??={})[k]!==S().dz,uz=k=>{(P.palomeros??={})[k]=S().dz;G.zapisz()};
     if(id==='salva'&&raz_('obra'))o.push({es:OBRA_M.p[0],pl:OBRA_M.p[1],f(){uz('obra');mow(...OBRA_M.o.find(([d])=>e<d).slice(1))}});
     const p=POMOC_M[id];if(p&&q?.zaj&&Object.values(zaj).includes(q.zaj)&&!q.zaj.cicho&&raz_('pom'+id))o.push({es:OBRA_M.pom[0],pl:OBRA_M.pom[1],f(){uz('pom'+id);G.lubGo(id,.2);mow(...p.m)}});
     if(id==='rosa'&&(st.z==='rosa'||st.z==='prog')&&raz_('olla'))o.push({es:ZUPA_M.p[0],pl:ZUPA_M.p[1],f(){uz('olla');G.mow('rosa',...ZUPA_M.o,[{es:ZUPA_M.p2[0],pl:ZUPA_M.p2[1],f:()=>G.mow('rosa',...ZUPA_M.o2)}])}});

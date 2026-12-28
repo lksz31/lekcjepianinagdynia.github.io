@@ -107,6 +107,8 @@ export function stworzPytania(G){
     if(ma('te quiero','me caes bien','somos amigos','amigo','amiga')&&!os)return O(lubie>2?'Y tú a mí. Ven cuando quieras.':'Vamos despacio, ¿vale? Pero gracias.',{lub:.3});
     // o sobie
     {const k=oKrewnych(id,t,os,pyta);if(k)return O(k+(/ (tu|tus|tienes) /.test(t)?wraca('¿Y tu familia?',.3):''),{temat:null,bo:'La familia es la familia'})}
+    /* dom nr 10 i stopnie uliczki (palomeros-dane.js) */if(ma(/ (cuantos|cuantas) .*(escalones|peldanos|escaleras) .*(cuesta|calle|hay) /))return O(W.esc||'Ciento treinta y dos, creo. Quique los cuenta todos los días.');
+    if(ma(/ (quien|quienes) .*(numero diez|palomeros|casa de las palomas|casa del palomar) /))return O(W.diez||'Los Palomeros: Salvador, Nuria y Quique. Él es de aquí y ha vuelto esta primavera.');
     if(ma('cuantos anos tienes','que edad','tu edad'))return O(`${W.edad}.`+wraca('¿Y tú?'),{bo:'Porque el tiempo no pregunta'});
     if(ma('de donde eres','de donde vienes','naciste','donde naciste'))return O(`${W.de}.`+wraca('¿Y tú, de dónde vienes?'),{pyt:'origen'});
     if(ma('guardas la comida','guardais la comida','comida para el invierno','comes en invierno','para el invierno','tienes sotano','tienes bodega','tienes despensa','tu sotano','tu despensa','tu bodega','debajo del suelo',/ (guardas|escondes) (la |tu |el )?(comida|harina|queso|fruta) /))return O(`${W.inv}.`,{bo:'Porque el invierno siempre llega antes de lo que uno cree'});
