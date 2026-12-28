@@ -11,6 +11,8 @@ export const KOC={x:24.9,z:67.7,w:3.0,g:2.1,s:[[-1.12,-.10,.75],[1.12,-.10,-.75]
 /* parawan: trzy ścianki z płótna, otwarty od strony stoku; k: dokąd zwrócony przód */
 export const PAR={x:28.0,z:65.9,k:-.42,w:.80,p:.62,t:.52};
 /* meta wyścigu: płycizna po drugiej stronie */
+/* pień z liną do bujania (osobna rzecz): tędy nikt nie przepływa ani nie przechodzi */
+export const PIEN={x:28.8,z:72};
 export const META={x:26,z:95.4};
 /* gdzie kto wchodzi do wody i gdzie się kręci (z dala od pnia z liną przy 28,8; 72), gdy nikt z osób grających nie pływa */
 export const WODA={maria:{brz:[25.4,70.2],x:26.0,z:77.5,a:2.6,b:2.1,v:.50,typ:'zabka'},ines:{brz:[24.0,70.2],x:22.8,z:75.2,a:.9,b:.7,v:.10,typ:'grzbiet'},carmen:{brz:[26.5,70.4],x:26.0,z:73.8,a:.5,b:.4,v:.10,typ:'chlapie'},pedro:{brz:[24.7,70.4],x:24.6,z:81,a:4.2,b:1.8,v:.75,typ:'kraul'}};
