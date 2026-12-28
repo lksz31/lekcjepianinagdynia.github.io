@@ -1,7 +1,7 @@
 /* Zaproszenie nad jezioro (życzenie OP). W ciepły, suchy dzień ktoś, kto lubi osobę grającą, sam przychodzi i zaprasza. Odpowiada się własnymi słowami; „nie” i „później” są w porządku.
    Potem wspólna droga, koc i parawan na trawie, kąpiel w strojach, wyścig, chlapanie, arbuz na słońcu i powrót pieszo.
    S.lago (liczy gospodarz) = {id – kto zaprasza, od – do kogo mówi, z: [kto jeszcze przychodzi], f, h – od kiedy trwa etap, dz, koc, par, sa – ile kawałków arbuza zostało}
-     f: idzie (podchodzi) · pyta (czeka na odpowiedź) · droga · agua (kąpiel) · koc (słońce i arbuz) · koniec (zbieranie rzeczy).
+     f: idzie (podchodzi) · pyta (czeka na odpowiedź) · nie (odmowa) · droga · agua (kąpiel) · koc (słońce i arbuz) · koniec (zbieranie rzeczy).
    S.lagoD: dzień ostatniego zaproszenia, S.lagoS: {numer osoby: 1} – kto ma na sobie strój. Ruch przy wodzie liczy każde urządzenie u siebie (st), według etapu z S.lago.
    Prowadzenie nad jezioro robi peticiones.js („lleva”), ułożenie ciała w wodzie: ulozPlywaka z bano.js. Teksty i miejsca: lago-dane.js. */
 import {graj} from './nagrania.js';
@@ -58,7 +58,7 @@ export function stworzLago(G){
     if(d.co==='str'){const s=S().lagoS??={};if(d.v)s[kto]=1;else delete s[kto];return true}
     if(!l)return false;
     if(d.co==='odp'){if(l.f!=='pyta'||kto!==l.od)return false;const id=l.id;
-      if(d.v==='no'){S().lagoD=dz;mow(id,[NA_NIE[id]],{kto});odwolaj();return false}
+      if(d.v==='no'){S().lagoD=dz;mow(id,[NA_NIE[id]],{kto});etap('nie');return false}
       if(d.v==='brak'){S().lagoN=dz;odwolaj();return false}
       S().lagoD=dz;Object.assign(l,{f:'droga',h:+T().toFixed(3),z:(l.kto||[]).filter(wolny),sa:8});delete l.kto;if(d.v==='si'){const p=osoba(kto),dwoje=p&&G.obecni().some(i=>i!==kto&&osoba(i)&&odl(osoba(i),p)<22);(S().pet??={})[id]={co:'lleva',od:kto,h:l.h,x:KOC.a[0][0],z:KOC.a[0][1],fin:YA[id]};mow(id,[dwoje?NA_DWOJE:NA_TAK[id]],{kto,luby:.6})}else{l.sam=1;mow(id,[NA_LUEGO[id]],{kto})}return true}
     if(d.co==='sandia'){if(!l.koc||!(l.sa>0))return false;l.sa--;return true}
@@ -68,10 +68,11 @@ export function stworzLago(G){
     return false}
   function host(dt){if((ht+=dt)<.3)return;ht=0;const l=L();if(!l)return;const {dz,h}=S(),o=osoba(l.od),q=npc[l.id],w=T()-l.h,g=G.obecni();if(l.dz!==dz||!q||S().sen){for(const id in st)puść(id);odwolaj();return}
     const ktos=g.map(osoba).filter(Boolean),blisko=ktos.some(p=>nadWoda(p,32)),mokre=G.deszczPora()||deszcz(dz,h).pada>0;
+    /* po odmowie stoi jeszcze chwilę, dopowiada zdanie i odchodzi */if(l.f==='nie'){if(w>.045)odwolaj();return}
     if(l.f==='idzie'||l.f==='pyta'){if(!o||w>1.1||mokre||l.f==='idzie'&&(q.iz&&w>.6||odl(q,o)>110)){S().lagoN=dz;return odwolaj()}if(l.f==='idzie'&&!q.iz&&odl(q,o)<2.7&&abs((o.y||0)-q.y)<1.6){etap('pyta',{kto:zbierz(l.id)});G.powiedz(l.od,{lago:{co:'pyta',id:l.id}})}return}
     if(l.f==='koniec'){const s=lista();if(s.every(id=>!st[id])&&w>.05||w>1.6){for(const id of s)if(st[id])puść(id);odwolaj()}return}
     if(mokre){mow(l.id,LLUVIA);usunPet(l);return etap('koniec')}
-    if(l.f==='droga'){const p=S().pet?.[l.id],na=odl(q,{x:KOC.a[0][0],z:KOC.a[0][1]})<1.9;if(na&&!p)return etap('agua',{p:0});if(!p&&!l.sam){l.sam=1;G.rozglos()}if(w>2.2||h>PORA.koniec-1){usunPet(l);etap(st[l.id]||na?'koniec':'koniec')}return}
+    if(l.f==='droga'){const p=S().pet?.[l.id];/* kto prowadzi, czeka, ale nie w nieskończoność: potem idzie przodem, a dołączyć można zawsze */if(p&&(l.zo=o&&odl(q,o)<9?0:(l.zo||0)+.3)>30){usunPet(l);l.sam=1;mow(l.id,[NA_LUEGO[l.id]],{kto:l.od});return G.rozglos()}const na=odl(q,{x:KOC.a[0][0],z:KOC.a[0][1]})<1.9;if(na&&!p)return etap('agua',{p:0});if(!p&&!l.sam){l.sam=1;G.rozglos()}if(w>2.2||h>PORA.koniec-1){usunPet(l);etap(st[l.id]||na?'koniec':'koniec')}return}
     if(blisko)l.p=T();const nikogo=T()-(l.p||l.h);
     if(l.f==='agua'){const wW=ktos.some(p=>p.plyn||(p.y??0)<LUSTRO-.5&&jezD(p.x,p.z)<0),plywal=l.byl||=wW?1:0;if(wW)l.wy=0;else l.wy=(l.wy||0)+.3;/* wychodzi się, gdy ktoś z osób grających już popływał i wyszedł, albo gdy minie czas */if(plywal&&l.wy>16&&w>.7&&!Object.values(st).some(q=>q.car)||w>(l.byl?2.4:1.9)||h>PORA.koniec-1.1)etap('koc');return}
     if(l.f==='koc'&&(h>PORA.koniec||nikogo>.45&&w>.5||w>2.6)){mow(l.id,ZBIERAMY);etap('koniec')}}
@@ -81,7 +82,7 @@ export function stworzLago(G){
   function wiesc(d){const q=npc[d.id],mnie=d.kto===G.nr();if(d.co==='pyta'){pyt={id:d.id,t:0,o:0};return}
     if(!q)return;if(d.co==='mow'){if(d.luby&&mnie){G.lubGo(d.id,d.luby);zapisz()}if(mnie||d.kto===undefined&&odl(q,ja)<30&&!ja.jask||odl(q,ja)<14&&!ja.jask)rzuca(d.id,d.es,d.pl,mnie)}
     else if(d.co==='carr'){const w=st[d.id];if(w?.s==='plywa')w.car={t:0,kto:d.kto}}
-    else if(d.co==='chlap'){const w=st[d.id],p=osoba(d.kto);if(!w||!p)return;const k=kat(p,q);G.prysk(p.x+sin(k)*.5,LUSTRO+.10,p.z+cos(k)*.5,X.dotyk?14:22,1.15,sin(k)*2.2,cos(k)*2.2);G.krag(p.x+sin(k)*.6,p.z+cos(k)*.6,1);if(odl(p,ja)<16)graj('plusk',.14,{v:1.1});w.odda={t:0,p:d.kto}}}
+    else if(d.co==='chlap'){const w=st[d.id],p=osoba(d.kto);if(!w||!p)return;const k=kat(p,q);G.prysk(p.x+sin(k)*.95,LUSTRO+.06,p.z+cos(k)*.95,X.dotyk?14:22,1.05,sin(k)*2.2,cos(k)*2.2);G.krag(p.x+sin(k)*.6,p.z+cos(k)*.6,1);if(odl(p,ja)<16)graj('plusk',.14,{v:1.1});w.odda={t:0,p:d.kto}}}
   /* zaproszenie: rozmowa otwiera się dopiero, gdy nic innego się nie dzieje */
   function zapytaj(id){const odp=v=>{if(pyt)pyt.odp=1;pyt=null;G.zrob('lago',{co:'odp',v})},Z=(k,f)=>({es:ODP[k][0],pl:ODP[k][1],f,...(k==='luego'?{sn:'potem'}:{})}),pytaj=l=>{const m=[Z('si',()=>odp('si')),Z('luego',()=>odp('luego')),Z('no',()=>odp('no'))];
       G.mow(id,l[0],l[1],m,{slowa:['sí, vamos','vale','claro','me apunto','más tarde','luego voy','hoy no puedo','no, gracias','otro día','no sé nadar','no tengo bañador','quién más viene'],probuj:(t,k)=>{if(!k)return false;const z=t.slice(0,3).map(odpowiedz).find(Boolean);if(!z)return false;G.naGlos(null,t[0],'');if(pyt)pyt.w=1;G.zamknij();if(ODP[z])odp(z);else setTimeout(()=>{if(pyt)pyt.w=0;pytaj(z==='quien'?QUIEN((L()?.kto||[]).map(imie)):DOPYTAL[z])},30);return true}})};
@@ -94,10 +95,10 @@ export function stworzLago(G){
     const k=PLYWA.filter(id=>npc[id]&&G.poziom(id)>=1&&odl(npc[id],ja)<95).sort((a,b)=>G.poziom(b)-G.poziom(a)||odl(npc[a],ja)-odl(npc[b],ja));if(k.length)G.zrob('lago',{co:'chce',id:k[(dz>>1)%min(2,k.length)]})}
   /* ---------- dokąd idą, zanim zajmie się nimi tyk ---------- */
   const czekam=i=>({x:KOC.a[i%4][0],z:KOC.a[i%4][1]});
-  function cel(id){const l=L();if(!l||!bierze(id))return null;const q=npc[id];if(l.f==='idzie'||l.f==='pyta'){if(id!==l.id)return null;const o=osoba(l.od);return o?{za:()=>osoba(l.od),smialo:1}:null}
+  function cel(id){const l=L();if(!l||!bierze(id))return null;const q=npc[id];if(['idzie','pyta','nie'].includes(l.f)){if(id!==l.id)return null;const o=osoba(l.od);return o?{za:()=>osoba(l.od),smialo:1}:null}
     if(st[id])return{x:q.x,z:q.z,k:q.k,dokl:1,smialo:1};if(l.f==='koniec')return null;const c=czekam(lista().indexOf(id));return{...c,k:kat(c,KOC),v:id===l.id?2.4:2,dokl:1,smialo:1}}
   /* ---------- nad wodą: każdy krok jest widoczny ---------- */
-  function puść(id){const q=npc[id],w=st[id];delete st[id];if(!q)return;traje(q,null);if(w?.kes)w.kes.removeFromParent();if(w?.rec)w.rec.removeFromParent();q.siad=false;q.siadQ=null;q.y=W.grunt(q.x,q.z);q.robi=null;if(q.b?.chw)for(const c of q.b.chw)c.w=0;G.stop(q);q.mysl=0}
+  function puść(id){const q=npc[id],w=st[id];delete st[id];if(!q)return;traje(q,null);/* koniec dnia zastał kogoś w wodzie */if(w?.s==='plywa')[q.x,q.z]=WODA[id].brz;if(w?.kes)w.kes.removeFromParent();if(w?.rec)w.rec.removeFromParent();q.siad=false;q.siadQ=null;q.y=W.grunt(q.x,q.z);q.robi=null;if(q.b?.chw)for(const c of q.b.chw)c.w=0;G.stop(q);q.mysl=0}
   const zajPar=id=>Object.keys(st).some(i=>i!==id&&['wchPar','zmiana','zPar'].includes(st[i].s)),DROGA_P=[[-1.55,1.15],[-1.45,-1.15],[0,-1.05],[0,-.02]];
   function nowy(id,s){const q=npc[id];G.stop(q);q.siadQ=null;q.zaj=null;if(q.zajRz){q.b.m.remove(q.zajRz.u.g);q.zajRz=null}return st[id]={s,f:0,t:0,fz:0,v:0,typ:'pion',pl:0,brodzi:0,p:0,kr:0,i:0,mok:0}}
   const na=(w,s)=>{w.s=s;w.f=0;w.i=0;w.raz=0};
@@ -120,7 +121,7 @@ export function stworzLago(G){
       case'doWody':{const [x,z]=WODA[id].brz;if(c!=='woda'){na(w,'czeka');break}if(idz({x,z},krok))na(w,'plywa');break}
       case'plywa':return woda(id,q,w,dt,c,rozm);
       case'otrzasa':{if(w.f>1.7)na(w,'wyciera');break}
-      case'wyciera':{const s=siad(),p={x:s.x-.1,z:KOC.z+KOC.g/2+.55+.25*(lista().indexOf(id)%2)};if(!w.raz){if(idz(p,1.15)){w.raz=1;w.f=0}break}q.robi=CZYN.schnie(n);q.k=obr(q.k,PI,1-exp(-dt*4));if(!w.rec){w.rec=G.recznik.wLapach(STROJE[id].slice(1).map(k=>k??0xf4ecd8));w.rec.scale.setScalar(1/q.s);q.b.m.add(w.rec)}po=()=>{if(w.rec)wycieraj(q,w)};if(w.f>6||c==='woda'){w.rec.removeFromParent();w.rec=null;na(w,c==='woda'?'doWody':c==='dom'?'czeka':'naKoc')}break}
+      case'wyciera':{const s=siad(),p={x:s.x-.1,z:KOC.z+KOC.g/2+.55+.25*(lista().indexOf(id)%2)};if(!w.raz){if(idz(p,1.15)){w.raz=1;w.f=0}break}q.robi=CZYN.schnie(n);q.k=obr(q.k,PI,1-exp(-dt*4));if(!w.rec){w.rec=G.recznik.wLapach(STROJE[id].slice(1).map(k=>k??0xf4ecd8));w.rec.scale.setScalar(1/q.s);q.b.m.add(w.rec)}po=()=>{if(w.rec)wycieraj(q,w)};if(w.f>6||c==='woda'||c==='dom'&&G.deszczPora()){w.rec.removeFromParent();w.rec=null;na(w,c==='woda'?'doWody':c==='dom'?'czeka':'naKoc')}break}
       case'naKoc':{const s=siad();if(c==='dom'){na(w,'czeka');break}if(idz(s,1.05)){Object.assign(q,{x:s.x,z:s.z});na(w,'siedzi')}break}
       case'siedzi':return siedzi(id,q,w,dt,c,siad(),rozm);
       case'zwija':{const pk=!!l?.koc,p=pk?naKocu(0,-KOC.g/2-.42):zPar(-1.35,.95);if(!w.raz){if(idz(p,krok)){w.raz=1;w.f=0}break}q.k=obr(q.k,pk?0:kat(q,PAR),1-exp(-dt*6));q.robi=CZYN.zwija(n);po=()=>kuca(q,w,gl(0,.5,w.f)*(1-gl(1.9,2.4,w.f)));if(w.f>.8&&!G.gosc()&&!w.zd){w.zd=1;if(pk)l.koc=0;else l.par=0;G.rozglos()}if(w.f>2.5){w.zd=0;if(pk?l.par:l.koc)na(w,'zwija');else{if(l.od===G.nr()&&odl(q,ja)<14&&G.wolno())rzuca(id,...ADIOS);puść(id);return null}}break}}
@@ -188,7 +189,7 @@ export function stworzLago(G){
       if((mokro.ja||0)>.25)for(const e of [-1,1])daje(patrzy(KOC.x+e*1.28,y+.07,KOC.z-.78,2.8,.24,[.2,.12,.16])*1.03,()=>of('la toalla','ręcznik','Sécate',()=>{mokro.ja=.2;DZ.szum?.();poznaj('secarse','wycierać się; schnąć',null,true);poznaj('la toalla','ręcznik',null,true);doSiebie(JA.seco)}));
       if(!ja.law&&!G.zajeta())for(const [a,b,k] of KOC.gr){const p=naKocu(a,b);if(ludzie().some(o=>o!==ja&&odl(o,p)<.5))continue;daje(patrzy(p.x,y+.08,p.z,2.6,.42,[.4,.12,.32])*.95,()=>of('la manta','koc','Siéntate',()=>{ja.law={x:p.x,z:p.z,y:W.ziemia(p.x,p.z)+.02,k,wyj:naKocu(a*1.75,b+.25),t:0,k0:ja.k,oc:.80};ja.idzie=null;poznaj('tomar el sol','opalać się, wygrzewać się na słońcu',null,true);if((mokro.ja||0)>.3)doSiebie(JA.mokro)}))}}
     if(ja.plyn&&l?.f==='agua')for(const id of lista()){const q=npc[id],w=st[id];if(w?.s!=='plywa'||w.odda||w.car||w.nurt>0)continue;const d=odl(q,ja);if(d>3.4||d<.6)continue;const k=kat(ja,q),u=min(.9,d*.45);daje(patrzy(ja.x+sin(k)*u,LUSTRO+.02,ja.z+cos(k)*u,2,.34)*.98,()=>of('el agua','woda','Salpica',()=>{poznaj('salpicar','chlapać, pryskać',null,true);G.zrob('lago',{co:'chlap',id})}))}}
-  function opcje(id){const l=L(),o=[];if(!l||!bierze(id)||['idzie','pyta'].includes(l.f))return o;const w=st[id],m=(k,f)=>({es:PYT[k].q[0],pl:PYT[k].q[1],f:f||(()=>G.mow(id,...PYT[k].o,null))});if(nadWoda(ja,40)){o.push(m('fria'),m('hondo',()=>{poznaj('hondo','głęboki',null,true);G.mow(id,...PYT.hondo.o,null)}));if(w?.s==='plywa'&&ja.plyn&&!w.car&&l.f==='agua')o.push(m('carrera',()=>{G.zamknij();G.zrob('lago',{co:'carr',id});rzuca(id,...WYSCIG,1)}));if(l.f!=='koniec')o.push(m('vuelvo',()=>{G.zamknij();rzuca(id,...PYT.vuelvo.o,1)}))}return o}
+  function opcje(id){const l=L(),o=[];if(!l||!bierze(id)||['idzie','pyta','nie'].includes(l.f))return o;const w=st[id],m=(k,f)=>({es:PYT[k].q[0],pl:PYT[k].q[1],f:f||(()=>G.mow(id,...PYT[k].o,null))});if(nadWoda(ja,40)){o.push(m('fria'),m('hondo',()=>{poznaj('hondo','głęboki',null,true);G.mow(id,...PYT.hondo.o,null)}));if(w?.s==='plywa'&&ja.plyn&&!w.car&&l.f==='agua')o.push(m('carrera',()=>{G.zamknij();G.zrob('lago',{co:'carr',id});rzuca(id,...WYSCIG,1)}));if(l.f!=='koniec')o.push(m('vuelvo',()=>{G.zamknij();rzuca(id,...PYT.vuelvo.o,1)}))}return o}
   function cele(){const l=L(),o=[];if(!l||!nadWoda(ja,60))return o;const e=(es,pl,x,y,z,r,q)=>o.push({es,pl,p:V(x,y,z),r,dal:30,...q}),y=W.ziemia(KOC.x,KOC.z);if(kU>.98){e('la manta','koc',KOC.x-.6,y+.05,KOC.z+.7,.5);if(l.sa>0)e('la sandía','arbuz',KOC.x,y+.13,KOC.z+.12,.22);e('la toalla','ręcznik',KOC.x+1.28,y+.1,KOC.z-.78,.18)}if(pU>.98)e('el cortavientos','parawan',PAR.x+sin(PAR.k)*PAR.p,W.ziemia(PAR.x,PAR.z)+.65,PAR.z+cos(PAR.k)*PAR.p,.6);
     for(const id in st)if(npc[id].trajeN&&npc[id].jest&&st[id].pl<.4)e('el bañador','strój kąpielowy',npc[id].x,npc[id].y+.32*npc[id].h,npc[id].z,.2,{zyje:1,dal:14});return o}
   return{regula,host,wiesc,cel,tyk,tykSam,ustaw,oferty,opcje,cele,odeszla(i){const l=L();if(l&&l.od===i&&['idzie','pyta'].includes(l.f))odwolaj();if(S().lagoS)delete S().lagoS[i]},wWodzie:id=>st[id]?.s==='plywa',nadWoda:id=>!!st[id],trwa:id=>!!st[id]||bierze(id),stan:()=>({l:L(),st,mokro,pyt,kU,pU,sl}),odpowiedz}}

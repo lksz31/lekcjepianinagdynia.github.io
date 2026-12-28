@@ -2244,6 +2244,8 @@ la mercancía|towar|od mercante „handlowy”, z łac. mercari „handlować”
 la tinta|atrament|łac. tincta „zabarwiona”
 el tío|wujek|gr. theios
 la tía|ciocia|gr. theia
+la brazada|ruch ramion w pływaniu|od brazo „ramię”
+el cortavientos|parawan, osłona od wiatru|cortar „ciąć” + viento „wiatr”
 la toalla|ręcznik|z germańskiego
 el toldo|markiza (daszek)|pochodzenie niepewne
 el tomate|pomidor|nahuatl tomatl
@@ -2889,4 +2891,9 @@ alcanzar|dogonić, dosięgnąć|z łac. calx: pięta; deptać komuś po piętach
 contagiar|zarażać|łac. contagium „dotknięcie”
 convertir|zamieniać; convertirse: zamieniać się|łac. convertere „obracać”|iei
 enhebrar|nawlekać igłę|od hebra „nitka”, łac. fibra „włókno”
+bucear|nurkować|może od buzo „nurek”
+sudar|pocić się|łac. sudare
+animar|zachęcać; animarse: nabrać ochoty|łac. animare „ożywiać”
+extender|rozkładać, rozciągać|łac. extendere|ie
+competir|rywalizować, ścigać się|łac. competere|i
 `;
