@@ -420,16 +420,14 @@ function krople(){ // woda z fontanny: tory liczone w shaderze
 }
 
 /* ---------- niebo i pory dnia ---------- */
-const nieboU={uSl:slonceU,uC:czas,uZen:{value:new THREE.Color()},uHor:{value:new THREE.Color()},uBl:{value:new THREE.Color()},uCh:{value:new THREE.Color()},uNoc:{value:0},uTar:{value:1},uCm:{value:0}/* zachmurzenie: −.3 czysto, 1 całe niebo */,uTc:{value:0}/* tęcza */};
-const niebo=new THREE.Mesh(new THREE.SphereGeometry(4500,32,24),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,uniforms:nieboU,vertexShader:'varying vec3 vD;void main(){vD=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`varying vec3 vD;uniform vec3 uSl,uZen,uHor,uBl,uCh;uniform float uC,uNoc,uTar,uCm,uTc;
+const nieboU={uSl:slonceU,uC:czas,uZen:{value:new THREE.Color()},uHor:{value:new THREE.Color()},uBl:{value:new THREE.Color()},uCh:{value:new THREE.Color()},uNoc:{value:0},uTar:{value:1},uCm:{value:0}/* zachmurzenie: −.3 czysto, 1 całe niebo */,uTc:{value:0}/* tęcza */,tCh:{value:(()=>{const t=new THREE.DataTexture(new Uint8Array([0,200,0,0]),1,1);t.needsUpdate=true;return t})()}/* mapa chmur z nubes.js */};
+const niebo=new THREE.Mesh(new THREE.SphereGeometry(4500,32,24),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,uniforms:nieboU,vertexShader:'varying vec3 vD;void main(){vD=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`varying vec3 vD;uniform vec3 uSl,uZen,uHor,uBl,uCh;uniform float uC,uNoc,uTar,uCm,uTc;uniform sampler2D tCh;
   float h(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
-  float fb(vec2 p){float s=0.,a=.5;for(int i=0;i<6;i++){s+=a*n(p);p=mat2(1.6,1.2,-1.2,1.6)*p+3.1;a*=.5;}return s;}
   void main(){vec3 d=normalize(vD);float y=max(d.y,0.),mu=max(dot(d,uSl),0.);vec3 c=mix(uZen,uHor,pow(1.-y,4.2));c+=uBl*(pow(mu,5.)*.22*pow(1.-y,2.)+pow(mu,48.)*.45);
-    vec2 p=d.xz/(d.y+.16)*.95+uC*.0025;float a=fb(p*1.15),cm=max(uCm,0.),b=smoothstep(.47-.44*uCm,.80-.36*uCm,a+.13*fb(p*4.)),cie=smoothstep(.0,.35,fb((p+uSl.xz*.13)*1.15)-.42);float bz=smoothstep(.015,.20,d.y);vec3 ck=mix(uCh,uHor*.62+uZen*.25,cie*.75);
-    /* pod całym zachmurzeniem chmury różnią się już tylko jasnością: ciężkie brzuchy i jaśniejsze przerwy */if(cm>.01)ck=mix(ck,uCh*mix(1.75,.62,smoothstep(.30,.66,fb(p*.62+11.)+.22*(fb(p*2.6+4.)-.5))),cm*cm);
-    c=mix(c,ck+uBl*pow(mu,7.)*.55*(1.-cie*.6),b*mix(bz,smoothstep(-.02,.16,d.y),cm)*mix(.86,.98,cm));
+    /*CHMURY*/float b=0.;{vec4 q=textureLod(tCh,vec2(atan(d.x,d.z)/6.2831853+.5,sqrt(asin(clamp(d.y,0.,1.))/1.5707963)),0.);b=q.x;float wz=smoothstep(-.02,.0,d.y);vec3 ck=mix(mix(uHor*.20+uZen*.16,uHor*.55+uZen*.25,smoothstep(.05,.5,q.y)),uCh,smoothstep(.40,.92,q.y));
+      c=mix(c,ck+uBl*pow(mu,7.)*.45*q.y,b*wz*mix(.80,.97,smoothstep(.0,.2,d.y)));c=mix(c,uHor*.42+uZen*.1,q.w*wz*.75);}/*KONIEC*/
     /* tęcza: naprzeciw słońca, zawsze 42 stopnie od punktu, w którym jest nasz cień; druga, blada i odwrócona, na 51 */if(uTc>.01&&d.y>-.02){float ka=degrees(acos(clamp(dot(d,-uSl),-1.,1.)));for(int i=0;i<2;i++){float t=i==0?(ka-39.4)/4.6:(55.6-ka)/5.6;if(t>-.2&&t<1.2){vec3 k=clamp(1.5-abs(vec3(t)*4.-vec3(3.5,2.1,.7)),0.,1.);k+=vec3(.35,0.,.30)*smoothstep(.22,-.05,t);c+=k*(uHor*.55+.10)*uTc*smoothstep(-.2,.12,t)*smoothstep(1.2,.88,t)*(i==0?.62:.15*smoothstep(.56,.46,uSl.y))*smoothstep(-.02,.06,d.y);}}if(ka<40.2)c*=1.+.07*uTc;}
-    c+=uTar*uBl*(smoothstep(.99955,.9998,mu)*mix(26.,3.,uNoc))*(1.-b*bz*.8)*(1.-smoothstep(.35,.8,cm));if(d.y<0.)c=mix(c,uHor*.55,smoothstep(0.,-.12,d.y));gl_FragColor=vec4(c,0.);}`}));niebo.frustumCulled=false;niebo.renderOrder=90;/* na końcu: liczy się tylko tam, gdzie je widać */
+    c+=uTar*uBl*(smoothstep(.99955,.9998,mu)*mix(26.,3.,uNoc))*(1.-b*.97);if(d.y<0.)c=mix(c,uHor*.55,smoothstep(0.,-.12,d.y));gl_FragColor=vec4(c,0.);}`}));niebo.frustumCulled=false;niebo.renderOrder=90;/* na końcu: liczy się tylko tam, gdzie je widać */
 const kS=(a,b,c)=>new THREE.Color(a,b,c);
 const PORY={
   dzien:{el:50,az:-140,sl:kS(1,.95,.86),mo:4.0,zen:kS(.10,.27,.66),hor:kS(.58,.74,.92),bl:kS(1,.93,.8),ch:kS(1.15,1.15,1.15),mg:.00028,eks:.80,noc:0,env:.85,poz:0,ray:.12},
