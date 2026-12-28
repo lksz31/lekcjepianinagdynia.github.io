@@ -38,10 +38,12 @@ function przedramie(){if(reka)return reka;const N=26,M=22,P=[],Q=[],R=[],F=[],C=
   reka=new THREE.BufferGeometry();for(const [a,d,k] of [['position',P,3],['normal',Q,3],['aR',R,2],['aFut',F,1],['aCien',C,1]])reka.setAttribute(a,new THREE.Float32BufferAttribute(d,k));reka.setIndex(I);return reka}
 const SZUM=`float hh(vec3 p){p=fract(p*.1031);p+=dot(p,p.zyx+31.32);return fract((p.x+p.y)*p.z);}float nn(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(hh(i),hh(i+vec3(1,0,0)),f.x),mix(hh(i+vec3(0,1,0)),hh(i+vec3(1,1,0)),f.x),f.y),mix(mix(hh(i+vec3(0,0,1)),hh(i+vec3(1,0,1)),f.x),mix(hh(i+vec3(0,1,1)),hh(i+vec3(1,1,1)),f.x),f.y),f.z);}`;
 /* uL: przedramię jest rozciągane wzdłuż y, więc wzór futra liczy się w jego prawdziwej długości */
-function materialy(o,kol,W,ram=0){const u={uK:{value:new THREE.Color(kol)},uP:{value:new THREE.Color(o.pod)},uZ:{value:new THREE.Color(o.paz)},uF:{value:o.f},uL:{value:1},uKi:{value:new THREE.Vector3(...ram?[0,-.9,0]:[0,-.25,.55])},uCz:{value:new THREE.Vector3(...ram?[460,95,460]:[470,230,170])},uLu:{value:o.luski?1:0}};
+function materialy(o,kol,W,ram=0){const u={uK:{value:new THREE.Color(kol)},uP:{value:new THREE.Color(o.pod)},uZ:{value:new THREE.Color(o.paz)},uF:{value:o.f},uL:{value:1},uKi:{value:new THREE.Vector3(...ram?[0,-.9,0]:[0,-.25,.55])},uCz:{value:new THREE.Vector3(...ram?[460,95,460]:[470,230,170])},uLu:{value:o.luski?1:0},uZa:{value:0}};
   const mk=fu=>{const m=new THREE.MeshStandardMaterial({roughness:o.luski?.55:.86});m.onBeforeCompile=s=>{Object.assign(s.uniforms,u);
-    s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec2 aR;attribute float aFut,aCien;uniform float uF,uL;uniform vec3 uKi;varying vec3 vP;varying vec2 vR;varying float vFu,vW,vCi;')
+    s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec2 aR;attribute float aFut,aCien;uniform float uF,uL,uZa;uniform vec3 uKi;varying vec3 vP;varying vec2 vR;varying float vFu,vW,vCi;')
       .replace('#include <begin_vertex>',`#include <begin_vertex>\nvP=vec3(position.x,position.y*uL,position.z);vR=aR;vFu=aFut*uF;vCi=aCien;vW=0.;${fu?`vW=(float(gl_InstanceID)+1.)/${W}.;transformed+=normal*vFu*vW;transformed+=uKi*vec3(1.,1./uL,1.)*vFu*vW*vW;`:''}`);
+    /* palce za kartką: na stromych brzegach głębia wychodzi trochę bliżej niż powinna i pojedyncze włoski przebijały papier jako ciemne kropki. Kształt zostaje ten sam, tylko przy zasłanianiu palce liczą się o kilka centymetrów dalej */
+    if(!ram)s.vertexShader=s.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\ngl_Position.z+=uZa*smoothstep(.016,.026,position.y)*gl_Position.w;');
     s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform vec3 uK,uP,uZ,uCz;uniform float uLu;varying vec3 vP;varying vec2 vR;varying float vFu,vW,vCi;\n'+SZUM)
       .replace('#include <color_fragment>',`#include <color_fragment>
   float pa=nn(vP*uCz*.7),dr=nn(vP*uCz*1.5+9.),pl=nn(vP*40.+3.);
@@ -51,14 +53,14 @@ function materialy(o,kol,W,ram=0){const u={uK:{value:new THREE.Color(kol)},uP:{v
   f=mix(f,uP*(.92+.16*pl),smoothstep(.45,.75,vR.y));f=mix(f,uZ*(.85+.3*pa),smoothstep(.35,.65,vR.x));diffuseColor.rgb=f*vCi;`)
       .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=mix(roughnessFactor,.30,smoothstep(.35,.65,vR.x));')
       .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\nnormal=normalize(normal+(vec3(nn(vP*vec3(330.,150.,150.)),nn(vP*vec3(330.,150.,150.)+17.),nn(vP*vec3(330.,150.,150.)+31.))-.5)*mix(.55,.10,smoothstep(.35,.65,vR.x)));')};
-    m.customProgramCacheKey=()=>'dlon'+(fu?W:0);return m};return{u,a:mk(0),b:o.f?mk(1):null}}
+    m.customProgramCacheKey=()=>'dlon'+(fu?W:0)+(ram?'r':'');return m};return{u,a:mk(0),b:o.f?mk(1):null}}
 const siatkaZ=(g,M,W)=>{const o=new THREE.Group();o.add(new THREE.Mesh(g,M.a));if(M.b){const f=new THREE.InstancedBufferGeometry();for(const k in g.attributes)f.setAttribute(k,g.attributes[k]);f.setIndex(g.index);f.instanceCount=W;o.add(new THREE.Mesh(f,M.b))}o.traverse(x=>{x.frustumCulled=false});return o};
 /* krótki rękaw, jak u całej postaci: luźna rura materiału przy łokciu */
 function rekaw(){const N=30,H=9,P=[],I=[];for(let j=0;j<=H;j++){const t=j/H,r=.072+.010*t+(j===0?-.006:j===1?.004:0);for(let i=0;i<N;i++){const a=i/N*2*PI;P.push(sin(a)*(r+.004*sin(a*5+t*9)),.80+.20*t,cos(a)*(r+.004*sin(a*4-t*7)))}}
   for(let j=0;j<H;j++)for(let i=0;i<N;i++){const a=j*N+i,b=j*N+(i+1)%N;I.push(a,b,a+N,b,b+N,a+N)}const q=new THREE.BufferGeometry();q.setAttribute('position',new THREE.Float32BufferAttribute(P,3));q.setIndex(I);q.computeVertexNormals();return q}
 /* zw: zwierzę, kol: kolor łap, wyg: wygląd (skarpetki, rękaw); W: ile warstw futra */
 export function stworzDlonie({zw='C',kol=0xad9068,wyg={},W=7}){const o=RODZ[zw]||RODZ.C,M=materialy(o,wyg.la==='calcetines'?wyg.lk??0x5a4030:kol,W),zw2=[],rek=wyg.ub&&wyg.ub!=='peto'?wyg.uk??0x2f6a9a:null;
-  return{dlon:(s,poza='chwyt')=>siatkaZ(bryla(zw,poza,s),M,W),
+  return{dlon:(s,poza='chwyt')=>(M.u.uZa.value=poza==='kartka'?.16:0,siatkaZ(bryla(zw,poza,s),M,W)),
     /* każde przedramię ma własny materiał, bo każde bywa inaczej długie; rozciagnij(l) ustawia długość */
     ramie(){const R=materialy(o,kol,W,1),g=siatkaZ(przedramie(),R,W);zw2.push(R.a,R.b);if(rek!==null){const t=new THREE.MeshStandardMaterial({color:rek,roughness:.9,side:THREE.DoubleSide}),m=new THREE.Mesh(rekaw(),t);m.frustumCulled=false;g.add(m);zw2.push(t,m.geometry)}g.rozciagnij=l=>{g.scale.set(1,l,1);R.u.uL.value=l};return g},
     zwolnij(){for(const q of [M.a,M.b,...zw2])q?.dispose()}}}
