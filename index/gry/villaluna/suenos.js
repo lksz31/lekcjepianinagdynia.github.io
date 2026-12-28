@@ -17,7 +17,7 @@ const ILE=4,PISTA=9,WIECEJ=14,SLOWO=19,PO_SLOWIE=6,LIMIT=105,CW=896,CH=200;
 const los=l=>l[Math.random()*l.length|0],kat=a=>atan2(sin(a),cos(a)),odc=(a,b)=>{const s=sin(a*127.1+b*311.7)*43758.5453;return s-floor(s)};
 /* „ce” z „cesta”: spółgłoski z początku i pierwsza samogłoska */
 const poczatek=s=>(s.match(/^[^aeiouáéíóú]*(?:(?<=q)u|(?<=g)u(?=[eiéí]))?[aeiouáéíóú]/i)||[s.slice(0,2)])[0];
-const NIEWIE=/^(pues |uy |mmm )*(no (lo )?s[eé]|ni idea|no me acuerdo|no me sale|c[oó]mo se (llama|dice)|una pista|ayuda)\b/i,BUDZI=/\b(despertar(me)?|despi[eé]rta(me)?|me despierto)\b/i;
+const NIEWIE=/^(pues |uy |mmm )*(no (lo )?s[eé]|ni idea|no me acuerdo|no me sale|c[oó]mo se (llama|dice)|una pista|ayuda)(?!\p{L})/iu,BUDZI=/\b(despertar(me)?|despi[eé]rta(me)?|me despierto)\b/i;
 /* bryła z silnika jako [siatka, materiał], do rysowania w wielu miejscach naraz */
 const bryla=f=>{const m=grupa(f).children[0];return[m.geometry,m.material]};
 
@@ -41,7 +41,7 @@ const NASTROJE={
     return{g:I,tyk(t){m.uniforms.t.value=t;l.forEach((q,i)=>{const H=9,y=(q.f+t*q.v)%H;_o.position.set(q.x+.5*sin(t*.21+i),q.y+y,q.z+.5*cos(t*.17+i*2));_o.rotation.set(0,0,0);_o.scale.setScalar(max(.0001,q.r*gl(0,1,y)*gl(H,H-.25,y)));_o.updateMatrix();I.setMatrixAt(i,_o.matrix)});I.instanceMatrix.needsUpdate=true}}},
   /* śnieg w środku lata, i to z ziemi do nieba */
   nieve(D){const g=pylki({n:1700,box:[26,10,26],r:.15,v:.34,kolor:[1.05,1.08,1.16]});g.position.set(D.x0+sin(D.k0)*11,W.ziemia(D.x0,D.z0)-.6,D.z0+cos(D.k0)*11);return{g,tyk(t){g.material.uniforms.t.value=t}}},
-  luces(D){const g=pylki({n:300,box:[28,5.5,28],r:.24,v:.05,kolor:[1.9,1.35,.34],mig:1});g.position.set(D.x0+sin(D.k0)*13,W.ziemia(D.x0,D.z0)-.2,D.z0+cos(D.k0)*13);return{g,tyk(t){g.material.uniforms.t.value=t}}}};
+  luces(D){const g=pylki({n:300,box:[28,3.4,28],r:.24,v:.05,kolor:[1.9,1.35,.34],mig:1});g.position.set(D.x0+sin(D.k0)*13,W.ziemia(D.x0,D.z0)-.2,D.z0+cos(D.k0)*13);return{g,tyk(t){g.material.uniforms.t.value=t}}}};
 
 /* ---------- spokojne zdarzenia: buduj(D) → {g, T – ile trwa, p – na co patrzeć, tyk(t, dt)} ---------- */
 const przed=(D,d,bok,y)=>{const k=D.k0+bok;return V(D.c.x+sin(k)*d,D.c.y+y,D.c.z+cos(k)*d)};
