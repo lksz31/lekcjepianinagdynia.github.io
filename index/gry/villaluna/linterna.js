@@ -40,7 +40,7 @@ export function stworzLinterne({ja,P,S,osoby,kam,zrob,zapisz,DZ,poznaj,kartka,wy
     naOczy(){if(lornetka.jest())return lornetka.odloz();if(ja.obie)return doSiebie('Con las manos ocupadas, no puedo.');wybierz('mano',true);lornetka.naOczy();poznaj('los prismáticos','lornetka',null,true)},
     /* kliknięte przez lornetkę: nazwa tego, co jest pośrodku; w pustym miejscu lornetka idzie w dół */
     widac:()=>wKadrze(),
-    nazwij(){if(!lornetka.jest())return false;const l=wKadrze().filter(q=>!q.c.czyn).map(q=>{const d=hypot(q.u-.5,(q.v-.5)*.72);return[d/max(.03,q.roz),q,d]}).filter(q=>q[0]<1.15||q[2]<.12).sort((a,b)=>a[0]-b[0]);if(!l.length)return lornetka.odloz();const c=l[0][1].c;poznaj(c.es,c.pl,null);kartka('',c.es,3600);return true},
+    nazwij(){if(ja.lor===2)return lornetka.odloz();if(!lornetka.jest())return false;const l=wKadrze().filter(q=>!q.c.czyn).map(q=>{const d=hypot(q.u-.5,(q.v-.5)*.72);return[d/max(.03,q.roz),q,d]}).filter(q=>q[0]<1.15||q[2]<.12).sort((a,b)=>a[0]-b[0]);if(!l.length)return lornetka.odloz();const c=l[0][1].c;poznaj(c.es,c.pl,null);kartka('',c.es,3600);return true},
     /* kupione w koszyczku */
     kup(n){P.narz=Object.keys(NARZEDZIA).filter(k=>k===n||P.narz.includes(k));zrob('maleta',{n});zapisz();kartka(NARZEDZIA[n][3],NARZEDZIA[n][0],5200)},
     moze:n=>jest(n)&&!P.narz.includes(n)&&!lad.has(n),

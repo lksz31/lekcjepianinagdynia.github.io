@@ -7,8 +7,12 @@
 | zaproszenia nad jezioro i chleb dla zwierząt (Z-A8) | `claude/villaluna-zaproszenia` | `sesje/sesja-zaproszenia.md` |
 | słowa na zdjęciach, słowa niebędące rzeczownikami, powtórki (Z-A10) | `claude/villaluna-slowa` | `sesje/sesja-slowa.md` |
 | skarpa (**cała wydana, v=163**), potem płaskowyż po obu stronach kanionu (czeka na zgodę OP) | `claude/villaluna-statki-drwa` | `sesje/sesja-b.md` |
-| **pierwsza część wydana, v=170:** domy na górze, wielkie drzewa, huśtawka na figowcu (dalsze domy w budowie) | `claude/villaluna-statki-drwa` | `sesje/sesja-b.md` |
+| **wydane, v=170, 173, 176, 178:** domy na górze, wielkie drzewa, huśtawka na figowcu | `claude/villaluna-statki-drwa` | `sesje/sesja-b.md` |
 | **wydane, v=167 i v=169:** powtórki i słowa bez zdjęć | `claude/villaluna-repaso` | `sesje/sesja-repaso.md` |
+| **wydane, v=171:** zaproszenia nad jezioro | (czat z sesji B) | |
+| **wydane, v=174:** sny z powtórką słów | (czat z sesji B) | |
+| **wydane, v=175:** niebo z frontem i burzą | (czat z sesji B) | |
+| **wydane, v=168, 172, 177, 179:** rodzina z gołębnikiem, pies, gołębie | `claude/villaluna-rodzina` | |
 | **wydane, v=165:** zwierzęta w wielu miejscach | `claude/villaluna-zwierzeta` | `sesje/sesja-zwierzeta.md` |
 | **wydane, v=162:** telefon na korbkę (Z-A5) | `claude/villaluna-telefon` | `sesje/sesja-telefon.md` |
 | nowe gatunki drzew (wydane, v=158) | `claude/villaluna-drzewa` | `sesje/sesja-drzewa.md` |

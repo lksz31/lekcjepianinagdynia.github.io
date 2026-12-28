@@ -347,6 +347,12 @@ Nueve casas iguales. ¿Cómo sabían cuál era la suya?|igual|taki sam|casas igu
 ¿Adónde se fue la familia de Higinio?|la helada|mróz|adónde fue familia Higinio
 ¿Adónde se fueron los mineros?|cavar|kopać|adónde fueron mineros
 ¿Qué se oye debajo del arco?|aburrirse|nudzić się|oye debajo arco
+¿Quién tiene la llave de la casa cerrada?|la cerradura|zamek w drzwiach|quién llave casa cerrada
+¿De dónde era el agua de los cántaros?|el cántaro|dzban na wodę|de dónde agua cántaros
+¿Por qué se fueron los Aguadores?|los aguadores|nosiwodowie|por qué fueron aguadores
+¿Por qué tienen una montaña los cántaros?|la montaña|góra|por qué montaña cántaros
+¿Quién tapó la ventana con tablas?|la tabla|deska|quién tapó ventana tablas
+¿Qué se ve por la cerradura?|el ojo de la cerradura|dziurka od klucza|qué ve cerradura
 ¿Por qué hay una sábana colgada sobre el cañón?|la sábana|prześcieradło|sábana colgada cañón
 ¿Para qué sirve el muro ancho del puente?|el mulo|muł|muro ancho puente
 ¿Quién vivía en la casa de la puerta roja?|la puerta roja|czerwone drzwi|vivía casa puerta roja quién

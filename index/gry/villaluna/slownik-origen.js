@@ -2986,4 +2986,12 @@ suspirar|wzdychać|łac. suspirare
 votar|głosować|od voto, łac. votum
 adaptar|dostosować; adaptarse: przystosować się|łac. adaptare „dopasować”
 estudiar|uczyć się, studiować|łac. studium „zapał”
+el cántaro|dzban na wodę|łac. cantharus, gr. kantharos
+la cantarera|stojak na dzbany|od cántaro „dzban”
+las aguaderas|kosze na dzbany, które nosił osioł|od agua „woda”
+el embudo|lejek|łac. imbutum „napełnione”
+el sombrero de paja|kapelusz słomkowy|sombrero od sombra „cień”
+la llave de hierro|żelazny klucz|llave: łac. clavis
+el ojo de la cerradura|dziurka od klucza|dosłownie „oko zamka”
+los aguadores|nosiwodowie|od agua „woda”
 `;

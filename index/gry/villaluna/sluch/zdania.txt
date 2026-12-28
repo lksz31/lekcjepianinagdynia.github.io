@@ -19181,3 +19181,19 @@ conoces a bruno|3
 a bruno le gusta el mar|3
 el perro de quique|2
 el perro se llama bruno|2
+quién tiene la llave de la casa cerrada|3
+de dónde era el agua de los cántaros|3
+por qué se fueron los aguadores|3
+por qué tienen una montaña los cántaros|3
+quién tapó la ventana con tablas|3
+qué se ve por la cerradura|3
+es una cerradura
+los aguadores
+es una montaña
+es una tabla
+el ojo de la cerradura
+es un ojo de la cerradura
+las aguaderas
+el embudo
+es un embudo
+la nieve

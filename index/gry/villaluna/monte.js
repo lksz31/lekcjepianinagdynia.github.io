@@ -6,7 +6,7 @@ import * as W from './swiat.js';
 import {glaz,caly,fund as fundG} from './cuesta.js';
 import {mur as murK,pokrzywy,wytnij,rumowisko,bluszcz} from './ruinas.js';
 import {lina} from './most.js';import {siedzisko} from './asiento.js';
-import {OKNO,MONTE} from './monte-recuerdos.js';import {TYCZKA} from './sabana.js';
+import {OKNO,MONTE} from './monte-recuerdos.js';import {TYCZKA} from './sabana.js';import {aguadores} from './aguadores.js';
 const {THREE,V,rng,w,tu,macierz,daj,klocek,walec,toczony,pek,H,cele,przeszkody}=X,{sin,cos,PI,abs,min,max,atan2}=Math;
 const r=rng(1862),K=(...c)=>c[r()*c.length|0],na=(x,y,z,k,f)=>w(macierz(x,y,z,k),f),odc=(k,j=.2)=>new THREE.Color(k).multiplyScalar(1-j/2+r()*j);
 const sw=(x,y,z)=>V(x,y,z).applyMatrix4(tu()),sc=(a,b,c,d,h=2.4,g=.24)=>{const p=sw(a,0,b),q=sw(c,0,d);W.sciany.push({x1:p.x,z1:p.z,x2:q.x,z2:q.z,r:g,yy:p.y+h/2-.3,yr:h/2+.6})},
@@ -90,4 +90,5 @@ function mlynWodny(){const [x,z,k]=MONTE.molino,y=H(x,z);na(x,y,z,k,()=>{wytnij(
   na(x,y,z,k,()=>{sc(-2.3,0,-.78,0,2.4,.34);sc(.58,0,2.3,0,2,.34);stoi(1.45,-.62,.5);slowo('la muela','kamień młyński; ząb trzonowy',1.45,.5,-.62,.55);slowo('el arco','łuk',-.1,1.8,0,.45);slowo('el musgo','mech',-1.55,1,.3,.5,9);const a=-1.22;daj('gladki',walec(.62,.62,.20,26),1.45,.50,-.62,0,a,0,odc(0x8f8672,.05));daj('gladki',walec(.10,.10,.22,12),1.45,.50,-.62,0,a,0,0x2a261f);daj('gladki',glaz(.5,.2,.3,.1),1.45,.0,-1.0,0,0,0,odc(0x8f8672))})}
 
 /* co stoi w grze; wywołuje swiat.js zaraz po uliczce na skarpie */
-export function monte(B){pierwszy();owczarnia();herminia();zRoza();przescieradlo();X.osobneR(1895,()=>latarnicy(B));venta();przyMoscie();plecionkarze();gornicy(B);cortijo();mlynWodny()}
+export function monte(B){pierwszy();owczarnia();herminia();zRoza();przescieradlo();X.osobneR(1895,()=>latarnicy(B));venta();przyMoscie();plecionkarze();gornicy(B);cortijo();mlynWodny();X.osobneR(1886,()=>aguadores(B))}
+export {na,odc,stopien,fund};
