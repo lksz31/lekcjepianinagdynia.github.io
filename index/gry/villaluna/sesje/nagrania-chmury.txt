@@ -1,0 +1,22 @@
+CH001|mar|Son cirros. Si después el cielo se pone blanco, viene lluvia.|nubes-palabras.js
+CH002|pedro|Cuando el cielo tiene plumas, yo guardo la madera.|nubes-palabras.js
+CH003|maria|Qué nubes tan finas. Pronto cambia el tiempo.|nubes-palabras.js
+CH004|mar|El sol lleva un velo. El frente está cerca: hoy recojo las redes antes.|nubes-palabras.js
+CH005|maria|El sol parece una moneda detrás de la leche. Mala señal.|nubes-palabras.js
+CH006|mar|Es un estrato. Primero está alto, luego baja, y al final llueve.|nubes-palabras.js
+CH007|pedro|Cielo gris, trabajo dentro. El taller también tiene techo.|nubes-palabras.js
+CH008|maria|Las vacas ya se han sentado. Ellas también miran las nubes.|nubes-palabras.js
+CH009|mar|Ese estrato duerme sobre el mar. Luego sale el sol y se va.|nubes-palabras.js
+CH010|mar|¿Ves las rayas grises debajo del nimbo? Allí ya llueve.|nubes-palabras.js
+CH011|pedro|Con un nimbo así no pinto nada. La pintura no se seca.|nubes-palabras.js
+CH012|mar|Esa nube crece como una torre. Si arriba sale un yunque, mi barca no sale.|nubes-palabras.js
+CH013|pedro|Esa nube tiene un yunque y hace mucho ruido. Será herrero.|nubes-palabras.js
+CH014|maria|Cuando la nube parece una coliflor, meto las vacas en casa.|nubes-palabras.js
+CH015|mar|¿Ves ese rollo oscuro? Primero llega el viento y luego el agua. ¡A casa!|nubes-palabras.js
+CH016|mar|Esa tormenta está detrás de las montañas. Hoy no viene aquí.|nubes-palabras.js
+CH017|pedro|Esa nube es muy grande, pero está muy lejos. Como mi cuñado.|nubes-palabras.js
+CH018|mar|Son cúmulos, planos por debajo. Buen tiempo. Si crecen mucho, ya hablamos.|nubes-palabras.js
+CH019|pedro|Con esas nubes se trabaja bien: un rato de sol y un rato de sombra.|nubes-palabras.js
+CH020|maria|Son nubes de buen tiempo. Mis vacas también son blancas y tranquilas.|nubes-palabras.js
+CH021|mar|Hay un claro sobre el mar. Lo peor ya ha pasado.|nubes-palabras.js
+CH022|maria|¿Ves ese claro? Las vacas ya quieren salir.|nubes-palabras.js

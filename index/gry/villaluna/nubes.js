@@ -103,17 +103,20 @@ const KOD_SKLAD=`precision highp float;varying vec2 vUv;uniform sampler2D tA,tB;
     vec3 w=vec3(sin(A)*cos(el),sin(el),cos(A)*cos(el)),W=vec3(uF.x,0.,uF.y);W-=w*dot(w,W);vec2 v=normalize(vec2(dot(W,vec3(cos(A),0.,-sin(A))),dot(W,vec3(-sin(A)*sin(el),cos(el),-cos(A)*sin(el))))+1e-5);
     float f=smoothstep(.3,.8,c.z);vec2 K=mix(vec2(t.x*t.x-t.y*t.y,2.*t.x*t.y)*smoothstep(.04,.30,ost),vec2(v.x*v.x-v.y*v.y,2.*v.x*v.y),f);K=mix(K,vec2(-1.,0.),smoothstep(.15,.5,c.w)*(1.-c.x*.6));
     float sila=clamp(max(length(K)*smoothstep(.08,.5,c.x),c.w),0.,1.);oK=vec4(K*.5+.5,sila,clamp(ost*1.6,0.,1.));gl_FragColor=c;}`;
+const MS=192,MW=48,KOD_MALA='precision highp float;varying vec2 vUv;uniform sampler2D tA;void main(){vec2 d=vec2(.25/192.,.25/48.);gl_FragColor=(textureLod(tA,vUv+d,0.)+textureLod(tA,vUv-d,0.)+textureLod(tA,vUv+vec2(d.x,-d.y),0.)+textureLod(tA,vUv+vec2(-d.x,d.y),0.))*.25;}';let mala=null,mL=null,odM=0,czeka=0,bufM=null;
 const pusta=new THREE.DataTexture(new Uint8Array([128,128,0,0]),1,1);pusta.needsUpdate=true;
 /* to czytają: niebo (silnik.js) i malarstwo.js. uBl_: skąd i jak mocno błyska w środku chmury (ustawia lluvia-obraz.js); uHa: halo, jasny pierścień 22 stopnie od słońca w mlecznej zasłonie */
 export const CH={tCh:nieboU.tCh,tCk:{value:pusta},uBl_:{value:new THREE.Vector4(0,1,0,0)},uHa:{value:0}};
-export const nubes={wlacz:1,/* 0–1: jak bardzo zwykłe chmury dnia znikają, bo niebo ma być czyste */sucho:0,/* poza grą (menu) niebo jest zwyczajne, bez deszczu */menu:0,stan:{},okres:2.4,pelne:0,buduj,CH,U,odswiez(){Tost=null},get mat(){return mM}};
+export const nubes={wlacz:1,/* 0–1: jak bardzo zwykłe chmury dnia znikają, bo niebo ma być czyste */sucho:0,/* poza grą (menu) niebo jest zwyczajne, bez deszczu */menu:0,stan:{},okres:2.4,pelne:0,buduj,CH,U,odswiez(){Tost=null},
+  /* mała kopia mapy dla gry: czytaj – czy ją pobierać; przy(w) → [krycie, jasność, włóknistość, deszcz] w kierunku w; zas – ile chmury jest przed słońcem */czytaj:false,male:null,zas:0,
+  przy(w){const m=nubes.male;if(!m)return null;const x=min(MS-1,floor((Math.atan2(w.x,w.z)/6.2831853+.5)*MS)),y=min(MW-1,floor(Math.sqrt(max(0,Math.asin(kl(w.y,0,1)))/1.5707963)*MW)),i=(y*MS+x)*4;return[m[i]/255,m[i+1]/255,m[i+2]/255,m[i+3]/255]},get mat(){return mM}};
 let bylM=0;let A=null,B=null,C=null,skl=null,mM=null,mS=null,sc=null,km=null,tr=null,kaf=-1,Ta=0,Tb=0,Tc=0,doK=0,odS=9,Tost=null,tempo=1/80;
 const rys=(m,c,w=0)=>{tr.material=m;rend.setRenderTarget(c,w);rend.render(sc,km)};
 function buduj(){if(A)return;const e=rend.getRenderTarget(),ac=rend.autoClear;rend.autoClear=false;
   sc=new THREE.Scene();km=new THREE.OrthographicCamera(-1,1,1,-1,0,1);tr=new THREE.Mesh(new THREE.BufferGeometry().setAttribute('position',new THREE.Float32BufferAttribute([-1,-1,0,3,-1,0,-1,3,0],3)).setAttribute('uv',new THREE.Float32BufferAttribute([0,0,2,0,0,2],2)));tr.frustumCulled=false;sc.add(tr);
   szum=new THREE.WebGL3DRenderTarget(N,N,N,{depthBuffer:false,generateMipmaps:false,minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,wrapS:THREE.RepeatWrapping,wrapT:THREE.RepeatWrapping});szum.texture.wrapR=THREE.RepeatWrapping;
   const mZ=mk(KOD_SZUM,{uW:{value:0}});for(let i=0;i<N;i++){mZ.uniforms.uW.value=(i+.5)/N;rys(mZ,szum,i)}mZ.dispose();U.tN.value=szum.texture;
-  A=cel(SZ,WY);B=cel(SZ,WY);C=cel(SZ,WY);skl=cel(SZ,WY,{count:2});mM=mk(KOD,U);mS=mk(KOD_SKLAD,uK);CH.tCh.value=skl.textures[0];CH.tCk.value=skl.textures[1];rend.setRenderTarget(e);rend.autoClear=ac}
+  A=cel(SZ,WY);B=cel(SZ,WY);C=cel(SZ,WY);skl=cel(SZ,WY,{count:2});mM=mk(KOD,U);mS=mk(KOD_SKLAD,uK);mala=cel(MS,MW);mL=mk(KOD_MALA,{tA:{value:skl.textures[0]}});bufM=new Uint8Array(MS*MW*4);CH.tCh.value=skl.textures[0];CH.tCk.value=skl.textures[1];rend.setRenderTarget(e);rend.autoClear=ac}
 zawczasu('nubes',buduj);
 /* chmury na godzinę T (liczoną od początku gry) */
 function przygotuj(T){const dz=floor(T/24),o=nieboO(nubes.menu?1:dz,T-dz*24,nubes.stan);if(!o.rozb){const s=1-nubes.sucho;o.cu*=s;o.ci*=s;o.st*=s}U.uF.value.set(sin(o.az),cos(o.az));const s=ciala.slo.value,m=ciala.ksi.value;/* świeci to, co akurat widać: słońce albo księżyc */U.uS.value.copy(s.y>-.05?s:m);if(U.uS.value.y<.02)U.uS.value.y=.02;U.uS.value.normalize();
@@ -133,6 +136,9 @@ nubes.licz=(dt,T)=>{if(!nubes.wlacz)return;if(!A)buduj();const e=rend.getRenderT
   if(kaf>=ILE&&T>=Tb){const a=A;A=B;B=C;C=a;Ta=Tb;Tb=Tc;kaf=-1;odS=9}
   {const o=nubes.stan,d=ciala.slo.value.y;CH.uHa.value=mix(CH.uHa.value,(o.cs||0)*(1-(o.as||0)*(o.asOd<-6?1:0))*kl((d-.12)*6,0,1),min(1,dt*.5))}
   if((odS+=dt)>.11){odS=0;uK.tA.value=A.texture;uK.tB.value=B.texture;uK.uM.value=kl((T-Ta)/max(1e-6,Tb-Ta),0,1);rys(mS,skl)}
+  /* kopia wraca z karty bez czekania, co półtorej sekundy */
+  if(nubes.czytaj&&(odM-=dt)<0&&!czeka){odM=1.5;czeka=1;rys(mL,mala);rend.readRenderTargetPixelsAsync(mala,0,0,MS,MW,bufM).then(()=>{(nubes.male??=new Uint8Array(bufM.length)).set(bufM);czeka=0},()=>{czeka=0;odM=20})}
+  {const s=ciala.slo.value,q=s.y>.01&&nubes.przy(s);nubes.zas=mix(nubes.zas,q?kl((q[0]-.45)*2.2,0,1)*(1-.5*q[2]*(q[1]>.7?1:0)):0,min(1,dt*.4))}
   rend.setRenderTarget(e);rend.autoClear=ac};
 /* ---------- malowanie: jedno pociągnięcie pędzla na chmurze ---------- */
 export const KOD_CHMUR=`uniform sampler2D tCh,tCk;uniform vec4 uBl_;uniform float uHa;${KOD_UV}

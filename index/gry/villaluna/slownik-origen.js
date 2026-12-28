@@ -2922,4 +2922,15 @@ untar|smarować, nacierać|łac. unctare, od unguere „namaszczać”
 atascar|zatykać; atascarse: zacinać się|od tasco „korek z pakuł”, pochodzenie niepewne
 distinguir|odróżniać|łac. distinguere
 encalar|bielić wapnem|od cal „wapno”, łac. calx
+el cirro|cirrus, chmura pierzasta|łac. cirrus „lok, kędzior”
+el cúmulo|cumulus, chmura kłębiasta; stos|łac. cumulus „stos”; por. „kumulować”
+el estrato|stratus, chmura warstwowa; warstwa|łac. stratus „rozpostarty”
+el nimbo|nimbus, chmura deszczowa|łac. nimbus „ulewa, ciemna chmura”; por. „nimb”
+el cumulonimbo|cumulonimbus, wysoka chmura burzowa|cúmulo + nimbo, z łac. cumulus „stos” i nimbus „ulewa”
+el frente|front (w pogodzie); przód|łac. frons „czoło”; la frente to czoło, el frente to front
+la nube de tormenta|chmura burzowa|la nube, z łac. nubes + tormenta, z łac. tormenta „męki”
+el yunque|kowadło; płaski szczyt chmury burzowej|łac. incus, incudis „kowadło”
+el claro|przejaśnienie; polana|łac. clarus „jasny”; por. „klarowny”
+el velo|welon, zasłona|łac. velum „zasłona, żagiel”; por. „woal”
+el rollo|wałek, rulon|łac. rotulus „zwój”; por. „rolka”
 `;

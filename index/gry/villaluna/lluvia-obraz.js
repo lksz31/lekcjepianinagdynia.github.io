@@ -27,12 +27,14 @@ export function pogodaO(dz,h,o={}){const T=dz*24+h,d=deszcz(dz,h);o.pada=d.pada;
   o.baza=-.30+.55*fala(dz+h/24,3)*(.7+.3*fala(T/2.3,5));o.tecza*=gl(38,31,Math.asin(kl(ciala.slo.value.y,-1,1))*180/PI)*gl(-1,3,Math.asin(kl(ciala.slo.value.y,-1,1))*180/PI);return o}
 /* ile chmur widać na niebie, razem z tymi zwykłymi */
 const chmur=()=>mix(pogoda.baza,1,pogoda.chm);
-export const kluczPogody=()=>pogoda.chm.toFixed(2)+pogoda.baza.toFixed(1);
+/* chmura frontu albo burzy przed słońcem gasi jego blask, zanim jeszcze zasnuje całe niebo; zwykłe cumulusy światła nie zmieniają */
+const przedSloncem=()=>nubes.stan.rozb?nubes.zas:0;
+export const kluczPogody=()=>pogoda.chm.toFixed(2)+pogoda.baza.toFixed(1)+przedSloncem().toFixed(2);
 /* światło pory dnia pod chmurami: szare, miękkie, bez ostrych cieni i smug; w deszczu dalekie rzeczy giną za zasłoną wody */
 const _s=new THREE.Color(),_b=new THREE.Color(.92,.97,1);
-export function zachmurz(p){const c=pogoda.chm,d=pogoda.pada;if(c<.004&&d<.004)return p;const o={...p},l=q=>q.r*.3+q.g*.59+q.b*.11,L=l(p.hor)*.60+l(p.zen)*.25;_s.setRGB(.90*L,.985*L,1.09*L).multiplyScalar(1+1.1*p.noc);
+export function zachmurz(p){const c=pogoda.chm,d=pogoda.pada,z=przedSloncem();if(c<.004&&d<.004&&z<.01)return p;const o={...p},l=q=>q.r*.3+q.g*.59+q.b*.11,L=l(p.hor)*.60+l(p.zen)*.25;_s.setRGB(.90*L,.985*L,1.09*L).multiplyScalar(1+1.1*p.noc);
   o.zen=p.zen.clone().lerp(_s.clone().multiplyScalar(.70),c*.94);o.hor=p.hor.clone().lerp(_s,c*.88);o.ch=p.ch.clone().lerp(_s.clone().multiplyScalar(.80),c*.97);o.bl=p.bl.clone().multiplyScalar(1-c*.95);
-  o.sl=p.sl.clone().lerp(_b,c*.65);o.mo=p.mo*(1-c*.84);o.ray=p.ray*(1-c);o.mg=p.mg+c*.00018+d*.00130;o.env=p.env*(1+c*.16);o.eks=p.eks*(1+c*.13);return o}
+  o.sl=p.sl.clone().lerp(_b,c*.65);o.mo=p.mo*(1-c*.84)*(1-z*mix(.45,.80,kl((.4-ciala.slo.value.y)*4,0,1))*(1-p.noc));o.ray=p.ray*(1-c)*(1-z);o.mg=p.mg+c*.00018+d*.00130;o.env=p.env*(1+c*.16);o.eks=p.eks*(1+c*.13);return o}
 /* ---------- dachy ---------- */
 const NAJ=8,uA={value:Array.from({length:NAJ},()=>new THREE.Vector4())},uB={value:Array.from({length:NAJ},()=>new THREE.Vector4(0,0,-999,0))};let dachy=null;
 function zbierzDachy(){const m=new Map(),i=new THREE.Matrix4();dachy=[];
@@ -97,7 +99,7 @@ export function stworzLluvie({ja,P,S,wewn,jaskinia,gram,noc,zapisz,poznaj,doSieb
     /* zanim policzy się światło: pogoda na tę chwilę */
     ustaw(dz,h){pogodaO(dz,h,pogoda);if(!gram()){pogoda.pada=pogoda.chm=pogoda.mok=pogoda.kal=pogoda.tecza=pogoda.burza=pogoda.podmuch=0;pogoda.baza=0;pogoda.wieza=null}nubes.menu=gram()?0:1;nubes.sucho=gram()?gl(-.27,-.295,pogoda.baza):0;nieboU.uCm.value=chmur();nieboU.uTc.value=pogoda.tecza;MOKRO.uMo.value=pogoda.mok;MOKRO.uKa.value=pogoda.kal;MOKRO.uPd.value=pogoda.pada;ciala.chm=pogoda.chm;mokro.jest=pogoda.mok>.25;porywy.dod=.14*pogoda.chm*(pogoda.pada?1:pogoda.idzie===null?.2:1)+(pogoda.burza?.24:.08)*pogoda.pada+.42*pogoda.podmuch*(1-pogoda.pada);
       const m=X.mat.dach;m.color.setScalar(1-.36*pogoda.mok);m.roughness=mix(m.userData.r??=m.roughness,.42,pogoda.mok)},
-    zmienia:()=>pogoda.chm>.004&&pogoda.chm<.996,
+    zmienia:()=>pogoda.chm>.004&&pogoda.chm<.996||nubes.stan.rozb>0&&nubes.zas>.01&&nubes.zas<.99,
     /* rozświetlenie całego obrazu przez błyskawicę */
     blask:()=>1+pogoda.blysk*(wewn()?.35:1),
     /* ptaki, cykady i świerszcze milkną */
