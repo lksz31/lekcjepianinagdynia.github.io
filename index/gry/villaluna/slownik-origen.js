@@ -2041,6 +2041,7 @@ el elefante|słoń|łac. elephas, elephantis, z greki
 el rasguño|zadrapanie, rysa|od rasguñar „drapać”; słychać w nim uña „paznokieć”
 la geometría|geometria|gr. geometria: „mierzenie ziemi”
 la bata|fartuch roboczy, kitel; szlafrok|pochodzenie niepewne, być może fr. ouate „wata”
+el cordel|sznurek|z katal. cordell, od corda „lina”
 el nudo|węzeł|łac. nodus
 la verja|furtka, krata|łac. virga „pręt”
 el cerdo|świnia|od cerda „szczecina”
