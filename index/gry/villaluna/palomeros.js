@@ -18,7 +18,7 @@ const kul=(q,a=1,b=1,c=1,n=12)=>new THREE.SphereGeometry(q,n,max(6,n*.7|0)).scal
 const _b=V(),_t=V(),_g=V(0,1,0),drag=(q,b,t)=>{_b.set(...b);q.quaternion.setFromUnitVectors(_g,_t.set(...t).sub(_b).normalize());q.position.copy(_b)};
 const raz=(t,o)=>{const f=t/o%1;return f<.62?Math.pow(f/.62,.7):f<.72?1-(f-.62)/.1:0};
 /* ---------- co się robi: każdy ruch raz, a zdanie do zdjęcia inne dla każdej osoby ---------- */
-const mlotek=()=>{daj('drewno',walec(.012,.014,.26,8),0,.02,0,0,0,0,0xa9825a);daj('zelazo',klocek(.042,.042,.11),0,.15,.01,0,0,0,0x5a5e64)},dachowka=()=>daj('gladki',new THREE.CylinderGeometry(.095,.11,.40,9,1,false,-PI/2,PI).rotateX(PI/2),0,0,0,0,0,0,0xc4643f);
+const mlotek=()=>{daj('drewno',walec(.012,.014,.26,8),0,.02,0,0,0,0,0xa9825a);daj('zelazo',klocek(.042,.042,.11),0,.15,.01,0,0,0,0x5a5e64)},dachowka=()=>daj('gladki',new THREE.CylinderGeometry(.095,.11,.40,9,1,false,-PI/2,PI).rotateX(-PI/2),0,0,0,0,0,0,0xc4643f);
 const RUCH={
  teja:{k:[0,1.10,.36],rz:{teja:dachowka},r(t,u){/* jedna dłoń trzyma drabinę, druga podnosi dachówkę, dosuwa ją i dobija */const w=st.wsp;if(w){const s=t*5.2;for(const i of [1,-1])u.chwyt(i>0?1:2,i*.19,.80+.13*sin(s+(i>0?0:PI)),.42);u.teja.visible=false;return{l:-1.6,p:-1.6,poch:-.04,kol:.03*sin(s)}}
    const c=t/5.2%1,a=gl(.10,.42,c),b=gl(.80,.96,c),y=mix(.52,1.17,a)-.02*(c>.5&&c<.78?raz(t,.42):0),z=mix(.26,.30,a);u.teja.visible=c<.90;u.teja.position.set(-.19,y,z);u.teja.rotation.set(.25*a,0,0);u.chwyt(1,.20,.88,.40);u.chwyt(2,-.19,y-.05+.10*b,z-.12);return{l:-1.6,p:-1.4-.9*a,poch:-.05*a,obr:-.10*(1-a)}}},
@@ -29,8 +29,8 @@ const RUCH={
  clavar:{k:[-.12,.72,.50],rz:{mlotek},r(t,u){const s=raz(t,.92);u.mlotek.position.set(-.13,.76+.22*s,.38-.09*s);u.mlotek.rotation.x=.22-1.2*s;u.chwyt(2,0,-.05,0,u.mlotek);u.chwyt(1,.12,.76,.44);return{l:-1.1,p:-1.2-.5*s,poch:.14-.04*s}}},
  pasar:{k:[0,.45,.42],rz:{teja:dachowka},r(t,u){const c=t/3.6%1,a=gl(.16,.40,c)*(1-gl(.84,1,c)),d=gl(.46,.62,c)*(1-gl(.84,1,c));u.teja.visible=c>.12&&c<.80;u.teja.position.set(-.34*d,.34+.36*a,.46);u.teja.rotation.set(0,PI/2,0);u.chwyt(1,.17-.34*d,.36+.36*a,.42);u.chwyt(2,-.17-.34*d,.36+.36*a,.42);return{l:-1.1,p:-1.1,poch:.40*(1-a),kuca:.14*(1-a),obr:-.62*d}}},
  punto:{k:[0,.56,.30],rz:{robotka(){for(const e of [-1,1]){const n=walec(.0045,.0045,.26,6);daj('metal',n,e*.045,.01,0,0,0,e*1.05,0xb8bec4)}const g=new THREE.PlaneGeometry(.19,.20,6,6),p=g.attributes.position;for(let i=0;i<p.count;i++)p.setZ(i,.012*sin(p.getX(i)*40)+.03*(.1-p.getY(i)));g.computeVertexNormals();const d=g.clone(),x=d.index.array;for(let i=0;i<x.length;i+=3){const e=x[i];x[i]=x[i+1];x[i+1]=e}d.computeVertexNormals();for(const q of [g,d])daj('kolor',q,0,-.11,.0,0,0,0,0xb5613c);for(let i=0;i<5;i++)daj('kolor',klocek(.19,.010,.006),0,-.04-i*.036,.004+.004*i,0,0,0,i%2?0xf0e4c8:0x2f7f86)},klebek(){daj('kolor',kul(.065,1,.92,1,14),0,.06,0,0,0,0,0xb5613c);for(let i=0;i<4;i++)daj('kolor',obrecz(.064,.004,18),0,.06,0,i*.8,.5*i,0,0xa4532f)}},
-   r(t,u){const s=sin(t*5.6),h=u.h;u.robotka.position.set(0,.47*h,.27);u.robotka.rotation.set(-.25,0,.03*s);u.klebek.position.set(.30,0,.34);u.klebek.rotation.y=.3*sin(t*.7);u.chwyt(1,.105,.475*h+.010*s,.25);u.chwyt(2,-.105,.475*h-.012*s,.25);return{l:-1.1,p:-1.1,poch:.05+.012*sin(t*.8),obr:.03*sin(t*.31)}}},
- comer:{k:[0,.60,.32],rz:{kromka(){daj('kolor',klocek(.12,.022,.085),0,0,0,0,0,0,0xe0b878);daj('kolor',klocek(.108,.006,.072),0,.013,0,0,0,0,0xd8503a)}},r(t,u){const c=t/4.6%1,a=gl(.30,.48,c)*(1-gl(.62,.80,c)),h=u.h;u.kromka.position.set(-.05*a-.07*(1-a),mix(.44,.665,a)*h,mix(.30,.245,a));u.kromka.rotation.x=.5*a;u.chwyt(2,-.05,-.012,-.01,u.kromka);u.chwyt(1,.08,.40*h,.25);return{l:-1.0,p:-1.2-.6*a,poch:.03*a}}},
+   r(t,u){const s=sin(t*5.6),h=u.h;u.robotka.position.set(0,.47*h,.27);u.robotka.rotation.set(-.25,0,.03*s);u.klebek.position.set(.30,0,.34);u.klebek.rotation.y=.3*sin(t*.7);u.chwyt(1,.105,.475*h+.010*s,.25);u.chwyt(2,-.105,.475*h-.012*s,.25);return{l:-1.1,p:-1.1,poch:.05+.012*sin(t*.8),obr:.03*sin(t*.31),nogi:-1.35}}},
+ comer:{k:[0,.60,.32],rz:{kromka(){daj('kolor',klocek(.12,.022,.085),0,0,0,0,0,0,0xe0b878);daj('kolor',klocek(.108,.006,.072),0,.013,0,0,0,0,0xd8503a)}},r(t,u){const c=t/4.6%1,a=gl(.30,.48,c)*(1-gl(.62,.80,c)),h=u.h;u.kromka.position.set(-.05*a-.07*(1-a),mix(.44,.665,a)*h,mix(.30,.245,a));u.kromka.rotation.x=.5*a;u.chwyt(2,-.05,-.012,-.01,u.kromka);u.chwyt(1,.08,.40*h,.25);return{l:-1.0,p:-1.2-.6*a,poch:.03*a,nogi:-1.35}}},
  regar:{k:[-.15,.52,.52],rz:{jarra(){daj('gladki',toczony([[0,0],[.05,0],[.066,.07],[.046,.14],[.056,.17],[.044,.165],[0,.13]],18),0,-.08,0,0,0,0,0x5f8a7a)},krople:null},r(t,u){const p=.75+.12*sin(t*1.3);u.jarra.position.set(-.13,.58,.36);u.jarra.rotation.x=p;u.chwyt(2,0,.02,-.05,u.jarra);u.krople.position.copy(u.jarra.position);u.krople.children.forEach((k,i)=>{const f=(t*1.8+i*.137)%1;k.position.set((i%4-1.5)*.008,.0-f*f*.34,.10+f*.05+(i%3)*.008);k.scale.setScalar(.6)});return{l:-.15,p:-1.3,poch:.18}}},
  reparar:{k:[0,.34,.52],rz:{motor(){daj('drewno',klocek(.52,.26,.36),0,.13,.58,0,0,0,0x9a7850);daj('zelazo',walec(.10,.10,.24,16).rotateZ(PI/2),-.04,.37,.58,0,0,0,0x5a6468);daj('metal',walec(.075,.075,.03,18).rotateZ(PI/2),.11,.37,.58,0,0,0,0xa8b0b4);daj('metal',obrecz(.11,.012,22).rotateY(PI/2),.14,.37,.58,0,0,0,0x7a8286);for(let i=0;i<5;i++)daj('zelazo',klocek(.012,.05,.18),-.14+i*.045,.47,.58,0,0,0,0x4a5458)},klucz(){daj('metal',klocek(.022,.20,.010),0,0,0,0,0,0,0xb4bcc2);daj('metal',obrecz(.022,.008,12,PI*1.4),0,.115,0,0,0,-.6,0xb4bcc2)}},
    r(t,u){const a=.75*sin(t*1.7);u.motor.position.set(0,0,0);u.klucz.position.set(-.06,.47,.46);u.klucz.rotation.set(.5,0,a);u.chwyt(2,0,-.07,0,u.klucz);u.chwyt(1,.15,.40,.44);return{l:-1.2,p:-1.2,poch:.36,kuca:.12,obr:.05*a}}}};
@@ -38,14 +38,14 @@ const zaj={};/* zajęcie danej osoby: ruch z RUCH i zdanie z palomeros-dane.js *
 const Z=(id,n)=>zaj[id+n]??=(()=>{const [v,es,pl]=CZYN[n],i=IMIE(id);return{m:'pal_'+n,v,zd:[es.replace('{n}',i),pl.replace('{n}',i)],...RUCH[n]}})();
 let IMIE=id=>id;
 /* ---------- gdzie: układ domu, x w prawo od drzwi, z w stronę morza ---------- */
-const st={y:0,wsp:0,chce:0,z:null,t:0},SCIANY=['przod','ulica','sciezka'];
+const LAWA=.30,st={y:0,wsp:0,chce:0,z:null,t:0},SCIANY=['przod','ulica','sciezka'];
 const p_=(x,z,k,o={})=>({...naPodw(x,z,k),y:0,podl:PODW.y,...o});
 /* którym dniem remontu jest ta chwila: ułamek to praca od 9 do 17 */
 const POCZ=9,KON=17;
 export const dzienObry=(s,h=s.h,dz=s.dz)=>s.obra?max(0,dz-s.obra.d)+kl((h-POCZ)/(KON-POCZ),0,1):0;
 const MIEJSCA={
  mezclar:()=>p_(.10,3.92,0),serrar:()=>p_(2.6,4.90,0),clavar:()=>p_(2.6,4.90,0),pasar:()=>p_(-1.42,3.78,-PI/2),
- teja:e=>p_(OBRA.drabX(e),F+.75,PI),punto:()=>p_(.55,4.72,.35),regar:()=>p_(2.12,F+.95,PI),reparar:()=>p_(-.6,4.1,2.6),
+ teja:e=>p_(OBRA.drabX(e),F+.75,PI),punto:()=>p_(.58,5.38,PI,{y:LAWA}),regar:()=>p_(2.12,F+.95,PI),reparar:()=>p_(-.6,4.1,2.6),
  encalar:e=>{const K=KIEDY;if(e<K.przod){const t=kl((e-K.dach[1])/(K.przod-K.dach[1]),0,1);return p_(mix(2.5,-2.4,t),F+.78,PI)}if(e<K.ulica)return p_(-2.72,F+.74,PI+.42);return p_(3.42,mix(F+.25,F-1.2,kl((e-K.ulica)/(K.sciezka-K.ulica),0,1)),-PI/2)}};
 /* co w danej chwili remontu robi Salvador; na zmianę, żeby nie stał cały dzień w jednym miejscu */
 function robota(e,h){const K=KIEDY,q=floor(h*1.25)%4;if(e<K.dach[1])return q===3?'serrar':'teja';if(e<K.sciezka)return q===2?'mezclar':'encalar';if(e<K.drzwi)return'pintar';if(e<K.winorosl)return q===1?'serrar':'clavar';if(e<K.lawka)return'clavar';return null}
@@ -55,27 +55,27 @@ export function stworzPalomeros(G){
   /* ---------- plan dnia ---------- */
   function plan(id,C){if(!DOM_P)return null;const {h,dz}=C,e=dzienObry(S(),h,dz);
     if(id==='rosa'||id==='nuria'){const z=zupa(id,C);if(z)return z}
-    if(id==='salva'){if(h<7.3)return null;if(h<8.5)return{...przyMiejscu(GOLEB),podl:PODW.y};if(h>=POCZ&&h<13.3||h>=14.7&&h<KON){const r=robota(e,h);return r?daj_(id,r,e):h<16&&floor(h)%3?daj_(id,'reparar',e):null}if(h>=13.9&&h<14.6)return{...p_(-.35,4.55,.5),zaj:Z(id,'comer')};if(h>=17.2&&h<18.2)return{...przyMiejscu(GOLEB),podl:PODW.y};return null}
-    if(id==='nuria'){if(h>=8&&h<9)return{...p_(1.9,3.9,.4),zaj:MIOTLA};if(h>=9.6&&h<12.2||h>=15&&h<16.4)return daj_(id,'punto',e);if(h>=12.3&&h<13)return daj_(id,'regar',e);if(h>=13.9&&h<14.6)return{...p_(.35,4.62,-.5),zaj:Z(id,'comer')};return null}
+    if(id==='salva'){if(h<7.3)return null;if(h<8.5)return{...przyMiejscu(GOLEB),podl:PODW.y};if(h>=POCZ&&h<13.3||h>=14.7&&h<KON){const r=robota(e,h);return r?daj_(id,r,e):h<16&&floor(h)%3?daj_(id,'reparar',e):null}if(h>=13.9&&h<14.6)return{...p_(1.42,5.38,PI,{y:LAWA}),zaj:Z(id,'comer')};if(h>=17.2&&h<18.2)return{...przyMiejscu(GOLEB),podl:PODW.y};return null}
+    if(id==='nuria'){if(h>=8&&h<9)return{...p_(1.9,3.9,.4),zaj:MIOTLA};if(h>=9.6&&h<12.2||h>=15&&h<16.4)return daj_(id,'punto',e);if(h>=12.3&&h<13)return daj_(id,'regar',e);if(h>=13.9&&h<14.6)return{...p_(.58,5.38,PI,{y:LAWA}),zaj:Z(id,'comer')};return null}
     const p=POMOC_M[id];if(p&&S().obra){const d=dz-S().obra.d;for(const [dz_,od,do_,co] of p.k)if(d===dz_&&h>=od&&h<do_)return daj_(id,co,e)}return null}
   const GOLEB={...ZAJECIA.rosa.find(z=>z.m==='kur_rosa'),m:'palomar_m',v:CZYN.palomas[0],zd:CZYN.palomas.slice(1).map(t=>t.replace('{n}',LUDZIE.salva.i))},MIOTLA={...ZAJECIA.maria.find(z=>z.m==='maria2'),m:'pal_miotla',v:CZYN.barrer[0],zd:CZYN.barrer.slice(1).map(t=>t.replace('{n}',LUDZIE.nuria.i))};
   /* kto stoi na drabinie, najpierw z niej schodzi, a dopiero potem idzie dalej */
   function zejdz(id,C,p){if(id!=='salva'||C.proba)return p;st.chce=p?.zaj===Z('salva','teja')?1:0;if(st.y<=.02)return p&&st.chce?{...p,y:st.y}:p;const m=st.m??daj_('salva','teja',dzienObry(S()));if(st.chce)st.m={...p};return{...(st.chce?p:m),zaj:Z('salva','teja'),y:st.y,pilne:1}}
   /* ---------- zupa ---------- */
   const PROG=p_(2.02,F+.30,PI),OKNO=p_(-1.3,F+.10,0),U_ROSY=()=>{const m=W.DRZWI.rosa;return{x:m.x+cos(m.k)*1.15,z:m.z-sin(m.k)*1.15,k:m.k}};
-  const zKladzie=(id,n)=>zaj[id+n]??={cicho:1,v:CZYN[n][0],zd:[CZYN[n][1].replace('{n}',IMIE(id)),CZYN[n][2].replace('{n}',IMIE(id))],k:[0,.30,.46],rz:{},r(t,u){const a=gl(0,1.1,st.t)*(1-gl(2.0,3.0,st.t));return{poch:.50*a,kuca:.16*a,l:-1.1,p:-1.1}}};
+  const zKladzie=(id,n)=>zaj[id+n]??={m:'pal_'+n,cicho:1,v:CZYN[n][0],zd:[CZYN[n][1].replace('{n}',IMIE(id)),CZYN[n][2].replace('{n}',IMIE(id))],k:[0,.30,.46],rz:{},r(t,u){const a=gl(0,1.1,st.t)*(1-gl(2.0,3.0,st.t));return{poch:.50*a,kuca:.16*a,l:-1.1,p:-1.1}}};
   function zupa(id,C){if(C.proba)return null;const d=((C.dz%6)+6)%6,h=C.h;
     if(id==='rosa'){const t0=ZUPA[d];if(t0===undefined||h<t0||h>t0+2.2)return null;if(st.z==='u'){const m=W.DRZWI.rosa;return{x:m.x,z:m.z,k:m.k,pilne:1}}if(st.z==='rosa')return{...p_(2.02,F+.80,PI),pilne:1,dokl:1,v:1.4,zaj:zKladzie('rosa','dejar')};return null}
     if(st.z==='prog'&&T-st.od>9)return{...p_(2.02,F+.80,PI),pilne:1,dokl:1,zaj:zKladzie('nuria','recoger')};if(st.z==='nuria')return{...p_(-1.3,F+.66,PI),pilne:1,dokl:1,zaj:zKladzie('nuria','poner')};return null}
   /* gdzie jest garnek po wejściu do gry: wynika z dnia i godziny */
   const gdzieByl=({dz,h})=>{const d=((dz%6)+6)%6,w=(((dz-1)%6)+6)%6;if(ZUPA[d]!==undefined&&h>ZUPA[d]+1.6)return'okno';if(ZUPA[w]!==undefined&&h<(ODDAJE[d]??0)-.9)return'okno';return'u'};
   function zrobOlla(){olla=grupa(()=>{daj('gladki',toczony([[0,0],[.105,0],[.128,.02],[.132,.135],[.138,.142],[.128,.142],[0,.13]],28),0,0,0,0,0,0,0xb5483a);daj('gladki',toczony([[.136,.142],[.120,.158],[.05,.176],[0,.180]],28),0,0,0,0,0,0,0xf0e6d0);daj('drewno',kul(.018,1,.8,1),0,.190,0,0,0,0,0x6a4526);for(const e of [-1,1])daj('zelazo',obrecz(.030,.007,12,PI),e*.132,.110,0,PI/2,0,-e*PI/2,0x3a3c40)});olla.visible=false;scena.add(olla);X.cele.push({es:'la olla',pl:'garnek',p:olla.position,r:.2,q:olla.position,gdy:()=>olla.visible})}
-  function ollaTyk(dt){const s=S();if(st.dz===undefined||!st.z){st.z=gdzieByl(s);st.dz=s.dz}
+  function ollaTyk(dt){const s=S();const h_=s.dz*24+s.h;if(!st.z||abs(h_-st.h_)>.4){/* początek gry, sen albo przewinięty czas */st.z=gdzieByl(s);st.t=st.pol=0}st.h_=h_;
     const d=((s.dz%6)+6)%6,R=npc.rosa,N=npc.nuria;if(!R||!N)return;const faza=(z)=>{st.z=z;st.t=0;st.od=T};
     if(st.z==='u'&&ZUPA[d]!==undefined&&s.h>=ZUPA[d]&&s.h<ZUPA[d]+1.2){const m=W.DRZWI.rosa;if(hypot(R.x-m.x,R.z-m.z)<1.3&&!R.wDomu&&!R.iz&&!R.siad)faza('rosa')}
     /* ktoś zatrzymał Rosę na długo: garnek trafia na miejsce, gdy nikt nie patrzy */
     if((st.z==='rosa'||st.z==='prog'||st.z==='nuria')&&(s.h>ZUPA[d]+2.2||ZUPA[d]===undefined)&&dal(PROG.x,PROG.z)>25&&dal(R.x,R.z)>25)faza('okno');
-    const przy=(q,n)=>q.zaj===zaj[q.id+n]&&!(q.przerwa>0);
+    const przy=(q,n)=>!!q.zaj&&q.zaj===zaj[(q===R?'rosa':'nuria')+n]&&!(q.przerwa>0);
     if(st.z==='rosa'&&przy(R,'dejar')){st.t+=dt;if(st.t>1.6&&!st.pol){st.pol=1;slych('stuk',PROG)}if(st.t>3.1){faza('prog');st.pol=0;R.zaj=null;R.mysl=.1;if(dal(R.x,R.z)<9&&!G.rozm('rosa'))G.rzuca('rosa',...SOPA.puk)}}
     else if(st.z==='prog'&&przy(N,'recoger')){st.t+=dt;if(st.t>1.6)st.pol=1;if(st.t>3.1){faza('nuria');N.zaj=null;N.mysl=.1;st.pol=0;if(dal(N.x,N.z)<9&&!G.rozm('nuria'))G.rzuca('nuria',...SOPA.otra)}}
     else if(st.z==='nuria'&&przy(N,'poner')){st.t+=dt;if(st.t>1.3)st.pol=1;if(st.t>2.6){faza('okno');st.pol=0;N.zaj=null;N.mysl=.1}}

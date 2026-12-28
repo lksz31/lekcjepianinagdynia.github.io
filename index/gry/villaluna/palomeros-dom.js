@@ -3,6 +3,7 @@
    Działka i podwórko: cuesta-uklad.js. */
 import * as X from './silnik.js';
 import * as W from './swiat.js';
+import {siedzisko} from './asiento.js';
 import {izba,U,PRACA,NARZ,skrzydloD,DOMY as IZBY} from './izby.js';
 import {kij,obrecz,MIEJSCE} from './obejscia.js';
 import {DOMY as DZIALKI,PODW} from './cuesta-uklad.js';
@@ -17,7 +18,7 @@ export const DOM_P=d&&{...d,wy:WY,dx:1.15,m:macierz(d.x,d.y,d.z,d.k)};
 export const pod=(x,z)=>{const p=V(x,0,z).applyMatrix4(DOM_P.m);return[p.x,p.z]};
 export const naPodw=(x,z,k)=>{const [a,b]=pod(x,z);return{x:a,z:b,k:DOM_P.k+k}};
 const cegla=()=>new THREE.Color(K(0xc4643f,0xb85838,0xcf7449,0xa94f34)).multiplyScalar(.85+r()*.25);
-const rynna=(l=.46)=>new THREE.CylinderGeometry(.115,.13,l,9,1,false,-PI/2,PI).rotateX(PI/2);
+const rynna=(l=.46)=>new THREE.CylinderGeometry(.115,.13,l,9,1,false,-PI/2,PI).rotateX(-PI/2);
 /* mur z kamienia, od środka bielony; strop to zwykły tynk */
 const mury=(a,b,c,x,y0,z)=>{if(a>1&&c>1){daj('mur',klocek(a,b,c,.8),x,y0+b/2+.012,z);daj('tynk',klocek(a-2*T+.02,.03,c-2*T+.02),x,y0+.005,z,0,0,0,0xf4ecda);return}const bok=a<c,s=Math.sign(bok?x:z)||1,g=.03;
   if(bok){daj('mur',klocek(T-g,b,c,.8),x+s*g/2,y0+b/2,z);daj('tynk',klocek(g,b,c),x-s*(T-g)/2,y0+b/2,z,0,0,0,0xf4ecda)}else{daj('mur',klocek(a,b,T-g,.8),x,y0+b/2,z+s*g/2);daj('tynk',klocek(a,b,g),x,y0+b/2,z-s*(T-g)/2,0,0,0,0xf4ecda)}};
@@ -95,7 +96,7 @@ function podworko(){const {sz,gl}=d,f=gl/2,y=PODW.y-d.y,c=OBRA.czesci;
   // dół z wapnem w skrzyni, pędzel na kiju
   c.wapno=osobno(()=>{w(macierz(.10,y,4.56,.1),()=>{for(const e of [-1,1]){daj('drewno',decha(1.0,.18,.03),0,.10,e*.32,0,0,0,0xa98558);daj('drewno',decha(.66,.18,.03),e*.50,.10,0,PI/2,0,0,0xa98558)}daj('kolor',klocek(.98,.012,.62),0,.11,0,0,0,0,0xf8f6f0);kij(.30,.14,.05,.62,1.5,-.35,.012,0xc0a070);daj('kolor',walec(.055,.035,.16,14),.29,.14,.06,0,-.3,.2,0xf4f0e4)})});
   // ławka z deski na dwóch kamieniach pod murkiem: tu się siada od pierwszego dnia
-  w(macierz(1.0,y,5.42),()=>{daj('drewno',decha(1.7,.05,.32),0,.42,0,0,0,0,0xa88050);for(const q of [-.6,.6])daj('gladki',glaz(.30,.40,.30,.1),q,.19,0,0,0,0,kam(.95))});for(const q of [.4,1.0,1.6]){const [x,z]=pod(q,5.42);X.przeszkody.push({x,z,r:.22,y:PODW.y})}X.slowo('el banco','ławka',1.0,y+.42,5.42,.4);
+  w(macierz(1.0,y,5.42),()=>{daj('drewno',decha(1.7,.05,.32),0,.42,0,0,0,0,0xa88050);for(const q of [-.6,.6])daj('gladki',glaz(.30,.40,.30,.1),q,.19,0,0,0,0,kam(.95))});for(const q of [.4,1.0,1.6]){const [x,z]=pod(q,5.42);X.przeszkody.push({x,z,r:.22,y:PODW.y})}X.slowo('el banco','ławka',1.0,y+.42,5.42,.4);w(macierz(1.0,y,5.42,PI),()=>siedzisko({typ:'banco',stala:1,sz:.42}));
   golebnik(-2.15,5.05,PI/2)}
 /* gołębnik: skrzynia na czterech słupkach, dwa piętra okrągłych wejść i półeczki */
 export const GOLEBNIK={x:0,z:0,y:0,k:0};
