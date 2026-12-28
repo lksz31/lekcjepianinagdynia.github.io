@@ -6,7 +6,7 @@ import {CENA_P} from './palomeros-dane.js';
 export const ZUPA={1:15.55,3:12.35},ODDAJE={2:15.75,4:10.45};
 export function spotkaniaP(dz,E,uDrzwi,kram){const d=((dz%6)+6)%6,U=(sp,kto,h,m)=>E('zakupy:'+sp+'+'+kto,h,m,{w:ZAKUPY[sp+'+'+kto],sp}),zap=(n,sp,h,m)=>E(n,h,m,{w:ZAPLATY[n],ile:1,sp});
   /* zakupy: Lola w dni parzyste, chleb w nieparzyste, deski co sześć dni */
-  if(kram&&(d===0||d===2))U('kram','nuria',9.3,kram('nuria'));if(d%2)U('paco','nuria',9.3,uDrzwi('paco','nuria',1.35,-.3));if(d===0)U('pedro','salva',9.45,uDrzwi('pedro','salva',1.35,.3));
+  if(kram&&(d===0||d===2))U('kram','nuria',9.02,kram('nuria'));if(d%2)U('paco','nuria',9.3,uDrzwi('paco','nuria',1.35,-.3));if(d===0)U('pedro','salva',9.45,uDrzwi('pedro','salva',1.35,.3));
   /* zarobki: maszyna w młynie, nawóz dla Maríi, robótki dla Loli */
   if(d===3)zap('jornal:benito+salva','salva',12.4,uDrzwi('benito','salva',1.35,.3));if(d===5)zap('palomina:maria+salva','salva',9.55,uDrzwi('maria','salva',1.35,.3));if(kram&&d===4)zap('punto:kram+nuria','nuria',15.65,kram('nuria'));
   /* pogawędki */
