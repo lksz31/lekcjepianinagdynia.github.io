@@ -186,7 +186,7 @@ export function stworzRuinas({ja,S,P,nr,zapisz,zrob,rozglos,dar,poznaj,doSiebie,
   const mysl=m=>doSiebie(MYSLI[m]);
   return{
     regula(kto,d){if(gosc())return;const s=S().rui??={};if(d.c==='higo'){const k=+d.k;if(!(k>=0&&k<FIG)||!jest(k))return;(s.hig??={})[k]=S().dz;dar(kto,{higo:2});rozglos()}else if(d.c==='raya'){const h=+d.h;if(!(h>.9&&h<1.75)||s.ray?.[kto])return;(s.ray??={})[kto]=+h.toFixed(3);rozglos()}},
-    tyk(dt){T+=dt;cuestaR.tyk(S().h);if((t+=dt)>.4){t=0;let bl=0;for(const [n,m,r] of M){const o=hypot(ja.x-m.x,ja.z-m.z);if(o<60&&n[2]!=='_')bl=1;if(!ja.jask&&o<r&&!st().v[n]){st().v[n]=1;zapisz()}}if(!G&&GDZIE.figa)buduj();if(G){kreski();G.f.forEach((g,k)=>g.visible=bl&&jest(k));G.d.visible=!!bl}}
+    tyk(dt){T+=dt;cuestaR.tyk(S().h);if((t+=dt)>.4){t=0;let bl=0;for(const [n,m,r] of M){const o=hypot(ja.x-m.x,ja.z-m.z);if(o<60&&n[2]!=='_')bl=1;if(!ja.jask&&o<r&&!st().v[n]&&(n.slice(0,3)!=='cu_'||abs(ja.y-m.y)<3.5)){st().v[n]=1;zapisz()}}if(!G&&GDZIE.figa)buduj();if(G){kreski();G.f.forEach((g,k)=>g.visible=bl&&jest(k));G.d.visible=!!bl}}
       if(G?.d.visible){const b=G.b;b.v+=(-b.a*42-b.v*1.1)*dt;b.a+=b.v*dt;b.rotation.z=b.a+.02*sin(T*1.3)}},
     oferty(daje,patrzy,of){if(ja.jask)return;cuestaR.oferty(daje,patrzy,of);if(!G)return;const p=(m,x,y,z)=>roj(m,x,y,z);
       if(hypot(ja.x-PUENTE.x,ja.z-PUENTE.z)<9){const q=p(GDZIE.slup,0,.95,.02),mam=sr().ray?.[nr()];daje(patrzy(q.x,q.y,q.z,2.3,.42,[.10,.30,.10])*1.05,()=>of('la muesca','nacięcie w drewnie',mam?'Busca tu raya':st().m?'Mídete con un carbón':'Cuenta las muescas',()=>{poznaj('la muesca','nacięcie w drewnie',null,true);if(mam)return mysl('miraya');if(!st().m){st().m=1;zapisz();return mysl('muescas')}DZ.stuk?.();zrob('rui',{c:'raya',h:wzrost()});mysl('raya')}));

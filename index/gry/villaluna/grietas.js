@@ -6,7 +6,7 @@ import {kepy,kepa,paproc} from './krasowe.js';
 import {mokroD} from './dorzecze.js';
 const {THREE,V,rng,scena,mat,cele,dotyk,mix,gl}=X,{sin,cos,PI,hypot,min,max,abs,atan2,sqrt}=Math;
 /* [z, strona (−1 od wsi, 1 od młyna), wysokość wypływu, ile wody] */
-const SKAD=[[14,-1,-4.6,.8],[22,1,-7.5,1],[48,1,-5.2,.9],[60,1,-10.4,.7],[97,-1,-6.2,1],[104,1,-8,.8],[-6,-1,-9.5,.7]];
+const SKAD=[[14,-1,-4.6,.8],[22,1,-7.5,1],[48,1,-5.2,.9],[60,1,-10.4,.7],[97,-1,-6.2,1],[104,1,-8,.8],[76,-1,-7.6,.7]];
 export const STRUZKI=[];
 /* droga wody: od wypływu po największym spadku */
 function tor(z0,s,y0){const os=X.srodekKan(z0);let x=os+s*46;while(abs(x-os)>4&&ziemia(x,z0)>y0)x-=s*.12;let z=z0,u=-s,v=0,d=0;const l=[[x,ziemia(x,z),z,0]];

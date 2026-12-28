@@ -327,7 +327,7 @@ Hasta mañana.|mañana|jutro|hasta adiós
 ¿Quién era Blasa?|Blasa|Blasa (imię)|quién era pescado
 ¿Quién era Tobías?|Tobías|Tobías (imię)|quién era barquitos
 ¿Quién cocinaba en ese horno?|el horno|piec|horno cocinar cocinaba
-¿Qué son los círculos del suelo?|el círculo|kółko|círculos suelo barriles
+¿De qué son los círculos del suelo?|el círculo|kółko|círculos suelo barriles
 ¿Qué es la mancha negra de la pared?|la mancha|plama|mancha negra pared
 ¿Cuántos escalones tiene la cuesta?|el escalón|stopień|escalones cuántos cuesta contar
 ¿Sale agua de la fuente tapada?|la fuente|źródło|agua sale fuente tapada

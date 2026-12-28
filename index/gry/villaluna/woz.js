@@ -3,7 +3,7 @@
    Kto ciągnie, liczy ruch u siebie i wysyła go razem ze swoim położeniem. */
 import * as X from './silnik.js';
 import * as W from './swiat.js';
-import {doUV,zUV,DZW} from './klif.js';import {przyUliczce} from './cuesta-uklad.js';
+import {doUV,zUV,DZW} from './klif.js';import {przyUliczce,GORA,PLACYK} from './cuesta-uklad.js';
 import {winda,naPlatformie} from './port.js';
 const {THREE,V,kl,mix,w,macierz,daj,grupa,klocek,walec,decha,scena,cele,przeszkody,rng}=X,{sin,cos,atan2,hypot,abs,max,min,PI,asin}=Math;
 export const DL=1.70,OSI=.56,KOLO=.40;const obr=(k,c,t)=>k+atan2(sin(c-k),cos(c-k))*t,kat=(a,b)=>atan2(sin(a-b),cos(a-b));
@@ -56,7 +56,7 @@ export function stworzWozy({ja,S,nr,osoby,gosc,zrob,odbij,wolno,wewn,kartka,pozn
     mam={i,t:0,x:ja.x,z:ja.z,k0:ja.k,v:0};ja.woz=mam;ja.idzie=null;poznaj('la vara','dyszel',null,true);DZ.stuk();zrob('woz',{i,co:'wez'})}
   function pusc(){if(!mam)return;const o=l[mam.i],i=mam.i;mam=null;ja.woz=null;ja.vx=ja.vz=0;DZ.stuk();zrob('woz',{i,co:'pusc',x:+o.x.toFixed(3),z:+o.z.toFixed(3),k:+o.k.toFixed(4)})}
   let powiedzOd=0;const powiedz=t=>{const n=performance.now();if(n-powiedzOd<6000)return;powiedzOd=n;kartka(t)};
-  const schody=(x,z)=>{if(x<58||x>92||z<-54||z>30)return false;const q=przyUliczce(x,z);return!!q&&q[0]<1.5&&q[1]>1&&q[1]<q[2].L-.6};
+  const schody=(x,z)=>{if(x<58||x>92||z<-54||z>30)return false;const q=przyUliczce(x,z);return!!q&&q[0]<1.5&&q[3]>.9&&(q[2]!==GORA||q[3]<GORA.L-.6)||hypot(x-PLACYK.x,z-PLACYK.z)<PLACYK.r};
   /* czy wóz może stać na (x,z) skierowany w k, jeśli był na (o.x,o.z) */
   function dobrze(o,x,z,k,rucha){
     const px=x+sin(k)*DL,pz=z+cos(k)*DL;if(schody(px,pz)||schody(x,z)){powiedz('Por la cuesta no pasa el carro. Usa la grúa.');return false}
@@ -95,7 +95,7 @@ export function stworzWozy({ja,S,nr,osoby,gosc,zrob,odbij,wolno,wewn,kartka,pozn
     /* figura osoby, która ciągnie: stoi między dyszlami, dłonie na drewnie */
     postac(i,q){const d=q.woz;if(!d||!l[d[0]])return null;const o=l[d[0]],f=przod(o),x0=q.x,z0=q.z;q.x=f.x;q.z=f.z;q.k=o.k;q.y=W.grunt(f.x,f.z,(q.cy||0)+.4);return hypot(q.x-x0,q.z-z0)},
     lapy(q){const d=q.woz;dloniePrzyWozie(q,d&&l[d[0]])},
-    ustaw(){const s=S();if(!gosc()){if(!Array.isArray(s.wozy))s.wozy=POCZATEK();else for(const p of POCZATEK())if(p.n&&!s.wozy.some(q=>q.n===p.n))s.wozy.push(p);for(const q of s.wozy)q.kto=null}},
+    ustaw(){const s=S();if(!gosc()){if(!Array.isArray(s.wozy))s.wozy=POCZATEK();else for(const p of POCZATEK())if(p.n&&!s.wozy.some(q=>q.n===p.n))s.wozy.push(p);for(const q of s.wozy){q.kto=null;/* wóz ze starego zapisu, który stałby teraz na uliczce, czeka na plaży */if(schody(q.x,q.z)||schody(q.x+sin(q.k)*DL,q.z+cos(q.k)*DL)){q.x=71.5;q.z=-55;q.k=PI}}}},
     /* wóz z portu wraca pod pomost: pusty, puszczony co najmniej dwie godziny temu i daleko od wszystkich */
     host(dt){cz+=dt;if(cz<1)return;cz=0;const s=S(),q=lista().find(q=>q.n==='port');if(!q||q.kto!=null||q.lad?.length)return;const p=PORT??=POCZATEK().find(q=>q.n==='port');if(hypot(q.x-p.x,q.z-p.z)<1.2)return;if(s.dz*24+s.h-(q.od??=s.dz*24+s.h)<2)return;
       const noc=s.h<5.5||s.h>22.5,R=noc?24:42,lud=[ja,...Object.values(osoby)];if(lud.some(o=>[q,p].some(a=>hypot((o.cx??o.x)-a.x,(o.cz??o.z)-a.z)<R)))return;Object.assign(q,{x:p.x,z:p.z,k:p.k});delete q.od;rozglos()},
