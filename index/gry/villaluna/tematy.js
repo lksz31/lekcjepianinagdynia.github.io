@@ -786,6 +786,24 @@ No, gracias. Hoy no puedo.|hoy no|dziś nie|gracias puedo otro día
 ¿Es muy hondo el lago?|hondo|głęboki|lago profundo cubre metros fondo
 ¿Hacemos una carrera?|la carrera|wyścig|carreras nadar orilla rápido primero
 Yo me vuelvo ya.|volver|wracać|vuelvo voy casa marcho
+¿Qué está remendando?|la red|sieć|remendar redes red agujero pescar
+¿Le digo algo a Inés?|un recado|wiadomość|decir algo recado inés cartera
+¿Le digo algo a Paco?|un recado|wiadomość|decir algo recado paco panadero
+¿Le digo algo a Remedios?|un recado|wiadomość|decir algo recado remedios
+¿Le digo algo a Pedro?|un recado|wiadomość|decir algo recado pedro
+¿Le digo algo a Marina?|un recado|wiadomość|decir algo recado marina hija
+¿Le digo algo a tu madre?|un recado|wiadomość|decir algo recado madre mamá
+Paco dice que el bollo está en la ventana.|de parte de Paco|od Paca|paco dice bollo ventana
+Inés dice que la esperes en el banco.|de parte de Inés|od Inés|inés dice esperar banco tarde
+Pedro dice que el muelle sigue recto.|de parte de Pedro|od Pedra|pedro dice muelle recto café
+Remedios dice que te cuides.|de parte de Remedios|od Remedios|remedios dice cuidarse torcido muelle
+Tu madre dice que te abrigues.|de parte de tu madre|od twojej mamy|madre dice abrigarse chaqueta frío
+Marina dice que ya ha vuelto.|de parte de Marina|od Mariny|marina dice volver vuelto
+Ya se lo he dicho.|el recado|wiadomość|dicho recado ya sabe
+¿Hoy se celebra algo?|el santo|imieniny|celebrar fiesta santo felicidades hoy
+¡Felicidades! Hoy es tu santo.|¡felicidades!|wszystkiego najlepszego|felicitar santo fiesta
+¿Me vendes ese bollo de la ventana?|el bollo|bułeczka|vender bollo ventana plato comprar
+¿Qué nombre tiene?|el nombre|imię|nombre llamarse bollo
 `;
 const M=new Map();for(const w of T.trim().split('\n')){const [z,t,pl,kl]=w.split('|');M.set(z.trim(),{t:(t||'').trim(),pl:(pl||'').trim(),kl:(kl||'').trim()})}
 /* zdanie spoza listy: najdłuższe słowo, które coś znaczy */

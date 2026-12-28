@@ -31,7 +31,7 @@ export function stworzParejas(G){
   /* ---------- plan dnia Remedios ---------- */
   function plan(id,C){if(id!=='remedios')return null;const h=C.h;
     if(h>=8.15&&h<8.75)return daj5('barrer',p5(1.55,F5+.95,.5));if(h>=11.05&&h<11.3)return daj5('regar',p5(.18,F5+.86,PI));if(h>=13.6&&h<14.3)return daj5('comer',ZYDEL());
-    if(h>=9.3&&h<11||h>=11.4&&h<13.2||h>=14.9&&h<(kawaDnia(C.dz)?15.7:18.3))return daj5('remendar',ZYDEL());return null}
+    if(h>=9.3&&h<11||h>=11.4&&h<13.2||h>=14.9&&h<18.3&&!kawaDnia(C.dz))return daj5('remendar',ZYDEL());return null}
   /* ---------- stolik do kawy u Pedra ---------- */
   for(const [q,r] of [[KAWA,.34],[KAWA.teresa,.22]])przeszkody.push({x:q.x,z:q.z,r});
   function zrobStol(){const y=W.grunt(KAWA.x,KAWA.z),na=(q,f)=>X.w(X.macierz(q.x,W.grunt(q.x,q.z)-y,q.z,q.k||0),f);
