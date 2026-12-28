@@ -983,7 +983,7 @@ echar a volar|odlecieć, wzbić się|echar „rzucać” + a + czasownik znaczy:
 la carrera|wyścig, bieg|od correr „biec”
 la moda|moda|franc. mode, z łac. modus „sposób”
 el moño|kok|niepewne; może od dawnego słowa na wypukłość
-el cobertizo|szopa, zadaszenie|od cubrir „przykrywać”
+el cobertizo|wiata, szopa, zadaszenie|od cubrir „przykrywać”
 la camarera|kelnerka|od cámara „pokój, izba”
 el correo|poczta|od correr „biec”: posłaniec biegł z listem
 el margen|margines, brzeg|łac. margo „brzeg”

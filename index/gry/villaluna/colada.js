@@ -1,7 +1,7 @@
 /* Pranie na sznurach. W dniu prania rano kosz z mokrymi rzeczami stoi przy drzwiach; Carmen albo María niesie go pod sznur i wiesza wszystko po kolei.
    Po południu zdejmuje, składa na pół i jeszcze raz na pół, układa w koszu i zanosi do domu. Co jest czyimś ubraniem, trafia na niego:
    fartuch wkłada się od razu przy sznurze, koszulkę i sukienkę dzieci mają na sobie od następnego ranka do kolejnego prania.
-   Klamerki zostają na sznurze. Stoi tu: słupy i sznur przy młynie (era.js: pranie), za dachem pralni (zapasy.js: pralnia), w ogrodzie cioci (obejscia.js: rosa_), kosz pod sznurem albo obok drzwi. */
+   Klamerki zostają na sznurze. Stoi tu: słupy i sznur przy młynie (era.js: pranie), przed pralnią nad jeziorem (zapasy.js: pralnia), w ogrodzie cioci (obejscia.js: rosa_), kosz pod sznurem albo obok drzwi. */
 import {graj} from './nagrania.js';
 import * as X from './silnik.js';
 import * as W from './swiat.js';

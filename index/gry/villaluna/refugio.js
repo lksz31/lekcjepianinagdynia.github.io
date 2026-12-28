@@ -1,5 +1,5 @@
 /* Przed deszczem (życzenie OP): wszyscy zbierają pranie (colada.js), Lola zakrywa stragan (cierre.js), a w parku pan Luis spuszcza płachty
-   na obie tablice i razem z sąsiadami wynosi krzesła pod dach pralni. Kiedy pada, każdy idzie do domu. Po deszczu wszystko wraca na miejsce.
+   na obie tablice i razem z sąsiadami wynosi krzesła pod wiatę mulników. Kiedy pada, każdy idzie do domu. Po deszczu wszystko wraca na miejsce.
    Osoba grająca może pomóc: wziąć krzesło w łapy (to zwykła rzecz do noszenia, ladunek.js, rodzaj sillaClase) i pociągnąć płachtę.
    Kiedy pada, mówi lluvia.js. Stan prowadzi gospodarz pokoju:
    S.ref = {k: cztery krzesła, 0 = stoi w klasie, inaczej numer rzeczy w ladunek.js; t: [0|1, 0|1] czy tablica jest zakryta;
@@ -9,7 +9,7 @@ import * as X from './silnik.js';
 import * as W from './swiat.js';
 import {brylaKrzesla} from './asiento.js';
 import {rodzaj} from './ladunek.js';
-import {PRAL} from './zapasy.js';
+import {COBERTIZO} from './zapasy.js';
 import {SILLAS,PIZARRAS,WY,SZ,DOL} from './escuela.js';
 import {GODZ} from './czas.js';
 import {zawczasu} from './zawczasu.js';
@@ -17,9 +17,9 @@ import {deszcz} from './lluvia.js';
 import {ANTES,LLUEVE,DESPUES,RESP,AYUDA,GRACIAS,NAZWY} from './refugio-dane.js';
 const {THREE,V,daj,grupa,walec,macierz,scena,cele,kl,mix}=X,{sin,cos,PI,abs,min,max,hypot,atan2,sign,exp}=Math;
 const gl=(a,b,x)=>{const u=kl((x-a)/(b-a),0,1);return u*u*(3-2*u)},odl=(a,b)=>hypot(a.x-b.x,a.z-b.z),CZAS=3.6,PRZED=2.3;
-/* pod dachem pralni, od strony parku: gdzie stoi krzesło i gdzie staje ten, kto je przynosi (układ pralni) */
-const DACH=[.45,.98,-1.30,-1.83,/* zapas, gdy ktoś postawił coś po swojemu */-2.33,1.42].map(a=>{const sw=(x,z)=>({x:PRAL.x+x*cos(PRAL.ry)+z*sin(PRAL.ry),z:PRAL.z-x*sin(PRAL.ry)+z*cos(PRAL.ry)});return{...sw(a,-1.56),k:PRAL.ry,st:{...sw(a,-2.26),k:PRAL.ry}}});
-const podDachem=q=>{const a=q.x-PRAL.x,b=q.z-PRAL.z,c=cos(PRAL.ry),s=sin(PRAL.ry);return abs(a*c-b*s)<3.1&&abs(a*s+b*c)<2.35};
+/* pod wiatą, od strony parku: gdzie stoi krzesło i gdzie staje ten, kto je przynosi (układ wiaty) */
+const DACH=[.45,.98,-1.30,-1.83,/* zapas, gdy ktoś postawił coś po swojemu */-2.33,1.42].map(a=>{const sw=(x,z)=>({x:COBERTIZO.x+x*cos(COBERTIZO.ry)+z*sin(COBERTIZO.ry),z:COBERTIZO.z-x*sin(COBERTIZO.ry)+z*cos(COBERTIZO.ry)});return{...sw(a,-1.56),k:COBERTIZO.ry,st:{...sw(a,-2.26),k:COBERTIZO.ry}}});
+const podDachem=q=>{const a=q.x-COBERTIZO.x,b=q.z-COBERTIZO.z,c=cos(COBERTIZO.ry),s=sin(COBERTIZO.ry);return abs(a*c-b*s)<3.1&&abs(a*s+b*c)<2.35};
 /* ---------- płachta: zwinięta na górnej listwie tablicy, spuszcza się na obie strony ---------- */
 const YT=DOL+WY+.075,NU=30,NV=30,GR=.27;
 const krzywa=l=>{const c=new THREE.CatmullRomCurve3(l.map(([z,y])=>V(0,y,z)),false,'centripetal'),p=c.getSpacedPoints(60),L=c.getLength();return s=>{const u=kl(s/L,0,1)*60,i=min(59,u|0),f=u-i;return[mix(p[i].z,p[i+1].z,f),mix(p[i].y,p[i+1].y,f)]}};
@@ -78,17 +78,17 @@ export function stworzRefugio(G){
       if(w.j[0]==='t'){if(q.zaj===zajecie(id,w)&&(q.zajS||0)>.45){s.t[nr]=w.do?0:1;w.s=+T().toFixed(4);zm=true}}
       else if(w.t<.7)continue;
       else if(nies==null){let l=s.k[nr];if(!l){const m=SILLAS[nr];l=s.k[nr]=lad().dodaj('sillaClase',{m:'z',x:+m.x.toFixed(2),z:+m.z.toFixed(2),y:+m.y.toFixed(2),k:+m.k.toFixed(2),sil:'e'+nr,dz:S().dz})}if(!lad().npc.wez(l,id,-1))delete s.w[id];w.t=w.b=0;zm=true}
-      else{if(w.do){lad().npc.odloz(id);doKlasy(nr)}else{const m=pod(nr);lad().npc.odloz(id);const o=rzecz(nr);if(o)Object.assign(o,{x:+m.x.toFixed(2),z:+m.z.toFixed(2),y:+W.grunt(m.x,m.z,PRAL_Y()+.4).toFixed(2),k:+m.k.toFixed(2)})}delete s.w[id];zm=true}}
+      else{if(w.do){lad().npc.odloz(id);doKlasy(nr)}else{const m=pod(nr);lad().npc.odloz(id);const o=rzecz(nr);if(o)Object.assign(o,{x:+m.x.toFixed(2),z:+m.z.toFixed(2),y:+W.grunt(m.x,m.z,DACH_Y()+.4).toFixed(2),k:+m.k.toFixed(2)})}delete s.w[id];zm=true}}
     /* daleko od wszystkich grających nikt nie chodzi naprawdę: robota idzie w podobnym tempie, tylko nie widać rąk */
     const daleko=(o,r)=>[ja,...Object.values(G.osoby)].every(q=>hypot((q.cx??q.x)-o.x,(q.cz??q.z)-o.z)>r),robi=p==='chowaj'||p==='oddaj'&&(teraz().idzie??9)>PRZED;
-    if(robi&&!G.lekcja()&&T()-(cz.k||0)>.09){cz.k=T();if(daleko(SILLAS[0],75)){const j=roboty(p,1)[0];if(j){const n=+j[1];if(j[0]==='t')s.t[n]=p==='chowaj'?1:0;else if(p==='oddaj')doKlasy(n);else{const m=pod(n),o={m:'z',x:+m.x.toFixed(2),z:+m.z.toFixed(2),y:+W.grunt(m.x,m.z,PRAL_Y()+.4).toFixed(2),k:+m.k.toFixed(2),dz:S().dz},q=rzecz(n);if(q)Object.assign(q,o);else s.k[n]=lad().dodaj('sillaClase',{...o,sil:'e'+n})}for(const id in s.w)if(s.w[id].j===j)delete s.w[id];zm=true}}
+    if(robi&&!G.lekcja()&&T()-(cz.k||0)>.09){cz.k=T();if(daleko(SILLAS[0],75)){const j=roboty(p,1)[0];if(j){const n=+j[1];if(j[0]==='t')s.t[n]=p==='chowaj'?1:0;else if(p==='oddaj')doKlasy(n);else{const m=pod(n),o={m:'z',x:+m.x.toFixed(2),z:+m.z.toFixed(2),y:+W.grunt(m.x,m.z,DACH_Y()+.4).toFixed(2),k:+m.k.toFixed(2),dz:S().dz},q=rzecz(n);if(q)Object.assign(q,o);else s.k[n]=lad().dodaj('sillaClase',{...o,sil:'e'+n})}for(const id in s.w)if(s.w[id].j===j)delete s.w[id];zm=true}}
       const a=s.a||0,a2=p==='chowaj'?2:0;if(a!==a2&&plaszcz()&&daleko(plB.w,75)&&daleko(npc.rosa,60)){s.a=a2;delete s.w.rosa;zm=true}}
     if(robi&&praceRosy(p)){s.w.rosa={j:'a0',od:+T().toFixed(3),...(p==='oddaj'?{do:1}:{})};npc.rosa.mysl=0;zm=true}
     if((p==='chowaj'||p==='oddaj')&&!G.lekcja()&&!(p==='oddaj'&&(teraz().idzie??9)<PRZED)){const l=roboty(p);if(l.length&&Object.keys(s.w).filter(i=>i!=='rosa').length<3){const kto=CHETNI.filter(id=>!s.w[id]&&wolny(id)).sort((a,b)=>odl(npc[a],SILLAS[0])-odl(npc[b],SILLAS[0]));
         const id=kto.includes('luis')?'luis':kto[0];if(id){const j=id==='luis'?l[0]:l.filter(j=>j[0]==='k')[0]||(kto.includes('luis')||s.w.luis||DZIECI[id]?null:l[0]);if(j){s.w[id]={j,od:+T().toFixed(3),...(p==='oddaj'?{do:1}:{})};npc[id].mysl=0;zm=true}}}
       if(p==='chowaj'&&!l.length&&!Object.keys(s.w).some(i=>i!=='rosa')&&s.pom){const pod=[0,1,2,3].every(i=>{const q=rzecz(i);return q&&podDachem(q)});if(pod){for(const k in s.pom)G.powiedz(+k,{ref:1});if(Object.keys(s.pom).length)zm=true;s.pom={}}}}
     if(zm)rozglos()}
-  let yP=null;const PRAL_Y=()=>yP??=W.ziemia(PRAL.x,PRAL.z);
+  let yP=null;const DACH_Y=()=>yP??=W.ziemia(COBERTIZO.x,COBERTIZO.z);
   function regula(kto,d){const s=st(),p=pora();if(d.co==='silla'){const m=SILLAS[d.i];if(!m||p!=='chowaj'||s.k[d.i]||lad().nesie(kto)||G.zajete(d.i))return false;for(const id in s.w)if(s.w[id].j==='k'+d.i)delete s.w[id];const l=s.k[d.i]=lad().dodaj('sillaClase',{m:'z',x:+m.x.toFixed(2),z:+m.z.toFixed(2),y:+m.y.toFixed(2),k:+m.k.toFixed(2),sil:'e'+d.i,dz:S().dz});if(!lad().regula(kto,{co:'wez',id:l}))return false;s.pom[kto]=1;return true}
     if(d.co==='lona'){const v=d.v?1:0;if(!(d.n in s.t)||s.t[d.n]===v||(v?p!=='chowaj':p!=='oddaj'))return false;s.t[d.n]=v;for(const id in s.w)if(s.w[id].j==='t'+d.n)delete s.w[id];if(v)s.pom[kto]=1;return true}return false}
   /* ---------- obraz ---------- */
