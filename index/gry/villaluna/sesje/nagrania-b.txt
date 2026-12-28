@@ -1177,3 +1177,32 @@ N1177|nico|¡Más alto! ¡Más alto!|columpio-dane.js
 N1178|nico|¡Luego me toca a mí!|columpio-dane.js
 N1179|trini|¡Luego me toca a mí!|columpio-dane.js
 N1180|trini|¡Hala, qué alto!|columpio-dane.js
+N1181|paco|Dos hermanas, Encarna y Pura, se pelearon y partieron la casa por la mitad. Pura barría las dos mitades. La de su hermana, peor.|monte-recuerdos.js
+N1182|pedro|Las paredes, sí. El suelo, no. No sabíamos a qué hermana preguntar.|monte-recuerdos.js
+N1183|pedro|La heredaron tres. El tejado era de los tres. O sea, de ninguno.|monte-recuerdos.js
+N1184|rosa|Baltasar, el primer farero. Comía siempre en el mismo lado de la mesa. Siéntate allí y sabrás por qué.|monte-recuerdos.js
+N1185|rosa|Son piedras de sal. El hueco lo hicieron las ovejas. A lengüetazos.|monte-recuerdos.js
+N1186|rosa|Mi familia, hasta 1886. Luego hicieron esta y les dejaron la vieja a las ovejas. No se quejó nadie.|monte-recuerdos.js
+N1187|rosa|Tendía las sábanas sobre la lavanda. Por eso dormíamos tan bien.|monte-recuerdos.js
+N1188|kram|De Herminia y de su hija, lavanderas las dos. La hija se fue a ver una lavadora y no volvió.|monte-recuerdos.js
+N1189|mar|El primer año, no. Se despertaba a las dos para dar cuerda al faro. Y el faro ya no era suyo.|monte-recuerdos.js
+N1190|benito|Baltasar, el farero, en una lata de galletas. Primero rompió la lata. Luego, el muro.|monte-recuerdos.js
+N1191|luis|Setenta y cinco. Es más joven que casi todas las casas, y más alto que todas.|monte-recuerdos.js
+N1192|nico|Pedro. Trini le pidió uno que llegara hasta el mar. Casi llega.|monte-recuerdos.js
+N1193|maria|De quien lo coja. Pero hay que esperar una semana a que esté blando, y nadie sabe esperar.|monte-recuerdos.js
+N1194|luz|Dicen que es sangre de dragón. Yo la uso para las velas rojas. El dragón no se ha quejado.|monte-recuerdos.js
+N1195|duende|Vino en un barco, como todo el mundo. Nadie le preguntó si se quedaba.|monte-recuerdos.js
+N1196|trini|No. Les dejé pan, y no se lo comieron.|monte-recuerdos.js
+N1197|paco|Es la señal de Benito: ya hay harina. Un día crucé el puente a por harina. Y era la colada.|monte-recuerdos.js
+N1198|pedro|Del camión al muro y del muro al mulo. El puente aguanta un mulo, pero no un camión.|monte-recuerdos.js
+N1199|rosa|Los fareros. Mi madre era hija de uno. Mi padre hizo su refugio justo enfrente. Decía que era por las ovejas.|monte-recuerdos.js
+N1200|kram|Rogelio y Milagros. La carretera se acababa allí, y el hambre no.|monte-recuerdos.js
+N1201|kram|A un bar de playa. Dicen que allí la sed no se acaba nunca.|monte-recuerdos.js
+N1202|mar|Pusieron un faro automático al otro lado de la isla y ya no mandan a nadie. A mí me mandan la paga. No se lo recuerdes.|monte-recuerdos.js
+N1203|benito|Para el levante. El viento se para en el muro. Las cabras, no.|monte-recuerdos.js
+N1204|luis|Un aljibe. Toda el agua de los fareros caía del tejado. Si no llovía, se lavaban menos.|monte-recuerdos.js
+N1205|nico|Antes, de los camioneros. Ahora, mías y de Trini. Más mías.|monte-recuerdos.js
+N1206|trini|A las carreras. La mía siempre gana. Nico dice que es por la cuesta.|monte-recuerdos.js
+N1207|carmen|Un cliente pagó la cuenta con ese coche. Rogelio no sabía conducir.|monte-recuerdos.js
+N1208|carmen|Para ver quién venía. Llegabas y ya lo tenías servido.|monte-recuerdos.js
+N1209|carmen|Mi abuelo se sentaba aquí y Fermín allí. Discutían del viento, y el viento no les dejaba oír nada.|monte-recuerdos.js

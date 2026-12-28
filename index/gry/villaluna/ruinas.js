@@ -9,7 +9,7 @@ import {kij,obrecz} from './obejscia.js';
 import {bezKwiatow} from './izby.js';
 import {drzewko as drzewoOwocowe,owoceD} from './arboles.js';
 import {siedzisko} from './asiento.js';
-import {RUDAS as RUDAS_,MYSLI} from './ruinas-dane.js';import {LUGARES,RUDAS_CUESTA,stworzCuestaR} from './cuesta-recuerdos.js';import {zawczasu} from './zawczasu.js';
+import {RUDAS as RUDAS_,MYSLI} from './ruinas-dane.js';import {LUGARES,RUDAS_CUESTA,stworzCuestaR} from './cuesta-recuerdos.js';import {LUGARES_MONTE,RUDAS_MONTE,stworzMonteR} from './monte-recuerdos.js';import {zawczasu} from './zawczasu.js';
 const {THREE,V,w,tu,macierz,daj,grupa,scena,klocek,decha,walec,toczony,rng,fbm,pek,cienPod,slowo,H}=X,{sin,cos,PI,abs,min,max,tan,hypot,floor,atan2,sqrt,pow}=Math;
 const gl=(a,b,x)=>{const u=min(1,max(0,(x-a)/(b-a)));return u*u*(3-2*u)},na=(x,y,z,ry,f,rx=0,rz=0)=>w(macierz(x,y,z,ry,rx,rz),f);
 const wytnij=(x,z,a,b)=>w(macierz(x,0,z),()=>{const m=tu().clone().invert();X.WYCIETE.push({m:m.elements,a,b});bezKwiatow(k=>{const p=V(k.x,0,k.z).applyMatrix4(m);return abs(p.x)<a+.1&&abs(p.z)<b+.1})});
@@ -121,13 +121,16 @@ export const NACIECIA=[[.70,0],[.79,0],[.875,0],[.955,0],[1.03,0],[.81,1],[.88,1
 const GDZIE={};
 
 /* ================= chatka pasterza ================= */
+/* OKP: w którą stronę chatki wychodzi okienko (we własnym układzie) */
+const OKP=1.106;
 function chatkaPasterza(){const {x,z,R,T}=PASTOR,y=H(x,z)-.03;w(macierz(x,y,z,.35),()=>{const Hw=1.55,Hk=3.05,rr=q=>q<Hw?R:R*sqrt(max(.02,1-pow((q-Hw)/(Hk-Hw+.12),2))),wyrwa=a=>{const d=abs(atan2(sin(a-2.35),cos(a-1.45)));return d},r=rng(911);
     /* kąt 0 to wejście (+z); kopuła runęła po prawej, więc z drogi widać środek */
     const ile=a=>{const d=wyrwa(a);return min(Hk,.62+2.7*gl(.42,1.30,d)+(szum(a*2,3,41)-.5)*.5)};
-    let q=-.20;while(q<Hk){const rh=.105+r()*.075,cy=q+rh/2,Rq=rr(cy),n=6.283*Rq;let a=r()*.4;const k=a+6.283;while(a<k-.06){const b=min((.24+r()*.30)/Rq,k-a),c=a+b/2;a+=b;if(cy>ile(c))continue;const dd=abs(atan2(sin(c),cos(c)))*Rq;if(cy<1.74&&dd<.40+b*Rq*.42)continue;const lu=ile(c)-cy<.2;
+    let q=-.20;while(q<Hk){const rh=.105+r()*.075,cy=q+rh/2,Rq=rr(cy),n=6.283*Rq;let a=r()*.4;const k=a+6.283;while(a<k-.06){const b=min((.24+r()*.30)/Rq,k-a),c=a+b/2;a+=b;if(cy>ile(c))continue;const dd=abs(atan2(sin(c),cos(c)))*Rq;if(cy<1.74&&dd<.40+b*Rq*.42)continue;{const od=atan2(sin(c-OKP),cos(c-OKP))*Rq;if(cy>.98&&od>-.34&&od<.34)continue}const lu=ile(c)-cy<.2;
         na(sin(c)*Rq,cy,cos(c)*Rq,c,()=>daj('mur',kamulec(b*Rq+.02,rh+.012,T+(r()-.5)*.10),0,0,0,(r()-.5)*(lu?.3:.06),(r()-.5)*(lu?.25:.05)-(cy>Hw?.10:0),(r()-.5)*.05,barwaK(r,cy>1.0?.10+r()*.18:r()*.08)))}q+=rh}
     /* w szparach widać ciemność, nie światło */
-    {const P=[],I=[],N=40,M=12;for(let j=0;j<=M;j++)for(let i=0;i<=N;i++){const a=i/N*6.283,h=min(ile(a)-.14,-.1+(Hk+.02)*j/M),Rq=rr(h);P.push(sin(a)*Rq,h,cos(a)*Rq)}for(let j=0;j<M;j++)for(let i=0;i<N;i++){const a=(i+.5)/N*6.283,d=abs(atan2(sin(a),cos(a)))*R;if(d<.50&&j<8)continue;const s=j*(N+1)+i;I.push(s,s+1,s+N+1,s+1,s+N+2,s+N+1,s,s+N+1,s+1,s+1,s+N+1,s+N+2)}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(new Array(P.length/3*2).fill(.1),2));g.setIndex(I);g.computeVertexNormals();daj('kolor',g,0,0,0,0,0,0,0x5b5648)}
+    {const P=[],I=[],N=40,M=12;for(let j=0;j<=M;j++)for(let i=0;i<=N;i++){const a=i/N*6.283,h=min(ile(a)-.14,-.1+(Hk+.02)*j/M),Rq=rr(h);P.push(sin(a)*Rq,h,cos(a)*Rq)}for(let j=0;j<M;j++)for(let i=0;i<N;i++){const a=(i+.5)/N*6.283,d=abs(atan2(sin(a),cos(a)))*R;if(d<.50&&j<8)continue;{const od=atan2(sin(a-OKP),cos(a-OKP))*R,h=-.1+(Hk+.02)*(j+1)/M;if(h>.95&&od>-.46&&od<.46)continue}const s=j*(N+1)+i;I.push(s,s+1,s+N+1,s+1,s+N+2,s+N+1,s,s+N+1,s+1,s+1,s+N+1,s+N+2)}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(new Array(P.length/3*2).fill(.1),2));g.setIndex(I);g.computeVertexNormals();daj('kolor',g,0,0,0,0,0,0,0x5b5648)}
+    /* pół okienka: patrzy prosto na czerwone drzwi domu latarników (monte.js) */na(sin(OKP)*R,0,cos(OKP)*R,OKP,()=>{const q=rng(913);daj('mur',kamulec(.98,.10,T+.14),0,1.02,0,0,0,0,barwaK(q));let y=1.07;for(const h of [.24,.20,.22]){daj('mur',kamulec(.22,h+.01,T+.04),-.40,y+h/2,0,0,0,0,barwaK(q));y+=h}daj('mur',kamulec(.52,.10,T+.10),-.36,y+.05,0,0,0,.02,barwaK(q));daj('mur',kamulec(.24,.23,T+.02),.42,1.18,0,0,0,0,barwaK(q));daj('mur',kamulec(.22,.14,T),.44,1.35,0,0,0,.12,barwaK(q))});slowo('la ventana','okno',sin(OKP)*R,1.35,cos(OKP)*R,.30);
     /* wejście: dwa stojące kamienie i płaska płyta */
     for(const e of [-1,1]){let y=-.05;for(const h of [.42,.30,.40,.26,.44]){daj('mur',kamulec(.25+r()*.05,h+.015,T+.05),e*.515,y+h/2,R-.03,e*-.12+(r()-.5)*.06,0,(r()-.5)*.03,barwaK(r));y+=h}}daj('mur',kamulec(1.52,.20,T+.18),.02,1.84,R-.06,0,.02,.012,barwaK(r));daj('mur',kamulec(1.0,.12,.55),0,-.01,R+.20,.05,0,0,barwaK(r));
     rumowisko(1.02,.10,.92,.42,55,{ka:30,k:0x9b927c});rumowisko(2.35,.25,1.05,.34,56,{ka:34,k:0x9b927c});
@@ -172,9 +175,9 @@ export function ruinas(){domPrzyMoscie();wapien=true;chatkaPasterza();domWeglarz
 
 /* ================= to, co można tu zrobić ================= */
 const FIG=3,WRACA=2,dzwonek=()=>{kij(0,-.04,0,0,0,0,.006,0x5a4030,'lina');daj('zelazo',toczony([[.046,-.202],[.050,-.20],[.047,-.15],[.040,-.095],[.022,-.068],[0,-.065]],22).scale(1,1,.72),0,.02,0,0,0,0,0x8a6a40);daj('zelazo',new THREE.SphereGeometry(.013,10,8),0,-.186,0,0,0,0,0x4a3a30)};
-/* pytania o trzy domy na górze i o uliczkę na skarpie: jedno po drugim, najpierw te o domach na górze */const RUDAS=Object.fromEntries([...new Set([...Object.keys(RUDAS_),...Object.keys(RUDAS_CUESTA)])].map(i=>[i,[...RUDAS_[i]||[],...RUDAS_CUESTA[i]||[]]]));
+/* pytania o trzy domy na górze i o uliczkę na skarpie: jedno po drugim, najpierw te o domach na górze */const RUDAS=Object.fromEntries([...new Set([RUDAS_,RUDAS_CUESTA,RUDAS_MONTE].flatMap(Object.keys))].map(i=>[i,[RUDAS_,RUDAS_CUESTA,RUDAS_MONTE].flatMap(q=>q[i]||[])]));
 export function stworzRuinas({ja,S,P,nr,zapisz,zrob,rozglos,dar,poznaj,doSiebie,DZ,mow,gosc}){
-  const st=()=>P.rui??={v:{},o:{}},sr=()=>S().rui||{},M=[['puente',PUENTE,5.5],['pastor',PASTOR,4.5],['carbon',CARBON,5],...LUGARES];const cuestaR=stworzCuestaR({ja,st:()=>st().o,poznaj,doSiebie,DZ});let t=0,G=null,T=0;const roj=(m,x,y,z)=>V(x,y,z).applyMatrix4(m);
+  const st=()=>P.rui??={v:{},o:{}},sr=()=>S().rui||{},M=[['puente',PUENTE,5.5],['pastor',PASTOR,4.5],['carbon',CARBON,5],...LUGARES,...LUGARES_MONTE];const monteR=stworzMonteR({ja,poznaj,doSiebie,godz:()=>S().h,W});const cuestaR=stworzCuestaR({ja,st:()=>st().o,poznaj,doSiebie,DZ});let t=0,G=null,T=0;const roj=(m,x,y,z)=>V(x,y,z).applyMatrix4(m);
   /* figi dojrzewają na nowo dwa dni po zerwaniu; każda z trzech części korony osobno */
   const jest=k=>{const d=sr().hig?.[k];return d===undefined||d===null||S().dz-d>=WRACA},wolna=()=>{for(let k=0;k<FIG;k++)if(jest(k))return k;return-1};
   const wzrost=()=>1.35*(P.wyg?.wz??1);
@@ -186,9 +189,9 @@ export function stworzRuinas({ja,S,P,nr,zapisz,zrob,rozglos,dar,poznaj,doSiebie,
   const mysl=m=>doSiebie(MYSLI[m]);
   return{
     regula(kto,d){if(gosc())return;const s=S().rui??={};if(d.c==='higo'){const k=+d.k;if(!(k>=0&&k<FIG)||!jest(k))return;(s.hig??={})[k]=S().dz;dar(kto,{higo:2});rozglos()}else if(d.c==='raya'){const h=+d.h;if(!(h>.9&&h<1.75)||s.ray?.[kto])return;(s.ray??={})[kto]=+h.toFixed(3);rozglos()}},
-    tyk(dt){T+=dt;cuestaR.tyk(S().h);if((t+=dt)>.4){t=0;let bl=0;for(const [n,m,r] of M){const o=hypot(ja.x-m.x,ja.z-m.z);if(o<60&&n[2]!=='_')bl=1;if(!ja.jask&&o<r&&!st().v[n]&&(n.slice(0,3)!=='cu_'||abs(ja.y-m.y)<3.5)){st().v[n]=1;zapisz()}}if(!G&&GDZIE.figa)buduj();if(G){kreski();G.f.forEach((g,k)=>g.visible=bl&&jest(k));G.d.visible=!!bl}}
+    tyk(dt){T+=dt;cuestaR.tyk(S().h);monteR.tyk(dt,S());if((t+=dt)>.4){t=0;let bl=0;for(const [n,m,r] of M){const o=hypot(ja.x-m.x,ja.z-m.z);if(o<60&&n[2]!=='_')bl=1;if(!ja.jask&&o<r&&!st().v[n]&&(n.slice(0,3)!=='cu_'||abs(ja.y-m.y)<3.5)){st().v[n]=1;zapisz()}}if(!G&&GDZIE.figa)buduj();if(G){kreski();G.f.forEach((g,k)=>g.visible=bl&&jest(k));G.d.visible=!!bl}}
       if(G?.d.visible){const b=G.b;b.v+=(-b.a*42-b.v*1.1)*dt;b.a+=b.v*dt;b.rotation.z=b.a+.02*sin(T*1.3)}},
-    oferty(daje,patrzy,of){if(ja.jask)return;cuestaR.oferty(daje,patrzy,of);if(!G)return;const p=(m,x,y,z)=>roj(m,x,y,z);
+    oferty(daje,patrzy,of){if(ja.jask)return;cuestaR.oferty(daje,patrzy,of);monteR.oferty(daje,patrzy,of);if(!G)return;const p=(m,x,y,z)=>roj(m,x,y,z);
       if(hypot(ja.x-PUENTE.x,ja.z-PUENTE.z)<9){const q=p(GDZIE.slup,0,.95,.02),mam=sr().ray?.[nr()];daje(patrzy(q.x,q.y,q.z,2.3,.42,[.10,.30,.10])*1.05,()=>of('la muesca','nacięcie w drewnie',mam?'Busca tu raya':st().m?'Mídete con un carbón':'Cuenta las muescas',()=>{poznaj('la muesca','nacięcie w drewnie',null,true);if(mam)return mysl('miraya');if(!st().m){st().m=1;zapisz();return mysl('muescas')}DZ.stuk?.();zrob('rui',{c:'raya',h:wzrost()});mysl('raya')}));
         const k=wolna();if(k>=0){const f=p(GDZIE.figa,0,1.75,0);daje(patrzy(f.x,f.y,f.z,2.9,.6,[.95,.75,.95]),()=>of('el higo','figa','Coge unos higos',()=>{DZ.wez();poznaj('el higo','figa',null,true);zrob('rui',{c:'higo',k})}))}}
       if(hypot(ja.x-PASTOR.x,ja.z-PASTOR.z)<6){const q=p(GDZIE.dzw,0,-.13,0);daje(patrzy(q.x,q.y,q.z,2.1,.4,[.10,.14,.10])*1.05,()=>of('el cencerro','dzwonek owcy','Toca el cencerro',()=>{poznaj('el cencerro','dzwonek owcy',null,true);G.b.v+=4.2;DZ.cencerro?.(1.5)}))}},
@@ -197,3 +200,4 @@ export function stworzRuinas({ja,S,P,nr,zapisz,zrob,rozglos,dar,poznaj,doSiebie,
     opcje(id){const q=RUDAS[id]?.find(q=>st().v[q[1]]&&!st().o[q[0]]&&(!q[6]||st().o[q[6]]));return q?[{es:q[2],pl:q[3],f:()=>{st().o[q[0]]=1;zapisz();mow(id,q[4],q[5])}}]:[]},
     stan:()=>({...sr(),v:st().v,fig:G?.f.map(g=>g.visible),dz:G?.b.a,slup:GDZIE.slup&&p3(GDZIE.slup),figa:p3(GDZIE.figa),dzw:p3(GDZIE.dzw)})}}
 const p3=m=>[12,13,14].map(i=>+m.elements[i].toFixed(2));
+export {mur,rumowisko,bluszcz,pokrzywy,wytnij};

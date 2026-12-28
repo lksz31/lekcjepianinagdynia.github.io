@@ -43,3 +43,22 @@ Napisy na kamieniach zniknęły razem z literami. Kto usłyszy coś od mieszkań
 | 8 | los Esparteros: kręcili liny | 1953; 1964 szklarnie pod Almeríą | rumowisko (dom zjechał w 1956) |
 | 9 | los Caleros: palili wapno | 1954; młodszy syn do Madrytu | dwa narożniki przy uciętym kawałku uliczki; na tynku warstwy wapna, po jednej na wiosnę |
 | 10 | los Palomeros: gołębie | 1961, fabryka pod Barceloną; wrócili wiosną 1983 | odnawiany dom; stanie razem z rodziną (`RODZINA` w `cuesta-uklad.js`) |
+
+## Domy na górze, po obu stronach kanionu (`monte.js`, kwestie w `monte-recuerdos.js`; zatwierdzone przez OP 28.12)
+Budowa kawałkami. Stoją: 1, 2, 4, 5, 8, 9, 11, 12.
+
+| Miejsce | Kto mieszkał | Kiedy i dokąd | Co zostało |
+|---|---|---|---|
+| 1 pierwszy dom | Cosme i Petra ze skarpy (1862); wnuczki Encarna i Pura podzieliły dom na pół | Encarna 1964 do Elche; Pura do 1966 | sama podłoga: połowa białych płytek, połowa czerwonych |
+| 2 stary dom Rabadanów | rodzina Rosy, 1866–1886; potem owczarnia do 1961 | nowy dom, ten Rosy | niskie mury, żłób, trzy kamienie do soli i ślad po czwartym |
+| 4 dom Herminii | Herminia i jej córka, praczki, 1893–1968 | córka do Barcelony | kamienna balia, dwa słupki ze sznurem, lawenda |
+| 5 dom z różą | Baltasar, pierwszy latarnik, od 1908; potem córka Leocadia, do 1966 | troje spadkobierców, dach niczyj | ściana z różą; w oknie widać dokładnie latarnię, naprzeciwko kamienna ława |
+| 8 młyn | Los Blases, młynarze, od 1871 | stoi do dziś | nowa tyczka z prześcieradłem: znak, że mąka jest gotowa (`sabana.js`) |
+| 9 dom latarników | latarnicy, 1895–1972 | po drugiej stronie wyspy stanęła latarnia automatyczna | zamknięty dom z czerwonym pasem, cysterna na deszczówkę, murek od wiatru, róża i aloesy |
+| chatka naprzeciwko (`ruinas.js`) | Aurelio, tata Rosy, pasterz, 1910 | ożenił się z córką latarnika | małe okienko, w którym widać czerwone drzwi domu latarników |
+| 11 la Venta | Rogelio i Milagros, zajazd, 1952–1971 | do baru na plaży | mury bez dachu, okienko z ladą (widać w nim most), dwa haki po szyldzie, kapsle |
+| 12 mur i kamienie przy moście | kamienie do siedzenia od 1874, mur od 1952: z ciężarówki na mur, z muru na muła, bo most ciężarówki nie utrzyma | ostatni muł 1963 | mur wysoki jak muł, po kamieniu na obu końcach mostu |
+
+Szosa kończy się przy moście i wspina się od niego w wykopie (`WYKOPY` w `silnik.js`), tak samo jak droga do latarni.
+
+Wielkie drzewa (`gigantes.js`) przywieźli latarnicy i marynarze. Figowiec nad portem posadził Baltasar w 1908 w puszce po ciastkach; huśtawkę na jego konarze zrobił Pedro.

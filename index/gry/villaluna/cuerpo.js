@@ -6,7 +6,7 @@ export function stworzCuerpo({ja,kam,rusz,mochila,podst,drabiny,wozy}){
   let sch=0;
   /* cała figura, tak jak widzą ją inni */
   const cala=q=>{q.b.bez.set(0,0,0);const [o,glo]=q.b.oczy;if(glo){glo.visible=true;o.visible=false}else o.visible=true;if(q.b.futro)q.b.futro.visible=true};
-  const plecak=(q,dt)=>{const p=mochila.pole();/* narzędzie w łapie pokazuje rece.js, a rozłożony koc – mochila.js */delete p.na;delete p.mp;delete p.mi;mochila.odbierz(q,{...p,x:ja.x,z:ja.z});mochila.lapy(q,dt);if(q.moch)q.moch.K.visible=q.jest&&!mochila.jest()};
+  const plecak=(q,dt)=>{const p=mochila.pole();/* narzędzie w łapie pokazuje rece.js, a rozłożony koc – mochila.js */delete p.na;delete p.mp;delete p.mi;mochila.odbierz(q,{...p,x:ja.x,z:ja.z});mochila.lapy(q,dt);if(q.moch)q.moch.K.visible=q.jest&&!mochila.jest()&&!q.trajeN};
   /* q: figura; w: czy patrzy się własnymi oczami; pr: prędkość chodu; zaj: 0 – łapy wolne, 1 – prawa trzyma narzędzie, 2 – obie zajęte */
   return{cala,tyk(q,dt,t,pr,w,zaj){const B=q.b.bez,dr=ja.drab?drabiny.pole().dr:null,siad=!!(ja.siedzi||ja.stol||ja.law),m=ja.stol?ja.stolP:ja.law?.b;q.jest=w;
     if(!w){q.b.m.visible=q.sl.visible=false;plecak(q,dt);return}

@@ -12149,6 +12149,35 @@ dónde está la puerta del marco verde|3
 quién vivía en la casa del marco verde|3
 había alguien cuando se cayó la ladera|3
 de quién son los almendros|3
+por qué el suelo tiene dos colores|3
+por qué nadie se llevó ese suelo|3
+por qué no tiene tejado la casa de la rosa|3
+quién vivía en la casa de la rosa|3
+por qué tienen un hueco esas piedras blancas|3
+quién vivía en la casa de las ovejas|3
+cómo era herminia|3
+de quién era la pila de piedra|3
+dormía bien el primer farero|3
+quién plantó el árbol grande del columpio|3
+cuántos años tiene el ficus|3
+quién hizo el columpio del árbol|3
+de quién es el aguacate|3
+por qué es roja la savia del drago|3
+qué hace una palmera aquí|3
+las flores con pico son pájaros|3
+por qué hay una sábana colgada sobre el cañón|3
+para qué sirve el muro ancho del puente|3
+quién vivía en la casa de la puerta roja|3
+quién vendía en la casa del puente|3
+adónde se fueron rogelio y milagros|3
+por qué está cerrada la casa de los fareros|3
+para qué es el muro de la casa de los fareros|3
+qué hay debajo de la tapa de madera|3
+de quién son las chapas del suelo|3
+a qué jugáis nico y tú con las chapas|3
+de quién es el coche viejo del puente|3
+por qué la ventana de la venta mira al puente|3
+quién se sentaba en las piedras del puente|3
 quién era blasa|3
 quién era tobías|3
 quién cocinaba en ese horno|3
@@ -18238,6 +18267,23 @@ el cerezo
 es un cerezo
 el almendro
 es un almendro
+el ficus
+es un ficus
+la raíz aérea
+es una raíz aérea
+el aguacate
+es un aguacate
+el ave del paraíso
+es un ave del paraíso
+el drago
+es un drago
+la savia
+es savia
+es una palmera
+la piedra de sal
+es una piedra de sal
+la mitad
+es la mitad
 el granado
 es un granado
 el bloque de alabastro
@@ -18943,3 +18989,129 @@ un yunque
 un frente
 un claro
 una nube de tormenta
+sí vamos
+más tarde quizá
+no gracias hoy no puedo
+es muy hondo el lago
+está fría el agua
+hacemos una carrera
+yo me vuelvo ya
+sí claro me apunto
+me apunto
+vale me apunto
+sí me encantaría
+sí quiero ir al lago
+vamos al lago
+luego voy
+ahora no luego voy
+quizá más tarde
+otro día
+hoy no puedo
+no gracias otro día
+no me apetece
+no sé nadar
+no tengo bañador
+no tengo toalla
+quién más viene
+quién va
+está muy fría el agua
+vamos a nadar
+quiero nadar
+una carrera
+me vuelvo ya
+me voy ya
+hoy también cuentas los escalones|3
+hoy también cuentas los escalones punto
+vas a contar los escalones|2
+vas a contar los escalones hoy
+cuentas los escalones hoy
+cuándo cuentas los escalones|2
+cuántos te han salido hoy|3
+cuántos te han salido hoy punto
+cuántos te han salido|2
+cuántos te salen hoy|2
+cuántos has contado hoy|2
+cuántos escalones has contado|2
+son ciento treinta y dos|2
+ciento treinta y dos escalones|2
+me salen ciento treinta y uno
+me salen ciento treinta y tres
+te acompaño a contar los escalones|2
+puedo contar contigo|2
+puedo ir contigo a contar los escalones|2
+el palo
+la geoda
+el picaporte
+la buganvilla
+la cesta de huevos
+el canasto
+el racimo
+la vasija
+la cazuela
+los troncos
+los palos
+el mazo
+el frutero
+los libros
+la lata
+el bol
+el tazón
+la botella
+el gas
+la pelota
+el volante
+la bota
+el bote
+la pata
+el jabón
+la pala
+el recogedor
+el trigo
+el globo
+el mundo
+el sombrero
+el sombrero de paja
+la cebolla
+el caballete
+la caja de cerillas
+el fósforo
+el lápiz
+la sierra
+el molino de juguete
+el carbón
+la ropa sucia
+la paca
+el maíz
+el huerto
+la huerta
+el carrete
+el hilo
+las tijeras
+la tijera
+la pintura
+la anilla
+quiero despertarme
+me despierto
+despiértame
+el aljibe
+es un aljibe
+el áloe
+es un áloe
+la franja
+es una franja
+la trampilla
+es una trampilla
+el mulo
+es un mulo
+la venta
+es una venta
+es un mostrador
+es un gancho
+es una sábana
+el palo
+es un palo
+la botella
+es una botella
+el levante
+es el levante
+es un muro
