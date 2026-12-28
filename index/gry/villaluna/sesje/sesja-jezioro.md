@@ -1,4 +1,4 @@
-PRACUJĘ, ostatni znak 28.12 09:25 UTC, następny krok: podłączenie `lago.js` w `gra.js` i próba całego popołudnia.
+Do scalenia: 40b2fe7d2cdf3ced35e307b008dda18277f237df (krok 1: całe zaproszenie od początku do końca). Niesprawdzone: iPad, prawdziwe łącze między dwoma urządzeniami, odpowiedzi prawdziwym głosem.
 
 # Zaproszenia nad jezioro (Z-A8, część 2), gałąź `claude/villaluna-jezioro`
 
