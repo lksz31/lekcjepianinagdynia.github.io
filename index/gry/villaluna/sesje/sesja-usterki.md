@@ -1,4 +1,4 @@
-Do scalenia: czeka na ostatni wpis
+Do scalenia: 1d4220c83ca72baf97910a211b4e90cb78e60de3
 
 # Sesja „usterki”: głosy i drobne poprawki
 Gałąź `claude/villaluna-usterki`. Zawiera `main` z v=158. `gra.js?v=` bez zmian; `start.js?v=4`.
