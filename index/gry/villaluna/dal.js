@@ -12,19 +12,20 @@ function dalY(x,z){const {p,N,M}=DAL,r=hypot(x-SX,z-SZ);if(r<R0+1||r>R0+RZ-20)re
   const P=k=>[p[k*3],p[k*3+1],p[k*3+2]];for(const t of [[q[0],q[1],q[2]],[q[1],q[3],q[2]]]){const [A,B,C]=t.map(P),d=(B[2]-C[2])*(A[0]-C[0])+(C[0]-B[0])*(A[2]-C[2]);if(abs(d)<1e-6)continue;const u=((B[2]-C[2])*(x-C[0])+(C[0]-B[0])*(z-C[2]))/d,v=((C[2]-A[2])*(x-C[0])+(A[0]-C[0])*(z-C[2]))/d,w=1-u-v;if(u<-.02||v<-.02||w<-.02)continue;
     if(min(A[1],B[1],C[1])<-55)return null;const n=V(B[0]-A[0],B[1]-A[1],B[2]-A[2]).cross(V(C[0]-A[0],C[1]-A[1],C[2]-A[2])).normalize();return[u*A[1]+v*B[1]+w*C[1],abs(n.y)]}return null}
 
-/* ---------- odbitki: w górnym rzędzie pojedyncze drzewa, w dolnym dwie kępy ---------- */
-const TW=1024,TH=512,KAF=[/* u, v, szer., wys. w atlasie; ile metrów mieści kafel */
-  [0,.5,.25,.5,8.4],[.25,.5,.25,.5,8.4],[.5,.5,.25,.5,8.4],[.75,.5,.25,.5,7.2],[0,0,.5,.5,13],[.5,0,.5,.5,13]];
+/* ---------- odbitki: w dolnym rzędzie dwie kępy, w środkowym dawne drzewa, w górnym nowe gatunki (especies.js) ---------- */
+const TW=1024,TH=768,T3=1/3,KAF=[/* u, v, szer., wys. w atlasie; ile metrów mieści kafel */
+  [0,T3,.25,T3,8.4],[.25,T3,.25,T3,8.4],[.5,T3,.25,T3,8.4],[.75,T3,.25,T3,7.2],[0,0,.5,T3,13],[.5,0,.5,T3,13],
+  /* 6 encina, 7 álamo, 8 pino piñonero, 9 algarrobo, 10 madroño */[0,2*T3,224/TW,T3,5.8],[224/TW,2*T3,160/TW,T3,9.8],[384/TW,2*T3,224/TW,T3,7.9],[608/TW,2*T3,256/TW,T3,5.6],[864/TW,2*T3,160/TW,T3,4]];
 /* dwie tekstury: barwa liści (bez światła) i kierunek, w który zwrócony jest każdy liść; światło nakłada dopiero gra */
 function atlas(){
-  /* po 8 bitów na barwę: obie tekstury razem to ok. 5 MB */const nowy=colorSpace=>new THREE.WebGLRenderTarget(TW,TH,{colorSpace,generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter,magFilter:THREE.LinearFilter,anisotropy:4}),rt=[nowy(THREE.SRGBColorSpace),nowy(THREE.NoColorSpace)],wz=wzory(),r=rng(4411);
+  /* po 8 bitów na barwę: obie tekstury razem to ok. 8 MB */const nowy=colorSpace=>new THREE.WebGLRenderTarget(TW,TH,{colorSpace,generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter,magFilter:THREE.LinearFilter,anisotropy:4}),rt=[nowy(THREE.SRGBColorSpace),nowy(THREE.NoColorSpace)],wz=wzory(),r=rng(4411);
   /* sama bryła oliwki, bez przeszkody i bez słówka, które dokłada oliwka() z silnika */const ol=grupa(()=>{for(const k of pien(0,0,0,1.15,.27,.75,3,0xa79e90))korona('oliwka',k.x,k.y+.15,k.z,.85,.6,.85,34,.72);korona('oliwka',0,2.9,0,1.9,1,1.9,90,.75)});
   const sc=new THREE.Scene(),k=new THREE.OrthographicCamera(-1,1,1,-1,.1,200);sc.add(new THREE.AmbientLight(0xffffff,PI));
   const st=[rend.getRenderTarget(),rend.getClearColor(new THREE.Color()),rend.getClearAlpha(),rend.autoClear,rend.shadowMap.enabled],sk=slonceK.value.clone();slonceK.value.setRGB(0,0,0);rend.shadowMap.enabled=false;rend.autoClear=false;rend.setClearColor(0,0);
   const kier=new Map(),kierunki=m=>{let q=kier.get(m);if(!q){q=m.clone();q.onBeforeCompile=(s,w)=>{m.onBeforeCompile(s,w);s.fragmentShader=s.fragmentShader.replace('#include <dithering_fragment>','gl_FragColor=vec4(normal*.5+.5,1.);')};q.customProgramCacheKey=()=>'kierunek'+m.customProgramCacheKey();kier.set(m,q)}return q};
   for(const t of rt){rend.setRenderTarget(t);rend.clear();t.scissorTest=true}
   KAF.forEach(([u,v,a,b,m],n)=>{const g=new THREE.Group(),dod=(q,x,z,s,k,y=0)=>{const c=q.clone();c.position.set(x,y,z);c.scale.setScalar(s);c.rotation.y=k;g.add(c)};
-    if(n<3)dod(wz[n],0,0,1,1.3);else if(n===3)g.add(ol);else for(let i=0;i<13;i++){const x=(i/12-.5)*18+(r()-.5)*1.6,z=-3+(i*5%13)/13*6;dod(wz[n===4?(r()<.78?0:1):(r()<.72?1:r()<.6?2:0)],x,z,(.95+r()*.45)*(1-.42*abs(i/6-1)**2),r()*6);/* niższy rząd z przodu zasłania pnie: z daleka las jest zwartą, zaokrągloną masą */if(i<9)dod(wz[1],(i/8-.5)*13+(r()-.5),4+r(),.85+r()*.3,r()*6,-2.4-1.3*abs(i/4-1))}
+    if(n<3||n>5)dod(wz[n],0,0,1,1.3);else if(n===3)g.add(ol);else for(let i=0;i<13;i++){const x=(i/12-.5)*18+(r()-.5)*1.6,z=-3+(i*5%13)/13*6;dod(wz[n===4?(r()<.78?0:1):(r()<.72?1:r()<.6?2:0)],x,z,(.95+r()*.45)*(1-.42*abs(i/6-1)**2),r()*6);/* niższy rząd z przodu zasłania pnie: z daleka las jest zwartą, zaokrągloną masą */if(i<9)dod(wz[1],(i/8-.5)*13+(r()-.5),4+r(),.85+r()*.3,r()*6,-2.4-1.3*abs(i/4-1))}
     sc.add(g);g.traverse(c=>{if(c.isMesh)c.frustumCulled=false});const sz=m*(a*TW)/(b*TH);k.left=-sz/2;k.right=sz/2;k.bottom=0;k.top=m;k.position.set(0,0,60);k.updateProjectionMatrix();k.updateMatrixWorld();const vp=[u*TW,v*TH,a*TW,b*TH];
     rt.forEach((t,i)=>{t.viewport.set(...vp);t.scissor.set(...vp);rend.setRenderTarget(t);const m0=[];if(i)g.traverse(c=>{if(c.isMesh){m0.push([c,c.material]);c.material=kierunki(c.material)}});rend.render(sc,k);for(const [c,m] of m0)c.material=m});sc.remove(g)});
   for(const t of rt){t.scissorTest=false;t.viewport.set(0,0,TW,TH);t.scissor.set(0,0,TW,TH)}for(const q of kier.values())q.dispose();rend.setRenderTarget(st[0]);rend.setClearColor(st[1],st[2]);rend.autoClear=st[3];rend.shadowMap.enabled=st[4];slonceK.value.copy(sk);return rt}
@@ -34,7 +35,7 @@ function material(t){/* pod słońce liście prześwitują tak samo jak w prawdz
   m.onBeforeCompile=s=>{s.uniforms.uKi={value:t[1].texture};s.uniforms.uSl=slonceU;s.uniforms.uSk=slonceK;s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec4 aM,aT;attribute vec3 aK;varying vec3 vBar,vSw,vPr,vDk;')
       .replace('#include <uv_vertex>','#include <uv_vertex>\nvMapUv=aT.xy+vec2(aM.w<0.?1.-uv.x:uv.x,uv.y)*aT.zw;vBar=aK;')
       .replace('#include <beginnormal_vertex>','vec3 dK=cameraPosition-aM.xyz;dK.y=0.;dK=normalize(dK);vec3 pR=vec3(dK.z,0.,-dK.x);vec3 objectNormal=dK;vPr=pR*(aM.w<0.?-1.:1.);vDk=dK;')
-      .replace('#include <begin_vertex>','float wK=abs(aM.w);vec3 transformed=aM.xyz+pR*position.x*wK*(aT.z/aT.w*2.)+vec3(0.,position.y*wK,0.);vSw=transformed;');
+      .replace('#include <begin_vertex>',`float wK=abs(aM.w);vec3 transformed=aM.xyz+pR*position.x*wK*(aT.z/aT.w*${(TW/TH).toFixed(5)})+vec3(0.,position.y*wK,0.);vSw=transformed;`);
     /* w pomniejszeniu przezroczyste brzegi zjadałyby drzewo, więc im mniejsza odbitka, tym łatwiej punkt zostaje */
     s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vBar,vSw,vPr,vDk;uniform vec3 uSl,uSk;uniform sampler2D uKi;').replace('float faceDirection = gl_FrontFacing ? 1.0 : - 1.0;','float faceDirection=1.;').replace('#include <normal_fragment_begin>','float faceDirection=1.;vec4 kI=texture2D(uKi,vMapUv);vec3 kN=kI.rgb/max(kI.a,.04)*2.-1.;vec3 normal=normalize((viewMatrix*vec4(vPr*kN.x+vec3(0.,kN.y,0.)+vDk*kN.z,0.)).xyz);vec3 nonPerturbedNormal=normal;')
       .replace('#include <map_fragment>',`vec4 oD=texture2D(map,vMapUv);vec2 dX=dFdx(vMapUv)*vec2(${TW}.,${TH}.),dY=dFdy(vMapUv)*vec2(${TW}.,${TH}.);float poz=max(0.,.5*log2(max(dot(dX,dX),dot(dY,dY))));oD.rgb/=max(oD.a,.04);oD.a*=1.+poz*.30;diffuseColor.rgb*=oD.rgb*vBar;diffuseColor.a*=oD.a;`)

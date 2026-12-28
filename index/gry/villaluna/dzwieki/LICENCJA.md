@@ -165,3 +165,11 @@ Wycinki ze zbioru ESC-50 (K. J. Piczak), wyłącznie z nagrań oznaczonych tam C
 - uderzenia i odstęp: „TypeWriting-1Line-CarrierReturn-OneLineWrite-Another Carrier Return.mp3” – Leossom, https://freesound.org/people/Leossom/sounds/185522/, licencja Creative Commons Attribution 3.0 (https://creativecommons.org/licenses/by/3.0/); zmiany: wycięte pojedyncze uderzenia, odszumione, wyrównana głośność
 - dzwonek, jeden powrót wózka i klawisz cofania: „Typewriter bell & carriage reset” – knufds, https://freesound.org/people/knufds/sounds/345955/, CC0
 - drugi powrót wózka i wałek: „Typewriter Carriage Return.wav” – ramsamba, https://freesound.org/people/ramsamba/sounds/318686/, CC0
+
+# Telefon na korbkę
+
+`telefono.mp3`: jeden dzwonek starego telefonu, prawdziwe nagranie dwóch gongów i młoteczka.
+
+- „Telephone” ze zbioru „Fluid R3 GM” (Frank Wen; © 2000–2002, 2008 Frank Wen, © 2008 Toby Smithe), plik `FluidR3_GM.sf2` z pakietu Ubuntu `fluid-soundfont-gm` 3.1-5.3, licencja **MIT**; zmiany: 32 kHz, wyrównana głośność, łagodny koniec. Treść licencji:
+
+> Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions: The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

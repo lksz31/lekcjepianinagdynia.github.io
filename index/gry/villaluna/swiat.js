@@ -3,6 +3,7 @@ import {rodowod} from './drzewo.js';import {krzeslo,siedzisko,zdejmijSiedzisko,S
 import {CZ,CZ_MEBLI,uCioci,drobiazgi,stworzenia} from './slowa.js';import {zlejGlebe} from './gleba.js';import {kury} from './kury.js';import {cementerio} from './cementerio.js';import {domMlynarza} from './familia.js';import {choza} from './choza.js';import {stolPodWinorosla} from './mesa.js';import {podworko} from './era.js';import {mlyn,podlogaMlyna} from './molino.js';import {ogrodki} from './ogrodki.js';
 import {domy as X_domy,OKIENNICE as X_OKIENNICE,lampaNr as X_lampaNr,naftowa as X_naftowa,TERU,THREE,V,dotyk,rng,R,kl,gl,mix,scena,czas,slonceU,srodekU,fbm,MORZE,SW,srodekKan,srodekRzeki,lacha,skarpa,MOST,ZEJSCIE,DROGI,odLinii,odDrogi,dnoKan,lustroRzeki,RZEKA,H,trawaTu,PLAC,mat,CZE,cele,przeszkody,macierz,tu,w,daj,zlej,grupa,klocek,decha,toczony,walec,luk,slowo,przeszkoda,pek,korona,zlejLiscie,pien,drzewoP,oliwka,cyprys,donica,okno,kinkiet,lampy,polac,dom,dzwonnica,plac,trawa,dachy,cienie,krople,stanKr,NX,NZ,GS,GSY,gX,gZ,KRAWEDZ} from './silnik.js';
 import {gdzie,mokroD} from './dorzecze.js';
+import {gatunki,miejsca} from './especies.js';
 import {zbudujMost} from './most.js';
 import {izba,umebluj} from './izby.js';
 import {parque} from './escuela.js';
@@ -10,7 +11,7 @@ import {buduj as okiennice} from './okiennice.js';import {buduj as ventanas} fro
 import {zapasy} from './zapasy.js';
 import {SX,SZ,murStudni} from './studnia.js';import {bezTrawyKras,jezD,bagD,wKrasie,strumyk,osJaskini,szerJaskini,nadJaskinia,lejD} from './kras.js';
 import {podziemie,gruntPodziemi,wOtworze as otworJ} from './pozo-uklad.js';export {podziemie};
-import {naSchodach,doUV} from './klif.js';
+import {cuesta} from './cuesta.js';import {naCuescie,rosnieTu} from './cuesta-uklad.js';
 import {krasowe,dachK,barwaKrasu} from './krasowe.js';import {mogot} from './mogot-skala.js';import {faro,podlogaFaro} from './faro.js';import {mostek} from './mostek.js';
 import {alkowa} from './alcoba.js';import {wieza} from './wieza.js';
 import {nurt,barwaBrzegu} from './nurt.js';import {gospodarstwo} from './obora.js';import {ruinas} from './ruinas.js';
@@ -38,7 +39,7 @@ export function ziemia(x,z){ // ten sam podział na trójkąty co w siatce
   const u=kl((x-SW.x)/SW.w*NX,0,NX-.001),v=kl((z-SW.z)/SW.d*NZ,0,NZ-.001);const i=u|0,j=v|0,w=KTORY[j*NX+i];if(w)return zGestej(GSY[w-1],GSY[w-1].h,u,v);const f=u-i,g=v-j,q=j*(NX+1)+i,a=HT[q],b=HT[q+1],c=HT[q+NX+1],d=HT[q+NX+2];return f+g<1?a+(b-a)*f+(c-a)*g:d+(c-d)*(1-f)+(b-d)*(1-g);
 }
 /* ta sama siatka, ale sprzed schodów, jeziorka i jaskini: czytają ją tylko losowania roślin, żeby nic innego nie zmieniło miejsca */
-const nowe=(x,z)=>x>14&&x<110&&z>43&&z<96||x>-2&&x<78&&z>60&&z<116||x>34&&x<96&&z>-64&&z<18||gdzie(x,z)>=0||x>130&&z<-24;
+const nowe=(x,z)=>x>14&&x<110&&z>43&&z<96||x>-2&&x<78&&z>60&&z<116||x>34&&x<96&&z>-64&&z<18||x>55&&x<96&&z>17&&z<33||gdzie(x,z)>=0||x>130&&z<-24;
 export function ziemiaS(x,z){if(!nowe(x,z))return ziemia(x,z);const u=kl((x-SW.x)/SW.w*NX,0,NX-.001),v=kl((z-SW.z)/SW.d*NZ,0,NZ-.001),i=u|0,j=v|0,f=u-i,g=v-j,h=(a,b)=>Math.fround(H(SW.x+(i+a)/NX*SW.w,SW.z+(j+b)/NZ*SW.d,1)),b=h(1,0),c=h(0,1);if(f+g<1){const a=h(0,0);return a+(b-a)*f+(c-a)*g}const d=h(1,1);return d+(c-d)*(1-f)+(b-d)*(1-g)}
 const stromoS=(x,z)=>Math.hypot(ziemiaS(x+1,z)-ziemiaS(x-1,z),ziemiaS(x,z+1)-ziemiaS(x,z-1))/2;
 const stromo=(x,z)=>Math.hypot(ziemia(x+1,z)-ziemia(x-1,z),ziemia(x,z+1)-ziemia(x,z-1))/2;
@@ -57,7 +58,7 @@ export function poziom(x,z,y){if(Math.abs(x-CIOCIA.x)>6||Math.abs(z-CIOCIA.z)>6)
 export function grunt(x,z,y=1e9){
   if(Math.abs(x-JASK.x)<90)return 0;if(y<-9.4&&podziemie(x,z,y))return gruntPodziemi(x,z,y);if(poziom(x,z,y)<0)return CIOCIA.y+.22+PIW.y;
   let h=ziemia(x,z);MOSTX.x=x;MOSTX.z=z;for(const p of podlogi){const a=x-p.x,b=z-p.z,X=a*p.c-b*p.s,Z=a*p.s+b*p.c;if(Math.abs(X)>p.a||Math.abs(Z)>p.b)continue;const q=p.nx?p.y+p.nx*X:p.y;if(q>h&&q<y+.7)h=q}
-  const s=dachK(x,z);if(s!==null&&s>h&&s<y+.7)h=s;const m=x<147?podlogaMlyna(x,z,y):podlogaFaro(x,z,y);if(m!==null&&m>h)h=m;return h;
+  {const c=naCuescie(x,z);if(c!==null&&c>h&&c<y+.7)h=c}const s=dachK(x,z);if(s!==null&&s>h&&s<y+.7)h=s;const m=x<147?podlogaMlyna(x,z,y):podlogaFaro(x,z,y);if(m!==null&&m>h)h=m;return h;
 }
 export function podloga(x,y,z,a,b,ry=0){const p=V(x,y,z).applyMatrix4(tu()),e=tu().elements,k=Math.atan2(e[8],e[0])+ry;const o={x:p.x,z:p.z,a:a/2,b:b/2,c:Math.cos(k),s:Math.sin(k),y:p.y};podlogi.push(o);return o}
 /* ściana: odcinek, przez który się nie przejdzie */
@@ -262,6 +263,7 @@ export function wies(){
   // tablica Alby na rynku: ostatni, niczyj szyld
   w(macierz(3.4,0,-9.6,-.35),()=>{for(const q of [-1,1])daj('drewno',walec(.06,.07,2.3,8),q*1.1,1.15,0,0,0,0,KOL.ciemne);daj('drewno',klocek(2.4,.08,.3),0,2.32,0,0,0,0,KOL.ciemne);szyld('alba',0,1.65,.06,2);przeszkoda(-1.1,0,.2);przeszkoda(1.1,0,.2);sciana(-1.1,0,1.1,0,.1);slowo('el letrero','szyld',0,1.65,.1,.6,2.4)});
   kram({x:-6.6,z:9.6,k:2.5,kol:0xc8402e,f:stragan});
+  cuesta(B);
   // warsztat Pedra
   dom(0,0,{...B,izba:izba('pedro',{podl:[0xb89468]}),X:31,Z:24,Y:.8,RY:-2.35,sz:7,wy:3.6,gl:5.4,dx:-1.4,okna:[[1.5,1.8,{kwiaty:0}]],kol:0xf4e2c4,pas:0x7a5a3c,drzwi:0x5a6a50,okien:0x5a6a50,slowa(){szyld('llave',1.4,3.0,2.84,1.7);drzwi('pedro',-1.4);w(macierz(1.4,0,3.9),()=>{stol(1.7,.7,.82);daj('metal',klocek(.05,.03,.4),-.4,.87,0,.4,0,0,0xaab4bc);daj('drewno',walec(.02,.02,.32,8).rotateZ(Math.PI/2),.2,.87,.1,.3,0,0,0xb98a5a);daj('metal',klocek(.09,.07,.16),.36,.88,.05,.3,0,0,0x6a7076);sciana(-.8,0,.8,0,.35);slowo('el martillo','młotek',.28,.9,.08,.22);slowo('la herramienta','narzędzie',-.4,.9,0,.25)});for(let i=0;i<10;i++)daj('kora',walec(.13,.14,1.7,9).rotateX(Math.PI/2),3.0+(i%4)*.27-(i>7?0:i>3?.0:0),.15+(i/4|0)*.24,3.1,0,0,0,0xb09a80);slowo('la madera','drewno',3.4,.4,3.4,.6,1);sciana(2.8,3.1,3.9,3.1,.7);w(macierz(-3.1,0,3.5),()=>{daj('kora',walec(.3,.34,.55,12),0,.27,0,0,0,0,0xa89478);daj('drewno',walec(.02,.025,.7,7),.1,.85,0,0,0,-.5,0xb98a5a);daj('metal',klocek(.05,.14,.22),-.03,.6,0,0,0,-.5,0x9aa4ac);przeszkoda(0,0,.4);slowo('el hacha','siekiera',.1,.8,0,.4,1.3)})}});
   // zieleń w miasteczku
@@ -303,15 +305,15 @@ export const JAMA={x:-107,z:98,k:2.2};
 /* ---------- rośliny: las do ścinania, sad, lawenda, zwierzęta ---------- */
 export const DRZEWA=[];
 let wzoryD=null;
-export const wzory=()=>wzoryD||=[
+export const wzory=()=>wzoryD||=gatunki([
   ()=>{daj('kora',walec(.1,.26,6.2,8),0,3,0,0,0,0,0x9a7f68);for(let i=0;i<(dotyk?80:150);i++){const t=R(),a=R()*6.283,r=(1-t)*1.9*(.55+R()*.5)+.12;pek('sosna',Math.cos(a)*r,1.5+t*5.4,Math.sin(a)*r,Math.cos(a),.45,Math.sin(a),.95+R()*.5,.6+R()*.5)}},
   ()=>{for(const k of pien(0,0,0,1.7,.24,.55,3,0x93806a))korona('dab',k.x,k.y+.3,k.z,.95,.75,.95,dotyk?9:16,.95);korona('dab',0,4.1,0,2,1.4,2,dotyk?50:90,1.05)},
   ()=>{daj('kora',walec(.09,.17,3.4,8),0,1.6,0,0,0,.04,0xe4ded2);daj('kora',walec(.05,.09,1.7,7),.4,3.7,0,0,0,-.35,0xe4ded2);korona('dab',.1,4.2,0,1.3,1.7,1.3,dotyk?70:120,.72)}
- ].map(f=>grupa(f));
+ ].map(f=>grupa(f)));
 export function drzewo(rodz,x,z,s,k){const g=wzory()[rodz].clone();g.position.set(x,ziemia(x,z)-.05,z);g.rotation.y=k;g.scale.setScalar(s);scena.add(g);return g}
 /* drzewo, które stało tam, gdzie teraz jest woda, ścieżka albo skała, rośnie w najbliższym wolnym miejscu obok */
-const zajeteT=(x,z)=>nowe(x,z)&&(nadJaskinia(x,z,2)||lejD(x,z)[0]<1.7||bezTrawyKras(x,z)<1||odDrogi(x,z)<2.6||stromo(x,z)>.75||ziemia(x,z)<-1||bagD(x,z)<1.5||jezD(x,z)<2||naSchodach(...doUV(x,z))!==null||mokroD(x,z)<1.3);
-/* woda, bagno, leje i dach jaskini: tu nic nowego nie rośnie */export const podWoda=(x,z)=>nowe(x,z)&&(nadJaskinia(x,z,2)||lejD(x,z)[0]<1.7||bagD(x,z)<1.5||jezD(x,z)<2||mokroD(x,z)<1.3||naSchodach(...doUV(x,z))!==null);
+const zajeteT=(x,z)=>nowe(x,z)&&(nadJaskinia(x,z,2)||lejD(x,z)[0]<1.7||bezTrawyKras(x,z)<1||odDrogi(x,z)<2.6||stromo(x,z)>.75||ziemia(x,z)<-1||bagD(x,z)<1.5||jezD(x,z)<2||!rosnieTu(x,z)||mokroD(x,z)<1.3);
+/* woda, bagno, leje i dach jaskini: tu nic nowego nie rośnie */export const podWoda=(x,z)=>nowe(x,z)&&(nadJaskinia(x,z,2)||lejD(x,z)[0]<1.7||bagD(x,z)<1.5||jezD(x,z)<2||mokroD(x,z)<1.3||!rosnieTu(x,z));
 function naSuchym(x,z){if(!zajeteT(x,z))return[x,z];for(let r=1;r<26;r+=.75)for(let i=0;i<14;i++){const a=i*.449+r,X=x+Math.cos(a)*r,Z=z+Math.sin(a)*r;if(!zajeteT(X,Z)&&!DRZEWA.some(d=>Math.hypot(d.x-X,d.z-Z)<3.2))return[X,Z]}return[x,z]}
 const wolne=(x,z,m=2.6)=>odDrogi(x,z,1)>m&&stromoS(x,z)<.6&&Math.hypot(x,z)>32&&Math.max(Math.abs(x+42)-13,Math.abs(z-64)-11)>1.5&&[[-50,16,15],[15,42,9],[-15,38,9],[-15,55,9],[16,60,9],[31,24,9],[152,-34,11],[140,66,9],[-10,66,4],[JAMA.x,JAMA.z,9]].every(([a,b,r])=>Math.hypot(x-a,z-b)>r);
 export function rosliny(){
@@ -321,6 +323,8 @@ export function rosliny(){
   /* więcej drzew (życzenie OP): własna losowość i na końcu listy, więc dawne drzewa stoją, gdzie stały, i mają te same numery */
   {const r2=rng(4177),omin=(x,z)=>zajeteT(x,z)||Math.hypot(x+39,z-97)<11||x>53&&z<36&&x<90||X_domy.some(d=>Math.hypot(d.x-x,d.z-z)<d.r+4)||przeszkody.some(p=>p.x!==undefined&&Math.hypot(p.x-x,p.z-z)<(p.r||.3)+1.6),wiecej=(a,b,c,d,n,t)=>las(a,b,c,d,dotyk?Math.round(n*.6):n,t,r2,omin);
     wiecej(-66,106,30,13,18,[1,1,2]);wiecej(18,106,26,15,14,[1,2]);wiecej(102,58,22,22,16,[0,1]);wiecej(68,122,30,20,14,[0,1]);wiecej(-132,72,26,30,16,[0,0,2]);wiecej(-88,8,24,18,12,[0,0,1]);wiecej(112,14,18,26,12,[0,1]);wiecej(-24,86,18,12,8,[1,2])}
+  /* nowe gatunki (especies.js): też własna losowość i sam koniec listy */
+  {const r3=rng(6203);for(const [x,z,t] of miejsca({wolne,zajete:zajeteT,ziemia,stromo,DRZEWA,woda:(x,z)=>nowe(x,z)?Math.min(bagD(x,z),jezD(x,z),mokroD(x,z)):99}))las(x,z,0,0,1,[t],r3)}
   // gaj oliwny i pomarańczowy przy domu cioci
   for(let i=0;i<12;i++){const x=-72+(i%4)*6.5+(r()-.5)*2,z=-6+(i/4|0)*7+(r()-.5)*2-(i%4)*.6;if(Math.hypot(x+50,z-16)>13&&stromo(x,z)<.5)oliwka(x,z,.85+r()*.4)}
   for(const [x,z] of [[-41,24],[-43.5,30],[-38.5,29]])drzewoP(x,z,1);cele.push({es:'la naranja',pl:'pomarańcza',p:V(-41,H(-41,24)+2.7,24),r:1.2,q:V(-41,H(-41,24)+1.8,24)});{const x=-65.5,z=1;cele.push({es:'el olivo',pl:'drzewo oliwne',p:V(x,H(x,z)+2.4,z),r:2,q:V(x,H(x,z)+2,z)})}

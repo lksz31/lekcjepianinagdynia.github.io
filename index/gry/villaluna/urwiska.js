@@ -1,5 +1,6 @@
 /* Drzewa na urwiskach: sosny, które wyrosły ze ścian kanionu i klifu. Pień wychodzi ze skały w bok i dopiero potem skręca do słońca, korzenie
    trzymają się warstw, a gałęzie nad morzem kładą się od wiatru. Obok, na półkach, rosną niskie krzewy. Nikt tam nie wchodzi, więc nic nie zasłaniają. */
+import {rosnieTu} from './cuesta-uklad.js';
 import * as X from './silnik.js';
 import {ziemia} from './swiat.js';
 import {STRUZKI} from './grietas.js';
@@ -33,7 +34,7 @@ function krzew(r,x,z,s){const [st,nx,nz]=spad(x,z),str=gl(.6,1.8,st),kon=[],n=4+
   for(let i=0;i<n;i++){const b=(i/(n-1)*2-1)*s*(.75+r()*.35),q=naScianie(x,z,nx,nz,b,ziemia(x,z)+(r()-.55)*s*.55*str),y=str>.5?q.y:ziemia(x-nz*b,z+nx*b),o=s*(.16+r()*.16)*(1-abs(b)/s*.35),k=V(q.x+nx*o,y+s*(.10+r()*.20)*(1-abs(b)/s*.5),q.z+nz*o);kon.push([k,1-abs(b)/s*.45]);if(i%2)rura([V(x-nx*.10,ziemia(x,z)-.06,z-nz*.10),V(mix(x,k.x,.5)+nx*o*.5,mix(ziemia(x,z),k.y,.6)+s*.06,mix(z,k.z,.5)+nz*o*.5),k],s*.030,s*.010,0xa8957e,4,4)}
   for(const [c,g] of kon)for(let i=0,m=dotyk?6:13;i<m;i++){const a=r()*6.283,u=r()*2-1,q=sqrt(1-u*u)*s*.40*g;pek('dab',c.x+cos(a)*q,c.y+u*s*.22*g,c.z+sin(a)*q,cos(a)*.6+nx*.5,u*.7+.55,sin(a)*.6+nz*.5,(.24+r()*.22)*(.7+s*.4),(.56+.38*gl(-.9,.7,u))*(.78+r()*.40))}}
 export function urwiska(){const r=rng(70707),sosny=[],krzewy=[];
-  const wolne=(x,z,m)=>odLinii(x,z,ZEJSCIE)[0]>m+1.4&&odDrogi(x,z)>m+1.6&&!nadJaskinia(x,z,2.5)&&!naMogocie(x,z,3)&&!przyMostku(x,z)&&!przeszkody.some(o=>hypot(o.x-x,o.z-z)<o.r+m)&&!STRUZKI.some(q=>q.l.some((p,i)=>!(i%4)&&hypot(p[0]-x,p[2]-z)<m+.5))&&!sosny.some(q=>hypot(q[0]-x,q[1]-z)<m*2.2)&&(m>1?1:!krzewy.some(q=>hypot(q[0]-x,q[1]-z)<1.1))
+  const wolne=(x,z,m)=>rosnieTu(x,z)&&(m<=1||rosnieTu(x+1.2,z)&&rosnieTu(x-1.2,z)&&rosnieTu(x,z+1.2)&&rosnieTu(x,z-1.2))&&odDrogi(x,z)>m+1.6&&!nadJaskinia(x,z,2.5)&&!naMogocie(x,z,3)&&!przyMostku(x,z)&&!przeszkody.some(o=>hypot(o.x-x,o.z-z)<o.r+m)&&!STRUZKI.some(q=>q.l.some((p,i)=>!(i%4)&&hypot(p[0]-x,p[2]-z)<m+.5))&&!sosny.some(q=>hypot(q[0]-x,q[1]-z)<m*2.2)&&(m>1?1:!krzewy.some(q=>hypot(q[0]-x,q[1]-z)<1.1))
       &&!(z>54&&z<70&&x>70)/* wodospad i jeziorko pod nim */&&!(abs(z-24)<7&&x>70)/* pod mostem i przy kaskadzie zostaje widok */;
   /* gdzie co rośnie: sosny lubią załomy tuż pod krawędzią i półki, krzewy – wąskie stopnie; w jednych miejscach jest gęsto, w innych goła skała */
   const gest=(x,z)=>gl(.44,.60,fbm(x/22+3.1,z/22+1.7,9,3,170));

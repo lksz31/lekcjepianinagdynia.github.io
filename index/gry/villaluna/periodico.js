@@ -1,5 +1,5 @@
 /* Gazeta co tydzień (życzenie OP): przypływa barką z Mariną. Marina woła na pomoście, kto czekał na barkę, ten bierze swój egzemplarz od razu, a potem
-   niesie resztę w górę schodów, kładzie do skrzynki na swoim wózku i jedzie przez wieś. Kogo spotka po drodze albo zastanie w pobliżu domu, temu daje
+   niesie resztę uliczką w górę, kładzie do skrzynki na swoim wózku i jedzie przez wieś. Kogo spotka po drodze albo zastanie w pobliżu domu, temu daje
    gazetę do łapy; do tego, kto siedzi w domu, puka i woła, a gdy nikt nie wychodzi albo wszyscy śpią, zostawia ją na progu. Nico czeka przy drodze
    i niesie jeden egzemplarz do młyna. Kto dostał, od razu ogląda zdjęcia (litery spłynęły po drodze, periodico-hoja.js), a potem idzie z gazetą pod pachą.
    S.per = {dz: którego dnia przypłynęła, e: 0 na barce i na pomoście, 1 Marina niesie paczkę na górę, 2 objazd, 3 odstawia wózek, 4 koniec,
@@ -23,8 +23,8 @@ const {THREE,V,grupa,scena,przeszkody,rng,mix,kl,MORZE,cele}=X,{sin,cos,atan2,hy
 const gl=t=>{t=kl(t);return t*t*(3-2*t)},kat=(a,b)=>atan2(sin(a-b),cos(a-b)),PY=MORZE+1.14;
 /* pomost: paczka stoi za Mariną, przy krawędzi; BIERZE – stąd się po nią sięga */
 const MOLO={x:72.62,z:-80.75,y:PY,k:.35},BIERZE={x:73.42,z:-80.75,k:-PI/2},SRODEK={x:73.5,z:-82};
-/* wózek Mariny czeka u góry schodów, na trawie przy drodze */
-export const WOZEK={x:60.9,z:-35.4,k:-1.05};
+/* wózek Mariny czeka u góry uliczki, na trawie przy drodze */
+export const WOZEK={x:59.2,z:-26.4,k:-1.05};
 const KOLOR=0x5f7a52,SKRZ=-.16/* skrzynka stoi bliżej tyłu wózka, żeby dało się do niej sięgnąć zza rączki */,ILE=12,CZYTA=.42,NOSI=2.6;
 const T0=1.2,TP=1.9,TK=2.6;/* sekundy: sięgnięcie po egzemplarz, pukanie, położenie na progu */
 const pt=(p,a,b)=>({x:p.x+a*cos(p.k)+b*sin(p.k),z:p.z-a*sin(p.k)+b*cos(p.k)}),odl=(a,b)=>hypot(a.x-b.x,a.z-b.z),ku=(a,b)=>atan2(b.x-a.x,b.z-a.z);

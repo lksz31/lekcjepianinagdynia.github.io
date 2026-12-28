@@ -630,7 +630,17 @@ gratis|za darmo|łac. gratis
 temporal|chwilowy|łac. temporalis
 `;
 /* rzeczowniki z rodzajnikiem */
-export const RZECZOWN=`la capa|peleryna; warstwa|późnołac. cappa „okrycie głowy, płaszcz”
+export const RZECZOWN=`la encina|dąb ostrolistny|późnołac. ilicina, od ilex „dąb ostrolistny”
+el álamo|topola, zwłaszcza biała|pochodzenie niepewne
+el piñonero|pinia, sosna rodząca jadalne orzeszki|od piñón „orzeszek pinii”
+el pino piñonero|pinia|pino „sosna” + piñonero „rodząca orzeszki”
+el piñón|orzeszek pinii|od piña „szyszka”, łac. pinea
+el algarrobo|szarańczyn, drzewo chleba świętojańskiego|od algarroba, z arab. al-ḫarrūba
+la algarroba|strąk szarańczynu, chleb świętojański|z arab. al-ḫarrūba
+el madroño|drzewo truskawkowe i jego owoc|pochodzenie niepewne
+el envés|spodnia strona (liścia, tkaniny)|łac. inversum „odwrócone”
+el fruto|owoc (na drzewie lub krzewie); wynik|łac. fructus
+la capa|peleryna; warstwa|późnołac. cappa „okrycie głowy, płaszcz”
 la paz|pokój, spokój|łac. pax, pacis
 la pantalla|zasłona, osłona; ekran|prawdop. z katal. pantalla „osłona światła, abażur”
 el aplauso|brawa, oklaski|od aplaudir „klaskać”, łac. applaudere
@@ -1245,6 +1255,7 @@ el collar|naszyjnik|łac. collum „szyja”
 el color|kolor|łac. color
 la columna|kolumna|łac. columna
 el columpio|huśtawka|od columpiar „huśtać”, gr. kolymban „nurkować”
+columpiarse|huśtać się|jak columpio, gr. kolymban „nurkować”
 la comarca|okolica, kraina|od marca „pogranicze”
 la comba|skakanka|od combar „wyginać”
 el comedero|karmnik, koryto|od comer „jeść” + -dero (miejsce)
@@ -2226,6 +2237,10 @@ la tierra|ziemia|łac. terra
 el tigre|tygrys|gr. tigris
 las tijeras|nożyczki|łac. tonsoriae „do strzyżenia”
 el timbre|dzwonek|gr. tympanon „bęben”
+el auricular|słuchawka|od łac. auricula „uszko”; por. oreja
+la horquilla|widełki; spinka do włosów|zdrobnienie słowa horca „widły”, z łac. furca
+la llamada|telefon (do kogoś), wołanie|od llamar „wołać”, łac. clamare
+la mercancía|towar|od mercante „handlowy”, z łac. mercari „handlować”
 la tinta|atrament|łac. tincta „zabarwiona”
 el tío|wujek|gr. theios
 la tía|ciocia|gr. theia

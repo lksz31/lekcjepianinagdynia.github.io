@@ -12137,6 +12137,26 @@ por qué está roto el refugio del pastor|3
 quién vivía en la casa del bosque|3
 por qué es negra la tierra del bosque|3
 hay alguien en la casa del bosque|3
+qué es el círculo de la piedra|3
+qué pasó esos cuarenta días|3
+de quién es la olla del geranio|3
+por qué se cayó la ladera|3
+por qué está tapada la fuente|3
+qué curó a los enfermos|3
+tu madre vive en la cuesta|3
+por qué no se fue tu familia|3
+dónde está la puerta del marco verde|3
+quién vivía en la casa del marco verde|3
+había alguien cuando se cayó la ladera|3
+de quién son los almendros|3
+quién era blasa|3
+quién era tobías|3
+quién cocinaba en ese horno|3
+de qué son los círculos del suelo|3
+qué es la mancha negra de la pared|3
+cuántos escalones tiene la cuesta|3
+sale agua de la fuente tapada|3
+la casa de remedios no se cae|3
 está lista mi silla|3
 toma aquí tienes el dinero|3
 puedo pagar otro día|3
@@ -12380,6 +12400,7 @@ cómo vas a sacar la barca de casa|3
 de quién es ese pincel|3
 enciendes tú las farolas de la plaza|3
 quién enciende las lámparas de la escalera|3
+quién enciende las lámparas de la cuesta|3
 hay luz eléctrica en el pueblo|3
 de dónde viene el queroseno|3
 de quién es el impermeable grande|3
@@ -18103,3 +18124,111 @@ al faro punto
 la vela es por ella punto
 para qué usas la polea punto
 para qué usas la polea
+la encina
+la encina punto
+dónde está la encina
+me gusta la encina
+el álamo
+el álamo punto
+dónde está el álamo
+me gusta el álamo
+el piñón
+el piñón punto
+dónde está el piñón
+me gusta el piñón
+el algarrobo
+el algarrobo punto
+dónde está el algarrobo
+me gusta el algarrobo
+la algarroba
+la algarroba punto
+dónde está la algarroba
+me gusta la algarroba
+el madroño
+el madroño punto
+dónde está el madroño
+me gusta el madroño
+el envés
+el envés punto
+dónde está el envés
+me gusta el envés
+el fruto
+el fruto punto
+dónde está el fruto
+me gusta el fruto
+la espina punto
+para qué sirve la algarroba punto
+para qué sirve la algarroba
+qué haces con los piñones punto
+qué haces con los piñones
+qué madera es la más dura punto
+qué madera es la más dura
+dónde crecen los álamos punto
+dónde crecen los álamos
+se come el fruto del madroño punto
+se come el fruto del madroño
+qué árbol es este punto
+qué árbol es este
+es una encina punto
+es una encina
+es un álamo punto
+es un álamo
+es un algarrobo punto
+es un algarrobo
+es un madroño punto
+es un madroño
+hay piñones debajo del pino punto
+hay piñones debajo del pino
+qué tiempo hace ahí punto
+qué tiempo hace ahí
+llueve en el puerto punto
+llueve en el puerto
+llueve ahí punto
+llueve ahí
+ha llegado la barca punto
+ha llegado la barca
+dónde está la barca punto
+cómo está la lámpara punto
+cómo está la lámpara
+está encendida la lámpara punto
+está encendida la lámpara
+ya le he dado cuerda a la lámpara punto
+ya le he dado cuerda a la lámpara
+he dado cuerda a la lámpara punto
+he dado cuerda a la lámpara
+dónde estás punto
+dónde estás
+me oyes bien punto
+me oyes bien
+me oyes punto
+me oyes
+no te oigo punto
+no te oigo
+te oigo muy bien punto
+te oigo muy bien
+vienes al faro punto
+vienes al faro
+puedes venir al faro punto
+puedes venir al faro
+cuándo vuelves a casa punto
+cuándo vuelves a casa
+con quién habla este teléfono punto
+con quién habla este teléfono
+diga punto
+diga
+soy yo punto
+hola marina punto
+hola marina
+estoy en el faro punto
+estoy en el faro
+estoy en el puerto punto
+estoy en el puerto
+hasta luego marina punto
+voy a colgar punto
+voy a colgar
+vienes al puerto punto
+vienes al puerto
+aquí llueve mucho punto
+aquí llueve mucho
+aquí hace sol punto
+aquí hace sol

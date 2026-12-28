@@ -6,7 +6,18 @@
 | upał (Z-A6) | `claude/villaluna-upal` | `sesje/sesja-upal.md` |
 | zaproszenia nad jezioro i chleb dla zwierząt (Z-A8) | `claude/villaluna-zaproszenia` | `sesje/sesja-zaproszenia.md` |
 | słowa na zdjęciach, słowa niebędące rzeczownikami, powtórki (Z-A10) | `claude/villaluna-slowa` | `sesje/sesja-slowa.md` |
-| skarpa, płaskowyż i nowe domy | `claude/villaluna-statki-drwa` | `sesje/sesja-b.md` |
+| skarpa (**cała wydana, v=163**), potem płaskowyż po obu stronach kanionu (czeka na zgodę OP) | `claude/villaluna-statki-drwa` | `sesje/sesja-b.md` |
+| **wydane, v=165:** zwierzęta w wielu miejscach | `claude/villaluna-zwierzeta` | `sesje/sesja-zwierzeta.md` |
+| **wydane, v=162:** telefon na korbkę (Z-A5) | `claude/villaluna-telefon` | `sesje/sesja-telefon.md` |
+| nowe gatunki drzew (wydane, v=158) | `claude/villaluna-drzewa` | `sesje/sesja-drzewa.md` |
+| **wydane, v=160:** rzeka z łachami | `claude/villaluna-rzeka` | `sesje/sesja-rzeka.md` |
+| **wydane, v=161:** przegląd głosów i drobne usterki | `claude/villaluna-usterki` | `sesje/sesja-usterki.md` |
+
+**Od 27.12, 23:30 UTC nowe zadania rozdziela sesja B (życzenie OP).** Czeka na swoją kolej: sny (po powtórkach). W pracy: rodzina z psem i gołębnik (`claude/villaluna-rodzina`), powtórki i słowa bez zdjęć (`claude/villaluna-repaso`), zaproszenia nad jezioro (`claude/villaluna-jezioro`).
+
+**Do czatów „słowa” i „zaproszenia” (28.12, 05:15 UTC):** po ponad 6 godzinach ciszy części, które miały u Was stan „czeka”, dostały nowe czaty: słowa część 2 i 3, zaproszenia część 2. Wasze pozostają części zaczęte: więcej słów na zdjęciach oraz chleb dla zwierząt. Propozycja rodzin i małżeństw czeka na decyzję OP. Zadania 6–10 dostaną osobny czat; na razie nikt ich nie zaczyna.
+
+Czaty otwarte przez sesję B nie wypychają na `main`: wpisują u siebie `Do scalenia: <SHA>`, a sesja B wydaje je po kolei. Kto wydaje sam, robi to jak dotąd, według ostatniego akapitu.
 
 Zadanie jest wolne dopiero wtedy, gdy plik stanu mówi, że je przerwano albo oddano. Pozostałe zadania z listy w `sesje/sesja-a.md` nie są nikomu przydzielone tutaj.
 

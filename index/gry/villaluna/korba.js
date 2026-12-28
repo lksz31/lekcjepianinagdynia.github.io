@@ -42,7 +42,7 @@ export function stworzKorbe({ja,P,S,nr,npc,gosc,zrob,rozglos,powiedz,poznaj,kart
   function dlonie(q,w){const C=q.b.chw;if(!C||!q.przyDr)return;const h=q.s,y=(2.42-q.y)/h,z=PRZED/h-.02;for(const i of [0,1]){C[i].p.set((i?-1:1)*.155,y,z);C[i].w=1}q.b.m.rotation.x=.11}
   function zadzwonPo(q){
     poznaj('el cencerro','dzwonek pasterski (jak u krów)',null,true);zadzwon(q);DZ.cencerro();const F=npc.mar;if(!F)return;
-    if(!czuwa())return setTimeout(()=>kartka(wMorzu()?'Marina está en el mar. Puedes empujar la barra o usar la escalera.':wLatarni()?'Marina está en el faro. Puedes empujar la barra o usar la escalera.':'Marina duerme a estas horas. Puedes empujar la barra o usar la escalera.'),900);
+    if(!czuwa())return setTimeout(()=>kartka(wMorzu()?'Marina está en el mar. Puedes empujar la barra o subir por la cuesta.':wLatarni()?'Marina está en el faro. Puedes empujar la barra o subir por la cuesta.':'Marina duerme a estas horas. Puedes empujar la barra o subir por la cuesta.'),900);
     if(S().wind)return setTimeout(()=>rzuca('mar','Ya voy, ya voy.','Idę już, idę.'),500);
     const c=winda.p>.5?0:1;if(P.winda1&&P.monety<CENA)return setTimeout(()=>rzuca('mar',...KRECI.pobre[0]),600);
     const l=P.winda1?jedno(abs(F.y-1.45)>4||hypot(F.x-OS.x,F.z-OS.z)>25?KRECI.sube:KRECI.jedzie):KRECI.gratis[0];if(P.winda1){P.monety-=CENA;setTimeout(()=>{DZ.moneta();kartka(`−${CENA} monedas`)},500)}P.winda1=(P.winda1||0)+1;zapisz();setTimeout(()=>rzuca('mar',...l),900);zrob('ayuda',{c})}

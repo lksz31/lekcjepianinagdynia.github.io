@@ -3,4 +3,4 @@
 export const GODZ=80;
 /* ile godzin gry idzie się w linii prostej o długości d; z portu i do portu droga wije się po skarpie, więc jest ponad dwa razy dłuższa */
 const wPorcie=q=>q.x>40&&q.z<-34;
-export const idzie=(q,m,k)=>Math.hypot(q.x-m.x,q.z-m.z)*(wPorcie(q)!==wPorcie(m)?2.25:k)/(1.45*GODZ);
+export const idzie=(q,m,k)=>Math.hypot(q.x-m.x,q.z-m.z)*(wPorcie(q)!==wPorcie(m)?2.05:k)/(1.45*GODZ);

@@ -312,6 +312,26 @@ Hasta mañana.|mañana|jutro|hasta adiós
 ¿Quién vivía en la casa del bosque?|la casa del bosque|dom w lesie|vivía bosque casa
 ¿Por qué es negra la tierra del bosque?|la tierra negra|czarna ziemia|tierra negra bosque carbón
 ¿Hay alguien en la casa del bosque?|la casa del bosque|dom w lesie|alguien bosque casa
+¿Qué es el círculo de la piedra?|el círculo|kółko|círculo piedra marca olla
+¿Qué pasó esos cuarenta días?|los días|dni|cuarenta días pasó verano
+¿De quién es la olla del geranio?|la olla|garnek|olla geranio quién
+¿Por qué se cayó la ladera?|la ladera|zbocze|ladera caer cayó tierra por qué
+¿Por qué está tapada la fuente?|la fuente|źródło|fuente tapada caño agua
+¿Qué curó a los enfermos?|curar|leczyć|curar enfermos ajo agua
+¿Tu madre vive en la cuesta?|la madre|mama|madre vive cuesta casa
+¿Por qué no se fue tu familia?|marcharse|wyjechać|familia fue quedarse
+¿Dónde está la puerta del marco verde?|la puerta|drzwi|puerta marco verde dónde
+¿Quién vivía en la casa del marco verde?|el marco|futryna|vivía casa marco verde
+¿Había alguien cuando se cayó la ladera?|la ladera|zbocze|alguien había cayó ladera
+¿De quién son los almendros?|el almendro|migdałowiec|almendros árboles quién
+¿Quién era Blasa?|Blasa|Blasa (imię)|quién era pescado
+¿Quién era Tobías?|Tobías|Tobías (imię)|quién era barquitos
+¿Quién cocinaba en ese horno?|el horno|piec|horno cocinar cocinaba
+¿De qué son los círculos del suelo?|el círculo|kółko|círculos suelo barriles
+¿Qué es la mancha negra de la pared?|la mancha|plama|mancha negra pared
+¿Cuántos escalones tiene la cuesta?|el escalón|stopień|escalones cuántos cuesta contar
+¿Sale agua de la fuente tapada?|la fuente|źródło|agua sale fuente tapada
+¿La casa de Remedios no se cae?|la casa|dom|casa Remedios caer roca
 ¿Está lista mi silla?|mi silla|moje krzesło|silla lista arreglar pata reparar terminado
 Toma, aquí tienes el dinero.|pagar|płacić|toma dinero monedas pago aquí cuatro
 ¿Puedo pagar otro día?|otro día|innym razem|pagar mañana luego después nudo
@@ -580,7 +600,7 @@ No lo sé.|no sé|nie wiem|se idea
 ¿Cómo vas a sacar la barca de casa?|la barca|łódka|barco sacar
 ¿De quién es ese pincel?|el pincel|pędzel|pintura
 ¿Enciendes tú las farolas de la plaza?|las farolas|latarnie|encender farola plaza noche luz
-¿Quién enciende las lámparas de la escalera?|las lámparas|lampy|encender lámpara escalera noche luz
+¿Quién enciende las lámparas de la cuesta?|las lámparas|lampy|encender lámpara cuesta escalera noche luz
 ¿Hay luz eléctrica en el pueblo?|la luz|światło|eléctrica electricidad lámpara
 ¿De dónde viene el queroseno?|el queroseno|nafta|donde viene comprar lámpara
 ¿De quién es el impermeable grande?|el impermeable|płaszcz przeciwdeszczowy|impermeable
@@ -670,6 +690,20 @@ Me duele la mesa.
 ¿Dónde puedo serrar un tronco?|serrar|piłować|donde puedo sierra tronco madera cortar caballete
 ¿Por qué abres las ventanas?|las ventanas|okna|ventana abrir abierta aire fresco ventilar
 ¿Para qué usas la polea?|la polea|bloczek|polea cuerda gancho saco heno subir bajar tirar
+¿Para qué sirve la algarroba?|la algarroba|strąk szarańczynu|algarrobo algarrobas vacas sirve comer árbol
+¿Qué haces con los piñones?|los piñones|orzeszki pinii|piñón pino piña haces bollos árbol
+¿Qué madera es la más dura?|la madera dura|twarde drewno|encina roble dura fuerte árbol
+¿Dónde crecen los álamos?|los álamos|topole|álamo crecen agua árbol río
+¿Se come el fruto del madroño?|el madroño|drzewo truskawkowe|fruto madroños comer come árbol
+¿Qué tiempo hace ahí?|el tiempo|pogoda|tiempo hace llueve lluvia sol nubes viento
+¿Ha llegado la barca?|la barca|barka|barca barco llegado llegar puerto muelle
+¿Cómo está la lámpara?|la lámpara|lampa|lámpara luz encendida apagada pesa cuerda
+Ya le he dado cuerda a la lámpara.|dar cuerda|nakręcić|cuerda manivela lámpara girado pesa
+¿Dónde estás?|¿dónde?|gdzie?|dónde estás casa faro puerto
+¿Me oyes bien?|oír|słyszeć|oyes oigo escuchas bien
+¿Vienes al faro?|venir|przyjść|vienes ven faro venir
+¿Cuándo vuelves a casa?|volver|wracać|cuándo vuelves casa hora
+¿Con quién habla este teléfono?|el teléfono|telefon|teléfono quién cable habla
 `;
 const M=new Map();for(const w of T.trim().split('\n')){const [z,t,pl,kl]=w.split('|');M.set(z.trim(),{t:(t||'').trim(),pl:(pl||'').trim(),kl:(kl||'').trim()})}
 /* zdanie spoza listy: najdłuższe słowo, które coś znaczy */

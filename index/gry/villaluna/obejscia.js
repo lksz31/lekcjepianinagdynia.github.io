@@ -84,7 +84,7 @@ const siatka=(a,b,n,m,f,k)=>{const g=new THREE.PlaneGeometry(a,b,n,m),p=g.attrib
 export const PX=73,PY=MORZE+1.14;
 function pomost(){siatkaM();
   // boczny podest: tu się suszy, reperuje i sortuje
-  for(let i=0;i<32;i++)r();for(const [a,b] of [[1.45,-79.4],[4.15,-79.4],[4.15,-82.3],[4.15,-85.2],[1.45,-85.2]])daj('drewno',walec(.11,.13,3.6,8),PX+a,PY-1.5,b,0,0,0,0x7a6450);
+  for(let i=0;i<32;i++)r();for(const [a,b,w=0] of [[1.45,-79.4,.42]/* ten stoi pod środkiem przejścia, więc kończy się pod deskami */,[4.15,-79.4],[4.15,-82.3],[4.15,-85.2],[1.45,-85.2]])daj('drewno',walec(.11,.13,3.6,8),PX+a,PY-1.5-w,b,0,0,0,0x7a6450);
   W.podlogi.push({x:PX+2.72,z:-82.3,a:1.6,b:3.25,c:1,s:0,y:PY});
   const pa=(x,z,k,f)=>w(macierz(PX+x,PY,z,k),f);
   // poler z liną, zwój, kotwica

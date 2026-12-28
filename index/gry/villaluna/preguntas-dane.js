@@ -95,7 +95,7 @@ export const SZUKA_R={gdzie:'¿Sí? ¿Dónde?',ide:['Gracias. Voy para allá.','
 /* barka w porcie: czy leży na niej towar */
 export const BARCO=[['¿Ha traído algo el barco? Así no bajo para nada.','Statek coś przywiózł? Nie chcę schodzić na darmo.'],['Tú que vienes del puerto: ¿hay carga en el barco?','Ty pewnie z portu: jest jakiś ładunek na statku?']];
 export const BARCO_KTO=['pedro','luis','maria','paco','ines'];
-export const BARCO_R={si:'Entonces bajo luego. Gracias.',no:'Pues me ahorro la escalera. Gracias.',nie:'Bueno. Ya se oirá la grúa.',zle:{si:['Bajé al puerto. En el barco no había nada. Solo escalera.','Statek był pusty. Same schody, w dół i w górę.'],no:['Me dijiste que el barco no traía nada. Pues ahí estaba mi caja.','Statek miał być pusty. A moja skrzynia tam stoi.']},ok:['Tenías razón con lo del barco. Gracias.','Ze statkiem było dokładnie tak, jak mówisz. Dzięki.']};
+export const BARCO_R={si:'Entonces bajo luego. Gracias.',no:'Pues me ahorro la cuesta. Gracias.',nie:'Bueno. Ya se oirá la grúa.',zle:{si:['Bajé al puerto. En el barco no había nada. Solo cuesta.','Statek był pusty. Tylko w dół i pod górę.'],no:['Me dijiste que el barco no traía nada. Pues ahí estaba mi caja.','Statek miał być pusty. A moja skrzynia tam stoi.']},ok:['Tenías razón con lo del barco. Gracias.','Ze statkiem było dokładnie tak, jak mówisz. Dzięki.']};
 /* patrz uważnie: rzeczy, które naprawdę widać we wsi; pytanie czeka, aż ktoś sprawdzi. [pytanie, pl, wzór odpowiedzi, gdzie szukać] */
 export const MIRA=[
  {k:'pmaria',q:['¿De qué color son las contraventanas de María?','Jakiego koloru są okiennice Maríi?'],ok:/azul|celeste|turquesa/,p:'Ve a verlas. Están en la plaza.'},
