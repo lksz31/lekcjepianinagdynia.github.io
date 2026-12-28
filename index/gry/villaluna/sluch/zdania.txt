@@ -18965,3 +18965,22 @@ quiero nadar
 una carrera
 me vuelvo ya
 me voy ya
+hoy también cuentas los escalones|3
+hoy también cuentas los escalones punto
+vas a contar los escalones|2
+vas a contar los escalones hoy
+cuentas los escalones hoy
+cuándo cuentas los escalones|2
+cuántos te han salido hoy|3
+cuántos te han salido hoy punto
+cuántos te han salido|2
+cuántos te salen hoy|2
+cuántos has contado hoy|2
+cuántos escalones has contado|2
+son ciento treinta y dos|2
+ciento treinta y dos escalones|2
+me salen ciento treinta y uno
+me salen ciento treinta y tres
+te acompaño a contar los escalones|2
+puedo contar contigo|2
+puedo ir contigo a contar los escalones|2

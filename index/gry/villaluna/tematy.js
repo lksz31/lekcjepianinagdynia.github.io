@@ -346,6 +346,9 @@ Hasta mañana.|mañana|jutro|hasta adiós
 ¿De qué son los círculos del suelo?|el círculo|kółko|círculos suelo barriles
 ¿Qué es la mancha negra de la pared?|la mancha|plama|mancha negra pared
 ¿Cuántos escalones tiene la cuesta?|el escalón|stopień|escalones cuántos cuesta contar
+¿Hoy también cuentas los escalones?|contar los escalones|liczyć stopnie|hoy cuentas contar escalones también vas
+¿Cuántos te han salido hoy?|cuántos hoy|ile dziś|cuántos salido salen hoy número escalones
+A mí me salen ciento treinta y dos.|ciento treinta y dos|sto trzydzieści dwa|salen a mí son cuento yo
 ¿Sale agua de la fuente tapada?|la fuente|źródło|agua sale fuente tapada
 ¿La casa de Remedios no se cae?|la casa|dom|casa Remedios caer roca
 ¿Está lista mi silla?|mi silla|moje krzesło|silla lista arreglar pata reparar terminado
