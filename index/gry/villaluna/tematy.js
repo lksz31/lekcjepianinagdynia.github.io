@@ -336,6 +336,19 @@ Hasta mañana.|mañana|jutro|hasta adiós
 ¿Por qué es roja la savia del drago?|la savia|sok drzewa|savia roja drago
 ¿Qué hace una palmera aquí?|la palmera|palma (drzewo)|palmera aquí hace
 ¿Las flores con pico son pájaros?|el ave del paraíso|strelicja|flores pico pájaros
+¿Por qué hay una sábana colgada sobre el cañón?|la sábana|prześcieradło|sábana colgada cañón
+¿Para qué sirve el muro ancho del puente?|el mulo|muł|muro ancho puente
+¿Quién vivía en la casa de la puerta roja?|la puerta roja|czerwone drzwi|vivía casa puerta roja quién
+¿Quién vendía en la casa del puente?|la venta|zajazd przy drodze|vendía casa puente quién
+¿Adónde se fueron Rogelio y Milagros?|irse|wyjechać|fueron Rogelio Milagros
+¿Por qué está cerrada la casa de los fareros?|cerrado|zamknięty|cerrada casa fareros
+¿Para qué es el muro de la casa de los fareros?|el levante|wiatr ze wschodu|muro casa fareros
+¿Qué hay debajo de la tapa de madera?|el aljibe|podziemny zbiornik na deszczówkę|debajo tapa madera
+¿De quién son las chapas del suelo?|la chapa|kapsel|chapas suelo quién
+¿A qué jugáis Nico y tú con las chapas?|la carrera|wyścig|jugáis chapas Nico
+¿De quién es el coche viejo del puente?|la cuenta|rachunek|coche viejo puente quién
+¿Por qué la ventana de la venta mira al puente?|servir|nalewać, podawać|ventana venta mira puente
+¿Quién se sentaba en las piedras del puente?|sentarse|siadać|sentaba piedras puente quién
 ¿Dónde está la puerta del marco verde?|la puerta|drzwi|puerta marco verde dónde
 ¿Quién vivía en la casa del marco verde?|el marco|futryna|vivía casa marco verde
 ¿Había alguien cuando se cayó la ladera?|la ladera|zbocze|alguien había cayó ladera
@@ -736,6 +749,12 @@ El escalón se ha comido un número.
 ¿Para quién es esa olla?|la olla|garnek|para quién olla sopa llevas eso
 ¿Por qué no llamas a la puerta?|llamar a la puerta|zapukać|por qué no llamas puerta entras tocas
 ¿Quién ha dejado esa olla?|la olla|garnek|quién ha dejado olla sopa puerta
+Sí, vamos.|el lago|jezioro|vamos voy sí claro vale apunto contigo
+Más tarde, quizá.|más tarde|później|luego después quizá quizás rato
+No, gracias. Hoy no puedo.|hoy no|dziś nie|gracias puedo otro día
+¿Es muy hondo el lago?|hondo|głęboki|lago profundo cubre metros fondo
+¿Hacemos una carrera?|la carrera|wyścig|carreras nadar orilla rápido primero
+Yo me vuelvo ya.|volver|wracać|vuelvo voy casa marcho
 `;
 const M=new Map();for(const w of T.trim().split('\n')){const [z,t,pl,kl]=w.split('|');M.set(z.trim(),{t:(t||'').trim(),pl:(pl||'').trim(),kl:(kl||'').trim()})}
 /* zdanie spoza listy: najdłuższe słowo, które coś znaczy */

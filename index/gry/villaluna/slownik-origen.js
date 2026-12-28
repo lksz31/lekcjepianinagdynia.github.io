@@ -812,6 +812,12 @@ el ave del paraíso|strelicja (kwiat i roślina)|dosłownie „ptak raju”: kwi
 el drago|smokowiec, drzewo smocze|łac. draco „smok”
 la savia|sok drzewa|łac. sapa „moszcz, sok”
 la piedra de sal|kamień do lizania dla owiec, bryła soli|piedra: łac. petra; sal: łac. sal
+el aljibe|podziemny zbiornik na deszczówkę|arab. al-dżubb „studnia, dół”
+el áloe|aloes|łac. aloe, z greki
+la franja|pas, pasek|franc. frange „frędzle”
+el mulo|muł|łac. mulus
+el levante|wschód; wiatr ze wschodu|od levantar „podnosić”: tam wstaje słońce
+el camionero|kierowca ciężarówki|od camión, z franc. camion
 el través|skos, ukos (w „a través de”: przez)|łac. transversus „poprzeczny”
 el crucigrama|krzyżówka|łac. crux „krzyż” + gr. grámma „litera”
 el título|tytuł|łac. titulus „napis, tabliczka”
@@ -1267,7 +1273,7 @@ el cervatillo|jelonek, sarenka|od ciervo „jeleń” + -illo „mały”
 la cesta|kosz|łac. cista
 el cesto|kosz|od cesta, łac. cista
 el chaleco|kamizelka|tur. jelek przez arabski
-la chapa|blacha|pochodzenie niepewne
+la chapa|blacha; kapsel|pochodzenie niepewne
 el charco|kałuża|pochodzenie niepewne
 la chica|dziewczyna|od chico „mały”
 la chimenea|komin, kominek|łac. caminus przez francuski; por. „komin”
@@ -1953,6 +1959,7 @@ la parra|winorośl prowadzona na podporach|może z gockiego parra „krata”
 el cucharón|chochla|od cuchara „łyżka”
 el racimo|kiść, grono|łac. racemus
 la nota|notatka, nuta|łac. nota „znak”
+la luciérnaga|świetlik|od łac. lucerna „lampa”
 la nube|chmura|łac. nubes
 despejado|bezchmurny|od despejar „oczyścić, odsłonić”
 nublado|zachmurzony|od nube „chmura”
@@ -1979,7 +1986,7 @@ la pedalada|naciśnięcie pedału, jeden obrót|od pedal, a to od łac. pes, ped
 el cric|„skrzyp” (odgłos)|naśladuje dźwięk
 el crac|„trach” (odgłos)|naśladuje dźwięk
 el sabor|smak|łac. sapor, jak saber „smakować; wiedzieć”
-la venta|sprzedaż|od vender, łac. vendere
+la venta|sprzedaż; zajazd przy drodze|od vender, łac. vendere; zajazd, bo tam też sprzedawano
 caro|drogi|łac. carus „drogi, ukochany”
 la lástima|litość; qué lástima: jaka szkoda|od lastimar „ranić”
 la altura|wysokość|od alto „wysoki”
@@ -2291,6 +2298,8 @@ la mercancía|towar|od mercante „handlowy”, z łac. mercari „handlować”
 la tinta|atrament|łac. tincta „zabarwiona”
 el tío|wujek|gr. theios
 la tía|ciocia|gr. theia
+la brazada|ruch ramion w pływaniu|od brazo „ramię”
+el cortavientos|parawan, osłona od wiatru|cortar „ciąć” + viento „wiatr”
 la toalla|ręcznik|z germańskiego
 el toldo|markiza (daszek)|pochodzenie niepewne
 el tomate|pomidor|nahuatl tomatl
@@ -2943,4 +2952,9 @@ untar|smarować, nacierać|łac. unctare, od unguere „namaszczać”
 atascar|zatykać; atascarse: zacinać się|od tasco „korek z pakuł”, pochodzenie niepewne
 distinguir|odróżniać|łac. distinguere
 encalar|bielić wapnem|od cal „wapno”, łac. calx
+bucear|nurkować|może od buzo „nurek”
+sudar|pocić się|łac. sudare
+animar|zachęcać; animarse: nabrać ochoty|łac. animare „ożywiać”
+extender|rozkładać, rozciągać|łac. extendere|ie
+competir|rywalizować, ścigać się|łac. competere|i
 `;

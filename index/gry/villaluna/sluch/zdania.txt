@@ -12165,6 +12165,19 @@ de quién es el aguacate|3
 por qué es roja la savia del drago|3
 qué hace una palmera aquí|3
 las flores con pico son pájaros|3
+por qué hay una sábana colgada sobre el cañón|3
+para qué sirve el muro ancho del puente|3
+quién vivía en la casa de la puerta roja|3
+quién vendía en la casa del puente|3
+adónde se fueron rogelio y milagros|3
+por qué está cerrada la casa de los fareros|3
+para qué es el muro de la casa de los fareros|3
+qué hay debajo de la tapa de madera|3
+de quién son las chapas del suelo|3
+a qué jugáis nico y tú con las chapas|3
+de quién es el coche viejo del puente|3
+por qué la ventana de la venta mira al puente|3
+quién se sentaba en las piedras del puente|3
 quién era blasa|3
 quién era tobías|3
 quién cocinaba en ese horno|3
@@ -18934,6 +18947,37 @@ estás dibujando
 estás peinando a pepa
 estás removiendo la cera
 peinar
+sí vamos
+más tarde quizá
+no gracias hoy no puedo
+es muy hondo el lago
+está fría el agua
+hacemos una carrera
+yo me vuelvo ya
+sí claro me apunto
+me apunto
+vale me apunto
+sí me encantaría
+sí quiero ir al lago
+vamos al lago
+luego voy
+ahora no luego voy
+quizá más tarde
+otro día
+hoy no puedo
+no gracias otro día
+no me apetece
+no sé nadar
+no tengo bañador
+no tengo toalla
+quién más viene
+quién va
+está muy fría el agua
+vamos a nadar
+quiero nadar
+una carrera
+me vuelvo ya
+me voy ya
 hoy también cuentas los escalones|3
 hoy también cuentas los escalones punto
 vas a contar los escalones|2
@@ -18953,3 +18997,79 @@ me salen ciento treinta y tres
 te acompaño a contar los escalones|2
 puedo contar contigo|2
 puedo ir contigo a contar los escalones|2
+el palo
+la geoda
+el picaporte
+la buganvilla
+la cesta de huevos
+el canasto
+el racimo
+la vasija
+la cazuela
+los troncos
+los palos
+el mazo
+el frutero
+los libros
+la lata
+el bol
+el tazón
+la botella
+el gas
+la pelota
+el volante
+la bota
+el bote
+la pata
+el jabón
+la pala
+el recogedor
+el trigo
+el globo
+el mundo
+el sombrero
+el sombrero de paja
+la cebolla
+el caballete
+la caja de cerillas
+el fósforo
+el lápiz
+la sierra
+el molino de juguete
+el carbón
+la ropa sucia
+la paca
+el maíz
+el huerto
+la huerta
+el carrete
+el hilo
+las tijeras
+la tijera
+la pintura
+la anilla
+quiero despertarme
+me despierto
+despiértame
+el aljibe
+es un aljibe
+el áloe
+es un áloe
+la franja
+es una franja
+la trampilla
+es una trampilla
+el mulo
+es un mulo
+la venta
+es una venta
+es un mostrador
+es un gancho
+es una sábana
+el palo
+es un palo
+la botella
+es una botella
+el levante
+es el levante
+es un muro
