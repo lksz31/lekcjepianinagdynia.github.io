@@ -1,4 +1,4 @@
-PRACUJĘ, ostatni znak 28.12 11:00 UTC, następny krok: próby startowe części A i oddanie jej, potem część B
+Do scalenia: 604f041019553c6d6b770d32e9791d5cdd24afa3 (część A i wskazywanie całym ciałem). PRACUJĘ dalej nad częścią B, ostatni znak 28.12 09:34 UTC
 
 # Powtórki poza szkołą i słowa bez fotografii (Z-A10, części 2 i 3), gałąź `claude/villaluna-repaso`
 
