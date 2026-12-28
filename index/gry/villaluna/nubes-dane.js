@@ -19,7 +19,7 @@ export function nieboO(dz,h,o={}){const T=dz*24+h;Object.assign(o,{T,az:skad(dz)
   /* cirrusy zostają na noc i przechodzą płynnie w następny dzień */
   const r=rodzajDnia(dz),j=rodzajDnia(dz+1),w=rodzajDnia(dz-1),n=gl(22,24,h)*.5,p=(1-gl(0,2,h))*.5;o.ci=mix(mix(r.ci,j.ci,n),w.ci,p);doba(h,r,o);
   /* daleka burza nad górami: cały wieczór stoi na horyzoncie i nigdy tu nie dochodzi */
-  if(r.lad){const g=gl(12.2,16.5,h)*(1-gl(21,23.5,h));if(g>.02){const a=.55+los(dz,35)*.9,d=46+8*los(dz,36);o.burze.push({x:sin(a)*d,z:cos(a)*d,top:2.2+7.6*g,r:2.4+3.4*g,kow:gl(.62,1,g)*13,n:los(dz,37)*40,w:1,des:.7*gl(.8,1,g)*(1-gl(19.5,21.5,h))})}}
+  if(r.lad){const g=gl(12.2,16.5,h)*(1-gl(21,23.5,h));if(g>.02){const a=.55+los(dz,35)*.9,d=27+5*los(dz,36);o.burze.push({x:sin(a)*d,z:cos(a)*d,top:2.2+8.6*g,r:2.4+3.4*g,kow:gl(.62,1,g)*10,n:los(dz,37)*40,w:1,des:.7*gl(.8,1,g)*(1-gl(19.5,21.5,h))})}}
   for(const D of [dz-1,dz,dz+1]){const q=deszczDnia(D);if(!q)continue;const x=T-q.od,y=T-q.do;if(x<-9||y>7)continue;const az=skad(D),fx=sin(az),fz=cos(az),V=PREDKOSC;o.az=az;o.rozb=1;o.x=x;o.y=y;o.moc=q.moc;
     const suchy=1-gl(-9,-7,x)*(1-gl(1.2,3.5,y));/* zwykłe chmury dnia ustępują tym, które niosą deszcz */
     if(q.moc<=BURZA){o.front=1;const kr=(v,x0)=>-v*(x-x0),ty=(v,y0)=>-v*(y-y0);

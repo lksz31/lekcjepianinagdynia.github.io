@@ -35,9 +35,9 @@ const KOD=`precision highp float;precision highp sampler3D;varying vec2 vUv;unif
   /* ---- cirrus: jasna główka i długi ogon włókien, na końcu zagięty jak haczyk ---- */
   float haczyki(vec2 p,float L,float W,float z,float ile){float o=0.;vec2 c=vec2(L*.62,W*1.05),g=floor(p/c);
     for(int j=-1;j<=1;j++)for(int i=-2;i<=1;i++){vec2 id=g+vec2(float(i),float(j));vec4 r=h4(id+z);if(r.x>ile)continue;vec2 q=p-(id+vec2(.5)+(r.yz-.5)*.8)*c;float l=L*(.55+.6*r.w),u=q.x/l;if(u<-.06||u>1.)continue;
-      float zg=r.y<.5?1.:-1.,v=(q.y-zg*W*(.62*pow(1.-max(u,0.),6.)+.16*u*u))/W,sr=mix(.05,.26,pow(max(u,0.),.6))*(1.-.55*smoothstep(.6,1.,u)),e=v/sr;if(abs(e)>1.6)continue;
-      float wl=sz(vec3(v*2.3+r.w*3.,u*.30+r.x*7.,r.z)).r*.65+sz(vec3(v*6.1+r.y*5.,u*.55,r.x)).r*.55;
-      o=max(o,exp(-e*e*1.3)*smoothstep(-.06,.03,u)*pow(1.-max(u,0.),.75)*smoothstep(.36,.80,wl+.22*(1.-u)*step(u,.12)));}
+      float zg=r.y<.5?1.:-1.,v=(q.y-zg*W*(.62*pow(1.-max(u,0.),6.)+.16*u*u))/W,sr=mix(.07,.40,pow(max(u,0.),.7))*(1.-.55*smoothstep(.6,1.,u)),e=v/sr;if(abs(e)>1.6)continue;
+      float wl=sz(vec3(v*1.7+r.w*3.,u*.24+r.x*7.,r.z)).r*.75+sz(vec3(v*4.6+r.y*5.,u*.40,r.x)).r*.45;
+      o=max(o,exp(-e*e*1.1)*smoothstep(-.06,.03,u)*pow(1.-max(u,0.),.60)*smoothstep(.50,.74,wl+.20*smoothstep(.16,.02,u)));}
     return o;}
   float odl=1.;/* jak daleko jest liczony punkt: z daleka drobne kłęby zlewają się w większe */
   /* ---- cumulus: osobne kopuły na wspólnej płaskiej podstawie ---- */
@@ -62,16 +62,16 @@ const KOD=`precision highp float;precision highp sampler3D;varying vec2 vUv;unif
   void burza(vec3 w,int k,float zi){float ho=length(w.xz),Rb=max(uA[k].w*2.*max(1.,uC[k].x),uB[k].x*1.65);vec2 o=w.xz/ho;float b=dot(uA[k].xy,o),c=dot(uA[k].xy,uA[k].xy)-Rb*Rb,D=b*b-c;if(D<0.)return;D=sqrt(D);if(b+D<0.)return;
     float t0=max(0.,(b-D)/ho),t1=min((b+D)/ho,do_(w.y,uA[k].z*1.10));if(t1<=t0)return;float tb=do_(w.y,.98);
     /* deszcz pod podstawą: zasłona ze smugami, jaśniejsza niż spód chmury */
-    if(uB[k].z>.01&&t0<tb){float m=0.,a=min(t1,tb);for(int i=0;i<7;i++){float t=mix(t0,a,(float(i)+zi)/7.);vec3 q=uklB(k,w*t);float R=uA[k].w*.80;m+=smoothstep(R,R*.55,length(q.xz))*(a-t0)/7.;}m=1.-exp(-m*.40*uB[k].z);float az=atan(w.x,w.z);m*=.62+.55*sz(vec3(az*2.6,w.y*.5,.4)).r+.20*(sz(vec3(az*11.,w.y*1.2,.1)).a-.5);ac.w=max(ac.w,m*(1.-ac.x));}
+    if(uB[k].z>.01&&t0<tb){float m=0.,a=min(t1,tb);for(int i=0;i<7;i++){float t=mix(t0,a,(float(i)+zi)/7.);vec3 q=uklB(k,w*t);float R=uA[k].w*.80;m+=smoothstep(R,R*.55,length(q.xz))*(a-t0)/7.;}m=1.-exp(-m*.75*uB[k].z);float az=atan(w.x,w.z);m*=.62+.55*sz(vec3(az*2.6,w.y*.5,.4)).r+.20*(sz(vec3(az*11.,w.y*1.2,.1)).a-.5);ac.w=max(ac.w,m*(1.-ac.x));}
     t0=max(t0,tb*.98);float t=t0;for(int i=0;i<80;i++){if(t>t1||ac.x>.985)break;vec3 P=w*t;P.y=wys(w,t);odl=t;float wa,s1=wieza(k,P,1.),s2=kowadlo(k,P,wa),s=max(s1,s2);if(s<0.){t+=clamp(-s*.55,.10+t*.003,2.6);continue;}
       float st=min(.18+t*.003,.6),a=1.-exp(-s*(s1>s2?9.:3.2)*st),sl=cienB(k,P+uS*.15),yy=P.y/uA[k].z;vec3 z=uklB(k,P).xzy+uB[k].w;float bi=sz(z/vec3(7.5,7.5,8.5)).g,dr=mix(.45,sz(z/6.).b,smoothstep(75.,18.,t));
       float g=.10+.30*smoothstep(.05,.9,yy)+.62*sl*(.60+.40*smoothstep(.28,.62,mix(bi,dr,.55)));g*=mix(.62,1.08,smoothstep(.30,.60,mix(bi,dr,.45)));g=mix(g,g*.55,smoothstep(1.9,.95,P.y));if(s2>s1)g=mix(.50+.42*sl,.80+.16*sl,wa)*mix(.86,1.,smoothstep(.3,.6,bi));
       kladz(a*uC[k].y,g,s2>s1?.75*wa:0.);t+=st;}}
   void main(){float el=vUv.y*vUv.y*1.5707963,A=(vUv.x-.5)*6.2831853;vec3 w=vec3(sin(A)*cos(el),max(sin(el),.0006),cos(A)*cos(el));float zi=h1(gl_FragCoord.xy),mu=max(dot(w,uS),0.),sun=smoothstep(-.03,.12,uS.y);
     /* wał nad głową i przed burzą */
-    if(uWa.x>.01){float t0=do_(w.y,.32),t1=min(do_(w.y,2.0),46.),t=t0;for(int i=0;i<44;i++){if(t>t1||ac.x>.98)break;vec3 P=w*t;P.y=wys(w,t);float s=wal(P);if(s<0.){t+=clamp(-s*.8,.07+t*.012,1.6);continue;}float st=.10+t*.012;kladz((1.-exp(-s*26.*st))*uWa.x,.11+.30*smoothstep(.55,1.45,P.y)+.13*(sz(vec3(P.xz/3.2,P.y/1.3)).g-.35),.55);t+=st;}}
+    if(uWa.x>.01){float t0=do_(w.y,.32),t1=min(do_(w.y,2.0),46.),t=t0;for(int i=0;i<44;i++){if(t>t1||ac.x>.98)break;vec3 P=w*t;P.y=wys(w,t);float s=wal(P);if(s<0.){t+=clamp(-s*.8,.07+t*.012,1.6);continue;}float st=.10+t*.012;kladz((1.-exp(-s*26.*st))*uWa.x,.05+.30*smoothstep(.60,1.45,P.y)+.13*(sz(vec3(P.xz/3.2,P.y/1.3)).g-.35),.55);t+=st;}}
     /* niski poranny stratus nad morzem */
-    if(uSt.x>.01){float t=do_(w.y,.34);if(t<70.){vec2 p=w.xz*t;float n=sz(vec3((p-uWi*.5)/vec2(17.,9.),.2)).r,s=-p.y-uSt.y-(n-.5)*7.,k=smoothstep(0.,3.5,s)*smoothstep(.077,.055,w.y)*smoothstep(.30,.52,n+uSt.x*.32);kladz(k*uSt.x*.92,.60+.30*n+.12*sun*mu,.85);}}
+    if(uSt.x>.01){float t=do_(w.y,.34);if(t<70.){vec2 p=w.xz*t;float n=sz(vec3((p-uWi*.5)/vec2(17.,9.),.2)).r,s=-p.y-uSt.y-(n-.5)*7.,k=smoothstep(0.,3.5,s)*smoothstep(.077,.055,w.y)*smoothstep(.30,.52,n+uSt.x*.32);kladz(k*uSt.x*.94,.46+.34*n+.14*sun*mu,.7);}}
     /* cumulusy */
     if(uCu.x>.01&&ac.x<.98){float H=uCu.y*1.5+.25,t0=do_(w.y,1.12),t1=min(do_(w.y,1.12+H),58.);if(t0<58.){float t=t0;for(int i=0;i<56;i++){if(t>t1||ac.x>.98)break;vec3 P=w*t;P.y=wys(w,t);odl=t;float s=gestCu(P);if(s<0.){t+=clamp(-s*.8,.03+t*.0035,1.2);continue;}
         float st=.06+t*.006,sl=0.,d=.12,l=.05;for(int j=0;j<4;j++){l+=d;sl+=clamp(gestCu(P+uS*l)*3.,0.,1.)*d;d*=1.9;}sl=exp(-sl*3.4);float yy=clamp((P.y-1.15)/(uCu.y*.9),0.,1.),bi=mix(mix(.45,sz(vec3(P.xz-uWi,P.y)/2.2).b,smoothstep(26.,7.,t)),sz(vec3(P.xz-uWi,P.y)/3.9).g,.5);
@@ -85,11 +85,11 @@ const KOD=`precision highp float;precision highp sampler3D;varying vec2 vUv;unif
     if(uDe.x>.01){float az=atan(w.x,w.z),sm=0.;for(int i=0;i<10;i++){float t=1.5+pow((float(i)+zi)/10.,1.6)*40.,s=dot(w.xz*t,uF);if(wys(w,t)<1.)sm+=pas(s,uDe.yz,1.2)*(5.+t*.5)*.035*(.35+1.3*smoothstep(.36,.62,sz(vec3(az*1.7+t*.02,t/31.,.7)).r));}
       sm*=uDe.x*(.70+.5*sz(vec3(az*4.,w.y*.8,.4)).r);ac.w=max(ac.w,(1.-exp(-sm*1.7))*smoothstep(.30,.02,w.y));}
     /* altostratus: szara równa zasłona z łagodnymi falami */
-    if(uAs.x>.01&&ac.x<.99){float t=do_(w.y,3.6);vec2 p=w.xz*t;float n=sz(vec3((p-uWi)/37.,.8)).r,f=sin(dot(p,uF)*1.1+n*9.)*.5+.5,s=dot(p,uF)+(n-.5)*26.+(sz(vec3((p-uWi)/9.,.15)).r-.5)*7.,k=pas(s,uAs.yz,4.5);kladz(k*uAs.x*(.90+.10*n),.42+.26*n+.07*f+.22*sun*pow(mu,9.),.5);}
+    if(uAs.x>.01&&ac.x<.99){float t=do_(w.y,3.6);vec2 p=w.xz*t;float n=sz(vec3((p-uWi)/37.,.8)).r,f=sin(dot(p,uF)*1.1+n*9.)*.5+.5,s=dot(p,uF)+(n-.5)*26.+(sz(vec3((p-uWi)/9.,.15)).r-.5)*7.,k=pas(s,uAs.yz,4.5);kladz(k*uAs.x*(.90+.10*n),.33+.30*n+.06*f+.30*sun*pow(mu,14.),.5);}
     /* cirrostratus: mleczna zasłona */
     if(uCs.x>.01&&ac.x<.99){float t=do_(w.y,7.5);vec2 p=w.xz*t,q=naWietrze(p-uWi);float n=sz(vec3(q.x/90.,q.y/34.,.4)).r,m=sz(vec3(q.x/46.,q.y/7.,.9)).r,s=dot(p,uF)+(n-.5)*50.;kladz(pas(s,uCs.yz,16.)*uCs.x*(.42+.42*n+.22*m),.86+.10*m,.9);}
     if(uCi.x>.01&&ac.x<.99){float t=do_(w.y,9.);vec2 p=w.xz*t,q=naWietrze(p-uWi*1.5);q.y+=(sz(vec3(q/110.,.2)).r-.5)*16.;float k=pas(dot(p,uF)+(sz(vec3(q/70.,.6)).r-.5)*30.,uCi.yz,14.)*uCi.x;
-      float c=max(haczyki(q,34.,9.,13.,.30+.34*uCi.x),haczyki(q+vec2(41.,17.),17.,4.6,57.,.16+.22*uCi.x)*.8);kladz(k*min(c*1.15,.94)*smoothstep(-.005,.05,w.y),.98,1.);}
+      float c=max(haczyki(q,38.,12.,13.,.30+.34*uCi.x),haczyki(q+vec2(41.,17.),19.,6.,57.,.16+.22*uCi.x)*.8);kladz(k*min(c*1.15,.94)*smoothstep(-.005,.05,w.y),.98,1.);}
     gl_FragColor=ac.x>.001?vec4(ac.x,ac.y/ac.x,ac.z/ac.x,ac.w):vec4(0.,.8,0.,ac.w);}`;
 /* ---------- składanie: przejście między dwiema chwilami i kierunek, w którym idzie pędzel ---------- */
 const uK={tA:{value:null},tB:{value:null},uM:{value:0},uF:U.uF,uPk:{value:new THREE.Vector2(1/SZ,1/WY)}};
@@ -139,18 +139,18 @@ export const KOD_CHMUR=`uniform sampler2D tCh,tCk;uniform vec4 uBl_;${KOD_UV}
   vec3 rampa(float g,vec3 a,vec3 b,vec3 c,vec3 d){return g<.30?mix(a,b,smoothstep(.02,.30,g)):g<.62?mix(b,c,smoothstep(.30,.62,g)):mix(c,d,smoothstep(.62,.90,g));}
   /* zas: ile nieba zasłania chmura w tym miejscu */
   vec3 naChmurze(vec3 ni,vec3 w,vec4 r,out float zas){vec4 q=textureLod(tCh,uvCh(w),0.);float y=max(w.y,0.);zas=q.x;if(q.x+q.w<.012)return ni;
-    float st=.5+.5*dot(normalize(w.xz+1e-5),normalize(uSlo.xz+1e-5)),nis=smoothstep(.36,.05,uSlo.y)*smoothstep(-.22,-.06,uSlo.y),g=q.y+(r.z-.5)*mix(.13,.05,q.z)+(step(.86,r.x)-step(.86,r.w))*.05;
+    float st=.5+.5*dot(normalize(w.xz+1e-5),normalize(uSlo.xz+1e-5)),nis=smoothstep(.36,.05,uSlo.y)*smoothstep(-.22,-.06,uSlo.y),g=q.y+(r.z-.5)*mix(.13,.05,q.z)+(step(.86,r.x)-step(.86,r.w))*mix(.05,.02,q.z);
     vec3 k=rampa(g,vec3(.215,.255,.345),vec3(.475,.530,.640),vec3(.765,.815,.905),vec3(.990,.988,.965));
     if(nis>.01){/* niskie słońce świeci chmurom od spodu */float od=smoothstep(.45,1.,st),gz=clamp(g+nis*.16*od*smoothstep(.55,.10,y),0.,1.);vec3 z=mix(rampa(gz,vec3(.200,.205,.350),vec3(.400,.385,.570),vec3(.790,.590,.680),vec3(.985,.815,.745)),rampa(gz,vec3(.250,.200,.320),vec3(.560,.370,.480),vec3(.945,.560,.440),vec3(1.,.850,.560)),od);k=mix(k,z,nis);}
     if(uNoc>.01)k=mix(k,rampa(g,vec3(.020,.028,.066),vec3(.052,.076,.150),vec3(.125,.170,.300),vec3(.300,.375,.550)),uNoc);
     k*=.965+.07*r.x;/* daleko nad horyzontem chmura bierze barwę powietrza */k=mix(k,ni,smoothstep(.13,.0,y)*.34);
-    /* równe warstwy (stratus, nimbostratus) są szare, nie błękitne */k=mix(k,vec3(dot(k,vec3(.3,.59,.11)))*vec3(.985,1.,1.035)*.93,smoothstep(.12,.35,q.z)*smoothstep(.85,.6,q.y)*(1.-nis*.7)*.62);
+    /* równe warstwy (stratus, nimbostratus) są szare, nie błękitne */k=mix(k,vec3(dot(k,vec3(.3,.59,.11)))*vec3(.985,1.,1.035)*.90,smoothstep(.12,.35,q.z)*smoothstep(.88,.62,q.y)*(1.-nis*.45)*.66);
     /* błysk w środku chmury: rozświetla ją od wewnątrz, najmocniej tam, gdzie jest gruba */
     if(uBl_.w>.01){float b=smoothstep(.55,1.,dot(w,uBl_.xyz))*uBl_.w*q.x*(1.-.45*g);k=mix(k,vec3(.86,.88,1.),clamp(b*(.75+.5*r.y),0.,.95));}
     /* kłąb ma brzeg: pociągnięcie jest chmurą albo niebem; włókna i zasłony prześwitują */
     float a=mix(smoothstep(.22,.62,q.x+(r.x-.5)*.30),q.x*(.86+.28*r.y),smoothstep(.15,.6,q.z));vec3 o=mix(ni,k,clamp(a,0.,1.));
     /* smugi deszczu pod chmurą */
-    if(q.w>.012){vec3 d=mix(mix(vec3(.43,.485,.575),vec3(.62,.665,.725),r.z*.6+.2*q.y),vec3(.060,.080,.140),uNoc);d=mix(d,mix(d,vec3(.80,.58,.52),.45),nis*st);o=mix(o,d*(.95+.1*r.x),clamp(q.w*(.70+.6*r.y),0.,.93)*(1.-.55*a*smoothstep(.02,.10,y)));}
+    if(q.w>.012){vec3 d=mix(mix(vec3(.36,.415,.515),vec3(.58,.63,.70),r.z*.6+.2*q.y),vec3(.060,.080,.140),uNoc);d=mix(d,mix(d,vec3(.80,.58,.52),.45),nis*st*.7);o=mix(o,d*(.95+.1*r.x),clamp(q.w*(.70+.6*r.y),0.,.93)*(1.-.55*a*smoothstep(.02,.10,y)));}
     return o;}
   /* ile tarczy słońca albo księżyca widać przez chmurę: przez cienką zasłonę jeszcze sporo, przez kłęby nic */
   float zaslona(vec3 w,vec3 s){if(dot(w,s)<.98)return 0.;return smoothstep(.92,.35,textureLod(tCh,uvCh(w),0.).x);}
