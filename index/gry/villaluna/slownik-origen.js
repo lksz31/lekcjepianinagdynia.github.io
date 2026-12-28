@@ -2,6 +2,10 @@
    zwykłym złożeniem albo gdy nic pewnego nie da się powiedzieć). Pochodzenie niepewne jest tak nazwane. */
 /* krótkie słowa, zwroty i liczebniki: bez odmiany */
 export const DROBNE=`
+enhorabuena|gratulacje|en hora buena „w dobrej godzinie”
+felicidades|wszystkiego najlepszego|od feliz „szczęśliwy”, łac. felix
+aun|nawet (aun así: mimo to)|łac. adhuc „dotąd”
+diciembre|grudzień|łac. december, od decem „dziesięć”
 cuatrocientos|czterysta|cuatro + cientos
 cuatrocientas|czterysta (rodzaj żeński)|cuatro + cientos
 cuantas|ile, kilka (unas cuantas: kilka)|łac. quantas
@@ -348,7 +352,10 @@ Palomeros|Gołębiarze: przezwisko rodziny z domu nr 10|od palomero „kto hoduj
 total|w końcu, ostatecznie; razem|łac. totus „cały”
 `;
 /* przymiotniki i zaimki: końcówki -o, -a, -os, -as albo -e, -es */
-export const PRZYM=`mentiroso|kłamliwy; el mentiroso: kłamczuch|od mentir „kłamać”, łac. mentiri
+export const PRZYM=`estupendo|świetny, wspaniały|łac. stupendus „zadziwiający”
+antipático|niesympatyczny|gr. anti „przeciw” + pathos „uczucie”
+malísimo|bardzo zły, fatalny|malo + -ísimo
+mentiroso|kłamliwy; el mentiroso: kłamczuch|od mentir „kłamać”, łac. mentiri
 silvestre|dziki, polny|łac. silvestris, od silva „las”
 pobrecito|biedactwo, biedaczek|zdrobnienie od pobre „biedny”, łac. pauper
 despierto|obudzony; bystry|od despertar „budzić”
@@ -650,7 +657,18 @@ gratis|za darmo|łac. gratis
 temporal|chwilowy|łac. temporalis
 `;
 /* rzeczowniki z rodzajnikiem */
-export const RZECZOWN=`el ascensor|winda|łac. ascensor „ten, co wchodzi w górę”, od ascendere
+export const RZECZOWN=`el repuesto|zapas, część zamienna (de repuesto: zapasowy)|od reponer „uzupełniać”
+la clienta|klientka|łac. cliens
+el tamaño|wielkość, rozmiar|łac. tam magnus „tak wielki”
+el atún|tuńczyk|arab. at-tun, z greki
+el polo|biegun|gr. polos „oś”
+el caso|przypadek, sprawa|łac. casus „upadek, zdarzenie”
+el motivo|powód|łac. motivus „poruszający”
+la diplomacia|dyplomacja|od gr. diploma „złożone pismo”
+el mensajero|posłaniec|od mensaje „wiadomość”
+la tarta|tort|fr. tarte
+la admiración|podziw; wykrzyknik|łac. admiratio
+el ascensor|winda|łac. ascensor „ten, co wchodzi w górę”, od ascendere
 el optimismo|optymizm|fr. optimisme, od łac. optimus „najlepszy”
 el silbido|gwizd, gwizdnięcie|od silbar, łac. sibilare
 el topo|kret|łac. talpa
@@ -2467,7 +2485,13 @@ la raza|rasa|wł. razza „ród, rasa”
 el voto|głos (w głosowaniu)|łac. votum „obietnica, życzenie”
 `;
 /* czasowniki; czwarte pole: zmiana w rdzeniu (ie, ue, i), y – z „y” w środku, albo własne formy */
-export const CZASOWN=`enterar|powiadamiać; enterarse: dowiadywać się|od entero „cały”: poznać całość
+export const CZASOWN=`enamorar|rozkochiwać; enamorarse de: zakochać się w|en + amor „miłość”
+defender|bronić|łac. defendere
+contradecir|zaprzeczać, sprzeciwiać się|contra „przeciw” + decir „mówić”||*=decir
+amarrar|cumować, przywiązywać|fr. amarrer, z niderl.
+conjugar|odmieniać (czasownik)|łac. coniugare „łączyć”
+felicitar|składać życzenia, gratulować|od feliz „szczęśliwy”
+enterar|powiadamiać; enterarse: dowiadywać się|od entero „cały”: poznać całość
 trasnochar|siedzieć po nocy, zarywać noc|od tras „po” i noche „noc”
 trabar|łączyć, wiązać; blokować|od traba „spójka, pęta”, łac. trabs „belka”
 guiñar|mrugać (jednym okiem)|pochodzenie niepewne, może naśladowcze

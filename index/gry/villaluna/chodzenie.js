@@ -108,7 +108,7 @@ export function krok(q,dt,ludzie,npc,przepros){
 const wDomu=q=>q.wDomu;
 /* Nikt w nikogo nie wchodzi. Każdy ma swoją grubość (z łapami i ogonem); kto idzie, ten się odsuwa na swoją prawą stronę,
    kto stoi, robi najwyżej pół kroku, a kto pracuje albo siedzi, zostaje na miejscu. */
-const GRUB={benito:.40,carmen:.38,nico:.30,trini:.27,salva:.39,nuria:.36,quique:.31,rosa:.38,paco:.37,maria:.42,ines:.42,luis:.41,pedro:.39,mar:.34,duende:.37,luz:.37,ladron:.42,kram:.33},grub=q=>GRUB[q.id]||.4;
+const GRUB={benito:.40,carmen:.38,nico:.30,trini:.27,salva:.39,nuria:.36,quique:.31,remedios:.36,rosa:.38,paco:.37,maria:.42,ines:.42,luis:.41,pedro:.39,mar:.34,duende:.37,luz:.37,ladron:.42,kram:.33},grub=q=>GRUB[q.id]||.4;
 export const odstep=(q,o)=>grub(q)+grub(o)+.1;
 const tuStoi=q=>q.jest&&!q.wDomu&&!q.stol,twardy=q=>q.zaj||q.siad||q.rozm,naKroku=q=>q.tr?.[0]?.s;
 const przesun=(q,x,z)=>{if(naMostku(q.x,q.z))return false;if(q.x>X.MOST.a&&q.x<X.MOST.b&&Math.abs(q.z-X.MOST.z)<1.2&&Math.abs(q.z+z-X.MOST.z)>.85)return false;const a=ix(q.x,q.z),b=ix(q.x+x,q.z+z);if(b!==a&&!wolne(b)&&wolne(a))return false;if(b!==a&&Math.abs(wysokosc(srX(a),srZ(a))-wysokosc(srX(b),srZ(b)))>.7)return false;q.x+=x;q.z+=z;return true};

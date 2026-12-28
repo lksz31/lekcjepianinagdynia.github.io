@@ -3,7 +3,7 @@
 import * as X from './silnik.js';
 import * as W from './swiat.js';
 import {ETAP,ODC,DOL,GORA,SLEPA,UCIETA,SENDA,PLACYK,STOPIEN,DOMY,OSUW,przyUliczce} from './cuesta-uklad.js';
-import {lina} from './most.js';import {CANO,GRUPY} from './cuesta-recuerdos.js';
+import {lina} from './most.js';import {CANO,GRUPY} from './cuesta-recuerdos.js';import {izba} from './izby.js';import './parejas-dom.js';
 const {THREE,V,mix,rng,w,tu,macierz,daj,klocek,walec,toczony,korona,pek,dom,H,luk,okno,przeszkody,cele}=X,{sin,cos,PI,abs,min,max,hypot}=Math;
 const r=rng(1983),K=(...c)=>c[r()*c.length|0],kam=(j=1)=>new THREE.Color(K(0xd8caa8,0xcdbd9a,0xe2d6b8,0xc2b28e,0xd3c7ad,0xbfb49c)).multiplyScalar(j*(.86+r()*.2)),BIEL=0xf4eee0;
 /* w bieżącym układzie: ściana od (u1,v1) do (u2,v2) wysoka na h, okrągła przeszkoda, podłoga izby, słowo do dotknięcia */
@@ -56,14 +56,14 @@ const gruz=(n,a,b,x,z,s=.3)=>{for(let i=0;i<n;i++){const q=.5+r();daj('gladki',g
 const fund=(d,g=2.6)=>{daj('tynk',klocek(d.sz+.12,g,d.gl+.12),0,-g/2+.02,0,0,0,0,0xa39677)};
 function figowiec(x,z,s=1){for(const [a,b,h] of [[-.25,.1,1.5],[.3,-.12,1.7],[.02,.3,1.3]])daj('kora',walec(.045*s,.085*s,h*s,8),x+a*.7*s,h*s/2,z+b*.7*s,0,b*.6,-a*.9,0xb4aa9a);korona('higuera',x,1.95*s,z,1.25*s,.95*s,1.15*s,150*s,.34*s);korona('higuera',x-.7*s,1.45*s,z+.3*s,.7*s,.5*s,.7*s,50*s,.32*s)}
 function opuncja(x,z,n=9){n+=6;for(let i=0;i<n;i++){const p=i<3?0:1+(i%2),a=i*2.1;daj('gladki',new THREE.SphereGeometry(.13+r()*.03,10,8).scale(1,1.4,.26),x+sin(a)*.22*(p+.4),.20+p*.32,z+cos(a)*.18,a,.2*(r()-.5),.5*(r()-.5),new THREE.Color(0x6f8f4e).multiplyScalar(.8+r()*.4))}}
-const caly=(d,o={})=>{const a=d.sz/2,b=d.gl/2;w(macierz(d.x,d.y,d.z,d.k),()=>{fund(d);for(const [p,q,t,u] of [[-a,-b,a,-b],[-a,b,a,b],[-a,-b,-a,b],[a,-b,a,b]])sc(p,q,t,u,3,.2)});
-  const n=przeszkody.length;dom(0,0,{...o.B,X:d.x,Z:d.z,Y:d.y,RY:d.k,sz:d.sz,wy:o.wy||3,gl:d.gl,dx:o.dx||0,okna:[[-(o.dx||1)*1.05,1.75]],kol:o.kol,pas:o.pas||o.kol,okien:o.okien,drzwi:o.drzwi||0x7d5231,...(o.pusty?{pusty:1,szyba:'szybaAuta',szyba2:null}:{})});/* dom() stawia okrągłe przeszkody bez wysokości; tu ściany są dokładne */przeszkody.length=n};
+const caly=(d,o={})=>{const a=d.sz/2,b=d.gl/2;w(macierz(d.x,d.y,d.z,d.k),()=>{fund(d);/* w domu z izbą ściany stawia izby.js */if(!o.izba)for(const [p,q,t,u] of [[-a,-b,a,-b],[-a,b,a,b],[-a,-b,-a,b],[a,-b,a,b]])sc(p,q,t,u,3,.2)});
+  const n=przeszkody.length;dom(0,0,{...o.B,X:d.x,Z:d.z,Y:d.y,RY:d.k,sz:d.sz,wy:o.wy||3,gl:d.gl,dx:o.dx||0,okna:[[-(o.dx||1)*1.05,1.75]],kol:o.kol,pas:o.pas||o.kol,okien:o.okien,drzwi:o.drzwi||0x7d5231,...(o.izba?{izba:o.izba,slowa:o.slowa||(()=>{})}:{}),...(o.pusty?{pusty:1,szyba:'szybaAuta',szyba2:null}:{})});/* dom() stawia okrągłe przeszkody bez wysokości; tu ściany są dokładne */przeszkody.length=n};
 /* trawa nie przebija podłóg, bruku na placyku ani ślepej odnogi; w dwóch miejscach bez podłogi zostaje */
 for(const d of DOMY)if(d.n!=='mur'&&d.n!=='rzad')X.WYCIETE.push({m:macierz(d.x,0,d.z,d.k).clone().invert().elements,a:d.sz/2+.12,b:d.gl/2+.12});
 X.WYDEPTANE.push([PLACYK.x,PLACYK.z,PLACYK.r+.9]);for(let v=0;v<=SLEPA.L;v+=.8){const q=SLEPA.w(v);X.WYDEPTANE.push([q.x,q.z,1.7])}if(ETAP>3)for(let v=0;v<=SENDA.L;v+=.8){const q=SENDA.w(v);X.WYDEPTANE.push([q.x,q.z,.95])}
 const D=n=>DOMY.find(d=>d.n===n),na=(n,f)=>{const d=D(n);w(macierz(d.x,d.y,d.z,d.k),()=>f(d))};
 function dzisGora(B){
-  caly(D('caly'),{B,wy:3,kol:0xf1e8d5,okien:0x5a6a50,drzwi:0x7a5a3a,dx:1.15,pas:0xf1e8d5});
+  caly(D('caly'),{B,wy:3,kol:0xf1e8d5,okien:0x5a6a50,drzwi:0x7a5a3a,dx:1.15,pas:0xf1e8d5,/* Remedios (parejas-dom.js) */izba:izba('remedios',{podl:[0xb48a62],bezDolu:1}),slowa(){W.drzwi('remedios',1.15,.4)}});
   na('caly',d=>{/* kamienny cokół do samej ziemi */{const a=d.sz/2,b=d.gl/2;for(const q of [-1,1])daj('mur',klocek(.10,1.3,d.gl+.2),q*(a+.02),-.25,0);daj('mur',klocek(d.sz+.2,1.3,.10),0,-.25,-b-.02);daj('mur',klocek(a+.42,1.3,.10),-a/2+.21-.1,-.25,b+.02);daj('mur',klocek(a-1.88,1.3,.10),(a+1.88)/2,-.25,b+.02)}/* komin na tylnej połaci: bielony, z daszkiem z dwóch dachówek */daj('tynk',klocek(.46,1.5,.46),-1.7,3.85,-.9,0,0,0,0xf1ead9);daj('tynk',klocek(.56,.09,.56),-1.7,4.58,-.9,0,0,0,0xe2d6b8);for(const q of [-1,1])daj('gladki',klocek(.07,.20,.40),-1.7+q*.17,4.70,-.9,0,0,0,0xb8674a);daj('gladki',klocek(.52,.06,.50),-1.7,4.83,-.9,0,0,.05,0xb8674a);/* ławka z kamienia, doniczki, żelazne ściągi */daj('gladki',glaz(1.5,.14,.42,.05),-1.3,.44,d.gl/2+.34,0,0,0,kam(1));for(const q of [-.55,.55]){daj('gladki',glaz(.24,.4,.34,.1),-1.3+q,.2,d.gl/2+.34,0,0,0,kam(.9));stoi(-1.3+q,d.gl/2+.34,.26)}garnek(.18,0,d.gl/2+.30);stoi(.18,d.gl/2+.30,.22);slowo('la olla','garnek',.18,.16,d.gl/2+.30,.22,10);slowo('el geranio','pelargonia',.18,.55,d.gl/2+.30,.24,12);slowo('la puerta','drzwi',1.15,1.0,d.gl/2+.05,.7,16)});
   domGora(B)}
 function dzisDol(){

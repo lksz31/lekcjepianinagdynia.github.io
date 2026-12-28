@@ -22,7 +22,7 @@ export function klienci(dz,sp){const d2=dz%2,d3=dz%3,l=[];
   return l}
 export function stworzCole(G){
   const {npc,ja,P,LUDZIE,charla,corro}=G,S=()=>G.S(),imie=id=>LUDZIE[id].i,zaj_={},zdarz={};let bylo={},stoje=0,wpych={},rachuby={},ruszyl={};
-  const stan=(sp,dz=S().dz)=>{const c=S().cola;return c&&c.dz===dz?c[sp]:null},kobieta=id=>/^(maria|carmen|rosa|ines|mar|luz|trini|nuria)$/.test(id);
+  const stan=(sp,dz=S().dz)=>{const c=S().cola;return c&&c.dz===dz?c[sp]:null},kobieta=id=>/^(maria|carmen|rosa|ines|mar|luz|trini|nuria|remedios)$/.test(id);
   const sprz={},gdzieSp=sp=>sprz[sp]??=(()=>{if(sp==='kram')return przyMiejscu(ZAJECIA.kram[0]);const m=W.DRZWI.paco;return{x:m.x+sin(m.k)*.25,z:m.z+cos(m.k)*.25,k:m.k}})();
   const slot=(sp,i)=>{const o=OGONEK[sp],n=min(i,o.length-1),[x,z]=o[n],p=n?{x:o[n-1][0],z:o[n-1][1]}:gdzieSp(sp);return{x,z,k:kat({x,z},p)}};
   /* co się robi, czekając: łapy złożone, przestępowanie z nogi na nogę, zaglądanie, ile jeszcze osób */

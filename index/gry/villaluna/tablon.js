@@ -41,6 +41,7 @@ export const GLOSY={
  luz:[['Demasiado deprisa. Las palabras también queman.','Za szybko. Słowa też parzą.'],['Mmm. Esa podía esperar.','Mhm. To mogło zaczekać.']],
  salva:[['Mi padre la habría leído dos veces.','Mój ojciec przeczytałby to dwa razy.']],
  nuria:[['En mi ciudad no miraba los carteles. Aquí me paro por una palabra.','W moim mieście nie patrzyłam na napisy. Tu zatrzymuję się dla jednego słowa.']],
+ remedios:[['Se lee desde lejos. A mi edad, eso es un favor.','Widać z daleka. W moim wieku to przysługa.']],
  quique:[['Una más. Ya las tengo apuntadas en la cabeza.','Jeszcze jedno. Mam je już zapisane w głowie.']],
  ladron:[['Yo no he sido. Pero me gusta.','To nie ja. Ale mi się podoba.']],
  mar:[['Bonita, sí. Pero en el mar, lo que vuelve trae algo detrás.','Ładne, owszem. Ale na morzu to, co wraca, coś za sobą ciągnie.']]};
@@ -61,6 +62,7 @@ export const ZDANIE={
  luz:['Ve con cuidado. Aquí muchos duermen bien porque no leen.','Ostrożnie. Wielu tu dobrze śpi, bo nie czyta.'],
  salva:['Me gusta. Es como un palomar: sale una y al rato vuelven más.','Podoba mi się. To jak gołębnik: jeden wylatuje, a po chwili wraca więcej.'],
  nuria:['Donde yo vivía había tantos carteles que nadie los leía. Aquí se lee hasta la última letra.','Tam, gdzie mieszkałam, było tyle napisów, że nikt ich nie czytał. Tu czyta się każdą literę.'],
+ remedios:['Me lo cuentan. Yo pregunto si está recto, que para eso lo hizo Pedro.','Opowiadają mi o niej. Ja pytam, czy wisi prosto, w końcu robił ją Pedro.'],
  quique:['Me gusta. Las cuento todos los días y siempre me sale el mismo número. No como la cuesta.','Podoba mi się. Liczę słowa codziennie i zawsze wychodzi tyle samo. Nie to co uliczka.'],
  ladron:['Me gusta más de lo que digo. Pero si falta una palabra, me mirarán a mí.','Podoba mi się bardziej, niż przyznaję. Ale gdy zniknie jakieś słowo, wszyscy spojrzą na mnie.'],
  mar:['No lo sé. Unos días quiero leerlo todo, y otros miro al mar.','Nie wiem. Raz chcę przeczytać wszystko, a raz patrzę w morze.']};
