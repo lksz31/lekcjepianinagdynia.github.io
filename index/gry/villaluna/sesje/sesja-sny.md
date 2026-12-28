@@ -1,4 +1,4 @@
-Do scalenia: SHA_TU
+Do scalenia: ac648115c30f7c7fde646cbd3563dd2628ddc563
 
 # Sny (Z-A11), gałąź `claude/villaluna-sny`
 
