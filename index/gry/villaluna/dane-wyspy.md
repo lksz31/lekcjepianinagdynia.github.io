@@ -45,12 +45,13 @@ Napisy na kamieniach zniknęły razem z literami. Kto usłyszy coś od mieszkań
 | 10 | los Palomeros: gołębie | 1961, fabryka pod Barceloną; wrócili wiosną 1983 | odnawiany dom; stanie razem z rodziną (`RODZINA` w `cuesta-uklad.js`) |
 
 ## Domy na górze, po obu stronach kanionu (`monte.js`, kwestie w `monte-recuerdos.js`; zatwierdzone przez OP 28.12)
-Budowa kawałkami. Stoją: 1, 2, 4–13 (brakuje jeszcze domu nr 3).
+Stoi wszystkie 13 miejsc.
 
 | Miejsce | Kto mieszkał | Kiedy i dokąd | Co zostało |
 |---|---|---|---|
 | 1 pierwszy dom | Cosme i Petra ze skarpy (1862); wnuczki Encarna i Pura podzieliły dom na pół | Encarna 1964 do Elche; Pura do 1966 | sama podłoga: połowa białych płytek, połowa czerwonych |
 | 2 stary dom Rabadanów | rodzina Rosy, 1866–1886; potem owczarnia do 1961 | nowy dom, ten Rosy | niskie mury, żłób, trzy kamienie do soli i ślad po czwartym |
+| 3 dom nosiwodów (`aguadores.js`) | los Aguadores, ze skarpy, 1886–1969: brali wodę ze studni i na ośle wozili ją statkom; dzbany z namalowaną ośnieżoną górą, choć na wyspie nigdy nie pada śnieg | statki przestały stawać po wodę | cały dom, zamknięty na klucz (klucz ma Rosa); w środku dwanaście dzbanów na stojaku, kosze osła, lejek i kapelusz z dwiema dziurami na uszy; na progu pęknięty dzban obrazkiem do ściany |
 | 4 dom Herminii | Herminia i jej córka, praczki, 1893–1968 | córka do Barcelony | kamienna balia, dwa słupki ze sznurem, lawenda |
 | 5 dom z różą | Baltasar, pierwszy latarnik, od 1908; potem córka Leocadia, do 1966 | troje spadkobierców, dach niczyj | ściana z różą; w oknie widać dokładnie latarnię, naprzeciwko kamienna ława |
 | 6 plecionkarze | Los Silleros, pletli siedzenia krzeseł z pałki wodnej, 1896–1965 | do fabryki mebli w Yecli; formy zostawili Pedrowi | mury ze szczytami, bez dachu; w kamiennym korycie rośnie pałka |

@@ -1799,6 +1799,14 @@ el hacha|siekiera|fr. hache
 el hambre|głód|łac. fames
 la harina|mąka|łac. farina
 el heno|siano|łac. fenum
+el cántaro|dzban na wodę|łac. cantharus, gr. kantharos
+la cantarera|stojak na dzbany|od cántaro „dzban”
+las aguaderas|kosze na dzbany, które nosił osioł|od agua „woda”
+el embudo|lejek|łac. imbutum „napełnione”
+el sombrero de paja|kapelusz słomkowy|sombrero od sombra „cień”
+la llave de hierro|żelazny klucz|llave: łac. clavis
+el ojo de la cerradura|dziurka od klucza|dosłownie „oko zamka”
+los aguadores|nosiwodowie|od agua „woda”
 la hermana|siostra|łac. germana „rodzona”
 el hermano|brat|łac. germanus „rodzony”
 la herramienta|narzędzie|łac. ferrum „żelazo”

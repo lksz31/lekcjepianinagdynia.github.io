@@ -11,7 +11,7 @@ const T=.26,DRZ=1.18,HD=2.05,PR=.16,D_={ja:0x8a6844,zl:0xb98a5c,ci:0x5e452e,so:0
 export const DOMY={};
 const kul=(q,a=1,b=1,c=1,n=14)=>new THREE.SphereGeometry(q,n,max(6,n*.7|0)).scale(a,b,c);
 /* dziury w ścianie: [środek, szerokość, dół, góra] */
-function przebij(L,y0,y1,otw,ust){let p=-L/2;for(const [s,sz,d,h] of otw.filter(o=>o[3]>y0&&o[2]<y1).sort((a,b)=>a[0]-b[0])){const a=s-sz/2;if(a>p)ust((p+a)/2,a-p,y0,y1);if(d>y0)ust(s,sz,y0,d);if(h<y1)ust(s,sz,h,y1);p=s+sz/2}if(p<L/2)ust((p+L/2)/2,L/2-p,y0,y1)}
+export function przebij(L,y0,y1,otw,ust){let p=-L/2;for(const [s,sz,d,h] of otw.filter(o=>o[3]>y0&&o[2]<y1).sort((a,b)=>a[0]-b[0])){const a=s-sz/2;if(a>p)ust((p+a)/2,a-p,y0,y1);if(d>y0)ust(s,sz,y0,d);if(h<y1)ust(s,sz,h,y1);p=s+sz/2}if(p<L/2)ust((p+L/2)/2,L/2-p,y0,y1)}
 /* skrzydło drzwi z desek; z przodu ma kołatkę, z tyłu domu zasuwę od środka */
 export const skrzydloD=(k,tyl)=>grupa(()=>{for(let i=0;i<5;i++)daj('drewno',decha(1.88,.23,.05),.117+i*.2325,1.105,0,0,0,PI/2,k);for(const h of [.38,1.10,1.82])daj('drewno',klocek(1.1,.13,.035),.583,h,-.04,0,0,0,k);daj('drewno',klocek(1.24,.10,.03),.583,.74,-.045,0,0,.62,k);daj('drewno',klocek(1.24,.10,.03),.583,1.46,-.045,0,0,.62,k);
     for(let i=0;i<4;i++)for(const h of [.38,1.10,1.82])daj('zelazo',kul(.024,1,1,.8,8),.16+i*.28,h,.03);if(!tyl){daj('zelazo',klocek(.11,.15,.02),.583,1.53,.035);daj('zelazo',new THREE.TorusGeometry(.062,.012,7,18),.583,1.455,.055,0,-.15);daj('zelazo',kul(.022,1,1,1,8),.583,1.395,.066)}

@@ -1217,3 +1217,9 @@ N1217|paco|Una era. Allí separaban el trigo de la paja. Lo hacía el viento, y 
 N1218|ines|A Valencia, a plantar naranjos después de la gran helada. Eran tantos que fueron en dos barcos.|monte-recuerdos.js
 N1219|carmen|A Barcelona, a cavar el metro. Cambiaron de agujero, y les pagaban más.|monte-recuerdos.js
 N1220|duende|El agua. Lleva ochocientos años contando lo mismo, y todavía no se aburre.|monte-recuerdos.js
+N1221|rosa|Toma. Es la de hierro.|monte-recuerdos.js
+N1222|rosa|El agua era del pozo. La nieve, del pintor.|monte-recuerdos.js
+N1223|kram|Los barcos dejaron de parar por agua. Y un cántaro lleno no cabe en una maleta.|monte-recuerdos.js
+N1224|luis|Aquí no nieva nunca. Por eso esa agua se vendía más cara.|monte-recuerdos.js
+N1225|pedro|Yo. Una tabla para el viento y otra para los curiosos.|monte-recuerdos.js
+N1226|nico|Una montaña con nieve. Trini cobra una chapa por mirar.|monte-recuerdos.js
