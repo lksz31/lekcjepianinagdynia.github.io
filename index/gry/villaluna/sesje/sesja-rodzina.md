@@ -1,4 +1,4 @@
-Do scalenia: 9e1a80180a5d8f233baec725fa2ea980e4df8b0c (krok 2: Quique w klasie i liczenie stopni). PRACUJĘ dalej, ostatni znak 28.12 14:41 UTC, następny krok: pies Bruno, potem gołębie. Krok 1 wydany w v=168.
+Do scalenia: 4a2157ce97d523f62c3587d28477a26e3ad7bc37 (krok 3: pies Bruno). PRACUJĘ dalej, ostatni znak 28.12 15:31 UTC, następny krok: gołębie przy gołębniku. Kroki 1 i 2 zgłoszone wcześniej.
 
 # Rodzina z psem i gołębnik (Z-A9)
 Gałąź `claude/villaluna-rodzina`, założona z `main` v=163.
