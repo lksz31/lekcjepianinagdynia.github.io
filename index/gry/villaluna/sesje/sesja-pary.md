@@ -1,4 +1,4 @@
-PRACUJĘ, ostatni znak 28.12 UTC, następny krok: test startowy po scaleniu z main
+Do scalenia: 5a148b1d7b8f5a81caa634519a21a93231790856 (28.12 UTC, testy startowe na komputerze i telefonie bez błędów)
 
 # Dwie pary: Paco i Inés, Pedro i Remedios
 Gałąź `claude/villaluna-pary`. Numer `gra.js?v=` bez zmian. Kwestie do nagrania: `sesje/nagrania-pary.txt` (N001–N474). Zdania do rozpoznawania mowy: `sluch/zdania.txt`, numer 35 w `sluch/robotnik.js`.
@@ -16,3 +16,6 @@ Gałąź `claude/villaluna-pary`. Numer `gra.js?v=` bez zmian. Kwestie do nagran
 
 ## Jak sprawdzać spotkania
 Przeskok dnia (`S.dz=…`) w środku próby budzi zaległe gazety i zakupy, więc spotkania sprawdzać w dniu granym od rana bez przeskoku. W deszczu wszyscy są w domach i spotkań nie ma.
+
+## Niesprawdzone
+Prawdziwy iPad i telefon (płynność, dotyk), brzmienie głosów (kwestie czekają na nagranie), rozpoznawanie nowych zdań z mikrofonu, gra we dwoje.
