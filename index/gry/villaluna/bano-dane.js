@@ -4,7 +4,7 @@ const los=(dz,s)=>{const x=Math.sin(dz*12.9898+s*78.233)*43758.5453;return x-Mat
 /* Tylko czasem, a nie co rano. Carmen idzie z koleżankami, kiedy nie ma prania (colada-dane.js: dni parzyste). Pedro pływa bez towarzystwa, a Zorro wtedy, gdy nikogo już nie ma. */
 export function kapiel(dz){const r=los(dz,1),l=[];if(r<.30){l.push('maria','ines');if(dz%2===0)l.push('carmen')}else if(r<.52)l.push('pedro');if(los(dz,2)<.26)l.push('ladron');return l}
 export const OSOBY={
-  maria:{t0:7.55,out:10.25,dom:'maria',bok:1.2,brz:[30.6,70.15],tor:{x:28.0,z:76.3,a:3.7,b:2.4,v:.50},typ:'zabka',kol:[0xd8482e,0xf4ecd8],tw:.59},
+  maria:{t0:7.55,out:10.25,dom:'maria',bok:1.2,brz:[30.6,70.15],tor:{x:26.0,z:79.5,a:3.7,b:2.4,v:.50},typ:'zabka',kol:[0xd8482e,0xf4ecd8],tw:.59},
   ines:{t0:7.65,out:10.15,dom:'ines',bok:1.2,brz:[31.8,70.45],tor:{x:31.0,z:75.6,a:.9,b:.7,v:.10},typ:'grzbiet',kol:[0x2f6fa0,0xf4ecd8],tw:.335},
   carmen:{t0:8.10,out:10.40,v:2.05,dom:'benito',bok:-1.2,brz:[32.9,70.9],tor:{x:32.7,z:74.0,a:.25,b:.2,v:.05},typ:'chlapie',kol:[0xe0a830,0xf4ecd8],tw:.135},
   pedro:{t0:7.40,out:9.20,dom:'pedro',bok:1.2,brz:[30.4,70.1],tor:{x:27.2,z:80.5,a:6.6,b:1.3,v:.80,kat:2.05},typ:'kraul',kol:[0x4d7a48,0xf4ecd8],tw:.76},

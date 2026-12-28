@@ -19238,3 +19238,9 @@ mi madre tiene palomas en la ropa
 las palomas se sientan en la ropa|2
 cómo se llama la paloma blanca|2
 te gustan tus palomas|2
+es segura la cuerda del lago|3
+la cuerda del lago|2
+el cordel
+es un cordel
+agarrarse
+tirarse al agua

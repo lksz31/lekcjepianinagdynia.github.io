@@ -1223,3 +1223,4 @@ N1223|kram|Los barcos dejaron de parar por agua. Y un cántaro lleno no cabe en 
 N1224|luis|Aquí no nieva nunca. Por eso esa agua se vendía más cara.|monte-recuerdos.js
 N1225|pedro|Yo. Una tabla para el viento y otra para los curiosos.|monte-recuerdos.js
 N1226|nico|Una montaña con nieve. Trini cobra una chapa por mirar.|monte-recuerdos.js
+N1227|nico|Primero la probó mi padre. Luego cambiamos de rama.|monte-recuerdos.js
