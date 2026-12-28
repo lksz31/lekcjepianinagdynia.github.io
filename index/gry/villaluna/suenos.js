@@ -36,12 +36,12 @@ const ZDARZENIA={
     return{g,T:12.5,p:V(),start(D){this.a=przed(D,4.6,.42,-2.6);this.b=przed(D,3.7,0,-.22);this.c=przed(D,6.2,-.40,2.4)},tyk(t,dt){const u=t/this.T,e=gl(0,.42,u),f=gl(.62,1,u);g.position.lerpVectors(this.a,this.b,e).lerp(this.c,f);g.position.y+=.05*sin(t*1.1);g.rotation.set(.05*sin(t*.8),-.35+t*.055,.06*sin(t*.63));k.ustaw(k.p,czas.value,dt);this.p.copy(g.position)}}}};
 
 export function stworzSuenos({P,S,ja,kam,npc,vuelven,Sluch,sluchaj,mik,trafia,Slownik,Lektor,DZ,doSiebie,zapisz,dotyk,otwarte,gUI}){
-  let D=null,moj=null,pole=null,napis=null;const spok=X.spokojnie;
+  const _n=V();let D=null,moj=null,pole=null,napis=null;const spok=X.spokojnie;
   /* ---------- słowo w powietrzu: początek, całe słowo albo to, co gra usłyszała ---------- */
   function buduj(){if(napis)return;const c=document.createElement('canvas');c.width=CW;c.height=CH;const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;const m=new THREE.Mesh(new THREE.PlaneGeometry(1,CH/CW),new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,depthTest:false,toneMapped:false}));m.visible=false;m.renderOrder=3;gUI().add(m);napis={c,t,m,a:0,cel:0,txt:''}}
   function pisz(txt,slabo){buduj();const n=napis;if(!txt){n.cel=0;return}n.cel=slabo?.62:1;if(n.txt===txt+!!slabo)return;n.txt=txt+!!slabo;const g=n.c.getContext('2d');g.clearRect(0,0,CW,CH);let px=124;do{px-=4;g.font=`700 ${px}px ${REKA}`}while(g.measureText(txt).width>CW*.92&&px>40);g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';g.strokeStyle='rgba(28,34,62,.78)';g.lineWidth=px*.17;g.shadowColor='rgba(28,34,62,.55)';g.shadowBlur=18;g.strokeText(txt,CW/2,CH/2);g.shadowBlur=0;g.fillStyle='#fff6dc';g.fillText(txt,CW/2,CH/2);n.t.needsUpdate=true}
   function rysujNapis(dt){const n=napis;if(!n)return;n.a+=(n.cel-n.a)*(1-exp(-dt*(n.cel>n.a?5:3)));if(!n.cel&&n.a<.02){n.m.visible=false;n.a=0;n.txt='';return}n.m.visible=n.a>.01;n.m.material.opacity=n.a;
-    /* zawsze pod rzeczą, tak szerokie, żeby zmieściło się na telefonie */const q=D?.akt?.o||D?.ost;if(!q)return;const p=q.g.position,d=p.distanceTo(kam.position),sz=min(1.9,2*d*Math.tan(kam.fov*PI/360)*kam.aspect*.80);n.m.scale.setScalar(sz);n.m.position.set(p.x,p.y-q.pol-.10-sz*CH/CW*.5,p.z);n.m.quaternion.copy(kam.quaternion)}
+    /* napis jest na warstwie kart (gUI: .6 m przed oczami, wysokość ekranu .7211), zawsze pod rzeczą i w kadrze */const q=D?.akt?.o||D?.ost;if(!q)return;const vh=.7211,vw=vh*kam.aspect,sz=min(vw*.86,.46),h=sz*CH/CW,p=_n.copy(q.g.position);p.y-=q.pol+.06;p.project(kam);if(p.z>1)return void(n.m.visible=false);n.m.scale.setScalar(sz);n.m.position.set(kl(p.x*vw/2,-(vw-sz)/2,(vw-sz)/2),kl(p.y*vh/2-h*.5,-vh*.30,vh*.4),-.6)}
   /* ---------- słuchanie ---------- */
   const slucham=()=>moj&&Sluch.ktoSlucha()===moj;
   function nasluch(){if(slucham())return;sluchaj((t,k)=>{slysz(t,k);return false},mik(),()=>D?.akt?[D.akt.es,...RZECZY[D.akt.es].tez,'no lo sé']:[]);moj=Sluch.ktoSlucha()}
@@ -65,8 +65,8 @@ export function stworzSuenos({P,S,ja,kam,npc,vuelven,Sluch,sluchaj,mik,trafia,Sl
       const g=new THREE.Group(),o=new THREE.Group(),sk=naSen(r.s)/r.s;g.rotation.order='YXZ';o.add(r.g);r.g.scale.setScalar(sk);r.g.traverse(m=>{m.frustumCulled=false});g.add(o);g.visible=false;scena.add(g);return{...w,g,o,pol:r.w*sk*.5,f:Math.random()*6,k:Math.random()*6}}return null}
   /* podpływa z głębi, staje przed oczami i czeka; z: przesunięcie w bok, żeby nie stać idealnie na środku */
   const BOK=[-.05,.06,-.03,.05,0];
-  function gdzieCzeka(i,p){const k=D.k0+BOK[i%5],d=kam.aspect<1?3.5:3.0;return p.set(D.c.x+sin(k)*d,D.c.y+D.s.g*d+.10,D.c.z+cos(k)*d)}
-  function nastepna(){const o=D.rz.shift();if(!o)return false;const i=D.nr++;o.g.visible=true;D.akt={es:o.es,o,i,st:'plynie',t:0,tc:0,prob:0,pista:0,obce:0,a:przed(D,9,(i%2?-1:1)*.35,-1.3)};D.skret={k:D.k0+BOK[i%5],t:0};if(D.nr===1&&!P.sue.n||Math.random()<.28){const q=!P.sue.n&&D.nr===1?QUE[0]:los(QUE);D.mysl=[q,1.3]}return true}
+  function gdzieCzeka(i,p){const k=D.k0+BOK[i%5],d=kam.aspect<1?3.1:2.6;return p.set(D.c.x+sin(k)*d,D.c.y+D.s.g*d+.10,D.c.z+cos(k)*d)}
+  function nastepna(){const o=D.rz.shift();if(!o)return false;const i=D.nr++;o.g.visible=true;D.akt={es:o.es,o,i,st:'plynie',t:0,tc:0,prob:0,pista:0,obce:0,a:przed(D,9,(i%2?-1:1)*.35,-1.3)};D.skret={k:D.k0+BOK[i%5],t:0};if(D.nr===1&&!P.sue.n||Math.random()<.28&&!D.bylo){D.bylo=1;const q=!P.sue.n&&D.nr===1?QUE[0]:los(QUE);D.mysl=[q,1.3]}return true}
   const krotko=(es,n)=>{const m=es.match(/^(el|la|los|las) (.*)$/),r=m?m[1]+' ':'',s=m?m[2]:es;return r+(n?s.slice(0,Math.ceil(s.length*.6)):poczatek(s))+'…'};
   function podpowiedz(A){A.pista=max(1,A.pista);A.tc=max(A.tc,PISTA);A.obce=0;pisz(krotko(A.es,A.pista>1))}
   function nazwane(A){const byloSlowo=A.st==='slowo';A.st='dobrze';A.t=0;A.obce=0;pisz(A.es);DZ.slowo();cisza();/* słowo, któremu jeszcze nie pora wracać, od tego nie odsunie się dalej */if(!byloSlowo&&(A.o.pora||A.pista))vuelven.wynik(A.es,A.pista?1:2)}
@@ -85,7 +85,7 @@ export function stworzSuenos({P,S,ja,kam,npc,vuelven,Sluch,sluchaj,mik,trafia,Sl
   /* ---------- przebieg ---------- */
   /* oddaje false, gdy ta osoba nie śni: sjesta, sam początek gry */
   function zacznij(typ,dalej){if(D)return true;if(typ!=='noc'||P.intro<2||window.BEZ_SNOW||!ja.lezy)return false;P.sue??={n:0};let s=SNY[P.sue.n%SNY.length];if(window.SEN)s=SNY.find(q=>q.id===window.SEN)||s;
-    const slowa=vuelven.paraVolver(400).filter(q=>RZECZY[q.es]);
+    const slowa=vuelven.paraVolver(400).filter(q=>RZECZY[q.es]&&!s.bez?.includes(q.es));
     D={s,dalej,faz:'sklada',t:0,oczy:1,k0:s.k,x0:s.gdzie[0],z0:s.gdzie[1],c:V(s.gdzie[0],W.grunt(...s.gdzie)+1.55,s.gdzie[1]),byl:{x:ja.x,z:ja.z,y:ja.y,k:ja.k,g:ja.g},rz:[],wsz:[],wolne:[],nr:0,akt:null,ost:null,mowa:-9,przerwa:2.4,_p:V(),ruch:0,rt:0,rowno:0,zegar:performance.now(),kroki:[]};
     /* sen ma swoją pogodę: najbliższy dzień, w którym o tej godzinie jest sucho i jasno */{let naj=1e9;D.dz=S().dz;for(let i=0;i<14;i++){const p=pogodaO(S().dz+i,s.h),w=(p.pada?9:0)+(p.idzie?2:0)+p.chm+p.mok*.5;if(w<naj-.05){naj=w;D.dz=S().dz+i}}}
     D.kroki.push(()=>buduj());
