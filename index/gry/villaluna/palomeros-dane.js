@@ -128,15 +128,15 @@ Object.assign(GLOSY,{salva:{w:[[5,.5],[9,.5]],p:.97,tempo:.90},nuria:{w:[[2,.55]
 /* nazwa ruchu → czasownik i zdanie do zdjęcia; {n} to imię */
 export const CZYN={teja:[['colocar','układać, kłaść na miejsce'],'{n} está colocando las tejas.','{n} układa dachówki.'],encalar:[['encalar','bielić (wapnem)'],'{n} está encalando la pared.','{n} bieli ścianę.'],pintar:[['pintar','malować'],'{n} está pintando la puerta.','{n} maluje drzwi.'],mezclar:[['mezclar','mieszać'],'{n} está mezclando la cal.','{n} miesza wapno.'],serrar:[['serrar','piłować'],'{n} está serrando una tabla.','{n} piłuje deskę.'],clavar:[['clavar','wbijać (gwóźdź)'],'{n} está clavando un clavo.','{n} wbija gwóźdź.'],pasar:[['pasar','podawać'],'{n} está pasando las tejas.','{n} podaje dachówki.'],punto:[['hacer punto','robić na drutach'],'{n} está haciendo punto.','{n} robi na drutach.'],comer:[['comer','jeść'],'{n} está comiendo pan con tomate.','{n} je chleb z pomidorem.'],regar:[['regar','podlewać'],'{n} está regando el perejil.','{n} podlewa pietruszkę.'],reparar:[['reparar','naprawiać'],'{n} está reparando un motor.','{n} naprawia silnik.'],palomas:[['dar de comer','karmić'],'{n} está dando de comer a las palomas.','{n} karmi gołębie.'],barrer:[['barrer','zamiatać'],'{n} está barriendo el polvo de la obra.','{n} zamiata kurz po remoncie.'],
  dejar:[['dejar','zostawiać'],'{n} está dejando una olla en la puerta.','{n} zostawia garnek pod drzwiami.'],recoger:[['recoger','podnosić, zabierać'],'{n} está recogiendo la olla.','{n} podnosi garnek.'],poner:[['poner','stawiać, kłaść'],'{n} está poniendo la olla en la ventana.','{n} stawia garnek w oknie.']};
-/* sąsiad → kiedy pomaga: [dzień remontu, od, do, co robi], i co o tym mówi */
+/* sąsiad → kiedy pomaga: [dzień remontu, co robi], i co o tym mówi; godzinę dobiera palomeros.js do tego, co ta osoba ma w planie */
 export const POMOC_M={
- pedro:{k:[[0,12.6,15.4,'serrar'],[2,12.6,15.4,'serrar'],[11,12.6,15.4,'serrar'],[14,12.6,14.8,'serrar']],m:['Ayudar, no. Vigilo los clavos.','Pomagać nie. Pilnuję gwoździ.']},
- benito:{k:[[1,12.7,15.2,'pasar'],[4,12.7,15.2,'pasar']],m:['De niños hicimos una cabaña los dos. Se cayó. Esta no se cae.','Jako dzieci zbudowaliśmy we dwóch szałas. Zawalił się. Ten dom się nie zawali.']},
- mar:{k:[[3,13.2,15,'pasar'],[12,13,14.8,'serrar']],m:['Estas tablas vinieron en mi barca. Quiero ver dónde acaban.','Te deski przypłynęły moją łódką. Chcę zobaczyć, gdzie trafią.']},
- carmen:{k:[[5,12.6,13.8,'mezclar'],[9,12.6,13.8,'mezclar']],m:['La cal es como la harina, pero no la pruebes.','Wapno jest jak mąka, tylko nie próbuj.']},
- luis:{k:[[6,14.95,15.75,'mezclar'],[8,15,15.75,'mezclar']],m:['Un maestro también sabe mezclar cal. Lo difícil es quitarla del pelo.','Nauczyciel też umie mieszać wapno. Trudniej je potem zmyć z włosów.']},
- paco:{k:[[7,13.9,16,'mezclar']],m:['He traído pan y dos manos. El pan ya no está.','Przyniosłem chleb i dwie ręce. Chleba już nie ma.']},
- maria:{k:[[13,12.7,15,'clavar']],m:['He traído la parra. Es hija de la de la plaza. Dentro de tres años me lo agradecen.','Przyniosłam winorośl. To córka tej z placu. Za trzy lata mi podziękują.']}};
+ pedro:{k:[[0,'serrar'],[2,'serrar'],[11,'serrar'],[14,'serrar']],m:['Ayudar, no. Vigilo los clavos.','Pomagać nie. Pilnuję gwoździ.']},
+ benito:{k:[[1,'pasar'],[4,'pasar']],m:['De niños hicimos una cabaña los dos. Se cayó. Esta no se cae.','Jako dzieci zbudowaliśmy we dwóch szałas. Zawalił się. Ten dom się nie zawali.']},
+ mar:{k:[[3,'pasar'],[12,'serrar']],m:['Estas tablas vinieron en mi barca. Quiero ver dónde acaban.','Te deski przypłynęły moją łódką. Chcę zobaczyć, gdzie trafią.']},
+ carmen:{k:[[5,'mezclar'],[9,'mezclar']],m:['La cal es como la harina, pero no la pruebes.','Wapno jest jak mąka, tylko nie próbuj.']},
+ luis:{k:[[6,'mezclar'],[8,'mezclar']],m:['Un maestro también sabe mezclar cal. Lo difícil es quitarla del pelo.','Nauczyciel też umie mieszać wapno. Trudniej je potem zmyć z włosów.']},
+ paco:{k:[[7,'mezclar']],m:['He traído pan y dos manos. El pan ya no está.','Przyniosłem chleb i dwie ręce. Chleba już nie ma.']},
+ maria:{k:[[13,'clavar']],m:['He traído la parra. Es hija de la de la plaza. Dentro de tres años me lo agradecen.','Przyniosłam winorośl. To córka tej z placu. Za trzy lata mi podziękują.']}};
 export const OBRA_M={p:['¿Cómo va la obra?','Jak idzie remont?'],pom:['¿Estás ayudando con la obra?','Pomagasz przy remoncie?'],o:[
  [5,'Medio tejado. El otro medio, de momento, es una lona y mucha fe.','Pół dachu. Drugie pół to na razie płachta i dużo wiary.'],
  [9.6,'El tejado ya está. Ahora toca la cal. Tengo cal hasta en las cejas.','Dach już jest. Teraz wapno. Mam je nawet na brwiach.'],

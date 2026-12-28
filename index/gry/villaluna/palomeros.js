@@ -9,8 +9,10 @@ import {ZAJECIA,przyMiejscu} from './zajecia.js';
 import {MIEJSCE,kij,obrecz} from './obejscia.js';
 import {PODW} from './cuesta-uklad.js';
 import {WIEDZA_P,O_NICH,CZYN,POMOC_M,OBRA_M,SOPA,ZUPA_M} from './palomeros-dane.js';
+import {spotkania} from './charla.js';
+import {klienci} from './cola.js';
 import {OBRA,KIEDY,DOM_P,naPodw,pod} from './palomeros-dom.js';
-import {ZUPA,ODDAJE} from './palomeros-plan.js';
+import {zupaOd,ODDAJE} from './palomeros-plan.js';
 const {THREE,V,daj,grupa,klocek,walec,toczony,decha,kl,mix,scena}=X,{sin,cos,PI,abs,min,max,hypot,atan2,floor}=Math;
 Object.assign(WIEDZA,WIEDZA_P);for(const [a,b,t] of O_NICH)(WIEDZA[a].am??={})[b]=t;
 Object.assign(RETRETE,{salva:'palomar',nuria:'palomar',quique:'palomar'});
@@ -57,24 +59,28 @@ export function stworzPalomeros(G){
     if(id==='rosa'||id==='nuria'){const z=zupa(id,C);if(z)return z}
     if(id==='salva'){if(h<7.3)return null;if(h<8.5)return{...przyMiejscu(GOLEB),podl:PODW.y};if(h>=POCZ&&h<13.3||h>=14.7&&h<KON){const r=robota(e,h);return r?daj_(id,r,e):h<16&&floor(h)%3?daj_(id,'reparar',e):null}if(h>=13.9&&h<14.6)return{...p_(1.42,5.38,PI,{y:LAWA}),zaj:Z(id,'comer')};if(h>=17.2&&h<18.2)return{...przyMiejscu(GOLEB),podl:PODW.y};return null}
     if(id==='nuria'){if(h>=8&&h<9)return{...p_(1.9,3.9,.4),zaj:MIOTLA};if(h>=9.6&&h<12.2||h>=15&&h<16.4)return daj_(id,'punto',e);if(h>=12.3&&h<13)return daj_(id,'regar',e);if(h>=13.9&&h<14.6)return{...p_(.58,5.38,PI,{y:LAWA}),zaj:Z(id,'comer')};return null}
-    const p=POMOC_M[id];if(p&&S().obra){const d=dz-S().obra.d;for(const [dz_,od,do_,co] of p.k)if(d===dz_&&h>=od&&h<do_)return daj_(id,co,e)}return null}
+    const p=POMOC_M[id];if(p&&S().obra){const k=ktoPomaga(dz-S().obra.d,dz),o=k&&k[0]===id&&pomoc(id,dz);if(o&&h>=o[0]&&h<o[1])return daj_(id,k[1],e)}return null}
+  /* kto dziś przychodzi: osoba z tabeli, a jeśli nie ma czasu, ktoś inny, kto umie to samo */
+  const dzis={};function ktoPomaga(d,dz){return dzis[d+':'+dz]??=(()=>{let co=null;for(const i in POMOC_M)for(const [n,c] of POMOC_M[i].k)if(n===d){co=c;if(pomoc(i,dz)[2])return[i,c]}if(!co)return 0;const l=['paco','maria','mar','pedro'];for(let i=0;i<4;i++){const a=l[(i+d)%4];if(pomoc(a,dz)[2])return[a,co]}return 0})()||null}
+  /* najdłuższa wolna chwila między spotkaniami i zakupami tej osoby, razem z drogą w obie strony; za krótka: tego dnia nie przychodzi */
+  const okna={};function pomoc(id,dz){return okna[id+dz]??=(()=>{const D=W.DRZWI[id],t=(hypot(D.x-W.DRZWI.nuria.x,D.z-W.DRZWI.nuria.z)*1.2+6)/118,z=[[0,9.3]];for(const e of spotkania(dz))if(e.m[id]&&!e.wDomu)z.push([e.h0-.1,e.h1]);for(const m of ['kram','paco'])for(const q of klienci(dz,m))if(q.id===id)z.push([q.h-.1,q.h+.45]);z.push([17,24]);z.sort((a,b)=>a[0]-b[0]);let n=null,k=0;for(const [a,b] of z){const c=a-k-2*t;if(c>.55&&(!n||c>n[2]))n=[k,a-t,c];k=max(k,b)}return n?[n[0],min(n[1],n[0]+t+2.4),n[2]]:[99,99,0]})()}
   const GOLEB={...ZAJECIA.rosa.find(z=>z.m==='kur_rosa'),m:'palomar_m',v:CZYN.palomas[0],zd:CZYN.palomas.slice(1).map(t=>t.replace('{n}',LUDZIE.salva.i))},MIOTLA={...ZAJECIA.maria.find(z=>z.m==='maria2'),m:'pal_miotla',v:CZYN.barrer[0],zd:CZYN.barrer.slice(1).map(t=>t.replace('{n}',LUDZIE.nuria.i))};
   /* kto stoi na drabinie, najpierw z niej schodzi, a dopiero potem idzie dalej */
-  function zejdz(id,C,p){if(id!=='salva'||C.proba)return p;st.chce=p?.zaj===Z('salva','teja')?1:0;if(st.y<=.02)return p&&st.chce?{...p,y:st.y}:p;const m=st.m??daj_('salva','teja',dzienObry(S()));if(st.chce)st.m={...p};return{...(st.chce?p:m),zaj:Z('salva','teja'),y:st.y,pilne:1}}
+  function zejdz(id,C,p){if(C.proba)return p;/* kto już niesie garnek, najpierw go doniesie */if(id==='rosa'&&st.z==='rosa')return zupa(id,C)||p;if(id!=='salva')return p;st.chce=p?.zaj===Z('salva','teja')?1:0;if(st.y<=.02)return p&&st.chce?{...p,y:st.y}:p;const m=st.m??daj_('salva','teja',dzienObry(S()));if(st.chce)st.m={...p};return{...(st.chce?p:m),zaj:Z('salva','teja'),y:st.y,pilne:1}}
   /* ---------- zupa ---------- */
   const PROG=p_(2.02,F+.30,PI),OKNO=p_(-1.3,F+.10,0),U_ROSY=()=>{const m=W.DRZWI.rosa;return{x:m.x+cos(m.k)*1.15,z:m.z-sin(m.k)*1.15,k:m.k}};
   const zKladzie=(id,n)=>zaj[id+n]??={m:'pal_'+n,cicho:1,v:CZYN[n][0],zd:[CZYN[n][1].replace('{n}',IMIE(id)),CZYN[n][2].replace('{n}',IMIE(id))],k:[0,.30,.46],rz:{},r(t,u){const a=gl(0,1.1,st.t)*(1-gl(2.0,3.0,st.t));return{poch:.50*a,kuca:.16*a,l:-1.1,p:-1.1}}};
-  function zupa(id,C){if(C.proba)return null;const d=((C.dz%6)+6)%6,h=C.h;
-    if(id==='rosa'){const t0=ZUPA[d];if(t0===undefined||h<t0||h>t0+2.2)return null;if(st.z==='u'){const m=W.DRZWI.rosa;return{x:m.x,z:m.z,k:m.k,pilne:1}}if(st.z==='rosa')return{...p_(2.02,F+.80,PI),pilne:1,dokl:1,v:1.4,zaj:zKladzie('rosa','dejar')};return null}
+  function zupa(id,C){if(C.proba)return null;const h=C.h;
+    if(id==='rosa'){const t0=zupaOd(C.dz);if(t0===undefined||h<t0||h>t0+2.6)return null;if(st.z==='u'){const m=W.DRZWI.rosa;return{x:m.x,z:m.z,k:m.k,pilne:1}}if(st.z==='rosa')return{...p_(2.02,F+.80,PI),pilne:1,dokl:1,v:1.4,zaj:zKladzie('rosa','dejar')};return null}
     if(st.z==='prog'&&T-st.od>9)return{...p_(2.02,F+.80,PI),pilne:1,dokl:1,zaj:zKladzie('nuria','recoger')};if(st.z==='nuria')return{...p_(-1.3,F+.66,PI),pilne:1,dokl:1,zaj:zKladzie('nuria','poner')};return null}
   /* gdzie jest garnek po wejściu do gry: wynika z dnia i godziny */
-  const gdzieByl=({dz,h})=>{const d=((dz%6)+6)%6,w=(((dz-1)%6)+6)%6;if(ZUPA[d]!==undefined&&h>ZUPA[d]+1.6)return'okno';if(ZUPA[w]!==undefined&&h<(ODDAJE[d]??0)-.9)return'okno';return'u'};
+  const gdzieByl=({dz,h})=>{const d=((dz%6)+6)%6,t=zupaOd(dz);if(t!==undefined&&h>t+1.6)return'okno';if(zupaOd(dz-1)!==undefined&&h<(ODDAJE[d]??0)-.9)return'okno';return'u'};
   function zrobOlla(){olla=grupa(()=>{daj('gladki',toczony([[0,0],[.105,0],[.128,.02],[.132,.135],[.138,.142],[.128,.142],[0,.13]],28),0,0,0,0,0,0,0xb5483a);daj('gladki',toczony([[.136,.142],[.120,.158],[.05,.176],[0,.180]],28),0,0,0,0,0,0,0xf0e6d0);daj('drewno',kul(.018,1,.8,1),0,.190,0,0,0,0,0x6a4526);for(const e of [-1,1])daj('zelazo',obrecz(.030,.007,12,PI),e*.132,.110,0,PI/2,0,-e*PI/2,0x3a3c40)});olla.visible=false;scena.add(olla);X.cele.push({es:'la olla',pl:'garnek',p:olla.position,r:.2,q:olla.position,gdy:()=>olla.visible})}
   function ollaTyk(dt){const s=S();const h_=s.dz*24+s.h;if(!st.z||abs(h_-st.h_)>.4){/* początek gry, sen albo przewinięty czas */st.z=gdzieByl(s);st.t=st.pol=0}st.h_=h_;
-    const d=((s.dz%6)+6)%6,R=npc.rosa,N=npc.nuria;if(!R||!N)return;const faza=(z)=>{st.z=z;st.t=0;st.od=T};
-    if(st.z==='u'&&ZUPA[d]!==undefined&&s.h>=ZUPA[d]&&s.h<ZUPA[d]+1.2){const m=W.DRZWI.rosa;if(hypot(R.x-m.x,R.z-m.z)<1.3&&!R.wDomu&&!R.iz&&!R.siad)faza('rosa')}
+    const d=((s.dz%6)+6)%6,t0=zupaOd(s.dz),R=npc.rosa,N=npc.nuria;if(!R||!N)return;const faza=(z)=>{st.z=z;st.t=0;st.od=T};
+    if(st.z==='u'&&t0!==undefined&&s.h>=t0&&s.h<t0+1.2){const m=W.DRZWI.rosa;if(hypot(R.x-m.x,R.z-m.z)<1.3&&!R.wDomu&&!R.iz&&!R.siad)faza('rosa')}
     /* ktoś zatrzymał Rosę na długo: garnek trafia na miejsce, gdy nikt nie patrzy */
-    if((st.z==='rosa'||st.z==='prog'||st.z==='nuria')&&(s.h>ZUPA[d]+2.2||ZUPA[d]===undefined)&&dal(PROG.x,PROG.z)>25&&dal(R.x,R.z)>25)faza('okno');
+    if((st.z==='rosa'||st.z==='prog'||st.z==='nuria')&&(s.h>t0+2.6||t0===undefined)&&dal(PROG.x,PROG.z)>25&&dal(R.x,R.z)>25)faza('okno');
     const przy=(q,n)=>!!q.zaj&&q.zaj===zaj[(q===R?'rosa':'nuria')+n]&&!(q.przerwa>0);
     if(st.z==='rosa'&&przy(R,'dejar')){st.t+=dt;if(st.t>1.6&&!st.pol){st.pol=1;slych('stuk',PROG)}if(st.t>3.1){faza('prog');st.pol=0;R.zaj=null;R.mysl=.1;if(dal(R.x,R.z)<9&&!G.rozm('rosa'))G.rzuca('rosa',...SOPA.puk)}}
     else if(st.z==='prog'&&przy(N,'recoger')){st.t+=dt;if(st.t>1.6)st.pol=1;if(st.t>3.1){faza('nuria');N.zaj=null;N.mysl=.1;st.pol=0;if(dal(N.x,N.z)<9&&!G.rozm('nuria'))G.rzuca('nuria',...SOPA.otra)}}
@@ -83,7 +89,7 @@ export function stworzPalomeros(G){
     else if(st.z==='oddaje'){const u=U_ROSY();if(s.h>ODDAJE[d]+.05&&hypot(N.x-u.x,N.z-u.z)<3.4){if(s.h>ODDAJE[d]+.55)faza('u')}else if((ODDAJE[d]===undefined||s.h>ODDAJE[d]+1.2)&&dal(N.x,N.z)>20)faza('u')}
     if(!olla)zrobOlla();const nies=st.z==='oddaje'?N:st.z==='rosa'&&!st.pol?R:st.z==='prog'&&st.pol?N:st.z==='nuria'&&!st.pol?N:null;st.nies=nies;olla.visible=true;
     if(nies){const c=cos(nies.k),q=sin(nies.k),h=nies.h,fz=.31;olla.position.set(nies.x+q*fz,nies.y+.40*h+.02*abs(sin(nies.krok*2.2))*(nies.ide||0),nies.z+c*fz);olla.rotation.y=nies.k;olla.visible=nies.jest!==false&&!ja.jask;if(nies.zaj&&st.t>0){const a=gl(0,1.1,st.t);const c2=st.z==='nuria'?OKNO:PROG,y=PODW.y+(st.z==='nuria'?.90:.02);olla.position.lerp(_b.set(c2.x,y,c2.z),st.z==='prog'?1-gl(1.6,2.8,st.t):gl(.4,1.3,st.t))}}
-    else{const m=st.z==='u'?U_ROSY():st.z==='okno'||st.z==='nuria'?OKNO:PROG;olla.position.set(m.x,st.z==='u'?W.grunt(m.x,m.z):PODW.y+(m===OKNO?.90:.02),m.z);olla.rotation.y=m.k||0;olla.visible=!ja.jask&&dal(m.x,m.z)<70&&!(m===OKNO&&(s.h>20.2||s.h<6.8))}}
+    else{/* u Rosy garnek stygnie przed drzwiami tylko w dniu, w którym go niesie albo dostała z powrotem; pojawia się i znika, gdy nikt nie patrzy z bliska */if(st.z==='u'){const u=U_ROSY(),ma=t0!==undefined&&s.h>t0-2&&s.h<t0+2||ODDAJE[d]!==undefined&&s.h>ODDAJE[d]&&s.h<ODDAJE[d]+2;if(dal(u.x,u.z)>16||st.wid===undefined)st.wid=ma}else st.wid=true;const m=st.z==='u'?U_ROSY():st.z==='okno'||st.z==='nuria'?OKNO:PROG;olla.position.set(m.x,st.z==='u'?W.grunt(m.x,m.z):PODW.y+(m===OKNO?.90:.02),m.z);olla.rotation.y=m.k||0;olla.visible=st.wid&&!ja.jask&&dal(m.x,m.z)<70&&!(m===OKNO&&(s.h>20.2||s.h<6.8))}}
   const slych=(n,q)=>{const d=dal(q.x,q.z);if(d<13)DZ[n]?.(max(.1,1-d/13))};
   /* obie dłonie na uszach garnka */
   function lapy(){const q=st.nies;if(!q?.b?.chw||q.jest===false||!olla)return;const c=cos(-q.k),s=sin(-q.k),h=q.s;for(const e of [1,-1]){const x=olla.position.x-q.x+cos(q.k)*.145*e,z=olla.position.z-q.z-sin(q.k)*.145*e,C=q.b.chw[e>0?0:1];C.p.set((x*c+z*s)/h,(olla.position.y+.10-q.y)/h,(-x*s+z*c)/h);C.w=1}}
@@ -99,4 +105,4 @@ export function stworzPalomeros(G){
     if(id==='rosa'&&(st.z==='rosa'||st.z==='prog')&&raz_('olla'))o.push({es:ZUPA_M.p[0],pl:ZUPA_M.p[1],f(){uz('olla');G.mow('rosa',...ZUPA_M.o,[{es:ZUPA_M.p2[0],pl:ZUPA_M.p2[1],f:()=>G.mow('rosa',...ZUPA_M.o2)}])}});
     if(id==='nuria'&&(st.z==='okno'||st.z==='nuria'||st.z==='prog')&&raz_('quien'))o.push({es:ZUPA_M.n[0],pl:ZUPA_M.n[1],f(){uz('quien');mow(...ZUPA_M.on)}});
     return o}
-  return{plan,zejdz,tyk,lapy,opcje,dzien:()=>dzienObry(S()),stan:()=>({...st,nies:st.nies?.id})}}
+  return{plan,zejdz,pomoc,ktoPomaga,tyk,lapy,opcje,dzien:()=>dzienObry(S()),stan:()=>({...st,nies:st.nies?.id})}}

@@ -35,11 +35,13 @@ export function stworzAseos({ja,osoby,npc,LUDZIE,S,DZ,rzuca,cel,rozm,wazne,zrob,
   const ludzie=()=>[ja,...Object.values(osoby)],wBudce=(o,q)=>hypot(q.x-o.sr.x,q.z-o.sr.z)<.62&&abs(q.y-o.sr.y)<1,gracz=o=>ludzie().some(q=>wBudce(o,q)),blisko=o=>hypot(ja.x-o.p.x,ja.z-o.p.z);
   const okres=(id,{h,dz})=>KTO[id].p.findIndex((p,i)=>{const t=p+(los(id,dz,i,'wc')-.5)*.6;return h>=t&&h<t+OKNO}),klucz=(id,dz,i)=>id+dz+':'+i;
   const zajM={},zajMyje=id=>zajM[id]??=rece(LUDZIE[id].i,LUDZIE[id].h||1.2),myje=(o,id)=>Object.keys(npc).some(n=>n!==id&&npc[n]?.zaj&&npc[n].zaj===zajM[n]&&hypot(npc[n].x-o.umy.x,npc[n].z-o.umy.z)<.6);
+  /* kto akurat pomaga przy remoncie domu nr 10, nie wraca do wsi, tylko korzysta z budki obok */
+  const ktora=id=>{const q=npc[id],o=RETRETE[id]==='palomar'?null:budka('palomar');return o&&q&&hypot(q.x-o.p.x,q.z-o.p.z)<16?'palomar':RETRETE[id]};
   /* które miejsce w kolejce: 0 – pod drzwiami; kto przestał pytać, ten wypada */
   function miejsce(o,id){const l=(kolej[o.k]||[]).filter(e=>zegar-e.t<4||e.id===id);let e=l.find(e=>e.id===id);if(!e)l.push(e={id});e.t=zegar;kolej[o.k]=l;const n=l.indexOf(e),z=st[o.k]&&st[o.k].id!==id||gracz(o)?1:0;return n+z}
-  function plan(id,C){const K=KTO[id];if(!K)return null;const i=okres(id,C);if(i<0)return null;const o=budka(RETRETE[id]);if(!o)return null;const kl=klucz(id,C.dz,i),po=byl[kl];
+  function plan(id,C){const K=KTO[id];if(!K)return null;const i=okres(id,C);if(i<0)return null;const o=budka(ktora(id));if(!o)return null;const kl=klucz(id,C.dz,i),po=byl[kl];
     if(po===undefined){if(!C.proba&&!st[o.k]?.kl?.startsWith?.(id+C.dz)&&wazne(id,C))return null;const n=C.proba?0:miejsce(o,id),m=n?o.kol[min(n,o.kol.length)-1]:o.prz;return{x:m.x,z:m.z,k:atan2(o.p.x-m.x,o.p.z-m.z),pilne:1,dokl:1}}
-    if(myje(o,id))byl[kl]=C.h;/* przy miednicy stoi się po jednej osobie */else if(C.h>po+MYCIE)return null;
+    if(C.h>po+MYCIE)return null;/* przy miednicy stoi się po jednej osobie, a kto już umył ręce, ten nie wraca */if(myje(o,id))byl[kl]=C.h;
     const m=myje(o,id)?o.kol[0]:o.umy;return{x:m.x,z:m.z,k:atan2(o.mis.x-m.x,o.mis.z-m.z),pilne:1,dokl:1,...(m===o.umy?{zaj:zajMyje(id)}:{})}}
   const koniec=o=>{delete st[o.k];o.kto=null;if(!gosc()&&S().piw?.w?.[o.k])zrob('piw',{w:o.k,v:0})};
   /* ktoś stoi na drodze: czeka i prosi o przejście */
@@ -48,7 +50,7 @@ export function stworzAseos({ja,osoby,npc,LUDZIE,S,DZ,rzuca,cel,rozm,wazne,zrob,
   const stoi=(q,k,dt)=>{q.k=obr(q.k,k,1-exp(-dt*6));return 0};
   return{plan,budka,
     /* podchodzi (to prowadzi zycie.js), otwiera, wchodzi, zamyka za sobą, wychodzi */
-    tyk(id,q,dt){const K=KTO[id];if(!K)return null;const o=budka(RETRETE[id]);if(!o)return null;let s=st[o.k];/* ktoś odpłynął łodzią albo odszedł daleko: budka jest wolna */if(s?.id===id&&hypot(q.x-o.p.x,q.z-o.p.z)>5){koniec(o);q.skryty=false;s=null}
+    tyk(id,q,dt){const K=KTO[id];if(!K)return null;const o=budka(ktora(id));if(!o)return null;let s=st[o.k];/* ktoś odpłynął łodzią albo odszedł daleko: budka jest wolna */if(s?.id===id&&hypot(q.x-o.p.x,q.z-o.p.z)>5){koniec(o);q.skryty=false;s=null}
       if(!s||s.id!==id){if(s||window.BEZ_SPACERU||q.iz||q.cel||q.tr||q.siad||cel(id)||rozm(id))return null;const C={h:S().h,dz:S().dz},i=okres(id,C);if(i<0)return null;const kl=klucz(id,C.dz,i);if(byl[kl]!==undefined)return null;
         if(hypot(q.x-o.prz.x,q.z-o.prz.z)>.35){/* w kolejce */const e=kolej[o.k]?.find(e=>e.id===id);if(e&&hypot(q.x-o.p.x,q.z-o.p.z)<4.5){e.c=(e.c||0)+dt;if(e.c>7&&!e.rz&&(st[o.k]||gracz(o))&&blisko(o)<14){e.rz=1;rzuca(id,K.kol[0],K.kol[1])}}return null}
         if(gracz(o)&&o.kat<.5)return null;if(miejsce(o,id))return null;q.zaj=null;s=st[o.k]={id,f:'otwiera',t:0,kl,ile:W_SRODKU+los(id,C.dz,i)*6};o.kto={id,v:1,puk:()=>rzuca(id,K.zaj[0],K.zaj[1])}}

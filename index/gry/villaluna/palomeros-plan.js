@@ -1,9 +1,12 @@
 /* Kiedy rodzina z domu nr 10 spotyka się z sąsiadami, kupuje i zarabia (wiersze do charla.js) oraz kiedy Rosa niesie zupę. Dni liczą się modulo 6, tak jak reszta spotkań. */
+import {deszczDnia} from './lluvia.js';
 import {ZAKUPY} from './handel-dane.js';
 import {ZAPLATY} from './pesca-dane.js';
 import {CENA_P} from './palomeros-dane.js';
 /* dzień → o której Rosa wychodzi z garnkiem; o której Nuria go oddaje (tego dnia rozmawiają: 'rosa+nuria') */
-export const ZUPA={1:15.55,3:12.35},ODDAJE={2:15.75,4:10.45};
+const ZUPA={0:15.05,3:11.8};export const ODDAJE={1:15.3,4:10.45};
+/* w deszcz Rosa czeka z wyjściem, aż przestanie padać */
+export const zupaOd=dz=>{const t=ZUPA[((dz%6)+6)%6],r=t!==undefined&&deszczDnia(dz);if(!r)return t;const a=r.od-dz*24,b=r.do-dz*24;return t<b&&t+1.3>a?b+.06:t};
 export function spotkaniaP(dz,E,uDrzwi,kram){const d=((dz%6)+6)%6,U=(sp,kto,h,m)=>E('zakupy:'+sp+'+'+kto,h,m,{w:ZAKUPY[sp+'+'+kto],sp}),zap=(n,sp,h,m)=>E(n,h,m,{w:ZAPLATY[n],ile:1,sp});
   /* zakupy: Lola w dni parzyste, chleb w nieparzyste, deski co sześć dni */
   if(kram&&(d===0||d===2))U('kram','nuria',9.02,kram('nuria'));if(d%2)U('paco','nuria',9.3,uDrzwi('paco','nuria',1.35,-.3));if(d===0)U('pedro','salva',9.45,uDrzwi('pedro','salva',1.35,.3));
