@@ -93,7 +93,7 @@ N090|salva|Me enseñó a clavar un clavo. Y todavía mira cómo lo hago|palomero
 N091|salva|Nos deja sopa en la puerta y se va antes de que le demos las gracias|palomeros-dane.js
 N092|salva|Cuando me fui era una niña y ya mandaba en el muelle|palomeros-dane.js
 N093|salva|Quique vuelve de la escuela hablando. Antes volvía callado|palomeros-dane.js
-N094|salva|El pan de su abuela estaba menos tostado. No se lo digas|palomeros-dane.js
+N094|salva|Su pan cruje tanto que se oye desde la cuesta. Las palomas se enteran antes que yo|palomeros-dane.js
 N095|nuria|Hola. Yo tampoco soy de aquí. Hasta septiembre. Luego, ya veremos.|palomeros-dane.js
 N096|nuria|Por la mañana, mucho. Por la noche hay tanto silencio que oigo mis zapatos.|palomeros-dane.js
 N097|nuria|Si la deshago, es que me quedo. Y eso todavía no lo hemos hablado, la maleta y yo.|palomeros-dane.js
@@ -338,9 +338,9 @@ N335|nuria|Nadie. Eso dice Rosa. Pues nadie cocina muy bien.|palomeros-dane.js
 N336|salva|¡Hay gente! Y sin teja.|aseos.js
 N337|nuria|¡Un momento!|aseos.js
 N338|nuria|¿Eres tú, Quique?|aseos.js
-N339|salva|Cuando me fui, estas letras estaban en todas las esquinas.|tablon.js
+N339|salva|Mi padre la habría leído dos veces.|tablon.js
 N340|nuria|En mi ciudad no miraba los carteles. Aquí me paro por una palabra.|tablon.js
-N341|salva|Me hace bien verlo. Un pueblo sin letras me parecía más viejo que yo.|tablon.js
+N341|salva|Me gusta. Es como un palomar: sale una y al rato vuelven más.|tablon.js
 N342|nuria|Donde yo vivía había tantos carteles que nadie los leía. Aquí se lee hasta la última letra.|tablon.js
 N343|salva|¡Voy! ¡Llevo la escalera!|wolanie.js
 N344|nuria|¡Voy! ¡Salvador, corre!|wolanie.js
