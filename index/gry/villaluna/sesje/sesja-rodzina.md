@@ -1,4 +1,4 @@
-Do scalenia: 30ecbf437cb6db20b6407849b666cf9794ad3ead (krok 1: dorośli i dom). PRACUJĘ dalej, ostatni znak 28.12 10:40 UTC, następny krok: Quique jako trzeci uczeń w klasie.
+PRACUJĘ, ostatni znak 28.12 14:30 UTC, następny krok: Quique w klasie i liczenie stopni (działa, trwa sprawdzanie). Krok 1 wydany w v=168.
 
 # Rodzina z psem i gołębnik (Z-A9)
 Gałąź `claude/villaluna-rodzina`, założona z `main` v=163.
@@ -6,7 +6,7 @@ Gałąź `claude/villaluna-rodzina`, założona z `main` v=163.
 | zadanie | pliki | miejsce na mapie | stan |
 |---|---|---|---|
 | dom nr 10 z bliska i jego wnętrze; Salvador i Nuria: figury, plan dnia, jedzenie, rozmowy, zarobki | nowe `palomeros*.js`; `cuesta.js`, `cuesta-uklad.js` (przełącznik `RODZINA`); wiersze w `gra.js` i w tabelach mieszkańców | skarpa, (65,4; −13,4) | dom, wnętrze, figury, plan dnia, spotkania i zakupy są; gotowe |
-| Quique i trzecie krzesło w klasie | nowe pliki; wiersze w `escuela.js`, `familia.js` | dom nr 10, park za szkołą | czeka |
+| Quique i trzecie krzesło w klasie | nowe `escuela-quique.js`, `palomeros-escalones.js`; wiersze w `escuela.js`, `escuela-plan.js`, `refugio.js` | dom nr 10, park za szkołą, La Cuesta | w pracy |
 | pies Bruno, gołębie przy gołębniku | nowe pliki; `palomas.js` | dom nr 10 | czeka |
 | odnawianie domu dzień po dniu, zupa Rosy | `palomeros.js`, `palomeros-dom.js`, `palomeros-plan.js` | dom nr 10 | gotowe: 15 dni gry, pomaga siedmioro sąsiadów, zupa co trzeci dzień |
 

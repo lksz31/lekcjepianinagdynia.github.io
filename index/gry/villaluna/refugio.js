@@ -37,7 +37,7 @@ const robota=(kto,i,v)=>{const o={cicho:1,v:[v?'tapar':'destapar',v?'zakrywać':
 rodzaj('sillaClase',{es:'la silla',pl:'krzesło',w:.42,h:.9,d:.42,przod:1,bryla:q=>{const s=SILLAS[+(q.sil||'e0').slice(1)]||SILLAS[0],g=new THREE.Group(),b=brylaKrzesla(s.kol);b.scale.setScalar(s.s);g.add(b);return g}});
 
 export function stworzRefugio(G){
-  const {ja,npc,P,LUDZIE,zrob,rozglos,poznaj,doSiebie,lubGo,zapisz}=G,S=()=>G.S(),T=()=>S().dz*24+S().h,st=()=>S().ref??={k:[0,0,0,0],t:[0,0],w:{},pom:{}},teraz=()=>deszcz(S().dz,S().h),lad=()=>G.ladunek;
+  const {ja,npc,P,LUDZIE,zrob,rozglos,poznaj,doSiebie,lubGo,zapisz}=G,S=()=>G.S(),T=()=>S().dz*24+S().h,st=()=>S().ref??={k:[0,0,0,0,0],t:[0,0],w:{},pom:{}},teraz=()=>deszcz(S().dz,S().h),lad=()=>G.ladunek;
   const zaj={},mowil={},cz={},byl=[];let ht=0,moja=null;
   /* ---------- pora ---------- */
   /* 'chowaj' przed deszczem, 'oddaj' po nim, kiedy obeschnie, a następny nie idzie */
@@ -51,7 +51,7 @@ export function stworzRefugio(G){
   const rzecz=i=>{const l=st().k[i];return l?lad().npc.rzecz(l):null};
   /* dokąd idzie ten, kto ma robotę w */
   /* miejsce pod dachem dla krzesła nr: własne, a gdy coś tam już stoi, najbliższe wolne */
-  const pod=nr=>[nr,4,5,0,1,2,3].map(i=>DACH[i]).find((m,i)=>{if(i&&[0,1,2,3].some(k=>k!==nr&&DACH[k]===m&&!podDachemNr(k)))return false;return!lad().npc.naZiemi(m.x,m.z,.44).some(q=>q.id!==st().k[nr])})||DACH[nr],podDachemNr=k=>{const q=rzecz(k);return!!q&&podDachem(q)};
+  const pod=nr=>[nr,5,4,0,1,2,3].map(i=>DACH[i]).find((m,i)=>{if(i&&[0,1,2,3,4].some(k=>k!==nr&&DACH[k]===m&&!podDachemNr(k)))return false;return!lad().npc.naZiemi(m.x,m.z,.44).some(q=>q.id!==st().k[nr])})||DACH[nr],podDachemNr=k=>{const q=rzecz(k);return!!q&&podDachem(q)};
   function cel_(id,w){const nr=+w.j[1];if(w.j[0]==='a'){const a=st().a||0,c=przyPlaszczu(),d=progRosy();if(!c)return null;return a===1?w.do?{...c,nies:1}:{...d,nies:1}:w.do?d:{...c,zaj:zajA}}if(w.j[0]==='t')return{...przedTab(nr),zaj:zajecie(id,w)};const niesie=lad().npc.uNpc(id);if(niesie!=null)return w.do?{...naMiejscu(nr),nies:1}:{...pod(nr).st,nies:1};
     const q=rzecz(nr);if(!st().k[nr])return naMiejscu(nr);if(!q||q.m!=='z')return null;const n=npc[id],a=atan2(n.x-q.x,n.z-q.z);if(podDachem(q)){const s=DACH.map(d=>d.st).sort((a,b)=>odl(a,q)-odl(b,q))[0];return{...s,k:atan2(q.x-s.x,q.z-s.z)}}return{x:q.x+sin(a)*.62,z:q.z+cos(a)*.62,k:a+PI}}
   function zajecie(id,w){const n=+w.j[1],v=w.do?0:1,kl_=id+v;const z=zaj[kl_]??=robota(id,LUDZIE[id].i,v);z.p=()=>prog[n];return z}
@@ -61,15 +61,15 @@ export function stworzRefugio(G){
   const zajA={cicho:1,v:['descolgar','zdejmować (z wieszaka, ze sznura)'],zd:['Tía Rosa está descolgando el abrigo.','Tía Rosa zdejmuje płaszcz ze sznura.'],k:[0,.95,.42],rz:{},r(t,u){const p=gl(0,.5,t%2.4);for(const q of [0,1])u.chwyt(q+1,(q?-1:1)*.13,mix(.55,.86,p)*u.h,.34*u.h);return{l:-1.6,p:-1.6,poch:.04,skok:.004*abs(sin(t*2))}}};
   const praceRosy=p=>{const q=npc.rosa,a=st().a||0;if(st().w.rosa||!q||q.stol||q.wDomu||!wolny('rosa')||!plaszcz())return false;return p==='chowaj'?a!==2:a!==0};
   /* ---------- gospodarz ---------- */
-  const DZIECI={nico:1,trini:1,quique:1},CHETNI=['luis','nico','trini','pedro','duende','ines','paco'];
+  const DZIECI={nico:1,trini:1,quique:1},CHETNI=['luis','nico','trini','quique','pedro','duende','ines','paco'];
   function wolny(id){const q=npc[id];if(!q||q.jest===false||q.iz||q.wDomu||q.siad||q.cel||q.lodz||G.cel(id)||G.rozm(id)||G.klasa(id)||lad().npc.uNpc(id)!=null)return false;if(q.mpr?.pilne&&(q.zaj||q.tr))return false;return id==='rosa'||odl(q,SILLAS[0])<(id==='luis'?130:DZIECI[id]?100:62)}
-  function roboty(p,wsz){const s=st(),l=[];for(const n of [0,1])if(p==='chowaj'?!s.t[n]:s.t[n])l.push('t'+n);for(const i of [0,1,2,3]){const q=rzecz(i);if(p==='chowaj'?!s.k[i]&&!G.zajete(i)||q?.m==='z'&&!podDachem(q)&&odl(q,SILLAS[i])<60:q?.m==='z'&&odl(q,SILLAS[i])<70)l.push('k'+i)}return wsz?l:l.filter(j=>!Object.values(s.w).some(w=>w.j===j))}
+  function roboty(p,wsz){const s=st(),l=[];for(const n of [0,1])if(p==='chowaj'?!s.t[n]:s.t[n])l.push('t'+n);for(const i of SILLAS.keys()){const q=rzecz(i);if(p==='chowaj'?!s.k[i]&&!G.zajete(i)||q?.m==='z'&&!podDachem(q)&&odl(q,SILLAS[i])<60:q?.m==='z'&&odl(q,SILLAS[i])<70)l.push('k'+i)}return wsz?l:l.filter(j=>!Object.values(s.w).some(w=>w.j===j))}
   function doKlasy(i){const s=st(),l=s.k[i];if(l)lad().usunRzecz(l);s.k[i]=0}
   function host(dt){if((ht+=dt)<.35)return;const kr=ht;ht=0;const r=S().ref,p=pora();if(!p&&!r)return;const s=st();let zm=false;
     /* przed lekcją wszystko musi stać na miejscu, choćby ktoś zapomniał */
-    if(p!=='pada'&&p!=='chowaj'&&(S().h>9.05&&S().h<13)&&(s.k.some(Boolean)||s.t.some(Boolean))){for(let i=0;i<4;i++)if(s.k[i])doKlasy(i);s.t=[0,0];s.w={};zm=true}
+    if(p!=='pada'&&p!=='chowaj'&&(S().h>9.05&&S().h<13)&&(s.k.some(Boolean)||s.t.some(Boolean))){for(let i=0;i<SILLAS.length;i++)if(s.k[i])doKlasy(i);s.t=[0,0];s.w={};zm=true}
     /* krzesło odstawione przez kogoś przy swoim miejscu wskakuje na nie */
-    for(let i=0;i<4;i++){const q=rzecz(i);if(s.k[i]&&!q){s.k[i]=0;zm=true}else if(q?.m==='z'&&p!=='chowaj'&&p!=='pada'&&odl(q,SILLAS[i])<1.6){doKlasy(i);zm=true}}
+    for(let i=0;i<SILLAS.length;i++){const q=rzecz(i);if(s.k[i]&&!q){s.k[i]=0;zm=true}else if(q?.m==='z'&&p!=='chowaj'&&p!=='pada'&&odl(q,SILLAS[i])<1.6){doKlasy(i);zm=true}}
     for(const id in s.w){const w=s.w[id],q=npc[id],nies=lad().npc.uNpc(id),zle=!p||p==='pada'&&nies==null&&w.s==null||(p==='oddaj')!==!!w.do&&p!=='pada'||T()-w.od>1.6||G.cel(id)||!q||q.iz;
       if(zle){if(nies!=null)lad().npc.odloz(id);delete s.w[id];zm=true;continue}
       if(w.s!=null){if((T()-w.s)*GODZ>CZAS+.4){delete s.w[id];if(q.zaj?.cicho){q.zaj=null;q.mysl=0}zm=true}continue}
