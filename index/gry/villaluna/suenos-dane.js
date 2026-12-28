@@ -27,9 +27,13 @@ const LISTA='el naranjo:2.93|el queso:.18|el tronco:1.44:la madera;el palo|la ge
 export const RZECZY=Object.fromEntries(LISTA.split('|').map(q=>{const [es,s,t]=q.split(':');return[es,{s:+s,tez:t?t.split(';'):[]}]}));
 
 /* gdzie: [x, z], k – dokąd się patrzy, g – jak wysoko, h – która godzina jest we śnie, co – co jest inaczej (NASTROJE w suenos.js),
-   fin – spokojne zdarzenie na koniec (ZDARZENIA w suenos.js), zd – myśl, która mu towarzyszy */
+   v – jak szybko płynie się naprzód (1 – trochę), sw – światło obok rzeczy, gdy we śnie jest noc,
+   bez – słowa, które w tym śnie się nie pokazują, fin – spokojne zdarzenie na koniec (ZDARZENIA w suenos.js), zd – myśl, która mu towarzyszy */
 export const SNY=[
- {id:'naranjas',gdzie:[-38,34],k:-2.6,g:.10,h:8,co:'naranjas',bez:['la naranja','el naranjo'],fin:'gato',zd:['Un gato dormido encima de una naranja. Y nadie se cae.','Kot śpi na pomarańczy. I nikt nie spada.']}];
+ {id:'naranjas',gdzie:[-38,34],k:-2.6,g:.10,h:8,co:'naranjas',bez:['la naranja','el naranjo'],fin:'gato',zd:['Un gato dormido encima de una naranja. Y nadie se cae.','Kot śpi na pomarańczy. I nikt nie spada.']},
+ {id:'burbujas',gdzie:[-3,-11],k:.3,g:.10,h:9.5,co:'burbujas',fin:'patos',zd:['Mira, una pata con sus patitos. Van andando por el aire, tan tranquilos.','Patrz, kaczka z kaczątkami. Idą sobie po powietrzu, zupełnie spokojnie.']},
+ {id:'nieve',gdzie:[139.9,79.2],k:3.1,g:.10,h:10,co:'nieve',fin:'vaca',zd:['Nieva hacia arriba. Y esa vaca va en una nube.','Śnieg pada do góry. A ta krowa jedzie na chmurze.']},
+ {id:'luces',gdzie:[32.5,93],k:-2.3,g:.08,h:20.6,v:.15,sw:7,co:'luces',fin:'luciernagas',zd:['Las luciérnagas han dibujado un pato. Un pato enorme.','Świetliki narysowały kaczkę. Ogromną kaczkę.']}];
 /* pierwsza rzecz w pierwszym śnie i czasem później: osoba grająca pyta samą siebie */
 export const QUE=[['¿Cómo se llamaba esto?','Jak to się nazywało?'],['¿Y esto? Lo tengo en la punta de la lengua.','A to? Mam to na końcu języka.'],['Esto lo conozco.','To znam.']];
 /* druga osoba jeszcze śni */
