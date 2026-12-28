@@ -12165,6 +12165,17 @@ de quién es el aguacate|3
 por qué es roja la savia del drago|3
 qué hace una palmera aquí|3
 las flores con pico son pájaros|3
+nueve casas iguales cómo sabían cuál era la suya|3
+para qué servían esas piedras negras|3
+quién hizo el arco de piedra|3
+por qué hay heno en la casa de los mineros|3
+quién vivía en la casa de los juncos|3
+adónde se fueron los silleros|3
+quién rompió el aljibe grande|3
+qué es ese círculo de piedra tan grande|3
+adónde se fue la familia de higinio|3
+adónde se fueron los mineros|3
+qué se oye debajo del arco|3
 por qué hay una sábana colgada sobre el cañón|3
 para qué sirve el muro ancho del puente|3
 quién vivía en la casa de la puerta roja|3
@@ -19115,6 +19126,20 @@ es una botella
 el levante
 es el levante
 es un muro
+la era
+es una era
+el pedernal
+es un pedernal
+la enea
+es la enea
+es un azulejo
+la muela
+es una muela
+es una grieta
+es un arco
+es el musgo
+es una viga
+es el heno
 cómo se llama tu perro|3
 cómo se llama tu perro punto
 cómo se llama el perro|2

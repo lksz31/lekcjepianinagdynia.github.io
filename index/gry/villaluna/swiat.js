@@ -315,7 +315,8 @@ export function drzewo(rodz,x,z,s,k){const g=wzory()[rodz].clone();g.position.se
 /* drzewo, które stało tam, gdzie teraz jest woda, ścieżka albo skała, rośnie w najbliższym wolnym miejscu obok */
 const zajeteT=(x,z)=>nowe(x,z)&&(nadJaskinia(x,z,2)||lejD(x,z)[0]<1.7||bezTrawyKras(x,z)<1||odDrogi(x,z)<2.6||stromo(x,z)>.75||ziemia(x,z)<-1||bagD(x,z)<1.5||jezD(x,z)<2||!rosnieTu(x,z)||mokroD(x,z)<1.3);
 /* woda, bagno, leje i dach jaskini: tu nic nowego nie rośnie */export const podWoda=(x,z)=>nowe(x,z)&&(nadJaskinia(x,z,2)||lejD(x,z)[0]<1.7||bagD(x,z)<1.5||jezD(x,z)<2||mokroD(x,z)<1.3||!rosnieTu(x,z));
-const zajeteN=(x,z)=>zajeteT(x,z)||wykop(x,z)&&(odDrogi(x,z)<3||stromo(x,z)>.7||Math.max(Math.abs(x-152)-3.6,Math.abs(z-33.6)-4.6)<1.6);
+/* nowe domy na górze i ścieżka po grzbiecie: drzewo, które tu stało, przesuwa się o krok */const GORA3=[[-39,82,4],[-39,90,4],[-39,98,4.4],[-39,106,4],[-37.6,94,2.4],[39,58,4.8],[131.4,87.4,4],[178,-12,6.6],[173.9,-3.5,6.4],[183.4,-6,2.6],/* z drzwi cortijo widać młyn */[157.6,31.4,3],[166.2,13.5,3]],gora3=(x,z)=>GORA3.some(([a,b,r])=>Math.hypot(x-a,z-b)<r)||x>155&&x<180&&z>-20&&z<26&&odDrogi(x,z)<2.3;
+const zajeteN=(x,z)=>zajeteT(x,z)||gora3(x,z)||wykop(x,z)&&(odDrogi(x,z)<3||stromo(x,z)>.7||Math.max(Math.abs(x-152)-3.6,Math.abs(z-33.6)-4.6)<1.6);
 function naSuchym(x,z){if(!zajeteN(x,z))return[x,z];for(let r=1;r<26;r+=.75)for(let i=0;i<14;i++){const a=i*.449+r,X=x+Math.cos(a)*r,Z=z+Math.sin(a)*r;if(!zajeteN(X,Z)&&!DRZEWA.some(d=>Math.hypot(d.x-X,d.z-Z)<3.2))return[X,Z]}return[x,z]}
 const wolne=(x,z,m=2.6)=>odDrogi(x,z,1)>m&&stromoS(x,z)<.6&&Math.hypot(x,z)>32&&Math.max(Math.abs(x+42)-13,Math.abs(z-64)-11)>1.5&&[[-50,16,15],[15,42,9],[-15,38,9],[-15,55,9],[16,60,9],[31,24,9],[152,-34,11],[140,66,9],[-10,66,4],[JAMA.x,JAMA.z,9]].every(([a,b,r])=>Math.hypot(x-a,z-b)>r);
 export function rosliny(){
@@ -344,7 +345,7 @@ export function rosliny(){
   // płoty: ogród cioci, pole, zagroda
   plot([[-31.5,55.5],[-52.5,55.5],[-52.5,73.5],[-31.5,73.5],[-31.5,65.5]]);plot([[-31.5,60.5],[-31.5,55.5]]);slowoC('la valla','płot',-42,H(-42,55.5)+.7,55.5,.7);slowoC('el campo','pole',-42,H(-42,66)+.1,66,3);
   // kopy siana i strach na wróble
-  for(const [x,z] of [[-29,79],[-56,60],[-57.5,64]]){daj('kolor',new THREE.SphereGeometry(1.3,18,12).scale(1,.95,1),x,H(x,z)+.5,z,0,0,0,0xd8b45a);daj('kolor',new THREE.ConeGeometry(.8,.9,16),x,H(x,z)+1.8,z,0,0,0,0xcfa84e);przeszkody.push({x,z,r:1.3})}slowoC('el heno','siano',-29,H(-29,79)+.9,79,1.2);
+  for(const [x,z] of [[-56,60],[-57.5,64]]){daj('kolor',new THREE.SphereGeometry(1.3,18,12).scale(1,.95,1),x,H(x,z)+.5,z,0,0,0,0xd8b45a);daj('kolor',new THREE.ConeGeometry(.8,.9,16),x,H(x,z)+1.8,z,0,0,0,0xcfa84e);przeszkody.push({x,z,r:1.3})}
   w(macierz(-51,H(-51,57),57,.7),()=>{daj('drewno',walec(.04,.05,2,7),0,1,0);daj('drewno',klocek(1.5,.06,.06),0,1.35,0);daj('kolor',klocek(.6,.7,.25),0,1.2,0,0,0,0,0x9c3a2e);for(const q of [-1,1])daj('kolor',klocek(.45,.2,.2),q*.5,1.38,0,0,0,0,0x9c3a2e);daj('kolor',kula(.2)(),0,1.78,0,0,0,0,0xe8d0a0);daj('kolor',walec(.36,.38,.03,20),0,1.92,0,0,0,0,0xd8b45a);daj('kolor',walec(.15,.2,.2,18),0,2.02,0,0,0,0,0xd8b45a);przeszkoda(0,0,.3);slowo('el espantapájaros','strach na wróble',0,1.5,0,.6,2.3)});
   // ule
   for(let i=0;i<3;i++){const x=-64+i*1.5,z=24+i*.5;w(macierz(x,H(x,z),z,.6),()=>{daj('drewno',klocek(.7,.08,.6),0,.35,0);for(const a of [-1,1])daj('drewno',klocek(.06,.35,.5),a*.28,.17,0);for(let j=0;j<5;j++){const t=new THREE.TorusGeometry(.30-j*.045,.065,8,22);t.rotateX(Math.PI/2);daj('kolor',t,0,.46+j*.1,0,0,0,0,0xd8a848)}daj('kolor',kula(.12)(),0,.95,0,0,0,0,0xd8a848);przeszkoda(0,0,.4)})}slowoC('la abeja','pszczoła',-62.5,H(-62.5,24.5)+1,24.5,.6);

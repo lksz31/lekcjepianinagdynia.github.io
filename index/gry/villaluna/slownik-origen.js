@@ -813,6 +813,10 @@ el ave del paraíso|strelicja (kwiat i roślina)|dosłownie „ptak raju”: kwi
 el drago|smokowiec, drzewo smocze|łac. draco „smok”
 la savia|sok drzewa|łac. sapa „moszcz, sok”
 la piedra de sal|kamień do lizania dla owiec, bryła soli|piedra: łac. petra; sal: łac. sal
+la era|klepisko, okrągły plac do młócenia|łac. area „wolny plac”
+el pedernal|krzemień|łac. petrinalis „kamienny”, od petra
+la enea|pałka wodna, do plecenia krzeseł|arab. an-na‘ya
+la helada|mróz, przymrozek|od helar, łac. gelare „marznąć”
 el aljibe|podziemny zbiornik na deszczówkę|arab. al-dżubb „studnia, dół”
 el áloe|aloes|łac. aloe, z greki
 la franja|pas, pasek|franc. frange „frędzle”

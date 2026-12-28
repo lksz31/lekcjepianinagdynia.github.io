@@ -336,6 +336,17 @@ Hasta mañana.|mañana|jutro|hasta adiós
 ¿Por qué es roja la savia del drago?|la savia|sok drzewa|savia roja drago
 ¿Qué hace una palmera aquí?|la palmera|palma (drzewo)|palmera aquí hace
 ¿Las flores con pico son pájaros?|el ave del paraíso|strelicja|flores pico pájaros
+Nueve casas iguales. ¿Cómo sabían cuál era la suya?|igual|taki sam|casas iguales sabían
+¿Para qué servían esas piedras negras?|el pedernal|krzemień|piedras negras servían
+¿Quién hizo el arco de piedra?|el arco|łuk|quién hizo arco piedra
+¿Por qué hay heno en la casa de los mineros?|el heno|siano|heno casa mineros
+¿Quién vivía en la casa de los juncos?|la enea|pałka wodna|quién vivía casa juncos
+¿Adónde se fueron los Silleros?|el mueble|mebel|adónde fueron Silleros
+¿Quién rompió el aljibe grande?|la gota|kropla|rompió aljibe grande
+¿Qué es ese círculo de piedra tan grande?|la era|klepisko|qué es círculo piedra
+¿Adónde se fue la familia de Higinio?|la helada|mróz|adónde fue familia Higinio
+¿Adónde se fueron los mineros?|cavar|kopać|adónde fueron mineros
+¿Qué se oye debajo del arco?|aburrirse|nudzić się|oye debajo arco
 ¿Por qué hay una sábana colgada sobre el cañón?|la sábana|prześcieradło|sábana colgada cañón
 ¿Para qué sirve el muro ancho del puente?|el mulo|muł|muro ancho puente
 ¿Quién vivía en la casa de la puerta roja?|la puerta roja|czerwone drzwi|vivía casa puerta roja quién
