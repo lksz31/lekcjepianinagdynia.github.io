@@ -263,7 +263,7 @@ export function wies(){
   // tablica Alby na rynku: ostatni, niczyj szyld
   w(macierz(3.4,0,-9.6,-.35),()=>{for(const q of [-1,1])daj('drewno',walec(.06,.07,2.3,8),q*1.1,1.15,0,0,0,0,KOL.ciemne);daj('drewno',klocek(2.4,.08,.3),0,2.32,0,0,0,0,KOL.ciemne);szyld('alba',0,1.65,.06,2);przeszkoda(-1.1,0,.2);przeszkoda(1.1,0,.2);sciana(-1.1,0,1.1,0,.1);slowo('el letrero','szyld',0,1.65,.1,.6,2.4)});
   kram({x:-6.6,z:9.6,k:2.5,kol:0xc8402e,f:stragan});
-  cuesta(B);monte();
+  cuesta(B);monte(B);
   // warsztat Pedra
   dom(0,0,{...B,izba:izba('pedro',{podl:[0xb89468]}),X:31,Z:24,Y:.8,RY:-2.35,sz:7,wy:3.6,gl:5.4,dx:-1.4,okna:[[1.5,1.8,{kwiaty:0}]],kol:0xf4e2c4,pas:0x7a5a3c,drzwi:0x5a6a50,okien:0x5a6a50,slowa(){szyld('llave',1.4,3.0,2.84,1.7);drzwi('pedro',-1.4);w(macierz(1.4,0,3.9),()=>{stol(1.7,.7,.82);daj('metal',klocek(.05,.03,.4),-.4,.87,0,.4,0,0,0xaab4bc);daj('drewno',walec(.02,.02,.32,8).rotateZ(Math.PI/2),.2,.87,.1,.3,0,0,0xb98a5a);daj('metal',klocek(.09,.07,.16),.36,.88,.05,.3,0,0,0x6a7076);sciana(-.8,0,.8,0,.35);slowo('el martillo','młotek',.28,.9,.08,.22);slowo('la herramienta','narzędzie',-.4,.9,0,.25)});for(let i=0;i<10;i++)daj('kora',walec(.13,.14,1.7,9).rotateX(Math.PI/2),3.0+(i%4)*.27-(i>7?0:i>3?.0:0),.15+(i/4|0)*.24,3.1,0,0,0,0xb09a80);slowo('la madera','drewno',3.4,.4,3.4,.6,1);sciana(2.8,3.1,3.9,3.1,.7);w(macierz(-3.1,0,3.5),()=>{daj('kora',walec(.3,.34,.55,12),0,.27,0,0,0,0,0xa89478);daj('drewno',walec(.02,.025,.7,7),.1,.85,0,0,0,-.5,0xb98a5a);daj('metal',klocek(.05,.14,.22),-.03,.6,0,0,0,-.5,0x9aa4ac);przeszkoda(0,0,.4);slowo('el hacha','siekiera',.1,.8,0,.4,1.3)})}});
   // zieleń w miasteczku
