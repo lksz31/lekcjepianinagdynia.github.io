@@ -105,9 +105,11 @@ export function stworzPytania(G){
     if(ma(/ (tont[oa]|fe[oa]|idiota|estupid[oa]|mentiros[oa]|ladron|callate|odio) /)&&!pyta&&ma(/ (eres|callate|te odio|tu) /))return O(z(['Eso no ha sido muy amable.','Vaya. Mejor me voy a mis cosas.','Las palabras también pesan, ¿sabes?'],id,rozm),{lub:-1,bo:'Porque duele, aunque sea una palabra pequeña'});
     if(ma(/ (guap[oa]|simpatic[oa]|amable|bonit[oa]|genial|list[oa]) /)&&ma('eres','que'))if(!n)return O(z(['¡Anda! Gracias.','Eso se lo dirás a todo el pueblo.','Se me van a poner rojas las orejas.'],id,rozm),{lub:.6});
     if(ma('te quiero','me caes bien','somos amigos','amigo','amiga')&&!os)return O(lubie>2?'Y tú a mí. Ven cuando quieras.':'Vamos despacio, ¿vale? Pero gracias.',{lub:.3});
+    // stopnie uliczki, Bruno, gołębie: przed rodziną, bo w pytaniu bywa «el perro de Quique» albo «la ropa de tu madre»
+    {const k=W.slyszy?.(t);if(k)return O(k)}
     // o sobie
     {const k=oKrewnych(id,t,os,pyta);if(k)return O(k+(/ (tu|tus|tienes) /.test(t)?wraca('¿Y tu familia?',.3):''),{temat:null,bo:'La familia es la familia'})}
-    /* dom nr 10 i stopnie uliczki (palomeros-dane.js) */{const k=W.slyszy?.(t);if(k)return O(k)}if(ma(/ (cuantos|cuantas) .*(escalones|peldanos|escaleras) .*(cuesta|calle|hay) /))return O(W.esc||'Ciento treinta y dos, creo. Quique los cuenta todos los días.');
+    /* dom nr 10 i stopnie uliczki (palomeros-dane.js) */if(ma(/ (cuantos|cuantas) .*(escalones|peldanos|escaleras) .*(cuesta|calle|hay) /))return O(W.esc||'Ciento treinta y dos, creo. Quique los cuenta todos los días.');
     if(ma(/ (quien|quienes) .*(numero diez|palomeros|casa de las palomas|casa del palomar) /))return O(W.diez||'Los Palomeros: Salvador, Nuria y Quique. Él es de aquí y ha vuelto esta primavera.');
     if(ma('cuantos anos tienes','que edad','tu edad'))return O(`${W.edad}.`+wraca('¿Y tú?'),{bo:'Porque el tiempo no pregunta'});
     if(ma('de donde eres','de donde vienes','naciste','donde naciste'))return O(`${W.de}.`+wraca('¿Y tú, de dónde vienes?'),{pyt:'origen'});
