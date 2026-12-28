@@ -1,4 +1,4 @@
-Do scalenia: 40b2fe7d2cdf3ced35e307b008dda18277f237df (krok 1: całe zaproszenie od początku do końca). Niesprawdzone: iPad, prawdziwe łącze między dwoma urządzeniami, odpowiedzi prawdziwym głosem.
+Do scalenia: 804a17b8e5865b01236c03f1c2033d1c9a807ca2 (krok 1: całe zaproszenie od początku do końca). Niesprawdzone: iPad, prawdziwe łącze między dwoma urządzeniami, odpowiedzi prawdziwym głosem.
 
 # Zaproszenia nad jezioro (Z-A8, część 2), gałąź `claude/villaluna-jezioro`
 
