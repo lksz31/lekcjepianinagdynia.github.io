@@ -13,14 +13,15 @@ import {PRAL} from './zapasy.js';
 import {LUSTRO,wJeziorze} from './bano.js';
 import {porywy} from './wiatr.js';
 import {mokro} from './zajecia.js';
+import {nubes,CH} from './nubes.js';import {BURZA} from './nubes-dane.js';import {GODZ} from './czas.js';
 const {THREE,V,kl,gl,mix,rng,dotyk,spokojnie,MOKRO,nieboU,scena,kam,ciala}=X,{sin,cos,PI,min,max,abs,floor,hypot,sqrt,random}=Math;
 const los=(a,b=0)=>{let h=Math.imul(a*7919+b*104729+17|0,2654435761);h^=h>>>15;h=Math.imul(h,2246822519);return((h^h>>>13)>>>0)/4294967296};
 const lagodny=(u)=>u*u*(3-2*u),fala=(t,n)=>{const i=floor(t);return mix(los(i,n),los(i+1,n),lagodny(t-i))};
 /* pada 0–1, chm 0–1 zachmurzenie od deszczu, baza −.3…+.25 zwykłe chmury danego dnia, mok 0–1 mokra ziemia, kal 0–1 kałuże, tecza 0–1, burza 0|1 */
 export const pogoda={pada:0,chm:0,baza:0,mok:0,kal:0,tecza:0,burza:0,blysk:0,idzie:null};
-export function pogodaO(dz,h,o={}){const T=dz*24+h,d=deszcz(dz,h);o.pada=d.pada;o.idzie=d.idzie;o.chm=o.mok=o.kal=o.tecza=o.burza=0;o.od=null;
-  for(const D of [dz-1,dz,dz+1]){const r=deszczDnia(D);if(!r)continue;const przed=r.od-T,po=T-r.do;if(przed>3||po>9)continue;
-    o.chm=max(o.chm,przed>0?gl(2.6,.25,przed):po>0?gl(1.35,.02,po):1);if(przed>0)continue;
+export function pogodaO(dz,h,o={}){const T=dz*24+h,d=deszcz(dz,h);o.pada=d.pada;o.idzie=d.idzie;o.chm=o.mok=o.kal=o.tecza=o.burza=o.podmuch=0;o.od=o.wieza=null;
+  for(const D of [dz-1,dz,dz+1]){const r=deszczDnia(D);if(!r)continue;const przed=r.od-T,po=T-r.do;if(przed>3||po>9)continue;if(r.moc>BURZA&&przed<1.9&&po<1.6)o.wieza=r.od;/* wał mija wieś tuż przed ulewą, a z nim zimny podmuch */if(r.moc>BURZA&&przed>0)o.podmuch=gl(.62,.30,przed);
+    o.chm=max(o.chm,przed>0?(r.moc>BURZA?gl(1.05,.06,przed)/* burza: ciemno robi się dopiero pod wieżą */:gl(2.6,.25,przed)):po>0?gl(1.35,.02,po):1);if(przed>0)continue;
     const t=min(T,r.do)-r.od,u=max(0,po);o.mok=max(o.mok,gl(0,.22,t)*(1-gl(.6,5.5,u)));o.kal=max(o.kal,(.35+.65*r.moc)*gl(.08,.8,t)*(1-gl(1,7.5,u)));if(r.moc>.74){o.burza=po<0?1:0;o.od=r.od}
     if(po>0)o.tecza=max(o.tecza,gl(.12,.34,po)*(1-gl(.95,1.5,po)))}
   o.baza=-.30+.55*fala(dz+h/24,3)*(.7+.3*fala(T/2.3,5));o.tecza*=gl(38,31,Math.asin(kl(ciala.slo.value.y,-1,1))*180/PI)*gl(-1,3,Math.asin(kl(ciala.slo.value.y,-1,1))*180/PI);return o}
@@ -79,7 +80,7 @@ export const kaluza=(x,z)=>MOKRO.uKa.value<.02?0:kl((nK(x*.36,z*.36)*.52+nK(x*.9
 function posiej(b){const k=Math.atan2(-kam.matrixWorld.elements[8],-kam.matrixWorld.elements[10])+(random()-.5)*2.3,o=1+9*sqrt(random()),x=kam.position.x+sin(k)*o,z=kam.position.z+cos(k)*o;b.t=0;if(podDachem(x,z,kam.position.y-1)){b.t=1;b.T=.12;return}const [y,w]=gdzie(x,z);if(abs(y-kam.position.y)>7){b.t=1;b.T=.2;return}
   Object.assign(b,{x,y,z,w,T:w?.45+random()*.35:.20+random()*.10,r:w?.05+random()*.09:.035+random()*.03,l:random()})}
 /* ---------- błyskawica ---------- */
-let grom=null,gromP=null,ostSlot=-1;const SLOT=.26;
+let grom=null,gromP=null,ostSlot=-1,ostSr=null;const glowna=()=>(nubes.stan.burze||[]).reduce((a,q)=>!a||q.r>a.r?q:a,null);const SLOT=.26;
 function zbudujGrom(){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(900*3),3));grom=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:new THREE.Color(5,5.6,7.5),transparent:true,depthWrite:false,fog:false,side:THREE.DoubleSide,forceSinglePass:true}));grom.frustumCulled=false;grom.visible=false;grom.renderOrder=91;scena.add(grom)}
 /* zygzak od chmur do ziemi z kilkoma gałęziami; dalej od nas jest po prostu mniejszy */
 function narysujGrom(n,az,dal){const r=rng(n*31+7),p=grom.geometry.attributes.position,a=p.array;let i=0;const bok=V(cos(az),0,-sin(az)),O=V(kam.position.x+sin(az)*dal,0,kam.position.z+cos(az)*dal),nic=(x,y,X_,Y_,g0,g1)=>{const dx=X_-x,dy=Y_-y,d=hypot(dx,dy)||1,nx=-dy/d,ny=dx/d,P=(u,v,g)=>{a[i++]=O.x+bok.x*(u+nx*g);a[i++]=v+ny*g;a[i++]=O.z+bok.z*(u+nx*g)};if(i>880*3)return;P(x,y,-g0);P(x,y,g0);P(X_,Y_,g1);P(x,y,-g0);P(X_,Y_,g1);P(X_,Y_,-g1)};
@@ -94,7 +95,7 @@ export function stworzLluvie({ja,P,S,wewn,jaskinia,gram,noc,zapisz,poznaj,doSieb
   const dzwiek=(p,wn,dach,js)=>{const t=js?0:1,f=wn?1500:11500,o=wn?.42:1,m=p*p*.55+p*.45;D.F.ust(.17*max(0,m-.12)*o*t,.8,{f,pan:-.35});D.F2.ust(.12*max(0,m-.12)*o*t,.8,{f,pan:.4,v:.93});D.S.ust(.085*min(1,p*2.2)*o*t,.8,{f,pan:.45});D.S2.ust(.07*min(1,p*2.2)*o*t,.8,{f,pan:-.5,v:1.06});D.T.ust((wn||dach?.20:0)*m*t,.5,{f:wn?2600:8000})};
   return{stan:pogoda,
     /* zanim policzy się światło: pogoda na tę chwilę */
-    ustaw(dz,h){pogodaO(dz,h,pogoda);if(!gram()){pogoda.pada=pogoda.chm=pogoda.mok=pogoda.kal=pogoda.tecza=pogoda.burza=0;pogoda.baza=0}nieboU.uCm.value=chmur();nieboU.uTc.value=pogoda.tecza;MOKRO.uMo.value=pogoda.mok;MOKRO.uKa.value=pogoda.kal;MOKRO.uPd.value=pogoda.pada;ciala.chm=pogoda.chm;mokro.jest=pogoda.mok>.25;porywy.dod=.14*pogoda.chm*(pogoda.pada?1:pogoda.idzie===null?.2:1)+(pogoda.burza?.24:.08)*pogoda.pada;
+    ustaw(dz,h){pogodaO(dz,h,pogoda);if(!gram()){pogoda.pada=pogoda.chm=pogoda.mok=pogoda.kal=pogoda.tecza=pogoda.burza=pogoda.podmuch=0;pogoda.baza=0;pogoda.wieza=null}nubes.menu=gram()?0:1;nubes.sucho=gram()?gl(-.27,-.295,pogoda.baza):0;nieboU.uCm.value=chmur();nieboU.uTc.value=pogoda.tecza;MOKRO.uMo.value=pogoda.mok;MOKRO.uKa.value=pogoda.kal;MOKRO.uPd.value=pogoda.pada;ciala.chm=pogoda.chm;mokro.jest=pogoda.mok>.25;porywy.dod=.14*pogoda.chm*(pogoda.pada?1:pogoda.idzie===null?.2:1)+(pogoda.burza?.24:.08)*pogoda.pada+.42*pogoda.podmuch*(1-pogoda.pada);
       const m=X.mat.dach;m.color.setScalar(1-.36*pogoda.mok);m.roughness=mix(m.userData.r??=m.roughness,.42,pogoda.mok)},
     zmienia:()=>pogoda.chm>.004&&pogoda.chm<.996,
     /* rozświetlenie całego obrazu przez błyskawicę */
@@ -108,6 +109,7 @@ export function stworzLluvie({ja,P,S,wewn,jaskinia,gram,noc,zapisz,poznaj,doSieb
       /* burza: w każdym kawałku zegara najwyżej jeden piorun, wszędzie o tej samej chwili */
       if(pogoda.burza&&gram()){const T=S().dz*24+S().h-pogoda.od,s=floor(T/SLOT),w=T/SLOT-s,kiedy=.15+.6*los(s,1);if(s!==ostSlot&&w>kiedy&&w<kiedy+.12){ostSlot=s;const n=floor(pogoda.od)*100+s;if(los(n,2)<.82){const dal=700+2600*los(n,3)**1.3,az=PI+(los(n,4)-.5)*3.6;if(!grom)zbudujGrom();if(!spokojnie){narysujGrom(n,az,dal);gromT=.42;bl=mix(1.5,.45,(dal-700)/2600)*(js?0:1)}
             const e=kam.matrixWorld.elements,g=mix(.62,.20,(dal-700)/2600)*(wn?.55:1)*(js?.25:1);if(!document.hidden)graj('trueno',g,{za:dal/343,nr:dal>2000?2:los(n,5)<.5?0:1,pan:(sin(az)*e[0]+cos(az)*e[2])*.6,lp:mix(7000,1100,(dal-700)/2600)*(wn?.5:1),v:.9+los(n,6)*.15});if(gram()&&!P.truenoR&&dal<2200)setTimeout(()=>raz('truenoR','Un trueno. La tormenta está cerca.','el trueno','grzmot'),dal/343*1000+900)}}}
+      this.wSrodku(js,wn);
       if(gromT>0){gromT-=dt;grom.visible=gromT>0&&!wn&&!js;grom.material.opacity=kl(gromT/.30,0,1)}pogoda.blysk=bl>.01?(bl*=Math.exp(-dt*7.5)):bl=0;
       const widac=p>.01&&gram()&&!js;if(!sKr){if(!widac)return;zbudujKrople();zbudujBryzgi()}sKr.visible=widac;sBr.visible=widac&&!wn;if(!widac)return;
       const K=kam.position,w=X.wiatrU.value,k=1.15;uKr.uK.value.copy(K);uKr.uW.value.set(sin(k)*(.7+1.5*w),0,cos(k)*(.7+1.5*w));const s=uKr.uS.value;s.x=(s.x+uKr.uW.value.x*dt)%690;s.z=(s.z+uKr.uW.value.z*dt)%690;s.y=(s.y+9.5*dt)%(264*CIAG);
@@ -115,6 +117,11 @@ export function stworzLluvie({ja,P,S,wewn,jaskinia,gram,noc,zapisz,poznaj,doSieb
       if(hypot(K.x-sx,K.z-sz)>1.5){sx=K.x;sz=K.z;if(!dachy)zbierzDachy();const l=dachy.map(d=>[max(0,hypot(d.x-K.x,d.z-K.z)-max(d.a,d.b)),d]).sort((a,b)=>a[0]-b[0]);for(let i=0;i<NAJ;i++){const d=l[i]?.[1];if(d&&l[i][0]<34){uA.value[i].set(d.x,d.z,d.c,d.s);uB.value[i].set(d.a,d.b,d.y,0)}else uB.value[i].set(0,0,-999,0)}}
       if(sBr.visible){const {A,B}=sBr.userData,n=floor(NB*(.25+.75*p));uBr.uSp.value=mix(.42,.62,p)*mix(1,.55,noc());let ile=14;for(let i=0;i<NB;i++){const b=bryzgi[i];b.t+=dt/b.T;if(b.t>=1){if(i<n&&ile-->0)posiej(b);else b.t=1}if(b.t>=1){B.setX(i,1);continue}A.setXYZW(i,b.x,b.y,b.z,b.r);B.setXYZW(i,b.t,b.w,b.l,0)}A.needsUpdate=B.needsUpdate=true}
       if(p>.3&&!wn)raz('lluviaR','Está lloviendo. Huele a tierra mojada.','la lluvia','deszcz')},
+    /* błyski w środku wieży: widać je z daleka, zanim zacznie padać, i jeszcze gdy burza odchodzi. Z zegara, więc u obu osób w tej samej chwili */
+    wSrodku(js,wn){const v=CH.uBl_.value;v.w=0;if(pogoda.wieza===null||!gram()||js)return;const T=S().dz*24+S().h-pogoda.wieza,s=floor(T/.085),t=((T/.085-s)-.25)*.085*GODZ,n=floor(pogoda.wieza)*131+s;if(los(n,11)>.62||t<0)return;const g=glowna();if(!g)return;
+      const d=hypot(g.x,g.z)||1,bliz=d<g.r*1.4,az=bliz?los(n,12)*6.28:Math.atan2(g.x,g.z)+(los(n,12)-.5)*1.3*Math.atan(g.r/d),el=bliz?.5+los(n,13)*.6:Math.atan(g.top*(.25+.5*los(n,13))/d);v.set(sin(az)*cos(el),sin(el),cos(az)*cos(el),0);
+      if(!spokojnie)v.w=(Math.exp(-t*7)+.8*(t>.34?Math.exp(-(t-.34)*5):0))*(.75+.35*los(n,14));
+      if(s!==ostSr){ostSr=s;if(t<.5&&los(n,15)<.45&&!document.hidden)graj('trueno',mix(.16,.05,kl(d/16,0,1))*(wn?.5:1),{za:min(22,1.5+d*1000/343),nr:2,pan:sin(az-Math.atan2(-kam.matrixWorld.elements[8],-kam.matrixWorld.elements[10]))*-.5,lp:mix(900,380,kl(d/16,0,1)),v:.85+los(n,16)*.12})}},
     /* do zdjęć i do czytania w widoku: deszcz przed nami, najbliższe kałuże, chmura i tęcza */
     kadr(){const l=[],e=kam.matrixWorld.elements,f=V(-e[8],0,-e[10]).normalize(),K=kam.position,wn=wewn();if(ja.jask||jaskinia())return l;const d=(es,pl,x,y,z,r,dal,o={})=>{const p=V(x,y,z);l.push({es,pl,p,r,q:p,dal,...o})};
       if(pogoda.pada>.12)d('la lluvia','deszcz',K.x+f.x*6+f.z*1.6,K.y+.5,K.z+f.z*6-f.x*1.6,.8,30,{duch:1});

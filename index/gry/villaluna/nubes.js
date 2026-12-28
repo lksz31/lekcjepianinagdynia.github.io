@@ -104,10 +104,10 @@ const KOD_SKLAD=`precision highp float;varying vec2 vUv;uniform sampler2D tA,tB;
     float f=smoothstep(.3,.8,c.z);vec2 K=mix(vec2(t.x*t.x-t.y*t.y,2.*t.x*t.y)*smoothstep(.04,.30,ost),vec2(v.x*v.x-v.y*v.y,2.*v.x*v.y),f);K=mix(K,vec2(-1.,0.),smoothstep(.15,.5,c.w)*(1.-c.x*.6));
     float sila=clamp(max(length(K)*smoothstep(.08,.5,c.x),c.w),0.,1.);oK=vec4(K*.5+.5,sila,clamp(ost*1.6,0.,1.));gl_FragColor=c;}`;
 const pusta=new THREE.DataTexture(new Uint8Array([128,128,0,0]),1,1);pusta.needsUpdate=true;
-/* to czytają: niebo (silnik.js) i malarstwo.js. uBl_: skąd i jak mocno błyska w środku chmury */
-export const CH={tCh:nieboU.tCh,tCk:{value:pusta},uBl_:{value:new THREE.Vector4(0,1,0,0)}};
-export const nubes={wlacz:1,stan:{},okres:2.4,pelne:0,buduj,CH,U,odswiez(){Tost=null},get mat(){return mM}};
-let A=null,B=null,C=null,skl=null,mM=null,mS=null,sc=null,km=null,tr=null,kaf=-1,Ta=0,Tb=0,Tc=0,doK=0,odS=9,Tost=null,tempo=1/80;
+/* to czytają: niebo (silnik.js) i malarstwo.js. uBl_: skąd i jak mocno błyska w środku chmury (ustawia lluvia-obraz.js); uHa: halo, jasny pierścień 22 stopnie od słońca w mlecznej zasłonie */
+export const CH={tCh:nieboU.tCh,tCk:{value:pusta},uBl_:{value:new THREE.Vector4(0,1,0,0)},uHa:{value:0}};
+export const nubes={wlacz:1,/* 0–1: jak bardzo zwykłe chmury dnia znikają, bo niebo ma być czyste */sucho:0,/* poza grą (menu) niebo jest zwyczajne, bez deszczu */menu:0,stan:{},okres:2.4,pelne:0,buduj,CH,U,odswiez(){Tost=null},get mat(){return mM}};
+let bylM=0;let A=null,B=null,C=null,skl=null,mM=null,mS=null,sc=null,km=null,tr=null,kaf=-1,Ta=0,Tb=0,Tc=0,doK=0,odS=9,Tost=null,tempo=1/80;
 const rys=(m,c,w=0)=>{tr.material=m;rend.setRenderTarget(c,w);rend.render(sc,km)};
 function buduj(){if(A)return;const e=rend.getRenderTarget(),ac=rend.autoClear;rend.autoClear=false;
   sc=new THREE.Scene();km=new THREE.OrthographicCamera(-1,1,1,-1,0,1);tr=new THREE.Mesh(new THREE.BufferGeometry().setAttribute('position',new THREE.Float32BufferAttribute([-1,-1,0,3,-1,0,-1,3,0],3)).setAttribute('uv',new THREE.Float32BufferAttribute([0,0,2,0,0,2],2)));tr.frustumCulled=false;sc.add(tr);
@@ -116,7 +116,7 @@ function buduj(){if(A)return;const e=rend.getRenderTarget(),ac=rend.autoClear;re
   A=cel(SZ,WY);B=cel(SZ,WY);C=cel(SZ,WY);skl=cel(SZ,WY,{count:2});mM=mk(KOD,U);mS=mk(KOD_SKLAD,uK);CH.tCh.value=skl.textures[0];CH.tCk.value=skl.textures[1];rend.setRenderTarget(e);rend.autoClear=ac}
 zawczasu('nubes',buduj);
 /* chmury na godzinę T (liczoną od początku gry) */
-function przygotuj(T){const dz=floor(T/24),o=nieboO(dz,T-dz*24,nubes.stan);U.uF.value.set(sin(o.az),cos(o.az));const s=ciala.slo.value,m=ciala.ksi.value;/* świeci to, co akurat widać: słońce albo księżyc */U.uS.value.copy(s.y>-.05?s:m);if(U.uS.value.y<.02)U.uS.value.y=.02;U.uS.value.normalize();
+function przygotuj(T){const dz=floor(T/24),o=nieboO(nubes.menu?1:dz,T-dz*24,nubes.stan);if(!o.rozb){const s=1-nubes.sucho;o.cu*=s;o.ci*=s;o.st*=s}U.uF.value.set(sin(o.az),cos(o.az));const s=ciala.slo.value,m=ciala.ksi.value;/* świeci to, co akurat widać: słońce albo księżyc */U.uS.value.copy(s.y>-.05?s:m);if(U.uS.value.y<.02)U.uS.value.y=.02;U.uS.value.normalize();
   /* wiatr na górze: 14 km na godzinę gry, w tę samą stronę co front */const d=(T*14)%4032;U.uWi.value.set(-sin(o.az)*d,-cos(o.az)*d);
   const w=(u,a,b,c)=>u.value.set(a,kl(b,-900,900),kl(c,-900,900));w(U.uCi,o.ci,o.ciOd,o.ciDo);w(U.uCs,o.cs,o.csOd,o.csDo);w(U.uAs,o.as,o.asOd,o.asDo);w(U.uNs,o.ns,o.nsOd,o.nsDo);w(U.uDe,o.des,o.desOd,o.desDo);U.uCu.value.set(o.cu,max(.2,o.wys),0);U.uSt.value.set(o.st,o.stOd);U.uWa.value.set(o.wal,o.walS);
   const l=o.burze.sort((a,b)=>hypot(a.x,a.z)-hypot(b.x,b.z)).slice(0,BU);U.uIB.value=l.length;{const g=o.burze.filter(q=>q.top>3.4).sort((a,b)=>b.r-a.r)[0];if(g){const d=hypot(g.x,g.z)||1;U.uPo.value.set(g.x/d,g.z/d,cos(min(1.5,Math.atan((g.r*1.5+(o.burza?13:3))/d))),kl((g.top-3)/3,0,1))}else U.uPo.value.w=0}l.forEach((q,i)=>{U.uA.value[i].set(q.x,q.z,q.top,q.r);U.uB.value[i].set(q.kow,0,q.des,q.n);U.uC.value[i].set(q.wzd||1,q.w,0,0)});return o}
@@ -125,30 +125,32 @@ function kafel(c,i){const x=i%KX,y=floor(i/KX),w=SZ/KX,h=WY/KY;c.scissorTest=tru
 function cala(c,T){przygotuj(T);for(let i=0;i<ILE;i++)kafel(c,i);rend.getContext().flush()}
 /* T: godziny od początku gry, dt: sekundy. Wołane raz na klatkę, gdy widać niebo */
 nubes.licz=(dt,T)=>{if(!nubes.wlacz)return;if(!A)buduj();const e=rend.getRenderTarget(),ac=rend.autoClear;rend.autoClear=false;
-  if(Tost!==null&&dt>0&&T>Tost&&T-Tost<.2)tempo=mix(tempo,kl((T-Tost)/dt,1/400,1/8),.05);const skok=Tost===null||T<Tost-.001||T-Tost>.25;Tost=T;
+  if(Tost!==null&&dt>0&&T>Tost&&T-Tost<.2)tempo=mix(tempo,kl((T-Tost)/dt,1/400,1/8),.05);if(bylM!==nubes.menu){bylM=nubes.menu;Tost=null}const skok=Tost===null||T<Tost-.001||T-Tost>.25;Tost=T;
   if(skok){Ta=T;cala(A,T);Tb=T+nubes.okres*tempo;cala(B,Tb);kaf=-1;odS=9;nubes.pelne++}
   /* pogoda i światło ustawiają się raz, przed pierwszym kaflem, żeby cała mapa była z jednej chwili */
   if(kaf<0){Tc=max(Tb,T)+nubes.okres*tempo;const o=przygotuj(Tc);nubes.okres=o.wal>.01||o.burza&&o.x>-1.2&&o.y<.6?1.5:2.4;kaf=0;doK=0}
   if(kaf<ILE){doK+=ILE*dt/(nubes.okres*.92);let n=min(3,floor(doK));while(n-->0&&kaf<ILE){kafel(C,kaf++);doK--}}
   if(kaf>=ILE&&T>=Tb){const a=A;A=B;B=C;C=a;Ta=Tb;Tb=Tc;kaf=-1;odS=9}
+  {const o=nubes.stan,d=ciala.slo.value.y;CH.uHa.value=mix(CH.uHa.value,(o.cs||0)*(1-(o.as||0)*(o.asOd<-6?1:0))*kl((d-.12)*6,0,1),min(1,dt*.5))}
   if((odS+=dt)>.11){odS=0;uK.tA.value=A.texture;uK.tB.value=B.texture;uK.uM.value=kl((T-Ta)/max(1e-6,Tb-Ta),0,1);rys(mS,skl)}
   rend.setRenderTarget(e);rend.autoClear=ac};
 /* ---------- malowanie: jedno pociągnięcie pędzla na chmurze ---------- */
-export const KOD_CHMUR=`uniform sampler2D tCh,tCk;uniform vec4 uBl_;${KOD_UV}
+export const KOD_CHMUR=`uniform sampler2D tCh,tCk;uniform vec4 uBl_;uniform float uHa;${KOD_UV}
   /* cztery odcienie od brzucha po słoneczny brzeg; osobno dzień, niskie słońce (po jego stronie i naprzeciwko) i noc */
   vec3 rampa(float g,vec3 a,vec3 b,vec3 c,vec3 d){return g<.30?mix(a,b,smoothstep(.02,.30,g)):g<.62?mix(b,c,smoothstep(.30,.62,g)):mix(c,d,smoothstep(.62,.90,g));}
   /* zas: ile nieba zasłania chmura w tym miejscu */
   vec3 naChmurze(vec3 ni,vec3 w,vec4 r,out float zas){vec4 q=textureLod(tCh,uvCh(w),0.);float y=max(w.y,0.);zas=q.x;if(q.x+q.w<.012)return ni;
-    float st=.5+.5*dot(normalize(w.xz+1e-5),normalize(uSlo.xz+1e-5)),nis=smoothstep(.36,.05,uSlo.y)*smoothstep(-.22,-.06,uSlo.y),g=q.y+(r.z-.5)*mix(.13,.05,q.z)+(step(.86,r.x)-step(.86,r.w))*mix(.05,.02,q.z);
+    float st=.5+.5*dot(normalize(w.xz+1e-5),normalize(uSlo.xz+1e-5)),nis=smoothstep(.36,.05,uSlo.y)*smoothstep(-.22,-.06,uSlo.y),g=q.y+(r.z-.5)*mix(.13,.03,smoothstep(.1,.5,q.z))+(step(.86,r.x)-step(.86,r.w))*mix(.05,.0,smoothstep(.1,.5,q.z));
     vec3 k=rampa(g,vec3(.215,.255,.345),vec3(.475,.530,.640),vec3(.765,.815,.905),vec3(.990,.988,.965));
     if(nis>.01){/* niskie słońce świeci chmurom od spodu */float od=smoothstep(.45,1.,st),gz=clamp(g+nis*.16*od*smoothstep(.55,.10,y),0.,1.);vec3 z=mix(rampa(gz,vec3(.200,.205,.350),vec3(.400,.385,.570),vec3(.790,.590,.680),vec3(.985,.815,.745)),rampa(gz,vec3(.250,.200,.320),vec3(.560,.370,.480),vec3(.945,.560,.440),vec3(1.,.850,.560)),od);k=mix(k,z,nis);}
     if(uNoc>.01)k=mix(k,rampa(g,vec3(.020,.028,.066),vec3(.052,.076,.150),vec3(.125,.170,.300),vec3(.300,.375,.550)),uNoc);
-    k*=.965+.07*r.x;/* daleko nad horyzontem chmura bierze barwę powietrza */k=mix(k,ni,smoothstep(.13,.0,y)*.34);
+    k*=mix(.965+.07*r.x,.985+.03*r.x,smoothstep(.1,.5,q.z));/* daleko nad horyzontem chmura bierze barwę powietrza */k=mix(k,ni,smoothstep(.13,.0,y)*.34);
     /* równe warstwy (stratus, nimbostratus) są szare, nie błękitne */k=mix(k,vec3(dot(k,vec3(.3,.59,.11)))*vec3(.985,1.,1.035)*.90,smoothstep(.12,.35,q.z)*smoothstep(.88,.62,q.y)*(1.-nis*.45)*.66);
     /* błysk w środku chmury: rozświetla ją od wewnątrz, najmocniej tam, gdzie jest gruba */
     if(uBl_.w>.01){float b=smoothstep(.55,1.,dot(w,uBl_.xyz))*uBl_.w*q.x*(1.-.45*g);k=mix(k,vec3(.86,.88,1.),clamp(b*(.75+.5*r.y),0.,.95));}
     /* kłąb ma brzeg: pociągnięcie jest chmurą albo niebem; włókna i zasłony prześwitują */
-    float a=mix(smoothstep(.22,.62,q.x+(r.x-.5)*.30),q.x*(.86+.28*r.y),smoothstep(.15,.6,q.z));vec3 o=mix(ni,k,clamp(a,0.,1.));
+    float a=mix(smoothstep(.22,.62,q.x+(r.x-.5)*.30),mix(q.x*(.86+.28*r.y),1.,smoothstep(.55,.90,q.x)),smoothstep(.15,.6,q.z));vec3 o=mix(ni,k,clamp(a,0.,1.));
+    if(uHa>.01){float c=dot(w,uSlo);/* czerwonawy brzeg od środka, biały na zewnątrz */o+=vec3(.20,.175,.15)*uHa*smoothstep(.9455,.932,c)*smoothstep(.888,.922,c)*smoothstep(.10,.45,q.x)*smoothstep(.6,.85,q.y)*(.75+.5*r.y);}
     /* smugi deszczu pod chmurą */
     if(q.w>.012){vec3 d=mix(mix(vec3(.36,.415,.515),vec3(.58,.63,.70),r.z*.6+.2*q.y),vec3(.060,.080,.140),uNoc);d=mix(d,mix(d,vec3(.80,.58,.52),.45),nis*st*.7);o=mix(o,d*(.95+.1*r.x),clamp(q.w*(.70+.6*r.y),0.,.93)*(1.-.55*a*smoothstep(.02,.10,y)));}
     return o;}
