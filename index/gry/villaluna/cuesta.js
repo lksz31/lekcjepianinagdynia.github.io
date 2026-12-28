@@ -2,7 +2,7 @@
    Gdzie co stoi: cuesta-uklad.js. Zderzenia: sc (w układzie domu) i mury uliczki; podłoga pod nogami: naCuescie i pod(). */
 import * as X from './silnik.js';
 import * as W from './swiat.js';
-import {ETAP,ODC,DOL,GORA,SLEPA,UCIETA,PLACYK,STOPIEN,DOMY,OSUW} from './cuesta-uklad.js';
+import {ETAP,ODC,DOL,GORA,SLEPA,UCIETA,PLACYK,STOPIEN,DOMY,OSUW,przyUliczce} from './cuesta-uklad.js';
 import {lina} from './most.js';import {CANO,GRUPY} from './cuesta-recuerdos.js';
 const {THREE,V,mix,rng,w,tu,macierz,daj,klocek,walec,toczony,korona,pek,dom,H,luk,okno,przeszkody,cele}=X,{sin,cos,PI,abs,min,max,hypot}=Math;
 const r=rng(1983),K=(...c)=>c[r()*c.length|0],kam=(j=1)=>new THREE.Color(K(0xd8caa8,0xcdbd9a,0xe2d6b8,0xc2b28e,0xd3c7ad,0xbfb49c)).multiplyScalar(j*(.86+r()*.2)),BIEL=0xf4eee0;
@@ -42,7 +42,7 @@ function uliczka(ODCINKI,plac,od=0,do_=99){
         KAWALKI.push([A,B,(a.y+b.y)/2,O.a+'_'+bok]);const ha=dal(a),hb=dal(b),nx=-(a.tz+b.tz)/2*bok,nz=(a.tx+b.tx)/2*bok;
         if(zb){if(hypot(mx_-WEJ[0],mz-WEJ[1])<.72||wDzialce(mx_+a.tz*bok*.35,mz-a.tx*bok*.35,.05)){KAWALKI.pop();continue}/* przy domach i działkach mur jest niski, żeby było widać, co za nim */const nis=wDzialce(mx_+a.tz*bok*.9,mz-a.tx*bok*.9,1.3)?.62:2.4,g=(h,y)=>y+kl(h-y+.05,.30,nis);mur(A,B,a.y-.3,b.y-.3,g(ha,a.y),g(hb,b.y),nx,nz,.36,2)}
         else{if(wDzialce(mx_+a.tz*bok*.6,mz-a.tx*bok*.6,.1)){KAWALKI.pop();continue}const sz_=O.n===0?.9:.74;mur(A,B,a.y-.15,b.y-.15,a.y+sz_,b.y+sz_,nx,nz,.34);/* lico od doliny */const da=min(ha,a.y)-.4,db=min(hb,b.y)-.4;mur([A[0]-nx*.18,A[1]-nz*.18],[B[0]-nx*.18,B[1]-nz*.18],max(da,a.y-3.4),max(db,b.y-3.4),a.y+.5,b.y+.5,-nx,-nz,.3,0)}}}}
-  if(plac){const {x,z,y,r:R}=PLACYK;for(let i=0;i<90;i++){const a=i*2.4,q=R*.97*Math.sqrt((i+.5)/90);daj('gladki',ciosany(.44,.14,.40,.22,'y'),x+sin(a)*q,y-.07+(r()-.5)*.012,z+cos(a)*q,a,0,0,kam(.86))}}
+  if(plac){const {x,z,y,r:R}=PLACYK;/* bruk w kręgach, bez płyt tam, gdzie leży już uliczka */for(let k=0;k<6;k++){const q=k*.37,n=k?Math.round(2*PI*q/.42):1,f=r()*6;for(let i=0;i<n;i++){const a=f+i/n*2*PI,X_=x+sin(a)*q,Z=z+cos(a)*q,u=przyUliczce(X_,Z);if(q>R||u&&u[0]<u[2].sz/2-.06&&u[3]>.02&&u[3]<u[2].L-.02)continue;daj('gladki',ciosany(k?2*PI*q/n-.02:.40,.14,.35,.07,'y',.022),X_,y-.07+(r()-.5)*.01,Z,a,0,0,kam(.86))}}}
   if(plac){const q=SLEPA.w(SLEPA.L-.05);mur([80.35,q.z+.1],[82.95,q.z+.2],q.y-.4,q.y-.4,q.y+.9,q.y+.9,0,-1,.42);W.sciany.push({x1:80.35,z1:q.z+.1,x2:82.95,z2:q.z+.2,r:.21,yy:q.y+.6,yr:1.6})}}
 /* mury uliczki do zderzeń: kolejne kawałki, które idą prawie prosto, łączą się w jeden */
 const KAWALKI=[];function zderzenia(){let o=null;for(const [A,B,y,t] of KAWALKI){const k=Math.atan2(B[0]-A[0],B[1]-A[1]);if(o&&o.t===t&&hypot(o.x2-A[0],o.z2-A[1])<.12&&abs(Math.sin(k-o.k))<.16&&o.n<3){o.x2=B[0];o.z2=B[1];o.yy=(o.y0+y)/2+.6;o.yr=abs(y-o.y0)/2+1.9;o.n++;continue}o={x1:A[0],z1:A[1],x2:B[0],z2:B[1],r:.17,yy:y+.6,yr:1.9,y0:y,k,t,n:1};W.sciany.push(o)}}
