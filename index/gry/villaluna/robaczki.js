@@ -32,8 +32,8 @@ export const blotka=l=>{BL=l};
 /* mury i myszy ze stałych miejsc (siedliska-dane.js): na jednym murze w słońcu siedzi jaszczurka, a po deszczu sunie ślimak */
 for(const [x,z] of MYSZY)WYDEPTANE.push([x,z,.5]);
 function zasiedl(){const wpis=(n,M,nr,jest,lezy)=>{const p=V().setFromMatrixPosition(M);LISTA.push({n,M,x:p.x,y:p.y,z:p.z,c:{p:p.clone(),r:WZORY[n][2]},wl:1,lezy,f:abs(p.x*7.3+p.z*3.1)%6.283,widac:0,nr,jest})},Y=V(),t=V(),X=V();
-  MURY.forEach(([x,y,z,a,b,c],i)=>{for(const n of ['lagartija','caracol']){Y.set(a,b,c).normalize();/* głowa w górę, w bok albo w dół muru */const k=(h3(i,n.length,2)-.5)*(n==='lagartija'?5.2:2.6);t.set(0,1,0).addScaledVector(Y,-Y.y);if(t.lengthSq()<.05)t.set(1,0,0).addScaledVector(Y,-Y.x);t.normalize();X.crossVectors(Y,t);t.multiplyScalar(cos(k)).addScaledVector(X,sin(k));X.crossVectors(Y,t);const e=(n==='caracol'?.42:0);
-    wpis(n,new THREE.Matrix4().makeBasis(X,Y,t).scale(V(1,1,1).multiplyScalar(.85+.25*h3(i,5,n.length))).setPosition(x+a*.004+X.x*e,y+b*.004+X.y*e*.1,z+c*.004+X.z*e),'m'+n[0]+i,(g,h)=>naMurze(n,i,g,h))}});
+  MURY.forEach(([x,y,z,a,b,c],i)=>{for(const n of ['lagartija','caracol']){Y.set(a,b,c).normalize();/* głowa w górę, w bok albo w dół muru */const k=(h3(i,n.length,2)-.5)*(n==='lagartija'?5.2:2.6);t.set(0,1,0).addScaledVector(Y,-Y.y);if(t.lengthSq()<.05)t.set(1,0,0).addScaledVector(Y,-Y.x);t.normalize();X.crossVectors(Y,t);t.multiplyScalar(cos(k)).addScaledVector(X,sin(k));X.crossVectors(Y,t);
+    wpis(n,new THREE.Matrix4().makeBasis(X,Y,t).scale(V(1,1,1).multiplyScalar(.85+.25*h3(i,5,n.length))).setPosition(x+a*.004,y+b*.004,z+c*.004),'m'+n[0]+i,(g,h)=>naMurze(n,i,g,h))}});
   MYSZY.forEach(([x,z,k],i)=>wpis('raton',macierz(x,ziemia(x,z)+.004,z,k),'y'+i,g=>mysz(i,g),1))}
 const KR=1.15;
 const mokra=(x,z)=>woda(x,z,ziemia(x,z)),woda=(x,z,y)=>y<MORZE+.1||z>-66&&abs(x-srodekRzeki(z))<10&&y<lustroRzeki(z)+.1||x>10&&x<92&&z>45&&z<92&&(jezD(x,z)<.2||bagD(x,z)<.1);

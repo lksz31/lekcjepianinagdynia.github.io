@@ -21,11 +21,11 @@ const PIASEK=E(.12,'cangrejo cangrejo mosca'),BLOTO=E(.5,'lombriz gusano lombriz
 const SIEDL={
   brzeg:{rano:E(.18,'rana rana caracol libelula'),dzien:E(.17,'rana rana libelula'),noc:E(.20,'rana rana rana babosa'),mokro:E(.26,'rana rana caracol babosa'),deszcz:E(.22,'rana rana caracol')},
   laka:{rano:E(.24,'escarabajo escarabajo caracol mariquita'),dzien:E(.28,'escarabajo escarabajo escarabajo mosca saltamontes'),noc:E(.22,'grillo grillo escarabajo'),mokro:E(.26,'lombriz caracol escarabajo babosa'),deszcz:E(.18,'lombriz caracol')},
-  trawa:{rano:E(.24,'caracol mariquita saltamontes arana babosa'),dzien:E(.27,'saltamontes saltamontes mariquita mariposa oruga'),noc:E(.26,'grillo grillo grillo arana babosa'),mokro:E(.30,'caracol caracol caracol babosa mariquita'),deszcz:E(.22,'caracol caracol lombriz babosa')},
+  trawa:{rano:E(.24,'caracol mariquita saltamontes arana babosa'),dzien:E(.25,'saltamontes saltamontes mariquita mariposa oruga arana'),noc:E(.17,'grillo grillo arana babosa escarabajo'),mokro:E(.28,'caracol caracol babosa lombriz mariquita'),deszcz:E(.22,'caracol caracol lombriz babosa')},
   kwiaty:{rano:E(.26,'mariquita caracol oruga'),dzien:E(.32,'mariposa mariposa mariquita saltamontes'),noc:E(.18,'grillo arana'),mokro:E(.28,'caracol mariquita babosa'),deszcz:E(.18,'caracol babosa')},
   las:{rano:E(.20,'babosa oruga escarabajo arana'),dzien:E(.20,'escarabajo ciempies arana oruga'),noc:E(.20,'ciempies babosa escarabajo'),mokro:E(.28,'babosa caracol ciempies lombriz'),deszcz:E(.20,'babosa caracol lombriz')},
-  gaj:{rano:E(.18,'caracol mariquita saltamontes'),dzien:E(.20,'saltamontes mariposa arana oruga'),noc:E(.24,'grillo grillo escarabajo'),mokro:E(.30,'caracol caracol babosa lombriz'),deszcz:E(.20,'caracol lombriz')},
-  ziemia:{rano:E(.14,'escarabajo caracol arana'),dzien:E(.13,'saltamontes escarabajo arana'),noc:E(.17,'grillo escarabajo ciempies'),mokro:E(.22,'lombriz lombriz caracol ciempies'),deszcz:E(.18,'lombriz caracol')},
+  gaj:{rano:E(.18,'caracol mariquita saltamontes'),dzien:E(.20,'saltamontes mariposa arana oruga'),noc:E(.17,'grillo grillo escarabajo arana'),mokro:E(.28,'caracol caracol babosa lombriz'),deszcz:E(.20,'caracol lombriz')},
+  ziemia:{rano:E(.14,'escarabajo caracol arana'),dzien:E(.13,'saltamontes escarabajo arana'),noc:E(.13,'grillo escarabajo ciempies arana'),mokro:E(.20,'lombriz lombriz caracol ciempies'),deszcz:E(.18,'lombriz caracol')},
   droga:{rano:E(.07,'escarabajo caracol'),dzien:E(.06,'escarabajo saltamontes'),noc:E(.08,'escarabajo grillo'),mokro:E(.18,'lombriz caracol'),deszcz:E(.14,'lombriz caracol')},
   bloto:{rano:BLOTO,dzien:BLOTO,noc:BLOTO_N,mokro:BLOTO_N,deszcz:BLOTO_N},piasek:{rano:PIASEK,dzien:PIASEK,noc:PIASEK,mokro:PIASEK,deszcz:PIASEK},bruk:{rano:BRUK,dzien:BRUK,noc:BRUK,mokro:BRUK_M,deszcz:BRUK_M}};
 {let n=1;for(const k in SIEDL)for(const p in SIEDL[k])SIEDL[k][p].nr??=n++}
@@ -46,9 +46,10 @@ export function siedlisko(x,z,y,blota,woda){if(!kwiaty)spisz();const m=mokroD(x,
 /* stali mieszkańcy murków, pni i poboczy (slowa.js) też mają swoje pory; kogo tu nie ma, ten jest zawsze */
 const PORY={caracol:'rano noc mokro deszcz',babosa:'rano noc mokro deszcz',lombriz:'noc mokro deszcz',lagartija:'dzien',mariposa:'dzien',libelula:'rano dzien',avispa:'dzien',saltamontes:'rano dzien',mosca:'rano dzien',grillo:'noc',mariquita:'rano dzien noc mokro',oruga:'rano dzien noc mokro',arana:'rano dzien noc mokro'};
 export const maPore=(n,kl,st)=>kl==='bloto'||!PORY[n]||PORY[n].includes(st);
-/* mur nr i: jaszczurka, gdy grzeje w niego słońce (albo grzało przed chwilą), ślimak, gdy jest mokro */
-export function naMurze(n,i,{st,d},h){if(n==='lagartija'){if(st==='mokro'||st==='deszcz'||h<8.4||h>20.3||h3(i,d,3)>.72)return false;const m=MURY[i][6],g=floor(h)-7;return m[g]==='1'||m[g-1]==='1'&&h%1<.6}
+/* mur nr i: jaszczurka, gdy grzeje w niego słońce (albo grzało przed chwilą), ślimak, gdy jest mokro; nigdy oboje naraz, bo to ten sam sprawdzony kawałek muru */
+export function naMurze(n,i,{st,d},h){if(n==='lagartija'){if(st!=='dzien'||h3(i,d,3)>.72)return false;const m=MURY[i][6],g=floor(h)-7;return m[g]==='1'||m[g-1]==='1'&&h%1<.6}
   return h3(i,d,8)<(st==='mokro'||st==='deszcz'?.62:st==='rano'||st==='noc'?.20:0)}
 /* mysz: w dzień rzadko, po zmroku częściej */
 export const mysz=(i,{st,d})=>h3(i,d,14)<(st==='noc'?.8:st==='deszcz'?.1:.35);
+/* do prób (narzedzia/zwierzeta.cjs) */export const TABELA=SIEDL;
 export const zabyKolo=p=>ZABY.reduce((a,b)=>hypot(a[0]-p.x,a[1]-p.z)<hypot(b[0]-p.x,b[1]-p.z)?a:b);
