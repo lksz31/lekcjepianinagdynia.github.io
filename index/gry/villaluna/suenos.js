@@ -1,0 +1,118 @@
+/* Sny (życzenie OP: „w nocy mają nam się przypominać słowa, mamy mieć sny”). Po zaśnięciu w łóżku, za zamkniętymi powiekami, sen układa się z prawdziwego
+   miejsca gry o innej porze: coś jest w nim odmienione, a rzeczy, których słowa mają wrócić, podpływają po kolei i czekają, aż się je nazwie na głos. Potem jedno
+   spokojne zdarzenie i powieki opadają. Nikt niczego nie liczy i nie ma jak przegrać. Budzi krok, Escape albo «quiero despertarme».
+   We dwoje każda osoba śni swoje: sen widać tylko na jej urządzeniu, a dla drugiej leży ona w łóżku.
+   Słowa wybiera i ocenia vuelven.js; słowo, przy którym nikt się nie odezwał, nie jest pomyłką i nic się w nim nie zmienia.
+   Miejsca, słowa i zdania: suenos-dane.js. Wycinanie rzeczy ze świata: suenos-rzeczy.js. Kto i kiedy śpi: sen.js. */
+import * as X from './silnik.js';
+import * as W from './swiat.js';
+import {REKA} from './pismo.js';
+import {pogodaO} from './lluvia-obraz.js';
+import {Kot,POZY} from './gatos-model.js';
+import {SNY,RZECZY,QUE,SIGUE} from './suenos-dane.js';
+import {wytnij,kandydaci,posprzataj,wyrzuc} from './suenos-rzeczy.js';
+const {THREE,V,scena,czas,daj,grupa,kl,mix,gl}=X,{sin,cos,PI,abs,min,max,hypot,atan2,exp,floor}=Math;
+const ILE=4,PISTA=9,WIECEJ=14,SLOWO=19,PO_SLOWIE=6,LIMIT=105,CW=896,CH=200;
+const los=l=>l[Math.random()*l.length|0],kat=a=>atan2(sin(a),cos(a)),odc=(a,b)=>{const s=sin(a*127.1+b*311.7)*43758.5453;return s-floor(s)};
+/* „ce” z „cesta”: spółgłoski z początku i pierwsza samogłoska */
+const poczatek=s=>(s.match(/^[^aeiouáéíóú]*(?:(?<=q)u|(?<=g)u(?=[eiéí]))?[aeiouáéíóú]/i)||[s.slice(0,2)])[0];
+const NIEWIE=/^(pues |uy |mmm )*(no (lo )?s[eé]|ni idea|no me acuerdo|no me sale|c[oó]mo se (llama|dice)|una pista|ayuda)\b/i,BUDZI=/\b(despertar(me)?|despi[eé]rta(me)?|me despierto)\b/i;
+/* bryła z silnika jako [siatka, materiał], do rysowania w wielu miejscach naraz */
+const bryla=f=>{const m=grupa(f).children[0];return[m.geometry,m.material]};
+
+/* ---------- co jest inaczej ---------- */
+const _o=new THREE.Object3D();
+const NASTROJE={
+  /* pomarańcze odrywają się od drzew i wolno idą w górę jak balony */
+  naranjas(D){const n=34,[g,m]=bryla(()=>{daj('gladki',new THREE.SphereGeometry(1,20,14),0,0,0,0,0,0,0xee7a10);daj('kolor',new THREE.CylinderGeometry(.05,.09,.10,7),0,1.0,0,0,0,0,0x5c7a34)}),I=new THREE.InstancedMesh(g,m,n);I.frustumCulled=false;I.castShadow=true;I.receiveShadow=true;
+    const l=[...Array(n)].map((_,i)=>{const a=D.k0+(odc(i,1)-.5)*1.7,d=5+odc(i,2)*19;return{x:D.x0+sin(a)*d,z:D.z0+cos(a)*d,r:.10+.34*odc(i,3)**2,v:.16+.16*odc(i,4),f:odc(i,5)*11}});for(const q of l)q.y=W.ziemia(q.x,q.z)+.6;
+    return{g:I,tyk(t){l.forEach((q,i)=>{const H=11,y=(q.f+t*q.v)%H,s=q.r*gl(0,1.4,y)*gl(H,H-2,y);_o.position.set(q.x+.35*sin(t*.3+i),q.y+y,q.z+.35*cos(t*.23+i*2));_o.rotation.set(.3*sin(t*.4+i),t*.2+i,.2*cos(t*.3+i));_o.scale.setScalar(max(.0001,s));_o.updateMatrix();I.setMatrixAt(i,_o.matrix)});I.instanceMatrix.needsUpdate=true}}}};
+
+/* ---------- spokojne zdarzenia: buduj(D) → {g, T – ile trwa, p – na co patrzeć, tyk(t, dt)} ---------- */
+const przed=(D,d,bok,y)=>{const k=D.k0+bok;return V(D.c.x+sin(k)*d,D.c.y+y,D.c.z+cos(k)*d)};
+const ZDARZENIA={
+  /* kot śpi na wielkiej pomarańczy, która mija nas na wysokości oczu */
+  gato(){const g=new THREE.Group(),po=grupa(()=>daj('gladki',new THREE.SphereGeometry(.50,32,22).scale(1,.92,1),0,0,0,0,0,0,0xee7a10)),k=new Kot('kremowa',{s:1.75});k.g.position.set(.05,.425,.02);k.g.rotation.y=1.1;g.add(po,k.g);k.p={...POZY.spi,L:POZY.spi.L.map(l=>[...l])};
+    return{g,T:12.5,p:V(),start(D){this.a=przed(D,4.6,.42,-2.6);this.b=przed(D,3.7,0,-.22);this.c=przed(D,6.2,-.40,2.4)},tyk(t,dt){const u=t/this.T,e=gl(0,.42,u),f=gl(.62,1,u);g.position.lerpVectors(this.a,this.b,e).lerp(this.c,f);g.position.y+=.05*sin(t*1.1);g.rotation.set(.05*sin(t*.8),-.35+t*.055,.06*sin(t*.63));k.ustaw(k.p,czas.value,dt);this.p.copy(g.position)}}}};
+
+export function stworzSuenos({P,S,ja,kam,npc,vuelven,Sluch,sluchaj,mik,trafia,Slownik,Lektor,DZ,doSiebie,zapisz,dotyk,otwarte,gUI}){
+  let D=null,moj=null,pole=null,napis=null;const spok=X.spokojnie;
+  /* ---------- słowo w powietrzu: początek, całe słowo albo to, co gra usłyszała ---------- */
+  function buduj(){if(napis)return;const c=document.createElement('canvas');c.width=CW;c.height=CH;const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;const m=new THREE.Mesh(new THREE.PlaneGeometry(1,CH/CW),new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,depthTest:false,toneMapped:false}));m.visible=false;m.renderOrder=3;gUI().add(m);napis={c,t,m,a:0,cel:0,txt:''}}
+  function pisz(txt,slabo){buduj();const n=napis;if(!txt){n.cel=0;return}n.cel=slabo?.62:1;if(n.txt===txt+!!slabo)return;n.txt=txt+!!slabo;const g=n.c.getContext('2d');g.clearRect(0,0,CW,CH);let px=124;do{px-=4;g.font=`700 ${px}px ${REKA}`}while(g.measureText(txt).width>CW*.92&&px>40);g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';g.strokeStyle='rgba(28,34,62,.78)';g.lineWidth=px*.17;g.shadowColor='rgba(28,34,62,.55)';g.shadowBlur=18;g.strokeText(txt,CW/2,CH/2);g.shadowBlur=0;g.fillStyle='#fff6dc';g.fillText(txt,CW/2,CH/2);n.t.needsUpdate=true}
+  function rysujNapis(dt){const n=napis;if(!n)return;n.a+=(n.cel-n.a)*(1-exp(-dt*(n.cel>n.a?5:3)));if(!n.cel&&n.a<.02){n.m.visible=false;n.a=0;n.txt='';return}n.m.visible=n.a>.01;n.m.material.opacity=n.a;
+    /* zawsze pod rzeczą, tak szerokie, żeby zmieściło się na telefonie */const q=D?.akt?.o||D?.ost;if(!q)return;const p=q.g.position,d=p.distanceTo(kam.position),sz=min(1.9,2*d*Math.tan(kam.fov*PI/360)*kam.aspect*.80);n.m.scale.setScalar(sz);n.m.position.set(p.x,p.y-q.pol-.10-sz*CH/CW*.5,p.z);n.m.quaternion.copy(kam.quaternion)}
+  /* ---------- słuchanie ---------- */
+  const slucham=()=>moj&&Sluch.ktoSlucha()===moj;
+  function nasluch(){if(slucham())return;sluchaj((t,k)=>{slysz(t,k);return false},mik(),()=>D?.akt?[D.akt.es,...RZECZY[D.akt.es].tez,'no lo sé']:[]);moj=Sluch.ktoSlucha()}
+  function cisza(){if(slucham())Sluch.konczy(moj);moj=null;if(pole&&document.activeElement===pole)pole.blur()}
+  const lematy=t=>t.toLowerCase().replace(/[^\p{L} ]+/gu,' ').trim().split(/\s+/).flatMap(x=>Slownik.znajdz(x).map(h=>h.l));
+  /* „los huevos” i „un huevo” są tak samo dobre jak „el huevo” */
+  const dobrze=(t,es,pis)=>[es,...RZECZY[es].tez].some(q=>trafia(t,q,pis))||t.some(x=>x.split(/\s+/).length<4&&lematy(x).includes(es));
+  function slysz(t,koniec,pis){if(!D||D.faz!=='sen'||!t?.[0])return false;D.mowa=czas.value;if(t.some(x=>BUDZI.test(x))&&koniec){budzi();return true}const A=D.akt;if(!A)return false;
+    if(A.st!=='czeka'&&A.st!=='slowo')return false;if(dobrze(t,A.es,pis)){nazwane(A);return true}if(!koniec)return false;A.prob++;if(t.some(x=>NIEWIE.test(x))){A.pista?pokazSlowo(A):podpowiedz(A);return true}
+    /* to, co gra usłyszała: widać przez chwilę, bez skreśleń */if(A.st==='czeka'){pisz(t[0].slice(0,34),1);A.obce=czas.value+1.8}return false}
+  /* ---------- pisanie bez mikrofonu ---------- */
+  function pisanie(){if(!D?.akt)return;if(!pole){pole=document.createElement('input');Object.assign(pole,{lang:'es',autocomplete:'off',autocapitalize:'off',spellcheck:false,maxLength:40,enterKeyHint:'go'});pole.setAttribute('aria-label','¿Cómo se llama esto en español?');pole.style.cssText='position:fixed;left:0;bottom:0;width:2px;height:2px;padding:0;border:0;opacity:0;font-size:16px;pointer-events:none';document.body.append(pole);
+      const w=()=>{if(D?.akt?.st==='czeka'||D?.akt?.st==='slowo'){D.mowa=czas.value;D.akt.obce=czas.value+60;pisz((pole.value||'')+'|')}};pole.oninput=w;pole.onfocus=w;pole.onblur=()=>{pole.value='';if(D?.akt?.obce)D.akt.obce=czas.value};
+      pole.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter'){e.preventDefault();const t=pole.value.trim();if(!t)return pole.blur();pole.value='';if(slysz([t],true,1))pole.blur()}else if(e.key==='Escape'){e.preventDefault();pole.blur()}}}
+    pole.focus({preventScroll:true})}
+
+  /* ---------- rzeczy ---------- */
+  /* prawdziwa wielkość tylko trochę widać we śnie: gwóźdź jest jak bochenek, a fontanna jak stół */
+  const naSen=s=>kl(.86*(s/.6)**.30,.50,1.35);
+  function wytnijSlowo(w){const wz=RZECZY[w.es],om=new Set(Object.values(npc).map(q=>q.b?.m).filter(Boolean));for(const c of kandydaci(w.es).slice(0,3)){let r=null;try{r=wytnij(c.p,c.r,om)}catch(e){console.warn('sueños: '+w.es,e)}if(!r)continue;if(r.s>wz.s*1.45||r.s<wz.s*.65){wyrzuc(r.g);continue}
+      const g=new THREE.Group(),o=new THREE.Group(),sk=naSen(r.s)/r.s;g.rotation.order='YXZ';o.add(r.g);r.g.scale.setScalar(sk);r.g.traverse(m=>{m.frustumCulled=false});g.add(o);g.visible=false;scena.add(g);return{...w,g,o,pol:r.w*sk*.5,f:Math.random()*6,k:Math.random()*6}}return null}
+  /* podpływa z głębi, staje przed oczami i czeka; z: przesunięcie w bok, żeby nie stać idealnie na środku */
+  const BOK=[-.05,.06,-.03,.05,0];
+  function gdzieCzeka(i,p){const k=D.k0+BOK[i%5],d=kam.aspect<1?3.5:3.0;return p.set(D.c.x+sin(k)*d,D.c.y+D.s.g*d+.10,D.c.z+cos(k)*d)}
+  function nastepna(){const o=D.rz.shift();if(!o)return false;const i=D.nr++;o.g.visible=true;D.akt={es:o.es,o,i,st:'plynie',t:0,tc:0,prob:0,pista:0,obce:0,a:przed(D,9,(i%2?-1:1)*.35,-1.3)};D.skret={k:D.k0+BOK[i%5],t:0};if(D.nr===1&&!P.sue.n||Math.random()<.28){const q=!P.sue.n&&D.nr===1?QUE[0]:los(QUE);D.mysl=[q,1.3]}return true}
+  const krotko=(es,n)=>{const m=es.match(/^(el|la|los|las) (.*)$/),r=m?m[1]+' ':'',s=m?m[2]:es;return r+(n?s.slice(0,Math.ceil(s.length*.6)):poczatek(s))+'…'};
+  function podpowiedz(A){A.pista=max(1,A.pista);A.tc=max(A.tc,PISTA);A.obce=0;pisz(krotko(A.es,A.pista>1))}
+  function nazwane(A){const byloSlowo=A.st==='slowo';A.st='dobrze';A.t=0;A.obce=0;pisz(A.es);DZ.slowo();cisza();/* słowo, któremu jeszcze nie pora wracać, od tego nie odsunie się dalej */if(!byloSlowo&&(A.o.pora||A.pista))vuelven.wynik(A.es,A.pista?1:2)}
+  function pokazSlowo(A){if(A.st!=='czeka')return;A.st='slowo';A.t=0;A.obce=0;pisz(A.es);if(A.prob)vuelven.wynik(A.es,0);const t=Lektor.powie?.(A.es,'ja');if(t)Lektor.mow(t,'ja')}
+  function tykRzeczy(dt){const A=D.akt,_p=D._p;
+    if(A){const o=A.o,g=o.g;A.t+=dt;gdzieCzeka(A.i,_p);
+      if(A.st==='plynie'){const e=gl(0,2.3,A.t);g.position.lerpVectors(A.a,_p,e);o.sk=mix(.35,1,e);if(A.t>1.5&&!slucham()&&!Lektor.trwa())nasluch();if(A.t>=2.3){A.st='czeka';A.t=0}}
+      else g.position.lerp(_p,1-exp(-dt*3));
+      if(A.st==='czeka'){/* póki ktoś mówi, pisze albo ma coś otwartego, czas stoi */const cicho=czas.value-D.mowa>2.2&&!otwarte();if(cicho)A.tc+=dt;if(A.obce&&czas.value>A.obce){A.obce=0;A.pista?pisz(krotko(A.es,A.pista>1)):pisz('')}
+        if(!A.obce){if(A.tc>PISTA&&!A.pista)podpowiedz(A);else if(A.tc>WIECEJ&&A.pista<2){A.pista=2;pisz(krotko(A.es,1))}else if(A.tc>SLOWO)pokazSlowo(A)}if(!otwarte()&&!slucham()&&A.t>.5&&!Lektor.trwa())nasluch()}
+      else if(A.st==='slowo'&&A.t>PO_SLOWIE&&czas.value-D.mowa>1.5){A.st='odlot';A.t=0;pisz('');cisza()}
+      if(A.st==='dobrze'&&A.t>2.1||A.st==='odlot'){pisz('');cisza();D.ost=o;D.wolne.push({o,t:0,od:g.position.clone(),/* nazwane zostają w tym śnie, a nienazwane odpływają w górę */zost:A.st==='dobrze',i:D.wolne.length});D.akt=null;D.przerwa=1.1}}
+    for(const q of D.wolne){q.t+=dt;const e=gl(0,3.4,q.t),b=[-.52,.50,-.27,.30,.66][q.i%5];if(q.zost){_p.copy(przed(D,6.4+q.i%2*1.3,b,.55+.35*(q.i%3)));q.o.g.position.lerpVectors(q.od,_p,e)}else{q.o.g.position.copy(q.od);q.o.g.position.y+=.55*q.t+.16*q.t*q.t;q.o.sk=1-gl(3,7,q.t)}}
+    for(const o of D.wsz){if(!o.g.visible)continue;const p=o.g.position,s=max(.001,o.sk??1);o.g.scale.setScalar(s);const kk=atan2(p.x-kam.position.x,p.z-kam.position.z);o.k+=dt*(spok?.10:.42);o.g.rotation.set(-.34+.05*sin(czas.value*.9+o.f),kk,.05*sin(czas.value*.7+o.f));o.o.rotation.y=o.k;o.o.position.y=.05*sin(czas.value*1.1+o.f)}}
+
+  /* ---------- przebieg ---------- */
+  /* oddaje false, gdy ta osoba nie śni: sjesta, sam początek gry */
+  function zacznij(typ,dalej){if(D)return true;if(typ!=='noc'||P.intro<2||window.BEZ_SNOW||!ja.lezy)return false;P.sue??={n:0};let s=SNY[P.sue.n%SNY.length];if(window.SEN)s=SNY.find(q=>q.id===window.SEN)||s;
+    const slowa=vuelven.paraVolver(400).filter(q=>RZECZY[q.es]);
+    D={s,dalej,faz:'sklada',t:0,oczy:1,k0:s.k,x0:s.gdzie[0],z0:s.gdzie[1],c:V(s.gdzie[0],W.grunt(...s.gdzie)+1.55,s.gdzie[1]),byl:{x:ja.x,z:ja.z,y:ja.y,k:ja.k,g:ja.g},rz:[],wsz:[],wolne:[],nr:0,akt:null,ost:null,mowa:-9,przerwa:2.4,_p:V(),ruch:0,rt:0,rowno:0,zegar:performance.now(),kroki:[]};
+    /* sen ma swoją pogodę: najbliższy dzień, w którym o tej godzinie jest sucho i jasno */{let naj=1e9;D.dz=S().dz;for(let i=0;i<14;i++){const p=pogodaO(S().dz+i,s.h),w=(p.pada?9:0)+(p.idzie?2:0)+p.chm+p.mok*.5;if(w<naj-.05){naj=w;D.dz=S().dz+i}}}
+    D.kroki.push(()=>buduj());
+    /* po jednej rzeczy na klatkę, aż będzie ich dość; słów, których rzeczy dziś nie ma, próbuje się najwyżej kilka */let prob=0;const wez=()=>{const w=slowa.shift();if(!w||D.rz.length>=ILE||prob++>9)return;const o=wytnijSlowo(w);if(o){D.rz.push(o);D.wsz.push(o)}D.kroki.unshift(wez)};D.kroki.push(wez,()=>posprzataj(),()=>{D.nas=NASTROJE[s.co]?.(D);if(D.nas)scena.add(D.nas.g)},()=>{D.fin=ZDARZENIA[s.fin](D);D.fin.g.traverse(m=>{m.frustumCulled=false});scena.add(D.fin.g)});return true}
+  /* przeniesienie: od tej chwili oczy są w śnie, a ciało dalej leży w łóżku */
+  function wejdz(){D.faz='czeka';D.t=0;ja.sni=[D.byl.x,D.byl.z,D.byl.k];Object.assign(ja,{x:D.c.x,z:D.c.z,y:D.c.y-1.55,k:D.k0,g:D.s.g});window.Glosnia?.scisz?.('sueno',.55);/* karta poznaje wszystko, zanim otworzą się oczy */D.wsz.forEach((o,i)=>{o.g.visible=true;o.sk=.6;gdzieCzeka(i,o.g.position)});D.fin.start?.(D);D.fin.tyk(3,.02)}
+  function budzi(szybko=1){if(!D||D.faz==='koniec')return;cisza();if(napis)napis.cel=0;if(D.faz==='sklada')D.kroki.length=0;D.faz='koniec';D.t=0;D.szyb=szybko}
+  function sprzataj(){const b=D;D=null;cisza();for(const o of b.wsz){o.g.removeFromParent();wyrzuc(o.g)}for(const q of [b.nas,b.fin])if(q){q.g.removeFromParent();q.g.traverse(m=>{m.geometry?.dispose();if(m.isInstancedMesh)m.dispose();if(m.isSkinnedMesh)m.skeleton.dispose()})}if(napis){napis.m.visible=false;napis.a=napis.cel=0;napis.txt=''}ja.sni=null;Object.assign(ja,b.byl);window.Glosnia?.scisz?.('sueno',1);zapisz();return b}
+  function tyk(dt){if(!D)return;D.t+=dt;const teraz=performance.now(),ms=teraz-D.zegar;D.zegar=teraz;
+    if(D.faz==='sklada'){const f=D.kroki.shift();if(f){try{f()}catch(e){console.error('sueños',e);if(!D.fin)return void sprzataj().dalej()}}else wejdz();return}
+    if(D.faz==='czeka'){D.nas?.tyk(D.t);D.rowno=ms<60?D.rowno+1:0;if(D.t>1.1&&(D.rowno>5||D.t>3.2)){for(const o of D.wsz)o.g.visible=false;D.fin.g.visible=false;D.faz='sen';D.t=0;D.tn=0}return}
+    D.tn+=dt;D.nas?.tyk(D.tn+20);
+    if(D.faz==='koniec'){D.oczy=max(D.oczy,kl(D.t/(D.szyb?.55:1.7)));tykRzeczy(dt);if(D.ft!==undefined)D.fin.tyk(D.ft+=dt,dt);rysujNapis(dt);if(D.oczy>=1&&D.t>(D.szyb?.7:1.9)){const b=sprzataj();P.sue.n++;zapisz();b.dalej()}return}
+    D.oczy=1-gl(0,2.2,D.t);/* krok budzi, ale przypadkowe dotknięcie nie */D.rt=D.ruch?D.rt+dt:0;D.ruch=0;if(D.rt>.35)return budzi();
+    /* oczy płyną wolno do przodu */if(!spok){const v=.085*gl(0,4,D.t)*dt;if(hypot(D.c.x-D.x0,D.c.z-D.z0)<4){D.c.x+=sin(D.k0)*v;D.c.z+=cos(D.k0)*v}}D.c.y=mix(D.c.y,W.grunt(D.c.x,D.c.z)+1.55+(spok?0:.07*sin(D.t*.55)),1-exp(-dt*1.5));
+    if(D.mysl&&(D.mysl[1]-=dt)<0){doSiebie(D.mysl[0]);D.mysl=null}
+    tykRzeczy(dt);rysujNapis(dt);
+    if(!D.akt&&D.ft===undefined&&(D.przerwa-=dt)<0&&!(D.t<LIMIT-25&&nastepna())){D.ft=0;D.fin.g.visible=true;D.fin.start?.(D);D.mysl=[D.s.zd,3.6];D.skret={k:D.k0,t:0}}
+    if(D.ft!==undefined&&D.faz==='sen'){D.ft+=dt;D.fin.tyk(D.ft,dt);if(D.ft>D.fin.T)budzi(0)}
+    if(D.t>LIMIT&&D.faz==='sen')budzi(0)}
+  /* oczy we śnie; rozglądać się można, a do nowej rzeczy wzrok wraca sam, chyba że ktoś właśnie patrzy gdzie indziej */
+  function kamera(k,dt){if(!D||D.faz==='sklada')return false;const s=D.skret;if(s){s.t+=dt;if(D.ok!==undefined&&abs(kat(ja.k-D.ok))>.004||s.t>2.6)D.skret=null;else{const e=1-exp(-dt*1.8);ja.k+=kat(s.k-ja.k)*e;ja.g=mix(ja.g,D.s.g,e)}}D.ok=ja.k;
+    ja.x=D.c.x;ja.z=D.c.z;ja.y=D.c.y-1.55;k.position.copy(D.c);k.lookAt(D.c.x+sin(ja.k)*cos(ja.g),D.c.y+sin(ja.g),D.c.z+cos(ja.k)*cos(ja.g));return true}
+  return{zacznij,tyk,kamera,trwa:()=>!!D,oczy:()=>D?D.oczy:1,sigue:i=>los(SIGUE)(i),
+    /* godzina i pogoda snu: tylko na czas liczenia światła i nieba, wspólny zegar wsi się nie rusza */pora(f){if(!D||D.faz==='sklada')return f();const s=S(),{h,dz}=s;s.h=D.s.h;s.dz=D.dz;try{return f()}finally{s.h=h;s.dz=dz}},
+    ruch(){if(D)D.ruch=1},budzi,
+    /* ranek przyszedł, zanim sen się skończył */przerwij(){if(D)sprzataj()},
+    /* dotknięcie: bez mikrofonu pisze się w powietrzu, z mikrofonem włącza słuch albo daje początek słowa */klik(){if(!D)return false;const A=D.akt;if(D.faz!=='sen'||!A||A.st!=='czeka'&&A.st!=='slowo')return true;if(!Sluch.glosem())pisanie();else if(slucham()&&/^(znak|dotknij|blok)$/.test(Sluch.pomoc().k))Sluch.znowu(moj);else if(A.st==='czeka'&&!A.pista)podpowiedz(A);return true},
+    klawisz(e){if(!D)return false;if(e.key==='Escape'){e.preventDefault();budzi();return true}if(e.key==='Enter'){e.preventDefault();if(!e.repeat)pisanie();return true}if(e.code==='KeyT'){e.preventDefault();if(!e.repeat&&!Sluch.naT()&&slucham())Sluch.znowu(moj);return true}/* we śnie nie sięga się do plecaka ani do notesu */return /^Key[QCFNGME]$/.test(e.code)||e.key==='Tab'},
+    slysz,stan:()=>D&&{id:D.s.id,faz:D.faz,t:+D.t.toFixed(1),oczy:+D.oczy.toFixed(2),akt:D.akt&&{es:D.akt.es,st:D.akt.st,tc:+D.akt.tc.toFixed(1),pista:D.akt.pista},rz:D.wsz.map(o=>o.es),czeka:D.rz.map(o=>o.es),fin:D.ft,dz:D.dz,slucha:!!slucham(),napis:napis?.txt}}}
