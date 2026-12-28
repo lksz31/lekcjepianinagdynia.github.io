@@ -95,7 +95,7 @@ export function stworzAsientos({ja,P,S,nr,osoby,npc,LUDZIE,DZ,Z,poznaj,doSiebie,
   /* ---------- sąsiedzi na ławkach ---------- */
   const dzis=(()=>{let d=-1,l=[];return dz=>{if(d!==dz){d=dz;l=[];const b=SIEDZENIA.filter(s=>s.sz===.43);for(const [i,[id,h]] of ODPOCZYNEK.entries())if(los(i,dz,'odp')<.45&&b.length){const s=b[los(id,dz,'l')*b.length|0],m=miejsca(s)[los(id,dz,'m')<.5?0:1];l.push({id,h0:h+los(id,dz,'h')*.25,s,m})}}return l}})();
   const siadl={},byl={};let przy=0;
-  const mokro=C=>{const d=deszcz(C.dz,C.h);return d.pada>0||d.idzie!=null&&d.idzie<.4||d.po<1},slot=(id,C)=>mokro(C)?undefined:dzis(C.dz).find(e=>e.id===id&&C.h>=e.h0&&C.h<e.h0+TRWA),przed=e=>({x:e.m.x+sin(e.s.k)*.72,z:e.m.z+cos(e.s.k)*.72});
+  const mokro=C=>{const d=deszcz(C.dz,C.h);return d.pada>0||d.idzie!=null&&d.idzie<.4||d.po!=null&&d.po<1},slot=(id,C)=>mokro(C)?undefined:dzis(C.dz).find(e=>e.id===id&&C.h>=e.h0&&C.h<e.h0+TRWA),przed=e=>({x:e.m.x+sin(e.s.k)*.72,z:e.m.z+cos(e.s.k)*.72});
   function plan(id,C){if(!BY)return null;const e=slot(id,C);if(!e||!C.proba&&(byl[id]===C.dz||zajete(e.m.x,e.m.z,e.s.y)&&!siadl[id]))return null;return{...przed(e),k:e.s.k,dokl:1}}
   function sadzaj(dt){const C={h:S().h,dz:S().dz};for(const e of dzis(C.dz)){const q=npc[e.id];if(!q||siadl[e.id]||slot(e.id,C)!==e||byl[e.id]===C.dz||window.BEZ_SPACERU)continue;if(cel(e.id)||q.cel||q.siad||q.siadQ||q.iz||q.tr||q.zaj||rozm(e.id))continue;const p=przed(e);if(hypot(q.x-p.x,q.z-p.z)>.4||zajete(e.m.x,e.m.z,e.s.y))continue;siadl[e.id]=e;byl[e.id]=C.dz;usiadz(e.id,{x:e.m.x,z:e.m.z,k:e.s.k})}
     for(const id in siadl){const e=siadl[id],q=npc[id];if(C.dz!==byl[id]||(C.h>e.h0+TRWA||mokro(C))&&!rozm(id)||cel(id)){delete siadl[id];wstan(id);continue}
