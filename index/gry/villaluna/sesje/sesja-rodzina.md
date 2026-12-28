@@ -8,7 +8,7 @@ Gałąź `claude/villaluna-rodzina`, założona z `main` v=163.
 | dom nr 10 z bliska i jego wnętrze; Salvador i Nuria: figury, plan dnia, jedzenie, rozmowy, zarobki | nowe `palomeros*.js`; `cuesta.js`, `cuesta-uklad.js` (przełącznik `RODZINA`); wiersze w `gra.js` i w tabelach mieszkańców | skarpa, (65,4; −13,4) | dom, wnętrze, figury, plan dnia, spotkania i zakupy są; gotowe |
 | Quique i trzecie krzesło w klasie | nowe `escuela-quique.js`, `palomeros-escalones.js`; wiersze w `escuela.js`, `escuela-plan.js`, `refugio.js` | dom nr 10, park za szkołą, La Cuesta | gotowe |
 | pies Bruno | nowe `perro.js`, `perro-model.js`, `perro-dane.js`; wiersze w `gra.js`, `gatos-model.js`, `gatos.js`, `en-brazos.js`, `palomeros.js`, `zycie.js`, `peticiones.js` | dom nr 10, park, La Cuesta | gotowe |
-| gołębie przy gołębniku | nowe `palomar.js`, `palomar-dane.js`; `palomas.js` | dom nr 10, sznur przed domem Remedios | w pracy |
+| gołębie przy gołębniku | nowe `palomar.js`, `palomar-dane.js`; `palomas.js`, wiersze w `gra.js`, `pytania.js` | dom nr 10, sznur przed domem Remedios | gotowe |
 | odnawianie domu dzień po dniu, zupa Rosy | `palomeros.js`, `palomeros-dom.js`, `palomeros-plan.js` | dom nr 10 | gotowe: 15 dni gry, pomaga siedmioro sąsiadów, zupa co trzeci dzień |
 
 ## Krok 1: co jest
@@ -34,3 +34,12 @@ Gałąź `claude/villaluna-rodzina`, założona z `main` v=163.
 - Naprawione przy okazji, błędy sprzed tego zadania: `zycie.js` (w dniu roznoszenia gazety, po wejściu do gry w porze pracy Mariny, wszystkie postacie dostawały miejsce NaN i znikały), `peticiones.js` (pytanie «¿Dónde duerme…?» było brane za polecenie «duerme»).
 - Niesprawdzone: prawdziwy iPad i telefon, odsłuch szczekania w grze, rozpoznawanie nowych zdań z mikrofonu, gra w kilka osób.
 - Pomysł poza opisem zadania, do decyzji OP: polecenia dla psa po hiszpańsku («ven», «siéntate», «quieto»). Nie zrobione.
+
+## Krok 4: gołębie
+- Dwanaście gołębi: rano wychodzą na półki, kilka razy dziennie robią trzy koła nad skarpą, siadają na daszku i murku, jedzą na podwórku, gdy Salvador albo Quique sypie ziarno, a na noc i przed deszczem wchodzą do środka. Biegnąca osoba i Bruno je płoszą, spokojny spacer nie.
+- Przed domem nr 5 jest sznur z praniem Remedios (samej Remedios nie ma, czeka na decyzję OP); trzy gołębie na nim siadają.
+- Rozmowy: Salvador, Quique, Nuria, Marina i odpowiedzi pozostałych. Nowe kwestie: N643–N673 (Quique osobno). `zdania.txt` ma numer 28 w `sluch/robotnik.js`.
+- `pytania.js`: pytania o stopnie, psa i gołębie są sprawdzane przed pytaniami o rodzinę, bo «el perro de Quique» albo «la ropa de tu madre» dostawały odpowiedź o krewnych.
+- `palomas.js`: ptak i jego ruch wydzielone do `stadoPalom`; stado z placu zachowuje się jak wcześniej (sprawdzony cały dzień gry).
+- Listów przez gołębie nie ma, czekają na historię wybraną przez OP.
+- Niesprawdzone: prawdziwy iPad i telefon, odsłuch gruchania przy gołębniku, rozpoznawanie nowych zdań z mikrofonu, gra w kilka osób.

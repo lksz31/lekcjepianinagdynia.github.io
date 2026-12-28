@@ -105,7 +105,7 @@ function golebnik(x,z,k){const y=PODW.y-d.y;w(macierz(x,y,z,k,0,0,.88),()=>{cons
   for(let i=0;i<9;i++)daj('drewno',decha(1.10,.022,.160),-.65+i*.1625,2.20,.445,PI/2,0,PI/2,[0xa9825a,0xb58e62,0x9c774f][i%3]);for(const e of [-1,1])for(let i=0;i<5;i++)daj('drewno',decha(1.10,.022,.172),e*.735,2.20,-.35+i*.176,0,0,PI/2,odc(0xa07a52,.14));daj('drewno',klocek(1.40,1.10,.84),0,2.20,-.01,0,0,0,0x6e5238);
   for(let j=0;j<2;j++)for(let i=0;i<4;i++){const u=-.51+i*.34,h=1.98+j*.48;daj('kolor',walec(.085,.085,.012,18).rotateX(PI/2),u,h,.462,0,0,0,0x1f1812);daj('drewno',obrecz(.088,.010,20),u,h,.468,0,0,0,0x7d5a3a);daj('drewno',klocek(.25,.022,.13),u,h-.115,.525,0,0,0,0xc09a66)}
   for(const q of [-1,1])w(macierz(0,2.92,q*.28,0,q*.55),()=>{for(let i=0;i<8;i++)daj('gladki',rynna(.72).scale(1,.62,1),-.74+i*.21,0,0,0,0,0,cegla())});for(let i=0;i<5;i++)daj('gladki',rynna(.40).scale(1.1,.7,1),-.66+i*.33,3.10,0,PI/2,0,0,cegla());
-  kij(-.95,1.60,.10,-.95,1.60,.75,.012,0x8a6b48);X.slowo('el palomar','gołębnik',0,2.2,.5,.65,3.2);X.slowo('la paloma','gołąb',.3,2.55,.6,.2)})}
+  kij(-.95,1.60,.10,-.95,1.60,.75,.012,0x8a6b48);X.slowo('el palomar','gołębnik',0,2.2,.5,.65,3.2)})}
 /* ---------- izba ---------- */
 const skrz=(a,b,h,k=0xc2a070)=>{for(const e of [-1,1]){for(let i=0;i<3;i++)daj('drewno',klocek(a,h/3-.012,.014),0,(i+.5)*h/3,e*(b/2-.007),0,0,0,odc(k,.12));for(let i=0;i<3;i++)daj('drewno',klocek(.014,h/3-.012,b-.03),e*(a/2-.007),(i+.5)*h/3,0,0,0,0,odc(k,.12))}daj('drewno',klocek(a-.02,.012,b-.02),0,.01,0,0,0,0,k)};
 /* walizka z dwoma paskami, związana jeszcze sznurkiem: nikt jej nie rozpakował */
