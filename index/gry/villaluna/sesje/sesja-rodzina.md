@@ -1,4 +1,4 @@
-PRACUJĘ, ostatni znak 28.12 04:48 UTC, następny krok: dom nr 10 i dorośli (Salvador, Nuria).
+PRACUJĘ, ostatni znak 28.12 05:06 UTC, następny krok: figury Salvadora i Nurii, potem ich plan dnia i rozmowy.
 
 # Rodzina z psem i gołębnik (Z-A9)
 Gałąź `claude/villaluna-rodzina`, założona z `main` v=163.
