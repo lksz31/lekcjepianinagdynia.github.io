@@ -1120,7 +1120,7 @@ function tykniecie(t,dt){
   if(P.intro===1&&!ja.ap&&!otwarte()&&czas.value>podpAp){podpAp=czas.value+24;kartka(`${WEZ()} y elige la cámara. Mira la mesa y haz una foto.`,null,12000,1)}
   if(t-oferOd>90){oferOd=t;odswiezMetke()}
   if(ja.ap)$('zblizenie').textContent=(1+ja.zoom*2.4).toFixed(1).replace('.',',')+'×'
-  if(Siec.rola()&&t-pozOd>110){pozOd=t;const hp=columpio.poz()||ja.stol&&ja.stolP&&stolGry()&&ja.stolP;hp?Siec.wyslij({t:'poz',x:+hp.x.toFixed(2),z:+hp.z.toFixed(2),y:+hp.y.toFixed(2),k:+hp.k.toFixed(2),j:0,ap:0,s:1,...mochila.pole()}):Siec.wyslij({t:'poz',x:+ja.x.toFixed(2),z:+ja.z.toFixed(2),y:+(ja.siedzi?ja.y+.28:ja.y+(ja.sk||0)).toFixed(2),k:+(ja.law?.k??ja.k).toFixed(2),...(ja.law?{s:1}:{}),j:ja.jask?1:0,ap:ja.ap?1:0,...wozy.paczka(),...drabiny.pole(),...corro.pole(),...linterna.pole(),...mochila.pole(),...enmano.pole(),...(ja.lezy&&!ja.lezy.wst?{l:ja.lezy.l}:{})})}
+  if(Siec.rola()&&t-pozOd>110){pozOd=t;const hp=columpio.poz()||ja.stol&&ja.stolP&&stolGry()&&ja.stolP;hp?Siec.wyslij({t:'poz',x:+hp.x.toFixed(2),z:+hp.z.toFixed(2),y:+hp.y.toFixed(2),k:+hp.k.toFixed(2),j:0,ap:0,s:1,...mochila.pole()}):Siec.wyslij({t:'poz',x:+ja.x.toFixed(2),z:+ja.z.toFixed(2),y:+(ja.siedzi?ja.y+.28:ja.y+(ja.sk||0)).toFixed(2),k:+(ja.law?.k??ja.k).toFixed(2),...(ja.law?{s:1}:{}),j:ja.jask?1:0,ap:ja.ap?1:0,...wozy.paczka(),...drabiny.pole(),...corro.pole(),...linterna.pole(),...mochila.pole(),...enmano.pole(),...(ja.sni?{x:ja.sni[0],z:ja.sni[1],k:ja.sni[2],y:ja.sni[3]}:{}),...(ja.lezy&&!ja.lezy.wst?{l:ja.lezy.l}:{})})}
 }
 let windaRaz=0,skrzypOd=0;const _u1=V(),_u2=V();const cieP=V(),cieB=V(),cieG=V();
 /* obie łapy na drążku albo na dyszlach, widziane własnymi oczami */
