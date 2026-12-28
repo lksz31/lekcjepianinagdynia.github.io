@@ -201,7 +201,7 @@ export function stworzCocina(G){
     if(!z)return;if(z.dz!==S().dz&&!(z.st==='idzie'))return koniecZ(id);const K=kuchnie[dom(id)],u=q.h/q.s;z.n=min(1,z.n+dt/1.3);q.wSiatce=!!z.g&&z.n>.5;fig(q);_i.copy(q.b.m.matrixWorld).invert();
     if(id==='duende')return chrup(id,q,z,k,dt);
     if(z.st==='kupuje'&&!k&&!G.rozm(id)){z.st='idzie';z.cz=0}
-    if(z.st==='idzie'){const D=DOMY[id];if(D?.KU&&KTO[id]===id){if(!G.goscina.wezw[id]&&!q.iz&&!G.cel(id)&&!q.cel&&!q.siadQ){z.cz+=dt;if(z.cz>.4){z.cz=-25;z.pr=(z.pr||0)+1;if(z.pr>3)return koniecZ(id);G.goscina.wezw[id]={t:0,zak:1};q.mysl=0}}if(q.iz?.do==='wraca'&&!q.iz.tr.length&&K&&hypot(q.x-K.poz.x,q.z-K.poz.z)<.6){z.st='dom';z.t=0}}
+    if(z.st==='idzie'){const D=DOMY[id];if(D?.KU&&KTO[id]===id){if(!G.goscina.wezw[id]&&!q.iz&&!G.cel(id)&&!q.cel&&!q.siadQ){z.cz+=dt;if(z.cz>.4){z.cz=-25;z.pr=(z.pr||0)+1;if(z.pr>3)return koniecZ(id);G.goscina.wezw[id]={t:0,zak:1};q.mysl=0}}if(q.iz?.do==='wraca'&&!q.iz.tr.length&&hypot(q.x-D.KU.x,q.z-D.KU.z)<.6/* kuchnia, do której nikt nie zaglądał, nie jest jeszcze zbudowana */){z.st='dom';z.t=0}}
       else if(id==='rosa'){const d=X.V(0,0,0);if(z.cel&&hypot(q.x-z.cel.x,q.z-z.cel.z)<.75){z.st='prog';z.t=0}}else{z.cz+=dt;if(z.cz>90)return koniecZ(id)}}
     /* kiedy nikt nie patrzy, zakupy i tak trafiają na miejsce */if(!q.jest){z.g.visible=z.st==='prog'&&!!z.pol;if(z.st!=='kupuje'){z.t+=dt;if(z.st==='dom'&&z.t>5.6)odlozone(id,K,z);if(z.st==='prog'&&z.t>9)koniecZ(id)}return}
     const g=z.g;g.visible=true;g.tresc.scale.setScalar(max(.01,gl(z.n)));

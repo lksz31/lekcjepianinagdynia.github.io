@@ -15,7 +15,7 @@ import {data} from './periodico-textos.js';
 import {WIEDZA_R,ESC_R,DIEZ_R,O_REMEDIOS,CZYN_R,RECADOS,ODDANE,SANTOS,SWIETO,DZIEKI,BOLLO,SILLA_T,SALEN,DISCUTEN,CONOCIO} from './parejas-dane.js';
 import {KAWA,kawaDnia,spacerDnia} from './parejas-plan.js';
 const {THREE,V,daj,grupa,klocek,decha,walec,toczony,kl,mix,scena,przeszkody}=X,{sin,cos,PI,min,max,hypot,floor}=Math;
-WIEDZA.remedios={...WIEDZA_R,esc:ESC_R,diez:DIEZ_R};RETRETE.remedios='puerto';for(const [a,b,t] of O_REMEDIOS)if(WIEDZA[a])(WIEDZA[a].am??={})[b]=t+'.';
+WIEDZA.remedios={...WIEDZA_R,esc:ESC_R,diez:DIEZ_R};RETRETE.remedios='puerto';for(const [a,b,t] of O_REMEDIOS)if(WIEDZA[a])(WIEDZA[a].am??={})[b]=t;
 const gl=(a,b,x)=>{const t=kl((x-a)/(b-a),0,1);return t*t*(3-2*t)},kul=(q,a=1,b=1,c=1,n=14)=>new THREE.SphereGeometry(q,n,max(6,n*.7|0)).scale(a,b,c);
 /* ---------- podwórko domu numer 5: x w prawo od drzwi, z w stronę uliczki ---------- */
 const D5=DZIALKI.find(d=>d.n==='caly'),F5=D5.gl/2,p5=(x,z,k,o={})=>({x:D5.x+x*cos(D5.k)+z*sin(D5.k),z:D5.z-x*sin(D5.k)+z*cos(D5.k),k:k+D5.k,y:0,podl:D5.y,dokl:1,...o});
@@ -65,22 +65,23 @@ export function stworzParejas(G){
   const wez=i=>{const m=M();m.r[i]=S().dz;delete m.o[i];delete m.w[i];m.d=S().dz;G.zapisz()},oddaj=i=>{M().o[i]=S().dz;G.lubGo(RECADOS[i].a,.25);G.zapisz()},wroc=i=>{M().w[i]=S().dz;G.lubGo(RECADOS[i].de,.25);G.zapisz()};
   /* jedna prośba naraz i najwyżej jedna nowa dziennie; Remedios trzeba najpierw trochę poznać */
   const moznaBrac=()=>!RECADOS.some((_,i)=>niosę(i))&&M().d!==S().dz;
-  const doWziecia=id=>{if(!moznaBrac())return-1;const l=RECADOS.map((r,i)=>i).filter(i=>RECADOS[i].de===id&&wolny(i));return l.length?l[S().dz%l.length]:-1},doOddania=id=>RECADOS.findIndex((r,i)=>r.a===id&&niosę(i)),doPowrotu=id=>RECADOS.findIndex((r,i)=>r.de===id&&M().o[i]!==undefined&&M().w[i]===undefined);
+  const doWziecia=(id,do_)=>{if(!moznaBrac())return-1;const l=RECADOS.map((r,i)=>i).filter(i=>RECADOS[i].de===id&&wolny(i)&&(!do_||RECADOS[i].a===do_));return l.length?l[S().dz%l.length]:-1},doOddania=id=>RECADOS.findIndex((r,i)=>r.a===id&&niosę(i)),doPowrotu=id=>RECADOS.findIndex((r,i)=>r.de===id&&M().o[i]!==undefined&&M().w[i]===undefined);
   /* ---------- imieniny ---------- */
   const swieto=(dz=S().dz)=>{const q=data(dz);return SANTOS.filter(([d,m])=>d===q.d&&m===q.m).map(r=>r[2]).filter(i=>npc[i])};
   const zyczenia=id=>{const m=M(),k=S().dz+id;if(!swieto().includes(id))return null;if(m.s===k)return[SWIETO.juz,'Dziękuję jeszcze raz. Podwójne życzenia są więcej warte.'];m.s=k;G.lubGo(id,.4);G.zapisz();return DZIEKI[id]};
   /* ---------- pytania własnymi słowami ---------- */
   function moje(id,t0){const t=cicho(t0);
     if(/ (felicidades|feliz santo|feliz dia|muchas felicidades|felicitaciones) /.test(t)){const z=zyczenia(id);return z?z[0]:SWIETO.nie}
-    if(/ (que|quien) .*(se celebra|celebra|cumple|santo) | es el santo de | hay fiesta hoy | hoy es (?:fiesta|un dia especial) /.test(t)){const l=swieto();if(!l.length)return'No, hoy no es el santo de nadie. Pero se puede desayunar igual.';return l.includes(id)?'Hoy es mi santo. No se lo digas a nadie. Bueno, díselo a todos.':`Hoy es el santo de ${l.map(imie).join(' y de ')}. Dile «¡felicidades!».`}
+    if(/ se celebra | que fiesta | quien .*(cumple|santo) | es el santo de | hay fiesta hoy | hoy es (?:fiesta|un dia especial) /.test(t)){const l=swieto();if(!l.length)return'No, hoy no es el santo de nadie. Pero se puede desayunar igual.';return l.includes(id)?'Hoy es mi santo. No se lo digas a nadie. Bueno, díselo a todos.':`Hoy es el santo de ${l.map(imie).join(' y de ')}. Dile «¡felicidades!».`}
     /* przyniesione słowa, powiedziane po swojemu */{const i=doOddania(id);if(i>=0&&RECADOS[i].ok.test(t)&&/ (dice|dijo|ha dicho|manda|quiere|pide|parte|que) /.test(t)){oddaj(i);return RECADOS[i].r[0]}}
     {const i=doPowrotu(id);if(i>=0&&/ (se lo he dicho|se lo dije|ya lo sabe|ya esta|he hablado con|dice que|ha dicho) /.test(t)){wroc(i);return RECADOS[i].w[0]}}
-    if(/ (le digo|quieres que le diga|algun recado|algo para|un recado) /.test(t)){const i=doWziecia(id);if(i>=0){wez(i);return RECADOS[i].da[0]}const j=RECADOS.findIndex((r,k)=>r.de===id&&niosę(k));if(j>=0)return RECADOS[j].da[0]}
+    if(/ (le digo|quieres que le diga|algun recado|algo para|un recado) /.test(t)){const do_=/ (marina|tu hija) /.test(t)?'mar':/ tu madre /.test(t)?'remedios':['paco','ines','pedro','remedios'].find(n=>n!==id&&t.includes(` ${n} `)),i=doWziecia(id,do_);if(i>=0){wez(i);return RECADOS[i].da[0]}const j=RECADOS.findIndex((r,k)=>r.de===id&&niosę(k));if(j>=0)return RECADOS[j].da[0]}
     const oba=(a,b)=>t.includes(` ${a} `)&&t.includes(` ${b} `),zPary=(a,b)=>oba(a,b)||id===a&&t.includes(` ${b} `)||id===b&&t.includes(` ${a} `);
     if(zPary('paco','ines')&&/ (novi[oa]s?|sale[ns]?|salis|saliendo|juntos|pareja|enamorad[oa]s?|gusta[ns]?|quiere[ns]?|se quieren|amor|casa[nr]|boda) /.test(t))return/ (casa[nr]|boda) /.test(t)&&id!=='paco'&&id!=='ines'?'¿Boda? Despacio. Todavía están con el bollo.':SALEN[id]||SALEN['*'];
     if(zPary('pedro','remedios')&&/ (discut\w+|pelea\w*|enfada\w*|llevan|lleva[is]*|amigos|muelle|cafe|novios|pareja) /.test(t))return DISCUTEN[id]||DISCUTEN['*'];
     if(/ (como|donde|cuando) .*(conocis\w*|conociste) .*(marido|mujer|elias|teresa|benito|carmen|salvador|nuria) | (como|donde) os conocisteis /.test(t)&&CONOCIO[id])return CONOCIO[id];
-    if(id==='paco'&&jestBulka()&&/ (ese|este|aquel|el) bollo .*(ventana|plato|taburete|fuera|quien)| para quien es .*bollo /.test(t))return BOLLO.o[0];
+    if(id==='trini'&&/ abuela /.test(t)&&/ remedios /.test(t))return'Es mi abuela de repuesto. Ella todavía no lo sabe.';
+    if(id==='paco'&&jestBulka()&&/ (ese|este|aquel|el) bollo .*(ventana|plato|taburete|fuera|quien)| (?:para|de) quien es .*bollo /.test(t))return BOLLO.o[0];
     return null}
   for(const id in WIEDZA){const W_=WIEDZA[id],s=W_.slyszy;W_.slyszy=t=>moje(id,t)||s?.(t)||null}
   /* ---------- tematy przy głowie ---------- */
