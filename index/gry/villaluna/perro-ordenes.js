@@ -44,8 +44,8 @@ export function stworzOrdenes({pies,ja,P,S,nr,osoby,npc,LUDZIE,kam,grupa2D,el,zr
   function krok(dt,c,h){const B=cialo(),o=B.od,d=o.d,u=T()-o.u,q=Q(),kt=kto(d.od);B.patrzy=kt;const obr=(p,s=5)=>{if(p)B.k+=kat(atan2(p.x-B.x,p.z-B.z)-B.k)*lag(s,dt)},stop=()=>{B.v=B.v<.03?0:B.v+(0-B.v)*lag(9,dt)},prz=(v)=>{B.prz=(B.prz||0)+(v-(B.prz||0))*lag(7,dt)};
     if(!kt){koniec(B);return'stoi'}const zajety=d.pw==='misa'||d.pw==='spi';
     if(o.f==='slucha'){stop();if(!zajety&&u>.12)obr(kt,o.baza==='lezy'?0:5);prz(!zajety&&u>.3&&d.rd>.7?o.str:0);
-      if(u>=d.rd){o.f=d.ok?'robi':'nie';o.t=T();o.kon=T()+(d.tr||8);if(d.q)mowi(d.q)}return zajety?(d.pw==='misa'?'je':u>.5?'lezy':'spi'):o.baza}
-    const t=T()-o.t;
+      if(u>=d.rd){o.f=d.ok?'robi':'nie';o.t0=T();o.kon=T()+(d.tr||8);if(d.q)mowi(d.q)}return zajety?(d.pw==='misa'?'je':u>.5?'lezy':'spi'):o.baza}
+    const t=T()-o.t0;
     /* nie rozumie albo nie teraz: patrzy, przekrzywia głowę na drugą stronę i wraca do swoich spraw */
     if(o.f==='nie'){stop();if(d.pw==='palo'){prz(t>2.6?o.str:0);if(t>4){koniec(B)}return t<2.6?'weszy':'stoi'}if(!zajety)obr(kt,o.baza==='lezy'?0:4);prz(zajety?0:t<1.5?-o.str:0);
       if(t>(d.po?2.6:zajety?1.6:1.9)){if(d.po&&q&&!q.iz&&!q.wDomu&&odl(q,B)<14)przyjmij({co:d.po,od:'quique',ok:1,rd:.3,tr:10,x:B.x,z:B.z,k:B.k,...(d.pal?{pal:d.pal}:{})});else koniec(B)}return d.pw==='misa'?'je':d.pw==='spi'?'lezy':o.baza}
@@ -113,7 +113,7 @@ export function stworzOrdenes({pies,ja,P,S,nr,osoby,npc,LUDZIE,kam,grupa2D,el,zr
   function wiesc(d){const B=cialo();if(!B)return;przyjmij(d);/* kto stoi obok i słyszy Quique, ten poznaje słowo */const co=d.br?d.co:d.po,s=ORDENES[co];if(s&&d.q&&odl(ja,B)<10&&!wewn()&&P.intro>1)poznaj(s.sl[0],s.sl[1],s.zd,true)}
   /* ---------- dymki przy głowie psa: gdy gra nie słucha, wystarczy go dotknąć; przytrzymany pokazuje je zawsze ---------- */
   let D=null,ul=null,widac=0,schowajD=null;
-  function rob(){if(D)return;D=stworzDymki(grupa2D);const d=el('div','sr');d.setAttribute('aria-hidden','true');ul=el('ul');d.append(ul);document.body.append(d);schowajD=()=>{widac=0;ul.hidden=true;D.schowaj()};ul.hidden=true}
+  function rob(){if(D)return;D=stworzDymki(grupa2D());const d=el('div','sr');d.setAttribute('aria-hidden','true');ul=el('ul');d.append(ul);document.body.append(d);schowajD=()=>{widac=0;ul.hidden=true;D.schowaj()};ul.hidden=true}
   function dymki(){const B=cialo();if(!B||ja.jask||wewn()||odl(B,ja)>8)return false;rob();const st=trzyma(),co=st?B.od.d.co:'',l=['ven',...(co==='sienta'?[]:['sienta']),...(co==='quieto'?[]:['quieto']),...(co==='tumba'?[]:['tumba']),'pata',st?'vete':'busca',...(G().za?['bien']:[])].slice(0,7);
     ul.replaceChildren(...l.map(c=>{const b=el('button'),es=ORDENES[c].es,t=temat(es);b.type='button';b.tabIndex=-1;b.dataset.tem=t.t;b.dataset.tpl=t.pl;b.dataset.es=es;b.onclick=()=>{schowajD();DZ.wez();wydaj({imie:false,co:c,jak:''})};const li=el('li');li.append(b);return li}));D.ustaw(ul);ul.hidden=false;widac=11;return true}
   return{slysz,wRozmowie,regula,wiesc,rzut,
