@@ -98,7 +98,7 @@ const GNIAZDO=[-13.5,15.42,-17.5];
 function gniazdo(){const r=rng(77);return grupa(()=>{for(let i=0;i<230;i++){const a=r()*6.283,h=r(),R0=mix(.42,.80,h)+(r()-.5)*.10,l=.35+r()*.45;daj('kora',walec(.007+r()*.006,.011+r()*.007,l,5).rotateZ(PI/2),cos(a)*R0,-.30+h*.52+(r()-.5)*.05,sin(a)*R0,-a+PI/2+(r()-.5)*.7,0,(r()-.5)*.55,K(0x8a7252).multiplyScalar(.65+r()*.6))}jaj(.62,1,.16,1,0,.10,0,0,K(0x9a8a5c),'kolor');for(let i=0;i<60;i++){const a=r()*6.283,R0=sqrt(r())*.55;daj('kolor',walec(.004,.004,.22+r()*.2,4).rotateZ(PI/2),cos(a)*R0,.20+r()*.03,sin(a)*R0,r()*6,0,(r()-.5)*.3,K(0xcdb878).multiplyScalar(.7+r()*.4))}})}
 
 export function stworzPtaki({ja,npc,ludzie,kam}){
-  const T0={v:null},ile=n=>dotyk?Math.ceil(n*.6):n,S={};
+  const T0={v:null,z:0,wl:0},ile=n=>dotyk?Math.ceil(n*.6):n,S={};
   stado('gaviota',ile(24),1);stado('golondrina',ile(11));stado('ciguena',2,1);stado('buitre',3);stado('gorrion',ile(9),1);stado('abubilla',1,1);stado('cormoran',2,1);stado('murcielago',ile(10));
   /* --- mewy: krążą nad portem, klifem i latarnią; co jakiś czas któraś siada --- */
   const PALE=[[PX-1.25,PY+.86,-65.25],[PX+1.45,PY+.30,-79.40]],WODA=[[86,-79],[58,-82],[95,-70]];
@@ -182,7 +182,8 @@ export function stworzPtaki({ja,npc,ludzie,kam}){
   let ostT=0;
   oczy=kam.position;
   return{
-    tyk(dt,{h=11,dz=1,cicho=false}={}){dt=min(.1,max(1e-3,dt));const Z0=(dz*24+h)*GODZ;if(T0.v===null||abs(Z0-T0.v)>6){/* po śnie albo przy wejściu do gry każdy zaczyna od nowego miejsca */T0.v=Z0;for(const l of [MEWY,JASK,SEPY,NIET])for(const q of l)q.nowa=1}else T0.v+=dt+(Z0-T0.v-dt)*lag(.4,dt);const T=T0.v%1e5;ostT=T;for(const n in STADA){STADA[n].n=0;STADA[n].l=[]}
+    tyk(dt,{h=11,dz=1,cicho=false}={}){dt=min(.1,max(1e-3,dt));const ZG=(dz*24+h)*GODZ;
+      /* gdy zegar gry stoi (film, tworzenie postaci, szukanie domu cioci), ptaki lecą dalej: inaczej mewy machałyby skrzydłami w miejscu */if(ZG===T0.z)T0.wl+=dt;const skok=T0.v===null||abs(ZG-T0.z)>6;T0.z=ZG;if(skok)T0.wl=0;const Z0=ZG+T0.wl;if(skok||abs(Z0-T0.v)>6){/* po śnie albo przy wejściu do gry każdy zaczyna od nowego miejsca */T0.v=Z0;for(const l of [MEWY,JASK,SEPY,NIET])for(const q of l)q.nowa=1}else T0.v+=dt+(Z0-T0.v-dt)*lag(.4,dt);const T=T0.v%1e5;ostT=T;for(const n in STADA){STADA[n].n=0;STADA[n].l=[]}
       const D=gl(5.7,6.7,h)*gl(20.9,20.0,h),N=h>12?gl(20.2,21.2,h):gl(6.0,5.2,h);mewy(dt,T,D);jaskolki(dt,T,gl(6,6.7,h)*gl(20.8,20.1,h));bociany(dt,T,D);sepy(dt,T,gl(8,9,h)*gl(19.8,19,h));naziemne(dt,T,h);kormorany(dt,T,D);nietoperze(dt,T,N);delfiny(dt,T,D);zolwie(dt,T,D);koziorozce(dt,T,D);
       for(const n in STADA){const s=STADA[n];s.m.count=s.n;s.m.visible=s.n>0;if(s.n){s.m.instanceMatrix.needsUpdate=true;s.aR.needsUpdate=true}}glosy(dt,T,h,cicho)},
     /* co widać w kadrze: po jednej, najbliższej sztuce z gatunku */
