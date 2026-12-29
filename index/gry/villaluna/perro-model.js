@@ -54,6 +54,8 @@ const pp=(o,L)=>({...poza({n:-.10,g:.10,o:.75,oc:.13,mach:.10,tem:5,zre:.8,...o}
 export const PP={
   stoi:pp({}),
   siedzi:pp({hy:.46,hz:.022,px:-.70,s1:-.04,s2:.12,n:.14,g:.54,o:.60,oc:.02,oy:-.06,mach:.10,tem:5},[[-.004,0,-.030,0],[.004,0,-.030,0],[.016,-.001,.118,-.80],[-.016,-.001,.118,-.80]]),
+  /* „quieto”: stoi jak wryty, uszy do przodu, ogon prawie nieruchomo */
+  quieto:pp({n:-.16,g:.12,o:.62,mach:.03,tem:3,us:.55}),
   /* leży na brzuchu, łapy przed sobą, głowa w górze */
   lezy:pp({hy:.34,px:-.03,s1:.02,s2:-.02,n:.02,g:.16,o:-.05,oc:.02,oy:.05,mach:.05,tem:3},[[.010,.004,.090,1.5],[-.010,.004,.090,1.5],[.026,0,.092,-.78],[-.026,0,.092,-.78]]),
   /* głowa na łapach, oczy przymknięte */

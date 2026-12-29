@@ -13,7 +13,7 @@ export function stworzMiare(P,zapisz){
   return{ocen(db,szum,szczyt=0){const g=P.glosn;/* dopóki gra nie zna zwykłego głosu, za krzyk uznaje dopiero to, co prawie przesterowuje mikrofon */if(!g||g.n<3)return szczyt>.95||db>-13?'krzyk':db>-19?'glosno':'zwykle';const d=db-g.t;return d>12?'krzyk':d>6?'glosno':d<-10?'szept':'zwykle'},
     ucz(db){const g=P.glosn??={t:db,n:0};g.n=min(g.n+1,40);/* jeden krzyk nie zmienia miary, stała różnica po zmianie mikrofonu tak */g.t+=(db-g.t)*(abs(db-g.t)>12&&g.n>3?.04:max(.08,1/g.n));g.t=Math.round(g.t*10)/10;zapisz()},
     /* zwykła głośność tej osoby, gdy gra już ją zna */zwykle(){const g=P.glosn;return g?.n>2?g.t:undefined}}}
-export function stworzUszy({P,zapisz,Sluch,Lektor,ja,npc,LUDZIE,wolno,slyszy,znane=()=>false,zaRogiem=()=>false,mow,wolanie}){
+export function stworzUszy({P,zapisz,Sluch,Lektor,ja,npc,LUDZIE,wolno,slyszy,znane=()=>false,zaRogiem=()=>false,mow,wolanie,psu}){
   const ucho=Sluch.ucho,miara=stworzMiare(P,zapisz);/* db – głośność wypowiedzi, szum – tło, szczyt – najwyższa próbka */let akt=false,zgoda=false,zeg=0,ost=null;
   if(ucho){ucho.zwykle=miara.zwykle;ucho.gluche=()=>Lektor().trwa()}if(ucho&&navigator.permissions?.query)navigator.permissions.query({name:'microphone'}).then(p=>{const u=()=>{ucho.zgoda=zgoda=p.state==='granted'};u();p.onchange=u}).catch(()=>{});
   const imiona=()=>Object.keys(LUDZIE).flatMap(id=>npc[id]?[[id,brzmi(LUDZIE[id].i.replace(/^(El|La|Tía|Tío|Don|Doña) /i,'')).split(' ')[0]]]:[]);
@@ -39,5 +39,5 @@ export function stworzUszy({P,zapisz,Sluch,Lektor,ja,npc,LUDZIE,wolno,slyszy,zna
   const mozna=()=>!!ucho&&!ucho.blad&&P.tlo!==0&&!P.reka&&Sluch.samMik()&&(zgoda||Sluch.mialMik())&&(ucho.gotowe||!navigator.connection?.saveData)&&!document.hidden&&!Sluch.ktoSlucha()&&wolno();
   function stop(od=12000){if(!akt)return;akt=false;ucho.stop(od)}
   /* zaczyna się rozmowa: własny słuch gry bierze ten sam, otwarty mikrofon; usłudze przeglądarki trzeba go oddać od razu */Sluch.naZajecie=()=>stop(Sluch.stan().wlasny?30000:0);
-  function start(){akt=true;ucho.start((t,tekst,d)=>{if(!akt||t!=='kon')return;const g=d.db===undefined?'zwykle':miara.ocen(d.db,d.szum,d.szczyt);if(d.db!==undefined&&!(d.obce>.5))miara.ucz(d.db);uslysz(tekst,{glos:g,obce:d.obce||0})},{tlo:1,zwykle:miara.zwykle,gluche:()=>Lektor().trwa()}).then(ok=>{if(!ok)akt=false}).catch(()=>{akt=false;zeg=20})}
+  function start(){akt=true;ucho.start((t,tekst,d)=>{if(!akt||t!=='kon')return;const g=d.db===undefined?'zwykle':miara.ocen(d.db,d.szum,d.szczyt);if(d.db!==undefined&&!(d.obce>.5))miara.ucz(d.db);uslysz(tekst,{glos:g,obce:d.obce||0})},{tlo:1,zwykle:miara.zwykle,gluche:()=>Lektor().trwa(),/* same obce słowa: mieszkańcy ich nie zauważają, a pies przekrzywia głowę */obce:()=>akt&&wolno()&&psu?.()}).then(ok=>{if(!ok)akt=false}).catch(()=>{akt=false;zeg=20})}
   return{tyk(dt){zeg-=dt;if(zeg>0)return;zeg=.35;const m=mozna();if(m&&!akt)start();else if(!m&&akt)stop()},uslysz,doKogos,zgoda:()=>zgoda||!!Sluch.mialMik(),kto,zImienia,miara,stan:()=>({akt,zgoda,mozna:mozna(),ost,glosn:P.glosn,db:ucho?.db,szum:ucho?.szum})}}

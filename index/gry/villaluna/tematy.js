@@ -806,6 +806,14 @@ Marina dice que ya ha vuelto.|de parte de Marina|od Mariny|marina dice volver vu
 Ya se lo he dicho.|el recado|wiadomość|dicho recado ya sabe
 ¿Me vendes ese bollo de la ventana?|el bollo|bułeczka|vender bollo ventana plato comprar
 ¿Qué nombre tiene?|el nombre|imię|nombre llamarse bollo
+¡Ven!|ven|chodź|ven aquí bruno perro venir
+¡Siéntate!|siéntate|siad, usiądź|sienta sentarse bruno perro
+¡Quieto!|quieto|nie ruszaj się|espera quédate bruno perro
+¡Túmbate!|túmbate|połóż się|échate tumbarse bruno perro
+¡La pata!|la pata|łapa|dame patita bruno perro
+¡Busca!|busca|szukaj|trae palo bruno perro
+¡Vete!|vete|idź już|con quique irse bruno perro
+¡Muy bien!|muy bien|bardzo dobrze|buen perro bravo bruno
 `;
 const M=new Map();for(const w of T.trim().split('\n')){const [z,t,pl,kl]=w.split('|');M.set(z.trim(),{t:(t||'').trim(),pl:(pl||'').trim(),kl:(kl||'').trim()})}
 /* zdanie spoza listy: najdłuższe słowo, które coś znaczy */

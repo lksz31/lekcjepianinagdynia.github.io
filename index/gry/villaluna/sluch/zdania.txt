@@ -19340,3 +19340,67 @@ llévame al cobertizo|2
 es un manantial
 es un saco
 para qué es el ventanuco de la casa del puente|3
+bruno ven|3
+bruno ven aquí|3
+ven aquí bruno|3
+bruno siéntate|3
+siéntate bruno|3
+bruno quieto|3
+quieto bruno|3
+bruno espera|3
+espera bruno|3
+bruno tumba te|3
+tumba te bruno|3
+bruno échate|3
+échate bruno|3
+bruno dame la pata|3
+dame la pata bruno|3
+bruno la pata|3
+la pata bruno|3
+bruno busca|3
+busca bruno|3
+bruno busca el palo|3
+busca el palo bruno|3
+bruno trae el palo|3
+trae el palo bruno|3
+bruno vete|3
+vete bruno|3
+bruno vete con quique|3
+vete con quique bruno|3
+bruno muy bien|3
+muy bien bruno|3
+bruno buen perro|3
+buen perro bruno|3
+bruno quédate quieto|3
+quédate quieto bruno|3
+bruno a casa|3
+a casa bruno|3
+bruno|6
+oye bruno|2
+siéntese|2
+quieto|5
+quieta|2
+tumba te|5
+tumba|2
+échate|2
+la patita|2
+dame la pata|4
+búscalo|2
+busca el palo|3
+trae el palo|3
+vete|4
+vete con quique|4
+con quique|2
+bien hecho|3
+buen perro|6
+muy buen perro|3
+muy bien buen perro|3
+buen chico|3
+buena perra|2
+quieto espera|2
+siéntate siéntate|2
+ven ven|2
+sentarse|2
+tumba te bruno por favor|2
+quédate ahí|2
+espera ahí|2
