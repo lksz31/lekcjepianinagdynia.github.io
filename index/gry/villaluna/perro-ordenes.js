@@ -18,6 +18,7 @@ const lag=(t,dt)=>1-Math.exp(-dt*t),kat=a=>atan2(sin(a),cos(a)),odl=(a,b)=>hypot
 export function stworzOrdenes({pies,ja,P,S,nr,osoby,npc,LUDZIE,kam,grupa2D,el,zrob,powiedz,gosc,rzuca,doSiebie,poznaj,zapisz,DZ,wewn,otwarte,uczy,liczy,obecni,slucha,zamknij}){
   const {B:cialo,T,G,droga,idz,wolne,grunt,szczek,podepnij}=pies,Q=()=>npc.quique;let pal=null,ost=-99,pokazZa=70+L()*60,pokazN=0;const proby={};
   const kto=od=>od==='quique'?Q():od===nr()?ja:osoby[od]||null,zn=()=>(P.perro?.z||0)+min(3,(P.perro?.ok||0)/4);
+  /* dymki: niżej */let D=null,ul=null,widac=0,schowajD=null;
   /* ---------- patyk ---------- */
   let km=null;const patyk=()=>{if(!km){km=grupa(()=>{const k=0x8a6a48;daj('kora',new THREE.CylinderGeometry(.011,.014,.34,8),0,0,0,0,0,PI/2,k);daj('kora',new THREE.CylinderGeometry(.005,.009,.09,6),.055,.030,.012,0,.3,-.7,k)});km.visible=false;scena.add(km)}return km};zawczasu('patyk Bruna',()=>[()=>patyk()]);
   function palTyk(dt){if(!pal)return;const m=patyk();m.visible=!ja.jask;
@@ -70,7 +71,7 @@ export function stworzOrdenes({pies,ja,P,S,nr,osoby,npc,LUDZIE,kam,grupa2D,el,zr
       if(o.e==='niesie'){const D=odl(kt,B);if(!o.cel||odl(o.cel,kt)>1){o.cel={x:kt.x,z:kt.z};const a=atan2(B.x-kt.x,B.z-kt.z);droga({x:kt.x+sin(a)*1.05,z:kt.z+cos(a)*1.05})}if(B.sl.length&&!idz(dt,D>3?3.3:1.6))return null;o.e='oddaje';o.t2=T()}
       stop();obr(kt);const n=T()-o.t2;if(n>.8&&pal?.m==='pysk')upusc(B);if(n>6)koniec(B);return n<.8?'siedzi':n<3.4?'mizia':'siedzi'}
     koniec(B);return null}
-  podepnij({krok,po:poRys,trzyma});
+  podepnij({krok,po:poRys,trzyma,cicho:()=>cialo()?.od?.t==='orden'||widac>0||T()-ost<8});
   /* ---------- Quique ---------- */
   function mowi([es,pl]){const q=Q();if(!q||q.iz||q.wDomu||odl(q,ja)>15||otwarte()||P.intro<2||wewn())return;const B=cialo();if(!q.siad&&!q.cel&&B)q.k0=atan2(B.x-q.x,B.z-q.z);rzuca('quique',es,pl,true)}
   const obokQ=B=>{const q=Q();return!!q&&!q.iz&&!q.wDomu&&odl(q,B)<9&&abs((q.y??B.y)-B.y)<2&&!liczy()&&!uczy()};
@@ -112,7 +113,6 @@ export function stworzOrdenes({pies,ja,P,S,nr,osoby,npc,LUDZIE,kam,grupa2D,el,zr
     const l=Object.keys(POKAZ),co=l[(S().dz+pokazN++)%l.length];pokazZa=230+L()*160;powiedz('*',{ord:{co,od:'quique',ok:1,rd:.7,tr:co==='ven'?3:8,x:z2(B.x),z:z2(B.z),k:z2(B.k),q:POKAZ[co],br:1}})}
   function wiesc(d){const B=cialo();if(!B)return;przyjmij(d);/* kto stoi obok i słyszy Quique, ten poznaje słowo */const co=d.br?d.co:d.po,s=ORDENES[co];if(s&&d.q&&odl(ja,B)<10&&!wewn()&&P.intro>1)poznaj(s.sl[0],s.sl[1],s.zd,true)}
   /* ---------- dymki przy głowie psa: gdy gra nie słucha, wystarczy go dotknąć; przytrzymany pokazuje je zawsze ---------- */
-  let D=null,ul=null,widac=0,schowajD=null;
   function rob(){if(D)return;D=stworzDymki(grupa2D());const d=el('div','sr');d.setAttribute('aria-hidden','true');ul=el('ul');d.append(ul);document.body.append(d);schowajD=()=>{widac=0;ul.hidden=true;D.schowaj()};ul.hidden=true}
   function dymki(){const B=cialo();if(!B||ja.jask||wewn()||odl(B,ja)>8)return false;rob();const st=trzyma(),co=st?B.od.d.co:'',l=['ven',...(co==='sienta'?[]:['sienta']),...(co==='quieto'?[]:['quieto']),...(co==='tumba'?[]:['tumba']),'pata',st?'vete':'busca',...(G().za?['bien']:[])].slice(0,7);
     ul.replaceChildren(...l.map(c=>{const b=el('button'),es=ORDENES[c].es,t=temat(es);b.type='button';b.tabIndex=-1;b.dataset.tem=t.t;b.dataset.tpl=t.pl;b.dataset.es=es;b.onclick=()=>{schowajD();DZ.wez();wydaj({imie:false,co:c,jak:''})};const li=el('li');li.append(b);return li}));D.ustaw(ul);ul.hidden=false;widac=11;return true}

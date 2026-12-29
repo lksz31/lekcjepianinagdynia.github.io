@@ -1,0 +1,39 @@
+# Bruno słucha poleceń. numer|postać|zdanie dokładnie jak w kodzie|plik
+# Quique: czeka na prawdziwy dziecięcy głos (NIEMI w lektor.js), do tego czasu ma sam napis.
+N001|quique|«Venga» es para el médico. A Bruno, «ven».|perro-ordenes-dane.js
+N002|quique|«Venir» no es una orden. «¡Ven!», sí.|perro-ordenes-dane.js
+N003|quique|«Siéntese» es para el médico. A Bruno, «siéntate».|perro-ordenes-dane.js
+N004|quique|«Sentarse» no es una orden. «¡Siéntate!», sí.|perro-ordenes-dane.js
+N005|quique|«Espere» es para el médico. A Bruno, «espera».|perro-ordenes-dane.js
+N006|quique|«Esperar» no es una orden. «¡Quieto!», sí.|perro-ordenes-dane.js
+N007|quique|«Túmbese» es para el médico. A Bruno, «túmbate».|perro-ordenes-dane.js
+N008|quique|«Tumbarse» no es una orden. «¡Túmbate!», sí.|perro-ordenes-dane.js
+N009|quique|«Deme» es para el médico. A Bruno, «dame».|perro-ordenes-dane.js
+N010|quique|«Dar la pata» no es una orden. «¡La pata!», sí.|perro-ordenes-dane.js
+N011|quique|«Busque» es para el médico. A Bruno, «busca».|perro-ordenes-dane.js
+N012|quique|«Buscar» no es una orden. «¡Busca!», sí.|perro-ordenes-dane.js
+N013|quique|«Váyase» es para el médico. A Bruno, «vete».|perro-ordenes-dane.js
+N014|quique|«Irse» no es una orden. «¡Vete!», sí.|perro-ordenes-dane.js
+N015|quique|«Quieta» es para una perra. Bruno es chico: «quieto».|perro-ordenes-dane.js
+N016|quique|«Buena perra», no. «Buen perro». Se ha puesto rojo.|perro-ordenes-dane.js
+N017|quique|Una palabra y ya: «¡Ven!».|perro-ordenes-dane.js
+N018|quique|Fuerte al principio y suave al final: «¡Siéntate!».|perro-ordenes-dane.js
+N019|quique|Sin reírte, que se entera: «¡Quieto!».|perro-ordenes-dane.js
+N020|quique|A la primera se hace el sordo. «¡Túmbate!».|perro-ordenes-dane.js
+N021|quique|Siempre da la misma. La otra la guarda. «¡La pata!».|perro-ordenes-dane.js
+N022|quique|Dilo como si fuera un secreto: «¡Busca!».|perro-ordenes-dane.js
+N023|quique|¡Bruno, conmigo!|perro-ordenes-dane.js
+N024|quique|Está comiendo. Ahora no oye a nadie.|perro-ordenes-dane.js
+N025|quique|Está dormido. Te contesta mañana.|perro-ordenes-dane.js
+N026|quique|En clase, no. Luis nos está mirando.|perro-ordenes-dane.js
+N027|quique|Aquí no hay palos. Ya los ha buscado él.|perro-ordenes-dane.js
+N028|quique|¡Bruno, siéntate!|perro-ordenes-dane.js
+N029|quique|Bruno, túmbate.|perro-ordenes-dane.js
+N030|quique|Bruno, la pata. … La otra también vale.|perro-ordenes-dane.js
+N031|quique|Quieto, Bruno. Quieto… Uno, dos, tres.|perro-ordenes-dane.js
+N032|quique|¡Bruno, ven aquí!|perro-ordenes-dane.js
+N033|quique|Todavía no te conoce mucho. Tócale la cabeza y díselo otra vez.|perro-ordenes-dane.js
+N034|quique|Esa palabra no la sabe. Sabe ocho. Las tengo contadas.|perro-ordenes-dane.js
+N035|quique|¡Muy bien, Bruno!|perro-ordenes-dane.js
+N036|quique|¡Buen perro!|perro-ordenes-dane.js
+N037|quique|¡Muy bien! Van tres hoy.|perro-ordenes-dane.js
