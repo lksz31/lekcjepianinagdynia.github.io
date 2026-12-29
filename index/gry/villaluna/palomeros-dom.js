@@ -153,4 +153,4 @@ export function domPalomeros(){if(!DOM_P)return;const {x,z,k,sz,gl,y}=d,o={sz,gl
   for(const [n,a,b,q] of [['obra',-1.05,3.55,PI],['tejado_p',-1.7,3.55,PI],['palomar_m',-1.25,5.0,-PI/2],['patio_n',1.35,5.0,PI],['encala',-1.0,3.35,PI]])MIEJSCE[n]={...naPodw(a,b,q),y:0};
 }
 /* po umebluj(): skrzydło drzwi już wisi, więc dostaje drugą, malowaną wersję */
-export function poMeblach(){const D=IZBY.nuria;if(!D)return;const f=skrzydloD(NIEB);for(const c of f.children)c.userData.farba=1;while(f.children.length)D.skrz.add(f.children[0]);OBRA.czesci.skrz=D.skrz;OBRA.ustaw(0)}
+export function poMeblach(){const D=IZBY.nuria;if(!D)return;const f=skrzydloD(NIEB,0,1);for(const c of f.children)c.userData.farba=1;while(f.children.length)D.skrz.add(f.children[0]);OBRA.czesci.skrz=D.skrz;OBRA.ustaw(0)}
