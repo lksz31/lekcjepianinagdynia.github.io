@@ -2,6 +2,11 @@
    zwykłym złożeniem albo gdy nic pewnego nie da się powiedzieć). Pochodzenie niepewne jest tak nazwane. */
 /* krótkie słowa, zwroty i liczebniki: bez odmiany */
 export const DROBNE=`
+siéntate|usiądź; siad!|rozkaz od sentarse „siadać”, łac. sedere
+túmbate|połóż się|rozkaz od tumbarse „kłaść się”
+échate|połóż się|rozkaz od echarse „kłaść się”, łac. iactare „rzucać”
+vete|idź sobie; idź już|rozkaz od irse „odchodzić”: ve + te
+perra|suczka|rodzaj żeński od perro
 enhorabuena|gratulacje|en hora buena „w dobrej godzinie”
 felicidades|wszystkiego najlepszego|od feliz „szczęśliwy”, łac. felix
 aun|nawet (aun así: mimo to)|łac. adhuc „dotąd”
@@ -1299,6 +1304,7 @@ el chaleco|kamizelka|tur. jelek przez arabski
 la chapa|blacha; kapsel|pochodzenie niepewne
 el charco|kałuża|pochodzenie niepewne
 la chica|dziewczyna|od chico „mały”
+el chico|chłopak|od chico „mały”
 la chimenea|komin, kominek|łac. caminus przez francuski; por. „komin”
 la chincheta|pinezka|od „chinche” (pluskwa): jest mała i płaska jak ona
 el chiste|dowcip|od chistar „odezwać się półgłosem”
