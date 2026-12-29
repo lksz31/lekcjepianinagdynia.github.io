@@ -19340,3 +19340,368 @@ llévame al cobertizo|2
 es un manantial
 es un saco
 para qué es el ventanuco de la casa del puente|3
+un cuarto de kilo de tomates
+medio kilo de tomates
+quiero medio kilo de tomates
+ponme medio kilo de tomates por favor
+un kilo de tomates
+quiero un kilo de tomates
+ponme un kilo de tomates por favor
+un kilo y medio de tomates
+dos kilos de tomates
+media docena de tomates
+quiero media docena de tomates
+ponme media docena de tomates por favor
+una docena de tomates
+dos tomates
+tres tomates
+cuatro tomates
+cinco tomates
+seis tomates
+doce tomates
+cuánto cuesta el tomate
+un tomate
+un cuarto de kilo de naranjas
+medio kilo de naranjas
+quiero medio kilo de naranjas
+ponme medio kilo de naranjas por favor
+un kilo de naranjas
+quiero un kilo de naranjas
+ponme un kilo de naranjas por favor
+un kilo y medio de naranjas
+dos kilos de naranjas
+media docena de naranjas
+quiero media docena de naranjas
+ponme media docena de naranjas por favor
+una docena de naranjas
+dos naranjas
+tres naranjas
+cuatro naranjas
+cinco naranjas
+seis naranjas
+doce naranjas
+cuánto cuesta la naranja
+cuánto cuestan las naranjas
+una naranja
+un cuarto de kilo de melocotones
+medio kilo de melocotones
+quiero medio kilo de melocotones
+ponme medio kilo de melocotones por favor
+un kilo de melocotones
+quiero un kilo de melocotones
+ponme un kilo de melocotones por favor
+un kilo y medio de melocotones
+dos kilos de melocotones
+media docena de melocotones
+quiero media docena de melocotones
+ponme media docena de melocotones por favor
+una docena de melocotones
+dos melocotones
+tres melocotones
+cuatro melocotones
+cinco melocotones
+seis melocotones
+doce melocotones
+cuánto cuesta el melocotón
+cuánto cuestan los melocotones
+un melocotón
+un cuarto de kilo de pimientos
+medio kilo de pimientos
+quiero medio kilo de pimientos
+ponme medio kilo de pimientos por favor
+un kilo de pimientos
+quiero un kilo de pimientos
+ponme un kilo de pimientos por favor
+un kilo y medio de pimientos
+dos kilos de pimientos
+media docena de pimientos
+quiero media docena de pimientos
+ponme media docena de pimientos por favor
+una docena de pimientos
+dos pimientos
+tres pimientos
+cuatro pimientos
+cinco pimientos
+seis pimientos
+doce pimientos
+cuánto cuesta el pimiento
+cuánto cuestan los pimientos
+un pimiento
+un cuarto de kilo de calabacines
+medio kilo de calabacines
+quiero medio kilo de calabacines
+ponme medio kilo de calabacines por favor
+un kilo de calabacines
+quiero un kilo de calabacines
+ponme un kilo de calabacines por favor
+un kilo y medio de calabacines
+dos kilos de calabacines
+media docena de calabacines
+quiero media docena de calabacines
+ponme media docena de calabacines por favor
+una docena de calabacines
+dos calabacines
+tres calabacines
+cuatro calabacines
+cinco calabacines
+seis calabacines
+doce calabacines
+cuánto cuesta el calabacín
+cuánto cuestan los calabacines
+un calabacín
+un cuarto de kilo de berenjenas
+medio kilo de berenjenas
+quiero medio kilo de berenjenas
+ponme medio kilo de berenjenas por favor
+un kilo de berenjenas
+quiero un kilo de berenjenas
+ponme un kilo de berenjenas por favor
+un kilo y medio de berenjenas
+dos kilos de berenjenas
+media docena de berenjenas
+quiero media docena de berenjenas
+ponme media docena de berenjenas por favor
+una docena de berenjenas
+dos berenjenas
+tres berenjenas
+cuatro berenjenas
+cinco berenjenas
+seis berenjenas
+doce berenjenas
+cuánto cuesta la berenjena
+cuánto cuestan las berenjenas
+una berenjena
+un cuarto de kilo de lechugas
+medio kilo de lechugas
+quiero medio kilo de lechugas
+ponme medio kilo de lechugas por favor
+un kilo de lechugas
+quiero un kilo de lechugas
+ponme un kilo de lechugas por favor
+un kilo y medio de lechugas
+dos kilos de lechugas
+media docena de lechugas
+quiero media docena de lechugas
+ponme media docena de lechugas por favor
+una docena de lechugas
+dos lechugas
+tres lechugas
+cuatro lechugas
+cinco lechugas
+seis lechugas
+doce lechugas
+cuánto cuesta la lechuga
+cuánto cuestan las lechugas
+una lechuga
+un cuarto de kilo de cerezas
+medio kilo de cerezas
+quiero medio kilo de cerezas
+ponme medio kilo de cerezas por favor
+un kilo de cerezas
+quiero un kilo de cerezas
+ponme un kilo de cerezas por favor
+un kilo y medio de cerezas
+dos kilos de cerezas
+media docena de cerezas
+quiero media docena de cerezas
+ponme media docena de cerezas por favor
+una docena de cerezas
+dos cerezas
+tres cerezas
+cuatro cerezas
+cinco cerezas
+seis cerezas
+doce cerezas
+cuánto cuesta la cereza
+cuánto cuestan las cerezas
+una cereza
+un cuarto de kilo de uvas
+medio kilo de uvas
+quiero medio kilo de uvas
+ponme medio kilo de uvas por favor
+un kilo de uvas
+quiero un kilo de uvas
+ponme un kilo de uvas por favor
+un kilo y medio de uvas
+dos kilos de uvas
+media docena de uvas
+quiero media docena de uvas
+ponme media docena de uvas por favor
+una docena de uvas
+dos uvas
+tres uvas
+cuatro uvas
+cinco uvas
+seis uvas
+doce uvas
+cuánto cuesta la uva
+cuánto cuestan las uvas
+una uva
+un cuarto de kilo de higos
+medio kilo de higos
+quiero medio kilo de higos
+ponme medio kilo de higos por favor
+un kilo de higos
+quiero un kilo de higos
+ponme un kilo de higos por favor
+un kilo y medio de higos
+dos kilos de higos
+media docena de higos
+quiero media docena de higos
+ponme media docena de higos por favor
+una docena de higos
+dos higos
+tres higos
+cuatro higos
+cinco higos
+seis higos
+doce higos
+cuánto cuesta el higo
+cuánto cuestan los higos
+un higo
+un cuarto de kilo de huevos
+medio kilo de huevos
+quiero medio kilo de huevos
+ponme medio kilo de huevos por favor
+un kilo de huevos
+quiero un kilo de huevos
+ponme un kilo de huevos por favor
+un kilo y medio de huevos
+dos kilos de huevos
+media docena de huevos
+quiero media docena de huevos
+ponme media docena de huevos por favor
+una docena de huevos
+cuánto cuesta el huevo
+cuánto cuestan los huevos
+un huevo
+qué es más barato
+qué es más caro
+qué es más barato la naranja o el tomate
+qué es más barato la lechuga o la uva
+qué cuesta más el huevo o el higo
+nada más cuánto es|2
+cuánto es todo
+eso es todo
+me pesas una cosa|2
+yo te lo pido con palabras
+si quieres hoy te lo pido todo con palabras
+y qué haces entonces
+y qué haces cuando no entiendes el dedo
+vale vamos a probar
+me vendes algo|2
+lola me has dado ocho monedas de más|2
+lola creo que te has equivocado con la vuelta sobran ocho monedas
+me has dado ocho monedas de más
+gracias que tengas un buen día
+te ayudo a vender
+lola cuánto cuestan
+sí las tengo yo se las devuelvo
+habrá sido un ratón
+tomates más baratos que ayer
+tomates más baratos que una casa
+tomates más baratos que la miel
+tomates más baratos que el mar
+tomates más baratos que el pan de paco
+tomates más grandes que ayer
+tomates más grandes que una casa
+tomates más grandes que la miel
+tomates más grandes que el mar
+tomates más grandes que el pan de paco
+tomates más dulces que ayer
+tomates más dulces que una casa
+tomates más dulces que la miel
+tomates más dulces que el mar
+tomates más dulces que el pan de paco
+tomates más frescos que ayer
+tomates más frescos que una casa
+tomates más frescos que la miel
+tomates más frescos que el mar
+tomates más frescos que el pan de paco
+naranjas más baratas que ayer
+naranjas más baratas que una casa
+naranjas más baratas que la miel
+naranjas más baratas que el mar
+naranjas más baratas que el pan de paco
+naranjas más grandes que ayer
+naranjas más grandes que una casa
+naranjas más grandes que la miel
+naranjas más grandes que el mar
+naranjas más grandes que el pan de paco
+naranjas más dulces que ayer
+naranjas más dulces que una casa
+naranjas más dulces que la miel
+naranjas más dulces que el mar
+naranjas más dulces que el pan de paco
+naranjas más frescas que ayer
+naranjas más frescas que una casa
+naranjas más frescas que la miel
+naranjas más frescas que el mar
+naranjas más frescas que el pan de paco
+melocotones más baratos que ayer
+melocotones más baratos que una casa
+melocotones más baratos que la miel
+melocotones más baratos que el mar
+melocotones más baratos que el pan de paco
+melocotones más grandes que ayer
+melocotones más grandes que una casa
+melocotones más grandes que la miel
+melocotones más grandes que el mar
+melocotones más grandes que el pan de paco
+melocotones más dulces que ayer
+melocotones más dulces que una casa
+melocotones más dulces que la miel
+melocotones más dulces que el mar
+melocotones más dulces que el pan de paco
+melocotones más frescos que ayer
+melocotones más frescos que una casa
+melocotones más frescos que la miel
+melocotones más frescos que el mar
+melocotones más frescos que el pan de paco
+cerezas más baratas que ayer
+cerezas más baratas que una casa
+cerezas más baratas que la miel
+cerezas más baratas que el mar
+cerezas más baratas que el pan de paco
+cerezas más grandes que ayer
+cerezas más grandes que una casa
+cerezas más grandes que la miel
+cerezas más grandes que el mar
+cerezas más grandes que el pan de paco
+cerezas más dulces que ayer
+cerezas más dulces que una casa
+cerezas más dulces que la miel
+cerezas más dulces que el mar
+cerezas más dulces que el pan de paco
+cerezas más frescas que ayer
+cerezas más frescas que una casa
+cerezas más frescas que la miel
+cerezas más frescas que el mar
+cerezas más frescas que el pan de paco
+huevos más baratos que ayer
+huevos más baratos que una casa
+huevos más baratos que la miel
+huevos más baratos que el mar
+huevos más baratos que el pan de paco
+huevos más grandes que ayer
+huevos más grandes que una casa
+huevos más grandes que la miel
+huevos más grandes que el mar
+huevos más grandes que el pan de paco
+huevos más dulces que ayer
+huevos más dulces que una casa
+huevos más dulces que la miel
+huevos más dulces que el mar
+huevos más dulces que el pan de paco
+huevos más frescos que ayer
+huevos más frescos que una casa
+huevos más frescos que la miel
+huevos más frescos que el mar
+huevos más frescos que el pan de paco
+una moneda
+diecisiete monedas
+dieciocho monedas
+diecinueve monedas
+veinticinco monedas
+cuarenta monedas
+cincuenta monedas

@@ -1,0 +1,172 @@
+Q001|kram|Las tarjetas de los precios están en blanco. Todos señalan con el dedo, y yo pregunto: «¿Este? ¿Ese? ¿Aquel?».|questy-compra.js
+Q002|kram|Vendo lo que está más cerca del dedo. Ayer Pedro quería un tomate y se llevó una lechuga.|questy-compra.js
+Q003|kram|¡Por fin! La báscula ya funciona. Dime cuánto y de qué, y yo peso exactamente eso.|questy-compra.js
+Q004|kram|¿Ocho de más? ¡Ay! La báscula pesa bien, pero yo no sé contar cuando hablo. Gracias.|questy-compra.js
+Q005|kram|Igualmente. Qué bien pagas. Contigo da gusto.|questy-compra.js
+Q006|kram|Oye, ¿sabes pedir con palabras? Aquí todos señalan con el dedo.|questy-compra.js
+Q007|kram|¿Qué te pongo?|questy-compra.js
+Q008|kram|¿El precio? Dime de qué.|questy-compra.js
+Q009|kram|¿Cuánto es? Cero. La cesta está vacía.|questy-compra.js
+Q010|kram|¿Cuánto cuesta qué? Tengo muchas cosas.|questy-compra.js
+Q011|kram|¿De qué? Dime.|questy-compra.js
+Q012|kram|¿Cuántos? Los huevos van por docenas.|questy-compra.js
+Q013|kram|¿Cuántos? ¿Medio kilo, un kilo?|questy-compra.js
+Q014|kram|¿Cuántas? ¿Medio kilo, un kilo?|questy-compra.js
+Q015|kram|Ocho huevos no llegan a medio kilo, y nueve son demasiado. ¿Corto uno? No. Los huevos se cuentan.|questy-compra.js
+Q016|kram|En esa cesta no cabe nada más.|questy-compra.js
+Q017|kram|La aguja ha dado una vuelta entera. ¿Algo más?|questy-compra.js
+Q018|kram|Vamos al puesto. Allí están la fruta y la báscula.|questy-compra.js
+Q019|kram|Me falta una cosa: un pregón. Yo grito lo que tú digas. ¿Qué grito?|questy-compra.js
+Q020|kram|¿Qué vendo?|questy-compra.js
+Q021|kram|¿Y cómo son?|questy-compra.js
+Q022|kram|¿Más que qué?|questy-compra.js
+Q023|kram|Nadie viene todavía. Vamos a practicar. ¿Cuánto cuesta cada pieza?|questy-compra.js
+Q024|kram|Eso lo sabe la otra persona. Se lo he dicho antes.|questy-compra.js
+Q025|kram|Contigo no cuento la vuelta. ¿Qué te pongo?|questy-compra.js
+Q026|kram|Una, dos, tres… Me faltan ocho. Otra vez: una, dos, tres…|questy-compra.js
+Q027|kram|He puesto queso al lado de la caja. El ratón no viene. El Zorro, sí.|questy-compra.js
+Q028|kram|Las ocho monedas han vuelto solas a la caja. Qué educadas.|questy-compra.js
+Q029|kram|El tomate cuesta trece monedas.|questy-compra.js
+Q030|kram|La naranja cuesta ocho monedas.|questy-compra.js
+Q031|kram|El melocotón cuesta seis monedas.|questy-compra.js
+Q032|kram|El pimiento cuesta seis monedas.|questy-compra.js
+Q033|kram|El calabacín cuesta seis monedas.|questy-compra.js
+Q034|kram|La berenjena cuesta ocho monedas.|questy-compra.js
+Q035|kram|La lechuga cuesta ocho monedas.|questy-compra.js
+Q036|kram|La cereza cuesta cinco monedas.|questy-compra.js
+Q037|kram|El higo cuesta cinco monedas.|questy-compra.js
+Q038|kram|El huevo cuesta seis monedas.|questy-compra.js
+Q039|kram|La uva cuesta ocho monedas el racimo.|questy-compra.js
+Q040|paco|Lola ha contado la caja cinco veces. Le faltan ocho monedas. ¿Tú sabes algo?|questy-compra.js
+Q041|paco|Bien. Ocho monedas pesan poco, pero toda la noche.|questy-compra.js
+Q042|paco|¿Un ratón? Se lo digo a Lola. Ella tiene queso.|questy-compra.js
+Q043|paco|¿Más que mi pan? ¡Lola, te he oído desde el horno! A ver, ¿cuánto cuesta cada pieza?|questy-compra.js
+Q044|paco|¿Más que ayer? Ayer no compré nada. ¿Cuánto cuestan hoy?|questy-compra.js
+Q045|paco|¿Más que una casa? Solo tengo una bolsa pequeña. ¿Cuánto cuesta cada pieza?|questy-compra.js
+Q046|paco|¿Más que la miel? Eso lo quiero probar. ¿Cuánto cuesta cada pieza?|questy-compra.js
+Q047|paco|¿Más que el mar? ¿Y también tienen sal? ¿Cuánto cuesta cada pieza?|questy-compra.js
+Q048|maria|¿Más que ayer? Ayer no compré nada. ¿Cuánto cuestan hoy?|questy-compra.js
+Q049|maria|¿Más que una casa? Solo tengo una bolsa pequeña. ¿Cuánto cuesta cada pieza?|questy-compra.js
+Q050|maria|¿Más que la miel? Eso lo quiero probar. ¿Cuánto cuesta cada pieza?|questy-compra.js
+Q051|maria|¿Más que el mar? ¿Y también tienen sal? ¿Cuánto cuesta cada pieza?|questy-compra.js
+Q052|maria|¿Más que el pan de Paco? Que no te oiga Paco. ¿Cuánto cuesta cada pieza?|questy-compra.js
+Q053|pedro|¿Más que ayer? Ayer no compré nada. ¿Cuánto cuestan hoy?|questy-compra.js
+Q054|pedro|¿Más que una casa? Solo tengo una bolsa pequeña. ¿Cuánto cuesta cada pieza?|questy-compra.js
+Q055|pedro|¿Más que la miel? Eso lo quiero probar. ¿Cuánto cuesta cada pieza?|questy-compra.js
+Q056|pedro|¿Más que el mar? ¿Y también tienen sal? ¿Cuánto cuesta cada pieza?|questy-compra.js
+Q057|pedro|¿Más que el pan de Paco? Que no te oiga Paco. ¿Cuánto cuesta cada pieza?|questy-compra.js
+Q058|ines|¿Más que ayer? Ayer no compré nada. ¿Cuánto cuestan hoy?|questy-compra.js
+Q059|ines|¿Más que una casa? Solo tengo una bolsa pequeña. ¿Cuánto cuesta cada pieza?|questy-compra.js
+Q060|ines|¿Más que la miel? Eso lo quiero probar. ¿Cuánto cuesta cada pieza?|questy-compra.js
+Q061|ines|¿Más que el mar? ¿Y también tienen sal? ¿Cuánto cuesta cada pieza?|questy-compra.js
+Q062|ines|¿Más que el pan de Paco? Que no te oiga Paco. ¿Cuánto cuesta cada pieza?|questy-compra.js
+Q063|luis|¿Más que ayer? Ayer no compré nada. ¿Cuánto cuestan hoy?|questy-compra.js
+Q064|luis|¿Más que una casa? Solo tengo una bolsa pequeña. ¿Cuánto cuesta cada pieza?|questy-compra.js
+Q065|luis|¿Más que la miel? Eso lo quiero probar. ¿Cuánto cuesta cada pieza?|questy-compra.js
+Q066|luis|¿Más que el mar? ¿Y también tienen sal? ¿Cuánto cuesta cada pieza?|questy-compra.js
+Q067|luis|¿Más que el pan de Paco? Que no te oiga Paco. ¿Cuánto cuesta cada pieza?|questy-compra.js
+Q068|rosa|¿Más que ayer? Ayer no compré nada. ¿Cuánto cuestan hoy?|questy-compra.js
+Q069|rosa|¿Más que una casa? Solo tengo una bolsa pequeña. ¿Cuánto cuesta cada pieza?|questy-compra.js
+Q070|rosa|¿Más que la miel? Eso lo quiero probar. ¿Cuánto cuesta cada pieza?|questy-compra.js
+Q071|rosa|¿Más que el mar? ¿Y también tienen sal? ¿Cuánto cuesta cada pieza?|questy-compra.js
+Q072|rosa|¿Más que el pan de Paco? Que no te oiga Paco. ¿Cuánto cuesta cada pieza?|questy-compra.js
+Q073|kram|¡Tomates más baratos que ayer!|questy-compra.js
+Q074|kram|¡Tomates más baratos que una casa!|questy-compra.js
+Q075|kram|¡Tomates más baratos que la miel!|questy-compra.js
+Q076|kram|¡Tomates más baratos que el mar!|questy-compra.js
+Q077|kram|¡Tomates más baratos que el pan de Paco!|questy-compra.js
+Q078|kram|¡Tomates más grandes que ayer!|questy-compra.js
+Q079|kram|¡Tomates más grandes que una casa!|questy-compra.js
+Q080|kram|¡Tomates más grandes que la miel!|questy-compra.js
+Q081|kram|¡Tomates más grandes que el mar!|questy-compra.js
+Q082|kram|¡Tomates más grandes que el pan de Paco!|questy-compra.js
+Q083|kram|¡Tomates más dulces que ayer!|questy-compra.js
+Q084|kram|¡Tomates más dulces que una casa!|questy-compra.js
+Q085|kram|¡Tomates más dulces que la miel!|questy-compra.js
+Q086|kram|¡Tomates más dulces que el mar!|questy-compra.js
+Q087|kram|¡Tomates más dulces que el pan de Paco!|questy-compra.js
+Q088|kram|¡Tomates más frescos que ayer!|questy-compra.js
+Q089|kram|¡Tomates más frescos que una casa!|questy-compra.js
+Q090|kram|¡Tomates más frescos que la miel!|questy-compra.js
+Q091|kram|¡Tomates más frescos que el mar!|questy-compra.js
+Q092|kram|¡Tomates más frescos que el pan de Paco!|questy-compra.js
+Q093|kram|¡Naranjas más baratas que ayer!|questy-compra.js
+Q094|kram|¡Naranjas más baratas que una casa!|questy-compra.js
+Q095|kram|¡Naranjas más baratas que la miel!|questy-compra.js
+Q096|kram|¡Naranjas más baratas que el mar!|questy-compra.js
+Q097|kram|¡Naranjas más baratas que el pan de Paco!|questy-compra.js
+Q098|kram|¡Naranjas más grandes que ayer!|questy-compra.js
+Q099|kram|¡Naranjas más grandes que una casa!|questy-compra.js
+Q100|kram|¡Naranjas más grandes que la miel!|questy-compra.js
+Q101|kram|¡Naranjas más grandes que el mar!|questy-compra.js
+Q102|kram|¡Naranjas más grandes que el pan de Paco!|questy-compra.js
+Q103|kram|¡Naranjas más dulces que ayer!|questy-compra.js
+Q104|kram|¡Naranjas más dulces que una casa!|questy-compra.js
+Q105|kram|¡Naranjas más dulces que la miel!|questy-compra.js
+Q106|kram|¡Naranjas más dulces que el mar!|questy-compra.js
+Q107|kram|¡Naranjas más dulces que el pan de Paco!|questy-compra.js
+Q108|kram|¡Naranjas más frescas que ayer!|questy-compra.js
+Q109|kram|¡Naranjas más frescas que una casa!|questy-compra.js
+Q110|kram|¡Naranjas más frescas que la miel!|questy-compra.js
+Q111|kram|¡Naranjas más frescas que el mar!|questy-compra.js
+Q112|kram|¡Naranjas más frescas que el pan de Paco!|questy-compra.js
+Q113|kram|¡Melocotones más baratos que ayer!|questy-compra.js
+Q114|kram|¡Melocotones más baratos que una casa!|questy-compra.js
+Q115|kram|¡Melocotones más baratos que la miel!|questy-compra.js
+Q116|kram|¡Melocotones más baratos que el mar!|questy-compra.js
+Q117|kram|¡Melocotones más baratos que el pan de Paco!|questy-compra.js
+Q118|kram|¡Melocotones más grandes que ayer!|questy-compra.js
+Q119|kram|¡Melocotones más grandes que una casa!|questy-compra.js
+Q120|kram|¡Melocotones más grandes que la miel!|questy-compra.js
+Q121|kram|¡Melocotones más grandes que el mar!|questy-compra.js
+Q122|kram|¡Melocotones más grandes que el pan de Paco!|questy-compra.js
+Q123|kram|¡Melocotones más dulces que ayer!|questy-compra.js
+Q124|kram|¡Melocotones más dulces que una casa!|questy-compra.js
+Q125|kram|¡Melocotones más dulces que la miel!|questy-compra.js
+Q126|kram|¡Melocotones más dulces que el mar!|questy-compra.js
+Q127|kram|¡Melocotones más dulces que el pan de Paco!|questy-compra.js
+Q128|kram|¡Melocotones más frescos que ayer!|questy-compra.js
+Q129|kram|¡Melocotones más frescos que una casa!|questy-compra.js
+Q130|kram|¡Melocotones más frescos que la miel!|questy-compra.js
+Q131|kram|¡Melocotones más frescos que el mar!|questy-compra.js
+Q132|kram|¡Melocotones más frescos que el pan de Paco!|questy-compra.js
+Q133|kram|¡Cerezas más baratas que ayer!|questy-compra.js
+Q134|kram|¡Cerezas más baratas que una casa!|questy-compra.js
+Q135|kram|¡Cerezas más baratas que la miel!|questy-compra.js
+Q136|kram|¡Cerezas más baratas que el mar!|questy-compra.js
+Q137|kram|¡Cerezas más baratas que el pan de Paco!|questy-compra.js
+Q138|kram|¡Cerezas más grandes que ayer!|questy-compra.js
+Q139|kram|¡Cerezas más grandes que una casa!|questy-compra.js
+Q140|kram|¡Cerezas más grandes que la miel!|questy-compra.js
+Q141|kram|¡Cerezas más grandes que el mar!|questy-compra.js
+Q142|kram|¡Cerezas más grandes que el pan de Paco!|questy-compra.js
+Q143|kram|¡Cerezas más dulces que ayer!|questy-compra.js
+Q144|kram|¡Cerezas más dulces que una casa!|questy-compra.js
+Q145|kram|¡Cerezas más dulces que la miel!|questy-compra.js
+Q146|kram|¡Cerezas más dulces que el mar!|questy-compra.js
+Q147|kram|¡Cerezas más dulces que el pan de Paco!|questy-compra.js
+Q148|kram|¡Cerezas más frescas que ayer!|questy-compra.js
+Q149|kram|¡Cerezas más frescas que una casa!|questy-compra.js
+Q150|kram|¡Cerezas más frescas que la miel!|questy-compra.js
+Q151|kram|¡Cerezas más frescas que el mar!|questy-compra.js
+Q152|kram|¡Cerezas más frescas que el pan de Paco!|questy-compra.js
+Q153|kram|¡Huevos más baratos que ayer!|questy-compra.js
+Q154|kram|¡Huevos más baratos que una casa!|questy-compra.js
+Q155|kram|¡Huevos más baratos que la miel!|questy-compra.js
+Q156|kram|¡Huevos más baratos que el mar!|questy-compra.js
+Q157|kram|¡Huevos más baratos que el pan de Paco!|questy-compra.js
+Q158|kram|¡Huevos más grandes que ayer!|questy-compra.js
+Q159|kram|¡Huevos más grandes que una casa!|questy-compra.js
+Q160|kram|¡Huevos más grandes que la miel!|questy-compra.js
+Q161|kram|¡Huevos más grandes que el mar!|questy-compra.js
+Q162|kram|¡Huevos más grandes que el pan de Paco!|questy-compra.js
+Q163|kram|¡Huevos más dulces que ayer!|questy-compra.js
+Q164|kram|¡Huevos más dulces que una casa!|questy-compra.js
+Q165|kram|¡Huevos más dulces que la miel!|questy-compra.js
+Q166|kram|¡Huevos más dulces que el mar!|questy-compra.js
+Q167|kram|¡Huevos más dulces que el pan de Paco!|questy-compra.js
+Q168|kram|¡Huevos más frescos que ayer!|questy-compra.js
+Q169|kram|¡Huevos más frescos que una casa!|questy-compra.js
+Q170|kram|¡Huevos más frescos que la miel!|questy-compra.js
+Q171|kram|¡Huevos más frescos que el mar!|questy-compra.js
+Q172|kram|¡Huevos más frescos que el pan de Paco!|questy-compra.js

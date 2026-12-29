@@ -50,14 +50,14 @@ function skrzynia(x,y,z,ry,rx,co,n,rz,odst,bl=.62,gl=.42){w(macierz(x,y,z,ry,rx)
   kij(bl*.32,.10,gl/2-.03,bl*.32,.30,gl/2-.05,.004,0xb98a5a);daj('kolor',klocek(.12,.08,.004),bl*.32,.33,gl/2-.045,0,-.12,0,0xf6efdc);daj('kolor',klocek(.05+r()*.03,.010,.005),bl*.32-.01,.31,gl/2-.0425,0,-.12,0,0x9db4d8)})}
 const klosz=(R,h,k=0xb98a52)=>{for(let i=0;i<6;i++){const t=obrecz(R*(.80+i*.045),.013,24);t.rotateX(PI/2);daj('kolor',t,0,.012+i*h/6,0,0,0,0,i%2?k:0xa87a44)}for(let i=0;i<18;i++){const a=i/18*PI*2;kij(sin(a)*R*.80,0,cos(a)*R*.80,sin(a)*R*1.03,h,cos(a)*R*1.03,.006,k,'kolor')}daj('kolor',walec(R*.8,R*.78,.012,22),0,.006,0,0,0,0,0x9a7040)};
 /* waga sklepowa z tarczą */
-function waga(){daj('gladki',klocek(.26,.05,.22,.5),0,.025,0,0,0,0,0xe9e4d4);daj('gladki',klocek(.20,.20,.13,.5),0,.14,-.01,0,0,0,0xe9e4d4);daj('gladki',walec(.125,.125,.06,30).rotateX(PI/2),0,.30,.0,0,0,0,0xe9e4d4);daj('kolor',walec(.108,.108,.064,30).rotateX(PI/2),0,.30,.001,0,0,0,0xfdfbf2);for(let i=0;i<20;i++){const a=i/20*PI*2;daj('kolor',klocek(.004,i%5?.010:.020,.003),sin(a)*.092,.30+cos(a)*.092,.034,0,0,-a,0x2a2a30)}daj('kolor',klocek(.005,.085,.003),.022,.333,.037,0,0,-.6,0xc0281e);daj('metal',walec(.010,.012,.12,8),0,.43,0);daj('metal',toczony([[0,.004],[.12,.004],[.17,.035],[.178,.040],[.12,.016],[0,.014]],26),0,.48,0,0,0,0,0xd4d8dc)}
+function waga(bez){daj('gladki',klocek(.26,.05,.22,.5),0,.025,0,0,0,0,0xe9e4d4);daj('gladki',klocek(.20,.20,.13,.5),0,.14,-.01,0,0,0,0xe9e4d4);daj('gladki',walec(.125,.125,.06,30).rotateX(PI/2),0,.30,.0,0,0,0,0xe9e4d4);daj('kolor',walec(.108,.108,.064,30).rotateX(PI/2),0,.30,.001,0,0,0,0xfdfbf2);for(let i=0;i<20;i++){const a=i/20*PI*2;daj('kolor',klocek(.004,i%5?.010:.020,.003),sin(a)*.092,.30+cos(a)*.092,.034,0,0,-a,0x2a2a30)}if(!bez)daj('kolor',klocek(.005,.085,.003),.022,.333,.037,0,0,-.6,0xc0281e);daj('metal',walec(.010,.012,.12,8),0,.43,0);daj('metal',toczony([[0,.004],[.12,.004],[.17,.035],[.178,.040],[.12,.016],[0,.014]],26),0,.48,0,0,0,0,0xd4d8dc)}
 export function stragan(){
   kryj('kram',-1.98,0,1.42,.5);
   // dwa stopnie skrzynek pochylonych do kupujących
   daj('drewno',klocek(2.7,.05,.5),0,.42,.98,0,0,0,0x94714c);daj('drewno',klocek(2.7,.40,.03),0,.21,1.2,0,0,0,0x8a6844);for(const q of [-1.3,0,1.3])daj('drewno',klocek(.06,.42,.46),q,.21,.98,0,0,0,0x7a5a3c);
   [['lechuga',6,3,.19],['tomate',18,5,.115],['calabacin',10,3,.2],['naranja',18,5,.115]].forEach(([c,n,z,o],i)=>skrzynia(-1.0+i*.665,.50,.98,0,.34,c,n,z,o));
   [['berenjena',9,3,.17],['pimiento',12,4,.14],['melocoton',18,5,.115]].forEach(([c,n,z,o],i)=>skrzynia(-1.0+i*.665,.945,.32,0,.24,c,n,z,o));
-  w(macierz(1.02,.895,.30,.1),waga);
+  w(macierz(1.02,.895,.30,.1),()=>waga(1));/* wskazówka: bascula.js */
   // na ziemi: arbuzy, dynie i worek ziemniaków
   w(macierz(-1.55,0,1.62,.2),()=>skrzynia(0,0,0,0,0,'sandia',2,2,.29,.66,.44));w(macierz(-.78,0,1.66),()=>{W_.media()});w(macierz(-.45,0,1.72),()=>W_.melon());w(macierz(1.68,0,1.42),()=>W_.calabaza());w(macierz(1.62,0,1.72,.6,0,0,.8),()=>W_.calabaza());
   w(macierz(1.72,0,.72),()=>{daj('kolor',toczony([[0,0],[.20,0],[.25,.10],[.24,.30],[.20,.40],[.24,.46],[.215,.47],[.17,.40],[0,.38]],16),0,0,0,0,0,0,0xb09a70);for(let i=0;i<14;i++)w(macierz(sin(i*2.4)*(.03+i*.009),.375+(i<5?.035:0),cos(i*2.4)*(.03+i*.009),i),W_.patata)});

@@ -806,6 +806,15 @@ Marina dice que ya ha vuelto.|de parte de Marina|od Mariny|marina dice volver vu
 Ya se lo he dicho.|el recado|wiadomość|dicho recado ya sabe
 ¿Me vendes ese bollo de la ventana?|el bollo|bułeczka|vender bollo ventana plato comprar
 ¿Qué nombre tiene?|el nombre|imię|nombre llamarse bollo
+¿Me vendes algo?|vender|sprzedawać|vendes algo comprar quiero
+Yo te lo pido con palabras.|con palabras|słowami|pido pedir palabras digo hablar
+¿Y qué haces entonces?|entonces|wtedy|qué haces dedo entiendes
+Vale, vamos a probar.|probar|próbować|vale vamos sí claro
+¿Me pesas una cosa?|la báscula|waga|pesar pesas pesa cosa balanza peso
+Lola, me has dado ocho monedas de más.|de más|za dużo|ocho monedas sobran demasiado equivocado vuelta devolver
+Gracias. ¡Que tengas un buen día!|buen día|miłego dnia|gracias tengas adiós hasta luego
+¿Te ayudo a vender?|ayudar|pomagać|ayudo vender ayuda ayudarte
+¿Cuánto cuestan?|el precio|cena|cuánto cuestan cuesta precio
 `;
 const M=new Map();for(const w of T.trim().split('\n')){const [z,t,pl,kl]=w.split('|');M.set(z.trim(),{t:(t||'').trim(),pl:(pl||'').trim(),kl:(kl||'').trim()})}
 /* zdanie spoza listy: najdłuższe słowo, które coś znaczy */

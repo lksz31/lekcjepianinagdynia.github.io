@@ -7,6 +7,7 @@ import {RZECZY,PLONY} from './dane.js';
 import {MOWI,PUSTO} from './handel-dane.js';
 import {cenaPerly,nazwaPerly,dobra} from './perlas.js';
 import {stworzKoszyk} from './cesta.js';
+import {stworzBascule} from './bascula.js';
 const {THREE,daj,grupa,walec,klocek,macierz,w,scena}=X,{max,min,round,floor,sin,cos}=Math;
 const START={kram:90,paco:45,pedro:60,ines:30,mar:50,maria:25};
 /* kieszenie pozostałych: oni tylko kupują albo sprzedają sąsiadom */
@@ -55,15 +56,15 @@ const [es,,e]=RZECZY[i],c=wartosc(id,i,s),ok=ma(id)>=c;brak||=!ok;
   function skrzynka(){const K={x:-6.6,z:9.6,k:2.5},y=W.ziemia(K.x,K.z);scena.add(grupa(()=>w(macierz(K.x,y,K.z,K.k),()=>w(macierz(...G.gdzieKasa),()=>{for(const e of[-1,1]){daj('drewno',klocek(.30,.075,.014),0,.045,e*.093,0,0,0,0x8a5c34);daj('drewno',klocek(.014,.075,.172),e*.143,.045,0,0,0,0,0x8a5c34)}daj('drewno',klocek(.29,.012,.19),0,.010,0,0,0,0,0x7a5030)}))));
     const N=48;kupka=new THREE.InstancedMesh(new THREE.CylinderGeometry(.0135,.0135,.0032,14),new THREE.MeshStandardMaterial({color:0xc9a24a,metalness:.75,roughness:.38}),N);const M=macierz(K.x,y,K.z,K.k).multiply(macierz(...G.gdzieKasa));
     for(let i=0;i<N;i++){const a=i*2.399,r=.013*Math.sqrt(i%16+.4),q=floor(i/16);kupka.setMatrixAt(i,M.clone().multiply(macierz(sin(a)*r*2.3,.020+q*.0052+(i%3)*.0016,cos(a)*r*1.35,a,.10*sin(i*5),.10*cos(i*3))))}kupka.castShadow=kupka.receiveShadow=true;kupka.frustumCulled=false;scena.add(kupka)}
-  const kosz=stworzKoszyk({...G,S,place});
-  return{targ,katalog,ma,kosz,przelew,/* pieniądze spoza wsi albo od osoby grającej */wplyw,/* ile ma zwykle; ile wyjmuje z kieszeni, gdy kupuje coś od nas */zwykle:id=>START[id]??KIESZEN[id],zKasy(id,m){kasa()[id]=max(0,ma(id)-m)},
+  const kosz=stworzKoszyk({...G,S,place}),bascula=stworzBascule(G);
+  return{targ,katalog,ma,kosz,bascula,place,przelew,/* pieniądze spoza wsi albo od osoby grającej */wplyw,/* ile ma zwykle; ile wyjmuje z kieszeni, gdy kupuje coś od nas */zwykle:id=>START[id]??KIESZEN[id],zKasy(id,m){kasa()[id]=max(0,ma(id)-m)},
     opcje(id){const o=[];if(id==='kram'&&kosz.mam())o.push({es:'Quiero pagar.',pl:'Chcę zapłacić.',f:kosz.plac});if(id==='kram')o.push({es:'Quiero comprar y vender.',pl:'Chcę kupić i sprzedać.',f:targ});if(id==='pedro')o.push({es:'¿Puedo ver los muebles?',pl:'Mogę zobaczyć meble?',f:katalog});
       if(BIERZE[id]&&Object.keys(P.plecak).some(chce(id)))o.push(id==='paco'?{es:'¿Necesitas algo para el horno?',pl:'Potrzebujesz czegoś do pieca?',f:()=>skup(id)}:id==='mar'?{es:'Traigo pescado y marisco.',pl:'Mam ryby i owoce morza.',f:()=>skup(id)}:{es:'¿Necesitas material para el taller?',pl:'Potrzebujesz materiału do warsztatu?',f:()=>skup(id)});
       if(id==='ines'&&P.pocztN)o.push({es:'Tengo fotos nuevas.',pl:`Mam nowe zdjęcia na pocztówki (${P.pocztN}).`,f(){const c=skupDla(3,st(id)),n=min(P.pocztN,floor(ma(id)/c));if(!n)return G.mow(id,...PUSTO);P.pocztN-=n;zapisz();zrob('handel',{s:id,f:n});G.mow(id,...(c>3?['¡Qué bonitas! Cuatro monedas por cada una.','Jakie ładne! Cztery monety za każde.']:c<3?['Dos monedas por cada una. No están mal.','Dwie monety za każde. Nie są złe.']:['¡Qué bonitas! Tres monedas por cada una.','Jakie ładne! Trzy monety za każde.']))}});return o},
     /* liczy gospodarz */
     regula(kto,d){const id=d.s,k=kasa();if(!Object.hasOwn(START,id))return;const s=corro.poziom(id,kto),nie=()=>powiedz(kto,{han:{i:d.i,c:0,...(d.p?{p:d.p}:{})}});
       if(d.i!==undefined){if(!Object.hasOwn(RZECZY,d.i)||BIERZE[id]&&!BIERZE[id].includes(d.i))return nie();if(d.i==='perla'&&!dobra(d.p))return nie();const c=d.i==='perla'?zaPerle(id,d.p,s):wartosc(id,d.i,s);if(ma(id)<c)return nie();k[id]=ma(id)-c;if(id==='kram')(S().towar??=[]).push(d.i==='perla'?c:d.i);powiedz(kto,{han:{i:d.i,c}})}
-      else if(d.f>0&&id==='ines'){const c=min(ma(id),skupDla(3,s)*min(40,floor(d.f)));k[id]=ma(id)-c;powiedz(kto,{han:{c}})}else if(d.za>0)k[id]=ma(id)+min(500,floor(d.za))},
+      else if(d.f>0&&id==='ines'){const c=min(ma(id),skupDla(3,s)*min(40,floor(d.f)));k[id]=ma(id)-c;powiedz(kto,{han:{c}})}else if(d.za>0)k[id]=ma(id)+min(500,floor(d.za));/* źle wydana reszta */else if(d.vu>0)k[id]=max(0,ma(id)-min(8,floor(d.vu)))},
     wiesc({i,c,p}){if(c){P.monety+=c;DZ.moneta();if(!otw)G.kartka(`+${c} ${c===1?'moneda':'monedas'}`)}else if(i){if(i==='perla'&&dobra(p))G.perly().push(p);P.plecak[i]=(P.plecak[i]||0)+1}zapisz();odswiez()},
     odswiez,
     tyk(){const n=min(48,Math.ceil(ma('kram')/3));if(!kupka)skrzynka();if(n!==widac){widac=n;kupka.count=n}},

@@ -99,7 +99,10 @@ export function stworzQuesty(G){
       if(et.slowa&&war(et.kto,cc)===id)dod(et.pyt||et.p,()=>{trwa={id:h.id,e};G.kilka(war(et.slowa,cc),h.t[0],()=>dalej(h,e))});
       const g=war(et.wiele||et.jeden,cc),t=g&&g[id],i=et.wiele?Object.keys(g).indexOf(id):-1;if(t&&!(et.wiele&&z.cz.includes(i)))dod(t.p,()=>rozmowa(h,e,war(t.r,cc),id,k=>dalej(h,e,k,et.wiele?i:undefined)));
       if(et.oddaj&&id!=='kram')dod(et.p,()=>{if(war(et.oddaj,cc)===id)return rozmowa(h,e,war(et.r,cc),id,k=>dalej(h,e,k));const n=et.nie[id]||et.nie.inni;if(Array.isArray(n[0]))rozmowa(h,e,n,id,()=>{});else mow(id,n[0],n[1])})}
+    /* co można powiedzieć po skończonym zadaniu */for(const h of gotowe())for(const x of h.opcje?.(E,c(h),id)||[])o.push(x);
     return o}
+  /* zdanie powiedziane w zwykłej rozmowie, które rozumie zadanie: trwające (scena) albo skończone */
+  function slysz(id,t){for(const h of aktywne()){const z=stan(h.id),et=h.et[z.e];if(et.sc&&moze(h,et)&&scena(h,z.e,et).slysz?.(id,t))return true}for(const h of gotowe())if(h.slysz?.(E,c(h),id,t))return true;return false}
   /* plotka: to, co gracz powiedział wcześniej, wraca z cudzych ust */
   function plotka(id){for(const h of gotowe()){const z=stan(h.id);if(z.pl||!h.plotka)continue;const p=h.plotka(c(h));if(!p||p.kto!==id||S().dz<=z.dz&&!(aktywne().some(q=>stan(q.id).nr>z.nr)&&Math.abs(S().h-(z.gdz??0))>2))continue;
       const po=(o,t)=>()=>{G.zrob('qpl',{id:h.id,o});mow(id,t[0],t[1])};mow(id,p.es,p.pl,tasuj([{es:p.tak[0],pl:p.tak[1],hist:1,f:po('tak',p.tak[2])},{es:p.brnie[0],pl:p.brnie[1],hist:1,f:po('brnie',p.brnie[2])},{es:'Prefiero no decir nada.',pl:'Wolę nic nie mówić.',hist:1,f:po('milczy',['El silencio también habla, ¿sabes?','Milczenie też mówi, wiesz?'])}]),{hist:1});return true}return false}
@@ -166,6 +169,6 @@ export function stworzQuesty(G){
   const nocna=t=>{const [a,b]=t.split(':').map(Number);return(a<12?a+24:a)*60+b},zeznania=()=>gotowe().map(h=>({id:h.id,...zezn(h)})).filter(t=>t.h).sort((a,b)=>nocna(a.h)-nocna(b.h)),szczegoly=()=>gotowe().map(h=>({id:h.id,...war(h.karta,c(h))})).filter(k=>k.es);
   function os(k){const l=zeznania();if(!l.length)return;k.append(el('h2','','Aquella noche, hora a hora'));const c2=el('div');for(const t of l){const d=el('div','trop');d.append(...G.zdanie(`${t.h}  ${t.kto}: ${t.es}`,t.pl,'es'));c2.append(d)}const r=el('div','rzad');r.append(G.znaczenie(c2));k.append(c2,r)}
   moje.url=P.fotoEsc||null;
-  return{lapy(dt){for(const f of lapki)f(dt)},regula,wiesc,opcje,plotka,odswiez,oferty,foto,patrzy,tyk,cel,wola,potem,strona,os,scal,zgoda,czekaj,zeznania,szczegoly,miejsca:()=>aktywne().map(h=>({h,m:miejsce(h),nr:NR[h.id]})).filter(q=>q.m),stan,etap,aktywne,gotowe,dostepne,parsuj,Q,rzN:()=>rzN,trwa:()=>trwa,E,scena,stoja,
+  return{lapy(dt){for(const f of lapki)f(dt)},regula,wiesc,opcje,slysz,plotka,odswiez,oferty,foto,patrzy,tyk,cel,wola,potem,strona,os,scal,zgoda,czekaj,zeznania,szczegoly,miejsca:()=>aktywne().map(h=>({h,m:miejsce(h),nr:NR[h.id]})).filter(q=>q.m),stan,etap,aktywne,gotowe,dostepne,parsuj,Q,rzN:()=>rzN,trwa:()=>trwa,E,scena,stoja,
     wyszla(){zgoda();G.rozglos()}}
 }

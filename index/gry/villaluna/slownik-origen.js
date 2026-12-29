@@ -658,6 +658,7 @@ temporal|chwilowy|łac. temporalis
 `;
 /* rzeczowniki z rodzajnikiem */
 export const RZECZOWN=`el repuesto|zapas, część zamienna (de repuesto: zapasowy)|od reponer „uzupełniać”
+el pregón|okrzyk sprzedawcy; ogłoszenie|łac. praeconium „ogłaszanie”
 la clienta|klientka|łac. cliens
 el tamaño|wielkość, rozmiar|łac. tam magnus „tak wielki”
 el atún|tuńczyk|arab. at-tun, z greki

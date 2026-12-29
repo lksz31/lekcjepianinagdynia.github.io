@@ -4,8 +4,8 @@ Czat „zadania” (gałąź `claude/villaluna-zadania`). O treści zadań nic t
 
 | zadanie | pliki | miejsce na mapie | stan |
 |---|---|---|---|
-| zakupy u Loli | nowy `questy-*.js`, wiersze w `questy-1.js`/`questy-2.js` | stragan na placu | w pracy |
-| zadanie 6 | nowy `questy-*.js` | plac, wieża | czeka |
+| zakupy u Loli | `questy-compra.js`, `bascula.js`; małe zmiany w `cesta.js`, `handel.js`, `questy.js`, `gra.js` | stragan na placu | gotowe, do scalenia |
+| zadanie 6 | nowy `questy-*.js` | plac, wieża | następne |
 | zadanie 7 | nowy `questy-*.js` | piekarnia, dom na placu | czeka |
 | zadanie 8 | nowy `questy-*.js` | łąka przy klifie, zatoczka | czeka |
 | zadanie 9 | nowy `questy-*.js` | most, warsztat | czeka |
