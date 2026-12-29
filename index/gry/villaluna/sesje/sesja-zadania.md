@@ -1,4 +1,4 @@
-PRACUJĘ, ostatni znak 28.12 22:57 UTC, następny krok: przeczytać silnik zadań, potem zakupy u Loli.
+Do scalenia: 91b1f164 (zakupy u Loli). PRACUJĘ, ostatni znak 29.12 00:46 UTC, następny krok: zadanie 6.
 
 Czat „zadania” (gałąź `claude/villaluna-zadania`). O treści zadań nic tu nie ma: szczegóły ma osoba prowadząca.
 
