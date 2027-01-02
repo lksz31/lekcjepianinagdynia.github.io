@@ -1,0 +1,136 @@
+/* Próba nici rozmowy bez przeglądarki (hilo.js, preguntas.js): node narzedzia/hilo-proba.mjs [część]
+   części: akt (co wypowiedź robi), dymki (wybór tematu u 19 mieszkańców), questy (odpowiedzi ze scen wybierają same siebie),
+   pytania (72 pytania mieszkańców: dobre odpowiedzi muszą przejść, obce nie), czesci (kilka myśli w jednym zdaniu), nic („¿y su hermana?”).
+   Bez nazwy części idą wszystkie, razem kilka sekund. Kończy kodem 1, gdy coś nie trzyma progu. GADAJ=1 wypisuje każdy błąd.
+   Zdania są tu napisane osobno, nie z rozmowy.txt: reguły mają działać na tym, czego nie widziały. */
+import fs from 'fs';import path from 'path';import {fileURLToPath,pathToFileURL} from 'url';import {registerHooks} from 'module';
+const TU=path.dirname(fileURLToPath(import.meta.url)),GRA=path.join(TU,'..');
+/* pliki, które ciągną za sobą cały świat 3D, zastępuje atrapa z tymi samymi nazwami: rozmowa z nich nie korzysta */
+const ATRAPY=/^(?:silnik|swiat|chodzenie|rekwizyty|zajecia|obejscia|faro|nagrania|fotoescuela|matasellos|questy-faro-obrazki)\.js$/,atrapa=f=>{const s=fs.readFileSync(path.join(GRA,f),'utf8'),n=new Set();for(const m of s.matchAll(/export (?:async )?(?:const|let|function|class) *\*? *([^=;{(]+|\{[^}]*\})/g))n.add(m[1].trim().match(/^\w+/)?.[0]);for(const m of s.matchAll(/export \{([^}]*)\}/g))for(const x of m[1].split(','))n.add(x.trim().split(/ as /).pop());for(const m of s.matchAll(/^export const (.*)$/gm))for(const x of m[1].matchAll(/(?:^|[,;] *)([A-Za-z_]\w*) *=(?![=>])/g))n.add(x[1]);
+  return`const P=new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>0:k===Symbol.iterator?function*(){}:k==='length'?0:P,apply:()=>P,construct:()=>P});export{${[...n].filter(Boolean).map(x=>'P as '+x).join(',')}}`};
+registerHooks({resolve:(s,c,n)=>{const f=s.split('/').pop();return ATRAPY.test(f)&&/^\./.test(s)?{url:'data:text/javascript,'+encodeURIComponent(atrapa(f)),shortCircuit:true}:n(s,c)}});
+const gra=f=>import(pathToFileURL(path.join(GRA,f))),H=await gra('hilo.js'),co=process.argv[2]||'',GADAJ=process.env.GADAJ,ileW=GADAJ?1e9:8;
+let zle=0;const wynik=(n,ok,ile,prog,bledy)=>{const p=ile?ok/ile*100:100,d=p>=prog;if(!d)zle++;console.log(`${d?'dobrze':'ŹLE   '} ${n}: ${ok} z ${ile} (${p.toFixed(1)}%, próg ${prog}%)`);for(const b of bledy.slice(0,ileW))console.log('        '+b);if(bledy.length>ileW)console.log(`        … i ${bledy.length-ileW} innych (GADAJ=1)`)};
+const czytaj=f=>fs.readFileSync(path.join(TU,f),'utf8').split('\n').map(l=>l.trim()).filter(Boolean);
+
+/* ---------- co wypowiedź robi ---------- */
+const AKTY=`despedida: Hasta luego | Gracias, hasta luego | Muchas gracias, hasta mañana | Adiós, Paco | Bueno, me voy | Tengo que irme a casa | Vale, nos vemos mañana | Gracias por el pan, hasta pronto | me voy a dormir | gracias buenas noches | adiós buenas noches | Ya me voy. Adiós. | chao | Ha sido un placer, adiós | hasta el lunes | que tengas un buen día | bueno paco hasta luego | está muy rico hasta luego | es tarde me voy | gracias por la ayuda y hasta luego
+tono: Estoy triste | Mi abuela murió ayer | Me duele la cabeza | Tengo miedo | mi perro está enfermo | Estoy muy sola | Echo de menos a mi madre | tengo fiebre | mi abuelo ha muerto | me siento mal | hoy estoy un poco triste | me da miedo la tormenta | se ha muerto mi gato | quiero llorar | mi hermana está en el hospital
+saludo: Hola | Buenas tardes | Hola Paco | buenos días tía Rosa | hola buenas
+gracias: Gracias | Muchas gracias | gracias por todo | Vale, gracias | Gracias por la sopa | muchas gracias Inés
+cortesia: Mucho gusto | Encantada | Perdona | No entiendo | Más despacio, por favor | Lo siento | no te entiendo bien
+nombre: Me llamo Ola | Hola, me llamo Jan | Soy Zosia | Mi nombre es Kasia
+estado: Estoy bien | Muy bien, gracias | Estoy cansada | Tengo hambre | bien gracias y tú | tengo mucho sueño hoy
+pregunta: ¿Dónde está Paco? | dónde vives | Hay pan integral | te gusta el mar | tienes hijos | qué hora es | cómo te llamas | por qué | ¿Es simpático Luis? | hola cómo estás | sabes nadar | como te llamas | y tú qué haces | cuándo sale el barco | qué tal | eres feliz | cuánto cuesta una vela grande | ¿Está abierto el molino?
+peticion: Quiero pan | Yo quiero pan para mañana | Dame una vela | Necesito una cuerda | Me vendes una vela | cuéntame algo | puedo ver tu casa | Quiero comprar queso | por favor ayúdame | ¿Me das agua? | quiero hablar contigo
+frase: Me gusta el queso | Quiero ser médica | Vivo en Polonia | Soy profesora | como pan todos los días | Me voy a la playa | Me quedo aquí hasta mañana | No tengo hijos | El pan está rico | qué bonito | Sí | No, gracias | cuando era pequeña vivía en un pueblo | Quiero aprender español | Mañana me voy | no tengo miedo | No estoy triste | Estoy muerta de risa | hay mucha gente | quiero mucho a mi perro | nunca digo adiós | Ayer fui al río | trabajo sola en la oficina`;
+function akty(){let n=0;const b=[];for(const w of AKTY.split('\n')){const [k,l]=w.split(/: (.*)/);for(const t of l.split(' | ')){n++;const a=H.akt(t);if(a!==k)b.push(`«${t}»: ${a}, a miało być ${k}`)}}wynik('co wypowiedź robi',n-b.length,n,100,b)}
+
+/* ---------- dymki ---------- */
+const {temat}=await gra('tematy.js');
+function wczytajDymki(){const D={};let id;for(const l of czytaj('hilo-dymki.txt')){if(l.startsWith('/*'))continue;if(l[0]==='#'){D[id=l.slice(2)]=[];continue}const [es,t,kl]=l.split(/\s*\|\s*/),m=temat(es);D[id].push({es,t:t??m.t??'',kl:kl??m.kl??''})}return D}
+const MALE=new Set('el la los las un una unos unas de del al a en y o que por para con me te se le lo mi tu su es muy ya aqui pues'.split(' ')),sl=t=>H.goly(t).split(' ').filter(Boolean);
+/* zwykłe zdania, których żaden dymek nie powinien brać */
+const ZWYKLE=`Buenas tardes | ¿Cómo estás hoy? | Muy bien, gracias | Me llamo Kasia | ¿Cómo te llamas? | ¿De dónde eres? | Soy de Polonia | ¿Cuántos años tienes? | Tengo treinta años | ¿Estás casado? | ¿Tienes hijos? | Me gusta este pueblo | ¿Te gusta vivir aquí? | Hace mucho calor | ¿Qué tiempo hace? | ¿Va a llover mañana? | Estoy cansada | Tengo hambre | Tengo sed | ¿Qué hora es? | ¿Dónde está la plaza? | ¿Dónde está tu hermana? | Ayer fui a la playa | Mañana quiero ir al monte | Yo quiero pan para mañana | No sé qué hacer hoy | Estoy aprendiendo español | Hablo un poco de español | ¿Hablas inglés? | No entiendo esa palabra | ¿Puedes hablar más despacio? | Mi madre cocina muy bien | Tengo un perro en casa | Vivo en una ciudad grande | Trabajo en una escuela | ¿Qué comes por la mañana? | ¿Qué haces los domingos? | Me duele la cabeza | Estoy triste | Mi abuela está enferma | Me da miedo la noche | Gracias por todo | Eres muy amable | ¿Conoces a Paco? | ¿Es simpática Inés? | ¿Quién vive allí? | ¿Por qué? | ¿Y tú? | No me gusta el café | Prefiero el té | ¿Hay un médico aquí? | He perdido mi bolso | ¿Cuánto cuesta esto? | Es muy caro | Me voy a la playa | Quiero descansar un poco | El año pasado viajé a España | Cuando era pequeña vivía en el campo | ¿Qué hiciste ayer? | ¿Qué vas a hacer mañana?`.split(' | ');
+function dymki(){const D=wczytajDymki(),B=Object.entries(D).flatMap(([id,l])=>l.map(b=>[id,l,b])).filter(q=>q[2].t);
+  const F=[['sama nazwa',b=>b.t,100],['bez rodzajnika',b=>sl(b.t).filter(x=>!MALE.has(x)).join(' '),97],['całe zdanie',b=>b.es,100],['całe zdanie jak z mikrofonu',b=>b.es.replace(/[¿?¡!.,]/g,'').toLowerCase(),100],
+    ['„háblame de…”',b=>b.t==='adiós'?'':'háblame de '+b.t,97],['„¿y…?”',b=>b.t==='adiós'?'':`¿Y ${b.t}?`,97],['„…, por favor”',b=>b.t+', por favor',95],['„quiero hablar de…”',b=>b.t==='adiós'?'':'Quiero hablar de '+b.t,97],
+    ['zdanie bez jednego słowa',b=>{const w=b.es.replace(/[¿?¡!.,]/g,'').split(' '),i=w.findIndex(x=>!MALE.has(sl(x)[0])&&x.length>3);return w.length>3&&i>=0?w.filter((_,j)=>j!==i).join(' '):''},95]];
+  for(const [n,f,prog] of F){let ile=0;const b=[];for(const [id,l,x] of B){const t=f(x);if(!t)continue;ile++;const i=H.elige(t,l);if(l[i]!==x)b.push(`${id}: «${t}» → ${l[i]?.t||'nic'}, a miało być ${x.t}`)}wynik('dymek, '+n,ile-b.length,ile,prog,b)}
+  {let ile=0;const b=[];for(const id in D)for(const t of ZWYKLE){ile++;const i=H.elige(t,D[id]);if(i>=0)b.push(`${id}: «${t}» → ${D[id][i].t}`)}wynik('dymki nie biorą zwykłych zdań',ile-b.length,ile,98.5,b)}}
+
+/* ---------- odpowiedzi ze scen ----------
+   Kartki zadań wybiera dalej stara reguła z gra.js (`wybrane` bez swobodnej rozmowy), więc próba bierze ją prosto stamtąd, słowo w słowo. */
+function listyOdpowiedzi(s){const o=[],kon=i=>{let g=0,c='';for(;i<s.length;i++){const z=s[i];if(c){if(z==='\\')i++;else if(z===c)c=''}else if(z==="'"||z==='`'||z==='"')c=z;else if(z==='[')g++;else if(z===']'&&!--g)return i}return -1};
+  for(let i=s.indexOf("[['");i>=0;i=s.indexOf("[['",i+1)){const k=kon(i);if(k<0)continue;const l=[];let j=i+1,ok=true;while(j<k){if(s[j]!=='['){if(!/[\s,]/.test(s[j])){ok=false;break}j++;continue}const e=kon(j),m=s.slice(j,e+1).match(/^\['((?:[^'\\]|\\.)*)','((?:[^'\\]|\\.)*)'/);if(!m){ok=false;break}l.push(m[1].replace(/\\'/g,"'"));j=e+1}if(ok&&l.length>1&&l.every(x=>/[ .!?]/.test(x)&&x[0]!=='@'))o.push(l)}return o}
+async function questy(){const g=fs.readFileSync(path.join(GRA,'gra.js'),'utf8').split('\n'),wez=p=>g.find(l=>l.startsWith(p)).replace(/;const mowaO=.*$/,''),{brzmi,odl}=await gra('rozumie.js');
+  const ocen=new Function('brzmi','odl','CYFRY','Mowa',[wez('const slowaZ='),wez('const wKolejnosci='),wez('const DROBNE_ES='),wez('function ocenOdp('),'return ocenOdp'].join('\n'))(brzmi,odl,[],{pasuje:(a,b)=>brzmi(H.goly(a))===brzmi(H.goly(b))});
+  let ile=0;const b=[];for(const f of fs.readdirSync(GRA).filter(f=>/^questy.*\.js$/.test(f)))for(const l of listyOdpowiedzi(fs.readFileSync(path.join(GRA,f),'utf8')))for(const es of l){ile++;const [n,d]=ocen([es.replace(/[¿?¡!.,…«»:]/g,' ').toLowerCase()],l);if(l[n.i]!==es||n.q<.6||d&&d.q===n.q&&n.r-d.r<.02)b.push(`${f}: «${es}» → ${l[n.i]} (${n.q.toFixed(2)})`)}
+  wynik('odpowiedzi ze scen wybierają same siebie',ile-b.length,ile,100,b)}
+
+/* ---------- pytania mieszkańców ---------- */
+/* trzy dobre odpowiedzi na każde z pytań; czwarta i dalsze są dłuższe. Nowe pytanie: dopisz tu wiersz */
+const DOBRE=`paco:pan: Blando | bien tostado | Me gusta el pan crujiente | un poco duro | los dos
+paco:gustar: Me gustas | te quiero | se dice me gustas | no lo sé
+paco:hora: A las siete | me levanto a las seis | muy temprano | a las ocho de la mañana | tarde
+paco:desa: Pan con queso | un café | no desayuno nada | desayuno fruta y leche | tostadas con miel
+paco:secreto: Sí | No | claro que sí | sé guardar un secreto | a veces
+maria:leche: Sí, mucho | No me gusta | nunca la he probado | me gusta mucho | no, gracias
+maria:animal: Un perro | Tengo dos gatos | No | sí, un pájaro | no tengo animales
+maria:manos: Toco el piano | nada | sé cocinar | escribo y dibujo | coso vestidos
+maria:lluvia: Sí, mucho | No, poco | en invierno nieva | llueve todo el año | a veces
+ines:espera: Nadie | mi madre | mi marido y mis hijos | me espera mi gato | unos amigos
+ines:regalo: Que le gustas | que te quiere | es amor | que es muy amable
+ines:lejos: Sí, muy lejos | No | a mil kilómetros | está lejos | no está lejos
+ines:bici: Sí | No sé | sé montar muy bien | no, nunca he montado | claro
+ines:lunes: No | Sí, me gustan | no me gustan nada | a veces | los lunes son tristes
+luis:gato: Kot | se dice kot | en polaco es kot | no lo sé
+luis:dificil: Escuchar | hablar | los dos | para mí es más difícil hablar | escuchar es más difícil
+luis:palabra: Mariposa | me gusta la palabra luna | no sé | ninguna
+luis:lenguas: Dos | hablo tres lenguas | una | muchas | hablo polaco y un poco de español
+pedro:silla: Como un gato | derecho | me siento muy recto | normal
+pedro:puerta: Es azul | de madera | vieja y verde | la puerta de mi casa es blanca | es de hierro
+pedro:mar: El mar | prefiero el monte | los dos | la playa | me gusta más el bosque
+pedro:muelle: Está recto | torcido | está un poco torcido | no lo sé
+pedro:roto: Sí | No | rompí un vaso | una ventana | sí, he roto un plato
+mar:nadar: Sí | No | sé nadar bien | no sé nadar | un poco
+mar:miedo: Sí, me da miedo | No | un poco | no me da miedo | a veces
+mar:pez: Sardinas | ninguno | comemos arenque | se come mucho salmón
+mar:luz: Sí | No | a veces | siempre dejo una luz | no, duermo a oscuras
+duende:suenos: Azules | son de color verde | no sueño | negros y blancos | mis sueños son rojos
+duende:ruido: Ninguno | el viento en la ventana | hace mucho ruido | silencio | la nevera
+duende:piedra: Una piedra | la palabra | pesa más la piedra | una palabra mala
+duende:bailas: Sí | No | bailo mucho | no bailo nunca | a veces
+luz:oscuras: A oscuras | con una luz | duermo sin luz | con una vela pequeña
+luz:senales: Sí | No | creo que sí | no creo en nada | a veces
+luz:perdido: Las llaves | nada | perdí un anillo | mi bolso | he perdido un libro
+luz:velas: Una | tres | dos velas | ninguna | cinco o seis
+kram:cien: Un caballo | nada | compraría un libro | las guardaría | una guitarra
+kram:dulce: Dulce | salado | los dos | prefiero lo dulce | me gusta más el queso
+kram:regatear: Sí | No | nunca | a veces | no, me da vergüenza
+kram:viajes: Sí, mucho | No | he viajado poco | un poco | no mucho
+ladron:miedo: No | Sí | un poco | no te tengo miedo | no, claro que no
+ladron:contado: Nada | que eres un ladrón | cosas buenas | me han contado que robas | nadie me ha contado nada
+ladron:robar: No, nunca | Sí | una manzana | robé un caramelo | nunca he robado nada
+ladron:moneda: Pregunto | la guardo | pregunto de quién es | me la quedo | se la devuelvo a su dueño
+benito:hermanos: Dos | tengo un hermano | no tengo hermanos | ninguno | tengo cuatro hermanas
+benito:saco: Cincuenta kilos | veinte | mucho | pesa cien kilos | creo que treinta
+benito:viento: Frío | viento del norte | muy fuerte | poco | hace mucho viento
+benito:molino: No | Sí | no me molesta | un poco | no, me gusta
+carmen:comes: Huevos | pan con queso | nada | una tortilla | como sopa de sobre
+carmen:botones: Mi madre | mi abuela | yo | nadie | me los cosía mi abuelo
+carmen:hijos: No | Sí, dos | tengo un hijo | no tengo hijos | tres
+carmen:echas: Nada | mi cama | echo de menos a mi perro | a mi familia | el café
+nico:coches: Rojos | de todos los colores | hay muchos negros | blancos y grises | no hay coches
+nico:ballena: No | Sí | vi una en el mar | nunca he visto una | no, nunca
+nico:mayor: Médica | quería ser pirata | no sé | quería ser cantante | astronauta
+nico:perro: Un perro | yo | el perro corre más | yo corro más
+trini:anos: Veinte | tengo treinta años | es un secreto | tengo cuarenta y dos | no te lo digo
+trini:muneca: Ana | no tengo | se llama Lucía | ninguna
+trini:azul: Por el cielo | no lo sé | porque el cielo es azul | no sé
+trini:lloras: Sí | No | a veces | lloro mucho | nunca lloro
+rosa:sal: Con poca | con mucha sal | sin sal | poca | bastante
+rosa:cocina: Yo | mi madre | nadie | cocina mi marido | en mi casa cocino yo
+rosa:flor: La rosa | el girasol | ninguna | me gustan las rosas | mi flor preferida es la margarita
+rosa:quedas: Sí | No | no lo sé | dos semanas | me quedo un mes | hasta el lunes
+salva:lejos: Sí | No | he vivido en otro país | sí, tres años | nunca
+salva:manos: Nada | arreglo relojes | sé coser | sé hacer pan | cocinar
+nuria:maleta: Los zapatos | un libro | la ropa | meto la ropa | una camisa
+nuria:noche: Sí | No | un poco | duermo muy bien | sí, me cuesta dormir
+quique:escalones: Ciento treinta y dos | ciento treinta y uno | cien | no los he contado | muchos
+quique:nombre: No | Sí | creo que no | no, los amigos son los mismos | a veces
+remedios:muelle: Está recto | torcido | no lo sé | está torcido porque una tabla está mal | está recto porque el agua está igual en los dos lados
+remedios:tazas: Lo siento | mañana tomo café contigo | nada | la echas de menos
+remedios:bien: Con Pedro | contigo | con todos | con nadie | con tu hija`;
+/* mówią o czymś innym, więc żadne pytanie nie może ich wziąć za odpowiedź */
+const OBCE=`Hola | Buenas tardes | Buenos días, ¿qué tal? | Gracias | Muchas gracias, hasta mañana | Hasta luego | Adiós | Mucho gusto | Perdona | No entiendo | ¿Cómo te llamas? | ¿Hay pan integral? | hay pan integral | ¿Dónde está la plaza? | dónde vives | ¿Qué hora es? | ¿Tienes familia? | tienes tiempo | ¿Me vendes un queso? | Quiero comprar una vela | Dame agua, por favor | Necesito ayuda | ¿Puedo ver tu casa? | ¿Qué es esto? | ¿Quién es Luis? | cómo está tu hermana | Me llamo Kasia | Estoy muy triste | Mi abuela murió en mayo | Me duele la cabeza | Tengo fiebre | Estoy cansada | Tengo mucha hambre | Muy bien, gracias | Trabajo en una oficina | Busco a mi hermano | Ayer fui a la iglesia | Mañana voy a la montaña | Hoy es jueves | Me gusta tu sombrero | Estudio español en una escuela | No tengo dinero | No quiero hablar | No puedo dormir aquí | Tu hermano es muy simpático | Aquí la gente habla muy rápido | Voy al puerto | Tengo prisa`.split(' | ');
+async function pytania(){const {PYTANIA_DO}=await gra('preguntas-dane.js');await gra('palomeros-dane.js');await gra('parejas-dane.js');const {stworzPreguntas}=await gra('preguntas.js'),{stworzPytania}=await gra('pytania.js'),{stworzSlownik}=await gra('slownik.js'),{LUDZIE}=await gra('dane.js');
+  const S={dz:3,h:11},P={preg:undefined,pocz:{}},Slownik=stworzSlownik(()=>[],{}),npc={},Pyt=stworzPytania({dz:()=>3,Slownik,LUDZIE,npc,ja:{x:0,z:0,k:0},cele:()=>[],h:()=>11,lubi:()=>0,naHiszp:()=>null,drzwi:()=>null,dop:()=>[],mam:()=>false,pogoda:()=>({})});
+  const pr=stworzPreguntas({P,S:()=>S,npc,ja:{x:0,z:0},LUDZIE,Pytania:()=>Pyt,corro:{poziom:()=>0},lubGo:()=>{},zapisz:()=>{},zrob:()=>{},potem:()=>{},dostan:()=>{},otwarte:()=>false,celPracy:()=>null,godzina:()=>'',naStraganie:()=>false,ladunek:()=>false});
+  const Q=Object.entries(PYTANIA_DO).flatMap(([id,l])=>l.map(q=>[id,q])),D=Object.fromEntries(DOBRE.split('\n').map(l=>{const m=l.match(/^(\w+:\w+): (.*)$/);return[m[1],m[2].split(' | ')]})),pytaj=(id,q,t)=>{pr.ustawTest(id,q);const a=pr.slysz(id,[t]);if(a)return[1,a.es];const b=pr.luzno(id,t);return b?[2,b.es]:null};
+  {const b=Q.filter(([id,q])=>!D[`${id}:${q.k}`]?.length).map(([id,q])=>`${id}:${q.k} ${q.q[0]}`);wynik('każde pytanie ma dobre odpowiedzi w próbie',Q.length-b.length,Q.length,100,b)}
+  {let ile=0;const b=[];for(const [id,q] of Q)for(const t of D[`${id}:${q.k}`]||[]){ile++;const o=pytaj(id,q,t);if(!o)b.push(`${id}: ${q.q[0]} – «${t}» nie jest odpowiedzią`);else if(GADAJ==='2')console.log(`${id}: ${q.q[0]} – ${t} – ${o}`)}wynik('pytania: dobre odpowiedzi',ile-b.length,ile,100,b)}
+  {let ile=0;const b=[];for(const [id,q] of Q)for(const t of OBCE){ile++;const o=pytaj(id,q,t);if(o)b.push(`${id}: ${q.q[0]} – «${t}» → ${o}`)}wynik('pytania: obce zdania nie są odpowiedzią',ile-b.length,ile,97,b)}}
+const CZESCI={akt:akty,dymki,questy,pytania};
+for(const k in CZESCI)if(!co||co===k)await CZESCI[k]();
+console.log(zle?`\nNie trzyma progu: ${zle}`:'\nWszystko trzyma próg.');process.exit(zle?1:0);

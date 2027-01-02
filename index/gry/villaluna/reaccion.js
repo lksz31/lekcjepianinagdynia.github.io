@@ -4,7 +4,7 @@
    – pytanie z wyborem («¿Compras o vendes?») i pytanie ze słowem pytającym («¿De dónde vienes?»),
    – zdanie, które niczego nie oczekuje: zgoda albo zdziwienie prowadzi rozmowę dalej, mieszkaniec opowiada kolejną rzecz albo sam pyta.
    Zdania, które są pytaniem albo własną wypowiedzią, zostają dla pytania.js. Nic tu nie zależy od czasu: mieszkaniec czeka, ile trzeba. */
-import {WIEDZA} from './pytania.js';
+import {WIEDZA} from './pytania.js';import {esRespuesta} from './hilo.js';
 const los=(...a)=>{let h=2166136261;for(const c of a.join('|'))h=Math.imul(h^c.charCodeAt(0),16777619);h^=h>>>15;h=Math.imul(h,2246822519);return((h^h>>>13)>>>0)/4294967296};
 const bez=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300\u0301\u0308]/g,'').normalize('NFC').replace(/ñ/g,'n'),gole=t=>bez(t).replace(/[^a-z0-9 ]+/g,' ').trim().replace(/\s+/g,' ');
 const mala=t=>t[0].toLowerCase()+t.slice(1),duza=t=>t[0].toUpperCase()+t.slice(1),kropka=t=>{t=t.trim();return t+(/[.!?…]$/.test(t)?'':'.')};
@@ -144,7 +144,7 @@ export function stworzReaccion({P,S,LUDZIE,Slownik,preguntas,tn,zapisz}){
     znaczy(es,t){const p=pytanie(es),g=gole(t);if(!p||!g||/[¿?]/.test(t)||PYTA.test(g))return null;return znak(g,p)||(SAMO_TN.test(g)?NIE.test(g)?'nie':'tak':SAMO_SLUCHA.test(g)&&p.typ!=='co'?'tak':null)},
     reakcja(id,es,t){const p=pytanie(es),g=gole(t),s=SAMO_SLUCHA.test(g)||SAMO_TN.test(g);if(!p)return s?z(CZEKA,id):null;const st=ost[id];ost[id]={es,p,ctx:null};let w=null;try{w=p.typ==='co'&&s?{es:z(CZEKA,id)}:ocen(id,t,1)}finally{if(st)ost[id]=st;else delete ost[id]}return w?.es||null},
     /* dłuższa wypowiedź, której nikt nie rozpoznał, a padła po pytaniu: to jest odpowiedź na nie */
-    luzno(id,t,rzecz){const p=ost[id]?.p,g=gole(t);if(!p||p.meta||/[¿?]/.test(t))return null;const zn=znak(g,p)||(NIE.test(g)?'nie':TAK.test(g)?'tak':null);if(p.typ==='tn'||p.typ==='tag')return zn&&zn!=='nw'?(p.typ==='tag'?z(TAG[zn==='tak'?0:1],id):oTak(id,p,zn==='tak')):null;if(p.typ==='o')return wybor(p,g);
+    luzno(id,t,rzecz){const p=ost[id]?.p,g=gole(t);if(!p||p.meta||/[¿?]/.test(t)||p.typ!=='ty'&&p.typ!=='tag'&&!esRespuesta(`¿${p.q}?`,t))return null;const zn=znak(g,p)||(NIE.test(g)?'nie':TAK.test(g)?'tak':null);if(p.typ==='tn'||p.typ==='tag')return zn&&zn!=='nw'?(p.typ==='tag'?z(TAG[zn==='tak'?0:1],id):oTak(id,p,zn==='tak')):null;if(p.typ==='o')return wybor(p,g);
       if(p.typ==='ty'){const K=TY[ost[id].ctx]||TY['*'];return z(/ (?:no|nunca|nada|tampoco) /.test(` ${g} `)?K[1]:/ tambien /.test(` ${g} `)?K[0]:K[2]||K[0],id)};
       const k=p.p.replace(/^(?:y|pero) /,'');if(/^de donde/.test(k)){const m=t.trim().replace(/[.!]+$/,'').match(/(?:^|\s)(?:de|del|desde)\s+(.{2,26})$/i);if(m)return`¿De ${m[1]}? ${z(['Suena lejos.','Eso está lejos. Habrás visto mucho mar.'],id)}`}
       const n=rzecz?.(t),kl=/^por que/.test(k)?'por que':/dond/.test(k)?'donde':/cuand/.test(k)?'cuando':/quien/.test(k)?'quien':/cuant/.test(k)?'cuanto':/como/.test(k)?'como':'que';if(kl==='que'&&n&&g.split(' ').length<7)return`${duza(fraza(t,n))}. ${z(['Buena respuesta.','No me lo esperaba.','Lo recordaré.'],id)}`;return z(CO[kl],id)},
