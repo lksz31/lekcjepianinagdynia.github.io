@@ -29,15 +29,22 @@ const ffmpeg=(arg,we)=>new Promise((ok,nie)=>{const p=execFile('ffmpeg',['-v','e
 const dekoduj=async p=>{const b=await ffmpeg(['-i',p,'-f','f32le','-ac','1','-ar',''+SR,'-']);return new Float32Array(b.buffer.slice(b.byteOffset,b.byteOffset+(b.length&~3)))};
 /* ta sama miara głośności co w robotnik.js */
 const glosnosc=x=>{let s=0,n=0;for(const v of x)if(v>.02||v<-.02){s+=v*v;n++}return Math.sqrt(s/(n||1))};
-async function naMp3(wav,cel,plik){const x=new Float32Array((wav.length-44)/2);let m=0;for(let i=0;i<x.length;i++){x[i]=wav.readInt16LE(44+i*2)/32768;m=Math.max(m,Math.abs(x[i]))}
+const zWav=async w=>{const b=await ffmpeg(['-f','wav','-i','-','-f','f32le','-ac','1','-ar',''+SR,'-'],w);return new Float32Array(b.buffer.slice(b.byteOffset,b.byteOffset+(b.length&~3)))};
+async function naMp3(x,cel,plik){let m=0;for(const v of x)m=Math.max(m,Math.abs(v));
   /* próg miary nie skaluje się razem z dźwiękiem, więc wzmocnienie dobiera się w kilku krokach */
-  let g=1;for(let k=0;k<6;k++)g*=cel/glosnosc(x.map(v=>v*g));g=Math.min(g,.89/(m||1));await ffmpeg(['-y','-f','wav','-i','-','-af',`volume=${g.toFixed(4)}`,'-ar',''+SR,'-ac','1','-c:a','libmp3lame','-b:a','64k',plik],wav)}
-/* początki dalszych zdań (setne sekundy): z przerw w dźwięku wybiera się te, które najlepiej pasują do długości zdań; gdy nie ma pewności – null */
-function poczatki(x,zd){const n=zd.length;if(n<2)return[];const R=SR/100,N=x.length/R|0,e=[];for(let i=0;i<N;i++){let s=0;for(let j=i*R|0;j<(i+1)*R;j++)s+=x[j]*x[j];e.push(Math.sqrt(s/R))}
+  let g=1;for(let k=0;k<6;k++)g*=cel/glosnosc(x.map(v=>v*g));g=Math.min(g,.89/(m||1));await ffmpeg(['-y','-f','f32le','-ar',''+SR,'-ac','1','-i','-','-af',`volume=${g.toFixed(4)}`,'-c:a','libmp3lame','-b:a','64k',plik],Buffer.from(x.buffer,x.byteOffset,x.byteLength))}
+/* przerwy między zdaniami [od, do] (setne sekundy): z przerw w dźwięku wybiera się te, które najlepiej pasują do długości zdań; gdy nie ma pewności – null */
+function przerwy(x,zd){const n=zd.length;if(n<2)return[];const R=SR/100,N=x.length/R|0,e=[];for(let i=0;i<N;i++){let s=0;for(let j=i*R|0;j<(i+1)*R;j++)s+=x[j]*x[j];e.push(Math.sqrt(s/R))}
   const pr=Math.max(.004,glosnosc(x)*.06);let a=0,b=N-1;while(a<b&&e[a]<pr)a++;while(b>a&&e[b]<pr)b--;const c=[];for(let i=a;i<b;){if(e[i]>=pr){i++;continue}let j=i;while(j<b&&e[j]<pr)j++;if(j-i>=9)c.push([i,j]);i=j}
   if(c.length<n-1)return null;const w=zd.map(z=>z.replace(/[^\p{L}\d]/gu,'').length+(z.match(/[,;:—]/g)||[]).length*3+4),W=w.reduce((p,q)=>p+q,0),cel=[];let s=0;for(let i=0;i<n-1;i++){s+=w[i];cel.push(a+(b-a)*s/W)}
-  let naj=null;const szukaj=(i,od,k,l)=>{if(naj&&k>=naj.k)return;if(i===n-1){naj={k,l:[...l]};return}for(let j=od;j<=c.length-(n-1-i);j++){const [p,q]=c[j];szukaj(i+1,j+1,k+Math.abs((p+q)/2-cel[i])/(b-a)*100-Math.min(50,q-p)*.5,[...l,q])}};szukaj(0,0,0,[]);
-  return naj&&naj.l.every((q,i)=>Math.abs(q-cel[i])<(b-a)*.22)?naj.l.map(q=>Math.max(0,q-1)):null}
+  let naj=null;const szukaj=(i,od,k,l)=>{if(naj&&k>=naj.k)return;if(i===n-1){naj={k,l:[...l]};return}for(let j=od;j<=c.length-(n-1-i);j++){const [p,q]=c[j];szukaj(i+1,j+1,k+Math.abs((p+q)/2-cel[i])/(b-a)*100-Math.min(50,q-p)*.5,[...l,c[j]])}};szukaj(0,0,0,[]);
+  return naj&&naj.l.every(([,q],i)=>Math.abs(q-cel[i])<(b-a)*.22)?naj.l:null}
+const poczatki=(x,zd)=>przerwy(x,zd)?.map(([,q])=>Math.max(0,q-1))??null;
+/* krótka przerwa między zdaniami rośnie do 0,4 s: w środek ciszy wchodzi cisza, mowa zostaje nietknięta */
+const PAUZA=40,cisza=n=>new Float32Array(Math.max(0,n)),zlacz=l=>{const u=new Float32Array(l.reduce((a,x)=>a+x.length,0));let o=0;for(const x of l){u.set(x,o);o+=x.length}return u};
+function rozsun(x,pr){const l=[],od=[];let o=0,dod=0;for(const [a,b] of pr){dod+=Math.max(0,PAUZA-(b-a));od.push(b+dod-1);const s=(a+b)/2*SR/100|0,w=x.slice(o,s);/* bez trzasku na styku */for(let i=0;i<200&&i<w.length;i++)w[w.length-1-i]*=i/200;if(o)for(let i=0;i<200;i++)w[i]*=i/200;l.push(w,cisza((PAUZA-(b-a))*SR/100|0));o=s}const k=x.slice(o);if(o)for(let i=0;i<200;i++)k[i]*=i/200;return[zlacz([...l,k]),od]}
+/* samo słychać, bez ciszy na brzegach */
+const przytnij=x=>{let a=0,b=x.length-1;while(a<b&&Math.abs(x[a])<.006)a++;while(b>a&&Math.abs(x[b])<.006)b--;return x.slice(Math.max(0,a-400),Math.min(x.length,b+1200))};
 
 /* ---- miary do porównania ---- */
 function fft(re,im){const n=re.length;for(let i=1,j=0;i<n;i++){let b=n>>1;for(;j&b;b>>=1)j^=b;j^=b;if(i<j){[re[i],re[j]]=[re[j],re[i]];[im[i],im[j]]=[im[j],im[i]]}}for(let L=2;L<=n;L<<=1){const a=-2*Math.PI/L;for(let i=0;i<n;i+=L)for(let k=0;k<L/2;k++){const c=Math.cos(a*k),s=Math.sin(a*k),p=i+k,q=p+L/2,r=re[q]*c-im[q]*s,t=re[q]*s+im[q]*c;re[q]=re[p]-r;im[q]=im[p]-t;re[p]+=r;im[p]+=t}}}
@@ -95,11 +102,15 @@ async function nagraj(){const SPIS=JSON.parse(fs.readFileSync(SPIS_F,'utf8')),l=
     await naRaz(rob,Math.min(WATKI,rob.length),async(q,w)=>{const t=q.plik+'.nowy.mp3';try{fs.mkdirSync(path.dirname(q.plik),{recursive:true});
         /* model za każdym razem mówi trochę inaczej, a Loli zdarza się ujęcie o oktawę niższe: kto wypadnie ze swojego zakresu, mówi jeszcze raz.
            Tak samo, gdy między zdaniami nie ma przerwy: wtedy krótkie «¿Y tú?» na końcu bywa zjedzone */
-        let naj=null,nr=0;while(nr<PROBY&&!(naj?.zle===0)){nr++;const wav=await mow(q.cz,S.G[q.kto],w);await naMp3(wav,gl[q.kto].gl,t);const y=await dekoduj(t),f0=miary(y).f0,ton=poza(f0,gl[q.kto]),c=poczatki(y,q.zd),zle=ton+(c?0:20);if(!naj||zle<naj.zle)naj={zle,ton,c,f0,b:fs.readFileSync(t)}}
-        if(!naj.c)throw Error(`nie słychać przerwy między zdaniami (ujęć ${nr})`);if(naj.ton>3)throw Error(`głos poza zakresem postaci o ${naj.ton.toFixed(1)} półtonu (${naj.f0.toFixed(0)} Hz)`);fs.writeFileSync(t,naj.b);const x=await dekoduj(t),s=x.length/SR,zn=q.cz.replace(/[^\p{L}\d]/gu,'').length,c=naj.c;
+        const ujecie=async(tekst,zd,ile)=>{let naj=null,nr=0;while(nr<ile&&!(naj?.zle===0)){nr++;const x=await zWav(await mow(tekst,S.G[q.kto],w)),f0=miary(x).f0,ton=poza(f0,gl[q.kto]),pr=przerwy(x,zd),zle=ton+(pr?0:20);if(!naj||zle<naj.zle)naj={zle,ton,pr,f0,x}}return{...naj,nr}};
+        let naj=await ujecie(q.cz,q.zd,PROBY),x=naj.x,c=[],zloz='';
+        /* uparcie zlewa zdania: każde mówi osobno, a plik powstaje z dobrych ujęć */
+        if(!naj.pr){const l=[];for(const d of q.zd)l.push(await ujecie(d,[d],PROBY));const k=[cisza(1100)];let n=1100;l.forEach((u,i)=>{const y=przytnij(u.x),g=.1/glosnosc(y);if(i){k.push(cisza(PAUZA*SR/100-1600));n+=k.at(-1).length;c.push(Math.round((n+400)/SR*100))}k.push(y.map(p=>p*g));n+=y.length});x=zlacz([...k,cisza(2300)]);naj={...l[0],ton:Math.max(...l.map(u=>u.ton)),nr:naj.nr};zloz=', złożone ze zdań'}
+        else if(naj.pr.length)[x,c]=rozsun(x,naj.pr);
+        if(naj.ton>3)throw Error(`głos poza zakresem postaci o ${naj.ton.toFixed(1)} półtonu (${naj.f0.toFixed(0)} Hz)`);await naMp3(x,gl[q.kto].gl,t);const nr=naj.nr;const y=await dekoduj(t),s=y.length/SR,zn=q.cz.replace(/[^\p{L}\d]/gu,'').length;
         /* za krótkie albo za długie nagranie zwykle znaczy zgubione lub powtórzone słowa */
-        if(s<.3||zn/s>24||zn/s<(zn>12?6:2))throw Error(`podejrzana długość: ${s.toFixed(2)} s na ${zn} liter`);
-        fs.renameSync(t,q.plik);wpisz(q,c);licz[q.kto]=(licz[q.kto]||0)+1;console.log(`✓ ${q.nr} ${q.kto}/${q.k}.mp3 ${s.toFixed(2)} s, ${naj.f0.toFixed(0)} Hz${nr>1?`, ujęć ${nr}`:''}${c.length?', zdania od '+c.map(y=>(y/100).toFixed(2)).join(', '):''}  ${q.es}`)}
+        if(s<.3||zn/s>24||(s-.3*(q.zd.length-1))*(zn>12?6:2)>zn)throw Error(`podejrzana długość: ${s.toFixed(2)} s na ${zn} liter`);
+        fs.renameSync(t,q.plik);wpisz(q,c);licz[q.kto]=(licz[q.kto]||0)+1;console.log(`✓ ${q.nr} ${q.kto}/${q.k}.mp3 ${s.toFixed(2)} s, ${naj.f0.toFixed(0)} Hz${nr>1?`, ujęć ${nr}`:''}${zloz}${c.length?', zdania od '+c.map(y=>(y/100).toFixed(2)).join(', '):''}  ${q.es}`)}
       catch(e){zle++;fs.rmSync(t,{force:true});console.log(`✗ ${q.nr} ${q.kto}: ${e.message}  ${q.es}`)}});
     console.log('WYNIK',Object.entries(licz).map(([k,n])=>k+' '+n).join(', ')||'nic',zle?`; nie wyszło ${zle}`:'');if(zle)process.exitCode=1}finally{await S.koniec()}}
 
@@ -110,7 +121,7 @@ async function porownaj(){const SPIS=JSON.parse(fs.readFileSync(SPIS_F,'utf8')),
     for(const k of kto){if(!SPIS[k]||!S.G[k]){console.log(k,'pominięte: brak nagrań albo przepisu');continue}const ma=plikiOsoby(SPIS,k).filter(q=>poK.has(q)&&poK.get(q).cz.length>=25&&poK.get(q).cz.length<=80);for(let i=0;i<Math.min(ile,ma.length);i++){const q=ma[(i+.5)*ma.length/Math.min(ile,ma.length)|0];rob.push({kto:k,q,...poK.get(q)})}
       /* tło: inne nagrania tej postaci, żeby było widać, ile waha się sam stary głos */const w=plikiOsoby(SPIS,k),o=[];for(let i=0;i<24;i++)o.push(miary(await dekoduj(path.join(GLOSY_F,k,w[(i+.5)*w.length/24|0]+'.mp3'))));const d=o.filter(m=>m.s>.9&&m.f0);odn[k]={f0:med(d.map(m=>m.f0)),widmo:d[0].widmo.map((_,i)=>sr(d.map(m=>m.widmo[i]))),rozrzut:med(d.map(m=>Math.abs(polt(m.f0,med(d.map(z=>z.f0)))))),gl:med(o.map(m=>m.gl))}}
     const mow=await S.glos(Math.min(WATKI,rob.length)),kat=ARG.zapisz||fs.mkdtempSync(path.join(os.tmpdir(),'villaluna-proba-'));fs.mkdirSync(kat,{recursive:true});
-    await naRaz(rob,Math.min(WATKI,rob.length),async(r,w)=>{const p=path.join(kat,`${r.kto}-${r.q}.mp3`);await naMp3(await mow(r.cz,S.G[r.kto],w),odn[r.kto].gl,p);r.n=miary(await dekoduj(p));r.s0=miary(await dekoduj(path.join(GLOSY_F,r.kto,r.q+'.mp3')));
+    await naRaz(rob,Math.min(WATKI,rob.length),async(r,w)=>{const p=path.join(kat,`${r.kto}-${r.q}.mp3`);await naMp3(await zWav(await mow(r.cz,S.G[r.kto],w)),odn[r.kto].gl,p);r.n=miary(await dekoduj(p));r.s0=miary(await dekoduj(path.join(GLOSY_F,r.kto,r.q+'.mp3')));
       const o=poczatki(await dekoduj(path.join(GLOSY_F,r.kto,r.q+'.mp3')),r.zd),v=[SPIS[r.kto][r.q]].flat()[0];r.pod=Array.isArray(v)&&v.length===r.zd.length?[v.slice(1),o]:null});
     console.log('postać    wysokość stara→nowa (półtony)   czas stary→nowy (tempo)   widmo nowe–stare dB   zdanie');
     for(const k of Object.keys(odn)){const m=rob.filter(r=>r.kto===k);for(const r of m)console.log(`${k.padEnd(9)} ${r.s0.f0.toFixed(0)}→${r.n.f0.toFixed(0)} Hz (${polt(r.n.f0,r.s0.f0).toFixed(1)})   ${r.s0.s.toFixed(2)}→${r.n.s.toFixed(2)} s (×${(r.s0.s/r.n.s).toFixed(2)})   ${odl(r.n.widmo,r.s0.widmo).toFixed(1)}   ${r.es}`);
