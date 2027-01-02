@@ -1,7 +1,8 @@
 /* Próba poprawiania zdań, sam Node: node narzedzia/poprawki-proba.mjs [WSZYSTKO]
    1. DOBRE: poprawnych zdań nie wolno ruszyć ani zamienić na inne;  2. ZLE: zdanie z błędem → poprawka i jej waga (2 głośna, 1 cicha);
-   3. wszystkie zdania ze sluch/zdania.txt i tematy.js: ile z nich zostaje zmienionych. Akcenty, wielkość liter i znaki się nie liczą.
-   ROZUMIE=plik sprawdza inną wersję rozumie.js. Kończy kodem 1, gdy coś jest nie tak w częściach 1 i 2 albo w 3 przybyło zmian ponad ZNANE. */
+   3. wszystkie zdania ze sluch/zdania.txt i tematy.js: ile z nich zostaje zmienionych. Akcenty, wielkość liter i znaki się nie liczą;
+   4. TABLICA: zdanie na lekcji u Luisa, litera w literę.
+   ROZUMIE=plik sprawdza inną wersję rozumie.js. Kończy kodem 1, gdy coś jest nie tak w częściach 1, 2 i 4 albo w 3 przybyło zmian ponad ZNANE. */
 import {Worker,isMainThread,parentPort,workerData} from 'node:worker_threads';import {availableParallelism} from 'node:os';
 import {Rozum,pewne,czytaj} from './slownik-node.mjs';
 const DOBRE=`Mucho gusto
@@ -536,7 +537,84 @@ Claro
 ¿A qué te dedicas?
 ¿En qué año naciste?
 ¿Desde cuándo?
-¿Hasta cuándo te quedas?`.split('\n');
+¿Hasta cuándo te quedas?
+Trabajo en un hospital.
+Soy médica y trabajo en un hospital grande.
+Mi hermana es profesora de español.
+Mi padre es ingeniero y mi madre es enfermera.
+Tengo dolor de cabeza.
+Vivo en un piso pequeño.
+El baño está al lado de la cocina.
+Estoy en el baño.
+Me gusta el desayuno de la tía.
+Ayer vi un partido muy divertido.
+La película fue divertida.
+La gente es muy divertida.
+Mi abuelo tiene fiebre y dolor de garganta.
+Quiero aprender a cocer el pan.
+Me divierto mucho en la plaza.
+Nos divertimos mucho.
+Mi amiga es inglesa.
+Mi amiga es alemana y trabajadora.
+Hablo inglés y un poco de alemán.
+Soy polaca y vivo en Polonia.
+El clima es bueno.
+Paco es muy trabajador.
+Carmen es trabajadora y generosa.
+Las niñas son inteligentes.
+Es una persona muy responsable.
+No es necesario.
+Es increíble.
+En febrero hace frío.
+Me gusta el agua fría.
+Tengo dudas.
+Duda mucho.
+Ella saluda a Paco.
+Un saludo para ti.
+Te mando un beso y un saludo.
+Odio la lluvia.
+Mi esposo es cocinero.
+Compro yogur, plátanos y pollo.
+No hay supermercado en el pueblo.
+No tengo móvil.
+Voy al dentista.
+Tengo una cita con el médico.
+La parada está lejos.
+El pueblo no tiene iglesia.
+Fumar es malo.
+Juan y María son médicos.
+Las noches son tranquilas y el cielo es hermoso.
+Es un tipo simpático.
+¿Qué tipo de pan te gusta?
+Estudio en la universidad.
+Trabajo de camarera en un restaurante.
+Luis es soltero.
+Soy vegetariana.
+Aquí la vida es simple.
+Es probable que llueva.
+Me siento orgullosa de ti.
+Los extranjeros vienen en verano.
+Es extranjera.
+El pan es delicioso y la sopa es deliciosa.
+Pedro detiene el carro.
+Me presento: soy Ana.
+Quiero reservar una mesa.
+Regreso mañana.
+Almuerzo en casa de la tía.
+El almuerzo es a la una.
+Evito la lluvia.
+Comparto la comida con el gato.
+La muerte de mi perro fue muy triste.
+Mi dolor es grande.
+Traduzco cartas.
+Una herida pequeña.
+El santo del pueblo es San Juan.
+Santa María es bonita.
+La col está en la sopa.
+Veo la tele por la noche.
+El rey vive en Madrid.
+Mi cita es mañana.
+Camina descalza por la arena.`.split('\n');
 /* to samo bez znaków, tak jak oddaje mikrofon */
 DOBRE.push(...`hola buenos días soy nueva aquí
 buenos días paco quiero un pan por favor
@@ -983,6 +1061,33 @@ Me yamo Ola|me llamo ola
 Buenos dias|buenos días
 Yo tambien|yo también
 Ola, que tal|hola qué tal`.split('\n').map(l=>l.split('|'));
+/* lekcja: własne zdanie zapisane kredą (popraw().pis) ma mieć poprawione także drobiazgi i znaki; porównuje się litera w literę */
+const TABLICA=`me gusta los gatos|Me gustan los gatos.
+la gato es bonito|El gato es bonito.
+el casa es grande|La casa es grande.
+mi madre es bueno|Mi madre es buena.
+la agua esta fria|El agua está fría.
+yo tener un perro|Yo tengo un perro.
+ella tener un gato|Ella tiene un gato.
+usted ser muy amable|Usted es muy amable.
+nosotros ir a la playa|Nosotros vamos a la playa.
+ellos tiene una casa|Ellos tienen una casa.
+ellas va al colegio|Ellas van al colegio.
+ellos no quiere venir|Ellos no quieren venir.
+ella y yo somos amigas|Ella y yo somos amigas.
+para ella es difícil|Para ella es difícil.
+yo soy triste|Yo estoy triste.
+dos perro|Dos perros.
+tengo mucha sueño|Tengo mucho sueño.
+la pnaderia esta cerca|La panadería está cerca.
+donde esta la panaderia|¿Dónde está la panadería?
+donde es el baño|¿Dónde está el baño?
+vengo de el puerto|Vengo del puerto.
+cuando era pequeno vivia en el campo|Cuando era pequeño vivía en el campo.
+Hola! Me llamo Ana. Yo tener un gato|¡Hola! Me llamo Ana. Yo tengo un gato.
+me llamo Marek y soy de Gdynia|Me llamo Marek y soy de Gdynia.
+mi perro se llama Azor|Mi perro se llama Azor.
+quiero un cafe con leche|Quiero un café con leche.`.split('\n').map(l=>l.split('|'));
 const gole=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]+/g,' ').replace(/ +/g,' ').trim(),OSOBY=['paco','ines'];
 /* co widać nad odpowiedzią i co mieszkaniec mówi na głos; dawniej nie było pól napis i waga */
 const wynik=(t,id)=>{const r=Rozum.rozum(t,z=>pewne(id,z));return{r,glosno:r.popr||'',napis:r.typ==='nic'?t:r.typ==='pyta'?r.napis??t:r.napis??(r.popr||r.zd||t),pyta:r.typ==='pyta'?r.zd:''}};
@@ -993,8 +1098,9 @@ const zly=[];let n1=0,n2=0,n3=0;
 if(isMainThread){for(const t of DOBRE){let p='';for(const id of OSOBY){const w=wynik(t,id);if(w.glosno)p=`głośno «${w.glosno}»`;else if(gole(w.napis)!==gole(t))p||=`napis «${w.napis}»`;else if(w.pyta&&gole(w.pyta)!==gole(t))p||=`¿Quieres decir «${w.pyta}»?`}if(p){n1++;zly.push(`✗ ${t}\n    ${p}`)}}
 for(const [t,d,g] of ZLE){let p='';for(const id of OSOBY){const w=wynik(t,id),x=+g===2?w.glosno:w.napis;if(w.pyta)p=`¿Quieres decir «${w.pyta}»?`;else if(gole(x)!==gole(d)||+g<2&&w.glosno)p=`${w.glosno?'głośno':'cicho'} «${w.glosno||w.napis}» zamiast ${+g===2?'głośno':'cicho'} «${d}»`}if(p){n2++;zly.push(`✗ ${t}\n    ${p}`)}}
 for(const [t,d] of PISOWNIA)for(const id of OSOBY.slice(0,1)){const w=wynik(t,id);if(w.glosno||w.r.typ==='nic'||gole(w.r.zd)!==gole(d)){n3++;zly.push(`✗ ${t}\n    ${w.r.typ} «${w.glosno||w.r.zd||''}»`)}}
+let n4=0;for(const [t,d] of TABLICA){const w=Rozum.popraw(t).pis;if(w!==d){n4++;zly.push(`✗ na tablicy: ${t}\n    «${w}» zamiast «${d}»`)}}
 if(zly.length)console.log(zly.join('\n'));
-console.log(`poprawne zdania: ${DOBRE.length-n1} z ${DOBRE.length} bez zmian; błędy: ${ZLE.length-n2} z ${ZLE.length} poprawionych jak trzeba; literówki: ${PISOWNIA.length-n3} z ${PISOWNIA.length}`)}
+console.log(`poprawne zdania: ${DOBRE.length-n1} z ${DOBRE.length} bez zmian; błędy: ${ZLE.length-n2} z ${ZLE.length} poprawionych jak trzeba; literówki: ${PISOWNIA.length-n3} z ${PISOWNIA.length}; na tablicy u Luisa: ${TABLICA.length-n4} z ${TABLICA.length}`);if(n4)process.exitCode=1}
 /* duża lista, dzielona na wątki. Zdania z umyślnymi błędami (wersje bez „=” z WZORY) się nie liczą */
 function duza(cz,ile){const {WZORY}=Rozum,umyslne=new Set(WZORY.flatMap(w=>w.slice(1).filter(x=>x[0]!=='=').map(gole))),pusteW=WZORY.flatMap(w=>w.slice(1).filter(x=>x.includes('{')&&x[0]!=='=').map(x=>new RegExp('^'+gole(x.replace(/\{.\}/g,'XX')).replace('xx','.+')+'$'))),lista=new Set();
   for(const l of [...czytaj('sluch/zdania.txt').split('\n'),...czytaj('tematy.js').split('const T=`')[1].split('`')[0].split('\n')]){const t=l.split('|')[0].trim();if(t.includes(' '))lista.add(t)}
@@ -1003,4 +1109,4 @@ if(!isMainThread)parentPort.postMessage(duza(...workerData));else{
   const ile=Math.max(1,Math.min(4,availableParallelism())),o=(await Promise.all([...Array(ile).keys()].map(i=>new Promise((f,x)=>new Worker(new URL(import.meta.url),{workerData:[i,ile]}).on('message',f).on('error',x))))).reduce((a,b)=>{for(const k in b)a[k]=Array.isArray(a[k])?a[k].concat(b[k]):a[k]+b[k];return a});
   if(process.argv[2])console.log(o.zm.sort().join('\n'));
   console.log(`zdania z gry: ${o.n} (bez ${o.um} umyślnie błędnych); zmienione na głos: ${o.g}, po cichu: ${o.c}, propozycja gubi słowa: ${o.q}; rozumiane jako inne zdanie, bez zmiany napisu: ${o.s}`);
-  process.exit(n1+n2+n3||o.g>ZNANE[0]||o.c>ZNANE[1]||o.q>ZNANE[2]?1:0)}
+  process.exit(process.exitCode||n1+n2+n3||o.g>ZNANE[0]||o.c>ZNANE[1]||o.q>ZNANE[2]?1:0)}

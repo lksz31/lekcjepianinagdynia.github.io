@@ -364,6 +364,11 @@ anteayer|przedwczoraj|ante „przed” + ayer „wczoraj”
 ustedes|wy, państwo|liczba mnoga od usted
 ambos|obaj, oba|łac. ambo
 ambas|obie|rodzaj żeński od ambos
+anís|anyż|gr. anison
+descalzo|boso; bosy|łac. discalceatus, od calceus „but”
+descalza|boso; bosa|rodzaj żeński od descalzo
+descalzos|boso; bosi|liczba mnoga od descalzo
+descalzas|boso; bose|liczba mnoga od descalza
 chao|cześć, pa|wł. ciao, z weneckiego s-ciavo „sługa”
 inglesa|Angielka; angielska|rodzaj żeński od inglés
 alemana|Niemka; niemiecka|rodzaj żeński od alemán
@@ -687,7 +692,6 @@ enorme|ogromny|łac. enormis „poza normą”
 fácil|łatwy|łac. facilis
 gratis|za darmo|łac. gratis
 temporal|chwilowy|łac. temporalis
-descalzo|bosy|łac. discalceatus, od calceus „but”
 posterior|późniejszy, tylny|łac. posterior, od post „po”
 artificial|sztuczny|łac. artificialis, od ars „sztuka” + facere „robić”
 divertido|zabawny; wesoły|od divertir „bawić”
@@ -2588,7 +2592,6 @@ la iglesia|kościół|gr. ekklesia „zgromadzenie”
 la copla|śpiewka, zwrotka ludowej pieśni|łac. copula „połączenie”
 la inyección|zastrzyk|łac. iniectio „wrzucenie”
 el acorde|akord|od acordar „zgadzać, stroić”
-el anís|anyż|gr. anison
 el cacao|kakao|nahuatl cacahuatl
 la cana|siwy włos|łac. canus „siwy”
 el máximo|maksimum|łac. maximus „największy”
