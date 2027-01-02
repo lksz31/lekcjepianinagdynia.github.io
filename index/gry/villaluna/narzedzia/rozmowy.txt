@@ -1,0 +1,168 @@
+# Zwykłe zdania kogoś, kto uczy się hiszpańskiego (A1–A2). „# osoba” zaczyna nową rozmowę.
+# zdanie | ok: wzór, który ma być w odpowiedzi | zle: wzór, którego ma nie być. Wzory bez akcentów, małymi literami. Flaga „koniec”: rozmowa ma się zamknąć; „popraw”: mieszkaniec ma powtórzyć zdanie poprawnie; „temat”: wolno wybrać temat z dymka.
+# maria
+Me llamo Ola | ok: ola|nombre | zle: sitio|casa de
+Muy bien, ¿y tú? | ok: bien|cansad|sueno|quejo|siembro
+# ines
+Hola, me llamo Ola | ok: ola|nombre | zle: trabajo en
+¿Qué vas a hacer mañana? | ok: manana|cartas|correo|no lo se
+# pedro
+Me llamo Marta | ok: nombre|hola | zle: mi lugar
+# rosa
+Me llamo Ola | ok: ola|nombre | zle: verano
+# mar
+Hola, soy Ola | ok: ola|nombre
+# luis
+Mucho gusto, me llamo Ola | ok: ola|gusto|nombre|igual | zle: se dice|me gusta
+# paco
+Hola, buenos días | ok: buen|hola
+Muy bien, gracias. ¿Y tú? | ok: bien|quejo|sueno|cansa | zle: de nada
+Mucho gusto | ok: gusto|igual|encantad | zle: isla|se dice
+# nuria
+Mucho gusto | ok: gusto|igual|encantad | zle: la noche|se dice
+Bien, gracias, ¿y usted? | ok: bien|quejo|cansa|sueno | zle: de nada
+# paco
+¿Dónde está Pedro? | ok: pedro|esta|casa
+¿Y Marina? | ok: marina|esta|visto|casa|estaba | zle: saludamos
+¿Te gusta el queso? | ok: gusta
+¿Y el vino? | ok: gusta|vino|bebo | zle: cuentame
+# rosa
+¿Dónde está Paco? | ok: paco|esta|casa
+¿Y Luis? | ok: luis|esta|visto | zle: hora
+¿En qué trabaja? | ok: escuela|maestr|profesor|ensena
+¿Cuántos años tiene? | ok: luis|anos|no lo se|cuarenta|cincuenta|sesenta|treinta | zle: rodillas
+¿Es simpático? | ok: luis|si|buen|amable|paciencia | zle: hora
+# luis
+¿Quién es Marina? | ok: marina|barc|mar
+¿Dónde vive? | ok: puerto|casa|esta|mar | zle: que buscas
+# pedro
+¿Conoces a Paco? | ok: paco|pan|si
+¿Cuántos años tiene? | ok: paco|anos|no lo se|cuarenta|cincuenta|sesenta|treinta
+¿Y tú? | ok: anos|yo|treinta|cuarenta|cincuenta|sesenta|setenta
+# ines
+¿Qué hiciste ayer? | ok: ayer|cartas|reparti|trabaj | zle: no lo se. pregunta
+¿Qué has comido hoy? | ok: com|pan|sopa|desayun|todavia | zle: preguntame manana
+¿Desde cuándo trabajas aquí? | ok: ano|desde|siempre|joven|tiempo
+¿Te gusta tu trabajo? | ok: gusta|si|cartas
+# paco
+¿Qué vas a hacer mañana? | ok: pan|manana|amas|hor
+# pedro
+Ayer fui a la playa | zle: letras|quieres decir
+Mi madre vive en Polonia
+Tengo un perro en casa | ok: perro|animal|compan | zle: quieres decir
+Tengo dos hermanos | ok: herman|familia|dos
+Me gusta mucho la música | ok: gusta|musica
+No me gusta la lluvia
+# luz
+¿Tienes hijos? | ok: no|hij
+¿Cuál es tu color favorito? | ok: rojo|azul|verde|amarillo|blanco|negro|color|morado|violeta|naranja | zle: cuentame mas
+¿Qué tipo de música te gusta? | ok: musica|gusta|guitarra|cant | zle: tio|viven lejos
+¿Sabes cocinar? | ok: cocin|sopa|si|no | zle: otra cosa
+# paco
+¿A qué hora abres la panadería? | ok: seis | temat
+¿Cuánto cuesta el pan? | ok: moneda|cuesta|puesto|lola | zle: receta
+# paco
+Quiero un pan, por favor | ok: pan|moneda|aqui|toma|elige|coge | zle: barra gratis|receta
+# paco
+¿Cómo haces el pan? | ok: harina|agua|horno|amas|masa | zle: foto
+# paco
+¿Me das un pan? | ok: pan|moneda|toma|coge|elige | zle: receta
+# paco
+¿Puedo comprar un pan? | ok: pan|moneda|toma|coge|elige|claro | zle: nombre
+# paco
+No quiero pan | zle: receta
+¿No tienes pan? | ok: pan|si|claro|tengo
+# mar
+¿Qué pescaste hoy? | ok: pez|peces|sardin|pesc|red|nada|boquer | zle: quieres decir
+¿Tienes un barco? | ok: si|barc | zle: lola|no tengo
+¿De qué color es tu barco? | ok: azul|blanc|roj|verde|color | zle: quieres decir
+¿Adónde vas mañana? | ok: mar|barc|puerto|manana|pesc | zle: mejor del dia
+# luis
+¿Qué enseñas? | ok: ensen|palabr|espanol|leer|escuela | zle: otra persona
+# luis
+¿Cuándo es la clase? | ok: clase|hora|manana|tarde|a las|hoy | zle: plan no se va
+# luis
+¿Qué significa pueblo? | ok: casas|gente|pequen|lugar|villaluna | zle: miralo de cerca
+# luis
+¿Cómo se dice dom en español? | ok: casa
+¿Cómo se dice kot en español? | ok: gato
+¿Cómo se dice chleb? | ok: pan
+# nico
+¿Vas a la escuela? | ok: si|luis|clase|voy|escuela | zle: a la derecha|a la izquierda|pasos
+¿Cómo se llama tu hermana? | ok: trini
+¿Quién es tu padre? | ok: benito
+# benito
+Gracias | ok: de nada|no hay de que|para eso
+De nada | zle: cuentame
+Tengo que irme, hasta mañana | ok: manana|hasta|adios|luego|descansa | zle: puente | koniec
+# carmen
+Hasta luego | koniec
+# ladron
+¿Qué hora es? | ok: once
+¿Qué hora es? | ok: once
+¿Qué tiempo va a hacer mañana? | ok: manana|llov|sol|no lo se | zle: hace sol\. busca
+¿Hoy es lunes? | ok: lunes|martes|miercoles|jueves|viernes|sabado|domingo | zle: quieres decir
+# duende
+Estoy triste | ok: vaya|siento|quedate
+Echo de menos a mi familia | ok: familia|normal|siento|entiendo|lejos|abrazo|pena | zle: que quieres saber|gusta
+Mi abuela está enferma | ok: siento|vaya|mejor|pena | zle: que bien
+Mi perro ha muerto | ok: siento|vaya|pena | zle: que bien|cuentame|gusta
+# carmen
+Mi abuelo murió el año pasado | ok: siento|vaya|pena | zle: que bien
+Mi hermana está triste | ok: siento|vaya|pena|abrazo|por que | zle: que bien
+Me duele la cabeza | ok: siento|vaya|sient|agua|descans|sombra | zle: que quieres saber
+Tengo miedo | ok: no pasa|tranquil|de que|aqui estoy|vaya|todos | zle: mis hijos
+Hoy estoy muy contenta | ok: alegro|bien|nota
+# benito
+Soy profesora | ok: profesora|ensen|escuela|trabajo|bien | zle: ola|nombre
+Soy vegetariana | ok: carne|verdura|huerto|vegetarian|bien | zle: ola|nombre
+Trabajo de profesora | ok: profesora|ensen|escuela|trabajo|bien | zle: quieres decir|se dice
+He encontrado una moneda | ok: moneda|suerte | zle: setas
+# trini
+Yo no gusto el queso | ok: no me gusta el queso | popraw
+Yo es cansado | ok: estoy cansado | popraw
+Tengo mucha hambre | ok: hambre|come|paco|rosa|pan | zle: joven|gusta
+Mañana yo ir a playa | ok: playa | zle: buena razon | popraw
+Ella tiene un gato negro | ok: gato
+Quiero ver el mar contigo | ok: mar|vamos|playa|si|claro | zle: casa
+# salva
+¿Por qué vives aquí? | ok: aqui|volv|padre|pueblo|naci|casa | zle: abono
+¿Dónde está la playa? | ok: esta|abajo|puerto|pasos|derecha|izquierda | zle: fiestas
+¿Y el puerto? | ok: esta|abajo|pasos|derecha|izquierda|lejos
+¿Hay un médico en el pueblo? | ok: no|medic|puente|barc | zle: con calma|a mi me gusta
+¿Hay lobos en el bosque? | ok: lob|no | zle: con calma
+# nuria
+¿Te gustan los gatos? | ok: gust
+¿Y los perros? | ok: gust|bruno|perro | zle: nadie me habla
+A mí también me gustan los perros | ok: gust|bruno|perro | zle: se dice|casi
+¿Prefieres el café o el té? | ok: cafe|te
+¿Qué prefieres, el mar o la montaña? | ok: mar|montana | zle: lana
+¿Tienes frío? | ok: no|si|frio|calor | zle: entra un rato
+# quique
+¿Cuántos años tiene Bruno? | ok: seis
+¿Puedo jugar con Bruno? | ok: si|claro|bruno|pelota|corre
+¿Te gusta la escuela? | ok: gust|si|escuela|numer
+¿Qué quieres ser de mayor? | ok: ser|quiero|mayor|cont
+¿Jugamos a las letras? | ok: letra|palabra|partida|jugar|nivel | temat
+# salva
+¿Jugamos a las letras? | ok: letra|palabra|partida|jugar|nivel | temat
+# remedios
+¿Quién es tu hija? | ok: marina | zle: se abrigue
+¿Dónde está tu hija? | ok: marina|visto|esta|barc
+# maria
+Hace mucho calor hoy | ok: calor|sombra|sol|verdad|agua | zle: por que lo preguntas|me gusta
+Creo que va a llover | ok: llov|nube|lluvia|no creo|cielo|puede | zle: busca la sombra
+Hace mucho frío | ok: frio|abrig|fuego | zle: se dice|muy frio
+No sé qué hacer | ok: pasea|ven|puedes|ayud|plaza|nada | zle: cuentame
+Me he perdido | ok: plaza|donde|tranquil|buscas|aqui | zle: cuentame
+¿Cómo llego a la iglesia? | ok: iglesia|no hay|torre|campan | zle: depende
+¿Me puedes decir dónde está la fuente? | ok: esta
+# paco
+Nunca como carne | ok: carne|pan|verdura|tampoco | zle: puede ser que no
+Vivo con mi tía Rosa | ok: rosa|tia | zle: nadie me habla
+Estoy aprendiendo español porque me gusta | ok: entiendo|bien|poco a poco
+¿Conoces Polonia? | ok: polonia|lejos|no|si | zle: quieres decir
+# kram
+¿Cuánto cuestan los melones? | ok: moneda|puesto|melon|cuesta
+Es muy caro | ok: caro|barat|precio|moneda|llor | zle: eso dicen todos
+Sí, es divertido | zle: vertido|se dice

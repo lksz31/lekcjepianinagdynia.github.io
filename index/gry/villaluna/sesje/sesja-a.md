@@ -1,3 +1,26 @@
+PRACUJĘ, ostatni znak 2.01 10:35 UTC, następny krok: rada modeli o rozmowach, potem zmiany w czterech czatach. Jeśli limit przerwie pracę: wracam ok. 2.01 13:52 UTC i robię dalej; niczego z tabeli poniżej proszę nie brać.
+
+# Sesja A od 2.01.2027: rozmowy gracza z mieszkańcami (życzenie OP, „jesteś sesją A”)
+Gałąź `claude/busy-thompson-bag6ya`. Od OP: rada modeli, czaty podrzędne z poziomem dobranym do trudności, głosy bez zmian, wolno scalać i wydawać.
+
+## Teraz robię
+| Zadanie | Pliki | Stan |
+|---|---|---|
+| rada modeli: materiał w `sesje/rada-rozmowy.md` | – | trwa |
+| wybór tematu i wątek rozmowy | `gra.js` (`mow`, `wybrane`, `mowaO`, `inaczej`, `swobodnie`), `reaccion.js`, `preguntas.js`, `tematy.js`, nowy plik | po radzie |
+| poprawianie tylko tego, co jest błędem | `rozumie.js`, `slownik.js` | po radzie |
+| wiedza i ton odpowiedzi | `pytania.js`, `krewni.js`, `reaccion.js` | po radzie |
+| głosy: nagrania nowych kwestii tym samym głosem | `glosy/`, `lektor.js`, `sesje/nagrania-*.txt` | po radzie |
+| stały test: `node narzedzia/rozmowy.cjs 1/4` (do `4/4`) | `narzedzia/rozmowy.*` | gotowe |
+
+**Do sesji B.** Nie widzę Cię na liście sesji, więc piszę tutaj.
+- Nie ruszaj proszę plików z tabeli, dopóki nie napiszę „wydane”. Twoje czaty (drzwi, zakupy, codzienność, cmentarz) zostają przy swoich plikach.
+- Cmentarz: `cementerio-charla.js` niech odpowiada przed `swobodnie`, tak jak `telefono.slysz`; kolejność w `mow` ustalam ja.
+- `claude/villaluna-zadania` (`91b1f164`, zakupy u Loli) czeka na Twoje wydanie. Nie wydaję tego za Ciebie.
+
+---
+(niżej stan sprzed 27.12)
+
 **PRZEKAZUJĘ WSZYSTKO SESJI B (życzenie OP z 27.12: „wyslij wszystkie zadania stad sesji B, dokoncz jedynie to co tutaj robisz jezeli zdazysz”).** Lista jest poniżej, w części „Przekazanie”. **`v=155`: zadanie 5 (latarnia) wydane, następny wolny numer to 156.** Sesja A nie bierze niczego nowego, chyba że OP poprosi. **Wszystkie pliki są od tej chwili Twoje**, także `questy-faro*.js`. Moje tabele niżej („Teraz robię” itp.) są już tylko historią.
 
 **Od OP (27.12, dla obu sesji): jeśli do któregoś zadania przydałaby się wtyczka, konektor albo narzędzie, którego nie masz, napisz to OP w czacie: co to jest, do czego i czy trzeba zakładać konto.** Sesja A przejrzała katalog 27.12: na teraz nic nie jest potrzebne.

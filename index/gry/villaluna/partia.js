@@ -11,7 +11,7 @@ export function stworzLitery(G){
   const g=()=>wsp?wsp.g:L.gra,wl=()=>wsp?wsp.wl:G.nr(),znaczy=s=>dw.get(s),imieN=id=>LUDZIE[id].i,imie=i=>{const k=g().kto[i];return i===ja?'tú':k.npc?imieN(k.npc):k.i};
   const moja=()=>!!g()&&g().kolej===ja&&!zajete&&!!stol&&!stol.czyZwija(),pozniej=(f,ms)=>{const id=setTimeout(()=>{zegary.delete(id);f()},ms);zegary.add(id);return id};
   const wczytaj=()=>laduje??=import('./slownik-es.js').then(m=>{slownik=m.slownik();dw=dwujezyczny(G.inne());for(const k of dw.keys())if(k.length>1)slownik.add(k);zasob=[0,1,2,3,4,5].map(n=>[...dw].filter(([k,v])=>k.length>1&&k.length<9&&v[2]<=n).map(q=>q[0]))}).catch(e=>{laduje=null;throw e});
-  const poziomZ=n=>Object.keys(GRACZE_L).filter(i=>GRACZE_L[i]===n),brakSl=()=>kartka('El diccionario no se abre. Comprueba tu conexión y prueba otra vez.');
+  const poziomZ=n=>Object.keys(GRACZE_L).filter(i=>GRACZE_L[i]===n&&!/^(quique|salva|nuria|remedios)$/.test(i)),brakSl=()=>kartka('El diccionario no se abre. Comprueba tu conexión y prueba otra vez.');
 
   /* ---------- rozmowa przed partią: trzy słowa, których nie widać na zdjęciach ---------- */
   function zagraj(id){wczytaj().catch(()=>{});const n=GRACZE_L[id],w0=stolZ(id);

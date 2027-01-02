@@ -39,3 +39,5 @@ Czaty otwarte przez sesję B nie wypychają na `main`: wpisują u siebie `Do sca
 Zadanie jest wolne dopiero wtedy, gdy plik stanu mówi, że je przerwano albo oddano. Pozostałe zadania z listy w `sesje/sesja-a.md` nie są nikomu przydzielone tutaj.
 
 Numer wydania bierze się w chwili wydania: `git fetch origin main`, numer z `index.html` na `main` plus jeden. Gdy ktoś wydał w międzyczasie, trzeba scalić `main`, powtórzyć próbę startu i wziąć następny numer.
+
+**Od 2.01.2027, 10:35 UTC:** rozmowy gracza z mieszkańcami robi sesja A (`claude/busy-thompson-bag6ya` i gałęzie `claude/villaluna-charla-*`). Zajęte pliki i stan: pierwsza część `sesje/sesja-a.md`.

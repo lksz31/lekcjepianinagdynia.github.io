@@ -1,0 +1,16 @@
+# kwestie z nowych rozmów, do nagrania tym samym głosem co reszta (przepisy GLOSY); Quique bez głosu, więc go tu nie ma
+C001|salva|Volver también es un viaje.|litery-dane.js
+C002|salva|Sé arreglar casi todo.|litery-dane.js
+C003|salva|Una pluma no pesa casi nada.|litery-dane.js
+C004|salva|Ese ruido es la máquina.|litery-dane.js
+C005|salva|Primero el techo, después lo demás.|litery-dane.js
+C006|nuria|La lana quiere manos tranquilas.|litery-dane.js
+C007|nuria|Mi madre vive lejos.|litery-dane.js
+C008|nuria|Hay que cocer las patatas.|litery-dane.js
+C009|nuria|Este verano es muy largo.|litery-dane.js
+C010|nuria|Voy a probar tu sopa.|litery-dane.js
+C011|remedios|Mi hija conoce bien el mar.|litery-dane.js
+C012|remedios|Por la noche llevo el abrigo.|litery-dane.js
+C013|remedios|Una taza de café y charla.|litery-dane.js
+C014|remedios|Para coser hace falta luz.|litery-dane.js
+C015|remedios|Este muelle es viejo, como yo.|litery-dane.js
