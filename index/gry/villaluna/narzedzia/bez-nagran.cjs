@@ -1,0 +1,31 @@
+/* Czego mieszkańcy nie mówią na głos: prowadzi w działającej grze zwykłe rozmowy i wypisuje zdania bez nagrania, od razu w formacie dla
+   nagraj.cjs (B001|postać|zdanie|skąd). Gra jest w stanie jak na tablecie: bez głosu na żywo.
+     node narzedzia/bez-nagran.cjs [część/ile] [plik.txt] [--kto=paco,salva] [--cale] > lista.txt
+   Cztery części naraz (1/4, 2/4, 3/4, 4/4) to mniej niż dwie minuty. Plik: po jednym zdaniu w wierszu (domyślnie zdania-zwykle.txt).
+   --cale: całe wypowiedzi zamiast pojedynczych zdań, do nagrania jednym tchem. Podsumowanie i błędy strony idą na stderr. Zdania, których nie
+   nagrywa się z góry (cytat w «», luka, imię osoby grającej, postać bez własnego głosu z modelu), są na liście jako uwagi „#”.
+   Los jest stały, więc dwa przebiegi dają to samo. Kod wyjścia 1: strona zgłosiła błąd. */
+const http=require('http'),fs=require('fs'),path=require('path'),{chromium}=require('playwright');
+const KORZEN=path.resolve(__dirname,'../../../..'),TYPY={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.mp3':'audio/mpeg','.woff2':'font/woff2','.wasm':'application/wasm'};
+const ARG={},POZ=[];for(const a of process.argv.slice(2)){const m=a.match(/^--([a-z]+)(?:=(.*))?$/);if(m)ARG[m[1]]=m[2]??'1';else POZ.push(a)}
+const [cz,ile]=(POZ.find(a=>/^\d+\/\d+$/.test(a))||'1/1').split('/').map(Number),plik=POZ.find(a=>!/^\d+\/\d+$/.test(a))||path.join(__dirname,'zdania-zwykle.txt');
+const ZD=fs.readFileSync(plik,'utf8').split('\n').map(x=>x.split(' | ')[0].trim()).filter(x=>x&&x[0]!=='#'),IMIE='Ola';
+const KTO=(ARG.kto||'rosa,paco,benito,carmen,maria,ines,luis,pedro,mar,duende,luz,ladron,kram,salva,nuria,remedios').split(',').filter((_,i)=>i%ile===cz-1);
+/* podsłuch: każda kwestia, którą lektor ma powiedzieć; nic nie gra, a rozmowa idzie dalej od razu */
+const WEJSCIE="function mow(t,kto='nikt',o={}){",PODSLUCH=`${WEJSCIE}
+    {const q=OSOBA(kto),ma=z=>SPIS?.[q]?.[klucz(z)]!==undefined,zd=zdaniaZ(t).map(x=>x[0].trim()).filter(z=>/[\\p{L}\\d]/u.test(z));(window.PODSLUCH??=[]).push({t:czysto(t)&&t,kto,niemy:NIEMI.has(kto),obcy:q==='nikt'&&kto!=='nikt'&&kto!=='ja',cale:ma(t),brak:ma(t)?[]:zd.filter(z=>!ma(z)),zd:zd.length});stop();o.koniec&&o.koniec();return true}`;
+const serwer=http.createServer((q,r)=>{let p=path.join(KORZEN,decodeURIComponent(q.url.split('?')[0]));if(fs.existsSync(p)&&fs.statSync(p).isDirectory())p=path.join(p,'index.html');fs.readFile(p,(e,d)=>{if(e){r.writeHead(404);return r.end()}
+  if(p===path.resolve(__dirname,'../lektor.js')){const s=d.toString();if(s.split(WEJSCIE).length!==2){console.error('lektor.js inaczej zaczyna mow(): popraw bez-nagran.cjs');process.exit(2)}d=s.replace(WEJSCIE,()=>PODSLUCH)}
+  r.writeHead(200,{'content-type':TYPY[path.extname(p)]||'application/octet-stream'});r.end(d)})});
+(async()=>{await new Promise(f=>serwer.listen(0,'127.0.0.1',f));const b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']}),p=await(await b.newContext({viewport:{width:480,height:270}})).newPage(),bledy=new Set();
+  p.on('pageerror',e=>bledy.add(String(e.stack||e).split('\n').slice(0,2).join(' ')));
+  await p.addInitScript(()=>{let s=12345;Math.random=()=>{s=Math.imul(s^s>>>15,1|s);s^=s+Math.imul(s^s>>>7,61|s);return((s^s>>>14)>>>0)/4294967296};Element.prototype.requestPointerLock=undefined;Object.assign(window,{BEZ_TEMPA:1,RECZNIE:1,BEZ_FILMU:1,LanguageModel:undefined})});
+  await p.goto(`http://127.0.0.1:${serwer.address().port}/index/gry/villaluna/`);await p.waitForFunction(()=>window.VILLA,null,{timeout:150000,polling:300});
+  await p.evaluate(im=>{const V=VILLA;Object.assign(V.P,{intro:2,narz:['mano','camara'],wyg:{},imie:im,glosZ:0});document.getElementById('jade').click();V.krok(5);V.ja.siedzi=false;V.S().h=11;V.krok(5)},IMIE);
+  const zagadaj=(id,h)=>p.evaluate(([id,h])=>{const V=VILLA,q=V.npc[id];if(h){V.zamknij();V.P.lub={...(V.P.lub||{}),[id]:2};q.siadQ=null;V.S().h=h}V.ja.x=q.x+1.2;V.ja.z=q.z;V.zagadaj(id);V.krok(2)},[id,h]),zbierz=()=>p.evaluate(()=>{const l=window.PODSLUCH||[];window.PODSLUCH=[];return l});
+  const lista=new Map(),licz={};let n=0,bezOkna=0;const dodaj=(l,skad)=>{for(const q of l){if(q.kto==='nikt'||q.kto==='ja'||!q.t)continue;const c=licz[q.kto]??={w:0,zle:0,nieme:0};c.w++;if(q.obcy)console.error(`GŁOS NARRATORA zamiast ${q.kto}: ${q.t}`);if(!q.brak.length)continue;c.zle++;if(q.brak.length===q.zd)c.nieme++;for(const z of ARG.cale?[q.t]:q.brak){const k=q.kto+'|'+z;if(!lista.has(k))lista.set(k,{kto:q.kto,z,skad,niemy:q.niemy})}}};
+  /* po dziewięć zdań u jednej osoby i dalej: kto rozmawia dłużej, musi wracać do pracy */
+  for(let g=0;g*9<ZD.length;g++)for(const id of KTO){await zagadaj(id,9+g%7*1.6);dodaj(await zbierz(),'zagadnięcie');for(const zd of ZD.slice(g*9,g*9+9)){n++;const jest=await p.evaluate(t=>{const m=document.getElementById('mowa'),i=m.hidden?null:m.querySelector('form input');if(!i)return 0;i.value=t;m.querySelector('form').requestSubmit();return 1},zd);if(!jest)bezOkna++;await p.waitForTimeout(70);await p.evaluate(()=>VILLA.krok(1));dodaj(await zbierz(),zd.replace(/\|/g,'/'));if(await p.evaluate(()=>document.getElementById('mowa').hidden)){await zagadaj(id);dodaj(await zbierz(),'zagadnięcie')}}}
+  await b.close();serwer.close();let i=0;for(const q of [...lista.values()].sort((a,b)=>a.kto.localeCompare(b.kto))){const nie=q.niemy||['nico','trini','luz'].includes(q.kto)?'bez nagrywania tym modelem':/[«»]/.test(q.z)?'cytat':/[_{}]/.test(q.z)?'luka':new RegExp(`(^|[^\\p{L}])${IMIE}([^\\p{L}]|$)`,'u').test(q.z)?'imię':'';console.log(nie?`# ${nie}: ${q.kto}|${q.z}|${q.skad}`:`B${cz}${String(++i).padStart(3,'0')}|${q.kto}|${q.z}|${q.skad}`)}
+  const s=Object.values(licz).reduce((a,c)=>({w:a.w+c.w,zle:a.zle+c.zle,nieme:a.nieme+c.nieme}),{w:0,zle:0,nieme:0});console.error(`WYNIK ${cz}/${ile}: ${n} zdań (${bezOkna} bez pola do pisania), ${s.w} wypowiedzi, z luką ${s.zle}, w tym całkiem niemych ${s.nieme}. `+Object.entries(licz).map(([k,c])=>`${k} ${c.zle}/${c.w}`).join(', '));
+  for(const z of bledy)console.error('BŁĄD STRONY',z.slice(0,260));process.exit(bledy.size?1:0)})().catch(e=>{console.error('gra nie wstała',e.message);process.exit(2)});

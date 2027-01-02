@@ -13,6 +13,8 @@ export const GLOSY={maria:{w:G([0,1]),tempo:.924},mar:{w:G([1,1]),p:.944,tempo:.
   luz:{inny:1,w:G([2,-.2],[4,1.05],[6,-.2],[7,.45],[9,-.1]),p:1.08,tempo:.93},
   benito:{w:G([6,1.35],[5,-.35]),p:.944,tempo:.914},carmen:{w:G([4,.6],[5,.4]),tempo:.981},
   nico:{w:G([3,.6],[5,.4]),p:1.20},trini:{w:G([1,.35],[3,.65]),p:1.17,tempo:.95}};
+/* Lola: przepis łączy głos kobiecy z męskim i co któreś zdanie wychodzi o oktawę za nisko; robotnik liczy je wtedy drugi raz. Środkowa wysokość z nagrań, w Hz */
+const WYSOKOSC={kram:181};
 export function stworzGlosZywy({P,dotyk,zapisz}){
   let r=null,wcz=null,stan='brak',postep=0,rtf=0,nr=0;const czeka=new Map(),mam=new Map();
   /* P.glosZ: 1 – chcę, 0 – nie chcę, brak – komputer tak, telefon nie */
@@ -24,7 +26,7 @@ export function stworzGlosZywy({P,dotyk,zapisz}){
       else if(d.t==='blad'){stan='blad';wcz=null;r?.terminate();r=null;console.warn('głos na żywo:',d.b);ok(false)}else if(d.t==='mowa'){const f=czeka.get(d.nr);czeka.delete(d.nr);f?.(d.a)}};r.postMessage({t:'wczytaj'})})}
   /* zdanie → adres dźwięku; to samo zdanie liczy się raz. im: imię w zdaniu, które czyta się po polsku; styl: zwykle, wola, smutno, wesolo */
   const kl=(t,kto,{im='',styl=''}={})=>[GLOSY[kto]?kto:'nikt',im,styl,t].join('|');
-  function zdanie(t,kto,{im='',styl=''}={}){if(stan!=='gotowy')return Promise.resolve(null);const g=GLOSY[kto]||GLOSY.nikt,k=kl(t,kto,{im,styl});if(mam.has(k))return mam.get(k);const n=++nr,p=new Promise(ok=>{czeka.set(n,a=>{if(!a)mam.delete(k);p.jest=!!a;ok(a?URL.createObjectURL(new Blob([a],{type:'audio/wav'})):null)});r.postMessage({t:'mow',nr:n,tekst:t,g,im,styl})});
+  function zdanie(t,kto,{im='',styl=''}={}){if(stan!=='gotowy')return Promise.resolve(null);const g=GLOSY[kto]||GLOSY.nikt,k=kl(t,kto,{im,styl});if(mam.has(k))return mam.get(k);const n=++nr,p=new Promise(ok=>{czeka.set(n,a=>{if(!a)mam.delete(k);p.jest=!!a;ok(a?URL.createObjectURL(new Blob([a],{type:'audio/wav'})):null)});r.postMessage({t:'mow',nr:n,tekst:t,g,im,styl,f0:WYSOKOSC[kto]})});
     mam.set(k,p);if(mam.size>80){const [k0,p0]=mam.entries().next().value;mam.delete(k0);p0.then(u=>u&&URL.revokeObjectURL(u))}return p}
   return{chce,moze,wczytaj,zdanie,/* czy to zdanie jest już policzone; ile sekund potrwałoby liczenie */jest:(t,kto,o)=>!!mam.get(kl(t,kto,o))?.jest,ile:t=>stan==='gotowy'?(.35+t.length/14)*rtf:9,gotowy:()=>stan==='gotowy',stan:()=>({stan,postep,rtf}),
     /* w tle, gdy gra już się toczy */
