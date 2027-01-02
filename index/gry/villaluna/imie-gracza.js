@@ -13,3 +13,7 @@ const KON=/(?:dor|dora|sor|sora|tor|tora|ista|ero|era|ente|ante|iente|ologo|olog
 const rdzen=b=>b.replace(/s$/,'').replace(/[aeo]$/,'');
 /* po: słowo po «soy»; zna(słowo): czy jest w słowniku gry */
 export const toImie=(po,zna)=>{if(!po||po.length<2)return false;const b=bez(po);if(IMIONA.has(b))return true;if(/[ąćęłńśźż]/i.test(po))return true;return!(NIE.has(b)||NIE.has(rdzen(b))||NIE.has(rdzen(b.replace(/es$/,'')))||KON.test(b)||zna(po.toLowerCase()))};
+/* czy to może być to samo imię, tylko usłyszane inaczej: te same spółgłoski (Marek – Marco, Łukasz – Lucas) albo jedna litera różnicy (Zosia – Sofía, Ania – Ana) */
+const brzm=t=>bez(t).replace(/[^a-z]/g,'').replace(/sz|cz|ch|z|c(?=[ei])/g,x=>x==='ch'?'h':'s').replace(/c|q/g,'k').replace(/h/g,'').replace(/[wv]/g,'b').replace(/[jy]/g,'i').replace(/(.)\1+/g,'$1');
+const ile=(a,b)=>{let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const q=[i];for(let j=1;j<=b.length;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=q}return p[b.length]};
+export const toSamoImie=(x,y)=>{const a=brzm(x),b=brzm(y),sp=t=>t.replace(/[aeiou]/g,'');return a===b||sp(a)===sp(b)&&(sp(a).length>1||a[0]===b[0])||Math.max(a.length,b.length)>4&&ile(a,b)<=1};

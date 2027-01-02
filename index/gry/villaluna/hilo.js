@@ -2,7 +2,7 @@
    i czy odpowiada na pytanie mieszkańca. Same słowa, bez ekranu i bez stanu gry, więc wszystko sprawdza
    `node narzedzia/hilo-proba.mjs`. Zdanie z mikrofonu nie ma przecinków ani pytajników: nic tutaj na nie nie liczy.
    Nowy wzór dopisuj tu, a zaraz potem puść próbę: pilnuje też zdań, których wzór NIE ma łapać. */
-import {brzmi,odl} from './rozumie.js';
+import {brzmi,odl} from './rozumie.js';import {bichoZ,oBichu} from './hilo-bichos.js';
 
 export const goly=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();
 const slowa=t=>goly(t).split(' ').filter(Boolean),zbior=s=>new Set(s.split(' '));
@@ -81,6 +81,9 @@ function wybierz(t,B,pewne,scisle){const s=slowa(t),g=s.join(' '),ost=x=>slowa(x
 export function elige(t,B,pewne=null){const [a,...r]=[].concat(t);let i=wybierz(a,B,pewne);if(i<0&&!WLASNE.test(akt(a))&&!pewne?.(a))for(const x of r)if((i=wybierz(x,B,pewne,1))>=0)break;return i}
 /* «¿Quieres decir…?» ma sens tylko wtedy, gdy to zdanie tłumaczy więcej niż połowę tego, co padło */
 export const blisko=(t,es)=>!WLASNE.test(akt(t))&&pokrycie(t,es)>=.6;
+/* temat się zgadza: to, o czym ktoś mówi, jest też w proponowanym zdaniu, a «se llaman» nie pyta o jedno miejsce. Zdanie bez własnego tematu (urwane) przechodzi */
+const BEZ_TEM=/^(?:llam\w+|nombres?|esta|estan|tienen?|haces?|hacen|vas?|van|dan?|dice[ns]?|sabes?|aqui|ahora|hoy|no|si|mas|bien|mucho)$/;
+export const zgodny=(t,es)=>{const w=slowa(es),l=slowa(t).filter(a=>!PUSTE.has(a)&&!PYTAJNE.has(a)&&!BEZ_TEM.test(a));return!(/ se llaman /.test(` ${goly(t)} `)&&!/ se llaman /.test(` ${goly(es)} `))&&(!l.length||l.filter(a=>w.some(k=>dokl(a,k)||a.length>3&&k.length>3&&a[0]===k[0]&&blisko2(a,k))).length>=l.length*.5)};
 
 /* ---------- czy to odpowiedź na pytanie mieszkańca ----------
    Zdanie wiąże się z pytaniem przez ten sam czasownik («¿Tienes hijos?» – „tengo dos”) albo przez wspólne słowo. Wiersz: formy, które znaczą
@@ -264,7 +267,8 @@ const CZAS_=/ (?:hoy|ayer|manana|ahora|esta (?:noche|tarde|manana)|el (?:lunes|m
 const BRAK=[[/^donde (?:esta|anda)(?: ahora| hoy)?$/,'¿Dónde está N?','donde'],[/^donde vive(?: ahora)?$/,'¿Dónde vive N?','vive'],[/^(?:cuantos anos|que edad) tiene$/,'¿Cuántos años tiene N?','edad'],[/^(?:en que trabaja|de que trabaja|a que se dedica|cual es su trabajo|que trabajo tiene)$/,'¿En qué trabaja N?','trabajo'],
  [/^que hace(?: (?:ahora|aqui|hoy|todo el dia))?$/,'¿Qué hace N?','trabajo'],[/^de donde (?:es|viene)$/,'¿De dónde es N?','origen'],[/^quien es$/,'¿Quién es N?','quien'],[/^como es$/,'¿Cómo es N?','quien'],[/^como esta(?: hoy)?$/,'¿Cómo está N?','estado'],[/^(?:(?:lo|la|le) )?conoces(?: bien)?$/,'¿Conoces a N?','quien'],
  [/^(?:(?:lo|la|le) )?has visto(?: hoy)?$/,'¿Has visto a N?','donde'],[/^te cae bien$/,'¿Te cae bien N?','quien'],[/^(?:sois amig[oa]s|es (?:tu )?amig[oa](?: tuy[oa])?)$/,'¿N es tu amigo?','quien'],[/^que (?:piensas|opinas)(?: de (?:el|ella))?$/,'¿Qué piensas de N?','quien'],[/^(?:lo|la) (?:busco|estoy buscando)$/,'Busco a N.','donde']];
-export function stworzHilo({osoba,LUDZIE,ONA=new Set(),teraz=()=>0,tono=null}){const M={};
+export function stworzHilo({osoba,LUDZIE,ONA=new Set(),teraz=()=>0,tono=null}){const M={},/* o jakim zwierzęciu mowa */B={};
+  const bicho=(id,zd,es='',os=null)=>{const b=bichoZ(goly(zd),goly(es));if(b)B[id]={...b,od:0,nw:B[id]?.nw||0,t:teraz()};else if(os)delete B[id];else if(B[id])B[id].od++};
   const im=os=>LUDZIE[os].i.replace(/^El /,'el ').replace(/^Tía /,'tía '),wst=(wz,os)=>{const s=wz.replace(/\bN\b/,im(os)).replace(/ a el /g,' al ').replace(/ de el /g,' del ');return s.replace(/^([¿]?)(\p{L})/u,(q,a,b)=>a+b.toUpperCase())};
   /* „la luz” i „una rosa” to rzeczy, a nie osoby */
   const kto=t=>{const o=osoba(t);if(!o||!LUDZIE[o])return null;return(o==='luz'||o==='rosa')&&!/ (?:tia|maga) /.test(` ${goly(t)} `)&&new RegExp(` (?:la|una|hay|mi|con|sin|color|las|de la) ${o}s? `).test(` ${goly(t)} `)?null:o};
@@ -283,6 +287,7 @@ export function stworzHilo({osoba,LUDZIE,ONA=new Set(),teraz=()=>0,tono=null}){c
    O_KIMS={donde:'¿Dónde está N?',vive:'¿Dónde vive N?',edad:'¿Cuántos años tiene N?',trabajo:'¿En qué trabaja N?',origen:'¿De dónde es N?',estado:'¿Cómo está N?',quien:'¿Quién es N?',dia:'¿Qué hace N?',hijos:'¿N tiene hijos?',pareja:'¿N está casado?',como:'¿Cómo es N?'};
   /* → {t: pełne zdanie}, {pyta: '¿Quién?'}, gdy nie wiadomo, o kogo chodzi, albo null, gdy zdanie jest całe samo w sobie */
   function rozwin(id,t){const g0=goly(t),g=g0.replace(/^(?:(?:y|pero|oye|entonces|pues|perdona|ah|vale) )+(?=\S)/,''),y=/^(?:(?:pero|oye|vale|ah|bien) )*y /.test(g0),m=stan(id);if(!g||g0.split(' ').length>9)return null;
+    /* „¿cómo se llaman?”, „¿muerde?” po rozmowie o zwierzętach albo o lalce (hilo-bichos.js) */const z=B[id];if(z&&!m?.pyta){if(z.od>3||Math.abs(teraz()-z.t)>3)delete B[id];else{const w=oBichu(g,z,id,z.nw||0);if(w){if(w.nw)z.nw=(z.nw||0)+1;return w}}}
     /* mieszkaniec przed chwilą zapytał «¿Quién?» */
     if(m?.pyta){const w=m.pyta;delete m.pyta;const o=kto(t);if(o&&g.split(' ').length<5)return{t:wst(w,o)};if(/^(?:a |de )?(?:tu|usted|ti)$/.test(g)&&PELNE[m.r])return{t:PELNE[m.r]}}
     /* „¿y…?” */
@@ -307,8 +312,8 @@ export function stworzHilo({osoba,LUDZIE,ONA=new Set(),teraz=()=>0,tono=null}){c
   /* „su hermana” → «la hermana de Nico» */
   function czyje(s,os){const [a,...l]=s.trim().split(/\s+/),x=l.join(' '),q=goly(x),z=/^(?:madre|mama|mujer|familia)$/.test(q)||/as?$/.test(q)&&!/^(?:papa)$/.test(q);return`${/s$/i.test(a)?(z?'las':'los'):z?'la':'el'} ${x} de ${os?im(os):'N'}`.replace(/ de el /,' del ')}
   /* co padło i co mieszkaniec odpowiedział; h: to, co pytania.js wie na pewno ({os, rz, r}) */
-  function zapisz(id,zd,es='',h=null){const g=goly(zd),s0=M[id],o=h?.os||kto(zd),r=h?.r||rodz(g),q=r&&rzecz(zd,r),a=akt(zd,tono);if(h===null&&!r&&!o&&!/^(?:pregunta|peticion|frase)$/.test(a)){if(s0){s0.n++;s0.od++}return}
+  function zapisz(id,zd,es='',h=null){const g=goly(zd),s0=M[id],o=h?.os||kto(zd);bicho(id,zd,es,o);const r=h?.r||rodz(g),q=r&&rzecz(zd,r),a=akt(zd,tono);if(h===null&&!r&&!o&&!/^(?:pregunta|peticion|frase)$/.test(a)){if(s0){s0.n++;s0.od++}return}
     const ja=a!=='pregunta'&&/(?:^| )(?:yo|me|mi|mis|soy|estoy|tengo|vivo|trabajo|quiero|hablo|como|leo|voy)(?: |$)/.test(g)?zd:'',kr=zd.match(new RegExp(`(?:^|[\\s¿])(tus?\\s+(?:(?:herman|hij|abuel|t[ií]|prim|sobrin|niet|novi)[oa]s?|madre|padre|mujer|marido))(?=$|[\\s?.!,])`,'iu'))?.[1]||'';
     /* kogo nazwał mieszkaniec w odpowiedzi, o tym też można pytać dalej, ale tylko gdy pytanie nikogo nie nazwało */
     const z=!o&&es?kto(es):null,stary=!o&&!z&&s0&&s0.od<3?s0.os:null;/* n: ile wypowiedzi bez niczego nowego, od: ile od chwili, gdy padło czyjeś imię */M[id]={os:o||z||(kr?null:stary),od:o||z?0:(s0?.od||0)+1,n:r||o||z?0:(s0?.n||0)+1,rz:h?.rz||q?.rz||(r||o?'':s0?.rz||''),cz:q?.cz||'',og:q?.og||'',r:r||(o?'quien':s0?.r||null),ja,kr:o||z?'':kr,t:teraz()};if(h?.pyta)M[id].pyta=h.pyta}
-  return{rozwin,zapisz,stan,kasuj(id){delete M[id]},/* mieszkaniec dopytuje «¿Quién?» i czeka na imię */pyta(id,w){M[id]={...(M[id]||{os:null,rz:'',cz:'',og:'',ja:'',kr:''}),r:w.r,pyta:w.wz,n:0,od:0,t:teraz()}},/* „Paco, ¿y tú?”: pytanie przechodzi na sąsiada */przejmij(a,b){const m=stan(a);if(m)M[b]={...m,ja:'',os:m.os===b?null:m.os,prz:1}}}}
+  return{rozwin,zapisz,stan,/* mieszkaniec sam zaczął o zwierzęciu: «Esta es Pepa. Es mi muñeca.» */zagail(id,es){delete B[id];bicho(id,'',es)},kasuj(id){delete M[id];delete B[id]},/* mieszkaniec dopytuje «¿Quién?» i czeka na imię */pyta(id,w){M[id]={...(M[id]||{os:null,rz:'',cz:'',og:'',ja:'',kr:''}),r:w.r,pyta:w.wz,n:0,od:0,t:teraz()}},/* „Paco, ¿y tú?”: pytanie przechodzi na sąsiada */przejmij(a,b){if(B[a])B[b]={...B[a]};const m=stan(a);if(m)M[b]={...m,ja:'',os:m.os===b?null:m.os,prz:1}}}}
