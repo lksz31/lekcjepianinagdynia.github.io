@@ -6,6 +6,7 @@ import {data} from './periodico-textos.js';
 import {slownie} from './preguntas.js';
 const bez=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300\u0301\u0302\u0308]/g,'').normalize('NFC');
 import {oKrewnych} from './krewni.js';
+import {toImie} from './imie-gracza.js';
 /* do którego wychodka kto chodzi (nazwy budek z zapasy.js; godziny w aseos.js) */
 export const RETRETE={rosa:'rosa',luis:'pral',kram:'pral',pedro:'taller',paco:'taller',maria:'taller',ines:'norte',luz:'norte',duende:'norte',benito:'molino',carmen:'molino',nico:'molino',trini:'molino',mar:'puerto',ladron:'torre'};
 const los=(...a)=>{let h=2166136261;for(const c of a.join('|'))h=Math.imul(h^c.charCodeAt(0),16777619);h^=h>>>15;h=Math.imul(h,2246822519);return((h^h>>>13)>>>0)/4294967296},z=(l,...a)=>l[Math.floor(los(...a)*l.length)%l.length];
@@ -50,7 +51,8 @@ cana:['cana','una','la','mar',['Marina tiene más de una. Vive en el puerto.','P
 linterna:['linterna','una','la','kram',['Lola vende una. La tiene en una maleta, al lado del puesto.','Pregunta a Lola. En su maleta hay de todo.'],'Está en la maleta, al lado del puesto. Cógela y me la pagas.','La tuya ya la tienes. ¿Funciona bien?'],
 prismaticos:['prismaticos','unos','los','kram',['Lola vende unos. Los tiene en una maleta, al lado del puesto.','En la torre del bosque hay unos viejos. Los nuevos los vende Lola.'],'Están en la maleta, al lado del puesto. Cógelos y me los pagas.','Los tuyos ya los tienes. ¿Se ve bien la montaña?']};
 export function stworzPytania(G){
-  let ost={},rozm=0;
+  let ost={},rozm=0,proba=0;/* proba: pewne() tylko sprawdza, więc niczego nie zapisuje */
+  const nazywa=(...a)=>proba?'':G.nazywa?.(...a)||'';
   const rz=l=>{const [,a,s]=l.match(/^(el|la|los|las) (.*)$/)||[,'',l],zen=/^la/.test(a)||['el agua','el hacha','el águila','el alma','el hambre'].includes(l);return{l,s,mn:/s$/.test(a),un:(/^las/.test(a)?'unas ':/^los/.test(a)?'unos ':zen&&a!=='el'?'una ':'un ')+s,zen,lo:zen?/s$/.test(a)?'las':'la':/s$/.test(a)?'los':'lo'}};
   const rdz=t=>bez(t).replace(/ñ/g,'n').replace(/[^a-z0-9 ]+/g,' ').trim().split(/\s+/).filter(Boolean);
   const NIE_TEMAT=new Set('el la los las un una unos unas de del al a en y o que por para con sin me te se mi tu su es son esta estan hay muy mas no si ya le lo les nos os yo como cuando donde quien cual cuanto hora ano años cosa favor gracias hola dia dias tarde tardes noche noches bien mal algo nada'.split(' '));
@@ -76,8 +78,8 @@ export function stworzPytania(G){
     const lubie=G.lubi(id),wraca=(q,p=.5)=>lubie>-3&&los(id,tekst,rozm)<p?' '+q:'',pyta=/[?¿]/.test(tekst)||ma(/ (que|quien|quienes|donde|adonde|cuando|como|cual|cuales|cuanto|cuanta|cuantos|cuantas) /,'por que');
     if(!w.length)return O('¿Sí? Dime.');
     /* «me llamo Łukasz»: imię bywa polskie, więc sprawdza się je, zanim ktoś powie, że nie zna tych słów */
-    {const i=tekst.match(/(?:me llamo|mi nombre es)\s+(\p{L}+)/iu)||(m=>m&&!G.Slownik.znajdz(m[1].toLowerCase()).length?m:null)(tekst.match(/^(?:hola,?\s+)?(?:yo\s+)?soy\s+(\p{L}+)[.!]?$/iu)||(ost.id===id&&ost.pyt==='nombre'?tekst.match(/^(?:yo,?\s+)?(\p{L}{2,14})[.!]?$/iu):null)),aTy=/[\s¿]y (tú|tu|usted)(?!\p{L})/iu.test(tekst);if(i&&(aTy||!/[?¿]/.test(tekst))){const w=G.nazywa?.(id,i[1])||'';return O(aTy?w+soy(W):`${w}Qué nombre tan bonito. Lo voy a repetir para no olvidarlo.`,{lub:.2,temat:null})}
-     /* «soy Zosia y vengo de Polonia»: imię się zapamiętuje, a rozmowa idzie dalej o Polsce */const k=tekst.match(/^(?:hola[,.!]?\s+)?(?:yo\s+)?soy\s+(\p{Lu}\p{L}+)[ ,]/u);if(k&&!G.Slownik.znajdz(k[1].toLowerCase()).length)G.nazywa?.(id,k[1],1)}
+    {const zna=x=>G.Slownik.znajdz(x).length>0,i=tekst.match(/(?:me llamo|mi nombre es)\s+(\p{L}+)/iu)||(m=>m&&toImie(m[1],zna)?m:null)(tekst.match(/^(?:hola,?\s+)?(?:mucho gusto,?\s+)?(?:yo\s+)?soy\s+(\p{L}+)[.!]?$/iu)||(ost.id===id&&ost.pyt==='nombre'?tekst.match(/^(?:yo,?\s+)?(\p{L}{2,14})[.!]?$/iu):null)),aTy=/[\s¿]y (tú|tu|usted)(?!\p{L})/iu.test(tekst);if(i&&!/^(soy|y)$/i.test(i[1])&&(aTy||!/[?¿]/.test(tekst))){const w=nazywa(id,i[1]);return O(aTy?w+soy(W):`${w}Qué nombre tan bonito. Lo voy a repetir para no olvidarlo.`,{lub:.2,temat:null})}
+     /* «soy Zosia y vengo de Polonia»: imię się zapamiętuje, a rozmowa idzie dalej o Polsce */const k=tekst.match(/^(?:hola[,.!]?\s+)?(?:yo\s+)?soy\s+(\p{L}{2,14})(?:,| y )/iu);if(k&&toImie(k[1],zna))nazywa(id,k[1],1)}
     const nieznane=tekst.toLowerCase().replace(/[^\p{L} ]+/gu,' ').split(/\s+/).filter(x=>x.length>2&&!G.Slownik.znajdz(x).length);
     if(/[ąćęłńśźż]/i.test(tekst)&&!ma('como se dice','como se llama')||w.length>1&&nieznane.length/w.length>.6)return O(z(['Perdona, solo hablo español. ¿Me lo dices despacio?','No conozco esas palabras. ¿Cómo sería en español?','Suena bonito, pero no lo entiendo.'],id,tekst));
     // o tym nikt nie umie mówić
@@ -187,7 +189,7 @@ export function stworzPytania(G){
     const o=await Promise.race([s.prompt(((l=>{const n=l.filter(f=>!juzWie[id]?.has(f.r));juzWie[id]=new Set(l.map(f=>f.r));return n.length?`(Ya has contado esto de ti, no lo contradigas: ${n.map(f=>f.r).join(' ')})\n`:''})(G.dop?.(id)||[]))+tekst.slice(0,200)),new Promise(r=>setTimeout(()=>r(''),6000))]),c=bezBuziek(String(o).replace(/[*_#«»"]/g,'')),l=c.toLowerCase().replace(/[^\p{L} ]+/gu,' ').split(/\s+/).filter(Boolean);
     if(!c||c.length>200||pozniejsze(c)||obcy(c)||/\balba\b|inteligencia artificial|modelo de lenguaje/i.test(c)||l.filter(x=>G.Slownik.znajdz(x).length).length<l.length*.55)return null;ost={id,temat:ost.temat};return c}catch{jest=false;return null}}
   /* na próbę: czy mieszkaniec wie, o co chodzi; niczego nie zapamiętuje */
-  const pewne=(id,t)=>{const o0=ost,r0=rozm,o=odpowiedz(id,t),temat=tematy(t).some(q=>q.r!=='n');ost=o0;rozm=r0;return{gl:o.gl,temat}};
+  const pewne=(id,t)=>{const o0=ost,r0=rozm;let o;proba=1;try{o=odpowiedz(id,t)}finally{proba=0;ost=o0;rozm=r0}return{gl:o.gl,temat:tematy(t).some(q=>q.r!=='n')}};
   /* o czym mowa, żeby druga osoba przy rozmowie mogła pytać dalej: bez k czyta, z k ustawia */
   const kontekst=(id,k)=>{if(k){ost={id,temat:k.t||undefined,bo:k.b||undefined,pyt:k.p||undefined,es:k.e||''};return}return ost.id===id?{t:ost.temat||'',b:ost.bo||'',p:ost.pyt||'',e:ost.es||''}:null};
   /* ktoś stoi obok cudzej rozmowy i dorzuca swoje: o sobie, o sąsiedzie albo o rzeczy. temat, os – o czym mowa; id – kto odpowiadał */

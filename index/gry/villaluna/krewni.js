@@ -30,6 +30,14 @@ export const ONA=new Set('rosa carmen trini amparo consuelo vicenta clara montse
 const WYRAZ=[['madre',/ (madre|mama) /,1],['padre',/ (padre|papa) /,0],['padres',/ padres /],['hermanos',/ herman([oa])s? /],['hijos',/ hij([oa])s? /],['abuelos',/ abuel([oa])s? /],['nietos',/ niet([oa])s? /],['primos',/ prim([oa])s? /],['sobrinos',/ sobrin([oa])s? /],['suegros',/ suegr([oa])s? /],['tios',/ ti([oa])s? /],['cunados',/ cunad([oa])s? /],['yernos',/ (?:yern(o)|nuer(a))s? /],
  ['pareja',/ (?:marido|mujer|espos([oa])|novi([oa])|pareja|casad[oa]|solter[oa]|casaste|viud([oa])) /]];
 
+/* co powiedzieć, gdy ktoś opowiada o swoich bliskich. Śmierć, choroba i smutek najpierw: «qué bien» po złej wiadomości boli. „No” cofa złą wiadomość
+   («ya no está enferma»), a zdanie, którego nastroju nie znamy, dostaje odpowiedź, która pasuje do każdego */
+const SMIERC=/ (murio|murieron|muerto|muerta|muertos|fallec\w+|se fue al cielo|esta en el cielo|en el cementerio|ya no esta con nosotros|ya no estan con nosotros|he perdido a|perdi a|perdimos a) | ya no (?:esta|estan|vive|viven) $/,CHORY=/ (enferm\w+|hospital|opera\w+|accidente|cancer|grave|fiebre|gripe|infarto|dolor|le duele|les duele|se ha roto|se rompio|se cayo|se ha caido|esta (?:muy |bastante |un poco )?mal|esta (?:muy |un poco )?mala|se encuentra mal|se siente mal|no esta bien|no puede (?:andar|caminar|dormir)) /,
+ SMUTNY=/ (triste|tristes|llora|lloran|llorando|preocupad\w+|deprimid\w+|enfadad\w+|sol[oa]s?|echo de menos|extrano|divorci\w+|separad\w+|separaron|sin trabajo|no me habla|no me llama|no me quiere|no me entiende|discut\w+|pele\w+|problemas?|ha dejado|me dejo|nos dejo) /,DOBRA=/ (ya esta bien|esta mejor|se ha curado|se curo|esta bien|estan bien|feliz|felices|content[oa]s?|se casa|se casan|se ha casado|se caso|boda|bebe|embarazada|ha nacido|nacio ayer|cumple\w*|ha encontrado trabajo|aprob\w+|ha ganado|viene a verme|vienen a verme) /;
+export const oMoich=t=>{const wielu=/ mis /.test(t)||/ mi \w+ y mi /.test(t);if(/ ya no esta (?:enferm|mal|triste|sol)\w* /.test(t)||DOBRA.test(t)&&!/ no (?:esta|estan|es|son|se siente) /.test(t))return wielu?'¡Qué bien! Dales un abrazo de mi parte.':'¡Qué bien! Dale un abrazo de mi parte.';if(SMIERC.test(t))return'Vaya. Lo siento mucho.';if(CHORY.test(t))return'Vaya, lo siento. Espero que se mejore pronto.';if(SMUTNY.test(t))return'Vaya. Seguro que un abrazo ayuda.';
+  if(/ cansad[oa]s? /.test(t))return wielu?'Pues que descansen.':'Pues que descanse.';
+  return/ (no|nunca|sin|lejos|nadie) /.test(t)?'Ya. Gracias por contármelo.':wielu?'Qué bien. Dales un abrazo de mi parte.':'Qué bien. Dale un abrazo de mi parte.'};
+
 /* t: zdanie bez ogonków, ze spacją z obu stron; os: mieszkaniec, o którym mowa. Zwraca odpowiedź albo nic. */
 /* kto mówi o własnej rodzinie, nie nazywa siebie po imieniu: „la hermana de Rosa” w ustach Rosy to „mi hermana” */
 export const SAM={rosa:'Rosa',carmen:'Carmen',benito:'Benito',nico:'Nico',trini:'Trini',maria:'María',ines:'Inés',pedro:'Pedro',mar:'Marina',kram:'Lola',luis:'Luis',paco:'Paco'};
@@ -37,7 +45,7 @@ export function oKrewnych(id,...a){const s=krewniacy(id,...a),n=SAM[id];if(!s||!
 function krewniacy(id,t,os,pyta){
   const r=WYRAZ.find(([n,re])=>re.test(t)&&!(n==='tios'&&/ ti[oa] (rosa|tomas) /.test(t)&&!/ (tu|tus|de) ti[oa] /.test(t))),im=Object.keys(KTO).find(k=>t.includes(` ${k} `)),kt=im||os&&KREWNI[os]&&os;
   const P=PAR[id]||{},moj=KREWNI[id]||{};
-  /* ktoś opowiada o swoich */if(r&&/ (mi|mis) /.test(t)&&!/ (tu|tus|tienes) /.test(t))return pyta?null:'Qué bien. Dale un abrazo de mi parte.';
+  /* ktoś opowiada o swoich */if(r&&/ (mi|mis) /.test(t)&&!/ (tu|tus|tienes) /.test(t))return pyta?null:oMoich(t);
   /* „¿Rosa es tu tía?”, „¿quién es Tomás?” pytane o własnych krewnych */if(r&&kt&&kt!==id&&/ (tu|tus) /.test(t)&&P[r[0]])return(moj[r[0]]?.includes(kt)?'Sí. ':'No. ')+P[r[0]]+'.';if(im&&!r&&(pyta||/ (quien|conoces|hablame) /.test(t))){const n=Object.keys(moj).find(n=>moj[n].includes(im));if(n&&!os&&P[n])return P[n]+'.'}
   /* „¿quién es la hermana de Nico?”, a pyta się samego Nica */if(r&&im===id&&/ de /.test(t)&&P[r[0]])return P[r[0]]+'.';
   if(r&&kt&&kt!==id&&/ (de|tiene) /.test(t)){const n=r[0],plec=r[2]??(m=>m?(m[1]||m[2])==='a'?1:(m[1]||m[2])==='o'&&!/s $/.test(m[0])?0:null:null)(t.match(r[1]));let l=n==='padres'?[...(KREWNI[kt]?.madre||[]),...(KREWNI[kt]?.padre||[])]:KREWNI[kt]?.[n]||[];if(plec!==null&&plec!==undefined)l=l.filter(x=>ONA.has(x)===!!plec);
