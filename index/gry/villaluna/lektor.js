@@ -8,7 +8,7 @@ export const czysto=t=>t.replace(/[«»„”"·]/g,' ').replace(/\s+([.,!?…:;
 /* klucz nagrania nie zależy od wielkości liter ani od końcowej kropki */
 export const klucz=t=>{const z=czysto(t).toLowerCase().replace(/[.,:;]+$/,'');let a=2166136261,b=5381;for(let i=0;i<z.length;i++){const c=z.charCodeAt(i);a=Math.imul(a^c,16777619);b=Math.imul(b,33)^c}return(a>>>0).toString(36)+(b>>>0).toString(36)};
 export const zdaniaZ=t=>[...t.matchAll(/[^.!?…]+[.!?…»”"]*\s*/g)].map(m=>[m[0],m.index]);
-const CISZA='data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQIAAAAAAA==';
+const PAUZA=210,CISZA='data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQIAAAAAAA==';
 let SPIS=null;const NAGR=new URL('./glosy/',import.meta.url).href;
 fetch(NAGR+'spis.json').then(r=>r.ok?r.json():null).then(j=>{SPIS=j}).catch(()=>{});
 /* Jedna postać to jeden głos (życzenie OP): kto ma własny głos, ten nigdy nie dostaje nagrania narratora, choćby sam nie miał żadnego
@@ -18,15 +18,17 @@ const OSOBA=kto=>SPIS?.[kto]||GLOSY[kto]&&kto!=='ja'?kto:'nikt';
 /* spis: klucz → suma pliku albo [sumy kolejnych wariantów, …początki dalszych zdań w setnych sekundy dla każdego wariantu];
    częste okrzyki mają kilka nagrań i dwa razy pod rząd nie leci to samo */
 const bylo=new Map(),wariant=(k,q,v)=>{if(typeof v==='number')return[`${k}/${q}.mp3?v=${v}`];const n=v.length;let i=0;if(n>1){const o=bylo.get(k+q);do i=Math.random()*n|0;while(i===o);bylo.set(k+q,i)}const w=v[i],[c,...g]=Array.isArray(w)?w:[w];return[`${k}/${q}${i?'_'+(i+1):''}.mp3?v=${c}`,g.map(x=>x/100)]};
-/* kwestia → kolejne nagrania [adres, początek, koniec]; najpierw całość, potem zdania, na końcu najdłuższe znane kawałki (wtedy wynik ma
-   pole kawalki: gdy jest głos na żywo, lepiej powiedzieć nim całość niż sklejać słowa) */
+/* kwestia → kolejne nagrania [adres, początek, koniec]; najpierw całość, potem zdania. Zdanie mieszkańca bez nagrania ma adres null: zostaje
+   napisem, a resztę kwestii słychać (życzenie OP: głos się nie zmienia, więc nikt nie skleja zdania z pojedynczych słów). Tylko narrator, który
+   czyta słówka i opisy, składa je z najdłuższych znanych kawałków (wtedy wynik ma pole kawalki) */
 function nagrania(t,kto){
   if(!SPIS)return null;const o=OSOBA(kto),ma=z=>{const q=klucz(z),v=SPIS[o]?.[q];return v!==undefined?wariant(o,q,v):null};
-  const c=ma(t);if(c)return[[c[0],0,t.length,c[1]]];const w=[];
-  for(const [z,od] of zdaniaZ(t)){if(!/[\p{L}\d]/u.test(z))continue;const u=ma(z);if(u){w.push([u[0],od,od+z.length,u[1]]);continue}
+  const c=ma(t);if(c)return[[c[0],0,t.length,c[1]]];const w=[];let slychac=o==='nikt';
+  for(const [z,od] of zdaniaZ(t)){if(!/[\p{L}\d]/u.test(z))continue;const u=ma(z);if(u){w.push([u[0],od,od+z.length,u[1]]);slychac=true;continue}
+    if(o!=='nikt'){w.push([null,od,od+z.length]);continue}
     w.kawalki=1;const sl=[...z.matchAll(/[^\s]+/g)].map(m=>[m.index,m.index+m[0].length]);let i=0;
     while(i<sl.length){let j=sl.length,a=null;for(;j>i;j--){const cz=z.slice(sl[i][0],sl[j-1][1]);a=ma(cz);if(a)break}if(!a&&/^[¡¿]*«/.test(z.slice(sl[i][0]))){/* cudzego zdania w cudzysłowie nikt nie nagrał: zostaje sam napis */j=i+1;while(j<sl.length&&!/»/.test(z.slice(sl[j-1][0],sl[j-1][1])))j++;w.push([null,od+sl[i][0],od+sl[j-1][1]]);i=j;continue}if(!a)return null;w.push([a[0],od+sl[i][0],od+sl[j-1][1],a[1]]);i=j}}
-  return w.length?w:null}
+  return slychac&&w.length?w:null}
 export function stworzLektora(P,Zywy=null,osoby=()=>[]){
   /* czego nie nagrano, mówi głos na żywo; po jednym zdaniu, żeby zacząć od razu */
   const zywe=(t,kto,od=0)=>zdaniaZ(t).filter(q=>/[\p{L}\d]/u.test(q[0])).map(([z,o])=>[()=>Zywy.zdanie(czysto(z),kto),od+o,od+o+z.length]),/* nagrania Luz są z innego modelu niż głos na żywo, więc ona mówi tylko z nagrań (inny w glos-zywy.js) */jestZywy=kto=>!!Zywy?.gotowy()&&!GLOSY[kto]?.inny;
@@ -53,8 +55,9 @@ export function stworzLektora(P,Zywy=null,osoby=()=>[]){
     if(!c&&jestZywy(kto)){w=l.find(q=>Zywy.jest(tn(q),kto,o))||(Zywy.ile(tn(l[0]))<1.4?l[0]:l.at(-1));const z=tn(w),zy=()=>Zywy.zdanie(z,kto,o).then(u=>{if(u)return u;/* nie wyszło: to samo zdanie bez imienia */const r=nagrania(bezIm(z,im[0]),kto);return r?.length===1&&r[0][0]?NAGR+r[0][0]:null});zy.imie=1;c=[zy,w[0],w[1]]}
     /* nie ma jak powiedzieć imienia: zostaje na napisie, a słychać resztę */
     if(!c)w=l.at(-1);const A=kaw(0,w[0]),B=kaw(w[1],t.length);if(!A||!B||!(A.length+B.length)&&!c)return null;return[...A,...(c?[c]:[]),...B]}
+  const pelne=(t,kto)=>!!czesci(t,kto)?.every(q=>q[0]);
   /* czy ta postać powie to zdanie z imieniem od razu i w całości. szykuj: jeśli jeszcze nie, niech się policzy na później; czekam: może się policzyć dopiero przy mówieniu */
-  function umie(t,kto,{szykuj,czekam}={}){if(!moze()||NIEMI.has(kto))return true;const im=imieW(t);if(!im)return!!czesci(t,kto);const {styl,l}=zdanieIm(t,im),o=opis(im,styl),tn=([a,b])=>t.slice(a,b).trim(),r=w=>{const z=t.slice(w[1]);return!/[\p{L}\d]/u.test(z)||!!czesci(z,kto)};
+  function umie(t,kto,{szykuj,czekam}={}){if(!moze()||NIEMI.has(kto))return true;const im=imieW(t);if(!im)return pelne(t,kto);const {styl,l}=zdanieIm(t,im),o=opis(im,styl),tn=([a,b])=>t.slice(a,b).trim(),r=w=>{const z=t.slice(w[1]);return!/[\p{L}\d]/u.test(z)||pelne(z,kto)};
     for(const w of l)if(r(w)&&(nagrIm(tn(w),kto)||jestZywy(kto)&&Zywy.jest(tn(w),kto,o)))return true;if(!jestZywy(kto))return false;const w=l.find(r);if(!w)return false;if(szykuj)Zywy.zdanie(tn(w),kto,o);return!!czekam||Zywy.ile(tn(w))<1.4}
   /* głosu z przeglądarki nie ma nigdzie (życzenie OP): mówi postać albo narrator, a czego nie da się powiedzieć ładnie, zostaje napisem */
   const moze=()=>!P.bezLektora&&!!SPIS;
@@ -68,11 +71,11 @@ export function stworzLektora(P,Zywy=null,osoby=()=>[]){
   function mow(t,kto='nikt',o={}){
     stop();/* szyld z lukami i same kropki czyta się oczami */if(!moze()||NIEMI.has(kto)||/_/.test(t)||!/[\p{L}\d]/u.test(t)){o.koniec&&o.koniec();return false}
     const N=czesci(t,kto);if(!N){braki.set(kto+'|'+t,1);o.koniec&&o.koniec();return false}
-    if(o.koniec)po.push(o.koniec);trwa=true;pom=()=>{const l=po;po=[];stop();o.slowo&&o.slowo(-1,-1);for(const f of l)f()};
+    for(const q of N)if(!q[0])braki.set(kto+'|'+t.slice(q[1],q[2]).trim(),1);if(o.koniec)po.push(o.koniec);trwa=true;pom=()=>{const l=po;po=[];stop();o.slowo&&o.slowo(-1,-1);for(const f of l)f()};
     zNagran(N,t,kto,o);return true}
   function zNagran(N,t,kto,o){const n=nr;let i=0;for(const [u] of N.slice(1))if(typeof u==='string')fetch(NAGR+u).catch(()=>{});
     const dalej=()=>{if(n!==nr)return;clearTimeout(zeg);clearInterval(krok);if(i>=N.length){pom=null;o.slowo&&o.slowo(-1,-1);return koniec()}
-      const [u,od,ko,gr]=N[i++];if(!u)return cytat(t.slice(od,ko),od,o,n,dalej);let w=plan(t,od,ko),zGr=!gr?.length;let byl=false;const nast=()=>{if(byl||n!==nr)return;byl=true;dalej()};
+      const [u,od,ko,gr]=N[i++];if(!u)return cytat(t.slice(od,ko),od,o,n,dalej);let w=plan(t,od,ko),zGr=!gr?.length;let byl=false;const nast=()=>{if(byl||n!==nr)return;byl=true;/* zdania z osobnych plików: plik ma na brzegach ok. 0,14 s ciszy, razem wychodzi zwykła pauza, ok. 0,35 s */if(typeof u==='string'&&typeof N[i]?.[0]==='string'&&/[.!?…][»”"]*\s*$/.test(t.slice(od,ko)))setTimeout(()=>{if(n===nr)dalej()},PAUZA);else dalej()};
       /* nagranie nie doszło: ten kawałek zostaje samym napisem, który chwilę się czyta */
       const zle=()=>{if(byl||n!==nr)return;byl=true;cytat(t.slice(od,ko),od,o,n,dalej)};
       const start=adres=>{gra.src=adres;gra.volume=Math.max(0,Math.min(1,(o.glosno??1)*cichszy));gra.playbackRate=gra.defaultPlaybackRate=o.wolniej?.76:1;gra.onended=nast;gra.onerror=zle;
@@ -82,6 +85,6 @@ export function stworzLektora(P,Zywy=null,osoby=()=>[]){
     dalej()}
   /* czego nikt nie powie: podświetlenie idzie po słowach w tempie mowy */
   function cytat(z,od,o,n,dalej){const sl=[...z.matchAll(/[\p{L}\d]+/gu)],ms=o.wolniej?90:66;let j=0,czas=0;clearInterval(krok);krok=setInterval(()=>{if(n!==nr)return clearInterval(krok);if(czas<=0){if(j>=sl.length){clearInterval(krok);return setTimeout(()=>{if(n===nr)dalej()},160)}o.slowo&&o.slowo(od+sl[j].index,od+sl[j].index+sl[j][0].length);czas=(sl[j][0].length+1.8)*ms;j++}czas-=40},40)}
-  return{mow,stop,sluchawka,szykujSluchawke,moze,umie,/* w jakim zapisie da się powiedzieć to słowo («hola» jest nagrane jako «¡Hola!»); '' – wcale */powie(t,kto){if(!moze())return'';t=t.replace(/ ?\+.*$/,'');const b=t.replace(/^(el|la|los|las|un|una) /,'');return[t,`¡${t}!`,b,`¡${b}!`,`¿${t}?`].find(x=>czesci(x,kto))||''},trwa:()=>trwa,ucichl:()=>cisza,potem(f){trwa?po.push(f):f()},pomin(){if(!pom)return false;const f=pom;pom=null;f();return true},
+  return{mow,stop,sluchawka,szykujSluchawke,moze,umie,/* w jakim zapisie da się powiedzieć to słowo («hola» jest nagrane jako «¡Hola!»); '' – wcale */powie(t,kto){if(!moze())return'';t=t.replace(/ ?\+.*$/,'');const b=t.replace(/^(el|la|los|las|un|una) /,'');return[t,`¡${t}!`,b,`¡${b}!`,`¿${t}?`].find(x=>pelne(x,kto))||''},trwa:()=>trwa,ucichl:()=>cisza,potem(f){trwa?po.push(f):f()},pomin(){if(!pom)return false;const f=pom;pom=null;f();return true},
     /* pierwszy dźwięk na telefonie musi wyjść z dotknięcia */
     obudz(){if(!gra.src){gra.src=CISZA;gra.play().catch(()=>{})}},braki:()=>[...braki.keys()],nagrania,gotowe:()=>!!SPIS}}
