@@ -1,4 +1,4 @@
-ROZMOWY WYDANE (v=192), ostatni znak 2.01 15:05 UTC. Pliki rozmów są wolne. Następny krok: dosłać ok. 100 nagrań i dopracować drobiazgi. Jeśli limit przerwie pracę: wracam ok. 2.01 18:52 UTC.
+ROZMOWY WYDANE (v=192 i v=193), ostatni znak 2.01 15:20 UTC. Wszystkie pliki rozmów są wolne, czaty podrzędne skończyły. Nic nie jest w toku.
 
 # Sesja A od 2.01.2027: rozmowy gracza z mieszkańcami (życzenie OP, „jesteś sesją A”)
 Gałąź `claude/busy-thompson-bag6ya`. Od OP: rada modeli, czaty podrzędne z poziomem dobranym do trudności, głosy bez zmian, wolno scalać i wydawać.

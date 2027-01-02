@@ -1764,6 +1764,44 @@ la guadaña|kosa|
 la carpeta|teczka|franc. carpette
 el frasco|flakon, słoik|
 la cartuchera|piórnik; ładownica|od cartucho „nabój”
+el puño|pięść|łac. pugnus
+la pastora|pasterka|łac. pastor
+la labradora|rolniczka|od labrar „uprawiać”
+el hortelano|ogrodnik warzywny|od huerto, łac. hortus
+la hortelana|ogrodniczka warzywna|od huerto
+el segador|żniwiarz, kosiarz|od segar „kosić”, łac. secare
+la segadora|żniwiarka, kosiarka|od segar „kosić”
+el agricultor|rolnik|łac. agricultor, ager „pole” + cultor
+la agricultora|rolniczka|od agricultor
+el ganadero|hodowca bydła|od ganado „bydło”
+la ganadera|hodowczyni bydła|od ganado „bydło”
+el apicultor|pszczelarz|od łac. apis „pszczoła”
+el leñador|drwal|od leña „drewno na opał”, łac. ligna
+la alfalfa|lucerna|z arabskiego
+el centeno|żyto|łac. centenum
+el hinojo|koper włoski|łac. feniculum
+el lino|len|łac. linum
+el trigal|łan pszenicy|od trigo
+el pinar|las sosnowy|od pino
+el viñedo|winnica|łac. vinetum
+el pastizal|pastwisko|od pasto „trawa na paszę”
+el invernadero|szklarnia|od invierno
+el cercado|ogrodzony teren|od cercar „ogradzać”
+la ladera|zbocze|od lado „bok”
+la llanura|równina|od llano „płaski”, łac. planus
+la charca|sadzawka|
+la madriguera|nora|
+la aldea|mała wieś, osada|arab. aḍ-ḍayʿa
+la escarcha|szron|
+la sequía|susza|od seco „suchy”
+la llovizna|mżawka|od llover „padać”
+el bochorno|duchota|łac. vulturnus, nazwa gorącego wiatru
+el crepúsculo|zmierzch|łac. crepusculum
+el ocaso|zachód słońca|łac. occasus
+el arado|pług, radło|łac. aratrum
+el tamiz|sito|
+la podadera|sekator; nóż do przycinania|od podar „przycinać”, łac. putare
+la rastra|brona|od rastro „ślad; grabie”
 la molinera|młynarka|od el molinero „młynarz”
 el monstruo|potwór|łac. monstrum „dziw”
 el montón|stos, sterta|od „monte” (góra) + powiększające -ón
