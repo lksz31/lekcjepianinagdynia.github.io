@@ -7,7 +7,7 @@ Muy bien, ¿y tú? | ok: bien|cansad|sueno|quejo|siembro
 Hola, me llamo Ola | ok: ola|nombre | zle: trabajo en
 ¿Qué vas a hacer mañana? | ok: manana|cartas|correo|no lo se
 # pedro
-Me llamo Marta | ok: nombre|hola | zle: mi lugar
+Me llamo Marta | ok: encantad|nombre|hola | zle: mi lugar
 # rosa
 Me llamo Ola | ok: ola|nombre | zle: verano
 # mar
