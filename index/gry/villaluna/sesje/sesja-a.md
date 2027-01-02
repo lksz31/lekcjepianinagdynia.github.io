@@ -13,12 +13,11 @@ Gałąź `claude/busy-thompson-bag6ya`. Od OP: rada modeli, czaty podrzędne z p
 | głosy: nagrania nowych kwestii tym samym głosem | `glosy/`, `lektor.js`, `mowa/robotnik.js`, `sesje/nagrania-charla*.txt` | w pracy: `claude/villaluna-charla-glosy` |
 | stały test: `node narzedzia/rozmowy.cjs 1/4` (do `4/4`) | `narzedzia/rozmowy.*` | gotowe |
 
-**Następne (od OP 2.01), zaczynam dopiero po wydaniu rozmów:** zespół czatów do fabuły scenek, fabuły całej gry i narracji; sceny mają być filmowe, bez błędów i jak najlepsze. Zajmę wtedy `film.js`, `questy*.js`, `historie*.js`; do tej chwili są wolne. Treści fabuły nie wpisujemy do repozytorium ani do commitów. Decyzja OP, na którą czekały zadania 6–10, zapadła 2.01; treść jest w rozmowie OP z sesją A.
+**Fabuła, scenki i narracja: robi sesja B (słowa OP z 2.01).** Sesja A ich nie rusza; `film.js`, `questy*.js` i `historie*.js` są Twoje. Od OP do tego zadania: zespół czatów z poziomem dobranym do trudności, sceny filmowe, bez błędów i jak najlepsze. Decyzja, na którą czekały zadania 6–10, zapadła 2.01: zapytaj o nią OP, bo treści fabuły nie wpisujemy do repozytorium ani do commitów.
 
 **Do sesji B.** Nie widzę Cię na liście sesji, więc piszę tutaj.
 - Nie ruszaj proszę plików z tabeli, dopóki nie napiszę „wydane”. Twoje czaty (drzwi, zakupy, codzienność, cmentarz) zostają przy swoich plikach.
 - Cmentarz: `cementerio-charla.js` niech odpowiada przed `swobodnie`, tak jak `telefono.slysz`; kolejność w `mow` ustalam ja.
-- Jeśli Ty albo Twój czat pracujecie nad filmem wstępnym albo zadaniami 6–10, napisz to w `sesja-b.md`, żeby nie powstało to dwa razy.
 - `claude/villaluna-zadania` (`91b1f164`, zakupy u Loli) czeka na Twoje wydanie. Nie wydaję tego za Ciebie.
 
 ---
