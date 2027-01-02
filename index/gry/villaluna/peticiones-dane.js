@@ -73,8 +73,15 @@ export const GESTOS=[
  {g:'rie',r:/ (riete|puedes reirte|rie|sonrie|una sonrisa) /,es:['¡Ja, ja! Me río y no sé por qué.','Me río. Contigo es fácil.'],v:['reírse','śmiać się'],zd:['{i} se ríe.','{i} się śmieje.']},
  {g:'ojos',r:/ (cierra los ojos|puedes cerrar los ojos) /,es:['Cierro los ojos. ¿Es una sorpresa?','Los cierro. No tardes.'],v:['cerrar los ojos','zamykać oczy'],zd:['{i} cierra los ojos.','{i} zamyka oczy.']},
 ];
+/* «Mi gata duerme todo el día», «Mi hermano canta», «El tren para aquí»: trzecia osoba brzmi jak rozkaz, ale to opis kogoś innego. s: zdanie jak wyżej,
+   t: z przecinkami («El carro, empuja»), ja: imię rozmówcy, im: imiona innych */
+const KTOS=/^ (?:(?:y|pero|pues|porque|hoy|ahora|siempre|nunca|a veces|ayer|tambien|en casa|aqui|todos los dias|por la \w+) )*(?:(?:mi|mis|tu|tus|su|sus|el|la|los|las|un|una|unos|unas|nuestr[oa]s?|este|esta|estos|estas|ese|esa|cada|otro|otra) (\w+)|ella|ellos|ellas|el|yo|nadie|alguien|todo el mundo|todos|todas) (?=\w)/,
+ PROSI=/ (?:donde|quiero|necesito|puedes|podrias|(?:ayud|llev|ensen|esper|sigu|acompan|gui|muestr|senal|indic|dej|d|dij|ech|hag|haz|cant)[aei]?(?:me|nos)|(?:llev|coj|cog|dej|pon|suelt|levant|carg|empuj|sub|baj|abr|cierr|mir)[ae]?l[oa]s?) /,RZ_PROSBY=/^(?:aplauso|sonrisa|vuelta|salto|momento|minuto|abrazo|poco|favor|mano|pata)$/;
+export const opisuje=(s,t,ja='',im=[])=>{if(GRZECZNIE.test(s)||PROSI.test(s))return false;const m=KTOS.exec(s),w=s.trim().split(' '),przed=t.split(/[,;:]/)[0].trim().split(/\s+/).length;if(m)return!(m[1]&&(m[1]===ja||RZ_PROSBY.test(m[1])))&&!(/[,;:]/.test(t)&&przed<=m[0].trim().split(' ').length);return w.length>1&&im.includes(w[0])&&w[0]!==ja&&!(/[,;:]/.test(t)&&przed===1)};
+/* «no canta», «se ríe», «¿Bailas bien?», «¿Cantas en la iglesia?»: też nie prośba */
+export const zwyczaj=(s,r)=>{const m=r.exec(s);if(!m)return false;if(/ (?:no|nunca|siempre|que|quien|se|tambien|ya no) $/.test(s.slice(0,m.index+1)))return true;return/^(?:cantas|bailas|saltas|giras|corres|aplaudes|saludas|levantas)$/.test(m[1])&&!/^ ?(?:(?:conmigo|con nosotros|para mi|un poco|un rato|algo|otra vez|una cancion|ya|la mano|la pata|el brazo|las manos|los brazos) ?)*$/.test(s.slice(m.index+m[0].length-1))};
 /* polecenia, na które jest tylko odpowiedź */
-export const SLOWNE=[[/ (canta|cantas|puedes cantar|canta algo) /,['Hoy no tengo voz. Canta tú.','Canto tan mal que llueve.']],[/ (sientate|puedes sentarte) /,['¿Dónde? No veo ninguna silla.','De pie estoy bien, gracias.']],[/ (callate|silencio|calla) /,['Me callo.','Vale. No digo nada.']],[/ (duerme|duermete) /,['¿Ahora? Si no tengo sueño.']]];
+export const SLOWNE=[[/ (canta|cantas|puedes cantar|canta algo) /,['Hoy no tengo voz. Canta tú.','Canto tan mal que llueve.']],[/ (sientate|puedes sentarte) /,['¿Dónde? No veo ninguna silla.','De pie estoy bien, gracias.']],[/ (callate|silencio|calla) /,['Me callo.','Vale. No digo nada.']],[/ (duermete|duerme(?= (?:(?:ya|bien|un poco|un rato|tranquil[oa]) )?$)) /,['¿Ahora? Si no tengo sueño.']]];
 /* ---------- co odpowiadają ---------- */
 /* sigo: idą za kimś · llevo: prowadzą ({a} – dokąd) · cargo: niosą */
 export const VOZ={

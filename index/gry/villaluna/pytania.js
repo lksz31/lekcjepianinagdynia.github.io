@@ -12,6 +12,7 @@ import {VECINO,OTROS,PREG,swojCzlowiek,rodzajOs,oVecino,MA,tiene,czyje,gust,powo
 import * as C from './cercanos.js';
 import {oficio,oSwoim,OFICIOS} from './oficios.js';
 import {deszczDnia,deszcz} from './lluvia.js';
+import {esRespuesta} from './hilo.js';
 import {PRACA_LUZ} from './velas-dane.js';
 /* do którego wychodka kto chodzi (nazwy budek z zapasy.js; godziny w aseos.js) */
 export const RETRETE={rosa:'rosa',luis:'pral',kram:'pral',pedro:'taller',paco:'taller',maria:'taller',ines:'norte',luz:'norte',duende:'norte',benito:'molino',carmen:'molino',nico:'molino',trini:'molino',mar:'puerto',ladron:'torre'};
@@ -182,7 +183,7 @@ export function stworzPytania(G){
     if(!ma('de que color es')&&(!os||os===id))for(const k in TEMAS)if(TEMAS[k].wz.test(nt)&&(k==='cafe'||!/ (prefieres|te gustan? mas|que es mejor) .* o /.test(t))&&!(k==='animal'&&/ (gallin|gall|pollito)/.test(t))&&!(k==='comida'&&/ (compr|vend|invierno|hora) /.test(t))){const es=k==='ayer'&&id==='luz'&&!PRACA_LUZ.some(([a,b])=>h>=a&&h<=b)?`${W.trab}.`:TEMAS[k].odp[id]?.[0];if(es)return O(id==='luz'&&!umie(id,es)?k==='color'?`Me gusta la luna: ${W.si['la luna']}.`:k==='mar'?TEMAS.nadar.odp.luz[0]:es:es,{bo:'Porque sí',temat:null,...({musica:{hilo:{rz:'la música',r:'gusta'}},mar:{hilo:{rz:'el mar',r:'gusta'}},cafe:{hilo:{rz:'el café',r:'gusta'}}})[k]})}
     if(ma('que tal','como estas','como te va','todo bien','como andas','estas bien','como esta usted')&&!os)return O(cz(z(lubie<-3?['Aquí.','Igual que ayer.']:h<10?['Con sueño, pero bien.','Bien. Todavía es pronto.']:h>20?['Cansancio del bueno.','Bien. Ya es tarde, ¿eh?']:['Muy bien, gracias.','Bien, aquí, tomando el aire.','No me quejo.'],id,rozm),'¿Y tú, cómo estás?',.6),{pyt:'estado',bo:'Hoy todo va despacio. Eso me gusta'});
     /* mieszkaniec sam o coś zapytał: krótkie „sí” albo „no” dostaje odpowiedź na temat */
-    if(ost.id===id&&ost.tn&&w.length&&w.length<5){const [T,N]=ost.tn,q=w[0],r=/^(si|claro|vale|bueno|venga|exacto)$/.test(q)?T:/^(no|nada|nunca|todavia|tampoco|ahora)$/.test(q)&&!/[?¿]/.test(tekst)?N:null;if(r)return O(r)}
+    if(ost.id===id&&ost.tn&&w.length&&w.length<5){const [T,N]=ost.tn,q=w[0],/* «No trabajo.» po «¿Has dormido bien?» mówi o czymś innym */oTym=w.length<2||esRespuesta(ost.es,tekst,{r:/^(?:no|nunca|tampoco)$/.test(q)?'no':'si'}),r=!oTym?null:/^(si|claro|vale|bueno|venga|exacto)$/.test(q)?T:/^(no|nada|nunca|todavia|tampoco|ahora)$/.test(q)&&!/[?¿]/.test(tekst)?N:null;if(r)return O(r)}
     /* «no entiendo la palabra barca», «¿qué es la tiza?»: wyjaśnienie tego jednego słowa */
     if(ma(/ que (?:es|son) (?:eso|esto|aquello) $/))return O('Descríbemelo. ¿Cómo es? ¿Para qué sirve?');
     {const m=t.match(/ (?:no (?:entiendo|conozco|comprendo|se)|que (?:es|son|significan?|quieren? decir)|explicame|no he oido) (?:bien )?(?:(?:lo )?que (?:es|son|significan?|quieren? decir) )?(?:(?:la|esa|esta) palabra |el significado de )?(?:el |la |los |las |un |una |unos |unas )?([a-z0-9ñ]{3,}) $/)||t.match(/ (?:palabra) ([a-z0-9ñ]{3,}) (?:no la|que (?:es|significa)) /);
@@ -347,7 +348,7 @@ export function stworzPytania(G){
     if(ma(/ (tengo|tenemos) /)&&!/[?¿]/.test(tekst)){if(ma(/ no /))return O(slucha(id,tekst));if(ma(/ perr[oa] /))return O(K.perro);if(ma(/ gat[oa] /))return O(K.gato);if(ma(/ (herman[oa]s?|hij[oa]s?|prim[oa]s?|familia|abuel[oa]s?|padres|marido|mujer|novi[oa]|sobrin[oa]s?|niet[oa]s?) /))return O(K.familia)}
     if(ma(/ (he|hemos) (encontrado|ganado) /,/ (encontre|gane) /))return O(K.suerte);
     if(ma(/ (fui|fuimos|comi|comimos|vi|visite|probe|bebi|lei|escuche|he ido|he comido|he visto|he probado|he leido|he visitado|estuve) /)&&!/[?¿]/.test(tekst)&&!os){const k=raz(id,K.gusto)?K.gusto:null;return k?O(k,{pyt:'gustado'}):O(slucha(id,tekst))}
-    if(w.length<3&&ma('si','vale','muy bien','de acuerdo','claro','bueno'))return O(ost.pyt==='gustado'?'Eso me gusta.':z(['Eso pensaba yo.','Bien, bien.'],id,rozm));if(ost.id===id&&ost.pyt==='gustado'&&!pyta&&w.length<5&&!os&&ma(/ (si|no|mucho|muchisimo|bien|bastante|gusto|encanto|claro|poco|mal|ric[oa]|bonit[oa]|buen[oa]|estaba|fue) /))return O(ma(/ no /)?'Otra vez será.':'Eso me gusta.');if(w.length<3&&ma('no'))return O('Bueno. Otra vez será.');
+    if(w.length<3&&ma('si','vale','muy bien','de acuerdo','claro','bueno'))return O(ost.pyt==='gustado'?'Eso me gusta.':z(['Eso pensaba yo.','Bien, bien.'],id,rozm));if(ost.id===id&&ost.pyt==='gustado'&&!pyta&&w.length<5&&!os&&ma(/ (si|no|mucho|muchisimo|bien|bastante|gusto|encanto|claro|poco|mal|ric[oa]|bonit[oa]|buen[oa]|estaba|fue) /))return O(ma(/ no /)?'Otra vez será.':'Eso me gusta.');if(w.length<3&&ma('no')&&/^ (?:(?:pues|no|ya|hoy|ahora|gracias|todavia|mejor|claro|que|creo) )+$/.test(t))return O('Bueno. Otra vez será.');
     /* zdanie o czymś («la casa es bonita», «hoy el mar está tranquilo»): rozmówca przytakuje */
     if(!pyta&&ma(/ (es|son|esta|estan|era|eran|parece|parecen) /)&&!CZASEM(t)&&!ma(/ (mi|mis|no) /)&&(n||w.length<6))return O('Sí, es verdad.',{temat:n?.l,bo:'Porque de cerca todo se ve mejor'});
     /* samo słowo: co to jest albo kto się tym zajmuje */
