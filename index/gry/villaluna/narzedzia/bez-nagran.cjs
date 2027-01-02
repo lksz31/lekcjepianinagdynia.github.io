@@ -13,7 +13,7 @@ const ZD=fs.readFileSync(plik,'utf8').split('\n').map(x=>x.split(' | ')[0].trim(
 const KTO=(ARG.kto||'rosa,paco,benito,carmen,maria,ines,luis,pedro,mar,duende,luz,ladron,kram,salva,nuria,remedios').split(',').filter((_,i)=>i%ile===cz-1);
 /* podsłuch: każda kwestia, którą lektor ma powiedzieć; nic nie gra, a rozmowa idzie dalej od razu */
 const WEJSCIE="function mow(t,kto='nikt',o={}){",PODSLUCH=`${WEJSCIE}
-    {const q=OSOBA(kto),ma=z=>SPIS?.[q]?.[klucz(z)]!==undefined,zd=zdaniaZ(t).map(x=>x[0].trim()).filter(z=>/[\\p{L}\\d]/u.test(z));(window.PODSLUCH??=[]).push({t:czysto(t)&&t,kto,niemy:NIEMI.has(kto),obcy:q==='nikt'&&kto!=='nikt'&&kto!=='ja',cale:ma(t),brak:ma(t)?[]:zd.filter(z=>!ma(z)),zd:zd.length});stop();o.koniec&&o.koniec();return true}`;
+    {const q=OSOBA(kto),ma=z=>SPIS?.[q]?.[klucz(z)]!==undefined,zd=zdaniaZ(t).map(x=>x[0].trim()).filter(z=>/[\\p{L}\\d]/u.test(z));(window.PODSLUCH??=[]).push({t:czysto(t)&&t,kto,niemy:NIEMI.has(kto),obcy:q==='nikt'&&kto!=='nikt'&&kto!=='ja',cale:ma(t),brak:((N)=>N?N.filter(x=>!x[0]).map(x=>t.slice(x[1],x[2]).trim()):zd)(nagrania(t,kto)),zd:zd.length});stop();o.koniec&&o.koniec();return true}`;
 const serwer=http.createServer((q,r)=>{let p=path.join(KORZEN,decodeURIComponent(q.url.split('?')[0]));if(fs.existsSync(p)&&fs.statSync(p).isDirectory())p=path.join(p,'index.html');fs.readFile(p,(e,d)=>{if(e){r.writeHead(404);return r.end()}
   if(p===path.resolve(__dirname,'../lektor.js')){const s=d.toString();if(s.split(WEJSCIE).length!==2){console.error('lektor.js inaczej zaczyna mow(): popraw bez-nagran.cjs');process.exit(2)}d=s.replace(WEJSCIE,()=>PODSLUCH)}
   r.writeHead(200,{'content-type':TYPY[path.extname(p)]||'application/octet-stream'});r.end(d)})});
