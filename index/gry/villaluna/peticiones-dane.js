@@ -81,7 +81,7 @@ export const opisuje=(s,t,ja='',im=[])=>{if(GRZECZNIE.test(s)||PROSI.test(s))ret
 /* «no canta», «se ríe», «¿Bailas bien?», «¿Cantas en la iglesia?»: też nie prośba */
 export const zwyczaj=(s,r)=>{const m=r.exec(s);if(!m)return false;if(/ (?:no|nunca|siempre|que|quien|se|tambien|ya no) $/.test(s.slice(0,m.index+1)))return true;return/^(?:cantas|bailas|saltas|giras|corres|aplaudes|saludas|levantas)$/.test(m[1])&&!/^ ?(?:(?:conmigo|con nosotros|para mi|un poco|un rato|algo|otra vez|una cancion|ya|la mano|la pata|el brazo|las manos|los brazos) ?)*$/.test(s.slice(m.index+m[0].length-1))};
 /* polecenia, na które jest tylko odpowiedź */
-export const SLOWNE=[[/ (canta|cantas|puedes cantar|canta algo) /,['Hoy no tengo voz. Canta tú.','Canto tan mal que llueve.']],[/ (sientate|puedes sentarte) /,['¿Dónde? No veo ninguna silla.','De pie estoy bien, gracias.']],[/ (callate|silencio|calla) /,['Me callo.','Vale. No digo nada.']],[/ (duermete|duerme(?= (?:(?:ya|bien|un poco|un rato|tranquil[oa]) )?$)) /,['¿Ahora? Si no tengo sueño.']]];
+export const SLOWNE=[[/ (canta|cantas|puedes cantar|canta algo) /,['Hoy no tengo voz. Canta tú.','Canto tan mal que llueve.']],[/ (sientate|puedes sentarte) /,['¿Dónde? No veo ninguna silla.','De pie estoy bien, gracias.']],[/ (callate|calla) |^ *(?:por favor )?silencio(?: por favor)? *$/,['Me callo.','Vale. No digo nada.']],[/ (duermete|duerme(?= (?:(?:ya|bien|un poco|un rato|tranquil[oa]) )?$)) /,['¿Ahora? Si no tengo sueño.']]];
 /* ---------- co odpowiadają ---------- */
 /* sigo: idą za kimś · llevo: prowadzą ({a} – dokąd) · cargo: niosą */
 export const VOZ={
