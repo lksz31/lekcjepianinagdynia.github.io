@@ -8,7 +8,7 @@
      waga 2  pewny błąd z zamkniętej listy (soy hambre, soy cansado, yo gusto, yo tener, cuántos años eres, cuatro año): mieszkaniec mówi na głos, jak jest dobrze
      waga 1  drobiazg (rodzajnik, zgoda przymiotnika i liczby): poprawka cicha, widać ją tylko w napisie, nikt o niej nie mówi
      waga 0  nic do poprawienia; akcenty, wielkie litery, znaki i pisownia się nie liczą
-   popraw(t) → {popr i napis: zdanie po poprawkach (bez zgadywania, zawsze całe), sens: to samo ze zgadniętymi słowami, do rozpoznawania, waga, cicho, slowa, nz, niep, blis, n}
+   popraw(t) → {popr i napis: zdanie po poprawkach (bez zgadywania, zawsze całe), sens: to samo ze zgadniętymi słowami, do rozpoznawania, waga, cicho, slowa, nz, niep, blis, n, pis: zdanie do zapisania kredą, ze wszystkimi drobiazgami, akcentami i znakami}
    rozum(t)  → {typ, zd: zdanie do zrozumienia (może być wzorem o tym samym znaczeniu), popr: zdanie do powiedzenia na głos, tylko przy wadze 2, inaczej '',
                cicho: to samo przy wadze 1, inaczej '', napis: co pokazać nad odpowiedzią (słowa osoby grającej po poprawkach), waga, slowa}
    slowa: [jak powiedziano, jak ma być, waga poprawki albo 0], słowo po słowie, zawsze dla pola napis */
@@ -186,6 +186,12 @@ export function stworzRozumienie({Slownik,LUDZIE}){
         if(!inf&&c.some(moje)||!inf&&!c.some(h=>/presente|pasado|futuro|imperfecto/.test(h.inf)))continue;
         const h=inf?c.find(x=>!x.inf):c.find(x=>/presente/.test(x.inf))||c[0],daw=[...Array(N()).keys()].some(k=>PO_DZIS.test(b(k))||/^pasad[oa]$/.test(b(k))),cz=inf?(daw?'pasado':'presente'):['presente','pasado','futuro','imperfecto'].find(x=>h.inf.includes(', '+x)&&!h.inf.includes('subjuntivo '+x)),f=forma(h.l,o,cz);if(!f||bez(f)===bez(w.s)||!inf&&bez(forma(h.l,o)||'')===bez(w.s))continue;
         if(b(j-1)==='se'&&inf)continue;if(b(j-1)==='se')zam(2,j-1,1,o?'te':'me');zam(2,j,1,f)}
+      // „ella tener”, „ellos tiene”: pozostałe osoby po cichu i tylko na początku myśli, bo „para ella es…”, „¿cómo está usted?” są dobre
+      for(let i=0;i<N()-1;i++){const o=OSB[b(i)];if(!(o>1)||!gr(i)&&!/^(pero|porque|hoy|ahora|si|cuando|siempre|ayer)$/.test(b(i-1))||gr(i+1))continue;let j=i+1;while(j<N()&&!gr(j)&&PRZYS.test(b(j)))j++;if(j>=N()||gr(j))continue;
+        const w=W()[j],c=czas(w.s),inf=bezok(w.s),os=OSN[o];if(!c.length||w.obce||c.some(h=>ODWR.test(h.l))||hasla(w.s).some(h=>h.r!=='c')&&!/^(es|son|va|van|tiene|tienen|quiere|quieren)$/.test(b(j)))continue;
+        if(!inf&&(c.some(h=>!h.inf||/participio|gerundio|subjuntivo|imperativo/.test(h.inf)&&!/presente/.test(h.inf)||h.inf.includes(os))||!c.some(h=>/, presente/.test(h.inf))))continue;
+        /* „ella vigilo” to zwykle „ella vigiló” bez akcentu */if(!inf&&c.some(h=>bez(forma(h.l,o,'pasado')||'')===bez(w.s)))continue;
+        const h=inf?c.find(x=>!x.inf):c.find(x=>/, presente/.test(x.inf)),daw=[...Array(N()).keys()].some(k=>PO_DZIS.test(b(k))||/^pasad[oa]$/.test(b(k))),f=forma(h.l,o,inf&&daw?'pasado':'presente');if(f&&bez(f)!==bez(w.s)&&b(j-1)!=='se')zam(1,j,1,f)}
       // „yo gusto el pan” → me gusta el pan. Samo „gusto” bywa rzeczownikiem, więc potrzebne jest „yo” albo początek zdania
       for(let i=0;i<N();i++){if(!/^(gusto|gusta|gustan|gustar|gustas)$/.test(b(i))||/ó/i.test(W()[i].t))continue;let a=i;while(a&&!gr(a)&&/^(no|me|te|tambien|tampoco|yo|tu|mi|ti|a)$/.test(b(a-1)))a--;const p=[];for(let k=a;k<i;k++)p.push(b(k));const yo=p.includes('yo'),tu=p.includes('tu')&&!yo,x=b(i),sam=!p.some(q=>q!=='no')&&gr(a)&&x==='gusto';
         let j=i+1;while(j<N()&&!gr(j)&&/^(mucho|muy|mas|poco|tambien|tampoco|muchisimo)$/.test(b(j)))j++;const jest=j<N()&&!gr(j),ma=jest&&/^(el|la|los|las|un|una|mi|mis|tu|tus|este|esta|estos|estas|su|sus|ese|esa|esos|esas)$/.test(b(j)),r=jest&&rzecz(W()[j+(ma?1:0)]?.s||''),in1=jest&&bezok(W()[j].s);
@@ -206,7 +212,7 @@ export function stworzRozumienie({Slownik,LUDZIE}){
       // estar: cansado na głos, inne stany po cichu. „Es cansado” o pracy jest dobrze, więc „es” tylko po osobie
       for(let i=0;i<N()-1;i++){const x=b(i);if(gr(i+1)||!/^(soy|eres|es|somos|tengo)$/.test(x))continue;let j=i+1;while(/^(muy|tan|bastante|mas|mucho)$/.test(b(j))&&!gr(j+1))j++;if(b(j)==='un'&&b(j+1)==='poco')j+=2;const c=b(j);if(!c||!(kon(j+1)||b(j+1)==='de'))continue;const f={soy:'estoy',eres:'estás',es:'está',somos:'estamos',tengo:'estoy'}[x];
         if(/^cansad[oa]s?$/.test(c)){if(x==='es'&&!/^(ella|el|usted)$/.test(b(i-1))||x==='tengo'&&/s$/.test(c))continue;if(b(j-1)==='mucho')zam(2,j-1,1,'muy');zam(2,i,1,f)}
-        else if(/^(soy|eres|somos)$/.test(x)&&(/^(content|enfadad|preocupad|ocupad|perdid|sentad|asustad)[oa]s?$/.test(c)||/^(bien|mal)$/.test(c)&&(j+1>=N()||gr(j+1)||/^(gracias|hoy|y)$/.test(b(j+1)))))zam(1,i,1,f)}
+        else if(/^(soy|eres|somos)$/.test(x)&&(/^((content|enfadad|preocupad|ocupad|perdid|sentad|asustad|enferm)[oa]|triste)s?$/.test(c)||/^(bien|mal)$/.test(c)&&(j+1>=N()||gr(j+1)||/^(gracias|hoy|y)$/.test(b(j+1)))))zam(1,i,1,f)}
       // lata: cuántos años eres, soy treinta años, cuatro año
       for(let i=0;i<N()-1;i++)if(/^cuant[oa]s?$/.test(b(i))&&/^años?$/.test(b(i+1))){if(b(i)!=='cuantos')zam(1,i,1,'cuántos');if(b(i+1)==='año')zam(1,i+1,1,'años');if(/^(eres|estas)$/.test(b(i+2))&&kon(i+3))zam(2,i+2,1,'tienes');else if(b(i+2)==='es'&&b(i+3)==='tu')zam(2,i+2,2,'tienes','tú')}
       {const licz=k=>LICZ.test(b(k))||CYFRY.test(b(k))||b(k)==='un'&&b(k-1)==='y'&&LICZ.test(b(k-2));for(let i=1;i<N();i++){if(!/^(año|ano|años)$/.test(b(i))||!licz(i-1)||gr(i))continue;if(b(i)!=='años')zam(2,i,1,'años');let k=i-1;while(k>0&&(licz(k-1)||b(k-1)==='y'&&licz(k-2)))k--;const x=b(k-1);if(k&&/^(soy|eres|estoy|estas)$/.test(x)&&!/^(mas|menos|mayor|menor|aqui|en|con|sin|trabajando|viviendo)$/.test(b(i+1)))zam(2,k-1,1,/^(soy|estoy)$/.test(x)?'tengo':'tienes')}
@@ -222,6 +228,7 @@ export function stworzRozumienie({Slownik,LUDZIE}){
       // rodzajnik zgadza się z rzeczownikiem
       for(let i=0;i<N()-1;i++){const x=b(i),w=W()[i+1];if(gr(i+1))continue;const r=rzecz(w.s);if(!r||r.pd||imie(w.s))continue;
         if(/^(el|la|los|las|un|una)$/.test(x)&&r.rodz&&!r.dziw&&!/^él$/i.test(W()[i].t)){const c=art(r,/^un/.test(x)),pewny=!r.c||/^un/.test(x)||/^(es|son|esta|estan|de)$/.test(b(i+2))||/^(en|de|con|a|para|por|sobre)$/.test(b(i-1));if(c!==x&&pewny&&r.mn===/s$/.test(x))zam(1,i,1,c)}
+        else if(/^(la|una)$/.test(x)&&r.dziw&&r.tylko&&!r.mn&&/^(agua|aguila|alma|hambre|hacha|aula|ancla)$/.test(b(i+1)))zam(1,i,1,x==='la'?'el':'un');
         else if(x==='este'&&r.rodz&&r.tylko&&r.zen&&!r.dziw&&!r.mn)zam(1,i,1,'esta');
         else if(x==='ese'&&r.rodz&&r.tylko&&r.zen&&!r.dziw&&!r.mn)zam(1,i,1,'esa');
         /* „ir a playa”, „estoy en plaza”, „dónde está playa” */
@@ -252,13 +259,16 @@ export function stworzRozumienie({Slownik,LUDZIE}){
     const okrzyk=!pyt0&&q0==='que'&&(!reszta||CZUCIE.test(q1)||hasla(n1).some(h=>h.r==='p')&&!rzecz(n1))&&n1&&!/^(tal|hora|dia|edad|color|tipo|nombre|fecha|es|mas)$/.test(q1)&&!czas(n1).some(h=>/presente/.test(h.inf)&&!rzecz(n1)),pw2=!ma&&(w[p0]&&q1&&q1!=='muy'&&!/^(un|una|mi|tan|muy)$/.test(q0==='eres'||q0==='estas'?q1:'')&&czas(w[p0].s).some(h=>/(^|· )tú, presente/.test(h.inf))||q0==='te'&&/^gustan?$/.test(q1)||!nap&&q0==='hay'&&!p0);
     const slowko=!!PYT[q0]&&(pyt0||!ma)&&w.length>p0+(q0==='que'||q0==='como'?1:0)&&!(!pyt0&&q0==='como'&&!(/^(se|te|me|le|lo|os|nos|es|son|esta|estan|estas|eres|va|van|vas|voy|puedo|digo|llego|haces|hace|hago|dices|funciona|fue|ha|has)$/.test(q1)))&&!(!pyt0&&q1==='siempre')&&!(!pyt0&&q0==='cuando'&&w.slice(p0+1).some(x=>czas(x.s).some(h=>/imperfecto|subjuntivo/.test(h.inf))))&&!(!pyt0&&(okrzyk||q0==='que'&&n1&&czas(n1).length&&hasla(n1).every(h=>h.r==='c'&&/^[^·]*subjuntivo/.test(h.inf)))),pytanie=pyt0||pw2||slowko;
     if((slowko||okrzyk)&&PYT[q0]&&!w[p0].dosl)w[p0].s=PYT[q0];
-    w.forEach((x,i)=>{if(x.dosl||x.wl)return;const c=bez(x.s),n=w[i+1]&&w[i+1].s,pn=n&&hasla(n)||[],akc=/[áéíóú]/i.test(x.t||'');if(akc&&bez(x.t)===c){x.s=x.t.toLowerCase();return}if(c==='estas'&&!(n&&rzecz(n)&&!czas(n).length))x.s='estás';if(c==='esta'&&(i&&/^(donde|como|quien)$/.test(bez(w[i-1].s))||!(n&&rzecz(n))))x.s='está';if(c==='estan')x.s='están';if(c==='tu'&&(!n||czas(n).length&&!rzecz(n)&&!pn.some(h=>h.r==='p')))x.s='tú';if(c==='mi'&&i&&bez(w[i-1].s)==='a'&&!(n&&rzecz(n)))x.s='mí';if(c==='si'&&!i&&(w.length===1||l[1]?.z))x.s='sí';if(c==='se'&&i&&/^(no|lo|yo)$/.test(bez(w[i-1].s))&&!n)x.s='sé'});
+    w.forEach((x,i)=>{if(x.dosl||x.wl)return;const c=bez(x.s),n=w[i+1]&&w[i+1].s,pn=n&&hasla(n)||[],akc=/[áéíóú]/i.test(x.t||'');if(akc&&bez(x.t)===c){x.s=x.t.toLowerCase();return}if(c==='estas'&&!(n&&rzecz(n)&&!czas(n).length))x.s='estás';if(c==='esta'&&(i&&/^(donde|como|quien)$/.test(bez(w[i-1].s))||!(n&&rzecz(n))||bez(n)==='cerca'))x.s='está';if(c==='estan')x.s='están';if(c==='tu'&&(!n||czas(n).length&&!rzecz(n)&&!pn.some(h=>h.r==='p')))x.s='tú';if(c==='mi'&&i&&bez(w[i-1].s)==='a'&&!(n&&rzecz(n)))x.s='mí';if(c==='si'&&!i&&(w.length===1||l[1]?.z))x.s='sí';if(c==='se'&&i&&/^(no|lo|yo)$/.test(bez(w[i-1].s))&&!n)x.s='sé'});
     if(wy)wy.push(...w.map(x=>x.s));
     /* duża litera na początku, znaki pytania wokół pytania */
     const sl=l.filter(x=>x.s||/[,;]/.test(x.z)).map(x=>x.s?x:{z:','}),pw=pytanie&&p0&&/^(hola|perdona|oye|disculpa)$/.test(bez(w[0].s))?w[p0]:null;while(sl.length&&!sl.at(-1).s)sl.pop();while(sl.length&&!sl[0].s)sl.shift();let wyn='';sl.forEach((x,i)=>{if(x===pw)wyn+=(wyn.endsWith(',')?'':',')+' ¿';wyn+=x.s?(wyn&&x!==pw?' ':'')+(imie(x.s)&&!x.wl&&!x.dosl?LUDZIE[imie(x.s)].i.split(' ').find(q=>bez(q)===bez(x.s))||x.s:x.s):','});wyn=wyn[0].toUpperCase()+wyn.slice(1);const wyk=(/!/.test(tekst)||okrzyk)&&!pytanie;return pw?wyn+'?':pytanie?`¿${wyn}?`:wyk?`¡${wyn}!`:wyn+'.'}
 
   /* zdanie poprawione, bez zgadywania słów */
-  function popraw(tekst){const r=licz(tekst);return{popr:r.napis,napis:r.napis,sens:r.zgad?licz(tekst,1).zd:r.zd,waga:r.waga,cicho:r.waga===1?r.napis:'',slowa:r.slowa,zmian:r.slowa.filter(x=>x[2]).length,niep:r.niep,nz:r.nz,blis:r.blis,n:r.n}}
+  /* zdanie do zapisania na tablicy albo w zeszycie: także drobiazgi, akcenty, ¿ i kropka, a literówka wtedy, gdy słowo podobne do niej jest jedno.
+     Gdzie słowa nie da się poznać, zdanie zostaje takie, jak je powiedziano */
+  const czysto=tekst=>tekst.trim().split(/(?<=[.!?…])\s+/).map(z=>{const r=licz(z);if(r.niep||!r.n){const x=z.replace(/^[\s.,;]+|[\s.,;]+$/g,'');return x&&x[0].toUpperCase()+x.slice(1)+(/[.!?…]$/.test(x)?'':'.')}return r.zgad?licz(z,1).zd:r.zd}).filter(Boolean).join(' ');
+  function popraw(tekst){const r=licz(tekst);return{get pis(){return czysto(tekst)},popr:r.napis,napis:r.napis,sens:r.zgad?licz(tekst,1).zd:r.zd,waga:r.waga,cicho:r.waga===1?r.napis:'',slowa:r.slowa,zmian:r.slowa.filter(x=>x[2]).length,niep:r.niep,nz:r.nz,blis:r.blis,n:r.n}}
 
   /* podobieństwo do wzorów: rzecz i osoba wchodzą w puste miejsca. kryje: wszystkie ważne słowa zdania są we wzorze i na odwrót */
   const MALE=new Set('a al de del el la los las un una unos unas y en yo tu muy mucho mucha hoy ahora aqui hola oye perdona'.split(' ')),WZM=new Set('a al de del el la los las un una en y yo'.split(' ')),DRUT=new Set('a al de del el la los las un una en y'.split(' '));
