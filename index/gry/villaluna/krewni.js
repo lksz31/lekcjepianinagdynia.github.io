@@ -41,18 +41,21 @@ export const oMoich=t=>{const wielu=/ mis /.test(t)||/ mi \w+ y mi /.test(t);if(
 /* t: zdanie bez ogonków, ze spacją z obu stron; os: mieszkaniec, o którym mowa. Zwraca odpowiedź albo nic. */
 /* kto mówi o własnej rodzinie, nie nazywa siebie po imieniu: „la hermana de Rosa” w ustach Rosy to „mi hermana” */
 export const SAM={rosa:'Rosa',carmen:'Carmen',benito:'Benito',nico:'Nico',trini:'Trini',maria:'María',ines:'Inés',pedro:'Pedro',mar:'Marina',kram:'Lola',luis:'Luis',paco:'Paco'};
-export function oKrewnych(id,...a){const s=krewniacy(id,...a),n=SAM[id];if(!s||!n)return s;return s.replace(new RegExp(`(?:^|\\. )${n} es [^.]*\\.`),'').replace(new RegExp(`(?:el|la) ([a-zñáéíóú]+(?: pequeña| pequeño)?) de ${n}(?: y (?:Benito|Carmen))?(?![a-zñáéíóú])`,'g'),'mi $1').replace(new RegExp(`(?:el|la) ([a-zñáéíóú]+) de (?:Benito|Carmen) y ${n}(?![a-zñáéíóú])`,'g'),'mi $1').trim()||null}
+export function oKrewnych(id,...a){const s=krewniacy(id,...a),n=SAM[id];if(!s||!n)return s;return s.replace(new RegExp(`(?:^|\\. )${n} es [^.]*\\.`),'').replace(new RegExp(`(?:el|la) ([a-zñáéíóú]+(?: pequeña| pequeño)?) de ${n}(?: y (?:Benito|Carmen|Salvador|Nuria))?(?![a-zñáéíóú])`,'g'),'mi $1').replace(new RegExp(`(?:el|la) ([a-zñáéíóú]+) de (?:Benito|Carmen|Salvador|Nuria) y ${n}(?![a-zñáéíóú])`,'g'),'mi $1').trim()||null}
 function krewniacy(id,t,os,pyta){
   const r=WYRAZ.find(([n,re])=>re.test(t)&&!(n==='tios'&&/ ti[oa] (rosa|tomas) /.test(t)&&!/ (tu|tus|de) ti[oa] /.test(t))),im=Object.keys(KTO).find(k=>t.includes(` ${k} `)),kt=im||os&&KREWNI[os]&&os;
   const P=PAR[id]||{},moj=KREWNI[id]||{};
   /* ktoś opowiada o swoich */if(r&&/ (mi|mis) /.test(t)&&!/ (tu|tus|tienes) /.test(t))return pyta?null:oMoich(t);
   /* „¿Rosa es tu tía?”, „¿quién es Tomás?” pytane o własnych krewnych */if(r&&kt&&kt!==id&&/ (tu|tus) /.test(t)&&P[r[0]])return(moj[r[0]]?.includes(kt)?'Sí. ':'No. ')+P[r[0]]+'.';if(im&&!r&&(pyta||/ (quien|conoces|hablame) /.test(t))){const n=Object.keys(moj).find(n=>moj[n].includes(im));if(n&&!os&&P[n])return P[n]+'.'}
   /* „¿quién es la hermana de Nico?”, a pyta się samego Nica */if(r&&im===id&&/ de /.test(t)&&P[r[0]])return P[r[0]]+'.';
+  if(r&&im&&im!==id&&/ de quien es /.test(t))return KTO[im]+'.';
   if(r&&kt&&kt!==id&&/ (de|tiene) /.test(t)){const n=r[0],plec=r[2]??(m=>m?(m[1]||m[2])==='a'?1:(m[1]||m[2])==='o'&&!/s $/.test(m[0])?0:null:null)(t.match(r[1]));let l=n==='padres'?[...(KREWNI[kt]?.madre||[]),...(KREWNI[kt]?.padre||[])]:KREWNI[kt]?.[n]||[];if(plec!==null&&plec!==undefined)l=l.filter(x=>ONA.has(x)===!!plec);
     /* „¿Es Rosa la tía de Carmen?”: dwa imiona naraz */
     if(l.includes(id))return'Soy yo.'+l.filter(x=>x!==id).slice(0,1).map(x=>' '+KTO[x]+'.').join('');
-    return l.length?l.slice(0,2).map(x=>KTO[x]+'.').join(' '):'Eso no lo sé. Pregúntaselo a la familia.'}
+    l=l.filter(x=>KTO[x]||x==='mar');if(!l.length&&(n==='hijos'||n==='pareja')&&kt===os)return null;
+    return l.length?l.slice(0,2).map(x=>(KTO[x]||'Marina es la hija de Remedios')+'.').join(' '):'Eso no lo sé. Pregúntaselo a la familia.'}
   if(r&&!(kt&&kt!==id)&&/ (tu|tus|tienes|teneis|estas|eres|hay|te) /.test(t)&&(pyta||/ (tu|tus|tienes) /.test(t))){if(r[0]==='padres')return`${P.padre||ZWYKLE.padre}. ${P.madre||ZWYKLE.madre}.`;return`${P[r[0]]||ZWYKLE[r[0]]}.`}
+  /* «¿está casado Nico?»: o dziecku odpowiada saber.js */if(r?.[0]==='pareja'&&/^(nico|trini|quique)$/.test(im||''))return null;
   if(im&&im!==id&&(!os||r)&&(pyta||/ (quien|conoces|hablame) /.test(t)))return KTO[im]+'.';
   return null}
 

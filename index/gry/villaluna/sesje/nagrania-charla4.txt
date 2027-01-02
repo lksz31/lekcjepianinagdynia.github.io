@@ -1,0 +1,2751 @@
+# Odpowiedzi mieszkańców na zwykłe pytania (pytania.js, saber.js, krewni.js). numer|postać|zdanie dokładnie jak w kodzie|plik
+# Tylko to, czego nie ma w glosy/spis.json ani w nagrania-charla2.txt. Numery od C701, bo C101–C681 są zajęte. Fale w kolejności nagrywania.
+# Bez quique, nico i trini (mają sam napis) oraz luz (mówi tylko to, co już nagrane). Pominięte: zdania z imieniem osoby grającej i z cytatem w «».
+# FALA 1: krótkie odpowiedzi (478)
+C701|benito|A las dos, más o menos.|saber.js
+C702|carmen|A las dos, más o menos.|saber.js
+C703|duende|A las dos, más o menos.|saber.js
+C704|ines|A las dos, más o menos.|saber.js
+C705|kram|A las dos, más o menos.|saber.js
+C706|ladron|A las dos, más o menos.|saber.js
+C707|luis|A las dos, más o menos.|saber.js
+C708|mar|A las dos, más o menos.|saber.js
+C709|maria|A las dos, más o menos.|saber.js
+C710|nuria|A las dos, más o menos.|saber.js
+C711|paco|A las dos, más o menos.|saber.js
+C712|pedro|A las dos, más o menos.|saber.js
+C713|remedios|A las dos, más o menos.|saber.js
+C714|rosa|A las dos, más o menos.|saber.js
+C715|salva|A las dos, más o menos.|saber.js
+C716|benito|A las ocho, más o menos.|saber.js
+C717|carmen|A las ocho, más o menos.|saber.js
+C718|duende|A las ocho, más o menos.|saber.js
+C719|ines|A las ocho, más o menos.|saber.js
+C720|kram|A las ocho, más o menos.|saber.js
+C721|ladron|A las ocho, más o menos.|saber.js
+C722|luis|A las ocho, más o menos.|saber.js
+C723|mar|A las ocho, más o menos.|saber.js
+C724|maria|A las ocho, más o menos.|saber.js
+C725|nuria|A las ocho, más o menos.|saber.js
+C726|paco|A las ocho, más o menos.|saber.js
+C727|pedro|A las ocho, más o menos.|saber.js
+C728|remedios|A las ocho, más o menos.|saber.js
+C729|rosa|A las ocho, más o menos.|saber.js
+C730|salva|A las ocho, más o menos.|saber.js
+C731|benito|Buena idea.|saber.js
+C732|carmen|Buena idea.|saber.js
+C733|duende|Buena idea.|saber.js
+C734|ines|Buena idea.|saber.js
+C735|kram|Buena idea.|saber.js
+C736|ladron|Buena idea.|saber.js
+C737|luis|Buena idea.|saber.js
+C738|mar|Buena idea.|saber.js
+C739|maria|Buena idea.|saber.js
+C740|nuria|Buena idea.|saber.js
+C741|paco|Buena idea.|saber.js
+C742|pedro|Buena idea.|saber.js
+C743|remedios|Buena idea.|saber.js
+C744|rosa|Buena idea.|saber.js
+C745|salva|Buena idea.|saber.js
+C746|benito|Cuando suena la campana, empieza la clase.|saber.js
+C747|carmen|Cuando suena la campana, empieza la clase.|saber.js
+C748|duende|Cuando suena la campana, empieza la clase.|saber.js
+C749|ines|Cuando suena la campana, empieza la clase.|saber.js
+C750|kram|Cuando suena la campana, empieza la clase.|saber.js
+C751|ladron|Cuando suena la campana, empieza la clase.|saber.js
+C752|luis|Cuando suena la campana, empieza la clase.|saber.js
+C753|mar|Cuando suena la campana, empieza la clase.|saber.js
+C754|maria|Cuando suena la campana, empieza la clase.|saber.js
+C755|nuria|Cuando suena la campana, empieza la clase.|saber.js
+C756|paco|Cuando suena la campana, empieza la clase.|saber.js
+C757|pedro|Cuando suena la campana, empieza la clase.|saber.js
+C758|remedios|Cuando suena la campana, empieza la clase.|saber.js
+C759|rosa|Cuando suena la campana, empieza la clase.|saber.js
+C760|salva|Cuando suena la campana, empieza la clase.|saber.js
+C761|benito|En invierno llueve.|saber.js
+C762|carmen|En invierno llueve.|saber.js
+C763|duende|En invierno llueve.|saber.js
+C764|ines|En invierno llueve.|saber.js
+C765|kram|En invierno llueve.|saber.js
+C766|ladron|En invierno llueve.|saber.js
+C767|luis|En invierno llueve.|saber.js
+C768|mar|En invierno llueve.|saber.js
+C769|maria|En invierno llueve.|saber.js
+C770|nuria|En invierno llueve.|saber.js
+C771|paco|En invierno llueve.|saber.js
+C772|pedro|En invierno llueve.|saber.js
+C773|remedios|En invierno llueve.|saber.js
+C774|rosa|En invierno llueve.|saber.js
+C775|salva|En invierno llueve.|saber.js
+C776|benito|En verano hace sol.|saber.js
+C777|carmen|En verano hace sol.|saber.js
+C778|duende|En verano hace sol.|saber.js
+C779|ines|En verano hace sol.|saber.js
+C780|kram|En verano hace sol.|saber.js
+C781|ladron|En verano hace sol.|saber.js
+C782|luis|En verano hace sol.|saber.js
+C783|mar|En verano hace sol.|saber.js
+C784|maria|En verano hace sol.|saber.js
+C785|nuria|En verano hace sol.|saber.js
+C786|paco|En verano hace sol.|saber.js
+C787|pedro|En verano hace sol.|saber.js
+C788|remedios|En verano hace sol.|saber.js
+C789|rosa|En verano hace sol.|saber.js
+C790|salva|En verano hace sol.|saber.js
+C791|benito|Está cerca.|saber.js
+C792|carmen|Está cerca.|saber.js
+C793|duende|Está cerca.|saber.js
+C794|ines|Está cerca.|saber.js
+C795|kram|Está cerca.|saber.js
+C796|ladron|Está cerca.|saber.js
+C797|luis|Está cerca.|saber.js
+C798|mar|Está cerca.|saber.js
+C799|maria|Está cerca.|saber.js
+C800|nuria|Está cerca.|saber.js
+C801|paco|Está cerca.|saber.js
+C802|pedro|Está cerca.|saber.js
+C803|remedios|Está cerca.|saber.js
+C804|rosa|Está cerca.|saber.js
+C805|salva|Está cerca.|saber.js
+C806|benito|Está un poco lejos.|saber.js
+C807|carmen|Está un poco lejos.|saber.js
+C808|duende|Está un poco lejos.|saber.js
+C809|ines|Está un poco lejos.|saber.js
+C810|kram|Está un poco lejos.|saber.js
+C811|ladron|Está un poco lejos.|saber.js
+C812|luis|Está un poco lejos.|saber.js
+C813|mar|Está un poco lejos.|saber.js
+C814|maria|Está un poco lejos.|saber.js
+C815|nuria|Está un poco lejos.|saber.js
+C816|paco|Está un poco lejos.|saber.js
+C817|pedro|Está un poco lejos.|saber.js
+C818|remedios|Está un poco lejos.|saber.js
+C819|rosa|Está un poco lejos.|saber.js
+C820|salva|Está un poco lejos.|saber.js
+C821|benito|La familia siempre acompaña.|saber.js
+C822|carmen|La familia siempre acompaña.|saber.js
+C823|duende|La familia siempre acompaña.|saber.js
+C824|ines|La familia siempre acompaña.|saber.js
+C825|kram|La familia siempre acompaña.|saber.js
+C826|ladron|La familia siempre acompaña.|saber.js
+C827|luis|La familia siempre acompaña.|saber.js
+C828|mar|La familia siempre acompaña.|saber.js
+C829|maria|La familia siempre acompaña.|saber.js
+C830|nuria|La familia siempre acompaña.|saber.js
+C831|paco|La familia siempre acompaña.|saber.js
+C832|pedro|La familia siempre acompaña.|saber.js
+C833|remedios|La familia siempre acompaña.|saber.js
+C834|rosa|La familia siempre acompaña.|saber.js
+C835|salva|La familia siempre acompaña.|saber.js
+C836|benito|Mañana no va a llover.|saber.js
+C837|carmen|Mañana no va a llover.|saber.js
+C838|duende|Mañana no va a llover.|saber.js
+C839|ines|Mañana no va a llover.|saber.js
+C840|kram|Mañana no va a llover.|saber.js
+C841|ladron|Mañana no va a llover.|saber.js
+C842|luis|Mañana no va a llover.|saber.js
+C843|mar|Mañana no va a llover.|saber.js
+C844|maria|Mañana no va a llover.|saber.js
+C845|nuria|Mañana no va a llover.|saber.js
+C846|paco|Mañana no va a llover.|saber.js
+C847|pedro|Mañana no va a llover.|saber.js
+C848|remedios|Mañana no va a llover.|saber.js
+C849|rosa|Mañana no va a llover.|saber.js
+C850|salva|Mañana no va a llover.|saber.js
+C851|benito|Mañana va a llover.|saber.js
+C852|carmen|Mañana va a llover.|saber.js
+C853|duende|Mañana va a llover.|saber.js
+C854|ines|Mañana va a llover.|saber.js
+C855|kram|Mañana va a llover.|saber.js
+C856|ladron|Mañana va a llover.|saber.js
+C857|luis|Mañana va a llover.|saber.js
+C858|mar|Mañana va a llover.|saber.js
+C859|maria|Mañana va a llover.|saber.js
+C860|nuria|Mañana va a llover.|saber.js
+C861|paco|Mañana va a llover.|saber.js
+C862|pedro|Mañana va a llover.|saber.js
+C863|remedios|Mañana va a llover.|saber.js
+C864|rosa|Mañana va a llover.|saber.js
+C865|salva|Mañana va a llover.|saber.js
+C866|benito|No, aquí no hay.|saber.js
+C867|carmen|No, aquí no hay.|saber.js
+C868|duende|No, aquí no hay.|saber.js
+C869|ines|No, aquí no hay.|saber.js
+C870|kram|No, aquí no hay.|saber.js
+C871|ladron|No, aquí no hay.|saber.js
+C872|luis|No, aquí no hay.|saber.js
+C873|mar|No, aquí no hay.|saber.js
+C874|maria|No, aquí no hay.|saber.js
+C875|nuria|No, aquí no hay.|saber.js
+C876|paco|No, aquí no hay.|saber.js
+C877|pedro|No, aquí no hay.|saber.js
+C878|remedios|No, aquí no hay.|saber.js
+C879|rosa|No, aquí no hay.|saber.js
+C880|salva|No, aquí no hay.|saber.js
+C881|benito|No, estoy bien.|saber.js
+C882|carmen|No, estoy bien.|saber.js
+C883|duende|No, estoy bien.|saber.js
+C884|ines|No, estoy bien.|saber.js
+C885|kram|No, estoy bien.|saber.js
+C886|ladron|No, estoy bien.|saber.js
+C887|luis|No, estoy bien.|saber.js
+C888|mar|No, estoy bien.|saber.js
+C889|maria|No, estoy bien.|saber.js
+C890|nuria|No, estoy bien.|saber.js
+C891|paco|No, estoy bien.|saber.js
+C892|pedro|No, estoy bien.|saber.js
+C893|remedios|No, estoy bien.|saber.js
+C894|rosa|No, estoy bien.|saber.js
+C895|salva|No, estoy bien.|saber.js
+C896|benito|No, no sé.|saber.js
+C897|carmen|No, no sé.|saber.js
+C898|duende|No, no sé.|saber.js
+C899|ines|No, no sé.|saber.js
+C900|kram|No, no sé.|saber.js
+C901|ladron|No, no sé.|saber.js
+C902|luis|No, no sé.|saber.js
+C903|mar|No, no sé.|saber.js
+C904|maria|No, no sé.|saber.js
+C905|nuria|No, no sé.|saber.js
+C906|paco|No, no sé.|saber.js
+C907|pedro|No, no sé.|saber.js
+C908|remedios|No, no sé.|saber.js
+C909|rosa|No, no sé.|saber.js
+C910|salva|No, no sé.|saber.js
+C911|benito|Nunca los cuento.|saber.js
+C912|carmen|Nunca los cuento.|saber.js
+C913|duende|Nunca los cuento.|saber.js
+C914|ines|Nunca los cuento.|saber.js
+C915|kram|Nunca los cuento.|saber.js
+C916|ladron|Nunca los cuento.|saber.js
+C917|luis|Nunca los cuento.|saber.js
+C918|mar|Nunca los cuento.|saber.js
+C919|maria|Nunca los cuento.|saber.js
+C920|nuria|Nunca los cuento.|saber.js
+C921|paco|Nunca los cuento.|saber.js
+C922|pedro|Nunca los cuento.|saber.js
+C923|remedios|Nunca los cuento.|saber.js
+C924|rosa|Nunca los cuento.|saber.js
+C925|salva|Nunca los cuento.|saber.js
+C926|benito|Prefiero lo primero.|saber.js
+C927|carmen|Prefiero lo primero.|saber.js
+C928|duende|Prefiero lo primero.|saber.js
+C929|ines|Prefiero lo primero.|saber.js
+C930|kram|Prefiero lo primero.|saber.js
+C931|ladron|Prefiero lo primero.|saber.js
+C932|luis|Prefiero lo primero.|saber.js
+C933|mar|Prefiero lo primero.|saber.js
+C934|maria|Prefiero lo primero.|saber.js
+C935|nuria|Prefiero lo primero.|saber.js
+C936|paco|Prefiero lo primero.|saber.js
+C937|pedro|Prefiero lo primero.|saber.js
+C938|remedios|Prefiero lo primero.|saber.js
+C939|rosa|Prefiero lo primero.|saber.js
+C940|salva|Prefiero lo primero.|saber.js
+C941|benito|Prefiero lo segundo.|saber.js
+C942|carmen|Prefiero lo segundo.|saber.js
+C943|duende|Prefiero lo segundo.|saber.js
+C944|ines|Prefiero lo segundo.|saber.js
+C945|kram|Prefiero lo segundo.|saber.js
+C946|ladron|Prefiero lo segundo.|saber.js
+C947|luis|Prefiero lo segundo.|saber.js
+C948|mar|Prefiero lo segundo.|saber.js
+C949|maria|Prefiero lo segundo.|saber.js
+C950|nuria|Prefiero lo segundo.|saber.js
+C951|paco|Prefiero lo segundo.|saber.js
+C952|pedro|Prefiero lo segundo.|saber.js
+C953|remedios|Prefiero lo segundo.|saber.js
+C954|rosa|Prefiero lo segundo.|saber.js
+C955|salva|Prefiero lo segundo.|saber.js
+C956|benito|Pues no lo sé.|saber.js
+C957|carmen|Pues no lo sé.|saber.js
+C958|duende|Pues no lo sé.|saber.js
+C959|ines|Pues no lo sé.|saber.js
+C960|kram|Pues no lo sé.|saber.js
+C961|ladron|Pues no lo sé.|saber.js
+C962|luis|Pues no lo sé.|saber.js
+C963|mar|Pues no lo sé.|saber.js
+C964|maria|Pues no lo sé.|saber.js
+C965|nuria|Pues no lo sé.|saber.js
+C966|paco|Pues no lo sé.|saber.js
+C967|pedro|Pues no lo sé.|saber.js
+C968|remedios|Pues no lo sé.|saber.js
+C969|rosa|Pues no lo sé.|saber.js
+C970|salva|Pues no lo sé.|saber.js
+C971|benito|Sí, me gustan mucho.|saber.js
+C972|carmen|Sí, me gustan mucho.|saber.js
+C973|duende|Sí, me gustan mucho.|saber.js
+C974|ines|Sí, me gustan mucho.|saber.js
+C975|kram|Sí, me gustan mucho.|saber.js
+C976|ladron|Sí, me gustan mucho.|saber.js
+C977|luis|Sí, me gustan mucho.|saber.js
+C978|mar|Sí, me gustan mucho.|saber.js
+C979|maria|Sí, me gustan mucho.|saber.js
+C980|nuria|Sí, me gustan mucho.|saber.js
+C981|paco|Sí, me gustan mucho.|saber.js
+C982|pedro|Sí, me gustan mucho.|saber.js
+C983|remedios|Sí, me gustan mucho.|saber.js
+C984|rosa|Sí, me gustan mucho.|saber.js
+C985|salva|Sí, me gustan mucho.|saber.js
+C986|benito|Trabajo todo el día.|saber.js
+C987|carmen|Trabajo todo el día.|saber.js
+C988|duende|Trabajo todo el día.|saber.js
+C989|ines|Trabajo todo el día.|saber.js
+C990|kram|Trabajo todo el día.|saber.js
+C991|ladron|Trabajo todo el día.|saber.js
+C992|luis|Trabajo todo el día.|saber.js
+C993|mar|Trabajo todo el día.|saber.js
+C994|maria|Trabajo todo el día.|saber.js
+C995|nuria|Trabajo todo el día.|saber.js
+C996|paco|Trabajo todo el día.|saber.js
+C997|pedro|Trabajo todo el día.|saber.js
+C998|remedios|Trabajo todo el día.|saber.js
+C999|rosa|Trabajo todo el día.|saber.js
+C1000|salva|Trabajo todo el día.|saber.js
+C1001|benito|Un poco.|saber.js
+C1002|carmen|Un poco.|saber.js
+C1003|duende|Un poco.|saber.js
+C1004|ines|Un poco.|saber.js
+C1005|kram|Un poco.|saber.js
+C1006|ladron|Un poco.|saber.js
+C1007|luis|Un poco.|saber.js
+C1008|mar|Un poco.|saber.js
+C1009|maria|Un poco.|saber.js
+C1010|nuria|Un poco.|saber.js
+C1011|paco|Un poco.|saber.js
+C1012|pedro|Un poco.|saber.js
+C1013|remedios|Un poco.|saber.js
+C1014|rosa|Un poco.|saber.js
+C1015|salva|Un poco.|saber.js
+C1016|benito|¡Qué suerte!|saber.js
+C1017|carmen|¡Qué suerte!|saber.js
+C1018|duende|¡Qué suerte!|saber.js
+C1019|ines|¡Qué suerte!|saber.js
+C1020|kram|¡Qué suerte!|saber.js
+C1021|ladron|¡Qué suerte!|saber.js
+C1022|luis|¡Qué suerte!|saber.js
+C1023|mar|¡Qué suerte!|saber.js
+C1024|maria|¡Qué suerte!|saber.js
+C1025|nuria|¡Qué suerte!|saber.js
+C1026|paco|¡Qué suerte!|saber.js
+C1027|pedro|¡Qué suerte!|saber.js
+C1028|remedios|¡Qué suerte!|saber.js
+C1029|rosa|¡Qué suerte!|saber.js
+C1030|salva|¡Qué suerte!|saber.js
+C1031|benito|¿Y cómo se llama tu gato?|saber.js
+C1032|carmen|¿Y cómo se llama tu gato?|saber.js
+C1033|duende|¿Y cómo se llama tu gato?|saber.js
+C1034|ines|¿Y cómo se llama tu gato?|saber.js
+C1035|kram|¿Y cómo se llama tu gato?|saber.js
+C1036|ladron|¿Y cómo se llama tu gato?|saber.js
+C1037|luis|¿Y cómo se llama tu gato?|saber.js
+C1038|mar|¿Y cómo se llama tu gato?|saber.js
+C1039|maria|¿Y cómo se llama tu gato?|saber.js
+C1040|nuria|¿Y cómo se llama tu gato?|saber.js
+C1041|paco|¿Y cómo se llama tu gato?|saber.js
+C1042|pedro|¿Y cómo se llama tu gato?|saber.js
+C1043|remedios|¿Y cómo se llama tu gato?|saber.js
+C1044|rosa|¿Y cómo se llama tu gato?|saber.js
+C1045|salva|¿Y cómo se llama tu gato?|saber.js
+C1046|benito|¿Y cómo se llama tu perro?|saber.js
+C1047|carmen|¿Y cómo se llama tu perro?|saber.js
+C1048|duende|¿Y cómo se llama tu perro?|saber.js
+C1049|ines|¿Y cómo se llama tu perro?|saber.js
+C1050|kram|¿Y cómo se llama tu perro?|saber.js
+C1051|ladron|¿Y cómo se llama tu perro?|saber.js
+C1052|luis|¿Y cómo se llama tu perro?|saber.js
+C1053|mar|¿Y cómo se llama tu perro?|saber.js
+C1054|maria|¿Y cómo se llama tu perro?|saber.js
+C1055|nuria|¿Y cómo se llama tu perro?|saber.js
+C1056|paco|¿Y cómo se llama tu perro?|saber.js
+C1057|pedro|¿Y cómo se llama tu perro?|saber.js
+C1058|remedios|¿Y cómo se llama tu perro?|saber.js
+C1059|rosa|¿Y cómo se llama tu perro?|saber.js
+C1060|salva|¿Y cómo se llama tu perro?|saber.js
+C1061|benito|¿Y te gustó?|saber.js
+C1062|carmen|¿Y te gustó?|saber.js
+C1063|duende|¿Y te gustó?|saber.js
+C1064|ines|¿Y te gustó?|saber.js
+C1065|kram|¿Y te gustó?|saber.js
+C1066|ladron|¿Y te gustó?|saber.js
+C1067|luis|¿Y te gustó?|saber.js
+C1068|mar|¿Y te gustó?|saber.js
+C1069|maria|¿Y te gustó?|saber.js
+C1070|nuria|¿Y te gustó?|saber.js
+C1071|paco|¿Y te gustó?|saber.js
+C1072|pedro|¿Y te gustó?|saber.js
+C1073|remedios|¿Y te gustó?|saber.js
+C1074|rosa|¿Y te gustó?|saber.js
+C1075|salva|¿Y te gustó?|saber.js
+C1076|benito|En casa de Rosa hay una cama para ti.|saber.js
+C1077|carmen|En casa de Rosa hay una cama para ti.|saber.js
+C1078|duende|En casa de Rosa hay una cama para ti.|saber.js
+C1079|ines|En casa de Rosa hay una cama para ti.|saber.js
+C1080|kram|En casa de Rosa hay una cama para ti.|saber.js
+C1081|ladron|En casa de Rosa hay una cama para ti.|saber.js
+C1082|luis|En casa de Rosa hay una cama para ti.|saber.js
+C1083|mar|En casa de Rosa hay una cama para ti.|saber.js
+C1084|maria|En casa de Rosa hay una cama para ti.|saber.js
+C1085|nuria|En casa de Rosa hay una cama para ti.|saber.js
+C1086|paco|En casa de Rosa hay una cama para ti.|saber.js
+C1087|pedro|En casa de Rosa hay una cama para ti.|saber.js
+C1088|remedios|En casa de Rosa hay una cama para ti.|saber.js
+C1089|salva|En casa de Rosa hay una cama para ti.|saber.js
+C1090|benito|No tienen nombre.|saber.js
+C1091|carmen|No tienen nombre.|saber.js
+C1092|duende|No tienen nombre.|saber.js
+C1093|ines|No tienen nombre.|saber.js
+C1094|kram|No tienen nombre.|saber.js
+C1095|ladron|No tienen nombre.|saber.js
+C1096|luis|No tienen nombre.|saber.js
+C1097|mar|No tienen nombre.|saber.js
+C1098|nuria|No tienen nombre.|saber.js
+C1099|paco|No tienen nombre.|saber.js
+C1100|pedro|No tienen nombre.|saber.js
+C1101|remedios|No tienen nombre.|saber.js
+C1102|rosa|No tienen nombre.|saber.js
+C1103|salva|No tienen nombre.|saber.js
+C1104|benito|No, gracias.|saber.js
+C1105|carmen|No, gracias.|saber.js
+C1106|duende|No, gracias.|saber.js
+C1107|ines|No, gracias.|saber.js
+C1108|kram|No, gracias.|saber.js
+C1109|luis|No, gracias.|saber.js
+C1110|mar|No, gracias.|saber.js
+C1111|maria|No, gracias.|saber.js
+C1112|nuria|No, gracias.|saber.js
+C1113|paco|No, gracias.|saber.js
+C1114|pedro|No, gracias.|saber.js
+C1115|remedios|No, gracias.|saber.js
+C1116|rosa|No, gracias.|saber.js
+C1117|salva|No, gracias.|saber.js
+C1118|benito|Sí, un poco.|saber.js
+C1119|carmen|Sí, un poco.|saber.js
+C1120|duende|Sí, un poco.|saber.js
+C1121|ines|Sí, un poco.|saber.js
+C1122|kram|Sí, un poco.|saber.js
+C1123|ladron|Sí, un poco.|saber.js
+C1124|luis|Sí, un poco.|saber.js
+C1125|mar|Sí, un poco.|saber.js
+C1126|maria|Sí, un poco.|saber.js
+C1127|nuria|Sí, un poco.|saber.js
+C1128|paco|Sí, un poco.|saber.js
+C1129|pedro|Sí, un poco.|saber.js
+C1130|remedios|Sí, un poco.|saber.js
+C1131|rosa|Sí, un poco.|saber.js
+C1132|benito|Ven a verlo.|saber.js
+C1133|carmen|Ven a verlo.|saber.js
+C1134|duende|Ven a verlo.|saber.js
+C1135|ines|Ven a verlo.|saber.js
+C1136|kram|Ven a verlo.|saber.js
+C1137|ladron|Ven a verlo.|saber.js
+C1138|luis|Ven a verlo.|saber.js
+C1139|maria|Ven a verlo.|saber.js
+C1140|nuria|Ven a verlo.|saber.js
+C1141|paco|Ven a verlo.|saber.js
+C1142|pedro|Ven a verlo.|saber.js
+C1143|remedios|Ven a verlo.|saber.js
+C1144|rosa|Ven a verlo.|saber.js
+C1145|salva|Ven a verlo.|saber.js
+C1146|benito|Desde siempre.|saber.js
+C1147|carmen|Desde siempre.|saber.js
+C1148|duende|Desde siempre.|saber.js
+C1149|ladron|Desde siempre.|saber.js
+C1150|mar|Desde siempre.|saber.js
+C1151|paco|Desde siempre.|saber.js
+C1152|pedro|Desde siempre.|saber.js
+C1153|remedios|Desde siempre.|saber.js
+C1154|rosa|Desde siempre.|saber.js
+C1155|benito|No, no me gusta.|saber.js
+C1156|ines|No, no me gusta.|saber.js
+C1157|kram|No, no me gusta.|saber.js
+C1158|ladron|No, no me gusta.|saber.js
+C1159|paco|No, no me gusta.|saber.js
+C1160|rosa|No, no me gusta.|saber.js
+C1161|ines|Desde hace muchos años.|saber.js
+C1162|kram|Desde hace muchos años.|saber.js
+C1163|luis|Desde hace muchos años.|saber.js
+C1164|maria|Desde hace muchos años.|saber.js
+C1165|nuria|No lo sé.|saber.js
+C1166|remedios|No lo sé.|saber.js
+C1167|salva|No lo sé.|saber.js
+C1168|nuria|Perdona, solo hablo español.|saber.js
+C1169|remedios|Perdona, solo hablo español.|saber.js
+C1170|salva|Perdona, solo hablo español.|saber.js
+C1171|nuria|Sí, claro que hay.|saber.js
+C1172|remedios|Sí, claro que hay.|saber.js
+C1173|salva|Sí, claro que hay.|saber.js
+C1174|nuria|Desde esta primavera.|saber.js
+C1175|salva|Desde esta primavera.|saber.js
+C1176|duende|No, no me gustan.|saber.js
+C1177|ladron|No, no me gustan.|saber.js
+C1178|benito|Sí, soy yo.|saber.js
+# FALA 2: o sąsiadach: kto to, gdzie mieszka (544)
+C1179|benito|Aquí nos conocemos todos.|saber.js
+C1180|carmen|Aquí nos conocemos todos.|saber.js
+C1181|duende|Aquí nos conocemos todos.|saber.js
+C1182|ines|Aquí nos conocemos todos.|saber.js
+C1183|kram|Aquí nos conocemos todos.|saber.js
+C1184|ladron|Aquí nos conocemos todos.|saber.js
+C1185|luis|Aquí nos conocemos todos.|saber.js
+C1186|mar|Aquí nos conocemos todos.|saber.js
+C1187|maria|Aquí nos conocemos todos.|saber.js
+C1188|nuria|Aquí nos conocemos todos.|saber.js
+C1189|paco|Aquí nos conocemos todos.|saber.js
+C1190|pedro|Aquí nos conocemos todos.|saber.js
+C1191|remedios|Aquí nos conocemos todos.|saber.js
+C1192|rosa|Aquí nos conocemos todos.|saber.js
+C1193|salva|Aquí nos conocemos todos.|saber.js
+C1194|benito|Eso pregúntaselo a ella.|saber.js
+C1195|carmen|Eso pregúntaselo a ella.|saber.js
+C1196|duende|Eso pregúntaselo a ella.|saber.js
+C1197|ines|Eso pregúntaselo a ella.|saber.js
+C1198|kram|Eso pregúntaselo a ella.|saber.js
+C1199|ladron|Eso pregúntaselo a ella.|saber.js
+C1200|luis|Eso pregúntaselo a ella.|saber.js
+C1201|mar|Eso pregúntaselo a ella.|saber.js
+C1202|maria|Eso pregúntaselo a ella.|saber.js
+C1203|nuria|Eso pregúntaselo a ella.|saber.js
+C1204|paco|Eso pregúntaselo a ella.|saber.js
+C1205|pedro|Eso pregúntaselo a ella.|saber.js
+C1206|remedios|Eso pregúntaselo a ella.|saber.js
+C1207|rosa|Eso pregúntaselo a ella.|saber.js
+C1208|salva|Eso pregúntaselo a ella.|saber.js
+C1209|benito|Eso pregúntaselo a él.|saber.js
+C1210|carmen|Eso pregúntaselo a él.|saber.js
+C1211|duende|Eso pregúntaselo a él.|saber.js
+C1212|ines|Eso pregúntaselo a él.|saber.js
+C1213|kram|Eso pregúntaselo a él.|saber.js
+C1214|ladron|Eso pregúntaselo a él.|saber.js
+C1215|luis|Eso pregúntaselo a él.|saber.js
+C1216|mar|Eso pregúntaselo a él.|saber.js
+C1217|maria|Eso pregúntaselo a él.|saber.js
+C1218|nuria|Eso pregúntaselo a él.|saber.js
+C1219|paco|Eso pregúntaselo a él.|saber.js
+C1220|pedro|Eso pregúntaselo a él.|saber.js
+C1221|remedios|Eso pregúntaselo a él.|saber.js
+C1222|rosa|Eso pregúntaselo a él.|saber.js
+C1223|salva|Eso pregúntaselo a él.|saber.js
+C1224|benito|Juega todo el día.|saber.js
+C1225|carmen|Juega todo el día.|saber.js
+C1226|duende|Juega todo el día.|saber.js
+C1227|ines|Juega todo el día.|saber.js
+C1228|kram|Juega todo el día.|saber.js
+C1229|ladron|Juega todo el día.|saber.js
+C1230|luis|Juega todo el día.|saber.js
+C1231|mar|Juega todo el día.|saber.js
+C1232|maria|Juega todo el día.|saber.js
+C1233|nuria|Juega todo el día.|saber.js
+C1234|paco|Juega todo el día.|saber.js
+C1235|pedro|Juega todo el día.|saber.js
+C1236|remedios|Juega todo el día.|saber.js
+C1237|rosa|Juega todo el día.|saber.js
+C1238|salva|Juega todo el día.|saber.js
+C1239|benito|Luz hace velas y las vende.|saber.js
+C1240|carmen|Luz hace velas y las vende.|saber.js
+C1241|duende|Luz hace velas y las vende.|saber.js
+C1242|ines|Luz hace velas y las vende.|saber.js
+C1243|kram|Luz hace velas y las vende.|saber.js
+C1244|ladron|Luz hace velas y las vende.|saber.js
+C1245|luis|Luz hace velas y las vende.|saber.js
+C1246|mar|Luz hace velas y las vende.|saber.js
+C1247|maria|Luz hace velas y las vende.|saber.js
+C1248|nuria|Luz hace velas y las vende.|saber.js
+C1249|paco|Luz hace velas y las vende.|saber.js
+C1250|pedro|Luz hace velas y las vende.|saber.js
+C1251|remedios|Luz hace velas y las vende.|saber.js
+C1252|rosa|Luz hace velas y las vende.|saber.js
+C1253|salva|Luz hace velas y las vende.|saber.js
+C1254|benito|Nico va a la escuela.|saber.js
+C1255|carmen|Nico va a la escuela.|saber.js
+C1256|duende|Nico va a la escuela.|saber.js
+C1257|ines|Nico va a la escuela.|saber.js
+C1258|kram|Nico va a la escuela.|saber.js
+C1259|ladron|Nico va a la escuela.|saber.js
+C1260|luis|Nico va a la escuela.|saber.js
+C1261|mar|Nico va a la escuela.|saber.js
+C1262|maria|Nico va a la escuela.|saber.js
+C1263|nuria|Nico va a la escuela.|saber.js
+C1264|paco|Nico va a la escuela.|saber.js
+C1265|pedro|Nico va a la escuela.|saber.js
+C1266|remedios|Nico va a la escuela.|saber.js
+C1267|rosa|Nico va a la escuela.|saber.js
+C1268|salva|Nico va a la escuela.|saber.js
+C1269|benito|No sé dónde está.|saber.js
+C1270|carmen|No sé dónde está.|saber.js
+C1271|duende|No sé dónde está.|saber.js
+C1272|ines|No sé dónde está.|saber.js
+C1273|kram|No sé dónde está.|saber.js
+C1274|ladron|No sé dónde está.|saber.js
+C1275|luis|No sé dónde está.|saber.js
+C1276|mar|No sé dónde está.|saber.js
+C1277|maria|No sé dónde está.|saber.js
+C1278|nuria|No sé dónde está.|saber.js
+C1279|paco|No sé dónde está.|saber.js
+C1280|pedro|No sé dónde está.|saber.js
+C1281|remedios|No sé dónde está.|saber.js
+C1282|rosa|No sé dónde está.|saber.js
+C1283|salva|No sé dónde está.|saber.js
+C1284|benito|Quique va a la escuela y cuenta escalones.|saber.js
+C1285|carmen|Quique va a la escuela y cuenta escalones.|saber.js
+C1286|duende|Quique va a la escuela y cuenta escalones.|saber.js
+C1287|ines|Quique va a la escuela y cuenta escalones.|saber.js
+C1288|kram|Quique va a la escuela y cuenta escalones.|saber.js
+C1289|ladron|Quique va a la escuela y cuenta escalones.|saber.js
+C1290|luis|Quique va a la escuela y cuenta escalones.|saber.js
+C1291|mar|Quique va a la escuela y cuenta escalones.|saber.js
+C1292|maria|Quique va a la escuela y cuenta escalones.|saber.js
+C1293|nuria|Quique va a la escuela y cuenta escalones.|saber.js
+C1294|paco|Quique va a la escuela y cuenta escalones.|saber.js
+C1295|pedro|Quique va a la escuela y cuenta escalones.|saber.js
+C1296|remedios|Quique va a la escuela y cuenta escalones.|saber.js
+C1297|rosa|Quique va a la escuela y cuenta escalones.|saber.js
+C1298|salva|Quique va a la escuela y cuenta escalones.|saber.js
+C1299|benito|Trini es una niña.|saber.js
+C1300|carmen|Trini es una niña.|saber.js
+C1301|duende|Trini es una niña.|saber.js
+C1302|ines|Trini es una niña.|saber.js
+C1303|kram|Trini es una niña.|saber.js
+C1304|ladron|Trini es una niña.|saber.js
+C1305|luis|Trini es una niña.|saber.js
+C1306|mar|Trini es una niña.|saber.js
+C1307|maria|Trini es una niña.|saber.js
+C1308|nuria|Trini es una niña.|saber.js
+C1309|paco|Trini es una niña.|saber.js
+C1310|pedro|Trini es una niña.|saber.js
+C1311|remedios|Trini es una niña.|saber.js
+C1312|rosa|Trini es una niña.|saber.js
+C1313|salva|Trini es una niña.|saber.js
+C1314|benito|Vive en el número diez de la cuesta.|saber.js
+C1315|carmen|Vive en el número diez de la cuesta.|saber.js
+C1316|duende|Vive en el número diez de la cuesta.|saber.js
+C1317|ines|Vive en el número diez de la cuesta.|saber.js
+C1318|kram|Vive en el número diez de la cuesta.|saber.js
+C1319|ladron|Vive en el número diez de la cuesta.|saber.js
+C1320|luis|Vive en el número diez de la cuesta.|saber.js
+C1321|mar|Vive en el número diez de la cuesta.|saber.js
+C1322|maria|Vive en el número diez de la cuesta.|saber.js
+C1323|nuria|Vive en el número diez de la cuesta.|saber.js
+C1324|paco|Vive en el número diez de la cuesta.|saber.js
+C1325|pedro|Vive en el número diez de la cuesta.|saber.js
+C1326|remedios|Vive en el número diez de la cuesta.|saber.js
+C1327|rosa|Vive en el número diez de la cuesta.|saber.js
+C1328|salva|Vive en el número diez de la cuesta.|saber.js
+C1329|benito|Vive en la tienda de las velas.|saber.js
+C1330|carmen|Vive en la tienda de las velas.|saber.js
+C1331|duende|Vive en la tienda de las velas.|saber.js
+C1332|ines|Vive en la tienda de las velas.|saber.js
+C1333|kram|Vive en la tienda de las velas.|saber.js
+C1334|ladron|Vive en la tienda de las velas.|saber.js
+C1335|luis|Vive en la tienda de las velas.|saber.js
+C1336|mar|Vive en la tienda de las velas.|saber.js
+C1337|maria|Vive en la tienda de las velas.|saber.js
+C1338|nuria|Vive en la tienda de las velas.|saber.js
+C1339|paco|Vive en la tienda de las velas.|saber.js
+C1340|pedro|Vive en la tienda de las velas.|saber.js
+C1341|remedios|Vive en la tienda de las velas.|saber.js
+C1342|rosa|Vive en la tienda de las velas.|saber.js
+C1343|salva|Vive en la tienda de las velas.|saber.js
+C1344|benito|Vive enfrente del molino.|saber.js
+C1345|carmen|Vive enfrente del molino.|saber.js
+C1346|duende|Vive enfrente del molino.|saber.js
+C1347|ines|Vive enfrente del molino.|saber.js
+C1348|kram|Vive enfrente del molino.|saber.js
+C1349|ladron|Vive enfrente del molino.|saber.js
+C1350|luis|Vive enfrente del molino.|saber.js
+C1351|mar|Vive enfrente del molino.|saber.js
+C1352|maria|Vive enfrente del molino.|saber.js
+C1353|nuria|Vive enfrente del molino.|saber.js
+C1354|paco|Vive enfrente del molino.|saber.js
+C1355|pedro|Vive enfrente del molino.|saber.js
+C1356|remedios|Vive enfrente del molino.|saber.js
+C1357|rosa|Vive enfrente del molino.|saber.js
+C1358|salva|Vive enfrente del molino.|saber.js
+C1359|carmen|Benito es el molinero.|saber.js
+C1360|duende|Benito es el molinero.|saber.js
+C1361|ines|Benito es el molinero.|saber.js
+C1362|kram|Benito es el molinero.|saber.js
+C1363|ladron|Benito es el molinero.|saber.js
+C1364|luis|Benito es el molinero.|saber.js
+C1365|mar|Benito es el molinero.|saber.js
+C1366|maria|Benito es el molinero.|saber.js
+C1367|nuria|Benito es el molinero.|saber.js
+C1368|paco|Benito es el molinero.|saber.js
+C1369|pedro|Benito es el molinero.|saber.js
+C1370|remedios|Benito es el molinero.|saber.js
+C1371|rosa|Benito es el molinero.|saber.js
+C1372|salva|Benito es el molinero.|saber.js
+C1373|benito|Carmen lleva la casa y las cuentas del molino.|saber.js
+C1374|duende|Carmen lleva la casa y las cuentas del molino.|saber.js
+C1375|ines|Carmen lleva la casa y las cuentas del molino.|saber.js
+C1376|kram|Carmen lleva la casa y las cuentas del molino.|saber.js
+C1377|ladron|Carmen lleva la casa y las cuentas del molino.|saber.js
+C1378|luis|Carmen lleva la casa y las cuentas del molino.|saber.js
+C1379|mar|Carmen lleva la casa y las cuentas del molino.|saber.js
+C1380|maria|Carmen lleva la casa y las cuentas del molino.|saber.js
+C1381|nuria|Carmen lleva la casa y las cuentas del molino.|saber.js
+C1382|paco|Carmen lleva la casa y las cuentas del molino.|saber.js
+C1383|pedro|Carmen lleva la casa y las cuentas del molino.|saber.js
+C1384|remedios|Carmen lleva la casa y las cuentas del molino.|saber.js
+C1385|rosa|Carmen lleva la casa y las cuentas del molino.|saber.js
+C1386|salva|Carmen lleva la casa y las cuentas del molino.|saber.js
+C1387|benito|Duende escucha y luego repite.|saber.js
+C1388|carmen|Duende escucha y luego repite.|saber.js
+C1389|ines|Duende escucha y luego repite.|saber.js
+C1390|kram|Duende escucha y luego repite.|saber.js
+C1391|ladron|Duende escucha y luego repite.|saber.js
+C1392|luis|Duende escucha y luego repite.|saber.js
+C1393|mar|Duende escucha y luego repite.|saber.js
+C1394|maria|Duende escucha y luego repite.|saber.js
+C1395|nuria|Duende escucha y luego repite.|saber.js
+C1396|paco|Duende escucha y luego repite.|saber.js
+C1397|pedro|Duende escucha y luego repite.|saber.js
+C1398|remedios|Duende escucha y luego repite.|saber.js
+C1399|rosa|Duende escucha y luego repite.|saber.js
+C1400|salva|Duende escucha y luego repite.|saber.js
+C1401|benito|El Zorro cuida el reloj de la torre.|saber.js
+C1402|carmen|El Zorro cuida el reloj de la torre.|saber.js
+C1403|duende|El Zorro cuida el reloj de la torre.|saber.js
+C1404|ines|El Zorro cuida el reloj de la torre.|saber.js
+C1405|kram|El Zorro cuida el reloj de la torre.|saber.js
+C1406|luis|El Zorro cuida el reloj de la torre.|saber.js
+C1407|mar|El Zorro cuida el reloj de la torre.|saber.js
+C1408|maria|El Zorro cuida el reloj de la torre.|saber.js
+C1409|nuria|El Zorro cuida el reloj de la torre.|saber.js
+C1410|paco|El Zorro cuida el reloj de la torre.|saber.js
+C1411|pedro|El Zorro cuida el reloj de la torre.|saber.js
+C1412|remedios|El Zorro cuida el reloj de la torre.|saber.js
+C1413|rosa|El Zorro cuida el reloj de la torre.|saber.js
+C1414|salva|El Zorro cuida el reloj de la torre.|saber.js
+C1415|benito|Inés es la cartera.|saber.js
+C1416|carmen|Inés es la cartera.|saber.js
+C1417|duende|Inés es la cartera.|saber.js
+C1418|kram|Inés es la cartera.|saber.js
+C1419|ladron|Inés es la cartera.|saber.js
+C1420|luis|Inés es la cartera.|saber.js
+C1421|mar|Inés es la cartera.|saber.js
+C1422|maria|Inés es la cartera.|saber.js
+C1423|nuria|Inés es la cartera.|saber.js
+C1424|paco|Inés es la cartera.|saber.js
+C1425|pedro|Inés es la cartera.|saber.js
+C1426|remedios|Inés es la cartera.|saber.js
+C1427|rosa|Inés es la cartera.|saber.js
+C1428|salva|Inés es la cartera.|saber.js
+C1429|benito|Lola vende fruta y verdura.|saber.js
+C1430|carmen|Lola vende fruta y verdura.|saber.js
+C1431|duende|Lola vende fruta y verdura.|saber.js
+C1432|ines|Lola vende fruta y verdura.|saber.js
+C1433|ladron|Lola vende fruta y verdura.|saber.js
+C1434|luis|Lola vende fruta y verdura.|saber.js
+C1435|mar|Lola vende fruta y verdura.|saber.js
+C1436|maria|Lola vende fruta y verdura.|saber.js
+C1437|nuria|Lola vende fruta y verdura.|saber.js
+C1438|paco|Lola vende fruta y verdura.|saber.js
+C1439|pedro|Lola vende fruta y verdura.|saber.js
+C1440|remedios|Lola vende fruta y verdura.|saber.js
+C1441|rosa|Lola vende fruta y verdura.|saber.js
+C1442|salva|Lola vende fruta y verdura.|saber.js
+C1443|benito|Luis es el maestro.|saber.js
+C1444|carmen|Luis es el maestro.|saber.js
+C1445|duende|Luis es el maestro.|saber.js
+C1446|ines|Luis es el maestro.|saber.js
+C1447|kram|Luis es el maestro.|saber.js
+C1448|ladron|Luis es el maestro.|saber.js
+C1449|mar|Luis es el maestro.|saber.js
+C1450|maria|Luis es el maestro.|saber.js
+C1451|nuria|Luis es el maestro.|saber.js
+C1452|paco|Luis es el maestro.|saber.js
+C1453|pedro|Luis es el maestro.|saber.js
+C1454|remedios|Luis es el maestro.|saber.js
+C1455|rosa|Luis es el maestro.|saber.js
+C1456|salva|Luis es el maestro.|saber.js
+C1457|benito|Marina es pescadora y cuida el faro.|saber.js
+C1458|carmen|Marina es pescadora y cuida el faro.|saber.js
+C1459|duende|Marina es pescadora y cuida el faro.|saber.js
+C1460|ines|Marina es pescadora y cuida el faro.|saber.js
+C1461|kram|Marina es pescadora y cuida el faro.|saber.js
+C1462|ladron|Marina es pescadora y cuida el faro.|saber.js
+C1463|luis|Marina es pescadora y cuida el faro.|saber.js
+C1464|maria|Marina es pescadora y cuida el faro.|saber.js
+C1465|nuria|Marina es pescadora y cuida el faro.|saber.js
+C1466|paco|Marina es pescadora y cuida el faro.|saber.js
+C1467|pedro|Marina es pescadora y cuida el faro.|saber.js
+C1468|remedios|Marina es pescadora y cuida el faro.|saber.js
+C1469|rosa|Marina es pescadora y cuida el faro.|saber.js
+C1470|salva|Marina es pescadora y cuida el faro.|saber.js
+C1471|benito|María tiene vacas y hace queso.|saber.js
+C1472|carmen|María tiene vacas y hace queso.|saber.js
+C1473|duende|María tiene vacas y hace queso.|saber.js
+C1474|ines|María tiene vacas y hace queso.|saber.js
+C1475|kram|María tiene vacas y hace queso.|saber.js
+C1476|ladron|María tiene vacas y hace queso.|saber.js
+C1477|luis|María tiene vacas y hace queso.|saber.js
+C1478|mar|María tiene vacas y hace queso.|saber.js
+C1479|nuria|María tiene vacas y hace queso.|saber.js
+C1480|paco|María tiene vacas y hace queso.|saber.js
+C1481|pedro|María tiene vacas y hace queso.|saber.js
+C1482|remedios|María tiene vacas y hace queso.|saber.js
+C1483|rosa|María tiene vacas y hace queso.|saber.js
+C1484|salva|María tiene vacas y hace queso.|saber.js
+C1485|benito|Nuria hace punto: jerséis y gorros.|saber.js
+C1486|carmen|Nuria hace punto: jerséis y gorros.|saber.js
+C1487|duende|Nuria hace punto: jerséis y gorros.|saber.js
+C1488|ines|Nuria hace punto: jerséis y gorros.|saber.js
+C1489|kram|Nuria hace punto: jerséis y gorros.|saber.js
+C1490|ladron|Nuria hace punto: jerséis y gorros.|saber.js
+C1491|luis|Nuria hace punto: jerséis y gorros.|saber.js
+C1492|mar|Nuria hace punto: jerséis y gorros.|saber.js
+C1493|maria|Nuria hace punto: jerséis y gorros.|saber.js
+C1494|paco|Nuria hace punto: jerséis y gorros.|saber.js
+C1495|pedro|Nuria hace punto: jerséis y gorros.|saber.js
+C1496|remedios|Nuria hace punto: jerséis y gorros.|saber.js
+C1497|rosa|Nuria hace punto: jerséis y gorros.|saber.js
+C1498|salva|Nuria hace punto: jerséis y gorros.|saber.js
+C1499|benito|Paco es el panadero.|saber.js
+C1500|carmen|Paco es el panadero.|saber.js
+C1501|duende|Paco es el panadero.|saber.js
+C1502|ines|Paco es el panadero.|saber.js
+C1503|kram|Paco es el panadero.|saber.js
+C1504|ladron|Paco es el panadero.|saber.js
+C1505|luis|Paco es el panadero.|saber.js
+C1506|mar|Paco es el panadero.|saber.js
+C1507|maria|Paco es el panadero.|saber.js
+C1508|nuria|Paco es el panadero.|saber.js
+C1509|pedro|Paco es el panadero.|saber.js
+C1510|remedios|Paco es el panadero.|saber.js
+C1511|rosa|Paco es el panadero.|saber.js
+C1512|salva|Paco es el panadero.|saber.js
+C1513|benito|Pedro es el carpintero.|saber.js
+C1514|carmen|Pedro es el carpintero.|saber.js
+C1515|duende|Pedro es el carpintero.|saber.js
+C1516|ines|Pedro es el carpintero.|saber.js
+C1517|kram|Pedro es el carpintero.|saber.js
+C1518|ladron|Pedro es el carpintero.|saber.js
+C1519|luis|Pedro es el carpintero.|saber.js
+C1520|mar|Pedro es el carpintero.|saber.js
+C1521|maria|Pedro es el carpintero.|saber.js
+C1522|nuria|Pedro es el carpintero.|saber.js
+C1523|paco|Pedro es el carpintero.|saber.js
+C1524|remedios|Pedro es el carpintero.|saber.js
+C1525|rosa|Pedro es el carpintero.|saber.js
+C1526|salva|Pedro es el carpintero.|saber.js
+C1527|benito|Remedios remienda redes.|saber.js
+C1528|carmen|Remedios remienda redes.|saber.js
+C1529|duende|Remedios remienda redes.|saber.js
+C1530|ines|Remedios remienda redes.|saber.js
+C1531|kram|Remedios remienda redes.|saber.js
+C1532|ladron|Remedios remienda redes.|saber.js
+C1533|luis|Remedios remienda redes.|saber.js
+C1534|mar|Remedios remienda redes.|saber.js
+C1535|maria|Remedios remienda redes.|saber.js
+C1536|nuria|Remedios remienda redes.|saber.js
+C1537|paco|Remedios remienda redes.|saber.js
+C1538|pedro|Remedios remienda redes.|saber.js
+C1539|rosa|Remedios remienda redes.|saber.js
+C1540|salva|Remedios remienda redes.|saber.js
+C1541|benito|Rosa cose, cocina y cuida el jardín.|saber.js
+C1542|carmen|Rosa cose, cocina y cuida el jardín.|saber.js
+C1543|duende|Rosa cose, cocina y cuida el jardín.|saber.js
+C1544|ines|Rosa cose, cocina y cuida el jardín.|saber.js
+C1545|kram|Rosa cose, cocina y cuida el jardín.|saber.js
+C1546|ladron|Rosa cose, cocina y cuida el jardín.|saber.js
+C1547|luis|Rosa cose, cocina y cuida el jardín.|saber.js
+C1548|mar|Rosa cose, cocina y cuida el jardín.|saber.js
+C1549|maria|Rosa cose, cocina y cuida el jardín.|saber.js
+C1550|nuria|Rosa cose, cocina y cuida el jardín.|saber.js
+C1551|paco|Rosa cose, cocina y cuida el jardín.|saber.js
+C1552|pedro|Rosa cose, cocina y cuida el jardín.|saber.js
+C1553|remedios|Rosa cose, cocina y cuida el jardín.|saber.js
+C1554|salva|Rosa cose, cocina y cuida el jardín.|saber.js
+C1555|benito|Salvador cría palomas y arregla máquinas.|saber.js
+C1556|carmen|Salvador cría palomas y arregla máquinas.|saber.js
+C1557|duende|Salvador cría palomas y arregla máquinas.|saber.js
+C1558|ines|Salvador cría palomas y arregla máquinas.|saber.js
+C1559|kram|Salvador cría palomas y arregla máquinas.|saber.js
+C1560|ladron|Salvador cría palomas y arregla máquinas.|saber.js
+C1561|luis|Salvador cría palomas y arregla máquinas.|saber.js
+C1562|mar|Salvador cría palomas y arregla máquinas.|saber.js
+C1563|maria|Salvador cría palomas y arregla máquinas.|saber.js
+C1564|nuria|Salvador cría palomas y arregla máquinas.|saber.js
+C1565|paco|Salvador cría palomas y arregla máquinas.|saber.js
+C1566|pedro|Salvador cría palomas y arregla máquinas.|saber.js
+C1567|remedios|Salvador cría palomas y arregla máquinas.|saber.js
+C1568|rosa|Salvador cría palomas y arregla máquinas.|saber.js
+C1569|benito|Vive al lado del establo.|saber.js
+C1570|carmen|Vive al lado del establo.|saber.js
+C1571|duende|Vive al lado del establo.|saber.js
+C1572|ines|Vive al lado del establo.|saber.js
+C1573|kram|Vive al lado del establo.|saber.js
+C1574|ladron|Vive al lado del establo.|saber.js
+C1575|luis|Vive al lado del establo.|saber.js
+C1576|mar|Vive al lado del establo.|saber.js
+C1577|nuria|Vive al lado del establo.|saber.js
+C1578|paco|Vive al lado del establo.|saber.js
+C1579|pedro|Vive al lado del establo.|saber.js
+C1580|remedios|Vive al lado del establo.|saber.js
+C1581|rosa|Vive al lado del establo.|saber.js
+C1582|salva|Vive al lado del establo.|saber.js
+C1583|benito|Vive cerca del mercado.|saber.js
+C1584|carmen|Vive cerca del mercado.|saber.js
+C1585|duende|Vive cerca del mercado.|saber.js
+C1586|ines|Vive cerca del mercado.|saber.js
+C1587|ladron|Vive cerca del mercado.|saber.js
+C1588|luis|Vive cerca del mercado.|saber.js
+C1589|mar|Vive cerca del mercado.|saber.js
+C1590|maria|Vive cerca del mercado.|saber.js
+C1591|nuria|Vive cerca del mercado.|saber.js
+C1592|paco|Vive cerca del mercado.|saber.js
+C1593|pedro|Vive cerca del mercado.|saber.js
+C1594|remedios|Vive cerca del mercado.|saber.js
+C1595|rosa|Vive cerca del mercado.|saber.js
+C1596|salva|Vive cerca del mercado.|saber.js
+C1597|benito|Vive debajo de la torre.|saber.js
+C1598|carmen|Vive debajo de la torre.|saber.js
+C1599|duende|Vive debajo de la torre.|saber.js
+C1600|ines|Vive debajo de la torre.|saber.js
+C1601|kram|Vive debajo de la torre.|saber.js
+C1602|luis|Vive debajo de la torre.|saber.js
+C1603|mar|Vive debajo de la torre.|saber.js
+C1604|maria|Vive debajo de la torre.|saber.js
+C1605|nuria|Vive debajo de la torre.|saber.js
+C1606|paco|Vive debajo de la torre.|saber.js
+C1607|pedro|Vive debajo de la torre.|saber.js
+C1608|remedios|Vive debajo de la torre.|saber.js
+C1609|rosa|Vive debajo de la torre.|saber.js
+C1610|salva|Vive debajo de la torre.|saber.js
+C1611|benito|Vive detrás de la escuela.|saber.js
+C1612|carmen|Vive detrás de la escuela.|saber.js
+C1613|duende|Vive detrás de la escuela.|saber.js
+C1614|ines|Vive detrás de la escuela.|saber.js
+C1615|kram|Vive detrás de la escuela.|saber.js
+C1616|ladron|Vive detrás de la escuela.|saber.js
+C1617|mar|Vive detrás de la escuela.|saber.js
+C1618|maria|Vive detrás de la escuela.|saber.js
+C1619|nuria|Vive detrás de la escuela.|saber.js
+C1620|paco|Vive detrás de la escuela.|saber.js
+C1621|pedro|Vive detrás de la escuela.|saber.js
+C1622|remedios|Vive detrás de la escuela.|saber.js
+C1623|rosa|Vive detrás de la escuela.|saber.js
+C1624|salva|Vive detrás de la escuela.|saber.js
+C1625|benito|Vive en el número cinco de la cuesta.|saber.js
+C1626|carmen|Vive en el número cinco de la cuesta.|saber.js
+C1627|duende|Vive en el número cinco de la cuesta.|saber.js
+C1628|ines|Vive en el número cinco de la cuesta.|saber.js
+C1629|kram|Vive en el número cinco de la cuesta.|saber.js
+C1630|ladron|Vive en el número cinco de la cuesta.|saber.js
+C1631|luis|Vive en el número cinco de la cuesta.|saber.js
+C1632|mar|Vive en el número cinco de la cuesta.|saber.js
+C1633|maria|Vive en el número cinco de la cuesta.|saber.js
+C1634|nuria|Vive en el número cinco de la cuesta.|saber.js
+C1635|paco|Vive en el número cinco de la cuesta.|saber.js
+C1636|pedro|Vive en el número cinco de la cuesta.|saber.js
+C1637|rosa|Vive en el número cinco de la cuesta.|saber.js
+C1638|salva|Vive en el número cinco de la cuesta.|saber.js
+C1639|benito|Vive en el taller.|saber.js
+C1640|carmen|Vive en el taller.|saber.js
+C1641|duende|Vive en el taller.|saber.js
+C1642|ines|Vive en el taller.|saber.js
+C1643|kram|Vive en el taller.|saber.js
+C1644|ladron|Vive en el taller.|saber.js
+C1645|luis|Vive en el taller.|saber.js
+C1646|mar|Vive en el taller.|saber.js
+C1647|maria|Vive en el taller.|saber.js
+C1648|nuria|Vive en el taller.|saber.js
+C1649|paco|Vive en el taller.|saber.js
+C1650|remedios|Vive en el taller.|saber.js
+C1651|rosa|Vive en el taller.|saber.js
+C1652|salva|Vive en el taller.|saber.js
+C1653|benito|Vive en la cabaña del puerto.|saber.js
+C1654|carmen|Vive en la cabaña del puerto.|saber.js
+C1655|duende|Vive en la cabaña del puerto.|saber.js
+C1656|ines|Vive en la cabaña del puerto.|saber.js
+C1657|kram|Vive en la cabaña del puerto.|saber.js
+C1658|ladron|Vive en la cabaña del puerto.|saber.js
+C1659|luis|Vive en la cabaña del puerto.|saber.js
+C1660|maria|Vive en la cabaña del puerto.|saber.js
+C1661|nuria|Vive en la cabaña del puerto.|saber.js
+C1662|paco|Vive en la cabaña del puerto.|saber.js
+C1663|pedro|Vive en la cabaña del puerto.|saber.js
+C1664|remedios|Vive en la cabaña del puerto.|saber.js
+C1665|rosa|Vive en la cabaña del puerto.|saber.js
+C1666|salva|Vive en la cabaña del puerto.|saber.js
+C1667|benito|Vive en la casa blanca del jardín.|saber.js
+C1668|carmen|Vive en la casa blanca del jardín.|saber.js
+C1669|duende|Vive en la casa blanca del jardín.|saber.js
+C1670|ines|Vive en la casa blanca del jardín.|saber.js
+C1671|kram|Vive en la casa blanca del jardín.|saber.js
+C1672|ladron|Vive en la casa blanca del jardín.|saber.js
+C1673|luis|Vive en la casa blanca del jardín.|saber.js
+C1674|mar|Vive en la casa blanca del jardín.|saber.js
+C1675|maria|Vive en la casa blanca del jardín.|saber.js
+C1676|nuria|Vive en la casa blanca del jardín.|saber.js
+C1677|paco|Vive en la casa blanca del jardín.|saber.js
+C1678|pedro|Vive en la casa blanca del jardín.|saber.js
+C1679|remedios|Vive en la casa blanca del jardín.|saber.js
+C1680|salva|Vive en la casa blanca del jardín.|saber.js
+C1681|benito|Vive en la casa vacía.|saber.js
+C1682|carmen|Vive en la casa vacía.|saber.js
+C1683|ines|Vive en la casa vacía.|saber.js
+C1684|kram|Vive en la casa vacía.|saber.js
+C1685|ladron|Vive en la casa vacía.|saber.js
+C1686|luis|Vive en la casa vacía.|saber.js
+C1687|mar|Vive en la casa vacía.|saber.js
+C1688|maria|Vive en la casa vacía.|saber.js
+C1689|nuria|Vive en la casa vacía.|saber.js
+C1690|paco|Vive en la casa vacía.|saber.js
+C1691|pedro|Vive en la casa vacía.|saber.js
+C1692|remedios|Vive en la casa vacía.|saber.js
+C1693|rosa|Vive en la casa vacía.|saber.js
+C1694|salva|Vive en la casa vacía.|saber.js
+C1695|benito|Vive encima de Correos.|saber.js
+C1696|carmen|Vive encima de Correos.|saber.js
+C1697|duende|Vive encima de Correos.|saber.js
+C1698|kram|Vive encima de Correos.|saber.js
+C1699|ladron|Vive encima de Correos.|saber.js
+C1700|luis|Vive encima de Correos.|saber.js
+C1701|mar|Vive encima de Correos.|saber.js
+C1702|maria|Vive encima de Correos.|saber.js
+C1703|nuria|Vive encima de Correos.|saber.js
+C1704|paco|Vive encima de Correos.|saber.js
+C1705|pedro|Vive encima de Correos.|saber.js
+C1706|remedios|Vive encima de Correos.|saber.js
+C1707|rosa|Vive encima de Correos.|saber.js
+C1708|salva|Vive encima de Correos.|saber.js
+C1709|benito|Vive encima de la panadería.|saber.js
+C1710|carmen|Vive encima de la panadería.|saber.js
+C1711|duende|Vive encima de la panadería.|saber.js
+C1712|ines|Vive encima de la panadería.|saber.js
+C1713|kram|Vive encima de la panadería.|saber.js
+C1714|ladron|Vive encima de la panadería.|saber.js
+C1715|luis|Vive encima de la panadería.|saber.js
+C1716|mar|Vive encima de la panadería.|saber.js
+C1717|maria|Vive encima de la panadería.|saber.js
+C1718|nuria|Vive encima de la panadería.|saber.js
+C1719|pedro|Vive encima de la panadería.|saber.js
+C1720|remedios|Vive encima de la panadería.|saber.js
+C1721|rosa|Vive encima de la panadería.|saber.js
+C1722|salva|Vive encima de la panadería.|saber.js
+# FALA 3: o sąsiadach: wiek, charakter, upodobania (421)
+C1723|benito|Es muy alegre.|saber.js
+C1724|carmen|Es muy alegre.|saber.js
+C1725|duende|Es muy alegre.|saber.js
+C1726|ines|Es muy alegre.|saber.js
+C1727|kram|Es muy alegre.|saber.js
+C1728|ladron|Es muy alegre.|saber.js
+C1729|luis|Es muy alegre.|saber.js
+C1730|mar|Es muy alegre.|saber.js
+C1731|maria|Es muy alegre.|saber.js
+C1732|nuria|Es muy alegre.|saber.js
+C1733|paco|Es muy alegre.|saber.js
+C1734|pedro|Es muy alegre.|saber.js
+C1735|remedios|Es muy alegre.|saber.js
+C1736|rosa|Es muy alegre.|saber.js
+C1737|salva|Es muy alegre.|saber.js
+C1738|benito|Está bien, como siempre.|saber.js
+C1739|carmen|Está bien, como siempre.|saber.js
+C1740|duende|Está bien, como siempre.|saber.js
+C1741|ines|Está bien, como siempre.|saber.js
+C1742|kram|Está bien, como siempre.|saber.js
+C1743|ladron|Está bien, como siempre.|saber.js
+C1744|luis|Está bien, como siempre.|saber.js
+C1745|mar|Está bien, como siempre.|saber.js
+C1746|maria|Está bien, como siempre.|saber.js
+C1747|nuria|Está bien, como siempre.|saber.js
+C1748|paco|Está bien, como siempre.|saber.js
+C1749|pedro|Está bien, como siempre.|saber.js
+C1750|remedios|Está bien, como siempre.|saber.js
+C1751|rosa|Está bien, como siempre.|saber.js
+C1752|salva|Está bien, como siempre.|saber.js
+C1753|benito|Nadie lo sabe.|saber.js
+C1754|carmen|Nadie lo sabe.|saber.js
+C1755|duende|Nadie lo sabe.|saber.js
+C1756|ines|Nadie lo sabe.|saber.js
+C1757|kram|Nadie lo sabe.|saber.js
+C1758|ladron|Nadie lo sabe.|saber.js
+C1759|luis|Nadie lo sabe.|saber.js
+C1760|mar|Nadie lo sabe.|saber.js
+C1761|maria|Nadie lo sabe.|saber.js
+C1762|nuria|Nadie lo sabe.|saber.js
+C1763|paco|Nadie lo sabe.|saber.js
+C1764|pedro|Nadie lo sabe.|saber.js
+C1765|remedios|Nadie lo sabe.|saber.js
+C1766|rosa|Nadie lo sabe.|saber.js
+C1767|salva|Nadie lo sabe.|saber.js
+C1768|benito|No, no está casada.|saber.js
+C1769|carmen|No, no está casada.|saber.js
+C1770|duende|No, no está casada.|saber.js
+C1771|ines|No, no está casada.|saber.js
+C1772|kram|No, no está casada.|saber.js
+C1773|ladron|No, no está casada.|saber.js
+C1774|luis|No, no está casada.|saber.js
+C1775|mar|No, no está casada.|saber.js
+C1776|maria|No, no está casada.|saber.js
+C1777|nuria|No, no está casada.|saber.js
+C1778|paco|No, no está casada.|saber.js
+C1779|pedro|No, no está casada.|saber.js
+C1780|remedios|No, no está casada.|saber.js
+C1781|rosa|No, no está casada.|saber.js
+C1782|salva|No, no está casada.|saber.js
+C1783|benito|No, no está casado.|saber.js
+C1784|carmen|No, no está casado.|saber.js
+C1785|duende|No, no está casado.|saber.js
+C1786|ines|No, no está casado.|saber.js
+C1787|kram|No, no está casado.|saber.js
+C1788|ladron|No, no está casado.|saber.js
+C1789|luis|No, no está casado.|saber.js
+C1790|mar|No, no está casado.|saber.js
+C1791|maria|No, no está casado.|saber.js
+C1792|nuria|No, no está casado.|saber.js
+C1793|paco|No, no está casado.|saber.js
+C1794|pedro|No, no está casado.|saber.js
+C1795|remedios|No, no está casado.|saber.js
+C1796|rosa|No, no está casado.|saber.js
+C1797|salva|No, no está casado.|saber.js
+C1798|benito|No, no le gusta.|saber.js
+C1799|carmen|No, no le gusta.|saber.js
+C1800|duende|No, no le gusta.|saber.js
+C1801|ines|No, no le gusta.|saber.js
+C1802|kram|No, no le gusta.|saber.js
+C1803|ladron|No, no le gusta.|saber.js
+C1804|luis|No, no le gusta.|saber.js
+C1805|mar|No, no le gusta.|saber.js
+C1806|maria|No, no le gusta.|saber.js
+C1807|nuria|No, no le gusta.|saber.js
+C1808|paco|No, no le gusta.|saber.js
+C1809|pedro|No, no le gusta.|saber.js
+C1810|remedios|No, no le gusta.|saber.js
+C1811|rosa|No, no le gusta.|saber.js
+C1812|salva|No, no le gusta.|saber.js
+C1813|benito|No, no tiene hijos.|saber.js
+C1814|carmen|No, no tiene hijos.|saber.js
+C1815|duende|No, no tiene hijos.|saber.js
+C1816|ines|No, no tiene hijos.|saber.js
+C1817|kram|No, no tiene hijos.|saber.js
+C1818|ladron|No, no tiene hijos.|saber.js
+C1819|luis|No, no tiene hijos.|saber.js
+C1820|mar|No, no tiene hijos.|saber.js
+C1821|maria|No, no tiene hijos.|saber.js
+C1822|nuria|No, no tiene hijos.|saber.js
+C1823|paco|No, no tiene hijos.|saber.js
+C1824|pedro|No, no tiene hijos.|saber.js
+C1825|remedios|No, no tiene hijos.|saber.js
+C1826|rosa|No, no tiene hijos.|saber.js
+C1827|salva|No, no tiene hijos.|saber.js
+C1828|benito|Sí, claro que tiene.|saber.js
+C1829|carmen|Sí, claro que tiene.|saber.js
+C1830|duende|Sí, claro que tiene.|saber.js
+C1831|ines|Sí, claro que tiene.|saber.js
+C1832|kram|Sí, claro que tiene.|saber.js
+C1833|ladron|Sí, claro que tiene.|saber.js
+C1834|luis|Sí, claro que tiene.|saber.js
+C1835|mar|Sí, claro que tiene.|saber.js
+C1836|maria|Sí, claro que tiene.|saber.js
+C1837|nuria|Sí, claro que tiene.|saber.js
+C1838|paco|Sí, claro que tiene.|saber.js
+C1839|pedro|Sí, claro que tiene.|saber.js
+C1840|remedios|Sí, claro que tiene.|saber.js
+C1841|rosa|Sí, claro que tiene.|saber.js
+C1842|salva|Sí, claro que tiene.|saber.js
+C1843|benito|Sí, le gusta mucho.|saber.js
+C1844|carmen|Sí, le gusta mucho.|saber.js
+C1845|duende|Sí, le gusta mucho.|saber.js
+C1846|ines|Sí, le gusta mucho.|saber.js
+C1847|kram|Sí, le gusta mucho.|saber.js
+C1848|ladron|Sí, le gusta mucho.|saber.js
+C1849|luis|Sí, le gusta mucho.|saber.js
+C1850|mar|Sí, le gusta mucho.|saber.js
+C1851|maria|Sí, le gusta mucho.|saber.js
+C1852|nuria|Sí, le gusta mucho.|saber.js
+C1853|paco|Sí, le gusta mucho.|saber.js
+C1854|pedro|Sí, le gusta mucho.|saber.js
+C1855|remedios|Sí, le gusta mucho.|saber.js
+C1856|rosa|Sí, le gusta mucho.|saber.js
+C1857|salva|Sí, le gusta mucho.|saber.js
+C1858|benito|Tiene casi cuarenta años.|saber.js
+C1859|carmen|Tiene casi cuarenta años.|saber.js
+C1860|duende|Tiene casi cuarenta años.|saber.js
+C1861|ines|Tiene casi cuarenta años.|saber.js
+C1862|kram|Tiene casi cuarenta años.|saber.js
+C1863|ladron|Tiene casi cuarenta años.|saber.js
+C1864|luis|Tiene casi cuarenta años.|saber.js
+C1865|mar|Tiene casi cuarenta años.|saber.js
+C1866|maria|Tiene casi cuarenta años.|saber.js
+C1867|nuria|Tiene casi cuarenta años.|saber.js
+C1868|paco|Tiene casi cuarenta años.|saber.js
+C1869|pedro|Tiene casi cuarenta años.|saber.js
+C1870|remedios|Tiene casi cuarenta años.|saber.js
+C1871|rosa|Tiene casi cuarenta años.|saber.js
+C1872|salva|Tiene casi cuarenta años.|saber.js
+C1873|benito|Tiene nueve años.|saber.js
+C1874|carmen|Tiene nueve años.|saber.js
+C1875|duende|Tiene nueve años.|saber.js
+C1876|ines|Tiene nueve años.|saber.js
+C1877|kram|Tiene nueve años.|saber.js
+C1878|ladron|Tiene nueve años.|saber.js
+C1879|luis|Tiene nueve años.|saber.js
+C1880|mar|Tiene nueve años.|saber.js
+C1881|maria|Tiene nueve años.|saber.js
+C1882|nuria|Tiene nueve años.|saber.js
+C1883|paco|Tiene nueve años.|saber.js
+C1884|pedro|Tiene nueve años.|saber.js
+C1885|remedios|Tiene nueve años.|saber.js
+C1886|rosa|Tiene nueve años.|saber.js
+C1887|salva|Tiene nueve años.|saber.js
+C1888|benito|Tiene once años.|saber.js
+C1889|carmen|Tiene once años.|saber.js
+C1890|duende|Tiene once años.|saber.js
+C1891|ines|Tiene once años.|saber.js
+C1892|kram|Tiene once años.|saber.js
+C1893|ladron|Tiene once años.|saber.js
+C1894|luis|Tiene once años.|saber.js
+C1895|mar|Tiene once años.|saber.js
+C1896|maria|Tiene once años.|saber.js
+C1897|nuria|Tiene once años.|saber.js
+C1898|paco|Tiene once años.|saber.js
+C1899|pedro|Tiene once años.|saber.js
+C1900|remedios|Tiene once años.|saber.js
+C1901|rosa|Tiene once años.|saber.js
+C1902|salva|Tiene once años.|saber.js
+C1903|benito|Tiene seis años.|saber.js
+C1904|carmen|Tiene seis años.|saber.js
+C1905|duende|Tiene seis años.|saber.js
+C1906|ines|Tiene seis años.|saber.js
+C1907|kram|Tiene seis años.|saber.js
+C1908|ladron|Tiene seis años.|saber.js
+C1909|luis|Tiene seis años.|saber.js
+C1910|mar|Tiene seis años.|saber.js
+C1911|maria|Tiene seis años.|saber.js
+C1912|nuria|Tiene seis años.|saber.js
+C1913|paco|Tiene seis años.|saber.js
+C1914|pedro|Tiene seis años.|saber.js
+C1915|remedios|Tiene seis años.|saber.js
+C1916|rosa|Tiene seis años.|saber.js
+C1917|salva|Tiene seis años.|saber.js
+C1918|benito|Tiene unos cuarenta años.|saber.js
+C1919|carmen|Tiene unos cuarenta años.|saber.js
+C1920|duende|Tiene unos cuarenta años.|saber.js
+C1921|ines|Tiene unos cuarenta años.|saber.js
+C1922|kram|Tiene unos cuarenta años.|saber.js
+C1923|ladron|Tiene unos cuarenta años.|saber.js
+C1924|luis|Tiene unos cuarenta años.|saber.js
+C1925|mar|Tiene unos cuarenta años.|saber.js
+C1926|maria|Tiene unos cuarenta años.|saber.js
+C1927|nuria|Tiene unos cuarenta años.|saber.js
+C1928|paco|Tiene unos cuarenta años.|saber.js
+C1929|pedro|Tiene unos cuarenta años.|saber.js
+C1930|remedios|Tiene unos cuarenta años.|saber.js
+C1931|rosa|Tiene unos cuarenta años.|saber.js
+C1932|salva|Tiene unos cuarenta años.|saber.js
+C1933|benito|Tiene unos sesenta años.|saber.js
+C1934|carmen|Tiene unos sesenta años.|saber.js
+C1935|duende|Tiene unos sesenta años.|saber.js
+C1936|ines|Tiene unos sesenta años.|saber.js
+C1937|kram|Tiene unos sesenta años.|saber.js
+C1938|ladron|Tiene unos sesenta años.|saber.js
+C1939|luis|Tiene unos sesenta años.|saber.js
+C1940|mar|Tiene unos sesenta años.|saber.js
+C1941|maria|Tiene unos sesenta años.|saber.js
+C1942|nuria|Tiene unos sesenta años.|saber.js
+C1943|paco|Tiene unos sesenta años.|saber.js
+C1944|pedro|Tiene unos sesenta años.|saber.js
+C1945|remedios|Tiene unos sesenta años.|saber.js
+C1946|rosa|Tiene unos sesenta años.|saber.js
+C1947|salva|Tiene unos sesenta años.|saber.js
+C1948|benito|Tiene unos treinta años.|saber.js
+C1949|carmen|Tiene unos treinta años.|saber.js
+C1950|duende|Tiene unos treinta años.|saber.js
+C1951|ines|Tiene unos treinta años.|saber.js
+C1952|kram|Tiene unos treinta años.|saber.js
+C1953|ladron|Tiene unos treinta años.|saber.js
+C1954|luis|Tiene unos treinta años.|saber.js
+C1955|mar|Tiene unos treinta años.|saber.js
+C1956|maria|Tiene unos treinta años.|saber.js
+C1957|nuria|Tiene unos treinta años.|saber.js
+C1958|paco|Tiene unos treinta años.|saber.js
+C1959|pedro|Tiene unos treinta años.|saber.js
+C1960|remedios|Tiene unos treinta años.|saber.js
+C1961|rosa|Tiene unos treinta años.|saber.js
+C1962|salva|Tiene unos treinta años.|saber.js
+C1963|benito|Trabaja mucho.|saber.js
+C1964|carmen|Trabaja mucho.|saber.js
+C1965|duende|Trabaja mucho.|saber.js
+C1966|ines|Trabaja mucho.|saber.js
+C1967|kram|Trabaja mucho.|saber.js
+C1968|ladron|Trabaja mucho.|saber.js
+C1969|luis|Trabaja mucho.|saber.js
+C1970|mar|Trabaja mucho.|saber.js
+C1971|maria|Trabaja mucho.|saber.js
+C1972|nuria|Trabaja mucho.|saber.js
+C1973|paco|Trabaja mucho.|saber.js
+C1974|pedro|Trabaja mucho.|saber.js
+C1975|remedios|Trabaja mucho.|saber.js
+C1976|rosa|Trabaja mucho.|saber.js
+C1977|salva|Trabaja mucho.|saber.js
+C1978|benito|No es de aquí.|saber.js
+C1979|carmen|No es de aquí.|saber.js
+C1980|duende|No es de aquí.|saber.js
+C1981|ines|No es de aquí.|saber.js
+C1982|kram|No es de aquí.|saber.js
+C1983|ladron|No es de aquí.|saber.js
+C1984|mar|No es de aquí.|saber.js
+C1985|maria|No es de aquí.|saber.js
+C1986|nuria|No es de aquí.|saber.js
+C1987|paco|No es de aquí.|saber.js
+C1988|pedro|No es de aquí.|saber.js
+C1989|remedios|No es de aquí.|saber.js
+C1990|rosa|No es de aquí.|saber.js
+C1991|salva|No es de aquí.|saber.js
+C1992|benito|No, no tiene.|saber.js
+C1993|carmen|No, no tiene.|saber.js
+C1994|duende|No, no tiene.|saber.js
+C1995|ines|No, no tiene.|saber.js
+C1996|ladron|No, no tiene.|saber.js
+C1997|luis|No, no tiene.|saber.js
+C1998|mar|No, no tiene.|saber.js
+C1999|maria|No, no tiene.|saber.js
+C2000|nuria|No, no tiene.|saber.js
+C2001|paco|No, no tiene.|saber.js
+C2002|pedro|No, no tiene.|saber.js
+C2003|remedios|No, no tiene.|saber.js
+C2004|rosa|No, no tiene.|saber.js
+C2005|salva|No, no tiene.|saber.js
+C2006|carmen|Pregunta mucho.|saber.js
+C2007|duende|Pregunta mucho.|saber.js
+C2008|ines|Pregunta mucho.|saber.js
+C2009|kram|Pregunta mucho.|saber.js
+C2010|ladron|Pregunta mucho.|saber.js
+C2011|luis|Pregunta mucho.|saber.js
+C2012|mar|Pregunta mucho.|saber.js
+C2013|maria|Pregunta mucho.|saber.js
+C2014|nuria|Pregunta mucho.|saber.js
+C2015|paco|Pregunta mucho.|saber.js
+C2016|pedro|Pregunta mucho.|saber.js
+C2017|remedios|Pregunta mucho.|saber.js
+C2018|rosa|Pregunta mucho.|saber.js
+C2019|salva|Pregunta mucho.|saber.js
+C2020|benito|Tiene casi cincuenta años.|saber.js
+C2021|carmen|Tiene casi cincuenta años.|saber.js
+C2022|duende|Tiene casi cincuenta años.|saber.js
+C2023|ines|Tiene casi cincuenta años.|saber.js
+C2024|kram|Tiene casi cincuenta años.|saber.js
+C2025|ladron|Tiene casi cincuenta años.|saber.js
+C2026|luis|Tiene casi cincuenta años.|saber.js
+C2027|mar|Tiene casi cincuenta años.|saber.js
+C2028|maria|Tiene casi cincuenta años.|saber.js
+C2029|nuria|Tiene casi cincuenta años.|saber.js
+C2030|pedro|Tiene casi cincuenta años.|saber.js
+C2031|remedios|Tiene casi cincuenta años.|saber.js
+C2032|rosa|Tiene casi cincuenta años.|saber.js
+C2033|salva|Tiene casi cincuenta años.|saber.js
+C2034|benito|Tiene más de cincuenta años.|saber.js
+C2035|carmen|Tiene más de cincuenta años.|saber.js
+C2036|duende|Tiene más de cincuenta años.|saber.js
+C2037|ines|Tiene más de cincuenta años.|saber.js
+C2038|kram|Tiene más de cincuenta años.|saber.js
+C2039|ladron|Tiene más de cincuenta años.|saber.js
+C2040|mar|Tiene más de cincuenta años.|saber.js
+C2041|maria|Tiene más de cincuenta años.|saber.js
+C2042|nuria|Tiene más de cincuenta años.|saber.js
+C2043|paco|Tiene más de cincuenta años.|saber.js
+C2044|pedro|Tiene más de cincuenta años.|saber.js
+C2045|remedios|Tiene más de cincuenta años.|saber.js
+C2046|rosa|Tiene más de cincuenta años.|saber.js
+C2047|salva|Tiene más de cincuenta años.|saber.js
+C2048|benito|Tiene más de setenta años.|saber.js
+C2049|carmen|Tiene más de setenta años.|saber.js
+C2050|duende|Tiene más de setenta años.|saber.js
+C2051|ines|Tiene más de setenta años.|saber.js
+C2052|kram|Tiene más de setenta años.|saber.js
+C2053|ladron|Tiene más de setenta años.|saber.js
+C2054|luis|Tiene más de setenta años.|saber.js
+C2055|mar|Tiene más de setenta años.|saber.js
+C2056|maria|Tiene más de setenta años.|saber.js
+C2057|nuria|Tiene más de setenta años.|saber.js
+C2058|paco|Tiene más de setenta años.|saber.js
+C2059|pedro|Tiene más de setenta años.|saber.js
+C2060|remedios|Tiene más de setenta años.|saber.js
+C2061|salva|Tiene más de setenta años.|saber.js
+C2062|benito|Tiene más de treinta años.|saber.js
+C2063|carmen|Tiene más de treinta años.|saber.js
+C2064|duende|Tiene más de treinta años.|saber.js
+C2065|ines|Tiene más de treinta años.|saber.js
+C2066|kram|Tiene más de treinta años.|saber.js
+C2067|luis|Tiene más de treinta años.|saber.js
+C2068|mar|Tiene más de treinta años.|saber.js
+C2069|maria|Tiene más de treinta años.|saber.js
+C2070|nuria|Tiene más de treinta años.|saber.js
+C2071|paco|Tiene más de treinta años.|saber.js
+C2072|pedro|Tiene más de treinta años.|saber.js
+C2073|remedios|Tiene más de treinta años.|saber.js
+C2074|rosa|Tiene más de treinta años.|saber.js
+C2075|salva|Tiene más de treinta años.|saber.js
+C2076|benito|Vino de lejos.|saber.js
+C2077|carmen|Vino de lejos.|saber.js
+C2078|duende|Vino de lejos.|saber.js
+C2079|ines|Vino de lejos.|saber.js
+C2080|kram|Vino de lejos.|saber.js
+C2081|ladron|Vino de lejos.|saber.js
+C2082|mar|Vino de lejos.|saber.js
+C2083|maria|Vino de lejos.|saber.js
+C2084|nuria|Vino de lejos.|saber.js
+C2085|paco|Vino de lejos.|saber.js
+C2086|pedro|Vino de lejos.|saber.js
+C2087|remedios|Vino de lejos.|saber.js
+C2088|rosa|Vino de lejos.|saber.js
+C2089|salva|Vino de lejos.|saber.js
+C2090|benito|Es muy curioso.|saber.js
+C2091|carmen|Es muy curioso.|saber.js
+C2092|ines|Es muy curioso.|saber.js
+C2093|kram|Es muy curioso.|saber.js
+C2094|ladron|Es muy curioso.|saber.js
+C2095|mar|Es muy curioso.|saber.js
+C2096|maria|Es muy curioso.|saber.js
+C2097|nuria|Es muy curioso.|saber.js
+C2098|paco|Es muy curioso.|saber.js
+C2099|pedro|Es muy curioso.|saber.js
+C2100|remedios|Es muy curioso.|saber.js
+C2101|rosa|Es muy curioso.|saber.js
+C2102|salva|Es muy curioso.|saber.js
+C2103|benito|Habla poco.|saber.js
+C2104|carmen|Habla poco.|saber.js
+C2105|duende|Habla poco.|saber.js
+C2106|ines|Habla poco.|saber.js
+C2107|kram|Habla poco.|saber.js
+C2108|ladron|Habla poco.|saber.js
+C2109|luis|Habla poco.|saber.js
+C2110|maria|Habla poco.|saber.js
+C2111|nuria|Habla poco.|saber.js
+C2112|paco|Habla poco.|saber.js
+C2113|pedro|Habla poco.|saber.js
+C2114|remedios|Habla poco.|saber.js
+C2115|salva|Habla poco.|saber.js
+C2116|benito|Es muy amable.|saber.js
+C2117|duende|Es muy amable.|saber.js
+C2118|ines|Es muy amable.|saber.js
+C2119|kram|Es muy amable.|saber.js
+C2120|ladron|Es muy amable.|saber.js
+C2121|luis|Es muy amable.|saber.js
+C2122|mar|Es muy amable.|saber.js
+C2123|maria|Es muy amable.|saber.js
+C2124|paco|Es muy amable.|saber.js
+C2125|pedro|Es muy amable.|saber.js
+C2126|benito|Discute mucho, pero es buena.|saber.js
+C2127|carmen|Discute mucho, pero es buena.|saber.js
+C2128|duende|Discute mucho, pero es buena.|saber.js
+C2129|kram|Discute mucho, pero es buena.|saber.js
+C2130|ladron|Discute mucho, pero es buena.|saber.js
+C2131|luis|Discute mucho, pero es buena.|saber.js
+C2132|maria|Discute mucho, pero es buena.|saber.js
+C2133|nuria|Discute mucho, pero es buena.|saber.js
+C2134|paco|Discute mucho, pero es buena.|saber.js
+C2135|kram|Sabe mucho.|saber.js
+C2136|mar|Sabe mucho.|saber.js
+C2137|paco|Sabe mucho.|saber.js
+C2138|pedro|Sabe mucho.|saber.js
+C2139|remedios|Sabe mucho.|saber.js
+C2140|rosa|Sabe mucho.|saber.js
+C2141|nuria|Pues yo creo que sí.|saber.js
+C2142|remedios|Pues yo creo que sí.|saber.js
+C2143|salva|Pues yo creo que sí.|saber.js
+# FALA 4: pozostałe odpowiedzi (897)
+C2144|benito|Aquí hay buenos tomates.|pytania.js
+C2145|carmen|Aquí hay buenos tomates.|pytania.js
+C2146|duende|Aquí hay buenos tomates.|pytania.js
+C2147|ines|Aquí hay buenos tomates.|pytania.js
+C2148|kram|Aquí hay buenos tomates.|pytania.js
+C2149|ladron|Aquí hay buenos tomates.|pytania.js
+C2150|luis|Aquí hay buenos tomates.|pytania.js
+C2151|mar|Aquí hay buenos tomates.|pytania.js
+C2152|maria|Aquí hay buenos tomates.|pytania.js
+C2153|nuria|Aquí hay buenos tomates.|pytania.js
+C2154|paco|Aquí hay buenos tomates.|pytania.js
+C2155|pedro|Aquí hay buenos tomates.|pytania.js
+C2156|remedios|Aquí hay buenos tomates.|pytania.js
+C2157|rosa|Aquí hay buenos tomates.|pytania.js
+C2158|salva|Aquí hay buenos tomates.|pytania.js
+C2159|benito|Aquí no hay iglesia.|pytania.js
+C2160|carmen|Aquí no hay iglesia.|pytania.js
+C2161|duende|Aquí no hay iglesia.|pytania.js
+C2162|ines|Aquí no hay iglesia.|pytania.js
+C2163|kram|Aquí no hay iglesia.|pytania.js
+C2164|ladron|Aquí no hay iglesia.|pytania.js
+C2165|luis|Aquí no hay iglesia.|pytania.js
+C2166|mar|Aquí no hay iglesia.|pytania.js
+C2167|maria|Aquí no hay iglesia.|pytania.js
+C2168|nuria|Aquí no hay iglesia.|pytania.js
+C2169|paco|Aquí no hay iglesia.|pytania.js
+C2170|pedro|Aquí no hay iglesia.|pytania.js
+C2171|remedios|Aquí no hay iglesia.|pytania.js
+C2172|rosa|Aquí no hay iglesia.|pytania.js
+C2173|salva|Aquí no hay iglesia.|pytania.js
+C2174|benito|Aquí no hay médico.|pytania.js
+C2175|carmen|Aquí no hay médico.|pytania.js
+C2176|duende|Aquí no hay médico.|pytania.js
+C2177|ines|Aquí no hay médico.|pytania.js
+C2178|kram|Aquí no hay médico.|pytania.js
+C2179|ladron|Aquí no hay médico.|pytania.js
+C2180|luis|Aquí no hay médico.|pytania.js
+C2181|mar|Aquí no hay médico.|pytania.js
+C2182|maria|Aquí no hay médico.|pytania.js
+C2183|nuria|Aquí no hay médico.|pytania.js
+C2184|paco|Aquí no hay médico.|pytania.js
+C2185|pedro|Aquí no hay médico.|pytania.js
+C2186|remedios|Aquí no hay médico.|pytania.js
+C2187|rosa|Aquí no hay médico.|pytania.js
+C2188|salva|Aquí no hay médico.|pytania.js
+C2189|benito|Dale un abrazo de mi parte.|pytania.js
+C2190|carmen|Dale un abrazo de mi parte.|pytania.js
+C2191|duende|Dale un abrazo de mi parte.|pytania.js
+C2192|ines|Dale un abrazo de mi parte.|pytania.js
+C2193|kram|Dale un abrazo de mi parte.|pytania.js
+C2194|ladron|Dale un abrazo de mi parte.|pytania.js
+C2195|luis|Dale un abrazo de mi parte.|pytania.js
+C2196|mar|Dale un abrazo de mi parte.|pytania.js
+C2197|maria|Dale un abrazo de mi parte.|pytania.js
+C2198|nuria|Dale un abrazo de mi parte.|pytania.js
+C2199|paco|Dale un abrazo de mi parte.|pytania.js
+C2200|pedro|Dale un abrazo de mi parte.|pytania.js
+C2201|remedios|Dale un abrazo de mi parte.|pytania.js
+C2202|rosa|Dale un abrazo de mi parte.|pytania.js
+C2203|salva|Dale un abrazo de mi parte.|pytania.js
+C2204|benito|Descríbemelo.|pytania.js
+C2205|carmen|Descríbemelo.|pytania.js
+C2206|duende|Descríbemelo.|pytania.js
+C2207|ines|Descríbemelo.|pytania.js
+C2208|kram|Descríbemelo.|pytania.js
+C2209|ladron|Descríbemelo.|pytania.js
+C2210|luis|Descríbemelo.|pytania.js
+C2211|mar|Descríbemelo.|pytania.js
+C2212|maria|Descríbemelo.|pytania.js
+C2213|nuria|Descríbemelo.|pytania.js
+C2214|paco|Descríbemelo.|pytania.js
+C2215|pedro|Descríbemelo.|pytania.js
+C2216|remedios|Descríbemelo.|pytania.js
+C2217|rosa|Descríbemelo.|pytania.js
+C2218|salva|Descríbemelo.|pytania.js
+C2219|benito|Está al otro lado del mar.|pytania.js
+C2220|carmen|Está al otro lado del mar.|pytania.js
+C2221|duende|Está al otro lado del mar.|pytania.js
+C2222|ines|Está al otro lado del mar.|pytania.js
+C2223|kram|Está al otro lado del mar.|pytania.js
+C2224|ladron|Está al otro lado del mar.|pytania.js
+C2225|luis|Está al otro lado del mar.|pytania.js
+C2226|mar|Está al otro lado del mar.|pytania.js
+C2227|maria|Está al otro lado del mar.|pytania.js
+C2228|nuria|Está al otro lado del mar.|pytania.js
+C2229|paco|Está al otro lado del mar.|pytania.js
+C2230|pedro|Está al otro lado del mar.|pytania.js
+C2231|remedios|Está al otro lado del mar.|pytania.js
+C2232|rosa|Está al otro lado del mar.|pytania.js
+C2233|salva|Está al otro lado del mar.|pytania.js
+C2234|benito|Hay una torre.|pytania.js
+C2235|carmen|Hay una torre.|pytania.js
+C2236|duende|Hay una torre.|pytania.js
+C2237|ines|Hay una torre.|pytania.js
+C2238|kram|Hay una torre.|pytania.js
+C2239|ladron|Hay una torre.|pytania.js
+C2240|luis|Hay una torre.|pytania.js
+C2241|mar|Hay una torre.|pytania.js
+C2242|maria|Hay una torre.|pytania.js
+C2243|nuria|Hay una torre.|pytania.js
+C2244|paco|Hay una torre.|pytania.js
+C2245|pedro|Hay una torre.|pytania.js
+C2246|remedios|Hay una torre.|pytania.js
+C2247|rosa|Hay una torre.|pytania.js
+C2248|salva|Hay una torre.|pytania.js
+C2249|benito|Hoy es domingo.|pytania.js
+C2250|carmen|Hoy es domingo.|pytania.js
+C2251|duende|Hoy es domingo.|pytania.js
+C2252|ines|Hoy es domingo.|pytania.js
+C2253|kram|Hoy es domingo.|pytania.js
+C2254|ladron|Hoy es domingo.|pytania.js
+C2255|luis|Hoy es domingo.|pytania.js
+C2256|mar|Hoy es domingo.|pytania.js
+C2257|maria|Hoy es domingo.|pytania.js
+C2258|nuria|Hoy es domingo.|pytania.js
+C2259|paco|Hoy es domingo.|pytania.js
+C2260|pedro|Hoy es domingo.|pytania.js
+C2261|remedios|Hoy es domingo.|pytania.js
+C2262|rosa|Hoy es domingo.|pytania.js
+C2263|salva|Hoy es domingo.|pytania.js
+C2264|benito|Hoy es jueves.|pytania.js
+C2265|carmen|Hoy es jueves.|pytania.js
+C2266|duende|Hoy es jueves.|pytania.js
+C2267|ines|Hoy es jueves.|pytania.js
+C2268|kram|Hoy es jueves.|pytania.js
+C2269|ladron|Hoy es jueves.|pytania.js
+C2270|luis|Hoy es jueves.|pytania.js
+C2271|mar|Hoy es jueves.|pytania.js
+C2272|maria|Hoy es jueves.|pytania.js
+C2273|nuria|Hoy es jueves.|pytania.js
+C2274|paco|Hoy es jueves.|pytania.js
+C2275|pedro|Hoy es jueves.|pytania.js
+C2276|remedios|Hoy es jueves.|pytania.js
+C2277|rosa|Hoy es jueves.|pytania.js
+C2278|salva|Hoy es jueves.|pytania.js
+C2279|benito|Hoy es lunes.|pytania.js
+C2280|carmen|Hoy es lunes.|pytania.js
+C2281|duende|Hoy es lunes.|pytania.js
+C2282|ines|Hoy es lunes.|pytania.js
+C2283|kram|Hoy es lunes.|pytania.js
+C2284|ladron|Hoy es lunes.|pytania.js
+C2285|luis|Hoy es lunes.|pytania.js
+C2286|mar|Hoy es lunes.|pytania.js
+C2287|maria|Hoy es lunes.|pytania.js
+C2288|nuria|Hoy es lunes.|pytania.js
+C2289|paco|Hoy es lunes.|pytania.js
+C2290|pedro|Hoy es lunes.|pytania.js
+C2291|remedios|Hoy es lunes.|pytania.js
+C2292|rosa|Hoy es lunes.|pytania.js
+C2293|salva|Hoy es lunes.|pytania.js
+C2294|benito|Hoy es martes.|pytania.js
+C2295|carmen|Hoy es martes.|pytania.js
+C2296|duende|Hoy es martes.|pytania.js
+C2297|ines|Hoy es martes.|pytania.js
+C2298|kram|Hoy es martes.|pytania.js
+C2299|ladron|Hoy es martes.|pytania.js
+C2300|luis|Hoy es martes.|pytania.js
+C2301|mar|Hoy es martes.|pytania.js
+C2302|maria|Hoy es martes.|pytania.js
+C2303|nuria|Hoy es martes.|pytania.js
+C2304|paco|Hoy es martes.|pytania.js
+C2305|pedro|Hoy es martes.|pytania.js
+C2306|remedios|Hoy es martes.|pytania.js
+C2307|rosa|Hoy es martes.|pytania.js
+C2308|salva|Hoy es martes.|pytania.js
+C2309|benito|Hoy es miércoles.|pytania.js
+C2310|carmen|Hoy es miércoles.|pytania.js
+C2311|duende|Hoy es miércoles.|pytania.js
+C2312|ines|Hoy es miércoles.|pytania.js
+C2313|kram|Hoy es miércoles.|pytania.js
+C2314|ladron|Hoy es miércoles.|pytania.js
+C2315|luis|Hoy es miércoles.|pytania.js
+C2316|mar|Hoy es miércoles.|pytania.js
+C2317|maria|Hoy es miércoles.|pytania.js
+C2318|nuria|Hoy es miércoles.|pytania.js
+C2319|paco|Hoy es miércoles.|pytania.js
+C2320|pedro|Hoy es miércoles.|pytania.js
+C2321|remedios|Hoy es miércoles.|pytania.js
+C2322|rosa|Hoy es miércoles.|pytania.js
+C2323|salva|Hoy es miércoles.|pytania.js
+C2324|benito|Hoy es sábado.|pytania.js
+C2325|carmen|Hoy es sábado.|pytania.js
+C2326|duende|Hoy es sábado.|pytania.js
+C2327|ines|Hoy es sábado.|pytania.js
+C2328|kram|Hoy es sábado.|pytania.js
+C2329|ladron|Hoy es sábado.|pytania.js
+C2330|luis|Hoy es sábado.|pytania.js
+C2331|mar|Hoy es sábado.|pytania.js
+C2332|maria|Hoy es sábado.|pytania.js
+C2333|nuria|Hoy es sábado.|pytania.js
+C2334|paco|Hoy es sábado.|pytania.js
+C2335|pedro|Hoy es sábado.|pytania.js
+C2336|remedios|Hoy es sábado.|pytania.js
+C2337|rosa|Hoy es sábado.|pytania.js
+C2338|salva|Hoy es sábado.|pytania.js
+C2339|benito|Hoy es viernes.|pytania.js
+C2340|carmen|Hoy es viernes.|pytania.js
+C2341|duende|Hoy es viernes.|pytania.js
+C2342|ines|Hoy es viernes.|pytania.js
+C2343|kram|Hoy es viernes.|pytania.js
+C2344|ladron|Hoy es viernes.|pytania.js
+C2345|luis|Hoy es viernes.|pytania.js
+C2346|mar|Hoy es viernes.|pytania.js
+C2347|maria|Hoy es viernes.|pytania.js
+C2348|nuria|Hoy es viernes.|pytania.js
+C2349|paco|Hoy es viernes.|pytania.js
+C2350|pedro|Hoy es viernes.|pytania.js
+C2351|remedios|Hoy es viernes.|pytania.js
+C2352|rosa|Hoy es viernes.|pytania.js
+C2353|salva|Hoy es viernes.|pytania.js
+C2354|benito|Muy bien.|pytania.js
+C2355|carmen|Muy bien.|pytania.js
+C2356|duende|Muy bien.|pytania.js
+C2357|ines|Muy bien.|pytania.js
+C2358|kram|Muy bien.|pytania.js
+C2359|ladron|Muy bien.|pytania.js
+C2360|luis|Muy bien.|pytania.js
+C2361|mar|Muy bien.|pytania.js
+C2362|maria|Muy bien.|pytania.js
+C2363|nuria|Muy bien.|pytania.js
+C2364|paco|Muy bien.|pytania.js
+C2365|pedro|Muy bien.|pytania.js
+C2366|remedios|Muy bien.|pytania.js
+C2367|rosa|Muy bien.|pytania.js
+C2368|salva|Muy bien.|pytania.js
+C2369|benito|Qué bien.|pytania.js
+C2370|carmen|Qué bien.|pytania.js
+C2371|duende|Qué bien.|pytania.js
+C2372|ines|Qué bien.|pytania.js
+C2373|kram|Qué bien.|pytania.js
+C2374|ladron|Qué bien.|pytania.js
+C2375|luis|Qué bien.|pytania.js
+C2376|mar|Qué bien.|pytania.js
+C2377|maria|Qué bien.|pytania.js
+C2378|nuria|Qué bien.|pytania.js
+C2379|paco|Qué bien.|pytania.js
+C2380|pedro|Qué bien.|pytania.js
+C2381|remedios|Qué bien.|pytania.js
+C2382|rosa|Qué bien.|pytania.js
+C2383|salva|Qué bien.|pytania.js
+C2384|benito|Sirve para ver de cerca lo que está lejos.|pytania.js
+C2385|carmen|Sirve para ver de cerca lo que está lejos.|pytania.js
+C2386|duende|Sirve para ver de cerca lo que está lejos.|pytania.js
+C2387|ines|Sirve para ver de cerca lo que está lejos.|pytania.js
+C2388|kram|Sirve para ver de cerca lo que está lejos.|pytania.js
+C2389|ladron|Sirve para ver de cerca lo que está lejos.|pytania.js
+C2390|luis|Sirve para ver de cerca lo que está lejos.|pytania.js
+C2391|mar|Sirve para ver de cerca lo que está lejos.|pytania.js
+C2392|maria|Sirve para ver de cerca lo que está lejos.|pytania.js
+C2393|nuria|Sirve para ver de cerca lo que está lejos.|pytania.js
+C2394|paco|Sirve para ver de cerca lo que está lejos.|pytania.js
+C2395|pedro|Sirve para ver de cerca lo que está lejos.|pytania.js
+C2396|remedios|Sirve para ver de cerca lo que está lejos.|pytania.js
+C2397|rosa|Sirve para ver de cerca lo que está lejos.|pytania.js
+C2398|salva|Sirve para ver de cerca lo que está lejos.|pytania.js
+C2399|benito|Sirve para ver de noche y en las cuevas.|pytania.js
+C2400|carmen|Sirve para ver de noche y en las cuevas.|pytania.js
+C2401|duende|Sirve para ver de noche y en las cuevas.|pytania.js
+C2402|ines|Sirve para ver de noche y en las cuevas.|pytania.js
+C2403|kram|Sirve para ver de noche y en las cuevas.|pytania.js
+C2404|ladron|Sirve para ver de noche y en las cuevas.|pytania.js
+C2405|luis|Sirve para ver de noche y en las cuevas.|pytania.js
+C2406|mar|Sirve para ver de noche y en las cuevas.|pytania.js
+C2407|maria|Sirve para ver de noche y en las cuevas.|pytania.js
+C2408|nuria|Sirve para ver de noche y en las cuevas.|pytania.js
+C2409|paco|Sirve para ver de noche y en las cuevas.|pytania.js
+C2410|pedro|Sirve para ver de noche y en las cuevas.|pytania.js
+C2411|remedios|Sirve para ver de noche y en las cuevas.|pytania.js
+C2412|rosa|Sirve para ver de noche y en las cuevas.|pytania.js
+C2413|salva|Sirve para ver de noche y en las cuevas.|pytania.js
+C2414|benito|Un buen trabajo.|pytania.js
+C2415|carmen|Un buen trabajo.|pytania.js
+C2416|duende|Un buen trabajo.|pytania.js
+C2417|ines|Un buen trabajo.|pytania.js
+C2418|kram|Un buen trabajo.|pytania.js
+C2419|ladron|Un buen trabajo.|pytania.js
+C2420|luis|Un buen trabajo.|pytania.js
+C2421|mar|Un buen trabajo.|pytania.js
+C2422|maria|Un buen trabajo.|pytania.js
+C2423|nuria|Un buen trabajo.|pytania.js
+C2424|paco|Un buen trabajo.|pytania.js
+C2425|pedro|Un buen trabajo.|pytania.js
+C2426|remedios|Un buen trabajo.|pytania.js
+C2427|rosa|Un buen trabajo.|pytania.js
+C2428|salva|Un buen trabajo.|pytania.js
+C2429|benito|¡Qué bien!|pytania.js
+C2430|carmen|¡Qué bien!|pytania.js
+C2431|duende|¡Qué bien!|pytania.js
+C2432|ines|¡Qué bien!|pytania.js
+C2433|kram|¡Qué bien!|pytania.js
+C2434|ladron|¡Qué bien!|pytania.js
+C2435|luis|¡Qué bien!|pytania.js
+C2436|mar|¡Qué bien!|pytania.js
+C2437|maria|¡Qué bien!|pytania.js
+C2438|nuria|¡Qué bien!|pytania.js
+C2439|paco|¡Qué bien!|pytania.js
+C2440|pedro|¡Qué bien!|pytania.js
+C2441|remedios|¡Qué bien!|pytania.js
+C2442|rosa|¡Qué bien!|pytania.js
+C2443|salva|¡Qué bien!|pytania.js
+C2444|benito|¿Cómo es?|pytania.js
+C2445|carmen|¿Cómo es?|pytania.js
+C2446|duende|¿Cómo es?|pytania.js
+C2447|ines|¿Cómo es?|pytania.js
+C2448|kram|¿Cómo es?|pytania.js
+C2449|ladron|¿Cómo es?|pytania.js
+C2450|luis|¿Cómo es?|pytania.js
+C2451|mar|¿Cómo es?|pytania.js
+C2452|maria|¿Cómo es?|pytania.js
+C2453|nuria|¿Cómo es?|pytania.js
+C2454|paco|¿Cómo es?|pytania.js
+C2455|pedro|¿Cómo es?|pytania.js
+C2456|remedios|¿Cómo es?|pytania.js
+C2457|rosa|¿Cómo es?|pytania.js
+C2458|salva|¿Cómo es?|pytania.js
+C2459|benito|¿Para qué sirve?|pytania.js
+C2460|carmen|¿Para qué sirve?|pytania.js
+C2461|duende|¿Para qué sirve?|pytania.js
+C2462|ines|¿Para qué sirve?|pytania.js
+C2463|kram|¿Para qué sirve?|pytania.js
+C2464|ladron|¿Para qué sirve?|pytania.js
+C2465|luis|¿Para qué sirve?|pytania.js
+C2466|mar|¿Para qué sirve?|pytania.js
+C2467|maria|¿Para qué sirve?|pytania.js
+C2468|nuria|¿Para qué sirve?|pytania.js
+C2469|paco|¿Para qué sirve?|pytania.js
+C2470|pedro|¿Para qué sirve?|pytania.js
+C2471|remedios|¿Para qué sirve?|pytania.js
+C2472|rosa|¿Para qué sirve?|pytania.js
+C2473|salva|¿Para qué sirve?|pytania.js
+C2474|benito|¿Te gusta?|pytania.js
+C2475|carmen|¿Te gusta?|pytania.js
+C2476|duende|¿Te gusta?|pytania.js
+C2477|ines|¿Te gusta?|pytania.js
+C2478|kram|¿Te gusta?|pytania.js
+C2479|ladron|¿Te gusta?|pytania.js
+C2480|luis|¿Te gusta?|pytania.js
+C2481|mar|¿Te gusta?|pytania.js
+C2482|maria|¿Te gusta?|pytania.js
+C2483|nuria|¿Te gusta?|pytania.js
+C2484|paco|¿Te gusta?|pytania.js
+C2485|pedro|¿Te gusta?|pytania.js
+C2486|remedios|¿Te gusta?|pytania.js
+C2487|rosa|¿Te gusta?|pytania.js
+C2488|salva|¿Te gusta?|pytania.js
+C2489|benito|Hoy no.|pytania.js
+C2490|carmen|Hoy no.|pytania.js
+C2491|duende|Hoy no.|pytania.js
+C2492|kram|Hoy no.|pytania.js
+C2493|ladron|Hoy no.|pytania.js
+C2494|luis|Hoy no.|pytania.js
+C2495|mar|Hoy no.|pytania.js
+C2496|maria|Hoy no.|pytania.js
+C2497|nuria|Hoy no.|pytania.js
+C2498|paco|Hoy no.|pytania.js
+C2499|pedro|Hoy no.|pytania.js
+C2500|remedios|Hoy no.|pytania.js
+C2501|rosa|Hoy no.|pytania.js
+C2502|salva|Hoy no.|pytania.js
+C2503|benito|A Quique le salen otras.|pytania.js
+C2504|carmen|A Quique le salen otras.|pytania.js
+C2505|duende|A Quique le salen otras.|pytania.js
+C2506|ines|A Quique le salen otras.|pytania.js
+C2507|kram|A Quique le salen otras.|pytania.js
+C2508|ladron|A Quique le salen otras.|pytania.js
+C2509|luis|A Quique le salen otras.|pytania.js
+C2510|mar|A Quique le salen otras.|pytania.js
+C2511|maria|A Quique le salen otras.|pytania.js
+C2512|paco|A Quique le salen otras.|pytania.js
+C2513|pedro|A Quique le salen otras.|pytania.js
+C2514|remedios|A Quique le salen otras.|pytania.js
+C2515|rosa|A Quique le salen otras.|pytania.js
+C2516|benito|Doce, dice Salvador.|pytania.js
+C2517|carmen|Doce, dice Salvador.|pytania.js
+C2518|duende|Doce, dice Salvador.|pytania.js
+C2519|ines|Doce, dice Salvador.|pytania.js
+C2520|kram|Doce, dice Salvador.|pytania.js
+C2521|ladron|Doce, dice Salvador.|pytania.js
+C2522|luis|Doce, dice Salvador.|pytania.js
+C2523|mar|Doce, dice Salvador.|pytania.js
+C2524|maria|Doce, dice Salvador.|pytania.js
+C2525|paco|Doce, dice Salvador.|pytania.js
+C2526|pedro|Doce, dice Salvador.|pytania.js
+C2527|remedios|Doce, dice Salvador.|pytania.js
+C2528|rosa|Doce, dice Salvador.|pytania.js
+C2529|benito|Eso lo sabe Quique, que lleva la cuenta de todo.|pytania.js
+C2530|carmen|Eso lo sabe Quique, que lleva la cuenta de todo.|pytania.js
+C2531|duende|Eso lo sabe Quique, que lleva la cuenta de todo.|pytania.js
+C2532|ines|Eso lo sabe Quique, que lleva la cuenta de todo.|pytania.js
+C2533|kram|Eso lo sabe Quique, que lleva la cuenta de todo.|pytania.js
+C2534|ladron|Eso lo sabe Quique, que lleva la cuenta de todo.|pytania.js
+C2535|luis|Eso lo sabe Quique, que lleva la cuenta de todo.|pytania.js
+C2536|mar|Eso lo sabe Quique, que lleva la cuenta de todo.|pytania.js
+C2537|maria|Eso lo sabe Quique, que lleva la cuenta de todo.|pytania.js
+C2538|paco|Eso lo sabe Quique, que lleva la cuenta de todo.|pytania.js
+C2539|pedro|Eso lo sabe Quique, que lleva la cuenta de todo.|pytania.js
+C2540|remedios|Eso lo sabe Quique, que lleva la cuenta de todo.|pytania.js
+C2541|rosa|Eso lo sabe Quique, que lleva la cuenta de todo.|pytania.js
+C2542|benito|Marina es la hija de Remedios.|pytania.js
+C2543|carmen|Marina es la hija de Remedios.|pytania.js
+C2544|duende|Marina es la hija de Remedios.|pytania.js
+C2545|ines|Marina es la hija de Remedios.|pytania.js
+C2546|kram|Marina es la hija de Remedios.|pytania.js
+C2547|ladron|Marina es la hija de Remedios.|pytania.js
+C2548|luis|Marina es la hija de Remedios.|pytania.js
+C2549|maria|Marina es la hija de Remedios.|pytania.js
+C2550|nuria|Marina es la hija de Remedios.|pytania.js
+C2551|paco|Marina es la hija de Remedios.|pytania.js
+C2552|pedro|Marina es la hija de Remedios.|pytania.js
+C2553|rosa|Marina es la hija de Remedios.|pytania.js
+C2554|salva|Marina es la hija de Remedios.|pytania.js
+C2555|benito|Nuria es la mujer de Salvador y la madre de Quique.|pytania.js
+C2556|carmen|Nuria es la mujer de Salvador y la madre de Quique.|pytania.js
+C2557|duende|Nuria es la mujer de Salvador y la madre de Quique.|pytania.js
+C2558|ines|Nuria es la mujer de Salvador y la madre de Quique.|pytania.js
+C2559|kram|Nuria es la mujer de Salvador y la madre de Quique.|pytania.js
+C2560|ladron|Nuria es la mujer de Salvador y la madre de Quique.|pytania.js
+C2561|luis|Nuria es la mujer de Salvador y la madre de Quique.|pytania.js
+C2562|mar|Nuria es la mujer de Salvador y la madre de Quique.|pytania.js
+C2563|maria|Nuria es la mujer de Salvador y la madre de Quique.|pytania.js
+C2564|paco|Nuria es la mujer de Salvador y la madre de Quique.|pytania.js
+C2565|pedro|Nuria es la mujer de Salvador y la madre de Quique.|pytania.js
+C2566|remedios|Nuria es la mujer de Salvador y la madre de Quique.|pytania.js
+C2567|rosa|Nuria es la mujer de Salvador y la madre de Quique.|pytania.js
+C2568|benito|Quique es el hijo de Salvador y Nuria.|pytania.js
+C2569|carmen|Quique es el hijo de Salvador y Nuria.|pytania.js
+C2570|duende|Quique es el hijo de Salvador y Nuria.|pytania.js
+C2571|ines|Quique es el hijo de Salvador y Nuria.|pytania.js
+C2572|kram|Quique es el hijo de Salvador y Nuria.|pytania.js
+C2573|ladron|Quique es el hijo de Salvador y Nuria.|pytania.js
+C2574|luis|Quique es el hijo de Salvador y Nuria.|pytania.js
+C2575|mar|Quique es el hijo de Salvador y Nuria.|pytania.js
+C2576|maria|Quique es el hijo de Salvador y Nuria.|pytania.js
+C2577|paco|Quique es el hijo de Salvador y Nuria.|pytania.js
+C2578|pedro|Quique es el hijo de Salvador y Nuria.|pytania.js
+C2579|remedios|Quique es el hijo de Salvador y Nuria.|pytania.js
+C2580|rosa|Quique es el hijo de Salvador y Nuria.|pytania.js
+C2581|benito|Ciento treinta y dos, creo.|pytania.js
+C2582|carmen|Ciento treinta y dos, creo.|pytania.js
+C2583|duende|Ciento treinta y dos, creo.|pytania.js
+C2584|ines|Ciento treinta y dos, creo.|pytania.js
+C2585|kram|Ciento treinta y dos, creo.|pytania.js
+C2586|ladron|Ciento treinta y dos, creo.|pytania.js
+C2587|maria|Ciento treinta y dos, creo.|pytania.js
+C2588|paco|Ciento treinta y dos, creo.|pytania.js
+C2589|pedro|Ciento treinta y dos, creo.|pytania.js
+C2590|rosa|Ciento treinta y dos, creo.|pytania.js
+C2591|benito|Quique los cuenta todos los días.|pytania.js
+C2592|carmen|Quique los cuenta todos los días.|pytania.js
+C2593|duende|Quique los cuenta todos los días.|pytania.js
+C2594|ines|Quique los cuenta todos los días.|pytania.js
+C2595|kram|Quique los cuenta todos los días.|pytania.js
+C2596|ladron|Quique los cuenta todos los días.|pytania.js
+C2597|maria|Quique los cuenta todos los días.|pytania.js
+C2598|paco|Quique los cuenta todos los días.|pytania.js
+C2599|pedro|Quique los cuenta todos los días.|pytania.js
+C2600|rosa|Quique los cuenta todos los días.|pytania.js
+C2601|nuria|A mí sí.|pytania.js
+C2602|remedios|A mí sí.|pytania.js
+C2603|salva|A mí sí.|pytania.js
+C2604|nuria|A mí también.|pytania.js
+C2605|remedios|A mí también.|pytania.js
+C2606|salva|A mí también.|pytania.js
+C2607|nuria|A mí tampoco.|pytania.js
+C2608|remedios|A mí tampoco.|pytania.js
+C2609|salva|A mí tampoco.|pytania.js
+C2610|nuria|A ratos.|pytania.js
+C2611|remedios|A ratos.|pytania.js
+C2612|salva|A ratos.|pytania.js
+C2613|nuria|Ahora no puedo.|pytania.js
+C2614|remedios|Ahora no puedo.|pytania.js
+C2615|salva|Ahora no puedo.|pytania.js
+C2616|nuria|Aquí me tienes.|pytania.js
+C2617|remedios|Aquí me tienes.|pytania.js
+C2618|salva|Aquí me tienes.|pytania.js
+C2619|nuria|Aquí siempre falta una mano.|pytania.js
+C2620|remedios|Aquí siempre falta una mano.|pytania.js
+C2621|salva|Aquí siempre falta una mano.|pytania.js
+C2622|nuria|Bebe.|pytania.js
+C2623|remedios|Bebe.|pytania.js
+C2624|salva|Bebe.|pytania.js
+C2625|nuria|Benito es el hijo de Fermín y el marido de Carmen.|pytania.js
+C2626|remedios|Benito es el hijo de Fermín y el marido de Carmen.|pytania.js
+C2627|salva|Benito es el hijo de Fermín y el marido de Carmen.|pytania.js
+C2628|nuria|Buena gente.|pytania.js
+C2629|remedios|Buena gente.|pytania.js
+C2630|salva|Buena gente.|pytania.js
+C2631|nuria|Bueno.|pytania.js
+C2632|remedios|Bueno.|pytania.js
+C2633|salva|Bueno.|pytania.js
+C2634|nuria|Buenos días.|pytania.js
+C2635|remedios|Buenos días.|pytania.js
+C2636|salva|Buenos días.|pytania.js
+C2637|nuria|Busca la sombra.|pytania.js
+C2638|remedios|Busca la sombra.|pytania.js
+C2639|salva|Busca la sombra.|pytania.js
+C2640|nuria|Carmen es la hija de Amparo y la mujer de Benito.|pytania.js
+C2641|remedios|Carmen es la hija de Amparo y la mujer de Benito.|pytania.js
+C2642|salva|Carmen es la hija de Amparo y la mujer de Benito.|pytania.js
+C2643|nuria|Claro que sí.|pytania.js
+C2644|remedios|Claro que sí.|pytania.js
+C2645|salva|Claro que sí.|pytania.js
+C2646|nuria|Claro.|pytania.js
+C2647|remedios|Claro.|pytania.js
+C2648|salva|Claro.|pytania.js
+C2649|nuria|Como todo el mundo.|pytania.js
+C2650|remedios|Como todo el mundo.|pytania.js
+C2651|salva|Como todo el mundo.|pytania.js
+C2652|nuria|De precios sabe Lola.|pytania.js
+C2653|remedios|De precios sabe Lola.|pytania.js
+C2654|salva|De precios sabe Lola.|pytania.js
+C2655|nuria|Dímelo despacio.|pytania.js
+C2656|remedios|Dímelo despacio.|pytania.js
+C2657|salva|Dímelo despacio.|pytania.js
+C2658|nuria|El agua de la fuente está fresca.|pytania.js
+C2659|remedios|El agua de la fuente está fresca.|pytania.js
+C2660|salva|El agua de la fuente está fresca.|pytania.js
+C2661|nuria|Entra un rato donde haya fuego.|pytania.js
+C2662|remedios|Entra un rato donde haya fuego.|pytania.js
+C2663|salva|Entra un rato donde haya fuego.|pytania.js
+C2664|nuria|Eso está lejos.|pytania.js
+C2665|remedios|Eso está lejos.|pytania.js
+C2666|salva|Eso está lejos.|pytania.js
+C2667|nuria|Eso me gusta.|pytania.js
+C2668|remedios|Eso me gusta.|pytania.js
+C2669|salva|Eso me gusta.|pytania.js
+C2670|nuria|Está a tu derecha.|pytania.js
+C2671|remedios|Está a tu derecha.|pytania.js
+C2672|salva|Está a tu derecha.|pytania.js
+C2673|nuria|Está a tu izquierda.|pytania.js
+C2674|remedios|Está a tu izquierda.|pytania.js
+C2675|salva|Está a tu izquierda.|pytania.js
+C2676|nuria|Está delante, un poco a la derecha.|pytania.js
+C2677|remedios|Está delante, un poco a la derecha.|pytania.js
+C2678|salva|Está delante, un poco a la derecha.|pytania.js
+C2679|nuria|Está delante, un poco a la izquierda.|pytania.js
+C2680|remedios|Está delante, un poco a la izquierda.|pytania.js
+C2681|salva|Está delante, un poco a la izquierda.|pytania.js
+C2682|nuria|Está detrás de ti.|pytania.js
+C2683|remedios|Está detrás de ti.|pytania.js
+C2684|salva|Está detrás de ti.|pytania.js
+C2685|nuria|Está todo recto, delante de ti.|pytania.js
+C2686|remedios|Está todo recto, delante de ti.|pytania.js
+C2687|salva|Está todo recto, delante de ti.|pytania.js
+C2688|nuria|Están a tu derecha.|pytania.js
+C2689|remedios|Están a tu derecha.|pytania.js
+C2690|salva|Están a tu derecha.|pytania.js
+C2691|nuria|Están a tu izquierda.|pytania.js
+C2692|remedios|Están a tu izquierda.|pytania.js
+C2693|salva|Están a tu izquierda.|pytania.js
+C2694|nuria|Están delante, un poco a la derecha.|pytania.js
+C2695|remedios|Están delante, un poco a la derecha.|pytania.js
+C2696|salva|Están delante, un poco a la derecha.|pytania.js
+C2697|nuria|Están delante, un poco a la izquierda.|pytania.js
+C2698|remedios|Están delante, un poco a la izquierda.|pytania.js
+C2699|salva|Están delante, un poco a la izquierda.|pytania.js
+C2700|nuria|Están detrás de ti.|pytania.js
+C2701|remedios|Están detrás de ti.|pytania.js
+C2702|salva|Están detrás de ti.|pytania.js
+C2703|nuria|Están todo recto, delante de ti.|pytania.js
+C2704|remedios|Están todo recto, delante de ti.|pytania.js
+C2705|salva|Están todo recto, delante de ti.|pytania.js
+C2706|nuria|Hace sol.|pytania.js
+C2707|remedios|Hace sol.|pytania.js
+C2708|salva|Hace sol.|pytania.js
+C2709|nuria|Hasta luego.|pytania.js
+C2710|remedios|Hasta luego.|pytania.js
+C2711|salva|Hasta luego.|pytania.js
+C2712|nuria|Lo siento.|pytania.js
+C2713|remedios|Lo siento.|pytania.js
+C2714|salva|Lo siento.|pytania.js
+C2715|nuria|Luego te digo, siempre hay algo que hacer.|pytania.js
+C2716|remedios|Luego te digo, siempre hay algo que hacer.|pytania.js
+C2717|salva|Luego te digo, siempre hay algo que hacer.|pytania.js
+C2718|nuria|Luego, si quieres.|pytania.js
+C2719|remedios|Luego, si quieres.|pytania.js
+C2720|salva|Luego, si quieres.|pytania.js
+C2721|nuria|Me gusta este pueblo.|pytania.js
+C2722|remedios|Me gusta este pueblo.|pytania.js
+C2723|salva|Me gusta este pueblo.|pytania.js
+C2724|nuria|Montse es la hija de Pedro.|pytania.js
+C2725|remedios|Montse es la hija de Pedro.|pytania.js
+C2726|salva|Montse es la hija de Pedro.|pytania.js
+C2727|nuria|Muchas gracias.|pytania.js
+C2728|remedios|Muchas gracias.|pytania.js
+C2729|salva|Muchas gracias.|pytania.js
+C2730|nuria|Nadie lo sabe todo.|pytania.js
+C2731|remedios|Nadie lo sabe todo.|pytania.js
+C2732|salva|Nadie lo sabe todo.|pytania.js
+C2733|nuria|Nadie sale de ahí con hambre.|pytania.js
+C2734|remedios|Nadie sale de ahí con hambre.|pytania.js
+C2735|salva|Nadie sale de ahí con hambre.|pytania.js
+C2736|nuria|Nico es el hijo de Carmen y Benito, y el hermano de Trini.|pytania.js
+C2737|remedios|Nico es el hijo de Carmen y Benito, y el hermano de Trini.|pytania.js
+C2738|salva|Nico es el hijo de Carmen y Benito, y el hermano de Trini.|pytania.js
+C2739|nuria|No pasa nada.|pytania.js
+C2740|remedios|No pasa nada.|pytania.js
+C2741|salva|No pasa nada.|pytania.js
+C2742|nuria|No veo ni una nube.|pytania.js
+C2743|remedios|No veo ni una nube.|pytania.js
+C2744|salva|No veo ni una nube.|pytania.js
+C2745|nuria|No, no tengo.|pytania.js
+C2746|remedios|No, no tengo.|pytania.js
+C2747|salva|No, no tengo.|pytania.js
+C2748|duende|No.|pytania.js
+C2749|kram|No.|pytania.js
+C2750|nuria|No.|pytania.js
+C2751|nuria|O a Rosa.|pytania.js
+C2752|remedios|O a Rosa.|pytania.js
+C2753|salva|O a Rosa.|pytania.js
+C2754|nuria|Otra vez será.|pytania.js
+C2755|remedios|Otra vez será.|pytania.js
+C2756|salva|Otra vez será.|pytania.js
+C2757|nuria|Pasea, pregunta y mira las cosas de cerca.|pytania.js
+C2758|remedios|Pasea, pregunta y mira las cosas de cerca.|pytania.js
+C2759|salva|Pasea, pregunta y mira las cosas de cerca.|pytania.js
+C2760|nuria|Pepa es la muñeca de Trini.|pytania.js
+C2761|remedios|Pepa es la muñeca de Trini.|pytania.js
+C2762|salva|Pepa es la muñeca de Trini.|pytania.js
+C2763|nuria|Pero gracias.|pytania.js
+C2764|remedios|Pero gracias.|pytania.js
+C2765|salva|Pero gracias.|pytania.js
+C2766|nuria|Poco a poco.|pytania.js
+C2767|remedios|Poco a poco.|pytania.js
+C2768|salva|Poco a poco.|pytania.js
+C2769|nuria|Porque sí.|pytania.js
+C2770|remedios|Porque sí.|pytania.js
+C2771|salva|Porque sí.|pytania.js
+C2772|nuria|Puede ser.|pytania.js
+C2773|remedios|Puede ser.|pytania.js
+C2774|salva|Puede ser.|pytania.js
+C2775|nuria|Qué detalle.|pytania.js
+C2776|remedios|Qué detalle.|pytania.js
+C2777|salva|Qué detalle.|pytania.js
+C2778|nuria|Qué interesante.|pytania.js
+C2779|remedios|Qué interesante.|pytania.js
+C2780|salva|Qué interesante.|pytania.js
+C2781|nuria|Qué nombre tan bonito.|pytania.js
+C2782|remedios|Qué nombre tan bonito.|pytania.js
+C2783|salva|Qué nombre tan bonito.|pytania.js
+C2784|nuria|Quédate un poco.|pytania.js
+C2785|remedios|Quédate un poco.|pytania.js
+C2786|salva|Quédate un poco.|pytania.js
+C2787|nuria|Rosa es la hermana de Amparo y la tía de Carmen.|pytania.js
+C2788|remedios|Rosa es la hermana de Amparo y la tía de Carmen.|pytania.js
+C2789|salva|Rosa es la hermana de Amparo y la tía de Carmen.|pytania.js
+C2790|nuria|Se te nota.|pytania.js
+C2791|remedios|Se te nota.|pytania.js
+C2792|salva|Se te nota.|pytania.js
+C2793|nuria|Sirve para abrir y cerrar puertas.|pytania.js
+C2794|remedios|Sirve para abrir y cerrar puertas.|pytania.js
+C2795|salva|Sirve para abrir y cerrar puertas.|pytania.js
+C2796|nuria|Sirve para apuntar cosas.|pytania.js
+C2797|remedios|Sirve para apuntar cosas.|pytania.js
+C2798|salva|Sirve para apuntar cosas.|pytania.js
+C2799|nuria|Sirve para barrer.|pytania.js
+C2800|remedios|Sirve para barrer.|pytania.js
+C2801|salva|Sirve para barrer.|pytania.js
+C2802|nuria|Sirve para beber.|pytania.js
+C2803|remedios|Sirve para beber.|pytania.js
+C2804|salva|Sirve para beber.|pytania.js
+C2805|nuria|Sirve para clavar clavos.|pytania.js
+C2806|remedios|Sirve para clavar clavos.|pytania.js
+C2807|salva|Sirve para clavar clavos.|pytania.js
+C2808|nuria|Sirve para cocinar.|pytania.js
+C2809|remedios|Sirve para cocinar.|pytania.js
+C2810|salva|Sirve para cocinar.|pytania.js
+C2811|nuria|Sirve para coger peces.|pytania.js
+C2812|remedios|Sirve para coger peces.|pytania.js
+C2813|salva|Sirve para coger peces.|pytania.js
+C2814|nuria|Sirve para comer sopa.|pytania.js
+C2815|remedios|Sirve para comer sopa.|pytania.js
+C2816|salva|Sirve para comer sopa.|pytania.js
+C2817|nuria|Sirve para comer y trabajar.|pytania.js
+C2818|remedios|Sirve para comer y trabajar.|pytania.js
+C2819|salva|Sirve para comer y trabajar.|pytania.js
+C2820|nuria|Sirve para comer.|pytania.js
+C2821|remedios|Sirve para comer.|pytania.js
+C2822|salva|Sirve para comer.|pytania.js
+C2823|nuria|Sirve para cortar leña.|pytania.js
+C2824|remedios|Sirve para cortar leña.|pytania.js
+C2825|salva|Sirve para cortar leña.|pytania.js
+C2826|nuria|Sirve para cortar.|pytania.js
+C2827|remedios|Sirve para cortar.|pytania.js
+C2828|salva|Sirve para cortar.|pytania.js
+C2829|nuria|Sirve para coser.|pytania.js
+C2830|remedios|Sirve para coser.|pytania.js
+C2831|salva|Sirve para coser.|pytania.js
+C2832|nuria|Sirve para cruzar el río.|pytania.js
+C2833|remedios|Sirve para cruzar el río.|pytania.js
+C2834|salva|Sirve para cruzar el río.|pytania.js
+C2835|nuria|Sirve para dormir.|pytania.js
+C2836|remedios|Sirve para dormir.|pytania.js
+C2837|salva|Sirve para dormir.|pytania.js
+C2838|nuria|Sirve para guiar los barcos.|pytania.js
+C2839|remedios|Sirve para guiar los barcos.|pytania.js
+C2840|salva|Sirve para guiar los barcos.|pytania.js
+C2841|nuria|Sirve para hablar con quien está lejos.|pytania.js
+C2842|remedios|Sirve para hablar con quien está lejos.|pytania.js
+C2843|salva|Sirve para hablar con quien está lejos.|pytania.js
+C2844|nuria|Sirve para hacer fotos.|pytania.js
+C2845|remedios|Sirve para hacer fotos.|pytania.js
+C2846|salva|Sirve para hacer fotos.|pytania.js
+C2847|nuria|Sirve para hacer pan.|pytania.js
+C2848|remedios|Sirve para hacer pan.|pytania.js
+C2849|salva|Sirve para hacer pan.|pytania.js
+C2850|nuria|Sirve para ir deprisa sin gasolina.|pytania.js
+C2851|remedios|Sirve para ir deprisa sin gasolina.|pytania.js
+C2852|salva|Sirve para ir deprisa sin gasolina.|pytania.js
+C2853|nuria|Sirve para lavarse.|pytania.js
+C2854|remedios|Sirve para lavarse.|pytania.js
+C2855|salva|Sirve para lavarse.|pytania.js
+C2856|nuria|Sirve para leer.|pytania.js
+C2857|remedios|Sirve para leer.|pytania.js
+C2858|salva|Sirve para leer.|pytania.js
+C2859|nuria|Sirve para llamar a la gente.|pytania.js
+C2860|remedios|Sirve para llamar a la gente.|pytania.js
+C2861|salva|Sirve para llamar a la gente.|pytania.js
+C2862|nuria|Sirve para mover la tierra.|pytania.js
+C2863|remedios|Sirve para mover la tierra.|pytania.js
+C2864|salva|Sirve para mover la tierra.|pytania.js
+C2865|nuria|Sirve para no mojarse.|pytania.js
+C2866|remedios|Sirve para no mojarse.|pytania.js
+C2867|salva|Sirve para no mojarse.|pytania.js
+C2868|nuria|Sirve para pescar y viajar.|pytania.js
+C2869|remedios|Sirve para pescar y viajar.|pytania.js
+C2870|salva|Sirve para pescar y viajar.|pytania.js
+C2871|nuria|Sirve para picar piedra.|pytania.js
+C2872|remedios|Sirve para picar piedra.|pytania.js
+C2873|salva|Sirve para picar piedra.|pytania.js
+C2874|nuria|Sirve para regar las plantas.|pytania.js
+C2875|remedios|Sirve para regar las plantas.|pytania.js
+C2876|salva|Sirve para regar las plantas.|pytania.js
+C2877|nuria|Sirve para saber la hora.|pytania.js
+C2878|remedios|Sirve para saber la hora.|pytania.js
+C2879|salva|Sirve para saber la hora.|pytania.js
+C2880|nuria|Sirve para sentarse.|pytania.js
+C2881|remedios|Sirve para sentarse.|pytania.js
+C2882|salva|Sirve para sentarse.|pytania.js
+C2883|nuria|Sirve para subir y bajar.|pytania.js
+C2884|remedios|Sirve para subir y bajar.|pytania.js
+C2885|salva|Sirve para subir y bajar.|pytania.js
+C2886|nuria|Sirve para tener luz por la noche.|pytania.js
+C2887|remedios|Sirve para tener luz por la noche.|pytania.js
+C2888|salva|Sirve para tener luz por la noche.|pytania.js
+C2889|nuria|Sirve para verse la cara.|pytania.js
+C2890|remedios|Sirve para verse la cara.|pytania.js
+C2891|salva|Sirve para verse la cara.|pytania.js
+C2892|nuria|Sí, claro que tengo.|pytania.js
+C2893|remedios|Sí, claro que tengo.|pytania.js
+C2894|salva|Sí, claro que tengo.|pytania.js
+C2895|nuria|Sí, es verdad.|pytania.js
+C2896|remedios|Sí, es verdad.|pytania.js
+C2897|salva|Sí, es verdad.|pytania.js
+C2898|nuria|Sí, me gusta mucho.|pytania.js
+C2899|remedios|Sí, me gusta mucho.|pytania.js
+C2900|salva|Sí, me gusta mucho.|pytania.js
+C2901|nuria|Te entiendo muy bien.|pytania.js
+C2902|remedios|Te entiendo muy bien.|pytania.js
+C2903|salva|Te entiendo muy bien.|pytania.js
+C2904|nuria|Trini es la hermana pequeña de Nico.|pytania.js
+C2905|remedios|Trini es la hermana pequeña de Nico.|pytania.js
+C2906|salva|Trini es la hermana pequeña de Nico.|pytania.js
+C2907|nuria|Vamos despacio, ¿vale?|pytania.js
+C2908|remedios|Vamos despacio, ¿vale?|pytania.js
+C2909|salva|Vamos despacio, ¿vale?|pytania.js
+C2910|nuria|Vaya.|pytania.js
+C2911|remedios|Vaya.|pytania.js
+C2912|salva|Vaya.|pytania.js
+C2913|nuria|Ve a ver a Paco.|pytania.js
+C2914|remedios|Ve a ver a Paco.|pytania.js
+C2915|salva|Ve a ver a Paco.|pytania.js
+C2916|nuria|Vive en Barcelona.|pytania.js
+C2917|remedios|Vive en Barcelona.|pytania.js
+C2918|salva|Vive en Barcelona.|pytania.js
+C2919|nuria|Vuelve cuando quieras.|pytania.js
+C2920|remedios|Vuelve cuando quieras.|pytania.js
+C2921|salva|Vuelve cuando quieras.|pytania.js
+C2922|nuria|Ya tenemos algo en común.|pytania.js
+C2923|remedios|Ya tenemos algo en común.|pytania.js
+C2924|salva|Ya tenemos algo en común.|pytania.js
+C2925|nuria|¿Adónde quieres ir?|pytania.js
+C2926|remedios|¿Adónde quieres ir?|pytania.js
+C2927|salva|¿Adónde quieres ir?|pytania.js
+C2928|nuria|¿Qué necesitas?|pytania.js
+C2929|remedios|¿Qué necesitas?|pytania.js
+C2930|salva|¿Qué necesitas?|pytania.js
+C2931|nuria|¿Qué tal?|pytania.js
+C2932|remedios|¿Qué tal?|pytania.js
+C2933|salva|¿Qué tal?|pytania.js
+C2934|nuria|¿Y cómo es aquello?|pytania.js
+C2935|remedios|¿Y cómo es aquello?|pytania.js
+C2936|salva|¿Y cómo es aquello?|pytania.js
+C2937|nuria|¿Y tú, cómo estás?|pytania.js
+C2938|remedios|¿Y tú, cómo estás?|pytania.js
+C2939|salva|¿Y tú, cómo estás?|pytania.js
+C2940|nuria|Bien, aquí, tomando el aire.|pytania.js
+C2941|remedios|Bien, aquí, tomando el aire.|pytania.js
+C2942|nuria|Bien.|pytania.js
+C2943|salva|Bien.|pytania.js
+C2944|remedios|Descanso un momento.|pytania.js
+C2945|salva|Descanso un momento.|pytania.js
+C2946|nuria|El retrete está abajo, junto al camino.|pytania.js
+C2947|salva|El retrete está abajo, junto al camino.|pytania.js
+C2948|remedios|Eso se lo dirás a todo el pueblo.|pytania.js
+C2949|salva|Eso se lo dirás a todo el pueblo.|pytania.js
+C2950|nuria|Estaba aquí, mirando pasar la tarde.|pytania.js
+C2951|salva|Estaba aquí, mirando pasar la tarde.|pytania.js
+C2952|nuria|La puerta tiene un corazón.|pytania.js
+C2953|salva|La puerta tiene un corazón.|pytania.js
+C2954|carmen|Lentejas.|pytania.js
+C2955|pedro|Lentejas.|pytania.js
+C2956|remedios|Luego sigo.|pytania.js
+C2957|salva|Luego sigo.|pytania.js
+C2958|nuria|Mira en la plaza.|pytania.js
+C2959|salva|Mira en la plaza.|pytania.js
+C2960|nuria|Muy bien, gracias.|pytania.js
+C2961|remedios|Muy bien, gracias.|pytania.js
+C2962|nuria|No conozco esas palabras.|pytania.js
+C2963|remedios|No conozco esas palabras.|pytania.js
+C2964|remedios|No hay de qué.|pytania.js
+C2965|salva|No hay de qué.|pytania.js
+C2966|nuria|Para eso estamos.|pytania.js
+C2967|salva|Para eso estamos.|pytania.js
+C2968|nuria|Quique es mi hijo.|pytania.js
+C2969|salva|Quique es mi hijo.|pytania.js
+C2970|nuria|Todavía es pronto.|pytania.js
+C2971|salva|Todavía es pronto.|pytania.js
+C2972|nuria|Ya es tarde, ¿eh?|pytania.js
+C2973|salva|Ya es tarde, ¿eh?|pytania.js
+C2974|nuria|¿Cómo sería en español?|pytania.js
+C2975|remedios|¿Cómo sería en español?|pytania.js
+C2976|ladron|Ayer engrasé la torre.|pytania.js
+C2977|kram|Bastante tengo con los clientes.|pytania.js
+C2978|remedios|Bueno, cuando veo la luz del faro.|pytania.js
+C2979|ines|Café.|pytania.js
+C2980|remedios|Cansancio del bueno.|pytania.js
+C2981|remedios|Con sueño, pero bien.|pytania.js
+C2982|salva|De nada.|pytania.js
+C2983|ladron|De noche ayuda mucho.|pytania.js
+C2984|ladron|El negro.|pytania.js
+C2985|remedios|Es lo mejor del día.|pytania.js
+C2986|salva|Eso lo aprendí fuera.|pytania.js
+C2987|nuria|Gracias.|pytania.js
+C2988|remedios|Hablo contigo.|pytania.js
+C2989|remedios|Hay uno aquí abajo, al principio de la cuesta.|pytania.js
+C2990|nuria|La de la maleta, dicen.|pytania.js
+C2991|carmen|La gata, Harina.|pytania.js
+C2992|remedios|La madre de Marina.|pytania.js
+C2993|ines|Las gallinas ya me persiguen bastante.|pytania.js
+C2994|maria|Lucera y Morena.|pytania.js
+C2995|nuria|Marina me va a enseñar.|pytania.js
+C2996|luis|Mañana hay clase.|pytania.js
+C2997|kram|Mañana vendo tomates.|pytania.js
+C2998|remedios|Me acuesto a las diez.|pytania.js
+C2999|nuria|Me acuesto a las once, si el silencio me deja.|pytania.js
+C3000|salva|Me acuesto a las once.|pytania.js
+C3001|remedios|Me gusta el geranio: no habla y aun así contesta.|pytania.js
+C3002|remedios|Me gusta el molino: lo veo desde la ventana, y siempre está ocupado.|pytania.js
+C3003|salva|Me gusta el pan: con tomate.|pytania.js
+C3004|salva|Me gusta el tejado: desde arriba todo parece pequeño, también los problemas.|pytania.js
+C3005|nuria|Me gusta la lana: tiene mucha paciencia conmigo.|pytania.js
+C3006|salva|Me gusta la paloma: siempre sabe volver.|pytania.js
+C3007|nuria|Me gusta la ventana: por la mía se ve más mar que casa.|pytania.js
+C3008|salva|Me levanto a las seis y cuarto.|pytania.js
+C3009|remedios|Me levanto a las seis.|pytania.js
+C3010|nuria|Me levanto a las siete menos cuarto.|pytania.js
+C3011|ladron|Nadie me dio las gracias.|pytania.js
+C3012|salva|Ni me acuerdo.|pytania.js
+C3013|salva|No me quejo.|pytania.js
+C3014|remedios|No, que yo sepa.|pytania.js
+C3015|salva|Nuria es mi mujer y la madre de Quique.|pytania.js
+C3016|salva|Nuria friega.|pytania.js
+C3017|remedios|Pero viven lejos.|pytania.js
+C3018|mar|Remedios es mi madre y la viuda de Elías.|pytania.js
+C3019|carmen|Si quieres, las comes, y si no, las dejas.|pytania.js
+C3020|ines|Siempre tengo prisa.|pytania.js
+C3021|remedios|Solo si alguien discute conmigo.|pytania.js
+C3022|nuria|Soy Nuria.|pytania.js
+C3023|remedios|Soy Remedios.|pytania.js
+C3024|salva|Soy Salvador, de los Palomeros.|pytania.js
+C3025|mar|Soy yo.|pytania.js
+C3026|pedro|Sé hacer lentejas.|pytania.js
+C3027|remedios|Sí, alguno.|pytania.js
+C3028|salva|Sí, cocino yo.|pytania.js
+C3029|luis|Tengo alumnos.|pytania.js
+C3030|duende|Tengo una maceta.|pytania.js
+C3031|luis|Ven, si quieres.|pytania.js
+C3032|mar|Vive en la cuesta y cuenta un escalón más que nadie.|pytania.js
+C3033|carmen|Y dos niños.|pytania.js
+C3034|maria|Y hago queso.|pytania.js
+C3035|salva|Ya está.|pytania.js
+C3036|duende|Yo escucho el agua.|pytania.js
+C3037|salva|Yo tardé un poco más.|pytania.js
+C3038|nuria|¡Anda!|pytania.js
+C3039|kram|¡Ven pronto!|pytania.js
+C3040|salva|¿Me lo dices despacio?|pytania.js
+# FALA 5: godzina (252)
+C3041|benito|Es casi la una.|saber.js
+C3042|carmen|Es casi la una.|saber.js
+C3043|duende|Es casi la una.|saber.js
+C3044|ines|Es casi la una.|saber.js
+C3045|kram|Es casi la una.|saber.js
+C3046|ladron|Es casi la una.|saber.js
+C3047|luis|Es casi la una.|saber.js
+C3048|mar|Es casi la una.|saber.js
+C3049|maria|Es casi la una.|saber.js
+C3050|nuria|Es casi la una.|saber.js
+C3051|paco|Es casi la una.|saber.js
+C3052|pedro|Es casi la una.|saber.js
+C3053|remedios|Es casi la una.|saber.js
+C3054|rosa|Es casi la una.|saber.js
+C3055|salva|Es casi la una.|saber.js
+C3056|benito|Son casi las cinco.|saber.js
+C3057|carmen|Son casi las cinco.|saber.js
+C3058|duende|Son casi las cinco.|saber.js
+C3059|ines|Son casi las cinco.|saber.js
+C3060|kram|Son casi las cinco.|saber.js
+C3061|ladron|Son casi las cinco.|saber.js
+C3062|luis|Son casi las cinco.|saber.js
+C3063|mar|Son casi las cinco.|saber.js
+C3064|maria|Son casi las cinco.|saber.js
+C3065|nuria|Son casi las cinco.|saber.js
+C3066|paco|Son casi las cinco.|saber.js
+C3067|pedro|Son casi las cinco.|saber.js
+C3068|remedios|Son casi las cinco.|saber.js
+C3069|rosa|Son casi las cinco.|saber.js
+C3070|salva|Son casi las cinco.|saber.js
+C3071|benito|Son casi las cuatro.|saber.js
+C3072|carmen|Son casi las cuatro.|saber.js
+C3073|duende|Son casi las cuatro.|saber.js
+C3074|ines|Son casi las cuatro.|saber.js
+C3075|kram|Son casi las cuatro.|saber.js
+C3076|ladron|Son casi las cuatro.|saber.js
+C3077|luis|Son casi las cuatro.|saber.js
+C3078|mar|Son casi las cuatro.|saber.js
+C3079|maria|Son casi las cuatro.|saber.js
+C3080|nuria|Son casi las cuatro.|saber.js
+C3081|paco|Son casi las cuatro.|saber.js
+C3082|pedro|Son casi las cuatro.|saber.js
+C3083|remedios|Son casi las cuatro.|saber.js
+C3084|rosa|Son casi las cuatro.|saber.js
+C3085|salva|Son casi las cuatro.|saber.js
+C3086|benito|Son casi las diez.|saber.js
+C3087|carmen|Son casi las diez.|saber.js
+C3088|duende|Son casi las diez.|saber.js
+C3089|ines|Son casi las diez.|saber.js
+C3090|kram|Son casi las diez.|saber.js
+C3091|ladron|Son casi las diez.|saber.js
+C3092|luis|Son casi las diez.|saber.js
+C3093|mar|Son casi las diez.|saber.js
+C3094|maria|Son casi las diez.|saber.js
+C3095|nuria|Son casi las diez.|saber.js
+C3096|paco|Son casi las diez.|saber.js
+C3097|pedro|Son casi las diez.|saber.js
+C3098|remedios|Son casi las diez.|saber.js
+C3099|rosa|Son casi las diez.|saber.js
+C3100|salva|Son casi las diez.|saber.js
+C3101|benito|Son casi las doce.|saber.js
+C3102|carmen|Son casi las doce.|saber.js
+C3103|duende|Son casi las doce.|saber.js
+C3104|ines|Son casi las doce.|saber.js
+C3105|kram|Son casi las doce.|saber.js
+C3106|ladron|Son casi las doce.|saber.js
+C3107|luis|Son casi las doce.|saber.js
+C3108|mar|Son casi las doce.|saber.js
+C3109|maria|Son casi las doce.|saber.js
+C3110|nuria|Son casi las doce.|saber.js
+C3111|paco|Son casi las doce.|saber.js
+C3112|pedro|Son casi las doce.|saber.js
+C3113|remedios|Son casi las doce.|saber.js
+C3114|rosa|Son casi las doce.|saber.js
+C3115|salva|Son casi las doce.|saber.js
+C3116|benito|Son casi las dos.|saber.js
+C3117|carmen|Son casi las dos.|saber.js
+C3118|duende|Son casi las dos.|saber.js
+C3119|ines|Son casi las dos.|saber.js
+C3120|kram|Son casi las dos.|saber.js
+C3121|ladron|Son casi las dos.|saber.js
+C3122|luis|Son casi las dos.|saber.js
+C3123|mar|Son casi las dos.|saber.js
+C3124|maria|Son casi las dos.|saber.js
+C3125|nuria|Son casi las dos.|saber.js
+C3126|paco|Son casi las dos.|saber.js
+C3127|pedro|Son casi las dos.|saber.js
+C3128|remedios|Son casi las dos.|saber.js
+C3129|rosa|Son casi las dos.|saber.js
+C3130|salva|Son casi las dos.|saber.js
+C3131|benito|Son casi las nueve.|saber.js
+C3132|carmen|Son casi las nueve.|saber.js
+C3133|duende|Son casi las nueve.|saber.js
+C3134|ines|Son casi las nueve.|saber.js
+C3135|kram|Son casi las nueve.|saber.js
+C3136|ladron|Son casi las nueve.|saber.js
+C3137|luis|Son casi las nueve.|saber.js
+C3138|mar|Son casi las nueve.|saber.js
+C3139|maria|Son casi las nueve.|saber.js
+C3140|nuria|Son casi las nueve.|saber.js
+C3141|paco|Son casi las nueve.|saber.js
+C3142|pedro|Son casi las nueve.|saber.js
+C3143|remedios|Son casi las nueve.|saber.js
+C3144|rosa|Son casi las nueve.|saber.js
+C3145|salva|Son casi las nueve.|saber.js
+C3146|benito|Son casi las ocho.|saber.js
+C3147|carmen|Son casi las ocho.|saber.js
+C3148|duende|Son casi las ocho.|saber.js
+C3149|ines|Son casi las ocho.|saber.js
+C3150|kram|Son casi las ocho.|saber.js
+C3151|ladron|Son casi las ocho.|saber.js
+C3152|luis|Son casi las ocho.|saber.js
+C3153|mar|Son casi las ocho.|saber.js
+C3154|maria|Son casi las ocho.|saber.js
+C3155|nuria|Son casi las ocho.|saber.js
+C3156|paco|Son casi las ocho.|saber.js
+C3157|pedro|Son casi las ocho.|saber.js
+C3158|remedios|Son casi las ocho.|saber.js
+C3159|rosa|Son casi las ocho.|saber.js
+C3160|salva|Son casi las ocho.|saber.js
+C3161|benito|Son casi las once.|saber.js
+C3162|carmen|Son casi las once.|saber.js
+C3163|duende|Son casi las once.|saber.js
+C3164|ines|Son casi las once.|saber.js
+C3165|kram|Son casi las once.|saber.js
+C3166|ladron|Son casi las once.|saber.js
+C3167|luis|Son casi las once.|saber.js
+C3168|mar|Son casi las once.|saber.js
+C3169|maria|Son casi las once.|saber.js
+C3170|nuria|Son casi las once.|saber.js
+C3171|paco|Son casi las once.|saber.js
+C3172|pedro|Son casi las once.|saber.js
+C3173|remedios|Son casi las once.|saber.js
+C3174|rosa|Son casi las once.|saber.js
+C3175|salva|Son casi las once.|saber.js
+C3176|benito|Son casi las seis.|saber.js
+C3177|carmen|Son casi las seis.|saber.js
+C3178|duende|Son casi las seis.|saber.js
+C3179|ines|Son casi las seis.|saber.js
+C3180|kram|Son casi las seis.|saber.js
+C3181|ladron|Son casi las seis.|saber.js
+C3182|luis|Son casi las seis.|saber.js
+C3183|mar|Son casi las seis.|saber.js
+C3184|maria|Son casi las seis.|saber.js
+C3185|nuria|Son casi las seis.|saber.js
+C3186|paco|Son casi las seis.|saber.js
+C3187|pedro|Son casi las seis.|saber.js
+C3188|remedios|Son casi las seis.|saber.js
+C3189|rosa|Son casi las seis.|saber.js
+C3190|salva|Son casi las seis.|saber.js
+C3191|benito|Son casi las siete.|saber.js
+C3192|carmen|Son casi las siete.|saber.js
+C3193|duende|Son casi las siete.|saber.js
+C3194|ines|Son casi las siete.|saber.js
+C3195|kram|Son casi las siete.|saber.js
+C3196|ladron|Son casi las siete.|saber.js
+C3197|luis|Son casi las siete.|saber.js
+C3198|mar|Son casi las siete.|saber.js
+C3199|maria|Son casi las siete.|saber.js
+C3200|nuria|Son casi las siete.|saber.js
+C3201|paco|Son casi las siete.|saber.js
+C3202|pedro|Son casi las siete.|saber.js
+C3203|remedios|Son casi las siete.|saber.js
+C3204|rosa|Son casi las siete.|saber.js
+C3205|salva|Son casi las siete.|saber.js
+C3206|benito|Son casi las tres.|saber.js
+C3207|carmen|Son casi las tres.|saber.js
+C3208|duende|Son casi las tres.|saber.js
+C3209|ines|Son casi las tres.|saber.js
+C3210|kram|Son casi las tres.|saber.js
+C3211|ladron|Son casi las tres.|saber.js
+C3212|luis|Son casi las tres.|saber.js
+C3213|mar|Son casi las tres.|saber.js
+C3214|maria|Son casi las tres.|saber.js
+C3215|nuria|Son casi las tres.|saber.js
+C3216|paco|Son casi las tres.|saber.js
+C3217|pedro|Son casi las tres.|saber.js
+C3218|remedios|Son casi las tres.|saber.js
+C3219|rosa|Son casi las tres.|saber.js
+C3220|salva|Son casi las tres.|saber.js
+C3221|nuria|Es la una y media.|saber.js
+C3222|remedios|Es la una y media.|saber.js
+C3223|salva|Es la una y media.|saber.js
+C3224|nuria|Es la una.|saber.js
+C3225|remedios|Es la una.|saber.js
+C3226|salva|Es la una.|saber.js
+C3227|nuria|Son las cinco y media.|saber.js
+C3228|remedios|Son las cinco y media.|saber.js
+C3229|salva|Son las cinco y media.|saber.js
+C3230|nuria|Son las cinco.|saber.js
+C3231|remedios|Son las cinco.|saber.js
+C3232|salva|Son las cinco.|saber.js
+C3233|nuria|Son las cuatro y media.|saber.js
+C3234|remedios|Son las cuatro y media.|saber.js
+C3235|salva|Son las cuatro y media.|saber.js
+C3236|nuria|Son las cuatro.|saber.js
+C3237|remedios|Son las cuatro.|saber.js
+C3238|salva|Son las cuatro.|saber.js
+C3239|nuria|Son las diez y media.|saber.js
+C3240|remedios|Son las diez y media.|saber.js
+C3241|salva|Son las diez y media.|saber.js
+C3242|nuria|Son las diez.|saber.js
+C3243|remedios|Son las diez.|saber.js
+C3244|salva|Son las diez.|saber.js
+C3245|nuria|Son las doce y media.|saber.js
+C3246|remedios|Son las doce y media.|saber.js
+C3247|salva|Son las doce y media.|saber.js
+C3248|nuria|Son las doce.|saber.js
+C3249|remedios|Son las doce.|saber.js
+C3250|salva|Son las doce.|saber.js
+C3251|nuria|Son las dos y media.|saber.js
+C3252|remedios|Son las dos y media.|saber.js
+C3253|salva|Son las dos y media.|saber.js
+C3254|nuria|Son las dos.|saber.js
+C3255|remedios|Son las dos.|saber.js
+C3256|salva|Son las dos.|saber.js
+C3257|nuria|Son las nueve y media.|saber.js
+C3258|remedios|Son las nueve y media.|saber.js
+C3259|salva|Son las nueve y media.|saber.js
+C3260|nuria|Son las nueve.|saber.js
+C3261|remedios|Son las nueve.|saber.js
+C3262|salva|Son las nueve.|saber.js
+C3263|nuria|Son las ocho y media.|saber.js
+C3264|remedios|Son las ocho y media.|saber.js
+C3265|salva|Son las ocho y media.|saber.js
+C3266|nuria|Son las ocho.|saber.js
+C3267|remedios|Son las ocho.|saber.js
+C3268|salva|Son las ocho.|saber.js
+C3269|nuria|Son las once y media.|saber.js
+C3270|remedios|Son las once y media.|saber.js
+C3271|salva|Son las once y media.|saber.js
+C3272|nuria|Son las once.|saber.js
+C3273|remedios|Son las once.|saber.js
+C3274|salva|Son las once.|saber.js
+C3275|nuria|Son las seis y media.|saber.js
+C3276|remedios|Son las seis y media.|saber.js
+C3277|salva|Son las seis y media.|saber.js
+C3278|nuria|Son las seis.|saber.js
+C3279|remedios|Son las seis.|saber.js
+C3280|salva|Son las seis.|saber.js
+C3281|nuria|Son las siete y media.|saber.js
+C3282|remedios|Son las siete y media.|saber.js
+C3283|salva|Son las siete y media.|saber.js
+C3284|nuria|Son las siete.|saber.js
+C3285|remedios|Son las siete.|saber.js
+C3286|salva|Son las siete.|saber.js
+C3287|nuria|Son las tres y media.|saber.js
+C3288|remedios|Son las tres y media.|saber.js
+C3289|salva|Son las tres y media.|saber.js
+C3290|nuria|Son las tres.|saber.js
+C3291|remedios|Son las tres.|saber.js
+C3292|salva|Son las tres.|saber.js
+# FALA 6: wybór i znaczenie (150)
+C3293|benito|Es ropa.|saber.js
+C3294|carmen|Es ropa.|saber.js
+C3295|duende|Es ropa.|saber.js
+C3296|ines|Es ropa.|saber.js
+C3297|kram|Es ropa.|saber.js
+C3298|ladron|Es ropa.|saber.js
+C3299|luis|Es ropa.|saber.js
+C3300|mar|Es ropa.|saber.js
+C3301|maria|Es ropa.|saber.js
+C3302|nuria|Es ropa.|saber.js
+C3303|paco|Es ropa.|saber.js
+C3304|pedro|Es ropa.|saber.js
+C3305|remedios|Es ropa.|saber.js
+C3306|rosa|Es ropa.|saber.js
+C3307|salva|Es ropa.|saber.js
+C3308|benito|Es un animal.|saber.js
+C3309|carmen|Es un animal.|saber.js
+C3310|duende|Es un animal.|saber.js
+C3311|ines|Es un animal.|saber.js
+C3312|kram|Es un animal.|saber.js
+C3313|ladron|Es un animal.|saber.js
+C3314|luis|Es un animal.|saber.js
+C3315|mar|Es un animal.|saber.js
+C3316|maria|Es un animal.|saber.js
+C3317|nuria|Es un animal.|saber.js
+C3318|paco|Es un animal.|saber.js
+C3319|pedro|Es un animal.|saber.js
+C3320|remedios|Es un animal.|saber.js
+C3321|rosa|Es un animal.|saber.js
+C3322|salva|Es un animal.|saber.js
+C3323|benito|Es un lugar.|saber.js
+C3324|carmen|Es un lugar.|saber.js
+C3325|duende|Es un lugar.|saber.js
+C3326|ines|Es un lugar.|saber.js
+C3327|kram|Es un lugar.|saber.js
+C3328|ladron|Es un lugar.|saber.js
+C3329|luis|Es un lugar.|saber.js
+C3330|mar|Es un lugar.|saber.js
+C3331|maria|Es un lugar.|saber.js
+C3332|nuria|Es un lugar.|saber.js
+C3333|paco|Es un lugar.|saber.js
+C3334|pedro|Es un lugar.|saber.js
+C3335|remedios|Es un lugar.|saber.js
+C3336|rosa|Es un lugar.|saber.js
+C3337|salva|Es un lugar.|saber.js
+C3338|benito|Es una fruta.|saber.js
+C3339|carmen|Es una fruta.|saber.js
+C3340|duende|Es una fruta.|saber.js
+C3341|ines|Es una fruta.|saber.js
+C3342|kram|Es una fruta.|saber.js
+C3343|ladron|Es una fruta.|saber.js
+C3344|luis|Es una fruta.|saber.js
+C3345|mar|Es una fruta.|saber.js
+C3346|maria|Es una fruta.|saber.js
+C3347|nuria|Es una fruta.|saber.js
+C3348|paco|Es una fruta.|saber.js
+C3349|pedro|Es una fruta.|saber.js
+C3350|remedios|Es una fruta.|saber.js
+C3351|rosa|Es una fruta.|saber.js
+C3352|salva|Es una fruta.|saber.js
+C3353|benito|Se bebe.|saber.js
+C3354|carmen|Se bebe.|saber.js
+C3355|duende|Se bebe.|saber.js
+C3356|ines|Se bebe.|saber.js
+C3357|kram|Se bebe.|saber.js
+C3358|ladron|Se bebe.|saber.js
+C3359|luis|Se bebe.|saber.js
+C3360|mar|Se bebe.|saber.js
+C3361|maria|Se bebe.|saber.js
+C3362|nuria|Se bebe.|saber.js
+C3363|paco|Se bebe.|saber.js
+C3364|pedro|Se bebe.|saber.js
+C3365|remedios|Se bebe.|saber.js
+C3366|rosa|Se bebe.|saber.js
+C3367|salva|Se bebe.|saber.js
+C3368|benito|Se come.|saber.js
+C3369|carmen|Se come.|saber.js
+C3370|duende|Se come.|saber.js
+C3371|ines|Se come.|saber.js
+C3372|kram|Se come.|saber.js
+C3373|ladron|Se come.|saber.js
+C3374|luis|Se come.|saber.js
+C3375|mar|Se come.|saber.js
+C3376|maria|Se come.|saber.js
+C3377|nuria|Se come.|saber.js
+C3378|paco|Se come.|saber.js
+C3379|pedro|Se come.|saber.js
+C3380|remedios|Se come.|saber.js
+C3381|rosa|Se come.|saber.js
+C3382|salva|Se come.|saber.js
+C3383|benito|Prefiero el día.|saber.js
+C3384|carmen|Prefiero el día.|saber.js
+C3385|duende|Prefiero el día.|saber.js
+C3386|ines|Prefiero el día.|saber.js
+C3387|kram|Prefiero el día.|saber.js
+C3388|mar|Prefiero el día.|saber.js
+C3389|maria|Prefiero el día.|saber.js
+C3390|nuria|Prefiero el día.|saber.js
+C3391|paco|Prefiero el día.|saber.js
+C3392|pedro|Prefiero el día.|saber.js
+C3393|remedios|Prefiero el día.|saber.js
+C3394|rosa|Prefiero el día.|saber.js
+C3395|salva|Prefiero el día.|saber.js
+C3396|benito|Prefiero el verano.|saber.js
+C3397|carmen|Prefiero el verano.|saber.js
+C3398|ines|Prefiero el verano.|saber.js
+C3399|kram|Prefiero el verano.|saber.js
+C3400|ladron|Prefiero el verano.|saber.js
+C3401|mar|Prefiero el verano.|saber.js
+C3402|maria|Prefiero el verano.|saber.js
+C3403|paco|Prefiero el verano.|saber.js
+C3404|pedro|Prefiero el verano.|saber.js
+C3405|remedios|Prefiero el verano.|saber.js
+C3406|rosa|Prefiero el verano.|saber.js
+C3407|salva|Prefiero el verano.|saber.js
+C3408|benito|Prefiero la carne.|saber.js
+C3409|carmen|Prefiero la carne.|saber.js
+C3410|duende|Prefiero la carne.|saber.js
+C3411|ladron|Prefiero la carne.|saber.js
+C3412|luis|Prefiero la carne.|saber.js
+C3413|maria|Prefiero la carne.|saber.js
+C3414|nuria|Prefiero la carne.|saber.js
+C3415|paco|Prefiero la carne.|saber.js
+C3416|pedro|Prefiero la carne.|saber.js
+C3417|rosa|Prefiero la carne.|saber.js
+C3418|salva|Prefiero la carne.|saber.js
+C3419|ines|Prefiero los perros.|saber.js
+C3420|luis|Prefiero los perros.|saber.js
+C3421|mar|Prefiero los perros.|saber.js
+C3422|maria|Prefiero los perros.|saber.js
+C3423|nuria|Prefiero los perros.|saber.js
+C3424|pedro|Prefiero los perros.|saber.js
+C3425|remedios|Prefiero los perros.|saber.js
+C3426|salva|Prefiero los perros.|saber.js
+C3427|benito|Prefiero los gatos.|saber.js
+C3428|carmen|Prefiero los gatos.|saber.js
+C3429|duende|Prefiero los gatos.|saber.js
+C3430|kram|Prefiero los gatos.|saber.js
+C3431|ladron|Prefiero los gatos.|saber.js
+C3432|paco|Prefiero los gatos.|saber.js
+C3433|rosa|Prefiero los gatos.|saber.js
+C3434|ines|Prefiero el pescado.|saber.js
+C3435|kram|Prefiero el pescado.|saber.js
+C3436|mar|Prefiero el pescado.|saber.js
+C3437|remedios|Prefiero el pescado.|saber.js
+C3438|duende|Prefiero el invierno.|saber.js
+C3439|luis|Prefiero el invierno.|saber.js
+C3440|nuria|Prefiero el invierno.|saber.js
+C3441|ladron|Prefiero la noche.|saber.js
+C3442|luis|Prefiero la noche.|saber.js
