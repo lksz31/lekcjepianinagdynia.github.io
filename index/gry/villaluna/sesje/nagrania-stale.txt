@@ -1,0 +1,1050 @@
+# stałe kwestie rozmowy, bez Luz (inny model), Quique, Nico i Trini; nagrywa narzedzia/nagraj.cjs
+# (a) stałe kwestie z pytania.js: Salvador, Nuria, Remedios
+S001|salva|Aquí, hablando contigo.|pytania.js
+S002|nuria|Aquí, hablando contigo.|pytania.js
+S003|remedios|Aquí, hablando contigo.|pytania.js
+S004|salva|¿Sí? Dime.|pytania.js
+S005|nuria|¿Sí? Dime.|pytania.js
+S006|remedios|¿Sí? Dime.|pytania.js
+S007|salva|Perdona, solo hablo español. ¿Me lo dices despacio?|pytania.js
+S008|nuria|Perdona, solo hablo español. ¿Me lo dices despacio?|pytania.js
+S009|remedios|Perdona, solo hablo español. ¿Me lo dices despacio?|pytania.js
+S010|salva|No conozco esas palabras. ¿Cómo sería en español?|pytania.js
+S011|nuria|No conozco esas palabras. ¿Cómo sería en español?|pytania.js
+S012|remedios|No conozco esas palabras. ¿Cómo sería en español?|pytania.js
+S013|salva|Suena bonito, pero no lo entiendo.|pytania.js
+S014|nuria|Suena bonito, pero no lo entiendo.|pytania.js
+S015|remedios|Suena bonito, pero no lo entiendo.|pytania.js
+S016|salva|¿Y tú?|pytania.js
+S017|nuria|¿Y tú?|pytania.js
+S018|salva|Aquí.|pytania.js
+S019|nuria|Aquí.|pytania.js
+S020|remedios|Aquí.|pytania.js
+S021|salva|Igual que ayer.|pytania.js
+S022|nuria|Igual que ayer.|pytania.js
+S023|remedios|Igual que ayer.|pytania.js
+S024|salva|Con sueño, pero bien.|pytania.js
+S025|nuria|Con sueño, pero bien.|pytania.js
+S026|remedios|Con sueño, pero bien.|pytania.js
+S027|salva|Bien. Todavía es pronto.|pytania.js
+S028|nuria|Bien. Todavía es pronto.|pytania.js
+S029|remedios|Bien. Todavía es pronto.|pytania.js
+S030|salva|Cansancio del bueno.|pytania.js
+S031|nuria|Cansancio del bueno.|pytania.js
+S032|remedios|Cansancio del bueno.|pytania.js
+S033|salva|Bien. Ya es tarde, ¿eh?|pytania.js
+S034|nuria|Bien. Ya es tarde, ¿eh?|pytania.js
+S035|remedios|Bien. Ya es tarde, ¿eh?|pytania.js
+S036|salva|Muy bien, gracias.|pytania.js
+S037|nuria|Muy bien, gracias.|pytania.js
+S038|remedios|Muy bien, gracias.|pytania.js
+S039|salva|Bien, aquí, tomando el aire.|pytania.js
+S040|nuria|Bien, aquí, tomando el aire.|pytania.js
+S041|remedios|Bien, aquí, tomando el aire.|pytania.js
+S042|salva|No me quejo.|pytania.js
+S043|nuria|No me quejo.|pytania.js
+S044|remedios|No me quejo.|pytania.js
+S045|salva|¿Y tú, cómo estás?|pytania.js
+S046|nuria|¿Y tú, cómo estás?|pytania.js
+S047|remedios|¿Y tú, cómo estás?|pytania.js
+S048|salva|Claro. Hablo más despacio.|pytania.js
+S049|nuria|Claro. Hablo más despacio.|pytania.js
+S050|remedios|Claro. Hablo más despacio.|pytania.js
+S051|salva|No pasa nada. Pregúntame otra cosa.|pytania.js
+S052|nuria|No pasa nada. Pregúntame otra cosa.|pytania.js
+S053|remedios|No pasa nada. Pregúntame otra cosa.|pytania.js
+S054|salva|Te entiendo muy bien. Poco a poco.|pytania.js
+S055|nuria|Te entiendo muy bien. Poco a poco.|pytania.js
+S056|remedios|Te entiendo muy bien. Poco a poco.|pytania.js
+S057|salva|No pasa nada. Nadie lo sabe todo.|pytania.js
+S058|nuria|No pasa nada. Nadie lo sabe todo.|pytania.js
+S059|remedios|No pasa nada. Nadie lo sabe todo.|pytania.js
+S060|salva|Ahora no. Tengo cosas que hacer.|pytania.js
+S061|nuria|Ahora no. Tengo cosas que hacer.|pytania.js
+S062|remedios|Ahora no. Tengo cosas que hacer.|pytania.js
+S063|salva|Claro que sí. Dime.|pytania.js
+S064|nuria|Claro que sí. Dime.|pytania.js
+S065|remedios|Claro que sí. Dime.|pytania.js
+S066|salva|Eso está lejos. ¿Y cómo es aquello?|pytania.js
+S067|nuria|Eso está lejos. ¿Y cómo es aquello?|pytania.js
+S068|remedios|Eso está lejos. ¿Y cómo es aquello?|pytania.js
+S069|salva|Aquí tengo casi todo lo que necesito.|pytania.js
+S070|nuria|Aquí tengo casi todo lo que necesito.|pytania.js
+S071|remedios|Aquí tengo casi todo lo que necesito.|pytania.js
+S072|salva|Y tú le gustas al pueblo. Se nota.|pytania.js
+S073|nuria|Y tú le gustas al pueblo. Se nota.|pytania.js
+S074|remedios|Y tú le gustas al pueblo. Se nota.|pytania.js
+S075|salva|De nada.|pytania.js
+S076|nuria|De nada.|pytania.js
+S077|remedios|De nada.|pytania.js
+S078|salva|No hay de qué.|pytania.js
+S079|nuria|No hay de qué.|pytania.js
+S080|remedios|No hay de qué.|pytania.js
+S081|salva|Para eso estamos.|pytania.js
+S082|nuria|Para eso estamos.|pytania.js
+S083|remedios|Para eso estamos.|pytania.js
+S084|salva|Bueno. Ya se me pasará.|pytania.js
+S085|nuria|Bueno. Ya se me pasará.|pytania.js
+S086|remedios|Bueno. Ya se me pasará.|pytania.js
+S087|salva|Vale. Gracias por decirlo.|pytania.js
+S088|nuria|Vale. Gracias por decirlo.|pytania.js
+S089|remedios|Vale. Gracias por decirlo.|pytania.js
+S090|salva|Está bien. Pero acuérdate.|pytania.js
+S091|nuria|Está bien. Pero acuérdate.|pytania.js
+S092|remedios|Está bien. Pero acuérdate.|pytania.js
+S093|salva|No pasa nada.|pytania.js
+S094|nuria|No pasa nada.|pytania.js
+S095|remedios|No pasa nada.|pytania.js
+S096|salva|Ya está. Ni me acuerdo.|pytania.js
+S097|nuria|Ya está. Ni me acuerdo.|pytania.js
+S098|remedios|Ya está. Ni me acuerdo.|pytania.js
+S099|salva|Buenas noches. Descansa.|pytania.js
+S100|nuria|Buenas noches. Descansa.|pytania.js
+S101|remedios|Buenas noches. Descansa.|pytania.js
+S102|salva|Hasta luego. Vuelve cuando quieras.|pytania.js
+S103|nuria|Hasta luego. Vuelve cuando quieras.|pytania.js
+S104|remedios|Hasta luego. Vuelve cuando quieras.|pytania.js
+S105|salva|Eso no ha sido muy amable.|pytania.js
+S106|nuria|Eso no ha sido muy amable.|pytania.js
+S107|remedios|Eso no ha sido muy amable.|pytania.js
+S108|salva|Vaya. Mejor me voy a mis cosas.|pytania.js
+S109|nuria|Vaya. Mejor me voy a mis cosas.|pytania.js
+S110|remedios|Vaya. Mejor me voy a mis cosas.|pytania.js
+S111|salva|Las palabras también pesan, ¿sabes?|pytania.js
+S112|nuria|Las palabras también pesan, ¿sabes?|pytania.js
+S113|remedios|Las palabras también pesan, ¿sabes?|pytania.js
+S114|salva|¡Anda! Gracias.|pytania.js
+S115|nuria|¡Anda! Gracias.|pytania.js
+S116|remedios|¡Anda! Gracias.|pytania.js
+S117|salva|Eso se lo dirás a todo el pueblo.|pytania.js
+S118|nuria|Eso se lo dirás a todo el pueblo.|pytania.js
+S119|remedios|Eso se lo dirás a todo el pueblo.|pytania.js
+S120|salva|Se me van a poner rojas las orejas.|pytania.js
+S121|nuria|Se me van a poner rojas las orejas.|pytania.js
+S122|remedios|Se me van a poner rojas las orejas.|pytania.js
+S123|salva|Y tú a mí. Ven cuando quieras.|pytania.js
+S124|nuria|Y tú a mí. Ven cuando quieras.|pytania.js
+S125|remedios|Y tú a mí. Ven cuando quieras.|pytania.js
+S126|salva|Vamos despacio, ¿vale? Pero gracias.|pytania.js
+S127|nuria|Vamos despacio, ¿vale? Pero gracias.|pytania.js
+S128|remedios|Vamos despacio, ¿vale? Pero gracias.|pytania.js
+S129|salva|¿Y tu familia?|pytania.js
+S130|nuria|¿Y tu familia?|pytania.js
+S131|remedios|¿Y tu familia?|pytania.js
+S132|salva|¿Y tú, de dónde vienes?|pytania.js
+S133|nuria|¿Y tú, de dónde vienes?|pytania.js
+S134|remedios|¿Y tú, de dónde vienes?|pytania.js
+S135|remedios|Hay uno aquí abajo, al principio de la cuesta.|pytania.js
+S136|salva|El retrete está abajo, junto al camino. La puerta tiene un corazón.|pytania.js
+S137|nuria|El retrete está abajo, junto al camino. La puerta tiene un corazón.|pytania.js
+S138|remedios|En el lavadero, al lado del lago. Allí se lava y se habla.|pytania.js
+S139|salva|Voy dando un paseo. Despacio se ve más.|pytania.js
+S140|nuria|Voy dando un paseo. Despacio se ve más.|pytania.js
+S141|remedios|Voy dando un paseo. Despacio se ve más.|pytania.js
+S142|salva|Estaba aquí, mirando pasar la tarde.|pytania.js
+S143|nuria|Estaba aquí, mirando pasar la tarde.|pytania.js
+S144|remedios|Estaba aquí, mirando pasar la tarde.|pytania.js
+S145|salva|Descanso un momento. Luego sigo.|pytania.js
+S146|nuria|Descanso un momento. Luego sigo.|pytania.js
+S147|remedios|Descanso un momento. Luego sigo.|pytania.js
+S148|salva|Hablo contigo. Es lo mejor del día.|pytania.js
+S149|nuria|Hablo contigo. Es lo mejor del día.|pytania.js
+S150|remedios|Hablo contigo. Es lo mejor del día.|pytania.js
+S151|salva|¿Tienes hambre?|pytania.js
+S152|nuria|¿Tienes hambre?|pytania.js
+S153|remedios|¿Tienes hambre?|pytania.js
+S154|salva|Contigo, un poco.|pytania.js
+S155|nuria|Contigo, un poco.|pytania.js
+S156|remedios|Contigo, un poco.|pytania.js
+S157|salva|A ratos. Como todo el mundo.|pytania.js
+S158|nuria|A ratos. Como todo el mundo.|pytania.js
+S159|remedios|A ratos. Como todo el mundo.|pytania.js
+S160|salva|Refresca por la noche. Ponte algo.|pytania.js
+S161|nuria|Refresca por la noche. Ponte algo.|pytania.js
+S162|remedios|Refresca por la noche. Ponte algo.|pytania.js
+S163|salva|Ahora se está bien. Luego apretará el sol.|pytania.js
+S164|nuria|Ahora se está bien. Luego apretará el sol.|pytania.js
+S165|remedios|Ahora se está bien. Luego apretará el sol.|pytania.js
+S166|salva|Hace sol. Busca la sombra.|pytania.js
+S167|nuria|Hace sol. Busca la sombra.|pytania.js
+S168|remedios|Hace sol. Busca la sombra.|pytania.js
+S169|salva|Está bajando el sol. Es la mejor hora.|pytania.js
+S170|nuria|Está bajando el sol. Es la mejor hora.|pytania.js
+S171|remedios|Está bajando el sol. Es la mejor hora.|pytania.js
+S172|salva|En Villaluna. Mar delante, montaña detrás y todos en medio.|pytania.js
+S173|nuria|En Villaluna. Mar delante, montaña detrás y todos en medio.|pytania.js
+S174|remedios|En Villaluna. Mar delante, montaña detrás y todos en medio.|pytania.js
+S175|salva|Mil novecientos ochenta y tres. Eso dice el periódico.|pytania.js
+S176|nuria|Mil novecientos ochenta y tres. Eso dice el periódico.|pytania.js
+S177|remedios|Mil novecientos ochenta y tres. Eso dice el periódico.|pytania.js
+S178|salva|Aquí no entran coches. El puente es estrecho y nosotros no tenemos prisa.|pytania.js
+S179|nuria|Aquí no entran coches. El puente es estrecho y nosotros no tenemos prisa.|pytania.js
+S180|remedios|Aquí no entran coches. El puente es estrecho y nosotros no tenemos prisa.|pytania.js
+S181|salva|El último coche se quedó antes del puente. Ahora viven gallinas dentro, creo.|pytania.js
+S182|nuria|El último coche se quedó antes del puente. Ahora viven gallinas dentro, creo.|pytania.js
+S183|remedios|El último coche se quedó antes del puente. Ahora viven gallinas dentro, creo.|pytania.js
+S184|salva|¿Un coche? Inés tiene bicicleta y Marina, barca. Con eso llegamos a todo.|pytania.js
+S185|nuria|¿Un coche? Inés tiene bicicleta y Marina, barca. Con eso llegamos a todo.|pytania.js
+S186|remedios|¿Un coche? Inés tiene bicicleta y Marina, barca. Con eso llegamos a todo.|pytania.js
+S187|salva|¿Dónde? Depende. ¿Qué buscas?|pytania.js
+S188|nuria|¿Dónde? Depende. ¿Qué buscas?|pytania.js
+S189|remedios|¿Dónde? Depende. ¿Qué buscas?|pytania.js
+S190|salva|Buena gente. Cada cual con lo suyo.|pytania.js
+S191|nuria|Buena gente. Cada cual con lo suyo.|pytania.js
+S192|remedios|Buena gente. Cada cual con lo suyo.|pytania.js
+S193|salva|Nos saludamos. En un pueblo eso ya es mucho.|pytania.js
+S194|nuria|Nos saludamos. En un pueblo eso ya es mucho.|pytania.js
+S195|remedios|Nos saludamos. En un pueblo eso ya es mucho.|pytania.js
+S196|salva|Pregúntale tú. No muerde. Creo.|pytania.js
+S197|nuria|Pregúntale tú. No muerde. Creo.|pytania.js
+S198|remedios|Pregúntale tú. No muerde. Creo.|pytania.js
+S199|salva|¿Yo? Aquí me tienes.|pytania.js
+S200|nuria|¿Yo? Aquí me tienes.|pytania.js
+S201|remedios|¿Yo? Aquí me tienes.|pytania.js
+S202|salva|Sí, claro que hay. Busca con calma.|pytania.js
+S203|nuria|Sí, claro que hay. Busca con calma.|pytania.js
+S204|remedios|Sí, claro que hay. Busca con calma.|pytania.js
+S205|salva|Mira en la plaza.|pytania.js
+S206|nuria|Mira en la plaza.|pytania.js
+S207|remedios|Mira en la plaza.|pytania.js
+S208|salva|Pregunta a Lola.|pytania.js
+S209|nuria|Pregunta a Lola.|pytania.js
+S210|remedios|Pregunta a Lola.|pytania.js
+S211|salva|De precios sabe Lola. Yo cambio cosas por otras cosas.|pytania.js
+S212|nuria|De precios sabe Lola. Yo cambio cosas por otras cosas.|pytania.js
+S213|remedios|De precios sabe Lola. Yo cambio cosas por otras cosas.|pytania.js
+S214|salva|Pasea, pregunta y mira las cosas de cerca. Aquí siempre falta una mano.|pytania.js
+S215|nuria|Pasea, pregunta y mira las cosas de cerca. Aquí siempre falta una mano.|pytania.js
+S216|remedios|Pasea, pregunta y mira las cosas de cerca. Aquí siempre falta una mano.|pytania.js
+S217|salva|Una plaza, un puerto, un río y mucha calma.|pytania.js
+S218|nuria|Una plaza, un puerto, un río y mucha calma.|pytania.js
+S219|remedios|Una plaza, un puerto, un río y mucha calma.|pytania.js
+S220|salva|Qué detalle. Luego te digo, siempre hay algo que hacer.|pytania.js
+S221|nuria|Qué detalle. Luego te digo, siempre hay algo que hacer.|pytania.js
+S222|remedios|Qué detalle. Luego te digo, siempre hay algo que hacer.|pytania.js
+S223|salva|Hoy no, lo siento.|pytania.js
+S224|nuria|Hoy no, lo siento.|pytania.js
+S225|remedios|Hoy no, lo siento.|pytania.js
+S226|salva|Claro. ¿Qué necesitas? Dímelo despacio.|pytania.js
+S227|nuria|Claro. ¿Qué necesitas? Dímelo despacio.|pytania.js
+S228|remedios|Claro. ¿Qué necesitas? Dímelo despacio.|pytania.js
+S229|salva|Qué bien. Cuéntame más.|pytania.js
+S230|nuria|Qué bien. Cuéntame más.|pytania.js
+S231|remedios|Qué bien. Cuéntame más.|pytania.js
+S232|salva|Ve a ver a Paco. O a Rosa. Nadie sale de ahí con hambre.|pytania.js
+S233|nuria|Ve a ver a Paco. O a Rosa. Nadie sale de ahí con hambre.|pytania.js
+S234|remedios|Ve a ver a Paco. O a Rosa. Nadie sale de ahí con hambre.|pytania.js
+S235|salva|El agua de la fuente está fresca. Bebe.|pytania.js
+S236|nuria|El agua de la fuente está fresca. Bebe.|pytania.js
+S237|remedios|El agua de la fuente está fresca. Bebe.|pytania.js
+S238|salva|Entra un rato donde haya fuego.|pytania.js
+S239|nuria|Entra un rato donde haya fuego.|pytania.js
+S240|remedios|Entra un rato donde haya fuego.|pytania.js
+S241|salva|Descansa. Mañana el pueblo sigue aquí.|pytania.js
+S242|nuria|Descansa. Mañana el pueblo sigue aquí.|pytania.js
+S243|remedios|Descansa. Mañana el pueblo sigue aquí.|pytania.js
+S244|salva|Me alegro. Se te nota.|pytania.js
+S245|nuria|Me alegro. Se te nota.|pytania.js
+S246|remedios|Me alegro. Se te nota.|pytania.js
+S247|salva|Vaya. Quédate un poco. No hace falta hablar.|pytania.js
+S248|nuria|Vaya. Quédate un poco. No hace falta hablar.|pytania.js
+S249|remedios|Vaya. Quédate un poco. No hace falta hablar.|pytania.js
+S250|salva|¿Qué tal?|pytania.js
+S251|nuria|¿Qué tal?|pytania.js
+S252|remedios|¿Qué tal?|pytania.js
+S253|salva|Eso pensaba yo.|pytania.js
+S254|nuria|Eso pensaba yo.|pytania.js
+S255|remedios|Eso pensaba yo.|pytania.js
+S256|salva|Bien, bien.|pytania.js
+S257|nuria|Bien, bien.|pytania.js
+S258|remedios|Bien, bien.|pytania.js
+S259|salva|Bueno. Otra vez será.|pytania.js
+S260|nuria|Bueno. Otra vez será.|pytania.js
+S261|remedios|Bueno. Otra vez será.|pytania.js
+S262|salva|Sí, es verdad.|pytania.js
+S263|nuria|Sí, es verdad.|pytania.js
+S264|remedios|Sí, es verdad.|pytania.js
+S265|salva|¿Tú crees? Puede ser.|pytania.js
+S266|nuria|¿Tú crees? Puede ser.|pytania.js
+S267|remedios|¿Tú crees? Puede ser.|pytania.js
+S268|salva|Hace mucho que nadie me habla de eso.|pytania.js
+S269|nuria|Hace mucho que nadie me habla de eso.|pytania.js
+S270|remedios|Hace mucho que nadie me habla de eso.|pytania.js
+S271|salva|¿Qué quieres saber?|pytania.js
+S272|nuria|¿Qué quieres saber?|pytania.js
+S273|remedios|¿Qué quieres saber?|pytania.js
+S274|salva|¿Por qué lo preguntas?|pytania.js
+S275|nuria|¿Por qué lo preguntas?|pytania.js
+S276|remedios|¿Por qué lo preguntas?|pytania.js
+S277|salva|Claro. Pero dime qué.|pytania.js
+S278|nuria|Claro. Pero dime qué.|pytania.js
+S279|remedios|Claro. Pero dime qué.|pytania.js
+S280|salva|No te he entendido bien. ¿Me lo dices con otras palabras?|pytania.js
+S281|nuria|No te he entendido bien. ¿Me lo dices con otras palabras?|pytania.js
+S282|remedios|No te he entendido bien. ¿Me lo dices con otras palabras?|pytania.js
+S283|salva|¿Cómo? Más despacio, que el viento se lo lleva.|pytania.js
+S284|nuria|¿Cómo? Más despacio, que el viento se lo lleva.|pytania.js
+S285|remedios|¿Cómo? Más despacio, que el viento se lo lleva.|pytania.js
+S286|salva|Mmm. ¿Me haces una pregunta más corta?|pytania.js
+S287|nuria|Mmm. ¿Me haces una pregunta más corta?|pytania.js
+S288|remedios|Mmm. ¿Me haces una pregunta más corta?|pytania.js
+S289|salva|¿Eso qué es? No he oído esa palabra en mi vida.|pytania.js
+S290|nuria|¿Eso qué es? No he oído esa palabra en mi vida.|pytania.js
+S291|remedios|¿Eso qué es? No he oído esa palabra en mi vida.|pytania.js
+S292|salva|No sé qué es eso. ¿Se come?|pytania.js
+S293|nuria|No sé qué es eso. ¿Se come?|pytania.js
+S294|remedios|No sé qué es eso. ¿Se come?|pytania.js
+S295|salva|Aquí de eso no tenemos.|pytania.js
+S296|nuria|Aquí de eso no tenemos.|pytania.js
+S297|remedios|Aquí de eso no tenemos.|pytania.js
+S298|salva|Eso no lo sé. Pregunta a otra persona.|pytania.js
+S299|nuria|Eso no lo sé. Pregunta a otra persona.|pytania.js
+S300|remedios|Eso no lo sé. Pregunta a otra persona.|pytania.js
+S301|salva|No sé qué decirte. ¿Me preguntas otra cosa?|pytania.js
+S302|nuria|No sé qué decirte. ¿Me preguntas otra cosa?|pytania.js
+S303|remedios|No sé qué decirte. ¿Me preguntas otra cosa?|pytania.js
+S304|salva|Puede ser. Nunca lo había pensado.|pytania.js
+S305|nuria|Puede ser. Nunca lo había pensado.|pytania.js
+S306|remedios|Puede ser. Nunca lo había pensado.|pytania.js
+S307|salva|Que estoy aquí, ¿eh? Te oigo.|pytania.js
+S308|nuria|Que estoy aquí, ¿eh? Te oigo.|pytania.js
+S309|remedios|Que estoy aquí, ¿eh? Te oigo.|pytania.js
+S310|salva|¿Hablabais de mí? Seguid, seguid.|pytania.js
+S311|nuria|¿Hablabais de mí? Seguid, seguid.|pytania.js
+S312|remedios|¿Hablabais de mí? Seguid, seguid.|pytania.js
+S313|salva|Eso me lo puedes preguntar a mí.|pytania.js
+S314|nuria|Eso me lo puedes preguntar a mí.|pytania.js
+S315|remedios|Eso me lo puedes preguntar a mí.|pytania.js
+S316|salva|Yo también lo digo.|pytania.js
+S317|nuria|Yo también lo digo.|pytania.js
+S318|remedios|Yo también lo digo.|pytania.js
+S319|salva|Perdona que me meta.|pytania.js
+S320|nuria|Perdona que me meta.|pytania.js
+S321|remedios|Perdona que me meta.|pytania.js
+S322|salva|Yo tengo mi opinión.|pytania.js
+S323|nuria|Yo tengo mi opinión.|pytania.js
+S324|remedios|Yo tengo mi opinión.|pytania.js
+S325|salva|A mí también.|pytania.js
+S326|nuria|A mí también.|pytania.js
+S327|remedios|A mí también.|pytania.js
+S328|salva|A mí tampoco.|pytania.js
+S329|nuria|A mí tampoco.|pytania.js
+S330|remedios|A mí tampoco.|pytania.js
+S331|salva|Pues a mí sí.|pytania.js
+S332|nuria|Pues a mí sí.|pytania.js
+S333|remedios|Pues a mí sí.|pytania.js
+S334|salva|Pues a mí no.|pytania.js
+S335|nuria|Pues a mí no.|pytania.js
+S336|remedios|Pues a mí no.|pytania.js
+S337|salva|Yo te digo una cosa.|pytania.js
+S338|nuria|Yo te digo una cosa.|pytania.js
+S339|remedios|Yo te digo una cosa.|pytania.js
+S340|salva|Pues mira.|pytania.js
+S341|nuria|Pues mira.|pytania.js
+S342|remedios|Pues mira.|pytania.js
+# (b) kwestie z pytania.js, których brakowało prawie wszystkim
+S343|paco|Aquí, hablando contigo.|pytania.js
+S344|maria|Aquí, hablando contigo.|pytania.js
+S345|ines|Aquí, hablando contigo.|pytania.js
+S346|luis|Aquí, hablando contigo.|pytania.js
+S347|pedro|Aquí, hablando contigo.|pytania.js
+S348|mar|Aquí, hablando contigo.|pytania.js
+S349|duende|Aquí, hablando contigo.|pytania.js
+S350|ladron|Aquí, hablando contigo.|pytania.js
+S351|kram|Aquí, hablando contigo.|pytania.js
+S352|benito|Aquí, hablando contigo.|pytania.js
+S353|carmen|Aquí, hablando contigo.|pytania.js
+S354|rosa|Aquí.|pytania.js
+S355|paco|Aquí.|pytania.js
+S356|maria|Aquí.|pytania.js
+S357|ines|Aquí.|pytania.js
+S358|luis|Aquí.|pytania.js
+S359|pedro|Aquí.|pytania.js
+S360|mar|Aquí.|pytania.js
+S361|duende|Aquí.|pytania.js
+S362|ladron|Aquí.|pytania.js
+S363|kram|Aquí.|pytania.js
+S364|benito|Aquí.|pytania.js
+S365|carmen|Aquí.|pytania.js
+S366|rosa|Igual que ayer.|pytania.js
+S367|paco|Igual que ayer.|pytania.js
+S368|maria|Igual que ayer.|pytania.js
+S369|ines|Igual que ayer.|pytania.js
+S370|luis|Igual que ayer.|pytania.js
+S371|pedro|Igual que ayer.|pytania.js
+S372|mar|Igual que ayer.|pytania.js
+S373|duende|Igual que ayer.|pytania.js
+S374|ladron|Igual que ayer.|pytania.js
+S375|kram|Igual que ayer.|pytania.js
+S376|benito|Igual que ayer.|pytania.js
+S377|carmen|Igual que ayer.|pytania.js
+S378|rosa|Claro. Hablo más despacio.|pytania.js
+S379|paco|Claro. Hablo más despacio.|pytania.js
+S380|maria|Claro. Hablo más despacio.|pytania.js
+S381|ines|Claro. Hablo más despacio.|pytania.js
+S382|luis|Claro. Hablo más despacio.|pytania.js
+S383|pedro|Claro. Hablo más despacio.|pytania.js
+S384|mar|Claro. Hablo más despacio.|pytania.js
+S385|duende|Claro. Hablo más despacio.|pytania.js
+S386|ladron|Claro. Hablo más despacio.|pytania.js
+S387|kram|Claro. Hablo más despacio.|pytania.js
+S388|benito|Claro. Hablo más despacio.|pytania.js
+S389|carmen|Claro. Hablo más despacio.|pytania.js
+S390|rosa|No pasa nada. Pregúntame otra cosa.|pytania.js
+S391|paco|No pasa nada. Pregúntame otra cosa.|pytania.js
+S392|maria|No pasa nada. Pregúntame otra cosa.|pytania.js
+S393|ines|No pasa nada. Pregúntame otra cosa.|pytania.js
+S394|luis|No pasa nada. Pregúntame otra cosa.|pytania.js
+S395|pedro|No pasa nada. Pregúntame otra cosa.|pytania.js
+S396|mar|No pasa nada. Pregúntame otra cosa.|pytania.js
+S397|duende|No pasa nada. Pregúntame otra cosa.|pytania.js
+S398|ladron|No pasa nada. Pregúntame otra cosa.|pytania.js
+S399|kram|No pasa nada. Pregúntame otra cosa.|pytania.js
+S400|benito|No pasa nada. Pregúntame otra cosa.|pytania.js
+S401|carmen|No pasa nada. Pregúntame otra cosa.|pytania.js
+S402|rosa|Ahora no. Tengo cosas que hacer.|pytania.js
+S403|paco|Ahora no. Tengo cosas que hacer.|pytania.js
+S404|maria|Ahora no. Tengo cosas que hacer.|pytania.js
+S405|ines|Ahora no. Tengo cosas que hacer.|pytania.js
+S406|luis|Ahora no. Tengo cosas que hacer.|pytania.js
+S407|pedro|Ahora no. Tengo cosas que hacer.|pytania.js
+S408|mar|Ahora no. Tengo cosas que hacer.|pytania.js
+S409|duende|Ahora no. Tengo cosas que hacer.|pytania.js
+S410|ladron|Ahora no. Tengo cosas que hacer.|pytania.js
+S411|kram|Ahora no. Tengo cosas que hacer.|pytania.js
+S412|benito|Ahora no. Tengo cosas que hacer.|pytania.js
+S413|carmen|Ahora no. Tengo cosas que hacer.|pytania.js
+S414|rosa|Aquí tengo casi todo lo que necesito.|pytania.js
+S415|paco|Aquí tengo casi todo lo que necesito.|pytania.js
+S416|maria|Aquí tengo casi todo lo que necesito.|pytania.js
+S417|ines|Aquí tengo casi todo lo que necesito.|pytania.js
+S418|luis|Aquí tengo casi todo lo que necesito.|pytania.js
+S419|pedro|Aquí tengo casi todo lo que necesito.|pytania.js
+S420|mar|Aquí tengo casi todo lo que necesito.|pytania.js
+S421|duende|Aquí tengo casi todo lo que necesito.|pytania.js
+S422|ladron|Aquí tengo casi todo lo que necesito.|pytania.js
+S423|kram|Aquí tengo casi todo lo que necesito.|pytania.js
+S424|benito|Aquí tengo casi todo lo que necesito.|pytania.js
+S425|carmen|Aquí tengo casi todo lo que necesito.|pytania.js
+S426|rosa|Bueno. Ya se me pasará.|pytania.js
+S427|paco|Bueno. Ya se me pasará.|pytania.js
+S428|maria|Bueno. Ya se me pasará.|pytania.js
+S429|ines|Bueno. Ya se me pasará.|pytania.js
+S430|luis|Bueno. Ya se me pasará.|pytania.js
+S431|pedro|Bueno. Ya se me pasará.|pytania.js
+S432|mar|Bueno. Ya se me pasará.|pytania.js
+S433|duende|Bueno. Ya se me pasará.|pytania.js
+S434|ladron|Bueno. Ya se me pasará.|pytania.js
+S435|kram|Bueno. Ya se me pasará.|pytania.js
+S436|benito|Bueno. Ya se me pasará.|pytania.js
+S437|carmen|Bueno. Ya se me pasará.|pytania.js
+S438|rosa|Vale. Gracias por decirlo.|pytania.js
+S439|paco|Vale. Gracias por decirlo.|pytania.js
+S440|maria|Vale. Gracias por decirlo.|pytania.js
+S441|ines|Vale. Gracias por decirlo.|pytania.js
+S442|luis|Vale. Gracias por decirlo.|pytania.js
+S443|pedro|Vale. Gracias por decirlo.|pytania.js
+S444|mar|Vale. Gracias por decirlo.|pytania.js
+S445|duende|Vale. Gracias por decirlo.|pytania.js
+S446|ladron|Vale. Gracias por decirlo.|pytania.js
+S447|kram|Vale. Gracias por decirlo.|pytania.js
+S448|benito|Vale. Gracias por decirlo.|pytania.js
+S449|carmen|Vale. Gracias por decirlo.|pytania.js
+S450|rosa|Está bien. Pero acuérdate.|pytania.js
+S451|paco|Está bien. Pero acuérdate.|pytania.js
+S452|maria|Está bien. Pero acuérdate.|pytania.js
+S453|ines|Está bien. Pero acuérdate.|pytania.js
+S454|luis|Está bien. Pero acuérdate.|pytania.js
+S455|pedro|Está bien. Pero acuérdate.|pytania.js
+S456|mar|Está bien. Pero acuérdate.|pytania.js
+S457|duende|Está bien. Pero acuérdate.|pytania.js
+S458|ladron|Está bien. Pero acuérdate.|pytania.js
+S459|kram|Está bien. Pero acuérdate.|pytania.js
+S460|benito|Está bien. Pero acuérdate.|pytania.js
+S461|carmen|Está bien. Pero acuérdate.|pytania.js
+S462|rosa|Y tú a mí. Ven cuando quieras.|pytania.js
+S463|paco|Y tú a mí. Ven cuando quieras.|pytania.js
+S464|maria|Y tú a mí. Ven cuando quieras.|pytania.js
+S465|ines|Y tú a mí. Ven cuando quieras.|pytania.js
+S466|luis|Y tú a mí. Ven cuando quieras.|pytania.js
+S467|pedro|Y tú a mí. Ven cuando quieras.|pytania.js
+S468|mar|Y tú a mí. Ven cuando quieras.|pytania.js
+S469|duende|Y tú a mí. Ven cuando quieras.|pytania.js
+S470|ladron|Y tú a mí. Ven cuando quieras.|pytania.js
+S471|kram|Y tú a mí. Ven cuando quieras.|pytania.js
+S472|benito|Y tú a mí. Ven cuando quieras.|pytania.js
+S473|carmen|Y tú a mí. Ven cuando quieras.|pytania.js
+S474|rosa|Ciento treinta y dos, creo. Quique los cuenta todos los días.|pytania.js
+S475|paco|Ciento treinta y dos, creo. Quique los cuenta todos los días.|pytania.js
+S476|maria|Ciento treinta y dos, creo. Quique los cuenta todos los días.|pytania.js
+S477|ines|Ciento treinta y dos, creo. Quique los cuenta todos los días.|pytania.js
+S478|luis|Ciento treinta y dos, creo. Quique los cuenta todos los días.|pytania.js
+S479|pedro|Ciento treinta y dos, creo. Quique los cuenta todos los días.|pytania.js
+S480|mar|Ciento treinta y dos, creo. Quique los cuenta todos los días.|pytania.js
+S481|duende|Ciento treinta y dos, creo. Quique los cuenta todos los días.|pytania.js
+S482|ladron|Ciento treinta y dos, creo. Quique los cuenta todos los días.|pytania.js
+S483|kram|Ciento treinta y dos, creo. Quique los cuenta todos los días.|pytania.js
+S484|benito|Ciento treinta y dos, creo. Quique los cuenta todos los días.|pytania.js
+S485|carmen|Ciento treinta y dos, creo. Quique los cuenta todos los días.|pytania.js
+S486|rosa|Los Palomeros: Salvador, Nuria y Quique. Él es de aquí y ha vuelto esta primavera.|pytania.js
+S487|paco|Los Palomeros: Salvador, Nuria y Quique. Él es de aquí y ha vuelto esta primavera.|pytania.js
+S488|maria|Los Palomeros: Salvador, Nuria y Quique. Él es de aquí y ha vuelto esta primavera.|pytania.js
+S489|ines|Los Palomeros: Salvador, Nuria y Quique. Él es de aquí y ha vuelto esta primavera.|pytania.js
+S490|luis|Los Palomeros: Salvador, Nuria y Quique. Él es de aquí y ha vuelto esta primavera.|pytania.js
+S491|pedro|Los Palomeros: Salvador, Nuria y Quique. Él es de aquí y ha vuelto esta primavera.|pytania.js
+S492|mar|Los Palomeros: Salvador, Nuria y Quique. Él es de aquí y ha vuelto esta primavera.|pytania.js
+S493|duende|Los Palomeros: Salvador, Nuria y Quique. Él es de aquí y ha vuelto esta primavera.|pytania.js
+S494|ladron|Los Palomeros: Salvador, Nuria y Quique. Él es de aquí y ha vuelto esta primavera.|pytania.js
+S495|kram|Los Palomeros: Salvador, Nuria y Quique. Él es de aquí y ha vuelto esta primavera.|pytania.js
+S496|benito|Los Palomeros: Salvador, Nuria y Quique. Él es de aquí y ha vuelto esta primavera.|pytania.js
+S497|carmen|Los Palomeros: Salvador, Nuria y Quique. Él es de aquí y ha vuelto esta primavera.|pytania.js
+S498|rosa|Voy dando un paseo. Despacio se ve más.|pytania.js
+S499|paco|Voy dando un paseo. Despacio se ve más.|pytania.js
+S500|maria|Voy dando un paseo. Despacio se ve más.|pytania.js
+S501|ines|Voy dando un paseo. Despacio se ve más.|pytania.js
+S502|luis|Voy dando un paseo. Despacio se ve más.|pytania.js
+S503|pedro|Voy dando un paseo. Despacio se ve más.|pytania.js
+S504|mar|Voy dando un paseo. Despacio se ve más.|pytania.js
+S505|duende|Voy dando un paseo. Despacio se ve más.|pytania.js
+S506|ladron|Voy dando un paseo. Despacio se ve más.|pytania.js
+S507|kram|Voy dando un paseo. Despacio se ve más.|pytania.js
+S508|benito|Voy dando un paseo. Despacio se ve más.|pytania.js
+S509|carmen|Voy dando un paseo. Despacio se ve más.|pytania.js
+S510|rosa|Contigo, un poco.|pytania.js
+S511|paco|Contigo, un poco.|pytania.js
+S512|maria|Contigo, un poco.|pytania.js
+S513|ines|Contigo, un poco.|pytania.js
+S514|luis|Contigo, un poco.|pytania.js
+S515|pedro|Contigo, un poco.|pytania.js
+S516|mar|Contigo, un poco.|pytania.js
+S517|duende|Contigo, un poco.|pytania.js
+S518|ladron|Contigo, un poco.|pytania.js
+S519|kram|Contigo, un poco.|pytania.js
+S520|benito|Contigo, un poco.|pytania.js
+S521|carmen|Contigo, un poco.|pytania.js
+S522|rosa|Mil novecientos ochenta y tres. Eso dice el periódico.|pytania.js
+S523|paco|Mil novecientos ochenta y tres. Eso dice el periódico.|pytania.js
+S524|maria|Mil novecientos ochenta y tres. Eso dice el periódico.|pytania.js
+S525|ines|Mil novecientos ochenta y tres. Eso dice el periódico.|pytania.js
+S526|luis|Mil novecientos ochenta y tres. Eso dice el periódico.|pytania.js
+S527|pedro|Mil novecientos ochenta y tres. Eso dice el periódico.|pytania.js
+S528|mar|Mil novecientos ochenta y tres. Eso dice el periódico.|pytania.js
+S529|duende|Mil novecientos ochenta y tres. Eso dice el periódico.|pytania.js
+S530|ladron|Mil novecientos ochenta y tres. Eso dice el periódico.|pytania.js
+S531|kram|Mil novecientos ochenta y tres. Eso dice el periódico.|pytania.js
+S532|benito|Mil novecientos ochenta y tres. Eso dice el periódico.|pytania.js
+S533|carmen|Mil novecientos ochenta y tres. Eso dice el periódico.|pytania.js
+S534|carmen|Nos saludamos. En un pueblo eso ya es mucho.|pytania.js
+S535|rosa|Hoy no, lo siento.|pytania.js
+S536|paco|Hoy no, lo siento.|pytania.js
+S537|maria|Hoy no, lo siento.|pytania.js
+S538|ines|Hoy no, lo siento.|pytania.js
+S539|luis|Hoy no, lo siento.|pytania.js
+S540|pedro|Hoy no, lo siento.|pytania.js
+S541|mar|Hoy no, lo siento.|pytania.js
+S542|duende|Hoy no, lo siento.|pytania.js
+S543|ladron|Hoy no, lo siento.|pytania.js
+S544|kram|Hoy no, lo siento.|pytania.js
+S545|benito|Hoy no, lo siento.|pytania.js
+S546|carmen|Hoy no, lo siento.|pytania.js
+S547|rosa|Qué bien. Cuéntame más.|pytania.js
+S548|paco|Qué bien. Cuéntame más.|pytania.js
+S549|maria|Qué bien. Cuéntame más.|pytania.js
+S550|ines|Qué bien. Cuéntame más.|pytania.js
+S551|luis|Qué bien. Cuéntame más.|pytania.js
+S552|pedro|Qué bien. Cuéntame más.|pytania.js
+S553|mar|Qué bien. Cuéntame más.|pytania.js
+S554|duende|Qué bien. Cuéntame más.|pytania.js
+S555|ladron|Qué bien. Cuéntame más.|pytania.js
+S556|kram|Qué bien. Cuéntame más.|pytania.js
+S557|benito|Qué bien. Cuéntame más.|pytania.js
+S558|carmen|Qué bien. Cuéntame más.|pytania.js
+S559|rosa|¿Eso qué es? No he oído esa palabra en mi vida.|pytania.js
+S560|paco|¿Eso qué es? No he oído esa palabra en mi vida.|pytania.js
+S561|maria|¿Eso qué es? No he oído esa palabra en mi vida.|pytania.js
+S562|ines|¿Eso qué es? No he oído esa palabra en mi vida.|pytania.js
+S563|luis|¿Eso qué es? No he oído esa palabra en mi vida.|pytania.js
+S564|pedro|¿Eso qué es? No he oído esa palabra en mi vida.|pytania.js
+S565|mar|¿Eso qué es? No he oído esa palabra en mi vida.|pytania.js
+S566|duende|¿Eso qué es? No he oído esa palabra en mi vida.|pytania.js
+S567|ladron|¿Eso qué es? No he oído esa palabra en mi vida.|pytania.js
+S568|kram|¿Eso qué es? No he oído esa palabra en mi vida.|pytania.js
+S569|benito|¿Eso qué es? No he oído esa palabra en mi vida.|pytania.js
+S570|carmen|¿Eso qué es? No he oído esa palabra en mi vida.|pytania.js
+S571|rosa|No sé qué es eso. ¿Se come?|pytania.js
+S572|paco|No sé qué es eso. ¿Se come?|pytania.js
+S573|maria|No sé qué es eso. ¿Se come?|pytania.js
+S574|ines|No sé qué es eso. ¿Se come?|pytania.js
+S575|luis|No sé qué es eso. ¿Se come?|pytania.js
+S576|pedro|No sé qué es eso. ¿Se come?|pytania.js
+S577|mar|No sé qué es eso. ¿Se come?|pytania.js
+S578|duende|No sé qué es eso. ¿Se come?|pytania.js
+S579|ladron|No sé qué es eso. ¿Se come?|pytania.js
+S580|kram|No sé qué es eso. ¿Se come?|pytania.js
+S581|benito|No sé qué es eso. ¿Se come?|pytania.js
+S582|carmen|No sé qué es eso. ¿Se come?|pytania.js
+S583|rosa|Aquí de eso no tenemos.|pytania.js
+S584|paco|Aquí de eso no tenemos.|pytania.js
+S585|maria|Aquí de eso no tenemos.|pytania.js
+S586|ines|Aquí de eso no tenemos.|pytania.js
+S587|luis|Aquí de eso no tenemos.|pytania.js
+S588|pedro|Aquí de eso no tenemos.|pytania.js
+S589|mar|Aquí de eso no tenemos.|pytania.js
+S590|duende|Aquí de eso no tenemos.|pytania.js
+S591|ladron|Aquí de eso no tenemos.|pytania.js
+S592|kram|Aquí de eso no tenemos.|pytania.js
+S593|benito|Aquí de eso no tenemos.|pytania.js
+S594|carmen|Aquí de eso no tenemos.|pytania.js
+S595|rosa|Que estoy aquí, ¿eh? Te oigo.|pytania.js
+S596|paco|Que estoy aquí, ¿eh? Te oigo.|pytania.js
+S597|maria|Que estoy aquí, ¿eh? Te oigo.|pytania.js
+S598|ines|Que estoy aquí, ¿eh? Te oigo.|pytania.js
+S599|luis|Que estoy aquí, ¿eh? Te oigo.|pytania.js
+S600|pedro|Que estoy aquí, ¿eh? Te oigo.|pytania.js
+S601|mar|Que estoy aquí, ¿eh? Te oigo.|pytania.js
+S602|duende|Que estoy aquí, ¿eh? Te oigo.|pytania.js
+S603|ladron|Que estoy aquí, ¿eh? Te oigo.|pytania.js
+S604|kram|Que estoy aquí, ¿eh? Te oigo.|pytania.js
+S605|benito|Que estoy aquí, ¿eh? Te oigo.|pytania.js
+S606|carmen|Que estoy aquí, ¿eh? Te oigo.|pytania.js
+S607|rosa|¿Hablabais de mí? Seguid, seguid.|pytania.js
+S608|paco|¿Hablabais de mí? Seguid, seguid.|pytania.js
+S609|maria|¿Hablabais de mí? Seguid, seguid.|pytania.js
+S610|ines|¿Hablabais de mí? Seguid, seguid.|pytania.js
+S611|luis|¿Hablabais de mí? Seguid, seguid.|pytania.js
+S612|pedro|¿Hablabais de mí? Seguid, seguid.|pytania.js
+S613|mar|¿Hablabais de mí? Seguid, seguid.|pytania.js
+S614|duende|¿Hablabais de mí? Seguid, seguid.|pytania.js
+S615|ladron|¿Hablabais de mí? Seguid, seguid.|pytania.js
+S616|kram|¿Hablabais de mí? Seguid, seguid.|pytania.js
+S617|benito|¿Hablabais de mí? Seguid, seguid.|pytania.js
+S618|carmen|¿Hablabais de mí? Seguid, seguid.|pytania.js
+S619|rosa|Eso me lo puedes preguntar a mí.|pytania.js
+S620|paco|Eso me lo puedes preguntar a mí.|pytania.js
+S621|maria|Eso me lo puedes preguntar a mí.|pytania.js
+S622|ines|Eso me lo puedes preguntar a mí.|pytania.js
+S623|luis|Eso me lo puedes preguntar a mí.|pytania.js
+S624|pedro|Eso me lo puedes preguntar a mí.|pytania.js
+S625|mar|Eso me lo puedes preguntar a mí.|pytania.js
+S626|duende|Eso me lo puedes preguntar a mí.|pytania.js
+S627|ladron|Eso me lo puedes preguntar a mí.|pytania.js
+S628|kram|Eso me lo puedes preguntar a mí.|pytania.js
+S629|benito|Eso me lo puedes preguntar a mí.|pytania.js
+S630|carmen|Eso me lo puedes preguntar a mí.|pytania.js
+S631|rosa|Yo también lo digo.|pytania.js
+S632|paco|Yo también lo digo.|pytania.js
+S633|maria|Yo también lo digo.|pytania.js
+S634|ines|Yo también lo digo.|pytania.js
+S635|luis|Yo también lo digo.|pytania.js
+S636|pedro|Yo también lo digo.|pytania.js
+S637|mar|Yo también lo digo.|pytania.js
+S638|duende|Yo también lo digo.|pytania.js
+S639|ladron|Yo también lo digo.|pytania.js
+S640|kram|Yo también lo digo.|pytania.js
+S641|benito|Yo también lo digo.|pytania.js
+S642|carmen|Yo también lo digo.|pytania.js
+S643|rosa|Perdona que me meta.|pytania.js
+S644|paco|Perdona que me meta.|pytania.js
+S645|maria|Perdona que me meta.|pytania.js
+S646|ines|Perdona que me meta.|pytania.js
+S647|luis|Perdona que me meta.|pytania.js
+S648|pedro|Perdona que me meta.|pytania.js
+S649|mar|Perdona que me meta.|pytania.js
+S650|duende|Perdona que me meta.|pytania.js
+S651|ladron|Perdona que me meta.|pytania.js
+S652|kram|Perdona que me meta.|pytania.js
+S653|benito|Perdona que me meta.|pytania.js
+S654|carmen|Perdona que me meta.|pytania.js
+S655|rosa|Yo tengo mi opinión.|pytania.js
+S656|paco|Yo tengo mi opinión.|pytania.js
+S657|maria|Yo tengo mi opinión.|pytania.js
+S658|ines|Yo tengo mi opinión.|pytania.js
+S659|luis|Yo tengo mi opinión.|pytania.js
+S660|pedro|Yo tengo mi opinión.|pytania.js
+S661|mar|Yo tengo mi opinión.|pytania.js
+S662|duende|Yo tengo mi opinión.|pytania.js
+S663|ladron|Yo tengo mi opinión.|pytania.js
+S664|kram|Yo tengo mi opinión.|pytania.js
+S665|benito|Yo tengo mi opinión.|pytania.js
+S666|carmen|Yo tengo mi opinión.|pytania.js
+S667|rosa|Pues a mí sí.|pytania.js
+S668|paco|Pues a mí sí.|pytania.js
+S669|maria|Pues a mí sí.|pytania.js
+S670|ines|Pues a mí sí.|pytania.js
+S671|luis|Pues a mí sí.|pytania.js
+S672|pedro|Pues a mí sí.|pytania.js
+S673|mar|Pues a mí sí.|pytania.js
+S674|duende|Pues a mí sí.|pytania.js
+S675|ladron|Pues a mí sí.|pytania.js
+S676|kram|Pues a mí sí.|pytania.js
+S677|benito|Pues a mí sí.|pytania.js
+S678|carmen|Pues a mí sí.|pytania.js
+S679|rosa|Pues a mí no.|pytania.js
+S680|paco|Pues a mí no.|pytania.js
+S681|maria|Pues a mí no.|pytania.js
+S682|ines|Pues a mí no.|pytania.js
+S683|luis|Pues a mí no.|pytania.js
+S684|pedro|Pues a mí no.|pytania.js
+S685|mar|Pues a mí no.|pytania.js
+S686|duende|Pues a mí no.|pytania.js
+S687|ladron|Pues a mí no.|pytania.js
+S688|kram|Pues a mí no.|pytania.js
+S689|benito|Pues a mí no.|pytania.js
+S690|carmen|Pues a mí no.|pytania.js
+S691|rosa|Yo te digo una cosa.|pytania.js
+S692|paco|Yo te digo una cosa.|pytania.js
+S693|maria|Yo te digo una cosa.|pytania.js
+S694|ines|Yo te digo una cosa.|pytania.js
+S695|luis|Yo te digo una cosa.|pytania.js
+S696|pedro|Yo te digo una cosa.|pytania.js
+S697|mar|Yo te digo una cosa.|pytania.js
+S698|duende|Yo te digo una cosa.|pytania.js
+S699|ladron|Yo te digo una cosa.|pytania.js
+S700|kram|Yo te digo una cosa.|pytania.js
+S701|benito|Yo te digo una cosa.|pytania.js
+S702|carmen|Yo te digo una cosa.|pytania.js
+S703|rosa|Pues mira.|pytania.js
+S704|paco|Pues mira.|pytania.js
+S705|maria|Pues mira.|pytania.js
+S706|ines|Pues mira.|pytania.js
+S707|luis|Pues mira.|pytania.js
+S708|pedro|Pues mira.|pytania.js
+S709|mar|Pues mira.|pytania.js
+S710|duende|Pues mira.|pytania.js
+S711|ladron|Pues mira.|pytania.js
+S712|kram|Pues mira.|pytania.js
+S713|benito|Pues mira.|pytania.js
+S714|carmen|Pues mira.|pytania.js
+# (c) godziny
+S715|rosa|Es casi la una.|pytania.js
+S716|paco|Es casi la una.|pytania.js
+S717|maria|Es casi la una.|pytania.js
+S718|ines|Es casi la una.|pytania.js
+S719|luis|Es casi la una.|pytania.js
+S720|pedro|Es casi la una.|pytania.js
+S721|mar|Es casi la una.|pytania.js
+S722|duende|Es casi la una.|pytania.js
+S723|ladron|Es casi la una.|pytania.js
+S724|kram|Es casi la una.|pytania.js
+S725|benito|Es casi la una.|pytania.js
+S726|carmen|Es casi la una.|pytania.js
+S727|salva|Es casi la una.|pytania.js
+S728|nuria|Es casi la una.|pytania.js
+S729|remedios|Es casi la una.|pytania.js
+S730|rosa|Son casi las dos.|pytania.js
+S731|paco|Son casi las dos.|pytania.js
+S732|maria|Son casi las dos.|pytania.js
+S733|ines|Son casi las dos.|pytania.js
+S734|luis|Son casi las dos.|pytania.js
+S735|pedro|Son casi las dos.|pytania.js
+S736|mar|Son casi las dos.|pytania.js
+S737|duende|Son casi las dos.|pytania.js
+S738|ladron|Son casi las dos.|pytania.js
+S739|kram|Son casi las dos.|pytania.js
+S740|benito|Son casi las dos.|pytania.js
+S741|carmen|Son casi las dos.|pytania.js
+S742|salva|Son casi las dos.|pytania.js
+S743|nuria|Son casi las dos.|pytania.js
+S744|remedios|Son casi las dos.|pytania.js
+S745|rosa|Son casi las tres.|pytania.js
+S746|paco|Son casi las tres.|pytania.js
+S747|maria|Son casi las tres.|pytania.js
+S748|ines|Son casi las tres.|pytania.js
+S749|luis|Son casi las tres.|pytania.js
+S750|pedro|Son casi las tres.|pytania.js
+S751|mar|Son casi las tres.|pytania.js
+S752|duende|Son casi las tres.|pytania.js
+S753|ladron|Son casi las tres.|pytania.js
+S754|kram|Son casi las tres.|pytania.js
+S755|benito|Son casi las tres.|pytania.js
+S756|carmen|Son casi las tres.|pytania.js
+S757|salva|Son casi las tres.|pytania.js
+S758|nuria|Son casi las tres.|pytania.js
+S759|remedios|Son casi las tres.|pytania.js
+S760|rosa|Son casi las cuatro.|pytania.js
+S761|paco|Son casi las cuatro.|pytania.js
+S762|maria|Son casi las cuatro.|pytania.js
+S763|ines|Son casi las cuatro.|pytania.js
+S764|luis|Son casi las cuatro.|pytania.js
+S765|pedro|Son casi las cuatro.|pytania.js
+S766|mar|Son casi las cuatro.|pytania.js
+S767|duende|Son casi las cuatro.|pytania.js
+S768|ladron|Son casi las cuatro.|pytania.js
+S769|kram|Son casi las cuatro.|pytania.js
+S770|benito|Son casi las cuatro.|pytania.js
+S771|carmen|Son casi las cuatro.|pytania.js
+S772|salva|Son casi las cuatro.|pytania.js
+S773|nuria|Son casi las cuatro.|pytania.js
+S774|remedios|Son casi las cuatro.|pytania.js
+S775|rosa|Son casi las cinco.|pytania.js
+S776|paco|Son casi las cinco.|pytania.js
+S777|maria|Son casi las cinco.|pytania.js
+S778|ines|Son casi las cinco.|pytania.js
+S779|luis|Son casi las cinco.|pytania.js
+S780|pedro|Son casi las cinco.|pytania.js
+S781|mar|Son casi las cinco.|pytania.js
+S782|duende|Son casi las cinco.|pytania.js
+S783|ladron|Son casi las cinco.|pytania.js
+S784|kram|Son casi las cinco.|pytania.js
+S785|benito|Son casi las cinco.|pytania.js
+S786|carmen|Son casi las cinco.|pytania.js
+S787|salva|Son casi las cinco.|pytania.js
+S788|nuria|Son casi las cinco.|pytania.js
+S789|remedios|Son casi las cinco.|pytania.js
+S790|rosa|Son casi las seis.|pytania.js
+S791|paco|Son casi las seis.|pytania.js
+S792|maria|Son casi las seis.|pytania.js
+S793|ines|Son casi las seis.|pytania.js
+S794|luis|Son casi las seis.|pytania.js
+S795|pedro|Son casi las seis.|pytania.js
+S796|mar|Son casi las seis.|pytania.js
+S797|duende|Son casi las seis.|pytania.js
+S798|ladron|Son casi las seis.|pytania.js
+S799|kram|Son casi las seis.|pytania.js
+S800|benito|Son casi las seis.|pytania.js
+S801|carmen|Son casi las seis.|pytania.js
+S802|salva|Son casi las seis.|pytania.js
+S803|nuria|Son casi las seis.|pytania.js
+S804|remedios|Son casi las seis.|pytania.js
+S805|rosa|Son casi las siete.|pytania.js
+S806|paco|Son casi las siete.|pytania.js
+S807|maria|Son casi las siete.|pytania.js
+S808|ines|Son casi las siete.|pytania.js
+S809|luis|Son casi las siete.|pytania.js
+S810|pedro|Son casi las siete.|pytania.js
+S811|mar|Son casi las siete.|pytania.js
+S812|duende|Son casi las siete.|pytania.js
+S813|ladron|Son casi las siete.|pytania.js
+S814|kram|Son casi las siete.|pytania.js
+S815|benito|Son casi las siete.|pytania.js
+S816|carmen|Son casi las siete.|pytania.js
+S817|salva|Son casi las siete.|pytania.js
+S818|nuria|Son casi las siete.|pytania.js
+S819|remedios|Son casi las siete.|pytania.js
+S820|rosa|Son casi las ocho.|pytania.js
+S821|paco|Son casi las ocho.|pytania.js
+S822|maria|Son casi las ocho.|pytania.js
+S823|ines|Son casi las ocho.|pytania.js
+S824|luis|Son casi las ocho.|pytania.js
+S825|pedro|Son casi las ocho.|pytania.js
+S826|mar|Son casi las ocho.|pytania.js
+S827|duende|Son casi las ocho.|pytania.js
+S828|ladron|Son casi las ocho.|pytania.js
+S829|kram|Son casi las ocho.|pytania.js
+S830|benito|Son casi las ocho.|pytania.js
+S831|carmen|Son casi las ocho.|pytania.js
+S832|salva|Son casi las ocho.|pytania.js
+S833|nuria|Son casi las ocho.|pytania.js
+S834|remedios|Son casi las ocho.|pytania.js
+S835|rosa|Son casi las nueve.|pytania.js
+S836|paco|Son casi las nueve.|pytania.js
+S837|maria|Son casi las nueve.|pytania.js
+S838|ines|Son casi las nueve.|pytania.js
+S839|luis|Son casi las nueve.|pytania.js
+S840|pedro|Son casi las nueve.|pytania.js
+S841|mar|Son casi las nueve.|pytania.js
+S842|duende|Son casi las nueve.|pytania.js
+S843|ladron|Son casi las nueve.|pytania.js
+S844|kram|Son casi las nueve.|pytania.js
+S845|benito|Son casi las nueve.|pytania.js
+S846|carmen|Son casi las nueve.|pytania.js
+S847|salva|Son casi las nueve.|pytania.js
+S848|nuria|Son casi las nueve.|pytania.js
+S849|remedios|Son casi las nueve.|pytania.js
+S850|rosa|Son casi las diez.|pytania.js
+S851|paco|Son casi las diez.|pytania.js
+S852|maria|Son casi las diez.|pytania.js
+S853|ines|Son casi las diez.|pytania.js
+S854|luis|Son casi las diez.|pytania.js
+S855|pedro|Son casi las diez.|pytania.js
+S856|mar|Son casi las diez.|pytania.js
+S857|duende|Son casi las diez.|pytania.js
+S858|ladron|Son casi las diez.|pytania.js
+S859|kram|Son casi las diez.|pytania.js
+S860|benito|Son casi las diez.|pytania.js
+S861|carmen|Son casi las diez.|pytania.js
+S862|salva|Son casi las diez.|pytania.js
+S863|nuria|Son casi las diez.|pytania.js
+S864|remedios|Son casi las diez.|pytania.js
+S865|rosa|Son casi las once.|pytania.js
+S866|paco|Son casi las once.|pytania.js
+S867|maria|Son casi las once.|pytania.js
+S868|ines|Son casi las once.|pytania.js
+S869|luis|Son casi las once.|pytania.js
+S870|pedro|Son casi las once.|pytania.js
+S871|mar|Son casi las once.|pytania.js
+S872|duende|Son casi las once.|pytania.js
+S873|ladron|Son casi las once.|pytania.js
+S874|kram|Son casi las once.|pytania.js
+S875|benito|Son casi las once.|pytania.js
+S876|carmen|Son casi las once.|pytania.js
+S877|salva|Son casi las once.|pytania.js
+S878|nuria|Son casi las once.|pytania.js
+S879|remedios|Son casi las once.|pytania.js
+S880|rosa|Son casi las doce.|pytania.js
+S881|paco|Son casi las doce.|pytania.js
+S882|maria|Son casi las doce.|pytania.js
+S883|ines|Son casi las doce.|pytania.js
+S884|luis|Son casi las doce.|pytania.js
+S885|pedro|Son casi las doce.|pytania.js
+S886|mar|Son casi las doce.|pytania.js
+S887|duende|Son casi las doce.|pytania.js
+S888|ladron|Son casi las doce.|pytania.js
+S889|kram|Son casi las doce.|pytania.js
+S890|benito|Son casi las doce.|pytania.js
+S891|carmen|Son casi las doce.|pytania.js
+S892|salva|Son casi las doce.|pytania.js
+S893|nuria|Son casi las doce.|pytania.js
+S894|remedios|Son casi las doce.|pytania.js
+# (d) kierunki bez liczby kroków
+S895|rosa|Está ahí delante, muy cerca.|pytania.js
+S896|paco|Está ahí delante, muy cerca.|pytania.js
+S897|maria|Está ahí delante, muy cerca.|pytania.js
+S898|ines|Está ahí delante, muy cerca.|pytania.js
+S899|luis|Está ahí delante, muy cerca.|pytania.js
+S900|pedro|Está ahí delante, muy cerca.|pytania.js
+S901|mar|Está ahí delante, muy cerca.|pytania.js
+S902|duende|Está ahí delante, muy cerca.|pytania.js
+S903|ladron|Está ahí delante, muy cerca.|pytania.js
+S904|kram|Está ahí delante, muy cerca.|pytania.js
+S905|benito|Está ahí delante, muy cerca.|pytania.js
+S906|carmen|Está ahí delante, muy cerca.|pytania.js
+S907|salva|Está ahí delante, muy cerca.|pytania.js
+S908|nuria|Está ahí delante, muy cerca.|pytania.js
+S909|remedios|Está ahí delante, muy cerca.|pytania.js
+S910|rosa|Está ahí delante, un poco lejos.|pytania.js
+S911|paco|Está ahí delante, un poco lejos.|pytania.js
+S912|maria|Está ahí delante, un poco lejos.|pytania.js
+S913|ines|Está ahí delante, un poco lejos.|pytania.js
+S914|luis|Está ahí delante, un poco lejos.|pytania.js
+S915|pedro|Está ahí delante, un poco lejos.|pytania.js
+S916|mar|Está ahí delante, un poco lejos.|pytania.js
+S917|duende|Está ahí delante, un poco lejos.|pytania.js
+S918|ladron|Está ahí delante, un poco lejos.|pytania.js
+S919|kram|Está ahí delante, un poco lejos.|pytania.js
+S920|benito|Está ahí delante, un poco lejos.|pytania.js
+S921|carmen|Está ahí delante, un poco lejos.|pytania.js
+S922|salva|Está ahí delante, un poco lejos.|pytania.js
+S923|nuria|Está ahí delante, un poco lejos.|pytania.js
+S924|remedios|Está ahí delante, un poco lejos.|pytania.js
+S925|rosa|Está a la derecha, muy cerca.|pytania.js
+S926|paco|Está a la derecha, muy cerca.|pytania.js
+S927|maria|Está a la derecha, muy cerca.|pytania.js
+S928|ines|Está a la derecha, muy cerca.|pytania.js
+S929|luis|Está a la derecha, muy cerca.|pytania.js
+S930|pedro|Está a la derecha, muy cerca.|pytania.js
+S931|mar|Está a la derecha, muy cerca.|pytania.js
+S932|duende|Está a la derecha, muy cerca.|pytania.js
+S933|ladron|Está a la derecha, muy cerca.|pytania.js
+S934|kram|Está a la derecha, muy cerca.|pytania.js
+S935|benito|Está a la derecha, muy cerca.|pytania.js
+S936|carmen|Está a la derecha, muy cerca.|pytania.js
+S937|salva|Está a la derecha, muy cerca.|pytania.js
+S938|nuria|Está a la derecha, muy cerca.|pytania.js
+S939|remedios|Está a la derecha, muy cerca.|pytania.js
+S940|rosa|Está a la derecha, un poco lejos.|pytania.js
+S941|paco|Está a la derecha, un poco lejos.|pytania.js
+S942|maria|Está a la derecha, un poco lejos.|pytania.js
+S943|ines|Está a la derecha, un poco lejos.|pytania.js
+S944|luis|Está a la derecha, un poco lejos.|pytania.js
+S945|pedro|Está a la derecha, un poco lejos.|pytania.js
+S946|mar|Está a la derecha, un poco lejos.|pytania.js
+S947|duende|Está a la derecha, un poco lejos.|pytania.js
+S948|ladron|Está a la derecha, un poco lejos.|pytania.js
+S949|kram|Está a la derecha, un poco lejos.|pytania.js
+S950|benito|Está a la derecha, un poco lejos.|pytania.js
+S951|carmen|Está a la derecha, un poco lejos.|pytania.js
+S952|salva|Está a la derecha, un poco lejos.|pytania.js
+S953|nuria|Está a la derecha, un poco lejos.|pytania.js
+S954|remedios|Está a la derecha, un poco lejos.|pytania.js
+S955|rosa|Está a la izquierda, muy cerca.|pytania.js
+S956|paco|Está a la izquierda, muy cerca.|pytania.js
+S957|maria|Está a la izquierda, muy cerca.|pytania.js
+S958|ines|Está a la izquierda, muy cerca.|pytania.js
+S959|luis|Está a la izquierda, muy cerca.|pytania.js
+S960|pedro|Está a la izquierda, muy cerca.|pytania.js
+S961|mar|Está a la izquierda, muy cerca.|pytania.js
+S962|duende|Está a la izquierda, muy cerca.|pytania.js
+S963|ladron|Está a la izquierda, muy cerca.|pytania.js
+S964|kram|Está a la izquierda, muy cerca.|pytania.js
+S965|benito|Está a la izquierda, muy cerca.|pytania.js
+S966|carmen|Está a la izquierda, muy cerca.|pytania.js
+S967|salva|Está a la izquierda, muy cerca.|pytania.js
+S968|nuria|Está a la izquierda, muy cerca.|pytania.js
+S969|remedios|Está a la izquierda, muy cerca.|pytania.js
+S970|rosa|Está a la izquierda, un poco lejos.|pytania.js
+S971|paco|Está a la izquierda, un poco lejos.|pytania.js
+S972|maria|Está a la izquierda, un poco lejos.|pytania.js
+S973|ines|Está a la izquierda, un poco lejos.|pytania.js
+S974|luis|Está a la izquierda, un poco lejos.|pytania.js
+S975|pedro|Está a la izquierda, un poco lejos.|pytania.js
+S976|mar|Está a la izquierda, un poco lejos.|pytania.js
+S977|duende|Está a la izquierda, un poco lejos.|pytania.js
+S978|ladron|Está a la izquierda, un poco lejos.|pytania.js
+S979|kram|Está a la izquierda, un poco lejos.|pytania.js
+S980|benito|Está a la izquierda, un poco lejos.|pytania.js
+S981|carmen|Está a la izquierda, un poco lejos.|pytania.js
+S982|salva|Está a la izquierda, un poco lejos.|pytania.js
+S983|nuria|Está a la izquierda, un poco lejos.|pytania.js
+S984|remedios|Está a la izquierda, un poco lejos.|pytania.js
+S985|rosa|Está detrás de ti, muy cerca.|pytania.js
+S986|paco|Está detrás de ti, muy cerca.|pytania.js
+S987|maria|Está detrás de ti, muy cerca.|pytania.js
+S988|ines|Está detrás de ti, muy cerca.|pytania.js
+S989|luis|Está detrás de ti, muy cerca.|pytania.js
+S990|pedro|Está detrás de ti, muy cerca.|pytania.js
+S991|mar|Está detrás de ti, muy cerca.|pytania.js
+S992|duende|Está detrás de ti, muy cerca.|pytania.js
+S993|ladron|Está detrás de ti, muy cerca.|pytania.js
+S994|kram|Está detrás de ti, muy cerca.|pytania.js
+S995|benito|Está detrás de ti, muy cerca.|pytania.js
+S996|carmen|Está detrás de ti, muy cerca.|pytania.js
+S997|salva|Está detrás de ti, muy cerca.|pytania.js
+S998|nuria|Está detrás de ti, muy cerca.|pytania.js
+S999|remedios|Está detrás de ti, muy cerca.|pytania.js
+S1000|rosa|Está detrás de ti, un poco lejos.|pytania.js
+S1001|paco|Está detrás de ti, un poco lejos.|pytania.js
+S1002|maria|Está detrás de ti, un poco lejos.|pytania.js
+S1003|ines|Está detrás de ti, un poco lejos.|pytania.js
+S1004|luis|Está detrás de ti, un poco lejos.|pytania.js
+S1005|pedro|Está detrás de ti, un poco lejos.|pytania.js
+S1006|mar|Está detrás de ti, un poco lejos.|pytania.js
+S1007|duende|Está detrás de ti, un poco lejos.|pytania.js
+S1008|ladron|Está detrás de ti, un poco lejos.|pytania.js
+S1009|kram|Está detrás de ti, un poco lejos.|pytania.js
+S1010|benito|Está detrás de ti, un poco lejos.|pytania.js
+S1011|carmen|Está detrás de ti, un poco lejos.|pytania.js
+S1012|salva|Está detrás de ti, un poco lejos.|pytania.js
+S1013|nuria|Está detrás de ti, un poco lejos.|pytania.js
+S1014|remedios|Está detrás de ti, un poco lejos.|pytania.js
+# (e) poprawka i dopytanie
+S1015|rosa|Te entiendo. Mira cómo se dice.|pytania.js
+S1016|paco|Te entiendo. Mira cómo se dice.|pytania.js
+S1017|maria|Te entiendo. Mira cómo se dice.|pytania.js
+S1018|ines|Te entiendo. Mira cómo se dice.|pytania.js
+S1019|luis|Te entiendo. Mira cómo se dice.|pytania.js
+S1020|pedro|Te entiendo. Mira cómo se dice.|pytania.js
+S1021|mar|Te entiendo. Mira cómo se dice.|pytania.js
+S1022|duende|Te entiendo. Mira cómo se dice.|pytania.js
+S1023|ladron|Te entiendo. Mira cómo se dice.|pytania.js
+S1024|kram|Te entiendo. Mira cómo se dice.|pytania.js
+S1025|benito|Te entiendo. Mira cómo se dice.|pytania.js
+S1026|carmen|Te entiendo. Mira cómo se dice.|pytania.js
+S1027|salva|Te entiendo. Mira cómo se dice.|pytania.js
+S1028|nuria|Te entiendo. Mira cómo se dice.|pytania.js
+S1029|remedios|Te entiendo. Mira cómo se dice.|pytania.js
+S1030|rosa|¿Quieres decir esto?|pytania.js
+S1031|paco|¿Quieres decir esto?|pytania.js
+S1032|maria|¿Quieres decir esto?|pytania.js
+S1033|ines|¿Quieres decir esto?|pytania.js
+S1034|luis|¿Quieres decir esto?|pytania.js
+S1035|pedro|¿Quieres decir esto?|pytania.js
+S1036|mar|¿Quieres decir esto?|pytania.js
+S1037|duende|¿Quieres decir esto?|pytania.js
+S1038|ladron|¿Quieres decir esto?|pytania.js
+S1039|kram|¿Quieres decir esto?|pytania.js
+S1040|benito|¿Quieres decir esto?|pytania.js
+S1041|carmen|¿Quieres decir esto?|pytania.js
+S1042|salva|¿Quieres decir esto?|pytania.js
+S1043|nuria|¿Quieres decir esto?|pytania.js
+S1044|remedios|¿Quieres decir esto?|pytania.js
