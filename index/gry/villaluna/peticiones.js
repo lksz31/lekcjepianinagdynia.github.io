@@ -40,10 +40,10 @@ export function stworzPeticiones(G){
     let g=goly(t0);const gr=GRZECZNIE.test(g)||/ con permiso | disculpa | perdona | perdon /.test(g),sam=W.porfavor.test(g);if(sam)return{co:'porfavor'};if(W.gracias.test(g))return{co:'gracias'};
     g=g.replace(/ (por favor|porfa|oye|oiga|mira|venga|vale|ahora|anda (?=ven)) /g,' ').replace(/ (por favor|porfa|ahora mismo) /g,' ');const n=IMIE[id];if(n){if(g.startsWith(' '+n+' ')&&g.trim()!==n)g=g.slice(n.length+1);if(g.endsWith(' '+n+' ')&&!/ (a|con|de|esta|es|busco|donde|queda|vive) (el |la |tia |maga )?$/.test(g.slice(0,-n.length-1)))g=g.slice(0,-n.length-1)}g=g.replace(/ (tia|maga|don|dona) $/,' ');
     const p=pet(id),z=(co,o={})=>({co,gr,g,...o});if(W.pyta.test(g))return null;
+    /* «Mi gata duerme todo el día», «Me gusta el silencio»: opowieść, nikt o nic nie prosi */if(opisuje(g,t0,IMIE[id]))return null;
     if(W.libre.test(g))return p?z('libre'):null;
     if(p&&(p.co==='lleno'||p.co==='coge')&&W.deja.test(g))return z('pon',{carro:W.carro.test(g)});
     if(W.paso.test(g))return z('bok');
-    /* «Mi gata duerme todo el día» opowiada o kimś, nikogo o nic nie prosi */if(opisuje(g,t0,IMIE[id],Object.values(IMIE)))return null;
     const pom=W.ayuda.test(g);if(pom&&W.pizarra.test(g)||/ (ven|vienes|puedes venir) .*(pizarra|tablon) /.test(g)||/ (me ayudas|ayudame|puedes ayudarme) a escribir /.test(g))return z('pizarra');
     if(W.empuja.test(g))return z('empuja');if(W.descarga.test(g))return z('descarga');
     if(W.carga.test(g)&&(pom||/ (carga|cargas|puedes cargar|cargamos|sube todo|pon todo) /.test(g)))return z('carga');

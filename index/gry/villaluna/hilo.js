@@ -268,7 +268,7 @@ const BRAK=[[/^donde (?:esta|anda)(?: ahora| hoy)?$/,'¿Dónde está N?','donde'
  [/^que hace(?: (?:ahora|aqui|hoy|todo el dia))?$/,'¿Qué hace N?','trabajo'],[/^de donde (?:es|viene)$/,'¿De dónde es N?','origen'],[/^quien es$/,'¿Quién es N?','quien'],[/^como es$/,'¿Cómo es N?','quien'],[/^como esta(?: hoy)?$/,'¿Cómo está N?','estado'],[/^(?:(?:lo|la|le) )?conoces(?: bien)?$/,'¿Conoces a N?','quien'],
  [/^(?:(?:lo|la|le) )?has visto(?: hoy)?$/,'¿Has visto a N?','donde'],[/^te cae bien$/,'¿Te cae bien N?','quien'],[/^(?:sois amig[oa]s|es (?:tu )?amig[oa](?: tuy[oa])?)$/,'¿N es tu amigo?','quien'],[/^que (?:piensas|opinas)(?: de (?:el|ella))?$/,'¿Qué piensas de N?','quien'],[/^(?:lo|la) (?:busco|estoy buscando)$/,'Busco a N.','donde']];
 export function stworzHilo({osoba,LUDZIE,ONA=new Set(),teraz=()=>0,tono=null}){const M={},/* o jakim zwierzęciu mowa */B={};
-  const bicho=(id,zd,es='',os=null)=>{const b=bichoZ(goly(zd),goly(es));if(b)B[id]={...b,od:0,nw:B[id]?.nw||0,t:teraz()};else if(os)delete B[id];else if(B[id])B[id].od++};
+  const bicho=(id,zd,es='',os=null)=>{const b=bichoZ(goly(zd),os&&!bichoZ(goly(zd))?'':goly(es));if(b)B[id]={...b,od:0,nw:B[id]?.nw||0,t:teraz()};else if(os)delete B[id];else if(B[id])B[id].od++};
   const im=os=>LUDZIE[os].i.replace(/^El /,'el ').replace(/^Tía /,'tía '),wst=(wz,os)=>{const s=wz.replace(/\bN\b/,im(os)).replace(/ a el /g,' al ').replace(/ de el /g,' del ');return s.replace(/^([¿]?)(\p{L})/u,(q,a,b)=>a+b.toUpperCase())};
   /* „la luz” i „una rosa” to rzeczy, a nie osoby */
   const kto=t=>{const o=osoba(t);if(!o||!LUDZIE[o])return null;return(o==='luz'||o==='rosa')&&!/ (?:tia|maga) /.test(` ${goly(t)} `)&&new RegExp(` (?:la|una|hay|mi|con|sin|color|las|de la) ${o}s? `).test(` ${goly(t)} `)?null:o};

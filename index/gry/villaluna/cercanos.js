@@ -7,11 +7,11 @@ export const LUBI={rosa:'Le gustan las flores y hacer sopa.',carmen:'Le gusta la
 export const BLISCY={rosa:'carmen nico trini',carmen:'rosa benito nico trini',benito:'carmen nico trini',nico:'carmen benito trini rosa quique',trini:'carmen benito nico rosa quique',mar:'remedios',remedios:'mar',salva:'nuria quique',nuria:'salva quique',quique:'salva nuria nico trini',luis:'nico trini quique'};
 /* wszyscy naraz albo ktoś, kto nie jest mieszkańcem: wz rozpoznaje go w zdaniu, x to odpowiedzi; brak rodzaju → «x.como» */
 const DZIECI_={como:'Nico pregunta mucho y Trini manda.',gusta:'A Nico, las cometas. A Trini, las flores.',hace:'Nico vuela la cometa y Trini juega con Pepa.',edad:'Nico tiene nueve años y Trini, seis.'};
-const INNI={
+export const INNI={
  benito:[['ninos',/ (?:(?:tus|los|vuestros) (?:hijos|ninos|crios)|nico y (?:a )?trini|trini y (?:a )?nico) /,DZIECI_]],
  carmen:[['ninos',/ (?:(?:tus|los|vuestros) (?:hijos|ninos|crios)|nico y (?:a )?trini|trini y (?:a )?nico) /,DZIECI_]],
  rosa:[['ninos',/ (?:tus sobrinos|los (?:ninos|hijos de \w+)|nico y (?:a )?trini|trini y (?:a )?nico) /,DZIECI_]],
- luis:[['alumnos',/ (?:tus|los) (?:alumnos|ninos|estudiantes) /,{como:'Hacen mucho ruido y buenas preguntas.',gusta:'El recreo. Y a veces, las palabras.',hace:'Dibujan, preguntan y aprenden palabras.',edad:'Trini tiene seis años, Nico nueve y Quique once.'}]],
+ luis:[['alumnos',/ (?:tus|los) (?:alumnos|ninos|estudiantes) /,{como:'Hacen mucho ruido y buenas preguntas.',gusta:'El recreo. Y a veces, las palabras.',hace:'Dibujan, preguntan y aprenden palabras.',edad:'Trini tiene seis años, Nico nueve y Quique once.',imie:'Trini tiene seis años, Nico nueve y Quique once.'}]],
  trini:[['pepa',/ (?:pepa|tu muneca|la muneca) /,{como:'Es muy valiente. Y un poco blanda.',gusta:'Bailar. Y las fresas.',hace:'Hace la cena. Y a veces baila.',edad:'Cuatro. Yo soy la mayor.',come:'Fresas de mentira. Pero me deja las mías.'}]],
  maria:[['vacas',/ (?:tus?|las?) vacas? /,{como:'Son tranquilas y escuchan muy bien.',gusta:'La hierba fresca y la música.',hace:'Comen hierba y dan leche.',edad:'Yo no cuento sus años. Ellas tampoco.',come:'Hierba fresca. Hay mucha cerca del lago.'}]],
  ines:[['clara',/ (?:clara|tu hermana) /,{como:'Es más tranquila que yo.',gusta:'Le gusta hacer membrillo. Me manda demasiado.'}]],
@@ -21,7 +21,7 @@ const INNI={
 const RODZAJE=[['edad',/ (?:cuantos anos|que edad|cuantos tienen?) /],['come',/ (?:comen?|cenan?|desayunan?) /],['gusta',/ (?:(?:les?|a \w+) gustan?|les? encantan?|prefieren?|favorit\w+) /],['como',/ (?:como (?:es|son)|es (?:muy|buen\w*)|son (?:muy|buen\w*)|hablame|cuentame) /],['hace',/ (?:hacen?|juegan?|trabajan?|estudian?|se dedican?) /]];
 export const rodzaj=t=>RODZAJE.find(q=>q[1].test(t))?.[0]||null;
 /* → [zdanie, kto, rodzaj] albo nic; byl: o kim z tej listy była mowa przed chwilą */
-export function oBliskich(id,t,byl){const l=INNI[id];if(!l||/ (?:mi|mis) /.test(t))return null;let q=l.find(q=>q[1].test(t));const r=rodzaj(t);
+export function oBliskich(id,t,byl){const l=INNI[id];if(!l||/ (?:mi|mis) /.test(t))return null;let q=l.find(q=>q[1].test(t));const r=rodzaj(t);if(q?.[2].imie&&/ (?:como se llaman|que nombres tienen) /.test(t))return[q[2].imie,q[0],'imie'];
   if(!q&&byl&&r&&!/ (?:tu|tus|tienes|eres|haces|comes|te|yo) /.test(t))q=l.find(q=>q[0]===byl);
   if(!q||!r||/ (?:echas de menos|donde|por que|cuantas|cuantos hijos|llaman?) /.test(t))return null;const x=q[2][r];return x?[x,q[0],r]:null}
 
