@@ -5,7 +5,7 @@
      i mieszkaniec robi z niej użytek: kto szuka sąsiada, idzie tam, gdzie mu powiedziano (S.bus, liczy gospodarz).
    Pytanie pada na początku rozmowy, w jej trakcie albo z daleka («¡Oye! ¿Me dices una cosa?»). «No sé» też jest odpowiedzią. */
 import {PYTANIA_DO,WOLA,WOLA_ID,NIE_WIEM,HORA,HORA_R,SZUKA,SZUKA_R,BARCO,BARCO_KTO,BARCO_R,MIRA,MIRA_KTO,MIRA_R,PUESTO,PUESTO_KTO,PUESTO_R,MIEJSCA} from './preguntas-dane.js';
-import {trasa} from './chodzenie.js';import {akt,esRespuesta} from './hilo.js';
+import {trasa} from './chodzenie.js';import {akt,esRespuesta,rozbierz} from './hilo.js';
 const {hypot,floor,abs,min}=Math;
 const los=(...a)=>{let h=2166136261;for(const c of a.join('|'))h=Math.imul(h^c.charCodeAt(0),16777619);h^=h>>>15;h=Math.imul(h,2246822519);return((h^h>>>13)>>>0)/4294967296},z=(l,...a)=>l[floor(los(...a)*l.length)%l.length];
 const bez=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300\u0301\u0308]/g,'').normalize('NFC').replace(/ñ/g,'n'),goly=t=>' '+bez(t).replace(/[^a-z0-9 ]+/g,' ').trim().replace(/\s+/g,' ')+' ',duza=t=>t.replace(/^([¿¡…\s]*)(\p{L})/u,(q,a,b)=>a+b.toUpperCase()).replace(/([.!?…]\s+[¿¡]*)(\p{Ll})/gu,(q,a,b)=>a+b.toUpperCase());
@@ -78,9 +78,12 @@ export function stworzPreguntas(G){
     if(c.typ==='puesto'){const n=rzecz(t);if(!n)return nie||nw||luz?{es:PUESTO_R.nie,kon:1}:null;const ok=G.naStraganie(n);if(ok)lubGo(id,.4);return{es:wzor(ok?PUESTO_R.ok:PUESTO_R.zle,{n}),kon:1}}
     if(c.typ==='mira'){const m=MIRA.find(q=>q.k===c.k),n=liczba(t),ok=typeof m.ok==='string'?n!==null&&n>=+m.ok.slice(2).split('-')[0]&&n<=+m.ok.split('-')[1]:m.ok.test(g);if(ok){(d.mk??=[]).push(m.k);d.m=null;lubGo(id,1);return{es:z(MIRA_R.ok,id,m.k),kon:1}}if(nw||nie)return{es:MIRA_R.nie+m.p,kon:1};/* pomyłka nie kończy pytania: w tej samej rozmowie można poprawić, ale tylko odpowiedzią, która wygląda jak odpowiedź */if((!luz||c.raz)&&n===null&&!kolor(t)&&!rzecz(t))return null;c.raz=1;return{es:z(MIRA_R.zle,id,g)+' '+m.p}}
     return null}
+  /* „blando, ¿y tú?”, „hola, un perro”: odpowiedzią może być część zdania, o ile nie ma w nim osobnego pytania ani prośby */
+  const zCzesci=(Q,t,luz)=>{const c=Q.rep?null:rozbierz(t);if(!c||!c.przed.length)return[dopasuj(Q,t,luz)];const cale=c.ytu?null:dopasuj(Q,t,luz);if(cale)return[cale];if(!c.ytu&&/^(?:pregunta|peticion|tono|despedida)$/.test(akt(c.t)))return[null];
+    for(const x of c.ytu?c.przed.slice().reverse():[c.t]){const o=dopasuj(Q,x,luz);if(o)return[o,c.ytu]}return[null]};
   /* → {es, lub, dar} albo null, gdy to nie jest odpowiedź na pytanie; luz: bierze też zdanie, które niczego z listy nie przypomina */
-  function odpowiedz(id,teksty,luz){if(cz?.id!==id)return null;/* słowo, które wraca (vuelven.js) */if(cz.typ==='vue'){const o=G.vuelven().odpowiedz(cz.V,teksty,luz);if(o?.kon)cz=null;return o&&{es:o.es,lub:o.lub||0}}for(const t of teksty){const o=cz.typ==='do'?dopasuj(cz.Q,t,luz):oWsi(id,t,luz);if(!o)continue;
-      if(cz.Q?.rep){G.repaso().wynik(cz.Q.rep,o.nw?0:o.v==='ok'?2:1);po=o.nw?null:{id,yo:cz.Q.yo};if(!o.nw)lubGo(id,.4);cz=null}else if(cz.typ==='do'){if(o.nw){cz=null}else if(o.v!==null&&o.v!==undefined){zapamietaj(id,cz.Q,o);cz=null}else if(!o.otw)cz=null}else if(o.kon)cz=null;if(o.dar)G.potem(1.6,()=>G.dostan({...o.dar}));zapisz();return{es:o.es,lub:o.lub||0}}return null}
+  function odpowiedz(id,teksty,luz){if(cz?.id!==id)return null;/* słowo, które wraca (vuelven.js) */if(cz.typ==='vue'){const o=G.vuelven().odpowiedz(cz.V,teksty,luz);if(o?.kon)cz=null;return o&&{es:o.es,lub:o.lub||0}}for(const t of teksty){const[o,ty]=cz.typ==='do'?zCzesci(cz.Q,t,luz):[oWsi(id,t,luz)];if(!o)continue;if(ty&&o.v!==null&&cz.Q?.yo){o.es+=' '+cz.Q.yo;o.ty=1}
+      if(cz.Q?.rep){G.repaso().wynik(cz.Q.rep,o.nw?0:o.v==='ok'?2:1);po=o.nw?null:{id,yo:cz.Q.yo};if(!o.nw)lubGo(id,.4);cz=null}else if(cz.typ==='do'){if(o.nw){cz=null}else if(o.v!==null&&o.v!==undefined){zapamietaj(id,cz.Q,o);cz=null}else if(!o.otw)cz=null}else if(o.kon)cz=null;if(o.ty)po=null;if(o.dar)G.potem(1.6,()=>G.dostan({...o.dar}));zapisz();return{es:o.es,lub:o.lub||0}}return null}
 
   /* rozmowa poszła gdzie indziej. Od drugiego razu mieszkaniec już nie pyta, ale przez dwie następne wypowiedzi przyjmie jeszcze odpowiedź, której nie da się z niczym pomylić («blando») */
   const obok=id=>{if(cz?.id!==id||cz.typ==='vue'||cz.typ==='szuka')return;cz.obce=(cz.obce||0)+1;cz.dawno=cz.obce;if(cz.obce>3)cz=null};

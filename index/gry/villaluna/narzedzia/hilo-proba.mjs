@@ -131,6 +131,50 @@ async function pytania(){const {PYTANIA_DO}=await gra('preguntas-dane.js');await
   {const b=Q.filter(([id,q])=>!D[`${id}:${q.k}`]?.length).map(([id,q])=>`${id}:${q.k} ${q.q[0]}`);wynik('każde pytanie ma dobre odpowiedzi w próbie',Q.length-b.length,Q.length,100,b)}
   {let ile=0;const b=[];for(const [id,q] of Q)for(const t of D[`${id}:${q.k}`]||[]){ile++;const o=pytaj(id,q,t);if(!o)b.push(`${id}: ${q.q[0]} – «${t}» nie jest odpowiedzią`);else if(GADAJ==='2')console.log(`${id}: ${q.q[0]} – ${t} – ${o}`)}wynik('pytania: dobre odpowiedzi',ile-b.length,ile,100,b)}
   {let ile=0;const b=[];for(const [id,q] of Q)for(const t of OBCE){ile++;const o=pytaj(id,q,t);if(o)b.push(`${id}: ${q.q[0]} – «${t}» → ${o}`)}wynik('pytania: obce zdania nie są odpowiedzią',ile-b.length,ile,97,b)}}
-const CZESCI={akt:akty,dymki,questy,pytania};
+
+/* ---------- kilka myśli w jednym zdaniu ---------- zdanie | części rozdzielone ukośnikiem | to, na co mieszkaniec odpowiada („=” całe zdanie) */
+const MYSLI=`Hola, soy Ola, ¿dónde está Paco? | Hola/soy Ola/¿dónde está Paco? | ¿dónde está Paco?
+hola soy marta dónde está el molino | hola/soy marta/dónde está el molino | dónde está el molino
+Muy bien, gracias. ¿Y tú? | Muy bien/gracias./¿Y tú? | ¿Cómo estás?
+bien gracias y usted | bien/gracias/y usted | ¿Cómo estás?
+me gusta el té y a ti | me gusta el té/y a ti | ¿Te gusta el té?
+Me gustan los gatos, ¿y a ti? | Me gustan los gatos/¿y a ti? | ¿Te gustan los gatos?
+tengo un hermano y tú | tengo un hermano/y tú | ¿Tienes un hermano?
+Vivo en Cracovia, ¿y tú? | Vivo en Cracovia/¿y tú? | ¿Dónde vives?
+tengo veinte años y tú | tengo veinte años/y tú | ¿Cuántos años tienes?
+Soy enfermera, ¿y usted? | Soy enfermera/¿y usted? | ¿En qué trabajas?
+Me llamo Kasia, ¿y tú? | Me llamo Kasia/¿y tú? | Me llamo Kasia, ¿y tú?
+Hola, soy Zosia | Hola/soy Zosia | Me llamo Zosia.
+Encantada, me llamo Zosia | Encantada/me llamo Zosia | Me llamo Zosia.
+Buenas tardes, quiero una vela, por favor | Buenas tardes/quiero una vela, por favor | quiero una vela, por favor
+perdona cuánto cuesta el queso | perdona/cuánto cuesta el queso | cuánto cuesta el queso
+Gracias. ¿Dónde está la torre? | Gracias./¿Dónde está la torre? | ¿Dónde está la torre?
+muchas gracias inés hasta luego | muchas gracias inés/hasta luego | hasta luego
+buenos días mi gato está enfermo | buenos días/mi gato está enfermo | mi gato está enfermo
+tengo sed dónde está la fuente | tengo sed/dónde está la fuente | dónde está la fuente
+hola tía rosa qué tal | hola tía rosa/qué tal | qué tal
+Busco a Nico. ¿Lo has visto? | Busco a Nico./¿Lo has visto? | ¿Lo has visto?
+Ayer fui a la playa, ¿y tú? | Ayer fui a la playa/¿y tú? | ¿y tú?
+dime dónde está Paco | = | =
+no sé qué hacer | = | =
+no sé dónde está mi perro | = | =
+me puedes decir cuánto cuesta | = | =
+gracias por la sopa | = | =
+me llamo Ana | = | =
+No, gracias | No, gracias | =
+sí claro que me gusta | = | =
+la casa donde vive Paco es grande | = | =
+me gusta cuando llueve | = | =
+¿Y tú? | = | =
+buenas noches pedro | = | =
+ella y tú sois amigas | = | =
+pregunto cuándo sale el barco | = | =
+Vivo en Polonia. Tengo un perro. | Vivo en Polonia./Tengo un perro. | =
+bien hecho | = | =
+tú y yo somos amigos | = | =
+creo que va a llover | = | =
+quiero saber por qué no hay letras | = | =`;
+function mysli(){let n=0;const b=[];for(const w of MYSLI.split('\n')){const [t,c,m]=w.split(' | ');n++;const o=H.czesci(t),z=H.zrozum(t)?.t;if(o.join('/')!==(c==='='?t:c))b.push(`«${t}» podzielone: ${o.join(' / ')}`);else if((z||'=')!==m)b.push(`«${t}»: odpowiedź na «${z||'całość'}», a miała być na «${m==='='?'całość':m}»`)}wynik('kilka myśli w jednym zdaniu',n-b.length,n,100,b)}
+const CZESCI={akt:akty,czesci:mysli,dymki,questy,pytania};
 for(const k in CZESCI)if(!co||co===k)await CZESCI[k]();
 console.log(zle?`\nNie trzyma progu: ${zle}`:'\nWszystko trzyma próg.');process.exit(zle?1:0);

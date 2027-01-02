@@ -186,3 +186,38 @@ export function esRespuesta(q,t,{r='x',wz=null,dawno=0,otw=0}={}){const a=akt(t)
   if(z.inny&&!zna&&v<1&&!(r==='raw'&&/ (?:es|son|se llama|seria|se dice|decimos) /.test(g_))||dawno&&!zna)return false;if(otw)return n<5&&!z.inny&&!v;if(r==='rzecz'||r==='raw')return n<9;
   return Q.typ==='co'?zna||!v&&n<8||v===1&&/^(?:soy|es|son|era|esta|estan|quer\w+|hago|hace)\b/.test(g)&&n<8:zna}
 const OGOLNE_NIE=/^(?:no )?(?:tengo|hay) /;
+
+/* ---------- kilka myśli w jednym zdaniu ----------
+   „Hola, soy Ola, ¿dónde está Paco?” to powitanie, imię i pytanie. Kropki i pytajniki pomagają, ale nie muszą być.
+   Tnie się tylko tam, gdzie nie ma wątpliwości: powitanie i grzeczności z przodu, „¿y tú?” na końcu, pytanie po pełnym zdaniu. */
+const PRZOD=new RegExp(`^(?:(?:hola|buenos dias|buenas tardes|buenas noches|buenas(?! noches| tardes)|perdona|perdon|disculpa|oye|(?:muy )?bien(?! hecho| adivinado)|(?:muchas )?gracias(?! por )|mucho gusto|encantad[oa])(?: ${WHO})?|(?:me llamo|mi nombre es) \\S+|soy (?!de |la |el |un |una |muy |tu |yo |mi )\\S+(?= (?:y )?(?:a |de |en |por )?(?:que|quien|donde|adonde|cuando|como|cuanto\\w*|cual|puedo|quiero|busco|tu$|usted$)))(?= )`),
+ TYL=/(?<! ella| el| yo| ellos) (?:y (?:tu|usted|a ti|a usted|vosotros))$/,
+ W_SRODKU=/ (?=(?:(?:a|de|en|por|para|con) )?(?:donde|adonde|cuanto|cuanta|cuantos|cuantas|quien|quienes|cual|por que|a que hora|que tal|que hora|que tiempo|como (?:estas|te|se|llego)|cuando (?:es|sale|llega|abre)) \S)/g,
+ WISI=/(?: |^)(?:se|sab\w+|supe|dime|dice|dices|digo|dijo|dec\w+|cont\w+|cuent\w+|pregunt\w+|entend\w+|entiend\w+|explic\w+|ense\w+|olvid\w+|recuerd\w+|acuerd\w+|creo|pienso|imagin\w+|averigu\w+|importa|depende|igual|ve[or]|mira|a|de|en|por|para|con|y|o|ni|lo|la|el|los|las|mas|menos|tan|no|gusta|es|esta|parece|tengo|hay|habia|pero|donde|cuando|como|que|si|algo|nada)$/;
+const SAM_KTOS=new RegExp(`^${WHO}$`);
+export function czesci(t){const wy=[];for(const zd of t.match(/[^.!?…]+[.!?…]*/g)||[]){const m=[...zd.matchAll(/[\p{L}\p{N}]+/gu)].map(x=>({p:x.index,w:goly(x[0]).replace(/ /g,'')}));if(!m.length)continue;
+    const g=(a,b)=>m.slice(a,b).map(x=>x.w).join(' '),ile=s=>s.trim().split(' ').length,c=[];let a=0,b=m.length,x;
+    while((x=g(a,b).match(PRZOD))&&!SAM_KTOS.test(g(a+ile(x[0]),b))){a+=ile(x[0]);c.push(a)}
+    const y=g(a,b).match(TYL);if(y)b-=ile(y[0]);
+    const s=' '+g(a,b)+' ';W_SRODKU.lastIndex=0;while((x=W_SRODKU.exec(s))){const przed=s.slice(0,x.index).trim();const q=zd.slice(m[a+ile(przed)].p);if(ile(przed)>1&&!/^(?:\p{L}+ )?(?:donde|adonde|cuando|como|quien|quienes|cual)\s/iu.test(q)&&!WISI.test(przed)&&!PYTAM.test(przed+' ')){c.push(a+ile(przed));break}}
+    if(y)c.push(b);let od=0;for(const d of [...c,m.length]){if(d<=od)continue;const z=i=>{let p=m[i].p;while(p&&/[¿¡]/.test(zd[p-1]))p--;return p};wy.push(zd.slice(od?z(od):0,d<m.length?z(d):zd.length).replace(/[\s,;:]+$/,'').replace(/^[\s,;:]+/,''));od=d}}
+  return wy.filter(x=>goly(x))}
+const YTU=/^(?:y )?(?:tu|usted|a ti|a usted|vosotros)$/;
+/* co z tego jest najważniejsze → {t: zdanie, na które się odpowiada, przed: zdania przed nim, imie, saludo, estado, ytu} albo null, gdy to jedna myśl */
+const WAGA={tono:9,despedida:8,pregunta:7,peticion:7,frase:6,nombre:5,estado:4,cortesia:3,gracias:2,saludo:1};
+const imieZ=t=>t.match(/(?:me llamo|mi nombre es|soy)\s+(\p{L}+)/iu)?.[1]||'';
+export function rozbierz(t,tono=null){const c=czesci(t),a=c.map(x=>YTU.test(goly(x))?'ytu':akt(x,tono)),im=a.indexOf('nombre'),imie=im<0?'':imieZ(c[im]);
+  if(c.length<2)return imie&&/^(?:hola |yo )*soy /.test(goly(t))?{t:`Me llamo ${imie}.`,przed:[],imie:'',ytu:false}:null;
+  const ytu=a.at(-1)==='ytu',r=a.map((x,i)=>[WAGA[x]||0,i]).filter(([w])=>w).sort((p,q)=>q[0]-p[0]||q[1]-p[1])[0];if(!r||new Set(a).size===1)return null;
+  /* „me llamo Ola, ¿y tú?” mieszkaniec rozumie w całości */if(ytu&&a[r[1]]==='nombre')return{t:`Me llamo ${imie}, ¿y tú?`,przed:[],imie:'',ytu:false};
+  const i=r[1],g=ytu&&r[0]<7;return{t:g?c.at(-1):a[i]==='nombre'?`Me llamo ${imie}.`:c[i],przed:g?c.slice(0,-1):c.slice(0,i),imie:a[i]==='nombre'?'':imie,saludo:a.includes('saludo')&&a[i]!=='saludo',estado:a.includes('estado')||/^(?:muy )?bien$/.test(goly(c[0])),ytu:g}}
+/* „me gusta el queso, ¿y a ti?” → «¿Te gusta el queso?»: to samo zdanie skierowane do mieszkańca; '' gdy się nie da */
+const NA_TY={tengo:'tienes',vivo:'vives',trabajo:'trabajas',quiero:'quieres',como:'comes',bebo:'bebes',hablo:'hablas',voy:'vas',hago:'haces',leo:'lees',escribo:'escribes',duermo:'duermes',prefiero:'prefieres',juego:'juegas',cocino:'cocinas',canto:'cantas',bailo:'bailas',nado:'nadas',pinto:'pintas',toco:'tocas',veo:'ves',busco:'buscas',conozco:'conoces',necesito:'necesitas',estudio:'estudias',aprendo:'aprendes',soy:'eres',estoy:'estás'};
+export function naTy(t){const g=` ${goly(t)} `;
+  if(/ (?:estoy|me siento|me encuentro) | (?:muy |todo )?bien | mas o menos | regular | tengo (?:mucha |mucho |un poco de )?(?:hambre|sed|sueno|frio|calor|prisa) /.test(g)&&!/ (?:estoy|vivo) (?:en|aqui|con) /.test(g))return'¿Cómo estás?';
+  if(/ (?:soy|vengo) (?:de|polac[oa]|espanol[a]?|aleman[a]?|frances[a]?|ingles[a]?) /.test(g))return'¿De dónde eres?';if(/ tengo (?:\S+ )(?:y \S+ )?anos /.test(g))return'¿Cuántos años tienes?';if(/ me llamo | mi nombre /.test(g))return'¿Cómo te llamas?';
+  if(/ vivo (?:en|cerca|lejos|con|aqui) /.test(g))return'¿Dónde vives?';if(/ trabajo | soy (?:medic|profesor|estudiant|enfermer|cociner|maestr|program|camarer|vendedor|abogad|conductor|pintor|music|actor|actriz|ingenier)/.test(g))return'¿En qué trabajas?';
+  const m=t.trim().replace(/[.!¡¿?,]+/g,'').match(/^(?:(?:a mí|a mi|yo|pues|bueno|sí|si|no)\s+)*(?:(?:también|tambien|siempre|nunca|ya|todavía)\s+)?(me\s+)?(\p{L}+)(?:\s+(.*))?$/iu);if(!m)return'';const v=goly(m[2]),r=(m[3]||'').replace(/^(?:mucho|muchísimo|bastante)\s+/i,'').replace(/(?<=^|\s)mis?(?=\s)/giu,x=>x.length>2?'tus':'tu').replace(/^(?:dos|tres|cuatro|cinco|seis|siete|muchos|muchas)\s+/i,'').trim();
+  if(m[1])return/^(?:gust|encant)an?$/.test(v)&&r?`¿Te gusta${/n$/.test(v)?'n':''} ${r}?`:'';return NA_TY[v]&&(r||v!=='soy')?`¿${NA_TY[v][0].toUpperCase()+NA_TY[v].slice(1)}${r?' '+r:''}?`:''}
+/* co mieszkaniec rozumie z tego, co padło → {t, ytu, imie, saludo, estado}; samo „¿y tú?” po zdaniu o sobie staje się pełnym pytaniem */
+export function zrozum(t,tono=null){const r=rozbierz(t,tono);if(!r)return null;const p=r.ytu?r.przed.map(naTy).filter(Boolean).pop()||'':'';return{...r,t:p||r.t,sam:!p||p==='¿Cómo estás?',pelne:!!p}}
