@@ -221,3 +221,63 @@ export function naTy(t){const g=` ${goly(t)} `;
   if(m[1])return/^(?:gust|encant)an?$/.test(v)&&r?`¿Te gusta${/n$/.test(v)?'n':''} ${r}?`:'';return NA_TY[v]&&(r||v!=='soy')?`¿${NA_TY[v][0].toUpperCase()+NA_TY[v].slice(1)}${r?' '+r:''}?`:''}
 /* co mieszkaniec rozumie z tego, co padło → {t, ytu, imie, saludo, estado}; samo „¿y tú?” po zdaniu o sobie staje się pełnym pytaniem */
 export function zrozum(t,tono=null){const r=rozbierz(t,tono);if(!r)return null;const p=r.ytu?r.przed.map(naTy).filter(Boolean).pop()||'':'';return{...r,t:p||r.t,sam:!p||p==='¿Cómo estás?',pelne:!!p}}
+
+/* ---------- nić: o kim i o czym była mowa ----------
+   „¿Cuántos años tiene?” po rozmowie o Pedrze znaczy «¿Cuántos años tiene Pedro?», a „¿Y el vino?” po serze – «¿Te gusta el vino?».
+   Jeden wpis na rozmówcę, tylko w pamięci: os – o kim, rz – o czym (tak, jak padło), r – rodzaj pytania, wz – pytanie z miejscem „%” na rzecz. */
+const KREWNI='(?:herman|hij|abuel|ti|prim|sobrin|niet|novi|amig|cuñad|suegr)[oa]s?|madre|padres?|mama|papa|mujer|marido|familia|perr[oa]|gat[oa]|cas[ae]s?|trabajo|barc[oa]|nombre';
+const RODZAJ=[['vive',/ donde (?:te )?(?:viv\w+|duerm\w+|esta tu casa|esta su casa) | vivo (?:en|con|cerca) /],['edad',/ cuantos anos | que edad | (?:su|tu) edad | tengo (?:\w+ )(?:y \w+ )?anos /],['trabajo',/ (?:en|de) que (?:trabaj\w+|viv\w+) | a que (?:se|te) dedica\w* | (?:cual|como) es (?:su|tu) trabajo | que hace(?:s)?(?: (?:aqui|todo el dia|en el pueblo))?(?= $)| trabajo (?:de|en|como) /],
+ ['origen',/ de donde (?:eres|es|vienes|viene) /],['estado',/ (?:como|que tal) (?:esta|estas)(?= | $)| que tal (?:\w+ )?$/],['gusta',/ (?:te|me|le) (?:gustan?|encantan?) | prefiere\w* /],['cuesta',/ cuanto (?:cuestan?|valen?|es|son) /],
+ ['dice',/ como se (?:dice|escribe|pronuncia) | que (?:significa|quiere decir) /],['tiempo',/ (?:que tiempo|va a llover|hace (?:buen|mal|calor|frio|sol)) /],['dia',/ que (?:haces|hiciste|has hecho|vas a hacer|hacias|haras|cenas|comes|comiste|cenaste) /],['donde',/ (?:donde|adonde) | como (?:llego|voy|se va|puedo ir) | busco | has visto | buscas /],
+ ['tiene',/ (?:tienes|teneis|tengo|vendes|hay|me das|me vendes|quiero|quieres|necesito|puedo comprar) /],['que',/ que (?:es|son) | para que sirven? /],['quien',/ (?:quien|como) es | conoces | que (?:piensas|opinas) | te cae | hablame | es (?:muy )?(?:simpatic|amabl|buen|list|divertid)\w+ /]];
+const CZAS_=/ (?:hoy|ayer|manana|ahora|esta (?:noche|tarde|manana)|el (?:lunes|martes|miercoles|jueves|viernes|sabado|domingo)) /,
+ PRZYM='simpatic[oa]|amable|buen[oa]|mal[oa]|list[oa]|divertid[oa]|guap[oa]|alt[oa]|baj[oa]|joven|viej[oa]|mayor|serio|seria|timid[oa]|famos[oa]|ric[oa]|pobre|feliz|rar[oa]|tont[oa]|de aqui|del pueblo|casad[oa]|solter[oa]|viud[oa]';
+/* zdania, w których brakuje osoby: wzór → to samo z osobą (N), „al” i „del” robi się samo */
+const BRAK=[[/^donde (?:esta|anda)(?: ahora| hoy)?$/,'¿Dónde está N?','donde'],[/^donde vive(?: ahora)?$/,'¿Dónde vive N?','vive'],[/^(?:cuantos anos|que edad) tiene$/,'¿Cuántos años tiene N?','edad'],[/^(?:en que trabaja|de que trabaja|a que se dedica|cual es su trabajo|que trabajo tiene)$/,'¿En qué trabaja N?','trabajo'],
+ [/^que hace(?: (?:ahora|aqui|hoy|todo el dia))?$/,'¿Qué hace N?','trabajo'],[/^de donde (?:es|viene)$/,'¿De dónde es N?','origen'],[/^quien es$/,'¿Quién es N?','quien'],[/^como es$/,'¿Cómo es N?','quien'],[/^como esta(?: hoy)?$/,'¿Cómo está N?','estado'],[/^(?:(?:lo|la|le) )?conoces(?: bien)?$/,'¿Conoces a N?','quien'],
+ [/^(?:(?:lo|la|le) )?has visto(?: hoy)?$/,'¿Has visto a N?','donde'],[/^te cae bien$/,'¿Te cae bien N?','quien'],[/^(?:sois amig[oa]s|es (?:tu )?amig[oa](?: tuy[oa])?)$/,'¿N es tu amigo?','quien'],[/^que (?:piensas|opinas)(?: de (?:el|ella))?$/,'¿Qué piensas de N?','quien'],[/^(?:lo|la) (?:busco|estoy buscando)$/,'Busco a N.','donde']];
+export function stworzHilo({osoba,LUDZIE,ONA=new Set(),teraz=()=>0,tono=null}){const M={};
+  const im=os=>LUDZIE[os].i.replace(/^El /,'el ').replace(/^Tía /,'tía '),wst=(wz,os)=>{const s=wz.replace(/\bN\b/,im(os)).replace(/ a el /g,' al ').replace(/ de el /g,' del ');return s.replace(/^([¿]?)(\p{L})/u,(q,a,b)=>a+b.toUpperCase())};
+  /* „la luz” i „una rosa” to rzeczy, a nie osoby */
+  const kto=t=>{const o=osoba(t);if(!o||!LUDZIE[o])return null;return(o==='luz'||o==='rosa')&&!/ (?:tia|maga) /.test(` ${goly(t)} `)&&new RegExp(` (?:la|una|hay|mi|con|sin|color|las|de la) ${o}s? `).test(` ${goly(t)} `)?null:o};
+  const rodz=g=>RODZAJ.find(r=>r[1].test(` ${g} `))?.[0]||null;
+  const stan=id=>{const m=M[id];if(m&&(m.n>3||teraz()-m.t>3||teraz()<m.t))delete M[id];return M[id]||null};
+  /* rzecz w pytaniu i samo pytanie z dziurą na inną rzecz */
+  function rzecz(t,r){const s=t.replace(/[¿?¡!.,;]+/g,' ').replace(/\s+/g,' ').trim(),B={gusta:/^(?:(?:y|pues|sí|no) )*(?:a (?:mí|ti) )?(?:también |no )?(?:me|te) ((?:gust|encant)\p{L}+)(?: mucho| muchísimo)? (.+)$/iu,tiene:/^(?:.*? )?(tienes|tenéis|vendes|hay|me das|me vendes|tengo|quiero|quieres|necesito|puedo comprar) (.+)$/iu,cuesta:/^cu[aá]nto (cuestan?|valen?|es|son) (.+)$/iu,donde:/^.*?d[oó]nde (está|están|esta|estan|hay|queda) (.+)$/iu,que:/^qu[eé] (es|son) (.+)$/iu,dice:/^(.*?(?:se (?:dice|escribe|pronuncia)|significa|quiere decir)) (.+?)( en español)?$/iu}[r];
+    const m=B&&s.match(B);return m?{rz:m[2].replace(/ por favor$/i,''),cz:m[1].toLowerCase(),og:m[3]||''}:null}
+  const mn=x=>/^(?:los|las|unos|unas) /i.test(x)||!/^(?:el|la|un|una) /i.test(x)&&/[aeiou]s$/i.test(x.split(' ')[0]);
+  function oRzecz(m,x){const l=mn(x);switch(m.r){case'gusta':return`¿Te gusta${l?'n':''} ${/^(?:el|la|los|las) |(?:[aei]r)$/i.test(x)?x:(l?(/as$/i.test(x)?'las ':'los '):'')+x}?`;case'cuesta':return`¿Cuánto cuesta${l?'n':''} ${x}?`;case'donde':return`¿Dónde está${l?'n':''} ${x}?`;case'que':return`¿Qué ${l?'son':'es'} ${x}?`;
+    case'tiene':{const c=/^(?:hay|vendes|tienes|tenéis|me das|me vendes)$/.test(m.cz)?m.cz:'tienes',y=/^(?:hay|tienes|tenéis|vendes)$/.test(c)?x.replace(/^(?:el|la|los|las) /i,''):x;return`¿${c[0].toUpperCase()+c.slice(1)} ${y}?`}case'dice':return`¿${m.cz[0].toUpperCase()+m.cz.slice(1)} ${x.replace(/^(?:el|la|los|las) (?=\S+$)/i,'')}${m.og||''}?`}return null}
+  const PELNE={vive:'¿Dónde vives?',edad:'¿Cuántos años tienes?',trabajo:'¿En qué trabajas?',origen:'¿De dónde eres?',estado:'¿Cómo estás?'},
+   O_KIMS={donde:'¿Dónde está N?',vive:'¿Dónde vive N?',edad:'¿Cuántos años tiene N?',trabajo:'¿En qué trabaja N?',origen:'¿De dónde es N?',estado:'¿Cómo está N?',quien:'¿Quién es N?',dia:'¿Qué hace N?'};
+  /* → {t: pełne zdanie}, {pyta: '¿Quién?'}, gdy nie wiadomo, o kogo chodzi, albo null, gdy zdanie jest całe samo w sobie */
+  function rozwin(id,t){const g0=goly(t),g=g0.replace(/^(?:(?:y|pero|oye|entonces|pues|perdona|ah|vale) )+(?=\S)/,''),y=/^(?:(?:pero|oye|vale|ah|bien) )*y /.test(g0),m=stan(id);if(!g||g0.split(' ').length>9)return null;
+    /* mieszkaniec przed chwilą zapytał «¿Quién?» */
+    if(m?.pyta){const w=m.pyta;delete m.pyta;const o=kto(t);if(o&&g.split(' ').length<5)return{t:wst(w,o)};if(/^(?:a |de )?(?:tu|usted|ti)$/.test(g)&&PELNE[m.r])return{t:PELNE[m.r]}}
+    /* „¿y…?” */
+    if(y){const o=kto(t),s=t.replace(/[¿?¡!.,;]+/g,' ').replace(/\s+/g,' ').trim().replace(/^(?:(?:pero|oye|vale|ah|bien) )*y /i,'');
+      if(/^(?:tu|usted|a ti|a usted)$/.test(g)){if(!m)return null;if(m.ja){const p=naTy(m.ja);return p?{t:p}:null}if(m.r==='gusta'&&m.rz&&(m.os||m.prz))return{t:oRzecz(m,m.rz)};return(m.os||m.prz)&&PELNE[m.r]?{t:PELNE[m.r]}:null}
+      if(CZAS_.test(` ${g} `)&&g.split(' ').length<4)return m?.r==='tiempo'?{t:`¿Qué tiempo ${/hoy|ahora/.test(g)?'hace':'va a hacer'} ${s}?`}:m?.r==='dia'&&/^(?:manana|ayer|hoy|ahora)$/.test(g)?{t:{manana:'¿Qué vas a hacer mañana?',ayer:'¿Qué hiciste ayer?',hoy:'¿Qué haces hoy?',ahora:'¿Qué haces ahora?'}[g]}:null;
+      if(o&&g.split(' ').length<5&&!/ (?:el|la|su|tu) \w+ de /.test(` ${g} `)&&akt(s)!=='pregunta')return m&&O_KIMS[m.r]?{t:wst(O_KIMS[m.r],o)}:m?.r==='gusta'&&m.rz?{t:wst(`¿A N le gusta${mn(m.rz)?'n':''} ${m.rz}?`,o)}:{t:wst(O_KIMS.quien,o)};
+      const k=g.match(new RegExp(`^(su|sus|tu|tus) (${KREWNI.replace('ñ','n')})$`));if(k){if(k[1][0]==='t')return m&&/^(?:donde|edad|trabajo|vive|estado)$/.test(m.r)&&!/^(?:cas|trab|nombr)/.test(k[2])?{t:O_KIMS[m.r].replace('N',s)}:null;return m?.os?{t:`¿${/^(?:cas|trab|barc|nombr)/.test(k[2])?'Cómo':'Quién'} ${/s$/.test(k[1])?'son':'es'} ${czyje(s,m.os)}?`}:{pyta:'¿Quién?',wz:`¿Quién es ${czyje(s,null)}?`,r:'quien'}}
+      if(m&&g.split(' ').length<5&&akt(s)==='frase'&&/^(?:a |de |con )?(?:(?:el|la|los|las|un|una|unos|unas) )?\S+(?: \S+)?$/.test(g)&&!/^(?:que|por que|entonces|luego|despues|mas|nada|ya|si|no|eso|esto|(?:el|ella)$)(?: |$)/.test(g)){const p=oRzecz(m,s.replace(/^(?:a|de|con) /i,''));return p?{t:p,rz:s}:null}
+      if(!/^(?:el|ella)$/.test(g)&&!BRAK.some(b=>b[0].test(g)))return null}
+    /* ktoś pyta o osobę, której nie nazywa */
+    const pod=g.replace(/ (?:el|ella)$/,(x,i)=>/ (?:a|de|con|para|por|sobre)$/.test(g.slice(0,i))?x:''),b=BRAK.find(b=>b[0].test(pod)||b[0].test(g)),on=/ (?:el|ella)$/.exec(g)?.[0].trim(),zgoda=!m?.os||!on||(on==='ella')===ONA.has(m.os);
+    if(b){if(m?.os&&m.os!==id&&zgoda)return{t:wst(b[1],m.os)};if(m?.kr&&/^(?:edad|donde|vive|trabajo|estado)$/.test(b[2]))return{t:b[1].replace('N',m.kr)};if(b[2]==='donde'&&m?.rz&&/^(?:el|la|los|las) /i.test(m.rz))return{t:`¿Dónde está${mn(m.rz)?'n':''} ${m.rz}?`};
+      return/^(?:donde|edad|vive|origen)$/.test(b[2])&&!/^(?:quien|como)/.test(pod)||/^(?:lo|la|en que|a que)/.test(pod)?{pyta:'¿Quién?',wz:b[1],r:b[2]}:null}
+    if(m?.os&&m.os!==id){const q=new RegExp(`^(?:no )?(es|esta) (?:muy |un poco )?(${PRZYM})$`).exec(g);if(q)return{t:`${t.replace(/[¿?.!]+/g,'').replace(/^y /i,'').trim().replace(/^(\p{L})/u,x=>'¿'+x.toUpperCase())} ${im(m.os)}?`};
+      if(/^tiene (?:\S+ )?(?:hij[oa]s?|herman[oa]s?|familia|marido|mujer|novi[oa]|perr[oa]|gat[oa]|amig[oa]s|sobrin[oa]s|niet[oa]s)$/.test(g))return{t:`¿${t.replace(/[¿?.!]+/g,'').replace(/^y /i,'').trim().replace(/^(\p{L})/u,x=>x.toUpperCase())} ${im(m.os)}?`};
+      if(/(?:^| )(?:a|de|con|para|por|sobre) (?:el|ella)$/.test(g)&&zgoda)return{t:t.replace(/(\s)(?:él|el|ella)([\s?.!]*)$/iu,(q,a,z)=>a+im(m.os)+z).replace(/ a el /g,' al ').replace(/ de el /g,' del ')};
+      const s=t.match(new RegExp(`(?:^|[\\s¿])(sus?\\s+(?:${KREWNI.replace('ñ','[ñn]').replace('mama','mam[aá]').replace('papa','pap[aá]')}))(?=$|[\\s?.!,])`,'iu'));if(s&&akt(t)==='pregunta')return{t:t.replace(s[1],czyje(s[1],m.os))}}
+    else if(!m?.os&&/^quien es su /.test(g))return{pyta:'¿Quién?',wz:`¿Quién es ${czyje(t.replace(/^.*?(?=su\s)/i,'').replace(/[?.!]+$/,''),null)}?`,r:'quien'};
+    /* „¿te gusta?” po tym, jak mieszkaniec mówił o rzeczy */
+    if(/^(?:a ti )?te gusta$/.test(g)&&m?.rz&&/^(?:el|la|los|las) /i.test(m.rz))return{t:oRzecz({r:'gusta'},m.rz)};return null}
+  /* „su hermana” → «la hermana de Nico» */
+  function czyje(s,os){const [a,...l]=s.trim().split(/\s+/),x=l.join(' '),q=goly(x),z=/^(?:madre|mama|mujer|familia)$/.test(q)||/as?$/.test(q)&&!/^(?:papa)$/.test(q);return`${/s$/i.test(a)?(z?'las':'los'):z?'la':'el'} ${x} de ${os?im(os):'N'}`.replace(/ de el /,' del ')}
+  /* co padło i co mieszkaniec odpowiedział; h: to, co pytania.js wie na pewno ({os, rz, r}) */
+  function zapisz(id,zd,es='',h=null){const g=goly(zd),s0=M[id],o=h?.os||kto(zd),r=h?.r||rodz(g),q=r&&rzecz(zd,r),a=akt(zd,tono);if(h===null&&!r&&!o&&!/^(?:pregunta|peticion|frase)$/.test(a)){if(s0){s0.n++;s0.od++}return}
+    const ja=a!=='pregunta'&&/(?:^| )(?:yo|me|mi|mis|soy|estoy|tengo|vivo|trabajo|quiero|hablo|como|leo|voy)(?: |$)/.test(g)?zd:'',kr=zd.match(new RegExp(`(?:^|[\\s¿])(tus?\\s+(?:(?:herman|hij|abuel|t[ií]|prim|sobrin|niet|novi)[oa]s?|madre|padre|mujer|marido))(?=$|[\\s?.!,])`,'iu'))?.[1]||'';
+    /* kogo nazwał mieszkaniec w odpowiedzi, o tym też można pytać dalej, ale tylko gdy pytanie nikogo nie nazwało */
+    const z=!o&&es?kto(es):null,stary=!o&&!z&&s0&&s0.od<3?s0.os:null;/* n: ile wypowiedzi bez niczego nowego, od: ile od chwili, gdy padło czyjeś imię */M[id]={os:o||z||(kr?null:stary),od:o||z?0:(s0?.od||0)+1,n:r||o||z?0:(s0?.n||0)+1,rz:h?.rz||q?.rz||(r||o?'':s0?.rz||''),cz:q?.cz||'',og:q?.og||'',r:r||(o?'quien':s0?.r||null),ja,kr:o||z?'':kr,t:teraz()};if(h?.pyta)M[id].pyta=h.pyta}
+  return{rozwin,zapisz,stan,kasuj(id){delete M[id]},/* mieszkaniec dopytuje «¿Quién?» i czeka na imię */pyta(id,w){M[id]={...(M[id]||{os:null,rz:'',cz:'',og:'',ja:'',kr:''}),r:w.r,pyta:w.wz,n:0,od:0,t:teraz()}},/* „Paco, ¿y tú?”: pytanie przechodzi na sąsiada */przejmij(a,b){const m=stan(a);if(m)M[b]={...m,ja:'',os:m.os===b?null:m.os,prz:1}}}}

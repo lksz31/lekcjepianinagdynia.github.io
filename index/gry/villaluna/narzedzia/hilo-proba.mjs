@@ -175,6 +175,61 @@ tú y yo somos amigos | = | =
 creo que va a llover | = | =
 quiero saber por qué no hay letras | = | =`;
 function mysli(){let n=0;const b=[];for(const w of MYSLI.split('\n')){const [t,c,m]=w.split(' | ');n++;const o=H.czesci(t),z=H.zrozum(t)?.t;if(o.join('/')!==(c==='='?t:c))b.push(`«${t}» podzielone: ${o.join(' / ')}`);else if((z||'=')!==m)b.push(`«${t}»: odpowiedź na «${z||'całość'}», a miała być na «${m==='='?'całość':m}»`)}wynik('kilka myśli w jednym zdaniu',n-b.length,n,100,b)}
-const CZESCI={akt:akty,czesci:mysli,dymki,questy,pytania};
+
+/* ---------- nić rozmowy ---------- rozmówca: wypowiedź [> co odpowiedział] / następna => jak ma być zrozumiana („=” zostaje taka, jak padła, „?” mieszkaniec pyta «¿Quién?») */
+const NIC=`rosa: ¿Dónde está Pedro? / ¿Cuántos años tiene? => ¿Cuántos años tiene Pedro? / ¿Dónde vive? => ¿Dónde vive Pedro? / ¿Y Marina? => ¿Dónde vive Marina?
+paco: dónde está marina / es simpática => ¿Es simpática Marina? / en qué trabaja => ¿En qué trabaja Marina? / y luis => ¿En qué trabaja Luis?
+maria: ¿Te gustan los gatos? / ¿Y los perros? => ¿Te gustan los perros? / ¿Y el queso? => ¿Te gusta el queso?
+ines: te gusta el té / y el café => ¿Te gusta el café? / y la leche => ¿Te gusta la leche?
+mar: ¿Cuántos años tiene Paco? > Cincuenta. / ¿Y tú? => ¿Cuántos años tienes?
+pedro: ¿Dónde vive Luis? / ¿y tú? => ¿Dónde vives?
+luis: ¿Cómo se dice dom en español? / ¿Y kot? => ¿Cómo se dice kot en español? / y okno => ¿Cómo se dice okno en español?
+luis: ¿Qué significa pueblo? / ¿Y plaza? => ¿Qué significa plaza?
+salva: ¿Dónde está la playa? / ¿Y el puerto? => ¿Dónde está el puerto? / ¿Y los baños? => ¿Dónde están los baños?
+kram: ¿Cuánto cuesta el melón? / ¿Y las naranjas? => ¿Cuánto cuestan las naranjas?
+kram: ¿Tienes pan? / ¿Y huevos? => ¿Tienes huevos? / ¿Y leche? => ¿Tienes leche?
+paco: ¿Hay queso? / y miel => ¿Hay miel?
+nico: ¿Cómo se llama tu hermana? > Trini es mi hermana. / ¿Cuántos años tiene? => ¿Cuántos años tiene Trini?
+carmen: ¿Conoces a Inés? / ¿Y a Luis? => ¿Quién es Luis? / ¿Está casado? => ¿Está casado Luis?
+trini: ¿Quién es Benito? / ¿Tiene hijos? => ¿Tiene hijos Benito? / ¿Quién es su mujer? => ¿Quién es la mujer de Benito?
+duende: ¿Quién es Nico? / ¿Y su hermana? => ¿Quién es la hermana de Nico?
+ladron: ¿Dónde vive? => ? / Marina => ¿Dónde vive Marina?
+ladron: ¿Cuántos años tiene? => ? / tú => ¿Cuántos años tienes?
+benito: Busco a Inés / ¿La has visto? => ¿Has visto a Inés? / ¿Dónde vive? => ¿Dónde vive Inés?
+quique: ¿Conoces al Zorro? / ¿Dónde está? => ¿Dónde está el Zorro? / quiero hablar con él => quiero hablar con el Zorro
+rosa: ¿Dónde está Paco? / gracias => = / ¿Es simpático? => ¿Es simpático Paco?
+rosa: ¿Qué tiempo hace hoy? / ¿Y mañana? => ¿Qué tiempo va a hacer mañana?
+maria: ¿Qué haces hoy? / ¿y mañana? => ¿Qué vas a hacer mañana?
+ines: ¿Qué hiciste ayer? / ¿Y hoy? => ¿Qué haces hoy?
+nuria: ¿Quién es Lola? / ¿Qué piensas de ella? => ¿Qué piensas de Lola?
+remedios: ¿Dónde está tu hija? > Una hija, Marina. Dice que se abriga. / ¿Cuántos años tiene? => ¿Cuántos años tiene Marina?
+paco: ¿Dónde está Luis? > Lo he visto con Pedro. / ¿Cómo es? => ¿Cómo es Luis?
+luz: ¿Cuál es tu color favorito? > Pregunta a Lola. / ¿Dónde está? => ¿Dónde está Lola?
+mar: Tengo dos hermanos / ¿Y tú? => ¿Tienes hermanos?
+pedro: Vivo en Polonia / y usted => ¿Dónde vives?
+nuria: ¿Te gustan los gatos? / ¿Y los perros? => ¿Te gustan los perros? / ¿Y el vino? => ¿Te gusta el vino? / ¿Hay un médico aquí? / ¿Y el mar? => ¿Hay mar? / ¿Y una panadería? => ¿Hay una panadería?
+rosa: ¿Dónde está Paco? / Hoy hace sol / Me gusta el mar / Quiero un pan / Tengo sueño / ¿Dónde vive? => ?
+rosa: hola / ¿Y qué? => =
+rosa: ¿Dónde está Paco? / ¿Y por qué? => = / ¿Por qué? => =
+rosa: ¿Dónde está Paco? / ¿Qué hora es? => = / ¿Es tarde? => = / ¿Es lunes? => = / ¿Hace frío? => = / ¿Cuánto cuesta? => =
+rosa: ¿Dónde está Paco? / ¿Dónde está la iglesia? => = / ¿Cuántos años tiene la iglesia? => = / ¿Qué es? => =
+rosa: ¿Dónde está Paco? / ¿Dónde vives? => = / ¿Cuántos años tienes? => = / ¿Cómo estás? => =
+rosa: ¿Dónde está Paco? / ¿Es verdad? => = / ¿Hay una luz? => = / me gusta la luz => =
+rosa: ¿Dónde está Paco? / Me gusta la sopa => = / Mi hermano vive en Madrid => = / No sé dónde vive => =
+rosa: ¿Te gusta el queso? / ¿Y dónde vives? => = / ¿Y cómo te llamas? => = / Y me gusta el pan => =
+rosa: ¿Te gusta el queso? / ¿Y qué más? => = / ¿Y entonces? => = / ¿Y ya está? => = / Y nada => =
+rosa: ¿Dónde está Paco? / ¿Dónde está tu casa? => = / ¿Quién es tu madre? => = / ¿Tienes hijos? => =
+rosa: ¿y tú? => =
+rosa: hola / ¿Y el pan? => =
+rosa: ¿Dónde está Paco? / ¿Está abierto? => = / ¿Es caro? => = / ¿Está lejos? => = / ¿Está lloviendo? => =
+rosa: ¿Dónde está Paco? / Pedro dice que es mayor => = / sí => = / muy bien => = / quiero un pan => =
+rosa: ¿Cuándo es la clase? / ¿Dónde es? => =
+rosa: ¿Te gusta cantar? / ¿Y bailar? => ¿Te gusta bailar?`;
+async function nic(){const {stworzPytania}=await gra('pytania.js'),{stworzSlownik}=await gra('slownik.js');await gra('palomeros-dane.js');await gra('parejas-dane.js');const {LUDZIE}=await gra('dane.js'),{ONA}=await gra('krewni.js');
+  const Pyt=stworzPytania({dz:()=>3,Slownik:stworzSlownik(()=>[],{}),LUDZIE,npc:{},ja:{x:0,z:0,k:0},cele:()=>[],h:()=>11,lubi:()=>0,naHiszp:()=>null,drzwi:()=>null,dop:()=>[],mam:()=>false,pogoda:()=>({})});
+  const ile={tak:0,nie:0},b={tak:[],nie:[]};for(const w of NIC.split('\n')){const [id,l]=w.split(/: (.*)/),N=H.stworzHilo({osoba:Pyt.osoba,LUDZIE,ONA});for(const k of l.split(' / ')){const [a,ma]=k.split(' => '),[t,es]=a.split(' > '),o=N.rozwin(id,t),jest=!o?'=':o.pyta?'?':o.t;
+      if(ma){const q=ma==='='?'nie':'tak';ile[q]++;if(jest!==ma)b[q].push(`${w.slice(0,60)}… «${t}» → ${jest}, a miało być ${ma}`)}if(o?.pyta)N.pyta(id,o);else N.zapisz(id,o?.t||t,es||'')}}
+  wynik('nić: urwane pytania',ile.tak-b.tak.length,ile.tak,100,b.tak);wynik('nić: zdania, których nie wolno ruszać',ile.nie-b.nie.length,ile.nie,100,b.nie)}
+const CZESCI={akt:akty,czesci:mysli,nic,dymki,questy,pytania};
 for(const k in CZESCI)if(!co||co===k)await CZESCI[k]();
 console.log(zle?`\nNie trzyma progu: ${zle}`:'\nWszystko trzyma próg.');process.exit(zle?1:0);

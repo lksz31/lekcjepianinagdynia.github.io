@@ -1,0 +1,20 @@
+# Nowe kwestie z nici rozmowy: C301|postać|zdanie dokładnie jak w kodzie|plik
+C301|rosa|¿Quién?|hilo.js
+C302|paco|¿Quién?|hilo.js
+C303|benito|¿Quién?|hilo.js
+C304|carmen|¿Quién?|hilo.js
+C305|nico|¿Quién?|hilo.js
+C306|trini|¿Quién?|hilo.js
+C307|maria|¿Quién?|hilo.js
+C308|ines|¿Quién?|hilo.js
+C309|luis|¿Quién?|hilo.js
+C310|pedro|¿Quién?|hilo.js
+C311|mar|¿Quién?|hilo.js
+C312|duende|¿Quién?|hilo.js
+C313|luz|¿Quién?|hilo.js
+C314|ladron|¿Quién?|hilo.js
+C315|kram|¿Quién?|hilo.js
+C316|salva|¿Quién?|hilo.js
+C317|nuria|¿Quién?|hilo.js
+C318|quique|¿Quién?|hilo.js
+C319|remedios|¿Quién?|hilo.js
