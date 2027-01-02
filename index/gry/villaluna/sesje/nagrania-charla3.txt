@@ -18,3 +18,11 @@ C316|salva|¿Quién?|hilo.js
 C317|nuria|¿Quién?|hilo.js
 C318|quique|¿Quién?|hilo.js
 C319|remedios|¿Quién?|hilo.js
+C320|luz|Te entiendo. Mira cómo se dice.|lapiz.js
+C321|nico|Te entiendo. Mira cómo se dice.|lapiz.js
+C322|trini|Te entiendo. Mira cómo se dice.|lapiz.js
+C323|quique|Te entiendo. Mira cómo se dice.|lapiz.js
+C324|luz|¿Quieres decir esto?|gra.js
+C325|nico|¿Quieres decir esto?|gra.js
+C326|trini|¿Quieres decir esto?|gra.js
+C327|quique|¿Quieres decir esto?|gra.js

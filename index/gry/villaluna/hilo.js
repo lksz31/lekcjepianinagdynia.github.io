@@ -24,6 +24,8 @@ const SMUTNO=[new RegExp(`^(?!(?:quien|cuando|como|donde|por que) )(?!.* tus? ).
  new RegExp(` (?:me duelen? |me hace dano |(?:estoy|me siento|me encuentro) ${ILE}(?:enferm|mal |fatal |maread|resfriad|malit)|tengo (?:mucha |mucho |un poco de )?(?:fiebre|tos|gripe|dolor) )`),
  new RegExp(` (?:tengo (?:mucho |tanto |un poco de |algo de )?miedo|me dan? (?:mucho |un poco de )?miedo|estoy ${ILE}asustad)`),
  new RegExp(` (?:(?:estoy|me siento) ${ILE}(?:triste|deprimid|sol[oa] (?!en la |con |hoy en ))|echo (?:mucho |tanto )?de menos |(?:quiero|tengo ganas de) llorar |estoy llorando |he llorado |lloro mucho )`)],
+ /* zmęczenie i ciężki dzień: to samo, co rozpoznaje pytania.js poza wzorami TONO; ustępują pytaniu z tego samego zdania */
+ ZMECZ=/ (?:tengo (?:mucho|demasiado|tanto) trabajo|trabajo (?:mucho|demasiado)|he trabajado (?:mucho|todo el dia)|he dormido (?:muy )?(?:mal|poco)|no he dormido(?: bien| nada)?|(?:un dia|una semana) (?:muy )?(?:larg|dur|dificil)\w*|no tengo (?:fuerzas|energia)|estoy (?:hech[oa] polvo|sin fuerzas)) /,
  NIE_SMUTNO=/ no (?:estoy|me siento|me encuentro|tengo|me duelen?|me dan?|echo|esta|estan|tiene|he|quiero) /;
 const SAL=new RegExp(`^(?:(?:oye|ay|ah|y|bueno) )?(?:(?:hola|buenos dias|buen dia|buenas tardes|buenas noches|muy buenas|buenas|hey|saludos)(?: |$))+(?:${WHO})?(?: ?(?:otra vez|de nuevo|a todos))?$`),
  DZIEK=new RegExp(`^(?:(?:ay|ah|oh|vale|muy bien|bien|bueno|perfecto|si|claro|hola|oye|pues) )*(?:${GR}|te lo agradezco(?: mucho)?|eres muy amable|que amable(?: eres)?)(?: (?:otra vez|de verdad|igualmente|eres muy amable))?(?: ${WHO})?$`),
@@ -39,10 +41,10 @@ const PYTAM=new RegExp(`^${WST}(?:tu )?(?:(?:a|de|en|por|para|con|desde|hasta|so
  TE_GUSTA=new RegExp(`^${WST}(?:(?:a ti|a usted|no|tambien) )*te (?:gustan?|gustaria|encantan?|duelen?|dan?|parece|molestan?|cuesta|llamas|queda) `),JEST=new RegExp(`^${WST}hay (?!que |mucho|mucha|un |una |dos |tres )`);
 const PROSI=new RegExp(`^${WST}(?:(?:yo|no) )?(?:quiero|quisiera|querria|necesito|busco|me gustaria|dame|deme|ponme|me (?:das|dejas|vendes|pones|ayudas|ensenas|cuentas|dices|puedes|traes|llevas)|cuentame|hablame|dime|ayudame|ensename|explicame|vendeme|traeme|pasame|llevame|sigueme|puedo|podemos|podria|podriamos|se puede|vamos|jugamos|ven|espera|hablamos|hablemos)(?: |$)`),
  CHCE_BYC=new RegExp(`^${WST}(?:(?:yo|no) )?(?:quiero|quisiera|querria|necesito|me gustaria)(?: (?!comprar|vender|hablar|saber|pagar|preguntar|ver |pedir|cambiar)\\w*[aei]r(?:me|te|se|lo|la|los|las)?(?: |$)| (?:mucho|a mi|a mis|que) )`);
-/* tono: gotowe wzory nastroju z danych rozmowy (zdanie → prawda); bez nich wystarczają te stąd */
+/* tono: gotowe wzory nastroju z danych rozmowy (zdanie → id wzoru z TONO albo nic); bez nich wystarczają te stąd */
 export function akt(t,tono=null){const g=goly(t),s=` ${g} `,pyt=/[¿?]/.test(t);if(!g)return'frase';
   if(!pyt&&(DESP.test(g)||DESP_N.test(g)||DESP_.test(s.trimEnd())&&!O_SLOWIE.test(s)))return'despedida';
-  if(!pyt&&!PYTAM.test(g)&&(tono?.(t)||!NIE_SMUTNO.test(s)&&SMUTNO.some(r=>r.test(s))))return'tono';
+  if(!pyt&&!PYTAM.test(g)&&(tono?.(t)||tono&&ZMECZ.test(s)||!NIE_SMUTNO.test(s)&&SMUTNO.some(r=>r.test(s))))return'tono';
   if(SAL.test(g))return'saludo';if(!pyt&&STAN.test(g))return'estado';if(DZIEK.test(g))return'gracias';if(GRZECZ.test(g))return'cortesia';
   if(!pyt&&(IMIE.test(g)||IMIE_.test(t.trim())))return'nombre';
   if(pyt)return PROSI.test(g)&&!/^(?:que|quien|donde|cuando|como|cuant\w+|cual) /.test(g)?'peticion':'pregunta';
@@ -227,11 +229,12 @@ export function czesci(t){const wy=[];for(const zd of t.match(/[^.!?…]+[.!?…
   return wy.filter(x=>goly(x))}
 const YTU=/^(?:y )?(?:tu|usted|a ti|a usted|vosotros)$/;
 /* co z tego jest najważniejsze → {t: zdanie, na które się odpowiada, przed: zdania przed nim, imie, saludo, estado, ytu} albo null, gdy to jedna myśl */
-const WAGA={tono:9,despedida:8,pregunta:7,peticion:7,frase:6,nombre:5,estado:4,cortesia:3,gracias:2,saludo:1};
+/* zmęczenie i radość nie zagłuszają pytania: «estoy cansada, ¿dónde hay agua?» */
+const LEKKO=/^(?:cansancio|alegria)$/,WAGA={tono:9,despedida:8,pregunta:7,peticion:7,frase:6,nombre:5,estado:4,cortesia:3,gracias:2,saludo:1};
 const imieZ=t=>t.match(/(?:me llamo|mi nombre es|soy)\s+(\p{L}+)/iu)?.[1]||'';
 export function rozbierz(t,tono=null){const c=czesci(t),a=c.map(x=>YTU.test(goly(x))?'ytu':akt(x,tono)),im=a.indexOf('nombre'),imie=im<0?'':imieZ(c[im]);
   if(c.length<2)return imie&&/^(?:hola |yo )*soy /.test(goly(t))?{t:`Me llamo ${imie}.`,przed:[],imie:'',ytu:false}:null;
-  const ytu=a.at(-1)==='ytu',r=a.map((x,i)=>[WAGA[x]||0,i]).filter(([w])=>w).sort((p,q)=>q[0]-p[0]||q[1]-p[1])[0];if(!r||new Set(a).size===1)return null;
+  const ytu=a.at(-1)==='ytu',r=a.map((x,i)=>[x==='tono'&&LEKKO.test(tono?.(c[i])||(ZMECZ.test(` ${goly(c[i])} `)?'cansancio':''))?6.5:WAGA[x]||0,i]).filter(([w])=>w).sort((p,q)=>q[0]-p[0]||q[1]-p[1])[0];if(!r||new Set(a).size===1)return null;
   /* „me llamo Ola, ¿y tú?” mieszkaniec rozumie w całości */if(ytu&&a[r[1]]==='nombre')return{t:`Me llamo ${imie}, ¿y tú?`,przed:[],imie:'',ytu:false};
   const i=r[1],g=ytu&&r[0]<7;return{t:g?c.at(-1):a[i]==='nombre'?`Me llamo ${imie}.`:c[i],przed:g?c.slice(0,-1):c.slice(0,i),imie:a[i]==='nombre'?'':imie,saludo:a.includes('saludo')&&a[i]!=='saludo',estado:a.includes('estado')||/^(?:muy )?bien$/.test(goly(c[0])),ytu:g}}
 /* „me gusta el queso, ¿y a ti?” → «¿Te gusta el queso?»: to samo zdanie skierowane do mieszkańca; '' gdy się nie da */
@@ -244,6 +247,8 @@ export function naTy(t){const g=` ${goly(t)} `;
   if(m[1])return/^(?:gust|encant)an?$/.test(v)&&r?`¿Te gusta${/n$/.test(v)?'n':''} ${r}?`:'';return NA_TY[v]&&(r||v!=='soy')?`¿${NA_TY[v][0].toUpperCase()+NA_TY[v].slice(1)}${r?' '+r:''}?`:''}
 /* co mieszkaniec rozumie z tego, co padło → {t, ytu, imie, saludo, estado}; samo „¿y tú?” po zdaniu o sobie staje się pełnym pytaniem */
 export function zrozum(t,tono=null){const r=rozbierz(t,tono);if(!r)return null;const p=r.ytu?r.przed.map(naTy).filter(Boolean).pop()||'':'';return{...r,t:p||r.t,sam:!p||p==='¿Cómo estás?',pelne:!!p}}
+/* akt całego zdania, ale nastrój tylko wtedy, gdy to na niego mieszkaniec ma odpowiedzieć */
+export const nastroj=(t,tono)=>{const a=akt(t,tono),c=a!=='despedida'&&zrozum(t,tono);return!c?a:akt(c.t,tono)==='tono'?'tono':a==='tono'?'frase':a};
 
 /* ---------- nić: o kim i o czym była mowa ----------
    „¿Cuántos años tiene?” po rozmowie o Pedrze znaczy «¿Cuántos años tiene Pedro?», a „¿Y el vino?” po serze – «¿Te gusta el vino?».
@@ -269,10 +274,10 @@ export function stworzHilo({osoba,LUDZIE,ONA=new Set(),teraz=()=>0,tono=null}){c
   function rzecz(t,r){const s=t.replace(/[¿?¡!.,;]+/g,' ').replace(/\s+/g,' ').trim(),B={gusta:/^(?:(?:y|pues|sí|no) )*(?:a (?:mí|ti) )?(?:también |no )?(?:me|te) ((?:gust|encant)\p{L}+)(?: mucho| muchísimo)? (.+)$/iu,tiene:/^(?:.*? )?(tienes|tenéis|vendes|hay|me das|me vendes|tengo|quiero|quieres|necesito|puedo comprar) (.+)$/iu,cuesta:/^cu[aá]nto (cuestan?|valen?|es|son) (.+)$/iu,donde:/^.*?d[oó]nde (está|están|esta|estan|hay|queda) (.+)$/iu,que:/^qu[eé] (es|son) (.+)$/iu,dice:/^(.*?(?:se (?:dice|escribe|pronuncia)|significa|quiere decir)) (.+?)( en español)?$/iu}[r];
     const m=B&&s.match(B);return m?{rz:m[2].replace(/ por favor$/i,''),cz:m[1].toLowerCase(),og:m[3]||''}:null}
   const mn=x=>/^(?:los|las|unos|unas) /i.test(x)||!/^(?:el|la|un|una) /i.test(x)&&/[aeiou]s$/i.test(x.split(' ')[0]);
-  function oRzecz(m,x){const l=mn(x);switch(m.r){case'gusta':return`¿Te gusta${l?'n':''} ${/^(?:el|la|los|las) |(?:[aei]r)$/i.test(x)?x:(l?(/as$/i.test(x)?'las ':'los '):'')+x}?`;case'cuesta':return`¿Cuánto cuesta${l?'n':''} ${x}?`;case'donde':return`¿Dónde está${l?'n':''} ${x}?`;case'que':return`¿Qué ${l?'son':'es'} ${x}?`;
+  function oRzecz(m,x){const l=mn(x);switch(m.r){case'gusta':return`¿Te gusta${l?'n':''} ${/^(?:el|la|los|las) |(?:[aei]r)$/i.test(x)?x:(l?(/as$/i.test(x)?'las ':'los '):'')+x}?`;case'cuesta':return`¿Cuánto cuesta${l?'n':''} ${x}?`;case'donde':return`¿Dónde está${l?'n':''} ${x}?`;case'que':return`¿Qué ${l?'son':'es'} ${x}?`;case'cuando':return`¿Cuándo ${l?'son':'es'} ${x}?`;
     case'tiene':{const c=/^(?:hay|vendes|tienes|tenéis|me das|me vendes)$/.test(m.cz)?m.cz:'tienes',y=/^(?:hay|tienes|tenéis|vendes)$/.test(c)?x.replace(/^(?:el|la|los|las) /i,''):x;return`¿${c[0].toUpperCase()+c.slice(1)} ${y}?`}case'dice':return`¿${m.cz[0].toUpperCase()+m.cz.slice(1)} ${x.replace(/^(?:el|la|los|las) (?=\S+$)/i,'')}${m.og||''}?`}return null}
-  const PELNE={vive:'¿Dónde vives?',edad:'¿Cuántos años tienes?',trabajo:'¿En qué trabajas?',origen:'¿De dónde eres?',estado:'¿Cómo estás?'},
-   O_KIMS={donde:'¿Dónde está N?',vive:'¿Dónde vive N?',edad:'¿Cuántos años tiene N?',trabajo:'¿En qué trabaja N?',origen:'¿De dónde es N?',estado:'¿Cómo está N?',quien:'¿Quién es N?',dia:'¿Qué hace N?'};
+  const PELNE={vive:'¿Dónde vives?',edad:'¿Cuántos años tienes?',trabajo:'¿En qué trabajas?',origen:'¿De dónde eres?',estado:'¿Cómo estás?',hijos:'¿Tienes hijos?',pareja:'¿Estás casado?',como:'¿Cómo eres?'},
+   O_KIMS={donde:'¿Dónde está N?',vive:'¿Dónde vive N?',edad:'¿Cuántos años tiene N?',trabajo:'¿En qué trabaja N?',origen:'¿De dónde es N?',estado:'¿Cómo está N?',quien:'¿Quién es N?',dia:'¿Qué hace N?',hijos:'¿N tiene hijos?',pareja:'¿N está casado?',como:'¿Cómo es N?'};
   /* → {t: pełne zdanie}, {pyta: '¿Quién?'}, gdy nie wiadomo, o kogo chodzi, albo null, gdy zdanie jest całe samo w sobie */
   function rozwin(id,t){const g0=goly(t),g=g0.replace(/^(?:(?:y|pero|oye|entonces|pues|perdona|ah|vale) )+(?=\S)/,''),y=/^(?:(?:pero|oye|vale|ah|bien) )*y /.test(g0),m=stan(id);if(!g||g0.split(' ').length>9)return null;
     /* mieszkaniec przed chwilą zapytał «¿Quién?» */

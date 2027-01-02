@@ -1,7 +1,7 @@
 /* Próba nici rozmowy bez przeglądarki (hilo.js, preguntas.js): node narzedzia/hilo-proba.mjs [część]
    części: akt (co wypowiedź robi), dymki (wybór tematu u 19 mieszkańców), questy (odpowiedzi ze scen wybierają same siebie),
    pytania (72 pytania mieszkańców: dobre odpowiedzi muszą przejść, obce nie), czesci (kilka myśli w jednym zdaniu), nic („¿y su hermana?”).
-   wsi (pytania z własną podpowiedzią: «¿Tienes hora?»), taknie („no” z dalszym ciągiem). Bez nazwy części idą wszystkie, razem kilka sekund. Kończy kodem 1, gdy coś nie trzyma progu. GADAJ=1 wypisuje każdy błąd.
+   wsi (pytania z własną podpowiedzią: «¿Tienes hora?»), taknie („no” z dalszym ciągiem), nastroj, poprawki. Bez nazwy części idą wszystkie, razem kilka sekund. Kończy kodem 1, gdy coś nie trzyma progu. GADAJ=1 wypisuje każdy błąd.
    Zdania są tu napisane osobno, nie z rozmowy.txt: reguły mają działać na tym, czego nie widziały. */
 import fs from 'fs';import path from 'path';import {fileURLToPath,pathToFileURL} from 'url';import {registerHooks} from 'module';
 const TU=path.dirname(fileURLToPath(import.meta.url)),GRA=path.join(TU,'..');
@@ -131,6 +131,47 @@ async function pytania(){const {PYTANIA_DO}=await gra('preguntas-dane.js');await
   {const b=Q.filter(([id,q])=>!D[`${id}:${q.k}`]?.length).map(([id,q])=>`${id}:${q.k} ${q.q[0]}`);wynik('każde pytanie ma dobre odpowiedzi w próbie',Q.length-b.length,Q.length,100,b)}
   {let ile=0;const b=[];for(const [id,q] of Q)for(const t of D[`${id}:${q.k}`]||[]){ile++;const o=pytaj(id,q,t);if(!o)b.push(`${id}: ${q.q[0]} – «${t}» nie jest odpowiedzią`);else if(GADAJ==='2')console.log(`${id}: ${q.q[0]} – ${t} – ${o}`)}wynik('pytania: dobre odpowiedzi',ile-b.length,ile,100,b)}
   {let ile=0;const b=[];for(const [id,q] of Q)for(const t of OBCE){ile++;const o=pytaj(id,q,t);if(o)b.push(`${id}: ${q.q[0]} – «${t}» → ${o}`)}wynik('pytania: obce zdania nie są odpowiedzią',ile-b.length,ile,97,b)}}
+
+/* ---------- nastrój ---------- zdanie | 1: jedna spokojna kwestia i nic więcej, 2: to samo, ale pytania.js nie ma na to własnej kwestii, 0: zwykła odpowiedź (na pytanie z tego samego zdania albo na zdanie) */
+const NASTROJ=`He dormido mal | 1
+Hoy he dormido muy mal | 2
+Tengo mucho trabajo | 1
+Hola Paco, hoy he dormido mal | 1
+Estoy muy cansada | 1
+Estoy triste | 1
+Mi abuelo murió el año pasado | 1
+Me duele la cabeza | 1
+Tengo miedo | 1
+Estoy muy contenta hoy | 1
+Estoy triste. ¿Dónde está Paco? | 1
+Estoy cansada, ¿dónde hay agua? | 0
+Tengo mucho trabajo, ¿y tú? | 0
+No tengo miedo | 0
+No estoy cansada | 0
+Tengo trabajo mañana | 0
+Trabajo en una escuela | 0
+He dormido en casa de Rosa | 0
+Me gusta dormir | 0
+¿Estás cansado? | 0
+¿Tienes mucho trabajo? | 0`;
+async function nastroje(){const {TONO,norm}=await gra('rozmowa-dane.js'),{stworzPytania}=await gra('pytania.js'),{stworzSlownik}=await gra('slownik.js'),{LUDZIE}=await gra('dane.js'),tono=z=>TONO.find(q=>q.wz.test(norm(z)))?.id,b=[],s=[];let n=0,m=0;
+  const Pyt=stworzPytania({dz:()=>3,Slownik:stworzSlownik(()=>[],{}),LUDZIE,npc:{},ja:{x:0,z:0,k:0},cele:()=>[],h:()=>11,lubi:()=>0,naHiszp:()=>null,drzwi:()=>null,dop:()=>[],mam:()=>false,pogoda:()=>({})});
+  for(const w of NASTROJ.split('\n')){const [t,ma]=w.split(' | ');n++;const a=H.nastroj(t,tono);if((a==='tono')!==(ma!=='0'))b.push(`«${t}»: ${a}`);if(ma==='1'){m++;const c=H.zrozum(t,tono)?.t||t,o=Pyt.odpowiedz('paco',c);if(!o.solo)s.push(`«${c}» → ${o.es}`)}}
+  wynik('nastrój',n-b.length,n,100,b);wynik('nastrój: pytania.js odpowiada jedną spokojną kwestią',m-s.length,m,100,s)}
+
+/* ---------- poprawki ---------- zdanie i to, co mieszkaniec mówi głosem ('' – nic); [-skreślone-] [+dopisane+] to napis nad odpowiedzią */
+const OLOWEK=`Hola, yo gusto el pan. ¿Dónde está Inés? | Se dice «me gusta». | Hola, [-yo-] [+me+] [-gusto-] [+gusta+] el pan. ¿Dónde está Inés?
+Hola, soy Ola y soy hambre | Tienes hambre. | Hola, soy Ola y [-soy-] [+tengo+] hambre.
+Ayer yo ir a la playa | Se dice «yo voy». | Ayer yo [-ir-] [+fui+] a la playa.
+Soy veinte años | Con los años se dice «tengo». | [-Soy-] [+Tengo+] veinte años.
+Me gusta la problema |  | Me gusta [-la-] [+el+] problema.
+Me llamo Łukasz, ¿dónde está Paco? |  | Me llamo Łukasz, ¿dónde está Paco?`;
+async function olowki(){const {Rozum}=await import(pathToFileURL(path.join(TU,'slownik-node.mjs'))),L=await gra('lapiz.js'),b=[];let n=0;const spr=(co,a,ma)=>{n++;if(a!==ma)b.push(`${co}: «${a}», a miało być «${ma}»`)};
+  for(const w of OLOWEK.split('\n')){const [t,es,nap]=w.split(/ \| ?/),q=Rozum.popraw(t);spr(t,L.stworzPoprawki().glos('paco',t,q,'Vale.').trim(),es.trim());spr(t,L.olowek(t,q).map(([k,x])=>k==='s'?`[-${x}-]`:k?`[+${x}+]`:x).join(''),nap)}
+  const q=Rozum.popraw('yo gusto el pan'),g=(P,c)=>P.glos('paco','yo gusto el pan',q,'Vale.',c)?1:0,P=L.stworzPoprawki(),dobre=Rozum.popraw('Me gusta el pan');
+  spr('nie dwie pod rząd i najwyżej dwie na rozmowę',[g(P),g(P),g(P),g(P),g(P)].join(''),'10100');P.odnowa('paco');spr('nowa rozmowa',g(P),1);spr('smutek',g(L.stworzPoprawki(),1),0);
+  spr('bez nagrania nie ucisza odpowiedzi',L.stworzPoprawki({umie:(id,es)=>es==='Vale.'}).glos('paco','yo gusto el pan',q,'Vale.'),'');spr('bez nagrania z listy zostaje ogólna',L.stworzPoprawki({umie:(id,es)=>!/Se dice/.test(es)}).glos('paco','yo gusto el pan',q,'Vale.').trim(),L.MIRA);spr('dobre zdanie',L.stworzPoprawki().glos('paco','Me gusta el pan',dobre,'Vale.'),'');
+  wynik('poprawki: ołówek i głos',n-b.length,n,100,b)}
 
 /* ---------- pytania z własną podpowiedzią ---------- typ: odpowiedzi | próby, po których wolno podpowiedzieć; OBCE_WSI nie dostaje ani jednego, ani drugiego */
 const WSI=`hora: Son las cinco / Las tres y media / Es la una / creo que son las doce / Mediodía / tengo las cinco / son las cinco, Paco / No lo sé / No tengo reloj | Es tarde / Muy temprano / Es de noche / Son las…
@@ -262,6 +303,6 @@ async function nic(){const {stworzPytania}=await gra('pytania.js'),{stworzSlowni
   const ile={tak:0,nie:0},b={tak:[],nie:[]};for(const w of NIC.split('\n')){const [id,l]=w.split(/: (.*)/),N=H.stworzHilo({osoba:Pyt.osoba,LUDZIE,ONA});for(const k of l.split(' / ')){const [a,ma]=k.split(' => '),[t,es]=a.split(' > '),o=N.rozwin(id,t),jest=!o?'=':o.pyta?'?':o.t;
       if(ma){const q=ma==='='?'nie':'tak';ile[q]++;if(jest!==ma)b[q].push(`${w.slice(0,60)}… «${t}» → ${jest}, a miało być ${ma}`)}if(o?.pyta)N.pyta(id,o);else N.zapisz(id,o?.t||t,es||'')}}
   wynik('nić: urwane pytania',ile.tak-b.tak.length,ile.tak,100,b.tak);wynik('nić: zdania, których nie wolno ruszać',ile.nie-b.nie.length,ile.nie,100,b.nie)}
-const CZESCI={akt:akty,czesci:mysli,nic,dymki,questy,pytania,wsi,taknie};
+const CZESCI={akt:akty,czesci:mysli,nic,dymki,questy,pytania,wsi,taknie,nastroj:nastroje,poprawki:olowki};
 for(const k in CZESCI)if(!co||co===k)await CZESCI[k]();
 console.log(zle?`\nNie trzyma progu: ${zle}`:'\nWszystko trzyma próg.');process.exit(zle?1:0);
