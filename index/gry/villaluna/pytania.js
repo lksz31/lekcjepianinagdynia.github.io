@@ -77,7 +77,7 @@ export function stworzPytania(G){
 
   const soy=W=>/^[¿¡]/.test(W.soy)?W.soy+'.':`Soy ${W.soy}.`;
   /* czy postać ma tę kwestię nagraną: wie to lektor (G.umie z gra.js). Gdy gra tego nie poda, nowych kwestii nie mówi tylko Luz */
-  const NOWE_LUZ=/^(Ayer |Mañana|El morado|El mar, cuando|¡Entonces somos|El maestro de aquí|Pues aquí vas|¡Qué bien! Aquí|Entonces tienes|Un buen trabajo|Muy bien\. Aquí hay|Encantad|Igualmente|Aquí no hay|Ya veo|Pregúntame por|Vale\.$|Eso hay que|Que se mejore|Que te mejores|¿Qué le pasa|¿Quieres hablar\?|¿De qué tienes)/,
+  const NOWE_LUZ=/^(Es un lugar|Hoy no\.|Hoy es |Descríbemelo|Creo que buscas|No sé dónde está|Ciento treinta|Eso lo sabe Quique|Hola, .*Encantad|Ayer |Mañana|El morado|El mar, cuando|¡Entonces somos|El maestro de aquí|Pues aquí vas|¡Qué bien! Aquí|Entonces tienes|Un buen trabajo|Muy bien\. Aquí hay|Encantad|Igualmente|Aquí no hay|Ya veo|Pregúntame por|Vale\.$|Eso hay que|Que se mejore|Que te mejores|¿Qué le pasa|¿Quieres hablar\?|¿De qué tienes)/,
     umie=(id,es)=>G.umie?!!G.umie(id,es):id!=='luz'||!(NOWE_LUZ.test(es)||zamLuz(es)!=='Eso no lo sé.'||Object.values(VECINO).some(v=>v.of===es)||Object.values(K).includes(es)&&!NAGR_LUZ.has(es));
   const NAGR_LUZ=new Set(['Hago velas.']);
   /* pierwsza kwestia z listy, którą postać umie powiedzieć */const umiana=(id,l)=>(l.find(q=>umie(id,q[0]))||l[0])[0],mlody=id=>DZIECI.includes(id);
@@ -111,7 +111,7 @@ export function stworzPytania(G){
     /* pochwała jego rzeczy */if(!/[?¿]/.test(tekst)&&ma(/ tus? /)&&!ma(/ (no|que|donde|como|cuando) /)&&ma(/ (bonit[oa]s?|buen[oa]s?|ric[oa]s?|precios[oa]s?|genial|me gustan?|me encantan?) /))return O('Muchas gracias.',{lub:.3});
     for(const q of SUELTAS)if(q.quien===id&&q.wz.test(nt))return O(q.odp[0]);
     /* wczoraj i jutro, jedzenie, kolor, zwierzę, muzyka, pływanie, «café o té»: każdy ma własną odpowiedź */
-    if(!ma('de que color es')&&(!os||os===id))for(const k in TEMAS)if(TEMAS[k].wz.test(nt)&&!(k==='animal'&&/ (gallin|gall|pollito)/.test(t))&&!(k==='comida'&&/ (compr|vend|invierno|hora) /.test(t))){const es=TEMAS[k].odp[id]?.[0];if(es)return O(id==='luz'&&!umie(id,es)?k==='color'?`Me gusta la luna: ${W.si['la luna']}.`:k==='mar'?TEMAS.nadar.odp.luz[0]:es:es,{bo:'Porque sí',temat:null,...({musica:{hilo:{rz:'la música',r:'gusta'}},mar:{hilo:{rz:'el mar',r:'gusta'}},cafe:{hilo:{rz:'el café',r:'gusta'}}})[k]})}
+    if(!ma('de que color es')&&(!os||os===id))for(const k in TEMAS)if(TEMAS[k].wz.test(nt)&&(k==='cafe'||!/ (prefieres|te gustan? mas|que es mejor) .* o /.test(t))&&!(k==='animal'&&/ (gallin|gall|pollito)/.test(t))&&!(k==='comida'&&/ (compr|vend|invierno|hora) /.test(t))){const es=TEMAS[k].odp[id]?.[0];if(es)return O(id==='luz'&&!umie(id,es)?k==='color'?`Me gusta la luna: ${W.si['la luna']}.`:k==='mar'?TEMAS.nadar.odp.luz[0]:es:es,{bo:'Porque sí',temat:null,...({musica:{hilo:{rz:'la música',r:'gusta'}},mar:{hilo:{rz:'el mar',r:'gusta'}},cafe:{hilo:{rz:'el café',r:'gusta'}}})[k]})}
     if(ma('que tal','como estas','como te va','todo bien','como andas','estas bien','como esta usted')&&!os)return O(cz(z(lubie<-3?['Aquí.','Igual que ayer.']:h<10?['Con sueño, pero bien.','Bien. Todavía es pronto.']:h>20?['Cansancio del bueno.','Bien. Ya es tarde, ¿eh?']:['Muy bien, gracias.','Bien, aquí, tomando el aire.','No me quejo.'],id,rozm),'¿Y tú, cómo estás?',.6),{pyt:'estado',bo:'Hoy todo va despacio. Eso me gusta'});
     /* mieszkaniec sam o coś zapytał: krótkie „sí” albo „no” dostaje odpowiedź na temat */
     if(ost.id===id&&ost.tn&&w.length&&w.length<5){const [T,N]=ost.tn,q=w[0],r=/^(si|claro|vale|bueno|venga|exacto)$/.test(q)?T:/^(no|nada|nunca|todavia|tampoco|ahora)$/.test(q)&&!/[?¿]/.test(tekst)?N:null;if(r)return O(r)}
@@ -124,6 +124,8 @@ export function stworzPytania(G){
     if(ma('me cuentas algo','cuentame algo','cuenta algo','cuenta una historia','cuentame una historia','dime algo','habla conmigo')){const l=z(Object.keys(W.si),id,rozm);return O(z([`${W.trab}.`,`Me gusta${rz(l).mn?'n':''} ${l}: ${W.si[l]}.`,`${W.fam}.`],id,rozm,'c'),{temat:l,bo:zd(W.si[l]).slice(0,-1)})}
     if(ma('hablar conmigo','podemos hablar','hablar contigo','tienes tiempo'))return O(lubie<-3?'Ahora no. Tengo cosas que hacer.':'Claro que sí. Dime.');
     if(ma(/ (soy|vengo) (de|polac[oa]) /,/ vivo en (?!villaluna)/)&&!ma('soy de aqui')&&!/ (?:soy|trabajo) de (?:profe|maestr|enfermer)/.test(t))return O('Eso está lejos. ¿Y cómo es aquello?',{lub:.1,temat:null});
+    if(!os&&ma(/ (conoces|has estado en|has ido a|has visitado) (?:\w+ )?(polonia|varsovia|cracovia|gdynia|gdansk|alemania|francia|inglaterra|italia|america|europa) /))return O('Eso está lejos. ¿Y cómo es aquello?',{temat:null});
+    if(!/[?¿]/.test(tekst)&&os&&os!==id&&ma(/ (vivo|duermo|estoy|trabajo|como) (con|en casa de) /))return O('Buena gente.',{hilo:{os,r:'como'}});
     if(ma('gusta vivir aqui','te gusta aqui','te gusta este pueblo','te gusta el pueblo','te gusta tu pueblo','te gusta villaluna'))return O('Me gusta este pueblo.',{bo:'Porque lo que falta no sé cómo se llama'});
     if(ma('me gusta aqui','es bonito aqui','bonito pueblo',/ (me gusta|me encanta) (mucho )?(este|el|tu|vuestro) pueblo /,'pueblo es bonito','pueblo es muy bonito'))return O('Y tú le gustas al pueblo. Se nota.',{lub:.3});
     if(ma(/ gracias /)&&(w.length<6||!pyta)&&!papa)return O(z(['De nada.','No hay de qué.','Para eso estamos.'],id,rozm),{lub:.2});
@@ -236,6 +238,7 @@ export function stworzPytania(G){
     {const q=t.match(/ (?:sabes|puedes) (\w+[aei]r)(?:te|lo|la|me)? /)?.[1];if(q&&!ma('ayudarme')){const s=sabe(id,q);return O(s===1?'Claro que sí.':s===0?K.noSe:K.unPoco)}}
     /* znaczenie słowa: do czego służy, co to jest albo kto się tym zajmuje */
     if(ma('que es','que significa','que quiere decir','para que sirve','para que es','que se hace con','que son')){if(!n)return O('Eso no lo sé.',{gl:0});const d=DO[n.l],r=tipo(gole(n.l));if(d&&(ma('para que')||!r)||d&&ma('que es'))return O(`Sirve para ${d}.`,{bo:'Porque sin eso todo es más difícil',...rzH('quien')});if(r)return O(r,rzH('quien'));return O('Eso no lo sé.',{gl:0,...rzH('quien')})}
+    if(ma(/ (haces|vendes) /)&&own&&own!==id)return O(VECINO[own].of,{hilo:{os:own,r:'trabajo'}});
     if(ma(/ como (haces|se hace|hace|se hacen) /)&&own)return O(own===id?`${W.trab}.`:VECINO[own].of);
     if(ma('que puedo hacer aqui','que hago aqui','que hay que hacer','que puedo hacer','que hacer aqui','que se puede hacer','no se que hacer')&&!ma('para ti'))return O('Pasea, pregunta y mira las cosas de cerca. Aquí siempre falta una mano.',{bo:'Porque de cerca todo se ve mejor'});
     if(ma('que hay aqui','que hay en el pueblo','que cosas hay','que puedo ver','que hay en villaluna'))return O('Una plaza, un puerto, un río y mucha calma.',{bo:'Porque la gente vino por el agua y se quedó por la calma'});
