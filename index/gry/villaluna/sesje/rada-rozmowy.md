@@ -22,3 +22,11 @@
 - «punto» kończy zdanie. Nie ma gotowych odpowiedzi do wyboru. Mieszkańcy mówią tylko po hiszpańsku, wybaczają błędy i poprawiają je.
 - **Jedna postać to jeden głos, zawsze ten sam.** Przepisy: `GLOSY` (`glos-zywy.js`, `palomeros-dane.js`, `parejas-dane.js`). Na tablecie kwestia bez nagrania jest niema, więc liczba nowych zdań ma znaczenie, a zdania składane z kawałków psują melodię.
 - Lato 1983, Hiszpania, tú. Poziom A1–A2. Nic o zagadce. Teksty nie zdradzają płci osoby grającej.
+
+# Opinie i decyzje
+| Głos rady | Najważniejsze | Decyzja |
+|---|---|---|
+| nauka języka | smutne wieści przed wszystkim innym; głośno poprawiać tylko pewne błędy, najwyżej dwa na rozmowę; każdy ma własną odpowiedź o wczoraj, jutrze, jedzeniu, kolorze itd.; puste ogólniki usunąć | przyjęte; dane w `rozmowa-dane.js` |
+| głosy | nikt nie dostaje cudzego głosu; na tablecie 32% z 769 odpowiedzi jest niemych, dziurawych albo sklejonych (Salva, Nuria, Remedios: 76%); jedno brakujące zdanie ucisza całą wypowiedź | przyjęte; `lektor.js` i nagrania tym samym przepisem, po porównaniu w liczbach |
+| osoba grająca | niezależna próba kontrolna, 100 zdań (poza repozytorium); mieszkaniec uparcie czeka na odpowiedź na swoje pytanie, nawet gdy ktoś pyta o coś innego albo się żegna; temat z dymka zastępuje wypowiedź | przyjęte |
+| budowa dialogu | – | czekamy |

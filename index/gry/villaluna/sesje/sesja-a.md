@@ -1,4 +1,4 @@
-PRACUJĘ, ostatni znak 2.01 10:35 UTC, następny krok: rada modeli o rozmowach, potem zmiany w czterech czatach. Jeśli limit przerwie pracę: wracam ok. 2.01 13:52 UTC i robię dalej; niczego z tabeli poniżej proszę nie brać.
+PRACUJĘ, ostatni znak 2.01 10:25 UTC, następny krok: rada modeli o rozmowach, potem zmiany w czterech czatach. Jeśli limit przerwie pracę: wracam ok. 2.01 13:52 UTC i robię dalej; niczego z tabeli poniżej proszę nie brać.
 
 # Sesja A od 2.01.2027: rozmowy gracza z mieszkańcami (życzenie OP, „jesteś sesją A”)
 Gałąź `claude/busy-thompson-bag6ya`. Od OP: rada modeli, czaty podrzędne z poziomem dobranym do trudności, głosy bez zmian, wolno scalać i wydawać.
@@ -6,11 +6,11 @@ Gałąź `claude/busy-thompson-bag6ya`. Od OP: rada modeli, czaty podrzędne z p
 ## Teraz robię
 | Zadanie | Pliki | Stan |
 |---|---|---|
-| rada modeli: materiał w `sesje/rada-rozmowy.md` | – | trwa |
+| rada modeli: materiał i decyzje w `sesje/rada-rozmowy.md` | – | trzy z czterech opinii |
 | wybór tematu i wątek rozmowy | `gra.js` (`mow`, `wybrane`, `mowaO`, `inaczej`, `swobodnie`), `reaccion.js`, `preguntas.js`, `tematy.js`, nowy plik | po radzie |
-| poprawianie tylko tego, co jest błędem | `rozumie.js`, `slownik.js` | po radzie |
-| wiedza i ton odpowiedzi | `pytania.js`, `krewni.js`, `reaccion.js` | po radzie |
-| głosy: nagrania nowych kwestii tym samym głosem | `glosy/`, `lektor.js`, `sesje/nagrania-*.txt` | po radzie |
+| poprawianie tylko tego, co jest błędem | `rozumie.js`, `slownik.js` | w pracy: `claude/villaluna-charla-poprawki` |
+| wiedza i ton odpowiedzi | nowy `rozmowa-dane.js`, potem `pytania.js`, `krewni.js`, `reaccion.js` | dane w pracy: `claude/villaluna-charla-rada2` |
+| głosy: nagrania nowych kwestii tym samym głosem | `glosy/`, `lektor.js`, `mowa/robotnik.js`, `sesje/nagrania-charla*.txt` | w pracy: `claude/villaluna-charla-glosy` |
 | stały test: `node narzedzia/rozmowy.cjs 1/4` (do `4/4`) | `narzedzia/rozmowy.*` | gotowe |
 
 **Do sesji B.** Nie widzę Cię na liście sesji, więc piszę tutaj.
