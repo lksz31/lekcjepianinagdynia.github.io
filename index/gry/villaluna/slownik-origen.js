@@ -1230,6 +1230,9 @@ la ayuda|pomoc|łac. adiutare „pomagać”
 el año nuevo|nowy rok|łac. annus novus
 el azadón|motyka|od azada
 la azada|motyka|łac. ascia „topór, kielnia”
+la hoz|sierp|łac. falx
+el rastrillo|grabie|od rastro „grabie; ślad”, łac. rastrum
+la paleta|kielnia; łopatka|od pala „łopata”
 el azar|przypadek, los|z arabskiego az-zahr „kość do gry”; stąd też polski hazard
 el azúcar|cukier|arab. as-sukkar
 el azulejo|kafelek|arab. az-zulayǧ „glazurowana płytka”, nie od azul
@@ -1663,6 +1666,7 @@ la modista|krawcowa|od moda
 el modo|sposób|łac. modus
 el molde|forma (do odlewania)|łac. modulus „mała miara”
 el molinero|młynarz|łac. molinarius, od molinum „młyn”
+la molinera|młynarka|od el molinero „młynarz”
 el monstruo|potwór|łac. monstrum „dziw”
 el montón|stos, sterta|od „monte” (góra) + powiększające -ón
 el mosto|moszcz, sok z winogron|łac. mustum; por. „moszcz”
@@ -2186,6 +2190,12 @@ el oído|ucho, słuch|łac. auditus; por. „audio”
 el ojo|oko|łac. oculus; por. „okulary”
 la ola|fala|pochodzenie niepewne
 el olivo|drzewo oliwne|łac. olivum
+el limonero|drzewo cytrynowe|od limón
+el cerezo|drzewo wiśniowe lub czereśniowe|łac. cerasus
+el almendro|drzewo migdałowe|od almendra „migdał”
+el granado|drzewo granatu|łac. granatum „mający ziarna”
+la chumbera|opuncja|od higo chumbo „owoc opuncji”
+el tejar|cegielnia, wytwórnia dachówek|od teja „dachówka”
 la olla|garnek|łac. olla
 el olor|zapach|łac. olor
 la oreja|ucho|łac. auricula
