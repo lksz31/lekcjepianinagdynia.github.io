@@ -8,11 +8,11 @@
      waga 2  pewny błąd z zamkniętej listy (soy hambre, soy cansado, yo gusto, yo tener, cuántos años eres, cuatro año): mieszkaniec mówi na głos, jak jest dobrze
      waga 1  drobiazg (rodzajnik, zgoda przymiotnika i liczby): poprawka cicha, widać ją tylko w napisie, nikt o niej nie mówi
      waga 0  nic do poprawienia; akcenty, wielkie litery, znaki i pisownia się nie liczą
-   popraw(t) → {popr: zdanie po poprawkach (bez zgadywania), sens: to samo ze zgadniętymi słowami, do rozpoznawania, waga, cicho, slowa, nz, niep, blis, n}
+   popraw(t) → {popr i napis: zdanie po poprawkach (bez zgadywania, zawsze całe), sens: to samo ze zgadniętymi słowami, do rozpoznawania, waga, cicho, slowa, nz, niep, blis, n}
    rozum(t)  → {typ, zd: zdanie do zrozumienia (może być wzorem o tym samym znaczeniu), popr: zdanie do powiedzenia na głos, tylko przy wadze 2, inaczej '',
                cicho: to samo przy wadze 1, inaczej '', napis: co pokazać nad odpowiedzią (słowa osoby grającej po poprawkach), waga, slowa}
    slowa: [jak powiedziano, jak ma być, waga poprawki albo 0], słowo po słowie, zawsze dla pola napis */
-const bez=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300\u0301\u0302\u0308]/g,'').normalize('NFC');
+const bez=t=>/^[a-zñ ]*$/.test(t)?t:t.toLowerCase().normalize('NFD').replace(/[\u0300\u0301\u0302\u0308]/g,'').normalize('NFC');
 /* zapis upraszcza się do brzmienia: „yamas” i „llamas”, „kiero” i „quiero” to to samo */
 export const brzmi=t=>bez(t).replace(/ch/g,'x').replace(/h/g,'').replace(/ll/g,'y').replace(/w/g,'u').replace(/v/g,'b').replace(/q(u(?=[ei]))?/g,'k').replace(/gu(?=[ei])/g,'g').replace(/g(?=[ei])/g,'j').replace(/z|c(?=[ei])/g,'s').replace(/c/g,'k').replace(/ny(?=[aeou])|ñ/g,'n').replace(/([a-z])\1/g,'$1');
 /* odległość z przestawieniem sąsiednich liter */
@@ -93,9 +93,9 @@ const OBCE=/^(jest|gdzie|nie|tak|dzien|dobry|dobre|czesc|jak|ile|kto|mam|chce|pr
 const ZERO=new Set('agua sal azucar pan leche harina aceite vino queso miel arena dinero te cafe hierba madera cera sopa comida fruta papel tiempo hambre sed sueño frio calor prisa ayuda miedo casa correos clase noche'.split(' '));
 
 /* zwykłe słowa, których nie ma w słowniku gry: znane, więc nikt nie zgaduje zamiast nich innych. Czasowniki z wymianą samogłoski jak w slownik-origen.js */
-const ZW_M='tipo pacto gesto enfermero ingeniero arquitecto abogado cocinero secretario fontanero peluquero escritor actor músico pintor esposo programador informático psicólogo veterinario traductor empresario conductor marinero bailarín fotógrafo científico químico físico jardinero director camarero profesor médico baloncesto tenis ciclismo esquí yoga teatro violín móvil sofá apartamento desierto clima febrero junio noviembre pasaporte avión taxi dolor hospital restaurante menú plátano pollo salmón yogur mono tiburón euro descuento supermercado instituto ejercicio vocabulario proyecto equipo gol adulto anciano grupo dios espíritu par hobby pasatiempo senderismo camping gimnasio garaje champú sonido placer internet',
-ZW_F='enfermera ingeniera arquitecta abogada cocinera secretaria peluquera escritora actriz música pintora esposa programadora informática psicóloga veterinaria farmacéutica traductora empresaria conductora azafata marinera bailarina fotógrafa científica bióloga química física jardinera directora camarera profesora médica maestra fontanera dependienta geografía literatura exposición televisión flauta revista avenida temperatura reserva recepción autopista farmacia clínica ambulancia fiebre gripe alergia herida sangre cafetería propina pizza hamburguesa pera salchicha gamba pimienta cerveza serpiente carnicería librería universidad reunión tristeza muerte salud guerra libertad sociedad política religión iglesia cultura tradición cantidad temporada afición mascota lavadora amabilidad risa consecuencia',
-ZW_P='divertido trabajador generoso flaco hermoso lindo moderno grueso áspero complicado necesario fantástico incorrecto típico privado soltero divorciado sano sabroso delicioso frito honesto cariñoso orgulloso hablador cómico cómodo italiano ruso ucraniano americano europeo mexicano argentino vegetariano vegano alérgico quinto físico grato ridículo absurdo lógico histórico religioso político económico inteligente egoísta cobarde débil simple probable inútil emocionante increíble genial terrible picante brillante responsable sociable actual nacional internacional natural artificial mental social cultural',
+const ZW_M='tipo pacto gesto enfermero ingeniero arquitecto abogado cocinero secretario fontanero peluquero escritor actor músico pintor esposo programador informático psicólogo veterinario traductor empresario conductor marinero bailarín fotógrafo científico químico físico jardinero director camarero profesor médico baloncesto tenis ciclismo esquí yoga teatro violín móvil sofá apartamento desierto clima febrero junio noviembre pasaporte avión taxi dolor hospital restaurante menú plátano pollo salmón yogur mono tiburón euro descuento supermercado instituto ejercicio vocabulario proyecto equipo gol adulto anciano grupo dios espíritu par hobby pasatiempo senderismo camping gimnasio garaje champú sonido placer internet baño piso desayuno partido saludo odio enfado',
+ZW_F='enfermera ingeniera arquitecta abogada cocinera secretaria peluquera escritora actriz música pintora esposa programadora informática psicóloga veterinaria farmacéutica traductora empresaria conductora azafata marinera bailarina fotógrafa científica bióloga química física jardinera directora camarera profesora médica maestra fontanera dependienta geografía literatura exposición televisión flauta revista avenida temperatura reserva recepción autopista farmacia clínica ambulancia fiebre gripe alergia herida sangre cafetería propina pizza hamburguesa pera salchicha gamba pimienta cerveza serpiente carnicería librería universidad reunión tristeza muerte salud guerra libertad sociedad política religión iglesia cultura tradición cantidad temporada afición mascota lavadora amabilidad risa consecuencia parada pasta duda despedida',
+ZW_P='alegre muerto parecido conocido jubilado divertido trabajador generoso flaco hermoso lindo moderno grueso áspero complicado necesario fantástico incorrecto típico privado soltero divorciado sano sabroso delicioso frito honesto cariñoso orgulloso hablador cómico cómodo italiano ruso ucraniano americano europeo mexicano argentino vegetariano vegano alérgico quinto físico grato ridículo absurdo lógico histórico religioso político económico inteligente egoísta cobarde débil simple probable inútil emocionante increíble genial terrible picante brillante responsable sociable actual nacional internacional natural artificial mental social cultural',
 ZW_C='divertir|iei almorzar|ue continuar||a=í conversar planchar cocer|ue regresar observar aparcar cosechar enfermar mejorar divorciar fracasar presentar aceptar rechazar temer sorprender suceder dirigir||1=dirijo organizar mudar reservar facturar extrañar traducir||pr=traduj pronunciar deletrear adelgazar fumar congelar relajar entrenar participar imprimir||p=impreso publicar besar lamentar disculpar obligar evitar impedir|i atacar luchar detener||*=tener utilizar restar comparar calcular resolver|ue|p=resuelto investigar analizar criticar reclamar solicitar afirmar anunciar advertir|iei informar comentar mencionar definir aclarar resumir concluir|uy completar decorar derretir|i despegar aterrizar destruir|uy detestar devorar diseñar educar emigrar encargar escalar escoger||1=escojo esforzar|ue espiar||a=í examinar excavar explorar expresar fallar formar fundar habitar hornear identificar ignorar imitar impresionar incluir|uy indicar inspirar instalar insultar interrumpir introducir||pr=introduj invadir juzgar madurar manejar narrar negociar operar oponer||*=poner pertenecer patinar predecir||*=decir premiar producir||pr=produj programar proponer||*=poner realizar recorrer reducir||pr=reduj reemplazar referir|iei reflejar reflexionar rellenar renunciar representar rezar rodear seducir||pr=seduj situar||a=í subrayar suspender tragar transformar triunfar variar||a=í vencer||1=venzo violar vomitar',
 ZW_D='incluso anteayer acá ambos ambas cuyo cuya ante ustedes quinientos quinientas chao inglés inglesa alemán alemana portugués portuguesa electricista dentista periodista cantante pianista estudiante contable taxista piloto trabajadora habladora';
 /* te są tylko znane: rodzaju się nie pamięta, więc żadna reguła ich nie rusza */
@@ -121,19 +121,19 @@ export function stworzRozumienie({Slownik,LUDZIE}){
   let I=null,ak=null,kub=null,ulub=null,wz=null,mnogie=null,wlasne=null;
   const FUN='el la los las un una unos unas de del al a en y o que por para con sin me te se mi tu su es no si lo le yo mas muy';
   /* indeks: słowo bez akcentu → zapis z akcentem; kubełki brzmień do szukania literówek */
-  function buduj(){I=new Map(Slownik.wszystkie());wlasne=new Map();
-    {const mn=t=>/[aeiouáéó]$/.test(t)?t+'s':bez(t).replace(/z$/,'c')+'es',dod=(f,h)=>{if(!I.has(f))I.set(f,[h])};
+  function buduj(){I=new Map(Slownik.wszystkie());wlasne=new Map();const gole=new Map(),bezS=f=>{let v=gole.get(f);if(v===undefined)gole.set(f,v=/[^a-zñ]/.test(f)?bez(f):f);return v};
+    {const mn=t=>/[aeiouáéó]$/.test(t)?t+'s':bez(t).replace(/z$/,'c')+'es',dod=(f,h)=>{const l=I.get(f);if(!l)I.set(f,[h]);else if(h.r!=='c'&&!h.para&&l.every(x=>x.r==='c'))I.set(f,[h,...l])};
       for(const [k,r] of [[ZW_M,'el '],[ZW_F,'la ']])for(const s of k.split(' ')){const h={l:r+s,pl:'',o:'',r:'r'};dod(s,{...h,inf:''});if(!/s$/.test(s))dod(mn(s),{...h,inf:'plural'})}
       for(const s of ZW_P.split(' ')){const h={l:s,pl:'',o:'',r:'p'};dod(s,{...h,inf:''});if(/o$/.test(s)){const b=s.slice(0,-1);dod(b+'a',{...h,inf:'femenino'});dod(b+'os',{...h,inf:'plural'});dod(b+'as',{...h,inf:'femenino, plural'})}else dod(mn(s),{...h,inf:'plural'})}
       for(const s of ZW_D.split(' '))dod(s,{l:s,pl:'',o:'',r:'p',inf:''});
       for(const s of ZW_Z.split(' ')){const h={l:s,pl:'',o:'',r:'z',para:1,inf:''};dod(s,h);if(/[^s]$/.test(s))dod(mn(s),h);if(/o$/.test(s)){dod(s.slice(0,-1)+'a',h);dod(s.slice(0,-1)+'as',h)}}
       for(const s of ZW_C.split(' ')){const [l,z,op]=s.split('|');for(const [f,inf] of Slownik.odmien(l,z,op)){dod(f,{l,pl:'',o:'',r:'c',inf});for(const x of inf.split(' · '))if(!wlasne.has(l+'|'+x))wlasne.set(l+'|'+x,f)}}}
     /* drugi rodzaj tego samego słowa (panadera, huerta, almendro): znany, żeby nikt nie zgadywał zamiast niego panadero */
-    {const jest=new Set([...I.keys()].map(bez));for(const [f,l] of [...I])for(const h of l)if(h.r==='r'&&!h.inf&&/^(el|la) \S+$/.test(h.l)){const d=/o$/.test(f)?f.slice(0,-1)+'a':/[^aeiou]a$/.test(f)?f.slice(0,-1)+'o':/[dt]or$/.test(f)?f+'a':'';if(d&&!jest.has(bez(d))){const q={l:(/o$/.test(d)?'el ':'la ')+d,pl:'',o:'',r:'r',para:1};I.set(d,[{...q,inf:''}]);I.set(d+'s',[{...q,inf:'plural'}]);jest.add(bez(d))}break}}
+    {const jest=new Set([...I.keys()].map(bezS));for(const [f,l] of [...I])for(const h of l)if(h.r==='r'&&!h.inf&&/^(el|la) \S+$/.test(h.l)){const d=/o$/.test(f)?f.slice(0,-1)+'a':/[^aeiou]a$/.test(f)?f.slice(0,-1)+'o':/[dt]or$/.test(f)?f+'a':'';if(d&&!jest.has(bez(d))){const q={l:(/o$/.test(d)?'el ':'la ')+d,pl:'',o:'',r:'r',para:1};I.set(d,[{...q,inf:''}]);I.set(d+'s',[{...q,inf:'plural'}]);jest.add(bez(d))}break}}
     mnogie=new Map();for(const [f,l] of I)for(const h of l)if((h.r==='r'||h.r==='z')&&h.inf==='plural'&&!mnogie.has(h.l))mnogie.set(h.l,f);
     ak=new Map();kub=new Map();ulub=new Set();for(const w of WZORY)for(const t of w)for(const x of bez(t).replace(/\{.\}/g,' ').match(/[a-zñ]+/g)||[])ulub.add(x);
-    const ran=f=>{const l=I.get(f)||[];return ulub.has(bez(f))?0:l.some(h=>h.r==='r'&&!h.inf||h.r==='n')?1:l.some(h=>!h.inf)?2:l.some(h=>/presente|plural|femenino/.test(h.inf))?3:4};
-    for(const f of I.keys()){if(f.includes(' '))continue;const b=bez(f),r=ran(f);if(!ak.has(b)||f!==b&&!I.has(b)&&ak.get(b)===b||f===b)ak.set(b,I.has(b)?b:f);const z=brzmi(f);if((r<4||z.length>6)&&!I.get(f)[0].para)(kub.get(z.length)||kub.set(z.length,[]).get(z.length)).push([z,f,r,b])}
+    const ran=f=>{const l=I.get(f)||[];return ulub.has(bezS(f))?0:l.some(h=>h.r==='r'&&!h.inf||h.r==='n')?1:l.some(h=>!h.inf)?2:l.some(h=>/presente|plural|femenino/.test(h.inf))?3:4};
+    for(const f of I.keys()){if(f.includes(' '))continue;const b=bezS(f),r=ran(f);if(!ak.has(b)||f!==b&&!I.has(b)&&ak.get(b)===b||f===b)ak.set(b,I.has(b)?b:f);if(I.get(f)[0].para)continue;const z=brzmi(f);if(r<4||z.length>6)(kub.get(z.length)||kub.set(z.length,[]).get(z.length)).push([z,f,r,b])}
     const N={},D=WZORY.length;for(const w of WZORY)for(const x of new Set(w.flatMap(t=>bez(t).match(/[a-zñ]+/g)||[])))N[x]=(N[x]||0)+1;
     wz={waga:x=>x==='#'?1.6:Math.max(.25,Math.log(1+D/(1+(N[x]||0)))/2.2)*(FUN.split(' ').includes(x)?.4:1),l:WZORY.map(w=>({k:w[0],s:w.map((t,i)=>{const s=bez(t).replace(/^=/,'').replace(/ por favor/g,'').replace(/\{n\}/g,'#').replace(/\{o\}/g,'@').match(/[a-zñ]+|[#@]/g);s.pyt=t[0]==='¿';return s})}))}}
   const Z=t=>Slownik.znajdz(t),hasla=t=>I.get(t)||I.get(ak.get(bez(t)))||[];
@@ -146,27 +146,29 @@ export function stworzRozumienie({Slownik,LUDZIE}){
   const art=(r,nieok)=>nieok?(r.mn?(r.zen?'unas':'unos'):r.zen&&!r.dziw?'una':'un'):r.mn?(r.zen?'las':'los'):r.zen&&!r.dziw?'la':'el';
 
   /* literówka → najbliższe znane słowo; [słowo, pewność 0–1] */
-  function blisko(t){const b=bez(t),z=brzmi(t);if(!z)return null;const lim=z.length<3?0:z.length<5?1:z.length<9?2:3;let n=null,d2=null;
+  const domysly=new Map(),blisko=t=>{if(!domysly.has(t)){if(domysly.size>500)domysly.clear();domysly.set(t,zgadnij(t))}return domysly.get(t)};
+  function zgadnij(t){const b=bez(t),z=brzmi(t);if(!z)return null;const lim=z.length<3?0:z.length<5?1:z.length<9?2:3;let n=null,d2=null;
     for(let L=z.length-lim;L<=z.length+lim;L++)for(const [y,f,r,fb] of kub.get(L)||[]){const d=odl(z,y,lim);if(d>lim)continue;const c=d+r*.22+(y[0]!==z[0]?.45:0)+(odl(b,fb,4)>2?.3:0);if(!n||c<n[1]){if(n&&bez(n[0])!==fb)d2=n;n=[f,c,d]}else if((!d2||c<d2[1])&&fb!==bez(n[0]))d2=[f,c,d]}
     if(!n)return null;const p=(1-n[2]/(z.length+.5)*1.55)*(d2&&d2[1]-n[1]<.2?.8:1);return p>.42?[n[0],p]:null}
 
   /* zdanie na słowa: znane dostaje zapis ze słownika, nieznane zostaje takie, jak padło, a zg trzyma domysł do samego rozumienia */
   function slowaZ(tekst){const l=[],st={nz:0,niep:0,blis:0,n:0};let t0=tekst.replace(/\bpor\s?favor\b/gi,'por favor'),dosl=null;const q=t0.match(DOSL);
     if(q){const od=q.index+q[0].length,re=/\s+en\s+(español|espanol|castellano|polaco)\b/i,x=t0.slice(od),k=x.search(re);if(!/^en\s+(español|espanol|castellano|polaco)/i.test(x))dosl=[od,k<0?t0.length:od+k]}
-    for(const M of t0.matchAll(/[\p{L}]+|\d+|[^\p{L}\d\s]+/gu)){const m=M[0];if(!/[\p{L}\d]/u.test(m)){l.push({z:m});continue}st.n++;const b=bez(m),p=l.filter(x=>x.s),po=bez(p.at(-1)?.s||''),po2=bez(p.at(-2)?.s||'');
-      if(dosl&&M.index>=dosl[0]&&M.index<dosl[1]){l.push({t:m,s:m,wl:1,dosl:1});continue}
-      const po_imie=/^(llamo|nombre)$/.test(po)||po==='es'&&po2==='nombre';if(/^\d+$/.test(m)||imie(m)||po_imie&&!/^(es|no|y)$/.test(b)){l.push({t:m,s:po_imie&&!/^\d/.test(m)?m[0].toUpperCase()+m.slice(1):m,wl:po_imie?1:0});continue}
-      if(KRAJ.test(b)){l.push({t:m,s:m[0].toUpperCase()+m.slice(1)});continue}
-      if(SKROTY[b]&&!I.has(m.toLowerCase())){for(const x of SKROTY[b].split(' '))l.push({t:m,s:x});continue}
-      if(PYT[b]||I.has(m.toLowerCase())){l.push({t:m,s:m.toLowerCase()});continue}if(ak.has(b)){l.push({t:m,s:ak.get(b)});continue}if(Z(m).length){l.push({t:m,s:m.toLowerCase()});continue}
-      if(/^\p{Lu}/u.test(m)&&st.n>1){l.push({t:m,s:m,obce:1});continue}
-      if(po==='soy'&&/^\p{Lu}/u.test(m)){l.push({t:m,s:m,wl:1});continue}
+    let kon0=0;const wstaw=(M,f)=>{const ile=l.length;f();const x=l[ile];if(x)x.g=t0.slice(kon0,M.index);kon0=M.index+M[0].length};
+    for(const M of t0.matchAll(/[\p{L}]+|\d+|[^\p{L}\d\s]+/gu)){const m=M[0];if(!/[\p{L}\d]/u.test(m)){l.push({z:m});continue}wstaw(M,()=>{st.n++;const b=bez(m),p=l.filter(x=>x.s),po=bez(p.at(-1)?.s||''),po2=bez(p.at(-2)?.s||'');
+      if(dosl&&M.index>=dosl[0]&&M.index<dosl[1]){l.push({t:m,s:m,wl:1,dosl:1});return}
+      const po_imie=/^(llamo|nombre)$/.test(po)||po==='es'&&po2==='nombre';if(/^\d+$/.test(m)||imie(m)||po_imie&&!/^(es|no|y)$/.test(b)){l.push({t:m,s:po_imie&&!/^\d/.test(m)?m[0].toUpperCase()+m.slice(1):m,wl:po_imie?1:0});return}
+      if(KRAJ.test(b)){l.push({t:m,s:m[0].toUpperCase()+m.slice(1)});return}
+      if(SKROTY[b]&&!I.has(m.toLowerCase())){for(const x of SKROTY[b].split(' '))l.push({t:m,s:x});return}
+      if(PYT[b]||I.has(m.toLowerCase())){l.push({t:m,s:m.toLowerCase()});return}if(ak.has(b)){l.push({t:m,s:ak.get(b)});return}if(Z(m).length){l.push({t:m,s:m.toLowerCase()});return}
+      if(/^\p{Lu}/u.test(m)&&st.n>1){l.push({t:m,s:m,obce:1});return}
+      if(po==='soy'&&/^\p{Lu}/u.test(m)){l.push({t:m,s:m,wl:1});return}
       const g=blisko(m),brzm=g&&brzmi(g[0])===brzmi(m);/* domysł co najmniej prawdopodobny; krótkich słów, które brzmią inaczej, się nie zgaduje */
-      if(!g||!brzm&&(b.length<5||odl(b,bez(g[0]),2)>(b.length<8?1:2)||g[1]<.5)){st.nz++;l.push({t:m,s:m.toLowerCase(),obce:1});continue}if(g[1]<.62)st.niep++;if(!brzm)st.blis++;l.push({t:m,s:m.toLowerCase(),zg:g[0]})}
-    return{l,...st,dosl}}
+      if(!g||!brzm&&(b.length<5||odl(b,bez(g[0]),2)>(b.length<8?1:2)||g[1]<.5)){st.nz++;l.push({t:m,s:m.toLowerCase(),obce:1});return}if(g[1]<.62)st.niep++;if(!brzm)st.blis++;l.push({t:m,s:m.toLowerCase(),zg:g[0]})})}
+    return{l,...st,dosl,reszta:t0.slice(kon0)}}
 
   /* zdanie → to, co się w nim poprawia. zgad: pracować na słowach zgadniętych (do rozumienia) */
-  function licz(tekst,zgad){if(!I)buduj();const {l,nz,niep,blis,n:n0,dosl}=slowaZ(tekst);let waga=0;if(zgad)for(const x of l)if(x.zg)x.s=x.zg;
+  function licz(tekst,zgad){if(!I)buduj();const {l,nz,niep,blis,n:n0,dosl,reszta}=slowaZ(tekst);let waga=0;if(zgad)for(const x of l)if(x.zg)x.s=x.zg;
     const W=()=>l.filter(x=>x.s),b=i=>{const w=W()[i];return w&&!w.dosl?bez(w.s):w?'·':''},N=()=>W().length,pyt0=/[?¿]/.test(tekst);if(!N())return{napis:'',zd:'',slowa:[],waga:0,niep:0,nz:0,n:0,blis:0};
     /* czy przed słowem i stoi znak (przecinek, kropka), czyli zaczyna się nowa myśl */
     const gr=i=>{const w=W();if(i<=0||i>=w.length)return true;return l.slice(l.indexOf(w[i-1])+1,l.indexOf(w[i])).some(x=>x.z)},kon=i=>i>=N()||gr(i)||DALEJ.test(b(i))||!!imie(W()[i].s);
@@ -174,7 +176,7 @@ export function stworzRozumienie({Slownik,LUDZIE}){
     const orzecz=w=>{const q=Z(w.s);return q.length>0&&q.every(h=>h.r==='c'&&h.inf!=='gerundio')};
     /* zamiana n słów od i-tego na nowe; w: waga poprawki */
     const zam=(w0,i,n,...s)=>{const w=W(),j=w[i]?l.indexOf(w[i]):l.length,stare=w.slice(i,i+n),k=n?l.indexOf(w[i+n-1])+1:j,wolne=stare.slice();waga=Math.max(waga,w0);
-      const nowe=s.map(x=>{const q=wolne.findIndex(y=>bez(y.s)===bez(x));if(q<0)return{t:'',s:x,zm:w0};wolne.splice(0,q).forEach(()=>0);const y=wolne.splice(0,1)[0];return{...y,s:x}});for(const y of stare)if(!nowe.some(x=>x.t===y.t)){const q=nowe.find(x=>!x.t);if(q)q.t=y.t}l.splice(j,k-j,...nowe)};
+      const nowe=s.map(x=>{const q=wolne.findIndex(y=>bez(y.s)===bez(x));if(q<0)return{t:'',s:x,zm:w0};wolne.splice(0,q).forEach(()=>0);const y=wolne.splice(0,1)[0];return{...y,s:x}});for(const y of stare)if(!nowe.some(x=>x.t===y.t)){const q=nowe.find(x=>!x.t);if(q)q.t=y.t}if(nowe[0]){const c=n?stare[0]:w[i];if(c){const g=c.g;nowe[0].g=g;if(!n)c.g=' '}for(const x of nowe.slice(1))x.g=' '}l.splice(j,k-j,...nowe)};
     if(!dosl){
       // „yo” i „tú” z czasownikiem w bezokoliczniku albo w cudzej osobie
       for(let i=0;i<N()-1;i++){const o=b(i)==='yo'?0:b(i)==='tu'?1:-1;if(o<0||i&&!gr(i)&&(PRZED_YO.test(b(i-1))||orzecz(W()[i-1]))||b(i+1)==='y'||gr(i+1))continue;const akc=/ú/i.test(W()[i].t);let j=i+1;while(j<N()&&!gr(j)&&PRZYS.test(b(j))&&!(o&&j===i+1&&!akc&&/^(lo|la|le)$/.test(b(j))))j++;if(j>=N()||gr(j))continue;
@@ -182,15 +184,14 @@ export function stworzRozumienie({Slownik,LUDZIE}){
         if(!inf&&(hasla(w.s).some(h=>h.r==='d')&&!/^(quiere|es|esta|tiene|puede|va)$/.test(b(j))||o===1&&!akc&&inne&&!/^(es|quiere|esta|tiene)$/.test(b(j))))continue;
         const moje=h=>!h.inf||h.inf.split(' · ').some(x=>/^(participio|gerundio)/.test(x)||(o===0&&/^yo( \/|,)/.test(x))||(o===1&&/^tú,/.test(x)&&!(/imperativo/.test(x)&&h.inf.includes('él / ella, presente')&&(pyt0||NIE_ROZKAZ.test(h.l)))));
         if(!inf&&c.some(moje)||!inf&&!c.some(h=>/presente|pasado|futuro|imperfecto/.test(h.inf)))continue;
-        const h=inf?c.find(x=>!x.inf):c.find(x=>/presente/.test(x.inf))||c[0],daw=[...Array(N()).keys()].some(k=>PO_DZIS.test(b(k))||/^pasad[oa]$/.test(b(k))),cz=inf?(daw?'pasado':'presente'):['presente','pasado','futuro','imperfecto'].find(x=>h.inf.includes(', '+x)&&!h.inf.includes('subjuntivo '+x)),f=forma(h.l,o,cz)||(cz==='imperfecto'&&o===0?null:null);if(!f||bez(f)===bez(w.s))continue;
+        const h=inf?c.find(x=>!x.inf):c.find(x=>/presente/.test(x.inf))||c[0],daw=[...Array(N()).keys()].some(k=>PO_DZIS.test(b(k))||/^pasad[oa]$/.test(b(k))),cz=inf?(daw?'pasado':'presente'):['presente','pasado','futuro','imperfecto'].find(x=>h.inf.includes(', '+x)&&!h.inf.includes('subjuntivo '+x)),f=forma(h.l,o,cz);if(!f||bez(f)===bez(w.s)||!inf&&bez(forma(h.l,o)||'')===bez(w.s))continue;
         if(b(j-1)==='se'&&inf)continue;if(b(j-1)==='se')zam(2,j-1,1,o?'te':'me');zam(2,j,1,f)}
       // „yo gusto el pan” → me gusta el pan. Samo „gusto” bywa rzeczownikiem, więc potrzebne jest „yo” albo początek zdania
-      for(let i=0;i<N();i++){if(!/^(gusto|gusta|gustan|gustar|gustas)$/.test(b(i)))continue;let a=i;while(a&&!gr(a)&&/^(no|me|te|tambien|tampoco|yo|tu|mi|ti|a)$/.test(b(a-1)))a--;const p=[];for(let k=a;k<i;k++)p.push(b(k));const yo=p.includes('yo'),tu=p.includes('tu')&&!yo,x=b(i),sam=!p.some(q=>q!=='no')&&gr(a)&&x==='gusto';
+      for(let i=0;i<N();i++){if(!/^(gusto|gusta|gustan|gustar|gustas)$/.test(b(i))||/ó/i.test(W()[i].t))continue;let a=i;while(a&&!gr(a)&&/^(no|me|te|tambien|tampoco|yo|tu|mi|ti|a)$/.test(b(a-1)))a--;const p=[];for(let k=a;k<i;k++)p.push(b(k));const yo=p.includes('yo'),tu=p.includes('tu')&&!yo,x=b(i),sam=!p.some(q=>q!=='no')&&gr(a)&&x==='gusto';
         let j=i+1;while(j<N()&&!gr(j)&&/^(mucho|muy|mas|poco|tambien|tampoco|muchisimo)$/.test(b(j)))j++;const jest=j<N()&&!gr(j),ma=jest&&/^(el|la|los|las|un|una|mi|mis|tu|tus|este|esta|estos|estas|su|sus|ese|esa|esos|esas)$/.test(b(j)),r=jest&&rzecz(W()[j+(ma?1:0)]?.s||''),in1=jest&&bezok(W()[j].s);
         if(/^(de|en|por|a)$/.test(b(i+1))&&!yo)continue;if(sam&&!(ma&&r||in1))continue;const mn=ma?/s$/.test(b(j)):!!(r&&r.mn&&!in1),f=mn?'gustan':'gusta';
         if(yo||sam||tu&&(p.includes('te')||x!=='gustas'||jest)){const os=yo||sam?'me':'te',tez=p.includes('tambien')?['a',yo?'mí':'ti','también']:p.includes('tampoco')?['a',yo?'mí':'ti','tampoco']:p[0]==='a'?['a',yo?'mí':'ti']:[];zam(yo||sam?2:1,a,i-a+1,...tez,...(p.includes('no')?['no']:[]),os,f);i=a+tez.length+1}
-        else if(/^a (mi|ti)$/.test(p.slice(0,2).join(' '))&&!p.includes('me')&&!p.includes('te')&&/^gustan?$/.test(x))zam(1,i,0,p[1]==='mi'?'me':'te');
-        else if(p.at(-1)==='me'&&x==='gusto'&&(ma||in1))zam(1,i,1,f)}
+        else if(/^a (mi|ti)$/.test(p.slice(0,2).join(' '))&&!p.includes('me')&&!p.includes('te')&&/^gustan?$/.test(x))zam(1,i,0,p[1]==='mi'?'me':'te');}
       // „yo me duele”, „yo me encanta” → a mí me…
       for(let i=0;i<N()-2;i++)if(b(i)==='yo'&&b(i+1)==='me'&&gr(i)&&czas(W()[i+2].s).some(h=>ODWR.test(h.l)&&/^(encantar|doler|interesar|molestar|apetecer)$/.test(h.l)&&/él/.test(h.inf)))zam(1,i,1,'a','mí');
       // liczba gramatyczna przy me gusta
@@ -199,7 +200,7 @@ export function stworzRozumienie({Slownik,LUDZIE}){
         else if(r1&&r1.tylko&&r1.rodz&&!imie(a)&&!KRAJ.test(a)&&!CZASU.test(a)&&kon(j+1)&&!/^(punto|mama|papa|amigo|amiga|señor|señora)$/.test(a)){zam(1,j,0,art(r1));if(r1.mn!==(q!==x))zam(1,i,1,r1.mn?q+'n':q)}}
       // tener: hambre, sed, frío, sueño, miedo
       for(let i=0;i<N()-1;i++){const x=b(i),o={soy:0,estoy:0,eres:1,estas:1,esta:2,somos:3,estamos:3,estan:5}[x];if(o===undefined||gr(i+1))continue;let j=i+1;const po=b(j)==='un'&&b(j+1)==='poco'?(b(j+2)==='de'?3:2):0;if(po)j+=po;else if(/^(much[oa]|muy|tan|bastante)$/.test(b(j)))j++;const c=b(j);
-        if(!(o===0?/^(hambre|sed|sueño|miedo|prisa|frio|calor)$/:KONIECZNE).test(c)||!kon(j+1)||b(j+1)==='que'&&o)continue;const co=W()[j].s;zam(2,i,1,['tengo','tienes','tiene','tenemos',,'tienen'][o]);if(po===2)zam(2,j,0,'de');else if(!po&&j>i+1&&/^(muy|much[oa])$/.test(b(j-1)))zam(2,j-1,1,CZUCIE_F.test(c)?'mucha':'mucho');if(bez(co)==='frio')W()[j+(po===2?1:0)].s='frío'}
+        if(!(o===0?/^(hambre|sed|sueño|miedo|prisa|frio|calor)$/:KONIECZNE).test(c)||!kon(j+1)||/^(frio|calor)$/.test(c)&&b(j+1)==='como'||b(j+1)==='que'&&o)continue;const co=W()[j].s;zam(2,i,1,['tengo','tienes','tiene','tenemos',,'tienen'][o]);if(po===2)zam(2,j,0,'de');else if(!po&&j>i+1&&/^(muy|much[oa])$/.test(b(j-1)))zam(2,j-1,1,CZUCIE_F.test(c)?'mucha':'mucho');if(bez(co)==='frio')W()[j+(po===2?1:0)].s='frío'}
       for(let i=0;i<N()-2;i++)if(/^(tengo|tienes|tiene|tenemos|tienen|tenia|hace)$/.test(b(i))&&!gr(i+1)&&!gr(i+2)&&/^(muy|much[oa])$/.test(b(i+1))&&CZUCIE.test(b(i+2))&&kon(i+3)){const d=CZUCIE_F.test(b(i+2))?'mucha':'mucho';if(b(i+1)!==d)zam(1,i+1,1,d)}
       for(let i=0;i<N()-1;i++)if(/^(es|esta)$/.test(b(i))&&(gr(i)||/^(hoy|ahora|aqui|fuera|ya|no)$/.test(b(i-1)))&&!gr(i+1)){const m=/^(muy|mucho)$/.test(b(i+1)),c=b(i+1+(m?1:0));if((c==='calor'||c==='frio'&&b(i+1)==='mucho')&&kon(i+2+(m?1:0))){zam(1,i,1,'hace');if(b(i+1)==='muy')zam(1,i+1,1,'mucho')}}
       // estar: cansado na głos, inne stany po cichu. „Es cansado” o pracy jest dobrze, więc „es” tylko po osobie
@@ -225,7 +226,7 @@ export function stworzRozumienie({Slownik,LUDZIE}){
         else if(x==='ese'&&r.rodz&&r.tylko&&r.zen&&!r.dziw&&!r.mn)zam(1,i,1,'esa');
         /* „ir a playa”, „estoy en plaza”, „dónde está playa” */
         else if((x==='a'&&/^(voy|vamos|ir|vas|va|van|fui|fue|fuimos|llegar|llego|volver|vuelvo)$/.test(b(i-1))||x==='en'&&/^(estoy|esta|estas|estamos|estan)$/.test(b(i-1)))&&!gr(i)&&MIEJSCE.test(b(i+1))&&!r.mn)zam(1,i+1,0,art(r));
-        else if(/^(esta|estan)$/.test(x)&&b(i-1)==='donde'&&r.tylko&&!ZERO.has(b(i+1))&&!/^(mama|papa|dios)$/.test(b(i+1))){if(r.mn!==(x==='estan'))zam(1,i,1,r.mn?'están':'está');zam(1,i+1,0,art(r))}}
+        else if(/^(esta|estan)$/.test(x)&&b(i-1)==='donde'&&(r.tylko||MIEJSCE.test(b(i+1)))&&!ZERO.has(b(i+1))&&!/^(mama|papa|dios)$/.test(b(i+1))){if(r.mn!==(x==='estan'))zam(1,i,1,r.mn?'están':'está');zam(1,i+1,0,art(r))}}
       // przymiotnik na -o obok rzeczownika
       for(let i=1;i<N()-1;i++){const d=b(i-1),L=LICZ.test(d)||CYFRY.test(d);if(gr(i)||!L&&!/^(el|la|los|las|un|una|unos|unas|mi|tu|su|mis|tus|sus|nuestr[oa]s?|est[ea]|ese|esa)$/.test(d)||gr(i+1))continue;const r=rzecz(W()[i].s);if(!r||!r.rodz||r.pd||imie(W()[i].s))continue;
         let j=i+1,jest=0;if(/^(es|son|esta|estan)$/.test(b(j))){jest=1;if(!(i===1||gr(i-1)||/^(que|porque|pero|hoy|ahora|si|cuando|aqui)$/.test(b(i-2)))||r.mn&&/^(es|esta)$/.test(b(j))||!r.mn&&/^(son|estan)$/.test(b(j)))continue;j++;while(/^(muy|mas|tan|bastante|demasiado)$/.test(b(j)))j++;if(b(j)==='un'&&b(j+1)==='poco')j+=2}else if(CZASU.test(b(i)))continue;
@@ -233,7 +234,7 @@ export function stworzRozumienie({Slownik,LUDZIE}){
         const f=h.l.slice(0,-1)+(r.zen?'a':'o')+(r.mn?'s':'');if(bez(f)!==bez(W()[j].s))zam(1,j,1,f)}
       // a + el, de + el
       for(let i=0;i<N()-2;i++)if(/^(a|de)$/.test(W()[i].s)&&W()[i+1].s==='el'&&!/él|El/.test(W()[i+1].t)&&!gr(i+1)&&rzecz(W()[i+2].s)&&!gr(i+2))zam(1,i,2,b(i)==='a'?'al':'del')}
-    const napis=zloz(l,tekst,pyt0),slowa=W().map(x=>[x.t,x.s,x.zm||0]);
+    const ak1=[],napis=/[.!?¿¡…:]/.test(tekst)?zeZnakami(l,reszta):zloz(l,tekst,pyt0,1,ak1),slowa=W().map((x,i)=>[x.t,ak1[i]||x.s,x.zm||0]);
     /* niżej tylko do rozumienia: nikt tego nie zobaczy jako poprawki */
     if(dosl){const x=W().filter(w=>w.dosl).map(w=>w.t).join(' '),p=bez(tekst);if(x&&/como (se (dice|puede decir|traduce)|digo|decis|dices|decimos|puedo decir)/.test(p)&&!/en polaco/.test(p))return{napis,zd:`¿Cómo se dice ${x} en español?`,slowa,waga,nz:0,niep:0,blis:0,n:n0,dosl:1}}
     else{if(b(0)==='ola'&&(N()<4||l[1]?.z))zam(0,0,1,'hola');if(b(0)==='porque'&&(pyt0||N()<2))zam(0,0,1,'por','qué');
@@ -241,19 +242,23 @@ export function stworzRozumienie({Slownik,LUDZIE}){
       const k=N()-1;if(pyt0&&k>1&&PYT[b(k)]&&b(k)!=='que'&&!gr(k)&&!/^(se|sabes|sabe|y|de|a)$/.test(b(k-1))&&![...Array(k).keys()].some(i=>PYT[b(i)]&&b(i)!=='como')){const x=W()[k].s;l.splice(l.indexOf(W()[k]),1);l.unshift({t:x,s:x});if(b(1)==='tu')zam(0,1,1)}}
     return{napis,zd:zloz(l,tekst,pyt0),slowa,waga,nz,niep,blis,n:n0,zgad:l.some(x=>x.zg),dosl:dosl?1:0}}
 
+  /* zdanie ze znakami postawionymi przez osobę grającą: zmieniają się tylko poprawione słowa (i akcenty) */
+  function zeZnakami(l,reszta){let w='';const s0=l.filter(x=>x.s),D=x=>x[0].toUpperCase()+x.slice(1);s0.forEach((x,i)=>{const nowa=!i||/[.!?¿¡…]/.test(x.g||''),s=!x.dosl&&imie(x.s)&&!x.wl?LUDZIE[imie(x.s)].i.split(' ').find(q=>bez(q)===bez(x.s))||x.s:x.s;w+=(x.g??(i?' ':''))+(nowa&&/^(\p{Lu}|$)/u.test(x.t||'')||!i?D(s):s)});return w+reszta}
+
   /* słowa na zdanie: akcenty w pytaniu, duża litera, znaki. To nie są poprawki, o których się mówi */
-  function zloz(l0,tekst,pyt0){const l=l0.map(x=>({...x})),W=l.filter(x=>x.s),w=W,cos=/^(de|a|en|para|por|con|y|desde|hasta)$/,ma=/[.!]/.test(tekst);let p0=0;while(p0<w.length-1&&(cos.test(bez(w[p0].s))||/^(hola|perdona|perdon|oye|senor|senora|señor|señora|disculpa)$/.test(bez(w[p0].s))||imie(w[p0].s)))p0++;
+  function zloz(l0,tekst,pyt0,nap,wy){const l=l0.map(x=>({...x})),W=l.filter(x=>x.s),w=W,cos=/^(de|a|en|para|por|con|y|desde|hasta)$/,ma=/[.!]/.test(tekst);let p0=0;while(p0<w.length-1&&(cos.test(bez(w[p0].s))||/^(hola|perdona|perdon|oye|senor|senora|señor|señora|disculpa)$/.test(bez(w[p0].s))||imie(w[p0].s)))p0++;
     const q0=w[p0]&&bez(w[p0].s),n1=w[p0+1]?.s,q1=n1&&bez(n1),reszta=w.slice(p0+1).some(x=>czas(x.s).length&&!rzecz(x.s)&&!hasla(x.s).some(h=>h.r==='p'));
     /* bez znaków (z mikrofonu): „tienes…”, „te gusta…”, „puedes…” to pytania; «qué pena», «qué bonito» to okrzyki */
-    const okrzyk=!pyt0&&q0==='que'&&!reszta&&n1&&!/^(tal|hora|dia|edad|color|tipo|nombre|fecha|es|mas)$/.test(q1)&&!czas(n1).some(h=>/presente/.test(h.inf)&&!rzecz(n1)),pw2=!ma&&(w[p0]&&q1&&q1!=='muy'&&!/^(un|una|mi|tan|muy)$/.test(q0==='eres'||q0==='estas'?q1:'')&&czas(w[p0].s).some(h=>/(^|· )tú, presente/.test(h.inf))||q0==='te'&&/^gustan?$/.test(q1)||/^(hay)$/.test(q0)&&!p0);
-    const slowko=!!PYT[q0]&&(pyt0||!ma)&&w.length>p0+(q0==='que'||q0==='como'?1:0)&&!(!pyt0&&q0==='como'&&!(/^(se|te|me|le|lo|os|nos|es|son|esta|estan|estas|eres|va|van|vas|voy|puedo|digo|llego|haces|hace|hago|dices|funciona|fue|ha|has)$/.test(q1)))&&!(!pyt0&&q0==='cuando'&&w.slice(p0+1).some(x=>czas(x.s).some(h=>/imperfecto|subjuntivo/.test(h.inf))))&&!(!pyt0&&okrzyk),pytanie=pyt0||pw2||slowko;
+    const okrzyk=!pyt0&&q0==='que'&&(!reszta||CZUCIE.test(q1)||hasla(n1).some(h=>h.r==='p')&&!rzecz(n1))&&n1&&!/^(tal|hora|dia|edad|color|tipo|nombre|fecha|es|mas)$/.test(q1)&&!czas(n1).some(h=>/presente/.test(h.inf)&&!rzecz(n1)),pw2=!ma&&(w[p0]&&q1&&q1!=='muy'&&!/^(un|una|mi|tan|muy)$/.test(q0==='eres'||q0==='estas'?q1:'')&&czas(w[p0].s).some(h=>/(^|· )tú, presente/.test(h.inf))||q0==='te'&&/^gustan?$/.test(q1)||!nap&&q0==='hay'&&!p0);
+    const slowko=!!PYT[q0]&&(pyt0||!ma)&&w.length>p0+(q0==='que'||q0==='como'?1:0)&&!(!pyt0&&q0==='como'&&!(/^(se|te|me|le|lo|os|nos|es|son|esta|estan|estas|eres|va|van|vas|voy|puedo|digo|llego|haces|hace|hago|dices|funciona|fue|ha|has)$/.test(q1)))&&!(!pyt0&&q1==='siempre')&&!(!pyt0&&q0==='cuando'&&w.slice(p0+1).some(x=>czas(x.s).some(h=>/imperfecto|subjuntivo/.test(h.inf))))&&!(!pyt0&&(okrzyk||q0==='que'&&n1&&czas(n1).length&&hasla(n1).every(h=>h.r==='c'&&/^[^·]*subjuntivo/.test(h.inf)))),pytanie=pyt0||pw2||slowko;
     if((slowko||okrzyk)&&PYT[q0]&&!w[p0].dosl)w[p0].s=PYT[q0];
     w.forEach((x,i)=>{if(x.dosl||x.wl)return;const c=bez(x.s),n=w[i+1]&&w[i+1].s,pn=n&&hasla(n)||[],akc=/[áéíóú]/i.test(x.t||'');if(akc&&bez(x.t)===c){x.s=x.t.toLowerCase();return}if(c==='estas'&&!(n&&rzecz(n)&&!czas(n).length))x.s='estás';if(c==='esta'&&(i&&/^(donde|como|quien)$/.test(bez(w[i-1].s))||!(n&&rzecz(n))))x.s='está';if(c==='estan')x.s='están';if(c==='tu'&&(!n||czas(n).length&&!rzecz(n)&&!pn.some(h=>h.r==='p')))x.s='tú';if(c==='mi'&&i&&bez(w[i-1].s)==='a'&&!(n&&rzecz(n)))x.s='mí';if(c==='si'&&!i&&(w.length===1||l[1]?.z))x.s='sí';if(c==='se'&&i&&/^(no|lo|yo)$/.test(bez(w[i-1].s))&&!n)x.s='sé'});
+    if(wy)wy.push(...w.map(x=>x.s));
     /* duża litera na początku, znaki pytania wokół pytania */
     const sl=l.filter(x=>x.s||/[,;]/.test(x.z)).map(x=>x.s?x:{z:','}),pw=pytanie&&p0&&/^(hola|perdona|oye|disculpa)$/.test(bez(w[0].s))?w[p0]:null;while(sl.length&&!sl.at(-1).s)sl.pop();while(sl.length&&!sl[0].s)sl.shift();let wyn='';sl.forEach((x,i)=>{if(x===pw)wyn+=(wyn.endsWith(',')?'':',')+' ¿';wyn+=x.s?(wyn&&x!==pw?' ':'')+(imie(x.s)&&!x.wl&&!x.dosl?LUDZIE[imie(x.s)].i.split(' ').find(q=>bez(q)===bez(x.s))||x.s:x.s):','});wyn=wyn[0].toUpperCase()+wyn.slice(1);const wyk=(/!/.test(tekst)||okrzyk)&&!pytanie;return pw?wyn+'?':pytanie?`¿${wyn}?`:wyk?`¡${wyn}!`:wyn+'.'}
 
   /* zdanie poprawione, bez zgadywania słów */
-  function popraw(tekst){const r=licz(tekst);return{popr:r.napis,sens:r.zgad?licz(tekst,1).zd:r.zd,waga:r.waga,cicho:r.waga===1,slowa:r.slowa,zmian:r.slowa.filter(x=>x[2]).length,niep:r.niep,nz:r.nz,blis:r.blis,n:r.n}}
+  function popraw(tekst){const r=licz(tekst);return{popr:r.napis,napis:r.napis,sens:r.zgad?licz(tekst,1).zd:r.zd,waga:r.waga,cicho:r.waga===1?r.napis:'',slowa:r.slowa,zmian:r.slowa.filter(x=>x[2]).length,niep:r.niep,nz:r.nz,blis:r.blis,n:r.n}}
 
   /* podobieństwo do wzorów: rzecz i osoba wchodzą w puste miejsca. kryje: wszystkie ważne słowa zdania są we wzorze i na odwrót */
   const MALE=new Set('a al de del el la los las un una unos unas y en yo tu muy mucho mucha hoy ahora aqui hola oye perdona'.split(' ')),WZM=new Set('a al de del el la los las un una en y yo'.split(' ')),DRUT=new Set('a al de del el la los las un una en y'.split(' '));

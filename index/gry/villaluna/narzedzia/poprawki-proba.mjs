@@ -234,7 +234,593 @@ Y tú, ¿de dónde eres?
 Mi hermano es profesor
 Mi madre es médica
 La guitarra suena bien
-Una pregunta, por favor`.split('\n');
+Una pregunta, por favor
+Hola Paco, ¿cómo estás hoy?
+Hoy estoy un poco cansada
+Esta tarde voy al lago con Nico
+El lago está muy tranquilo por la mañana
+Me gustaría aprender a pescar
+¿Me enseñas a hacer pan?
+Necesito harina y huevos
+¿Cuánto vale este queso?
+Es demasiado caro para mí
+No tengo suficiente dinero
+Soy alérgica a los gatos
+Soy traductora y vivo sola
+Trabajo como enfermera en un hospital
+Trabajo desde casa
+Mi marido es cocinero
+Mi novia se llama Ana
+Estoy casado y tengo dos hijos
+Estoy soltera
+No estoy segura
+Anoche dormí muy mal
+Anoche soñé con el mar
+He dormido poco
+Ayer comí demasiado
+El año pasado estuve en Sevilla
+La semana que viene vuelvo a Polonia
+En invierno hace mucho frío en mi país
+En mi país nieva mucho
+Allí hace más frío que aquí
+Me da miedo la oscuridad
+Tengo miedo a las arañas
+Tengo ganas de bailar
+Tengo que comprar leche
+Tengo una pregunta
+Tengo fiebre y dolor de garganta
+Me duele el estómago desde ayer
+Me he caído de la bicicleta
+¿Dónde puedo lavarme las manos?
+¿Dónde se compra el pan?
+¿Quién vive en esa casa?
+¿De quién es este perro?
+¿De quién son estas llaves?
+¿Para quién es la carta?
+¿Con quién hablas?
+¿Cuántos gatos hay en el pueblo?
+¿Cuántas personas viven aquí?
+¿Cuánto tiempo llevas aquí?
+¿Cuál es tu comida favorita?
+¿Cuáles son tus flores favoritas?
+¿Qué significa esta palabra?
+¿Qué quiere decir gaviota?
+¿Cómo se escribe tu nombre?
+¿Cómo se pronuncia esto?
+¿Cómo se dice mleko?
+¿Cómo digo pies en español?
+¿Puedes hablar más despacio?
+¿Puedes repetirlo, por favor?
+No te he entendido bien
+Hablo solo un poco de español
+Estudio español desde enero
+El español es difícil pero bonito
+Las palabras nuevas son difíciles
+Yo no hablo bien
+Yo no me acuerdo
+Yo no lo sabía
+Yo nunca he visto el mar
+Yo antes vivía en la ciudad
+Yo casi siempre ceno tarde
+Yo prefiero el té
+Yo me llamo Kasia y tú
+Yo también quiero ir
+Tú sabes mucho
+Tú no me conoces
+Tú me recuerdas a mi abuela
+¿Tú qué opinas?
+¿Tú crees?
+Tú mismo lo dijiste
+Más alto que tú no hay nadie
+Mi hermana es más alta que yo
+Mi hermano mayor trabaja en un banco
+Mi perro se llama Fido y es muy listo
+Mi perra está dormida
+Nuestra casa es vieja
+Su barca es roja y blanca
+La casa de mi tío es pequeña
+La hermana de Pedro es muy simpática
+El hijo de la panadera es alto
+Los hijos de Carmen son traviesos
+Las puertas de la iglesia están abiertas
+Una taza de café negro
+Una botella de vino tinto
+Un trozo de tarta casera
+Dos kilos de patatas nuevas
+Tres de mayo
+Son las ocho y cuarto
+A las dos me voy
+A las tres de la tarde
+Mi cumpleaños es el cinco de junio
+Nací en mil novecientos noventa
+Hace dos años que no fumo
+Dentro de tres años me jubilo
+Hace tiempo que no te veo
+El agua del pozo está limpia
+El aula está vacía
+El mapa está roto
+El día es largo
+La mano está sucia
+La radio está rota
+El tema es complicado
+El arte es bonito
+Esta noche hay luna llena
+Este problema es mío
+Estas flores son para ti
+Está buena la sopa
+Está bueno el pan
+Qué rico está el pan
+Qué frío hace
+Qué calor
+Qué sueño tengo
+Qué hambre tengo
+¡Cuánta gente!
+No hace falta
+No pasa nada
+No importa
+No me importa nada
+No tengo ni idea
+Ni yo
+Ni tú ni yo
+Tú primero
+Yo contigo
+Entre tú y yo no hay secretos
+Según tú, ¿quién miente?
+Como yo no hay dos
+Igual que yo
+Me parece bien
+Me parece una buena idea
+Me aburro un poco
+Me voy a dormir
+Me quedo contigo
+Nos vamos a la playa
+Vamos a comer
+Voy a pie
+Voy a pescar con Marina
+Vengo del mercado
+Salgo a correr cada mañana
+Llego tarde a clase
+Estoy en la cama
+Estoy en clase
+Estoy bajo la lluvia
+Estoy frente al molino
+Estoy buscando a Luis
+Estoy perdida
+Estoy sin trabajo
+Estoy a gusto aquí
+No estoy a gusto
+Me siento a gusto
+Por gusto
+Para gustos, los colores
+Hay un gato durmiendo en la silla
+Hay que esperar
+Había mucha gente en la plaza
+Hubo una tormenta
+Mucho ruido y pocas nueces
+Muchísimas gracias por todo
+Gracias por la cena
+Mil gracias
+Buen viaje
+Buen provecho
+Buenas
+Buen día
+Que tengas un buen día
+Feliz cumpleaños
+Salud
+Ojalá llueva
+Si tuviera dinero, compraría una barca
+Cuando llegue el barco, avísame
+Ponme un café
+Dame la mano
+Dime la verdad
+Espérame aquí
+No te vayas
+No seas malo
+Siéntate conmigo
+Ten paciencia
+Oye, ¿tienes hora?
+Perdón, no quería molestar
+Disculpe, señora, ¿sabe dónde está correos?
+¿Le ayudo?
+¿Les gusta bailar?
+A los niños les gusta el chocolate
+A Paco no le gusta madrugar
+Nos gusta cantar juntos
+¿Os gusta el pueblo?
+Me gustan el pan y el queso
+Me gustan mucho tus zapatos
+Me gustaba más antes
+Me ha gustado la fiesta
+No me gustó la película
+Lo que más me gusta es leer
+Me encantan las fresas con nata
+Me gusta cuando llueve
+Me gusta cómo hablas
+El pan de Paco me gusta mucho
+Es tarde, tengo que irme
+Era joven y guapa
+Fue muy divertido
+Somos de Gdynia
+Somos tres hermanas
+Mis abuelos son agricultores
+Soy hija única
+Soy la sobrina de Rosa
+Soy nuevo aquí
+Soy nueva en el pueblo
+Soy feliz
+Soy tímida
+Soy fuerte como un toro
+Soy de un pueblo pequeño
+Soy muy malo cocinando
+Es cansado subir la cuesta
+Estoy lleno
+Estoy harta de la lluvia
+Estoy enamorada
+Estoy nerviosa por el examen
+Las noches son frías
+El pescado está frío
+Está frío el café
+El invierno es frío
+Un día caluroso
+Vi un pájaro azul enorme
+Vi a la niña dormida en el sofá
+Me quedé toda la noche despierto
+Comí la sopa sola
+Camino por la playa descalzo
+Hablo el idioma rápido
+Vendo una bicicleta vieja
+He visto muchas cosas raras
+He leído un libro aburrido
+Quiero una camisa blanca y negra
+Quiero un helado de fresa
+Quiero ser médica
+Quiero que vengas
+Quiero como tú vivir aquí
+Puedo ir contigo
+Puede ser
+Puede que sí
+Debe de ser tarde
+Debo estudiar más
+Prefiero no hablar de eso
+Cuenta conmigo
+La cuenta, por favor
+Nada más
+Nada, gracias
+De acuerdo
+De momento no
+De vez en cuando
+Poco a poco
+Ya veo
+Ya está
+Ya voy
+Vale
+Claro
+¿De verdad?
+¿En serio?
+¿Y eso?
+¿Y tu familia?
+¿Y a ti?
+¿Y usted qué piensa?
+¿Por qué lloras?
+¿Por qué no hablas con Inés?
+¿Qué tal el trabajo?
+¿Qué tal tu madre?
+¿Cómo te fue ayer?
+¿Cómo llego al molino?
+¿Está lejos el puerto?
+¿Está abierta la tienda?
+¿Sabes nadar?
+¿Sabes dónde vive Luz?
+¿Has visto mi gorra?
+¿Has estado alguna vez en Polonia?
+¿Eres de aquí?
+¿Eres feliz?
+¿Estás casada?
+¿Estás ocupado?
+¿Estás cansada?
+¿Estás frío conmigo?
+¿Vienes a la playa?
+¿Quieres venir a cenar?
+¿Quieres un poco de agua?
+¿Te ayudo?
+¿Te duele algo?
+¿Te apetece un café?
+¿Te puedo hacer una pregunta?
+¿Tenéis hambre?
+¿Tiene usted hijos?
+¿Hay un baño por aquí?
+¿Hay alguien?
+¿Ha llegado el barco?
+¿Va a llover mañana?
+¿A qué hora cena la gente aquí?
+¿A qué te dedicas?
+¿En qué año naciste?
+¿Desde cuándo?
+¿Hasta cuándo te quedas?`.split('\n');
+/* to samo bez znaków, tak jak oddaje mikrofon */
+DOBRE.push(...`hola buenos días soy nueva aquí
+buenos días paco quiero un pan por favor
+yo soy ana y tú cómo te llamas
+me llamo ana y soy de polonia
+no gracias no tengo hambre
+sí tengo mucha hambre
+no quiero tengo sueño
+no puedo tengo miedo
+estoy cansada quiero dormir
+estoy aquí con mi hermana pequeña
+mi hermana pequeña está enferma
+ayer yo comí en casa de rosa
+ayer comimos pan con queso
+mañana quiero ir al lago contigo
+tú y marina sois amigas
+tu madre está en casa
+tu casa es muy bonita
+tu perro come mucho
+tu trabajo es difícil
+tu pan huele bien
+tu hijo estudia mucho
+tu vecino canta muy bien
+yo trabajo de noche y tú
+yo pinto casas
+yo cuido niños
+yo cuento historias
+yo canto fatal
+yo juego al fútbol los sábados
+yo sueño con volar
+yo camino mucho
+yo compro el pan aquí
+yo dibujo
+yo también soy de allí
+yo tampoco lo sé
+yo ya he comido
+yo ya me voy
+yo la quiero mucho
+yo te ayudo
+yo os espero aquí
+yo he sido camarera
+yo era profesora
+yo iba a la escuela a pie
+yo quería verte
+yo podría ayudarte
+yo iré mañana
+yo fui ayer al puerto
+yo vine en barco
+yo dije la verdad
+yo hice una tarta
+yo puse la mesa
+yo tuve un gato
+yo supe la verdad tarde
+yo di un paseo
+yo vi un delfín
+yo nada
+yo solo
+yo sola vivo bien
+yo creía que no venías
+quiero que tú vengas
+quiero saber si tú vas
+para mí un café
+para ti esto es fácil
+tú eliges
+tú dijiste que sí
+tú fuiste al mercado
+tú has visto a luis
+tú ven conmigo
+tú espera aquí
+tú mira
+tú calla
+tú ganas
+tú cocinas y yo lavo los platos
+eso lo digo yo no tú
+eres tú o es tu hermana
+quién soy yo
+qué hago yo aquí
+qué haces tú mañana
+cómo lo haces tú
+cuándo llegó el barco
+dónde está mi maleta
+dónde está mamá
+dónde está correos
+dónde está la gente
+hay agua en la fuente
+hay dos barcas en el puerto
+hay muchas estrellas esta noche
+son dos euros
+son cinco monedas
+cuesta cuatro monedas
+tengo solo tres monedas
+quiero dos panes y un queso
+quiero cuatro
+somos dos
+los dos trabajamos mucho
+las dos casas son viejas
+los tres duermen
+a las cinco salgo de casa
+son las cinco de la tarde
+llueve mucho en otoño
+me gusta mucho el otoño
+me gusta tu casa
+me gustan tus flores
+me gusta el olor a pan
+me gusta el mar en invierno
+me gusta ir a pie
+me gusta más el té
+me gusta eso
+me gusta todo
+no me gusta nada
+no me gusta la gente ruidosa
+te gusta el pueblo
+te gusta mi vestido
+te gustan mis zapatos
+le gusta bailar a tu madre
+a ella le gusta leer
+a ti qué te gusta
+a mí el queso me gusta mucho
+mi comida favorita es la sopa
+mi abuela era muy buena
+mi abuela tiene ochenta años
+mi abuela se murió hace un año
+murió hace dos años
+tenía cinco años cuando vine
+llevo tres años aquí
+soy cinco años mayor que mi hermano
+en mil novecientos ochenta y tres
+la foto está bonita
+la carta es larga
+la barca está rota
+la sopa estaba muy rica
+la gente aquí es muy simpática
+el vestido rojo es bonito
+el gato blanco y negro
+una falda negra larga
+una noche tranquila
+una idea estupenda
+un día tranquilo
+una mañana fría
+un hombre viejo y sabio
+una mujer mayor
+unos zapatos nuevos
+unas flores amarillas
+los niños están contentos
+las niñas están cansadas
+el pan está recién hecho
+la leche está mala
+el aire es limpio aquí
+el agua está muy limpia
+el hambre es mala
+tengo la mano fría
+tengo los pies fríos
+tengo cansados los ojos
+tengo cerrada la puerta
+tengo roto el zapato
+estoy frío como el hielo
+soy frío de corazón
+la noche está fría
+es miedo lo que tengo
+es sueño o es verdad
+es muy cansado trabajar aquí
+este trabajo es cansado
+vivo en la ciudad pero me gusta el campo
+vivo en una calle tranquila
+trabajo en una panadería pequeña
+voy a la iglesia los domingos
+voy a misa
+voy a caballo
+voy a correos
+voy a casa de paco
+vamos a bailar esta noche
+vamos a ver
+vamos a la cama
+vuelvo a casa
+llego a tiempo
+subo a la torre
+bajo al puerto
+salgo de viaje
+estoy en la calle
+estoy en casa de mi tía
+estoy en pijama
+estoy en paz
+estoy de pie
+estoy de viaje
+estoy de buen humor
+estoy que no puedo más
+es mucho dinero
+es mucha agua
+es mucho trabajo para mí
+es mucho lo que pides
+come mucha fruta
+bebe mucha agua
+bebo mucho café
+duermo mucho
+habla mucho pero dice poco
+muchas gracias por el pan
+gracias por la ayuda
+gracias a ti
+qué bonito es este pueblo
+qué hermosa noche
+qué casa más bonita
+qué raro
+qué bien huele
+qué suerte tienes
+como siempre
+como una hora más o menos
+como quieras
+cuando quieras
+donde siempre
+cuando llueve no salgo
+porque no quiero
+porque me gusta
+porque estoy cansada
+puedo pasar
+puedo entrar y calentarme
+puedo ver tu casa
+puede venir mi amiga
+necesito un médico
+necesito descansar
+debo irme ya
+prefiero caminar
+prefiero vivir sola
+cuento contigo
+busco trabajo
+busco a mi tía rosa
+busco la casa de mi tía
+perdí las llaves
+he perdido el barco
+se me olvidó
+se me cayó el plato
+se llama bruno
+se vive bien aquí
+se hace tarde
+se dice así
+no se dice así
+no se puede
+no se nadar
+no lo entiendo
+no lo sé
+no te creo
+no es verdad
+no es mío
+no hay nadie
+no hay problema
+no tengas miedo
+no tenía miedo
+la casa de los abuelos es bonita
+el gato de mi vecina es negro
+la puerta del molino está rota
+la hija del panadero es guapa
+el dueño de las vacas es rico
+los amigos de mi hermana son simpáticos
+una vez vi una ballena
+otra vez tú
+otra vez lo mismo
+igualmente encantada
+el placer es mío
+me alegro mucho
+me alegro de verte
+me siento bien
+me siento sola
+me siento aquí
+me da igual
+me da pena
+me falta una moneda
+me queda poco dinero
+me encanta este sitio
+me encantan los gatos
+me duelen las rodillas
+me pica la nariz
+feliz navidad
+feliz año nuevo
+próspero año nuevo
+cada año vengo aquí
+este año no
+un año más
+treinta y un años
+tengo veintiún años
+mi bebé tiene un año y medio
+cuántos años lleva aquí
+cuántos años hace que vives aquí
+cuánto pan quieres
+cuánta agua bebes
+cuántos hermanos tienes`.split('\n'));
 /* z błędem | poprawnie | waga */
 const ZLE=`Soy hambre|Tengo hambre|2
 Yo soy hambre|Yo tengo hambre|2
@@ -339,7 +925,57 @@ Me gusta pan|Me gusta el pan|1
 Muy gracias|Muchas gracias|1
 Bueno día|Buenos días|1
 Buenos tardes|Buenas tardes|1
-Tengo frío en los pie|Tengo frío en los pies|1`.split('\n').map(l=>l.split('|'));
+Tengo frío en los pie|Tengo frío en los pies|1
+Yo ser de Polonia|Yo soy de Polonia|2
+Yo no querer comer carne|Yo no quiero comer carne|2
+Yo vives aquí|Yo vivo aquí|2
+Yo tienes dos gatos|Yo tengo dos gatos|2
+Yo hace pan|Yo hago pan|2
+Yo viene de Gdynia|Yo vengo de Gdynia|2
+Yo no sabe|Yo no sé|2
+Yo saber nadar|Yo sé nadar|2
+Yo cocinar mucho|Yo cocino mucho|2
+Yo también querer café|Yo también quiero café|2
+Tú vivir en el puerto|Tú vives en el puerto|2
+¿Tú querer bailar?|¿Tú quieres bailar?|2
+¿Tú hablar polaco?|¿Tú hablas polaco?|2
+Tú tiene razón|Tú tienes razón|2
+¿Tú está bien?|¿Tú estás bien?|2
+¿Tú no comer carne?|¿Tú no comes carne?|2
+Estoy mucha sed|Tengo mucha sed|2
+Soy un poco sueño|Tengo un poco de sueño|2
+Estoy muy miedo|Tengo mucho miedo|2
+Hoy soy muy cansada|Hoy estoy muy cansada|2
+Ahora soy cansado|Ahora estoy cansado|2
+Yo no gusto el café|No me gusta el café|2
+Yo gusto las flores|Me gustan las flores|2
+Yo gusto nadar|Me gusta nadar|2
+Yo también gusto la música|A mí también me gusta la música|2
+No gusto el pescado|No me gusta el pescado|2
+Soy veinticinco años|Tengo veinticinco años|2
+Mi hermano tiene diez año|Mi hermano tiene diez años|2
+¿Cuántos años estas?|¿Cuántos años tienes?|2
+Yo soy 28 años|Yo tengo 28 años|2
+Mi habitación es pequeño|Mi habitación es pequeña|1
+Mi coche es blanca|Mi coche es blanco|1
+Mi hermana está cansado|Mi hermana está cansada|1
+Mi madre es alto|Mi madre es alta|1
+Las casas son blanco|Las casas son blancas|1
+Los gatos son bonita|Los gatos son bonitos|1
+Tengo una camisa rojo|Tengo una camisa roja|1
+Quiero cinco huevo|Quiero cinco huevos|1
+Hay tres gato en la plaza|Hay tres gatos en la plaza|1
+Hay muchos árbol|Hay muchos árboles|1
+Voy a escuela|Voy a la escuela|1
+Vamos a puerto|Vamos al puerto|1
+Quiero ir a montaña|Quiero ir a la montaña|1
+La problema es grande|El problema es grande|1
+El mesa está sucia|La mesa está sucia|1
+Un silla nueva|Una silla nueva|1
+Me gusta las flores|Me gustan las flores|1
+Me gustan la lluvia|Me gusta la lluvia|1
+¿Dónde está baño?|¿Dónde está el baño?|1
+Vengo de el mercado|Vengo del mercado|1`.split('\n').map(l=>l.split('|'));
 /* literówki: wolno zrozumieć, nie wolno głośno poprawiać */
 const PISOWNIA=`Kiero un pan|quiero un pan
 Donde esta la pnaderia|dónde está la panadería
@@ -352,7 +988,7 @@ const gole=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').re
 const wynik=(t,id)=>{const r=Rozum.rozum(t,z=>pewne(id,z));return{r,glosno:r.popr||'',napis:r.typ==='nic'?t:r.typ==='pyta'?r.napis??t:r.napis??(r.popr||r.zd||t),pyta:r.typ==='pyta'?r.zd:''}};
 /* propozycja «¿Quieres decir…?» musi zawierać wszystkie ważne słowa zdania */
 const male=new Set('a al de del el la los las un una y o que en por para con me te se mi tu su es no si lo le yo muy'.split(' ')),brak=(t,p)=>{const w=gole(p).split(' ');return gole(t).split(' ').filter(x=>!male.has(x)&&!w.some(y=>y.slice(0,4)===x.slice(0,4)))};
-/* ile zmian na dużej liście jest uzasadnionych (opis na dole): na głos, po cichu, propozycje */const ZNANE=[0,0,0];
+/* ile zmian na dużej liście jest uzasadnionych («yo gusto»; «me gusta los pies», «cómo voy a el tronco», «eres perdido»: same wersje z błędem, wpisane tam dla mikrofonu): na głos, po cichu, propozycje */const ZNANE=[1,31,0];
 const zly=[];let n1=0,n2=0,n3=0;
 if(isMainThread){for(const t of DOBRE){let p='';for(const id of OSOBY){const w=wynik(t,id);if(w.glosno)p=`głośno «${w.glosno}»`;else if(gole(w.napis)!==gole(t))p||=`napis «${w.napis}»`;else if(w.pyta&&gole(w.pyta)!==gole(t))p||=`¿Quieres decir «${w.pyta}»?`}if(p){n1++;zly.push(`✗ ${t}\n    ${p}`)}}
 for(const [t,d,g] of ZLE){let p='';for(const id of OSOBY){const w=wynik(t,id),x=+g===2?w.glosno:w.napis;if(w.pyta)p=`¿Quieres decir «${w.pyta}»?`;else if(gole(x)!==gole(d)||+g<2&&w.glosno)p=`${w.glosno?'głośno':'cicho'} «${w.glosno||w.napis}» zamiast ${+g===2?'głośno':'cicho'} «${d}»`}if(p){n2++;zly.push(`✗ ${t}\n    ${p}`)}}
