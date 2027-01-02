@@ -1,0 +1,70 @@
+# Kwestie do nagrania: własny fach mieszkańców, pochwały, prośby i wyjaśnianie słów. Numer|postać|zdanie dokładnie jak w kodzie|plik
+C3501|rosa|Hoy tengo mucha costura, cariño. Otro día.|oficios.js
+C3502|rosa|Lo más difícil es enhebrar la aguja sin gafas.|oficios.js
+C3503|rosa|Rosas, sobre todo. Huelen mejor por la mañana.|oficios.js
+C3504|paco|La barra bien tostada. Es la que mejor cruje.|oficios.js
+C3505|paco|Lo más difícil es madrugar todos los días.|oficios.js
+C3506|paco|Dos hornadas al día. Y a veces no basta.|oficios.js
+C3507|maria|El queso con miel. Para mí no hay nada mejor.|oficios.js
+C3508|maria|Lo más difícil es que las vacas no tienen domingos.|oficios.js
+C3509|maria|La leche, la sal y mucha paciencia. Así se hace el queso.|oficios.js
+C3510|maria|Mucha leche. Y con música, todavía más.|oficios.js
+C3511|maria|Calabazas, patatas y un poco de maíz.|oficios.js
+C3512|maria|Las vacas están bien. Comen mucho y hablan poco.|oficios.js
+C3513|ines|Una postal del faro. Pesa poco y llega lejos.|oficios.js
+C3514|ines|Hoy llevo la bolsa llena. Otro día, si quieres.|oficios.js
+C3515|ines|Lo más difícil es la lluvia, porque moja los sobres.|oficios.js
+C3516|ines|Cartas y paquetes. Pesan más de lo que parece.|oficios.js
+C3517|luis|Enseño a hablar, a contar y a preguntar.|oficios.js
+C3518|luis|Un mapa. Puedes viajar sin zapatos.|oficios.js
+C3519|luis|Claro. Ven a clase y hablamos despacio.|oficios.js
+C3520|luis|Estudié en la capital. A escuchar aprendí aquí.|oficios.js
+C3521|luis|Lo más difícil es callar y esperar la respuesta.|oficios.js
+C3522|pedro|Mi padre. Él cortaba las tablas y yo sujetaba los clavos.|oficios.js
+C3523|pedro|Mido dos veces y corto una. Luego, clavos y calma.|oficios.js
+C3524|pedro|Una silla, dos días. Una mesa, una semana.|oficios.js
+C3525|pedro|La encina. Es dura y dura toda la vida.|oficios.js
+C3526|mar|Las sardinas. A la brasa y con limón.|oficios.js
+C3527|mar|Echo la red, espero y la recojo despacio.|oficios.js
+C3528|mar|Unos días muchos peces. Otros, solo agua.|oficios.js
+C3529|mar|Muy temprano, cuando el mar todavía duerme.|oficios.js
+C3530|mar|Sardinas, casi siempre. Y doradas, con suerte.|oficios.js
+C3531|mar|Por la tarde enciendo la lámpara. Por la mañana la apago.|oficios.js
+C3532|duende|Un paseo por el bosque después de la lluvia.|oficios.js
+C3533|duende|Lo más difícil es el silencio, porque el eco siempre habla.|oficios.js
+C3534|duende|Camino despacio y miro debajo de los pinos.|oficios.js
+C3535|duende|Unos días muchas. Otros, ninguna.|oficios.js
+C3536|duende|Hay setas debajo de los pinos. Se esconden muy bien.|oficios.js
+C3537|duende|Nunca la roja con puntos blancos. Esa solo se mira.|oficios.js
+C3538|ladron|El reloj va bien. Cuando se cansa, le doy cuerda.|oficios.js
+C3539|ladron|La torre, por la mañana. Desde arriba se ve todo.|oficios.js
+C3540|ladron|Nadie. Miré las ruedas muchas noches, y al final las entendí.|oficios.js
+C3541|ladron|Lo más difícil es subir las pesas cada mañana.|oficios.js
+C3542|ladron|Las pesas bajan y las ruedas giran. Yo subo las pesas.|oficios.js
+C3543|kram|Lo más difícil es el lunes, porque no compra nadie.|oficios.js
+C3544|benito|La harina fina. La buena no se nota entre los dedos.|oficios.js
+C3545|benito|Trae trigo y lo molemos. Así sale tu harina.|oficios.js
+C3546|benito|El viento mueve las aspas, y las aspas mueven la piedra.|oficios.js
+C3547|benito|Mira las aspas. Ellas lo saben antes que yo.|oficios.js
+C3548|carmen|Mi tía Rosa. Pero el secreto de su sopa no me lo dice.|oficios.js
+C3549|carmen|Garbanzos, laurel y mucho tiempo. No hay más secreto.|oficios.js
+C3550|carmen|Los niños, bien. No paran ni cuando duermen.|oficios.js
+C3551|salva|Poco a poco.|oficios.js
+C3552|salva|En la fábrica. Allí las máquinas se rompían todos los días.|oficios.js
+C3553|salva|Hace falta paciencia con las palomas y con las máquinas.|oficios.js
+C3554|salva|Escucho el ruido. Casi siempre falta aceite.|oficios.js
+C3555|salva|Las palomas, bien. Comen, vuelan y vuelven.|oficios.js
+C3556|salva|Poco a poco. Una casa vieja no se acaba nunca.|oficios.js
+C3557|nuria|Un jersey de lana. En invierno me lo agradecerás.|oficios.js
+C3558|nuria|Dos agujas, un ovillo y una tarde tranquila.|oficios.js
+C3559|nuria|Un gorro, dos tardes. Un jersey, dos semanas.|oficios.js
+C3560|nuria|De oveja. Pica un poco, pero abriga mucho.|oficios.js
+C3561|nuria|El azul. Va bien con todo, hasta con el mar.|oficios.js
+C3562|remedios|Las sardinas. Fritas y con pan.|oficios.js
+C3563|remedios|Hilo fuerte, un nudo y otro nudo. Y buena luz.|oficios.js
+C3564|remedios|Una red grande, toda la tarde.|oficios.js
+C3565|remedios|Me gusta el café: solo si alguien discute conmigo.|oficios.js
+C3566|salva|Porque alguien tiene que hacerlo. Y se me da bien.|oficios.js
+C3567|nuria|Porque alguien tiene que hacerlo. Y se me da bien.|oficios.js
+C3568|remedios|Porque alguien tiene que hacerlo. Y se me da bien.|oficios.js
+C3569|salva|Sí, un poco.|oficios.js

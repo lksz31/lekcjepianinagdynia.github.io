@@ -27,7 +27,7 @@ const KON={a:{t:['o','as','a','amos','áis','an'],p:['é','aste','ó','amos','as
  e:{t:['o','es','e','emos','éis','en'],p:['í','iste','ió','imos','isteis','ieron'],n:['ía','ías','ía','íamos','íais','ían'],s:['a','as','a','amos','áis','an'],i:'ido',g:'iendo'}};KON.i={...KON.e,t:['o','es','e','imos','ís','en']};
 /* pisownia przed końcówką: buscar → busqué, coger → cojo, conocer → conozco */
 const pis=(r,k,c)=>{const e=/^[eéií]/.test(k);if(c==='a'){if(e)return r.replace(/gu$/,'gü').replace(/c$/,'qu').replace(/g$/,'gu').replace(/z$/,'c')}else if(/^[oaáó]/.test(k))return r.replace(/gu$/,'g').replace(/g$/,m=>r.endsWith('gu')?m:'j').replace(/([aeiou]?)c$/,(m,v)=>v?v+'zc':'z');return r};
-function odmien(inf,zm='',opc=''){
+export function odmien(inf,zm='',opc=''){
   const F=new Map(),dod=(f,o)=>{if(f&&!F.has(f))F.set(f,o);else if(f&&!F.get(f).includes(o))F.set(f,F.get(f)+' · '+o)},o={};for(const x of opc.split(';')){const [a,b]=x.split('=');if(a)o[a]=b}
   const w=o['*']?WLASNE[o['*']]:WLASNE[inf]||{},pre=o['*']&&bezA(inf)!==o['*']?bezA(inf).slice(0,-o['*'].length):'',W=t=>t&&t.split(' ').map(x=>pre+x),c0=bezA(inf).slice(-2)[0],c=c0,r=inf.slice(0,-2),K=KON[c];
   const zmien=(q,m)=>{if(!m)return q;const i=zm==='ueg'?q.lastIndexOf('u'):Math.max(q.lastIndexOf('e'),q.lastIndexOf('o'));if(i<0)return q;return q.slice(0,i)+m+q.slice(i+1)};
@@ -39,7 +39,7 @@ function odmien(inf,zm='',opc=''){
   const P=w.p?(w.p.includes(' ')?W(w.p):mocP(pre+w.p)):o.pr?mocP(o.pr):K.p.map((k,i)=>{const s=i===2||i===5?slaby?zmien(r,slaby):r:r;return pis(s,k,c)+(yy?k.replace(/^i(?=[oóe])/,'y').replace(/^i(?=[ms])/,uy?'i':'í'):k)});P.forEach((f,i)=>dod(f,OS[i]+', pasado'));
   (W(w.n)||K.n.map(k=>r+k)).forEach((f,i)=>dod(f,(i===0?'yo / él / ella':OS[i])+(i===2?'':', imperfecto')));if(!w.n)F.set(r+K.n[0],'yo / él / ella, imperfecto');
   const fut=w.f?pre+w.f:o.f||bezA(inf);['é','ás','á','emos','éis','án'].forEach((k,i)=>dod(fut+k,OS[i]+', futuro'));['ía','ías','ía','íamos','íais','ían'].forEach((k,i)=>dod(fut+k,(i===0||i===2?'yo / él / ella':OS[i])+', condicional'));
-  const yo=o[1]&&o[1].endsWith('go')?o[1].slice(0,-1):'',S=W(w.s)||(o[1]==='quepo'?'quepa quepas quepa quepamos quepáis quepan'.split(' '):K.s.map((k,i)=>(yo?yo:pis(i===3||i===4?slaby?zmien(r,slaby):r+(uy?'y':''):tc(i),k,c))+k));S.forEach((f,i)=>dod(f,(i===0||i===2?'yo / él / ella':OS[i])+', subjuntivo'));
+  const yo=o[1]&&o[1].endsWith('go')?o[1].slice(0,-1):'',S=W(w.s)||(o[1]==='quepo'?'quepa quepas quepa quepamos quepáis quepan'.split(' '):K.s.map((k,i)=>(yo?yo:pis(i===3||i===4?slaby?zmien(r,slaby):r+(uy?'y':''):tc(i),k,c))+k).map(f=>/zo$/.test(o[1]||'')?f.replace('zc','z'):f));S.forEach((f,i)=>dod(f,(i===0||i===2?'yo / él / ella':OS[i])+', subjuntivo'));
   const P3=P[5].replace(/ron$/,'');['ra','ras','ra','ramos','rais','ran'].forEach((k,i)=>dod((i===3?P3.replace(/a$/,'á').replace(/e$/,'é'):P3)+k,(i===0||i===2?'yo / él / ella':OS[i])+', subjuntivo pasado'));
   const im=w.i?pre+w.i:o.p||r+(yy&&!uy?K.i.replace(/^i/,'í'):K.i);for(const [k,n] of [['o',''],['a',''],['os',''],['as','']])dod(im.slice(0,-1)+k,'participio'+n);
   const ger=w.g?pre+w.g:(slaby?zmien(r,slaby):r)+(yy?'yendo':K.g);dod(ger,'gerundio');
@@ -67,8 +67,11 @@ export function stworzSlownik(pary=()=>[],imiona={}){
   /* wszystkie znaczenia: najpierw całe wyrażenie, potem słowo, potem formy */
   function znajdz(t){if(!I)buduj();const s=gola(t);if(!s)return[];if(s.includes(' ')){const g=s.replace(/^(el|la|los|las|un|una) /,''),h=g.includes(' ')?[]:jedno(g).filter(x=>x.r!=='c'||x.l===g),c=calosc.get(s);if(c){const j=h.find(x=>x.l.toLowerCase()===s);return[j||{...c,inf:'',o:c.o||h[0]?.o||''}]}if(h.length)return h;const o=s.split(' ').map(w=>jedno(w)[0]).filter(Boolean);return calosc.has(s)?[calosc.get(s)]:o.slice(-1)}return jedno(s)}
   /* z polskiego: do pytania «¿Cómo se dice…?» */
-  function naHiszp(p){if(!I)buduj();p=p.toLowerCase().trim();let g=null;for(const [,h] of calosc)if(h.pl?.toLowerCase().split(/[,;]| \(/).some(x=>x.trim()===p))return h.l;for(const l of I.values())for(const h of l)if(h.pl?.toLowerCase().split(/[,;]| \(/).some(x=>x.trim()===p))g??=h.l;return g}
+  const bezPl=t=>t.toLowerCase().replace(/ł/g,'l').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+  function naHiszp(p){if(!I)buduj();p=p.toLowerCase().trim();if(!p)return null;
+    /* najpierw dokładnie tak, jak powiedziano, potem bez polskich znaków („zolw”, „dziekuje”), bo klawiatura i mikrofon często ich nie dają */
+    for(const f of [x=>x.trim(),bezPl]){const q=f(p),ma=h=>h.pl?.toLowerCase().split(/[,;]| \(/).some(x=>f(x)===q);for(const [,h] of calosc)if(ma(h))return h.l;for(const l of I.values())for(const h of l)if(ma(h))return h.l}return null}
   /* wszystkie formy (dla literówek) i odmiana: «vivir», «tú, presente» → «vives» */
   const formy=new Map(),forma=(l,o)=>{if(!I)buduj();if(!formy.size)for(const [f,q] of I)for(const h of q)if(h.r==='c'&&h.inf)for(const x of h.inf.split(' · ')){const k=h.l+'|'+x;if(!formy.has(k))formy.set(k,f)}return formy.get(l+'|'+o)||null};
-  return{/* nazwy rzeczy z kilku słów: „el tubo de escape” */nazwy:()=>{if(!I)buduj();return[...calosc.values()].filter(h=>/^(el|la|los|las) [^ ]+ [^¿?¡!.,]+$/.test(h.l)).map(h=>[h.l,h.pl])},znajdz,naHiszp,forma,wszystkie:()=>{if(!I)buduj();return I},pokrycie:l=>{if(!I)buduj();return l.filter(w=>!jedno(w.toLowerCase()).length)},bezOrigenu:l=>{if(!I)buduj();return l.filter(w=>{const h=jedno(w.toLowerCase());return h.length&&!h.some(x=>x.o)})}}
+  return{/* formy czasownika, którego w słowniku nie ma (dla rozumie.js): [[forma, opis], …] */odmien:(l,z,op)=>odmien(l,z,op).F,/* nazwy rzeczy z kilku słów: „el tubo de escape” */nazwy:()=>{if(!I)buduj();return[...calosc.values()].filter(h=>/^(el|la|los|las) [^ ]+ [^¿?¡!.,]+$/.test(h.l)).map(h=>[h.l,h.pl])},znajdz,naHiszp,forma,wszystkie:()=>{if(!I)buduj();return I},pokrycie:l=>{if(!I)buduj();return l.filter(w=>!jedno(w.toLowerCase()).length)},bezOrigenu:l=>{if(!I)buduj();return l.filter(w=>{const h=jedno(w.toLowerCase());return h.length&&!h.some(x=>x.o)})}}
 }

@@ -1,0 +1,596 @@
+# Rozmowa z mieszkańcami (rozmowa-dane.js). numer|postać|zdanie dokładnie jak w kodzie|plik
+# Tylko kwestie bez nagrania, tym samym głosem co reszta (przepisy GLOSY). Fale w kolejności nagrywania.
+# FALA 1: ton (po jednej kwestii na każdą listę tym, którzy nie mają żadnej)
+C101|salva|Lo siento. Quédate un poco.|rozmowa-dane.js
+C102|salva|Vaya. Lo siento.|rozmowa-dane.js
+C103|salva|Vaya. Pues siéntate un rato.|rozmowa-dane.js
+C104|salva|No pasa nada. Aquí me tienes.|rozmowa-dane.js
+C105|salva|Pues siéntate un rato.|rozmowa-dane.js
+C106|salva|Vaya. Quédate un poco.|rozmowa-dane.js
+C107|salva|Me alegro.|rozmowa-dane.js
+C108|salva|Gracias por contármelo.|rozmowa-dane.js
+C109|nuria|Lo siento. Quédate un poco.|rozmowa-dane.js
+C110|nuria|Vaya. Lo siento.|rozmowa-dane.js
+C111|nuria|Vaya. Pues siéntate un rato.|rozmowa-dane.js
+C112|nuria|No pasa nada. Aquí me tienes.|rozmowa-dane.js
+C113|nuria|Pues siéntate un rato.|rozmowa-dane.js
+C114|nuria|Vaya. Quédate un poco.|rozmowa-dane.js
+C115|nuria|Me alegro.|rozmowa-dane.js
+C116|nuria|Gracias por contármelo.|rozmowa-dane.js
+C117|remedios|Lo siento. Quédate un poco.|rozmowa-dane.js
+C118|remedios|Vaya. Lo siento.|rozmowa-dane.js
+C119|remedios|Vaya. Pues siéntate un rato.|rozmowa-dane.js
+C120|remedios|No pasa nada. Aquí me tienes.|rozmowa-dane.js
+C121|remedios|Pues siéntate un rato.|rozmowa-dane.js
+C122|remedios|Vaya. Quédate un poco.|rozmowa-dane.js
+C123|remedios|Me alegro.|rozmowa-dane.js
+C124|remedios|Gracias por contármelo.|rozmowa-dane.js
+# FALA 1: pytania dopytujące po pocieszeniu
+C125|rosa|¿Quieres hablar?|rozmowa-dane.js
+C126|rosa|¿Qué le pasa?|rozmowa-dane.js
+C127|paco|¿Quieres hablar?|rozmowa-dane.js
+C128|paco|¿Qué le pasa?|rozmowa-dane.js
+C129|benito|¿Quieres hablar?|rozmowa-dane.js
+C130|benito|¿Qué le pasa?|rozmowa-dane.js
+C131|carmen|¿Quieres hablar?|rozmowa-dane.js
+C132|carmen|¿Qué le pasa?|rozmowa-dane.js
+C133|maria|¿Quieres hablar?|rozmowa-dane.js
+C134|maria|¿Qué le pasa?|rozmowa-dane.js
+C135|ines|¿Quieres hablar?|rozmowa-dane.js
+C136|ines|¿Qué le pasa?|rozmowa-dane.js
+C137|luis|¿Quieres hablar?|rozmowa-dane.js
+C138|luis|¿Qué le pasa?|rozmowa-dane.js
+C139|pedro|¿Quieres hablar?|rozmowa-dane.js
+C140|pedro|¿Qué le pasa?|rozmowa-dane.js
+C141|mar|¿Quieres hablar?|rozmowa-dane.js
+C142|mar|¿Qué le pasa?|rozmowa-dane.js
+C143|duende|¿Quieres hablar?|rozmowa-dane.js
+C144|duende|¿Qué le pasa?|rozmowa-dane.js
+C145|ladron|¿Quieres hablar?|rozmowa-dane.js
+C146|ladron|¿Qué le pasa?|rozmowa-dane.js
+C147|kram|¿Quieres hablar?|rozmowa-dane.js
+C148|kram|¿Qué le pasa?|rozmowa-dane.js
+C149|salva|¿Quieres hablar?|rozmowa-dane.js
+C150|salva|¿Qué le pasa?|rozmowa-dane.js
+C151|salva|¿De qué tienes miedo?|rozmowa-dane.js
+C152|nuria|¿Quieres hablar?|rozmowa-dane.js
+C153|nuria|¿Qué le pasa?|rozmowa-dane.js
+C154|nuria|¿De qué tienes miedo?|rozmowa-dane.js
+C155|remedios|¿Quieres hablar?|rozmowa-dane.js
+C156|remedios|¿Qué le pasa?|rozmowa-dane.js
+C157|remedios|¿De qué tienes miedo?|rozmowa-dane.js
+# FALA 1: zamiast ogólników
+C158|rosa|Pregúntame por mi familia, mi comida o mi trabajo.|rozmowa-dane.js
+C159|rosa|Ya veo.|rozmowa-dane.js
+C160|paco|Pregúntame por mi familia, mi comida o mi trabajo.|rozmowa-dane.js
+C161|paco|Ya veo.|rozmowa-dane.js
+C162|benito|Pregúntame por mi familia, mi comida o mi trabajo.|rozmowa-dane.js
+C163|benito|Ya veo.|rozmowa-dane.js
+C164|carmen|Pregúntame por mi familia, mi comida o mi trabajo.|rozmowa-dane.js
+C165|carmen|Ya veo.|rozmowa-dane.js
+C166|maria|Pregúntame por mi familia, mi comida o mi trabajo.|rozmowa-dane.js
+C167|maria|Ya veo.|rozmowa-dane.js
+C168|ines|Pregúntame por mi familia, mi comida o mi trabajo.|rozmowa-dane.js
+C169|ines|Ya veo.|rozmowa-dane.js
+C170|luis|Pregúntame por mi familia, mi comida o mi trabajo.|rozmowa-dane.js
+C171|luis|Ya veo.|rozmowa-dane.js
+C172|pedro|Pregúntame por mi familia, mi comida o mi trabajo.|rozmowa-dane.js
+C173|pedro|Ya veo.|rozmowa-dane.js
+C174|mar|Pregúntame por mi familia, mi comida o mi trabajo.|rozmowa-dane.js
+C175|mar|Ya veo.|rozmowa-dane.js
+C176|duende|Pregúntame por mi familia, mi comida o mi trabajo.|rozmowa-dane.js
+C177|duende|Ya veo.|rozmowa-dane.js
+C178|ladron|Pregúntame por mi familia, mi comida o mi trabajo.|rozmowa-dane.js
+C179|ladron|Ya veo.|rozmowa-dane.js
+C180|kram|Pregúntame por mi familia, mi comida o mi trabajo.|rozmowa-dane.js
+C181|kram|Ya veo.|rozmowa-dane.js
+C182|salva|No te he entendido bien.|rozmowa-dane.js
+C183|salva|¿Me lo dices con otras palabras?|rozmowa-dane.js
+C184|salva|Pregúntame por mi familia, mi comida o mi trabajo.|rozmowa-dane.js
+C185|salva|Eso no lo sé.|rozmowa-dane.js
+C186|salva|No lo sé. ¿Y a ti, qué te gusta?|rozmowa-dane.js
+C187|salva|Ya veo.|rozmowa-dane.js
+C188|nuria|No te he entendido bien.|rozmowa-dane.js
+C189|nuria|¿Me lo dices con otras palabras?|rozmowa-dane.js
+C190|nuria|Pregúntame por mi familia, mi comida o mi trabajo.|rozmowa-dane.js
+C191|nuria|Eso no lo sé.|rozmowa-dane.js
+C192|nuria|No lo sé. ¿Y a ti, qué te gusta?|rozmowa-dane.js
+C193|nuria|Ya veo.|rozmowa-dane.js
+C194|remedios|No te he entendido bien.|rozmowa-dane.js
+C195|remedios|¿Me lo dices con otras palabras?|rozmowa-dane.js
+C196|remedios|Pregúntame por mi familia, mi comida o mi trabajo.|rozmowa-dane.js
+C197|remedios|Eso no lo sé.|rozmowa-dane.js
+C198|remedios|No lo sé. ¿Y a ti, qué te gusta?|rozmowa-dane.js
+C199|remedios|Ya veo.|rozmowa-dane.js
+# FALA 1: przywitania i przedstawianie się
+C200|rosa|Igualmente.|rozmowa-dane.js
+C201|rosa|Encantada.|rozmowa-dane.js
+C202|paco|Igualmente.|rozmowa-dane.js
+C203|paco|Encantado.|rozmowa-dane.js
+C204|benito|Igualmente.|rozmowa-dane.js
+C205|benito|Encantado.|rozmowa-dane.js
+C206|carmen|Igualmente.|rozmowa-dane.js
+C207|carmen|Encantada.|rozmowa-dane.js
+C208|maria|Igualmente.|rozmowa-dane.js
+C209|maria|Encantada.|rozmowa-dane.js
+C210|ines|Igualmente.|rozmowa-dane.js
+C211|ines|Encantada.|rozmowa-dane.js
+C212|luis|Igualmente.|rozmowa-dane.js
+C213|luis|Encantado.|rozmowa-dane.js
+C214|pedro|Igualmente.|rozmowa-dane.js
+C215|pedro|Encantado.|rozmowa-dane.js
+C216|mar|Igualmente.|rozmowa-dane.js
+C217|mar|Encantada.|rozmowa-dane.js
+C218|duende|Igualmente.|rozmowa-dane.js
+C219|duende|Encantado.|rozmowa-dane.js
+C220|ladron|Igualmente.|rozmowa-dane.js
+C221|ladron|Encantado.|rozmowa-dane.js
+C222|kram|Igualmente.|rozmowa-dane.js
+C223|kram|Encantada.|rozmowa-dane.js
+C224|salva|Igualmente.|rozmowa-dane.js
+C225|salva|Encantado.|rozmowa-dane.js
+C226|salva|Muy bien, gracias.|rozmowa-dane.js
+C227|salva|Vale.|rozmowa-dane.js
+C228|nuria|Igualmente.|rozmowa-dane.js
+C229|nuria|Encantada.|rozmowa-dane.js
+C230|nuria|No me quejo.|rozmowa-dane.js
+C231|nuria|Vale.|rozmowa-dane.js
+C232|remedios|Igualmente.|rozmowa-dane.js
+C233|remedios|Encantada.|rozmowa-dane.js
+C234|remedios|No me quejo.|rozmowa-dane.js
+C235|remedios|Vale.|rozmowa-dane.js
+# FALA 1: poprawki głosem
+C236|rosa|Tienes sed.|rozmowa-dane.js
+C237|rosa|Tienes sueño.|rozmowa-dane.js
+C238|rosa|Estás cansado.|rozmowa-dane.js
+C239|rosa|Estás cansada.|rozmowa-dane.js
+C240|rosa|Se dice «no me gusta».|rozmowa-dane.js
+C241|rosa|Se dice «me gusta».|rozmowa-dane.js
+C242|rosa|Se dice «yo voy».|rozmowa-dane.js
+C243|rosa|Se dice «¿cuántos años tienes?».|rozmowa-dane.js
+C244|rosa|Con los años se dice «tengo».|rozmowa-dane.js
+C245|rosa|Se dice «tú tienes».|rozmowa-dane.js
+C246|paco|Tienes sed.|rozmowa-dane.js
+C247|paco|Tienes sueño.|rozmowa-dane.js
+C248|paco|Estás cansado.|rozmowa-dane.js
+C249|paco|Estás cansada.|rozmowa-dane.js
+C250|paco|Se dice «no me gusta».|rozmowa-dane.js
+C251|paco|Se dice «me gusta».|rozmowa-dane.js
+C252|paco|Se dice «yo voy».|rozmowa-dane.js
+C253|paco|Se dice «¿cuántos años tienes?».|rozmowa-dane.js
+C254|paco|Con los años se dice «tengo».|rozmowa-dane.js
+C255|paco|Se dice «tú tienes».|rozmowa-dane.js
+C256|benito|Tienes hambre.|rozmowa-dane.js
+C257|benito|Tienes sed.|rozmowa-dane.js
+C258|benito|Tienes sueño.|rozmowa-dane.js
+C259|benito|Estás cansado.|rozmowa-dane.js
+C260|benito|Estás cansada.|rozmowa-dane.js
+C261|benito|Se dice «no me gusta».|rozmowa-dane.js
+C262|benito|Se dice «me gusta».|rozmowa-dane.js
+C263|benito|Se dice «yo voy».|rozmowa-dane.js
+C264|benito|Se dice «¿cuántos años tienes?».|rozmowa-dane.js
+C265|benito|Con los años se dice «tengo».|rozmowa-dane.js
+C266|benito|Se dice «tú tienes».|rozmowa-dane.js
+C267|carmen|Tienes hambre.|rozmowa-dane.js
+C268|carmen|Tienes sed.|rozmowa-dane.js
+C269|carmen|Tienes sueño.|rozmowa-dane.js
+C270|carmen|Estás cansado.|rozmowa-dane.js
+C271|carmen|Estás cansada.|rozmowa-dane.js
+C272|carmen|Se dice «no me gusta».|rozmowa-dane.js
+C273|carmen|Se dice «me gusta».|rozmowa-dane.js
+C274|carmen|Se dice «yo voy».|rozmowa-dane.js
+C275|carmen|Se dice «¿cuántos años tienes?».|rozmowa-dane.js
+C276|carmen|Con los años se dice «tengo».|rozmowa-dane.js
+C277|carmen|Se dice «tú tienes».|rozmowa-dane.js
+C278|maria|Tienes hambre.|rozmowa-dane.js
+C279|maria|Tienes sed.|rozmowa-dane.js
+C280|maria|Tienes sueño.|rozmowa-dane.js
+C281|maria|Estás cansado.|rozmowa-dane.js
+C282|maria|Estás cansada.|rozmowa-dane.js
+C283|maria|Se dice «no me gusta».|rozmowa-dane.js
+C284|maria|Se dice «me gusta».|rozmowa-dane.js
+C285|maria|Se dice «yo voy».|rozmowa-dane.js
+C286|maria|Se dice «¿cuántos años tienes?».|rozmowa-dane.js
+C287|maria|Con los años se dice «tengo».|rozmowa-dane.js
+C288|maria|Se dice «tú tienes».|rozmowa-dane.js
+C289|ines|Tienes hambre.|rozmowa-dane.js
+C290|ines|Tienes sed.|rozmowa-dane.js
+C291|ines|Tienes sueño.|rozmowa-dane.js
+C292|ines|Estás cansado.|rozmowa-dane.js
+C293|ines|Estás cansada.|rozmowa-dane.js
+C294|ines|Se dice «no me gusta».|rozmowa-dane.js
+C295|ines|Se dice «me gusta».|rozmowa-dane.js
+C296|ines|Se dice «yo voy».|rozmowa-dane.js
+C297|ines|Se dice «¿cuántos años tienes?».|rozmowa-dane.js
+C298|ines|Con los años se dice «tengo».|rozmowa-dane.js
+C299|ines|Se dice «tú tienes».|rozmowa-dane.js
+C300|luis|Tienes hambre.|rozmowa-dane.js
+C301|luis|Tienes sed.|rozmowa-dane.js
+C302|luis|Tienes sueño.|rozmowa-dane.js
+C303|luis|Estás cansado.|rozmowa-dane.js
+C304|luis|Estás cansada.|rozmowa-dane.js
+C305|luis|Se dice «no me gusta».|rozmowa-dane.js
+C306|luis|Se dice «me gusta».|rozmowa-dane.js
+C307|luis|Se dice «yo voy».|rozmowa-dane.js
+C308|luis|Se dice «¿cuántos años tienes?».|rozmowa-dane.js
+C309|luis|Con los años se dice «tengo».|rozmowa-dane.js
+C310|luis|Se dice «tú tienes».|rozmowa-dane.js
+C311|pedro|Tienes hambre.|rozmowa-dane.js
+C312|pedro|Tienes sed.|rozmowa-dane.js
+C313|pedro|Tienes sueño.|rozmowa-dane.js
+C314|pedro|Estás cansado.|rozmowa-dane.js
+C315|pedro|Estás cansada.|rozmowa-dane.js
+C316|pedro|Se dice «no me gusta».|rozmowa-dane.js
+C317|pedro|Se dice «me gusta».|rozmowa-dane.js
+C318|pedro|Se dice «yo voy».|rozmowa-dane.js
+C319|pedro|Se dice «¿cuántos años tienes?».|rozmowa-dane.js
+C320|pedro|Con los años se dice «tengo».|rozmowa-dane.js
+C321|pedro|Se dice «tú tienes».|rozmowa-dane.js
+C322|mar|Tienes hambre.|rozmowa-dane.js
+C323|mar|Tienes sed.|rozmowa-dane.js
+C324|mar|Tienes sueño.|rozmowa-dane.js
+C325|mar|Estás cansado.|rozmowa-dane.js
+C326|mar|Estás cansada.|rozmowa-dane.js
+C327|mar|Se dice «no me gusta».|rozmowa-dane.js
+C328|mar|Se dice «me gusta».|rozmowa-dane.js
+C329|mar|Se dice «yo voy».|rozmowa-dane.js
+C330|mar|Se dice «¿cuántos años tienes?».|rozmowa-dane.js
+C331|mar|Con los años se dice «tengo».|rozmowa-dane.js
+C332|mar|Se dice «tú tienes».|rozmowa-dane.js
+C333|duende|Tienes hambre.|rozmowa-dane.js
+C334|duende|Tienes sed.|rozmowa-dane.js
+C335|duende|Tienes sueño.|rozmowa-dane.js
+C336|duende|Estás cansado.|rozmowa-dane.js
+C337|duende|Estás cansada.|rozmowa-dane.js
+C338|duende|Se dice «no me gusta».|rozmowa-dane.js
+C339|duende|Se dice «me gusta».|rozmowa-dane.js
+C340|duende|Se dice «yo voy».|rozmowa-dane.js
+C341|duende|Se dice «¿cuántos años tienes?».|rozmowa-dane.js
+C342|duende|Con los años se dice «tengo».|rozmowa-dane.js
+C343|duende|Se dice «tú tienes».|rozmowa-dane.js
+C344|ladron|Tienes hambre.|rozmowa-dane.js
+C345|ladron|Tienes sed.|rozmowa-dane.js
+C346|ladron|Tienes sueño.|rozmowa-dane.js
+C347|ladron|Estás cansado.|rozmowa-dane.js
+C348|ladron|Estás cansada.|rozmowa-dane.js
+C349|ladron|Se dice «no me gusta».|rozmowa-dane.js
+C350|ladron|Se dice «me gusta».|rozmowa-dane.js
+C351|ladron|Se dice «yo voy».|rozmowa-dane.js
+C352|ladron|Se dice «¿cuántos años tienes?».|rozmowa-dane.js
+C353|ladron|Con los años se dice «tengo».|rozmowa-dane.js
+C354|ladron|Se dice «tú tienes».|rozmowa-dane.js
+C355|kram|Tienes hambre.|rozmowa-dane.js
+C356|kram|Tienes sed.|rozmowa-dane.js
+C357|kram|Tienes sueño.|rozmowa-dane.js
+C358|kram|Estás cansado.|rozmowa-dane.js
+C359|kram|Estás cansada.|rozmowa-dane.js
+C360|kram|Se dice «no me gusta».|rozmowa-dane.js
+C361|kram|Se dice «me gusta».|rozmowa-dane.js
+C362|kram|Se dice «yo voy».|rozmowa-dane.js
+C363|kram|Se dice «¿cuántos años tienes?».|rozmowa-dane.js
+C364|kram|Con los años se dice «tengo».|rozmowa-dane.js
+C365|kram|Se dice «tú tienes».|rozmowa-dane.js
+C366|salva|Tienes hambre.|rozmowa-dane.js
+C367|salva|Tienes sed.|rozmowa-dane.js
+C368|salva|Tienes frío.|rozmowa-dane.js
+C369|salva|Tienes sueño.|rozmowa-dane.js
+C370|salva|Estás cansado.|rozmowa-dane.js
+C371|salva|Estás cansada.|rozmowa-dane.js
+C372|salva|Se dice «no me gusta».|rozmowa-dane.js
+C373|salva|Se dice «me gusta».|rozmowa-dane.js
+C374|salva|Se dice «yo voy».|rozmowa-dane.js
+C375|salva|Se dice «¿cuántos años tienes?».|rozmowa-dane.js
+C376|salva|Con los años se dice «tengo».|rozmowa-dane.js
+C377|salva|Se dice «tú tienes».|rozmowa-dane.js
+C378|nuria|Tienes hambre.|rozmowa-dane.js
+C379|nuria|Tienes sed.|rozmowa-dane.js
+C380|nuria|Tienes frío.|rozmowa-dane.js
+C381|nuria|Tienes sueño.|rozmowa-dane.js
+C382|nuria|Estás cansado.|rozmowa-dane.js
+C383|nuria|Estás cansada.|rozmowa-dane.js
+C384|nuria|Se dice «no me gusta».|rozmowa-dane.js
+C385|nuria|Se dice «me gusta».|rozmowa-dane.js
+C386|nuria|Se dice «yo voy».|rozmowa-dane.js
+C387|nuria|Se dice «¿cuántos años tienes?».|rozmowa-dane.js
+C388|nuria|Con los años se dice «tengo».|rozmowa-dane.js
+C389|nuria|Se dice «tú tienes».|rozmowa-dane.js
+C390|remedios|Tienes hambre.|rozmowa-dane.js
+C391|remedios|Tienes sed.|rozmowa-dane.js
+C392|remedios|Tienes frío.|rozmowa-dane.js
+C393|remedios|Tienes sueño.|rozmowa-dane.js
+C394|remedios|Estás cansado.|rozmowa-dane.js
+C395|remedios|Estás cansada.|rozmowa-dane.js
+C396|remedios|Se dice «no me gusta».|rozmowa-dane.js
+C397|remedios|Se dice «me gusta».|rozmowa-dane.js
+C398|remedios|Se dice «yo voy».|rozmowa-dane.js
+C399|remedios|Se dice «¿cuántos años tienes?».|rozmowa-dane.js
+C400|remedios|Con los años se dice «tengo».|rozmowa-dane.js
+C401|remedios|Se dice «tú tienes».|rozmowa-dane.js
+# FALA 2: wczoraj, jutro, jedzenie, kolor, zwierzę
+C402|rosa|Ayer regué las flores y hablé con ellas.|rozmowa-dane.js
+C403|benito|Ayer molí trigo hasta la noche.|rozmowa-dane.js
+C404|carmen|Ayer lavé sábanas llenas de harina.|rozmowa-dane.js
+C405|maria|Ayer hice queso toda la tarde.|rozmowa-dane.js
+C406|ines|Ayer repartí cartas todo el día.|rozmowa-dane.js
+C407|mar|Ayer pesqué sardinas.|rozmowa-dane.js
+C408|duende|Ayer repetí lo que decía la pared.|rozmowa-dane.js
+C409|ladron|Ayer engrasé la torre. Nadie me dio las gracias.|rozmowa-dane.js
+C410|kram|Ayer vendí naranjas y grité mucho.|rozmowa-dane.js
+C411|salva|Ayer estuve en el tejado.|rozmowa-dane.js
+C412|nuria|Ayer hice punto junto a la ventana.|rozmowa-dane.js
+C413|remedios|Ayer remendé una red muy rota.|rozmowa-dane.js
+C414|rosa|Mañana voy a hacer sopa.|rozmowa-dane.js
+C415|carmen|Mañana, la casa y las cuentas.|rozmowa-dane.js
+C416|ines|Mañana, otra vez cartas arriba y abajo.|rozmowa-dane.js
+C417|luis|Mañana hay clase. Ven, si quieres.|rozmowa-dane.js
+C418|pedro|Mañana voy a arreglar una puerta.|rozmowa-dane.js
+C419|duende|Mañana voy a escuchar.|rozmowa-dane.js
+C420|ladron|Mañana, la torre otra vez.|rozmowa-dane.js
+C421|kram|Mañana vendo tomates. ¡Ven pronto!|rozmowa-dane.js
+C422|salva|Mañana me espera el tejado.|rozmowa-dane.js
+C423|nuria|Mañana, ya veremos.|rozmowa-dane.js
+C424|remedios|Mañana, más redes.|rozmowa-dane.js
+C425|carmen|Lentejas. Si quieres, las comes, y si no, las dejas.|rozmowa-dane.js
+C426|maria|Patatas con queso.|rozmowa-dane.js
+C427|rosa|El rosa, como mis flores.|rozmowa-dane.js
+C428|paco|El color del pan tostado.|rozmowa-dane.js
+C429|benito|El azul del cielo con viento.|rozmowa-dane.js
+C430|carmen|El verde, que no mancha de harina.|rozmowa-dane.js
+C431|maria|El azul, como mis contraventanas.|rozmowa-dane.js
+C432|ines|El amarillo, como mi buzón.|rozmowa-dane.js
+C433|luis|El blanco de la tiza.|rozmowa-dane.js
+C434|pedro|El verde, como mis contraventanas.|rozmowa-dane.js
+C435|duende|El gris de las paredes.|rozmowa-dane.js
+C436|ladron|El negro. De noche ayuda mucho.|rozmowa-dane.js
+C437|kram|El naranja de mis naranjas.|rozmowa-dane.js
+C438|salva|El rojo de las tejas.|rozmowa-dane.js
+C439|nuria|El azul de esta lana.|rozmowa-dane.js
+C440|remedios|El rojo de mi geranio.|rozmowa-dane.js
+C441|rosa|Tengo gallinas.|rozmowa-dane.js
+C442|carmen|La gata, Harina. Y dos niños.|rozmowa-dane.js
+C443|ines|No. Las gallinas ya me persiguen bastante.|rozmowa-dane.js
+C444|luis|No. Tengo alumnos.|rozmowa-dane.js
+C445|duende|No. Tengo una maceta.|rozmowa-dane.js
+C446|kram|No. Bastante tengo con los clientes.|rozmowa-dane.js
+# FALA 3: muzyka, gotowanie, pływanie, kawa czy herbata, morze czy góry
+C447|salva|Me gusta la radio mientras trabajo.|rozmowa-dane.js
+C448|nuria|Escucho la radio y hago punto.|rozmowa-dane.js
+C449|remedios|Canto coplas cuando coso.|rozmowa-dane.js
+C450|maria|Sí. Y hago queso.|rozmowa-dane.js
+C451|pedro|Lentejas. Sé hacer lentejas.|rozmowa-dane.js
+C452|salva|Sí, cocino yo. Nuria friega.|rozmowa-dane.js
+C453|rosa|A mis años, solo los pies.|rozmowa-dane.js
+C454|duende|No. Yo escucho el agua.|rozmowa-dane.js
+C455|salva|Sí, un poco.|rozmowa-dane.js
+C456|nuria|No. Marina me va a enseñar.|rozmowa-dane.js
+C457|remedios|Sí, pero ya no me mojo.|rozmowa-dane.js
+C458|rosa|Sin café no hay mañana.|rozmowa-dane.js
+C459|benito|Café, y muy fuerte.|rozmowa-dane.js
+C460|carmen|Hago un té muy bueno.|rozmowa-dane.js
+C461|ines|Café. Siempre tengo prisa.|rozmowa-dane.js
+C462|luis|Café, por la noche.|rozmowa-dane.js
+C463|mar|Café, antes de salir al mar.|rozmowa-dane.js
+C464|duende|Agua de lluvia.|rozmowa-dane.js
+C465|ladron|Lo que me dejen.|rozmowa-dane.js
+C466|kram|Café, para gritar mejor.|rozmowa-dane.js
+C467|salva|Café, en vaso.|rozmowa-dane.js
+C468|nuria|Café con leche.|rozmowa-dane.js
+C469|remedios|Me gusta el café: solo si alguien discute conmigo.|rozmowa-dane.js
+C470|rosa|El mar, pero desde arriba.|rozmowa-dane.js
+C471|paco|La montaña. El mar huele a pescado.|rozmowa-dane.js
+C472|benito|La montaña. Arriba hay más viento.|rozmowa-dane.js
+C473|carmen|El mar, aunque mi madre se fue por él.|rozmowa-dane.js
+C474|maria|La montaña. Allí nací.|rozmowa-dane.js
+C475|ines|La montaña. El mar me da miedo.|rozmowa-dane.js
+C476|luis|La montaña, para ver las estrellas.|rozmowa-dane.js
+C477|duende|Prefiero la casa.|rozmowa-dane.js
+C478|ladron|La montaña. Hay menos gente.|rozmowa-dane.js
+C479|kram|El mar. Los barcos compran mucho.|rozmowa-dane.js
+C480|salva|El mar. Lo eché de menos.|rozmowa-dane.js
+C481|nuria|Todavía no lo sé.|rozmowa-dane.js
+C482|mar|Mi barca es azul, con el borde blanco.|rozmowa-dane.js
+# FALA 3: o osobie grającej (praca, studia, jedzenie)
+C483|rosa|El maestro de aquí es Luis.|rozmowa-dane.js
+C484|rosa|Pues aquí vas a aprender mucho.|rozmowa-dane.js
+C485|rosa|¡Qué bien! Aquí no hay médico.|rozmowa-dane.js
+C486|rosa|Entonces tienes tiempo. ¡Qué suerte!|rozmowa-dane.js
+C487|rosa|Un buen trabajo. ¿Te gusta?|rozmowa-dane.js
+C488|rosa|Muy bien. Aquí hay buenos tomates.|rozmowa-dane.js
+C489|paco|El maestro de aquí es Luis.|rozmowa-dane.js
+C490|paco|Pues aquí vas a aprender mucho.|rozmowa-dane.js
+C491|paco|¡Qué bien! Aquí no hay médico.|rozmowa-dane.js
+C492|paco|Entonces tienes tiempo. ¡Qué suerte!|rozmowa-dane.js
+C493|paco|Un buen trabajo. ¿Te gusta?|rozmowa-dane.js
+C494|paco|Muy bien. Aquí hay buenos tomates.|rozmowa-dane.js
+C495|benito|El maestro de aquí es Luis.|rozmowa-dane.js
+C496|benito|Pues aquí vas a aprender mucho.|rozmowa-dane.js
+C497|benito|¡Qué bien! Aquí no hay médico.|rozmowa-dane.js
+C498|benito|Entonces tienes tiempo. ¡Qué suerte!|rozmowa-dane.js
+C499|benito|Un buen trabajo. ¿Te gusta?|rozmowa-dane.js
+C500|benito|Muy bien. Aquí hay buenos tomates.|rozmowa-dane.js
+C501|carmen|El maestro de aquí es Luis.|rozmowa-dane.js
+C502|carmen|Pues aquí vas a aprender mucho.|rozmowa-dane.js
+C503|carmen|¡Qué bien! Aquí no hay médico.|rozmowa-dane.js
+C504|carmen|Entonces tienes tiempo. ¡Qué suerte!|rozmowa-dane.js
+C505|carmen|Un buen trabajo. ¿Te gusta?|rozmowa-dane.js
+C506|carmen|Muy bien. Aquí hay buenos tomates.|rozmowa-dane.js
+C507|maria|El maestro de aquí es Luis.|rozmowa-dane.js
+C508|maria|Pues aquí vas a aprender mucho.|rozmowa-dane.js
+C509|maria|¡Qué bien! Aquí no hay médico.|rozmowa-dane.js
+C510|maria|Entonces tienes tiempo. ¡Qué suerte!|rozmowa-dane.js
+C511|maria|Un buen trabajo. ¿Te gusta?|rozmowa-dane.js
+C512|maria|Muy bien. Aquí hay buenos tomates.|rozmowa-dane.js
+C513|ines|El maestro de aquí es Luis.|rozmowa-dane.js
+C514|ines|Pues aquí vas a aprender mucho.|rozmowa-dane.js
+C515|ines|¡Qué bien! Aquí no hay médico.|rozmowa-dane.js
+C516|ines|Entonces tienes tiempo. ¡Qué suerte!|rozmowa-dane.js
+C517|ines|Un buen trabajo. ¿Te gusta?|rozmowa-dane.js
+C518|ines|Muy bien. Aquí hay buenos tomates.|rozmowa-dane.js
+C519|luis|¡Entonces somos colegas!|rozmowa-dane.js
+C520|luis|Pues aquí vas a aprender mucho.|rozmowa-dane.js
+C521|luis|¡Qué bien! Aquí no hay médico.|rozmowa-dane.js
+C522|luis|Entonces tienes tiempo. ¡Qué suerte!|rozmowa-dane.js
+C523|luis|Un buen trabajo. ¿Te gusta?|rozmowa-dane.js
+C524|luis|Muy bien. Aquí hay buenos tomates.|rozmowa-dane.js
+C525|pedro|El maestro de aquí es Luis.|rozmowa-dane.js
+C526|pedro|Pues aquí vas a aprender mucho.|rozmowa-dane.js
+C527|pedro|¡Qué bien! Aquí no hay médico.|rozmowa-dane.js
+C528|pedro|Entonces tienes tiempo. ¡Qué suerte!|rozmowa-dane.js
+C529|pedro|Un buen trabajo. ¿Te gusta?|rozmowa-dane.js
+C530|pedro|Muy bien. Aquí hay buenos tomates.|rozmowa-dane.js
+C531|mar|El maestro de aquí es Luis.|rozmowa-dane.js
+C532|mar|Pues aquí vas a aprender mucho.|rozmowa-dane.js
+C533|mar|¡Qué bien! Aquí no hay médico.|rozmowa-dane.js
+C534|mar|Entonces tienes tiempo. ¡Qué suerte!|rozmowa-dane.js
+C535|mar|Un buen trabajo. ¿Te gusta?|rozmowa-dane.js
+C536|mar|Muy bien. Aquí hay buenos tomates.|rozmowa-dane.js
+C537|duende|El maestro de aquí es Luis.|rozmowa-dane.js
+C538|duende|Pues aquí vas a aprender mucho.|rozmowa-dane.js
+C539|duende|¡Qué bien! Aquí no hay médico.|rozmowa-dane.js
+C540|duende|Entonces tienes tiempo. ¡Qué suerte!|rozmowa-dane.js
+C541|duende|Un buen trabajo. ¿Te gusta?|rozmowa-dane.js
+C542|duende|Muy bien. Aquí hay buenos tomates.|rozmowa-dane.js
+C543|ladron|El maestro de aquí es Luis.|rozmowa-dane.js
+C544|ladron|Pues aquí vas a aprender mucho.|rozmowa-dane.js
+C545|ladron|¡Qué bien! Aquí no hay médico.|rozmowa-dane.js
+C546|ladron|Entonces tienes tiempo. ¡Qué suerte!|rozmowa-dane.js
+C547|ladron|Un buen trabajo. ¿Te gusta?|rozmowa-dane.js
+C548|ladron|Muy bien. Aquí hay buenos tomates.|rozmowa-dane.js
+C549|kram|El maestro de aquí es Luis.|rozmowa-dane.js
+C550|kram|Pues aquí vas a aprender mucho.|rozmowa-dane.js
+C551|kram|¡Qué bien! Aquí no hay médico.|rozmowa-dane.js
+C552|kram|Entonces tienes tiempo. ¡Qué suerte!|rozmowa-dane.js
+C553|kram|Un buen trabajo. ¿Te gusta?|rozmowa-dane.js
+C554|kram|Muy bien. Aquí hay buenos tomates.|rozmowa-dane.js
+C555|salva|El maestro de aquí es Luis.|rozmowa-dane.js
+C556|salva|Pues aquí vas a aprender mucho.|rozmowa-dane.js
+C557|salva|¡Qué bien! Aquí no hay médico.|rozmowa-dane.js
+C558|salva|Entonces tienes tiempo. ¡Qué suerte!|rozmowa-dane.js
+C559|salva|Un buen trabajo. ¿Te gusta?|rozmowa-dane.js
+C560|salva|Muy bien. Aquí hay buenos tomates.|rozmowa-dane.js
+C561|nuria|El maestro de aquí es Luis.|rozmowa-dane.js
+C562|nuria|Pues aquí vas a aprender mucho.|rozmowa-dane.js
+C563|nuria|¡Qué bien! Aquí no hay médico.|rozmowa-dane.js
+C564|nuria|Entonces tienes tiempo. ¡Qué suerte!|rozmowa-dane.js
+C565|nuria|Un buen trabajo. ¿Te gusta?|rozmowa-dane.js
+C566|nuria|Muy bien. Aquí hay buenos tomates.|rozmowa-dane.js
+C567|remedios|El maestro de aquí es Luis.|rozmowa-dane.js
+C568|remedios|Pues aquí vas a aprender mucho.|rozmowa-dane.js
+C569|remedios|¡Qué bien! Aquí no hay médico.|rozmowa-dane.js
+C570|remedios|Entonces tienes tiempo. ¡Qué suerte!|rozmowa-dane.js
+C571|remedios|Un buen trabajo. ¿Te gusta?|rozmowa-dane.js
+C572|remedios|Muy bien. Aquí hay buenos tomates.|rozmowa-dane.js
+# FALA 3: lekarz, kościół, chleb
+C573|rosa|Aquí no hay médico. Está al otro lado del mar.|rozmowa-dane.js
+C574|rosa|Aquí no hay iglesia. Hay una torre.|rozmowa-dane.js
+C575|rosa|El pan lo hace Paco, el panadero.|rozmowa-dane.js
+C576|paco|Aquí no hay médico. Está al otro lado del mar.|rozmowa-dane.js
+C577|paco|Aquí no hay iglesia. Hay una torre.|rozmowa-dane.js
+C578|benito|Aquí no hay médico. Está al otro lado del mar.|rozmowa-dane.js
+C579|benito|Aquí no hay iglesia. Hay una torre.|rozmowa-dane.js
+C580|carmen|Aquí no hay médico. Está al otro lado del mar.|rozmowa-dane.js
+C581|carmen|Aquí no hay iglesia. Hay una torre.|rozmowa-dane.js
+C582|maria|Aquí no hay médico. Está al otro lado del mar.|rozmowa-dane.js
+C583|maria|Aquí no hay iglesia. Hay una torre.|rozmowa-dane.js
+C584|ines|Aquí no hay médico. Está al otro lado del mar.|rozmowa-dane.js
+C585|ines|Aquí no hay iglesia. Hay una torre.|rozmowa-dane.js
+C586|luis|Aquí no hay médico. Está al otro lado del mar.|rozmowa-dane.js
+C587|luis|Aquí no hay iglesia. Hay una torre.|rozmowa-dane.js
+C588|pedro|Aquí no hay médico. Está al otro lado del mar.|rozmowa-dane.js
+C589|pedro|Aquí no hay iglesia. Hay una torre.|rozmowa-dane.js
+C590|mar|Aquí no hay médico. Está al otro lado del mar.|rozmowa-dane.js
+C591|mar|Aquí no hay iglesia. Hay una torre.|rozmowa-dane.js
+C592|duende|Aquí no hay médico. Está al otro lado del mar.|rozmowa-dane.js
+C593|duende|Aquí no hay iglesia. Hay una torre.|rozmowa-dane.js
+C594|ladron|Aquí no hay médico. Está al otro lado del mar.|rozmowa-dane.js
+C595|ladron|Aquí no hay iglesia. Hay una torre.|rozmowa-dane.js
+C596|kram|Aquí no hay médico. Está al otro lado del mar.|rozmowa-dane.js
+C597|kram|Aquí no hay iglesia. Hay una torre.|rozmowa-dane.js
+C598|salva|Aquí no hay médico. Está al otro lado del mar.|rozmowa-dane.js
+C599|salva|Aquí no hay iglesia. Hay una torre.|rozmowa-dane.js
+C600|salva|Paco tiene pan y Rosa siempre tiene sopa.|rozmowa-dane.js
+C601|nuria|Aquí no hay médico. Está al otro lado del mar.|rozmowa-dane.js
+C602|nuria|Aquí no hay iglesia. Hay una torre.|rozmowa-dane.js
+C603|nuria|Paco tiene pan y Rosa siempre tiene sopa.|rozmowa-dane.js
+C604|remedios|Aquí no hay médico. Está al otro lado del mar.|rozmowa-dane.js
+C605|remedios|Aquí no hay iglesia. Hay una torre.|rozmowa-dane.js
+C606|remedios|Paco tiene pan y Rosa siempre tiene sopa.|rozmowa-dane.js
+# FALA 3: odmiany tonu (gra bierze je, gdy są nagrane)
+C607|rosa|Lo siento mucho.|rozmowa-dane.js
+C608|rosa|Que se mejore pronto.|rozmowa-dane.js
+C609|rosa|Que te mejores pronto.|rozmowa-dane.js
+C610|rosa|Aquí no te va a pasar nada.|rozmowa-dane.js
+C611|rosa|Eso hay que celebrarlo.|rozmowa-dane.js
+C612|paco|Lo siento mucho.|rozmowa-dane.js
+C613|paco|Que se mejore pronto.|rozmowa-dane.js
+C614|paco|Que te mejores pronto.|rozmowa-dane.js
+C615|paco|Aquí no te va a pasar nada.|rozmowa-dane.js
+C616|paco|Eso hay que celebrarlo.|rozmowa-dane.js
+C617|benito|Lo siento mucho.|rozmowa-dane.js
+C618|benito|Que se mejore pronto.|rozmowa-dane.js
+C619|benito|Que te mejores pronto.|rozmowa-dane.js
+C620|benito|Aquí no te va a pasar nada.|rozmowa-dane.js
+C621|benito|Eso hay que celebrarlo.|rozmowa-dane.js
+C622|carmen|Lo siento mucho.|rozmowa-dane.js
+C623|carmen|Que se mejore pronto.|rozmowa-dane.js
+C624|carmen|Que te mejores pronto.|rozmowa-dane.js
+C625|carmen|Aquí no te va a pasar nada.|rozmowa-dane.js
+C626|carmen|Eso hay que celebrarlo.|rozmowa-dane.js
+C627|maria|Lo siento mucho.|rozmowa-dane.js
+C628|maria|Que se mejore pronto.|rozmowa-dane.js
+C629|maria|Que te mejores pronto.|rozmowa-dane.js
+C630|maria|Aquí no te va a pasar nada.|rozmowa-dane.js
+C631|maria|Eso hay que celebrarlo.|rozmowa-dane.js
+C632|ines|Lo siento mucho.|rozmowa-dane.js
+C633|ines|Que se mejore pronto.|rozmowa-dane.js
+C634|ines|Que te mejores pronto.|rozmowa-dane.js
+C635|ines|Aquí no te va a pasar nada.|rozmowa-dane.js
+C636|ines|Eso hay que celebrarlo.|rozmowa-dane.js
+C637|luis|Lo siento mucho.|rozmowa-dane.js
+C638|luis|Que se mejore pronto.|rozmowa-dane.js
+C639|luis|Que te mejores pronto.|rozmowa-dane.js
+C640|luis|Aquí no te va a pasar nada.|rozmowa-dane.js
+C641|luis|Eso hay que celebrarlo.|rozmowa-dane.js
+C642|pedro|Lo siento mucho.|rozmowa-dane.js
+C643|pedro|Que se mejore pronto.|rozmowa-dane.js
+C644|pedro|Que te mejores pronto.|rozmowa-dane.js
+C645|pedro|Aquí no te va a pasar nada.|rozmowa-dane.js
+C646|pedro|Eso hay que celebrarlo.|rozmowa-dane.js
+C647|mar|Lo siento mucho.|rozmowa-dane.js
+C648|mar|Que se mejore pronto.|rozmowa-dane.js
+C649|mar|Que te mejores pronto.|rozmowa-dane.js
+C650|mar|Aquí no te va a pasar nada.|rozmowa-dane.js
+C651|mar|Eso hay que celebrarlo.|rozmowa-dane.js
+C652|duende|Lo siento mucho.|rozmowa-dane.js
+C653|duende|Que se mejore pronto.|rozmowa-dane.js
+C654|duende|Que te mejores pronto.|rozmowa-dane.js
+C655|duende|Aquí no te va a pasar nada.|rozmowa-dane.js
+C656|duende|Eso hay que celebrarlo.|rozmowa-dane.js
+C657|ladron|Lo siento mucho.|rozmowa-dane.js
+C658|ladron|Que se mejore pronto.|rozmowa-dane.js
+C659|ladron|Que te mejores pronto.|rozmowa-dane.js
+C660|ladron|Aquí no te va a pasar nada.|rozmowa-dane.js
+C661|ladron|Eso hay que celebrarlo.|rozmowa-dane.js
+C662|kram|Lo siento mucho.|rozmowa-dane.js
+C663|kram|Que se mejore pronto.|rozmowa-dane.js
+C664|kram|Que te mejores pronto.|rozmowa-dane.js
+C665|kram|Aquí no te va a pasar nada.|rozmowa-dane.js
+C666|kram|Eso hay que celebrarlo.|rozmowa-dane.js
+C667|salva|Lo siento mucho.|rozmowa-dane.js
+C668|salva|Que se mejore pronto.|rozmowa-dane.js
+C669|salva|Que te mejores pronto.|rozmowa-dane.js
+C670|salva|Aquí no te va a pasar nada.|rozmowa-dane.js
+C671|salva|Eso hay que celebrarlo.|rozmowa-dane.js
+C672|nuria|Lo siento mucho.|rozmowa-dane.js
+C673|nuria|Que se mejore pronto.|rozmowa-dane.js
+C674|nuria|Que te mejores pronto.|rozmowa-dane.js
+C675|nuria|Aquí no te va a pasar nada.|rozmowa-dane.js
+C676|nuria|Eso hay que celebrarlo.|rozmowa-dane.js
+C677|remedios|Lo siento mucho.|rozmowa-dane.js
+C678|remedios|Que se mejore pronto.|rozmowa-dane.js
+C679|remedios|Que te mejores pronto.|rozmowa-dane.js
+C680|remedios|Aquí no te va a pasar nada.|rozmowa-dane.js
+C681|remedios|Eso hay que celebrarlo.|rozmowa-dane.js
+# Nie ma na liście, bo nie mają nagrań albo mówią tylko z tego, co już nagrane:
+# luz – brakuje: color «El morado, como mi puerta.», mar «El mar, cuando hay luna.», profesor, estudiante, sanidad, sin_trabajo, oficio, vegetariano, medico, iglesia, mucho_gusto, me_llamo, poprawka hambre, poprawka sed, poprawka sueno, poprawka cansado, poprawka cansada, poprawka no_gusto, poprawka gusto, poprawka yo_ir, poprawka anos_eres, poprawka soy_anos, poprawka tu_tener, pista, ya_veo
+# quique, nico, trini – bez nagrań: wszystkie ich kwestie z TONO (m), TEMAS, SOBRE_MI, LUGARES i SALUDOS to na razie sam napis.
