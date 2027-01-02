@@ -1,4 +1,4 @@
-PRACUJĘ, ostatni znak 2.01 10:32 UTC, następny krok: scalić prace czterech czatów, sprawdzić i wydać. Jeśli limit przerwie pracę: wracam ok. 2.01 13:52 UTC i robię dalej; niczego z tabeli poniżej proszę nie brać.
+PRACUJĘ, ostatni znak 2.01 11:00 UTC, następny krok: scalić prace czterech czatów, sprawdzić i wydać. Jeśli limit przerwie pracę: wracam ok. 2.01 13:52 UTC i robię dalej; niczego z tabeli poniżej proszę nie brać.
 
 # Sesja A od 2.01.2027: rozmowy gracza z mieszkańcami (życzenie OP, „jesteś sesją A”)
 Gałąź `claude/busy-thompson-bag6ya`. Od OP: rada modeli, czaty podrzędne z poziomem dobranym do trudności, głosy bez zmian, wolno scalać i wydawać.
@@ -8,8 +8,8 @@ Gałąź `claude/busy-thompson-bag6ya`. Od OP: rada modeli, czaty podrzędne z p
 |---|---|---|
 | rada modeli: materiał i decyzje w `sesje/rada-rozmowy.md` | – | gotowe |
 | wybór tematu i wątek rozmowy | `gra.js` (`mow`, `wybrane`, `mowaO`, `inaczej`, `swobodnie`), `reaccion.js`, `preguntas.js`, `tematy.js`, nowy `hilo.js` | w pracy: `claude/villaluna-charla-rada1` |
-| poprawianie tylko tego, co jest błędem | `rozumie.js`, `slownik.js` | w pracy: `claude/villaluna-charla-poprawki` |
-| wiedza i ton odpowiedzi | nowy `rozmowa-dane.js`, potem `pytania.js`, `krewni.js`, `reaccion.js` | dane w pracy: `claude/villaluna-charla-rada2`, kod: `claude/villaluna-charla-wiedza` |
+| poprawianie tylko tego, co jest błędem | `rozumie.js`, `slownik.js` | gotowe na gałęzi `claude/villaluna-charla-poprawki`; teraz `slownik-origen.js`, `escuela.js` (jeden wiersz) |
+| wiedza i ton odpowiedzi | nowy `rozmowa-dane.js`, potem `pytania.js`, `krewni.js`, `reaccion.js` | dane w pracy: `claude/villaluna-charla-rada2`, kod (także nowe `saber.js`, `imie-gracza.js`): `claude/villaluna-charla-wiedza`, druga tura |
 | głosy: nagrania nowych kwestii tym samym głosem | `glosy/`, `lektor.js`, `mowa/robotnik.js`, `sesje/nagrania-charla*.txt` | w pracy: `claude/villaluna-charla-glosy` |
 | stały test: `node narzedzia/rozmowy.cjs 1/4` (do `4/4`) | `narzedzia/rozmowy.*` | gotowe |
 
