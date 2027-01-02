@@ -1,7 +1,7 @@
 /* Próba nici rozmowy bez przeglądarki (hilo.js, preguntas.js): node narzedzia/hilo-proba.mjs [część]
    części: akt (co wypowiedź robi), dymki (wybór tematu u 19 mieszkańców), questy (odpowiedzi ze scen wybierają same siebie),
    pytania (72 pytania mieszkańców: dobre odpowiedzi muszą przejść, obce nie), czesci (kilka myśli w jednym zdaniu), nic („¿y su hermana?”).
-   wsi (pytania z własną podpowiedzią: «¿Tienes hora?»), taknie („no” z dalszym ciągiem), nastroj, poprawki. Bez nazwy części idą wszystkie, razem kilka sekund. Kończy kodem 1, gdy coś nie trzyma progu. GADAJ=1 wypisuje każdy błąd.
+   wsi (pytania z własną podpowiedzią: «¿Tienes hora?»), taknie („no” z dalszym ciągiem), nastroj, poprawki, bichos (zwierzęta w nici, zgodny temat, imię). Bez nazwy części idą wszystkie, razem kilka sekund. Kończy kodem 1, gdy coś nie trzyma progu. GADAJ=1 wypisuje każdy błąd.
    Zdania są tu napisane osobno, nie z rozmowy.txt: reguły mają działać na tym, czego nie widziały. */
 import fs from 'fs';import path from 'path';import {fileURLToPath,pathToFileURL} from 'url';import {registerHooks} from 'module';
 const TU=path.dirname(fileURLToPath(import.meta.url)),GRA=path.join(TU,'..');
@@ -173,6 +173,28 @@ async function olowki(){const {Rozum}=await import(pathToFileURL(path.join(TU,'s
   spr('bez nagrania nie ucisza odpowiedzi',L.stworzPoprawki({umie:(id,es)=>es==='Vale.'}).glos('paco','yo gusto el pan',q,'Vale.'),'');spr('bez nagrania z listy zostaje ogólna',L.stworzPoprawki({umie:(id,es)=>!/Se dice/.test(es)}).glos('paco','yo gusto el pan',q,'Vale.').trim(),L.MIRA);spr('dobre zdanie',L.stworzPoprawki().glos('paco','Me gusta el pan',dobre,'Vale.'),'');
   wynik('poprawki: ołówek i głos',n-b.length,n,100,b)}
 
+/* ---------- zwierzęta i lalka w nici, zgodny temat dymka, imię ---------- osoba: zdanie > odpowiedź / dalsze pytanie => pełne pytanie albo gotowa kwestia; = nie o zwierzęciu */
+const BICHOS=`maria: ¿Tienes animales? > Tengo vacas y poco tiempo. / ¿Cómo se llaman? => ¿Cómo se llaman tus vacas? / ¿Cuántos años tienen? => Eso no lo sé. / ¿Dan leche? => Mucha leche. Y con música, todavía más. / ¿Dónde duermen? => Al lado del establo. Así las oigo.
+pedro: ¿Tienes perro? > Esa gallina ha visto más mundo que yo. / ¿Cómo se llama? => Eso no lo sé. / ¿Muerde? => Pues no lo sé. / ¿Da huevos? => Claro que sí.
+paco: Me gustan los gatos > A mí también. / y cómo se llaman => ¿Cómo se llaman tus gatos? / muerden => Eso no lo sé.
+trini: ¿Tienes una muñeca? > Sí, claro que tengo. / ¿Cómo se llama? => ¿Cómo se llama tu muñeca? / ¿Cómo está? => Pepa está bien, pero hoy no quiere cenar.
+rosa: Tengo un perro > ¿Y cómo se llama tu perro? / ¿Cuántos años tiene? => Eso no lo sé. / ¿Dónde vive Luis? => = / ¿Cuántos años tiene? => ¿Cuántos años tiene Luis?
+luis: ¿Tienes animales? > No. Tengo alumnos. / ¿Muerden? => =
+ines: ¿Dónde vive Paco? > Encima de la panadería. / ¿Cuántos años tiene? => ¿Cuántos años tiene Paco?
+maria: ¿Tienes vacas? > Mis dos vacas y un hermano en la ciudad. / ¿Es tarde? => = / ¿Te gusta el mar? => = / ¿Qué hora es? => =`;
+const ZGODNE=`¿Cómo se llaman? | ¿Cómo se llama este sitio? | 0
+¿Cómo se llama la gallina? | ¿Cómo se llama este sitio? | 0
+¿Cómo se llama el gato? | ¿Cómo se llama este sitio? | 0
+Te bañas en el | Tengo dos vacas en el bolsillo. | 0
+Cómo se llama este | ¿Cómo se llama este sitio? | 1
+como se llama sitio | ¿Cómo se llama este sitio? | 1
+abres las ventana | ¿Por qué abres las ventanas? | 1
+Te falta | ¿Te falta algo? | 1`;
+const IMIONA_='Zosia Sofía 1/Marek Marco 1/Łukasz Lucas 1/Ania Ana 1/Ola hola 1/Kasia Zosia 0/Ola Ania 0/Ola Ela 0/Marek Kasia 0';
+async function bichos(){const {stworzPytania}=await gra('pytania.js'),{stworzSlownik}=await gra('slownik.js'),{LUDZIE}=await gra('dane.js'),Pyt=stworzPytania({dz:()=>3,Slownik:stworzSlownik(()=>[],{}),LUDZIE,npc:{},ja:{x:0,z:0,k:0},cele:()=>[],h:()=>11,lubi:()=>0,naHiszp:()=>null,drzwi:()=>null,dop:()=>[],mam:()=>false,pogoda:()=>({})});const b=[];let n=0;for(const w of BICHOS.split('\n')){const id=w.slice(0,w.indexOf(':')),N=H.stworzHilo({osoba:Pyt.osoba,LUDZIE});let I=0;for(const k of w.slice(w.indexOf(':')+2).split(' / ')){if(!I++){const [t,es]=k.split(' > ');N.zapisz(id,t,es);continue}const [t,ma]=k.split(' => ');n++;const r=N.rozwin(id,t),a=r?r.es||r.t||r.pyta:'=';if(a!==ma)b.push(`${id}: «${t}» → ${a}, a miało być ${ma}`);N.zapisz(id,r?.t||t,r?.es||'')}}
+  wynik('nić: zwierzęta i lalka',n-b.length,n,100,b);const z=ZGODNE.split('\n').map(w=>w.split(' | ')).filter(([t,es,ma])=>+(H.blisko(t,es)&&H.zgodny(t,es))!==+ma).map(x=>x.join(' | '));wynik('«¿Quieres decir esto?» tylko o tym samym',8-z.length,8,100,z);
+  const {toSamoImie}=await gra('imie-gracza.js'),l=IMIONA_.split('/').map(x=>x.split(' ')),c=l.filter(([x,y,m])=>+toSamoImie(x,y)!==+m).map(x=>x.join(' '));wynik('imię: inne wchodzi, przekręcone nie',l.length-c.length,l.length,100,c)}
+
 /* ---------- pytania z własną podpowiedzią ---------- typ: odpowiedzi | próby, po których wolno podpowiedzieć; OBCE_WSI nie dostaje ani jednego, ani drugiego */
 const WSI=`hora: Son las cinco / Las tres y media / Es la una / creo que son las doce / Mediodía / tengo las cinco / son las cinco, Paco / No lo sé / No tengo reloj | Es tarde / Muy temprano / Es de noche / Son las…
 szuka: Está en la plaza / En el puerto / Sí, en el molino / lo he visto en la plaza / la torre / ¿En la plaza? / No lo he visto / No / No sé / Sí | En mi casa / Detrás de la iglesia / Con Paco
@@ -308,6 +330,6 @@ async function nic(){const {stworzPytania}=await gra('pytania.js'),{stworzSlowni
   const ile={tak:0,nie:0},b={tak:[],nie:[]};for(const w of NIC.split('\n')){const [id,l]=w.split(/: (.*)/),N=H.stworzHilo({osoba:Pyt.osoba,LUDZIE,ONA});for(const k of l.split(' / ')){const [a,ma]=k.split(' => '),[t,es]=a.split(' > '),o=N.rozwin(id,t),jest=!o?'=':o.pyta?'?':o.t;
       if(ma){const q=ma==='='?'nie':'tak';ile[q]++;if(jest!==ma)b[q].push(`${w.slice(0,60)}… «${t}» → ${jest}, a miało być ${ma}`)}if(o?.pyta)N.pyta(id,o);else N.zapisz(id,o?.t||t,es||'')}}
   wynik('nić: urwane pytania',ile.tak-b.tak.length,ile.tak,100,b.tak);wynik('nić: zdania, których nie wolno ruszać',ile.nie-b.nie.length,ile.nie,100,b.nie)}
-const CZESCI={akt:akty,czesci:mysli,nic,dymki,questy,pytania,wsi,taknie,nastroj:nastroje,poprawki:olowki};
+const CZESCI={akt:akty,czesci:mysli,nic,dymki,questy,pytania,wsi,taknie,nastroj:nastroje,poprawki:olowki,bichos};
 for(const k in CZESCI)if(!co||co===k)await CZESCI[k]();
 console.log(zle?`\nNie trzyma progu: ${zle}`:'\nWszystko trzyma próg.');process.exit(zle?1:0);
