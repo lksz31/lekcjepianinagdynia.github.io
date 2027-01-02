@@ -15,7 +15,7 @@ const TAKI='(?:si|claro que si|claro|por supuesto|desde luego|vale|venga|exacto|
 const TAK=new RegExp(`^${WST}${TAKI}(?: |$)`),NIE=new RegExp(`^${WST}${NIEI}(?: |$)`),
  /* sama zgoda albo samo zaprzeczenie, bez niczego więcej: takiej odpowiedzi nie szuka się wśród tematów */
  SAMO_TN=new RegExp(`^${WST}(?:${TAKI}|${NIEI})(?: (?:${TAKI}|${NIEI}))*${KON}`),
- NIEWIE=/^(?:(?:pues|bueno|uy|mmm|eh|yo) )*(?:no (?:lo )?se(?! \w+[aei]r(?: |$))|ni idea|no tengo ni idea|no me acuerdo|quien sabe)(?: |$)/;
+ NIEWIE=/^(?:(?:pues|bueno|uy|mmm|eh|yo) )*(?:no (?:lo )?se(?! (?:(?:muy )?bien )?(?:(?:que|como|donde|adonde|cuando|cual|a quien|con quien|por donde) )?(?!decir|contestar|responder|explicar)\w*[aei]r(?:me|te|se|lo|la|le|los|las)?(?: |$))|ni idea|no tengo ni idea|no me acuerdo|quien sabe)(?: |$)/;
 const SLUCHAM='(?:si|vale|muy bien|esta bien|bien|bueno|claro|ya|ya veo|veo|entiendo|lo entiendo|ya entiendo|ya lo entiendo|comprendo|ya comprendo|de acuerdo|perfecto|estupendo|estupenda|genial|fantastico|maravilloso|que bien|que bonito|que bonita|que rico|que interesante|que curioso|que divertido|que gracioso|que suerte|interesante|que pena|que lastima|lo siento mucho|pobre|pobrecit[oa]|jaja|jajaja|ja ja|ja ja ja|anda|vaya|ah|oh|aja|mmm|ok|okay|me alegro|me alegro mucho|es verdad|tienes razon|exacto|eso es|bravo|buena idea|que cosa)',
  DZIWI='(?:en serio|de verdad|de veras|no me digas|no puede ser|no lo sabia|no me lo creo|increible|imposible|que raro|que extrano)',
  DALEJ='(?:sigue|continua|cuentame mas|cuenta mas|dime mas|mas|y que mas|que mas|y luego|y despues|y entonces|y que paso|te escucho|me interesa|cuentamelo|cuenta|cuentame)';
