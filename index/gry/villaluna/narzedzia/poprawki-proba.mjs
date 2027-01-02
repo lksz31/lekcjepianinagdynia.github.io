@@ -2,6 +2,7 @@
    1. DOBRE: poprawnych zdań nie wolno ruszyć ani zamienić na inne;  2. ZLE: zdanie z błędem → poprawka i jej waga (2 głośna, 1 cicha);
    3. wszystkie zdania ze sluch/zdania.txt i tematy.js: ile z nich zostaje zmienionych. Akcenty, wielkość liter i znaki się nie liczą.
    ROZUMIE=plik sprawdza inną wersję rozumie.js. Kończy kodem 1, gdy coś jest nie tak w częściach 1 i 2 albo w 3 przybyło zmian ponad ZNANE. */
+import {Worker,isMainThread,parentPort,workerData} from 'node:worker_threads';import {availableParallelism} from 'node:os';
 import {Rozum,pewne,czytaj} from './slownik-node.mjs';
 const DOBRE=`Mucho gusto
 Encantada
@@ -351,17 +352,19 @@ const gole=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').re
 const wynik=(t,id)=>{const r=Rozum.rozum(t,z=>pewne(id,z));return{r,glosno:r.popr||'',napis:r.typ==='nic'?t:r.typ==='pyta'?r.napis??t:r.napis??(r.popr||r.zd||t),pyta:r.typ==='pyta'?r.zd:''}};
 /* propozycja «¿Quieres decir…?» musi zawierać wszystkie ważne słowa zdania */
 const male=new Set('a al de del el la los las un una y o que en por para con me te se mi tu su es no si lo le yo muy'.split(' ')),brak=(t,p)=>{const w=gole(p).split(' ');return gole(t).split(' ').filter(x=>!male.has(x)&&!w.some(y=>y.slice(0,4)===x.slice(0,4)))};
+/* ile zmian na dużej liście jest uzasadnionych (opis na dole): na głos, po cichu, propozycje */const ZNANE=[0,0,0];
 const zly=[];let n1=0,n2=0,n3=0;
-for(const t of DOBRE){let p='';for(const id of OSOBY){const w=wynik(t,id);if(w.glosno)p=`głośno «${w.glosno}»`;else if(gole(w.napis)!==gole(t))p||=`napis «${w.napis}»`;else if(w.pyta&&gole(w.pyta)!==gole(t))p||=`¿Quieres decir «${w.pyta}»?`}if(p){n1++;zly.push(`✗ ${t}\n    ${p}`)}}
+if(isMainThread){for(const t of DOBRE){let p='';for(const id of OSOBY){const w=wynik(t,id);if(w.glosno)p=`głośno «${w.glosno}»`;else if(gole(w.napis)!==gole(t))p||=`napis «${w.napis}»`;else if(w.pyta&&gole(w.pyta)!==gole(t))p||=`¿Quieres decir «${w.pyta}»?`}if(p){n1++;zly.push(`✗ ${t}\n    ${p}`)}}
 for(const [t,d,g] of ZLE){let p='';for(const id of OSOBY){const w=wynik(t,id),x=+g===2?w.glosno:w.napis;if(w.pyta)p=`¿Quieres decir «${w.pyta}»?`;else if(gole(x)!==gole(d)||+g<2&&w.glosno)p=`${w.glosno?'głośno':'cicho'} «${w.glosno||w.napis}» zamiast ${+g===2?'głośno':'cicho'} «${d}»`}if(p){n2++;zly.push(`✗ ${t}\n    ${p}`)}}
 for(const [t,d] of PISOWNIA)for(const id of OSOBY.slice(0,1)){const w=wynik(t,id);if(w.glosno||w.r.typ==='nic'||gole(w.r.zd)!==gole(d)){n3++;zly.push(`✗ ${t}\n    ${w.r.typ} «${w.glosno||w.r.zd||''}»`)}}
 if(zly.length)console.log(zly.join('\n'));
-console.log(`poprawne zdania: ${DOBRE.length-n1} z ${DOBRE.length} bez zmian; błędy: ${ZLE.length-n2} z ${ZLE.length} poprawionych jak trzeba; literówki: ${PISOWNIA.length-n3} z ${PISOWNIA.length}`);
-/* duża lista. Zdania z umyślnymi błędami (wersje bez „=” z WZORY) się nie liczą */
-const {WZORY}=Rozum,umyslne=new Set(WZORY.flatMap(w=>w.slice(1).filter(x=>x[0]!=='=').map(gole))),lista=new Set();
-for(const l of czytaj('sluch/zdania.txt').split('\n')){const t=l.split('|')[0].trim();if(t.includes(' '))lista.add(t)}
-for(const l of czytaj('tematy.js').split('const T=`')[1].split('`')[0].split('\n')){const t=l.split('|')[0].trim();if(t.includes(' '))lista.add(t)}
-let g=0,c=0,q=0,um=0;const zm=[];for(const t of lista){if(umyslne.has(gole(t))||WZORY.some(w=>w.some(x=>x.includes('{')&&x[0]!=='='&&w[0]!==x&&new RegExp('^'+gole(x.replace(/\{.\}/g,'XX')).replace('xx','.+')+'$').test(gole(t))))){um++;continue}const w=wynik(t,'paco');if(w.glosno){g++;zm.push(`G ${t} → ${w.glosno}`)}else if(gole(w.napis)!==gole(t)){c++;zm.push(`c ${t} → ${w.napis}`)}else if(w.pyta&&brak(t,w.pyta).length){q++;zm.push(`? ${t} → ${w.pyta}`)}}
-if(process.argv[2])console.log(zm.join('\n'));
-console.log(`zdania z gry: ${lista.size-um} (bez ${um} umyślnie błędnych); zmienione na głos: ${g}, po cichu: ${c}, propozycja gubi słowa: ${q}`);
-const ZNANE=+(process.env.ZNANE||0);process.exit(n1+n2+n3||g+c+q>ZNANE?1:0);
+console.log(`poprawne zdania: ${DOBRE.length-n1} z ${DOBRE.length} bez zmian; błędy: ${ZLE.length-n2} z ${ZLE.length} poprawionych jak trzeba; literówki: ${PISOWNIA.length-n3} z ${PISOWNIA.length}`)}
+/* duża lista, dzielona na wątki. Zdania z umyślnymi błędami (wersje bez „=” z WZORY) się nie liczą */
+function duza(cz,ile){const {WZORY}=Rozum,umyslne=new Set(WZORY.flatMap(w=>w.slice(1).filter(x=>x[0]!=='=').map(gole))),pusteW=WZORY.flatMap(w=>w.slice(1).filter(x=>x.includes('{')&&x[0]!=='=').map(x=>new RegExp('^'+gole(x.replace(/\{.\}/g,'XX')).replace('xx','.+')+'$'))),lista=new Set();
+  for(const l of [...czytaj('sluch/zdania.txt').split('\n'),...czytaj('tematy.js').split('const T=`')[1].split('`')[0].split('\n')]){const t=l.split('|')[0].trim();if(t.includes(' '))lista.add(t)}
+  const o={n:0,um:0,g:0,c:0,q:0,s:0,zm:[]};[...lista].forEach((t,i)=>{if(i%ile!==cz)return;if(umyslne.has(gole(t))||pusteW.some(x=>x.test(gole(t)))){o.um++;return}o.n++;const w=wynik(t,'paco');if(w.glosno){o.g++;o.zm.push(`G ${t} → ${w.glosno}`)}else if(gole(w.napis)!==gole(t)){o.c++;o.zm.push(`c ${t} → ${w.napis}`)}else if(w.pyta&&brak(t,w.pyta).length){o.q++;o.zm.push(`? ${t} → ${w.pyta}`)}else if(w.r.typ!=='nic'&&gole(w.r.zd)!==gole(t)){o.s++;o.zm.push(`${w.pyta?'p':'s'} ${t} → ${w.r.zd}`)}});return o}
+if(!isMainThread)parentPort.postMessage(duza(...workerData));else{
+  const ile=Math.max(1,Math.min(4,availableParallelism())),o=(await Promise.all([...Array(ile).keys()].map(i=>new Promise((f,x)=>new Worker(new URL(import.meta.url),{workerData:[i,ile]}).on('message',f).on('error',x))))).reduce((a,b)=>{for(const k in b)a[k]=Array.isArray(a[k])?a[k].concat(b[k]):a[k]+b[k];return a});
+  if(process.argv[2])console.log(o.zm.sort().join('\n'));
+  console.log(`zdania z gry: ${o.n} (bez ${o.um} umyślnie błędnych); zmienione na głos: ${o.g}, po cichu: ${o.c}, propozycja gubi słowa: ${o.q}; rozumiane jako inne zdanie, bez zmiany napisu: ${o.s}`);
+  process.exit(n1+n2+n3||o.g>ZNANE[0]||o.c>ZNANE[1]||o.q>ZNANE[2]?1:0)}
