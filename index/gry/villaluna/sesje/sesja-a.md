@@ -7,7 +7,7 @@ Gałąź `claude/busy-thompson-bag6ya`. Od OP: rada modeli, czaty podrzędne z p
 | Zadanie | Pliki | Stan |
 |---|---|---|
 | rada modeli: materiał i decyzje w `sesje/rada-rozmowy.md` | – | gotowe |
-| wybór tematu i wątek rozmowy | `gra.js` (`mow`, `wybrane`, `mowaO`, `inaczej`, `swobodnie`), `reaccion.js`, `preguntas.js`, `tematy.js`, nowy `hilo.js` | w pracy: `claude/villaluna-charla-hilo` |
+| wybór tematu i wątek rozmowy | `gra.js` (`mow`, `wybrane`, `mowaO`, `inaczej`, `swobodnie`), `reaccion.js`, `preguntas.js`, `tematy.js`, nowy `hilo.js` | w pracy: `claude/villaluna-charla-rada1` |
 | poprawianie tylko tego, co jest błędem | `rozumie.js`, `slownik.js` | w pracy: `claude/villaluna-charla-poprawki` |
 | wiedza i ton odpowiedzi | nowy `rozmowa-dane.js`, potem `pytania.js`, `krewni.js`, `reaccion.js` | dane w pracy: `claude/villaluna-charla-rada2`, kod: `claude/villaluna-charla-wiedza` |
 | głosy: nagrania nowych kwestii tym samym głosem | `glosy/`, `lektor.js`, `mowa/robotnik.js`, `sesje/nagrania-charla*.txt` | w pracy: `claude/villaluna-charla-glosy` |
