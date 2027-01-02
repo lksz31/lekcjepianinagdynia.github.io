@@ -1,0 +1,193 @@
+# Pytania, które mieszkańcy zadają graczowi, i reakcje na odpowiedź (preguntas-dane.js); nie mają jeszcze nagrania. numer|postać|zdanie dokładnie jak w kodzie|plik
+C3701|duende|¡Eso es! Casi nadie lo sabe.|preguntas
+C3702|duende|Muy bien. Hay gente que pasa cada día y no lo ve.|preguntas
+C3703|duende|Mmm, no.|preguntas
+C3704|duende|No, no.|preguntas
+C3705|duende|Casi. O sea, no.|preguntas
+C3706|duende|¿Y qué? ¿Ya lo has mirado?|preguntas
+C3707|luis|¡Eso es! Casi nadie lo sabe.|preguntas
+C3708|luis|Muy bien. Hay gente que pasa cada día y no lo ve.|preguntas
+C3709|luis|Mmm, no.|preguntas
+C3710|luis|No, no.|preguntas
+C3711|luis|Casi. O sea, no.|preguntas
+C3712|luis|¿Y qué? ¿Ya lo has mirado?|preguntas
+C3713|paco|¿Qué hora es? He perdido la cuenta.|preguntas
+C3714|paco|¿Tienes hora? El sol hoy me engaña.|preguntas
+C3715|paco|Gracias. Entonces todavía llego.|preguntas
+C3716|paco|Gracias. Ya decía mi estómago.|preguntas
+C3717|paco|Bueno. Miraré la torre.|preguntas
+C3718|paco|Dime solo la hora. Las tres, las cinco…|preguntas
+C3719|rosa|¿Qué hora es? He perdido la cuenta.|preguntas
+C3720|rosa|¿Tienes hora? El sol hoy me engaña.|preguntas
+C3721|rosa|Gracias. Entonces todavía llego.|preguntas
+C3722|rosa|Gracias. Ya decía mi estómago.|preguntas
+C3723|rosa|Bueno. Miraré la torre.|preguntas
+C3724|rosa|Dime solo la hora. Las tres, las cinco…|preguntas
+C3725|maria|¿Qué hora es? He perdido la cuenta.|preguntas
+C3726|maria|¿Tienes hora? El sol hoy me engaña.|preguntas
+C3727|maria|Gracias. Entonces todavía llego.|preguntas
+C3728|maria|Gracias. Ya decía mi estómago.|preguntas
+C3729|maria|Bueno. Miraré la torre.|preguntas
+C3730|maria|Dime solo la hora. Las tres, las cinco…|preguntas
+C3731|pedro|¿Qué hora es? He perdido la cuenta.|preguntas
+C3732|pedro|¿Tienes hora? El sol hoy me engaña.|preguntas
+C3733|pedro|Gracias. Entonces todavía llego.|preguntas
+C3734|pedro|Gracias. Ya decía mi estómago.|preguntas
+C3735|pedro|Bueno. Miraré la torre.|preguntas
+C3736|pedro|Dime solo la hora. Las tres, las cinco…|preguntas
+C3737|ines|¿Qué hora es? He perdido la cuenta.|preguntas
+C3738|ines|¿Tienes hora? El sol hoy me engaña.|preguntas
+C3739|ines|Gracias. Entonces todavía llego.|preguntas
+C3740|ines|Gracias. Ya decía mi estómago.|preguntas
+C3741|ines|Bueno. Miraré la torre.|preguntas
+C3742|ines|Dime solo la hora. Las tres, las cinco…|preguntas
+C3743|mar|¿Qué hora es? He perdido la cuenta.|preguntas
+C3744|mar|¿Tienes hora? El sol hoy me engaña.|preguntas
+C3745|mar|Gracias. Entonces todavía llego.|preguntas
+C3746|mar|Gracias. Ya decía mi estómago.|preguntas
+C3747|mar|Bueno. Miraré la torre.|preguntas
+C3748|mar|Dime solo la hora. Las tres, las cinco…|preguntas
+C3749|duende|¿Qué hora es? He perdido la cuenta.|preguntas
+C3750|duende|¿Tienes hora? El sol hoy me engaña.|preguntas
+C3751|duende|Gracias. Entonces todavía llego.|preguntas
+C3752|duende|Gracias. Ya decía mi estómago.|preguntas
+C3753|duende|Bueno. Miraré la torre.|preguntas
+C3754|duende|Dime solo la hora. Las tres, las cinco…|preguntas
+C3755|benito|¿Qué hora es? He perdido la cuenta.|preguntas
+C3756|benito|¿Tienes hora? El sol hoy me engaña.|preguntas
+C3757|benito|Gracias. Entonces todavía llego.|preguntas
+C3758|benito|Gracias. Ya decía mi estómago.|preguntas
+C3759|benito|Bueno. Miraré la torre.|preguntas
+C3760|benito|Dime solo la hora. Las tres, las cinco…|preguntas
+C3761|carmen|¿Qué hora es? He perdido la cuenta.|preguntas
+C3762|carmen|¿Tienes hora? El sol hoy me engaña.|preguntas
+C3763|carmen|Gracias. Entonces todavía llego.|preguntas
+C3764|carmen|Gracias. Ya decía mi estómago.|preguntas
+C3765|carmen|Bueno. Miraré la torre.|preguntas
+C3766|carmen|Dime solo la hora. Las tres, las cinco…|preguntas
+C3767|luis|¿Qué hora es? He perdido la cuenta.|preguntas
+C3768|luis|¿Tienes hora? El sol hoy me engaña.|preguntas
+C3769|luis|Gracias. Entonces todavía llego.|preguntas
+C3770|luis|Gracias. Ya decía mi estómago.|preguntas
+C3771|luis|Bueno. Miraré la torre.|preguntas
+C3772|luis|Dime solo la hora. Las tres, las cinco…|preguntas
+C3773|kram|¿Qué hora es? He perdido la cuenta.|preguntas
+C3774|kram|¿Tienes hora? El sol hoy me engaña.|preguntas
+C3775|kram|Gracias. Entonces todavía llego.|preguntas
+C3776|kram|Gracias. Ya decía mi estómago.|preguntas
+C3777|kram|Bueno. Miraré la torre.|preguntas
+C3778|kram|Dime solo la hora. Las tres, las cinco…|preguntas
+C3779|salva|¿Qué hora es? He perdido la cuenta.|preguntas
+C3780|salva|¿Tienes hora? El sol hoy me engaña.|preguntas
+C3781|salva|Gracias. Entonces todavía llego.|preguntas
+C3782|salva|Gracias. Ya decía mi estómago.|preguntas
+C3783|salva|Bueno. Miraré la torre.|preguntas
+C3784|salva|Dime solo la hora. Las tres, las cinco…|preguntas
+C3785|nuria|¿Qué hora es? He perdido la cuenta.|preguntas
+C3786|nuria|¿Tienes hora? El sol hoy me engaña.|preguntas
+C3787|nuria|Gracias. Entonces todavía llego.|preguntas
+C3788|nuria|Gracias. Ya decía mi estómago.|preguntas
+C3789|nuria|Bueno. Miraré la torre.|preguntas
+C3790|nuria|Dime solo la hora. Las tres, las cinco…|preguntas
+C3791|remedios|¿Qué hora es? He perdido la cuenta.|preguntas
+C3792|remedios|¿Tienes hora? El sol hoy me engaña.|preguntas
+C3793|remedios|Gracias. Entonces todavía llego.|preguntas
+C3794|remedios|Gracias. Ya decía mi estómago.|preguntas
+C3795|remedios|Bueno. Miraré la torre.|preguntas
+C3796|remedios|Dime solo la hora. Las tres, las cinco…|preguntas
+C3797|pedro|¿Ha traído algo el barco? Así no bajo para nada.|preguntas
+C3798|pedro|Entonces bajo luego. Gracias.|preguntas
+C3799|pedro|Pues me ahorro la cuesta. Gracias.|preguntas
+C3800|pedro|Bajé al puerto. En el barco no había nada. Solo cuesta.|preguntas
+C3801|pedro|Me dijiste que el barco no traía nada. Pues ahí estaba mi caja.|preguntas
+C3802|pedro|Tenías razón con lo del barco. Gracias.|preguntas
+C3803|luis|¿Ha traído algo el barco? Así no bajo para nada.|preguntas
+C3804|luis|Entonces bajo luego. Gracias.|preguntas
+C3805|luis|Pues me ahorro la cuesta. Gracias.|preguntas
+C3806|luis|Bajé al puerto. En el barco no había nada. Solo cuesta.|preguntas
+C3807|luis|Me dijiste que el barco no traía nada. Pues ahí estaba mi caja.|preguntas
+C3808|luis|Tenías razón con lo del barco. Gracias.|preguntas
+C3809|maria|¿Ha traído algo el barco? Así no bajo para nada.|preguntas
+C3810|maria|Entonces bajo luego. Gracias.|preguntas
+C3811|maria|Pues me ahorro la cuesta. Gracias.|preguntas
+C3812|maria|Bajé al puerto. En el barco no había nada. Solo cuesta.|preguntas
+C3813|maria|Me dijiste que el barco no traía nada. Pues ahí estaba mi caja.|preguntas
+C3814|maria|Tenías razón con lo del barco. Gracias.|preguntas
+C3815|paco|¿Ha traído algo el barco? Así no bajo para nada.|preguntas
+C3816|paco|Entonces bajo luego. Gracias.|preguntas
+C3817|paco|Pues me ahorro la cuesta. Gracias.|preguntas
+C3818|paco|Bajé al puerto. En el barco no había nada. Solo cuesta.|preguntas
+C3819|paco|Me dijiste que el barco no traía nada. Pues ahí estaba mi caja.|preguntas
+C3820|paco|Tenías razón con lo del barco. Gracias.|preguntas
+C3821|ines|¿Ha traído algo el barco? Así no bajo para nada.|preguntas
+C3822|ines|Entonces bajo luego. Gracias.|preguntas
+C3823|ines|Pues me ahorro la cuesta. Gracias.|preguntas
+C3824|ines|Bajé al puerto. En el barco no había nada. Solo cuesta.|preguntas
+C3825|ines|Me dijiste que el barco no traía nada. Pues ahí estaba mi caja.|preguntas
+C3826|ines|Tenías razón con lo del barco. Gracias.|preguntas
+C3827|rosa|¿Qué tiene Lola hoy en el puesto?|preguntas
+C3828|rosa|Bueno. Ya me asomaré.|preguntas
+C3829|maria|¿Qué tiene Lola hoy en el puesto?|preguntas
+C3830|maria|Bueno. Ya me asomaré.|preguntas
+C3831|pedro|¿Qué tiene Lola hoy en el puesto?|preguntas
+C3832|pedro|Bueno. Ya me asomaré.|preguntas
+C3833|maria|Gracias. Voy para allá.|preguntas
+C3834|maria|Gracias. A ver si llego a tiempo.|preguntas
+C3835|maria|Bueno. Seguiré preguntando.|preguntas
+C3836|maria|Pues nada. Ya aparecerá.|preguntas
+C3837|maria|¿Y eso dónde está? Dime un sitio que conozca: la plaza, el puerto, el pozo…|preguntas
+C3838|maria|Uf, eso está lejos. Entonces espero aquí.|preguntas
+C3839|maria|¿Aquí? ¡Ah, sí! Gracias.|preguntas
+C3840|maria|¡Ah! Dime, dime.|preguntas
+C3841|maria|Pues aquí no hay nadie.|preguntas
+C3842|maria|Vaya. No está.|preguntas
+C3843|paco|Gracias. Voy para allá.|preguntas
+C3844|paco|Gracias. A ver si llego a tiempo.|preguntas
+C3845|paco|Bueno. Seguiré preguntando.|preguntas
+C3846|paco|Pues nada. Ya aparecerá.|preguntas
+C3847|paco|¿Y eso dónde está? Dime un sitio que conozca: la plaza, el puerto, el pozo…|preguntas
+C3848|paco|Uf, eso está lejos. Entonces espero aquí.|preguntas
+C3849|paco|¿Aquí? ¡Ah, sí! Gracias.|preguntas
+C3850|paco|¡Ah! Dime, dime.|preguntas
+C3851|paco|Pues aquí no hay nadie.|preguntas
+C3852|paco|Vaya. No está.|preguntas
+C3853|ines|Gracias. Voy para allá.|preguntas
+C3854|ines|Gracias. A ver si llego a tiempo.|preguntas
+C3855|ines|Bueno. Seguiré preguntando.|preguntas
+C3856|ines|Pues nada. Ya aparecerá.|preguntas
+C3857|ines|¿Y eso dónde está? Dime un sitio que conozca: la plaza, el puerto, el pozo…|preguntas
+C3858|ines|Uf, eso está lejos. Entonces espero aquí.|preguntas
+C3859|ines|¿Aquí? ¡Ah, sí! Gracias.|preguntas
+C3860|ines|¡Ah! Dime, dime.|preguntas
+C3861|ines|Pues aquí no hay nadie.|preguntas
+C3862|ines|Vaya. No está.|preguntas
+C3863|luis|Gracias. Voy para allá.|preguntas
+C3864|luis|Gracias. A ver si llego a tiempo.|preguntas
+C3865|luis|Bueno. Seguiré preguntando.|preguntas
+C3866|luis|Pues nada. Ya aparecerá.|preguntas
+C3867|luis|¿Y eso dónde está? Dime un sitio que conozca: la plaza, el puerto, el pozo…|preguntas
+C3868|luis|Uf, eso está lejos. Entonces espero aquí.|preguntas
+C3869|luis|¿Aquí? ¡Ah, sí! Gracias.|preguntas
+C3870|luis|¡Ah! Dime, dime.|preguntas
+C3871|luis|Pues aquí no hay nadie.|preguntas
+C3872|luis|Vaya. No está.|preguntas
+C3873|pedro|Gracias. Voy para allá.|preguntas
+C3874|pedro|Gracias. A ver si llego a tiempo.|preguntas
+C3875|pedro|Bueno. Seguiré preguntando.|preguntas
+C3876|pedro|Pues nada. Ya aparecerá.|preguntas
+C3877|pedro|¿Y eso dónde está? Dime un sitio que conozca: la plaza, el puerto, el pozo…|preguntas
+C3878|pedro|Uf, eso está lejos. Entonces espero aquí.|preguntas
+C3879|pedro|¿Aquí? ¡Ah, sí! Gracias.|preguntas
+C3880|pedro|¡Ah! Dime, dime.|preguntas
+C3881|pedro|Pues aquí no hay nadie.|preguntas
+C3882|pedro|Vaya. No está.|preguntas
+C3883|duende|Gracias. Voy para allá.|preguntas
+C3884|duende|Gracias. A ver si llego a tiempo.|preguntas
+C3885|duende|Bueno. Seguiré preguntando.|preguntas
+C3886|duende|Pues nada. Ya aparecerá.|preguntas
+C3887|duende|¿Y eso dónde está? Dime un sitio que conozca: la plaza, el puerto, el pozo…|preguntas
+C3888|duende|Uf, eso está lejos. Entonces espero aquí.|preguntas
+C3889|duende|¿Aquí? ¡Ah, sí! Gracias.|preguntas
+C3890|duende|¡Ah! Dime, dime.|preguntas
+C3891|duende|Pues aquí no hay nadie.|preguntas
+C3892|duende|Vaya. No está.|preguntas

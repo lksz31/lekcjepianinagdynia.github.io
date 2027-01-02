@@ -24,7 +24,7 @@ const bylo=new Map(),wariant=(k,q,v)=>{if(typeof v==='number')return[`${k}/${q}.
 function nagrania(t,kto){
   if(!SPIS)return null;const o=OSOBA(kto),ma=z=>{const q=klucz(z),v=SPIS[o]?.[q];return v!==undefined?wariant(o,q,v):null};
   const c=ma(t);if(c)return[[c[0],0,t.length,c[1]]];const w=[];let slychac=o==='nikt';
-  for(const [z,od] of zdaniaZ(t)){if(!/[\p{L}\d]/u.test(z))continue;const u=ma(z);if(u){w.push([u[0],od,od+z.length,u[1]]);slychac=true;continue}
+  /* najdłuższy ciąg zdań nagrany jednym ujęciem, potem krótsze */const Z=zdaniaZ(t);for(let n=0;n<Z.length;n++){const [z,od]=Z[n];if(!/[\p{L}\d]/u.test(z))continue;let u=null,m=Z.length,kon=0;for(;m>n&&!u;m--){kon=Z[m-1][1]+Z[m-1][0].length;u=ma(t.slice(od,kon))}if(u){w.push([u[0],od,kon,u[1]]);slychac=true;n=m;continue}
     if(o!=='nikt'){w.push([null,od,od+z.length]);continue}
     w.kawalki=1;const sl=[...z.matchAll(/[^\s]+/g)].map(m=>[m.index,m.index+m[0].length]);let i=0;
     while(i<sl.length){let j=sl.length,a=null;for(;j>i;j--){const cz=z.slice(sl[i][0],sl[j-1][1]);a=ma(cz);if(a)break}if(!a&&/^[¡¿]*«/.test(z.slice(sl[i][0]))){/* cudzego zdania w cudzysłowie nikt nie nagrał: zostaje sam napis */j=i+1;while(j<sl.length&&!/»/.test(z.slice(sl[j-1][0],sl[j-1][1])))j++;w.push([null,od+sl[i][0],od+sl[j-1][1]]);i=j;continue}if(!a)return null;w.push([a[0],od+sl[i][0],od+sl[j-1][1],a[1]]);i=j}}
