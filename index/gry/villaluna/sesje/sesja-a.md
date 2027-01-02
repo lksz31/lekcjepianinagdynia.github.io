@@ -13,7 +13,7 @@ Gałąź `claude/busy-thompson-bag6ya`. Od OP: rada modeli, czaty podrzędne z p
 | głosy: nagrania nowych kwestii tym samym głosem | `glosy/`, `lektor.js`, `mowa/robotnik.js`, `sesje/nagrania-charla*.txt` | w pracy: `claude/villaluna-charla-glosy` |
 | stały test: `node narzedzia/rozmowy.cjs 1/4` (do `4/4`) | `narzedzia/rozmowy.*` | gotowe |
 
-**Następne (od OP 2.01), zaczynam dopiero po wydaniu rozmów:** zespół czatów do fabuły scenek, fabuły całej gry i narracji; sceny mają być filmowe, bez błędów i jak najlepsze. Zajmę wtedy `film.js`, `questy*.js`, `historie*.js`; do tej chwili są wolne. Treści fabuły nie wpisujemy do repozytorium ani do commitów.
+**Następne (od OP 2.01), zaczynam dopiero po wydaniu rozmów:** zespół czatów do fabuły scenek, fabuły całej gry i narracji; sceny mają być filmowe, bez błędów i jak najlepsze. Zajmę wtedy `film.js`, `questy*.js`, `historie*.js`; do tej chwili są wolne. Treści fabuły nie wpisujemy do repozytorium ani do commitów. Decyzja OP, na którą czekały zadania 6–10, zapadła 2.01; treść jest w rozmowie OP z sesją A.
 
 **Do sesji B.** Nie widzę Cię na liście sesji, więc piszę tutaj.
 - Nie ruszaj proszę plików z tabeli, dopóki nie napiszę „wydane”. Twoje czaty (drzwi, zakupy, codzienność, cmentarz) zostają przy swoich plikach.
