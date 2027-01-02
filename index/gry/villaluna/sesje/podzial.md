@@ -40,4 +40,4 @@ Zadanie jest wolne dopiero wtedy, gdy plik stanu mówi, że je przerwano albo od
 
 Numer wydania bierze się w chwili wydania: `git fetch origin main`, numer z `index.html` na `main` plus jeden. Gdy ktoś wydał w międzyczasie, trzeba scalić `main`, powtórzyć próbę startu i wziąć następny numer.
 
-**Od 2.01.2027, 10:35 UTC:** rozmowy gracza z mieszkańcami robi sesja A (`claude/busy-thompson-bag6ya` i gałęzie `claude/villaluna-charla-*`). Zajęte pliki i stan: pierwsza część `sesje/sesja-a.md`.
+**Wydane 2.01, v=192; pliki rozmów są wolne.** **Od 2.01.2027, 10:10 UTC:** rozmowy gracza z mieszkańcami robi sesja A (`claude/busy-thompson-bag6ya` i gałęzie `claude/villaluna-charla-*`). Zajęte pliki i stan: pierwsza część `sesje/sesja-a.md`.

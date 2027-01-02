@@ -3,6 +3,7 @@
    głosem i z jedną melodią, a polską wymowę ma tylko imię (lektor.js: zImieniem, mowa/robotnik.js: powiedz). Gdy nie ma jak go ładnie
    powiedzieć, zdanie zostaje bez imienia. Imienia używa tylko ten, kto je zna: ciocia, ktoś, komu się przedstawiono, i ktoś, z kim już się
    rozmawiało. Nie za często. */
+import {toSamoImie} from './imie-gracza.js';
 const {hypot}=Math;
 /* co ile godzin gry ta sama osoba może użyć imienia, i co ile ktokolwiek */
 const CO=5,KTOKOLWIEK=.6;
@@ -31,8 +32,9 @@ export function stworzImiona({P,npc,ja,LUDZIE,Lektor,teraz,poziom,zapisz,cicho,z
   const szykuj=(id,t)=>{if(imie()&&zna(id)&&!cicho())Lektor.umie(t,id,{szykuj:1})},szykujWolanie=(id,es)=>imie()&&szykuj(id,zawolane(es,imie()));
   /* czy ta postać może teraz powiedzieć takie zdanie z imieniem (lekcja pana Luisa) */
   const moze=(id,f,o)=>{const i=imie();return i&&zna(id)&&wolno(id)&&Lektor.umie(f(i),id,o)?i:''};
-  /* «me llamo Zosia»: od teraz ta osoba zna imię; mikrofon często je przekręca, więc liczy się to wpisane przy tworzeniu postaci */
-  function nazywa(id,x,milczy){if(!imie()&&x){P.imie=duze(x.toLowerCase()).slice(0,14);zmiana()}(P.imZ??={})[id]=1;zapisz();const w=`Hola, ${imie()}. `;if(milczy||!wolno(id)||!Lektor.umie(w,id,{czekam:1}))return'';juz(id);return w}
+  /* «me llamo Zosia»: od teraz ta osoba zna imię. Mikrofon często je przekręca (Piotr – Pedro), więc liczy się to wpisane przy tworzeniu postaci.
+     Gdy padnie wyraźnie inne, mieszkaniec wita się bez imienia, a wpisane zostaje */
+  function nazywa(id,x,milczy){const inne=x&&imie()&&!toSamoImie(x,imie());if(!imie()&&x&&!/^(?:c[oó]mo|as[ií]|igual|yo|t[uú]|[eé]l|la|no|s[ií]|un|una|mi|de|y|pero)$/i.test(x)){P.imie=duze(x.toLowerCase()).slice(0,14);zmiana()}if(inne)return'';(P.imZ??={})[id]=1;zapisz();const w=`Hola, ${imie()}. `;if(milczy||!wolno(id)||!Lektor.umie(w,id,{czekam:1}))return'';juz(id);return w}
   /* zawczasu, dla najbliższej osoby, która zaraz mogłaby się odezwać po imieniu */
   let zeg=0;function tyk(dt){if((zeg+=dt)<1)return;zeg=0;if(!imie()||cicho())return;let n=null,D=9;for(const id in LUDZIE){const q=npc[id];if(!q||q.jest===false)continue;const d=hypot(q.x-ja.x,q.z-ja.z);if(d<D&&zna(id)&&wolno(id)&&pora(id)){D=d;n=id}}if(n)szykuj(n,D>4.5?`¡Eh, ${imie()}!`:`Hola, ${imie()}.`)}
   return{dodaj,wolaj,szykujWolanie,moze,nazywa,zna,tyk,imie}}

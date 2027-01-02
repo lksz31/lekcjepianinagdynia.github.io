@@ -1,0 +1,310 @@
+/* tematy, które wiszą przy głowie każdego mieszkańca w zwykły dzień o 11: zdanie | nazwa dymka | słowa pokrewne; bez nazwy bierze się ją z tematy.js. Czyta to hilo-proba.mjs */
+# rosa
+¿Te ayudo con la cena?
+¿Cómo se llama este sitio?
+¿Hay luz eléctrica en el pueblo?
+¿Puedo plantar un árbol?
+¿De quién es esta ropa?
+¿De qué vives?
+¿Te ayudo con la ropa?
+¿Me haces un favor?
+¿Jugamos a las letras?
+¿Te falta algo?
+Hasta luego.
+# paco
+¿Cómo se llama este sitio?
+¿Por qué está vacío el tablón de la plaza?
+¿Puedo ver tu casa?
+¿Por qué abres las ventanas?
+¿Para qué usas la polea?
+¿Puedo plantar un árbol?
+¿De qué vives?
+¿Le digo algo a Inés?
+¿Me vendes ese bollo de la ventana?
+¿Me haces un favor?
+¿Jugamos a las letras?
+¿Te falta algo?
+¿Qué tal el negocio?
+Huele muy bien.
+¿A qué hora abres?
+Mi zapato es un lunes.
+Hasta luego.
+# benito
+¿Por qué está vacío el tablón de la plaza?
+¿Puedo ver tu casa?
+¿Por qué abres las ventanas?
+¿Puedo plantar un árbol?
+¿De qué vives?
+¿Me haces un favor?
+¿Jugamos a las letras?
+¿Te falta algo?
+Todavía no, pero voy a sembrar.
+¿Cómo sabes de dónde sopla?
+Traigo una caja de viento.
+Hasta luego.
+# carmen
+¿Por qué está vacío el tablón de la plaza?
+¿Puedo ver tu casa?
+¿Puedo plantar un árbol?
+¿De qué vives?
+¿Te ayudo con la ropa?
+¿Me haces un favor?
+¿Jugamos a las letras?
+¿Te falta algo?
+Sí, gracias. ¿Entonces somos primos?
+Rosa me ha dado sopa.
+He comido una escalera.
+Hasta luego.
+# nico
+¿Por qué está vacío el tablón de la plaza?
+¿Puedo ver tu casa?
+¿Puedo plantar un árbol?
+¿De qué vives?
+¿Me haces un favor?
+¿Jugamos a las letras?
+¿Te falta algo?
+Sí. En las calles, en los libros, en la ropa.
+Muchas. A veces, demasiadas.
+Las letras son peces.
+Hasta luego.
+# trini
+¿Por qué está vacío el tablón de la plaza?
+¿Puedo ver tu casa?
+¿Puedo plantar un árbol?
+¿De qué vives?
+¿Me haces un favor?
+¿Jugamos a las letras?
+¿Te falta algo?
+Hola, Pepa. Mucho gusto.
+¿Y qué dice Pepa?
+Soy un zapato.
+Hasta luego.
+# maria
+¿Cómo se llama este sitio?
+Necesito una herramienta.
+¿Por qué está vacío el tablón de la plaza?
+¿Puedo ver tu casa?
+¿Por qué abres las ventanas?
+¿Para qué usas la polea?
+¿Puedo plantar un árbol?
+¿De qué vives?
+¿Me enseñas a ordeñar?
+¿Cómo están las vacas?
+¿Me vendes una jarra de leche?
+¿Te bañas en el lago?
+¿Me haces un favor?
+¿Jugamos a las letras?
+¿Te falta algo?
+¿Qué tal el negocio?
+Sí, me gusta la tierra.
+Hoy tengo sueño.
+Tengo dos vacas en el bolsillo.
+Hasta luego.
+# ines
+¿Cómo se llama este sitio?
+¿Necesitas alguna foto?
+¿Por qué está vacío el tablón de la plaza?
+¿Puedo ver tu casa?
+¿Por qué abres las ventanas?
+¿Para quién son las velas?
+¿Puedo plantar un árbol?
+¿De qué vives?
+¿Le digo algo a Paco?
+¿Ha llegado algo para mí? | algo para mí | un sobre
+¿Me haces un favor?
+¿Jugamos a las letras?
+¿Te falta algo?
+¿Qué tal el negocio?
+¿Compras fotos?
+Yo escribo a mi familia.
+El sobre come sopa de noche.
+Hasta luego.
+# luis
+¿Podemos hablar de otra cosa en clase? | otro tema en clase | 
+¿Cómo se llama este sitio?
+¿Por qué está vacío el tablón de la plaza?
+¿Puedo ver tu casa?
+¿Por qué abres las ventanas?
+¿Te ayudo a llevar algo?
+¿Puedo plantar un árbol?
+¿De qué vives?
+¿Puedo escribir en tu máquina? | la máquina de escribir | escribir a máquina
+¿Me haces un favor?
+¿Jugamos a las letras?
+¿Te falta algo?
+Quiero construir una casa.
+Yo aprendo con la cámara.
+¿Qué hay en tu cuaderno?
+La pizarra nada muy rápido.
+Hasta luego.
+# pedro
+¿Cómo se llama este sitio?
+Necesito una herramienta.
+¿Por qué está vacío el tablón de la plaza?
+¿Puedo ver tu casa?
+¿Por qué abres las ventanas?
+¿Puedo plantar un árbol?
+¿De qué vives?
+¿Me vendes un poco de jamón?
+¿De dónde viene el jamón?
+¿Le digo algo a Remedios?
+¿Quién juega a las letras en la plaza?
+¿Me haces un carro?
+¿Me haces un favor?
+¿Jugamos a las letras? | jugamos | jugamos jugar juego partida
+¿Puedo ver los muebles?
+¿Te falta algo?
+¿Qué tal el negocio?
+Quiero construir la mía.
+¿Haces muebles?
+El martillo está enamorado del jueves.
+Hasta luego.
+# mar
+¿Cómo se llama este sitio?
+Necesito una herramienta.
+¿Por qué está vacío el tablón de la plaza?
+¿Puedo ver tu casa?
+¿Puedo plantar un árbol?
+¿Me dejas una navaja?
+¿Dónde hay perlas?
+¿Cómo se coge un cangrejo?
+¿Qué vendes hoy?
+¿De qué vives?
+¿Has pescado algo hoy?
+¿Te pagan por el viaje?
+¿Quién te paga por el faro?
+Hay palomas en la ropa de tu madre.
+¿Le digo algo a tu madre?
+¿Cuándo llega el periódico?
+¿Puedo llevarme el carro del muelle?
+¿Qué llevas en el barco?
+¿Cuándo sales al mar?
+¿Me haces un favor?
+¿Jugamos a las letras?
+¿Te falta algo?
+¿Qué tal el negocio?
+¿Dónde hay peces?
+¿Quién vive en el faro?
+La ola lleva gafas de pan.
+Hasta luego.
+# duende
+¿Cómo se llama este sitio?
+¿Qué ritmo es ese?
+¿Por qué está vacío el tablón de la plaza?
+¿Puedo ver tu casa?
+¿Por qué abres las ventanas?
+¿Puedo plantar un árbol?
+¿De qué vives?
+¿Me haces un favor?
+¿Jugamos a las letras?
+¿Te falta algo?
+¿Quién decía eso?
+Buenos días, Duende.
+Soy una ventana con patas.
+Hasta luego.
+# luz
+¿Cómo se llama este sitio?
+¿Por qué está vacío el tablón de la plaza?
+¿Puedo ver tu casa?
+¿Para quién son las velas?
+¿Te ayudo a llevar algo?
+¿Puedo plantar un árbol?
+¿Me vendes una vela?
+¿Cómo haces las velas?
+¿De qué vives?
+¿Me haces un favor?
+¿Jugamos a las letras?
+¿Te falta algo?
+¿Qué tal el negocio?
+¿Dónde se esconde?
+¿Recuerdas algo?
+Dame tres kilos de martes.
+Hasta luego.
+# ladron
+¿Cómo se llama este sitio?
+¿Por qué está vacío el tablón de la plaza?
+¿Puedo ver tu casa?
+¿Para quién son los libros?
+¿Puedo plantar un árbol?
+¿De qué vives?
+¿Me haces un favor?
+¿Jugamos a las letras?
+¿Te falta algo?
+No. Necesito pruebas.
+¿Por qué estás siempre en la torre?
+La luna me debe un calcetín.
+Hasta luego.
+# kram
+¿Por qué está vacío el tablón de la plaza?
+¿Puedo ver tu casa?
+¿Por qué abres las ventanas?
+¿De dónde viene el queroseno?
+¿Puedo plantar un árbol?
+¿De qué vives?
+¿Quién juega a las letras en la plaza?
+¿Qué hay en la maleta?
+¿Me haces un favor?
+¿Jugamos a las letras? | jugamos | jugamos jugar juego partida
+Quiero comprar y vender.
+¿Te falta algo?
+¿Qué tal el negocio?
+Hasta luego.
+# salva
+¿Por qué está vacío el tablón de la plaza?
+¿Puedo ver tu casa?
+¿Puedo plantar un árbol?
+¿De qué vives?
+¿Bruno no persigue a las palomas?
+¿Por qué dan tantas vueltas las palomas?
+¿Cómo va la obra?
+¿Me haces un favor?
+¿Jugamos a las letras?
+¿Te falta algo?
+¿Por qué te fuiste?
+¿Qué es lo más difícil de la obra?
+La paloma lee el tejado con los codos.
+Hasta luego.
+# nuria
+¿Por qué está vacío el tablón de la plaza?
+¿Puedo ver tu casa?
+¿Por qué abres las ventanas?
+¿Puedo plantar un árbol?
+¿De qué vives?
+¿Dónde duerme Bruno?
+¿Te gustan las palomas?
+¿Quién ha dejado esa olla?
+¿Me haces un favor?
+¿Jugamos a las letras?
+¿Te falta algo?
+¿Te gusta la isla?
+¿Por qué no deshaces la maleta?
+La maleta cena paraguas los jueves.
+Hasta luego.
+# quique
+¿Por qué está vacío el tablón de la plaza?
+¿Puedo ver tu casa?
+¿Puedo plantar un árbol?
+¿De qué vives?
+¿Cómo se llama tu perro?
+¿Tienen nombre las palomas?
+¿Hoy también cuentas los escalones?
+¿Me haces un favor?
+¿Jugamos a las letras?
+¿Te falta algo?
+¿Qué cuentas?
+¿Te gusta la escuela?
+El escalón se ha comido un número.
+Hasta luego.
+# remedios
+¿Por qué está vacío el tablón de la plaza?
+¿Puedo ver tu casa?
+¿Puedo plantar un árbol?
+¿De qué vives?
+¿Le digo algo a Marina?
+¿Me haces un favor?
+¿Jugamos a las letras?
+¿Te falta algo?
+¿Qué está remendando?
+¿Cuántos escalones tiene la cuesta?
+El geranio ha pescado una aguja.
+Hasta luego.

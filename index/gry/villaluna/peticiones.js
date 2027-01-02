@@ -10,7 +10,7 @@ import * as W0 from './swiat.js';
 import {trasa,staj,brzeg} from './chodzenie.js';
 import {TABLICE} from './obejscia.js';
 import {przyDesce} from './talia.js';
-import {GRZECZNIE,LUGARES,W,GESTOS,SLOWNE,VOZ,DICHO,NIE,FAVOR} from './peticiones-dane.js';
+import {GRZECZNIE,LUGARES,W,GESTOS,SLOWNE,VOZ,DICHO,NIE,FAVOR,opisuje,zwyczaj} from './peticiones-dane.js';
 const {czas,mix,kl}=X,{sin,cos,atan2,hypot,abs,min,max,PI,exp}=Math;
 const DZIECI=new Set(['nico','trini','quique']),STARSI=new Set(['rosa','pedro','luis']);
 const goly=t=>' '+t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z ]+/g,' ').replace(/\s+/g,' ').trim()+' ';
@@ -40,6 +40,7 @@ export function stworzPeticiones(G){
     let g=goly(t0);const gr=GRZECZNIE.test(g)||/ con permiso | disculpa | perdona | perdon /.test(g),sam=W.porfavor.test(g);if(sam)return{co:'porfavor'};if(W.gracias.test(g))return{co:'gracias'};
     g=g.replace(/ (por favor|porfa|oye|oiga|mira|venga|vale|ahora|anda (?=ven)) /g,' ').replace(/ (por favor|porfa|ahora mismo) /g,' ');const n=IMIE[id];if(n){if(g.startsWith(' '+n+' ')&&g.trim()!==n)g=g.slice(n.length+1);if(g.endsWith(' '+n+' ')&&!/ (a|con|de|esta|es|busco|donde|queda|vive) (el |la |tia |maga )?$/.test(g.slice(0,-n.length-1)))g=g.slice(0,-n.length-1)}g=g.replace(/ (tia|maga|don|dona) $/,' ');
     const p=pet(id),z=(co,o={})=>({co,gr,g,...o});if(W.pyta.test(g))return null;
+    /* «Mi gata duerme todo el día», «Me gusta el silencio»: opowieść, nikt o nic nie prosi */if(opisuje(g,t0,IMIE[id]))return null;
     if(W.libre.test(g))return p?z('libre'):null;
     if(p&&(p.co==='lleno'||p.co==='coge')&&W.deja.test(g))return z('pon',{carro:W.carro.test(g)});
     if(W.paso.test(g))return z('bok');
@@ -49,8 +50,8 @@ export function stworzPeticiones(G){
     if(pom&&W.carro.test(g))return z(G.wozMoj()!=null?'empuja':'carga');
     if((pom&&(W.rzecz.test(g)||/ (llevar|cargar|levantar|mover)(lo|la)? /.test(g)))||W.coge.test(g)&&!/ (a|al|hasta) (la|el|casa|una?) /.test(g.replace(/ a (cargar|llevar) /,' ')))return z('coge');
     if(pom&&/ (ayudame|me ayudas|puedes ayudarme|podrias ayudarme|echame una mano|me echas una mano|puedes echarme una mano) $/.test(g)&&(G.trzymam()!=null||G.wozMoj()!=null))return z(G.trzymam()!=null?'coge':'empuja');
-    for(const q of GESTOS)if(q.r.test(g)&&!(q.g==='corre'&&W.ir.test(g)))return z('gest',{gest:q});
-    /* «¿Dónde duerme…?» to pytanie, a nie prośba */if(!/ (donde|cuando|como|quien|cuanto|por que) /.test(g))for(const [r,l] of SLOWNE)if(r.test(g))return z('slowo',{l});
+    for(const q of GESTOS)if(q.r.test(g)&&!zwyczaj(g,q.r)&&!(q.g==='corre'&&W.ir.test(g)))return z('gest',{gest:q});
+    /* «¿Dónde duerme…?» to pytanie, a nie prośba */if(!/ (donde|cuando|como|quien|cuanto|por que) /.test(g))for(const [r,l] of SLOWNE)if(r.test(g)&&!zwyczaj(g,r))return z('slowo',{l});
     const m=dokad(g,id);
     if(W.camino.test(g)||W.lleva.test(g)&&m||W.llevaS.test(g)||W.llevaM.test(g))return z('lleva',m?{m}:W.llevaS.test(g)?{pytaj:1}:{obce:1});
     if(W.ir.test(g)&&m&&!m.os||/ (esperame|espera|me esperas|quedate) (alli |alla )?(en|junto|al) /.test(g)&&m)return z('ir',{m});

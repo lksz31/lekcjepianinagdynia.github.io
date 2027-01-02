@@ -18,7 +18,7 @@ import {zawczasu} from './zawczasu.js';
 import {stworzDymekSlowa} from './dymek-slowa.js';
 import {stworzTablice,PW,PH,SZ,WY} from './escuela-tablica.js';
 import {lekcje,przy,stan,rysunki,brawo,poOdp,ocena,udane,OPAD,pk,dlugosc,gole,prosciej,poPolsku,zwykle,ileTrwa,KRES} from './escuela-plan.js';
-import {TEMAS,INNY,NAZWA,CHCE,PIDE,ELIGE,VALE,NIE_DZIS,DIME,Z_KRZESLA,O_CZYM,SIGAMOS} from './escuela-temas.js';
+import {TEMAS,INNY,NAZWA,CHCE,OPOWIADA,PIDE,ELIGE,VALE,NIE_DZIS,DIME,Z_KRZESLA,O_CZYM,SIGAMOS} from './escuela-temas.js';
 import {SIENTATE,EN_CLASE,NO_SE,ROBI,ENTIENDES,ENT_ODP,ENT_SI,ENT_NO,AHORA_TU,DE_OTRO_DIA,TAMBIEN,ENTERA} from './escuela-dane.js';
 const {THREE,V,w,macierz,daj,grupa,klocek,walec,decha,rng,dotyk,scena,przeszkody,tu}=X,{sin,cos,PI,abs,hypot,min,max,atan2,exp}=Math;
 /* układ klasy: +z w stronę krzeseł (na zachód), +x to prawa ręka kogoś, kto siedzi i patrzy na tablice */
@@ -100,7 +100,7 @@ export function stworzEscuele(G){
     const litery=n=>G.zrob('esc',{co:'pis',b:e.b,k,n}),nast=l=>{G.zamknij();karta(l)};
     /* wzór: zdanie z formą i „teraz ty”; na lewej tablicy wracają wszystkie formy */const wzor=()=>{etap=2;litery(2);nast(razem(q.fin,AHORA_TU))},nieWiem=()=>etap===2?koniec(3):wzor(),zle=l=>etap===2?koniec(3):etap?wzor():(etap=1,litery(1),nast(l||q.pista));
     /* krótka odpowiedź bez czasownika („sueño”, „a las nueve”) jest zrozumiała: wystarczy poprosić o całe zdanie */const same=t=>t.toLowerCase().replace(/[^\p{L}\s]+/gu,' ').trim().split(/\s+/),pytaO=/¿(\p{L}+ )?(qué|cómo|dónde|adónde|quién|cuántos)\b|: | o /iu.test(q.p[0]),krotka=t=>{const w=same(t);return w.length<6&&!G.Rozum.popraw(t).nz&&!w.some(x=>/^(no|sí|si)$/.test(x))&&w.every(x=>{const l=G.Slownik.znajdz(x);return l.length&&l.some(h=>h.r!=='c')})};
-    /* własne zdanie z poprawioną pisownią idzie na tablicę i do notatnika */const moje=t=>{if(!q.fr)return{};const r=G.Rozum.popraw(t),x=t.trim().replace(/[\s.!?¿¡,;]+$/,'');let w=r.nz||r.niep?x[0].toUpperCase()+x.slice(1)+'.':r.popr;w=w.replace(/[^\p{L}\d ,.¡!¿?-]+/gu,'').trim();return w.length>4&&w.length<=60?{zd:w}:{}};
+    /* własne zdanie z poprawioną pisownią idzie na tablicę i do notatnika */const moje=t=>{if(!q.fr)return{};let w=G.Rozum.popraw(t).pis;w=w.replace(/[^\p{L}\d ,.¡!¿?-]+/gu,'').trim();return w.length>4&&w.length<=60?{zd:w}:{}};
     const probuj=(t,pelne)=>{if(!pelne)return false;const g=goly(t[0]),cicho=()=>G.naGlos(null,t[0],'');if(/^no( lo)? se\b(?! (\w+ ){0,3}(ha|me)\b)/.test(g)){cicho();nieWiem();return true}
       if(!juz&&/\bno( lo)? (entiendo|comprendo)\b|\botra vez\b|\brepi/.test(g)){juz=1;cicho();odNowa();return true}
       /* samo „tengo” nie odpowiada na „chce ci się jeść czy spać?” */const cale=()=>{ulgi.kr=1;etap=max(etap,1);litery(1);nast(razem(ENTERA,q.pista))};if(q.fr&&pytaO&&!ulgi.kr&&etap<2&&same(t[0]).length<2&&dobrze(q,c,t[0])){cicho();cale();return true}
@@ -143,11 +143,11 @@ export function stworzEscuele(G){
   function dime(){const f={tema:pideTema,nie:jeszczeRaz,oczym:oCzymMowa,nic:()=>mowi(...los(SIGAMOS))};zgl=null;stop1();G.mow('luis',...los(DIME),Z_KRZESLA.map(o=>({...o,f:f[o.co]})),{slowa:Z_KRZESLA.map(o=>o.es.replace(/[¿?.,]/g,'')),probuj:(t,pelne)=>!!pelne&&slysz(t)})}
   const stop1=()=>{const b=blok();if(b?.trwa&&siedze())G.zrob('esc',{co:'mano',b:b.e.b})};
   /* to, co ktoś mówi Luisowi własnymi słowami */
-  function slysz(l){const g=goly(l[0]||''),lek=naLekcji(),T=TEMAS.find(x=>x.re.test(g)),t=()=>{G.naGlos(null,l[0],'');if(!G.otwarte())stop1();else G.zamknij();return true};
+  function slysz(l){const g=goly(l[0]||''),lek=naLekcji(),T=TEMAS.find(x=>x.re.test(g.replace(/\b(?:ayer|ahora mismo)\b/g,''))),t=()=>{G.naGlos(null,l[0],'');if(!G.otwarte())stop1();else G.zamknij();return true};
     if(lek&&/\bno( lo)? (entiendo|comprendo)\b|\botra vez\b|^repi/.test(g)){t();jeszczeRaz();return true}
     if(lek&&/\b(de que|que tema)\b.*\b(hablamos|hablais|toca|es|va|damos)\b/.test(g)){t();oCzymMowa();return true}
-    if(T&&CHCE.test(g)&&(lek||NAZWA.test(g))){t();if(corro.poziom('luis')<0)mowi(...NIE_DZIS);else wybierz(T);return true}
-    if(INNY.test(g)&&(lek||/\b(clase|leccion|hoy|manana|dar|ensen\w*|explic\w*)\b/.test(g))){t();pideTema();return true}return false}
+    if(T&&CHCE.test(g)&&!OPOWIADA.test(g)&&(lek||NAZWA.test(g))){t();if(corro.poziom('luis')<0)mowi(...NIE_DZIS);else wybierz(T);return true}
+    if(INNY.test(g)&&!OPOWIADA.test(g)&&(lek||/\b(clase|leccion|dar|ensen\w*|explic\w*)\b|\b(hoy|manana)\b.*\bhabl\w+/.test(g))){t();pideTema();return true}return false}
   /* ---------- Luis przy tablicach ---------- */
   const naTablicy=(n,px,py,od=0)=>{const t=TAB[n],u=(px/PW-.5)*SZ;return V(t.x+u*cos(t.k)+od*sin(t.k),yT[n]+DOL+(1-py/PH)*WY,t.z-u*sin(t.k)+od*cos(t.k))};
   const obr=(a,b,e)=>a+atan2(sin(b-a),cos(b-a))*e;

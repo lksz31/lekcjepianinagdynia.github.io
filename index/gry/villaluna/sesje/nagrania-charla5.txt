@@ -1,0 +1,428 @@
+# Kwestie do nagrania: własny fach mieszkańców, pochwały, prośby i wyjaśnianie słów. Numer|postać|zdanie dokładnie jak w kodzie|plik
+C3501|rosa|Hoy tengo mucha costura, cariño. Otro día.|oficios.js
+C3502|rosa|Lo más difícil es enhebrar la aguja sin gafas.|oficios.js
+C3503|rosa|Rosas, sobre todo. Huelen mejor por la mañana.|oficios.js
+C3504|paco|La barra bien tostada. Es la que mejor cruje.|oficios.js
+C3505|paco|Lo más difícil es madrugar todos los días.|oficios.js
+C3506|paco|Dos hornadas al día. Y a veces no basta.|oficios.js
+C3507|maria|El queso con miel. Para mí no hay nada mejor.|oficios.js
+C3508|maria|Lo más difícil es que las vacas no tienen domingos.|oficios.js
+C3509|maria|La leche, la sal y mucha paciencia. Así se hace el queso.|oficios.js
+C3510|maria|Mucha leche. Y con música, todavía más.|oficios.js
+C3511|maria|Calabazas, patatas y un poco de maíz.|oficios.js
+C3512|maria|Las vacas están bien. Comen mucho y hablan poco.|oficios.js
+C3513|ines|Una postal del faro. Pesa poco y llega lejos.|oficios.js
+C3514|ines|Hoy llevo la bolsa llena. Otro día, si quieres.|oficios.js
+C3515|ines|Lo más difícil es la lluvia, porque moja los sobres.|oficios.js
+C3516|ines|Cartas y paquetes. Pesan más de lo que parece.|oficios.js
+C3517|luis|Enseño a hablar, a contar y a preguntar.|oficios.js
+C3518|luis|Un mapa. Puedes viajar sin zapatos.|oficios.js
+C3519|luis|Claro. Ven a clase y hablamos despacio.|oficios.js
+C3520|luis|Estudié en la capital. A escuchar aprendí aquí.|oficios.js
+C3521|luis|Lo más difícil es callar y esperar la respuesta.|oficios.js
+C3522|pedro|Mi padre. Él cortaba las tablas y yo sujetaba los clavos.|oficios.js
+C3523|pedro|Mido dos veces y corto una. Luego, clavos y calma.|oficios.js
+C3524|pedro|Una silla, dos días. Una mesa, una semana.|oficios.js
+C3525|pedro|La encina. Es dura y dura toda la vida.|oficios.js
+C3526|mar|Las sardinas. A la brasa y con limón.|oficios.js
+C3527|mar|Echo la red, espero y la recojo despacio.|oficios.js
+C3528|mar|Unos días muchos peces. Otros, solo agua.|oficios.js
+C3529|mar|Muy temprano, cuando el mar todavía duerme.|oficios.js
+C3530|mar|Sardinas, casi siempre. Y doradas, con suerte.|oficios.js
+C3531|mar|Por la tarde enciendo la lámpara. Por la mañana la apago.|oficios.js
+C3532|duende|Un paseo por el bosque después de la lluvia.|oficios.js
+C3533|duende|Lo más difícil es el silencio, porque el eco siempre habla.|oficios.js
+C3534|duende|Camino despacio y miro debajo de los pinos.|oficios.js
+C3535|duende|Unos días muchas. Otros, ninguna.|oficios.js
+C3536|duende|Hay setas debajo de los pinos. Se esconden muy bien.|oficios.js
+C3537|duende|Nunca la roja con puntos blancos. Esa solo se mira.|oficios.js
+C3538|ladron|El reloj va bien. Cuando se cansa, le doy cuerda.|oficios.js
+C3539|ladron|La torre, por la mañana. Desde arriba se ve todo.|oficios.js
+C3540|ladron|Nadie. Miré las ruedas muchas noches, y al final las entendí.|oficios.js
+C3541|ladron|Lo más difícil es subir las pesas cada mañana.|oficios.js
+C3542|ladron|Las pesas bajan y las ruedas giran. Yo subo las pesas.|oficios.js
+C3543|kram|Lo más difícil es el lunes, porque no compra nadie.|oficios.js
+C3544|benito|La harina fina. La buena no se nota entre los dedos.|oficios.js
+C3545|benito|Trae trigo y lo molemos. Así sale tu harina.|oficios.js
+C3546|benito|El viento mueve las aspas, y las aspas mueven la piedra.|oficios.js
+C3547|benito|Mira las aspas. Ellas lo saben antes que yo.|oficios.js
+C3548|carmen|Mi tía Rosa. Pero el secreto de su sopa no me lo dice.|oficios.js
+C3549|carmen|Garbanzos, laurel y mucho tiempo. No hay más secreto.|oficios.js
+C3550|carmen|Los niños, bien. No paran ni cuando duermen.|oficios.js
+C3551|salva|Poco a poco.|oficios.js
+C3552|salva|En la fábrica. Allí las máquinas se rompían todos los días.|oficios.js
+C3553|salva|Hace falta paciencia con las palomas y con las máquinas.|oficios.js
+C3554|salva|Escucho el ruido. Casi siempre falta aceite.|oficios.js
+C3555|salva|Las palomas, bien. Comen, vuelan y vuelven.|oficios.js
+C3556|salva|Poco a poco. Una casa vieja no se acaba nunca.|oficios.js
+C3557|nuria|Un jersey de lana. En invierno me lo agradecerás.|oficios.js
+C3558|nuria|Dos agujas, un ovillo y una tarde tranquila.|oficios.js
+C3559|nuria|Un gorro, dos tardes. Un jersey, dos semanas.|oficios.js
+C3560|nuria|De oveja. Pica un poco, pero abriga mucho.|oficios.js
+C3561|nuria|El azul. Va bien con todo, hasta con el mar.|oficios.js
+C3562|remedios|Las sardinas. Fritas y con pan.|oficios.js
+C3563|remedios|Hilo fuerte, un nudo y otro nudo. Y buena luz.|oficios.js
+C3564|remedios|Una red grande, toda la tarde.|oficios.js
+C3565|remedios|Me gusta el café: solo si alguien discute conmigo.|oficios.js
+C3566|salva|Porque alguien tiene que hacerlo. Y se me da bien.|oficios.js
+C3567|nuria|Porque alguien tiene que hacerlo. Y se me da bien.|oficios.js
+C3568|remedios|Porque alguien tiene que hacerlo. Y se me da bien.|oficios.js
+C3569|salva|Sí, un poco.|oficios.js
+C3570|rosa|Es una verdura.|saber.js
+C3571|paco|Es una verdura.|saber.js
+C3572|maria|Es una verdura.|saber.js
+C3573|ines|Es una verdura.|saber.js
+C3574|luis|Es una verdura.|saber.js
+C3575|pedro|Es una verdura.|saber.js
+C3576|mar|Es una verdura.|saber.js
+C3577|duende|Es una verdura.|saber.js
+C3578|ladron|Es una verdura.|saber.js
+C3579|kram|Es una verdura.|saber.js
+C3580|benito|Es una verdura.|saber.js
+C3581|carmen|Es una verdura.|saber.js
+C3582|salva|Es una verdura.|saber.js
+C3583|nuria|Es una verdura.|saber.js
+C3584|remedios|Es una verdura.|saber.js
+C3585|rosa|Es una parte del cuerpo.|saber.js
+C3586|paco|Es una parte del cuerpo.|saber.js
+C3587|maria|Es una parte del cuerpo.|saber.js
+C3588|ines|Es una parte del cuerpo.|saber.js
+C3589|luis|Es una parte del cuerpo.|saber.js
+C3590|pedro|Es una parte del cuerpo.|saber.js
+C3591|mar|Es una parte del cuerpo.|saber.js
+C3592|duende|Es una parte del cuerpo.|saber.js
+C3593|ladron|Es una parte del cuerpo.|saber.js
+C3594|kram|Es una parte del cuerpo.|saber.js
+C3595|benito|Es una parte del cuerpo.|saber.js
+C3596|carmen|Es una parte del cuerpo.|saber.js
+C3597|salva|Es una parte del cuerpo.|saber.js
+C3598|nuria|Es una parte del cuerpo.|saber.js
+C3599|remedios|Es una parte del cuerpo.|saber.js
+C3600|rosa|Es un color.|saber.js
+C3601|paco|Es un color.|saber.js
+C3602|maria|Es un color.|saber.js
+C3603|ines|Es un color.|saber.js
+C3604|luis|Es un color.|saber.js
+C3605|pedro|Es un color.|saber.js
+C3606|mar|Es un color.|saber.js
+C3607|duende|Es un color.|saber.js
+C3608|ladron|Es un color.|saber.js
+C3609|kram|Es un color.|saber.js
+C3610|benito|Es un color.|saber.js
+C3611|carmen|Es un color.|saber.js
+C3612|salva|Es un color.|saber.js
+C3613|nuria|Es un color.|saber.js
+C3614|remedios|Es un color.|saber.js
+C3615|rosa|Es una persona.|saber.js
+C3616|paco|Es una persona.|saber.js
+C3617|maria|Es una persona.|saber.js
+C3618|ines|Es una persona.|saber.js
+C3619|luis|Es una persona.|saber.js
+C3620|pedro|Es una persona.|saber.js
+C3621|mar|Es una persona.|saber.js
+C3622|duende|Es una persona.|saber.js
+C3623|ladron|Es una persona.|saber.js
+C3624|kram|Es una persona.|saber.js
+C3625|benito|Es una persona.|saber.js
+C3626|carmen|Es una persona.|saber.js
+C3627|salva|Es una persona.|saber.js
+C3628|nuria|Es una persona.|saber.js
+C3629|remedios|Es una persona.|saber.js
+C3630|rosa|Es una planta.|saber.js
+C3631|paco|Es una planta.|saber.js
+C3632|maria|Es una planta.|saber.js
+C3633|ines|Es una planta.|saber.js
+C3634|luis|Es una planta.|saber.js
+C3635|pedro|Es una planta.|saber.js
+C3636|mar|Es una planta.|saber.js
+C3637|duende|Es una planta.|saber.js
+C3638|ladron|Es una planta.|saber.js
+C3639|kram|Es una planta.|saber.js
+C3640|benito|Es una planta.|saber.js
+C3641|carmen|Es una planta.|saber.js
+C3642|salva|Es una planta.|saber.js
+C3643|nuria|Es una planta.|saber.js
+C3644|remedios|Es una planta.|saber.js
+C3645|rosa|Es una parte de la casa.|saber.js
+C3646|paco|Es una parte de la casa.|saber.js
+C3647|maria|Es una parte de la casa.|saber.js
+C3648|ines|Es una parte de la casa.|saber.js
+C3649|luis|Es una parte de la casa.|saber.js
+C3650|pedro|Es una parte de la casa.|saber.js
+C3651|mar|Es una parte de la casa.|saber.js
+C3652|duende|Es una parte de la casa.|saber.js
+C3653|ladron|Es una parte de la casa.|saber.js
+C3654|kram|Es una parte de la casa.|saber.js
+C3655|benito|Es una parte de la casa.|saber.js
+C3656|carmen|Es una parte de la casa.|saber.js
+C3657|salva|Es una parte de la casa.|saber.js
+C3658|nuria|Es una parte de la casa.|saber.js
+C3659|remedios|Es una parte de la casa.|saber.js
+C3660|rosa|Es el tiempo que hace.|saber.js
+C3661|paco|Es el tiempo que hace.|saber.js
+C3662|maria|Es el tiempo que hace.|saber.js
+C3663|ines|Es el tiempo que hace.|saber.js
+C3664|luis|Es el tiempo que hace.|saber.js
+C3665|pedro|Es el tiempo que hace.|saber.js
+C3666|mar|Es el tiempo que hace.|saber.js
+C3667|duende|Es el tiempo que hace.|saber.js
+C3668|ladron|Es el tiempo que hace.|saber.js
+C3669|kram|Es el tiempo que hace.|saber.js
+C3670|benito|Es el tiempo que hace.|saber.js
+C3671|carmen|Es el tiempo que hace.|saber.js
+C3672|salva|Es el tiempo que hace.|saber.js
+C3673|nuria|Es el tiempo que hace.|saber.js
+C3674|remedios|Es el tiempo que hace.|saber.js
+C3675|rosa|Es una parte del día.|saber.js
+C3676|paco|Es una parte del día.|saber.js
+C3677|maria|Es una parte del día.|saber.js
+C3678|ines|Es una parte del día.|saber.js
+C3679|luis|Es una parte del día.|saber.js
+C3680|pedro|Es una parte del día.|saber.js
+C3681|mar|Es una parte del día.|saber.js
+C3682|duende|Es una parte del día.|saber.js
+C3683|ladron|Es una parte del día.|saber.js
+C3684|kram|Es una parte del día.|saber.js
+C3685|benito|Es una parte del día.|saber.js
+C3686|carmen|Es una parte del día.|saber.js
+C3687|salva|Es una parte del día.|saber.js
+C3688|nuria|Es una parte del día.|saber.js
+C3689|remedios|Es una parte del día.|saber.js
+C3690|rosa|Es una herramienta.|saber.js
+C3691|paco|Es una herramienta.|saber.js
+C3692|maria|Es una herramienta.|saber.js
+C3693|ines|Es una herramienta.|saber.js
+C3694|luis|Es una herramienta.|saber.js
+C3695|pedro|Es una herramienta.|saber.js
+C3696|mar|Es una herramienta.|saber.js
+C3697|duende|Es una herramienta.|saber.js
+C3698|ladron|Es una herramienta.|saber.js
+C3699|kram|Es una herramienta.|saber.js
+C3700|benito|Es una herramienta.|saber.js
+C3701|carmen|Es una herramienta.|saber.js
+C3702|salva|Es una herramienta.|saber.js
+C3703|nuria|Es una herramienta.|saber.js
+C3704|remedios|Es una herramienta.|saber.js
+C3705|rosa|Sirve para guardar cosas.|saber.js
+C3706|paco|Sirve para guardar cosas.|saber.js
+C3707|maria|Sirve para guardar cosas.|saber.js
+C3708|ines|Sirve para guardar cosas.|saber.js
+C3709|luis|Sirve para guardar cosas.|saber.js
+C3710|pedro|Sirve para guardar cosas.|saber.js
+C3711|mar|Sirve para guardar cosas.|saber.js
+C3712|duende|Sirve para guardar cosas.|saber.js
+C3713|ladron|Sirve para guardar cosas.|saber.js
+C3714|kram|Sirve para guardar cosas.|saber.js
+C3715|benito|Sirve para guardar cosas.|saber.js
+C3716|carmen|Sirve para guardar cosas.|saber.js
+C3717|salva|Sirve para guardar cosas.|saber.js
+C3718|nuria|Sirve para guardar cosas.|saber.js
+C3719|remedios|Sirve para guardar cosas.|saber.js
+C3720|mar|Ven a verlo.|saber.js
+C3721|rosa|Eso lo explica muy bien Luis.|pytania.js
+C3722|paco|Eso lo explica muy bien Luis.|pytania.js
+C3723|maria|Eso lo explica muy bien Luis.|pytania.js
+C3724|ines|Eso lo explica muy bien Luis.|pytania.js
+C3725|pedro|Eso lo explica muy bien Luis.|pytania.js
+C3726|mar|Eso lo explica muy bien Luis.|pytania.js
+C3727|duende|Eso lo explica muy bien Luis.|pytania.js
+C3728|ladron|Eso lo explica muy bien Luis.|pytania.js
+C3729|kram|Eso lo explica muy bien Luis.|pytania.js
+C3730|benito|Eso lo explica muy bien Luis.|pytania.js
+C3731|carmen|Eso lo explica muy bien Luis.|pytania.js
+C3732|salva|Eso lo explica muy bien Luis.|pytania.js
+C3733|nuria|Eso lo explica muy bien Luis.|pytania.js
+C3734|remedios|Eso lo explica muy bien Luis.|pytania.js
+C3735|salva|¡Anda! Gracias.|pytania.js
+C3736|salva|Cuéntame más.|pytania.js
+C3737|nuria|Cuéntame más.|pytania.js
+C3738|remedios|Cuéntame más.|pytania.js
+C3739|salva|Claro. Pero dime qué.|pytania.js
+C3740|nuria|Claro. Pero dime qué.|pytania.js
+C3741|remedios|Claro. Pero dime qué.|pytania.js
+C3742|rosa|Le gusta la música. Antes bailaba mucho.|cercanos.js
+C3743|rosa|Le gustan las cometas y las canicas.|cercanos.js
+C3744|rosa|Le gustan las flores y su muñeca.|cercanos.js
+C3745|carmen|Le gustan las flores y hacer sopa.|cercanos.js
+C3746|carmen|Le gusta escuchar el viento.|cercanos.js
+C3747|carmen|Le gustan las cometas y las canicas.|cercanos.js
+C3748|carmen|Le gustan las flores y su muñeca.|cercanos.js
+C3749|benito|Le gusta la música. Antes bailaba mucho.|cercanos.js
+C3750|benito|Le gustan las cometas y las canicas.|cercanos.js
+C3751|benito|Le gustan las flores y su muñeca.|cercanos.js
+C3752|mar|Le gusta discutir. Con un café, mejor.|cercanos.js
+C3753|remedios|Le gustan el mar y las sardinas a la brasa.|cercanos.js
+C3754|salva|Le gusta hacer punto al lado de la ventana.|cercanos.js
+C3755|salva|Le gusta contar escalones. Y el chocolate.|cercanos.js
+C3756|nuria|Le gustan las palomas y el pan con tomate.|cercanos.js
+C3757|nuria|Le gusta contar escalones. Y el chocolate.|cercanos.js
+C3758|luis|Le gustan las cometas y las canicas.|cercanos.js
+C3759|luis|Le gustan las flores y su muñeca.|cercanos.js
+C3760|luis|Le gusta contar escalones. Y el chocolate.|cercanos.js
+C3761|benito|Nico pregunta mucho y Trini manda.|cercanos.js
+C3762|benito|A Nico, las cometas. A Trini, las flores.|cercanos.js
+C3763|benito|Nico vuela la cometa y Trini juega con Pepa.|cercanos.js
+C3764|benito|Nico tiene nueve años y Trini, seis.|cercanos.js
+C3765|carmen|Nico pregunta mucho y Trini manda.|cercanos.js
+C3766|carmen|A Nico, las cometas. A Trini, las flores.|cercanos.js
+C3767|carmen|Nico vuela la cometa y Trini juega con Pepa.|cercanos.js
+C3768|carmen|Nico tiene nueve años y Trini, seis.|cercanos.js
+C3769|rosa|Nico pregunta mucho y Trini manda.|cercanos.js
+C3770|rosa|A Nico, las cometas. A Trini, las flores.|cercanos.js
+C3771|rosa|Nico vuela la cometa y Trini juega con Pepa.|cercanos.js
+C3772|rosa|Nico tiene nueve años y Trini, seis.|cercanos.js
+C3773|luis|Hacen mucho ruido y buenas preguntas.|cercanos.js
+C3774|luis|El recreo. Y a veces, las palabras.|cercanos.js
+C3775|luis|Dibujan, preguntan y aprenden palabras.|cercanos.js
+C3776|luis|Trini tiene seis años, Nico nueve y Quique once.|cercanos.js
+C3777|maria|Son tranquilas y escuchan muy bien.|cercanos.js
+C3778|maria|La hierba fresca y la música.|cercanos.js
+C3779|maria|Comen hierba y dan leche.|cercanos.js
+C3780|maria|Yo no cuento sus años. Ellas tampoco.|cercanos.js
+C3781|maria|Hierba fresca. Hay mucha cerca del lago.|cercanos.js
+C3782|ines|Es más tranquila que yo.|cercanos.js
+C3783|ines|Le gusta hacer membrillo. Me manda demasiado.|cercanos.js
+C3784|pedro|Es lista y habla más que yo.|cercanos.js
+C3785|pedro|Le gusta el mar. Por eso viene en verano.|cercanos.js
+C3786|pedro|Trabaja en Barcelona. Viene en verano, a veces.|cercanos.js
+C3787|pedro|Ha crecido mucho. Lo veo en las fotos.|cercanos.js
+C3788|pedro|Le gustan los barcos de madera. Le hice uno.|cercanos.js
+C3789|salva|Son tranquilas y siempre vuelven.|cercanos.js
+C3790|salva|El pan de Paco. Y el tejado.|cercanos.js
+C3791|rosa|Me siento al lado de las rosas y no hago nada.|cercanos.js
+C3792|paco|Duermo la siesta. El horno también.|cercanos.js
+C3793|benito|Me siento delante del molino y escucho el viento.|cercanos.js
+C3794|carmen|Pongo música cuando todos duermen.|cercanos.js
+C3795|maria|Me siento en la hierba, con las vacas.|cercanos.js
+C3796|ines|Me quito los zapatos y miro el mar.|cercanos.js
+C3797|luis|Paseo despacio y toco la guitarra.|cercanos.js
+C3798|pedro|Me tomo un café y no hago nada.|cercanos.js
+C3799|mar|Me tumbo en la barca y miro el cielo.|cercanos.js
+C3800|duende|Escucho la lluvia en el tejado.|cercanos.js
+C3801|ladron|Subo a la torre y miro las estrellas.|cercanos.js
+C3802|kram|Me siento un rato y cuento monedas.|cercanos.js
+C3803|salva|Subo al tejado y miro las palomas.|cercanos.js
+C3804|remedios|Me tomo un café en la puerta de casa.|cercanos.js
+C3805|duende|El escondite. Siempre gano.|cercanos.js
+C3806|ladron|El escondite. Siempre gano.|cercanos.js
+C3807|paco|Porque el pan no espera.|cercanos.js
+C3808|duende|Porque las palabras vuelven, como el eco.|cercanos.js
+C3809|nuria|De lana, de niños y de este viento.|cercanos.js
+C3810|remedios|Del mar, de las redes y de mi hija.|cercanos.js
+C3811|mar|Todos los días, muy temprano. Si hay tormenta, no.|cercanos.js
+C3812|remedios|Todos los días, muy temprano. Si hay tormenta, no.|cercanos.js
+C3813|ladron|Gracias. Eso no me lo dice casi nadie.|cercanos.js
+C3814|luis|Es lo contrario de feo.|cercanos.js
+C3815|luis|Es lo contrario de bonito.|cercanos.js
+C3816|luis|Uno está cansado cuando trabaja mucho.|cercanos.js
+C3817|luis|Correr, hablar y vivir son verbos.|cercanos.js
+C3818|luis|Es lo contrario de triste.|cercanos.js
+C3819|luis|Es lo contrario de contento.|cercanos.js
+C3820|luis|Es lo contrario de pequeño.|cercanos.js
+C3821|luis|Es lo contrario de grande.|cercanos.js
+C3822|luis|Es lo contrario de lento.|cercanos.js
+C3823|luis|Es lo contrario de rápido.|cercanos.js
+C3824|luis|Es lo contrario de deprisa.|cercanos.js
+C3825|luis|Es lo contrario de despacio.|cercanos.js
+C3826|luis|Es lo contrario de sucio.|cercanos.js
+C3827|luis|Es lo contrario de limpio.|cercanos.js
+C3828|luis|Es lo contrario de joven.|cercanos.js
+C3829|luis|Es lo contrario de viejo.|cercanos.js
+C3830|luis|Es lo contrario de barato.|cercanos.js
+C3831|luis|Es lo contrario de caro.|cercanos.js
+C3832|luis|Es lo contrario de cerca.|cercanos.js
+C3833|luis|Es lo contrario de lejos.|cercanos.js
+C3834|luis|Es lo contrario de vacío.|cercanos.js
+C3835|luis|Es lo contrario de lleno.|cercanos.js
+C3836|luis|Es lo contrario de cerrado.|cercanos.js
+C3837|luis|Es lo contrario de abierto.|cercanos.js
+C3838|luis|Es lo contrario de bajo.|cercanos.js
+C3839|luis|Es lo contrario de alto.|cercanos.js
+C3840|luis|Es lo contrario de fácil.|cercanos.js
+C3841|luis|Es lo contrario de difícil.|cercanos.js
+C3842|luis|Es lo contrario de tarde.|cercanos.js
+C3843|luis|Es lo contrario de nunca.|cercanos.js
+C3844|luis|Es lo contrario de siempre.|cercanos.js
+C3845|luis|Hay silencio cuando nadie habla.|cercanos.js
+C3846|luis|Tienes prisa cuando llegas tarde.|cercanos.js
+C3847|luis|Tienes sed cuando quieres beber agua.|cercanos.js
+C3848|luis|Tienes hambre cuando quieres comer.|cercanos.js
+C3849|luis|Tienes sueño cuando quieres dormir.|cercanos.js
+C3850|luis|Tienes miedo cuando algo te asusta.|cercanos.js
+C3851|luis|Es el día antes de hoy.|cercanos.js
+C3852|luis|Correr es ir muy rápido.|cercanos.js
+C3853|luis|Andar es ir a pie.|cercanos.js
+C3854|luis|Pasear es andar sin prisa.|cercanos.js
+C3855|luis|Madrugar es levantarse muy temprano.|cercanos.js
+C3856|luis|Aprender es saber hoy algo más que ayer.|cercanos.js
+C3857|luis|Un atajo es un camino más corto.|cercanos.js
+C3858|luis|Un regalo es algo que das sin pedir nada.|cercanos.js
+C3859|luis|Con palabras hablamos tú y yo.|cercanos.js
+C3860|luis|Un recuerdo es algo que pasó y no olvidas.|cercanos.js
+C3861|luis|Un pueblo es más pequeño que una ciudad.|cercanos.js
+C3862|luis|El nombre es lo que la gente te llama.|cercanos.js
+C3863|luis|Un vecino vive cerca de tu casa.|cercanos.js
+C3864|luis|Un amigo te escucha y te ayuda.|cercanos.js
+C3865|luis|Es lo contrario del silencio.|cercanos.js
+C3866|luis|Una semana tiene siete días.|cercanos.js
+C3867|luis|Un año tiene doce meses.|cercanos.js
+C3868|luis|Es un verbo. Dice lo que alguien hace.|cercanos.js
+C3869|luis|Dice cómo es una cosa o una persona.|cercanos.js
+C3870|rosa|Porque siempre lo he hecho así.|cercanos.js
+C3871|paco|Porque siempre lo he hecho así.|cercanos.js
+C3872|maria|Porque siempre lo he hecho así.|cercanos.js
+C3873|ines|Porque siempre lo he hecho así.|cercanos.js
+C3874|luis|Porque siempre lo he hecho así.|cercanos.js
+C3875|pedro|Porque siempre lo he hecho así.|cercanos.js
+C3876|mar|Porque siempre lo he hecho así.|cercanos.js
+C3877|duende|Porque siempre lo he hecho así.|cercanos.js
+C3878|ladron|Porque siempre lo he hecho así.|cercanos.js
+C3879|kram|Porque siempre lo he hecho así.|cercanos.js
+C3880|benito|Porque siempre lo he hecho así.|cercanos.js
+C3881|carmen|Porque siempre lo he hecho así.|cercanos.js
+C3882|salva|Porque siempre lo he hecho así.|cercanos.js
+C3883|nuria|Porque siempre lo he hecho así.|cercanos.js
+C3884|remedios|Porque siempre lo he hecho así.|cercanos.js
+C3885|rosa|De todo un poco.|cercanos.js
+C3886|paco|De todo un poco.|cercanos.js
+C3887|maria|De todo un poco.|cercanos.js
+C3888|ines|De todo un poco.|cercanos.js
+C3889|luis|De todo un poco.|cercanos.js
+C3890|pedro|De todo un poco.|cercanos.js
+C3891|mar|De todo un poco.|cercanos.js
+C3892|duende|De todo un poco.|cercanos.js
+C3893|ladron|De todo un poco.|cercanos.js
+C3894|kram|De todo un poco.|cercanos.js
+C3895|benito|De todo un poco.|cercanos.js
+C3896|carmen|De todo un poco.|cercanos.js
+C3897|salva|De todo un poco.|cercanos.js
+C3898|nuria|De todo un poco.|cercanos.js
+C3899|remedios|De todo un poco.|cercanos.js
+C3900|rosa|Depende del día.|cercanos.js
+C3901|paco|Depende del día.|cercanos.js
+C3902|maria|Depende del día.|cercanos.js
+C3903|ines|Depende del día.|cercanos.js
+C3904|luis|Depende del día.|cercanos.js
+C3905|pedro|Depende del día.|cercanos.js
+C3906|mar|Depende del día.|cercanos.js
+C3907|duende|Depende del día.|cercanos.js
+C3908|ladron|Depende del día.|cercanos.js
+C3909|kram|Depende del día.|cercanos.js
+C3910|benito|Depende del día.|cercanos.js
+C3911|carmen|Depende del día.|cercanos.js
+C3912|salva|Depende del día.|cercanos.js
+C3913|nuria|Depende del día.|cercanos.js
+C3914|remedios|Depende del día.|cercanos.js
+C3915|rosa|Las cartas. Pero casi siempre pierdo.|cercanos.js
+C3916|paco|Las cartas. Pero casi siempre pierdo.|cercanos.js
+C3917|maria|Las cartas. Pero casi siempre pierdo.|cercanos.js
+C3918|ines|Las cartas. Pero casi siempre pierdo.|cercanos.js
+C3919|luis|Las cartas. Pero casi siempre pierdo.|cercanos.js
+C3920|pedro|Las cartas. Pero casi siempre pierdo.|cercanos.js
+C3921|mar|Las cartas. Pero casi siempre pierdo.|cercanos.js
+C3922|kram|Las cartas. Pero casi siempre pierdo.|cercanos.js
+C3923|benito|Las cartas. Pero casi siempre pierdo.|cercanos.js
+C3924|carmen|Las cartas. Pero casi siempre pierdo.|cercanos.js
+C3925|salva|Las cartas. Pero casi siempre pierdo.|cercanos.js
+C3926|nuria|Las cartas. Pero casi siempre pierdo.|cercanos.js
+C3927|remedios|Las cartas. Pero casi siempre pierdo.|cercanos.js

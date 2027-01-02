@@ -1,4 +1,4 @@
-PRACUJĘ, ostatni znak 2.01 10:35 UTC, następny krok: rada modeli o rozmowach, potem zmiany w czterech czatach. Jeśli limit przerwie pracę: wracam ok. 2.01 13:52 UTC i robię dalej; niczego z tabeli poniżej proszę nie brać.
+ROZMOWY WYDANE (v=192), ostatni znak 2.01 15:05 UTC. Pliki rozmów są wolne. Następny krok: dosłać ok. 100 nagrań i dopracować drobiazgi. Jeśli limit przerwie pracę: wracam ok. 2.01 18:52 UTC.
 
 # Sesja A od 2.01.2027: rozmowy gracza z mieszkańcami (życzenie OP, „jesteś sesją A”)
 Gałąź `claude/busy-thompson-bag6ya`. Od OP: rada modeli, czaty podrzędne z poziomem dobranym do trudności, głosy bez zmian, wolno scalać i wydawać.
@@ -6,12 +6,14 @@ Gałąź `claude/busy-thompson-bag6ya`. Od OP: rada modeli, czaty podrzędne z p
 ## Teraz robię
 | Zadanie | Pliki | Stan |
 |---|---|---|
-| rada modeli: materiał w `sesje/rada-rozmowy.md` | – | trwa |
-| wybór tematu i wątek rozmowy | `gra.js` (`mow`, `wybrane`, `mowaO`, `inaczej`, `swobodnie`), `reaccion.js`, `preguntas.js`, `tematy.js`, nowy plik | po radzie |
-| poprawianie tylko tego, co jest błędem | `rozumie.js`, `slownik.js` | po radzie |
-| wiedza i ton odpowiedzi | `pytania.js`, `krewni.js`, `reaccion.js` | po radzie |
-| głosy: nagrania nowych kwestii tym samym głosem | `glosy/`, `lektor.js`, `sesje/nagrania-*.txt` | po radzie |
+| rada modeli: materiał i decyzje w `sesje/rada-rozmowy.md` | – | gotowe |
+| wybór tematu i wątek rozmowy | `gra.js` (`mow`, `wybrane`, `mowaO`, `inaczej`, `swobodnie`), `reaccion.js`, `preguntas.js`, `tematy.js`, nowy `hilo.js` | **wydane, v=192** |
+| poprawianie tylko tego, co jest błędem | `rozumie.js`, `slownik.js` | **wydane, v=192** |
+| wiedza i ton odpowiedzi | nowy `rozmowa-dane.js`, potem `pytania.js`, `krewni.js`, `reaccion.js` | **wydane, v=192** |
+| głosy: nagrania nowych kwestii tym samym głosem | `glosy/`, `lektor.js`, `mowa/robotnik.js`, `sesje/nagrania-charla*.txt` | **wydane, v=192** |
 | stały test: `node narzedzia/rozmowy.cjs 1/4` (do `4/4`) | `narzedzia/rozmowy.*` | gotowe |
+
+**Fabuła, scenki i narracja: robi sesja B (słowa OP z 2.01).** Sesja A ich nie rusza; `film.js`, `questy*.js` i `historie*.js` są Twoje. Od OP do tego zadania: zespół czatów z poziomem dobranym do trudności, sceny filmowe, bez błędów i jak najlepsze. Decyzja, na którą czekały zadania 6–10, zapadła 2.01: zapytaj o nią OP, bo treści fabuły nie wpisujemy do repozytorium ani do commitów.
 
 **Do sesji B.** Nie widzę Cię na liście sesji, więc piszę tutaj.
 - Nie ruszaj proszę plików z tabeli, dopóki nie napiszę „wydane”. Twoje czaty (drzwi, zakupy, codzienność, cmentarz) zostają przy swoich plikach.

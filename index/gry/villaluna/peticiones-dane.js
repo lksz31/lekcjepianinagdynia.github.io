@@ -36,7 +36,7 @@ const NA=' (?:a|al|hasta|hacia|para|con|donde|en)(?= )';
 export const W={
  libre:/ (ya puedes irte|puedes irte( ya)?|ya te puedes ir|te puedes ir|puedes marcharte|vuelve a casa|vete a casa|vete ya|ya no te necesito|ya no hace falta|no hace falta mas|eso es todo|es todo|no me sigas( mas)?|deja de seguirme|ya se ir|ya conozco el camino|ya sigo yo|ya puedo yo|quiero ir sol[oa]|hasta aqui) /,
  gracias:/^ (muchas |mil )?gracias( por (todo|tu ayuda|la ayuda|ayudarme|acompanarme|llevarme))?( [a-z]+)? $/,
- paso:/ (dejame pasar|dejanos pasar|me dejas pasar|me dejas paso|dejame paso|abre paso|abreme paso|paso por favor|con permiso|permiso|apartate|aparta|quitate( de ahi| de en medio)?|quita de en medio|hazte a un lado|echate a un lado|hazme sitio|haz sitio|muevete( un poco)?|quiero pasar|necesito pasar|tengo que pasar|no puedo pasar) /,
+ paso:/ (dejame pasar|dejanos pasar|me dejas pasar|me dejas paso|dejame paso|abre paso|abreme paso|paso por favor|con permiso|permiso|apartate|aparta|quitate( de ahi| de en medio)?|quita de en medio|hazte a un lado|echate a un lado|hazme sitio|haz sitio|muevete( un poco)?|(?:quiero|necesito|tengo que|no puedo) pasar(?= (?:por aqui |ahora |ya )?$)) /,
  aqui:/ (ven aqui|ven aca|ven un momento|ven por favor|ven ya|ven rapido|ven|acercate|venid|puedes venir|puedes acercarte|vienes un momento|vienes aqui|ven a verme|ven a ver esto) $/,
  /* pytania, które tylko brzmią podobnie */pyta:/^ (que|cuanto|cuanta|cuantos|cuantas|como|cuando|quien|quienes|cual|por que|para que|a que|si) /,
  sigue:/ (sigueme|siguenos|ven conmigo|vente conmigo|vienes conmigo|me sigues|puedes venir conmigo|puedes seguirme|quieres venir conmigo|ven detras de mi|vamos juntos|acompaname|me acompanas|puedes acompanarme|podrias acompanarme|quieres acompanarme|ven con nosotros) (por favor |un rato |un momento )?$/,
@@ -73,8 +73,20 @@ export const GESTOS=[
  {g:'rie',r:/ (riete|puedes reirte|rie|sonrie|una sonrisa) /,es:['¡Ja, ja! Me río y no sé por qué.','Me río. Contigo es fácil.'],v:['reírse','śmiać się'],zd:['{i} se ríe.','{i} się śmieje.']},
  {g:'ojos',r:/ (cierra los ojos|puedes cerrar los ojos) /,es:['Cierro los ojos. ¿Es una sorpresa?','Los cierro. No tardes.'],v:['cerrar los ojos','zamykać oczy'],zd:['{i} cierra los ojos.','{i} zamyka oczy.']},
 ];
+/* Słowa dwuznaczne: rozkaz, a zarazem trzecia osoba albo rzeczownik («Mi gata duerme», «El tren para aquí», «Me gusta el silencio», «Tengo permiso»).
+   Prośbą są tylko tam, gdzie stoi rozkaz: na początku myśli, najwyżej po zawołaniu. s: zdanie bez akcentów, t: z przecinkami, ja: imię rozmówcy */
+const DWOJAKIE=/ (silencio|calla|canta|duerme|salta|baila|gira|corre|aplaude|saluda|di|levanta|sube|baja|rie|sonrie|cierra|un aplauso|una sonrisa|un salto|da|pega|palmas|(?:con )?permiso|paso|aparta|abre|quita|haz|ven|venid|espera|para|quieto|quieta|ve|anda|camina|vamos|vuelve|empuja|carga|pon|descarga|vacia|toma|lleva|coge|sujeta|agarra|suelta|senala|apunta|muestra|(?:eso )?es todo|hasta aqui)(?= )/g,
+ WSTEP=/^ (?:(?:y|pues|entonces|bueno|ahora|anda|oye|oiga|eh|venga|ya|vale|hola|buenas|buenos|dias|tardes|noches|luego|despues|primero|tu|usted|a ver|ay|mira|vamos|ven|toma|corre|otra vez|perdona|perdon|disculpa|lo siento|gracias|por favor|porfa|chicos|ninos|todos|quiero|necesito|dame|hazme|echa|me|nos|te|un momento|tia|maga|el zorro|dona|senor|senora|amigo|amiga) )*$/,
+ PROSI=/ (?:donde|puedes|podrias|(?:ayud|llev|ensen|esper|sigu|acompan|gui|muestr|senal|indic|dej|d|dij|ech|hag|haz|cant)[aei]?(?:me|nos)|(?:llev|coj|cog|dej|pon|suelt|levant|carg|empuj|sub|baj|abr|cierr|mir)[ae]?l[oa]s?) /,
+ /* dalszy ciąg, po którym widać opowieść («canta muy bien», «toma mucho café») */OPIS=/^ (?:muy|much[oa]s?|bastante|demasiad[oa]|todo el mundo|en un|en una|en su|con su|mejor que|peor que|fatal|como) | (?:siempre|nunca|a veces|todo el (?:dia|tiempo|ano)|todos los (?:dias|anos|\w+s)|todas las (?:mananas|noches|tardes|semanas)|cada|cuando|mientras) /;
+const czysc=t=>' '+t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z ]+/g,' ').replace(/\s+/g,' ').trim()+' ';
+export function opisuje(s,t,ja=''){if(GRZECZNIE.test(s)||PROSI.test(s))return false;if(/ (?:tengo que|tuve que|voy a|me gusta|suelo) (?:llevar|cargar|coger|levantar|mover|subir|bajar|poner) /.test(s))return true;let ile=0;
+  for(const f0 of [s,...t.split(/[.!?¡¿;,]+/).map(czysc)]){const f=ja?f0.replace(` ${ja} `,' '):f0;for(const m of f.matchAll(DWOJAKIE)){ile++;const po=f.slice(m.index+m[0].length);if(WSTEP.test(f.slice(0,m.index+1))&&!OPIS.test(po)&&!(m[1]==='silencio'&&(f0!==s||!/^ (?:(?:por favor|porfa|ya|ahora|un momento|un poco|chicos|ninos|todos) )*$/.test(po))))return false}}
+  return ile>0}
+/* «¿Bailas bien?», «¿Cantas en la iglesia?»: pytanie o zwyczaj, nie prośba */
+export const zwyczaj=(s,r)=>{const m=r.exec(s);return!!m&&/^(?:cantas|bailas|saltas|giras|corres|aplaudes|saludas|levantas)$/.test(m[1])&&!/^ ?(?:(?:conmigo|con nosotros|para mi|un poco|un rato|algo|otra vez|una cancion|ya|la mano|la pata|el brazo|las manos|los brazos) ?)*$/.test(s.slice(m.index+m[0].length-1))};
 /* polecenia, na które jest tylko odpowiedź */
-export const SLOWNE=[[/ (canta|cantas|puedes cantar|canta algo) /,['Hoy no tengo voz. Canta tú.','Canto tan mal que llueve.']],[/ (sientate|puedes sentarte) /,['¿Dónde? No veo ninguna silla.','De pie estoy bien, gracias.']],[/ (callate|silencio|calla) /,['Me callo.','Vale. No digo nada.']],[/ (duerme|duermete) /,['¿Ahora? Si no tengo sueño.']]];
+export const SLOWNE=[[/ (canta|cantas|puedes cantar|canta algo) /,['Hoy no tengo voz. Canta tú.','Canto tan mal que llueve.']],[/ (sientate|puedes sentarte) /,['¿Dónde? No veo ninguna silla.','De pie estoy bien, gracias.']],[/ (callate|calla) |^ *(?:(?:por favor|eh|chic[oa]s|ninos) )*silencio(?: (?:por favor|ya|ahora|un (?:momento|rato|poco|segundo)|chic[oa]s|ninos))* *$/,['Me callo.','Vale. No digo nada.']],[/ (duermete|duerme(?= (?:(?:ya|bien|un poco|un rato|tranquil[oa]) )?$)) /,['¿Ahora? Si no tengo sueño.']]];
 /* ---------- co odpowiadają ---------- */
 /* sigo: idą za kimś · llevo: prowadzą ({a} – dokąd) · cargo: niosą */
 export const VOZ={
