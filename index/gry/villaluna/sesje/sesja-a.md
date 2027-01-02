@@ -1,4 +1,4 @@
-PRACUJĘ, ostatni znak 2.01 11:00 UTC, następny krok: scalić prace czterech czatów, sprawdzić i wydać. Jeśli limit przerwie pracę: wracam ok. 2.01 13:52 UTC i robię dalej; niczego z tabeli poniżej proszę nie brać.
+PRACUJĘ, ostatni znak 2.01 13:55 UTC, następny krok: scalić prace czterech czatów, sprawdzić i wydać. Jeśli limit przerwie pracę: wracam ok. 2.01 18:52 UTC i robię dalej; niczego z tabeli poniżej proszę nie brać.
 
 # Sesja A od 2.01.2027: rozmowy gracza z mieszkańcami (życzenie OP, „jesteś sesją A”)
 Gałąź `claude/busy-thompson-bag6ya`. Od OP: rada modeli, czaty podrzędne z poziomem dobranym do trudności, głosy bez zmian, wolno scalać i wydawać.
