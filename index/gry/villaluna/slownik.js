@@ -22,6 +22,11 @@ const WLASNE={
  oir:{t:'oigo oyes oye oímos oís oyen',p:'oí oíste oyó oímos oísteis oyeron',f:'oir',s:'oiga oigas oiga oigamos oigáis oigan',i:'oído',g:'oyendo',n:'oía oías oía oíamos oíais oían',v:'oíd'},
  oler:{t:'huelo hueles huele olemos oléis huelen',s:'huela huelas huela olamos oláis huelan'},
  reir:{t:'río ríes ríe reímos reís ríen',p:'reí reíste rio reímos reísteis rieron',f:'reir',s:'ría rías ría riamos riais rían',i:'reído',g:'riendo',n:'reía reías reía reíamos reíais reían'},
+ prohibir:{t:'prohíbo prohíbes prohíbe prohibimos prohibís prohíben',s:'prohíba prohíbas prohíba prohibamos prohibáis prohíban'},
+ maullar:{t:'maúllo maúllas maúlla maullamos maulláis maúllan',s:'maúlle maúlles maúlle maullemos maulléis maúllen'},
+ criar:{t:'crío crías cría criamos criais crían',p:'crie criaste crio criamos criasteis criaron',s:'críe críes críe criemos crieis críen'},
+ fiar:{t:'fío fías fía fiamos fiais fían',p:'fie fiaste fio fiamos fiasteis fiaron',s:'fíe fíes fíe fiemos fieis fíen'},
+ reunir:{t:'reúno reúnes reúne reunimos reunís reúnen',s:'reúna reúnas reúna reunamos reunáis reúnan'},
  andar:{p:'anduv'}};
 const KON={a:{t:['o','as','a','amos','áis','an'],p:['é','aste','ó','amos','asteis','aron'],n:['aba','abas','aba','ábamos','abais','aban'],s:['e','es','e','emos','éis','en'],i:'ado',g:'ando'},
  e:{t:['o','es','e','emos','éis','en'],p:['í','iste','ió','imos','isteis','ieron'],n:['ía','ías','ía','íamos','íais','ían'],s:['a','as','a','amos','áis','an'],i:'ido',g:'iendo'}};KON.i={...KON.e,t:['o','es','e','imos','ís','en']};

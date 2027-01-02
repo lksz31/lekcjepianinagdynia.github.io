@@ -758,7 +758,6 @@ humilde|skromny, pokorny|łac. humilis, od humus „ziemia”
 capaz|zdolny (do czegoś)|łac. capax „pojemny”
 popular|popularny, ludowy|łac. popularis, od populus „lud”
 sabio|mądry; mędrzec|od saber „wiedzieć”
-
 `;
 /* rzeczowniki z rodzajnikiem */
 export const RZECZOWN=`el repuesto|zapas, część zamienna (de repuesto: zapasowy)|od reponer „uzupełniać”
@@ -1026,7 +1025,6 @@ el hojaldre|ciasto francuskie|łac. foliātilis, od folium „liść”
 la gatera|gatera, otwór dla kota; w jaskini: bardzo ciasne przejście|od gato „kot”
 el hito|kopczyk z kamieni pokazujący drogę, słupek graniczny|łac. fictus „wbity”
 la cornisa|półka skalna, gzyms|wł. cornice
-
 la colada|pranie (rzeczy do prania)|od colar „cedzić”: dawniej pranie polewano gorącą wodą cedzoną przez popiół
 el vestido|sukienka, ubranie|łac. vestītus, od vestīre „ubierać”
 la funda|poszewka, pokrowiec|łac. późna funda „torba, sakiewka”
@@ -2820,8 +2818,8 @@ la carretilla|taczka|od carreta „wóz”
 `;
 /* czasowniki; czwarte pole: zmiana w rdzeniu (ie, ue, i), y – z „y” w środku, albo własne formy */
 export const CZASOWN=`enamorar|rozkochiwać; enamorarse de: zakochać się w|en + amor „miłość”
-defender|bronić|łac. defendere
-contradecir|zaprzeczać, sprzeciwiać się|contra „przeciw” + decir „mówić”||*=decir
+defender|bronić|łac. defendere|ie
+contradecir|zaprzeczać, sprzeciwiać się|contra „przeciw” + decir „mówić”||*=decir;t=contradice
 amarrar|cumować, przywiązywać|fr. amarrer, z niderl.
 conjugar|odmieniać (czasownik)|łac. coniugare „łączyć”
 felicitar|składać życzenia, gratulować|od feliz „szczęśliwy”
@@ -2858,17 +2856,17 @@ disfrutar|cieszyć się czymś|od fruto „owoc”: zbierać owoce
 roncar|chrapać|gr. rhónkos „chrapanie”
 arruinar|zrujnować|od ruina, łac. ruina „zawalenie się”
 enderezar|prostować|od derecho „prosty”, łac. directus
-desconfiar|nie ufać|des- „nie” + confiar „ufać”, łac. fidere
+desconfiar|nie ufać|des- „nie” + confiar „ufać”, łac. fidere||a=í
 constar|być pewnym, być zapisanym; que conste: niech będzie jasne|łac. constare „stać mocno”
 chorrear|ściekać, lać się|od chorro „strumień”
 aburrir|nudzić; aburrirse: nudzić się|łac. abhorrere „mieć wstręt”
 salpicar|chlapać, pryskać|od sal „sól” i picar „kłuć”: najpierw posypywać solą
 convencer|przekonać, namówić|łac. convincere, od vincere „zwyciężać”; por. ang. convince
-cubrir|zakrywać; o wodzie: sięgać powyżej głowy|łac. cooperire; por. ang. cover
+cubrir|zakrywać; o wodzie: sięgać powyżej głowy|łac. cooperire; por. ang. cover||p=cubierto
 iluminar|oświetlać|łac. illuminare, od lumen „światło”
 coleccionar|zbierać, kolekcjonować|od colección, łac. collectiō „zbieranie”
 descolgar|zdejmować (coś, co wisi)|des- „odwrócenie czynności” + colgar „wieszać”|ue
-enterrar|zakopywać, grzebać|od tierra „ziemia”
+enterrar|zakopywać, grzebać|od tierra „ziemia”|ie
 chocar|zderzać się|prawdopodobnie dźwiękonaśladowcze
 masticar|żuć|łac. masticare, z gr. mastichan „zgrzytać zębami”
 pinchar|kłuć|prawdopodobnie z punchar × picar
@@ -2993,7 +2991,7 @@ compartir|dzielić się|łac. compartiri
 comprar|kupować|łac. comparare
 comprender|rozumieć|łac. comprehendere „objąć, uchwycić”
 comprobar|sprawdzać|łac. comprobare|ue
-conducir|prowadzić (samochód)|łac. conducere „prowadzić razem”
+conducir|prowadzić (samochód)|łac. conducere „prowadzić razem”||pr=conduj
 conectar|łączyć|ang. connect
 confesar|wyznawać|łac. confessus|ie
 confiar|ufać|łac. confidere||a=í
@@ -3095,7 +3093,7 @@ firmar|podpisywać|łac. firmare „umacniać”
 florecer|kwitnąć|łac. florescere, od flos „kwiat”
 flotar|unosić się na wodzie|franc. flotter
 forzar|zmuszać, wyważać|łac. fortis „silny”|ue
-fotografiar|fotografować|gr. phos „światło” + grapho „piszę”
+fotografiar|fotografować|gr. phos „światło” + grapho „piszę”||a=í
 fregar|zmywać, szorować|łac. fricare „trzeć”|ie
 frotar|trzeć, szorować|fr. frotter
 funcionar|działać|łac. functio „wykonanie”
@@ -3330,7 +3328,7 @@ curiosear|oglądać z ciekawością|od curioso „ciekawski”
 deshacer|rozwiązywać, psuć|des- „od-” i hacer „robić”||*=hacer
 ofender|obrazić; ofenderse: obrażać się|łac. offendere „uderzyć o coś”
 adoptar|przygarnąć, adoptować|łac. adoptare „wybrać dla siebie”
-chirriar|skrzypieć|naśladuje dźwięk
+chirriar|skrzypieć|naśladuje dźwięk||a=í
 conformar|zadowalać; conformarse: zadowolić się|łac. conformare „nadać kształt”
 asomar|wystawać; asomarse: wyjrzeć, zajrzeć|od somo „szczyt”, łac. summus
 alcanzar|dogonić, dosięgnąć|z łac. calx: pięta; deptać komuś po piętach
@@ -3403,5 +3401,98 @@ rezar|modlić się|łac. recitare „odczytywać na głos”
 suspender|zawieszać; oblać egzamin|łac. suspendere
 vencer|zwyciężać|łac. vincere||1=venzo
 vomitar|wymiotować|łac. vomitare
-
+recomendar|polecać, radzić|re- + comendar, łac. commendare „powierzać”|ie
+comenzar|zaczynać|łac. com- + initiare „zaczynać”|ie
+revolver|mieszać; przewracać do góry nogami|łac. revolvere „toczyć z powrotem”|ue|p=revuelto
+herir|ranić|łac. ferire „uderzać”|iei
+sugerir|sugerować, podsuwać myśl|łac. suggerere „podkładać”|iei
+advertir|ostrzegać; zauważać|łac. advertere „zwracać ku”|iei
+atender|uważać; obsługiwać, zajmować się|łac. attendere „zwracać uwagę”|ie
+gobernar|rządzić|łac. gubernare „sterować okrętem”|ie
+tostar|opiekać|łac. tostus „wysuszony”|ue
+aprobar|zdać (egzamin); zatwierdzać|łac. approbare|ue
+esforzar|wytężać; esforzarse: starać się|es- + fuerza „siła”|ue
+renovar|odnawiać|łac. renovare, od novus „nowy”|ue
+disolver|rozpuszczać|łac. dissolvere|ue|p=disuelto
+derretir|topić, roztapiać||i
+referir|opowiadać; referirse a: mieć na myśli|łac. referre „odnosić”|iei
+arrepentir|arrepentirse: żałować|łac. paenitere „żałować”|iei
+quebrar|łamać, tłuc|łac. crepare „trzaskać”|ie
+permanecer|pozostawać|łac. permanere
+establecer|zakładać, ustanawiać|od łac. stabilis „trwały”
+desconocer|nie znać|des- + conocer „znać”
+producir|wytwarzać|łac. producere „wyprowadzać”||pr=produj
+reducir|zmniejszać|łac. reducere „cofać”||pr=reduj
+introducir|wprowadzać, wkładać|łac. introducere||pr=introduj
+destruir|niszczyć|łac. destruere|uy
+concluir|kończyć; wnioskować|łac. concludere „zamykać”|uy
+distribuir|rozdzielać|łac. distribuere|uy
+contribuir|przyczyniać się|łac. contribuere|uy
+influir|wpływać|łac. influere „wpływać” (o wodzie)|uy
+sustituir|zastępować|łac. substituere|uy
+disminuir|zmniejszać (się)|łac. diminuere|uy
+componer|układać, komponować|łac. componere „składać”||*=poner
+proponer|proponować|łac. proponere „wystawiać naprzód”||*=poner
+disponer|rozmieszczać; disponer de: mieć do dyspozycji|łac. disponere||*=poner
+oponer|przeciwstawiać|łac. opponere||*=poner
+contener|zawierać|łac. continere||*=tener
+obtener|otrzymywać, uzyskiwać|łac. obtinere||*=tener
+sostener|podtrzymywać|łac. sustinere||*=tener
+entretener|zabawiać; zatrzymywać (kogoś)|entre + tener „trzymać”||*=tener
+prevenir|zapobiegać; uprzedzać|łac. praevenire „przychodzić wcześniej”||*=venir
+distraer|rozpraszać uwagę; rozrywać|łac. distrahere „rozciągać”||*=traer
+predecir|przepowiadać|łac. praedicere||*=decir;t=predice
+desatar|rozwiązywać (sznur)|des- + atar „wiązać”
+despegar|odklejać; startować (o samolocie)|des- + pegar „kleić”
+revisar|sprawdzać, przeglądać|re- + łac. visere „oglądać”
+renunciar|rezygnować|łac. renuntiare
+resultar|okazywać się|łac. resultare „odskakiwać”
+reunir|zbierać razem; reunirse: spotykać się|re- + unir „łączyć”
+actuar|działać; grać (na scenie)|od acto „czyn”||a=í
+consultar|radzić się; sprawdzać (w książce)|łac. consultare
+admitir|przyznawać; wpuszczać|łac. admittere
+transmitir|przekazywać, nadawać|łac. transmittere
+sobrevivir|przeżyć, przetrwać|sobre + vivir „żyć”
+convivir|mieszkać razem|łac. convivere
+insistir|nalegać, upierać się|łac. insistere
+resistir|opierać się, wytrzymywać|łac. resistere
+asistir|być obecnym, uczęszczać|łac. assistere „stać przy”
+acudir|przybywać (na wezwanie)|
+acoger|przyjmować (gości)|łac. colligere „zbierać”
+adelantar|wyprzedzać; przyspieszać|od adelante „naprzód”
+aguardar|czekać|od guardar „pilnować”
+ajustar|dopasowywać|od justo „w sam raz”
+almacenar|przechowywać|od almacén „magazyn”
+apreciar|cenić|łac. appretiare, od pretium „cena”
+asegurar|zapewniać; zabezpieczać|od seguro „pewny”
+abusar|nadużywać|od abuso, łac. abusus
+acelerar|przyspieszać|łac. accelerare, od celer „szybki”
+aumentar|zwiększać|łac. augmentare
+castigar|karać|łac. castigare
+comerciar|handlować|od comercio „handel”
+convocar|zwoływać|łac. convocare
+declarar|oświadczać|łac. declarare, od clarus „jasny”
+deslizar|ślizgać, przesuwać|
+eliminar|usuwać|łac. eliminare „wyrzucać za próg”
+enfrentar|stawiać czoło|od frente „czoło”
+envidiar|zazdrościć|od envidia, łac. invidia
+fabricar|produkować|łac. fabricare
+guisar|gotować, dusić (potrawę)|
+inquietar|niepokoić|łac. inquietare
+limitar|ograniczać|łac. limitare, od limes „granica”
+orientar|ustawiać, kierować; orientarse: orientować się|od oriente „wschód”
+percibir|dostrzegać|łac. percipere
+posponer|odkładać na później|łac. postponere||*=poner
+preservar|chronić|łac. praeservare
+proceder|pochodzić; postępować|łac. procedere „iść naprzód”
+promover|wspierać|łac. promovere|ue
+recorrer|przemierzać|łac. recurrere
+reforzar|wzmacniać|re- + fuerza „siła”|ue
+rescatar|ratować|
+retrasar|opóźniać|od atrás „z tyłu”
+solicitar|prosić (oficjalnie), ubiegać się|łac. sollicitare
+tentar|kusić|łac. temptare „dotykać, próbować”|ie
+condenar|skazywać|łac. condemnare
+conservar|zachowywać, przechowywać|łac. conservare
+controlar|kontrolować|fr. contrôler
 `;
