@@ -12,6 +12,7 @@
    rozum(t)  → {typ, zd: zdanie do zrozumienia (może być wzorem o tym samym znaczeniu), popr: zdanie do powiedzenia na głos, tylko przy wadze 2, inaczej '',
                cicho: to samo przy wadze 1, inaczej '', napis: co pokazać nad odpowiedzią (słowa osoby grającej po poprawkach), waga, slowa}
    slowa: [jak powiedziano, jak ma być, waga poprawki albo 0], słowo po słowie, zawsze dla pola napis */
+import {PRAWDZIWE} from './prawdziwe.js';
 const bez=t=>/^[a-zñ ]*$/.test(t)?t:t.toLowerCase().normalize('NFD').replace(/[\u0300\u0301\u0302\u0308]/g,'').normalize('NFC');
 /* zapis upraszcza się do brzmienia: „yamas” i „llamas”, „kiero” i „quiero” to to samo */
 export const brzmi=t=>bez(t).replace(/ch/g,'x').replace(/h/g,'').replace(/ll/g,'y').replace(/w/g,'u').replace(/v/g,'b').replace(/q(u(?=[ei]))?/g,'k').replace(/gu(?=[ei])/g,'g').replace(/g(?=[ei])/g,'j').replace(/z|c(?=[ei])/g,'s').replace(/c/g,'k').replace(/ny(?=[aeou])|ñ/g,'n').replace(/([a-z])\1/g,'$1');
@@ -85,9 +86,9 @@ No lo sé.|=no se|no saber|=yo no se
 Me gusta este pueblo.|=me gusta aqui|=es bonito aqui|=el pueblo es bonito|=que bonito pueblo
 ¿Me cuentas algo?|=cuentame algo|=cuenta una historia|=dime algo|=habla conmigo
 ¿Quieres hablar conmigo?|=podemos hablar|=quiero hablar contigo|=tienes tiempo`.split('\n').map(l=>l.split('|'));
-const PYT={que:'qué',quien:'quién',quienes:'quiénes',donde:'dónde',adonde:'adónde',cuando:'cuándo',como:'cómo',cual:'cuál',cuales:'cuáles',cuanto:'cuánto',cuanta:'cuánta',cuantos:'cuántos',cuantas:'cuántas'};
-const SKROTY={k:'que',q:'que',xq:'por que',pq:'por que',porq:'porque',tb:'también',tmb:'también',xfa:'por favor',porfa:'por favor',porfavor:'por favor',d:'de',dnd:'donde',ke:'que',ki:'quien',ok:'vale',okay:'vale',muchagracias:'muchas gracias',nose:'no sé',aver:'a ver',anos:'años',ano:'año',manana:'mañana',espanol:'español',espana:'España',senor:'señor',senora:'señora',nino:'niño',nina:'niña',donda:'donde',esque:'es que'};
-const OSB={yo:0,tu:1,ella:2,usted:2,nosotros:3,nosotras:3,ellos:5,ellas:5,ustedes:5},OSN=['yo','tú','él / ella','nosotros','vosotros','ellos / ellas'];
+const PYT={/* bez tego «constructor» trafiałby we własność obiektu */__proto__:null,que:'qué',quien:'quién',quienes:'quiénes',donde:'dónde',adonde:'adónde',cuando:'cuándo',como:'cómo',cual:'cuál',cuales:'cuáles',cuanto:'cuánto',cuanta:'cuánta',cuantos:'cuántos',cuantas:'cuántas'};
+const SKROTY={__proto__:null,k:'que',q:'que',xq:'por que',pq:'por que',porq:'porque',tb:'también',tmb:'también',xfa:'por favor',porfa:'por favor',porfavor:'por favor',d:'de',dnd:'donde',ke:'que',ki:'quien',ok:'vale',okay:'vale',muchagracias:'muchas gracias',nose:'no sé',aver:'a ver',anos:'años',ano:'año',manana:'mañana',espanol:'español',espana:'España',senor:'señor',senora:'señora',nino:'niño',nina:'niña',donda:'donde',esque:'es que'};
+const OSB={__proto__:null,yo:0,tu:1,ella:2,usted:2,nosotros:3,nosotras:3,ellos:5,ellas:5,ustedes:5},OSN=['yo','tú','él / ella','nosotros','vosotros','ellos / ellas'];
 const STAN=/^(cansad|enfadad|content|enferm|perdid|ocupad|preocupad|sentad|dormid|mojad|asustad|nervios|sol)([oa]s?)$|^(triste|bien|mal)s?$/,MIEC=/^(hambre|sed|frio|calor|sueño|miedo|prisa|años)$/;
 const OBCE=/^(jest|gdzie|nie|tak|dzien|dobry|dobre|czesc|jak|ile|kto|mam|chce|prosze|poprosze|dziekuje|gdy|sie|czy|the|is|where|what|how|are|you|hello|please|thank|thanks|am|want|good|morning|my|je|suis|ich|bin|wo|ist)$/,KRAJ=/^(polonia|francia|alemania|italia|inglaterra|portugal|ucrania|europa|varsovia|cracovia|madrid|barcelona|sevilla|villaluna)$/;
 const ZERO=new Set('agua sal azucar pan leche harina aceite vino queso miel arena dinero te cafe hierba madera cera sopa comida fruta papel tiempo hambre sed sueño frio calor prisa ayuda miedo casa correos clase noche'.split(' '));
@@ -122,9 +123,14 @@ const WYDARZ=/^(fiesta|clase|boda|concierto|reunion|cena|comida|partido|examen|b
 /* czy to odmieniony czasownik z ZW_B; cofa końcówkę, pisownię (busqué, recojo, conozco) i wymianę samogłoski (acierto, apruebo, repito) */
 const FUT=['','e','as','a','emos','eis','an','ia','ias','iamos','iais','ian','lo','la','los','las','le','les','me','te','se','nos'],KON_A=new Set([...'o as a amos ais an e aste asteis aron aba abas abamos abais aban es emos eis en ado ada ados adas ando ad ara aras aramos arais aran'.split(' '),...FUT.map(x=>'ar'+x)]),
   KON_E=new Set([...'o es e emos eis en imos is i iste io isteis ieron yo yeron ia ias iamos iais ian a as amos ais an ido ida idos idas iendo yendo ed id iera ieras ieramos ierais ieran yera yeras yeramos yerais yeran'.split(' '),...FUT.flatMap(x=>['er'+x,'ir'+x])]);
-const czesty=b=>{for(let n=b.length-1;n>1;n--){const r0=b.slice(0,n),k=b.slice(n),e=[...(KON_A.has(k)?['ar']:[]),...(KON_E.has(k)?['er','ir']:[])];if(!e.length)continue;
+/* te z ZW_C mają policzoną odmianę, tu dochodzą im tylko zaimki z tyłu: identificarme, explicártelo */const ZW_CI=new Set(ZW_C.split(' ').map(x=>x.split('|')[0])),DOKL=/^(.+[aei]r)(?:me|te|se|nos|os)?(?:me|te|se|nos|os|lo|la|los|las|le|les)$/;
+const czesty=b=>{const dk=b.match(DOKL)?.[1];if(dk&&(ZW_CI.has(dk)||ZW_B.has(dk)))return true;for(let n=b.length-1;n>1;n--){const r0=b.slice(0,n),k=b.slice(n),e=[...(KON_A.has(k)?['ar']:[]),...(KON_E.has(k)?['er','ir']:[])];if(!e.length)continue;
   const P=new Set([[/$/,''],[/qu$/,'c'],[/gu$/,'g'],[/c$/,'z'],[/zc$/,'c'],[/z$/,'c'],[/j$/,'g'],[/y$/,''],[/g$/,'gu']].map(([x,y])=>r0.replace(x,y)));for(const r of [...P])for(const [x,y] of [['ie','e'],['ue','o'],['i','e'],['u','o']]){const q=r.lastIndexOf(x);if(q>=0)P.add(r.slice(0,q)+y+r.slice(q+x.length))}
   for(const r of P)if(e.some(x=>ZW_B.has(r+x)))return true}return false};
+
+/* inne częste słowa bez hasła (prawdziwe.js): bez akcentu → z akcentem. Liczba mnoga i rodzaj żeński wynikają z formy podstawowej */
+let prawd=null;const czestySlowo=b=>{prawd??=new Map(PRAWDZIWE.split(' ').map(w=>[bez(w),w]));const w=prawd.get(b);if(w)return w;if(b.length<4)return'';
+  return[[/s$/,''],[/es$/,''],[/ces$/,'z'],[/as?$/,'o'],[/os$/,'o'],[/as?$/,'']].some(([x,y])=>x.test(b)&&prawd.has(b.replace(x,y)))?b:''};
 
 export function stworzRozumienie({Slownik,LUDZIE}){
   let I=null,ak=null,kub=null,ulub=null,wz=null,mnogie=null,wlasne=null;
@@ -173,6 +179,7 @@ export function stworzRozumienie({Slownik,LUDZIE}){
       if(czesty(b)){l.push({t:m,s:m.toLowerCase()});return}
       if(/^\p{Lu}/u.test(m)&&st.n>1){l.push({t:m,s:m,obce:1});return}
       if(po==='soy'&&/^\p{Lu}/u.test(m)){l.push({t:m,s:m,wl:1});return}
+      const cs=czestySlowo(b);if(cs){l.push({t:m,s:cs===b?m.toLowerCase():cs});return}
       const g=blisko(m),brzm=g&&brzmi(g[0])===brzmi(m);/* domysł co najmniej prawdopodobny; krótkich słów, które brzmią inaczej, się nie zgaduje */
       if(!g||!brzm&&(b.length<5||odl(b,bez(g[0]),2)>(b.length<8?1:2)||g[1]<.5)){st.nz++;l.push({t:m,s:m.toLowerCase(),obce:1});return}if(g[1]<.62)st.niep++;if(!brzm)st.blis++;l.push({t:m,s:m.toLowerCase(),zg:g[0]})})}
     return{l,...st,dosl,reszta:t0.slice(kon0)}}
@@ -267,7 +274,9 @@ export function stworzRozumienie({Slownik,LUDZIE}){
     const q0=w[p0]&&bez(w[p0].s),n1=w[p0+1]?.s,q1=n1&&bez(n1),reszta=w.slice(p0+1).some(x=>czas(x.s).length&&!rzecz(x.s)&&!hasla(x.s).some(h=>h.r==='p'));
     /* „hay un gato en el tejado” bez znaków to stwierdzenie, „hay pan” to pytanie */
     /* bez znaków (z mikrofonu): „tienes…”, „te gusta…”, „puedes…” to pytania; «qué pena», «qué bonito» to okrzyki */
-    const okrzyk=!pyt0&&q0==='que'&&(!reszta||CZUCIE.test(q1)||hasla(n1).some(h=>h.r==='p')&&!rzecz(n1))&&n1&&!/^(tal|hora|dia|edad|color|tipo|nombre|fecha|es|mas)$/.test(q1)&&!czas(n1).some(h=>/presente/.test(h.inf)&&!rzecz(n1)),pw2=!ma&&(w[p0]&&q1&&q1!=='muy'&&!/^(un|una|mi|tan|muy)$/.test(q0==='eres'||q0==='estas'?q1:'')&&czas(w[p0].s).some(h=>/(^|· )tú, presente/.test(h.inf))||q0==='te'&&/^gustan?$/.test(q1)||!nap&&q0==='hay'&&!p0&&!(w.slice(2).some(x=>bez(x.s)==='en')&&!/^(algo|alguien|algun[oa]?|que)$/.test(q1)));
+    /* „tienes unas naranjas muy buenas”: kto sam ocenia, ten chwali, a nie pyta */
+    const ocena=w.some((x,i)=>i>p0+1&&/^(muy|tan)$/.test(bez(x.s))&&w[i+1]&&hasla(w[i+1].s).some(h=>h.r==='p'||h.r==='c'&&/participio/.test(h.inf)));
+    const okrzyk=!pyt0&&q0==='que'&&(!reszta||CZUCIE.test(q1)||hasla(n1).some(h=>h.r==='p')&&!rzecz(n1))&&n1&&!/^(tal|hora|dia|edad|color|tipo|nombre|fecha|es|mas)$/.test(q1)&&!czas(n1).some(h=>/presente/.test(h.inf)&&!rzecz(n1)),pw2=!ma&&(!ocena&&w[p0]&&q1&&q1!=='muy'&&!/^(un|una|mi|tan|muy)$/.test(q0==='eres'||q0==='estas'?q1:'')&&czas(w[p0].s).some(h=>/(^|· )tú, presente/.test(h.inf))||q0==='te'&&/^gustan?$/.test(q1)||!nap&&q0==='hay'&&!p0&&!(w.slice(2).some(x=>bez(x.s)==='en')&&!/^(algo|alguien|algun[oa]?|que)$/.test(q1)));
     const slowko=!!PYT[q0]&&(pyt0||!ma)&&w.length>p0+(q0==='que'||q0==='como'?1:0)&&!(!pyt0&&q0==='como'&&!(/^(se|te|me|le|lo|os|nos|es|son|esta|estan|estas|eres|va|van|vas|voy|puedo|digo|llego|haces|hace|hago|dices|funciona|fue|ha|has)$/.test(q1)))&&!(!pyt0&&q1==='siempre')&&!(!pyt0&&q0==='cuando'&&w.slice(p0+1).some(x=>czas(x.s).some(h=>/imperfecto|subjuntivo/.test(h.inf))))&&!(!pyt0&&(okrzyk||q0==='que'&&n1&&czas(n1).length&&hasla(n1).every(h=>h.r==='c'&&/^[^·]*subjuntivo/.test(h.inf)))),pytanie=pyt0||pw2||slowko;
     if((slowko||okrzyk)&&PYT[q0]&&!w[p0].dosl)w[p0].s=PYT[q0];
     w.forEach((x,i)=>{if(x.dosl||x.wl)return;const c=bez(x.s),n=w[i+1]&&w[i+1].s,pn=n&&hasla(n)||[],akc=/[áéíóú]/i.test(x.t||'');if(akc&&bez(x.t)===c){x.s=x.t.toLowerCase();return}if(c==='estas'&&!(n&&rzecz(n)&&!czas(n).length))x.s='estás';if(c==='esta'&&(i&&/^(donde|como|quien)$/.test(bez(w[i-1].s))||!(n&&rzecz(n))||bez(n)==='cerca'))x.s='está';if(c==='estan')x.s='están';if(c==='tu'&&(!n||czas(n).length&&!rzecz(n)&&!pn.some(h=>h.r==='p')))x.s='tú';if(c==='mi'&&i&&bez(w[i-1].s)==='a'&&!(n&&rzecz(n)))x.s='mí';if(c==='si'&&!i&&(w.length===1||l[1]?.z))x.s='sí';if(c==='se'&&i&&/^(no|lo|yo)$/.test(bez(w[i-1].s))&&!n)x.s='sé'});
