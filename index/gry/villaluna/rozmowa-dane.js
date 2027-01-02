@@ -91,7 +91,7 @@ export const TEMAS={
   ines:p('Mañana, otra vez cartas arriba y abajo.','Jutro znowu listy w górę i w dół.'),
   luis:p('Mañana hay clase. Ven, si quieres.','Jutro jest lekcja. Przyjdź, jeśli chcesz.'),
   pedro:p('Mañana voy a arreglar una puerta.','Jutro idę naprawić drzwi.'),
-  mar:p('Mañana salgo muy lejos a pescar. ¿Qué me deseas?','Jutro płynę na połów bardzo daleko. Czego mi życzysz?'),
+  mar:p('Mañana salgo a pescar muy temprano.','Jutro wypływam na połów bardzo wcześnie.'),
   duende:p('Mañana voy a escuchar.','Jutro będę słuchał.'),
   luz:p('Me levanto a mediodía.','Wstaję w południe.'),
   ladron:p('Mañana, la torre otra vez.','Jutro znowu wieża.'),
@@ -285,7 +285,7 @@ export const SALUDOS=[
   /* po «Encantado/Encantada» postać może się przedstawić */
   soy:{rosa:p('Soy Rosa, tu tía.','Jestem Rosa, twoja ciocia.'),paco:p('Soy Paco, el panadero.','Jestem Paco, piekarz.'),benito:p('Soy Benito, el molinero.','Jestem Benito, młynarz.'),
    carmen:p('Soy Carmen.','Jestem Carmen.'),maria:p('Soy María.','Jestem María.'),ines:p('Soy Inés, la cartera.','Jestem Inés, listonoszka.'),luis:p('Soy Luis, el maestro.','Jestem Luis, nauczyciel.'),
-   pedro:p('Soy Pedro, carpintero.','Jestem Pedro, stolarz.'),mar:p('Soy Marina, pescadora.','Jestem Marina, rybaczka.'),luz:p('Soy Luz.','Jestem Luz.'),ladron:p('Soy Un zorro con mala fama.','Jestem lisem o złej sławie.')}},
+   pedro:p('Soy Pedro, carpintero.','Jestem Pedro, stolarz.'),mar:p('Soy Marina, pescadora.','Jestem Marina, rybaczka.'),luz:p('Soy Luz.','Jestem Luz.'),ladron:p('Soy un zorro con mala fama.','Jestem lisem o złej sławie.')}},
  {id:'bien_y_tu',wz:/^(?:.* )?(?:bien|regular)(?: muchas)?(?: gracias)? y (?:tu|usted) $|^ y usted $/,m:p('Muy bien, gracias.','Bardzo dobrze, dziękuję.'),f:p('No me quejo.','Nie narzekam.')},
  {id:'de_nada',wz:/^ de nada $/,m:p('Vale.','Dobrze.'),f:p('Vale.','Dobrze.')}];
 
