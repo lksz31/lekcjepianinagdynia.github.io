@@ -17,8 +17,8 @@ const INNI={
  ines:[['clara',/ (?:clara|tu hermana) /,{como:'Es más tranquila que yo.',gusta:'Le gusta hacer membrillo. Me manda demasiado.'}]],
  pedro:[['montse',/ (?:montse|tu hija) /,{como:'Es lista y habla más que yo.',gusta:'Le gusta el mar. Por eso viene en verano.',hace:'Trabaja en Barcelona. Viene en verano, a veces.'}],['jordi',/ (?:jordi|tu nieto) /,{como:'Ha crecido mucho. Lo veo en las fotos.',gusta:'Le gustan los barcos de madera. Le hice uno.',edad:'Ha crecido mucho. Lo veo en las fotos.'}]],
  luz:[['gato',/ (?:tu|el) gato /,{como:'Viene cuando quiere, que es lo normal.',hace:'Viene cuando quiere, que es lo normal.'}]],
- salva:[['palomas',/ (?:tus|las) palomas /,{como:'Son tranquilas y siempre vuelven.',gusta:'El pan de Paco. Y el tejado.'}]]};
-const RODZAJE=[['edad',/ (?:cuantos anos|que edad|cuantos tienen?) /],['come',/ (?:comen?|cenan?|desayunan?) /],['gusta',/ (?:(?:les?|a \w+) gustan?|les? encantan?|prefieren?|favorit\w+) /],['como',/ (?:como (?:es|son)|es (?:muy|buen\w*)|son (?:muy|buen\w*)|hablame|cuentame) /],['hace',/ (?:hacen?|juegan?|trabajan?|estudian?|se dedican?) /]];
+ salva:[['palomas',/ (?:tus|las) palomas /,{como:'Son tranquilas y siempre vuelven.',gusta:'El pan de Paco. Y el tejado.',edad:'No lo sé. Nunca los cuento.'}]]};
+const RODZAJE=[['edad',/ (?:cuantos anos|que edad|cuantos tienen?) | (?:es|son) (?:muy |ya )?(?:viej[oa]s?|joven(?:es)?) /],['come',/ (?:comen?|cenan?|desayunan?) /],['gusta',/ (?:(?:les?|a \w+) gustan?|les? encantan?|prefieren?|favorit\w+) /],['como',/ (?:muerden?|pican?|atacan?|aranan?|peligros[oa]s?|como (?:es|son)|es (?:muy|buen\w*)|son (?:muy|buen\w*)|hablame|cuentame) /],['hace',/ (?:hacen?|juegan?|trabajan?|estudian?|se dedican?) /]];
 export const rodzaj=t=>RODZAJE.find(q=>q[1].test(t))?.[0]||null;
 /* → [zdanie, kto, rodzaj] albo nic; byl: o kim z tej listy była mowa przed chwilą */
 export function oBliskich(id,t,byl){const l=INNI[id];if(!l||/ (?:mi|mis) /.test(t))return null;let q=l.find(q=>q[1].test(t));const r=rodzaj(t);
