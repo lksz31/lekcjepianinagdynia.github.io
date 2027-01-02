@@ -92,13 +92,16 @@ export function stworzPytania(G){
     /* «¿Y el vino?» po pytaniu o ser: to samo pytanie o nową rzecz */if(n&&!os&&w[0]==='y'&&w.length<5&&ost.id===id&&['gusta','donde','tiene'].includes(ost.hilo?.r)){const mn=/^(los|las)$/.test(w[1]),x=tekst.replace(/^[¿\s]*y\s+/i,'').replace(/[?.!\s]+$/,'');return odpowiedz(id,{gusta:`¿Te gusta${mn?'n':''} ${x}?`,donde:`¿Dónde ${mn?'están':'está'} ${x}?`,tiene:`¿Tienes ${x}?`}[ost.hilo.r])}
     const zn=ost.id===id&&ost.es,pop=ost.id===id&&ost.hilo||null,papa=ma('adios','hasta luego','hasta manana','hasta pronto','tengo que irme','me voy','me tengo que ir');
     /* smutek, choroba, strach i radość przed wszystkim innym; jedna kwestia i cisza */
-    {const q=TONO.find(e=>e.wz.test(nt))||(/ he probado (el|un|mi) examen /.test(t)?TONO.find(e=>e.id==='alegria'):/ (quiero morir|quiero morirme|me quiero morir|no quiero vivir|quiero desaparecer) /.test(t)?TONO.find(e=>e.id==='tristeza'):null);
+    {const q=TONO.find(e=>e.wz.test(nt))||(/ he probado (el|un|mi) examen /.test(t)?TONO.find(e=>e.id==='alegria'):/ mi (?:\w+ ){1,3}(?:esta|estan) (?:muy |un poco )?mal[oa]s? /.test(t)?TONO.find(e=>e.id==='enfermo_otro'):/ (quiero morir|lloro|estoy llorando|tengo ganas de llorar|quiero llorar|me quiero morir|no quiero vivir|quiero desaparecer) /.test(t)?TONO.find(e=>e.id==='tristeza'):null);
      if(q){let l=q.osoba?.[id]?[q.osoba[id]]:q[mlody(id)?'m':'d'];if(l.length>1)l=l.filter(x=>x[0]!==zn);return O(umiana(id,l),{lub:.3,temat:null,solo:1})}
      if(zn&&SIGUE.po.includes(zn)&&!/[?¿]/.test(tekst)&&!papa&&!ma('gracias')&&!(pyta&&w.length>2))return O(umiana(id,w.length<3&&!mlody(id)?[SIGUE.d[1],SIGUE.d[0]]:SIGUE[mlody(id)?'m':'d']),{lub:.3,temat:null,solo:1})}
     /* «me llamo Łukasz»: imię bywa polskie, więc sprawdza się je, zanim ktoś powie, że nie zna tych słów */
     const sal=i=>SALUDOS.find(q=>q.id===i)[ELLAS.includes(id)?'f':'m'][0];
     {const zna=x=>G.Slownik.znajdz(x).length>0,i=tekst.match(/(?:me llamo|mi nombre es)\s+(\p{L}+)/iu)||(m=>m&&toImie(m[1],zna)?m:null)(tekst.match(/^(?:hola,?\s+)?(?:mucho gusto,?\s+)?(?:yo\s+)?soy\s+(\p{L}+)[.!]?$/iu)||(ost.id===id&&ost.pyt==='nombre'?tekst.match(/^(?:yo,?\s+)?(\p{L}{2,14})[.!]?$/iu):null)),aTy=/[\s¿]y (tú|tu|usted)(?!\p{L})/iu.test(tekst);if(i&&!/^(soy|y)$/i.test(i[1])&&(aTy||!/[?¿]/.test(tekst))){const w=nazywa(id,i[1]);return O(aTy?w+soy(W):w+(zn&&/^¿?Y tú/.test(zn)?'Qué nombre tan bonito.':sal('me_llamo')),{lub:.2,temat:null})}
      /* «soy Zosia y vengo de Polonia»: imię się zapamiętuje, a rozmowa idzie dalej o Polsce */const k=tekst.match(/^(?:hola[,.!]?\s+)?(?:yo\s+)?soy\s+(\p{L}{2,14})(?:,| y )/iu);if(k&&toImie(k[1],zna))nazywa(id,k[1],1)}
+    if(!/[?¿]/.test(tekst)&&ma(/ (ya )?(estoy|me siento|me encuentro) (?:mucho |un poco |ya )?mejor /)&&!ma(/ no (estoy|me) /))return O('Me alegro.',{lub:.2});
+    if(ma('gracias')&&ma(/ y (tu|usted) $/)&&w.length<8)return O(sal('bien_y_tu'),{lub:.1,temat:null});
+    if(ma('igualmente')&&w.length<3)return O('Nos vamos a entender.',{temat:null});
     for(const i of ['mucho_gusto','bien_y_tu','de_nada'])if(SALUDOS.find(q=>q.id===i).wz.test(nt)&&!(i==='mucho_gusto'&&w.length>6))return O(sal(i),{lub:.1,temat:null,pyt:i==='bien_y_tu'?undefined:null});
     const nieznane=tekst.toLowerCase().replace(/[^\p{L} ]+/gu,' ').split(/\s+/).filter(x=>x.length>2&&!G.Slownik.znajdz(x).length);
     if(/[ąćęłńśźż]/i.test(tekst)&&!ma('como se dice','como se llama')||w.length>1&&nieznane.length/w.length>.6)return O(z(['Perdona, solo hablo español. ¿Me lo dices despacio?','No conozco esas palabras. ¿Cómo sería en español?','Suena bonito, pero no lo entiendo.'],id,tekst));
@@ -147,6 +150,7 @@ export function stworzPytania(G){
      if(o&&/ (te gusta|te gustan) /.test(t)&&n&&!/ te gustan? (?:la |el |tia |maga )?\w+ $/.test(t))o=null;
      const opow=o&&!pyta&&!/^ (?:donde|quien|como|que|cuantos|conoces|busco|hablame|cuentame|quiero|tiene|es|esta|trabaja|vive|le|y|has) /.test(t);
      if(o&&opow&&w.length>2){if(r==='como')return O(/ no /.test(t)||/ (mal[oa]|tont[oa]|fe[oa]|antipatic[oa]) /.test(t)?'Cada uno ve lo suyo.':'Sí, es verdad.',{hilo:{os:o,r}});o=null}
+     if(o&&ma(/ amig[oa]s? de /))return O(PREG[ELLAS.includes(o)?'ella':'el'],{temat:null,hilo:{os:o,r:'quien'}});
      if(o){if(!r)r=w.length<4?pop?.r||'quien':null;if(!r&&!pyta)r='quien';
       if(r==='donde'){const g=gdzie(id,null,o);if(g)return O(g,{bo:'No lo sé. Va y viene',hilo:{os:o,r}})}
       if(r){const a=W.am?.[o],k=ma('por que')?PREG[ELLAS.includes(o)?'ella':'el']:oVecino(id,o,t1,r,a&&`${a}.`,WIEDZA[o]);if(k)return O(a&&id==='luz'&&!umie(id,k)?`${a}.`:k,{temat:null,bo:'Son muchos años de vernos cada día',hilo:{os:o,r}})}
@@ -179,6 +183,7 @@ export function stworzPytania(G){
     /* własne zajęcie innymi słowami: «¿qué enseñas?», «¿cómo haces el pan?» */
     if(id==='mar'&&ma(/ (pescaste|has pescado|pescas|que pescado) /))return O(TEMAS.ayer.odp.mar[0]);
     if(ma('esta noche')&&ma(/ (haces|vas a hacer|haras) /))return O(`Me acuesto ${W.cama}.`);if(ma(/ me (ensenas|explicas|muestras|acompanas|llevas) /))return O('Ahora no puedo. Luego, si quieres.');if(ma(/ (echas|echais) de menos /))return O('A ratos. Como todo el mundo.');if(ma(/ (que hiciste|que has hecho) /))return O(`${W.trab}.`);
+    if(!os&&ma(/ (cenaste|comiste|desayunaste|has (?:comido|cenado|desayunado)) /)&&/[?¿]/.test(tekst))return O(`${W.come}.`);if(!os&&ma(/ manana /)&&ma(/ (vas|vais) a /)&&!ma('por la manana'))return O(TEMAS.manana.odp[id][0]);
     if(ma('en que trabajas','tu trabajo','a que te dedicas','que haces','trabajas','tu oficio')||ma(/ (ensenas|vendes|haces|coses|mueles|repartes|arreglas|fabricas|cultivas|pescas|cuidas) /)&&(!n||czyje(gole(n.l))===id||ma('que'))&&!(ma('vendes')&&n))return O(`${W.trab}.`,{bo:'Porque alguien tiene que hacerlo. Y se me da bien'});
     if(ma('tu familia','tienes familia','sois familia','vuestra familia'))return O(`${W.fam}.`);
     if(ma('tienes amigos','tienes muchos amigos','tu mejor amigo','tu mejor amiga','tus amigos',/ (cuanta gente|cuantas personas|cuantos habitantes|cuantos vecinos) /))return O(K.todos);
@@ -210,7 +215,7 @@ export function stworzPytania(G){
     {const nz=Object.keys(NARZ).find(x=>ma(NARZ[x][0]));if(nz&&(ma(/ (quien|donde|tienes|tiene|dejas|deja|prestas|presta|prestarme|dejarme|necesito|busco|hay|encontrar|encuentro|dame|quiero|quisiera) /))&&!ma('para que')){const [,u,l,wl,es,on,tw]=NARZ[nz],moje=G.mam?.(nz);
       if(id===wl)return moje?O(tw||`Ya ${l} tienes tú. Cuídame${l} bien.`,{temat:null}):tw?O(on,{temat:null}):{...O(on,{temat:null}),daj:nz};return O(moje?`¿No ${l} llevas tú encima?`:z(es,id,nz),{temat:null,bo:'Porque cada uno tiene lo de su oficio'})}}
     /* chleb i inne rzeczy do kupienia: chleba się w grze nie kupuje, więc nikt go nie obiecuje */
-    if(PAN.wz.test(nt))return O(id==='paco'?PAN.paco[0]:PAN.osoba[id]?.[0]||PAN.otros[0],rzH('tiene','el pan'));
+    if(PAN.wz.test(nt)||ma(/ (?:compr\w+|quiero|dame|quisiera|necesito) (?:\w+ )*pan /)&&!ma('no quiero','aprender','hacer'))return O(id==='paco'?PAN.paco[0]:PAN.osoba[id]?.[0]||PAN.otros[0],rzH('tiene','el pan'));
     if(ma(/ donde (puedo|se puede|podemos) (comer|cenar) /,'donde se come'))return O('Paco tiene pan y Rosa siempre tiene sopa.');if(ma(/ donde (puedo|podemos) (dormir|descansar) /))return O(id==='rosa'?`${W.casa}.`:K.dormir);if(ma(/ donde (puedo|podemos) beber /,/ (quiero|dame|necesito|donde hay) (?:un poco de )?agua /))return O('El agua de la fuente está fresca. Bebe.');
     const own=n&&czyje(gole(n.l)),kupic=ma(/ (comprar|compro|vendes|venden|vende|se vende) /);
     if(n&&(kupic||ma(/ (quien|de quien) /))&&!ma('que es')){if(own)return O(own===id?`${W.trab}.`:VECINO[own].of,{temat:n.l,hilo:own===id?{rz:n.l,r:'tiene'}:{os:own,r:'trabajo'}});if(kupic)return O(MA.kram.has(gole(n.l))?id==='kram'?'Sí, claro que tengo.':K.puesto:/[?¿]/.test(tekst)||pyta?'Eso no lo sé.':'Mira en la plaza.',{temat:n.l})}
@@ -245,6 +250,7 @@ export function stworzPytania(G){
     if(ma('puedo ayudar','puedo ayudarte','te ayudo','necesitas ayuda','quieres ayuda','en que puedo ayudar','hacer para ti','puedo hacer algo'))return O('Qué detalle. Luego te digo, siempre hay algo que hacer.',{lub:.5});
     if(ma('puedes ayudarme','me ayudas','ayuda','ayudame'))return O(lubie<-3?'Hoy no, lo siento.':'Claro. ¿Qué necesitas? Dímelo despacio.',{bo:'Porque otro día me ayudarás tú'});
     if(ma('estoy perdido','estoy perdida','me he perdido'))return O('¿Adónde quieres ir?');
+    /* ocena rzeczy */if(n&&!os&&/[?¿]/.test(tekst)&&ma(/ (es|son|esta|estan) (?:muy )?(buen[oa]s?|ric[oa]s?|bonit[oa]s?|fresc[oa]s?|limpi[oa]s?|tranquil[oa]s?) /)&&!ma('por que','donde','cual','que es'))return O('Pues yo creo que sí.',rzH('como'));
     if(ma('de que color'))return O(n&&!ma(/ tus? /)?'Eso no lo sé.':K.ven);
     /* samo «¿por qué?» pyta o to, co padło przed chwilą; z dalszym ciągiem to nowe pytanie */
     if(/[?¿]/.test(tekst)&&ma(/ (es|son|esta|estan) .*tus? /)&&!ma(/ (que|quien|donde|cuando|cuanto|cuantos|cual|como|por que) /)&&!os)return O('Claro que sí.');
@@ -252,11 +258,13 @@ export function stworzPytania(G){
     if(ma('y tu','y a ti','y usted')){const p=ost.id===id&&ost.pyt;if(p==='gusto'||ma('a ti')){const l=z(Object.keys(W.si),id,rozm);return O(`Me gusta${rz(l).mn?'n':''} ${l}: ${W.si[l]}.`,{temat:l,...rzH('gusta',l)})}return O(`${W.trab}.`)}
     if(/[?¿]/.test(tekst)&&ma(/ (vas|vais) (a la|al|a casa|a misa) /))return O(ma('escuela','clase')&&(mlody(id)||id==='luis')?id==='trini'?'Sí, con Nico.':`${W.trab}.`:'Hoy no.');
     // osoba grająca opowiada
+    if(!/[?¿]/.test(tekst)&&ma(/ (en el paro|en paro|sin trabajo|perdido (?:el|mi) trabajo|me han despedido) /))return O('Vaya. Quédate un poco.',{lub:.3,temat:null,solo:1});
     for(const q of SOBRE_MI)if(!/[?¿]/.test(tekst)&&q.wz.test(nt))return O(q.osoba?.[id]?.[0]||q[mlody(id)?'m':'d'][0],{lub:.2,temat:null});
     if(ma(/ me (gusta|gustan|encanta|encantan) /)&&!/[?¿]/.test(tekst)){const nie=ma(/ no me gustan? /);if(ma('a mi tambien','yo tambien'))return O('Ya tenemos algo en común.',{lub:.3,...rzH('gusta')});if(ma('a mi tampoco'))return O('Ya tenemos algo en común.',rzH('gusta'));const [s,p]=n?lubi(id,n.l):[1,''];return O(`${nie?s?'A mí sí.':'A mí tampoco.':s?'A mí también.':'Pues a mí no mucho.'} ${zd(p)}`,{temat:n?.l,lub:s===!nie|0?.3:0,bo:zd(p).slice(0,-1)||'Porque sí',...rzH('gusta')})}
     if(ma(/ (tambien|tampoco) /)&&w.length<4)return O('Ya tenemos algo en común.');
     if(ma(/ tengo (?:\w+ )?hambre /,/ muer[ot]o? de hambre /,/ muert[oa] de hambre /))return O(id==='paco'||id==='rosa'?'Pues siéntate un rato.':'Ve a ver a Paco. O a Rosa. Nadie sale de ahí con hambre.');
     if(ma(/ estoy (?:\w+ )?(preocupad[oa]|nervios[oa]|enfadad[oa]|aburrid[oa]|regular) /)&&!ma(/ no estoy /))return O('Vaya. Quédate un poco.',{lub:.2,solo:1});if(!pyta&&ma(/ voy (a la|al|a una?|a casa de) /))return O(K.idea);
+    if(ma(/ (muero|muert[oa]) de sed /))return O('El agua de la fuente está fresca. Bebe.');
     if(ma(/ tengo (?:\w+ )?sed /))return O('El agua de la fuente está fresca. Bebe.');if(ma(/ tengo (?:\w+ )?frio /))return O('Entra un rato donde haya fuego.');if(ma(/ tengo (?:\w+ )?calor /))return O('Busca la sombra.');if(ma(/ tengo (?:\w+ )?prisa /))return O('Hasta luego. Vuelve cuando quieras.');
     if(ma(/ (estoy|me siento) (?:muy )?bien /,/^ (muy )?bien $/))return O('Me alegro.',{lub:.2});
     if(ma(/ (hola|buenos dias|buenas tardes|buenas noches|buenas) /)&&w.length<5)return O(cz(POWITANIE(h)+'.','¿Qué tal?',.6),{pyt:'estado'});
