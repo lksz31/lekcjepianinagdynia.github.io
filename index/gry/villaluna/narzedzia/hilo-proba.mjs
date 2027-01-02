@@ -258,6 +258,11 @@ mar: ¿Cuántos años tiene Paco? > Cincuenta. / ¿Y tú? => ¿Cuántos años ti
 pedro: ¿Dónde vive Luis? / ¿y tú? => ¿Dónde vives?
 luis: ¿Cómo se dice dom en español? / ¿Y kot? => ¿Cómo se dice kot en español? / y okno => ¿Cómo se dice okno en español?
 luis: ¿Qué significa pueblo? / ¿Y plaza? => ¿Qué significa plaza?
+maria: ¿Tienes hijos? / ¿Y hermanos? => ¿Tienes hermanos?
+rosa: ¿Tienes hijos? / ¿Y Paco? => ¿Paco tiene hijos? / ¿y luis? => ¿Luis tiene hijos? / ¿Dónde vive? => ¿Dónde vive Luis?
+paco: estás casado / y maria => ¿María está casada? / y luis => ¿Luis está casado?
+luis: ¿Cómo eres? / ¿Y Pedro? => ¿Cómo es Pedro?
+ines: ¿Cómo es Luis? / ¿Y tú? => ¿Cómo eres?
 salva: ¿Dónde está la playa? / ¿Y el puerto? => ¿Dónde está el puerto? / ¿Y los baños? => ¿Dónde están los baños?
 kram: ¿Cuánto cuesta el melón? / ¿Y las naranjas? => ¿Cuánto cuestan las naranjas?
 kram: ¿Tienes pan? / ¿Y huevos? => ¿Tienes huevos? / ¿Y leche? => ¿Tienes leche?
