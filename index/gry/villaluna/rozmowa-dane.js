@@ -265,10 +265,10 @@ export const SUELTAS=[
  {id:'barca',quien:'mar',wz:/ de que color es (?:tu|la|el) (?:barca|barco) /,odp:p('Mi barca es azul, con el borde blanco.','Moja łódka jest niebieska, z białą burtą.')}];
 
 export const SOBRE_MI=[
- {id:'profesor',wz:/ (?:soy (?:un |una )?(?:profesora?|maestr[oa])|trabajo (?:de|como) (?:profesora?|maestr[oa])) /,
+ {id:'profesor',wz:/^(?!.* no ).* (?:soy (?:un |una )?(?:profesora?|maestr[oa])|trabajo (?:de|como) (?:profesora?|maestr[oa])) /,
   d:p('El maestro de aquí es Luis.','Tutejszym nauczycielem jest Luis.'),m:p('Mi maestro es Luis.','Moim nauczycielem jest Luis.'),
   osoba:{luis:p('¡Entonces somos colegas!','To jesteśmy po fachu!')}},
- {id:'estudiante',wz:/^(?!.* no ).* (?:soy (?:un |una )?estudiante|estudio |estoy estudiando |voy a la universidad) /,
+ {id:'estudiante',wz:/^(?!.* no ).* (?:soy (?:un |una )?estudiante|estudio|estoy estudiando|voy a la universidad) /,
   d:p('Pues aquí vas a aprender mucho.','To tutaj dużo się nauczysz.'),m:p('¿Tú también tienes deberes?','Ty też masz zadania domowe?')},
  {id:'sanidad',wz:/ (?:soy (?:un |una )?(?:medic[oa]|enfermer[oa]|doctora?)|trabajo (?:de|como) (?:medic[oa]|enfermer[oa])|trabajo en un hospital) /,
   d:p('¡Qué bien! Aquí no hay médico.','Świetnie! Tu nie ma lekarza.'),m:p('¿Pones inyecciones?','Robisz zastrzyki?')},
