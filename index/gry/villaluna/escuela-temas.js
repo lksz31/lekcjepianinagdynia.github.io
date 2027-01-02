@@ -388,6 +388,8 @@ T('subjuntivo','el subjuntivo','subjuntivo: życzenia i wątpliwości','el subju
 export const INNY=/\b(otro|distinto|diferente|nuevo) tema\b|\btema (distinto|diferente|nuevo)\b|\bcambi\w+ (de |el )?tema\b|\b(hablar|hablamos|hable|hablemos|habla|clase|leccion|dar|hacer|aprender|estudiar)\b.*\b(otra cosa|otro tema|otras cosas)\b/,
   NAZWA=/\b(clase|leccion|pizarra|tema|verbos?|gramatica|subjuntivo|imperativo|preterito|imperfecto|complementos?|reflexivos?|diminutivos?|plural(es)?|excepciones)\b/,
   CHCE=/\b(hablar|hablamos|hable|hablemos|hablas|habla|quiero|queremos|queria|podemos|puedes|puede|me gustaria|explic\w+|ensen\w+|aprend\w+|estudi\w+|practic\w+|repas\w+|hoy|manana)\b/;
+/* «Mi hija estudia gramática», «En el pasado vivía en…», «Mi profesora explica el subjuntivo»: opowieść, a nie prośba o temat */
+export const OPOWIADA=/^(?:(?:y|pero|hoy|ayer|antes|ahora|a veces) )*(?:mis?|tus?|sus?|ell[oa]s?|ella|en el|en mi|cuando|ayer) /;
 /* ---------- rozmowa o zmianie tematu ---------- */
 export const PIDE={es:'¿Podemos hablar de otra cosa en clase?',pl:'Czy na lekcji możemy porozmawiać o czymś innym?',tem:['otro tema en clase','inny temat lekcji','']};
 export const ELIGE=[['¿Otro tema? Claro. ¿De qué queréis que hable?','Inny temat? Jasne. O czym mam mówić?'],['Bueno, el plan no se va a enfadar. ¿De qué hablamos?','No dobrze, plan się nie obrazi. O czym rozmawiamy?'],['Un maestro también se cansa de su plan. ¿Qué te apetece?','Nauczyciel też się męczy własnym planem. Na co masz ochotę?']];

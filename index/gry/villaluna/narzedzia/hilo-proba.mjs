@@ -174,14 +174,21 @@ async function olowki(){const {Rozum}=await import(pathToFileURL(path.join(TU,'s
   wynik('poprawki: ołówek i głos',n-b.length,n,100,b)}
 
 /* ---------- zwierzęta i lalka w nici, zgodny temat dymka, imię ---------- osoba: zdanie > odpowiedź / dalsze pytanie => pełne pytanie albo gotowa kwestia; = nie o zwierzęciu */
-const BICHOS=`maria: ¿Tienes animales? > Tengo vacas y poco tiempo. / ¿Cómo se llaman? => ¿Cómo se llaman tus vacas? / ¿Cuántos años tienen? => Eso no lo sé. / ¿Dan leche? => Mucha leche. Y con música, todavía más. / ¿Dónde duermen? => Al lado del establo. Así las oigo.
+const BICHOS=`maria: ¿Tienes animales? > Tengo vacas y poco tiempo. / ¿Cómo se llaman? => ¿Cómo se llaman tus vacas? / ¿Cuántos años tienen? => ¿Cuantos anos tienen las vacas? / ¿Dan leche? => Mucha leche. Y con música, todavía más. / ¿Dónde duermen? => Al lado del establo. Así las oigo.
 pedro: ¿Tienes perro? > Esa gallina ha visto más mundo que yo. / ¿Cómo se llama? => Eso no lo sé. / ¿Muerde? => Pues no lo sé. / ¿Da huevos? => Claro que sí.
 paco: Me gustan los gatos > A mí también. / y cómo se llaman => ¿Cómo se llaman tus gatos? / muerden => Eso no lo sé.
 trini: ¿Tienes una muñeca? > Sí, claro que tengo. / ¿Cómo se llama? => ¿Cómo se llama tu muñeca? / ¿Cómo está? => Pepa está bien, pero hoy no quiere cenar.
 rosa: Tengo un perro > ¿Y cómo se llama tu perro? / ¿Cuántos años tiene? => Eso no lo sé. / ¿Dónde vive Luis? => = / ¿Cuántos años tiene? => ¿Cuántos años tiene Luis?
 luis: ¿Tienes animales? > No. Tengo alumnos. / ¿Muerden? => =
 ines: ¿Dónde vive Paco? > Encima de la panadería. / ¿Cuántos años tiene? => ¿Cuántos años tiene Paco?
-maria: ¿Tienes vacas? > Mis dos vacas y un hermano en la ciudad. / ¿Es tarde? => = / ¿Te gusta el mar? => = / ¿Qué hora es? => =`;
+maria: ¿Tienes vacas? > Mis dos vacas y un hermano en la ciudad. / ¿Es tarde? => = / ¿Te gusta el mar? => = / ¿Qué hora es? => =
+benito: ¿Tienes hijos? > Dos, Nico y Trini. / ¿Cuántos años tienen? => ¿Cuantos años tienen tus hijos? / ¿Qué les gusta? => ¿Que les gusta a tus hijos? / ¿Muerden? => =
+benito: ¿Qué le gusta a Trini? > Le gustan las flores y su muñeca. / ¿Cuántos años tiene? => ¿Cuántos años tiene Trini?
+luis: ¿Cuántos alumnos tienes? > No lo sé. Nunca los cuento. / ¿Cómo se llaman? => ¿Como se llaman tus alumnos?
+quique: ¿Tienes un perro? > Tengo un perro. Se llama Bruno. / ¿Muerde? => ¿Muerde Bruno? / ¿Cuántos años tiene? => ¿Cuantos anos tiene Bruno?
+rosa: ¿Conoces a Bruno? > Cuando dejo la olla, mueve la cola y no ladra. / ¿Cómo es? => ¿Quién es Bruno? / ¿Qué come? => ¿Que come Bruno?
+salva: ¿Tienes palomas? > Sí, claro que tengo. / ¿Cómo son? => ¿Como son las palomas? / ¿Cuántos años tienen? => Eso no lo sé.
+paco: ¿Tienes hijos? > No tengo hijos. / ¿Cómo se llaman? => =`;
 const ZGODNE=`¿Cómo se llaman? | ¿Cómo se llama este sitio? | 0
 ¿Cómo se llama la gallina? | ¿Cómo se llama este sitio? | 0
 ¿Cómo se llama el gato? | ¿Cómo se llama este sitio? | 0
@@ -196,10 +203,50 @@ async function bichos(){const {stworzPytania}=await gra('pytania.js'),{stworzSlo
   const {toSamoImie}=await gra('imie-gracza.js'),l=IMIONA_.split('/').map(x=>x.split(' ')),c=l.filter(([x,y,m])=>+toSamoImie(x,y)!==+m).map(x=>x.join(' '));wynik('imię: inne wchodzi, przekręcone nie',l.length-c.length,l.length,100,c)}
 
 /* ---------- prośba czy opowieść ---------- trzecia osoba brzmi jak rozkaz: «Mi gata duerme» to nie «¡Duerme!» (peticiones-dane.js) */
-const OPISY='Mi gata duerme todo el día/Mi perro duerme conmigo/Duerme todo el día/Duermo mucho/¿Duermes bien?/Mi hermano canta muy bien/Mi hija baila/Ella salta mucho/¿Cantas en la iglesia?/¿Bailas bien?/Mi padre carga cajas/El tren para aquí/Mi madre espera en casa/Mi abuela se calla siempre/Luis canta bien/El barco gira/Hoy mi hija canta en la escuela/No canta/La gente baila en la plaza/Mi perro corre/Nadie canta/Él canta mucho/La gata de mi madre duerme aquí/Por la noche mi abuelo canta/Mi amiga sonríe siempre',
- PROSBY='Canta/Canta algo/¿Me cantas algo?/Baila/¿Bailas?/¿Bailas conmigo?/¡Salta!/Salta, por favor/¿Puedes cantar?/Duerme/Duérmete ya/Siéntate/Cállate/Corre/Un aplauso/Una sonrisa/Espera aquí/Espérame/Ven aquí/¿Me enseñas la torre?/¿Me llevas al puerto?/Ve a la plaza/La caja, cógela/Paco, baila/Ayúdame/Levanta la mano/¿Levantas la mano?/Da una vuelta/Lleva esta caja/Por favor, canta/¿Cantas algo?/Oye, espera/Carga la caja';
-async function prosby(){const {opisuje,zwyczaj,GESTOS,SLOWNE,W}=await gra('peticiones-dane.js'),goly=t=>` ${H.goly(t)} `,pr=t=>{const g=goly(t);return!opisuje(g,t,'paco',['paco','luis','maria'])&&(GESTOS.some(q=>q.r.test(g)&&!zwyczaj(g,q.r))||SLOWNE.some(([r])=>r.test(g)&&!zwyczaj(g,r))||['espera','ir','coge','carga','aqui','lleva','senala','ayuda'].some(k=>W[k].test(g)))};
-  const o=OPISY.split('/'),p=PROSBY.split('/'),a=o.filter(pr),b=p.filter(t=>!pr(t));wynik('opowieść nie jest prośbą',o.length-a.length,o.length,100,a);wynik('prośby zostają prośbami',p.length-b.length,p.length,100,b)}
+const OPISY=`Mi gata duerme todo el día/Mi perro duerme conmigo/Duerme todo el día/Duermo mucho/¿Duermes bien?/Mi hermano canta muy bien/Mi hija baila/Ella salta mucho/¿Cantas en la iglesia?/¿Bailas bien?/Mi padre carga cajas/El tren para aquí/
+Mi madre espera en casa/Mi abuela se calla siempre/Luis canta bien/El barco gira/Hoy mi hija canta en la escuela/No canta/La gente baila en la plaza/Mi perro corre/Nadie canta/Él canta mucho/La gata de mi madre duerme aquí/
+Por la noche mi abuelo canta/Mi amiga sonríe siempre/No entiendo la palabra silencio/Me gusta el silencio/Aquí hay mucho silencio/Qué silencio hay aquí/El silencio me da miedo/¿Qué significa silencio?/Necesito silencio para dormir/
+Hoy hay silencio en la plaza/Mi calle es tranquila y hay silencio/La casa está en silencio/Quique duerme poco/Mi bebé duerme ahora/Trini duerme en casa/Cuando mi hijo duerme, leo/Mi marido ronca y duerme/
+Me gusta ver cómo duerme mi gata/Creo que Nico duerme mal/Mi gato solo duerme y come/Duermo ocho horas/No puedo dormir/Quiero dormir/Mi abuelo se duerme en la silla/Me gusta la gente que canta/Mi hermana canta en un coro/
+Yo canto muy mal/Me gusta cuando canta mi madre/Por la mañana canta un pájaro/Aquí canta todo el mundo/Creo que canta bien/Un gallo canta cerca de mi casa/No sé cantar/Siempre canta la misma canción/Mi prima baila flamenco/
+Me encanta bailar/Yo bailo los sábados/Conozco a una chica que baila muy bien/Los sábados mi madre baila/Nunca baila nadie/Mi perro salta mucho/El niño salta en la cama/Mi gato salta por la ventana/El agua salta/
+Veo un pez que salta/La rueda gira/El molino gira con el viento/La tierra gira/Me gusta ver cómo gira el molino/He dado una vuelta por el pueblo/Quiero dar una vuelta por el pueblo/Mi abuelo da una vuelta cada día/
+Voy a dar una vuelta/Mi hermano corre todos los días/Nico corre mucho/Veo a un niño que corre/La gente aplaude/Merece un aplauso/Después del concierto hay un aplauso/El público aplaude mucho/Mi vecino nunca saluda/
+Aquí todo el mundo saluda/Mi madre te saluda/Mi bebé sonríe/Tienes una sonrisa bonita/Me gusta la gente que sonríe/Trini se ríe mucho/Mi hija ríe siempre/Mi hermana siempre levanta la mano en clase/El niño levanta la mano/
+Me duele la mano/Mi gato levanta la pata/Mi mujer me espera en casa/El tren no espera/Hay una larga espera/La espera es larga/Mi amigo espera en la plaza/No me gusta la gente que espera/Alguien me espera allí/El autobús para aquí/
+Es un regalo para ti/Esto es para mí/Compro pan para la cena/Trabajo para comer/Estudio español para viajar/Mi niño está muy quieto/Siempre llego tarde y alguien me espera/El camino va al lago/Me gusta el camino del faro/
+Mi padre ve la televisión/Mi madre ve el mar desde casa/Se ve el faro desde aquí/Ve mal sin gafas/Mi hijo anda despacio/Mi abuela anda por la playa/Mi perro anda por la plaza/Ayer vimos el faro/Vamos a la playa todos los veranos/
+Mis padres y yo vamos al mercado los domingos/Mañana vamos al faro/A veces vamos al lago/Nosotros vamos a la iglesia/Busco trabajo/Busco a mi hermana/He visto una gaviota/No he visto el faro/Quiero ver el mar/
+Quiero ver a mi familia/Hay una gaviota en el puerto/Mi padre lleva sacos al molino/Mi madre lleva una caja/Llevo una caja/Tengo que llevar una caja a casa/Toma café todos los días/Mi padre toma café/Toma mucho café/
+Carmen toma el sol/Compro sal y aceite/Mi abuelo carga sacos de harina/El barco lleva madera/Lleva muchas cosas en la bolsa/Quiero comprar una silla/La silla es vieja/La madera pesa mucho/Estoy leyendo un libro de cosas/
+Mi mano está fría/Necesito ayuda con el español/Necesito tu ayuda/Mi vecino ayuda a todos/Me gusta ayudar/El precio sube cada año/El mar sube por la noche/La luna sube despacio/El pan sube en el horno/Mi hija pone la mesa/
+Me gusta subir al faro/Quiero subir al faro/Ayer subí a la torre/Mi hermano aparta la silla/Necesito un permiso de trabajo/Tengo permiso/Es todo muy bonito/Eso es todo lo que sé/Aquí es todo más caro/Mi tía vuelve a casa mañana/
+Hoy tengo clase de español/Quiero aprender los verbos/Mi clase es a las nueve/Ayer hubo clase/El tema es difícil/Me gusta hablar del pasado/En el pasado vivía en Varsovia/Mis deseos son simples/Mañana quiero hablar con mi madre/
+Hoy quiero comer otra cosa/Tengo un secreto/El futuro me da miedo/Quiero hablar de mi futuro/Mi hija estudia gramática/Mi vecina me dijo adiós/Ayer dije adiós a mi amiga/No me gusta decir adiós/Mi amigo se va mañana/Me voy a casar/
+Me voy de vacaciones en agosto/Mi hijo se fue ayer/Hasta mañana no llueve/Nos vemos cada domingo/Me voy a comprar una casa/Ya me voy acostumbrando/El silencio de la noche me gusta/En el bosque hay silencio y paz/
+Sin silencio no puedo leer/Después del ruido, silencio/Mis vecinos no callan nunca/Mi madre calla cuando está triste/¿Quién canta hoy?/Oigo que alguien canta/Canta muy bien tu hermana/Mi tía canta y baila/Ese señor canta fatal/
+La radio canta toda la noche/Me despierta un gallo que canta/A mi hijo le gusta cuando canto/El perro de mi vecino corre y salta/Mi corazón salta de alegría/Se corre mucho en Madrid/El agua corre por la calle/El tiempo corre/
+Mi sobrina gira como una bailarina/A la derecha gira el coche/Nadie aplaude en la iglesia/Oigo un aplauso lejos/Con una sonrisa todo es más fácil/Ella tiene la sonrisa de su madre/Mi jefe no da permiso/Pido permiso para entrar/
+No tengo permiso de conducir/El paso es estrecho/Hay un paso de cebra/El niño da un salto/Mi abuela da palmas/Desde aquí se ven los barcos/Mis ojos no ven bien/Mis padres me ven/Los gatos ven de noche/Mi hijo no ve bien/
+Mi madre anda mucho/Anda mal del estómago/La gente camina por la playa/El camino sube a la montaña/El barco vuelve por la tarde/Mi marido vuelve a casa a las seis/He venido andando hasta aquí/Nunca para quieto/La lluvia no para/
+Mi reloj para a veces/Mi hija está quieta/Un regalo para mi madre/Mi abuela espera una carta/Mi perro me espera en la puerta/La mujer empuja el carro/El caballo lleva sacos/Mi hermana lleva gafas/Ese hombre lleva una silla/
+Inés lleva cartas/Este tren lleva madera/Mi madre pone la mesa y mi padre quita los platos/El sol baja al mar/La niña coge flores/Mi primo coge el autobús/Mi abuelo toma sopa/Mi hermana señala el mar/Mi amiga abre la ventana/
+La tienda abre a las nueve/La tienda cierra los domingos/El panadero saluda con la mano/Le doy la mano a mi hijo/Los niños ríen en la calle/Mi madre ríe poco/En mi casa nadie duerme/¿Tu perro duerme aquí?/¿Dónde duerme tu gato?/
+¿Cuándo duerme Paco?/Siempre duerme con la luz/Duerme mucho mi hija/La ciudad duerme/Quiero dormir un rato/Ayer bailé toda la noche/Canté en la ducha/Salté del barco/El libro está quieto en la mesa/No me gusta esperar/
+Estoy esperando a mi amiga/Estamos de vacaciones y vamos al mar/Mi hermano y yo vamos al colegio/Siempre vamos a pie/En verano vamos al lago/Ayer estuve en la torre/Veo la torre desde casa/La torre es alta/Vivo cerca del puerto/
+Mi casa está lejos/Aquí la gente no corre/Me han dicho que Luis canta/Mi vecina del tercero canta ópera/En la plaza hay gente que baila/El mecánico empuja el coche/Mi hijo levanta el brazo/Carga mucho trabajo mi padre/
+El camión descarga en la plaza/Mi suegra apunta todo/Mi abuelo cierra los ojos y escucha`,
+ PROSBY=`Canta/Canta algo/¿Me cantas algo?/Baila/¿Bailas?/¿Bailas conmigo?/¡Salta!/Salta, por favor/¿Puedes cantar?/Duerme/Duérmete ya/Siéntate/Cállate/Corre/Un aplauso/Una sonrisa/Espera aquí/Espérame/Ven aquí/¿Me enseñas la torre?/
+¿Me llevas al puerto?/Ve a la plaza/La caja, cógela/Paco, baila/Ayúdame/Levanta la mano/¿Levantas la mano?/Da una vuelta/Lleva esta caja/Por favor, canta/¿Cantas algo?/Oye, espera/Carga la caja/Silencio/¡Silencio, por favor!/
+Cállate un momento/Canta, por favor/Duérmete/Siéntate, por favor/Baila conmigo/Salta/¿Puedes saltar?/Gira/Date la vuelta/Aplaude/Un aplauso, por favor/Saluda/Sonríe/Una sonrisa, por favor/Cierra los ojos/Ven conmigo/Sígueme/
+Espera un momento/Quédate aquí/Llévame a la plaza, por favor/Vamos al faro/Señala el faro/Déjame pasar/Con permiso/Hola, baila/Oye, canta una canción/Bueno, pues canta/Por favor, baila un poco/Ahora salta/Hola Paco, baila/
+Paco, salta/Silencio un momento/Chicos, silencio/Calla, por favor/Canta una canción de tu pueblo/Anda, canta/Venga, baila/Vale, entonces salta/Duerme un poco/Siéntate aquí/Ríete/Da palmas/Cierra los ojos un momento/
+Levanta los brazos/Di hola/Aparta/Aparta, por favor/Perdona, no puedo pasar/Quiero pasar/Permiso/Espera aquí un momento/Ven/Ven un momento/Paco, ven aquí/Acompáñame al faro, por favor/Por favor, llévame al molino/
+Vamos a la iglesia/¿Vamos al puerto?/Corre a la plaza/Ve al molino, por favor/Estoy perdida, ¿me llevas al puerto?/Estoy perdida me llevas al puerto/¿Puedes girar?/Gira otra vez/Salta más alto/Ayúdame con esto/
+Hola, ¿me acompañas a la playa?/Necesito que me lleves al puerto`;
+/* te trzy wzory gra sprawdza jeszcze razem z miejscem albo rzeczą */const PELNA=/ (?:esperame|espera|quedate|ayudame|torre|faro|caja) /;
+async function prosby(){const {opisuje,zwyczaj,GESTOS,SLOWNE,W}=await gra('peticiones-dane.js'),goly=t=>` ${H.goly(t)} `,pr=t=>{const g=goly(t);return!W.pyta.test(g)&&!opisuje(g,t,'paco')&&(GESTOS.some(q=>q.r.test(g)&&!zwyczaj(g,q.r))||SLOWNE.some(([r])=>r.test(g)&&!zwyczaj(g,r))||['paso','aqui','sigue','lleva','llevaM','ir','empuja','descarga','carga','coge'].some(k=>W[k].test(g))||['espera','senala','ayuda'].some(k=>W[k].test(g))&&PELNA.test(g))};
+  const o=OPISY.split(/\/\n?/),p=PROSBY.split(/\/\n?/),a=o.filter(pr),b=p.filter(t=>!pr(t));wynik('opowieść nie jest prośbą',o.length-a.length,o.length,100,a);wynik('prośby zostają prośbami',p.length-b.length,p.length,100,b)}
 
 /* ---------- pytania z własną podpowiedzią ---------- typ: odpowiedzi | próby, po których wolno podpowiedzieć; OBCE_WSI nie dostaje ani jednego, ani drugiego */
 const WSI=`hora: Son las cinco / Las tres y media / Es la una / creo que son las doce / Mediodía / tengo las cinco / son las cinco, Paco / No lo sé / No tengo reloj | Es tarde / Muy temprano / Es de noche / Son las…
