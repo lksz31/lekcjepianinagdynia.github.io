@@ -4,7 +4,7 @@
    P.vue[słowo] = [n – ile razy z rzędu się udało, od – od kiedy wolno zapytać (godziny gry), ms – kiedy ostatnio naprawdę, 1 – trudne];
    P.vueC – kiedy padło ostatnie pytanie (prawdziwy czas). Wszystko należy do osoby, więc we dwoje każdy ma swoje słowa.
    Pytania zadaje i rozstrzyga preguntas.js (typ 'vue'), tak jak inne pytania sąsiadów. Zdania: vuelven-dane.js; lekcje wracają w repaso.js. */
-import {czas} from './silnik.js';
+import {czas} from './silnik.js';import {celuje} from './hilo.js';
 import {OLVIDA,OLVIDA_,CONFUNDE,MIRA_,MIRA_OK,HACE,HAGO,BIEN,BIEN_TARDE,BIEN_CONF,BIEN_HACE,BIEN_HAGO,NO_ES,SI_ES,PISTA,PISTA_NOSE,TAMBIEN,YA,YA_HACE,YA_HAGO} from './vuelven-dane.js';
 const {hypot,atan2,sin,cos,atan,tan,min,max,abs,floor}=Math;
 /* przerwa w dniach gry po n udanych powrotach; dzień gry trwa pół godziny, więc liczy się też prawdziwa doba (tak samo jak w repaso.js) */
@@ -74,8 +74,8 @@ export function stworzVuelven(G){
   const koniec=(V,v)=>{wynik(V.es,v);if(pytam)G.opusc(pytam.id);pytam=null};
   function odpowiedz(V,teksty,luz){const w=(t,o)=>({es:F(t,V,o)[0],lub:0}),hago=V.typ==='hago',hace=V.typ==='hace';
     for(const t of teksty)if(pada(V,t)){const po=V.pr>0;koniec(V,po?1:2);return{...w(los(V.dobrze||(hago?BIEN_HAGO:hace?BIEN_HACE:po?BIEN_TARDE:V.typ==='conf'?BIEN_CONF:BIEN))),lub:.4,kon:1}}
-    const t=teksty[0],g=' '+bez(t).replace(/[^a-zñ¿? ]+/g,' ').replace(/\s+/g,' ').trim()+' ',nw=NIEWIE.test(g)||/ (?:como se (?:llama|dice)|que es eso) /.test(g.replace(/[¿?]/g,' ')),tem=G.tematy(t).find(q=>q.r!=='n'&&rodzajnik.test(q.l))?.l,x=tem&&g.trim().split(' ').length<7?tem:null;
-    if(!nw&&INNE.test(g))return null;
+    /* zdanie o czymś innym to nie jest próba odgadnięcia słowa: bez podpowiedzi, słowo czeka dalej */const t=teksty[0],g=' '+bez(t).replace(/[^a-zñ¿? ]+/g,' ').replace(/\s+/g,' ').trim()+' ',nw=NIEWIE.test(g)||/ (?:como se (?:llama|dice)|que es eso) /.test(g.replace(/[¿?]/g,' ')),tem=G.tematy(t).find(q=>q.r!=='n'&&rodzajnik.test(q.l))?.l,x=tem&&g.trim().split(' ').length<7?tem:null;
+    if(!nw&&(INNE.test(g)||!(V.typ==='conf'&&(NIE.test(g)&&g.trim().split(' ').length<4||TAK.test(g)))&&!celuje('vue',t)))return null;
     if(V.typ==='conf'&&!V.pr&&!nw){if(NIE.test(g)&&!x)return w(NO_ES);if(TAK.test(g)||x===V.m){V.pr=1;return w(SI_ES)}}
     if(!nw&&!x&&!luz)return null;
     if(V.pr++){koniec(V,0);return{...w(los(V.ya||(hago?YA_HAGO:hace?YA_HACE:YA))),kon:1}}

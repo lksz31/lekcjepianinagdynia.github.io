@@ -1,7 +1,7 @@
 /* Próba nici rozmowy bez przeglądarki (hilo.js, preguntas.js): node narzedzia/hilo-proba.mjs [część]
    części: akt (co wypowiedź robi), dymki (wybór tematu u 19 mieszkańców), questy (odpowiedzi ze scen wybierają same siebie),
    pytania (72 pytania mieszkańców: dobre odpowiedzi muszą przejść, obce nie), czesci (kilka myśli w jednym zdaniu), nic („¿y su hermana?”).
-   Bez nazwy części idą wszystkie, razem kilka sekund. Kończy kodem 1, gdy coś nie trzyma progu. GADAJ=1 wypisuje każdy błąd.
+   wsi (pytania z własną podpowiedzią: «¿Tienes hora?»). Bez nazwy części idą wszystkie, razem kilka sekund. Kończy kodem 1, gdy coś nie trzyma progu. GADAJ=1 wypisuje każdy błąd.
    Zdania są tu napisane osobno, nie z rozmowy.txt: reguły mają działać na tym, czego nie widziały. */
 import fs from 'fs';import path from 'path';import {fileURLToPath,pathToFileURL} from 'url';import {registerHooks} from 'module';
 const TU=path.dirname(fileURLToPath(import.meta.url)),GRA=path.join(TU,'..');
@@ -132,6 +132,24 @@ async function pytania(){const {PYTANIA_DO}=await gra('preguntas-dane.js');await
   {let ile=0;const b=[];for(const [id,q] of Q)for(const t of D[`${id}:${q.k}`]||[]){ile++;const o=pytaj(id,q,t);if(!o)b.push(`${id}: ${q.q[0]} – «${t}» nie jest odpowiedzią`);else if(GADAJ==='2')console.log(`${id}: ${q.q[0]} – ${t} – ${o}`)}wynik('pytania: dobre odpowiedzi',ile-b.length,ile,100,b)}
   {let ile=0;const b=[];for(const [id,q] of Q)for(const t of OBCE){ile++;const o=pytaj(id,q,t);if(o)b.push(`${id}: ${q.q[0]} – «${t}» → ${o}`)}wynik('pytania: obce zdania nie są odpowiedzią',ile-b.length,ile,97,b)}}
 
+/* ---------- pytania z własną podpowiedzią ---------- typ: odpowiedzi | próby, po których wolno podpowiedzieć; OBCE_WSI nie dostaje ani jednego, ani drugiego */
+const WSI=`hora: Son las cinco / Las tres y media / Es la una / creo que son las doce / Mediodía / tengo las cinco / son las cinco, Paco / No lo sé / No tengo reloj | Es tarde / Muy temprano / Es de noche / Son las…
+szuka: Está en la plaza / En el puerto / Sí, en el molino / lo he visto en la plaza / la torre / ¿En la plaza? / No lo he visto / No / No sé / Sí | En mi casa / Detrás de la iglesia / Con Paco
+barco: Sí, cajas / Hay cajas / Está vacío / madera / No / No hay nada / Sí / No lo sé |
+puesto: Tomates / Tiene naranjas / naranjas y limones / He visto tomates / No lo sé |
+mira: Azul / son azules / rojo y blanco / no lo sé / creo que es verde |
+vue: el martillo / es un martillo / se llama cesta / una mesa / no lo sé |`;
+const OBCE_WSI=`Me encanta la playa | Hoy he dormido mal | No quiero hablar | Nunca como carne | No me gusta el pan | Tengo tres hermanos | Vivo con dos gatos | He dormido ocho horas | Quiero dos panes | Voy a la plaza | Mi casa es azul | Me gusta el azul | Tengo mucho trabajo | Aprendo español | Hoy hace mucho calor | No muy bien | ¿Dónde está la plaza? | ¿Te gusta la playa? | Vivo en Polonia | Mi hermano vive en el puerto | La plaza es muy bonita | Quiero comprar una vela`.split(' | ');
+async function wsi(){const D=await gra('preguntas-dane.js'),{stworzPreguntas}=await gra('preguntas.js'),{stworzPytania}=await gra('pytania.js'),{stworzSlownik}=await gra('slownik.js'),{stworzVuelven}=await gra('vuelven.js'),{LUDZIE}=await gra('dane.js');
+  const S={dz:3,h:17},P={preg:undefined,pocz:{},slowa:{'el martillo':'młotek'}},npc=Object.fromEntries(Object.keys(LUDZIE).map(k=>[k,{x:0,z:0,y:0,h:1}])),ja={x:90,z:90,k:0,y:0},Slownik=stworzSlownik(()=>[['el martillo','młotek'],['la cesta','kosz'],['la mesa','stół'],['la playa','plaża'],['el tomate','pomidor'],['la naranja','pomarańcza'],['el limón','cytryna'],['el pan','chleb'],['la madera','drewno']],{}),Pyt=stworzPytania({dz:()=>3,Slownik,LUDZIE,npc,ja,cele:()=>[],h:()=>17,lubi:()=>0,naHiszp:()=>null,drzwi:()=>null,dop:()=>[],mam:()=>false,pogoda:()=>({})});
+  const vue=stworzVuelven({P,S:()=>S,npc,ja,LUDZIE,Slownik,zapisz(){},opusc(){},trafia:()=>null,tematy:t=>Pyt.tematy(t),cele:()=>[],tajne:()=>false});
+  const pr=stworzPreguntas({P,S:()=>S,npc,ja,LUDZIE,vuelven:()=>vue,Pytania:()=>Pyt,corro:{poziom:()=>0},lubGo(){},zapisz(){},zrob(){},potem(){},dostan(){},otwarte:()=>false,celPracy:()=>null,drzwi:()=>({x:0,z:0}),godzina:()=>'Las cinco',naStraganie:()=>true,ladunek:()=>true});
+  const X={hora:[{q:D.HORA[0]},{q:D.HORA[1]}],szuka:[{q:D.SZUKA[0].slice(2),o:'pedro'}],barco:D.BARCO.map(q=>({q})),puesto:[{q:D.PUESTO[0]}],mira:D.MIRA.filter(m=>/color/.test(m.q[0])).map(m=>({q:m.q,k:m.k})),vue:[{V:{es:'el martillo',typ:'cosa',pr:0},q:['¿Cómo se llama eso?','']}]},tip=new RegExp([D.HORA_R.jeszcze,D.SZUKA_R.nieznam].map(t=>t.slice(0,18).replace(/[.?¿]/g,'.')).join('|'));
+  const pytaj=(typ,x,t)=>{pr.ustawTest('paco',null,{typ,...x,...(x.V?{V:{...x.V}}:{})});return(pr.slysz('paco',[t])||pr.luzno('paco',t))?.es||null};
+  let ile=0,ileO=0;const b=[],o=[];for(const w of WSI.split('\n')){const [typ,r]=w.split(': '),[d,p]=r.split('|').map(q=>q.split(' / ').map(x=>x.trim()).filter(Boolean));
+    for(const x of X[typ]){for(const [l,pr1] of [[d,0],[p,1]])for(const t of l){ile++;const a=pytaj(typ,x,t);if(!a||!!pr1!==tip.test(a))b.push(`${typ}: ${x.q[0]} – «${t}» → ${a}`);else if(GADAJ==='2')console.log(`${typ}: «${t}» → ${a}`)}for(const t of OBCE_WSI){ileO++;const a=pytaj(typ,x,t);if(a)o.push(`${typ}: ${x.q[0]} – «${t}» → ${a}`)}}}
+  wynik('pytania z podpowiedzią: odpowiedzi i próby',ile-b.length,ile,100,b);wynik('pytania z podpowiedzią: mowa o czymś innym zostaje bez podpowiedzi',ileO-o.length,ileO,100,o)}
+
 /* ---------- kilka myśli w jednym zdaniu ---------- zdanie | części rozdzielone ukośnikiem | to, na co mieszkaniec odpowiada („=” całe zdanie) */
 const MYSLI=`Hola, soy Ola, ¿dónde está Paco? | Hola/soy Ola/¿dónde está Paco? | ¿dónde está Paco?
 hola soy marta dónde está el molino | hola/soy marta/dónde está el molino | dónde está el molino
@@ -230,6 +248,6 @@ async function nic(){const {stworzPytania}=await gra('pytania.js'),{stworzSlowni
   const ile={tak:0,nie:0},b={tak:[],nie:[]};for(const w of NIC.split('\n')){const [id,l]=w.split(/: (.*)/),N=H.stworzHilo({osoba:Pyt.osoba,LUDZIE,ONA});for(const k of l.split(' / ')){const [a,ma]=k.split(' => '),[t,es]=a.split(' > '),o=N.rozwin(id,t),jest=!o?'=':o.pyta?'?':o.t;
       if(ma){const q=ma==='='?'nie':'tak';ile[q]++;if(jest!==ma)b[q].push(`${w.slice(0,60)}… «${t}» → ${jest}, a miało być ${ma}`)}if(o?.pyta)N.pyta(id,o);else N.zapisz(id,o?.t||t,es||'')}}
   wynik('nić: urwane pytania',ile.tak-b.tak.length,ile.tak,100,b.tak);wynik('nić: zdania, których nie wolno ruszać',ile.nie-b.nie.length,ile.nie,100,b.nie)}
-const CZESCI={akt:akty,czesci:mysli,nic,dymki,questy,pytania};
+const CZESCI={akt:akty,czesci:mysli,nic,dymki,questy,pytania,wsi};
 for(const k in CZESCI)if(!co||co===k)await CZESCI[k]();
 console.log(zle?`\nNie trzyma progu: ${zle}`:'\nWszystko trzyma próg.');process.exit(zle?1:0);

@@ -169,6 +169,7 @@ const MOZE=/^(?:depende|quiza|quizas|tal vez|a lo mejor|puede|puede ser|segun|no
 export function esRespuesta(q,t,{r='x',wz=null,dawno=0,otw=0}={}){const a=akt(t),z=zwiazek(q,t),{Q,s,v,w,o}=z,g=s.join(' '),n=s.length,g_=` ${g} `;if(!n)return false;
   /* wzór: czy trafia w słowo z treścią i czy oprócz niego nie ma już niczego ważnego */
   let traf=false,cale=false;if(r==='re'&&wz){const m=g_.match(wz);if(m){const od=m.index,d=od+m[0].length;let p=1,poza=0;for(const x of s){const w1=p<d&&p+x.length>od;if(w1&&!LUZNE.has(x)&&!(CZAS.has(x)&&OGOLNE.has(CZAS.get(x))))traf=true;if(!w1&&!LUZNE.has(x)&&!POMOC.has(x))poza++;p+=x.length+1}cale=!poza}}
+  /* „no muy bien” mówi o samopoczuciu, a nie „nie” */if(/^no (?:(?:muy|tan|del todo|demasiado) )?(?:bien|mal)$/.test(g))return/(?:^| )(?:como (?:estas|te|has|andas|va)|que tal|bien|mal)(?: |$)/.test(Q.g);
   const pytaQue=a==='pregunta'&&/^(?:pues |bueno )?que /i.test(t.trim())&&!/[¿?]/.test(t)&&O_TYM.test(` ${Q.g} `);
   if(a==='pregunta'&&!pytaQue||a==='saludo'||a==='gracias')return false;if(a==='despedida')return/^hasta el /.test(g)&&/ quedar| cuando/.test(` ${Q.g}`);if(a==='cortesia')return cale&&!/gusto|encantad/.test(g);
   if(a==='nombre')return/ te llamas| tu nombre| quien eres/.test(` ${Q.g}`);if(a==='tono'||a==='estado')return w>0||v>1||/^como (?:estas|te (?:encuentras|sientes|va)|andas)/.test(Q.g);
@@ -186,6 +187,28 @@ export function esRespuesta(q,t,{r='x',wz=null,dawno=0,otw=0}={}){const a=akt(t)
   if(z.inny&&!zna&&v<1&&!(r==='raw'&&/ (?:es|son|se llama|seria|se dice|decimos) /.test(g_))||dawno&&!zna)return false;if(otw)return n<5&&!z.inny&&!v;if(r==='rzecz'||r==='raw')return n<9;
   return Q.typ==='co'?zna||!v&&n<8||v===1&&/^(?:soy|es|son|era|esta|estan|quer\w+|hago|hace)\b/.test(g)&&n<8:zna}
 const OGOLNE_NIE=/^(?:no )?(?:tengo|hay) /;
+
+/* ---------- pytania, które mają własną podpowiedź ----------
+   «¿Tienes hora?», «¿Has visto a Pedro?», «¿Ha traído algo el barco?», zagadki o wsi i słowa, które wracają: 2 – to jest odpowiedź, 1 – ktoś próbował,
+   ale nie wyszło (wtedy wolno podpowiedzieć), 0 – mowa o czymś innym i mieszkaniec najpierw odpowiada na tamto. „Nie” i „nie wiem” sprawdza esRespuesta. */
+const O_INNYM=/ (?:me(?! (?:parece|han dicho|ha dicho|dicen|sale|suena))|te|mi|mis|tu|tus|nos|tengo|tenemos|tuve|quiero|soy|somos|estoy|estamos|voy|vamos|vengo|vivo|vivimos|trabajo|hablo|aprendo|estudio|leo|duermo|prefiero|necesito|busco|odio|puedo|podemos|he(?! (?:visto|oido|mirado|contado))|hemos(?! visto)|hace(?! (?:un|poco|mucho|rato|nada)))(?= )|^ (?:(?:yo|hoy|no|nunca|siempre|casi|jamas|ya) )*como /,
+ HORA_W=zbior('son es a era seran sera debe deben ser sobre hacia casi ya la las y menos media cuarto en punto de tarde manana noche madrugada mediodia medianoche hora horas creo que pues si claro ah eh uy bueno mas o minutos ahora mismo aqui el reloj dice marca pone segun aproximadamente unas pasadas gracias'),
+ O_PORZE=zbior('tarde temprano pronto noche dia hora manana son campana campanas'),OKOLO=zbior('muy un poco demasiado comer cenar dormir todavia no se'),
+ O_LUDZIACH=new RegExp(`(?<= )${WHO}(?= )`,'g'),
+ GDZIE_W=/^ (?:(?:si|pues|creo que|me parece que|ah|bueno|claro|ya|hoy|ayer|ahora|antes|quizas?|a lo mejor|tal vez|hace (?:un|poco|mucho)(?: rato)?) )*(?:(?:lo|la|le) )?(?:he visto|vi|vimos|hemos visto|esta|estaba|anda|andaba|sigue|se ha ido|ha ido|fue|iba|va|se fue|se iba|trabaja|pasea|paseaba|en|por|junto|al|a|cerca|detras|delante|debajo|encima|enfrente|dentro|fuera|hacia|con|donde|abajo|arriba|alli|ahi|aqui|alla) /,
+ PYTA_O=/^ (?:y |pero )?(?:(?:a|de|en|por|con) )?(?:que|quien|quienes|cuando|como|cual|cuales|cuanto|cuantos|cuantas|cuanta|adonde|donde (?:esta|estan|vive|viven|hay|queda|puedo|es|vas|vais)) /,
+ CZYNNE=/ (?:es|son|hay|tiene|tienen|tienes|vende|venden|trae|traen|traia|trajo|habia|lleva|llevan|ha|han|he|vi|esta|estan|estaba|quiere|viene|vienen|parece|hace|hacen) /;
+export function celuje(typ,t){const a=akt(t);let g=` ${goly(t)} `;if(typ!=='szuka'&&/[¿?]/.test(t)||PYTA_O.test(g)||/^ (?:(?:si|no|muy|tan|estoy) )*(?:bien|mal|regular)(?: gracias)? $/.test(g)||/^(?:despedida|tono|saludo|gracias|cortesia|nombre|estado|peticion)$/.test(a))return 0;
+  if(typ==='hora'){g=g.replace(/ (?:yo )?tengo (?=las? )/,' ')}if(typ==='szuka')g=g.replace(' en mi casa ',' en casa ');if(O_INNYM.test(g))return 0;
+  const w=g.trim().split(' '),n=w.length,bez=x=>x.replace(O_LUDZIACH,'').trim().split(/\s+/).filter(Boolean);
+  if(typ==='hora'){const l=bez(g),ma=x=>LICZBY.test(x)||/^medi(?:odia|anoche)$/.test(x),obce=l.filter(x=>!ma(x)&&!HORA_W.has(x));if(l.some(ma))return!obce.length||/ (?:son|es|a|sobre|hacia) (?:casi |ya |como )?las? (?:\d|un|dos|tres|cua|cin|sei|sie|och|nue|die|onc|doc)/.test(g)?2:0;return l.some(x=>O_PORZE.has(x))&&!obce.some(x=>!O_PORZE.has(x)&&!OKOLO.has(x))?1:0}
+  if(typ==='szuka')return GDZIE_W.test(g)||/^ (?:si|claro|creo que si) /.test(g)&&n<6||n<4&&!CZYNNE.test(g)?2:0;
+  if(typ==='barco')return/ (?:gente|personas?|pueblo|plaza|casas?) /.test(g)?0:/ (?:ha|han|trae|traen|traia|trajo|hay|habia|lleva|viene|vienen|esta|estaba|vi|visto|cajas?|cosas|carga|madera|sacos?|nada|vaci[oa]|llen[oa]) /.test(g)||n<5&&!CZYNNE.test(g)?2:0;
+  if(typ==='puesto')return/ (?:tiene|tienen|vende|venden|hay|trae|ha|habia|vi|visto) /.test(g)||n<6&&!CZYNNE.test(g)?2:0;
+  /* zagadka o wsi i słowo, które wraca: krótka nazwa albo „es…”, „se llama…”, „está cortando…” */
+  return n<4&&!/ (?:hay|tiene|hace) /.test(g)||/^ (?:(?:pues|si|no|creo que|me parece que|a lo mejor|sera) )*(?:es|son|sera|hay|tiene|se llama|se llaman|se dice|la palabra|estas?|estan|un|una|unos|unas|el|la|los|las) /.test(g)&&n<8&&!/ (?:es|son|esta|estan) (?:muy|tan|mas) /.test(g)||/ \w+ndo(?:se|lo|la|los|las)? /.test(g)&&n<8?2:0}
+/* powtórka z lekcji (repaso.js) bierze prawie każde zdanie, byle nie mówiło wyraźnie o czymś innym */
+export function zInnejBajki(q,t){const z=zwiazek(q,t),g=` ${goly(t)} `;return!z.w&&z.v<1&&(z.v<0||/ (?:me|nos) (?:gustan?|encantan?|duelen?|dan?) /.test(g)||/^(?:despedida|tono|saludo|peticion)$/.test(akt(t)))}
 
 /* ---------- kilka myśli w jednym zdaniu ----------
    „Hola, soy Ola, ¿dónde está Paco?” to powitanie, imię i pytanie. Kropki i pytajniki pomagają, ale nie muszą być.
