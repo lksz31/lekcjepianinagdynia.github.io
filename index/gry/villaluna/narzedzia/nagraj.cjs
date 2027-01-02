@@ -3,7 +3,7 @@
      node narzedzia/nagraj.cjs sesje/nagrania-charla.txt      wiersze: C001|postać|zdanie|plik; „#” zaczyna uwagę
        --sucho          tylko wypisz, co zostałoby nagrane
        --watki=3        ile zdań naraz (każdy wątek to ok. 0,6 GB pamięci)
-       --proby=5        ile razy najwyżej powtórzyć zdanie, gdy wysokość głosu wypada poza zakres dotychczasowych nagrań postaci
+       --proby=5        ile razy najwyżej powtórzyć zdanie, gdy głos wypada poza zakres wysokości postaci albo zlewa zdania
      node narzedzia/nagraj.cjs --porownaj=paco,maria --ile=3 [--zapisz=folder]
                         liczy na nowo zdania, które mają już nagranie, i porównuje je ze starymi plikami; w glosy/ niczego nie zmienia
    Zapisuje glosy/<postać>/<klucz>.mp3 i dopisuje glosy/spis.json. Nagrania, które już są, zostają nietknięte. Model (ok. 160 MB) ściąga się raz,
@@ -90,12 +90,13 @@ async function nagraj(){const SPIS=JSON.parse(fs.readFileSync(SPIS_F,'utf8')),l=
     /* spis rośnie po każdym nagraniu: przerwane nagrywanie niczego nie psuje, a drugie uruchomienie dokończy resztę */
     const zapiszSpis=()=>{const t=SPIS_F+'.nowy';fs.writeFileSync(t,JSON.stringify(SPIS));fs.renameSync(t,SPIS_F)};
     await naRaz(rob,Math.min(WATKI,rob.length),async(q,w)=>{const t=q.plik+'.nowy.mp3';try{fs.mkdirSync(path.dirname(q.plik),{recursive:true});
-        /* model za każdym razem mówi trochę inaczej, a Loli zdarza się ujęcie o oktawę niższe: kto wypadnie ze swojego zakresu, mówi jeszcze raz */
-        let naj=null,nr=0;while(nr<PROBY&&!(naj?.zle===0)){nr++;const wav=await mow(q.cz,S.G[q.kto],w);await naMp3(wav,gl[q.kto].gl,t);const f0=miary(await dekoduj(t)).f0,zle=poza(f0,gl[q.kto]);if(!naj||zle<naj.zle)naj={zle,f0,b:fs.readFileSync(t)}}
-        if(naj.zle>3)throw Error(`głos poza zakresem postaci o ${naj.zle.toFixed(1)} półtonu (${naj.f0.toFixed(0)} Hz)`);fs.writeFileSync(t,naj.b);const x=await dekoduj(t),s=x.length/SR,zn=q.cz.replace(/[^\p{L}\d]/gu,'').length,c=poczatki(x,q.zd);
+        /* model za każdym razem mówi trochę inaczej, a Loli zdarza się ujęcie o oktawę niższe: kto wypadnie ze swojego zakresu, mówi jeszcze raz.
+           Tak samo, gdy między zdaniami nie ma przerwy: wtedy krótkie «¿Y tú?» na końcu bywa zjedzone */
+        let naj=null,nr=0;while(nr<PROBY&&!(naj?.zle===0)){nr++;const wav=await mow(q.cz,S.G[q.kto],w);await naMp3(wav,gl[q.kto].gl,t);const y=await dekoduj(t),f0=miary(y).f0,ton=poza(f0,gl[q.kto]),c=poczatki(y,q.zd),zle=ton+(c?0:20);if(!naj||zle<naj.zle)naj={zle,ton,c,f0,b:fs.readFileSync(t)}}
+        if(!naj.c)throw Error(`nie słychać przerwy między zdaniami (ujęć ${nr})`);if(naj.ton>3)throw Error(`głos poza zakresem postaci o ${naj.ton.toFixed(1)} półtonu (${naj.f0.toFixed(0)} Hz)`);fs.writeFileSync(t,naj.b);const x=await dekoduj(t),s=x.length/SR,zn=q.cz.replace(/[^\p{L}\d]/gu,'').length,c=naj.c;
         /* za krótkie albo za długie nagranie zwykle znaczy zgubione lub powtórzone słowa */
         if(s<.3||zn/s>24||zn/s<(zn>12?6:2))throw Error(`podejrzana długość: ${s.toFixed(2)} s na ${zn} liter`);
-        const v=zlib.crc32(fs.readFileSync(t))%997;fs.renameSync(t,q.plik);(SPIS[q.kto]??={})[q.k]=c?.length?[[v,...c]]:v;zapiszSpis();licz[q.kto]=(licz[q.kto]||0)+1;console.log(`✓ ${q.nr} ${q.kto}/${q.k}.mp3 ${s.toFixed(2)} s, ${naj.f0.toFixed(0)} Hz${nr>1?`, ujęć ${nr}`:''}${c?.length?' zdania od '+c.map(y=>(y/100).toFixed(2)).join(', '):c===null?' (bez podziału na zdania)':''}  ${q.es}`)}
+        const v=zlib.crc32(fs.readFileSync(t))%997;fs.renameSync(t,q.plik);(SPIS[q.kto]??={})[q.k]=c.length?[[v,...c]]:v;zapiszSpis();licz[q.kto]=(licz[q.kto]||0)+1;console.log(`✓ ${q.nr} ${q.kto}/${q.k}.mp3 ${s.toFixed(2)} s, ${naj.f0.toFixed(0)} Hz${nr>1?`, ujęć ${nr}`:''}${c.length?', zdania od '+c.map(y=>(y/100).toFixed(2)).join(', '):''}  ${q.es}`)}
       catch(e){zle++;fs.rmSync(t,{force:true});console.log(`✗ ${q.nr} ${q.kto}: ${e.message}  ${q.es}`)}});
     console.log('WYNIK',Object.entries(licz).map(([k,n])=>k+' '+n).join(', ')||'nic',zle?`; nie wyszło ${zle}`:'');if(zle)process.exitCode=1}finally{await S.koniec()}}
 
