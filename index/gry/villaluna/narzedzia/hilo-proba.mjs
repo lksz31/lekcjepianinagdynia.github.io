@@ -1,7 +1,7 @@
 /* Próba nici rozmowy bez przeglądarki (hilo.js, preguntas.js): node narzedzia/hilo-proba.mjs [część]
    części: akt (co wypowiedź robi), dymki (wybór tematu u 19 mieszkańców), questy (odpowiedzi ze scen wybierają same siebie),
    pytania (72 pytania mieszkańców: dobre odpowiedzi muszą przejść, obce nie), czesci (kilka myśli w jednym zdaniu), nic („¿y su hermana?”).
-   wsi (pytania z własną podpowiedzią: «¿Tienes hora?»). Bez nazwy części idą wszystkie, razem kilka sekund. Kończy kodem 1, gdy coś nie trzyma progu. GADAJ=1 wypisuje każdy błąd.
+   wsi (pytania z własną podpowiedzią: «¿Tienes hora?»), taknie („no” z dalszym ciągiem). Bez nazwy części idą wszystkie, razem kilka sekund. Kończy kodem 1, gdy coś nie trzyma progu. GADAJ=1 wypisuje każdy błąd.
    Zdania są tu napisane osobno, nie z rozmowy.txt: reguły mają działać na tym, czego nie widziały. */
 import fs from 'fs';import path from 'path';import {fileURLToPath,pathToFileURL} from 'url';import {registerHooks} from 'module';
 const TU=path.dirname(fileURLToPath(import.meta.url)),GRA=path.join(TU,'..');
@@ -150,6 +150,20 @@ async function wsi(){const D=await gra('preguntas-dane.js'),{stworzPreguntas}=aw
     for(const x of X[typ]){for(const [l,pr1] of [[d,0],[p,1]])for(const t of l){ile++;const a=pytaj(typ,x,t);if(!a||!!pr1!==tip.test(a))b.push(`${typ}: ${x.q[0]} – «${t}» → ${a}`);else if(GADAJ==='2')console.log(`${typ}: «${t}» → ${a}`)}for(const t of OBCE_WSI){ileO++;const a=pytaj(typ,x,t);if(a)o.push(`${typ}: ${x.q[0]} – «${t}» → ${a}`)}}}
   wynik('pytania z podpowiedzią: odpowiedzi i próby',ile-b.length,ile,100,b);wynik('pytania z podpowiedzią: mowa o czymś innym zostaje bez podpowiedzi',ileO-o.length,ileO,100,o)}
 
+/* ---------- „no” i „sí” z dalszym ciągiem ---------- co mówi mieszkaniec | zdania, które są odpowiedzią | zdania o czymś innym: na nie nikt nie mówi «Ah, no» */
+const TAKNIE=`¿Tienes hambre? | No / Sí / No tengo hambre / sí, mucha / no, gracias / un poco / claro que sí / No tengo mucha / ahora no | No quiero hablar / Nunca como carne / No muy bien / No me gusta el pan / No vivo aquí / no hablo bien español
+¿Bailamos? | No / no quiero / ahora no puedo / Sí / vale / no, gracias / no tengo tiempo | Nunca como carne / No muy bien / No me gusta el pan
+¿Quieres carne o pescado? | Carne / pescado / prefiero el pescado / No, pescado / ninguno / ni carne ni pescado / nada | Nunca como carne / No quiero hablar / No muy bien / No me gusta el pan
+Me gusta el queso. ¿Y a ti? | No / Sí / A mí también / no me gusta / no mucho / sí, me gusta / a mí no | No quiero hablar / No muy bien / No vivo aquí / No sé nadar
+El pan está muy bueno, ¿verdad? | Sí / No / sí, está muy bueno / no está bueno / es verdad | No quiero hablar / No vivo aquí / Nunca como carne
+El molino no tiene prisa. | No / que va / no es verdad / no creo | No quiero hablar / No muy bien / Nunca como carne / No tengo sed / No como pan / No vivo aquí
+¿Y tú, cómo estás? | Bien / Muy bien / No muy bien / mal / no estoy bien / regular / estoy muy bien | No quiero hablar / Nunca como carne / No me gusta el pan
+¿Qué haces aquí? | nada / Nada especial / no, nada | No quiero hablar / No muy bien / No me gusta el pan`;
+async function taknie(){const {stworzReaccion}=await gra('reaccion.js'),{stworzSlownik}=await gra('slownik.js'),{LUDZIE}=await gra('dane.js'),S={dz:3,h:11},Slownik=stworzSlownik(()=>[],{});
+  const R=()=>stworzReaccion({P:{},S:()=>S,LUDZIE,Slownik,preguntas:{dopisz:()=>''},tn:()=>null,zapisz(){}}),b=[],o=[];let ile=0,ileO=0;
+  for(const w of TAKNIE.split('\n')){const [es,d,x]=w.split(' | ');for(const [l,zl] of [[d,0],[x,1]])for(const t of l.split(' / ')){const r=R();r.mowi('pedro',es);const a=r.reaguj('pedro',t)?.es||r.luzno('pedro',t,()=>null);if(zl){ileO++;if(a)o.push(`«${es}» – «${t}» → ${a}`)}else{ile++;if(!a||/^no (?:estoy |muy )?bien/i.test(t)&&/alegro|dure/.test(a))b.push(`«${es}» – «${t}» → ${a}`)}if(GADAJ==='2')console.log(`«${es}» – «${t}» → ${a}`)}}
+  wynik('„sí” i „no”: odpowiedzi',ile-b.length,ile,100,b);wynik('„sí” i „no”: zdania o czymś innym',ileO-o.length,ileO,100,o)}
+
 /* ---------- kilka myśli w jednym zdaniu ---------- zdanie | części rozdzielone ukośnikiem | to, na co mieszkaniec odpowiada („=” całe zdanie) */
 const MYSLI=`Hola, soy Ola, ¿dónde está Paco? | Hola/soy Ola/¿dónde está Paco? | ¿dónde está Paco?
 hola soy marta dónde está el molino | hola/soy marta/dónde está el molino | dónde está el molino
@@ -248,6 +262,6 @@ async function nic(){const {stworzPytania}=await gra('pytania.js'),{stworzSlowni
   const ile={tak:0,nie:0},b={tak:[],nie:[]};for(const w of NIC.split('\n')){const [id,l]=w.split(/: (.*)/),N=H.stworzHilo({osoba:Pyt.osoba,LUDZIE,ONA});for(const k of l.split(' / ')){const [a,ma]=k.split(' => '),[t,es]=a.split(' > '),o=N.rozwin(id,t),jest=!o?'=':o.pyta?'?':o.t;
       if(ma){const q=ma==='='?'nie':'tak';ile[q]++;if(jest!==ma)b[q].push(`${w.slice(0,60)}… «${t}» → ${jest}, a miało być ${ma}`)}if(o?.pyta)N.pyta(id,o);else N.zapisz(id,o?.t||t,es||'')}}
   wynik('nić: urwane pytania',ile.tak-b.tak.length,ile.tak,100,b.tak);wynik('nić: zdania, których nie wolno ruszać',ile.nie-b.nie.length,ile.nie,100,b.nie)}
-const CZESCI={akt:akty,czesci:mysli,nic,dymki,questy,pytania,wsi};
+const CZESCI={akt:akty,czesci:mysli,nic,dymki,questy,pytania,wsi,taknie};
 for(const k in CZESCI)if(!co||co===k)await CZESCI[k]();
 console.log(zle?`\nNie trzyma progu: ${zle}`:'\nWszystko trzyma próg.');process.exit(zle?1:0);

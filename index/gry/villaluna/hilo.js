@@ -150,7 +150,7 @@ const POMOC=zbior('yo si no nunca a ahora hoy ya tambien tampoco me te se lo la 
 const sedno=es=>{const l=es.replace(/,? ¿(?:eh|no|verdad|sabes)\?/gi,'.').split(/(?<=[.!?…])\s+/).filter(x=>/¿/.test(x));return l.length?l.join(' '):es};
 /* czasowniki, które pasują do wszystkiego: «tengo» nie wystarczy, żeby «tengo fiebre» było odpowiedzią na «¿cuántos hermanos tienes?» */
 const OGOLNE=new Set('tengo soy estoy quiero voy hago prefiero'.split(' ').map(x=>CZAS.get(x))),RUCH=new Set('voy vengo llego'.split(' ').map(x=>CZAS.get(x)));
-const wagi=new Map(),pyt=es=>{let p=wagi.get(es);if(!p){const q=sedno(es),s=slowa(q),g=s.join(' '),sr=slowa((q.match(/¿[^?]*\??/g)||[q]).join(' '));p={s,g,cz:new Set(sr.flatMap(x=>CZAS.has(x)?[CZAS.get(x)]:[])),w:s.filter(x=>!LUZNE.has(x)&&!CZAS.has(x)||DOM.has(x)),
+const wagi=new Map(),pyt=es=>{let p=wagi.get(es);if(!p){const q=sedno(es),s=slowa(q),g=s.join(' '),sr=slowa((q.match(/¿[^?]*\??/g)||[q]).join(' ').normalize('NFC').replace(/cómo/giu,' '));p={s,g,cz:new Set(sr.flatMap(x=>CZAS.has(x)?[CZAS.get(x)]:[])),w:s.filter(x=>!LUZNE.has(x)&&!CZAS.has(x)||DOM.has(x)),
   typ:/ o /.test(g)?'o':/(?:^|[¿,:.] ?)(?:(?:y|pero) )?(?:(?:a|de|en|por|para|con|desde|hasta) )?(?:qué|quién|quiénes|dónde|adónde|cuándo|cómo|cuánt[oa]s?|cuál(?:es)?)(?=\s)/iu.test(q)?'co':'tn'};wagi.set(es,p)}return p};
 /* v: 2 ten sam czasownik co w pytaniu, 1 ten sam, ale ogólny, −1 własny czasownik o czymś innym, −2 zdanie o kimś albo o czymś, czego w pytaniu nie ma,
    0 bez czasownika; w: ile wspólnych słów, o: ile obcych, tr: słowa z treścią */
@@ -162,7 +162,7 @@ function zwiazek(q,t){const Q=pyt(q),s=slowa(t);let v=0,i=0,inny=0;while(i<s.len
 const MOZE=/^(?:depende|quiza|quizas|tal vez|a lo mejor|puede|puede ser|segun|no mucho|ninguno|ninguna|los dos|las dos|igual|da igual|me da igual|cualquiera)(?: |$)/,
  TAKN=/^(?:(?:bueno|pues|hombre|uy|ay|ah|a mi|yo) )*(?:(si|claro|por supuesto|desde luego|creo que si|vale)|mucho|mucha|muchisimo|bastante|a veces|siempre|casi siempre|un poco|algunas? ve(?:z|ces)|una vez|muchas veces|todos los dias)(?: |$)/,
  NIEN=/^(?:(?:bueno|pues|hombre|uy|ay|ah|a mi|yo) )*(?:no|nunca|jamas|nada|tampoco|para nada|en absoluto|poco|poca|casi nunca|casi nada|(?:creo|claro|me parece) que no|que va)(?: |$)/,
- NIEW=/^(?:(?:pues|bueno|uy|mmm|eh|yo) )*(?:no (?:lo )?se|ni idea|no tengo ni idea|no me acuerdo|no (?:te )?(?:lo )?(?:digo|cuento)|no (?:te )?(?:lo )?(?:quiero|voy a) (?:contestar|responder|decir(?:te)?(?:lo)?)|prefiero no decirlo|no l[oa]s? he (?:contado|pensado|mirado|probado|visto)|quien sabe|paso)(?: |$)/,
+ NIEW=/^(?:(?:pues|bueno|uy|mmm|eh|yo) )*(?:no (?:lo )?se(?! (?:(?:muy )?bien )?(?!decir|contestar|responder|explicar)\w*[aei]r(?:me|te|se|lo|la|le|los|las)?(?: |$))|ni idea|no tengo ni idea|no me acuerdo|no (?:te )?(?:lo )?(?:digo|cuento)|no (?:te )?(?:lo )?(?:quiero|voy a) (?:contestar|responder|decir(?:te)?(?:lo)?)|prefiero no decirlo|no l[oa]s? he (?:contado|pensado|mirado|probado|visto)|quien sabe|paso)(?: |$)/,
  O_TYM=/ (?:significa|contado|contaron|dice|dices|dicen|crees|piensas|pasa|paso) /;
 /* q: pytanie tak, jak padło; r: co pasuje na liście odpowiedzi ('re' wzór z wyrażeniem wz, 'si', 'no', 'n' liczba, 'kolor', 'rzecz', 'raw' albo
    'x' dowolne zdanie); dawno: ile innych wypowiedzi padło od pytania: po jednej samo „jakieś zdanie” już nie wystarcza, po dwóch nie wystarcza też „sí”; otw: ta reakcja nie zamyka pytania */
