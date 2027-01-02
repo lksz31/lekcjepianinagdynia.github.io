@@ -2082,6 +2082,7 @@ el niño|chłopiec, dziecko|słowo dziecięce
 el nivel|poziom|łac. libella „poziomica”
 la noche|noc|łac. nox
 el nombre|imię, nazwa|łac. nomen
+la frecuencia|częstość; con frecuencia: często|łac. frequentia
 la costumbre|zwyczaj, przyzwyczajenie|łac. consuetudo; ang. „custom”
 la jefa|szefowa|od jefe „szef”, z franc. chef
 la pescadora|rybaczka|od pescar „łowić ryby”, łac. piscari
