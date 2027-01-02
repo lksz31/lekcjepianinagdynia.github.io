@@ -68,3 +68,175 @@ C3566|salva|Porque alguien tiene que hacerlo. Y se me da bien.|oficios.js
 C3567|nuria|Porque alguien tiene que hacerlo. Y se me da bien.|oficios.js
 C3568|remedios|Porque alguien tiene que hacerlo. Y se me da bien.|oficios.js
 C3569|salva|Sí, un poco.|oficios.js
+C3570|rosa|Es una verdura.|saber.js
+C3571|paco|Es una verdura.|saber.js
+C3572|maria|Es una verdura.|saber.js
+C3573|ines|Es una verdura.|saber.js
+C3574|luis|Es una verdura.|saber.js
+C3575|pedro|Es una verdura.|saber.js
+C3576|mar|Es una verdura.|saber.js
+C3577|duende|Es una verdura.|saber.js
+C3578|ladron|Es una verdura.|saber.js
+C3579|kram|Es una verdura.|saber.js
+C3580|benito|Es una verdura.|saber.js
+C3581|carmen|Es una verdura.|saber.js
+C3582|salva|Es una verdura.|saber.js
+C3583|nuria|Es una verdura.|saber.js
+C3584|remedios|Es una verdura.|saber.js
+C3585|rosa|Es una parte del cuerpo.|saber.js
+C3586|paco|Es una parte del cuerpo.|saber.js
+C3587|maria|Es una parte del cuerpo.|saber.js
+C3588|ines|Es una parte del cuerpo.|saber.js
+C3589|luis|Es una parte del cuerpo.|saber.js
+C3590|pedro|Es una parte del cuerpo.|saber.js
+C3591|mar|Es una parte del cuerpo.|saber.js
+C3592|duende|Es una parte del cuerpo.|saber.js
+C3593|ladron|Es una parte del cuerpo.|saber.js
+C3594|kram|Es una parte del cuerpo.|saber.js
+C3595|benito|Es una parte del cuerpo.|saber.js
+C3596|carmen|Es una parte del cuerpo.|saber.js
+C3597|salva|Es una parte del cuerpo.|saber.js
+C3598|nuria|Es una parte del cuerpo.|saber.js
+C3599|remedios|Es una parte del cuerpo.|saber.js
+C3600|rosa|Es un color.|saber.js
+C3601|paco|Es un color.|saber.js
+C3602|maria|Es un color.|saber.js
+C3603|ines|Es un color.|saber.js
+C3604|luis|Es un color.|saber.js
+C3605|pedro|Es un color.|saber.js
+C3606|mar|Es un color.|saber.js
+C3607|duende|Es un color.|saber.js
+C3608|ladron|Es un color.|saber.js
+C3609|kram|Es un color.|saber.js
+C3610|benito|Es un color.|saber.js
+C3611|carmen|Es un color.|saber.js
+C3612|salva|Es un color.|saber.js
+C3613|nuria|Es un color.|saber.js
+C3614|remedios|Es un color.|saber.js
+C3615|rosa|Es una persona.|saber.js
+C3616|paco|Es una persona.|saber.js
+C3617|maria|Es una persona.|saber.js
+C3618|ines|Es una persona.|saber.js
+C3619|luis|Es una persona.|saber.js
+C3620|pedro|Es una persona.|saber.js
+C3621|mar|Es una persona.|saber.js
+C3622|duende|Es una persona.|saber.js
+C3623|ladron|Es una persona.|saber.js
+C3624|kram|Es una persona.|saber.js
+C3625|benito|Es una persona.|saber.js
+C3626|carmen|Es una persona.|saber.js
+C3627|salva|Es una persona.|saber.js
+C3628|nuria|Es una persona.|saber.js
+C3629|remedios|Es una persona.|saber.js
+C3630|rosa|Es una planta.|saber.js
+C3631|paco|Es una planta.|saber.js
+C3632|maria|Es una planta.|saber.js
+C3633|ines|Es una planta.|saber.js
+C3634|luis|Es una planta.|saber.js
+C3635|pedro|Es una planta.|saber.js
+C3636|mar|Es una planta.|saber.js
+C3637|duende|Es una planta.|saber.js
+C3638|ladron|Es una planta.|saber.js
+C3639|kram|Es una planta.|saber.js
+C3640|benito|Es una planta.|saber.js
+C3641|carmen|Es una planta.|saber.js
+C3642|salva|Es una planta.|saber.js
+C3643|nuria|Es una planta.|saber.js
+C3644|remedios|Es una planta.|saber.js
+C3645|rosa|Es una parte de la casa.|saber.js
+C3646|paco|Es una parte de la casa.|saber.js
+C3647|maria|Es una parte de la casa.|saber.js
+C3648|ines|Es una parte de la casa.|saber.js
+C3649|luis|Es una parte de la casa.|saber.js
+C3650|pedro|Es una parte de la casa.|saber.js
+C3651|mar|Es una parte de la casa.|saber.js
+C3652|duende|Es una parte de la casa.|saber.js
+C3653|ladron|Es una parte de la casa.|saber.js
+C3654|kram|Es una parte de la casa.|saber.js
+C3655|benito|Es una parte de la casa.|saber.js
+C3656|carmen|Es una parte de la casa.|saber.js
+C3657|salva|Es una parte de la casa.|saber.js
+C3658|nuria|Es una parte de la casa.|saber.js
+C3659|remedios|Es una parte de la casa.|saber.js
+C3660|rosa|Es el tiempo que hace.|saber.js
+C3661|paco|Es el tiempo que hace.|saber.js
+C3662|maria|Es el tiempo que hace.|saber.js
+C3663|ines|Es el tiempo que hace.|saber.js
+C3664|luis|Es el tiempo que hace.|saber.js
+C3665|pedro|Es el tiempo que hace.|saber.js
+C3666|mar|Es el tiempo que hace.|saber.js
+C3667|duende|Es el tiempo que hace.|saber.js
+C3668|ladron|Es el tiempo que hace.|saber.js
+C3669|kram|Es el tiempo que hace.|saber.js
+C3670|benito|Es el tiempo que hace.|saber.js
+C3671|carmen|Es el tiempo que hace.|saber.js
+C3672|salva|Es el tiempo que hace.|saber.js
+C3673|nuria|Es el tiempo que hace.|saber.js
+C3674|remedios|Es el tiempo que hace.|saber.js
+C3675|rosa|Es una parte del día.|saber.js
+C3676|paco|Es una parte del día.|saber.js
+C3677|maria|Es una parte del día.|saber.js
+C3678|ines|Es una parte del día.|saber.js
+C3679|luis|Es una parte del día.|saber.js
+C3680|pedro|Es una parte del día.|saber.js
+C3681|mar|Es una parte del día.|saber.js
+C3682|duende|Es una parte del día.|saber.js
+C3683|ladron|Es una parte del día.|saber.js
+C3684|kram|Es una parte del día.|saber.js
+C3685|benito|Es una parte del día.|saber.js
+C3686|carmen|Es una parte del día.|saber.js
+C3687|salva|Es una parte del día.|saber.js
+C3688|nuria|Es una parte del día.|saber.js
+C3689|remedios|Es una parte del día.|saber.js
+C3690|rosa|Es una herramienta.|saber.js
+C3691|paco|Es una herramienta.|saber.js
+C3692|maria|Es una herramienta.|saber.js
+C3693|ines|Es una herramienta.|saber.js
+C3694|luis|Es una herramienta.|saber.js
+C3695|pedro|Es una herramienta.|saber.js
+C3696|mar|Es una herramienta.|saber.js
+C3697|duende|Es una herramienta.|saber.js
+C3698|ladron|Es una herramienta.|saber.js
+C3699|kram|Es una herramienta.|saber.js
+C3700|benito|Es una herramienta.|saber.js
+C3701|carmen|Es una herramienta.|saber.js
+C3702|salva|Es una herramienta.|saber.js
+C3703|nuria|Es una herramienta.|saber.js
+C3704|remedios|Es una herramienta.|saber.js
+C3705|rosa|Sirve para guardar cosas.|saber.js
+C3706|paco|Sirve para guardar cosas.|saber.js
+C3707|maria|Sirve para guardar cosas.|saber.js
+C3708|ines|Sirve para guardar cosas.|saber.js
+C3709|luis|Sirve para guardar cosas.|saber.js
+C3710|pedro|Sirve para guardar cosas.|saber.js
+C3711|mar|Sirve para guardar cosas.|saber.js
+C3712|duende|Sirve para guardar cosas.|saber.js
+C3713|ladron|Sirve para guardar cosas.|saber.js
+C3714|kram|Sirve para guardar cosas.|saber.js
+C3715|benito|Sirve para guardar cosas.|saber.js
+C3716|carmen|Sirve para guardar cosas.|saber.js
+C3717|salva|Sirve para guardar cosas.|saber.js
+C3718|nuria|Sirve para guardar cosas.|saber.js
+C3719|remedios|Sirve para guardar cosas.|saber.js
+C3720|mar|Ven a verlo.|saber.js
+C3721|rosa|Eso lo explica muy bien Luis.|pytania.js
+C3722|paco|Eso lo explica muy bien Luis.|pytania.js
+C3723|maria|Eso lo explica muy bien Luis.|pytania.js
+C3724|ines|Eso lo explica muy bien Luis.|pytania.js
+C3725|pedro|Eso lo explica muy bien Luis.|pytania.js
+C3726|mar|Eso lo explica muy bien Luis.|pytania.js
+C3727|duende|Eso lo explica muy bien Luis.|pytania.js
+C3728|ladron|Eso lo explica muy bien Luis.|pytania.js
+C3729|kram|Eso lo explica muy bien Luis.|pytania.js
+C3730|benito|Eso lo explica muy bien Luis.|pytania.js
+C3731|carmen|Eso lo explica muy bien Luis.|pytania.js
+C3732|salva|Eso lo explica muy bien Luis.|pytania.js
+C3733|nuria|Eso lo explica muy bien Luis.|pytania.js
+C3734|remedios|Eso lo explica muy bien Luis.|pytania.js
+C3735|salva|¡Anda! Gracias.|pytania.js
+C3736|salva|Cuéntame más.|pytania.js
+C3737|nuria|Cuéntame más.|pytania.js
+C3738|remedios|Cuéntame más.|pytania.js
+C3739|salva|Claro. Pero dime qué.|pytania.js
+C3740|nuria|Claro. Pero dime qué.|pytania.js
+C3741|remedios|Claro. Pero dime qué.|pytania.js
