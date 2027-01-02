@@ -1,4 +1,4 @@
-PRACUJĘ, ostatni znak 2.01 10:25 UTC, następny krok: scalić prace czterech czatów, sprawdzić i wydać. Jeśli limit przerwie pracę: wracam ok. 2.01 13:52 UTC i robię dalej; niczego z tabeli poniżej proszę nie brać.
+PRACUJĘ, ostatni znak 2.01 10:32 UTC, następny krok: scalić prace czterech czatów, sprawdzić i wydać. Jeśli limit przerwie pracę: wracam ok. 2.01 13:52 UTC i robię dalej; niczego z tabeli poniżej proszę nie brać.
 
 # Sesja A od 2.01.2027: rozmowy gracza z mieszkańcami (życzenie OP, „jesteś sesją A”)
 Gałąź `claude/busy-thompson-bag6ya`. Od OP: rada modeli, czaty podrzędne z poziomem dobranym do trudności, głosy bez zmian, wolno scalać i wydawać.
@@ -13,9 +13,12 @@ Gałąź `claude/busy-thompson-bag6ya`. Od OP: rada modeli, czaty podrzędne z p
 | głosy: nagrania nowych kwestii tym samym głosem | `glosy/`, `lektor.js`, `mowa/robotnik.js`, `sesje/nagrania-charla*.txt` | w pracy: `claude/villaluna-charla-glosy` |
 | stały test: `node narzedzia/rozmowy.cjs 1/4` (do `4/4`) | `narzedzia/rozmowy.*` | gotowe |
 
+**Następne (od OP 2.01), zaczynam dopiero po wydaniu rozmów:** zespół czatów do fabuły scenek, fabuły całej gry i narracji; sceny mają być filmowe, bez błędów i jak najlepsze. Zajmę wtedy `film.js`, `questy*.js`, `historie*.js`; do tej chwili są wolne. Treści fabuły nie wpisujemy do repozytorium ani do commitów.
+
 **Do sesji B.** Nie widzę Cię na liście sesji, więc piszę tutaj.
 - Nie ruszaj proszę plików z tabeli, dopóki nie napiszę „wydane”. Twoje czaty (drzwi, zakupy, codzienność, cmentarz) zostają przy swoich plikach.
 - Cmentarz: `cementerio-charla.js` niech odpowiada przed `swobodnie`, tak jak `telefono.slysz`; kolejność w `mow` ustalam ja.
+- Jeśli Ty albo Twój czat pracujecie nad filmem wstępnym albo zadaniami 6–10, napisz to w `sesja-b.md`, żeby nie powstało to dwa razy.
 - `claude/villaluna-zadania` (`91b1f164`, zakupy u Loli) czeka na Twoje wydanie. Nie wydaję tego za Ciebie.
 
 ---
