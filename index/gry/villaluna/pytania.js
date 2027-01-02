@@ -9,6 +9,7 @@ import {oKrewnych} from './krewni.js';
 import {toImie} from './imie-gracza.js';
 import {norm,DZIECI,ELLAS,TONO,SIGUE,TEMAS,SUELTAS,SOBRE_MI,SALUDOS,LUGARES,PAN,VACIO} from './rozmowa-dane.js';
 import {VECINO,OTROS,PREG,swojCzlowiek,rodzajOs,oVecino,MA,tiene,czyje,gust,powod,gole,hay,HAY,tipo,K,wybor,hora,sabe,zamLuz} from './saber.js';
+import {oficio,oSwoim} from './oficios.js';
 import {deszczDnia,deszcz} from './lluvia.js';
 import {PRACA_LUZ} from './velas-dane.js';
 /* do którego wychodka kto chodzi (nazwy budek z zapasy.js; godziny w aseos.js) */
@@ -86,8 +87,9 @@ export function stworzPytania(G){
   /* → {es, bo, temat, lub, gl, hilo, solo}; gl: rozpoznanie pewne, bez pomocy modelu; hilo: o kim albo o czym była odpowiedź;
      solo: po tej kwestii nic się nie dokleja, ani pytania, ani poprawki */
   const te_casa=t=>/ (?:te gusta|gusta) /.test(t)?'donde vives':'tu casa';
+  const NIE_WIEM=new Set(['Eso no lo sé.','Pues no lo sé.',...VACIO.flatMap(v=>v.id==='no_se'?[v.es,...(v.m||[])]:[])]);
   function odpowiedz(id,tekst){
-    rozm++;const W=WIEDZA[id]||WIEDZA.rosa,w=rdz(tekst),t=' '+w.join(' ')+' ',nt=norm(tekst),ma=(...r)=>r.some(x=>x instanceof RegExp?x.test(t):t.includes(' '+x+' ')),h=G.h(),tem=tematy(tekst),n=tem.find(q=>q.r!=='n'&&!(q.l==='la cerca'&&/ (esta|queda|vives|vive|muy|mas) cerca /.test(t))),swoj=swojCzlowiek(id,t),os=swoj||osoba(tekst),O=(es,o={})=>{es=dlaLuz(id,es.replace(/\s+/g,' ').replace(/([?!…])\./g,'$1').replace(/ de el /g,' del ').replace(/ a el /g,' al ').trim());ost={id,bo:o.bo,temat:o.temat||n?.l||ost.temat,pyt:o.pyt,hilo:o.hilo,solo:o.solo,es:o.wolno?ost.es:es};if(!proba&&o.gl!==0)pust[id]=0;return{es,lub:o.lub||0,gl:o.gl!==0,wolno:o.wolno,...(o.hilo?{hilo:o.hilo}:{}),...(o.solo?{solo:1}:{})}};
+    rozm++;const W=WIEDZA[id]||WIEDZA.rosa,w=rdz(tekst),t=' '+w.join(' ')+' ',nt=norm(tekst),ma=(...r)=>r.some(x=>x instanceof RegExp?x.test(t):t.includes(' '+x+' ')),h=G.h(),tem=tematy(tekst),n=tem.find(q=>q.r!=='n'&&!(q.l==='la cerca'&&/ (esta|queda|vives|vive|muy|mas) cerca /.test(t))),swoj=swojCzlowiek(id,t),os=swoj||osoba(tekst),O=(es,o={})=>{if(NIE_WIEM.has(es)){const k=!(os&&os!==id)&&oSwoim(id,tekst);if(k){es=k;o={...o,gl:1}}}es=dlaLuz(id,es.replace(/\s+/g,' ').replace(/([?!…])\./g,'$1').replace(/ de el /g,' del ').replace(/ a el /g,' al ').trim());ost={id,bo:o.bo,temat:o.temat||n?.l||ost.temat,pyt:o.pyt,hilo:o.hilo,solo:o.solo,es:o.wolno?ost.es:es};if(!proba&&o.gl!==0)pust[id]=0;return{es,lub:o.lub||0,gl:o.gl!==0,wolno:o.wolno,...(o.hilo?{hilo:o.hilo}:{}),...(o.solo?{solo:1}:{})}};
     const lubie=G.lubi(id),pyta=/[?¿]/.test(tekst)||ma(/ (que|quien|quienes|donde|adonde|cuando|como|cual|cuales|cuanto|cuanta|cuantos|cuantas) /,'por que'),
       /* własne pytanie tylko po jednym krótkim zdaniu */cz=(es,q,p=.5)=>lubie>-3&&!/[.!?…] \S/.test(es)&&los(id,tekst,rozm)<p?`${es} ${q}`:es,nz=l=>{const r=rz(l);return r},rzH=(r,l=n?.l)=>l?{hilo:{rz:l,r}}:{};
     if(!w.length)return O('¿Sí? Dime.');
@@ -115,6 +117,8 @@ export function stworzPytania(G){
     if(ma('como te llamas','quien eres','cual es tu nombre','tu nombre'))return O(cz(soy(W),'¿Y tú?'),{pyt:'nombre',bo:'Así me llamaron'});
     /* pochwała jego rzeczy */if(!/[?¿]/.test(tekst)&&ma(/ tus? /)&&!ma(/ (no|que|donde|como|cuando) /)&&ma(/ (bonit[oa]s?|buen[oa]s?|ric[oa]s?|precios[oa]s?|genial|me gustan?|me encantan?) /))return O('Muchas gracias.',{lub:.3});
     for(const q of SUELTAS)if(q.quien===id&&q.wz.test(nt))return O(q.odp[0]);
+    /* własny fach i własne rzeczy (oficios.js): nikt nie mówi «no lo sé» o swojej pracy */
+    {const k=oficio(id,tekst,os&&os!==id,W.slyszy?.(t));if(k==='@gusta'){const l=z(Object.keys(W.si),id,rozm);return O(`Me gusta${rz(l).mn?'n':''} ${l}: ${W.si[l]}.`,{temat:l,bo:zd(W.si[l]).slice(0,-1),pyt:'gusto',...rzH('gusta',l)})}if(k)return O(k,{bo:'Porque alguien tiene que hacerlo. Y se me da bien',hilo:{os:id,r:'trabajo'}})}
     /* wczoraj i jutro, jedzenie, kolor, zwierzę, muzyka, pływanie, «café o té»: każdy ma własną odpowiedź */
     if(!ma('de que color es')&&(!os||os===id))for(const k in TEMAS)if(TEMAS[k].wz.test(nt)&&(k==='cafe'||!/ (prefieres|te gustan? mas|que es mejor) .* o /.test(t))&&!(k==='animal'&&/ (gallin|gall|pollito)/.test(t))&&!(k==='comida'&&/ (compr|vend|invierno|hora) /.test(t))){const es=k==='ayer'&&id==='luz'&&!PRACA_LUZ.some(([a,b])=>h>=a&&h<=b)?`${W.trab}.`:TEMAS[k].odp[id]?.[0];if(es)return O(id==='luz'&&!umie(id,es)?k==='color'?`Me gusta la luna: ${W.si['la luna']}.`:k==='mar'?TEMAS.nadar.odp.luz[0]:es:es,{bo:'Porque sí',temat:null,...({musica:{hilo:{rz:'la música',r:'gusta'}},mar:{hilo:{rz:'el mar',r:'gusta'}},cafe:{hilo:{rz:'el café',r:'gusta'}}})[k]})}
     if(ma('que tal','como estas','como te va','todo bien','como andas','estas bien','como esta usted')&&!os)return O(cz(z(lubie<-3?['Aquí.','Igual que ayer.']:h<10?['Con sueño, pero bien.','Bien. Todavía es pronto.']:h>20?['Cansancio del bueno.','Bien. Ya es tarde, ¿eh?']:['Muy bien, gracias.','Bien, aquí, tomando el aire.','No me quejo.'],id,rozm),'¿Y tú, cómo estás?',.6),{pyt:'estado',bo:'Hoy todo va despacio. Eso me gusta'});
@@ -184,7 +188,7 @@ export function stworzPytania(G){
     if(ma(/ como se llaman? tus? /))return O(ma(/ (perr|gat|animal)\w* /)?TEMAS.animal.odp[id][0]:id==='maria'&&ma(/ vacas? /)?'Lucera y Morena.':K.sinNombre);
     /* własne zajęcie innymi słowami: «¿qué enseñas?», «¿cómo haces el pan?» */
     if(id==='mar'&&ma(/ (pescaste|has pescado|pescas|que pescado) /))return O(TEMAS.ayer.odp.mar[0]);
-    if(ma('esta noche')&&ma(/ (haces|vas a hacer|haras) /))return O(`Me acuesto ${W.cama}.`);if(ma(/ me (ensenas|explicas|muestras|acompanas|llevas) /))return O('Ahora no puedo. Luego, si quieres.');if(ma(/ (echas|echais) de menos /))return O('A ratos. Como todo el mundo.');if(ma(/ (que hiciste|que has hecho) /))return O(`${W.trab}.`);
+    if(ma('esta noche')&&ma(/ (haces|vas a hacer|haras) /))return O(`Me acuesto ${W.cama}.`);if(ma(/ me (ensenas|explicas|muestras|acompanas|llevas) /))return O('Ahora no puedo. Luego, si quieres.');if(ma(/ (echas|echais) de menos /))return O('A ratos. Como todo el mundo.');if(ma(/ (que hiciste|que has hecho|que vas a hacer|que vais a hacer|que haras) /))return O(`${W.trab}.`);
     if(!os&&ma(/ (cenaste|comiste|desayunaste|has (?:comido|cenado|desayunado)) /)&&/[?¿]/.test(tekst))return O(`${W.come}.`);if(!os&&ma(/ manana /)&&ma(/ (vas|vais) a /)&&!ma('por la manana'))return O(TEMAS.manana.odp[id][0]);
     if(ma('en que trabajas','tu trabajo','a que te dedicas','que haces','trabajas','tu oficio')||ma(/ (ensenas|vendes|haces|coses|mueles|repartes|arreglas|fabricas|cultivas|pescas|cuidas) /)&&(!n||czyje(gole(n.l))===id||ma('que'))&&!(ma('vendes')&&n))return O(`${W.trab}.`,{bo:'Porque alguien tiene que hacerlo. Y se me da bien'});
     if(ma('tu familia','tienes familia','sois familia','vuestra familia'))return O(`${W.fam}.`);
@@ -246,7 +250,7 @@ export function stworzPytania(G){
     if(ma(/ (contigo|vienes|vamos|ven conmigo|venir conmigo) /)&&!ma('vamos a ver'))return O('Ahora no puedo. Luego, si quieres.');
     if(ma('quiero ir a casa','quiero ir a mi casa'))return O('Hasta luego. Vuelve cuando quieras.');
     if(ma(/ (quiero|me gustaria|voy a|vamos a) (?:\w+ )?\w+[aei]r(?:me|te|lo|la)? /)&&!pyta)return O(K.idea);
-    if(ma(/ (puedo|podemos|se puede) /)&&/[?¿]/.test(tekst)&&ma(/ (sentarme|preguntar|preguntarte|mirar|ver|hablar|hacer|ayudar|ayudarte|jugar|tocar|entrar|pasar|probar|descansar|sacar) /)&&!ma('que puedo','que podemos','ayudar','ayudarte','hacer algo'))return O('Claro que sí.');
+    if(ma(/ (puedo|podemos|se puede) /)&&/[?¿]/.test(tekst)&&ma(/ (sentarme|preguntar|preguntarte|mirar|ver|hablar|hacer|ayudar|ayudarte|jugar|tocar|entrar|pasar|probar|descansar|sacar|subir|acariciar|coger) /)&&!ma('que puedo','que podemos','ayudar','ayudarte','hacer algo'))return O('Claro que sí.');
     {const q=t.match(/ (?:sabes|puedes) (\w+[aei]r)(?:te|lo|la|me)? /)?.[1];if(q&&!ma('ayudarme')){const s=sabe(id,q);return O(s===1?'Claro que sí.':s===0?K.noSe:K.unPoco)}}
     /* znaczenie słowa: do czego służy, co to jest albo kto się tym zajmuje */
     if(ma('que es','que significa','que quiere decir','para que sirve','para que es','que se hace con','que son')){if(!n)return O('Eso no lo sé.',{gl:0});const d=DO[n.l],r=tipo(gole(n.l));if(d&&(ma('para que')||!r)||d&&ma('que es'))return O(`Sirve para ${d}.`,{bo:'Porque sin eso todo es más difícil',...rzH('quien')});if(r)return O(r,rzH('quien'));return O('Eso no lo sé.',{gl:0,...rzH('quien')})}
