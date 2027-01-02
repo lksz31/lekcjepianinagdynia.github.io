@@ -154,7 +154,7 @@ export function stworzPytania(G){
       if(ma(/ (?:suerte|alegria|ilusion|gusto) /)||ma(/ que bien $/))return O('Me alegro.',{lub:.2});
       if(!inny&&!ma(/ (?:mal|rar[oa]s?|fe[oa]s?|silencio) /)&&(moje||ma(/ (?:tus?|eres|\w+[aei]s) $/,/ tus? /,/ (?:tocas|cantas|coses|cocinas|trabajas|pescas|tejes|bailas|hablas|explicas|pintas|haces|escribes) /)||ma(/ (?:huele|ric[oa]s?|sabe) /)&&/^(rosa|paco|maria|kram|carmen|remedios)$/.test(id)))return dzieki();
       return O('Sí, es verdad.',inny?{hilo:{os,r:'como'}}:rzH('como'))}
-     if(!inny&&/^ (?:tu |usted )?(?:tocas|cantas|coses|cocinas|trabajas|pescas|tejes|bailas|hablas|explicas|pintas|dibujas|haces|ensenas) .*(?:muy|tan) (?:bien|bonit|ric|buen|precios)/.test(t))return dzieki();
+     if(!inny&&/^ (?:tu |usted )?(?:tocas|cantas|coses|cocinas|trabajas|pescas|tejes|bailas|hablas|explicas|pintas|dibujas|haces|ensenas) .*(?:muy|tan) (?:bien|bonit|ric|buen|precios)/.test(t)||!inny&&!pyta&&/^ (?:tu |usted )?tienes .*(?:muy|tan) (?!mal|fe[oa]|rar[oa]|suci|viej|cansad|enferm|trist|poc|pequen)/.test(t))return dzieki();
      if(!pyta&&!zamawia&&!inny&&!ma(/ (?:no|mi|mis|nunca|para) /)&&!ma(/ buen[oa]s (?:dias|tardes|noches) /)){
       if(DOBRE.test(t)&&(ma(/ tus? /)||moje&&ma(/ (?:tienes|vendes|haces|es|son|esta|estan|este|esta|estos|estas|huele|huelen|sabe|queda|quedan) /))||ma(/ (?:tocas|cantas|coses|cocinas|trabajas|pescas|tejes|bailas|hablas|explicas|pintas|dibujas|haces|ensenas) (?:\w+ )*(?:bien|genial|bonit\w+|ric\w+|buen\w*|precios\w+|maravill\w+) /)||ma(/ me (?:gustan?|encantan?) (?:mucho )?(?:tus?|est[aeo]s?) /)&&(moje||ma(/ tus? /)))return dzieki()}}
     /* «mi madre dice que…», «creo que…»: rozmówca odpowiada na to, co dalej */

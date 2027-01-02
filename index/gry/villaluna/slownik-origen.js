@@ -1664,6 +1664,106 @@ la modista|krawcowa|od moda
 el modo|sposób|łac. modus
 el molde|forma (do odlewania)|łac. modulus „mała miara”
 el molinero|młynarz|łac. molinarius, od molinum „młyn”
+la hamaca|hamak|z języka taíno
+el poyo|kamienna ława przy ścianie|łac. podium „podwyższenie”
+el dedal|naparstek|łac. digitale, od digitus „palec”
+el anzuelo|haczyk wędkarski|
+la ardilla|wiewiórka|
+el jabalí|dzik|arab. ǧabalī „górski”
+el cuervo|kruk|łac. corvus
+el loro|papuga|
+la pulga|pchła|łac. pulex
+la lechuza|płomykówka, sowa|
+el toro|byk|łac. taurus
+el potro|źrebak|
+la yegua|klacz|łac. equa
+la mula|mulica|łac. mula
+la perdiz|kuropatwa|łac. perdix
+la codorniz|przepiórka|łac. coturnix
+el ganso|gęś|
+el pavo|indyk|łac. pavo „paw”
+la culebra|wąż|łac. colubra
+el lagarto|jaszczurka (duża)|łac. lacertus
+el sapo|ropucha|
+la ciruela|śliwka|łac. cereola (pruna) „woskowe śliwki”
+la mandarina|mandarynka|
+el albaricoque|morela|arab. al-barqūq
+la frambuesa|malina|franc. framboise
+el arándano|borówka|
+el dátil|daktyl|łac. dactylus, z gr. „palec”
+la castaña|kasztan jadalny|łac. castanea
+el coco|kokos|
+la acelga|boćwina|z arabskiego
+el rábano|rzodkiew|łac. raphanus
+el puerro|por|łac. porrum
+el apio|seler|łac. apium
+la remolacha|burak|
+la alcachofa|karczoch|z arabskiego
+el espárrago|szparag|łac. asparagus
+el haba|bób|łac. faba
+la nata|śmietana|
+el champiñón|pieczarka|franc. champignon
+el bacalao|dorsz|
+el churro|churro, smażone ciastko|
+el bizcocho|biszkopt, ciasto|łac. bis coctus „dwa razy pieczony”
+la limonada|lemoniada|od limón
+la sidra|cydr|łac. sicera
+la horchata|orszada, napój z migdałów ziemnych|
+la cintura|talia, pas|łac. cinctura
+la cadera|biodro|łac. cathedra „krzesło”
+el talón|pięta|łac. talus „kostka”
+el pulgar|kciuk|łac. pollicaris, od pollex „kciuk”
+la zapatilla|kapeć; but sportowy|od zapato
+el cinturón|pasek do spodni|od cintura „talia”
+la sandalia|sandał|łac. sandalium, z greckiego
+el camisón|koszula nocna|od camisa
+el tendero|sklepikarz|od tienda
+el granjero|rolnik, hodowca|od granja
+la granjera|rolniczka, hodowczyni|od granja
+el soldado|żołnierz|wł. soldato, od soldo „żołd”
+el poeta|poeta|łac. poeta, z greckiego
+el pintor|malarz|łac. pictor
+la pintora|malarka|od pintor
+la costurera|krawcowa|od costura „szycie”
+la panadera|piekarka|od pan
+el forastero|przyjezdny, obcy|od dawnego foras „na zewnątrz”
+el campesino|wieśniak, chłop|od campo
+la campesina|wieśniaczka, chłopka|od campo
+el labrador|rolnik|od labrar „uprawiać”, łac. laborare
+el lechero|mleczarz|od leche
+el clavel|goździk|
+el tulipán|tulipan|z tureckiego
+la margarita|stokrotka|łac. margarita „perła”, z greckiego
+el eucalipto|eukaliptus|gr. „dobrze zakryty”
+la cebada|jęczmień|od cebar „tuczyć”, łac. cibare
+la avena|owies|łac. avena
+el manzano|jabłoń|od manzana
+el peral|grusza|od pera
+la cumbre|szczyt|łac. culmen
+el barranco|wąwóz|
+el estanque|staw|od estancar „zatrzymywać wodę”
+la granja|gospodarstwo, farma|franc. grange
+la cuadra|stajnia|
+el pajar|stóg, stodoła na słomę|łac. palearium, od palea „słoma”
+el palacio|pałac|łac. palatium
+la ermita|pustelnia, kapliczka|od ermitaño „pustelnik”
+el arrecife|rafa|arab. ar-raṣīf „brukowana droga”
+el sendero|ścieżka|łac. semitarius, od semita „ścieżka”
+la huerta|duży warzywnik, sad|od huerto
+la viña|winnica|łac. vinea
+el salón|salon|wł. salone
+el porche|ganek|
+el granizo|grad|od grano „ziarno”
+el poniente|zachód; wiatr zachodni|od poner(se) „zachodzić” o słońcu
+el anochecer|zmierzch|od noche
+el alicate|szczypce, kombinerki|z arabskiego
+el destornillador|śrubokręt|od tornillo „śruba”
+la tenaza|obcęgi|łac. tenacia, od tenere „trzymać”
+el cincel|dłuto|
+la guadaña|kosa|
+la carpeta|teczka|franc. carpette
+el frasco|flakon, słoik|
+la cartuchera|piórnik; ładownica|od cartucho „nabój”
 la molinera|młynarka|od el molinero „młynarz”
 el monstruo|potwór|łac. monstrum „dziw”
 el montón|stos, sterta|od „monte” (góra) + powiększające -ón

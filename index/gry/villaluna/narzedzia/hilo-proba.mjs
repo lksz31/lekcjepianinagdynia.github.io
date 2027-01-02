@@ -187,7 +187,7 @@ benito: ¿Qué le gusta a Trini? > Le gustan las flores y su muñeca. / ¿Cuánt
 luis: ¿Cuántos alumnos tienes? > No lo sé. Nunca los cuento. / ¿Cómo se llaman? => ¿Como se llaman tus alumnos?
 quique: ¿Tienes un perro? > Tengo un perro. Se llama Bruno. / ¿Muerde? => ¿Muerde Bruno? / ¿Cuántos años tiene? => ¿Cuantos anos tiene Bruno?
 rosa: ¿Conoces a Bruno? > Cuando dejo la olla, mueve la cola y no ladra. / ¿Cómo es? => ¿Quién es Bruno? / ¿Qué come? => ¿Que come Bruno?
-salva: ¿Tienes palomas? > Sí, claro que tengo. / ¿Cómo son? => ¿Como son las palomas? / ¿Cuántos años tienen? => Eso no lo sé.
+salva: ¿Tienes palomas? > Sí, claro que tengo. / ¿Cómo son? => ¿Como son las palomas? / ¿Cuántos años tienen? => ¿Cuantos anos tienen las palomas?
 paco: ¿Tienes hijos? > No tengo hijos. / ¿Cómo se llaman? => =`;
 const ZGODNE=`¿Cómo se llaman? | ¿Cómo se llama este sitio? | 0
 ¿Cómo se llama la gallina? | ¿Cómo se llama este sitio? | 0
