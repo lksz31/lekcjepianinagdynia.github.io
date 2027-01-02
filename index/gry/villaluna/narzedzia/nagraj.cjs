@@ -81,14 +81,17 @@ async function wzor(SPIS,k){const l=plikiOsoby(SPIS,k),n=Math.min(40,l.length),w
 const poza=(f,w)=>!w.f0||!f?0:Math.max(0,polt(w.od,f)-.5,polt(f,w.do)-.5);
 
 async function nagraj(){const SPIS=JSON.parse(fs.readFileSync(SPIS_F,'utf8')),l=[];for(const p of PLIKI_A)for(const w of fs.readFileSync(p,'utf8').split('\n')){const s=w.trim();if(!s||s[0]==='#')continue;const [nr,kto,es]=s.split('|').map(x=>x.trim());if(!kto||!es){console.log('✗ zły wiersz:',s);continue}l.push({nr,kto:kto==='ja'?'nikt':kto,es})}
-  const S=await otworz();try{const T=await S.tekst(l.map(q=>q.es)),ma=new Set(),rob=[],licz={};l.forEach((q,i)=>{Object.assign(q,T[i]);q.plik=path.join(GLOSY_F,q.kto,q.k+'.mp3');
-      const czemu=POMIJAM[q.kto]||(!S.G[q.kto]?'nie ma przepisu w GLOSY':S.G[q.kto].inny?'ma nagrania z innego modelu':SPIS[q.kto]?.[q.k]!==undefined||fs.existsSync(q.plik)?'już nagrane':ma.has(q.kto+q.k)?'powtórzone na liście':/[_{}$<>]/.test(q.es)?'zdanie z luką albo wstawką':'');
-      if(czemu){console.log(`– ${q.nr} ${q.kto}: ${czemu}`);return}ma.add(q.kto+q.k);rob.push(q)});
+  const S=await otworz();try{const T=await S.tekst(l.map(q=>q.es)),ma=new Set(),rob=[],sa=[],licz={};l.forEach((q,i)=>{Object.assign(q,T[i]);q.plik=path.join(GLOSY_F,q.kto,q.k+'.mp3');
+      const czemu=POMIJAM[q.kto]||(!S.G[q.kto]?'nie ma przepisu w GLOSY':S.G[q.kto].inny?'ma nagrania z innego modelu':SPIS[q.kto]?.[q.k]!==undefined?'już nagrane':ma.has(q.kto+q.k)?'powtórzone na liście':/[_{}$<>]/.test(q.es)?'zdanie z luką albo wstawką':'');
+      if(czemu){console.log(`– ${q.nr} ${q.kto}: ${czemu}`);return}ma.add(q.kto+q.k);(fs.existsSync(q.plik)?sa:rob).push(q)});
+    /* spis rośnie po każdym nagraniu: przerwane nagrywanie niczego nie psuje, a drugie uruchomienie dokończy resztę */
+    const zapiszSpis=()=>{const t=SPIS_F+'.nowy';fs.writeFileSync(t,JSON.stringify(SPIS));fs.renameSync(t,SPIS_F)};
+    const wpisz=(q,c)=>{const v=zlib.crc32(fs.readFileSync(q.plik))%997;(SPIS[q.kto]??={})[q.k]=c?.length?[[v,...c]]:v;zapiszSpis()};
+    /* plik jest, a w spisie go brak (np. po scaleniu gałęzi): wystarczy dopisać */
+    for(const q of sa){if(!ARG.sucho)wpisz(q,poczatki(await dekoduj(q.plik),q.zd));console.log(`+ ${q.nr} ${q.kto}/${q.k}.mp3 jest, ${ARG.sucho?'do dopisania':'dopisane'} do spisu`)}
     console.log(`do nagrania ${rob.length} z ${l.length}`);if(ARG.sucho||!rob.length){for(const q of rob)console.log(`  ${q.nr} ${q.kto} ${q.k} ${q.es}`);return}
     const gl={};for(const k of new Set(rob.map(q=>q.kto))){const w=gl[k]=await wzor(SPIS,k);console.log(`${k}: głośność ${w.gl.toFixed(3)}${w.f0?`, wysokość ${w.f0.toFixed(0)} Hz (${w.od.toFixed(0)}–${w.do.toFixed(0)})`:''}`)}
     const mow=await S.glos(Math.min(WATKI,rob.length));let zle=0;
-    /* spis rośnie po każdym nagraniu: przerwane nagrywanie niczego nie psuje, a drugie uruchomienie dokończy resztę */
-    const zapiszSpis=()=>{const t=SPIS_F+'.nowy';fs.writeFileSync(t,JSON.stringify(SPIS));fs.renameSync(t,SPIS_F)};
     await naRaz(rob,Math.min(WATKI,rob.length),async(q,w)=>{const t=q.plik+'.nowy.mp3';try{fs.mkdirSync(path.dirname(q.plik),{recursive:true});
         /* model za każdym razem mówi trochę inaczej, a Loli zdarza się ujęcie o oktawę niższe: kto wypadnie ze swojego zakresu, mówi jeszcze raz.
            Tak samo, gdy między zdaniami nie ma przerwy: wtedy krótkie «¿Y tú?» na końcu bywa zjedzone */
@@ -96,7 +99,7 @@ async function nagraj(){const SPIS=JSON.parse(fs.readFileSync(SPIS_F,'utf8')),l=
         if(!naj.c)throw Error(`nie słychać przerwy między zdaniami (ujęć ${nr})`);if(naj.ton>3)throw Error(`głos poza zakresem postaci o ${naj.ton.toFixed(1)} półtonu (${naj.f0.toFixed(0)} Hz)`);fs.writeFileSync(t,naj.b);const x=await dekoduj(t),s=x.length/SR,zn=q.cz.replace(/[^\p{L}\d]/gu,'').length,c=naj.c;
         /* za krótkie albo za długie nagranie zwykle znaczy zgubione lub powtórzone słowa */
         if(s<.3||zn/s>24||zn/s<(zn>12?6:2))throw Error(`podejrzana długość: ${s.toFixed(2)} s na ${zn} liter`);
-        const v=zlib.crc32(fs.readFileSync(t))%997;fs.renameSync(t,q.plik);(SPIS[q.kto]??={})[q.k]=c.length?[[v,...c]]:v;zapiszSpis();licz[q.kto]=(licz[q.kto]||0)+1;console.log(`✓ ${q.nr} ${q.kto}/${q.k}.mp3 ${s.toFixed(2)} s, ${naj.f0.toFixed(0)} Hz${nr>1?`, ujęć ${nr}`:''}${c.length?', zdania od '+c.map(y=>(y/100).toFixed(2)).join(', '):''}  ${q.es}`)}
+        fs.renameSync(t,q.plik);wpisz(q,c);licz[q.kto]=(licz[q.kto]||0)+1;console.log(`✓ ${q.nr} ${q.kto}/${q.k}.mp3 ${s.toFixed(2)} s, ${naj.f0.toFixed(0)} Hz${nr>1?`, ujęć ${nr}`:''}${c.length?', zdania od '+c.map(y=>(y/100).toFixed(2)).join(', '):''}  ${q.es}`)}
       catch(e){zle++;fs.rmSync(t,{force:true});console.log(`✗ ${q.nr} ${q.kto}: ${e.message}  ${q.es}`)}});
     console.log('WYNIK',Object.entries(licz).map(([k,n])=>k+' '+n).join(', ')||'nic',zle?`; nie wyszło ${zle}`:'');if(zle)process.exitCode=1}finally{await S.koniec()}}
 
