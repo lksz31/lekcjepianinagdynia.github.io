@@ -10,7 +10,7 @@ const bezA=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300\u0301\u0303\u030
 const NAPIS=/\/\*[\s\S]*?\*\/|'((?:\\.|[^'\\\n])*)'|`((?:\\.|[^`\\])*)`/g,bezWstawek=t=>{for(let p='';p!==t;){p=t;t=t.replace(/\$\{[^{}]*\}/g,' ')}return t.replace(/\\(.)/g,'$1')};
 /* wzory, kod, polskie tłumaczenia i polecenie dla modelu to nie kwestie */
 const obce=t=>/[ąćęłńśźż„”=|\[\]{}<>]|\(\?|^(NF[DC]$|\.\/|Eres\s+,|\(Ya has )/.test(t)||!/\p{L}{2}/u.test(t),jest=w=>Slownik.znajdz(w).length>0;
-/* skróty z kodu: osoba, początek słowa we wzorze, klucz rzeczy */const KLUCZE=new Set(['kram','content','prismatico']);
+/* skróty z kodu: osoba, początek słowa we wzorze, klucz rzeczy */const KLUCZE=new Set(['kram','content','prismatico','ustan']);
 let braki=0,razem=0;
 for(const p of pliki){if(!fs.existsSync(p)){console.log(basename(p)+': nie ma go na tej gałęzi, pominięty');continue}
   const B=new Map(),zr=fs.readFileSync(p,'utf8');let n=0,kon=-9;/* kon: gdzie skończył się ostatni napis po hiszpańsku */

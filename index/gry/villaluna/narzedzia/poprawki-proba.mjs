@@ -1,10 +1,10 @@
 /* Próba poprawiania zdań, sam Node: node narzedzia/poprawki-proba.mjs [WSZYSTKO]
    1. DOBRE: poprawnych zdań nie wolno ruszyć ani zamienić na inne;  2. ZLE: zdanie z błędem → poprawka i jej waga (2 głośna, 1 cicha);
    3. wszystkie zdania ze sluch/zdania.txt i tematy.js: ile z nich zostaje zmienionych. Akcenty, wielkość liter i znaki się nie liczą;
-   4. TABLICA: zdanie na lekcji u Luisa, litera w literę.
-   ROZUMIE=plik sprawdza inną wersję rozumie.js. Kończy kodem 1, gdy coś jest nie tak w częściach 1, 2 i 4 albo w 3 przybyło zmian ponad ZNANE. */
+   4. TABLICA: zdanie na lekcji u Luisa, litera w literę;  5. WPROST i ODMIANA: zdania i formy czasowników, których nie wolno zamienić na inne.
+   ROZUMIE=plik sprawdza inną wersję rozumie.js. Kończy kodem 1, gdy coś jest nie tak w częściach 1, 2, 4 i 5 albo w 3 przybyło zmian ponad ZNANE. */
 import {Worker,isMainThread,parentPort,workerData} from 'node:worker_threads';import {availableParallelism} from 'node:os';
-import {Rozum,pewne,czytaj} from './slownik-node.mjs';
+import {Rozum,Slownik,LUDZIE,pewne,czytaj} from './slownik-node.mjs';
 const DOBRE=`Mucho gusto
 Encantada
 Encantado de conocerte
@@ -1088,6 +1088,28 @@ Hola! Me llamo Ana. Yo tener un gato|¡Hola! Me llamo Ana. Yo tengo un gato.
 me llamo Marek y soy de Gdynia|Me llamo Marek y soy de Gdynia.
 mi perro se llama Azor|Mi perro se llama Azor.
 quiero un cafe con leche|Quiero un café con leche.`.split('\n').map(l=>l.split('|'));
+/* zdanie ma być zrozumiane dokładnie tak, jak padło, przez każdą osobę: bez zamiany na inne i bez dopytywania; po | sens, jeśli dochodzą tylko znaki */
+const WPROST=`Hay una gaviota en el tejado.
+hay una gaviota en el tejado|Hay una gaviota en el tejado.
+Hay pan en la mesa.
+Hay muchas flores en la plaza.
+¿Hay una gaviota en el tejado?
+hay pan|¿Hay pan?
+hay un gato|¿Hay un gato?
+¿Cuánta harina haces?
+cuanta harina haces|¿Cuánta harina haces?
+¿Cuánta harina haces al día?
+¿Cuánto pan haces?
+¿Qué me recomiendas?
+¿Qué libro me recomiendas?
+Te recomiendo la sopa.
+¿Recuerdas mi nombre?
+¿A qué hora empiezas?
+¿Prefieres el té o el café?
+Sueño con el mar.
+No encuentro la llave.`.split('\n').map(l=>l.split('|'));
+/* czasowniki z przedrostkiem albo z wymianą samogłoski (bezokolicznik|zmiana|opcje jak w slownik-origen.js): żadna forma czasu teraźniejszego nie może być wzięta za inne słowo */
+const ODMIANA='recomendar|ie recordar|ue empezar|ie preferir|iei soñar|ue encontrar|ue comenzar|ie despertar|ie acostar|ue contar|ue costar|ue mostrar|ue probar|ue volar|ue volver|ue devolver|ue envolver|ue mover|ue morder|ue doler|ue llover|ue dormir|ueu morir|ueu cerrar|ie pensar|ie sentar|ie calentar|ie despedir|i pedir|i repetir|i servir|i seguir|i conseguir|i perseguir|i elegir|i vestir|i medir|i sentir|iei mentir|iei herir|iei divertir|iei sugerir|iei advertir|iei convertir|iei entender|ie extender|ie encender|ie perder|ie defender|ie atender|ie tender|ie confesar|ie atravesar|ie negar|ie regar|ie plantar plegar|ie temblar|ie apretar|ie acertar|ie gobernar|ie fregar|ie colgar|ue rogar|ue tostar|ue soltar|ue aprobar|ue comprobar|ue demostrar|ue almorzar|ue forzar|ue esforzar|ue renovar|ue acordar|ue apostar|ue resolver|ue disolver|ue torcer|ue cocer|ue|1=cuezo jugar|ueg reír|i sonreír|i freír|i corregir|i impedir|i rendir|i competir|i derretir|i requerir|iei referir|iei hervir|iei arrepentir|iei quebrar|ie sembrar|ie recoger escoger proteger reconocer desaparecer aparecer parecer merecer agradecer ofrecer obedecer permanecer pertenecer establecer crecer nacer desconocer conducir traducir producir reducir introducir deducir construir|uy destruir|uy incluir|uy huir|uy concluir|uy distribuir|uy contribuir|uy influir|uy sustituir|uy instruir|uy disminuir|uy rehacer||*=hacer deshacer||*=hacer componer||*=poner proponer||*=poner suponer||*=poner disponer||*=poner exponer||*=poner oponer||*=poner reponer||*=poner contener||*=tener mantener||*=tener obtener||*=tener sostener||*=tener detener||*=tener entretener||*=tener retener||*=tener convenir||*=venir prevenir||*=venir intervenir||*=venir prever||*=ver contradecir||*=decir bendecir||*=decir;t=bendice maldecir||*=decir;t=maldice predecir||*=decir atraer||*=traer distraer||*=traer extraer||*=traer desayunar descansar descubrir desear desviar desatar desarmar descargar desconfiar desdoblar despegar destapar reparar repasar repartir revisar recibir reclamar rechazar regalar regañar regresar remar remover|ue remendar|ie remediar renunciar responder respetar respirar resultar retirar reunir enviar||a=í confiar||a=í guiar||a=í continuar||a=í actuar||a=í evaluar||a=í enfriar||a=í ampliar||a=í variar||a=í enterrar|ie enseñar entregar entrar envejecer engordar engañar enfadar encargar encantar enamorar contestar consultar conversar convencer compartir comparar completar comprender sorprender aprender prender emprender permitir prometer cometer someter admitir transmitir subir sobrar sobrevivir convivir revivir inventar invitar inspirar insistir intentar interesar existir resistir asistir evitar excavar exigir explicar explorar exprimir revolver|ue|p=revuelto'.split(' ');
 const gole=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]+/g,' ').replace(/ +/g,' ').trim(),OSOBY=['paco','ines'];
 /* co widać nad odpowiedzią i co mieszkaniec mówi na głos; dawniej nie było pól napis i waga */
 const wynik=(t,id)=>{const r=Rozum.rozum(t,z=>pewne(id,z));return{r,glosno:r.popr||'',napis:r.typ==='nic'?t:r.typ==='pyta'?r.napis??t:r.napis??(r.popr||r.zd||t),pyta:r.typ==='pyta'?r.zd:''}};
@@ -1099,8 +1121,10 @@ if(isMainThread){for(const t of DOBRE){let p='';for(const id of OSOBY){const w=w
 for(const [t,d,g] of ZLE){let p='';for(const id of OSOBY){const w=wynik(t,id),x=+g===2?w.glosno:w.napis;if(w.pyta)p=`¿Quieres decir «${w.pyta}»?`;else if(gole(x)!==gole(d)||+g<2&&w.glosno)p=`${w.glosno?'głośno':'cicho'} «${w.glosno||w.napis}» zamiast ${+g===2?'głośno':'cicho'} «${d}»`}if(p){n2++;zly.push(`✗ ${t}\n    ${p}`)}}
 for(const [t,d] of PISOWNIA)for(const id of OSOBY.slice(0,1)){const w=wynik(t,id);if(w.glosno||w.r.typ==='nic'||gole(w.r.zd)!==gole(d)){n3++;zly.push(`✗ ${t}\n    ${w.r.typ} «${w.glosno||w.r.zd||''}»`)}}
 let n4=0;for(const [t,d] of TABLICA){const w=Rozum.popraw(t).pis;if(w!==d){n4++;zly.push(`✗ na tablicy: ${t}\n    «${w}» zamiast «${d}»`)}}
+let n5=0,n6=0,form=0;for(const [t,d=t] of WPROST)for(const id of Object.keys(LUDZIE)){const r=Rozum.rozum(t,z=>pewne(id,z));if(!/^(odp|niewiem)$/.test(r.typ)||r.zd!==d){n5++;zly.push(`✗ ${t} (${id})\n    ${r.typ} «${r.zd||''}» zamiast «${d}»`);break}}
+for(const c of ODMIANA){const [inf,zm,op]=c.split('|');for(const [f,o] of Slownik.odmien(inf,zm,op)){if(o&&!/(^|· )[^·]*, presente/.test(o))continue;form++;const r=Rozum.popraw(f+' mucho'),x=[r.napis,r.sens,r.pis].find(x=>gole(x).split(' ')[0]!==gole(f));if(x){n6++;zly.push(`✗ ${f} (${inf}) → ${x}`)}}}
 if(zly.length)console.log(zly.join('\n'));
-console.log(`poprawne zdania: ${DOBRE.length-n1} z ${DOBRE.length} bez zmian; błędy: ${ZLE.length-n2} z ${ZLE.length} poprawionych jak trzeba; literówki: ${PISOWNIA.length-n3} z ${PISOWNIA.length}; na tablicy u Luisa: ${TABLICA.length-n4} z ${TABLICA.length}`);if(n4)process.exitCode=1}
+console.log(`poprawne zdania: ${DOBRE.length-n1} z ${DOBRE.length} bez zmian; błędy: ${ZLE.length-n2} z ${ZLE.length} poprawionych jak trzeba; literówki: ${PISOWNIA.length-n3} z ${PISOWNIA.length}; na tablicy u Luisa: ${TABLICA.length-n4} z ${TABLICA.length}\nzrozumiane wprost: ${WPROST.length-n5} z ${WPROST.length}; formy czasowników bez zamiany: ${form-n6} z ${form}`);if(n4+n5+n6)process.exitCode=1}
 /* duża lista, dzielona na wątki. Zdania z umyślnymi błędami (wersje bez „=” z WZORY) się nie liczą */
 function duza(cz,ile){const {WZORY}=Rozum,umyslne=new Set(WZORY.flatMap(w=>w.slice(1).filter(x=>x[0]!=='=').map(gole))),pusteW=WZORY.flatMap(w=>w.slice(1).filter(x=>x.includes('{')&&x[0]!=='=').map(x=>new RegExp('^'+gole(x.replace(/\{.\}/g,'XX')).replace('xx','.+')+'$'))),lista=new Set();
   for(const l of [...czytaj('sluch/zdania.txt').split('\n'),...czytaj('tematy.js').split('const T=`')[1].split('`')[0].split('\n')]){const t=l.split('|')[0].trim();if(t.includes(' '))lista.add(t)}
